@@ -3,7 +3,9 @@ kind: example
 cluster: homomorphisms
 status: draft
 body: |-
-  **Example (the method: define the map on the group, not on the cosets).** To prove that a quotient $G/N$ is isomorphic to a group $Q$ that has been guessed:
+  *The method*
+
+  To prove that a quotient $G/N$ is isomorphic to a group $Q$ that has been guessed:
 
   1. write down a map $f : G \to Q$ on elements of $G$, and check that it is a homomorphism;
   2. check that $f$ is surjective onto $Q$; if $f$ was first written with a larger target, find its image and take $Q$ to be the image;
@@ -12,7 +14,11 @@ body: |-
 
   Nothing is ever defined on a coset, so there is no well-definedness to check, and the normality of $N$ is a by-product of step 3. This is [[tech.identify-a-quotient-by-a-surjection]].
 
-  *An instance.* Let $G = \mathbb{Z} \times \mathbb{Z}$ under addition and $N = \langle (1, 1) \rangle = \lbrace (k, k) : k \in \mathbb{Z} \rbrace$. Two pairs differ by an element of $N$ exactly when they have the same difference of coordinates, which suggests $Q = \mathbb{Z}$ and $f(x, y) = x - y$. Step 1: $f\big((x, y) + (x', y')\big) = (x + x') - (y + y') = f(x, y) + f(x', y')$. Step 2: $f(x, 0) = x$. Step 3: $f(x, y) = 0$ exactly when $x = y$, that is when $(x, y) \in N$. Step 4: $(\mathbb{Z} \times \mathbb{Z})/\langle (1, 1) \rangle \cong \mathbb{Z}$.
+  *An instance*
+
+  Let $G = \mathbb{Z} \times \mathbb{Z}$ under addition and $N = \langle (1, 1) \rangle = \lbrace (k, k) : k \in \mathbb{Z} \rbrace$. Two pairs differ by an element of $N$ exactly when they have the same difference of coordinates, which suggests $Q = \mathbb{Z}$ and $f(x, y) = x - y$. Step 1: $f\big((x, y) + (x', y')\big) = (x + x') - (y + y') = f(x, y) + f(x', y')$. Step 2: $f(x, 0) = x$. Step 3: $f(x, y) = 0$ exactly when $x = y$, that is when $(x, y) \in N$. Step 4: $(\mathbb{Z} \times \mathbb{Z})/\langle (1, 1) \rangle \cong \mathbb{Z}$.
+
+  *Where the same steps are followed*
 
   [[grp.homs.quotient-of-product.proof-surjection-onto-the-product]] and every row of the table in [[grp.homs.eg-quotients-by-surjections]] follow the same four steps; in rows two to five of that table the stated target is larger than the image, and step 2 takes $Q$ to be the image. [[x.grp.homs.first-isomorphism.18]] finds $(\mathbb{Z} \times \mathbb{Z})/\langle (a, b) \rangle$ for every pair $(a, b)$.
 source:
@@ -26,3 +32,16 @@ references:
 - grp.homs.quotient-of-product.proof-surjection-onto-the-product
 - grp.homs.eg-quotients-by-surjections
 - x.grp.homs.first-isomorphism.18
+title: Define the map on the group, not on the cosets
+gist: Four checks on a homomorphism written on the group identify a quotient with no rule on cosets.
+parts:
+- id: method
+  title: The method
+  reason: The four steps are set out before any group is chosen, since they are the same every time.
+- id: instance
+  title: An instance
+  reason: The cosets of $\langle (1,1) \rangle$ in $\mathbb{Z} \times \mathbb{Z}$ suggest the map $(x,
+    y) \mapsto x - y$ before any step is taken.
+- id: elsewhere
+  title: Where the same steps are followed
+  reason: In four rows of the table the image has to be found, which is the second clause of step 2.

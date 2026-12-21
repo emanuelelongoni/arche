@@ -3,13 +3,17 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Theorem (the universal property of the quotient).** Let $N$ be a normal subgroup of $G$ with projection $\pi : G \to G/N$, and let $f : G \to H$ be a homomorphism.
+  *The theorem*
+
+  Let $N$ be a normal subgroup of $G$ with projection $\pi : G \to G/N$, and let $f : G \to H$ be a homomorphism.
 
   1. *When $f$ factors.* The following are equivalent: (i) $N \subseteq \ker f$; (ii) $f$ is constant on each coset of $N$; (iii) $f$ factors through $G/N$.
   2. *What the induced map is like.* Suppose these hold, and let $g : G/N \to H$ satisfy $g(aN) = f(a)$ for all $a$. Then $g$ is the only map with this property, and it is a homomorphism. Its image is $\operatorname{im} g = \operatorname{im} f$. Its kernel is the set of cosets of $N$ that lie in $\ker f$,
   $$\ker g = (\ker f)/N = \lbrace kN : k \in \ker f \rbrace .$$
   Consequently $g$ is injective if and only if $N = \ker f$.
   3. *Homomorphisms out of the quotient.* The rule $g \mapsto g \circ \pi$ is a bijection from the set of homomorphisms $G/N \to H$ to the set of homomorphisms $G \to H$ whose kernel contains $N$.
+
+  *Where each hypothesis is needed*
 
   Normality of $N$ is used to have a group $G/N$ at all. The hypothesis $N \subseteq \ker f$ is exactly what part 1 needs, and equality $N = \ker f$ is exactly what injectivity needs.
 source:
@@ -22,3 +26,29 @@ relations:
   target: grp.order.well-defined-map
   reason: A homomorphism out of G that is trivial on N is constant on the cosets of N, so the theorem
     gives the induced map on G/N; the extra step is that the induced map is again a homomorphism.
+title: The universal property of the quotient
+gist: A homomorphism on a group gives a map on a quotient exactly when the subgroup divided out lies
+  in its kernel, and that map is then the only one and is a homomorphism.
+parts:
+- id: theorem
+  title: The theorem
+  reason: 'Its three numbered parts answer three questions in turn: when a map on $G/N$ exists, what
+    it is like, and which homomorphisms out of $G/N$ there are.'
+- id: hypotheses
+  title: Where each hypothesis is needed
+  reason: Inclusion of $N$ in the kernel and equality with it do different work, and the first isomorphism
+    theorem is the case of equality.
+requires:
+- atom: grp.homs.induced-homomorphism
+  capability: read
+  reason: Condition (iii) of part 1 says that $f$ factors through $G/N$, and part 2 describes the induced
+    map.
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: Part 3 composes a homomorphism on $G/N$ with the projection $\pi$.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Parts 1 and 2 are stated with the kernel and the image of $f$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The kernel of the induced map is a set of cosets, a subgroup of $G/N$.

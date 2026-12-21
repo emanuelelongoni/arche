@@ -3,15 +3,19 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof of the first isomorphism theorem from the universal property.**
+  *The idea*
 
-  *Idea.* The universal property of the quotient ([[grp.homs.quotient-universal-property]]) hands over a homomorphism on $G/N$ for every normal $N$ inside the kernel, together with its image and its kernel. Take $N$ as large as allowed, $N = K$: the kernel of the induced map collapses.
+  The universal property of the quotient ([[grp.homs.quotient-universal-property]]) hands over a homomorphism on $G/N$ for every normal $N$ inside the kernel, together with its image and its kernel. Take $N$ as large as allowed, $N = K$: the kernel of the induced map collapses.
 
-  $K = \ker f$ is a normal subgroup of $G$, and $K \subseteq \ker f$. By part 1 of [[grp.homs.quotient-universal-property]] with $N = K$ there is a map $g : G/K \to H$ with $g(aK) = f(a)$ for all $a$; this is the rule $\bar f$, so $\bar f$ is well defined. By part 2 of [[grp.homs.quotient-universal-property]], $g$ is a homomorphism, $\operatorname{im} g = \operatorname{im} f$ and $\ker g = \lbrace kK : k \in K \rbrace$.
+  *The argument*
 
-  *The kernel is trivial.* If $k \in K$ then $kK = K$. So $\ker g$ consists of the identity coset $K$ alone. A homomorphism with trivial kernel is injective ([[grp.homs.injective-iff-trivial-kernel]]), hence $g$ is injective.
+  *Step 1.* There is a map $g : G/K \to H$ with $g(aK) = f(a)$ for all $a \in G$. $K = \ker f$ is a normal subgroup of $G$, and $K \subseteq \ker f$. By part 1 of [[grp.homs.quotient-universal-property]] with $N = K$ there is a map $g : G/K \to H$ with $g(aK) = f(a)$ for all $a$; this is the rule $\bar f$, so $\bar f$ is well defined.
 
-  *Restrict the codomain.* The map $g$ goes into $H$ and need not reach all of it. With $\operatorname{im} f = \operatorname{im} g$ in place of $H$ as its codomain, $g$ is a bijective homomorphism $G/K \to \operatorname{im} f$, and so an isomorphism. The three consequences follow from it as in the last paragraph of [[grp.homs.first-isomorphism.proof-check-the-induced-map]]. $\blacksquare$
+  *Step 2.* The map $g$ is an injective homomorphism with image $\operatorname{im} f$. By part 2 of [[grp.homs.quotient-universal-property]], $g$ is a homomorphism, $\operatorname{im} g = \operatorname{im} f$ and $\ker g = \lbrace kK : k \in K \rbrace$. The kernel is trivial: if $k \in K$ then $kK = K$. So $\ker g$ consists of the identity coset $K$ alone. A homomorphism with trivial kernel is injective ([[grp.homs.injective-iff-trivial-kernel]]), hence $g$ is injective.
+
+  *Step 3.* With $\operatorname{im} f$ as its codomain, $g$ is an isomorphism from $G/K$ to $\operatorname{im} f$. The map $g$ goes into $H$ and need not reach all of it. With $\operatorname{im} f = \operatorname{im} g$ in place of $H$ as its codomain, $g$ is a bijective homomorphism $G/K \to \operatorname{im} f$, and so an isomorphism.
+
+  *Step 4.* The three consequences hold. They follow from this isomorphism as in the step of [[grp.homs.first-isomorphism.proof-check-the-induced-map]] that derives them from it. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/05-first-isomorphism.md
   first: 275
@@ -64,24 +68,69 @@ requires:
   reason: Pass from Q ≅ im f to Q ≅ G/ker f, and back from a quotient to an image, in consequence 3.
 steps:
 - id: induced
-  output: K is normal and K ⊆ ker f, so part 1 of the universal property gives a map g on G/K with g(aK) = f(a).
+  output: K is normal and K ⊆ ker f, so part 1 of the universal property gives a map g on G/K with g(aK)
+    = f(a).
+  title: The induced map exists
 - id: properties
-  output: By part 2, g is a homomorphism with im g = im f and ker g = {kK | k ∈ K}. This is the identity coset alone,
-    so g is injective.
+  output: By part 2, g is a homomorphism with im g = im f and ker g = {kK | k ∈ K}. This is the identity
+    coset alone, so g is injective.
   after:
   - induced
+  title: It is an injective homomorphism
 - id: isomorphism
   output: With codomain im f, the map g is a bijective homomorphism, so it is an isomorphism.
   after:
   - properties
+  title: Restrict the codomain
 - id: consequences
-  output: The three consequences, from this isomorphism, as at the end of Proof A.
+  output: The three consequences of the theorem follow from this isomorphism.
   after:
   - isomorphism
+  title: The three consequences
 lean:
   path: lean/Arche/Lessons/Homomorphisms/FirstIsomorphismRoutes.lean
   declaration: Arche.Lessons.Homomorphisms.FirstIsomorphismRoutes.by_universal_property
   scope: The whole theorem for any homomorphism of groups, with the formula on cosets and the three consequences.
     Step induced is induced with value, the universal property for N = ker f. Step properties is properties,
-    the equality of images, the kernel computed as the identity coset alone, and injectivity
-    from the trivial kernel. Step isomorphism is isomorphism, with codomain the image. The last step is the lemma consequences in the same file.
+    the equality of images, the kernel computed as the identity coset alone, and injectivity from the trivial
+    kernel. Step isomorphism is isomorphism, with codomain the image. The last step is the lemma consequences
+    in the same file.
+title: Proof from the universal property
+gist: The induced map on the quotient by the whole kernel has trivial kernel, so it is injective.
+parts:
+- id: idea
+  title: The idea
+  reason: It names the one choice the proof makes, $N = K$, and what that choice does to the kernel of the
+    induced map.
+- id: argument
+  title: The argument
+  reason: Existence and the homomorphism property are quoted from the universal property, so only the kernel
+    is computed here.
+hypotheses:
+- hypothesis: 'f : G → H is a homomorphism of groups'
+  used_in:
+  - induced
+  - properties
+  - isomorphism
+  - consequences
+  note: induced and properties quote grp.homs.quotient-universal-property, which is about a homomorphism;
+    isomorphism needs im f to be a group; consequences composes homomorphisms.
+- hypothesis: K is the kernel of f
+  used_in:
+  - induced
+  - properties
+  - consequences
+  note: induced needs K normal and K ⊆ ker f; properties needs ker f ⊆ K, so that every coset kK with k in
+    ker f is the identity coset; consequences takes N = ker f in consequence 3.
+- hypothesis: f is surjective
+  used_in:
+  - consequences
+  note: Assumed in consequence 1 only.
+- hypothesis: G or H is finite
+  used_in: []
+  note: Not assumed; no step counts anything.
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: The map on G/K is obtained from f on G and the inclusion K ⊆ ker f; no rule on cosets is checked.
+  span:
+  - induced

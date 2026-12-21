@@ -3,11 +3,15 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  *Idea.* One direction is a known theorem. For the other, a subgroup comes with a homomorphism of its own.
+  *The idea*
 
-  *Step 1: images are subgroups.* The image of a homomorphism is a subgroup of its target ([[grp.homs.kernel-image-subgroups]]).
+  One direction is a known theorem. For the other, a subgroup comes with a homomorphism of its own.
 
-  *Step 2: subgroups are images.* Let $S$ be a subgroup of $H$. With the product of $H$ restricted to it, $S$ is a group. Let $f \colon S \to H$ be the inclusion, $f(x) = x$. For $a, b$ in $S$ the product $ab$ is the same in $S$ and in $H$, so $f(ab) = ab = f(a) f(b)$. Thus $f$ is a homomorphism. Its image is the set of all $f(x) = x$ with $x$ in $S$, which is $S$. $\blacksquare$
+  *The argument*
+
+  *Step 1.* Images are subgroups. The image of a homomorphism is a subgroup of its target ([[grp.homs.kernel-image-subgroups]]).
+
+  *Step 2.* Subgroups are images. Let $S$ be a subgroup of $H$. With the product of $H$ restricted to it, $S$ is a group. Let $f \colon S \to H$ be the inclusion, $f(x) = x$. For $a, b$ in $S$ the product $ab$ is the same in $S$ and in $H$, so $f(ab) = ab = f(a) f(b)$. Thus $f$ is a homomorphism. Its image is the set of all $f(x) = x$ with $x$ in $S$, which is $S$. $\blacksquare$
 source:
   path: library/evidence/smith-arrows.md
 references:
@@ -29,11 +33,34 @@ requires:
 steps:
 - id: image
   output: f(G) is a subgroup of H.
+  title: Images are subgroups
 - id: inclusion
   output: The inclusion of S is a homomorphism with image S.
+  title: Subgroups are images
 lean:
   path: lean/Arche/Lessons/Category/FunctionCategories.lean
   declaration: Arche.Lessons.Category.FunctionCategories.subgroupsAreImages
   scope: The equivalence for any subset of a group, with the second group in the same universe, and the inclusion
     of a subgroup with its image. The image of a homomorphism from a group in any universe is also shown to be a
     subgroup. That an image is a subgroup is taken from Mathlib, as the proof cites it.
+title: Proof by the inclusion map
+gist: The inclusion of a subgroup is a homomorphism whose image is that subgroup.
+parts:
+- id: idea
+  title: The idea
+  reason: Only the direction from a subgroup to a homomorphism needs a construction, and the subgroup supplies it.
+- id: argument
+  title: The argument
+  reason: The two directions are separate steps, and neither uses the other.
+hypotheses:
+- hypothesis: H is a group and S is a subset of H
+  used_in:
+  - image
+  - inclusion
+- hypothesis: 'S = f(G) for a group G and a homomorphism f : G → H (the direction from an image)'
+  used_in:
+  - image
+- hypothesis: S is a subgroup of H (the direction from a subgroup)
+  used_in:
+  - inclusion
+  note: inclusion uses that S is a group under the product of H, so that the inclusion has a group as its domain.

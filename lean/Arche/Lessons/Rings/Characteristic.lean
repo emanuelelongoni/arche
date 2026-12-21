@@ -175,10 +175,4 @@ theorem additive {A : Type*} [CommRing A] {p : ℕ} (h : HasChar A p) (hp : p.Pr
   | zero => simp
   | succ n ih => rw [pow_succ p, pow_mul, ih, once h hp, pow_mul, pow_mul]
 
-theorem expansion {A : Type*} [CommRing A] {p : ℕ} (h : HasChar A p) (hp : p.Prime)
-    (a b : A) (n : ℕ) : (a+b)^(p^n) = a^(p^n) + b^(p^n) := by
-  cases n with
-  | zero => simp
-  | succ n => exact additive h hp a b (n+1)
-
 end Arche.RingCharacteristic

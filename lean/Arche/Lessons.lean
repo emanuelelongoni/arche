@@ -390,3 +390,7 @@ import Arche.Lessons.Products.NormalComplementCriteria
 import Arche.Lessons.Products.QuotientMapAsFamilyOfTorsors
 import Arche.Lessons.Products.WhichTransversalsAreSubgroups
 import Arche.Lessons.Sylow.WielandtCounting
+import Arche.Lessons.Cosets.RelativeNormalityRoutes
+import Arche.Lessons.Homomorphisms.DiamondIndexRoutes
+import Arche.Lessons.Homomorphisms.RestrictedProjectionRoutes
+import Arche.Lessons.Homomorphisms.ThirdTheoremRoutes

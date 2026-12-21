@@ -24,6 +24,9 @@ explanation: |-
 
   The first and last rows have the same image, and so have the second and third. In each pair the larger subgroup is $HN$ for both: it is the one subgroup containing $N$ with that image.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established in the dihedral group of order 12 with N = {1, r³}: N is normal; for each of the four named subgroups H, the cardinalities of H ∩ N, of the set HN, and of the image of H in the quotient by N are the table entries 1, 4, 2; 2, 6, 3; 1, 6, 3; 2, 4, 2; and HN is the preimage of that image."
+  path: lean/Arche/Developments/HomsIsomorphismTheoremsSecondAndThird/Check01.lean
+  declaration: Arche.Developments.HomsIsomorphismTheoremsSecondAndThird.Check01.certificate
+  scope: "Computes the four rows in DihedralGroup 6 using actual left cosets, including normality, intersection and preimage as product. Takes the listed subgroup carriers as given."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -20,6 +20,9 @@ explanation: |-
 
   In the other three cases the second isomorphism theorem gives $HN/N \cong H/(H \cap N)$, and the orders decide. In $C_4$, $H \cap N = \langle a^2 \rangle$ and $HN/N$ has $4/2 = 2$ elements, while $H$ has $4$; this is the witness. In $D_4$ with $H = \langle r \rangle$, $H \cap N = N$ and $HN/N$ has $2$ elements, while $H$ has $4$. In $\mathbb{Z}$, $H + N = \mathbb{Z}$ because $1 = 3 - 2$, so $(H + N)/N = \mathbb{Z}/3\mathbb{Z}$ has $3$ elements, while $H = 2\mathbb{Z}$ is infinite.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established for the five named triples (G, H, N), with N normal in each: for S₃, ⟨(1 2)⟩, A₃ and for D₄, ⟨s⟩, ⟨r²⟩ there is a group isomorphism between HN/N and H; for C₄, C₄, ⟨a²⟩ and for D₄, ⟨r⟩, ⟨r²⟩ the group HN/N has 2 elements and H has 4, so there is none; for ℤ, 2ℤ, 3ℤ the group (H + N)/N has 3 elements and H is infinite, so there is none."
+  path: lean/Arche/Developments/HomsIsomorphismTheoremsSecondAndThird/Check03.lean
+  declaration: Arche.Developments.HomsIsomorphismTheoremsSecondAndThird.Check03.certificate
+  scope: "Proves or excludes isomorphism to the restricted image by a finite injectivity criterion in the four finite cases. For ℤ proves the sum is all of ℤ, order three versus infinite, and no isomorphism. Takes the given subgroup carriers and normality as hypotheses."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

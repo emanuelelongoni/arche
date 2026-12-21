@@ -17,6 +17,9 @@ choice:
 explanation: |-
   Bracket $c$ as $(h n h^{-1}) \cdot n^{-1}$. The first factor is $(1\,3\,2)$, as given, and $n^{-1} = (1\,2\,3)^{-1} = (1\,3\,2)$. So $c = (1\,3\,2)(1\,3\,2) = (1\,2\,3)$, the square of a $3$-cycle being its inverse. This is an element of $N$, as the bracketing predicts, since $N$ is normal. It is not in $H$, and it is not $e$: so $(1\,2)$ and $(1\,2\,3)$ do not commute. The half of the lemma's proof that would place $c$ in $H$ needs $H$ to be normal, and here $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$ is not in $H$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established in Equiv.Perm (Fin 3), with h the transposition of the first two points and n the 3-cycle (1 2 3): h * n * h⁻¹ = n⁻¹; h * n * h⁻¹ * n⁻¹ = n; n lies in the alternating group and not in {1, h}; n ≠ 1, n ≠ n⁻¹ and n ≠ h, so the other three options are wrong; and the conjugate of h by the transposition (1 3) is the transposition (2 3), which is not in {1, h}."
+  path: lean/Arche/Developments/ProductsDirectNormalComplement/Check02.lean
+  declaration: Arche.Developments.ProductsDirectNormalComplement.Check02.certificate
+  scope: "In S₃ computes the conjugate and commutator, membership in the listed A₃ and exclusion from H, all three wrong values and the conjugate showing H is not normal."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

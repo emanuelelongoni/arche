@@ -21,6 +21,9 @@ explanation: |-
 
   The copy of $H$ is $\widehat{H} = \lbrace (0, 0), (0, 1) \rbrace$. The conjugates $(2, 1)$ and $(1, 1)$ are not in it, so $\widehat{H}$ is not normal. By Step 2 the conjugate stays in $\widehat{H}$ exactly for the $n$ with $\varphi_1(n) = n$, and here that is $n = 0$ only.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established for the semidirect product of ZMod 3 (as a multiplicative group, or with the additive product stated in the question) by ZMod 2 acting by negation: the stated formula for the product; (n, 0)⁻¹ = (−n, 0); the conjugate of (0, 1) by (n, 0) is (2n, 1), with first coordinate 0, 2, 1 for n = 0, 1, 2; and the conjugate lies in {(0, 0), (0, 1)} only for n = 0."
+  path: lean/Arche/Developments/ProductsDirectNormalComplement/Check05.lean
+  declaration: Arche.Developments.ProductsDirectNormalComplement.Check05.certificate
+  scope: "With the stated additive multiplication checks both inverse identities, the full conjugate, when its first coordinate vanishes and all three entries. Does not reprove group axioms."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

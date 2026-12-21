@@ -21,6 +21,9 @@ explanation: |-
 
   $N$ is not normal: $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3)$. An internal direct product needs both subgroups normal, so $G$ is not the internal direct product of $N$ and $K$. This is where Step 4 of the proof stops when $N$ is not normal.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established in Equiv.Perm (Fin 3) with N = {1, swap 0 1} and K = alternatingGroup: the stated map r is a homomorphism onto N fixing N with kernel K; K is normal; N ⊓ K = ⊥; N ⊔ K = ⊤; N is not normal (the conjugate of swap 0 1 by swap 0 2 is swap 1 2); and hence the pair (N, K) does not satisfy the definition of an internal direct product, while N is a complement of K."
+  path: lean/Arche/Developments/ProductsDirectNormalComplement/Check08.lean
+  declaration: Arche.Developments.ProductsDirectNormalComplement.Check08.certificate
+  scope: "In S₃ using the explicit even and transposition subgroups proves closure, normality of A₃, trivial intersection, both product orders, nonnormality of N, failure of internal direct product and the retraction and kernel claims."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

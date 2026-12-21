@@ -35,6 +35,9 @@ explanation: |-
 
   Line 6. $-1 = i^2$ lies in $\langle i \rangle$, so $H \subseteq N$: the intersection is $H$, not $\lbrace 1 \rbrace$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established for the seven named triples (ZMod 6, Equiv.Perm (Fin 3), DihedralGroup 6, DihedralGroup 4, ZMod 4, QuaternionGroup 2 or an equivalent model of Q₈, DihedralGroup 6): N is a normal subgroup and H a subgroup in every line; in lines 1 to 4 and 7, N ⊓ H = ⊥ and N ⊔ H = ⊤; H is normal in lines 1 and 3 and not normal in lines 2, 4 and 7; in lines 5 and 6, N ⊓ H ≠ ⊥. The three descriptions exclude one another, so this fixes the matching."
+  path: lean/Arche/Developments/ProductsDirectNormalComplement/Check04.lean
+  declaration: Arche.Developments.ProductsDirectNormalComplement.Check04.certificate
+  scope: "For the seven explicit subgroup lists proves closure, normality of N and all three descriptions iff their keyed index. Coverage uses g k⁻¹ ∈ N. Uses the usual element lists for generated subgroups, with i represented by a 1 in QuaternionGroup 2. Does not rederive the lists from generators."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

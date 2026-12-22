@@ -2,8 +2,10 @@ id: ring.forced.map
 kind: definition
 cluster: forced-maps
 status: draft
-body: A ring map f from R to S preserves sums, products and 1. Use the usual additive rules for zero
-  and differences.
+body: |-
+  A ring map $f$ from $R$ to $S$ preserves sums, products and $1$. More explicitly, for rings [[ring.divisors.ring]] $R,S$ a function [[cat.quotients.maps]] $f:R\to S$ is a **ring homomorphism** if for all $a,b\in R$
+  $$f(a+b)=f(a)+f(b),\qquad f(ab)=f(a)f(b),\qquad f(1_R)=1_S.$$
+  Use the usual additive rules for zero and differences. The sum rule makes $f$ an additive group homomorphism, so [[grp.homs.hom-preserves-structure]] gives $f(0_R)=0_S$ and $f(-b)=-f(b)$. Consequently $f(a-b)=f(a)-f(b)$.
 source:
   path: library/sources/R.p073-076.maps.json
   part: map
@@ -16,3 +18,8 @@ requires:
 - atom: cat.quotients.maps
   capability: read
   reason: Keep source and target fixed.
+- atom: grp.homs.hom-preserves-structure
+  capability: apply
+  reason: Apply preservation of identity and inverses to the additive groups.
+title: Ring homomorphism
+gist: A ring homomorphism preserves both operations and sends the source identity to the target identity.

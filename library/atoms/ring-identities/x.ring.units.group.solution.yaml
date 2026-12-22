@@ -1,0 +1,64 @@
+id: x.ring.units.group.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: Restrict the multiplicative monoid
+gist: The units of a ring form a group under multiplication.
+body: |-
+  *Answer*
+
+  $R^\times$ is a group with identity $1$ and the original inverses. Associativity already holds in the ring. To see why the product stays invertible, undo the two multiplications in reverse order.
+
+  *The argument*
+
+  *Step 1.* The entire set $R$ is a monoid for multiplication. By [[ring.divisors.ring]] the product is associative and has identity $1$. Thus its invertible elements in [[grp.foundations.invertible-element]] are precisely the specified units.
+
+  *Step 2.* The restricted operation makes $R^\times$ a group. Apply [[grp.foundations.units-of-a-monoid]] to this monoid. The identity $1$ is its own inverse, and $a^{-1}$ is a unit with inverse $a$. For units $a,b$ the reversed order puts each factor next to its inverse, as in [[grp.foundations.inverse-in-a-monoid-unique]].
+  $$(ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=1,\qquad
+  (b^{-1}a^{-1})(ab)=b^{-1}(a^{-1}a)b=1.$$
+  Thus the product is again a unit. Consequently all group laws hold inside $R^\times$. For instance the units modulo $6$ are $1,5$ by [[grp.foundations.units-mod-n-form-a-group]], and $5^2=25\equiv1\pmod6$. $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.inverse-in-a-monoid-unique
+  capability: apply
+  reason: Compute the inverse of the product by reversing the two factors.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Obtain associativity and the identity.
+- atom: grp.foundations.invertible-element
+  capability: apply
+  reason: Identify ring units with invertibles in the monoid.
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: Restrict multiplication using the monoid theorem.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Identify exactly the two units in the example.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The ambient monoid
+  output: The entire set $R$ is a monoid for multiplication.
+- id: s2
+  title: Restriction
+  output: The restricted operation makes $R^\times$ a group.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring has an identity and need not be commutative.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/OneSidedUnits.lean
+  declaration: Arche.OneSidedUnits.groupOfUnits
+  scope: Checks both products with the reversed inverse explicitly and specialises the group structure on units.
+    The modulo 6 classification follows by the coprimality test on all six representatives, with the square
+    of 5 checked separately.
+solves: x.ring.units.group

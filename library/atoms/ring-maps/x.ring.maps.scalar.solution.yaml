@@ -1,0 +1,68 @@
+id: x.ring.maps.scalar.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Reading one diagonal entry
+gist: Scalar matrices add and multiply as their scalar entries do, and one diagonal entry recovers the scalar.
+body: |-
+  *Answer*
+
+  For every field $F$ and $n\ge1$, the map $a\mapsto aI_n$ is an embedding of rings. In particular this gives the rational embedding $\mathbb Q\to M_n(\mathbb Q)$.
+
+  *The argument*
+
+  *Step 1.* The scalar assignment is a ring map. The matrix $aI_n$ has every diagonal entry equal to $a$ and zero elsewhere. Entrywise addition [[ring.divisors.matrices]] gives $s(a)+s(b)=s(a+b)$. In the product the summand with index $k$ in position $(i,j)$ can be nonzero only when $i=k=j$. Consequently
+  $$s(a)s(b)=\operatorname{diag}(ab,\ldots,ab)=s(ab),\qquad s(1)=I_n.$$
+  Thus [[ring.forced.map]] applies, also for $a,b\in\mathbb Q$ over the rational field.
+
+  *Step 2.* The map is an embedding. Because $n\ge1$, the first diagonal entry exists. The equality $s(a)=s(b)$ forces $a=b$ by comparing that entry. This proves injectivity [[ring.divisors.injective]], and hence the embedding assertion [[ring.maps.kinds]]. $\blacksquare$
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.map
+  capability: apply
+  reason: Collect the diagonal sum, product and identity formulas.
+- atom: ring.divisors.injective
+  capability: apply
+  reason: Compare first diagonal entries.
+- atom: ring.maps.kinds
+  capability: read
+  reason: Conclude that the injective map is an embedding.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Use the row and column indices to restrict the product to diagonal positions.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Ring operations
+  output: The scalar assignment is a ring map.
+  after: []
+- id: s2
+  title: Recover the scalar
+  output: The map is an embedding.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Entries lie in the same field as the input scalar.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The size is positive.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RingMapTests.lean
+  declaration: Arche.RingMapTests.scalar
+  scope: Uses diagonal_add, diagonal_mul_diagonal and diagonal_one, and reads one diagonal entry to obtain
+    injectivity over every field.
+solves: x.ring.maps.scalar
+relations:
+- target: grp.linear.centre-of-gl
+  relation: illuminates
+  reason: The nonzero scalar matrices form the centre of the general linear group.

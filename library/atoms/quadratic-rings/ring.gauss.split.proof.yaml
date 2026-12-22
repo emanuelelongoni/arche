@@ -1,0 +1,62 @@
+id: ring.gauss.split.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Split a square norm into two factors
+gist: A factorisation of an integer prime into Gaussian nonunits forces both norms to equal the original prime.
+body: |-
+  *The idea*
+
+  The norm of a real integer $p$ is $p^2$. The only positive divisor strictly between $1$ and $p^2$ is $p$. If neither Gaussian factor is a unit, both norms must therefore equal $p$, giving the desired sum of squares.
+
+  *The argument*
+
+  *Step 1.* Failure of Gaussian primality gives a representation by two squares. Since $p>1$, its norm $p^2$ excludes zero and units by [[ring.gauss.language]]. By the quoted Gaussian unique factorisation theorem, failure of primality gives $p=ab$ with both factors nonunits. By [[ring.residues.gaussian-norm]],
+    $$p^2=N(a)N(b),\qquad N(a),N(b)>1.$$
+    By [[ring.divisibility.positive-factors]], $p$ divides one norm. Exchange the factors if needed and write $N(a)=pk$. Cancelling $p$ leaves $p=kN(b)$. Since $N(b)>1$, the same positive factor test forces $k=1$. Thus $p=N(a)$, the sum of the squares of the two integer coordinates of $a$.
+
+  *Step 2.* A representation gives a factorisation into nonunits. If $p=x^2+y^2$, put $a=x+yi$. Then $p=a\bar a$ by [[ring.gauss.language]], and each factor has norm $p>1$. Neither is a unit. A prime is irreducible by [[ring.factors.prime-is-irreducible]], so $p$ cannot be a Gaussian prime. $\blacksquare$
+requires:
+- atom: ring.gauss.language
+  capability: apply
+  reason: Compare both conjugate norms with the norm of a unit.
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Turn a Gaussian factorisation into a product of positive integers.
+- atom: ring.factors.prime-is-irreducible
+  capability: apply
+  reason: Exclude primality when both factors are nonunits.
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: Apply the prime product test to the two norms, then the positive factor test to the remaining copy of
+    the prime.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.gauss.split
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Extract a norm
+  output: Failure of Gaussian primality gives a representation by two squares.
+- id: s2
+  title: Pair conjugates
+  output: A representation gives a factorisation into nonunits.
+hypotheses:
+- hypothesis: The integer is a positive prime.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.signedSplit
+  scope: Use split to analyse both nonunit norms and both conjugates. The signed equivalence converts between integers
+    and their absolute values.
+annotations:
+  quoted:
+  - The Gaussian integers form a unique factorisation domain, so a nonzero nonunit is prime exactly when it is irreducible.

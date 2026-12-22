@@ -1,0 +1,16 @@
+id: ring.gauss.signed-test
+kind: refuted-claim
+cluster: quadratic-rings
+status: draft
+title: Dropping positivity from the residue test
+gist: Applying the residue test directly to signed prime representatives can give the wrong answer.
+body: The following claim is false. If $n\in\mathbb Z$ has prime absolute value, then $n$ is a Gaussian prime of
+  [[ring.gauss.language]] exactly when $n\equiv3\pmod4$.
+requires:
+- atom: ring.gauss.language
+  capability: read
+  reason: Test the effect of replacing a positive representative by its negative.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []

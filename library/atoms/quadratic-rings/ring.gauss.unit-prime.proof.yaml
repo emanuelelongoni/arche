@@ -1,0 +1,48 @@
+id: ring.gauss.unit-prime.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Undo a unit multiplier
+gist: A unit multiple divides precisely the same elements as the original factor.
+body: |-
+  *The idea*
+
+  If a product contains $z$ as a factor, we can insert $u$ beside it by multiplying the cofactor by $u^{-1}$. This changes neither the product nor the set of multiples that the prime test examines.
+
+  *The argument*
+
+  *Step 1.* $z\mid a$ if and only if $uz\mid a$. Indeed $a=zb$ gives $a=(uz)(u^{-1}b)$, and $a=(uz)c$ gives $a=z(uc)$ using commutativity.
+
+  *Step 2.* Both elements pass or fail the prime test together. Multiplication by $u$ has inverse multiplication by $u^{-1}$, so it preserves zero and takes units to units in both directions. By [[ring.content.criteria]], it remains to test divisibility of $ab$, $a$ and $b$. Each of these three tests is unchanged by the first step. $\blacksquare$
+requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: Check the nonzero and nonunit conditions as well as divisibility of products.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.gauss.unit-prime
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Keep the multiples
+  output: $z\mid a$ if and only if $uz\mid a$.
+- id: s2
+  title: Keep the prime test
+  output: Both elements pass or fail the prime test together.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The multiplier is a unit.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.unitPrime
+  scope: Both directions for an arbitrary Gaussian unit and arbitrary Gaussian integer.

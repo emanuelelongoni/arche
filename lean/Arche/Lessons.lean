@@ -427,3 +427,6 @@ import Arche.Lessons.Rings.NineteenFractions
 import Arche.Lessons.Rings.NineteenSmall
 import Arche.Lessons.Rings.MinusNineteen
 import Arche.Lessons.Rings.DomainChain
+import Arche.Lessons.Rings.GaussianSplitting
+import Arche.Lessons.Rings.GaussianQuotients
+import Arche.Lessons.Rings.GaussianAxes

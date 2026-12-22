@@ -1,0 +1,70 @@
+id: ring.gauss.alternative.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Take the norm of a prime factor
+gist: If a positive prime splits, every Gaussian prime factor has norm equal to that prime.
+body: |-
+  *The idea*
+
+  The integer $p$ has norm $p^2$. A Gaussian prime factor takes at least one copy of $p$ in its norm. It cannot take both unless the remaining factor is a unit, which would mean that $p$ itself was Gaussian prime.
+
+  *The argument*
+
+  *Step 1.* Unless $p$ stays prime, write $p=z b$ with $z$ Gaussian prime and $b$ a nonunit. By [[ring.gauss.language]], $N(p)=p^2>1$ excludes zero and units. The quoted Gaussian unique factorisation theorem gives an irreducible factor $z$ by [[ring.content.unique]], and [[ring.content.ufd]] makes it prime. If $b$ were a unit, $p$ would be an associate of $z$ and hence prime by [[ring.gauss.unit-prime]], contrary to our case.
+
+  *Step 2.* The chosen factor satisfies $p=N(z)=z\bar z$. By [[ring.residues.gaussian-norm]],
+
+  $$p^2=N(z)N(b).$$
+
+  Both norms exceed $1$ because the factors are nonzero nonunits. By [[ring.divisibility.positive-factors]], one norm is a multiple $pk$ of $p$. Cancelling $p$ expresses $p$ as $k$ times the other norm. That norm exceeds $1$, so $k=1$. Both norms therefore equal $p$. This gives the second alternative. $\blacksquare$
+requires:
+- atom: ring.gauss.language
+  capability: read
+  reason: Exclude zero and units by the norm of the input.
+- atom: ring.content.unique
+  capability: apply
+  reason: Extract one irreducible factor of the given nonunit.
+- atom: ring.content.ufd
+  capability: apply
+  reason: Make the selected irreducible a Gaussian prime.
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Compare the product of the two norms with the square of the input.
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: Exclude a second copy of the integer prime in the norm of the chosen divisor.
+- atom: ring.gauss.unit-prime
+  capability: apply
+  reason: Rule out a unit cofactor of the chosen prime divisor.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.gauss.alternative
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose a prime factor
+  output: Unless $p$ stays prime, write $p=z b$ with $z$ Gaussian prime and $b$ a nonunit.
+- id: s2
+  title: Compare the two norms
+  output: The chosen factor satisfies $p=N(z)=z\bar z$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The given integer is a positive prime.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianSplitting.lean
+  declaration: Arche.Gauss.alternatives
+  scope: Choose an irreducible divisor, rule out a unit cofactor and compute the norm and conjugate product.
+annotations:
+  quoted:
+  - The Gaussian integers form a unique factorisation domain, so a nonzero nonunit is prime exactly when it is irreducible.

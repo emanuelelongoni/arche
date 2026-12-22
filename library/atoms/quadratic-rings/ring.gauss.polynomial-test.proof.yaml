@@ -1,0 +1,71 @@
+id: ring.gauss.polynomial-test.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Transport the field property
+gist: The Gaussian and polynomial quotients are fields for exactly the same primes.
+body: |-
+  *The idea*
+
+  A quotient by a nonzero element of a principal ideal domain is a field exactly when the element is prime. This lets us move the question to the polynomial ring because an isomorphism carries each inverse to an inverse.
+
+  *The argument*
+
+  *Step 1.* $p$ is Gaussian prime exactly when $X^2+1$ is prime over $\mathbb F_p$. By the quoted principal ideal theorems both rings are principal ideal domains. Both generators are nonzero. The quoted quotient criterion tests each generator by asking whether its quotient is a field in the sense of [[ring.witt.field]]. The isomorphism of [[ring.gauss.quotients]] makes the answers identical.
+
+  *Step 2.* $p$ is Gaussian prime exactly when $X^2+1$ has no root over $\mathbb F_p$. Over the field [[ring.residues.prime-field]], prime and irreducible coincide for polynomials by the quoted principal ideal theorem. The leading coefficient remains $1$, so apply [[ring.reduction.quadratic]]. Even for $p=2$ the degree is two, but $1^2+1=0$ in that field, and $2=(1+i)(1-i)$ splits. Combining the two equivalences therefore tests the original integer by the absence of a root. $\blacksquare$
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Interpret the inverse property carried by the quotient isomorphisms.
+- atom: ring.gauss.quotients
+  capability: apply
+  reason: Transport the field condition between the two quotients.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: Ensure coefficients form a field for the irreducibility test.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Replace irreducibility by the absence of a root.
+- atom: tech.transport-structure-along-an-isomorphism
+  capability: apply
+  reason: Carry the field property between the two quotient presentations.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.gauss.polynomial-test
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compare prime elements
+  output: $p$ is Gaussian prime exactly when $X^2+1$ is prime over $\mathbb F_p$.
+- id: s2
+  title: Use the degree
+  output: $p$ is Gaussian prime exactly when $X^2+1$ has no root over $\mathbb F_p$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The modulus is a positive prime.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.test
+  scope: Both equivalences for every positive prime, including two.
+annotations:
+  quoted:
+  - The Gaussian integers and the polynomial ring over a field are principal ideal domains. In such domains prime
+    and irreducible coincide.
+  - A nonzero element of a principal ideal domain is prime precisely when its principal ideal is maximal, equivalently
+    when the quotient is a field.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: Carry the field property between the two quotient presentations.
+  span:
+  - s1

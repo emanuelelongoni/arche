@@ -1,0 +1,75 @@
+id: x.ring.gauss.reduction.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: Solution by the two quotient maps
+gist: The common kernel transfers Gaussian primality to irreducibility of the quadratic.
+body: |-
+  *Answer*
+
+  The quotient by $p$ in the Gaussian integers is isomorphic to $\mathbb Z[X]/(X^2+1,p)$ and hence to $\mathbb F_p[X]/(X^2+1)$. Thus $p$ is Gaussian prime exactly when $X^2+1$ is irreducible modulo $p$, equivalently when it has no root there.
+
+  *The argument*
+
+  *Step 1.* Evaluating first gives the desired Gaussian quotient. Put $q=X^2+1$. Every $a+bi$ comes from $a+bX$. The quoted monic division algorithm leaves a remainder of degree below two, so $f(i)=0$ forces both coefficients of that remainder to vanish. This identifies the evaluation kernel as $(q)$. Reducing the value modulo $p$ now kills both $q$ and $p$. Conversely, if $f(i)=pz$, lift $z$ to $h(i)$. Then
+  $$f(i)-ph(i)=0,\qquad f-ph=qg$$
+  for some $g$, proving that the composite kernel is exactly $(q,p)$.
+
+  *Step 2.* Reducing coefficients first gives the same kernel. Both generators vanish after reducing coefficients and imposing $q=0$. Conversely, a polynomial that maps to zero satisfies $\bar f=\bar q\,b$. Lift each coefficient of $b$ to obtain $g$ over the integers. Since $\overline{f-qg}=0$, each coefficient of $f-qg$ is divisible by $p$. Dividing them gives $h$ with
+  $$f=qg+ph.$$
+  Both maps are onto because values and coefficients can be lifted, so [[ring.forced.image]] identifies each target with the same quotient as in [[ring.gauss.quotients]].
+
+  *Step 3.* The field test gives the two equivalences. By the quoted principal ideal criterion, the Gaussian quotient is a field exactly when $p$ stays prime and the polynomial quotient is a field exactly when $q$ is irreducible. Since $q$ has degree two, [[ring.reduction.quadratic]] gives the equivalent test by roots. $\blacksquare$
+requires:
+- atom: ring.forced.image
+  capability: apply
+  reason: Use surjectivity to identify each target with the common quotient.
+- atom: ring.gauss.quotients
+  capability: apply
+  reason: Recognise the two presentations after computing both kernels.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Convert the irreducibility condition to the requested pointwise test.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+solves: x.ring.gauss.reduction
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Evaluate first
+  output: Evaluating first gives the desired Gaussian quotient.
+- id: s2
+  title: Reduce coefficients first
+  output: Reducing coefficients first gives the same kernel.
+  after:
+  - s1
+- id: s3
+  title: Read off the tests
+  output: The field test gives the two equivalences.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The modulus is a positive prime integer.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.reductionExercise
+  scope: Evaluation and both quotient identifications with the kernel equalities, irreducibility and root tests.
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: Compute the kernel in both orders of imposing the two relations.
+  span:
+  - s1
+  - s2
+annotations:
+  quoted:
+  - Division by a monic polynomial works over the integers.
+  - The Gaussian integers and polynomials over a field are principal ideal domains, in which a nonzero element generates
+    a field quotient exactly when it is prime, equivalently irreducible.

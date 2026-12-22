@@ -1,0 +1,19 @@
+id: ring.gauss.prime-norm
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: Prime norm implies Gaussian primality
+gist: A Gaussian integer of prime norm is a Gaussian prime.
+body: If the norm $N(z)$ of [[ring.residues.gaussian-norm]] is an integer prime, then $z$ is a Gaussian prime as
+  in [[ring.gauss.language]].
+requires:
+- atom: ring.residues.gaussian-norm
+  capability: read
+  reason: Use the squared size of the candidate factor.
+- atom: ring.gauss.language
+  capability: read
+  reason: Distinguish primality of a norm from primality in the Gaussian ring.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []

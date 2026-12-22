@@ -1,0 +1,23 @@
+id: ring.gauss.quotients
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: Two presentations of the Gaussian residue ring
+gist: Reducing Gaussian integers modulo $p$ gives the same ring as imposing $X^2+1=0$ on polynomials modulo $p$.
+body: Let $p$ be a positive prime and $q=X^2+1$. Evaluation at $i$ gives $\mathbb Z[X]/(q)\cong\mathbb Z[i]$ of
+  [[ring.gauss.language]]. The quotient maps of [[ring.forced.descent]] induce $\mathbb Z[i]/(p)\cong\mathbb Z[X]/(q,p)\cong\mathbb
+  F_p[X]/(q)$, with coefficients in [[ring.residues.prime-field]].
+requires:
+- atom: ring.gauss.language
+  capability: read
+  reason: Interpret the image of the indeterminate.
+- atom: ring.forced.descent
+  capability: read
+  reason: Interpret the maps on residue classes.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: Specify the coefficient field after reduction.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []

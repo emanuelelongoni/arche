@@ -1,0 +1,57 @@
+id: ring.units.mixed.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Undoing a unit factor
+gist: A unit product with a known unit factor would make the other factor a unit too.
+body: |-
+  *The idea*
+
+  Multiplying by the inverse of $u$ undoes the original multiplication only if it is placed on the correct side. If the product were invertible, that undoing would stay inside the group of units.
+
+  *The argument*
+
+  *Step 1.* The element $u^{-1}$ is itself a unit. The multiplicative monoid satisfies [[grp.foundations.units-of-a-monoid]], so its units are closed under inversion and multiplication.
+
+  *Step 2.* Both $ub$ and $bu$ are nonunits. Associativity lets the inverse meet $u$ in
+  $$u^{-1}(ub)=(u^{-1}u)b=b,\qquad (bu)u^{-1}=b(uu^{-1})=b.$$
+  If either $ub$ or $bu$ were a unit, closure would make $b$ a unit, contradicting the hypothesis. $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: Use both inverse closure and product closure to force b into the group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The inverse factor
+  output: The element $u^{-1}$ is itself a unit.
+- id: s2
+  title: Remove either factor
+  output: Both $ub$ and $bu$ are nonunits.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring has an identity and need not be commutative.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The element u is invertible.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The element b is not invertible.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/OneSidedUnits.lean
+  declaration: Arche.OneSidedUnits.mixed
+  scope: An inverse of u is itself invertible. Multiplication on the appropriate side recovers b in both cases.
+proves: ring.units.mixed

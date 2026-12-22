@@ -1,0 +1,24 @@
+id: ring.units.left-divisor
+kind: statement
+cluster: ring-identities
+status: draft
+title: When a right inverse is not unique
+gist: For a right-invertible element, having multiple right inverses, being a left zero divisor and failing
+  to be a unit are equivalent.
+body: |-
+  In a ring with identity suppose $ab=1$. Then these three conditions on $a$ are equivalent.
+
+  1. Two distinct elements $r,s$ satisfy $ar=as=1$.
+  2. The element $a$ is a left zero divisor [[ring.divisors.roman]], meaning $a\ne0$ and $ax=0$ for some $x\ne0$.
+  3. The element $a$ is not a unit [[grp.foundations.invertible-element]].
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Require that the annihilating element and the element killed are both nonzero.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Distinguish a two-sided inverse from the given right inverse.

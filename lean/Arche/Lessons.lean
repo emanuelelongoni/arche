@@ -430,3 +430,11 @@ import Arche.Lessons.Rings.DomainChain
 import Arche.Lessons.Rings.GaussianSplitting
 import Arche.Lessons.Rings.GaussianQuotients
 import Arche.Lessons.Rings.GaussianAxes
+import Arche.Lessons.Rings.ColumnFinite
+import Arche.Lessons.Rings.OneSidedUnits
+import Arche.Lessons.Rings.ZeroSides
+import Arche.Lessons.Rings.ZeroOperators
+import Arche.Lessons.Rings.MixedTriangles
+import Arche.Lessons.Rings.UnitMultiples
+import Arche.Lessons.Rings.IntervalDivisors
+import Arche.Lessons.Rings.RingMapTests

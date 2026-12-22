@@ -1,4 +1,5 @@
 import Arche.Lessons.Rings.LocalisationClasses
+import Arche.Lessons.Rings.RingMapTests
 
 namespace Arche.Rings.LocalisationTests
 
@@ -24,21 +25,27 @@ theorem killed (a : R) : natural M a = 0 ↔ ∃ s ∈ M, s * a = 0 := by
 theorem criterion :
     Function.Injective (natural M) ↔
       Subsingleton R ∨ ((0 : R) ∉ M ∧ ∀ s ∈ M, ¬zeroDivisor s) := by
+  rw [Arche.RingMapTests.injective]
   constructor
-  · intro hinj
+  · intro hker
     rcases subsingleton_or_nontrivial R with h | h
     · exact Or.inl h
-    have only (a s : R) (hs : s ∈ M) (ha : s*a = 0) : a = 0 :=
-      hinj (((killed M a).mpr ⟨s,hs,ha⟩).trans (map_zero _).symm)
+    have only (a s : R) (hs : s ∈ M) (ha : s*a = 0) : a = 0 := by
+      have ha' : a ∈ {x | natural M x = 0} := (killed M a).mpr ⟨s,hs,ha⟩
+      rw [hker] at ha'
+      exact ha'
     refine Or.inr ⟨fun h0 => one_ne_zero (only 1 0 h0 (zero_mul 1)),?_⟩
     rintro s hs ⟨_,a,ha,hsa⟩
     exact ha (only a s hs hsa)
-  · rintro (h | ⟨hz,hd⟩) a b hab
-    · exact h.elim a b
-    obtain ⟨s,hs,h⟩ := (killed M (a-b)).mp (by rw [map_sub,hab,sub_self])
-    apply sub_eq_zero.mp
+  · intro h
+    ext a
+    change natural M a = 0 ↔ a = 0
+    refine ⟨fun ha => ?_,fun e => e.symm ▸ map_zero _⟩
+    rcases h with h | ⟨hz,hd⟩
+    · exact h.elim a 0
+    obtain ⟨s,hs,h⟩ := (killed M a).mp ha
     by_contra hn
-    exact hd s hs ⟨fun he => hz (he ▸ hs),a-b,hn,h⟩
+    exact hd s hs ⟨fun he => hz (he ▸ hs),a,hn,h⟩
 
 theorem canonical :
     (∀ a, natural M a = mk a 1) ∧ (∀ a b, natural M (a-b) = natural M a - natural M b) ∧

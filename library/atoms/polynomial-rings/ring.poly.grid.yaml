@@ -14,10 +14,10 @@ references: []
 requires:
 - atom: ring.poly.function
   capability: read
-  reason: Interpret vanishing by substitution at each specified tuple.
+  reason: Require the zero set to include every combination of grid entries.
 - atom: ring.forced.domain
   capability: read
-  reason: Read a domain as a nonzero commutative ring without zero divisors.
+  reason: Specify the coefficient class where the line root bound holds.
 relations:
 - target: ring.poly.false-infinite
   reason: Infinitely many points need not supply all the requisite lines.

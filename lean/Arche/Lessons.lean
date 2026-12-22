@@ -587,3 +587,9 @@ import Arche.Lessons.Modular.Korselt
 import Arche.Lessons.Modular.LinearFactors
 import Arche.Lessons.Modular.PrimitiveRoots
 import Arche.Lessons.Modular.WilsonDifferences
+import Arche.Lessons.Primes.Counting
+import Arche.Lessons.Primes.Cyclotomic
+import Arche.Lessons.Primes.EulerProduct
+import Arche.Lessons.Primes.FermatDivisors
+import Arche.Lessons.Primes.Polynomials
+import Arche.Lessons.Primes.Progressions

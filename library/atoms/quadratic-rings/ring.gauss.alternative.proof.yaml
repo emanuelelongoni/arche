@@ -3,27 +3,30 @@ kind: proof
 cluster: quadratic-rings
 status: draft
 title: Take the norm of a prime factor
-gist: If a positive prime splits, a factor of norm equal to that prime must itself be prime.
+gist: If a positive prime splits, every Gaussian prime factor has norm equal to that prime.
 body: |-
   *The idea*
 
-  A sum of two squares gives a conjugate factorisation. To answer the question one must also show that a factor in it is prime, rather than merely a nonunit.
+  The integer $p$ has norm $p^2$. A Gaussian prime factor takes at least one copy of $p$ in its norm. It cannot take both unless the remaining factor is a unit, which would mean that $p$ itself was Gaussian prime.
 
   *The argument*
 
-  *Step 1.* If $p$ does not stay prime, it is the norm of a Gaussian integer. By [[ring.gauss.split]], choose integers $x,y$ with $p=x^2+y^2$. For $z=x+yi$, [[ring.gauss.language]] gives $p=N(z)=z\bar z$.
+  *Step 1.* Unless $p$ stays prime, write $p=z b$ with $z$ Gaussian prime and $b$ a nonunit. By [[ring.gauss.language]], $N(p)=p^2>1$ excludes zero and units. The quoted Gaussian unique factorisation theorem gives an irreducible factor $z$ by [[ring.content.unique]], and [[ring.content.ufd]] makes it prime. If $b$ were a unit, $p$ would be an associate of $z$ and hence prime, contrary to our case.
 
-  *Step 2.* This $z$ is prime. Its norm is the original positive prime. Apply [[ring.gauss.prime-norm]] to complete the second alternative. $\blacksquare$
+  *Step 2.* The chosen factor satisfies $p=N(z)=z\bar z$. By [[ring.residues.gaussian-norm]], $$p^2=N(z)N(b).$$ Both norms exceed $1$ because the factors are nonzero nonunits. By the quoted uniqueness of integer prime factorisation each norm must take exactly one copy of $p$. This gives the second alternative. $\blacksquare$
 requires:
-- atom: ring.gauss.split
-  capability: apply
-  reason: Obtain integer coordinates from failure of Gaussian primality.
 - atom: ring.gauss.language
+  capability: read
+  reason: Exclude zero and units by the norm of the input.
+- atom: ring.content.unique
   capability: apply
-  reason: Multiply the chosen element by its conjugate.
-- atom: ring.gauss.prime-norm
+  reason: Extract one irreducible factor of the given nonunit.
+- atom: ring.content.ufd
   capability: apply
-  reason: Certify primality of the element with the given prime norm.
+  reason: Make the selected irreducible a Gaussian prime.
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Compare the product of the two norms with the square of the input.
 source:
   path: library/evidence/gaussian-primes.md
   original: true
@@ -36,22 +39,23 @@ parts:
   title: The argument
 steps:
 - id: s1
-  title: Take coordinates
-  output: If $p$ does not stay prime, it is the norm of a Gaussian integer.
+  title: Choose a prime factor
+  output: Unless $p$ stays prime, write $p=z b$ with $z$ Gaussian prime and $b$ a nonunit.
 - id: s2
-  title: Primality of the factor
-  output: This $z$ is prime.
+  title: Compare the two norms
+  output: The chosen factor satisfies $p=N(z)=z\bar z$.
   after:
   - s1
 hypotheses:
-- hypothesis: The integer is a positive prime.
+- hypothesis: The given integer is a positive prime.
   used_in:
   - s1
   - s2
-- hypothesis: It does not remain Gaussian prime in the second case.
-  used_in:
-  - s1
 lean:
   path: lean/Arche/Lessons/Rings/GaussianSplitting.lean
   declaration: Arche.Gauss.alternatives
-  scope: Apply the norm criterion to the coordinates supplied by split, retaining the conjugate product.
+  scope: Choose an irreducible divisor, rule out a unit cofactor and compute the norm and conjugate product.
+annotations:
+  quoted:
+  - The Gaussian integers form a unique factorisation domain, so a nonzero nonunit is prime exactly when it is irreducible.
+  - Positive integer prime factorisation is unique up to order.

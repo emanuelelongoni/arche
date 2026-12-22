@@ -94,22 +94,21 @@ theorem quotients (p : ℕ) :
     ⟨(Ideal.quotEquivOfEq h.symm).trans
     (RingHom.quotientKerEquivOfSurjective (Ideal.Quotient.mk_surjective.comp s))⟩⟩
 
+theorem primeField {A : Type*} [CommRing A] [IsDomain A] [IsPrincipalIdealRing A]
+    {a : A} (ha : a ≠ 0) : Prime a ↔ IsField (A ⧸ principal a) := by
+  rw [← Ideal.Quotient.maximal_ideal_iff_isField_quotient]
+  exact ⟨fun h => PrincipalIdealRing.isMaximal_of_irreducible h.irreducible,
+    fun h => (Ideal.span_singleton_prime ha).mp h.isPrime⟩
+
 theorem criterion {p : ℕ} (hp : p.Prime) :
     Prime (p:G) ↔ Irreducible (quad (ZMod p)) := by
   let : Fact p.Prime := ⟨hp⟩
   obtain ⟨_,_,⟨e⟩,⟨h⟩⟩ := quotients p
   let φ := e.symm.trans h
   have hn : quad (ZMod p) ≠ 0 := fun n => by have := deg (ZMod p);simp [n] at this
-  rw [← Ideal.span_singleton_prime (show (p:G) ≠ 0 by exact_mod_cast hp.ne_zero),
-    ← Ideal.Quotient.isDomain_iff_prime,irreducible_iff_prime,← Ideal.span_singleton_prime hn,
-    ← Ideal.Quotient.isDomain_iff_prime]
-  constructor
-  · intro hG
-    let : IsDomain (G ⧸ principal (p:G)) := hG
-    exact φ.symm.injective.isDomain φ.symm
-  · intro hP
-    let : IsDomain ((ZMod p)[X] ⧸ principal (quad (ZMod p))) := hP
-    exact φ.injective.isDomain φ
+  rw [primeField (show (p:G) ≠ 0 by exact_mod_cast hp.ne_zero),
+    irreducible_iff_prime, primeField hn]
+  exact φ.toMulEquiv.isField_congr
 
 theorem noRoot {p : ℕ} (hp : p.Prime) : Prime (p:G) ↔ ∀ a : ZMod p, a^2+1 ≠ 0 := by
   let : Fact p.Prime := ⟨hp⟩

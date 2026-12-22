@@ -3,15 +3,15 @@ kind: solution
 cluster: quadratic-rings
 status: draft
 title: Solution to Two possibilities for a positive prime
-gist: A representation by two squares supplies the second alternative.
+gist: A Gaussian prime divisor of a split integer prime has the required norm.
 body: |-
   *Answer*
 
-  If $p$ fails to be Gaussian prime, take $z=x+yi$ from a representation $p=x^2+y^2$.
+  If $p$ stays prime, the first possibility holds. Otherwise choose a Gaussian prime divisor $z$ of $p$. Then $p=N(z)=z\bar z$.
 
   *The argument*
 
-  *Step 1.* The constructed element is prime. By [[ring.gauss.alternative]], failure of primality gives the representation, and $N(z)=p$ excludes a product of two nonunits. Thus the representation supplies a prime, as required. $\blacksquare$
+  *Step 1.* The chosen factor has norm $p$. By [[ring.gauss.alternative]], in the split case we can write $p=zb$ with $z$ prime and $b$ a nonunit. Both norms exceed $1$, so $N(z)N(b)=p^2$ forces $N(z)=N(b)=p$. This gives the required prime and its conjugate. $\blacksquare$
 requires:
 - atom: ring.gauss.alternative
   capability: apply
@@ -29,7 +29,7 @@ parts:
 steps:
 - id: s1
   title: Apply the criterion
-  output: The constructed element is prime.
+  output: The chosen factor has norm $p$.
 hypotheses:
 - hypothesis: The input has the primality specified in the problem.
   used_in:

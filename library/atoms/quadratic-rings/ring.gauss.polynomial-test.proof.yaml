@@ -2,25 +2,25 @@ id: ring.gauss.polynomial-test.proof
 kind: proof
 cluster: quadratic-rings
 status: draft
-title: Transport the domain condition
-gist: The two quotients have zero divisors together, so we can test the Gaussian prime in a polynomial ring.
+title: Transport the field property
+gist: The Gaussian and polynomial quotients are fields for exactly the same primes.
 body: |-
   *The idea*
 
-  A prime element divides a product only by dividing one factor. Modulo that element the same assertion says that a zero product has a zero factor. This is a property an isomorphism preserves.
+  A quotient by a nonzero element of a principal ideal domain is a field exactly when the element is prime. This lets us move the question to the polynomial ring because an isomorphism carries each inverse to an inverse.
 
   *The argument*
 
-  *Step 1.* $p$ is Gaussian prime exactly when $X^2+1$ is prime over $\mathbb F_p$. Both generators are nonzero. By the quoted quotient criterion, each is prime precisely when its quotient is an integral domain as in [[ring.forced.domain]]. The isomorphism of [[ring.gauss.quotients]] carries products and zero in both directions.
+  *Step 1.* $p$ is Gaussian prime exactly when $X^2+1$ is prime over $\mathbb F_p$. By the quoted principal ideal theorems both rings are principal ideal domains. Both generators are nonzero. The quoted quotient criterion tests each generator by asking whether its quotient is a field in the sense of [[ring.witt.field]]. The isomorphism of [[ring.gauss.quotients]] makes the answers identical.
 
-  *Step 2.* The polynomial is prime exactly when it has no root. Over the field [[ring.residues.prime-field]], prime and irreducible coincide for polynomials. The leading coefficient remains $1$, so apply [[ring.reduction.quadratic]]. Even for $p=2$ the degree is two, but $1^2+1=0$ in that field, and $2=(1+i)(1-i)$ splits. $\blacksquare$
+  *Step 2.* The polynomial is prime exactly when it has no root. Over the field [[ring.residues.prime-field]], prime and irreducible coincide for polynomials by the quoted principal ideal theorem. The leading coefficient remains $1$, so apply [[ring.reduction.quadratic]]. Even for $p=2$ the degree is two, but $1^2+1=0$ in that field, and $2=(1+i)(1-i)$ splits. $\blacksquare$
 requires:
-- atom: ring.forced.domain
+- atom: ring.witt.field
   capability: read
-  reason: Interpret the absence of nonzero zero divisors.
+  reason: Interpret the inverse property carried by the quotient isomorphisms.
 - atom: ring.gauss.quotients
   capability: apply
-  reason: Transfer the domain condition along the two quotient maps.
+  reason: Transport the field condition between the two quotients.
 - atom: ring.residues.prime-field
   capability: apply
   reason: Ensure coefficients form a field for the irreducibility test.
@@ -57,5 +57,7 @@ lean:
   scope: Both equivalences for every positive prime, including two.
 annotations:
   quoted:
-  - A nonzero element of a commutative domain is prime precisely when its quotient ring is a domain. In a polynomial
-    ring over a field, irreducibles are prime.
+  - The Gaussian integers and the polynomial ring over a field are principal ideal domains. In such domains prime
+    and irreducible coincide.
+  - A nonzero element of a principal ideal domain is prime precisely when its principal ideal is maximal, equivalently
+    when the quotient is a field.

@@ -90,9 +90,17 @@ theorem alternatives {p : ℕ} (hp : p.Prime) :
     Prime (p:G) ∨ ∃ z : G, Prime z ∧ N z = p ∧ (p:G) = z * star z := by
   by_cases h : Prime (p:G)
   · exact Or.inl h
-  obtain ⟨a,b,e⟩ := not_not.mp (mt (split hp).mpr h)
-  let z : G := ⟨a,b⟩
-  have hz : N z = p := by simpa [normFormula,z] using e
-  exact Or.inr ⟨z,normPrime (hz.symm ▸ hp),hz,by rw [← conjugate,hz]⟩
+  have nz : (p:G) ≠ 0 := by exact_mod_cast hp.ne_zero
+  have nu : ¬ IsUnit (p:G) := fun u => hp.ne_one
+    (Nat.eq_one_of_mul_eq_one_left (by simpa [normCast,sq] using unit.mpr u : p*p=1))
+  obtain ⟨z,irr,b,e⟩ := WfDvdMonoid.exists_irreducible_factor nu nz
+  have nb : ¬ IsUnit b := by
+    intro u
+    apply h
+    rw [e]
+    exact (associated_mul_unit_right z b u).prime irr.prime
+  have eq : N z * N b = p^2 := by rw [← normMul,← e,normCast]
+  have hz := ((hp.mul_eq_prime_sq_iff (mt unit.mp irr.not_isUnit) (mt unit.mp nb)).mp eq).1
+  exact Or.inr ⟨z,irr.prime,hz,by rw [← conjugate,hz]⟩
 
 end Arche.Gauss

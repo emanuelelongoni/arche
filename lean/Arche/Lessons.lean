@@ -593,3 +593,7 @@ import Arche.Lessons.Primes.EulerProduct
 import Arche.Lessons.Primes.FermatDivisors
 import Arche.Lessons.Primes.Polynomials
 import Arche.Lessons.Primes.Progressions
+import Arche.Lessons.Modular.LucasCoefficients
+import Arche.Lessons.Modular.LucasColumns
+import Arche.Lessons.Modular.WolstenholmePolynomial
+import Arche.Lessons.Modular.WolstenholmeSquares

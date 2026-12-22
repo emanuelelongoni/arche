@@ -3,14 +3,38 @@ kind: witness
 cluster: homomorphisms
 status: draft
 body: |-
-  $D_4$ with $N = \langle s \rangle$ and $M = \lbrace e, r^2, s, r^2 s \rbrace$. Here $M$ has index $2$ in $D_4$, so it is normal, and $N$ has index $2$ in $M$, so it is normal in $M$. But the product of cosets is not defined: $rN = \lbrace r, rs \rbrace$, so $r$ and $rs$ name the same coset; yet $r \cdot r = r^2 \in r^2 N$, while $(rs) \cdot r = s \in N$, and $r^2 N = \lbrace r^2, r^2 s \rbrace \ne N$. No group of order less than $8$ is a witness ([[grp.cosets.false-normality-transitive]]).
+  *The witness*
 
-  *Where the argument fails.* $N$ is not normal in $G$: $r s r^{-1} = r^2 s \notin N$. Every proof of the third theorem starts from the group $G/N$, and normality of $N$ in $G$ is exactly what makes the product of cosets well defined ([[grp.cosets.false-quotient-by-any-subgroup]]).
+  $D_4$ with $N = \langle s \rangle$ and $M = \lbrace e, r^2, s, r^2 s \rbrace$. Here $M$ has index $2$ in $D_4$, so it is normal, and $N$ has index $2$ in $M$, so it is normal in $M$. But the product of cosets is not defined: $rN = \lbrace r, rs \rbrace$, so $r$ and $rs$ name the same coset; yet $r \cdot r = r^2 \in r^2 N$, while $(rs) \cdot r = s \in N$, and $r^2 N = \lbrace r^2, r^2 s \rbrace \ne N$. No group of order less than $8$ is a witness, because in none of them is there such a chain with $N$ not normal in $G$ ([[grp.cosets.false-normality-transitive.witness]]).
+
+  *Where the argument fails*
+
+  $N$ is not normal in $G$: $r s r^{-1} = r^2 s \notin N$. Every proof of the third theorem starts from the group $G/N$, and normality of $N$ in $G$ is exactly what makes the product of cosets well defined ([[grp.cosets.false-quotient-by-any-subgroup]]).
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 501
   last: 509
 refutes: grp.homs.false-third-without-normal-bottom
 references:
-- grp.cosets.false-normality-transitive
+- grp.cosets.false-normality-transitive.witness
 - grp.cosets.false-quotient-by-any-subgroup
+title: A reflection subgroup of the dihedral group of order eight
+gist: Two names of one coset of $\langle s \rangle$ in $D_4$ give products that lie in different cosets.
+parts:
+- id: witness
+  title: The witness
+  reason: It is a chain of two subgroups of index two.
+- id: failure
+  title: Where the argument fails
+  reason: The failure is at the first object the theorem forms, before any map.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The witness lists the two elements of one left coset and multiplies each by the same element.
+- atom: grp.cosets.index-two-normal
+  capability: read
+  reason: Both normalities of the chain come from index two.
+relations:
+- relation: same-idea-as
+  target: grp.cosets.false-normality-transitive.witness
+  reason: The same chain of subgroups of the dihedral group of order eight shows that normality is not transitive.

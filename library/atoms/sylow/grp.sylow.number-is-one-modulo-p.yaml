@@ -1,0 +1,55 @@
+id: grp.sylow.number-is-one-modulo-p
+kind: statement
+cluster: sylow
+status: draft
+title: The number of Sylow subgroups is 1 modulo p
+gist: However many Sylow p-subgroups a finite group has, their number leaves the remainder 1 on division
+  by p.
+body: |-
+  *The statement*
+
+  Let $G$ be a finite group, $p$ a prime, and $n_p$ the number of Sylow $p$-subgroups of $G$. Then
+
+  $$n_p \equiv 1 \pmod p .$$
+
+  *What it does not need*
+
+  This is part 2 of [[grp.sylow.counting]], stated apart because it does not need the conjugacy theorem [[grp.sylow.conjugacy]]: the set counted is the set of all Sylow $p$-subgroups, whether or not they form a single orbit under conjugation by $G$. The other two parts of [[grp.sylow.counting]], which say that $n_p$ is the index of a normaliser and divides $m$, do need it.
+parts:
+- id: statement
+  title: The statement
+- id: not-needed
+  title: What it does not need
+  reason: It is the one part of the count of Sylow subgroups that holds before they are known to be conjugate.
+source:
+  path: docs/vision/maps/orbit-sums.md
+  original: true
+references:
+- grp.sylow.conjugacy
+- grp.sylow.counting
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: The set counted is the set of maximal p-subgroups, and n_p is its size.
+relations:
+- relation: specialises
+  target: grp.fixed.sylow
+  reason: That statement also names the one Sylow p-subgroup that S fixes under conjugation; this is its
+    congruence alone.
+- relation: specialises
+  target: grp.sylow.counting
+  reason: It is the second of the three parts of that theorem, and the one that does not use conjugacy.
+- relation: uses
+  target: grp.actions.fixed-point-congruence
+  reason: The congruence is read from one fixed point of a group of p-power order on the finite set of
+    Sylow p-subgroups.
+- relation: uses
+  target: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
+  reason: A Sylow p-subgroup fixed by S is one that S normalises, and that statement puts S inside it.
+- relation: contrasts-with
+  target: grp.sylow.conjugacy
+  reason: The count modulo p holds without this theorem, while the formula for n_p as an index needs it.
+lean:
+  path: lean/Arche/Lessons/Sylow/ConjugateAndCounted.lean
+  declaration: Arche.Lessons.Sylow.ConjugateAndCounted.oneMod
+  scope: "The statement is the second assertion of the declaration, for any finite group and any prime. The first, that each Sylow subgroup fixes only itself among all of them, is proved on the way. Conjugacy is not used."

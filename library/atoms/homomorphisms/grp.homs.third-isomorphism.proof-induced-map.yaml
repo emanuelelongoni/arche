@@ -3,15 +3,23 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A of the third isomorphism theorem: the map $aN \mapsto aM$.**
+  *The idea*
 
-  *Idea.* The projection $G \to G/M$ kills $N$, so it factors through $G/N$; the induced map is onto, and its kernel is $M/N$.
+  The projection $G \to G/M$ kills $N$, so it factors through $G/N$; the induced map is onto, and its kernel is $M/N$.
 
-  *Parts 1 and 2.* Let $\pi_M : G \to G/M$, $\pi_M(a) = aM$, be the projection: a surjective homomorphism with kernel $M$ ([[grp.homs.canonical-projection]]). Since $N \subseteq M = \ker \pi_M$, the universal property of the quotient ([[grp.homs.quotient-universal-property]], part 1) gives a map $\varphi : G/N \to G/M$ with $\varphi(aN) = aM$; by part 2 of the same theorem $\varphi$ is the only such map, it is a homomorphism, its image is $\operatorname{im} \pi_M = G/M$, and its kernel is $(\ker \pi_M)/N = M/N$. A kernel is a normal subgroup ([[grp.homs.kernel-normal]]), so $M/N \trianglelefteq G/N$, which is part 1. The first isomorphism theorem ([[grp.homs.first-isomorphism]]) applied to the surjective homomorphism $\varphi$ gives the isomorphism $(G/N)/(M/N) \to G/M$, $(aN)(M/N) \mapsto \varphi(aN) = aM$. Its inverse sends $aM$ to $(aN)(M/N)$, because these two cosets correspond under it.
+  *The argument*
 
-  *Part 3.* Isomorphic groups have the same cardinality, and the order of a quotient group is the index ([[grp.cosets.quotient-group]]): $[G/N : M/N] = |(G/N)/(M/N)| = |G/M| = [G:M]$. If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $|G/M| = |G|/|M|$, $|G/N| = |G|/|N|$ and $|M/N| = |M|/|N|$.
+  Let $N \le M \le G$ be a nested pair of normal subgroups.
 
-  *Part 4.* Since $N \trianglelefteq G$ and $N \le L$, also $N \trianglelefteq L$ ([[grp.cosets.normality-is-relative]]). So $N \le K$ is a nested pair of normal subgroups of the group $L$, and parts 1 to 3, applied with $L$ in place of $G$ and $K$ in place of $M$, give the relative form. Here $L/N$ and $K/N$ are the quotient groups of $L$ and of $K$ by $N$, which are the subgroups $\pi(L)$ and $\pi(K)$ of $G/N$. $\blacksquare$
+  *Step 1.* There is a homomorphism $\varphi : G/N \to G/M$ with $\varphi(aN) = aM$; it is onto, and its kernel is $M/N$. Let $\pi_M : G \to G/M$, $\pi_M(a) = aM$, be the projection: a surjective homomorphism with kernel $M$ ([[grp.homs.canonical-projection]]). Since $N \subseteq M = \ker \pi_M$, the universal property of the quotient ([[grp.homs.quotient-universal-property]], part 1) gives a map $\varphi : G/N \to G/M$ with $\varphi(aN) = aM$; by part 2 of the same theorem $\varphi$ is the only such map, it is a homomorphism, its image is $\operatorname{im} \pi_M = G/M$, and its kernel is $(\ker \pi_M)/N = M/N$.
+
+  *Step 2.* $M/N \trianglelefteq G/N$. A kernel is a normal subgroup ([[grp.homs.kernel-normal]]), and $M/N$ is the kernel of $\varphi$ by Step 1. This is part 1.
+
+  *Step 3.* The rule $(aN)(M/N) \mapsto aM$ is an isomorphism from $(G/N)/(M/N)$ onto $G/M$, with inverse $aM \mapsto (aN)(M/N)$. The first isomorphism theorem ([[grp.homs.first-isomorphism]]) applied to the surjective homomorphism $\varphi$ gives the isomorphism $(G/N)/(M/N) \to G/M$, $(aN)(M/N) \mapsto \varphi(aN) = aM$. Its inverse sends $aM$ to $(aN)(M/N)$, because these two cosets correspond under it. With Step 1 this is part 2.
+
+  *Step 4.* $[G/N : M/N] = [G : M]$, and for finite $G$ both are computed from orders. Isomorphic groups have the same cardinality, and the order of a quotient group is the index ([[grp.cosets.quotient-group]]): $[G/N : M/N] = |(G/N)/(M/N)| = |G/M| = [G:M]$. If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $|G/M| = |G|/|M|$, $|G/N| = |G|/|N|$ and $|M/N| = |M|/|N|$. This is part 3.
+
+  *Step 5.* The relative form holds. Let $N \trianglelefteq G$ and $N \le K \le L \le G$ with $K \trianglelefteq L$. Since $N \trianglelefteq G$ and $N \le L$, also $N \trianglelefteq L$ ([[grp.cosets.normality-is-relative]]). So $N \le K$ is a nested pair of normal subgroups of the group $L$, and Steps 1 to 4, applied with $L$ in place of $G$ and $K$ in place of $M$, give the relative form. Here $L/N$ and $K/N$ are the quotient groups of $L$ and of $K$ by $N$, which are the subgroups $\pi(L)$ and $\pi(K)$ of $G/N$, where $\pi : G \to G/N$ is the projection. This is part 4. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 386
@@ -50,8 +58,8 @@ references:
 - grp.homs.quotient-universal-property
 annotations:
   uses_note:
-  - '[[grp.homs.canonical-projection]], [[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]],
-    [[grp.homs.first-isomorphism]], [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]].'
+  - '[[grp.homs.canonical-projection]], [[grp.homs.quotient-universal-property]], [[grp.homs.kernel-normal]], [[grp.homs.first-isomorphism]],
+    [[grp.cosets.quotient-group]], [[grp.cosets.lagrange]], [[grp.cosets.normality-is-relative]].'
   packaging:
   - 'Direct: a map out of a quotient, then the first isomorphism theorem.'
 requires:
@@ -77,3 +85,80 @@ requires:
 - atom: grp.cosets.normality-is-relative
   capability: apply
   reason: Restrict normality of N to the intermediate subgroup to obtain the relative form.
+title: The induced map from one quotient to the other
+gist: The projection onto $G/M$ factors through $G/N$, and the first isomorphism theorem is applied to the map it
+  induces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The map is built on $G/N$ by the universal property, so normality of $M/N$ comes out of the construction
+    and is not needed going in.
+steps:
+- id: s1
+  title: The induced map
+  output: '$\varphi : G/N \to G/M$, $\varphi(aN) = aM$, is a surjective homomorphism with kernel $M/N$.'
+- id: s2
+  title: Normal as a kernel
+  output: $M/N \trianglelefteq G/N$.
+  after:
+  - s1
+- id: s3
+  title: The first isomorphism theorem
+  output: $(aN)(M/N) \mapsto aM$ is an isomorphism $(G/N)/(M/N) \to G/M$ with inverse $aM \mapsto (aN)(M/N)$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Indices
+  output: '$[G/N : M/N] = [G:M]$; for finite $G$ the three quotient orders are ratios of orders.'
+  after:
+  - s3
+- id: s5
+  title: The relative form
+  output: For $N \le K \le L \le G$ with $N \trianglelefteq G$ and $K \trianglelefteq L$, the conclusions of s2
+    to s4 hold for $K \le L$.
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: N is a normal subgroup of G
+  used_in:
+  - s1
+  - s4
+  - s5
+  note: s1 forms the group G/N and applies the universal property of its projection; s4 reads the order of G/N as
+    an index; s5 restricts the normality of N to L.
+- hypothesis: M is a normal subgroup of G
+  used_in:
+  - s1
+  - s4
+  note: s1 uses the projection onto the group G/M; s4 reads the order of G/M as the index of M. That M/N is normal
+    is a conclusion (s2), not an input.
+- hypothesis: N is contained in M
+  used_in:
+  - s1
+  - s4
+  note: s1 needs N inside the kernel M of the projection for the map on G/N to exist; s4 uses the quotient M/N.
+- hypothesis: 'For part 4: N ≤ K ≤ L ≤ G and K is normal in L'
+  used_in:
+  - s5
+techniques:
+- atom: tech.factor-through-the-quotient
+  citation: The projection onto G/M contains N in its kernel, so it induces a map on G/N.
+  span:
+  - s1
+- atom: tech.show-normal-as-a-kernel
+  citation: M/N is normal because it is the kernel of the induced map.
+  span:
+  - s2
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: The quotient of G/N by M/N is identified from a surjection out of G/N with that kernel.
+  span:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/ThirdTheoremRoutes.lean
+  declaration: Arche.Lessons.Homomorphisms.ThirdTheoremRoutes.byInducedMap
+  scope: "Induced map by quotient descent, the only map of sets with its rule on representatives, normality by its kernel, first isomorphism, both representative rules, cardinal equality, finite ratios and repetition inside L, where L/N and K/N are formed from L and not as subgroups of G/N."

@@ -2,13 +2,14 @@ id: grp.order.transversal
 kind: definition
 cluster: order
 status: draft
+title: Transversal of an equivalence relation
+gist: Names a set of representatives, one from each class, and points to the statement that such a set is the same thing as a right inverse of the projection.
 body: |-
-  **Definition and proposition (transversal).** A *transversal* of $\sim$ is a subset $T \subseteq X$ that meets each class in exactly one element. Two formulations are equivalent:
+  Let $\sim$ be an equivalence relation on a set $X$, with projection $\pi : X \to X/{\sim}$ ([[grp.order.quotient-set]]). A *transversal* of $\sim$ is a subset $T \subseteq X$ that meets each class in exactly one element.
 
-  - (i) $T$ meets every class of $\sim$ in exactly one element;
-  - (ii) $T = s(X/{\sim})$ for some right inverse $s$ of the projection, that is a map $s : X/{\sim} \to X$ with $\pi \circ s = \mathrm{id}$.
+  A transversal carries the same information as a right inverse of the projection: the transversals are exactly the images $s(X/{\sim})$ of the maps $s : X/{\sim} \to X$ with $\pi \circ s = \mathrm{id}$. The right inverse is then determined by $T$, and $\pi$ restricted to $T$ is a bijection $T \to X/{\sim}$. This is the statement [[grp.order.transversal-section-correspondence]], which sets the two formulations side by side.
 
-  The right inverse in (ii) is then determined by $T$, and $\pi$ restricted to $T$ is a bijection $T \to X/{\sim}$. A transversal of "same left coset of $H$" in a group is a *left transversal* of $H$ ([[grp.cosets.transversal]]). That every equivalence relation has a transversal is one form of the axiom of choice ([[grp.order.choice-formulations]]); when there are finitely many classes, or when the classes come with a rule for picking an element (the least non-negative integer in a residue class), no choice is needed.
+  A transversal of "same left coset of $H$" in a group is a *left transversal* of $H$ ([[grp.cosets.transversal]]). That every equivalence relation has a transversal is one form of the axiom of choice ([[grp.order.choice-formulations]]); when there are finitely many classes, or when the classes come with a rule for picking an element (the least non-negative integer in a residue class), no choice is needed.
 source:
   path: lessons/groups/order/03-well-defined-map.md
   first: 151
@@ -16,3 +17,19 @@ source:
 references:
 - grp.cosets.transversal
 - grp.order.choice-formulations
+- grp.order.quotient-set
+- grp.order.transversal-section-correspondence
+requires:
+- atom: grp.order.quotient-set
+  capability: read
+  reason: A transversal is defined by how a subset meets the classes, and its second description is a right inverse of the projection onto the set of classes.
+relations:
+- relation: illuminates
+  target: grp.order.transversal-section-correspondence
+  reason: That statement is the proposition this definition used to carry; it says that a set meets every
+    class exactly once if and only if it is the image of a right inverse of the projection, and that the
+    right inverse is then unique.
+- relation: generalises
+  target: grp.cosets.transversal
+  reason: A left transversal of a subgroup H is a transversal of the equivalence relation whose classes are
+    the left cosets of H.

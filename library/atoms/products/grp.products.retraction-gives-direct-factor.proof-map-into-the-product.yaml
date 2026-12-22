@@ -2,12 +2,25 @@ id: grp.products.retraction-gives-direct-factor.proof-map-into-the-product
 kind: proof
 cluster: products
 status: draft
+title: Mapping the group into $N \times G/N$
+gist: The retraction and the quotient map are the two coordinates of an isomorphism onto a direct product,
+  and the factors of the product are pulled back.
 body: |-
-  **Proof of [[grp.products.retraction-onto-normal-subgroup-product]]: map $G$ into $N \times G/N$.**
+  *The idea*
 
-  *Idea.* A retraction and the quotient map are two homomorphisms out of $G$; together they give a homomorphism into the product, and it is an isomorphism.
+  A retraction and the quotient map are two homomorphisms out of $G$; together they give a homomorphism into the product, and it is an isomorphism.
 
-  Let $r$ be a retraction and define $\theta : G \to N \times G/N$ by $\theta(g) = (r(g), gN)$. Both coordinates are homomorphisms, the second because $N$ is normal, so $\theta$ is a homomorphism. If $\theta(g)$ is the identity then $g \in N$ and $g = r(g) = e$; so $\theta$ is injective. Given $(n, xN)$, put $g = n\, r(x)^{-1} x$. Then $r(g) = n\, r(x)^{-1} r(x) = n$, and $gN = xN$ because $g = (n\, r(x)^{-1})\, x \in Nx = xN$. So $\theta$ is surjective, hence an isomorphism. In $N \times G/N$ the subgroups $N \times \lbrace N \rbrace$ and $\lbrace e \rbrace \times G/N$ are normal, meet only in the identity and together give the whole product ([[grp.products.factors-in-product]]). Their preimages under $\theta$ are $N$ (since $\theta(n) = (n, N)$, and $\theta(g) \in N \times \lbrace N \rbrace$ forces $g \in N$) and $\ker r$. An isomorphism carries these three properties back, so $G$ is the internal direct product of $N$ and $\ker r$. $\blacksquare$
+  *The argument*
+
+  Let $r$ be a retraction and define $\theta : G \to N \times G/N$ by $\theta(g) = (r(g), gN)$.
+
+  *Step 1.* $\theta$ is a homomorphism. Both coordinates are homomorphisms, the second because $N$ is normal, so $\theta$ is a homomorphism.
+
+  *Step 2.* $\theta$ is injective. If $\theta(g)$ is the identity then $g \in N$ and $g = r(g) = e$; so $\theta$ is injective.
+
+  *Step 3.* $\theta$ is surjective, hence an isomorphism. Given $(n, xN)$, put $g = n\, r(x)^{-1} x$. Then $r(g) = n\, r(x)^{-1} r(x) = n$, and $gN = xN$ because $g = (n\, r(x)^{-1})\, x \in Nx = xN$. So $\theta$ is surjective, hence an isomorphism.
+
+  *Step 4.* $G$ is the internal direct product of $N$ and $\ker r$. In $N \times G/N$ the subgroups $N \times \lbrace N \rbrace$ and $\lbrace e \rbrace \times G/N$ are normal, meet only in the identity and together give the whole product ([[grp.products.factors-in-product]]). Their preimages under $\theta$ are $N$ (since $\theta(n) = (n, N)$, and $\theta(g) \in N \times \lbrace N \rbrace$ forces $g \in N$) and $\ker r$. An isomorphism carries these three properties back, so $G$ is the internal direct product of $N$ and $\ker r$. $\blacksquare$
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 349
@@ -53,3 +66,65 @@ requires:
 - atom: grp.products.factors-in-product
   capability: apply
   reason: Pull the factor decomposition of the product back along the isomorphism.
+- atom: grp.products.retraction-onto-subgroup
+  capability: state
+  reason: The first coordinate of $\theta$ is a retraction, and Steps 2 to 4 use that it fixes every element
+    of $N$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The isomorphism is established first, in three steps, and the two subgroups are found only afterwards
+    as preimages.
+steps:
+- id: s1
+  title: A homomorphism
+  output: $\theta(g) = (r(g), gN)$ is a homomorphism $G \to N \times G/N$.
+- id: s2
+  title: Injective
+  output: $\theta$ is injective.
+  after:
+  - s1
+- id: s3
+  title: Surjective
+  output: $\theta$ is surjective, hence an isomorphism.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Pull back the factors
+  output: $G$ is the internal direct product of $N$ and $\ker r$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $N$ is normal in $G$
+  used_in:
+  - s1
+  - s3
+  - s4
+  note: s1 needs the quotient group $G/N$ and its projection; s3 uses $Nx = xN$; s4 pulls back subgroups
+    of $N \times G/N$.
+- hypothesis: '$r : G \to N$ is a homomorphism'
+  used_in:
+  - s1
+  - s3
+  note: s3 applies $r$ to a product of three elements.
+- hypothesis: $r(n) = n$ for every $n \in N$
+  used_in:
+  - s2
+  - s3
+  - s4
+  note: s2 uses $g = r(g)$ for $g \in N$; s3 uses $r(n) = n$ and $r(r(x)) = r(x)$; s4 uses $\theta(n)
+    = (n, N)$.
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: Steps 1 and 2 give the map by its two components and find its kernel as the intersection of
+    their kernels, $\ker r$ and $N$.
+  span:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Products/DirectFactorRoutes.lean
+  declaration: Arche.Lessons.Products.DirectFactorRoutes.quotientRoute
+  scope: "Steps 1–4 prove the retraction and quotient map is an isomorphism and pull back the two factors to the subgroup and kernel. This is the forward implication from a retraction only."

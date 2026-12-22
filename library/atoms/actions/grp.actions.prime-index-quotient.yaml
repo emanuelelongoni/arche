@@ -2,12 +2,24 @@ id: grp.actions.prime-index-quotient
 kind: statement
 cluster: actions
 status: draft
-body: Let H have prime index p in G and let N be its core. The coset action identifies G/N with a transitive
-  subgroup of Sₚ of order p times a divisor of (p−1)!. The order equals p exactly when H is normal.
+body: |-
+  Let $H$ be a subgroup of a group $G$ whose index is a prime $p$, and let $N = \operatorname{core}_G(H)$ be its core. The action of $G$ on the $p$ left cosets of $H$, once the cosets are numbered, identifies $G/N$ with a transitive subgroup of $S_p$ whose order is $p$ times a divisor of $(p-1)!$. The order equals $p$ exactly when $H$ is normal in $G$.
+
+  The group $G$ need not be finite. Nothing in the statement uses that $p$ is prime: it holds with any finite index $n$ in place of $p$, and is [[grp.actions.n-factorial]] read for the image of the action. It is stated for a prime because of what the factor says then: a divisor of $(p-1)!$ has only prime factors smaller than $p$, so the order of the image is $p$ times a number built from smaller primes.
 source:
   path: migration/source/blueprint/grp.actions.yaml
-references: []
+references:
+- grp.actions.n-factorial
 requires:
 - atom: grp.actions.n-factorial
   reason: The core and the quotient are those of the coset action.
   capability: read
+- atom: grp.permutations.symmetric-group
+  capability: read
+  reason: The image of the action is a subgroup of the group of permutations of $p$ points.
+title: The quotient by the core at prime index
+gist: For a subgroup of prime index $p$ the group acts on the cosets as a transitive subgroup of $S_p$ of order $p$ times a divisor of $(p-1)!$, and that factor is $1$ exactly for a normal subgroup.
+relations:
+- relation: specialises
+  target: grp.actions.n-factorial
+  reason: It is that theorem for a prime index, read as a description of the order of the image of the coset action.

@@ -1,0 +1,29 @@
+id: dev.grp.actions.coset-spaces.conjugate-subgroups.check-08
+development: dev.grp.actions.coset-spaces.conjugate-subgroups
+about:
+  atom: grp.actions.false-transitive-action-of-every-divisor-size.witness
+capability: apply
+form: choice
+question: |-
+  The alternating group $A_4$ has order $12$. It contains the subgroups $\langle (1\,2)(3\,4) \rangle$ of order $2$, $\langle (1\,2\,3) \rangle$ of order $3$ and $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ of order $4$. Select every number $d$ for which $A_4$ has a transitive action on $d$ points.
+choice:
+  multiple: true
+  options:
+  - '$1$'
+  - '$2$'
+  - '$3$'
+  - '$4$'
+  - '$6$'
+  - '$12$'
+  answer: [0, 2, 3, 4, 5]
+explanation: |-
+  The action on the cosets of a subgroup $L$ is transitive and has $[A_4 : L]$ points. The subgroups $A_4$, $V$, $\langle (1\,2\,3) \rangle$, $\langle (1\,2)(3\,4) \rangle$ and $\lbrace e \rbrace$ have orders $12$, $4$, $3$, $2$, $1$ and so indices $1$, $3$, $4$, $6$, $12$.
+
+  A transitive action on $2$ points would be isomorphic to the action on the cosets of a subgroup of index $2$, that is, of order $6$, and $A_4$ has no subgroup of order $6$.
+lean:
+  path: lean/Arche/Developments/ActionsCosetSpacesConjugateSubgroups/Check08.lean
+  declaration: Arche.Developments.ActionsCosetSpacesConjugateSubgroups.Check08.certificate
+  scope: "Constructs transitive A₄ actions of sizes 1, 3, 4, 6 and 12. Excludes size 2 by showing every index-two subgroup would contain every three-cycle."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

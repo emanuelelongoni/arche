@@ -2,12 +2,35 @@ id: tech.split-with-a-section.false-abstractly-split-means-split
 kind: refuted-claim
 cluster: techniques
 status: draft
+title: An abstract semidirect decomposition does not split the given map
+gist: Refutes the step from an isomorphism of the group with some semidirect product of the kernel by the quotient to a section of the quotient map one started with.
 body: |-
-  **False: "if $G$ is isomorphic to a semidirect product $N \rtimes (G/N)$ for some action, then the quotient map $G \to G/N$ splits."**
+  *The false claim*
 
-  *Why it is tempting.* A semidirect product $N \rtimes Q$ splits over its copy of $N$, and an isomorphism seems to carry that splitting over to $G$.
+  If $G$ is isomorphic to a semidirect product $N \rtimes (G/N)$ for some action, then the quotient map $G \to G/N$ splits.
+
+  *Why it is tempting*
+
+  A semidirect product $N \rtimes Q$ splits over its copy of $N$, and an isomorphism seems to carry that splitting over to $G$.
 source:
   path: lessons/techniques/split-with-a-section.md
   first: 188
   last: 202
 references: []
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The semidirect product does split; what is overlooked is where the isomorphism sends the given normal subgroup.
+requires:
+- atom: tech.split-with-a-section
+  capability: read
+  reason: That method builds a section of a given map; the claim would replace it by a comparison of groups up to isomorphism.
+- atom: grp.products.complement
+  capability: state
+  reason: The quotient map splits exactly when the given $N$ has a complement, and the claim infers this from a complement of another copy of $N$.
+relations:
+- relation: contrasts-with
+  target: tech.split-with-a-section
+  reason: The method produces a section of the given quotient map; the claim starts from an isomorphism that need not carry the given normal subgroup to the normal factor of the semidirect product.

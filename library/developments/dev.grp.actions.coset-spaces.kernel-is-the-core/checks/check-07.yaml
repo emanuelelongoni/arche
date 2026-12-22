@@ -1,0 +1,32 @@
+id: dev.grp.actions.coset-spaces.kernel-is-the-core.check-07
+development: dev.grp.actions.coset-spaces.kernel-is-the-core
+about:
+  atom: grp.actions.kernel-of-transitive-action
+capability: explain
+form: choice
+question: |-
+  For an action of $G$ with kernel $K$, the theorem gives $K \subseteq \operatorname{core}_G(G_x)$ for every point $x$. Select every action below in which, for at least one point $x$, the kernel is not the whole of $\operatorname{core}_G(G_x)$. Here $C_2 = \lbrace e, t \rbrace$ is a group of order $2$.
+choice:
+  multiple: true
+  options:
+  - "$S_3$ acting on $\\lbrace 1, 2, 3 \\rbrace$ by $\\sigma \\cdot i = \\sigma(i)$"
+  - "$S_3$ acting on $\\lbrace 1, 2, 3, 4 \\rbrace$, permuting $1, 2, 3$ and fixing $4$"
+  - "$D_4$ acting on the four corners of the square"
+  - "$C_2$ acting on $\\lbrace 1, 2, 3 \\rbrace$, with $t$ exchanging $1$ and $2$ and fixing $3$"
+  - "$C_2$ acting on $\\lbrace 1, 2 \\rbrace$, with $t$ fixing both points"
+  answer: [1, 3]
+explanation: |-
+  The first and third actions are transitive: $(1\,2)$ and $(1\,3)$ carry $1$ to $2$ and to $3$, and the quarter turn carries each corner to the next. In a transitive action the kernel is the core of the stabiliser of every point, so neither is an answer.
+
+  The second is the example in the theorem: the kernel is trivial, and the stabiliser of $4$ is $S_3$, which is its own core.
+
+  In the fourth, $t$ moves $1$, so the kernel is $\lbrace e \rbrace$. The stabiliser of $3$ is $C_2$, and the core of the whole group is the whole group. So the kernel is smaller than $\operatorname{core}(G_3)$. At the points $1$ and $2$ the stabiliser is trivial and the kernel equals its core; the question asks for one point only.
+
+  The fifth is not transitive, and yet it is not an answer: every element fixes both points, so the kernel is $C_2$, each stabiliser is $C_2$, and each core is $C_2$. Without transitivity the kernel can be smaller than the core of a stabiliser, and it does not have to be.
+lean:
+  path: lean/Arche/Developments/ActionsCosetSpacesKernelIsTheCore/Check07.lean
+  declaration: Arche.Developments.ActionsCosetSpacesKernelIsTheCore.Check07.certificate
+  scope: "Tests all five options for a point and an element outside the kernel fixing every translate of that point, the core membership test. The trivial action lists both elements by their identical images. Uses the explicit permutation enumerations in the text, without a separate proof that they exhaust the abstract groups."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -2,12 +2,32 @@ id: grp.extensions.false-every-extension-splits
 kind: refuted-claim
 cluster: extensions
 status: draft
+title: Not every extension splits
+gist: A section of the quotient map always exists as a map of sets and need not exist as a homomorphism.
 body: |-
-  **False: "every extension splits."**
+  *The false claim*
 
-  *Why it is tempting.* Each coset of $N$ has elements, and one can always choose one from each; it is easy to forget that the choice must also respect multiplication.
+  Every extension splits.
+
+  *Why it is tempting*
+
+  Each coset of $N$ has elements, and one can always choose one from each; it is easy to forget that the choice must also respect multiplication.
 source:
   path: lessons/groups/extensions/02-split-extensions.md
   first: 259
   last: 267
 references: []
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: A choice of one element from each coset is a section, and the claim overlooks that a splitting must be a homomorphism.
+requires:
+- atom: grp.extensions.split-extension
+  capability: state
+  reason: The claim asserts that every extension satisfies that definition.
+relations:
+- relation: equivalent-to
+  target: grp.products.false-quotient-lifts-to-subgroup
+  reason: An extension of Q by N with middle group G splits exactly when the image of N has a complement in G ([[grp.extensions.split-iff-complement]]), and every normal subgroup N of G gives the extension 1 → N → G → G/N → 1; so the two claims assert the same thing.

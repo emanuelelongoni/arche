@@ -3,12 +3,16 @@ kind: example
 cluster: homomorphisms
 status: draft
 body: |-
-  **Example (the diamond in $\mathbb{Z}$ gives $\gcd \cdot \operatorname{lcm} = ab$).** Let $a, b$ be positive integers. Every subgroup of $\mathbb{Z}$ is $c\mathbb{Z}$ for a unique $c \ge 0$ ([[grp.foundations.subgroups-of-cyclic]]).
+  *The sum and the intersection*
+
+  Let $a, b$ be positive integers. Every subgroup of $\mathbb{Z}$ is $c\mathbb{Z}$ for a unique $c \ge 0$ ([[grp.foundations.subgroups-of-cyclic]]).
 
   - $a\mathbb{Z} + b\mathbb{Z}$ is a subgroup, say $d\mathbb{Z}$ with $d > 0$. It contains $a$ and $b$, so $d$ divides both. Any common divisor of $a$ and $b$ divides every $ax + by$, in particular $d$. So $d = \gcd(a, b)$.
   - $a\mathbb{Z} \cap b\mathbb{Z}$ is a subgroup, say $m\mathbb{Z}$ with $m > 0$ (it contains $ab$). Its elements are the common multiples of $a$ and $b$, and each of them is a multiple of $m$. So $m = \operatorname{lcm}(a, b)$.
 
-  Every subgroup of $\mathbb{Z}$ is normal, so the theorem applies with $H = a\mathbb{Z}$ and $N = b\mathbb{Z}$:
+  *The two quotients*
+
+  Every subgroup of $\mathbb{Z}$ is normal, so the second isomorphism theorem ([[grp.homs.second-isomorphism]]) applies with $H = a\mathbb{Z}$ and $N = b\mathbb{Z}$:
 
   $$d\mathbb{Z}/b\mathbb{Z} \;\cong\; a\mathbb{Z}/m\mathbb{Z} .$$
 
@@ -23,3 +27,25 @@ source:
   last: 343
 references:
 - grp.foundations.subgroups-of-cyclic
+- grp.homs.second-isomorphism
+title: The diamond in the integers and the product of gcd and lcm
+gist: Applied to $a\mathbb{Z}$ and $b\mathbb{Z}$, the second isomorphism theorem compares two finite cyclic quotients,
+  and their orders give $\gcd(a,b)\operatorname{lcm}(a,b) = ab$.
+parts:
+- id: lattice
+  title: The sum and the intersection
+  reason: In the integers the product $HN$ and the intersection are the gcd and the lcm.
+- id: quotients
+  title: The two quotients
+  reason: Only the orders of the two isomorphic groups are used.
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: apply
+  reason: Part 4 is applied to two subgroups of the integers, in additive notation.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: Each subgroup of the integers is named by its non-negative generator.
+relations:
+- relation: illuminates
+  target: grp.homs.second-isomorphism
+  reason: It is the theorem for H = aZ and N = bZ in Z, where HN is the sum of the two subgroups.

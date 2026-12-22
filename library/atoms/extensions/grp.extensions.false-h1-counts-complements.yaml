@@ -2,12 +2,31 @@ id: grp.extensions.false-h1-counts-complements
 kind: refuted-claim
 cluster: extensions
 status: draft
+title: The first cohomology group counts the complements (false)
+gist: The order of $H^1$ is the number of conjugacy classes of complements of an abelian normal subgroup and not the number of complements, which the tempting reading confuses.
 body: |-
-  **False: "an abelian normal subgroup with a complement has $|H^1(Q, A)|$ complements."**
+  *The false claim*
 
-  *Why it is tempting.* $H^1$ is "the" invariant of complements, and when the action of $Q$ is trivial, $B^1 = 0$ and the count is right.
+  An abelian normal subgroup $A$ with a complement, and quotient $Q$, has $|H^1(Q, A)|$ complements.
+
+  *Why it is tempting*
+
+  $H^1$ is "the" invariant of complements, and when the action of $Q$ is trivial, $B^1 = 0$ and the count is right.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: For a trivial action the classes of complements are single complements, so the two counts agree.
 source:
   path: lessons/groups/extensions/05-derivations-and-schur-zassenhaus.md
   first: 448
   last: 456
 references: []
+requires:
+- atom: grp.extensions.derivation
+  capability: read
+  reason: The claim is stated with the groups $Z^1$, $B^1$ and $H^1$ defined there.
+- atom: grp.extensions.complements-and-h1
+  capability: read
+  reason: The claim misreads its conclusion, which matches $H^1$ with classes of complements and $Z^1$ with complements.

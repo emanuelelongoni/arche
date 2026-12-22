@@ -3,9 +3,13 @@ kind: example
 cluster: techniques
 status: draft
 body: |-
-  **Index $p$, with the arithmetic in view.** *Serves* [[grp.actions.smallest-prime-index]].
+  *The arithmetic*
 
-  Let $[G : H] = p$ and let $\varphi \colon G \to S_p$ come from the action on the cosets of $H$; its kernel $N$ lies in $H$. The order of $G/N$ divides $\gcd(|G|, p!)$, which is $p$ by the computation in "The move". The table shows the corresponding gcd for a few orders, writing $\ell$ for the prime index used, which need not be the smallest prime.
+  This is the arithmetic behind [[grp.actions.smallest-prime-index]]. Let $p$ be the smallest prime dividing the order of a finite group $G$, let $[G : H] = p$ and let $\varphi \colon G \to S_p$ come from the action on the cosets of $H$; its kernel $N$ lies in $H$. The order of $G/N$ divides $\gcd(|G|, p!)$, which is $p$: the prime $p$ divides $|G|$ and divides $p!$ exactly once, and every other prime factor of $p!$ is smaller than $p$ and so does not divide $|G|$.
+
+  *The table*
+
+  The table shows the corresponding gcd for a few orders, writing $\ell$ for the prime index used, which need not be the smallest prime.
 
   | $\lvert G \rvert$ | prime $\ell$ used | smallest prime? | $\gcd(\lvert G \rvert, \ell!)$ | conclusion |
   |---|---|---|---|---|
@@ -15,10 +19,42 @@ body: |-
   | $48$ | $3$ | no | $6$ | nothing: $G/N$ may have order $6$ |
   | $20$ | $5$ | no | $20$ | nothing: $G/N$ may be all of $G$ |
 
-  The last two rows have witnesses. In $S_4 \times C_2$, of order $48$, the subgroup $D_4 \times C_2$ has index $3$ and is not normal. In $F_{20}$ each subgroup of order $4$ has index $5$ and is not normal, since there are five of them (Exercise 2).
+  *Witnesses for the last two rows*
+
+  In $S_4 \times C_2$, of order $48$, the subgroup $D_4 \times C_2$ has index $3$ and is not normal. In $F_{20}$ ([[grp.zoo.f20]]) each subgroup of order $4$ has index $5$ and is not normal. There are five of them, the stabilisers of the five points on which $F_{20}$ acts ([[grp.zoo.f20-data-sheet]]); the translations carry any point to any other, so the five are conjugate to one another ([[grp.actions.stabilisers-conjugate]]).
 source:
   path: lessons/techniques/use-the-smallest-prime-divisor.md
   first: 125
   last: 139
 references:
 - grp.actions.smallest-prime-index
+- grp.actions.stabilisers-conjugate
+- grp.zoo.f20
+- grp.zoo.f20-data-sheet
+title: Index p, with the arithmetic in view
+gist: 'A table of $\gcd(|G|, \ell!)$ for five orders: the prime index $\ell$ forces normality when it
+  is the smallest prime dividing $|G|$, and the gcd decides nothing in the two rows where it is not.'
+parts:
+- id: arithmetic
+  title: The arithmetic
+- id: table
+  title: The table
+- id: witnesses
+  title: Witnesses for the last two rows
+  reason: Each row marked nothing has a subgroup of that index that is not normal.
+requires:
+- atom: grp.zoo.f20
+  capability: read
+  reason: The witness of order 20 is that group; its subgroups of order 4 are named without being constructed.
+- atom: grp.zoo.f20-data-sheet
+  capability: read
+  reason: It lists the five subgroups of order 4 and says that they are the stabilisers of the five points.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: It makes those five stabilisers conjugate, since they belong to points of one orbit, so none is
+    normal.
+relations:
+- relation: illuminates
+  target: grp.actions.smallest-prime-index
+  reason: 'The example serves that theorem: it shows the greatest common divisor of the order with p!
+    collapsing to p exactly when p is the smallest prime.'

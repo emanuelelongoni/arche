@@ -1,0 +1,22 @@
+id: dev.grp.actions.coset-spaces.conjugate-subgroups.check-05
+development: dev.grp.actions.coset-spaces.conjugate-subgroups
+about:
+  atom: grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers
+capability: reconstruct
+form: locate
+question: |-
+  Here is the proof, step by step. Select every step that cites the theorem that a transitive action is isomorphic to the action on the cosets of a point stabiliser.
+locate:
+  proof: grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers
+  answer: [s4, s5]
+explanation: |-
+  Step 4 cites it to replace the transitive actions $X$ and $Y$ by the coset spaces $G/G_x$ and $G/G_y$, to which Steps 1 and 3 apply. Step 5 cites it to show that every isomorphism class of transitive actions contains some $G/H$, which is the surjectivity of the rule.
+
+  Steps 1, 2 and 3 concern two coset spaces from the outset. Step 1 cites a different fact, the stabilisers of the points of a coset space. Step 6 cites only Steps 3 and 5.
+lean:
+  path: lean/Arche/Developments/ActionsCosetSpacesConjugateSubgroups/Check05.lean
+  declaration: Arche.Developments.ActionsCosetSpacesConjugateSubgroups.Check05.certificate
+  scope: "Proves the reduction of action isomorphism to the two stabiliser quotients and surjectivity onto action classes. Point sets lie in the group's universe. Which steps cite the theorem is a textual judgement outside Lean."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

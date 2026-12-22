@@ -2,8 +2,16 @@ id: grp.cosets.core
 kind: statement
 cluster: cosets
 status: draft
-body: For a subgroup H of G, its core in G is the intersection of all conjugates gHg⁻¹ for g in G. It
-  is the largest normal subgroup of G contained in H.
+body: |-
+  *The definition*
+
+  Let $H$ be a subgroup of a group $G$. The *core* of $H$ in $G$ is the intersection of all the conjugates of $H$:
+
+  $$\operatorname{core}_G(H) = \bigcap_{g \in G} gHg^{-1} .$$
+
+  *The largest normal subgroup inside*
+
+  Let $H$ be a subgroup of a group $G$. Then $\operatorname{core}_G(H)$ is a normal subgroup of $G$, it is contained in $H$, and it contains every normal subgroup of $G$ that is contained in $H$. So it is the largest normal subgroup of $G$ contained in $H$.
 source:
   path: lessons/techniques/define-the-smallest-such-object.md
   first: 134
@@ -16,3 +24,13 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: read
   reason: The universal property quantifies over normal subgroups of G.
+title: The core of a subgroup
+gist: Intersecting all the conjugates of a subgroup leaves the largest normal subgroup of the whole group
+  that lies inside it.
+parts:
+- id: definition
+  title: The definition
+  reason: The core is given from the inside, as an intersection, before anything is claimed about it.
+- id: largest
+  title: The largest normal subgroup inside
+  reason: This is the property by which the core is recognised when no conjugate has been computed.

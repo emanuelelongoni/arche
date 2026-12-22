@@ -3,17 +3,21 @@ kind: proof
 cluster: permutations
 status: draft
 body: |-
-  **Proof B of Cayley's theorem: right translation by inverses.**
+  *The idea*
 
-  *Idea.* Do the same on the other side, with $\rho(g)(x) = xg^{-1}$; the inverse makes the order of products come out right.
+  Do the same on the other side, with $\rho(g)(x) = xg^{-1}$; the inverse makes the order of products come out right.
 
-  *$\rho(g)$ is a permutation.* $\rho(g)\rho(g^{-1})(x) = (xg)g^{-1} = x$ and $\rho(g^{-1})\rho(g)(x) = (xg^{-1})g = x$.
+  *The argument*
 
-  *$\rho$ is a homomorphism.* $\rho(gh)(x) = x(gh)^{-1} = x h^{-1} g^{-1} = \rho(g)(x h^{-1}) = \rho(g)(\rho(h)(x))$, using $(gh)^{-1} = h^{-1}g^{-1}$ and associativity. So $\rho(gh) = \rho(g)\rho(h)$.
+  *Step 1.* $\rho(g)$ is a permutation of $G$. $\rho(g)\rho(g^{-1})(x) = (xg)g^{-1} = x$ and $\rho(g^{-1})\rho(g)(x) = (xg^{-1})g = x$.
 
-  *$\rho$ is injective.* $\rho(g)(e) = g^{-1}$, so $\rho(g) = \rho(h)$ gives $g^{-1} = h^{-1}$ and $g = h$.
+  *Step 2.* $\rho$ is a homomorphism. $\rho(gh)(x) = x(gh)^{-1} = x h^{-1} g^{-1} = \rho(g)(x h^{-1}) = \rho(g)(\rho(h)(x))$, using $(gh)^{-1} = h^{-1}g^{-1}$ and associativity. So $\rho(gh) = \rho(g)\rho(h)$.
 
-  So $G \cong \rho(G) \le \mathrm{Sym}(G)$, and relabelling a finite $G$ by $1,\dots,n$ gives the corresponding subgroup of $S_n$. To recover the stated left representation, put $\iota(x)=x^{-1}$. Then $\iota\rho(g)\iota^{-1}(x)=(x^{-1}g^{-1})^{-1}=gx$, so $\lambda$ too is an injective homomorphism.
+  *Step 3.* $\rho$ is injective. $\rho(g)(e) = g^{-1}$, so $\rho(g) = \rho(h)$ gives $g^{-1} = h^{-1}$ and $g = h$.
+
+  *Step 4.* $G$ is isomorphic to a group of permutations, and to a subgroup of $S_n$ when it has finite order $n$. By Steps 1 to 3, $G \cong \rho(G) \le \mathrm{Sym}(G)$, and relabelling a finite $G$ by $1,\dots,n$ gives the corresponding subgroup of $S_n$ ([[grp.permutations.sym-depends-only-on-cardinality]]).
+
+  *Step 5.* $\lambda$ is an injective homomorphism. To recover the stated left representation, put $\iota(x)=x^{-1}$. Then $\iota\rho(g)\iota^{-1}(x)=(x^{-1}g^{-1})^{-1}=gx$, so $\lambda$ too is an injective homomorphism. $\blacksquare$
 source:
   path: lessons/groups/permutations/07-cayley.md
   first: 217
@@ -28,6 +32,7 @@ scope_review: reconciled
 references:
 - grp.foundations.group
 - grp.homs.homomorphism
+- grp.permutations.sym-depends-only-on-cardinality
 annotations:
   uses_note:
   - '[[grp.foundations.group]], [[grp.homs.homomorphism]].'
@@ -40,6 +45,73 @@ requires:
 - atom: grp.foundations.group
   capability: apply
   reason: Use the reversed order of factors when inverting a product and the bijectivity of inversion.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image ρ(G) is a subgroup of Sym(G), and so is its copy in Sₙ.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: An injective homomorphism is an isomorphism onto its image, which gives G ≅ ρ(G).
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Following ρ by the relabelling, or by conjugation with inversion, gives a homomorphism that
+    is again injective.
 - atom: grp.permutations.sym-depends-only-on-cardinality
   capability: apply
   reason: Transport the regular image to the symmetric group on n named labels.
+title: Right translation by inverses
+gist: The same embedding made on the other side, where each element must be inverted for products to keep
+  their order; inversion of the points carries it back to left multiplication.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It repeats the three checks for the right translations and then returns to the left ones, about
+    which the theorem is stated.
+steps:
+- id: s1
+  title: A permutation
+  output: ρ(g⁻¹) is a two-sided inverse of ρ(g), so ρ(g) ∈ Sym(G).
+- id: s2
+  title: A homomorphism
+  output: ρ(gh) = ρ(g)ρ(h).
+  after:
+  - s1
+- id: s3
+  title: Injective
+  output: ρ(g)(e) = g⁻¹, so ρ is injective.
+  after:
+  - s1
+- id: s4
+  title: The image
+  output: G ≅ ρ(G) ≤ Sym(G), and a group of finite order n is isomorphic to a subgroup of Sₙ.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Back to the left
+  output: λ(g) = ιρ(g)ι⁻¹ with ι(x) = x⁻¹, so λ is an injective homomorphism.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+  note: Associativity and inverses in s1; the inverse of a product, and associativity, in s2; the identity
+    element in s3; in s5, that the inverse of x⁻¹g⁻¹ is gx.
+- hypothesis: G has finite order n (for the last assertion only)
+  used_in:
+  - s4
+  note: Only the second half of s4, the relabelling, needs it.
+techniques:
+- atom: tech.act-on-itself-by-translation
+  citation: The group acts on its own elements, here by right multiplication by the inverse.
+  span: whole
+lean:
+  path: lean/Arche/Lessons/Permutations/CayleyRight.lean
+  declaration: Arche.Lessons.Permutations.CayleyRight.certificate
+  scope: "Steps s1–s5. Right translations by inverses, composition, evaluation at one, range isomorphism and finite relabelling, then conjugation by inversion gives the injective left representation and its image isomorphism."

@@ -3,7 +3,17 @@ kind: comparison
 cluster: homomorphisms
 status: draft
 body: |-
-  **Comparing the two proofs of [[grp.homs.complement-copies-quotient]].** [[grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor]] and [[grp.homs.complement-copies-quotient.proof-from-the-diamond]] build mutually inverse maps, $\psi : HK/K \to H$ and $\rho : H \to HK/K$, and they use the hypotheses at different steps. In [[grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor]] the map leaves a quotient. So it must be shown to be well defined, and that is where $H \cap K = \lbrace e \rbrace$ is used. The homomorphism property needs the normality of $K$, to move $k_0$ past $h_1$. In [[grp.homs.complement-copies-quotient.proof-from-the-diamond]] the map is defined on elements, so it is well defined with nothing to check, and it is a homomorphism because the projection is. The normality of $K$ was used once, to make $G/K$ a group, and $H \cap K = \lbrace e \rbrace$ is used to show injectivity. A map out of a quotient must be checked for well-definedness, while a map into a quotient that is onto and has the right kernel identifies the quotient without that check. This is the lesson of [[grp.homs.first-isomorphism]] in miniature. The ideas are the same as in the two proofs of [[grp.homs.second-isomorphism]] compared in [[grp.homs.second-isomorphism.proof-check-by-hand.comparison]]; [[grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor]] is the hand-checked route and [[grp.homs.complement-copies-quotient.proof-from-the-diamond]] the route through a surjection.
+  *Two inverse maps*
+
+  [[grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor]] and [[grp.homs.complement-copies-quotient.proof-from-the-diamond]] build mutually inverse maps, $\psi : HK/K \to H$ and $\rho : H \to HK/K$, and they use the hypotheses at different steps.
+
+  *Where each hypothesis is spent*
+
+  In [[grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor]] the map leaves a quotient. So it must be shown to be well defined, and that is where $H \cap K = \lbrace e \rbrace$ is used. The homomorphism property needs the normality of $K$, to move $k_0$ past $h_1$. In [[grp.homs.complement-copies-quotient.proof-from-the-diamond]] the map is defined on elements, so it is well defined with nothing to check, and it is a homomorphism because the projection is. The normality of $K$ was used once, to make $G/K$ a group, and $H \cap K = \lbrace e \rbrace$ is used to show injectivity. A map out of a quotient must be checked for well-definedness, while a map into a quotient that is onto and has the right kernel identifies the quotient without that check. This is what [[grp.homs.first-isomorphism]] teaches, in miniature.
+
+  *The same two routes for the second theorem*
+
+  The ideas are the same as in the two proofs of [[grp.homs.second-isomorphism]] compared in [[grp.homs.second-isomorphism.proof-check-by-hand.comparison]]; [[grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor]] is the hand-checked route and [[grp.homs.complement-copies-quotient.proof-from-the-diamond]] the route through a surjection.
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 266
@@ -12,9 +22,36 @@ source_proof_group:
 - grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor
 - grp.homs.complement-copies-quotient.proof-from-the-diamond
 references:
-- grp.homs.first-isomorphism
 - grp.homs.complement-copies-quotient
-- grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor
 - grp.homs.complement-copies-quotient.proof-from-the-diamond
+- grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor
+- grp.homs.first-isomorphism
 - grp.homs.second-isomorphism
 - grp.homs.second-isomorphism.proof-check-by-hand.comparison
+title: A map out of the quotient against a map into it
+gist: The two proofs of [[grp.homs.complement-copies-quotient]] build inverse maps and spend the two hypotheses
+  at different steps.
+compares:
+- grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor
+- grp.homs.complement-copies-quotient.proof-from-the-diamond
+parts:
+- id: maps
+  title: Two inverse maps
+- id: hypotheses
+  title: Where each hypothesis is spent
+  reason: The trivial intersection gives well-definedness in one proof and injectivity in the other.
+- id: second
+  title: The same two routes for the second theorem
+  reason: The corollary is a case of that theorem, and its two proofs are cases of that theorem's two.
+requires:
+- atom: grp.homs.complement-copies-quotient
+  capability: state
+  reason: The comparison follows the two hypotheses of the corollary through both proofs.
+- atom: grp.homs.first-isomorphism
+  capability: read
+  reason: It is named as the general form of the saving that one proof makes.
+relations:
+- relation: same-idea-as
+  target: grp.homs.second-isomorphism.proof-check-by-hand.comparison
+  reason: Both compare a map defined on cosets and checked by hand with a map defined on elements whose kernel and
+    image are computed.

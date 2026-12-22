@@ -3,7 +3,7 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Theorem (a subgroup times a normal subgroup).** Let $H \le G$ and $N \trianglelefteq G$.
+  Let $H \le G$ and $N \trianglelefteq G$.
 
   1. $hN = Nh$ for every $h \in H$, and $HN = NH$; so $HN$ is a subgroup of $G$, the join of $H$ and $N$.
   2. $N \trianglelefteq HN$.
@@ -24,13 +24,23 @@ references:
 relations:
 - relation: uses
   target: grp.cosets.product-is-subgroup
-  reason: For N normal and H any subgroup, hN = Nh for every h gives HN = NH, and the theorem then makes
-    HN a subgroup.
+  reason: For N normal and H any subgroup, hN = Nh for every h gives HN = NH, and the theorem then makes HN a subgroup.
 - relation: illuminates
   target: grp.homs.second-isomorphism
-  reason: The three facts HN is a subgroup, N is normal in HN, and H ∩ N is normal in H are exactly what
-    is needed to state that HN/N is isomorphic to H/(H ∩ N); part (a) of x.grp.cosets.normal-calculus.09 compares the two indices.
+  reason: The three facts HN is a subgroup, N is normal in HN, and H ∩ N is normal in H are exactly what is needed
+    to state that HN/N is isomorphic to H/(H ∩ N); part (a) of x.grp.cosets.normal-calculus.09 compares the two
+    indices.
 - relation: specialises
   target: grp.cosets.normalising-product
-  reason: Parts 1 and 2 are the case of that statement in which the normalised factor N is normal in all of G,
-    so every subgroup H normalises it.
+  reason: Parts 1 and 2 are the case of that statement in which the normalised factor N is normal in all of G, so
+    every subgroup H normalises it.
+title: A subgroup times a normal subgroup
+gist: The product of any subgroup with a normal subgroup is a subgroup, the normal factor stays normal in it, and
+  the intersection is normal in the other factor.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: One factor is assumed normal, and parts 2 to 4 conclude normality in three different groups.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The theorem is about the set of products of the two subgroups.

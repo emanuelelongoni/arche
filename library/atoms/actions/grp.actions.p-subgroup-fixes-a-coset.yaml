@@ -1,0 +1,61 @@
+id: grp.actions.p-subgroup-fixes-a-coset
+kind: statement
+cluster: actions
+status: draft
+title: A p-subgroup fixes a coset of a subgroup of index prime to p
+gist: A subgroup of prime power order lies in a conjugate of any subgroup whose index the prime does not
+  divide, and the cosets that name such conjugates are counted modulo the prime.
+body: |-
+  *The statement*
+
+  Let $G$ be a group, $p$ a prime, and $P$ a subgroup of $G$ whose index $[G : P]$ is finite. Let $H$ be a subgroup of $G$ of order $p^k$, with $k \ge 0$, and let $H$ act on the left cosets of $P$ by left multiplication, $h \cdot gP = hgP$. Then:
+
+  1. a coset $gP$ is fixed by every element of $H$ exactly when $H \le gPg^{-1}$, and the subgroup $gPg^{-1}$ is the same for every representative $g$ of the coset;
+  2. the number of cosets $gP$ with $H \le gPg^{-1}$ is congruent to $[G : P]$ modulo $p$;
+  3. if moreover $p$ does not divide $[G : P]$, that number is not $0$: there is a $g \in G$ with $H \le gPg^{-1}$.
+
+  *What is not assumed*
+
+  The group $G$ need not be finite; only $H$ and the set of cosets of $P$ are. The subgroup $P$ need not be finite and need not be a $p$-group. Statement 3 needs its extra hypothesis: in the group $V_4 = \lbrace e, a, b, ab \rbrace$ with $p = 2$, $P = \lbrace e, a \rbrace$ and $H = \lbrace e, b \rbrace$, the index $[V_4 : P]$ is $2$, every conjugate of $P$ is $P$ because the group is abelian, and $H \not\le P$. The number in statement 2 is then $0$, which is congruent to $2$ modulo $2$, so statement 2 holds and gives nothing.
+
+  When $G$ is finite of order $p^n m$ with $p \nmid m$ and $P$ has order $p^n$, the index is $m$ and statement 3 says that every $p$-subgroup of $G$ lies in a conjugate of $P$; this case is [[grp.sylow.containment]].
+parts:
+- id: statement
+  title: The statement
+- id: not-assumed
+  title: What is not assumed
+  reason: Only the index is asked to be finite, and the example in the four-group shows what the hypothesis
+    on the index is for.
+source:
+  path: docs/vision/maps/orbit-sums.md
+  original: true
+references:
+- grp.sylow.containment
+requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The set acted on is the set of left cosets of P, and the rule is left multiplication with only
+    the elements of H acting.
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The conclusion places H inside a conjugate gPg^{-1} of P.
+- atom: grp.cosets.index
+  capability: read
+  reason: The hypothesis and the congruence are about the number [G:P] of left cosets of P.
+relations:
+- relation: uses
+  target: grp.actions.fixed-point-congruence
+  reason: Statement 2 is the fixed-point congruence for the group H of order p^k acting on the finite
+    set of left cosets of P.
+- relation: generalises
+  target: grp.sylow.containment
+  reason: Containment is statement 3 for a finite group G and a Sylow p-subgroup P, whose index is prime
+    to p.
+- relation: same-idea-as
+  target: grp.actions.p-subgroup-normaliser-congruence
+  reason: Both count the cosets of a subgroup fixed by a subgroup of order a power of p; there the acting
+    subgroup is the subgroup whose cosets are counted, and the fixed cosets are those in its normaliser.
+lean:
+  path: lean/Arche/Lessons/Actions/FixedCosetCounts.lean
+  declaration: Arche.Lessons.Actions.FixedCosetCounts.countFixed
+  scope: "For finite index P and H of order p^k in any group, proves the fixed coset criterion, independence of representative, the congruence for the number of fixed cosets and nonvanishing with containment when p does not divide the index. Counts cosets with multiplicity over conjugates."

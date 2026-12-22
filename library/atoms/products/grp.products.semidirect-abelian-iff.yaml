@@ -2,10 +2,21 @@ id: grp.products.semidirect-abelian-iff
 kind: statement
 cluster: products
 status: draft
-body: '**Theorem (abelian semidirect products).** $N \rtimes_\varphi H$ is abelian if and only if $N$
-  and $H$ are abelian and the action is trivial.'
+title: Abelian semidirect products
+gist: 'A semidirect product is abelian only in the obvious case: abelian factors and no twist.'
+body: 'Let $N$ and $H$ be groups and $\varphi : H \to \operatorname{Aut}(N)$ a homomorphism. Then $N \rtimes_\varphi
+  H$ is abelian if and only if $N$ and $H$ are abelian and the action is trivial.'
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 235
   last: 237
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: state
+  reason: The statement is about the group $N \rtimes_\varphi H$ and the triviality of $\varphi$.
+relations:
+- relation: uses
+  target: grp.products.semidirect-direct-iff-trivial-action
+  reason: An abelian semidirect product satisfies its condition 4, so the action is trivial and the product
+    is direct.

@@ -3,23 +3,27 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof of the corollary: define the map on the quotient and check it.**
+  *The idea*
 
-  *Idea.* A coset $hkK$ forgets $k$ and remembers $h$, and it remembers $h$ exactly because $H$ and $K$ share only $e$. To multiply two cosets, push the middle factor $k_0$ past $h_1$ using the normality of $K$.
+  A coset $hkK$ forgets $k$ and remembers $h$, and it remembers $h$ exactly because $H$ and $K$ share only $e$. To multiply two cosets, push the middle factor $k_0$ past $h_1$ using the normality of $K$.
 
-  *Part 1.* If $hk = h'k'$ with $h, h' \in H$ and $k, k' \in K$, then $h'^{-1}h = k'k^{-1}$. The left side lies in $H$ and the right side in $K$, so both equal $e$, since $H \cap K = \lbrace e \rbrace$. Hence $h = h'$ and $k = k'$.
+  *The argument*
 
-  *Part 2.* $HK$ is a subgroup and $K \trianglelefteq HK$ (parts 1 and 2 of [[grp.homs.second-isomorphism]]). A coset of $K$ in $HK$ is $xK$ with $x = hk$, and $xK = h(kK) = hK$, so it contains the element $h$ of $H$. If it contains $h, h' \in H$, then $hK = h'K$, so $h^{-1}h' \in H \cap K = \lbrace e \rbrace$ ([[grp.cosets.coset-equality]]) and $h = h'$. So each coset contains exactly one element of $H$; this makes $\psi$ a well-defined map, and $\psi(hkK) = h$.
+  Let $H \le G$ and $K \trianglelefteq G$ with $H \cap K = \lbrace e \rbrace$.
 
-  $\psi$ is a homomorphism. Take two cosets $h_0k_0K$ and $h_1k_1K$. Their product is $h_0k_0h_1k_1K$. Since $K \trianglelefteq G$, the element $k_0' = h_1^{-1}k_0h_1$ lies in $K$, and $k_0h_1 = h_1k_0'$. So
+  *Step 1.* Every element of $HK$ is $hk$ in exactly one way. If $hk = h'k'$ with $h, h' \in H$ and $k, k' \in K$, then $h'^{-1}h = k'k^{-1}$. The left side lies in $H$ and the right side in $K$, so both equal $e$, since $H \cap K = \lbrace e \rbrace$. Hence $h = h'$ and $k = k'$. This is part 1.
+
+  *Step 2.* Each coset of $K$ in $HK$ contains exactly one element of $H$, so $\psi$ is a well-defined map. $HK$ is a subgroup and $K \trianglelefteq HK$ (parts 1 and 2 of [[grp.homs.second-isomorphism]]). A coset of $K$ in $HK$ is $xK$ with $x = hk$, and $xK = h(kK) = hK$, so it contains the element $h$ of $H$. If it contains $h, h' \in H$, then $hK = h'K$, so $h^{-1}h' \in H \cap K = \lbrace e \rbrace$ ([[grp.cosets.coset-equality]]) and $h = h'$. So each coset contains exactly one element of $H$; this makes $\psi$ a well-defined map, and $\psi(hkK) = h$.
+
+  *Step 3.* $\psi$ is a homomorphism. Take two cosets $h_0k_0K$ and $h_1k_1K$. Their product is $h_0k_0h_1k_1K$. Since $K \trianglelefteq G$, the element $k_0' = h_1^{-1}k_0h_1$ lies in $K$, and $k_0h_1 = h_1k_0'$. So
 
   $$h_0k_0h_1k_1 = (h_0h_1)(k_0'k_1), \qquad h_0h_1 \in H,\ \ k_0'k_1 \in K ,$$
 
   and therefore $\psi(h_0k_0h_1k_1K) = h_0h_1 = \psi(h_0k_0K)\,\psi(h_1k_1K)$.
 
-  $\psi$ has trivial kernel: if $\psi(hkK) = e$ then $h = e$ and the coset is $kK = K$, the identity of $HK/K$. So $\psi$ is injective ([[grp.homs.injective-iff-trivial-kernel]]). It is onto, since $h = \psi(hK)$ for each $h \in H$.
+  *Step 4.* $\psi$ is injective and onto, so it is an isomorphism. $\psi$ has trivial kernel: if $\psi(hkK) = e$ then $h = e$ and the coset is $kK = K$, the identity of $HK/K$. So $\psi$ is injective ([[grp.homs.injective-iff-trivial-kernel]]). It is onto, since $h = \psi(hK)$ for each $h \in H$. With Steps 2 and 3 this is part 2.
 
-  *Part 3.* If $HK = G$ then $HK/K$ is $G/K$. $\blacksquare$
+  *Step 5.* If $HK = G$, then $G/K \cong H$. If $HK = G$ then $HK/K$ is $G/K$. This is part 3. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 244
@@ -66,3 +70,71 @@ requires:
 - atom: grp.homs.injective-iff-trivial-kernel
   capability: apply
   reason: Deduce injectivity because only the coset with identity H representative is killed.
+title: Reading the element of the subgroup off a coset
+gist: The map is defined on cosets, shown to be well defined by the trivial intersection, and shown to respect products
+  by moving a factor of $K$ past a factor of $H$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The map leaves a quotient, so each of its properties is checked on representatives.
+steps:
+- id: s1
+  title: Unique factorisation
+  output: Every element of $HK$ is $hk$ with $h \in H$, $k \in K$ in exactly one way.
+- id: s2
+  title: The map is well defined
+  output: Each coset of $K$ in $HK$ contains exactly one element of $H$; $\psi(hkK) = h$ is well defined.
+- id: s3
+  title: Products
+  output: $\psi$ is a homomorphism.
+  after:
+  - s2
+- id: s4
+  title: A bijection
+  output: $\psi$ is injective and onto, hence an isomorphism $HK/K \to H$.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: The case of the whole group
+  output: If $HK = G$, then $G/K \cong H$.
+  after:
+  - s4
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: s1 and s2 use that a quotient of two elements of H lies in H; s3 that a product does; s2 also through the
+    second isomorphism theorem.
+- hypothesis: K is a normal subgroup of G
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: s1 uses only that K is a subgroup. s2 needs normality for HK to be a subgroup with K normal in it; s3 conjugates
+    an element of K by an element of H.
+- hypothesis: H ∩ K = {e}
+  used_in:
+  - s1
+  - s2
+  note: It makes the factorisation unique and the element of H in a coset unique.
+- hypothesis: HK = G (part 3 only)
+  used_in:
+  - s5
+techniques:
+- atom: tech.check-well-definedness
+  citation: A coset is shown to determine the element of H that the map assigns to it.
+  span:
+  - s2
+- atom: tech.turn-coset-equality-into-membership
+  citation: Two elements of H in one coset of K differ by an element of the intersection.
+  span:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/RestrictedProjectionRoutes.lean
+  declaration: Arche.Lessons.Homomorphisms.RestrictedProjectionRoutes.movingFactor
+  scope: "Unique factorization by the overlap, choice of H representative, multiplication by conjugating the middle factor, trivial kernel and surjectivity, including HK = G. HK/K is the restricted image."

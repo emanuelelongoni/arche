@@ -2,12 +2,106 @@ id: grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
 kind: proof
 cluster: pgroups
 status: draft
+title: The centre as the fixed points of conjugation
+gist: 'Apply the fixed-point congruence to $G$ conjugating itself: the set has $p^n$ points, the fixed
+  points are the central elements, and $e$ is one of them.'
 body: |-
-  **Proof B of the centre theorem: the fixed points of conjugation.**
+  *The idea*
 
-  *Idea.* The central elements are the fixed points of $G$ acting on itself by conjugation, and a finite $p$-group acting on a finite set has as many fixed points as points, modulo $p$.
+  The central elements are the fixed points of $G$ acting on itself by conjugation, and a finite $p$-group acting on a finite set has as many fixed points as points, modulo $p$.
 
-  Let $|G| = p^n$ with $n \ge 1$. The group $G$ acts on the finite set $G$ by $g \cdot x = g x g^{-1}$: $e x e^{-1} = x$, and $(gh) x (gh)^{-1} = g (h x h^{-1}) g^{-1}$. An element $x$ is a fixed point of this action when $g x g^{-1} = x$ for every $g \in G$, that is, when $x \in Z(G)$. By the fixed-point congruence ([[grp.actions.fixed-point-congruence]]), the number of fixed points of an action of a finite $p$-group on a finite set $X$ is congruent to $|X|$ modulo $p$. Here that reads $|Z(G)| \equiv |G| = p^n \equiv 0 \pmod p$. As in Proof A, $|Z(G)| \ge 1$ because $e$ is central, so $|Z(G)| \ge p$. $\blacksquare$
+  *The argument*
+
+  *Step 1.* The order of $G$ is $p^n$ with $n \ge 1$. Let $|G| = p^n$ with $n \ge 1$, which is possible because $G$ is a non-trivial finite $p$-group, taken in the formulation by order ([[grp.pgroups.p-group]]). If $G$ is given instead by the orders of its elements, its order is a power of $p$ by [[grp.pgroups.p-group-iff-prime-power-order]]; no later step uses that theorem.
+
+  *Step 2.* Conjugation is an action of $G$ on the finite set $G$. The group $G$ acts on the finite set $G$ by $g \cdot x = g x g^{-1}$: $e x e^{-1} = x$, and $(gh) x (gh)^{-1} = g (h x h^{-1}) g^{-1}$.
+
+  *Step 3.* The fixed points of this action are the elements of $Z(G)$. An element $x$ is a fixed point of this action when $g x g^{-1} = x$ for every $g \in G$, that is, when $x \in Z(G)$.
+
+  *Step 4.* The number $|Z(G)|$ is divisible by $p$. By the fixed-point congruence ([[grp.actions.fixed-point-congruence]]), the number of fixed points of an action of a finite $p$-group on a finite set $X$ is congruent to $|X|$ modulo $p$. Here that reads $|Z(G)| \equiv |G| = p^n \equiv 0 \pmod p$.
+
+  *Step 5.* The centre has at least $p$ elements. Since $e$ is central, $|Z(G)| \ge 1$, and a positive multiple of $p$ is at least $p$; so $|Z(G)| \ge p$. $\blacksquare$
+
+  *Remarks*
+
+  The last two steps are the reading of the congruence that [[grp.actions.fixed-point-exists]] records: when $p$ divides the size of the set and one fixed point is known, there are at least $p$ fixed points.
+
+  The congruence has to be taken with a proof that does not rest on this theorem. [[grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p]] is one: it uses the sizes of orbits and nothing about the centre. [[grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time]] is not: it begins by taking a central element other than $e$ from [[grp.pgroups.centre-nontrivial]], so that proof and this one cannot both be used.
+
+  [[grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation.comparison]] sets this proof beside the one by the class equation.
+parts:
+- id: idea
+  title: The idea
+  reason: Names the action and the one general fact about $p$-groups that the proof applies to it.
+- id: argument
+  title: The argument
+  reason: Only the meaning of a fixed point is particular to conjugation; the counting is quoted.
+- id: remarks
+  title: Remarks
+  reason: Says which proof of the congruence may stand under this one, since another proof of it uses the
+    theorem proved here.
+steps:
+- id: s1
+  title: The order
+  output: $|G| = p^n$ with $n \ge 1$.
+- id: s2
+  title: The action
+  output: $g \cdot x = g x g^{-1}$ is an action of $G$ on the finite set $G$.
+- id: s3
+  title: The fixed points
+  output: The set of fixed points of the action is $Z(G)$.
+  after:
+  - s2
+- id: s4
+  title: The congruence
+  output: $|Z(G)| \equiv p^n \equiv 0 \pmod p$.
+  after:
+  - s1
+  - s3
+- id: s5
+  title: At least $p$
+  output: $|Z(G)| \ge p$.
+  after:
+  - s4
+hypotheses:
+- hypothesis: p is a prime
+  used_in:
+  - s1
+  - s4
+  note: s4 through grp.actions.fixed-point-congruence, which is a statement about a group of prime power
+    order; s1 only when G is given by the orders of its elements, through
+    grp.pgroups.p-group-iff-prime-power-order.
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: s1 writes the order of G as a number; s2 and s4 because the set acted on is G itself,
+    and the congruence counts a finite set.
+- hypothesis: G is a p-group
+  used_in:
+  - s1
+  - s4
+  note: s4 applies the congruence to G as the acting group, whose order s1 gives as a power of p.
+- hypothesis: G is not trivial
+  used_in:
+  - s1
+  note: It gives n ≥ 1 in s1. s4 needs n ≥ 1, so that p divides the size of the set, and takes it from
+    s1.
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: The fixed points of a $p$-group on a set of $p^n$ points are counted modulo $p$, and the identity
+    is a fixed point known beforehand.
+  span: whole
+- atom: tech.act-by-conjugation-on-elements
+  citation: The group acts on its own elements by conjugation.
+  span:
+  - s2
+  - s3
+- atom: tech.interpret-the-fixed-points
+  citation: An element fixed under conjugation by every $g$ is a central element.
+  span:
+  - s3
 source:
   path: lessons/groups/pgroups/01-centre.md
   first: 200
@@ -21,6 +115,12 @@ proves: grp.pgroups.centre-nontrivial
 scope_review: reconciled
 references:
 - grp.actions.fixed-point-congruence
+- grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time
+- grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+- grp.actions.fixed-point-exists
+- grp.pgroups.centre-nontrivial
+- grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation.comparison
+- grp.pgroups.p-group
 - grp.pgroups.p-group-iff-prime-power-order
 annotations:
   uses_note:
@@ -30,8 +130,41 @@ annotations:
 requires:
 - atom: grp.actions.fixed-point-congruence
   capability: apply
-  reason: For a finite p-group action the number of fixed points agrees modulo p with the size of the
-    acted-on set.
-- atom: grp.pgroups.p-group-iff-prime-power-order
-  capability: apply
-  reason: Nontriviality of the finite p-group makes its order divisible by p.
+  reason: For a finite p-group action the number of fixed points agrees modulo p with the size of the acted-on
+    set.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: A finite p-group is taken in the formulation by order, so its order is p^n by definition.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The fixed points of conjugation are recognised as the elements of the centre.
+relations:
+- relation: uses
+  target: grp.pgroups.p-group-iff-prime-power-order
+  reason: Needed only by a reader who starts from the orders of the elements; it then says that the order
+    of G is a power of p.
+- relation: illuminates
+  target: grp.actions.fixed-point-exists
+  reason: 'The last two steps are its second reading in the plainest case: p divides the size of the set,
+    the identity is a fixed point, so there are at least p.'
+- relation: contrasts-with
+  target: grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time
+  reason: That proof of the congruence starts from a central element given by the centre theorem, so it
+    cannot be the proof of the congruence used here.
+- relation: uses
+  target: grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+  reason: A proof of the congruence from orbit sizes alone, which keeps this proof free of a circle.
+- relation: same-idea-as
+  target: grp.pgroups.centre-nontrivial.proof-class-equation
+  reason: The orbits of conjugation are the classes, so the congruence applied here is the class equation
+    read modulo p.
+- relation: illuminates
+  target: grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation.comparison
+  reason: The comparison takes this proof as the form that carries over to any action of a p-group.
+lean:
+  path: lean/Arche/Lessons/PGroups/PCentre.lean
+  declaration: Arche.Lessons.PGroups.PCentre.centreFixed
+  scope: >-
+    For a group of order p^n with n ≥ 1, the fixed-point congruence for conjugation on G gives
+    divisibility by p and both lower bounds, including the count excluding the identity. A
+    p-group given by the orders of its elements is not treated.

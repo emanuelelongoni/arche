@@ -3,9 +3,13 @@ kind: witness
 cluster: cosets
 status: draft
 body: |-
-  $S_3$ and $H = \lbrace e, (1\,2) \rbrace$, as in the pair: $(1\,3)H = (1\,2\,3)H$, but $(1\,3)(1\,3)H = H$ while $(1\,2\,3)(1\,2\,3)H = (1\,3\,2)H = (2\,3)H \ne H$. No group of order less than $6$ is a witness: such a group is abelian ([[grp.classification.order-up-to-7]]), so all its subgroups are normal.
+  *The witness*
 
-  *Where the argument fails.* Changing representatives turns $ab$ into $an\,bn'$, and to bring this back to $ab$ times an element of $H$ the element $n$ must be moved past $b$. That step needs $b^{-1} n b \in H$, which is normality ([[grp.cosets.coset-multiplication-well-defined]]).
+  $S_3$ and $H = \lbrace e, (1\,2) \rbrace$, as in [[grp.cosets.pair-residues-quaternions-and-s3]]: $(1\,3)H = (1\,2\,3)H$, but $(1\,3)(1\,3)H = H$ while $(1\,2\,3)(1\,2\,3)H = (1\,3\,2)H = (2\,3)H \ne H$. No group of order less than $6$ is a witness: such a group is abelian ([[grp.classification.order-up-to-7]]), so all its subgroups are normal.
+
+  *Where the argument fails*
+
+  Changing representatives turns $ab$ into $an\,bn'$, and to bring this back to $ab$ times an element of $H$ the element $n$ must be moved past $b$. That step needs $b^{-1} n b \in H$, which is normality ([[grp.cosets.coset-multiplication-well-defined]]).
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 448
@@ -14,3 +18,23 @@ refutes: grp.cosets.false-quotient-by-any-subgroup
 references:
 - grp.classification.order-up-to-7
 - grp.cosets.coset-multiplication-well-defined
+- grp.cosets.pair-residues-quaternions-and-s3
+title: A coset in the symmetric group on three letters squared in two ways
+gist: One coset of a subgroup of order two, multiplied by itself through two of its names, gives two different
+  cosets.
+parts:
+- id: witness
+  title: The witness
+- id: failure
+  title: Where the argument fails
+requires:
+- atom: grp.cosets.coset
+  capability: apply
+  reason: The cosets of H in S_3 are computed and compared.
+- atom: grp.classification.order-up-to-7
+  capability: read
+  reason: Every group on the list of order less than 6 is abelian, so none of them is a smaller witness.
+relations:
+- relation: uses
+  target: grp.cosets.pair-residues-quaternions-and-s3
+  reason: Its third case lists the three cosets of this subgroup and computes the same two products.

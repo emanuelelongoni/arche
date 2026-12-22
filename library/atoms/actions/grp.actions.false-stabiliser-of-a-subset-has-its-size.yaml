@@ -2,10 +2,22 @@ id: grp.actions.false-stabiliser-of-a-subset-has-its-size
 kind: refuted-claim
 cluster: actions
 status: draft
+title: The stabiliser can be smaller than the subset
+gist: The order of the stabiliser under translation divides the size of the subset and is usually not equal to it.
 body: |-
-  **False: "the stabiliser of a finite subset $S$ under left translation has exactly $|S|$ elements."**
+  *The false claim*
 
-  *Why it is tempting.* For a subgroup, and for any left or right coset, the stabiliser does have $|S|$ elements ([[x.grp.actions.subgroups-and-subsets.02]], [[x.grp.actions.subgroups-and-subsets.09]]), and those are the subsets one meets first.
+  The stabiliser of a finite non-empty subset $S$ under left translation has exactly $|S|$ elements.
+
+  *Why it is tempting*
+
+  For a subgroup, and for any left or right coset, the stabiliser does have $|S|$ elements ([[x.grp.actions.subgroups-and-subsets.02]], [[x.grp.actions.subgroups-and-subsets.09]]), and those are the subsets one meets first.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Subgroups and cosets are the subsets met first, and for them the claim is true.
 source:
   path: lessons/groups/actions/07-subgroups-and-subsets.md
   first: 403
@@ -13,3 +25,13 @@ source:
 references:
 - x.grp.actions.subgroups-and-subsets.02
 - x.grp.actions.subgroups-and-subsets.09
+relations:
+- relation: contrasts-with
+  target: grp.actions.stabiliser-of-subset-under-translation
+  reason: That theorem gives only that the order of the stabiliser divides the size of the subset, with equality as a special case.
+- relation: illuminates
+  target: x.grp.actions.subgroups-and-subsets.02
+  reason: That problem finds the stabiliser of a left coset $gH$, which is $gHg^{-1}$ and so has as many elements as the coset.
+- relation: illuminates
+  target: x.grp.actions.subgroups-and-subsets.09
+  reason: That problem treats the case in which the stabiliser has as many elements as the subset.

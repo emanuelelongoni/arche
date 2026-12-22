@@ -2,17 +2,52 @@ id: grp.sylow.stabiliser-of-a-subset
 kind: statement
 cluster: sylow
 status: draft
+title: A subset as large as its stabiliser is a coset
+gist: Under left translation the order of the stabiliser divides the size of the subset, and the two are equal exactly for the cosets of subgroups.
 body: |-
-  **Lemma (the stabiliser of a subset under translation).** Let $G$ be a group acting on its own subsets by $g \cdot S = gS$, let $S$ be a finite non-empty subset of $G$, and let $H = \lbrace g \in G : gS = S \rbrace$ be its stabiliser.
+  *The lemma*
+
+  Let $G$ be a group acting on its own subsets by $g \cdot S = gS$, let $S$ be a finite non-empty subset of $G$, and let $H = \lbrace g \in G : gS = S \rbrace$ be its stabiliser.
 
   1. $H$ is a subgroup of $G$.
   2. For every $s \in S$ the right coset $Hs$ lies in $S$, and $S$ is a disjoint union of right cosets of $H$. So $|H|$ divides $|S|$.
   3. $|H| = |S|$ exactly when $S$ is a right coset $Ls$ of some subgroup $L$ of $G$, and then $L = H$. In that case, for $s \in S$, put $K = s^{-1} H s$. Then $S = sK$, the orbit of $S$ is the set of all left cosets of $K$ in $G$, and $K$ is the only member of that orbit that contains $e$.
 
+  *What the lemma does not say, and where it is stated again*
+
   Part 2 does not say that $H \subseteq S$; that is false in general ([[grp.sylow.false-stabilised-subset-is-a-subgroup]]).
+
+  Parts 1 and 2 are stated a second time, with the bound $|H| \le |S|$ made explicit, in [[grp.actions.stabiliser-of-subset-under-translation]]. Part 3, the case of equality, is not among the numbered assertions of that theorem, which mentions it in one sentence and leaves it to a problem.
+parts:
+- id: lemma
+  title: The lemma
+- id: scope
+  title: What the lemma does not say, and where it is stated again
+  reason: The second part is easily misread as putting the stabiliser inside the subset, and the first two parts have a second statement in the catalogue.
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 141
   last: 149
 references:
+- grp.actions.stabiliser-of-subset-under-translation
 - grp.sylow.false-stabilised-subset-is-a-subgroup
+requires:
+- atom: grp.actions.action-on-subsets
+  capability: read
+  reason: The lemma is about the action of a group on its own subsets by left translation.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The subgroup $H$ is the stabiliser of the subset $S$ under that action.
+- atom: grp.cosets.coset
+  capability: read
+  reason: The second part cuts the subset into right cosets of $H$, and the third describes its orbit as the left cosets of a conjugate of $H$.
+- atom: grp.actions.orbit
+  capability: read
+  reason: The third part says which subsets make up the orbit of a coset.
+relations:
+- relation: same-idea-as
+  target: grp.actions.stabiliser-of-subset-under-translation
+  reason: Parts 1 and 2 of this lemma are that theorem; part 3, which says when the order of the stabiliser equals the size of the subset and what the orbit then is, is not among its numbered assertions.
+- relation: contrasts-with
+  target: grp.sylow.false-stabilised-subset-is-a-subgroup
+  reason: The lemma puts cosets of the stabiliser inside the subset, and the false claim puts the stabiliser itself there.

@@ -1,0 +1,28 @@
+id: dev.grp.actions.smallest-prime-index.image-or-orbits.check-07
+development: dev.grp.actions.smallest-prime-index.image-or-orbits
+about:
+  atom: grp.actions.false-largest-prime-index-is-normal.witness
+capability: apply
+form: table
+question: |-
+  In $D_5$, with $r$ a rotation of order $5$ and $s$ a reflection, so that $sr = r^{-1}s$, let $H = \lbrace e, s \rbrace$ act on its five left cosets $r^iH$, $i = 0, \dots, 4$, by left multiplication. Fill in the three numbers.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "The cosets fixed by $H$"
+    answers: [1]
+  - label: "The orbits of $H$ on the five cosets"
+    answers: [3]
+  - label: "The cosets in the largest orbit"
+    answers: [2]
+explanation: |-
+  From $sr = r^{-1}s$ we get $sr^i = r^{-i}s$ for every $i$, so $s \cdot r^iH = r^{-i}sH = r^{-i}H$. The cosets $r^{-i}H$ and $r^iH$ are equal exactly when $r^{2i} \in H$. The only power of $r$ in $H$ is $e$, and $r^{2i} = e$ exactly when $5$ divides $2i$, that is, when $i = 0$. So $H$ fixes the coset $H$ alone, and the orbits are
+  $$\lbrace H \rbrace, \qquad \lbrace rH,\ r^4H \rbrace, \qquad \lbrace r^2H,\ r^3H \rbrace .$$
+  The index $5$ is the largest prime dividing $10$, and the orbits of size $2$ are allowed because $2$ divides $|H|$ and is smaller than $5$.
+lean:
+  path: lean/Arche/Developments/ActionsSmallestPrimeIndexImageOrOrbits/Check07.lean
+  declaration: Arche.Developments.ActionsSmallestPrimeIndexImageOrOrbits.Check07.certificate
+  scope: "Enumerates the five rotation cosets in DihedralGroup 5 and their exact orbits under the reflection subgroup. Checks one fixed coset, three orbits, maximum size two and a conjugate outside the subgroup."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

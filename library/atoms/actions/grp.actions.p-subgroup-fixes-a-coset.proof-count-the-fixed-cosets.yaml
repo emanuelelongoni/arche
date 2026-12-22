@@ -1,0 +1,133 @@
+id: grp.actions.p-subgroup-fixes-a-coset.proof-count-the-fixed-cosets
+kind: proof
+cluster: actions
+status: draft
+proves: grp.actions.p-subgroup-fixes-a-coset
+title: Counting the cosets fixed by the p-subgroup
+gist: The fixed-point congruence for H on the cosets of P, with a fixed coset read as a conjugate of P
+  that contains H.
+body: |-
+  *The idea*
+
+  The subgroup $H$ is a finite group of order a power of $p$, and the cosets of $P$ are a finite set, so the number of cosets that $H$ fixes is congruent to the number of all cosets modulo $p$. What remains is to say in the language of the group what it means for $H$ to fix a coset, and that is the criterion for two left cosets to be equal.
+
+  *The argument*
+
+  Let $X$ be the set of left cosets of $P$ in $G$.
+
+  *Step 1.* The subgroup $H$ acts on $X$, a finite set with $[G : P]$ elements. The rule $h \cdot gP = hgP$ is the action of $G$ on the cosets of $P$ ([[grp.actions.coset-action]]) with only the elements of $H$ acting. The two axioms of an action hold for $H$ because they hold for $G$ and $H$ is a subgroup: $e \in H$ acts as the identity, and $(hh') \cdot gP = h \cdot (h' \cdot gP)$ for $h, h' \in H$. The number of elements of $X$ is $[G : P]$ by the definition of the index ([[grp.cosets.index]]), and it is finite by hypothesis.
+
+  *Step 2.* A coset $gP$ is fixed by every element of $H$ exactly when $H \le gPg^{-1}$. For $h \in H$,
+
+  $$hgP = gP \iff g^{-1}hg \in P \iff h \in gPg^{-1} ,$$
+
+  the first step being the criterion for two left cosets to be equal ([[grp.cosets.coset-equality]]): $gP = hgP$ exactly when $g^{-1}(hg) \in P$. Asking this of every $h \in H$ gives $H \le gPg^{-1}$. This is the criterion of [[grp.actions.cosets-fixed-by-a-subgroup]] for a coset to be fixed by a subgroup, read for $H$ acting on the cosets of $P$. The subgroup $gPg^{-1}$ does not depend on the representative: another representative of $gP$ is $gx$ with $x \in P$, and $(gx)P(gx)^{-1} = g\,(xPx^{-1})\,g^{-1} = gPg^{-1}$, because $xPx^{-1} = P$ for $x \in P$. This is statement 1.
+
+  *Step 3.* The number of cosets fixed by $H$ is congruent to $[G : P]$ modulo $p$. The group $H$ has order $p^k$ and acts on the finite set $X$, so by [[grp.actions.fixed-point-congruence]] the number of points of $X$ fixed by all of $H$ is congruent to $|X|$ modulo $p$. By Step 1, $|X| = [G : P]$, and by Step 2 the fixed points are the cosets $gP$ with $H \le gPg^{-1}$. This is statement 2.
+
+  *Step 4.* If $p$ does not divide $[G : P]$, some coset is fixed. If no coset were fixed, Step 3 would give $[G : P] \equiv 0 \pmod p$, that is, $p$ would divide $[G : P]$. So some coset $gP$ is fixed by $H$, and $H \le gPg^{-1}$ by Step 2. This is statement 3. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The count comes third, after the set has been shown finite and its fixed points have been named.
+steps:
+- id: s1
+  title: The action
+  output: H acts on the set X of left cosets of P, and |X| = [G:P] is finite.
+- id: s2
+  title: What a fixed coset is
+  output: gP is fixed by H exactly when H ≤ gPg^{-1}, and gPg^{-1} depends only on the coset gP.
+  after:
+  - s1
+- id: s3
+  title: The count modulo p
+  output: The number of cosets gP with H ≤ gPg^{-1} is congruent to [G:P] modulo p.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: A fixed coset exists
+  output: If p does not divide [G:P], then H ≤ gPg^{-1} for some g.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: P is a subgroup of G
+  used_in:
+  - s1
+  - s2
+  note: s1 through grp.actions.coset-action; s2 through grp.cosets.coset-equality and through xPx^{-1}
+    = P for x in P.
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  note: The action axioms for H are those for G applied to elements of H.
+- hypothesis: '[G:P] is finite'
+  used_in:
+  - s1
+  - s3
+  note: s3 through grp.actions.fixed-point-congruence, which counts a finite set.
+- hypothesis: H has order p^k with p prime
+  used_in:
+  - s3
+  note: Through grp.actions.fixed-point-congruence. s2 holds for any subgroup H.
+- hypothesis: p does not divide [G:P]
+  used_in:
+  - s4
+- hypothesis: G is finite
+  used_in: []
+  note: Not assumed; only H and the set of cosets are counted.
+- hypothesis: P is a p-group
+  used_in: []
+  note: Not assumed; nothing is asked of the order of P.
+techniques:
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: The action of G on the cosets of P, with only H acting.
+  span:
+  - s1
+- atom: tech.interpret-the-fixed-points
+  citation: A fixed coset gP is read as the containment of H in gPg^{-1}.
+  span:
+  - s2
+- atom: tech.count-fixed-points-mod-p
+  citation: The number of fixed cosets is compared with the index modulo p, and a residue other than 0
+    gives a fixed coset.
+  span:
+  - s3
+  - s4
+source:
+  path: docs/vision/maps/orbit-sums.md
+  original: true
+references:
+- grp.actions.coset-action
+- grp.actions.cosets-fixed-by-a-subgroup
+- grp.actions.fixed-point-congruence
+- grp.cosets.coset-equality
+- grp.cosets.index
+requires:
+- atom: grp.actions.p-subgroup-fixes-a-coset
+  capability: read
+  reason: The proposition whose three statements are proved.
+- atom: grp.actions.coset-action
+  capability: apply
+  reason: Left multiplication on the cosets of P is an action of G, and so of its subgroup H.
+- atom: grp.cosets.index
+  capability: read
+  reason: The number of left cosets of P is the index by definition.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Turns hgP = gP into the membership of g^{-1}hg in P.
+- atom: grp.actions.fixed-point-congruence
+  capability: apply
+  reason: Applied to H, of order p^k, on the finite set of cosets of P.
+relations:
+- relation: uses
+  target: grp.actions.cosets-fixed-by-a-subgroup
+  reason: The second step is that proposition’s criterion for a coset to be fixed, for the subgroup H
+    acting on the cosets of P; the proof repeats the short computation.
+lean:
+  path: lean/Arche/Lessons/Actions/FixedCosetCounts.lean
+  declaration: Arche.Lessons.Actions.FixedCosetCounts.countFixed
+  scope: "For finite index P and H of order p^k in any group, proves the fixed coset criterion, independence of representative, the congruence for the number of fixed cosets and nonvanishing with containment when p does not divide the index. Counts cosets with multiplicity over conjugates."

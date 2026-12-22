@@ -2,18 +2,65 @@ id: grp.products.semidirect-inverse-and-powers.proof-induct-on-the-exponent
 kind: proof
 cluster: products
 status: draft
+title: Induction on the exponent
+gist: Each new factor on the right adds one copy of $n$, twisted by the second coordinate already reached.
 body: |-
-  **Proof of the power formula.**
+  *The idea*
 
-  *Idea.* Multiply one more factor $(n, h)$ on the right: the new first coordinate gains a factor $n$ twisted by the second coordinate reached so far, which is $h^k$.
+  Multiply one more factor $(n, h)$ on the right: the new first coordinate gains a factor $n$ twisted by the second coordinate reached so far, which is $h^k$.
 
-  Write $P_k = n\, \varphi_h(n) \cdots \varphi_{h^{k-1}}(n)$. For $k = 1$, $P_1 = n$ and the formula reads $(n, h)^1 = (n, h)$. Suppose $(n, h)^k = (P_k, h^k)$ for some $k \ge 1$. Then
+  *The argument*
+
+  Write $P_k = n\, \varphi_h(n) \cdots \varphi_{h^{k-1}}(n)$, so that the formula of [[grp.products.semidirect-inverse-and-powers]] reads $(n, h)^k = (P_k, h^k)$.
+
+  *Step 1.* The formula holds for $k = 1$. Here $P_1 = n$ and the formula reads $(n, h)^1 = (n, h)$.
+
+  *Step 2.* If the formula holds for $k$, it holds for $k + 1$. Suppose $(n, h)^k = (P_k, h^k)$ for some $k \ge 1$. Then
 
   $$(n, h)^{k+1} = (P_k, h^k)(n, h) = \bigl(P_k\, \varphi_{h^k}(n),\ h^{k+1}\bigr) = \bigl(P_{k+1},\ h^{k+1}\bigr) .$$
 
   So the formula holds for every $k \ge 1$.
 
-  For the remark on inverses: by [[grp.products.semidirect-product-is-a-group]], $(n, h)^{-1} = (\varphi_{h^{-1}}(n^{-1}), h^{-1})$, which equals $(n^{-1}, h^{-1})$ exactly when $\varphi_{h^{-1}}(n^{-1}) = n^{-1}$. Applying the bijection $\varphi_h$, the inverse of $\varphi_{h^{-1}}$, this says $n^{-1} = \varphi_h(n^{-1}) = \varphi_h(n)^{-1}$, that is, $\varphi_h(n) = n$. $\blacksquare$
+  *Step 3.* The inverse of $(n, h)$ is $(n^{-1}, h^{-1})$ exactly when $\varphi_h(n) = n$. By [[grp.products.semidirect-product-is-a-group]], $(n, h)^{-1} = (\varphi_{h^{-1}}(n^{-1}), h^{-1})$, which equals $(n^{-1}, h^{-1})$ exactly when $\varphi_{h^{-1}}(n^{-1}) = n^{-1}$. Applying the bijection $\varphi_h$, the inverse of $\varphi_{h^{-1}}$, this says $n^{-1} = \varphi_h(n^{-1}) = \varphi_h(n)^{-1}$, that is, $\varphi_h(n) = n$. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The induction proves the displayed formula, and one more step settles the remark on inverses.
+steps:
+- id: s1
+  title: The first power
+  output: $(n, h)^1 = (P_1, h^1)$.
+- id: s2
+  title: One more factor
+  output: If $(n, h)^k = (P_k, h^k)$ then $(n, h)^{k+1} = (P_{k+1}, h^{k+1})$; so the formula holds for every $k \ge 1$.
+  after:
+  - s1
+- id: s3
+  title: The inverse
+  output: $(n, h)^{-1} = (n^{-1}, h^{-1})$ if and only if $\varphi_h(n) = n$.
+hypotheses:
+- hypothesis: $N$ and $H$ are groups
+  used_in:
+  - s2
+  - s3
+  note: s2 multiplies in both coordinates; s3 takes inverses in both.
+- hypothesis: $\varphi$ is a homomorphism from $H$ to $\operatorname{Aut}(N)$
+  used_in:
+  - s2
+  - s3
+  note: s2 writes $(n, h)^{k+1}$ as $(n, h)^k (n, h)$, which needs the product to be associative, and that is where [[grp.products.semidirect-product-is-a-group]] uses the hypothesis. s3 uses the inverse formula of that theorem, that $\varphi_h$ and $\varphi_{h^{-1}}$ are inverse bijections, and that $\varphi_h$ respects inverses.
+- hypothesis: $k \ge 1$
+  used_in:
+  - s1
+  - s2
+  note: The induction starts at $k = 1$. The step s3 does not involve $k$.
+techniques:
+- atom: tech.work-coordinatewise
+  citation: The inductive step is read off in each coordinate of the product $(P_k, h^k)(n, h)$.
+  span:
+  - s2
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 328
@@ -26,6 +73,7 @@ cited_uses:
 proves: grp.products.semidirect-inverse-and-powers
 scope_review: reconciled
 references:
+- grp.products.semidirect-inverse-and-powers
 - grp.products.semidirect-product
 - grp.products.semidirect-product-is-a-group
 annotations:
@@ -43,3 +91,7 @@ requires:
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Pass inverses through the action to recognise when an element is fixed.
+lean:
+  path: lean/Arche/Lessons/Products/TwistedPairs.lean
+  declaration: Arche.Lessons.Products.TwistedPairs.powers
+  scope: "Induction from one with the ordered list product, the inverse criterion by applying the action, negative powers and an explicit failure of coordinatewise squaring over the cyclic group of order three."

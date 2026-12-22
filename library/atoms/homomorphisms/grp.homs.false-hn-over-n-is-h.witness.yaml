@@ -3,9 +3,13 @@ kind: witness
 cluster: homomorphisms
 status: draft
 body: |-
+  *The witness*
+
   Let $G = H = C_4 = \langle a \rangle$ and $N = \langle a^2 \rangle$, of order $2$. Then $HN = G$, and $HN/N$ has $4/2 = 2$ elements, while $H$ has $4$.
 
-  *Where the argument fails.* The proof of [[grp.homs.complement-copies-quotient]] in [[grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor]] sends each coset of $N$ in $HN$ to "its" element of $H$. Here the coset $N = \lbrace e, a^2 \rbrace$ contains two elements of $H$, so the rule does not define a map. The step "if $hN = h'N$ then $h = h'$" used $h^{-1}h' \in H \cap N = \lbrace e \rbrace$, and here $H \cap N = \langle a^2 \rangle$. What is true is $HN/N \cong H/(H \cap N) = C_4/\langle a^2 \rangle$ ([[grp.homs.second-isomorphism]]). For finite groups, $HN/N \cong H$ forces $|H \cap N| = 1$ by counting; for infinite groups it does not ([[x.grp.homs.second-isomorphism.14]]).
+  *Where the argument fails*
+
+  The proof of [[grp.homs.complement-copies-quotient]] in [[grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor]] sends each coset of $N$ in $HN$ to "its" element of $H$. Here the coset $N = \lbrace e, a^2 \rbrace$ contains two elements of $H$, so the rule does not define a map. The step "if $hN = h'N$ then $h = h'$" used $h^{-1}h' \in H \cap N = \lbrace e \rbrace$, and here $H \cap N = \langle a^2 \rangle$. What is true is $HN/N \cong H/(H \cap N) = C_4/\langle a^2 \rangle$ ([[grp.homs.second-isomorphism]]). For finite groups, $HN/N \cong H$ forces $|H \cap N| = 1$ by counting; for infinite groups it does not ([[x.grp.homs.second-isomorphism.14]]).
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 370
@@ -16,3 +20,20 @@ references:
 - grp.homs.complement-copies-quotient.proof-move-past-the-normal-factor
 - grp.homs.second-isomorphism
 - x.grp.homs.second-isomorphism.14
+title: The cyclic group of order four and its subgroup of order two
+gist: With $H$ the whole of $C_4$ and $N$ its subgroup of order $2$, the quotient $HN/N$ has two elements and $H$
+  has four.
+parts:
+- id: witness
+  title: The witness
+  reason: A group that is its own subgroup $H$ is the smallest way to make the intersection non-trivial.
+- id: failure
+  title: Where the argument fails
+  reason: The failing step is the one that spends the hypothesis of the corollary.
+requires:
+- atom: grp.homs.second-isomorphism
+  capability: read
+  reason: It names what the quotient is in place of $H$.
+- atom: grp.homs.complement-copies-quotient
+  capability: read
+  reason: The failing step is located in a proof of this corollary.

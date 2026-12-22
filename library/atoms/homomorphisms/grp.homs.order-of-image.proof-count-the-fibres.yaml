@@ -3,15 +3,21 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof of [[grp.homs.order-of-image-finite-domain]]: sort $G$ by the value of $f$.**
+  *The idea*
 
-  *Idea.* Put each element of a finite group $G$ in a pile according to its image. There is one pile for each element of the image, and every pile is a coset of the kernel, so all piles have the same size.
+  Put each element of a finite group $G$ in a pile according to its image. There is one pile for each element of the image, and every pile is a coset of the kernel, so all piles have the same size.
 
-  Let $G$ be finite and $K = \ker f$. For $x \in \operatorname{im} f$ let $F_x = \lbrace a \in G : f(a) = x \rbrace$. Every element $a$ of $G$ lies in exactly one of these sets, namely $F_{f(a)}$, so
+  *The argument*
+
+  *Step 1.* $|G|$ is the sum of the sizes of the fibres over the elements of the image. Let $G$ be finite and $K = \ker f$. For $x \in \operatorname{im} f$ let $F_x = \lbrace a \in G : f(a) = x \rbrace$. Every element $a$ of $G$ lies in exactly one of these sets, namely $F_{f(a)}$, so
 
   $$\lvert G \rvert = \sum_{x \in \operatorname{im} f} \lvert F_x \rvert .$$
 
-  Fix $x \in \operatorname{im} f$ and choose $a$ with $f(a) = x$. For $b \in G$, $f(b) = f(a)$ exactly when $a^{-1}b \in K$, so $F_x = aK$ ([[tech.fibres-are-cosets]]). The map $k \mapsto ak$ from $K$ to $aK$ is surjective by the definition of $aK$, and injective because $ak = ak'$ gives $k = k'$ on multiplying by $a^{-1}$. So $\lvert F_x \rvert = \lvert K \rvert$ for every $x$, the sum has $\lvert \operatorname{im} f \rvert$ equal terms, and $\lvert G \rvert = \lvert \operatorname{im} f \rvert \cdot \lvert K \rvert$. $\blacksquare$
+  *Step 2.* Each $F_x$ is a coset $aK$. Fix $x \in \operatorname{im} f$ and choose $a$ with $f(a) = x$. For $b \in G$, $f(b) = f(a)$ exactly when $a^{-1}b \in K$, so $F_x = aK$ ([[tech.fibres-are-cosets]]).
+
+  *Step 3.* $|F_x| = |K|$ for every $x \in \operatorname{im} f$. The map $k \mapsto ak$ from $K$ to $aK$ is surjective by the definition of $aK$, and injective because $ak = ak'$ gives $k = k'$ on multiplying by $a^{-1}$. So $\lvert F_x \rvert = \lvert K \rvert$ for every $x$.
+
+  *Step 4.* $|G| = |\operatorname{im} f| \cdot |K|$. The sum has $\lvert \operatorname{im} f \rvert$ equal terms, and $\lvert G \rvert = \lvert \operatorname{im} f \rvert \cdot \lvert K \rvert$. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/05-first-isomorphism.md
   first: 319
@@ -32,4 +38,62 @@ proves: grp.homs.order-of-image-finite-domain
 requires:
 - atom: grp.homs.fibres-of-homomorphism
   capability: apply
-  reason: Identify each nonempty fibre as a kernel coset of the same size, then count one fibre for each image element.
+  reason: Identify each nonempty fibre as a kernel coset of the same size, then count one fibre for each
+    image element.
+title: Sorting a finite group by the value of a homomorphism
+gist: The fibres over the values of $f$ partition $G$ into equal blocks, one for each element of the image.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Sort by value
+  output: $|G| = \sum_{x \in \operatorname{im} f} |F_x|$.
+- id: s2
+  title: Each fibre is a coset
+  output: $F_x = aK$ for any $a$ with $f(a) = x$.
+- id: s3
+  title: Each fibre has the size of the kernel
+  output: $|F_x| = |K|$ for every $x \in \operatorname{im} f$.
+  after:
+  - s2
+- id: s4
+  title: Count
+  output: $|G| = |\operatorname{im} f| \cdot |K|$.
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s3
+  - s4
+  note: s1 adds finitely many whole numbers; s3 reads a bijection as an equality of whole numbers; s4
+    multiplies them.
+- hypothesis: f is a homomorphism from G to H
+  used_in:
+  - s2
+  note: Through grp.homs.fibres-of-homomorphism. s1 holds for any map out of a finite set.
+- hypothesis: H is finite
+  used_in: []
+  note: Not assumed. Only the image is counted, and it is finite because G is.
+techniques:
+- atom: tech.count-by-fibres
+  citation: The domain is counted as the sum of the fibres of f, which becomes a product because the fibres
+    have one size.
+  span: whole
+- atom: tech.fibres-are-cosets
+  citation: The fibre over f(a) is the coset aK.
+  span:
+  - s2
+- atom: tech.translate-by-an-element
+  citation: Left translation by a carries K bijectively onto aK.
+  span:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/FirstIsomorphism.lean
+  declaration: Arche.Lessons.Homomorphisms.FirstIsomorphism.orderOfImageByFibreCount
+  scope: Counts a finite domain by summing over the range and identifying each fibre with the kernel by coset translation. The target need not be finite.

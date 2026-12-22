@@ -3,15 +3,27 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the divisibility statement.**
+  *The idea*
 
-  *Idea.* Write $|X|$ as the number of fixed points plus the sizes of the other orbits; by hypothesis $k$ divides each of those sizes.
+  Let a group $G$ act on a finite set $X$, and let $k$ be a positive integer that divides $[G : G_x]$ for every $x \in X$ with $[G : G_x] > 1$. Write $|X|$ as the number of fixed points plus the sizes of the other orbits; by hypothesis $k$ divides each of those sizes.
 
-  Let $R'$ be a set of representatives of the orbits with more than one point ([[grp.actions.orbit-representatives]]). By the orbit equation ([[grp.actions.orbit-equation]]), which is stated for any group acting on a finite set,
+  *The argument*
+
+  *Step 1.* The size of $X$ is the number of fixed points plus a sum of indices greater than $1$. Let $R'$ be a set of representatives of the orbits with more than one point ([[grp.actions.orbit-representatives]]). By the orbit equation ([[grp.actions.orbit-equation]]), which is stated for any group acting on a finite set,
 
   $$|X| = |\operatorname{Fix}_G(X)| + \sum_{x \in R'} [G : G_x] ,$$
 
-  and each index in the sum is greater than $1$. Here $[G : G_x] = |G \cdot x|$ by [[grp.actions.orbit-stabiliser-bijection]], whose bijection $g G_x \mapsto g \cdot x$ between the left cosets of $G_x$ and the orbit needs no finiteness of $G$; so the indices are finite even when $G$ is infinite. By hypothesis $k$ divides each of them, so $k$ divides the sum, which is $|X| - |\operatorname{Fix}_G(X)|$. That is the congruence. If also $k$ divides $|X|$, then $k$ divides $|X| - (|X| - |\operatorname{Fix}_G(X)|) = |\operatorname{Fix}_G(X)|$. Nothing forces a fixed point: if every orbit has more than one point, the number of fixed points is $0$, which every $k$ divides. $\blacksquare$
+  and each index in the sum is greater than $1$.
+
+  *Step 2.* The indices in the sum are finite. Here $[G : G_x] = |G \cdot x|$ by [[grp.actions.orbit-stabiliser-bijection]], whose bijection $g G_x \mapsto g \cdot x$ between the left cosets of $G_x$ and the orbit needs no finiteness of $G$; so the indices are finite even when $G$ is infinite.
+
+  *Step 3.* The number of fixed points is congruent to $|X|$ modulo $k$. By hypothesis $k$ divides each index in the sum of Step 1, so $k$ divides the sum, which is $|X| - |\operatorname{Fix}_G(X)|$. That is the congruence.
+
+  *Step 4.* A number $k$ that also divides $|X|$ divides the number of fixed points. If also $k$ divides $|X|$, then $k$ divides $|X| - (|X| - |\operatorname{Fix}_G(X)|) = |\operatorname{Fix}_G(X)|$. $\blacksquare$
+
+  *Remarks*
+
+  Nothing forces a fixed point: if every orbit has more than one point, the number of fixed points is $0$, which every $k$ divides.
 source:
   path: lessons/groups/actions/08-fixed-point-congruence.md
   first: 162
@@ -42,6 +54,65 @@ requires:
 - atom: grp.actions.orbit-equation
   capability: apply
   reason: Express the difference from the fixed-point count as the sum of indices of nonsingleton orbits.
-- atom: grp.actions.orbit-stabiliser-index
+- atom: grp.actions.orbit-stabiliser-bijection
   capability: apply
   reason: Ensure those subgroup indices are finite because the orbits are finite.
+- atom: grp.actions.orbit-representatives
+  capability: read
+  reason: The sum in the orbit equation runs over one point from each orbit with more than one point.
+title: Reading the orbit equation modulo k
+gist: Every term of the orbit equation except the count of fixed points is a multiple of $k$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It checks that the indices are whole numbers before it divides them by $k$.
+- id: remarks
+  title: Remarks
+  reason: The congruence allows the number of fixed points to be zero.
+steps:
+- id: s1
+  title: Write the orbit equation
+  output: '$|X| = |\operatorname{Fix}_G(X)| + \sum_{x \in R''} [G : G_x]$, with every index greater than $1$.'
+- id: s2
+  title: The indices are whole numbers
+  output: 'Each index $[G : G_x]$ in the sum is finite, also when $G$ is infinite.'
+  after:
+  - s1
+- id: s3
+  title: Reduce modulo k
+  output: $|\operatorname{Fix}_G(X)| \equiv |X| \pmod k$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: When k divides the size of the set
+  output: If $k$ divides $|X|$, then $k$ divides $|\operatorname{Fix}_G(X)|$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: $G$ acts on $X$
+  used_in:
+  - s1
+  - s2
+  note: s1 through grp.actions.orbit-equation; s2 through grp.actions.orbit-stabiliser-bijection.
+- hypothesis: $X$ is finite
+  used_in:
+  - s1
+  - s2
+  note: s1 because the orbit equation is stated for a finite set; s2 because an orbit is a subset of $X$.
+- hypothesis: '$k$ is a positive integer dividing $[G : G_x]$ whenever $[G : G_x] > 1$'
+  used_in:
+  - s3
+- hypothesis: $k$ divides $|X|$
+  used_in:
+  - s4
+  note: Assumed only for the last assertion of the statement.
+- hypothesis: $G$ is finite
+  used_in: []
+  note: Not assumed. s2 is the step that would be immediate for a finite group.
+lean:
+  path: lean/Arche/Lessons/Actions/OrbitIndexSums.lean
+  declaration: Arche.Lessons.Actions.OrbitIndexSums.fixed
+  scope: "For any group acting on a finite set, chooses representatives of nonsingleton orbits, uses their finite indices in the orbit equation and proves the congruence and conditional divisibility. No existence of a fixed point is asserted."

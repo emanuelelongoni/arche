@@ -1,0 +1,31 @@
+id: dev.grp.homs.kernel.which-subgroups.check-07
+development: dev.grp.homs.kernel.which-subgroups
+about:
+  atom: grp.homs.injective-iff-trivial-kernel
+capability: apply
+form: choice
+question: |-
+  Each of these maps is a homomorphism. Decide from its kernel alone which are injective. Select all that are. Here $\mathbb{Z}/12$ is taken under addition and $\mathbb{R}^\times$ is the group of non-zero real numbers under multiplication.
+choice:
+  multiple: true
+  options:
+  - '$\mathbb{Z}/12 \to \mathbb{Z}/12$, $x \mapsto 5x$'
+  - '$\mathbb{Z}/12 \to \mathbb{Z}/12$, $x \mapsto 4x$'
+  - '$\mathbb{R}^\times \to \mathbb{R}^\times$, $x \mapsto x^2$'
+  - '$\mathbb{R}^\times \to \mathbb{R}^\times$, $x \mapsto x^3$'
+  answer: [0, 3]
+explanation: |-
+  If $5x = 0$ in $\mathbb{Z}/12$ then $x = 25x = 5 \cdot 5x = 0$, since $25$ leaves remainder $1$ on division by $12$. So the kernel of $x \mapsto 5x$ is $\lbrace 0 \rbrace$ and the map is injective.
+
+  The kernel of $x \mapsto 4x$ contains $3$, since $4 \cdot 3 = 12$. It is not trivial, so the map is not injective.
+
+  The kernel of $x \mapsto x^2$ on $\mathbb{R}^\times$ is $\lbrace 1, -1 \rbrace$, so the map is not injective. The kernel of $x \mapsto x^3$ is the set of real numbers with $x^3 = 1$, which is $\lbrace 1 \rbrace$: if $x > 1$ then $x^3 > 1$, if $0 < x < 1$ then $x^3 < 1$, and if $x < 0$ then $x^3 < 0$. So the cube map is injective.
+
+  No two values were compared. In each case one equation, $f(x) = e$, was solved.
+lean:
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check07.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check07.certificate
+  scope: "Applies the kernel criterion to all four maps. Multiplication by 5 modulo 12 and cubing real units are injective. The other kernels contain 3 and −1 respectively, disproving injectivity. That 1 and −1 are the whole kernel of squaring is not proved."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

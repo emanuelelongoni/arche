@@ -3,16 +3,40 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Corollary ($p$-groups recognised by their elements).** Let $G$ be a finite group. Then $|G|$ is a power of $p$ (possibly $p^0 = 1$) if and only if the order of every element of $G$ is a power of $p$.
+  *The result*
 
-  Finiteness is used in the direction "if": Exercise 22 gives an infinite group all of whose elements have order a power of $p$.
+  Let $G$ be a finite group and $p$ a prime. Then $|G|$ is a power of $p$ (possibly $p^0 = 1$) if and only if the order of every element of $G$ is a power of $p$.
+
+  *Where finiteness is used*
+
+  Finiteness is used in the direction "if": part (a) of [[x.grp.actions.cauchy.22]] asks for an infinite group all of whose elements have order a power of $p$.
 source:
   path: lessons/groups/actions/09-cauchy.md
   first: 178
   last: 182
-references: []
+references:
+- x.grp.actions.cauchy.22
 relations:
 - relation: uses
   target: grp.actions.cauchy
-  reason: A prime q other than p dividing |G| would give an element of order q, which is not a power of
-    p.
+  reason: A prime q other than p dividing |G| would give an element of order q, which is not a power of p.
+- relation: illuminates
+  target: x.grp.actions.cauchy.22
+  reason: Part (a) of the problem asks for an infinite group in which every element has order a power of p;
+    such a group shows that the direction from the elements to the order needs finiteness.
+- relation: equivalent-to
+  target: grp.pgroups.p-group-iff-prime-power-order
+  reason: The same equivalence, stated there in the cluster on p-groups with a second proof by the class equation.
+title: Groups of prime power order recognised by their elements
+gist: For a finite group, having order a power of $p$ is the same as every element having order a power of
+  $p$.
+parts:
+- id: result
+  title: The result
+- id: finiteness
+  title: Where finiteness is used
+  reason: Only one of the two directions can even be asked of an infinite group.
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: The condition on the right is about the order of each element.

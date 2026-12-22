@@ -3,9 +3,13 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
+  *The example*
+
   $4 = 1 + 1 + 2$. A group of order $4$ with this class equation would have a centre of $2$ elements (the classes of size $1$), so a quotient $G/Z(G)$ of order $2$, which is cyclic; then $G$ would be abelian ([[grp.cosets.quotient-by-centre-cyclic]]) and all its classes would have one element. Likewise $6 = 1 + 1 + 2 + 2$ fails: the centre would have index $3$, and a group of order $3$ is cyclic.
 
-  *Where the argument fails.* A class equation carries more structure than divisibility. The number of $1$s is $|Z(G)|$, which is a subgroup of every centraliser, so it divides every $|C_G(x)|$; every class size divides $[G : Z(G)]$; and $[G:Z(G)]$ is never prime.
+  *Where the argument fails*
+
+  A class equation carries more structure than divisibility. The number of $1$s is $|Z(G)|$, and $Z(G)$ is a subgroup of every centraliser, so $|Z(G)|$ divides every $|C_G(x)|$; every class size divides $[G : Z(G)]$; and $[G:Z(G)]$ is never prime.
 source:
   path: lessons/groups/actions/11-classes-and-subgroups.md
   first: 522
@@ -13,3 +17,23 @@ source:
 refutes: grp.actions.false-any-sum-of-divisors-is-a-class-equation
 references:
 - grp.cosets.quotient-by-centre-cyclic
+title: Two sums of divisors that no group realises
+gist: The sums $4 = 1 + 1 + 2$ and $6 = 1 + 1 + 2 + 2$ would each force a cyclic quotient by the centre in a group that is not abelian.
+parts:
+- id: example
+  title: The example
+- id: failure
+  title: Where the argument fails
+requires:
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: The number of terms equal to $1$ is read as the order of the centre, in both sums.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: The cosets of the centre form a group whose order is the index of the centre, here $2$ or $3$.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A quotient of order $2$ or $3$ has prime order, so it is cyclic.
+- atom: grp.cosets.quotient-by-centre-cyclic
+  capability: apply
+  reason: A centre of index $2$ or $3$ has a cyclic quotient, which forces the group to be abelian.

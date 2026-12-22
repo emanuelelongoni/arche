@@ -1,0 +1,26 @@
+id: dev.grp.actions.coset-action.every-transitive-action.check-08
+development: dev.grp.actions.coset-action.every-transitive-action
+about:
+  atom: grp.actions.eg-lines-in-the-plane
+capability: apply
+form: table
+question: |-
+  For $p = 3$ and for $p = 5$, give the number of lines through $0$ in $\mathbb{F}_p^2$, the order of $G = GL_2(\mathbb{F}_p)$, and the order of the stabiliser $B$ of the line $\langle e_1 \rangle$.
+table:
+  columns: ["Number of lines", "Order of $G$", "Order of $B$"]
+  rows:
+  - label: "$p = 3$"
+    answers: [4, 48, 12]
+  - label: "$p = 5$"
+    answers: [6, 480, 80]
+explanation: |-
+  There are $p + 1$ lines; $|G| = (p^2 - 1)(p^2 - p)$; and $|B| = (p - 1)^2 p$. For $p = 3$: $4$ lines, $|G| = 8 \cdot 6 = 48$, $|B| = 4 \cdot 3 = 12$. For $p = 5$: $6$ lines, $|G| = 24 \cdot 20 = 480$, $|B| = 16 \cdot 5 = 80$.
+
+  In each row the first entry times the third is the second, $4 \cdot 12 = 48$ and $6 \cdot 80 = 480$. That is $|\mathcal{L}| = [G : B]$, which the isomorphism $\mathcal{L} \cong G/B$ requires.
+lean:
+  path: lean/Arche/Developments/ActionsCosetActionEveryTransitiveAction/Check08.lean
+  declaration: Arche.Developments.ActionsCosetActionEveryTransitiveAction.Check08.certificate
+  scope: "Counts the projective line, GL₂ and the stabiliser of the line spanned by e₁ over ZMod 3 and 5. Proves that this stabiliser is the group of invertible matrices with lower-left entry 0."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

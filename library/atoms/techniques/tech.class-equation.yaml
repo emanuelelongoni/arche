@@ -2,9 +2,28 @@ id: tech.class-equation
 kind: technique
 cluster: techniques
 status: draft
-body: Write |G| as |Z(G)| plus the sizes of the non-central conjugacy classes, each the index of a centraliser;
-  then use what is known of those indices (a prime dividing all of them, a congruence they all satisfy,
-  a lower bound) to learn about Z(G) or about the number of classes.
+body: |-
+  *When to use it*
+
+  The question is about the centre of a finite group, or about how many conjugacy classes it has, and something is known about the centraliser of every non-central element: its order, or its index.
+
+  *The method*
+
+  Write $|G|$ as $|Z(G)|$ plus the sizes of the non-central conjugacy classes, each the index of a centraliser; then use what is known of those indices (a prime dividing all of them, a congruence they all satisfy, a lower bound) to learn about $Z(G)$ or about the number of classes. The equation written down is [[grp.actions.class-equation]]. It is the orbit equation ([[grp.actions.orbit-equation]]) for $G$ acting on its own elements by conjugation: the fixed points are the central elements and the stabilisers are the centralisers.
+
+  *In use*
+
+  (a) A prime divides every term. In [[grp.pgroups.centre-nontrivial.proof-class-equation]] the group has order $p^n$ with $n \ge 1$. Every class with more than one element has size a positive power of $p$, and $p$ divides $|G|$, so $p$ divides $|Z(G)|$.
+
+  (b) A prime divides every term, or else a centraliser is a smaller group to pass to. [[grp.actions.cauchy.proof-induction-with-the-class-equation]] and [[grp.sylow.existence.proof-class-equation-induction]] are inductions on $|G|$ built on this alternative. In the first, either the centraliser of some non-central element has order divisible by $p$, and the induction hypothesis is applied to it; or none has, and then $p$ divides every index in the equation and so divides $|Z(G)|$. In the second, either some index is prime to $p$, and then the whole power of $p$ dividing $|G|$ divides the order of that centraliser; or $p$ divides every index and so divides $|Z(G)|$.
+
+  (c) A second prime divides every term. In [[grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample]] every proper subgroup of a least counterexample has order a power of $p$. A prime $q \ne p$ dividing $|G|$ therefore divides every index in the equation, hence $|Z(G)|$, which is impossible because the centre is a proper subgroup.
+
+  (d) A congruence, and a lower bound. [[grp.pgroups.class-number-congruence.proof-reduce-class-sizes-mod-p-minus-1]] reads the list of all the class sizes of a group of order $p^n$ modulo $p - 1$: each size is a power of $p$, so it is congruent to $1$, and the sum $p^n$ is congruent to the number of classes. For its bound on the number of classes it gives every non-central class at least $p$ elements.
+
+  *What it is not*
+
+  [[tech.act-by-conjugation-on-elements]] sets up the action and names its orbits and stabilisers; the present technique begins when the sizes of the orbits have been added up. [[tech.count-fixed-points-mod-p]] is the same reduction modulo $p$ for any action of a $p$-group on a finite set. Use (a) is its case for conjugation; (b) and (c) are not cases of it, because the group is not assumed to be a $p$-group, and (d) is not, because the modulus is $p - 1$. [[tech.orbit-sizes-divide-the-order]] uses only that each orbit size divides the order of the group, for any action, and looks for an orbit of a particular size; here the action is fixed, and what is learned concerns the fixed points, which form the centre, or the number of orbits.
 source:
   path: lessons/groups/pgroups/proposals.yaml
 details:
@@ -13,8 +32,12 @@ details:
   move: Write |G| as |Z(G)| plus the sizes of the non-central conjugacy classes, each the index of a centraliser;
     then use what is known of those indices (a prime dividing all of them, a congruence they all satisfy,
     a lower bound) to learn about Z(G) or about the number of classes.
+  cue: The question is about the centre of a finite group, or about how many conjugacy classes it has,
+    and something is known about the centraliser of every non-central element.
   instances:
   - grp.pgroups.centre-nontrivial.proof-class-equation
+  - grp.actions.cauchy.proof-induction-with-the-class-equation
+  - grp.sylow.existence.proof-class-equation-induction
   - grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample
   - grp.pgroups.class-number-congruence.proof-reduce-class-sizes-mod-p-minus-1
   - x.grp.pgroups.centre.02
@@ -33,8 +56,33 @@ requires:
 - atom: grp.cosets.centre
   capability: read
   reason: Identifies the elements whose conjugacy classes have size one.
-references: []
+- atom: grp.actions.class-equation
+  capability: apply
+  reason: It is the equation the technique writes down before reading it.
+- atom: grp.actions.orbit-equation
+  capability: read
+  reason: The class equation is this equation for the conjugation action, which is why the same reading
+    works for other actions.
+references:
+- grp.actions.cauchy.proof-induction-with-the-class-equation
+- grp.actions.class-equation
+- grp.actions.orbit-equation
+- grp.pgroups.centre-nontrivial.proof-class-equation
+- grp.pgroups.class-number-congruence.proof-reduce-class-sizes-mod-p-minus-1
+- grp.pgroups.p-group-iff-prime-power-order.proof-minimal-counterexample
+- grp.sylow.existence.proof-class-equation-induction
+- tech.act-by-conjugation-on-elements
+- tech.count-fixed-points-mod-p
+- tech.orbit-sizes-divide-the-order
 relations:
+- relation: catalogue-instance
+  target: grp.actions.cauchy.proof-induction-with-the-class-equation
+  reason: Its second case reads the class equation modulo p, every index being a multiple of p, to put
+    p into the order of the centre.
+- relation: catalogue-instance
+  target: grp.sylow.existence.proof-class-equation-induction
+  reason: Its two cases are the two outcomes of reading the class equation modulo p, an index prime to
+    p or p dividing the order of the centre.
 - relation: catalogue-instance
   target: grp.pgroups.centre-nontrivial.proof-class-equation
   reason: The technique author lists this mathematical unit as an instance of the move.
@@ -65,3 +113,30 @@ relations:
 - relation: confusable-with
   target: tech.orbit-sizes-divide-the-order
   reason: The technique catalogue identifies these moves as easily confused.
+title: Reading the class equation
+gist: Once the order of a finite group is written as its centre plus centraliser indices, a property shared by every index passes to the centre or to the number of classes.
+grain: strategy
+components:
+- tech.act-by-conjugation-on-elements
+- tech.sum-over-orbits
+parts:
+- id: cue
+  title: When to use it
+- id: method
+  title: The method
+- id: use
+  title: In use
+  reason: The four uses differ in what is known of the indices, a prime, a second prime, a congruence or a bound.
+- id: neighbours
+  title: What it is not
+  reason: Three neighbouring techniques share the sum over orbits and differ in the action or in what is read from it.
+steps:
+- id: write
+  output: The order of the group is the order of the centre plus the indices of the centralisers of representatives of the non-central classes.
+- id: know
+  output: Every index in the sum has a stated property, such as divisibility by a prime, a residue, or a lower bound.
+- id: read
+  output: The order of the centre, or the number of classes, inherits a consequence of that property.
+  after:
+  - write
+  - know

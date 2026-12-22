@@ -2,14 +2,88 @@ id: grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
 kind: proof
 cluster: actions
 status: draft
+title: Conjugation on a normal subgroup
+gist: The group acts by conjugation on its normal subgroup $N$, a set of $p^k$ points whose fixed points
+  are $N \cap Z(G)$, and the congruence counts them.
 body: |-
-  **Proof that a non-trivial normal subgroup of a $p$-group meets the centre in more than $e$ ([[grp.pgroups.normal-meets-centre]]).**
+  *The idea*
 
-  *Idea.* Let the group act on the normal subgroup by conjugation. The fixed points are the elements of $N$ that are central, and the identity is one of them; the congruence then supplies at least $p - 1$ more.
+  Let the group act on the normal subgroup by conjugation. The fixed points are the elements of $N$ that are central, and the identity is one of them; the congruence then supplies at least $p - 1$ more.
 
-  Let $G$ have order $p^n$ and let $N \trianglelefteq G$ with $N \ne \lbrace e \rbrace$. For $g \in G$ and $x \in N$, $g x g^{-1} \in N$ because $N$ is normal ([[grp.cosets.normal-subgroup]]). So the conjugation action of $G$ on itself ([[grp.actions.conjugation-action]]) restricts to an action on the set $N$. An element $x \in N$ is fixed by it exactly when $g x g^{-1} = x$ for all $g \in G$, that is when $x \in Z(G)$ ([[grp.cosets.centre]]). So the set of fixed points is $N \cap Z(G)$.
+  *The argument*
 
-  By [[grp.cosets.lagrange]], $|N| = p^k$ with $k \ge 1$ since $N \ne \lbrace e \rbrace$. By [[grp.actions.fixed-point-congruence]], $|N \cap Z(G)| \equiv p^k \equiv 0 \pmod p$. Since $e \in N \cap Z(G)$, the number is at least $1$, so it is at least $p \ge 2$. $\blacksquare$
+  *Step 1.* Conjugation by elements of $G$ is an action of $G$ on the set $N$. Let $G$ have order $p^n$ and let $N \trianglelefteq G$ with $N \ne \lbrace e \rbrace$. For $g \in G$ and $x \in N$, $g x g^{-1} \in N$ because $N$ is normal ([[grp.cosets.normal-subgroup]]). So the conjugation action of $G$ on itself ([[grp.actions.conjugation-action]]) restricts to an action on the set $N$.
+
+  *Step 2.* The set of fixed points is $N \cap Z(G)$. An element $x \in N$ is fixed by it exactly when $g x g^{-1} = x$ for all $g \in G$, that is when $x \in Z(G)$ ([[grp.cosets.centre]]). So the set of fixed points is $N \cap Z(G)$.
+
+  *Step 3.* The order of $N$ is $p^k$ with $k \ge 1$. By [[grp.cosets.lagrange]], $|N| = p^k$ with $k \ge 1$ since $N \ne \lbrace e \rbrace$.
+
+  *Step 4.* The number $|N \cap Z(G)|$ is divisible by $p$. By [[grp.actions.fixed-point-congruence]], $|N \cap Z(G)| \equiv p^k \equiv 0 \pmod p$.
+
+  *Step 5.* The intersection has at least $p$ elements. Since $e \in N \cap Z(G)$, the number is at least $1$, so it is at least $p \ge 2$. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+  reason: The set acted on is the normal subgroup, which is what brings $N$ into the count.
+- id: argument
+  title: The argument
+  reason: Normality is used once, to make $N$ a set on which $G$ acts; the rest is the congruence.
+steps:
+- id: s1
+  title: The action
+  output: $g \cdot x = g x g^{-1}$ is an action of $G$ on the set $N$.
+- id: s2
+  title: The fixed points
+  output: The set of fixed points is $N \cap Z(G)$.
+  after:
+  - s1
+- id: s3
+  title: The order of $N$
+  output: $|N| = p^k$ with $k \ge 1$.
+- id: s4
+  title: The congruence
+  output: $|N \cap Z(G)| \equiv 0 \pmod p$.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: At least $p$
+  output: $|N \cap Z(G)| \ge p$.
+  after:
+  - s4
+hypotheses:
+- hypothesis: p is a prime
+  used_in:
+  - s3
+  - s4
+  note: s3 needs a divisor of p^n to be a power of p; s4 through grp.actions.fixed-point-congruence.
+- hypothesis: G is finite
+  used_in:
+  - s3
+  - s4
+  note: s3 through Lagrange's theorem; s4 counts the finite set N.
+- hypothesis: G is a p-group
+  used_in:
+  - s3
+  - s4
+  note: s3 needs |G| to be a power of p; s4 applies the congruence to G as the acting group.
+- hypothesis: N is normal in G
+  used_in:
+  - s1
+  note: Without it conjugation by G does not carry N to itself.
+- hypothesis: N is not trivial
+  used_in:
+  - s3
+  note: It gives k ≥ 1. s4 needs k ≥ 1, so that p divides the size of the set, and takes it from s3.
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: The fixed points of the $p$-group $G$ on the set $N$ are counted modulo $p$, with the identity
+    known beforehand.
+  span: whole
+- atom: tech.interpret-the-fixed-points
+  citation: An element of $N$ fixed under conjugation by all of $G$ is central.
+  span:
+  - s2
 source:
   path: lessons/groups/actions/08-fixed-point-congruence.md
   first: 276
@@ -39,15 +113,13 @@ references:
 - grp.cosets.lagrange
 - grp.cosets.normal-subgroup
 - grp.pgroups.centre-nontrivial.proof-class-equation
-- grp.pgroups.normal-meets-centre
 annotations:
   uses_note:
   - '[[grp.actions.fixed-point-congruence]], [[grp.actions.conjugation-action]], [[grp.cosets.normal-subgroup]],
     [[grp.cosets.centre]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct. With $N = G$ this is the statement that a non-trivial $p$-group has non-trivial centre, which
-    [[grp.pgroups.centre-nontrivial.proof-class-equation]] proved from the class equation by the same
-    count.
+    [[grp.pgroups.centre-nontrivial.proof-class-equation]] proved from the class equation by the same count.
 requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
@@ -61,3 +133,16 @@ requires:
 - atom: grp.actions.fixed-point-congruence
   capability: apply
   reason: Obtain a positive multiple of p as the number of fixed points.
+- atom: grp.actions.conjugation-action
+  capability: read
+  reason: The action on N is the conjugation action of G on itself, restricted.
+- atom: grp.cosets.centre
+  capability: read
+  reason: A fixed point of the action is recognised as a central element.
+lean:
+  path: lean/Arche/Lessons/PGroups/PCentre.lean
+  declaration: Arche.Lessons.PGroups.PCentre.normalFixed
+  scope: >-
+    For a group of order p^n, conjugation on the nontrivial normal subgroup identifies its fixed
+    points with the central intersection. The congruence gives divisibility by p, at least p
+    elements and nontriviality. That each hypothesis is needed is not covered.

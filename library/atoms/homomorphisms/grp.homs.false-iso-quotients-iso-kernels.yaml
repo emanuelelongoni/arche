@@ -3,12 +3,25 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "if $G/M \cong G/N$ then $M \cong N$."**
+  *The false claim*
 
-  *Why it is tempting.* It is [[grp.homs.false-iso-subgroups-iso-quotients]] turned round, and it looks like cancelling $G$ from both sides.
+  Let $M$ and $N$ be normal subgroups of a group $G$. The claim is that if $G/M \cong G/N$ then $M \cong N$.
+
+  *Why it is tempting*
+
+  It is [[grp.homs.false-iso-subgroups-iso-quotients]] turned round, and it looks like cancelling $G$ from both sides.
 source:
   path: lessons/groups/homomorphisms/05-first-isomorphism.md
   first: 527
   last: 535
 references:
 - grp.homs.false-iso-subgroups-iso-quotients
+title: Isomorphic quotients need not come from isomorphic subgroups
+gist: A quotient does not remember the subgroup that was divided out, even up to isomorphism.
+parts:
+- id: claim
+  title: The false claim
+  reason: Both subgroups are normal in one group, so both quotients exist and can be compared.
+- id: temptation
+  title: Why it is tempting
+  reason: It treats the quotient as a fraction from which $G$ can be cancelled.

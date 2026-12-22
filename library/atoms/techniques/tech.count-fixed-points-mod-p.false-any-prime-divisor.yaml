@@ -3,11 +3,33 @@ kind: refuted-claim
 cluster: techniques
 status: draft
 body: |-
-  **False: "if $p$ divides $|G|$, then $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$ for every action of $G$ on a finite set $X$."**
+  *The false claim*
 
-  *Why it is tempting.* The congruence is usually quoted beside Sylow's theorems, where $p$ is any prime dividing $|G|$, and the proof seems to use only that orbit sizes divide $|G|$.
+  The following assertion is false. If $p$ divides $|G|$, then $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$ for every action of $G$ on a finite set $X$.
+
+  *Why it is tempting*
+
+  The congruence is usually quoted beside Sylow's theorems, where $p$ is any prime dividing $|G|$, and the proof seems to use only that orbit sizes divide $|G|$.
 source:
   path: lessons/techniques/count-fixed-points-mod-p.md
   first: 183
   last: 191
-references: []
+references:
+- grp.actions.false-congruence-for-any-group
+title: The congruence for any prime divisor of the order (false)
+gist: The false claim of [[grp.actions.false-congruence-for-any-group]] as it arises when the technique is used,
+  with a second witness.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: In Sylow theory the prime is any divisor of the order, and the congruence is met in that company.
+relations:
+- relation: equivalent-to
+  target: grp.actions.false-congruence-for-any-group
+  reason: The two atoms refute the same assertion, the congruence with p only dividing the order. This one has a
+    witness with p = 3 and a set of two points; that one has S_3 on three points with p = 2.
+- relation: contrasts-with
+  target: grp.actions.fixed-point-congruence
+  reason: The theorem assumes the order of the group is a power of p.

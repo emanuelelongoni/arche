@@ -3,27 +3,27 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof of the first isomorphism theorem: define the map on cosets and check it by hand.**
+  *The idea*
 
-  *Idea.* Two elements of $G$ have the same image under $f$ exactly when they lie in the same coset of $K$. Read in one direction this says that $\bar f$ is well defined; read in the other it says that $\bar f$ is injective.
+  Two elements of $G$ have the same image under $f$ exactly when they lie in the same coset of $K$. Read in one direction this says that $\bar f$ is well defined; read in the other it says that $\bar f$ is injective.
 
-  For $a, b \in G$,
+  *The argument*
+
+  *Step 1.* For $a, b \in G$, the values $f(a)$ and $f(b)$ are equal exactly when the cosets $aK$ and $bK$ are equal. For $a, b \in G$,
 
   $$f(a) = f(b) \iff f(a)^{-1} f(b) = e \iff f(a^{-1} b) = e \iff a^{-1} b \in K \iff aK = bK . \qquad (\ast)$$
 
-  The second step holds because $f$ is a homomorphism, so $f(a^{-1}b) = f(a)^{-1} f(b)$; the third is the definition of $K$; the last is the criterion for two left cosets to be equal ([[grp.cosets.coset-equality]], [[tech.turn-coset-equality-into-membership]]).
+  The second equivalence holds because $f$ is a homomorphism, so $f(a^{-1}b) = f(a)^{-1} f(b)$; the third is the definition of $K$; the last is the criterion for two left cosets to be equal ([[grp.cosets.coset-equality]], [[tech.turn-coset-equality-into-membership]]).
 
-  *$\bar f$ is well defined.* A coset can be written as $aK$ for many elements $a$. If $aK = bK$ then $f(a) = f(b)$, by $(\ast)$ read from right to left. So the value $f(a)$ depends only on the coset $aK$ ([[tech.check-well-definedness]]).
+  *Step 2.* $\bar f$ is well defined. A coset can be written as $aK$ for many elements $a$. If $aK = bK$ then $f(a) = f(b)$, by $(\ast)$ read from right to left. So the value $f(a)$ depends only on the coset $aK$ ([[tech.check-well-definedness]]).
 
-  *$\bar f$ is a homomorphism.* $K$ is normal, so $G/K$ is a group with $(aK)(bK) = abK$, and $\bar f(aK \cdot bK) = \bar f(abK) = f(ab) = f(a) f(b) = \bar f(aK)\, \bar f(bK)$.
+  *Step 3.* $\bar f$ is a homomorphism. $K$ is normal, so $G/K$ is a group with $(aK)(bK) = abK$, and $\bar f(aK \cdot bK) = \bar f(abK) = f(ab) = f(a) f(b) = \bar f(aK)\, \bar f(bK)$.
 
-  *$\bar f$ is injective.* If $\bar f(aK) = \bar f(bK)$, that is $f(a) = f(b)$, then $aK = bK$, by $(\ast)$ read from left to right.
+  *Step 4.* $\bar f$ is injective. If $\bar f(aK) = \bar f(bK)$, that is $f(a) = f(b)$, then $aK = bK$, by $(\ast)$ read from left to right.
 
-  *$\bar f$ is onto $\operatorname{im} f$.* Every element of $\operatorname{im} f$ is $f(a)$ for some $a \in G$, and $f(a) = \bar f(aK)$.
+  *Step 5.* $\bar f$ is onto $\operatorname{im} f$, and so it is an isomorphism from $G/K$ to $\operatorname{im} f$. Every element of $\operatorname{im} f$ is $f(a)$ for some $a \in G$, and $f(a) = \bar f(aK)$. So $\bar f$ is a bijective homomorphism from $G/K$ to the group $\operatorname{im} f$, which is an isomorphism ([[grp.foundations.isomorphic-groups]]).
 
-  So $\bar f$ is a bijective homomorphism from $G/K$ to the group $\operatorname{im} f$, which is an isomorphism ([[grp.foundations.isomorphic-groups]]).
-
-  *The three consequences.* (1) If $f$ is surjective, $\operatorname{im} f = H$. (2) For $a \in G$, $\iota(\bar f(\pi(a))) = \bar f(aK) = f(a)$; and $\iota \circ \bar f$ is injective and a homomorphism, as a composite of two injective homomorphisms. (3) If $Q \cong \operatorname{im} f$ for a homomorphism $f$ out of $G$, then $Q \cong G/\ker f$ and $\ker f$ is normal. Conversely, $G/N$ is the image of the projection $\pi : G \to G/N$, so a group isomorphic to $G/N$ is isomorphic to the image of a homomorphism out of $G$. $\blacksquare$
+  *Step 6.* The three consequences hold. (1) If $f$ is surjective, $\operatorname{im} f = H$. (2) For $a \in G$, $\iota(\bar f(\pi(a))) = \bar f(aK) = f(a)$; and $\iota \circ \bar f$ is injective and a homomorphism, as a composite of two injective homomorphisms. (3) If $Q \cong \operatorname{im} f$ for a homomorphism $f$ out of $G$, then $Q \cong G/\ker f$ and $\ker f$ is normal. Conversely, $G/N$ is the image of the projection $\pi : G \to G/N$, so a group isomorphic to $G/N$ is isomorphic to the image of a homomorphism out of $G$. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/05-first-isomorphism.md
   first: 249
@@ -97,29 +97,35 @@ requires:
 steps:
 - id: equal-values
   output: For a, b in G, f(a) = f(b) holds exactly when aK = bK.
+  title: Equal values mean equal cosets
 - id: well-defined
   output: The value f(a) depends only on the coset aK, so f̄(aK) = f(a) defines a map on G/K.
   after:
   - equal-values
+  title: The rule is a map
 - id: homomorphism
   output: f̄(aK · bK) = f(ab) = f̄(aK) f̄(bK).
   after:
   - well-defined
+  title: It preserves products
 - id: injective
   output: f̄(aK) = f̄(bK) forces aK = bK.
   after:
   - equal-values
   - well-defined
+  title: It is injective
 - id: onto
   output: Every element f(a) of im f is the value f̄(aK), so f̄ is an isomorphism from G/K to im f.
   after:
   - homomorphism
   - injective
+  title: It reaches the whole image
 - id: consequences
-  output: The case of surjective f, the factorisation f = ι ∘ f̄ ∘ π with ι ∘ f̄ injective, and the description
-    of the images of G as its quotients.
+  output: Consequence 1 for surjective f; the factorisation f = ι ∘ f̄ ∘ π with ι ∘ f̄ an injective homomorphism;
+    and a group is an image of G exactly when it is isomorphic to a quotient of G.
   after:
   - onto
+  title: The three consequences
 lean:
   path: lean/Arche/Lessons/Homomorphisms/FirstIsomorphismRoutes.lean
   declaration: Arche.Lessons.Homomorphisms.FirstIsomorphismRoutes.by_checking
@@ -127,3 +133,47 @@ lean:
     The steps equal-values, well-defined, homomorphism, injective and onto are equal_values, well_defined
     with the map down, homomorphism, injective and onto. The last step is the lemma consequences in the same
     file. Consequence 3 is stated as two implications, for an image of f and for any quotient of G.
+title: Proof by checking the map on cosets
+gist: One chain of equivalences, from equal values to equal cosets, is read one way for well-definedness
+  and the other way for injectivity.
+parts:
+- id: idea
+  title: The idea
+  reason: It says in advance that two of the four checks are one equivalence read in two directions.
+- id: argument
+  title: The argument
+  reason: The equivalence $(\ast)$ is proved first because the checks of well-definedness and of injectivity
+    both quote it.
+hypotheses:
+- hypothesis: 'f : G → H is a homomorphism of groups'
+  used_in:
+  - equal-values
+  - homomorphism
+  - onto
+  - consequences
+  note: equal-values moves the inverse and the product through f; homomorphism uses f(ab) = f(a)f(b); onto
+    needs im f to be a group, through grp.homs.kernel-image-subgroups; consequences composes homomorphisms.
+    The steps well-defined and injective use f only through equal-values.
+- hypothesis: K is the kernel of f
+  used_in:
+  - equal-values
+  - homomorphism
+  - consequences
+  note: equal-values uses the definition of K; homomorphism needs K normal, which a kernel is by grp.homs.kernel-normal,
+    so that G/K is a group; consequences takes N = ker f in consequence 3.
+- hypothesis: f is surjective
+  used_in:
+  - consequences
+  note: Assumed in consequence 1 only. The isomorphism onto im f and consequences 2 and 3 hold without it.
+- hypothesis: G or H is finite
+  used_in: []
+  note: Not assumed; no step counts anything.
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: The last equivalence of the chain turns aK = bK into the membership of a⁻¹b in K.
+  span:
+  - equal-values
+- atom: tech.check-well-definedness
+  citation: Two names aK = bK of one coset are shown to give one value f(a) = f(b).
+  span:
+  - well-defined

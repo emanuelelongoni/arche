@@ -3,15 +3,19 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the theorem on when the core cannot be trivial.**
+  *The idea*
 
-  *Idea.* If the core were trivial, $G$ itself would be the group $G/N$ that the $n!$ theorem places inside $S_n$.
+  If the core were trivial, $G$ itself would be the group $G/N$ that [[grp.actions.n-factorial]] places inside $S_n$.
 
-  By part 1 of [[grp.actions.n-factorial]], $N$ is a normal subgroup of $G$ and $N \le H$. Since $H \ne G$, also $N \ne G$. Suppose $N = \lbrace e \rbrace$. The map $g \mapsto g\lbrace e \rbrace$ is an isomorphism from $G$ to $G/\lbrace e \rbrace = G/N$, and by part 2 the group $G/N$ is isomorphic to a subgroup of $S_n$. So $G$ is isomorphic to a subgroup of $S_n$, against the hypothesis. Hence $N \ne \lbrace e \rbrace$.
+  *The argument*
 
-  For the two cases: a group isomorphic to a subgroup of $S_n$ is finite, and by Lagrange's theorem ([[grp.cosets.lagrange]]) its order divides $n!$. So an infinite group, and a finite group whose order does not divide $n!$, are not isomorphic to a subgroup of $S_n$. A finite group of order greater than $n!$ is a case of a finite group whose order does not divide $n!$, because a positive divisor of $n!$ is at most $n!$.
+  *Step 1.* $N$ is a normal subgroup of $G$, and $N \ne G$. By [[grp.actions.n-factorial]], in its part on the kernel of the action, $N$ is a normal subgroup of $G$ and $N \le H$. Since $H \ne G$, also $N \ne G$.
 
-  Last, a simple group has no normal subgroups other than $\lbrace e \rbrace$ and itself ([[grp.homs.simple-group]]), and $N$ is a normal subgroup that is neither. So $G$ is not simple. $\blacksquare$
+  *Step 2.* $N \ne \lbrace e \rbrace$. Suppose $N = \lbrace e \rbrace$. The map $g \mapsto g\lbrace e \rbrace$ is an isomorphism from $G$ to $G/\lbrace e \rbrace = G/N$, and by the part of the same theorem on the index of the core the group $G/N$ is isomorphic to a subgroup of $S_n$. So $G$ is isomorphic to a subgroup of $S_n$, against the hypothesis. Hence $N \ne \lbrace e \rbrace$.
+
+  *Step 3.* In each of the two cases named in the statement, $G$ is not isomorphic to a subgroup of $S_n$. A group isomorphic to a subgroup of $S_n$ is finite, and by Lagrange's theorem ([[grp.cosets.lagrange]]) its order divides $n!$. So an infinite group, and a finite group whose order does not divide $n!$, are not isomorphic to a subgroup of $S_n$. A finite group of order greater than $n!$ is a case of a finite group whose order does not divide $n!$, because a positive divisor of $n!$ is at most $n!$.
+
+  *Step 4.* $G$ is not simple. A simple group has no normal subgroups other than $\lbrace e \rbrace$ and itself ([[grp.homs.simple-group]]), and by Steps 1 and 2 $N$ is a normal subgroup that is neither. So $G$ is not simple. $\blacksquare$
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 214
@@ -47,3 +51,42 @@ requires:
 - atom: grp.homs.simple-group
   capability: apply
   reason: Use the proper nontrivial normal subgroup to rule out simplicity.
+title: An embedding would force divisibility
+gist: A trivial core would embed $G$ in $S_n$, which the hypothesis forbids; the two named cases are excluded by Lagrange's theorem in $S_n$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The contradiction is confined to s2; the cases of the statement are reduced to its hypothesis separately, in s3.
+steps:
+- id: s1
+  title: The core is normal and proper
+  output: $N$ is a normal subgroup of $G$ contained in $H$, and $N \ne G$.
+- id: s2
+  title: The core is not trivial
+  output: $N \ne \lbrace e \rbrace$.
+- id: s3
+  title: The two cases
+  output: An infinite group, and a finite group whose order does not divide $n!$, are not isomorphic to a subgroup of $S_n$.
+- id: s4
+  title: Not simple
+  output: $G$ is not simple.
+  after: [s1, s2]
+hypotheses:
+- hypothesis: H is a subgroup of G of finite index n
+  used_in: [s1, s2]
+  note: s1 through the part of grp.actions.n-factorial that needs only a subgroup; s2 through its part on the index of the core, which needs the index to be finite.
+- hypothesis: H is a proper subgroup
+  used_in: [s1]
+- hypothesis: G is not isomorphic to a subgroup of S_n
+  used_in: [s2]
+  note: s3 shows that each of the two cases of the statement implies this hypothesis; s3 itself uses only that S_n is finite of order n!.
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: A trivial core would embed $G$ in $S_n$, and Lagrange's theorem there bounds the groups that embed.
+  span: [s2, s3]
+lean:
+  path: lean/Arche/Lessons/Actions/FactorialIndex.lean
+  declaration: Arche.Lessons.Actions.FactorialIndex.criterion
+  scope: "For proper finite-index H, nonembedding forces a proper nontrivial normal core and nonsimplicity. Proves nonembedding for infinite G, finite order not dividing the factorial, and order above the factorial."

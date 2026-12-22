@@ -3,12 +3,46 @@ kind: example
 cluster: actions
 status: draft
 body: |-
-  **Example (a matrix group acting on lines).** Let $p$ be a prime and $G = GL_2(\mathbb{F}_p)$, the invertible $2 \times 2$ matrices over the field with $p$ elements, of order $(p^2 - 1)(p^2 - p)$. It acts on the set $\mathcal{L}$ of lines through $0$ in $\mathbb{F}_p^2$ (subspaces of dimension $1$). There are $(p^2 - 1)/(p - 1) = p + 1$ lines, since each contains $p - 1$ non-zero vectors. The action is transitive: any non-zero vector $v$ extends to a basis $v, w$, and the matrix with columns $v$ and $w$ sends the first basis vector $e_1$ to $v$. The stabiliser of the line $\langle e_1 \rangle$ is the group $B$ of matrices whose lower-left entry is $0$, of order $(p-1)^2 p$; and indeed $(p+1)(p-1)^2 p = (p^2-1)(p^2-p)$. So $\mathcal{L} \cong G/B$.
+  *The action and a stabiliser*
 
-  The kernel is $\operatorname{core}_G(B)$, the matrices fixing every line. Such a matrix sends $e_1$ to $\lambda e_1$ and $e_2$ to $\mu e_2$, so it is diagonal, and it sends $e_1 + e_2$ to $\lambda e_1 + \mu e_2$, a multiple of $e_1 + e_2$ only if $\lambda = \mu$. So the kernel is the group of the $p - 1$ non-zero scalar matrices. For $p = 2$ the kernel is trivial and $G$, of order $6$, acts faithfully on $3$ lines, so $G \cong S_3$. For $p = 3$ the kernel is $\lbrace \pm I \rbrace$ and $G/\lbrace \pm I \rbrace$, of order $24$, acts faithfully on $4$ lines, so it is isomorphic to $S_4$. This action is the starting point of [[grp.linear.projective-groups]].
+  Let $p$ be a prime and $G = GL_2(\mathbb{F}_p)$, the invertible $2 \times 2$ matrices over the field with $p$ elements, of order $(p^2 - 1)(p^2 - p)$. It acts on the set $\mathcal{L}$ of lines through $0$ in $\mathbb{F}_p^2$ (subspaces of dimension $1$). There are $(p^2 - 1)/(p - 1) = p + 1$ lines, since each contains $p - 1$ non-zero vectors. The action is transitive: any non-zero vector $v$ extends to a basis $v, w$, and the matrix with columns $v$ and $w$ sends the first basis vector $e_1$ to $v$. The stabiliser of the line $\langle e_1 \rangle$ is the group $B$ of matrices whose lower-left entry is $0$, of order $(p-1)^2 p$; and indeed $(p+1)(p-1)^2 p = (p^2-1)(p^2-p)$. So $\mathcal{L} \cong G/B$ ([[grp.actions.transitive-is-coset-action]]).
+
+  *The kernel*
+
+  The kernel is $\operatorname{core}_G(B)$ ([[grp.actions.kernel-of-left-coset-action]]), the matrices fixing every line. Such a matrix sends $e_1$ to $\lambda e_1$ and $e_2$ to $\mu e_2$, so it is diagonal, and it sends $e_1 + e_2$ to $\lambda e_1 + \mu e_2$, a multiple of $e_1 + e_2$ only if $\lambda = \mu$. So the kernel is the group of the $p - 1$ non-zero scalar matrices. For $p = 2$ the kernel is trivial and $G$, of order $6$, acts faithfully on $3$ lines, so $G \cong S_3$. For $p = 3$ the kernel is $\lbrace \pm I \rbrace$ and $G/\lbrace \pm I \rbrace$, of order $24$, acts faithfully on $4$ lines, so it is isomorphic to $S_4$. The quotient of $G$ by the kernel is the group $PGL_2(\mathbb{F}_p)$ of [[grp.linear.projective-groups]].
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 506
   last: 510
 references:
+- grp.actions.kernel-of-left-coset-action
+- grp.actions.transitive-is-coset-action
 - grp.linear.projective-groups
+title: A matrix group acting on lines
+gist: The lines through the origin of the plane over a field with $p$ elements are the coset space of $GL_2(\mathbb{F}_p)$
+  by the upper triangular matrices, and the scalar matrices are the kernel.
+parts:
+- id: action
+  title: The action and a stabiliser
+  reason: A transitive action met outside group theory is recognised as a coset space by finding one stabiliser.
+- id: kernel
+  title: The kernel
+  reason: The matrices that fix every line are found by testing three lines.
+requires:
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: The lines are identified with $G/B$ once the action is seen to be transitive and $B$ is found as
+    a stabiliser.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: apply
+  reason: The matrices fixing every line are the core of $B$.
+- atom: grp.actions.transitive-action
+  capability: recognise
+  reason: Transitivity on lines is checked by extending a vector to a basis.
+relations:
+- relation: illuminates
+  target: grp.actions.transitive-is-coset-action
+  reason: A transitive action on lines is written as the coset space of the stabiliser of one line.
+- relation: illuminates
+  target: grp.linear.projective-groups
+  reason: The quotient by the scalar matrices acting on the lines is the projective group of the plane.

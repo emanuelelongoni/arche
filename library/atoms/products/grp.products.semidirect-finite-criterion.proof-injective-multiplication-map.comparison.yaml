@@ -2,22 +2,44 @@ id: grp.products.semidirect-finite-criterion.proof-injective-multiplication-map.
 kind: comparison
 cluster: products
 status: draft
-body: '**Comparing the two proofs.** Both compare sizes to turn a one-sided statement into an equality
-  ([[tech.compare-sizes-to-force-equality]]); they differ in what they count. The counting proof ([[grp.products.semidirect-finite-criterion.proof-count-the-product-set]]) counts the product
-  set by the product formula, which is the general statement about $|NH|$ for any two finite subgroups.
-  The map proof ([[grp.products.semidirect-finite-criterion.proof-injective-multiplication-map]]) never counts $NH$: it uses only that an injective, or surjective, map between finite sets of
-  equal size is bijective, together with [[grp.products.unique-representation-iff-trivial-intersection]]. The map proof is closer to the recognition
-  theorem [[grp.products.internal-semidirect-product]], where the same map $m$ turns out to be an isomorphism $\mu$.'
+title: Counting the product set or comparing two ends of a map
+gist: Both proofs turn equal sizes into an equality; one counts $NH$ by the product formula and reaches the coprime case, the other never counts $NH$ and stops at two of three.
+body: |-
+  *What each proves*
+
+  The two proofs have different targets. The counting proof ([[grp.products.semidirect-finite-criterion.proof-count-the-product-set]]) proves all of [[grp.products.semidirect-finite-criterion]], including that subgroups of coprime orders meet trivially. The map proof ([[grp.products.semidirect-finite-criterion.proof-injective-multiplication-map]]) proves [[grp.products.finite-product-set-two-of-three]]: that any two of the three conditions imply the third, and that $G = N \rtimes H$ when $N$ is normal. It says nothing about coprime orders.
+
+  *What each counts*
+
+  Both compare sizes to turn a one-sided statement into an equality ([[tech.compare-sizes-to-force-equality]]); they differ in what they count. The counting proof counts the product set by the product formula, which is the general statement about $|NH|$ for any two finite subgroups. The map proof never counts $NH$: it uses only that an injective, or surjective, map between finite sets of equal size is bijective, together with [[grp.products.unique-representation-iff-trivial-intersection]]. The map proof is closer to the recognition theorem [[grp.products.internal-semidirect-product]], where the same map $m$ turns out to be an isomorphism $\mu$.
+parts:
+- id: targets
+  title: What each proves
+  reason: The consequence for coprime orders needs Lagrange's theorem, which only the counting proof calls on.
+- id: counted
+  title: What each counts
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 363
   last: 380
+compares:
+- grp.products.semidirect-finite-criterion.proof-count-the-product-set
+- grp.products.semidirect-finite-criterion.proof-injective-multiplication-map
 source_proof_group:
 - grp.products.semidirect-finite-criterion.proof-count-the-product-set
 - grp.products.semidirect-finite-criterion.proof-injective-multiplication-map
 references:
+- grp.products.finite-product-set-two-of-three
 - grp.products.internal-semidirect-product
+- grp.products.semidirect-finite-criterion
 - grp.products.semidirect-finite-criterion.proof-count-the-product-set
 - grp.products.semidirect-finite-criterion.proof-injective-multiplication-map
 - grp.products.unique-representation-iff-trivial-intersection
 - tech.compare-sizes-to-force-equality
+requires:
+- atom: grp.products.finite-product-set-two-of-three
+  capability: state
+  reason: It is the target of the proof by the multiplication map, and the comparison says how it falls short of the full criterion.
+- atom: grp.products.semidirect-finite-criterion
+  capability: state
+  reason: The comparison says which of that theorem's assertions each proof reaches.

@@ -2,8 +2,10 @@ id: grp.products.eg-d4-two-ways
 kind: example
 cluster: products
 status: draft
+title: One complement of two normal subgroups of the dihedral group of order eight
+gist: The reflection $s$ generates a complement both of the rotations and of a four-group in $D_4$, so one group is a semidirect product with two normal factors that are not isomorphic.
 body: |-
-  **Example (one group, two non-isomorphic normal factors, one complement).** Let $D_4$ be the symmetry group of a square with corners $1, 2, 3, 4$ in order, $r = (1\,2\,3\,4)$ and $s = (2\,4)$, so that $s r s^{-1} = r^{-1}$ ([[grp.zoo.dn]]). Then
+  Let $D_4$ be the symmetry group of a square with corners $1, 2, 3, 4$ in order, $r = (1\,2\,3\,4)$ and $s = (2\,4)$, so that $s r s^{-1} = r^{-1}$ ([[grp.zoo.dn]]). Then
 
   $$rs = (1\,2)(3\,4), \qquad r^2 = (1\,3)(2\,4), \qquad r^2 s = (1\,3), \qquad r^3 s = (1\,4)(2\,3).$$
 
@@ -20,3 +22,17 @@ references:
 - grp.products.semidirect-relabel-factors
 - grp.zoo.dn
 - x.grp.products.internal-semidirect-product.05
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: state
+  reason: Each of the two decompositions is checked against the two conditions of that definition.
+- atom: grp.cosets.index-two-normal
+  capability: apply
+  reason: Both normal factors are seen to be normal because they have index $2$.
+- atom: grp.zoo.dn
+  capability: read
+  reason: The elements of $D_4$ are written as powers of $r$ times powers of $s$, with $s r s^{-1} = r^{-1}$.
+relations:
+- relation: example-of
+  target: grp.products.semidirect-decomposition
+  reason: The same subgroup of order 2 is a complement of two different normal subgroups of order 4, one cyclic and one a four-group.

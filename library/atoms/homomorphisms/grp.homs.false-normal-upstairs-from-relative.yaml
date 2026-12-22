@@ -3,11 +3,32 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "if $N \trianglelefteq G$, $N \le K \le H \le G$ and $K/N \trianglelefteq H/N$, then $K \trianglelefteq G$."**
+  *The false claim*
 
-  *Why it is tempting.* Part 5 of the correspondence theorem turns normality in the quotient into normality upstairs, and with $H = G$ it does give $K \trianglelefteq G$.
+  If $N \trianglelefteq G$, $N \le K \le H \le G$ and $K/N \trianglelefteq H/N$, then $K \trianglelefteq G$.
+
+  *Why it is tempting*
+
+  Part 5 of the correspondence theorem ([[grp.homs.correspondence]]) turns normality in the quotient into normality upstairs, and with $H = G$ it does give $K \trianglelefteq G$.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 474
   last: 482
-references: []
+references:
+- grp.homs.correspondence
+title: Normality in a quotient of a subgroup says nothing outside the subgroup
+gist: From $K/N \trianglelefteq H/N$ the correspondence returns $K \trianglelefteq H$, and no more.
+parts:
+- id: claim
+  title: The false claim
+  reason: The conclusion names the whole group where the hypothesis names a subgroup.
+- id: temptation
+  title: Why it is tempting
+  reason: The special case in which the subgroup is the whole group is a theorem.
+requires:
+- atom: grp.homs.correspondence
+  capability: read
+  reason: The claim misreads part 5 of this theorem.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis and the conclusion are normality in two different groups.

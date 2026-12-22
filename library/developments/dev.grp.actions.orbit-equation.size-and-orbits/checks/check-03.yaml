@@ -1,0 +1,35 @@
+id: dev.grp.actions.orbit-equation.size-and-orbits.check-03
+development: dev.grp.actions.orbit-equation.size-and-orbits
+about:
+  atom: grp.actions.orbit-equation
+capability: state
+form: blanks
+question: |-
+  Complete the orbit equation so that it is true for every action of a group $G$ on a finite set $X$. Here $R$ is a set of orbit representatives and $R'$ is a set of representatives of the non-trivial orbits.
+blanks:
+  text: |-
+    The size of $X$ is the sum, over the points $x$ of $R$, of {{1}}. It is also {{2}} plus the sum of the same terms over the points of $R'$. If $G$ is finite, every term of either sum divides {{3}}.
+  items:
+  - options: ["[G : G_x]", "|G_x|", "|G|", "[G : G_x] - 1"]
+    answer: 0
+  - options: ["|R|", "|X^G|", "1", "|G|"]
+    answer: 1
+  - options: ["|X|", "|R|", "|G|", "|X^G|"]
+    answer: 2
+explanation: |-
+  The equation is $|X| = \sum_{x \in R} [G : G_x] = |X^G| + \sum_{x \in R'} [G : G_x]$, and for a finite group every index divides $|G|$.
+
+  Each other option fails for the six powers of $g = (1\,2)(3\,4\,5)$ acting on the seven points, with $R = \lbrace 1, 3, 6, 7 \rbrace$ and $R' = \lbrace 1, 3 \rbrace$. The stabilisers of $1, 3, 6, 7$ have orders $3, 2, 6, 6$ and indices $2, 3, 1, 1$.
+
+  First blank: the orders $|G_x|$ add to $17$, the constant $|G|$ adds to $24$, and the numbers $[G : G_x] - 1$ add to $3$; none of these is $7$.
+
+  Second blank: the sum over $R'$ is $2 + 3 = 5$, and $|X^G| = 2$. With $|R| = 4$ the total would be $9$, with $1$ it would be $6$, and with $|G| = 6$ it would be $11$.
+
+  Third blank: the index $3$ does not divide $|X| = 7$, nor $|R| = 4$, nor $|X^G| = 2$.
+lean:
+  path: lean/Arche/Developments/ActionsOrbitEquationSizeAndOrbits/Check03.lean
+  declaration: Arche.Developments.ActionsOrbitEquationSizeAndOrbits.Check03.certificate
+  scope: "For arbitrary groups on finite sets proves both index sums with independent representatives and, for finite groups, divisibility by the group order. Enumerates the six powers on Fin 7, checks both representative sets and refutes all nine alternatives by their sums or divisibility failures."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

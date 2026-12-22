@@ -1,0 +1,22 @@
+id: dev.grp.products.complements.no-copy-inside.check-07
+development: dev.grp.products.complements.no-copy-inside
+about:
+  atom: grp.products.no-complement-when-subgroups-all-meet.proof-the-complement-meets-the-subgroup
+capability: explain
+form: locate
+question: |-
+  Here is the proof, step by step. Select every step whose own reasoning uses the condition $NH = G$. A step that only uses what an earlier step established does not count.
+locate:
+  proof: grp.products.no-complement-when-subgroups-all-meet.proof-the-complement-meets-the-subgroup
+  answer: [s1]
+explanation: |-
+  Only Step 1. It uses $NH = G$, together with $N \ne G$, to show that $H$ is not trivial. Step 2 takes $H \ne \lbrace e \rbrace$ from Step 1 and contradicts the other condition, $N \cap H = \lbrace e \rbrace$. Step 3 is about the subgroups of $G$ and mentions neither $N$ nor $H$.
+
+  So of the two conditions on a complement, $NH = G$ does one small job, which is to exclude $H = \lbrace e \rbrace$. The hypothesis on $G$ is aimed at the other condition. This is why, as the remarks say, the same argument shows that such a group has no two subgroups other than $\lbrace e \rbrace$ with trivial intersection.
+lean:
+  path: lean/Arche/Developments/ProductsComplementsNoCopyInside/Check07.lean
+  declaration: Arche.Developments.ProductsComplementsNoCopyInside.Check07.certificate
+  scope: "Proves the three inferences separately. Only the first takes NH = G as input. Identifying which lines of the prose use that input remains a reading judgment."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -2,16 +2,22 @@ id: grp.products.internal-semidirect-multiplication-isomorphism
 kind: statement
 cluster: products
 status: draft
+title: The multiplication map of an internal semidirect product
+gist: Isolates one conclusion of the recognition theorem, that multiplying the two coordinates is an isomorphism from the external product onto the group, without the converse.
 body: |-
-  Let $G=N\rtimes H$ be an internal semidirect product, and let $\varphi:H\to\operatorname{Aut}(N)$ be the conjugation action. The multiplication map $(n,h)\mapsto nh$ gives an isomorphism $N\rtimes_\varphi H\to G$ taking each standard factor to the corresponding subgroup of $G$.
+  Let $N \trianglelefteq G$ and $H \le G$ with $G=N\rtimes H$ an internal semidirect product ([[grp.products.semidirect-decomposition]]), and let $\varphi:H\to\operatorname{Aut}(N)$ be the conjugation action, $\varphi_h(n) = hnh^{-1}$. The multiplication map $(n,h)\mapsto nh$ gives an isomorphism $N\rtimes_\varphi H\to G$ from the semidirect product of [[grp.products.semidirect-product]], taking each standard factor to the corresponding subgroup of $G$.
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 184
   last: 199
 references:
 - grp.products.internal-semidirect-product
+- grp.products.semidirect-decomposition
 - grp.products.semidirect-product
 requires:
+- atom: grp.products.semidirect-decomposition
+  capability: state
+  reason: The hypothesis is the internal decomposition $G = N \rtimes H$ defined there, together with its conjugation action.
 - atom: grp.products.internal-semidirect-product
   capability: read
   reason: Conjugation on the normal factor supplies the action.

@@ -3,27 +3,37 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof of the second isomorphism theorem: compute with products, and check the map on cosets by hand.**
+  *The idea*
 
-  *Idea.* Every argument moves an element of $N$ past an element of $H$, writing $nh = h(h^{-1}nh)$ with $h^{-1}nh \in N$. Then the map is defined on the cosets of $H \cap N$ and checked directly: well defined, a homomorphism, injective, onto. Only $hNh^{-1} = N$ for $h \in H$ is used, so the proof gives part 5 at the same time as parts 1 to 4.
+  Parts 1 to 3 are checked by moving an element of $N$ past an element of $H$, writing $nh = h(h^{-1}nh)$ with $h^{-1}nh \in N$, or by conjugating an element of $N$ by an element of $H$. Then the map is defined on the cosets of $H \cap N$ and checked directly: well defined, a homomorphism, injective, onto. Only $hNh^{-1} = N$ for $h \in H$ is used, so the proof gives part 5 at the same time as parts 1 to 4.
 
-  Assume only that $N \le G$ and $hNh^{-1} = N$ for every $h \in H$; then also $h^{-1}Nh = N$, applying the hypothesis to $h^{-1} \in H$.
+  *The argument*
 
-  *Part 1.* First, $e = ee \in HN$. Let $h, h' \in H$ and $n, n' \in N$. Then
+  Let $H \le G$. Assume only that $N \le G$ and $hNh^{-1} = N$ for every $h \in H$; then also $h^{-1}Nh = N$, applying the hypothesis to $h^{-1} \in H$. This is the hypothesis of part 5, and it holds when $N \trianglelefteq G$.
+
+  *Step 1.* $HN$ is a subgroup of $G$. First, $e = ee \in HN$. Let $h, h' \in H$ and $n, n' \in N$. Then
 
   $$(hn)(h'n') = (hh')\,(h'^{-1} n h')\, n' ,$$
 
-  and $h'^{-1} n h' \in N$ by the hypothesis, so the product lies in $HN$. Also $(hn)^{-1} = n^{-1}h^{-1} = h^{-1}(h n^{-1} h^{-1})$, and $h n^{-1} h^{-1} \in N$, so the inverse lies in $HN$. Hence $HN$ is a subgroup. It equals $NH$, because $hn = (hnh^{-1})h \in NH$ and $nh = h(h^{-1}nh) \in HN$. A subgroup containing $H$ and $N$ contains every $hn$, so $HN$ is the smallest such subgroup.
+  and $h'^{-1} n h' \in N$ by the hypothesis, so the product lies in $HN$. Also $(hn)^{-1} = n^{-1}h^{-1} = h^{-1}(h n^{-1} h^{-1})$, and $h n^{-1} h^{-1} \in N$, so the inverse lies in $HN$. Hence $HN$ is a subgroup.
 
-  *Part 2.* Let $x = hn \in HN$. Then $xNx^{-1} = h(nNn^{-1})h^{-1} = hNh^{-1} = N$, using $nNn^{-1} = N$ (as $n \in N$) and the hypothesis.
+  *Step 2.* $HN = NH$, and $HN$ is the smallest subgroup of $G$ containing $H$ and $N$. It equals $NH$, because $hn = (hnh^{-1})h \in NH$ and $nh = h(h^{-1}nh) \in HN$. A subgroup containing $H$ and $N$ contains every $hn$, so $HN$ is the smallest such subgroup. With Step 1 this is part 1.
 
-  *Part 3.* $H \cap N$ is a subgroup, being an intersection of subgroups. For $h \in H$ and $x \in H \cap N$, the element $hxh^{-1}$ lies in $H$ because $H$ is closed under products and inverses, and lies in $N$ by the hypothesis. So $h(H \cap N)h^{-1} \subseteq H \cap N$ for every $h \in H$, which is normality in $H$.
+  *Step 3.* $N \trianglelefteq HN$. Let $x = hn \in HN$. Then $xNx^{-1} = h(nNn^{-1})h^{-1} = hNh^{-1} = N$, using $nNn^{-1} = N$ (as $n \in N$) and the hypothesis. This is part 2.
 
-  *Part 4.* By parts 2 and 3 both quotients are groups. For $h, h' \in H$,
+  *Step 4.* $H \cap N \trianglelefteq H$. The set $H \cap N$ is a subgroup, being an intersection of subgroups. For $h \in H$ and $x \in H \cap N$, the element $hxh^{-1}$ lies in $H$ because $H$ is closed under products and inverses, and lies in $N$ by the hypothesis. So $h(H \cap N)h^{-1} \subseteq H \cap N$ for every $h \in H$, which is normality in $H$ ([[grp.cosets.normal-subgroup]]). This is part 3.
+
+  *Step 5.* Two elements of $H$ lie in the same coset of $H \cap N$ exactly when they lie in the same coset of $N$. By Steps 3 and 4 both quotients are groups. For $h, h' \in H$,
 
   $$h(H \cap N) = h'(H \cap N) \iff h^{-1}h' \in H \cap N \iff h^{-1}h' \in N \iff hN = h'N .$$
 
-  The first and last steps are [[grp.cosets.coset-equality]]. The middle step holds because $h^{-1}h'$ lies in $H$ in any case. Reading the equivalence from left to right shows that $\varphi$ is well defined: equal cosets of $H \cap N$ give equal values. Reading it from right to left shows that $\varphi$ is injective. It is a homomorphism: $\varphi\big(h(H \cap N)\cdot h'(H \cap N)\big) = \varphi\big(hh'(H \cap N)\big) = hh'N = (hN)(h'N)$. It is onto: an element of $HN/N$ is $xN$ with $x = hn$, and $xN = hN = \varphi\big(h(H \cap N)\big)$. $\blacksquare$
+  The first and last equivalences are [[grp.cosets.coset-equality]]. The middle one holds because $h^{-1}h'$ lies in $H$ in any case.
+
+  *Step 6.* $\varphi$ is well defined and injective. Reading the equivalence of Step 5 from left to right shows that $\varphi$ is well defined: equal cosets of $H \cap N$ give equal values. Reading it from right to left shows that $\varphi$ is injective.
+
+  *Step 7.* $\varphi$ is a homomorphism. For $h, h' \in H$, $\varphi\big(h(H \cap N)\cdot h'(H \cap N)\big) = \varphi\big(hh'(H \cap N)\big) = hh'N = (hN)(h'N)$, by the product of cosets in the two quotient groups ([[grp.cosets.quotient-group]]).
+
+  *Step 8.* $\varphi$ is onto $HN/N$, and so it is an isomorphism. An element of $HN/N$ is $xN$ with $x = hn$, and $xN = hN = \varphi\big(h(H \cap N)\big)$. With Steps 6 and 7 this is part 4. Since no step used more of $N$ than the hypothesis that $H$ normalises it, parts 1 to 4 have been proved under that hypothesis, which is part 5. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 216
@@ -55,8 +65,105 @@ requires:
   reason: Test normality of N in the product and of the intersection in H by conjugation.
 - atom: grp.cosets.coset-equality
   capability: apply
-  reason: Translate equality in both quotients to the same representative-difference condition and reduce hn
-    to h in the target quotient.
+  reason: Translate equality in both quotients to the same representative-difference condition and reduce hn to
+    h in the target quotient.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Multiply cosets on both sides to verify the product rule for the map.
+title: Computing with products and checking the map on cosets
+gist: The first three parts are checked by conjugating elements of $N$ by elements of $H$, and the map on cosets is verified
+  directly, using only that $H$ normalises $N$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It assumes from its first line only that $H$ normalises $N$, so that part 5 needs no separate step.
+steps:
+- id: s1
+  title: Closure of the product
+  output: $HN$ is a subgroup of $G$.
+- id: s2
+  title: The two orders of the product
+  output: $HN = NH$, and $HN$ is the smallest subgroup containing $H$ and $N$.
+  after:
+  - s1
+- id: s3
+  title: Normality in the product
+  output: $N \trianglelefteq HN$.
+  after:
+  - s1
+- id: s4
+  title: Normality of the intersection
+  output: $H \cap N \trianglelefteq H$.
+- id: s5
+  title: One chain of equivalences
+  output: 'For $h, h'' \in H$: $h(H \cap N) = h''(H \cap N)$ if and only if $hN = h''N$.'
+  after:
+  - s3
+  - s4
+- id: s6
+  title: The two directions of the chain
+  output: $\varphi$ is well defined and injective.
+  after:
+  - s5
+- id: s7
+  title: Products
+  output: $\varphi$ is a homomorphism.
+  after:
+  - s6
+- id: s8
+  title: Onto
+  output: $\varphi$ is onto $HN/N$, hence an isomorphism; parts 1 to 4 hold under the hypothesis of part 5.
+  after:
+  - s6
+  - s7
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s4
+  - s5
+  - s7
+  note: s1 uses hh′ and h⁻¹ in H; s4 uses that hxh⁻¹ stays in H and that H ∩ N is an intersection of subgroups;
+    s5 uses h⁻¹h′ in H; s7 multiplies cosets by multiplying representatives in H.
+- hypothesis: N is a subgroup of G
+  used_in:
+  - s1
+  - s3
+  - s4
+  - s5
+  - s8
+  note: s1 uses closure of N under products and inverses; s3 uses nNn⁻¹ = N for n in N; s4 intersects two subgroups;
+    s5 applies the test for equal cosets of N; s8 uses nN = N.
+- hypothesis: hNh⁻¹ = N for every h in H
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: 'This is the only use made of normality: each of these steps conjugates an element of N, or all of N, by
+    an element of H.'
+- hypothesis: N is normal in G (parts 1 to 4)
+  used_in: []
+  note: Not used beyond its consequence that every element of H normalises N. That is why the same steps prove part
+    5.
+techniques:
+- atom: tech.multiply-by-a-normal-subgroup
+  citation: The product of H with a subgroup it normalises is shown to be a subgroup by moving the N-factors to
+    one side.
+  span:
+  - s1
+  - s2
+- atom: tech.turn-coset-equality-into-membership
+  citation: Both coset equalities become one membership of h⁻¹h′.
+  span:
+  - s5
+- atom: tech.check-well-definedness
+  citation: Two representatives of one coset of the intersection are shown to give one coset of N.
+  span:
+  - s6
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/RestrictedProjectionRoutes.lean
+  declaration: Arche.Lessons.Homomorphisms.RestrictedProjectionRoutes.byHand
+  scope: "All conclusions under H normalising N, by product closure, conjugation, the two directions of coset equality and direct multiplication and surjectivity. Includes the representative rule."

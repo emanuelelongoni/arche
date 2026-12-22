@@ -3,25 +3,94 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  Each conjugate is a subgroup, hence their intersection C is a subgroup. The term indexed by the identity is H, so C lies in H.
+  *The idea*
 
-  Conjugation by x takes the term indexed by g to the term indexed by xg. Left multiplication by x permutes G, so this conjugation takes C onto itself. Thus C is normal in G.
+  Conjugating by an element $x$ sends the conjugate of $H$ indexed by $g$ to the one indexed by $xg$. So it carries the family of all conjugates to itself, in another order, and the intersection of the family does not change: that is normality. A normal subgroup inside $H$ is not moved by any conjugation, while $H$ is moved to each of its conjugates in turn, so the normal subgroup lies inside all of them.
 
-  If N is normal in G and contained in H, conjugate the inclusion by each g. This gives N = gNg⁻¹ ⊆ gHg⁻¹ for every g. Hence N ⊆ C.
+  *The argument*
+
+  Let $H$ be a subgroup of $G$ and write $C = \bigcap_{g \in G} gHg^{-1}$ for its core.
+
+  *Step 1.* $C$ is a subgroup of $G$ contained in $H$. Each conjugate $gHg^{-1}$ is a subgroup of $G$ ([[grp.cosets.conjugate-subgroup]]), and an intersection of subgroups is a subgroup ([[grp.foundations.intersection-of-subgroups]]), so $C$ is a subgroup. The term indexed by the identity is $eHe^{-1} = H$, and an intersection is contained in each of its terms, so $C \subseteq H$.
+
+  *Step 2.* $xCx^{-1} = C$ for every $x \in G$, so $C$ is normal in $G$. Fix $x \in G$. The conjugate of an intersection of subgroups is the intersection of their conjugates ([[grp.cosets.conjugation-respects-meets-and-joins]]), so
+
+  $$xCx^{-1} = \bigcap_{g \in G} x\,(gHg^{-1})\,x^{-1} = \bigcap_{g \in G} (xg)H(xg)^{-1} .$$
+
+  Conjugation by $x$ has taken the term indexed by $g$ to the term indexed by $xg$. Left multiplication by $x$ permutes $G$ ([[grp.foundations.translations-are-bijections]]), so as $g$ runs through $G$ the product $xg$ runs through $G$ as well, each element once. The intersection on the right is therefore the intersection of all the conjugates of $H$, which is $C$. Thus $xCx^{-1} = C$ for every $x \in G$, and $C$ is normal in $G$ ([[grp.cosets.normal-subgroup]]).
+
+  *Step 3.* Every normal subgroup of $G$ contained in $H$ is contained in $C$. Let $N$ be normal in $G$ with $N \subseteq H$, and let $g \in G$. Conjugating the inclusion by $g$ gives $gNg^{-1} \subseteq gHg^{-1}$, and $gNg^{-1} = N$ because $N$ is normal. This gives $N \subseteq gHg^{-1}$ for every $g$. Hence $N \subseteq C$.
+
+  By Steps 1 and 2, $C$ is a normal subgroup of $G$ contained in $H$; by Step 3 it contains every such subgroup. $\blacksquare$
 source:
   path: lessons/techniques/define-the-smallest-such-object.md
   first: 134
   last: 146
-references: []
+references:
+- grp.cosets.conjugate-subgroup
+- grp.cosets.conjugation-respects-meets-and-joins
+- grp.cosets.normal-subgroup
+- grp.foundations.intersection-of-subgroups
+- grp.foundations.translations-are-bijections
 proves: grp.cosets.core
 requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: Each term gHg⁻¹ of the intersection is a subgroup.
 - atom: grp.foundations.intersection-of-subgroups
   capability: apply
   reason: The intersection of the conjugate subgroups is a subgroup.
 - atom: grp.cosets.conjugation-respects-meets-and-joins
   capability: apply
   reason: Conjugation distributes over the intersection.
+- atom: grp.foundations.translations-are-bijections
+  capability: apply
+  reason: As g runs through G so does xg, which is why the conjugated family is the whole family again.
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Conjugation fixes each competing normal subgroup as a set.
 scope_review: reconciled
+title: Conjugation permutes the family of conjugates
+gist: Conjugating by a fixed element only reorders the conjugates of the subgroup, so their intersection
+  is normal; a normal subgroup inside the subgroup lies in every conjugate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: 'Normality and maximality are two separate uses of conjugation: one moves the family, the other
+    moves an inclusion.'
+steps:
+- id: s1
+  title: A subgroup inside H
+  output: The intersection C of the conjugates of H is a subgroup of G contained in H.
+- id: s2
+  title: Normal
+  output: xCx⁻¹ = C for every x in G, so C is normal in G.
+  after:
+  - s1
+- id: s3
+  title: Largest
+  output: Every normal subgroup of G contained in H is contained in C.
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s2
+  note: 's1 needs it to make each conjugate a subgroup; s2 cites the rule for conjugating an intersection,
+    which is stated for a family of subgroups. s3 uses only that H is a subset: it conjugates an inclusion.'
+techniques:
+- atom: tech.combine-all-conjugates
+  citation: The intersection of all the conjugates of H is taken in order to get a normal subgroup out
+    of H.
+  span: whole
+- atom: tech.define-the-smallest-such-object
+  citation: The core is the largest normal subgroup inside H, and the proof shows that the explicit intersection
+    is that subgroup.
+  span:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Cosets/CoreFamily.lean
+  declaration: Arche.Lessons.Cosets.CoreFamily.certificate
+  scope: "Steps s1–s3. Mathlib's normalCore is shown to be the intersection of the conjugates gHg⁻¹, then the identity term, invariance by reindexing inverse conjugators, and containment of every competing normal subgroup."

@@ -2,14 +2,20 @@ id: grp.products.split-iff-section.proof-through-idempotent-endomorphisms
 kind: proof
 cluster: products
 status: draft
+title: Through an idempotent endomorphism
+gist: A homomorphic section and a complement are each traded for an endomorphism of $G$ that equals its own square and has kernel $N$, and the retraction criterion does the rest.
 body: |-
-  **Proof of [[grp.products.complement-exists-iff-section-exists]]: through an idempotent endomorphism.**
+  *The idea*
 
-  *Idea.* Composing a homomorphic section with $\pi$ gives an endomorphism $r = s \circ \pi$ of $G$ with $r \circ r = r$, kernel $N$ and image $s(G/N)$; the retraction criterion [[grp.products.semidirect-by-retraction]] turns such an endomorphism into a semidirect decomposition, and back.
+  Composing a homomorphic section with $\pi$ gives an endomorphism $r = s \circ \pi$ of $G$ with $r \circ r = r$, kernel $N$ and image $s(G/N)$; the retraction criterion [[grp.products.semidirect-by-retraction]] turns such an endomorphism into a semidirect decomposition, and back.
 
-  *From a section.* Let $s$ be a homomorphic section and $r = s \circ \pi : G \to G$, a homomorphism. Then $r \circ r = s \circ (\pi \circ s) \circ \pi = s \circ \pi = r$. The kernel of $r$ contains $N = \ker \pi$; and if $r(g) = e$ then $\pi(g) = \pi(s(\pi(g))) = \pi(r(g)) = \pi(e) = N$, so $g \in N$. Thus $\ker r = N$. Since $\pi$ is surjective, $r(G) = s(G/N)$. By [[grp.products.semidirect-by-retraction]], $G = N \rtimes s(G/N)$, that is, $s(G/N)$ is a complement of $N$.
+  *The argument*
 
-  *From a complement.* Let $H$ be a complement. By [[grp.products.semidirect-by-retraction]] there is an endomorphism $r$ of $G$ with $r \circ r = r$, kernel $N$ and image $H$, namely $r(nh) = h$. Since $N \le \ker r$, the universal property of the quotient ([[grp.homs.quotient-universal-property]]) gives a homomorphism $s : G/N \to G$ with $r = s \circ \pi$, and its image is $r(G) = H$. For $g = nh$ we have $\pi(r(g)) = hN = nhN = \pi(g)$, the middle equality because $n \in N$ and $hN = Nh$. So $\pi \circ s \circ \pi = \pi \circ r = \pi$, and since $\pi$ is surjective, $\pi \circ s = \mathrm{id}_{G/N}$. So $s$ is a homomorphic section with image $H$. $\blacksquare$
+  Let $N \trianglelefteq G$ and let $\pi : G \to G/N$ be the quotient homomorphism.
+
+  *Step 1.* The image of a homomorphic section is a complement of $N$. Let $s$ be a homomorphic section and $r = s \circ \pi : G \to G$, a homomorphism. Then $r \circ r = s \circ (\pi \circ s) \circ \pi = s \circ \pi = r$. The kernel of $r$ contains $N = \ker \pi$; and if $r(g) = e$ then $\pi(g) = \pi(s(\pi(g))) = \pi(r(g)) = \pi(e) = N$, so $g \in N$. Thus $\ker r = N$. Since $\pi$ is surjective, $r(G) = s(G/N)$. By [[grp.products.semidirect-by-retraction]], $G = N \rtimes s(G/N)$, that is, $s(G/N)$ is a complement of $N$.
+
+  *Step 2.* Every complement of $N$ is the image of a homomorphic section. Let $H$ be a complement. By [[grp.products.semidirect-by-retraction]] there is an endomorphism $r$ of $G$ with $r \circ r = r$, kernel $N$ and image $H$, namely $r(nh) = h$. Since $N \le \ker r$, the universal property of the quotient ([[grp.homs.quotient-universal-property]]) gives a homomorphism $s : G/N \to G$ with $r = s \circ \pi$, and its image is $r(G) = H$. For $g = nh$ we have $\pi(r(g)) = hN = nhN = \pi(g)$, the middle equality because $n \in N$ and $hN = Nh$. So $\pi \circ s \circ \pi = \pi \circ r = \pi$, and since $\pi$ is surjective, $\pi \circ s = \mathrm{id}_{G/N}$. So $s$ is a homomorphic section with image $H$. $\blacksquare$
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 251
@@ -40,3 +46,40 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Use surjectivity of the quotient map, its kernel and its coset formula.
+- atom: grp.products.section-of-quotient-map
+  capability: state
+  reason: The step s1 starts from the two clauses of a homomorphic section and s2 ends by checking them for the map the universal property supplies.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The idea names the endomorphism $s \circ \pi$; the two steps build it from a section and factor it through the quotient when it comes from a complement.
+steps:
+- id: s1
+  title: From a section
+  output: The image of a homomorphic section is a complement of $N$.
+- id: s2
+  title: From a complement
+  output: Every complement of $N$ is the image of a homomorphic section.
+hypotheses:
+- hypothesis: $N$ is normal in $G$
+  used_in:
+  - s1
+  - s2
+  note: Both steps use the quotient homomorphism $\pi$, its kernel $N$ and its surjectivity; s2 also uses $hN = Nh$.
+- hypothesis: '$s$ is a section of $\pi$, that is, $\pi \circ s = \mathrm{id}$ (for the first claim)'
+  used_in:
+  - s1
+  note: It gives $r \circ r = r$ and that the kernel of $r$ is no larger than $N$.
+- hypothesis: $s$ is a homomorphism (for the first claim)
+  used_in:
+  - s1
+  note: It makes $r = s \circ \pi$ an endomorphism, which the retraction criterion asks for.
+- hypothesis: $H$ is a complement of $N$ (for the second claim)
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Products/SectionProofs.lean
+  declaration: Arche.Lessons.Products.SectionProofs.idempotents
+  scope: "Forms the idempotent from a section and factors the complementary retraction through the quotient. Proves both image assertions and the existence equivalence, without the longer target’s inverse laws."

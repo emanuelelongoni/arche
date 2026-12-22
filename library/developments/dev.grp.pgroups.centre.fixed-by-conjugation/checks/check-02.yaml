@@ -1,0 +1,32 @@
+id: dev.grp.pgroups.centre.fixed-by-conjugation.check-02
+development: dev.grp.pgroups.centre.fixed-by-conjugation
+about:
+  atom: grp.pgroups.centre-nontrivial
+capability: recognise
+form: choice
+question: |-
+  Select every group that satisfies the hypotheses of the theorem for some prime $p$.
+choice:
+  multiple: true
+  options:
+  - "The cyclic group of order $7$"
+  - "The symmetric group $S_3$, of order $6$"
+  - "The group $D_4$ of symmetries of a square, of order $8$"
+  - "The trivial group"
+  - "The cyclic group of order $6$"
+  - "A group of order $27$"
+  - "The alternating group $A_4$, of order $12$"
+  answer: [0, 2, 5]
+explanation: |-
+  The hypotheses are that $G$ is finite, that its order is a power of a prime $p$, and that $G$ is not trivial. The orders $7 = 7^1$, $8 = 2^3$ and $27 = 3^3$ are powers of a prime with exponent at least $1$.
+
+  The orders $6 = 2 \cdot 3$ and $12 = 2^2 \cdot 3$ are divisible by two primes, so they are powers of none. The trivial group has order $1 = p^0$ for every prime $p$, but the theorem asks that $G \ne \lbrace e \rbrace$.
+
+  The cyclic group of order $6$ is abelian, so every one of its elements is central. The theorem does not apply to it. A group to which the theorem does not apply may or may not have central elements other than $e$.
+lean:
+  path: lean/Arche/Developments/PgroupsCentreFixedByConjugation/Check02.lean
+  declaration: Arche.Developments.PgroupsCentreFixedByConjugation.Check02.certificate
+  scope: "Tests all seven supplied orders for being a power of a prime with positive exponent, including both occurrences of six. The group orders are given in the question."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

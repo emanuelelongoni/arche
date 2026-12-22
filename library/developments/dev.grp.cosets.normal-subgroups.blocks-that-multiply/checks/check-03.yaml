@@ -1,0 +1,27 @@
+id: dev.grp.cosets.normal-subgroups.blocks-that-multiply.check-03
+development: dev.grp.cosets.normal-subgroups.blocks-that-multiply
+about:
+  atom: grp.cosets.coset-multiplication-well-defined.proof-change-representatives
+capability: reconstruct
+form: order
+question: |-
+  Let $H$ be a normal subgroup of $G$. The five lines below, put in the right order, prove that the rule $(aH)(bH) = abH$ is well defined. Give each line its position.
+order:
+  items:
+  - 'Since $H$ is normal, the element $n'''' = b^{-1}nb$ lies in $H$, and $nb = bn''''$.'
+  - 'Hence $a''b'' \in abH$, and so $a''b''H = abH$ by the criterion for equal cosets.'
+  - 'Let $aH = a''H$ and $bH = b''H$. By the criterion for equal cosets, $a'' = an$ and $b'' = bn''$ for some $n, n'' \in H$.'
+  - 'Therefore $a''b'' = a\,n\,b\,n'' = ab\,(n''''n'')$.'
+  - 'In that last expression the factor $n''''n''$ lies in $H$, because $H$ is closed under products.'
+  answer: [1, 4, 0, 2, 3]
+explanation: |-
+  The order is: name the two changes of representative, $n$ and $n'$; carry $n$ past $b$; rewrite the product $a'b'$; note that $n''n' \in H$; conclude.
+
+  Each line needs the one before it. The element $n$ cannot be carried past $b$ before it has been introduced. The rewriting $a\,n\,b\,n' = ab\,(n''n')$ uses $nb = bn''$. "That last expression" is the one just written, and "Hence" draws the conclusion from $a'b' = ab\,(n''n')$ with $n''n' \in H$. Normality is used in one line only, the one that moves $n$ past $b$. The line about $n''n'$ uses that $H$ is a subgroup, and the first and last lines use the criterion for equal cosets.
+lean:
+  path: lean/Arche/Developments/CosetsNormalSubgroupsBlocksThatMultiply/Check03.lean
+  declaration: Arche.Developments.CosetsNormalSubgroupsBlocksThatMultiply.Check03.certificate
+  scope: "For every normal subgroup, constructs both changes of representative, carries n past b by conjugation, rewrites the product, proves closure and concludes membership and coset equality. Does not assert uniqueness of the order of the English sentences."
+  status: certified
+  axioms: [propext, Quot.sound]
+  written_by: "GPT-6.3 Astra"

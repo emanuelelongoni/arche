@@ -1,0 +1,26 @@
+id: dev.grp.pgroups.centre.fixed-by-conjugation.check-08
+development: dev.grp.pgroups.centre.fixed-by-conjugation
+about:
+  atom: grp.pgroups.false-prime-power-class-sizes.witness
+capability: explain
+form: table
+question: |-
+  The class equations of $S_3$ and $A_4$ are $6 = 1 + 2 + 3$ and $12 = 1 + 3 + 4 + 4$. For each group and each of the primes $2$ and $3$, count the classes with more than one element whose size is not divisible by that prime.
+table:
+  columns: ["Size not divisible by $2$", "Size not divisible by $3$"]
+  rows:
+  - label: "$S_3$: classes of sizes $2$ and $3$"
+    answers: [1, 1]
+  - label: "$A_4$: classes of sizes $3$, $4$ and $4$"
+    answers: [1, 2]
+explanation: |-
+  In $S_3$ the class of size $3$ is not divisible by $2$, and the class of size $2$ is not divisible by $3$. In $A_4$ the class of size $3$ is not divisible by $2$, and the two classes of size $4$ are not divisible by $3$.
+
+  No entry is $0$. The proof by the class equation uses a prime that divides the order of the group and the size of every class with more than one element, and for these two groups neither $2$ nor $3$ is such a prime. Reduced modulo $2$, the equation of $S_3$ reads $0 \equiv |Z(S_3)| + 0 + 1$, which says that $|Z(S_3)|$ is odd. That is true, and it is consistent with a centre of one element.
+lean:
+  path: lean/Arche/Developments/PgroupsCentreFixedByConjugation/Check08.lean
+  declaration: Arche.Developments.PgroupsCentreFixedByConjugation.Check08.certificate
+  scope: "Counts the entries greater than one not divisible by two and by three in each supplied class equation, retaining both fours. The class equations are premises of the question."
+  status: certified
+  axioms: [propext]
+  written_by: "GPT-6.3 Astra"

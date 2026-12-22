@@ -3,35 +3,61 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Theorem (the second isomorphism theorem).** Let $H \le G$ and $N \trianglelefteq G$. Then:
+  Let $H \le G$ and $N \trianglelefteq G$.
 
-  1. $HN = NH$, and it is a subgroup of $G$; it is the smallest subgroup of $G$ containing both $H$ and $N$.
-  2. $N \trianglelefteq HN$.
-  3. $H \cap N \trianglelefteq H$.
-  4. The rule $\varphi\big(h(H \cap N)\big) = hN$ defines a map $\varphi : H/(H \cap N) \to HN/N$, and $\varphi$ is an isomorphism:
+  *1. The product is a subgroup*
+
+  $HN = NH$, and it is a subgroup of $G$; it is the smallest subgroup of $G$ containing both $H$ and $N$.
+
+  *2. The normal subgroup is normal in the product*
+
+  $N \trianglelefteq HN$.
+
+  *3. The intersection is normal in the subgroup*
+
+  $H \cap N \trianglelefteq H$.
+
+  *4. The isomorphism*
+
+  The rule $\varphi\big(h(H \cap N)\big) = hN$ defines a map $\varphi : H/(H \cap N) \to HN/N$, and $\varphi$ is an isomorphism:
 
   $$\frac{HN}{N} \cong \frac{H}{H \cap N} .$$
 
-  5. Parts 1 to 4 remain true when $N$ is only assumed to be a subgroup of $G$ normalised by $H$, that is $hNh^{-1} = N$ for every $h \in H$ (equivalently, $H \le N_G(N)$).
+  *5. A weaker hypothesis*
 
-  Part 2 is what makes $HN/N$ a group, and part 3 what makes $H/(H \cap N)$ a group. Of the normality of $N$ in $G$, [[grp.homs.second-isomorphism.proof-check-by-hand]] uses only that conjugation by each element of $H$ maps $N$ onto itself, which is why part 5 holds. [[grp.homs.second-isomorphism.proof-restrict-the-projection]] forms $G/N$, so it needs $N \trianglelefteq G$; it reaches part 5 by working inside the normaliser $N_G(N)$, in which $N$ is normal. Without the hypothesis that $H$ normalises $N$, the set $HN$ need not be a subgroup ([[grp.homs.false-product-of-subgroups-is-subgroup]]).
+  Parts 1 to 4 remain true when $N$ is only assumed to be a subgroup of $G$ normalised by $H$, that is $hNh^{-1} = N$ for every $h \in H$ (equivalently, $H \le N_G(N)$).
+
+  *How the parts stand to one another*
+
+  Part 4 is the theorem. Part 2 is what makes $HN/N$ a group, and part 3 what makes $H/(H \cap N)$ a group. Parts 1 to 3 are parts 1 to 3 of [[grp.cosets.subgroup-times-normal]], stated again here because part 4 cannot be read without them; [[grp.homs.restriction-of-projection]] reads the same sets off the projection $\pi : G \to G/N$, where $HN$ is the preimage of $\pi(H)$ and $H \cap N$ is the kernel of $\pi$ restricted to $H$. Part 5 is a second theorem, with a weaker hypothesis. Of the normality of $N$ in $G$, [[grp.homs.second-isomorphism.proof-check-by-hand]] uses only that conjugation by each element of $H$ maps $N$ onto itself, which is why part 5 holds. [[grp.homs.second-isomorphism.proof-restrict-the-projection]] forms $G/N$, so it needs $N \trianglelefteq G$; it reaches part 5 by working inside the normaliser $N_G(N)$, in which $N$ is normal. Without the hypothesis that $H$ normalises $N$, the set $HN$ need not be a subgroup ([[grp.homs.false-product-of-subgroups-is-subgroup]]).
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 147
   last: 160
 references:
+- grp.cosets.subgroup-times-normal
 - grp.homs.false-product-of-subgroups-is-subgroup
+- grp.homs.restriction-of-projection
 - grp.homs.second-isomorphism.proof-check-by-hand
 - grp.homs.second-isomorphism.proof-restrict-the-projection
 relations:
 - relation: uses
   target: grp.homs.first-isomorphism
-  reason: The second isomorphism theorem is the first applied to the projection G -> G/N restricted to
-    H, whose kernel is the intersection of H and N and whose image is HN/N.
+  reason: The second isomorphism theorem is the first applied to the projection G -> G/N restricted to H, whose
+    kernel is the intersection of H and N and whose image is HN/N.
 - relation: illuminates
   target: grp.order.diamond-isomorphism
-  reason: The proof grp.order.diamond-isomorphism.proof-second-isomorphism-and-correspondence, of statement 2 of that theorem, composes the isomorphism H/(H ∩ N) ≅ HN/N with the correspondence theorem
-    on each side, and gets the bijection K ↦ KN between [H ∩ N, H] and [N, HN].
+  reason: The proof grp.order.diamond-isomorphism.proof-second-isomorphism-and-correspondence, of statement 2 of
+    that theorem, composes the isomorphism H/(H ∩ N) ≅ HN/N with the correspondence theorem on each side, and gets
+    the bijection K ↦ KN between [H ∩ N, H] and [N, HN].
+- relation: same-idea-as
+  target: grp.cosets.subgroup-times-normal
+  reason: Parts 1 to 3 here are parts 1 to 3 of that theorem; they are repeated because the two quotients of part
+    4 are groups only by them.
+- relation: uses
+  target: grp.homs.restriction-of-projection
+  reason: That proposition computes the kernel and the image of the projection restricted to H, which are the two
+    groups H ∩ N and HN/N of part 4.
 requires:
 - atom: grp.cosets.quotient-group
   capability: read
@@ -39,3 +65,32 @@ requires:
 - atom: grp.cosets.product-set
   capability: read
   reason: One numerator is the product of two subgroups.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The hypothesis on $N$, and the conclusions of parts 2 and 3, are statements of normality in three different
+    groups.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part 5 states its hypothesis as the containment of $H$ in the normaliser of $N$.
+title: The second isomorphism theorem
+gist: A subgroup $H$ and a normal subgroup $N$ give two quotients, $H/(H \cap N)$ and $HN/N$, and $h(H \cap N) \mapsto
+  hN$ is an isomorphism between them.
+parts:
+- id: product
+  title: 1. The product is a subgroup
+  reason: Without it there is no group $HN$ to divide by $N$.
+- id: normal-in-product
+  title: 2. The normal subgroup is normal in the product
+  reason: It makes $HN/N$ a group.
+- id: intersection
+  title: 3. The intersection is normal in the subgroup
+  reason: It makes $H/(H \cap N)$ a group.
+- id: isomorphism
+  title: 4. The isomorphism
+  reason: This part is the theorem; the three before it are what its statement needs.
+- id: normalised
+  title: 5. A weaker hypothesis
+  reason: Only conjugation by elements of $H$ has to preserve $N$.
+- id: remarks
+  title: How the parts stand to one another
+  reason: It says which parts are stated elsewhere and which proof reaches part 5 by which route.

@@ -3,27 +3,35 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof B of statement 2: peel off one factor of $p$ at a time.**
+  *The idea*
 
-  *Idea.* A central subgroup $Z$ of order $p$ has orbits of size $1$ or $p$, so the points it fixes are congruent in number to $|X|$. The whole group carries those points among themselves, every element of $Z$ fixes each of them, and $G/Z$, of order $p^{n-1}$, acts on them; induction finishes.
+  A central subgroup $Z$ of order $p$ has orbits of size $1$ or $p$, so the points it fixes are congruent in number to $|X|$. The whole group carries those points among themselves, every element of $Z$ fixes each of them, and $G/Z$, of order $p^{n-1}$, acts on them; induction finishes.
+
+  *The argument*
 
   The proof is by induction on $n$, the claim for $n$ being: for every group of order $p^n$ and every action of it on a finite set $X$, $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$.
 
-  *Base, $n = 0$.* Then $G = \lbrace e \rbrace$, every point is fixed, and $\operatorname{Fix}_G(X) = X$.
+  *Step 1.* The claim holds for $n = 0$. Then $G = \lbrace e \rbrace$, every point is fixed, and $\operatorname{Fix}_G(X) = X$.
 
-  *Step.* Let $n \ge 1$, let $|G| = p^n$, and assume the claim for groups of order $p^{n-1}$.
+  *Step 2.* A group $G$ of order $p^n$ with $n \ge 1$ has a normal subgroup $Z$ of order $p$ all of whose elements are central. Let $n \ge 1$, let $|G| = p^n$, and assume the claim for groups of order $p^{n-1}$; this is the setting of every later step. By [[grp.pgroups.centre-nontrivial]] the centre $Z(G)$ contains an element $z_0 \ne e$. Its order divides $p^n$ by [[grp.cosets.lagrange]] and [[grp.foundations.order-of-element]], so it is $p^j$ with $j \ge 1$. The element $z = z_0^{p^{j-1}}$ has order $p^j / \gcd(p^j, p^{j-1}) = p$ by [[grp.foundations.order-of-power]], and it is central because it is a power of a central element. Let $Z = \langle z \rangle$, a subgroup of order $p$ all of whose elements are central. Since $g w g^{-1} = w$ for every $g \in G$ and $w \in Z$, the subgroup $Z$ is normal in $G$ ([[grp.cosets.normal-subgroup]]), so the cosets of $Z$ form the quotient group $G/Z$ ([[grp.cosets.quotient-group]]).
 
-  (i) *A central subgroup of order $p$.* By [[grp.pgroups.centre-nontrivial]] the centre $Z(G)$ contains an element $z_0 \ne e$. Its order divides $p^n$ by [[grp.cosets.lagrange]] and [[grp.foundations.order-of-element]], so it is $p^j$ with $j \ge 1$. The element $z = z_0^{p^{j-1}}$ has order $p^j / \gcd(p^j, p^{j-1}) = p$ by [[grp.foundations.order-of-power]], and it is central because it is a power of a central element. Let $Z = \langle z \rangle$, a subgroup of order $p$ all of whose elements are central. Since $g w g^{-1} = w$ for every $g \in G$ and $w \in Z$, the subgroup $Z$ is normal in $G$ ([[grp.cosets.normal-subgroup]]), so the cosets of $Z$ form the quotient group $G/Z$ ([[grp.cosets.quotient-group]]).
+  *Step 3.* The set $Y$ of points fixed by $Z$ satisfies $|Y| \equiv |X| \pmod p$. Let $Z$ act on $X$ by the same rule. Each orbit of $Z$ has size dividing $p$ ([[grp.actions.orbit-stabiliser-finite-count]]), so size $1$ or $p$. Let $Y = \operatorname{Fix}_Z(X)$, the union of the orbits of $Z$ of size $1$. The orbits partition $X$ ([[grp.actions.orbits-partition]]), so $|X| = |Y| + p \cdot (\text{number of orbits of } Z \text{ of size } p)$, and $|Y| \equiv |X| \pmod p$.
 
-  (ii) *The points fixed by $Z$.* Let $Z$ act on $X$ by the same rule. Each orbit of $Z$ has size dividing $p$ ([[grp.actions.orbit-stabiliser-finite-count]]), so size $1$ or $p$. Let $Y = \operatorname{Fix}_Z(X)$, the union of the orbits of $Z$ of size $1$. The orbits partition $X$ ([[grp.actions.orbits-partition]]), so $|X| = |Y| + p \cdot (\text{number of orbits of } Z \text{ of size } p)$, and $|Y| \equiv |X| \pmod p$.
+  *Step 4.* $G$ carries $Y$ to itself. Let $y \in Y$, $g \in G$ and $w \in Z$. Since $w$ is central, $w \cdot (g \cdot y) = (wg) \cdot y = (gw) \cdot y = g \cdot (w \cdot y) = g \cdot y$. So $g \cdot y \in Y$.
 
-  (iii) *$G$ carries $Y$ to itself.* Let $y \in Y$, $g \in G$ and $w \in Z$. Since $w$ is central, $w \cdot (g \cdot y) = (wg) \cdot y = (gw) \cdot y = g \cdot (w \cdot y) = g \cdot y$. So $g \cdot y \in Y$.
+  *Step 5.* $G/Z$, a group of order $p^{n-1}$, acts on $Y$. Define $gZ \cdot y = g \cdot y$ for $y \in Y$. If $gZ = g'Z$ then $g' = g w$ for some $w \in Z$, and $g' \cdot y = g \cdot (w \cdot y) = g \cdot y$; so the rule is well defined. It lands in $Y$ by Step 4. The two axioms of an action hold for $G/Z$ because they hold for $G$: $eZ \cdot y = e \cdot y = y$, and $(gZ)(hZ) \cdot y = ghZ \cdot y = (gh) \cdot y = g \cdot (h \cdot y) = gZ \cdot (hZ \cdot y)$. The group $G/Z$ has order $p^n / p = p^{n-1}$ by [[grp.cosets.lagrange]].
 
-  (iv) *$G/Z$ acts on $Y$.* Define $gZ \cdot y = g \cdot y$ for $y \in Y$. If $gZ = g'Z$ then $g' = g w$ for some $w \in Z$, and $g' \cdot y = g \cdot (w \cdot y) = g \cdot y$; so the rule is well defined. It lands in $Y$ by (iii). The two axioms of an action hold for $G/Z$ because they hold for $G$: $eZ \cdot y = e \cdot y = y$, and $(gZ)(hZ) \cdot y = ghZ \cdot y = (gh) \cdot y = g \cdot (h \cdot y) = gZ \cdot (hZ \cdot y)$. The group $G/Z$ has order $p^n / p = p^{n-1}$ by [[grp.cosets.lagrange]].
+  *Step 6.* The points of $Y$ fixed by $G/Z$ are the points of $X$ fixed by $G$. A point $y \in Y$ is fixed by every $gZ$ exactly when $g \cdot y = y$ for every $g \in G$. And every point fixed by $G$ is fixed by $Z \subseteq G$, so lies in $Y$. Hence $\operatorname{Fix}_{G/Z}(Y) = \operatorname{Fix}_G(X)$.
 
-  (v) *The same fixed points.* A point $y \in Y$ is fixed by every $gZ$ exactly when $g \cdot y = y$ for every $g \in G$. And every point fixed by $G$ is fixed by $Z \subseteq G$, so lies in $Y$. Hence $\operatorname{Fix}_{G/Z}(Y) = \operatorname{Fix}_G(X)$.
+  *Step 7.* The claim holds for $n$. By the induction hypothesis applied to $G/Z$ acting on the finite set $Y$, $|\operatorname{Fix}_{G/Z}(Y)| \equiv |Y| \pmod p$. Combining with Step 3 and Step 6, $|\operatorname{Fix}_G(X)| \equiv |Y| \equiv |X| \pmod p$. $\blacksquare$
 
-  By the induction hypothesis applied to $G/Z$ acting on $Y$, $|\operatorname{Fix}_{G/Z}(Y)| \equiv |Y| \pmod p$. Combining with (ii) and (v), $|\operatorname{Fix}_G(X)| \equiv |Y| \equiv |X| \pmod p$. $\blacksquare$
+  *Remarks*
+
+  The proof reaches the congruence and says nothing about the sizes of the orbits of $G$. Its target is therefore [[grp.actions.p-group-fixed-point-count-congruence]], the congruence alone, and not the whole of [[grp.actions.fixed-point-congruence]].
+
+  Step 2 takes the non-trivial centre from [[grp.pgroups.centre-nontrivial]], and that theorem must then be proved without the congruence. One of its proofs, [[grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation]], applies the congruence to $G$ conjugating itself; if the centre were proved that way and the congruence this way, each would rest on the other for the same group. The circle is avoided by taking the centre from [[grp.pgroups.centre-nontrivial.proof-class-equation]], which adds up the sizes of the conjugacy classes and does not cite the congruence, or by proving the congruence as in [[grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p]], which uses nothing about the structure of $G$.
+
+  The proof also needs the quotient group $G/Z$, in Step 5, which the proof by orbit sizes does not.
 source:
   path: lessons/groups/actions/08-fixed-point-congruence.md
   first: 220
@@ -67,6 +75,13 @@ cited_uses:
     [[grp.actions.orbit-stabiliser]] (only for a group of order $p$), [[grp.actions.orbits-partition]].'
 proves: grp.actions.p-group-fixed-point-count-congruence
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Actions/CentralCongruence.lean
+  declaration: Arche.Lessons.Actions.CentralCongruence.byCentre
+  scope: The congruence alone for every action on a finite set of a group of order p^n with p prime.
+    Induction starts at n = 0, uses the class equation to find a central element and takes a power
+    to generate Z of order p (s1–s2). After counting Z-orbits (s3), the proof constructs the quotient
+    action on the Z-fixed points, identifies its fixed points and applies induction (s4–s7).
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbits-partition
@@ -77,6 +92,11 @@ references:
 - grp.foundations.order-of-element
 - grp.foundations.order-of-power
 - grp.pgroups.centre-nontrivial
+- grp.actions.p-group-fixed-point-count-congruence
+- grp.actions.fixed-point-congruence
+- grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
+- grp.pgroups.centre-nontrivial.proof-class-equation
+- grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
 annotations:
   uses_note:
   - '[[grp.pgroups.centre-nontrivial]], [[grp.cosets.centre]], [[grp.foundations.order-of-element]], [[grp.foundations.order-of-power]],
@@ -87,7 +107,23 @@ annotations:
 relations:
 - relation: uses
   target: grp.pgroups.centre-nontrivial
-  reason: Proof B needs a central subgroup of order p, and finds it inside the non-trivial centre.
+  reason: This proof needs a central subgroup of order p, and finds it inside the non-trivial centre.
+- relation: contrasts-with
+  target: grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
+  reason: That proof of the centre theorem applies the congruence to conjugation, so it cannot supply the centre
+    to this proof of the congruence without a circle.
+- relation: uses
+  target: grp.pgroups.centre-nontrivial.proof-class-equation
+  reason: That proof of the centre theorem adds up class sizes and never cites the congruence, so the centre it
+    gives can be used here.
+- relation: contrasts-with
+  target: grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+  reason: That proof removes every non-trivial orbit of the whole group at once and uses nothing about the structure
+    of the group; this one removes the orbits of a subgroup of order p and inducts.
+- relation: contrasts-with
+  target: grp.actions.fixed-point-congruence
+  reason: The proof reaches the congruence of that theorem and leaves its assertion on the orbit sizes of G unproved,
+    so it does not prove the whole of it.
 requires:
 - atom: grp.pgroups.centre-nontrivial
   capability: apply
@@ -113,3 +149,85 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Compute the quotient order as the next smaller power of p.
+title: One central subgroup of order $p$ at a time
+gist: Induction on $n$ through the quotient by a central subgroup of order $p$, which gives the congruence without
+  finding any orbit of the whole group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The induction passes from $G$ on $X$ to $G/Z$ on the points fixed by $Z$.
+- id: remarks
+  title: Remarks
+  reason: The proof borrows the centre theorem, and one proof of that theorem borrows the congruence.
+steps:
+- id: s1
+  title: The base case
+  output: The congruence holds for the trivial group.
+- id: s2
+  title: A central subgroup of order $p$
+  output: For $n \ge 1$ there is a normal subgroup $Z$ of $G$ of order $p$ all of whose elements are central.
+- id: s3
+  title: The points fixed by $Z$
+  output: The set $Y = \operatorname{Fix}_Z(X)$ satisfies $|Y| \equiv |X| \pmod p$.
+  after:
+  - s2
+- id: s4
+  title: $G$ keeps $Y$
+  output: $g \cdot y \in Y$ for every $g \in G$ and $y \in Y$.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: The quotient acts
+  output: $gZ \cdot y = g \cdot y$ is an action of the group $G/Z$, of order $p^{n-1}$, on $Y$.
+  after:
+  - s2
+  - s4
+- id: s6
+  title: The same fixed points
+  output: $\operatorname{Fix}_{G/Z}(Y) = \operatorname{Fix}_G(X)$.
+  after:
+  - s3
+  - s5
+- id: s7
+  title: The induction closes
+  output: $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$ for every group of order $p^n$.
+  after:
+  - s1
+  - s3
+  - s5
+  - s6
+hypotheses:
+- hypothesis: $G$ acts on $X$
+  used_in:
+  - s1
+  - s3
+  - s4
+  - s5
+  - s6
+- hypothesis: $G$ has order $p^n$
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: $p$ is a prime
+  used_in:
+  - s2
+  - s3
+- hypothesis: $X$ is finite
+  used_in:
+  - s3
+  - s7
+techniques:
+- atom: tech.induct-through-the-centre
+  citation: Steps 2 to 7 pick a central subgroup $Z$ of order $p$, apply the induction hypothesis to $G/Z$ and carry
+    the congruence back.
+  span:
+  - s2
+  - s7
+- atom: tech.count-fixed-points-mod-p
+  citation: Step 3 is the move for the group $Z$ of order $p$, where an orbit has $1$ or $p$ points.
+  span:
+  - s3

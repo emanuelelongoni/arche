@@ -1,0 +1,29 @@
+id: dev.grp.products.direct.normal-complement.check-01
+development: dev.grp.products.direct.normal-complement
+about:
+  atom: grp.products.normal-trivial-intersection-commute.proof-commutator-in-both
+capability: reconstruct
+form: blanks
+question: |-
+  Let $H$ and $K$ be normal subgroups of $G$ with $H \cap K = \lbrace e \rbrace$, let $h \in H$ and $k \in K$, and put $c = h k h^{-1} k^{-1}$. Complete the proof that $hk = kh$ by choosing, for each bracketing, the subgroup and the hypothesis that puts the product there.
+blanks:
+  text: |-
+    Bracketed as $h \cdot (k h^{-1} k^{-1})$, the element $c$ is a product of two elements of {{1}}, because {{2}}. Bracketed as $(h k h^{-1}) \cdot k^{-1}$, it is a product of two elements of {{3}}, because {{4}}. So $c \in H \cap K$ and $c = e$. Multiplying $h k h^{-1} k^{-1} = e$ on the right by $kh$ gives $hk = kh$.
+  items:
+  - options: ["$H$", "$K$", "$G$ only"]
+    answer: 0
+  - options: ["$H$ is normal", "$K$ is normal", "$H \\cap K$ is trivial"]
+    answer: 0
+  - options: ["$H$", "$K$", "$G$ only"]
+    answer: 1
+  - options: ["$H$ is normal", "$K$ is normal", "$H \\cap K$ is trivial"]
+    answer: 1
+explanation: |-
+  In the first bracketing the second factor $k h^{-1} k^{-1}$ is a conjugate of $h^{-1} \in H$ by an element of $K$. It lies in $H$ because $H$ is normal; the normality of $K$ is not what is used. In the second bracketing the first factor $h k h^{-1}$ is a conjugate of $k \in K$, and it lies in $K$ because $K$ is normal. The trivial intersection is used once, after both memberships are known. Finally $h k h^{-1} k^{-1} \cdot k h = h k$, because $k^{-1} k$ and then $h^{-1} h$ cancel; so multiplying $c = e$ on the right by $kh$ gives $hk = kh$.
+lean:
+  path: lean/Arche/Developments/ProductsDirectNormalComplement/Check01.lean
+  declaration: Arche.Developments.ProductsDirectNormalComplement.Check01.certificate
+  scope: "Both conjugate memberships, membership in the intersection, triviality and cancellation for arbitrary groups. Explicit S₃ sets refute using the other normality or trivial intersection, with the roles exchanged for the second bracketing. The trivial subgroup paired with the three-cycle subgroup excludes guaranteeing both factors in the other subgroup. Logical sufficiency is tested, not a unique wording."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

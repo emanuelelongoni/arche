@@ -3,19 +3,23 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof of the theorem on images.**
+  *The idea*
 
-  *Idea.* An element of $\operatorname{im} f$ has the form $f(g)$, and conjugating $f(n)$ by $f(g)$ is the image of conjugating $n$ by $g$. Elements of $H$ outside the image are not of this form, and nothing controls conjugation by them.
+  An element of $\operatorname{im} f$ has the form $f(g)$, and conjugating $f(n)$ by $f(g)$ is the image of conjugating $n$ by $g$. Elements of $H$ outside the image are not of this form, and nothing controls conjugation by them.
 
-  *Part 1.* Let $A \le G$. $e = f(e) \in f(A)$. If $f(a), f(b) \in f(A)$ with $a, b \in A$, then $f(a) f(b) = f(ab) \in f(A)$ and $f(a)^{-1} = f(a^{-1}) \in f(A)$, since $ab$ and $a^{-1}$ lie in $A$. By the subgroup test ([[grp.foundations.subgroup]]), $f(A) \le H$. Taking $A = G$ shows $\operatorname{im} f \le H$.
+  *The argument*
 
-  *Part 2.* Let $N \trianglelefteq G$. By part 1, $f(N)$ is a subgroup of $H$ lying inside $\operatorname{im} f$. Let $y \in \operatorname{im} f$, say $y = f(g)$ with $g \in G$, and let $f(n) \in f(N)$ with $n \in N$. Then
+  Let $f : G \to H$ be a homomorphism.
+
+  *Step 1.* The image of a subgroup is a subgroup, which is part 1. Let $A \le G$. $e = f(e) \in f(A)$. If $f(a), f(b) \in f(A)$ with $a, b \in A$, then $f(a) f(b) = f(ab) \in f(A)$ and $f(a)^{-1} = f(a^{-1}) \in f(A)$, since $ab$ and $a^{-1}$ lie in $A$. By the subgroup test ([[grp.foundations.subgroup]]), $f(A) \le H$. Taking $A = G$ shows $\operatorname{im} f \le H$.
+
+  *Step 2.* The image of a normal subgroup is normal in $\operatorname{im} f$, which is part 2. Let $N \trianglelefteq G$. By Step 1, $f(N)$ is a subgroup of $H$ lying inside $\operatorname{im} f$. Let $y \in \operatorname{im} f$, say $y = f(g)$ with $g \in G$, and let $f(n) \in f(N)$ with $n \in N$. Then
 
   $$y\, f(n)\, y^{-1} = f(g) f(n) f(g)^{-1} = f(g n g^{-1}) \in f(N),$$
 
   because $g n g^{-1} \in N$ by normality of $N$. So $y f(N) y^{-1} \subseteq f(N)$ for every $y \in \operatorname{im} f$, and $f(N) \trianglelefteq \operatorname{im} f$ by [[grp.cosets.normal-subgroup]].
 
-  *Part 3.* If $f$ is surjective then $\operatorname{im} f = H$, and part 2 is the claim. $\blacksquare$
+  *Step 3.* For a surjective $f$ the image of a normal subgroup is normal in $H$, which is part 3. If $f$ is surjective then $\operatorname{im} f = H$, and Step 2 is the claim. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 268
@@ -49,3 +53,44 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Use conjugation in the domain to show stability under every conjugation coming from the image.
+title: Push conjugates forward
+gist: Conjugation by a value of $f$ is the image of a conjugation in $G$, which settles normality inside the image and nowhere else.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Images of subgroups
+  output: If $A \le G$ then $f(A) \le H$; in particular $\operatorname{im} f \le H$.
+- id: s2
+  title: Normal in the image
+  output: If $N \trianglelefteq G$ then $f(N) \trianglelefteq \operatorname{im} f$.
+  after:
+  - s1
+- id: s3
+  title: The surjective case
+  output: If $f$ is surjective and $N \trianglelefteq G$, then $f(N) \trianglelefteq H$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: f is a homomorphism
+  used_in:
+  - s1
+  - s2
+  note: s1 uses that f carries the identity, products and inverses to the same; s2 uses that f carries a conjugate to a conjugate.
+- hypothesis: A is a subgroup of G, in part 1
+  used_in:
+  - s1
+- hypothesis: N is normal in G, in parts 2 and 3
+  used_in:
+  - s2
+- hypothesis: f is surjective, in part 3
+  used_in:
+  - s3
+  note: It enters only to replace the image of f by H. s2 conjugates by elements of the image alone.
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/CorrespondenceRoutes.lean
+  declaration: Arche.Lessons.Homomorphisms.CorrespondenceRoutes.push
+  scope: "Subgroup closure of the image, normality inside the range by conjugation and normality in the whole target under surjectivity."

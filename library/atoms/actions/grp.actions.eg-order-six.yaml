@@ -3,7 +3,9 @@ kind: example
 cluster: actions
 status: draft
 body: |-
-  **Example (a group of order $6$).** Let $|G| = 6$. By Cauchy's theorem $G$ has elements of order $2$ and $3$. By [[grp.actions.order-pq-normal-subgroup]] with $p = 2$ and $q = 3$, $G$ has exactly one subgroup of order $3$, which is normal; by [[grp.actions.count-of-elements-of-order-p]] it holds all the elements of order $3$, and there are $2$ of them. The remaining $6 - 1 - 2 = 3$ elements have order $2$ or $6$, since the order of an element divides $6$. If one of them has order $6$, it generates $G$, so $G$ is cyclic; then $g^k$ has order $6/\gcd(6, k)$ for a generator $g$, so exactly $g$ and $g^5$ have order $6$, and the third remaining element, $g^3$, has order $2$. Otherwise all three have order $2$.
+  *The count*
+
+  Let $|G| = 6$. By Cauchy's theorem ([[grp.actions.cauchy]]) $G$ has elements of order $2$ and $3$. By [[grp.actions.order-pq-normal-subgroup]] with $p = 2$ and $q = 3$, $G$ has exactly one subgroup of order $3$, which is normal; by [[grp.actions.count-of-elements-of-order-p]] it holds all the elements of order $3$, and there are $2$ of them. The remaining $6 - 1 - 2 = 3$ elements have order $2$ or $6$, since the order of an element divides $6$. If one of them has order $6$, it generates $G$, so $G$ is cyclic; then $g^k$ has order $6/\gcd(6, k)$ for a generator $g$, so exactly $g$ and $g^5$ have order $6$, and the third remaining element, $g^3$, has order $2$. Otherwise all three have order $2$.
 
   | Group | Order $1$ | Order $2$ | Order $3$ | Order $6$ |
   |---|---|---|---|---|
@@ -16,7 +18,32 @@ source:
   first: 415
   last: 424
 references:
+- grp.actions.cauchy
 - grp.actions.count-of-elements-of-order-p
 - grp.actions.order-pq-normal-subgroup
 - grp.actions.solutions-of-x-to-the-p
 - grp.classification.order-up-to-7
+title: The element orders in a group of order $6$
+gist: Cauchy's theorem and the count of elements of order $3$ leave only two possible lists of element orders.
+parts:
+- id: count
+  title: The count
+requires:
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Leaves only the orders 2 and 6 for the three elements that are neither e nor of order 3.
+- atom: grp.foundations.order-of-power-finite
+  capability: apply
+  reason: Finds the orders of the powers of a generator when one of the three elements has order 6.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Gives elements of order 2 and of order 3 in a group of order 6.
+- atom: grp.actions.order-pq-normal-subgroup
+  capability: apply
+  reason: With p = 2 and q = 3 it gives exactly one subgroup of order 3.
+- atom: grp.actions.count-of-elements-of-order-p
+  capability: apply
+  reason: One subgroup of order 3 holds all the elements of order 3, so there are two.
+- atom: grp.actions.solutions-of-x-to-the-p
+  capability: apply
+  reason: Its statement 2 predicts that the number of elements of order 2 is odd, which both columns confirm.

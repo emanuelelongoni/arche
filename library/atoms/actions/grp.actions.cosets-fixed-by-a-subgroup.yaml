@@ -3,10 +3,14 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Proposition (the cosets fixed by a subgroup).** Let $H$ and $K$ be subgroups of $G$, and let $K$ act on the set of left cosets of $H$ by left multiplication, $k \cdot aH = kaH$.
+  *The statement*
+
+  Let $H$ and $K$ be subgroups of $G$, and let $K$ act on the set of left cosets of $H$ by left multiplication, $k \cdot aH = kaH$.
 
   1. A coset $aH$ is fixed by every element of $K$ exactly when $a^{-1}Ka \subseteq H$.
   2. If $H$ is finite, the cosets $aH$ fixed by every element of $H$ itself are exactly those with $a \in N_G(H)$, that is, the cosets of $H$ that lie in $N_G(H)$. If moreover $[N_G(H) : H]$ is finite, there are $[N_G(H) : H]$ of them.
+
+  *Where finiteness is used*
 
   The hypothesis that $H$ is finite in part 2 is used to pass from $a^{-1}Ha \subseteq H$ to $a^{-1}Ha = H$; without it that step fails ([[grp.actions.false-conjugate-inside-means-normalises]]), although the conclusion still holds when $[G:H]$ is finite ([[x.grp.actions.subgroups-and-subsets.14]]).
 source:
@@ -16,3 +20,24 @@ source:
 references:
 - grp.actions.false-conjugate-inside-means-normalises
 - x.grp.actions.subgroups-and-subsets.14
+title: The cosets fixed by a subgroup
+gist: A coset aH is left in place by a subgroup K acting by left multiplication exactly when the conjugate
+  of K by the inverse of a lies in H; for K = H finite the fixed cosets are those in the normaliser.
+parts:
+- id: statement
+  title: The statement
+- id: finiteness
+  title: Where finiteness is used
+  reason: Only part 2 asks H to be finite, and only to turn a containment of conjugates into an equality.
+requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: K acts by the rule with which G acts on the left cosets of H.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Part 2 describes the fixed cosets by the normaliser of H.
+relations:
+- relation: contrasts-with
+  target: grp.actions.false-conjugate-inside-means-normalises
+  reason: For an infinite H a conjugate can lie properly inside H, which is the step of part 2 that finiteness
+    repairs.

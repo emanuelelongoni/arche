@@ -3,9 +3,13 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "two isomorphic subgroups of a finite group are conjugate."**
+  *The false claim*
 
-  *Why it is tempting.* Conjugate subgroups are isomorphic by part 1 of [[grp.actions.conjugation-on-subgroups]], and in $S_3$ and $A_4$ ([[grp.actions.pair-s3-and-a4-on-subgroups]]) all subgroups of each order are conjugate.
+  Two isomorphic subgroups of a finite group are conjugate.
+
+  *Why it is tempting*
+
+  Conjugate subgroups are isomorphic, since $h \mapsto aha^{-1}$ is an isomorphism from a subgroup $H$ onto $aHa^{-1}$ ([[grp.actions.conjugation-on-subgroups]]), and in $S_3$ and $A_4$ ([[grp.actions.pair-s3-and-a4-on-subgroups]]) all subgroups of each order are conjugate.
 source:
   path: lessons/groups/actions/07-subgroups-and-subsets.md
   first: 385
@@ -13,3 +17,25 @@ source:
 references:
 - grp.actions.conjugation-on-subgroups
 - grp.actions.pair-s3-and-a4-on-subgroups
+title: Isomorphic subgroups need not be conjugate
+gist: Conjugacy of two subgroups is a relation inside the ambient group, strictly stronger than their
+  being isomorphic.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The converse is a theorem, and the two smallest non-abelian examples a learner has computed
+    happen to satisfy the claim.
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The claim is that one of the two subgroups is a conjugate of the other.
+relations:
+- relation: contrasts-with
+  target: grp.actions.conjugation-on-subgroups
+  reason: 'That theorem proves the true direction: a conjugate of a subgroup is isomorphic to it.'
+- relation: generalises
+  target: grp.permutations.false-isomorphic-subgroups-of-sn-are-conjugate
+  reason: That claim is this one for the symmetric groups alone; its witness, two subgroups of order two
+    in $S_4$, refutes this claim as well.

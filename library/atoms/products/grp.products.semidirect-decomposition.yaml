@@ -2,17 +2,31 @@ id: grp.products.semidirect-decomposition
 kind: definition
 cluster: products
 status: draft
+title: Internal semidirect product
+gist: Fixes the notation $G = N \rtimes H$ for a normal subgroup with a complement, and names the action of the complement on the normal subgroup by conjugation.
 body: |-
-  **Definition (internal semidirect product; conjugation action).** Let $N \trianglelefteq G$ and $H \le G$. The group $G$ is the *internal semidirect product of $N$ by $H$*, written $G = N \rtimes H$, if
+  *The notation*
+
+  Let $N \trianglelefteq G$ and $H \le G$. The group $G$ is the *internal semidirect product of $N$ by $H$*, written $G = N \rtimes H$, if
 
   1. $NH = G$, and
   2. $N \cap H = \lbrace e \rbrace$.
 
-  Then $H$ is called a *complement* of $N$ in $G$. Complements are studied for their own sake in [[grp.products.complement]] and the atoms built on it; in this definition the word only names $H$. The *conjugation action* of $H$ on $N$ is the map $\varphi : H \to \operatorname{Aut}(N)$ with
-
-  $$\varphi_h(n) = h\, n\, h^{-1} \qquad (h \in H,\ n \in N) .$$
+  Then $H$ is called a *complement* of $N$ in $G$. The word is defined in [[grp.products.complement]], by these two conditions, and complements are studied for their own sake there and in the atoms built on it; in this definition the word only names $H$.
 
   Only $N$ is required to be normal; the factor written on the left is the normal one. If $H$ is normal as well, $G$ is the internal direct product of $N$ and $H$ ([[grp.products.direct-factor]]). The same symbol $\rtimes$ is used for the external product; the recognition theorem [[grp.products.internal-semidirect-product]] shows that the two uses agree.
+
+  *The conjugation action*
+
+  Let $G = N \rtimes H$. The *conjugation action* of $H$ on $N$ is the map $\varphi : H \to \operatorname{Aut}(N)$ with
+
+  $$\varphi_h(n) = h\, n\, h^{-1} \qquad (h \in H,\ n \in N) .$$
+parts:
+- id: notation
+  title: The notation
+- id: action
+  title: The conjugation action
+  reason: The symbol $N \rtimes H$ does not record how $H$ conjugates $N$, and this map does.
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 172
@@ -21,3 +35,14 @@ references:
 - grp.products.complement
 - grp.products.direct-factor
 - grp.products.internal-semidirect-product
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The two conditions under the notation are the two conditions of that definition, and the word complement is taken from it.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Normality of $N$ is what puts $h n h^{-1}$ back in $N$, so that the conjugation action is a map into the automorphisms of $N$.
+relations:
+- relation: same-idea-as
+  target: grp.products.complement
+  reason: $G = N \rtimes H$ holds exactly when $H$ is a complement of $N$ in $G$; the two definitions impose the same two conditions on the same pair, one naming the subgroup $H$ and the other the decomposition of $G$.

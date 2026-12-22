@@ -1,0 +1,55 @@
+id: ana.integral.antiderivative.proof
+kind: proof
+cluster: ana-integral
+status: draft
+title: The area function is one, and there are no others
+gist: The area function has the right derivative, and a function with derivative zero is constant.
+body: |-
+  *The idea*
+
+  The area function solves the problem. For any other solution the difference to the area function does not change.
+
+  *The argument*
+
+  *Step 1.* The function $G(x)=\int_a^xf(t)\,dt$ satisfies $G'=f$. It exists by [[ana.integral.continuous]]. Use [[ana.integral.fundamental-one]] at each point.
+
+  *Step 2.* If $F'=f$, then $F-G$ is constant and $F(b)-F(a)=\int_a^bf$. The derivative of $F-G$ is $0$, so the difference is constant by [[ana.deriv.sign]]. Hence $F(b)-F(a)=G(b)-G(a)=\int_a^bf$. $\blacksquare$
+
+  *Remarks*
+
+  For continuous $f$ this proves the fundamental theorem [[ana.integral.fundamental-two]] a second time, without partitions.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.integral.antiderivative
+requires:
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: Differentiate the area function.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Conclude that a function with derivative zero is constant.
+- atom: ana.integral.continuous
+  capability: apply
+  reason: Know that a continuous function is integrable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The function $G(x)=\int_a^xf(t)\,dt$ satisfies $G'=f$.
+  title: One antiderivative
+- id: s2
+  output: If $F'=f$, then $F-G$ is constant and $F(b)-F(a)=\int_a^bf$.
+  title: All antiderivatives
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1

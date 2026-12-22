@@ -1,0 +1,27 @@
+id: ana.integral.false-bounded.witness
+kind: witness
+cluster: ana-integral
+status: draft
+title: One on the fractions, zero elsewhere
+gist: Every piece contains fractions and other numbers, so the sums never come together.
+body: |-
+  Let $f(x)=1$ for rational $x$ and $f(x)=0$ for irrational $x$. By [[ana.line.dense]] each piece of a partition of $[0,1]$ contains numbers of both kinds. So all $m_i=0$ and all $M_i=1$. Every lower sum is $0$, and every upper sum is $1$.
+
+  *What is true*
+
+  Continuous functions and monotone functions are integrable [[ana.integral.continuous]]. Jumps are allowed if there are not too many of them. A theorem of Lebesgue says that a bounded function is Riemann integrable exactly when its discontinuities form a set that can be covered by intervals of arbitrarily small total length. The function above is discontinuous everywhere.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.integral.false-bounded
+requires:
+- atom: ana.integral.false-bounded
+  capability: read
+  reason: Test the claim on a function that jumps everywhere.
+- atom: ana.line.dense
+  capability: apply
+  reason: Find rational and irrational numbers in every piece.
+parts:
+- id: what-is-true
+  title: What is true

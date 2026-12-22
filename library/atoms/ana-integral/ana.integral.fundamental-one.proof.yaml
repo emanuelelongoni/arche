@@ -1,0 +1,47 @@
+id: ana.integral.fundamental-one.proof
+kind: proof
+cluster: ana-integral
+status: draft
+title: A thin strip
+gist: The increase of the area is a strip whose height is almost constant.
+body: |-
+  *The idea*
+
+  Between $x$ and $x+h$ the area grows by a strip of width $h$. If $f$ is continuous at $x$, the height of the strip is close to $f(x)$.
+
+  *The argument*
+
+  *Step 1.* The function $G$ is continuous. Let $|f|\le M$. By [[ana.integral.rules]] $|G(x)-G(y)|=\bigl|\int_y^xf\bigr|\le M|x-y|$.
+
+  *Step 2.* If $f$ is continuous at $x$, then $G'(x)=f(x)$. Let $\varepsilon>0$, and choose $\delta>0$ with $|f(t)-f(x)|\le\varepsilon$ for $|t-x|<\delta$. For $0<|h|<\delta$ with $x+h\in[a,b]$,
+  $$\Bigl|\frac{G(x+h)-G(x)}h-f(x)\Bigr|=\Bigl|\frac1h\int_x^{x+h}\bigl(f(t)-f(x)\bigr)dt\Bigr|\le\varepsilon.$$
+  Here $\frac1h\int_x^{x+h}f(x)\,dt=f(x)$, since the integrand is constant. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.integral.fundamental-one
+requires:
+- atom: ana.integral.rules
+  capability: apply
+  reason: Write an increase as an integral and estimate it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $G$ is continuous.
+  title: Continuity
+- id: s2
+  output: If $f$ is continuous at $x$, then $G'(x)=f(x)$.
+  title: The derivative
+hypotheses:
+- hypothesis: $f$ is integrable.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f$ is continuous at $x$, for the derivative.
+  used_in:
+  - s2

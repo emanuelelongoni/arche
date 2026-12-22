@@ -1,0 +1,41 @@
+id: ana.integral.taylor.proof
+kind: proof
+cluster: ana-integral
+status: draft
+title: Integrating by parts again and again
+gist: Each integration by parts splits off one more term of the polynomial.
+body: |-
+  *The idea*
+
+  Begin with $f(x)=f(a)+\int_a^xf'(t)\,dt$. Integrate by parts and use $-(x-t)$ as an antiderivative of $1$. This produces the next term and a new integral.
+
+  *The argument*
+
+  *Step 1.* The formula holds for all $n$ by induction. For $n=0$ it is [[ana.integral.fundamental-two]]. Suppose it holds for $n-1$. The function $-\frac{(x-t)^n}{n!}$ of $t$ has the derivative $\frac{(x-t)^{n-1}}{(n-1)!}$. By [[ana.integral.parts]]
+  $$\int_a^x\frac{(x-t)^{n-1}}{(n-1)!}f^{(n)}(t)\,dt=\frac{(x-a)^n}{n!}f^{(n)}(a)+\int_a^x\frac{(x-t)^n}{n!}f^{(n+1)}(t)\,dt.$$
+  For complex values treat the real and the imaginary part separately. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.integral.taylor
+requires:
+- atom: ana.integral.parts
+  capability: apply
+  reason: Split off a term of the polynomial.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: Begin with the change of the function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds for all $n$ by induction.
+  title: Induction on the degree
+hypotheses:
+- hypothesis: The $(n+1)$-st derivative is continuous.
+  used_in:
+  - s1

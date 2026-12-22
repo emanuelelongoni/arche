@@ -1,0 +1,52 @@
+id: ana.integral.gaussian.proof-by-polar-coordinates
+kind: proof
+cluster: ana-integral
+status: draft
+title: Squaring the integral
+gist: The square of the integral is a volume of revolution, and in polar coordinates it is easy to compute.
+body: |-
+  *The idea*
+
+  The function $e^{-x^2-y^2}$ depends only on the distance $r$ from the origin. Its volume over the plane can be computed with rings. It is also the square of the integral that we want.
+
+  *The argument*
+
+  Let $I_R=\int_{-R}^Re^{-x^2}\,dx$. These numbers increase with $R$. They are bounded, because $e^{-x^2}\le e^{1-2|x|}$, which follows from $(|x|-1)^2\ge0$.
+
+  *Step 1.* The number $I_R^2$ lies between the integrals of $e^{-x^2-y^2}$ over the discs around $0$ with the radii $R$ and $R\sqrt2$. The double integral over the square $[-R,R]^2$ is $\int_{-R}^R\bigl(\int_{-R}^Re^{-x^2}e^{-y^2}dx\bigr)dy=I_R^2$. The square contains the first disc and lies in the second, and the integrand is positive.
+
+  *Step 2.* The integral over the disc of radius $S$ is $\pi(1-e^{-S^2})$. In polar coordinates it is $\int_0^{2\pi}\int_0^Se^{-r^2}r\,dr\,d\varphi$. The substitution $t=r^2$ of [[ana.integral.parts]] gives $\int_0^Se^{-r^2}r\,dr=\frac12(1-e^{-S^2})$.
+
+  *Step 3.* We have $I_R\to\sqrt\pi$. By the first two steps $\pi(1-e^{-R^2})\le I_R^2\le\pi(1-e^{-2R^2})$. Both bounds tend to $\pi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.integral.gaussian
+requires:
+- atom: ana.integral.parts
+  capability: apply
+  reason: Substitute the square of the radius.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $I_R^2$ lies between the integrals of $e^{-x^2-y^2}$ over the discs around $0$ with the radii
+    $R$ and $R\sqrt2$.
+  title: A volume over a square and over discs
+- id: s2
+  output: The integral over the disc of radius $S$ is $\pi(1-e^{-S^2})$.
+  title: The volume over a disc
+- id: s3
+  output: We have $I_R\to\sqrt\pi$.
+  title: Compare
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The integrand depends only on the distance to the origin after squaring.
+  used_in:
+  - s2

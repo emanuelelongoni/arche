@@ -1,0 +1,56 @@
+id: ana.integral.weierstrass.proof-by-absolute-values
+kind: proof
+cluster: ana-integral
+status: draft
+title: One corner is enough
+gist: Approximate the function with a single corner by polynomials, and build all others from it.
+body: |-
+  *The idea*
+
+  A continuous function is almost a polygon. A polygon is a sum of a linear function and multiples of functions $|x-c|$, one for each corner. So it is enough to approximate $|x|$ by polynomials.
+
+  *The argument*
+
+  *Step 1.* For every $\varepsilon>0$ there is a polynomial $q$ with $\bigl||x|-q(x)\bigr|\le\varepsilon$ for $-1\le x\le1$. Let $q_0=0$ and $q_{k+1}=q_k+\frac12(x^2-q_k^2)$. Then
+  $$|x|-q_{k+1}=(|x|-q_k)\Bigl(1-\frac{|x|+q_k}2\Bigr).$$
+  By induction $0\le q_k\le|x|\le1$, since the last factor lies between $0$ and $1$. It is at most $1-\frac{|x|}2$. So $0\le|x|-q_k\le|x|\bigl(1-\frac{|x|}2\bigr)^k$. With $u=\frac{|x|}2$ and [[ana.ineq.bernoulli]] we have $(1-u)^k\le(1+u)^{-k}\le\frac1{1+ku}$. Hence $|x|-q_k\le\frac{2u}{1+ku}\le\frac2k$ for $k\ge1$.
+
+  *Step 2.* The claim holds if the graph of $f$ is a polygon. Let $c_1<\cdots<c_r$ be the corners inside $(0,1)$. There are numbers $\alpha,\beta,\gamma_i$ with $f(x)=\alpha+\beta x+\sum_i\gamma_i|x-c_i|$ on $[0,1]$. Take for $\gamma_i$ half the change of the slope at $c_i$; then the difference has no corner left and is linear. By the first step $|x-c_i|$ is approximated by $q(x-c_i)$, because $|x-c_i|\le1$.
+
+  *Step 3.* The claim holds for every continuous $f$. By [[ana.cont.uniform]] there is $n$ with $|f(x)-f(y)|\le\frac\varepsilon4$ for $|x-y|\le\frac1n$. Let $g$ be the polygon with $g(\frac in)=f(\frac in)$ for $0\le i\le n$. For $x$ between two neighbouring points $\frac in$, both $f(x)$ and $g(x)$ differ from $f(\frac in)$ by at most $\frac\varepsilon4$. So $|f-g|\le\frac\varepsilon2$. Approximate $g$ within $\frac\varepsilon2$ by the second step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.integral.weierstrass
+requires:
+- atom: ana.cont.uniform
+  capability: apply
+  reason: Replace the function by a polygon.
+- atom: ana.ineq.bernoulli
+  capability: apply
+  reason: Bound a power from below.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\varepsilon>0$ there is a polynomial $q$ with $\bigl||x|-q(x)\bigr|\le\varepsilon$ for $-1\le
+    x\le1$.
+  title: The absolute value
+- id: s2
+  output: The claim holds if the graph of $f$ is a polygon.
+  title: Polygons
+  after:
+  - s1
+- id: s3
+  output: The claim holds for every continuous $f$.
+  title: Continuous functions
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuous on $[0,1]$.
+  used_in:
+  - s3

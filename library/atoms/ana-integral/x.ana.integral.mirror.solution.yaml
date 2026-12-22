@@ -1,0 +1,45 @@
+id: x.ana.integral.mirror.solution
+kind: solution
+cluster: ana-integral
+status: draft
+title: Adding the integral to its mirror image
+gist: Reflecting the interval exchanges sine and cosine, and the two integrands add up to one.
+body: |-
+  *The answer*
+
+  The integral is $\frac\pi4$ for every $s\ge0$.
+
+  *The argument*
+
+  Let $I$ be the integral. The integrand is continuous on $[0,\frac\pi2]$, because sine and cosine are not negative there and are never both $0$.
+
+  *Step 1.* We have $I=\int_0^{\pi/2}\frac{(\cos x)^s}{(\sin x)^s+(\cos x)^s}\,dx$. Substitute $x\mapsto\frac\pi2-x$ [[ana.integral.parts]]. This exchanges $\sin x$ and $\cos x$.
+
+  *Step 2.* We have $I=\frac\pi4$. Add the two expressions for $I$. The integrands have the sum $1$, so $2I=\frac\pi2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.ana.integral.mirror
+requires:
+- atom: ana.integral.parts
+  capability: apply
+  reason: Reflect the interval by a substitution.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $I=\int_0^{\pi/2}\frac{(\cos x)^s}{(\sin x)^s+(\cos x)^s}\,dx$.
+  title: Reflect
+- id: s2
+  output: We have $I=\frac\pi4$.
+  title: Add
+  after:
+  - s1
+hypotheses:
+- hypothesis: $s\ge0$.
+  used_in:
+  - s1

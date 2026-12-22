@@ -1,0 +1,20 @@
+id: ana.integral.parts
+kind: statement
+cluster: ana-integral
+status: draft
+title: Integration by parts and by substitution
+gist: The product rule and the chain rule, read backwards.
+body: |-
+  (a) Let $u$ and $v$ have continuous derivatives on $[a,b]$. Then
+  $$\int_a^bu(x)v'(x)\,dx=u(b)v(b)-u(a)v(a)-\int_a^bu'(x)v(x)\,dx.$$
+
+  (b) Let $g$ have a continuous derivative on $[a,b]$, and let $f$ be continuous on an interval that contains all values of $g$. Then
+  $$\int_a^bf(g(x))g'(x)\,dx=\int_{g(a)}^{g(b)}f(t)\,dt.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.fundamental-two
+  capability: read
+  reason: Know how a derivative is integrated.

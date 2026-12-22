@@ -1,0 +1,55 @@
+id: ana.integral.fubini.proof
+kind: proof
+cluster: ana-integral
+status: draft
+title: The same finite sum for both orders
+gist: On small rectangles the function is almost constant, and for constants the order does not matter.
+body: |-
+  *The idea*
+
+  Cut the rectangle into many small ones. On each of them replace $f$ by one of its values. Both iterated integrals change very little, and for the new function both are the same finite sum.
+
+  *The argument*
+
+  *Step 1.* For every $\varepsilon>0$ there is $\delta>0$ with $|f(x,y)-f(x',y')|\le\varepsilon$ whenever $|x-x'|\le\delta$ and $|y-y'|\le\delta$. Otherwise there are $\varepsilon>0$ and pairs of points whose coordinates differ by at most $\frac1n$, with values that differ by more than $\varepsilon$. By [[ana.line.bolzano-weierstrass]], used for both coordinates one after the other, subsequences of both points converge to the same point of the rectangle. This contradicts continuity there.
+
+  *Step 2.* The inner integrals are continuous. For $|x-x'|\le\delta$ we have $\bigl|\int_c^df(x,y)\,dy-\int_c^df(x',y)\,dy\bigr|\le\varepsilon(d-c)$ by the first step. The same holds for the other variable.
+
+  *Step 3.* The two iterated integrals agree. Divide $[a,b]$ and $[c,d]$ into $n$ equal pieces that are shorter than $\delta$. Let $(x_i,y_j)$ be a corner of the rectangle with the indices $i$ and $j$, and let $A$ be the area of the small rectangles. By [[ana.integral.rules]] each iterated integral is the sum of the iterated integrals over the small rectangles, and each of these differs from $f(x_i,y_j)A$ by at most $\varepsilon A$. So both iterated integrals differ from $\sum_{i,j}f(x_i,y_j)A$ by at most $\varepsilon(b-a)(d-c)$. Since $\varepsilon$ was arbitrary, they are equal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.integral.fubini
+requires:
+- atom: ana.integral.rules
+  capability: apply
+  reason: Cut the intervals and estimate the errors.
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Prove uniform continuity on the rectangle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\varepsilon>0$ there is $\delta>0$ with $|f(x,y)-f(x',y')|\le\varepsilon$ whenever $|x-x'|\le\delta$
+    and $|y-y'|\le\delta$.
+  title: Uniform continuity
+- id: s2
+  output: The inner integrals are continuous.
+  title: The inner integrals are continuous
+  after:
+  - s1
+- id: s3
+  output: The two iterated integrals agree.
+  title: Compare with a finite sum
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuous on a closed rectangle.
+  used_in:
+  - s1

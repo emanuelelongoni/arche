@@ -1,0 +1,50 @@
+id: ana.integral.weierstrass.proof-by-coin-tosses
+kind: proof
+cluster: ana-integral
+status: draft
+title: The average value after many tosses
+gist: Toss a coin that shows heads with probability x, and evaluate the function at the share of heads.
+body: |-
+  *The idea*
+
+  Toss a coin $n$ times that shows heads with probability $x$. The share of heads is probably close to $x$. So the expected value of $f$ at this share is close to $f(x)$. This expected value is a polynomial in $x$.
+
+  *The argument*
+
+  For $n\ge1$ and $0\le k\le n$ let $w_k(x)=\binom nkx^k(1-x)^{n-k}$, and let $p_n(x)=\sum_{k=0}^nf\bigl(\frac kn\bigr)w_k(x)$. For $x\in[0,1]$ all $w_k(x)\ge0$, and $\sum_kw_k(x)=1$ by the binomial theorem.
+
+  *Step 1.* For $x\in[0,1]$ we have $\sum_k\bigl(\frac kn-x\bigr)^2w_k(x)=\frac{x(1-x)}n\le\frac1{4n}$. From $k\binom nk=n\binom{n-1}{k-1}$ we get $\sum_kkw_k(x)=nx$ and $\sum_kk(k-1)w_k(x)=n(n-1)x^2$. So $\sum_kk^2w_k(x)=n(n-1)x^2+nx$. Expand the square.
+
+  *Step 2.* For large $n$ we have $|f(x)-p_n(x)|\le\varepsilon$ for all $x\in[0,1]$. Let $|f|\le M$ [[ana.cont.extreme]], and by [[ana.cont.uniform]] let $\delta>0$ be such that $|f(x)-f(y)|\le\frac\varepsilon2$ for $|x-y|<\delta$. Then
+  $$|f(x)-p_n(x)|\le\sum_k\bigl|f(x)-f(\tfrac kn)\bigr|w_k(x).$$
+  The terms with $|\frac kn-x|<\delta$ add up to at most $\frac\varepsilon2$. For the others $1\le\frac1{\delta^2}\bigl(\frac kn-x\bigr)^2$, so by the first step they add up to at most $2M\cdot\frac1{4n\delta^2}$. For large $n$ this is at most $\frac\varepsilon2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.integral.weierstrass
+requires:
+- atom: ana.cont.uniform
+  capability: apply
+  reason: Compare values at points close to each other.
+- atom: ana.cont.extreme
+  capability: apply
+  reason: Bound the function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x\in[0,1]$ we have $\sum_k\bigl(\frac kn-x\bigr)^2w_k(x)=\frac{x(1-x)}n\le\frac1{4n}$.
+  title: The spread of the share of heads
+- id: s2
+  output: For large $n$ we have $|f(x)-p_n(x)|\le\varepsilon$ for all $x\in[0,1]$.
+  title: The error
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is continuous on $[0,1]$.
+  used_in:
+  - s2

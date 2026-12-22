@@ -1,0 +1,52 @@
+id: ana.integral.rules.proof
+kind: proof
+cluster: ana-integral
+status: draft
+title: Everything holds for sums of rectangles
+gist: Each rule is an inequality between lower and upper sums for a partition that is fine enough.
+body: |-
+  *The idea*
+
+  For one partition the rules are rules for finite sums. An integral is a number that is enclosed by such sums as tightly as one likes.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. On each piece the greatest lower bound of $f+g$ is at least the sum of those of $f$ and $g$, and the least upper bound is at most the sum. So
+  $$L(f,P)+L(g,P)\le L(f+g,P)\le U(f+g,P)\le U(f,P)+U(g,P).$$
+  For $\varepsilon>0$ choose $P$ such that the outer numbers differ by less than $\varepsilon$; a common refinement of two partitions serves for $f$ and $g$. Both $\int f+\int g$ and the integral of $f+g$ lie between them. For $c\ge0$ all sums are multiplied by $c$. For $c=-1$ the lower sums of $-f$ are the negatives of the upper sums of $f$.
+
+  *Step 2.* Part (b) holds. If $f\le g$, then $L(f,P)\le L(g,P)$ for every $P$. For $|f|$ note that $\bigl||f(x)|-|f(y)|\bigr|\le|f(x)-f(y)|$. So on each piece the difference of the bounds for $|f|$ is at most that for $f$, and $U(|f|,P)-L(|f|,P)\le U(f,P)-L(f,P)$. Finally $-|f|\le f\le|f|$.
+
+  *Step 3.* Part (c) holds. By adding the point $d$ to a partition of $[a,b]$ one gets partitions of the two parts, and the lower and upper sums add. So $U-L$ for the whole is the sum of the two differences for the parts. It is small if and only if both are small, and then the integrals add. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.integral.rules
+requires:
+- atom: ana.integral.riemann
+  capability: apply
+  reason: Enclose integrals between lower and upper sums.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Sums and multiples
+- id: s2
+  output: Part (b) holds.
+  title: Inequalities
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Cutting the interval
+hypotheses:
+- hypothesis: $f$ and $g$ are integrable.
+  used_in:
+  - s1
+  - s2
+  - s3

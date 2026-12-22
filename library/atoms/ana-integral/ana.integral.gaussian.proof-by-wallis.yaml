@@ -1,0 +1,54 @@
+id: ana.integral.gaussian.proof-by-wallis
+kind: proof
+cluster: ana-integral
+status: draft
+title: Between two powers
+gist: The bell curve lies between two algebraic curves whose areas are integrals of powers of the sine.
+body: |-
+  *The idea*
+
+  We have $1-t^2\le e^{-t^2}\le\frac1{1+t^2}$. Raise this to the power $n$ and put $x=t\sqrt n$. The outer integrals become integrals of powers of the sine, whose size is known from the recursion behind Wallis's product.
+
+  *The argument*
+
+  Let $I_m=\int_0^{\pi/2}\sin^mu\,du$. The substitution $u\mapsto\frac\pi2-u$ shows that the cosine gives the same integral.
+
+  *Step 1.* We have $\sqrt m\,I_m\to\sqrt{\frac\pi2}$. By the recursion $I_{m+2}=\frac{m+1}{m+2}I_m$ from [[ana.series.wallis.proof]] the number $(m+1)I_mI_{m+1}$ does not depend on $m$. For $m=0$ it is $\frac\pi2$. Since the $I_m$ decrease, $(m+1)I_{m+1}^2\le\frac\pi2\le(m+1)I_m^2$. So $\sqrt{m+1}\,I_{m+1}\le\sqrt{\frac\pi2}\le\sqrt{m+1}\,I_m$.
+
+  *Step 2.* For $n\ge2$ we have $\sqrt n\,I_{2n+1}\le\int_0^{\sqrt n}e^{-x^2}\,dx\le\sqrt n\,I_{2n-2}$. By [[ana.ineq.exponential-tangent]] $1-t^2\le e^{-t^2}$ and $1+t^2\le e^{t^2}$. For $0\le t\le1$ take powers: $(1-t^2)^n\le e^{-nt^2}\le(1+t^2)^{-n}$. Integrate over $[0,1]$ and substitute $x=t\sqrt n$ in the middle. On the left $t=\sin u$ gives $\int_0^{\pi/2}\cos^{2n+1}u\,du=I_{2n+1}$. On the right $t=\tan u$ gives $\int_0^{\pi/4}\cos^{2n-2}u\,du\le I_{2n-2}$.
+
+  *Step 3.* We have $\int_0^{\sqrt n}e^{-x^2}\,dx\to\frac{\sqrt\pi}2$. By the first step $\sqrt n\,I_{2n+1}$ and $\sqrt n\,I_{2n-2}$ both tend to $\frac1{\sqrt2}\sqrt{\frac\pi2}=\frac{\sqrt\pi}2$. The integral over $[-\sqrt n,\sqrt n]$ is twice as large, and the integrals increase with the upper end. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.integral.gaussian
+requires:
+- atom: ana.series.wallis.proof
+  capability: apply
+  reason: Compute the integrals of powers of the sine.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Enclose the exponential function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sqrt m\,I_m\to\sqrt{\frac\pi2}$.
+  title: The size of the integrals of powers
+- id: s2
+  output: For $n\ge2$ we have $\sqrt n\,I_{2n+1}\le\int_0^{\sqrt n}e^{-x^2}\,dx\le\sqrt n\,I_{2n-2}$.
+  title: Enclose the bell curve
+- id: s3
+  output: We have $\int_0^{\sqrt n}e^{-x^2}\,dx\to\frac{\sqrt\pi}2$.
+  title: Let n grow
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $n\ge2$.
+  used_in:
+  - s2

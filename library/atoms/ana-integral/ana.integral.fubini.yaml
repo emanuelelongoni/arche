@@ -1,0 +1,17 @@
+id: ana.integral.fubini
+kind: statement
+cluster: ana-integral
+status: draft
+title: The order of integration
+gist: A volume can be cut into slices in either direction.
+body: |-
+  Let $f:[a,b]\times[c,d]\to\mathbb R$ be continuous. The functions $x\mapsto\int_c^df(x,y)\,dy$ and $y\mapsto\int_a^bf(x,y)\,dx$ are continuous, and
+  $$\int_a^b\Bigl(\int_c^df(x,y)\,dy\Bigr)dx=\int_c^d\Bigl(\int_a^bf(x,y)\,dx\Bigr)dy.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.continuous
+  capability: read
+  reason: Know that continuous functions are integrable.

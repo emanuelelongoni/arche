@@ -1,0 +1,45 @@
+id: ana.integral.fundamental-two.proof
+kind: proof
+cluster: ana-integral
+status: draft
+title: Total change lies between all sums
+gist: On each piece of a partition the change is a value of the derivative times the length.
+body: |-
+  *The idea*
+
+  Cut the interval into pieces. The total change of $F$ is the sum of the changes on the pieces. By the mean value theorem each of them is the area of a rectangle whose height is a value of $F'$ on this piece.
+
+  *The argument*
+
+  *Step 1.* For every partition $P$ we have $L(F',P)\le F(b)-F(a)\le U(F',P)$. By [[ana.deriv.mean-value]] there is $\xi_i$ in the $i$-th piece with $F(x_i)-F(x_{i-1})=F'(\xi_i)(x_i-x_{i-1})$, and $m_i\le F'(\xi_i)\le M_i$. Add over $i$. The left sides add up to $F(b)-F(a)$. Since $F'$ is integrable, only its integral lies between all lower and upper sums. $\blacksquare$
+
+  *Remarks*
+
+  The derivative need not be continuous. But the assumption that $F'$ is integrable cannot be left out, since a derivative may even be unbounded.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.integral.fundamental-two
+requires:
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: Write each change with a value of the derivative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every partition $P$ we have $L(F',P)\le F(b)-F(a)\le U(F',P)$.
+  title: Compare with the sums
+hypotheses:
+- hypothesis: $F$ is differentiable.
+  used_in:
+  - s1
+- hypothesis: $F'$ is integrable.
+  used_in:
+  - s1

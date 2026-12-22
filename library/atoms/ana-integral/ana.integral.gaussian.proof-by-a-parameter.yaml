@@ -1,0 +1,59 @@
+id: ana.integral.gaussian.proof-by-a-parameter
+kind: proof
+cluster: ana-integral
+status: draft
+title: Two functions with a constant sum
+gist: The square of the integral grows exactly as fast as an auxiliary integral shrinks.
+body: |-
+  *The idea*
+
+  Find a second function whose derivative cancels that of $\bigl(\int_0^xe^{-t^2}dt\bigr)^2$. It is an integral over $[0,1]$ with $x$ as a parameter. It is known at $x=0$, and it vanishes for $x\to\infty$.
+
+  *The argument*
+
+  For $x\ge0$ let
+  $$A(x)=\Bigl(\int_0^xe^{-t^2}\,dt\Bigr)^2,\qquad B(x)=\int_0^1\frac{e^{-x^2(1+t^2)}}{1+t^2}\,dt.$$
+
+  *Step 1.* We have $A'(x)=2e^{-x^2}\int_0^xe^{-t^2}\,dt$ and $B'(x)=-2xe^{-x^2}\int_0^1e^{-x^2t^2}\,dt$. The first is [[ana.integral.fundamental-one]] with the chain rule. For the second one may differentiate under the integral. The integrand $g(x,t)$ has a second derivative in $x$ that is bounded by some $K$ for bounded $x$ and all $t\in[0,1]$. So $\bigl|\frac{g(x+h,t)-g(x,t)}h-\frac{\partial g}{\partial x}(x,t)\bigr|\le K|h|$ for all $t$, and the integrals differ by at most $K|h|$.
+
+  *Step 2.* We have $A(x)+B(x)=\frac\pi4$ for all $x\ge0$. The substitution $s=xt$ gives $x\int_0^1e^{-x^2t^2}\,dt=\int_0^xe^{-s^2}\,ds$. So $A'+B'=0$, and the sum is constant by [[ana.deriv.sign]]. For $x=0$ it is $\int_0^1\frac{dt}{1+t^2}=\arctan1=\frac\pi4$.
+
+  *Step 3.* We have $\int_0^xe^{-t^2}\,dt\to\frac{\sqrt\pi}2$. Since $0\le B(x)\le e^{-x^2}\to0$, $A(x)\to\frac\pi4$. The integrand is even, so the integral over $[-x,x]$ is twice as large. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.integral.gaussian
+requires:
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: Differentiate an integral with respect to its upper end.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Conclude that the sum is constant.
+- atom: ana.integral.parts
+  capability: apply
+  reason: Substitute in an integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $A'(x)=2e^{-x^2}\int_0^xe^{-t^2}\,dt$ and $B'(x)=-2xe^{-x^2}\int_0^1e^{-x^2t^2}\,dt$.
+  title: Derivatives
+- id: s2
+  output: We have $A(x)+B(x)=\frac\pi4$ for all $x\ge0$.
+  title: The sum is constant
+  after:
+  - s1
+- id: s3
+  output: We have $\int_0^xe^{-t^2}\,dt\to\frac{\sqrt\pi}2$.
+  title: Let x grow
+  after:
+  - s2
+hypotheses:
+- hypothesis: The integrands are continuously differentiable in the parameter.
+  used_in:
+  - s1

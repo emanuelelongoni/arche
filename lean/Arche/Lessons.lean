@@ -412,3 +412,4 @@ import Arche.Lessons.Order.TransversalSection
 import Arche.Lessons.Products.SectionProofs
 import Arche.Lessons.Products.SemidirectRoutes
 import Arche.Lessons.Cosets.QuotientRoutes
+import Arche.Lessons.Actions.CentralCongruence

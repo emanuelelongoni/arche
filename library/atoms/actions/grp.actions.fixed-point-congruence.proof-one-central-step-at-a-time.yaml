@@ -75,6 +75,13 @@ cited_uses:
     [[grp.actions.orbit-stabiliser]] (only for a group of order $p$), [[grp.actions.orbits-partition]].'
 proves: grp.actions.p-group-fixed-point-count-congruence
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Actions/CentralCongruence.lean
+  declaration: Arche.Lessons.Actions.CentralCongruence.byCentre
+  scope: The congruence alone for every action on a finite set of a group of order p^n with p prime.
+    Induction starts at n = 0, uses the class equation to find a central element and takes a power
+    to generate Z of order p (s1–s2). After counting Z-orbits (s3), the proof constructs the quotient
+    action on the Z-fixed points, identifies its fixed points and applies induction (s4–s7).
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbits-partition

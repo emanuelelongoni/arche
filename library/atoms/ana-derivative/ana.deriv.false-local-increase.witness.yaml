@@ -1,0 +1,29 @@
+id: ana.deriv.false-local-increase.witness
+kind: witness
+cluster: ana-derivative
+status: draft
+title: Ripples on a slope
+gist: Small fast waves let the function fall again and again, although its tangent at zero rises.
+body: |-
+  Let $f(x)=x+2x^2\sin\frac1x$ for $x\ne0$ and $f(0)=0$. Since $\bigl|\frac{2x^2\sin(1/x)}x\bigr|\le2|x|$, $f'(0)=1$. For $x\ne0$
+  $$f'(x)=1+4x\sin\frac1x-2\cos\frac1x.$$
+  For $x=\frac1{2\pi n}$ with $n=1,2,3,\ldots$ this is $1+0-2=-1$. If $f$ were increasing between $-\delta$ and $\delta$, its derivative would be at least $0$ there [[ana.deriv.sign]]. But these $x$ come arbitrarily close to $0$.
+
+  *What is true*
+
+  If $f'(0)>0$, then $f(x)<f(0)<f(y)$ for all $x<0<y$ close to $0$. This compares only with the point $0$. If $f'$ is continuous at $0$, then $f'>0$ on an interval around $0$, and there $f$ increases.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.deriv.false-local-increase
+requires:
+- atom: ana.deriv.false-local-increase
+  capability: read
+  reason: Test the claim on a slope with ripples.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Conclude from a negative derivative that the function does not increase.
+parts:
+- id: what-is-true
+  title: What is true

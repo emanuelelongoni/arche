@@ -1,0 +1,55 @@
+id: ana.deriv.convex.proof
+kind: proof
+cluster: ana-derivative
+status: draft
+title: Chords, tangents and slopes
+gist: A chord becomes a tangent in the limit, two tangents compare slopes, and two chords lead back.
+body: |-
+  *The idea*
+
+  Prove (a) ⇒ (b) ⇒ (c) ⇒ (a). Each step looks at the same picture: a curve that lies below its chords and above its tangents.
+
+  *The argument*
+
+  *Step 1.* Statement (a) implies (b). For $0<t\le1$ the inequality in (a) gives $\frac{f(x+t(y-x))-f(x)}t\le f(y)-f(x)$. As $t\to0$, the left side tends to $f'(x)(y-x)$.
+
+  *Step 2.* Statement (b) implies (c). Add the inequality for $x,y$ and the inequality with $x$ and $y$ exchanged. The result is $0\ge(f'(x)-f'(y))(y-x)$.
+
+  *Step 3.* Statement (c) implies (a). Let $x<y$, $0<t<1$ and $z=(1-t)x+ty$. By [[ana.deriv.mean-value]] there are $\xi<z<\eta$ in $I$ with $\frac{f(z)-f(x)}{z-x}=f'(\xi)\le f'(\eta)=\frac{f(y)-f(z)}{y-z}$. Here $z-x=t(y-x)$ and $y-z=(1-t)(y-x)$. So $(1-t)(f(z)-f(x))\le t(f(y)-f(z))$, which is the inequality in (a). For $t=0$, $t=1$ or $x=y$ it is clear, and the case $x>y$ follows by exchanging $t$ and $1-t$.
+
+  *Step 4.* If $f$ is twice differentiable, (c) and (d) are equivalent. Apply [[ana.deriv.sign]], part (b), to $f'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.deriv.convex
+requires:
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: Replace the slope of a chord by a derivative.
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Read the growth of the derivative from the second derivative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (a) implies (b).
+  title: Chords give tangents
+- id: s2
+  output: Statement (b) implies (c).
+  title: Tangents give slopes
+- id: s3
+  output: Statement (c) implies (a).
+  title: Slopes give chords
+- id: s4
+  output: If $f$ is twice differentiable, (c) and (d) are equivalent.
+  title: The second derivative
+hypotheses:
+- hypothesis: $I$ is an interval.
+  used_in:
+  - s3
+  - s4

@@ -1,0 +1,44 @@
+id: x.ana.deriv.own-derivative.solution
+kind: solution
+cluster: ana-derivative
+status: draft
+title: Dividing by the known solution
+gist: The quotient by the exponential function has the derivative zero.
+body: |-
+  *The answer*
+
+  They are the functions $f(x)=ce^x$ with a constant $c$.
+
+  *The argument*
+
+  *Step 1.* If $f'=f$, then $f(x)=f(0)e^x$. Let $g(x)=f(x)e^{-x}$. By [[ana.deriv.chain]] $g'(x)=f'(x)e^{-x}-f(x)e^{-x}=0$. So $g$ is constant by [[ana.deriv.sign]], and its value is $g(0)=f(0)$.
+
+  *Step 2.* Every function $ce^x$ satisfies the equation. Its derivative is $ce^x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.ana.deriv.own-derivative
+requires:
+- atom: ana.deriv.sign
+  capability: apply
+  reason: Conclude that a function with derivative zero is constant.
+- atom: ana.deriv.chain
+  capability: apply
+  reason: Differentiate a product.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f'=f$, then $f(x)=f(0)e^x$.
+  title: The quotient is constant
+- id: s2
+  output: Every function $ce^x$ satisfies the equation.
+  title: All these functions are solutions
+hypotheses:
+- hypothesis: $f'=f$ on all of $\mathbb R$.
+  used_in:
+  - s1

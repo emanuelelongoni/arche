@@ -1,0 +1,46 @@
+id: ana.deriv.lhopital.proof
+kind: proof
+cluster: ana-derivative
+status: draft
+title: The quotient of values is a quotient of slopes
+gist: The mean value theorem for two functions finds the slopes at a point even closer to the end.
+body: |-
+  *The idea*
+
+  Put $f(a)=g(a)=0$. Then $\frac{f(x)}{g(x)}$ is the quotient of the growth of $f$ and of $g$ since $a$. It equals $\frac{f'(\xi)}{g'(\xi)}$ at some point $\xi$ between $a$ and $x$.
+
+  *The argument*
+
+  *Step 1.* For $a<x<b$ we have $g(x)\ne0$, and there is $\xi$ with $a<\xi<x$ and $\frac{f(x)}{g(x)}=\frac{f'(\xi)}{g'(\xi)}$. With $f(a)=g(a)=0$ both functions are continuous on $[a,x]$. By [[ana.deriv.mean-value]], part (a), $g(x)=g'(\eta)(x-a)\ne0$ for some $\eta$ in between. By part (b) $f(x)g'(\xi)=g(x)f'(\xi)$ for some $\xi$.
+
+  *Step 2.* The quotient $\frac{f(x)}{g(x)}$ tends to $L$. As $x\to a$, also $\xi\to a$, since $a<\xi<x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.deriv.lhopital
+requires:
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: Express a quotient of values by a quotient of derivatives.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $a<x<b$ we have $g(x)\ne0$, and there is $\xi$ with $a<\xi<x$ and $\frac{f(x)}{g(x)}=\frac{f'(\xi)}{g'(\xi)}$.
+  title: Express the quotient
+- id: s2
+  output: The quotient $\frac{f(x)}{g(x)}$ tends to $L$.
+  title: Pass to the limit
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ and $g$ tend to $0$ at $a$.
+  used_in:
+  - s1
+- hypothesis: $g'(x)\ne0$.
+  used_in:
+  - s1

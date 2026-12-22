@@ -1,0 +1,17 @@
+id: ana.deriv.inverse
+kind: statement
+cluster: ana-derivative
+status: draft
+title: The derivative of an inverse function
+gist: Seen from the other axis, a slope becomes its reciprocal.
+body: |-
+  Let $a<b$, let $f:[a,b]\to\mathbb R$ be continuous and injective, and let $x$ be a point with $a<x<b$ at which $f$ is differentiable with $f'(x)\ne0$. Then $f^{-1}$ is differentiable at $f(x)$, and
+  $$(f^{-1})'(f(x))=\frac1{f'(x)}.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.cont.injective-monotone
+  capability: read
+  reason: Know that the inverse function is continuous.

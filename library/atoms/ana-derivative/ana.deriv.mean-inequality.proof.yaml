@@ -1,0 +1,62 @@
+id: ana.deriv.mean-inequality.proof
+kind: proof
+cluster: ana-derivative
+status: draft
+title: How far the bound can be pushed
+gist: Go from the left end as far as a slightly weaker bound holds, and see that nothing can stop you.
+body: |-
+  *The idea*
+
+  Allow a little more speed, $M+\varepsilon$, and a little head start $\varepsilon$. If the bound holds up to a point $s<b$, the derivative at $s$ carries it a little farther. So it holds up to $b$. At the end let $\varepsilon$ tend to $0$.
+
+  *The argument*
+
+  Let $a<b$ and $\varepsilon>0$. Let $S$ be the set of all $x\in[a,b]$ with $\|f(y)-f(a)\|\le(M+\varepsilon)(y-a)+\varepsilon$ for all $y\in[a,x]$.
+
+  *Step 1.* The number $s=\sup S$ satisfies $a<s\le b$ and $s\in S$. By continuity at $a$, $\|f(y)-f(a)\|\le\varepsilon$ for all $y$ close to $a$, so $s>a$. For $y<s$ the inequality holds, and by continuity it holds for $y=s$.
+
+  *Step 2.* We have $s=b$. If $s<b$, there is $\delta>0$ with $\|f(y)-f(s)\|\le(M+\varepsilon)(y-s)$ for $s\le y\le s+\delta\le b$, because $\|f'(s)\|\le M$. Together with the inequality for $s$ this gives $\|f(y)-f(a)\|\le(M+\varepsilon)(y-a)+\varepsilon$. So $s+\delta\in S$, a contradiction.
+
+  *Step 3.* The claim holds. By the first two steps $\|f(b)-f(a)\|\le(M+\varepsilon)(b-a)+\varepsilon$ for every $\varepsilon>0$. $\blacksquare$
+
+  *Remarks*
+
+  For real functions the inequality follows at once from [[ana.deriv.mean-value]]. The proof given here does not use the order of the values, and so it works for vectors.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.deriv.mean-inequality
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: Take the farthest point for which the bound holds.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number $s=\sup S$ satisfies $a<s\le b$ and $s\in S$.
+  title: Set up the farthest point
+- id: s2
+  output: We have $s=b$.
+  title: The farthest point is the end
+  after:
+  - s1
+- id: s3
+  output: The claim holds.
+  title: Remove the slack
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuous on $[a,b]$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\|f'(x)\|\le M$ inside.
+  used_in:
+  - s2

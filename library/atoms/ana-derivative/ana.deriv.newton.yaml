@@ -1,0 +1,18 @@
+id: ana.deriv.newton
+kind: statement
+cluster: ana-derivative
+status: draft
+title: Newton's method doubles the number of digits
+gist: Near a simple zero the error after each step is about the square of the error before.
+body: |-
+  Let $f$ be a real function with a continuous second derivative on an open interval, and let $z$ be a point of it with $f(z)=0$ and $f'(z)\ne0$. There are $\delta>0$ and $K>0$ such that for every $x_0$ with $|x_0-z|\le\delta$ the numbers
+  $$x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)}\qquad(k\ge0)$$
+  are defined and satisfy $|x_{k+1}-z|\le K|x_k-z|^2$, and $x_k\to z$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.taylor
+  capability: read
+  reason: Know the error of the linear approximation.

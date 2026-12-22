@@ -1,0 +1,24 @@
+id: ana.deriv.false-vector.witness
+kind: witness
+cluster: ana-derivative
+status: draft
+title: Once around the circle
+gist: The average velocity of a full turn is zero, but the point never stands still.
+body: |-
+  Let $f(t)=e^{it}=\cos t+i\sin t$ for $0\le t\le2\pi$. Then $f(2\pi)-f(0)=0$. But $f'(t)=ie^{it}$ has absolute value $1$ for every $t$, so $f'(t)\cdot2\pi\ne0$.
+
+  *What is true*
+
+  The real part and the imaginary part satisfy the theorem separately, with different moments: $\cos$ is level at $t=\pi$ and $\sin$ at $t=\frac\pi2$ and $t=\frac{3\pi}2$. For complex values the inequality $|f(b)-f(a)|\le M(b-a)$ with a bound $M$ for $|f'|$ remains true [[ana.deriv.mean-inequality]].
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.deriv.false-vector
+requires:
+- atom: ana.deriv.false-vector
+  capability: read
+  reason: Test the claim on a motion around a circle.
+parts:
+- id: what-is-true
+  title: What is true

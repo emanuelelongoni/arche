@@ -1,0 +1,47 @@
+id: ana.deriv.darboux.proof-by-chords
+kind: proof
+cluster: ana-derivative
+status: draft
+title: Turning a tangent into a chord and back
+gist: Slopes of chords change continuously from one end tangent to the other, and every chord slope is a derivative.
+body: |-
+  *The idea*
+
+  Begin with the tangent at $a$. Let it become a chord from $a$ to $x$ and move $x$ to $b$. Then keep $b$ and move the other end from $a$ to $b$, until the chord becomes the tangent at $b$. The slope changes continuously all the time, so at some moment it is $c$.
+
+  *The argument*
+
+  *Step 1.* If $c$ lies between $f'(a)$ and $f'(b)$, then $c$ is $f'(a)$, $f'(b)$ or the slope of a chord. Let $p(x)=\frac{f(x)-f(a)}{x-a}$ for $x>a$ and $p(a)=f'(a)$. Let $q(x)=\frac{f(b)-f(x)}{b-x}$ for $x<b$ and $q(b)=f'(b)$. Both functions are continuous on $[a,b]$, and $p(b)=q(a)$. The number $c$ lies between $p(a)$ and $p(b)$ or between $q(a)$ and $q(b)$. By [[ana.cont.intermediate]] $c$ is a value of $p$ or of $q$.
+
+  *Step 2.* In each case $c=f'(x)$ for some $x\in[a,b]$. This is clear for $f'(a)$ and $f'(b)$. The slope of a chord is a derivative at a point between its ends, by [[ana.deriv.mean-value]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.deriv.darboux
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Find a chord with the slope c.
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: Find a tangent with the slope of a chord.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $c$ lies between $f'(a)$ and $f'(b)$, then $c$ is $f'(a)$, $f'(b)$ or the slope of a chord.
+  title: Slopes of chords
+- id: s2
+  output: In each case $c=f'(x)$ for some $x\in[a,b]$.
+  title: From the chord to a tangent
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is differentiable on $[a,b]$.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,43 @@
+id: ana.deriv.taylor.proof
+kind: proof
+cluster: ana-derivative
+status: draft
+title: Moving the centre of the approximation
+gist: Let the centre move from a to x and compare the error with a power that behaves in the same way.
+body: |-
+  *The idea*
+
+  Keep $x$ fixed and look at the error of the polynomial with the centre $t$. For $t=x$ the error is $0$. Its derivative with respect to $t$ collapses to a single term.
+
+  *The argument*
+
+  *Step 1.* The function $F(t)=f(x)-\sum_{k=0}^n\frac{f^{(k)}(t)}{k!}(x-t)^k$ satisfies $F(x)=0$ and $F'(t)=-\frac{f^{(n+1)}(t)}{n!}(x-t)^n$. The derivative of the $k$-th term is $\frac{f^{(k+1)}(t)}{k!}(x-t)^k-\frac{f^{(k)}(t)}{(k-1)!}(x-t)^{k-1}$, where the second part is missing for $k=0$. In the sum neighbouring parts cancel, and only $\frac{f^{(n+1)}(t)}{n!}(x-t)^n$ remains.
+
+  *Step 2.* The formula holds. Let $G(t)=(x-t)^{n+1}$, so $G(x)=0$ and $G'(t)=-(n+1)(x-t)^n$. By [[ana.deriv.mean-value]], part (b), there is $\xi$ strictly between $a$ and $x$ with $F(a)G'(\xi)=G(a)F'(\xi)$. Divide by $-(n+1)(x-\xi)^n\ne0$. This gives $F(a)=\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-a)^{n+1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.deriv.taylor
+requires:
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: Compare two functions with the same end value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $F(t)=f(x)-\sum_{k=0}^n\frac{f^{(k)}(t)}{k!}(x-t)^k$ satisfies $F(x)=0$ and $F'(t)=-\frac{f^{(n+1)}(t)}{n!}(x-t)^n$.
+  title: The error as a function of the centre
+- id: s2
+  output: The formula holds.
+  title: Compare with a power
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is $n+1$ times differentiable.
+  used_in:
+  - s1

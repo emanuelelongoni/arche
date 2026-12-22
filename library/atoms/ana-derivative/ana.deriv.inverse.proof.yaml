@@ -1,0 +1,42 @@
+id: ana.deriv.inverse.proof
+kind: proof
+cluster: ana-derivative
+status: draft
+title: Turning the quotient upside down
+gist: The difference quotient of the inverse is the reciprocal of one for the function.
+body: |-
+  *The idea*
+
+  For $y_n\to f(x)$ let $x_n=f^{-1}(y_n)$. The quotient $\frac{x_n-x}{y_n-f(x)}$ is the reciprocal of $\frac{f(x_n)-f(x)}{x_n-x}$.
+
+  *The argument*
+
+  *Step 1.* For every sequence $y_n\to f(x)$ in the image of $f$ with $y_n\ne f(x)$ the difference quotients of $f^{-1}$ converge to $\frac1{f'(x)}$. Let $x_n=f^{-1}(y_n)$. Then $x_n\ne x$, and $x_n\to x$, because $f^{-1}$ is continuous [[ana.cont.injective-monotone]]. So
+  $$\frac{f^{-1}(y_n)-f^{-1}(f(x))}{y_n-f(x)}=\Bigl(\frac{f(x_n)-f(x)}{x_n-x}\Bigr)^{-1}\to\frac1{f'(x)}.$$
+  The limit exists because $f'(x)\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.deriv.inverse
+requires:
+- atom: ana.cont.injective-monotone
+  capability: apply
+  reason: Know that nearby values have nearby inverse images.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every sequence $y_n\to f(x)$ in the image of $f$ with $y_n\ne f(x)$ the difference quotients of $f^{-1}$
+    converge to $\frac1{f'(x)}$.
+  title: Compare the quotients
+hypotheses:
+- hypothesis: $f$ is continuous and injective on an interval.
+  used_in:
+  - s1
+- hypothesis: $f'(x)\ne0$.
+  used_in:
+  - s1

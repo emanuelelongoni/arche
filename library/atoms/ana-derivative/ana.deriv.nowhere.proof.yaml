@@ -1,0 +1,59 @@
+id: ana.deriv.nowhere.proof
+kind: proof
+cluster: ana-derivative
+status: draft
+title: Slopes that keep changing by one
+gist: On ever shorter dyadic intervals around the point the chord slope changes by one each time.
+body: |-
+  *The idea*
+
+  The $k$-th zigzag $2^{-k}s(2^kx)$ has slopes $1$ and $-1$ only. On an interval from $\frac j{2^n}$ to $\frac{j+1}{2^n}$ the first $n$ zigzags are straight, and all later ones vanish at both ends. So the slope of the chord is a sum of $n$ numbers $\pm1$. As $n$ grows, it changes by $1$ each time and cannot converge.
+
+  *The argument*
+
+  We have $0\le s(u)\le\frac12$ and $|s(u)-s(v)|\le|u-v|$. So the series converges by [[ana.series.comparison-test]].
+
+  *Step 1.* The function $T$ is continuous. Let $\varepsilon>0$ and choose $N\ge1$ with $2^{-N}<\varepsilon$. The terms with $k\ge N$ have a sum between $0$ and $2^{-N}$. Each of the first $N$ terms changes by at most $|x-y|$ when $x$ is replaced by $y$. So $|T(x)-T(y)|\le N|x-y|+2^{-N}$, and this is less than $\varepsilon$ if $|x-y|$ is small enough.
+
+  *Step 2.* If a function $f$ is differentiable at $x$, and $a_n\le x\le b_n$ with $a_n<b_n$ and $b_n-a_n\to0$, then $\frac{f(b_n)-f(a_n)}{b_n-a_n}\to f'(x)$. Let $\varepsilon>0$. For large $n$ we have $|f(y)-f(x)-f'(x)(y-x)|\le\varepsilon|y-x|$ for $y=a_n$ and $y=b_n$. Subtract. The difference $f(b_n)-f(a_n)-f'(x)(b_n-a_n)$ has absolute value at most $\varepsilon(b_n-x)+\varepsilon(x-a_n)=\varepsilon(b_n-a_n)$.
+
+  *Step 3.* For $x\in\mathbb R$ let $a_n=\frac j{2^n}$ and $b_n=\frac{j+1}{2^n}$ with the integer $j$ for which $a_n\le x<b_n$, and let $D_n=\frac{T(b_n)-T(a_n)}{b_n-a_n}$; then $D_{n+1}=D_n+1$ or $D_{n+1}=D_n-1$. For $k\ge n$ the numbers $2^ka_n$ and $2^kb_n$ are integers, so the $k$-th term is $0$ at both ends. For $k<n$ no multiple of $\frac12$ lies strictly between $2^ka_n$ and $2^kb_n$. So on $[a_n,b_n]$ the function $s(2^kx)$ is linear with slope $2^k$ or $-2^k$, and the $k$-th term has a slope $e_k=\pm1$. Hence $D_n=e_0+\cdots+e_{n-1}$. The interval for $n+1$ lies in the interval for $n$, so $e_0,\ldots,e_{n-1}$ stay the same, and $D_{n+1}=D_n+e_n$.
+
+  *Step 4.* The function $T$ is not differentiable at $x$. Otherwise $D_n$ would converge to $T'(x)$ by the second step. But $|D_{n+1}-D_n|=1$ for all $n$ by the third step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.deriv.nowhere
+requires:
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: Know that the series converges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $T$ is continuous.
+  title: The function is continuous
+- id: s2
+  output: If a function $f$ is differentiable at $x$, and $a_n\le x\le b_n$ with $a_n<b_n$ and $b_n-a_n\to0$, then
+    $\frac{f(b_n)-f(a_n)}{b_n-a_n}\to f'(x)$.
+  title: Chords around a point of differentiability
+- id: s3
+  output: For $x\in\mathbb R$ let $a_n=\frac j{2^n}$ and $b_n=\frac{j+1}{2^n}$ with the integer $j$ for which $a_n\le
+    x<b_n$, and let $D_n=\frac{T(b_n)-T(a_n)}{b_n-a_n}$; then $D_{n+1}=D_n+1$ or $D_{n+1}=D_n-1$.
+  title: Slopes on dyadic intervals
+- id: s4
+  output: The function $T$ is not differentiable at $x$.
+  title: The slopes do not converge
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The intervals shrink to the point.
+  used_in:
+  - s2
+  - s4

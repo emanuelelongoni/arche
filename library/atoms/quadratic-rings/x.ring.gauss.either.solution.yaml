@@ -1,0 +1,40 @@
+id: x.ring.gauss.either.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: Solution to Two possibilities for a positive prime
+gist: A representation by two squares supplies the second alternative.
+body: |-
+  *Answer*
+
+  If $p$ fails to be Gaussian prime, take $z=x+yi$ from a representation $p=x^2+y^2$.
+
+  *The argument*
+
+  *Step 1.* The constructed element is prime. By [[ring.gauss.alternative]], failure of primality gives the representation, and $N(z)=p$ excludes a product of two nonunits. Thus the representation supplies a prime, as required. $\blacksquare$
+requires:
+- atom: ring.gauss.alternative
+  capability: apply
+  reason: Choose a Gaussian factor with norm equal to the original prime.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+solves: x.ring.gauss.either
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the criterion
+  output: The constructed element is prime.
+hypotheses:
+- hypothesis: The input has the primality specified in the problem.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianSplitting.lean
+  declaration: Arche.Gauss.alternatives
+  scope: A Gaussian prime witness in the norm alternative.

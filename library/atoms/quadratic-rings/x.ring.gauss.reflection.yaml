@@ -1,0 +1,21 @@
+id: x.ring.gauss.reflection
+kind: problem
+cluster: quadratic-rings
+status: draft
+title: Conjugate Gaussian primes
+gist: Find all Gaussian primes that differ from their conjugates by a unit.
+body: For which Gaussian primes $z$ is $z=u\bar z$ for some unit $u$, as in [[ring.gauss.conjugate]]?
+requires:
+- atom: ring.gauss.conjugate
+  capability: apply
+  reason: Distinguish rotations on the axes from those on the diagonals.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+exercises:
+- atom: ring.gauss.conjugate
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

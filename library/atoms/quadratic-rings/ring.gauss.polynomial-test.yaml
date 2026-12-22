@@ -1,0 +1,23 @@
+id: ring.gauss.polynomial-test
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: A modular root test for Gaussian primality
+gist: A positive prime stays Gaussian prime exactly when $-1$ has no square root modulo it.
+body: For a positive prime $p$, Gaussian primality of $p$ in [[ring.gauss.language]] is equivalent to irreducibility
+  of $X^2+1$ over the field [[ring.residues.prime-field]], hence by [[ring.reduction.quadratic]] to $a^2+1\ne0$
+  for every $a$ there.
+requires:
+- atom: ring.gauss.language
+  capability: read
+  reason: Test a rational integer inside the Gaussian ring.
+- atom: ring.residues.prime-field
+  capability: read
+  reason: Form the polynomial after coefficient reduction.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Identify the equivalent condition on field elements.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []

@@ -1,0 +1,52 @@
+id: ring.reduction.quadratic.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Read the roots of a quadratic
+gist: The small-degree criterion converts irreducibility into emptiness of the multiset of roots.
+body: |-
+  *The idea*
+
+  A nontrivial factorisation in degree two has two linear factors. That is why looking for a single root suffices here. To use the small-degree criterion we translate its multiset condition into a statement about values.
+
+  *The argument*
+
+  *Step 1.* Irreducibility is equivalent to an empty multiset of roots. The degree is exactly two, so the polynomial is nonzero and the quoted criterion for degrees two and three applies.
+
+  *Step 2.* The multiset is empty precisely when every value is nonzero. By [[ring.reduction.root]], a zero value at $a$ means that $a$ is a root. Such an $a$ belongs to the multiset, and any member of a nonempty multiset gives such an $a$. $\blacksquare$
+requires:
+- atom: ring.reduction.root
+  capability: apply
+  reason: Translate root membership into vanishing at a field element.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.reduction.quadratic
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the degree bound
+  output: Irreducibility is equivalent to an empty multiset of roots.
+- id: s2
+  title: Test membership
+  output: The multiset is empty precisely when every value is nonzero.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The polynomial has degree two over a field.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianQuotients.lean
+  declaration: Arche.Gauss.quadTest
+  scope: Specialise the small-degree criterion and prove the pointwise form over any field.
+annotations:
+  quoted:
+  - For degrees two and three over a field, irreducibility is equivalent to having empty root multiset (Mathlib,
+    Polynomial.irreducible_iff_roots_eq_zero_of_degree_le_three).

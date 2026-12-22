@@ -1,0 +1,59 @@
+id: ring.gauss.one-prime.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Existence by location and uniqueness by Bézout
+gist: The axis and norm tests supply a prime, while an integer combination of two different primes would force a
+  unit.
+body: |-
+  *The idea*
+
+  On an axis the prime is already an integer up to a unit. Off the axes the norm supplies the required integer multiple. For uniqueness the key observation is that an integer linear combination is still a Gaussian linear combination.
+
+  *The argument*
+
+  *Step 1.* A suitable positive prime exists. On the axes, [[ring.gauss.axes]] makes $z$ an associate of a positive prime $p$, hence a divisor of $p$. Off the axes, [[ring.gauss.off-axis]] makes $N(z)$ prime, and $z\mid N(z)$ because $N(z)=z\bar z$ by [[ring.gauss.language]].
+
+  *Step 2.* Two different positive primes cannot both be divisible by $z$. If $p\ne q$ are primes their only positive common divisor is $1$. By [[ring.divisibility.coprime]] some integers $r,s$ satisfy $rp+sq=1$. If $p=zu$ and $q=zv$, then $z(ru+sv)=1$. This contradicts the nonunit requirement of [[ring.gauss.language]]. $\blacksquare$
+requires:
+- atom: ring.gauss.axes
+  capability: apply
+  reason: Read the positive prime represented by an axis point.
+- atom: ring.gauss.off-axis
+  capability: apply
+  reason: Use the norm itself as prime away from the axes.
+- atom: ring.gauss.language
+  capability: apply
+  reason: Divide the norm by the element, and exclude a unit divisor of the identity.
+- atom: ring.divisibility.coprime
+  capability: apply
+  reason: Express the identity as an integer combination of distinct prime multiples.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.gauss.one-prime
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find a prime
+  output: A suitable positive prime exists.
+- id: s2
+  title: Exclude a second prime
+  output: Two different positive primes cannot both be divisible by $z$.
+hypotheses:
+- hypothesis: The divisor is a Gaussian prime.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The candidate integer divisors are positive primes.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.onePrime
+  scope: Use axes or offAxis, then transport integer coprimality to the Gaussian ring to prove uniqueness.

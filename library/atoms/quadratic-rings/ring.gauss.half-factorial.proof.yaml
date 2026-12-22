@@ -1,0 +1,59 @@
+id: ring.gauss.half-factorial.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Reflect the upper half of the factorial
+gist: Pairing the two halves leaves an even number of minus signs and two copies of the lower factorial.
+body: |-
+  *The idea*
+
+  Wilson’s theorem gives a product equal to $-1$ modulo $p$. The first half already gives the desired factorial. The other half contains the negatives of exactly those factors, in reverse order.
+
+  *The argument*
+
+  *Step 1.* $(p-1)!\equiv(h!)^2\pmod p$. Write $p=4k+1$, so $h=2k$. The last $h$ terms are $p-h,\ldots,p-1$. Their product is congruent to $(-1)^h h!=h!$ because $h$ is even. Multiplication by the first half gives the claimed square.
+
+  *Step 2.* $p$ divides $(h!)^2+1$. By [[grp.foundations.wilson-theorem]], $(p-1)!\equiv-1\pmod p$. Substitute the square and add $1$. $\blacksquare$
+requires:
+- atom: grp.foundations.wilson-theorem
+  capability: apply
+  reason: Supply the residue of the full factorial after the reflection.
+- atom: tech.pair-off-with-an-involution
+  capability: apply
+  reason: Pair each lower residue with its negative in the upper half to count the minus signs.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.gauss.half-factorial
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Reflection
+  output: $(p-1)!\equiv(h!)^2\pmod p$.
+- id: s2
+  title: Wilson
+  output: $p$ divides $(h!)^2+1$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The modulus is one modulo four.
+  used_in:
+  - s1
+- hypothesis: The modulus is prime.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianSplitting.lean
+  declaration: Arche.Gauss.half
+  scope: Use the library half-factorial theorem proved by reflection and Wilson, then convert the residue equality
+    to divisibility.
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: Pair each lower residue with its negative in the upper half to count the minus signs.
+  span:
+  - s1

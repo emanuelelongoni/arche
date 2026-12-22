@@ -1,0 +1,49 @@
+id: x.ring.gauss.thirty.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: A complete Gaussian factorisation of thirty
+gist: Three stays prime while two and five each split into conjugate factors.
+body: |-
+  *Answer*
+
+  $30=3(1+i)(1-i)(2+i)(2-i)$. Start with $2\cdot3\cdot5$ and look for norms among the three integer factors.
+
+  *The argument*
+
+  *Step 1.* The proposed factors multiply to thirty. By [[ring.residues.gaussian-norm]], $(1+i)(1-i)=1^2+1^2=2$ and $(2+i)(2-i)=2^2+1^2=5$.
+
+  *Step 2.* Each of the five factors is prime. Use [[ring.gauss.integer]] for $3\equiv3\pmod4$ and [[ring.gauss.prime-norm]] for the four factors of norms $2$ and $5$. The two factors of $2$ are associates since $i(1-i)=1+i$, so both copies count. $\blacksquare$
+requires:
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Multiply each conjugate pair to recover an integer factor.
+- atom: ring.gauss.integer
+  capability: apply
+  reason: Keep the rational prime three intact.
+- atom: ring.gauss.prime-norm
+  capability: apply
+  reason: Test all four nonreal factors by their norms.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+solves: x.ring.gauss.thirty
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Conjugate products
+  output: The proposed factors multiply to thirty.
+- id: s2
+  title: Check primality
+  output: Each of the five factors is prime.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.thirty
+  scope: Product equality and primality of all five entries.

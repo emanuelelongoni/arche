@@ -1,0 +1,59 @@
+id: x.ring.gauss.reduction.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: Solution by the two quotient maps
+gist: The common kernel transfers Gaussian primality to irreducibility of the quadratic.
+body: |-
+  *Answer*
+
+  The test is absence of a root of $X^2+1$ modulo $p$. The common source is $\mathbb Z[X]$, where the two relations generate a single ideal.
+
+  *The argument*
+
+  *Step 1.* Both composites are onto with kernel $(q,p)$. As in [[ring.gauss.quotients]], evaluation at $i$ kills exactly $(q)$ by division with linear remainder. Both composites kill $p$ and $q$. In the first kernel lift $f(i)/p$ to $h$ so $f-ph\in(q)$. In the second lift the polynomial quotient of $\bar f$ by $\bar q$ to $g$ so $f-qg\in(p)$. These lifts give the reverse inclusions and the two isomorphisms.
+
+  *Step 2.* The asserted equivalence follows. Apply [[ring.gauss.polynomial-test]] to the isomorphic quotients. Being a domain characterises primality on each side, and in degree two over a field irreducibility means there is no root. $\blacksquare$
+requires:
+- atom: ring.gauss.quotients
+  capability: apply
+  reason: Compute the kernels from the two lifting arguments.
+- atom: ring.gauss.polynomial-test
+  capability: apply
+  reason: Read off primality and the equivalent modular condition.
+- atom: tech.identify-a-quotient-by-a-surjection
+  capability: apply
+  reason: Compute the kernel in both orders of imposing the two relations.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+solves: x.ring.gauss.reduction
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Identify the quotients
+  output: Both composites are onto with kernel $(q,p)$.
+- id: s2
+  title: Test the quadratic
+  output: The asserted equivalence follows.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The modulus is a positive prime integer.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.reductionExercise
+  scope: Evaluation and both quotient identifications with the kernel equalities, irreducibility and root tests.
+techniques:
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: Compute the kernel in both orders of imposing the two relations.
+  span:
+  - s1

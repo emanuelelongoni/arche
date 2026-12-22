@@ -1,0 +1,57 @@
+id: ring.gauss.alternative.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Take the norm of a prime factor
+gist: If a positive prime splits, a factor of norm equal to that prime must itself be prime.
+body: |-
+  *The idea*
+
+  A sum of two squares gives a conjugate factorisation. To answer the question one must also show that a factor in it is prime, rather than merely a nonunit.
+
+  *The argument*
+
+  *Step 1.* If $p$ does not stay prime, it is the norm of a Gaussian integer. By [[ring.gauss.split]], choose integers $x,y$ with $p=x^2+y^2$. For $z=x+yi$, [[ring.gauss.language]] gives $p=N(z)=z\bar z$.
+
+  *Step 2.* This $z$ is prime. Its norm is the original positive prime. Apply [[ring.gauss.prime-norm]] to complete the second alternative. $\blacksquare$
+requires:
+- atom: ring.gauss.split
+  capability: apply
+  reason: Obtain integer coordinates from failure of Gaussian primality.
+- atom: ring.gauss.language
+  capability: apply
+  reason: Multiply the chosen element by its conjugate.
+- atom: ring.gauss.prime-norm
+  capability: apply
+  reason: Certify primality of the element with the given prime norm.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.gauss.alternative
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Take coordinates
+  output: If $p$ does not stay prime, it is the norm of a Gaussian integer.
+- id: s2
+  title: Primality of the factor
+  output: This $z$ is prime.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The integer is a positive prime.
+  used_in:
+  - s1
+  - s2
+- hypothesis: It does not remain Gaussian prime in the second case.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianSplitting.lean
+  declaration: Arche.Gauss.alternatives
+  scope: Apply the norm criterion to the coordinates supplied by split, retaining the conjugate product.

@@ -1,0 +1,61 @@
+id: ring.gauss.polynomial-test.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Transport the domain condition
+gist: The two quotients have zero divisors together, so we can test the Gaussian prime in a polynomial ring.
+body: |-
+  *The idea*
+
+  A prime element divides a product only by dividing one factor. Modulo that element the same assertion says that a zero product has a zero factor. This is a property an isomorphism preserves.
+
+  *The argument*
+
+  *Step 1.* $p$ is Gaussian prime exactly when $X^2+1$ is prime over $\mathbb F_p$. Both generators are nonzero. By the quoted quotient criterion, each is prime precisely when its quotient is an integral domain as in [[ring.forced.domain]]. The isomorphism of [[ring.gauss.quotients]] carries products and zero in both directions.
+
+  *Step 2.* The polynomial is prime exactly when it has no root. Over the field [[ring.residues.prime-field]], prime and irreducible coincide for polynomials. The leading coefficient remains $1$, so apply [[ring.reduction.quadratic]]. Even for $p=2$ the degree is two, but $1^2+1=0$ in that field, and $2=(1+i)(1-i)$ splits. $\blacksquare$
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Interpret the absence of nonzero zero divisors.
+- atom: ring.gauss.quotients
+  capability: apply
+  reason: Transfer the domain condition along the two quotient maps.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: Ensure coefficients form a field for the irreducibility test.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Replace irreducibility by the absence of a root.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.gauss.polynomial-test
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compare prime elements
+  output: $p$ is Gaussian prime exactly when $X^2+1$ is prime over $\mathbb F_p$.
+- id: s2
+  title: Use the degree
+  output: The polynomial is prime exactly when it has no root.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The modulus is a positive prime.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.test
+  scope: Both equivalences for every positive prime, including two.
+annotations:
+  quoted:
+  - A nonzero element of a commutative domain is prime precisely when its quotient ring is a domain. In a polynomial
+    ring over a field, irreducibles are prime.

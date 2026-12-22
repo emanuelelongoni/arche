@@ -1035,9 +1035,12 @@
         140
       ],
       "about": "Units of norm 1, and the role of the Gaussian integers for Pythagorean triples and sums of squares",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Units of norm 1, and the role of the Gaussian integers for Pythagorean triples and sums of squares"
+      "status": "exact",
+      "atoms": [
+        "ring.gauss.language",
+        "ring.residues.gaussian-norm",
+        "ring.residues.gaussian-units"
+      ]
     },
     {
       "ticket": 462,
@@ -1074,15 +1077,28 @@
         141
       ],
       "about": "A prime integer is a Gaussian prime exactly when it is not a sum of two squares",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A prime integer is a Gaussian prime exactly when it is not a sum of two squares",
+      "status": "exact",
+      "atoms": [
+        "ring.gauss.split",
+        "ring.gauss.split.proof",
+        "ring.gauss.signed-test",
+        "ring.gauss.signed-test.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The text before it says that an integer that is not prime is not a Gaussian prime. With prime integers positive, −3 is an exception. The statement holds up to sign."
+        "fault": "false",
+        "note": "The text before it says that an integer that is not prime is not a Gaussian prime. With prime integers positive, −3 is an exception. The statement holds up to sign.",
+        "where": "claim",
+        "corrected": [
+          "ring.gauss.split",
+          "ring.gauss.split.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gauss.split.proof",
+          "ring.gauss.signed-test.witness"
+        ]
       }
     },
     {
@@ -1094,14 +1110,24 @@
         142
       ],
       "about": "An odd prime is a sum of two squares exactly when it is 1 modulo 4",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.gauss.fermat",
+        "ring.gauss.fermat.proof",
+        "ring.gauss.half-factorial",
+        "ring.gauss.half-factorial.proof",
+        "ring.gauss.root-product",
+        "ring.gauss.root-product.proof",
         "x.grp.foundations.mixed-sheet.19",
         "x.grp.foundations.mixed-sheet.19.solution"
       ],
-      "gap": "We have the square root of −1 modulo p from Wilson’s theorem; the step to two squares is missing.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.gauss.fermat.proof",
+          "ring.gauss.half-factorial.proof",
+          "ring.gauss.root-product.proof"
+        ]
       }
     },
     {
@@ -1113,11 +1139,16 @@
         142
       ],
       "about": "A prime integer is a Gaussian prime exactly when it is 3 modulo 4",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A prime integer is a Gaussian prime exactly when it is 3 modulo 4",
+      "status": "exact",
+      "atoms": [
+        "ring.gauss.integer",
+        "ring.gauss.integer.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gauss.integer.proof"
+        ]
       }
     },
     {
@@ -1129,15 +1160,25 @@
         143
       ],
       "about": "Gaussian primes on the axes",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Gaussian primes on the axes",
+      "status": "exact",
+      "atoms": [
+        "ring.gauss.axes",
+        "ring.gauss.axes.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The prime p must be positive: −5 is 3 modulo 4 and is not a Gaussian prime. The signs are already listed separately in the statement."
+        "fault": "incomplete",
+        "note": "The prime p must be positive: −5 is 3 modulo 4 and is not a Gaussian prime. The signs are already listed separately in the statement.",
+        "where": "claim",
+        "corrected": [
+          "ring.gauss.axes",
+          "ring.gauss.axes.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gauss.axes.proof"
+        ]
       }
     },
     {
@@ -1149,11 +1190,19 @@
         143
       ],
       "about": "Off the axes, Gaussian prime exactly when the norm is prime",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Off the axes, Gaussian prime exactly when the norm is prime",
+      "status": "exact",
+      "atoms": [
+        "ring.gauss.off-axis",
+        "ring.gauss.off-axis.proof",
+        "ring.gauss.prime-norm",
+        "ring.gauss.prime-norm.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gauss.off-axis.proof",
+          "ring.gauss.prime-norm.proof"
+        ]
       }
     },
     {
@@ -1359,16 +1408,21 @@
         145
       ],
       "about": "Factor 30 into Gaussian primes",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Factor 30 into Gaussian primes",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gauss.thirty",
+        "x.ring.gauss.thirty.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           145,
           145
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gauss.thirty.solution"
+        ]
       }
     },
     {
@@ -1405,20 +1459,32 @@
         146
       ],
       "about": "A Gaussian prime divides exactly one prime integer",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A Gaussian prime divides exactly one prime integer",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gauss.below",
+        "x.ring.gauss.below.solution",
+        "ring.gauss.one-prime",
+        "ring.gauss.one-prime.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer introduces the element as a+bi and then uses x and y for its coordinates."
+        "fault": "misprint",
+        "note": "The answer introduces the element as a+bi and then uses x and y for its coordinates.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.gauss.below",
+          "x.ring.gauss.below.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           146,
           146
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gauss.below.solution"
+        ]
       }
     },
     {
@@ -1430,20 +1496,32 @@
         146
       ],
       "about": "Gaussian primes associate to their conjugates",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Gaussian primes associate to their conjugates",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gauss.reflection",
+        "x.ring.gauss.reflection.solution",
+        "ring.gauss.conjugate",
+        "ring.gauss.conjugate.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer prints x²(1±i); comparing α with ±i times its conjugate gives α = x(1±i). The final list ±(1±i) is right, since the norm 2x² is prime only for x = ±1."
+        "fault": "misprint",
+        "note": "The answer prints x²(1±i); comparing α with ±i times its conjugate gives α = x(1±i). The final list ±(1±i) is right, since the norm 2x² is prime only for x = ±1.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.gauss.reflection",
+          "x.ring.gauss.reflection.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           146,
           146
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gauss.reflection.solution"
+        ]
       }
     },
     {
@@ -1455,16 +1533,23 @@
         146
       ],
       "about": "A prime integer is a Gaussian prime or the norm of one",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A prime integer is a Gaussian prime or the norm of one",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gauss.either",
+        "x.ring.gauss.either.solution",
+        "ring.gauss.alternative",
+        "ring.gauss.alternative.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           146,
           146
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gauss.either.solution"
+        ]
       }
     },
     {
@@ -1476,20 +1561,30 @@
         147
       ],
       "about": "A prime p is a Gaussian prime exactly when x² + 1 is irreducible modulo p, through a chain of quotient rings",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.gauss.reduction",
+        "x.ring.gauss.reduction.solution",
+        "ring.gauss.quotients",
+        "ring.gauss.quotients.proof",
+        "ring.gauss.polynomial-test",
+        "ring.gauss.polynomial-test.proof",
         "ring.reduction.quadratic",
+        "ring.reduction.quadratic.proof",
         "ring.forced.image",
         "ring.forced.descent"
       ],
-      "gap": "We have the root test for quadratics and the maps induced on quotients, but not these isomorphisms.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           146,
           147
         ],
-        "compare": "not-held"
+        "compare": "different",
+        "atoms": [
+          "x.ring.gauss.reduction.solution"
+        ],
+        "note": "The same quotient chain transports the integral domain condition instead of the field condition."
       }
     },
     {

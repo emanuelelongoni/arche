@@ -1,0 +1,40 @@
+id: x.ring.gauss.reflection.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: Solution to Conjugate Gaussian primes
+gist: The two axes and two diagonals suffice.
+body: |-
+  *Answer*
+
+  The list is $\pm p,\pm pi$ for positive primes $p\equiv3\pmod4$, together with $\pm1\pm i$.
+
+  *The argument*
+
+  *Step 1.* Only axes and diagonals can occur. As in [[ring.gauss.conjugate]], the units $\pm1$ give the axes and $\pm i$ give $y=\pm x$. In the second case $z=x(1\pm i)$ has prime norm $2x^2$, so $x=\pm1$. The same criterion proves every listed point works. $\blacksquare$
+requires:
+- atom: ring.gauss.conjugate
+  capability: apply
+  reason: Select the diagonal points with prime norm and the axis primes.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+solves: x.ring.gauss.reflection
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the criterion
+  output: Only axes and diagonals can occur.
+hypotheses:
+- hypothesis: The input has the primality specified in the problem.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.selfConjugate
+  scope: The full prime classification under conjugation.

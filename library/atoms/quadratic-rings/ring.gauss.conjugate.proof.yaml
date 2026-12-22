@@ -1,0 +1,61 @@
+id: ring.gauss.conjugate.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Compare the four rotations of a conjugate
+gist: The unit equation restricts the point to an axis or a diagonal, where primality determines its size.
+body: |-
+  *The idea*
+
+  Conjugation reflects a point in the real axis. Multiplication by a unit can turn the reflected point through a multiple of a quarter turn. We first find all points that can return to their starting place, then impose primality.
+
+  *The argument*
+
+  *Step 1.* The possible lines are $y=0$, $x=0$, $y=x$ and $y=-x$. Write $z=x+yi$. By [[ring.residues.gaussian-units]], the possibilities for $u\bar z$ are $x-yi,-x+yi,y+xi,-y-xi$. Equating each to $z$ gives the four conditions in order. Substitution also proves the converse.
+
+  *Step 2.* The axis points that qualify are associates of positive primes congruent to three modulo four. Apply [[ring.gauss.axes]] when $xy=0$. Each point in that list satisfies one of the first two equations.
+
+  *Step 3.* The diagonal points that qualify are exactly $\pm1\pm i$. Off the axes we have $z=x(1\pm i)$. By [[ring.gauss.off-axis]], $N(z)=2x^2$ must be prime. Since $2>1$, we need $x^2=1$. Conversely all four choices have prime norm $2$ and lie on the two diagonals. $\blacksquare$
+requires:
+- atom: ring.residues.gaussian-units
+  capability: apply
+  reason: Enumerate all rotations that could restore the reflected point.
+- atom: ring.gauss.axes
+  capability: apply
+  reason: Select the primes on the horizontal and vertical lines.
+- atom: ring.gauss.off-axis
+  capability: apply
+  reason: Test primality on each diagonal by the integer norm.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.gauss.conjugate
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Four unit equations
+  output: The possible lines are $y=0$, $x=0$, $y=x$ and $y=-x$.
+- id: s2
+  title: Axis primes
+  output: The axis points that qualify are associates of positive primes congruent to three modulo four.
+  after:
+  - s1
+- id: s3
+  title: Diagonal primes
+  output: The diagonal points that qualify are exactly $\pm1\pm i$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The given element is Gaussian prime.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.selfConjugate
+  scope: Both implications for a prime, with absolute values encoding the independent signs.

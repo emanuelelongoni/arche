@@ -11,7 +11,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The generator relation decides closure. By [[ring.quadratic.halves]], the unique rational expansion $w^2=w+(m-1)/4$ belongs to the set exactly under this condition. It then puts every product in the set, which already contains $0,1$ and is closed under sums and negatives. The complex operations supply commutativity, $1\ne0$ and the nonvanishing of products of nonzero elements. Conversely a domain must contain the square. $\blacksquare$
+  *Step 1.* Closure under multiplication is equivalent to $4\mid m-1$. A ring containing $w$ must contain $w^2$. Conversely, if $w^2$ belongs to the integer span of $1,w$, then every product does because
+  $$(a+bw)(c+dw)=ac+(ad+bc)w+bdw^2.$$
+  By [[ring.quadratic.halves]] the rational coefficients in $w^2=w+(m-1)/4$ are unique. They are both integers precisely when $4\mid m-1$.
+
+  *Step 2.* The same condition characterises integral domains in this family. The integer pairs add and negate coordinatewise and include the pairs giving $0$ and $1$. Thus product closure gives a commutative subring of $\mathbb C$ with $1\ne0$. It has no zero divisors by [[ring.divisors.field]] in $\mathbb C$. Conversely an integral domain must be closed under multiplication. $\blacksquare$
 source:
   path: library/evidence/quadratic-domains.md
   original: true
@@ -22,6 +26,9 @@ requires:
 - atom: ring.quadratic.halves
   capability: apply
   reason: Test when the fractional constant in the shifted square becomes integral.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Exclude a zero product after establishing closure inside the complex field.
 parts:
 - id: answer
   title: Answer
@@ -29,16 +36,25 @@ parts:
   title: The argument
 steps:
 - id: s1
-  title: Apply the product criterion
-  output: The generator relation decides closure.
+  title: Test the square
+  output: Closure under multiplication is equivalent to $4\mid m-1$.
   after: []
+- id: s2
+  title: Recover the domain laws
+  output: The same condition characterises integral domains in this family.
+  after:
+  - s1
 lean:
   path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
-  declaration: Arche.QuadraticDomains.halves
-  scope: Applies the corresponding complex span theorem with the indicated generator, including the inherited
-    domain laws.
+  declaration: Arche.QuadraticDomains.halfCriteria
+  scope: Gives the square formula and uniqueness of its rational coefficients together with both the closure
+    and domain equivalences. irrationalRoot uses Rat.num_div_den and Rat.isCoprime_num_den to exhibit
+    an integral root by Bézout. closePair builds the complex subring and inherits its domain instance.
 solves: x.ring.quadratic.halves
 hypotheses:
-- hypothesis: $m$ is a nonsquare integer and $z^2=m$ in $\mathbb C$.
+- hypothesis: The generator is built from a complex root of the given nonsquare integer.
   used_in:
   - s1
+- hypothesis: Operations are inherited from the complex field.
+  used_in:
+  - s2

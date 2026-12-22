@@ -49,8 +49,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
   declaration: Arche.QuadraticDomains.nonideal
-  scope: Uses Ideal.zero_mem for every ideal, then decides the finite identities in ZMod 6 and uses the
-    explicit inverse to exclude a nonzero annihilator.
+  scope: Uses Ideal.zero_mem for the original set and Ideal.add_mem to exclude every ideal with carrier
+    the enlarged set in ZMod 6. residues checks both factors and the explicit inverse of their sum.
 solves: x.ring.quadratic.ideal
 hypotheses:
 - hypothesis: $R$ is a commutative ring.

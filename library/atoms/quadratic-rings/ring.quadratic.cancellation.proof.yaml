@@ -11,11 +11,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* In a domain each nonzero $a$ cancels. Indeed [[ring.divisors.left]] tests injectivity of $x\mapsto ax$ by its fibre over $0$. Given $ab=ac$ we get
+  *Step 1.* In a domain each nonzero $a$ cancels. Given $ab=ac$ we get
   $$a(b-c)=ab-ac=0.$$
   As $a\ne0$, the domain law forces $b-c=0$, so $b=c$.
 
-  *Step 2.* Cancellation forces the domain law. If $ab=0$ and $a\ne0$, then $ab=a0$ gives $b=0$. Thus no nonzero element is a zero divisor, exactly the nonzero case of [[ring.divisors.repair]]. Together with commutativity and $1\ne0$ this gives an integral domain by [[ring.forced.domain]]. Commutativity also makes the right multiplication test of [[ring.divisors.right]] identical. $\blacksquare$
+  *Step 2.* Cancellation forces the domain law. If $ab=0$ and $a\ne0$, then $ab=a0$ gives $b=0$. Thus no nonzero element is a zero divisor. Together with commutativity and $1\ne0$ this gives an integral domain by [[ring.forced.domain]]. $\blacksquare$
+
+  *Remarks*
+
+  For a fixed $a$, [[ring.divisors.left]] tests injectivity of $x\mapsto ax$ by its fibre over $0$. For $a\ne0$ this is exactly the cancellation test in [[ring.divisors.repair]]. Commutativity makes the right multiplication test of [[ring.divisors.right]] identical.
 source:
   path: library/evidence/quadratic-domains.md
   original: true
@@ -40,6 +44,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   title: Subtract

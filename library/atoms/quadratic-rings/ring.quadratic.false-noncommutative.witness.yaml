@@ -13,9 +13,9 @@ body: |-
 
   *Step 1.* Every nonzero quaternion cancels on the left. Because $a\ne0$ has a two-sided inverse, $ab=ac$ gives
   $$b=(a^{-1}a)b=a^{-1}(ab)=a^{-1}(ac)=c.$$
-  Only associativity and the identity are needed to remove the factor.
+  Multiplication on the left puts the inverse next to the factor it cancels.
 
-  *Step 2.* The ring is nonzero but fails commutativity. The real scalars give distinct $0$ and $1$, while the $k$ coordinates of $ij$ and $ji$ are respectively $1$ and $-1$. Thus [[ring.forced.domain]] excludes this ring despite its cancellation law. $\blacksquare$
+  *Step 2.* The ring has cancellation and distinct identities but fails commutativity. The real scalars give distinct $0$ and $1$, while the $k$ coordinates of $ij$ and $ji$ are respectively $1$ and $-1$. Thus [[ring.forced.domain]] excludes this ring despite its cancellation law. $\blacksquare$
 source:
   path: library/evidence/quadratic-domains.md
   original: true
@@ -38,12 +38,15 @@ steps:
   after: []
 - id: s2
   title: Reverse two factors
-  output: The ring is nonzero but fails commutativity.
+  output: The ring has cancellation and distinct identities but fails commutativity.
   after:
   - s1
 lean:
   path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
   declaration: Arche.QuadraticDomains.quaternion
-  scope: Uses Mathlib’s real quaternion division ring instance and mul_left_cancel₀, and checks distinct
-    imK coordinates of i*j and j*i. Lean IsDomain alone does not require commutativity.
+  scope: Proves distinct identities and calculates with inv_mul_cancel₀ and associativity in the real
+    quaternion division ring instance. Compares imK for i*j and j*i to refute commutativity.
 refutes: ring.quadratic.false-noncommutative
+annotations:
+  quoted:
+  - The real quaternions form a division ring with ij = k and ji = −k.

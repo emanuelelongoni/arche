@@ -7,17 +7,19 @@ gist: The only obstruction to product closure is the denominator of $(m-1)/4$.
 body: |-
   *The idea*
 
-  Put $w=(1+z)/2$ where $z^2=m$ and $m$ is a nonsquare integer. In the set $S$ of elements $a+bw$ with integer $a,b$, the generator $w$ always has an integer coefficient. Its square is the only new product we need to express. A fractional constant in that square would be harmless if we could absorb it by changing the coefficient of $w$, but that would make $w$ rational.
+  Put $w=(1+z)/2$ where $z^2=m$ and $m$ is a nonsquare integer. We ask when products stay in $S=\{a+bw:a,b\in\mathbb Z\}$. In the square $w^2=w+(m-1)/4$ the coefficient of $w$ is $1$, so only the constant can be fractional. A fractional constant in that square would be harmless if we could absorb it by changing the coefficient of $w$, but that would make $w$ rational.
 
   *The argument*
 
-  *Step 1.* The set contains $0,1$, is an additive subgroup, and products have just one potentially fractional coefficient. Integer pairs add and negate componentwise, and $(0,0),(1,0)$ supply the identities. Since $z^2=m$ we have
+  *Step 1.* The set contains $0,1$, is an additive subgroup, and $w^2=w+(m-1)/4$ controls all products. Integer pairs add and negate componentwise, and $(0,0),(1,0)$ supply the identities. Since $z^2=m$ we have
   $$w^2=\frac{1+2z+m}{4}=w+\frac{m-1}{4}.$$
   Consequently
   $$(a+bw)(c+dw)=ac+\frac{bd(m-1)}4+(ad+bc+bd)w.$$
   Only the constant coefficient needs checking.
 
-  *Step 2.* The generator $w$ is not rational. Otherwise $z=2w-1$ would be rational. A rational square root $p/q$ of an integer, written in lowest terms with $q>0$, satisfies $p^2=mq^2$. Any prime dividing $q$ then divides $p^2$ and hence $p$, contradicting coprimality. So $q=1$, contrary to the nonsquare assumption. Two distinct rational coefficient pairs for the same number would give $w$ as the ratio of their differences, which is impossible.
+  *Step 2.* The generator $w$ is not rational, so rational coefficients in $a+bw$ are unique. If $w$ were rational then $z=2w-1$ would also be rational. We quote the reduced fraction representation and write $z=p/q$ with $p,q$ coprime integers and $q>0$. Then $p^2=mq^2$. By [[ring.divisibility.coprime]] choose integers $x,y$ with $xp+yq=1$. Multiplying by $p$ gives
+  $$p=xp^2+ypq=q(xmq+yp).$$
+  Thus $p/q$ itself is an integer whose square is $m$, contrary to the nonsquare assumption. Two distinct rational coefficient pairs for the same number would give $w$ as the ratio of their differences, which is impossible.
 
   *Step 3.* Product closure forces $m\equiv1\pmod4$. Take both factors to be $w$. If $w^2=a+bw$ with integers $a,b$, the unique rational coefficients are $b=1$ and $a=(m-1)/4$. Thus $4$ divides $m-1$. For $m=2$, for example, the constant $1/4$ rules out closure.
 
@@ -32,6 +34,10 @@ requires:
 - atom: ring.divisors.field
   capability: apply
   reason: Pass the complex field product law to the half-integral subring.
+- atom: ring.divisibility.coprime
+  capability: apply
+  reason: Use a Bézout combination for the reduced numerator and denominator of a putative rational square
+    root.
 parts:
 - id: idea
   title: The idea
@@ -40,12 +46,11 @@ parts:
 steps:
 - id: s1
   title: Product formula
-  output: The set contains $0,1$, is an additive subgroup, and products have just one potentially fractional
-    coefficient.
+  output: The set contains $0,1$, is an additive subgroup, and $w^2=w+(m-1)/4$ controls all products.
   after: []
 - id: s2
   title: Uniqueness
-  output: The generator $w$ is not rational.
+  output: The generator $w$ is not rational, so rational coefficients in $a+bw$ are unique.
   after: []
 - id: s3
   title: Necessity
@@ -58,12 +63,13 @@ steps:
   output: If $m\equiv1\pmod4$ then $S$ is an integral domain.
   after:
   - s1
+  - s3
 lean:
   path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
-  declaration: Arche.QuadraticDomains.halves
-  scope: closureCriterion tests the square of w and uses independence via Rat.isSquare_intCast_iff for rational squares. closePair
-    builds all operations in the reverse direction, using the inherited IsDomain instance. Closure gives
-    the subring because the additive and identity checks hold for every generator.
+  declaration: Arche.QuadraticDomains.halfCriteria
+  scope: Gives the square formula and uniqueness of its rational coefficients together with both the closure
+    and domain equivalences. irrationalRoot uses Rat.num_div_den and Rat.isCoprime_num_den to exhibit
+    an integral root by Bézout. closePair builds the complex subring and inherits its domain instance.
 proves: ring.quadratic.halves
 hypotheses:
 - hypothesis: $z\in\mathbb C$ squares to an integer $m$.
@@ -73,3 +79,7 @@ hypotheses:
 - hypothesis: $m$ is nonsquare.
   used_in:
   - s2
+annotations:
+  quoted:
+  - Every rational number admits a reduced fraction with positive denominator, realised by Rat.num, Rat.den
+    and Rat.isCoprime_num_den.

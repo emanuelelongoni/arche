@@ -11,7 +11,10 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The generator relation decides closure. By [[ring.quadratic.integers]], addition and negation act on integer pairs, $0,1$ occur and multiplication gives the pair $(ac+mbd,ad+bc)$ for factors $a+bz,c+dz$. Thus the set is a commutative subring containing $1\ne0$ with no zero divisors, as required. $\blacksquare$
+  *Step 1.* Every product reduces to an integer combination of $1$ and $z$. In multiplying $a+bz$ by $c+dz$, only $bdz^2$ might take us outside the span. But $z^2=m$ is an integer, so [[ring.quadratic.integers]] gives
+  $$(a+bz)(c+dz)=(ac+mbd)+(ad+bc)z.$$
+
+  *Step 2.* The span is an integral domain. Adding and negating integer pairs keeps both coordinates integral, and the pairs $(0,0)$ and $(1,0)$ supply the two identities. Together with product closure this gives a commutative subring containing $1\ne0$. Nonzero factors have nonzero product by [[ring.divisors.field]] in the complex field. $\blacksquare$
 source:
   path: library/evidence/quadratic-domains.md
   original: true
@@ -22,6 +25,9 @@ requires:
 - atom: ring.quadratic.integers
   capability: apply
   reason: Apply the integral product formula for the unshifted square root.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Exclude a zero product after establishing closure inside the complex field.
 parts:
 - id: answer
   title: Answer
@@ -29,16 +35,24 @@ parts:
   title: The argument
 steps:
 - id: s1
-  title: Apply the product criterion
-  output: The generator relation decides closure.
+  title: Test the square
+  output: Every product reduces to an integer combination of $1$ and $z$.
   after: []
+- id: s2
+  title: Recover the domain laws
+  output: The span is an integral domain.
+  after:
+  - s1
 lean:
   path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
-  declaration: Arche.QuadraticDomains.integers
-  scope: Applies the corresponding complex span theorem with the indicated generator, including the inherited
-    domain laws.
+  declaration: Arche.QuadraticDomains.integerProducts
+  scope: Gives both the explicit multiplication rule and formsDomain. closePair checks the integer coefficients
+    and constructs the complex subring with its inherited domain instance. This holds even for squares.
 solves: x.ring.quadratic.integers
 hypotheses:
-- hypothesis: $m$ is a nonsquare integer and $z^2=m$ in $\mathbb C$.
+- hypothesis: The generator is built from a complex root of the given nonsquare integer.
   used_in:
   - s1
+- hypothesis: Operations are inherited from the complex field.
+  used_in:
+  - s2

@@ -8,13 +8,13 @@ body: |-
 
   If $fg$ is not primitive, some prime $p$ divides all its coefficients. Modulo $p$ the product becomes zero. But modulo a prime the coefficients form an integral domain, and there a product of polynomials is zero only if a factor is. So $p$ already divides all coefficients of $f$, or all those of $g$.
 
-  Let $f$ and $g$ be primitive and suppose, for a contradiction, that some nonunit $d \in R$ divides every coefficient of $fg$.
-
   *The argument*
+
+  Let $f$ and $g$ be primitive and suppose, for a contradiction, that some nonunit $d \in R$ divides every coefficient of $fg$.
 
   *Step 1.* The common divisor $d$ is nonzero. Since $0$ is not a unit, it does not divide all coefficients of the primitive polynomial $f$. So $f \ne 0$, and in the same way $g \ne 0$. As $R$ is an integral domain, so is $R[x]$ by [[ring.content.domain]], and $fg \ne 0$. Some coefficient of $fg$ is therefore different from $0$. It is a multiple of $d$, so $d \ne 0$.
 
-  *Step 2.* A prime divides every coefficient of $fg$. Here we use [[ring.content.unique]]. The element $d$ is neither zero nor a unit, so it is a product of irreducible elements, with at least one factor. Let $p$ be one of them. In a unique factorisation domain an irreducible element is prime by the quoted [[ring.content.ufd]]. So $p$ is prime, and since $p \mid d$, it divides every coefficient of $fg$.
+  *Step 2.* A prime divides every coefficient of $fg$. Here unique factorisation is used as in [[ring.content.unique]]. The element $d$ is neither zero nor a unit, so it is a product of irreducible elements, with at least one factor. Let $p$ be one of them. In a unique factorisation domain an irreducible element is prime by the quoted [[ring.content.ufd]]. So $p$ is prime, and since $p \mid d$, it divides every coefficient of $fg$.
 
   *Step 3.* The product reduces to zero modulo $p$. Let $(p)$ be the ideal of multiples of $p$, and let $\pi \colon R \to R/(p)$ be the projection, so that $\pi(a) = 0$ exactly when $p \mid a$. Using [[ring.forced.classeslaw]] and the prime test in [[ring.content.criteria]], we see that $R/(p)$ is an integral domain. Indeed $\pi(1) \ne 0$ because $p$ is not a unit, and if $\pi(a)\pi(b) = 0$ then $p \mid ab$, so $p \mid a$ or $p \mid b$, that is, $\pi(a) = 0$ or $\pi(b) = 0$. Write $\pi(h)$ also for the polynomial obtained from $h \in R[x]$ by applying $\pi$ to each coefficient. This preserves products by [[ring.content.maps]], so by the choice of $p$
   $$\pi(f)\,\pi(g) = \pi(fg) = 0.$$
@@ -45,7 +45,7 @@ requires:
   reason: Use that a prime is not a unit and that it divides a factor of any product it divides.
 - atom: ring.content.domain
   capability: apply
-  reason: Conclude that a product of nonzero polynomials is nonzero.
+  reason: Conclude that a product of nonzero polynomials is nonzero over R and again over R/(p).
 - atom: ring.content.maps
   capability: apply
   reason: Apply π to the coefficients while keeping products.

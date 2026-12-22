@@ -11,12 +11,12 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If either base vanishes then both do. By [[ring.forced.domain]], a product of nonzero elements stays nonzero. Inductively every positive power of a nonzero base is nonzero. Thus $a^m=b^m$ rules out exactly one zero base. Assume both are nonzero.
+  *Step 1.* If either base vanishes then both do. By [[ring.forced.domain]], a product of nonzero elements stays nonzero. Inductively every positive power of a nonzero base is nonzero. Thus $a^m=b^m$ rules out exactly one zero base. If both are zero they are equal, so it remains to consider two nonzero bases.
 
   *Step 2.* There exist nonnegative integers $r,s$ with $mr=1+ns$. By Bézout as proved in [[ring.divisibility.coprime]], choose integers $x,y$ with $mx+ny=1$. To avoid negative powers, put $k=|x|+|y|$, $r=x+nk$ and $s=mk-y$. Both are nonnegative since $m,n\ge1$, and the added multiples cancel:
   $$mr-ns=mx+mnk-nmk+ny=1.$$
 
-  *Step 3.* The two bases coincide. Raising the given equalities to the nonnegative powers $s$ and $r$ yields
+  *Step 3.* The two bases coincide. Raise $a^m=b^m$ to the power $r$ and $a^n=b^n$ to the power $s$. Since $mr=1+ns$, we obtain
   $$a b^{ns}=a a^{ns}=a^{mr}=b^{mr}=b b^{ns}.$$
   The common factor $b^{ns}$ is nonzero, including when $s=0$ since $b^0=1$. Commutativity places it on the left, so [[ring.quadratic.cancellation]] gives $a=b$. $\blacksquare$
 source:

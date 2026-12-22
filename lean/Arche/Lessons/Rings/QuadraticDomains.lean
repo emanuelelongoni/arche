@@ -30,17 +30,39 @@ theorem closePair {w : ℂ} {p q : ℤ} (h : w ^ 2 = p + q * w) :
 theorem integers {m : ℤ} {z : ℂ} (hz : z^2 = m) : formsDomain z :=
   closePair (p := m) (q := 0) (by simpa using hz)
 
+theorem irrationalRoot {m : ℤ} {z : ℂ} (hm : ¬IsSquare m) (hz : z^2 = m)
+    (t : ℚ) (ht : z = (t:ℂ)) : False := by
+  have hs : t^2 = (m:ℚ) := by
+    apply Rat.cast_injective (α := ℂ)
+    push_cast
+    rw [← ht,hz]
+  have hden : (t.den:ℚ) ≠ 0 := by exact_mod_cast t.den_ne_zero
+  have hsq : t.num^2 = m*(t.den:ℤ)^2 := by
+    have hq : (t.num:ℚ)^2 = (m:ℚ)*(t.den:ℚ)^2 := by
+      rw [← hs,← mul_pow,← (eq_div_iff hden).mp t.num_div_den.symm]
+    exact_mod_cast hq
+  obtain ⟨x,y,hxy⟩ := t.isCoprime_num_den
+  let k := x*m*t.den + y*t.num
+  have hk : t.num = k*t.den := by
+    unfold k
+    linear_combination x*hsq - t.num*hxy
+  have htk : t = (k:ℚ) := by
+    rw [← t.num_div_den]
+    exact (div_eq_iff hden).mpr (by exact_mod_cast hk)
+  rw [htk] at hs
+  apply hm
+  refine ⟨k,?_⟩
+  rw [← sq]
+  exact_mod_cast hs.symm
+
 theorem independent {m u v : ℤ} {z : ℂ} (hm : ¬IsSquare m) (hz : z^2 = m)
     (h : (v : ℂ)*z = u) : v = 0 := by
   by_contra hv
   have he : z = (u:ℂ)/v := (eq_div_iff (by exact_mod_cast hv : (v:ℂ) ≠ 0)).2
     (by rw [mul_comm,h])
-  apply hm
-  apply Rat.isSquare_intCast_iff.mp
-  refine ⟨(u:ℚ)/v, ?_⟩
-  apply Rat.cast_injective (α := ℂ)
-  push_cast
-  rw [← he, ← sq, hz]
+  let t : ℚ := (u:ℚ)/v
+  have ht : z = (t:ℂ) := by unfold t; push_cast; exact he
+  exact irrationalRoot hm hz t ht
 
 def closed (w : ℂ) : Prop := ∀ x ∈ spanPair w, ∀ y ∈ spanPair w, x*y ∈ spanPair w
 
@@ -111,13 +133,18 @@ theorem cancelCriterion (R : Type*) [CommRing R] [Nontrivial R] :
 theorem zeroRing : cancels (ZMod 1) ∧ (1 : ZMod 1) = 0 :=
   ⟨fun _ h => (h (Subsingleton.elim _ _)).elim, Subsingleton.elim _ _⟩
 
-theorem quaternion : cancels (Quaternion ℝ) ∧
+theorem quaternion : (1 : Quaternion ℝ) ≠ 0 ∧ cancels (Quaternion ℝ) ∧
     ∃ i j : Quaternion ℝ, i*j ≠ j*i := by
-  refine ⟨fun a ha _ _ h => mul_left_cancel₀ ha h,
-    ⟨0,1,0,0⟩, ⟨0,0,1,0⟩, ?_⟩
-  intro he
-  have h := congrArg (fun q : Quaternion ℝ => q.imK) he
-  norm_num at h
+  refine ⟨one_ne_zero, ?_, ⟨0,1,0,0⟩, ⟨0,0,1,0⟩, ?_⟩
+  · intro a ha b c h
+    change a*b = a*c at h
+    calc
+      b = (a⁻¹*a)*b := by rw [inv_mul_cancel₀ ha,one_mul]
+      _ = a⁻¹*(a*c) := by rw [mul_assoc,h]
+      _ = c := by rw [← mul_assoc,inv_mul_cancel₀ ha,one_mul]
+  · intro he
+    have h := congrArg (fun q : Quaternion ℝ => q.imK) he
+    norm_num at h
 
 theorem matrix (F : Type*) [Field F] (n : ℕ) (hn : 2 ≤ n) :
     ∃ A B : Matrix (Fin n) (Fin n) F, A ≠ 0 ∧ B ≠ 0 ∧ A * B = 0 := by
@@ -144,7 +171,10 @@ theorem exactQuotient {R : Type*} [CommRing R] [IsDomain R] (a b : R) (ha : a �
   exact ⟨c,hc,fun _ h => (cancelCriterion R).mp inferInstance a ha (h.symm.trans hc)⟩
 
 theorem zeroCofactor (R : Type*) [CommRing R] [IsDomain R] :
-    (∀ x : R, 0 = 0*x) ∧ (0:R) ≠ 1 := ⟨by simp,zero_ne_one⟩
+    (0:R) ∣ 0 ∧ (∀ x : R, 0 = 0*x) ∧ (0:R) ≠ 1 ∧ ¬∃! x : R, 0 = 0*x := by
+  refine ⟨dvd_refl _,by simp,zero_ne_one,?_⟩
+  rintro ⟨x,_,hu⟩
+  exact zero_ne_one ((hu 0 (zero_mul 0).symm).trans (hu 1 (zero_mul 1).symm).symm)
 
 theorem primeZero (R : Type*) [CommRing R] :
     IsDomain R ↔ (⊥ : Ideal R).IsPrime := by
@@ -157,7 +187,7 @@ theorem primeZero (R : Type*) [CommRing R] :
 
 def zd {R : Type*} [CommRing R] (x : R) : Prop := x ≠ 0 ∧ ∃ y ≠ 0, x*y = 0
 
-theorem nonideal (R : Type*) [CommRing R] :
+theorem residues (R : Type*) [CommRing R] :
     (∀ I : Ideal R, (I : Set R) ≠ {x | zd x}) ∧
     zd (2 : ZMod 6) ∧ zd (3 : ZMod 6) ∧ IsUnit ((2:ZMod 6)+3) ∧
     (2:ZMod 6)+3 ≠ 0 ∧ ¬zd ((2:ZMod 6)+3) := by
@@ -171,6 +201,20 @@ theorem nonideal (R : Type*) [CommRing R] :
     calc
       x = (5*((2:ZMod 6)+3))*x := by rw [show (5:ZMod 6)*(2+3) = 1 by decide,one_mul]
       _ = 0 := by rw [mul_assoc,h,mul_zero]
+
+theorem nonideal (R : Type*) [CommRing R] :
+    (∀ I : Ideal R, (I : Set R) ≠ {x | zd x}) ∧
+    zd (2 : ZMod 6) ∧ zd (3 : ZMod 6) ∧ IsUnit ((2:ZMod 6)+3) ∧
+    (2:ZMod 6)+3 ≠ 0 ∧ ¬zd ((2:ZMod 6)+3) ∧
+    (∀ I : Ideal (ZMod 6), (I : Set (ZMod 6)) ≠ {x | zd x} ∪ {0}) := by
+  obtain ⟨h,h2,h3,hu,hne,hnd⟩ := residues R
+  refine ⟨h,h2,h3,hu,hne,hnd,?_⟩
+  intro I he
+  have a : (2 : ZMod 6) ∈ (I : Set (ZMod 6)) := by rw [he]; exact Or.inl h2
+  have b : (3 : ZMod 6) ∈ (I : Set (ZMod 6)) := by rw [he]; exact Or.inl h3
+  have c : (2:ZMod 6)+3 ∈ (I : Set (ZMod 6)) := I.add_mem a b
+  rw [he] at c
+  exact c.elim hnd hne
 
 theorem shift {m n : ℕ} (hm : 0 < m) (hn : 0 < n) (hg : Nat.Coprime m n) :
     ∃ r s : ℕ, m*r = 1+n*s := by
@@ -211,5 +255,51 @@ theorem powers {R : Type*} [CommRing R] [IsDomain R] {a b : R} {m n : ℕ}
     _ = a^(m*r) := by rw [he,pow_add,pow_one]
     _ = b^(m*r) := by rw [pow_mul,em,pow_mul]
     _ = b * b^(n*s) := by rw [he,pow_add,pow_one]
+
+theorem halfCriteria {m : ℤ} {z : ℂ} (hm : ¬IsSquare m) (hz : z^2 = m) :
+    let w := (1+z)/2
+    w^2 = w + ((m:ℂ)-1)/4 ∧
+    (∀ a b : ℚ, w^2 = a+b*w → a = ((m:ℚ)-1)/4 ∧ b = 1) ∧
+    (closed w ↔ m % 4 = 1) ∧ (formsDomain w ↔ m % 4 = 1) := by
+  intro w
+  have hw : w^2 = w + ((m:ℂ)-1)/4 := by unfold w; linear_combination hz/4
+  refine ⟨hw,?_,closureCriterion hm hz,halves hm hz⟩
+  intro a b hab
+  have hb : b = 1 := by
+    by_contra hb
+    have hc : (b:ℂ)-1 ≠ 0 := sub_ne_zero.mpr (by exact_mod_cast hb)
+    apply irrationalRoot hm hz (2*((((m:ℚ)-1)/4-a)/(b-1))-1)
+    push_cast
+    field_simp
+    unfold w at hab hw
+    linear_combination 8*hw - 8*hab
+  subst b
+  refine ⟨?_,rfl⟩
+  apply Rat.cast_injective (α := ℂ)
+  push_cast at hab ⊢
+  linear_combination hw - hab
+
+theorem integerProducts {m : ℤ} {z : ℂ} (hz : z^2 = m) :
+    formsDomain z ∧ ∀ a b c d : ℤ,
+      ((a:ℂ)+b*z)*(c+d*z) = (a*c+m*b*d : ℤ) + (a*d+b*c : ℤ)*z := by
+  refine ⟨integers hz,?_⟩
+  intro a b c d
+  push_cast
+  linear_combination (b:ℂ)*d*hz
+
+theorem matrixFailure (F : Type*) [Field F] (n : ℕ) (hn : 2 ≤ n) :
+    (∃ A B : Matrix (Fin n) (Fin n) F, A ≠ 0 ∧ B ≠ 0 ∧ A * B = 0) ∧
+    ¬ IsDomain (Matrix (Fin n) (Fin n) F) := by
+  refine ⟨matrix F n hn,?_⟩
+  intro h
+  obtain ⟨A,B,hA,hB,hAB⟩ := matrix F n hn
+  exact mul_ne_zero hA hB hAB
+
+theorem cancellationExercise (R : Type*) [CommRing R] [Nontrivial R] :
+    (IsDomain R ↔ cancels R) ∧
+    (cancels (ZMod 1) ∧ (1 : ZMod 1) = 0) ∧
+    ((1 : Quaternion ℝ) ≠ 0 ∧ cancels (Quaternion ℝ) ∧
+      ∃ i j : Quaternion ℝ, i*j ≠ j*i) :=
+  ⟨cancelCriterion R,zeroRing,quaternion⟩
 
 end Arche.QuadraticDomains

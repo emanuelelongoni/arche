@@ -13,9 +13,9 @@ body: |-
 
   *Step 1.* The diagonal units $E_{11}$ and $E_{22}$ are nonzero. Here $E_{ii}$ has a single $1$ in position $(i,i)$ and zeros elsewhere. Both positions exist because $n\ge2$, and the entries $1$ differ from $0$ in a field.
 
-  *Step 2.* The product vanishes. For each row $u$ and column $v$,
+  *Step 2.* The product vanishes, so $M_n(F)$ has zero divisors. For each row $u$ and column $v$,
   $$(E_{11}E_{22})_{uv}=\sum_{k=1}^n(E_{11})_{uk}(E_{22})_{kv}=0,$$
-  since the first factor in a summand requires $k=1$ to be nonzero and the second requires $k=2$. Thus the two nonzero matrices violate the domain law in [[ring.forced.domain]]. $\blacksquare$
+  since the first factor in a summand requires $k=1$ to be nonzero and the second requires $k=2$. Thus the two matrices are zero divisors and violate the domain law in [[ring.forced.domain]]. $\blacksquare$
 source:
   path: library/evidence/quadratic-domains.md
   original: true
@@ -38,14 +38,14 @@ steps:
   after: []
 - id: s2
   title: No matching index
-  output: The product vanishes.
+  output: The product vanishes, so $M_n(F)$ has zero divisors.
   after:
   - s1
 lean:
   path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
-  declaration: Arche.QuadraticDomains.matrix
-  scope: Uses Matrix.single at the first two indices of Fin n and Matrix.mul_apply with Finset.sum_eq_zero
-    to exhibit both nonzero matrices and their zero product.
+  declaration: Arche.QuadraticDomains.matrixFailure
+  scope: Builds two nonzero diagonal matrix units, computes their zero product using Matrix.mul_apply
+    and Finset.sum_eq_zero and rules out IsDomain by mul_ne_zero.
 proves: ring.quadratic.matrices
 hypotheses:
 - hypothesis: $F$ is a field.

@@ -7,11 +7,11 @@ gist: The equation $0=0c$ has every element of the domain as a solution.
 body: |-
   *The example*
 
-  Take $a=b=0$ in any integral domain, for instance the integers. Multiplication by $0$ forgets the entire input.
+  Take $a=b=0$ in any integral domain, for instance the integers.
 
   *The argument*
 
-  *Step 1.* The cofactor is not unique. Absorption gives $0c=0$ for every $c$, so $0$ divides $0$. In particular both $0$ and $1$ work, and [[ring.forced.domain]] ensures that they are distinct. $\blacksquare$
+  *Step 1.* The cofactor is not unique. By [[ring.divisors.laws]], absorption gives $0c=0$ for every $c$, so $0$ divides $0$. In particular both $0$ and $1$ work, and [[ring.forced.domain]] ensures that they are distinct. $\blacksquare$
 source:
   path: library/evidence/quadratic-domains.md
   original: true
@@ -22,6 +22,9 @@ requires:
 - atom: ring.forced.domain
   capability: apply
   reason: Distinguish the cofactors zero and the identity.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Evaluate zero times each candidate cofactor.
 parts:
 - id: example
   title: The example
@@ -35,5 +38,6 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
   declaration: Arche.QuadraticDomains.zeroCofactor
-  scope: Uses mul_zero or zero_mul by simplification and zero_ne_one in every commutative domain.
+  scope: Proves divisibility and the cofactor equation for every input by zero_mul. The distinct solutions
+    0 and 1 refute uniqueness.
 refutes: ring.quadratic.false-zero-quotient

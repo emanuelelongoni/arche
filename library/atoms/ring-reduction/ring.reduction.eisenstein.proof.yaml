@@ -8,11 +8,11 @@ body: |-
 
   Modulo $P$ only the top term of $f$ is left. Over an integral domain a single term can be factored only into single terms, and the bounds on the degrees force both of these to contain $x$. Then both constant terms lie in $P$, and $a_0$ lies in $P^2$.
 
-  Suppose, for a contradiction, that $f = gh$ with $\deg g < n$ and $\deg h < n$. Write $\bar u$ for the class of $u \in R$ in $R/P$, and $\bar g$ for the polynomial obtained from $g$ by reducing each coefficient.
-
   *The argument*
 
-  *Step 1.* The reduction has just one term over a domain. We use [[ring.spec.prime]] and [[ring.forced.classeslaw]] to check the domain laws in $R/P$. Indeed $\bar 1 \ne \bar 0$ because $1 \notin P$, and if $\bar u \bar v = \bar 0$ then $uv \in P$, so $u \in P$ or $v \in P$, that is, $\bar u = \bar 0$ or $\bar v = \bar 0$. Reduction preserves products by [[ring.content.maps]], and $\bar a_i = \bar 0$ for $i < n$. Hence
+  Suppose, for a contradiction, that $f = gh$ with $\deg g < n$ and $\deg h < n$. Write $\bar u$ for the class of $u \in R$ in $R/P$, and $\bar g$ for the polynomial obtained from $g$ by reducing each coefficient.
+
+  *Step 1.* The reduction has just one term over a domain. The ring $R/P$ is an integral domain. Indeed, by [[ring.spec.prime]] and [[ring.forced.classeslaw]], $\bar 1 \ne \bar 0$ because $1 \notin P$, and if $\bar u \bar v = \bar 0$ then $uv \in P$, so $u \in P$ or $v \in P$, that is, $\bar u = \bar 0$ or $\bar v = \bar 0$. Reduction preserves products by [[ring.content.maps]], and $\bar a_i = \bar 0$ for $i < n$. Hence
   $$\bar g \, \bar h = \bar f = \bar a_n x^n, \qquad \bar a_n \ne \bar 0.$$
   In particular $\bar g$ and $\bar h$ are not zero.
 

@@ -1,0 +1,28 @@
+id: x.ring.ideals.without-one
+kind: problem
+cluster: ring-ideals
+status: draft
+title: Ideals and subrings without an identity requirement
+gist: Compare the two closure tests when neither ring needs an identity.
+body: Suppose rings need not have an identity and subrings need only be additive subgroups closed under multiplication.
+  What does being an ideal imply about being a subring? Explain which part of the argument changes when subrings
+  must contain the ambient identity.
+requires:
+- atom: ring.seq.conventions
+  capability: read
+  reason: Compare the weakest and the ambient identity conventions.
+- atom: ring.split.ideals
+  capability: read
+  reason: Track which factor may be chosen outside the ideal.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+exercises:
+- atom: ring.seq.conventions
+  capability: apply
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

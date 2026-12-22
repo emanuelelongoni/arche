@@ -1,0 +1,32 @@
+id: ring.characteristic.calculations
+kind: example
+cluster: ring-identities
+status: draft
+title: Multiples in three rings
+gist: Repeated addition acts on coefficients or entries and can even erase all of them.
+body: |-
+  In $\mathbb Z[X]$, adding three copies of $X^2-2X+4$ gives $3X^2-6X+12$ because coefficients add separately.
+
+  In $M_3(\mathbb Z)$ the same rule works entry by entry. Doubling gives
+  $$2\begin{pmatrix}1&0&-2\\3&5&1\\0&-1&4\end{pmatrix}=\begin{pmatrix}2&0&-4\\6&10&2\\0&-2&8\end{pmatrix}.$$
+
+  In $\mathbb Z/m$ for $m\ge1$, adding $m$ copies of any class $[a]$ gives $[ma]=[0]$ because $m$ divides $ma$.
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read polynomial addition coefficient by coefficient.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Recognise a multiple of the modulus as the zero class.
+- atom: ring.characteristic.multiples
+  capability: recognise
+  reason: Interpret the scalars as counts of copies in each ring.
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.illustrations
+  scope: Three copies of the displayed polynomial, twice the displayed matrix, and the modulus acting on an
+    arbitrary residue.

@@ -382,3 +382,4 @@ import Arche.Lessons.Rings.IdealLattice
 import Arche.Lessons.Rings.GaussTransfer
 import Arche.Lessons.Rings.TransferExamples
 import Arche.Lessons.Rings.MaximalIdeals
+import Arche.Lessons.Rings.PrincipalExamples

@@ -7,7 +7,11 @@ gist: A quotient can be described by chosen names, by names read up to equivalen
 body: |-
   An equivalence relation in the sense of [[grp.order.equivalence-relation]] partitions its set by [[grp.order.equivalence-and-partition]]. Consider the block of the integer pair $(2,3)$ under cross multiplication.
 
-  **Choose a representative.** For integers one can divide out the greatest common divisor and choose the sign that makes the denominator positive. By [[ring.fractions.reduced]], a further coprime name must be a multiple by $1$ or $-1$, and the sign rule leaves just $(2,3)$. An input such as $(6,9)$ must first be normalised. A general domain need not provide such a reduction procedure.
+  **Choose a representative.** For integers one can divide out the greatest common divisor and choose the sign that makes the denominator positive. By [[ring.fractions.reduced]], a further coprime name must be a multiple by $1$ or $-1$, and the sign rule leaves just $(2,3)$. An input such as $(6,9)$ must first be normalised. In another domain even cancelling every common nonunit can leave more than one name up to units.
+
+  For example, take $D=\{a+2bi:a,b\in\mathbb Z\}$ inside the complex numbers. It contains $1$, is closed under differences and has products $(ac-4bd)+2(ad+bc)i$, so is a domain. In its fraction field
+  $$\frac{2i}{2}=\frac{-2}{2i}$$
+  since both cross products are $-4$. By [[ring.residues.gaussian-norm]] the norm $a^2+4b^2$ is multiplicative. The only elements of norm $1$ are $\pm1$, and every other nonzero element has norm at least $4$. A unit must have norm $1$ because its norm times that of its inverse is $1$. A nonunit dividing both $2$ and $2i$ would have norm $4$, forcing both complementary factors to have norm $1$. But $2i$ is neither $2$ nor $-2$. Thus neither pair admits further cancellation, and multiplying by a unit cannot turn one pair into the other.
 
   **Allow many names.** Keep both $(2,3)$ and $(6,9)$ and agree to treat them as equal in calculations. Each proposed operation must then give equal results on equal names. The numerator rule in [[ring.fractions.numerator.witness]] fails this test.
 
@@ -17,6 +21,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Bound common divisors of the two entries by their multiplicative squared lengths.
 - atom: grp.order.equivalence-relation
   capability: read
   reason: Specify the relation whose related names are to count as equal.

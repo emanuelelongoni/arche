@@ -14,12 +14,17 @@ source:
 references:
 - arche.forced.half
 requires:
+- atom: ring.fractions.choices
+  capability: read
+  reason: Distinguish choosing a preferred pair from checking all names of the same rational.
 - atom: ring.forced.clocklaw
   capability: read
   reason: Test the marks and the demand to preserve sums, products and 1.
 exercises:
 - atom: ring.forced.clocklaw
   capability: apply
-cue: named
+- atom: ring.fractions.choices
+  capability: apply
+cue: hinted
 difficulty:
 - idea

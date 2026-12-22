@@ -12,9 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The smallest containing field consists of the quotients of Gaussian integers. Integer coordinates are closed under subtraction. They remain integral under multiplication because
-  $$(a+bi)(c+di)=(ac-bd)+(ad+bc)i.$$
-  The set contains $1$ and has no zero divisors as a subring of $\mathbb C$. Thus [[ring.fractions.smallest]] applies to the inclusion. It gives the asserted description and an isomorphism from the abstract fraction field onto this subfield by complex division, fixing $\mathbb Z[i]$.
+  *Step 1.* The smallest containing field consists of the quotients of Gaussian integers. By [[ring.residues.gaussian-norm]], $\mathbb Z[i]$ is a commutative ring. It contains $1$ and has no zero divisors since its multiplication is that of $\mathbb C$. Thus [[ring.fractions.smallest]] applies to the inclusion. It gives the asserted description and an isomorphism from the abstract fraction field onto this subfield by complex division, fixing $\mathbb Z[i]$.
 
   *Step 2.* Every Gaussian quotient has rational coordinates. If $c+di\ne0$ then $c,d$ are not both zero, so $c^2+d^2>0$. Multiplying both entries by $c-di$ gives
   $$\frac{a+bi}{c+di}=\frac{ac+bd}{c^2+d^2}+\frac{bc-ad}{c^2+d^2}i.$$
@@ -24,12 +22,15 @@ body: |-
   $$\frac rm+\frac sn i=\frac{rn+ms\,i}{mn}.$$
   The numerator is a Gaussian integer and the denominator is a nonzero ordinary integer, hence also a Gaussian integer. For example, $2/3+(1/4)i=(8+3i)/12$.
 
-  *Step 4.* The fraction field is identified with $\mathbb Q[i]$ over $\mathbb Z[i]$. The two inclusions show that the quotient image is exactly the set of numbers with rational coordinates. The isomorphism onto this image therefore makes that set the smallest subfield containing the Gaussian integers. $\blacksquare$
+  *Step 4.* The fraction field is identified with $\mathbb Q[i]$ over $\mathbb Z[i]$. The two inclusions show that the quotient image is exactly the set of numbers with rational coordinates. Step 1 gives minimality of this very image among subfields containing $\mathbb Z[i]$. Thus complex division gives an isomorphism onto $\mathbb Q[i]$ fixing $\mathbb Z[i]$. $\blacksquare$
 source:
   path: library/evidence/fraction-construction.md
   original: true
 references: []
 requires:
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Use closure of the Gaussian integers under addition, negatives and multiplication inside the complex field.
 - atom: ring.fractions.smallest
   capability: apply
   reason: Realise the smallest subfield by quotients under the inclusion into the complex numbers.

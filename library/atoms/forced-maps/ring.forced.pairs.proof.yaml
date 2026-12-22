@@ -19,9 +19,9 @@ body: |-
   $$d(af) = (ad)f = (bc)f = b(cf) = b(de) = d(be).$$
   The first equation changes $ad$ into $bc$, and the second changes $cf$ into $de$.
 
-  *Step 4.* Cancelling $d$ proves transitivity. Subtracting the two sides of the last equality gives $d(af - be) = 0$. Here $d \ne 0$, because $d$ is the second entry of the pair $(c, d)$. In a domain a product of two nonzero elements is nonzero, so $af - be = 0$. Hence $af = be$, which says $(a, b) \sim (e, f)$.
+  *Step 4.* Cancelling $d$ proves transitivity. Subtracting the two sides of the last equality gives $d(af - be) = 0$. Here $d \ne 0$, because $d$ is the second entry of the pair $(c, d)$. By [[ring.forced.domain]], a product of two nonzero elements is nonzero, so $af - be = 0$. Hence $af = be$, which says $(a, b) \sim (e, f)$. Together with reflexivity and symmetry, this proves part 1 by [[grp.order.equivalence-relation]].
 
-  *Step 5.* Equality of classes is equivalent to equality of cross products. For an equivalence relation, two elements are related exactly when their classes are equal, by [[grp.order.classes-equal-or-disjoint]]. For $\sim$ this reads $a/b = c/d$ if and only if $ad = bc$. $\blacksquare$
+  *Step 5.* Equality of classes is equivalent to equality of cross products. For an equivalence relation, two elements are related exactly when their classes are equal, by [[grp.order.classes-equal-or-disjoint]]. For $\sim$ this reads $a/b = c/d$ if and only if $ad = bc$, proving part 2. $\blacksquare$
 
   *Where the hypotheses enter*
 
@@ -49,7 +49,7 @@ lean:
   path: lean/Arche/Lessons/Rings/FractionPairs.lean
   declaration: Arche.Lessons.Rings.FractionPairs.fraction_pairs
   scope: fraction_pairs establishes equivalence and equality of classes. carry and cancel handle the middle
-    denominator. classes_equal proves the class criterion directly.
+    denominator. classes_equal proves the class criterion directly. equivalence_without_one_ne_zero checks equivalence without assuming a nontrivial ring.
 steps:
 - id: reflexive
   output: Each pair is related to itself.

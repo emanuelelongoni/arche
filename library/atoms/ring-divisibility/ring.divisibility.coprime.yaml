@@ -1,0 +1,16 @@
+id: ring.divisibility.coprime
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: Relative primality by a single combination
+gist: One equation certifies that a list has no common positive divisor larger than one.
+body: Let $a_1,\ldots,a_m$ be any finite list of integers. It is relatively prime exactly when there are
+  integers $x_i$ with $\sum_i x_i a_i=1$. The empty sum is zero.
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+requires:
+- atom: ring.coprime.lists
+  capability: state
+  reason: Apply the positive common divisor convention even for an empty list.

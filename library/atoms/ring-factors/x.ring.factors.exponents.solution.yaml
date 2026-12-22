@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For a base element $p=p_i$ we have $b=p^{f_i}x$ with $p\nmid x$. Here $x=v\prod_{j\ne i}p_j^{f_j}$. By [[ring.content.ufd]], $p$ is prime. It cannot divide a unit. If it divided the remaining product, repeated application of the prime test [[ring.content.criteria]] would make it divide some $p_j$ with $j\ne i$. Irreducibility of $p_j$ would then make it associate to $p$, excluded by [[ring.factors.base]].
+  *Step 1.* For a base element $p=p_i$ we have $b=p^{f_i}x$ with $p\nmid x$. Here $x=v\prod_{j\ne i}p_j^{f_j}$. By the quoted implication [[ring.content.ufd]], $p$ is prime. It cannot divide a unit. If it divided the remaining product, repeated application of the prime test [[ring.content.criteria]] would make it divide some $p_j$ with $j\ne i$. Irreducibility of $p_j$ would then make it associate to $p$, excluded by [[ring.factors.base]].
 
   *Step 2.* Divisibility is equivalent to all the stated inequalities. If $a\mid b$, then
   $$p^{e_i}\mid a=u\prod_j p_j^{e_j}\mid b=p^{f_i}x.$$
-  While both powers are positive, cancel $p\ne0$ from the equality with a quotient by [[ring.divisors.left]]. If $e_i>f_i$, this gives $p^{e_i-f_i}\mid x$, contradicting $p\nmid x$. Conversely the quotient $vu^{-1}\prod_j p_j^{f_j-e_j}$ works when every difference is nonnegative, because multiplication by $a$ cancels $u^{-1}$ and adds $e_j$ to each difference. This recovers [[ring.factors.exponent-order]].
+  While both exponents are positive, cancel $p\ne0$ from the equality with a quotient by [[ring.divisors.left]]. If $e_i>f_i$, this gives $p^{e_i-f_i}\mid x$, contradicting $p\nmid x$. Conversely the quotient $vu^{-1}\prod_j p_j^{f_j-e_j}$ works when every difference is nonnegative, because multiplication by $a$ cancels $u^{-1}$ and adds $e_j$ to each difference. This recovers [[ring.factors.exponent-order]].
 
   *Step 3.* The minimum gives a gcd and the maximum an lcm. The minimum lies below both exponents and above every common lower bound, giving the gcd by [[ring.factors.exponent-gcd]]. Dually the maximum is above both and below every common upper bound, giving the lcm by [[ring.factors.exponent-lcm]]. These tests allow extra classes by padding with zeros, and the proposed lcm divides the zero multiple as well.
 
@@ -97,3 +97,6 @@ lean:
   scope: Combines repeated cancellation in strip with the exact residual power in residual, both extrema and
     the finite representative equivalence for all nonzero pairs.
 solves: x.ring.factors.exponents
+annotations:
+  quoted:
+  - Every irreducible in a UFD is prime. The proof of ring.content.ufd is ring.content.ufd.proof.

@@ -377,3 +377,4 @@ import Arche.Lessons.Rings.IntegerDivisibility
 import Arche.Lessons.Rings.Subrings
 import Arche.Lessons.Rings.Characteristic
 import Arche.Lessons.Rings.BasicIdeals
+import Arche.Lessons.Rings.FactorPowers

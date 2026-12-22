@@ -637,3 +637,11 @@ import Arche.Lessons.Reciprocity.Spheres
 import Arche.Lessons.SingularValues.Consequences
 import Arche.Lessons.SingularValues.Existence
 import Arche.Lessons.SingularValues.PseudoInverse
+import Arche.Lessons.Reciprocity.Cards
+import Arche.Lessons.Reciprocity.Jacobi
+import Arche.Lessons.Reciprocity.LatticePoints
+import Arche.Lessons.Reciprocity.LeastNonresidue
+import Arche.Lessons.Reciprocity.LocalGlobal
+import Arche.Lessons.Reciprocity.SmallPrimes
+import Arche.Lessons.Reciprocity.TwoHalves
+import Arche.Lessons.Reciprocity.TwoProblems

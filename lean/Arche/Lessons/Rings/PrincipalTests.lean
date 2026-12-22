@@ -183,11 +183,65 @@ theorem three : u*v = 3*7 ∧ u*v = 21 ∧ (3:Q) ∣ u*v ∧
   have d : (3:Q) ∣ u*v := ⟨7,by decide⟩
   exact ⟨by decide,by decide,d,hu,hv,fun p => (p.dvd_or_dvd d).elim hu hv⟩
 
+
 theorem unitClass (a b : R) : J a = J b ↔ ∃ u : R, IsUnit u ∧ b=u*a := by
-  rw [Ideal.span_singleton_eq_span_singleton]
+  rw [le_antisymm_iff,← divides,← divides]
   constructor
-  · rintro ⟨u,h⟩
-    exact ⟨u,u.isUnit,by rw [mul_comm,h]⟩
-  · rintro ⟨u,hu,rfl⟩
-    exact ⟨hu.unit,mul_comm _ _⟩
+  · rintro ⟨⟨w,hw⟩,⟨r,hr⟩⟩
+    by_cases hz : a = 0
+    · exact ⟨1,isUnit_one,by rw [hr,hz,zero_mul,one_mul]⟩
+    have e : r*w=1 := mul_left_cancel₀ hz (by rw [← mul_assoc,← hr,← hw,mul_one])
+    exact ⟨r,isUnit_iff_exists_inv.mpr ⟨w,e⟩,hr.trans (mul_comm _ _)⟩
+  · rintro ⟨r,hu,rfl⟩
+    obtain ⟨w,hw⟩ := hu.exists_right_inv
+    exact ⟨⟨w,by rw [mul_comm r a,mul_assoc,hw,mul_one]⟩,dvd_mul_left _ _⟩
+
+omit [IsDomain R] in
+theorem divisorTests (a b : R) :
+    (a ∣ b ↔ J b ≤ J a) ∧ ((a ∣ b ∧ J a ≠ J b) ↔ J b < J a) := by
+  rw [divides,lt_iff_le_and_ne,ne_comm (a:=J a)]
+  simp
+
+theorem classTests (a b : R) :
+    Equivalence (fun x y : R => J x = J y) ∧
+    (J a = J b ↔ ∃ u : R, IsUnit u ∧ b=u*a) ∧
+    (J (0:R) = J b ↔ b = 0) ∧
+    (∀ x y : ℤ, J x = J y ↔ y=x ∨ y= -x) ∧ ∀ x : ℤ, x = -x ↔ x=0 := by
+  refine ⟨classes,unitClass a b,?_,intClass,fun x => by omega⟩
+  rw [unitClass]
+  exact ⟨by rintro ⟨r,_,e⟩; simpa using e,by rintro rfl; exact ⟨1,isUnit_one,(mul_zero _).symm⟩⟩
+
+theorem maximalTest (a : R) :
+    (Irreducible a ↔ J a ≠ ⊥ ∧ J a ≠ ⊤ ∧ ∀ s : R, J a ≤ J s → J s ≠ ⊤ → J a = J s) ∧
+    ∀ {F : Type*} [Field F] (x : F), ¬ Irreducible x :=
+  ⟨principalMax a, fun {_} _ x => noField x⟩
+
+theorem byDivisibility {p : R} (h : Prime p) : Irreducible p := by
+  have other {b c : R} (e : p=b*c) (d : p ∣ b) : IsUnit c := by
+    obtain ⟨r,rfl⟩ := d
+    have k : p*(1-r*c)=0 := by rw [mul_sub,mul_one,← mul_assoc,← e,sub_self]
+    have w := sub_eq_zero.mp ((mul_eq_zero.mp k).resolve_left h.ne_zero)
+    exact isUnit_iff_exists_inv.mpr ⟨r,(mul_comm c r).trans w.symm⟩
+  refine ⟨h.not_isUnit,fun b c e => ?_⟩
+  rcases h.dvd_or_dvd (show p ∣ b*c from dvd_of_eq e) with d|d
+  · exact Or.inr (other e d)
+  · exact Or.inl (other (e.trans (mul_comm b c)) d)
+
+theorem normTests (x y : Q) :
+    IsDomain Q ∧ x.norm = x.re^2+5*x.im^2 ∧
+    (x*y).norm = x.norm*y.norm ∧ (x.norm=0 ↔ x=0) ∧ 0 ≤ x.norm ∧
+    (x.norm=1 ↔ x=1 ∨ x= -1) ∧ (IsUnit x ↔ x=1 ∨ x= -1) := by
+  refine ⟨inferInstance,?_,(norm x y).1,(norm x y).2.1,(norm x y).2.2,?_,units x⟩
+  · rw [Zsqrtd.norm_def]; ring
+  · exact ⟨fun h => normLow x (Or.inl h),by rintro (rfl|rfl) <;> decide⟩
+
+theorem factorizations : u*v = 3*7 ∧ u*v = 21 ∧
+    Irreducible (3:Q) ∧ Irreducible (7:Q) ∧ Irreducible u ∧ Irreducible v ∧
+    ([3,7,u,v] : List Q).Pairwise (fun a b => ¬ Associated a b) :=
+  ⟨three.1,three.2.1,fourAtoms⟩
+
+theorem witness : IsDomain Q ∧ (1:Q) ≠ 0 ∧ Irreducible (3:Q) ∧
+    u*v = 3*7 ∧ u*v = 21 ∧ (3:Q) ∣ u*v ∧
+    ¬ (3:Q) ∣ u ∧ ¬ (3:Q) ∣ v ∧ ¬ Prime (3:Q) :=
+  ⟨inferInstance,one_ne_zero,fourAtoms.1,three⟩
 end Arche.PrincipalTests

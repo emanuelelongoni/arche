@@ -166,5 +166,34 @@ theorem warmup :
 
 theorem noPrime (f : S) : ¬ Prime f := fun h => noIrreducible f h.irreducible
 
+theorem clearing :
+    (∀ n : ℕ, n ≠ 0 → Function.Injective (sub (n:ℚ≥0)⁻¹)) ∧
+    (∀ f g : S, ∃ n : ℕ, n ≠ 0 ∧ ∃ p t, sub (n:ℚ≥0)⁻¹ p = f ∧ sub (n:ℚ≥0)⁻¹ t = g) ∧
+    IsDomain S ∧ (∀ f g : S, f*g=0 → f=0 ∨ g=0) ∧
+    ∀ f : S, IsUnit f ↔ ∃ a : ℂ, a ≠ 0 ∧ f = const a := by
+  refine ⟨fun n hn => inj (inv_ne_zero (by exact_mod_cast hn)),?_,inferInstance,productZero,units⟩
+  intro f g
+  let s := f.coeff.support ∪ g.coeff.support
+  let n := s.lcm NNRat.den
+  have hn : n ≠ 0 := Finset.lcm_ne_zero_iff.mpr fun q _ => q.den_pos.ne'
+  obtain ⟨p,hp⟩ := clearDen f n hn (fun q h => Finset.dvd_lcm (Finset.mem_union_left _ h))
+  obtain ⟨t,ht⟩ := clearDen g n hn (fun q h => Finset.dvd_lcm (Finset.mem_union_right _ h))
+  exact ⟨n,hn,p,t,hp,ht⟩
+
+theorem splitting (f : S) :
+    ¬ Irreducible f ∧ ¬ Prime f ∧
+    (f ≠ 0 → ¬ IsUnit f → ∃ a b : S, ¬ IsUnit a ∧ ¬ IsUnit b ∧ f=a*b) ∧
+    ∀ (a : ℂ) (q : ℚ≥0), q ≠ 0 →
+      AddMonoidAlgebra.single q a = const a*v (q/2)*v (q/2) ∧
+      ¬ IsUnit (const a*v (q/2)) ∧ ¬ IsUnit (v (q/2)) := by
+  classical
+  refine ⟨noIrreducible f,noPrime f,?_,monomialSplit⟩
+  intro _ hu
+  by_contra h
+  apply noIrreducible f
+  refine ⟨hu,fun a b e => ?_⟩
+  by_contra! h'
+  exact h ⟨a,b,h'.1,h'.2,e⟩
+
 end
 end Arche.RationalExponents

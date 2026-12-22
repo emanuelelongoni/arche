@@ -1,0 +1,46 @@
+id: ring.splitting.irreducible
+kind: statement
+cluster: ring-splitting
+status: draft
+title: The common-root test for an irreducible polynomial
+gist: An irreducible polynomial shares a root with a second polynomial in some extension exactly when
+  it divides that polynomial.
+body: |-
+  Let $F$ be a field [[ring.witt.field]] and $f,g\in F[X]$ with $f$ irreducible [[ring.content.criteria]]. The following conditions are equivalent.
+  - $f$ divides $g$ in $F[X]$ [[ring.factors.associates]].
+  - In some extension of $F$ [[fld.tower.extension]], $f$ and $g$ have a common root [[ring.reduction.root]].
+  - In some extension of $F$ they have a common divisor of positive degree [[ring.content.polynomials]].
+
+  If $g$ too is irreducible and $f,g$ are not associates [[ring.factors.associates]], they are relatively prime [[ring.splitting.common]] and have no common root in any extension.
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 21
+  last: 21
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Work over the original coefficient field for divisibility.
+- atom: ring.content.criteria
+  capability: read
+  reason: Use the condition on factorizations of a nonzero nonunit.
+- atom: ring.factors.associates
+  capability: read
+  reason: Compare divisibility with equality up to a unit.
+- atom: fld.tower.extension
+  capability: read
+  reason: Allow the root or divisor to appear only after field extension.
+- atom: ring.reduction.root
+  capability: read
+  reason: Require the same zero for the two polynomials.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Exclude common divisors of degree zero.
+- atom: ring.splitting.common
+  capability: read
+  reason: Read relative primality as the requirement that every common divisor be a unit.
+relations:
+- target: geo.vanish.minimal
+  relation: illuminates
+  reason: When the irreducible divisor is monic, a root identifies it as the minimal polynomial.

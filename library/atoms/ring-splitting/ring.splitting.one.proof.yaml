@@ -1,0 +1,82 @@
+id: ring.splitting.one.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: A root lowers the remaining degree
+gist: Removing one linear factor lowers the degree and lets induction continue over the enlarged field.
+body: |-
+  *The idea*
+
+  A root in an extension only accounts for one factor. The cofactor may have coefficients outside the original field, so the induction must allow a different coefficient field at each stage.
+
+  *The argument*
+
+  *Step 1.* One can write $p=(X-a)q$ in a field where $\deg q=n-1$. Induct on the degree for all fields simultaneously, allowing nonzero constants as the starting case. A constant is its own scalar times the empty product. For $n>0$ assume that every nonzero polynomial of degree less than $n$ over any field splits over an extension of that field. Now [[ring.splitting.root]] gives $a$ in an extension $E$ with $p(a)=0$. Coefficient inclusion is injective [[fld.choices.embedding]], so $p$ still has degree $n$. The factor theorem [[geo.vanish.factor]] gives $p=(X-a)q$ there. Since $p\ne0$, both factors are nonzero. The quoted degree law in [[ring.content.polynomials]] yields
+  $$n=1+\deg q.$$
+  The leading coefficient of $q$ is that of $p$, since the term of degree $n$ comes from $Xq$.
+
+  *Step 2.* A further extension splits $p$ into $n$ linear factors and its leading coefficient. By induction $q$ splits over some $L$ extending $E$. Field inclusions compose by [[fld.tower.extension]], so $L$ contains $F$ and $a$. Multiplication by $X-a$ gives the required factorisation [[fld.choices.splitting]]. The argument never discards a repeated factor. If $a$ is also a root of $q$, another copy of $X-a$ can occur. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 22
+  last: 22
+references: []
+requires:
+- atom: ring.splitting.root
+  capability: apply
+  reason: Obtain the first root in an extension of the current coefficient field.
+- atom: fld.choices.embedding
+  capability: apply
+  reason: Keep the leading coefficient nonzero when enlarging the field.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Divide off the linear factor of the known root.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Subtract one from the degree after removing the nonzero linear factor.
+- atom: fld.tower.extension
+  capability: apply
+  reason: Compose the two field inclusions without moving the first root.
+- atom: fld.choices.splitting
+  capability: apply
+  reason: Read the restored product as a splitting, including repetitions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Remove a linear factor
+  output: One can write $p=(X-a)q$ in a field where $\deg q=n-1$.
+  after: []
+- id: s2
+  title: Keep the earlier factor
+  output: A further extension splits $p$ into $n$ linear factors and its leading coefficient.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/SplitTower.lean
+  declaration: Arche.RootCopy.splitOne
+  scope: splitCore uses strong induction over all fields of the same universe, root, dvd_iff_isRoot, natDegree_map,
+    natDegree_mul and Splits.mul. splitOne supplies the product, its exact factor count and the mapped
+    leading coefficient by Splits.eq_prod_roots, natDegree_eq_card_roots and leadingCoeff_map_of_injective.
+proves: ring.splitting.one
+hypotheses:
+- hypothesis: The coefficients lie in a field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The degree is positive.
+  used_in:
+  - s1
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Apply induction to the strictly smaller degree over the newly enlarged field.
+  span:
+  - s1
+  - s2
+annotations:
+  quoted:
+  - Degrees add for nonzero polynomial products over a field.

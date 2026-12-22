@@ -1,0 +1,95 @@
+id: ring.splitting.irreducible.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Which common divisor can matter?
+gist: An irreducible polynomial that fails to divide a second polynomial remains relatively prime to it
+  after every field extension.
+body: |-
+  *The idea*
+
+  An irreducible polynomial may become reducible over a larger field. The key is to test divisibility over the original field before examining any of those new factors. There, a nonunit divisor of $f$ can differ from $f$ only by a unit.
+
+  *The argument*
+
+  *Step 1.* If $f$ does not divide $g$, the two polynomials are relatively prime. Suppose $f=tw$ where $t$ also divides $g$. If $t$ is a nonunit then $w$ is a unit by [[ring.content.criteria]]. Thus $t$ is an associate of $f$ by [[ring.factors.associates]], so $f$ divides $g$ after all. Every common divisor must therefore be a unit.
+
+  *Step 2.* A common root or a common divisor of positive degree in any extension forces $f\mid g$. If $f$ does not divide $g$, [[ring.splitting.common]] excludes a common root. For the factor test, use the quoted Bézout identity $uf+vg=1$ over $F$. The identity still holds in the extension by the quoted coefficient inclusion laws. A common divisor there divides both terms [[ring.factors.associates]], so it divides their sum $1$ and is a unit. By [[ring.content.units]] no such divisor has positive degree.
+
+  *Step 3.* If $f\mid g$, both extension tests hold. The irreducible $f$ has positive degree, since it is a nonzero nonunit over a field [[ring.content.units]]. It already supplies the common divisor over $F$. By [[ring.splitting.root]] it has a root $a$ in some extension. Writing $g=fh$ gives $g(a)=f(a)h(a)=0$ by substitution [[ring.reduction.root]]. This includes $g=0$.
+
+  *Step 4.* Nonassociate irreducibles are relatively prime and have no common root. If $g=fh$ with $g$ irreducible, the nonunit $f$ forces $h$ to be a unit by [[ring.content.criteria]]. That would make $f,g$ associates. Hence $f$ cannot divide $g$, so the relative primality and common-root conclusions apply. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 20
+  last: 20
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: Force the cofactor to be a unit in either irreducible factorisation.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Replace a divisor by its associate without changing the multiples.
+- atom: ring.splitting.common
+  capability: apply
+  reason: Exclude a common root when the two inputs are relatively prime.
+- atom: ring.content.units
+  capability: apply
+  reason: Distinguish a positive-degree common divisor from a unit.
+- atom: ring.splitting.root
+  capability: apply
+  reason: Choose a root of the irreducible divisor when it divides the second input.
+- atom: ring.reduction.root
+  capability: apply
+  reason: Pass from a root of the divisor to vanishing of the multiple in the same extension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test divisibility at home
+  output: If $f$ does not divide $g$, the two polynomials are relatively prime.
+  after: []
+- id: s2
+  title: Compare the two extension tests
+  output: A common root or a common divisor of positive degree in any extension forces $f\mid g$.
+  after:
+  - s1
+- id: s3
+  title: Produce both witnesses
+  output: If $f\mid g$, both extension tests hold.
+  after: []
+- id: s4
+  title: Compare two irreducibles
+  output: Nonassociate irreducibles are relatively prime and have no common root.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/SplitTower.lean
+  declaration: Arche.RootCopy.irreducibleTest
+  scope: Uses Irreducible.isRelPrime_iff_not_dvd, common, the polynomial Bézout identity and its image,
+    root and Irreducible.isUnit_or_isUnit. Includes the original-field factor witness and exclusion for
+    nonassociates.
+proves: ring.splitting.irreducible
+hypotheses:
+- hypothesis: The coefficients form a field.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The polynomial f is irreducible.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: The second polynomial is also irreducible and not an associate of the first.
+  used_in:
+  - s4
+annotations:
+  quoted:
+  - Bézout identity over a field and preservation of sums and products by coefficient inclusion and evaluation.

@@ -443,3 +443,7 @@ import Arche.Lessons.Rings.FractionContent
 import Arche.Lessons.Rings.ContentExamples
 import Arche.Lessons.Rings.GaussTransfer
 import Arche.Lessons.Rings.TransferExamples
+import Arche.Lessons.Rings.RootCopy
+import Arche.Lessons.Rings.SplitTower
+import Arche.Lessons.Rings.RootExamples
+import Arche.Lessons.Rings.SplitCalculations

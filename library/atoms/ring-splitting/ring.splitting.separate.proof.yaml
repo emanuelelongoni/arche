@@ -1,0 +1,77 @@
+id: ring.splitting.separate.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Positive quadratics with a linear difference
+gist: The two real quadratics are irreducible by positivity and cannot be associates because their difference
+  is linear.
+body: |-
+  *The idea*
+
+  Positivity on the real line says nothing directly about sharing a complex root. It does certify irreducibility for quadratics. That reduces the remaining test to a comparison made entirely over the reals.
+
+  *The argument*
+
+  *Step 1.* Both quadratics are irreducible over the reals. By [[lin.turn.fields]] a real square is nonnegative. For real $t$ we have
+  $$p(t)=2t^2+1\ge1,\qquad q(t)=2(t+1/2)^2+1/2\ge1/2.$$
+  Neither has a real root. Since each has degree two, [[ring.reduction.quadratic]] proves irreducibility.
+
+  *Step 2.* The polynomials are not associates. Otherwise $p$ would divide $q$ by [[ring.factors.associates]], hence would divide $q-p=2X$. By the quoted degree law for nonzero products [[ring.content.polynomials]] this would imply $2\le1$.
+
+  *Step 3.* No extension contains a root of both quadratics. Apply [[ring.splitting.irreducible]] to the nonassociate irreducibles. The complex numbers are among those extensions by [[fld.choices.real-facts]], so this excludes simultaneous complex roots. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 30
+  last: 30
+references: []
+requires:
+- atom: lin.turn.fields
+  capability: apply
+  reason: Bound the two real squares below by zero.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Test both quadratics by absence of real roots.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Use divisibility implied by association.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Compare the degrees of the quadratic and the nonzero linear difference.
+- atom: ring.splitting.irreducible
+  capability: apply
+  reason: Exclude common roots of the two nonassociate irreducibles.
+- atom: fld.choices.real-facts
+  capability: apply
+  reason: Specialise the exclusion to the complex extension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test real roots
+  output: Both quadratics are irreducible over the reals.
+  after: []
+- id: s2
+  title: Compare the degrees
+  output: The polynomials are not associates.
+  after: []
+- id: s3
+  title: Exclude common roots
+  output: No extension contains a root of both quadratics.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RootExamples.lean
+  declaration: Arche.RootCopy.separate
+  scope: Uses positivity and irreducible_iff_roots_eq_zero_of_degree_le_three. Uses natDegree_le_of_dvd
+    on the difference, irreducibleTest on the pair, and exclude for the complex inclusion.
+proves: ring.splitting.separate
+annotations:
+  quoted:
+  - A divisor of a nonzero polynomial over a field has degree at most that of the polynomial.
+  - Quadratic irreducibility over a field is equivalent to having no root there, as quoted in the linked
+    root criterion.

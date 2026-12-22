@@ -1,0 +1,36 @@
+id: ring.splitting.common
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Relative primality and roots in extensions
+gist: Two polynomials over a field are relatively prime exactly when no field extension contains a root
+  of both.
+body: Let $F$ be a field [[ring.witt.field]] and $f,g\in F[X]$. We use the quoted relative primality criterion
+  that every common divisor [[ring.factors.associates]] is a unit [[ring.content.criteria]]. This holds
+  if and only if no extension $E$ of $F$ [[fld.tower.extension]] contains an $a\in E$ for which $f(a)=g(a)=0$,
+  after including the coefficients. Such an $a$ would be a common root [[ring.reduction.root]].
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 8
+  last: 8
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Specify the common coefficient field from which all extensions are taken.
+- atom: ring.factors.associates
+  capability: read
+  reason: Use divisibility of both inputs.
+- atom: ring.content.criteria
+  capability: read
+  reason: Require that every common divisor be invertible.
+- atom: fld.tower.extension
+  capability: read
+  reason: Quantify over all larger fields, including F.
+- atom: ring.reduction.root
+  capability: read
+  reason: Interpret both vanishing conditions at the same element.
+annotations:
+  quoted:
+  - Relative primality in a polynomial ring over a field means that all common divisors are units.

@@ -1,0 +1,70 @@
+id: ring.splitting.complex.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Isolating a complex linear factor
+gist: A real polynomial of degree at least two splits over the complex numbers with a nonconstant cofactor
+  after one linear factor is removed.
+body: |-
+  *The idea*
+
+  A linear polynomial already splits and can still be irreducible. The degree bound matters when separating the first linear factor from the remaining product.
+
+  *The argument*
+
+  *Step 1.* The complex polynomial splits and retains its degree. The inclusion preserves a nonzero leading coefficient by [[fld.choices.embedding]]. The quoted algebraic closedness of $\mathbb C$ in [[fld.choices.real-facts]] now gives a splitting in the sense of [[fld.choices.splitting]].
+
+  *Step 2.* The polynomial is reducible over $\mathbb C$. At degree $n\ge2$ write $p=(X-a_1)\left(c\prod_{j=2}^n(X-a_j)\right)$ with $c\ne0$. The factors have degrees $1$ and $n-1$, since each linear term has leading coefficient $1$. Both degrees are positive, so neither factor is a unit [[ring.content.units]]. This gives reducibility by [[ring.content.criteria]]. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 9
+  last: 9
+references: []
+requires:
+- atom: fld.choices.embedding
+  capability: apply
+  reason: Preserve the leading coefficient in the inclusion.
+- atom: fld.choices.real-facts
+  capability: apply
+  reason: Invoke complex algebraic closedness.
+- atom: fld.choices.splitting
+  capability: apply
+  reason: Separate a single linear factor from a full splitting.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Conclude reducibility from a product with no unit factor.
+- atom: ring.content.units
+  capability: apply
+  reason: Recognise that the linear factor and its cofactor are both nonunits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Split over the larger field
+  output: The complex polynomial splits and retains its degree.
+  after: []
+- id: s2
+  title: Separate the first factor
+  output: The polynomial is reducible over $\mathbb C$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/RootExamples.lean
+  declaration: Arche.RootCopy.complexSplit
+  scope: IsAlgClosed.splits provides the splitting. Splits.exists_eval_eq_zero and dvd_iff_isRoot separate
+    a linear factor. natDegree_mul gives positive degree for the cofactor, so both factors are nonunits.
+proves: ring.splitting.complex
+hypotheses:
+- hypothesis: The given coefficients are real and are included in the complex field.
+  used_in:
+  - s1
+- hypothesis: The original degree is at least two.
+  used_in:
+  - s2
+annotations:
+  quoted:
+  - Algebraic closedness of the complex field.

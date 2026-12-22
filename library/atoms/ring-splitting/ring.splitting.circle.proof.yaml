@@ -1,0 +1,66 @@
+id: ring.splitting.circle.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Dividing after imposing a quadratic relation
+gist: The equation $a^2=-1$ makes the product of $1+a$ and $1-a$ the invertible scalar $2$.
+body: |-
+  *The idea*
+
+  In a quotient the variable class is an element that satisfies an equation. A fresh variable is needed to see the same equation as a polynomial factorisation.
+
+  *The argument*
+
+  *Step 1.* The quotient is a field and $a^2=-1$. For each real $t$, $t^2+1\ge1$ by [[lin.turn.fields]]. The degree-two root criterion [[ring.reduction.quadratic]] gives irreducibility. Hence [[ring.splitting.quotient]] gives the field and the relation
+  $$a^2+1=[X]^2+[1]=[X^2+1]=0.$$
+
+  *Step 2.* The inverse of $1+a$ is $(1-a)/2$. Use the relation to compute $(1+a)(1-a)=1-a^2=2$. The scalar $2$ remains nonzero because the real scalars embed by [[ring.splitting.quotient]]. Dividing both sides by $2$ gives the asserted inverse.
+
+  *Step 3.* Over the quotient the polynomial is a product of two linear factors. Since $T$ commutes with the coefficients, expansion gives $(T-a)(T+a)=T^2-a^2=T^2+1$. Thus the class $a$ and its negative give the two factors. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 5
+  last: 5
+references: []
+requires:
+- atom: lin.turn.fields
+  capability: apply
+  reason: Use positivity of a real square to exclude a real root.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Deduce irreducibility from the absence of real roots.
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: Obtain the quadratic relation and retain the nonzero scalar 2.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Make a root
+  output: The quotient is a field and $a^2=-1$.
+  after: []
+- id: s2
+  title: Compute an inverse
+  output: The inverse of $1+a$ is $(1-a)/2$.
+  after:
+  - s1
+- id: s3
+  title: Split the quadratic
+  output: Over the quotient the polynomial is a product of two linear factors.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/RootExamples.lean
+  declaration: Arche.RootCopy.circleExample
+  scope: Applies the degree-two root criterion to real positivity. In AdjoinRoot circle uses quotient
+    to prove the square relation, checks the scalar 2 survives, then proves the inverse identity and polynomial
+    factorisation.
+proves: ring.splitting.circle
+annotations:
+  quoted:
+  - Quadratic irreducibility over a field is equivalent to having no root there, as quoted in the linked
+    root criterion.

@@ -566,3 +566,6 @@ import Arche.Lessons.Dimension.Complements
 import Arche.Lessons.Dimension.Quotient
 import Arche.Lessons.Dimension.Sums
 import Arche.Lessons.Dimension.Unions
+import Arche.Lessons.Rank.Factorisation
+import Arche.Lessons.Rank.NormalForm
+import Arche.Lessons.Rank.RowColumn

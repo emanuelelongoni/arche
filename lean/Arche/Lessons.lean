@@ -630,3 +630,10 @@ import Arche.Lessons.Reciprocity.Zolotarev
 import Arche.Lessons.SingularValues.Gram
 import Arche.Lessons.SingularValues.Hadamard
 import Arche.Lessons.SingularValues.LeastSquares
+import Arche.Lessons.Reciprocity.EighthRoot
+import Arche.Lessons.Reciprocity.GaussSums
+import Arche.Lessons.Reciprocity.SphereProofs
+import Arche.Lessons.Reciprocity.Spheres
+import Arche.Lessons.SingularValues.Consequences
+import Arche.Lessons.SingularValues.Existence
+import Arche.Lessons.SingularValues.PseudoInverse

@@ -2,8 +2,9 @@ id: ring.chains.union
 kind: statement
 cluster: ideal-chains
 status: draft
-body: For an ascending sequence of two-sided ideals I₀ ⊆ I₁ ⊆ … in a ring, the union is a two-sided
-  ideal.
+title: Union of an ascending sequence of ideals
+gist: An increasing sequence of two-sided ideals has an ideal as its union.
+body: For an ascending sequence of two-sided ideals I₀ ⊆ I₁ ⊆ … in a ring, the union is a two-sided ideal.
 source:
   path: library/sources/R.p183-186.chains.json
   part: union
@@ -13,3 +14,7 @@ requires:
 - atom: ring.split.ideals
   capability: read
   reason: Read ideal membership, inclusion and the two-sided closure requirements.
+relations:
+- target: ring.ideals.chain
+  reason: The sequence is a nonempty chain, so its union is also its sum.
+  relation: specialises

@@ -1,0 +1,27 @@
+id: ring.artinian.product-associate
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Products of strongly associate rings
+gist: Finite products preserve the property that mutual divisors differ by a unit.
+body: Let $R_i$ be commutative rings with identity for $1\le i\le m$, where $m\ge0$. Suppose each is strongly
+  associate, so mutual divisors [[ring.factors.associates]] in $R_i$ differ by a unit [[ring.local]].
+  Then for $a,b$ dividing each other in $\prod_i R_i$ with coordinatewise operations there is a unit $u$
+  of the product with $b=ua$.
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 19
+  last: 19
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Require the same divisibility test on tuples and on entries.
+- atom: ring.local
+  capability: read
+  reason: Read the unit condition on each coordinate multiplier.
+annotations:
+  quoted:
+  - The terminology strongly associate is quoted from ring.factors.strongly-associate (#446), pending
+    integration.

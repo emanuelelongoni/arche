@@ -1,0 +1,29 @@
+id: ring.artinian.coprime
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Coprime powers of distinct maximal ideals
+gist: Powers of different maximal ideals are coprime even when their exponents differ.
+body: Let $R$ be a commutative ring with identity and $M,N$ distinct maximal ideals [[ring.maximal.definition]].
+  For all positive integers $k,l$, the powers [[ring.crt.ordered]] are coprime [[ring.crt.comaximal]],
+  namely $$M^k+N^l=R.$$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 8
+  last: 8
+references: []
+requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: Require two different maximal ideals before taking powers.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Read the two independently powered ideals.
+- atom: ring.crt.comaximal
+  capability: read
+  reason: State the sum condition for two independently chosen exponents.
+annotations:
+  quoted:
+  - The case k = l = 1 has a direct maximality proof in ring.artinian.comaximal (#449). Add reciprocal
+    links after integration.

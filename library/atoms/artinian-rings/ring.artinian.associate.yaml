@@ -1,0 +1,31 @@
+id: ring.artinian.associate
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Mutual divisibility in Artinian rings
+gist: Every commutative Artinian ring is strongly associate.
+body: Let $R$ be a commutative Artinian ring with identity [[ring.chains.conditions]]. For $a,b\in R$
+  dividing each other [[ring.factors.associates]], there exists a unit [[ring.local]] $u$ of $R$ with
+  $b=ua$. We call a ring with this property **strongly associate**.
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 6
+  last: 6
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Specify the chain condition sufficient for a unit multiplier.
+- atom: ring.factors.associates
+  capability: read
+  reason: Distinguish equality of principal ideals from the desired unit relation in an Artinian ring.
+- atom: ring.local
+  capability: read
+  reason: Require an inverse for the multiplier in the whole Artinian ring.
+annotations:
+  quoted:
+  - The terminology strongly associate is quoted from ring.factors.strongly-associate (#446), pending
+    integration.
+  - The general obstruction ring.factors.false-unit-multiple and ring.factors.false-unit-multiple.witness
+    (#446) await integration.

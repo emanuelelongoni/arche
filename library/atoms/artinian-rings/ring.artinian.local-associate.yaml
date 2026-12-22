@@ -1,0 +1,26 @@
+id: ring.artinian.local-associate
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Mutual divisibility in a local ring
+gist: Every commutative local ring is strongly associate.
+body: In any commutative local ring $R$ with identity [[ring.local]], if $a,b\in R$ divide each other
+  [[ring.factors.associates]], then $b=ua$ for some unit $u\in R$. We call a ring with this property **strongly
+  associate**. No chain condition is needed.
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 12
+  last: 12
+references: []
+requires:
+- atom: ring.local
+  capability: read
+  reason: Require locality while allowing arbitrary descending chains.
+- atom: ring.factors.associates
+  capability: read
+  reason: Read the divisibility hypothesis in a ring where cancellation may fail.
+annotations:
+  quoted:
+  - The terminology strongly associate is quoted from ring.factors.strongly-associate (#446), pending
+    integration.

@@ -501,12 +501,17 @@
         188
       ],
       "about": "Plan for commutative Artinian rings: nonunits are zero divisors, primes are maximal, the radical is nilpotent, finitely many maximal ideals, a product of local rings, strongly associate, Noetherian.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Plan for commutative Artinian rings: nonunits are zero divisors, primes are maximal, the radical is nilpotent, finitely many maximal ideals, a product of local rings, strongly associate, Noetherian.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.plan"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The introduction restricts to commutative rings, but items 5 and 6 say \"an Artinian ring\" and \"all Artinian rings\" without the word commutative."
+        "fault": "edge-case",
+        "where": "claim",
+        "corrected": [
+          "ring.artinian.plan"
+        ],
+        "note": "Items 5 and 6 inherit commutativity from the opening. The disjoint partition in item 1 requires a nonzero ring since 0=1 is a unit otherwise. Read “radial” in item 3 as “radical”."
       }
     },
     {
@@ -751,11 +756,25 @@
         191
       ],
       "about": "In a commutative Artinian local ring the maximal ideal is the set of nonunits, that is, zero and the zero divisors.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In a commutative Artinian local ring the maximal ideal is the set of nonunits, that is, zero and the zero divisors.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.local-divisors",
+        "ring.artinian.local-divisors.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.local-divisors.proof"
+        ],
+        "note": "Nonunits then partition, with units written R^× instead of R* and zero kept separate."
+      },
+      "print": {
+        "fault": "incomplete",
+        "where": "proof",
+        "corrected": [
+          "ring.artinian.local-divisors.proof"
+        ],
+        "note": "Before 7.20 read “in any Artinian ring” with the nonzero commutative hypotheses of the partition. In the zero ring 0 is a unit. The theorem itself assumes locality and commutativity and needs no correction."
       }
     },
     {
@@ -767,12 +786,19 @@
         191
       ],
       "about": "A commutative Artinian local ring is strongly associate.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A commutative Artinian local ring is strongly associate.",
+      "status": "stronger",
+      "atoms": [
+        "ring.artinian.local-associate",
+        "ring.artinian.local-associate.proof"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.local-associate.proof"
+        ],
+        "note": "Interchange r,s to write b=ra, a=sb. The same a(1−rs)=0 contradiction needs only r a nonunit and works in every commutative local ring."
+      },
+      "note": "Drop the Artinian condition."
     },
     {
       "ticket": 450,
@@ -783,15 +809,28 @@
         192
       ],
       "about": "A commutative Artinian ring is a finite direct product of commutative Artinian local rings, by the Chinese remainder theorem for powers of the maximal ideals.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A commutative Artinian ring is a finite direct product of commutative Artinian local rings, by the Chinese remainder theorem for powers of the maximal ideals.",
-      "print": {
-        "fault": "reported",
-        "note": "The zero ring has no maximal ideal, so it is covered only as the empty product; either allow that or assume the ring nonzero."
-      },
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.decomposition",
+        "ring.artinian.decomposition.proof",
+        "ring.artinian.twelve",
+        "ring.artinian.twelve.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.decomposition.proof"
+        ],
+        "note": "Use the same I and s, indexing the Mᵢ by M. Write the product as ∏ instead of the circled cross. The kernel calculation also covers a singleton."
+      },
+      "print": {
+        "fault": "edge-case",
+        "where": "claim",
+        "corrected": [
+          "ring.artinian.decomposition",
+          "ring.artinian.decomposition.proof"
+        ],
+        "note": "The zero ring has no maximal ideal and gives the empty product. All nonzero rings here have at least one factor. In the argument read “is maximal R” as “is maximal in R”."
       }
     },
     {
@@ -803,11 +842,17 @@
         192
       ],
       "about": "Every commutative Artinian ring is strongly associate.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Every commutative Artinian ring is strongly associate.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.associate",
+        "ring.artinian.associate.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.associate.proof"
+        ],
+        "note": "Apply the local result in each factor and assemble units as in the exercise, making transport along the isomorphism explicit."
       }
     },
     {
@@ -1232,20 +1277,35 @@
         197
       ],
       "about": "If a power of a maximal ideal lies in a maximal ideal then the two are equal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If a power of a maximal ideal lies in a maximal ideal then the two are equal.",
-      "print": {
-        "fault": "reported",
-        "note": "The answer cites 2.38 for 2.39. The Artinian hypothesis is not needed."
-      },
-      "task": "none",
+      "status": "stronger",
+      "atoms": [
+        "x.ring.artinian.power-containment",
+        "x.ring.artinian.power-containment.solution",
+        "ring.artinian.power-containment",
+        "ring.artinian.power-containment.proof",
+        "ring.artinian.two-sided-powers",
+        "ring.artinian.two-sided-powers.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           197,
           197
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.power-containment.proof"
+        ],
+        "note": "Use N itself as Q. Test a pure kth power by primality and finish by maximality. The printed prime argument applies in the commutative setting. The solution also handles the unrestricted wording by splitting the identity."
+      },
+      "note": "The exercise says “an Artinian ring” without commutativity. For maximal two-sided ideals no chain condition or commutativity is needed. Take l = 1 for containment.",
+      "print": {
+        "fault": "misprint",
+        "where": "answer",
+        "corrected": [
+          "ring.artinian.power-containment.proof"
+        ],
+        "note": "Theorem 2.38 should read Theorem 2.39. On PDF 59, 2.38 is an example, whereas 2.39 supplies the prime ideal test."
       }
     },
     {
@@ -1257,20 +1317,35 @@
         197
       ],
       "about": "Equal powers of two distinct maximal ideals are coprime.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Equal powers of two distinct maximal ideals are coprime.",
-      "print": {
-        "fault": "reported",
-        "note": "The Artinian hypothesis is not needed, and the same argument allows different exponents."
-      },
-      "task": "none",
+      "status": "stronger",
+      "atoms": [
+        "x.ring.artinian.coprime",
+        "x.ring.artinian.coprime.solution",
+        "ring.artinian.coprime",
+        "ring.artinian.coprime.proof",
+        "ring.artinian.two-sided-powers",
+        "ring.artinian.two-sided-powers.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           197,
           197
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.coprime.proof"
+        ],
+        "note": "Use P for Q over a proper sum and l for the second exponent. Equal k ≥ 1 is included. The printed prime argument applies in the commutative setting. The solution also handles the unrestricted wording by splitting the identity."
+      },
+      "note": "The exercise says “an Artinian ring” without commutativity. For maximal two-sided ideals no chain condition or commutativity is needed. Equal k ≥ 1 is included.",
+      "print": {
+        "fault": "misprint",
+        "where": "answer",
+        "corrected": [
+          "x.ring.artinian.coprime.solution"
+        ],
+        "note": "Read “part 2)” as part b). The argument extends to different positive exponents."
       }
     },
     {
@@ -1282,16 +1357,35 @@
         197
       ],
       "about": "A finite product of strongly associate rings, here Artinian local ones, is strongly associate.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A finite product of strongly associate rings, here Artinian local ones, is strongly associate.",
-      "task": "none",
+      "status": "stronger",
+      "atoms": [
+        "x.ring.artinian.product-associate",
+        "x.ring.artinian.product-associate.solution",
+        "ring.artinian.product-associate",
+        "ring.artinian.product-associate.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           197,
           197
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.artinian.product-associate.solution",
+          "ring.artinian.product-associate.proof"
+        ],
+        "note": "Use r,s for α,β and × for the circled cross. Assemble units in the factors coordinatewise."
+      },
+      "note": "No Artinian hypothesis needed. Use r,s for α,β and × for the circled cross. Assemble units in the factors coordinatewise.",
+      "print": {
+        "fault": "misprint",
+        "where": "answer",
+        "corrected": [
+          "x.ring.artinian.product-associate.solution",
+          "ring.artinian.product-associate.proof"
+        ],
+        "note": "Read uᵢ ∈ R as uᵢ ∈ Rᵢ. The tuple belongs to R and its individual entries belong to the factors."
       }
     },
     {

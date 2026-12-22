@@ -1,0 +1,61 @@
+id: ring.artinian.local-divisors.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Which nonunits kill a nonzero element?
+gist: Locality locates the nonunits and the Artinian hypothesis identifies the nonzero ones as zero divisors.
+body: |-
+  *The idea*
+
+  There are two tests on an element. Membership in $M$ detects failure of invertibility. The descending chain condition makes that failure detectable by multiplication against a nonzero element.
+
+  *The argument*
+
+  *Step 1.* $M=R\setminus R^\times$. The proper ideal $M$ forces $1\ne0$, so the nonunit criterion [[ring.local.nonunits]] applies to this commutative local ring.
+
+  *Step 2.* $M$ consists exactly of $0$ and the zero divisors. The quoted partition theorem for a nonzero commutative Artinian ring with identity puts each nonzero nonunit $a$ among the zero divisors [[ring.divisors.roman]], so $$ab=0\quad\text{for some }b\ne0.$$ Conversely suppose $a\ne0$ and $ab=0$ for some $b\ne0$. If $a$ were invertible, then $b=a^{-1}ab=0$, a contradiction. Thus $a$ is a nonunit and lies in $M$. Finally $0\in M$ because $M$ is an ideal. $\blacksquare$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 13
+  last: 13
+references: []
+requires:
+- atom: ring.local.nonunits
+  capability: apply
+  reason: Identify the unique maximal ideal with the nonunits.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Exclude zero before using the annihilator test.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Locate the nonunits
+  output: $M=R\setminus R^\times$.
+  after: []
+- id: s2
+  title: Separate zero
+  output: $M$ consists exactly of $0$ and the zero divisors.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
+  declaration: Arche.ArtinianProducts.localDescription
+  scope: localMembers gives nonunits. IsArtinianRing.isUnit_iff_mem_nonZeroDivisors supplies the partition
+    after splitting off zero, with both directions and both inequalities.
+proves: ring.artinian.local-divisors
+hypotheses:
+- hypothesis: $R$ is commutative with identity, local with maximal ideal $M$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $R$ is Artinian.
+  used_in:
+  - s2
+annotations:
+  quoted:
+  - The nonzero ring partition ring.artinian.partition (#449) is pending integration.

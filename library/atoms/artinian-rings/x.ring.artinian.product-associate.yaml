@@ -1,0 +1,38 @@
+id: x.ring.artinian.product-associate
+kind: problem
+cluster: artinian-rings
+status: draft
+title: Divisibility in a given local decomposition
+gist: Study mutual divisors when a ring is presented by its local factors.
+body: Let $R$ be a commutative Artinian ring with identity [[ring.chains.conditions]] given as $R=R_1\times\cdots\times
+  R_m$, with coordinatewise operations and each $R_i$ a commutative Artinian local ring with identity
+  [[ring.local]]. Prove that $R$ is strongly associate. That is, for arbitrary mutual divisors $a,b$ [[ring.factors.associates]],
+  find a unit $u$ with $b=ua$.
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 27
+  last: 27
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Read the chain condition on the given ring and its local factors.
+- atom: ring.local
+  capability: read
+  reason: Identify the promised structure on each given factor.
+- atom: ring.factors.associates
+  capability: read
+  reason: Interpret the pair given in the local product.
+exercises:
+- atom: ring.artinian.local-associate
+  capability: apply
+- atom: ring.artinian.product-associate
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+annotations:
+  quoted:
+  - The terminology strongly associate is quoted from ring.factors.strongly-associate (#446), pending
+    integration.

@@ -9,7 +9,7 @@ body: |-
 
   Two elements $a$ and $b$ of $R$ are **associates** if $(a) = (b)$. This means that each is a multiple of the other, $a \mid b$ and $b \mid a$. For example, $6$ and $-6$ in $\mathbb Z$ divide each other since each is the other times $-1$.
 
-  Nothing is said yet about units. That associates in an integral domain differ by a unit factor needs an argument by cancellation. See [[ring.factors.domain-strong]].
+  Roman uses **associates** for unit multiples [[ring.factors.unit-related]]. A unit multiplier gives divisibility in both directions because the inverse undoes the multiplication. The converse holds in an integral domain by cancellation [[ring.factors.domain-strong]], but can fail in a general commutative ring.
 
   The test by ideal inclusion is [[ring.ideals.divides]].
 source:
@@ -28,8 +28,8 @@ requires:
 lean:
   path: lean/Arche/Lessons/Rings/PrimeIrreducible.lean
   declaration: Arche.PrimeElements.associates_iff
-  scope: In every commutative ring the principal ideals of a and b are equal if and only if b = ac and a
-    = bd for some c and d. Certifies the second description of associates.
+  scope: In every commutative ring the principal ideals of a and b are equal if and only if b = ac and a =
+    bd for some c and d. Certifies the second description of associates.
 relations:
 - target: ring.ideals.divides
   reason: The two divisibilities translate to opposite inclusions of the two ideals.
@@ -37,3 +37,6 @@ relations:
 - target: ring.factors.domain-strong
   reason: In a domain cancellation gives the unit factor for any two associates.
   relation: illuminates
+- relation: contrasts-with
+  target: ring.factors.unit-related
+  reason: Compare equality of principal ideals with multiplication by an invertible element.

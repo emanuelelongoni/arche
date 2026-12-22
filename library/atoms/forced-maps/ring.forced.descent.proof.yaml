@@ -2,11 +2,29 @@ id: ring.forced.descent.proof
 kind: proof
 cluster: forced-maps
 status: draft
-body: Test what is lost. For t ∈ I, [t] is zero, so any factor forces f(t) = 0. Conversely assume I
-  ⊆ ker f. If [r] = [s], then 0 = f(r − s) = f(r) − f(s). Choose a representative and send its class
-  to its f-value. The preceding calculation makes this independent of the choice. Computing sums and
-  products on representatives gives f(r + s) = f(r) + f(s) and f(rs) = f(r)f(s). The classes of 1 and
-  0 go to 1 and 0. Every competing factor agrees on every [r], hence everywhere by surjectivity.
+title: When a map descends to a quotient
+gist: A map is constant on cosets of an ideal exactly when it kills that ideal.
+body: |-
+  *The idea*
+
+  The quotient erases the difference between two representatives of the same class. A factor through it is possible precisely when the original map already sends every such difference to zero.
+
+  *The argument*
+
+  *Step 1.* Any factorisation forces $I\subseteq\ker f$. For $t\in I$ the class $[t]$ is zero, so $f(t)=g([t])=0$.
+
+  *Step 2.* Conversely, $I\subseteq\ker f$ forces equal values on each class. If $[r]=[s]$, then $r-s\in I$ and $0=f(r-s)=f(r)-f(s)$.
+
+  *Step 3.* The class rule is well defined. Choose a representative $r$ and put $g([r])=f(r)$. The preceding calculation makes the choice immaterial and this formula gives the required factorisation.
+
+  *Step 4.* The rule preserves the ring operations. On representatives, $g([r]+[s])=f(r+s)=f(r)+f(s)$ and $g([r][s])=f(rs)=f(r)f(s)$. The classes of one and zero map to one and zero respectively.
+
+  *Step 5.* The factor is unique. Every competing factor must send $[r]$ to $f(r)$, and surjectivity of the projection accounts for every input. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
 source:
   path: library/sources/R.p073-076.maps.json
   part: descent.proof

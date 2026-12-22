@@ -1,0 +1,135 @@
+id: ring.artinian.false-single.witness
+kind: witness
+cluster: artinian-rings
+status: draft
+title: An ascending chain in the upper right corner
+gist: A triangular ring has DCC on two-sided ideals and a maximal ideal killing a corner that contains an infinite
+  strictly increasing chain of ideals.
+body: |-
+  *The idea*
+
+  In the commutative case the quotient by the maximal ideal is a field. In the two-sided setting the quotient need only be simple. We want a simple ring of operators whose invariant subspaces grow one level at a time, without allowing an infinite descent. A triangular ring will make those subspaces into ideals. Its upper left entry acts on the upper right entry, so setting the upper left entry to zero will give the required annihilator.
+
+  For the levels, imagine columns indexed by all integers, each starting at height $0$. A horizontal shift ties the columns together. A second operator lowers height while assigning a different weight to each column. Those different weights let us isolate the contribution we need in a finite sum.
+
+  *The argument*
+
+  *Step 1.* There are invertible rational linear operators $S_i$ and $Y$ satisfying $YS_i=2^iS_iY$. Let $V$ be the space of finitely supported rational families indexed by $\mathbb Z\times\mathbb N$, with coordinate basis $e_{j,k}$ [[lin.coords.basis]]. Write $q_j=2^j$ and set $e_{j,-1}=0$. Define operators in [[ring.seq.endomorphisms.linear]] by
+  $$S_i e_{j,k}=e_{j+i,k},\qquad Y e_{j,k}=q_j(e_{j,k}+e_{j,k-1}).$$
+  The shifts compose by addition of indices, so $S_{-i}$ inverts $S_i$. On a vector $v$ the coordinate of $Yv$ at $(j,k)$ is $q_j(v_{j,k}+v_{j,k+1})$. The highest occupied position of each nonempty column therefore stays occupied. This proves injectivity. For surjectivity, $Y(q_j^{-1}e_{j,0})=e_{j,0}$, and for $k>0$ the same calculation at height $k$ supplies $e_{j,k}+e_{j,k-1}$. Subtract the vector already obtained at the previous height. Thus every basis vector is in the image. Finally the two orders of applying $S_i$ and $Y$ give the same pair of basis vectors with coefficients $q_{j+i}$ and $q_j$, whose ratio is $q_i$.
+
+  *Step 2.* The rational span $T$ of $U_{i,j}=S_iY^j$ for $i,j\in\mathbb Z$ is a nonzero ring with identity. The commutation formula gives $Y^j S_s=2^{sj}S_s Y^j$ for every integer $j$. For negative powers start with $Y^{-1}S_s=2^{-s}S_sY^{-1}$, obtained by multiplying the first formula on both sides by $Y^{-1}$. Thus
+  $$U_{i,j}U_{s,t}=2^{sj}U_{i+s,j+t}.$$
+  Distributing over finite sums gives closure under multiplication. The span contains $U_{0,0}=1$, which fixes the nonzero vector $e_{0,0}$. It also contains each inverse $Y^{-j}S_{-i}$. For example $YS_1=2S_1Y$ whereas $S_1Y$ is invertible, so these two operators do not commute.
+
+  *Step 3.* The ring $T$ is simple. Take a nonzero member of a two-sided ideal of $T$, written as a finite sum $\sum c_{ij}U_{i,j}$ with like terms collected. Because all rational scalar operators are in $T$, the ideal is closed under rational linear combinations. Conjugation by $Y$ and by $S_{-1}$ preserves the ideal and acts as follows:
+  $$YU_{i,j}Y^{-1}=2^iU_{i,j},\qquad S_{-1}U_{i,j}S_1=2^jU_{i,j}.$$
+  Keep one term with nonzero coefficient, indexed by $(i,j)$. To eliminate a different term indexed by $(s,t)$ with $s\ne i$, conjugate the sum by $Y$ and subtract $2^s$ times the original sum. The unwanted coefficient vanishes, and the chosen one is multiplied by $2^i-2^s\ne0$. If $s=i$, then $t\ne j$ and the other conjugation works with $2^t$. Each operation only rescales existing terms. Repeating leaves a nonzero scalar times $U_{i,j}$ in the ideal. This element is invertible, so the ideal contains $1$. This proves simplicity [[ring.ideals.simple]] without assuming independence of the operators.
+
+  *Step 4.* For $n\ge0$ the span $V_n$ of all $e_{i,k}$ with $k<n$ is invariant under $T$. All shifts preserve heights. The highest occupied height in each column is unchanged by $Y$, hence also by $Y^{-1}$. It follows that every $U_{i,j}$ preserves $V_n$, and finite sums and scalar multiples do as well. In particular $V_0=0$ and $e_{0,n}\in V_{n+1}\setminus V_n$.
+
+  *Step 5.* If a $T$-invariant subspace $B$ contains a vector of highest height $n$, then $V_{n+1}\subseteq B$. We argue by induction on $n$. First arrange for exactly one nonzero entry at height $n$. If two columns $i,j$ are occupied there, replace the vector by $(Y-q_i)v$. At height $n$ its entry in column $s$ is $(q_s-q_i)v_{s,n}$. This kills column $i$ at that height while retaining column $j$. No higher entry is introduced, so finitely many repetitions suffice.
+
+  Let the surviving top entry be $v_{i,n}\ne0$. Now $(Y-q_i)v$ has no entry at height $n$. If $n>0$, its entry at $(i,n-1)$ is exactly $q_i v_{i,n}\ne0$. By induction $V_n\subseteq B$. This inclusion holds also for $n=0$ since $V_0=0$. Subtract all terms below height $n$ from $v$ and divide by $v_{i,n}$. This gives $e_{i,n}\in B$, and applying $S_{j-i}$ gives $e_{j,n}\in B$ in every column. Together with $V_n$ these vectors span $V_{n+1}$.
+
+  *Step 6.* Descending chains of $T$-invariant subspaces stabilise. If every term contains every $V_n$, all terms are $V$ by finite support. Otherwise let $k$ be the least index such that some term fails to contain $V_k$. Since $V_0=0$, we have $k\ge1$. Every term contains $V_{k-1}$. A term missing part of $V_k$ cannot contain any vector of height at least $k-1$, because such a vector would give all of $V_k$. That term is therefore $V_{k-1}$, and from then on all terms equal it.
+
+  *Step 7.* The noncommutative ring $R=\begin{pmatrix}T&V\\0&\mathbb Q\end{pmatrix}$ satisfies DCC on two-sided ideals. Use componentwise addition and write a matrix as $(a,v,b)$ in the displayed order. Set
+  $$(a,v,b)(a',v',b')=(aa',av'+b'v,bb').$$
+  Linearity gives both distributive laws. Associativity follows since either grouping gives middle entry $aa'v''+b''av'+b'b''v$. The identity is $(1,0,1)$. For $v\ne0$, multiplication of $(0,v,0)$ by $(1,0,0)$ gives $(0,v,0)$ on the left and zero on the right.
+
+  For a two-sided ideal [[ring.split.ideals]], multiplying a member on the left and right by the diagonal projections $(1,0,0)$ and $(0,0,1)$ extracts its three individual entries as matrices in the ideal. Their sum recovers the member. The diagonal parts are two-sided ideals of $T$ and $\mathbb Q$, so each is zero or full by simplicity. The upper right part is a rational subspace invariant under $T$, by right and left multiplication respectively. In any descending chain both diagonal parts eventually stop changing. The upper right parts also stop by the invariant subspace argument. Beyond the latest of these three indices the whole ideal is fixed, as required by [[ring.chains.conditions]].
+
+  *Step 8.* A maximal ideal $M$ kills the upper right ideal $I$ on the left, but $I$ fails ACC. Let $M$ consist of the matrices with $a=0$. This is a proper two-sided ideal by the multiplication formula. A larger ideal would contain an element with nonzero upper left entry, so its upper left part would be all of $T$ by simplicity. As it already contains $M$, it would be $R$. This is maximality [[ring.maximal.definition]].
+
+  Take $I=\{(0,v,0):v\in V\}$. Left multiplication by $(a,u,b)$ sends $v$ to $av$, and right multiplication sends it to $bv$. Thus $I$ is an ideal and $MI=0$ [[ring.artinian.annihilator]]. The same two formulas show that $I_n=\{(0,v,0):v\in V_n\}$ is an ideal of $R$. But
+  $$I_0\subsetneq I_1\subsetneq I_2\subsetneq\cdots\subseteq I,$$
+  since $(0,e_{0,n},0)$ belongs to $I_{n+1}$ and misses $I_n$. These are ambient two-sided ideals inside $I$ [[ring.chains.relative]], so they refute the proposed conclusion. $\blacksquare$
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Use finite coordinate expansions to detect a highest occupied height.
+- atom: ring.seq.endomorphisms.linear
+  capability: apply
+  reason: Compose shifts and weighted linear operators inside a ring.
+- atom: ring.ideals.simple
+  capability: read
+  reason: Recognise simplicity when every nonzero ideal contains the identity.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Extract the three corners by multiplying on both sides.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Check that every descending chain of two-sided ideals stabilises.
+- atom: ring.maximal.definition
+  capability: apply
+  reason: Test maximality by adjoining a nonzero upper left entry.
+- atom: ring.artinian.annihilator
+  capability: read
+  reason: Check that the factor with zero upper left entry acts on the left.
+- atom: ring.chains.relative
+  capability: read
+  reason: Use the strict chain of ambient upper right ideals to disprove relative ACC.
+source:
+  path: library/evidence/artinian-counter.md
+  original: true
+references: []
+refutes: ring.artinian.false-single
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Build the operators
+  output: There are invertible rational linear operators $S_i$ and $Y$ satisfying $YS_i=2^iS_iY$.
+  after: []
+- id: s2
+  title: Form a ring of operators
+  output: The rational span $T$ of $U_{i,j}=S_iY^j$ for $i,j\in\mathbb Z$ is a nonzero ring with identity.
+  after:
+  - s1
+- id: s3
+  title: Separate the operator coefficients
+  output: The ring $T$ is simple.
+  after:
+  - s2
+- id: s4
+  title: Describe the invariant levels
+  output: For $n\ge0$ the span $V_n$ of all $e_{i,k}$ with $k<n$ is invariant under $T$.
+  after:
+  - s1
+  - s2
+- id: s5
+  title: Recover all lower levels
+  output: If a $T$-invariant subspace $B$ contains a vector of highest height $n$, then $V_{n+1}\subseteq B$.
+  after:
+  - s1
+  - s4
+- id: s6
+  title: Stop descending chains
+  output: Descending chains of $T$-invariant subspaces stabilise.
+  after:
+  - s5
+- id: s7
+  title: Pass to triangular matrices
+  output: The noncommutative ring $R=\begin{pmatrix}T&V\\0&\mathbb Q\end{pmatrix}$ satisfies DCC on two-sided
+    ideals.
+  after:
+  - s3
+  - s6
+- id: s8
+  title: Check the annihilator and the strict chain
+  output: A maximal ideal $M$ kills the upper right ideal $I$ on the left, but $I$ fails ACC.
+  after:
+  - s3
+  - s4
+  - s7
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianCounter.lean
+  declaration: Arche.ArtinianCounter.counter
+  scope: Constructs the shifts and weighted lowering operator on finitely supported rational families. Conjugations
+    isolate an invertible monomial. Induction on height and finite top support gives the invariant levels.
+    Proves noncommutation, DCC for TwoSidedIdeal, maximality, left annihilation, and strict ascent inside the
+    indicated ideal using the triangular product.

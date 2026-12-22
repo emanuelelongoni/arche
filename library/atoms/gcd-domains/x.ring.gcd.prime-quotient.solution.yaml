@@ -14,11 +14,11 @@ body: |-
 
   *Step 1.* The quotient $R/P$ is an integral domain. This is the prime case of [[ring.spec.quotient-domain]]. Commutativity and identity descend from $R$. By [[ring.spec.prime]], $P$ is proper, so $1+P\ne0+P$. A zero product of $x+P$ and $y+P$ means $xy\in P$, hence $x\in P$ or $y\in P$ by the same prime test. Thus one coset vanishes, completing the domain test of [[ring.forced.domain]].
 
-  *Step 2.* Every ideal $I$ of $R/P$ has a single generator. Let $\pi(r)=r+P$. By the ideal correspondence [[ring.quotient.ideals]] $I=\pi(\pi^{-1}I)$ and $\pi^{-1}I$ is an ideal containing $P$. By [[ring.euclid.generator]] we can write $\pi^{-1}I=(a)$, so
+  *Step 2.* Every ideal $I$ of $R/P$ has a single generator. Let $\pi(r)=r+P$. By the ideal correspondence [[ring.quotient.ideals]] $I=\pi(\pi^{-1}I)$ and $\pi^{-1}I$ is an ideal containing $P$. By [[ring.ideals.pid]] we can write $\pi^{-1}I=(a)$, so
   $$I=\{ra+P:r\in R\}=\{(r+P)(a+P):r\in R\}=(a+P).$$
   Every quotient coefficient occurs since $\pi$ is onto.
 
-  *Step 3.* The quotient is a principal ideal domain, isomorphic to $R$ for $P=(0)$ and a field for $P\ne(0)$. The domain and generator tests together say that $R/P$ is a principal ideal domain in the sense of [[ring.euclid.generator]]. Modulo zero, each coset has a unique element and taking that element is a ring isomorphism. For nonzero $P$, write $P=(p)$. By [[ring.factors.prime-ideal]] the generator is prime, hence irreducible by [[ring.factors.pid-prime]]. By [[ring.factors.maximal-principal]] no proper principal ideal strictly contains $(p)$. Every ideal is principal here, so $P$ is maximal. The quotient is therefore a field by [[ring.quotient.field-simple]]. $\blacksquare$
+  *Step 3.* The quotient is a principal ideal domain, isomorphic to $R$ for $P=(0)$ and a field for $P\ne(0)$. The domain and generator tests together say that $R/P$ is a principal ideal domain in the sense of [[ring.ideals.pid]]. Modulo zero, each coset has a unique element and taking that element is a ring isomorphism. For nonzero $P$, write $P=(p)$. By [[ring.factors.prime-ideal]] the generator is prime, hence irreducible by [[ring.factors.pid-prime]]. By [[ring.factors.maximal-principal]] no proper principal ideal strictly contains $(p)$. Every ideal is principal here, so $P$ is maximal. The quotient is therefore a field by [[ring.quotient.field-simple]]. $\blacksquare$
 source:
   path: library/evidence/principal-families.md
   original: true
@@ -27,8 +27,8 @@ requires:
 - atom: ring.spec.prime
   capability: apply
   reason: Deduce that the quotient identity survives and that zero products have a zero factor.
-- atom: ring.euclid.generator
-  capability: apply
+- atom: ring.ideals.pid
+  capability: read
   reason: Generate the preimage ideal and conclude the quotient meets the domain definition.
 - atom: ring.forced.domain
   reason: Test the quotient identity and the product condition against the domain definition.

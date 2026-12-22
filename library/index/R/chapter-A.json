@@ -156,8 +156,20 @@
       "atoms": [
         "ring.coprime.lists",
         "ring.coprime.false-converse.witness",
-        "ring.coprime.pairwise"
-      ]
+        "ring.coprime.pairwise",
+        "ring.coprime.false-any-length",
+        "ring.coprime.false-any-length.witness"
+      ],
+      "print": {
+        "fault": "edge-case",
+        "where": "claim",
+        "note": "The implication needs at least two positions. The singleton list (2) has no pair to check but has common divisor 2.",
+        "corrected": [
+          "ring.coprime.pairwise",
+          "ring.coprime.false-any-length",
+          "ring.coprime.false-any-length.witness"
+        ]
+      }
     },
     {
       "ticket": 418,
@@ -306,7 +318,8 @@
       "about": "The product of an arbitrary family as the set of component functions.",
       "status": "exact",
       "atoms": [
-        "grp.order.cartesian-product"
+        "grp.order.cartesian-product",
+        "ring.sets.set-notation"
       ],
       "note": "The catalogue calls a component function a choice function on the indexed family."
     },
@@ -498,7 +511,8 @@
       "about": "A system of distinct representatives takes one element from each block.",
       "status": "exact",
       "atoms": [
-        "grp.order.transversal"
+        "grp.order.transversal",
+        "ring.sets.set-notation"
       ],
       "note": "The catalogue calls a system of distinct representatives a transversal."
     },

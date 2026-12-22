@@ -2,12 +2,10 @@ id: ring.forced.classeslaw
 kind: explanation
 cluster: forced-maps
 status: draft
-body: 'For a two-sided ideal I of R use the quotient laws. The projection π(r) = [r] onto R/I is a surjective
-  ring map. The names [r] and [s] agree exactly when r − s ∈ I.
-
-
-  The construction in [[ring.quotient.ring]] also gives $\ker\pi=I$. For instance, reducing integers modulo
-  $5$ identifies $12$ with $2$ and sends every multiple of $5$ to zero.'
+body: |-
+  For a two-sided ideal $I$ in $R$, write the quotient projection [[ring.quotient.ring]] as $\pi(r)=[r]$. Every class has a representative. To test whether two representatives have the same image, use the kernel of this unital ring map.
+  $$\pi(r)=\pi(s)\iff\pi(r-s)=0\iff r-s\in I.$$
+  For instance, modulo $5$ the integers $12$ and $2$ agree because $12-2=10$ is a multiple of $5$.
 source:
   path: library/sources/R.p073-076.maps.json
   part: classeslaw

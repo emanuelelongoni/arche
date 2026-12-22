@@ -18,7 +18,7 @@ body: |-
   (\forall x\in T,\ m\mid x)\iff T\subseteq(m).$$
   Together they are equality, and equality gives both tests back. This includes $T=(0)$, when $m\in T$ forces $m=0$.
 
-  *Step 3.* An lcm exists. Since $T$ is an ideal, the assumption in [[ring.euclid.generator]] supplies a generator. By the characterization this generator is an lcm. $\blacksquare$
+  *Step 3.* An lcm exists. Since $T$ is an ideal, the principal ideal domain hypothesis [[ring.ideals.pid]] supplies a generator. By the characterization this generator is an lcm. $\blacksquare$
 source:
   path: library/evidence/principal-families.md
   original: true
@@ -30,8 +30,8 @@ requires:
 - atom: ring.gcd.extrema
   capability: apply
   reason: Translate leastness into divisibility of the entire intersection.
-- atom: ring.euclid.generator
-  capability: apply
+- atom: ring.ideals.pid
+  capability: read
   reason: Produce a generator of the intersection regardless of its size.
 parts:
 - id: idea

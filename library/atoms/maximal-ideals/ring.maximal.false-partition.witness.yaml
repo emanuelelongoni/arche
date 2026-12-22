@@ -1,0 +1,61 @@
+id: ring.maximal.false-partition.witness
+kind: witness
+cluster: maximal-ideals
+status: draft
+title: A matrix outside both parts
+gist: A diagonal matrix with just one nonzero entry can generate the full two-sided ideal without being a unit.
+body: |-
+  *The idea*
+
+  In $M_2(K)$ over a field $K$, write $E_{ij}$ for the matrix with $1$ in row $i$, column $j$, and zero elsewhere. Multiplying on the right cannot repair a zero row. But a two-sided ideal permits multiplication on both sides, so it can move a nonzero entry to the opposite corner and add the two matrices to get the identity.
+
+  *The argument*
+
+  *Step 1.* $E_{11}$ is a nonzero nonunit. Since $1\ne0$, $E_{11}\ne0$. For every possible right inverse the product would have the form
+  $$\begin{pmatrix}1&0\\0&0\end{pmatrix}\begin{pmatrix}a&b\\c&d\end{pmatrix}
+  =\begin{pmatrix}a&b\\0&0\end{pmatrix}.$$
+  Its lower right entry is zero, so it cannot be the identity.
+
+  *Step 2.* Every two-sided ideal $J$ containing $E_{11}$ is the whole ring. Two-sided absorption supplies $E_{21}E_{11}E_{12}$, and matrix multiplication gives
+  $$E_{21}E_{11}E_{12}=E_{21}E_{12}=E_{22}.$$
+  Thus $J$ contains $E_{11}+E_{22}=1$ and hence every matrix. In particular no maximal two-sided ideal contains $E_{11}$.
+
+  *Step 3.* The proposed union misses $E_{11}$. The matrix is a nonunit and every ideal containing it is the full ring. Taking $K=\mathbb R$ gives a counterexample over the real numbers. $\blacksquare$
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Compute the real instance by rows and columns, using the same product over K.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Multiply first on the left and then on the right.
+- atom: ring.maximal.definition
+  capability: apply
+  reason: Exclude an ideal once it contains the full identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: singular
+  title: Keep a zero row
+  output: $E_{11}$ is a nonzero nonunit.
+- id: move
+  title: Move the entry
+  output: Every two-sided ideal $J$ containing $E_{11}$ is the whole ring.
+- id: gap
+  title: Identify the omitted element
+  output: The proposed union misses $E_{11}$.
+  after:
+  - singular
+  - move
+lean:
+  path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
+  declaration: Arche.Rings.MaximalIdeals.matrixWitness
+  scope: For an arbitrary field, the single-entry matrix is nonzero, lacks a right inverse and forces any two-sided
+    ideal containing it to be top.
+refutes: ring.maximal.false-partition

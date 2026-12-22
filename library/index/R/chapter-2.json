@@ -1117,9 +1117,12 @@
         53
       ],
       "about": "Motivation: a quotient ring can be a domain or a field when the ring is not, and prime and maximal ideals describe when.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Motivation: a quotient ring can be a domain or a field when the ring is not, and prime and maximal ideals describe when."
+      "status": "exact",
+      "atoms": [
+        "ring.maximal.gain",
+        "ring.maximal.field",
+        "ring.spec.prime"
+      ]
     },
     {
       "ticket": 433,
@@ -1146,9 +1149,12 @@
         54
       ],
       "about": "If R/I is a field then every ideal properly containing I contains 1.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If R/I is a field then every ideal properly containing I contains 1."
+      "status": "stronger",
+      "atoms": [
+        "ring.maximal.field",
+        "ring.maximal.field.proof"
+      ],
+      "note": "The field criterion allows the zero ring and arbitrary ideals. A field quotient or a maximal ideal already forces a proper ideal and a nonzero ring."
     },
     {
       "ticket": 429,
@@ -1159,11 +1165,11 @@
         54
       ],
       "about": "Maximal ideal: maximal among the proper ideals, and why the whole ring must be left out of the family.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.chains.extremes"
-      ],
-      "gap": "Maximal members of a family of ideals are defined; the special family of proper ideals is not singled out."
+        "ring.chains.extremes",
+        "ring.maximal.definition"
+      ]
     },
     {
       "ticket": 429,
@@ -1174,9 +1180,12 @@
         54
       ],
       "about": "If I is maximal in a commutative ring then every nonzero coset of I is invertible.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If I is maximal in a commutative ring then every nonzero coset of I is invertible."
+      "status": "stronger",
+      "atoms": [
+        "ring.maximal.field",
+        "ring.maximal.field.proof"
+      ],
+      "note": "The field criterion allows the zero ring and arbitrary ideals. A field quotient or a maximal ideal already forces a proper ideal and a nonzero ring."
     },
     {
       "ticket": 429,
@@ -1187,12 +1196,18 @@
         54
       ],
       "about": "For a commutative ring, R/I is a field exactly when I is maximal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For a commutative ring, R/I is a field exactly when I is maximal.",
+      "status": "stronger",
+      "atoms": [
+        "ring.maximal.field",
+        "ring.maximal.field.proof"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.maximal.field.proof"
+        ]
+      },
+      "note": "The field criterion allows the zero ring and arbitrary ideals. A field quotient or a maximal ideal already forces a proper ideal and a nonzero ring."
     },
     {
       "ticket": 429,
@@ -1203,17 +1218,26 @@
         55
       ],
       "about": "An ideal separating I from a nonempty set X contains I and misses X; by Zorn there is a maximal one.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.maximal.separating",
+        "ring.maximal.separation",
+        "ring.maximal.separation.proof",
         "grp.order.zorn-for-set-families",
         "tech.maximal-with-respect-to-avoiding"
       ],
-      "gap": "The set-family form of Zorn and the avoiding technique exist, for groups; the statement about ideals is missing.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.order.zorn-for-set-families",
-          "tech.maximal-with-respect-to-avoiding"
+          "ring.maximal.separation.proof"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "where": "proof",
+        "note": "A union bounds a nonempty chain. If empty chains are allowed, their union omits zero and is not an ideal. The starting ideal bounds the empty chain.",
+        "corrected": [
+          "ring.maximal.separation.proof"
         ]
       }
     },
@@ -1225,16 +1249,25 @@
         55,
         55
       ],
-      "about": "A commutative ring has a maximal ideal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A commutative ring has a maximal ideal.",
+      "about": "A commutative ring with identity has a maximal ideal exactly when it is nonzero.",
+      "status": "exact",
+      "atoms": [
+        "ring.maximal.existence",
+        "ring.maximal.existence.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False for the zero ring, which has no proper ideal. The ring must be nonzero."
+        "fault": "edge-case",
+        "note": "False for the zero ring, which has no proper ideal. The ring must be nonzero.",
+        "corrected": [
+          "ring.maximal.existence",
+          "ring.maximal.existence.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.maximal.existence.proof"
+        ]
       }
     },
     {
@@ -1246,11 +1279,16 @@
         55
       ],
       "about": "Every proper ideal of a commutative ring lies in a maximal ideal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Every proper ideal of a commutative ring lies in a maximal ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.maximal.above",
+        "ring.maximal.above.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.maximal.above.proof"
+        ]
       }
     },
     {
@@ -1262,11 +1300,16 @@
         55
       ],
       "about": "For a proper ideal disjoint from a nonempty set there is a maximal ideal among those separating the two.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For a proper ideal disjoint from a nonempty set there is a maximal ideal among those separating the two.",
+      "status": "exact",
+      "atoms": [
+        "ring.maximal.separation",
+        "ring.maximal.separation.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.maximal.separation.proof"
+        ]
       }
     },
     {
@@ -1278,9 +1321,11 @@
         55
       ],
       "about": "A maximal separating ideal need not be a maximal ideal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A maximal separating ideal need not be a maximal ideal."
+      "status": "exact",
+      "atoms": [
+        "ring.maximal.false-separator",
+        "ring.maximal.false-separator.witness"
+      ]
     },
     {
       "ticket": 429,
@@ -1291,9 +1336,13 @@
         55
       ],
       "about": "The ideal generated by 2 and x is maximal in the integer polynomials.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The ideal generated by 2 and x is maximal in the integer polynomials."
+      "status": "exact",
+      "atoms": [
+        "ring.maximal.parity",
+        "ring.maximal.parity.proof",
+        "x.ring.maximal.parity",
+        "x.ring.maximal.parity.solution"
+      ]
     },
     {
       "ticket": 429,
@@ -1304,18 +1353,46 @@
         56
       ],
       "about": "Units, zero divisors and maximal ideals of the integers mod n; the maximal ones are generated by the primes dividing n, and a nonprime can generate the same ideal as a prime.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "grp.foundations.units-mod-n-form-a-group",
-        "fld.frobenius.unit"
+        "fld.frobenius.unit",
+        "fld.frobenius.unit.proof",
+        "ring.maximal.partition",
+        "ring.maximal.partition.proof",
+        "ring.maximal.reduction",
+        "ring.maximal.reduction.proof",
+        "ring.maximal.residues",
+        "ring.maximal.residues.proof",
+        "ring.maximal.prime",
+        "ring.maximal.prime.proof",
+        "ring.maximal.six"
       ],
-      "gap": "Only the description of the units is held; the zero divisor partition in this form and the maximal ideals are missing.",
       "print": {
-        "fault": "reported",
-        "note": "It is said that Z\\_n has no maximal ideal when n is prime. Then Z\\_n is a field and {0} is its maximal ideal, generated by the prime n itself; the final description by primes dividing n is right for every n > 1. The sentence that Z\\_n is not a domain also needs n composite. The maximality step is unsound: a nonunit r can divide p in Z\\_n (4 divides 2 in Z\\_6). Argue instead that Z\\_n modulo the ideal of p is Z\\_p, a field."
+        "fault": "false",
+        "note": "It is said that Z\\_n has no maximal ideal when n is prime. Then Z\\_n is a field and {0} is its maximal ideal, generated by the prime n itself; the final description by primes dividing n is right for every n > 1. The sentence that Z\\_n is not a domain also needs n composite. The maximality step is unsound: a nonunit r can divide p in Z\\_n (4 divides 2 in Z\\_6). Argue instead that Z\\_n modulo the ideal of p is Z\\_p, a field. The prime divisor argument also omits a zero representative of the generator. Use a prime divisor of gcd(0,n) = n in that case.",
+        "corrected": [
+          "ring.maximal.partition",
+          "ring.maximal.partition.proof",
+          "ring.maximal.reduction",
+          "ring.maximal.reduction.proof",
+          "ring.maximal.residues",
+          "ring.maximal.residues.proof",
+          "ring.maximal.prime",
+          "ring.maximal.prime.proof",
+          "ring.maximal.six"
+        ]
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "different",
+        "atoms": [
+          "fld.frobenius.unit.proof",
+          "ring.maximal.partition.proof",
+          "ring.maximal.reduction.proof",
+          "ring.maximal.residues.proof",
+          "ring.maximal.prime.proof"
+        ],
+        "note": "A generator and the modulus share an integer prime. Reduction to the corresponding prime field replaces the invalid divisibility step."
       }
     },
     {
@@ -2226,21 +2303,39 @@
         66,
         66
       ],
-      "about": "A ring is the disjoint union of its units and the union of its maximal ideals.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A ring is the disjoint union of its units and the union of its maximal ideals.",
+      "about": "A commutative ring is the disjoint union of its units and the union of its maximal ideals. The unrestricted claim fails for matrices.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maximal.nonunits",
+        "x.ring.maximal.nonunits.solution",
+        "ring.maximal.nonunits",
+        "ring.maximal.nonunits.proof",
+        "ring.maximal.false-partition",
+        "ring.maximal.false-partition.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Needs commutativity. In the real 2 by 2 matrices {0} is the only maximal ideal, so a nonzero singular matrix lies in neither part. The answer also leaves out that a maximal ideal contains no unit."
+        "fault": "false",
+        "note": "The maximal and prime ideal discussion assumes commutativity on PDF page 53. The exercise says only “ring”, so the stand-alone version makes that condition explicit. In the real 2 by 2 matrices the first diagonal matrix unit has no inverse and generates the whole two-sided ideal, so the unrestricted claim fails. The answer also leaves out that a maximal ideal contains no unit.",
+        "corrected": [
+          "x.ring.maximal.nonunits",
+          "x.ring.maximal.nonunits.solution",
+          "ring.maximal.nonunits",
+          "ring.maximal.nonunits.proof",
+          "ring.maximal.false-partition",
+          "ring.maximal.false-partition.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           66,
           66
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maximal.nonunits.solution"
+        ],
+        "note": "The same principal ideal argument now excludes units from proper ideals."
       }
     },
     {
@@ -2405,20 +2500,31 @@
         67
       ],
       "about": "Prove that 2 and x generate a maximal ideal of the integer polynomials.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Prove that 2 and x generate a maximal ideal of the integer polynomials.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maximal.parity",
+        "x.ring.maximal.parity.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer does not check that the ideal is proper, and says that the odd constant term equals 1 where it should say that 1 lies in J."
+        "fault": "incomplete",
+        "note": "The answer does not check that the ideal is proper, and says that the odd constant term equals 1 where it should say that 1 lies in J.",
+        "corrected": [
+          "x.ring.maximal.parity",
+          "x.ring.maximal.parity.solution"
+        ],
+        "where": "answer"
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           67,
           67
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maximal.parity.solution"
+        ],
+        "note": "Check properness before using the odd constant to obtain one by subtraction."
       }
     },
     {

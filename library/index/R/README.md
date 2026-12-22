@@ -27,7 +27,7 @@ passage carries the link.
 <!-- table -->
 | Chapter | Entries | Exact | Stronger | Partial | Missing | Exercise parts that a problem atom sets | Printed proofs held by the same route | Printed answers held by the same route | Closest match has a linked Lean certificate | Closest match has Lean named only in a comment | Faults in print |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| [1. Ring operations and subrings](chapter-1.md) | 157 | 64 | 19 | 27 | 47 | 19 of 37 | 14 of 22 | 18 of 20 | 56 of 157 | 15 of 157 | 35 |
+| [1. Ring operations and subrings](chapter-1.md) | 157 | 68 | 23 | 23 | 43 | 21 of 37 | 15 of 23 | 19 of 21 | 62 of 157 | 15 of 157 | 34 |
 | [2. Ideals and quotients](chapter-2.md) | 133 | 13 | 0 | 32 | 88 | 1 of 38 | 9 of 22 | 3 of 6 | 17 of 133 | 2 of 133 | 42 |
 | [3. Ring maps and congruences](chapter-3.md) | 60 | 5 | 2 | 31 | 22 | 0 of 27 | 1 of 11 | 1 of 9 | 10 of 60 | 3 of 60 | 14 |
 | [4. Domains and fractions](chapter-4.md) | 101 | 20 | 4 | 31 | 46 | 10 of 30 | 4 of 12 | 10 of 15 | 31 of 101 | 8 of 101 | 34 |
@@ -37,7 +37,7 @@ passage carries the link.
 | [Appendix A. Background](chapter-A.md) | 29 | 23 | 2 | 3 | 1 | 0 of 0 | 4 of 7 | 0 of 0 | 11 of 29 | 0 of 29 | 4 |
 | [Appendix B. Ordered sets](chapter-B.md) | 67 | 57 | 4 | 5 | 1 | 18 of 20 | 15 of 15 | 0 of 0 | 2 of 67 | 2 of 67 | 17 |
 | [Front and back matter](chapter-F.md) | 7 | 0 | 0 | 6 | 1 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
-| **Whole book** | 836 | 207 | 36 | 204 | 389 | 49 of 217 | 58 of 141 | 34 of 57 | 167 of 836 | 34 of 836 | 244 |
+| **Whole book** | 836 | 211 | 40 | 200 | 385 | 51 of 217 | 59 of 142 | 35 of 58 | 173 of 836 | 34 of 836 | 243 |
 <!-- /table -->
 
 ## Conventions

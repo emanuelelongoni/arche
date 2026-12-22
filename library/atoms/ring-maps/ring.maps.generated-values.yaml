@@ -1,0 +1,19 @@
+id: ring.maps.generated-values
+kind: statement
+cluster: ring-maps
+status: draft
+title: A description by finite expressions
+gist: Generation requires ordered products and integer coefficients, even when the generating set is infinite.
+body: |-
+  For every subset $X$ of a ring $R$ with identity, $[X]$ consists exactly of finite integer combinations of values of words over $X$, including the empty word.
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.generated-subring
+  capability: read
+  reason: Read the generated subring on the left.
+- atom: ring.maps.word-values
+  capability: read
+  reason: Interpret the finite expressions on the right.

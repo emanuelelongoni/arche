@@ -1,0 +1,83 @@
+id: x.ring.reduction.binary-quartic.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: No linear or quadratic split modulo $2$
+gist: The binary image $X^4+X+1$ has no root and incompatible cubic and linear coefficients for a product of
+  quadratics.
+body: |-
+  *Answer*
+
+  The quartic is irreducible over $\mathbb Q$. A root test alone would leave a pair of quadratics unexamined. Here the constant coefficient forces the cross terms of those quadratics to agree at degrees $1$ and $3$, but the polynomial has different coefficients there.
+
+  *The argument*
+
+  *Step 1.* Both the original and the translate give $q=X^4+X+1$ modulo $2$. Expand by substitution [[fld.indets.slots]]:
+  $$f(X+1)=(X+1)^4-X=X^4+4X^3+6X^2+3X+1.$$
+  Under [[ring.forced.reduction]] the even terms disappear and $3$ and $-1$ both become $1$. Thus the shift is optional.
+
+  *Step 2.* The binary quartic is irreducible. By [[ring.content.units]] and degree addition [[ring.content.polynomials]] a proper split would use a line or two quadratics. A line would supply a root by the quoted evaluation law, but $q(0)=1$ and $q(1)=1+1+1=1$. Both quadratic factors must have leading and constant coefficients $1$, so the remaining possibility is
+  $$q=(X^2+aX+1)(X^2+bX+1).$$
+  The cubic coefficient gives $a+b=0$ and the linear one gives $a+b=1$. This is impossible.
+
+  *Step 3.* The quartic is irreducible over the rationals. Since $f(X+1)$ is monic, [[ring.reduction.monic-lift]] gives rational irreducibility of the translate. Translation back by $-1$ preserves it by [[ring.reduction.shift]]. The identical reduction also lets the monic test apply directly to $f$. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: fld.indets.slots
+  capability: apply
+  reason: Compute the shift by $1$.
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Compare the two binary images.
+- atom: ring.content.units
+  capability: apply
+  reason: Rule out constant nonunit factors.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: List exactly the possible positive degree pairs.
+- atom: ring.reduction.monic-lift
+  capability: apply
+  reason: Lift the translated and original monic polynomials.
+- atom: ring.reduction.shift
+  capability: apply
+  reason: Undo the translation over the rational field.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Translate and reduce
+  output: Both the original and the translate give $q=X^4+X+1$ modulo $2$.
+- id: s2
+  title: Exclude all degree pairs
+  output: The binary quartic is irreducible.
+  after:
+  - s1
+- id: s3
+  title: Return to the original quartic
+  output: The quartic is irreducible over the rationals.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The given quartic has integer coefficients as displayed.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The requested field is the rationals.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/ReductionTests.lean
+  declaration: Arche.ReductionTests.translated
+  scope: quarticF excludes roots and checks all coefficient equations by finite decision. translated applies
+    liftMonic and shift. fourth checks direct reduction as well.
+solves: x.ring.reduction.binary-quartic
+annotations:
+  quoted:
+  - 'Product evaluation is ring.poly.evaluation from #463.'

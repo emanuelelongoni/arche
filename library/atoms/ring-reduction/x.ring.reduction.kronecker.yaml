@@ -1,0 +1,40 @@
+id: x.ring.reduction.kronecker
+kind: problem
+cluster: ring-reduction
+status: draft
+title: A finite search for rational factors
+gist: Design a finite factorisation algorithm from sampled values and run it on a cubic.
+body: |-
+  Let $f\in\mathbb Z[X]$ have degree $n>1$ [[ring.content.polynomials]]. Use the small-factor bound [[ring.reduction.small-factor]] and the value restrictions [[ring.reduction.divisor-values]] to construct a finite procedure for factoring $f$ into irreducibles [[ring.content.criteria]] over $\mathbb Q$ [[ring.forced.rationals]]. Apply the procedure to
+  $$h(X)=1-X-X^2-2X^3.$$
+  Find a linear integer factor and finish the factorisation.
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Specify the integer input and the recursive range.
+- atom: ring.reduction.small-factor
+  capability: read
+  reason: Use the requested upper bound on the smaller degree.
+- atom: ring.reduction.divisor-values
+  capability: read
+  reason: Start from signed sample divisors.
+- atom: ring.content.criteria
+  capability: read
+  reason: Specify when the recursive search should stop.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Allow nonzero rational scalars in the final factorisation.
+exercises:
+- atom: ring.reduction.small-factor
+  capability: apply
+- atom: ring.reduction.divisor-values
+  capability: apply
+- atom: ring.reduction.kronecker
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

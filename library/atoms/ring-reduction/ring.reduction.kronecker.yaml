@@ -1,0 +1,29 @@
+id: ring.reduction.kronecker
+kind: statement
+cluster: ring-reduction
+status: draft
+title: Kronecker’s factorisation method
+gist: A finite search through divisor values and exact divisions factors every nonzero rational polynomial
+  into irreducibles up to a scalar.
+body: Given a polynomial over $\mathbb Q$ [[ring.forced.rationals]], first recognise the zero polynomial separately.
+  For any nonzero input a finite procedure produces a nonzero rational scalar and a list of irreducible [[ring.content.criteria]]
+  rational polynomials whose product, times the scalar, is the input. The list is empty for a constant. For
+  an integer input of degree $n>1$ [[ring.content.polynomials]], the procedure tests factors of degree at most
+  $\lfloor n/2\rfloor$ by interpolation of divisor values [[ring.reduction.divisor-values]] and exact division.
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.rationals
+  capability: read
+  reason: Allow nonzero rational constants as the outside scalar.
+- atom: ring.content.criteria
+  capability: read
+  reason: Specify when the factorisation is complete.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use degrees to bound and terminate the search.
+- atom: ring.reduction.divisor-values
+  capability: read
+  reason: Describe the sampled values that determine the finite list.

@@ -1,0 +1,36 @@
+id: ring.reduction.map-degree
+kind: statement
+cluster: ring-reduction
+status: draft
+title: Reduction without a drop in degree
+gist: If a coefficient map preserves degree, a degreewise irreducible image certifies degreewise irreducibility
+  of the original.
+body: |-
+  Let $R,S$ be unital rings [[ring.divisors.ring]], possibly noncommutative, with central polynomial variable $X$. Let $\varphi:R\to S$ be a unital ring map [[ring.forced.map]] and write $\bar f$ for coefficientwise application [[ring.content.maps]]. For nonconstant $f\in R[X]$ assume $\deg\bar f=\deg f$. If $\bar f$ is degreewise irreducible, so is $f$.
+
+  Here we use the quoted degreewise test. A nonconstant polynomial is degreewise irreducible if it has no factorisation into two polynomials each of strictly smaller degree [[ring.content.polynomials]].
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Allow coefficient rings with zero divisors and without commutativity.
+- atom: ring.forced.map
+  capability: read
+  reason: Require preservation of the ring operations and identity.
+- atom: ring.content.maps
+  capability: read
+  reason: Define the image with the indeterminate fixed.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Specify strict degree comparisons without using degree addition.
+annotations:
+  quoted:
+  - 'The shared degree and degreewise conventions are ring.poly.degree in #424 and ring.content.degreewise
+    in #465.'
+relations:
+- target: ring.reduction.test
+  reason: The primitive integer version also excludes constant nonunit factors.
+  relation: illuminates

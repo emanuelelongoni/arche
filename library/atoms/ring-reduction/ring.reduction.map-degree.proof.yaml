@@ -1,0 +1,62 @@
+id: ring.reduction.map-degree.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Carrying a smaller-degree split through a map
+gist: The degrees of the two factors can only fall, while the degree of their product is fixed.
+body: |-
+  *The idea*
+
+  When coefficients are killed, factors may shrink. This helps the smaller-degree test as long as its upper bound, the degree of the product, stays where it was. No degree formula for products is needed.
+
+  *The argument*
+
+  *Step 1.* A degreewise split gives a product of the two images. Suppose $f=gh$ with $\deg g,\deg h<\deg f$. Because the variable is central, the coefficient map preserves products by [[ring.content.maps]], so $\bar f=\bar g\bar h$. Since $\bar f$ is nonconstant, neither image factor is zero.
+
+  *Step 2.* The smaller-degree inequalities survive. Every zero coefficient remains zero, so by the degree definition [[ring.content.polynomials]]
+  $$\deg\bar g\le\deg g<\deg f=\deg\bar f,\qquad
+  \deg\bar h\le\deg h<\deg f=\deg\bar f.$$
+  This contradicts degreewise irreducibility of the image. Since $f$ is nonconstant, the absence of such a split gives the conclusion. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.maps
+  capability: apply
+  reason: Send the supposed smaller factors to factors of the image.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Bound both image degrees by their old leading positions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Map a proposed factorisation
+  output: A degreewise split gives a product of the two images.
+- id: s2
+  title: Compare both degrees
+  output: The smaller-degree inequalities survive.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficient map is a unital ring map between rings with central indeterminate.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The nonconstant polynomial keeps its degree.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The image is degreewise irreducible.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ReductionTests.lean
+  declaration: Arche.ReductionTests.mapDegree
+  scope: Arbitrary Ring instances. Unsplit means positive natural degree and absence of a smaller-degree split.
+    Positive image degree and degree equality imply positive source degree.
+proves: ring.reduction.map-degree

@@ -1,0 +1,75 @@
+id: ring.reduction.prime-degree.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Testing the top coefficient in the quotient
+gist: The top coefficient survives exactly because it lies outside the kernel of reduction.
+body: |-
+  *The idea*
+
+  Two features of the quotient matter. Primality prevents new zero products between nonzero classes, and the leading coefficient test prevents a change in the degree against which both factors are measured.
+
+  *The argument*
+
+  *Step 1.* The quotient is an integral domain. By [[ring.quotient.ring]], $\pi(a)=0$ exactly when $a\in(r)$, that is, $r\mid a$. The class of $1$ survives because a prime is a nonunit. If $\pi(a)\pi(b)=0$, then $r\mid ab$, so by [[ring.content.criteria]] one class is zero.
+
+  *Step 2.* The reduced polynomial still has degree $n$. The kernel calculation gives $\pi(a_n)\ne0$ because $r\nmid a_n$. The image [[ring.content.maps]] is
+  $$\bar f=\pi(a_n)X^n+\sum_{i<n}\pi(a_i)X^i,$$
+  so its top term remains in position $n$.
+
+  *Step 3.* Degreewise irreducibility descends to $f$. The equality of degrees just obtained supplies the hypothesis of [[ring.reduction.map-degree]]. Thus a degreewise irreducible image excludes both factors having degree below $n$ in any split of $f$. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Read a zero residue as membership in the principal ideal.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Force a zero factor in the quotient and exclude the zero ring.
+- atom: ring.content.maps
+  capability: apply
+  reason: Identify the reduced leading coefficient.
+- atom: ring.reduction.map-degree
+  capability: apply
+  reason: Reflect the smaller-degree test after the kernel calculation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the quotient
+  output: The quotient is an integral domain.
+- id: s2
+  title: Keep the leading term
+  output: The reduced polynomial still has degree $n$.
+  after:
+  - s1
+- id: s3
+  title: Reflect the obstruction
+  output: Degreewise irreducibility descends to $f$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The base is a domain and the element is prime.
+  used_in:
+  - s1
+- hypothesis: The prime does not divide the leading coefficient.
+  used_in:
+  - s2
+- hypothesis: The original polynomial is nonconstant.
+  used_in:
+  - s3
+- hypothesis: The image is degreewise irreducible.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/ReductionTests.lean
+  declaration: Arche.ReductionTests.primeDegree
+  scope: Ideal.span_singleton_prime supplies the quotient domain. Membership in the kernel keeps the degree.
+    mapDegree gives the implication, which also holds vacuously for constants.
+proves: ring.reduction.prime-degree

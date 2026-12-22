@@ -1,0 +1,80 @@
+id: ring.reduction.everywhere-split.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Three differences of squares
+gist: Integer quadratic factors are impossible, but the cyclic group of nonzero residues always supplies a
+  square for a modular split.
+body: |-
+  *The idea*
+
+  A monic integer split has very few possible constant terms. Modulo a prime the coefficients are less constrained. Completing a square in three ways gives three chances to find a square root, and the product of two nonsquares in a finite field is a square.
+
+  *The argument*
+
+  *Step 1.* The quartic is irreducible over the integers. The leading $1$ excludes a constant nonunit [[ring.content.units]] and forces both leading coefficients in a split to be units. Change both signs if necessary to make the factors monic. Degree addition [[ring.content.polynomials]] allows a line times a cubic or two quadratics. A monic integer line gives an integer root by the quoted evaluation law, whereas $t^4+1>0$ for every integer $t$. For a quadratic split compare coefficients in
+  $$X^4+1=(X^2+aX+b)(X^2+cX+d).$$
+  The cubic and constant terms give $c=-a$ and $bd=1$, hence $b=d=\pm1$. The quadratic coefficient gives $a^2=2b$. Neither $-2$ nor $2$ is an integer square, since $1^2<2<2^2$ and squares are nonnegative. No proper split remains.
+
+  *Step 2.* At least one of $-1,2,-2$ is a square modulo an odd prime. All three residues are nonzero. Choose a generator $u$ of $\mathbb F_p^\times$ by [[grp.abelian.finite-subgroup-of-field-cyclic]]. Write $-1=u^i$ and $2=u^j$. If either exponent is even we have a square. If both are odd, $i+j$ is even and $-2=(u^{(i+j)/2})^2$.
+
+  *Step 3.* Every prime reduction has a proper split into two quadratics. At $p=2$ the middle term of $(X^2+1)^2$ vanishes. For odd $p$, use the available square $s^2$ supplied by the parity argument. The three possible identities are
+  $$\begin{aligned}
+  s^2=-1 &: \quad (X^2-s)(X^2+s)=(X^2)^2-(-1),\\
+  s^2=2 &: \quad (X^2+1-sX)(X^2+1+sX)=(X^2+1)^2-2X^2,\\
+  s^2=-2 &: \quad (X^2-1-sX)(X^2-1+sX)=(X^2-1)^2+2X^2.
+  \end{aligned}$$
+  Each right side expands to $X^4+1$. Each factor has degree $2$ and is a nonunit by [[ring.content.units]]. The leading coefficient remains $1$ at every prime, so losing degree cannot explain any of these splits. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude scalar factors over the integers and certify proper modular splits.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: List the possible degree pairs for an integral factorisation.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Choose a generator to compare the parities of two exponents.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Rule out integer factors
+  output: The quartic is irreducible over the integers.
+- id: s2
+  title: Find a square in odd characteristic
+  output: At least one of $-1,2,-2$ is a square modulo an odd prime.
+- id: s3
+  title: Exhibit the factors
+  output: Every prime reduction has a proper split into two quadratics.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The polynomial is $X^4+1$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The original coefficients are integers.
+  used_in:
+  - s1
+- hypothesis: The modulus is prime.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/ReductionTests.lean
+  declaration: Arche.ReductionTests.allPrimes
+  scope: quarticZ uses the Mathlib monic small-divisor criterion, excludes integer roots by positivity and
+    compares coefficients. squareChoice uses cyclicity and parity. always gives the actual degree-two factors
+    and degree preservation at every prime. allPrimes collects irreducibility and modular failure.
+proves: ring.reduction.everywhere-split
+annotations:
+  quoted:
+  - 'Product evaluation is ring.poly.evaluation from #463.'

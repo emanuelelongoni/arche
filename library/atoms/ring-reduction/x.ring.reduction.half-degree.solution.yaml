@@ -1,0 +1,58 @@
+id: x.ring.reduction.half-degree.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Selecting the smaller factor
+gist: The smaller degree is at most $\lfloor n/2\rfloor$ and both factors may be taken over the integers.
+body: |-
+  *Answer*
+
+  Yes. There is a factor $g\in\mathbb Z[X]$ of degree between $1$ and $\lfloor n/2\rfloor$ with integer quotient. The degree estimate is immediate once both factors have positive degree. The important extra step for a finite search is retaining integer coefficients.
+
+  *The argument*
+
+  *Step 1.* A proper rational split has a factor of the required size. Over the field, nonzero nonunits have positive degree by [[ring.content.units]]. With $f=uv$ and $\deg u\le\deg v$, degree addition [[ring.content.polynomials]] gives $1\le\deg u\le n/2$.
+
+  *Step 2.* The same degree bound holds with an integer divisor and quotient. Apply [[ring.reduction.small-factor]] to the given integer polynomial. Its primitive replacement of the smaller factor keeps that degree while moving the outside scalar into the other factor, which then belongs to $\mathbb Z[X]$. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Ensure both rational degrees are positive.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Bound the smaller summand of the degree.
+- atom: ring.reduction.small-factor
+  capability: apply
+  reason: Choose the integral divisor promised by the stronger result.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Bound the degree
+  output: A proper rational split has a factor of the required size.
+- id: s2
+  title: Choose an integer pair
+  output: The same degree bound holds with an integer divisor and quotient.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The rational polynomial is reducible of degree $n>1$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The original coefficients are integers.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/KroneckerSearch.lean
+  declaration: Arche.KroneckerSearch.small
+  scope: The small-divisor criterion finds the smaller factor over the field. The integral replacement preserves
+    its degree and divides the original in the integer polynomial ring.
+solves: x.ring.reduction.half-degree

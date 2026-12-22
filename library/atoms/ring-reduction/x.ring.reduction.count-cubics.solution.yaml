@@ -1,0 +1,83 @@
+id: x.ring.reduction.count-cubics.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Classifying the reducible cubics
+gist: After subtracting products of three monic lines and products of a monic line with a monic irreducible
+  quadratic, $(p^3-p)/3$ cubics remain.
+body: |-
+  *Answer*
+
+  There are $(p^3-p)/3$ monic irreducible cubics. Counting a reducible cubic once for every root would overcount those that have several roots. Instead separate products of three lines, where the order of the roots does not matter, from products with a single linear factor.
+
+  *The argument*
+
+  *Step 1.* There are $p(p-1)/2$ monic irreducible quadratics. Of the $p^2$ choices for the two lower coefficients, the reducible ones are products $(X-a)(X-b)$ by [[ring.reduction.quadratic]] and the quoted linear factor theorem. The unordered pair of roots including multiplicity determines the product and is recovered by the quoted uniqueness of factorisation over a field. There are $p$ repeated pairs and $\binom p2$ distinct pairs, leaving
+  $$p^2-p-\binom p2=\frac{p(p-1)}2.$$
+
+  *Step 2.* The two disjoint types account for every reducible monic cubic. By [[ring.reduction.cubic]] a reducible cubic has a root and hence a monic linear factor. The remaining monic quadratic either splits or is irreducible. If it splits, the unordered triple of roots has three distinct entries, just two distinct entries with a choice of which repeats, or all entries equal. This gives
+  $$\binom p3+2\binom p2+p=\binom{p+2}3.$$
+  Otherwise the unique monic linear factor and its irreducible quadratic partner are independent choices, giving $p\cdot p(p-1)/2$ products. Uniqueness of the monic factors prevents repetitions within or between these counts.
+
+  *Step 3.* The claimed count follows. The three lower coefficients give $p^3$ possibilities. Subtracting both counts gives
+  $$p^3-\frac{p(p+1)(p+2)}6-\frac{p^2(p-1)}2
+  =\frac{6p^3-(p^3+3p^2+2p)-(3p^3-3p^2)}6
+  =\frac{p^3-p}3.$$ $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Identify the reducible monic quadratics by their field roots.
+- atom: ring.reduction.cubic
+  capability: apply
+  reason: Extract a first root from every reducible cubic.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Count the quadratic choices
+  output: There are $p(p-1)/2$ monic irreducible quadratics.
+- id: s2
+  title: Classify the reducible cubics
+  output: The two disjoint types account for every reducible monic cubic.
+  after:
+  - s1
+- id: s3
+  title: Subtract from the coefficient count
+  output: The claimed count follows.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The coefficient field has $p$ elements.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Only monic polynomials of degree $3$ are counted.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/CubicCount.lean
+  declaration: Arche.CubicCount.exercise
+  scope: Counts the subtype of monic irreducible degree-three polynomials over ZMod p. quadraticParts and cubicParts
+    use roots with multiplicity and the degree-two and degree-three root tests. Sym.card_sym_eq_choose groups
+    all repetitions in one count.
+solves: x.ring.reduction.count-cubics
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: Choose a monic line and an irreducible quadratic independently, then count the three free coefficients.
+  span:
+  - s2
+  - s3
+annotations:
+  quoted:
+  - 'The root and linear factor equivalence is ring.poly.remainder in #425.'
+  - 'Unique monic factorisation over the field follows from ring.euclid.polynomials and ring.factors.pid-unique
+    in #457 and #456.'

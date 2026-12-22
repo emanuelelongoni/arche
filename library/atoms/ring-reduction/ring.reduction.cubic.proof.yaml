@@ -1,0 +1,61 @@
+id: ring.reduction.cubic.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Why a cubic split reveals a root
+gist: Both positive degrees must sum to $3$, forcing one factor to be linear.
+body: |-
+  *The idea*
+
+  Only a line can fit beside a nonconstant factor of degree at least $2$ in a cubic. A line over a field has a root there, and a root gives a line by division.
+
+  *The argument*
+
+  *Step 1.* A reducible cubic has a root in the field. By [[ring.content.units]], nonunit factors of a nonzero polynomial over a field must have positive degree. The degrees add to $3$ by [[ring.content.polynomials]], so one factor is $aX+b$ with $a\ne0$. At $-b/a$ that factor vanishes, and hence so does the product by the quoted evaluation law.
+
+  *Step 2.* A root makes the cubic reducible. If $f(t)=0$, the quoted remainder theorem gives $f=(X-t)g$. Degree addition gives $\deg g=2$. Both factors are nonunits by [[ring.content.units]], so [[ring.content.criteria]] rules out irreducibility. This proves both implications. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Translate positive degree to noninvertibility in the field polynomial ring.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Limit the two positive degrees to $1$ and $2$.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Use the factorisation with two nonunit factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find the line
+  output: A reducible cubic has a root in the field.
+- id: s2
+  title: Recover a proper split
+  output: A root makes the cubic reducible.
+hypotheses:
+- hypothesis: The coefficient ring is a field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The degree is $3$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ReductionTests.lean
+  declaration: Arche.ReductionTests.cubic
+  scope: Mathlib irreducible_iff_roots_eq_zero_of_degree_le_three gives the small-degree equivalence. Convert
+    the empty multiset to pointwise nonvanishing.
+proves: ring.reduction.cubic
+annotations:
+  quoted:
+  - 'Product evaluation is ring.poly.evaluation from #463.'
+  - 'The root and linear factor equivalence is ring.poly.remainder in #425.'

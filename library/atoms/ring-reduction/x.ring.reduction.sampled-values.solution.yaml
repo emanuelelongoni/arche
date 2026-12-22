@@ -1,0 +1,57 @@
+id: x.ring.reduction.sampled-values.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Divisors at consecutive integers
+gist: Each factor value divides the input value. A zero input value gives a linear factor instead of a finite
+  divisor list.
+body: |-
+  *Answer*
+
+  At $i=0,\ldots,d$, the value $g(i)$ is an integer divisor of $f(i)$. For nonzero samples this gives finitely many lists. When $f(i)=0$ the divisor test gives no bound at that point, but $X-i$ can be split off immediately.
+
+  *The argument*
+
+  *Step 1.* Each nonzero sample gives a finite signed divisor list. The integer quotient $h$ gives $f(i)=g(i)h(i)$ by [[ring.reduction.divisor-values]]. Thus if $f(i)\ne0$, one need test only the positive and negative divisors up to $|f(i)|$ in absolute value. When this works at every node, each tuple determines at most one candidate of degree at most $d$.
+
+  *Step 2.* A zero sample supplies a proper split. Every integer divides $0$, so listing divisors there cannot finish. Instead [[ring.reduction.divisor-values]] gives $X-i\mid f$. Since $n>1$, degree addition [[ring.content.polynomials]] gives the quotient positive degree $n-1$. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.divisor-values
+  capability: apply
+  reason: Use both signed divisibility and the zero-sample alternative.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Compute the degree after splitting off a line.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Bound the nonzero samples
+  output: Each nonzero sample gives a finite signed divisor list.
+- id: s2
+  title: Use a zero as a factor
+  output: A zero sample supplies a proper split.
+hypotheses:
+- hypothesis: The divisor and its quotient have integer coefficients.
+  used_in:
+  - s1
+- hypothesis: The divisor has degree at most $d$.
+  used_in:
+  - s1
+- hypothesis: The input has integer coefficients and degree greater than $1$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/KroneckerSearch.lean
+  declaration: Arche.KroneckerSearch.samples
+  scope: Pointwise divisibility, reconstruction, uniqueness, finiteness for nonzero samples, and the zero case
+    with every integer a divisor. rootStep additionally bounds the degree after division.
+solves: x.ring.reduction.sampled-values

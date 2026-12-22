@@ -2,8 +2,10 @@ id: ring.reduction.test
 kind: statement
 cluster: ring-reduction
 status: draft
-body: For a primitive integer polynomial f and a positive prime p, if the reduction is nonzero of
-  the same degree and irreducible in 𝔽ₚ[X], then f is irreducible in ℤ[X].
+body: For a primitive integer polynomial $f$ [[ring.content.gcd]] and a positive prime $p$, apply the reduction
+  map [[ring.forced.reduction]] to the coefficients [[ring.content.maps]]. If the reduction is nonzero of the
+  same degree [[ring.content.polynomials]] and irreducible [[ring.content.criteria]] in $\mathbb F_p[X]$, then
+  $f$ is irreducible in $\mathbb Z[X]$.
 source:
   path: library/sources/A.p310-313.reduction.json
   part: test
@@ -25,3 +27,5 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Test irreducibility in each polynomial ring.
+title: A sufficient reduction test over the integers
+gist: An irreducible reduction of unchanged degree proves irreducibility of a primitive integer polynomial.

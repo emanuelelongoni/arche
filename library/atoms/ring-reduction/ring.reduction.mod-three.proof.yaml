@@ -1,0 +1,59 @@
+id: ring.reduction.mod-three.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: A cubic that takes only the value $1$ modulo $3$
+gist: The cubic term cancels the linear term at all three inputs, excluding any root.
+body: |-
+  *The idea*
+
+  The coefficient $6$ suggests trying $3$. It removes the quadratic term and turns the linear coefficient into $-1$. Although $X^3-X$ is a nonzero polynomial, it vanishes at every element of this field.
+
+  *The argument*
+
+  *Step 1.* The reduced polynomial is irreducible. Reduction [[ring.forced.reduction]] gives $\bar f=X^3+2X+1$. Test the whole field because [[ring.reduction.cubic]] needs the absence of a root. In $\mathbb F_3$,
+  $$\bar f(0)=1,\qquad \bar f(1)=1+2+1=1,\qquad \bar f(2)=8+4+1=1.$$
+  Thus the cubic passes the test.
+
+  *Step 2.* The original cubic is irreducible over both rings. The coefficient of $X^3$ is $1$, so [[ring.reduction.monic-lift]] applies to the reduction just checked. It gives irreducibility over the integers and then the rationals. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Send $6$ to $0$ and $5$ to $2$.
+- atom: ring.reduction.cubic
+  capability: apply
+  reason: Conclude from three nonzero residues.
+- atom: ring.reduction.monic-lift
+  capability: apply
+  reason: Use monicity to lift this particular irreducible cubic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check all residues
+  output: The reduced polynomial is irreducible.
+- id: s2
+  title: Lift the verdict
+  output: The original cubic is irreducible over both rings.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The integer coefficients are the displayed ones.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The modulus is $3$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ReductionTests.lean
+  declaration: Arche.ReductionTests.worked
+  scope: Checks the actual reduction and all three values, then applies cubic and liftMonic.
+proves: ring.reduction.mod-three

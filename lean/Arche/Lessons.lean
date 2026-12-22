@@ -382,3 +382,6 @@ import Arche.Lessons.Rings.IdealLattice
 import Arche.Lessons.Rings.MaximalIdeals
 import Arche.Lessons.Rings.PrincipalExamples
 import Arche.Lessons.Rings.LocalCriteria
+import Arche.Lessons.Rings.ReductionTests
+import Arche.Lessons.Rings.CubicCount
+import Arche.Lessons.Rings.KroneckerSearch

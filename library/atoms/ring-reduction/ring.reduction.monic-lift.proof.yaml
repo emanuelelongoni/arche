@@ -1,0 +1,83 @@
+id: ring.reduction.monic-lift.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Keeping a monic leading coefficient
+gist: A leading coefficient of $1$ survives every reduction and excludes constant nonunit factors over the
+  integers.
+body: |-
+  *The idea*
+
+  An integer factorisation might become invisible because a leading term vanishes or because a constant becomes a unit. The same coefficient $1$ prevents both problems, so no search for exceptional primes is needed.
+
+  *The argument*
+
+  *Step 1.* The reduction is degreewise irreducible of the original degree. No prime divides $1$, so [[ring.reduction.top]] gives $\deg\bar f=\deg f>0$. Over the field any split into smaller degrees would have both degrees positive by [[ring.content.polynomials]], hence two nonunits by [[ring.content.units]], contradicting irreducibility.
+
+  *Step 2.* The integer polynomial is degreewise and ordinarily irreducible. By [[ring.reduction.map-degree]] the smaller-degree test passes back to $f$. Every common coefficient divisor divides $1$, so $f$ is primitive [[ring.content.gcd]]. Thus the hypotheses of [[ring.reduction.test]] hold and $f$ is irreducible over the integers.
+
+  *Step 3.* The image is irreducible over the rationals. The positive degree and primitivity allow [[ring.content.transfer]] to carry the integer result into $\mathbb Q[X]$. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.top
+  capability: apply
+  reason: Use the leading $1$ to preserve degree.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Show a smaller split over the field would use positive degrees.
+- atom: ring.content.units
+  capability: apply
+  reason: Rule out unit factors in that proposed split.
+- atom: ring.reduction.map-degree
+  capability: apply
+  reason: Reflect the degreewise test to the integers.
+- atom: ring.content.gcd
+  capability: apply
+  reason: Check primitivity using the leading coefficient.
+- atom: ring.reduction.test
+  capability: apply
+  reason: Apply the primitive integer test.
+- atom: ring.content.transfer
+  capability: apply
+  reason: Transfer that primitive polynomial to the rationals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Preserve the degree
+  output: The reduction is degreewise irreducible of the original degree.
+- id: s2
+  title: Exclude constant factors
+  output: The integer polynomial is degreewise and ordinarily irreducible.
+  after:
+  - s1
+- id: s3
+  title: Extend coefficients
+  output: The image is irreducible over the rationals.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The integer polynomial is monic.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Its degree is positive.
+  used_in:
+  - s1
+  - s3
+- hypothesis: Reduction modulo the chosen prime is irreducible.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ReductionTests.lean
+  declaration: Arche.ReductionTests.liftMonic
+  scope: Apply mapDegree, then the Mathlib monic small-divisor criterion to exclude an integral split. Mathlib
+    monic fraction-field transfer supplies the final implication.
+proves: ring.reduction.monic-lift

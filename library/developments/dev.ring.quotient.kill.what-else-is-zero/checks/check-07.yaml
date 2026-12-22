@@ -21,6 +21,9 @@ explanation: |-
 
   The first statement fails for the map from $\mathbb{Q}$ to the zero ring, which sends $0$ and $1$ to the same element. The third fails for the inclusion of $\mathbb{Q}$ in $\mathbb{R}$: no rational number is sent to $\sqrt 2$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: for every field F, every ring S and every ring homomorphism f from F to S, f is injective or S has one element, and if f a = 0 for some a ≠ 0 then f x = 0 for all x; and there are a field, a ring and a ring homomorphism that is not injective (ℚ to the one-element ring), and others with a ring homomorphism that is not surjective (ℚ to ℝ)."
+  path: lean/Arche/Developments/RingQuotientKillWhatElseIsZero/Check07.lean
+  declaration: Arche.Developments.RingQuotientKillWhatElseIsZero.Check07.certificate
+  scope: "Proves that for every field F, every ring S (which may be the zero ring) and every ring homomorphism f from F to S, f is injective or S has at most one element (so S is the zero ring), and that if f a = 0 for some a ≠ 0 then f x = 0 for every x. Proves that there is a ring homomorphism out of a field which is not injective (the proof takes ℚ to the one-element ring) and one which is not surjective (ℚ to ℝ)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

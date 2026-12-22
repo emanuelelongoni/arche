@@ -24,6 +24,9 @@ explanation: |-
   $$r = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}, \qquad s = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} .$$
   Then $rs = r$ and $sr = 0$, so $rs - sr = r \neq 0$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: for all rings R and S (not assumed commutative), every ring homomorphism f from R to S and all a, b, r, s with f a = 0 and f b = 0, f sends r*a - b*s, r*a*s and a*r - r*a to 0; and there are such data with f (a + r) ≠ 0 (the identity of ℤ) and such data with f (r*s - s*r) ≠ 0 (the identity of the 2 × 2 integer matrices)."
+  path: lean/Arche/Developments/RingQuotientKillWhatElseIsZero/Check02.lean
+  declaration: Arche.Developments.RingQuotientKillWhatElseIsZero.Check02.certificate
+  scope: "Proves, for all rings R and S (not assumed commutative), every ring homomorphism f from R to S and all a, b, r, s with f a = 0 and f b = 0, that f sends r*a - b*s, r*a*s and a*r - r*a to 0. Proves that there are such data with f (a + r) ≠ 0 (the identity of ℤ) and such data with f (r*s - s*r) ≠ 0 (the identity of the 2 × 2 integer matrices)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

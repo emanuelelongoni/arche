@@ -31,6 +31,9 @@ explanation: |-
 
   The set $\lbrace 0 \rbrace$ is the kernel of the identity map of $\mathbb{Z}$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: for each of the first four subsets there is no ring S with a ring homomorphism from the named ring to S whose zero set is that subset; for the matrices with all entries even and for {0} in ℤ there are a ring S and a ring homomorphism whose zero set is exactly the subset."
+  path: lean/Arche/Developments/RingQuotientKillWhatElseIsZero/Check05.lean
+  declaration: Arche.Developments.RingQuotientKillWhatElseIsZero.Check05.certificate
+  scope: "Proves that no ring homomorphism from the named ring to any ring (any universe) has as its set of elements sent to 0: the empty subset of ℤ, the integers divisible by 4 or by 6, the integers inside ℚ, or the 2 × 2 integer matrices with first column zero. Proves that the matrices with all entries even and the set {0} in ℤ are each exactly the zero set of some ring homomorphism (entrywise reduction mod 2, and the identity of ℤ)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

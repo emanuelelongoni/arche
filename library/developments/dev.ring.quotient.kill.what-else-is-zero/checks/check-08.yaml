@@ -22,6 +22,9 @@ explanation: |-
 
   In $\mathbb{Z}/5$ we have $12 = 2 \neq 0$, and in $\mathbb{Z}/8$ we have $12 = 4 \neq 0$. So in these two cases there is no ring map. There are homomorphisms of the additive groups, for instance $x \mapsto 2x$ from $\mathbb{Z}/12$ to $\mathbb{Z}/8$, since $2 \cdot 12 = 24$ is divisible by $8$. But this one sends $1$ to $2$, so it is not a ring map.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: there is a ring homomorphism from ZMod 12 to ZMod n for n = 1, 4 and 6, and there is none for n = 5 and n = 8."
+  path: lean/Arche/Developments/RingQuotientKillWhatElseIsZero/Check08.lean
+  declaration: Arche.Developments.RingQuotientKillWhatElseIsZero.Check08.certificate
+  scope: "Proves that there is a ring homomorphism from ZMod 12 to ZMod n for n = 1, 4 and 6, and that there is none for n = 5 and n = 8."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

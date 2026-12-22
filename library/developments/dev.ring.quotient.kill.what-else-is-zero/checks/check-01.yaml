@@ -13,6 +13,9 @@ explanation: |-
 
   No smaller positive integer must. Reduction modulo $6$ is a ring map that sends $12$ and $18$ to $0$, and it sends $1, 2, 3, 4, 5$ to values different from $0$.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established: for every ring S and every ring homomorphism f from ℤ to S with f 12 = 0 and f 18 = 0, f 6 = 0; and for each n with 1 ≤ n < 6 there are a ring S and a ring homomorphism f from ℤ to S with f 12 = 0, f 18 = 0 and f n ≠ 0 (reduction to ZMod 6)."
+  path: lean/Arche/Developments/RingQuotientKillWhatElseIsZero/Check01.lean
+  declaration: Arche.Developments.RingQuotientKillWhatElseIsZero.Check01.certificate
+  scope: "Proves that every ring homomorphism f from ℤ to any ring S (any universe, not assumed commutative) with f 12 = 0 and f 18 = 0 has f 6 = 0, and that for each integer n with 1 ≤ n < 6 there are a ring S and such a homomorphism f with f n ≠ 0 (the proof takes reduction to ZMod 6). Together these say that 6 is the least positive integer that must become zero."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

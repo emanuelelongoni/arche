@@ -22,6 +22,9 @@ explanation: |-
 
   A left ideal absorbs on the left. If the name of the second factor is changed from $c$ to $d$, the product changes by $ac - ad = a(c - d)$, which lies in the left ideal. If the name of the first factor is changed from $a$ to $b$, the product changes by $ac - bc = (a - b)c$. For this we would need absorption on the right, and a left ideal need not have it. The matrices whose first column is zero are an example, and they are looked at in section 5.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established, for additive subgroups I of an arbitrary ring: if I absorbs on the right then (a - b)*c ∈ I whenever a - b ∈ I, and a left ideal exists for which this fails; if I absorbs on the left then b*(c - d) ∈ I whenever c - d ∈ I, and a right ideal exists for which this fails; for every left ideal L, a*c - a*d ∈ L whenever c - d ∈ L, and there are a left ideal L and elements with a - b ∈ L and a*c - b*c ∉ L."
+  path: lean/Arche/Developments/RingQuotientKillWhatElseIsZero/Check04.lean
+  declaration: Arche.Developments.RingQuotientKillWhatElseIsZero.Check04.certificate
+  scope: "Proves, for every additive subgroup I of every ring: if I absorbs on the right then (a - b)*c ∈ I whenever a - b ∈ I; if I absorbs on the left then b*(c - d) ∈ I and a*c - a*d ∈ I whenever c - d ∈ I. Proves by 2 × 2 integer matrices that absorbing on the left (first column zero) does not give (a - b)*c ∈ I, so also that for a left ideal renaming the first factor can change the coset of the product, and that absorbing on the right (first row zero) does not give b*(c - d) ∈ I."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

@@ -26,6 +26,9 @@ explanation: |-
 
   The only multiple of $0$ is $0$. Nothing new becomes zero, and the quotient has the same $12$ elements.
 lean:
-  status: uncertified
-  reason: no certificate has been written
-  scope: "To be established, in ZMod 12 for a = 6, 8, 5, 0: the elements x such that f x = 0 for every ring S and every ring homomorphism f from ZMod 12 to S with f a = 0 are exactly those of Ideal.span {a}; this ideal has 2, 3, 12, 1 elements and the quotient by it has 6, 4, 1, 12 elements respectively."
+  path: lean/Arche/Developments/RingQuotientKillWhatElseIsZero/Check06.lean
+  declaration: Arche.Developments.RingQuotientKillWhatElseIsZero.Check06.certificate
+  scope: "Proves, in ZMod 12 for a = 6, 8, 5, 0: the elements x such that f x = 0 for every ring S (any one universe) and every ring homomorphism f from ZMod 12 to S with f a = 0 are exactly those of Ideal.span {a}; this ideal has 2, 3, 12, 1 elements and the quotient of ZMod 12 by it has 6, 4, 1, 12 elements respectively."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

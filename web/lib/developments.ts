@@ -20,6 +20,8 @@ export interface Development {
 
 export type Block =
   | { type: "prose"; html: string }
+  /** Something that computes: one of components/study/objects.tsx, and how it is set at first. */
+  | { type: "live"; name: string; state: Record<string, unknown> }
   | { type: "atom" | "problem"; id: string; kind: string; html: string; solution?: string; lean?: LeanRecord }
   /** An atom told in the words of the lesson. Its link opens the atom itself. */
   | { type: "told"; id: string; kind: string; title: string; html: string }
@@ -31,6 +33,9 @@ export type Block =
 
 const DIR = "library/developments";
 const DIRECTIVE = /^::(atom|problem|check|proofs)\s+(\S+)\s*$/;
+/** `::live pairs group=z12 h=0 k=1`; a list is written `set=0,4,8`. */
+const LIVE = /^::live\s+([\w-]+)((?:\s+[\w-]+=\S+)*)\s*$/;
+const value = (v: string): unknown => (v.includes(",") ? v.split(",").map(value) : /^-?\d+$/.test(v) ? Number(v) : v);
 /** `:::atom <id> | <title>` and `:::pause`, each closed by a line `:::`. */
 const FENCE = /^:::(atom|pause)(?:\s+(\S+))?(?:\s*\|\s*(.+?))?\s*$/;
 
@@ -146,6 +151,12 @@ export function lessonOf(dev: Development): { blocks: Block[]; sections: Section
       const a = f[2] ? loadAtom(f[2]) : null;
       if (!a) blocks.push({ type: "missing", what: f[2] ?? "an atom without a name" });
       else blocks.push({ type: "told", id: f[2], kind: a.kind, title: inline(f[3] ?? ""), html: render(shape(text)) });
+      continue;
+    }
+    const live = LIVE.exec(lines[i]);
+    if (live) {
+      flush();
+      blocks.push({ type: "live", name: live[1], state: Object.fromEntries(live[2].trim().split(/\s+/).filter(Boolean).map((p) => [p.slice(0, p.indexOf("=")), value(p.slice(p.indexOf("=") + 1))])) });
       continue;
     }
     const d = DIRECTIVE.exec(lines[i]);

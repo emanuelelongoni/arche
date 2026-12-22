@@ -1,0 +1,61 @@
+# How the three countings of HK hang together. The body is grown from this list by web/lib/proofmap.ts.
+# Rooms are [x, y, width, height]: x and width in hundredths of the width. What stands lower is used
+# by what stands higher.
+alt: >-
+  Three proofs drawn as three stems that rise from one root and meet at the top. Root: an element x
+  that lies in both H and K. Left stem, by pairs: hk = h′k′ exactly when h′ = hx and k′ = x⁻¹k, so each
+  element of HK takes up |H ∩ K| of the |H||K| pairs. Middle stem, by cosets: hK = h′K exactly
+  when h′ = hx, so HK is made of [H : H ∩ K] cosets of K. Right stem, by an action: (h, k) fixes e exactly
+  when h = k = x, so HK is an orbit whose stabiliser has |H ∩ K| elements. At the top all three arrive at the formula
+  |HK| = |H||K| / |H ∩ K|.
+height: {wide: 640, narrow: 900}
+ground: {wide: 500, narrow: 772}
+rooms:
+  goal:
+    text: '$|HK| = \dfrac{|H| \cdot |K|}{|H \cap K|}$'
+    wide: [50, 60, 34, 96]
+    narrow: [50, 58, 62, 90]
+    tone: goal
+  even:
+    text: 'Each element takes up<br>$|H \cap K|$ of the pairs'
+    wide: [15, 210, 27, 88]
+    narrow: [28, 186, 54, 78]
+  made:
+    text: '$HK$ is made of<br>$[H : H \cap K]$ cosets of $K$'
+    wide: [50, 210, 29, 88]
+    narrow: [66, 330, 60, 78]
+  orbit:
+    text: '$HK$ is an orbit, with<br>$|H \cap K|$ in the stabiliser'
+    wide: [85, 210, 27, 88]
+    narrow: [32, 480, 62, 78]
+  pairs:
+    text: '$hk = h''k''$ exactly when<br>$h'' = hx,\; k'' = x^{-1}k$'
+    wide: [15, 372, 27, 88]
+    narrow: [27, 620, 53, 76]
+  names:
+    text: '$hK = h''K$<br>exactly when<br>$h'' = hx$'
+    wide: [50, 372, 26, 88]
+    narrow: [77, 480, 25, 100]
+  still:
+    text: '$(h, k)$ fixes $e$<br>exactly when<br>$h = k = x$'
+    wide: [85, 372, 24, 88]
+    narrow: [78, 636, 42, 78]
+  x:
+    text: 'an element $x$<br>that lies in $H$ and in $K$'
+    wide: [50, 568, 42, 92]
+    narrow: [50, 834, 74, 84]
+    tone: ground
+struts:
+  - [even, goal, 14, -40]
+  - [made, goal, 14]
+  - [orbit, goal, 14, 40]
+  - [pairs, even, 13]
+  - [names, made, 13]
+  - [still, orbit, 13]
+  - [x, pairs, 15, -60]
+  - [x, names, 15]
+  - [x, still, 15, 60]
+routes:
+  - {text: pairs, wide: [6, 290], narrow: [9, 330]}
+  - {text: cosets, wide: [42, 290], narrow: [88, 400]}
+  - {text: an action, wide: [95, 290], narrow: [91, 560]}

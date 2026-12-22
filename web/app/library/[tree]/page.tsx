@@ -21,7 +21,7 @@ export default async function ShelfPage({ params }: Props) {
     <>
       <Header home={`/?in=${shelf.tree}`}>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href={`/?in=${shelf.tree}`}>Back to the plant</Link>
+          <Link href={`/?in=${shelf.tree}`}>Back to the tree</Link>
         </nav>
       </Header>
       <main className="page">

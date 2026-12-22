@@ -70,6 +70,8 @@ A small key names them when level 0 is reached.
 
 **The list.** The same content as nested lists of links, one keypress or click away ("As a list"), and always present for a screen reader.
 
+**For now the tree stops at the lessons.** The smallest thing on it is a lesson, and a click on one opens it. The level inside a lesson, described above as level 0, is switched off (`INTO_LESSONS` in `lib/plant/engine.ts`) and waits for higher levels: its shape is meant for a whole lesson in a much larger plant, a leaf for an inquiry, a bubble for a group of inquiries, and a tree for the levels above. Nothing of it was removed.
+
 ## Reading
 
 - Newsreader at 19 px on 1.62, measure 34 rem, which is about 68 characters; 18 px on a phone. Headings italic, `--ink`. KaTeX at 1.04 em, set on the server. A wide display scrolls inside its own line and never widens the page; on a wide window it may first use some of the right margin.
@@ -81,7 +83,7 @@ A small key names them when level 0 is reached.
 
 ## A lesson
 
-*A prototype, first tried on `dev.grp.cosets.lagrange.equal-cosets`.* A development is called a lesson on its page. The rule behind all of it: the eye never has to leave the sentence it is on, and what helps stands beside that sentence.
+*A prototype, tried on `dev.grp.cosets.lagrange.equal-cosets` and `dev.grp.cosets.product-formula.ambiguity`.* A development is called a lesson on its page. The rule behind all of it: the eye never has to leave the sentence it is on, and what helps stands beside that sentence.
 
 **The page begins with the mathematics.** Title, then the first sentence. No purpose, no list of what is assumed, no status, no counts. That the lesson is a draft, and which answers have a Lean certificate, stands at the foot.
 
@@ -95,7 +97,7 @@ What a note is for: a picture of what the sentence says; a habit of mind worth n
 
 **A pause** asks the reader to stop and think, in italic behind an empty bud. What there is to say about it is folded. At most three in a lesson, and only where a guess is worth making.
 
-**An atom beside the text** (`Sheet.tsx`). Any link to an atom opens it in a sheet from the right, over the lesson, with its proofs and examples; the lesson stays where it was. Links inside the sheet stay in the sheet, with a way back. The links are ordinary ones: a new tab, a middle click and a page without scripts reach the atom's own page.
+**An atom beside the text** (`Sheet.tsx`). The name of a statement leaves for its own page ("A theorem", below). Any other link to an atom, inside a sentence, opens it in a sheet from the right, over the lesson, with its proofs and examples; the lesson stays where it was. Links inside the sheet stay in the sheet, with a way back. The links are ordinary ones: a new tab, a middle click and a page without scripts reach the atom's own page.
 
 **The map of proofs** (`lib/proofmap.ts`). Where a statement has more than one proof, a picture shows how they hang together. It is read as it grows. Under the ground is what the proofs have in common that is not about this subject, such as "a map, a partition and a relation are one thing"; each proof is a stem that rises from it; they meet again in the statements they share; the conclusion is at the top. It is one body, grown and not drawn: rooms and struts are melted together with fillets, so it has the look of a printed bracket or a bone, thick where much depends on it and open where nothing does, with the printer's layer lines along its edge. Rules:
 
@@ -105,6 +107,26 @@ What a note is for: a picture of what the sentence says; a habit of mind worth n
 - there are two shapes, wide and narrow, from one description, and no label is shrunk to fit.
 
 The description is a YAML file of rooms and struts; the body is computed when the site is built, so the next one costs a dozen lines.
+
+## A theorem
+
+The name of a statement in a lesson opens a page with everything there is about it (`app/atom/[id]`, `lib/theorem.ts`). From the top: the statement as it stands; its proofs, with their steps, what each uses and how they differ; its neighbours; examples; what is false nearby; exercises; what it rests on and what rests on it; the lessons that tell it.
+
+The neighbours are drawn as a compass: stronger statements above, weaker ones below, the same idea elsewhere to the left, what it is easily confused with to the right. A side with nothing on it is left out. The way back goes to the place in the lesson one came from.
+
+## Writing
+
+One may write anywhere: on a lesson, a statement, an inquiry and the tree.
+
+- **A pencil just writes.** No mode has to be entered. A finger still scrolls, and a tap of the pencil is a click. With a mouse, or for the other tools, one opens the pencil case at the bottom right: pen, highlighter, eraser, three inks, a note, a whiteboard, a link, a live object, undo and redo.
+- **A mark belongs to the words it was made beside**, not to a place on the screen. It is kept with the nearest passage, so it stays there when the window narrows. If the passage is rewritten, the mark is still kept, but has lost its place.
+- **Whiteboards have no edge.** One is put beside a passage, or on another whiteboard, and opens from there. Two fingers zoom, one finger moves.
+- **The desk** (`/desk`) holds all whiteboards, the pages kept, the pages written on, and solutions.
+- **Mathematics is entered in one field** (`components/study/MathField.tsx`), typed or by hand. Typed text may mix words, LaTeX and Unicode, and is shown set as one types. By hand, the strokes are kept as strokes. A problem has such a field under it.
+- **Review by a model is prepared and not connected.** `lib/study/review.ts` says what is sent and what comes back; `app/api/review` answers that nothing is connected.
+- **Everything is kept in this browser** (IndexedDB) until there are accounts. Clearing the browser's data loses it.
+
+A **live object** is one entry in `components/study/objects.tsx`: a name, a first state, and a component that shows a state and reports a new one. The same object can stand in a lesson, on a page and on a whiteboard.
 
 ## Gathered developments
 

@@ -43,7 +43,7 @@ export default async function Read({ params }: Props) {
     <>
       <Header home={back}>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href={back}>Back to the plant</Link>
+          <Link href={back}>Back to the tree</Link>
           {place && (
             <>
               <i aria-hidden="true" className="crumbs__last" />
@@ -60,7 +60,7 @@ export default async function Read({ params }: Props) {
           <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(dev?.title ?? plan!.title) }} />
         </header>
         {plan && <GatheredAtoms dev={plan} />}
-        {lesson && <Lesson blocks={lesson.blocks} />}
+        {lesson && <Lesson blocks={lesson.blocks} id={id} />}
         {next && (
           <nav className="onward" aria-label="Where to go from here">
             {next.spine.length > 0 && (

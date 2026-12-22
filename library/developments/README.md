@@ -1,6 +1,8 @@
-# Developments
+# Lessons
 
-**Proposed format.** Eight developments stand here, written for the first inquiry ("uniform fibres", mapped in [docs/vision/level-2-map.md](../../docs/vision/level-2-map.md)). The format is the one the [gluing trial](../../docs/vision/gluing-trial.md) arrived at; the owner has not ruled on it and no schema validates it yet. Write a development only on a ticket.
+**The word.** On 22 December 2026 the owner chose *lesson* for what this folder calls a development. Pages and new prose say "lesson". The IDs (`dev.*`), this folder, the tools and the Lean paths keep the old word, and so does the rest of this file for now. The name is not quite free: the [glossary](../../GLOSSARY.md) uses "lesson" for a development as one student receives it, and `lean/Arche/Lessons/` holds certificates of atoms. The glossary has to be settled before the rename goes further.
+
+**Proposed format.** The first eight were written for the first inquiry ("uniform fibres", mapped in [docs/vision/level-2-map.md](../../docs/vision/level-2-map.md)). The format is the one the [gluing trial](../../docs/vision/gluing-trial.md) arrived at; the owner has not ruled on it and no schema validates it yet. Write a development only on a ticket.
 
 A development is a sustained piece of exposition that cites atoms and carries its own prose ([glossary](../../GLOSSARY.md)). The source is Markdown with YAML front matter (`id`, `title`, `purpose`, `assumes`) and three line directives:
 
@@ -27,14 +29,15 @@ This writes `<id>.html` beside the source. The page loads its typesetting from a
 
 ## The new form (prototype)
 
-The owner asked on 22 December 2026 for a new way of writing these, to be refined on prototypes. The first is `dev.grp.cosets.lagrange.equal-cosets`; the others keep the old form until the owner says otherwise. How it looks is in [web/DESIGN.md](../../web/DESIGN.md), "A lesson"; read it in the web app, since `tools/render_development.py` does not know these forms.
+The owner asked on 22 December 2026 for a new way of writing these, to be refined on prototypes. The first two are `dev.grp.cosets.lagrange.equal-cosets` and `dev.grp.cosets.product-formula.ambiguity`; the others keep the old form until the owner says otherwise. How it looks is in [web/DESIGN.md](../../web/DESIGN.md), "A lesson"; read it in the web app, since `tools/render_development.py` does not know these forms.
 
 | In the source | On the page |
 |---|---|
-| `:::atom <id> \| <title>` … `:::` | The atom **in the lesson's own words**. Its kind is a link that opens the atom itself. |
+| `:::atom <id> \| <title>` … `:::` | The atom **in the lesson's own words**. Its name is a link to the page with everything about it. |
 | `[a phrase][^name]`, and `[^name]: …` below | A note in the margin beside the phrase. A line `![figure]` in it shows `<id>/figures/figure.svg`. |
 | `:::pause` question `+++` answer `:::` | A question to stop at, with the answer folded. The answer may be left out. |
 | `::proofs <name>` | The map of proofs described in `<id>/figures/<name>.yaml` |
+| `::live <name> key=value …` | Something that computes in the page, from `web/components/study/objects.tsx`: `pairs` (all products of two subsets), `translates` (a subset of $\mathbb{Z}/n$, moved about) |
 
 **What an adapted atom may do.** Leave out, reorder, rename, and choose the case the lesson needs. It may not say more than its atom proves; if it has to, the library is missing an atom, so ask for it.
 
@@ -42,6 +45,7 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 
 - Begin with something one can see, and let the question come from it. A definition arrives when it is wanted.
 - At each fork say what the choices are and why this one is taken. Where a wrong turn teaches something, take it, and say what it taught.
+- A statement may come after its proof. Where the argument is how one would find the statement, argue in prose, and let the statement gather what was found. Where a reader needs to know the aim first, state it first.
 - When a proof ends, ask what it used and what it did not. When one seems too short, try it where the conclusion is false.
 - Say each thing once. What a reader must remember, they meet again in words, not by number: "a coset can be named by any of its elements", never "condition (iii)".
 - Speak of the mathematics. The page never mentions the library, its atoms, the lesson itself, a book or a chapter.
@@ -53,6 +57,7 @@ The owner asked on 22 December 2026 for a new way of writing these, to be refine
 1. `python3 tools/lint_lessons.py <id>` finds references to things that are far off or not on the page, talk about the library, books, repeated sentences, and lists that run along a line.
 2. Give the page to a fresh reader, an agent that has not seen the source, as screenshots of one screen each, to be read in order and never turned back. It reports what it no longer had in mind, what it read twice, and what stuck.
 3. Look at it at 1440, 1100 and 390 px. Nothing scrolls sideways.
+4. In a map of proofs, read each strut as a claim: what stands lower must suffice for what stands on it. "The products agree when" does not carry a count that needs "exactly when".
 
 ## Writing a development
 

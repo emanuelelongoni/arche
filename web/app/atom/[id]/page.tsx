@@ -2,15 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AtomBlock, AtomRows, Lean } from "../../../components/Atom";
+import { Compass } from "../../../components/Compass";
 import { Html } from "../../../components/Html";
 import { Header } from "../../../components/Mark";
+import { Sheet } from "../../../components/Sheet";
+import { Answer } from "../../../components/study/Answer";
+import { Way } from "../../../components/Way";
 import { entriesOf } from "../../../lib/chapters";
-import { shownIn } from "../../../lib/developments";
+import { developments, shownIn } from "../../../lib/developments";
 import { gathered } from "../../../lib/inquiries";
-import { bodyUnderTitle, atomBody, inline, isUntitled, labelHtml, plainTitle } from "../../../lib/render";
+import { atomBody, bodyUnderTitle, inline, isUntitled, labelHtml, plainTitle } from "../../../lib/render";
 import { hasAtom, incoming, kindName, loadAtom } from "../../../lib/repo";
+import { compassOf, problemsOf, proofView, said, usesOf, type ProofView } from "../../../lib/theorem";
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ from?: string }> };
 
 // Rendered when asked for: there are more than 21,000.
 export const dynamic = "force-dynamic";
@@ -25,104 +30,232 @@ const gistOf = (id: string) => {
   return g ? inline(g).replace(/<\/?a\b[^>]*>/g, "") : undefined;
 };
 
-function Links({ title, ids, kinds }: { title: string; ids: string[]; kinds?: boolean }) {
-  if (!ids.length) return null;
-  const first = ids.length > 14 ? 10 : ids.length;
+/** A list that shows its beginning, and the rest when asked. */
+function List({ ids, first = 8, kinds, gist = gistOf }: { ids: string[]; first?: number; kinds?: boolean; gist?: ((id: string) => string | undefined) | null }) {
+  const n = ids.length > first + 3 ? first : ids.length;
   return (
-    <section className="links">
-      <h2>{title}</h2>
-      <AtomRows ids={ids.slice(0, first)} gist={gistOf} kinds={kinds} />
-      {first < ids.length && (
-        <details>
-          <summary>{ids.length - first} more</summary>
-          <AtomRows ids={ids.slice(first)} kinds={kinds} />
+    <>
+      <AtomRows ids={ids.slice(0, n)} gist={gist ?? undefined} kinds={kinds} />
+      {n < ids.length && (
+        <details className="more">
+          <summary>The others</summary>
+          <AtomRows ids={ids.slice(n)} kinds={kinds} />
         </details>
       )}
-    </section>
+    </>
   );
 }
 
-function Folded({ title, ids, open }: { title: string; ids: string[]; open?: boolean }) {
-  if (!ids.length) return null;
+function Proof({ p, open, named }: { p: ProofView; open: boolean; named: boolean }) {
+  const a = loadAtom(p.id)!;
   return (
-    <section className="links">
-      <h2>{title}</h2>
-      {ids.map((id) => {
-        const a = loadAtom(id);
-        if (!a) return null;
-        const block = <AtomBlock id={id} kind={a.kind} html={bodyUnderTitle(id)} lean={a.lean} />;
-        return open ? (
-          <div key={id}>{block}</div>
-        ) : (
-          <details key={id}>
-            <summary dangerouslySetInnerHTML={{ __html: a.kind === "solution" ? "Show it" : labelHtml(id) }} />
-            {block}
-          </details>
-        );
-      })}
-    </section>
+    <details className="route" id={p.id} open={open}>
+      <summary>
+        <b dangerouslySetInnerHTML={{ __html: p.title || (named ? "Another proof" : "The proof") }} />
+        {p.gist && <span dangerouslySetInnerHTML={{ __html: p.gist }} />}
+      </summary>
+      <div className="route__in">
+        <div>
+          <Html className="atom__body" html={bodyUnderTitle(p.id)} />
+          <Lean lean={a.lean} />
+        </div>
+        {(p.steps.length > 1 || p.techniques.length > 0) && (
+          <aside>
+            {p.steps.length > 1 && (
+              <ol className="route__steps">
+                {p.steps.map((s) => (
+                  <li key={s.id}>
+                    <span dangerouslySetInnerHTML={{ __html: s.html }} />
+                    {s.after && <small>{s.after}</small>}
+                  </li>
+                ))}
+              </ol>
+            )}
+            {p.hypotheses.some((h) => h.steps) && (
+              <>
+                <h4>Where the assumptions are used</h4>
+                <ul>
+                  {p.hypotheses.map((h, i) => (
+                    <li key={i}>
+                      <span dangerouslySetInnerHTML={{ __html: h.html }} /> <small>{h.steps ? `${h.steps.includes(",") ? "steps" : "step"} ${h.steps}` : "throughout"}</small>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {p.techniques.length > 0 && (
+              <>
+                <h4>{p.techniques.length > 1 ? "Techniques" : "Technique"}</h4>
+                <ul>
+                  {p.techniques.map((t) => (
+                    <li key={t.id}>
+                      <Link href={`/atom/${t.id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: t.title }} />
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </aside>
+        )}
+      </div>
+    </details>
   );
 }
 
-export default async function AtomPage({ params }: Props) {
+export default async function AtomPage({ params, searchParams }: Props) {
   const { id } = await params;
+  const { from } = await searchParams;
   const a = loadAtom(id);
   if (!a) notFound();
   const near = incoming(id);
   const devs = shownIn(id);
   const plans = [...gathered().values()].filter((d) => d.shows.includes(id));
   const inPlant = devs.length + plans.length > 0;
+  const lesson = from ? developments().get(from) : undefined;
   const places = entriesOf(id);
-  const requires = (a.requires ?? []).flatMap((r) => (r && hasAtom(r.atom) ? [r.atom] : []));
+  const requires = [...new Map((a.requires ?? []).flatMap((r) => (r && hasAtom(r.atom) ? [[r.atom, r.reason] as const] : [])))];
   const parent = a.proves ?? a.refutes ?? a.solves;
+  const ties = compassOf(a);
+  const proofs = near.proofs.map(proofView);
+  const comparisons = near.proofs.flatMap((p) => incoming(p).comparisons).filter((c, i, all) => all.indexOf(c) === i);
+  const problems = problemsOf(id);
+  const uses = usesOf(id);
+  const back = lesson ? `/read/${lesson.id}#${id}` : inPlant ? `/?at=${id}` : "/";
+  const title = labelHtml(id);
+  // Without a title of its own it is not given its first words twice.
+  const bare = isUntitled(id);
+
+  const parts = [
+    proofs.length && { id: "proofs", html: proofs.length > 1 ? "Proofs" : "The proof" },
+    ties.stronger.length + ties.weaker.length + ties.same.length + ties.apart.length + ties.light.length && { id: "neighbours", html: "Its neighbours" },
+    near.examples.length && { id: "examples", html: "Examples" },
+    near.falseClaims.length && { id: "false", html: "False claims nearby" },
+    problems.length && { id: "exercises", html: "Exercises" },
+    requires.length + uses.length && { id: "place", html: "Before and after it" },
+  ].filter((p) => !!p);
+
   return (
     <>
       <Header home={inPlant ? `/?at=${id}` : "/"}>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href={inPlant ? `/?at=${id}` : "/"}>Back to the plant</Link>
+          <Link href={back}>{lesson ? "Back to the lesson" : "Back to the tree"}</Link>
+          {lesson && (
+            <>
+              <i aria-hidden="true" className="crumbs__last" />
+              <Link href={back} className="crumbs__last" dangerouslySetInnerHTML={{ __html: inline(lesson.title) }} />
+            </>
+          )}
         </nav>
       </Header>
-      <main className="page">
-        <header className="page__head" style={{ marginBottom: 40 }}>
-          <span className="atom__kind">{kindName(a.kind)}</span>
-          <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: labelHtml(id) }} />
-          {a.gist && <p className="page__lead" dangerouslySetInnerHTML={{ __html: inline(a.gist) }} />}
-          <p className="draft">
-            {a.status === "draft" ? "Draft." : `Status: ${a.status}.`} <code>{id}</code>
-          </p>
+      {parts.length > 1 && <Way title={title} parts={parts} />}
+      <main className="page page--folio" id="top">
+        <header className="folio__head">
+          {!bare && <span className="atom__kind">{kindName(a.kind)}</span>}
+          <h1 className="t-h1" data-plain={plainTitle(id)} data-kind={kindName(a.kind)} dangerouslySetInnerHTML={{ __html: bare ? kindName(a.kind) : title }} />
           {parent && hasAtom(parent) && (
             <p className="assumes">
-              <b>{a.proves ? "It proves" : a.refutes ? "It refutes" : "It solves"}</b> <Link href={`/atom/${parent}`} prefetch={false} dangerouslySetInnerHTML={{ __html: labelHtml(parent) }} />
+              {a.proves ? "A proof of " : a.refutes ? "It shows to be false: " : "A solution of "}
+              <Link href={`/atom/${parent}`} prefetch={false} data-leave="" dangerouslySetInnerHTML={{ __html: labelHtml(parent) }} />
             </p>
           )}
         </header>
-        <Html className="atom__body" html={bodyUnderTitle(id)} />
+        <Html className="atom__body folio__says" html={bodyUnderTitle(id)} />
         <Lean lean={a.lean} />
-        <Folded title={near.proofs.length > 1 ? "Proofs" : "Proof"} ids={near.proofs} />
-        <Folded title="Solution" ids={near.solutions} />
-        <Folded title={near.witnesses.length > 1 ? "Witnesses" : "Witness"} ids={near.witnesses} open />
-        <Links title="Examples" ids={near.examples} />
-        <Links title="False claims nearby" ids={near.falseClaims} />
-        <Links title="Problems" ids={near.problems} />
-        <Links title="What it requires" ids={[...new Set(requires)]} kinds />
-        {devs.length > 0 && (
-          <section className="links">
-            <h2>Shown in</h2>
+        {a.kind === "problem" && <Answer problem={id} title={plainTitle(id)} />}
+        {near.solutions.length > 0 && (
+          <details className="solution">
+            <summary>Show a solution</summary>
+            {near.solutions.map((s) => (
+              <Html key={s} className="atom__body" html={atomBody(loadAtom(s)?.body ?? "")} />
+            ))}
+          </details>
+        )}
+        {near.witnesses.map((w) => (
+          <AtomBlock key={w} id={w} kind="witness" html={bodyUnderTitle(w)} lean={loadAtom(w)?.lean} />
+        ))}
+
+        {proofs.length > 0 && (
+          <section className="folio__part" id="proofs">
+            <h2>{proofs.length > 1 ? `${["Two", "Three", "Four", "Five", "Six"][proofs.length - 2] ?? proofs.length} proofs` : "The proof"}</h2>
+            <div className="routes">
+              {proofs.map((p) => (
+                <Proof key={p.id} p={p} open={proofs.length === 1} named={proofs.length > 1} />
+              ))}
+            </div>
+            {comparisons.length > 0 && (
+              <details className="apart">
+                <summary>How they differ</summary>
+                {comparisons.map((c) => (
+                  <Html key={c} className="atom__body" html={atomBody(loadAtom(c)?.body ?? "")} />
+                ))}
+              </details>
+            )}
+          </section>
+        )}
+
+        <Compass title={title} ties={ties} />
+
+        {near.examples.length > 0 && (
+          <section className="folio__part" id="examples">
+            <h2>Examples</h2>
+            <List ids={near.examples} />
+          </section>
+        )}
+        {near.falseClaims.length > 0 && (
+          <section className="folio__part" id="false">
+            <h2>False claims nearby</h2>
+            <List ids={near.falseClaims} />
+          </section>
+        )}
+        {problems.length > 0 && (
+          <section className="folio__part" id="exercises">
+            <h2>Exercises</h2>
+            <ol className="tasks">
+              {problems.slice(0, 6).map((p) => (
+                <li key={p.id}>
+                  <Link href={`/atom/${p.id}`} prefetch={false} data-leave="" dangerouslySetInnerHTML={{ __html: p.html }} />
+                </li>
+              ))}
+            </ol>
+            {problems.length > 6 && (
+              <details className="more">
+                <summary>More</summary>
+                <ol className="tasks" start={7}>
+                  {problems.slice(6, 60).map((p) => (
+                    <li key={p.id}>
+                      <Link href={`/atom/${p.id}`} prefetch={false} data-leave="" dangerouslySetInnerHTML={{ __html: p.html }} />
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
+          </section>
+        )}
+        {requires.length + uses.length > 0 && (
+          <section className="folio__part folio__two" id="place">
+            {requires.length > 0 && (
+              <div>
+                <h2>What it rests on</h2>
+                <List ids={requires.map(([r]) => r)} first={7} gist={(r) => { const why = requires.find(([x]) => x === r)?.[1]; return why ? said(why) : undefined; }} />
+              </div>
+            )}
+            {uses.length > 0 && (
+              <div>
+                <h2>What rests on it</h2>
+                <List ids={uses.map((u) => u.id)} first={7} />
+              </div>
+            )}
+          </section>
+        )}
+        {(devs.length > 0 || plans.length > 0) && (
+          <section className="folio__part">
+            <h2>Lessons that use it</h2>
             <ul className="rows">
               {devs.map((d) => (
                 <li key={d.id}>
-                  <Link href={`/read/${d.id}#${id}`} prefetch={false}>
-                    {d.title}
-                  </Link>
+                  <Link href={`/read/${d.id}#${id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: inline(d.title) }} />
                 </li>
               ))}
-            </ul>
-          </section>
-        )}
-        {plans.length > 0 && (
-          <section className="links">
-            <h2>To be used in</h2>
-            <ul className="rows">
               {plans.map((d) => (
                 <li key={d.id}>
                   <Link href={`/read/${d.id}#${id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: inline(d.title) }} />
@@ -132,23 +265,24 @@ export default async function AtomPage({ params }: Props) {
             </ul>
           </section>
         )}
-        {places.length > 0 && (
-          <section className="links">
-            <h2>By subject</h2>
-            <ul className="rows">
+        <footer className="colophon">
+          <p>
+            {a.status === "draft" ? "Draft." : `Status: ${a.status}.`} <code>{id}</code>
+          </p>
+          {places.length > 0 && (
+            <ul>
               {places.map(({ shelf, chapter, entry }) => (
                 <li key={entry.id}>
                   <Link href={`/library/${shelf.tree}/${chapter.key}#${entry.id}`} prefetch={false}>
                     {shelf.title}: {chapter.title}
                   </Link>
-                  <small dangerouslySetInnerHTML={{ __html: inline(entry.about) }} />
                 </li>
               ))}
             </ul>
-          </section>
-        )}
-        {isUntitled(id) && a.kind !== "problem" && a.kind !== "solution" && <p className="draft" style={{ marginTop: 40 }}>This atom has no title yet; it is named here by its first words.</p>}
+          )}
+        </footer>
       </main>
+      <Sheet />
     </>
   );
 }

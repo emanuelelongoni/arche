@@ -6,6 +6,8 @@ import "../../design/base.css";
 import "katex/dist/katex.min.css";
 import "./globals.css";
 import "./lesson.css";
+import "./study.css";
+import { Study } from "../components/study/Study";
 
 const newsreader = Newsreader({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], axes: ["opsz"], variable: "--loaded-serif" });
 const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--loaded-mono" });
@@ -19,7 +21,10 @@ export const viewport: Viewport = { themeColor: "#FAFCF7" };
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-GB" className={`${newsreader.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Study />
+      </body>
     </html>
   );
 }

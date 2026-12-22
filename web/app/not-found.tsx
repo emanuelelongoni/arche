@@ -8,7 +8,7 @@ export default function NotFound() {
       <main className="page">
         <h1 className="t-h1">Nothing grows here</h1>
         <p>
-          The library has nothing under this name. <Link href="/">Back to the plant</Link>
+          The library has nothing under this name. <Link href="/">Back to the tree</Link>
         </p>
       </main>
     </>

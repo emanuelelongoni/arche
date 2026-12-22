@@ -5,14 +5,14 @@ about:
 capability: explain
 form: locate
 question: |-
-  Here is the proof of the lemma, step by step. Select every step that uses closure of $H$ or of $K$ under products or inverses, that is, every step that would fail if $H$ and $K$ were merely subsets of $G$.
+  Select every step whose own reasoning uses that $H$ or $K$ is closed under products or inverses. Take the results of the earlier steps as given.
 locate:
   proof: grp.cosets.product-fibres.proof-solve-for-the-overlap
   answer: [s1, s3, s5]
 explanation: |-
   Closure is used in three steps. Step 1 needs $H$ closed under inverses and products to put $h^{-1}h'$ in $H$; step 3 needs the same of $K$ to put $kk'^{-1}$ in $K$; step 5 needs $H$ closed under products for $hx \in H$, and $K$ closed under inverses and products for $x^{-1}k \in K$. Steps 2, 4 and 6 are identities in $G$, and step 7 is cancellation in $G$: they hold for any elements whatever.
 
-  Nothing in the proof used that $G$ is finite; the lemma holds with infinite cardinals. Nothing used that $HK$ is a subgroup, and in general it is not one.
+  Nothing in the proof used that $G$ is finite; the statement holds with infinite cardinals. Nothing used that $HK$ is a subgroup, and in general it is not one.
 lean:
   path: lean/Arche/Developments/ProductFormulaAmbiguity/Check04.lean
   declaration: Arche.Developments.ProductFormulaAmbiguity.Check04.certificate

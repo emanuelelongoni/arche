@@ -1,0 +1,137 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { blank, isEmpty, newId, remove, save, useAll, type Paper } from "../../lib/study/store";
+import { wordsToHtml } from "../../lib/study/words";
+import { hrefOf, placesOf } from "./Board";
+import { Thumb } from "./Card";
+import { HandView } from "./MathField";
+
+const when = (t: number) => new Date(t).toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+
+function Boards({ of, papers }: { of: Paper[]; papers: Paper[] }) {
+  const [asked, setAsked] = useState<string | null>(null);
+  return (
+    <ul className="boards">
+      {of.map((b) => {
+        const from = placesOf(b.id, papers).filter((f) => f.paper.id !== b.parent);
+        const inside = papers.filter((p) => p.parent === b.id);
+        return (
+          <li key={b.id}>
+            <Link href={hrefOf(b.id)} className="boards__face">
+              <Thumb paper={b} />
+              <span>{b.title || "Whiteboard"}</span>
+            </Link>
+            {from.map((f, i) => (
+              <p key={i} className="boards__from">
+                Beside <Link href={hrefOf(f.paper.id)}>{f.paper.title}</Link>
+                {f.quote && <q>{f.quote}</q>}
+              </p>
+            ))}
+            <p className="boards__acts">
+              <time>{when(b.changed)}</time>
+              {asked === b.id ? (
+                <>
+                  <button type="button" onClick={() => void remove(b.id)}>
+                    Throw away for good
+                  </button>
+                  <button type="button" onClick={() => setAsked(null)}>
+                    Keep
+                  </button>
+                </>
+              ) : (
+                <button type="button" onClick={() => setAsked(b.id)}>
+                  Throw away
+                </button>
+              )}
+            </p>
+            {inside.length > 0 && <Boards of={inside} papers={papers} />}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Everything the reader has made or kept. */
+export function Desk() {
+  const papers = useAll();
+  const router = useRouter();
+  if (!papers) return null;
+  const known = new Set(papers.map((p) => p.id));
+  const boards = papers.filter((p) => p.id.startsWith("board:") && (!p.parent || !known.has(p.parent)));
+  const pages = papers.filter((p) => p.id.startsWith("page:") && !isEmpty(p));
+  const kept = papers.filter((p) => p.id.startsWith("kept:"));
+  const answers = papers.filter((p) => p.id.startsWith("answer:") && !isEmpty(p));
+  const make = async () => {
+    const id = newId();
+    await save(blank(`board:${id}`, "Whiteboard"));
+    router.push(`/board/${id}`);
+  };
+  return (
+    <div className="desk">
+      <section>
+        <h2 className="t-h2">Whiteboards</h2>
+        <button type="button" className="btn" onClick={() => void make()}>
+          New whiteboard
+        </button>
+        {boards.length > 0 && <Boards of={boards} papers={papers} />}
+      </section>
+      {kept.length > 0 && (
+        <section>
+          <h2 className="t-h2">Kept</h2>
+          <ul className="rows">
+            {kept.map((p) => (
+              <li key={p.id}>
+                <Link href={hrefOf(p.id)}>{p.title}</Link>
+                <span className="tag">{p.kind}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {pages.length > 0 && (
+        <section>
+          <h2 className="t-h2">Pages you have written on</h2>
+          <ul className="rows">
+            {pages.map((p) => {
+              const quotes = [...new Set([...p.strokes, ...p.things].map((x) => x.quote).filter(Boolean))].slice(0, 3);
+              return (
+                <li key={p.id}>
+                  <Link href={hrefOf(p.id)}>{p.title}</Link>
+                  <time>{when(p.changed)}</time>
+                  {quotes.length > 0 && p.id !== "page:/" && (
+                    <small>
+                      Beside{" "}
+                      {quotes.map((q, i) => (
+                        <q key={i}>{q}</q>
+                      ))}
+                    </small>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+      {answers.length > 0 && (
+        <section>
+          <h2 className="t-h2">Your solutions</h2>
+          <ul className="solutions">
+            {answers.map((p) => (
+              <li key={p.id}>
+                <Link href={`/atom/${p.id.slice(7)}`}>{p.title}</Link>
+                {p.answer?.source.trim() && <div dangerouslySetInnerHTML={{ __html: wordsToHtml(p.answer.source) }} />}
+                {p.answer?.hand && <HandView hand={p.answer.hand} />}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {!boards.length && !kept.length && !pages.length && !answers.length && <p className="quiet">Whatever you write on a page, and every whiteboard and lesson you keep, will be here.</p>}
+      <p className="draft">All of this is kept in this browser only, until there are accounts.</p>
+    </div>
+  );
+}

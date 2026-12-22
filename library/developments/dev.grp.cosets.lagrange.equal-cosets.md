@@ -59,22 +59,26 @@ The map $h \mapsto gh$ is a bijection from $H$ to $gH$.
 [^undo]: ![undo]
   Each element of $H$ is carried to one element of $gH$, and carried back.
 
-That answers the question in the title, and in one line, so it is worth asking whether we have been given something for nothing. [What did we use?][^habit] That $g$ has an inverse. About $H$ we used nothing at all: the same line shows that all the translates $gS$ of *any* subset $S$ have the same size.
+That answers the question in the title, and in one line, so it is worth asking whether we have been given something for nothing. [What did we use?][^habit] That $g$ has an inverse. And what about $H$?
 
 [^habit]: When a proof ends, look for the hypothesis it never touched. Either the theorem is more general than it looked, or the real work is somewhere else.
 
 ::check check-04
 
-So equal sizes, alone, do not make a tidy cut. In $\mathbb{Z}/4$ the set $S = \lbrace 0, 1, 2 \rbrace$ has four translates, all with three elements, and [they overlap][^overlap].
+About $H$ we used nothing at all: the same line works for the translates $gS$ of any subset $S$. So equal sizes, alone, do not make a tidy cut. In $\mathbb{Z}/4$ the set $S = \lbrace 0, 1, 2 \rbrace$ has four translates, all with three elements, and [they overlap][^overlap].
 
 [^overlap]: ![overlap]
   $S$ is the inner band and $1 + S$ the outer one. They share $1$ and $2$, and yet they are different.
+
+Choose a set of your own, and see where it goes when it is moved.
+
+::live translates n=12 set=0,4,8
 
 Whatever is special about subgroups must be in the other half: that the pieces do not overlap.
 
 ## When are two cosets the same?
 
-The trouble with cosets is that each has many names. In $S_3$ we found that $(1\,3)H$ and $(1\,2\,3)H$ are the same set. If two cosets can be equal without looking equal, we had better learn to tell.
+The trouble with cosets is that each has many names. In $S_3$ we found that $(2\,3)H$ and $(1\,3\,2)H$ are the same set. If two cosets can be equal without looking equal, we had better learn to tell.
 
 Suppose $aH = bH$. Then $b$, which lies in $bH$, lies in $aH$. So $b = ah$ for some $h$ in $H$. Is that enough? If $b = ah$, then
 
@@ -96,6 +100,14 @@ In other words, a coset can be named by any one of its elements, and by nothing 
 :::
 
 Until now all we had asked of $H$ was that it contain $e$. Here, for the first time, it had to be closed under products and inverses.
+
+:::pause
+Could some other set do as well? Let $S$ be a subset of a group that contains $e$, and suppose that no two different translates $gS$ overlap. Must $S$ be a subgroup?
++++
+It must. Let $s \in S$. The translate $s^{-1}S$ contains $s^{-1}s = e$, and so does $S$. They overlap, so they are the same set: $s^{-1}S = S$. This says that $s^{-1}t \in S$ for all $s$ and $t$ in $S$, which is enough for a subgroup.
+
+And a subgroup does have this property: if $x$ lies in $aH$ and in $bH$, the criterion gives $aH = xH = bH$. So the subgroups are exactly the sets containing $e$ whose different translates never overlap.
+:::
 
 ::check check-02
 
@@ -167,7 +179,7 @@ The translates of $\lbrace 0, 1, 2, \dots \rbrace$ are [nested, each strictly in
 
 ## Counting
 
-Put the two halves together. The map $\pi$ cuts $G$ into fibres, and each fibre has as many elements as $H$.
+Put the two halves together. The map $\pi$ cuts $G$ into fibres, and each fibre has as many elements as $H$. To count $G$, count the fibres and multiply. Nothing in that depends on groups.
 
 :::atom grp.order.uniform-fibres | Counting by uniform fibres
 Let $f : X \to Y$ be a map from a finite set, and suppose that every fibre that is not empty has $m$ elements. Then
@@ -175,7 +187,7 @@ Let $f : X \to Y$ be a map from a finite set, and suppose that every fibre that 
 $$|X| = m \cdot |f(X)| .$$
 :::
 
-For $\pi$ the fibres have $|H|$ elements, and every coset is a value of $\pi$. So we multiply $|H|$ by the number of cosets, which is called the *index* of $H$ in $G$ and written $[G:H]$.
+For $\pi$ the fibres have $|H|$ elements, and every coset is a value of $\pi$. The number of cosets is called the *index* of $H$ in $G$ and written $[G:H]$. So $G$ has $[G:H] \cdot |H|$ elements, and we have proved a theorem that has a name.
 
 :::atom grp.cosets.lagrange | Lagrange’s theorem
 Let $H$ be a subgroup of a finite group $G$. Then
@@ -191,17 +203,17 @@ This is a strong restriction from very little. A group of order $12$ has no subg
 
 [It is tempting to read it backwards](/atom/grp.cosets.false-converse-of-lagrange): $6$ divides $12$, so surely a group of order $12$ has a subgroup of order $6$. Not so.
 
-:::atom grp.permutations.a4-no-subgroup-of-order-6 | A divisor without a subgroup
-The group $A_4$, of the even permutations of four things, has order $12$ and no subgroup of order $6$.
-:::
-
-The criterion for equal cosets is enough to see it. Suppose there were such a subgroup, $H$. It would have only two cosets. Let $c$ be any $3$-cycle, and look at $H$, $cH$ and $c^2H$: three names for two cosets, so two of them agree. Compare them by $a^{-1}b \in H$:
+The group $A_4$, of the even permutations of four things, has order $12$. Suppose it had a subgroup $H$ of order $6$. Then $H$ would have only two cosets. Let $c$ be any $3$-cycle, and look at $H$, $cH$ and $c^2H$: three names for two cosets, so two of them agree. Compare them by $a^{-1}b \in H$:
 
 - if $H = cH$, then $c \in H$;
 - if $cH = c^2H$, then $c^{-1}c^2 = c \in H$;
 - if $H = c^2H$, then $c^2 \in H$, and so is $(c^2)^2 = c^4 = c$.
 
 So $H$ contains every $3$-cycle. But there are eight of them, and $H$ has room for six elements.
+
+:::atom grp.permutations.a4-no-subgroup-of-order-6 | A divisor without a subgroup
+The group $A_4$ has order $12$ and no subgroup of order $6$.
+:::
 
 Lagrange’s theorem starts from a subgroup and counts. Nothing in it builds a subgroup from a number.
 
@@ -215,6 +227,8 @@ They say that an element can be found by two pieces of information: which coset 
 
 [^choice]: Nothing singles out one $T$. For $3\mathbb{Z}$ one can take $\lbrace 0, 1, 2 \rbrace$, or just as well $\lbrace 0, 1, -1 \rbrace$. With infinitely many cosets and no rule for choosing, that some $T$ exists is an instance of the axiom of choice.
 
+Now take any $g$. It lies in the coset $gH$, and $T$ has exactly one element $t$ there, so $g = th$ for some $h$ in $H$. Was there another way? No, for $g$ leaves no choice: $t$ has to be the element of $T$ in the coset $gH$, and then $h$ has to be $t^{-1}g$.
+
 :::atom grp.cosets.transversal-unique-factorisation | Coordinates on a group
 Let $T$ contain exactly one element of each left coset of $H$. Then every $g \in G$ can be written as
 
@@ -222,8 +236,6 @@ $$g = th, \qquad t \in T,\ h \in H,$$
 
 in one way only. So $G$ is in bijection with $T \times H$.
 :::
-
-There is one way only because $g$ leaves no choice: $t$ has to be the element of $T$ in the coset $gH$, and then $h$ has to be $t^{-1}g$.
 
 With $T = \lbrace 0, 1, 2 \rbrace$ and $H = 3\mathbb{Z}$ this is [division with remainder][^division]. For a finite group, counting both sides gives Lagrange’s theorem.
 

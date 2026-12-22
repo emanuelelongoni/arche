@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Relative primality rules out a common root in every extension. By [[ring.poly.bezout]], if the pair is relatively prime there are $u,v\in F[X]$ with $uf+vg=1$. In any extension substitute a proposed common root $a$ [[ring.reduction.root]]. Coefficient inclusion and evaluation preserve sums and products by [[ring.content.maps]] and [[ring.poly.evaluation]], so
+  *Step 1.* Relative primality rules out a common root in every extension. By [[ring.poly.bezout]], if the pair is relatively prime there are $u,v\in F[X]$ with $uf+vg=1$. In any extension substitute a proposed common root $a$ [[ring.reduction.root]]. Coefficient inclusion and evaluation preserve sums and products by [[ring.poly.induced]] and [[ring.poly.evaluation]], so
   $$1=u(a)f(a)+v(a)g(a)=0.$$
   This contradicts the field law $1\ne0$ [[ring.witt.field]].
 
@@ -27,7 +27,7 @@ source:
   last: 7
 references: []
 requires:
-- atom: ring.content.maps
+- atom: ring.poly.induced
   capability: apply
   reason: Transport the polynomial combination to the extension field.
 - atom: ring.poly.evaluation

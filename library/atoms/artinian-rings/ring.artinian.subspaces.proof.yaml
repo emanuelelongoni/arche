@@ -1,0 +1,70 @@
+id: ring.artinian.subspaces.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Reinterpreting closure under scalars
+gist: Stability under all residue classes amounts to stability under every multiplier in the ambient ring.
+body: |-
+  *The idea*
+
+  The elements of $I$ play the role of vectors. Multipliers come from all of $R$, even when $I$ has very few products of its own. Passing from a multiplier to its class loses no operation on $I$, because every element of the modulus acts by zero.
+
+  *The argument*
+
+  *Step 1.* The residue field acts on $I$ by multiplication. By [[ring.maximal.field]], $R/M$ is a field. The condition $MI=0$ makes the rule independent of representatives by [[ring.artinian.action]]. The scalar laws and additive group axioms are checked in [[ring.artinian.scalar-laws]].
+
+  *Step 2.* Every subspace $U$ is an ideal of $R$ inside $I$. It is an additive subgroup. For every $r\in R$ and $a\in U$ we have $ra=(r+M)\cdot a\in U$. Commutativity gives absorption on both sides [[ring.split.ideals]].
+
+  *Step 3.* Every ideal $U$ of $R$ contained in $I$ is a subspace. It is already an additive subgroup of $I$. Given any scalar, choose $r\in R$ representing it. Its value on $a\in U$ is $ra\in U$ by ideal absorption. The two descriptions use the same subsets and hence the same inclusions. $\blacksquare$
+requires:
+- atom: ring.maximal.field
+  capability: apply
+  reason: Convert maximality into the field hypothesis.
+- atom: ring.artinian.action
+  capability: apply
+  reason: Pass from ring multiplication to a function on classes.
+- atom: ring.artinian.scalar-laws
+  capability: apply
+  reason: Use the explicit verification of the vector laws.
+- atom: ring.split.ideals
+  capability: read
+  reason: Compare ideal absorption with closure under scalar multiplication.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []
+proves: ring.artinian.subspaces
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Obtain the vector space
+  output: The residue field acts on $I$ by multiplication.
+- id: s2
+  title: Read a subspace as an ideal
+  output: Every subspace $U$ is an ideal of $R$ inside $I$.
+  after:
+  - s1
+- id: s3
+  title: Read an ideal as a subspace
+  output: Every ideal $U$ of $R$ contained in $I$ is a subspace.
+  after:
+  - s1
+hypotheses:
+- hypothesis: R is commutative with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: M is maximal.
+  used_in:
+  - s1
+- hypothesis: I is an ideal annihilated by M.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianDimension.lean
+  declaration: Arche.ArtinianDimension.correspondence
+  scope: Identify subspaces with the interval of ideals below I by membership.

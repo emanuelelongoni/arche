@@ -1,0 +1,121 @@
+id: ring.artinian.decomposition.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Why powers recover the original ring
+gist: The maximal ideal powers are pairwise coprime and a common exponent makes their intersection zero.
+body: |-
+  *The idea*
+
+  Reduction modulo all maximal ideals can lose elements in their intersection. Passing to powers shrinks the kernel. The Artinian hypothesis lets us kill it in finitely many steps, while coprimality still lets us prescribe the residues independently.
+
+  *The argument*
+
+  *Step 1.* There are finitely many maximal ideals and some $s\ge1$ has $I^s=0$. Apply [[ring.artinian.finite]] to $R$. By [[ring.artinian.radicals]] the nilradical $I$ equals the Jacobson radical. This ideal is nilpotent by [[ring.artinian.nilpotent]]. Choose any positive exponent $s$ with $I^s=0$ as in [[ring.crt.nilpotent]].
+
+  *Step 2.* $\bigcap_{M\in\mathcal M}M^s=0$, and $\mathcal M$ is empty exactly when $R$ is the zero ring. The product of these powers vanishes by [[ring.artinian.maximal-powers]]. For at least two maximal ideals, their powers are pairwise coprime by [[ring.artinian.coprime]], so [[ring.crt.intersection]] gives
+  $$\bigcap_{M\in\mathcal M}M^s=\prod_{M\in\mathcal M}M^s=0.$$
+  For a single ideal the intersection and product are both that power. With no maximal ideal, [[ring.maximal.existence]] forces the zero ring, where even the empty intersection is zero. Conversely that ring has no proper ideal.
+
+  *Step 3.* The simultaneous reduction map is a ring isomorphism. For a nonempty family the Chinese remainder theorem [[ring.crt.family-product]] applies to the pairwise coprime powers. It identifies
+  $$R/\bigcap_M M^s\ \cong\ \prod_M R/M^s$$
+  by reduction. The denominator is zero, so each class has just its original representative [[ring.quotient.ring]]. For the zero ring, reduction sends the sole element to the sole empty tuple.
+
+  *Step 4.* Each factor is Artinian and local. By [[ring.quotient.chain-conditions]], $R/M^s$ inherits the descending chain condition. Indeed [[ring.quotient.ideals]] lifts a descending chain to ideals containing $M^s$. Since $M$ is maximal and $s\ge1$, [[ring.quotient.maximal-power]] gives $M/M^s$ as the unique maximal ideal. This proves both properties for every factor. $\blacksquare$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 9
+  last: 9
+references: []
+requires:
+- atom: ring.quotient.maximal-power
+  capability: apply
+  reason: Identify the unique maximal ideal in each quotient.
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Interpret quotient chains as chains above the chosen ideal power.
+- atom: ring.quotient.chain-conditions
+  capability: apply
+  reason: Pass the descending condition to every factor.
+- atom: ring.crt.family-product
+  capability: apply
+  reason: Prescribe the residues independently and identify the reduction map.
+- atom: ring.artinian.maximal-powers
+  capability: apply
+  reason: Deduce that the product of the powers vanishes for every such exponent.
+- atom: ring.artinian.nilpotent
+  capability: apply
+  reason: Obtain an exponent killing the common radical.
+- atom: ring.artinian.radicals
+  capability: apply
+  reason: Pass from the specified nilradical to the Jacobson radical.
+- atom: ring.artinian.finite
+  capability: apply
+  reason: List all maximal ideals in a finite family.
+- atom: ring.crt.nilpotent
+  capability: read
+  reason: Choose a positive vanishing exponent.
+- atom: ring.artinian.coprime
+  capability: apply
+  reason: Obtain pairwise coprimality after raising all the ideals to the chosen power.
+- atom: ring.crt.intersection
+  capability: apply
+  reason: Replace the intersection of at least two pairwise coprime powers by their product.
+- atom: ring.maximal.existence
+  capability: apply
+  reason: Identify the ring when no maximal ideal exists.
+- atom: ring.quotient.ring
+  capability: read
+  reason: Identify reduction modulo zero with the identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose the exponent
+  output: There are finitely many maximal ideals and some $s\ge1$ has $I^s=0$.
+  after: []
+- id: s2
+  title: Compute the common kernel
+  output: $\bigcap_{M\in\mathcal M}M^s=0$, and $\mathcal M$ is empty exactly when $R$ is the zero ring.
+  after:
+  - s1
+- id: s3
+  title: Prescribe the residues
+  output: The simultaneous reduction map is a ring isomorphism.
+  after:
+  - s2
+- id: s4
+  title: Identify the factors
+  output: Each factor is Artinian and local.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
+  declaration: Arche.ArtinianProducts.decomposition
+  scope: ArtinianTests.nilpotent and radicals give the positive exponent. In decomposeAt, finitelyMany and maximalPowers give the zero product. Pairwise coprimeness identifies it with the intersection. The quotient CRT and quotientBot give the reduction formula, and localFactor gives locality. The empty family is included.
+proves: ring.artinian.decomposition
+hypotheses:
+- hypothesis: $R$ is commutative with identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $R$ is Artinian.
+  used_in:
+  - s1
+  - s2
+  - s4
+techniques:
+- atom: tech.map-into-a-product-by-components
+  citation: Use reduction in each coordinate to specify the ring map.
+  span:
+  - s3
+- atom: tech.lift-from-a-quotient
+  citation: Lift a descending chain to ideals containing the power.
+  span:
+  - s4

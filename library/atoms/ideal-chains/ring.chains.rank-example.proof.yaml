@@ -1,0 +1,126 @@
+id: ring.chains.rank-example.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: Compare endomorphisms by the ranks of their images
+gist: Two-sided ideals contain all maps of smaller or equal rank. Least omitted ranks stop descent, but successive
+  infinite rank bounds permit strict ascent.
+body: |-
+  *The idea*
+
+  The rank of a linear map is the dimension of its image. Multiplication on both sides lets us send vectors through a chosen image and then place the outputs anywhere we like. If that image has room for another map’s image, the other map therefore belongs to the same ideal. This makes the first rank ever lost from a descending chain decisive.
+
+  *The argument*
+
+  *Step 1.* The coordinate space has dimension $\aleph_\omega$ and $E$ is a ring with identity. Write $e_b$ for the family equal to $1$ at $b$ and zero elsewhere. Every finitely supported family $v$ is uniquely $\sum_{b\in\operatorname{supp}v}v_be_b$, since the $b$ coordinate recovers its coefficient. Thus the basis has size $|B|=\aleph_\omega$. The ring structure is that of [[ring.seq.endomorphisms.linear]]. Explicitly, sums and compositions preserve linearity [[lin.maps.linear]], and linearity gives both distributive laws for composition. Addition and negatives act pointwise, composition is associative and the identity map is its unit.
+
+  *Step 2.* If $f$ belongs to a two-sided ideal $I$ and $\operatorname{rank}g\le\operatorname{rank}f$, then $g\in I$. Write $U=\operatorname{im}g$, $W=\operatorname{im}f$. We quote that all bases of a vector space have the same cardinality. By the dimension inequality, a basis of $U$ can be sent injectively to part of a basis of $W$. Extend linearly to an injection $i:U\to W$. Give it a left inverse $r:W\to U$ by undoing it on the chosen vectors and using zero on the rest. Choose a preimage under $f$ of each basis vector of $W$ and extend linearly to $s:W\to V$ with $fs=\mathrm{id}_W$. Finally extend the basis of $W$ to one of $V$ and project back by $t:V\to W$, killing the added vectors. These basis choices use [[grp.order.basis-exists]] and [[grp.order.axiom-of-choice]].
+
+  The maps carry a vector along the path
+  $$V\xrightarrow{g}U\xrightarrow{i}W\xrightarrow{s}V\xrightarrow{f}W\xrightarrow{t}W\xrightarrow{r}U,$$
+  where $t$ fixes every vector in $W$. Viewing the subspaces inside $V$, both $a=rt$ and $b=sig$ are endomorphisms. For every $v\in V$,
+  $$a f b(v)=r t f s i g(v)=r i g(v)=g(v).$$
+  Thus $g=afb\in I$ by the two absorption laws [[ring.split.ideals]].
+
+  *Step 3.* Every descending sequence $I_0\supseteq I_1\supseteq\cdots$ stabilises. If no map is omitted by any term, every term is $E$. Otherwise we quote that cardinals are well ordered and choose the least rank $\kappa$ of any map omitted by any term, say $f\notin I_N$ with $\operatorname{rank}f=\kappa$. Every $g\in I_N$ has rank below $\kappa$, for otherwise the preceding factorisation would put $f$ in $I_N$. No later term can omit such a $g$ by minimality of $\kappa$. Thus for $m\ge N$,
+  $$I_N\subseteq I_m\subseteq I_N.$$
+  This proves DCC [[ring.chains.conditions]].
+
+  *Step 4.* $J_n=\{f\in E:\operatorname{rank}f<\aleph_n\}$ is a two-sided ideal for each natural number $n$. The zero map has rank zero and negation preserves the image. We quote that dimension cannot increase on passing to a subspace or a linear image. Since the image of $f+g$ lies in the sum of the two images, the two image bases together span a space containing it. Hence
+  $$\operatorname{rank}(f+g)\le\operatorname{rank}f+\operatorname{rank}g<\aleph_n$$
+  for $f,g\in J_n$. Here we quote that the sum of two cardinals below an infinite cardinal is still below it. For arbitrary $h$, $fh$ has image inside that of $f$, while $hf$ maps the image of $f$ linearly onward. Neither composition increases rank, giving both absorption laws [[ring.split.ideals]].
+
+  *Step 5.* $J_n\subsetneq J_{n+1}$ for every $n$, so ACC fails. Since $\aleph_n<\aleph_{n+1}$, the ideals are nested. To test strictness choose $\aleph_n$ basis vectors, possible since $\aleph_n<\aleph_\omega$. Project onto their span, keeping them fixed and killing the others. The image has exactly the selected basis, so the projection has rank $\aleph_n$. It belongs to $J_{n+1}$ but escapes $J_n$. For instance the projection for $n=0$ has countably infinite rank, so it escapes the finite-rank ideal $J_0$ while lying in $J_1$. No constant tail exists by [[ring.chains.conditions]]. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.endomorphisms.linear
+  capability: apply
+  reason: Use composition as multiplication when factoring a map through a given image.
+- atom: lin.maps.linear
+  capability: read
+  reason: Use both linearity laws in the endomorphism ring.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Extend image bases to construct the retraction and section.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: Choose a preimage for each vector of an image basis.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Use left and right absorption to preserve membership through factorisation.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Turn the least omitted rank and the strict projection chain into chain conditions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: space
+  title: Realise the dimension
+  output: The coordinate space has dimension $\aleph_\omega$ and $E$ is a ring with identity.
+- id: lower
+  title: Pass through a larger image
+  output: If $f$ belongs to a two-sided ideal $I$ and $\operatorname{rank}g\le\operatorname{rank}f$, then $g\in
+    I$.
+  after:
+  - space
+- id: least
+  title: Find the first omitted rank
+  output: Every descending sequence $I_0\supseteq I_1\supseteq\cdots$ stabilises.
+  after:
+  - lower
+- id: cut
+  title: Build ideals from rank bounds
+  output: $J_n=\{f\in E:\operatorname{rank}f<\aleph_n\}$ is a two-sided ideal for each natural number $n$.
+  after:
+  - space
+- id: projection
+  title: Distinguish successive bounds
+  output: $J_n\subsetneq J_{n+1}$ for every $n$, so ACC fails.
+  after:
+  - space
+  - cut
+hypotheses:
+- hypothesis: $V$ consists of finite-support rational families on a set of size $\aleph_\omega$.
+  used_in:
+  - space
+  - projection
+- hypothesis: $E$ contains all linear endomorphisms, with multiplication by composition.
+  used_in:
+  - space
+  - lower
+  - cut
+  - projection
+- hypothesis: The ideals have absorption on both sides.
+  used_in:
+  - lower
+  - cut
+- hypothesis: The sequence in the DCC test descends.
+  used_in:
+  - least
+- hypothesis: The cardinals $\aleph_n$ are infinite and strictly increase.
+  used_in:
+  - cut
+  - projection
+lean:
+  path: lean/Arche/Lessons/Rings/RankIdeals.lean
+  declaration: Arche.RankIdeals.coordinates
+  scope: Concrete space of rational finite-support vectors. smaller factors via split maps, descending chooses
+    the least omitted rank, below gives ideals and realise constructs projections of the stated ranks. counter
+    supplies strict ascent.
+proves: ring.chains.rank-example
+techniques:
+- atom: tech.choose-an-extremal-object
+  span:
+  - least
+  citation: A least omitted rank prevents any subsequent omission of a smaller rank.
+annotations:
+  quoted:
+  - Cardinals are well ordered. A sum of two cardinals below an infinite cardinal is below it. Dimension is
+    the cardinality of a basis and does not increase under taking subspaces or linear images.
+  - All bases of a vector space have the same cardinality.

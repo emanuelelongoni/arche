@@ -1,0 +1,35 @@
+id: ring.artinian.maximal-powers
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Multiplying equal powers of all maximal ideals
+gist: An exponent killing the Artinian radical makes the product of the corresponding maximal-ideal powers
+  vanish.
+body: |-
+  Let $R$ be a commutative Artinian ring [[ring.chains.conditions]] and let $M_1,\ldots,M_t$ list all its maximal ideals [[ring.maximal.definition]] without repetition, possible by [[ring.artinian.finite]]. Write $J$ for its Jacobson radical [[ring.artinian.radicals]]. For every integer $s\ge1$ such that $J^s=(0)$,
+  $$M_1^s\cdots M_t^s=(0).$$
+  The empty product means $R$ as in [[ring.crt.ordered]].
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Place the radical and maximal ideals in the Artinian setting.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Identify which ideals must be listed.
+- atom: ring.artinian.finite
+  capability: read
+  reason: Ensure that an exhaustive finite list exists.
+- atom: ring.artinian.radicals
+  capability: read
+  reason: Identify the Jacobson radical whose power is given.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Interpret powers and the empty ideal product.
+relations:
+- target: ring.artinian.nilpotent
+  reason: The nilpotence theorem supplies an exponent to which this implication applies.
+  relation: illuminates

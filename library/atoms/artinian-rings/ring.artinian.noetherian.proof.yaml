@@ -1,0 +1,64 @@
+id: ring.artinian.noetherian.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: An annihilator for the whole ring
+gist: A vanishing product of powers of maximal ideals gives a finite list of factors that kills the whole ring.
+body: |-
+  *The idea*
+
+  To control every ascending chain at once, use the whole ring as the ideal. A product kills this ideal exactly when it is zero, since one can test it on the identity. The radical supplies a zero product, and expanding each power turns it into the list needed for induction.
+
+  *The argument*
+
+  *Step 1.* In the nonzero case a finite nonempty product of maximal ideals vanishes. We use three structure results for commutative Artinian rings. There are finitely many maximal ideals $M_1,\ldots,M_t$ by [[ring.artinian.finite]]. By [[ring.artinian.nilpotent]] the Jacobson radical has a power $J^s=0$ with $s\ge1$. The maximal-power formula [[ring.artinian.maximal-powers]] gives $$M_1^s\cdots M_t^s=0.$$ The empty product is $R$, so $R\ne0$ forces $t>0$. By [[ring.crt.sums]] we can write the left side as a list of $st$ factors, repeating each $M_i$ exactly $s$ times.
+
+  *Step 2.* Every ascending chain of ideals stabilises. The product just obtained sends $R$ to zero. Apply [[ring.artinian.product-acc]] to $I=R$. Every ideal lies inside $R$, so this is the Noetherian condition [[ring.chains.conditions]]. In the zero ring there is only one ideal, and every chain is constant. $\blacksquare$
+requires:
+- atom: ring.crt.sums
+  capability: apply
+  reason: Expand each positive power into repeated maximal factors.
+- atom: ring.artinian.product-acc
+  capability: apply
+  reason: Apply the list criterion to the unit ideal.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Identify the resulting property of all ideals.
+- atom: ring.artinian.finite
+  capability: apply
+  reason: List all maximal ideals without repetition.
+- atom: ring.artinian.nilpotent
+  capability: apply
+  reason: Obtain a positive power of the Jacobson radical that vanishes.
+- atom: ring.artinian.maximal-powers
+  capability: apply
+  reason: Express this vanishing power as a product of powers of the maximal ideals.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []
+proves: ring.artinian.noetherian
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find the vanishing product
+  output: In the nonzero case a finite nonempty product of maximal ideals vanishes.
+- id: s2
+  title: Use the unit ideal
+  output: Every ascending chain of ideals stabilises.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is commutative and Artinian with identity.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianDimension.lean
+  declaration: Arche.ArtinianDimension.full
+  scope: Apply noetherian to ArtinianTests.finitelyMany, nilpotent and maximalPowers. Repeat each maximal ideal
+    by the common exponent and apply the list criterion to the unit ideal. In the zero ring all ideals coincide.

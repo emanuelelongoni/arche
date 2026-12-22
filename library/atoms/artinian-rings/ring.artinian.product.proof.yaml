@@ -1,0 +1,65 @@
+id: ring.artinian.product.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Make the prime ideals coprime
+gist: Maximality turns distinct primes into a coprime pair.
+body: |-
+  *The idea*
+
+  The product always lies inside the intersection. For the other inclusion it suffices to split the identity between the ideals, and distinct maximal ideals permit just such a split.
+
+  *The argument*
+
+  *Step 1.* $P+Q=R$. The commutative Artinian hypothesis makes the prime ideals maximal by [[ring.artinian.primes]]. They are distinct, so [[ring.artinian.comaximal]] gives the sum condition.
+
+  *Step 2.* $P\cap Q=PQ$. Apply [[ring.crt.product]] in the commutative case. To see the reverse inclusion explicitly, choose $u\in P,v\in Q$ with $u+v=1$ by [[ring.crt.comaximal]]. For any $x\in P\cap Q$,
+  $$x=ux+xv\in PQ.$$
+  Each product uses an element of $P$ followed by an element of $Q$. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.artinian.primes
+  capability: apply
+  reason: Turn the prime hypotheses into maximality.
+- atom: ring.artinian.comaximal
+  capability: apply
+  reason: Get coprimeness from distinctness of the maximal ideals.
+- atom: ring.crt.product
+  capability: apply
+  reason: Apply the commutative intersection formula to these two ideals.
+- atom: ring.crt.comaximal
+  capability: apply
+  reason: Choose the two pieces of the identity used to display the inclusion.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Obtain a coprime pair
+  output: $P+Q=R$.
+- id: s2
+  title: Compute the intersection
+  output: $P\cap Q=PQ$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is Artinian.
+  used_in:
+  - s1
+- hypothesis: Multiplication is commutative.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The two ideals are distinct and prime.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianTests.lean
+  declaration: Arche.ArtinianTests.product
+  scope: Promotes the primes via primes, applies comaximal and uses Ideal.mul_eq_inf_of_isCoprime.
+proves: ring.artinian.product

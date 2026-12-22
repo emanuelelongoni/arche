@@ -465,6 +465,16 @@ import Arche.Lessons.Rings.Reciprocal
 import Arche.Lessons.Rings.ReverseEisenstein
 import Arche.Lessons.Rings.SelfReciprocal
 import Arche.Lessons.Rings.ReversalExamples
+import Arche.Lessons.Rings.ExtremalIdeals
+import Arche.Lessons.Rings.PrincipalChains
+import Arche.Lessons.Rings.RankIdeals
+import Arche.Lessons.Rings.ChainExamples
+import Arche.Lessons.Rings.HilbertBasis
+import Arche.Lessons.Rings.ArtinianTests
+import Arche.Lessons.Rings.NilVariables
+import Arche.Lessons.Rings.ArtinianDimension
+import Arche.Lessons.Rings.ArtinianProducts
+import Arche.Lessons.Rings.TwelveFactors
 import Arche.Lessons.Rings.ColumnFinite
 import Arche.Lessons.Rings.OneSidedUnits
 import Arche.Lessons.Rings.ZeroSides

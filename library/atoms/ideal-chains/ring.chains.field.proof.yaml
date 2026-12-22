@@ -1,0 +1,51 @@
+id: ring.chains.field.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: A nonzero ideal in a field contains the identity
+gist: The zero ideal and the entire field exhaust the ideals, forcing ACC and DCC.
+body: |-
+  *The idea*
+
+  There may be infinitely many elements to put in an ideal, yet putting in any nonzero element also puts in its product with its inverse. That product is $1$, so there is no intermediate ideal.
+
+  *The argument*
+
+  *Step 1.* The ideals of $K$ are $(0)$ and $K$. Since $K$ is a field, [[ring.ideals.field]] applies. Indeed, for $0\ne a\in I$, absorption gives $a^{-1}a=1\in I$ and then $b=b\cdot1\in I$ for every $b\in K$.
+
+  *Step 2.* $K$ is Artinian and Noetherian. A field has an identity, and the two ideals just found form a finite set. Thus [[ring.chains.finite-ideals]] gives both conditions. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.field
+  capability: apply
+  reason: Limit the ideals to the zero ideal and the whole field.
+- atom: ring.chains.finite-ideals
+  capability: apply
+  reason: Apply the finite ideal test even for infinite fields.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: two
+  title: Determine the ideals
+  output: The ideals of $K$ are $(0)$ and $K$.
+- id: stop
+  title: Apply the finite collection test
+  output: $K$ is Artinian and Noetherian.
+  after:
+  - two
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - two
+  - stop
+lean:
+  path: lean/Arche/Lessons/Rings/ExtremalIdeals.lean
+  declaration: Arche.ExtremalIdeals.field
+  scope: Classifies ideals using inverses and obtains a finite set by a surjection from Bool.
+proves: ring.chains.field

@@ -1,0 +1,62 @@
+id: ring.chains.finite-ideals.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: Use both ends of a finite family
+gist: A nonempty family in a finite ideal lattice has both a maximal and a minimal member.
+body: |-
+  *The idea*
+
+  A chain can repeat a value as many times as it likes. Counting the available ideals bounds the number of strict changes, and taking extremal members avoids counting the repetitions.
+
+  *The argument*
+
+  *Step 1.* Every nonempty family has both a maximal and a minimal member. Any such family is finite because the entire collection of ideals is finite. Inclusion is a partial order, so [[grp.order.finite-poset-has-maximal]] applies in both directions.
+
+  *Step 2.* $R$ satisfies ACC and DCC. All the families consist of two-sided ideals of the ring with identity. The maximal members give ACC by [[ring.chains.maximal]], and the minimal members give DCC by [[ring.chains.minimal]]. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Obtain both extremal members without assuming a total order.
+- atom: ring.chains.maximal
+  capability: apply
+  reason: Use maximality in each family to obtain ACC.
+- atom: ring.chains.minimal
+  capability: apply
+  reason: Use minimality in each family to obtain DCC.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: family
+  title: Find both extremes
+  output: Every nonempty family has both a maximal and a minimal member.
+- id: apply
+  title: Use both criteria
+  output: $R$ satisfies ACC and DCC.
+  after:
+  - family
+hypotheses:
+- hypothesis: There are finitely many two-sided ideals.
+  used_in:
+  - family
+- hypothesis: $R$ is a ring with identity.
+  used_in:
+  - apply
+lean:
+  path: lean/Arche/Lessons/Rings/ExtremalIdeals.lean
+  declaration: Arche.ExtremalIdeals.finiteIdeals
+  scope: Uses Set.Finite.exists_maximal and exists_minimal with the two equivalences.
+proves: ring.chains.finite-ideals
+techniques:
+- atom: tech.choose-an-extremal-object
+  span:
+  - family
+  - apply
+  citation: Finite families supply extrema which prevent further strict movement.

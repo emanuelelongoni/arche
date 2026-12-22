@@ -1,0 +1,54 @@
+id: x.ring.chains.finite-and-field.solution
+kind: solution
+cluster: ideal-chains
+status: draft
+title: Count the ideals in each case
+gist: Finite rings and fields satisfy both chain conditions because they have only finitely many ideals.
+body: |-
+  *The answer*
+
+  Both classes have ACC and DCC. By [[ring.chains.finite-ideals]] it suffices to check that there are only finitely many ideals. For a finite ring we can count all subsets, while for a field we can use inverses to rule out all but two ideals.
+
+  *The argument*
+
+  *Step 1.* A finite ring with identity satisfies both conditions. Apply [[ring.chains.finite]] to the given finite ring. The counting argument applies to two-sided ideals since distinct ideals are distinct subsets of the finite underlying set.
+
+  *Step 2.* A field also satisfies both conditions. Apply [[ring.chains.field]] to the given field. The only possible strict change is from $(0)$ to the whole field or the reverse, since an ideal containing a nonzero element contains $1$. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.finite
+  capability: apply
+  reason: Use the finite ring theorem in the first case.
+- atom: ring.chains.field
+  capability: apply
+  reason: Use the field theorem without a cardinality restriction.
+- atom: ring.chains.finite-ideals
+  capability: apply
+  reason: Reduce both chain conditions to a single finiteness test.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: finite
+  title: Use the size of the ring
+  output: A finite ring with identity satisfies both conditions.
+- id: field
+  title: Use inversion
+  output: A field also satisfies both conditions.
+hypotheses:
+- hypothesis: The first ring is finite with identity.
+  used_in:
+  - finite
+- hypothesis: The second ring is a field.
+  used_in:
+  - field
+lean:
+  path: lean/Arche/Lessons/Rings/ChainExamples.lean
+  declaration: Arche.ChainExamples.finiteAndField
+  scope: Combines finiteRing and field with independent coefficient types.
+solves: x.ring.chains.finite-and-field

@@ -1,0 +1,107 @@
+id: ring.chains.hilbert.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: A finite list for all degrees
+gist: A finite list handles the low degrees separately and reaches every higher degree by multiplication by powers
+  of the variable.
+body: |-
+  *The idea*
+
+  Fix a two-sided ideal $J$ of $R[X]$. To generate a polynomial it is enough to match its highest term and then handle the smaller remainder. The difficulty is choosing a single finite list that can make those matches in every degree. Multiplication by $X$ moves a term up freely, but moving it down might leave $J$. We therefore find one degree that works from then on, and keep a separate list for each lower degree.
+
+  *The argument*
+
+  For the given two-sided ideal $J$ in the polynomial ring with central variable, use [[ring.chains.leading-ideals]]. Write $\ell(f)$ for the leading coefficient of $f\ne0$ as in [[ring.poly.degree]]. Let $L$ collect these coefficients for members of $J$, and $L_k$ those from degree $k$, with $0$ added to both.
+
+  *Step 1.* There is a degree $d$ with $L_d=L$. By [[ring.chains.finish]], $L$ has finitely many generators since $R$ is Noetherian. For each nonzero generator choose a polynomial in $J$ with that leading coefficient. Let $d$ be the largest degree chosen, or $0$ for an empty list. Multiply a chosen polynomial of degree $e$ by $X^{d-e}$. Its leading coefficient is unchanged, so $L_d$ contains every generator. As $L_d$ is an ideal contained in $L$, equality follows from [[ring.chains.span]].
+
+  *Step 2.* One finite list provides every coefficient needed in degrees $0$ through $d$. For each $0\le j\le d$, apply [[ring.chains.finish]] to $L_j$ and discard zero generators. Lift the remaining generators to polynomials of degree $j$ in $J$, taking the empty list when $L_j=0$. Combine the lists into $U=\{q_1,\ldots,q_m\}$ and let $H=(U)\subseteq J$. For each such $j$ the degree-$j$ coefficient ideal of $H$ contains the chosen generators of $L_j$. By [[ring.chains.leading-ideals]] and [[ring.chains.span]] it therefore equals $L_j$.
+
+  *Step 3.* For $0\ne f\in J$ of degree $k$, some $g\in H$ has the same degree and leading coefficient. Put $j=\min(k,d)$. If $k<d$ then $\ell(f)\in L_j$ by definition. If $k\ge d$ then $\ell(f)\in L=L_d$. The chosen degree-$j$ leading coefficients generate $L_j$ in $R$. By [[ring.ideals.elements]] applied in this unital coefficient ring there are $r_i,s_i\in R$ and lifts $q_i$ from the degree-$j$ list, possibly repeated, such that
+  $$\ell(f)=\sum_i r_i\ell(q_i)s_i.$$
+  The corresponding polynomial
+  $$u=\sum_i r_i q_i s_i\in H$$
+  has no term above degree $j$. Since $X$ commutes with the coefficients, its coefficient at $X^j$ is exactly the displayed sum, which is nonzero. Thus $\deg u=j$. This is where noncommutativity matters. When $R$ is commutative the two multipliers combine as $r_i s_i$, whereas in general they must stay on their respective sides. Finally $g=uX^{k-j}$ lies in $H$ and shifts the matching coefficient to degree $k$.
+
+  *Step 4.* $J=H$, and the polynomial ring satisfies the ascending chain condition. If $J\setminus H$ were nonempty, choose $f$ there of least degree by well-ordering [[tech.induct-along-a-well-ordering]]. Since $0\in H$, the leading-term construction supplies $g$. Either $f-g=0$ or $\deg(f-g)<\deg f$ because the highest terms cancel. Since $H\subseteq J$, both $f$ and $g$ belong to $J$ and so does their difference. Zero belongs to $H$, and a nonzero difference outside $H$ would contradict minimality of $\deg f$. Therefore $f-g\in H$, so $f=(f-g)+g\in H$, a contradiction. Thus every two-sided ideal has a finite generating set and [[ring.chains.reverse]] gives the assertion. $\blacksquare$
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Read the exponent used to measure the decrease after subtracting the leading term.
+- atom: ring.chains.leading-ideals
+  capability: apply
+  reason: Use the same coefficient ideals for the given ideal and for its proposed finite subideal.
+- atom: ring.chains.finish
+  capability: apply
+  reason: Select generators of the full leading ideal and of each bounded stage.
+- atom: ring.chains.span
+  capability: apply
+  reason: Infer equality of ideals by including generators, and place the generated polynomial ideal inside J.
+- atom: ring.chains.reverse
+  capability: apply
+  reason: Convert finite generation of every polynomial ideal into the ascending chain condition.
+- atom: tech.induct-along-a-well-ordering
+  capability: apply
+  reason: A least missing degree cannot survive subtraction of the matched term.
+- atom: ring.ideals.elements
+  capability: apply
+  reason: Represent the desired coefficient in the two-sided ideal of the base ring, allowing repeated generators.
+source:
+  path: library/evidence/hilbert-basis.md
+  original: true
+references: []
+proves: ring.chains.hilbert
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find a cutoff
+  output: There is a degree $d$ with $L_d=L$.
+- id: s2
+  title: Choose finitely many lifts
+  output: One finite list provides every coefficient needed in degrees $0$ through $d$.
+  after:
+  - s1
+- id: s3
+  title: Match one highest term
+  output: For $0\ne f\in J$ of degree $k$, some $g\in H$ has the same degree and leading coefficient.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Lower the degree
+  output: $J=H$, and the polynomial ring satisfies the ascending chain condition.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The coefficient ring has ACC on two-sided ideals.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The variable is central.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The polynomial ideal is arbitrary and two-sided.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Rings/HilbertBasis.lean
+  declaration: Arche.HilbertBasis.explicitBasis
+  scope: For two-sided ideals generators obtains the cutoff by commonStage and chooses finite lifts. Their generated
+    ideal captures all coefficients by slot closure under both constant multipliers, without extracting a separate
+    list of scalars. cancel uses strong induction on natural degree with zero separate. hilbert applies reverseChain.
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: A least missing degree cannot survive subtraction of the matched term.
+  span:
+  - s4

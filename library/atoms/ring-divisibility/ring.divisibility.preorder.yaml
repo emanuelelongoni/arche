@@ -3,9 +3,9 @@ kind: statement
 cluster: ring-divisibility
 status: draft
 title: Divisibility in a commutative ring is a preorder
-gist: The identity gives reflexivity, and successive multipliers compose by multiplication.
+gist: Divisibility in a commutative ring is reflexive and transitive but can fail to be antisymmetric.
 body: |-
-  Let $R$ be a commutative ring with identity. Divisibility [[ring.factors.associates]] is reflexive and transitive. For all $a,b,c\in R$,
+  Let $R$ be a commutative ring with identity. Divisibility as in [[ring.factors.associates]] is reflexive and transitive. For all $a,b,c\in R$,
   $$a\mid a,\qquad (a\mid b\ \text{and}\ b\mid c)\Longrightarrow a\mid c.$$
 requires:
 - atom: ring.factors.associates
@@ -15,3 +15,13 @@ source:
   path: library/evidence/exact-quotients.md
   original: true
 references: []
+relations:
+- relation: illuminates
+  target: grp.order.eg-number-orders
+  reason: On the naturals divisibility also satisfies antisymmetry.
+- relation: illuminates
+  target: grp.order.false-divisibility-on-integers
+  reason: Opposite nonzero integers can divide each other without being equal.
+- relation: illuminates
+  target: ring.factors.domain-strong
+  reason: In a domain mutually divisible elements differ by a unit.

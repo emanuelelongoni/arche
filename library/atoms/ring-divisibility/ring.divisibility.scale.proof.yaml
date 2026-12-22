@@ -19,10 +19,10 @@ body: |-
 requires:
 - atom: ring.divisibility.exact
   capability: apply
-  reason: Use the defining equation to scale both entries and verify that the same multiplier gives the scaled numerator.
+  reason: Verify the old multiplier against the scaled numerator.
 - atom: ring.forced.domain
   capability: apply
-  reason: Use the nonzero product law for the scaled denominator.
+  reason: Prove the scaled denominator still permits exact division.
 source:
   path: library/evidence/exact-quotients.md
   original: true
@@ -46,10 +46,12 @@ hypotheses:
 - hypothesis: The domain elements $b,x$ are nonzero.
   used_in:
   - s1
+  - s2
 - hypothesis: The divisor $b$ divides $a$.
   used_in:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/ExactQuotients.lean
   declaration: Arche.ExactQuotients.scale
-  scope: Scale both entries and verify that the same multiplier gives the scaled numerator.
+  scope: Exact a b q records b nonzero and bq = a. Exact.uniqueValue identifies any two such q. Scale both entries
+    and verify that the same multiplier gives the scaled numerator.

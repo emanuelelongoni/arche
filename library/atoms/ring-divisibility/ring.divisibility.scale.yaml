@@ -4,13 +4,20 @@ cluster: ring-divisibility
 status: draft
 title: Scaling an exact quotient
 gist: Multiplying both entries by the same nonzero element preserves divisibility and the exact quotient.
-body: Let $D$ be an integral domain. All quotients are exact in $D$ [[ring.divisibility.exact]]. For $a,b,x\in D$
-  with $b\ne0$, $x\ne0$ and $b\mid a$, we have $bx\mid ax$ and $(ax)/(bx)=a/b$.
+body: Let $D$ be an integral domain as in [[ring.forced.domain]]. All quotients are exact in $D$ [[ring.divisibility.exact]].
+  For $a,b,x\in D$ with $b\ne0$, $x\ne0$ and $b\mid a$, we have $bx\mid ax$ and $(ax)/(bx)=a/b$.
 requires:
 - atom: ring.divisibility.exact
   capability: read
   reason: Specify the original multiplier and the two entries to be scaled.
+- atom: ring.forced.domain
+  capability: read
+  reason: Ensure that scaling by a nonzero element leaves the denominator nonzero.
 source:
   path: library/evidence/exact-quotients.md
   original: true
 references: []
+relations:
+- relation: illuminates
+  target: ring.forced.pairs
+  reason: Scaling produces an equivalent pair even when the denominator does not divide the numerator.

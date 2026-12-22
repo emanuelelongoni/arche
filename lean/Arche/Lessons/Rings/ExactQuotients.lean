@@ -18,7 +18,8 @@ theorem preorder (a b c : R) : a ∣ a ∧ (a ∣ b → b ∣ c → a ∣ c) := 
   exact ⟨x*y, mul_assoc a x y⟩
 
 theorem units (r : R) :
-    (IsUnit r ↔ ∀ s, r ∣ s) ∧ ((∀ s, r ∣ s) ↔ {s | ∃ x, s = r*x} = Set.univ) := by
+    (IsUnit r ↔ ∀ s, r ∣ s) ∧ ((∀ s, r ∣ s) ↔ {s | ∃ x, s = r*x} = Set.univ) ∧
+    ({s | ∃ x, s = r*x} : Set R) = {s | ∃ x, s = x*r} := by
   constructor
   · constructor
     · rintro ⟨u, rfl⟩ s
@@ -26,8 +27,17 @@ theorem units (r : R) :
     · intro h
       obtain ⟨x,hx⟩ := h 1
       exact ⟨⟨r,x,hx.symm,(mul_comm x r).trans hx.symm⟩, rfl⟩
-  · exact ⟨fun h => Set.eq_univ_of_forall h, fun h s => show s ∈ {s | ∃ x, s = r*x} by
-             rw [h]; exact Set.mem_univ _⟩
+  · refine ⟨⟨fun h => Set.eq_univ_of_forall h, ?_⟩, ?_⟩
+    · intro h s
+      show s ∈ {s | ∃ x, s = r*x}
+      rw [h]
+      exact Set.mem_univ _
+    · ext s
+      constructor
+      · rintro ⟨x,hx⟩
+        exact ⟨x,hx.trans (mul_comm _ _)⟩
+      · rintro ⟨x,hx⟩
+        exact ⟨x,hx.trans (mul_comm _ _)⟩
 
 end
 
@@ -49,12 +59,21 @@ theorem unique (hb : b ≠ 0) (hd : b ∣ a) : ∃! q, b*q = a := by
 
 def Exact (a b q : D) : Prop := b ≠ 0 ∧ b*q = a
 
+theorem Exact.uniqueValue (h : Exact a b p) (k : Exact a b q) : p = q :=
+  (unique h.1 ⟨p,h.2.symm⟩).unique h.2 k.2
+
+theorem unitValue (a : D) (u : Dˣ) : Exact a (u : D) (a * ↑u⁻¹) := by
+  refine ⟨u.ne_zero, ?_⟩
+  rw [← mul_assoc, mul_comm (u : D) a, mul_assoc, u.mul_inv, mul_one]
+
 theorem cross (h : Exact a b p) (k : Exact c d q) :
     p = q ↔ a*d = b*c := by
   have left : a*d = b*d*p := by rw [← h.2]; ac_rfl
   have right : b*c = b*d*q := by rw [← k.2, mul_assoc]
   rw [left, right]
-  exact ⟨fun e => congrArg (b*d*·) e, mul_left_cancel₀ (mul_ne_zero h.1 k.1)⟩
+  refine ⟨fun e => congrArg (b*d*·) e, fun e => ?_⟩
+  have hn := mul_ne_zero h.1 k.1
+  exact Exact.uniqueValue (a := b*d*q) ⟨hn,e⟩ ⟨hn,rfl⟩
 
 theorem scale (h : Exact a b p) (hx : x ≠ 0) : Exact (a*x) (b*x) p := by
   refine ⟨mul_ne_zero h.1 hx, ?_⟩

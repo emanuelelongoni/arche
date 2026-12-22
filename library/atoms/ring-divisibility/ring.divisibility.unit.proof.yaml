@@ -11,14 +11,14 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A unit $r$ divides every $s\in R$. Let $u$ be its inverse [[ring.local]]. Multiplying $s$ by $u$ provides the required multiplier because
+  *Step 1.* A unit $r$ divides every $s\in R$. Let $u$ be its inverse as in [[grp.foundations.invertible-element]]. Multiplying $s$ by $u$ provides the required multiplier because
   $$r(us)=(ru)s=1s=s.$$
 
   *Step 2.* If $r$ divides every element then $r$ is a unit. In particular $r\mid1$, so by [[ring.factors.associates]] some $x$ satisfies $rx=1$. Commutativity gives $xr=1$ as well.
 
-  *Step 3.* Universal divisibility is equivalent to $rR=R$. For each $s\in R$, membership in $rR$ says exactly that $s=rx$ for some $x$. This holds for every $s$ precisely when $rR$ exhausts $R$, completing the three-way equivalence. $\blacksquare$
+  *Step 3.* Invertibility, universal divisibility, $rR=R$ and $Rr=R$ are equivalent. For each $s\in R$, membership in $rR$ says exactly that $s=rx$ for some $x$. This holds for every $s$ precisely when $rR$ exhausts $R$, which the first two steps identify with invertibility of $r$. Finally $rx=xr$ for each $x$ by commutativity, so $Rr=rR$ and the fourth condition agrees with the third. $\blacksquare$
 requires:
-- atom: ring.local
+- atom: grp.foundations.invertible-element
   capability: read
   reason: Use both inverse identities to recognise a unit.
 - atom: ring.factors.associates
@@ -43,7 +43,7 @@ steps:
   output: If $r$ divides every element then $r$ is a unit.
 - id: s3
   title: Identify the set of multiples
-  output: Universal divisibility is equivalent to $rR=R$.
+  output: Invertibility, universal divisibility, $rR=R$ and $Rr=R$ are equivalent.
   after:
   - s1
   - s2
@@ -55,8 +55,9 @@ hypotheses:
 - hypothesis: Multiplication is commutative.
   used_in:
   - s2
+  - s3
 lean:
   path: lean/Arche/Lessons/Rings/ExactQuotients.lean
   declaration: Arche.ExactQuotients.units
-  scope: Constructs the equivalence with IsUnit in both directions and identifies the entire range of multiplication
-    with the universal set.
+  scope: Constructs the unit and the universal divisibility witnesses, identifies the set of multiples with the
+    whole ring and proves equality of the two sets of multiples.

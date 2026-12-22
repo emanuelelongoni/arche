@@ -3,14 +3,21 @@ kind: statement
 cluster: ring-divisibility
 status: draft
 title: Division by the complementary factor
-gist: Dividing a nonzero product by its exact quotient recovers the original divisor.
-body: Let $D$ be an integral domain. All quotients are exact in $D$ [[ring.divisibility.exact]]. Let $a,b,r\in D$,
-  $ab\ne0$, $r\ne0$ and $r\mid ab$. Then $ab/r\mid ab$ and $(ab)/(ab/r)=r$.
+gist: If $r$ divides a nonzero product $ab$, dividing $ab$ by $ab/r$ recovers $r$.
+body: Let $D$ be an integral domain as in [[ring.forced.domain]]. All quotients are exact in $D$ [[ring.divisibility.exact]].
+  Let $a,b,r\in D$, $ab\ne0$, $r\ne0$ and $r\mid ab$. Then $ab/r\mid ab$ and $(ab)/(ab/r)=r$.
 requires:
 - atom: ring.divisibility.exact
   capability: read
   reason: Identify the complementary factor as the quotient by the original divisor.
+- atom: ring.forced.domain
+  capability: read
+  reason: Allow the second factorisation to specify a unique quotient.
 source:
   path: library/evidence/exact-quotients.md
   original: true
 references: []
+relations:
+- relation: illuminates
+  target: ring.divisibility.duality
+  reason: The integer correspondence between common divisors and selected common multiples uses this exchange twice.

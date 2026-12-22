@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* If $a\mid b$ and $b\mid c$, then $a\mid c$. Write $b=ax$ and $c=by$. Substituting for $b$ and using associativity gives
   $$c=(ax)y=a(xy).$$
-  Thus $xy$ witnesses divisibility, even if a factor vanishes. $\blacksquare$
+  Thus $xy$ witnesses divisibility. $\blacksquare$
 requires:
 - atom: ring.factors.associates
   capability: read
@@ -44,6 +44,9 @@ hypotheses:
 - hypothesis: Ring multiplication is associative and closed.
   used_in:
   - s2
+- hypothesis: Multiplication is commutative.
+  used_in: []
+  note: Both witnesses work with the same order of the factors throughout.
 lean:
   path: lean/Arche/Lessons/Rings/ExactQuotients.lean
   declaration: Arche.ExactQuotients.preorder

@@ -19,11 +19,10 @@ body: |-
 requires:
 - atom: ring.divisibility.exact
   capability: apply
-  reason: Use the defining equation to multiply the two defining equations and regroup the four factors under a
-    nonzero denominator.
+  reason: Characterise the target quotient by its product with the two denominators.
 - atom: ring.forced.domain
   capability: apply
-  reason: Use the nonzero product law for the denominator of the proposed product.
+  reason: Combine the two nonzero denominator hypotheses.
 source:
   path: library/evidence/exact-quotients.md
   original: true
@@ -53,4 +52,5 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/ExactQuotients.lean
   declaration: Arche.ExactQuotients.product
-  scope: Multiply the two defining equations and regroup the four factors under a nonzero denominator.
+  scope: Exact a b q records b nonzero and bq = a. Exact.uniqueValue identifies any two such q. Multiply the two
+    defining equations and regroup the four factors under a nonzero denominator.

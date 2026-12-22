@@ -11,20 +11,21 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $p\ne0$ and $ad\ne0$. By [[ring.divisibility.exact]], $bp=a$ and $dq=c$. If $p=0$, then $a=b0=0$ by [[x.ring.zero-products.solution]]. Also $a,d\ne0$, so $ad\ne0$ by [[ring.forced.domain]].
+  Let $p=a/b$ and $q=c/d$.
 
-  *Step 2.* $ad\mid bc$ and both quotients equal the same $x$. Because $p\mid q$, choose $x$ with $px=q$. Now
+  *Step 1.* $p\ne0$ and $ad\ne0$. By [[ring.divisibility.exact]], $bp=a$ and $dq=c$. If $p=0$, then $a=b0=0$ by [[ring.divisors.laws]], contradicting $a\ne0$. Thus $p\ne0$. Moreover, $a,d\ne0$, so $ad\ne0$ by [[ring.forced.domain]].
+
+  *Step 2.* $ad\mid bc$ and $q/p=(bc)/(ad)$. Because $p\mid q$, choose $x$ with $px=q$. Now
   $$(ad)x=(bp)dx=bd(px)=bdq=bc.$$
   Both divisors are nonzero, so the two equations give $q/p=x=(bc)/(ad)$. $\blacksquare$
 requires:
 - atom: ring.divisibility.exact
   capability: apply
-  reason: Use the defining equation to transfer the witness of divisibility to the cross products and prove both
-    exact quotient identities.
+  reason: Recognise the same multiplier in the inner equation and in the equation of cross products.
 - atom: ring.forced.domain
   capability: apply
-  reason: Use the nonzero product law for the product of the numerator and the other denominator.
-- atom: x.ring.zero-products.solution
+  reason: Check that the denominator formed from opposite entries cannot vanish.
+- atom: ring.divisors.laws
   capability: apply
   reason: Use the nonzero numerator to exclude a vanishing inner quotient.
 source:
@@ -43,7 +44,7 @@ steps:
   output: $p\ne0$ and $ad\ne0$.
 - id: s2
   title: Transfer the multiplier
-  output: $ad\mid bc$ and both quotients equal the same $x$.
+  output: $ad\mid bc$ and $q/p=(bc)/(ad)$.
   after:
   - s1
 hypotheses:
@@ -53,10 +54,12 @@ hypotheses:
 - hypothesis: The domain has no zero divisors.
   used_in:
   - s1
+  - s2
 - hypothesis: The first quotient divides the second.
   used_in:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/ExactQuotients.lean
   declaration: Arche.ExactQuotients.nested
-  scope: Transfer the witness of divisibility to the cross products and prove both exact quotient identities.
+  scope: Exact a b q records b nonzero and bq = a. Exact.uniqueValue identifies any two such q. Transfer the witness
+    of divisibility to the cross products and prove both exact quotient identities.

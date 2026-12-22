@@ -1,0 +1,24 @@
+id: ring.euclid.nineteen-principal
+kind: statement
+cluster: ring-euclid
+status: draft
+title: A principal ideal domain of discriminant $-19$
+gist: The quadratic norm makes $\mathbb Z[(1+\sqrt{-19})/2]$ almost Euclidean and every ideal principal.
+body: |-
+  In the integral domain $R=\mathbb Z+\mathbb Z\theta$ of [[ring.euclid.nineteen]], with $\theta=(1+i\sqrt{19})/2$, the function
+  $$N(c+d\theta)=c^2+cd+5d^2$$
+  makes $(R,N)$ an almost Euclidean pair [[ring.euclid.almost]]. In particular $R$ is a principal ideal domain in the sense of [[ring.euclid.almost-iff-principal]].
+source:
+  path: library/evidence/minus-nineteen.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.nineteen
+  capability: read
+  reason: Specify the integral basis and the norm.
+- atom: ring.euclid.almost
+  capability: read
+  reason: Read the three conditions to be checked.
+- atom: ring.euclid.almost-iff-principal
+  capability: read
+  reason: Interpret the conclusion about every ideal.

@@ -1,0 +1,98 @@
+id: ring.euclid.almost-iff-principal.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Minimise in an ideal and count irreducible factors
+gist: A minimum forces divisibility throughout an ideal, while a proper divisor loses at least one irreducible
+  factor.
+body: |-
+  *The idea*
+
+  The value of a least nonzero member of an ideal cannot fall when we combine it with another member, since the combination stays in the ideal. Conversely, if two elements already generate a principal ideal, its generator supplies just such a combination. Whenever the first element alone fails to generate, its factorisation is longer than the generator’s.
+
+  *The argument*
+
+  *Step 1.* An almost Euclidean pair makes every ideal principal. The zero ideal is $(0)$. For any other ideal $I$, choose a nonzero $a\in I$ minimising $\delta(a)$ by well-ordering [[grp.order.eg-well-ordering-of-n]]. If some $b\in I$ lay outside $(a)$ then $a\nmid b$ by [[ring.factors.associates]]. The third condition in [[ring.euclid.almost]] gives
+  $$0<\delta(ax+by)<\delta(a).$$
+  The first condition makes this combination nonzero. It lies in $I$ by absorption and addition [[ring.split.ideals]], contradicting minimality. Thus $I\subseteq(a)$, and absorption gives $(a)\subseteq I$.
+
+  *Step 2.* A principal ideal domain admits a function satisfying the first two conditions. We quote the theorem that every principal ideal domain has unique factorisation. For $a\ne0$, count its irreducible factors with multiplicity, ignoring its unit factor. This number $n(a)$ is well defined by [[ring.content.unique]], with $n(a)=0$ for units. Put
+  $$\delta(0)=0,\qquad \delta(a)=2^{n(a)}\quad(a\ne0).$$
+  Only zero has value zero. If $a,b\ne0$, combining their factorisations gives $n(ab)=n(a)+n(b)$, so $\delta(ab)=\delta(a)\delta(b)\ge\delta(a)$. For $a=0$ the two values coincide.
+
+  *Step 3.* The same function gives the required smaller combination. Suppose $a\ne0$ and $a\nmid b$. The set of combinations $ax+by$ is an ideal because subtraction and multiplication by any scalar act on the two coefficients by distributivity [[ring.divisors.ring]]. It contains $a,b$ by choosing the two coordinate pairs. Write it as $(c)$, so $c=ax+by$ for some $x,y$, and $a=cu$. Neither factor is zero. If $u$ were a unit, then $c=au^{-1}$ and $a$ would divide $b$ since $c$ does. Thus $n(u)\ge1$ and
+  $$0<\delta(ax+by)=2^{n(c)}<2^{n(c)+n(u)}=\delta(a).$$
+  This verifies the third condition and finishes the converse. $\blacksquare$
+source:
+  path: library/evidence/minus-nineteen.md
+  original: true
+references: []
+requires:
+- atom: grp.order.eg-well-ordering-of-n
+  capability: apply
+  reason: Choose a least attained value on the nonzero part of the ideal.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Turn failure of membership in the principal ideal into nondivisibility.
+- atom: ring.euclid.almost
+  capability: apply
+  reason: Produce a nonzero combination below the minimum.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Keep the combination inside the given ideal.
+- atom: ring.content.unique
+  capability: apply
+  reason: Make the irreducible count independent of the chosen factorisation.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Show the linear combinations are closed under multiplication by ring elements.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: least
+  title: Find a generator by descent
+  output: An almost Euclidean pair makes every ideal principal.
+- id: count
+  title: Turn length into a positive function
+  output: A principal ideal domain admits a function satisfying the first two conditions.
+- id: combine
+  title: Use the ideal of two elements
+  output: The same function gives the required smaller combination.
+  after:
+  - count
+hypotheses:
+- hypothesis: The forward implication has an almost Euclidean function.
+  used_in:
+  - least
+- hypothesis: The reverse implication has every ideal principal.
+  used_in:
+  - count
+  - combine
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - count
+  - combine
+- hypothesis: The norm inequality holds in the forward implication.
+  used_in: []
+  note: Only the zero test and the smaller combination are needed to obtain a generator.
+lean:
+  path: lean/Arche/Lessons/Rings/AlmostEuclidean.lean
+  declaration: Arche.Almost.characterization
+  scope: Both directions. least and inclusions supply the ideal argument. The PID instance supplies unique
+    factorisation, factors_mul compares lengths and Ideal.mem_span_pair expresses the generator.
+proves: ring.euclid.almost-iff-principal
+techniques:
+- atom: tech.choose-an-extremal-object
+  span:
+  - least
+  citation: Minimise the value of a nonzero member.
+- atom: tech.double-inclusion
+  span:
+  - least
+  citation: Compare the original ideal and the ideal of the chosen element both ways.
+annotations:
+  quoted:
+  - Every principal ideal domain has unique factorisation.

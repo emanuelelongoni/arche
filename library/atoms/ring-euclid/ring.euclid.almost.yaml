@@ -1,0 +1,30 @@
+id: ring.euclid.almost
+kind: definition
+cluster: ring-euclid
+status: draft
+title: Almost Euclidean division
+gist: An almost Euclidean function allows a smaller nonzero combination of two elements whenever the first
+  does not divide the second.
+body: |-
+  Let $R$ be an integral domain [[ring.forced.domain]]. An **almost Euclidean pair** consists of $R$ and a function $\delta:R\to\mathbb N$, with $0\in\mathbb N$, satisfying all three conditions.
+
+  1. $\delta(a)=0$ exactly when $a=0$.
+  2. For every $a$ and every $b\ne0$, $\delta(a)\le\delta(ab)$.
+  3. For $a\ne0$ and $a\nmid b$ in the sense of [[ring.content.criteria]], there are $x,y\in R$ with
+  $$0<\delta(ax+by)<\delta(a).$$
+
+  A domain admitting such a function is **almost Euclidean**. In division as in [[ring.euclid.norm]], the remainder $b-qa$ fixes the coefficient of $b$ at $1$. Here we may vary both coefficients. For instance in $\mathbb Z$ with absolute value, $a=13$ and $b=5$ admit $13\cdot2+5(-5)=1$, although neither $1$ nor $-1$ is congruent to $5$ modulo $13$.
+source:
+  path: library/evidence/minus-nineteen.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Specify a commutative domain with identity.
+- atom: ring.content.criteria
+  capability: read
+  reason: Read the exception for exact divisibility.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Compare the coefficient of the dividend in ordinary division.

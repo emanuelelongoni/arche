@@ -1,0 +1,77 @@
+id: ring.euclid.nineteen-obstruction.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Test two dividends against a side divisor
+gist: The dividend $2$ forces a side divisor to be $\pm2$ or $\pm3$, and $\theta$ excludes all four.
+body: |-
+  *The idea*
+
+  A Euclidean norm could rank the nonunits quite differently from the quadratic norm. The list of allowed remainders for a side divisor, however, depends only on the units. Testing an integer dividend first limits the possible divisors to ordinary integers. A nonreal dividend then gives three small norms that none of those candidates can divide.
+
+  *The argument*
+
+  *Step 1.* A universal side divisor $z$ would belong to $\{2,-2,3,-3\}$. By [[ring.euclid.nineteen]] the only units are $\pm1$, so $2=qz+r$ gives
+  $$z\mid 2-r,\qquad 2-r\in\{1,2,3\}.$$
+  Dividing $1$ would make $z$ a unit. The other two integers are irreducible by the same result. In either factorisation $2=qz$ or $3=qz$ the cofactor $q$ must therefore be a unit by [[ring.content.criteria]], giving the four possibilities.
+
+  *Step 2.* No universal side divisor exists. Writing $\theta=qz+r$ forces $z$ to divide one of $\theta-1,\theta,\theta+1$. The formula in [[ring.euclid.nineteen]] gives
+  $$N(\theta-1)=5,\qquad N(\theta)=5,\qquad N(\theta+1)=7.$$
+  If $t=zq$, then $N(t)=N(z)N(q)$. But neither $4$ nor $9$, the two possible norms of $z$, divides $5$ or $7$.
+
+  *Step 3.* The ring is not Euclidean. It fails the inverse requirement for a field [[ring.witt.field]] because $2$ is a nonzero nonunit by [[ring.euclid.nineteen]]. We quote the side divisor criterion. A Euclidean domain that is not a field has a universal side divisor. Applying that implication to any proposed Euclidean pair [[ring.euclid.norm]] contradicts the preceding test. $\blacksquare$
+source:
+  path: library/evidence/minus-nineteen.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.nineteen
+  capability: apply
+  reason: Use the two irreducibles, unit list and multiplication of norms.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Force a unit cofactor of a nonunit divisor of an irreducible.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Apply the criterion to the norm that actually controls division.
+- atom: ring.witt.field
+  capability: read
+  reason: Exclude the field exception using the nonunit integer $2$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: integer
+  title: Use the dividend $2$
+  output: A universal side divisor $z$ would belong to $\{2,-2,3,-3\}$.
+- id: theta
+  title: Use the dividend $\theta$
+  output: No universal side divisor exists.
+  after:
+  - integer
+- id: criterion
+  title: Exclude every norm
+  output: The ring is not Euclidean.
+  after:
+  - theta
+hypotheses:
+- hypothesis: The ring is $\mathbb Z+\mathbb Z\theta$ as specified.
+  used_in:
+  - integer
+  - theta
+  - criterion
+- hypothesis: The proposed divisor is a nonunit with zero or unit remainders for all dividends.
+  used_in:
+  - integer
+  - theta
+lean:
+  path: lean/Arche/Lessons/Rings/MinusNineteen.lean
+  declaration: Arche.Minus19.obstruction
+  scope: Unconditionally excludes a side divisor using both dividends. The last implication takes the quoted
+    nonfield criterion explicitly. A separate compilation supplies it from existsSide.
+proves: ring.euclid.nineteen-obstruction
+annotations:
+  quoted:
+  - A Euclidean domain that is not a field has a universal side divisor.

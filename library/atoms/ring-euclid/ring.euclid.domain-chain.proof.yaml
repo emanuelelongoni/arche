@@ -1,0 +1,97 @@
+id: ring.euclid.domain-chain.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Separate the implications one hypothesis at a time
+gist: The discriminant $-19$ ring, integer polynomials and the discriminant $-20$ ring separate successive
+  classes.
+body: |-
+  *The idea*
+
+  A division rule produces generators, and generators give factorisations. To see which information disappears at each step, the examples must retain the weaker property. In particular, a failure of unique factorisation can come from two different sources. An irreducible may fail the prime test even though every nonzero nonunit factors, or there may be no irreducibles to use at all.
+
+  *The argument*
+
+  *Step 1.* Every ED is a PID, every PID is a UFD, and within FD the gcd and IPD conditions each characterise UFD. An ideal in a Euclidean domain has a generator by [[ring.euclid.generator]]. We quote the principal ideal factorisation theorem and the two factorisation criteria. A PID has unique factorisation, and in a domain with factorisations, uniqueness is equivalent both to having gcds for all pairs and to every irreducible being prime. Conversely the UFD condition includes existence by [[ring.content.unique]], and [[ring.content.ufd]] in particular gives the prime test for irreducibles. This proves both intersection formulas.
+
+  *Step 2.* The principal ideal condition does not imply Euclidean division. For $\theta=(1+i\sqrt{19})/2$, the ring $\mathbb Z+\mathbb Z\theta$ has principal ideals by [[ring.euclid.nineteen-principal]], yet [[ring.euclid.nineteen-obstruction]] rules out every Euclidean norm.
+
+  *Step 3.* The ring $\mathbb Z[X]$ is a UFD but not a PID. We quote unique factorisation for the integers. Applying [[ring.content.inheritance]] gives it for $\mathbb Z[X]$. We also quote the polynomial criterion that if $D[X]$ is a PID for a domain $D$, then $D$ is a field. In $\mathbb Z$ no integer times $2$ equals $1$ because the product is even. This contradicts the inverse condition [[ring.witt.field]] that principality would impose.
+
+  *Step 4.* The domain $\mathbb Z[\sqrt{-5}]$ belongs to FD but to none of UFD, GCD and IPD. We quote two facts about this domain. Every nonzero nonunit has a factorisation into irreducibles, and $3$ is irreducible but not prime. Thus the IPD test fails. This excludes UFD by [[ring.content.ufd]]. Since factorisations exist, the first intersection formula also excludes a gcd for every pair. In particular the inclusion of UFD in ID is strict.
+
+  *Step 5.* The nonnegative rational power ring is a domain outside FD. For the ring $\mathbb C[X^{\mathbb Q_{\ge0}}]$ we quote the domain property, the absence of irreducibles and the fact that $X$ is nonzero and not a unit. Any factorisation of $X$ up to a unit would require a nonempty list of irreducibles, since an empty product gives $1$. There is no possible first factor. Thus even FD is a proper subclass of ID. $\blacksquare$
+source:
+  path: library/evidence/minus-nineteen.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Pass from a division norm to generators of all ideals.
+- atom: ring.content.unique
+  capability: read
+  reason: Use the existence clause when passing from UFD to FD.
+- atom: ring.content.ufd
+  capability: apply
+  reason: Exclude unique factorisation via a nonprime irreducible.
+- atom: ring.euclid.nineteen-principal
+  capability: apply
+  reason: Supply the principal ideal side of the first separation.
+- atom: ring.euclid.nineteen-obstruction
+  capability: apply
+  reason: Rule out division on the same ring.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Pass from the integer UFD to its polynomial ring.
+- atom: ring.witt.field
+  capability: read
+  reason: Test the required inverse of the integer $2$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: chain
+  title: Separate existence from uniqueness
+  output: Every ED is a PID, every PID is a UFD, and within FD the gcd and IPD conditions each characterise
+    UFD.
+- id: first
+  title: Keep generators but lose division
+  output: The principal ideal condition does not imply Euclidean division.
+- id: second
+  title: Keep factorisation but lose generators
+  output: The ring $\mathbb Z[X]$ is a UFD but not a PID.
+- id: third
+  title: Keep existence but lose uniqueness
+  output: The domain $\mathbb Z[\sqrt{-5}]$ belongs to FD but to none of UFD, GCD and IPD.
+  after:
+  - chain
+- id: last
+  title: Lose even existence
+  output: The nonnegative rational power ring is a domain outside FD.
+hypotheses:
+- hypothesis: The implications concern integral domains.
+  used_in:
+  - chain
+- hypothesis: The separating rings are the stated quadratic, polynomial and rational power rings.
+  used_in:
+  - first
+  - second
+  - third
+  - last
+lean:
+  path: lean/Arche/Lessons/Rings/DomainChain.lean
+  declaration: Arche.DomainChain.strictChain
+  scope: Fixes the discriminant −19 domain, applies its principal and side-divisor arguments, proves the integer
+    polynomial separation and combines the other witnesses. The side criterion, PID and factorisation criteria,
+    quadratic and rational power inputs are explicit premises until integration.
+proves: ring.euclid.domain-chain
+annotations:
+  quoted:
+  - A principal ideal domain has unique factorisation.
+  - In a factorisation domain, either the gcd condition or the IPD condition is equivalent to unique factorisation.
+  - The integers have unique factorisation. If D[X] is a PID then the coefficient domain D is a field.
+  - The domain of integers with a square root of −5 has factorisations and its irreducible 3 is not prime.
+  - The nonnegative rational power ring is a domain with no irreducibles, and X is nonzero and not a unit.

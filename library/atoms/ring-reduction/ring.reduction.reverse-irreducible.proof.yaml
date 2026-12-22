@@ -1,0 +1,87 @@
+id: ring.reduction.reverse-irreducible.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Recover a unit factor by reversing twice
+gist: Each factor of a reciprocal with nonzero constant term can itself be recovered by double reversal.
+body: |-
+  *The idea*
+
+  A factorisation of $f_R$ reverses to a factorisation of $f$. Irreducibility will force a reversed factor to be a unit. That information could be lost on the way back, as $X$ reverses to $1$, but a product with nonzero constant term cannot have a factor like $X$.
+
+  *The argument*
+
+  *Step 1.* Reversal fixes every unit of $D[X]$, and if $f$ is irreducible then $f_R$ is a nonunit. A unit times its inverse has degree zero, so both degrees are zero by [[ring.content.polynomials]]. Thus polynomial units are unit constants as in [[ring.content.units]], and reversing a constant leaves its single coefficient in place. Now assume $f$ irreducible. Since $f(0)\ne0$, [[ring.reduction.reversal-laws]] gives $(f_R)_R=f$. Thus $f_R$ cannot be a unit, since reversing that unit would fix it and give the nonunit $f$.
+
+  *Step 2.* If $f_R=gh$, then $f=g_Rh_R$ and $g(0),h(0)\ne0$. Since $f(0)\ne0$ implies $f\ne0$, the constant of $f_R$ is nonzero by [[ring.reduction.reversal-laws]]. Thus $g(0)h(0)\ne0$, forcing both factors there to be nonzero. Since $f(0)\ne0$, [[ring.reduction.reversal-laws]] gives
+  $$f=(f_R)_R=(gh)_R=g_Rh_R.$$
+
+  *Step 3.* $f_R$ is irreducible. By [[ring.content.criteria]], either $g_R$ or $h_R$ is a unit. Reversing the unit fixes it, and double reversal returns the corresponding $g$ or $h$ because its constant is nonzero. Thus every split of $f_R$ contains a unit.
+
+  *Step 4.* Conversely, irreducibility of $f_R$ implies that of $f$. The constant of $f_R$ is nonzero because $f\ne0$. Apply the forward implication to $f_R$, then use $(f_R)_R=f$. $\blacksquare$
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Show a polynomial unit has degree zero.
+- atom: ring.reduction.reversal-laws
+  capability: apply
+  reason: Recover the polynomial and each factor by double reversal.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Force a unit in the reversed factorisation.
+- atom: ring.content.units
+  capability: apply
+  reason: Identify the units that reversal fixes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: units
+  title: Control the units
+  output: Reversal fixes every unit of $D[X]$, and if $f$ is irreducible then $f_R$ is a nonunit.
+- id: split
+  title: Reverse both factors
+  output: If $f_R=gh$, then $f=g_Rh_R$ and $g(0),h(0)\ne0$.
+- id: return
+  title: Recover the original factors
+  output: $f_R$ is irreducible.
+  after:
+  - units
+  - split
+- id: back
+  title: Apply the implication again
+  output: Conversely, irreducibility of $f_R$ implies that of $f$.
+  after:
+  - return
+hypotheses:
+- hypothesis: $D$ is an integral domain.
+  used_in:
+  - units
+  - split
+- hypothesis: $f(0)\ne0$.
+  used_in:
+  - units
+  - split
+  - back
+- hypothesis: $f$ is irreducible for the forward direction.
+  used_in:
+  - units
+  - return
+- hypothesis: $f_R$ is irreducible for the converse.
+  used_in:
+  - back
+lean:
+  path: lean/Arche/Lessons/Rings/Reciprocal.lean
+  declaration: Arche.Reciprocal.irreducibility
+  scope: fixedUnit proves that every unit is fixed via Polynomial.isUnit_iff and reverse_C. reverseIrr and
+    irreducibility use that fact in both directions over a domain.
+proves: ring.reduction.reverse-irreducible
+annotations:
+  quoted:
+  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

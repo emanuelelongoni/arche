@@ -1,0 +1,69 @@
+id: ring.reduction.reversal-laws.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Reverse the indices in a product
+gist: The exponent contributed by a pair of coefficients changes from $i+j$ to the sum of their reversed indices.
+body: |-
+  *The idea*
+
+  Each term of a product comes from two choices of exponent. The degree of the product is the sum of the two degrees, so measuring each exponent from the other end also adds. The danger in repeating this operation is that an initial zero moves to the end and drops out of the list.
+
+  *The argument*
+
+  *Step 1.* $(fg)_R=f_Rg_R$. If either polynomial vanishes then both sides vanish by [[ring.reduction.reciprocal]]. Otherwise write $f=\sum a_iX^i$ and $g=\sum b_jX^j$ with degrees $n,m$. Since the domain gives degree $n+m$ by [[ring.content.polynomials]], the contribution $a_ib_jX^{i+j}$ becomes
+  $$a_ib_jX^{n+m-(i+j)}=(a_iX^{n-i})(b_jX^{m-j}).$$
+  Pairs giving the same sum $i+j$ all move to the same exponent $n+m-(i+j)$. Thus collecting coefficients before or after reversal gives identical sums, proving the product formula.
+
+  *Step 2.* For $f\ne0$, the new constant is nonzero. The degree stays fixed exactly when the old constant is nonzero. Indeed the new constant is the old leading coefficient $a_n\ne0$, regardless of $a_0$. The coefficient of $X^n$ is now $a_0$ and there are no higher powers, so the degree falls precisely if $a_0=0$.
+
+  *Step 3.* For nonzero $f$, $(f_R)_R=f$ exactly when $a_0\ne0$. With the full degree retained, the second exponent is $n-(n-i)=i$. If $a_0=0$, the second reversal starts with the nonzero leading coefficient of $f_R$ and cannot give back a polynomial with zero constant term. $\blacksquare$
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Use the full sum of degrees to reverse each exponent in the product.
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Identify the coefficient moved into the constant position.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: product
+  title: Reverse each contribution
+  output: $(fg)_R=f_Rg_R$.
+- id: ends
+  title: Inspect both ends
+  output: For $f\ne0$, the new constant is nonzero. The degree stays fixed exactly when the old constant is
+    nonzero.
+- id: again
+  title: Reverse the new list
+  output: For nonzero $f$, $(f_R)_R=f$ exactly when $a_0\ne0$.
+  after:
+  - ends
+hypotheses:
+- hypothesis: $D$ is an integral domain.
+  used_in:
+  - product
+- hypothesis: $f,g\in D[X]$.
+  used_in:
+  - product
+- hypothesis: $f\ne0$ for the last assertions.
+  used_in:
+  - ends
+  - again
+lean:
+  path: lean/Arche/Lessons/Rings/Reciprocal.lean
+  declaration: Arche.Reciprocal.laws
+  scope: Includes zero factors. Uses reflect_mul at the sum of degrees, the trailing degree formula and reflect_reflect
+    at the retained degree.
+proves: ring.reduction.reversal-laws
+annotations:
+  quoted:
+  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

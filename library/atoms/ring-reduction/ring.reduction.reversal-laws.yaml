@@ -1,0 +1,27 @@
+id: ring.reduction.reversal-laws
+kind: statement
+cluster: ring-reduction
+status: draft
+title: Products and double reversal
+gist: Reversal preserves products over a domain. A nonzero polynomial returns after two reversals exactly when
+  its constant term is nonzero.
+body: |-
+  Let $f,g\in D[X]$ over an integral domain [[ring.forced.domain]] $D$. With the notation of [[ring.reduction.reciprocal]],
+  $$(fg)_R=f_Rg_R.$$
+  If $f\ne0$, then $f_R(0)\ne0$ and
+  $$\deg f_R=\deg f\quad\Longleftrightarrow\quad f(0)\ne0\quad\Longleftrightarrow\quad(f_R)_R=f.$$
+  Here $f(0)$ denotes the constant coefficient.
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Interpret both reversals using each new degree.
+- atom: ring.forced.domain
+  capability: read
+  reason: Require the nonzero product of leading coefficients.
+annotations:
+  quoted:
+  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

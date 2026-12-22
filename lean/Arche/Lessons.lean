@@ -461,3 +461,7 @@ import Arche.Lessons.Rings.EisensteinElements
 import Arche.Lessons.Rings.EisensteinExamples
 import Arche.Lessons.Rings.PrimeSum
 import Arche.Lessons.Rings.PrimeSquare
+import Arche.Lessons.Rings.Reciprocal
+import Arche.Lessons.Rings.ReverseEisenstein
+import Arche.Lessons.Rings.SelfReciprocal
+import Arche.Lessons.Rings.ReversalExamples

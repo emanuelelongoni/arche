@@ -1,0 +1,53 @@
+id: ring.reduction.false-backward-integer.witness
+kind: witness
+cluster: ring-reduction
+status: draft
+title: A common divisor missed by the test prime
+gist: The line $3+6X$ passes the reversed test at $2$ but splits over the integers.
+body: |-
+  *The idea*
+
+  The test prime cannot divide every coefficient because it misses the constant term. A different prime can divide them all, leaving a nonunit constant factor.
+
+  *The argument*
+
+  *Step 1.* $f=3+6X$ has degree $1$ and meets the conditions at $p=2$. The constant $3$ is odd, $6=2\cdot3$, and $6$ has remainder $2$ modulo $4$. All higher coefficients are zero, hence divisible by $2$.
+
+  *Step 2.* $f$ is reducible in $\mathbb Z[X]$. Its content is $3$ by [[ring.content.gcd]], and
+  $$3+6X=3(1+2X).$$
+  The integer $3$ has no integer inverse, and an inverse of a constant polynomial would give an integer inverse on evaluation at zero. The line cannot be a unit since degrees add by [[ring.content.polynomials]]. Thus this is a split into two nonunits by [[ring.content.criteria]]. $\blacksquare$
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.content.gcd
+  capability: read
+  reason: Compute the common divisor left by the prime test.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Exclude an inverse of the remaining line.
+- atom: ring.content.criteria
+  capability: read
+  reason: Recognise the integer factorisation as a failure of irreducibility.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: check
+  title: Test the endpoints
+  output: $f=3+6X$ has degree $1$ and meets the conditions at $p=2$.
+- id: factor
+  title: Extract the other prime
+  output: $f$ is reducible in $\mathbb Z[X]$.
+lean:
+  path: lean/Arche/Lessons/Rings/ReverseEisenstein.lean
+  declaration: Arche.Reciprocal.counterZ
+  scope: Tests the prime two, degree, coefficients and integer split. Also checks the rational conclusion by
+    backward.
+refutes: ring.reduction.false-backward-integer
+annotations:
+  quoted:
+  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

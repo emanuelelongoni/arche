@@ -1,0 +1,23 @@
+id: ring.maximal.separating
+kind: definition
+cluster: maximal-ideals
+status: draft
+title: Separating an ideal from a set
+gist: A separating ideal contains the prescribed ideal and misses every forbidden element.
+body: |-
+  Let $I$ be a proper ideal of a commutative ring $R$ with identity, and let $\varnothing\ne X\subseteq R$ be disjoint from $I$. An ideal $J$ **separates** $I$ from $X$ if
+  $$I\subseteq J,\qquad J\cap X=\varnothing.$$
+  It is a **maximal separator** if no strictly larger ideal still separates them. Each separator is proper because it omits at least one element of $R$.
+
+  For example, $4\mathbb Z$ separates $12\mathbb Z$ from $\{2,6\}$. Every multiple of $12$ is a multiple of $4$, whereas neither forbidden integer is.
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Apply containment and disjointness to the underlying sets of ideals.
+- atom: ring.chains.extremes
+  capability: read
+  reason: Compare only ideals that still omit the forbidden elements.

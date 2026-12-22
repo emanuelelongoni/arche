@@ -8,7 +8,7 @@ gist: Quotienting by a positive power of a maximal ideal gives a local ring in t
 body: |-
   *Answer*
 
-  For a commutative ring $R$ with identity and maximal ideal $M$, the quotient $R/M^k$ is local with maximal ideal $M/M^k$. For arbitrary rings the unit test can fail. The reason for uniqueness in the commutative case is that a maximal ideal containing $M^k$ is prime by the quoted maximal ideal criterion. It therefore contains every element whose $k$th power lies in $M^k$, including every member of $M$.
+  For a commutative ring $R$ with identity and maximal ideal $M$, the quotient $R/M^k$ is local with maximal ideal $M/M^k$. For arbitrary rings the unit test can fail. The reason for uniqueness in the commutative case is that a maximal ideal containing $M^k$ is prime by [[ring.spec.maximal]]. It therefore contains every element whose $k$th power lies in $M^k$, including every member of $M$.
 
   *The argument*
 
@@ -24,6 +24,9 @@ source:
   last: 33
 references: []
 requires:
+- atom: ring.spec.maximal
+  capability: apply
+  reason: Use primality to recover each element of the original ideal from its power.
 - atom: ring.quotient.maximal-power
   capability: apply
   reason: Identify the sole maximal ideal by applying the power theorem to the given exponent.

@@ -1,0 +1,28 @@
+id: x.ring.maps.quadratic-field
+kind: problem
+cluster: ring-maps
+status: draft
+title: Rational expressions at a complex square root
+gist: Describe the values of these rational functions and check whether they form a subfield.
+body: |-
+  Write $w=i\sqrt5\in\mathbb C$, so $w^2=-5$. Let $K$ consist of all $p(w)/q(w)$ for $p,q\in\mathbb Q[X]$ with $q(w)\ne0$. Prove that $K$ is a subfield of $\mathbb C$ and that its elements are exactly $a+bw$ with $a,b\in\mathbb Q$.
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.root
+  capability: read
+  reason: Evaluate a rational polynomial at a complex argument.
+- atom: ring.witt.field
+  capability: read
+  reason: Interpret the requested field property.
+exercises:
+- atom: ring.maps.quadratic-field
+  capability: reconstruct
+- atom: ring.witt.field
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

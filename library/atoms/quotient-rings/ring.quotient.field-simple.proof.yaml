@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* $I$ is maximal exactly when $R/I$ is nonzero and simple. Apply [[ring.quotient.simple]] to the ideal $I$ of the commutative unital ring $R$. In particular, if $I=R$ the quotient has only one element and both conditions fail.
 
-  *Step 2.* The remaining condition is exactly that $R/I$ be a field. The quotient inherits commutativity. We show that nonzero simplicity implies the field condition and conversely. In a nonzero simple commutative ring, a nonzero $a$ generates the whole ring and therefore
+  *Step 2.* The remaining condition is exactly that $R/I$ be a field. The quotient inherits commutativity, so [[ring.ideals.field-iff-simple]] applies. We show that nonzero simplicity implies the field condition and conversely. In a nonzero simple commutative ring, a nonzero $a$ generates the whole ring and therefore
   $$1\in(a)\implies 1=ba=ab\quad\text{for some }b.$$
   This makes every nonzero element invertible. Conversely, in a field any ideal containing a nonzero $a$ contains $a^{-1}a=1$, so is the whole field. A zero quotient is excluded by the field definition as well. This proves all three equivalences. $\blacksquare$
 source:
@@ -23,6 +23,9 @@ source:
   last: 15
 references: []
 requires:
+- atom: ring.ideals.field-iff-simple
+  capability: apply
+  reason: Relate the absence of proper nonzero ideals to the existence of inverses in the quotient.
 - atom: ring.quotient.simple
   capability: apply
   reason: Read the two distinct ideals of the quotient from maximality.

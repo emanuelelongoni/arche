@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The image of a subring $A$ containing $I$ is a subring. By [[ring.quotient.additive]] its image is an additive subgroup. The quotient laws quoted in [[ring.forced.classeslaw]] make the projection a ring map. Since $A$ contains $1$ and is closed under multiplication, its image contains $1+I$ and, for $a,b\in A$, contains
+  *Step 1.* The image of a subring $A$ containing $I$ is a subring. By [[ring.quotient.additive]] its image is an additive subgroup. The quotient laws proved in [[ring.quotient.ring]] make the projection a ring map. Since $A$ contains $1$ and is closed under multiplication, its image contains $1+I$ and, for $a,b\in A$, contains
   $$(a+I)(b+I)=ab+I.$$
   Thus the additive map restricts to subrings.
 
@@ -34,7 +34,7 @@ requires:
 - atom: ring.quotient.membership
   capability: apply
   reason: Recover the identity and the product from membership of their classes.
-- atom: ring.forced.classeslaw
+- atom: ring.quotient.ring
   capability: apply
   reason: Project the identity and the product of two subring elements.
 parts:

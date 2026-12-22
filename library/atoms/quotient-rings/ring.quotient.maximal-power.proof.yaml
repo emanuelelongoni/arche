@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The image $M/M^k$ is maximal, and every maximal ideal in the quotient is $N/M^k$ for a maximal ideal $N$ containing $M^k$. Since $k\ge1$, every product of $k$ elements of $M$ belongs to $M$, so $M^k\subseteq M$. By [[ring.quotient.ideals]] the proper ideals containing $M^k$ match the proper ideals of $R/M^k$ in both order directions. Every enlargement still contains $M^k$, so maximality in this family is ordinary maximality.
 
-  *Step 2.* Every such $N$ equals $M$. Use the quoted fact that a maximal ideal of a commutative ring with identity is prime. For any $a\in M$ the power test [[ring.spec.powers]] gives
+  *Step 2.* Every such $N$ equals $M$. Since the ring is commutative with identity, the maximal ideal $N$ is prime by [[ring.spec.maximal]]. For any $a\in M$ the power test [[ring.spec.powers]] gives
   $$a^k\in M^k\subseteq N\implies a\in N.$$
   Hence $M\subseteq N$. As $M$ is maximal and $N$ is proper, they coincide. The quotient has exactly one maximal ideal, which is the local ring condition. $\blacksquare$
 source:
@@ -23,6 +23,9 @@ source:
   last: 19
 references: []
 requires:
+- atom: ring.spec.maximal
+  capability: apply
+  reason: Apply the prime power test to the maximal ideal above the given ideal power.
 - atom: ring.quotient.ideals
   capability: apply
   reason: Identify maximal ideals by the interval above the power.

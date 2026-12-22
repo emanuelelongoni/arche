@@ -1,0 +1,75 @@
+id: x.ring.ideals.annihilator.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Fix one member of the set at a time
+gist: The annihilator is an ideal because differences and multiples still kill every member of the set.
+body: |-
+  *Answer*
+
+  The annihilator is a two-sided ideal. The useful membership test is $ax=0$ for every $x\in X$. We will keep the same $x$ in both terms when taking a difference.
+
+  *The argument*
+
+  *Step 1.* $aX=\{0\}$ exactly when $ax=0$ for every $x\in X$. Equality of sets gives the equations immediately. Conversely the equations put the image inside $\{0\}$. Choose $y\in X$. Then $ay=0$ puts zero in the image as well. This last inclusion explains the nonemptiness hypothesis.
+
+  *Step 2.* The annihilator is an additive subgroup. Zero kills every $x$. If $a$ and $b$ both annihilate $X$, then for each $x\in X$,
+  $$(a-b)x=ax-bx=0-0=0.$$
+  The membership test therefore includes $a-b$.
+
+  *Step 3.* The annihilator absorbs on both sides and hence is an ideal. For $a$ in the annihilator and arbitrary $r\in R$, associativity puts the known zero product together,
+  $$(ra)x=r(ax)=r0=0.$$
+  Thus $ra$ belongs. Commutativity gives $ar=ra$, so right absorption follows too. $\blacksquare$
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Check that differences and ring multiples of elements annihilating X still annihilate X.
+- atom: tech.chase-one-element
+  capability: apply
+  reason: Prove the two image inclusions by evaluating at elements of X.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+solves: x.ring.ideals.annihilator
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Read the image condition
+  output: $aX=\{0\}$ exactly when $ax=0$ for every $x\in X$.
+- id: s2
+  title: Subtract at the same input
+  output: The annihilator is an additive subgroup.
+  after:
+  - s1
+- id: s3
+  title: Multiply by a ring element
+  output: The annihilator absorbs on both sides and hence is an ideal.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: X is nonempty.
+  used_in:
+  - s1
+- hypothesis: R is a ring.
+  used_in:
+  - s2
+  - s3
+- hypothesis: Multiplication commutes.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/BasicIdeals.lean
+  declaration: Arche.BasicIdeals.annihilator
+  scope: The formal image equals the singleton exactly by nonemptiness and pointwise vanishing. Subtraction and
+    left and right absorption then follow.
+techniques:
+- atom: tech.chase-one-element
+  citation: Prove the two image inclusions by evaluating at elements of X.
+  span:
+  - s1

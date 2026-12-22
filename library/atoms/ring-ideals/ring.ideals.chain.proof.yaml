@@ -1,0 +1,80 @@
+id: ring.ideals.chain.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Finding a common ideal
+gist: Comparability puts two elements of the union together in a single ideal.
+body: |-
+  *The idea*
+
+  One product only needs the ideal that supplied its factor. Addition might seem to need two different ideals, but in a chain the larger of the two already contains both elements. The assertion for additive subgroups is the additive case of [[grp.foundations.union-of-chain]].
+
+  *The argument*
+
+  *Step 1.* The union $U$ is an additive subgroup. Choose a member, possible by nonemptiness. Its zero lies in $U$. For $x,y\in U$, take members $I,J$ containing $x,y$ respectively. If $I\subseteq J$, then $x+y\in J$. If $J\subseteq I$, then $x+y\in I$. Thus $x+y\in U$ either way, and $-x\in I$ gives closure under negatives.
+
+  *Step 2.* The union is an ideal. Given $x\in I\in\mathcal F$ and $r\in R$, absorption inside $I$ gives
+  $$rx,xr\in I\subseteq U.$$
+  This proves the two multiplication laws without a comparison between members.
+
+  *Step 3.* The union equals the join and the sum. Every upper ideal contains every element of $U$. Since $U$ itself is an upper ideal, it is the least one. The sum has this same property by [[ring.ideals.join]]. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.union-of-chain
+  capability: recognise
+  reason: Recognise the common-member argument in the additive group.
+- atom: ring.ideals.join
+  capability: apply
+  reason: Compare the ideal union with the least upper ideal.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Absorb a product in the member supplying its factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find zero and add
+  output: The union $U$ is an additive subgroup.
+  after: []
+- id: s2
+  title: Stay in the original member
+  output: The union is an ideal.
+  after:
+  - s1
+- id: s3
+  title: Compare upper bounds
+  output: The union equals the join and the sum.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The family is nonempty.
+  used_in:
+  - s1
+- hypothesis: Every pair of members is comparable by inclusion.
+  used_in:
+  - s1
+- hypothesis: Its members are two-sided ideals in the same ring.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The ring has an identity.
+  used_in: []
+  note: Zero, addition and both products suffice for the union argument.
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.chain
+  scope: A nonempty inclusion chain of two-sided ideals has ideal union equal to total and to the intersection
+    of upper ideals.
+proves: ring.ideals.chain
+techniques:
+- atom: tech.finitely-many-elements-lie-in-one-member
+  citation: Choose the larger of the two ideals containing the summands.
+  span:
+  - s1

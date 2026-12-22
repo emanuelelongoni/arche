@@ -1,0 +1,24 @@
+id: ring.divisibility.duality
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: Pairing divisors with multiples dividing the product
+gist: The complementary factor of a common divisor is a common multiple with a divisibility constraint.
+body: |-
+  Let $a$ and $b$ be nonzero integers. Allow divisors and multiples of either sign. The map
+  $$d\longmapsto\frac{ab}{d}$$
+  is a bijection from the common divisors of $a$ and $b$ to their common multiples that divide $ab$. Its inverse sends $m$ to $ab/m$.
+
+  If both sets are restricted to positive numbers, use $|ab|$ in both numerators. This amounts to applying the signed result to $|a|$ and $|b|$ and retaining the positive pairs.
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.quotient
+  capability: state
+  reason: Read both quotients as exact integers.
+relations:
+- relation: illuminates
+  target: grp.homs.eg-gcd-and-lcm
+  reason: For positive inputs the complementary factors include the gcd and lcm.

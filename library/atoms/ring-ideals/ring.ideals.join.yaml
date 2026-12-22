@@ -1,0 +1,20 @@
+id: ring.ideals.join
+kind: statement
+cluster: ring-ideals
+status: draft
+title: Ideal sums are joins
+gist: The finite sums from a family form the least ideal containing every member.
+body: |-
+  For a ring $R$ with identity and any family $\mathcal F$ of two-sided ideals, $\sum\mathcal F$ is a two-sided ideal. It contains each member and is contained in every ideal that contains them all. Thus
+  $$\bigvee\mathcal F=\sum\mathcal F,\qquad \sum\varnothing=\{0\}.$$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.sum
+  capability: state
+  reason: Interpret the terms even when the family is empty.
+- atom: ring.ideals.lattice
+  capability: read
+  reason: Recognise the least upper bound among ideals.

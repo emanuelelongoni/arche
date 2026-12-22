@@ -1,0 +1,62 @@
+id: ring.factors.domain-strong.proof
+kind: proof
+cluster: maximal-ideals
+status: draft
+title: Cancelling a nonzero mutual divisor
+gist: The two multipliers for nonzero mutual divisors in a domain multiply to $1$.
+body: |-
+  *The idea*
+
+  Write $b=sa$ and $a=tb$. Substitution shows that multiplying $b$ by $st$ leaves it unchanged. For nonzero $b$ a domain allows cancellation. At zero that argument gives no information about $s$, but the identity already works.
+
+  *The argument*
+
+  Let $R$ be an integral domain. Suppose $a,b\in R$ satisfy $a\mid b$ and $b\mid a$. Choose $s,t\in R$ with $b=sa$ and $a=tb$.
+
+  *Step 1.* If $b=0$ then $a=0$ and $b=1a$. Since $a=tb$, zero on the right forces $a=0$. The identity is its own inverse, so it supplies a unit multiplier for this pair.
+
+  *Step 2.* If $b\ne0$, the given $s$ is a unit. Substituting $a=tb$ in $b=sa$ gives
+  $$b=stb,\qquad b(1-st)=0.$$
+  By [[ring.forced.domain]], the second factor vanishes. Thus $st=1$, and commutativity makes $t$ a two-sided inverse of $s$. Hence $b=sa$ exhibits the required unit relation. $\blacksquare$
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Choose multipliers for both divisibilities.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Infer the vanishing of the second factor only when the first is nonzero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Treat the zero pair
+  output: If $b=0$ then $a=0$ and $b=1a$.
+  after: []
+- id: s2
+  title: Cancel the nonzero factor
+  output: If $b\ne0$, the given $s$ is a unit.
+  after: []
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s2
+- hypothesis: The two elements divide each other.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RadicalUnits.lean
+  declaration: Arche.RadicalUnits.domainStrong
+  scope: Separate b = 0, then deduce s*t = 1 from b*(1-s*t) = 0 in a domain.
+proves: ring.factors.domain-strong
+relations:
+- target: ring.factors.prime-is-irreducible.proof
+  reason: The same cancellation explains why a remaining factor in a prime factorisation is a unit.
+  relation: illuminates

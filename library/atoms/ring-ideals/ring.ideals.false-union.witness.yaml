@@ -1,0 +1,44 @@
+id: ring.ideals.false-union.witness
+kind: witness
+cluster: ring-ideals
+status: draft
+title: Two axes and their union
+gist: The union of two axis ideals misses the sum of their direction vectors.
+body: |-
+  *The idea*
+
+  The union allows a choice of one axis for each element. Adding elements chosen from different axes can move off both.
+
+  *The argument*
+
+  *Step 1.* The ideals $H,V$ contain $e,f$ respectively. Use the commutative ring of integer triples from [[ring.ideals.three-lines]], where $H=\mathbb Z e$ and $V=\mathbb Z f$ with $e=(0,1,0)$ and $f=(0,0,1)$. Both vectors therefore belong to $H\cup V$.
+
+  *Step 2.* The union $H\cup V$ fails additive closure. The sum is $e+f=(0,1,1)$. It is outside $H$ because the last coordinate is nonzero and outside $V$ because the second coordinate is nonzero. Thus this union is not an ideal. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.three-lines
+  capability: apply
+  reason: Use the two coordinate ideals and their explicit membership conditions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose the axes
+  output: The ideals $H,V$ contain $e,f$ respectively.
+  after: []
+- id: s2
+  title: Add across the axes
+  output: The union $H\cup V$ fails additive closure.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.unionFailure
+  scope: The two axis sets are two-sided ideals and their union fails the ideal laws.
+refutes: ring.ideals.false-union

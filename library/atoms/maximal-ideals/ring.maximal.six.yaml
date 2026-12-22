@@ -1,0 +1,28 @@
+id: ring.maximal.six
+kind: example
+cluster: maximal-ideals
+status: draft
+title: A composite generator modulo six
+gist: Four and two generate the same maximal ideal modulo six.
+body: |-
+  In $\mathbb Z/6$ the ideal $([2])$ is maximal by [[ring.maximal.reduction]]. The composite number $4$ also supplies a generator, since
+  $$[4]=[2][2],\qquad [2]=[4][2].$$
+  Each generator is a multiple of the other, so $([4])=([2])$. The second equality is also an example of a nonunit dividing a prime class. Indeed $\gcd(4,6)=2$, so $[4]$ has no inverse by the test in [[grp.foundations.units-mod-n-form-a-group]].
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.reduction
+  capability: apply
+  reason: Use the prime divisor two of six to obtain a maximal ideal.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Infer equality from the two explicit multiples.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Check that four is not a unit modulo six.
+lean:
+  path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
+  declaration: Arche.Rings.MaximalIdeals.six
+  scope: Two products give equality. primeQuotient gives maximality, and the gcd test excludes invertibility.

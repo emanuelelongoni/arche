@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For a two-sided ideal $A\supseteq I$, the image $A/I$ is an ideal. It is an additive subgroup by [[ring.quotient.additive]]. By the quotient laws quoted in [[ring.forced.classeslaw]], every class has a representative and projection preserves products. For any $r+I$ in the quotient and $a\in A$, absorption puts $ra,ar$ in $A$, so
+  *Step 1.* For a two-sided ideal $A\supseteq I$, the image $A/I$ is an ideal. It is an additive subgroup by [[ring.quotient.additive]]. By the quotient laws proved in [[ring.quotient.ring]], every class has a representative and projection preserves products. For any $r+I$ in the quotient and $a\in A$, absorption puts $ra,ar$ in $A$, so
   $$(r+I)(a+I)=ra+I,\qquad (a+I)(r+I)=ar+I$$
   both belong to $A/I$.
 
@@ -36,7 +36,7 @@ requires:
 - atom: ring.split.ideals
   capability: read
   reason: Check left and right absorption separately.
-- atom: ring.forced.classeslaw
+- atom: ring.quotient.ring
   capability: apply
   reason: Represent each multiplier by a ring element and project products in both orders.
 parts:

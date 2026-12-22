@@ -413,3 +413,4 @@ import Arche.Lessons.Rings.LocalisationClasses
 import Arche.Lessons.Rings.LocalisationTests
 import Arche.Lessons.Rings.LocalAtPrime
 import Arche.Lessons.Rings.FactorPowers
+import Arche.Lessons.Rings.NormChanges

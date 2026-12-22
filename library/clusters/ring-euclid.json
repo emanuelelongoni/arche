@@ -1,6 +1,6 @@
 {
   "id": "ring.euclid",
-  "scope": "Integral domains with a division governed by a norm on the nonzero elements, and the generator of an ideal found by least norm.",
+  "scope": "Euclidean pairs, least-norm ideal generators, changes of norm, division by minimizing over multiples and the distinction between natural and real values.",
   "anchors": [
     {
       "id": "ring.euclid.norm",
@@ -12,15 +12,90 @@
     },
     {
       "id": "ring.euclid.false-any-norm",
-      "gist": "The claim that in a Euclidean domain the generator can be found with any norm satisfying δ(a) ≤ δ(ab). A constant norm on the integers and the ideal (2) refute it."
+      "gist": "The claim that any Euclidean norm on a Euclidean domain picks generators by least value fails for the constant norm on the integers."
+    },
+    {
+      "id": "ring.euclid.absolute",
+      "gist": "Absolute value gives a multiplicative Euclidean pair on the integers."
+    },
+    {
+      "id": "ring.euclid.compose",
+      "gist": "A strictly increasing map of the natural numbers preserves and reflects the Euclidean pair conditions."
+    },
+    {
+      "id": "ring.euclid.discretise",
+      "gist": "Real-valued division becomes natural-valued division by counting smaller values when only finitely many lie below each bound."
+    },
+    {
+      "id": "ring.euclid.false-real",
+      "gist": "A real-valued Euclidean pair need not yield any natural-valued Euclidean pair on the same ring."
+    },
+    {
+      "id": "ring.euclid.hahn",
+      "gist": "Series of nonnegative rational order admit real-valued division but no natural-valued Euclidean pair, since their positive-order ideal has no generator."
+    },
+    {
+      "id": "ring.euclid.integer-division",
+      "gist": "Every integer has a unique quotient and nonnegative remainder below the absolute value of any fixed nonzero integer divisor."
+    },
+    {
+      "id": "ring.euclid.polynomials",
+      "gist": "On polynomials over a field both degree and 2 to the degree give Euclidean pairs. Only the latter is multiplicative."
+    },
+    {
+      "id": "ring.euclid.positive-insufficient",
+      "gist": "The constant value 1 on nonzero integers satisfies multiplicativity and the norm inequality but fails division."
+    },
+    {
+      "id": "ring.euclid.positive",
+      "gist": "Positive natural values and multiplicativity force the norm inequality under multiplication."
+    },
+    {
+      "id": "ring.euclid.prescribe",
+      "gist": "A translation of the attained values can make any given natural number the value of exactly the units."
+    },
+    {
+      "id": "ring.euclid.remainders",
+      "gist": "The absolute value bound allows both 1 and −1 as remainders, whereas the nonnegative convention gives a unique pair."
+    },
+    {
+      "id": "ring.euclid.repair",
+      "gist": "Taking the minimum over nonzero multiples turns any natural-valued division function on a domain into the norm of a Euclidean pair."
+    },
+    {
+      "id": "ring.euclid.rounding",
+      "gist": "Rounding Hahn orders up gives a norm without division and identifies two distinct positive orders."
+    },
+    {
+      "id": "ring.euclid.scales",
+      "gist": "Every positive integral multiple and every upward integral shift of a Euclidean pair’s norm again gives a pair. The shifts give infinitely many distinct norms."
+    },
+    {
+      "id": "x.ring.euclid.compose",
+      "gist": "Determine how strict increase affects the two Euclidean pair tests."
+    },
+    {
+      "id": "x.ring.euclid.prescribe",
+      "gist": "Find a Euclidean pair with a prescribed level set."
+    },
+    {
+      "id": "x.ring.euclid.real-pair",
+      "gist": "Decide whether the choice between real and natural values changes which rings admit Euclidean division."
+    },
+    {
+      "id": "x.ring.euclid.repair",
+      "gist": "Test the minimum over multiples against both requirements for a Euclidean pair."
     }
   ],
   "inventory": {
-    "definition": 1,
-    "proof": 1,
-    "refuted-claim": 1,
-    "statement": 1,
-    "witness": 1
+    "statement": 14,
+    "definition": 3,
+    "solution": 4,
+    "problem": 4,
+    "proof": 14,
+    "witness": 2,
+    "refuted-claim": 2,
+    "explanation": 1
   },
   "blueprint": "library/sources/R.p127-130.principal.json"
 }

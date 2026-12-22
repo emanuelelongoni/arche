@@ -1,0 +1,24 @@
+id: ring.euclid.false-real
+kind: refuted-claim
+cluster: ring-euclid
+status: draft
+title: Replacing real values by natural values
+gist: A real-valued Euclidean pair need not yield any natural-valued Euclidean pair on the same ring.
+body: If an integral domain [[ring.forced.domain]] admits a real-valued Euclidean pair [[ring.euclid.real-pair]],
+  then it admits a Euclidean pair [[ring.euclid.norm]] with values in $\mathbb N$.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 15
+  last: 15
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Restrict the proposed implication to domains.
+- atom: ring.euclid.real-pair
+  capability: read
+  reason: Allow unrestricted real values in the premise.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Require a natural-valued pair on the same domain in the conclusion.

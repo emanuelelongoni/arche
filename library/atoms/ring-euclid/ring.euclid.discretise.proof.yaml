@@ -1,0 +1,59 @@
+id: ring.euclid.discretise.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Strict growth of finite counts
+gist: Counting lower values preserves strict order because the smaller value itself is counted only at
+  the larger threshold.
+body: |-
+  *The idea*
+
+  Counting distinct lower values avoids assigning the same integer to two attained values. Between nearby values there need be no third value, but the smaller endpoint itself provides an extra element for the larger count.
+
+  *The argument*
+
+  *Step 1.* Counting preserves the product inequality. Each $B(t)$ is finite, so its size is a natural number. For nonzero $a,b$, the real norm inequality [[ring.euclid.real-pair]] gives $v(a)\le v(ab)$, hence $B(v(a))\subseteq B(v(ab))$. Taking sizes yields $d(a)\le d(ab)$.
+
+  *Step 2.* The original divisions still work. For $a\ne0$ and any $b$, choose $b=qa+r$ by real division [[ring.euclid.real-pair]]. If $r=0$, the division is exact. Otherwise $v(r)<v(a)$, so
+  $$B(v(r))\subsetneq B(v(a)),$$
+  because $v(r)$ belongs to the right set and cannot be strictly below itself. These sets are finite, so $d(r)<d(a)$. With the product inequality this gives a natural-valued Euclidean pair. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 12
+  last: 12
+references: []
+requires:
+- atom: ring.euclid.real-pair
+  capability: apply
+  reason: Translate the two real comparisons into inclusion and proper inclusion.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Products
+  output: Counting preserves the product inequality.
+  after: []
+- id: s2
+  title: Strict growth at a remainder
+  output: The original divisions still work.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.discretise
+  scope: Uses Set.ncard_le_ncard for products and Set.ncard_lt_ncard for nonzero remainders with the strict
+    witness v(r).
+proves: ring.euclid.discretise
+hypotheses:
+- hypothesis: The given function forms a real-valued pair.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Only finitely many distinct values occur below each bound.
+  used_in:
+  - s1
+  - s2

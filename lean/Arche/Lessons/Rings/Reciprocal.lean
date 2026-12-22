@@ -85,4 +85,10 @@ theorem loss : (X : ℚ[X]).reverse = 1 ∧
   rw [ex,one]
   exact ⟨rfl,rfl,fun h => by have := congrArg natDegree h; simp at this⟩
 
+/-- The constant term cannot simply be dropped from the hypothesis. -/
+theorem reversalExercise (p : K[X]) (h : p.coeff 0 ≠ 0) :
+    (Irreducible p ↔ Irreducible p.reverse) ∧
+    Irreducible (X : ℚ[X]) ∧ (X : ℚ[X]).reverse = 1 :=
+  ⟨irreducibility h, irreducible_of_degree_eq_one (by simp), loss.1⟩
+
 end Arche.Reciprocal

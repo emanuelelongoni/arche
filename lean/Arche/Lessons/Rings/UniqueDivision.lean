@@ -79,7 +79,14 @@ theorem least {z : R} (hz : z ≠ 0) (hu : ¬ IsUnit z)
   · exact Or.inl hr
   exact Or.inr (by_contra fun n => (h.resolve_left hr).not_ge (lo r hr n))
 
-theorem existsSide (nf : ¬ IsField R) : ∃ z : R, Side z := by
+/-- Least nonzero nonunits are side divisors, and the set of minimisers
+is nonempty whenever this Euclidean domain is not a field. -/
+theorem leastAndExists :
+    (∀ z : R, z ≠ 0 → ¬ IsUnit z →
+      (∀ r : R, r ≠ 0 → ¬ IsUnit r → d z ≤ d r) → Side z) ∧
+    (¬ IsField R → ∃ z : R, Side z ∧ ∀ r : R, r ≠ 0 → ¬ IsUnit r → d z ≤ d r) := by
+  refine ⟨fun _ hz hu h => least D hz hu h, ?_⟩
+  intro nf
   classical
   have ex : ∃ n, ∃ z : R, z ≠ 0 ∧ ¬ IsUnit z ∧ d z = n := by
     by_contra h
@@ -89,7 +96,13 @@ theorem existsSide (nf : ¬ IsField R) : ∃ z : R, Side z := by
     have u : IsUnit x := by_contra fun nu => h ⟨d x,x,hx,nu,rfl⟩
     exact isUnit_iff_dvd_one.mp u |>.imp fun y hy => hy.symm
   obtain ⟨z,hz,n,e⟩ := Nat.find_spec ex
-  exact ⟨z,least D hz n fun r hr nr => e ▸ Nat.find_min' ex ⟨r,hr,nr,rfl⟩⟩
+  have lo : ∀ r : R, r ≠ 0 → ¬ IsUnit r → d z ≤ d r := fun r hr nr =>
+    e ▸ Nat.find_min' ex ⟨r,hr,nr,rfl⟩
+  exact ⟨z,least D hz n lo,lo⟩
+
+theorem existsSide (nf : ¬ IsField R) : ∃ z : R, Side z := by
+  obtain ⟨z,hz,_⟩ := (leastAndExists D).2 nf
+  exact ⟨z,hz⟩
 
 theorem criterion : UniqueDiv d ↔ Bound d := by
   constructor

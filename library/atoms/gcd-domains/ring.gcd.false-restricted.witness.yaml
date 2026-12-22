@@ -1,0 +1,43 @@
+id: ring.gcd.false-restricted.witness
+kind: witness
+cluster: gcd-domains
+status: draft
+title: The common multiple that the restricted test misses
+gist: Among integer polynomials with even linear coefficient, $4X$ is restricted least for $2,2X$ but does not divide their common multiple $2X^3$.
+body: |-
+  *The idea*
+
+  The restricted test only sees common multiples that divide $4X$. To find one it misses, raise the degree. Multiplication by $X^2$ is allowed in this subring, and it turns $2X$ into a polynomial whose leading coefficient is still only $2$.
+
+  *The argument*
+
+  *Step 1.* The product $4X$ is restricted least. Work in the domain of integer polynomials with even linear coefficient. For $2$ and $2X$, [[ring.gcd.even-linear]] gives the complete list of common multiples dividing their product, namely $4X$ and $-4X$. The product divides both.
+
+  *Step 2.* The product fails the lcm test. Both $X^2$ and $X^3$ have zero linear coefficient, so
+  $$2X^3=2\cdot X^3=(2X)\cdot X^2$$
+  is a common multiple in the subring. If $4Xq=2X^3$, comparing coefficients of $X^3$ gives $4q_2=2$, impossible for an integer $q_2$. Thus $4X$ fails to divide a common multiple. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.even-linear
+  capability: apply
+  reason: Use the subring and the classification of common multiples dividing the product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: restricted
+  title: Test the two divisors
+  output: The product $4X$ is restricted least.
+- id: outside
+  title: Compare cubic coefficients
+  output: The product fails the lcm test.
+lean:
+  path: lean/Arche/Lessons/Rings/EvenLinear.lean
+  declaration: Arche.Rings.EvenLinear.restrictedCounterexample
+  scope: Extract restricted leastness and use the explicit cubic common multiple and coefficient obstruction from classification.
+refutes: ring.gcd.false-restricted

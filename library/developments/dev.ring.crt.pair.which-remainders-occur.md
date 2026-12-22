@@ -294,7 +294,7 @@ One observation to end with. When $1 = a + b$ with $a \in I$ and $b \in J$, look
 
 ## Work
 
-The problems are in increasing order of demand. The solution of the first uses the orders of elements in a group, and in the last the pairs $(1, 0)$ and $(0, 1)$ do the work once more.
+The problems are in increasing order of demand. The solution of the first uses the orders of elements in a group.
 
 ::problem x.grp.products.crt.10
 
@@ -303,5 +303,3 @@ The problems are in increasing order of demand. The solution of the first uses t
 ::problem x.ring.crt.principal
 
 ::problem x.grp.products.crt.20
-
-::problem x.ring.ideals.product-ring

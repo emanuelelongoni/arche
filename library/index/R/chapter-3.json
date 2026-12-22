@@ -711,16 +711,25 @@
         81
       ],
       "about": "Chinese remainder theorem for pairwise coprime polynomials over a field.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Chinese remainder theorem for pairwise coprime polynomials over a field.",
+      "status": "exact",
+      "atoms": [
+        "ring.interpolation.crt"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Misnumbered: it is printed as Theorem 2.16 in Chapter 3, between Corollary 3.12 and Theorem 3.19, and should be 3.16. The equations near it, 2.13 to 2.18, have the same fault."
+        "fault": "misprint",
+        "note": "Cite this theorem as 3.16. The printed label 2.16 falls between 3.12 and 3.19. The nearby equation labels 2.13–2.15 and 2.17–2.18 likewise use the preceding chapter number.",
+        "where": "claim",
+        "corrected": [
+          "ring.interpolation.crt"
+        ]
       },
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.interpolation.crt.proof"
+        ]
+      },
+      "note": "The text applies the Chinese remainder theorem without a separate polynomial proof. The atom builds the polynomial solution by the complementary products used for integer moduli."
     },
     {
       "ticket": 442,
@@ -731,9 +740,16 @@
         81
       ],
       "about": "A polynomial takes the value b at a exactly when it is congruent to b modulo x-a.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A polynomial takes the value b at a exactly when it is congruent to b modulo x-a."
+      "status": "exact",
+      "atoms": [
+        "ring.interpolation.value"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.interpolation.value.proof"
+        ]
+      }
     },
     {
       "ticket": 442,
@@ -744,12 +760,17 @@
         81
       ],
       "about": "There is exactly one polynomial of degree less than n with prescribed values at n distinct points of a field.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "There is exactly one polynomial of degree less than n with prescribed values at n distinct points of a field.",
+      "status": "exact",
+      "atoms": [
+        "ring.interpolation.unique"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.interpolation.unique.proof"
+        ]
+      },
+      "note": "The remainder upon division by the product supplies the degree bound. Comparing two bounded representatives supplies uniqueness, with zero allowed separately."
     },
     {
       "ticket": 442,
@@ -760,9 +781,16 @@
         82
       ],
       "about": "The Lagrange interpolation formula from the basis polynomials that are 1 at one point and 0 at the others.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The Lagrange interpolation formula from the basis polynomials that are 1 at one point and 0 at the others."
+      "status": "exact",
+      "atoms": [
+        "ring.interpolation.lagrange"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.interpolation.lagrange.proof"
+        ]
+      }
     },
     {
       "ticket": 442,
@@ -773,9 +801,10 @@
         83
       ],
       "about": "The polynomial with values 2, 5, 4 at 1, 2, 3.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The polynomial with values 2, 5, 4 at 1, 2, 3."
+      "status": "exact",
+      "atoms": [
+        "ring.interpolation.three-values"
+      ]
     },
     {
       "ticket": 422,
@@ -1252,17 +1281,23 @@
         85
       ],
       "about": "The polynomial with values 1, 2, 9 at 5, 6, 7.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The polynomial with values 1, 2, 9 at 5, 6, 7.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.interpolation.three-values",
+        "x.ring.interpolation.three-values.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           85,
           85
         ],
-        "compare": "pending"
-      }
+        "compare": "different",
+        "atoms": [
+          "x.ring.interpolation.three-values.solution"
+        ]
+      },
+      "note": "The printed answer gives the polynomial alone. The solution derives it from the three normalised products and checks each substitution."
     },
     {
       "ticket": 431,

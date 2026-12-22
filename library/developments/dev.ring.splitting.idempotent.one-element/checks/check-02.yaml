@@ -1,0 +1,28 @@
+id: dev.ring.splitting.idempotent.one-element.check-02
+development: dev.ring.splitting.idempotent.one-element
+about:
+  atom: ring.split.outward
+capability: explain
+form: choice
+question: |-
+  Let $R$ be a ring, not necessarily commutative, let $I$ and $J$ be two-sided ideals with $R = I \oplus J$, and let $1 = e + f$ with $e \in I$ and $f \in J$. Which of these statements hold for all such $R$, $I$ and $J$? Choose every one that does.
+choice:
+  multiple: true
+  options:
+  - '$er = re$ for every $r \in R$.'
+  - '$J = \lbrace r \in R : re = 0 \rbrace$.'
+  - '$e \neq 0$.'
+  - 'The only idempotents of $R$ that lie in $I$ are $0$ and $e$.'
+  - 'If $x \in I$, then $xe = x$.'
+  answer: [0, 1, 4]
+explanation: |-
+  The first and the last hold: multiplying by $e$ from either side picks out the part of an element in $I$.
+
+  For the second, let $r \in J$. Then $re$ lies in both ideals, so $re = 0$. Conversely, if $re = 0$, then $r = re + rf = rf$, which lies in $J$.
+
+  The third fails when $I = \lbrace 0 \rbrace$, as in $\mathbb{Z} = \lbrace 0 \rbrace \oplus \mathbb{Z}$.
+
+  The fourth can fail, because $I$ may itself contain other idempotents. In $\mathbb{Z}/30$ let $I$ be the ideal of even classes and $J = \lbrace 0, 15 \rbrace$. Then $R = I \oplus J$ and $1 = 16 + 15$, so $e = 16$. But $6$ also lies in $I$, and $6^2 = 36 = 6$. What is true is that $e$ is the only element of $I$ that acts as an identity on $I$. The element $6$ does not, since $6 \cdot 2 = 12 \neq 2$.
+lean:
+  status: uncertified
+  reason: "The certificate has not been written yet."

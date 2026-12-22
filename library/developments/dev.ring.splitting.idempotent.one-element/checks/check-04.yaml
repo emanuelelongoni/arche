@@ -1,0 +1,28 @@
+id: dev.ring.splitting.idempotent.one-element.check-04
+development: dev.ring.splitting.idempotent.one-element
+about:
+  atom: ring.split.product
+capability: apply
+form: table
+question: |-
+  For each ring, count its idempotents, $0$ and $1$ included. Then count the ways to write the ring as $I \oplus J$ with two nonzero ideals $I$ and $J$, where $I \oplus J$ and $J \oplus I$ count as one way.
+table:
+  columns: ['Idempotents', 'Ways to split']
+  rows:
+  - label: '$\mathbb{Z}/9$'
+    answers: [2, 0]
+  - label: '$\mathbb{Z}/20$'
+    answers: [4, 1]
+  - label: '$\mathbb{Z}/30$'
+    answers: [8, 3]
+explanation: |-
+  These rings are commutative, so every idempotent is central. Decompositions in which the order of $I$ and $J$ counts correspond to the idempotents. Leave out $0$ and $1$, which give a zero summand. Exchanging $I$ and $J$ exchanges $e$ and $1 - e$, and these are different, since $e = 1 - e$ would give $e = e^2 = e(1 - e) = 0$. So the number of ways is half the number of idempotents other than $0$ and $1$.
+
+  In $\mathbb{Z}/9$ the only idempotents are $0$ and $1$, as in every $\mathbb{Z}/p^k$.
+
+  In $\mathbb{Z}/20$ they are $0, 1, 5, 16$. The one splitting is into the multiples of $5$ and the multiples of $16$, which are the multiples of $4$.
+
+  In $\mathbb{Z}/30$ they are $0, 1, 6, 10, 15, 16, 21, 25$. The pairs with sum $1$, apart from $0$ and $1$, are $6$ and $25$, $10$ and $21$, $15$ and $16$. They give three splittings.
+lean:
+  status: uncertified
+  reason: "The certificate has not been written yet."

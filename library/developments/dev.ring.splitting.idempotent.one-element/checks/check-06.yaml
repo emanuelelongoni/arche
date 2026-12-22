@@ -1,0 +1,29 @@
+id: dev.ring.splitting.idempotent.one-element.check-06
+development: dev.ring.splitting.idempotent.one-element
+about:
+  atom: ring.split.coordinates
+capability: explain
+form: choice
+question: |-
+  Let $e$ be an idempotent of a ring $R$, and let $f = 1 - e$. Nothing is said about whether $e$ is central. Which of these statements hold for all such $R$ and $e$, and for all $r, s \in R$? Choose every one that does.
+choice:
+  multiple: true
+  options:
+  - '$r = re + rf$.'
+  - 'If $r \in Re$ and $r \in Rf$, then $r = 0$.'
+  - 'If $r \in Re$, then $sr \in Re$.'
+  - 'If $r \in Re$, then $rs \in Re$.'
+  - '$(re)(se) = (rs)e$.'
+  - 'If $se = 0$, then $(rs)e = 0$.'
+  answer: [0, 1, 2, 5]
+explanation: |-
+  The first three say that $R$ is the direct sum of $Re$ and $Rf$ and that $Re$ is a left ideal. They hold for every idempotent. The last holds because $(rs)e = r(se)$.
+
+  The fourth and the fifth can fail. In $M_2(\mathbb{Z})$ let $e = P = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, $\; Q = 1 - P$ and $N = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$.
+
+  For the fourth, let $r = P$ and let $s$ be the matrix with a single $1$ in the upper right corner. Then $r \in RP$, and $rs = s$ has a nonzero second column, so it is not in $RP$.
+
+  For the fifth, let $r = Q$ and $s = N$. Then $re = QP = 0$, so the left side is $0$, and $(rs)e = QNP = NP = N \neq 0$.
+lean:
+  status: uncertified
+  reason: "The certificate has not been written yet."

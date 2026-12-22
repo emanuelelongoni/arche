@@ -1,0 +1,21 @@
+id: dev.ring.splitting.idempotent.one-element.check-01
+development: dev.ring.splitting.idempotent.one-element
+about:
+  atom: ring.split.notation
+capability: apply
+form: choice
+question: |-
+  Which elements of $\mathbb{Z}/12$ are idempotent? Choose every one.
+choice:
+  multiple: true
+  options: ['$0$', '$1$', '$2$', '$3$', '$4$', '$5$', '$6$', '$7$', '$8$', '$9$', '$10$', '$11$']
+  answer: [0, 1, 4, 9]
+explanation: |-
+  Square the twelve elements.
+  $$\begin{array}{c|cccccc} x & 0 & 1 & 2 & 3 & 4 & 5 \\ x^2 & 0 & 1 & 4 & 9 & 4 & 1 \\ \hline x & 6 & 7 & 8 & 9 & 10 & 11 \\ x^2 & 0 & 1 & 4 & 9 & 4 & 1 \end{array}$$
+  The square agrees with the element at $0$, $1$, $4$ and $9$ and nowhere else.
+
+  The four fall into two pairs with sum $1$: we have $0 + 1 = 1$ and $4 + 9 = 13 = 1$. The two in a pair are orthogonal, for example $4 \cdot 9 = 36 = 0$.
+lean:
+  status: uncertified
+  reason: "The certificate has not been written yet."

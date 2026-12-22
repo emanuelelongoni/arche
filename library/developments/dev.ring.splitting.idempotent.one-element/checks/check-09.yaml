@@ -1,0 +1,36 @@
+id: dev.ring.splitting.idempotent.one-element.check-09
+development: dev.ring.splitting.idempotent.one-element
+about:
+  atom: ring.split.product
+capability: recognise
+form: match
+question: |-
+  Which of these rings are isomorphic to a product of two nonzero rings? Matrices have integer entries. Pairs are added and multiplied coordinate by coordinate.
+match:
+  left:
+  - '$\mathbb{Z}/27$'
+  - '$\mathbb{Z}/28$'
+  - 'the field $\mathbb{Q}$'
+  - 'the diagonal matrices $\begin{pmatrix} a & 0 \\ 0 & d \end{pmatrix}$'
+  - 'the matrices $\begin{pmatrix} a & b \\ 0 & d \end{pmatrix}$'
+  - 'the pairs $(u, v)$ of integers with $u - v$ divisible by $3$'
+  - 'the pairs $(u, v)$ of rational numbers'
+  right: ['a product of two nonzero rings', 'not a product of two nonzero rings']
+  answer: [1, 0, 1, 0, 1, 1, 0]
+explanation: |-
+  Look for a central idempotent other than $0$ and $1$.
+
+  $\mathbb{Z}/27$ has none, because $27$ is a power of a prime. In $\mathbb{Z}/28$ we have $8^2 = 64 = 8$, so $8$ is one.
+
+  In $\mathbb{Q}$ the equation $x(x - 1) = 0$ has only the solutions $0$ and $1$.
+
+  Diagonal matrices are multiplied entry by entry and commute with one another. The one with $a = 1$ and $d = 0$ is a central idempotent.
+
+  The upper triangular matrices contain the same idempotent, and there it is not central. No other choice helps. Let $X = \begin{pmatrix} a & b \\ 0 & d \end{pmatrix}$ be central. Commuting with $\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ gives $b = 0$, and commuting with $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ gives $a = d$. So $X = a \cdot 1$, and if $X^2 = X$ then $a$ is $0$ or $1$.
+
+  If a pair $(u, v)$ of integers is idempotent, then $u$ and $v$ are each $0$ or $1$. The differences in $(1, 0)$ and $(0, 1)$ are not divisible by $3$, so only $(0, 0)$ and $(1, 1)$ remain. These are the zero and the identity of the ring.
+
+  The pairs of rational numbers are the product $\mathbb{Q} \times \mathbb{Q}$.
+lean:
+  status: uncertified
+  reason: "The certificate has not been written yet."

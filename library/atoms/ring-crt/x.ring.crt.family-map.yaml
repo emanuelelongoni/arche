@@ -1,0 +1,32 @@
+id: x.ring.crt.family-map
+kind: problem
+cluster: ring-crt
+status: draft
+title: A map recording several residues
+gist: Check the ring laws and determine which elements simultaneous reduction sends to zero.
+body: |-
+  Let $I_1,\ldots,I_n$ be two-sided ideals of a ring $R$ with identity, $n\ge1$. In the product of the quotient rings use coordinatewise addition and multiplication. Prove that
+  $$\Phi\colon R\longrightarrow\prod_i R/I_i,\qquad r\longmapsto (r+I_1,\ldots,r+I_n)$$
+  is a ring homomorphism with kernel $I_1\cap\cdots\cap I_n$.
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: Read the quotient coordinates and their operations.
+- atom: ring.forced.kernel
+  capability: read
+  reason: Interpret the requested kernel as a fibre.
+exercises:
+- atom: ring.forced.map
+  capability: apply
+- atom: ring.forced.classeslaw
+  capability: apply
+- atom: ring.forced.kernel
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

@@ -393,3 +393,4 @@ import Arche.Lessons.Rings.QuadraticEvaluation
 import Arche.Lessons.Rings.ExactQuotients
 import Arche.Lessons.Rings.FunctionExamples
 import Arche.Lessons.Rings.Correspondence
+import Arche.Lessons.Rings.SeveralRemainders

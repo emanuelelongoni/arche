@@ -3,11 +3,9 @@ kind: statement
 cluster: ring-content
 status: draft
 body: |-
-  Let $R$ be a unique factorisation domain. Call $f \in R[x]$ **primitive** if $1$ is a greatest common divisor of its coefficients. Since $1$ divides every element, this means that each $d \in R$ dividing all coefficients of $f$ is a unit of $R$.
+  Let $R$ be a unique factorisation domain [[ring.content.unique]]. If $f,g\in R[X]$ [[ring.content.polynomials]] are primitive [[ring.content.primitive]], then $fg$ is primitive. In terms of coefficients, if the only common divisors of the coefficients of each factor are units, then the same holds for the coefficients of the product.
 
-  If $f, g \in R[x]$ are primitive, then $fg$ is primitive.
-
-  *Degenerate cases.* The zero polynomial is not primitive, because $0$ divides all its coefficients and is not a unit. A constant polynomial is primitive exactly when the constant is a unit of $R$. If $R$ is a field, the primitive polynomials are the nonzero ones, and the statement says only that a product of nonzero polynomials is nonzero.
+  *Degenerate cases.* The zero polynomial is not primitive, because $0$ divides all its coefficients and is not a unit. A constant polynomial is primitive exactly when the constant is a unit of $R$ [[ring.content.criteria]]. If $R$ is a field [[ring.witt.field]], the primitive polynomials are the nonzero ones, and the statement says only that a product of nonzero polynomials is nonzero.
 source:
   path: library/sources/R.p155-158.gauss.json
   part: gauss-ufd
@@ -27,6 +25,9 @@ requires:
 - atom: ring.witt.field
   capability: read
   reason: Recognise each nonzero coefficient over a field as a unit in the last degenerate case.
+- atom: ring.content.primitive
+  capability: read
+  reason: Use the coefficient divisor test independently of the product theorem.
 relations:
 - relation: generalises
   target: ring.content.gauss

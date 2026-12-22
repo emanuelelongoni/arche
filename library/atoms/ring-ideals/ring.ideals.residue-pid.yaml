@@ -4,14 +4,15 @@ cluster: ring-ideals
 status: draft
 title: Which residue rings are principal ideal domains
 gist: The integers modulo a positive integer form a principal ideal domain exactly at prime moduli.
-body: For every integer $n\ge1$, the ring $\mathbb Z/n$ is a principal ideal domain if and only if $n$ is prime.
+body: For every integer $n\ge1$, the ring $\mathbb Z/n$ is a principal ideal domain [[ring.ideals.pid]] if
+  and only if $n$ is prime.
 source:
   path: library/evidence/principal-examples.md
   original: true
 references: []
 requires:
-- atom: ring.euclid.generator
-  capability: state
+- atom: ring.ideals.pid
+  capability: read
   reason: Separate principality of ideals from the domain requirement.
 - atom: grp.foundations.eg-residues-under-addition
   capability: read

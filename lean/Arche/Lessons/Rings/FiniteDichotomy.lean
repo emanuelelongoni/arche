@@ -31,17 +31,36 @@ theorem two : (2 : ℤ) ≠ 0 ∧ ¬ IsUnit (2 : ℤ) ∧ ¬ Divisor (2 : ℤ) :
       exact mul_pos (by decide) (abs_pos.mpr hx)
     simp [he] at hpos
 
+theorem representatives (n : ℕ) [NeZero n] :
+    (∀ x : ZMod n, ∃! k : ℕ, k < n ∧ (k : ZMod n) = x) ∧
+    (∀ x y : ZMod n, (x + y).val = (x.val + y.val) % n ∧
+      (x * y).val = (x.val * y.val) % n) ∧
+    (1 : ZMod n).val = 1 % n := by
+  refine ⟨fun x => ⟨x.val, ⟨x.val_lt, ZMod.natCast_zmod_val x⟩, ?_⟩, ?_, ?_⟩
+  · rintro k ⟨hk, rfl⟩
+    exact (ZMod.val_natCast_of_lt hk).symm
+  · intro x y
+    rw [← ZMod.val_natCast, ← ZMod.val_natCast n (x.val * y.val),
+      Nat.cast_add, Nat.cast_mul, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]
+    exact ⟨rfl,rfl⟩
+  · simpa using ZMod.val_natCast n 1
+
 theorem residues (n : ℕ) [NeZero n] :
     (∀ a b : ℤ, (a : ZMod n) + b = ((a+b : ℤ) : ZMod n)) ∧
     (∀ a b : ℤ, (a : ZMod n) * b = ((a*b : ℤ) : ZMod n)) ∧
     ((1 : ℤ) : ZMod n) = 1 ∧
     (∀ x y z : ZMod n, x * (y+z) = x*y + x*z) ∧
+    (∀ x : ZMod n, ∃! k : ℕ, k < n ∧ (k : ZMod n) = x) ∧
+    (∀ x y : ZMod n, (x + y).val = (x.val + y.val) % n ∧
+      (x * y).val = (x.val * y.val) % n) ∧
+    (1 : ZMod n).val = 1 % n ∧
     (n = 1 → (0 : ZMod n) = 1 ∧ IsUnit (0 : ZMod n)) := by
   have add (a b : ℤ) : (a : ZMod n) + b = ((a+b : ℤ) : ZMod n) :=
     (Int.cast_add a b).symm
   have mul (a b : ℤ) : (a : ZMod n) * b = ((a*b : ℤ) : ZMod n) :=
     (Int.cast_mul a b).symm
-  refine ⟨add, mul, Int.cast_one, ?_, fun h => ?_⟩
+  obtain ⟨unique,ops,one⟩ := representatives n
+  refine ⟨add, mul, Int.cast_one, ?_, unique, ops, one, fun h => ?_⟩
   · intro x y z
     obtain ⟨a,rfl⟩ := ZMod.intCast_surjective x
     obtain ⟨b,rfl⟩ := ZMod.intCast_surjective y

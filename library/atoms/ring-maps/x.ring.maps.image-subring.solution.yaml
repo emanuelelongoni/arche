@@ -2,20 +2,30 @@ id: x.ring.maps.image-subring.solution
 kind: solution
 cluster: ring-maps
 status: draft
-title: Using the subring image theorem
-gist: The subring image theorem applies without surjectivity because both factors already have representatives.
+title: Products of elements in a subring image
+gist: A unital ring map sends a subring containing the identity to a subring containing the identity.
 body: |-
   *Answer*
 
-  If $A$ is a subring of $R$ containing $1_R$, then $f(A)$ is a subring of $S$ containing $1_S$. For products, both factors already have representatives in $A$, so no assumption about the rest of $S$ is needed.
+  The image $f(A)$ is a subring of $S$ containing $1_S$. Every factor in a product of two image elements already has a representative in $A$, so surjectivity onto $S$ is unnecessary.
 
   *The argument*
 
-  *Step 1.* The subset $f(A)$ is a subring of $S$. The inclusion of the ambient identity lets us use the unital conclusion, so [[ring.maps.image-subring]] applies to $A$. $\blacksquare$
+  *Step 1.* $f(A)$ is an additive subgroup of $S$. The map $f$ is additive by [[ring.forced.map]], so the subgroup image rule [[grp.homs.kernel-image-subgroups]] applies to the additive subgroup $A$. Concretely, $0=f(0)$ belongs to the image and $f(x)-f(y)=f(x-y)$ still has a representative in $A$ whenever $x,y\in A$.
+
+  *Step 2.* The image is a subring containing $1_S$. The remaining tests are multiplication and the ambient identity [[ring.seq.roman]]. For $x,y\in A$, both $xy$ and $1_R$ belong to $A$, so
+  $$f(x)f(y)=f(xy)\in f(A),\qquad 1_S=f(1_R)\in f(A).$$
+  Every pair of elements of $f(A)$ has this form. $\blacksquare$
 requires:
-- atom: ring.maps.image-subring
+- atom: ring.forced.map
   capability: apply
-  reason: Use the image theorem for the given $A$.
+  reason: Transport products of subring elements and identify the image of the shared identity.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Apply the subgroup image property to the underlying additive map.
+- atom: ring.seq.roman
+  capability: read
+  reason: Test subring closure and the ambient identity.
 source:
   path: library/evidence/map-images.md
   original: true
@@ -27,17 +37,29 @@ parts:
 - id: argument
   title: The argument
 steps:
+- id: additive
+  title: Keep the additive structure
+  output: $f(A)$ is an additive subgroup of $S$.
 - id: s1
-  title: Apply the image theorem
-  output: The subset $f(A)$ is a subring of $S$.
+  title: Check products and the identity
+  output: The image is a subring containing $1_S$.
+  after:
+  - additive
 hypotheses:
-- hypothesis: The map preserves the ring operations and identity.
+- hypothesis: $f$ preserves the ring operations and identity.
   used_in:
+  - additive
   - s1
-- hypothesis: The source subset is a subring with the ambient identity.
+- hypothesis: $A$ is a subring containing $1_R$.
   used_in:
+  - additive
   - s1
 lean:
   path: lean/Arche/Lessons/Rings/MapImages.lean
   declaration: Arche.MapImages.subImage
-  scope: The same theorem applied with the stated source subset.
+  scope: subImage takes the additive subgroup image, uses the product of representatives as the next representative
+    and uses map_one for the identity.
+relations:
+- relation: illuminates
+  target: ring.maps.image-subring
+  reason: The image theorem isolates the role of the ambient identities.

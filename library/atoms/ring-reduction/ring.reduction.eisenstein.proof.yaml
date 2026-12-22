@@ -16,7 +16,7 @@ body: |-
   $$\bar g \, \bar h = \bar f = \bar a_n x^n, \qquad \bar a_n \ne \bar 0.$$
   In particular $\bar g$ and $\bar h$ are not zero.
 
-  *Step 2.* Both reduced factors are monomials. Let $r$ be the lowest and $i$ the highest exponent with a nonzero coefficient in $\bar g$, and let $s$ and $j$ be the lowest and the highest for $\bar h$. Write $\beta_k$ and $\gamma_l$ for the coefficients of $x^k$ in $\bar g$ and of $x^l$ in $\bar h$. By [[ring.content.polynomials]] the coefficient of $x^m$ in $\bar g \bar h$ is
+  *Step 2.* Both reduced factors are monomials. This is the single-term product test [[ring.reduction.monomial-product]] over the domain $R/P$. To see how its exponent comparison applies here, let $r$ be the lowest and $i$ the highest exponent with a nonzero coefficient in $\bar g$, and let $s$ and $j$ be the lowest and the highest for $\bar h$. Write $\beta_k$ and $\gamma_l$ for the coefficients of $x^k$ in $\bar g$ and of $x^l$ in $\bar h$. By [[ring.content.polynomials]] the coefficient of $x^m$ in $\bar g \bar h$ is
   $$\sum_{k + l = m} \beta_k \gamma_l .$$
   Take first $m = r + s$. If $k + l = r + s$ and $(k, l) \ne (r, s)$, then $k < r$ or $l < s$, so $\beta_k = \bar 0$ or $\gamma_l = \bar 0$. Only the term $\beta_r \gamma_s$ is left in the sum, and it is not zero, since $R/P$ is an integral domain. Now take $m = i + j$. If $k + l = i + j$ and $(k, l) \ne (i, j)$, then $k > i$ or $l > j$, so again $\beta_k = \bar 0$ or $\gamma_l = \bar 0$. Only $\beta_i \gamma_j$ is left, and it is not zero. But by the reduction formula the only nonzero coefficient of $\bar g \bar h$ is that of $x^n$. So
   $$r + s = n = i + j.$$
@@ -53,19 +53,22 @@ requires:
   reason: Reduce coefficients along R → R/P while keeping the product f = gh.
 - atom: ring.content.polynomials
   capability: apply
-  reason: Compute a coefficient of a product as a sum over pairs of exponents, and read the degree as
-    the highest exponent present.
+  reason: Compute a coefficient of a product as a sum over pairs of exponents, and read the degree as the highest
+    exponent present.
 - atom: ring.chains.span
   capability: apply
   reason: Place the product b₀c₀ of two elements of P in P².
+- atom: ring.reduction.monomial-product
+  capability: apply
+  reason: Apply the extreme-coefficient argument to the single surviving term over the quotient domain.
 steps:
 - id: reduce
-  output: R/P is an integral domain, and there the reductions of g and h multiply to a nonzero constant
-    times xⁿ.
+  output: R/P is an integral domain, and there the reductions of g and h multiply to a nonzero constant times
+    xⁿ.
   title: The reduced polynomial
 - id: terms
-  output: Comparing lowest and highest exponents, the two reductions are βxⁱ and γxʲ with β, γ nonzero
-    and i + j = n.
+  output: Comparing lowest and highest exponents, the two reductions are βxⁱ and γxʲ with β, γ nonzero and
+    i + j = n.
   after:
   - reduce
   title: Extreme coefficients
@@ -82,20 +85,20 @@ steps:
 relations:
 - relation: contrasts-with
   target: ring.reduction.test.proof
-  reason: There the reduction keeps the degree of the product, so it keeps the degree of both factors.
-    Here a factor may lose degree, and only the sum of the two reduced degrees is known.
+  reason: There the reduction keeps the degree of the product, so it keeps the degree of both factors. Here
+    a factor may lose degree, and only the sum of the two reduced degrees is known.
 - target: ring.reduction.false-eisenstein-full-degree
   relation: illuminates
   reason: The failed degree claim explains the use of surviving exponents.
 lean:
   path: lean/Arche/Lessons/Rings/Eisenstein.lean
   declaration: Arche.EisensteinDivisibility.eisenstein
-  scope: For every commutative ring, prime ideal P and natural n, zero included, and every f with no term
-    above xⁿ, under the three conditions of the statement. Degrees are in the convention where the zero
-    polynomial has degree −∞. The theorems quotient_domain and reduce are step 1. In step 2 lowest_coeff
-    and highest_coeff isolate one product in the coefficient sum, and single_terms derives r + s = n and
-    i + j = n and concludes that the ends coincide. The theorem positive_exponents is step 3, and constant_terms
-    with constant_product is step 4. No Eisenstein result of Mathlib is used.
+  scope: For every commutative ring, prime ideal P and natural n, zero included, and every f with no term above
+    xⁿ, under the three conditions of the statement. Degrees are in the convention where the zero polynomial
+    has degree −∞. The theorems quotient_domain and reduce are step 1. In step 2 lowest_coeff and highest_coeff
+    isolate one product in the coefficient sum, and single_terms derives r + s = n and i + j = n and concludes
+    that the ends coincide. The theorem positive_exponents is step 3, and constant_terms with constant_product
+    is step 4. No Eisenstein result of Mathlib is used.
 title: The surviving exponents in Eisenstein’s criterion
 gist: Reduction to a monomial forces both constant terms into the prime ideal.
 parts:

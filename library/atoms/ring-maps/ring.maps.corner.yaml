@@ -4,8 +4,10 @@ cluster: ring-maps
 status: draft
 title: A matrix corner with its own identity
 gist: Restricting to one diagonal coordinate changes the element that acts as one.
-body: |-
-  In $M_2(\mathbb R)$ let $D(t)=\begin{pmatrix}t&0\\0&0\end{pmatrix}$ for $t\in\mathbb R$. The matrices $D(t)$ form a ring with identity $D(1)$ but do not form a subring with the ambient identity.
+body: Take the real case of the corner map [[ring.maps.corner-map]]. In $M_2(\mathbb R)$ let $D(t)=\begin{pmatrix}t&0\\0&0\end{pmatrix}$
+  for $t\in\mathbb R$. The matrices $D(t)$ form a ring with identity $D(1)$ but do not form a subring with
+  the ambient identity. The map $t\mapsto D(t)$ is a ring isomorphism from $\mathbb R$ onto this ring, with
+  inverse given by the top left entry.
 source:
   path: library/evidence/ring-subrings.md
   original: true
@@ -17,3 +19,6 @@ requires:
 - atom: ring.seq.roman
   capability: state
   reason: Distinguish a ring on a subset from a subring.
+- atom: ring.maps.corner-map
+  capability: read
+  reason: Specialise the one-entry embedding to real coefficients.

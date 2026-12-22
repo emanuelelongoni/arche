@@ -1,0 +1,30 @@
+id: ring.sets.strict
+kind: definition
+cluster: ordered-sets
+status: draft
+title: Strictly order-preserving maps
+gist: Strict preservation keeps comparable distinct points in their original order without identifying them.
+body: |-
+  Let $P,Q$ be posets [[grp.order.poset]]. A map $f:P\to Q$ is **strictly order-preserving**, or **strictly monotone**, if
+  $$x<y\quad\Longrightarrow\quad f(x)<f(y).$$
+  Here $x<y$ means $x\le y$ and $x\ne y$. The condition makes no demand on the images of incomparable points. An order embedding [[grp.order.order-preserving-map]] also reflects comparisons, so it must keep incomparable points incomparable.
+
+  In particular a monotone injection keeps strict comparisons, as shown in [[ring.sets.strict-implications]]. Even a strictly monotone bijection can fail to reflect order. For the bijection from a two-point antichain to a two-point chain in [[grp.order.false-monotone-bijection-is-isomorphism.witness]], the source has no strict comparison to test, while the target has one that the inverse fails to preserve.
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Interpret strict inequalities in the source and target.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Distinguish reflection of comparisons from preservation of strict ones.
+source:
+  path: library/evidence/lattice-examples.md
+  original: true
+references: []
+relations:
+- target: ring.sets.strict-implications
+  reason: Locate injective monotone maps among strict maps.
+  relation: illuminates
+- target: grp.order.false-monotone-bijection-is-isomorphism.witness
+  reason: Test the inverse of a strictly monotone bijection when all source points are incomparable.
+  relation: illuminates

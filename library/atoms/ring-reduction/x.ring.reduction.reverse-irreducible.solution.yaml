@@ -2,64 +2,84 @@ id: x.ring.reduction.reverse-irreducible.solution
 kind: solution
 cluster: ring-reduction
 status: draft
-title: Use the domain argument over a field
-gist: The reciprocal irreducibility test over domains applies to every field.
+title: Reversing a factorisation twice
+gist: For a field polynomial with nonzero constant term, reversal preserves and reflects irreducibility.
 body: |-
-  *The answer*
+  *Answer*
 
-  Irreducibility passes in both directions. The crucial point is that the factors as well as the original polynomial retain their degrees.
+  The two polynomials are irreducible together. To test a split of $f_R$, reverse both factors. Their constant terms are nonzero, so reversing back recovers those very factors. Without that condition reversal might lose a factor of $X$.
 
   *The argument*
 
-  *Step 1.* $K$ is an integral domain. The field is commutative with $1\ne0$ by [[ring.witt.field]]. If $ab=0$ with $a\ne0$ in the field $K$, multiplying by $a^{-1}$ gives $b=0$ by [[ring.witt.field]].
+  *Step 1.* $K$ is an integral domain, and reversal fixes the units of $K[X]$. A nonzero element of the field has an inverse [[ring.witt.field]], so $ab=0$ with $a\ne0$ gives $b=0$. Polynomial units are therefore nonzero constants [[ring.content.units]]. The reciprocal [[ring.reduction.reciprocal]] of a constant leaves its single coefficient unchanged.
 
-  *Step 2.* $f$ and $f_R$ are irreducible together. Apply [[ring.reduction.reverse-irreducible]] using $f(0)\ne0$. This supplies the forward implication and its converse at once. The endpoint condition is essential. For example $X$ is irreducible over $\mathbb Q$ because the degrees in a factorisation [[ring.poly.degree]] sum to $1$ by [[ring.content.polynomials]], forcing a nonzero constant factor, a unit by [[ring.content.units]]. Yet $X$ reverses to the unit $1$ by [[ring.reduction.false-involution.witness]]. $\blacksquare$
+  *Step 2.* If $f$ is irreducible then $f_R$ is irreducible. Since $f(0)\ne0$, the reversal laws [[ring.reduction.reversal-laws]] give $(f_R)_R=f$. Thus $f_R$ cannot be a unit, since Step 1 would then make $f$ a unit as well. If $f_R=gh$, its constant term is the nonzero leading coefficient of $f$. Consequently $g(0)h(0)\ne0$, and reversal of the split gives
+  $$f=(f_R)_R=(gh)_R=g_Rh_R.$$
+  Irreducibility [[ring.content.criteria]] makes $g_R$ or $h_R$ a unit. Reversing this unit fixes it, and double reversal returns $g$ or $h$ because both constants are nonzero. Thus the original split of $f_R$ contains a unit.
+
+  *Step 3.* $f$ and $f_R$ are irreducible together. If $f_R$ is irreducible, its constant term is nonzero because $f\ne0$. Applying Step 2 to $f_R$ gives irreducibility of $(f_R)_R=f$. The hypothesis on $f(0)$ matters. In $\mathbb Q[X]$ the polynomial $X$ is irreducible because the degrees in a factorisation sum to $1$ by [[ring.poly.product-degree]], forcing a nonzero constant factor. Yet $X_R=1$ [[ring.reduction.false-involution.witness]]. $\blacksquare$
 source:
   path: library/evidence/reciprocal.md
   original: true
 references: []
 requires:
-- atom: ring.poly.degree
-  capability: read
-  reason: Read the possible factor degrees for a polynomial of degree one.
 - atom: ring.witt.field
   capability: apply
   reason: Rule out nonzero zero divisors in the coefficients.
-- atom: ring.reduction.reverse-irreducible
+- atom: ring.content.units
   capability: apply
-  reason: Apply the domain equivalence to the given polynomial.
+  reason: Identify the units that reversal fixes.
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Read reversal as reversing a finite list of coefficients.
+- atom: ring.reduction.reversal-laws
+  capability: apply
+  reason: Recover the polynomial and each factor by double reversal.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Force a unit in the reversed factorisation.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: Check that a factorisation of a line over a field includes a constant.
 - atom: ring.reduction.false-involution.witness
   capability: apply
   reason: Check the endpoint failure on the indeterminate.
-- atom: ring.content.polynomials
-  capability: apply
-  reason: Force a constant factor of the indeterminate.
-- atom: ring.content.units
-  capability: apply
-  reason: Check that the constant is invertible over the rational field.
 parts:
 - id: answer
-  title: The answer
+  title: Answer
 - id: argument
   title: The argument
 steps:
 - id: domain
-  title: Check the coefficient ring
-  output: $K$ is an integral domain.
-- id: apply
-  title: Use the constant coefficient
-  output: $f$ and $f_R$ are irreducible together.
+  title: Identify the units
+  output: $K$ is an integral domain, and reversal fixes the units of $K[X]$.
+- id: forward
+  title: Reverse a proposed split
+  output: If $f$ is irreducible then $f_R$ is irreducible.
   after:
   - domain
+- id: apply
+  title: Recover the converse
+  output: $f$ and $f_R$ are irreducible together.
+  after:
+  - forward
 hypotheses:
 - hypothesis: $K$ is a field.
   used_in:
   - domain
-- hypothesis: $f\in K[X]$ has nonzero constant.
+  - forward
+  - apply
+- hypothesis: $f(0)\ne0$.
   used_in:
+  - forward
   - apply
 lean:
   path: lean/Arche/Lessons/Rings/Reciprocal.lean
-  declaration: Arche.Reciprocal.irreducibility
-  scope: One specialisation of irreducibility to a field. Lean obtains the domain laws from the field instance.
+  declaration: Arche.Reciprocal.reversalExercise
+  scope: reversalExercise uses irreducibility, which applies reverseIrr in both directions. fixedUnit and twice
+    recover the unit factor. irreducible_of_degree_eq_one and loss check the example over the rationals.
 solves: x.ring.reduction.reverse-irreducible
+relations:
+- relation: illuminates
+  target: ring.reduction.reverse-irreducible
+  reason: The reversal argument works over an integral domain as well as over a field.

@@ -369,7 +369,8 @@
         "ring.ideals.lattice",
         "grp.order.intersection-structure",
         "grp.foundations.intersection-closed-family-is-complete-lattice",
-        "lin.closure.least"
+        "lin.closure.least",
+        "ring.ideals.lattice.proof"
       ],
       "proof": {
         "compare": "same",
@@ -383,6 +384,13 @@
         "note": "The displayed upper bound condition puts a family of ideals inside an ideal. It is the union of the family that must be contained there.",
         "corrected": [
           "ring.ideals.lattice"
+        ]
+      },
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.ring.ideals.empty-family",
+          "x.ring.ideals.empty-family.solution"
         ]
       }
     },
@@ -596,7 +604,14 @@
           "ring.ideals.linear.proof"
         ]
       },
-      "note": "Allowing length zero gives the zero ideal for the empty generating set."
+      "note": "Allowing length zero gives the zero ideal for the empty generating set.",
+      "question": {
+        "state": "set",
+        "atoms": [
+          "x.ring.ideals.repeated-generator",
+          "x.ring.ideals.repeated-generator.solution"
+        ]
+      }
     },
     {
       "ticket": 428,
@@ -695,7 +710,7 @@
       "about": "Principal ideal domain: an integral domain all of whose ideals are principal.",
       "status": "exact",
       "atoms": [
-        "ring.euclid.generator"
+        "ring.ideals.pid"
       ]
     },
     {
@@ -1056,7 +1071,13 @@
         "ring.quotient.integers",
         "ring.quotient.linear",
         "ring.quotient.linear.proof"
-      ]
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.quotient.linear.proof"
+        ]
+      }
     },
     {
       "ticket": 426,
@@ -1072,7 +1093,13 @@
         "ring.quotient.binary",
         "ring.quotient.linear",
         "ring.quotient.linear.proof"
-      ]
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.quotient.linear.proof"
+        ]
+      }
     },
     {
       "ticket": 433,
@@ -1082,13 +1109,15 @@
         51,
         52
       ],
-      "about": "Coprime (comaximal) ideals: I + J = R, that is, 1 is a sum i + j; for principal ideals this is the Bezout condition.",
+      "about": "Integers a and b are relatively prime exactly when au + bv = 1 for some integers u and v, or equivalently (a) + (b) = ℤ. Comaximal ideals generalise this last condition to I + J = R.",
       "status": "exact",
       "atoms": [
         "ring.crt.comaximal",
         "ring.crt.product",
         "ring.crt.preimage",
-        "ring.crt.bezout"
+        "ring.crt.bezout",
+        "ring.divisibility.coprime",
+        "ring.gcd.pid-bezout"
       ]
     },
     {
@@ -1105,7 +1134,10 @@
         "ring.crt.bezout",
         "ring.crt.bezout.proof",
         "ring.crt.comaximal",
-        "ring.spec.bezout"
+        "ring.spec.bezout",
+        "ring.gcd.relative",
+        "ring.gcd.false-bezout",
+        "ring.gcd.false-bezout.witness"
       ],
       "proof": {
         "compare": "same",
@@ -1113,7 +1145,8 @@
           "ring.crt.bezout.proof"
         ],
         "note": "The short argument immediately preceding the theorem is written out in both directions."
-      }
+      },
+      "note": "On PDF 52 relative primality means that the two generators admit a Bézout identity. On PDF 94 it excludes nonunit common divisors. The second test alone does not give the first, as 2 and X in ℤ[X] show."
     },
     {
       "ticket": 433,
@@ -1231,6 +1264,14 @@
           "ring.crt.pairwise.proof-by-distribution",
           "ring.crt.pairwise.proof-by-splittings",
           "ring.crt.combine.proof"
+        ]
+      },
+      "print": {
+        "where": "proof",
+        "fault": "misprint",
+        "note": "In the second expansion the chosen factor in the fixed ideal must carry the running index j together with k, not i.",
+        "corrected": [
+          "ring.crt.pairwise.proof-by-splittings"
         ]
       }
     },
@@ -1602,7 +1643,14 @@
       "atoms": [
         "ring.local.germs",
         "ring.local.germs.proof"
-      ]
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.local.germs.proof"
+        ],
+        "note": "The ideal check is left to the reader."
+      }
     },
     {
       "ticket": 432,
@@ -2286,7 +2334,8 @@
       "status": "exact",
       "atoms": [
         "x.ring.ideals.annihilator",
-        "x.ring.ideals.annihilator.solution"
+        "x.ring.ideals.annihilator.solution",
+        "ring.ideals.annihilator"
       ],
       "task": "set",
       "answer": {
@@ -2413,8 +2462,10 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.ideals.even.solution"
-        ]
+          "x.ring.ideals.even.solution",
+          "grp.foundations.subgroups-of-z.proof-least-positive-element"
+        ],
+        "note": "The cited subgroup classification performs the division by the least positive member."
       }
     },
     {
@@ -2455,7 +2506,8 @@
         "compare": "different",
         "atoms": [
           "x.ring.ideals.even-maximal.solution"
-        ]
+        ],
+        "note": "The printed candidate 4ℤ is maximal in the even integers. The solution classifies all proper ideals instead and locates a maximal ideal above each."
       }
     },
     {
@@ -2977,7 +3029,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.spec.integers.solution"
+          "x.ring.spec.integers.solution",
+          "ring.spec.integers.proof"
         ],
         "note": "Uses positive factors, excludes one and explains how to change the generator sign."
       }
@@ -3364,7 +3417,15 @@
           "x.ring.spec.chain.solution"
         ]
       },
-      "note": "The proof for arbitrary nonempty chains specializes to the requested sequence."
+      "note": "The proof for arbitrary nonempty chains specializes to the requested sequence.",
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "The answer switches from P to I for the prime ideals and also uses I for their intersection. The omitted properness follows because the intersection lies in the first proper ideal.",
+        "corrected": [
+          "x.ring.spec.chain.solution"
+        ]
+      }
     },
     {
       "ticket": 434,
@@ -3487,6 +3548,14 @@
         ],
         "compare": "same",
         "atoms": [
+          "x.ring.spec.transport.solution"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "The product test alone omits properness. The quotient ideal contains the class of 1 exactly when J contains 1.",
+        "corrected": [
           "x.ring.spec.transport.solution"
         ]
       }

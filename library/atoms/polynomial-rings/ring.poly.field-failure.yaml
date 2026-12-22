@@ -7,7 +7,7 @@ gist: For any field F, the ring F[X] is Euclidean, whereas F[X,Y] is neither a p
   nor Euclidean.
 body: Let $F$ be a field [[ring.witt.field]]. The polynomial ring [[ring.poly.degree]] $F[X]$ is a Euclidean
   domain [[ring.euclid.norm]] with degree on nonzero polynomials as its norm. But $F[X,Y]=F[X][Y]$ is
-  an integral domain [[ring.forced.domain]] that is neither a principal ideal domain [[ring.euclid.generator]]
+  an integral domain [[ring.forced.domain]] that is neither a principal ideal domain [[ring.ideals.pid]]
   nor a Euclidean domain.
 source:
   path: library/evidence/polynomial-inheritance.md
@@ -28,7 +28,7 @@ requires:
 - atom: ring.forced.domain
   capability: read
   reason: Preserve the domain condition in the second extension.
-- atom: ring.euclid.generator
+- atom: ring.ideals.pid
   capability: read
   reason: Separate the principal ideal property from Euclidean division.
 relations:

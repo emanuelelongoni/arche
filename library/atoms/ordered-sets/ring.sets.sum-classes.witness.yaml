@@ -1,0 +1,52 @@
+id: ring.sets.sum-classes.witness
+kind: witness
+cluster: ordered-sets
+status: draft
+title: Projecting a sum class onto its first coordinate fails the representative test
+gist: The pairs $(1,6)$ and $(4,3)$ lie in the same class but give different outputs.
+body: |-
+  *The example*
+
+  A pair has a definite first entry. The question is whether its class still determines that entry. We can transfer units from one coordinate to the other without changing their sum.
+
+  *The argument*
+
+  *Step 1.* The pairs $(1,6)$ and $(4,3)$ lie in the same class but give different outputs. The equality $1+6=7=4+3$ identifies the inputs, whereas the prescription gives $1$ on the first pair and $4$ on the second.
+
+  *Step 2.* A single input would have two different images. The first coordinate therefore fails the constancy criterion of [[grp.order.well-defined-map]]. A function on the classes cannot give both prescribed outputs. $\blacksquare$
+requires:
+- atom: grp.order.well-defined-map
+  capability: apply
+  reason: Rule out the proposed function on classes of pairs with equal sum by comparing two lifts.
+- atom: tech.check-well-definedness
+  capability: apply
+  reason: Compare the first entries of two representatives of the same sum class.
+source:
+  path: library/evidence/representatives.md
+  original: true
+references: []
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compare the inputs
+  output: The pairs $(1,6)$ and $(4,3)$ lie in the same class but give different outputs.
+- id: s2
+  title: Test the outputs
+  output: A single input would have two different images.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Representatives.lean
+  declaration: Arche.Representatives.pairs
+  scope: Use two explicit pairs and apply the alleged function to the common input.
+refutes: ring.sets.sum-classes
+techniques:
+- atom: tech.check-well-definedness
+  citation: Compare the first entries of two representatives of the same sum class.
+  span:
+  - s1
+  - s2

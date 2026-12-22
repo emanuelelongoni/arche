@@ -3,8 +3,8 @@ kind: proof
 cluster: polynomial-rings
 status: draft
 title: One additional variable can cost a generator
-gist: The integers admit least-norm generators, while the two conditions imposed by X and 2 cannot come
-  from a single polynomial generator.
+gist: The integers admit least-norm generators, while the two conditions imposed by X and 2 cannot come from
+  a single polynomial generator.
 body: |-
   *The idea*
 
@@ -18,7 +18,7 @@ body: |-
 
   Suppose $(X,2)=(g)$. Then $2=ga$ and $X=gh$ for some polynomials $a,h$ by [[ring.factors.associates]]. The first equation has nonzero product, so [[ring.poly.product-degree]] gives
   $$0=\deg g+\deg a.$$
-  Both degrees are nonnegative, so $g$ is a constant $c$. Since it belongs to $(X,2)$, this constant is even by [[ring.poly.even-constant]]. Comparing coefficients of $X$ in the second equation by [[ring.poly.degree]] now gives $1=ch_1$, impossible for even $c$. Consequently this domain fails the requirement in [[ring.euclid.generator]] that every ideal have a single generator. This gives the claimed failure of inheritance from the integers. $\blacksquare$
+  Both degrees are nonnegative, so $g$ is a constant $c$. Since it belongs to $(X,2)$, this constant is even by [[ring.poly.even-constant]]. Comparing coefficients of $X$ in the second equation by [[ring.poly.degree]] now gives $1=ch_1$, impossible for even $c$. Consequently this domain fails the requirement in [[ring.ideals.pid]] that every ideal have a single generator. This gives the claimed failure of inheritance from the integers. $\blacksquare$
 source:
   path: library/evidence/polynomial-inheritance.md
   original: true
@@ -53,6 +53,9 @@ requires:
 - atom: ring.poly.degree
   capability: apply
   reason: Compute the linear coefficient of a constant multiple and the missing quadratic coefficient.
+- atom: ring.ideals.pid
+  capability: read
+  reason: Apply the single-generator requirement to the ideal of even constant terms.
 parts:
 - id: idea
   title: The idea
@@ -73,6 +76,6 @@ lean:
   declaration: Arche.PolyInheritance.integerFailure
   scope: Proves the integer domain and generator properties using the integer domain instance and Euclid.integers
     with generator. Applies FormalSeries.polynomialDomain via oneVariable. Uses productDegree and evenConstant
-    for nonprincipality, Ideal.mem_span_pair and the quadratic coefficient for the multiplier claims.
-    No obstruction is assumed.
+    for nonprincipality, Ideal.mem_span_pair and the quadratic coefficient for the multiplier claims. No obstruction
+    is assumed.
 proves: ring.poly.integer-failure

@@ -1,0 +1,62 @@
+id: ring.sets.inverse-reversals.proof
+kind: proof
+cluster: ordered-sets
+status: draft
+title: Apply the inverse to the reversed inequality
+gist: Applying the second reversing map restores the original order and recovers the original points.
+body: |-
+  *The idea*
+
+  A reversal gives only one implication. If a comparison holds between two images, a second reversal turns it back in the desired direction. The inverse identities ensure that we recover the very points we started with.
+
+  *The argument*
+
+  *Step 1.* Both maps are bijective. To see the inverse test [[grp.order.one-sided-inverses]] here, consider each identity in turn. Each target point $u$ equals $f(g(u))$, so $f$ is onto. If $f(x)=f(y)$, applying $g$ gives $x=y$. The same identities give $x=g(f(x))$ and allow us to cancel $g$ by applying $f$, proving bijectivity of $g$.
+
+  *Step 2.* Both maps are order anti-isomorphisms. By [[grp.order.order-preserving-map]], $x\le y$ gives $f(y)\le f(x)$. Conversely
+  $$f(y)\le f(x)\ \Longrightarrow\ x=g(f(x))\le g(f(y))=y.$$
+  Similarly $u\le v$ gives $g(v)\le g(u)$, and
+  $$g(v)\le g(u)\ \Longrightarrow\ u=f(g(u))\le f(g(v))=v.$$
+  Together with bijectivity these tests make both maps anti-isomorphisms [[grp.order.order-isomorphism]]. $\blacksquare$
+requires:
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: Reverse once with the given map and once with its inverse.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: Combine bijectivity with both reverse comparison tests.
+- atom: grp.order.one-sided-inverses
+  capability: read
+  reason: Read the two inverse identities as surjectivity and cancellation in each direction.
+source:
+  path: library/evidence/lattice-examples.md
+  original: true
+references: []
+proves: ring.sets.inverse-reversals
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Cancel each map
+  output: Both maps are bijective.
+- id: s2
+  title: Recover each comparison
+  output: Both maps are order anti-isomorphisms.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The two maps are inverse to each other.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Both maps reverse order between the two posets.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/StrictMaps.lean
+  declaration: Arche.StrictMaps.inverseReversals
+  scope: Use the two inverse identities for injectivity and surjectivity, then apply antitonicity of the inverse
+    to each image comparison.

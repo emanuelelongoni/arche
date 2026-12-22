@@ -3,16 +3,19 @@ kind: solution
 cluster: polynomial-rings
 status: draft
 title: Domain laws one variable at a time
-gist: Starting with the coefficient domain, adjoining one indeterminate repeatedly proves the finite-variable
-  assertion.
+gist: Polynomials in any finite number of variables over an integral domain form an integral domain.
 body: |-
   *Answer*
 
-  For every $n\ge0$ the ring is an integral domain. With zero variables it is just $R$.
+  The polynomial ring is an integral domain for every $n\ge0$. With no variables it is just $R$. The induction works because the coefficients in one chosen variable can themselves be polynomials. For example $(X_1+1)X_2+X_1^2$ is linear in $X_2$ with coefficients $X_1+1$ and $X_1^2$ in $R[X_1]$.
 
   *The argument*
 
-  *Step 1.* The polynomial ring is an integral domain for every $n\ge0$. By [[ring.poly.many]] the empty list gives the original domain and each additional variable preserves the conclusion. For example, grouping terms by powers of $X_2$ presents a two-variable polynomial as a polynomial over $R[X_1]$. The single-variable result [[ring.content.domain]] then applies to that domain, exactly as it does at each induction step. $\blacksquare$
+  *Step 1.* The ring with zero variables is the domain $R$. With no variables [[ring.seq.variables]], a polynomial has only its constant coefficient. Taking that coefficient preserves both operations and $1$, and sending a scalar to its constant polynomial is the inverse.
+
+  *Step 2.* The polynomial ring is an integral domain for every $n\ge0$. Assume the result for $n$ variables and take $A=R[X_1,\ldots,X_n]$. Group terms by the exponent of $X_{n+1}$ to obtain
+  $$R[X_1,\ldots,X_{n+1}]\cong A[X_{n+1}],\qquad f=\sum_j a_j X_{n+1}^j,\quad a_j\in A.$$
+  Each monomial has a unique exponent of $X_{n+1}$, so expansion undoes the grouping. Addition combines coefficients of equal powers and multiplication adds their exponents, making this identification a ring isomorphism. Now $A$ is a domain by induction, so [[ring.content.domain]] gives $1\ne0$ and no zero divisors in $A[X_{n+1}]$. Both properties carry back under the isomorphism. $\blacksquare$
 source:
   path: library/evidence/polynomial-inheritance.md
   original: true
@@ -20,29 +23,38 @@ source:
   last: 32
 references: []
 requires:
-- atom: ring.poly.many
+- atom: ring.seq.variables
   capability: apply
-  reason: Specialise the induction to the given finite list, including length zero.
+  reason: Identify the polynomial ring for an empty variable set.
 - atom: ring.content.domain
   capability: apply
-  reason: Recognise the step from one variable to two as another single extension.
+  reason: Apply the single-variable theorem over the preceding polynomial domain.
 parts:
 - id: answer
   title: Answer
 - id: argument
   title: The argument
 steps:
+- id: base
+  title: Start with constants
+  output: The ring with zero variables is the domain $R$.
 - id: s1
-  title: The induction
+  title: Adjoin a variable
   output: The polynomial ring is an integral domain for every $n\ge0$.
-  after: []
+  after:
+  - base
 lean:
   path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
   declaration: Arche.PolyInheritance.many
-  scope: Uses the full induction including zero variables. finSuccEquiv singles out the first variable.
-    The prose groups by the last variable instead.
+  scope: many inducts from the empty variable set and applies finSuccEquiv to group by the first variable rather
+    than the last. The one-variable domain result supplies the induction step.
 solves: x.ring.poly.many
 hypotheses:
-- hypothesis: The coefficient ring is an integral domain.
+- hypothesis: $R$ is an integral domain.
   used_in:
+  - base
   - s1
+relations:
+- relation: illuminates
+  target: ring.poly.many
+  reason: The induction identifies the domain obtained by adjoining finitely many variables.

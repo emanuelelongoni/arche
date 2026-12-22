@@ -1,0 +1,68 @@
+id: ring.sets.strict-implications.proof
+kind: proof
+cluster: ordered-sets
+status: draft
+title: Ruling out a reverse inequality
+gist: Reflection excludes a reverse comparison between the images of a strictly increasing pair.
+body: |-
+  *The idea*
+
+  A strict inequality carries two pieces of information. The points are ordered in one direction, and the reverse direction is impossible. Preservation carries the first piece forward. Reflection lets us rule out the reverse direction by asking what it would mean back in the source.
+
+  *The argument*
+
+  *Step 1.* An embedding sends $x<y$ to $f(x)<f(y)$. By [[grp.order.order-preserving-map]] we have $f(x)\le f(y)$. If $f(x)=f(y)$ then $f(y)\le f(x)$, so reflection gives $y\le x$. Together with $x\le y$, antisymmetry [[grp.order.poset]] gives $x=y$, contradicting $x<y$. Hence $f(x)\ne f(y)$. Thus the strict test of [[ring.sets.strict]] holds.
+
+  *Step 2.* A strictly order-preserving map sends $x\le y$ to $f(x)\le f(y)$. If $x=y$ the values agree. Otherwise $x<y$, so [[ring.sets.strict]] gives $f(x)<f(y)$, which implies the required weak inequality. These cases prove monotonicity.
+
+  *Step 3.* An injective monotone map preserves strict inequalities. For $x<y$, monotonicity gives $f(x)\le f(y)$ and injectivity rules out equality because $x\ne y$. Thus $f(x)<f(y)$. $\blacksquare$
+requires:
+- atom: grp.order.order-preserving-map
+  capability: apply
+  reason: Reflect a reverse comparison of the two images.
+- atom: ring.sets.strict
+  capability: apply
+  reason: Handle the unequal case of a weak comparison.
+- atom: grp.order.poset
+  capability: apply
+  reason: Exclude equality of the source points when reflection gives the reverse inequality.
+source:
+  path: library/evidence/lattice-examples.md
+  original: true
+references: []
+proves: ring.sets.strict-implications
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Keep the inequality strict
+  output: An embedding sends $x<y$ to $f(x)<f(y)$.
+- id: s2
+  title: Allow equality
+  output: A strictly order-preserving map sends $x\le y$ to $f(x)\le f(y)$.
+- id: s3
+  title: Keep the images distinct
+  output: An injective monotone map preserves strict inequalities.
+hypotheses:
+- hypothesis: The source and target are posets.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The map is an embedding in the first implication.
+  used_in:
+  - s1
+- hypothesis: The map preserves strict inequalities in the second implication.
+  used_in:
+  - s2
+- hypothesis: The map in the third implication is injective and monotone.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/StrictMaps.lean
+  declaration: Arche.StrictMaps.implications
+  scope: Use reflection and le_antisymm to exclude equality, split a weak inequality into equality or strict
+    comparison, and apply strictOfInjective for the last implication.

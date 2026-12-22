@@ -255,9 +255,11 @@
       "about": "The field of fractions of an integral domain R, written F\\_R.",
       "status": "exact",
       "atoms": [
+        "ring.content.symbols",
         "ring.forced.arithmetic",
         "ring.forced.pairs"
-      ]
+      ],
+      "note": "F_R and Fract(R) both denote the field called K here, with D renamed R in the pair construction."
     },
     {
       "ticket": 465,
@@ -589,15 +591,19 @@
         153
       ],
       "about": "Taking the positive gcd of integer coefficients out of a polynomial, shown on 30−10x+70x².",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.content.integer-example",
         "ring.content.gcd",
         "ring.content.extract"
       ],
-      "gap": "Same notion with another worked polynomial.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.content.integer-example.proof"
+        ]
+      },
+      "note": "Keep 30, −10, 70 and positive content 10. Write X for x."
     },
     {
       "ticket": 464,
@@ -608,19 +614,31 @@
         153
       ],
       "about": "Content of a polynomial over a unique factorisation domain as an associate class, primitive polynomials, and a primitive part.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.content.fractional",
+        "ring.content.agreement",
+        "ring.content.primitive-part",
         "ring.content.gauss-ufd",
         "ring.content.gcd"
       ],
-      "gap": "Primitive is defined over any UFD; content and primitive part only over Z.",
       "print": {
-        "fault": "reported",
-        "note": "For the zero polynomial the content is 0, and no factorisation 0 = 0·p singles out a primitive part. Content and primitive part need a nonzero polynomial, or the convention must be stated."
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "No division by a content at zero is possible. Its gcd set is {0}. The equation 0=0g allows every primitive g, including 1 and X.",
+        "corrected": [
+          "ring.content.fractional",
+          "ring.content.primitive-part"
+        ]
       },
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.content.agreement.proof",
+          "ring.content.primitive-part.proof"
+        ]
+      },
+      "note": "Write f throughout and g for the quotient called p. The gcd test uses every coefficient, possibly zero. The fractional definition agrees over R by the constant divisor test."
     },
     {
       "ticket": 464,
@@ -631,9 +649,11 @@
         153
       ],
       "about": "A rational polynomial is written as 3/350 times a primitive integer polynomial.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A rational polynomial is written as 3/350 times a primitive integer polynomial."
+      "status": "exact",
+      "atoms": [
+        "ring.content.rational-example"
+      ],
+      "note": "X replaces x. The exponents in order 2,3,5,7 have minima −1,1,−2,−1. Multiplication by 350/3 gives exactly 84,735,10. The extra linear combination checks primitivity."
     },
     {
       "ticket": 464,
@@ -644,9 +664,11 @@
         154
       ],
       "about": "A general field such as R has no prime elements, so factorising fractions needs the subring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A general field such as R has no prime elements, so factorising fractions needs the subring."
+      "status": "exact",
+      "atoms": [
+        "ring.content.field-primes"
+      ],
+      "note": "The general field K includes the real example. The claim concerns primes internal to a field. Even a field is its own field of fractions."
     },
     {
       "ticket": 464,
@@ -657,12 +679,17 @@
         154
       ],
       "about": "Every nonzero fraction over a UFD is a unit times integer powers of nonassociate primes.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Every nonzero fraction over a UFD is a unit times integer powers of nonassociate primes.",
+      "status": "exact",
+      "atoms": [
+        "ring.content.fraction"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.content.fraction.proof"
+        ]
+      },
+      "note": "F_R becomes K. Use B and p for indexed p_i, x for a/b and v_p(x) for f_i−g_i. The unit u absorbs the quotient of the two outside units."
     },
     {
       "ticket": 464,
@@ -673,16 +700,28 @@
         154
       ],
       "about": "This factorisation is unique up to order and associates.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "This factorisation is unique up to order and associates.",
+      "status": "exact",
+      "atoms": [
+        "ring.content.expansion",
+        "ring.content.false-count",
+        "ring.content.false-count.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Uniqueness of the number of primes fails if zero exponents are allowed, as the statement does (e\\_k any integer): 1 = u = u·p^0. Require nonzero exponents, or compare only the primes with nonzero exponent."
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "False as printed with e_k in ℤ and no restriction. The empty list and 2^0 both represent 1 over the integers. Require e_k ≠ 0 on both bases.",
+        "corrected": [
+          "ring.content.expansion",
+          "ring.content.false-count.witness"
+        ]
       },
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.content.expansion.proof"
+        ]
+      },
+      "note": "B,D replace indexed bases p_i,q_i. Write u,w for the two units. Use counts after clearing negative powers, comparing the finite images of both lists in the associate classes."
     },
     {
       "ticket": 464,
@@ -693,13 +732,22 @@
         155
       ],
       "about": "The exponent of a prime in an element, and the least and greatest exponent over a finite set.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The exponent of a prime in an element, and the least and greatest exponent over a finite set.",
+      "status": "exact",
+      "atoms": [
+        "ring.content.exponent",
+        "ring.content.reduced",
+        "ring.content.fraction-extrema"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Defined for a in R and A a subset of R, but used at once for elements of the field of fractions; and for a = 0 no exponent exists. Take a in F\\_R nonzero, with the exponent of 0 set to infinity."
-      }
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "The printed a in R and A ⊆ R do not cover the immediate fractional use. Allow K and assign infinity at zero, which has no finite prime list.",
+        "corrected": [
+          "ring.content.exponent",
+          "ring.content.fraction-extrema"
+        ]
+      },
+      "note": "Use v_p for exp_p and m_p for the unsigned count on base elements. The set A is finite and nonempty."
     },
     {
       "ticket": 464,
@@ -710,13 +758,20 @@
         155
       ],
       "about": "Greatest common divisor and least common multiple of a finite set of fractions, by least and greatest exponents.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Greatest common divisor and least common multiple of a finite set of fractions, by least and greatest exponents.",
+      "status": "exact",
+      "atoms": [
+        "ring.content.fraction-extrema",
+        "ring.content.realize"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Fails if 0 belongs to the set, as happens for a polynomial with a zero coefficient. Ignore zeros in the gcd, take gcd{0} = 0, and take the lcm to be 0 when 0 is present."
-      }
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "A set containing zero cannot be factored entry by entry as written. Ignore zero entries for a gcd when a nonzero entry remains. Take gcd{0}={0} and the lcm set {0} whenever zero occurs.",
+        "corrected": [
+          "ring.content.fraction-extrema"
+        ]
+      },
+      "note": "Write B for Π and m_p,M_p for minexp_p and maxexp_p. Retain all R-associates, including when a single denominator supplies negative powers."
     },
     {
       "ticket": 464,
@@ -727,9 +782,13 @@
         155
       ],
       "about": "Content and primitive polynomials over the field of fractions; a primitive polynomial has coefficients in R.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Content and primitive polynomials over the field of fractions; a primitive polynomial has coefficients in R."
+      "status": "exact",
+      "atoms": [
+        "ring.content.fractional",
+        "ring.content.class",
+        "ring.content.membership"
+      ],
+      "note": "K replaces F_R. 1 in c(f) is the same primitive condition. A nonzero entry permits ignoring zero entries."
     },
     {
       "ticket": 464,
@@ -740,16 +799,28 @@
         156
       ],
       "about": "A constant factor comes out of the content.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A constant factor comes out of the content.",
+      "status": "exact",
+      "atoms": [
+        "ring.content.homogeneity",
+        "ring.content.false-distinct",
+        "ring.content.false-distinct.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The proof reduces to powers of primes and so leaves out the constant 0, which needs the convention that the content of 0 is {0}."
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "The scaling theorem is true. Powers of primes omit α=0, and a unit contributes no shifts. The step for q ≠ p is false for associate primes. With p=2, q=−2 and f=1, the count at q changes from 0 to 1. Exclude the whole class of p.",
+        "corrected": [
+          "ring.content.homogeneity.proof",
+          "ring.content.false-distinct.witness"
+        ]
       },
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.content.homogeneity.proof"
+        ]
+      },
+      "note": "Keep α,f and write a_i for individual coefficients in coef(f). The shift is v_p(α) rather than k at a selected prime. This gives both inclusions without choosing a common padded list."
     },
     {
       "ticket": 464,
@@ -760,11 +831,25 @@
         156
       ],
       "about": "The coefficients lie in R exactly when the content does; so a primitive polynomial lies in R[x].",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The coefficients lie in R exactly when the content does; so a primitive polynomial lies in R[x].",
+      "status": "exact",
+      "atoms": [
+        "ring.content.membership"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.content.membership.proof"
+        ]
+      },
+      "note": "Keep c(f) ⊆ R as a set inclusion. Test all nonzero coefficients by their signs, supplying both directions and the case f=0.",
+      "print": {
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "The denominator test requires reduced fractions: 2/2 has a nonunit denominator and no negative count. The other direction uses nonnegative counts of every base coefficient.",
+        "corrected": [
+          "ring.content.integral",
+          "ring.content.membership.proof"
+        ]
       }
     },
     {
@@ -776,14 +861,27 @@
         156
       ],
       "about": "An element α is a content of f exactly when f is α times a primitive polynomial.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.content.primitive-part",
         "ring.content.gcd",
         "ring.content.extract"
       ],
-      "gap": "Held for nonzero integer polynomials by definition only.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.content.primitive-part.proof"
+        ]
+      },
+      "note": "Keep f,α,g. For nonzero f, divide by α then scale the content set. For f=0 the equivalence as an existence statement holds only with α=0, but no choice of primitive part is distinguished.",
+      "print": {
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "The inference from α in α c(g) to 1 in c(g) requires α ≠ 0. For α=0 and g=0 the premise holds and the conclusion fails. Keep the nonzero condition for extracting a primitive part.",
+        "corrected": [
+          "ring.content.primitive-part",
+          "ring.content.fractional"
+        ]
       }
     },
     {
@@ -795,12 +893,17 @@
         156
       ],
       "about": "An element r of R divides a polynomial over R exactly when it divides its content.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An element r of R divides a polynomial over R exactly when it divides its content.",
+      "status": "exact",
+      "atoms": [
+        "ring.content.division"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.content.division.proof"
+        ]
+      },
+      "note": "Write b for the quotient of a chosen content a by r, keeping h for the polynomial quotient. Include r=0 and f=0."
     },
     {
       "ticket": 465,
@@ -2108,17 +2211,22 @@
         175
       ],
       "about": "The prime factorisation of a fraction does not depend on the numerator and denominator chosen.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The prime factorisation of a fraction does not depend on the numerator and denominator chosen.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.content.names"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           174,
           175
         ],
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "x.ring.content.names.solution"
+        ]
+      },
+      "note": "Use the pair (s,t) for the reduced name in place of renaming it (a,b), with multipliers m,n. Merge factors belonging to the same class before subtracting counts. The displayed equality cd/(ad)=cd/(bc) uses ad=bc and nonzero entries."
     },
     {
       "ticket": 425,

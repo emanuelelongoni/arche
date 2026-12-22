@@ -1,0 +1,76 @@
+id: ring.content.fraction.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Subtracting two prime lists
+gist: Cancel matching prime occurrences and keep just the nonzero differences.
+body: |-
+  *The idea*
+
+  A numerator occurrence contributes $1$ to the exponent and a denominator occurrence contributes $-1$. Once matching occurrences cancel, the remaining prime powers account for every count. The only possible discrepancy is a base unit.
+
+  *The argument*
+
+  *Step 1.* Only finitely many prime classes can have nonzero exponents. Choose $x=a/b$ by [[ring.forced.arithmetic]]. Factor both nonzero entries using [[ring.content.unique]] and [[ring.content.ufd]]. For each class appearing in either list choose a prime representative. By [[ring.content.reduced]] the difference $e_p=m_p(a)-m_p(b)$ equals $v_p(x)$ and all classes outside these lists have count zero.
+
+  *Step 2.* The finite product $y$ of those powers has exactly the exponents of $x$. Discard classes with $e_p=0$ and call the remaining set of representatives $B$. Each prime is nonzero, so $y=\prod_{p\in B}p^{e_p}$ is defined and nonzero. By [[ring.content.laws]], a prime class represented by $p$ contributes $e_p$ and every other class contributes $0$ to its count. A missing class has count zero in both $x$ and $y$.
+
+  *Step 3.* The product gives a reduced expansion after multiplication by a base unit. By [[ring.content.associates]] equal counts give $x=yu$ with $u$ a unit in $R$. Commuting $u$ to the front gives exactly the desired expansion. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Represent the nonzero input by two nonzero elements.
+- atom: ring.content.unique
+  capability: apply
+  reason: Use finite lists for both entries.
+- atom: ring.content.ufd
+  capability: apply
+  reason: Treat irreducibles of both lists as primes.
+- atom: ring.content.reduced
+  capability: apply
+  reason: Read the signed difference on a common list of classes.
+- atom: ring.content.laws
+  capability: apply
+  reason: Count signed powers in the new product.
+- atom: ring.content.associates
+  capability: apply
+  reason: Recover the remaining base unit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Collect the classes
+  output: Only finitely many prime classes can have nonzero exponents.
+- id: s2
+  title: Keep the unmatched powers
+  output: The finite product $y$ of those powers has exactly the exponents of $x$.
+  after:
+  - s1
+- id: s3
+  title: Restore the unit
+  output: The product gives a reduced expansion after multiplication by a base unit.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The base ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The fraction is nonzero.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.factor
+  scope: Filter the normalized support union by nonzero signed counts, realize the product and apply units.
+    The resulting normalized representatives are a particular permitted choice.
+proves: ring.content.fraction

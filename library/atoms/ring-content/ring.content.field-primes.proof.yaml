@@ -1,0 +1,43 @@
+id: ring.content.field-primes.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Testing the nonunit condition
+gist: A proposed field prime would be nonzero and so would have an inverse.
+body: |-
+  *The idea*
+
+  The product test for a prime matters only after units have been excluded. In a field that first restriction already removes every nonzero candidate.
+
+  *The argument*
+
+  *Step 1.* No element meets the prime conditions. A prime $p$ would satisfy $p\ne0$ by [[ring.content.criteria]]. In a field [[ring.witt.field]] this gives $pp^{-1}=1$, making $p$ a unit contrary to the same definition. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: apply
+  reason: Invert a hypothetical nonzero prime.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Use both the nonzero and nonunit requirements.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the candidate
+  output: No element meets the prime conditions.
+hypotheses:
+- hypothesis: The coefficient ring is a field.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.noPrime
+  scope: Exclude each element by the nonzero and nonunit clauses of Prime in a field.
+proves: ring.content.field-primes

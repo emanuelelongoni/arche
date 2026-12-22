@@ -68,18 +68,23 @@
         222
       ],
       "about": "Ring symbols: common divisors and multiples, gcd and lcm as sets, Jacobson radical, nilradical, units with zero adjoined, field of fractions, direct product.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.content.symbols",
         "ring.forced.arithmetic",
         "ring.factors.associates",
         "ring.spec.radical",
         "ring.content.gcd"
       ],
-      "gap": "Sets of all gcds and all lcms as associate classes, the units together with 0, and the two symbols for the field of fractions are not recorded. The nilradical result does not cover the Jacobson radical.",
       "print": {
-        "fault": "reported",
-        "note": "The entry for least common multiples that divide ab prints the arguments as a juxtaposed product; the definition is about the pair a, b."
-      }
+        "fault": "misprint",
+        "where": "claim",
+        "note": "Read lcm(ab ∣ ab) as lcm(a,b ∣ ab). The prose and the earlier definition use the pair. With a=b=2 the pair has lcms ±2 over the integers, whereas the singleton 4 has lcms ±4.",
+        "corrected": [
+          "ring.content.symbols"
+        ]
+      },
+      "note": "F_R and Fract(R) are synonyms. Write R^× for R*, U_0 for the units with zero, and retain cd, cm, gcd, lcm, J, nil and the direct product sign."
     },
     {
       "ticket": 468,

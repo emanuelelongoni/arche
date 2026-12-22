@@ -1,0 +1,68 @@
+id: ring.content.rational-example.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Following four prime counts
+gist: The prime counts attain their minima at different coefficients, yet determine a single common scalar.
+body: |-
+  *The idea*
+
+  The prime $3$ occurs in every numerator, while the other primes require denominators. A common scalar must keep only the shared power of $3$ and allow the largest denominator power at each remaining prime.
+
+  *The argument*
+
+  *Step 1.* The scalar selected by the counts is $3/350$. By [[ring.content.exponent]] the signed powers are
+  $$\frac{18}{25}=2\cdot3^2\cdot5^{-2},\qquad
+  \frac{63}{10}=2^{-1}3^2 5^{-1}7,\qquad
+  \frac3{35}=3\cdot5^{-1}7^{-1}.$$
+  At $2,3,5,7$ the minima are respectively $-1,1,-2,-1$, and all other prime counts vanish. Thus [[ring.content.fractional]] gives the content $2^{-1}3\cdot5^{-2}7^{-1}=3/350$.
+
+  *Step 2.* The integer polynomial $84+735X+10X^2$ is the primitive factor. Multiplying the three coefficients by $350/3$ gives $84,735,10$ in order, establishing the displayed factorisation. For a direct check,
+  $$4\cdot84+735-107\cdot10=1.$$
+  Thus [[ring.divisibility.coprime]] gives relative primality, so the positive content is $1$ by [[ring.content.gcd]]. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.exponent
+  capability: apply
+  reason: Subtract denominator counts in each reduced rational coefficient.
+- atom: ring.content.fractional
+  capability: apply
+  reason: Recognise the four minima as a fractional content.
+- atom: ring.divisibility.coprime
+  capability: apply
+  reason: Use the explicit integral combination giving $1$.
+- atom: ring.content.gcd
+  capability: apply
+  reason: Identify the integer quotient as primitive.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Take signed minima
+  output: The scalar selected by the counts is $3/350$.
+- id: s2
+  title: Divide and test
+  output: The integer polynomial $84+735X+10X^2$ is the primitive factor.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficients are the three specified rational numbers.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The base ring is the integers.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ContentExamples.lean
+  declaration: Arche.ContentExamples.rationalExample
+  scope: All three signed expansions, the scalar, minima at every natural index via Nat.factorization, polynomial
+    equality and primitive factor by a coefficient combination giving 1.
+proves: ring.content.rational-example

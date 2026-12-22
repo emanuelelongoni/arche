@@ -1,6 +1,6 @@
 {
   "id": "ring.content",
-  "scope": "Factorisation in ℤ[X] and ℚ[X]. Which constant factors matter, and where does the product of two primitive polynomials enter? That product is also treated over any unique factorisation domain.",
+  "scope": "Polynomial content over a unique factorisation domain and its fraction field, signed prime exponents, primitive parts and factorisation over the integers and rationals.",
   "anchors": [
     {
       "id": "ring.content.criteria",
@@ -52,7 +52,7 @@
     },
     {
       "id": "ring.content.extract",
-      "gist": "In ℤ[X], 6X + 9 = 3(2X + 3). The polynomial in brackets is primitive. The original has content 3 and is not primitive."
+      "gist": "The positive content of $6X+9$ is $3$, leaving the primitive factor $2X+3$."
     },
     {
       "id": "ring.content.linear",
@@ -61,17 +61,49 @@
     {
       "id": "x.ring.content.product",
       "gist": "In ℤ[X] predict the content of (6X + 9)(6X + 4). Justify the exact answer without expanding, identifying where Gauss’s lemma applies. Then expand and take the gcd of the three coefficients."
+    },
+    {
+      "id": "ring.content.exponent",
+      "gist": "The exponent of a fraction is the numerator count minus the denominator count in a prime class. At zero it is infinite."
+    },
+    {
+      "id": "ring.content.fraction",
+      "gist": "Every nonzero fraction is a base unit times distinct prime classes raised to nonzero integer powers."
+    },
+    {
+      "id": "ring.content.fraction-extrema",
+      "gist": "Primewise minima define the gcd class of a finite nonempty family of fractions. Maxima define its lcm class."
+    },
+    {
+      "id": "ring.content.fractional",
+      "gist": "The content of a polynomial is the whole class of relative gcds of its coefficients. Primitivity means this class contains $1$."
+    },
+    {
+      "id": "ring.content.homogeneity",
+      "gist": "Multiplication by any field scalar multiplies the whole content set by that scalar."
+    },
+    {
+      "id": "ring.content.membership",
+      "gist": "A polynomial has all coefficients in the base exactly when all its contents lie there. Primitive polynomials have this property."
+    },
+    {
+      "id": "ring.content.primitive-part",
+      "gist": "A scalar is a content of a nonzero polynomial exactly when removing it leaves a primitive polynomial over the base."
+    },
+    {
+      "id": "ring.content.division",
+      "gist": "A base constant divides a base polynomial if and only if it divides every content in the base ring."
     }
   ],
   "inventory": {
-    "definition": 3,
-    "statement": 9,
+    "statement": 25,
     "explanation": 7,
-    "proof": 4,
-    "problem": 2,
-    "refuted-claim": 1,
-    "witness": 1,
-    "solution": 2
+    "proof": 20,
+    "problem": 3,
+    "refuted-claim": 3,
+    "definition": 7,
+    "solution": 3,
+    "witness": 3
   },
   "blueprint": "library/evidence/content.md"
 }

@@ -1,0 +1,24 @@
+id: ring.content.primitive-part
+kind: statement
+cluster: ring-content
+status: draft
+title: Recognising a content by its primitive part
+gist: A scalar is a content of a nonzero polynomial exactly when removing it leaves a primitive polynomial
+  over the base.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]]. Let $0\ne f\in K[X]$ and $\alpha\in K$. With content and primitivity as in [[ring.content.fractional]],
+  $$\alpha\in c(f)\iff \exists g\in R[X]\quad f=\alpha g,\quad 1\in c(g).$$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Specify the ring over which the primitive part is required.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Permit removal of a nonzero scalar with a denominator.
+- atom: ring.content.fractional
+  capability: read
+  reason: Use the coefficient gcd definition of a primitive part.

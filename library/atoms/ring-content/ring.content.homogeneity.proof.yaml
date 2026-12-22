@@ -1,0 +1,73 @@
+id: ring.content.homogeneity.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Translating the coefficient minima
+gist: A nonzero scalar shifts every count in a given prime class by the same integer.
+body: |-
+  *The idea*
+
+  The coefficient that has the least exponent at a prime may depend on the prime. Multiplication adds a constant to all competitors at once, so it leaves the minimum at the same positions. A zero multiplier erases the entire list instead.
+
+  *The argument*
+
+  *Step 1.* If either factor is zero, both sets are $\{0\}$. The left side is then the content of zero [[ring.content.fractional]]. On the right every multiple is zero and there is at least one such multiple by [[ring.content.class]].
+
+  *Step 2.* For nonzero $\alpha,f$, the minimum at $p$ increases by $v_p(\alpha)$. Write $f=\sum a_i X^i$. Scaling preserves the nonzero positions. By [[ring.content.laws]],
+  $$\min_{a_i\ne0}v_p(\alpha a_i)=v_p(\alpha)+\min_{a_i\ne0}v_p(a_i).$$
+  For $\alpha=q^k$ the shift is $k$ at primes associate to $q$ and zero outside that class. The same formula handles every nonzero scalar directly.
+
+  *Step 3.* The contents are exactly the indicated multiples. By [[ring.content.fractional]] each $b\in c(f)$ has the original minima, so $\alpha b$ has the translated minima and lies in $c(\alpha f)$. Conversely for $d\in c(\alpha f)$, division by $\alpha$ subtracts the shifts by [[ring.content.laws]], giving $d/\alpha\in c(f)$. Thus $d=\alpha(d/\alpha)$ lies in the claimed image. Together with the zero cases this proves the equality. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.fractional
+  capability: apply
+  reason: Use the zero convention and read contents from all attained minima.
+- atom: ring.content.class
+  capability: apply
+  reason: Ensure that scaling by zero produces a nonempty image.
+- atom: ring.content.laws
+  capability: apply
+  reason: Translate the counts by multiplication and undo the shift by division.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Separate the zero cases
+  output: If either factor is zero, both sets are $\{0\}$.
+- id: s2
+  title: Translate each list
+  output: For nonzero $\alpha,f$, the minimum at $p$ increases by $v_p(\alpha)$.
+- id: s3
+  title: Compare both sets
+  output: The contents are exactly the indicated multiples.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The base ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The scalar and coefficients lie in the same fraction field.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.homogeneity
+  scope: Both set inclusions using vMul and vDiv at the minimizing coefficient of each class, with zero polynomial
+    and zero scalar split off first.
+proves: ring.content.homogeneity
+techniques:
+- atom: tech.double-inclusion
+  citation: Move a representative forward by multiplication and back by division.
+  span:
+  - s3

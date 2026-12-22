@@ -1,0 +1,64 @@
+id: ring.content.expansion.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Comparing a single class on both sides
+gist: The signed count of a displayed class cannot vanish on just one side.
+body: |-
+  *The idea*
+
+  Cancel equal occurrences by comparing how many remain on either side. Moving a negative power across the equality adds its absolute exponent on the opposite side. The resulting comparison of ordinary counts is precisely the comparison of signed exponents.
+
+  *The argument*
+
+  *Step 1.* A class present on either side occurs on the other with the same exponent. Fix $p\in B$. By [[ring.content.laws]] and the empty prime list of a unit [[ring.content.exponent]], its count on the left is $e_p\ne0$. Indeed no other factor there is associate to $p$. On the right its count would be $0$ without a representative, and otherwise is precisely the exponent of that representative. Equality forces a match with $f_q=e_p$. The same reasoning applies starting on the right.
+
+  *Step 2.* The matching is unique and the two finite bases have equal cardinality. Each base in [[ring.content.fraction]] contains at most one prime per class. Passing from either base to its represented classes is therefore injective, and both images are the same. Matching through that common image gives a bijection with the asserted exponents. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.laws
+  capability: apply
+  reason: Turn a product of signed powers into one count per class.
+- atom: ring.content.exponent
+  capability: apply
+  reason: Ignore the outside unit in the count.
+- atom: ring.content.fraction
+  capability: read
+  reason: Use injectivity of each set of representatives on classes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Read a displayed class
+  output: A class present on either side occurs on the other with the same exponent.
+- id: s2
+  title: Compare the bases
+  output: The matching is unique and the two finite bases have equal cardinality.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The base ring is a unique factorisation domain.
+  used_in:
+  - s1
+- hypothesis: The products are equal and both outside factors are units of the base.
+  used_in:
+  - s1
+- hypothesis: Each list is pairwise nonassociate.
+  used_in:
+  - s1
+  - s2
+- hypothesis: All exponents are nonzero.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.unique
+  scope: For arbitrary representatives, entry and recover compare counts. The two normalization images coincide
+    and cardinality follows by injectivity. This is the signed count form of clearing negative powers.
+proves: ring.content.expansion

@@ -1,0 +1,30 @@
+id: ring.content.laws
+kind: statement
+cluster: ring-content
+status: draft
+title: Exponent laws in the fraction field
+gist: Prime exponents add on products, subtract on quotients and scale under integer powers.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]]. Fix a prime $p$ [[ring.content.criteria]]. For $x,y\ne0$ in $K$, $k\in\mathbb Z$ and $v=v_p$ as in [[ring.content.exponent]],
+  $$v(xy)=v(x)+v(y),\quad v(x/y)=v(x)-v(y),\quad v(x^k)=kv(x).$$
+  Also $v(1)=0$, and for a prime $q$ the value $v(q)$ is $1$ when $p,q$ are associates [[ring.factors.associates]] and $0$ otherwise.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Use prime lists of products in the base.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Interpret negative powers in the field.
+- atom: ring.content.criteria
+  capability: read
+  reason: Require genuine base primes for the single-factor test.
+- atom: ring.content.exponent
+  capability: read
+  reason: Use signed multiplicities.
+- atom: ring.factors.associates
+  capability: read
+  reason: Test whether two prime representatives stand for the same factor.

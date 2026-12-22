@@ -1,0 +1,57 @@
+id: ring.content.false-distinct.witness
+kind: witness
+cluster: ring-content
+status: draft
+title: Opposite signs for the same prime
+gist: Multiplying $1$ by $2$ raises the exponent of $-2$ from zero to one.
+body: |-
+  *The idea*
+
+  The choice of sign changes an integer prime as an element. It does nothing to separate its class from that of the original prime.
+
+  *The argument*
+
+  *Step 1.* The distinct integers $2$ and $-2$ are associate primes. Take the quoted unique factorisation of $\mathbb Z$ [[ring.content.unique]] in its rational field of fractions [[ring.forced.arithmetic]]. The prime $2$ and its negative divide the same elements, since changing a quotient to its negative reverses the sign of a divisor. Thus they satisfy the same prime test [[ring.content.criteria]] and are associates [[ring.factors.associates]].
+
+  *Step 2.* The claimed invariance fails. The law for a single prime [[ring.content.laws]] gives
+  $$v_{-2}(1)=0,\qquad v_{-2}(2\cdot1)=1.$$
+  Excluding just $q=p$ therefore leaves a counterexample. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Place the two signed primes in a quoted unique factorisation domain.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Test the identity as a rational fraction.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Transfer the divisibility test under a change of sign.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Identify the class of opposite prime elements.
+- atom: ring.content.laws
+  capability: apply
+  reason: Compute both counts using the prime and identity cases.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Change the sign
+  output: The distinct integers $2$ and $-2$ are associate primes.
+- id: s2
+  title: Check the count
+  output: The claimed invariance fails.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.samePrime
+  scope: Check primality, inequality, association and both counts at the normalized class of negative two.
+refutes: ring.content.false-distinct

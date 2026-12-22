@@ -1,0 +1,48 @@
+id: ring.content.integer-example.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: A coefficient of absolute value one
+gist: The linear coefficient of the quotient rules out every common nonunit divisor.
+body: |-
+  *The idea*
+
+  The middle coefficient already limits a common positive divisor to a divisor of $10$. Removing that factor leaves $-1$ in the middle, so nothing else can be extracted.
+
+  *The argument*
+
+  *Step 1.* The positive gcd is $10$. The three coefficients are $10\cdot3$, $10\cdot(-1)$ and $10\cdot7$, so $10$ divides them all and every common divisor divides $-10$, hence $10$. This gives the positive content by [[ring.content.gcd]].
+
+  *Step 2.* The remaining polynomial is primitive. Using the three quotients gives $30-10X+70X^2=10(3-X+7X^2)$. Every common divisor of the remaining coefficients divides $-1$ and so is a unit. Thus $3-X+7X^2$ is primitive by [[ring.content.gcd]]. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.gcd
+  capability: apply
+  reason: Identify the positive gcd and test the quotient by its linear coefficient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Divide all coefficients
+  output: The positive gcd is $10$.
+- id: s2
+  title: Read the quotient
+  output: The remaining polynomial is primitive.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The given coefficients are the integers $30,-10,70$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ContentExamples.lean
+  declaration: Arche.ContentExamples.integerExample
+  scope: Coefficient factorisation, primitivity by the linear coefficient and positive content by scaling,
+    plus all exponent minima.
+proves: ring.content.integer-example

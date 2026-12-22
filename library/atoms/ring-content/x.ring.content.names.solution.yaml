@@ -1,0 +1,68 @@
+id: x.ring.content.names.solution
+kind: solution
+cluster: ring-content
+status: draft
+title: Comparing both names with a reduced pair
+gist: The scale cancels from every exponent and the common nonzero product determines the outside unit.
+body: |-
+  *Answer*
+
+  Both names give the same exponents. Once the prime representatives are fixed, the outside units agree as well. A reduced pair exposes the only extra factors as a common multiplier of numerator and denominator.
+
+  *The argument*
+
+  *Step 1.* The two differences agree for every prime class. Take the relatively prime pair $(s,t)$ for the common fraction from [[ring.content.reduced]]. There are nonzero multipliers $m,n$ with $(a,b)=(sm,tm)$ and $(c,d)=(sn,tn)$. By unique factorisation [[ring.content.unique]], counts add on multiplication. Subtracting removes $m_p(m)$ and $m_p(n)$ respectively, giving
+  $$m_p(a)-m_p(b)=m_p(s)-m_p(t)=m_p(c)-m_p(d).$$
+
+  *Step 2.* The whole reduced expansion is independent of the name. Omit the same zero counts from both lists. With representatives fixed, the remaining prime powers give one nonzero product $P$, including $P=1$ for an empty list. If the units are $u,w$, equality gives $uP=wP$. Multiply in the field by $P^{-1}$ and use the embedding [[ring.forced.arithmetic]] to get $u=w$ in $R$. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.reduced
+  capability: apply
+  reason: Express both names as multiples of one relatively prime pair.
+- atom: ring.content.unique
+  capability: apply
+  reason: Add the multiplicities of each common scale.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Cancel the common product and reflect equality to the base.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compare differences
+  output: The two differences agree for every prime class.
+- id: s2
+  title: Compare the remaining units
+  output: The whole reduced expansion is independent of the name.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The base ring is a unique factorisation domain.
+  used_in:
+  - s1
+- hypothesis: The names are equal nonzero fractions with nonzero denominators.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Representatives are fixed across the two expansions.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.independenceFull
+  scope: Via rep and readRep for both names, then cancel an arbitrary common nonzero product and use injectivity
+    on units.
+solves: x.ring.content.names
+techniques:
+- atom: tech.check-well-definedness
+  citation: Compare both descriptions of the same fraction including their units.
+  span:
+  - s1
+  - s2

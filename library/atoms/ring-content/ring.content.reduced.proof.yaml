@@ -1,0 +1,86 @@
+id: ring.content.reduced.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Removing the common scale
+gist: Reduced numerator and denominator force every other pair to contain both with the same multiplier.
+body: |-
+  *The idea*
+
+  Removing the common prime powers leaves the numerator and denominator with disjoint prime classes. Cross multiplication then forces the reduced denominator to divide the new denominator. The multiplier it supplies changes both counts equally.
+
+  *The argument*
+
+  *Step 1.* There is a relatively prime name $a/b$ with both entries nonzero. A nonzero fraction has nonzero numerator and denominator [[ring.forced.arithmetic]]. By [[ring.content.unique]] and [[ring.content.ufd]], cancel the smaller count of each common prime from both, absorbing changes of representatives into the units. This keeps the fraction unchanged. The remaining lists share no prime class, so a common nonunit divisor would supply an impossible shared prime.
+
+  *Step 2.* Every other pair is $(am,bm)$ with $m
+  e0$. By [[ring.forced.pairs]], $c/d=a/b$ gives $cb=ad$. Every prime factor of $b$, with its full multiplicity, must occur in $d$ because none occurs in $a$ and the lists agree by [[ring.content.unique]]. Thus $d=bm$ with $m\ne0$, and $cb=amb$ gives $c=am$ by multiplying by $b^{-1}$ in the field [[ring.forced.arithmetic]].
+
+  *Step 3.* The scale leaves every exponent unchanged. Multiplying nonzero elements concatenates their prime lists by [[ring.content.unique]]. Thus the count in [[ring.content.exponent]] satisfies
+  $$m_p(c)-m_p(d)=(m_p(a)+m_p(m))-(m_p(b)+m_p(m))=m_p(a)-m_p(b).$$
+  This applies also to the name used to define $v_p(x)$, giving the asserted formula. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Represent the fraction and cancel the nonzero denominator in its field.
+- atom: ring.content.unique
+  capability: apply
+  reason: Cancel common factors, compare the two lists and count the multiplier twice.
+- atom: ring.content.ufd
+  capability: apply
+  reason: Use primes for the common factors.
+- atom: ring.forced.pairs
+  capability: apply
+  reason: Turn equal names into a cross product.
+- atom: ring.content.exponent
+  capability: apply
+  reason: Identify the count difference with the defined exponent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Reduce a pair
+  output: There is a relatively prime name $a/b$ with both entries nonzero.
+- id: s2
+  title: Compare a second pair
+  output: |-
+    Every other pair is $(am,bm)$ with $m
+    e0$.
+  after:
+  - s1
+- id: s3
+  title: Subtract the counts
+  output: The scale leaves every exponent unchanged.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The base ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The fraction is nonzero.
+  used_in:
+  - s1
+- hypothesis: The second name represents the same fraction with nonzero denominator.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.reduced
+  scope: Mathlib num and den choose a reduced pair. Cross multiplication, relative primality and cancellation
+    give the common scale. Normalized counts cancel it for every name.
+proves: ring.content.reduced
+techniques:
+- atom: tech.check-well-definedness
+  citation: Compare any representation with a reduced one.
+  span:
+  - s2
+  - s3

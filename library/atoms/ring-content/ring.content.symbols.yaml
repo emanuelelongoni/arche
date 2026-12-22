@@ -1,0 +1,43 @@
+id: ring.content.symbols
+kind: definition
+cluster: ring-content
+status: draft
+title: Notation for ring constructions and divisibility
+gist: The symbols for common divisors, common multiples, gcds and lcms denote sets. Fraction fields have two
+  standard names.
+body: |-
+  For a nonempty finite list in a domain [[ring.forced.domain]], write $\operatorname{cd}$ for all common divisors and $\operatorname{cm}$ for all common multiples, using divisibility [[ring.content.criteria]]. Write $\gcd$ for those common divisors divisible by every common divisor, and $\operatorname{lcm}$ for those common multiples dividing every common multiple. Whenever nonempty these sets of extrema are associate classes [[ring.factors.associates]], since two extrema divide one another and mutual divisibility preserves the defining tests. Use
+  $$\operatorname{lcm}(a,b\mid ab)=\{\ell\in\operatorname{lcm}(a,b):\ell\mid ab\}.$$
+  For $2,3$ in the integers both $6$ and $-6$ qualify, since a multiple of $2$ and $3$ contains both prime factors and both signs divide $6$.
+
+  For a domain $R$, $F_R=\operatorname{Fract}(R)$ denotes its field of fractions [[ring.forced.arithmetic]]. For a ring $R$ [[ring.divisors.ring]], $U_0=R^\times\cup\{0\}$ adjoins zero to its units. The direct product $R\oplus S$ of two rings consists of pairs with coordinatewise operations. In a commutative ring [[ring.commutative]], $\mathcal J(R)$ denotes the Jacobson radical, the intersection of maximal ideals, and $\operatorname{nil}(R)$ the nilradical, the set of nilpotents [[ring.spec.radical]].
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Fix the setting for families of divisors and fraction fields.
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish common multiples from common divisors.
+- atom: ring.factors.associates
+  capability: read
+  reason: Use mutual divisibility to interpret sets of extrema.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Give two names for the same field of quotients.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Interpret the product and the units with zero for general rings.
+- atom: ring.commutative
+  capability: read
+  reason: Restrict the radical conventions to commutative rings.
+- atom: ring.spec.radical
+  capability: read
+  reason: Identify the nilradical with the nilpotent elements.
+relations:
+- target: ring.split.product
+  reason: Complementary central idempotents give one source of such product rings.
+  relation: illuminates

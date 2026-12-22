@@ -1,0 +1,59 @@
+id: lin.rank.row-is-column.proof-by-the-reduced-form
+kind: proof
+cluster: lin-rank
+status: draft
+title: Reading both ranks from the reduced matrix
+gist: Row operations change the rows but not their span, and change the columns but not the relations between them.
+body: |-
+  *The idea*
+
+  Elimination multiplies on the left by an invertible matrix. This keeps both ranks, for two different reasons. In a reduced matrix both ranks can be seen.
+
+  *The argument*
+
+  *Step 1.* If $P$ is invertible, $A$ and $PA$ have the same row rank. The rows of $PA$ are combinations of the rows of $A$. Since $A=P^{-1}(PA)$, the rows of $A$ are also combinations of the rows of $PA$. So the two spans are equal.
+
+  *Step 2.* If $P$ is invertible, $A$ and $PA$ have the same column rank. The columns of $PA$ are the images of the columns of $A$ under the injective linear map $w\mapsto Pw$. So this map carries the span of the columns of $A$ onto the span of the columns of $PA$, and it carries a basis to a basis.
+
+  *Step 3.* A reduced matrix with $s$ pivots has row rank $s$ and column rank $s$. The $s$ nonzero rows are independent: in a combination $c_1R_1+\cdots+c_sR_s=0$, the entry at the pivot column of row $i$ is $c_i$, so $c_i=0$. The pivot columns are the unit columns with a $1$ in the rows $1,\ldots,s$. They are independent, and every column is a combination of them, because all entries below row $s$ are $0$.
+
+  *Step 4.* The row rank and the column rank of $A$ are equal. By [[ring.sets.elimination]] there is an invertible $P$ with $PA$ reduced. By the first two steps $A$ has the same two ranks as $PA$, and these are equal by the third step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.rank.row-is-column
+requires:
+- atom: ring.sets.elimination
+  capability: apply
+  reason: Reduce $A$ by an invertible left factor.
+- atom: lin.pivot.reduced
+  capability: apply
+  reason: Read both ranks off the reduced matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $P$ is invertible, $A$ and $PA$ have the same row rank.
+  title: The row rank does not change
+- id: s2
+  output: If $P$ is invertible, $A$ and $PA$ have the same column rank.
+  title: The column rank does not change
+- id: s3
+  output: A reduced matrix with $s$ pivots has row rank $s$ and column rank $s$.
+  title: Both ranks of a reduced matrix are the number of pivots
+- id: s4
+  output: The row rank and the column rank of $A$ are equal.
+  title: Conclude
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s3
+  - s4

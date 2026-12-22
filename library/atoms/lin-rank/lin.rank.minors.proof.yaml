@@ -1,0 +1,53 @@
+id: lin.rank.minors.proof
+kind: proof
+cluster: lin-rank
+status: draft
+title: Choosing independent columns and then independent rows
+gist: Independent columns give a narrower matrix of the same rank, and equality of the two ranks lets the rows be
+  thinned out as well.
+body: |-
+  *The idea*
+
+  A square matrix has a nonzero determinant exactly when its columns are independent. Independence of shortened columns implies independence of the full columns. In the other direction one keeps only what is needed, first among the columns and then among the rows.
+
+  *The argument*
+
+  *Step 1.* If a $k$ by $k$ submatrix has nonzero determinant, then $k\le r$. The submatrix is invertible [[lin.pivot.unit]], so its columns are independent. A relation between the corresponding full columns of $A$ would also be a relation between the shortened ones. So $A$ has $k$ independent columns.
+
+  *Step 2.* There is an $r$ by $r$ submatrix with nonzero determinant. Among the columns of $A$ choose $r$ that form a basis of the image. They form an $m$ by $r$ matrix $A'$ of rank $r$. By [[lin.rank.row-is-column]] its rows span a space of dimension $r$, so $r$ of its rows are independent. They form an $r$ by $r$ matrix whose rows are independent. Its rank is $r$, by the same theorem, so it is invertible, and its determinant is not $0$.
+
+  *Step 3.* For every $k\le r$ there is a $k$ by $k$ submatrix with nonzero determinant. Choose $k$ of the $r$ independent columns. They form a matrix of rank $k$, and the second step applied to this matrix gives a $k$ by $k$ submatrix of it, which is also a submatrix of $A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.rank.minors
+requires:
+- atom: lin.rank.row-is-column
+  capability: apply
+  reason: Find independent rows after independent columns were chosen.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: Pass between independent columns and nonzero determinants.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If a $k$ by $k$ submatrix has nonzero determinant, then $k\le r$.
+  title: A nonzero determinant bounds the rank from below
+- id: s2
+  output: There is an $r$ by $r$ submatrix with nonzero determinant.
+  title: A submatrix of size r exists
+- id: s3
+  output: For every $k\le r$ there is a $k$ by $k$ submatrix with nonzero determinant.
+  title: Smaller sizes
+  after:
+  - s2
+hypotheses:
+- hypothesis: The entries lie in a field.
+  used_in:
+  - s1
+  - s2

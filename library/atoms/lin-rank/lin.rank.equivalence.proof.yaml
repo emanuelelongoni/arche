@@ -1,0 +1,52 @@
+id: lin.rank.equivalence.proof
+kind: proof
+cluster: lin-rank
+status: draft
+title: Meeting in the normal form
+gist: Invertible factors keep the rank, and equal ranks lead to the same normal form.
+body: |-
+  *The idea*
+
+  Each matrix can be carried to $J_r$, where $r$ is its rank. Two matrices with the same rank are carried to the same matrix, and the steps can be undone.
+
+  *The argument*
+
+  *Step 1.* If $C=PBQ$ with $P$ and $Q$ invertible, then $B$ and $C$ have the same rank. Since $Q$ is invertible, $Qv$ runs through all of $K^n$ when $v$ does. So the image of $C$ is $P$ applied to the image of $B$. Multiplication by $P$ is an injective linear map, and it carries a basis of the image of $B$ to a basis of the image of $C$.
+
+  *Step 2.* If both have rank $r$, then $C=PBQ$ for some invertible $P$ and $Q$. By [[lin.rank.normal-form]], $P_1BQ_1=J_r=P_2CQ_2$ with invertible factors. Hence $C=(P_2^{-1}P_1)B(Q_1Q_2^{-1})$.
+
+  *Step 3.* The ranks that occur are exactly $0,1,\ldots,\min(m,n)$. The image of an $m$ by $n$ matrix lies in $K^m$ and is spanned by $n$ columns, so its dimension is at most both. For $r\le\min(m,n)$ the matrix $J_r$ has rank $r$, because its nonzero columns are $r$ different unit columns. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.rank.equivalence
+requires:
+- atom: lin.rank.normal-form
+  capability: apply
+  reason: Bring both matrices to the same shape.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $C=PBQ$ with $P$ and $Q$ invertible, then $B$ and $C$ have the same rank.
+  title: Invertible factors keep the rank
+- id: s2
+  output: If both have rank $r$, then $C=PBQ$ for some invertible $P$ and $Q$.
+  title: Equal ranks suffice
+- id: s3
+  output: The ranks that occur are exactly $0,1,\ldots,\min(m,n)$.
+  title: Every rank occurs
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The entries lie in a field.
+  used_in:
+  - s2
+- hypothesis: $B$ and $C$ have the same shape.
+  used_in:
+  - s2

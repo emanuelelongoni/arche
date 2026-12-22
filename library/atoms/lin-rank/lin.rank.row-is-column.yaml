@@ -1,0 +1,19 @@
+id: lin.rank.row-is-column
+kind: statement
+cluster: lin-rank
+status: draft
+title: Row rank equals column rank
+gist: A rectangular array has as many independent rows as independent columns, although rows and columns live in
+  different spaces.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix over a field $K$. The *column rank* of $A$ is the dimension of the subspace of $K^m$ spanned by its $n$ columns. This is the rank of $A$ [[lin.systems.rank]]. The *row rank* is the dimension of the subspace of $K^n$ spanned by its $m$ rows. The two numbers are equal.
+
+  In other words, $A$ and its transpose $A^{\mathsf T}$ have the same rank.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Measure the span of the columns.

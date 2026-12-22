@@ -1,0 +1,17 @@
+id: lin.rank.frobenius
+kind: statement
+cluster: lin-rank
+status: draft
+title: Frobenius's inequality for the rank of a product
+gist: Putting a factor in front costs less when it is applied to fewer vectors.
+body: |-
+  Let $A$, $B$ and $C$ be matrices over a field for which the product $ABC$ is defined. Then
+  $$\operatorname{rank}(AB)+\operatorname{rank}(BC)\le\operatorname{rank}(B)+\operatorname{rank}(ABC).$$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.rank
+  capability: read
+  reason: Compare the ranks of four products.

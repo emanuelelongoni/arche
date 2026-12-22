@@ -1,0 +1,57 @@
+id: lin.rank.row-is-column.proof-by-a-factorisation
+kind: proof
+cluster: lin-rank
+status: draft
+title: One product, read in two ways
+gist: In a product of two matrices the first factor supplies the columns and the second supplies the rows.
+body: |-
+  *The idea*
+
+  If $A=BC$, then every column of $A$ is a combination of the columns of $B$, and every row of $A$ is a combination of the rows of $C$. If $B$ has as few columns as possible, then $C$ has equally few rows.
+
+  *The argument*
+
+  Let $r$ be the column rank of $A$.
+
+  *Step 1.* We have $A=BC$ with $B$ of size $m\times r$ and $C$ of size $r\times n$. Let the columns of $B$ be a basis of the span of the columns of $A$. Each column of $A$ is a combination of the columns of $B$. Write its coefficients into the corresponding column of $C$.
+
+  *Step 2.* The row rank of $A$ is at most $r$. Row $i$ of $A$ is the combination of the rows of $C$ whose coefficients are the entries of row $i$ of $B$. So all rows of $A$ lie in the span of the $r$ rows of $C$.
+
+  *Step 3.* The two ranks are equal. The second step says that the row rank of a matrix is at most its column rank. Applied to the transpose of $A$, whose rows are the columns of $A$, it says that the column rank of $A$ is at most its row rank. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.rank.row-is-column
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: Read a product by columns and by rows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $A=BC$ with $B$ of size $m\times r$ and $C$ of size $r\times n$.
+  title: Factor through the column space
+- id: s2
+  output: The row rank of $A$ is at most $r$.
+  title: Read the same product by rows
+  after:
+  - s1
+- id: s3
+  output: The two ranks are equal.
+  title: Exchange rows and columns
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: The same product expresses columns by columns and rows by rows.
+  span:
+  - s2

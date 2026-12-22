@@ -1,0 +1,41 @@
+id: lin.rank.factorisation.proof
+kind: proof
+cluster: lin-rank
+status: draft
+title: Through a space of dimension k
+gist: Columns of the first factor must span the image, and enough columns can always do it.
+body: |-
+  *The idea*
+
+  In $A=BC$ all columns of $A$ are combinations of the $k$ columns of $B$. So the question is how many columns are needed to span the image.
+
+  *The argument*
+
+  *Step 1.* If $A=BC$ with $B$ of size $m\times k$, then the rank of $A$ is at most $k$. Each column of $A$ is a combination of the $k$ columns of $B$, so the image of $A$ lies in a space spanned by $k$ vectors.
+
+  *Step 2.* If the rank $r$ of $A$ is at most $k$, such a factorisation exists. Let the first $r$ columns of $B$ be a basis of the image of $A$ and the other $k-r$ columns be $0$. Each column of $A$ is a combination of the first $r$ columns of $B$. Write the coefficients into the column of $C$ and fill it up with zeros. Then $A=BC$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.rank.factorisation
+requires:
+- atom: lin.pivot.product
+  capability: apply
+  reason: Read the product by columns.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A=BC$ with $B$ of size $m\times k$, then the rank of $A$ is at most $k$.
+  title: A factorisation bounds the rank
+- id: s2
+  output: If the rank $r$ of $A$ is at most $k$, such a factorisation exists.
+  title: A small rank gives a factorisation
+hypotheses:
+- hypothesis: The entries lie in a field.
+  used_in:
+  - s2

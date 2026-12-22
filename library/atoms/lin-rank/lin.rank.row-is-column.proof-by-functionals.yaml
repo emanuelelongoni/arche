@@ -1,0 +1,56 @@
+id: lin.rank.row-is-column.proof-by-functionals
+kind: proof
+cluster: lin-rank
+status: draft
+title: The transpose acts on functionals
+gist: What the transpose kills is exactly what vanishes on the image.
+body: |-
+  *The idea*
+
+  A row $y\in K^m$ is a linear function on columns, $w\mapsto yw$. The product $yA$ is the function $v\mapsto y(Av)$. It is zero exactly when $y$ vanishes on the image of $A$. A subspace of dimension $r$ in $K^m$ leaves room for a space of dimension $m-r$ of such functions.
+
+  *The argument*
+
+  Let $r$ be the column rank of $A$.
+
+  *Step 1.* For a row $y\in K^m$ we have $yA=0$ if and only if $yw=0$ for every $w$ in the image of $A$. The entries of $yA$ are the products of $y$ with the columns of $A$, and the columns span the image.
+
+  *Step 2.* The rows $y$ with $yA=0$ form a space of dimension $m-r$. Let $w_1,\ldots,w_r$ be a basis of the image and extend it to a basis $w_1,\ldots,w_m$ of $K^m$. The matrix $W$ with these columns is invertible, so $y\mapsto yW$ is a bijective linear map from rows to rows. Its entries are $yw_1,\ldots,yw_m$. By the first step, $yA=0$ means that the first $r$ of them are $0$, and the other $m-r$ are free.
+
+  *Step 3.* The row rank of $A$ is $r$. The map $y\mapsto yA$ from the rows of length $m$ to the rows of length $n$ is linear. Its image is the span of the rows of $A$, and its kernel has dimension $m-r$ by the second step. By [[grp.linear.rank-nullity]] the image has dimension $m-(m-r)=r$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.rank.row-is-column
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Compute the rank of the transpose from its kernel.
+- atom: lin.systems.pivots-count-rank
+  capability: apply
+  reason: Find the dimension of the solutions of a homogeneous system.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a row $y\in K^m$ we have $yA=0$ if and only if $yw=0$ for every $w$ in the image of $A$.
+  title: The kernel of the transpose
+- id: s2
+  output: The rows $y$ with $yA=0$ form a space of dimension $m-r$.
+  title: Its dimension
+  after:
+  - s1
+- id: s3
+  output: The row rank of $A$ is $r$.
+  title: The rank of the transpose
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s2
+  - s3

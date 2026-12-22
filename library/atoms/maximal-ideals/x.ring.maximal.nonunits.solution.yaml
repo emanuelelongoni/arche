@@ -1,0 +1,73 @@
+id: x.ring.maximal.nonunits.solution
+kind: solution
+cluster: maximal-ideals
+status: draft
+title: Partition by invertibility
+gist: The union of the maximal ideals is precisely the complement of the units.
+body: |-
+  *The answer*
+
+  The units and the union of the maximal ideals are disjoint and together fill $R$. To cover a nonunit we need a proper ideal containing it. The principal ideal works because a multiple of a nonunit cannot equal $1$ in a commutative ring.
+
+  *The argument*
+
+  *Step 1.* Every nonunit $a$ belongs to some maximal ideal. By [[ring.factors.associates]], the elements of $(a)$ are exactly the multiples $ra$. If one of these were $1$, commutativity would give $ar=ra=1$, contradicting the choice of $a$. Thus $(a)$ is proper and [[ring.maximal.above]] gives a maximal ideal $M$ with
+  $$a=1a\in(a)\subseteq M.$$
+  This accounts for all elements outside $R^\times$.
+
+  *Step 2.* No unit belongs to a maximal ideal. If a unit $u$ belonged to $M$, absorption would put $1=u^{-1}u$ in $M$. Then $r=r\cdot1\in M$ for every $r\in R$, contradicting the requirement that $M$ be proper.
+
+  *Step 3.* The two parts give a disjoint union. Writing $V$ for the union of all maximal ideals, the two conclusions say
+  $$R=R^\times\cup V,\qquad R^\times\cap V=\varnothing.$$
+  In the zero ring there are no maximal ideals by [[ring.maximal.existence]], so $V$ is empty. The sole element $0=1$ is its own inverse, so the unit part still covers the ring. $\blacksquare$
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Convert membership of the identity in the principal ideal into an inverse equation.
+- atom: ring.maximal.above
+  capability: apply
+  reason: Extend the proper ideal of each nonunit to a maximal ideal.
+- atom: ring.maximal.definition
+  capability: apply
+  reason: A maximal ideal is proper, so it cannot contain $1=u^{-1}u$.
+- atom: ring.maximal.existence
+  capability: apply
+  reason: Interpret the empty union in the zero ring.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: extend
+  title: Cover the nonunits
+  output: Every nonunit $a$ belongs to some maximal ideal.
+- id: exclude
+  title: Exclude the units
+  output: No unit belongs to a maximal ideal.
+- id: membership
+  title: Combine the two conditions
+  output: The two parts give a disjoint union.
+  after:
+  - extend
+  - exclude
+hypotheses:
+- hypothesis: R is a ring with identity.
+  used_in:
+  - extend
+  - exclude
+  - membership
+- hypothesis: R is commutative.
+  used_in:
+  - extend
+  - membership
+lean:
+  path: lean/Arche/Lessons/Rings/MaximalIdeals.lean
+  declaration: Arche.Rings.MaximalIdeals.unitUnion
+  scope: Uses the two implications of nonunits to prove equality with the full set and disjointness of the
+    units and the indexed union of all maximal ideals.
+solves: x.ring.maximal.nonunits

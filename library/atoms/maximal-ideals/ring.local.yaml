@@ -7,7 +7,7 @@ gist: A local ring is a commutative ring with exactly one maximal ideal.
 body: |-
   In a ring $R$ with identity, a unit is an element with a two-sided multiplicative inverse. Write $R^\times$ for the units and $N(R)=R\setminus R^\times$ for the nonunits.
 
-  Now suppose $R$ is commutative. A maximal ideal is a proper ideal contained in no larger proper ideal. This is maximality in the sense of [[ring.chains.extremes]] for the family of proper ideals. Call $R$ **local** if it has exactly one maximal ideal. The zero ring has no proper ideal, so it fails the existence requirement.
+  Now suppose $R$ is commutative. A maximal ideal [[ring.maximal.definition]] is a proper ideal contained in no larger proper ideal. Call $R$ **local** if it has exactly one maximal ideal. The zero ring has no proper ideal, so it fails the existence requirement.
 
   For example, modulo four the units are $1$ and $3$ since each squares to $1$. The other classes, $0$ and $2$, have only even multiples. They form an ideal by subtraction and absorption. A proper ideal cannot contain either unit, so this ideal contains every proper ideal and is the unique maximal one.
 requires:
@@ -17,9 +17,9 @@ requires:
 - atom: ring.divisors.ring
   capability: read
   reason: The inverse equations use the ambient identity even when it equals zero.
-- atom: ring.chains.extremes
+- atom: ring.maximal.definition
   capability: read
-  reason: Restrict maximality to the family of proper ideals.
+  reason: Specify which ideals count when testing uniqueness in a local ring.
 source:
   path: library/evidence/local-criteria.md
   original: true

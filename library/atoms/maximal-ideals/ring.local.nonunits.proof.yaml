@@ -13,12 +13,15 @@ body: |-
 
   *Step 1.* Every proper ideal lies in $N(R)$. If a unit $u$ belonged to a proper ideal $J$, absorption would give $u^{-1}u=1\in J$. Then $r=r1\in J$ for each $r\in R$, contrary to properness. The restriction to proper ideals matters because $R$ itself contains $1$.
 
-  *Step 2.* In a local ring with maximal ideal $M$, we have $N(R)=M$. Choose $x\in N(R)$. Its multiples form the ideal $Rx$ since differences and further multiples are still multiples of $x$. If $Rx=R$, then $rx=1$ for some $r$, and commutativity would make $x$ a unit. Thus $Rx$ is proper. By the maximal ideal extension theorem, every proper ideal is contained in some maximal ideal. Uniqueness forces that ideal to be $M$, giving
+  *Step 2.* In a local ring with maximal ideal $M$, we have $N(R)=M$. Choose $x\in N(R)$. Its multiples form the ideal $Rx$ since differences and further multiples are still multiples of $x$. If $Rx=R$, then $rx=1$ for some $r$, and commutativity would make $x$ a unit. Thus $Rx$ is proper. By [[ring.maximal.above]], every proper ideal is contained in some maximal ideal. Uniqueness forces that ideal to be $M$, giving
   $$x=1x\in Rx\subseteq M.$$
   Since $M$ is proper, we also have $M\subseteq N(R)$. This proves equality.
 
   *Step 3.* If $N(R)$ is an ideal, it is the unique maximal ideal. The element $1$ is its own inverse, so $N(R)$ is proper. Every proper ideal contains only nonunits and is therefore contained in $N(R)$. Hence a strictly larger ideal would have to be the whole ring. For uniqueness, let $J$ be maximal. The inclusion $J\subseteq N(R)$ between proper ideals forces equality. This proves both existence and uniqueness. $\blacksquare$
 requires:
+- atom: ring.maximal.above
+  capability: apply
+  reason: Place the proper principal ideal of a nonunit inside the unique maximal ideal.
 - atom: ring.local
   capability: apply
   reason: Use uniqueness for the forward inclusion and maximality for the converse.

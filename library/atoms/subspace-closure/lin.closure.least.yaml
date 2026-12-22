@@ -2,6 +2,8 @@ id: lin.closure.least
 kind: statement
 cluster: subspace-closure
 status: draft
+title: Least closed subspace containing a set
+gist: Intersection gives the least closed subspace containing a set and closing twice changes nothing.
 body: |-
   Let $V$ be a vector space over a field $K$, and let $\mathcal{F}$ be a family of subspaces of $V$ such that
 
@@ -39,5 +41,8 @@ relations:
     describes the meets and joins of the family, which are not claimed here.
 - relation: specialises
   target: grp.order.closure-operator
-  reason: Part 2 is condition (C3) for the operator that statement 2 there attaches to the family. The
-    monotonicity of the operator and the correspondence with families are not claimed here.
+  reason: Part 2 is condition (C3) for the operator that statement 2 there attaches to the family. The monotonicity
+    of the operator and the correspondence with families are not claimed here.
+- target: ring.ideals.generated
+  reason: Intersections impose the same leastness requirement for ideals with specified absorption laws.
+  relation: same-idea-as

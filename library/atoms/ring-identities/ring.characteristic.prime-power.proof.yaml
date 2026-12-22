@@ -1,0 +1,59 @@
+id: ring.characteristic.prime-power.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Iterating the additive power map
+gist: Raising the previous identity to the pth power advances the iteration by one.
+body: |-
+  *The idea*
+
+  Each increase of the index multiplies the exponent by $p$. This allows the same two-term calculation at every stage, regardless of how large the exponent gets.
+
+  *The argument*
+
+  *Step 1.* The identity holds for $n=0$. Here $p^0=1$, so $(a+b)^1=a^1+b^1$ simply reads $a+b=a+b$.
+
+  *Step 2.* The identity for $n$ implies it for $n+1$. Assume the formula at $n$. Since $p^{n+1}=p^n p$, the power law and the induction hypothesis give
+  $$(a+b)^{p^{n+1}}=\big((a+b)^{p^n}\big)^p=\big(a^{p^n}+b^{p^n}\big)^p.$$
+  Apply [[ring.characteristic.additive-power]] to the two elements inside the last parentheses. We obtain
+  $$\big(a^{p^n}\big)^p+\big(b^{p^n}\big)^p=a^{p^{n+1}}+b^{p^{n+1}}.$$
+  This completes the induction. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic.additive-power
+  reason: Separate the pth powers of the two terms from the preceding stage.
+  capability: apply
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Start with the identity map
+  output: The identity holds for $n=0$.
+  after: []
+- id: s2
+  title: Apply the prime exponent once more
+  output: The identity for $n$ implies it for $n+1$.
+  after: []
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s2
+- hypothesis: Its characteristic is a prime p.
+  used_in:
+  - s2
+- hypothesis: The iteration count n is nonnegative.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.additive
+  scope: In a commutative ring of prime characteristic p, for each natural n the exponent p^n distributes over
+    a sum of two elements.
+proves: ring.characteristic.prime-power

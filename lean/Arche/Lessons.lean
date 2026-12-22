@@ -406,3 +406,4 @@ import Arche.Lessons.Rings.EvenLinear
 import Arche.Lessons.Rings.CommonGCD
 import Arche.Lessons.Rings.FactorChains
 import Arche.Lessons.Rings.SquareTower
+import Arche.Lessons.Rings.QuadraticNorm

@@ -388,9 +388,19 @@
         123
       ],
       "about": "The Gaussian integers have unique factorisation",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The Gaussian integers have unique factorisation"
+      "status": "exact",
+      "atoms": [
+        "ring.quadratic.gaussian-unique",
+        "ring.quadratic.gaussian-unique.proof",
+        "ring.quadratic.gaussian-principal"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.quadratic.gaussian-unique.proof"
+        ],
+        "note": "The Gaussian case is announced. Apply the principal ideal domain implication after the Gaussian division argument."
+      }
     },
     {
       "ticket": 457,
@@ -511,9 +521,20 @@
         125
       ],
       "about": "The norm of the integers with √−n is positive and multiplicative",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The norm of the integers with √−n is positive and multiplicative"
+      "status": "stronger",
+      "atoms": [
+        "ring.quadratic.norm",
+        "ring.quadratic.norm.proof",
+        "ring.residues.gaussian-norm",
+        "ring.euclid.norm"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.quadratic.norm.proof"
+        ],
+        "note": "Uses u = i√n for √−n. Proves the norm formula and multiplicativity for all positive n, then gives the growth inequality for z,w in place of a,b. The page assumes squarefreeness."
+      }
     },
     {
       "ticket": 459,
@@ -524,11 +545,18 @@
         126
       ],
       "about": "Division fails for this norm when n ≥ 3",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Division fails for this norm when n ≥ 3",
+      "status": "stronger",
+      "atoms": [
+        "ring.quadratic.obstruction",
+        "ring.quadratic.obstruction.proof",
+        "ring.quadratic.division"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.quadratic.obstruction.proof"
+        ],
+        "note": "Uses u for √−n. Keeps divisor 2, dividend 1+u and coefficients x,y of q. The lower bound 1+n works for all n ≥ 3 without squarefreeness."
       }
     },
     {
@@ -540,11 +568,22 @@
         126
       ],
       "about": "Division holds for n = 1 and n = 2 by rounding to the nearest lattice point (Figure 5.1)",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Division holds for n = 1 and n = 2 by rounding to the nearest lattice point (Figure 5.1)",
+      "status": "exact",
+      "atoms": [
+        "ring.quadratic.division",
+        "ring.quadratic.division.proof",
+        "ring.quadratic.lattice",
+        "ring.quadratic.lattice.proof",
+        "ring.quadratic.norm",
+        "ring.quadratic.obstruction"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.quadratic.lattice.proof",
+          "ring.quadratic.division.proof"
+        ],
+        "note": "Uses u for √−n and z=s+tu for b/a. Lower left indices j,k replace x,y. Translate the cell by −j−ku. The point (1+u)/2 becomes its centre and x,y are now rounded coordinates. Same bound (1+n)/4 and scaling by |a|². The result for 1,2 needs no squarefreeness test. The division statement uses x,y for norm coordinates to reserve a,b for divisor and dividend."
       }
     },
     {
@@ -712,13 +751,21 @@
         128
       ],
       "about": "The Gaussian integers are a principal ideal domain",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.euclid.generator"
+        "ring.quadratic.gaussian-principal",
+        "ring.quadratic.gaussian-principal.proof",
+        "ring.euclid.generator",
+        "ring.euclid.generator.proof",
+        "ring.quadratic.division",
+        "ring.residues.gaussian-norm"
       ],
-      "gap": "The general theorem is there; the Gaussian norm is not.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.quadratic.gaussian-principal.proof"
+        ],
+        "note": "Specialises n=1, retaining a,b and a²+b². Uses the least-norm ideal generator and names the zero ideal separately."
       }
     },
     {

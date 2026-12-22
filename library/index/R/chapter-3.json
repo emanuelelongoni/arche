@@ -94,11 +94,13 @@
         73
       ],
       "about": "The names for special ring homomorphisms, repeated.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.maps.kinds",
+        "ring.maps.epic",
         "grp.homs.kinds-of-homomorphism"
       ],
-      "gap": "Held for groups only."
+      "note": "Use surjective for the elementary convention. Categorical epimorphisms need not be surjective."
     },
     {
       "ticket": 427,
@@ -712,12 +714,12 @@
         83
       ],
       "about": "Sending a rational to its scalar matrix is a ring map.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "x.ring.maps.scalar",
         "grp.linear.centre-of-gl"
       ],
-      "gap": "The embedding of nonzero scalars is held for the groups.",
-      "task": "none"
+      "task": "set"
     },
     {
       "ticket": 422,
@@ -728,16 +730,20 @@
         83
       ],
       "about": "Is the trace a ring map?",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "x.ring.maps.trace",
         "grp.extensions.elementary-trace-identities"
       ],
-      "gap": "Linearity of the trace is held. The failure on products and on 1 is missing.",
+      "task": "set",
+      "note": "The real case is explicit in the general field test. No printed answer is supplied.",
       "print": {
-        "fault": "reported",
-        "note": "No answer is printed. It is not a ring map for n at least 2, and for n=1 it is the identity map."
-      },
-      "task": "none"
+        "fault": "misprint",
+        "note": "The question prints “Is the map … is a ring map?” with a second “is”. Drop the second verb. The absence of a printed answer is not a fault.",
+        "corrected": [
+          "x.ring.maps.trace"
+        ]
+      }
     },
     {
       "ticket": 422,
@@ -748,14 +754,19 @@
         83
       ],
       "about": "Is the determinant a ring map?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Is the determinant a ring map?",
+      "status": "stronger",
+      "atoms": [
+        "x.ring.maps.determinant"
+      ],
+      "task": "set",
+      "note": "The determinant question occurs twice. One problem covers arbitrary fields and explicitly includes the reals. The missing printed answer is not a fault.",
       "print": {
-        "fault": "reported",
-        "note": "No answer is printed. It is not additive for n at least 2, and for n=1 it is the identity map. The question repeats Exercise 1.12."
-      },
-      "task": "none"
+        "fault": "misprint",
+        "note": "The question prints “Is the map … is a ring map?” with a second “is”. Drop the second verb. The absence of a printed answer is not a fault.",
+        "corrected": [
+          "x.ring.maps.determinant"
+        ]
+      }
     },
     {
       "ticket": 422,
@@ -766,18 +777,22 @@
         83
       ],
       "about": "The inverse of a ring isomorphism is a ring isomorphism.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.maps.inverse",
+        "ring.maps.inverse",
         "grp.homs.inverse-of-isomorphism"
       ],
-      "gap": "Held for groups.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           83,
           83
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maps.inverse.solution"
+        ]
       }
     },
     {
@@ -877,20 +892,29 @@
         84
       ],
       "about": "A ring map sends units to units and inverses to inverses.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A ring map sends units to units and inverses to inverses.",
-      "print": {
-        "fault": "reported",
-        "note": "The answer checks only the product in one order. In a noncommutative ring the other order is needed too, and follows in the same way."
-      },
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maps.units",
+        "ring.maps.units"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           84,
           84
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maps.units.solution"
+        ]
+      },
+      "print": {
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "Only σ(a)σ(a⁻¹) = 1 is computed. For arbitrary rings also check σ(a⁻¹)σ(a) = 1, using a⁻¹a = 1 as on p. 28.",
+        "corrected": [
+          "x.ring.maps.units.solution"
+        ]
       }
     },
     {
@@ -928,16 +952,20 @@
         85
       ],
       "about": "The polynomial rings over the integers and over the reals are not isomorphic.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The polynomial rings over the integers and over the reals are not isomorphic.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maps.polynomial-rings"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           85,
           85
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maps.polynomial-rings.solution"
+        ]
       }
     },
     {

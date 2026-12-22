@@ -1,0 +1,20 @@
+id: ring.maps.units
+kind: statement
+cluster: ring-maps
+status: draft
+title: Images of units
+gist: A ring map sends units to units and their inverses to the corresponding inverses.
+body: Let $f:R\to S$ be a ring map [[ring.forced.map]] and $u$ a unit [[grp.foundations.invertible-element]]
+  of $R$, with two-sided inverse $u^{-1}$. Then $f(u)$ is a unit of $S$ and $f(u)^{-1}=f(u^{-1})$. Neither
+  ring need be commutative.
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Require the image of the source identity to act on all of the target.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Use two-sided multiplicative inverses.

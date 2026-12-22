@@ -1,0 +1,58 @@
+id: x.ring.maps.inverse.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Undoing an isomorphism
+gist: Preimages of two elements give preimages of their sum and product.
+body: |-
+  *Answer*
+
+  The inverse function is a bijective ring map from $S$ to $R$.
+
+  *The argument*
+
+  *Step 1.* The inverse preserves sums and products. We must check two operations and the identity. For the operations, the difficulty is that $f$ acts on $R$ while the given inputs lie in $S$. To bring them back to $R$, write $s=f(a)$ and $t=f(b)$, possible by surjectivity. Since $f^{-1}(f(x))=x$, the laws of [[ring.forced.map]] give
+  $$f^{-1}(s+t)=f^{-1}(f(a+b))=a+b=f^{-1}(s)+f^{-1}(t),$$
+  $$f^{-1}(st)=f^{-1}(f(ab))=ab=f^{-1}(s)f^{-1}(t).$$
+
+  *Step 2.* The inverse is a ring isomorphism. From $f(1_R)=1_S$ we get $f^{-1}(1_S)=1_R$. All three conditions hold and the inverse of a bijection is bijective, as required by [[ring.maps.kinds]]. $\blacksquare$
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Pull both target operations back through the map.
+- atom: ring.maps.kinds
+  capability: read
+  reason: Combine the ring map laws with bijectivity.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose preimages
+  output: The inverse preserves sums and products.
+  after: []
+- id: s2
+  title: Recover unity
+  output: The inverse is a ring isomorphism.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The map is a bijective ring homomorphism.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RingMapTests.lean
+  declaration: Arche.RingMapTests.inverse
+  scope: The inverse construction supplies a ring map with both inverse equations and bijectivity.
+solves: x.ring.maps.inverse
+relations:
+- target: ring.maps.inverse
+  relation: illuminates
+  reason: This exercise establishes the inverse theorem by lifting the two inputs.

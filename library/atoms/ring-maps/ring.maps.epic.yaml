@@ -1,0 +1,27 @@
+id: ring.maps.epic
+kind: statement
+cluster: ring-maps
+status: draft
+title: An epimorphism that misses rational numbers
+gist: The inclusion of the integers in the rationals is epic among unital rings but is not surjective.
+body: Consider rings with identity and ring maps [[ring.forced.map]]. The ordinary inclusion $j:\mathbb Z\to\mathbb
+  Q$ [[ring.forced.rationals]] is an epimorphism in the categorical sense [[cat.cancel.epi]]. That is, for
+  any ring $T$ and ring maps $f,g:\mathbb Q\to T$, if $f\circ j=g\circ j$ then $f=g$. Yet $j$ is not surjective
+  [[ring.maps.kinds]].
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Fix the morphisms and keep the target identity.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Use the usual integer inclusion and rational fractions.
+- atom: cat.cancel.epi
+  capability: read
+  reason: Test right cancellation against every target ring.
+- atom: ring.maps.kinds
+  capability: read
+  reason: Compare this assertion with the condition on the range.

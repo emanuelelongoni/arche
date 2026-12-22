@@ -27,9 +27,9 @@ passage carries the link.
 <!-- table -->
 | Chapter | Entries | Exact | Stronger | Partial | Missing | Exercise parts that a problem atom sets | Questions to the reader that a problem atom sets | Printed proofs held by the same route | Printed answers held by the same route | Closest match has a linked Lean certificate | Closest match has Lean named only in a comment | Faults in print |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [1. Ring operations and subrings](chapter-1.md) | 157 | 123 | 26 | 5 | 3 | 35 of 37 | 0 of 0 | 31 of 34 | 28 of 30 | 113 of 157 | 9 of 157 | 38 |
+| [1. Ring operations and subrings](chapter-1.md) | 157 | 132 | 24 | 1 | 0 | 37 of 37 | 0 of 0 | 34 of 36 | 28 of 30 | 121 of 157 | 7 of 157 | 37 |
 | [2. Ideals and quotients](chapter-2.md) | 133 | 122 | 11 | 0 | 0 | 38 of 38 | 1 of 1 | 49 of 51 | 33 of 38 | 114 of 133 | 1 of 133 | 48 |
-| [3. Ring maps and congruences](chapter-3.md) | 60 | 26 | 3 | 18 | 13 | 12 of 27 | 0 of 0 | 5 of 13 | 9 of 15 | 32 of 60 | 0 of 60 | 16 |
+| [3. Ring maps and congruences](chapter-3.md) | 60 | 30 | 6 | 14 | 10 | 18 of 27 | 0 of 0 | 5 of 13 | 12 of 17 | 38 of 60 | 0 of 60 | 16 |
 | [4. Domains and fractions](chapter-4.md) | 101 | 10 | 4 | 34 | 53 | 0 of 30 | 0 of 0 | 4 of 12 | 0 of 8 | 24 of 101 | 8 of 101 | 34 |
 | [5. Factorisation and Euclidean norms](chapter-5.md) | 81 | 3 | 1 | 17 | 60 | 0 of 18 | 0 of 0 | 3 of 14 | 0 of 2 | 4 of 81 | 1 of 81 | 29 |
 | [6. Polynomials](chapter-6.md) | 149 | 15 | 1 | 48 | 85 | 0 of 35 | 0 of 0 | 5 of 33 | 0 of 3 | 28 of 149 | 3 of 149 | 55 |
@@ -37,7 +37,7 @@ passage carries the link.
 | [Appendix A. Background](chapter-A.md) | 29 | 23 | 2 | 3 | 1 | 0 of 0 | 0 of 0 | 4 of 7 | 0 of 0 | 11 of 29 | 0 of 29 | 4 |
 | [Appendix B. Ordered sets](chapter-B.md) | 67 | 57 | 4 | 5 | 1 | 18 of 20 | 0 of 0 | 15 of 15 | 0 of 0 | 2 of 67 | 2 of 67 | 17 |
 | [Front and back matter](chapter-F.md) | 7 | 0 | 0 | 6 | 1 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
-| **Whole book** | 836 | 386 | 55 | 140 | 255 | 104 of 217 | 1 of 1 | 119 of 184 | 72 of 98 | 336 of 836 | 24 of 836 | 255 |
+| **Whole book** | 836 | 399 | 56 | 132 | 249 | 112 of 217 | 1 of 1 | 122 of 186 | 75 of 100 | 350 of 836 | 22 of 836 | 254 |
 <!-- /table -->
 
 ## Conventions

@@ -1696,13 +1696,19 @@
         28
       ],
       "about": "A group homomorphism preserves the identity by cancellation; for ring maps this argument fails, so the condition is imposed.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.maps.identity",
+        "ring.maps.false-identity",
+        "ring.maps.corner-map",
         "ring.forced.map"
       ],
-      "gap": "The condition is in the definition. The reason for it is missing.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.maps.identity.proof",
+          "ring.maps.false-identity.witness"
+        ]
       }
     },
     {
@@ -1728,11 +1734,13 @@
         28
       ],
       "about": "Epimorphism, monomorphism, embedding, isomorphism, endomorphism and automorphism of rings.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.maps.kinds",
+        "ring.maps.epic",
         "grp.homs.kinds-of-homomorphism"
       ],
-      "gap": "Held for groups only. Surjective and epimorphism must be kept apart: the inclusion of the integers in the rationals is an epimorphism of rings in the sense of category theory and is not surjective."
+      "note": "Use surjective for the elementary convention. Categorical epimorphisms need not be surjective."
     },
     {
       "ticket": 422,
@@ -1743,9 +1751,16 @@
         28
       ],
       "about": "A ring map sends units to units and inverses to inverses.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A ring map sends units to units and inverses to inverses."
+      "status": "exact",
+      "atoms": [
+        "ring.maps.units"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.maps.units.proof"
+        ]
+      }
     },
     {
       "ticket": 422,
@@ -1756,9 +1771,11 @@
         28
       ],
       "about": "The zero map between nonzero rings is not a ring homomorphism.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The zero map between nonzero rings is not a ring homomorphism."
+      "status": "exact",
+      "atoms": [
+        "ring.maps.false-identity",
+        "ring.maps.false-identity.witness"
+      ]
     },
     {
       "ticket": 419,
@@ -1832,11 +1849,12 @@
         29
       ],
       "about": "Evaluation at an element of a field is a ring homomorphism on polynomials.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.maps.evaluation",
+        "geo.vanish.substitution",
         "ring.reduction.root"
-      ],
-      "gap": "Evaluation is defined. That it is a ring homomorphism is missing."
+      ]
     },
     {
       "ticket": 422,
@@ -1861,12 +1879,12 @@
         29
       ],
       "about": "The kernel of evaluation at a is the set of polynomials with root a.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.maps.evaluation",
         "ring.reduction.root",
         "ring.forced.kernel"
-      ],
-      "gap": "The two notions are held but not connected."
+      ]
     },
     {
       "ticket": 422,
@@ -1877,12 +1895,17 @@
         29
       ],
       "about": "A ring homomorphism is injective exactly when its kernel is zero.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.maps.injective",
         "grp.homs.injective-iff-trivial-kernel"
       ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.maps.injective.proof"
+        ],
+        "note": "The proof is deferred to the exercise on p. 37."
       }
     },
     {
@@ -2932,14 +2955,12 @@
         37
       ],
       "about": "Is the determinant a ring homomorphism?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Is the determinant a ring homomorphism?",
-      "print": {
-        "fault": "reported",
-        "note": "No answer is printed. It is not additive for n at least 2, but for n=1 it is the identity map and is a ring homomorphism."
-      },
-      "task": "none"
+      "status": "exact",
+      "atoms": [
+        "x.ring.maps.determinant"
+      ],
+      "task": "set",
+      "note": "The determinant question occurs twice. One problem covers arbitrary fields and explicitly includes the reals. The missing printed answer is not a fault."
     },
     {
       "ticket": 422,
@@ -2950,12 +2971,14 @@
         37
       ],
       "about": "A ring homomorphism is injective exactly when its kernel is zero.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "x.ring.maps.injective",
+        "ring.maps.injective",
         "grp.homs.injective-iff-trivial-kernel",
         "x.grp.homs.homomorphisms.05"
       ],
-      "task": "part",
+      "task": "set",
       "answer": {
         "pdf": [
           37,
@@ -2963,8 +2986,7 @@
         ],
         "compare": "same",
         "atoms": [
-          "grp.homs.injective-iff-trivial-kernel",
-          "x.grp.homs.homomorphisms.05"
+          "x.ring.maps.injective.solution"
         ]
       }
     },

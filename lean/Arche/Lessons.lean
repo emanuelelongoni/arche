@@ -399,3 +399,4 @@ import Arche.Lessons.Rings.ZeroOperators
 import Arche.Lessons.Rings.MixedTriangles
 import Arche.Lessons.Rings.UnitMultiples
 import Arche.Lessons.Rings.IntervalDivisors
+import Arche.Lessons.Rings.RingMapTests

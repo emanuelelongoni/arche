@@ -1,0 +1,100 @@
+id: ring.euclid.side-degree.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Why lower terms cannot change the norm
+gist: The sum bound applied first to the polynomial and then to its leading term forces their norms to agree.
+body: |-
+  *The idea*
+
+  Write a polynomial as its leading monomial plus a shorter polynomial. A bound for the sum gives only an upper estimate. To prevent a drop in norm, solve for the leading monomial and apply the same bound to the difference.
+
+  *The argument*
+
+  *Step 1.* The norms $\delta(z^n)$ increase strictly. Every power is nonzero by [[ring.forced.domain]]. Each properly divides the next, since $z^n=z^{n+1}b$ would imply $z^n(1-zb)=0$, making $z$ a unit contrary to [[ring.euclid.side]]. By [[ring.euclid.proper]], $\delta(z^n)<\delta(z^{n+1})$.
+
+  *Step 2.* For $p=cX^n+h$ with $c\ne0$, the term $t=cz^n$ has norm $\delta(z^n)$. By [[ring.euclid.unit-field]], $c$ is a unit. Thus $t$ and $z^n$ divide each other, giving equal norms by [[ring.euclid.associates]]. If $h=0$ we are done, including degree zero. Otherwise $\deg h<n$ by [[ring.content.polynomials]], and [[ring.euclid.side-independent]] ensures that $p(z)$ and $h(z)$ are nonzero.
+
+  *Step 3.* We have $\delta(p(z))=\delta(t)$. Induct on degree. In the remaining case let $v=h(z)$. By induction and strict increase,
+    $$\delta(v)=\delta(z^{\deg h})<\delta(z^n)=\delta(t).$$
+    Apply [[ring.euclid.sum-bound]] to $p(z)=t+v$ and $t=p(z)-v$. Since $v$ and $-v$ divide each other, their norms agree by [[ring.euclid.associates]]. Thus
+    $$\delta(p(z))\le\delta(t),\qquad \delta(t)\le\max\{\delta(p(z)),\delta(v)\}.$$
+    The second maximum cannot be supplied by $\delta(v)$, so equality follows. $\blacksquare$
+requires:
+- atom: ring.euclid.associates
+  capability: apply
+  reason: Remove the unit leading coefficient and change the sign of a remainder without changing either norm.
+- atom: ring.euclid.proper
+  capability: apply
+  reason: Compare two successive powers of the nonunit side divisor.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use nonvanishing of powers to cancel in the reverse divisibility equation.
+- atom: ring.euclid.side
+  capability: apply
+  reason: Exclude an inverse for the chosen variable.
+- atom: ring.euclid.unit-field
+  capability: apply
+  reason: Remove the leading coefficient without changing divisibility.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Separate the term at the highest nonzero exponent.
+- atom: ring.euclid.side-independent
+  capability: apply
+  reason: Exclude a zero value for each nonzero polynomial.
+- atom: ring.euclid.sum-bound
+  capability: apply
+  reason: Control the sum and then the recovered leading monomial.
+- atom: tech.induct-along-a-well-ordering
+  capability: apply
+  reason: Apply the degree induction to the polynomial remaining after removing its leading term.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.side-degree
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Separate the powers
+  output: The norms $\delta(z^n)$ increase strictly.
+- id: s2
+  title: Leading term
+  output: For $p=cX^n+h$ with $c\ne0$, the term $t=cz^n$ has norm $\delta(z^n)$.
+- id: s3
+  title: Both bounds
+  output: We have $\delta(p(z))=\delta(t)$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ring and norm form a Euclidean pair.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The element z is a universal side divisor.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Division is unique for the given norm.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The polynomial is nonzero.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/DivisionClassification.lean
+  declaration: Arche.Division.shape
+  scope: Induct on degree with eraseLead, handling a zero tail first and comparing the two norms in both directions.
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Apply the degree induction to the polynomial remaining after removing its leading term.
+  span:
+  - s2
+  - s3

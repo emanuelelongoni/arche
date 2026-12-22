@@ -1,0 +1,47 @@
+id: ring.euclid.false-real.witness
+kind: witness
+cluster: ring-euclid
+status: draft
+title: A series domain separating the two conditions
+gist: Nonnegative Hahn orders give real division on a domain where the positive-order ideal rules out
+  all natural-valued pairs.
+body: |-
+  *The example*
+
+  Take the Hahn series ring $V$ of [[ring.euclid.hahn]] with rational coefficients and nonnegative rational exponents. The order $v$ of a nonzero series is its smallest exponent.
+
+  *The argument*
+
+  *Step 1.* The proposed hypothesis holds. By [[ring.euclid.hahn]], $V$ is an integral domain and $(V,v)$ is a real-valued Euclidean pair. When the nonzero dividend has smaller order it serves as remainder, and otherwise division is exact, including for dividend $0$.
+
+  *Step 2.* The proposed conclusion fails on this domain. The same theorem [[ring.euclid.hahn]] supplies a nonprincipal maximal ideal, consisting of zero and the series of positive order, and excludes every natural-valued Euclidean pair. Thus this domain satisfies the premise and violates the conclusion. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 14
+  last: 14
+references: []
+requires:
+- atom: ring.euclid.hahn
+  capability: apply
+  reason: Exhibit a domain satisfying real division and failing the natural-valued existence claim.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Real values
+  output: The proposed hypothesis holds.
+  after: []
+- id: s2
+  title: Natural values
+  output: The proposed conclusion fails on this domain.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.counterexample
+  scope: The concrete domain has a real pair, a maximal nonprincipal ideal and no natural-valued pair.
+refutes: ring.euclid.false-real

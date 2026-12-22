@@ -1,0 +1,55 @@
+id: x.ring.gauss.below.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: Solution to The prime below a Gaussian prime
+gist: On an axis the required prime is the absolute value of the nonzero coordinate. Elsewhere it is the norm.
+body: |-
+  *Answer*
+
+  Exactly one positive prime is divisible by $z$. On an axis take the absolute value of the nonzero coordinate. Off the axes take $N(z)$.
+
+  *The argument*
+
+  *Step 1.* A prime multiple exists in both cases. On an axis [[ring.gauss.axes]] makes $z$ an associate of a positive prime, so $z$ divides that prime. Off the axes [[ring.gauss.off-axis]] makes $N(z)$ prime, and the identity $N(z)=z\bar z$ from [[ring.gauss.language]] exhibits divisibility.
+
+  *Step 2.* Two different prime multiples would make $z$ a unit. Indeed, for distinct positive primes $p,q$, [[ring.divisibility.coprime]] gives integers $a,b$ with $ap+bq=1$. If $z$ divided both primes, it would therefore divide $1$, contradicting Gaussian primality. $\blacksquare$
+requires:
+- atom: ring.divisibility.coprime
+  capability: apply
+  reason: Express the identity as a combination of two distinct positive primes.
+- atom: ring.gauss.axes
+  capability: apply
+  reason: Choose the positive representative of the axis prime.
+- atom: ring.gauss.off-axis
+  capability: apply
+  reason: Use the prime norm as a multiple away from the axes.
+- atom: ring.gauss.language
+  capability: read
+  reason: Exhibit the conjugate as the cofactor of the norm.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+solves: x.ring.gauss.below
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose the multiple
+  output: A prime multiple exists in both cases.
+- id: s2
+  title: Exclude a second prime
+  output: Two different prime multiples would make $z$ a unit.
+hypotheses:
+- hypothesis: The Gaussian integer is prime.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianAxes.lean
+  declaration: Arche.Gauss.onePrime
+  scope: Existence and uniqueness over positive natural primes.

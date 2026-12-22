@@ -6,12 +6,30 @@ title: What makes factorisation unique?
 gist: A domain has unique factorisation precisely when it has factorisations and gcds, or equivalently factorisations
   and prime irreducibles.
 body: |-
-  Let $R$ be an integral domain. Say it has factorisations if each nonzero nonunit is a finite product of irreducibles up to a unit. A gcd of $a,b$ is a common divisor divisible by every common divisor. In a gcd domain each pair has a gcd. Then the following are equivalent.
+  Let $R$ be an integral domain [[ring.forced.domain]]. Having factorisations [[ring.factors.decomposition]] means that every nonzero nonunit is a finite product of irreducibles. In a gcd domain [[ring.gcd.domains]] each pair has a gcd [[ring.gcd.extrema]]. Then the following are equivalent.
 
   * (a) $R$ is a unique factorisation domain in the sense of [[ring.content.unique]]. Every nonzero nonunit factors, and the factors are unique up to order and associates.
   * (b) $R$ has factorisations and is a gcd domain.
-  * (c) $R$ has factorisations and every irreducible is prime.
+  * (c) $R$ has factorisations and every irreducible is prime in the sense of [[ring.content.criteria]]. This last test says that $R$ is an IPD [[ring.gcd.ipd]], since the converse holds in every domain by [[ring.factors.prime-is-irreducible]].
 requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Specify the divisibility comparison that defines a gcd.
+- atom: ring.gcd.domains
+  capability: read
+  reason: Require existence of a gcd for every pair.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Separate existence of products from their essential uniqueness.
+- atom: ring.forced.domain
+  capability: read
+  reason: Assume cancellation by nonzero factors throughout.
+- atom: ring.factors.prime-is-irreducible
+  capability: apply
+  reason: Supply the reverse implication from nonzero primality to irreducibility.
+- atom: ring.gcd.ipd
+  capability: read
+  reason: Interpret the equality of the two classes in the third condition.
 - atom: ring.content.unique
   capability: read
   reason: Include existence as well as comparison of factorisations.

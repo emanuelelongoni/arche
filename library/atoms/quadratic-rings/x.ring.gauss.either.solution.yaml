@@ -1,0 +1,66 @@
+id: x.ring.gauss.either.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: Solution to Two possibilities for a positive prime
+gist: A Gaussian prime divisor of a split integer prime has the required norm.
+body: |-
+  *Answer*
+
+  If $p$ stays prime, the first possibility holds. Otherwise choose a Gaussian prime divisor $z$ of $p$. Then $p=N(z)=z\bar z$.
+
+  *The argument*
+
+  *Step 1.* A prime divisor with nonunit cofactor exists in the split case. Since $N(p)=p^2>1$ by [[ring.gauss.language]], the Gaussian unique factorisation theorem [[ring.quadratic.gaussian-unique]] gives an irreducible divisor $z$ by [[ring.content.unique]]. It is prime by [[ring.content.ufd]]. In $p=zb$, a unit $b$ would make $p$ prime by [[ring.gauss.unit-prime]], contrary to this case.
+
+  *Step 2.* The chosen factor has norm $p$. By [[ring.residues.gaussian-norm]], $N(z)N(b)=p^2$, with both norms greater than $1$. By [[ring.divisibility.positive-factors]], $p$ divides one norm. Write that norm as $pk$. Cancelling $p$ leaves the prime $p$ equal to $k$ times the other norm, so $k=1$ and both norms equal $p$. Hence $p=z\bar z$. $\blacksquare$
+requires:
+- atom: ring.quadratic.gaussian-unique
+  capability: apply
+  reason: Ensure there is at least one irreducible Gaussian factor of the nonzero nonunit.
+- atom: ring.gauss.language
+  capability: read
+  reason: Check that the positive prime has norm above the unit threshold.
+- atom: ring.content.unique
+  capability: apply
+  reason: Choose an irreducible divisor of the integer in the Gaussian ring.
+- atom: ring.content.ufd
+  capability: apply
+  reason: Recognise that divisor as a prime in the larger ring.
+- atom: ring.gauss.unit-prime
+  capability: apply
+  reason: Exclude a unit as the remaining factor.
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Take norms of the chosen factorisation of the positive prime.
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: Split the two copies of the input prime between the two norms.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+solves: x.ring.gauss.either
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose a prime divisor
+  output: A prime divisor with nonunit cofactor exists in the split case.
+- id: s2
+  title: Determine both norms
+  output: The chosen factor has norm $p$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The integer input is a positive prime.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianSplitting.lean
+  declaration: Arche.Gauss.alternatives
+  scope: The alternatives declaration uses QuadraticNorm.unique to obtain a prime witness with the required norm.

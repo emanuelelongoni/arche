@@ -1,0 +1,16 @@
+id: ring.gauss.alternative
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: A prime or the norm of a prime
+gist: Every positive prime either remains Gaussian prime or equals the norm of a Gaussian prime.
+body: Let $p$ be an integer prime of [[ring.gauss.language]]. Either $p$ is Gaussian prime or there is a Gaussian
+  prime $z$ such that $p=N(z)=z\bar z$.
+requires:
+- atom: ring.gauss.language
+  capability: read
+  reason: Require primality of the Gaussian element whose norm is used.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []

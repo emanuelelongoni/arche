@@ -1,0 +1,46 @@
+id: ring.euclid.side-minimum.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: What can lie below the minimum?
+gist: Division leaves a remainder too small to be another nonzero nonunit.
+body: |-
+  *The idea*
+
+  The minimum is taken over only part of the ring. Below it a nonzero remainder still has somewhere to lie, namely among the units.
+
+  *The argument*
+
+  *Step 1.* Every dividend admits a remainder in $U_0$. By [[ring.euclid.norm]], write $b=qz+r$. If $r=0$ it is allowed. Otherwise $\delta(r)<\delta(z)$, whereas a nonunit would satisfy $\delta(z)\le\delta(r)$. Thus $r$ must be a unit. Since $z$ itself is a nonzero nonunit, [[ring.euclid.side]] applies. $\blacksquare$
+requires:
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Force each nonzero remainder below the chosen norm.
+- atom: ring.euclid.side
+  capability: apply
+  reason: Read the remaining two possibilities as the required property.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.side-minimum
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Divide by the minimiser
+  output: Every dividend admits a remainder in $U_0$.
+hypotheses:
+- hypothesis: Division is governed by the given norm.
+  used_in:
+  - s1
+- hypothesis: The divisor minimises that norm among nonzero nonunits.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/UniqueDivision.lean
+  declaration: Arche.Division.least
+  scope: Split off zero before applying the lower bound on nonzero nonunits.

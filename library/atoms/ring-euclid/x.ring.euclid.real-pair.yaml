@@ -1,0 +1,36 @@
+id: x.ring.euclid.real-pair
+kind: problem
+cluster: ring-euclid
+status: draft
+title: Changing the set of values
+gist: Decide whether the choice between real and natural values changes which rings admit Euclidean division.
+body: Let $R$ be an integral domain [[ring.forced.domain]]. Is the existence of a real-valued Euclidean
+  pair [[ring.euclid.real-pair]] on $R$ equivalent to the existence of a Euclidean pair [[ring.euclid.norm]]
+  with natural values? Prove or refute each implication. Does the answer change if the second function
+  is allowed to take arbitrary integer values, with the same two tests?
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 43
+  last: 43
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Keep the ring fixed when varying the ordered set of values.
+- atom: ring.euclid.real-pair
+  capability: read
+  reason: Allow unrestricted real values in the first existence question.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Use natural numbers including zero in the second question.
+exercises:
+- atom: ring.euclid.hahn
+  capability: apply
+- atom: ring.euclid.rounding
+  capability: apply
+- atom: ring.euclid.discretise
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

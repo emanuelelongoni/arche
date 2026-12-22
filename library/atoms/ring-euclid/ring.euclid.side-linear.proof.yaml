@@ -1,0 +1,62 @@
+id: ring.euclid.side-linear.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Divide the indeterminate
+gist: The indeterminate differs from every constant by a polynomial of degree one, so a nonconstant divisor of that
+  difference must be linear.
+body: |-
+  *The idea*
+
+  The polynomial $X$ is the simplest test dividend. Subtracting a constant remainder still leaves degree $1$, so any nonconstant factor of that difference must itself be linear. Conversely, division by a linear polynomial can leave at most a constant.
+
+  *The argument*
+
+  *Step 1.* A universal side divisor $p$ has degree $1$. By [[ring.content.units]] a unit polynomial is a constant whose coefficient is a unit. Over a field these are exactly the nonzero constants, since every nonzero coefficient has an inverse. Thus $p$, being neither zero nor a unit, is nonconstant. By [[ring.euclid.side]], $X=qp+c$ for a constant $c$. Since $X-c$ is nonzero, $q\ne0$ and degree addition in [[ring.content.polynomials]] gives $1=\deg q+\deg p$. Hence $\deg p=1$.
+
+  *Step 2.* Every linear polynomial works. For $\deg p=1$, the quoted polynomial division algorithm over a field gives zero remainder or a remainder of degree below $1$. Every nonzero such remainder is constant and invertible by [[ring.content.units]], while the positive degree of $p$ excludes both zero and all units. Thus $p$ satisfies [[ring.euclid.side]]. $\blacksquare$
+requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Bound the degrees of the factors of the linear difference.
+- atom: ring.euclid.side
+  capability: apply
+  reason: Obtain a constant remainder on dividing the indeterminate.
+- atom: ring.content.units
+  capability: apply
+  reason: Interpret the unit remainder as a nonzero constant before comparing degrees.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.side-linear
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Degree bound
+  output: A universal side divisor $p$ has degree $1$.
+- id: s2
+  title: Constant remainder
+  output: Every linear polynomial works.
+hypotheses:
+- hypothesis: Coefficients form a field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The divisor allows unit or zero remainders in the forward implication.
+  used_in:
+  - s1
+- hypothesis: The divisor has degree one in the reverse implication.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/SideDivisors.lean
+  declaration: Arche.Division.linear
+  scope: Test X and bound the degree of the product. For the converse use polynomial remainder division over a field.
+annotations:
+  quoted:
+  - Division by a nonzero polynomial over a field gives zero or a remainder of smaller degree.

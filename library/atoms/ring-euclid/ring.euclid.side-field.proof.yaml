@@ -1,0 +1,43 @@
+id: ring.euclid.side-field.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: No eligible divisor
+gist: The defining exclusions remove zero and every nonzero element of a field.
+body: |-
+  *The idea*
+
+  The remainder condition only matters after finding a nonzero nonunit. A field supplies no such element.
+
+  *The argument*
+
+  *Step 1.* Every element fails an eligibility condition. Zero is excluded by [[ring.euclid.side]]. For $x\ne0$, [[ring.witt.field]] supplies $x^{-1}$, so $x$ is excluded as a unit. $\blacksquare$
+requires:
+- atom: ring.euclid.side
+  capability: apply
+  reason: Exclude zero and invertible elements before testing division.
+- atom: ring.witt.field
+  capability: apply
+  reason: Supply the inverse for an arbitrary nonzero candidate.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.side-field
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exhaust the field
+  output: Every element fails an eligibility condition.
+hypotheses:
+- hypothesis: The ring is a field.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/SideDivisors.lean
+  declaration: Arche.Division.fields
+  scope: Apply the nonzero unit criterion in a field.

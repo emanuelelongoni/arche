@@ -1,0 +1,16 @@
+id: ring.gauss.fermat
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: Odd primes that are sums of two squares
+gist: An odd prime is a sum of two integer squares exactly when it is one modulo four.
+body: Let $p$ be an odd positive prime as in [[ring.divisibility.positive-factors]]. Then $p=x^2+y^2$ for some integers
+  $x,y$ if and only if $p\equiv1\pmod4$. Such primes are called Pythagorean primes.
+requires:
+- atom: ring.divisibility.positive-factors
+  capability: read
+  reason: Impose ordinary primality before the congruence test.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []

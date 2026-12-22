@@ -1,0 +1,71 @@
+id: ring.reduction.quadratic.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Why the root test works in degree two
+gist: A nontrivial factorisation of a quadratic must have two linear factors, and a root gives such a factorisation.
+body: |-
+  *The idea*
+
+  A root produces a linear factor. The special feature of degree two is the converse. There is no room to split the degree between two nonconstant factors without getting a linear factor, and a linear equation can always be solved over a field.
+
+  *The argument*
+
+  *Step 1.* If $f$ is reducible, it has a root in the coefficient field. A polynomial of degree two is nonzero and, by [[ring.content.units]], cannot be a unit since only constants are invertible. Thus if it is reducible we can write $f=gh$ with both factors nonunits by [[ring.content.criteria]]. Neither factor is zero, and a nonzero constant would be a unit. Their positive degrees add to $2$ by [[ring.content.polynomials]], so each has degree $1$. Write $g=uX+v$ with $u\ne0$. At $a=-v/u$ we have
+
+  $$g(a)=u(-v/u)+v=0,$$
+
+  so $f(a)=g(a)h(a)=0$. This is a root by [[ring.reduction.root]].
+
+  *Step 2.* If $f(a)=0$, then $f$ is reducible. By the quoted division algorithm,
+
+  $$f=(X-a)g+r$$
+
+  with $r$ constant. Substitution gives $r=f(a)=0$. Since degrees add, $2=1+\deg g$, so both factors have degree $1$. Neither can be a unit, since multiplying by a nonzero polynomial cannot lower the degree to zero. This factorisation rules out irreducibility. $\blacksquare$
+requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude an invertible quadratic before applying the factorisation test for irreducibility.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Unpack reducibility as a product of nonunits.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Force both degrees to equal one and exclude units of positive degree.
+- atom: ring.reduction.root
+  capability: apply
+  reason: Test the product at the zero of a linear factor.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.reduction.quadratic
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find a root from a factorisation
+  output: If $f$ is reducible, it has a root in the coefficient field.
+- id: s2
+  title: Divide at a root
+  output: If $f(a)=0$, then $f$ is reducible.
+hypotheses:
+- hypothesis: The degree is exactly two.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The coefficients lie in a field.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianQuotients.lean
+  declaration: Arche.Gauss.quadTest
+  scope: From two linear factors obtain a root by division in the field. From a root remove X minus that root and
+    compute the remaining degree.
+annotations:
+  quoted:
+  - Division by a monic linear polynomial gives a constant remainder over a field.

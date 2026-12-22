@@ -1,0 +1,29 @@
+id: ring.euclid.side-expansion
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Expansion by repeated division
+gist: Every element is a polynomial in any chosen universal side divisor over the field of units and zero.
+body: Let $(R,\delta)$ be a Euclidean pair of [[ring.euclid.norm]] with unique division as in [[ring.euclid.unique-division]].
+  Write $K=U_0$ for the field of [[ring.euclid.unit-field]] and let $z$ be a universal side divisor as in [[ring.euclid.side]].
+  Every $a\in R$ is $p(z)$ for some $p\in K[X]$ in the notation of [[ring.content.polynomials]].
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Measure the quotient in the same natural number scale as the dividend.
+- atom: ring.euclid.unique-division
+  capability: read
+  reason: Specify the uniqueness hypothesis on R under which all elements have polynomial expansions.
+- atom: ring.euclid.unit-field
+  capability: read
+  reason: Read the successive remainders as polynomial coefficients.
+- atom: ring.euclid.side
+  capability: read
+  reason: Choose the remainder in the coefficient set at each division.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use a finite sequence of coefficients to represent an element.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []

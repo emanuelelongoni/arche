@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The possible lines are $y=0$, $x=0$, $y=x$ and $y=-x$. Write $z=x+yi$. By [[ring.residues.gaussian-units]], the possibilities for $u\bar z$ are $x-yi,-x+yi,y+xi,-y-xi$. Equating each to $z$ gives the four conditions in order. Substitution also proves the converse.
+  *Step 1.* The possible lines are $y=0$, $x=0$, $y=x$ and $y=-x$. Write $z=x+yi$. Mutual divisibility in [[ring.factors.associates]] gives $z=u\bar z$ and $\bar z=vz$. Since a prime is nonzero, $z(1-uv)=0$ forces $uv=1$ by [[ring.forced.domain]]. Conversely a unit multiplier gives both divisibilities by inversion. By [[ring.residues.gaussian-units]], the possibilities for $u\bar z$ are $x-yi,-x+yi,y+xi,-y-xi$. Equating each to $z$ gives the four conditions in order. Substitution also proves the converse.
 
   *Step 2.* The axis points that qualify are associates of positive primes congruent to three modulo four. Apply [[ring.gauss.axes]] when $xy=0$. Each point in that list satisfies one of the first two equations.
 
@@ -26,6 +26,12 @@ requires:
 - atom: ring.gauss.off-axis
   capability: apply
   reason: Test primality on each diagonal by the integer norm.
+- atom: ring.factors.associates
+  capability: read
+  reason: Turn mutual divisibility into two coordinate equations.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Cancel the nonzero prime to see that the multiplier is invertible.
 source:
   path: library/evidence/gaussian-primes.md
   original: true
@@ -53,6 +59,7 @@ steps:
 hypotheses:
 - hypothesis: The given element is Gaussian prime.
   used_in:
+  - s1
   - s2
   - s3
 lean:

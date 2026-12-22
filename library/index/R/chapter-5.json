@@ -1086,7 +1086,7 @@
       ],
       "print": {
         "fault": "false",
-        "note": "The text before it says that an integer that is not prime is not a Gaussian prime. With prime integers positive, −3 is an exception. The statement holds up to sign.",
+        "note": "The theorem is right. The text before it says that an integer that is not prime is not a Gaussian prime. With prime integers positive, −3 is an exception. The statement holds up to sign.",
         "where": "claim",
         "corrected": [
           "ring.gauss.split",
@@ -1163,7 +1163,9 @@
       "status": "exact",
       "atoms": [
         "ring.gauss.axes",
-        "ring.gauss.axes.proof"
+        "ring.gauss.axes.proof",
+        "ring.gauss.unit-prime",
+        "ring.gauss.unit-prime.proof"
       ],
       "print": {
         "fault": "incomplete",
@@ -1177,7 +1179,8 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.gauss.axes.proof"
+          "ring.gauss.axes.proof",
+          "ring.gauss.unit-prime.proof"
         ]
       }
     },
@@ -1582,15 +1585,6 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.gauss.reduction.solution"
-        ]
-      },
-      "print": {
-        "where": "answer",
-        "fault": "misprint",
-        "note": "The coefficient map is reduction modulo the prime, not localisation.",
-        "corrected": [
-          "ring.gauss.quotients.proof",
           "x.ring.gauss.reduction.solution"
         ]
       }

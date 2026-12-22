@@ -4,18 +4,22 @@ cluster: quadratic-rings
 status: draft
 title: The prime below a Gaussian prime
 gist: Determine how many positive primes a Gaussian prime divides.
-body: Given a Gaussian prime $z$ as in [[ring.gauss.one-prime]], show that exactly one positive integer prime is
-  divisible by $z$.
+body: Given a Gaussian prime $z$ of [[ring.gauss.language]], prove that $z$ divides exactly one positive integer
+  prime.
 requires:
-- atom: ring.gauss.one-prime
-  capability: apply
-  reason: Identify a positive prime multiple and rule out a second one.
+- atom: ring.gauss.language
+  capability: read
+  reason: Distinguish positive prime multiples from their signed associates.
 source:
   path: library/evidence/gaussian-primes.md
   original: true
 references: []
 exercises:
-- atom: ring.gauss.one-prime
+- atom: ring.gauss.axes
+  capability: apply
+- atom: ring.gauss.off-axis
+  capability: apply
+- atom: ring.divisibility.coprime
   capability: apply
 cue: unnamed
 difficulty:

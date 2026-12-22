@@ -2,20 +2,28 @@ id: x.ring.gauss.reflection.solution
 kind: solution
 cluster: quadratic-rings
 status: draft
-title: Solution to Conjugate Gaussian primes
-gist: The two axes and two diagonals suffice.
+title: Which reflections differ by a unit?
+gist: The axis primes and the four points $\pm1\pm i$ are the complete list.
 body: |-
   *Answer*
 
-  The list is $\pm p,\pm pi$ for positive primes $p\equiv3\pmod4$, together with $\pm1\pm i$.
+  The possibilities are $\pm p,\pm pi$ for positive primes $p\equiv3\pmod4$, and $\pm1\pm i$ with either choice of each sign.
 
   *The argument*
 
-  *Step 1.* Only axes and diagonals can occur. As in [[ring.gauss.conjugate]], the units $\pm1$ give the axes and $\pm i$ give $y=\pm x$. In the second case $z=x(1\pm i)$ has prime norm $2x^2$, so $x=\pm1$. The same criterion proves every listed point works. $\blacksquare$
+  *Step 1.* The point lies on an axis or a diagonal. For $z=x+yi$, multiply $x-yi$ by the four units from [[ring.residues.gaussian-units]]. The equations $z=\pm\bar z$ give $y=0$ or $x=0$. Since $i\bar z=y+xi$, the other two give $y=x$ or $y=-x$. Each condition conversely gives a unit multiplier.
+
+  *Step 2.* Exactly the points in the answer qualify. On the axes apply [[ring.gauss.axes]]. On either diagonal away from zero we have $z=x(1\pm i)$. By [[ring.gauss.off-axis]] the test is primality of $2x^2$. This holds exactly when $x^2=1$, giving all four sign choices. $\blacksquare$
 requires:
-- atom: ring.gauss.conjugate
+- atom: ring.residues.gaussian-units
   capability: apply
-  reason: Select the diagonal points with prime norm and the axis primes.
+  reason: Test all four possible multipliers of the conjugate.
+- atom: ring.gauss.axes
+  capability: apply
+  reason: Restrict the two coordinate axes to Gaussian primes.
+- atom: ring.gauss.off-axis
+  capability: apply
+  reason: Restrict the diagonals by requiring prime norm.
 source:
   path: library/evidence/gaussian-primes.md
   original: true
@@ -28,13 +36,18 @@ parts:
   title: The argument
 steps:
 - id: s1
-  title: Apply the criterion
-  output: Only axes and diagonals can occur.
-hypotheses:
-- hypothesis: The input has the primality specified in the problem.
-  used_in:
+  title: Compare coordinates
+  output: The point lies on an axis or a diagonal.
+- id: s2
+  title: Select the primes
+  output: Exactly the points in the answer qualify.
+  after:
   - s1
+hypotheses:
+- hypothesis: The given Gaussian integer is prime.
+  used_in:
+  - s2
 lean:
   path: lean/Arche/Lessons/Rings/GaussianAxes.lean
   declaration: Arche.Gauss.selfConjugate
-  scope: The full prime classification under conjugation.
+  scope: The four unit equations and classification of prime solutions.

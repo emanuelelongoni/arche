@@ -3,8 +3,7 @@ kind: proof
 cluster: quadratic-rings
 status: draft
 title: A composite norm would put the point on an axis
-gist: If a prime divides one integer factor of its norm, its conjugate forces the other integer factor to account
-  for the whole conjugate up to a unit.
+gist: Off the axes, a Gaussian integer is prime precisely when its norm is a positive prime.
 body: |-
   *The idea*
 
@@ -18,7 +17,7 @@ body: |-
 
   *Step 3.* A composite norm forces an axis point. By [[ring.gauss.language]], a prime has norm greater than $1$. Suppose $N(z)=mn$ with integers $m,n>1$. Since $z\bar z=mn$, primality gives $z\mid m$ or $z\mid n$. Exchange the factors if needed and write $m=z\beta$. Then
     $$z\bar z=z\beta n,\qquad \bar z=\beta n,$$
-    where cancellation holds because $z\ne0$ and the Gaussian integers lie in the complex field. Now $n$ has norm $n^2>1$, so [[ring.factors.prime-is-irreducible]] makes $\beta$ a unit. Thus $z=m\beta^{-1}$ lies on an axis by [[ring.residues.gaussian-units]], contrary to both coordinates being nonzero. The positive factor test [[ring.divisibility.positive-factors]] proves primality of the norm. $\blacksquare$
+    where cancellation holds because $z\ne0$ and the Gaussian integers lie in the complex field. The element to examine now is $\bar z$. It is prime by the second step, hence irreducible by [[ring.factors.prime-is-irreducible]]. In $\bar z=\beta n$ the factor $n$ cannot be a unit because $N(n)=n^2>1$. Consequently $\beta$ must be a unit. Thus $z=m\beta^{-1}$ lies on an axis by [[ring.residues.gaussian-units]], contrary to both coordinates being nonzero. The positive factor test [[ring.divisibility.positive-factors]] proves primality of the norm. $\blacksquare$
 requires:
 - atom: ring.gauss.prime-norm
   capability: apply

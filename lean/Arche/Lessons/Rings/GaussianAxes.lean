@@ -3,6 +3,27 @@ import Arche.Lessons.Rings.FiniteDichotomy
 
 namespace Arche.Gauss
 open Zsqrtd
+theorem unitPrime (u z : G) (hu : IsUnit u) : Prime (u*z) ↔ Prime z := by
+  have forward : z ∣ u*z := dvd_mul_left _ _
+  have reverse : u*z ∣ z := by
+    obtain ⟨v,hv⟩ := (hu.dvd : u ∣ (1:G))
+    exact ⟨v,by calc
+      z = 1*z := (one_mul _).symm
+      _ = u*z*v := by rw [hv]; ring⟩
+  have test (x : G) : u*z ∣ x ↔ z ∣ x :=
+    ⟨fun h => forward.trans h,fun h => reverse.trans h⟩
+  constructor
+  · intro h
+    refine ⟨fun e => h.ne_zero (by rw [e,mul_zero]),
+      fun hz => h.not_isUnit (hu.mul hz),?_⟩
+    intro a b hab
+    exact (h.dvd_or_dvd ((test _).mpr hab)).imp (test _).mp (test _).mp
+  · intro h
+    refine ⟨mul_ne_zero hu.ne_zero h.ne_zero,
+      fun hz => h.not_isUnit (isUnit_of_dvd_one (forward.trans hz.dvd)),?_⟩
+    intro a b hab
+    exact (h.dvd_or_dvd ((test _).mp hab)).imp (test _).mpr (test _).mpr
+
 theorem castUnit (p : ℕ) : IsUnit (p:G) ↔ p = 1 := by
   rw [← unit,normCast,sq,mul_eq_one]
   simp
@@ -145,8 +166,10 @@ theorem selfConjugate {z : G} (h : Prime z) : Associated z (star z) ↔
 
 theorem thirty :
     (30:G) = 3 * (1+i) * (1-i) * (2+i) * (2-i) ∧
-    Prime (3:G) ∧ Prime (1+i) ∧ Prime (1-i) ∧ Prime (2+i) ∧ Prime (2-i) := by
-  refine ⟨by rfl,(integer (by decide : Nat.Prime 3)).mpr rfl,normPrime ?_,normPrime ?_,
+    i*(1-i) = 1+i ∧
+    (30:G) = -i * 3 * (1+i)^2 * (2+i) * (2-i) ∧
+    IsUnit (-i) ∧ Prime (3:G) ∧ Prime (1+i) ∧ Prime (1-i) ∧ Prime (2+i) ∧ Prime (2-i) := by
+  refine ⟨by rfl,by rfl,by rfl,unit.mp (by rfl),(integer (by decide : Nat.Prime 3)).mpr rfl,normPrime ?_,normPrime ?_,
     normPrime ?_,normPrime ?_⟩
   · exact (by decide : Nat.Prime 2)
   · exact (by decide : Nat.Prime 2)

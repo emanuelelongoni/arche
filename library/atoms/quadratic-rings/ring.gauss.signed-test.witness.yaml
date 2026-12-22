@@ -7,7 +7,7 @@ gist: $-3$ is Gaussian prime but $-5$ is not, although $-5\equiv3\pmod4$.
 body: |-
   *The example*
 
-  Negation preserves Gaussian primality because $-1$ is a unit. It interchanges the two odd residue classes modulo $4$.
+  Negation preserves Gaussian primality by [[ring.gauss.unit-prime]] because $-1$ is a unit. It interchanges the two odd residue classes modulo $4$.
 
   *The argument*
 
@@ -21,6 +21,9 @@ requires:
 - atom: ring.gauss.split
   capability: apply
   reason: Exclude the represented positive prime five before changing sign.
+- atom: ring.gauss.unit-prime
+  capability: apply
+  reason: Pass from each positive representative to its negative.
 source:
   path: library/evidence/gaussian-primes.md
   original: true

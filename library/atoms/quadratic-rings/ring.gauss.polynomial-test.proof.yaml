@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* $p$ is Gaussian prime exactly when $X^2+1$ is prime over $\mathbb F_p$. By the quoted principal ideal theorems both rings are principal ideal domains. Both generators are nonzero. The quoted quotient criterion tests each generator by asking whether its quotient is a field in the sense of [[ring.witt.field]]. The isomorphism of [[ring.gauss.quotients]] makes the answers identical.
 
-  *Step 2.* The polynomial is prime exactly when it has no root. Over the field [[ring.residues.prime-field]], prime and irreducible coincide for polynomials by the quoted principal ideal theorem. The leading coefficient remains $1$, so apply [[ring.reduction.quadratic]]. Even for $p=2$ the degree is two, but $1^2+1=0$ in that field, and $2=(1+i)(1-i)$ splits. $\blacksquare$
+  *Step 2.* The polynomial is prime exactly when it has no root. Over the field [[ring.residues.prime-field]], prime and irreducible coincide for polynomials by the quoted principal ideal theorem. The leading coefficient remains $1$, so apply [[ring.reduction.quadratic]]. Even for $p=2$ the degree is two, but $1^2+1=0$ in that field, and $2=(1+i)(1-i)$ splits. Combining the two equivalences proves the Gaussian root test. $\blacksquare$
 requires:
 - atom: ring.witt.field
   capability: read
@@ -27,6 +27,9 @@ requires:
 - atom: ring.reduction.quadratic
   capability: apply
   reason: Replace irreducibility by the absence of a root.
+- atom: tech.transport-structure-along-an-isomorphism
+  capability: apply
+  reason: Carry the field property between the two quotient presentations.
 source:
   path: library/evidence/gaussian-primes.md
   original: true
@@ -61,3 +64,8 @@ annotations:
     and irreducible coincide.
   - A nonzero element of a principal ideal domain is prime precisely when its principal ideal is maximal, equivalently
     when the quotient is a field.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: Carry the field property between the two quotient presentations.
+  span:
+  - s1

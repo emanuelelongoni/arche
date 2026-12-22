@@ -18,9 +18,9 @@ requires:
 - atom: grp.foundations.wilson-theorem
   capability: apply
   reason: Supply the residue of the full factorial after the reflection.
-- atom: tech.pair-off-with-an-involution
+- atom: tech.evaluate-a-product-two-ways
   capability: apply
-  reason: Pair each lower residue with its negative in the upper half to count the minus signs.
+  reason: Evaluate the full factorial by reflection and again by Wilson’s theorem.
 source:
   path: library/evidence/gaussian-primes.md
   original: true
@@ -50,10 +50,10 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/GaussianSplitting.lean
   declaration: Arche.Gauss.half
-  scope: Use the library half-factorial theorem proved by reflection and Wilson, then convert the residue equality
-    to divisibility.
+  scope: Reflect the upper half, use the even exponent of the sign, then apply Wilson and convert to divisibility.
 techniques:
-- atom: tech.pair-off-with-an-involution
-  citation: Pair each lower residue with its negative in the upper half to count the minus signs.
+- atom: tech.evaluate-a-product-two-ways
+  citation: Evaluate the full factorial by reflection and again by Wilson’s theorem.
   span:
   - s1
+  - s2

@@ -11,9 +11,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Unless $p$ stays prime, write $p=z b$ with $z$ Gaussian prime and $b$ a nonunit. By [[ring.gauss.language]], $N(p)=p^2>1$ excludes zero and units. The quoted Gaussian unique factorisation theorem gives an irreducible factor $z$ by [[ring.content.unique]], and [[ring.content.ufd]] makes it prime. If $b$ were a unit, $p$ would be an associate of $z$ and hence prime, contrary to our case.
+  *Step 1.* Unless $p$ stays prime, write $p=z b$ with $z$ Gaussian prime and $b$ a nonunit. By [[ring.gauss.language]], $N(p)=p^2>1$ excludes zero and units. The quoted Gaussian unique factorisation theorem gives an irreducible factor $z$ by [[ring.content.unique]], and [[ring.content.ufd]] makes it prime. If $b$ were a unit, $p$ would be an associate of $z$ and hence prime by [[ring.gauss.unit-prime]], contrary to our case.
 
-  *Step 2.* The chosen factor satisfies $p=N(z)=z\bar z$. By [[ring.residues.gaussian-norm]], $$p^2=N(z)N(b).$$ Both norms exceed $1$ because the factors are nonzero nonunits. By the quoted uniqueness of integer prime factorisation each norm must take exactly one copy of $p$. This gives the second alternative. $\blacksquare$
+  *Step 2.* The chosen factor satisfies $p=N(z)=z\bar z$. By [[ring.residues.gaussian-norm]],
+
+  $$p^2=N(z)N(b).$$
+
+  Both norms exceed $1$ because the factors are nonzero nonunits. By [[ring.divisibility.positive-factors]], one norm is a multiple $pk$ of $p$. Cancelling $p$ expresses $p$ as $k$ times the other norm. That norm exceeds $1$, so $k=1$. Both norms therefore equal $p$. This gives the second alternative. $\blacksquare$
 requires:
 - atom: ring.gauss.language
   capability: read
@@ -27,6 +31,12 @@ requires:
 - atom: ring.residues.gaussian-norm
   capability: apply
   reason: Compare the product of the two norms with the square of the input.
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: Exclude a second copy of the integer prime in the norm of the chosen divisor.
+- atom: ring.gauss.unit-prime
+  capability: apply
+  reason: Rule out a unit cofactor of the chosen prime divisor.
 source:
   path: library/evidence/gaussian-primes.md
   original: true
@@ -58,4 +68,3 @@ lean:
 annotations:
   quoted:
   - The Gaussian integers form a unique factorisation domain, so a nonzero nonunit is prime exactly when it is irreducible.
-  - Positive integer prime factorisation is unique up to order.

@@ -11,13 +11,25 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Evaluation onto $\mathbb Z[i]$ has kernel $(q)$. Every $a+bi$ comes from $a+bX$. Since $q(i)=0$, all multiples of $q$ vanish. Conversely divide by the monic $q$ to write $f=qg+a+bX$. If $f(i)=0$, both coordinates of $a+bi$ vanish. Hence $f=qg$, and [[ring.forced.image]] identifies the first quotient.
+  *Step 1.* Evaluation onto $\mathbb Z[i]$ has kernel $(q)$. Every $a+bi$ comes from $a+bX$. Since $q(i)=0$, all multiples of $q$ vanish. Conversely, the quoted division algorithm for a monic divisor gives
 
-  *Step 2.* The composite to $\mathbb Z[i]/(p)$ has kernel $(q,p)$. Both generators map to zero. Conversely, if $f(i)=pz$, lift $z$ to $h(i)$. Then $(f-ph)(i)=0$, so $f-ph=qg$ by the first step.
+  $$f=qg+a+bX.$$
 
-  *Step 3.* The composite to $\mathbb F_p[X]/(q)$ also has kernel $(q,p)$. Again both generators vanish. If the reduced polynomial is $\bar q\,b$, lift each coefficient of $b$ to obtain $g$. Every coefficient of $f-qg$ reduces to zero, hence is divisible by $p$. Dividing them individually gives $f-qg=ph$.
+  The remainder has at most two coefficients because $\deg q=2$. If $f(i)=0$, both coordinates of $a+bi$ vanish. Hence $f=qg$, and [[ring.forced.image]] identifies the first quotient.
 
-  *Step 4.* The middle quotient maps isomorphically to both end rings. Both composites are onto by the lifts just given. By [[ring.forced.descent]] they factor through the common quotient. By [[ring.forced.image]] the induced maps are injective and still onto. Invert the evaluation isomorphism to obtain the displayed order. $\blacksquare$
+  *Step 2.* The composite to $\mathbb Z[i]/(p)$ has kernel $(q,p)$. Both generators map to zero, so every $qg+ph$ lies in the kernel. For the reverse inclusion, a polynomial $f$ in the kernel has $f(i)=pz$ for some Gaussian integer $z$. The first step supplies $h$ with $h(i)=z$. Subtracting $ph$ removes precisely this value, since
+
+  $$(f-ph)(i)=pz-pz=0.$$
+
+  The first kernel computation gives $f-ph=qg$, as required.
+
+  *Step 3.* The composite to $\mathbb F_p[X]/(q)$ also has kernel $(q,p)$. Here $p$ vanishes on reducing coefficients and $q$ vanishes in the polynomial quotient, so $(q,p)$ lies in the kernel. Conversely, write $\bar f=\bar q\,b$ for a polynomial that maps to zero. Choose integer representatives for the coefficients of $b$, giving $g$ with $\bar g=b$. Then
+
+  $$\overline{f-qg}=\bar f-\bar q\,b=0.$$
+
+  Each coefficient of $f-qg$ is divisible by $p$. Dividing them by $p$ gives an integer polynomial $h$ with $f=qg+ph$.
+
+  *Step 4.* The middle quotient maps isomorphically to both end rings. Both composites are onto by the lifts just given. By [[ring.forced.descent]] they factor through the common quotient. By [[ring.forced.image]] the induced maps are injective and still onto. Invert the map $\mathbb Z[X]/(q,p)\to\mathbb Z[i]/(p)$ induced by the second step, and follow it by the map induced by coefficient reduction. $\blacksquare$
 requires:
 - atom: ring.forced.image
   capability: apply
@@ -57,10 +69,10 @@ steps:
   - s2
   - s3
 hypotheses:
-- hypothesis: The coefficients are reduced modulo a positive prime.
-  used_in:
-  - s3
-  - s4
+- hypothesis: The modulus is prime.
+  used_in: []
+  note: Primality makes the coefficient ring a field for the later root test. The kernel computations work for every
+    positive modulus.
 lean:
   path: lean/Arche/Lessons/Rings/GaussianAxes.lean
   declaration: Arche.Gauss.kernelChain

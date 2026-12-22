@@ -5,9 +5,9 @@ status: draft
 title: Gaussian primality by reduction
 gist: Prove the Gaussian prime test using two orders of reduction.
 body: For a positive prime $p$ show that it is Gaussian prime in [[ring.gauss.language]] exactly when $q=X^2+1$
-  is irreducible over [[ring.residues.prime-field]]. First present $\mathbb Z[i]$ by evaluating polynomials. Identify
-  $\mathbb Z[i]/(p)$ and $\mathbb F_p[X]/(q)$ with $\mathbb Z[X]/(q,p)$ by proving both kernel inclusions for each
-  map. Deduce a test by roots.
+  is irreducible in the sense of [[ring.content.criteria]] over [[ring.residues.prime-field]]. First present $\mathbb
+  Z[i]$ by evaluating polynomials. Identify $\mathbb Z[i]/(p)$ and $\mathbb F_p[X]/(q)$ with $\mathbb Z[X]/(q,p)$
+  by proving both kernel inclusions for each map. Deduce a test by roots.
 requires:
 - atom: ring.gauss.language
   capability: apply
@@ -15,15 +15,18 @@ requires:
 - atom: ring.residues.prime-field
   capability: apply
   reason: Reduce polynomial coefficients modulo the given prime.
+- atom: ring.content.criteria
+  capability: read
+  reason: Specify the polynomial factorisation test.
 source:
   path: library/evidence/gaussian-primes.md
   original: true
 references: []
 exercises:
-- atom: ring.gauss.language
+- atom: ring.gauss.quotients
   capability: apply
-- atom: ring.residues.prime-field
+- atom: ring.reduction.quadratic
   capability: apply
-cue: unnamed
+cue: named
 difficulty:
 - idea

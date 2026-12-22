@@ -4,9 +4,9 @@ cluster: quadratic-rings
 status: draft
 title: A modular root test for Gaussian primality
 gist: A positive prime stays Gaussian prime exactly when $-1$ has no square root modulo it.
-body: For a positive prime $p$, Gaussian primality of $p$ in [[ring.gauss.language]] is equivalent to irreducibility
-  of $X^2+1$ over the field [[ring.residues.prime-field]], hence by [[ring.reduction.quadratic]] to $a^2+1\ne0$
-  for every $a$ there.
+body: Let $p$ be a positive prime. Then $p$ is Gaussian prime as defined in [[ring.gauss.language]] exactly when
+  $X^2+1$ over the field of [[ring.residues.prime-field]] is irreducible in the sense of [[ring.content.criteria]].
+  Equivalently, by [[ring.reduction.quadratic]], $a^2+1\ne0$ for every element $a$ of that field.
 requires:
 - atom: ring.gauss.language
   capability: read
@@ -17,6 +17,9 @@ requires:
 - atom: ring.reduction.quadratic
   capability: apply
   reason: Identify the equivalent condition on field elements.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret the absence of a polynomial factorisation into nonunits.
 source:
   path: library/evidence/gaussian-primes.md
   original: true

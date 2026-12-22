@@ -4,4 +4,4 @@ A rational prime can cease to be prime when the allowed factors have two coordin
 
 GaussianSplitting formalises the norm argument, the half-factorial pairing and the divisibility obstruction. GaussianQuotients computes the evaluation kernel by monic division, pulls principal ideals back through surjections and transports the field property. GaussianAxes supplies the signed statements, the axis and diagonal cases, uniqueness of the prime below a Gaussian prime, and the complete product for thirty.
 
-The quadratic root test specialises Mathlib's criterion in degrees two and three. The proofs use the established unique factorisation structure of the Gaussian integers. No certificate claims a construction of that structure.
+The quadratic root test splits degree two into two positive degrees and solves the resulting linear equation. In the converse direction a root gives a monic linear factor. The proofs use the established unique factorisation structure of the Gaussian integers. No certificate claims a construction of that structure.

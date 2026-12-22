@@ -1,0 +1,19 @@
+id: ring.gauss.unit-prime
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: Unit multiples of Gaussian primes
+gist: Multiplying by a Gaussian unit preserves primality in both directions.
+body: For $z\in\mathbb Z[i]$ and a unit $u$ of [[ring.residues.gaussian-units]], $uz$ is a Gaussian prime in the
+  sense of [[ring.gauss.language]] if and only if $z$ is.
+requires:
+- atom: ring.residues.gaussian-units
+  capability: read
+  reason: Permit any of the four invertible multipliers.
+- atom: ring.gauss.language
+  capability: read
+  reason: Test primality in the Gaussian ring.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []

@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* If $p\equiv1\pmod4$ then $p$ is not a Gaussian prime. Set $m=((p-1)/2)!$. By [[ring.gauss.half-factorial]], $p\mid m^2+1$. Apply [[ring.gauss.root-product]] to the two conjugates.
 
-  *Step 3.* There exist integers $x,y$ with $p=x^2+y^2$. By [[ring.gauss.split]], failure of Gaussian primality for the positive prime $p$ forces the required representation. $\blacksquare$
+  *Step 3.* If $p\equiv1\pmod4$, there exist integers $x,y$ with $p=x^2+y^2$. By [[ring.gauss.split]], failure of Gaussian primality for the positive prime $p$ forces the required representation. $\blacksquare$
 requires:
 - atom: ring.gauss.half-factorial
   capability: apply
@@ -46,7 +46,7 @@ steps:
   output: If $p\equiv1\pmod4$ then $p$ is not a Gaussian prime.
 - id: s3
   title: The representation
-  output: There exist integers $x,y$ with $p=x^2+y^2$.
+  output: If $p\equiv1\pmod4$, there exist integers $x,y$ with $p=x^2+y^2$.
   after:
   - s2
 hypotheses:

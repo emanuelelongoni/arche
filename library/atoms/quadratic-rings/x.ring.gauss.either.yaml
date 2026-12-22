@@ -4,18 +4,22 @@ cluster: quadratic-rings
 status: draft
 title: Two possibilities for a positive prime
 gist: Show that a positive prime either remains prime or is the norm of a Gaussian prime.
-body: Given a positive integer prime $p$, prove the alternatives of [[ring.gauss.alternative]] and specify the Gaussian
-  prime in the norm case.
+body: Let $p$ be a positive integer prime. Prove that $p$ is a Gaussian prime or that $p=N(z)=z\bar z$ for some
+  Gaussian prime $z$, with the conventions of [[ring.gauss.language]].
 requires:
-- atom: ring.gauss.alternative
-  capability: apply
-  reason: Construct the required prime from two integer coordinates.
+- atom: ring.gauss.language
+  capability: read
+  reason: Distinguish the two rings in which primes occur.
 source:
   path: library/evidence/gaussian-primes.md
   original: true
 references: []
 exercises:
-- atom: ring.gauss.alternative
+- atom: ring.residues.gaussian-norm
+  capability: apply
+- atom: ring.gauss.unit-prime
+  capability: apply
+- atom: ring.content.ufd
   capability: apply
 cue: unnamed
 difficulty:

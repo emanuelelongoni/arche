@@ -53,8 +53,12 @@ theorem half {p : ℕ} (hp : p.Prime) (e : p%4=1) :
     let m := ((p-1)/2).factorial
     p ∣ m^2+1 := by
   let : Fact p.Prime := ⟨hp⟩
+  have odd : Odd p := Nat.odd_iff.mpr (by omega)
+  have parity : Even ((p-1)/2) := Nat.even_iff.mpr (by omega)
+  have pair := ZMod.factorial_eq_neg_one_pow_mul_half_factorial_sq odd
+  rw [parity.neg_one_pow,one_mul] at pair
   apply (ZMod.natCast_eq_zero_iff _ _).mp
-  rw [Nat.cast_add,Nat.cast_pow,Nat.cast_one,ZMod.half_factorial_sq_eq_neg_one (by omega),neg_add_cancel]
+  rw [Nat.cast_add,Nat.cast_pow,Nat.cast_one,← pair,ZMod.wilsons_lemma,neg_add_cancel]
 
 theorem rootSplit {p m : ℕ} (hp : p.Prime) (h : p ∣ m^2+1) : ¬ Prime (p:G) := by
   let z : G := ⟨m,1⟩

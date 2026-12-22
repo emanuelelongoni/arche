@@ -11,15 +11,40 @@ theorem deg (A : Type*) [CommRing A] [Nontrivial A] : (quad A).natDegree = 2 := 
 theorem quadTest {K : Type*} [Field K] (f : K[X]) (h : f.natDegree = 2) :
     Irreducible f ↔ ∀ x, f.eval x ≠ 0 := by
   have n : f ≠ 0 := fun t => by simp [t] at h
-  rw [irreducible_iff_roots_eq_zero_of_degree_le_three (by omega) (by omega)]
+  have unitDegree (g : K[X]) (ng : g ≠ 0) : IsUnit g ↔ g.natDegree = 0 := by
+    simp [Polynomial.isUnit_iff_degree_eq_zero,degree_eq_natDegree ng]
   constructor
-  · intro e x hx
-    have := (mem_roots n).mpr hx
-    simp [e] at this
-  · intro z
-    by_contra e
-    obtain ⟨x,hx⟩ := Multiset.exists_mem_of_ne_zero e
-    exact z x ((mem_roots n).mp hx)
+  · intro irr x root
+    obtain ⟨g,eg⟩ := dvd_iff_isRoot.mpr (show IsRoot f x from root)
+    have ng : g ≠ 0 := by rintro rfl; simp [eg] at n
+    have dg : g.natDegree = 1 := by
+      rw [eg,natDegree_mul (X_sub_C_ne_zero x) ng,natDegree_X_sub_C] at h
+      omega
+    have ug := (irr.isUnit_or_isUnit eg).resolve_left (not_isUnit_X_sub_C x)
+    exact (by omega : g.natDegree ≠ 0) ((unitDegree g ng).mp ug)
+  · intro noRoot
+    refine ⟨fun u => by have := (unitDegree f n).mp u; omega,?_⟩
+    intro g k prod
+    by_contra bad
+    have ng : g ≠ 0 := by rintro rfl; simp [prod] at n
+    have nk : k ≠ 0 := by rintro rfl; simp [prod] at n
+    have pg := mt (unitDegree g ng).mpr (not_or.mp bad).1
+    have pk := mt (unitDegree k nk).mpr (not_or.mp bad).2
+    have sum := h
+    rw [prod,natDegree_mul ng nk] at sum
+    have linear : g.natDegree = 1 ∧ k.natDegree = 1 := by omega
+    have repr : g = C (g.coeff 0) + C (g.coeff 1) * X := by
+      simpa [Finset.sum_range_succ] using
+        g.as_sum_range_C_mul_X_pow' (show g.natDegree < 2 by omega)
+    have lead : g.coeff 1 ≠ 0 := by rw [← linear.1]; exact mt leadingCoeff_eq_zero.mp ng
+    let x := -(g.coeff 0) / g.coeff 1
+    have root : g.eval x = 0 := by
+      calc
+        _ = g.coeff 0 + g.coeff 1 * x := by
+          exact (congrArg (eval x) repr).trans (by simp)
+        _ = 0 := by rw [show x = -(g.coeff 0) / g.coeff 1 from rfl, mul_div_cancel₀ _ lead, add_neg_cancel]
+    apply noRoot x
+    rw [prod,eval_mul,root,zero_mul]
 
 theorem coords (a b : ℤ) : ev (C a+C b*X) = ⟨a,b⟩ := by
   simp only [ev,map_add,map_mul,coe_eval₂RingHom,eval₂_C,eval₂_X,Int.coe_castRingHom]
@@ -67,13 +92,18 @@ theorem pull {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B)
     (hf : Function.Surjective f) (a : A) :
     RingHom.ker ((Ideal.Quotient.mk (principal (f a))).comp f) =
       principal a ⊔ RingHom.ker f := by
-  have h : principal (f a) = Ideal.map f (principal a) := by
-    simp [principal,Ideal.map_span]
-  rw [h]
-  refine Eq.trans ?_ (Ideal.comap_map_of_surjective f hf (principal a))
   ext x
-  rw [RingHom.mem_ker,RingHom.comp_apply,Ideal.Quotient.eq_zero_iff_mem]
-  rfl
+  rw [RingHom.mem_ker,RingHom.comp_apply,Ideal.Quotient.eq_zero_iff_mem,
+    principal,Ideal.mem_span_singleton,Submodule.mem_sup]
+  constructor
+  · rintro ⟨b,hb⟩
+    obtain ⟨y,rfl⟩ := hf b
+    refine ⟨a*y,Ideal.mem_span_singleton.mpr (dvd_mul_right a y),x-a*y,?_,by ring⟩
+    rw [RingHom.mem_ker,map_sub,map_mul,hb,sub_self]
+  · rintro ⟨z,hz,w,hw,rfl⟩
+    obtain ⟨y,rfl⟩ := Ideal.mem_span_singleton.mp hz
+    rw [map_add,map_mul,RingHom.mem_ker.mp hw,add_zero]
+    exact dvd_mul_right _ _
 
 theorem quotients (p : ℕ) :
     RingHom.ker ((Ideal.Quotient.mk (principal (p:G))).comp ev) = joint p ∧

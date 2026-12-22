@@ -1,0 +1,43 @@
+id: x.ring.artinian.coprime.solution
+kind: solution
+cluster: artinian-rings
+status: draft
+title: Independent choices of exponent
+gist: Distinct maximal ideals give coprime powers without a common exponent or the Artinian hypothesis.
+body: |-
+  *Answer*
+
+  The sum is $R$ in every case. A maximal ideal over a proper sum would contain both powers and would have to be both original ideals.
+
+  *The argument*
+
+  *Step 1.* $M^k+N^l=R$ for every $k,l\ge1$. The ring is commutative with identity and the two ideals are distinct and maximal, precisely the ring and ideal hypotheses of [[ring.artinian.coprime]]. This gives the conclusion for arbitrary positive exponents without the descending chain condition. Setting $l=k>1$ recovers the required coprimality. $\blacksquare$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 22
+  last: 22
+references: []
+requires:
+- atom: ring.artinian.coprime
+  capability: apply
+  reason: Treat the common exponent as a special case.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Specialize the two exponents
+  output: $M^k+N^l=R$ for every $k,l\ge1$.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
+  declaration: Arche.ArtinianProducts.coprime
+  scope: Uses the two-exponent theorem, including equal exponents greater than one.
+solves: x.ring.artinian.coprime
+hypotheses:
+- hypothesis: Commutative ring with identity, distinct maximal $M,N$ and positive exponents.
+  used_in:
+  - s1

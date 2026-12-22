@@ -1,0 +1,43 @@
+id: x.ring.artinian.power-containment.solution
+kind: solution
+cluster: artinian-rings
+status: draft
+title: Determining the containing ideal
+gist: The containing maximal ideal must be the original one, independently of any chain condition.
+body: |-
+  *Answer*
+
+  $N=M$, even without the Artinian hypothesis. Taking powers does not change which prime ideals contain an ideal.
+
+  *The argument*
+
+  *Step 1.* $M=N$ and no chain condition is needed. The given ideals are maximal in a commutative ring with identity, $k$ is positive and $M^k\subseteq N$. Thus [[ring.artinian.power-containment]] applies directly. Its prime ideal test works element by element, without a chain of ideals. $\blacksquare$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 24
+  last: 24
+references: []
+requires:
+- atom: ring.artinian.power-containment
+  capability: apply
+  reason: Test the prescribed containment independently of DCC.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the containment test
+  output: $M=N$ and no chain condition is needed.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
+  declaration: Arche.ArtinianProducts.powerInside
+  scope: Direct application of the pure power and maximality argument, without an Artinian assumption.
+solves: x.ring.artinian.power-containment
+hypotheses:
+- hypothesis: Commutative ring with identity, maximal $M,N$, $k\ge1$ and $M^k\subseteq N$.
+  used_in:
+  - s1

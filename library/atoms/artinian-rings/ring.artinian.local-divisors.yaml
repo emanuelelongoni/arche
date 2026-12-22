@@ -1,0 +1,26 @@
+id: ring.artinian.local-divisors
+kind: statement
+cluster: artinian-rings
+status: draft
+title: The maximal ideal of a local Artinian ring
+gist: The unique maximal ideal of a commutative Artinian local ring consists of zero and the nonzero zero
+  divisors.
+body: Let $R$ be a commutative ring with identity, Artinian [[ring.chains.conditions]] and local [[ring.local]],
+  with maximal ideal $M$. Then $$M=R\setminus R^\times=\{0\}\cup\{a\in R:a\ne0,\ \exists b\ne0,\ ab=0\}.$$
+  Here $R^\times$ denotes the units and a zero divisor [[ring.divisors.roman]] must itself be nonzero.
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 14
+  last: 14
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Specify the chain condition used to classify nonzero nonunits.
+- atom: ring.local
+  capability: read
+  reason: Specify the maximal ideal whose elements are to be classified.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Keep zero separate from the zero divisors.

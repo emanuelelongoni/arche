@@ -1,0 +1,70 @@
+id: ring.artinian.power-containment.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Recovering an ideal from its powers
+gist: Primality of the containing maximal ideal gives containment of the original ideal.
+body: |-
+  *The idea*
+
+  The generators of $M^k$ include many mixed products, but every $a$ in $M$ contributes the pure power $a^k$. That product can only enter a prime ideal through $a$.
+
+  *The argument*
+
+  *Step 1.* $M\subseteq N$. Indeed, if $a\in M$, then [[ring.crt.ordered]] gives $$a^k\in M^k\subseteq N.$$ We quote that a maximal ideal of a commutative ring with identity is prime. The power test [[ring.spec.powers]] now gives $a\in N$. Indeed by [[ring.spec.prime]], either $a$ or the remaining factor $a^{k-1}$ belongs to $N$ when $k>1$. Repeating until the exponent is $1$ gives $a\in N$.
+
+  *Step 2.* $M=N$. Because $N$ is proper, maximality of $M$ rules out strict containment by [[ring.maximal.definition]]. $\blacksquare$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 16
+  last: 16
+references: []
+requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: Use properness of the larger ideal to force equality.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Include every pure power among the generating products.
+- atom: ring.spec.prime
+  capability: read
+  reason: Peel factors from the pure power.
+- atom: ring.spec.powers
+  capability: apply
+  reason: Apply the positive exponent test in the prime containing the power.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test a pure power
+  output: $M\subseteq N$.
+  after: []
+- id: s2
+  title: Use properness
+  output: $M=N$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
+  declaration: Arche.ArtinianProducts.powerInside
+  scope: Ideal.IsMaximal.isPrime and mem_of_pow_mem give the pure power test, then maximality gives equality.
+    Also allows exponent zero, where containment is impossible.
+proves: ring.artinian.power-containment
+hypotheses:
+- hypothesis: $R$ is commutative with identity and $N$ is maximal.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $k\ge1$ and $M^k\subseteq N$.
+  used_in:
+  - s1
+- hypothesis: $M$ is maximal.
+  used_in:
+  - s2
+annotations:
+  quoted:
+  - Maximal implies prime, ring.spec.maximal (#434), pending integration.

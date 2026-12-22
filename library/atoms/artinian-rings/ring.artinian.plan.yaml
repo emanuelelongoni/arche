@@ -1,0 +1,63 @@
+id: ring.artinian.plan
+kind: explanation
+cluster: artinian-rings
+status: draft
+title: From descending chains to local factors
+gist: The nilpotent radical permits a finite local decomposition of a commutative Artinian ring, which
+  yields unit multipliers for mutual divisors.
+body: |-
+  Why keep powers of maximal ideals rather than only the maximal ideals themselves? In a commutative Artinian ring $R$ with identity [[ring.chains.conditions]], reduction modulo all maximal ideals may still kill a nonzero element. The path to local factors explains how to recover it.
+
+  Start with the following quoted consequences of descending chains. For $1\ne0$, every element is either $0$, a unit [[ring.local]] or a nonzero zero divisor [[ring.divisors.roman]], with these three cases disjoint. In the zero ring $0=1$ is a unit, so that separation fails. An ideal is prime [[ring.spec.prime]] exactly when it is maximal [[ring.maximal.definition]], and there are only finitely many maximal ideals. Their intersection, the Jacobson radical, equals the nilradical, the intersection of the prime ideals or equivalently the set of nilpotent elements [[ring.spec.radical]], and is nilpotent [[ring.crt.nilpotent]].
+
+  Thus a single power of the intersection vanishes. The reduction in [[ring.artinian.decomposition]] uses that exponent on every maximal ideal, giving local Artinian factors without losing any element. For example [[ring.artinian.twelve]] recovers all twelve residues. The local argument [[ring.artinian.local-associate]] and the product rule [[ring.artinian.product-associate]] then give [[ring.artinian.associate]], so mutual divisors differ by a unit.
+
+  A further quoted consequence is that $R$ is Noetherian. This reverses the direction of chains under control, from descending to ascending, without assuming that $R$ has finitely many elements.
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 15
+  last: 15
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Compare the directions of the two chain conditions.
+- atom: ring.local
+  capability: read
+  reason: Distinguish units in the partition.
+- atom: ring.divisors.roman
+  capability: read
+  reason: State the nonzero convention for the partition.
+- atom: ring.spec.prime
+  capability: read
+  reason: Read primality in the equivalence with maximality.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Interpret maximality in the comparison with prime ideals.
+- atom: ring.crt.nilpotent
+  capability: read
+  reason: Explain why one exponent suffices.
+- atom: ring.artinian.decomposition
+  capability: read
+  reason: Follow the passage to quotients by powers.
+- atom: ring.artinian.twelve
+  capability: read
+  reason: See the recovery of twelve residue classes.
+- atom: ring.artinian.local-associate
+  capability: read
+  reason: Locate the local unit argument.
+- atom: ring.artinian.product-associate
+  capability: read
+  reason: Follow the return from the factors.
+- atom: ring.artinian.associate
+  capability: read
+  reason: Identify the global divisibility conclusion.
+- atom: ring.spec.radical
+  capability: read
+  reason: Identify the intersection of primes with the nilpotent elements.
+annotations:
+  quoted:
+  - Pending ring.artinian.partition, ring.artinian.primes, ring.artinian.finite, ring.artinian.radicals,
+    ring.artinian.nilpotent (#449), ring.jacobson and ring.nilradical (#445), and the Noetherian consequence
+    (#451).

@@ -1,0 +1,35 @@
+id: x.ring.artinian.coprime
+kind: problem
+cluster: artinian-rings
+status: draft
+title: Adding powers of two maximal ideals
+gist: Investigate the sum of powers obtained from two distinct maximal ideals.
+body: In a commutative Artinian ring $R$ with identity [[ring.chains.conditions]], let $M,N$ be distinct
+  maximal ideals [[ring.maximal.definition]]. For an integer $k>1$ show that the powers $M^k,N^k$ [[ring.crt.ordered]]
+  are coprime [[ring.crt.comaximal]]. What if the exponents are different positive integers, or the Artinian
+  hypothesis is dropped?
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 23
+  last: 23
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Identify the extra assumption to test for coprimality.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Specify the distinctness hypothesis on maximal ideals.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Set the same positive exponent on both ideals.
+- atom: ring.crt.comaximal
+  capability: read
+  reason: Read the target for equal powers as a sum of ideals.
+exercises:
+- atom: ring.artinian.coprime
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

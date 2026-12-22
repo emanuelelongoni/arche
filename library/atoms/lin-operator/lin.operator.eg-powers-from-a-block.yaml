@@ -15,7 +15,7 @@ body: |-
 
   Since $2I$ and $N$ commute and $N^2=0$, the binomial theorem leaves two terms:
   $$A^k=2^kI+k2^{k-1}N=2^{k-1}\begin{pmatrix}k+2&k\\-k&2-k\end{pmatrix}\qquad(k\ge1).$$
-  For $k=1$ this is $A$. For $k=2$ it is $\begin{pmatrix}8&2\\-2&0\end{pmatrix}$, which is $A\cdot A$.
+  For $k=1$ this is $A$. For $k=2$ it is $\begin{pmatrix}8&4\\-4&0\end{pmatrix}$, which is $A\cdot A$.
 source:
   path: docs/commissions/atoms-2026-12/a-linear-algebra.md
   original: true
@@ -32,6 +32,5 @@ parts:
 lean:
   path: lean/Arche/Lessons/Operator/SquareRoot.lean
   declaration: Arche.Lessons.Operator.SquareRoot.block
-  scope: Checks the rational characteristic polynomial, chain basis, failure of diagonalisation and both power formulas
-    by truncating the commuting binomial sum. Direct multiplication gives off-diagonal entries 4 and −4 at exponent
-    two, correcting the printed 2 and −2.
+  scope: Checks trace, determinant, characteristic polynomial, the nilpotent part, the basis for the block, the
+    absence of a basis of eigenvectors, the formula for all powers from one on, and the square.

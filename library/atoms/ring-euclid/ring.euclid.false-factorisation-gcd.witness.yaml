@@ -16,7 +16,7 @@ body: |-
   $$(a+bt)(c+dt)=(ac-5bd)+(ad+bc)t.$$
   It inherits no zero divisors from $\mathbb C$, giving [[ring.forced.domain]]. Choose $t=i\sqrt5$, so $\overline t=-t$. For $z=a+bt$ set $N(z)=z\overline z=a^2+5b^2$. For $w=c+dt$ the product formula gives $\overline{zw}=(ac-5bd)-(ad+bc)t=(a-bt)(c-dt)=\overline z\,\overline w$. Rearranging the four factors gives $N(zw)=N(z)N(w)$. The norm is positive for nonzero $z$. As in [[ring.factors.minus-five]], a unit has norm $1$ by multiplying by the norm of its inverse, and $N(z)=1$ gives inverse $\overline z\in D$.
 
-  *Step 2.* Every nonzero nonunit of $D$ factors into irreducibles. Use induction on $N(z)$. An irreducible already gives a factorisation. Otherwise [[ring.content.criteria]] gives $z=xy$ with two nonunits. Neither is zero, so both norms are at least $2$. Since their product is $N(z)$, each is smaller. Joining their factorisations gives one for $z$. This proves the factorisation hypothesis.
+  *Step 2.* Every nonzero nonunit of $D$ factors into irreducibles. Apply [[ring.factors.quadratic-descent]]. Its induction works because splitting a reducible nonzero nonunit into two nonunits [[ring.content.criteria]] replaces the positive integer norm by two smaller norms, each at least $2$.
 
   *Step 3.* A gcd $g$ of $21$ and $3u$, where $u=1+2t$, would have norm $63$. Both $3$ and $u$ divide both entries because $21=3\cdot7=u(1-2t)$. By the common divisor test [[ring.gcd.common]] and greatestness, both divide $g$. Taking norms in these divisibilities and in $g\mid21$, $g\mid3u$ gives
   $$9\mid N(g),\qquad21\mid N(g),\qquad N(g)\mid441,\qquad N(g)\mid189.$$
@@ -28,6 +28,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.factors.quadratic-descent
+  capability: apply
+  reason: Establish existence of factorisations in the domain used to refute gcd existence.
 - atom: ring.gcd.common
   capability: read
   reason: Check the two candidates against both entries before invoking greatestness.

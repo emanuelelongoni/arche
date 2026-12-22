@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There is an irreducible factor $f$ of $p$. A positive degree excludes zero and excludes units by [[ring.content.units]]. Among the positive-degree divisors of $p$ choose one, $f$, of least degree. There is at least one choice because $p$ divides itself. If $f=uv$ with neither factor a unit, both factors would have positive degree. The product degree law [[ring.content.polynomials]] and [[ring.poly.product-degree]] would then give
+  *Step 1.* There is an irreducible factor $f$ of $p$. A positive degree excludes zero and excludes units by [[ring.content.units]]. Among the positive-degree divisors of $p$ choose one, $f$, of least degree. There is at least one choice because $p$ divides itself. If $f=uv$ with neither factor a unit, both factors would have positive degree. The product degree law [[ring.poly.product-degree]] would then give
   $$0<\deg u<\deg f.$$
   But $u$ also divides $p$, contrary to minimality. Thus $f$ is irreducible [[ring.content.criteria]], and we can write $p=fg$.
 
@@ -46,9 +46,6 @@ requires:
 - atom: ring.reduction.root
   capability: apply
   reason: Conclude from the zero value in the enlarged field.
-- atom: ring.content.polynomials
-  capability: apply
-  reason: Bound the degree of a proper nonunit factor strictly below the chosen degree.
 - atom: ring.content.criteria
   capability: apply
   reason: Conclude irreducibility by ruling out a factorisation into two nonunits.

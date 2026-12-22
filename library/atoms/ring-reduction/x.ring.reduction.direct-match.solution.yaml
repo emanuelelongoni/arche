@@ -13,15 +13,12 @@ body: |-
 
   *Step 1.* $p$ divides at least one of the two reversed factors. The two irreducibles have self-reciprocal product, exactly the hypotheses of [[ring.reduction.direct-match]]. Its first conclusion applies because $pq=p_Rq_R$ and [[geo.vanish.prime-generator]] gives the prime ideal $(p)$, since $p$ is irreducible over $K$.
 
-  *Step 2.* If $p\mid p_R$, then $p=\varepsilon p_R$ and $q=\varepsilon q_R$ with $\varepsilon=\pm1$. By the second conclusion of [[ring.reduction.direct-match]], the scalar relating $p$ to $p_R$ equals its own inverse. The product equality therefore gives that same scalar for $q$. For example, take $p=q=X-1$ over $\mathbb Q$. Both reversals are $1-X$, and $pq=X^2-2X+1$ reads the same backwards. Both signs here are negative. Each line is irreducible because the two factor degrees [[ring.poly.degree]] must sum to $1$ by [[ring.content.polynomials]], forcing a nonzero constant factor, a unit by [[ring.content.units]]. Equivalently, [[ring.content.field-degree]] rules out reducibility because two constants cannot multiply to a line. Here the line itself is anti-reciprocal [[ring.reduction.reciprocal]], so the parity test for self-reciprocal polynomials does not apply. $\blacksquare$
+  *Step 2.* If $p\mid p_R$, then $p=\varepsilon p_R$ and $q=\varepsilon q_R$ with $\varepsilon=\pm1$. By the second conclusion of [[ring.reduction.direct-match]], the scalar relating $p$ to $p_R$ equals its own inverse. The product equality therefore gives that same scalar for $q$. For example, take $p=q=X-1$ over $\mathbb Q$. Both reversals are $1-X$, and $pq=X^2-2X+1$ reads the same backwards. Both signs here are negative. Each line is irreducible because the two factor degrees [[ring.poly.degree]] must sum to $1$ by [[ring.content.polynomials]], forcing a nonzero constant factor, a unit by [[ring.content.units]]. Here the line itself is anti-reciprocal [[ring.reduction.reciprocal]], so the parity test for self-reciprocal polynomials does not apply. $\blacksquare$
 source:
   path: library/evidence/reciprocal.md
   original: true
 references: []
 requires:
-- atom: ring.content.field-degree
-  capability: apply
-  reason: Check irreducibility of the two identical linear factors.
 - atom: ring.poly.degree
   capability: read
   reason: Track the degrees in a factorisation of the example.

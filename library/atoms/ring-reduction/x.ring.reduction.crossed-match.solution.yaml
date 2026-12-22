@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* $q=a^{-1}p_R$. By [[ring.reduction.reversal-laws]] and $a\ne0$,
   $$pq=p_Rq_R=(a q_R)(a^{-1}p_R)=p(a^{-1}p_R).$$
-  Cancel $p\ne0$ in the domain [[ring.content.domain]] by [[ring.divisors.left]]. For example, over $\mathbb Q$ take $p=2+4X$ and $q=2+X$, both irreducible because the degrees in a factorisation of a line sum to $1$ by [[ring.content.polynomials]], forcing a nonzero constant factor, which is a unit by [[ring.content.units]]. Equivalently, [[ring.content.field-degree]] rules out reducibility because two constants cannot multiply to a line. Then $p=2(1+2X)=2q_R$ and $q=(4+2X)/2=p_R/2$, and the product is $4+10X+4X^2$.
+  Cancel $p\ne0$ in the domain [[ring.content.domain]] by [[ring.divisors.left]]. For example, over $\mathbb Q$ take $p=2+4X$ and $q=2+X$, both irreducible because the degrees in a factorisation of a line sum to $1$ by [[ring.content.polynomials]], forcing a nonzero constant factor, which is a unit by [[ring.content.units]]. Then $p=2(1+2X)=2q_R$ and $q=(4+2X)/2=p_R/2$, and the product is $4+10X+4X^2$.
 
   *Step 4.* Either $p=\varepsilon p_R,\ q=\varepsilon q_R$ with $\varepsilon=\pm1$, or $p=a q_R,\ q=a^{-1}p_R$ with $a\ne0$. By [[ring.reduction.direct-match]], $p$ divides at least one of $p_R,q_R$. Divisibility of $p_R$ gives the common sign, while divisibility of $q_R$ gives the crossed match just proved. They may overlap. For $p=q=1+X$ both reversals equal the original line, so both alternatives hold with scalar $1$. $\blacksquare$
 source:
@@ -26,9 +26,6 @@ source:
   original: true
 references: []
 requires:
-- atom: ring.content.field-degree
-  capability: apply
-  reason: Apply the degree test to the two lines with exchanged reversals.
 - atom: ring.poly.degree
   capability: read
   reason: Compare the highest and lowest coefficients of the product.

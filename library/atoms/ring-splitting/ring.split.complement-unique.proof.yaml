@@ -25,7 +25,7 @@ body: |-
 
   *Step 4.* The ideal $I$ has no other two-sided complement. Let $J'$ be a two-sided ideal with $R = I \oplus J'$. Steps 1 and 2 apply to $I$ and $J'$, so $J' = \{r \in R : ri = 0 \text{ for all } i \in I\}$. This set is defined by $I$ alone, and it is also equal to $J$. Hence $J' = J$.
 
-  *Step 5.* In $\mathbb Z$ the ideal $2\mathbb Z$ has no complement. If $r \cdot 2 = 0$ then $r = 0$, so only $0$ annihilates $2\mathbb Z$. By Step 2 a complement would be $\{0\}$, but $2\mathbb Z + \{0\} = 2\mathbb Z$ does not contain $1$. $\blacksquare$
+  *Step 5.* In $\mathbb Z$ the ideal $2\mathbb Z$ has no complement. If $r \cdot 2 = 0$ then $r = 0$, so only $0$ annihilates $2\mathbb Z$. By Step 1 every element of a complement annihilates $2\mathbb Z$, so a complement would be $\{0\}$. But $2\mathbb Z + \{0\} = 2\mathbb Z$ does not contain $1$. $\blacksquare$
 
   *What the proof uses*
 
@@ -81,14 +81,13 @@ steps:
   title: Test the even integers
   output: The ideal 2ℤ of ℤ has no complement.
   after:
-  - left
+  - products
 hypotheses:
 - hypothesis: R has an identity.
   used_in:
   - left
   - right
   - unique
-  - integers
 - hypothesis: I and J are two-sided ideals.
   used_in:
   - products
@@ -106,6 +105,7 @@ hypotheses:
   used_in:
   - products
   - unique
+  - integers
 - hypothesis: R is commutative.
   used_in: []
   note: Not assumed. The two annihilators are treated separately.

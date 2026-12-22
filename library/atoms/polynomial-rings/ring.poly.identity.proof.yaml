@@ -1,0 +1,58 @@
+id: ring.poly.identity.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Testing the difference on the whole domain
+gist: The full domain is an infinite grid for both a polynomial and a difference.
+body: |-
+  *The idea*
+
+  Two polynomials can be compared using the same zero test as a single polynomial. Their difference records at each point precisely the discrepancy between their values.
+
+  *The argument*
+
+  *Step 1.* Vanishing everywhere is equivalent to formal zero. Since $R$ itself is infinite, [[ring.poly.grid]] with $S=R$ forces a polynomial vanishing on $R^n$ to be zero. Conversely the zero polynomial vanishes everywhere by [[ring.poly.equality]].
+
+  *Step 2.* Equality everywhere is equivalent to formal equality. For equal functions, substitution as a ring map [[ring.poly.evaluation]] gives
+  $$(p-q)(a)=p(a)-q(a)=0$$
+  at each point. The zero test yields $p-q=0$, so $p=q$. Formal equality gives equal functions by [[ring.poly.equality]]. $\blacksquare$
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.grid
+  capability: apply
+  reason: Use the whole domain as the infinite subset.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Evaluate the difference as a difference of values.
+- atom: ring.poly.equality
+  capability: apply
+  reason: Deduce both forward implications from formal equality.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Take every point
+  output: Vanishing everywhere is equivalent to formal zero.
+- id: s2
+  title: Subtract before testing
+  output: Equality everywhere is equivalent to formal equality.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The domain is infinite.
+  used_in:
+  - s1
+- hypothesis: The coefficients lie in an integral domain.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialFunctions.lean
+  declaration: Arche.PolynomialFunctions.identity
+  scope: Both equivalences by grid on the whole domain, map_sub and direct evaluation.
+proves: ring.poly.identity

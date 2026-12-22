@@ -1,0 +1,22 @@
+id: ring.poly.identity
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Polynomial identity over an infinite domain
+gist: Over an infinite domain, zero functions come only from zero polynomials and equality of functions is
+  equivalent to formal equality.
+body: |-
+  Let $R$ be an infinite integral domain [[ring.forced.domain]] and $p,q\in R[X_1,\ldots,X_n]$ for $n\ge0$. In terms of their functions [[ring.poly.function]],
+  $$(\forall a\in R^n,\ p(a)=0)\iff p=0,\qquad
+  (\forall a\in R^n,\ p(a)=q(a))\iff p=q.$$
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Read a domain as a nonzero commutative ring without zero divisors.
+- atom: ring.poly.function
+  capability: read
+  reason: Interpret vanishing by substitution at each specified tuple.

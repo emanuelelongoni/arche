@@ -1,0 +1,19 @@
+id: ring.poly.false-infinite
+kind: refuted-claim
+cluster: polynomial-rings
+status: draft
+title: Can infinitely many zeros determine a polynomial?
+gist: In two or more variables, an infinite zero set need not force a polynomial to be zero.
+body: For $n\ge2$ and an infinite integral domain [[ring.forced.domain]] $R$, the claim is that every polynomial
+  in $n$ variables over $R$ with infinite zero set [[ring.poly.function]] is formally zero.
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.function
+  capability: read
+  reason: Interpret vanishing by substitution at each specified tuple.
+- atom: ring.forced.domain
+  capability: read
+  reason: Read a domain as a nonzero commutative ring without zero divisors.

@@ -1,0 +1,64 @@
+id: x.ring.poly.zeros.solution
+kind: solution
+cluster: polynomial-rings
+status: draft
+title: Counting the zeros above a fixed point
+gist: The full product supplies whole lines of zeros, while a diagonal supplies just one point on each vertical
+  line.
+body: |-
+  *Answer*
+
+  Vanishing everywhere forces $p=0$. Infinitely many zeros alone do not suffice in general for $n\ge2$. The lost condition is an infinite supply of last coordinates above each fixed tuple of the other coordinates.
+
+  *The argument*
+
+  *Step 1.* The full hypothesis forces formal zero. Take $S=R$ in [[ring.poly.grid]]. Indeed, fixing $a\in R^{n-1}$ lets the final coordinate $t$ range through all of $R$. Thus the line polynomial $p(a,t)$ has infinitely many roots for every $a$, precisely the condition that makes coefficient descent work.
+
+  *Step 2.* An infinite zero set can leave only one last coordinate at each base point. Over the infinite domain $\mathbb R$, take $p=X-Y$. By [[ring.poly.evaluation]], $p(1,0)=1$, so $p$ is nonzero, but $p(t,t)=0$ for every real $t$. Fixing $x$ gives
+  $$p(x,y)=0\iff y=x.$$
+  There is now just one root of the specialized polynomial $x-Y$, so we cannot conclude that its coefficients vanish. This already disproves sufficiency in general. $\blacksquare$
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.grid
+  capability: apply
+  reason: Take the full product as the test grid and identify the line condition.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Evaluate the difference at diagonal and off-diagonal points.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Use the entire domain
+  output: The full hypothesis forces formal zero.
+- id: s2
+  title: Compare a single line of zeros
+  output: An infinite zero set can leave only one last coordinate at each base point.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The domain is infinite.
+  used_in:
+  - s1
+- hypothesis: The polynomial vanishes on the whole Cartesian power.
+  used_in:
+  - s1
+- hypothesis: The second question allows two or more variables.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialFunctions.lean
+  declaration: Arche.PolynomialFunctions.exercise
+  scope: Full-domain specialization of grid and the real two-variable counterexample with singleton vertical
+    fibres.
+solves: x.ring.poly.zeros
+relations:
+- target: ring.poly.false-infinite.witness
+  reason: The same example extends by ignoring extra variables.
+  relation: illuminates

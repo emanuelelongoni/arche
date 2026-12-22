@@ -1,0 +1,53 @@
+id: ring.poly.positive.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: A grid without zero
+gist: Infinitely many positive numbers give a sufficient test set in each variable.
+body: |-
+  *The idea*
+
+  The grid criterion only asks for infinitely many available values. Even a single open ray contains that many values while omitting the additive identity.
+
+  *The argument*
+
+  *Step 1.* The positive ray is infinite and omits $0$. It contains the distinct numbers $1,2,3,\ldots$, whereas $0<0$ is false. In particular it cannot be a subfield [[fld.tower.extension]].
+
+  *Step 2.* The polynomial is zero. The reals form a domain, and all tuples from this infinite set give value zero. Applying [[ring.poly.grid]] gives the assertion. $\blacksquare$
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: A subfield would have to contain the same zero.
+- atom: ring.poly.grid
+  capability: apply
+  reason: Test on the positive ray in every coordinate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the test set
+  output: The positive ray is infinite and omits $0$.
+- id: s2
+  title: Test every tuple
+  output: The polynomial is zero.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The polynomial has real coefficients.
+  used_in:
+  - s2
+- hypothesis: It vanishes on all positive tuples.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialFunctions.lean
+  declaration: Arche.PolynomialFunctions.positiveValues
+  scope: Set.Ioi_infinite for the positive ray, irreflexivity at zero, and grid on that ray for every arity.
+proves: ring.poly.positive

@@ -1,0 +1,19 @@
+id: ring.poly.false-evaluation
+kind: refuted-claim
+cluster: polynomial-rings
+status: draft
+title: Can values detect formal zero?
+gist: The claim that the zero function forces formal zero fails even in one and two variables over a domain.
+body: For every integral domain [[ring.forced.domain]] $R$, a polynomial over $R$ in one or two variables whose
+  function [[ring.poly.function]] vanishes everywhere is claimed to be zero.
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.function
+  capability: read
+  reason: Interpret vanishing by substitution at each specified tuple.
+- atom: ring.forced.domain
+  capability: read
+  reason: Read a domain as a nonzero commutative ring without zero divisors.

@@ -1,0 +1,19 @@
+id: ring.poly.function
+kind: definition
+cluster: polynomial-rings
+status: draft
+title: Polynomial functions and their zero sets
+gist: Substitution assigns a function on tuples to a formal polynomial. The zero set consists of the tuples
+  sent to $0$.
+body: |-
+  Let $R$ be a ring [[ring.divisors.ring]] and $n\ge0$. A formal polynomial in $n$ commuting indeterminates is specified by coefficients $c_d\in R$, indexed by $d=(d_1,\ldots,d_n)\in\mathbb N^n$, with only finitely many nonzero. Its polynomial function sends $a=(a_1,\ldots,a_n)\in R^n$ to
+  $$p(a)=\sum_d c_d a_1^{d_1}\cdots a_n^{d_n}.$$
+  Its zero set is $Z(p)=\{a\in R^n:p(a)=0\}$. In one variable write $a$ for the point itself. Without commutativity the displayed order matters, with coefficients on the left. For instance $2X_1+X_2$ over the integers takes $(3,-6)$ to $6-6=0$, so that point belongs to its zero set.
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Multiply coefficients by ordered powers in a possibly noncommutative ring.

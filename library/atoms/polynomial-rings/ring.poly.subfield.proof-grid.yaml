@@ -1,0 +1,59 @@
+id: ring.poly.subfield.proof-grid
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Using the subfield as a grid
+gist: The grid theorem applies to the image of the infinite subfield inside the coefficient field.
+body: |-
+  *The idea*
+
+  The line argument counts distinct inputs. Inclusion into the larger field preserves distinctness, so arithmetic inside the set of inputs plays no role.
+
+  *The argument*
+
+  *Step 1.* The image $S$ of $K$ in $E$ is infinite and $p$ vanishes on $S^n$. The inclusion $\iota$ is injective [[fld.tower.extension]], so its image is infinite. For each tuple in $S^n$ choose a preimage in $K$ for each coordinate. Its image is the original tuple, where the assumed vanishing therefore applies.
+
+  *Step 2.* The polynomial is formally zero. Since $E$ is a field [[ring.witt.field]], a nonzero factor can be inverted in any zero product, so it is a domain. The infinite subset $S\subseteq E$ therefore meets the hypotheses of [[ring.poly.grid]], which gives $p=0$. $\blacksquare$
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: fld.tower.extension
+  capability: apply
+  reason: Identify a subfield with its injective image.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use the larger field as a domain.
+- atom: ring.poly.grid
+  capability: apply
+  reason: Test on the Cartesian power of the image.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Identify the grid
+  output: The image $S$ of $K$ in $E$ is infinite and $p$ vanishes on $S^n$.
+- id: s2
+  title: Apply the grid theorem
+  output: The polynomial is formally zero.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The subfield is infinite.
+  used_in:
+  - s1
+- hypothesis: The polynomial vanishes on all tuples from that subfield.
+  used_in:
+  - s1
+- hypothesis: The coefficient ring is a field.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialFunctions.lean
+  declaration: Arche.PolynomialFunctions.viaGrid
+  scope: The algebra map has infinite range. Lift a tuple coordinatewise and invoke grid.
+proves: ring.poly.subfield

@@ -1,0 +1,50 @@
+id: ring.poly.false-infinite.witness
+kind: witness
+cluster: polynomial-rings
+status: draft
+title: The diagonal in the real plane
+gist: The nonzero polynomial $X-Y$ has infinitely many real zeros but just one above each first coordinate.
+body: |-
+  *The idea*
+
+  An infinite set of points can meet each vertical line only once. The diagonal does just that, and its equation leaves many other points off the line.
+
+  *The argument*
+
+  *Step 1.* The difference is a nonzero polynomial. The real numbers form an infinite domain. By evaluation [[ring.poly.evaluation]], $p=X-Y$ satisfies $p(1,0)=1-0=1$, whereas the zero polynomial evaluates to $0$.
+
+  *Step 2.* Its zero set is infinite, with a singleton above each first coordinate. Indeed $p(x,y)=0$ exactly when $x=y$. The points $(t,t)$ are distinct for distinct real $t$, but at fixed $x$ the only choice for $y$ is $x$.
+
+  *Step 3.* The failure persists in every dimension at least two. Use $X_1-X_2$ in $n$ variables. The tuple $(1,0,\ldots,0)$ still gives $1$ and all tuples $(t,t,\ldots,t)$ still give distinct zeros, so this is again a nonzero polynomial with infinitely many zeros. $\blacksquare$
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Evaluate the difference of two variables and distinguish it from zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test a point off the line
+  output: The difference is a nonzero polynomial.
+- id: s2
+  title: Count along the line
+  output: Its zero set is infinite, with a singleton above each first coordinate.
+- id: s3
+  title: Ignore additional coordinates
+  output: The failure persists in every dimension at least two.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialFunctions.lean
+  declaration: Arche.PolynomialFunctions.counterexample
+  scope: Infinite real domain, nonzero difference, diagonal equivalence, infinite zero set, singleton fibres
+    and the counterexample in every dimension n+2.
+refutes: ring.poly.false-infinite

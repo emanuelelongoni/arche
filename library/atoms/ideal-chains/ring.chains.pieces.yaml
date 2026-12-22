@@ -1,0 +1,21 @@
+id: ring.chains.pieces
+kind: statement
+cluster: ideal-chains
+status: draft
+title: Two tests for equality of nested ideals
+gist: For nested ideals, the sum and the intersection with one fixed ideal determine whether the inclusion is strict.
+body: |-
+  Let $A\subseteq B$ and $I$ be two-sided ideals [[ring.split.ideals]] in a unital ring. If
+  $$A\cap I=B\cap I\quad\text{and}\quad A+I=B+I,$$
+  then $A=B$. Sums have the meaning of [[ring.ideals.binary-sum]].
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Fix the ambient additive subgroups in the comparison.
+- atom: ring.ideals.binary-sum
+  capability: read
+  reason: Interpret the equality of the two ideal sums.
+source:
+  path: library/evidence/hilbert-basis.md
+  original: true
+references: []

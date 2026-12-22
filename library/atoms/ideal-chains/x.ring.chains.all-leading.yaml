@@ -1,0 +1,27 @@
+id: x.ring.chains.all-leading
+kind: problem
+cluster: ideal-chains
+status: draft
+title: Leading coefficients of an ideal
+gist: Test closure of a set of coefficients when two leading terms can cancel.
+body: |-
+  Let $J$ be a two-sided ideal [[ring.split.ideals]] of $R[X]$ over a unital ring $R$ with central variable $X$. With the quoted convention on leading coefficients, prove that
+  $$\{0\}\cup\{\ell(f): f\in J,\ f\ne0\}$$
+  is a two-sided ideal of $R$.
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Check closure on both sides for a set in the coefficient ring.
+source:
+  path: library/evidence/hilbert-basis.md
+  original: true
+references: []
+exercises:
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+annotations:
+  quoted:
+  - 'ring.poly.degree from #424 supplies degree, leading coefficient and the central variable.'

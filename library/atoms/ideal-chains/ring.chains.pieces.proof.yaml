@@ -1,0 +1,61 @@
+id: ring.chains.pieces.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: Subtracting an approximation
+gist: Every element of the larger ideal differs from one in the smaller ideal by a member of their common intersection
+  with the fixed ideal.
+body: |-
+  *The idea*
+
+  The sum tells us which residues can be represented by an element of $A$. Replacing an element of $B$ by such a representative introduces an error in $I$. The inclusion $A\subseteq B$ keeps that error inside $B$ as well, exactly where the intersection test applies.
+
+  *The argument*
+
+  *Step 1.* Each $b\in B$ has the form $a+i$ with $a\in A$ and $i\in I$. Indeed $b=b+0\in B+I=A+I$, so [[ring.ideals.binary-sum]] gives the decomposition.
+
+  *Step 2.* The error $i$ belongs to $A$. Both $b$ and $a$ belong to $B$, the latter by inclusion. By subtraction in an ideal [[ring.split.ideals]], $$i=b-a\in B\cap I=A\cap I.$$ Thus $b=a+i\in A$. This proves $B\subseteq A$, and the given inclusion proves equality. $\blacksquare$
+requires:
+- atom: ring.ideals.binary-sum
+  capability: apply
+  reason: Decompose a member of the larger ideal using the smaller one.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Keep the difference of the two representatives in the larger ideal.
+source:
+  path: library/evidence/hilbert-basis.md
+  original: true
+references: []
+proves: ring.chains.pieces
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find a representative
+  output: Each $b\in B$ has the form $a+i$ with $a\in A$ and $i\in I$.
+- id: s2
+  title: Recover the error
+  output: The error $i$ belongs to $A$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The three sets are ideals in the same ring.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The smaller ideal is contained in the larger.
+  used_in:
+  - s2
+- hypothesis: Their sums with the fixed ideal agree.
+  used_in:
+  - s1
+- hypothesis: Their intersections with it agree.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/HilbertBasis.lean
+  declaration: Arche.HilbertBasis.pieces
+  scope: Use mem_sup to decompose b, then transfer b−a across the infimum equality.

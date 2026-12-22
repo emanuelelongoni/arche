@@ -1,0 +1,38 @@
+id: ring.chains.extension-route
+kind: explanation
+cluster: ideal-chains
+status: draft
+title: Why both chain conditions pass through an ideal
+gist: To test ascending or descending chains, keep the part inside the ideal and the image in the quotient.
+body: |-
+  Let $I$ be a two-sided ideal of a unital ring $R$. Fix one direction throughout, ascending for Noetherian or descending for Artinian [[ring.chains.conditions]]. The chain criterion quoted here says that $R$ has the chosen property exactly when $R/I$ has it and every chain in that direction of **ideals of $R$ contained in $I$** stops. In particular, we retain absorption by all of $R$.
+
+  For the forward implication, any chain of ambient ideals inside $I$ is already a chain in $R$. A chain of quotient ideals lifts by full preimage to a chain in $R$. The quotient correspondence, quoted here, preserves inclusion both ways. Hence once the preimages stop changing, the quotient ideals stop too.
+
+  For the reverse implication, start with a chain $(J_j)$ in $R$. Intersection with $I$ preserves inclusion, as does passage to
+  $$(J_j+I)/I\subseteq R/I.$$
+  The first chain stops by the condition inside $I$, the second by the quotient condition. Since each sum contains $I$, the membership test [[ring.quotient.over]] gives
+  $$a\in J_j+I\iff a+I\in (J_j+I)/I.$$
+  Thus the sums themselves stop. Now [[ring.chains.two-tests]] applies, since ascending and descending chains alike have comparable terms. In the ascending case the earlier term is the smaller one, and in the descending case the later term is smaller. A zero quotient image needs no exception. If $J_j\subseteq I$, then $J_j+I=I$ and $J_j\cap I=J_j$, so both tests still work.
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Select one direction for the ambient, restricted and quotient chains.
+- atom: ring.quotient.over
+  capability: apply
+  reason: Recover each sum from its image by membership of representatives.
+- atom: ring.chains.two-tests
+  capability: apply
+  reason: Deduce stability once the two chains have stopped in the chosen direction.
+source:
+  path: library/evidence/hilbert-basis.md
+  original: true
+references: []
+annotations:
+  quoted:
+  - 'ring.quotient.chain-conditions and ring.quotient.ideals from #435.'
+  - 'ring.chains.relative from #447.'
+relations:
+- target: grp.series.chain-conditions-closure
+  relation: illuminates
+  reason: The subgroup argument also separates the image from the intersection with the kernel.

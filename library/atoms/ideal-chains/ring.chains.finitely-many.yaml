@@ -1,0 +1,21 @@
+id: ring.chains.finitely-many
+kind: statement
+cluster: ideal-chains
+status: draft
+title: Hilbert basis theorem in finitely many variables
+gist: A finite sequence of central polynomial extensions preserves Noetherianity. Countably many variables can destroy
+  it.
+body: Let $R$ be a unital Noetherian ring for two-sided ideals [[ring.chains.conditions]]. For every $n\ge0$, adjoining
+  $n$ successive central indeterminates gives a Noetherian ring $R[X_1,\ldots,X_n]$. In contrast, over a Noetherian
+  field $K$ the ring in countably many variables of [[ring.chains.variables]] fails the ascending chain condition.
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Distinguish the chain property of the base from that of the extension.
+- atom: ring.chains.variables
+  capability: read
+  reason: Fix the meaning of the countable polynomial ring.
+source:
+  path: library/evidence/hilbert-basis.md
+  original: true
+references: []

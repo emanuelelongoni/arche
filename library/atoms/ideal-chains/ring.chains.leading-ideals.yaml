@@ -1,0 +1,26 @@
+id: ring.chains.leading-ideals
+kind: statement
+cluster: ideal-chains
+status: draft
+title: Ideals of leading coefficients
+gist: Leading coefficients together with zero form a two-sided ideal, even if only polynomials of one prescribed
+  degree are allowed.
+body: |-
+  Let $R$ be a unital ring, $X$ central and $J$ a two-sided ideal [[ring.split.ideals]] in the polynomial ring [[ring.content.polynomials]] $R[X]$. Write $\ell(f)$ for the leading coefficient of $f\ne0$, using the quoted degree convention. Put
+  $$L=\{0\}\cup\{\ell(f):0\ne f\in J\},\qquad
+  L_k=\{0\}\cup\{\ell(f):f\in J,\ \deg f=k\}\quad(k\ge0).$$
+  Both $L$ and every $L_k$ are two-sided ideals in $R$. Moreover $L_k\subseteq L_{k+1}$ and $L=\bigcup_{k\ge0} L_k$.
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Require closure under multiplication on both sides in the polynomial ring.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use formal coefficients rather than values of functions.
+source:
+  path: library/evidence/hilbert-basis.md
+  original: true
+references: []
+annotations:
+  quoted:
+  - 'ring.poly.degree from #424 supplies degree, leading coefficient and the central variable.'

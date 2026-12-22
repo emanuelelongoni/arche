@@ -1,0 +1,48 @@
+id: x.ring.chains.all-leading.solution
+kind: solution
+cluster: ideal-chains
+status: draft
+title: Aligning the powers before subtraction
+gist: Moving to a common power makes the desired difference the coefficient of a single term.
+body: |-
+  *Answer*
+
+  The set is a two-sided ideal. It is the union of the increasing ideals of coefficients at a fixed degree. The extra zero accounts for every cancellation at that degree.
+
+  *The argument*
+
+  *Step 1.* At each index $k$ the allowed coefficients form an ideal. Apply [[ring.chains.leading-ideals]] to the given two-sided ideal and central variable. In particular the coefficient read at power $k$ of $rf$ or $fr$ is $ra$ or $ar$ when $a$ is the coefficient there of $f$. Neither product introduces a higher term.
+
+  *Step 2.* The union is closed under subtraction and under multiplication on either side. Given two coefficients obtained at $j$ and $k$, take $m=\max(j,k)$. Multiply the representatives by $X^{m-j}$ and $X^{m-k}$ respectively. Both coefficients now occur at $m$. Their difference is allowed there, even if it is zero. Each product by a scalar is already allowed at the original degree, and $0$ belongs to every stage. $\blacksquare$
+requires:
+- atom: ring.chains.leading-ideals
+  capability: apply
+  reason: Use the fixed-degree test and pass to a common higher power.
+source:
+  path: library/evidence/hilbert-basis.md
+  original: true
+references: []
+solves: x.ring.chains.all-leading
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Control a single power
+  output: At each index $k$ the allowed coefficients form an ideal.
+- id: s2
+  title: Compare two indices
+  output: The union is closed under subtraction and under multiplication on either side.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The given ideal is two-sided and the variable is central.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/HilbertBasis.lean
+  declaration: Arche.HilbertBasis.leading
+  scope: Identify the union allLeads with the requested set. shift aligns powers and slot gives both scalar actions.

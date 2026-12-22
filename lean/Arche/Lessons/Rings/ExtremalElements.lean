@@ -23,7 +23,13 @@ theorem maximal [Finite P] [Nonempty P] : ∃ m : P, ∀ y, m ≤ y → m = y :=
       have sub : above y ⊂ above x := by
         constructor
         · intro z hz
-          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, lt_trans lt (Finset.mem_filter.mp hz).2⟩
+          have hyz := (Finset.mem_filter.mp hz).2
+          have hxz : x ≤ z := hxy.trans hyz.le
+          have neq : x ≠ z := by
+            intro eq
+            subst z
+            exact ne (le_antisymm hxy hyz.le)
+          exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, lt_of_le_of_ne hxz neq⟩
         · intro rev
           have bad := rev (show y ∈ above x from Finset.mem_filter.mpr ⟨Finset.mem_univ _,lt⟩)
           exact lt_irrefl y (Finset.mem_filter.mp bad).2

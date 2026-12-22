@@ -2,16 +2,17 @@ id: ring.sets.set-notation
 kind: explanation
 cluster: ordered-sets
 status: draft
-title: Index sets, disjoint unions and power sets
-gist: An index marks a position, a disjoint union marks the source of each element, and a power set collects subsets.
+title: Index sets, disjoint unions and orders on small sets
+gist: Tags distinguish repeated copies. Power sets and partial self-maps are totally ordered on an empty set
+  or a singleton.
 body: |-
-  For $n\in\mathbb N$ let $I_n=\{i\in\mathbb Z:1\le i\le n\}$. A family [[grp.order.family]] on $I_n$ has $n$ positions even when some values repeat. In particular $I_0=\varnothing$.
+  For $n\in\mathbb N$ let $I_n=\{i\in\mathbb Z:1\le i\le n\}$. This is the set written $[n]$ in [[grp.order.family]]. A family indexed by it has $n$ positions even when some values repeat, and $I_0=\varnothing$.
 
   The disjoint union $A\sqcup B$ keeps the two sources separate. Model it by the pairs $(0,a)$ for $a\in A$ and $(1,b)$ for $b\in B$, using [[grp.order.cartesian-product]]. When $A$ and $B$ are already disjoint we can forget the tags, as in [[grp.order.disjoint-and-ordinal-sum]]. The power set $\mathcal P(A)$ consists of all subsets of $A$ [[grp.order.eg-power-set]].
 
   For $A=\{u\}$ the union $A\sqcup A$ has two tagged points, while $\mathcal P(A)=\{\varnothing,\{u\}\}$ has two comparable subsets. The power set of the empty set contains just $\varnothing$, so it too is totally ordered. With two distinct points the corresponding singletons are incomparable.
 
-  The same small cases matter for partial functions [[grp.order.eg-partial-functions]]. On $\{u\}$ the empty graph lies below the graph $\{(u,u)\}$ and these exhaust the possibilities. The target is the allowed set of values. A partial function need not attain every value.
+  The same small cases matter for partial functions [[grp.order.eg-partial-functions]]. On the empty set only the empty graph is possible. On $\{u\}$ the empty graph lies below the graph $\{(u,u)\}$ and these exhaust the possibilities. For a partial map into a set $Y$, specifying $Y$ restricts the allowed values without requiring that every value occur.
 requires:
 - atom: grp.order.family
   capability: read

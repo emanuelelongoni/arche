@@ -66,9 +66,9 @@ Each row is one small obligation. It closes every unit it names.
 
 ## Exercises our problems set only in part
 
-1 exercise parts whose mathematics is held, where our problem asks for one step, one direction, a special case or the order of given lines.
+4 exercise parts whose mathematics is held, where our problem asks for one step, one direction, a special case or the order of given lines.
 
-#422 [Exercise 1.13](chapter-1.md#R.x1.13) (ch. 1).
+#422 [Exercise 1.13](chapter-1.md#R.x1.13) (ch. 1); #473 [Exercise B.8(a)](chapter-B.md#R.xB.8.a) (ch. B); #473 [Exercise B.8(b)](chapter-B.md#R.xB.8.b) (ch. B); #473 [Exercise B.8(c)](chapter-B.md#R.xB.8.c) (ch. B).
 
 ## Printed arguments we do not hold by the same route
 
@@ -409,7 +409,7 @@ Each row is one small obligation. It closes every unit it names.
 | #443 [Remark, binary relation](chapter-A.md#R.nA.binary-relation) (ch. A) | reported, claim | Transitivity is quantified over two elements only. It needs three. | — |
 | #473 [Remark, poset](chapter-B.md#R.nB.poset) (ch. B) | misprint, claim | The elements called incomparable are x and y, but the notation is written for a and b. | [`grp.order.poset`](../../atoms/order/grp.order.poset.yaml) (definition) |
 | #473 [Example B.2](chapter-B.md#R.eB.2) (ch. B) | edge-case, claim | The order is said to be total only for a set with one element. It is total for the empty set too. | [`ring.sets.set-notation`](../../atoms/ordered-sets/ring.sets.set-notation.yaml) (explanation) |
-| #473 [Example B.4](chapter-B.md#R.eB.4) (ch. B) | edge-case, claim | For a one-element set there are two partial functions and the order is total. A partial function is also said to have range X, where it should take values in X. | [`ring.sets.set-notation`](../../atoms/ordered-sets/ring.sets.set-notation.yaml) (explanation) |
+| #473 [Example B.4](chapter-B.md#R.eB.4) (ch. B) | edge-case, claim | For a one-element set there are two partial functions and the order is total. A partial function is also said to have range X, where it should take values in X. | [`ring.sets.set-notation`](../../atoms/ordered-sets/ring.sets.set-notation.yaml) (explanation), [`grp.order.eg-partial-functions`](../../atoms/order/grp.order.eg-partial-functions.yaml) (example) |
 | #473 [Remark, two divisor sets](chapter-B.md#R.nB.two-divisor-sets) (ch. B) | misprint, claim | The other elements are said to be divisible by 12; they divide 12. The text points to Figure B.1, but the posets are in Figure B.2. | [`grp.order.eg-two-divisor-sets`](../../atoms/order/grp.order.eg-two-divisor-sets.yaml) (example) |
 | #474 [Remark, supremum](chapter-B.md#R.nB.supremum) (ch. B) | reported, claim | Another upper bound b of S is said to satisfy a ≺ b; the display has the right sign, a ≤ b. | — |
 | #474 [Remark, finite meets](chapter-B.md#R.nB.finite-meets) (ch. B) | reported, claim | The empty subset must be left out: in Z with its usual order it has neither a join nor a meet. | — |
@@ -421,7 +421,6 @@ Each row is one small obligation. It closes every unit it names.
 | #474 [Remark, unions fail](chapter-B.md#R.nB.unions-fail) (ch. B) | reported, claim | The text says that no substructure family is closed under unions. The subgroups of a cyclic group of prime power order form a chain and are closed under nonempty unions, and so are the subspaces of a line. Say: in general not. | — |
 | #473 [Exercise B.7(a)](chapter-B.md#R.xB.7.a) (ch. B) | misprint, claim | The strict order is written with the sign ≤; it needs the strict sign &lt;. | [`x.grp.order.poset.09`](../../atoms/order/x.grp.order.poset.09.yaml) (problem) |
 | #473 [Exercise B.8(a)](chapter-B.md#R.xB.8.a) (ch. B) | misprint, claim | The poset is called X here and P in the rest of the exercise. | [`x.grp.order.mixed-sheet.01`](../../atoms/order/x.grp.order.mixed-sheet.01.yaml) (problem) |
-| #473 [Exercise B.8(c)](chapter-B.md#R.xB.8.c) (ch. B) | incomplete, claim | The relevant maximal elements are those of the ambient poset lying in the two subsets, not the maximal elements in the induced orders. | [`x.grp.order.mixed-sheet.02`](../../atoms/order/x.grp.order.mixed-sheet.02.yaml) (problem) |
 | #474 [Exercise B.2](chapter-B.md#R.xB.2) (ch. B) | reported, claim | With 0 in N the lattice is complete. The claim holds for the positive integers. | — |
 | #473 [Remark, antichain](chapter-B.md#R.nB.antichain) (ch. B) | incomplete, claim | "Every two elements" must mean every two distinct elements. | [`grp.order.chains-and-antichains`](../../atoms/order/grp.order.chains-and-antichains.yaml) (definition) |
 | #473 [Exercise B.13(b)](chapter-B.md#R.xB.13.b) (ch. B) | vacuous, claim | When a < b < c, the first chain can always be extended by c if endpoints are unrestricted. Require maximality in each endpoint interval. | [`x.grp.order.chains-and-antichains.04`](../../atoms/order/x.grp.order.chains-and-antichains.04.yaml) (problem, true or false) |

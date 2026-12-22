@@ -74,7 +74,7 @@
           "grp.order.poset"
         ]
       },
-      "note": "Use a nonempty carrier in the appendix. A chain is nonempty and totally ordered. Incomparability of x and y is written x ∥ y."
+      "note": "Use a nonempty carrier in the appendix. A chain is nonempty and totally ordered. Incomparability of x and y is written x ∥ y. Follow grp.order.chains-and-antichains for nonempty chains and antichains. The definitions in grp.foundations.poset and grp.order.poset respectively allow an empty chain and an empty antichain."
     },
     {
       "ticket": 473,
@@ -87,8 +87,10 @@
       "about": "Writing S ≤ T for subsets when every element of S is below every element of T.",
       "status": "exact",
       "atoms": [
-        "grp.order.supremum"
-      ]
+        "grp.order.supremum",
+        "ring.sets.dominance"
+      ],
+      "note": "S ≤ t makes t an upper bound of S. Dually t ≤ S makes t a lower bound of S."
     },
     {
       "ticket": 473,
@@ -171,7 +173,8 @@
         "fault": "edge-case",
         "note": "For a one-element set there are two partial functions and the order is total. A partial function is also said to have range X, where it should take values in X.",
         "corrected": [
-          "ring.sets.set-notation"
+          "ring.sets.set-notation",
+          "grp.order.eg-partial-functions"
         ]
       },
       "note": "The held criterion for arbitrary source and target specialises to self-maps. A singleton has just the empty graph and the identity, ordered by inclusion."
@@ -200,13 +203,13 @@
         208
       ],
       "about": "Reading a Hasse diagram: x is below y exactly when an upward path joins them.",
-      "status": "exact",
+      "status": "stronger",
       "atoms": [
         "grp.order.covering-and-hasse",
         "grp.foundations.hasse-diagram",
         "ring.sets.number-orders"
       ],
-      "note": "An upward path of positive length expresses strict comparison. A single edge expresses covering."
+      "note": "An upward path of positive length expresses strict comparison. A single edge expresses covering. The catalogue also proves the converse for a finite poset."
     },
     {
       "ticket": 473,
@@ -322,10 +325,12 @@
         209
       ],
       "about": "Zorn's lemma is equivalent to the axiom of choice.",
-      "status": "exact",
+      "status": "stronger",
       "atoms": [
-        "grp.order.zorn-equivalents"
-      ]
+        "grp.order.zorn-equivalents",
+        "grp.order.zorn-equivalents.proof-round-of-implications"
+      ],
+      "note": "The catalogue proves a cycle of implications between five equivalent principles."
     },
     {
       "ticket": 474,
@@ -836,7 +841,7 @@
         217
       ],
       "about": "A finite poset has a maximal element.",
-      "status": "exact",
+      "status": "stronger",
       "atoms": [
         "grp.order.finite-poset-has-maximal",
         "x.grp.order.poset.04",
@@ -845,7 +850,7 @@
         "x.grp.order.poset.04.solution"
       ],
       "task": "set",
-      "note": "The earlier problem asks for the dual assertion. The new problem sets maximality directly, with nonemptiness explicit."
+      "note": "The earlier problem asks for the dual assertion. The new problem sets maximality directly, with nonemptiness explicit. The theorem gives a maximal element above each prescribed point."
     },
     {
       "ticket": 473,
@@ -996,8 +1001,9 @@
           "x.grp.order.mixed-sheet.01"
         ]
       },
-      "task": "set",
-      "note": "Use ring.sets.dominance as the common stem. Each of 1, 5 and 9 is below 11."
+      "task": "part",
+      "note": "Use ring.sets.dominance as the common stem. Each of 1, 5 and 9 is below 11.",
+      "task_note": "The problem and solution use the common dominance notation. The inherited problem still needs a direct link to ring.sets.dominance."
     },
     {
       "ticket": 473,
@@ -1014,8 +1020,9 @@
         "ring.sets.dominance",
         "x.grp.order.mixed-sheet.03.solution"
       ],
-      "task": "set",
-      "note": "Use ring.sets.dominance as the common stem. For the usual order on the naturals take both sets equal to all naturals. No single natural bounds them."
+      "task": "part",
+      "note": "Use ring.sets.dominance as the common stem. For the usual order on the naturals take both sets equal to all naturals. No single natural bounds them.",
+      "task_note": "The problem and solution use the common dominance notation. The inherited problem still needs a direct link to ring.sets.dominance."
     },
     {
       "ticket": 473,
@@ -1032,15 +1039,9 @@
         "ring.sets.dominance",
         "x.grp.order.mixed-sheet.02.solution"
       ],
-      "task": "set",
+      "task": "part",
       "note": "Use ring.sets.dominance as the common stem. Mutual dominance gives equal intersections with the maximal elements of the ambient poset.",
-      "print": {
-        "fault": "incomplete",
-        "note": "The relevant maximal elements are those of the ambient poset lying in the two subsets, not the maximal elements in the induced orders.",
-        "corrected": [
-          "x.grp.order.mixed-sheet.02"
-        ]
-      }
+      "task_note": "The problem and solution use the common dominance notation. The inherited problem still needs a direct link to ring.sets.dominance."
     },
     {
       "ticket": 474,
@@ -1161,7 +1162,8 @@
       "status": "exact",
       "atoms": [
         "grp.order.chains-and-antichains"
-      ]
+      ],
+      "note": "The appendix requires a < b for a chain from a to b. The catalogue also allows the singleton chain when a = b."
     },
     {
       "ticket": 473,
@@ -1237,7 +1239,8 @@
         "x.grp.order.chains-and-antichains.03",
         "x.grp.order.chains-and-antichains.03.solution"
       ],
-      "task": "set"
+      "task": "set",
+      "note": "The exercise in the appendix assumes a < b < c. The catalogue also allows equal endpoints."
     },
     {
       "ticket": 473,
@@ -1261,7 +1264,7 @@
         ]
       },
       "task": "set",
-      "note": "Use part (a) for maximality with fixed ends. In the unrestricted reading both chains would have to be the same singleton, and the hypothesis is impossible for a < b < c."
+      "note": "The appendix requires strict endpoints. The catalogue allows equal endpoints. Use part (a) for maximality with fixed ends. In the unrestricted reading both chains would have to be the same singleton, and the hypothesis is impossible for a < b < c."
     },
     {
       "ticket": 473,
@@ -1272,13 +1275,14 @@
         218
       ],
       "about": "A poset with five elements has a chain or an antichain of three elements.",
-      "status": "exact",
+      "status": "stronger",
       "atoms": [
         "x.grp.order.chains-and-antichains.05",
         "grp.order.height-and-levels",
         "x.grp.order.chains-and-antichains.05.solution"
       ],
-      "task": "set"
+      "task": "set",
+      "note": "The held exercise also shows that four elements do not suffice."
     },
     {
       "ticket": 474,

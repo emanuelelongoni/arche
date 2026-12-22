@@ -1,4 +1,5 @@
 import Mathlib
+import Arche.Lessons.Rings.ExactQuotients
 import Arche.Lessons.Rings.RadicalUnits
 
 namespace Arche.UnitMultiples
@@ -78,7 +79,8 @@ theorem zeroPair (R : Type*) [CommRing R] [IsDomain R] :
 theorem criterion (hb : b ≠ 0) (hx : b = a*x) :
     a ≠ 0 ∧ x ≠ 0 ∧ (∀ y, b = a*y → y = x) ∧ (Proper a b ↔ ¬ IsUnit x) := by
   have h := mul_ne_zero_iff.mp (hx ▸ hb : a*x ≠ 0)
-  have uniq : ∀ y, b = a*y → y = x := fun _ hy => mul_left_cancel₀ h.1 (hy.symm.trans hx)
+  have uniq : ∀ y, b = a*y → y = x := fun _ hy =>
+    (Arche.ExactQuotients.unique h.1 ⟨x,hx⟩).unique hy.symm hx.symm
   rw [mul_comm] at hx
   exact ⟨h.1,h.2,uniq, fun hp hu => hp.2 ⟨x,hu,hx⟩,
     fun hn => ⟨⟨x,hx.trans (mul_comm _ _)⟩, fun hrel => hn (multiplier h.1 hrel hx).1⟩⟩

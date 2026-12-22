@@ -11,24 +11,25 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Neither $a$ nor $x$ is zero, and $x$ is unique. If either factor vanished, [[ring.divisors.laws]] would give $b=0$. To compare a second multiplier $y$ with $x$, subtract the two products:
-  $$ay=b=ax\quad\Longrightarrow\quad a(y-x)=0.$$
-  Since $a\ne0$, the nonzero product law in [[ring.forced.domain]] gives $y=x$. Thus $x=b/a$.
+  *Step 1.* Neither $a$ nor $x$ is zero, and $x$ is unique. If either factor vanished, [[ring.divisors.laws]] would give $b=0$. Because $a\ne0$ and $a\mid b$, [[ring.divisibility.unique]] makes $x$ the only multiplier. Thus $x=b/a$ by [[ring.divisibility.exact]].
 
   *Step 2.* $a$ properly divides $b$ exactly when $x$ is a nonunit. If $x$ is a unit, then $b=xa$ exhibits a unit multiplier, excluding properness by [[ring.divisibility.proper]]. Conversely suppose $x$ is a nonunit. Any unit relation would force $x$ to be a unit by [[ring.divisibility.unit-multiplier]], since $a\ne0$. Hence $a$ divides $b$ without being unit related to it. $\blacksquare$
 requires:
 - atom: ring.divisors.laws
   capability: apply
   reason: Exclude zero for both factors of the nonzero dividend.
-- atom: ring.forced.domain
-  capability: apply
-  reason: Exclude an alternative exact quotient by the nonzero product property.
 - atom: ring.divisibility.proper
   capability: read
   reason: Reduce properness to the absence of a unit factor.
 - atom: ring.divisibility.unit-multiplier
   capability: apply
   reason: Rule out unit relatedness when the given multiplier fails the unit test.
+- atom: ring.divisibility.unique
+  reason: Obtain uniqueness once the divisor has been shown nonzero.
+  capability: apply
+- atom: ring.divisibility.exact
+  reason: Identify the sole possible unit candidate with the quotient.
+  capability: read
 source:
   path: library/evidence/unit-multiples.md
   original: true

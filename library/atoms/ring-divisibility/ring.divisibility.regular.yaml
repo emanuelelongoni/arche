@@ -5,8 +5,9 @@ status: draft
 title: Cancelling a mutual divisor
 gist: Mutual divisors are unit related if either one is cancellable or zero.
 body: Let $R$ be a commutative ring with identity. Let $a,b$ divide each other as in [[ring.factors.associates]].
-  Call an element $z$ regular if $zt=0$ forces $t=0$ for every $t\in R$. Suppose that $b$ is zero or regular, or
-  that $a$ is zero or regular. Then $b=ua$ for some unit $u$, so $a,b$ are unit related as in [[ring.factors.unit-related]].
+  Use regular in the sense of [[ring.divisors.regular]], which excludes zero even in the zero ring. Suppose that
+  $b$ is zero or regular, or that $a$ is zero or regular. Then $b=ua$ for some unit $u$, so $a,b$ are unit related
+  as in [[ring.factors.unit-related]].
 requires:
 - atom: ring.factors.associates
   capability: read
@@ -14,6 +15,9 @@ requires:
 - atom: ring.factors.unit-related
   capability: read
   reason: Distinguish a unit multiplier from the two given multipliers.
+- atom: ring.divisors.regular
+  reason: Distinguish a nonzero cancellable element from the separate zero case.
+  capability: read
 source:
   path: library/evidence/unit-multiples.md
   original: true

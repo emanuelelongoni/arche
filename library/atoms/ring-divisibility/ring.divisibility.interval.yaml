@@ -5,7 +5,7 @@ status: draft
 title: Three continuous functions on a closed interval
 gist: Two continuous functions on a closed interval can divide each other through a multiplier that changes sign.
 body: |-
-  Let $R=C([0,3],\mathbb R)$ be the commutative ring of continuous real functions with pointwise operations and constant identity $1$. Sums and products are continuous as in [[top.loops.interval]], negatives are products by the constant $-1$, and the ring identities hold at each point. Define $a,b,c$ by
+  Let $R=C([0,3],\mathbb R)$ be the commutative ring of continuous real functions with pointwise operations and constant identity $1$. This is the interval subring of [[ring.seq.interval]] for endpoints $0$ and $3$. The affine pieces below are continuous by the real arithmetic laws in [[top.loops.interval]]. Define $a,b,c$ by
   $$\begin{array}{c|ccc}
   t &[0,1]&[1,2]&[2,3]\\ \hline
   a(t)&1-t&0&t-2\\
@@ -17,6 +17,9 @@ requires:
 - atom: top.loops.interval
   capability: read
   reason: Use continuity of real arithmetic to form the pointwise ring and its affine pieces.
+- atom: ring.seq.interval
+  reason: Use the commutative pointwise subring on the closed interval from zero to three.
+  capability: apply
 source:
   path: library/evidence/unit-multiples.md
   original: true

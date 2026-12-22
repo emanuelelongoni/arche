@@ -6,9 +6,9 @@ title: Eisenstein’s criterion at a prime element
 gist: Eisenstein’s divisibilities exclude a split into smaller degrees and give irreducibility for primitive
   polynomials.
 body: |-
-  Let $R$ be an integral domain [[ring.forced.domain]], $p$ a nonzero prime element [[ring.content.criteria]] and $f=\sum_{i=0}^n a_iX^i$ a polynomial of degree $n>0$ [[ring.content.polynomials]]. Suppose
+  Let $R$ be an integral domain [[ring.forced.domain]], $p$ a nonzero prime element [[ring.content.criteria]] and $f=\sum_{i=0}^n a_iX^i$ a polynomial of degree $n>0$ [[ring.content.polynomials]] with leading coefficient $a_n$ [[ring.poly.degree]]. Suppose
   $$p\nmid a_n,\qquad p\mid a_i\quad(0\le i<n),\qquad p^2\nmid a_0.$$
-  Then $f$ is degreewise irreducible in the quoted sense that no product of two polynomials of degree less than $n$ equals $f$.
+  Then $f$ is degreewise irreducible in the sense of [[ring.content.degreewise]]. That is, no product of two polynomials of degree less than $n$ equals $f$.
 
   If $f$ is also primitive, meaning that every common divisor of its coefficients is a unit [[ring.content.criteria]], then $f$ is irreducible in $R[X]$. No gcd is required.
 source:
@@ -16,6 +16,12 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.content.degreewise
+  capability: read
+  reason: Read the obstruction as a restriction on the degrees of both factors.
+- atom: ring.poly.degree
+  capability: read
+  reason: Identify the coefficient that the prime must miss.
 - atom: ring.forced.domain
   capability: read
   reason: Allow products of nonzero polynomials to retain their expected degrees.
@@ -25,7 +31,3 @@ requires:
 - atom: ring.content.polynomials
   capability: read
   reason: Specify the leading term and the degrees allowed in a split.
-annotations:
-  quoted:
-  - Degree, leading coefficient and monicity use ring.poly.degree from #424.
-  - Degreewise irreducibility is the convention in ring.content.degreewise from #465.

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Reversal fixes every unit of $D[X]$, and if $f$ is irreducible then $f_R$ is a nonunit. A unit times its inverse has degree zero, so both degrees are zero by [[ring.content.polynomials]]. Thus polynomial units are unit constants as in [[ring.content.units]], and reversing a constant leaves its single coefficient in place. Now assume $f$ irreducible. Since $f(0)\ne0$, [[ring.reduction.reversal-laws]] gives $(f_R)_R=f$. Thus $f_R$ cannot be a unit, since reversing that unit would fix it and give the nonunit $f$.
+  *Step 1.* Reversal fixes every unit of $D[X]$, and if $f$ is irreducible then $f_R$ is a nonunit. A unit times its inverse has degree zero [[ring.poly.degree]], so both degrees are zero by [[ring.content.polynomials]]. Thus polynomial units are unit constants as in [[ring.content.units]], and reversing a constant leaves its single coefficient in place. Now assume $f$ irreducible. Since $f(0)\ne0$, [[ring.reduction.reversal-laws]] gives $(f_R)_R=f$. Thus $f_R$ cannot be a unit, since reversing that unit would fix it and give the nonunit $f$.
 
   *Step 2.* If $f_R=gh$, then $f=g_Rh_R$ and $g(0),h(0)\ne0$. Since $f(0)\ne0$ implies $f\ne0$, the constant of $f_R$ is nonzero by [[ring.reduction.reversal-laws]]. Thus $g(0)h(0)\ne0$, forcing both factors there to be nonzero. Since $f(0)\ne0$, [[ring.reduction.reversal-laws]] gives
   $$f=(f_R)_R=(gh)_R=g_Rh_R.$$
@@ -24,6 +24,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Distinguish positive degrees from the degrees of units.
 - atom: ring.content.polynomials
   capability: apply
   reason: Show a polynomial unit has degree zero.
@@ -82,6 +85,3 @@ lean:
   scope: fixedUnit proves that every unit is fixed via Polynomial.isUnit_iff and reverse_C. reverseIrr and
     irreducibility use that fact in both directions over a domain.
 proves: ring.reduction.reverse-irreducible
-annotations:
-  quoted:
-  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

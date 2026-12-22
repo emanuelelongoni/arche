@@ -15,7 +15,7 @@ body: |-
   $$(34,48,28,8)=2(17,24,14,4).$$
   The constant $34=4\cdot8+2$ is not divisible by $4$. The leading coefficient $1$ is odd and forces primitivity [[ring.content.gcd]], so [[ring.reduction.element]] applies at $2$.
 
-  *Step 2.* The quartic is irreducible in $\mathbb Q[X]$. The polynomial is nonconstant and primitive. The quoted comparison [[ring.content.transfer]] therefore carries the integer conclusion to the rational coefficients of the question. $\blacksquare$
+  *Step 2.* The quartic is irreducible in $\mathbb Q[X]$. The polynomial is nonconstant and primitive. The comparison [[ring.content.transfer]] therefore carries the integer conclusion to the rational coefficients of the question. $\blacksquare$
 source:
   path: library/evidence/eisenstein-elements.md
   original: true
@@ -58,6 +58,3 @@ lean:
   scope: Both coefficient rings. Applies element in the integers and uses IsPrimitive.Int.irreducible_iff_irreducible_map_cast
     for the rational comparison.
 solves: x.ring.reduction.even-quartic
-annotations:
-  quoted:
-  - Gauss transfer for primitive integer polynomials.

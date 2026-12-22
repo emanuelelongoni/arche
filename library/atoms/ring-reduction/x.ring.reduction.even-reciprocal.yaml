@@ -5,12 +5,15 @@ status: draft
 title: Parity of a self-reciprocal irreducible
 gist: Determine the degree parity after excluding the associates of $1+X$.
 body: |-
-  Let $f\in K[X]$ over a field $K$ [[ring.witt.field]] be irreducible [[ring.content.criteria]] and self-reciprocal [[ring.reduction.reciprocal]]. Prove that its degree is even if it is not an associate [[ring.factors.associates]] of $1+X$. Include characteristic $2$.
+  Let $f\in K[X]$ over a field $K$ [[ring.witt.field]] be irreducible [[ring.content.criteria]] and self-reciprocal [[ring.reduction.reciprocal]]. Prove that its degree is even [[ring.poly.degree]] if it is not an associate [[ring.factors.associates]] of $1+X$. Include characteristic $2$.
 source:
   path: library/evidence/reciprocal.md
   original: true
 references: []
 requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Formulate the parity assertion for the highest exponent.
 - atom: ring.reduction.reciprocal
   capability: read
   reason: Read the symmetry of opposite coefficients.
@@ -32,6 +35,3 @@ cue: unnamed
 difficulty:
 - idea
 - coordination
-annotations:
-  quoted:
-  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

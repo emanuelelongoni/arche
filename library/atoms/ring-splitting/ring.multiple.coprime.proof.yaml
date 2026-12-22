@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* A repeated root is a simultaneous zero. At a root $a$ of $f$ in any extension the test [[ring.multiple.test]] says that failure of simplicity is equivalent to $f'(a)=0$. Thus the forbidden pair of equations is $$f(a)=f'(a)=0.$$
 
-  *Step 2.* Relative primality excludes exactly these pairs. For relatively prime polynomials, the quoted Bézout identity over a field gives $Af+Bf'=1$ with $A,B\in F[X]$. At a common zero the left side would be $0$, impossible. Conversely a common nonunit divisor is nonzero because it divides $f\ne0$. It is nonconstant by [[ring.content.units]], so in an algebraic closure [[fld.choices.splitting]] it has a root. Both multiples vanish there. Thus the absence of a common zero forces relative primality. $\blacksquare$
+  *Step 2.* Relative primality excludes exactly these pairs. Apply [[ring.splitting.common]] to $f$ and $f'$ over the base field. To see the two directions, recall that for relatively prime polynomials the Bézout identity [[ring.poly.bezout]] gives $Af+Bf'=1$ with $A,B\in F[X]$. At a common zero the left side would be $0$, impossible. Conversely a common nonunit divisor is nonzero because it divides $f\ne0$. It is nonconstant by [[ring.content.units]], so in an algebraic closure [[fld.choices.splitting]] it has a root. Both multiples vanish there. Thus the absence of a common zero forces relative primality. $\blacksquare$
 source:
   path: library/evidence/multiple-roots.md
   original: true
@@ -21,6 +21,12 @@ source:
   last: 8
 references: []
 requires:
+- atom: ring.poly.bezout
+  capability: apply
+  reason: Explain why a common zero would make a linear combination equal to both $0$ and $1$.
+- atom: ring.splitting.common
+  capability: apply
+  reason: Turn the absence of simultaneous zeros in all extensions into relative primality.
 - atom: ring.multiple.test
   capability: apply
   reason: Detect a second factor by simultaneous vanishing.
@@ -48,8 +54,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/DerivativeTest.lean
   declaration: Arche.Multiple.criterion
-  scope: Uses isRelPrime_iff_isCoprime and the Mathlib common-root criterion in an algebraic closure for
-    necessity. The universal quantifier ranges over the base universe, and simpleEverywhere gives sufficiency
+  scope: Applies RootCopy.common to the polynomial and its derivative.
+    The universal quantifier ranges over the base universe, and simpleEverywhere gives sufficiency
     in arbitrary universes.
 proves: ring.multiple.coprime
 hypotheses:
@@ -61,7 +67,3 @@ hypotheses:
   used_in:
   - s1
   - s2
-annotations:
-  quoted:
-  - The polynomial Bézout identity over a field is the forward implication of isRelPrime_iff_isCoprime.
-    The common-root proof uses aeval_ne_zero_of_isCoprime and isCoprime_iff_aeval_ne_zero_of_isAlgClosed.

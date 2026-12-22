@@ -5,7 +5,7 @@ status: draft
 title: Simple roots and multiple roots
 gist: A simple root has one linear factor and a multiple root has at least two copies.
 body: |-
-  Let $f\ne0$ in $F[X]$ over a field [[ring.witt.field]] $F$. For a root $a$ [[ring.reduction.root]] in an extension $E$ [[fld.tower.extension]], its multiplicity is the largest integer $m$ such that $(X-a)^m$ divides $f$ in $E[X]$. Equivalently, by [[geo.vanish.factor]],
+  Let $f\ne0$ in $F[X]$ over a field [[ring.witt.field]] $F$. For a root $a$ [[ring.reduction.root]] in an extension $E$ [[fld.tower.extension]], write $m$ for its multiplicity [[ring.poly.root-bound]] [[ring.splitting.roots]], calculated in $E[X]$. Equivalently, by [[geo.vanish.factor]],
   $$f=(X-a)^m u,\qquad u(a)\ne0.$$
   The factor theorem gives $m\ge1$ and degree addition [[ring.content.polynomials]] bounds $m$ by $\deg f$. For the zero polynomial every power would divide it.
 
@@ -19,6 +19,12 @@ source:
   last: 39
 references: []
 requires:
+- atom: ring.splitting.roots
+  capability: read
+  reason: Count repeated occurrences after extending coefficients.
+- atom: ring.poly.root-bound
+  capability: read
+  reason: Measure the order of the linear factor at a root.
 - atom: ring.reduction.root
   capability: read
   reason: Specify the zero whose multiplicity is counted.

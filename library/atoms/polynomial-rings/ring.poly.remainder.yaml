@@ -1,0 +1,27 @@
+id: ring.poly.remainder
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: The remainder and factor theorems with coefficients on the left
+gist: The remainder on division by $X-a$ is $f(a)$, so a root is equivalent to a linear factor on the right.
+body: |-
+  Let $R$ be any ring with identity [[ring.divisors.ring]], $f\in R[X]$ and $a\in R$. With evaluation and right factors as in [[ring.poly.left-evaluation]], there is exactly one pair $q\in R[X],r\in R$ satisfying
+  $$f=q(X)(X-a)+r.$$
+  It has $r=f(a)$. Consequently
+  $$f(a)=0\quad\Longleftrightarrow\quad f=q(X)(X-a)\text{ for some }q\in R[X].$$
+  This includes $a=0$, when $f=qX+c_0$ with $c_0$ the constant coefficient. Over a field this is [[geo.vanish.factor]].
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Allow noncommutative coefficients and the zero ring.
+- atom: ring.poly.left-evaluation
+  capability: read
+  reason: Specify which side carries the coefficient and which carries the linear factor.
+relations:
+- relation: generalises
+  target: geo.vanish.factor
+  reason: The field formulation permits the two factors to exchange places.

@@ -1,0 +1,37 @@
+id: ring.poly.root-bound
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Counting roots with multiplicity in a domain
+gist: A nonzero polynomial over an integral domain has at most its degree many roots counted with multiplicity.
+body: |-
+  Let $R$ be an integral domain [[ring.forced.domain]] and let $f\in R[X]$ be nonzero of degree at most $d\in\mathbb N$, using [[ring.poly.left-evaluation]]. Count a root $a$ with multiplicity equal to the largest exponent $m$ such that $(X-a)^m$ divides $f$ [[ring.content.criteria]]. Then the root multiset in $R$ has size at most $\deg f$, and therefore at most $d$.
+
+  The distinct-root bound modulo a prime appears in [[grp.foundations.root-bound-mod-p]], while [[grp.abelian.false-finite-unit-group-of-ring-cyclic.witness]] shows what can happen with zero divisors.
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Specify when products of nonzero values stay nonzero.
+- atom: ring.poly.left-evaluation
+  capability: read
+  reason: Read degree and evaluation in one variable.
+- atom: ring.content.criteria
+  capability: read
+  reason: Define multiplicity by repeated divisibility.
+relations:
+- relation: illuminates
+  target: grp.foundations.root-bound-mod-p
+  reason: The prime residue case counts distinct roots only.
+- relation: illuminates
+  target: grp.abelian.false-finite-unit-group-of-ring-cyclic.witness
+  reason: The four roots modulo eight exceed degree two.
+- relation: illuminates
+  target: grp.abelian.false-finite-unit-group-of-ring-cyclic
+  reason: The failure of a root count obstructs the cyclicity argument.
+- relation: illuminates
+  target: tech.polynomial-root-bound
+  reason: The group order application counts solutions of a polynomial equation.

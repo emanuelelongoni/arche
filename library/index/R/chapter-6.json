@@ -227,9 +227,12 @@
         150
       ],
       "about": "Over any ring every polynomial is a multiple of x plus a constant.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Over any ring every polynomial is a multiple of x plus a constant."
+      "status": "stronger",
+      "atoms": [
+        "ring.poly.remainder",
+        "ring.poly.remainder.proof"
+      ],
+      "note": "Specialise the remainder formula at a=0, with c₀ for r and X for x."
     },
     {
       "ticket": 425,
@@ -240,9 +243,12 @@
         150
       ],
       "about": "Over Z/4, x cannot be written as a multiple of 2x plus a constant.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Over Z/4, x cannot be written as a multiple of 2x plus a constant."
+      "status": "exact",
+      "atoms": [
+        "ring.poly.false-double",
+        "ring.poly.false-double.witness"
+      ],
+      "note": "Compare constant terms first, then compare the coefficient of X directly instead of cancelling X."
     },
     {
       "ticket": 464,
@@ -374,10 +380,12 @@
       "about": "x²−1 has four roots in Z/8.",
       "status": "exact",
       "atoms": [
-        "grp.abelian.false-finite-unit-group-of-ring-cyclic.witness"
+        "grp.abelian.false-finite-unit-group-of-ring-cyclic.witness",
+        "grp.abelian.false-finite-unit-group-of-ring-cyclic"
       ],
       "proof": {
         "compare": "same",
+        "note": "The same classes 1,3,5,7 square to 1. The witness already records 2·4=0.",
         "atoms": [
           "grp.abelian.false-finite-unit-group-of-ring-cyclic.witness"
         ]
@@ -556,11 +564,15 @@
         152
       ],
       "about": "Over a field F the ring F[x] is a Euclidean domain, with the degree as norm.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Over a field F the ring F[x] is a Euclidean domain, with the degree as norm.",
+      "status": "exact",
+      "atoms": [
+        "ring.poly.full",
+        "ring.poly.full.proof",
+        "ring.euclid.norm"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "note": "The proof is left as an exercise. Apply the unit-leading-coefficient theorem before checking the two degree conditions. Use K for the field F."
       }
     },
     {
@@ -974,9 +986,12 @@
         159
       ],
       "about": "R[x] has the full division algorithm exactly when R is a division ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "R[x] has the full division algorithm exactly when R is a division ring."
+      "status": "exact",
+      "atoms": [
+        "ring.poly.full",
+        "ring.poly.full.proof"
+      ],
+      "note": "State the nonzero convention explicitly and obtain two-sided inverses from two applications to constant divisors."
     },
     {
       "ticket": 465,
@@ -1004,15 +1019,26 @@
         160
       ],
       "about": "Division with remainder in R[x] by a polynomial whose leading coefficient is a unit, over any ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Division with remainder in R[x] by a polynomial whose leading coefficient is a unit, over any ring.",
+      "status": "stronger",
+      "atoms": [
+        "ring.poly.division",
+        "ring.poly.division.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "In the proof the leading coefficient of f is a\\_n, where n is the degree of f, not a\\_d. Rings may be noncommutative here, so the order q·g must be kept."
+        "fault": "misprint",
+        "where": "proof",
+        "note": "With n=deg f and d=deg g, the printed a_d must be a_n throughout the cancellation. For f=X² and g=X the printed coefficient is zero, so it leaves degree two unchanged. Preserve qg in that order.",
+        "corrected": [
+          "ring.poly.division",
+          "ring.poly.division.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "note": "Keep the monic reduction and degree induction. X replaces x, G=u⁻¹g is monic, t=a_n X^(n−d) and s is the quotient after subtraction. The proof also covers constants by the same induction and adds uniqueness.",
+        "atoms": [
+          "ring.poly.division.proof"
+        ]
       }
     },
     {
@@ -1024,17 +1050,20 @@
         160
       ],
       "about": "Dividing by x − α leaves a constant remainder, so α is a root exactly when x − α is a factor.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "geo.vanish.factor"
+        "ring.poly.remainder",
+        "ring.poly.remainder.proof",
+        "ring.poly.left-evaluation",
+        "geo.vanish.factor",
+        "geo.vanish.factor.proof"
       ],
-      "gap": "Held over a field and without proof.",
-      "print": {
-        "fault": "reported",
-        "note": "The text asks for α nonzero. The claim holds for α = 0 too."
-      },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "note": "Write a for α and X for x. Identify r by evaluating each shifted monomial, including a=0 and the zero ring.",
+        "atoms": [
+          "ring.poly.remainder.proof"
+        ]
       }
     },
     {
@@ -1046,17 +1075,32 @@
         160
       ],
       "about": "Over any ring, α is a root of f exactly when x − α is a factor.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "geo.vanish.factor"
+        "ring.poly.remainder",
+        "ring.poly.remainder.proof",
+        "ring.poly.left-evaluation",
+        "geo.vanish.factor",
+        "geo.vanish.factor.proof"
       ],
-      "gap": "Held over a field only. Open #403 asks for the proof over a field.",
       "print": {
-        "fault": "reported",
-        "note": "If the ring is not commutative, \"root\" must mean evaluation with coefficients on the left, and \"factor\" a factor on the right, f = q(x)(x−α)."
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "For a possibly noncommutative ring the side must be specified. With coefficients on the left the right factor is X−a, as the displayed division gives.",
+        "corrected": [
+          "ring.poly.remainder",
+          "ring.poly.remainder.proof",
+          "ring.poly.left-evaluation",
+          "geo.vanish.factor",
+          "geo.vanish.factor.proof"
+        ]
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "note": "Keep f=q(X)(X−a)+r with a for α. The field proof already held uses differences of powers. The new argument follows division.",
+        "atoms": [
+          "ring.poly.remainder.proof"
+        ]
       }
     },
     {
@@ -1068,14 +1112,19 @@
         160
       ],
       "about": "Over an integral domain a nonzero polynomial has at most as many roots, with multiplicity, as its degree.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.poly.root-bound",
+        "ring.poly.root-bound.proof",
         "grp.foundations.root-bound-mod-p",
         "tech.polynomial-root-bound"
       ],
-      "gap": "Held for distinct roots modulo a prime and quoted over a field; no integral domain and no multiplicities.",
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "note": "Extract one linear factor per degree drop. Count repetitions with the root multiset, then bound by any d at least the degree.",
+        "atoms": [
+          "ring.poly.root-bound.proof"
+        ]
       }
     },
     {
@@ -1087,18 +1136,19 @@
         161
       ],
       "about": "A polynomial over an integral domain with more roots than its degree, or with infinitely many roots, is zero.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.poly.too-many",
+        "ring.poly.too-many.proof",
         "grp.foundations.root-bound-mod-p",
         "tech.polynomial-root-bound"
       ],
-      "gap": "Same limits as the root bound; the infinite case is not stated.",
-      "print": {
-        "fault": "reported",
-        "note": "It speaks of a polynomial of degree d with d+1 zeros and concludes that it is 0, which has no such degree. Say: of degree at most d."
-      },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "note": "Use degree at most d instead of degree d, more than d distinct roots instead of d+1, and give the infinite-set deduction. The printed implication at exact degree is vacuous for nonzero polynomials.",
+        "atoms": [
+          "ring.poly.too-many.proof"
+        ]
       }
     },
     {
@@ -2129,21 +2179,35 @@
         175
       ],
       "about": "When the quadratic formula holds over a commutative ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "When the quadratic formula holds over a commutative ring.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.poly.quadratic",
+        "x.ring.poly.quadratic.solution",
+        "ring.poly.quadratic-formula",
+        "ring.poly.quadratic-formula.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer names only the condition that 2 and a are units. The solutions then correspond to all square roots of the discriminant, of which there may be none or more than two. The answer carries the number 1 instead of 2."
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The answer label is 1. instead of 2. The unit test permits division. The symbol ±√Δ must range over all square roots, not merely a chosen opposite pair. For Δ=1 modulo 15 there are four.",
+        "corrected": [
+          "x.ring.poly.quadratic",
+          "x.ring.poly.quadratic.solution",
+          "ring.poly.quadratic-formula",
+          "ring.poly.quadratic-formula.proof"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           175,
           176
         ],
-        "compare": "pending",
-        "note": "Printed as 1."
+        "compare": "same",
+        "note": "Complete the square after multiplying by 4a. Write s for each square root instead of ±√Δ. Both inverse equations are explicit.",
+        "atoms": [
+          "x.ring.poly.quadratic.solution"
+        ]
       }
     },
     {
@@ -2155,17 +2219,22 @@
         176
       ],
       "about": "Solve x²+x = 0 over Z/15 by the quadratic formula: four solutions 0, 5, 9, 14.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Solve x²+x = 0 over Z/15 by the quadratic formula: four solutions 0, 5, 9, 14.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.poly.four-solutions",
+        "x.ring.poly.four-solutions.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           175,
           176
         ],
-        "compare": "pending",
-        "note": "Printed as 1."
+        "compare": "same",
+        "note": "Use s for the four roots 1,4,11,14, replacing the repeated ± rows by one table of their images 0,9,5,14.",
+        "atoms": [
+          "x.ring.poly.four-solutions.solution"
+        ]
       }
     },
     {
@@ -2177,21 +2246,35 @@
         176
       ],
       "about": "Solve 3x²+x+1 = 0 over Z/15.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Solve 3x²+x+1 = 0 over Z/15.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.poly.nonunit",
+        "x.ring.poly.nonunit.solution",
+        "ring.poly.false-no-solution",
+        "ring.poly.false-no-solution.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Printed as a second part b); the answer calls it c). The answer says that there are no solutions because 4 has no square root in Z/15. That is false: 2, 7, 8, 13 are square roots of 4. Also 3 is not a unit, so by part a) the formula does not apply, and the printed formula divides by 2 instead of 6. Solving modulo 3 and modulo 5 gives exactly two solutions, 2 and 11."
+        "fault": "false",
+        "where": "answer",
+        "note": "The second b) is called c) in the answer. The assertion that 4 has no square root modulo 15 and the conclusion of no solution are both false. The class 2 refutes both. All square roots are 2,7,8,13. The printed denominator 2 would have to be 6, but 6 is not invertible. Exactly 2 and 11 solve the equation.",
+        "corrected": [
+          "x.ring.poly.nonunit",
+          "x.ring.poly.nonunit.solution",
+          "ring.poly.false-no-solution",
+          "ring.poly.false-no-solution.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           175,
           176
         ],
-        "compare": "pending",
-        "note": "Printed as 1."
+        "compare": "different",
+        "note": "The formula is unavailable. Use reductions modulo 3 and 5, followed by testing both lifts. Keep the second printed b) distinct from the first.",
+        "atoms": [
+          "x.ring.poly.nonunit.solution"
+        ]
       }
     },
     {
@@ -2293,20 +2376,39 @@
         176
       ],
       "about": "A commutative ring has division with remainder in R[x] exactly when it is a field.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A commutative ring has division with remainder in R[x] exactly when it is a field.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.poly.field-test",
+        "x.ring.poly.field-test.solution",
+        "ring.poly.full",
+        "ring.poly.full.proof",
+        "ring.poly.false-ufd-division",
+        "ring.poly.false-ufd-division.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer derives division over a field from unique factorisation, which does not give it (Z[x] is a UFD without division); it follows from the division theorem, Theorem 6.15. The roles of f and g are also swapped: one divides 1 by the constant a. The ring must be nonzero."
+        "fault": "false",
+        "where": "answer",
+        "note": "Unique factorisation does not imply full polynomial division. In ℤ[X], 1 cannot be divided by 2 with zero remainder. Use the leading coefficient theorem. The printed g=1 and f=a swap the roles for f=qg+r. Require 1≠0, since the zero ring has no nonzero divisors to test and is not a field.",
+        "corrected": [
+          "x.ring.poly.field-test",
+          "x.ring.poly.field-test.solution",
+          "ring.poly.full",
+          "ring.poly.full.proof",
+          "ring.poly.false-ufd-division",
+          "ring.poly.false-ufd-division.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           176,
           176
         ],
-        "compare": "pending"
+        "compare": "different",
+        "atoms": [
+          "x.ring.poly.field-test.solution"
+        ],
+        "note": "Use division by a constant and the leading coefficient theorem, with f=1 and g=a in f=qg+r. The printed sufficient direction via unique factorisation fails."
       }
     },
     {

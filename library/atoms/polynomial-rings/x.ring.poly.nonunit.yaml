@@ -1,0 +1,30 @@
+id: x.ring.poly.nonunit
+kind: problem
+cluster: polynomial-rings
+status: draft
+title: A quadratic with leading coefficient three
+gist: Test the quadratic formula and solve a second equation modulo fifteen.
+body: |-
+  In $\mathbb Z/15$ [[ring.residues.classes]], consider
+  $$3x^2+x+1=0.$$
+  Try the quadratic formula [[ring.poly.quadratic-formula]]. Find all square roots of the discriminant and all solutions of the original equation.
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: Read the new leading coefficient modulo fifteen.
+- atom: ring.poly.quadratic-formula
+  capability: read
+  reason: Identify the required denominator and discriminant.
+exercises:
+- atom: ring.poly.quadratic-formula
+  capability: apply
+- atom: ring.residues.classes
+  capability: apply
+cue: named
+difficulty:
+- idea
+- coordination

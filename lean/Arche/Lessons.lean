@@ -378,3 +378,7 @@ import Arche.Lessons.Rings.Subrings
 import Arche.Lessons.Rings.Characteristic
 import Arche.Lessons.Rings.BasicIdeals
 import Arche.Lessons.Rings.QuotientRings
+import Arche.Lessons.Rings.RightDivision
+import Arche.Lessons.Rings.PolynomialDivisionTests
+import Arche.Lessons.Rings.PolynomialRootCount
+import Arche.Lessons.Rings.QuadraticResidues

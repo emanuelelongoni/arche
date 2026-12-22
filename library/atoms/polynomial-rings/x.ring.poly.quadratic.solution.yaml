@@ -1,0 +1,45 @@
+id: x.ring.poly.quadratic.solution
+kind: solution
+cluster: polynomial-rings
+status: draft
+title: Use all square roots of the discriminant
+gist: The denominator must be invertible, and each square root supplies one solution.
+body: |-
+  *The answer*
+
+  The usual formula divides by $2a$, so it requires $2$ and $a$ to be units. The answer is the set
+  $$\{(2a)^{-1}(s-b):s^2=b^2-4ac\}.$$
+  An empty set of square roots gives no solutions, and more than two square roots give more than two solutions. A particular equation with a nonunit denominator might still be solvable by another method.
+
+  *The argument*
+
+  *Step 1.* The formula lists exactly the solutions under the two unit assumptions. If $(2a)t=1$ then $2(at)=1$ and $a(2t)=1$, so commutativity gives both inverses. Conversely [[ring.poly.quadratic-formula]] gives the inverse of $2a$ and the bijection with all square roots when the two factors are units. $\blacksquare$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.quadratic-formula
+  capability: apply
+  reason: Apply the completed-square equivalence and its inverse formula.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: apply
+  title: Test the denominator
+  output: The formula lists exactly the solutions under the two unit assumptions.
+hypotheses:
+- hypothesis: The coefficient ring is commutative with identity.
+  used_in:
+  - apply
+- hypothesis: The equation is quadratic, with $a\ne0$.
+  used_in: []
+  note: The inverse test for a product applies to any $a$.
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticResidues.lean
+  declaration: Arche.QuadraticResidues.denominator
+  scope: Tests the product in both directions, then applies the formula and both inverse equations.
+solves: x.ring.poly.quadratic

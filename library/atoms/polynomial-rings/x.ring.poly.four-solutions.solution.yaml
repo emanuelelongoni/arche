@@ -1,0 +1,63 @@
+id: x.ring.poly.four-solutions.solution
+kind: solution
+cluster: polynomial-rings
+status: draft
+title: Four square roots of the identity
+gist: The solutions modulo $15$ are $0,5,9,14$.
+body: |-
+  *The answer*
+
+  The answer is $\{0,5,9,14\}$. In a ring with zero divisors, solving $s^2=1$ by keeping just $s=\pm1$ can discard solutions. Squaring half the residues and then using sign symmetry avoids that loss.
+
+  *The argument*
+
+  *Step 1.* The square roots of $1$ are $1,4,11,14$. Here $a=b=1,c=0$ and $\Delta=1$. The residue operations [[ring.residues.classes]] give
+  $$\begin{array}{c|rrrrrrrr}
+  s&0&1&2&3&4&5&6&7\\\hline
+  s^2&0&1&4&9&1&10&6&4
+  \end{array}$$
+  Every remaining residue is the negative of a listed one, and $(-s)^2=s^2$. The negatives of $1$ and $4$ give $14$ and $11$.
+
+  *Step 2.* The solutions are $0,5,9,14$. Because $2\cdot8=16\equiv1\pmod{15}$, both $2$ and $a=1$ are units. The bijection in [[ring.poly.quadratic-formula]] gives
+  $$\begin{array}{c|rrrr}s&1&4&11&14\\\hline x=8(s-1)&0&9&5&14\end{array}$$
+  All four values occur and there are no others. $\blacksquare$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.classes
+  capability: apply
+  reason: Compute squares, negatives and the inverse of two.
+- atom: ring.poly.quadratic-formula
+  capability: apply
+  reason: Map the four roots of the discriminant to the solutions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: squares
+  title: List the square roots
+  output: The square roots of $1$ are $1,4,11,14$.
+- id: map
+  title: Apply the inverse map
+  output: The solutions are $0,5,9,14$.
+  after:
+  - squares
+hypotheses:
+- hypothesis: The modulus is fifteen.
+  used_in:
+  - squares
+  - map
+- hypothesis: The coefficients are $1,1,0$.
+  used_in:
+  - squares
+  - map
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticResidues.lean
+  declaration: Arche.QuadraticResidues.first
+  scope: Checks the inverse of two, all square roots of one and all solutions. The forward direction applies
+    formula to the finite root test, and substitution verifies each converse case.
+solves: x.ring.poly.four-solutions

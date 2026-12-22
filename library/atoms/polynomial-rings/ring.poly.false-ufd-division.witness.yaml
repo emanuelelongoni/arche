@@ -1,0 +1,56 @@
+id: ring.poly.false-ufd-division.witness
+kind: witness
+cluster: polynomial-rings
+status: draft
+title: The constant divisor $2$ in integer polynomials
+gist: The identity cannot be divided by $2$ with smaller remainder degree in the integer polynomial ring.
+body: |-
+  *The idea*
+
+  Unique factorisation describes products, but full division would have to manufacture an inverse for an arbitrary nonzero constant. The integer $2$ already separates these demands.
+
+  *The argument*
+
+  *Step 1.* $\mathbb Z[X]$ has unique factorisation. The integers form an integral domain [[ring.forced.domain]]. We quote unique factorisation of integers and apply [[ring.content.inheritance]] to that domain.
+
+  *Step 2.* This polynomial ring lacks full division. Take $f=1$ and $g=2$. A remainder of degree less than zero is zero [[ring.poly.left-evaluation]]. Then $1=q(X)2$ would give $1=2q_0$, impossible because $2q_0$ is even. This contradicts the requirement of [[ring.poly.full]]. $\blacksquare$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Use the integers as a coefficient domain.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Pass unique factorisation from integers to polynomials.
+- atom: ring.poly.left-evaluation
+  capability: read
+  reason: Read the forced zero remainder and the coefficient of degree zero.
+- atom: ring.poly.full
+  capability: read
+  reason: Test the full division property on the constant divisor two.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: ufd
+  title: Check the hypothesis
+  output: $\mathbb Z[X]$ has unique factorisation.
+- id: fail
+  title: Compare the constant terms
+  output: This polynomial ring lacks full division.
+  after:
+  - ufd
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialDivisionTests.lean
+  declaration: Arche.RightDivision.obstruction
+  scope: Includes the integer domain and polynomial UFD via instances. A constant-term obstruction rules out
+    this particular division and the full property.
+refutes: ring.poly.false-ufd-division
+annotations:
+  quoted:
+  - The integers have unique factorisation.

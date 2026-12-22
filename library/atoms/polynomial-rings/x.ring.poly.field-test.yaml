@@ -1,0 +1,30 @@
+id: x.ring.poly.field-test
+kind: problem
+cluster: polynomial-rings
+status: draft
+title: Division in a commutative polynomial ring
+gist: Characterise the nonzero commutative coefficient rings admitting division by every nonzero polynomial.
+body: |-
+  Let $R$ be a nonzero commutative ring with identity [[ring.divisors.ring]]. Prove that $R[X]$ has full division [[ring.poly.full]] if and only if $R$ is a field [[ring.witt.field]].
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Specify commutative multiplication and the identity.
+- atom: ring.poly.full
+  capability: read
+  reason: Understand the division property for every nonzero polynomial.
+- atom: ring.witt.field
+  capability: read
+  reason: Identify the required inverse property.
+exercises:
+- atom: ring.poly.full
+  capability: apply
+- atom: ring.witt.field
+  capability: read
+cue: unnamed
+difficulty:
+- idea

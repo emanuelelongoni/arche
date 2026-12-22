@@ -1,0 +1,38 @@
+id: ring.poly.false-no-solution.witness
+kind: witness
+cluster: polynomial-rings
+status: draft
+title: One residue defeats both claims
+gist: The class of $2$ squares to $4$ and also solves $3x^2+x+1=0$ modulo $15$.
+body: |-
+  *The idea*
+
+  The small ordinary square $4$ survives reduction. Its positive integer square root also makes the quadratic value equal to the modulus itself.
+
+  *The argument*
+
+  *Step 1.* Both nonexistence claims fail. Using residue arithmetic [[ring.residues.classes]] gives
+  $$2^2=4,\qquad 3\cdot2^2+2+1=15\equiv0\pmod{15}.$$
+  Thus $2$ is a witness to existence in each question. $\blacksquare$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.classes
+  capability: apply
+  reason: Reduce both integer evaluations at the same residue.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: two
+  title: Substitute the class of two
+  output: Both nonexistence claims fail.
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticResidues.lean
+  declaration: Arche.QuadraticResidues.printed
+  scope: Direct finite evaluation at two for both equations.
+refutes: ring.poly.false-no-solution

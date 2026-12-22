@@ -1,0 +1,47 @@
+id: x.ring.poly.field-test.solution
+kind: solution
+cluster: polynomial-rings
+status: draft
+title: Apply the inverse test
+gist: Over a nonzero commutative ring the full division criterion is exactly the field condition.
+body: |-
+  *The answer*
+
+  The condition is that $R$ be a field. In the commutative setting a left inverse is already two-sided, so division of the identity by constants detects precisely what is needed to divide by a general polynomial.
+
+  *The argument*
+
+  *Step 1.* Full division is equivalent to being a field. Apply [[ring.poly.full]] to $R$. In one direction the constant equation $1=q_0a$ gives an inverse for every $a\ne0$. With $1\ne0$ and commutativity this is the field definition [[ring.witt.field]]. In the other direction the leading coefficient of every nonzero polynomial is invertible over a field, so the criterion gives full division. $\blacksquare$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.full
+  capability: apply
+  reason: Use both implications of the full division criterion.
+- atom: ring.witt.field
+  capability: read
+  reason: Identify the nonzero commutative case with a field.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: apply
+  title: Specialise the criterion
+  output: Full division is equivalent to being a field.
+hypotheses:
+- hypothesis: The ring is commutative and nonzero with identity.
+  used_in:
+  - apply
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialDivisionTests.lean
+  declaration: Arche.RightDivision.fieldTest
+  scope: Specialises criterion, packaging the inverses as IsField in both directions.
+solves: x.ring.poly.field-test
+relations:
+- relation: illuminates
+  target: ring.poly.false-ufd-division
+  reason: Unique factorisation alone cannot justify the implication from fields to full division.

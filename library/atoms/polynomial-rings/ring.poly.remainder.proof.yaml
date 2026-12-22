@@ -1,0 +1,74 @@
+id: ring.poly.remainder.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Evaluate the difference of two shifted products
+gist: The values of $qX$ and $qa$ agree at $a$ even when evaluation does not preserve arbitrary products.
+body: |-
+  *The idea*
+
+  Division gives a constant term to identify. It would be unsafe to evaluate an arbitrary product by multiplying its values. Here the right factor is special. Its two terms put exactly the same power of $a$ after each coefficient of the quotient.
+
+  *The argument*
+
+  *Step 1.* There is exactly one pair $q,r$ with $f=q(X)(X-a)+r$ and $r\in R$. In the zero ring only the zero polynomial and the zero constant are available. Otherwise $X-a$ is monic of degree $1$, so [[ring.poly.division]] gives a unique quotient and a remainder of degree less than $1$. These remainders are precisely the constants, including zero.
+
+  *Step 2.* The remainder is $f(a)$. Write $q=\sum_i b_i X^i$. Under [[ring.poly.left-evaluation]], the contribution of the $i$th term to the value of $qX-qa$ is
+  $$b_i a^{i+1}-(b_i a)a^i=0.$$
+  Indeed $X$ commutes with the coefficients, and multiplication of powers of $a$ is associative [[ring.divisors.ring]]. Evaluation respects sums by distributivity, so $f(a)=0+r=r$.
+
+  *Step 3.* A root gives exactly a right factor $X-a$, and division by $X$ leaves $c_0$. When $f(a)=0$, division gives $f=q(X)(X-a)$. Conversely such a product has remainder zero, so $f(a)=0$. At zero every positive power vanishes and the constant term contributes $c_0$, giving $f=qX+c_0$. $\blacksquare$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.division
+  capability: apply
+  reason: Obtain existence and uniqueness for the monic linear divisor.
+- atom: ring.poly.left-evaluation
+  capability: apply
+  reason: Compute the value of a shifted monomial and of its right scalar multiple.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Keep addition and multiplication associative during substitution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: divide
+  title: Find a constant remainder
+  output: There is exactly one pair $q,r$ with $f=q(X)(X-a)+r$ and $r\in R$.
+- id: evaluate
+  title: Compare terms with their coefficients in place
+  output: The remainder is $f(a)$.
+  after:
+  - divide
+- id: factor
+  title: Set the constant equal to zero
+  output: A root gives exactly a right factor $X-a$, and division by $X$ leaves $c_0$.
+  after:
+  - divide
+  - evaluate
+hypotheses:
+- hypothesis: The coefficient ring has an identity.
+  used_in:
+  - divide
+  - evaluate
+- hypothesis: The variable commutes with coefficients, and evaluation puts coefficients first.
+  used_in:
+  - evaluate
+  - factor
+- hypothesis: The divisor is the linear polynomial $X-a$.
+  used_in:
+  - divide
+  - evaluate
+lean:
+  path: lean/Arche/Lessons/Rings/RightDivision.lean
+  declaration: Arche.RightDivision.linear
+  scope: Every unital ring, including the trivial case. The evaluation uses eval_mul_X and eval_mul_C_of_commute
+    at the scalar itself. The declaration includes both directions, unique constant remainder and evaluation
+    at zero.
+proves: ring.poly.remainder

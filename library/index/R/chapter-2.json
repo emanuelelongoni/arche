@@ -229,9 +229,18 @@
       "about": "In a commutative ring the multiples of a form the principal ideal of a; a divides b exactly when the ideal of b lies in that of a, and mutual divisors are the elements with equal principal ideals.",
       "status": "exact",
       "atoms": [
+        "ring.ideals.principal",
+        "ring.ideals.divides",
         "ring.factors.associates",
         "ring.chains.multiples"
-      ]
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.ideals.principal.proof",
+          "ring.ideals.divides.proof"
+        ]
+      }
     },
     {
       "ticket": 423,
@@ -355,19 +364,25 @@
         45
       ],
       "about": "Any intersection of ideals is an ideal, so the ideals form a complete lattice; the question of the meet and join of the empty family.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.ideals.lattice",
         "grp.order.intersection-structure",
         "grp.foundations.intersection-closed-family-is-complete-lattice",
         "lin.closure.least"
       ],
-      "gap": "The general theorem on intersection-closed families is held, but never applied to ideals: closure under intersection, and the values R and {0} for the empty family, are missing.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.order.intersection-structure",
-          "grp.foundations.intersection-closed-family-is-complete-lattice",
-          "lin.closure.least"
+          "ring.ideals.lattice.proof"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "claim",
+        "note": "The displayed upper bound condition puts a family of ideals inside an ideal. It is the union of the family that must be contained there.",
+        "corrected": [
+          "ring.ideals.lattice"
         ]
       }
     },
@@ -380,14 +395,28 @@
         45
       ],
       "about": "The sum of a family of ideals is the set of finite sums of elements from its members; it is an ideal and the least one containing them.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.ideals.sum",
+        "ring.ideals.join",
+        "ring.ideals.binary-sum",
         "ring.spec.closed",
         "ring.crt.product"
       ],
-      "gap": "Only the sum of two ideals is used, and it is not proved to be an ideal or the join; arbitrary families are missing.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.join.proof",
+          "ring.ideals.binary-sum.proof"
+        ]
+      },
+      "print": {
+        "fault": "edge-case",
+        "where": "claim",
+        "note": "For the empty family no term can be selected. Allowing a sum of length zero gives the zero ideal.",
+        "corrected": [
+          "ring.ideals.sum"
+        ]
       }
     },
     {
@@ -399,21 +428,27 @@
         46
       ],
       "about": "The union of a chain of ideals is an ideal, although unions of ideals in general are not.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.ideals.chain",
+        "ring.ideals.false-union",
+        "ring.ideals.false-union.witness",
+        "ring.ideals.three-lines",
         "ring.chains.union",
         "grp.foundations.union-of-chain"
       ],
-      "gap": "Held for ascending sequences only; arbitrary totally ordered families, which Zorn arguments need, and a failure for a general union are missing.",
       "print": {
-        "fault": "reported",
-        "note": "The family must be nonempty: the empty chain has empty union, which is not an ideal."
+        "fault": "edge-case",
+        "note": "The empty chain has empty union and must be excluded. The argument checks left products only. Two-sided absorption also needs the right product, which lies in the same member ideal.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.chain"
+        ]
       },
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.chains.union",
-          "grp.foundations.union-of-chain"
+          "ring.ideals.chain.proof"
         ]
       },
       "record": "R.p046-049.span"
@@ -427,15 +462,15 @@
         46
       ],
       "about": "The meet of a family of ideals is its intersection.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.ideals.lattice",
         "grp.order.intersection-structure"
       ],
-      "gap": "Held for general intersection-closed families, not stated for ideals.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.order.intersection-structure"
+          "ring.ideals.lattice.proof"
         ]
       }
     },
@@ -448,15 +483,25 @@
         46
       ],
       "about": "The join of a family of ideals is its sum.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The join of a family of ideals is its sum.",
+      "status": "exact",
+      "atoms": [
+        "ring.ideals.join",
+        "ring.ideals.sum"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "For the empty family the sum, as printed, has no terms to offer and is empty; the join is {0}. The empty sum must be allowed."
+        "fault": "edge-case",
+        "note": "The display does not specify whether a sum may have no terms. For the empty family no positive length is possible. Allowing length zero gives the required zero ideal.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.sum",
+          "ring.ideals.join"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.join.proof"
+        ]
       }
     },
     {
@@ -468,21 +513,24 @@
         46
       ],
       "about": "For a chain of ideals join, sum and union agree.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.ideals.chain",
         "ring.chains.union",
         "ring.chains.capture"
       ],
-      "gap": "Held for ascending sequences, without the comparison with the sum.",
       "print": {
-        "fault": "reported",
-        "note": "Needs a nonempty chain, since the empty union is not an ideal."
+        "fault": "edge-case",
+        "note": "Needs a nonempty chain, since the empty union is not an ideal.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.chain"
+        ]
       },
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.chains.union",
-          "ring.chains.capture"
+          "ring.ideals.chain.proof"
         ]
       }
     },
@@ -495,11 +543,13 @@
         46
       ],
       "about": "The right, left or two-sided ideal generated by a nonempty set is the least such ideal containing it; notation for finitely many generators and for principal ideals.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "ring.chains.span"
+        "ring.chains.span",
+        "ring.ideals.generated",
+        "ring.ideals.one-sided"
       ],
-      "gap": "Two-sided case only; the one-sided versions are missing."
+      "note": "The intersection also works when the generating set is empty. The zero ideal is then a candidate and is least."
     },
     {
       "ticket": 428,
@@ -510,15 +560,19 @@
         46
       ],
       "about": "The generated ideal is the intersection of all ideals of its kind that contain the set.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.ideals.generated",
         "ring.chains.span",
         "lin.closure.least"
       ],
-      "gap": "The least ideal is defined but its existence as an intersection is not proved for ideals, and the one-sided cases are missing.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.generated.proof"
+        ]
+      },
+      "note": "The intersection also works when the generating set is empty. The zero ideal is then a candidate and is least."
     },
     {
       "ticket": 428,
@@ -529,9 +583,20 @@
         47
       ],
       "about": "Why the two-sided ideal generated by X consists of finite sums of terms r x s, why an element of X may be repeated, and the term linear combination in the commutative case.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Why the two-sided ideal generated by X consists of finite sums of terms r x s, why an element of X may be repeated, and the term linear combination in the commutative case."
+      "status": "stronger",
+      "atoms": [
+        "ring.ideals.elements",
+        "ring.ideals.repeated-generator",
+        "ring.ideals.linear"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.elements.proof",
+          "ring.ideals.linear.proof"
+        ]
+      },
+      "note": "Allowing length zero gives the zero ideal for the empty generating set."
     },
     {
       "ticket": 428,
@@ -542,16 +607,26 @@
         47
       ],
       "about": "Elementwise description of a generated two-sided ideal: finite sums of terms r x s.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Elementwise description of a generated two-sided ideal: finite sums of terms r x s.",
+      "status": "stronger",
+      "atoms": [
+        "ring.ideals.elements",
+        "ring.ideals.repeated-generator"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Misprint in the second line: the last right-hand factor is printed with index 1 and must have index n."
+        "fault": "misprint",
+        "note": "Misprint in the second line: the last right-hand factor is printed with index 1 and must have index n.",
+        "where": "claim",
+        "corrected": [
+          "ring.ideals.elements"
+        ]
       },
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.elements.proof"
+        ]
+      },
+      "note": "The same construction works for the empty generating set, using the zero ideal and empty sum."
     },
     {
       "ticket": 428,
@@ -562,16 +637,22 @@
         47
       ],
       "about": "In a commutative ring the generated ideal is the set of finite linear combinations, and a principal ideal is the set of multiples of its generator.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.ideals.linear",
+        "ring.ideals.principal",
         "ring.chains.ordinary",
         "ring.factors.associates",
         "geo.vanish.principal"
       ],
-      "gap": "Only the principal case is held, as a convention; linear combinations of an arbitrary set are missing.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.linear.proof",
+          "ring.ideals.principal.proof"
+        ]
+      },
+      "note": "The same construction works for the empty generating set, using the zero ideal and empty sum."
     },
     {
       "ticket": 430,
@@ -702,9 +783,17 @@
         49
       ],
       "about": "The ideal generated by finitely many elements is the sum of their principal ideals.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The ideal generated by finitely many elements is the sum of their principal ideals."
+      "status": "stronger",
+      "atoms": [
+        "ring.ideals.principal-sum"
+      ],
+      "note": "The proof compares upper bounds for arbitrary generating sets, including the stated finite case.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.ideals.principal-sum.proof"
+        ]
+      }
     },
     {
       "ticket": 430,
@@ -2518,16 +2607,23 @@
         70
       ],
       "about": "Intersecting with a sum of ideals contains the sum of the intersections.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Intersecting with a sum of ideals contains the sum of the intersections.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.meet-sum",
+        "x.ring.ideals.meet-sum.solution",
+        "ring.ideals.false-distributivity",
+        "ring.ideals.false-distributivity.witness"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           70,
           70
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.meet-sum.solution"
+        ]
       }
     },
     {
@@ -2539,16 +2635,23 @@
         70
       ],
       "about": "Adding to an intersection of ideals lands in the intersection of the sums.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Adding to an intersection of ideals lands in the intersection of the sums.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.ideals.sum-meet",
+        "x.ring.ideals.sum-meet.solution",
+        "ring.ideals.false-distributivity",
+        "ring.ideals.false-distributivity.witness"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           70,
           70
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.ideals.sum-meet.solution"
+        ]
       }
     },
     {

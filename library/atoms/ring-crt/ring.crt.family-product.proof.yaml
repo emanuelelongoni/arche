@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The quotient by $\bigcap_i I_i$ is isomorphic to $\prod_i R/I_i$. The pairwise sum condition allows us to apply [[ring.crt.family]]. The isomorphism sends the class of each $r$ to the tuple $(r+I_i)_i$.
 
-  *Step 2.* The quotient by the product gives the same isomorphism. For $n\ge2$ we quote the theorem that the product of finitely many pairwise coprime ideals in a commutative ring equals their intersection,
+  *Step 2.* The quotient by the product gives the same isomorphism. For $n\ge2$ the ideals are pairwise coprime and the ring is commutative, so [[ring.crt.intersection]] gives
   $$I_1\cdots I_n=\bigcap_i I_i.$$
   For $n=1$ both sides equal $I_1$. Consequently $r+I_1\cdots I_n=r+\bigcap_i I_i$ for every $r$. This identifies both the source and the value on each class. In the noncommutative example of [[ring.crt.false-product-any-ring]], a nonzero class modulo the product is already zero in all the target quotients, so the same substitution would destroy injectivity. $\blacksquare$
 source:
@@ -21,6 +21,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.crt.intersection
+  capability: apply
+  reason: Replace the intersection by the product when the family has at least two members.
 - atom: ring.crt.family
   capability: apply
   reason: Apply the isomorphism with the intersection as denominator.

@@ -16,7 +16,7 @@ body: |-
   $$(a_j-a_i)^{-1}m_i-(a_j-a_i)^{-1}m_j=1,$$
   which proves coprimality.
 
-  *Step 2.* There is a solution $p$ which is zero or has degree below $n$. By [[ring.interpolation.crt]] there is some solution $f$. The product $M=\prod_i(x-a_i)$ is monic of degree $n$ because its $n$ factors are monic and linear. The quoted division theorem for polynomials over a field gives
+  *Step 2.* There is a solution $p$ which is zero or has degree below $n$. By [[ring.interpolation.crt]] there is some solution $f$. The product $M=\prod_i(x-a_i)$ is monic of degree $n$ because its $n$ factors are monic and linear. In particular $M$ is nonzero, so division by $M$ in [[ring.ideals.degree-norm]] gives
   $$f=hM+p,\qquad p=0\ \text{or}\ \deg p<n.$$
   Each $m_i$ divides $hM$, so $p$ and $f$ have the same prescribed values.
 
@@ -28,6 +28,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.ideals.degree-norm
+  capability: apply
+  reason: Reduce a solution modulo the monic product to obtain the required degree bound.
 - atom: ring.interpolation.value
   capability: apply
   reason: Convert each evaluation into a linear congruence.
@@ -80,6 +83,3 @@ lean:
   scope: Obtain a congruence solution, reduce it modulo the product and exclude a nonzero difference using
     the degree bound. The declaration minimal records the resulting bound for every distinct solution.
 proves: ring.interpolation.unique
-annotations:
-  quoted:
-  - Polynomial division over a field gives a remainder of smaller degree than the nonzero divisor.

@@ -1,0 +1,21 @@
+id: ring.spec.field-kernel
+kind: statement
+cluster: ring-spectrum
+status: draft
+title: Kernels of maps into fields
+gist: Every unital homomorphism from a commutative ring into a field has a prime kernel.
+body: Let $R$ be a commutative ring with identity, $K$ a field and $f:R\to K$ a unital ring map. Then $\ker
+  f$ is prime. Surjectivity is unnecessary.
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 19
+  last: 19
+references: []
+requires:
+- atom: ring.forced.kernel
+  capability: read
+  reason: Read the ideal consisting of inputs with zero image.
+- atom: ring.spec.prime
+  capability: read
+  reason: Check both parts of primality for that ideal.

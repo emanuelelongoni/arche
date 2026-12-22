@@ -11,18 +11,18 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The formula gives a well-defined map $\Phi$. By [[ring.ideals.matrix-lattice]], $M_n(I)$ is a two-sided ideal, so its quotient is a ring. Two elements represent the same coset modulo a two-sided ideal $J$ exactly when their difference belongs to $J$. The same test works at both levels.
+  *Step 1.* The formula gives a well-defined map $\Phi$. Since $R$ has identity, $I$ is two-sided and $n$ is positive, [[ring.ideals.matrix-lattice]] shows that $M_n(I)$ is a two-sided ideal, so its quotient is a ring by [[ring.quotient.ring]]. Two elements represent the same coset modulo a two-sided ideal $J$ exactly when their difference belongs to $J$ [[ring.quotient.congruence]]. The same test works at both levels.
   $$A+M_n(I)=B+M_n(I)\ \Longleftrightarrow\ A-B\in M_n(I)
   \ \Longleftrightarrow\ A_{ij}-B_{ij}\in I\ \text{for all }i,j.$$
   The last condition says that all entries of the images agree. The ideal in the source is $M_n(I)$ throughout.
 
-  *Step 2.* $\Phi$ preserves addition, multiplication and $1$. Addition is entrywise on both sides. For a product one must also account for the sum over the intermediate index. In the quotient ring $R/I$ we get
+  *Step 2.* $\Phi$ preserves addition, multiplication and $1$. For the ring map test [[ring.forced.map]], addition is entrywise on both sides. For a product one must also account for the sum over the intermediate index. In the quotient ring $R/I$ we get
   $$(AB)_{ij}+I=\sum_k (A_{ik}+I)(B_{kj}+I).$$
   This is exactly entry $(i,j)$ of the product of the images. The identity matrix maps to the identity because diagonal entries $1$ reduce to $1+I$ and off-diagonal zeros to $0+I$.
 
   *Step 3.* $\Phi$ is onto. Given a matrix of classes in $R/I$, choose a representative $a_{ij}$ for each entry. Form $A=(a_{ij})$. Then $A+M_n(I)$ maps to the given matrix. The choices need not be compatible across positions.
 
-  *Step 4.* $\Phi$ is injective and hence an isomorphism. If the image is zero, every entry is in $I$, so $A\in M_n(I)$ and the original class is zero. More generally, equality of two images lets us read the equivalences in the first step backwards. The resulting bijective ring map is the desired isomorphism. $\blacksquare$
+  *Step 4.* $\Phi$ is injective and hence an isomorphism. If the image is zero, every entry is in $I$, so $A\in M_n(I)$ and the original class is zero. More generally, equality of two images lets us read the equivalences for representatives backwards. The resulting bijective ring map is the desired isomorphism. $\blacksquare$
 requires:
 - atom: ring.ideals.matrix-lattice
   capability: apply
@@ -33,6 +33,12 @@ requires:
 - atom: tech.check-well-definedness
   capability: apply
   reason: Check that changing the source representative leaves every reduced entry unchanged.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Take quotient rings at both levels and reduce each finite sum of products.
+- atom: ring.quotient.congruence
+  capability: read
+  reason: Test equality of cosets using the difference of the two representatives.
 source:
   path: library/evidence/matrix-ideals.md
   original: true

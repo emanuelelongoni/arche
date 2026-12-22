@@ -1,0 +1,69 @@
+id: ring.ideals.residue-pid.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Testing for zero products modulo n
+gist: Only prime moduli make the residue ring a domain, although every positive modulus gives principal ideals.
+body: |-
+  *The idea*
+
+  For an integer $n\ge1$, all ideals in $\mathbb Z/n$ are already principal. A factorisation of $n$ can nevertheless make two nonzero classes multiply to zero. This tests the missing part of the domain definition.
+
+  *The argument*
+
+  *Step 1.* Only the domain property remains to be tested. By [[ring.ideals.residues]] every ideal is principal. When $n=1$, the classes of $0$ and $1$ agree, so this ring fails the nontriviality condition of [[ring.forced.domain]].
+
+  *Step 2.* If the ring is a domain then $n$ is prime. For $n\ge2$ nonprime, write $n=ab$ with $1<a,b<n$. Neither factor represents zero, but
+  $$[a][b]=[ab]=[n]=[0].$$
+  This contradicts the domain property.
+
+  *Step 3.* If $n$ is prime then the ring is a principal ideal domain. Since $n>1$, the classes of $0$ and $1$ differ. If $[a][b]=[0]$, then $n\mid ab$. By [[ring.divisibility.positive-factors]], a prime divides at least one factor, so $[a]=[0]$ or $[b]=[0]$. This gives the domain property as well as principality. $\blacksquare$
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: Convert divisibility of the product of representatives into the zero product law.
+- atom: ring.ideals.residues
+  capability: apply
+  reason: Supply principality independently of the domain test.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude the zero ring and products of nonzero factors equal to zero.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Detect zero classes by integer divisibility.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Separate the two conditions
+  output: Only the domain property remains to be tested.
+  after: []
+- id: s2
+  title: Test a composite modulus
+  output: If the ring is a domain then $n$ is prime.
+  after:
+  - s1
+- id: s3
+  title: Use prime divisibility
+  output: If $n$ is prime then the ring is a principal ideal domain.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The modulus n is a positive integer.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalExamples.lean
+  declaration: Arche.PrincipalExamples.residuePID
+  scope: For positive n the conjunction of IsDomain and principality of all ideals is equivalent to primality.
+    The prime direction proves nontriviality and uses prime divisibility on representatives of both factors.
+proves: ring.ideals.residue-pid

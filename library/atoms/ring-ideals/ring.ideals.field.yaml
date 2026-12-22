@@ -1,0 +1,18 @@
+id: ring.ideals.field
+kind: statement
+cluster: ring-ideals
+status: draft
+title: Ideals of a field
+gist: Every field is simple because its nonzero elements are units.
+body: If $F$ is a field and $I$ is an ideal of $F$, then $I=\{0\}$ or $I=F$.
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: The inverse condition applies to each nonzero member of the ideal.
+- atom: ring.split.ideals
+  capability: read
+  reason: The subset is closed under multiplication by arbitrary field elements.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []

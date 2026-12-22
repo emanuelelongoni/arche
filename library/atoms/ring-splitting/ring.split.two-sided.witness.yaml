@@ -2,10 +2,24 @@ id: ring.split.two-sided.witness
 kind: witness
 cluster: ring-splitting
 status: draft
-body: Work in M₂(ℤ) with P = [1,0] [0,0], Q = [0,0] [0,1] and N = [0,0] [1,0] in row order. The
-  diagonal entries give P² = P, Q² = Q, PQ = QP = 0, P + Q = 1, P,Q ≠ 0. Row by column, PN = 0,
-  NP = N, QN = N and NQ = 0. In particular P is not central. Now Q belongs to RQ but QN = N lies
-  in RP and is nonzero, so the zero intersection excludes it from RQ.
+body: |-
+  *The idea*
+
+  In $R=M_2(\mathbb Z)$ the left ideals $RP=\{XP:X\in R\}$ and $RQ=\{XQ:X\in R\}$ for the two diagonal projections consist of matrices supported in the first and second column respectively. Right multiplication can move the second column into the first. Such a product leaves $RQ$ as soon as the moved column is nonzero.
+
+  *The argument*
+
+  *Step 1.* Work in M₂(ℤ) with P = [1,0] [0,0], Q = [0,0] [0,1] and N = [0,0] [1,0] in row order. In matrix notation these are
+  $$P=\begin{pmatrix}1&0\\0&0\end{pmatrix},\quad Q=\begin{pmatrix}0&0\\0&1\end{pmatrix},\quad N=\begin{pmatrix}0&0\\1&0\end{pmatrix}.$$
+  Each matrix has a visible entry equal to $1$.
+
+  *Step 2.* The diagonal entries give P² = P, Q² = Q, PQ = QP = 0, P + Q = 1, P,Q ≠ 0.
+
+  *Step 3.* Row by column, PN = 0, NP = N, QN = N and NQ = 0. In particular P is not central.
+
+  *Step 4.* By [[ring.split.additive]], $RP$ and $RQ$ meet only at zero. Now Q belongs to RQ but QN = N lies in RP and is nonzero, so the zero intersection excludes it from RQ. Indeed $Q=1Q$ and $N=NP$, while
+  $$QN=\begin{pmatrix}0&0\\1&0\end{pmatrix}\ne0.$$
+  Thus the left ideal $RQ$ is not two-sided. $\blacksquare$
 source:
   path: library/sources/R.x2.25.json
   part: two-sided.witness
@@ -24,29 +38,40 @@ requires:
 relations:
 - relation: uses
   target: ring.divisors.reverse.witness
-  reason: Reuse exactly the PN and NP calculations for the same P and N. No choice of zero-divisor
-    convention enters the new conclusion.
+  reason: Reuse exactly the PN and NP calculations for the same P and N. No choice of zero-divisor convention enters
+    the new conclusion.
 - relation: uses
   target: ring.divisors.matrix.solution
   reason: The same Q and QP test provide the second diagonal. Here its right multiples matter.
 lean:
   path: lean/Arche/Lessons/Rings/Splitting.lean
   declaration: Arche.RingSplitting.matrixFailure
-  scope: entries, diagonals, products and escape. Both nonzero generators meet all antecedents.
-    Q times N violates right closure of RQ.
+  scope: entries, diagonals, products and escape. Both nonzero generators meet all antecedents. Q times N violates
+    right closure of RQ.
 steps:
 - id: entries
   output: All three matrices have an entry equal to 1.
+  title: Locate the nonzero entries
 - id: pair
   output: The two diagonal matrices form a complementary pair.
   after:
   - entries
+  title: Check complementarity
 - id: order
   output: Right and left multiplication by P give different results at N.
-  after:
-  - pair
+  title: Multiply in both orders
 - id: escape
-  output: Use the intersection to exclude QN from RQ.
+  output: The product QN is not in RQ, so RQ fails right absorption.
   after:
+  - entries
+  - pair
   - order
+  title: Exclude the product from the second summand
 refutes: ring.split.two-sided
+title: Failure of right absorption for a matrix column
+gist: In integer matrices a left ideal supported in the second column can lose that property under right multiplication.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument

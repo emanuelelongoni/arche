@@ -1,0 +1,52 @@
+id: ring.maps.subring-lattice.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Intersecting subrings
+gist: The same closure tests can be checked in every member at once.
+body: |-
+  *The idea*
+
+  Order all shared-identity subrings of a fixed ring by inclusion. First show that intersections stay in the family. The lattice description then follows from the inclusion order.
+
+  *The argument*
+
+  *Step 1.* Any intersection of subrings is a subring. Each contains $1$. Two elements of the intersection have their difference and product in every member. Thus [[ring.maps.subring-test]] applies. For an empty family every element satisfies the membership condition, giving $R$.
+
+  *Step 2.* The intersection is the meet and the intersection of upper bounds is the join. Every common lower bound lies in every member, hence in the intersection. Each member lies in every upper bound and thus in their intersection, which is contained in each upper bound. These are the bounds of [[grp.order.intersection-structure]]. $\blacksquare$
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.subring-test
+  capability: apply
+  reason: Certify the intersection using only differences, products and one.
+- atom: grp.order.intersection-structure
+  capability: apply
+  reason: Apply the bound formulas to the intersection-closed subrings.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: intersection
+  title: Preserve the tests
+  output: Any intersection of subrings is a subring.
+- id: bounds
+  title: Identify both bounds
+  output: The intersection is the meet and the intersection of upper bounds is the join.
+  after:
+  - intersection
+hypotheses:
+- hypothesis: The family consists of subrings of the same ring with shared identity.
+  used_in:
+  - intersection
+  - bounds
+lean:
+  path: lean/Arche/Lessons/Rings/Subrings.lean
+  declaration: Arche.Subrings.lattice
+  scope: The test constructs the intersection subring before comparison with the meet. The universal bounds
+    include the empty family.
+proves: ring.maps.subring-lattice

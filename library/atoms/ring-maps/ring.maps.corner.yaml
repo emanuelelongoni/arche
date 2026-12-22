@@ -1,0 +1,19 @@
+id: ring.maps.corner
+kind: statement
+cluster: ring-maps
+status: draft
+title: A matrix corner with its own identity
+gist: Restricting to one diagonal coordinate changes the element that acts as one.
+body: |-
+  In $M_2(\mathbb R)$ let $D(t)=\begin{pmatrix}t&0\\0&0\end{pmatrix}$ for $t\in\mathbb R$. The matrices $D(t)$ form a ring with identity $D(1)$ but do not form a subring with the ambient identity.
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Identify the matrix ring and its identity.
+- atom: ring.seq.roman
+  capability: state
+  reason: Distinguish a ring on a subset from a subring.

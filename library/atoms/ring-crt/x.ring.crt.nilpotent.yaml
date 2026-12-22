@@ -1,0 +1,25 @@
+id: x.ring.crt.nilpotent
+kind: problem
+cluster: ring-crt
+status: draft
+title: Recognising nilpotent ideals
+gist: Test ideal nilpotence through products of a fixed length.
+body: |-
+  Let $I$ be a two-sided ideal of a ring with identity. Show that $I$ is nilpotent if and only if some integer $m\ge1$ makes every product of $m$ elements of $I$ zero.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.nilpotent
+  capability: read
+  reason: Interpret nilpotence as vanishing of one positive ideal power.
+exercises:
+- atom: ring.crt.sums
+  capability: select
+- atom: ring.chains.span
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

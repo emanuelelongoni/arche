@@ -1,0 +1,67 @@
+id: ring.localisation.negatives.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Keep the denominator when negating
+gist: The sum of opposite numerators has zero numerator over a permitted square.
+body: |-
+  *The idea*
+
+  The sum rule changes denominators even when adding zero. All fractions with numerator zero will do the same job, so the extra denominator in a sum of opposites causes no difficulty.
+
+  *The argument*
+
+  *Step 1.* The class $0/m$ is the additive identity. By [[ring.localisation.arithmetic]] we have
+  $$0/m+b/n=(0n+mb)/(mn)=mb/(mn)=b/n.$$
+  The last comparison uses witness $1$ in [[ring.localisation.relation]] since $mbn=b(mn)$. This holds for every $b/n$.
+
+  *Step 2.* The negative of $a/m$ is $(-a)/m$. Since $m^2\in M$, the zero calculation applies to the sum
+  $$a/m+(-a)/m=(am-ma)/m^2=0/m^2=0.$$
+  This proves the inverse formula for every allowed name. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Use the addition rule for a general second class and for equal denominators.
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Recognise the unchanged class after scaling both entries.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: zero
+  title: Addition by a zero numerator
+  output: The class $0/m$ is the additive identity.
+- id: negate
+  title: Find the additive inverse
+  output: The negative of $a/m$ is $(-a)/m$.
+  after:
+  - zero
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - zero
+  - negate
+- hypothesis: The denominator set contains $1$ and is closed under products.
+  used_in:
+  - zero
+  - negate
+- hypothesis: $m\in M$.
+  used_in:
+  - zero
+  - negate
+- hypothesis: $a\in R$.
+  used_in:
+  - negate
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationClasses.lean
+  declaration: Arche.Rings.LocalisationClasses.zeroNeg
+  scope: The addition action characterises zero. Adding the negated numerator gives the zero class and determines
+    the negative.
+proves: ring.localisation.negatives

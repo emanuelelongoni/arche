@@ -1,0 +1,61 @@
+id: x.ring.localisation.domain.solution
+kind: solution
+cluster: fractions
+status: draft
+title: The role of the zero multiplier
+gist: Exactly the sets omitting zero preserve the domain property and allow ordinary cross multiplication.
+body: |-
+  *The answer*
+
+  No. The ring is a domain precisely for $0\notin M$, when $a/m=b/n$ means $an=bm$. The decisive step is to cancel the witness, which a zero multiplier would make impossible.
+
+  *The argument*
+
+  *Step 1.* If $0\in M$ the localisation is zero. By [[ring.localisation.collapse]] the constants coincide, contradicting nontriviality. For example $R=\mathbb Z$, $M=\{0,1\}$ gives $0/1=1/1$ although their cross products are $0$ and $1$.
+
+  *Step 2.* For $0\notin M$ the test reduces to cross multiplication. The witness $s$ in [[ring.localisation.relation]] satisfies $s(an-bm)=0$ and cannot vanish. By [[ring.forced.domain]] this forces $an=bm$, and equality of cross products gives witness $1$ in return. In particular $a/m=0/1$ exactly when $a=0$.
+
+  *Step 3.* With zero excluded the localisation is an integral domain. By [[ring.localisation.collapse]] the commutative ring is nonzero. By [[ring.localisation.arithmetic]], a zero product gives $ab/(mn)=0$, hence $ab=0$. Thus $a=0$ or $b=0$, giving $a/m=0$ or $b/n=0$ as required in [[ring.localisation.domain]]. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.collapse
+  capability: apply
+  reason: Decide nontriviality for both alternatives.
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Extract the multiplier in the equality of classes.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Cancel a nonzero multiplier and test the numerator product.
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Read a product through its numerator.
+- atom: ring.localisation.domain
+  capability: recognise
+  reason: Recognise the domain criterion with the corrected hypothesis.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: failure
+  title: Allow zero
+  output: If $0\in M$ the localisation is zero.
+- id: cancel
+  title: Exclude zero
+  output: For $0\notin M$ the test reduces to cross multiplication.
+- id: finish
+  title: Multiply nonzero classes
+  output: With zero excluded the localisation is an integral domain.
+  after:
+  - cancel
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationTests.lean
+  declaration: Arche.Rings.LocalisationTests.domainExercise
+  scope: domain proves the affirmative direction and cross-product test. collapse and counterexample supply
+    the excluded case and its explicit failure.
+solves: x.ring.localisation.domain

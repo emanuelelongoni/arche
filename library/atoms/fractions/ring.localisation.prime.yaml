@@ -1,0 +1,34 @@
+id: ring.localisation.prime
+kind: statement
+cluster: fractions
+status: draft
+title: The local ring at a prime ideal
+gist: Fractions with denominator outside a prime ideal form a subring with exactly one maximal ideal, detected
+  by the numerator.
+body: |-
+  Let $R$ be an integral domain with fraction field $F$ as in [[ring.forced.arithmetic]], and let $P$ be a prime ideal of $R$ as in [[ring.spec.prime]]. Identify $R$ with its image in $F$. The **localisation at $P$** is
+  $$R_P=\{a/d\in F:a,d\in R,\ d\notin P\}.$$
+  This is a subring of $F$. For $M=R\setminus P$ the map sending each class in $M^{-1}R$ to its value $a/d$ is an isomorphism onto $R_P$. The condition $a\in P$ is independent of the chosen name with $d\notin P$. The elements satisfying it form the unique maximal ideal
+  $$N=\{a/d:d\notin P,\ a\in P\}$$
+  of $R_P$. Every element outside $N$ is a unit. Here a maximal ideal is a proper ideal with no strictly larger proper ideal. A commutative ring having exactly one maximal ideal is called local.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Use the properness and product test in the prime ideal hypothesis.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Identify the ambient field with quotients of domain elements.
+- atom: ring.seq.roman
+  capability: read
+  reason: Read subring as containing the ambient identity.
+- atom: ring.split.ideals
+  capability: read
+  reason: Interpret ideal membership and absorption in the smaller ring.
+relations:
+- relation: illuminates
+  target: ring.localisation.domain
+  reason: Cross multiplication identifies the abstract localisation with a concrete subring of the fraction field.

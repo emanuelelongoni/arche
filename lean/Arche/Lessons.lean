@@ -409,3 +409,6 @@ import Arche.Lessons.Rings.SquareTower
 import Arche.Lessons.Rings.QuadraticNorm
 import Arche.Lessons.Rings.FractionConstruction
 import Arche.Lessons.Rings.FractionImages
+import Arche.Lessons.Rings.LocalisationClasses
+import Arche.Lessons.Rings.LocalisationTests
+import Arche.Lessons.Rings.LocalAtPrime

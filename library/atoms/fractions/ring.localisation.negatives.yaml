@@ -1,0 +1,16 @@
+id: ring.localisation.negatives
+kind: statement
+cluster: fractions
+status: draft
+title: Zero and negatives with a prescribed denominator
+gist: A zero numerator gives the additive identity and negating the numerator gives the additive inverse.
+body: |-
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a set containing $1$ and closed under multiplication. Use the classes $a/m$ in the localisation $M^{-1}R$ of [[ring.localisation.arithmetic]]. For every $a\in R$ and $m\in M$, $0/m$ is zero and $-(a/m)=(-a)/m$.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Interpret the two additive operations on classes.

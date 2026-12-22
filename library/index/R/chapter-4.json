@@ -2032,20 +2032,34 @@
         112
       ],
       "about": "Fractions with denominator outside a prime ideal form a ring with exactly one maximal ideal",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Fractions with denominator outside a prime ideal form a ring with exactly one maximal ideal",
+      "status": "exact",
+      "atoms": [
+        "x.ring.localisation.prime",
+        "x.ring.localisation.prime.solution",
+        "ring.localisation.prime",
+        "ring.localisation.prime.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer concludes that an ideal containing 1 equals the whole field F; it equals the local ring. The set of fractions with numerator in P is called an ideal without checking that membership does not depend on the representation."
+        "fault": "incomplete",
+        "note": "On page 112 the denominator must lie outside P. The printed inequality compares an element with an ideal. The ideal containing the identity equals the local ring, not necessarily its ambient field. The numerator test needs independence of representatives and the proposed ideal needs its closure checks.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.localisation.prime",
+          "x.ring.localisation.prime.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           112,
           112
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.localisation.prime.solution",
+          "ring.localisation.prime.proof"
+        ],
+        "note": "Write b,e for the second numerator and denominator. Prove independence using cross products, check the ideal laws and conclude that an ideal containing a unit is the whole local ring."
       }
     },
     {
@@ -2370,20 +2384,28 @@
         116
       ],
       "about": "The relation with an extra multiplier is an equivalence relation",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.localisation.relation",
+        "x.ring.localisation.relation.solution",
+        "ring.localisation.relation",
+        "ring.localisation.relation.proof",
         "ring.forced.pairs",
         "ring.forced.false-pairs-any-ring",
         "ring.forced.pairs.proof"
       ],
-      "gap": "Only for a domain with all nonzero denominators.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           116,
           117
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.localisation.relation.solution",
+          "ring.localisation.relation.proof"
+        ],
+        "note": "The middle denominator n joins the two witnesses s and t. Distribute the multiplier over the difference to recover the two equalities."
       }
     },
     {
@@ -2395,16 +2417,25 @@
         116
       ],
       "about": "The operations are well defined and give a commutative ring",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The operations are well defined and give a commutative ring",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.localisation.arithmetic",
+        "x.ring.localisation.arithmetic.solution",
+        "ring.localisation.arithmetic",
+        "ring.localisation.arithmetic.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           116,
           117
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.localisation.arithmetic.solution",
+          "ring.localisation.arithmetic.proof"
+        ],
+        "note": "Retain the product witness st. Expand both changes for addition and supply the ring laws left implicit."
       }
     },
     {
@@ -2416,16 +2447,25 @@
         116
       ],
       "about": "The identity is m/m",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The identity is m/m",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.localisation.identity",
+        "x.ring.localisation.identity.solution",
+        "ring.localisation.identity",
+        "ring.localisation.identity.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           116,
           117
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.localisation.identity.solution",
+          "ring.localisation.identity.proof"
+        ],
+        "note": "Use a/n instead of b/n for the arbitrary factor. The same cross products verify the identity."
       }
     },
     {
@@ -2437,16 +2477,25 @@
         117
       ],
       "about": "The zero element and negatives",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The zero element and negatives",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.localisation.negatives",
+        "x.ring.localisation.negatives.solution",
+        "ring.localisation.negatives",
+        "ring.localisation.negatives.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           116,
           117
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.localisation.negatives.solution",
+          "ring.localisation.negatives.proof"
+        ],
+        "note": "Use b/n for the arbitrary second class. Opposite numerators give the zero name over the square denominator."
       }
     },
     {
@@ -2458,20 +2507,34 @@
         117
       ],
       "about": "Elements of the multiplicative set become units",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Elements of the multiplicative set become units",
+      "status": "exact",
+      "atoms": [
+        "x.ring.localisation.units",
+        "x.ring.localisation.units.solution",
+        "ring.localisation.units",
+        "ring.localisation.units.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The ring is misprinted with the two letters exchanged; it should be the ring of fractions of R at M."
+        "fault": "misprint",
+        "note": "The ring is misprinted with the two letters exchanged; it should be the ring of fractions of R at M.",
+        "where": "claim",
+        "corrected": [
+          "x.ring.localisation.units",
+          "x.ring.localisation.units.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           116,
           117
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.localisation.units.solution",
+          "ring.localisation.units.proof"
+        ],
+        "note": "Multiply m/1 and 1/m in the ring at M. The reversed letters in the question are corrected."
       }
     },
     {
@@ -2483,16 +2546,25 @@
         117
       ],
       "about": "When the ring of fractions is zero",
-      "status": "missing",
-      "atoms": [],
-      "gap": "When the ring of fractions is zero",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.localisation.collapse",
+        "x.ring.localisation.collapse.solution",
+        "ring.localisation.collapse",
+        "ring.localisation.collapse.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           116,
           117
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.localisation.collapse.solution",
+          "ring.localisation.collapse.proof"
+        ],
+        "note": "Take m=1 in the comparison with zero, then use zero itself as witness for all comparisons."
       }
     },
     {
@@ -2504,20 +2576,38 @@
         117
       ],
       "about": "The map r to r/1, and when it is an embedding",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The map r to r/1, and when it is an embedding",
+      "status": "exact",
+      "atoms": [
+        "x.ring.localisation.embedding",
+        "x.ring.localisation.embedding.solution",
+        "ring.localisation.embedding",
+        "ring.localisation.embedding.proof",
+        "ring.localisation.false-embedding",
+        "ring.localisation.false-embedding.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False as stated if 0 is in M. In this book 0 is not a zero divisor, so for a nonzero R the set M = {0, 1} contains no zero divisors, yet the ring of fractions is zero and the map is not injective. The criterion is that M contains neither 0 nor a zero divisor. The answer has the same gap."
+        "fault": "false",
+        "note": "The nonzero convention for zero divisors overlooks zero as a multiplier in both question and answer. For a nonzero ring exclude zero and all zero divisors from M. The zero source always embeds. In the integers the set consisting of zero and one refutes the original criterion.",
+        "where": "claim",
+        "corrected": [
+          "x.ring.localisation.embedding",
+          "x.ring.localisation.embedding.solution",
+          "ring.localisation.false-embedding",
+          "ring.localisation.false-embedding.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           116,
           117
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.localisation.embedding.solution",
+          "ring.localisation.embedding.proof"
+        ],
+        "note": "The kernel computation is unchanged. The nonzero convention requires the zero source and zero multiplier to be treated separately."
       }
     },
     {
@@ -2529,23 +2619,40 @@
         117
       ],
       "about": "For a domain the ring of fractions is a domain and the relation simplifies",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.localisation.domain",
+        "x.ring.localisation.domain.solution",
+        "ring.localisation.domain",
+        "ring.localisation.domain.proof",
+        "ring.localisation.false-domain",
+        "ring.localisation.false-domain.witness",
         "ring.forced.pairs.proof",
         "ring.forced.pairs"
       ],
-      "gap": "Only for all nonzero denominators.",
       "print": {
-        "fault": "reported",
-        "note": "Fails if 0 is in M: the ring of fractions is then zero. The answer derives that 0 is not in M from the absence of zero divisors, which does not follow. Add the hypothesis. At the end of the answer a/1 and b/1 should be a/m and b/n."
+        "fault": "false",
+        "note": "Fails if 0 is in M: the ring of fractions is then zero. The answer derives that 0 is not in M from the absence of zero divisors, which does not follow. Add the hypothesis. At the end of the answer a/1 and b/1 should be a/m and b/n.",
+        "where": "claim",
+        "corrected": [
+          "x.ring.localisation.domain",
+          "x.ring.localisation.domain.solution",
+          "ring.localisation.false-domain",
+          "ring.localisation.false-domain.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           116,
           117
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.localisation.domain.solution",
+          "ring.localisation.domain.proof"
+        ],
+        "note": "Use a/m and b/n in the conclusion. Cancel the witness only with the added exclusion of zero."
       }
     },
     {
@@ -2557,23 +2664,36 @@
         117
       ],
       "about": "All nonzero denominators give back the field of fractions",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.localisation.fractions",
+        "x.ring.localisation.fractions.solution",
+        "ring.localisation.fractions",
+        "ring.localisation.fractions.proof",
         "ring.forced.pairs",
         "ring.forced.arithmetic"
       ],
-      "gap": "The comparison of the two constructions is missing.",
       "print": {
-        "fault": "reported",
-        "note": "The answer says that every nonzero element of R is a unit and that R is the field of fractions. Both should speak of the ring of fractions of R at M."
+        "fault": "false",
+        "note": "The answer says that every nonzero element of R is a unit and that R is the field of fractions. Both should speak of the ring of fractions of R at M.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.localisation.fractions",
+          "x.ring.localisation.fractions.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           116,
           117
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.localisation.fractions.solution",
+          "ring.localisation.fractions.proof"
+        ],
+        "note": "Exchange the entries of a nonzero fraction. Identify the two constructions by equal names and matching operations over the domain."
       }
     },
     {

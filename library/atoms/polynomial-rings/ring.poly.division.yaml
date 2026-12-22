@@ -1,0 +1,33 @@
+id: ring.poly.division
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Division by a polynomial with invertible leading coefficient
+gist: An invertible leading coefficient gives a unique quotient on the left and a unique remainder of smaller
+  degree.
+body: |-
+  Let $R$ be a ring with identity [[ring.divisors.ring]], possibly noncommutative. Let $g\ne0$ in $R[X]$ have unit leading coefficient, using [[ring.poly.left-evaluation]]. For every $f\in R[X]$ there is exactly one pair $q,r\in R[X]$ with
+  $$f=qg+r,\qquad \deg r<\deg g.$$
+  A zero remainder is allowed. In particular division by a constant unit leaves zero remainder. The failed division in [[ring.poly.false-double]] shows why an arbitrary nonzero leading coefficient will not do.
+
+  For example, work modulo $5$ [[ring.residues.classes]] with $f=X^2+4X+1$ and $g=3X+1$. The inverse of $3$ is $2$, so the first multiple to subtract is $2Xg$. This leaves a linear term which $4g$ cancels.
+  $$f-2Xg=2X+1,\qquad (2X+1)-4g=2.$$
+  Thus $q=2X+4$ and $r=2$, and the constant remainder has degree below $1$.
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.classes
+  capability: apply
+  reason: Compute both leading coefficients and the final remainder modulo five.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Use associative multiplication with an identity, without commuting the coefficients.
+- atom: ring.poly.left-evaluation
+  capability: read
+  reason: Interpret the degree of zero and the leading coefficient of the divisor.
+relations:
+- relation: illuminates
+  target: ring.poly.false-double
+  reason: A nonunit leading coefficient can prevent even the first cancellation.

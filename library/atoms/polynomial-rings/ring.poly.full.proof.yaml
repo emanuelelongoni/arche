@@ -1,0 +1,98 @@
+id: ring.poly.full.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Divide the identity by a constant
+gist: Full division gives left inverses for all nonzero constants, which makes these inverses two-sided.
+body: |-
+  *The idea*
+
+  A divisor of degree zero gives the remainder no room to be nonzero. Taking the dividend to be $1$ then produces an inverse on the left. The apparent asymmetry disappears because the same division is available for that inverse itself.
+
+  *The argument*
+
+  *Step 1.* Full division gives a left inverse to every nonzero $a\in R$. Apply the assumed division property to $f=1$, $g=a$. Since $\deg a=0$, the remainder has to be zero by [[ring.poly.left-evaluation]]. Comparing constant terms gives
+  $$1=q(X)a,\qquad 1=q_0a.$$
+  Put $b=q_0$. Then $b\ne0$ since $1\ne0$.
+
+  *Step 2.* Every nonzero $a$ is a two-sided unit. Choose $c$ with $cb=1$ by the same constant test. Associativity [[ring.divisors.ring]] gives
+  $$c=c(ba)=(cb)a=a.$$
+  Thus $ab=1$ as well as $ba=1$.
+
+  *Step 3.* A division ring gives full division. Every nonzero $g$ has a nonzero leading coefficient, which is a unit by [[ring.witt.division-literal]]. Applying [[ring.poly.division]] to this $g$ gives the required quotient and remainder for every dividend.
+
+  *Step 4.* Over a field, degree gives a Euclidean pair. A field is a domain by [[ring.divisors.field]], so its polynomial ring is a domain by [[ring.content.domain]]. For nonzero $f,g$ the degree law [[ring.content.polynomials]] gives
+  $$\deg(fg)=\deg f+\deg g\ge\deg f.$$
+  A field has inverses for nonzero elements, so full division gives exactly the other requirement of [[ring.euclid.norm]]. $\blacksquare$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.left-evaluation
+  capability: apply
+  reason: Compare constant terms and rule out any nonzero remainder.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Reassociate the product of three proposed inverses.
+- atom: ring.witt.division-literal
+  capability: read
+  reason: Use invertibility of a nonzero leading coefficient.
+- atom: ring.poly.division
+  capability: apply
+  reason: Divide by the arbitrary polynomial after testing its leading coefficient.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Obtain the domain hypothesis for the coefficient field.
+- atom: ring.content.domain
+  capability: apply
+  reason: Pass the domain property to formal polynomials.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Turn the degree sum into the norm inequality.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Read full division as the required remainder condition.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: constant
+  title: Force a left inverse
+  output: Full division gives a left inverse to every nonzero $a\in R$.
+- id: inverse
+  title: Apply the test again
+  output: Every nonzero $a$ is a two-sided unit.
+  after:
+  - constant
+- id: divide
+  title: Use the leading coefficient
+  output: A division ring gives full division.
+- id: field
+  title: Check both conditions on degree
+  output: Over a field, degree gives a Euclidean pair.
+  after:
+  - divide
+hypotheses:
+- hypothesis: The ring is nonzero with identity.
+  used_in:
+  - constant
+  - inverse
+- hypothesis: Full division is assumed in the necessary direction.
+  used_in:
+  - constant
+  - inverse
+- hypothesis: In the converse every nonzero coefficient is a unit.
+  used_in:
+  - divide
+- hypothesis: In the final assertion the coefficients form a field.
+  used_in:
+  - field
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialDivisionTests.lean
+  declaration: Arche.RightDivision.fullDivision
+  scope: Full division iff all nonzero coefficients are units, with the polynomial domain and both Euclidean
+    pair conditions over every field. The unit test even holds vacuously for the zero ring.
+proves: ring.poly.full

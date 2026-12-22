@@ -2,7 +2,8 @@ id: geo.vanish.factor
 kind: statement
 cluster: vanishing
 status: draft
-body: For a in a field K and f in K[X], f(a) = 0 if and only if X − a divides f.
+body: |-
+  For a in a field K and f in K[X], f(a) = 0 if and only if X − a divides f. Over this field [[ring.witt.field]], the value at $a$ is obtained by substitution [[ring.reduction.root]], and divisibility means a product with another polynomial [[ring.content.criteria]]. Since multiplication commutes, this is also the right-factor test of [[ring.poly.remainder]].
 source:
   path: library/sources/A.p432-435.vanishing.json
   part: factor
@@ -18,7 +19,10 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Interpret divisibility by a polynomial through a product.
-annotations:
-  quoted:
-  - Polynomial.dvd_iff_isRoot, where the study page uses the statement. A proof is in geo.vanish.factor.proof.
-    Aluffi's own proof belongs with M052/A.xV.5.5/small-degree/linear-factor.
+title: A linear factor over a field
+gist: A polynomial over a field vanishes at a point exactly when the corresponding linear polynomial divides
+  it.
+relations:
+- relation: illuminates
+  target: ring.poly.remainder
+  reason: The right-factor theorem over arbitrary rings also gives this field case.

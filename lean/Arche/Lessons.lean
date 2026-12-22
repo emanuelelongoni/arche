@@ -431,3 +431,7 @@ import Arche.Lessons.Rings.GaussianSplitting
 import Arche.Lessons.Rings.GaussianQuotients
 import Arche.Lessons.Rings.GaussianAxes
 import Arche.Lessons.Rings.PolynomialInheritance
+import Arche.Lessons.Rings.RightDivision
+import Arche.Lessons.Rings.PolynomialDivisionTests
+import Arche.Lessons.Rings.PolynomialRootCount
+import Arche.Lessons.Rings.QuadraticResidues

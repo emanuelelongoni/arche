@@ -1,0 +1,29 @@
+id: ring.poly.left-evaluation
+kind: definition
+cluster: polynomial-rings
+status: draft
+title: Polynomial evaluation with coefficients on the left
+gist: Evaluation sends $c_iX^i$ to $c_i a^i$, keeping the coefficient to the left of the power.
+body: |-
+  Let $R$ be a ring with identity [[ring.divisors.ring]]. In $R[X]$ the variable $X$ commutes with every coefficient, so $(bX^i)(cX^j)=(bc)X^{i+j}$ even if $bc\ne cb$. For a formal polynomial $f=\sum_i c_iX^i$ with finitely many nonzero coefficients, define its **value** at $a\in R$ by
+  $$f(a)=\sum_i c_i a^i.$$
+  A **root** is a point where the value is zero. This extends the field convention [[ring.reduction.root]]. We say $g$ is a **right factor** of $f$ if $f=qg$ for some polynomial $q$.
+
+  A nonzero polynomial has degree the highest exponent with nonzero coefficient. That coefficient is its leading coefficient. A polynomial with leading coefficient $1$ is monic. Use $\deg0=-\infty$ so that even a nonzero constant has higher degree than zero. A unit has a two-sided multiplicative inverse.
+
+  At $a$ the value of $Xc=cX$ is $ca$. Multiplying the values of $X$ and $c$ instead gives $ac$. If they differ, evaluation at $a$ does not preserve that product.
+
+  Take integer matrices $a=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ and $c=\begin{pmatrix}1&0\\0&0\end{pmatrix}$. Matrix multiplication gives $ca=0$ and $ac=a$. Therefore
+  $$cX=c(X-a)+0=(X-a)c+a.$$
+  With the divisor on the right the remainder is zero, the value at $a$. With it on the left the remainder is $a\ne0$.
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Specify both the identity and the order of coefficient multiplication.
+- atom: ring.reduction.root
+  capability: read
+  reason: Extend the field notion of a root to a possibly noncommutative ring.

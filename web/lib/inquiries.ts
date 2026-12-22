@@ -1,8 +1,10 @@
 import transcription from "../data/inquiries.json";
-import { readText } from "./repo";
 import { developments } from "./developments";
+import { gather, needsOf, type Gathered } from "./gather";
+import { parseMap, parseMeetings, type Edge, type ParsedMap, type Role } from "./maps";
+import { readText } from "./repo";
 
-export type Role = "spine" | "tangent" | "connection";
+export type { Role } from "./maps";
 
 export interface Member {
   handle: string;
@@ -11,89 +13,128 @@ export interface Member {
   role: Role;
   /** The development, when it is written. */
   dev: string | null;
+  /** Its atoms, when it is not written and they are in the library. */
+  gathered: Gathered | null;
 }
-export interface Edge {
-  from: string;
-  to: string;
-  optional: boolean;
-  reason: string;
+export interface Place {
+  wide: [number, number];
+  tall: [number, number];
 }
-export interface Inquiry {
+export interface Inquiry extends Pick<ParsedMap, "fullQuestion" | "answer" | "edges"> {
+  tree: string;
   name: string;
   title: string;
   question: string;
-  fullQuestion: string;
-  answer: string;
+  place: Place | null;
   members: Member[];
-  edges: Edge[];
+}
+export interface Tree {
+  name: string;
+  title: string;
+  /** Whether it has pages by chapter. */
+  chapters: boolean;
 }
 
-/** The part of a map between a heading that starts with `from` and the next heading of its level or above. */
-function section(text: string, from: RegExp): string {
-  const lines = text.split("\n");
-  const start = lines.findIndex((l) => /^#+ /.test(l) && from.test(l));
-  if (start < 0) return "";
-  const level = /^#+/.exec(lines[start])![0].length;
-  const end = lines.findIndex((l, i) => i > start && (/^(#+) /.exec(l)?.[1].length ?? 99) <= level);
-  return lines.slice(start + 1, end < 0 ? undefined : end).join("\n");
-}
+export const trees: Tree[] = transcription.trees.map((t) => ({ name: t.name, title: t.title, chapters: "chapters" in t && !!t.chapters }));
 
-/** Paragraphs from the one that opens with a bold phrase to the next one that does. */
-function afterBold(text: string, phrase: RegExp): string {
-  const paras = text.trim().split(/\n{2,}/);
-  const i = paras.findIndex((p) => phrase.test(p));
-  if (i < 0) return "";
-  const j = paras.findIndex((p, k) => k > i && /^\*\*/.test(p));
-  return paras.slice(i, j < 0 ? undefined : j).join("\n\n").replace(/^\*\*.+?\*\*\s*/, "");
-}
+const g = globalThis as typeof globalThis & { __archeInquiries?: Inquiry[]; __archeMaps?: Map<string, ParsedMap>; __archeAcross?: Across[] };
 
-export function parseMap(text: string): Pick<Inquiry, "fullQuestion" | "answer" | "edges"> & { members: Omit<Member, "dev">[] } {
-  const members: Omit<Member, "dev">[] = [];
-  const devs = section(text, /^## \d+\. The developments/);
-  let role: Role = "spine";
-  for (const line of devs.split("\n")) {
-    const h = /^### (\w+)/.exec(line);
-    if (h) role = /^Spine/i.test(h[1]) ? "spine" : /^Connection/i.test(h[1]) ? "connection" : "tangent";
-    const m = /^\*\*([a-z0-9-]+)\. (.+?)\*\*/.exec(line);
-    if (m) members.push({ handle: m[1], question: m[2], role });
-  }
-  const known = new Set(members.map((m) => m.handle));
-  const edges = section(text, /^### Edges/)
-    .split("\n")
-    .flatMap((l) => {
-      const c = l.split("|").map((x) => x.trim());
-      return known.has(c[1]) && known.has(c[2]) ? [{ from: c[1], to: c[2], optional: /^Optional/i.test(c[3] ?? ""), reason: c.slice(3, -1).join("|") }] : [];
-    });
-  const about = section(text, /^## 1\./);
-  return { members, edges, fullQuestion: afterBold(about, /^\*\*The question/), answer: afterBold(about, /^\*\*The answer/) };
-}
-
-const g = globalThis as typeof globalThis & { __archeInquiries?: Inquiry[] };
+const maps = () => (g.__archeMaps ??= new Map(transcription.inquiries.map((t) => [t.name, parseMap(readText(t.map))])));
 
 export function inquiries(): Inquiry[] {
   if (g.__archeInquiries) return g.__archeInquiries;
   const devs = developments();
   return (g.__archeInquiries = transcription.inquiries.map((t) => {
-    const map = parseMap(readText(t.map));
+    const { members, asked, edges, fullQuestion, answer } = maps().get(t.name)!;
     const written = t.written as Record<string, string | undefined>;
     return {
+      tree: t.tree,
       name: t.name,
       title: t.title,
       question: t.question,
-      ...map,
-      members: map.members.map((m) => {
-        const dev = written[m.handle];
-        return { ...m, dev: dev && devs.has(dev) ? dev : null };
+      place: (t as { place?: unknown }).place ? (t.place as Place) : null,
+      edges,
+      fullQuestion,
+      answer,
+      members: members.map((m) => {
+        const id = written[m.handle] ?? m.proposed;
+        const dev = id && devs.has(id) ? id : null;
+        return { handle: m.handle, question: m.question, role: m.role, dev, gathered: dev ? null : gather(m, asked) };
       }),
     };
   }));
 }
 
-export const between = transcription.between;
+export const inquiry = (name: string) => inquiries().find((q) => q.name === name);
 
-export function placeOf(dev: string): { inquiry: Inquiry; member: Member } | null {
+/** The page of a member: the development, or its atoms. A planned one has none. */
+export const pageOf = (m: Member) => m.dev ?? m.gathered?.id ?? null;
+
+/** Gathered developments by the ids they will have. */
+export function gathered(): Map<string, Gathered> {
+  return new Map(inquiries().flatMap((q) => q.members.flatMap((m) => (m.gathered ? [[m.gathered.id, m.gathered] as const] : []))));
+}
+
+export interface Between {
+  from: string;
+  needs: string;
+  to: string;
+  for: string;
+  reason: string;
+}
+/** What one inquiry takes from another of the same tree: transcribed, or from the table of a map. */
+export function between(): Between[] {
+  return [
+    ...transcription.between.map((b) => ({ ...b, reason: "" })),
+    ...transcription.inquiries.flatMap((t) => maps().get(t.name)!.outer.map((e: Edge & { inquiry: string }) => ({ from: e.inquiry, needs: e.from, to: t.name, for: e.to, reason: e.reason }))),
+  ];
+}
+
+/** What joins an inquiry of one tree to an inquiry of another. */
+export interface Across {
+  from: string;
+  to: string;
+  kind: "need" | "comparison";
+  /** Why, as Markdown: from the overview, if it says. */
+  reason: string;
+  /** Atoms the first inquiry shows and developments of the second assume or their atoms require. */
+  atoms: string[];
+}
+export function across(): Across[] {
+  if (g.__archeAcross) return g.__archeAcross;
+  const treeOf = new Map(transcription.inquiries.map((t) => [t.name, t.tree]));
+  const overview = new Map(transcription.trees.map((t) => [t.name, "overview" in t && t.overview ? parseMeetings(readText(t.overview)) : null]));
+  const out: Across[] = transcription.across.map((a) => ({
+    from: a.from,
+    to: a.to,
+    kind: a.kind as Across["kind"],
+    reason: overview.get(treeOf.get(a.to)!)?.get(a.row)?.what ?? "",
+    atoms: [],
+  }));
+  // Where an atom is at home: the first development that shows it.
+  const home = new Map<string, string>();
+  for (const q of inquiries()) for (const m of q.members) for (const a of m.dev ? developments().get(m.dev)!.shows : []) if (!home.has(a)) home.set(a, q.name);
+  for (const q of inquiries()) {
+    for (const m of q.members) {
+      const d = m.dev ? developments().get(m.dev)! : null;
+      const own = d?.shows ?? m.gathered?.shows ?? [];
+      const planned = maps().get(q.name)!.members.find((x) => x.handle === m.handle)?.assumes ?? [];
+      const takes = [...(d?.assumes.map((a) => a.atom) ?? []), ...planned, ...own.flatMap(needsOf)];
+      for (const a of takes) {
+        const from = home.get(a);
+        if (!from || own.includes(a) || treeOf.get(from) === q.tree) continue;
+        let link = out.find((l) => l.from === from && l.to === q.name);
+        if (!link) out.push((link = { from, to: q.name, kind: "need", reason: "", atoms: [] }));
+        if (!link.atoms.includes(a)) link.atoms.push(a);
+      }
+    }
+  }
+  return (g.__archeAcross = out);
+}
+
+export function placeOf(page: string): { inquiry: Inquiry; member: Member } | null {
   for (const inquiry of inquiries()) {
-    const member = inquiry.members.find((m) => m.dev === dev);
+    const member = inquiry.members.find((m) => pageOf(m) === page);
     if (member) return { inquiry, member };
   }
   return null;

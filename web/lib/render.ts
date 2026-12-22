@@ -164,3 +164,6 @@ export function texText(s: string): string {
 }
 
 export const plainTitle = (id: string) => texText(label(id).replace(/\*+/g, ""));
+
+/** Markdown as plain text, for what is read aloud. */
+export const plainText = (s: string) => texText(s.replace(REF, (_, id: string) => plainTitle(id)).replace(/\*+/g, ""));

@@ -3,45 +3,42 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AtomBlock } from "../../../components/Atom";
 import { Check } from "../../../components/Check";
+import { GatheredAtoms } from "../../../components/Gathered";
 import { Html } from "../../../components/Html";
 import { Header } from "../../../components/Mark";
+import { MemberLink, mapText } from "../../../components/Members";
 import { blocksOf, developments } from "../../../lib/developments";
-import { nextOf, placeOf, type Member } from "../../../lib/inquiries";
-import { inline, labelHtml } from "../../../lib/render";
+import { gathered, nextOf, placeOf, type Member } from "../../../lib/inquiries";
+import { inline, labelHtml, plainText } from "../../../lib/render";
 import { hasAtom } from "../../../lib/repo";
 
 type Props = { params: Promise<{ id: string }> };
 
-export const generateStaticParams = () => [...developments().keys()].map((id) => ({ id }));
+export const generateStaticParams = () => [...developments().keys(), ...gathered().keys()].map((id) => ({ id }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return { title: developments().get((await params).id)?.title ?? "Not found" };
+  const { id } = await params;
+  const plan = gathered().get(id);
+  return { title: developments().get(id)?.title ?? (plan ? plainText(plan.title) : "Not found") };
 }
 
 function Row({ m, lead }: { m: Member; lead?: boolean }) {
-  const d = m.dev ? developments().get(m.dev) : undefined;
   return (
     <li>
-      {d ? (
-        <Link href={`/read/${d.id}`} className={lead ? "next" : undefined}>
-          {d.title}
-        </Link>
-      ) : (
-        <>
-          <span className="quiet" dangerouslySetInnerHTML={{ __html: inline(m.question) }} />
-          <span className="tag">planned, not written</span>
-        </>
-      )}
+      <MemberLink m={m} lead={lead} />
     </li>
   );
 }
 
 export default async function Read({ params }: Props) {
-  const dev = developments().get((await params).id);
-  if (!dev) notFound();
-  const place = placeOf(dev.id);
+  const { id } = await params;
+  const dev = developments().get(id);
+  const plan = gathered().get(id);
+  if (!dev && !plan) notFound();
+  const place = placeOf(id);
   const next = place && nextOf(place.inquiry, place.member.handle);
-  const back = `/?at=${dev.id}`;
+  const back = `/?at=${id}`;
+  const assumes = dev?.assumes.map((a) => a.atom) ?? plan!.assumes;
   return (
     <>
       <Header home={back}>
@@ -59,26 +56,34 @@ export default async function Read({ params }: Props) {
       </Header>
       <main className="page">
         <header className="page__head">
-          <h1 className="t-h1">{dev.title}</h1>
-          <p className="page__lead" dangerouslySetInnerHTML={{ __html: inline(dev.purpose) }} />
+          {plan && <span className="atom__kind">Gathered, not written</span>}
+          <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(dev?.title ?? plan!.title) }} />
+          <p className="page__lead" dangerouslySetInnerHTML={{ __html: inline(dev?.purpose ?? mapText(place!.inquiry, plan!.purpose)) }} />
+          {plan && (
+            <p className="unwritten">
+              This development is not written yet. Below are the {plan.shows.length} atoms from the library that it will be built from, each after those it needs; the text that will lead from one to the next is still to come.
+              {plan.missing > 0 && ` The plan also asks for ${plan.missing} ${plan.missing === 1 ? "atom that does" : "atoms that do"} not exist yet.`}
+            </p>
+          )}
           <p className="draft">
-            {dev.status === "draft" ? "A draft, not yet accepted by the owner of the library." : `Status: ${dev.status}.`}
+            {plan ? "The plan and the atoms are drafts, not yet accepted by the owner of the library." : dev!.status === "draft" ? "A draft, not yet accepted by the owner of the library." : `Status: ${dev!.status}.`}
             {place && place.member.role !== "spine" && ` A ${place.member.role} of the inquiry, off its spine.`}
           </p>
-          {dev.assumes.length > 0 && (
+          {assumes.length > 0 && (
             <p className="assumes">
               <b>It assumes</b>{" "}
-              {dev.assumes.map((a, i) => (
-                <span key={a.atom}>
+              {assumes.map((a, i) => (
+                <span key={a}>
                   {i > 0 && "; "}
-                  {hasAtom(a.atom) ? <Link href={`/atom/${a.atom}`} prefetch={false} dangerouslySetInnerHTML={{ __html: labelHtml(a.atom) }} /> : a.atom}
+                  {hasAtom(a) ? <Link href={`/atom/${a}`} prefetch={false} dangerouslySetInnerHTML={{ __html: labelHtml(a) }} /> : a}
                 </span>
               ))}
               .
             </p>
           )}
         </header>
-        <article>
+        {plan && <GatheredAtoms dev={plan} />}
+        {dev && <article>
           {blocksOf(dev).map((b, i) => {
             if (b.type === "prose") return <Html key={i} className="prose" html={b.html} />;
             if (b.type === "check") return <Check key={i} check={b.check} />;
@@ -99,7 +104,7 @@ export default async function Read({ params }: Props) {
               </AtomBlock>
             );
           })}
-        </article>
+        </article>}
         {next && (
           <nav className="onward" aria-label="Where to go from here">
             {next.spine.length > 0 && (

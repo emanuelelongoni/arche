@@ -3,14 +3,16 @@
 // stand (layout.ts) or what a mark looks like (paint.ts).
 import { clamp, lerp, onCubic, smooth, turn, type Cubic, type P } from "./geometry";
 import { SKIRT, type Box, type Dev, type Leaf, type Scene } from "./layout";
-import { SHAPES, closed, css, lookOf, mix, readPalette, taper, type Palette, type Rgb } from "./paint";
+import { SHAPES, closed, css, hair, lookOf, mix, readPalette, taper, type Palette, type Rgb } from "./paint";
 import { fly, type Flight, type View } from "./flight";
 
-export type Spot = { type: "canopy" | "dev" | "leaf"; index: number };
+/** Something one can point at. A shelf is the way to the chapters of a tree, and has the tree's index. */
+export type Spot = { type: "tree" | "root" | "shelf" | "canopy" | "dev" | "leaf"; index: number };
 
 export interface Place {
-  /** 2, 1 or 0. */
+  /** 3 for the garden, 2 for a tree, 1 for a canopy, 0 for a plant. */
   level: number;
+  tree: number | null;
   inquiry: number | null;
   dev: number | null;
 }
@@ -19,6 +21,8 @@ export interface Callbacks {
   onPlace(p: Place): void;
   onSettle(v: View): void;
   onFocus(s: Spot | null): void;
+  /** The root pointed at or in focus, whose reason is to be told. */
+  onRoot(index: number | null): void;
   open(href: string, newTab: boolean): void;
 }
 
@@ -35,6 +39,7 @@ const same = (a: Spot | null, b: Spot | null) => a === b || (!!a && !!b && a.typ
 
 export class PlantEngine {
   view: View = { x: 0, y: 0, k: 1 };
+  kGarden = 0.17;
   kFar = 0.3;
   kMid = 1;
   kNear = 5;
@@ -63,10 +68,12 @@ export class PlantEngine {
   private dim = 0;
   private lit = new Set<number>();
   private litDevs = new Set<number>();
-  private place: Place = { level: 2, inquiry: null, dev: null };
+  private told: number | null = null;
+  private place: Place = { level: 3, tree: null, inquiry: null, dev: null };
   private off: (() => void)[] = [];
   private tones: Rgb[];
   private tonesSide: Rgb[];
+  private tonesYoung: Rgb[];
   private colours = new Map<string, string>();
 
   constructor(
@@ -80,6 +87,8 @@ export class PlantEngine {
     this.palette = readPalette(canvas);
     const p = this.palette;
     this.tones = [p.moss, p.sage, p.canopy, mix(p.canopy, p.deep, 0.5), mix(p.moss, p.sage, 0.5)];
+    // Young foliage, for what is gathered and not written.
+    this.tonesYoung = [mix(p.spring, p.mossSoft, 0.35), mix(p.moss, p.mossSoft, 0.55), mix(p.spring, p.mossSoft, 0.6), mix(p.moss, p.spring, 0.6), mix(p.spring, p.tint, 0.4)];
     this.tonesSide = [mix(p.moss, p.spring, 0.5), p.moss, mix(p.moss, p.sage, 0.4), mix(p.spring, p.moss, 0.3), p.moss];
     this.shape = Object.fromEntries(Object.entries(SHAPES).map(([k, d]) => [k, new Path2D(d)])) as Record<keyof typeof SHAPES, Path2D>;
     this.canopyPaths = scene.canopies.map((c) => closed(c.outline));
@@ -110,7 +119,8 @@ export class PlantEngine {
     this.canvas.width = Math.round(this.W * this.dpr);
     this.canvas.height = Math.round(this.H * this.dpr);
     const s = this.scene;
-    this.kFar = this.fit(s.box, s.tall ? 8 : 24).k;
+    this.kFar = Math.min(...s.trees.map((t) => this.fit(t.box, s.tall ? 8 : 24).k));
+    this.kGarden = Math.min(this.home().k, this.kFar);
     this.kMid = Math.min(...s.canopies.map((c) => this.fit(c.box, s.tall ? 2 : 20).k));
     const near = s.devs.filter((d) => d.dev).map((d) => (s.tall ? d.scale : this.fit(d.region, 30).k)).sort((a, b) => a - b);
     // The nearest level is reached at the scale of a sheet; on a phone sheets differ, and the widest counts.
@@ -124,7 +134,15 @@ export class PlantEngine {
     return this.fit(this.scene.box, this.scene.tall ? 8 : 24);
   }
   viewOf(s: Spot): View {
-    const { canopies, devs, leaves, tall } = this.scene;
+    const { trees, roots, canopies, devs, leaves, tall } = this.scene;
+    if (s.type === "tree") return this.fit(trees[s.index].box, tall ? 8 : 24);
+    if (s.type === "shelf") return { x: trees[s.index].base.x, y: trees[s.index].base.y, k: this.kFar };
+    if (s.type === "root") {
+      // The soil from trunk to trunk, as near as lets the names of the strands stand.
+      const [a, b] = roots[s.index].paths.map((c) => c[0]);
+      const v = this.fit({ x0: Math.min(a.x, b.x) - 60, x1: Math.max(a.x, b.x) + 60, y0: a.y - 420, y1: this.scene.box.y1 - (tall ? 300 : 0) }, tall ? 4 : 30);
+      return { ...v, k: clamp(v.k, this.kGarden, this.kMid * 0.7) };
+    }
     if (s.type === "canopy") return this.fit(canopies[s.index].box, tall ? 2 : 20);
     if (s.type === "dev") {
       const d = devs[s.index];
@@ -171,7 +189,7 @@ export class PlantEngine {
 
   private bounded(v: View): View {
     const b = this.scene.box;
-    return { k: clamp(v.k, this.kFar * 0.72, this.kMax), x: clamp(v.x, b.x0, b.x1), y: clamp(v.y, b.y0, b.y1) };
+    return { k: clamp(v.k, this.kGarden * 0.72, this.kMax), x: clamp(v.x, b.x0, b.x1), y: clamp(v.y, b.y0, b.y1) };
   }
 
   /** How far each of the two openings has gone: canopies into fronds, fronds into plants. */
@@ -200,7 +218,7 @@ export class PlantEngine {
   }
   private zoomAt(x: number, y: number, k: number) {
     const p = this.world(x, y);
-    const kk = clamp(k, this.kFar * 0.72, this.kMax);
+    const kk = clamp(k, this.kGarden * 0.72, this.kMax);
     this.view = this.bounded({ k: kk, x: p.x - (x - this.cx) / kk, y: p.y - (y - this.cy) / kk });
   }
 
@@ -210,9 +228,12 @@ export class PlantEngine {
     if (p.level === 0 && p.inquiry !== null) {
       this.flyTo(this.viewOf({ type: "canopy", index: p.inquiry }));
       this.setFocus(this.focus && p.dev !== null ? { type: "dev", index: p.dev } : null);
+    } else if (p.level < 2 && p.tree !== null) {
+      this.flyTo(this.viewOf({ type: "tree", index: p.tree }));
+      this.setFocus(this.focus && p.inquiry !== null ? { type: "canopy", index: p.inquiry } : null);
     } else {
       this.flyTo(this.home());
-      this.setFocus(this.focus && p.inquiry !== null ? { type: "canopy", index: p.inquiry } : null);
+      this.setFocus(this.focus && p.tree !== null ? { type: "tree", index: p.tree } : null);
     }
   }
 
@@ -239,7 +260,7 @@ export class PlantEngine {
       const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? this.H : 1;
       const step = clamp(-e.deltaY * unit * (e.ctrlKey ? 0.011 : 0.0022), -0.5, 0.5);
       this.flight = this.drift = null;
-      const k = clamp((this.wheel?.k ?? this.view.k) * Math.exp(step), this.kFar * 0.72, this.kMax);
+      const k = clamp((this.wheel?.k ?? this.view.k) * Math.exp(step), this.kGarden * 0.72, this.kMax);
       this.wheel = { k, at };
       this.stir();
     }, { passive: false });
@@ -315,7 +336,7 @@ export class PlantEngine {
   private point(p: P) {
     const s = this.hit(p);
     this.setHover(s);
-    const dead = s?.type === "dev" && !this.scene.devs[s.index].dev;
+    const dead = (s?.type === "dev" && !this.scene.devs[s.index].dev) || (s?.type === "root" && this.focus?.type === "root" && this.focus.index === s.index);
     this.canvas.style.cursor = s && !dead ? "pointer" : "";
   }
 
@@ -367,6 +388,30 @@ export class PlantEngine {
     }
     if (t1 < 0.5) {
       const w = this.world(p.x, p.y);
+      const shelf = this.scene.trees.findIndex((_, i) => inLabel(`shelf${i}`));
+      if (shelf >= 0) return { type: "shelf", index: shelf };
+      let root = this.scene.roots.findIndex((_, i) => inLabel(`root${i}`));
+      if (root < 0 && w.y > this.scene.ground) {
+        let near = 13 / this.view.k;
+        this.scene.roots.forEach((o, i) => {
+          for (const c of o.paths) {
+            for (let t = 0.04; t <= 1; t += 0.04) {
+              const q = onCubic(c, t);
+              const d = Math.hypot(q.x - w.x, q.y - w.y);
+              if (d < near) {
+                near = d;
+                root = i;
+              }
+            }
+          }
+        });
+      }
+      if (root >= 0) return { type: "root", index: root };
+      if (this.place.level === 3) {
+        // From this far one goes to a tree, and not past it.
+        const i = this.scene.trees.findIndex((t, i) => inLabel(`tree${i}`) || (w.x > t.box.x0 && w.x < t.box.x1 && w.y > t.box.y0 && w.y < this.scene.ground));
+        return i >= 0 ? { type: "tree", index: i } : null;
+      }
       const i = this.scene.canopies.findIndex((_, i) => this.ctx.isPointInPath(this.canopyPaths[i], w.x, w.y));
       if (i >= 0) return { type: "canopy", index: i };
     }
@@ -376,12 +421,18 @@ export class PlantEngine {
   private click(p: P, newTab: boolean) {
     const s = this.hit(p);
     if (s) this.enter(s, newTab);
+    else if (this.focus?.type === "root") this.setFocus(null);
   }
 
   /** Goes into a thing, or opens it when it is already open before the reader. */
   enter(s: Spot, newTab = false) {
     if (s.type === "leaf") this.on.open(`/atom/${this.scene.leaves[s.index].id}`, newTab);
-    else if (s.type === "canopy") this.flyTo(this.viewOf(s));
+    else if (s.type === "canopy" || s.type === "tree") this.flyTo(this.viewOf(s));
+    else if (s.type === "shelf") this.on.open(this.scene.trees[s.index].chapters!.href, newTab);
+    else if (s.type === "root") {
+      this.setFocus(s);
+      if (this.view.k < this.viewOf(s).k * 0.9) this.flyTo(this.viewOf(s));
+    }
     else {
       const d = this.scene.devs[s.index];
       if (!d.dev) return;
@@ -395,6 +446,7 @@ export class PlantEngine {
     if (!s) return this.step(0, -1);
     this.enter(s);
     // Going in moves the focus to the first thing inside.
+    if (s.type === "tree") this.setFocus({ type: "canopy", index: this.scene.trees[s.index].canopies[0] });
     if (s.type === "canopy") this.setFocus({ type: "dev", index: this.scene.canopies[s.index].devs[0] });
   }
 
@@ -433,43 +485,63 @@ export class PlantEngine {
         if (e.from === s.index) this.litDevs.add(e.to);
       }
     }
+    const told = s?.type === "root" ? s.index : null;
+    if (told !== this.told) this.on.onRoot((this.told = told));
     this.wake();
+  }
+
+  /** Whether a canopy, or what it belongs to or is joined by, is what one points at. */
+  private isLit(canopy: number, s: Spot | null): boolean {
+    if (!s) return false;
+    if (s.type === "canopy") return s.index === canopy;
+    if (s.type === "tree") return this.scene.canopies[canopy].tree === s.index;
+    if (s.type === "root") return this.scene.roots[s.index].from === canopy || this.scene.roots[s.index].to === canopy;
+    return false;
   }
 
   /** Arrow keys: the nearest thing of this level in a direction. */
   step(dx: number, dy: number) {
-    const { level, inquiry, dev } = this.place;
-    const { canopies, devs, leaves } = this.scene;
-    const type = level === 2 ? "canopy" : level === 1 ? "dev" : "leaf";
-    const points: P[] = type === "canopy" ? canopies.map((c) => c.centre) : type === "dev" ? devs.map((d) => d.at) : leaves.map((l) => l.near);
-    const allowed = (i: number) => type === "canopy" || (type === "dev" ? true : dev === null || leaves[i].dev === dev);
-    let next = -1;
-    if (this.focus?.type !== type) {
-      if (type === "canopy") next = 0;
-      else if (type === "dev") next = inquiry === null ? 0 : canopies[inquiry].devs[0];
-      else next = dev === null ? -1 : devs[dev].leaves[0];
+    const { level, tree, inquiry, dev } = this.place;
+    const { trees, roots, canopies, devs, leaves, ground } = this.scene;
+    const all = <T,>(type: Spot["type"], list: T[], at: (x: T) => P) => list.map((x, index) => ({ spot: { type, index } as Spot, at: at(x) }));
+    const below = [
+      ...all("root", roots, (o) => o.mid),
+      ...all("shelf", trees, (t) => ({ x: t.base.x, y: ground + 60 })).filter((o) => trees[o.spot.index].chapters),
+    ];
+    const places =
+      level === 3
+        ? [...all("tree", trees, (t) => ({ x: t.base.x, y: (t.box.y0 + ground) / 2 })), ...below]
+        : level === 2
+          ? [...all("canopy", canopies, (c) => c.centre), ...below]
+          : level === 1
+            ? all("dev", devs, (d) => d.at)
+            : all("leaf", leaves, (l) => l.near).filter((o) => dev === null || leaves[o.spot.index].dev === dev);
+    const now = places.find((o) => same(o.spot, this.focus));
+    let next: (typeof places)[number] | undefined;
+    if (!now) {
+      const first = level === 3 ? 0 : level === 2 ? trees[tree ?? 0].canopies[0] : level === 1 ? canopies[inquiry ?? 0].devs[0] : dev === null ? -1 : devs[dev].leaves[0];
+      next = places.find((o) => o.spot.index === first);
     } else {
-      const from = points[this.focus.index];
       let best = Infinity;
-      points.forEach((p, i) => {
-        if (!allowed(i) || (this.focus && i === this.focus.index)) return;
-        const along = (p.x - from.x) * dx + (p.y - from.y) * dy;
-        const off = Math.abs((p.x - from.x) * dy) + Math.abs((p.y - from.y) * dx);
-        if (along <= 0 || off > along * 2.4) return;
+      for (const o of places) {
+        if (o === now) continue;
+        const along = (o.at.x - now.at.x) * dx + (o.at.y - now.at.y) * dy;
+        const off = Math.abs((o.at.x - now.at.x) * dy) + Math.abs((o.at.y - now.at.y) * dx);
+        if (along <= 0 || off > along * 2.4) continue;
         const cost = along + off * 1.6;
         if (cost < best) {
           best = cost;
-          next = i;
+          next = o;
         }
-      });
+      }
     }
-    if (next < 0) return;
-    this.setFocus({ type, index: next });
-    const p = points[next];
-    const x = this.sx(p.x);
-    const y = this.sy(p.y);
+    if (!next) return;
+    this.setFocus(next.spot);
+    const { at } = next;
+    const x = this.sx(at.x);
+    const y = this.sy(at.y);
     const m = Math.min(130, this.W * 0.22);
-    if (x < m || x > this.W - m || y < HEADER + m || y > this.H - m) this.flyTo({ ...this.view, x: lerp(this.view.x, p.x, 0.8), y: lerp(this.view.y, p.y, 0.8) });
+    if (x < m || x > this.W - m || y < HEADER + m || y > this.H - m) this.flyTo(next.spot.type === "root" ? this.viewOf(next.spot) : { ...this.view, x: lerp(this.view.x, at.x, 0.8), y: lerp(this.view.y, at.y, 0.8) });
   }
 
   // ── The clock ──────────────────────────────────────────────────────────────────────────────
@@ -542,7 +614,7 @@ export class PlantEngine {
   /** Which inquiry and development the reader stands before. */
   private locate() {
     const { t1, t0 } = this.opening;
-    const level = t0 > 0.5 ? 0 : t1 > 0.5 ? 1 : 2;
+    const level = t0 > 0.5 ? 0 : t1 > 0.5 ? 1 : this.view.k > Math.sqrt(this.kGarden * this.kFar) || this.scene.trees.length < 2 ? 2 : 3;
     let inquiry: number | null = null;
     let dev: number | null = null;
     if (level < 2) {
@@ -553,9 +625,10 @@ export class PlantEngine {
         if (dev !== null && !this.scene.devs[dev].dev) dev = null;
       }
     }
+    const tree = level === 3 ? null : inquiry === null ? nearest(this.scene.trees.map((t) => t.box), this.view) : this.scene.canopies[inquiry].tree;
     const p = this.place;
-    if (p.level !== level || p.inquiry !== inquiry || p.dev !== dev) {
-      this.place = { level, inquiry, dev };
+    if (p.level !== level || p.tree !== tree || p.inquiry !== inquiry || p.dev !== dev) {
+      this.place = { level, tree, inquiry, dev };
       this.on.onPlace(this.place);
     }
   }
@@ -577,6 +650,7 @@ export class PlantEngine {
     ctx.clearRect(0, 0, W, H);
 
     this.drawGround();
+    this.drawRoots(1 - smooth(t1 * 1.6));
 
     const inWorld = (scale = 1, about: P = { x: 0, y: 0 }) =>
       ctx.setTransform(dpr * k * scale, 0, 0, dpr * k * scale, dpr * (this.sx(about.x) - about.x * k * scale), dpr * (this.sy(about.y) - about.y * k * scale));
@@ -592,8 +666,8 @@ export class PlantEngine {
     // Canopies: three uneven washes and a hairline.
     scene.canopies.forEach((c, i) => {
       if (!this.visible(c.box, 40)) return;
-      const lit = this.hover?.type === "canopy" && this.hover.index === i;
-      const focus = this.focus?.type === "canopy" && this.focus.index === i;
+      const lit = this.isLit(i, this.hover);
+      const focus = this.isLit(i, this.focus);
       const wash = lerp(lerp(0.62, 0.3, s1), 0.12, s0) + (lit ? 0.14 : 0);
       const g = ctx.createLinearGradient(0, c.box.y0, 0, c.box.y1);
       g.addColorStop(0, css(mix(pal.white, pal.tint, 0.55), wash));
@@ -658,13 +732,15 @@ export class PlantEngine {
           ctx.fill(this.devPaths[i]);
           ctx.lineWidth = 0.8 / (k * grow);
           ctx.strokeStyle = css(pal.moss, 0.42 * s0);
+          if (d.gathered) ctx.setLineDash([5 / (k * grow), 4 / (k * grow)]);
           ctx.stroke(this.devPaths[i]);
+          ctx.setLineDash([]);
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         }
         const rib = this.rib(d, smooth(t0 * 1.35));
         ctx.fillStyle = css(d.role === "spine" ? pal.sage : mix(pal.moss, pal.sage, 0.3), lerp(0, lerp(0.95, 0.62, s0), s1) * quiet);
-        const w = lerp(2.6, 5.2, s0) * Math.min(1, k ** 0.5);
-        taper(ctx, this.curve(rib), w, lerp(0.8, 1.6, s0));
+        if (d.gathered) hair(ctx, this.curve(rib), pal.sage, lerp(0, 0.95, s1) * quiet, lerp(1, 1.5, s0) * Math.min(1, k ** 0.5), true);
+        else taper(ctx, this.curve(rib), lerp(2.6, 5.2, s0) * Math.min(1, k ** 0.5), lerp(0.8, 1.6, s0));
         if (s0 > 0) this.drawBoughs(d, rib, s0, quiet);
       }
       if (focus) {
@@ -696,6 +772,12 @@ export class PlantEngine {
     const dx = rib[0].x - d.stem[0].x;
     const dy = rib[0].y - d.stem[0].y;
     const moved = (c: Cubic) => this.curve(c.map((p) => ({ x: p.x + dx, y: p.y + dy })) as Cubic);
+    if (d.gathered) {
+      // Not grown yet: the same shape in hairlines.
+      d.boughs.forEach((c, i) => hair(ctx, moved(c), pal.sage, 0.95 * quiet, 1.4, true, i % 2 ? up : out));
+      if (last > 0.05) for (const c of d.sprigs) hair(ctx, moved(c), mix(pal.sage, pal.moss, 0.35), 0.8 * quiet, 1, false, last);
+      return;
+    }
     ctx.fillStyle = css(d.role === "spine" ? pal.sage : mix(pal.moss, pal.sage, 0.3), 0.62 * quiet);
     d.boughs.forEach((c, i) => {
       const t = i % 2 ? up : out;
@@ -723,19 +805,41 @@ export class PlantEngine {
       ctx.fillStyle = g;
       ctx.fill();
     }
-    // The first trunk comes out of the ground, and has roots.
-    const c = scene.canopies[0];
-    const root = c.devs.map((i) => scene.devs[i].at).reduce((a, b) => (b.y > a.y ? b : a));
-    const g = scene.ground;
+    // Each trunk comes out of the ground, and has short roots that only hold it there.
     const w = Math.sqrt(k);
     const { t1, t0 } = this.opening;
-    ctx.fillStyle = css(mix(pal.sage, pal.moss, 0.4), lerp(0.62, 0.8, t1) * (1 - 0.4 * t0));
-    taper(ctx, this.curve([{ x: root.x - 26, y: g + 14 }, { x: root.x - 6, y: g - 50 }, { x: root.x + 16, y: root.y + 60 }, root]), 26 * w, 8.5 * w);
-    ctx.fillStyle = css(mix(pal.sage, pal.moss, 0.5), 0.34);
-    for (const [dx, dy, b] of [[-190, 34, 9], [-96, 58, 8], [-20, 62, 7], [92, 54, 8], [170, 30, 9]] as const) {
-      const x = root.x - 26;
-      taper(ctx, this.curve([{ x, y: g + 4 }, { x: x + dx * 0.16, y: g + 24 }, { x: x + dx * 0.55, y: g + dy * 0.5 }, { x: x + dx, y: g + dy }]), b * w, 0.8);
+    for (const { fork, base } of scene.trees) {
+      ctx.fillStyle = css(mix(pal.sage, pal.moss, 0.4), lerp(0.62, 0.8, t1) * (1 - 0.4 * t0));
+      taper(ctx, this.curve([{ x: base.x, y: base.y + 14 }, { x: fork.x - 6, y: base.y - 50 }, { x: fork.x + 16, y: fork.y + 60 }, fork]), 26 * w, 8.5 * w);
+      ctx.fillStyle = css(mix(pal.sage, pal.moss, 0.5), 0.34);
+      for (const [dx, dy, b] of [[-150, 26, 9], [-74, 44, 8], [-16, 50, 7], [70, 42, 8], [134, 22, 9]] as const) {
+        const { x, y } = base;
+        taper(ctx, this.curve([{ x, y: y + 4 }, { x: x + dx * 0.16, y: y + 20 }, { x: x + dx * 0.55, y: y + dy * 0.5 }, { x: x + dx, y: y + dy }]), b * w, 0.8);
+      }
     }
+  }
+
+  /** What one tree takes from another, or is compared with, below the ground. */
+  private drawRoots(alpha: number) {
+    if (alpha <= 0) return;
+    const { ctx, palette: pal, scene } = this;
+    const w = Math.sqrt(this.view.k);
+    const chosen = [this.hover, this.focus].find((s) => s?.type === "root")?.index;
+    scene.roots.forEach((o, i) => {
+      const lit = i === chosen || [this.hover, this.focus].some((s) => s?.type === "canopy" && this.isLit(s.index, { type: "root", index: i }));
+      const a = alpha * (lit ? 0.95 : chosen === undefined ? 0.72 : 0.36);
+      const [down, up] = o.paths.map((c) => this.curve(c));
+      const colour = lit ? pal.canopy : mix(pal.sage, pal.moss, 0.3);
+      if (o.kind === "comparison") {
+        for (const c of [down, up]) hair(ctx, c, colour, a, lit ? 2 : 1.6, "dots");
+        return;
+      }
+      // It is thickest where it is taken up.
+      ctx.fillStyle = css(colour, a);
+      const wide = lit ? 1.25 : 1;
+      taper(ctx, down, Math.max(3 * w, 1) * wide, Math.max(5 * w, 1.6) * wide);
+      taper(ctx, [...up].reverse() as Cubic, Math.max(5 * w, 1.6) * wide, Math.max(11 * w, 3) * wide);
+    });
   }
 
   private drawBud(d: Dev, s1: number, s0: number, quiet: number, lit: boolean, sway: number) {
@@ -788,7 +892,8 @@ export class PlantEngine {
       if (t1 > 0.98 && !this.visible(d.foot, 80)) return;
       const grown = smooth((smooth(t0) - 0.8) / 0.2);
       const devQuiet = this.litDevs.size && !this.litDevs.has(di) ? 1 - 0.55 * this.dim : 1;
-      const tones = d.role === "spine" ? this.tones : this.tonesSide;
+      const tones = d.gathered ? this.tonesYoung : d.role === "spine" ? this.tones : this.tonesSide;
+      const wood = d.gathered ? "y" : d.role === "spine" ? "s" : "t";
 
       // Twigs first, under the leaves.
       if (t0 > 0) {
@@ -864,7 +969,7 @@ export class PlantEngine {
           const step = Math.round(kind * 12);
           if (look.fill) {
             const target = pal[look.fill];
-            ctx.fillStyle = this.colour(`${d.role === "spine" ? "s" : "t"}${tone}${look.fill}${step}`, () => (look.shape === "leaf" ? mix(tones[tone], target, step / 12) : target));
+            ctx.fillStyle = this.colour(`${wood}${tone}${look.fill}${step}`, () => (look.shape === "leaf" ? mix(tones[tone], target, step / 12) : target));
             ctx.fill(this.shape[look.shape]);
           }
           if (look.line) {
@@ -929,6 +1034,11 @@ export class PlantEngine {
     return l;
   }
 
+  /** Moves a word of a certain width in from the edge of the screen. */
+  private whole(x: number, w: number) {
+    return this.W < 720 ? clamp(x, 8, Math.max(8, this.W - w - 8)) : x;
+  }
+
   /** Sizes change with the fonts and with the screen. */
   measure() {
     for (const l of this.labels.values()) {
@@ -982,11 +1092,43 @@ export class PlantEngine {
 
     const a2 = 1 - smooth((t1 - 0.1) / 0.34);
     if (a2 > 0) {
+      // From the garden the names of the trees and, where there is room, short names of the inquiries; from a tree
+      // the questions too. One gives way to the other half way between the two distances.
+      const near = scene.trees.length < 2 ? 1 : smooth((Math.log(this.view.k / this.kGarden) / Math.log(this.kFar / this.kGarden) - 0.35) / 0.4);
       scene.canopies.forEach((c, i) => {
-        const l = this.label(`canopy${i}`, "word--inquiry", () => `<b>${c.title}</b><span>${c.question}</span>`);
-        const w = (c.box.x1 - c.box.x0) * this.view.k;
-        l.el.classList.toggle("word--brief", w < 128);
-        put(`canopy${i}`, l, this.sx(c.centre.x) - l.w / 2, this.sy(c.centre.y) - l.h / 2, a2, true);
+        const middle = (l: Label) => [this.sx(c.centre.x) - l.w / 2, this.sy(c.centre.y) - l.h / 2] as const;
+        if (near > 0) {
+          const l = this.label(`canopy${i}`, "word--inquiry", () => `<b>${c.title}</b><span>${c.question}</span>`);
+          put(`canopy${i}`, l, ...middle(l), a2 * near, true);
+        }
+        if (near < 1 && !scene.tall) {
+          const l = this.label(`name${i}`, "word--inquiry word--brief", () => `<b>${c.title}</b>`);
+          put(`name${i}`, l, ...middle(l), a2 * (1 - near), true);
+        }
+      });
+      scene.trees.forEach((t, i) => {
+        const x = this.sx(t.base.x);
+        const y = this.sy(scene.ground);
+        if (near < 1) {
+          const l = this.label(`tree${i}`, "word--tree", () => `<b>${t.title}</b><span>${t.line}</span>`);
+          // Under its trunk, but whole on the screen.
+          put(`tree${i}`, l, this.whole(x - l.w / 2, l.w), y + (scene.tall ? 44 : 40), a2 * (1 - near), true);
+        }
+        if (t.chapters) {
+          const l = this.label(`shelf${i}`, "word--shelf", () => `${t.chapters!.label}<i aria-hidden="true"></i>`);
+          const under = near < 1 ? lerp(scene.tall ? 104 : 118, 34, near) : 34;
+          l.el.classList.toggle("is-lit", pointed?.type === "shelf" && pointed.index === i);
+          put(`shelf${i}`, l, this.whole(x - l.w / 2, l.w), y + under, a2, true);
+        }
+      });
+      // The two ends of a strand, once there is room between it and the one above.
+      const room = smooth((this.view.k * (scene.tall ? 150 : 124) - 21) / 8);
+      scene.roots.forEach((o, i) => {
+        const chosen = pointed?.type === "root" && pointed.index === i;
+        if (room <= 0 && !chosen) return;
+        const l = this.label(`root${i}`, `word--root word--${o.kind}`, () => `${scene.canopies[o.from].title}<i aria-hidden="true"></i>${scene.canopies[o.to].title}`);
+        l.el.classList.toggle("is-lit", chosen);
+        put(`root${i}`, l, this.sx(o.mid.x) - l.w / 2, this.sy(o.mid.y) - l.h - 3, a2 * (chosen ? 1 : room));
       });
     }
 
@@ -998,7 +1140,7 @@ export class PlantEngine {
         const d = scene.devs[i];
         if (!this.visible(d.foot, 260)) continue;
         const bud = !d.dev;
-        const l = this.label(`dev${i}`, `word--dev word--${d.role} ${d.side < 0 ? "word--left" : ""} ${bud ? "word--bud" : ""}`, () => (bud ? d.handle.replaceAll("-", " ") : d.question));
+        const l = this.label(`dev${i}`, `word--dev word--${d.role} ${d.side < 0 ? "word--left" : ""} ${bud ? "word--bud" : ""}`, () => (bud ? d.handle.replaceAll("-", " ") : d.question + (d.gathered ? GATHERED : "")));
         l.el.classList.toggle("is-lit", this.litDevs.has(i));
         const tip = onCubic(d.frond, 1);
         const quiet = this.litDevs.size && !this.litDevs.has(i) ? 1 - 0.5 * this.dim : 1;
@@ -1017,7 +1159,7 @@ export class PlantEngine {
         put(`dev${i}`, l, x, y, a1 * quiet * (bud ? 1 - smooth(t0 * 1.6) : 1 - leave));
         const arrive = smooth((t0 - 0.5) / 0.3);
         if (!bud && arrive > 0) {
-          const f = this.label(`open${i}`, "word--dev word--open", () => d.question);
+          const f = this.label(`open${i}`, "word--dev word--open", () => d.question + (d.gathered ? GATHERED : ""));
           put(`open${i}`, f, this.sx((d.region.x0 + d.region.x1) / 2) - f.w / 2, this.sy(d.region.y1) + 11, arrive * quiet);
         }
       }
@@ -1058,6 +1200,7 @@ export class PlantEngine {
   }
 }
 
+const GATHERED = ` <small>gathered</small>`;
 const rankOf = (d: Dev) => (d.dev ? 0 : 3) + (d.role === "spine" ? 0 : 1);
 const kindRank = (kind: string) => ({ statement: 0, definition: 0, technique: 1, comparison: 1, "refuted-claim": 2, example: 2, proof: 3, witness: 4, problem: 5 })[kind] ?? 2;
 

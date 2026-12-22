@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { Header } from "./Mark";
@@ -10,7 +11,7 @@ import { KEY, SHAPES, lookOf } from "../lib/plant/paint";
 
 const round = (n: number, d: number) => Number(n.toFixed(d));
 
-/** The view as a query: where in which inquiry, and how near (0 the whole, 1 a canopy, 2 a plant). */
+/** The view as a query: where in which inquiry, and how near (0 a tree, 1 a canopy, 2 a plant; less than 0 toward the garden). */
 function toQuery(e: PlantEngine, v: View): string {
   const home = e.home();
   if (Math.abs(Math.log(v.k / home.k)) < 0.05 && Math.hypot(v.x - home.x, v.y - home.y) * v.k < 30) return "";
@@ -37,6 +38,8 @@ function fromQuery(e: PlantEngine, search: string): { view: View; focus: Spot | 
     const leaf = e.scene.leaves.findIndex((l) => l.id === at);
     if (leaf >= 0) return { view: e.viewOf({ type: "leaf", index: leaf }), focus: { type: "leaf", index: leaf } };
   }
+  const tree = e.scene.trees.findIndex((t) => t.name === q.get("in"));
+  if (tree >= 0) return { view: e.viewOf({ type: "tree", index: tree }), focus: null };
   const canopy = e.scene.canopies.findIndex((c) => c.name === q.get("in"));
   if (canopy >= 0) {
     const c = e.scene.canopies[canopy];
@@ -54,10 +57,19 @@ function sizeOf(el: HTMLElement, tall: boolean): [number, number] {
   return tall ? [Math.round(r.width), Math.floor(r.height / 60) * 60] : [Math.max(640, Math.floor(r.width / 40) * 40), Math.max(480, Math.floor(r.height / 30) * 30)];
 }
 
+const KIND = { need: "Needed", comparison: "A comparison, not a need" };
+
 function nameOf(scene: Scene, s: Spot): string {
+  if (s.type === "tree") return `${scene.trees[s.index].title}. ${scene.trees[s.index].line}. Press Enter to go in.`;
+  if (s.type === "shelf") return `${scene.trees[s.index].chapters!.label}. Press Enter to open.`;
+  if (s.type === "root") {
+    const o = scene.roots[s.index];
+    return `A root from ${scene.canopies[o.from].title} to ${scene.canopies[o.to].title}. ${KIND[o.kind]}. ${o.spoken}`;
+  }
   if (s.type === "canopy") return `${scene.canopies[s.index].title}. ${scene.canopies[s.index].question} Press Enter to go in.`;
   if (s.type === "dev") {
     const d = scene.devs[s.index];
+    if (d.gathered) return `${d.question} Gathered, not yet written: ${d.leaves[1] - d.leaves[0]} atoms. Press Enter to go in, and again for its page.`;
     return d.dev ? `${d.question} ${d.role === "spine" ? "On the spine." : "Off the spine."} Press Enter to go in, and again to read.` : `${d.handle.replaceAll("-", " ")}. Planned, not written.`;
   }
   const l = scene.leaves[s.index];
@@ -69,9 +81,10 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
   const words = useRef<HTMLDivElement>(null);
   const engine = useRef<PlantEngine | null>(null);
   const router = useRouter();
-  const [place, setPlace] = useState<Place>({ level: 2, inquiry: null, dev: null });
+  const [place, setPlace] = useState<Place>({ level: 3, tree: null, inquiry: null, dev: null });
   const [spoken, setSpoken] = useState("");
   const [listed, setListed] = useState(false);
+  const [root, setRoot] = useState<number | null>(null);
   const [ready, setReady] = useState(false);
   const scenes = useMemo(() => new Map<string, Scene>(), []);
 
@@ -94,6 +107,7 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
         onPlace: setPlace,
         onSettle: (v) => window.history.replaceState(window.history.state, "", `/${toQuery(e, v)}`),
         onFocus: (s) => setSpoken(s ? nameOf(made, s) : ""),
+        onRoot: setRoot,
         open: (href, newTab) => {
           if (newTab) window.open(href, "_blank", "noopener");
           else {
@@ -154,16 +168,29 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
 
   const inquiry = place.inquiry === null ? null : data.inquiries[place.inquiry];
   const dev = place.dev === null ? null : engine.current?.scene.devs[place.dev];
+  const tree = place.tree === null ? null : data.trees[place.tree];
+  // From the garden, the way to the chapters of whichever tree has them.
+  const chapters = place.level === 3 ? data.trees.find((t) => t.chapters)?.chapters : place.level === 2 ? tree?.chapters : null;
+  const strand = root === null ? null : engine.current?.scene.roots[root];
+  const titleOf = (canopy: number) => engine.current?.scene.canopies[canopy].title;
 
   return (
     <div className="plant">
       <Header>
         <nav className="crumbs" aria-label="Where you are">
-          {inquiry && (
+          {tree && (
             <>
               <button type="button" onClick={() => engine.current?.flyTo(engine.current.home())}>
                 All
               </button>
+              <i aria-hidden="true" className={inquiry ? "crumbs__last" : undefined} />
+              <button type="button" className={inquiry ? "crumbs__last" : undefined} aria-current={inquiry ? undefined : "true"} onClick={() => engine.current?.enter({ type: "tree", index: place.tree! })}>
+                {tree.title}
+              </button>
+            </>
+          )}
+          {inquiry && (
+            <>
               <i aria-hidden="true" />
               <button type="button" aria-current={dev ? undefined : "true"} onClick={() => engine.current?.enter({ type: "canopy", index: place.inquiry! })}>
                 {inquiry.title}
@@ -178,15 +205,19 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
           )}
         </nav>
         <div className="top__side">
-          <div className="go" hidden={place.level === 2 || listed}>
+          <div className="go" hidden={listed || (place.level > 1 && !chapters)}>
             {place.level === 0 && dev?.dev ? (
               <button type="button" className="btn btn--primary" onClick={(ev) => engine.current?.open(`/read/${dev.dev}`, ev.metaKey)}>
-                Read this development
+                {dev.gathered ? "Read its atoms" : "Read this development"}
               </button>
             ) : inquiry ? (
               <button type="button" className="btn" onClick={(ev) => engine.current?.open(`/inquiry/${inquiry.name}`, ev.metaKey)}>
                 About this inquiry
               </button>
+            ) : chapters ? (
+              <Link className="btn" href={chapters.href}>
+                {chapters.label}
+              </Link>
             ) : null}
           </div>
           <button type="button" className="btn btn--quiet" aria-expanded={listed} onClick={() => setListed(!listed)}>
@@ -196,10 +227,25 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
       </Header>
 
       <div className="plant__stage" data-ready={ready}>
-        <canvas ref={canvas} tabIndex={0} role="application" aria-roledescription="plant" aria-label="The plant of inquiries, developments and atoms. Arrow keys move, Enter goes in, Escape goes out. The same content follows as a list." onKeyDown={keys} onBlur={() => engine.current?.setFocus(null)} />
+        <canvas ref={canvas} tabIndex={0} role="application" aria-roledescription="plant" aria-label="A garden of trees, one for each subject, with inquiries, developments and atoms, and roots between the trees. Arrow keys move, Enter goes in, Escape goes out. The same content follows as a list." onKeyDown={keys} onBlur={() => engine.current?.setFocus(null)} />
         <div ref={words} className="plant__words" aria-hidden="true" />
       </div>
       <p className="sr" aria-live="polite">{spoken}</p>
+
+      {/* What a root says. The live line above says it to those who do not see it. */}
+      <aside className="told" data-on={!!strand && !listed} aria-hidden="true">
+        {strand && (
+          <>
+            <p className="told__ends">
+              {titleOf(strand.from)}
+              <i />
+              {titleOf(strand.to)}
+              <span className="tag">{KIND[strand.kind].toLowerCase()}</span>
+            </p>
+            <p dangerouslySetInnerHTML={{ __html: strand.reason }} />
+          </>
+        )}
+      </aside>
 
       <ul className="key" data-on={place.level === 0 && !listed} aria-label="Kinds of leaf">
         {KEY.map(({ kind, name }) => {

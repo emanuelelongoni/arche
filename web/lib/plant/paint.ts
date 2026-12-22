@@ -99,6 +99,24 @@ export function taper(ctx: CanvasRenderingContext2D, c: Cubic, w0: number, w1: n
   ctx.fill();
 }
 
+/** A curve as a thin line, plain, dashed or dotted, as far as `to` of its way. */
+export function hair(ctx: CanvasRenderingContext2D, c: Cubic, colour: Rgb, alpha: number, width: number, dash: boolean | "dots", to = 1) {
+  if (to <= 0 || alpha <= 0) return;
+  ctx.strokeStyle = css(colour, alpha);
+  ctx.lineWidth = width;
+  ctx.lineCap = "round";
+  ctx.setLineDash(dash === "dots" ? [0.5, 5.5] : dash ? [6, 4.5] : []);
+  ctx.beginPath();
+  ctx.moveTo(c[0].x, c[0].y);
+  if (to >= 1) ctx.bezierCurveTo(c[1].x, c[1].y, c[2].x, c[2].y, c[3].x, c[3].y);
+  else for (let i = 1; i <= 16; i++) {
+    const p = onCubic(c, (to * i) / 16);
+    ctx.lineTo(p.x, p.y);
+  }
+  ctx.stroke();
+  ctx.setLineDash([]);
+}
+
 /** A closed curve through points. */
 export function closed(points: { x: number; y: number }[]): Path2D {
   const p = new Path2D();

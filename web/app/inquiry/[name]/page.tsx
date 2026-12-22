@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Html } from "../../../components/Html";
 import { Header } from "../../../components/Mark";
-import { developments } from "../../../lib/developments";
+import { Joined, MemberLink, mapText } from "../../../components/Members";
 import { inOrder, inquiries, type Member } from "../../../lib/inquiries";
-import { inline, md } from "../../../lib/render";
+import { md } from "../../../lib/render";
 
 type Props = { params: Promise<{ name: string }> };
 
@@ -20,15 +20,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 function Rows({ members }: { members: Member[] }) {
   return (
     <ul className="rows">
-      {members.map((m) => {
-        const d = m.dev ? developments().get(m.dev) : undefined;
-        return (
-          <li key={m.handle}>
-            {d ? <Link href={`/read/${d.id}`}>{d.title}</Link> : <span className="quiet" dangerouslySetInnerHTML={{ __html: inline(m.question) }} />}
-            {!d && <span className="tag">planned, not written</span>}
-          </li>
-        );
-      })}
+      {members.map((m) => (
+        <li key={m.handle}>
+          <MemberLink m={m} />
+        </li>
+      ))}
     </ul>
   );
 }
@@ -40,13 +36,8 @@ export default async function InquiryPage({ params }: Props) {
   const order = inOrder(q);
   const spine = order.filter((m) => m.role === "spine");
   const side = order.filter((m) => m.role !== "spine");
-  // The maps speak of developments by bold handles; a reader knows them by their questions.
-  const handles = new Map(q.members.map((m) => [m.handle, m]));
-  const link = (text: string) =>
-    text.replace(/\*\*([a-z0-9-]+)\*\*/g, (whole, h: string) => {
-      const m = handles.get(h);
-      return m?.dev ? `[${h.replaceAll("-", " ")}](/read/${m.dev})` : m ? `*${h.replaceAll("-", " ")}*` : whole;
-    });
+  // The maps speak of developments by bold handles; here they are links.
+  const link = (text: string) => mapText(q, text);
   return (
     <>
       <Header home={`/?in=${q.name}`}>
@@ -73,6 +64,7 @@ export default async function InquiryPage({ params }: Props) {
           <h2>Off the spine</h2>
           <Rows members={side} />
         </section>
+        <Joined q={q} />
       </main>
     </>
   );

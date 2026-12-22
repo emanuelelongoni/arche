@@ -20,13 +20,16 @@ body: |-
 
   *Step 3.* The displayed map is an isomorphism over $R$. In $K$, injectivity ensures that $j(m)$ and $j(n)$ are nonzero. Multiply by their product and use injectivity again to obtain
   $$j(a)/j(m)=j(b)/j(n)\iff j(an)=j(bm)\iff an=bm.$$
-  This is precisely the test of [[ring.localisation.domain]]. For the ordinary pair construction of [[ring.forced.pairs]] the classes themselves coincide, and the operations agree by [[ring.forced.arithmetic]].
+  This is precisely the test of [[ring.localisation.domain]]. For the ordinary pair construction of [[ring.forced.pairs]] the classes themselves coincide, and the operations agree by [[ring.fractions.field]]. The inclusion in [[ring.fractions.inclusion]] sends each $a$ to $a/1$.
   Therefore sending each name to $j(a)/j(m)$ is well defined and injective. It is onto because every element of $K$ has such a name. The sum and product formulas in [[ring.localisation.arithmetic]] are precisely those in $K$, and the map takes $1/1$ to $1$. Thus it is a field isomorphism, and $j(a)/j(1)=j(a)$ proves the assertion on $R$. $\blacksquare$
 source:
   path: library/evidence/localisation.md
   original: true
 references: []
 requires:
+- atom: ring.fractions.inclusion
+  capability: apply
+  reason: Compare the map on $a/1$ with the ordinary embedding when the target is the field of pair classes.
 - atom: ring.forced.domain
   capability: apply
   reason: Check the two multiplicative-set axioms on the nonzero elements.
@@ -39,7 +42,7 @@ requires:
 - atom: ring.localisation.identity
   capability: apply
   reason: Recognise the reciprocal product as the identity.
-- atom: ring.forced.arithmetic
+- atom: ring.fractions.field
   capability: apply
   reason: Use the ordinary fraction presentation, inclusion and field operations.
 - atom: ring.forced.pairs

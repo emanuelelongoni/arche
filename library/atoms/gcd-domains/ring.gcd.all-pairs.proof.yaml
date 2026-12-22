@@ -15,11 +15,11 @@ body: |-
 
   *Step 2.* With all gcds available we obtain a common multiple $m$. If either input is zero, the only common multiple is $0$, itself an lcm. Otherwise take a gcd $d$ of $a,b$. By [[ring.gcd.duality]], $m=ab/d$ is a common multiple with $dm=ab$.
 
-  *Step 3.* For a nonzero common multiple $t=\beta b$, we have $a\mid\beta d$. Here $\beta\ne0$. Use the quoted scaling law for gcds. Since $\beta a,\beta b$ have a gcd, $\beta d$ is a gcd of that pair. Now $a\mid\beta a$ and $a\mid t=\beta b$, giving the claim.
+  *Step 3.* For a nonzero common multiple $t=\beta b$, we have $a\mid\beta d$. Here $\beta\ne0$. Apply [[ring.gcd.scale]] to the nonzero scalar $\beta$. Since $\beta a,\beta b$ have a gcd, $\beta d$ is a gcd of that pair. Now $a\mid\beta a$ and $a\mid t=\beta b$, giving the claim.
 
   *Step 4.* The multiple $m$ divides every common multiple. Write $\beta d=av$. Then
   $$dt=d\beta b=avb=dmv.$$
-  Since $d$ divides the nonzero input $a$, it cannot be zero. Cancellation by [[ring.forced.domain]] gives $t=mv$. Also $m\mid0$, so $m$ is an lcm. This proves the other implication. $\blacksquare$
+  Since $d$ divides the nonzero input $a$, it cannot be zero. Cancellation by [[ring.quadratic.cancellation]] gives $t=mv$. Also $m\mid0$, so $m$ is an lcm. This proves the other implication. $\blacksquare$
 source:
   path: library/evidence/divisor-duality.md
   original: true
@@ -31,9 +31,12 @@ requires:
 - atom: ring.gcd.duality
   capability: apply
   reason: Construct a common multiple complementary to the chosen gcd.
-- atom: ring.forced.domain
+- atom: ring.quadratic.cancellation
   capability: apply
-  reason: Cancel d to obtain divisibility of the arbitrary multiple.
+  reason: Cancel d after expressing the arbitrary common multiple in terms of m.
+- atom: ring.gcd.scale
+  capability: apply
+  reason: Carry the gcd d to the pair scaled by the coefficient of b.
 parts:
 - id: idea
   title: The idea
@@ -74,9 +77,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/DivisorDuality.lean
   declaration: Arche.Rings.DivisorDuality.allPairs
-  scope: scale derives the required scaled gcd from existence using descend. The final cancellation transfers
-    the divisor to an arbitrary common multiple.
+  scope: scale specialises CommonFactors.scaleG to the pair. Cancellation transfers the divisor to an arbitrary
+    common multiple.
 proves: ring.gcd.all-pairs
-annotations:
-  quoted:
-  - If the scaled pair has a gcd and the scalar is nonzero, scaling a gcd gives a gcd of that pair.

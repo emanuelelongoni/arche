@@ -13,11 +13,11 @@ body: |-
 
   *Step 1.* The set $S$ is a subring and an integral domain. The linear coefficient of a product is $p_0q_1+p_1q_0$ by formal multiplication in [[ring.content.polynomials]], so evenness is preserved. Addition and negatives preserve it too, and $0,1$ have zero linear coefficient. This gives a subring by [[ring.seq.roman]]. It inherits $1\ne0$ and absence of zero divisors from [[ring.content.domain]] over the integer domain [[ring.forced.domain]].
 
-  *Step 2.* The divisors of $4X$ in $S$ are $\pm1,\pm2,\pm2X,\pm4X$. The constant coefficient of a product is the product of the constant coefficients, so at least one factor has constant term zero because the integers form a domain by [[ring.forced.domain]]. This factor contains $X$. Cancelling $X$ in [[ring.content.domain]] leaves a product equal to $4$. Since degrees add by [[ring.content.polynomials]], both remaining factors must be constants. The original factors are therefore $c$ and $dX$. Thus $cd=4$ and $d$ must be even. Up to simultaneous sign change the only possibilities are
+  *Step 2.* The divisors of $4X$ in $S$ are $\pm1,\pm2,\pm2X,\pm4X$. The constant coefficient of a product is the product of the constant coefficients, so at least one factor has constant term zero because the integers form a domain by [[ring.forced.domain]]. This factor contains $X$. Cancelling $X$ by [[ring.quadratic.cancellation]] in the domain [[ring.content.domain]] leaves a product equal to $4$. Since degrees add by [[ring.content.polynomials]], both remaining factors must be constants. The original factors are therefore $c$ and $dX$. Thus $cd=4$ and $d$ must be even. Up to simultaneous sign change the only possibilities are
   $$4X=1\cdot4X=2\cdot2X.$$
   Both orders are allowed, so the list includes the two units.
 
-  *Step 3.* Neither $2$ nor $2X$ divides the other. In $\mathbb Z[X]$ the quotient of $2X$ by $2$ can only be $X$ by cancellation in [[ring.content.domain]]. Its linear coefficient is odd. Conversely $2X$ cannot divide $2$ since any product with $2X$ has zero constant coefficient.
+  *Step 3.* Neither $2$ nor $2X$ divides the other. In $\mathbb Z[X]$ the quotient of $2X$ by $2$ can only be $X$ by [[ring.quadratic.cancellation]]. Its linear coefficient is odd. Conversely $2X$ cannot divide $2$ since any product with $2X$ has zero constant coefficient.
 
   *Step 4.* The two entries are irreducible. They are nonzero and neither is a unit, since a unit divides everything. A divisor of either entry divides $4X$. By the list and the failed divisibilities, a nonunit divisor can only be the entry itself or its negative. In any factorization with this first factor, cancellation in [[ring.content.domain]] forces the second factor to be $1$ or $-1$. This gives irreducibility by [[ring.content.criteria]].
 
@@ -49,6 +49,9 @@ requires:
 - atom: ring.gcd.restricted
   capability: read
   reason: Apply the restricted least test to both signs of the product.
+- atom: ring.quadratic.cancellation
+  capability: apply
+  reason: Cancel the indeterminate and the nonzero constant inside the ambient polynomial domain.
 parts:
 - id: idea
   title: The idea

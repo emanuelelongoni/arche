@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Put $u=1+2t$ and $v=1-2t$. Then $3\cdot7=uv$. Indeed $uv=1-4t^2=21$. Because $t^2=-5$, the product of two integer linear combinations of $1,t$ is another such combination. This subring contains $1$ and inherits the absence of zero divisors from $\mathbb C$, so it satisfies [[ring.forced.domain]]. We quote the quadratic norm result that $3,7,u,v$ are irreducible and pairwise nonassociate in this domain.
+  *Step 1.* Put $u=1+2t$ and $v=1-2t$. Then $3\cdot7=uv$. Indeed $uv=1-4t^2=21$. Because $t^2=-5$, the product of two integer linear combinations of $1,t$ is another such combination. This subring contains $1$ and inherits the absence of zero divisors from $\mathbb C$, so it satisfies [[ring.forced.domain]]. By [[ring.factors.four-atoms]], $3,7,u,v$ are irreducible and pairwise nonassociate in this domain.
 
   *Step 2.* Neither extremum exists for $21,3u$. Take $x=3,y=7,z=u,w=v$ in [[ring.gcd.incompatible]]. Its two inputs are exactly $xy=21$ and $xz=3(1+2t)$, giving both assertions. $\blacksquare$
 source:
@@ -25,6 +25,9 @@ requires:
 - atom: ring.forced.domain
   capability: read
   reason: Check the quadratic ring is a domain before applying the obstruction.
+- atom: ring.factors.four-atoms
+  capability: apply
+  reason: Use the irreducibility and pairwise nonassociation of the four factors of 21.
 parts:
 - id: idea
   title: The idea
@@ -47,9 +50,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/IncompatibleFactors.lean
   declaration: Arche.Rings.IncompatibleFactors.twentyOne
-  scope: Proves the two products and both nonexistence claims in Zsqrtd (-5) given the four irreducibility
-    and nonassociation facts. The quoted fourAtoms declaration was tested separately.
+  scope: Applies Arche.PrincipalTests.fourAtoms directly in Zsqrtd (-5), checks both products and concludes
+    both nonexistence claims without extra hypotheses.
 proves: ring.gcd.twenty-one
-annotations:
-  quoted:
-  - The four elements 3, 7 and 1 ± 2√−5 are pairwise nonassociate irreducibles by the quadratic norm test.

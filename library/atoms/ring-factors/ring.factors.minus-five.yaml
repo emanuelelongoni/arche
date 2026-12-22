@@ -2,21 +2,19 @@ id: ring.factors.minus-five
 kind: statement
 cluster: ring-factors
 status: draft
-title: The norm in the integers with $\sqrt{-5}$ adjoined
-gist: The norm $a^2+5b^2$ is multiplicative, vanishes only at zero and takes value $1$ only on the units $\pm1$.
+title: Units in the integers with $\sqrt{-5}$ adjoined
+gist: The only elements of norm $1$ in $\mathbb Z[\sqrt{-5}]$ are $1$ and $-1$, and these are exactly the units.
 body: |-
-  Let $t=\sqrt{-5}$ and $R=\mathbb Z[t]$. For integers $a,b$ put $N(a+bt)=a^2+5b^2$. Then for all $z,w\in R$,
-  $$N(zw)=N(z)N(w),\qquad N(z)=0\iff z=0,\qquad
-  N(z)=1\iff z=\pm1.$$
-  In particular $R$ is a domain as in [[ring.forced.domain]] and its units in the sense of [[ring.content.criteria]] are exactly $\pm1$.
+  Put $t=\sqrt{-5}$ and $R=\mathbb Z[t]$. Take the norm $N(a+bt)=a^2+5b^2$ of [[ring.quadratic.norm]] with $n=5$. For every $z\in R$ the unit test [[ring.content.criteria]] takes the form
+  $$z\text{ is a unit}\iff N(z)=1\iff z\in\{1,-1\}.$$
 source:
   path: library/evidence/prime-elements.md
   original: true
 references: []
 requires:
-- atom: ring.forced.domain
+- atom: ring.quadratic.norm
   capability: read
-  reason: Read the nonzero identity and absence of zero divisors.
+  reason: Identify the integer coordinates and their weighted sum of squares.
 - atom: ring.content.criteria
   capability: read
   reason: Recognise the unit condition.

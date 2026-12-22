@@ -14,12 +14,15 @@ body: |-
 
   *Step 1.* Every prime $a$ is irreducible. By [[ring.factors.prime-ideal]] the ideal $(a)$ is prime and nonzero. Its generator is nonzero, so [[ring.factors.prime-is-irreducible]] applies.
 
-  *Step 2.* Every irreducible $a$ is prime. By [[ring.factors.maximal-principal]], $(a)$ is nonzero, proper and maximal among proper principal ideals. Any proper ideal containing it has the form $(s)$ by principality in [[ring.euclid.generator]], so it equals $(a)$. Thus $(a)$ is maximal. The quoted theorem that a maximal ideal in a commutative ring is prime now makes $(a)$ prime. Its nonvanishing gives primality of $a$ by [[ring.factors.prime-ideal]]. $\blacksquare$
+  *Step 2.* Every irreducible $a$ is prime. By [[ring.factors.maximal-principal]], $(a)$ is nonzero, proper and maximal among proper principal ideals. Any proper ideal containing it has the form $(s)$ by principality in [[ring.euclid.generator]], so it equals $(a)$. Thus $(a)$ is maximal. Since the ring is commutative with identity, [[ring.spec.maximal]] makes $(a)$ prime. Its nonvanishing gives primality of $a$ by [[ring.factors.prime-ideal]]. $\blacksquare$
 source:
   path: library/evidence/prime-elements.md
   original: true
 references: []
 requires:
+- atom: ring.spec.maximal
+  capability: apply
+  reason: Pass from maximality among all proper ideals to primality.
 - atom: ring.factors.prime-is-irreducible
   capability: apply
   reason: Deduce irreducibility for a nonzero generator of a prime ideal.
@@ -58,9 +61,6 @@ lean:
   scope: Use the inherited prime_is_irreducible for one implication. For the other write every overideal using
     its generator, prove maximality and apply IsMaximal.isPrime.
 proves: ring.factors.pid-prime
-annotations:
-  quoted:
-  - In a commutative ring with identity every maximal ideal is prime.
 techniques:
 - atom: tech.ask-for-the-converse
   citation: Making all ideals principal supplies the missing hypothesis in the reverse implication.

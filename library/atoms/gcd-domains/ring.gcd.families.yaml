@@ -1,27 +1,27 @@
 id: ring.gcd.families
-kind: definition
+kind: example
 cluster: gcd-domains
 status: draft
-title: Divisibility bounds for arbitrary families
-gist: A gcd is divisible by all common divisors and an lcm divides all common multiples, even for an infinite
-  family.
+title: An infinite family with only zero as a common multiple
+gist: The positive even integers have gcds $\pm2$ and lcm set $\{0\}$.
 body: |-
-  Let $A=(a_i)_{i\in I}$ be a nonempty family in an integral domain $R$ as in [[ring.forced.domain]], with no finiteness assumption. A **common divisor** $d$ divides every $a_i$. A **common multiple** $m$ is divisible by every $a_i$. Write $\operatorname{cd}(A)$ and $\operatorname{cm}(A)$ for their respective sets.
+  Consider $2,4,6,\ldots$ in $\mathbb Z$. The common divisors [[ring.gcd.common]] are exactly the divisors of $2$, since $2$ occurs and divides every entry. Thus $2$ and $-2$ are exactly the gcds [[ring.gcd.extrema]]. In particular the family is not relatively prime [[ring.gcd.relative]], because $2$ is a nonunit.
 
-  A **gcd** is a common divisor divisible by every common divisor. An **lcm** is a common multiple dividing every common multiple. The symbols $\gcd(A)$ and $\operatorname{lcm}(A)$ denote the full sets of such elements. A family is **relatively prime** if every common divisor is a unit as in [[ring.content.criteria]].
-
-  For instance the family $2,4,6,\ldots$ in $\mathbb Z$ has gcds $\pm2$ because $2$ occurs and divides every term. Its only common multiple is $0$, since for each nonzero integer $m$ the entry $2(|m|+1)$ exceeds $|m|$ and therefore cannot divide $m$. Its lcm set is therefore $\{0\}$.
+  Its only common multiple is $0$. For any nonzero integer $m$, the entry $2(|m|+1)$ exceeds $|m|$ and cannot divide $m$. Every entry divides $0$, and $0$ divides itself, so the lcm set is $\{0\}$.
 source:
   path: library/evidence/principal-families.md
   original: true
 references: []
 requires:
-- atom: ring.content.criteria
+- atom: ring.gcd.common
   capability: read
-  reason: Use divisibility and units for families without an upper bound on the number of entries.
-- atom: ring.forced.domain
-  reason: Specify the ambient domain for arbitrary indexed families.
+  reason: Test divisibility against every positive even integer.
+- atom: ring.gcd.extrema
   capability: read
+  reason: Compare both signs of the gcd and test zero for leastness.
+- atom: ring.gcd.relative
+  capability: read
+  reason: Use the common nonunit divisor 2 to rule out relative primality.
 relations:
 - target: grp.foundations.lattice-of-z
   reason: For two integers the nonnegative generators of the sum and intersection select representatives.

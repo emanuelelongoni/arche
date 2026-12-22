@@ -1,3 +1,4 @@
+import Arche.Lessons.Rings.PrincipalTests
 import Arche.Lessons.Rings.DivisorDuality
 namespace Arche.Rings.IncompatibleFactors
 open DivisorDuality
@@ -22,12 +23,8 @@ theorem neither {x y z w : R} (hx : Irreducible x) (hy : Irreducible y)
     rw [mul_one,← e,mul_comm z x] at gz
     exact hxz (associated_of_dvd_dvd (gz.2 _ gx.1) (gx.2 _ gz.1))
   · rintro ⟨m,hm⟩
-    obtain ⟨n,hn⟩ := (dvd_mul_right x y).trans hm.1.1
+    obtain ⟨n,l,hn⟩ := descendL hx.ne_zero hm
     subst m
-    have l : L y z n :=
-      ⟨⟨(mul_dvd_mul_iff_left hx.ne_zero).mp hm.1.1,(mul_dvd_mul_iff_left hx.ne_zero).mp hm.1.2⟩,
-        fun t ht => (mul_dvd_mul_iff_left hx.ne_zero).mp
-          (hm.2 (x*t) ⟨mul_dvd_mul_left _ ht.1,mul_dvd_mul_left _ ht.2⟩)⟩
     obtain ⟨r,hr⟩ := l.1.1
     obtain ⟨s,hs⟩ := l.2 (x*y) ⟨dvd_mul_left _ _,⟨w,e⟩⟩
     have fact : x = s*r := mul_right_cancel₀ hy.ne_zero (by rw [hs,hr]; ring)
@@ -51,11 +48,9 @@ local instance : NoZeroDivisors Q where
     exact e
 local instance : IsDomain Q := NoZeroDivisors.to_isDomain _
 
-theorem twentyOne
-    (facts : Irreducible (3:Q) ∧ Irreducible (7:Q) ∧ Irreducible u ∧ Irreducible v ∧
-      ([3,7,u,v] : List Q).Pairwise (fun a b => ¬ Associated a b)) :
+theorem twentyOne :
     (3:Q)*7=21 ∧ u*v=21 ∧ (¬∃ g, G (21:Q) (3*u) g) ∧ (¬∃ m, L (21:Q) (3*u) m) := by
-  obtain ⟨a,b,c,d,p⟩ := facts
+  obtain ⟨a,b,c,d,p⟩ := Arche.PrincipalTests.fourAtoms
   simp only [List.pairwise_cons,List.mem_cons,List.not_mem_nil,or_false,forall_eq_or_imp,
     forall_eq] at p
   have h := neither a b c d p.1.2.1 p.2.1.1 p.1.2.2 (by decide)
@@ -67,8 +62,8 @@ def minus : Q := ⟨1,-1⟩
 
 private theorem lowNorm (z : Q) (h : z.norm ≤ 2) (n : z ≠ 0) : IsUnit z := by
   rw [← Zsqrtd.norm_eq_one_iff' (by decide)]
-  have l := Zsqrtd.norm_nonneg (by decide) z
-  have p := mt (Zsqrtd.norm_eq_zero_iff (by decide) z).mp n
+  have l := (Arche.PrincipalTests.norm z z).2.2
+  have p := mt (Arche.PrincipalTests.norm z z).2.1.mp n
   suffices z.norm ≠ 2 by omega
   rw [Zsqrtd.norm_def]
   intro e
@@ -91,7 +86,7 @@ theorem unrelated : IsDomain Q ∧ (1:Q) ≠ 0 ∧ Irreducible (2:Q) ∧
       decide
     · intro a b e
       have nz : a*b ≠ 0 := e ▸ (by decide : (2:Q) ≠ 0)
-      have norm : a.norm*b.norm=4 := by rw [← Zsqrtd.norm_mul,← e];decide
+      have norm : a.norm*b.norm=4 := by rw [← (Arche.PrincipalTests.norm a b).1,← e];decide
       by_cases h : a.norm ≤ 2
       · exact Or.inl (lowNorm a h (left_ne_zero_of_mul nz))
       · exact Or.inr (lowNorm b (by by_contra! p; nlinarith) (right_ne_zero_of_mul nz))

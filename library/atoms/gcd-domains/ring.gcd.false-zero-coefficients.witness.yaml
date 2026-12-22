@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The family $(0)$ in $\mathbb Z$ has gcd $0$. The integers form an integral domain by [[ring.forced.domain]] and every integer ideal is principal by [[ring.chains.integers]]. Every integer divides zero, including zero itself, so $0$ passes both gcd tests of [[ring.gcd.families]].
+  *Step 1.* The family $(0)$ in $\mathbb Z$ has gcd $0$. The integers form an integral domain by [[ring.forced.domain]] and every integer ideal is principal by [[ring.chains.integers]]. Every integer divides zero, including zero itself, so $0$ passes both gcd tests of [[ring.gcd.extrema]].
 
   *Step 2.* The expression $0=2\cdot0$ has a nonunit common coefficient divisor. The only coefficient is $2$. It divides itself but cannot divide $1$ since all its multiples are even. Thus this list is not relatively prime. The equation $0=1\cdot0$ shows that existence of a suitable list is unaffected. $\blacksquare$
 source:
@@ -25,7 +25,7 @@ requires:
 - atom: ring.chains.integers
   capability: apply
   reason: Check principality in the integer counterexample.
-- atom: ring.gcd.families
+- atom: ring.gcd.extrema
   capability: apply
   reason: Verify zero as an actual gcd before testing the coefficient.
 parts:

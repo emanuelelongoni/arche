@@ -5,12 +5,15 @@ status: draft
 title: The canonical map into a localisation
 gist: Compute the kernel and test a proposed injectivity criterion, taking account of the zero ring.
 body: |-
-  Let $R$ be a commutative ring with identity and $M\subseteq R$ a set containing $1$ and closed under multiplication. Use the classes $a/m$ in the localisation $M^{-1}R$ of [[ring.localisation.arithmetic]]. Show that $\phi(a)=a/1$ is a unital ring map and describe its kernel. Is it injective exactly when $M$ contains no zero divisors as defined in [[ring.divisors.roman]]? Prove the correct criterion, including the zero ring case. Give a counterexample if the proposed criterion fails.
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a multiplicative set [[ring.spec.multiplicative]]. Use the classes $a/m$ in the localisation $M^{-1}R$ of [[ring.localisation.arithmetic]]. Show that $\phi(a)=a/1$ is a unital ring map and describe its kernel. Is it injective exactly when $M$ contains no zero divisors as defined in [[ring.divisors.roman]]? Prove the correct criterion, including the zero ring case. Give a counterexample if the proposed criterion fails.
 source:
   path: library/evidence/localisation.md
   original: true
 references: []
 requires:
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Test the proposed injectivity criterion over every allowed denominator set, including in the zero ring.
 - atom: ring.localisation.arithmetic
   capability: read
   reason: Read the target of the proposed map.

@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The common multiples are exactly the elements of $T=\bigcap_i(a_i)$. By [[ring.factors.associates]], $x\in(a_i)$ means $a_i\mid x$. Thus $x\in T$ says precisely that every $a_i$ divides $x$. Intersections are ideals because zero belongs to each ideal and all their closure conditions hold simultaneously.
 
-  *Step 2.* An element $m$ is an lcm exactly when $(m)=T$. By [[ring.gcd.families]] the two tests are
+  *Step 2.* An element $m$ is an lcm exactly when $(m)=T$. By [[ring.gcd.extrema]] the two tests are
   $$m\in T\iff (m)\subseteq T,\qquad
   (\forall x\in T,\ m\mid x)\iff T\subseteq(m).$$
   Together they are equality, and equality gives both tests back. This includes $T=(0)$, when $m\in T$ forces $m=0$.
@@ -27,7 +27,7 @@ requires:
 - atom: ring.factors.associates
   capability: apply
   reason: Test every factor of the intersection by divisibility.
-- atom: ring.gcd.families
+- atom: ring.gcd.extrema
   capability: apply
   reason: Translate leastness into divisibility of the entire intersection.
 - atom: ring.euclid.generator

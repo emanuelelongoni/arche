@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Each lcm is restricted least. The product $p$ is itself common because deleting any entry leaves a cofactor for that entry. An lcm $t$ must therefore satisfy $t\mid p$, so the bound in [[ring.gcd.restricted]] keeps $t$ in $B(A)$. Since $t$ already divides every common multiple, restricting the test to $B(A)$ preserves its leastness.
+  *Step 1.* Each lcm is restricted least. The product $P$ of the entries $a_1,\ldots,a_n$ is itself common because deleting any entry leaves a cofactor for that entry. An lcm $t$ must therefore satisfy $t\mid P$, so the product bound in [[ring.gcd.inside-product]] keeps $t$ in $\operatorname{cm}(a_1,\ldots,a_n\mid P)$. Since $t$ already divides every common multiple, restricting the test to $\operatorname{cm}(a_1,\ldots,a_n\mid P)$ preserves its leastness in the sense of [[ring.gcd.restricted]].
 
-  *Step 2.* Each restricted least element is an lcm. Choose an lcm $t$ and suppose $m$ is restricted least. To reach any common multiple $x$, even one outside $B(A)$, use the fact that $t$ lies inside it. The two leastness tests then give
+  *Step 2.* Each restricted least element is an lcm. Choose an lcm $t$ and suppose $m$ is restricted least. To reach any common multiple $x$, even one outside $\operatorname{cm}(a_1,\ldots,a_n\mid P)$, use the fact that $t$ lies inside it. The two leastness tests then give
   $$m\mid t\quad\text{and}\quad t\mid x.$$
   Consequently $m\mid x$ for every common multiple $x$. Since $m$ itself is common, this makes it an lcm. $\blacksquare$
 source:
@@ -24,6 +24,9 @@ requires:
 - atom: ring.gcd.restricted
   capability: read
   reason: Use the product bound and both least-element tests.
+- atom: ring.gcd.inside-product
+  capability: read
+  reason: Locate the chosen lcm among the divisors of the product.
 parts:
 - id: idea
   title: The idea

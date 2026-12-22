@@ -6,7 +6,7 @@ title: The ring of fractions at a multiplicative set
 gist: Common denominators and entrywise multiplication make the localisation a commutative ring, even if it
   is zero.
 body: |-
-  Let $R$ be a commutative ring with identity and $M\subseteq R$ a set containing $1$ and closed under multiplication. On the classes of [[ring.localisation.relation]], the prescriptions
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a multiplicative set [[ring.spec.multiplicative]]. On the classes of [[ring.localisation.relation]], the prescriptions
   $$\frac am+\frac bn=\frac{an+mb}{mn},\qquad \frac am\frac bn=\frac{ab}{mn}$$
   are independent of both names. They make $M^{-1}R$ a commutative ring, called the **localisation of $R$ at $M$** or the **ring of fractions**. Its identity is $1/1$, and its zero is $0/1$.
 source:
@@ -14,6 +14,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Keep $mn$ in the denominator set when adding or multiplying two classes.
 - atom: ring.localisation.relation
   capability: read
   reason: Use precisely the class test with a multiplier from the denominator set.

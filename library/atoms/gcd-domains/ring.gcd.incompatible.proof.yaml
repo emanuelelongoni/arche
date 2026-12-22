@@ -13,13 +13,13 @@ body: |-
 
   *Step 1.* Any two of the four factors have only unit common divisors. A nonunit divisor $d$ of an irreducible $p$ forces $p=du$ with $u$ a unit by [[ring.content.criteria]]. Then $p\mid d$. A shared nonunit divisor would thus give mutual divisibility, contradicting nonassociation in [[ring.factors.associates]]. In particular no factor divides another.
 
-  *Step 2.* The pair has no gcd. Suppose a gcd exists. Because $1$ is a gcd of $y,z$ and of $w,x$, the quoted scaling law for a nonzero scalar when the scaled gcd exists gives
+  *Step 2.* The pair has no gcd. Suppose a gcd exists. Because $1$ is a gcd of $y,z$ and of $w,x$, the scaling law [[ring.gcd.scale]] applied with the nonzero scalars $x,z$ gives
   $$x\in\gcd(xy,xz),\qquad z\in\gcd(zw,zx)=\gcd(xy,xz).$$
   Here $\gcd$ denotes the set of gcds. Each would divide the other by greatestness, contradicting the choice of $x,z$.
 
-  *Step 3.* An lcm of $xy,xz$ would give an lcm $n$ of $y,z$ with $y\mid n\mid xy$. By the quoted lcm scaling law, existence descends through the nonzero factor $x$. The resulting $n$ divides $xy$ because $xy=zw$ is a common multiple of $y,z$. Write $n=ry$ and $xy=sn$. Thus $xy=sry$, so cancellation of $y\ne0$ by [[ring.forced.domain]] gives $x=sr$.
+  *Step 3.* An lcm of $xy,xz$ would give an lcm $n$ of $y,z$ with $y\mid n\mid xy$. By [[ring.gcd.scale-lcm]], existence descends through the nonzero factor $x$. The resulting $n$ divides $xy$ because $xy=zw$ is a common multiple of $y,z$. Write $n=ry$ and $xy=sn$. Thus $xy=sry$, so cancellation of $y\ne0$ by [[ring.quadratic.cancellation]] gives $x=sr$.
 
-  *Step 4.* Neither possibility permits the lcm. By [[ring.content.criteria]] either $r$ or $s$ is a unit. If $r$ is a unit then $z\mid n=ry$ gives $z\mid y$. If $s$ is a unit then $xy=sn$ divides $yz$ because $n$ divides this common multiple. Cancelling $y$ by [[ring.forced.domain]] gives $x\mid z$. Both contradict the separation of the factors. Thus neither extremum exists. $\blacksquare$
+  *Step 4.* Neither possibility permits the lcm. By [[ring.content.criteria]] either $r$ or $s$ is a unit. If $r$ is a unit then $z\mid n=ry$ gives $z\mid y$. If $s$ is a unit then $xy=sn$ divides $yz$ because $n$ divides this common multiple. Cancelling $y$ by [[ring.quadratic.cancellation]] gives $x\mid z$. Both contradict the separation of the factors. Thus neither extremum exists. $\blacksquare$
 source:
   path: library/evidence/divisor-duality.md
   original: true
@@ -31,9 +31,15 @@ requires:
 - atom: ring.factors.associates
   capability: read
   reason: Translate mutual divisibility into the forbidden association.
-- atom: ring.forced.domain
+- atom: ring.quadratic.cancellation
   capability: apply
   reason: Cancel y first in the product and later in the divisibility test.
+- atom: ring.gcd.scale
+  capability: apply
+  reason: Obtain two nonassociate representatives of the purported gcd.
+- atom: ring.gcd.scale-lcm
+  capability: apply
+  reason: Descend the purported lcm to one of y and z.
 parts:
 - id: idea
   title: The idea
@@ -75,10 +81,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/IncompatibleFactors.lean
   declaration: Arche.Rings.IncompatibleFactors.neither
-  scope: Uses only the three needed nonassociations. scale gives both gcds. Cancellation descends the lcm and
-    irreducibility excludes both factorizations of x.
+  scope: Uses only the three needed nonassociations. CommonFactors.scaleG gives both gcds and CommonFactors.scaleL
+    descends the lcm through the nonzero factor. Irreducibility excludes both factorizations of x.
 proves: ring.gcd.incompatible
-annotations:
-  quoted:
-  - A nonzero scalar carries gcds to gcds if the scaled pair admits a gcd. An lcm of a nonzero multiple of
-    a pair descends to an lcm of the original pair.

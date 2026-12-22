@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The set $R_P$ is a subring of $F$ isomorphic to $M^{-1}R$ for $M=R\setminus P$. Since $P$ is proper, $1\notin P$, and $0\in P$ excludes zero as a denominator. By [[ring.spec.prime]], $d,e\notin P$ imply $de\notin P$. The field rules quoted in [[ring.forced.arithmetic]] give
+  *Step 1.* The set $R_P$ is a subring of $F$ isomorphic to $M^{-1}R$ for $M=R\setminus P$. Since $P$ is proper, $1\notin P$, and $0\in P$ excludes zero as a denominator. By [[ring.spec.prime]], $d,e\notin P$ imply $de\notin P$. The field rules of [[ring.fractions.field]] give
   $$\frac ad\pm\frac be=\frac{ae\pm db}{de},\qquad \frac ad\frac be=\frac{ab}{de}.$$
   These belong to $R_P$. The constants $0/1,1/1$ belong as well, so [[ring.seq.roman]] gives a subring.
 
-  These denominator checks also show that $M$ is multiplicative and excludes zero. By [[ring.localisation.domain]], equality of classes is equivalent to $ae=bd$. Because both denominators are nonzero and $R$ embeds in $F$, this is exactly equality of the values $a/d$ and $b/e$ in $F$. Passing to values is therefore well defined and injective. Every member of $R_P$ has such a name. The displayed formulas agree with [[ring.localisation.arithmetic]] and $1/1$ maps to $1$, giving the claimed ring isomorphism.
+  These denominator checks also show that $M$ is multiplicative [[ring.spec.multiplicative]] and excludes zero. By [[ring.localisation.domain]], equality of classes is equivalent to $ae=bd$. Because both denominators are nonzero and $R$ embeds in $F$ by [[ring.fractions.inclusion]], this is exactly equality of the values $a/d$ and $b/e$ in $F$. Passing to values is therefore well defined and injective. Every member of $R_P$ has such a name. The displayed formulas agree with [[ring.localisation.arithmetic]] and $1/1$ maps to $1$, giving the claimed ring isomorphism.
 
   *Step 2.* Equal allowed fractions have their numerators in $P$ together. If $a/d=b/e$, [[ring.forced.pairs]] gives $ae=bd$. If $a\in P$, then $ae\in P$, so $bd\in P$ and [[ring.spec.prime]] forces $b\in P$ since $d\notin P$. Conversely $b\in P$ puts $ae$ in $P$ and $e\notin P$ forces $a\in P$. Thus any allowed name can be tested.
 
@@ -24,12 +24,21 @@ body: |-
 
   *Step 4.* Each fraction outside $N$ is a unit of $R_P$. For such an $a/d$ we have $a\notin P$. In particular $a\ne0$ since $0\in P$. Consequently $d/a$ is an allowed fraction and $(a/d)(d/a)=1$.
 
-  *Step 5.* The ideal $N$ is the only maximal ideal. If an ideal $J$ contains $a/d\notin N$, absorption gives $1=(a/d)(d/a)\in J$. Then $x=x\cdot1\in J$ for every $x\in R_P$, so $J=R_P$. Every proper ideal is therefore contained in $N$. Since $N$ itself is proper, it cannot have a larger proper ideal, and any maximal ideal must equal it. $\blacksquare$
+  *Step 5.* The ideal $N$ is the only maximal ideal. If an ideal $J$ contains $a/d\notin N$, absorption gives $1=(a/d)(d/a)\in J$. Then $x=x\cdot1\in J$ for every $x\in R_P$, so $J=R_P$. Every proper ideal is therefore contained in $N$. Since $N$ itself is proper, it cannot have a larger proper ideal, and any maximal ideal must equal it by [[ring.maximal.definition]]. $\blacksquare$
 source:
   path: library/evidence/localisation.md
   original: true
 references: []
 requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: Use maximality among proper ideals to identify every maximal ideal with the numerator ideal.
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Check that the complement of the prime contains $1$ and is closed under products.
+- atom: ring.fractions.inclusion
+  capability: apply
+  reason: Use injectivity of the inclusion to read equality of cross products back in the domain.
 - atom: ring.localisation.domain
   capability: apply
   reason: Reduce equality of classes with denominators outside the prime to equality of cross products.
@@ -39,7 +48,7 @@ requires:
 - atom: ring.spec.prime
   capability: apply
   reason: Exclude products of outside factors and force numerator membership in the cross-product equation.
-- atom: ring.forced.arithmetic
+- atom: ring.fractions.field
   capability: apply
   reason: Compute sums, differences and products in the given fraction field.
 - atom: ring.seq.roman

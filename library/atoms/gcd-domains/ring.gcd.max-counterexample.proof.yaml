@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A nonempty chain of nonprincipal ideals has an ideal $U$ as its union. Order the family by inclusion. The quoted chain union theorem applies to any nonempty totally ordered family. Indeed each pair of elements in the union occurs together in the larger of two comparable ideals, so subtraction stays in the union. Zero is present, and multiplication by any ring element stays in the ideal that supplied the chosen element.
+  *Step 1.* A nonempty chain of nonprincipal ideals has an ideal $U$ as its union. Order the family by inclusion. The union theorem [[ring.ideals.chain]] applies to any nonempty totally ordered family. Indeed each pair of elements in the union occurs together in the larger of two comparable ideals, so subtraction stays in the union. Zero is present, and multiplication by any ring element stays in the ideal that supplied the chosen element.
 
   *Step 2.* The upper bound $U$ is nonprincipal. If $U=(u)$ then $u$ belongs to some chain member $I$. By [[ring.factors.associates]] all its multiples belong to $I$, giving
   $$(u)\subseteq I\subseteq U=(u).$$
@@ -33,6 +33,9 @@ requires:
 - atom: grp.order.chains-and-antichains
   reason: Identify the nonempty totally ordered families whose unions must be checked.
   capability: apply
+- atom: ring.ideals.chain
+  capability: apply
+  reason: Use total comparability to keep a nonempty union inside the class of ideals.
 parts:
 - id: idea
   title: The idea
@@ -73,6 +76,3 @@ techniques:
   span:
   - s1
   - s3
-annotations:
-  quoted:
-  - The union of any nonempty chain of ideals is an ideal.

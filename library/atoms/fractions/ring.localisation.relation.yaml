@@ -5,7 +5,7 @@ status: draft
 title: The relation defining localisation
 gist: Two fraction names agree if a permitted multiplier kills the difference of their cross products.
 body: |-
-  Let $R$ be a commutative ring with identity and $M\subseteq R$ a set containing $1$ and closed under multiplication. We call such a set multiplicative and allow $0\in M$. On $R\times M$ the relation
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a multiplicative set [[ring.spec.multiplicative]]. We allow $0\in M$. On $R\times M$ the relation
   $$(a,m)\sim(b,n)\quad\Longleftrightarrow\quad s(an-bm)=0\text{ for some }s\in M$$
   is an equivalence relation in the sense of [[grp.order.equivalence-relation]]. Write $a/m$ for the class of $(a,m)$ and $M^{-1}R$ for the set of classes. Thus $a/m=b/n$ exactly when the displayed test holds.
 
@@ -15,6 +15,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Use the same set for the denominators and the extra multiplier in the equality test.
 - atom: ring.commutative
   capability: read
   reason: Read cross products and the extra scalar in one commutative ring.

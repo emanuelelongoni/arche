@@ -5,12 +5,15 @@ status: draft
 title: Localisation at arbitrary denominators in a domain
 gist: A domain need not remain a domain if its denominator set is unrestricted.
 body: |-
-  The following claim is false. For every integral domain $R$ as in [[ring.forced.domain]] and every subset $M$ containing $1$ and closed under multiplication, the localisation $M^{-1}R$ of [[ring.localisation.arithmetic]] is an integral domain and $a/m=b/n$ exactly when $an=bm$.
+  The following claim is false. For every integral domain $R$ as in [[ring.forced.domain]] and every multiplicative subset $M$ of $R$ [[ring.spec.multiplicative]], the localisation $M^{-1}R$ of [[ring.localisation.arithmetic]] is an integral domain and $a/m=b/n$ exactly when $an=bm$.
 source:
   path: library/evidence/localisation.md
   original: true
 references: []
 requires:
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Check that a denominator set can satisfy both axioms even when the resulting ring is trivial.
 - atom: ring.forced.domain
   capability: read
   reason: Include the requirement that a domain have distinct constants.

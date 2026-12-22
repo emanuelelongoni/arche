@@ -12,15 +12,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every common divisor gives a unique member of $B(a,b)$. Since $a,b$ are nonzero, so is $ab$ by [[ring.forced.domain]]. Thus every factor of $ab$ is nonzero. Write $a=du$ and $b=dv$. Then
+  *Step 1.* Every common divisor gives a unique member of $\operatorname{cm}(a,b\mid ab)$. Since $a,b$ are nonzero, so is $ab$ by [[ring.forced.domain]]. Thus every factor of $ab$ is nonzero. Write $a=du$ and $b=dv$. Then
   $$ab=d(av)=d(bu).$$
-  Here $d(av-bu)=0$ and $d\ne0$, so [[ring.forced.domain]] gives $av=bu$. Consequently $m=av=bu$ is uniquely determined by $dm=ab$. Both entries divide $m$ and $m\mid ab$, as required by [[ring.gcd.restricted]].
+  Here $d(av-bu)=0$ and $d\ne0$, so [[ring.forced.domain]] gives $av=bu$. Consequently $m=av=bu$ is uniquely determined by $dm=ab$. Both entries divide $m$ and $m\mid ab$, as required by [[ring.gcd.inside-product]].
 
-  *Step 2.* Each bounded multiple gives back its unique common divisor. Write $m=a\alpha=b\beta$ and $ab=dm$. Since $ab\ne0$, cancellation in [[ring.forced.domain]] gives
+  *Step 2.* Each bounded multiple gives back its unique common divisor. Write $m=a\alpha=b\beta$ and $ab=dm$. Since $ab\ne0$, cancellation by [[ring.quadratic.cancellation]] gives
   $$ab=ad\alpha=bd\beta\quad\Longrightarrow\quad b=d\alpha,\quad a=d\beta.$$
-  The factor $d$ is unique since $m\ne0$. Thus either starting point recovers the same pair of complementary factors. This proves both inverse identities.
+  The factor $d$ is unique since $m\ne0$. By [[ring.divisibility.cofactor]], dividing the nonzero product by either complement recovers the starting factor. This proves both inverse identities.
 
-  *Step 3.* Divisibility reverses in both directions. Let $dm=en=ab$. If $e=dk$, then $dm=dkn$ gives $m=kn$. Conversely $m=kn$ gives $dkn=en$ and hence $e=dk$. Both cancellations are legitimate by [[ring.forced.domain]] because the factors $d,n$ are nonzero. This is exactly $d\mid e$ if and only if $n\mid m$. $\blacksquare$
+  *Step 3.* Divisibility reverses in both directions. Let $dm=en=ab$. If $e=dk$, then $dm=dkn$ gives $m=kn$. Conversely $m=kn$ gives $dkn=en$ and hence $e=dk$. Both cancellations are legitimate by [[ring.quadratic.cancellation]] because the factors $d,n$ are nonzero. This is exactly $d\mid e$ if and only if $n\mid m$. $\blacksquare$
 source:
   path: library/evidence/divisor-duality.md
   original: true
@@ -28,10 +28,16 @@ references: []
 requires:
 - atom: ring.forced.domain
   capability: apply
-  reason: Cancel the divisor, each input and the complementary multiple in the pairing.
-- atom: ring.gcd.restricted
+  reason: Exclude a zero product and a zero complementary factor.
+- atom: ring.gcd.inside-product
   capability: read
   reason: Check all three divisibility conditions defining the target.
+- atom: ring.divisibility.cofactor
+  capability: apply
+  reason: Obtain both inverse identities for division by a complement.
+- atom: ring.quadratic.cancellation
+  capability: apply
+  reason: Cancel each nonzero input to recover the complementary divisor.
 parts:
 - id: idea
   title: The idea
@@ -40,7 +46,7 @@ parts:
 steps:
 - id: forward
   title: Remove a common divisor
-  output: Every common divisor gives a unique member of $B(a,b)$.
+  output: Every common divisor gives a unique member of $\operatorname{cm}(a,b\mid ab)$.
 - id: inverse
   title: Recover a common divisor
   output: Each bounded multiple gives back its unique common divisor.

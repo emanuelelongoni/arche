@@ -1,3 +1,4 @@
+import Arche.Lessons.Rings.CommonFactors
 import Mathlib
 
 namespace Arche.Rings.DivisorDuality
@@ -124,20 +125,28 @@ theorem product (hg : G a b d) (hl : L a b m) : Associated (m*d) (a*b) := by
   rw [hr]
   exact (associated_of_dvd_dvd (greatest _ hg.1) (hg.2 _ cr)).mul_left m
 
+omit [IsDomain R] in
+theorem pairG (x y t : R) : G x y t ↔ Arche.CommonFactors.G [x,y] t := by
+  simp [G, CD, Arche.CommonFactors.G, Arche.CommonFactors.CD, and_imp]
+
+omit [IsDomain R] in
+theorem pairL (x y t : R) : L x y t ↔ Arche.CommonFactors.L [x,y] t := by
+  simp [L, CM, Arche.CommonFactors.L, Arche.CommonFactors.CM, and_imp]
+
 theorem descend (hr : r ≠ 0) (hg : G (r*a) (r*b) d) : ∃ t, d=r*t ∧ G a b t := by
-  obtain ⟨t,ht⟩ := hg.2 r ⟨dvd_mul_right _ _,dvd_mul_right _ _⟩
-  subst d
-  refine ⟨t,rfl,⟨(mul_dvd_mul_iff_left hr).mp hg.1.1,(mul_dvd_mul_iff_left hr).mp hg.1.2⟩,?_⟩
-  exact fun x h => (mul_dvd_mul_iff_left hr).mp
-    (hg.2 _ ⟨mul_dvd_mul_left _ h.1,mul_dvd_mul_left _ h.2⟩)
+  obtain ⟨t,gt,ht⟩ := Arche.CommonFactors.descend (A := [a,b]) hr ((pairG ..).mp hg)
+  exact ⟨t,ht,(pairG ..).mpr gt⟩
 
 theorem scale (hr : r ≠ 0) (hg : G a b d) (he : ∃ t, G (r*a) (r*b) t) :
     G (r*a) (r*b) (r*d) := by
   obtain ⟨t,h⟩ := he
-  obtain ⟨u,hu,gu⟩ := descend hr h
-  subst t
-  exact ⟨⟨mul_dvd_mul_left _ hg.1.1,mul_dvd_mul_left _ hg.1.2⟩,
-    fun x hx => (h.2 _ hx).trans (mul_dvd_mul_left _ (hg.2 u gu.1))⟩
+  exact (pairG ..).mpr ((Arche.CommonFactors.scaleG (A := [a,b]) hr
+    ⟨t,(pairG ..).mp h⟩ (r*d)).mpr ⟨d,(pairG ..).mp hg,rfl⟩)
+
+theorem descendL (hr : r ≠ 0) (hl : L (r*a) (r*b) d) : ∃ t, L a b t ∧ d=r*t := by
+  obtain ⟨t,lt,ht⟩ := (Arche.CommonFactors.scaleL (A := [a,b]) (by simp) hr d).mp
+    ((pairL ..).mp hl)
+  exact ⟨t,(pairL ..).mpr lt,ht⟩
 
 theorem allPairs : (∀ a b : R, ∃ d, G a b d) ↔ (∀ a b : R, ∃ m, L a b m) := by
   constructor

@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* We have $a\mid b$ exactly when $(b)\subseteq(a)$. By [[ring.factors.associates]], $a\mid b$ means $b\in(a)$. This puts every multiple of $b$ in $(a)$. Conversely $b$ lies in its own ideal, so the inclusion implies $b\in(a)$.
+  *Step 1.* We have $a\mid b$ exactly when $(b)\subseteq(a)$. This is the inclusion test of [[ring.ideals.divides]]. By [[ring.factors.associates]], $a\mid b$ means $b\in(a)$. This puts every multiple of $b$ in $(a)$. Conversely $b$ lies in its own ideal, so the inclusion implies $b\in(a)$.
 
   *Step 2.* Proper divisibility means $(b)\subsetneq(a)$. The two elements are associates precisely when $(a)=(b)$. Thus among inclusions obtained from $a\mid b$ we require exactly those that are strict. Equivalently $b\nmid a$, since the reverse divisibility would supply the missing inclusion. $\blacksquare$
 source:
@@ -20,6 +20,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.ideals.divides
+  capability: apply
+  reason: Turn the two directions of divisibility into opposite inclusions.
 - atom: ring.factors.associates
   capability: apply
   reason: Translate a divisibility into membership and remove the equality case.

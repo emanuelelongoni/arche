@@ -13,11 +13,11 @@ body: |-
 
   *Step 1.* A zero input forces $md=ab=0$. Indeed $m$ is a multiple of that input, so it vanishes. Equality gives association.
 
-  *Step 2.* For nonzero inputs $ab=mr$ for a common divisor $r$. Since $ab$ is a common multiple, $m$ divides it. Write $m=au=bv$. Cancelling the nonzero factors in $ab=aur=bvr$ using [[ring.forced.domain]] gives $b=ur$ and $a=vr$.
+  *Step 2.* For nonzero inputs $ab=mr$ for a common divisor $r$. Since $ab$ is a common multiple, $m$ divides it. Write $m=au=bv$. Cancelling the nonzero factors in $ab=aur=bvr$ using [[ring.quadratic.cancellation]] gives $b=ur$ and $a=vr$.
 
   *Step 3.* The common divisor $r$ is greatest. For $a=px,b=qx$, the element $pqx=aq=bp$ is a common multiple. Thus $pqx=my$ and
   $$mr=ab=pqx^2=myx.$$
-  Since $ab\ne0$ by [[ring.forced.domain]], cancellation of $m\ne0$ gives $r=yx$. Hence $x\mid r$ for every common divisor $x$.
+  Since $ab\ne0$ by [[ring.forced.domain]], cancellation of $m\ne0$ by [[ring.quadratic.cancellation]] gives $r=yx$. Hence $x\mid r$ for every common divisor $x$.
 
   *Step 4.* This proves $md\sim ab$. Both $d$ and $r$ are common divisors. Since $d$ is greatest it is divisible by $r$, and since $r$ is greatest it is divisible by $d$. Thus $md$ divides $mr=ab$ and conversely. This is precisely [[ring.factors.associates]]. $\blacksquare$
 source:
@@ -30,10 +30,13 @@ requires:
   reason: Identify the product comparison to be derived again from the definitions.
 - atom: ring.forced.domain
   capability: apply
-  reason: Justify cancellation by the nonzero entries and their nonzero lcm.
+  reason: Use the nonzero product to exclude a vanishing lcm.
 - atom: ring.factors.associates
   capability: read
   reason: Translate the two final divisibilities into the requested relation.
+- atom: ring.quadratic.cancellation
+  capability: apply
+  reason: Remove the nonzero inputs to identify a common divisor.
 parts:
 - id: answer
   title: The answer

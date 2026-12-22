@@ -12,13 +12,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The quotient $R/P$ is an integral domain. Commutativity and identity descend from $R$. By [[ring.spec.prime]], $P$ is proper, so $1+P\ne0+P$. A zero product of $x+P$ and $y+P$ means $xy\in P$, hence $x\in P$ or $y\in P$ by the same prime test. Thus one coset vanishes, completing the domain test of [[ring.forced.domain]].
+  *Step 1.* The quotient $R/P$ is an integral domain. This is the prime case of [[ring.spec.quotient-domain]]. Commutativity and identity descend from $R$. By [[ring.spec.prime]], $P$ is proper, so $1+P\ne0+P$. A zero product of $x+P$ and $y+P$ means $xy\in P$, hence $x\in P$ or $y\in P$ by the same prime test. Thus one coset vanishes, completing the domain test of [[ring.forced.domain]].
 
-  *Step 2.* Every ideal $I$ of $R/P$ has a single generator. Let $\pi(r)=r+P$. By the quoted correspondence theorem $I=\pi(\pi^{-1}I)$ and $\pi^{-1}I$ is an ideal containing $P$. By [[ring.euclid.generator]] we can write $\pi^{-1}I=(a)$, so
+  *Step 2.* Every ideal $I$ of $R/P$ has a single generator. Let $\pi(r)=r+P$. By the ideal correspondence [[ring.quotient.ideals]] $I=\pi(\pi^{-1}I)$ and $\pi^{-1}I$ is an ideal containing $P$. By [[ring.euclid.generator]] we can write $\pi^{-1}I=(a)$, so
   $$I=\{ra+P:r\in R\}=\{(r+P)(a+P):r\in R\}=(a+P).$$
   Every quotient coefficient occurs since $\pi$ is onto.
 
-  *Step 3.* The quotient is a principal ideal domain, isomorphic to $R$ for $P=(0)$ and a field for $P\ne(0)$. The domain and generator tests together say that $R/P$ is a principal ideal domain in the sense of [[ring.euclid.generator]]. Modulo zero, each coset has a unique element and taking that element is a ring isomorphism. For nonzero $P$, use the quoted facts that nonzero primes in a principal ideal domain are maximal and that a quotient by a maximal ideal is a field. $\blacksquare$
+  *Step 3.* The quotient is a principal ideal domain, isomorphic to $R$ for $P=(0)$ and a field for $P\ne(0)$. The domain and generator tests together say that $R/P$ is a principal ideal domain in the sense of [[ring.euclid.generator]]. Modulo zero, each coset has a unique element and taking that element is a ring isomorphism. For nonzero $P$, write $P=(p)$. By [[ring.factors.prime-ideal]] the generator is prime, hence irreducible by [[ring.factors.pid-prime]]. By [[ring.factors.maximal-principal]] no proper principal ideal strictly contains $(p)$. Every ideal is principal here, so $P$ is maximal. The quotient is therefore a field by [[ring.quotient.field-simple]]. $\blacksquare$
 source:
   path: library/evidence/principal-families.md
   original: true
@@ -33,6 +33,24 @@ requires:
 - atom: ring.forced.domain
   reason: Test the quotient identity and the product condition against the domain definition.
   capability: apply
+- atom: ring.spec.quotient-domain
+  capability: apply
+  reason: Deduce absence of zero divisors from the prime test on cosets.
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Recover the ideal as the projection of its inverse image.
+- atom: ring.factors.prime-ideal
+  capability: apply
+  reason: Pass from the nonzero prime ideal to its prime generator.
+- atom: ring.factors.pid-prime
+  capability: apply
+  reason: Deduce irreducibility of the prime generator in this principal ideal domain.
+- atom: ring.factors.maximal-principal
+  capability: apply
+  reason: Exclude any strictly larger proper principal ideal.
+- atom: ring.quotient.field-simple
+  capability: apply
+  reason: Turn the maximality of the nonzero prime into the field conclusion.
 parts:
 - id: answer
   title: Answer
@@ -64,10 +82,7 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
   declaration: Arche.PrincipalFamilies.primeQuotient
-  scope: Uses properness and the prime product test on representatives, maps the principal inverse image, and
-    gives the zero quotient isomorphism and nonzero prime field case.
+  scope: Checks the domain laws on representatives and projects the principal inverse image. Uses the zero
+    quotient isomorphism. For a nonzero prime, PrincipalTests.primeTest, pid and principalMax give maximality
+    before Ideal.Quotient.field.
 solves: x.ring.gcd.prime-quotient
-annotations:
-  quoted:
-  - Ideals of a quotient correspond to ideals containing the kernel. A nonzero prime ideal of a principal ideal
-    domain is maximal. The quotient by a maximal ideal is a field.

@@ -2,29 +2,28 @@ id: ring.factors.minus-five.proof
 kind: proof
 cluster: ring-factors
 status: draft
-title: Multiplying conjugates and testing inverses
-gist: Conjugation turns the product norm into two separate norm factors, so an inverse forces norm $1$.
+title: Testing inverses by their norms
+gist: An inverse pair has norms whose product is $1$, and a nonzero second coordinate would contribute at least $5$.
 body: |-
   *The idea*
 
-  The integer norm packages both coordinates into a single nonnegative number. Multiplicativity then turns a zero product into a zero norm, and an inverse pair into positive integers whose product is $1$.
+  Solving for an inverse in the quadratic ring would introduce two further integer coordinates. The norm turns that problem into a factorisation of $1$ by nonnegative integers. The weight $5$ then rules out even the smallest nonzero second coordinate.
 
   *The argument*
 
-  *Step 1.* The norm is multiplicative. For $t=\sqrt{-5}$ the integer combinations of $1,t$ contain $1$ and are closed under sums, negatives and products since $t^2=-5$. Conjugation replaces $t$ by $-t$, so $N(a+bt)=(a+bt)(a-bt)$. For $z=a+bt$ and $w=c+dt$ the product is $(ac-5bd)+(ad+bc)t$. Replacing $t$ by $-t$ gives the product of the two conjugates, hence
-  $$N(zw)=zw\overline z\,\overline w=(z\overline z)(w\overline w)=N(z)N(w).$$
+  *Step 1.* Every unit has norm $1$. For a unit $z$, take an inverse $w$ by [[ring.content.criteria]]. With $n=5$, [[ring.quadratic.norm]] gives nonnegative integer norms and
+  $$N(z)N(w)=N(zw)=N(1)=1.$$
+  The only possibility is $N(z)=N(w)=1$.
 
-  *Step 2.* Only $0$ has norm zero, and $R=\mathbb Z[t]$ is a domain. Both summands in $a^2+5b^2$ are nonnegative and both vanish exactly for $a=b=0$. Hence $zw=0$ forces $N(z)N(w)=0$. One norm vanishes and its argument must be zero, giving the product test of [[ring.forced.domain]]. This commutative ring has $1\ne0$ as a subring of $\mathbb C$.
-
-  *Step 3.* The units and the elements of norm $1$ are both exactly $\pm1$. For a unit $z$, take an inverse $w$ by [[ring.content.criteria]]. Since $zw=1$, the nonnegative integers $N(z),N(w)$ multiply to $1$, forcing both to equal $1$. The equation $a^2+5b^2=1$ gives $b=0$ and $a=\pm1$. Each sign is its own inverse. $\blacksquare$
+  *Step 2.* The elements of norm $1$ are exactly $1$ and $-1$, both units. Write $z=a+bt$ with $a,b\in\mathbb Z$. By [[ring.quadratic.norm]], $N(z)=1$ means $a^2+5b^2=1$. If $b\ne0$, then $5b^2\ge5$, which is impossible. Thus $b=0$ and $a^2=1$, so $a=\pm1$. Conversely each sign has norm $1$ and is its own inverse. Together with Step 1 this gives the unit list. $\blacksquare$
 source:
   path: library/evidence/prime-elements.md
   original: true
 references: []
 requires:
-- atom: ring.forced.domain
+- atom: ring.quadratic.norm
   capability: apply
-  reason: Check the full domain condition from the norm and the ambient complex field.
+  reason: Multiply the integer norms and evaluate the coordinate formula at parameter five.
 - atom: ring.content.criteria
   capability: apply
   reason: Use an inverse pair to force norm one and exhibit both inverses.
@@ -35,31 +34,26 @@ parts:
   title: The argument
 steps:
 - id: s1
-  title: Compute conjugate products
-  output: The norm is multiplicative.
+  title: Take norms of an inverse pair
+  output: Every unit has norm $1$.
 - id: s2
-  title: Detect zero
-  output: Only $0$ has norm zero, and $R=\mathbb Z[t]$ is a domain.
-  after:
-  - s1
-- id: s3
-  title: Detect units
-  output: The units and the elements of norm $1$ are both exactly $\pm1$.
+  title: Solve the weighted sum of squares
+  output: The elements of norm $1$ are exactly $1$ and $-1$, both units.
   after:
   - s1
 hypotheses:
 - hypothesis: Coordinates are integers.
   used_in:
   - s1
-  - s3
+  - s2
 - hypothesis: The adjoined element squares to −5.
   used_in:
   - s1
   - s2
-  - s3
 lean:
   path: lean/Arche/Lessons/Rings/PrincipalTests.lean
   declaration: Arche.PrincipalTests.normTests
-  scope: Proves the domain clause, coordinate formula, multiplicativity, nonnegativity, zero and norm-one tests
-    and unit list. For multiplicativity normTests uses norm, which invokes Zsqrtd.norm_mul.
+  scope: Checks both lists via normLow and units. The latter uses Zsqrtd.norm_eq_one_iff' for the unit
+    criterion. The stronger normTests also checks the domain and norm laws, using Zsqrtd.norm_mul
+    through norm for the product.
 proves: ring.factors.minus-five

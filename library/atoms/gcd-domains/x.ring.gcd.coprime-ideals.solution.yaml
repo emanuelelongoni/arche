@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* The ideals are coprime exactly when $a,b$ are relatively prime. The sum is the whole ring if and only if $1\in(d)$, which means $d\mid1$ by [[ring.factors.associates]]. Thus
   $$(a)+(b)=R\iff d\text{ is a unit}\iff a,b\text{ are relatively prime}.$$
-  By [[ring.gcd.families]] every common divisor divides $d$, and $d$ itself is a common divisor, giving the last equivalence as in [[ring.gcd.pid-bezout]]. $\blacksquare$
+  By [[ring.gcd.extrema]] every common divisor divides $d$, and $d$ itself is a common divisor, giving the last equivalence as in [[ring.gcd.pid-bezout]]. $\blacksquare$
 source:
   path: library/evidence/principal-families.md
   original: true
@@ -34,7 +34,7 @@ requires:
 - atom: ring.gcd.pid-bezout
   capability: apply
   reason: Relate generation of the ring by two entries to their common divisors.
-- atom: ring.gcd.families
+- atom: ring.gcd.extrema
   reason: Test every common divisor of the given pair against its chosen gcd.
   capability: apply
 parts:

@@ -13,12 +13,15 @@ body: |-
 
   *Step 1.* The set is multiplicative and the localisation is a field. Since $R$ is a domain, $1$ belongs to $M$ and products of members remain nonzero. By [[ring.localisation.domain]], the result is a domain with $a/m\ne0$ exactly when $a\ne0$. Then $m/a$ is allowed, and [[ring.localisation.arithmetic]] with [[ring.localisation.identity]] gives $(a/m)(m/a)=am/(am)=1$. This establishes the field property.
 
-  *Step 2.* The two fields are isomorphic by their matching names. Use the ordinary fraction rules quoted in [[ring.forced.arithmetic]]. Multiplying by $j(m)j(n)\ne0$ reduces equality of the proposed images to $j(an)=j(bm)$, hence to $an=bm$ by injectivity. This agrees with the localisation test and with [[ring.forced.pairs]] for the ordinary construction. Thus the rule is independent of names and injective. Every element of $K$ is some $j(a)/j(m)$, the image of $a/m$. Sums and products have the same formulas on both sides, so this bijection preserves the operations. On $a/1$ it gives $j(a)$, including $1$ for $a=1$. This is the comparison in [[ring.localisation.fractions]]. $\blacksquare$
+  *Step 2.* The two fields are isomorphic by their matching names. In the ordinary construction, [[ring.fractions.field]] gives the operations and [[ring.fractions.inclusion]] identifies the copy of $R$. Multiplying by $j(m)j(n)\ne0$ reduces equality of the proposed images to $j(an)=j(bm)$, hence to $an=bm$ by injectivity. This agrees with the localisation test and with [[ring.forced.pairs]] for the ordinary construction. Thus the rule is independent of names and injective. Every element of $K$ is some $j(a)/j(m)$, the image of $a/m$. Sums and products have the same formulas on both sides, so this bijection preserves the operations. On $a/1$ it gives $j(a)$, including $1$ for $a=1$. This is the comparison in [[ring.localisation.fractions]]. $\blacksquare$
 source:
   path: library/evidence/localisation.md
   original: true
 references: []
 requires:
+- atom: ring.fractions.inclusion
+  capability: apply
+  reason: Compare the given embedding $j$ with the denominator-$1$ map in the ordinary construction.
 - atom: ring.localisation.domain
   capability: apply
   reason: Use cross multiplication in the localisation to recognise nonzero classes.
@@ -31,7 +34,7 @@ requires:
 - atom: ring.forced.pairs
   capability: apply
   reason: Compare the ordinary construction from pairs with localisation.
-- atom: ring.forced.arithmetic
+- atom: ring.fractions.field
   capability: apply
   reason: Read every element as a quotient and compare the usual arithmetic rules.
 - atom: ring.localisation.fractions

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For a field $K$ the ring $K[X]$ is a principal ideal domain. This is the quoted polynomial principal ideal theorem. In a nonzero ideal a polynomial of least degree generates it by division with remainder, while the zero ideal has generator $0$.
+  *Step 1.* For a field $K$ the ring $K[X]$ is a principal ideal domain. Apply [[ring.ideals.polynomial-pid]] to the coefficient field $K$. In a nonzero ideal a polynomial of least degree generates it by division with remainder, while the zero ideal has generator $0$.
 
   *Step 2.* For an irreducible $f\in K[X]$ the ideal $(f)$ is prime. By [[ring.factors.pid-prime]], $f$ is a prime element. Therefore [[ring.factors.prime-ideal]] gives a nonzero prime ideal of multiples of $f$. $\blacksquare$
 source:
@@ -19,6 +19,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.ideals.polynomial-pid
+  capability: apply
+  reason: Obtain a principal ideal domain by adjoining one indeterminate to a field.
 - atom: ring.factors.pid-prime
   capability: apply
   reason: Use the principal ideal domain equivalence for the polynomial.
@@ -51,6 +54,3 @@ lean:
   declaration: Arche.PrincipalTests.polynomial
   scope: Use the polynomial principal ideal instance, then pid and primeTest.
 proves: geo.vanish.prime-generator
-annotations:
-  quoted:
-  - Polynomials in a single variable over a field form a principal ideal domain.

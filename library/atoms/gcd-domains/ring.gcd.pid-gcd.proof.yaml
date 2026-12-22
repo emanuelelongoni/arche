@@ -12,10 +12,10 @@ body: |-
 
   *The argument*
 
-  *Step 1.* An element $e$ divides all entries if and only if $(A)\subseteq(e)$. Indeed $e\mid a_i$ means $a_i\in(e)$ by [[ring.factors.associates]]. By [[ring.chains.span]], containing every entry is equivalent to containing the ideal they generate. Thus
+  *Step 1.* An element $e$ divides all entries if and only if $(A)\subseteq(e)$. By [[ring.gcd.common]] we test each entry. Indeed $e\mid a_i$ means $a_i\in(e)$ by [[ring.factors.associates]]. By [[ring.chains.span]], containing every entry is equivalent to containing the ideal they generate. Thus
   $$e\in\operatorname{cd}(A)\iff(A)\subseteq(e).$$
 
-  *Step 2.* If $(d)=(A)$ then $d$ is a gcd. The inclusion gives common divisibility. For any common divisor $e$, the containment $(d)\subseteq(e)$ puts $d$ in $(e)$, so $e\mid d$. Thus $d$ is divisible by every common divisor, as [[ring.gcd.families]] requires.
+  *Step 2.* If $(d)=(A)$ then $d$ is a gcd. The inclusion gives common divisibility. For any common divisor $e$, the containment $(d)\subseteq(e)$ puts $d$ in $(e)$, so $e\mid d$. Thus $d$ is divisible by every common divisor, as [[ring.gcd.extrema]] requires.
 
   *Step 3.* If $d$ is a gcd then $(d)=(A)$. By [[ring.euclid.generator]] the principal ideal domain hypothesis supplies $g$ with $(A)=(g)$. Hence $g$ divides every entry, so $g\mid d$ and $(d)\subseteq(g)$. Conversely $d$ divides each entry, giving $(A)\subseteq(d)$. $\blacksquare$
 source:
@@ -32,9 +32,12 @@ requires:
 - atom: ring.euclid.generator
   capability: apply
   reason: Choose a generator to test against the proposed gcd.
-- atom: ring.gcd.families
+- atom: ring.gcd.extrema
   capability: apply
   reason: Check the two defining conditions for greatestness.
+- atom: ring.gcd.common
+  capability: read
+  reason: Read the condition on e as divisibility of every entry.
 parts:
 - id: idea
   title: The idea

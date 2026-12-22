@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $I=(p)$ then $p$ is a gcd of $I$. By [[ring.factors.associates]] every member is divisible by $p$. Every common divisor divides $p$ since $p\in I$. These are both conditions in [[ring.gcd.families]].
+  *Step 1.* If $I=(p)$ then $p$ is a gcd of $I$. By [[ring.factors.associates]] every member is divisible by $p$. Every common divisor divides $p$ since $p\in I$. These are both conditions in [[ring.gcd.extrema]].
 
-  *Step 2.* If $p$ is a gcd of $I$ then $I=(p)$. By the quoted polynomial principal ideal theorem write $I=(q)$. Since $q$ is a member, $p\mid q$. Since $p\in I$, we have $q\mid p$. Hence
+  *Step 2.* If $p$ is a gcd of $I$ then $I=(p)$. By [[ring.ideals.polynomial-pid]] write $I=(q)$. Since $q$ is a member, $p\mid q$. Since $p\in I$, we have $q\mid p$. Hence
   $$(p)=(q)=I$$
   by [[ring.factors.associates]]. This is the generator comparison of [[ring.gcd.pid-gcd]] for a family that is already an ideal. For $I=(0)$ the only possibility is $p=0$, which divides itself and is divisible by every polynomial. $\blacksquare$
 source:
@@ -24,12 +24,15 @@ requires:
 - atom: ring.factors.associates
   capability: apply
   reason: Identify polynomial divisibility with membership in the principal ideal.
-- atom: ring.gcd.families
+- atom: ring.gcd.extrema
   capability: apply
   reason: Use every element of the ideal as a test entry.
 - atom: ring.gcd.pid-gcd
   capability: apply
   reason: Specialize the generator comparison to a family closed under ideal operations.
+- atom: ring.ideals.polynomial-pid
+  capability: apply
+  reason: Obtain a single generator even when the polynomial ideal is zero.
 parts:
 - id: answer
   title: Answer
@@ -56,6 +59,3 @@ lean:
   scope: Applies gcdTest to the ideal as an indexed family, then identifies its span with itself. No membership
     restriction on the candidate is required.
 solves: x.ring.gcd.polynomial-ideal
-annotations:
-  quoted:
-  - The polynomial ring in one variable over a field is a principal ideal domain.

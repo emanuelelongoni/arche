@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $H=(\alpha)$ and $J=(j)$ then $HJ=(\alpha j)$. Every product $(r\alpha)(sj)$ is $rs(\alpha j)$, and sums of these are still multiples of $\alpha j$. Conversely $\alpha j$ is a generating product of the kind defining $HJ$ in [[ring.crt.product]], so its multiples belong to $HJ$.
+  *Step 1.* If $H=(\alpha)$ and $J=(j)$ then $HJ=(\alpha j)$. This is [[ring.crt.principal]] applied to the two displayed generators. Every product $(r\alpha)(sj)$ is $rs(\alpha j)$, and sums of these are still multiples of $\alpha j$. Conversely $\alpha j$ is a generating product of the kind defining $HJ$ in [[ring.crt.product]], so its multiples belong to $HJ$.
 
   *Step 2.* We have $HJ\subseteq M$. Write $x=r\alpha j$ for any member. Since $\alpha\in M+(a)$, write $\alpha=m+da$ with $m\in M$. Since $j\in J$ we have $ja\in M$. Therefore
   $$x=rj(m+da)=(rj)m+(rd)(ja)\in M$$
@@ -28,6 +28,9 @@ requires:
 - atom: ring.split.ideals
   capability: apply
   reason: Keep both expanded terms inside the original ideal.
+- atom: ring.crt.principal
+  capability: apply
+  reason: Compute the product generator before testing containment in M.
 parts:
 - id: idea
   title: The idea

@@ -1,3 +1,4 @@
+import Arche.Lessons.Rings.PrincipalTests
 import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.Tactic.LinearCombination
 import Mathlib.RingTheory.PrincipalIdealDomain
@@ -176,7 +177,19 @@ theorem primeQuotient (P : Ideal R) [P.IsPrime] :
     rw [h,J,Ideal.map_span,Set.image_singleton] at e
     exact ⟨f a,e.symm⟩
   · intro hn
-    let : P.IsMaximal := IsPrime.to_maximal_ideal hn
+    let : P.IsMaximal := by
+      let p := Submodule.IsPrincipal.generator P
+      have ep : J p = P := Ideal.span_singleton_generator P
+      have hp := (Arche.PrincipalTests.primeTest p).mpr
+        ⟨fun h => hn (ep.symm.trans h), by rw [show Arche.PrincipalTests.J p = P from ep]; infer_instance⟩
+      have hi := (Arche.PrincipalTests.pid p).mp hp
+      obtain ⟨_,nt,hm⟩ := (Arche.PrincipalTests.principalMax p).mp hi
+      refine Ideal.isMaximal_def.mpr ⟨fun h => nt (ep.trans h), ?_⟩
+      intro K gt
+      by_contra ht
+      have ek := Ideal.span_singleton_generator K
+      have eq := hm _ (ep.le.trans (gt.le.trans ek.ge)) (fun h => ht (ek.symm.trans h))
+      exact gt.ne (ep.symm.trans (eq.trans ek))
     let := Ideal.Quotient.field P
     exact Field.toIsField _
 

@@ -5,14 +5,17 @@ status: draft
 title: The field of fractions of a domain
 gist: The usual fraction rules give a field on the classes of pairs, independent of all choices of representatives.
 body: |-
-  Let $D$ be a commutative ring with $1\ne0$ and no zero divisors. Denote the classes of pairs $(a,b)\in D^2$ with $b\ne0$ by $a/b$, using [[ring.forced.pairs]]. The following operations are well defined:
+  Let $D$ be a commutative ring with $1\ne0$ and no zero divisors, so $D$ is an integral domain [[ring.forced.domain]]. Denote the classes of pairs $(a,b)\in D^2$ with $b\ne0$ by $a/b$, using [[ring.forced.pairs]]. The following operations are well defined:
   $$\frac ab+\frac cd=\frac{ad+bc}{bd},\qquad \frac ab\frac cd=\frac{ac}{bd}.$$
-  They make the set of classes a field, called the **field of fractions** or **field of quotients** $\operatorname{Frac}(D)$. Its zero is $0/1$, its identity is $1/1$ and the negative of $a/b$ is $(-a)/b$. The class $a/b$ is nonzero exactly when $a\ne0$, in which case its inverse is $b/a$.
+  They make the set of classes a field [[ring.witt.field]], called the **field of fractions** or **field of quotients** $\operatorname{Frac}(D)$. Its zero is $0/1$, its identity is $1/1$ and the negative of $a/b$ is $(-a)/b$. The class $a/b$ is nonzero exactly when $a\ne0$, in which case its inverse is $b/a$.
 source:
   path: library/evidence/fraction-construction.md
   original: true
 references: []
 requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Products of permitted denominators must stay nonzero for both operations on pairs.
 - atom: ring.forced.pairs
   capability: read
   reason: Specify the set of classes on which the operations act.

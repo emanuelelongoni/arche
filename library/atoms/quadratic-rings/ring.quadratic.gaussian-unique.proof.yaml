@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The Gaussian integers are a unique factorisation domain. By [[ring.quadratic.gaussian-principal]] the Gaussian integers form an integral domain and every ideal is principal. We quote the theorem that every principal ideal domain is a unique factorisation domain. Applying it here gives both existence of irreducible factors for every nonzero nonunit and uniqueness up to order and units as in [[ring.content.unique]]. $\blacksquare$
+  *Step 1.* The Gaussian integers are a unique factorisation domain. By [[ring.quadratic.gaussian-principal]] the Gaussian integers form an integral domain and every ideal is principal. The theorem [[ring.factors.pid-unique]] therefore applies. It gives both existence of irreducible factors for every nonzero nonunit and uniqueness up to order and units as in [[ring.content.unique]]. $\blacksquare$
 source:
   path: library/evidence/quadratic-norm.md
   original: true
@@ -19,6 +19,9 @@ source:
   last: 11
 references: []
 requires:
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: Deduce unique factorisation from principality of the Gaussian ideals.
 - atom: ring.quadratic.gaussian-principal
   capability: apply
   reason: Supply both the domain and principal ideal hypotheses for Gaussian integers.
@@ -41,7 +44,3 @@ lean:
   scope: Uses principal with the proved domain instance and the general Mathlib implication PrincipalIdealRing.to_uniqueFactorizationMonoid.
     No pre-existing Gaussian factorisation instance is used.
 proves: ring.quadratic.gaussian-unique
-annotations:
-  quoted:
-  - A principal ideal domain has unique factorisation. The general proof belongs to the factorisation
-    theory of principal ideal domains.

@@ -5,12 +5,15 @@ status: draft
 title: Localising a domain
 gist: Determine which denominator sets preserve the domain property and how they affect the equality test.
 body: |-
-  Let $R$ be an integral domain and $M\subseteq R$ contain $1$ and be closed under products. Must the localisation in [[ring.localisation.arithmetic]] be a domain? Determine exactly when it is, simplify the equality test then, and show what can fail otherwise.
+  Let $R$ be an integral domain [[ring.forced.domain]] and let $M\subseteq R$ be a multiplicative set [[ring.spec.multiplicative]]. Must the localisation in [[ring.localisation.arithmetic]] be a domain? Determine exactly when it is, simplify the equality test then, and show what can fail otherwise.
 source:
   path: library/evidence/localisation.md
   original: true
 references: []
 requires:
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Identify exactly what the given denominator axioms guarantee about products in the localisation.
 - atom: ring.forced.domain
   capability: read
   reason: Use the domain convention including nontriviality.

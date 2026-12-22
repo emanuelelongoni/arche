@@ -5,16 +5,19 @@ status: draft
 title: Can every coefficient list be relatively prime?
 gist: A representation of a zero gcd need not have relatively prime coefficients.
 body: In a principal ideal domain in the sense of [[ring.euclid.generator]], for every nonempty family and
-  every gcd $d$ of its entries, every finite expression $d=\sum_i r_i a_i$ using entries of the family has
-  relatively prime coefficients in the sense of [[ring.gcd.families]].
+  every gcd $d$ [[ring.gcd.extrema]] of its entries, every finite expression $d=\sum_i r_i a_i$ using entries
+  of the family has relatively prime coefficients in the sense of [[ring.gcd.relative]].
 source:
   path: library/evidence/principal-families.md
   original: true
 references: []
 requires:
-- atom: ring.gcd.families
+- atom: ring.gcd.relative
   capability: read
   reason: Read the universal assertion about coefficient lists.
 - atom: ring.euclid.generator
   capability: read
   reason: Restrict the proposed assertion to domains with principal ideals.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Allow zero as a gcd of a family of zero entries.

@@ -522,6 +522,7 @@
       "about": "Norm, units and irreducibles in the integers with √−5; 3 is irreducible and not prime; 21 factors in two ways",
       "status": "exact",
       "atoms": [
+        "ring.quadratic.norm",
         "ring.factors.minus-five",
         "ring.factors.four-atoms",
         "ring.factors.false-converse",
@@ -1182,7 +1183,7 @@
       "atoms": [
         "ring.gcd.restricted"
       ],
-      "note": "Use B(A) for multiples dividing the product and call its least elements restricted least."
+      "note": "Use cm(a₁,…,aₙ ∣ P) from the product bound, where P is the product of the entries. Call its least elements restricted least."
     },
     {
       "ticket": 452,
@@ -1358,7 +1359,9 @@
       "status": "exact",
       "atoms": [
         "ring.gcd.pid-gcd",
-        "ring.gcd.families",
+        "ring.gcd.common",
+        "ring.gcd.extrema",
+        "ring.gcd.relative",
         "ring.gcd.pid-coefficients",
         "ring.gcd.pid-combination",
         "ring.gcd.false-zero-coefficients",
@@ -1372,7 +1375,9 @@
         "note": "Every representation has relatively prime coefficients only for a nonzero gcd. Factoring out a common divisor and cancelling the gcd gives an inverse. At zero, 0 = 2·0 fails the universal claim, while 0 = 1·0 proves existence. The family definitions extend to arbitrary nonempty index sets.",
         "corrected": [
           "ring.gcd.pid-gcd",
-          "ring.gcd.families",
+          "ring.gcd.common",
+          "ring.gcd.extrema",
+          "ring.gcd.relative",
           "ring.gcd.pid-coefficients",
           "ring.gcd.pid-combination",
           "ring.gcd.false-zero-coefficients",
@@ -1540,7 +1545,7 @@
         "ring.fractions.scale",
         "ring.fractions.scale.proof"
       ],
-      "note": "The general cancellation instance of the cross-product test is now explicit."
+      "note": "Equality follows by cross multiplication. Unlike scaling an exact quotient, this does not require divisibility of the numerator."
     },
     {
       "ticket": 453,
@@ -2050,7 +2055,10 @@
         "x.ring.localisation.prime",
         "x.ring.localisation.prime.solution",
         "ring.localisation.prime",
-        "ring.localisation.prime.proof"
+        "ring.localisation.prime.proof",
+        "ring.fractions.field",
+        "ring.fractions.inclusion",
+        "ring.local"
       ],
       "print": {
         "fault": "incomplete",
@@ -2403,6 +2411,7 @@
         "x.ring.localisation.relation.solution",
         "ring.localisation.relation",
         "ring.localisation.relation.proof",
+        "ring.spec.multiplicative",
         "ring.forced.pairs",
         "ring.forced.false-pairs-any-ring",
         "ring.forced.pairs.proof"
@@ -2684,7 +2693,8 @@
         "ring.localisation.fractions",
         "ring.localisation.fractions.proof",
         "ring.forced.pairs",
-        "ring.forced.arithmetic"
+        "ring.fractions.field",
+        "ring.fractions.inclusion"
       ],
       "print": {
         "fault": "false",

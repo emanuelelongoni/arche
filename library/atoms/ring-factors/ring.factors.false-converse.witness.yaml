@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The irreducible element $3$ divides $uv$ in $\mathbb Z[\sqrt{-5}]$. This ring is an integral domain by [[ring.factors.minus-five]]. Put $u=1+2\sqrt{-5}$, $v=1-2\sqrt{-5}$. By [[ring.factors.four-atoms]], $3$ is irreducible and $uv=3\cdot7$.
+  *Step 1.* The irreducible element $3$ divides $uv$ in $\mathbb Z[\sqrt{-5}]$. This ring is an integral domain by [[ring.quadratic.norm]] with $n=5$. Put $u=1+2\sqrt{-5}$, $v=1-2\sqrt{-5}$. By [[ring.factors.four-atoms]], $3$ is irreducible and $uv=3\cdot7$.
 
   *Step 2.* The element $3$ is not prime. If either factor were $3(a+b\sqrt{-5})$ with integers $a,b$, its real part would give
   $$1=3a.$$
@@ -28,7 +28,7 @@ requires:
 - atom: ring.content.criteria
   capability: apply
   reason: Refute the prime condition by exhibiting one offending product.
-- atom: ring.factors.minus-five
+- atom: ring.quadratic.norm
   capability: apply
   reason: Check that the witness lives in an integral domain before testing the implication.
 parts:

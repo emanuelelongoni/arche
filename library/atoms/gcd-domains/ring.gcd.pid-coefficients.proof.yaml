@@ -14,25 +14,28 @@ body: |-
 
   *Step 1.* If $s$ divides every $r_i$, then $d=su$ with $u$ a combination of entries. Choose $t_i$ with $r_i=st_i$. Distributivity gives
   $$d=\sum_i st_ia_i=s\sum_i t_ia_i,\qquad u=\sum_i t_ia_i.$$
-  Each chosen $a_i$ belongs to the family, so $d\mid a_i$ by [[ring.gcd.families]]. Writing $a_i=db_i$ gives $u=d\sum_i t_i b_i$.
+  Each chosen $a_i$ belongs to the family, so $d\mid a_i$ by [[ring.gcd.extrema]]. Writing $a_i=db_i$ gives $u=d\sum_i t_i b_i$.
 
   *Step 2.* The common divisor $s$ is a unit. Writing $u=dy$ yields
   $$d=su=sdy=d(sy).$$
-  Since $d\ne0$, multiplication by $d$ is injective by [[ring.divisors.left]] and the domain law in [[ring.forced.domain]]. Thus $sy=1$, making $s$ a unit. By [[ring.gcd.families]] the coefficients are relatively prime. $\blacksquare$
+  Since $d\ne0$, multiplication by $d$ is injective by [[ring.divisors.left]] and the domain law in [[ring.forced.domain]]. Thus $sy=1$, making $s$ a unit. By [[ring.gcd.relative]] the coefficients are relatively prime. $\blacksquare$
 source:
   path: library/evidence/principal-families.md
   original: true
 references: []
 requires:
-- atom: ring.gcd.families
+- atom: ring.gcd.extrema
   capability: apply
-  reason: Use divisibility of each selected entry and test the coefficient family.
+  reason: Every selected entry must be divisible by the given gcd.
 - atom: ring.divisors.left
   capability: apply
   reason: Cancel the gcd in the equation producing an inverse.
 - atom: ring.forced.domain
   reason: Use commutativity to extract the common factor and exclude nonzero elements killed by the gcd.
   capability: apply
+- atom: ring.gcd.relative
+  capability: apply
+  reason: Conclude that the coefficients have only unit common divisors.
 parts:
 - id: idea
   title: The idea

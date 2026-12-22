@@ -6,13 +6,16 @@ title: Localising a domain without zero denominators
 gist: A domain stays a domain when zero is excluded, and equality of fractions then reduces to ordinary cross
   multiplication.
 body: |-
-  Let $R$ be an integral domain as in [[ring.forced.domain]] and $M\subseteq R$ contain $1$, be closed under multiplication and omit $0$. The localisation $M^{-1}R$ of [[ring.localisation.arithmetic]] is an integral domain, and for $a,b\in R$ and $m,n\in M$,
+  Let $R$ be an integral domain as in [[ring.forced.domain]] and let $M\subseteq R$ be a multiplicative set [[ring.spec.multiplicative]] omitting $0$. The localisation $M^{-1}R$ of [[ring.localisation.arithmetic]] is an integral domain, and for $a,b\in R$ and $m,n\in M$,
   $$a/m=b/n\iff an=bm.$$
 source:
   path: library/evidence/localisation.md
   original: true
 references: []
 requires:
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Separate closure under products from the extra hypothesis that $0$ is absent.
 - atom: ring.forced.domain
   capability: read
   reason: Read the nontriviality and product requirements.

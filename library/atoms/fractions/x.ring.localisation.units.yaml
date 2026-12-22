@@ -5,12 +5,15 @@ status: draft
 title: The image of an allowed denominator
 gist: Determine whether an allowed denominator becomes invertible after localisation.
 body: |-
-  Let $R$ be a commutative ring with identity and $M\subseteq R$ a set containing $1$ and closed under multiplication. Use the classes $a/m$ in the localisation $M^{-1}R$ of [[ring.localisation.arithmetic]]. For $m\in M$, show that $m/1$ has a two-sided inverse. Give that inverse as a single fraction.
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a multiplicative set [[ring.spec.multiplicative]]. Use the classes $a/m$ in the localisation $M^{-1}R$ of [[ring.localisation.arithmetic]]. For $m\in M$, show that $m/1$ has a two-sided inverse. Give that inverse as a single fraction.
 source:
   path: library/evidence/localisation.md
   original: true
 references: []
 requires:
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Use the permitted denominators when looking for a single fraction inverse to $m/1$.
 - atom: ring.localisation.arithmetic
   capability: read
   reason: Use the multiplication in the localisation.

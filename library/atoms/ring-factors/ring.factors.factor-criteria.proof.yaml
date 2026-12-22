@@ -19,12 +19,15 @@ body: |-
 
   This product divides both elements and contains every factor of any common divisor with at least its required multiplicity. For the pair $a,0$ use $a$, including when $a=0$.
 
-  *Step 2.* Every irreducible in a gcd domain is prime. For (b) to imply (c), apply the prime test in [[ring.content.criteria]]. Suppose an irreducible $p$ divides $ab$ and does not divide $a$. A gcd of $p$ and $a$ divides $p$ and cannot be associate to it, since that would give $p\mid a$. Irreducibility therefore makes that gcd a unit. By the quoted Euclid lemma for gcd domains, $p\mid ab$ and this coprimality give $p\mid b$.
+  *Step 2.* Every irreducible in a gcd domain is prime. For (b) to imply (c), apply the prime test in [[ring.content.criteria]]. Suppose an irreducible $p$ divides $ab$ and does not divide $a$. A gcd of $p$ and $a$ divides $p$ and cannot be associate to it, since that would give $p\mid a$. Irreducibility therefore makes that gcd a unit. Apply [[ring.gcd.primality]] with $c=p$. Since $p\mid ab$ and $p$ is relatively prime to $a$, we obtain $p\mid b$.
 
   *Step 3.* Existence together with primality of irreducibles gives unique factorisation. To recover (a) from (c), we already have existence. Given two decompositions of a nonzero nonunit, a prime factor $p$ on the left divides the product on the right. Repeated use of primality gives $p\mid q$ for a right-hand irreducible $q$. Writing $q=pu$ makes $u$ a unit since $p$ is not. Collect the remaining factors and unit coefficients in $A,B$. Commutativity puts the matching factors first, so
   $$pA=qB=p(uB)\quad\Longrightarrow\quad A=uB.$$
   Indeed $p(A-uB)=0$ and $p\ne0$ in a domain. Each cancellation shortens both lists. Neither list can end strictly earlier because a product containing a nonunit cannot be a unit. Thus the lists match up to order and associates, completing the cycle of implications. $\blacksquare$
 requires:
+- atom: ring.gcd.primality
+  capability: apply
+  reason: Pass from coprimality with one factor to divisibility of the other in a gcd domain.
 - atom: ring.content.unique
   capability: apply
   reason: Compare factor multiplicities of any two nonzero elements.
@@ -71,6 +74,3 @@ lean:
   declaration: Arche.FactorChains.graph
   scope: Build the two equivalences via the standard gcd structure from unique factors, primality in a gcd monoid
     and the prime multiset criterion for uniqueness.
-annotations:
-  quoted:
-  - Euclid’s lemma in a gcd domain for a divisor coprime to one factor.

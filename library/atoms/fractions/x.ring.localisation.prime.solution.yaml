@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The allowed fractions form a subring. Properness gives $1\notin P$, so $0/1,1/1$ belong. By [[ring.spec.prime]] the product of two denominators outside $P$ stays outside. Using the fraction arithmetic quoted in [[ring.forced.arithmetic]],
+  *Step 1.* The allowed fractions form a subring. Properness gives $1\notin P$, so $0/1,1/1$ belong. By [[ring.spec.prime]] the product of two denominators outside $P$ stays outside. Identify $R$ with its image by [[ring.fractions.inclusion]]. Applying [[ring.fractions.field]] gives
   $$a/d-b/e=(ae-db)/(de),\qquad(a/d)(b/e)=ab/(de).$$
   These are allowed fractions. Subtracting from zero gives negatives and subtracting a negative gives addition, so [[ring.seq.roman]] applies.
 
@@ -26,10 +26,13 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.fractions.inclusion
+  capability: apply
+  reason: Regard numerators and denominators as elements of the ambient field before computing the operations.
 - atom: ring.spec.prime
   capability: apply
   reason: Keep denominators outside the prime and compare numerators in equal fractions.
-- atom: ring.forced.arithmetic
+- atom: ring.fractions.field
   capability: apply
   reason: Compute the two operations and the reciprocal inside the field.
 - atom: ring.seq.roman

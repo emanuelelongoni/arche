@@ -5,14 +5,24 @@ status: draft
 title: Scaling both entries
 gist: A common nonzero factor cancels from a fraction over an integral domain.
 body: |-
-  Let $D$ be an integral domain and $a,b,r\in D$ with $b\ne0$ and $r\ne0$. Then $rb\ne0$ and
+  Let $D$ be an integral domain [[ring.forced.domain]] and $a,b,r\in D$ with $b\ne0$ and $r\ne0$. Then $rb\ne0$ and
   $$\frac{ra}{rb}=\frac ab.$$
-  Over the integers, multiplying both entries of $2/3$ by $-4$ yields $(-8)/(-12)$, still $2/3$.
+  Here $a/b$ denotes a fraction class [[ring.forced.pairs]]. Unlike exact division in $D$ [[ring.divisibility.exact]], this does not require $b\mid a$. Over the integers, multiplying both entries of $2/3$ by $-4$ yields $(-8)/(-12)$, still $2/3$.
 source:
   path: library/evidence/fraction-construction.md
   original: true
 references: []
 requires:
+- atom: ring.divisibility.exact
+  capability: read
+  reason: Distinguish a fraction name from a quotient that already exists in the domain.
+- atom: ring.forced.domain
+  capability: read
+  reason: Ensure the scaled denominator $rb$ is nonzero whenever both factors are nonzero.
 - atom: ring.forced.pairs
   capability: read
   reason: Read equality as equality of classes of pairs.
+relations:
+- relation: contrasts-with
+  target: ring.divisibility.scale
+  reason: The exact quotient rule assumes $b\mid a$ and keeps the value in the domain. Scaling a class works for every numerator.

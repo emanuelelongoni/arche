@@ -475,3 +475,5 @@ import Arche.Lessons.Rings.NilVariables
 import Arche.Lessons.Rings.ArtinianDimension
 import Arche.Lessons.Rings.ArtinianProducts
 import Arche.Lessons.Rings.TwelveFactors
+import Arche.Lessons.Rings.Representatives
+import Arche.Lessons.Rings.RowRepresentatives

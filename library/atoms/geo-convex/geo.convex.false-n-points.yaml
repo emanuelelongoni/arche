@@ -1,0 +1,16 @@
+id: geo.convex.false-n-points
+kind: refuted-claim
+cluster: geo-convex
+status: draft
+title: Are n points enough?
+gist: Two points describe every point of a segment, which suggests that n points suffice in n dimensions.
+body: Let $n\ge1$ and $S\subseteq\mathbb R^n$. Every point of $\operatorname{conv}S$ is a convex combination of
+  at most $n$ points of $S$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.caratheodory
+  capability: read
+  reason: Compare with the number in the theorem.

@@ -1,0 +1,24 @@
+id: geo.convex.false-helly-infinite.witness
+kind: witness
+cluster: geo-convex
+status: draft
+title: Half-lines that move away
+gist: Any finite number of them share points, but no point stays in all.
+body: |-
+  In $\mathbb R^1$ let $C_k=\{x:x\ge k\}$ for $k=1,2,3,\ldots$ These sets are closed and convex. Any two of them, and any finite number of them, have a common point, namely the largest index. But a real number $x$ does not lie in $C_k$ when $k>x$.
+
+  *What is true*
+
+  The claim holds if the sets are compact [[geo.convex.helly]]. It is enough that one of them is.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: geo.convex.false-helly-infinite
+requires:
+- atom: geo.convex.false-helly-infinite
+  capability: read
+  reason: Test the claim on the line.
+parts:
+- id: what-is-true
+  title: What is true

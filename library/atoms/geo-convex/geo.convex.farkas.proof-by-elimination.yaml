@@ -1,0 +1,41 @@
+id: geo.convex.farkas.proof-by-elimination
+kind: proof
+cluster: geo-convex
+status: draft
+title: Eliminating the unknowns
+gist: The equations and signs form a system of inequalities, and elimination finds the contradiction in it.
+body: |-
+  *The idea*
+
+  Write $Ax=b$ and $x\ge0$ as inequalities. If they have no solution, a combination of them is contradictory, and its coefficients contain $y$.
+
+  *The argument*
+
+  *Step 1.* The two statements cannot both hold. Otherwise $0>y\cdot b=(A^{\mathsf T}y)\cdot x\ge0$.
+
+  *Step 2.* If (a) does not hold, then (b) holds. The system $Ax\le b$, $-Ax\le-b$, $-x\le0$ has no solution. By [[geo.convex.infeasible]] there are $p,q,r\ge0$ with $A^{\mathsf T}p-A^{\mathsf T}q-r=0$ and $p\cdot b-q\cdot b<0$. For $y=p-q$ this says $A^{\mathsf T}y=r\ge0$ and $y\cdot b<0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: geo.convex.farkas
+requires:
+- atom: geo.convex.infeasible
+  capability: apply
+  reason: Find a contradictory combination of inequalities.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The two statements cannot both hold.
+  title: Not both
+- id: s2
+  output: If (a) does not hold, then (b) holds.
+  title: At least one
+hypotheses:
+- hypothesis: The numbers are real, or belong to any ordered field.
+  used_in:
+  - s2

@@ -1,0 +1,21 @@
+id: geo.convex.duality
+kind: statement
+cluster: geo-convex
+status: draft
+title: Duality of linear programs
+gist: The best value of a linear problem equals the best bound that can be proved by combining its conditions.
+body: |-
+  Let $A$ be a real $m$ by $n$ matrix, $b$ a column of length $m$ and $c$ a column of length $n$. Consider the two sets
+  $$X=\{x\ge0:Ax\le b\},\qquad Y=\{y\ge0:A^{\mathsf T}y\ge c\}.$$
+
+  (a) For all $x\in X$ and $y\in Y$ we have $c\cdot x\le b\cdot y$.
+
+  (b) If $X$ is not empty and $c\cdot x$ is bounded above on $X$, then $c\cdot x$ has a largest value on $X$, $b\cdot y$ has a least value on $Y$, and the two are equal.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.infeasible
+  capability: read
+  reason: Know when inequalities contradict each other.

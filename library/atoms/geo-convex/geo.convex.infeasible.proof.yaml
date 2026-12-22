@@ -1,0 +1,50 @@
+id: geo.convex.infeasible.proof
+kind: proof
+cluster: geo-convex
+status: draft
+title: Eliminating one variable at a time
+gist: Each variable is removed by pairing its upper bounds with its lower bounds.
+body: |-
+  *The idea*
+
+  Solve every inequality for the variable $x_n$. Some inequalities bound it from above and some from below. A suitable $x_n$ exists exactly when each lower bound is at most each upper bound. These conditions do not contain $x_n$, and each is a combination of two of the old inequalities.
+
+  *The argument*
+
+  *Step 1.* If $y\ge0$, $A^{\mathsf T}y=0$ and $y\cdot b<0$, the system has no solution. From $Ax\le b$ would follow $0=(A^{\mathsf T}y)\cdot x=y\cdot Ax\le y\cdot b<0$.
+
+  *Step 2.* For $n\ge1$ there is a system in $x_1,\ldots,x_{n-1}$ that has a solution exactly when $Ax\le b$ has one, and each of its inequalities is a combination of inequalities of $Ax\le b$ with coefficients at least $0$ in which $x_n$ does not occur. Multiply each inequality by a positive number so that the coefficient of $x_n$ is $1$, $-1$ or $0$. The inequalities have the forms $x_n\le u_i$, $x_n\ge l_j$ and $0\le w_h$, where $u_i$, $l_j$ and $w_h$ are functions $c-a\cdot x'$ of $x'=(x_1,\ldots,x_{n-1})$. Take as new system all $l_j\le u_i$ and all $0\le w_h$. The inequality $l_j\le u_i$ is the sum of $-x_n\le-l_j$ and $x_n\le u_i$. If $x'$ satisfies the new system, there is a number $x_n$ that is at least every $l_j$ and at most every $u_i$. If there are no $u_i$ or no $l_j$, this is clear as well.
+
+  *Step 3.* If $Ax\le b$ has no solution, there is $y$ as claimed. Eliminate all variables one after the other. The result is a system of inequalities $0\le b'_h$ without variables. It has no solution, so some $b'_h<0$. By the second step, used $n$ times, this inequality is a combination $\sum_iy_i(\text{inequality }i)$ of the original ones with $y_i\ge0$. Its left side has no variable, so $A^{\mathsf T}y=0$, and its right side is $y\cdot b=b'_h<0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: geo.convex.infeasible
+requires:
+- atom: geo.convex.infeasible
+  capability: read
+  reason: Know what is to be found.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $y\ge0$, $A^{\mathsf T}y=0$ and $y\cdot b<0$, the system has no solution.
+  title: A contradiction excludes solutions
+- id: s2
+  output: For $n\ge1$ there is a system in $x_1,\ldots,x_{n-1}$ that has a solution exactly when $Ax\le b$ has one,
+    and each of its inequalities is a combination of inequalities of $Ax\le b$ with coefficients at least $0$ in
+    which $x_n$ does not occur.
+  title: Eliminate one variable
+- id: s3
+  output: If $Ax\le b$ has no solution, there is $y$ as claimed.
+  title: No variable is left
+  after:
+  - s2
+hypotheses:
+- hypothesis: The numbers are real, or belong to any ordered field.
+  used_in:
+  - s2

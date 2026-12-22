@@ -1,0 +1,53 @@
+id: geo.convex.birkhoff.proof
+kind: proof
+cluster: geo-convex
+status: draft
+title: Corners have no room to move
+gist: Entries strictly between zero and one form a closed path along which the matrix can be moved both ways.
+body: |-
+  *The idea*
+
+  If an entry is a proper fraction, its row contains another one, whose column contains another one, and so on. Along the closed path that arises, add and subtract a small number in turn. The sums do not change, and this can be done in both directions.
+
+  *The argument*
+
+  *Step 1.* It is enough to show that every extreme point of the set $D$ of doubly stochastic matrices is a permutation matrix. The set $D$ is a closed bounded convex subset of $\mathbb R^{n\times n}$. Use [[geo.convex.extreme]].
+
+  *Step 2.* If $M\in D$ has an entry strictly between $0$ and $1$, there are different places $z_1,z_2,\ldots,z_{2l}$ with $l\ge2$, all with entries strictly between $0$ and $1$, such that $z_1,z_2$ lie in one row, $z_2,z_3$ in one column, and so on alternately, with $z_{2l}$ and $z_1$ in one column, and each row and each column contains none or exactly two of these places. A row with a proper fraction contains another one, because its sum is an integer. The same holds for columns. So, starting at such an entry, one can go on for ever, moving alternately inside a row and inside a column to another proper fraction. Think of rows and columns as the vertices of a bipartite graph with the proper fractions as edges. In this finite graph every vertex that has an edge has at least two. So it contains a cycle, and the edges of a cycle are the places wanted.
+
+  *Step 3.* A matrix $M\in D$ with an entry strictly between $0$ and $1$ is not extreme. Let $E$ be the matrix with the entries $1,-1,1,-1,\ldots$ at $z_1,z_2,\ldots,z_{2l}$ and $0$ elsewhere. All its row and column sums are $0$. For small $\varepsilon>0$ the matrices $M+\varepsilon E$ and $M-\varepsilon E$ have entries at least $0$, so both lie in $D$. They are different, and $M$ is half of their sum. So the entries of an extreme point are $0$ and $1$, and with sums equal to $1$ it is a permutation matrix. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: geo.convex.birkhoff
+requires:
+- atom: geo.convex.extreme
+  capability: apply
+  reason: Reduce the claim to extreme points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to show that every extreme point of the set $D$ of doubly stochastic matrices is a permutation
+    matrix.
+  title: Reduce to extreme points
+- id: s2
+  output: If $M\in D$ has an entry strictly between $0$ and $1$, there are different places $z_1,z_2,\ldots,z_{2l}$
+    with $l\ge2$, all with entries strictly between $0$ and $1$, such that $z_1,z_2$ lie in one row, $z_2,z_3$ in
+    one column, and so on alternately, with $z_{2l}$ and $z_1$ in one column, and each row and each column contains
+    none or exactly two of these places.
+  title: A closed path of fractions
+- id: s3
+  output: A matrix $M\in D$ with an entry strictly between $0$ and $1$ is not extreme.
+  title: Such a matrix is not extreme
+  after:
+  - s2
+hypotheses:
+- hypothesis: Rows and columns have the sum $1$.
+  used_in:
+  - s2
+  - s3

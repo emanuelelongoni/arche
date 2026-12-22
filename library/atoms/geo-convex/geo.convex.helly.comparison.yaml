@@ -1,0 +1,22 @@
+id: geo.convex.helly.comparison
+kind: comparison
+cluster: geo-convex
+status: draft
+title: A relation between points or a best position
+gist: One proof is algebra with a clever choice of points, and the other finds the common point as the solution
+  of a problem.
+body: |-
+  The proof by Radon's theorem [[geo.convex.helly.proof-by-radon]] needs no distances and works over every ordered field in its finite part. The number $n+1$ enters through a linear relation between $n+2$ points.
+
+  The proof by a smallest distance [[geo.convex.helly.proof-by-a-smallest-distance]] is longer, but it explains what an obstruction looks like. If the sets have no common point, then at most $n+1$ of them already pull in directions that cancel. The same reasoning, with the obstruction in the main role, is used in optimisation.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- geo.convex.helly.proof-by-radon
+- geo.convex.helly.proof-by-a-smallest-distance
+requires:
+- atom: geo.convex.helly
+  capability: read
+  reason: Know the statement that is proved in two ways.

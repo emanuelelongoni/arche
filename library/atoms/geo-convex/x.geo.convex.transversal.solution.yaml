@@ -1,0 +1,46 @@
+id: x.geo.convex.transversal.solution
+kind: solution
+cluster: geo-convex
+status: draft
+title: A plane whose points are lines
+gist: Each segment turns into a convex set of lines, and a common point of these sets is the line that is wanted.
+body: |-
+  *The answer*
+
+  Describe the line $y=mx+c$ by the point $(m,c)$. The lines that meet one segment form a convex set.
+
+  *The argument*
+
+  *Step 1.* The set $C_i$ of all $(m,c)\in\mathbb R^2$ for which the line $y=mx+c$ meets $s_i$ is convex. The condition is $a_i\le mx_i+c\le b_i$. It describes the points between two parallel lines of the $(m,c)$-plane.
+
+  *Step 2.* The sets $C_1,\ldots,C_k$ have a common point, so one line meets all segments. A line that meets three of the segments is not vertical, because the $x_i$ are different. So it is a common point of the three sets. Any three of the convex sets in $\mathbb R^2$ have a common point, and [[geo.convex.helly]] applies with $n=2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+solves: x.geo.convex.transversal
+requires:
+- atom: geo.convex.helly
+  capability: apply
+  reason: Find a common point of convex sets in the plane.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $C_i$ of all $(m,c)\in\mathbb R^2$ for which the line $y=mx+c$ meets $s_i$ is convex.
+  title: Describe lines by two numbers
+- id: s2
+  output: The sets $C_1,\ldots,C_k$ have a common point, so one line meets all segments.
+  title: Apply Helly's theorem
+  after:
+  - s1
+hypotheses:
+- hypothesis: The $x_i$ are different.
+  used_in:
+  - s1
+- hypothesis: Any three segments are met by one line.
+  used_in:
+  - s2

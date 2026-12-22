@@ -1,0 +1,77 @@
+id: geo.convex.helly.proof-by-a-smallest-distance
+kind: proof
+cluster: geo-convex
+status: draft
+title: Standing where the farthest set is nearest
+gist: At the best position the sets pull in directions that cancel, and few of them are enough for that.
+body: |-
+  *The idea*
+
+  Look for the point $x$ whose largest distance to the sets is as small as possible. If this distance is not $0$, then at $x$ the sets at the largest distance lie on all sides, since otherwise one could move closer to all of them. Already $n+1$ of them lie on all sides, and such sets cannot have a common point.
+
+  *The argument*
+
+  *Step 1.* For part (a) we may assume that all $C_i$ are compact and not empty. For each choice of $n+1$ of the sets take one common point. Replace $C_i$ by the hull of those chosen points that lie in $C_i$. This is a compact convex subset of $C_i$, and it is not empty. Any $n+1$ of the new sets still have a common point.
+
+  *Step 2.* There is a point $x$ for which $\delta(x)$, the largest of the distances from $x$ to $C_1,\ldots,C_k$, is least. The function $\delta$ is continuous, and it tends to infinity as $|x|$ grows, because $C_1$ is bounded. If $\delta(x)=0$, then $x$ lies in all $C_i$ and we are done. Suppose $\delta=\delta(x)>0$. Let $I$ be the set of indices with distance exactly $\delta$, and for $i\in I$ let $p_i$ be the point of $C_i$ nearest to $x$.
+
+  *Step 3.* The point $x$ lies in the convex hull of the $p_i$ with $i\in I$. The hull is compact. If $x$ were not in it, [[geo.convex.separation]] would give a direction $u$ with $u\cdot(p_i-x)>0$ for all $i\in I$. For small $\varepsilon>0$ the point $x+\varepsilon u$ would be closer to every $p_i$, since $|p_i-x-\varepsilon u|^2=\delta^2-2\varepsilon u\cdot(p_i-x)+\varepsilon^2|u|^2$. The distances to the other sets would still be less than $\delta$. This contradicts the choice of $x$.
+
+  *Step 4.* Part (a) holds. By the third step and [[geo.convex.caratheodory]] $x=\sum_{i\in I'}t_ip_i$ is a convex combination with $I'\subseteq I$ of at most $n+1$ elements. The sets $C_i$ with $i\in I'$ have a common point $y$. By [[geo.convex.nearest-point]] $(x-p_i)\cdot(y-p_i)\le0$, so
+  $$(y-x)\cdot(p_i-x)=(y-p_i)\cdot(p_i-x)+|p_i-x|^2\ge\delta^2>0.$$
+  Multiply by $t_i$ and add. The left side becomes $(y-x)\cdot\bigl(\sum t_ip_i-x\bigr)=0$, but the right side is positive.
+
+  *Step 5.* Part (b) holds. By part (a) any finite number of members have a common point, and closed subsets of a compact set with this property have a common point. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: geo.convex.helly
+requires:
+- atom: geo.convex.nearest-point
+  capability: apply
+  reason: Use the nearest point of each set.
+- atom: geo.convex.separation
+  capability: apply
+  reason: Find a direction that approaches several points at once.
+- atom: geo.convex.caratheodory
+  capability: apply
+  reason: Select at most $n+1$ of the sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For part (a) we may assume that all $C_i$ are compact and not empty.
+  title: Reduce to compact sets
+- id: s2
+  output: There is a point $x$ for which $\delta(x)$, the largest of the distances from $x$ to $C_1,\ldots,C_k$,
+    is least.
+  title: The best position
+- id: s3
+  output: The point $x$ lies in the convex hull of the $p_i$ with $i\in I$.
+  title: The directions cancel
+  after:
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: A contradiction
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Infinitely many compact sets
+  after:
+  - s4
+hypotheses:
+- hypothesis: The sets are convex.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: The sets are compact, in part (b).
+  used_in:
+  - s5

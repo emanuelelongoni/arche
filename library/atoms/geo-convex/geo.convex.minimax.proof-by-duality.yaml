@@ -1,0 +1,54 @@
+id: geo.convex.minimax.proof-by-duality
+kind: proof
+cluster: geo-convex
+status: draft
+title: Two linear programs
+gist: After a shift the two players solve linear programs that are dual to each other.
+body: |-
+  *The idea*
+
+  A strategy $q$ of the second player limits the loss to $v$ if $Aq\le v$ in every row. Divide by $v>0$: then $x=q/v$ satisfies $Ax\le1$, and $\sum x_j=1/v$ should be as large as possible. This is a linear program.
+
+  *The argument*
+
+  Let $\mathbf 1$ denote columns of ones.
+
+  *Step 1.* We may assume that all entries of $A$ are positive. Adding a number $s$ to all entries adds $s$ to $p^{\mathsf T}Aq$ for all $p\in P$ and $q\in Q$.
+
+  *Step 2.* There are $x\ge0$ with $Ax\le\mathbf 1$ and $y\ge0$ with $A^{\mathsf T}y\ge\mathbf 1$ and $\sum x_j=\sum y_i=w>0$. The set of the $x\ge0$ with $Ax\le\mathbf 1$ contains $0$, and it is bounded because the entries of $A$ are positive. So [[geo.convex.duality]] applies with $b=\mathbf 1$ and $c=\mathbf 1$. The common value $w$ is positive, since a small positive multiple of $\mathbf 1$ is allowed for $x$.
+
+  *Step 3.* With $p=y/w$, $q=x/w$ and $v=1/w$ we have $p^{\mathsf T}Aq'\ge v$ for all $q'\in Q$ and $p'^{\mathsf T}Aq\le v$ for all $p'\in P$. By the second step $A^{\mathsf T}p\ge v\mathbf 1$ and $Aq\le v\mathbf 1$. Take averages with the weights $q'$ and $p'$. This gives both equations of the theorem: the left side is at least $v$, the right side is at most $v$, and the left side is never larger than the right side. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: geo.convex.minimax
+requires:
+- atom: geo.convex.duality
+  capability: apply
+  reason: Know that two dual problems have the same optimum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that all entries of $A$ are positive.
+  title: Make the entries positive
+- id: s2
+  output: There are $x\ge0$ with $Ax\le\mathbf 1$ and $y\ge0$ with $A^{\mathsf T}y\ge\mathbf 1$ and $\sum x_j=\sum
+    y_i=w>0$.
+  title: Solve the dual programs
+  after:
+  - s1
+- id: s3
+  output: With $p=y/w$, $q=x/w$ and $v=1/w$ we have $p^{\mathsf T}Aq'\ge v$ for all $q'\in Q$ and $p'^{\mathsf T}Aq\le
+    v$ for all $p'\in P$.
+  title: Scale the solutions
+  after:
+  - s2
+hypotheses:
+- hypothesis: $m,n\ge1$.
+  used_in:
+  - s2

@@ -1,0 +1,52 @@
+id: geo.convex.minimax.proof-by-separation
+kind: proof
+cluster: geo-convex
+status: draft
+title: Separating what can be enforced
+gist: If the second player cannot keep the loss below a number, a hyperplane tells the first player how to reach
+  it.
+body: |-
+  *The idea*
+
+  The columns $Aq$ with $q\in Q$ are the lists of losses that the second player can choose, one entry for each pure answer of the opponent. If none of them is below $v'$ in all entries, separate them from the point $(v',\ldots,v')$. The normal vector of the hyperplane is a mixed strategy for the first player.
+
+  *The argument*
+
+  *Step 1.* Both $v_1=\max_p\min_qp^{\mathsf T}Aq$ and $v_2=\min_q\max_pp^{\mathsf T}Aq$ exist, and $v_1\le v_2$. The sets $P$ and $Q$ are compact. For fixed $p$ the least value over $q\in Q$ is the least entry of $A^{\mathsf T}p$, which depends continuously on $p$. In the same way $\max_pp^{\mathsf T}Aq$ is the largest entry of $Aq$. For all $p$ and $q$ we have $\min_{q'}p^{\mathsf T}Aq'\le p^{\mathsf T}Aq\le\max_{p'}p'^{\mathsf T}Aq$.
+
+  *Step 2.* For every $v'<v_2$ there are $u\in\mathbb R^m$ with $u\ne0$ and $u\ge0$ and $u\cdot Aq>v'\sum u_i$ for all $q\in Q$. The set $K=\{Aq+s:q\in Q,\ s\ge0\}$ is convex, and it is closed as the sum of a compact and a closed set. The point $z=(v',\ldots,v')$ is not in $K$, since otherwise $Aq\le z$ for some $q$ and $v_2\le v'$. By [[geo.convex.separation]] there is $u\ne0$ with $u\cdot z<u\cdot k$ for all $k\in K$, after a change of sign. If some $u_i$ were negative, large values of $s_i$ would violate this. So $u\ge0$. Take $s=0$.
+
+  *Step 3.* We have $v_1=v_2$. Divide $u$ by $\sum u_i>0$ to get $p\in P$ with $p^{\mathsf T}Aq>v'$ for all $q\in Q$. So $v_1\ge v'$ for every $v'<v_2$. With the first step $v_1=v_2$. If $p$ and $q$ are strategies for which the two values are reached, they have the properties stated, with $v=v_1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: geo.convex.minimax
+requires:
+- atom: geo.convex.separation
+  capability: apply
+  reason: Separate a point from a closed convex set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Both $v_1=\max_p\min_qp^{\mathsf T}Aq$ and $v_2=\min_q\max_pp^{\mathsf T}Aq$ exist, and $v_1\le v_2$.
+  title: The two values and the easy inequality
+- id: s2
+  output: For every $v'<v_2$ there are $u\in\mathbb R^m$ with $u\ne0$ and $u\ge0$ and $u\cdot Aq>v'\sum u_i$ for
+    all $q\in Q$.
+  title: Separate a point
+  after:
+  - s1
+- id: s3
+  output: We have $v_1=v_2$.
+  title: Read the strategy
+  after:
+  - s2
+hypotheses:
+- hypothesis: $m,n\ge1$.
+  used_in:
+  - s1

@@ -1,0 +1,58 @@
+id: geo.convex.extreme.proof
+kind: proof
+cluster: geo-convex
+status: draft
+title: Supporting hyperplanes and induction
+gist: A boundary point lies in a face of smaller dimension, and an inner point lies between two boundary points.
+body: |-
+  *The idea*
+
+  At a boundary point the set touches a hyperplane. The part of the set in this hyperplane is flatter, and its corners are corners of the whole set. A point in the interior lies on a segment between two boundary points.
+
+  *The argument*
+
+  Use induction on the dimension $d$ of the smallest affine subspace that contains $C$, and take this subspace to be $\mathbb R^d$. If $C$ is empty there is nothing to show. If $d=0$, $C$ is one point, and it is extreme. Let $d\ge1$.
+
+  *Step 1.* If $u\cdot y\le c$ for all $y\in C$, every extreme point of $F=\{y\in C:u\cdot y=c\}$ is an extreme point of $C$. Let $e\in F$ be extreme in $F$ and $e=\frac12(x+y)$ with $x,y\in C$. Then $c=\frac12(u\cdot x+u\cdot y)$ with both terms at most $c$, so $x,y\in F$. Hence $x=y=e$.
+
+  *Step 2.* A point $x\in C$ that is not an interior point is a convex combination of extreme points of $C$. By [[geo.convex.separation]] there is $u\ne0$ with $u\cdot y\le u\cdot x$ for all $y\in C$. The set $F$ of the points of $C$ with $u\cdot y=u\cdot x$ is compact and convex, contains $x$ and lies in a hyperplane. By induction $x$ is a convex combination of extreme points of $F$, and these are extreme in $C$ by the first step.
+
+  *Step 3.* An interior point $x$ of $C$ is a convex combination of extreme points of $C$. Take a line through $x$. It meets $C$ in a compact convex set, that is, in a segment $[y,z]$ with $x$ between $y$ and $z$. The points $y$ and $z$ are not interior points of $C$, since the line leaves $C$ there. By the second step $y$ and $z$ are convex combinations of extreme points, and so is $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: geo.convex.extreme
+requires:
+- atom: geo.convex.separation
+  capability: apply
+  reason: Find a supporting hyperplane at a boundary point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $u\cdot y\le c$ for all $y\in C$, every extreme point of $F=\{y\in C:u\cdot y=c\}$ is an extreme point
+    of $C$.
+  title: Faces keep extreme points
+- id: s2
+  output: A point $x\in C$ that is not an interior point is a convex combination of extreme points of $C$.
+  title: Boundary points
+  after:
+  - s1
+- id: s3
+  output: An interior point $x$ of $C$ is a convex combination of extreme points of $C$.
+  title: Inner points
+  after:
+  - s2
+hypotheses:
+- hypothesis: $C$ is compact and convex.
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.induct-on-the-order
+  citation: The dimension of the set takes the place of the order of a group.
+  span: whole

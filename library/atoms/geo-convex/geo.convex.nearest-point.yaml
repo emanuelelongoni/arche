@@ -1,0 +1,21 @@
+id: geo.convex.nearest-point
+kind: statement
+cluster: geo-convex
+status: draft
+title: The nearest point of a convex set
+gist: From any place there is exactly one nearest point of a closed convex set, and the set lies behind it.
+body: |-
+  Let $C\subseteq\mathbb R^n$ be closed, convex and not empty, and let $x\in\mathbb R^n$. There is exactly one $p\in C$ with $|x-p|\le|x-y|$ for all $y\in C$. A point $p\in C$ has this property if and only if
+  $$(x-p)\cdot(y-p)\le0\qquad\text{for all }y\in C.$$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.hull
+  capability: read
+  reason: Know convex sets.
+relations:
+- relation: generalises
+  target: lin.svd.least-squares
+  reason: There the convex set is a subspace.

@@ -1,0 +1,18 @@
+id: ana.contract.sup-norm
+kind: statement
+cluster: ana-contraction
+status: draft
+title: The space of continuous functions is complete
+gist: If continuous functions get close to each other everywhere at once, they have a continuous limit.
+body: |-
+  Let $K$ be a nonempty compact metric space and $n\ge1$. For continuous $f,g:K\to\mathbb R^n$ let
+  $$\|f-g\|=\max_{x\in K}|f(x)-g(x)|.$$
+  With this distance the set $C(K,\mathbb R^n)$ of all continuous maps $K\to\mathbb R^n$ is a complete metric space.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.compact
+  capability: read
+  reason: Know continuous functions on compact spaces.

@@ -1,0 +1,59 @@
+id: ana.contract.implicit-function.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Keeping the parameter as an additional value
+gist: Add the parameters to the values, and the equation becomes a question about an inverse map.
+body: |-
+  *The idea*
+
+  The map $\Phi(x,y)=(x,F(x,y))$ remembers $x$. If it can be inverted, the solution of $F(x,y)=0$ is the second part of $\Phi^{-1}(x,0)$.
+
+  *The argument*
+
+  *Step 1.* The map $\Phi:U\to\mathbb R^m\times\mathbb R^n$ has a continuously differentiable inverse $\Psi:V\to W$ between open sets $V$ with $(a,0)\in V$ and $W\subseteq U$ with $(a,b)\in W$. The derivative $D\Phi(a,b)$ sends $(u,v)$ to $(u,D_xF(a,b)u+D_yF(a,b)v)$. If this is $0$, then $u=0$ and so $v=0$. Hence it is invertible. Use [[ana.contract.inverse-function]].
+
+  *Step 2.* There are $P$, $Q$ and a continuously differentiable $g:P\to Q$ with the required property. The first part of $\Psi(x,z)$ is $x$. Let $\psi(x,z)$ be the second part, and let $g(x)=\psi(x,0)$. This is defined and continuously differentiable near $a$, and $g(a)=b$. Choose balls $P_0$ around $a$ and $Q$ around $b$ with $P_0\times Q\subseteq W$, such that $D_yF$ is invertible on $P_0\times Q$; this is possible by [[ana.contract.perturbation]]. Since $g$ is continuous, there is a smaller ball $P\subseteq P_0$ around $a$ with $(x,0)\in V$ and $g(x)\in Q$ for $x\in P$. For $x\in P$ and $y\in Q$ the equation $F(x,y)=0$ means $\Phi(x,y)=(x,0)$, that is, $(x,y)=\Psi(x,0)$ and $y=g(x)$.
+
+  *Step 3.* The formula for $Dg$ holds. Differentiate $F(x,g(x))=0$ with the chain rule. This gives $D_xF(x,g(x))+D_yF(x,g(x))Dg(x)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.implicit-function
+requires:
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Invert the enlarged map near the point.
+- atom: ana.contract.perturbation
+  capability: apply
+  reason: Know that the relevant derivative stays invertible nearby.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\Phi:U\to\mathbb R^m\times\mathbb R^n$ has a continuously differentiable inverse $\Psi:V\to W$
+    between open sets $V$ with $(a,0)\in V$ and $W\subseteq U$ with $(a,b)\in W$.
+  title: An invertible map
+- id: s2
+  output: There are $P$, $Q$ and a continuously differentiable $g:P\to Q$ with the required property.
+  title: The solution
+  after:
+  - s1
+- id: s3
+  output: The formula for $Dg$ holds.
+  title: Its derivative
+  after:
+  - s2
+hypotheses:
+- hypothesis: $D_yF(a,b)$ is invertible.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $F$ is continuously differentiable.
+  used_in:
+  - s1
+  - s3

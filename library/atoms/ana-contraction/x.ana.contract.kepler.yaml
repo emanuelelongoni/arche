@@ -1,0 +1,28 @@
+id: x.ana.contract.kepler
+kind: problem
+cluster: ana-contraction
+status: draft
+title: Kepler's equation
+gist: The position of a planet is the solution of an equation that no formula solves.
+body: |-
+  The position of a planet on an ellipse with the eccentricity $e$, where $0\le e<1$, is found from an angle $x$ with
+  $$x=m+e\sin x,$$
+  where $m$ grows in proportion to time.
+
+  (a) Show that for every real $m$ there is exactly one real $x$ that satisfies the equation.
+
+  (b) Find $x$ for $e=\frac12$ and $m=1$ with an error of less than $0.01$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.banach
+  capability: read
+  reason: Know the fixed point theorem and its estimate.
+exercises:
+- atom: ana.contract.banach
+  capability: apply
+cue: named
+difficulty:
+- coordination

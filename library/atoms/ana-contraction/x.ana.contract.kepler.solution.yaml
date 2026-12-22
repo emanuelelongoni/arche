@@ -1,0 +1,46 @@
+id: x.ana.contract.kepler.solution
+kind: solution
+cluster: ana-contraction
+status: draft
+title: Three steps of an iteration
+gist: The right side is a contraction with the factor e.
+body: |-
+  *The answer*
+
+  For $e=\frac12$ and $m=1$ the solution is $x\approx1.4985$.
+
+  *The argument*
+
+  *Step 1.* The map $T(x)=m+e\sin x$ on $\mathbb R$ has exactly one fixed point. By [[ana.deriv.mean-value]] $|\sin x-\sin y|\le|x-y|$, so $|T(x)-T(y)|\le e|x-y|$. The line is complete. Use [[ana.contract.banach]].
+
+  *Step 2.* For $e=\frac12$ and $m=1$ the number $1.4985$ has an error of less than $0.01$. We begin with $1$ and round to four decimals: $1+\frac12\sin1=1.4207$, then $1+\frac12\sin1.4207=1.4944$ and $1+\frac12\sin1.4944=1.4985$. Let $y=1.4985$. Then $T(y)=1.4987$ up to rounding, so $|y-T(y)|<0.001$. For the solution $p$ we have $|y-p|\le|y-T(y)|+|T(y)-T(p)|\le|y-T(y)|+\frac12|y-p|$. So $|y-p|\le2|y-T(y)|<0.002$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.ana.contract.kepler
+requires:
+- atom: ana.contract.banach
+  capability: apply
+  reason: Find the solution as a fixed point and estimate the error.
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: Compare values of the sine.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $T(x)=m+e\sin x$ on $\mathbb R$ has exactly one fixed point.
+  title: Exactly one solution
+- id: s2
+  output: For $e=\frac12$ and $m=1$ the number $1.4985$ has an error of less than $0.01$.
+  title: The numerical value
+  after:
+  - s1
+hypotheses:
+- hypothesis: $0\le e<1$.
+  used_in:
+  - s1

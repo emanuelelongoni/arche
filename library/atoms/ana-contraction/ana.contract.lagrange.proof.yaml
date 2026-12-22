@@ -1,0 +1,47 @@
+id: ana.contract.lagrange.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Otherwise both values can be prescribed
+gist: If the derivatives are independent, one can raise f a little and keep g at zero.
+body: |-
+  *The idea*
+
+  The pair $(f,g)$ is a map to the plane. If the two derivatives at $a$ are linearly independent, this map takes all values near $(f(a),0)$. Then there are points with $g=0$ and a larger value of $f$, and others with a smaller one.
+
+  *The argument*
+
+  *Step 1.* If $Df(a)$ is not a multiple of $Dg(a)$, there are $v,w\in\mathbb R^n$ such that $\begin{pmatrix}Df(a)v&Df(a)w\\Dg(a)v&Dg(a)w\end{pmatrix}$ is invertible. Since $Dg(a)\ne0$, the two linear forms are linearly independent. So the linear map $x\mapsto(Df(a)x,Dg(a)x)$ to $\mathbb R^2$ is surjective. Take for $v$ and $w$ vectors that are sent to the standard basis.
+
+  *Step 2.* There is $\lambda$ with $Df(a)=\lambda Dg(a)$. Otherwise take $v,w$ from the first step and let $\Phi(s,t)=(f,g)(a+sv+tw)$ for small $s,t$. By [[ana.contract.inverse-function]] $\Phi$ takes all values in some open set around $\Phi(0,0)=(f(a),0)$. In particular it takes the values $(f(a)+\varepsilon,0)$ and $(f(a)-\varepsilon,0)$ for some $\varepsilon>0$. So $f(a)$ is neither the largest nor the least value on $g=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.lagrange
+requires:
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Reach all pairs of values near the given one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Df(a)$ is not a multiple of $Dg(a)$, there are $v,w\in\mathbb R^n$ such that $\begin{pmatrix}Df(a)v&Df(a)w\\Dg(a)v&Dg(a)w\end{pmatrix}$
+    is invertible.
+  title: Two directions
+- id: s2
+  output: There is $\lambda$ with $Df(a)=\lambda Dg(a)$.
+  title: Reach a better value
+  after:
+  - s1
+hypotheses:
+- hypothesis: $Dg(a)\ne0$.
+  used_in:
+  - s1
+- hypothesis: $f(a)$ is an extreme value on $g=0$.
+  used_in:
+  - s2

@@ -1,0 +1,64 @@
+id: ana.contract.banach.proof-by-almost-fixed-points
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Points that hardly move are close together
+gist: The sets of points that move by a small distance shrink to a single point.
+body: |-
+  *The idea*
+
+  Look at how far $T$ moves each point. Two points that hardly move must be close to each other, because $T$ would otherwise bring them closer by a visible amount. So the points that hardly move form tiny sets, and these close in on one point.
+
+  *The argument*
+
+  *Step 1.* For all $x,y\in X$ we have $d(x,y)\le\frac1{1-q}\bigl(d(x,Tx)+d(y,Ty)\bigr)$. The triangle inequality gives $d(x,y)\le d(x,Tx)+d(Tx,Ty)+d(Ty,y)$, and $d(Tx,Ty)\le q\,d(x,y)$.
+
+  *Step 2.* For every $\varepsilon>0$ there is a point $y$ with $d(y,Ty)\le\varepsilon$. Take $y=T^nx$. Then $d(y,Ty)\le q^nd(x,Tx)$, which tends to $0$.
+
+  *Step 3.* There is exactly one fixed point $p$. For $n\ge1$ choose $y_n$ with $d(y_n,Ty_n)\le\frac1n$. By the first step $d(y_m,y_n)\le\frac1{1-q}\bigl(\frac1m+\frac1n\bigr)$. So $y_n$ is a Cauchy sequence and has a limit $p$. Since $d(p,Tp)\le d(p,y_n)+d(y_n,Ty_n)+d(Ty_n,Tp)\to0$, $Tp=p$. For two fixed points the right side in the first step is $0$.
+
+  *Step 4.* The estimate holds. Use the first step for $T^nx$ and $p$: $d(T^nx,p)\le\frac1{1-q}d(T^nx,T^{n+1}x)\le\frac{q^n}{1-q}d(x,Tx)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.banach
+requires:
+- atom: ana.contract.contraction
+  capability: apply
+  reason: Use completeness for points that move less and less.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all $x,y\in X$ we have $d(x,y)\le\frac1{1-q}\bigl(d(x,Tx)+d(y,Ty)\bigr)$.
+  title: Points that move little are close together
+- id: s2
+  output: For every $\varepsilon>0$ there is a point $y$ with $d(y,Ty)\le\varepsilon$.
+  title: Some points move as little as one likes
+- id: s3
+  output: There is exactly one fixed point $p$.
+  title: One point does not move
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The estimate holds.
+  title: The estimate
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $X$ is complete and not empty.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $T$ is a contraction.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

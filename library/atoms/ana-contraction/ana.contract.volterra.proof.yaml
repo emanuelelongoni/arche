@@ -1,0 +1,50 @@
+id: ana.contract.volterra.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Factorials win
+gist: Repeated integration over a shrinking past brings a factorial into the denominator.
+body: |-
+  *The idea*
+
+  The solution is a fixed point of the map that sends $u$ to the right side. The kernel may be large, so this map need not be a contraction. But each repetition integrates once more over the past, and this gives a factorial.
+
+  *The argument*
+
+  *Step 1.* For continuous $u$ the function $(Tu)(t)=g(t)+\int_a^tK(t,s)u(s)\,ds$ is continuous on $[a,b]$. The triangle is compact, so $|K|\le M$ for some $M$, and $K$ is uniformly continuous by [[ana.contract.compact]]. Let $|u|\le U$. For $t<t'$ the two integrals differ by at most $(b-a)U\max_{s\le t}|K(t',s)-K(t,s)|+MU(t'-t)$. This is small if $t'-t$ is small.
+
+  *Step 2.* For $k\ge0$ we have $|(T^ku)(t)-(T^kv)(t)|\le\frac{M^k(t-a)^k}{k!}\|u-v\|$. This is clear for $k=0$. From $k$ to $k+1$ integrate the bound, multiplied by $M$, from $a$ to $t$. Since $\frac{M^k(b-a)^k}{k!}\to0$, some power of $T$ with $k\ge1$ is a contraction of the complete space of [[ana.contract.sup-norm]]. By [[ana.contract.power]] there is exactly one $u$ with $Tu=u$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.volterra
+requires:
+- atom: ana.contract.power
+  capability: apply
+  reason: Find the fixed point of a map with a contracting power.
+- atom: ana.contract.sup-norm
+  capability: apply
+  reason: Work in the complete space of continuous functions.
+- atom: ana.contract.compact
+  capability: apply
+  reason: Bound the kernel and use its uniform continuity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For continuous $u$ the function $(Tu)(t)=g(t)+\int_a^tK(t,s)u(s)\,ds$ is continuous on $[a,b]$.
+  title: The map
+- id: s2
+  output: For $k\ge0$ we have $|(T^ku)(t)-(T^kv)(t)|\le\frac{M^k(t-a)^k}{k!}\|u-v\|$.
+  title: Its powers
+  after:
+  - s1
+hypotheses:
+- hypothesis: $K$ is continuous on the triangle.
+  used_in:
+  - s1
+  - s2

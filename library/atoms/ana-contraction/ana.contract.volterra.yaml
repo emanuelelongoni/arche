@@ -1,0 +1,17 @@
+id: ana.contract.volterra
+kind: statement
+cluster: ana-contraction
+status: draft
+title: Volterra's integral equation
+gist: If the present depends on the past through an integral, there is exactly one history.
+body: |-
+  Let $a<b$, let $g:[a,b]\to\mathbb R$ be continuous, and let $K(t,s)$ be a continuous real function on the triangle $a\le s\le t\le b$. There is exactly one continuous function $u:[a,b]\to\mathbb R$ with
+  $$u(t)=g(t)+\int_a^tK(t,s)u(s)\,ds\qquad\text{for all }t\in[a,b].$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.power
+  capability: read
+  reason: Know when a map has exactly one fixed point.

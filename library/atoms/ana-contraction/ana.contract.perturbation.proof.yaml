@@ -1,0 +1,60 @@
+id: ana.contract.perturbation.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Solving an equation by a contraction
+gist: Move the small difference to the right side of the equation and iterate.
+body: |-
+  *The idea*
+
+  The equation $Bx=y$ says $Ax=y+(A-B)x$, that is, $x=A^{-1}y+A^{-1}(A-B)x$. The right side is a contraction in $x$.
+
+  *The argument*
+
+  *Step 1.* For every $y\in V$ there is exactly one $x\in V$ with $Bx=y$. The map $x\mapsto A^{-1}y+A^{-1}(A-B)x$ is a contraction with the factor $q$. By [[ana.contract.banach]] it has exactly one fixed point, and the fixed points are the solutions.
+
+  *Step 2.* The inverse satisfies $\|B^{-1}\|\le\frac{\|A^{-1}\|}{1-q}$. For $Bx=y$ we have $|x|\le\|A^{-1}\||y|+q|x|$. The inverse of a linear bijection is linear.
+
+  *Step 3.* The estimate holds. We have $B^{-1}-A^{-1}=A^{-1}(A-B)B^{-1}$. Take norms and use the second step. $\blacksquare$
+
+  *Remarks*
+
+  The iteration that begins with $0$ gives $B^{-1}y=\sum_{k\ge0}\bigl(A^{-1}(A-B)\bigr)^kA^{-1}y$. For $A=1$ and $B=1-C$ this is the geometric series $\sum C^k$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.perturbation
+requires:
+- atom: ana.contract.banach
+  capability: apply
+  reason: Solve a linear equation as a fixed point problem.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $y\in V$ there is exactly one $x\in V$ with $Bx=y$.
+  title: Solve the equation
+- id: s2
+  output: The inverse satisfies $\|B^{-1}\|\le\frac{\|A^{-1}\|}{1-q}$.
+  title: Bound the inverse
+  after:
+  - s1
+- id: s3
+  output: The estimate holds.
+  title: Compare the inverses
+  after:
+  - s2
+hypotheses:
+- hypothesis: $q<1$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $V$ is complete.
+  used_in:
+  - s1

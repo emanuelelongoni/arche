@@ -1,0 +1,23 @@
+id: ana.contract.implicit-function
+kind: statement
+cluster: ana-contraction
+status: draft
+title: The implicit function theorem
+gist: As many equations as unknowns can be solved near a point if their linear approximations can.
+body: |-
+  Let $m,n\ge1$, let $U\subseteq\mathbb R^m\times\mathbb R^n$ be open, and let $F:U\to\mathbb R^n$ be continuously differentiable. For $(x,y)\in U$ let $D_xF(x,y)$ and $D_yF(x,y)$ be the restrictions of $DF(x,y)$ to $\mathbb R^m$ and to $\mathbb R^n$. Let $(a,b)\in U$ with $F(a,b)=0$, and let $D_yF(a,b)$ be invertible.
+
+  There are open balls $P$ around $a$ and $Q$ around $b$ with $P\times Q\subseteq U$, such that for every $x\in P$ there is exactly one $y=g(x)\in Q$ with $F(x,y)=0$. The map $g:P\to Q$ is continuously differentiable, and
+  $$Dg(x)=-D_yF(x,g(x))^{-1}\,D_xF(x,g(x)).$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: Know the derivative as a linear map.
+relations:
+- relation: generalises
+  target: ana.contract.implicit-plane
+  reason: There one equation is solved for one unknown.

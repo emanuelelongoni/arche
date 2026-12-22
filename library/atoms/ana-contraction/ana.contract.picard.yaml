@@ -1,0 +1,22 @@
+id: ana.contract.picard
+kind: statement
+cluster: ana-contraction
+status: draft
+title: The theorem of Picard and Lindelöf
+gist: If the speed depends on the place without sudden changes, present position determines the future.
+body: |-
+  Let $x_0\in\mathbb R^n$, $c>0$ and $r>0$, and let $B$ be the closed ball with the centre $x_0$ and the radius $r$. Let $F:[t_0,t_0+c]\times B\to\mathbb R^n$ be continuous, and let $L\ge0$ and $M>0$ be numbers with
+  $$|F(t,x)-F(t,y)|\le L|x-y|\qquad\text{and}\qquad|F(t,x)|\le M$$
+  for all $t$, $x$, $y$. Let $h=\min\bigl(c,\frac rM\bigr)$. There is exactly one differentiable function $x:[t_0,t_0+h]\to B$ with
+  $$x'(t)=F(t,x(t))\ \text{ for all }t,\qquad x(t_0)=x_0.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.sup-norm
+  capability: read
+  reason: Know the space of continuous functions.
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Know what a differential equation says.

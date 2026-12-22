@@ -1,0 +1,36 @@
+id: ana.contract.power.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: The fixed point of the power
+gist: The map sends the only fixed point of its power to a fixed point of the power.
+body: |-
+  *The idea*
+
+  The maps $T$ and $T^n$ commute. So $T$ permutes the fixed points of $T^n$. There is only one.
+
+  *The argument*
+
+  *Step 1.* The only fixed point $p$ of $T^n$ is the only fixed point of $T$. It exists by [[ana.contract.banach]]. We have $T^n(Tp)=T(T^np)=Tp$, so $Tp$ is a fixed point of $T^n$ too, and $Tp=p$. Conversely, a fixed point of $T$ is a fixed point of $T^n$, and so it is $p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.power
+requires:
+- atom: ana.contract.banach
+  capability: apply
+  reason: Find the fixed point of the power.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The only fixed point $p$ of $T^n$ is the only fixed point of $T$.
+  title: One fixed point
+hypotheses:
+- hypothesis: $T^n$ is a contraction of a nonempty complete space.
+  used_in:
+  - s1

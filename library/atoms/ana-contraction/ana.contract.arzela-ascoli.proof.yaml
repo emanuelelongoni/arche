@@ -1,0 +1,64 @@
+id: ana.contract.arzela-ascoli.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: The diagonal sequence
+gist: Make the functions converge at one point after another, and let the common continuity do the rest.
+body: |-
+  *The idea*
+
+  At one point the values are a bounded sequence, so a subsequence converges there. Repeat this for countably many points and take the diagonal. Property (b) carries the convergence from these points to all others.
+
+  *The argument*
+
+  *Step 1.* For every $\delta>0$ there are finitely many points in $K$ such that every point of $K$ has a distance less than $\delta$ to one of them. Otherwise one could choose $x_1,x_2,\ldots$ one after another with mutual distances at least $\delta$. This sequence would have no convergent subsequence.
+
+  *Step 2.* There are finite sets $E_j$ for $j\ge1$, such that every point of $K$ is closer than $\frac1j$ to a point of $E_j$, and a subsequence of $f_1,f_2,\ldots$ that converges at every point of every $E_j$. Take $E_j$ from the first step. List all points of these sets as $p_1,p_2,\ldots$ By [[ana.line.bolzano-weierstrass]], used in each coordinate, there is a subsequence that converges at $p_1$, a subsequence of it that converges at $p_2$, and so on. Let $g_k$ be the $k$-th function in the $k$-th of these subsequences. From the $i$-th term on, $g_1,g_2,\ldots$ is a subsequence of the $i$-th one. So it converges at every $p_i$.
+
+  *Step 3.* The functions $g_k$ converge uniformly to a continuous function. Let $\varepsilon>0$, let $\delta$ be as in (b), and let $\frac1j\le\delta$. Since $E_j$ is finite, there is $N$ with $|g_k(p)-g_m(p)|\le\varepsilon$ for all $p\in E_j$ and $k,m\ge N$. For $x\in K$ choose $p\in E_j$ with $d(x,p)<\delta$. Then
+  $$|g_k(x)-g_m(x)|\le|g_k(x)-g_k(p)|+|g_k(p)-g_m(p)|+|g_m(p)-g_m(x)|\le3\varepsilon.$$
+  All $g_k$ are continuous by (b). So they form a Cauchy sequence in the space of [[ana.contract.sup-norm]], which is complete. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.arzela-ascoli
+requires:
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Choose a subsequence that converges at one point.
+- atom: ana.contract.sup-norm
+  capability: apply
+  reason: Conclude from a Cauchy sequence to a limit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\delta>0$ there are finitely many points in $K$ such that every point of $K$ has a distance
+    less than $\delta$ to one of them.
+  title: Finite nets
+- id: s2
+  output: There are finite sets $E_j$ for $j\ge1$, such that every point of $K$ is closer than $\frac1j$ to a point
+    of $E_j$, and a subsequence of $f_1,f_2,\ldots$ that converges at every point of every $E_j$.
+  title: Convergence at countably many points
+  after:
+  - s1
+- id: s3
+  output: The functions $g_k$ converge uniformly to a continuous function.
+  title: Uniform convergence
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $K$ is compact.
+  used_in:
+  - s1
+- hypothesis: The functions are bounded together.
+  used_in:
+  - s2
+- hypothesis: Property (b) holds.
+  used_in:
+  - s3

@@ -1,0 +1,20 @@
+id: ana.contract.contraction
+kind: definition
+cluster: ana-contraction
+status: draft
+title: Complete spaces and contractions
+gist: A contraction brings all points closer together by a fixed factor.
+body: |-
+  Let $X$ be a metric space with the distance $d$. A sequence in $X$ is a *Cauchy sequence* if for every $\varepsilon>0$ there is $N$ with $d(x_m,x_n)<\varepsilon$ for all $m,n\ge N$. The space $X$ is *complete* if every Cauchy sequence in $X$ converges to a point of $X$. The spaces $\mathbb R^n$ are complete, and so is every closed subset of a complete space.
+
+  A map $T:X\to X$ is a *contraction* if there is a number $q$ with $0\le q<1$ and
+  $$d(Tx,Ty)\le q\,d(x,y)\qquad\text{for all }x,y\in X.$$
+  A *fixed point* of $T$ is a point $p$ with $Tp=p$. The point $T^nx$ arises from $x$ by applying $T$ exactly $n$ times.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.line.cauchy
+  capability: read
+  reason: Know Cauchy sequences of real numbers.

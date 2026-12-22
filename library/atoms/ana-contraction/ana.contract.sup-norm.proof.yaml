@@ -1,0 +1,46 @@
+id: ana.contract.sup-norm.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: The limit at each point
+gist: Take the limit at each point and check that it is reached at the same speed everywhere.
+body: |-
+  *The idea*
+
+  At each point the values form a Cauchy sequence of vectors and have a limit. The estimates do not depend on the point, so the limit is approached uniformly.
+
+  *The argument*
+
+  The maximum exists by [[ana.contract.compact]], and the triangle inequality follows from that in $\mathbb R^n$. Let $f_1,f_2,\ldots$ be a Cauchy sequence.
+
+  *Step 1.* There is a function $f:K\to\mathbb R^n$ such that for every $\varepsilon>0$ there is $N$ with $|f_k(x)-f(x)|\le\varepsilon$ for all $k\ge N$ and all $x$. Choose $N$ with $\|f_k-f_m\|\le\varepsilon$ for $k,m\ge N$. For each $x$ the vectors $f_k(x)$ form a Cauchy sequence. Let $f(x)$ be the limit, and let $m\to\infty$ in $|f_k(x)-f_m(x)|\le\varepsilon$.
+
+  *Step 2.* The function $f$ is continuous, so $\|f_k-f\|\to0$. Let $x\in K$ and $\varepsilon>0$, and take $k=N$ from the first step. For $y$ close to $x$ we have $|f(y)-f(x)|\le|f(y)-f_k(y)|+|f_k(y)-f_k(x)|+|f_k(x)-f(x)|\le3\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.sup-norm
+requires:
+- atom: ana.contract.contraction
+  capability: apply
+  reason: Use that Cauchy sequences of vectors converge.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a function $f:K\to\mathbb R^n$ such that for every $\varepsilon>0$ there is $N$ with $|f_k(x)-f(x)|\le\varepsilon$
+    for all $k\ge N$ and all $x$.
+  title: The pointwise limit is uniform
+- id: s2
+  output: The function $f$ is continuous, so $\|f_k-f\|\to0$.
+  title: The limit is continuous
+  after:
+  - s1
+hypotheses:
+- hypothesis: The functions are continuous on a compact space.
+  used_in:
+  - s2

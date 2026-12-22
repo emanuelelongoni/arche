@@ -1,0 +1,20 @@
+id: ana.contract.compact-weak
+kind: statement
+cluster: ana-contraction
+status: draft
+title: Shrinking maps of compact spaces
+gist: On a compact space some point moves least, and it does not move at all.
+body: Let $K$ be a nonempty compact metric space and let $T:K\to K$ satisfy $d(Tx,Ty)<d(x,y)$ for all $x\ne y$.
+  Then $T$ has exactly one fixed point.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.compact
+  capability: read
+  reason: Know that continuous functions have least values.
+relations:
+- relation: contrasts-with
+  target: ana.contract.banach
+  reason: Compactness replaces the fixed factor.

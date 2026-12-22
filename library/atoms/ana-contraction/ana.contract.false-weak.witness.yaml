@@ -1,0 +1,29 @@
+id: ana.contract.false-weak.witness
+kind: witness
+cluster: ana-contraction
+status: draft
+title: Always a little to the right
+gist: The map brings all points closer to each other and still moves each one to the right.
+body: |-
+  Let $T(x)=\sqrt{1+x^2}$ on $\mathbb R$. We have $|T'(x)|=\frac{|x|}{\sqrt{1+x^2}}<1$ for all $x$. By [[ana.deriv.mean-value]] $|T(x)-T(y)|=|T'(\xi)||x-y|<|x-y|$ for $x\ne y$. But $T(x)>|x|\ge x$ for every $x$, so there is no fixed point.
+
+  Far to the right the factor $|T'(x)|$ comes as close to $1$ as one likes. No single $q<1$ works for all points.
+
+  *What is true*
+
+  A fixed factor $q<1$ gives a fixed point [[ana.contract.banach]]. On a compact space the weaker condition is enough [[ana.contract.compact-weak]].
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.contract.false-weak
+requires:
+- atom: ana.contract.false-weak
+  capability: read
+  reason: Test the claim on a map of the line.
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: Compare distances with the derivative.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,21 @@
+id: ana.contract.peano
+kind: statement
+cluster: ana-contraction
+status: draft
+title: Peano's existence theorem
+gist: A continuous speed law always allows at least one motion.
+body: Let $x_0\in\mathbb R^n$, $c>0$, $r>0$, let $B$ be the closed ball with the centre $x_0$ and the radius $r$,
+  and let $F:[t_0,t_0+c]\times B\to\mathbb R^n$ be continuous. Let $M>0$ be a number with $|F|\le M$, and let $h=\min\bigl(c,\frac
+  rM\bigr)$. There is a differentiable function $x:[t_0,t_0+h]\to B$ with $x'(t)=F(t,x(t))$ for all $t$ and $x(t_0)=x_0$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.picard
+  capability: read
+  reason: Know the problem and the theorem with uniqueness.
+relations:
+- relation: contrasts-with
+  target: ana.contract.picard
+  reason: Without the Lipschitz condition uniqueness is lost and existence remains.

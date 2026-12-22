@@ -1,0 +1,17 @@
+id: ana.contract.dependence
+kind: statement
+cluster: ana-contraction
+status: draft
+title: Small changes at the start
+gist: Two solutions move apart at most exponentially.
+body: |-
+  Let $D\subseteq\mathbb R^n$, and let $F:[a,b]\times D\to\mathbb R^n$ be continuous with $|F(t,x)-F(t,y)|\le L|x-y|$ for all $t$, $x$, $y$. If $x,y:[a,b]\to D$ are solutions of $x'=F(t,x)$ and $y'=F(t,y)$, then
+  $$|x(t)-y(t)|\le|x(a)-y(a)|\,e^{L(t-a)}\qquad\text{for all }t\in[a,b].$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.picard
+  capability: read
+  reason: Know the differential equation and its solutions.

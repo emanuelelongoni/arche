@@ -1,0 +1,26 @@
+id: ana.contract.false-global-inverse.witness
+kind: witness
+cluster: ana-contraction
+status: draft
+title: Winding the plane around a point
+gist: The complex exponential function is invertible near each point but repeats itself.
+body: |-
+  Let $f(x,y)=(e^x\cos y,\,e^x\sin y)$. The matrix of $Df(x,y)$ is
+  $$\begin{pmatrix}e^x\cos y&-e^x\sin y\\e^x\sin y&e^x\cos y\end{pmatrix}$$
+  with the determinant $e^{2x}>0$. So $Df$ is invertible everywhere. But $f(x,y+2\pi)=f(x,y)$.
+
+  *What is true*
+
+  In one variable the claim holds: a continuous derivative without zeros has a constant sign, so $f$ is strictly monotone [[ana.deriv.sign]]. In the plane the theorem gives an inverse only near each point [[ana.contract.inverse-function]].
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.contract.false-global-inverse
+requires:
+- atom: ana.contract.false-global-inverse
+  capability: read
+  reason: Test the claim on a map with a period.
+parts:
+- id: what-is-true
+  title: What is true

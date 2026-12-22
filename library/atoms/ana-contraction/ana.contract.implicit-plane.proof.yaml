@@ -1,0 +1,56 @@
+id: ana.contract.implicit-plane.proof
+kind: proof
+cluster: ana-contraction
+status: draft
+title: Up is positive, down is negative
+gist: On each vertical segment the function increases from a negative to a positive value and so crosses zero once.
+body: |-
+  *The idea*
+
+  Let $F_y>0$ near $(a,b)$. Above $(a,b)$ the function is positive and below it is negative. This remains true if we move a little to the side. So each vertical segment nearby contains exactly one zero.
+
+  *The argument*
+
+  We may assume $F_y(a,b)>0$; otherwise consider $-F$. The function $F$ is continuous: change one variable after the other and use [[ana.deriv.mean-value]] with bounded partial derivatives.
+
+  *Step 1.* There are $h$ and $k$ as claimed, and $m>0$ and $M$ with $F_y\ge m$ and $|F_x|\le M$ on the rectangle $|x-a|\le k$, $|y-b|\le h$. Choose the rectangle first with some $h=k$, small enough that $F_y\ge m=\frac12F_y(a,b)$ and $F_x$ is bounded on it. Then $F(a,b-h)<0<F(a,b+h)$, because $F(a,y)$ increases strictly in $y$. Make $k$ smaller, so that $F(x,b-h)<0<F(x,b+h)$ for $|x-a|\le k$. For these $x$ the function $F(x,y)$ is strictly increasing in $y$, so by [[ana.cont.intermediate]] it has exactly one zero with $|y-b|<h$.
+
+  *Step 2.* The function $g$ is differentiable with the given derivative. Let $y=g(x)$ and $y'=g(x+s)$ for small $s\ne0$. By [[ana.deriv.mean-value]] there are $\xi$ between $x$ and $x+s$ and $\eta$ between $y$ and $y'$ with
+  $$0=F(x+s,y')-F(x,y)=F_x(\xi,y')\,s+F_y(x,\eta)\,(y'-y).$$
+  So $|y'-y|\le\frac Mm|s|$, and $y'\to y$ as $s\to0$. Then also $\eta\to y$ and $\xi\to x$, and $\frac{y'-y}s=-\frac{F_x(\xi,y')}{F_y(x,\eta)}$ tends to $-\frac{F_x(x,y)}{F_y(x,y)}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.contract.implicit-plane
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Find a zero between a negative and a positive value.
+- atom: ana.deriv.mean-value
+  capability: apply
+  reason: Express differences by partial derivatives.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $h$ and $k$ as claimed, and $m>0$ and $M$ with $F_y\ge m$ and $|F_x|\le M$ on the rectangle
+    $|x-a|\le k$, $|y-b|\le h$.
+  title: One zero on each vertical segment
+- id: s2
+  output: The function $g$ is differentiable with the given derivative.
+  title: The slope
+  after:
+  - s1
+hypotheses:
+- hypothesis: $F_y(a,b)\ne0$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The partial derivatives are continuous.
+  used_in:
+  - s1
+  - s2

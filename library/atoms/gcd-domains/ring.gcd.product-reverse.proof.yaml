@@ -1,0 +1,69 @@
+id: ring.gcd.product-reverse.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Recovering every element of the smaller ideal
+gist: Writing both an old element and the adjoined element as multiples of the new generator shows that the
+  old multiplier belongs to the multiplier ideal.
+body: |-
+  *The idea*
+
+  An element of $M$ already lies in the enlarged principal ideal. Its coefficient there need not belong to $M$, but membership in $J$ only asks what happens when we multiply that coefficient by $a$. The element $a$ is also a multiple of the new generator.
+
+  *The argument*
+
+  *Step 1.* For $m\in M$ we can write $m=r\alpha$ with $r\in J$. Since $m,a\in H=(\alpha)$, [[ring.factors.associates]] gives $m=r\alpha$ and $a=s\alpha$. Thus
+  $$ra=rs\alpha=sm\in M,$$
+  so $r$ satisfies the defining condition of $J$.
+
+  *Step 2.* The ideal $M$ equals $HJ=(\alpha j)$ and is principal. Every $m=\alpha r$ obtained this way belongs to $HJ$ by the product definition in [[ring.crt.product]]. This gives $M\subseteq HJ$. The generator and the other inclusion follow from [[ring.gcd.product-inclusion]]. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Express the two elements using the same generator.
+- atom: ring.crt.product
+  capability: apply
+  reason: Convert the single product into ideal product membership.
+- atom: ring.gcd.product-inclusion
+  capability: apply
+  reason: Use the generator formula and the opposite inclusion.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test a coefficient
+  output: For $m\in M$ we can write $m=r\alpha$ with $r\in J$.
+- id: s2
+  title: Recover the product
+  output: The ideal $M$ equals $HJ=(\alpha j)$ and is principal.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ideal obtained by adjoining a has generator α.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The multiplier ideal has generator j.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.productContradiction
+  scope: Includes the reverse inclusion via productReverse, equality, the explicit generator and principality.
+proves: ring.gcd.product-reverse
+techniques:
+- atom: tech.double-inclusion
+  citation: Combine coefficient membership with the product containment.
+  span:
+  - s2

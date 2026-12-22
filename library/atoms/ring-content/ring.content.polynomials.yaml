@@ -2,9 +2,10 @@ id: ring.content.polynomials
 kind: explanation
 cluster: ring-content
 status: draft
-body: In D[X] use formal addition and multiplication of polynomials in the indeterminate X. A nonzero
-  polynomial has degree the highest exponent with nonzero coefficient. Over a domain, degrees add
-  for nonzero factors.
+body: Let $D$ be a commutative ring with identity. In D[X] use formal addition and multiplication of polynomials
+  in the indeterminate X. A nonzero polynomial has degree the highest exponent with nonzero coefficient.
+  Over a domain, degrees add for nonzero factors. The coefficient of $X^k$ in a product is the sum of
+  the products of coefficients at exponents $i,j$ with $i+j=k$.
 source:
   path: library/sources/R.p151-154.polynomials.json
   part: polynomials
@@ -13,7 +14,9 @@ references:
 requires:
 - atom: ring.forced.domain
   capability: read
-  reason: Exclude zero divisors in the coefficients for degree arithmetic.
+  reason: Specify the coefficient hypothesis for addition of degrees.
 annotations:
   quoted:
   - Polynomial.natDegree_mul, used only with both factors nonzero.
+title: Formal polynomials and degree
+gist: The degree of a nonzero polynomial is the highest exponent with a nonzero coefficient.

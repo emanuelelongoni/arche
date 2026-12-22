@@ -1,0 +1,28 @@
+id: x.ring.localisation.relation
+kind: problem
+cluster: fractions
+status: draft
+title: Comparing pairs with a multiplier
+gist: Test the three equivalence laws for a relation on pairs.
+body: |-
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a multiplicative set [[ring.spec.multiplicative]]. On $R\times M$ put $(a,m)\sim(b,n)$ when $s(an-bm)=0$ for some $s\in M$. Is this an equivalence relation? Prove your answer and give the test for equality of the classes $a/m$ and $b/n$.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Determine which multipliers may be combined when testing transitivity.
+- atom: ring.commutative
+  capability: read
+  reason: Read the difference and products in the relation.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Know the three properties to test.
+exercises:
+- atom: grp.order.equivalence-relation
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

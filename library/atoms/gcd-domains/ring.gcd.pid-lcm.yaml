@@ -1,0 +1,29 @@
+id: ring.gcd.pid-lcm
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Lcms as generators of an intersection
+gist: The common multiples form the intersection of the principal ideals, whose generators are exactly the
+  lcms in a principal ideal domain.
+body: |-
+  Let $A=(a_i)_{i\in I}$ be any nonempty family in a principal ideal domain $R$ as in [[ring.euclid.generator]]. With common multiples as in [[ring.gcd.common]], lcms as in [[ring.gcd.extrema]], and principal ideals as in [[ring.factors.associates]],
+  $$\operatorname{cm}(A)=\bigcap_{i\in I}(a_i),\qquad
+  m\in\operatorname{lcm}(A)\iff (m)=\bigcap_{i\in I}(a_i).$$
+  An lcm always exists. If the intersection is $(0)$, its only generator and the only lcm is $0$.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.generator
+  capability: read
+  reason: Recognise the ring in which even an infinite intersection has a generator.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Interpret the leastness test even when the sole multiple is zero.
+- atom: ring.factors.associates
+  capability: read
+  reason: Read each principal ideal as the multiples of its entry.
+- atom: ring.gcd.common
+  capability: read
+  reason: Identify elements divisible by every indexed entry.

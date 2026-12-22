@@ -1,0 +1,40 @@
+id: x.ring.factors.square-tower.solution
+kind: solution
+cluster: ring-factors
+status: draft
+title: Using the first variable as an obstruction
+gist: The first variable has no irreducible divisor, although it is neither zero nor invertible.
+body: |-
+  *Answer*
+
+  The quotient is a domain without factorisation. The witness is $x_1$. Its repeated square roots give many decompositions, but failure of factorisation follows from the restriction on every possible divisor.
+
+  *The argument*
+
+  *Step 1.* The class of the first variable prevents factorisation. The ideal in the problem is exactly the ideal of [[ring.factors.square-tower]]. That result proves the domain assertion and shows that each nonunit divisor of $x_1$ splits into two nonunits. Since $x_1$ is a nonzero nonunit by that same result, any irreducible factorisation of $x_1$ would contain an irreducible divisor, contradicting this test. $\blacksquare$
+requires:
+- atom: ring.factors.square-tower
+  capability: apply
+  reason: Apply the domain and divisor conclusions to the prescribed quotient.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []
+solves: x.ring.factors.square-tower
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Use the finite stage test
+  output: The class of the first variable prevents factorisation.
+hypotheses:
+- hypothesis: The quotient over the field has precisely the given defining relations.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/SquareTower.lean
+  declaration: Arche.SquareTower.tower
+  scope: Use the square tower declaration for the quotient and its obstruction to a list of irreducible factors.

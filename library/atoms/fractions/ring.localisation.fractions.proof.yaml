@@ -1,0 +1,94 @@
+id: ring.localisation.fractions.proof
+kind: proof
+cluster: fractions
+status: draft
+title: The same names and the same equality test
+gist: With all nonzero entries allowed as denominators, both constructions have identical pairs, equality and
+  operations.
+body: |-
+  *The idea*
+
+  A nonzero numerator can be used as the new denominator precisely because every nonzero element is allowed. This explains why all nonzero classes acquire inverses. To identify the resulting field, compare what counts as a name and what counts as equality in the two constructions.
+
+  *The argument*
+
+  *Step 1.* The set $M$ is multiplicative and the localisation is a domain. By [[ring.forced.domain]], $1\ne0$ and products of nonzero elements are nonzero. Thus $M$ contains $1$, is closed under products and excludes zero. Apply [[ring.localisation.domain]].
+
+  *Step 2.* Every nonzero fraction $a/m$ has inverse $m/a$. By [[ring.localisation.domain]], $a/m=0/1$ exactly when $a=0$. Hence a nonzero fraction has $a\in M$, and the product rule from [[ring.localisation.arithmetic]] gives
+  $$(a/m)(m/a)=am/(ma)=1$$
+  by [[ring.localisation.identity]]. Commutativity gives the reverse product, completing the field laws.
+
+  *Step 3.* The displayed map is an isomorphism over $R$. In $K$, injectivity ensures that $j(m)$ and $j(n)$ are nonzero. Multiply by their product and use injectivity again to obtain
+  $$j(a)/j(m)=j(b)/j(n)\iff j(an)=j(bm)\iff an=bm.$$
+  This is precisely the test of [[ring.localisation.domain]]. For the ordinary pair construction of [[ring.forced.pairs]] the classes themselves coincide, and the operations agree by [[ring.fractions.field]]. The inclusion in [[ring.fractions.inclusion]] sends each $a$ to $a/1$.
+  Therefore sending each name to $j(a)/j(m)$ is well defined and injective. It is onto because every element of $K$ has such a name. The sum and product formulas in [[ring.localisation.arithmetic]] are precisely those in $K$, and the map takes $1/1$ to $1$. Thus it is a field isomorphism, and $j(a)/j(1)=j(a)$ proves the assertion on $R$. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.fractions.inclusion
+  capability: apply
+  reason: Compare the map on $a/1$ with the ordinary embedding when the target is the field of pair classes.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Check the two multiplicative-set axioms on the nonzero elements.
+- atom: ring.localisation.domain
+  capability: apply
+  reason: Obtain nontriviality and the simplified equality and zero tests.
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Compare both arithmetic operations and multiply the two reversed pairs.
+- atom: ring.localisation.identity
+  capability: apply
+  reason: Recognise the reciprocal product as the identity.
+- atom: ring.fractions.field
+  capability: apply
+  reason: Use the ordinary fraction presentation, inclusion and field operations.
+- atom: ring.forced.pairs
+  capability: apply
+  reason: Identify the classes when the target is itself constructed from pairs.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: set
+  title: Allow all nonzero denominators
+  output: The set $M$ is multiplicative and the localisation is a domain.
+- id: inverse
+  title: Exchange the entries
+  output: Every nonzero fraction $a/m$ has inverse $m/a$.
+  after:
+  - set
+- id: compare
+  title: Match classes in both fields
+  output: The displayed map is an isomorphism over $R$.
+  after:
+  - set
+hypotheses:
+- hypothesis: The source is an integral domain.
+  used_in:
+  - set
+  - inverse
+  - compare
+- hypothesis: Every nonzero element and no other element is allowed as a denominator.
+  used_in:
+  - set
+  - inverse
+  - compare
+- hypothesis: The comparison field is a field of fractions of the same domain.
+  used_in:
+  - compare
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationTests.lean
+  declaration: Arche.Rings.LocalisationTests.allDenominators
+  scope: The inverse is explicit. IsFractionRing.lift and lift_mk' package the homomorphism, then cross products
+    prove injectivity and IsFractionRing.div_surjective supplies preimages.
+proves: ring.localisation.fractions
+techniques:
+- atom: tech.check-well-definedness
+  span:
+  - compare
+  citation: Use the same comparison of two names in the localisation and the given field.

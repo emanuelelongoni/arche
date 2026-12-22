@@ -1,0 +1,26 @@
+id: x.ring.gcd.reduce
+kind: problem
+cluster: gcd-domains
+status: draft
+title: Dividing both entries by a gcd
+gist: Determine the gcd set after dividing a pair by a chosen gcd.
+body: |-
+  Let $x,y$ lie in an integral domain $R$, with at least one of them nonzero. Suppose $\gcd(x,y)$ is nonempty. Prove for every $d\in\gcd(x,y)$ that
+  $$\gcd(x/d,y/d)=R^\times.$$
+  Explain why the quotients are defined and why they are relatively prime.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Choose any representative of the original gcd class.
+exercises:
+- atom: ring.gcd.scale
+  capability: select
+- atom: ring.gcd.classes
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

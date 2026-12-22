@@ -2,12 +2,16 @@ id: ring.forced.pairs
 kind: statement
 cluster: forced-maps
 status: draft
+title: Cross products and fraction classes
+gist: Two fraction names represent the same class precisely when their cross products agree.
 body: |-
   Let $D$ be an integral domain and let $P$ be the set of pairs $(a, b)$ with $a, b \in D$ and $b \ne 0$. For two pairs in $P$ write
   $$(a, b) \sim (c, d) \quad\text{when}\quad ad = bc.$$
 
   1. The relation $\sim$ is an equivalence relation on $P$.
   2. Write $a/b$ for the class $\lbrace (c, d) \in P : ad = bc \rbrace$ of $(a, b)$. Then for $(a, b)$ and $(c, d)$ in $P$ we have $a/b = c/d$ if and only if $ad = bc$.
+
+  The partition in [[grp.order.equivalence-and-partition]] groups names of the same fraction together. For example, $(2,3)$ and $(6,9)$ lie in the same block over the integers because $2\cdot9=3\cdot6$.
 source:
   path: library/sources/R.p105-108.names.json
   part: pairs
@@ -24,8 +28,10 @@ requires:
 - atom: grp.order.equivalence-relation
   capability: read
   reason: The statement names the three axioms and the class of a pair.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: Interpret the equivalence classes as disjoint blocks covering all admissible pairs.
 relations:
 - relation: illuminates
   target: ring.forced.arithmetic
-  reason: That atom takes the fraction field as given and quotes the cross product test. Here the test
-    is the definition, and the point to settle is that it sorts the pairs into classes.
+  reason: The arithmetic uses the equality test established here to compare different names for sums and products.

@@ -1,0 +1,36 @@
+id: ring.gcd.relative
+kind: definition
+cluster: gcd-domains
+status: draft
+title: Relative primality by common divisors
+gist: A relatively prime family has only units as common divisors.
+body: |-
+  For a nonempty family $A$ in an integral domain $R$, call the entries **relatively prime** if
+  $$\operatorname{cd}(A)=R^\times.$$
+  Every unit divides everything, so it suffices to exclude nonunit common divisors. We extend this test to entries equal to zero. For instance $0,1$ are relatively prime since a divisor of $1$ is a unit.
+
+  For a pair $a,b$ distinguish the **Bézout condition** $ua+vb=1$ for some $u,v\in R$, also called relative primality. It implies our condition since a common divisor divides the sum. The converse fails even in an integral domain, as [[ring.gcd.false-bezout]] illustrates.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.common
+  capability: read
+  reason: Interpret the common divisor test including zero entries.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret a divisor of the identity as a unit.
+relations:
+- target: ring.content.gauss-ufd
+  reason: Primitivity uses this common divisor test on the coefficients.
+  relation: illuminates
+- target: ring.coprime.lists
+  reason: Over the integers one can choose positive representatives of nonzero common divisors.
+  relation: illuminates
+- target: ring.divisibility.coprime
+  relation: illuminates
+  reason: Over the integers the common divisor test also supplies a Bézout identity.
+- target: ring.gcd.false-bezout
+  relation: illuminates
+  reason: The pair of an integer and the indeterminate separates the two meanings.

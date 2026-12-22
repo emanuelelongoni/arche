@@ -283,20 +283,17 @@
         123
       ],
       "about": "Ascending chains of ideals stop in a principal ideal domain",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.factors.pid-chain",
+        "ring.factors.pid-chain.proof",
         "ring.chains.reverse",
-        "ring.chains.reverse.proof",
-        "ring.chains.capture",
-        "ring.chains.integer-acc"
+        "ring.chains.reverse.proof"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.chains.reverse",
-          "ring.chains.reverse.proof",
-          "ring.chains.capture",
-          "ring.chains.integer-acc"
+          "ring.factors.pid-chain.proof"
         ]
       }
     },
@@ -309,11 +306,24 @@
         123
       ],
       "about": "No infinite sequence in which each element properly divides the one before",
-      "status": "missing",
-      "atoms": [],
-      "gap": "No infinite sequence in which each element properly divides the one before",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.proper-divisors",
+        "ring.factors.proper-divisors.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.proper-divisors.proof"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "claim",
+        "note": "The proof has principle for principal. In the claim the word next is ambiguous between display order and index order. In index order each term divides its predecessor. The eventual association conclusion allows repetitions.",
+        "corrected": [
+          "ring.factors.proper-divisors"
+        ]
       }
     },
     {
@@ -325,11 +335,16 @@
         123
       ],
       "about": "Every principal ideal domain is a unique factorisation domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Every principal ideal domain is a unique factorisation domain",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.pid-unique",
+        "ring.factors.pid-unique.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.pid-unique.proof"
+        ]
       }
     },
     {
@@ -341,11 +356,11 @@
         123
       ],
       "about": "Polynomials and power series in one variable over a field have unique factorisation",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.field-series",
         "ring.content.inheritance"
-      ],
-      "gap": "The polynomial case follows from a quoted theorem; power series are missing."
+      ]
     },
     {
       "ticket": 456,
@@ -356,9 +371,13 @@
         123
       ],
       "about": "Summary of implications from principal ideal domains onward",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Summary of implications from principal ideal domains onward"
+      "status": "exact",
+      "atoms": [
+        "ring.factors.pid-unique",
+        "ring.factors.pid-unique.proof",
+        "ring.factors.factor-criteria",
+        "ring.factors.factor-criteria.proof"
+      ]
     },
     {
       "ticket": 459,
@@ -369,9 +388,19 @@
         123
       ],
       "about": "The Gaussian integers have unique factorisation",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The Gaussian integers have unique factorisation"
+      "status": "exact",
+      "atoms": [
+        "ring.quadratic.gaussian-unique",
+        "ring.quadratic.gaussian-unique.proof",
+        "ring.quadratic.gaussian-principal"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.quadratic.gaussian-unique.proof"
+        ],
+        "note": "The Gaussian case is announced. Apply the principal ideal domain implication after the Gaussian division argument."
+      }
     },
     {
       "ticket": 457,
@@ -492,9 +521,20 @@
         125
       ],
       "about": "The norm of the integers with √−n is positive and multiplicative",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The norm of the integers with √−n is positive and multiplicative"
+      "status": "stronger",
+      "atoms": [
+        "ring.quadratic.norm",
+        "ring.quadratic.norm.proof",
+        "ring.residues.gaussian-norm",
+        "ring.euclid.norm"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.quadratic.norm.proof"
+        ],
+        "note": "Uses u = i√n for √−n. Proves the norm formula and multiplicativity for all positive n, then gives the growth inequality for z,w in place of a,b. The page assumes squarefreeness."
+      }
     },
     {
       "ticket": 459,
@@ -505,11 +545,18 @@
         126
       ],
       "about": "Division fails for this norm when n ≥ 3",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Division fails for this norm when n ≥ 3",
+      "status": "stronger",
+      "atoms": [
+        "ring.quadratic.obstruction",
+        "ring.quadratic.obstruction.proof",
+        "ring.quadratic.division"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.quadratic.obstruction.proof"
+        ],
+        "note": "Uses u for √−n. Keeps divisor 2, dividend 1+u and coefficients x,y of q. The lower bound 1+n works for all n ≥ 3 without squarefreeness."
       }
     },
     {
@@ -521,11 +568,22 @@
         126
       ],
       "about": "Division holds for n = 1 and n = 2 by rounding to the nearest lattice point (Figure 5.1)",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Division holds for n = 1 and n = 2 by rounding to the nearest lattice point (Figure 5.1)",
+      "status": "exact",
+      "atoms": [
+        "ring.quadratic.division",
+        "ring.quadratic.division.proof",
+        "ring.quadratic.lattice",
+        "ring.quadratic.lattice.proof",
+        "ring.quadratic.norm",
+        "ring.quadratic.obstruction"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.quadratic.lattice.proof",
+          "ring.quadratic.division.proof"
+        ],
+        "note": "Uses u for √−n and z=s+tu for b/a. Lower left indices j,k replace x,y. Translate the cell by −j−ku. The point (1+u)/2 becomes its centre and x,y are now rounded coordinates. Same bound (1+n)/4 and scaling by |a|². The result for 1,2 needs no squarefreeness test. The division statement uses x,y for norm coordinates to reserve a,b for divisor and dividend."
       }
     },
     {
@@ -693,13 +751,21 @@
         128
       ],
       "about": "The Gaussian integers are a principal ideal domain",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.euclid.generator"
+        "ring.quadratic.gaussian-principal",
+        "ring.quadratic.gaussian-principal.proof",
+        "ring.euclid.generator",
+        "ring.euclid.generator.proof",
+        "ring.quadratic.division",
+        "ring.residues.gaussian-norm"
       ],
-      "gap": "The general theorem is there; the Gaussian norm is not.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.quadratic.gaussian-principal.proof"
+        ],
+        "note": "Specialises n=1, retaining a,b and a²+b². Uses the least-norm ideal generator and names the zero ideal separately."
       }
     },
     {
@@ -1334,20 +1400,34 @@
         145
       ],
       "about": "Ascending chain condition on principal ideals in a unique factorisation domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Ascending chain condition on principal ideals in a unique factorisation domain",
+      "status": "exact",
+      "atoms": [
+        "x.ring.factors.principal-chain",
+        "x.ring.factors.principal-chain.solution",
+        "ring.factors.principal-chain",
+        "ring.factors.principal-chain.proof",
+        "ring.factors.false-maximal",
+        "ring.factors.false-maximal.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer calls the ideal of an irreducible element maximal. In a unique factorisation domain it is maximal only among principal ideals: (x) is strictly inside (2, x) in the integer polynomials. That is enough for the claim. The answer also factors every generator, so a chain beginning with the zero ideal needs a word."
+        "fault": "false",
+        "note": "The answer calls the ideal of an irreducible element maximal. In a unique factorisation domain it is maximal only among principal ideals: (x) is strictly inside (2, x) in the integer polynomials. That is enough for the claim. The answer also factors every generator, so a chain beginning with the zero ideal needs a word.",
+        "where": "answer",
+        "corrected": [
+          "ring.factors.principal-chain.proof"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           145,
           145
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.factors.principal-chain.solution",
+          "ring.factors.principal-chain.proof"
+        ]
       }
     },
     {
@@ -1380,20 +1460,32 @@
         146
       ],
       "about": "A quotient of a polynomial ring in infinitely many variables that is not a factorisation domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A quotient of a polynomial ring in infinitely many variables that is not a factorisation domain",
+      "status": "exact",
+      "atoms": [
+        "x.ring.factors.square-tower",
+        "x.ring.factors.square-tower.solution",
+        "ring.factors.square-tower",
+        "ring.factors.square-tower.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer shows only that x₁ can be split again and again. This does not exclude another, irreducible factorisation, and it is not checked that the quotient is a domain or that the factors are nonunits. Every divisor of x₁ is a constant times a fractional power of x₁, hence a unit or a product of two nonunits, which settles the matter."
+        "fault": "incomplete",
+        "note": "The answer shows only that x₁ can be split again and again. This does not exclude another, irreducible factorisation, and it is not checked that the quotient is a domain or that the factors are nonunits. Every divisor of x₁ is a constant times a fractional power of x₁, hence a unit or a product of two nonunits, which settles the matter.",
+        "where": "answer",
+        "corrected": [
+          "ring.factors.square-tower.proof"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           146,
           146
         ],
-        "compare": "pending"
+        "compare": "different",
+        "atoms": [
+          "x.ring.factors.square-tower.solution",
+          "ring.factors.square-tower.proof"
+        ]
       }
     },
     {

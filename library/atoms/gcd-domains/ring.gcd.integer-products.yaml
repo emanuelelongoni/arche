@@ -1,0 +1,19 @@
+id: ring.gcd.integer-products
+kind: statement
+cluster: gcd-domains
+status: draft
+title: All common divisors after integer scaling
+gist: Over the integers every common divisor after scaling splits into a divisor of the scalar and an original
+  common divisor.
+body: |-
+  For a nonempty finite family $A$ of integers and $r\in\mathbb Z$,
+  $$\operatorname{cd}(rA)=\operatorname{div}(r)\operatorname{cd}(A).$$
+  For $A=(2,6)$ and $r=2$, the new divisor $4$ splits as $2\cdot2$. Neither copy of $2$ is relatively prime to $r$.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.common
+  capability: read
+  reason: Include all signed divisors of the scalar, including zero when it divides zero.

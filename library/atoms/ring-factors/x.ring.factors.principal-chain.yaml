@@ -1,0 +1,27 @@
+id: x.ring.factors.principal-chain
+kind: problem
+cluster: ring-factors
+status: draft
+title: An increasing list of principal ideals
+gist: Investigate eventual equality in an increasing sequence of principal ideals.
+body: Let $R$ be a unique factorisation domain. Prove that for any sequence $(a_0)\subseteq(a_1)\subseteq\cdots$
+  of principal ideals there exists $N$ with $(a_m)=(a_N)$ for every $m\ge N$.
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Compare the lengths of irreducible decompositions.
+- atom: ring.factors.associates
+  capability: read
+  reason: Interpret ideal inclusion as divisibility.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []
+exercises:
+- atom: ring.content.unique
+  capability: apply
+- atom: ring.factors.associates
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

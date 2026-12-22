@@ -1,0 +1,19 @@
+id: ring.localisation.collapse
+kind: statement
+cluster: fractions
+status: draft
+title: When localisation gives the zero ring
+gist: The localisation collapses to a single class exactly when zero is a permitted denominator.
+body: |-
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a multiplicative set [[ring.spec.multiplicative]]. Use the classes $a/m$ in the localisation $M^{-1}R$ of [[ring.localisation.arithmetic]]. Then $M^{-1}R$ is the zero ring if and only if $0\in M$.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Allow the denominator set to contain zero when comparing the two identity classes.
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Understand zero ring as the case where every class is zero.

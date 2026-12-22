@@ -1,0 +1,18 @@
+id: ring.factors.bounded-primes
+kind: statement
+cluster: ring-factors
+status: draft
+title: A constant gcd on infinitely many pairs
+gist: An infinite set of nonzero integers with bounded prime factor counts has an infinite subset with constant
+  gcd on distinct pairs.
+body: Fix $n\ge0$. Let $S\subseteq\mathbb Z\setminus\{0\}$ be infinite and suppose $|a|$ has at most $n$ prime factors
+  counted with multiplicity for every $a\in S$. Then there exist an infinite $T\subseteq S$ and a positive integer
+  $d$ such that $\gcd(a,b)=d$ for distinct $a,b\in T$.
+requires:
+- atom: ring.divisibility.positive-factors
+  capability: read
+  reason: Count positive prime factors of absolute values, ignoring signs.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []

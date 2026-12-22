@@ -1,0 +1,56 @@
+id: ring.factors.proper-divisors.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Reversing divisibility into inclusion
+gist: Dividing a generator enlarges its ideal, and equality of the ideals means mutual divisibility.
+body: |-
+  *The idea*
+
+  For example, $3$ divides $12$, so every multiple of $12$ is a multiple of $3$. Passing to all multiples turns a search for successively smaller divisors into a search for successively larger ideals.
+
+  *The argument*
+
+  *Step 1.* The principal ideals $(a_i)$ form an ascending chain. Write $a_i=a_{i+1}c_i$. Then $ra_i=a_{i+1}(rc_i)$ for all $r\in R$, so $(a_i)\subseteq(a_{i+1})$ by [[ring.factors.associates]].
+
+  *Step 2.* The tail consists of associates. By [[ring.factors.pid-chain]] there is an $N$ with $(a_m)=(a_N)$ whenever $m\ge N$. Equality means that each generator divides the other. In particular consecutive terms there cannot be proper divisors. $\blacksquare$
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Translate divisibility into inclusion and equality into association.
+- atom: ring.factors.pid-chain
+  capability: apply
+  reason: Stabilise the ascending chain of principal ideals.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []
+proves: ring.factors.proper-divisors
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Reverse the arrows
+  output: The principal ideals $(a_i)$ form an ascending chain.
+- id: s2
+  title: Read equality
+  output: The tail consists of associates.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Each next term divides the preceding term.
+  used_in:
+  - s1
+- hypothesis: The ring is commutative.
+  used_in:
+  - s1
+- hypothesis: All ideals are principal.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FactorChains.lean
+  declaration: Arche.FactorChains.elements
+  scope: Apply stop to the ideals of successive multiples and translate equality into association.

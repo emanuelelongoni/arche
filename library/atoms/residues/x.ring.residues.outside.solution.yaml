@@ -1,0 +1,48 @@
+id: x.ring.residues.outside.solution
+kind: solution
+cluster: residues
+status: draft
+title: An integer missed by doubling
+gist: Check the products obtained by doubling an integer, looking for one and zero.
+body: |-
+  *Answer*
+
+  Take $\mathbb Z$ with its usual identity $1$ and the nonzero integer $2$. It is neither a unit nor a zero divisor.
+
+  *The argument*
+
+  *Step 1.* By [[ring.residues.false-unrestricted.witness]], doubling misses $1$. Thus $2$ has no multiplicative inverse in $\mathbb Z$.
+
+  *Step 2.* The same witness shows that the only integer doubled to zero is zero itself. Hence $2$ has no nonzero annihilator, ruling out the other alternative. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.false-unrestricted.witness
+  capability: recognise
+  reason: Recognise both the missing value one and the unique preimage of zero.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the inverse equation
+  output: The integer $2$ is not a unit.
+  after: []
+- id: s2
+  title: Check the zero equation
+  output: The nonzero integer $2$ is not a zero divisor.
+  after: []
+hypotheses:
+- hypothesis: The chosen element and its possible partners are integers.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.two
+  scope: In the integer example, doubling misses one and kills only zero.
+solves: x.ring.residues.outside

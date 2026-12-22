@@ -1,0 +1,18 @@
+id: ring.residues.finite-domain
+kind: statement
+cluster: residues
+status: draft
+title: Finite integral domains are fields
+gist: The absence of zero divisors forces every nonzero element to be invertible in a finite domain.
+body: Let $D$ be a finite integral domain. Then $D$ is a field.
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: state
+  reason: Read domain as including commutativity and distinct identities.
+- atom: ring.witt.field
+  capability: state
+  reason: The extra requirement for a field is inversion away from zero.

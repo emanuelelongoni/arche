@@ -1,0 +1,62 @@
+id: x.ring.two-minuses.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: Identify the missing summand
+gist: Keeping the second negative factor fixed reveals a zero sum.
+body: |-
+  *Answer*
+
+  The product of the two negatives is $ab$.
+
+  *Argument*
+
+  *Step 1.* $(-a)(-b)+a(-b)=0$. The two left factors are opposites. To exploit that fact we must retain their common right factor, including its sign:
+
+  $$(-a)(-b)+a(-b)=(-a+a)(-b)=0(-b)=0.$$
+
+  The last equality uses [[x.ring.zero-products.solution]].
+
+  *Step 2.* $(-a)(-b)=ab$. The second summand is $-(ab)$ by [[x.ring.one-minus.solution]]. Thus we have two ways to write zero:
+
+  $$(-a)(-b)+a(-b)=0=ab+a(-b).$$
+
+  Right cancellation in the additive group gives the result. $\blacksquare$
+requires:
+- atom: x.ring.zero-products.solution
+  capability: apply
+  reason: Evaluate zero times the fixed negative factor.
+- atom: x.ring.one-minus.solution
+  capability: apply
+  reason: Recognise the second summand as the negative of ab.
+- atom: grp.foundations.cancellation-right
+  capability: apply
+  reason: Recover the first summand from two decompositions of zero.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
+steps:
+- id: s1
+  title: Find a zero sum
+  output: $(-a)(-b)+a(-b)=0$.
+- id: s2
+  title: Compare negatives
+  output: $(-a)(-b)=ab$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: R is a ring
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.both
+  scope: Combine opposite first factors before identifying the second summand.
+solves: x.ring.two-minuses

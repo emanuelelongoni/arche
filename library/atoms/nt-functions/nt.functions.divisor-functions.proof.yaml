@@ -1,0 +1,55 @@
+id: nt.functions.divisor-functions.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: Two convolutions
+gist: Counting and adding divisors are both convolutions with the constant function one.
+body: |-
+  *The idea*
+
+  A multiplicative function is known once its values at prime powers are known. The divisors of a prime power can be listed.
+
+  *The argument*
+
+  *Step 1.* We have $\tau=\mathbf 1*\mathbf 1$ and $\sigma=\mathrm{id}*\mathbf 1$, and both are multiplicative. At $n$ the two convolutions are $\sum_{d\mid n}1$ and $\sum_{d\mid n}d$. The functions $\mathbf 1$ and $\mathrm{id}$ are multiplicative, so their convolutions are too [[nt.functions.multiplicative]].
+
+  *Step 2.* Statement (b) holds. The divisors of $p^k$ are $1,p,\ldots,p^k$. There are $k+1$ of them. Multiplying their sum by $p-1$ gives $p^{k+1}-1$, because the other terms cancel.
+
+  *Step 3.* Statement (c) holds. By the first step the value at $n$ is the product of the values at the prime powers $p_i^{k_i}$, which have no common factors in pairs. The second step gives these values. For $n=1$ the products are empty and equal to $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.divisor-functions
+requires:
+- atom: nt.functions.divisor-functions
+  capability: read
+  reason: Know the formulas for $\tau$ and $\sigma$.
+- atom: nt.functions.multiplicative
+  capability: apply
+  reason: Conclude that a convolution of multiplicative functions is multiplicative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\tau=\mathbf 1*\mathbf 1$ and $\sigma=\mathrm{id}*\mathbf 1$, and both are multiplicative.
+  title: Both functions are multiplicative
+- id: s2
+  output: Statement (b) holds.
+  title: Prime powers
+- id: s3
+  output: Statement (c) holds.
+  title: All numbers
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $p$ is prime, in part (b).
+  used_in:
+  - s2
+- hypothesis: The primes $p_i$ are distinct, in part (c).
+  used_in:
+  - s3

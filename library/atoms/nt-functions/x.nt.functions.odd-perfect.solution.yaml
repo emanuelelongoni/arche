@@ -1,0 +1,75 @@
+id: x.nt.functions.odd-perfect.solution
+kind: solution
+cluster: nt-functions
+status: draft
+title: Only one factor may be even
+gist: A product that is divisible by two and not by four has exactly one even factor.
+body: |-
+  *The answer*
+
+  (a) The prime $p$ is the only one that occurs in $n$ with an odd exponent. (b) The remainder is $1$.
+
+  *The argument*
+
+  Let $n=p_1^{k_1}\cdots p_r^{k_r}$ with distinct odd primes $p_i$ and $k_i\ge1$. By [[nt.functions.divisor-functions]]
+  $$2n=\sigma(n)=\sigma(p_1^{k_1})\cdots\sigma(p_r^{k_r}).$$
+
+  *Step 1.* Exactly one of the factors $\sigma(p_i^{k_i})$ is even, and this one is not divisible by $4$. Since $n$ is odd, $2n$ is divisible by $2$ and not by $4$.
+
+  *Step 2.* Exactly one of the exponents $k_i$ is odd. The number $\sigma(p_i^{k_i})=1+p_i+\cdots+p_i^{k_i}$ is a sum of $k_i+1$ odd numbers. So it is even exactly if $k_i$ is odd, and the first step applies. Let $p$ be the prime with the odd exponent and $a$ this exponent. The other prime powers have even exponents, so their product is a square $m^2$, and $p$ does not divide $m$.
+
+  *Step 3.* Both $p$ and $a$ leave the remainder $1$ on division by $4$. Since $a$ is odd, the terms of $\sigma(p^a)$ can be taken in pairs:
+  $$\sigma(p^a)=(1+p)(1+p^2+p^4+\cdots+p^{a-1}).$$
+  If $p\equiv3\pmod4$, then $4$ divides $1+p$, against the first step. So $p\equiv1\pmod4$. Then every term of $\sigma(p^a)$ is $1$ modulo $4$, and $\sigma(p^a)\equiv a+1\pmod4$. By the first step $a+1\equiv2$, so $a\equiv1\pmod4$. This proves (a).
+
+  *Step 4.* The number $n$ leaves the remainder $1$. A power of $p\equiv1\pmod4$ is $1$ modulo $4$. The number $m$ is odd, and the square of an odd number is $1$ modulo $4$. So $n=p^am^2\equiv1\pmod4$. $\blacksquare$
+
+  *Remarks*
+
+  The conclusions do not show that such numbers exist. The number $45=5\cdot3^2$ has the shape in (a), but $\sigma(45)=6\cdot13=78$, and $2\cdot45=90$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.functions.odd-perfect
+requires:
+- atom: nt.functions.divisor-functions
+  capability: apply
+  reason: Write $\sigma(n)$ as a product over the prime powers of $n$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Exactly one of the factors $\sigma(p_i^{k_i})$ is even, and this one is not divisible by $4$.
+  title: Exactly one factor is even
+- id: s2
+  output: Exactly one of the exponents $k_i$ is odd.
+  title: The exponents
+  after:
+  - s1
+- id: s3
+  output: Both $p$ and $a$ leave the remainder $1$ on division by $4$.
+  title: The special prime
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The number $n$ leaves the remainder $1$.
+  title: The remainder of n
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $n$ is odd.
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: $\sigma(n)=2n$.
+  used_in:
+  - s1

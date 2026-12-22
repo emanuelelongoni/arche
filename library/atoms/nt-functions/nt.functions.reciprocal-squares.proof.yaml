@@ -1,0 +1,52 @@
+id: nt.functions.reciprocal-squares.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: Multiplying the two sums
+gist: In the product of the two partial sums everything cancels except the first term and a small rest.
+body: |-
+  *The idea*
+
+  Convolution of functions becomes multiplication of such series: the product of the terms for $d$ and $m$ contains $\frac1{(dm)^2}$, so terms with the same product $k=dm$ can be collected. Since the divisor sums of $\mu$ vanish for $k>1$, only $k=1$ remains.
+
+  *The argument*
+
+  *Step 1.* Statement (a) holds, and the series in (b) converges absolutely. For $n\ge2$ we have $\frac1{n^2}\le\frac1{n(n-1)}=\frac1{n-1}-\frac1n$. Adding from $n=N+1$ to $n=M$ gives $\sum_{n=N+1}^M\frac1{n^2}\le\frac1N-\frac1M\le\frac1N$. So the partial sums are bounded and the series converges, with the stated bound for the tail. For $N=1$ this gives $Z\le1+1$. The first two terms give $Z>1$. Since $|\mu(d)|\le1$, the series in (b) converges absolutely.
+
+  *Step 2.* For every integer $N\ge1$ and $M=N^2$,
+  $$\Bigl|\sum_{d\le M}\frac{\mu(d)}{d^2}\cdot\sum_{m\le M}\frac1{m^2}-1\Bigr|\le\frac4N.$$
+  The product is the sum of $\frac{\mu(d)}{(dm)^2}$ over all pairs with $d,m\le M$. Take first the pairs with $dm\le M$. For fixed $k=dm\le M$ they contribute $\frac1{k^2}\sum_{d\mid k}\mu(d)$. By [[nt.functions.mobius-sum]] this is $1$ for $k=1$ and $0$ for $k>1$. In the other pairs $dm>N^2$, so $d>N$ or $m>N$. The absolute values of the terms with $d>N$ add up to at most $\sum_{d>N}\frac1{d^2}\cdot Z\le\frac2N$ by the first step. The same bound holds for the terms with $m>N$.
+
+  *Step 3.* The sum of the series in (b) is $\frac1Z$. Let $S$ be this sum. As $N$ grows, the product in the second step tends to $SZ$, and the right side tends to $0$. So $SZ=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.reciprocal-squares
+requires:
+- atom: nt.functions.reciprocal-squares
+  capability: read
+  reason: Know the two series.
+- atom: nt.functions.mobius-sum
+  capability: apply
+  reason: See the terms with the same product cancel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (a) holds, and the series in (b) converges absolutely.
+  title: Bound the tails
+- id: s2
+  output: For every integer $N\ge1$ and $M=N^2$,
+  title: Multiply two partial sums
+  after:
+  - s1
+- id: s3
+  output: The sum of the series in (b) is $\frac1Z$.
+  title: Pass to the limit
+  after:
+  - s1
+  - s2

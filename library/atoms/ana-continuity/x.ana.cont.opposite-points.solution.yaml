@@ -1,0 +1,42 @@
+id: x.ana.cont.opposite-points.solution
+kind: solution
+cluster: ana-continuity
+status: draft
+title: Half a turn changes the sign
+gist: A difference that is reversed by a rotation must vanish somewhere on the way.
+body: |-
+  *The answer*
+
+  In both cases consider the difference of the two quantities. A rotation reverses its sign.
+
+  *The argument*
+
+  *Step 1.* There is $x$ with $f(x)=f(x+\pi)$. Let $g(x)=f(x+\pi)-f(x)$. Then $g(x+\pi)=f(x+2\pi)-f(x+\pi)=-g(x)$. So $g(0)$ and $g(\pi)$ have different signs or are both $0$. By [[ana.cont.intermediate]] $g$ has a zero in $[0,\pi]$.
+
+  *Step 2.* There is $x$ with $f(x)+f(x+\pi)=f(x+\frac\pi2)+f(x+\frac{3\pi}2)$. Let $h(x)$ be the left side minus the right side. A turn by $\frac\pi2$ exchanges the two pairs of corners, so $h(x+\frac\pi2)=-h(x)$. As in the first step $h$ has a zero in $[0,\frac\pi2]$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.ana.cont.opposite-points
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Find a zero of the difference.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $x$ with $f(x)=f(x+\pi)$.
+  title: Opposite points
+- id: s2
+  output: There is $x$ with $f(x)+f(x+\pi)=f(x+\frac\pi2)+f(x+\frac{3\pi}2)$.
+  title: Squares
+hypotheses:
+- hypothesis: $f$ is continuous and has the period $2\pi$.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,68 @@
+id: x.nt.functions.irreducible-in-every-degree.solution
+kind: solution
+cluster: nt-functions
+status: draft
+title: Proper divisors are at most half
+gist: The smaller divisors contribute at most a geometric sum that ends at half the degree.
+body: |-
+  *The answer*
+
+  (c) The probability is about $\frac1n$. Its quotient by $\frac1n$ tends to $1$ as $n$ grows. Parts (a) and (b) are proved in the argument.
+
+  *The argument*
+
+  *Step 1.* For every $n\ge1$, $\ q^n-2q^{\lfloor n/2\rfloor}<nN_n\le q^n$. All summands in $\sum_{d\mid n}dN_d=q^n$ are at least $0$ [[nt.functions.irreducible-count]]. So $dN_d\le q^d$ for every $d\ge1$, which is the upper bound. A divisor $d<n$ of $n$ is at most $\frac n2$. With $k=\lfloor\frac n2\rfloor$ the summands with $d<n$ add up to at most
+  $$q+q^2+\cdots+q^k=\frac{q^{k+1}-q}{q-1}<\frac q{q-1}\,q^k\le2q^k,$$
+  because $q\ge2$. For $k=0$ the sum is empty and the bound $0<2$ holds as well. Subtracting from $q^n$ gives the lower bound.
+
+  *Step 2.* For every $n\ge1$ we have $N_n\ge1$. Since $n-\lfloor\frac n2\rfloor\ge1$ and $q\ge2$, $\ q^n\ge2q^{\lfloor n/2\rfloor}$. By the first step $nN_n>0$.
+
+  *Step 3.* The probability $\frac{N_n}{q^n}$ satisfies $\frac1n\bigl(1-2q^{-n/2}\bigr)\le\frac{N_n}{q^n}\le\frac1n$. Divide the first step by $nq^n$ and use $\lfloor\frac n2\rfloor\le\frac n2$. As $n$ grows, $2q^{-n/2}$ tends to $0$. So $n\cdot\frac{N_n}{q^n}$ tends to $1$. $\blacksquare$
+
+  *Remarks*
+
+  If $P$ is irreducible of degree $n$, then $F[X]/(P)$ is a field with $q^n$ elements. So (b), together with the third proof of the formula [[nt.functions.irreducible-count.proof-count-the-factors-of-all-polynomials]], shows that fields with $q^n$ elements exist, and it does not use an algebraic closure.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.functions.irreducible-in-every-degree
+requires:
+- atom: nt.functions.irreducible-count
+  capability: apply
+  reason: Compare the summand for $d=n$ with all the others.
+relations:
+- relation: illuminates
+  target: nt.functions.irreducible-count.proof-count-the-factors-of-all-polynomials
+  reason: With that proof the count yields the existence of finite fields.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $n\ge1$, $\ q^n-2q^{\lfloor n/2\rfloor}<nN_n\le q^n$.
+  title: The two bounds
+- id: s2
+  output: For every $n\ge1$ we have $N_n\ge1$.
+  title: Every degree occurs
+  after:
+  - s1
+- id: s3
+  output: The probability $\frac{N_n}{q^n}$ satisfies $\frac1n\bigl(1-2q^{-n/2}\bigr)\le\frac{N_n}{q^n}\le\frac1n$.
+  title: The probability
+  after:
+  - s1
+hypotheses:
+- hypothesis: $F$ is a field with $q$ elements.
+  used_in:
+  - s1
+  - s2
+  note: Only $q\ge2$ is used, apart from the formula.
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,46 @@
+id: nt.functions.eg-divisor-average
+kind: example
+cluster: nt-functions
+status: draft
+title: Counting divisors up to ten and up to one hundred
+gist: The hyperbola needs three terms where the plain sum needs ten.
+body: |-
+  Write $D(x)$ for the sum of $\tau(n)$ over $n\le x$.
+
+  *Up to ten*
+
+  The numbers $\tau(1),\ldots,\tau(10)$ are $1,2,2,3,2,4,2,4,3,4$, with sum $27$. Counting multiples gives
+  $$D(10)=10+5+3+2+2+1+1+1+1+1=27.$$
+  With the hyperbola the terms for $a\le\sqrt{10}$, that is $a=1,2,3$, are enough: $2(10+5+3)-3^2=27$.
+
+  *Up to one hundred*
+
+  The ten terms $\lfloor\frac{100}a\rfloor$ for $a\le10$ are $100,50,33,25,20,16,14,12,11,10$. Their sum is $291$, so
+  $$D(100)=2\cdot291-10^2=482.$$
+  A number up to $100$ has $4.82$ divisors on average.
+
+  *The approximations*
+
+  For $x=100$ we have $x\ln x\approx460.5$ and $(2\gamma-1)x\approx15.4$. The first term alone misses $482$ by about $21.5$, and both terms together miss it by about $6.0$. The theorem allows an error of $60$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.divisor-average
+  capability: apply
+  reason: Compute $D(10)$ from the multiples.
+- atom: nt.functions.divisor-average-hyperbola.proof
+  capability: apply
+  reason: Compute the same sums from the terms up to the square root.
+relations:
+- relation: illuminates
+  target: nt.functions.divisor-average-hyperbola
+  reason: It compares the exact sum with the two main terms.
+parts:
+- id: up-to-ten
+  title: Up to ten
+- id: up-to-one-hundred
+  title: Up to one hundred
+- id: the-approximations
+  title: The approximations

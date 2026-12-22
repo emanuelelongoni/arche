@@ -1,0 +1,26 @@
+id: ana.cont.false-uniform-open.witness
+kind: witness
+cluster: ana-continuity
+status: draft
+title: A graph that becomes steeper and steeper
+gist: Near zero the inverse changes by one while its argument hardly changes.
+body: |-
+  Let $f(x)=\frac1x$. It is continuous on $(0,1]$. For $n\ge1$ take $x=\frac1n$ and $y=\frac1{n+1}$. Then
+  $$|x-y|=\frac1{n(n+1)}<\frac1n,\qquad|f(x)-f(y)|=1.$$
+  So for $\varepsilon=1$ no $\delta>0$ is good enough.
+
+  *What is true*
+
+  On a closed bounded interval the claim holds [[ana.cont.uniform]]. For a function on $(0,1]$ uniform continuity is a real condition. It holds exactly if the function has a limit at $0$, so that it can be extended to a continuous function on $[0,1]$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.cont.false-uniform-open
+requires:
+- atom: ana.cont.false-uniform-open
+  capability: read
+  reason: Test the claim on the function one over x.
+parts:
+- id: what-is-true
+  title: What is true

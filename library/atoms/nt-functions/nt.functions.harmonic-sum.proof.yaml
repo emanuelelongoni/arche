@@ -1,0 +1,69 @@
+id: nt.functions.harmonic-sum.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: Two sequences that close in on each other
+gist: Measuring the logarithm at n and at n plus one gives a falling and a rising sequence with a common limit.
+body: |-
+  *The idea*
+
+  From $n$ to $n+1$ the logarithm grows by a little more than $\frac1{n+1}$ and a little less than $\frac1n$. So $H(n)-\ln n$ falls and $H(n)-\ln(n+1)$ rises. The two differ by less than $\frac1n$, and Euler's constant lies between them.
+
+  *The argument*
+
+  For integers $n\ge1$ put $a_n=H(n)-\ln n$ and $b_n=H(n)-\ln(n+1)$.
+
+  *Step 1.* For every $n\ge1$, $\ \frac1{n+1}\le\ln\frac{n+1}n\le\frac1n$. We use $1+t\le e^t$ from [[ana.ineq.exponential-tangent]]. With $t=\frac1n$ it gives $\frac{n+1}n\le e^{1/n}$. With $t=-\frac1{n+1}$ it gives $\frac n{n+1}\le e^{-1/(n+1)}$. Taking logarithms gives the two bounds.
+
+  *Step 2.* The sequence $a_n$ is decreasing, $b_n$ is increasing, and $b_m\le a_n$ for all $m,n\ge1$. By the first step $a_{n+1}-a_n=\frac1{n+1}-\ln\frac{n+1}n\le0$ and $b_{n+1}-b_n=\frac1{n+1}-\ln\frac{n+2}{n+1}\ge0$. Also $b_n\le a_n$, because $\ln n\le\ln(n+1)$. With $k=\max(m,n)$ we get $b_m\le b_k\le a_k\le a_n$.
+
+  *Step 3.* Statement (a) holds. Let $n$ be the integer with $n\le x<n+1$, so $H(x)=H(n)$ and $\ln n\le\ln x\le\ln(n+1)$. Hence $b_n\le H(x)-\ln x\le a_n$. Here $a_n\le a_1=1$, and $b_n\ge b_1=1-\ln2\ge0$ by the first step.
+
+  *Step 4.* The number $\gamma=\sup_mb_m$ satisfies the inequality in (b). By the second step it exists, and $b_n\le\gamma\le a_n$ for every $n$. Let $n\le x<n+1$ again. Both $H(x)-\ln x$ and $\gamma$ lie between $b_n$ and $a_n$. So their distance is at most $a_n-b_n=\ln\frac{n+1}n\le\frac1n$. Since $x<n+1\le2n$, this is at most $\frac2x$.
+
+  *Step 5.* No other number satisfies the inequality in (b). If $\gamma$ and $\gamma'$ both do, then $|\gamma-\gamma'|\le\frac4x$ for every $x\ge1$, so $\gamma=\gamma'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.harmonic-sum
+requires:
+- atom: nt.functions.harmonic-sum
+  capability: read
+  reason: Know the function $H(x)$ and the two claims.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Bound the logarithm of a quotient of neighbouring integers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $n\ge1$, $\ \frac1{n+1}\le\ln\frac{n+1}n\le\frac1n$.
+  title: Bound the growth of the logarithm
+- id: s2
+  output: The sequence $a_n$ is decreasing, $b_n$ is increasing, and $b_m\le a_n$ for all $m,n\ge1$.
+  title: One sequence falls and one rises
+  after:
+  - s1
+- id: s3
+  output: Statement (a) holds.
+  title: The simple bounds
+  after:
+  - s2
+- id: s4
+  output: The number $\gamma=\sup_mb_m$ satisfies the inequality in (b).
+  title: Define the constant
+  after:
+  - s1
+  - s2
+- id: s5
+  output: No other number satisfies the inequality in (b).
+  title: The constant is unique
+hypotheses:
+- hypothesis: $x\ge1$.
+  used_in:
+  - s3
+  - s4

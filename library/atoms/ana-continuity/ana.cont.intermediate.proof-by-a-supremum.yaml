@@ -1,0 +1,50 @@
+id: ana.cont.intermediate.proof-by-a-supremum
+kind: proof
+cluster: ana-continuity
+status: draft
+title: The last point below the value
+gist: Take the least upper bound of the points where the function is still at most the value.
+body: |-
+  *The idea*
+
+  Suppose $f(a)\le c\le f(b)$. Look at the last point up to which values of at most $c$ occur. There the function is neither above $c$ nor below it, since it would stay so nearby.
+
+  *The argument*
+
+  We may assume $f(a)\le c\le f(b)$; otherwise consider $-f$ and $-c$. The set $S=\{x\in[a,b]:f(x)\le c\}$ contains $a$ and is bounded. Let $s=\sup S$, so $s\in[a,b]$.
+
+  *Step 1.* We have $f(s)\le c$. If $f(s)>c$, there is $\delta>0$ with $f(y)>c$ for all $y\in[a,b]$ with $|y-s|<\delta$. So no element of $S$ is larger than $s-\delta$, and $s$ would not be the least upper bound.
+
+  *Step 2.* We have $f(s)\ge c$. If $f(s)<c$, then $s\ne b$, and there is $\delta>0$ with $f(y)<c$ for all $y\in[a,b]$ with $|y-s|<\delta$. Some of these $y$ are larger than $s$ and lie in $S$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.cont.intermediate
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: Take the least upper bound of the points with small values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $f(s)\le c$.
+  title: The value is not larger than c
+- id: s2
+  output: We have $f(s)\ge c$.
+  title: The value is not smaller than c
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f(a)\le c\le f(b)$.
+  used_in:
+  - s1
+  - s2

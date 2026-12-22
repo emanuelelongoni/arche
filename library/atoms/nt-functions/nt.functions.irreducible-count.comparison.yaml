@@ -1,0 +1,31 @@
+id: nt.functions.irreducible-count.comparison
+kind: comparison
+cluster: nt-functions
+status: draft
+title: Three counts of irreducible polynomials
+gist: One proof factors a single polynomial, one sorts the elements of a field, and one uses nothing but unique
+  factorisation.
+body: |-
+  All three proofs reach $\sum_{d\mid n}dN_d=q^n$ and end with Möbius inversion. They read the number $q^n$ in three ways.
+
+  *A degree.* In [[nt.functions.irreducible-count.proof-factor-one-polynomial]] $q^n$ is the degree of $X^{q^n}-X$. The proof gives more than a number. It names a polynomial whose factors are the irreducible polynomials of the degrees dividing $n$. This is used to test whether a given polynomial is irreducible. The proof does not suppose that a field with $q^n$ elements exists.
+
+  *The size of a field.* In [[nt.functions.irreducible-count.proof-orbits-of-roots]] $q^n$ is the number of elements of a field. The factor $d$ in $dN_d$ becomes visible as the number of elements in an orbit. The proof shows which elements belong together, and it is the beginning of Galois theory for finite fields. It needs an algebraic closure and the fields inside it.
+
+  *A number of polynomials.* In [[nt.functions.irreducible-count.proof-count-the-factors-of-all-polynomials]] $q^n$ is the number of monic polynomials of degree $n$. No other field appears. The proof uses only that factorisation is unique and that there are $q^n$ objects of each degree. The same count works wherever these two facts hold. It does not tell what the irreducible polynomials are. It is close to the way in which the primes themselves are counted, where the logarithm takes the place of the degree [[nt.functions.mertens-first.proof]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.functions.irreducible-count.proof-factor-one-polynomial
+- nt.functions.irreducible-count.proof-orbits-of-roots
+- nt.functions.irreducible-count.proof-count-the-factors-of-all-polynomials
+requires:
+- atom: nt.functions.irreducible-count
+  capability: read
+  reason: Know the formula for the number of irreducible polynomials.
+relations:
+- relation: illuminates
+  target: nt.functions.mertens-first.proof
+  reason: It compares degrees of polynomials with logarithms of primes.

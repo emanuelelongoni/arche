@@ -1,0 +1,54 @@
+id: nt.functions.mobius-sum.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: Pairing divisors by one prime
+gist: Multiplying by a fixed prime divisor matches the divisors with a positive sign to those with a negative one.
+body: |-
+  *The idea*
+
+  Fix a prime $p$ that divides $n$. A squarefree divisor either contains $p$ or not. Putting $p$ in or taking it out changes the number of primes by one, so it changes the sign.
+
+  *The argument*
+
+  *Step 1.* For $n=1$ the sum is $1$. The only divisor is $1$, and $\mu(1)=1$.
+
+  Now let $n>1$, and let $p$ be a prime divisor of $n$ [[nt.primes.prime-divisor]].
+
+  *Step 2.* The map $d\mapsto pd$ is a bijection from the squarefree divisors of $n$ that $p$ does not divide to the squarefree divisors of $n$ that $p$ divides. Let $d$ be a squarefree divisor of $n$ with $p\nmid d$. Then $p$ and $d$ have no common factor and both divide $n$, so $pd$ divides $n$. The primes in $pd$ are $p$ and the primes in $d$, and they are distinct. Conversely, a squarefree divisor $e$ with $p\mid e$ contains $p$ once, so $\frac ep$ is a squarefree divisor that $p$ does not divide.
+
+  *Step 3.* For $n>1$ the sum is $0$. Divisors that are not squarefree contribute $0$. The others form the pairs $d,\ pd$ of the second step. The number $pd$ has one prime more than $d$, so $\mu(pd)=-\mu(d)$, and each pair contributes $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.mobius-sum
+requires:
+- atom: nt.functions.mobius-sum
+  capability: read
+  reason: Know what the sum should be.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Choose a prime divisor of $n$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n=1$ the sum is $1$.
+  title: The case one
+- id: s2
+  output: The map $d\mapsto pd$ is a bijection from the squarefree divisors of $n$ that $p$ does not divide to the
+    squarefree divisors of $n$ that $p$ divides.
+  title: Form pairs of divisors
+- id: s3
+  output: For $n>1$ the sum is $0$.
+  title: Each pair cancels
+  after:
+  - s2
+hypotheses:
+- hypothesis: $n>1$, for the value $0$.
+  used_in:
+  - s2

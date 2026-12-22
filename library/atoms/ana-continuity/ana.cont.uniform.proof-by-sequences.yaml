@@ -1,0 +1,49 @@
+id: ana.cont.uniform.proof-by-sequences
+kind: proof
+cluster: ana-continuity
+status: draft
+title: Two points that come together
+gist: If uniformity failed, two sequences would approach the same point while their values stayed apart.
+body: |-
+  *The idea*
+
+  A failure of uniform continuity gives pairs of points that are closer and closer together, with values that keep a distance. Near a limit point of these pairs the function is not continuous.
+
+  *The argument*
+
+  Suppose $f$ is not uniformly continuous.
+
+  *Step 1.* There are $\varepsilon>0$ and points $x_n,y_n\in[a,b]$ with $|x_n-y_n|<\frac1n$ and $|f(x_n)-f(y_n)|\ge\varepsilon$ for all $n\ge1$. For some $\varepsilon$ no $\delta$ has the required property. Take a pair that shows this for $\delta=\frac1n$.
+
+  *Step 2.* This contradicts the continuity of $f$. By [[ana.line.bolzano-weierstrass]] a subsequence $x_{n_k}$ converges to some $x\in[a,b]$. Then $y_{n_k}$ converges to $x$ as well. So $f(x_{n_k})$ and $f(y_{n_k})$ both converge to $f(x)$, and their difference tends to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.cont.uniform
+requires:
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Choose a convergent subsequence of points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $\varepsilon>0$ and points $x_n,y_n\in[a,b]$ with $|x_n-y_n|<\frac1n$ and $|f(x_n)-f(y_n)|\ge\varepsilon$
+    for all $n\ge1$.
+  title: Pairs of points
+- id: s2
+  output: This contradicts the continuity of $f$.
+  title: Both converge to one point
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s2
+- hypothesis: The interval is closed and bounded.
+  used_in:
+  - s2

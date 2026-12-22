@@ -1,0 +1,17 @@
+id: nt.functions.liouville-square
+kind: statement
+cluster: nt-functions
+status: draft
+title: A sum of signs that detects squares
+gist: Counting prime factors with repetition gives signs whose divisor sums are zero except at squares.
+body: |-
+  For an integer $n\ge1$ let $\Omega(n)$ be the number of prime factors of $n$, each counted as often as it occurs. So $\Omega(1)=0$ and $\Omega(12)=3$. The *Liouville function* is $\lambda(n)=(-1)^{\Omega(n)}$. Then
+  $$\sum_{d\mid n}\lambda(d)=\begin{cases}1&\text{if }n\text{ is the square of an integer},\\0&\text{otherwise.}\end{cases}$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+relations:
+- relation: same-idea-as
+  target: nt.functions.mobius-sum
+  reason: There too the signs over the divisors cancel, except at a small set of numbers.

@@ -1,0 +1,82 @@
+id: nt.functions.irreducible-count.proof-count-the-factors-of-all-polynomials
+kind: proof
+cluster: nt-functions
+status: draft
+title: Counting the factors of all polynomials
+gist: Unique factorisation alone determines how many irreducible polynomials there must be.
+body: |-
+  *The idea*
+
+  There are $q^n$ monic polynomials of degree $n$. Each is a product of irreducible ones in exactly one way. So the irreducible polynomials must be exactly numerous enough to build $q^n$ products of degree $n$, for every $n$. Adding up the degrees of all factors turns this into an equation.
+
+  *The argument*
+
+  For $n\ge0$ there are $q^n$ monic polynomials of degree $n$ in $F[X]$, since the $n$ lower coefficients are arbitrary. For $m\ge1$ put $s_m=\sum_{d\mid m}d\,N_d$. We have to show $s_n=q^n$.
+
+  *Step 1.* Let $P$ be monic of degree $d\ge1$ and let $j\ge1$. The number of monic polynomials of degree $n$ that $P^j$ divides is $q^{n-jd}$ if $jd\le n$, and $0$ if $jd>n$. The multiples are the products $P^jA$ with $A$ monic of degree $n-jd$, and $A$ is determined by the product.
+
+  *Step 2.* For every $n\ge1$, $\ n\,q^n=\sum_{m=1}^ns_m\,q^{n-m}$. For a monic polynomial $f$ of degree $n$ and a monic irreducible $P$, let $v_P(f)$ be the exponent of $P$ in the factorisation of $f$ [[ring.content.inheritance]]. The degrees of the factors add up to $n=\sum_Pv_P(f)\deg P$. Add this over all $q^n$ polynomials $f$. The left side becomes $n\,q^n$. The exponent $v_P(f)$ is the number of integers $j\ge1$ for which $P^j$ divides $f$. So by the first step the right side becomes the sum of $\deg P\cdot q^{n-j\deg P}$ over all pairs $(P,j)$ with $j\deg P\le n$. Collect the pairs with $j\deg P=m$. For each divisor $d$ of $m$ there are $N_d$ polynomials $P$ of degree $d$, with $j=\frac md$. They contribute $s_m\,q^{n-m}$.
+
+  *Step 3.* Formula (a) holds. For $n=1$ the second step says $q=s_1$. For $n\ge2$ multiply the formula for $n-1$ by $q$ and subtract it from the formula for $n$. All terms with $m<n$ cancel, and
+  $$s_n=n\,q^n-(n-1)\,q^n=q^n.$$
+
+  *Step 4.* Formula (b) holds. The function $n\mapsto nN_n$ has the divisor sums $q^n$, so [[nt.functions.mobius]] gives $nN_n=\sum_{d\mid n}\mu(d)q^{n/d}$. Divide by $n$. $\blacksquare$
+
+  *Remarks*
+
+  In the language of power series, unique factorisation says $\sum_nq^nT^n=\prod_{d\ge1}(1-T^d)^{-N_d}$. This is the counterpart for polynomials of Euler's product over the primes. Taking the logarithmic derivative of both sides gives the equation in the second step. The proof reaches it by a count and needs no infinite product.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.irreducible-count
+requires:
+- atom: nt.functions.irreducible-count
+  capability: read
+  reason: Know which numbers are to be found.
+- atom: nt.functions.mobius
+  capability: apply
+  reason: Pass from the sum over divisors to a formula for $N_n$.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Write each monic polynomial in one way as a product of irreducible ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $P$ be monic of degree $d\ge1$ and let $j\ge1$.
+  title: Count the multiples of a polynomial
+- id: s2
+  output: For every $n\ge1$, $\ n\,q^n=\sum_{m=1}^ns_m\,q^{n-m}$.
+  title: Count all factors with their degrees
+  after:
+  - s1
+- id: s3
+  output: Formula (a) holds.
+  title: Compare two neighbouring degrees
+  after:
+  - s2
+- id: s4
+  output: Formula (b) holds.
+  title: Invert the sum
+  after:
+  - s3
+hypotheses:
+- hypothesis: $F$ is finite with $q$ elements.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $F$ is a field.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.count-two-ways
+  citation: Add up the degrees of all factors of all monic polynomials of degree $n$ in two ways.
+  span:
+  - s2

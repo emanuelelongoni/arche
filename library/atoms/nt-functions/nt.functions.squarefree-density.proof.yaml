@@ -1,0 +1,56 @@
+id: nt.functions.squarefree-density.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: Sieving by squares
+gist: The Möbius function removes the multiples of squares and corrects for those that are removed twice.
+body: |-
+  *The idea*
+
+  Every number is a square times a squarefree number. So $n$ is squarefree if the largest square dividing it is $1$. The Möbius function gives a sum that is $1$ in this case and $0$ in all others. After an exchange of sums only multiples of $d^2$ have to be counted.
+
+  *The argument*
+
+  *Step 1.* For every $n\ge1$ the sum $\sum_{d^2\mid n}\mu(d)$ is $1$ if $n$ is squarefree and $0$ otherwise. Let $m^2$ be the largest square that divides $n$. Then $d^2\mid n$ holds exactly if $d\mid m$. To see this, let $k$ be the exponent of a prime $p$ in $n$. The exponent of $p$ in $m$ is the largest integer that is at most $\frac k2$, and $d^2\mid n$ says that the exponent of $p$ in $d$ is at most $\frac k2$, for every $p$. So the sum is $\sum_{d\mid m}\mu(d)$. By [[nt.functions.mobius-sum]] it is $1$ if $m=1$ and $0$ otherwise. And $m=1$ means that $n$ is squarefree.
+
+  *Step 2.* Statement (a) holds. Add the sums of the first step over all $n\le x$, and count for each $d$ the multiples of $d^2$ up to $x$. There are $\lfloor\frac x{d^2}\rfloor$ of them, and none if $d>\sqrt x$.
+
+  *Step 3.* Statement (b) holds. Put $N=\lfloor\sqrt x\rfloor\ge1$. Replacing $\lfloor\frac x{d^2}\rfloor$ by $\frac x{d^2}$ changes each of the $N$ terms by at most $1$. So $Q(x)$ differs from $x\sum_{d\le N}\frac{\mu(d)}{d^2}$ by at most $N\le\sqrt x$. By [[nt.functions.reciprocal-squares]] the whole series has the sum $\frac1Z$, and the terms with $d>N$ add up to at most $\frac1N$ in absolute value. Since $\sqrt x<N+1\le2N$, we have $\frac xN\le2\sqrt x$. The total error is at most $3\sqrt x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.squarefree-density
+requires:
+- atom: nt.functions.squarefree-density
+  capability: read
+  reason: Know the counting function $Q(x)$.
+- atom: nt.functions.mobius-sum
+  capability: apply
+  reason: Turn the condition of being squarefree into a sum.
+- atom: nt.functions.reciprocal-squares
+  capability: apply
+  reason: Replace a finite sum by $\frac1Z$ and bound the rest.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $n\ge1$ the sum $\sum_{d^2\mid n}\mu(d)$ is $1$ if $n$ is squarefree and $0$ otherwise.
+  title: A sum that recognises squarefree numbers
+- id: s2
+  output: Statement (a) holds.
+  title: Exchange the sums
+  after:
+  - s1
+- id: s3
+  output: Statement (b) holds.
+  title: Remove the rounding
+  after:
+  - s2
+hypotheses:
+- hypothesis: $x\ge1$.
+  used_in:
+  - s3

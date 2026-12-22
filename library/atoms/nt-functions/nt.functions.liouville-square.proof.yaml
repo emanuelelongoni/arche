@@ -1,0 +1,55 @@
+id: nt.functions.liouville-square.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: One prime at a time
+gist: For a prime power the signs alternate, so the sum depends only on whether the exponent is even.
+body: |-
+  *The idea*
+
+  Along the powers $1,p,p^2,\ldots$ the signs of $\lambda$ alternate. A sum of alternating signs that starts with $1$ is $1$ or $0$. The product over all primes of $n$ is $1$ only if no factor is $0$.
+
+  *The argument*
+
+  Let $s(n)=\sum_{d\mid n}\lambda(d)$.
+
+  *Step 1.* The function $s$ is multiplicative. We have $\Omega(mn)=\Omega(m)+\Omega(n)$ for all $m,n\ge1$, so $\lambda(mn)=\lambda(m)\lambda(n)$, and $\lambda(1)=1$. In particular $\lambda$ is multiplicative. Since $s=\lambda*\mathbf 1$, [[nt.functions.multiplicative]] applies.
+
+  *Step 2.* For a prime $p$ and $k\ge0$, $s(p^k)$ is $1$ if $k$ is even and $0$ if $k$ is odd. The divisors of $p^k$ are the powers $p^j$ with $0\le j\le k$, and $\lambda(p^j)=(-1)^j$. The sum $1-1+1-\cdots$ with $k+1$ terms has the stated value.
+
+  *Step 3.* The number $s(n)$ is $1$ if $n$ is a square and $0$ otherwise. Let $n=p_1^{k_1}\cdots p_r^{k_r}$ with distinct primes. By the first step $s(n)$ is the product of the $s(p_i^{k_i})$. By the second step it is $1$ if all $k_i$ are even and $0$ otherwise. By unique factorisation all $k_i$ are even exactly if $n$ is a square. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.liouville-square
+requires:
+- atom: nt.functions.liouville-square
+  capability: read
+  reason: Know the signs $\lambda(d)$.
+- atom: nt.functions.multiplicative
+  capability: apply
+  reason: Reduce the divisor sum to prime powers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $s$ is multiplicative.
+  title: The sum is multiplicative
+- id: s2
+  output: For a prime $p$ and $k\ge0$, $s(p^k)$ is $1$ if $k$ is even and $0$ if $k$ is odd.
+  title: Prime powers
+- id: s3
+  output: The number $s(n)$ is $1$ if $n$ is a square and $0$ otherwise.
+  title: All numbers
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+  - s3

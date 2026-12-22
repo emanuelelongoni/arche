@@ -1,0 +1,18 @@
+id: nt.functions.mertens-first
+kind: statement
+cluster: nt-functions
+status: draft
+title: The first theorem of Mertens
+gist: With the weight ln p over p, the primes add up to a logarithm with a bounded error.
+body: |-
+  For every real number $x\ge1$,
+  $$\Bigl|\sum_{p\le x}\frac{\ln p}p-\ln x\Bigr|\le4,$$
+  where the sum is over the primes $p\le x$. For $x<2$ the sum is empty.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: nt.primes.infinite
+  reason: A finite set of primes would have a bounded sum.

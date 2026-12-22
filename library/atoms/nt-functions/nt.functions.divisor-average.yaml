@@ -1,0 +1,22 @@
+id: nt.functions.divisor-average
+kind: statement
+cluster: nt-functions
+status: draft
+title: The average number of divisors
+gist: A number of size x has about ln x divisors on average.
+body: |-
+  For a real number $x\ge1$ let $D(x)=\sum_{n\le x}\tau(n)$, the sum over the integers $n$ with $1\le n\le x$.
+
+  (a) $\displaystyle D(x)=\sum_{d\le x}\Bigl\lfloor\frac xd\Bigr\rfloor$.
+
+  (b) $\bigl|D(x)-x\ln x\bigr|\le x$.
+
+  So the mean value $\frac{D(x)}x$ differs from $\ln x$ by at most $1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.divisor-functions
+  capability: read
+  reason: Know that $\tau(n)$ is the number of divisors of $n$.

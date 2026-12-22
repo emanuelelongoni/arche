@@ -1,0 +1,63 @@
+id: nt.functions.divisor-average-hyperbola.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: Points under a hyperbola
+gist: Of the two factors of a number up to x, one is at most the square root of x.
+body: |-
+  *The idea*
+
+  The sum of $\tau(n)$ for $n\le x$ counts the points $(a,b)$ with positive integer coordinates and $ab\le x$. In a sum over all $a\le x$ the rounding costs up to $x$ in total, because there are so many columns. The region is symmetric, and each of its points has $a\le\sqrt x$ or $b\le\sqrt x$. So about $\sqrt x$ columns and $\sqrt x$ rows are enough, and the rounding costs only a multiple of $\sqrt x$.
+
+  *The argument*
+
+  Put $y=\sqrt x$, so $y\ge1$, and $D=\sum_{n\le x}\tau(n)$.
+
+  *Step 1.* We have $D=2\sum_{a\le y}\bigl\lfloor\frac xa\bigr\rfloor-\lfloor y\rfloor^2$. The number $\tau(n)$ counts the pairs $(a,b)$ with $ab=n$. So $D$ is the number of pairs of positive integers with $ab\le x$. If $a>y$ and $b>y$, then $ab>x$. So each pair counted has $a\le y$ or $b\le y$. The pairs with $a\le y$ number $\sum_{a\le y}\lfloor\frac xa\rfloor$, and by symmetry so do those with $b\le y$. The pairs with $a\le y$ and $b\le y$ were counted twice. They all satisfy $ab\le x$, and there are $\lfloor y\rfloor^2$ of them.
+
+  *Step 2.* There is a real number $r$ with $|r|\le2y$ and $D=2xH(y)-x+r$, where $H(y)=\sum_{a\le y}\frac1a$. Removing the brackets in $\lfloor\frac xa\rfloor$ increases each of the at most $y$ terms by a number between $0$ and $1$. So $2\sum_{a\le y}\lfloor\frac xa\rfloor=2xH(y)-r_1$ with $0\le r_1\le2y$. Since $y-1<\lfloor y\rfloor\le y$, we have $\lfloor y\rfloor^2=y^2-r_2$ with $0\le r_2\le y^2-(y-1)^2\le2y$. Here $y^2=x$. So $r=r_2-r_1$ lies between $-2y$ and $2y$.
+
+  *Step 3.* The number $D$ differs from $x\ln x+(2\gamma-1)x$ by at most $6y$. By [[nt.functions.harmonic-sum]] $H(y)=\ln y+\gamma+s$ with $|s|\le\frac2y$. Moreover $2\ln y=\ln x$. So
+  $$D=x\ln x+2\gamma x-x+2xs+r.$$
+  Here $|2xs|\le\frac{4x}y=4y$ and $|r|\le2y$. $\blacksquare$
+
+  *Remarks*
+
+  The exponent $\frac12$ of the error is not the best possible. The proof does not decide how small the error can be made. This question is known as Dirichlet's divisor problem.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.divisor-average-hyperbola
+requires:
+- atom: nt.functions.divisor-average-hyperbola
+  capability: read
+  reason: Know the main terms and the size of the error.
+- atom: nt.functions.harmonic-sum
+  capability: apply
+  reason: Replace a harmonic sum up to $\sqrt x$ by a logarithm and $\gamma$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $D=2\sum_{a\le y}\bigl\lfloor\frac xa\bigr\rfloor-\lfloor y\rfloor^2$.
+  title: Cut the region at the square root
+- id: s2
+  output: There is a real number $r$ with $|r|\le2y$ and $D=2xH(y)-x+r$, where $H(y)=\sum_{a\le y}\frac1a$.
+  title: Remove the rounding
+  after:
+  - s1
+- id: s3
+  output: The number $D$ differs from $x\ln x+(2\gamma-1)x$ by at most $6y$.
+  title: Insert the logarithm
+  after:
+  - s2
+hypotheses:
+- hypothesis: $x\ge1$.
+  used_in:
+  - s3

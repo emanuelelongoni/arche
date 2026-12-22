@@ -1,0 +1,67 @@
+id: nt.functions.mobius.proof-exchange-the-sums
+kind: proof
+cluster: nt-functions
+status: draft
+title: Exchanging the order of two sums
+gist: After the exchange each value of f is multiplied by a sum of signs, and only one of these sums is not zero.
+body: |-
+  *The idea*
+
+  Put one formula into the other. The result is a sum over pairs of numbers, one dividing the other. Sum over the larger one first.
+
+  *The argument*
+
+  *Step 1.* For $e\mid n$, both $\sum_{e\mid d\mid n}\mu\bigl(\frac nd\bigr)$ and $\sum_{e\mid d\mid n}\mu\bigl(\frac de\bigr)$ are $1$ if $e=n$ and $0$ otherwise. The sums run over the $d$ with $e\mid d$ and $d\mid n$. Put $m=\frac ne$. The numbers $\frac nd$ run once through the divisors of $m$, and so do the numbers $\frac de$. So both sums are $\sum_{k\mid m}\mu(k)$, which is $1$ for $m=1$ and $0$ for $m>1$ [[nt.functions.mobius-sum]].
+
+  *Step 2.* Condition (a) implies condition (b). Insert (a) in the right side of (b), and sum over $d$ first:
+  $$\sum_{d\mid n}\mu\Bigl(\frac nd\Bigr)\sum_{e\mid d}f(e)=\sum_{e\mid n}f(e)\sum_{e\mid d\mid n}\mu\Bigl(\frac nd\Bigr)=f(n).$$
+  By the first step only $e=n$ contributes.
+
+  *Step 3.* Condition (b) implies condition (a). Insert (b) in the right side of (a). There $f(d)=\sum_{e\mid d}\mu\bigl(\frac de\bigr)g(e)$, so
+  $$\sum_{d\mid n}f(d)=\sum_{e\mid n}g(e)\sum_{e\mid d\mid n}\mu\Bigl(\frac de\Bigr)=g(n).$$
+
+  $\blacksquare$
+
+  *Remarks*
+
+  No two values of $f$ or $g$ are multiplied with each other. So the theorem and this proof hold for functions with values in any abelian group, written additively.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.mobius
+requires:
+- atom: nt.functions.mobius
+  capability: read
+  reason: Know the two formulas that are to be compared.
+- atom: nt.functions.mobius-sum
+  capability: apply
+  reason: Evaluate the inner sum of signs.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $e\mid n$, both $\sum_{e\mid d\mid n}\mu\bigl(\frac nd\bigr)$ and $\sum_{e\mid d\mid n}\mu\bigl(\frac
+    de\bigr)$ are $1$ if $e=n$ and $0$ otherwise.
+  title: Reindex the numbers between e and n
+- id: s2
+  output: Condition (a) implies condition (b).
+  title: Recover f from g
+  after:
+  - s1
+- id: s3
+  output: Condition (b) implies condition (a).
+  title: Recover g from f
+  after:
+  - s1
+hypotheses:
+- hypothesis: The values lie in a commutative ring with identity.
+  used_in:
+  - s2
+  - s3
+  note: Only addition and multiplication by $1$, $-1$ and $0$ occur.

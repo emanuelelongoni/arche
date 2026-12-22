@@ -1,0 +1,23 @@
+id: nt.functions.divisor-lattice
+kind: statement
+cluster: nt-functions
+status: draft
+title: The Möbius function of the divisors of a number
+gist: The general coefficients for ordered sets turn out to be the signs that number theory uses.
+body: |-
+  (a) Let $k\ge0$, and let $C$ be the chain $0<1<\cdots<k$. For $i\le j$ in $C$, the value $\mu_C(i,j)$ is $1$ if $j=i$, it is $-1$ if $j=i+1$, and it is $0$ if $j\ge i+2$.
+
+  (b) Let $P$ and $Q$ be finite partially ordered sets. Order $P\times Q$ by $(x,x')\le(y,y')$ if $x\le y$ and $x'\le y'$. Then $\mu_{P\times Q}\bigl((x,x'),(y,y')\bigr)=\mu_P(x,y)\,\mu_Q(x',y')$.
+
+  (c) Let $N\ge1$, and let $D$ be the set of positive divisors of $N$, ordered by divisibility. For $d,n\in D$ with $d\mid n$, $\ \mu_D(d,n)=\mu\bigl(\frac nd\bigr)$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.poset-inversion
+  capability: read
+  reason: Know how the Möbius function of an ordered set is defined.
+- atom: nt.functions.mobius-function
+  capability: read
+  reason: Know the arithmetic function $\mu$.

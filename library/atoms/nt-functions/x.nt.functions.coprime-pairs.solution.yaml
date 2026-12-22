@@ -1,0 +1,69 @@
+id: x.nt.functions.coprime-pairs.solution
+kind: solution
+cluster: nt-functions
+status: draft
+title: Sieving by common divisors
+gist: The Möbius function detects a greatest common divisor equal to one.
+body: |-
+  *The answer*
+
+  (a) $C(N)=\sum_{d=1}^N\mu(d)\bigl\lfloor\frac Nd\bigr\rfloor^2$, and $C(10)=63$. (b) The limit exists and is $\frac1Z$, the same number as the density of the squarefree numbers.
+
+  *The argument*
+
+  *Step 1.* For every $N\ge1$, $\ C(N)=\sum_{d=1}^N\mu(d)\bigl\lfloor\frac Nd\bigr\rfloor^2$. Let $t$ be the greatest common divisor of $a$ and $b$. The common divisors of $a$ and $b$ are the divisors of $t$. By [[nt.functions.mobius-sum]] the sum of $\mu(d)$ over them is $1$ if $t=1$ and $0$ otherwise. Add over all pairs and count for each $d$ the pairs in which $d$ divides both numbers. There are $\lfloor\frac Nd\rfloor$ choices for $a$ and as many for $b$.
+
+  *Step 2.* We have $C(10)=63$. The numbers $d\le10$ with $\mu(d)\ne0$ are $1,2,3,5,6,7,10$. The formula gives
+  $$100-25-9-4+1-1+1=63.$$
+
+  *Step 3.* For every $N\ge1$, $\ \bigl|C(N)-\frac{N^2}Z\bigr|\le N(3+2\ln N)$. For a real number $t\ge0$ we have $0\le t^2-\lfloor t\rfloor^2=(t-\lfloor t\rfloor)(t+\lfloor t\rfloor)\le2t$. So replacing $\lfloor\frac Nd\rfloor^2$ by $\frac{N^2}{d^2}$ for all $d\le N$ changes the sum by at most $\sum_{d\le N}\frac{2N}d\le2N(1+\ln N)$ [[nt.functions.harmonic-sum]]. By [[nt.functions.reciprocal-squares]] $\sum_{d\le N}\frac{\mu(d)}{d^2}$ differs from $\frac1Z$ by at most $\frac1N$. Multiplied by $N^2$ this adds at most $N$.
+
+  *Step 4.* The share $\frac{C(N)}{N^2}$ tends to $\frac1Z$. By the third step it differs from $\frac1Z$ by at most $\frac{3+2\ln N}N$, which tends to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.functions.coprime-pairs
+requires:
+- atom: nt.functions.mobius-sum
+  capability: apply
+  reason: Detect the pairs whose greatest common divisor is $1$.
+- atom: nt.functions.reciprocal-squares
+  capability: apply
+  reason: Evaluate the limit of the sum and bound what is left out.
+- atom: nt.functions.harmonic-sum
+  capability: apply
+  reason: Bound the total effect of rounding.
+relations:
+- relation: same-idea-as
+  target: nt.functions.squarefree-density.proof
+  reason: A condition is replaced by a sum of $\mu$, and the sums are exchanged.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $N\ge1$, $\ C(N)=\sum_{d=1}^N\mu(d)\bigl\lfloor\frac Nd\bigr\rfloor^2$.
+  title: Exchange two sums
+- id: s2
+  output: We have $C(10)=63$.
+  title: The case ten
+  after:
+  - s1
+- id: s3
+  output: For every $N\ge1$, $\ \bigl|C(N)-\frac{N^2}Z\bigr|\le N(3+2\ln N)$.
+  title: Estimate the count
+  after:
+  - s1
+- id: s4
+  output: The share $\frac{C(N)}{N^2}$ tends to $\frac1Z$.
+  title: The limit
+  after:
+  - s3
+hypotheses:
+- hypothesis: $N\ge1$.
+  used_in:
+  - s1
+  - s3

@@ -1,0 +1,46 @@
+id: ana.cont.universal-chord.proof
+kind: proof
+cluster: ana-continuity
+status: draft
+title: Differences that add up to zero
+gist: The n differences along the way have the sum zero, so they cannot all have the same sign.
+body: |-
+  *The idea*
+
+  Divide the way into $n$ equal parts. The changes of height add up to $0$. If one part goes up, another goes down, and by continuity some stretch in between is level. For other lengths combine a wave of period $\ell$ with a steady slope.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $g(x)=f(x+\frac1n)-f(x)$ for $0\le x\le1-\frac1n$. Then $g(0)+g(\frac1n)+\cdots+g(\frac{n-1}n)=f(1)-f(0)=0$. So one of these values is at most $0$ and one is at least $0$. If one is $0$, we are done. Otherwise $g$ takes the value $0$ between the two points by [[ana.cont.intermediate]].
+
+  *Step 2.* Part (b) holds for $f(x)=\sin^2\frac{\pi x}\ell-x\sin^2\frac\pi\ell$. This function is continuous, $f(0)=0$ and $f(1)=0$. Since $\sin^2$ has the period $\pi$,
+  $$f(x+\ell)-f(x)=-\ell\sin^2\frac\pi\ell.$$
+  This is not $0$, because $\frac1\ell$ is not an integer. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.cont.universal-chord
+requires:
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Find a zero of the difference of heights.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Lengths of the form 1/n
+- id: s2
+  output: Part (b) holds for $f(x)=\sin^2\frac{\pi x}\ell-x\sin^2\frac\pi\ell$.
+  title: Other lengths
+hypotheses:
+- hypothesis: $f(0)=f(1)$.
+  used_in:
+  - s1
+- hypothesis: $1/\ell$ is not an integer, in part (b).
+  used_in:
+  - s2

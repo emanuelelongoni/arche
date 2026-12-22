@@ -1,0 +1,21 @@
+id: nt.functions.mobius-sum
+kind: statement
+cluster: nt-functions
+status: draft
+title: The divisor sum of the Möbius function
+gist: The signs cancel over the divisors of every number except one.
+body: |-
+  For every integer $n\ge1$,
+  $$\sum_{d\mid n}\mu(d)=\begin{cases}1&\text{if }n=1,\\0&\text{if }n>1.\end{cases}$$
+  In the language of convolution, $\mu*\mathbf 1=\varepsilon$. So $\mu$ is the inverse of the constant function $\mathbf 1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.functions.mobius-function
+  capability: read
+  reason: Know the values of $\mu$.
+- atom: nt.functions.arithmetic-function
+  capability: read
+  reason: Read the sum as a convolution.

@@ -1,0 +1,21 @@
+id: ana.cont.uniform.comparison
+kind: comparison
+cluster: ana-continuity
+status: draft
+title: A failure that gathers at a point, or a finite choice
+gist: One proof hunts for the place where uniformity breaks, and the other builds the common tolerance.
+body: |-
+  The proof by sequences [[ana.cont.uniform.proof-by-sequences]] is short and indirect. It does not say how large $\delta$ is.
+
+  The proof by coverings [[ana.cont.uniform.proof-by-coverings]] constructs $\delta$ from the tolerances at finitely many points. It shows a typical use of compactness: a property that holds near each point, with a constant depending on the point, holds everywhere with one constant.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.cont.uniform.proof-by-sequences
+- ana.cont.uniform.proof-by-coverings
+requires:
+- atom: ana.cont.uniform
+  capability: read
+  reason: Know that one tolerance serves a whole closed interval.

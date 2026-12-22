@@ -1,0 +1,91 @@
+id: nt.functions.multiplicative.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: Splitting a divisor of a product
+gist: A divisor of a coprime product splits in one way into a divisor of each factor.
+body: |-
+  *The idea*
+
+  A number is a product of powers of distinct primes, and these powers have no common factors. So a multiplicative function is known once it is known at prime powers. For the convolution we use that each divisor of $mn$ is built in one way from a divisor of $m$ and a divisor of $n$.
+
+  *The argument*
+
+  *Step 1.* If $f$ is multiplicative and $n=p_1^{k_1}\cdots p_r^{k_r}$ with distinct primes $p_i$ and $k_i\ge1$, then $f(n)=f(p_1^{k_1})\cdots f(p_r^{k_r})$. For $r=0$ this is $f(1)=1$. The number $p_r^{k_r}$ and the product of the other prime powers have no common factor. So the claim follows by induction on $r$. In particular, two multiplicative functions that agree at all prime powers are equal.
+
+  *Step 2.* Statement (a) holds. Every $n\ge1$ has exactly one factorisation $n=p_1^{k_1}\cdots p_r^{k_r}$, up to order [[grp.series.arithmetic-from-jordan-holder]]. Define $f(n)=a_{p_1,k_1}\cdots a_{p_r,k_r}$, with $f(1)=1$. If $m$ and $n$ have no common factor, then no prime occurs in both. So the prime powers of $mn$ are those of $m$ together with those of $n$, and $f(mn)=f(m)f(n)$. Uniqueness is the first step.
+
+  *Step 3.* If $m$ and $n$ have no common divisor greater than $1$, then $(a,b)\mapsto ab$ is a bijection from the pairs of a divisor $a$ of $m$ and a divisor $b$ of $n$ to the divisors of $mn$. The product $ab$ divides $mn$. The primes of $m$ and the primes of $n$ are different. So $a$ is the part of $ab$ that is made of primes of $m$, and $b$ is the part made of primes of $n$. Hence the map is injective. A divisor $d$ of $mn$ contains only primes of $m$ and of $n$. Let $a$ be its part made of primes of $m$ and $b$ its part made of primes of $n$. The exponent of a prime of $m$ is the same in $mn$ as in $m$, so $a$ divides $m$. In the same way $b$ divides $n$, and $d=ab$.
+
+  *Step 4.* Statement (b) holds. We have $(f*g)(1)=f(1)g(1)=1$. Let $m$ and $n$ have no common divisor greater than $1$. If $a\mid m$ and $b\mid n$, then $a$ and $b$ have none either, and neither do $\frac ma$ and $\frac nb$. By the third step
+  $$(f*g)(mn)=\sum_{a\mid m}\sum_{b\mid n}f(ab)\,g\Bigl(\frac ma\cdot\frac nb\Bigr)=\sum_{a\mid m}f(a)g\Bigl(\frac ma\Bigr)\sum_{b\mid n}f(b)g\Bigl(\frac nb\Bigr).$$
+  This is $(f*g)(m)\,(f*g)(n)$.
+
+  *Step 5.* Statement (c) holds. Since $f(1)=1$ is a unit, there is exactly one $g$ with $f*g=\varepsilon$ [[nt.functions.convolution]]. By the second step there is a multiplicative function $h$ with $h(p^k)=g(p^k)$ for all prime powers. The function $f*h$ is multiplicative by the fourth step. The divisors of $p^k$ are powers of $p$, and $h(1)=1=g(1)$, so $(f*h)(p^k)=(f*g)(p^k)=\varepsilon(p^k)$. The function $\varepsilon$ is multiplicative as well. By the first step $f*h=\varepsilon$, and therefore $h=g$. $\blacksquare$
+
+  *Remarks*
+
+  The functions $\mathbf 1$ and $\mathrm{id}$ are multiplicative. By (c) the Möbius function, which is the inverse of $\mathbf 1$ [[nt.functions.mobius-sum]], is multiplicative too. This can also be read from its definition.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.multiplicative
+requires:
+- atom: nt.functions.multiplicative
+  capability: read
+  reason: Know the definition and the three claims.
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Write every number in exactly one way as a product of powers of distinct primes.
+- atom: nt.functions.convolution
+  capability: apply
+  reason: Know that a function with first value $1$ has exactly one inverse.
+relations:
+- relation: illuminates
+  target: nt.functions.mobius-sum
+  reason: It explains why the inverse of the constant function is multiplicative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $f$ is multiplicative and $n=p_1^{k_1}\cdots p_r^{k_r}$ with distinct primes $p_i$ and $k_i\ge1$, then
+    $f(n)=f(p_1^{k_1})\cdots f(p_r^{k_r})$.
+  title: Prime powers determine the function
+- id: s2
+  output: Statement (a) holds.
+  title: Prime powers can be prescribed
+  after:
+  - s1
+- id: s3
+  output: If $m$ and $n$ have no common divisor greater than $1$, then $(a,b)\mapsto ab$ is a bijection from the
+    pairs of a divisor $a$ of $m$ and a divisor $b$ of $n$ to the divisors of $mn$.
+  title: Split the divisors of a coprime product
+- id: s4
+  output: Statement (b) holds.
+  title: Convolutions are multiplicative
+  after:
+  - s3
+- id: s5
+  output: Statement (c) holds.
+  title: Inverses are multiplicative
+  after:
+  - s1
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $f$ and $g$ are multiplicative.
+  used_in:
+  - s1
+  - s4
+  - s5
+- hypothesis: $m$ and $n$ have no common divisor greater than $1$, in the definition.
+  used_in:
+  - s2
+  - s3
+  - s4

@@ -1,0 +1,49 @@
+id: ana.cont.intermediate.proof-by-bisection
+kind: proof
+cluster: ana-continuity
+status: draft
+title: Halving and keeping the change of sign
+gist: One half of the interval still has a value on each side, and the halves close in on a solution.
+body: |-
+  *The idea*
+
+  Evaluate $f$ in the middle. In one of the halves the values at the ends still lie on different sides of $c$. Repeat this. Each step halves the uncertainty about the solution.
+
+  *The argument*
+
+  We may assume $f(a)\le c\le f(b)$; otherwise consider $-f$ and $-c$.
+
+  *Step 1.* There are intervals $[a_0,b_0]\supseteq[a_1,b_1]\supseteq\cdots$ with $a_0=a$, $b_0=b$, $b_n-a_n=(b-a)/2^n$ and $f(a_n)\le c\le f(b_n)$. Given $[a_n,b_n]$ with midpoint $m$, take $[m,b_n]$ if $f(m)\le c$, and $[a_n,m]$ otherwise.
+
+  *Step 2.* The common point $x$ of these intervals satisfies $f(x)=c$. It exists by [[ana.line.nested]]. Both $a_n$ and $b_n$ converge to $x$, because $|a_n-x|$ and $|b_n-x|$ are at most $b_n-a_n$. Since $f$ is continuous, $f(a_n)$ and $f(b_n)$ converge to $f(x)$. So $f(x)\le c\le f(x)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.cont.intermediate
+requires:
+- atom: ana.line.nested
+  capability: apply
+  reason: Find the point in all the halves.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are intervals $[a_0,b_0]\supseteq[a_1,b_1]\supseteq\cdots$ with $a_0=a$, $b_0=b$, $b_n-a_n=(b-a)/2^n$
+    and $f(a_n)\le c\le f(b_n)$.
+  title: Choose halves
+- id: s2
+  output: The common point $x$ of these intervals satisfies $f(x)=c$.
+  title: Pass to the limit
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s2
+- hypothesis: $f(a)\le c\le f(b)$.
+  used_in:
+  - s1

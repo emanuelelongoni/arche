@@ -1,0 +1,85 @@
+id: nt.functions.poset-inversion.proof
+kind: proof
+cluster: nt-functions
+status: draft
+title: Solving for one coefficient at a time
+gist: A left inverse and a right inverse of the same operation have to agree.
+body: |-
+  *The idea*
+
+  The equation for the pair $(x,y)$ contains $\mu_P(x,y)$ and coefficients of shorter intervals. So the coefficients can be found one after another. Starting from the other end gives a second family. The two families are inverse to the same thing from two sides, and this makes them equal.
+
+  *The argument*
+
+  Write $\delta(x,y)=1$ if $x=y$ and $\delta(x,y)=0$ otherwise. Write $[x,y]$ for the set of $z$ with $x\le z\le y$.
+
+  *Step 1.* Statement (a) holds. The equation for $x=y$ says $\mu_P(x,x)=1$. For $x<y$ it says
+  $$\mu_P(x,y)=-\sum_{x\le z<y}\mu_P(x,z).$$
+  If $x\le z<y$, then $[x,z]$ is contained in $[x,y]$ and does not contain $y$. So it has fewer elements. By induction on the number of elements of $[x,y]$, the equations determine every coefficient, and the coefficients found in this way satisfy them.
+
+  *Step 2.* There is a family of integers $\nu(x,y)$ for $x\le y$ with $\sum_{x\le z\le y}\nu(z,y)=\delta(x,y)$. The equations say $\nu(y,y)=1$ and $\nu(x,y)=-\sum_{x<z\le y}\nu(z,y)$ for $x<y$. The sets $[z,y]$ with $x<z\le y$ have fewer elements than $[x,y]$, so the same induction works.
+
+  *Step 3.* For all $x\le y$ we have $\nu(x,y)=\mu_P(x,y)$, which proves (b). Consider the sum of $\mu_P(x,z)\,\nu(w,y)$ over all pairs $(z,w)$ with $x\le z\le w\le y$. For fixed $w$ the sum over $z$ is $\delta(x,w)\nu(w,y)$ by (a), so the total is $\nu(x,y)$. For fixed $z$ the sum over $w$ is $\mu_P(x,z)\delta(z,y)$ by the second step, so the total is $\mu_P(x,y)$.
+
+  *Step 4.* If $g(y)=\sum_{x\le y}f(x)$ for all $y$, then $f(y)=\sum_{x\le y}\mu_P(x,y)g(x)$ for all $y$. Insert the formula for $g(x)$ and sum over $x$ first:
+  $$\sum_{x\le y}\mu_P(x,y)\sum_{w\le x}f(w)=\sum_{w\le y}f(w)\sum_{w\le x\le y}\mu_P(x,y)=f(y),$$
+  since by (b) the inner sum is $\delta(w,y)$.
+
+  *Step 5.* If $f(y)=\sum_{x\le y}\mu_P(x,y)g(x)$ for all $y$, then $g(y)=\sum_{x\le y}f(x)$ for all $y$. In the same way
+  $$\sum_{x\le y}\sum_{w\le x}\mu_P(w,x)g(w)=\sum_{w\le y}g(w)\sum_{w\le x\le y}\mu_P(w,x)=g(y),$$
+  since by (a) the inner sum is $\delta(w,y)$. $\blacksquare$
+
+  *Remarks*
+
+  List the elements of $P$ in some order. The numbers that are $1$ for $x\le y$ and $0$ otherwise form a square matrix. Statement (a) says that $\mu_P$, filled up with zeros, is an inverse of this matrix on one side, and (b) says that it is an inverse on the other side.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.functions.poset-inversion
+requires:
+- atom: nt.functions.poset-inversion
+  capability: read
+  reason: Know the equations that define the Möbius function of $P$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Statement (a) holds.
+  title: The coefficients exist and are unique
+- id: s2
+  output: There is a family of integers $\nu(x,y)$ for $x\le y$ with $\sum_{x\le z\le y}\nu(z,y)=\delta(x,y)$.
+  title: The same holds from the other end
+- id: s3
+  output: For all $x\le y$ we have $\nu(x,y)=\mu_P(x,y)$, which proves (b).
+  title: The two families agree
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $g(y)=\sum_{x\le y}f(x)$ for all $y$, then $f(y)=\sum_{x\le y}\mu_P(x,y)g(x)$ for all $y$.
+  title: Undo a sum over smaller elements
+  after:
+  - s3
+- id: s5
+  output: If $f(y)=\sum_{x\le y}\mu_P(x,y)g(x)$ for all $y$, then $g(y)=\sum_{x\le y}f(x)$ for all $y$.
+  title: Restore the sum
+  after:
+  - s1
+hypotheses:
+- hypothesis: $P$ is finite.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: The order is antisymmetric.
+  used_in:
+  - s1
+  - s2

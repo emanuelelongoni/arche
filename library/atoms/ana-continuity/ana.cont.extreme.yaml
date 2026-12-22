@@ -1,0 +1,20 @@
+id: ana.cont.extreme
+kind: statement
+cluster: ana-continuity
+status: draft
+title: Continuous functions on closed intervals have a largest value
+gist: The upper bound of the values is not only approached but reached.
+body: Let $a\le b$ and let $f:[a,b]\to\mathbb R$ be continuous. There is $x\in[a,b]$ with $f(y)\le f(x)$ for all
+  $y\in[a,b]$. In the same way $f$ has a least value. In particular $f$ is bounded.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.cont.continuous
+  capability: read
+  reason: Know that values nearby are close to each other.
+relations:
+- relation: specialises
+  target: top.trace.extrema
+  reason: There any compact set takes the place of the interval.

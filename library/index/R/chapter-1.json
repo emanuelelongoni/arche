@@ -457,7 +457,7 @@
         16,
         16
       ],
-      "about": "Residues modulo n form a commutative ring with identity 1.",
+      "about": "Identify residue classes with the numbers from 0 to n−1. Reduce sums and products by taking remainders, including the identity 1 mod n.",
       "status": "exact",
       "atoms": [
         "ring.residues.classes"
@@ -2042,6 +2042,8 @@
       "about": "Every pair of integers has a greatest common divisor and a least common multiple.",
       "status": "exact",
       "atoms": [
+        "ring.gcd.signs",
+        "ring.gcd.signs.proof",
         "grp.foundations.lattice-of-z"
       ],
       "note": "Pass to absolute values. Use gcd(0,0)=0 and lcm(a,0)=0.",
@@ -2049,7 +2051,8 @@
         "fault": "edge-case",
         "note": "For (0,0) every positive integer is a common divisor and there is no greatest one. The gcd convention assigns 0.",
         "corrected": [
-          "grp.foundations.lattice-of-z"
+          "ring.gcd.signs",
+          "ring.gcd.signs.proof"
         ]
       }
     },

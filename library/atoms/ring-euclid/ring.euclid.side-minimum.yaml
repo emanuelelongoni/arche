@@ -3,10 +3,14 @@ kind: statement
 cluster: ring-euclid
 status: draft
 title: A side divisor of minimal norm
-gist: Every nonzero nonunit of least norm among nonzero nonunits is a universal side divisor.
+gist: Every Euclidean pair outside the field case has a universal side divisor minimising the norm among nonzero nonunits.
 body: In a Euclidean pair $(R,\delta)$ of [[ring.euclid.norm]], let $z$ minimise $\delta$ among the nonzero nonunits.
-  Then $z$ is a universal side divisor as in [[ring.euclid.side]].
+  Then $z$ is a universal side divisor as in [[ring.euclid.side]]. If $R$ is not a field [[ring.witt.field]],
+  such a minimiser exists, so $R$ has a universal side divisor.
 requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Identify when the set of nonzero nonunits is nonempty.
 - atom: ring.euclid.norm
   capability: read
   reason: The norm in the minimum must govern division.

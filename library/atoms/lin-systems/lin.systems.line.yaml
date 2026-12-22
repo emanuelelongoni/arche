@@ -1,0 +1,23 @@
+id: lin.systems.line
+kind: statement
+cluster: lin-systems
+status: draft
+title: Two solutions give a whole line of solutions
+gist: Over an infinite field a linear system can never have exactly two solutions, or any other finite number above
+  one.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix over a field $K$, let $b\in K^m$, and let $u\ne v$ be two solutions of the system $Aw=b$ [[lin.systems.system]].
+
+  (a) For every $t\in K$ the column $u+t(v-u)$ is a solution.
+
+  (b) Different values of $t$ give different solutions. So the system has at least as many solutions as $K$ has elements.
+
+  (c) If $K$ is infinite, then every system over $K$ has no solution, exactly one, or infinitely many.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.systems.system
+  capability: read
+  reason: Say what a solution is.

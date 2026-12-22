@@ -1,0 +1,23 @@
+id: lin.systems.obstruction.comparison
+kind: comparison
+cluster: lin-systems
+status: draft
+title: Two ways to find the obstacle
+gist: Elimination computes the combination that reads 0 = 1, while a functional only shows that it exists.
+body: |-
+  The two proofs share their first step and differ in how they find the row $y$.
+
+  The proof by elimination [[lin.systems.obstruction.proof-by-elimination]] produces the rows. They stand in the matrix $P$, there are $m-r$ of them, and testing these is enough for every right side $b$. The method belongs to finite matrices.
+
+  The proof by a functional [[lin.systems.obstruction.proof-by-a-functional]] starts from one $b$ that is not reached and separates it from the subspace of reached right sides. It does not say how to compute the row. In exchange it hardly mentions the matrix. It shows that a point outside a subspace of $K^m$ can always be separated from it by a linear function, and that is the form in which the idea returns for other spaces.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.systems.obstruction.proof-by-elimination
+- lin.systems.obstruction.proof-by-a-functional
+requires:
+- atom: lin.systems.obstruction
+  capability: read
+  reason: Know the statement that both proofs establish.

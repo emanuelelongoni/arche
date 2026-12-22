@@ -1,0 +1,49 @@
+id: lin.systems.average-solutions.proof-each-column-solves-one-system
+kind: proof
+cluster: lin-systems
+status: draft
+title: Each column solves exactly one system
+gist: Instead of asking which columns solve a given system, ask which system a given column solves.
+body: |-
+  *The idea*
+
+  Fix the matrix and let the right side vary. A column $v$ solves the system whose right side is $Av$, and no other.
+
+  *The argument*
+
+  *Step 1.* The sum of the numbers of solutions over all $b$ is $q^n$. It counts the pairs $(v,b)$ with $Av=b$. For each of the $q^n$ columns $v$ there is exactly one such pair, with $b=Av$. Dividing by the number $q^m$ of right sides gives the average $q^n/q^m=q^{n-m}$. $\blacksquare$
+
+  *Remarks*
+
+  Nothing about $A$ was used, not even linearity. This is why the rank does not appear in the result. It appears only when one asks how the solutions are spread over the right sides.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.systems.average-solutions
+requires:
+- atom: lin.systems.system
+  capability: apply
+  reason: Decide which right side a column belongs to.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The sum of the numbers of solutions over all $b$ is $q^n$.
+  title: Count the pairs
+hypotheses:
+- hypothesis: $K$ is finite.
+  used_in:
+  - s1
+- hypothesis: $v\mapsto Av$ is linear.
+  used_in: []
+  note: The count works for every map from $K^n$ to $K^m$.
+techniques:
+- atom: tech.count-two-ways
+  citation: Count the pairs of a column and its right side by either member.
+  span: whole

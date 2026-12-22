@@ -1,0 +1,24 @@
+id: lin.systems.read-off
+kind: statement
+cluster: lin-systems
+status: draft
+title: Reading the solutions from a reduced matrix
+gist: In reduced form the unknowns without a pivot are free, and each of the others is given by one equation.
+body: |-
+  Let $R$ be an $m$ by $n$ matrix over a field $K$ in reduced row echelon form [[lin.pivot.reduced]]. Its nonzero rows are the first $s$ rows. For $i\le s$ let $j_i$ be the column of the pivot of row $i$, and call the other $n-s$ columns *free*. Let $c\in K^m$.
+
+  (a) The system $Rv=c$ has a solution if and only if $c_i=0$ for every $i>s$.
+
+  (b) If this condition holds, then for every choice of the entries $v_j$ in the free columns there is exactly one solution $v$ with these entries. Its other entries are
+  $$v_{j_i}=c_i-\sum_{j\text{ free}}R_{ij}v_j\qquad(i=1,\ldots,s).$$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.pivot.reduced
+  capability: read
+  reason: Know where the pivots stand and what surrounds them.
+- atom: lin.systems.system
+  capability: read
+  reason: Say what a solution is.

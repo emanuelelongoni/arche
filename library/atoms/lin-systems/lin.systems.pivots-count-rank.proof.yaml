@@ -1,0 +1,82 @@
+id: lin.systems.pivots-count-rank.proof
+kind: proof
+cluster: lin-systems
+status: draft
+title: Counting the free unknowns
+gist: The free unknowns are coordinates on the solutions of the homogeneous system, so their number is its dimension.
+body: |-
+  *The idea*
+
+  A solution of $Rv=0$ is known as soon as its free entries are known, and these can be anything. So the free entries are coordinates on $N$, and it remains to count them.
+
+  *The argument*
+
+  *Step 1.* If $R$ has $s$ nonzero rows, then $\dim N=n-s$. Since $P\cdot0=0$, the systems $Av=0$ and $Rv=0$ have the same solutions [[lin.systems.same-solutions]]. For $c=0$ the condition in [[lin.systems.read-off]] holds. So the map $N\to K^{n-s}$ that keeps only the free entries is a bijection. It is linear. Its inverse is therefore linear too, and carries the standard basis of $K^{n-s}$ to a basis of $N$ with $n-s$ vectors.
+
+  *Step 2.* The number $s$ equals $r$. The map $v\mapsto Av$ has kernel $N$ and an image of dimension $r$. By [[grp.linear.rank-nullity]], $n=\dim N+r$. With the first step $n-s=n-r$, so $s=r$ and $\dim N=n-r$. The matrix $R$ has $m$ rows, so $r=s\le m$. Each nonzero row has its own pivot column, so $r=s\le n$. This is part (a).
+
+  *Step 3.* If $n>m$, then $N\ne\{0\}$. By part (a), $\dim N=n-r\ge n-m>0$, and the space $\{0\}$ has dimension $0$.
+
+  *Step 4.* For $m=n$, all systems $Av=b$ have exactly one solution if and only if $N=\{0\}$. If every system has exactly one solution, then so has $Av=0$, and that solution is $0$. Conversely let $N=\{0\}$. Then $r=n$ by part (a), so $R$ has no row of zeros and no free column. By [[lin.systems.read-off]] every system $Rv=c$ has exactly one solution. By [[lin.systems.same-solutions]], $Av=b$ has the same solutions as $Rv=Pb$, hence exactly one. $\blacksquare$
+
+  *Remarks*
+
+  The reduced matrix can be reached by many different sequences of row operations. The number of its nonzero rows does not depend on them, because the rank is defined without any elimination.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.systems.pivots-count-rank
+requires:
+- atom: lin.systems.same-solutions
+  capability: apply
+  reason: Replace $Av=0$ by $Rv=0$.
+- atom: lin.systems.read-off
+  capability: apply
+  reason: Use the free entries to describe every solution of $Rv=0$.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Turn the dimension of $N$ into the rank.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Recognise a basis of $N$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $R$ has $s$ nonzero rows, then $\dim N=n-s$.
+  title: The free entries are coordinates on N
+- id: s2
+  output: The number $s$ equals $r$.
+  title: Compare with rank and nullity
+  after:
+  - s1
+- id: s3
+  output: If $n>m$, then $N\ne\{0\}$.
+  title: More unknowns than equations
+  after:
+  - s2
+- id: s4
+  output: For $m=n$, all systems $Av=b$ have exactly one solution if and only if $N=\{0\}$.
+  title: Square systems
+  after:
+  - s2
+hypotheses:
+- hypothesis: $P$ is invertible and $PA=R$ is reduced.
+  used_in:
+  - s1
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $n>m$, in part (b).
+  used_in:
+  - s3
+- hypothesis: $m=n$, in part (c).
+  used_in:
+  - s4

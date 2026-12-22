@@ -1,0 +1,43 @@
+id: lin.systems.false-square-means-one.witness
+kind: witness
+cluster: lin-systems
+status: draft
+title: Two equations that say too much or too little
+gist: The second equation can contradict the first or repeat it.
+body: |-
+  Both systems have two equations and two unknowns.
+
+  *No solution*
+
+  Over any field take $x+y=0$ and $x+y=1$. A solution would give $0=1$, which is false in a field.
+
+  *More than one solution*
+
+  Over any field take $x+y=0$ and $x+y=0$, the same equation twice. Then $(0,0)$ and $(1,-1)$ are two different solutions. Over an infinite field there are infinitely many, namely $(t,-t)$ for every $t$.
+
+  *What is true*
+
+  In both systems the rows of the matrix are equal, so the rank is $1$ and not $2$. By [[lin.systems.pivots-count-rank]], a system with as many equations as unknowns has exactly one solution for every right side precisely when the homogeneous system has only the solution $0$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.systems.false-square-means-one
+requires:
+- atom: lin.systems.system
+  capability: apply
+  reason: Test columns in both systems.
+- atom: lin.systems.pivots-count-rank
+  capability: apply
+  reason: Say what has to be known instead of the shape.
+relations:
+- relation: contrasts-with
+  target: lin.systems.pivots-count-rank
+  reason: Part (c) there gives the right condition for square systems.
+parts:
+- id: no-solution
+  title: No solution
+- id: more-than-one-solution
+  title: More than one solution
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,64 @@
+id: lin.systems.obstruction.proof-by-a-functional
+kind: proof
+cluster: lin-systems
+status: draft
+title: A functional that sees only the obstacle
+gist: Outside a subspace there is always a linear function that vanishes on the subspace and not at the given point.
+body: |-
+  *The idea*
+
+  The right sides that are reached form a subspace $U$ of $K^m$. If $b$ is outside $U$, there is room for a linear function that is $0$ on all of $U$ and $1$ at $b$. Linear functions on columns are rows.
+
+  *The argument*
+
+  *Step 1.* If $Av=b$ has a solution $v$ and $yA=0$, then $yb=0$. Indeed $yb=y(Av)=(yA)v=0$.
+
+  *Step 2.* If $b$ is not in the image $U$ of $A$, there is a linear function $f\colon K^m\to K$ with $f(U)=0$ and $f(b)=1$. Choose a basis $u_1,\ldots,u_r$ of $U$. Since $b\notin U$, the vectors $u_1,\ldots,u_r,b$ are independent. Extend them to a basis of $K^m$. Let $f$ be the linear function with value $1$ at $b$ and value $0$ at all the other basis vectors [[lin.maps.existence]]. Then $f$ vanishes on $U$.
+
+  *Step 3.* If $Av=b$ has no solution, there is a row $y$ with $yA=0$ and $yb\ne0$. Take $f$ from the second step and let $y_i$ be its value at the column with $1$ at position $i$ and zeros elsewhere. By linearity $f(w)=yw$ for every column $w$. For every $v$ we get $(yA)v=y(Av)=f(Av)=0$. Letting $v$ run through the columns with a single $1$ shows that every entry of $yA$ is $0$. But $yb=f(b)=1$. So (b) fails when (a) fails, and with the first step the two are equivalent. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.systems.obstruction
+requires:
+- atom: tech.extend-to-a-basis
+  capability: apply
+  reason: Extend a basis of the image and the vector $b$ to a basis.
+- atom: lin.maps.existence
+  capability: apply
+  reason: Define a linear function by its values on a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Av=b$ has a solution $v$ and $yA=0$, then $yb=0$.
+  title: A solution passes the test
+- id: s2
+  output: If $b$ is not in the image $U$ of $A$, there is a linear function $f\colon K^m\to K$ with $f(U)=0$ and
+    $f(b)=1$.
+  title: Separate b from the image
+- id: s3
+  output: If $Av=b$ has no solution, there is a row $y$ with $yA=0$ and $yb\ne0$.
+  title: Read the functional as a row
+  after:
+  - s2
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s2
+- hypothesis: The system has finitely many equations.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The system has finitely many unknowns.
+  used_in: []
+  note: The image is used only as a subspace of $K^m$.
+techniques:
+- atom: tech.extend-to-a-basis
+  citation: A basis that contains $b$ and a basis of the image allows a function that separates them.
+  span:
+  - s2

@@ -1,0 +1,36 @@
+id: lin.systems.average-solutions.proof-by-rank
+kind: proof
+cluster: lin-systems
+status: draft
+title: Averaging the exact counts
+gist: The rank enters twice, with opposite signs, and disappears.
+body: |-
+  *The idea*
+
+  The number of solutions takes only two values, and it is known how often it takes each.
+
+  *The argument*
+
+  *Step 1.* The average is $q^{n-m}$. Let $r$ be the rank of $A$. By [[lin.systems.count]], $q^r$ right sides have $q^{n-r}$ solutions each, and the others have none. The sum over all right sides is $q^r\cdot q^{n-r}=q^n$, whatever $r$ is. Dividing by $q^m$ gives $q^{n-m}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.systems.average-solutions
+requires:
+- atom: lin.systems.count
+  capability: apply
+  reason: Use both counts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The average is $q^{n-m}$.
+  title: Average the two counts
+hypotheses:
+- hypothesis: $K$ is finite.
+  used_in:
+  - s1

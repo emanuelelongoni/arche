@@ -1,0 +1,58 @@
+id: x.lin.systems.zero-margins.solution
+kind: solution
+cluster: lin-systems
+status: draft
+title: Four entries decide the other five
+gist: The last corner is asked for twice, and both requests agree.
+body: |-
+  *The answer*
+
+  (a) No. The dimension is $4$, because the six conditions have rank $5$. (b) There are $q^4$ arrays.
+
+  *The argument*
+
+  *Step 1.* The four entries of the upper left $2$ by $2$ block decide the whole array. Let the block have rows $(a,b)$ and $(c,d)$. The first two rows and the first two columns must have sum $0$, so the array is
+  $$\begin{pmatrix}a&b&-a-b\\c&d&-c-d\\-a-c&-b-d&e\end{pmatrix}$$
+  with one entry $e$ still to be found. The last row requires $e=a+b+c+d$.
+
+  *Step 2.* For every choice of $a,b,c,d$ this array satisfies all six conditions. Five of them hold by the choice of the entries. The last column has sum $(-a-b)+(-c-d)+(a+b+c+d)=0$, so the sixth holds as well.
+
+  *Step 3.* The space has dimension $4$, and $q^4$ elements when $K$ has $q$ elements. By the first two steps, keeping the four entries $a,b,c,d$ is a linear bijection from the space of arrays to $K^4$. So it has a basis of four arrays, and $q^4$ elements for a field with $q$ elements. By [[lin.systems.pivots-count-rank]] the rank of the six conditions is $9-4=5$. The count $9-6$ fails because the conditions are dependent: the sum of the three row sums is the sum of all entries, and so is the sum of the three column sums. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+solves: x.lin.systems.zero-margins
+requires:
+- atom: lin.systems.pivots-count-rank
+  capability: apply
+  reason: Turn the dimension of the solutions into the rank of the conditions.
+- atom: lin.systems.rank
+  capability: apply
+  reason: Count a basis.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The four entries of the upper left $2$ by $2$ block decide the whole array.
+  title: The upper left block decides the array
+- id: s2
+  output: For every choice of $a,b,c,d$ this array satisfies all six conditions.
+  title: Every block can be completed
+- id: s3
+  output: The space has dimension $4$, and $q^4$ elements when $K$ has $q$ elements.
+  title: Find the dimension and the count
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: Every row and every column has sum $0$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $K$ is a field.
+  used_in:
+  - s3

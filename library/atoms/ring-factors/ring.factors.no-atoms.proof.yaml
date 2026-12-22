@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A nonzero nonunit must be nonconstant, and every such monomial splits. By [[ring.factors.clear]] nonzero constants are units. For $a\ne0$ and $q>0$ the product
+  *Step 1.* A nonzero nonunit must be nonconstant, and every such monomial splits. By [[ring.factors.clear]] nonzero constants are units. As a first instance, for $a\ne0$ and $q>0$ the product
   $$a x^q=(a x^{q/2})x^{q/2}$$
   has two nonconstant factors since $q/2$ is again a positive rational.
 
@@ -19,9 +19,9 @@ body: |-
 
   *Step 3.* The original element is a product of two nonunits. Apply the same root theorem to $X^2-z$ to choose $w$ with $w^2=z$. Then
   $$x^{1/d}-z=(x^{1/(2d)}-w)(x^{1/(2d)}+w).$$
-  Neither factor is constant, even at $z=0$, so neither is a unit. Group the second with $T(x^{1/d})$. The resulting product cannot be a unit, since an inverse multiplied by $T(x^{1/d})$ would invert $x^{1/(2d)}+w$.
+  Neither factor is constant, even at $z=0$, so neither is a unit by [[ring.factors.clear]]. Group the second with $T(x^{1/d})$. The resulting product cannot be a unit, since an inverse multiplied by $T(x^{1/d})$ would invert $x^{1/(2d)}+w$.
 
-  *Step 4.* No element is irreducible and no nonzero element is prime. The nontrivial factorization rules out every candidate for irreducibility. By [[ring.factors.prime-is-irreducible]] a nonzero prime in this domain would be irreducible. $\blacksquare$
+  *Step 4.* No element is irreducible and no nonzero element is prime. The nontrivial factorisation rules out every candidate for irreducibility. By [[ring.factors.prime-is-irreducible]] a nonzero prime in this domain would be irreducible. $\blacksquare$
 source:
   path: library/evidence/prime-elements.md
   original: true
@@ -59,7 +59,6 @@ steps:
   title: Exclude primes too
   output: No element is irreducible and no nonzero element is prime.
   after:
-  - s1
   - s3
 hypotheses:
 - hypothesis: All nonnegative rational exponents are allowed, with finite support.
@@ -77,9 +76,9 @@ hypotheses:
   - s1
 lean:
   path: lean/Arche/Lessons/Rings/RationalExponents.lean
-  declaration: Arche.RationalExponents.noIrreducible
-  scope: monomialSplit gives the direct monomial calculation. noIrreducible uses common, Complex.exists_root,
-    the factor theorem and splitRoot. noPrime uses the domain implication.
+  declaration: Arche.RationalExponents.splitting
+  scope: Includes nonexistence of irreducibles and primes, a product of two nonunits for every nonzero nonunit,
+    and the separate monomial decomposition.
 proves: ring.factors.no-atoms
 annotations:
   quoted:

@@ -389,14 +389,16 @@
       "status": "exact",
       "atoms": [
         "ring.factors.prime-is-irreducible",
-        "ring.factors.prime-is-irreducible.proof"
+        "ring.factors.prime-is-irreducible.proof",
+        "ring.factors.prime-is-irreducible.proof-by-divisibility"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.factors.prime-is-irreducible.proof"
+          "ring.factors.prime-is-irreducible.proof-by-divisibility"
         ]
-      }
+      },
+      "note": "The direct product divisibility proof needs no ideals. The ideal proof is retained as a second route."
     },
     {
       "ticket": 438,
@@ -457,7 +459,16 @@
         "ring.factors.four-atoms",
         "ring.factors.false-converse",
         "ring.factors.false-converse.witness"
-      ]
+      ],
+      "print": {
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "The norm takes values in the nonnegative integers, since its value at zero is zero. For xy = 1 use N(x)N(y) = 1, hence each norm is 1. Inferring the unit list from xy = ±1 alone would assume it.",
+        "corrected": [
+          "ring.factors.minus-five",
+          "ring.factors.minus-five.proof"
+        ]
+      }
     },
     {
       "ticket": 438,

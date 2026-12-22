@@ -3,7 +3,7 @@ kind: proof
 cluster: ring-factors
 status: draft
 title: Interpreting a larger principal ideal as a factor
-gist: An intermediate proper principal ideal would give a factorization without a unit, and equality of ideals
+gist: An intermediate proper principal ideal would give a factorisation without a unit, and equality of ideals
   forces the complementary factor to be a unit.
 body: |-
   *The idea*
@@ -14,11 +14,11 @@ body: |-
 
   *Step 1.* If $a$ is irreducible then $(a)$ is nonzero and maximal among proper principal ideals. The generator $a$ is nonzero and a nonunit, so its ideal contains a nonzero element and is proper by [[ring.factors.unit-ideal]]. Suppose $(a)\subseteq(s)\subsetneq R$. By [[ring.factors.proper]] we have $a=sc$. Since $s$ is a nonunit, $c$ is a unit. Thus $s=ac^{-1}$ and the inclusion reverses, proving equality.
 
-  *Step 2.* A nonzero maximal member of the proper principal ideals has an irreducible generator. Let $(a)$ be such a member. Its generator is nonzero and a nonunit. For $a=bc$ we have $(a)\subseteq(b)$. If $(b)=R$, then $b$ is a unit. Otherwise maximality gives $(a)=(b)$, so $b=av$ for some $v$. Substituting yields
+  *Step 2.* A nonzero maximal member of the proper principal ideals has an irreducible generator. Let $(a)$ be such a member. Its generator is nonzero and a nonunit. For $a=bc$ we have $(a)\subseteq(b)$ by [[ring.factors.proper]]. If $(b)=R$, then $b$ is a unit by [[ring.factors.unit-ideal]]. Otherwise maximality gives $(a)=(b)$, so $b=av$ for some $v$. Substituting yields
   $$b=bcv.$$
-  Since $a\ne0$, also $b\ne0$. Cancelling $b$ gives $cv=1$, so $c$ is a unit. Every factorization is therefore trivial.
+  Since $a\ne0$, also $b\ne0$. By [[ring.forced.domain]] and [[ring.divisors.left]], cancelling $b$ gives $cv=1$, so $c$ is a unit. Every factorisation is therefore trivial.
 
-  *Step 3.* No element of a field is irreducible. Zero is excluded by definition, and every other element has an inverse. $\blacksquare$
+  *Step 3.* No element of a field is irreducible. Zero is excluded by definition, and every other element has an inverse by [[ring.witt.field]]. $\blacksquare$
 source:
   path: library/evidence/prime-elements.md
   original: true
@@ -29,13 +29,19 @@ requires:
   reason: Recognise when a factor generates the whole ring.
 - atom: ring.factors.proper
   capability: apply
-  reason: Read a containment as a factorization.
+  reason: Read a containment as a factorisation.
 - atom: ring.content.criteria
   capability: apply
-  reason: Test both cases of trivial factorization.
+  reason: Test both cases of trivial factorisation.
 - atom: ring.witt.field
   capability: apply
   reason: Exclude all nonzero elements in the field case.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use the nonvanishing of a factor of the nonzero generator.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Cancel the factor generating the equal principal ideal.
 parts:
 - id: idea
   title: The idea
@@ -61,9 +67,9 @@ hypotheses:
   - s3
 lean:
   path: lean/Arche/Lessons/Rings/PrincipalTests.lean
-  declaration: Arche.PrincipalTests.principalMax
-  scope: Use a unit cofactor in the forward direction. In the reverse direction compare the first factor ideal,
-    write its generator as a multiple and cancel it. noField handles the field case.
+  declaration: Arche.PrincipalTests.maximalTest
+  scope: Both directions of the maximality criterion with the nonzero and proper conditions, and exclusion
+    of every element of any field.
 proves: ring.factors.maximal-principal
 techniques:
 - atom: tech.double-inclusion

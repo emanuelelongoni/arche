@@ -5,7 +5,7 @@ status: draft
 body: |-
   Let $R$ be an integral domain and let $a \in R$ be a nonzero prime element. Then $a$ is irreducible.
 
-  In detail, $a$ is not a unit, and if $a = bc$ with $b, c \in R$ then $b$ or $c$ is a unit.
+  In detail, $a$ is not a unit, and if $a = bc$ with $b, c \in R$ then $b$ or $c$ is a unit. The nonzero prime condition agrees with [[ring.content.criteria]], while [[ring.factors.prime-irreducible]] allows the zero prime.
 source:
   path: library/sources/A.p270-273.prime-irreducible.json
   part: prime-is-irreducible
@@ -16,6 +16,9 @@ requires:
   capability: read
   reason: Read prime and irreducible, with 0 allowed as a prime element, so that the word nonzero is a real
     hypothesis.
+- atom: ring.content.criteria
+  capability: read
+  reason: Read primality through the nonzero product convention for the direct proof.
 relations:
 - relation: illuminates
   target: ring.content.ufd
@@ -28,4 +31,4 @@ relations:
   reason: The proper nonzero ideal test makes the nonzero convention explicit.
   relation: illuminates
 title: Nonzero primes are irreducible
-gist: In a domain the product test for a nonzero prime forces a unit in every factorization.
+gist: In a domain the product test for a nonzero prime forces a unit in every factorisation.

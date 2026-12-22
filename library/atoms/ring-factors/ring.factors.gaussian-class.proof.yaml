@@ -13,9 +13,9 @@ body: |-
 
   *Step 1.* The class of $z=a+bi$ consists of $z,-z,iz,-iz$. Use [[ring.factors.classes]] with the units from [[ring.residues.gaussian-units]]. This both produces every listed associate and excludes any others.
 
-  *Step 2.* The two imaginary unit multipliers give $-b+ai$ and $b-ai$. Since $i^2=-1$,
+  *Step 2.* The two imaginary unit multipliers give $-b+ai$ and $b-ai$. Since $i^2=-1$ by [[ring.residues.gaussian-norm]],
   $$i(a+bi)=ai+b i^2=-b+ai,\qquad -i(a+bi)=b-ai.$$
-  Together with $a+bi$ and $-a-bi$ these exhaust the class. If $z\ne0$, cancellation makes the products distinct. For $z=0$ they all vanish. $\blacksquare$
+  Together with $a+bi$ and $-a-bi$ these exhaust the class. If $z\ne0$, the products are distinct by [[ring.divisors.left]], since the Gaussian integers lie in the field of complex numbers. For $z=0$ they all vanish. $\blacksquare$
 source:
   path: library/evidence/prime-elements.md
   original: true
@@ -30,6 +30,9 @@ requires:
 - atom: ring.residues.gaussian-norm
   capability: apply
   reason: Use the coordinate product for the imaginary unit.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Cancel a nonzero Gaussian integer to distinguish the four unit multiples.
 parts:
 - id: idea
   title: The idea

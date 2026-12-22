@@ -39,12 +39,11 @@ steps:
   - s1
 hypotheses:
 - hypothesis: The ring is an integral domain.
-  used_in:
-  - s1
-  - s2
+  used_in: []
   note: Only commutative ideal arithmetic is used.
 lean:
   path: lean/Arche/Lessons/Rings/PrincipalTests.lean
-  declaration: Arche.PrincipalTests.proper
-  scope: The companion divides tests inclusion on a generator. proper combines both directions with lt_iff_le_not_ge.
+  declaration: Arche.PrincipalTests.divisorTests
+  scope: Identifies divisibility with reverse inclusion and divisibility without equality of ideals with strict
+    reverse inclusion.
 proves: ring.factors.proper

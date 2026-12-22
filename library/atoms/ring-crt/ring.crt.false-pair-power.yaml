@@ -1,0 +1,19 @@
+id: ring.crt.false-pair-power
+kind: refuted-claim
+cluster: ring-crt
+status: draft
+title: Powers of two generators in commutative rings
+gist: Even in a commutative ring the powers of two generators need not generate the corresponding ideal power.
+body: |-
+  **False.** In every commutative ring with identity, for $a,b\in R$ and integer $m\ge1$, one has $(a,b)^m=(a^m,b^m)$.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.ordered
+  capability: read
+  reason: Take the power of the entire ideal.
+- atom: ring.chains.span
+  capability: read
+  reason: Generate the comparison ideal from the two individual powers.

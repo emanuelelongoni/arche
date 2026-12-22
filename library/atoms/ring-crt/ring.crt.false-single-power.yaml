@@ -1,0 +1,19 @@
+id: ring.crt.false-single-power
+kind: refuted-claim
+cluster: ring-crt
+status: draft
+title: Principal powers in arbitrary rings
+gist: Raising a generator to a positive power need not generate the corresponding power of its two-sided ideal.
+body: |-
+  **False.** For every ring $R$ with identity, $a\in R$ and integer $m\ge1$, the two-sided ideals $(a)^m$ and $(a^m)$ coincide.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.span
+  capability: read
+  reason: Use two-sided generation in a possibly noncommutative ring.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Distinguish the repeated ideal product from an element power.

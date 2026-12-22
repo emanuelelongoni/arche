@@ -1,0 +1,28 @@
+id: x.ring.crt.distribute
+kind: problem
+cluster: ring-crt
+status: draft
+title: Distributing over an ideal sum
+gist: Compare multiplication before and after splitting an ideal sum.
+body: |-
+  Let $I,J,K$ be two-sided ideals in a ring with identity. Prove $I(J+K)=IJ+IK$ and $(J+K)I=JI+KI$.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.ordered
+  capability: read
+  reason: Track which factor is on the left.
+- atom: ring.split.ideals
+  capability: read
+  reason: Use the sum consisting of elements j plus k.
+exercises:
+- atom: ring.crt.sums
+  capability: apply
+- atom: ring.chains.span
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

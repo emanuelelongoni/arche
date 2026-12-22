@@ -1,0 +1,19 @@
+id: ring.crt.nilpotent
+kind: definition
+cluster: ring-crt
+status: draft
+title: Nilpotent ideal
+gist: An ideal is nilpotent when some positive power of it is the zero ideal.
+body: |-
+  A two-sided ideal $I$ in a ring with identity is **nilpotent** if there exists an integer $m\ge1$ such that $I^m=\{0\}$. For example, in $\mathbb Z/4$ the ideal of even classes consists of $[0]$ and $[2]$. Every product of two such classes vanishes because $[2]^2=[4]=[0]$. Every finite sum of these products is therefore zero, so the ideal has square zero.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.ordered
+  capability: read
+  reason: Understand a positive power as a repeated ideal product.
+- atom: ring.crt.sums
+  capability: apply
+  reason: Pass from vanishing products to vanishing sums in the example.

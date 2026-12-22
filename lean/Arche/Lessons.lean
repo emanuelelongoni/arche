@@ -623,3 +623,10 @@ import Arche.Lessons.Spectral.Orthogonal
 import Arche.Lessons.Spectral.Positive
 import Arche.Lessons.Spectral.SquareRoot
 import Arche.Lessons.Spectral.Variational
+import Arche.Lessons.Reciprocity.GaussLemma
+import Arche.Lessons.Reciprocity.MinusOne
+import Arche.Lessons.Reciprocity.Squares
+import Arche.Lessons.Reciprocity.Zolotarev
+import Arche.Lessons.SingularValues.Gram
+import Arche.Lessons.SingularValues.Hadamard
+import Arche.Lessons.SingularValues.LeastSquares

@@ -17,9 +17,6 @@ body: |-
 
   *Step 3.* The original sequence stabilises. Ascending terms are pairwise comparable. Apply [[ring.chains.two-tests]] to the two stabilised sequences. Concretely, beyond their common stopping index $N$, each $b\in J_m$ has the form $a+i$ with $a\in J_N$ and $i\in I$. Then $i=b-a\in J_m\cap I=J_N\cap I$, so $b\in J_N$. $\blacksquare$
 requires:
-- atom: ring.quotient.chain-conditions
-  capability: apply
-  reason: Identify the criterion being established for ascending sequences.
 - atom: ring.quotient.ideals
   capability: apply
   reason: Pass from an ascending sequence in the quotient to its sequence of preimages.
@@ -86,3 +83,7 @@ techniques:
   citation: Take full preimages of the ascending quotient chain.
   span:
   - s1
+relations:
+- relation: illuminates
+  target: ring.quotient.chain-conditions
+  reason: The same sum and intersection argument also works for descending chains.

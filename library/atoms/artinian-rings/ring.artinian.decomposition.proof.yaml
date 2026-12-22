@@ -96,10 +96,7 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
   declaration: Arche.ArtinianProducts.decomposition
-  scope: Finite maximal spectrum and IsArtinianRing.isNilpotent_nilradical supply the inputs. decomposeAt
-    uses coprime, IsArtinianRing.nilradical_pow_eq_iInf for the product calculation, Ideal.quotientInfRingEquivPiQuotient
-    and quotientBot for the exact reduction formula, the Artinian quotient instance and localFactor by
-    correspondence. Includes the empty family equivalence.
+  scope: ArtinianTests.nilpotent and radicals give the positive exponent. In decomposeAt, finitelyMany and maximalPowers give the zero product. Pairwise coprimeness identifies it with the intersection. The quotient CRT and quotientBot give the reduction formula, and localFactor gives locality. The empty family is included.
 proves: ring.artinian.decomposition
 hypotheses:
 - hypothesis: $R$ is commutative with identity.
@@ -111,6 +108,7 @@ hypotheses:
 - hypothesis: $R$ is Artinian.
   used_in:
   - s1
+  - s2
   - s4
 techniques:
 - atom: tech.map-into-a-product-by-components

@@ -48,8 +48,7 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
   declaration: Arche.ArtinianProducts.localDescription
-  scope: localMembers gives nonunits. IsArtinianRing.isUnit_iff_mem_nonZeroDivisors supplies the partition
-    after splitting off zero, with both directions and both inequalities.
+  scope: localMembers gives the nonunits. After the zero case, ArtinianTests.nonunit supplies a nonzero annihilator and ArtinianTests.unitAvoids rules one out for each unit.
 proves: ring.artinian.local-divisors
 hypotheses:
 - hypothesis: $R$ is commutative with identity, local with maximal ideal $M$.

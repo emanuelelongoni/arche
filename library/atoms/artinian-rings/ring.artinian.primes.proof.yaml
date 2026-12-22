@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* $R/P$ is Artinian. The projection $\pi:R\to R/P$ is surjective by [[ring.quotient.ring]]. Preimages of ideals are ideals because $\pi$ preserves differences and products. A descending chain $L_i$ therefore gives
   $$\pi^{-1}L_1\supseteq\pi^{-1}L_2\supseteq\cdots.$$
-  These ideals stabilise by [[ring.chains.conditions]]. Applying $\pi$ recovers every $L_i$ by surjectivity, so the original chain stabilises too.
+  These ideals stabilise by [[ring.chains.conditions]]. Applying $\pi$ recovers every $L_i$ by surjectivity, so the original chain stabilises too. This proves the quotient implication of [[ring.quotient.chain-conditions]] in this case.
 
   *Step 2.* If $P$ is prime then $P$ is maximal. The prime quotient criterion [[ring.spec.quotient-domain]] makes $R/P$ an integral domain. Since this quotient is Artinian, [[ring.artinian.field]] makes it a field. The ambient ring is commutative with identity, so [[ring.maximal.field]] gives maximality of $P$.
 
@@ -87,3 +87,7 @@ techniques:
   citation: Lift a descending sequence of ideals along the projection and recover it by surjectivity.
   span:
   - s1
+relations:
+- relation: illuminates
+  target: ring.quotient.chain-conditions
+  reason: The projection argument proves the descent of DCC without needing the converse.

@@ -1,3 +1,4 @@
+import Arche.Lessons.Rings.ArtinianTests
 import Mathlib
 import Arche.Lessons.Rings.LocalCriteria
 
@@ -119,13 +120,12 @@ theorem localDescription [IsArtinianRing R] (h : Local R) {M : Ideal R} (hM : M.
   refine ⟨cap, fun a => ?_⟩
   by_cases z : a = 0
   · simp [z]
-  rw [cap,IsArtinianRing.isUnit_iff_mem_nonZeroDivisors,mem_nonZeroDivisors_iff]
-  simp only [mul_comm _ a, and_self, not_forall, z, false_or]
+  rw [cap]
   constructor
-  · rintro ⟨x,hx,nx⟩
-    exact ⟨z,x,nx,hx⟩
-  rintro ⟨_,x,nx,hx⟩
-  exact ⟨x,hx,nx⟩
+  · exact fun h => Or.inr ⟨z, ArtinianTests.nonunit a h⟩
+  rintro (ha | ⟨_,x,hx,he⟩) hu
+  · exact z ha
+  exact (ArtinianTests.unitAvoids hu hx).1 he
 
 open MaximalSpectrum
 variable [IsArtinianRing R]
@@ -140,7 +140,16 @@ theorem decomposeAt (n : ℕ) (hn : 0 < n) (hz : nilradical R ^ n = ⊥) :
   have pair : Pairwise (Function.onFun IsCoprime J) := by
     intro M N h
     exact coprime M.isMaximal N.isMaximal (fun eq => h (MaximalSpectrum.ext eq)) n n
-  have inf : (⨅ M, J M) = ⊥ := (IsArtinianRing.nilradical_pow_eq_iInf R n).symm.trans hz
+  let s := (ArtinianTests.finitelyMany R).toFinset
+  have hs : ∀ M, M ∈ s ↔ M.IsMaximal := fun M => Set.Finite.mem_toFinset _
+  have product := ArtinianTests.maximalPowers s hs n (by rw [(ArtinianTests.radicals R).1, hz])
+  have disjointPowers : (s : Set (Ideal R)).Pairwise
+      (fun I K => IsCoprime (I ^ n) (K ^ n)) :=
+    fun I hi K hk ne => coprime ((hs I).mp hi) ((hs K).mp hk) ne n n
+  rw [Ideal.prod_eq_iInf_of_pairwise_isCoprime (J := fun I => I ^ n) disjointPowers] at product
+  have inf : (⨅ M, J M) = ⊥ := by
+    refine le_bot_iff.mp (le_trans ?_ product.le)
+    exact le_iInf fun I => le_iInf fun hi => iInf_le J ⟨I, (hs I).mp hi⟩
   let e := ((RingEquiv.quotientBot R).symm.trans (Ideal.quotEquivOfEq inf.symm)).trans
     (Ideal.quotientInfRingEquivPiQuotient J pair)
   refine ⟨⟨e,fun _ _ => rfl⟩,fun M => ⟨?_,?_⟩⟩
@@ -155,12 +164,12 @@ theorem decomposition (R : Type*) [CommRing R] [IsArtinianRing R] :
       (∃ e : R ≃+* (∀ M : MaximalSpectrum R, R ⧸ M.asIdeal ^ n),
         ∀ a M, e a M = Ideal.Quotient.mk (M.asIdeal ^ n) a) ∧
       ∀ M : MaximalSpectrum R, IsArtinianRing (R ⧸ M.asIdeal^n) ∧ Local (R ⧸ M.asIdeal^n) := by
-  obtain ⟨m,hm⟩ := IsArtinianRing.isNilpotent_nilradical R
-  have hz : nilradical R ^ (m+1) = ⊥ := by rw [pow_succ,hm,zero_mul,Ideal.zero_eq_bot]
-  refine ⟨inferInstance,?_,⟨m+1,Nat.succ_pos _,hz⟩,decomposeAt⟩
+  obtain ⟨m,hm,hz⟩ := ArtinianTests.nilpotent R
+  rw [(ArtinianTests.radicals R).1] at hz
+  refine ⟨inferInstance,?_,⟨m,hm,hz⟩,decomposeAt⟩
   constructor
   · intro empty
-    obtain ⟨⟨e,_⟩,_⟩ := decomposeAt _ (Nat.succ_pos _) hz
+    obtain ⟨⟨e,_⟩,_⟩ := decomposeAt m hm hz
     exact ⟨fun a b => e.injective (funext fun i => isEmptyElim i)⟩
   intro sub
   exact ⟨fun M => M.isMaximal.ne_top (Subsingleton.elim _ _)⟩

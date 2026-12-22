@@ -17,12 +17,15 @@ body: |-
   $$\alpha^2=-2\beta$$
   supplies $2,\beta$, and $\alpha$ divides its own square. Units and negatives also work. But $4\mid-2\beta$ would imply $2\mid\beta$ by cancelling $2$ with [[ring.divisors.left]] in this domain, impossible by the same divisor lists. This excludes both signs of $4$.
 
-  *Step 3.* The scaled pair has no gcd and the original pair has no lcm. Since $\alpha$ and $\beta$ are common divisors of the scaled pair, a gcd would have to be divisible by both. This rules out the units, since a divisor of a unit is itself a unit. Each nonunit on the scaled list is associated with just one of $2,\alpha,\beta$, which are incomparable by [[ring.gcd.quadratic]]. Thus none is divisible by both. For the lcm, note that $\alpha$ and $\beta$ divide both scaled entries, so both entries are common multiples of the original pair. An original lcm would have to divide both scaled entries while being divisible by $\alpha,\beta$, exactly the impossible combination. $\blacksquare$
+  *Step 3.* The scaled pair has no gcd and the original pair has no lcm. Since $\alpha$ and $\beta$ are common divisors of the scaled pair, a gcd would have to be divisible by both. This rules out the units, since a divisor of a unit is itself a unit by [[ring.units.commutative]]. Each nonunit on the scaled list is associated with just one of $2,\alpha,\beta$, which are incomparable by [[ring.gcd.quadratic]]. Thus none is divisible by both. For the lcm, note that $\alpha$ and $\beta$ divide both scaled entries, so both entries are common multiples of the original pair. An original lcm would have to divide both scaled entries while being divisible by $\alpha,\beta$, exactly the impossible combination. $\blacksquare$
 source:
   path: library/evidence/common-factors.md
   original: true
 references: []
 requires:
+- atom: ring.units.commutative
+  capability: apply
+  reason: Exclude both units from the possible gcds of the scaled pair.
 - atom: ring.gcd.quadratic
   capability: apply
   reason: Use the products and signed divisor lists to exhaust the candidates.

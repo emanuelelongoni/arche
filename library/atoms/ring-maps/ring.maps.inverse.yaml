@@ -1,0 +1,23 @@
+id: ring.maps.inverse
+kind: statement
+cluster: ring-maps
+status: draft
+title: The inverse of a ring isomorphism
+gist: The inverse function of a bijective ring map preserves both operations and the identity.
+body: Let $f:R\to S$ be an isomorphism [[ring.maps.kinds]], meaning a bijective ring map [[ring.forced.map]].
+  Its inverse function $f^{-1}:S\to R$ is a ring isomorphism.
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.kinds
+  capability: read
+  reason: Use both existence and uniqueness of preimages.
+- atom: ring.forced.map
+  capability: read
+  reason: Include the identity alongside the two operations.
+relations:
+- target: grp.homs.inverse-of-isomorphism
+  relation: illuminates
+  reason: The additive assertion alone follows from the group version.

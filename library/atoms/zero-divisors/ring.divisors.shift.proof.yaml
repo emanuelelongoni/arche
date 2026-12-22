@@ -1,0 +1,79 @@
+id: ring.divisors.shift.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+title: An empty first position and a recoverable tail
+gist: The first coordinate vanishes after shifting, while the shifted tail retains every input coordinate.
+body: |-
+  *The idea*
+
+  A map applied after the shift can look only at the new first entry and see zero every time. A map applied before the shift cannot hide its output that way. Every entry it produces will be visible one place later.
+
+  *The argument*
+
+  *Step 1.* Both $\rho$ and $P$ are nonzero elements of $E$. The shift is linear by [[ring.seq.shifts]]. Each output coordinate of $P$ is zero or the first input coordinate, so $P$ preserves sums and scalar multiples [[lin.maps.linear]]. Both maps therefore belong to the ring $E$ [[ring.seq.endomorphisms.linear]]. On $e=(1,0,0,\ldots)$ they give $\rho e=(0,1,0,\ldots)$ and $Pe=e$, both nonzero.
+
+  *Step 2.* $P\rho=0$, so $\rho$ is a right zero divisor, while $\rho P\ne0$. Indeed $P(\rho x)$ is zero for every $x$ because $(\rho x)_0=0$. Both factors are nonzero, and $\rho$ is on the right [[ring.divisors.roman]]. Reversing the order gives $(\rho P)e=\rho e\ne0$.
+
+  *Step 3.* No nonzero $T\in E$ can satisfy $\rho T=0$. If $\rho T=0$, for each sequence $x$ and each $j\ge0$,
+  $$(Tx)_j=(\rho(Tx))_{j+1}=0.$$
+  Every output is therefore the zero sequence [[ring.seq.ambient]], forcing $T=0$. This rules out a left zero divisor by [[ring.divisors.roman]]. $\blacksquare$
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Verify that the coordinate projection preserves linear combinations.
+- atom: ring.seq.shifts
+  capability: apply
+  reason: Use linearity of the right shift and recover the original sequence from the shifted tail.
+- atom: ring.seq.endomorphisms.linear
+  capability: apply
+  reason: Put both linear maps in the same ring and multiply them by composition.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Distinguish a left annihilator from a right annihilator of the shift.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Reconstruct an output sequence from all of its entries.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: maps
+  title: Test the operators on a single sequence
+  output: Both $\rho$ and $P$ are nonzero elements of $E$.
+- id: project
+  title: Read the empty coordinate
+  output: $P\rho=0$, so $\rho$ is a right zero divisor, while $\rho P\ne0$.
+  after:
+  - maps
+- id: tail
+  title: Recover every output
+  output: No nonzero $T\in E$ can satisfy $\rho T=0$, so $\rho$ is not a left zero divisor.
+hypotheses:
+- hypothesis: The operators are the right shift and the first coordinate projection on real sequences.
+  used_in:
+  - maps
+  - project
+  - tail
+- hypothesis: Multiplication is composition in the linear endomorphism ring.
+  used_in:
+  - maps
+  - project
+  - tail
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroOperators.lean
+  declaration: Arche.ZeroOperators.rightShift
+  scope: Applies shift to the real right shift from Arche.FunctionExamples. Its two coordinate equations hold
+    by definition. Checks both nonzero maps, both orders of composition and both zero divisor tests.
+proves: ring.divisors.shift
+techniques:
+- atom: tech.work-coordinatewise
+  span:
+  - tail
+  citation: Recover each coordinate of the map applied first from the next coordinate of the composite.

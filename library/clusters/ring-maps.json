@@ -1,6 +1,6 @@
 {
   "id": "ring.maps",
-  "scope": "Subrings, generation, images and preimages under ring maps, products of maps and isomorphism theorems.",
+  "scope": "Subrings, generation, images and preimages under ring maps, products of maps and isomorphism theorems. Tests for unital homomorphisms, embeddings and isomorphisms, including polynomial and matrix examples.",
   "blueprint": "library/evidence/ring-subrings.md",
   "anchors": [
     {
@@ -122,15 +122,139 @@
     {
       "id": "x.ring.maps.third",
       "gist": "Prove the third isomorphism theorem for rings and describe the map on classes."
+    },
+    {
+      "id": "ring.maps.corner-map.proof",
+      "gist": "The first diagonal entry recovers the input, while the second diagonal entry detects the lost identity."
+    },
+    {
+      "id": "ring.maps.corner-map",
+      "gist": "The upper left corner preserves sums and products injectively but misses the matrix identity."
+    },
+    {
+      "id": "ring.maps.epic.proof",
+      "gist": "Agreement on integers forces agreement on reciprocal denominators and hence on every rational."
+    },
+    {
+      "id": "ring.maps.epic",
+      "gist": "The inclusion of the integers in the rationals is epic among unital rings but is not surjective."
+    },
+    {
+      "id": "ring.maps.evaluation.proof",
+      "gist": "Constants supply all values, and the zero fibre is the root condition itself."
+    },
+    {
+      "id": "ring.maps.evaluation",
+      "gist": "Evaluation hits every field element, and its kernel consists of the polynomials vanishing at the chosen point."
+    },
+    {
+      "id": "ring.maps.false-identity.witness",
+      "gist": "The zero function preserves the two operations and sends the identity to zero."
+    },
+    {
+      "id": "ring.maps.false-identity",
+      "gist": "Preserving sums and products need not preserve the multiplicative identity."
+    },
+    {
+      "id": "ring.maps.identity.proof",
+      "gist": "Squaring the image of the identity leaves it unchanged, and group cancellation identifies it."
+    },
+    {
+      "id": "ring.maps.identity",
+      "gist": "A product-preserving function sends the identity to an idempotent, which must be the identity in a group."
+    },
+    {
+      "id": "ring.maps.injective.proof",
+      "gist": "Two inputs map to the same value precisely when their difference maps to zero."
+    },
+    {
+      "id": "ring.maps.injective",
+      "gist": "A ring map is injective exactly when only zero maps to zero."
+    },
+    {
+      "id": "ring.maps.inverse.proof",
+      "gist": "Writing the two inputs as images turns the preservation laws for the inverse into those for the original map."
+    },
+    {
+      "id": "ring.maps.inverse",
+      "gist": "The inverse function of a bijective ring map preserves both operations and the identity."
+    },
+    {
+      "id": "ring.maps.kinds",
+      "gist": "Injectivity, surjectivity and bijectivity distinguish embeddings, surjections and isomorphisms."
+    },
+    {
+      "id": "ring.maps.units.proof",
+      "gist": "Mapping the two products equal to $1$ exhibits an inverse on each side."
+    },
+    {
+      "id": "ring.maps.units",
+      "gist": "A ring map sends units to units and their inverses to the corresponding inverses."
+    },
+    {
+      "id": "x.ring.maps.determinant.solution",
+      "gist": "In every size at least two, two singular diagonal matrices can add to the identity."
+    },
+    {
+      "id": "x.ring.maps.determinant",
+      "gist": "Decide in each size whether the determinant respects all ring operations."
+    },
+    {
+      "id": "x.ring.maps.injective.solution",
+      "gist": "The zero fibre detects precisely the differences of inputs that share a value."
+    },
+    {
+      "id": "x.ring.maps.injective",
+      "gist": "Prove the kernel test for a ring homomorphism in both directions."
+    },
+    {
+      "id": "x.ring.maps.inverse.solution",
+      "gist": "Preimages of two elements give preimages of their sum and product."
+    },
+    {
+      "id": "x.ring.maps.inverse",
+      "gist": "Check the preservation laws of the inverse function."
+    },
+    {
+      "id": "x.ring.maps.polynomial-rings.solution",
+      "gist": "The real polynomial ring has the unit $2$ in addition to the two signs available over the integers."
+    },
+    {
+      "id": "x.ring.maps.polynomial-rings",
+      "gist": "Compare the rings of polynomials with integer and real coefficients."
+    },
+    {
+      "id": "x.ring.maps.scalar.solution",
+      "gist": "Scalar matrices add and multiply as their scalar entries do, and one diagonal entry recovers the scalar."
+    },
+    {
+      "id": "x.ring.maps.scalar",
+      "gist": "Test the map assigning a scalar matrix to each element of a field."
+    },
+    {
+      "id": "x.ring.maps.trace.solution",
+      "gist": "Two off-diagonal entries produce a diagonal entry after multiplication, so trace fails the product test in size at least two."
+    },
+    {
+      "id": "x.ring.maps.trace",
+      "gist": "Determine which positive matrix sizes let the trace define a ring map."
+    },
+    {
+      "id": "x.ring.maps.units.solution",
+      "gist": "The images multiply to the target identity in both orders."
+    },
+    {
+      "id": "x.ring.maps.units",
+      "gist": "Determine how a ring map acts on a unit and its inverse."
     }
   ],
   "inventory": {
-    "problem": 14,
-    "statement": 19,
-    "solution": 14,
-    "proof": 19,
-    "refuted-claim": 3,
-    "definition": 2,
-    "witness": 3
+    "problem": 21,
+    "statement": 26,
+    "solution": 21,
+    "proof": 26,
+    "refuted-claim": 4,
+    "definition": 3,
+    "witness": 4
   }
 }

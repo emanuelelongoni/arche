@@ -7,13 +7,13 @@ gist: Sending each class to the quotient of its embedded entries gives a field i
 body: |-
   *The answer*
 
-  The localisation is the field of fractions via $a/m\mapsto j(a)/j(m)$, where $j$ is the ordinary inclusion. A nonzero numerator is an allowed denominator, so reversing the entries of a nonzero fraction gives its inverse.
+  The localisation is the field of fractions via $a/m\mapsto j(a)/j(m)$, where $j:R\to K$ is the given map. A nonzero numerator is an allowed denominator, so reversing the entries of a nonzero fraction gives its inverse.
 
   *The argument*
 
   *Step 1.* The set is multiplicative and the localisation is a field. Since $R$ is a domain, $1$ belongs to $M$ and products of members remain nonzero. By [[ring.localisation.domain]], the result is a domain with $a/m\ne0$ exactly when $a\ne0$. Then $m/a$ is allowed, and [[ring.localisation.arithmetic]] with [[ring.localisation.identity]] gives $(a/m)(m/a)=am/(am)=1$. This establishes the field property.
 
-  *Step 2.* The two fields are isomorphic by their matching names. Use the ordinary fraction rules quoted in [[ring.forced.arithmetic]]. Multiplying by $j(m)j(n)\ne0$ reduces equality of the proposed images to $j(an)=j(bm)$, hence to $an=bm$ by injectivity. This agrees with the localisation test and with [[ring.forced.pairs]] for the ordinary construction. Thus the rule is independent of names and injective. Every ordinary fraction supplies a preimage. Sums and products have the same formulas on both sides, so this bijection preserves the operations. On $a/1$ it gives $j(a)$, including $1$ for $a=1$. This is the comparison in [[ring.localisation.fractions]]. $\blacksquare$
+  *Step 2.* The two fields are isomorphic by their matching names. Use the ordinary fraction rules quoted in [[ring.forced.arithmetic]]. Multiplying by $j(m)j(n)\ne0$ reduces equality of the proposed images to $j(an)=j(bm)$, hence to $an=bm$ by injectivity. This agrees with the localisation test and with [[ring.forced.pairs]] for the ordinary construction. Thus the rule is independent of names and injective. Every element of $K$ is some $j(a)/j(m)$, the image of $a/m$. Sums and products have the same formulas on both sides, so this bijection preserves the operations. On $a/1$ it gives $j(a)$, including $1$ for $a=1$. This is the comparison in [[ring.localisation.fractions]]. $\blacksquare$
 source:
   path: library/evidence/localisation.md
   original: true

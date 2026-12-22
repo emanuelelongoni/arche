@@ -80,7 +80,43 @@ theorem invert (x : fractions P F) (hx : x ∉ numerators P F) : IsUnit x := by
   rw [h, div_mul_div_comm,mul_comm (j d), div_self (mul_ne_zero (nz P F ha) (nz P F hd))]
 
 omit [IsDomain R] in
+theorem identify :
+    ∃ e : Localization P.primeCompl ≃+* fractions P F,
+      ∀ a : R, ∀ d : P.primeCompl, (e (Localization.mk a d) : F) = j a / j d := by
+  have units : ∀ d : P.primeCompl, IsUnit (j d) :=
+    fun d => isUnit_iff_ne_zero.mpr (nz P F d.property)
+  let f : Localization P.primeCompl →+* F := IsLocalization.lift units
+  have val (a : R) (d : P.primeCompl) : f (Localization.mk a d) = j a / j d := by
+    rw [Localization.mk_eq_mk'_apply]
+    apply (IsLocalization.lift_mk'_spec units _ _ _).mpr
+    rw [mul_comm,div_mul_cancel₀ _ (nz P F d.property)]
+  have reps (x : Localization P.primeCompl) : ∃ a : R, ∃ d : P.primeCompl,
+      x = Localization.mk a d := Localization.induction_on x fun _ => ⟨_,_,rfl⟩
+  let g := f.codRestrict (fractions P F) (by
+    intro x
+    obtain ⟨a,d,rfl⟩ := reps x
+    exact ⟨a,d,d.property,val a d⟩)
+  have bij : Function.Bijective g := by
+    constructor
+    · intro x y he
+      obtain ⟨a,d,rfl⟩ := reps x
+      obtain ⟨b,e,rfl⟩ := reps y
+      have hh : f (Localization.mk a d) = f (Localization.mk b e) := congrArg Subtype.val he
+      rw [val,val] at hh
+      have cross := (div_eq_div_iff (nz P F d.property) (nz P F e.property)).mp hh
+      rw [← map_mul,← map_mul] at cross
+      have h := IsFractionRing.injective R F cross
+      rw [Localization.mk_eq_mk_iff,Localization.r_iff_exists]
+      exact ⟨1,by simpa [mul_comm] using h⟩
+    · intro y
+      obtain ⟨a,d,hd,hy⟩ := y.property
+      exact ⟨Localization.mk a ⟨d,hd⟩,Subtype.ext ((val a ⟨d,hd⟩).trans hy.symm)⟩
+  exact ⟨RingEquiv.ofBijective g bij,val⟩
+
+omit [IsDomain R] in
 theorem localRing :
+    (∃ e : Localization P.primeCompl ≃+* fractions P F,
+      ∀ a : R, ∀ d : P.primeCompl, (e (Localization.mk a d) : F) = j a / j d) ∧
     (∀ x : F, x ∈ fractions P F ↔ ∃ a d : R, d ∉ P ∧ x = j a / j d) ∧
     (∀ x : fractions P F, ∀ a d : R, d ∉ P → (x:F) = j a / j d →
       (x ∈ numerators P F ↔ a ∈ P)) ∧
@@ -96,7 +132,7 @@ theorem localRing :
     intro x hx
     by_contra hn
     exact h (Ideal.eq_top_of_isUnit_mem J hx (invert P F x hn))
-  refine ⟨fun _ => Iff.rfl,test P F,invert P F,?_,Ideal.isMaximal_def.mpr ⟨proper,?_⟩,
+  refine ⟨identify P F,fun _ => Iff.rfl,test P F,invert P F,?_,Ideal.isMaximal_def.mpr ⟨proper,?_⟩,
     fun J h => h.eq_of_le proper (greatest J h.ne_top)⟩
   · intro a d ha hd
     refine ⟨⟨d,a,ha,rfl⟩,?_⟩

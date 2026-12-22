@@ -1,0 +1,36 @@
+id: ana.series.harmonic.proof-by-blocks
+kind: proof
+cluster: ana-series
+status: draft
+title: Blocks that are worth one half
+gist: Each block from one power of two to the next adds at least one half.
+body: |-
+  *The idea*
+
+  We have $\frac13+\frac14\ge\frac24$ and $\frac15+\frac16+\frac17+\frac18\ge\frac48$. This goes on for ever.
+
+  *The argument*
+
+  *Step 1.* For every $k\ge0$ we have $\sum_{n=1}^{2^k}\frac1n\ge1+\frac k2$. For $k=0$ both sides are $1$. The next $2^k$ terms, those with $2^k<n\le2^{k+1}$, are at least $\frac1{2^{k+1}}$, so together they are at least $\frac12$. Hence the partial sums have no upper bound. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.harmonic
+requires:
+- atom: ana.series.harmonic
+  capability: read
+  reason: Know what is to be proved.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $k\ge0$ we have $\sum_{n=1}^{2^k}\frac1n\ge1+\frac k2$.
+  title: Estimate a block
+hypotheses:
+- hypothesis: The terms decrease.
+  used_in:
+  - s1

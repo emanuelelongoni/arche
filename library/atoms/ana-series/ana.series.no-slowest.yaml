@@ -1,0 +1,20 @@
+id: ana.series.no-slowest
+kind: statement
+cluster: ana-series
+status: draft
+title: No divergent series is the slowest
+gist: From any divergent series one can make another that diverges even more slowly.
+body: |-
+  Let $a_n>0$, let $\sum a_n$ diverge, and let $S_n=a_1+\cdots+a_n$. Then
+
+  (a) $\displaystyle\sum\frac{a_n}{S_n}$ diverges, although its terms are smaller than the $a_n$ by a factor that tends to $0$,
+
+  (b) $\displaystyle\sum\frac{a_n}{S_n^2}$ converges.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.series.harmonic
+  capability: read
+  reason: Know a series that diverges slowly.

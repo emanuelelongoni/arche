@@ -1,0 +1,36 @@
+id: ana.series.harmonic.proof-by-logarithms
+kind: proof
+cluster: ana-series
+status: draft
+title: Comparison with the logarithm
+gist: Each term is at least the growth of the logarithm over a unit step.
+body: |-
+  *The idea*
+
+  From $n$ to $n+1$ the logarithm grows by $\ln\bigl(1+\frac1n\bigr)$, and this is at most $\frac1n$. So the sum grows at least as fast as the logarithm.
+
+  *The argument*
+
+  *Step 1.* For every $N\ge1$ we have $\sum_{n=1}^N\frac1n\ge\ln(N+1)$. By [[ana.ineq.exponential-tangent]] $1+\frac1n\le e^{1/n}$, so $\frac1n\ge\ln\frac{n+1}n=\ln(n+1)-\ln n$. Add over $n$ from $1$ to $N$; the right side collapses to $\ln(N+1)$. The logarithm is not bounded, so neither are the partial sums. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.harmonic
+requires:
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Compare a number with the logarithm of the next one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $N\ge1$ we have $\sum_{n=1}^N\frac1n\ge\ln(N+1)$.
+  title: Compare each term
+hypotheses:
+- hypothesis: The logarithm is not bounded.
+  used_in:
+  - s1

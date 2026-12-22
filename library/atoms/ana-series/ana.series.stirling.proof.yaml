@@ -1,0 +1,60 @@
+id: ana.series.stirling.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: A decreasing logarithm and the constant from Wallis
+gist: The logarithm of the quotient decreases by small amounts, so there is a limit, and Wallis's product determines
+  it.
+body: |-
+  *The idea*
+
+  Let $u_n=\frac{n!\,e^n}{n^n\sqrt n}$. Show first that $u_n$ converges to a positive number $c$, by looking at the logarithms of neighbouring quotients. Then compare $u_n^2$ with $u_{2n}$: this gives a quotient of factorials that occurs in Wallis's product.
+
+  *The argument*
+
+  Let $u_n=\frac{n!\,e^n}{n^n\sqrt n}$ and $d_n=\ln u_n$.
+
+  *Step 1.* We have $0<d_n-d_{n+1}<\frac1{12}\bigl(\frac1n-\frac1{n+1}\bigr)$. First $d_n-d_{n+1}=\bigl(n+\frac12\bigr)\ln\frac{n+1}n-1$. Put $t=\frac1{2n+1}$. Then $\frac{n+1}n=\frac{1+t}{1-t}$ and $n+\frac12=\frac1{2t}$. From $\ln\frac{1+t}{1-t}=2\bigl(t+\frac{t^3}3+\frac{t^5}5+\cdots\bigr)$ we get
+  $$d_n-d_{n+1}=\frac{t^2}3+\frac{t^4}5+\frac{t^6}7+\cdots.$$
+  This is positive and less than $\frac13(t^2+t^4+t^6+\cdots)=\frac{t^2}{3(1-t^2)}=\frac1{3((2n+1)^2-1)}=\frac1{12n(n+1)}$.
+
+  *Step 2.* The sequence $u_n$ converges to a number $c>0$. By the first step $d_n$ decreases and $d_n-\frac1{12n}$ increases. So $d_n\ge d_n-\frac1{12n}\ge d_1-\frac1{12}$ for all $n$. By [[ana.line.monotone]] $d_n$ converges to some $d$, and $u_n\to c=e^d$.
+
+  *Step 3.* We have $c=\sqrt{2\pi}$, which is the claim. Since $u_n^2\to c^2$ and $u_{2n}\to c$, the quotient $\frac{u_n^2}{u_{2n}}=\frac{(n!)^2\,4^n}{(2n)!}\sqrt{\frac2n}$ tends to $c$. The product of [[ana.series.wallis]] is
+  $$\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}=\Bigl(\frac{4^n(n!)^2}{(2n)!}\Bigr)^2\frac1{2n+1}=\frac{u_n^4}{u_{2n}^2}\cdot\frac n{2(2n+1)}.$$
+  The left side tends to $\frac\pi2$ and the right side to $\frac{c^2}4$. So $c^2=2\pi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.stirling
+requires:
+- atom: ana.series.wallis
+  capability: apply
+  reason: Compute the constant.
+- atom: ana.line.monotone
+  capability: apply
+  reason: Show that a limit exists.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $0<d_n-d_{n+1}<\frac1{12}\bigl(\frac1n-\frac1{n+1}\bigr)$.
+  title: The differences are small
+- id: s2
+  output: The sequence $u_n$ converges to a number $c>0$.
+  title: A limit exists
+  after:
+  - s1
+- id: s3
+  output: We have $c=\sqrt{2\pi}$, which is the claim.
+  title: The constant
+  after:
+  - s2
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1

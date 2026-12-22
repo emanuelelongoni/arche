@@ -1,0 +1,48 @@
+id: ana.series.stolz.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: Adding up the increases
+gist: From a certain place on each increase of the numerator is almost L times that of the denominator.
+body: |-
+  *The idea*
+
+  If the quotient of the increases lies between $L-\varepsilon$ and $L+\varepsilon$ from the index $N$ on, the same holds for the quotient of the total increases since $N$. What happened before $N$ is negligible, because $b_n$ grows without bound.
+
+  *The argument*
+
+  Let $\varepsilon>0$, and let $N$ be such that the quotient of the increases differs from $L$ by at most $\varepsilon$ for all $n\ge N$.
+
+  *Step 1.* For $n\ge N$ we have $|(a_n-a_N)-L(b_n-b_N)|\le\varepsilon(b_n-b_N)$. For each $k\ge N$, $|(a_{k+1}-a_k)-L(b_{k+1}-b_k)|\le\varepsilon(b_{k+1}-b_k)$, because $b_{k+1}-b_k>0$. Add over $k$ from $N$ to $n-1$.
+
+  *Step 2.* For all large $n$ we have $\bigl|\frac{a_n}{b_n}-L\bigr|\le3\varepsilon$. By the first step $|a_n-Lb_n|\le|a_N-Lb_N|+\varepsilon(b_n-b_N)$. For large $n$ we have $b_n>0$. Divide by $b_n$. The quotient $\frac{|a_N-Lb_N|}{b_n}$ tends to $0$, and $\frac{b_n-b_N}{b_n}=1-\frac{b_N}{b_n}$ tends to $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.stolz
+requires:
+- atom: ana.series.stolz
+  capability: read
+  reason: Know the condition on the increases.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge N$ we have $|(a_n-a_N)-L(b_n-b_N)|\le\varepsilon(b_n-b_N)$.
+  title: Sum the inequalities
+- id: s2
+  output: For all large $n$ we have $\bigl|\frac{a_n}{b_n}-L\bigr|\le3\varepsilon$.
+  title: Divide
+  after:
+  - s1
+hypotheses:
+- hypothesis: The $b_n$ increase strictly.
+  used_in:
+  - s1
+- hypothesis: The $b_n$ are not bounded.
+  used_in:
+  - s2

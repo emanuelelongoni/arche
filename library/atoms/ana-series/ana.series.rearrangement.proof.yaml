@@ -1,0 +1,46 @@
+id: ana.series.rearrangement.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: The first terms are used up early
+gist: After finitely many steps the new order has used all the important terms, and the rest is small in any order.
+body: |-
+  *The idea*
+
+  Choose $N$ such that the absolute values of all terms after $a_N$ add up to less than $\varepsilon$. The rearranged series has used $a_1,\ldots,a_N$ after finitely many terms. Whatever else it has used contributes less than $\varepsilon$.
+
+  *The argument*
+
+  *Step 1.* The rearranged series converges absolutely. Each partial sum of $\sum|a_{\sigma(n)}|$ adds finitely many different numbers $|a_k|$, so it is at most $\sum|a_k|$.
+
+  *Step 2.* The two sums agree. Let $\varepsilon>0$, and choose $N$ with $\sum_{k>N}|a_k|<\varepsilon$. Choose $M$ such that $1,\ldots,N$ are among $\sigma(1),\ldots,\sigma(M)$. For $m\ge M$ and $m\ge N$ the difference of $\sum_{n=1}^ma_{\sigma(n)}$ and $\sum_{k=1}^ma_k$ contains only terms $\pm a_k$ with $k>N$, each at most once, since $a_1,\ldots,a_N$ cancel and equal terms cancel. So its absolute value is less than $\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.rearrangement
+requires:
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: Know that the series converges at all.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rearranged series converges absolutely.
+  title: Absolute convergence
+- id: s2
+  output: The two sums agree.
+  title: The same sum
+hypotheses:
+- hypothesis: $\sum|a_n|$ converges.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\sigma$ is a bijection.
+  used_in:
+  - s1
+  - s2

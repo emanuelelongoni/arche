@@ -1,0 +1,53 @@
+id: ana.series.no-slowest.proof
+kind: proof
+cluster: ana-series
+status: draft
+title: Comparing with the growth of the partial sums
+gist: A block of the first series adds almost one, and the second series is bounded by a collapsing sum.
+body: |-
+  *The idea*
+
+  The number $a_n$ is the increase from $S_{n-1}$ to $S_n$. So $\frac{a_n}{S_n}$ behaves like the increase of $\ln S_n$, which is unbounded, and $\frac{a_n}{S_n^2}$ like the decrease of $\frac1{S_n}$, which is bounded.
+
+  *The argument*
+
+  The $S_n$ increase and are not bounded, because $\sum a_n$ diverges and its terms are positive. So $\frac1{S_n}\to0$.
+
+  *Step 1.* Part (a) holds. For $m<k$ we have
+  $$\sum_{n=m+1}^k\frac{a_n}{S_n}\ge\frac{a_{m+1}+\cdots+a_k}{S_k}=1-\frac{S_m}{S_k}.$$
+  For fixed $m$ and large $k$ this is more than $\frac12$. So Cauchy's criterion fails.
+
+  *Step 2.* Part (b) holds. For $n\ge2$ we have $\frac{a_n}{S_n^2}\le\frac{S_n-S_{n-1}}{S_{n-1}S_n}=\frac1{S_{n-1}}-\frac1{S_n}$. The sum of the right sides is $\frac1{S_1}$ by [[ana.series.telescoping]]. Use [[ana.series.comparison-test]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.no-slowest
+requires:
+- atom: ana.series.telescoping
+  capability: apply
+  reason: Sum the differences of the reciprocals.
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: Conclude from a larger convergent series.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The first series
+- id: s2
+  output: Part (b) holds.
+  title: The second series
+hypotheses:
+- hypothesis: $a_n>0$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\sum a_n$ diverges.
+  used_in:
+  - s1
+  - s2

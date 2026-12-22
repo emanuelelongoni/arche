@@ -1,0 +1,54 @@
+id: ana.series.compound-interest.proof-by-means
+kind: proof
+cluster: ana-series
+status: draft
+title: Adding a one to the factors
+gist: A product of equal factors and an extra one is at most the power of their mean.
+body: |-
+  *The idea*
+
+  Regard $x_n$ as a product of $n+1$ factors: $n$ factors $1+\frac1n$ and one factor $1$. Their mean is $1+\frac1{n+1}$, which is the base of $x_{n+1}$.
+
+  *The argument*
+
+  *Step 1.* We have $x_n\le x_{n+1}$. The $n+1$ numbers $1+\frac1n,\ldots,1+\frac1n,1$ have the sum $n+2$ and so the mean $1+\frac1{n+1}$. By [[ana.ineq.amgm]] their product $x_n$ is at most $\bigl(1+\frac1{n+1}\bigr)^{n+1}=x_{n+1}$.
+
+  *Step 2.* We have $y_{n+1}\le y_n$. The $n+2$ numbers $\frac n{n+1},\ldots,\frac n{n+1},1$, with $n+1$ equal ones, have the sum $n+1$ and the mean $\frac{n+1}{n+2}$. So $\frac1{y_n}=\bigl(\frac n{n+1}\bigr)^{n+1}\le\bigl(\frac{n+1}{n+2}\bigr)^{n+2}=\frac1{y_{n+1}}$.
+
+  *Step 3.* Both sequences converge to the same number. We have $x_n<y_n\le y_1=4$. So $x_n$ converges by [[ana.line.monotone]], and $y_n-x_n=\frac{x_n}n\le\frac4n$ tends to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.series.compound-interest
+requires:
+- atom: ana.ineq.amgm
+  capability: apply
+  reason: Compare a product with the power of the mean.
+- atom: ana.line.monotone
+  capability: apply
+  reason: Obtain the limits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $x_n\le x_{n+1}$.
+  title: The first sequence increases
+- id: s2
+  output: We have $y_{n+1}\le y_n$.
+  title: The second sequence decreases
+- id: s3
+  output: Both sequences converge to the same number.
+  title: The common limit
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+  - s2
+  - s3

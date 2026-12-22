@@ -1,0 +1,32 @@
+id: ana.series.false-product.witness
+kind: witness
+cluster: ana-series
+status: draft
+title: The square of a slow alternating series
+gist: All products in one coefficient have the same sign, and there are too many of them.
+body: |-
+  Let $a_n=b_n=\frac{(-1)^n}{\sqrt{n+1}}$ for $n\ge0$. The series converges by [[ana.series.dirichlet-test]]. We have
+  $$c_n=(-1)^n\sum_{k=0}^n\frac1{\sqrt{(k+1)(n-k+1)}}.$$
+  By [[ana.ineq.amgm-two]] $\sqrt{(k+1)(n-k+1)}\le\frac{n+2}2$. So $|c_n|\ge(n+1)\frac2{n+2}\ge1$. The terms $c_n$ do not tend to $0$, and $\sum c_n$ diverges.
+
+  *What is true*
+
+  It is enough that one of the two series converges absolutely [[ana.series.cauchy-product]]. If the product series converges, then its sum is the product of the sums, also without absolute convergence. This follows from Abel's theorem [[ana.series.abel]].
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.series.false-product
+requires:
+- atom: ana.series.false-product
+  capability: read
+  reason: Test the claim on a series that converges slowly.
+- atom: ana.series.dirichlet-test
+  capability: apply
+  reason: Know that the alternating series converges.
+- atom: ana.ineq.amgm-two
+  capability: apply
+  reason: Bound a product by the square of the mean.
+parts:
+- id: what-is-true
+  title: What is true

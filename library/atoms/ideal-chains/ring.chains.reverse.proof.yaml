@@ -9,11 +9,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The union is an ideal. Write $I_0\subseteq I_1\subseteq\cdots$ for the sequence and $U=\bigcup_n I_n$. This is a two-sided ideal by closure in common stages, as proved in [[ring.chains.union]]. In particular, elements of $I_i$ and $I_j$ can both be treated in $I_{\max(i,j)}$.
+  *Step 1.* The union is an ideal. Write $I_0\subseteq I_1\subseteq\cdots$ for the sequence and $U=\bigcup_n I_n$. This is a two-sided ideal by [[ring.chains.union]]. To see why, use the common stage in [[ring.chains.union.proof]]. In particular, elements of $I_i$ and $I_j$ can both be treated in $I_{\max(i,j)}$.
 
   *Step 2.* The union has a finite generating set. The hypothesis on every ideal supplies a finite generating set for that union. Thus $U=(S)$ for some finite $S\subseteq U$, in the notation of [[ring.chains.generation]].
 
-  *Step 3.* Every term from a common stage onward is the same. The common stage argument of [[ring.chains.capture]] now makes the whole tail constant. Take the largest of the finitely many indices needed to include the elements of $S$, or take $n=0$ if $S$ is empty. For every $m\ge n$,
+  *Step 3.* Every term from a common stage onward is the same. The common stage argument of [[ring.chains.capture]] now makes the whole tail constant. As in [[ring.chains.capture.proof]], take the largest of the finitely many indices needed to include the elements of $S$, or take $n=0$ if $S$ is empty. For every $m\ge n$,
   $$U=(S)\subseteq I_n\subseteq I_m\subseteq U.$$
   All inclusions are equalities, which is ACC in [[ring.chains.conditions]]. $\blacksquare$
 source:
@@ -34,6 +34,12 @@ requires:
 - atom: ring.chains.capture
   capability: apply
   reason: Gather its generators and trap the tail.
+- atom: ring.chains.union.proof
+  capability: apply
+  reason: Place two elements in a common stage to check closure under subtraction.
+- atom: ring.chains.capture.proof
+  capability: apply
+  reason: Bound the indices of a finite generating set, including the empty case.
 proves: ring.chains.reverse
 lean:
   path: lean/Arche/Lessons/Rings/IdealChains.lean

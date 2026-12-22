@@ -13,4 +13,4 @@ Original work for #718, for the inquiry into splitting. The first steps, with tw
 - `ring.split.false-no-idempotents-local` and its witness.
 - `ring.split.eg-sequences-never-finish`.
 
-No Lean certificate or Sage replay has been written for these atoms yet. An atom gains its `lean` field when the certificate exists.
+GPT-6.3 Astra wrote the Lean certificates, called by the writer through the Codex plugin. They are in `lean/Arche/Lessons/Rings/SplittingFinite.lean` and cover the five proofs, the witness, the solution and the two main claims of the sequence example. The comparison, the finite splittings shown in the sequence example and the entries of the solution's table for nilpotent elements have no certificate of their own. There is no Sage replay.

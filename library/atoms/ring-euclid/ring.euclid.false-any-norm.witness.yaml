@@ -38,9 +38,9 @@ lean:
   scope: The integers with the absolute value are a Euclidean pair (step 1, integers). The constant function
     1 satisfies the inequality (step 2, constant). The element 4 is least in (2), while 2 is not in (4)
     and the two ideals differ (step 3, fails). The constant function does not have the division property,
-    by dividing 1 by 2 (last paragraph, missing). The final clause is the negation of the claim over all
-    integral domains in the lowest universe, which contains the integers. Integer division is taken from
-    the library, as in the linked signed division proof.
+    by dividing 1 by 2 (step 4, missing). The final clause is the negation of the claim over all integral
+    domains in the lowest universe, which contains the integers. Integer division is taken from the library,
+    in the inherited certificate. The linked signed division proof now derives it from natural division.
 steps:
 - id: integers
   output: ℤ with the absolute value is a Euclidean pair.
@@ -66,3 +66,10 @@ parts:
   title: The example
 - id: argument
   title: The argument
+relations:
+- target: ring.euclid.absolute
+  relation: illuminates
+  reason: The absolute value pair also satisfies the stronger multiplicativity condition.
+- target: ring.euclid.positive-insufficient
+  relation: illuminates
+  reason: The failed constant norm is even positive and multiplicative.

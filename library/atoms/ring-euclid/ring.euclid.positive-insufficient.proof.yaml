@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The constant function is positive, multiplicative and satisfies the inequality. For nonzero $a,b$, the product rule reads $1=1\cdot1$, and the inequality reads $1\le1$. Both hold and $1>0$.
+  *Step 1.* The constant function is positive, multiplicative and satisfies the inequality. For nonzero $a,b$, the product rule [[ring.euclid.multiplicative]] reads $1=1\cdot1$, and the norm inequality [[ring.euclid.norm]] reads $1\le1$. Both hold and $1>0$.
 
   *Step 2.* Dividing $1$ by $2$ is impossible with this norm. A nonzero remainder would require $1<1$, while a zero remainder would require $1=2q$ for some integer $q$, contrary to parity. $\blacksquare$
 source:
@@ -20,7 +20,13 @@ source:
   first: 23
   last: 23
 references: []
-requires: []
+requires:
+- atom: ring.euclid.multiplicative
+  reason: Test the product equality for the constant function.
+  capability: apply
+- atom: ring.euclid.norm
+  reason: Separate its weak inequality from the strict condition on a nonzero remainder.
+  capability: apply
 parts:
 - id: idea
   title: The idea

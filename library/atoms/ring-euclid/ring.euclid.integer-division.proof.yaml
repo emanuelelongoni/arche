@@ -2,28 +2,35 @@ id: ring.euclid.integer-division.proof
 kind: proof
 cluster: ring-euclid
 status: draft
-title: The quotient and remainder for either sign of the divisor
-gist: Signed Euclidean division supplies both outputs and its uniqueness rule forces every admissible
-  pair to agree with them.
+title: From natural division to signed division
+gist: Adjusting the signs in natural division gives a nonnegative remainder, and two allowed remainders
+  differ by less than the size of the divisor.
 body: |-
   *The idea*
 
-  The interval of allowed remainders has length $|a|$ regardless of which way a change in $q$ moves the multiple $qa$. The signed division operations use precisely that interval.
+  Negating a dividend negates the remainder too. If the remainder becomes negative, moving to the preceding multiple of the positive divisor puts it back in the allowed interval. That interval has length exactly the distance between successive multiples, so it leaves no room for a second choice.
 
   *The argument*
 
-  *Step 1.* The signed division operations give a pair in the required interval. Write $q_0$ for the Euclidean quotient of $b$ by $a$ and $r_0$ for its residue. We quote the integer division identities, valid because $a\ne0$,
-  $$r_0+a q_0=b,\qquad 0\le r_0<|a|.$$
-  Reordering the summands and factors gives $b=q_0a+r_0$.
+  *Step 1.* Division by the positive number $A=|a|$ works for either sign of $b$. Since $a\ne0$, natural division [[ring.residues.division]] gives $|b|=uA+v$ with $0\le v<A$. For $b\ge0$ this already works. If $b<0$ and $v=0$, take quotient $-u$ and remainder $0$. For $b<0$ and $v>0$, the negative remainder $-v$ needs one copy of $A$, so
+  $$b=-uA-v=(-u-1)A+(A-v).$$
+  Now $0<A-v<A$, giving a representation $b=tA+r$ in every case.
 
-  *Step 2.* Any admissible pair is the pair just obtained. Indeed, if $b=qa+r$ and $0\le r<|a|$, then $r+aq=b$. We quote the uniqueness rule for signed integer division by a nonzero divisor, which identifies $q=q_0$ and $r=r_0$ from these three conditions. $\blacksquare$
+  *Step 2.* The signed divisor gives the same remainder. For $a>0$ take $q=t$. For $a<0$ take $q=-t$, since $A=-a$. Either way $b=qa+r$ and $0\le r<|a|$.
+
+  *Step 3.* The interval forces uniqueness. If also $b=wa+z$ with $0\le z<|a|$, subtraction gives $(w-q)a=r-z$. Since the two remainders lie in the same half-open interval, the quoted absolute value product law gives
+  $$|w-q|\,|a|=|r-z|<|a|.$$
+  If $w\ne q$, then $|w-q|\ge1$, contradicting the strict bound. Hence $w=q$, and subtracting the common multiple gives $z=r$. $\blacksquare$
 source:
   path: library/evidence/norm-changes.md
   original: true
   first: 18
   last: 18
 references: []
-requires: []
+requires:
+- atom: ring.residues.division
+  reason: Obtain a quotient and remainder for the absolute values before adjusting either sign.
+  capability: apply
 parts:
 - id: idea
   title: The idea
@@ -31,24 +38,34 @@ parts:
   title: The argument
 steps:
 - id: s1
-  title: Existence
-  output: The signed division operations give a pair in the required interval.
+  title: Correct a negative remainder
+  output: For $A=|a|$ we have $b=tA+r$ with $0\le r<A$.
   after: []
 - id: s2
-  title: Uniqueness
-  output: Any admissible pair is the pair just obtained.
+  title: Restore the sign of the divisor
+  output: There exist integers $q,r$ with $b=qa+r$ and $0\le r<|a|$.
   after:
   - s1
+- id: s3
+  title: Compare two remainders
+  output: Both entries are unique.
+  after:
+  - s2
 lean:
   path: lean/Arche/Lessons/Rings/NormChanges.lean
   declaration: Arche.NormChanges.integersQR
-  scope: Signed division identities and uniqueness for an arbitrary nonzero integer divisor.
+  scope: Natural quotient and remainder via Nat.div_add_mod and Nat.mod_lt, sign corrections for dividend
+    and divisor, and uniqueness from the absolute difference of remainders.
 proves: ring.euclid.integer-division
 hypotheses:
-- hypothesis: $a\ne0$
+- hypothesis: The divisor $a$ is nonzero.
   used_in:
   - s1
   - s2
+- hypothesis: The quotients and remainders are integers.
+  used_in:
+  - s1
+  - s3
 annotations:
   quoted:
-  - Integer quotient and residue laws Int.emod_add_mul_ediv, Int.emod_nonneg, Int.emod_lt_abs and Int.ediv_emod_unique''.
+  - The absolute value of a product of integers equals the product of their absolute values (abs_mul).

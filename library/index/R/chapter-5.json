@@ -401,7 +401,7 @@
         "atoms": [
           "ring.euclid.integer-division.proof"
         ],
-        "note": "Signed integer Euclidean division, adding uniqueness to existence.",
+        "note": "First divide |b| by A=|a| over the naturals. For b<0 and positive remainder v use quotient −u−1 and remainder A−v. Reverse the quotient sign if a<0 and compare the absolute difference for uniqueness.",
         "compare": "not-printed"
       }
     },
@@ -452,6 +452,14 @@
         ],
         "note": "Use k for positive m. The maps a↦kδ(a) and a↦δ(a)+k replace δₘ and δ+m. Evaluating shifts at 1 gives infinitely many distinct functions.",
         "compare": "not-printed"
+      },
+      "print": {
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "Scaling alone need not give infinitely many distinct functions. A field permits the constant zero norm by exact division, and all its positive multiples agree. The shifts are distinct at 1.",
+        "corrected": [
+          "ring.euclid.scales.proof"
+        ]
       }
     },
     {
@@ -1690,7 +1698,7 @@
       ],
       "print": {
         "fault": "false",
-        "note": "The claim fails. The answer breaks off before division. Rounding up can erase strict order, and the Hahn domain rules out every natural scale.",
+        "note": "The claim fails. The answer breaks off before division. Rounding up can erase strict order, and the Hahn domain rules out every natural scale. The answer also prints a norm on r instead of R.",
         "corrected": [
           "ring.euclid.hahn",
           "ring.euclid.rounding",
@@ -1705,7 +1713,7 @@
           148
         ],
         "compare": "different",
-        "note": "Write V for the example ring R, v for ε and d for δ. The ceiling inequality d(ab)≥d(a) survives, but 1/4 and 1/2 round to 1. Replace the broken implication with a nonprincipal ideal obstruction and a finite-count repair.",
+        "note": "Write V for the example ring R, v for ε and d for δ. The ceiling inequality d(ab)≥d(a) survives, but 1/4 and 1/2 round to 1. Replace the broken implication with a nonprincipal ideal obstruction and a finite-count repair. Normalize arbitrary integer values by subtracting d(1). Subtracting q times the monomial of order 1/2 leaves order 1/4 for every quotient.",
         "atoms": [
           "x.ring.euclid.real-pair.solution"
         ]
@@ -1737,6 +1745,14 @@
         "note": "Keep N,δ,s,x,a,b,c,q,r. Write x for xₐ and cb for the candidate y, spelling out nonzero inputs instead of R′. Keep δ(ab)=N(cab)≥δ(a) and b=(qx)a+r with δ(r)≤N(r)<N(xa)=δ(a).",
         "atoms": [
           "x.ring.euclid.repair.solution"
+        ]
+      },
+      "print": {
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The minimum exists by well-ordering since x=1 is available. The comparison N(r)<N(xₐa) requires r≠0, forced by a not dividing b.",
+        "corrected": [
+          "ring.euclid.repair.proof"
         ]
       }
     }

@@ -8,15 +8,17 @@ gist: Every natural scale is a real scale, but a Hahn series domain prevents the
 body: |-
   *Answer*
 
-  No. A natural-valued pair always gives a real-valued pair, but the Hahn series domain [[ring.euclid.hahn]] has a real-valued pair and no natural-valued pair. Rounding up fails there. Counting works under the additional assumption of finitely many attained values below each bound.
+  No. A natural-valued pair always gives a real-valued pair, but the Hahn series domain [[ring.euclid.hahn]] has a real-valued pair and no natural-valued pair. Allowing arbitrary integer values instead of natural values gives the same answer. Rounding up fails on the Hahn series domain. Counting works under the additional assumption of finitely many attained values below each bound.
 
   *The argument*
 
-  *Step 1.* Every natural-valued pair yields a real-valued pair. Keep the integral domain and view each natural number as a real number. Both $\le$ and $<$ are preserved, so the product inequality and each division from [[ring.euclid.norm]] remain valid under [[ring.euclid.real-pair]], with zero remainders still treated separately.
+  *Step 1.* Every natural-valued pair yields a real-valued pair. Keep the integral domain and view each natural number as a real number. Both $\le$ and $<$ are preserved, so the product inequality and each division from [[ring.euclid.norm]] remain valid under [[ring.euclid.real-pair]], with zero remainders still treated separately. Conversely, allowing negative integers in the discrete scale adds no new domains. If $d$ has integer values and satisfies both tests, then for every nonzero $a$ the product inequality gives
+  $$d(1)\le d(1a)=d(a).$$
+  Consequently $d(a)-d(1)$ is natural. Subtracting this fixed integer preserves weak and strict comparisons, so both tests still hold. Every natural value is already an integer, giving the other inclusion.
 
   *Step 2.* A real-valued pair need not admit any natural replacement. The ring of Hahn series with nonnegative rational orders, together with zero, has real division by order and a nonprincipal ideal [[ring.euclid.hahn]]. The same result excludes all natural-valued pairs, so the two existence conditions differ.
 
-  *Step 3.* On that ring rounding up retains the inequality but fails division. Indeed [[ring.euclid.rounding]] gives $\lceil1/4\rceil=\lceil1/2\rceil$ for two distinct orders and excludes division for the rounded norm. With finitely many distinct values below each bound there is a different construction. By [[ring.euclid.discretise]], counting the distinct values below each attained value then gives a natural-valued pair. $\blacksquare$
+  *Step 3.* On the Hahn series domain rounding up retains the inequality but fails division. Indeed [[ring.euclid.rounding]] gives $\lceil1/4\rceil=\lceil1/2\rceil$ for two distinct orders and excludes division for the rounded norm. With finitely many distinct values below each bound there is a different construction. By [[ring.euclid.discretise]], counting the distinct values below each attained value then gives a natural-valued pair. $\blacksquare$
 source:
   path: library/evidence/norm-changes.md
   original: true
@@ -47,7 +49,7 @@ parts:
 steps:
 - id: s1
   title: Embedding the values
-  output: Every natural-valued pair yields a real-valued pair.
+  output: Natural values give real values, and integer values can be translated to natural values.
   after: []
 - id: s2
   title: Failure of the converse
@@ -55,14 +57,13 @@ steps:
   after: []
 - id: s3
   title: The rounding proposal
-  output: On that ring rounding up retains the inequality but fails division.
-  after:
-  - s2
+  output: Rounding fails for Hahn orders, while finite lower segments allow counting.
+  after: []
 lean:
   path: lean/Arche/Lessons/Rings/NormChanges.lean
   declaration: Arche.NormChanges.realExercise
-  scope: Natural to real by coercion, Hahn counterexample, ceiling norm without division and finite initial
-    segment repair.
+  scope: Includes natural to real, normalization of integer values, the Hahn obstruction, both orders
+    with equal ceilings and every remainder in CeilingFailure, plus finite counting.
 solves: x.ring.euclid.real-pair
 hypotheses:
 - hypothesis: The ring in the forward implication is an integral domain.

@@ -14,9 +14,9 @@ body: |-
 
   *Step 1.* Both kinds of comparison survive in both directions. If $m\le n$, equality or strict increase gives $f(m)\le f(n)$. Conversely $m>n$ would give $f(m)>f(n)$. Negating the reverse weak inequality now gives
   $$m<n\quad\Longleftrightarrow\quad f(m)<f(n).$$
-  This argument only compares values in the image of $f$.
+  When applying these equivalences to $\delta$, we need them only for the values that $\delta$ attains.
 
-  *Step 2.* The product tests are equivalent. Put $\epsilon=f\circ\delta$. For nonzero $a,b$ the weak comparison gives
+  *Step 2.* The product tests are equivalent. Put $\epsilon=f\circ\delta$. For nonzero $a,b$, the domain condition [[ring.forced.domain]] ensures $ab\ne0$, so the weak comparison gives
   $$\delta(a)\le\delta(ab)\quad\Longleftrightarrow\quad\epsilon(a)\le\epsilon(ab),$$
   so each function is a norm whenever the other is.
 
@@ -33,6 +33,9 @@ requires:
 - atom: ring.euclid.norm
   capability: apply
   reason: Separate exact division from strict decrease for a nonzero remainder.
+- atom: ring.forced.domain
+  reason: Evaluate both functions on the nonzero product ab.
+  capability: apply
 parts:
 - id: idea
   title: The idea
@@ -63,3 +66,6 @@ hypotheses:
 - hypothesis: The map f is strictly increasing.
   used_in:
   - s1
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s2

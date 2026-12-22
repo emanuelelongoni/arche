@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Absolute value is multiplicative and satisfies the norm inequality. For nonzero integers $a,b$, the absolute value product law and $|b|\ge1$ give
+  *Step 1.* Absolute value is multiplicative and satisfies the norm inequality. For nonzero integers $a,b$, the quoted absolute value product law and $|b|\ge1$ give
   $$|ab|=|a||b|\ge|a|.$$
-  Thus both product tests hold.
+  This proves multiplicativity [[ring.euclid.multiplicative]] and the norm inequality [[ring.euclid.norm]].
 
   *Step 2.* Every dividend admits a suitable remainder. For any integer $b$ and nonzero integer $a$, [[ring.euclid.integer-division]] gives $b=qa+r$ with $0\le r<|a|$. If $r\ne0$, then $|r|=r<|a|$, and if $r=0$ the division is exact. This supplies division for the absolute value itself. $\blacksquare$
 source:
@@ -27,6 +27,12 @@ requires:
 - atom: ring.euclid.integer-division
   capability: apply
   reason: Choose a remainder whose absolute value equals the remainder itself.
+- atom: ring.euclid.norm
+  reason: Test both monotonicity and division for the same absolute value.
+  capability: apply
+- atom: ring.euclid.multiplicative
+  reason: Interpret the equality of absolute values as the product rule for nonzero factors.
+  capability: apply
 parts:
 - id: idea
   title: The idea
@@ -44,5 +50,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/NormChanges.lean
   declaration: Arche.NormChanges.absolute
-  scope: Uses integers for both pair conditions and Int.natAbs_mul for multiplicativity.
+  scope: Use the absolute value product inequality, the signed division proved by integersQR and Int.natAbs_mul.
 proves: ring.euclid.absolute
+annotations:
+  quoted:
+  - Absolute values of integer products multiply (Int.natAbs_mul).

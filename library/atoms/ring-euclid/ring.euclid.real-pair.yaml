@@ -9,6 +9,8 @@ body: |-
   Let $R$ be an integral domain [[ring.forced.domain]]. A **real-valued Euclidean pair** consists of $R$ and a function $v:R\setminus\{0\}\to\mathbb R$ subject to the two tests for a Euclidean pair [[ring.euclid.norm]], with comparisons in $\mathbb R$. Thus $v(a)\le v(ab)$ for nonzero $a,b$. Also, for each $a\ne0$ and every $b$ there must be $q,r\in R$ with
   $$b=qa+r,\qquad r=0\quad\text{or}\quad v(r)<v(a).$$
   The value at zero is still undefined. We impose no discreteness condition on the attained real values.
+
+  For instance, on the Hahn series ring [[ring.euclid.hahn]] the least exponent is a real value. Dividing $t^{1/4}$ by $t^{1/2}$ allows quotient $0$ because the dividend itself has order $1/4<1/2$. Rounding [[ring.euclid.rounding]] collapses both values to $1$ and spoils that division.
 source:
   path: library/evidence/norm-changes.md
   original: true
@@ -22,3 +24,10 @@ requires:
 - atom: ring.euclid.norm
   capability: read
   reason: Keep the same two tests while changing the ordered set of values.
+relations:
+- target: ring.euclid.hahn
+  relation: illuminates
+  reason: See a real-valued pair with arbitrarily small positive orders.
+- target: ring.euclid.rounding
+  relation: illuminates
+  reason: Compare a weakly increasing change that loses division.

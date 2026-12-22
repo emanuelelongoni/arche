@@ -66,16 +66,64 @@ theorem positiveInsufficient :
 
 theorem integersQR (a b : ℤ) (ha : a ≠ 0) :
     ∃! p : ℤ × ℤ, b = p.1*a+p.2 ∧ 0 ≤ p.2 ∧ p.2 < |a| := by
-  refine ⟨(b/a,b%a),⟨?_,Int.emod_nonneg _ ha,Int.emod_lt_abs _ ha⟩,?_⟩
-  · rw [mul_comm,add_comm,Int.emod_add_mul_ediv]
-  rintro ⟨q,r⟩ ⟨he,hlo,hhi⟩
-  obtain ⟨hq,hr⟩ := (Int.ediv_emod_unique'' (a := b) (q := q) (r := r) ha).mpr
-    ⟨by rw [add_comm,mul_comm]; exact he.symm,hlo,hhi⟩
-  exact Prod.ext hq.symm hr.symm
+  let u : ℤ := (b.natAbs / a.natAbs : ℕ)
+  let v : ℤ := (b.natAbs % a.natAbs : ℕ)
+  have eq : |b| = u*|a| + v := by
+    have e : b.natAbs = b.natAbs / a.natAbs * a.natAbs + b.natAbs % a.natAbs := by
+      rw [mul_comm, Nat.div_add_mod]
+    have ec := congrArg (fun n : ℕ => (n : ℤ)) e
+    simpa [u,v] using ec
+  have hv : 0 ≤ v := by unfold v; exact Int.natCast_nonneg _
+  have lt : v < |a| := by
+    have e := Nat.mod_lt b.natAbs (Int.natAbs_pos.mpr ha)
+    simpa [v] using (Int.ofNat_lt.mpr e)
+  have pos : ∃ t r : ℤ, b = t*|a|+r ∧ 0 ≤ r ∧ r < |a| := by
+    by_cases h : 0 ≤ b
+    · rw [abs_of_nonneg h] at eq
+      exact ⟨u,v,eq,hv,lt⟩
+    rw [abs_of_neg (not_le.mp h)] at eq
+    by_cases hz : v = 0
+    · refine ⟨-u,0,?_,le_rfl,abs_pos.mpr ha⟩
+      linear_combination -eq - hz
+    refine ⟨-u-1,|a|-v,?_,by omega,by omega⟩
+    linear_combination -eq
+  obtain ⟨t,r,et,lo,hi⟩ := pos
+  have ex : ∃ q : ℤ, b = q*a+r := by
+    rcases lt_or_gt_of_ne ha with h|h
+    · rw [abs_of_neg h] at et
+      exact ⟨-t, by linear_combination et⟩
+    · rw [abs_of_pos h] at et
+      exact ⟨t,et⟩
+  obtain ⟨q,hq⟩ := ex
+  refine ⟨(q,r),⟨hq,lo,hi⟩,?_⟩
+  rintro ⟨w,z⟩ ⟨hw,hz,hz'⟩
+  change b = w*a+z at hw
+  change 0 ≤ z at hz
+  change z < |a| at hz'
+  have diff : (w-q)*a = r-z := by linear_combination hq - hw
+  have small : |w-q| * |a| < |a| := by
+    rw [← abs_mul,diff,abs_lt]
+    omega
+  have he : w = q := by
+    by_contra hn
+    have h1 : 1 ≤ |w-q| := abs_pos.mpr (sub_ne_zero.mpr hn)
+    exact small.not_ge (by simpa using mul_le_mul_of_nonneg_right h1 (abs_nonneg a))
+  subst w
+  exact Prod.ext rfl (add_left_cancel (hw.symm.trans hq))
 
 theorem absolute : IsPair (fun a : Nonzero ℤ => a.val.natAbs) ∧
-    Mult (fun a : Nonzero ℤ => a.val.natAbs) :=
-  ⟨integers,fun _ _ => Int.natAbs_mul _ _⟩
+    Mult (fun a : Nonzero ℤ => a.val.natAbs) := by
+  refine ⟨⟨integers.1,?_⟩,fun _ _ => Int.natAbs_mul _ _⟩
+  intro a b
+  obtain ⟨⟨q,r⟩,⟨he,lo,hi⟩,_⟩ := integersQR a.val b a.property
+  refine ⟨q,r,he,?_⟩
+  by_cases hz : r = 0
+  · exact Or.inl hz
+  refine Or.inr ⟨hz,?_⟩
+  change 0 ≤ r at lo
+  change r < |a.val| at hi
+  apply Int.ofNat_lt.mp
+  simpa [abs_of_nonneg lo] using hi
 
 theorem twoRemainders :
     (5:ℤ) = 2*2+1 ∧ (5:ℤ) = 3*2+(-1) ∧ |(1:ℤ)| < |(2:ℤ)| ∧
@@ -332,24 +380,74 @@ theorem counterexample :
   obtain ⟨a,ha,_⟩ := (generator V).2 h pos
   exact notPrincipal ⟨a,ha⟩
 
-theorem rounding :
+def CeilingFailure : Prop :=
     (∃ a b : Nonzero V, ν a = 1/4 ∧ ν b = 1/2 ∧ ν a < ν b ∧
-      ⌈ν a⌉₊ = 1 ∧ ⌈ν b⌉₊ = 1) ∧
-    IsNorm (fun a => ⌈ν a⌉₊) ∧ ¬ HasDivision (fun a => ⌈ν a⌉₊) := by
-  have h : IsNorm (fun a => ⌈ν a⌉₊) := fun a b => Nat.ceil_mono (realDivision.1 a b)
-  refine ⟨?_,h,fun hd => counterexample.2.2.2.2 ⟨_,h,hd⟩⟩
+      ⌈ν a⌉₊ = 1 ∧ ⌈ν b⌉₊ = 1 ∧ ∀ q r : V, a.val = q*b.val+r →
+        ∃ hr : r ≠ 0, ν ⟨r,hr⟩ = 1/4 ∧ ⌈ν ⟨r,hr⟩⌉₊ = 1) ∧
+    IsNorm (fun a => ⌈ν a⌉₊) ∧ ¬ HasDivision (fun a => ⌈ν a⌉₊)
+
+theorem rounding : CeilingFailure := by
   obtain ⟨a,ha,ea⟩ := mono (1/4) (by norm_num)
   obtain ⟨b,hb,eb⟩ := mono (1/2) (by norm_num)
-  refine ⟨⟨a,ha⟩,⟨b,hb⟩,?_⟩
-  norm_num [ν,ea,eb]
+  have every (q r : V) (e : a = q*b+r) :
+      ∃ hr : r ≠ 0, ν ⟨r,hr⟩ = 1/4 ∧ ⌈ν ⟨r,hr⟩⌉₊ = 1 := by
+    have hr : r ≠ 0 ∧ val r = 1/4 := by
+      by_cases hq : q = 0
+      · rw [hq,zero_mul,zero_add] at e
+        exact e ▸ And.intro ha ea
+      have hqb := mul_ne_zero hq hb
+      have lt : a.val.orderTop < (q*b).val.orderTop := by
+        rw [← order_eq_orderTop_of_ne_zero (nz ha),← order_eq_orderTop_of_ne_zero (nz hqb),WithTop.coe_lt_coe]
+        change val a < val (q*b)
+        rw [ea,val_mul hq hb,eb]
+        have h0 : 0 ≤ val q := q.property
+        linarith
+      have hr' : r.val.orderTop = a.val.orderTop := by
+        have sub : r.val = a.val - (q*b).val := by rw [e]; simp
+        rw [sub,orderTop_sub lt]
+      have nr : r.val ≠ 0 := orderTop_ne_top.mp (hr'.trans_ne (orderTop_ne_top.mpr (nz ha)))
+      rw [← order_eq_orderTop_of_ne_zero nr,← order_eq_orderTop_of_ne_zero (nz ha),WithTop.coe_eq_coe] at hr'
+      exact ⟨fun hz => nr (by simp [hz]),hr'.trans ea⟩
+    refine ⟨hr.1,?_⟩
+    norm_num [ν,hr.2]
+  refine ⟨⟨⟨a,ha⟩,⟨b,hb⟩,?_,?_,?_,?_,?_,every⟩,fun x y => Nat.ceil_mono (realDivision.1 x y),?_⟩
+  all_goals norm_num [ν,ea,eb]
+  intro hd
+  obtain ⟨q,r,e,hr⟩ := hd ⟨b,hb⟩ a
+  obtain ⟨nr,_,small⟩ := every q r e
+  obtain ⟨hr',lt⟩ := hr.resolve_left nr
+  change ⌈ν ⟨r,hr'⟩⌉₊ < ⌈ν ⟨b,hb⟩⌉₊ at lt
+  rw [small] at lt
+  norm_num [ν,eb] at lt
+
+def IntegerPair (d : Nonzero R → ℤ) : Prop :=
+  (∀ a b : Nonzero R, d a ≤ d ⟨a.val*b.val,mul_ne_zero a.property b.property⟩) ∧
+  ∀ (a : Nonzero R) (b : R), ∃ q r : R, b = q*a.val+r ∧
+    (r = 0 ∨ ∃ h : r ≠ 0, d ⟨r,h⟩ < d a)
+
+theorem translateInteger {d : Nonzero R → ℤ} (h : IntegerPair d) :
+    IsPair (fun a => (d a - d ⟨1,one_ne_zero⟩).toNat) := by
+  have least (a : Nonzero R) : d ⟨1,one_ne_zero⟩ ≤ d a := by
+    simpa using h.1 ⟨1,one_ne_zero⟩ a
+  refine ⟨fun a b => by have hi := h.1 a b; dsimp; omega,?_⟩
+  intro a b
+  obtain ⟨q,r,e,hr⟩ := h.2 a b
+  refine ⟨q,r,e,?_⟩
+  rcases hr with hz|⟨nr,lt⟩
+  · exact Or.inl hz
+  refine Or.inr ⟨nr,?_⟩
+  have hl := least ⟨r,nr⟩
+  dsimp
+  omega
 
 theorem realExercise (δ : Nonzero R → ℕ) :
     (IsPair δ → RealPair (fun a => (δ a : ℝ))) ∧
-    (RealPair ν ∧ ¬IsEuclideanDomain V) ∧
-    (IsNorm (fun a => ⌈ν a⌉₊) ∧ ¬ HasDivision (fun a => ⌈ν a⌉₊)) ∧
+    (∀ d : Nonzero R → ℤ, IntegerPair d → IsPair (fun a => (d a - d ⟨1,one_ne_zero⟩).toNat)) ∧
+    (RealPair ν ∧ ¬IsEuclideanDomain V) ∧ CeilingFailure ∧
     (∀ v : Nonzero R → ℝ, RealPair v → (∀ t, (below v t).Finite) →
       IsPair (fun a => (below v (v a)).ncard)) :=
-  ⟨toReal,⟨realDivision,counterexample.2.2.2.2⟩,rounding.2,fun _ hv hf => discretise hv hf⟩
+  ⟨toReal,fun _ h => translateInteger h,⟨realDivision,counterexample.2.2.2.2⟩,rounding,
+    fun _ hv hf => discretise hv hf⟩
 
 end
 end Arche.NormChanges

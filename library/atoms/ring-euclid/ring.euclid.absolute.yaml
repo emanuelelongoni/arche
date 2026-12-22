@@ -19,3 +19,7 @@ requires:
 - atom: ring.euclid.multiplicative
   capability: read
   reason: Specify the extra equality for products of integers.
+relations:
+- target: ring.euclid.false-any-norm.witness
+  relation: illuminates
+  reason: Compare this pair with a different norm on the same ring that fails division.

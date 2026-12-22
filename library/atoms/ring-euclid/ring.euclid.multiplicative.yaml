@@ -8,6 +8,8 @@ body: |-
   Let $R$ be an integral domain [[ring.forced.domain]]. A function $d:R\setminus\{0\}\to\mathbb N$ is **multiplicative** if for all nonzero $a,b$,
   $$d(ab)=d(a)d(b).$$
   A Euclidean norm [[ring.euclid.norm]] with this property is a **multiplicative Euclidean norm**. A zero factor would put both that factor and the product outside the domain of $d$.
+
+  For example, absolute value on the integers [[ring.euclid.absolute]] gives $|(-2)3|=2\cdot3=6$. Polynomial degree [[ring.euclid.polynomials]] fails the product test since $\deg(X^2)=2$ but $(\deg X)^2=1$.
 source:
   path: library/evidence/norm-changes.md
   original: true
@@ -21,3 +23,10 @@ requires:
 - atom: ring.euclid.norm
   capability: read
   reason: Distinguish multiplication of values from the inequality defining a norm.
+relations:
+- target: ring.euclid.absolute
+  relation: illuminates
+  reason: See the product equality for all nonzero integers.
+- target: ring.euclid.polynomials
+  relation: illuminates
+  reason: Compare a degree norm that adds rather than multiplies on products.

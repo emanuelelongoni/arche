@@ -20,3 +20,7 @@ requires:
 - atom: ring.euclid.norm
   capability: read
   reason: Separate the product inequality from division with smaller remainder.
+relations:
+- target: ring.euclid.false-any-norm.witness
+  relation: illuminates
+  reason: See how the same constant value also defeats a least-element generator test.

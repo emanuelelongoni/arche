@@ -1,0 +1,48 @@
+id: ana.line.cauchy.proof
+kind: proof
+cluster: ana-line
+status: draft
+title: One limit point draws in all terms
+gist: A subsequence converges, and the other terms are close to its terms.
+body: |-
+  *The idea*
+
+  The terms of a Cauchy sequence stay in a bounded region, so some of them approach a point $s$. The others are finally close to these, and so they approach $s$ as well.
+
+  *The argument*
+
+  *Step 1.* If $x_n\to x$, the condition holds. For $\varepsilon>0$ take $N$ with $|x_n-x|<\frac\varepsilon2$ for $n\ge N$. Then $|x_m-x_n|\le|x_m-x|+|x-x_n|<\varepsilon$ for $m,n\ge N$.
+
+  *Step 2.* A Cauchy sequence is bounded. Take $N$ for $\varepsilon=1$. Then $|x_n|\le|x_N|+1$ for $n\ge N$, and the finitely many other terms are bounded as well.
+
+  *Step 3.* A Cauchy sequence converges. By the second step and [[ana.line.bolzano-weierstrass]] a subsequence $x_{n_k}$ converges to some $s$. Let $\varepsilon>0$. Take $N$ with $|x_m-x_n|<\frac\varepsilon2$ for $m,n\ge N$, and then some $n_k\ge N$ with $|x_{n_k}-s|<\frac\varepsilon2$. For all $n\ge N$ we get $|x_n-s|\le|x_n-x_{n_k}|+|x_{n_k}-s|<\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.cauchy
+requires:
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Obtain a convergent subsequence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x_n\to x$, the condition holds.
+  title: Convergent sequences are Cauchy sequences
+- id: s2
+  output: A Cauchy sequence is bounded.
+  title: Cauchy sequences are bounded
+- id: s3
+  output: A Cauchy sequence converges.
+  title: Cauchy sequences converge
+  after:
+  - s2
+hypotheses:
+- hypothesis: The terms are real numbers.
+  used_in:
+  - s3

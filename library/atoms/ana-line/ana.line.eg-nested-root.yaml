@@ -1,0 +1,37 @@
+id: ana.line.eg-nested-root
+kind: example
+cluster: ana-line
+status: draft
+title: A root inside a root inside a root
+gist: A sequence whose limit is found only after one knows that it has one.
+body: |-
+  Let $x_1=\sqrt2$ and $x_{n+1}=\sqrt{2+x_n}$. So $x_2=\sqrt{2+\sqrt2}$, and so on.
+
+  *The sequence is bounded and increasing*
+
+  If $0\le x_n<2$, then $x_{n+1}=\sqrt{2+x_n}<\sqrt4=2$. So all terms are between $0$ and $2$. For such a term,
+  $$x_{n+1}^2-x_n^2=2+x_n-x_n^2=(2-x_n)(1+x_n)>0.$$
+  So $x_n<x_{n+1}$.
+
+  *The limit*
+
+  By [[ana.line.monotone]] the sequence has a limit $s$, and $\sqrt2\le s\le2$. In $x_{n+1}^2=2+x_n$ both sides converge, and so $s^2=2+s$. The solutions are $2$ and $-1$, hence $s=2$.
+
+  *Why existence comes first*
+
+  Take instead $y_1=1$ and $y_{n+1}=2y_n+1$. A limit $s$ would satisfy $s=2s+1$, so $s=-1$. But all terms are positive and grow beyond every bound. The equation says what the limit is if there is one.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.line.monotone
+  capability: read
+  reason: Know when a sequence has a limit.
+parts:
+- id: the-sequence-is-bounded-and-increasing
+  title: The sequence is bounded and increasing
+- id: the-limit
+  title: The limit
+- id: why-existence-comes-first
+  title: Why existence comes first

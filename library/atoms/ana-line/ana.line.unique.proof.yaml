@@ -1,0 +1,60 @@
+id: ana.line.unique.proof
+kind: proof
+cluster: ana-line
+status: draft
+title: Every number is known from the fractions below it
+gist: The fractions are the same in both fields, and least upper bounds extend the matching to all numbers.
+body: |-
+  *The idea*
+
+  Both fields contain the fractions, and between any two elements there is a fraction. So an element is determined by the fractions below it. Send it to the least upper bound of the same fractions in the other field.
+
+  *The argument*
+
+  *Step 1.* Both fields contain a copy of $\mathbb Q$ with its usual order, and between any two different elements there is a rational number. In an ordered field $1>0$, so $n=1+\cdots+1$ is never $0$ for $n\ge1$. So the fractions form a copy of $\mathbb Q$. By [[ana.line.equivalent-forms]] complete ordered fields are Archimedean. For $x<y$ choose $n$ with $\frac1n<y-x$ and the least integer $m$ with $m>nx$. Then $x<\frac mn<y$.
+
+  *Step 2.* The map $\varphi(x)=\sup\{r\in\mathbb Q:r<x\}$, with the supremum taken in $L$, is a bijection from $K$ to $L$ that preserves the order and is the identity on $\mathbb Q$. The set is not empty and is bounded, because $K$ is Archimedean. If $x<y$, there are rational numbers $r<r'$ between them, and $\varphi(x)\le r<r'\le\varphi(y)$. For $x\in\mathbb Q$ the supremum is $x$ by the first step. For $r\in\mathbb Q$ this shows that $r<x$ if and only if $r<\varphi(x)$. Let $\psi:L\to K$ be defined in the same way. Then $x$ and $\psi(\varphi(x))$ have the same rational numbers below them. By the first step they are equal. The same holds for $\varphi(\psi(y))$.
+
+  *Step 3.* The map $\varphi$ respects sums and products. A rational number $r$ is less than $x+y$ if and only if $r=s+t$ with rational $s<x$ and $t<y$: given $r<x+y$, choose a rational $s$ with $r-y<s<x$. This condition is the same for $\varphi(x)$ and $\varphi(y)$. So $x+y$ and $\varphi(x)+\varphi(y)$ have the same rational numbers below them. For $x,y>0$ a positive rational $r$ is less than $xy$ if and only if $r=st$ with positive rational $s<x$ and $t<y$: choose $s$ with $\frac ry<s<x$. So $\varphi(xy)=\varphi(x)\varphi(y)$. The other signs follow from $\varphi(-x)=-\varphi(x)$.
+
+  *Step 4.* There is no other such map. Let $\theta:K\to L$ be bijective and respect sums and products. Then $\theta(1)=1$, so $\theta(r)=r$ for all rational $r$. If $x>0$, then $x=z^2$ with $z\ne0$, because $K$ is complete, and $\theta(x)=\theta(z)^2>0$. So $\theta$ preserves the order. Then $r<x$ if and only if $r<\theta(x)$ for all rational $r$, and $\theta(x)=\varphi(x)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.unique
+requires:
+- atom: ana.line.equivalent-forms
+  capability: apply
+  reason: Know that complete ordered fields are Archimedean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Both fields contain a copy of $\mathbb Q$ with its usual order, and between any two different elements
+    there is a rational number.
+  title: The rational numbers sit in both fields in the same way
+- id: s2
+  output: The map $\varphi(x)=\sup\{r\in\mathbb Q:r<x\}$, with the supremum taken in $L$, is a bijection from $K$
+    to $L$ that preserves the order and is the identity on $\mathbb Q$.
+  title: Construct the map
+  after:
+  - s1
+- id: s3
+  output: The map $\varphi$ respects sums and products.
+  title: Sums and products
+  after:
+  - s2
+- id: s4
+  output: There is no other such map.
+  title: Only one map is possible
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both fields are complete.
+  used_in:
+  - s1
+  - s2

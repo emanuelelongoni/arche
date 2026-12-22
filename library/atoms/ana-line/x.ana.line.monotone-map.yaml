@@ -1,0 +1,22 @@
+id: x.ana.line.monotone-map
+kind: problem
+cluster: ana-line
+status: draft
+title: A map that never reverses the order
+gist: Such a map need not be continuous, but some point must stay in its place.
+body: Let $f:[0,1]\to[0,1]$ be a map with $f(x)\le f(y)$ whenever $x\le y$. It need not be continuous. Show that
+  there is $s\in[0,1]$ with $f(s)=s$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.line.supremum
+  capability: read
+  reason: Know least upper bounds.
+exercises:
+- atom: ana.line.supremum
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

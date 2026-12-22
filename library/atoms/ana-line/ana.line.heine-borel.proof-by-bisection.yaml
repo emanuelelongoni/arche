@@ -1,0 +1,54 @@
+id: ana.line.heine-borel.proof-by-bisection
+kind: proof
+cluster: ana-line
+status: draft
+title: Halving a bad interval
+gist: If an interval cannot be covered by finitely many sets, neither can one of its halves, and this leads to a
+  point.
+body: |-
+  *The idea*
+
+  A difficulty that affects the whole interval affects one of its halves. After infinitely many halvings the difficulty sits at a single point. But at a single point there is none.
+
+  *The argument*
+
+  Call a closed interval *bad* if it is not covered by finitely many members of $\mathcal U$. Suppose $[a,b]$ is bad.
+
+  *Step 1.* There are bad intervals $[a,b]=I_0\supseteq I_1\supseteq I_2\supseteq\cdots$, each half as long as the one before. If both halves of an interval are covered by finitely many sets, so is the interval. So a bad interval has a bad half.
+
+  *Step 2.* This leads to a contradiction. Let $s$ be a common point of all $I_k$ [[ana.line.nested]]. Some $U\in\mathcal U$ contains $s$ and all $y$ with $|y-s|<\varepsilon$, for some $\varepsilon>0$. By [[ana.line.archimedean]] there is $k$ with $(b-a)/2^k<\varepsilon$. Then $I_k\subseteq U$, so $I_k$ is covered by one member and is not bad. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.heine-borel
+requires:
+- atom: ana.line.nested
+  capability: apply
+  reason: Find the point where the bad intervals meet.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: Know that repeated halving makes intervals arbitrarily short.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are bad intervals $[a,b]=I_0\supseteq I_1\supseteq I_2\supseteq\cdots$, each half as long as the
+    one before.
+  title: Bad intervals
+- id: s2
+  output: This leads to a contradiction.
+  title: The point where they meet
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sets are open.
+  used_in:
+  - s2
+- hypothesis: The interval is closed and bounded.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,27 @@
+id: ana.line.false-nested-open.witness
+kind: witness
+cluster: ana-line
+status: draft
+title: Intervals that shrink towards a missing end
+gist: The only candidate for a common point is an end that belongs to none of the intervals.
+body: |-
+  Consider the intervals $(0,\frac1n)$ for $n=1,2,3,\ldots$ A common point $x$ would be positive and less than $\frac1n$ for all $n\ge1$. By [[ana.line.archimedean]] there is no such number.
+
+  *What is true*
+
+  For closed bounded intervals a common point always exists [[ana.line.nested]]. The closed intervals $[0,\frac1n]$ have the common point $0$. Boundedness is needed as well: the closed half-lines $\{x:x\ge n\}$ have no common point.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+refutes: ana.line.false-nested-open
+requires:
+- atom: ana.line.false-nested-open
+  capability: read
+  reason: Test the claim near zero.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: Find a fraction below a given positive number.
+parts:
+- id: what-is-true
+  title: What is true

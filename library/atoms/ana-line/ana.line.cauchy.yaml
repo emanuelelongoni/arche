@@ -1,0 +1,20 @@
+id: ana.line.cauchy
+kind: statement
+cluster: ana-line
+status: draft
+title: Cauchy's criterion
+gist: Whether a sequence converges can be seen from its terms, without knowing the limit.
+body: A sequence $x_1,x_2,\ldots$ of real numbers converges if and only if for every $\varepsilon>0$ there is $N$
+  with $|x_m-x_n|<\varepsilon$ for all $m,n\ge N$. A sequence with this second property is called a *Cauchy sequence*.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.line.supremum
+  capability: read
+  reason: Know what convergence means.
+relations:
+- relation: illuminates
+  target: top.baire.real
+  reason: It proves the completeness that is stated there.

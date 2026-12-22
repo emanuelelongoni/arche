@@ -1,0 +1,47 @@
+id: ana.line.bolzano-weierstrass.proof-by-bisection
+kind: proof
+cluster: ana-line
+status: draft
+title: Halving the interval
+gist: One half of the interval always contains infinitely many terms, and these halves close in on a point.
+body: |-
+  *The idea*
+
+  If an interval contains $x_n$ for infinitely many $n$, so does at least one of its halves. Halve again and again.
+
+  *The argument*
+
+  *Step 1.* There are intervals $[a,b]=I_0\supseteq I_1\supseteq I_2\supseteq\cdots$, each a closed half of the one before, such that every $I_k$ contains $x_n$ for infinitely many $n$. This holds for $I_0$. If it holds for $I_k$, the two halves together contain these terms, so one half contains infinitely many of them. Choose it as $I_{k+1}$.
+
+  *Step 2.* There is a subsequence that converges to the common point $s$ of the $I_k$. This point exists by [[ana.line.nested]], and $s\in[a,b]$. Choose $n_1$ with $x_{n_1}\in I_1$ and then $n_{k+1}>n_k$ with $x_{n_{k+1}}\in I_{k+1}$. This is possible because infinitely many indices are available. Then $|x_{n_k}-s|\le(b-a)/2^k$. Since $2^k\ge k$, this tends to $0$ by [[ana.line.archimedean]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.bolzano-weierstrass
+requires:
+- atom: ana.line.nested
+  capability: apply
+  reason: Find the point in all the halves.
+- atom: ana.line.archimedean
+  capability: apply
+  reason: Know that repeated halving makes intervals arbitrarily short.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are intervals $[a,b]=I_0\supseteq I_1\supseteq I_2\supseteq\cdots$, each a closed half of the one
+    before, such that every $I_k$ contains $x_n$ for infinitely many $n$.
+  title: Choose halves
+- id: s2
+  output: There is a subsequence that converges to the common point $s$ of the $I_k$.
+  title: Choose the subsequence
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sequence is bounded.
+  used_in:
+  - s1

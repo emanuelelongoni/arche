@@ -1,0 +1,50 @@
+id: x.ana.line.monotone-map.solution
+kind: solution
+cluster: ana-line
+status: draft
+title: The last point that does not move down
+gist: The least upper bound of the points that are not moved down can be moved neither down nor up.
+body: |-
+  *The answer*
+
+  Take $s=\sup\{x\in[0,1]:x\le f(x)\}$.
+
+  *The argument*
+
+  The set $S=\{x\in[0,1]:x\le f(x)\}$ contains $0$ and has the upper bound $1$. So $s$ exists and lies in $[0,1]$.
+
+  *Step 1.* We have $s\le f(s)$. For every $x\in S$ we have $x\le s$, so $x\le f(x)\le f(s)$. Thus $f(s)$ is an upper bound of $S$.
+
+  *Step 2.* We have $f(s)\le s$. Applying $f$ to $s\le f(s)$ gives $f(s)\le f(f(s))$. So $f(s)\in S$, and hence $f(s)\le s$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.ana.line.monotone-map
+requires:
+- atom: ana.line.supremum
+  capability: apply
+  reason: Take the least upper bound of a set of points.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $s\le f(s)$.
+  title: The point is not moved down
+- id: s2
+  output: We have $f(s)\le s$.
+  title: The point is not moved up
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ preserves the order.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The values of $f$ lie in $[0,1]$.
+  used_in:
+  - s1
+  - s2

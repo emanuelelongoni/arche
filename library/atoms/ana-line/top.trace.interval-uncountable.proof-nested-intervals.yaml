@@ -1,0 +1,46 @@
+id: top.trace.interval-uncountable.proof-nested-intervals
+kind: proof
+cluster: ana-line
+status: draft
+title: Avoiding one number at a time
+gist: Shrink an interval step by step so that each number of the list is left outside.
+body: |-
+  *The idea*
+
+  Let a list of real numbers be given. In an interval one can always find a smaller closed interval that avoids the next number of the list. A point in all the intervals is not in the list.
+
+  *The argument*
+
+  Let $x_1,x_2,\ldots$ be any sequence of real numbers.
+
+  *Step 1.* There are closed intervals $I_1\supseteq I_2\supseteq\cdots$ of positive length inside $(a,b)$ with $x_n\notin I_n$. Begin with any closed interval $I_0\subseteq(a,b)$ of positive length. Given $I_{n-1}$, divide it into three equal closed parts. The first and the third have no common point, so $x_n$ is missing from one of them. Take this one as $I_n$.
+
+  *Step 2.* There is a point of $(a,b)$ that is different from all $x_n$. By [[ana.line.nested]] the $I_n$ have a common point $s$. Since $s\in I_n$ and $x_n\notin I_n$, $s\ne x_n$. So no sequence contains all points of $(a,b)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.trace.interval-uncountable
+requires:
+- atom: ana.line.nested
+  capability: apply
+  reason: Find a point in all the intervals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are closed intervals $I_1\supseteq I_2\supseteq\cdots$ of positive length inside $(a,b)$ with $x_n\notin
+    I_n$.
+  title: Choose the intervals
+- id: s2
+  output: There is a point of $(a,b)$ that is different from all $x_n$.
+  title: The common point is not in the list
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a<b$.
+  used_in:
+  - s1

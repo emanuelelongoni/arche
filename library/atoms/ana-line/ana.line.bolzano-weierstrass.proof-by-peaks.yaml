@@ -1,0 +1,45 @@
+id: ana.line.bolzano-weierstrass.proof-by-peaks
+kind: proof
+cluster: ana-line
+status: draft
+title: Every sequence contains a monotone one
+gist: Either infinitely many terms are higher than all that follow, or one can climb for ever.
+body: |-
+  *The idea*
+
+  Imagine the terms as the heights of hills, with the sea on the right. From some peaks one can see the sea, because no later hill is higher. If there are infinitely many such peaks, they descend. If not, one can climb from hill to hill after the last of them.
+
+  *The argument*
+
+  Call $n$ a *peak* if $x_m\le x_n$ for all $m>n$.
+
+  *Step 1.* Every sequence of real numbers has a monotone subsequence. If there are infinitely many peaks $n_1<n_2<\cdots$, then $x_{n_1}\ge x_{n_2}\ge\cdots$. If there are finitely many, let $n_1$ be larger than all of them. Since $n_1$ is not a peak, there is $n_2>n_1$ with $x_{n_2}>x_{n_1}$. Since $n_2$ is not a peak, there is $n_3>n_2$ with $x_{n_3}>x_{n_2}$, and so on.
+
+  *Step 2.* A monotone subsequence of a bounded sequence converges to a number in $[a,b]$. It is bounded, so it converges by [[ana.line.monotone]]. Its limit is the supremum or the infimum of numbers in $[a,b]$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.bolzano-weierstrass
+requires:
+- atom: ana.line.monotone
+  capability: apply
+  reason: Conclude that a bounded monotone sequence converges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every sequence of real numbers has a monotone subsequence.
+  title: A monotone subsequence
+- id: s2
+  output: A monotone subsequence of a bounded sequence converges to a number in $[a,b]$.
+  title: It converges
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sequence is bounded.
+  used_in:
+  - s2

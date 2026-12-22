@@ -1,0 +1,22 @@
+id: ana.line.supremum
+kind: definition
+cluster: ana-line
+status: draft
+title: Least upper bounds and limits
+gist: The real numbers are an ordered field in which every bounded set has a lowest ceiling.
+body: |-
+  An *ordered field* is a field with a total order in which $x<y$ implies $x+z<y+z$, and $x<y$, $z>0$ imply $xz<yz$. Let $S$ be a subset of an ordered field. An *upper bound* of $S$ is an element $b$ with $x\le b$ for all $x\in S$. A *least upper bound* or *supremum* of $S$ is an upper bound $s$ that is at most every other upper bound. There is at most one, written $\sup S$.
+
+  An upper bound $s$ is the least one if and only if for every $\varepsilon>0$ there is $x\in S$ with $x>s-\varepsilon$.
+
+  An ordered field is *complete* if every nonempty subset that has an upper bound has a least upper bound. The real numbers $\mathbb R$ are a complete ordered field. The numbers $-x$ with $x\in S$ show that nonempty sets with a lower bound have a greatest lower bound, written $\inf S$.
+
+  A sequence $x_1,x_2,\ldots$ *converges* to $x$ if for every $\varepsilon>0$ there is $N$ with $|x_n-x|<\varepsilon$ for all $n\ge N$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Know the rules of calculation in a field.

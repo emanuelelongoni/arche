@@ -1,0 +1,58 @@
+id: ana.line.equivalent-forms.proof
+kind: proof
+cluster: ana-line
+status: draft
+title: Once around the circle
+gist: Each property yields the next, and the last one yields the first by halving intervals.
+body: |-
+  *The idea*
+
+  Prove (a) ⇒ (b) ⇒ (c) ⇒ (d) ⇒ (a). In an Archimedean field the numbers $2^{-k}$ tend to $0$, since $2^k\ge k$. This is what makes halving useful.
+
+  *The argument*
+
+  *Step 1.* Property (a) implies (b). The argument in [[ana.line.monotone.proof]] uses only the order and least upper bounds.
+
+  *Step 2.* Property (b) implies (c). If $K$ were not Archimedean, the sequence $1,2,3,\ldots$ would be bounded and would converge to some $s$. Then the sequence $2,3,4,\ldots$ would converge both to $s$, as a subsequence, and to $s+1$. This is impossible. For nested intervals $[a_n,b_n]$ the $a_n$ increase and are bounded by $b_1$, so they converge to some $s$. All $a_n\le s$. For each $n$ all terms $a_m$ are at most $b_n$, so $s\le b_n$.
+
+  *Step 3.* Property (c) implies (d). Let $x_1,x_2,\ldots$ be a Cauchy sequence. Choose $n_1<n_2<\cdots$ with $|x_m-x_{n_k}|\le2^{-k}$ for all $m\ge n_k$. Let $I_k$ be the interval from $x_{n_k}-2^{1-k}$ to $x_{n_k}+2^{1-k}$. Since $|x_{n_{k+1}}-x_{n_k}|\le2^{-k}$ and $2^{-k}+2^{1-(k+1)}=2^{1-k}$, we have $I_{k+1}\subseteq I_k$. Let $s$ be a common point. For $m\ge n_k$ we have $|x_m-s|\le2^{-k}+2^{1-k}=3\cdot2^{-k}$. This tends to $0$, because $K$ is Archimedean.
+
+  *Step 4.* Property (d) implies (a). Let $S$ be a nonempty set with an upper bound $b_0$, and let $a_0$ be smaller than some element of $S$, so that $a_0$ is not an upper bound. Given $a_k$, which is not an upper bound, and an upper bound $b_k$, let $c$ be the midpoint. If $c$ is an upper bound, put $a_{k+1}=a_k$ and $b_{k+1}=c$. Otherwise put $a_{k+1}=c$ and $b_{k+1}=b_k$. Then $b_k-a_k=(b_0-a_0)2^{-k}$ tends to $0$. For $m\ge k$ all $a_m$ and $b_m$ lie in $[a_k,b_k]$, so both sequences are Cauchy sequences, and they have the same limit $s$. Every $x\in S$ satisfies $x\le b_k$ for all $k$, so $x\le s$. If $t<s$, then $t<a_k$ for some $k$. Since $a_k$ is not an upper bound, neither is $t$. So $s$ is the least upper bound. $\blacksquare$
+
+  *Remarks*
+
+  In (c) and (d) the Archimedean property cannot be left out. There are ordered fields with infinitely large elements in which every Cauchy sequence converges. They do not satisfy (a), because (a) implies the Archimedean property.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.line.equivalent-forms
+requires:
+- atom: ana.line.monotone.proof
+  capability: apply
+  reason: Use an argument that works in every ordered field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Property (a) implies (b).
+  title: From (a) to (b)
+- id: s2
+  output: Property (b) implies (c).
+  title: From (b) to (c)
+- id: s3
+  output: Property (c) implies (d).
+  title: From (c) to (d)
+- id: s4
+  output: Property (d) implies (a).
+  title: From (d) to (a)
+hypotheses:
+- hypothesis: $K$ is Archimedean, as part of (c) and (d).
+  used_in:
+  - s3
+  - s4

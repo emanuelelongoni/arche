@@ -1,0 +1,64 @@
+id: x.ring.spec.intersections.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+title: Squeezing an ideal between two equal sets
+gist: The product test finds a member inside the prime and equality then gives the reverse inclusion.
+body: |-
+  *Answer*
+
+  Some $I_k$ lies in $P$, and if $P=\bigcap_j I_j$ then $P=I_k$ for that index. The key inclusion comes from absorption. A product with a factor from every member belongs to every member, so product containment can be used to find the index.
+
+  *The argument*
+
+  *Step 1.* The containment hypothesis supplies an index $k$ with $I_k\subseteq P$. In a commutative unital ring the single-ideal case takes $k=1$. For $n\ge2$, use the absorption argument of [[ring.spec.intersections.proof]]. Each product contains a factor from every $I_j$, so the whole product ideal lies in the intersection. Since the intersection lies in $P$, [[ring.spec.products]] gives the desired factor.
+
+  *Step 2.* Under equality this same member is $P$. A member of the intersection lies in every $I_j$, in particular in $I_k$. Consequently
+  $$P=\bigcap_j I_j\subseteq I_k\subseteq P,$$
+  which proves both inclusions. $\blacksquare$
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 42
+  last: 42
+references: []
+requires:
+- atom: ring.spec.intersections.proof
+  capability: apply
+  reason: Use absorption to obtain the inclusion needed for the product test.
+- atom: ring.spec.products
+  capability: apply
+  reason: Extract an index from the finite product.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Locate a member
+  output: The containment hypothesis supplies an index $k$ with $I_k\subseteq P$.
+  after: []
+- id: s2
+  title: Force equality
+  output: Under equality this same member is $P$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.intersections
+  scope: Instantiates both implications for the full finite list, with containment and equality handled separately.
+solves: x.ring.spec.intersections
+hypotheses:
+- hypothesis: R is a commutative ring with identity.
+  used_in:
+  - s1
+- hypothesis: P is prime and contains the intersection.
+  used_in:
+  - s1
+- hypothesis: The list of ideals is finite and nonempty.
+  used_in:
+  - s1
+- hypothesis: For the last assertion the intersection equals P.
+  used_in:
+  - s2

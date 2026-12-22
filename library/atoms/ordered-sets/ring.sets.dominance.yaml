@@ -1,0 +1,26 @@
+id: ring.sets.dominance
+kind: definition
+cluster: ordered-sets
+status: draft
+title: Two comparisons of subsets of a poset
+gist: Dominance allows each input to choose its own upper witness in the other set.
+body: |-
+  Let $A,B$ be subsets of a poset $P$ [[grp.order.poset]]. Write
+  $$A\sqsubseteq B\quad\Longleftrightarrow\quad(\forall a\in A)(\exists b\in B)\ a\le b,$$
+  and $A\approx B$ when $A\sqsubseteq B$ and $B\sqsubseteq A$. The notation $A\le B$ in [[grp.order.supremum]] instead requires $a\le b$ for every pair $(a,b)\in A\times B$.
+
+  For example, take $A=B=\{2,3\}$ ordered by divisibility [[grp.order.eg-number-orders]]. Each element divides itself, so $A\sqsubseteq B$. Neither divides the other, so $A\le B$ fails. There is also no single member of $B$ divisible by both.
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Place each pair of compared points in the same ambient order.
+- atom: grp.order.supremum
+  capability: read
+  reason: Separate the all-pairs notation from the varying witness.
+- atom: grp.order.eg-number-orders
+  capability: read
+  reason: Use divisibility to test whether a common witness can be chosen.
+source:
+  path: library/evidence/order-notation.md
+  original: true
+references: []

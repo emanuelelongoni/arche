@@ -1,0 +1,56 @@
+id: x.ring.sets.greatest.solution
+kind: solution
+cluster: ordered-sets
+status: draft
+title: Testing each candidate on the other
+gist: Each greatest candidate bounds the other, giving precisely the two inequalities needed for antisymmetry.
+body: |-
+  *Answer*
+
+  There is at most one greatest element. Each candidate is itself a point of the poset, so each belongs to the range of the other candidate’s universal bound. This is the uniqueness assertion of [[grp.order.maximal-and-greatest]].
+
+  *The argument*
+
+  *Step 1.* If $g$ and $h$ are greatest, then $g\le h$ and $h\le g$. By [[grp.order.extremal-elements]], $x\le h$ for every $x\in P$, in particular for $x=g$. Similarly $x\le g$ for every $x\in P$, in particular for $x=h$.
+
+  *Step 2.* The two candidates coincide. Antisymmetry in [[grp.order.poset]] applied to these inequalities gives $g=h$. No assumption that arbitrary pairs are comparable is needed. $\blacksquare$
+requires:
+- atom: grp.order.maximal-and-greatest
+  capability: read
+  reason: Locate uniqueness among the distinct conclusions about maximality.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: Substitute the other candidate into each universal comparison.
+- atom: grp.order.poset
+  capability: apply
+  reason: Apply antisymmetry to the particular pair of candidates.
+source:
+  path: library/evidence/order-notation.md
+  original: true
+references: []
+solves: x.ring.sets.greatest
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Use both bounds
+  output: If $g$ and $h$ are greatest, then $g\le h$ and $h\le g$.
+- id: s2
+  title: Identify the candidates
+  output: The two candidates coincide.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both candidates are greatest elements in the same set.
+  used_in:
+  - s1
+- hypothesis: The relation is a partial order.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ExtremalElements.lean
+  declaration: Arche.ExtremalElements.greatest
+  scope: Specialise each universal bound at the other candidate, then apply le_antisymm.

@@ -1,0 +1,26 @@
+id: ring.sets.number-orders
+kind: explanation
+cluster: ordered-sets
+status: draft
+title: Comparing numbers in a specified order
+gist: The same natural numbers can be compared by size or by divisibility, with different outcomes.
+body: |-
+  Write $\mathbb N=\{0,1,2,\ldots\}$ and $\mathbb Z^+=\{1,2,\ldots\}$. This distinguishes the possible value zero of a Euclidean norm [[ring.euclid.norm]] from a positive index. The symbols $\mathbb Z,\mathbb Q,\mathbb R,\mathbb C$ denote the integers, rationals, reals and complex numbers.
+
+  Name the relation when the carrier admits several orders [[grp.order.eg-number-orders]]. For example, $2<3$ compares sizes. Under divisibility neither $2\mid3$ nor $3\mid2$ holds, so these points are incomparable. To say which way $2$ and $4$ are related in this order, write $2\mid4$ and say that two divides four.
+
+  Use $a\prec b$ for strict comparison and $a\lessdot b$ for a cover [[grp.order.covering-and-hasse]]. Among the divisors of $4$, we have $1\lessdot2\lessdot4$. Thus $1\prec4$, but $4$ does not cover $1$ because $2$ lies between them.
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Identify a use of the convention that zero is natural.
+- atom: grp.order.eg-number-orders
+  capability: read
+  reason: Compare the usual order and divisibility on a common carrier.
+- atom: grp.order.covering-and-hasse
+  capability: read
+  reason: Distinguish a path through an intermediate divisor from one edge.
+source:
+  path: library/evidence/order-notation.md
+  original: true
+references: []

@@ -1,0 +1,78 @@
+id: x.ring.sets.maximal.solution
+kind: solution
+cluster: ordered-sets
+status: draft
+title: Counting the points still above us
+gist: Every strict upward move reduces the number of available points above the current one.
+body: |-
+  *Answer*
+
+  A maximal element exists. Starting at any point, climb whenever there is a strictly greater point. Even if several choices are available at a step, every choice reduces the same finite count.
+
+  *The argument*
+
+  *Step 1.* Each starting point $x$ has a finite set $U(x)$ of points strictly above it. Nonemptiness lets us choose $x\in P$. Put $U(x)=\{z\in P:x<z\}$. This set is finite because $P$ is. We prove by strong induction on $|U(x)|$ that some maximal point lies at or above $x$, as in [[grp.order.finite-poset-has-maximal]].
+
+  *Step 2.* If $y\in U(x)$, then $|U(y)|<|U(x)|$. For $z\in U(y)$, transitivity in [[grp.order.poset]] gives $x<y<z$, hence $z\in U(x)$. The point $y$ belongs to $U(x)$ and cannot belong to $U(y)$. Thus the inclusion is proper and the finite count decreases.
+
+  *Step 3.* A maximal point exists at or above the starting point. If $U(x)$ is empty, $x$ itself is maximal by [[grp.order.extremal-elements]]. Otherwise choose $y\in U(x)$. By the smaller count the induction hypothesis supplies a maximal $m$ with $y\le m$, and then $x\le m$. This completes the induction. $\blacksquare$
+requires:
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Recover the stronger conclusion above a prescribed starting point.
+- atom: grp.order.poset
+  capability: apply
+  reason: Nest the upper sets by transitivity and exclude each point from its own strict upper set.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Recognise the empty strict upper set as the stopping condition.
+- atom: tech.induct-along-a-well-ordering
+  capability: apply
+  reason: Apply the induction hypothesis to the strictly smaller upper-set size.
+source:
+  path: library/evidence/order-notation.md
+  original: true
+references: []
+solves: x.ring.sets.maximal
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose a starting point
+  output: Each starting point $x$ has a finite set $U(x)$ of points strictly above it.
+- id: s2
+  title: Compare two upper sets
+  output: If $y\in U(x)$, then $|U(y)|<|U(x)|$.
+  after:
+  - s1
+- id: s3
+  title: End the climb
+  output: A maximal point exists at or above the starting point.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The poset is nonempty.
+  used_in:
+  - s1
+- hypothesis: The poset is finite.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The order is a partial order.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/ExtremalElements.lean
+  declaration: Arche.ExtremalElements.maximal
+  scope: Strong induction on the cardinality of the strict upper set, then choose any starting point.
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Apply the induction hypothesis to the strictly smaller upper-set size.
+  span:
+  - s1
+  - s3

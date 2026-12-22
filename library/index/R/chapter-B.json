@@ -64,12 +64,17 @@
       "status": "exact",
       "atoms": [
         "grp.order.poset",
-        "grp.foundations.poset"
+        "grp.foundations.poset",
+        "grp.order.chains-and-antichains"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The elements called incomparable are x and y, but the notation is written for a and b."
-      }
+        "fault": "misprint",
+        "note": "The elements called incomparable are x and y, but the notation is written for a and b.",
+        "corrected": [
+          "grp.order.poset"
+        ]
+      },
+      "note": "Use a nonempty carrier in the appendix. A chain is nonempty and totally ordered. Incomparability of x and y is written x ∥ y."
     },
     {
       "ticket": 473,
@@ -110,18 +115,23 @@
       "about": "The subsets of a set form a poset under inclusion that is not total when the set has two elements.",
       "status": "exact",
       "atoms": [
-        "grp.order.eg-power-set"
+        "grp.order.eg-power-set",
+        "ring.sets.set-notation"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The order is said to be total only for a set with one element. It is total for the empty set too."
+        "fault": "edge-case",
+        "note": "The order is said to be total only for a set with one element. It is total for the empty set too.",
+        "corrected": [
+          "ring.sets.set-notation"
+        ]
       },
       "proof": {
         "compare": "same",
         "atoms": [
           "grp.order.eg-power-set"
         ]
-      }
+      },
+      "note": "Inclusion is total exactly for zero or one underlying points. The empty set has just one subset."
     },
     {
       "ticket": 473,
@@ -154,12 +164,17 @@
       "about": "Partial functions ordered by extension form a poset that is not totally ordered.",
       "status": "stronger",
       "atoms": [
-        "grp.order.eg-partial-functions"
+        "grp.order.eg-partial-functions",
+        "ring.sets.set-notation"
       ],
       "print": {
-        "fault": "reported",
-        "note": "For a one-element set there are two partial functions and the order is total. A partial function is also said to have range X, where it should take values in X."
-      }
+        "fault": "edge-case",
+        "note": "For a one-element set there are two partial functions and the order is total. A partial function is also said to have range X, where it should take values in X.",
+        "corrected": [
+          "ring.sets.set-notation"
+        ]
+      },
+      "note": "The held criterion for arbitrary source and target specialises to self-maps. A singleton has just the empty graph and the identity, ordered by inclusion."
     },
     {
       "ticket": 473,
@@ -170,11 +185,11 @@
         207
       ],
       "about": "For a concrete order use its own name: 2 divides 4, rather than 2 is at most 4.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.order.eg-number-orders"
-      ],
-      "gap": "The order examples omit the advice to name the concrete relation."
+        "grp.order.eg-number-orders",
+        "ring.sets.number-orders"
+      ]
     },
     {
       "ticket": 473,
@@ -188,8 +203,10 @@
       "status": "exact",
       "atoms": [
         "grp.order.covering-and-hasse",
-        "grp.foundations.hasse-diagram"
-      ]
+        "grp.foundations.hasse-diagram",
+        "ring.sets.number-orders"
+      ],
+      "note": "An upward path of positive length expresses strict comparison. A single edge expresses covering."
     },
     {
       "ticket": 473,
@@ -226,8 +243,11 @@
         "grp.order.eg-finite-divisor-sets"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The other elements are said to be divisible by 12; they divide 12. The text points to Figure B.1, but the posets are in Figure B.2."
+        "fault": "misprint",
+        "note": "The other elements are said to be divisible by 12; they divide 12. The text points to Figure B.1, but the posets are in Figure B.2.",
+        "corrected": [
+          "grp.order.eg-two-divisor-sets"
+        ]
       },
       "proof": {
         "compare": "same",
@@ -286,8 +306,12 @@
         "grp.order.zorn"
       ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "grp.order.zorn.proof-bound-of-a-maximal-chain"
+        ]
+      },
+      "note": "Quoted without proof. The nonempty carrier and nonempty chains match the held formulation. The library also proves it via an upper bound of a maximal chain."
     },
     {
       "ticket": 473,
@@ -815,10 +839,13 @@
       "status": "exact",
       "atoms": [
         "grp.order.finite-poset-has-maximal",
-        "x.grp.order.poset.04"
+        "x.grp.order.poset.04",
+        "x.ring.sets.maximal",
+        "x.ring.sets.maximal.solution",
+        "x.grp.order.poset.04.solution"
       ],
-      "task": "part",
-      "task_note": "The dual assertion is only a true-or-false question."
+      "task": "set",
+      "note": "The earlier problem asks for the dual assertion. The new problem sets maximality directly, with nonemptiness explicit."
     },
     {
       "ticket": 473,
@@ -832,9 +859,11 @@
       "status": "exact",
       "atoms": [
         "x.grp.foundations.subgroup-lattice.06",
-        "grp.order.maximal-and-greatest"
+        "grp.order.maximal-and-greatest",
+        "x.grp.foundations.subgroup-lattice.06.solution"
       ],
-      "task": "set"
+      "task": "set",
+      "note": "Part (d) of the cited problem proves the only-maximal assertion."
     },
     {
       "ticket": 473,
@@ -847,9 +876,12 @@
       "about": "A greatest element is unique.",
       "status": "exact",
       "atoms": [
-        "grp.order.maximal-and-greatest"
+        "grp.order.maximal-and-greatest",
+        "x.ring.sets.greatest",
+        "x.ring.sets.greatest.solution"
       ],
-      "task": "none"
+      "task": "set",
+      "note": "The older proposition already includes the conclusion. The exercise applies antisymmetry directly."
     },
     {
       "ticket": 473,
@@ -863,7 +895,8 @@
       "status": "exact",
       "atoms": [
         "x.grp.order.chains-and-antichains.18",
-        "grp.order.disjoint-and-ordinal-sum"
+        "grp.order.disjoint-and-ordinal-sum",
+        "x.grp.order.chains-and-antichains.18.solution"
       ],
       "task": "set"
     },
@@ -879,7 +912,8 @@
       "status": "exact",
       "atoms": [
         "x.grp.order.chains-and-antichains.18",
-        "grp.order.disjoint-and-ordinal-sum"
+        "grp.order.disjoint-and-ordinal-sum",
+        "x.grp.order.chains-and-antichains.18.solution"
       ],
       "task": "set"
     },
@@ -894,11 +928,15 @@
       "about": "Define a partial order from a strict order.",
       "status": "exact",
       "atoms": [
-        "x.grp.order.poset.09"
+        "x.grp.order.poset.09",
+        "x.grp.order.poset.09.solution"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The strict order is written with the sign ≤; it needs the strict sign &lt;."
+        "fault": "misprint",
+        "note": "The strict order is written with the sign ≤; it needs the strict sign &lt;.",
+        "corrected": [
+          "x.grp.order.poset.09"
+        ]
       },
       "task": "set",
       "note": "The problem atom labels this part (b)."
@@ -914,7 +952,8 @@
       "about": "Define a strict order from a partial order.",
       "status": "exact",
       "atoms": [
-        "x.grp.order.poset.09"
+        "x.grp.order.poset.09",
+        "x.grp.order.poset.09.solution"
       ],
       "task": "set",
       "note": "The problem atom labels this part (a)."
@@ -930,7 +969,8 @@
       "about": "Strict and partial orders on a set correspond one to one.",
       "status": "exact",
       "atoms": [
-        "x.grp.order.poset.09"
+        "x.grp.order.poset.09",
+        "x.grp.order.poset.09.solution"
       ],
       "task": "set"
     },
@@ -945,14 +985,19 @@
       "about": "Compare {1,5,9} and {2,11} in the order where each element of A lies below some element of B.",
       "status": "exact",
       "atoms": [
-        "x.grp.order.mixed-sheet.01"
+        "x.grp.order.mixed-sheet.01",
+        "ring.sets.dominance",
+        "x.grp.order.mixed-sheet.01.solution"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The poset is called X here and P in the rest of the exercise."
+        "fault": "misprint",
+        "note": "The poset is called X here and P in the rest of the exercise.",
+        "corrected": [
+          "x.grp.order.mixed-sheet.01"
+        ]
       },
       "task": "set",
-      "note": "The problem atom relies on the dominance notation introduced in the exercise stem. Include the definition when setting this problem."
+      "note": "Use ring.sets.dominance as the common stem. Each of 1, 5 and 9 is below 11."
     },
     {
       "ticket": 473,
@@ -965,10 +1010,12 @@
       "about": "Must one element of B then lie above all of A?",
       "status": "exact",
       "atoms": [
-        "x.grp.order.mixed-sheet.03"
+        "x.grp.order.mixed-sheet.03",
+        "ring.sets.dominance",
+        "x.grp.order.mixed-sheet.03.solution"
       ],
       "task": "set",
-      "note": "The problem atom relies on the dominance notation introduced in the exercise stem. Include the definition when setting this problem."
+      "note": "Use ring.sets.dominance as the common stem. For the usual order on the naturals take both sets equal to all naturals. No single natural bounds them."
     },
     {
       "ticket": 473,
@@ -981,10 +1028,19 @@
       "about": "Subsets that dominate each other contain the same maximal elements of the poset.",
       "status": "exact",
       "atoms": [
-        "x.grp.order.mixed-sheet.02"
+        "x.grp.order.mixed-sheet.02",
+        "ring.sets.dominance",
+        "x.grp.order.mixed-sheet.02.solution"
       ],
       "task": "set",
-      "note": "The problem atom relies on the dominance notation introduced in the exercise stem. Include the definition when setting this problem."
+      "note": "Use ring.sets.dominance as the common stem. Mutual dominance gives equal intersections with the maximal elements of the ambient poset.",
+      "print": {
+        "fault": "incomplete",
+        "note": "The relevant maximal elements are those of the ambient poset lying in the two subsets, not the maximal elements in the induced orders.",
+        "corrected": [
+          "x.grp.order.mixed-sheet.02"
+        ]
+      }
     },
     {
       "ticket": 474,
@@ -1121,8 +1177,11 @@
         "grp.order.chains-and-antichains"
       ],
       "print": {
-        "fault": "reported",
-        "note": "\"Every two elements\" must mean every two distinct elements."
+        "fault": "incomplete",
+        "note": "\"Every two elements\" must mean every two distinct elements.",
+        "corrected": [
+          "grp.order.chains-and-antichains"
+        ]
       }
     },
     {
@@ -1136,7 +1195,8 @@
       "about": "The primes form an antichain under divisibility; a total order has no antichain with two elements.",
       "status": "exact",
       "atoms": [
-        "grp.order.eg-divisibility-chains"
+        "grp.order.eg-divisibility-chains",
+        "grp.order.chains-and-antichains"
       ],
       "proof": {
         "compare": "same",
@@ -1157,7 +1217,9 @@
       "status": "exact",
       "atoms": [
         "x.grp.order.chains-and-antichains.02",
-        "x.grp.order.poset.04"
+        "x.grp.order.poset.04",
+        "x.grp.order.chains-and-antichains.02.solution",
+        "x.grp.order.poset.04.solution"
       ],
       "task": "set"
     },
@@ -1172,7 +1234,8 @@
       "about": "A chain from a to b and a chain from b to c together form a chain from a to c.",
       "status": "exact",
       "atoms": [
-        "x.grp.order.chains-and-antichains.03"
+        "x.grp.order.chains-and-antichains.03",
+        "x.grp.order.chains-and-antichains.03.solution"
       ],
       "task": "set"
     },
@@ -1187,13 +1250,18 @@
       "about": "If both chains are maximal, so is their union.",
       "status": "exact",
       "atoms": [
-        "x.grp.order.chains-and-antichains.04"
+        "x.grp.order.chains-and-antichains.04",
+        "x.grp.order.chains-and-antichains.04.solution"
       ],
       "print": {
-        "fault": "reported",
-        "note": "Maximal is defined among all chains of the poset. A maximal chain ending at b cannot be extended by c > b, so with a &lt; b &lt; c the hypothesis is never met. Take each chain maximal among the chains between its own ends."
+        "fault": "vacuous",
+        "note": "When a < b < c, the first chain can always be extended by c if endpoints are unrestricted. Require maximality in each endpoint interval.",
+        "corrected": [
+          "x.grp.order.chains-and-antichains.04"
+        ]
       },
-      "task": "set"
+      "task": "set",
+      "note": "Use part (a) for maximality with fixed ends. In the unrestricted reading both chains would have to be the same singleton, and the hypothesis is impossible for a < b < c."
     },
     {
       "ticket": 473,
@@ -1207,7 +1275,8 @@
       "status": "exact",
       "atoms": [
         "x.grp.order.chains-and-antichains.05",
-        "grp.order.height-and-levels"
+        "grp.order.height-and-levels",
+        "x.grp.order.chains-and-antichains.05.solution"
       ],
       "task": "set"
     },

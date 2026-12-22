@@ -412,3 +412,4 @@ import Arche.Lessons.Rings.FractionImages
 import Arche.Lessons.Rings.LocalisationClasses
 import Arche.Lessons.Rings.LocalisationTests
 import Arche.Lessons.Rings.LocalAtPrime
+import Arche.Lessons.Rings.FactorPowers

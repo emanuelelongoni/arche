@@ -1,0 +1,29 @@
+id: ring.factors.decomposition
+kind: definition
+cluster: ring-factors
+status: draft
+title: Existence and essential uniqueness of a factorisation
+gist: A factorisation domain supplies a finite irreducible product for every nonzero nonunit. Essential uniqueness
+  compares all such products for one element.
+body: |-
+  In an integral domain [[ring.forced.domain]], let $a$ be a nonzero nonunit [[ring.content.criteria]]. An **irreducible factorisation** of $a$ is an equality
+  $$a=x_1\cdots x_n,\qquad n\ge1,$$
+  with every $x_i$ irreducible. Such a factorisation is **essentially unique** if every other such product $a=y_1\cdots y_m$ has $m=n$ and, after a permutation, $x_i$ and $y_i$ are associates [[ring.factors.associates]] for all $i$.
+
+  A **factorisation domain** (FD) is an integral domain in which every nonzero nonunit has at least one such product. No product of irreducibles can be zero in a domain. A nonempty product of them cannot be a unit either, because a factor of a unit is invertible by multiplying the other factors by the inverse of the product.
+
+  For example $12=2\cdot2\cdot3=(-2)\cdot3\cdot(-2)$ in the integers. Matching the two copies of $2$ with the two copies of $-2$ leaves $3$ in both lists.
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Exclude a zero product of nonzero factors.
+- atom: ring.content.criteria
+  capability: read
+  reason: Specify which elements need a factorisation and which factors qualify.
+- atom: ring.factors.associates
+  capability: read
+  reason: Compare corresponding factors after reordering.

@@ -1,0 +1,59 @@
+id: ring.factors.finite-divisors.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: A finite box of exponent choices
+gist: Every divisor is associate to a partial product whose exponents lie in finite intervals.
+body: |-
+  *The idea*
+
+  The outside unit can vary through an infinite set. Passing to associate classes removes that freedom. The remaining choices are bounded separately by the finitely many exponents of the given element.
+
+  *The argument*
+
+  *Step 1.* Every divisor has a representative $\prod_i p_i^{h_i}$ with $0\le h_i\le e_i$, where $a=u\prod_i p_i^{e_i}$. A divisor $z$ is nonzero since $a\ne0$. Fix the displayed expression of $a$ once for all divisors. Use [[ring.factors.common-base]] to extend its base for $z$ without changing any representative or exponent. Then [[ring.factors.exponent-order]] shows that a class absent from $a$ is absent from $z$, and that each other exponent lies in its stated range. The outside unit can be removed because mutual divisibility gives association [[ring.factors.associates]].
+
+  *Step 2.* There are finitely many classes. The number of possible vectors is $\prod_i(e_i+1)$ because each of the finitely many positions has $e_i+1$ choices independently. Every partial product divides $a$ by [[ring.factors.exponent-order]], so these products represent all divisor classes. For a unit the empty base gives only $1$. $\blacksquare$
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.common-base
+  capability: apply
+  reason: Include the divisor when testing for an extra associate class.
+- atom: ring.factors.exponent-order
+  capability: apply
+  reason: Bound each exponent and verify all partial products divide.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Discard the unit factor by mutual divisibility.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Bound the choices
+  output: Every divisor has a representative $\prod_i p_i^{h_i}$ with $0\le h_i\le e_i$, where $a=u\prod_i
+    p_i^{e_i}$.
+- id: s2
+  title: Count the possibilities
+  output: There are finitely many classes.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The domain has unique factorisation.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The given element is nonzero.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/FactorPowers.lean
+  declaration: Arche.FactorPowers.finiteDivisors
+  scope: Chooses a normalization internally and constructs a finite representative set from products of submultisets,
+    with the divisibility biconditional including units.
+proves: ring.factors.finite-divisors

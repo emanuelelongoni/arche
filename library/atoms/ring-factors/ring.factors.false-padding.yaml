@@ -1,0 +1,23 @@
+id: ring.factors.false-padding
+kind: refuted-claim
+cluster: ring-factors
+status: draft
+title: Can the number of base elements vary?
+gist: A unique factorisation domain need not determine the size of a base that allows zero exponents.
+body: In every unique factorisation domain [[ring.content.unique]], all power expressions [[ring.factors.base]]
+  of a fixed nonzero nonunit [[ring.content.criteria]] have the same number of base elements, even if zero
+  exponents are allowed.
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Require uniqueness of genuine irreducible lists.
+- atom: ring.factors.base
+  capability: read
+  reason: Allow a displayed class to occur zero times.
+- atom: ring.content.criteria
+  capability: read
+  reason: Exclude units and zero from the proposed base-size test.

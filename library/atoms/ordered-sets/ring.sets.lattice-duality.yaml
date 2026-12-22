@@ -1,0 +1,33 @@
+id: ring.sets.lattice-duality
+kind: explanation
+cluster: ordered-sets
+status: draft
+title: Isomorphisms and anti-isomorphisms of lattices
+gist: A lattice anti-isomorphism is an order isomorphism to the dual lattice, so it exchanges joins and meets.
+body: |-
+  Let $L,M$ be lattices [[grp.order.lattice]]. An order isomorphism between them is a lattice isomorphism. Indeed it preserves joins and meets by [[grp.order.isomorphism-invariants]]. Conversely a bijection preserving both binary operations as in [[grp.order.sublattice-and-homomorphism]] preserves and reflects order because $x\le y$ is equivalent to $x\vee y=y$ and injectivity reflects equality.
+
+  A **lattice anti-isomorphism** is a bijection $f:L\to M$ with
+  $$x\le y\quad\Longleftrightarrow\quad f(y)\le f(x).$$
+  This is [[grp.order.order-isomorphism]] with the target order reversed. Bijectivity matters. The comparison alone need not put every target point in the image. Two mutually inverse order-reversing maps are anti-isomorphisms because reversing the target makes the two maps order-preserving inverses.
+
+  Upper bounds in the reversed order are lower bounds in the original order. Thus for each existing extremum, including one of an empty family, [[grp.order.isomorphism-invariants]] gives
+  $$f(\bigvee S)=\bigwedge f(S),\qquad f(\bigwedge S)=\bigvee f(S).$$
+  For example, complementation on the subsets of $\{a,b\}$ reverses inclusion in both directions and is its own inverse. The join of $\{a\}$ and $\{b\}$ is the whole set. Its complement is empty, the intersection of their complements.
+requires:
+- atom: grp.order.lattice
+  capability: read
+  reason: Recover order from the binary join equation.
+- atom: grp.order.isomorphism-invariants
+  capability: apply
+  reason: Transfer existing extrema across the isomorphism to the dual.
+- atom: grp.order.sublattice-and-homomorphism
+  capability: read
+  reason: Compare the operations definition with the order definition.
+- atom: grp.order.order-isomorphism
+  capability: apply
+  reason: Use the two-sided monotone inverse criterion with a dual target.
+source:
+  path: library/evidence/lattice-examples.md
+  original: true
+references: []

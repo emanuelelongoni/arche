@@ -2,10 +2,10 @@ id: order.transport.table
 kind: example
 cluster: order-transport
 status: draft
-body: Each label occurs exactly once. In order 00, 10, 01, 11 the rows of true comparisons are all
-  four, the second and fourth, the third and fourth, and the fourth alone. Direct divisibility among
-  1, 3, 5, 15 gives precisely these rows. The middle pair has only 11 above both and only 00 below
-  both.
+body: |-
+  For a subset of $\{a,b\}$ record membership of $a$ and $b$ in that order. The labels of [[order.transport.diamond]] are
+  $$00\mapsto1,\quad10\mapsto3,\quad01\mapsto5,\quad11\mapsto15.$$
+  Use the coordinate order [[grp.order.product-order]] with $0<1$. Each label occurs exactly once. In order 00, 10, 01, 11 the rows of true comparisons are all four, the second and fourth, the third and fourth, and the fourth alone. Direct divisibility among 1, 3, 5, 15 gives precisely these rows. The middle pair has only 11 above both and only 00 below both. Thus the table verifies both preservation and reflection. In particular $3$ and $5$ have join $15$ and meet $1$ in the divisor order.
 source:
   path: library/sources/L.xB.9.json
   part: table
@@ -21,5 +21,7 @@ requires:
 lean:
   path: lean/Arche/Lessons/OrderTransport.lean
   declaration: Arche.OrderTransport.table
-  scope: All codes, both comparisons, common bounds and middle pair operations. Membership bits
-    express inclusion via membership.
+  scope: All codes, both comparisons, common bounds and middle pair operations. Membership bits express inclusion
+    via membership.
+title: The two-element power set as a divisor lattice
+gist: Membership bits turn inclusion into divisibility among the four divisors of fifteen.

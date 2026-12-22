@@ -1,0 +1,80 @@
+id: ring.sets.subfields.proof
+kind: proof
+cluster: ordered-sets
+status: draft
+title: Checking inversion inside an intersection
+gist: A nonzero element of the intersection has the same inverse in every subfield.
+body: |-
+  *The idea*
+
+  Addition and multiplication are defined on every pair of field elements. Inversion needs a separate check because zero has no multiplicative inverse. Once this check is made, the construction of the join needs no formula for individual field expressions. It uses only intersections.
+
+  *The argument*
+
+  *Step 1.* The intersection contains $0,1$ and is closed under subtraction and multiplication. For an empty family the intersection is $K$ itself [[grp.order.intersection-structure]]. Otherwise each subfield contains the same $0,1$ by [[fld.tower.extension]]. If $a,b$ lie in every member, so do $a-b$ and $ab$. Subtraction gives negation by taking $a=0$, and hence also addition.
+
+  *Step 2.* The intersection is a subfield. For $a\ne0$ in the intersection every member contains an inverse of $a$. It agrees with the ambient inverse, since $ab=1$ implies $b=(a^{-1}a)b=a^{-1}(ab)=a^{-1}$. Thus $a^{-1}$ lies in the intersection. This supplies the remaining field law [[ring.witt.field]].
+
+  *Step 3.* Every family has the stated meet and join. Apply [[grp.foundations.intersection-closed-family-is-complete-lattice]] to the subsets just shown closed under arbitrary intersection. Their meet is the intersection. The upper bounds are exactly the subfields containing the union, and include $K$. Their intersection still contains the union and is contained in every upper bound, so it is the join. $\blacksquare$
+requires:
+- atom: grp.order.intersection-structure
+  capability: read
+  reason: Interpret an empty intersection relative to the ambient field.
+- atom: fld.tower.extension
+  capability: read
+  reason: Identify the shared constants and operations.
+- atom: ring.witt.field
+  capability: read
+  reason: Check the one closure law restricted to nonzero inputs.
+- atom: grp.foundations.intersection-closed-family-is-complete-lattice
+  capability: apply
+  reason: Apply the closed-family criterion after the inverse check.
+- atom: tech.define-the-smallest-such-object
+  capability: apply
+  reason: Obtain the smallest subfield containing the union by intersecting the upper bounds.
+source:
+  path: library/evidence/lattice-examples.md
+  original: true
+references: []
+proves: ring.sets.subfields
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Keep the ring operations
+  output: The intersection contains $0,1$ and is closed under subtraction and multiplication.
+- id: s2
+  title: Invert only nonzero elements
+  output: The intersection is a subfield.
+  after:
+  - s1
+- id: s3
+  title: Intersect the upper bounds
+  output: Every family has the stated meet and join.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The ambient structure is a field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Every member is a subfield with the ambient operations.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ordering is inclusion.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/SubfieldIntersections.lean
+  declaration: Arche.SubfieldIntersections.subfields
+  scope: Construct the intersection subfield, then use the intersection-family theorem for completeness and the
+    two bound formulas.
+techniques:
+- atom: tech.define-the-smallest-such-object
+  citation: Obtain the smallest subfield containing the union by intersecting the upper bounds.
+  span:
+  - s3

@@ -1,0 +1,20 @@
+id: ring.sets.strict-implications
+kind: statement
+cluster: ordered-sets
+status: draft
+title: Order embeddings, strict maps and monotone maps
+gist: Every order embedding is strictly order-preserving, and every strictly order-preserving map is monotone.
+body: |-
+  Let $f:P\to Q$ be a map between posets. With strict preservation as in [[ring.sets.strict]] and the other two conditions as in [[grp.order.order-preserving-map]],
+  $$f\text{ is an order embedding}\ \Longrightarrow\ f\text{ is strictly order-preserving}\ \Longrightarrow\ f\text{ is monotone}.$$
+requires:
+- atom: ring.sets.strict
+  capability: read
+  reason: Specify the intermediate comparison test.
+- atom: grp.order.order-preserving-map
+  capability: read
+  reason: Fix the two endpoint conditions on the map.
+source:
+  path: library/evidence/lattice-examples.md
+  original: true
+references: []

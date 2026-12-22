@@ -1,0 +1,60 @@
+id: x.ring.euclid.rename.solution
+kind: solution
+cluster: ring-euclid
+status: draft
+title: Recover the polynomial from its value
+gist: Injectivity of evaluation makes the proposed replacement its unique inverse on the image.
+body: |-
+  *Answer*
+
+  The map is a ring isomorphism. Each value has exactly one polynomial representative, so replacing $z$ by $X$ returns that representative without any choice.
+
+  *The argument*
+
+  *Step 1.* $K[z]$ is a subring of $R$. Evaluating sums and negatives acts coefficient by coefficient. In a product, $c_i z^i d_j z^j=c_i d_j z^{i+j}$, so collecting terms gives $(pq)(z)=p(z)q(z)$. The image therefore contains $0,1$ and is closed under differences and products.
+
+  *Step 2.* The proposed map is well defined and is an isomorphism. By [[ring.euclid.side-independent]], $p(z)=q(z)$ implies $p=q$. Thus $\sigma$ recovers a unique polynomial. The evaluation identities give
+    $$\sigma(p(z)+q(z))=p+q,\qquad\sigma(p(z)q(z))=pq,$$
+    and $\sigma(1)=1$. Every $p$ is the image of $p(z)$, and evaluation at $z$ recovers every input of $\sigma$. These two inverse laws prove bijectivity. $\blacksquare$
+requires:
+- atom: ring.euclid.side-independent
+  capability: apply
+  reason: Rule out two polynomial representatives of one evaluated value.
+- atom: tech.check-well-definedness
+  capability: apply
+  reason: Compare any two expressions for the proposed input before defining the inverse.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+solves: x.ring.euclid.rename
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The image
+  output: $K[z]$ is a subring of $R$.
+- id: s2
+  title: The inverse
+  output: The proposed map is well defined and is an isomorphism.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficients lie in a subfield of the domain.
+  used_in:
+  - s1
+- hypothesis: The element is a universal side divisor in a pair with unique division.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/DivisionClassification.lean
+  declaration: Arche.Division.rename
+  scope: Invert the bijective range restriction of the evaluation ring homomorphism, with its action on every polynomial.
+techniques:
+- atom: tech.check-well-definedness
+  citation: Compare any two expressions for the proposed input before defining the inverse.
+  span:
+  - s2

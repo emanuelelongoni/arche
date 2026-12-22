@@ -1,0 +1,63 @@
+id: ring.euclid.degree-division.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: A difference of remainders has too small a degree
+gist: A nonzero difference would have to be both a multiple of the divisor and of strictly smaller degree.
+body: |-
+  *The idea*
+
+  Changing the labels on the degrees does not change their order. The division algorithm still gives the required remainders. For uniqueness, compare the degree of the difference of two proposed remainders with that of the divisor.
+
+  *The argument*
+
+  *Step 1.* The degree rule makes a Euclidean pair. For nonzero $p,q$, [[ring.content.polynomials]] gives $\deg(pq)=\deg p+\deg q\ge\deg p$, so $f$ preserves the lower bound. By the quoted polynomial division algorithm over a field, division by $p$ leaves zero or a polynomial of degree less than $\deg p$. Strict increase gives exactly the bound in [[ring.euclid.norm]].
+
+  *Step 2.* Division is unique. Suppose $b=qp+r=tp+s$ with two allowed remainders. If $r\ne s$, then $r-s=(t-q)p$ is a nonzero multiple of $p$. Degree addition in [[ring.content.polynomials]] gives $\deg p\le\deg(r-s)$. On the other hand, strict increase reflects the strict degree bound on each nonzero remainder. If either is zero, the difference has the degree of the other. If both are nonzero, every coefficient above both degrees vanishes, giving
+  $$\deg(r-s)\le\max\{\deg r,\deg s\}<\deg p.$$
+  Either way we have a contradiction. Thus $r=s$, so [[ring.euclid.matching]] gives $q=t$. $\blacksquare$
+requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Compare degrees under products and read the highest possible term of a sum.
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Check both Euclidean axioms.
+- atom: ring.euclid.matching
+  capability: apply
+  reason: Recover the quotient after forcing equal polynomial remainders.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.degree-division
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Existence
+  output: The degree rule makes a Euclidean pair.
+- id: s2
+  title: Compare the difference with the divisor
+  output: Division is unique.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Coefficients form a field.
+  used_in:
+  - s1
+- hypothesis: The degree labels strictly increase.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/DivisionClassification.lean
+  declaration: Arche.Division.polynomials
+  scope: Use polynomial quotient and remainder. If the remainders differ, their difference is a nonzero multiple
+    of the divisor but of smaller degree.
+annotations:
+  quoted:
+  - The division algorithm for polynomials over a field.

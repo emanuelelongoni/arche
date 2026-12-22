@@ -1,0 +1,51 @@
+id: ring.euclid.side-integers.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Test a single dividend
+gist: Representing $2$ bounds the divisor, and ordinary division supplies all the required remainders.
+body: |-
+  *The idea*
+
+  The units of the integers are $1,-1$, since absolute values of inverse integers multiply to $1$. The first positive integer outside the allowed remainders is therefore $2$. Its distance from any of them is small and nonzero.
+
+  *The argument*
+
+  *Step 1.* $2\le |a|\le3$. From [[ring.euclid.side]], write $2=qa+r$. Then $a$ divides $2-r$, one of $1,2,3$. Thus $|a|\le3$, and zero and units are excluded.
+
+  *Step 2.* Both sizes work with either sign. For $2$, use the remainder $0$ or $1$ according to parity. For $3$, divide $b+1=3q+s$ with $s=0,1,2$ by the quoted integer division theorem. Then $b=3q+(s-1)$ and $s-1\in\{-1,0,1\}$. Negating the divisor only negates the quotient. Each listed divisor is a nonzero nonunit. $\blacksquare$
+requires:
+- atom: ring.euclid.side
+  capability: apply
+  reason: Restrict the possible remainders of the dividend two.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.side-integers
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Necessary sizes
+  output: $2\le |a|\le3$.
+- id: s2
+  title: Representatives
+  output: Both sizes work with either sign.
+hypotheses:
+- hypothesis: The necessity argument assumes the universal remainder property.
+  used_in:
+  - s1
+- hypothesis: For sufficiency the absolute value is two or three.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/SideDivisors.lean
+  declaration: Arche.Division.integers
+  scope: Bound the absolute value from divisibility of a nonzero difference, then exhibit quotients by integer division.
+annotations:
+  quoted:
+  - Integer division by a positive integer with a nonnegative remainder smaller than the divisor.

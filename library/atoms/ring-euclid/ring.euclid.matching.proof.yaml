@@ -1,0 +1,50 @@
+id: ring.euclid.matching.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Subtract the two representations
+gist: The difference of the remainders is the divisor times the opposite difference of the quotients.
+body: |-
+  *The idea*
+
+  The dividend is fixed, so a change in one term must be balanced by the other. The only possible obstruction to recovering the quotient is multiplication by a factor that kills a nonzero difference.
+
+  *The argument*
+
+  *Step 1.* We have $(q-t)a=s-r$. Subtract $ta+r$ from $qa+r=ta+s$ and distribute. If $q=t$, this gives $s-r=0$, so $r=s$.
+
+  *Step 2.* Equal remainders force equal quotients. For $r=s$, the product $(q-t)a$ vanishes. By [[ring.forced.domain]] and $a\ne0$, we have $q-t=0$. Thus either entry fixes the other, also when the pairs are restricted by a remainder bound. $\blacksquare$
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Infer that the quotient difference vanishes from its product with the divisor.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.matching
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Balance the differences
+  output: We have $(q-t)a=s-r$.
+- id: s2
+  title: Use the domain
+  output: Equal remainders force equal quotients.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both expressions represent the same dividend.
+  used_in:
+  - s1
+- hypothesis: The divisor is nonzero in a domain.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/UniqueDivision.lean
+  declaration: Arche.Division.simultaneous
+  scope: Use additive cancellation one way and nonzero multiplicative cancellation the other.

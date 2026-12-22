@@ -1,0 +1,60 @@
+id: ring.euclid.sum-bound.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Two divisions by the sum
+gist: A sum of unexpectedly large norm allows two different small remainders, and the same inequality rules out
+  a nonzero difference of remainders.
+body: |-
+  *The idea*
+
+  To detect failure of the bound, use the sum itself as divisor. The dividend $x$ then lies close to two multiples, zero and $x+y$. For the reverse direction, two remainders for one dividend differ by a multiple of the divisor. Such a difference cannot be both small and nonzero.
+
+  *The argument*
+
+  *Step 1.* Uniqueness implies the sum bound. By [[ring.euclid.norm]], nonzero multiples have norm at least that of their divisor. Thus $\delta(-y)=\delta(y)$ by multiplying twice by $-1$. If both summands had norm below that of their nonzero sum, then
+    $$x=0(x+y)+x=1(x+y)+(-y)$$
+    would give two legal quotients, $0$ and $1$, contradicting [[ring.euclid.matching]].
+
+  *Step 2.* Under the bound, a nonzero difference of remainders is impossible. Suppose $qa+r=ta+s$ with $a\ne0$ and both remainders legal. If $r\ne s$, then $r-s=(t-q)a$ and [[ring.euclid.norm]] give $\delta(a)\le\delta(r-s)$. If one remainder is zero, the difference has the norm of the other, since each nonzero element and its negative divide each other. This is less than $\delta(a)$. Otherwise apply the assumed bound to $r,-s$ to get
+    $$\delta(a)\le\delta(r-s)\le\max\{\delta(r),\delta(s)\}<\delta(a).$$
+    Both cases contradict the lower bound. Thus $r=s$, and [[ring.euclid.matching]] gives $q=t$. $\blacksquare$
+requires:
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Compare the divisor with a nonzero multiple and test each proposed remainder.
+- atom: ring.euclid.matching
+  capability: apply
+  reason: Exclude distinct quotients and recover the quotient after proving equality of remainders.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.sum-bound
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Force two quotients
+  output: Uniqueness implies the sum bound.
+- id: s2
+  title: A nonzero difference
+  output: Under the bound, a nonzero difference of remainders is impossible.
+hypotheses:
+- hypothesis: The norm does not decrease on nonzero multiples.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The division is unique in the forward direction.
+  used_in:
+  - s1
+- hypothesis: The sum bound holds in the reverse direction.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/UniqueDivision.lean
+  declaration: Arche.Division.criterion
+  scope: Use the two explicit quotient choices and split off zero remainders before applying the sum inequality.

@@ -1,0 +1,73 @@
+id: ring.euclid.side-independent.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: The first surviving coefficient
+gist: Removing powers of the nonzero divisor exposes a constant coefficient that would make the divisor a unit.
+body: |-
+  *The idea*
+
+  A constant term is special because every other term contains $z$. If a polynomial vanishes at $z$, its constant term is therefore divisible by $z$. But a nonzero coefficient is a unit of the ambient ring.
+
+  *The argument*
+
+  *Step 1.* A vanishing polynomial has zero constant coefficient. Write $p=Xq+c$. Evaluation gives $c=-zq(z)$. If $c\ne0$, then $c$ is a unit of $R$ by [[ring.euclid.unit-field]]. The equation
+    $$z(-q(z)c^{-1})=1$$
+    contradicts [[ring.euclid.side]].
+
+  *Step 2.* Only the zero polynomial vanishes. If $p$ were a nonzero relation of least degree, it could not be constant by the first step. We have $p=Xq$ with $q$ nonzero and of smaller degree by [[ring.content.polynomials]]. Now $zq(z)=0$ and $z\ne0$, so [[ring.forced.domain]] forces $q(z)=0$, contrary to minimality. Equal evaluations give a vanishing difference, so the polynomials are equal. $\blacksquare$
+requires:
+- atom: ring.euclid.unit-field
+  capability: apply
+  reason: Invert a nonzero constant coefficient in the ambient ring.
+- atom: ring.euclid.side
+  capability: apply
+  reason: Contradict noninvertibility and cancel only a nonzero element.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Lower the degree by removing the indeterminate.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Cancel the evaluated indeterminate in the vanishing equation.
+- atom: tech.induct-along-a-well-ordering
+  capability: apply
+  reason: Descend to the relation obtained by dividing out X.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.side-independent
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Constant term
+  output: A vanishing polynomial has zero constant coefficient.
+- id: s2
+  title: Remove powers
+  output: Only the zero polynomial vanishes.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Nonzero coefficients are units of the ambient ring.
+  used_in:
+  - s1
+- hypothesis: The side divisor is a nonunit.
+  used_in:
+  - s1
+- hypothesis: The side divisor is nonzero and the ring a domain.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/DivisionClassification.lean
+  declaration: Arche.Division.independent
+  scope: Induct on polynomial degree using divX, with only the membership description of the coefficient subring
+    and the side divisor hypotheses.
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Descend to the relation obtained by dividing out X.
+  span:
+  - s2

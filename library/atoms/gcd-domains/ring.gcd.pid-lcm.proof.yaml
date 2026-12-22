@@ -1,0 +1,73 @@
+id: ring.gcd.pid-lcm.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Comparing every common multiple with a generator
+gist: An lcm belongs to the intersection and divides all of it, which gives the two inclusions for equality.
+body: |-
+  *The idea*
+
+  Membership in an intersection imposes every divisibility test at once. The intersection is itself an ideal, so principality supplies an element whose multiples exhaust all simultaneous solutions.
+
+  *The argument*
+
+  *Step 1.* The common multiples are exactly the elements of $T=\bigcap_i(a_i)$. By [[ring.factors.associates]], $x\in(a_i)$ means $a_i\mid x$. Thus $x\in T$ says precisely that every $a_i$ divides $x$. Intersections are ideals because zero belongs to each ideal and all their closure conditions hold simultaneously.
+
+  *Step 2.* An element $m$ is an lcm exactly when $(m)=T$. By [[ring.gcd.families]] the two tests are
+  $$m\in T\iff (m)\subseteq T,\qquad
+  (\forall x\in T,\ m\mid x)\iff T\subseteq(m).$$
+  Together they are equality, and equality gives both tests back. This includes $T=(0)$, when $m\in T$ forces $m=0$.
+
+  *Step 3.* An lcm exists. Since $T$ is an ideal, the assumption in [[ring.euclid.generator]] supplies a generator. By the characterization this generator is an lcm. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Test every factor of the intersection by divisibility.
+- atom: ring.gcd.families
+  capability: apply
+  reason: Translate leastness into divisibility of the entire intersection.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Produce a generator of the intersection regardless of its size.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Identify the intersection
+  output: The common multiples are exactly the elements of $T=\bigcap_i(a_i)$.
+- id: s2
+  title: Compare the two requirements
+  output: An element $m$ is an lcm exactly when $(m)=T$.
+  after:
+  - s1
+- id: s3
+  title: Supply a representative
+  output: An lcm exists.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ring is a principal ideal domain.
+  used_in:
+  - s3
+- hypothesis: The family is nonempty.
+  used_in: []
+  note: The intersection test uses only universal membership and principality.
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.lcmTest
+  scope: Identifies common multiples, proves the generator equivalence and existence, and shows that a zero
+    intersection gives exactly the lcm zero.
+proves: ring.gcd.pid-lcm
+techniques:
+- atom: tech.double-inclusion
+  citation: Use membership and leastness for opposite containments.
+  span:
+  - s2

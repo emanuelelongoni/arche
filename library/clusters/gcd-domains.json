@@ -1,6 +1,6 @@
 {
   "id": "ring.gcd",
-  "scope": "Common bounds under divisibility, gcd and lcm domains, and scaling in integral domains.",
+  "scope": "Common divisors and multiples of families, scaling in integral domains, and arithmetic and ideals in principal ideal domains.",
   "anchors": [
     {
       "id": "ring.gcd.common",
@@ -57,16 +57,60 @@
     {
       "id": "x.ring.gcd.reduce",
       "gist": "Determine the gcd set after dividing a pair by a chosen gcd."
+    },
+    {
+      "id": "ring.gcd.families",
+      "gist": "A gcd is divisible by all common divisors and an lcm divides all common multiples, even for an infinite family."
+    },
+    {
+      "id": "ring.gcd.pid-gcd",
+      "gist": "In a principal ideal domain the gcds of an arbitrary nonempty family generate precisely its generated ideal."
+    },
+    {
+      "id": "ring.gcd.pid-lcm",
+      "gist": "The common multiples form the intersection of the principal ideals, whose generators are exactly the lcms in a principal ideal domain."
+    },
+    {
+      "id": "ring.gcd.pid-extrema",
+      "gist": "Every principal ideal domain is both a gcd domain and an lcm domain, with both extrema even for infinite families."
+    },
+    {
+      "id": "ring.gcd.pid-finite",
+      "gist": "A finite sum of principal ideals gives the gcd test and their intersection gives the lcm test."
+    },
+    {
+      "id": "ring.gcd.pid-coefficients",
+      "gist": "In any finite expression for a nonzero gcd using entries of the family, the coefficients have no common nonunit divisor."
+    },
+    {
+      "id": "ring.gcd.pid-combination",
+      "gist": "Each gcd of a nonempty family in a principal ideal domain has a finite expression with relatively prime coefficients, including the zero gcd."
+    },
+    {
+      "id": "ring.gcd.pid-bezout",
+      "gist": "A finite family in a principal ideal domain is relatively prime exactly when it generates the unit ideal, or equivalently when a linear combination is $1$."
+    },
+    {
+      "id": "ring.gcd.prime-criterion",
+      "gist": "A domain in which every prime ideal is principal is a principal ideal domain."
+    },
+    {
+      "id": "x.ring.gcd.linear",
+      "gist": "Decide whether an integer solution exists and describe all solutions starting from any one of them."
+    },
+    {
+      "id": "x.ring.gcd.integer-product",
+      "gist": "Determine the ideal generators and test the domain condition for the two-coordinate integer ring."
     }
   ],
   "inventory": {
-    "definition": 5,
-    "statement": 13,
-    "proof": 13,
-    "refuted-claim": 2,
-    "witness": 2,
-    "example": 1,
-    "problem": 1,
-    "solution": 1
+    "definition": 6,
+    "solution": 10,
+    "statement": 25,
+    "problem": 10,
+    "refuted-claim": 3,
+    "proof": 25,
+    "witness": 3,
+    "example": 1
   }
 }

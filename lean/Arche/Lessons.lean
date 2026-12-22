@@ -399,3 +399,4 @@ import Arche.Lessons.Rings.QuadraticDomains
 import Arche.Lessons.Rings.PrincipalTests
 import Arche.Lessons.Rings.RationalExponents
 import Arche.Lessons.Rings.CommonFactors
+import Arche.Lessons.Rings.PrincipalFamilies

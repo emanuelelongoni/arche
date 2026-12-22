@@ -1,0 +1,50 @@
+id: ring.gcd.false-zero-coefficients.witness
+kind: witness
+cluster: gcd-domains
+status: draft
+title: The lost information in a zero term
+gist: The zero gcd admits the coefficient $2$ on a single zero entry in the integers.
+body: |-
+  *The idea*
+
+  Multiplying an entry equal to zero gives no information about its coefficient. To violate the condition it suffices to make the entire family that one entry and choose a nonunit coefficient.
+
+  *The argument*
+
+  *Step 1.* The family $(0)$ in $\mathbb Z$ has gcd $0$. The integers form an integral domain by [[ring.forced.domain]] and every integer ideal is principal by [[ring.chains.integers]]. Every integer divides zero, including zero itself, so $0$ passes both gcd tests of [[ring.gcd.families]].
+
+  *Step 2.* The expression $0=2\cdot0$ has a nonunit common coefficient divisor. The only coefficient is $2$. It divides itself but cannot divide $1$ since all its multiples are even. Thus this list is not relatively prime. The equation $0=1\cdot0$ shows that existence of a suitable list is unaffected. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Check the nontrivial domain requirement for the zero family.
+- atom: ring.chains.integers
+  capability: apply
+  reason: Check principality in the integer counterexample.
+- atom: ring.gcd.families
+  capability: apply
+  reason: Verify zero as an actual gcd before testing the coefficient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose a zero family
+  output: The family $(0)$ in $\mathbb Z$ has gcd $0$.
+- id: s2
+  title: Test the coefficient
+  output: The expression $0=2\cdot0$ has a nonunit common coefficient divisor.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.zeroCoefficients
+  scope: Checks the domain and principality assumptions, nontriviality, zero gcd, equality and failure of the
+    relative primality test.
+refutes: ring.gcd.false-zero-coefficients

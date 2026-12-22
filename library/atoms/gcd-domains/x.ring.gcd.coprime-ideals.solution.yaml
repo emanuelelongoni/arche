@@ -1,0 +1,64 @@
+id: x.ring.gcd.coprime-ideals.solution
+kind: solution
+cluster: gcd-domains
+status: draft
+title: The sum test for a pair of generators
+gist: Two principal ideals in a principal ideal domain are coprime exactly when all common divisors of their
+  generators are units.
+body: |-
+  *Answer*
+
+  Yes. A gcd generates the sum, so the sum contains $1$ precisely when that gcd is invertible. This is equivalent to relative primality.
+
+  *The argument*
+
+  *Step 1.* For any gcd $d$ of $a,b$ we have $(a)+(b)=(d)=(a,b)$. Existence follows from [[ring.gcd.pid-extrema]], and the displayed identification is the pair case of [[ring.gcd.pid-finite]].
+
+  *Step 2.* The ideals are coprime exactly when $a,b$ are relatively prime. The sum is the whole ring if and only if $1\in(d)$, which means $d\mid1$ by [[ring.factors.associates]]. Thus
+  $$(a)+(b)=R\iff d\text{ is a unit}\iff a,b\text{ are relatively prime}.$$
+  By [[ring.gcd.families]] every common divisor divides $d$, and $d$ itself is a common divisor, giving the last equivalence as in [[ring.gcd.pid-bezout]]. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.pid-extrema
+  capability: apply
+  reason: Choose a gcd for the given pair.
+- atom: ring.gcd.pid-finite
+  capability: apply
+  reason: Compute the ideal sum using that gcd.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Recognise the condition on the generator of the sum.
+- atom: ring.gcd.pid-bezout
+  capability: apply
+  reason: Relate generation of the ring by two entries to their common divisors.
+- atom: ring.gcd.families
+  reason: Test every common divisor of the given pair against its chosen gcd.
+  capability: apply
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find the generator
+  output: For any gcd $d$ of $a,b$ we have $(a)+(b)=(d)=(a,b)$.
+- id: s2
+  title: Compare the tests
+  output: The ideals are coprime exactly when $a,b$ are relatively prime.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is a principal ideal domain.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.twoIdeals
+  scope: Uses a two-position family, chooses a gcd, identifies its ideal with the sum and tests this generator
+    for invertibility.
+solves: x.ring.gcd.coprime-ideals

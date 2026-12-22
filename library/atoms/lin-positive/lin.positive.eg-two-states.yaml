@@ -1,0 +1,38 @@
+id: lin.positive.eg-two-states
+kind: example
+cluster: lin-positive
+status: draft
+title: A chain with two states
+gist: All powers of the matrix can be written down, and the speed of convergence is an eigenvalue.
+body: |-
+  Let $0<a\le1$ and $0<b\le1$, and let
+  $$P=\begin{pmatrix}1-a&a\\b&1-b\end{pmatrix}.$$
+
+  *The stationary distribution*
+
+  Detailed balance asks for $\pi_1a=\pi_2b$. So $\pi=\frac1{a+b}(b,a)$.
+
+  *The powers*
+
+  For $\mu=(\mu_1,\mu_2)$ with the sum $1$ let $d=\mu_1-\pi_1$, so that $\mu-\pi=(d,-d)$. Then
+  $$(d,-d)P=(d(1-a)-db,\ da-d(1-b))=(1-a-b)(d,-d).$$
+  So $\mu P^k-\pi=(1-a-b)^k(\mu-\pi)$.
+
+  *What the number says*
+
+  We have $-1\le1-a-b<1$. The value $-1$ occurs only for $a=b=1$, which is the exchange of two states, where the chain does not settle. In all other cases it converges, and for $a+b=1$ it is stationary after one step.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.convergence
+  capability: read
+  reason: Know what to expect.
+parts:
+- id: the-stationary-distribution
+  title: The stationary distribution
+- id: the-powers
+  title: The powers
+- id: what-the-number-says
+  title: What the number says

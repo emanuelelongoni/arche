@@ -1,0 +1,36 @@
+id: lin.positive.detailed-balance.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: Adding what arrives
+gist: What arrives at a state equals what leaves it for the same places.
+body: |-
+  *The idea*
+
+  The number $\pi_xp_{xy}$ is the share that moves from $x$ to $y$. If it equals the share that moves back, each state keeps its share.
+
+  *The argument*
+
+  *Step 1.* We have $\pi P=\pi$. For each $y$, $(\pi P)_y=\sum_x\pi_xp_{xy}=\sum_x\pi_yp_{yx}=\pi_y\sum_xp_{yx}=\pi_y$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.positive.detailed-balance
+requires:
+- atom: lin.positive.markov
+  capability: apply
+  reason: Use that every row has the sum one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\pi P=\pi$.
+  title: Add over all origins
+hypotheses:
+- hypothesis: $\pi_xp_{xy}=\pi_yp_{yx}$ for all $x$ and $y$.
+  used_in:
+  - s1

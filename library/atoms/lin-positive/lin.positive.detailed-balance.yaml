@@ -1,0 +1,16 @@
+id: lin.positive.detailed-balance
+kind: statement
+cluster: lin-positive
+status: draft
+title: Balance between every two states
+gist: If the traffic between any two states is equal in both directions, nothing changes over time.
+body: Let $P$ be a stochastic matrix on a finite set $S$ and let $\pi$ be a distribution with $\pi_xp_{xy}=\pi_yp_{yx}$
+  for all $x,y\in S$. Then $\pi$ is stationary.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.markov
+  capability: read
+  reason: Know stationary distributions.

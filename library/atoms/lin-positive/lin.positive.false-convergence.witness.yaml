@@ -1,0 +1,24 @@
+id: lin.positive.false-convergence.witness
+kind: witness
+cluster: lin-positive
+status: draft
+title: Two states that are exchanged
+gist: A walker who changes places at every step is at even times where they started.
+body: |-
+  Let $P=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ and $\mu=(1,0)$. Then $\mu P^k$ is $(1,0)$ for even $k$ and $(0,1)$ for odd $k$. This sequence does not converge.
+
+  *What is true*
+
+  There is a stationary distribution, namely $(\frac12,\frac12)$, and the averages of the $\mu P^k$ converge to it. The chain itself converges if some power of $P$ has only positive entries [[lin.positive.convergence]]. Here the powers of $P$ are $P$ and $I$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.positive.false-convergence
+requires:
+- atom: lin.positive.false-convergence
+  capability: read
+  reason: Test the claim on two states.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,52 @@
+id: lin.positive.powers-vanish.proof-by-scaling
+kind: proof
+cluster: lin-positive
+status: draft
+title: Making the entries above the diagonal small
+gist: In a stretched basis a triangular matrix is almost diagonal, and its norm is less than one.
+body: |-
+  *The idea*
+
+  After a change of basis the matrix is triangular with the eigenvalues on its diagonal. Stretching the basis vectors by powers of a small number shrinks the other entries as much as one likes.
+
+  *The argument*
+
+  *Step 1.* If $A^k\to0$, then $|\lambda|<1$ for every eigenvalue. Let $Av=\lambda v$ with $v\ne0$. Then $A^kv=\lambda^kv$ tends to $0$, so $|\lambda|^k\to0$.
+
+  *Step 2.* If $|\lambda|<1$ for every eigenvalue, there is an invertible $Q$ for which $B=Q^{-1}AQ$ satisfies $\sum_j|b_{ij}|\le\rho$ for every $i$, with a number $\rho<1$. By [[lin.charpoly.triangular]] $T=P^{-1}AP$ is upper triangular for some $P$, with the eigenvalues on its diagonal. For $\varepsilon>0$ let $D$ be the diagonal matrix with the entries $1,\varepsilon,\ldots,\varepsilon^{n-1}$. The entry of $D^{-1}TD$ in row $i$ and column $j$ is $\varepsilon^{j-i}t_{ij}$. For $j=i$ it is an eigenvalue, for $j<i$ it is $0$, and for $j>i$ it tends to $0$ with $\varepsilon$. So for small $\varepsilon$ all row sums of the moduli are less than $1$. Take $Q=PD$ and let $\rho$ be the largest row sum.
+
+  *Step 3.* If $|\lambda|<1$ for every eigenvalue, then $A^k\to0$. For matrices $B$ and $C$ whose row sums of moduli are at most $\beta$ and $\gamma$, those of $BC$ are at most $\beta\gamma$. So the entries of $B^k$ have modulus at most $\rho^k$. Hence $A^k=QB^kQ^{-1}\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.positive.powers-vanish
+requires:
+- atom: lin.charpoly.triangular
+  capability: apply
+  reason: Bring the matrix to triangular form.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A^k\to0$, then $|\lambda|<1$ for every eigenvalue.
+  title: The condition is necessary
+- id: s2
+  output: If $|\lambda|<1$ for every eigenvalue, there is an invertible $Q$ for which $B=Q^{-1}AQ$ satisfies $\sum_j|b_{ij}|\le\rho$
+    for every $i$, with a number $\rho<1$.
+  title: A basis in which the matrix is small
+- id: s3
+  output: If $|\lambda|<1$ for every eigenvalue, then $A^k\to0$.
+  title: The powers tend to zero
+  after:
+  - s2
+hypotheses:
+- hypothesis: The field is $\mathbb C$.
+  used_in:
+  - s2
+- hypothesis: Every eigenvalue has modulus less than $1$, in one direction.
+  used_in:
+  - s2

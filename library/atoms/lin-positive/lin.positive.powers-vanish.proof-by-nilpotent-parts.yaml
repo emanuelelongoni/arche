@@ -1,0 +1,54 @@
+id: lin.positive.powers-vanish.proof-by-nilpotent-parts
+kind: proof
+cluster: lin-positive
+status: draft
+title: A geometric sequence beats a polynomial
+gist: On each primary piece only finitely many terms of the binomial expansion survive.
+body: |-
+  *The idea*
+
+  On the piece of $\lambda$ the matrix is $\lambda+N$ with a nilpotent $N$. In the expansion of $(\lambda+N)^k$ the number of terms does not grow with $k$. Each coefficient is a polynomial in $k$ times $\lambda^k$.
+
+  *The argument*
+
+  *Step 1.* If $A^k\to0$, then $|\lambda|<1$ for every eigenvalue. For $Av=\lambda v$ with $v\ne0$ the vectors $A^kv=\lambda^kv$ tend to $0$.
+
+  *Step 2.* If $(A-\lambda)^ev=0$ with $e\ge1$ and $|\lambda|<1$, then $A^kv\to0$. Put $N=A-\lambda$. For $k\ge e$ the binomial theorem gives
+  $$A^kv=\sum_{j<e}\binom kj\lambda^{k-j}N^jv.$$
+  There are $e$ terms, and $e$ does not depend on $k$. For fixed $j$ we have $\binom kj\le k^j$, and $k^j|\lambda|^{k-j}\to0$ because $|\lambda|<1$.
+
+  *Step 3.* If $|\lambda|<1$ for every eigenvalue, then $A^k\to0$. By [[lin.operator.primary]] $\mathbb C^n$ is the sum of the subspaces $\ker(A-\lambda_i)^{e_i}$. So by the second step $A^kv\to0$ for every $v$, in particular for the unit columns, and $A^ke_j$ is column $j$ of $A^k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.positive.powers-vanish
+requires:
+- atom: lin.operator.primary
+  capability: apply
+  reason: Cut the space into one piece for each eigenvalue.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A^k\to0$, then $|\lambda|<1$ for every eigenvalue.
+  title: The condition is necessary
+- id: s2
+  output: If $(A-\lambda)^ev=0$ with $e\ge1$ and $|\lambda|<1$, then $A^kv\to0$.
+  title: One piece
+- id: s3
+  output: If $|\lambda|<1$ for every eigenvalue, then $A^k\to0$.
+  title: The whole space
+  after:
+  - s2
+hypotheses:
+- hypothesis: The field is $\mathbb C$.
+  used_in:
+  - s3
+- hypothesis: Every eigenvalue has modulus less than $1$, in one direction.
+  used_in:
+  - s2
+  - s3

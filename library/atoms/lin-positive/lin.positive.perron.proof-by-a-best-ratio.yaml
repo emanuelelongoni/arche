@@ -1,0 +1,49 @@
+id: lin.positive.perron.proof-by-a-best-ratio
+kind: proof
+cluster: lin-positive
+status: draft
+title: The best guaranteed growth
+gist: Among nonnegative vectors choose one whose coordinates all grow by the largest possible factor.
+body: |-
+  *The idea*
+
+  For a vector $x\ge0$ with $x\ne0$ let $r(x)$ be the largest $t$ with $Ax\ge tx$ in every coordinate. Take $x$ for which $r(x)$ is largest. If $Ax$ were larger than $r(x)x$ in some coordinate, applying $A$ once more would spread this advantage to all coordinates.
+
+  *The argument*
+
+  Inequalities between columns are meant for each coordinate. For $x\ge0$, $x\ne0$ let $r(x)$ be the least of the numbers $(Ax)_i/x_i$ with $x_i>0$. It is the largest $t$ with $Ax\ge tx$. It does not change when $x$ is multiplied by a positive number.
+
+  *Step 1.* There is a column $v$ with positive entries and $r(x)\le r(v)$ for all $x\ge0$ with $x\ne0$. The set $C=\{Ax:x\ge0,\ \sum x_i=1\}$ is compact, and all its members have positive entries. On such columns $r$ is the least of $n$ continuous functions. So $r$ has a largest value on $C$, at some $v$. If $x\ge0$ has the sum $1$ and $Ax\ge tx$, then $A(Ax)\ge t\,Ax$, because $A$ has no negative entries. Hence $r(x)\le r(Ax)\le r(v)$. Every other $x$ is a multiple of one with the sum $1$.
+
+  *Step 2.* With $\rho=r(v)$ we have $Av=\rho v$ and $\rho>0$. We have $Av-\rho v\ge0$. If this column were not $0$, all entries of $A(Av-\rho v)$ would be positive. So $w=Av$ would satisfy $Aw>\rho w$ in every coordinate, and $r(w)>\rho$. This contradicts the first step. Since $Av$ and $v$ have positive entries, $\rho>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.positive.perron
+requires:
+- atom: lin.positive.perron
+  capability: read
+  reason: Know what is to be found.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a column $v$ with positive entries and $r(x)\le r(v)$ for all $x\ge0$ with $x\ne0$.
+  title: A largest ratio exists
+- id: s2
+  output: With $\rho=r(v)$ we have $Av=\rho v$ and $\rho>0$.
+  title: The best vector is an eigenvector
+  after:
+  - s1
+hypotheses:
+- hypothesis: All entries of $A$ are positive.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1

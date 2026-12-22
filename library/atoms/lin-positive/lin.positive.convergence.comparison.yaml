@@ -1,0 +1,21 @@
+id: lin.positive.convergence.comparison
+kind: comparison
+cluster: lin-positive
+status: draft
+title: Shrinking differences or meeting walkers
+gist: The same loss of memory is seen once as a contraction and once as a meeting.
+body: |-
+  The proof by contraction [[lin.positive.convergence.proof-by-contraction]] is a fixed-point argument. It splits off a part of the matrix that forgets the start in one step. It gives the slightly better factor $1-n\delta$.
+
+  The proof by coupling [[lin.positive.convergence.proof-by-coupling]] turns a statement about distributions into one about two moving points. To show that a chain mixes fast it is enough to invent a clever way for the two walkers to meet. For large sets of states, such as the orders of a deck of cards, this is often the only practicable way, because the least entry of a power is far too small to be useful.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.positive.convergence.proof-by-contraction
+- lin.positive.convergence.proof-by-coupling
+requires:
+- atom: lin.positive.convergence
+  capability: read
+  reason: Know the statement that is proved in two ways.

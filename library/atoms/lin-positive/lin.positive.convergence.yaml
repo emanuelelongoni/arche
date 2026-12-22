@@ -1,0 +1,18 @@
+id: lin.positive.convergence
+kind: statement
+cluster: lin-positive
+status: draft
+title: Convergence to the stationary distribution
+gist: If after some number of steps every state can be reached from every other, the start is forgotten.
+body: |-
+  Let $P$ be a stochastic matrix on a finite nonempty set $S$, and suppose that all entries of $P^m$ are positive for some $m\ge1$. Then there is exactly one stationary distribution $\pi$. There is a number $\theta$ with $0\le\theta<1$ such that for every distribution $\mu$ and all $k\ge0$
+  $$\|\mu P^{mk}-\pi\|_1\le2\theta^k.$$
+  So $\mu P^k\to\pi$ as $k\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.stationary
+  capability: read
+  reason: Know that a stationary distribution exists.

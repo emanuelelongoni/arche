@@ -1,0 +1,44 @@
+id: lin.positive.graph-walk.proof
+kind: proof
+cluster: lin-positive
+status: draft
+title: Every edge carries the same traffic
+gist: The share that crosses an edge in either direction is one over twice the number of edges.
+body: |-
+  *The idea*
+
+  From $x$ the share $\frac{d(x)}{2e}\cdot\frac1{d(x)}=\frac1{2e}$ moves along each edge. This does not depend on $x$.
+
+  *The argument*
+
+  *Step 1.* The row $\pi$ is a stationary distribution. The sum of all degrees is $2e$, since each edge is counted at both ends. So $\pi$ is a distribution. For neighbours $x$ and $y$ both $\pi_xp_{xy}$ and $\pi_yp_{yx}$ are $1/2e$. If $x$ and $y$ are not neighbours, both are $0$. Use [[lin.positive.detailed-balance]].
+
+  *Step 2.* If $G$ is connected, every stationary distribution $\mu$ equals $\pi$. Put $h(x)=\mu_x/d(x)$. The equation $\mu P=\mu$ says $d(y)h(y)=\sum_xh(x)$, where $x$ runs through the neighbours of $y$. So $h(y)$ is the average of $h$ over the neighbours of $y$. Let $y$ be a vertex where $h$ is largest. Then $h$ has the same value at all neighbours of $y$, and then at their neighbours, and so on. Since $G$ is connected, $h$ is constant. The sum of $\mu_x=h\,d(x)$ is $1$, so $h=1/2e$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.positive.graph-walk
+requires:
+- atom: lin.positive.detailed-balance
+  capability: apply
+  reason: Conclude from balance between neighbours.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The row $\pi$ is a stationary distribution.
+  title: The distribution is stationary
+- id: s2
+  output: If $G$ is connected, every stationary distribution $\mu$ equals $\pi$.
+  title: Uniqueness on a connected graph
+hypotheses:
+- hypothesis: Every vertex has a neighbour.
+  used_in:
+  - s1
+- hypothesis: $G$ is connected, for uniqueness.
+  used_in:
+  - s2

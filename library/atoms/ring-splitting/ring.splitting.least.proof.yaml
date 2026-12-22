@@ -1,0 +1,86 @@
+id: ring.splitting.least.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Reading the necessary generators from the factors
+gist: An intermediate field splits every polynomial of the family exactly when it contains every root
+  in the ambient field.
+body: |-
+  *The idea*
+
+  The coefficients already belong to every candidate field. Once we know the roots, the linear factors are available too. Conversely a smaller field cannot get by with a different choice of roots, because its factorisations are still factorisations in the ambient field.
+
+  *The argument*
+
+  *Step 1.* Every member splits over $F(R)$. Fix $p\in\mathcal P$. In $E$ its splitting [[ring.splitting.linear]] has the form
+  $$p=c\prod_{j=1}^n(X-r_j),\qquad c\in F,\quad r_j\in R.$$
+  Indeed $c$ is its leading coefficient and every $r_j$ is a zero of $p$ [[ring.splitting.roots]]. Each displayed factor already has coefficients in $F(R)$, so this is a splitting there.
+
+  *Step 2.* If $F\subseteq T\subseteq E$ splits the family, then $F(R)\subseteq T$. Take a root $s\in R$ of some member $p$. A splitting of $p$ in $T$ remains one in $E$ by coefficient inclusion [[ring.content.maps]]. Its scalar is nonzero since $p$ is nonconstant. Substitution in the factorisation over $T$ gives, by the quoted product law for evaluation,
+  $$0=p(s)=c\prod_j(s-t_j),\qquad t_j\in T.$$
+  Since $E$ is a field and $c\ne0$, one of the factors $s-t_j$ vanishes. Thus $s=t_j\in T$, so $R\subseteq T$. Among the intermediate fields of this extension [[fld.tower.extension]], $F(R)$ is the intersection of those containing $R$. It therefore lies in $T$.
+
+  *Step 3.* Exactly one splitting field lies inside $E$. We have shown that $F(R)$ splits the family and lies in every intermediate field doing so. It is therefore minimal. Any other minimal choice contains $F(R)$ and cannot contain it properly by [[ring.splitting.field]], so equals it. $\blacksquare$
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 17
+  last: 17
+references: []
+requires:
+- atom: ring.splitting.linear
+  capability: apply
+  reason: Keep the leading coefficients in F when rebuilding the factors.
+- atom: ring.splitting.roots
+  capability: apply
+  reason: Select the member having a specified root.
+- atom: ring.content.maps
+  capability: apply
+  reason: Regard a factorisation over an intermediate field as one in E.
+- atom: fld.tower.extension
+  capability: read
+  reason: Identify each candidate as a field between the base and the ambient field.
+- atom: ring.splitting.field
+  capability: apply
+  reason: Rule out a proper inclusion between two minimal choices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Build the factors
+  output: Every member splits over $F(R)$.
+  after: []
+- id: s2
+  title: Force every generator
+  output: If $F\subseteq T\subseteq E$ splits the family, then $F(R)\subseteq T$.
+  after: []
+- id: s3
+  title: Use minimality
+  output: Exactly one splitting field lies inside $E$.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/SplittingFamilies.lean
+  declaration: Arche.SplitFamily.least
+  scope: Any set of field polynomials splitting in E. IntermediateField.splits_iff_mem supplies both factorisation
+    tests, subset_adjoin and adjoin_le_iff prove leastness, then antisymmetry identifies the minimal elements.
+    Polynomial.rootSet uses the empty set for the zero polynomial, excluded in the statement.
+proves: ring.splitting.least
+hypotheses:
+- hypothesis: The ambient field extends the coefficient field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Every member is nonconstant.
+  used_in:
+  - s2
+- hypothesis: Every member splits over the ambient field.
+  used_in:
+  - s1
+annotations:
+  quoted:
+  - Evaluation at a point of a commutative ring preserves products, by Polynomial.eval_mul.

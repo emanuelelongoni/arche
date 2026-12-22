@@ -1,0 +1,78 @@
+id: ring.splitting.determined.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Counting the copies of one linear factor
+gist: The multiplicity of a point in a split polynomial over a domain counts exactly the linear factors
+  that vanish there.
+body: |-
+  *The idea*
+
+  Fix a point $s$. Only factors labelled by $s$ vanish there. After removing them, the other factors and the scalar all give nonzero values, so they cannot hide a further copy of $X-s$.
+
+  *The argument*
+
+  *Step 1.* The factors labelled by $s$ contribute their full count. Since $a\ne0$ and each monic factor is nonzero, their product $p$ is nonzero over the domain [[ring.forced.domain]]. If $s$ occurs $k$ times in the splitting [[ring.splitting.linear]], commutativity lets us write
+  $$p=(X-s)^k q,\qquad q=a\prod_{r_j\ne s}(X-r_j).$$
+  Thus the multiplicity in [[ring.splitting.roots]] is at least $k$.
+
+  *Step 2.* No further copy of $X-s$ divides the product after these $k$ copies are removed. By the quoted product law for evaluation, $q(s)=a\prod_{r_j\ne s}(s-r_j)\ne0$ because every factor is nonzero in the domain [[ring.forced.domain]]. If $(X-s)^{k+1}$ divided $p$, cancellation of $(X-s)^k$ would give $q=(X-s)h$ and hence $q(s)=0$. Cancellation holds since nonzero polynomial products have additive degrees [[ring.content.polynomials]]. The multiplicity is therefore exactly $k$ for every $s$, which determines the multiset [[grp.order.multiset]]. $\blacksquare$
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 10
+  last: 10
+references: []
+requires:
+- atom: ring.splitting.linear
+  capability: apply
+  reason: Separate the factors with the chosen label.
+- atom: ring.splitting.roots
+  capability: apply
+  reason: Read the count of removed factors as a lower bound for multiplicity.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Keep the product of the remaining evaluated factors nonzero.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Cancel the removed factors in the polynomial domain.
+- atom: grp.order.multiset
+  capability: apply
+  reason: Identify multisets by equality of the count at each point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Group equal factors
+  output: The factors labelled by $s$ contribute their full count.
+  after: []
+- id: s2
+  title: Test the remaining factor
+  output: No further copy of $X-s$ divides the product after these $k$ copies are removed.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/SplittingFamilies.lean
+  declaration: Arche.SplitFamily.determined
+  scope: For any multiset and nonzero scalar over a commutative domain, extract groups equal labels by
+    induction, preserving a nonzero residual value. count_roots and the rootMultiplicity divisibility
+    tests reduce the count to cancellation by mul_left_cancel₀ and evaluation.
+proves: ring.splitting.determined
+hypotheses:
+- hypothesis: The coefficient ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The scalar is nonzero.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The displayed product splits the polynomial.
+  used_in:
+  - s1
+annotations:
+  quoted:
+  - Evaluation at a point of a commutative ring preserves products, by Polynomial.eval_mul.

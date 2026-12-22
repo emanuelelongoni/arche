@@ -1,0 +1,28 @@
+id: ring.splitting.cube
+kind: statement
+cluster: ring-splitting
+status: draft
+title: The imaginary generator for the pure cubic
+gist: The splitting field of $X^3-2$ inside $\mathbb C$ over $\mathbb Q$ is $\mathbb Q(\sqrt[3]2,i\sqrt3)$.
+body: |-
+  Let $a=\sqrt[3]2$ be real [[fld.cube.setup]], $\zeta=\exp(2\pi i/3)$ [[fld.cube.unity]] and $d=i\sqrt3$ inside $\mathbb C$ [[lin.turn.fields]]. Then $\zeta=(-1+d)/2$, and the splitting field [[ring.splitting.field]] of $X^3-2$ over $\mathbb Q$ in $\mathbb C$ is
+  $$\mathbb Q(a,\zeta)=\mathbb Q(a,d).$$
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 9
+  last: 9
+references: []
+requires:
+- atom: fld.cube.setup
+  capability: read
+  reason: Fix the real cube root among the complex roots of the rational cubic.
+- atom: fld.cube.unity
+  capability: read
+  reason: Identify the primitive cube root whose imaginary part is positive.
+- atom: lin.turn.fields
+  capability: read
+  reason: Read the imaginary generator in the complex field.
+- atom: ring.splitting.field
+  capability: read
+  reason: Specify which extension the two generator pairs describe.

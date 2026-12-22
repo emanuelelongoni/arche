@@ -447,3 +447,7 @@ import Arche.Lessons.Rings.RootCopy
 import Arche.Lessons.Rings.SplitTower
 import Arche.Lessons.Rings.RootExamples
 import Arche.Lessons.Rings.SplitCalculations
+import Arche.Lessons.Rings.SplittingFamilies
+import Arche.Lessons.Rings.CubicFields
+import Arche.Lessons.Rings.QuarticFields
+import Arche.Lessons.Rings.BinaryCubic

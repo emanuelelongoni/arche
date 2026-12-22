@@ -1,0 +1,53 @@
+id: ring.splitting.false-lists.witness
+kind: witness
+cluster: ring-splitting
+status: draft
+title: Two disjoint pairs modulo eight
+gist: Modulo eight the same monic quadratic has splittings with labels $1,7$ and $3,5$.
+body: |-
+  *The example*
+
+  Work in $\mathbb Z/8\mathbb Z$ [[ring.residues.quotient]] with $p=X^2-1$. There are zero divisors because $2$ and $4$ are nonzero but $2\cdot4=0$. To match this quadratic we need a pair whose sum vanishes and whose product is $-1$. Try the two pairs $1,7$ and $3,5$.
+
+  *The argument*
+
+  *Step 1.* Both pairs give the same polynomial. The sums $1+7$ and $3+5$ are both $8$, while $1\cdot7=7$ and $3\cdot5=15$ both reduce to $-1$. Expanding the splittings [[ring.splitting.linear]] therefore gives
+  $$(X-1)(X-7)=X^2-1=(X-3)(X-5).$$
+
+  *Step 2.* The label multisets disagree. The residue $1$ occurs in the first pair and equals neither $3$ nor $5$, so its counts are $1$ and $0$ [[grp.order.multiset]]. $\blacksquare$
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 12
+  last: 12
+references: []
+requires:
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Reduce the sums and products of the candidate labels modulo eight.
+- atom: ring.splitting.linear
+  capability: apply
+  reason: Check both products as polynomial identities.
+- atom: grp.order.multiset
+  capability: apply
+  reason: Distinguish the two factor lists by the count at the residue of 1.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Match the two coefficients
+  output: Both pairs give the same polynomial.
+  after: []
+- id: s2
+  title: Compare the labels
+  output: The label multisets disagree.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/SplittingFamilies.lean
+  declaration: Arche.SplitFamily.eight
+  scope: Checks both polynomial identities from sums and products in ZMod 8 and both inequalities separating
+    the first label from the other pair. Comparing the counts of 1 proves the multiset inequality itself.
+refutes: ring.splitting.false-lists

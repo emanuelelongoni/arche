@@ -1,0 +1,17 @@
+id: ring.gcd.false-exhaustion
+kind: refuted-claim
+cluster: gcd-domains
+status: draft
+title: Do divisor products always suffice?
+gist: Some new common divisors after scaling need not be products of old common divisors and scalar divisors.
+body: |-
+  In every integral domain, for every nonempty finite family $A$ and scalar $r$,
+  $$\operatorname{cd}(rA)=\operatorname{div}(r)\operatorname{cd}(A).$$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.common
+  capability: read
+  reason: Read both directions of divisibility for a family.

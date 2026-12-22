@@ -1,0 +1,18 @@
+id: ring.gcd.multiples
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Scaling common multiples
+gist: The common multiples after scaling are exactly the scaled common multiples, even for scalar zero.
+body: |-
+  For every nonempty finite family $A$ in an integral domain $R$ and $r\in R$,
+  $$\operatorname{cm}(rA)=r\operatorname{cm}(A).$$
+  For example, the common multiples of $2,3$ in the integers are the multiples of $6$. Scaling by $4$ gives $8,12$, whose common multiples are exactly the multiples of $24$.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.common
+  capability: read
+  reason: Read both directions of divisibility for a family.

@@ -1,0 +1,32 @@
+id: ring.gcd.twelve
+kind: example
+cluster: gcd-domains
+status: draft
+title: Both signs for $12$ and $21$
+gist: The integer gcds of $12,21$ are $\pm3$ and the lcms are $\pm84$.
+body: |-
+  For the integers $12,21$, the combination $2\cdot12-21=3$ shows that every common divisor divides $3$. Conversely $12=4\cdot3$ and $21=7\cdot3$. The least positive common multiple is $84$. Both entries divide $84$, and if $12s=21t$ then $4s=7t$, forcing $7\mid s$ since $4$ is invertible modulo $7$. Thus $84\mid12s$.
+
+  By [[ring.gcd.classes]] we must retain both signs, since mutual divisibility in the integers means equal absolute values.
+  $$\gcd(12,21)=\{3,-3\},\qquad\operatorname{lcm}(12,21)=\{84,-84\}.$$
+  The nonnegative representatives are those used in [[grp.foundations.lattice-of-z]]. Their product $3\cdot84=252=12\cdot21$ also illustrates [[grp.homs.eg-gcd-and-lcm]].
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.classes
+  capability: apply
+  reason: Recover every signed representative from a single gcd and lcm.
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.twelve
+  scope: Use the linear combination and integer divisibility arithmetic to get the bounds, then compare absolute
+    values.
+relations:
+- target: grp.foundations.lattice-of-z
+  reason: The subgroup lattice selects the nonnegative generators.
+  relation: illuminates
+- target: grp.homs.eg-gcd-and-lcm
+  reason: Compare the product identity for two positive integers.
+  relation: illuminates

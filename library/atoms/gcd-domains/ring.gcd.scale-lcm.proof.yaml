@@ -1,0 +1,62 @@
+id: ring.gcd.scale-lcm.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Comparing scaled common multiples
+gist: Multiplication by a nonzero scalar preserves and reflects divisibility between common multiples.
+body: |-
+  *The idea*
+
+  Every common multiple after scaling has the same factor $r$. Leastness can therefore be tested by comparing $rd$ to $rc$ for each original common multiple $c$. The scalar cancels from these comparisons.
+
+  *The argument*
+
+  *Step 1.* If $y\in\operatorname{lcm}(rA)$ then $y=rd$ for $d\in\operatorname{lcm}(A)$. By [[ring.gcd.multiples]], $y=rd$ with $d$ a common multiple of $A$. For any common multiple $c$ of $A$, $rc$ is a common multiple of $rA$. Thus $$rd=y\mid rc.$$ Since $r\ne0$, cancellation gives $d\mid c$, proving leastness.
+
+  *Step 2.* If $d\in\operatorname{lcm}(A)$ then $rd\in\operatorname{lcm}(rA)$. By [[ring.gcd.multiples]], $rd$ is a common multiple and every competing multiple has the form $rc$ with $c\in\operatorname{cm}(A)$. Since $d\mid c$ we have $rd\mid rc$, so $rd$ is least. The two inclusions prove equality even if no least multiple exists. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.multiples
+  capability: apply
+  reason: Represent arbitrary common multiples after scaling and produce each scaled competitor.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Reflect divisibility by cancelling the common scalar.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Descend a least multiple
+  output: If $y\in\operatorname{lcm}(rA)$ then $y=rd$ for $d\in\operatorname{lcm}(A)$.
+- id: s2
+  title: Lift a least multiple
+  output: If $d\in\operatorname{lcm}(A)$ then $rd\in\operatorname{lcm}(rA)$.
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The scalar is nonzero.
+  used_in:
+  - s1
+- hypothesis: The family is nonempty.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.scaleL
+  scope: Use scaleCM in both directions. Cancel the nonzero factor only in the descent.
+proves: ring.gcd.scale-lcm
+techniques:
+- atom: tech.double-inclusion
+  citation: Transfer the leastness test in each direction without choosing an initial lcm.
+  span:
+  - s1
+  - s2

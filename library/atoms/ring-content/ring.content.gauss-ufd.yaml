@@ -26,9 +26,14 @@ requires:
   reason: Read the coefficients of a polynomial and of a product.
 - atom: ring.witt.field
   capability: read
-  reason: In the last degenerate case read that every nonzero element of a field is a unit.
+  reason: Recognise each nonzero coefficient over a field as a unit.
 relations:
 - relation: generalises
   target: ring.content.gauss
-  reason: The integers are a unique factorisation domain with units 1 and −1, so there primitive means that the
-    positive gcd of the coefficients is 1, and this is that statement.
+  reason: The integers are a unique factorisation domain with units 1 and −1, so there primitive means that
+    the positive gcd of the coefficients is 1, and this is that statement.
+- target: ring.gcd.relative
+  reason: Primitivity excludes a common nonunit divisor of the coefficients.
+  relation: illuminates
+title: Gauss’s lemma in a unique factorisation domain
+gist: The product of two primitive polynomials over a unique factorisation domain is primitive.

@@ -1,0 +1,59 @@
+id: x.ring.gcd.reduce.solution
+kind: solution
+cluster: gcd-domains
+status: draft
+title: Scaling back the exact quotients
+gist: The quotients have gcd set equal to the units because the chosen gcd cancels from its own factorization.
+body: |-
+  *Answer*
+
+  The gcd set is $R^\times$ and the quotients are relatively prime. The crucial check is whether the scaled pair has a gcd. It does, because multiplying the quotients by $d$ gives back $x,y$ and we chose $d$ as their gcd.
+
+  *The argument*
+
+  *Step 1.* There are unique $a,b$ with $x=da$, $y=db$. Existence follows from divisibility. Since $d=0$ would force $x=y=0$, cancellation gives uniqueness. If both entries vanished, $d=0$ would indeed be a gcd and the quotients would be undefined.
+
+  *Step 2.* We have $\gcd(x/d,y/d)=R^\times$. Apply [[ring.gcd.reduce]] to the factorizations. Its key identity is $$d=dc,\qquad c\in\gcd(a,b).$$ Since $d\ne0$, $c=1$. Thus every common divisor is a unit and the gcds are exactly the units, which proves relative primality as well. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.reduce
+  capability: apply
+  reason: Apply the reduction theorem to the two exact quotients.
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Extract the two divisibilities from gcd membership.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Justify the division
+  output: There are unique $a,b$ with $x=da$, $y=db$.
+- id: s2
+  title: Recover the gcd set
+  output: We have $\gcd(x/d,y/d)=R^\times$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: At least one entry is nonzero.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The element d is a gcd.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.reducePair
+  scope: The reduction theorem gives the whole class for any exact quotients and any chosen gcd.
+solves: x.ring.gcd.reduce

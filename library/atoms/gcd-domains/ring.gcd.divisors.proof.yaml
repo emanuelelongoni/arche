@@ -1,0 +1,44 @@
+id: ring.gcd.divisors.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Combining two divisibility witnesses
+gist: The cofactor of the scaled entry is the product of the original cofactors.
+body: |-
+  *The idea*
+
+  The scalar and each entry already come with factorizations. Commutativity puts the two chosen divisors next to each other, leaving the two cofactors together.
+
+  *The argument*
+
+  *Step 1.* If $e\mid r$ and $d\in\operatorname{cd}(A)$ then $ed\mid ra$ for every $a\in A$. For such an entry choose $s,t$ with $r=es$ and $a=dt$. Then $$ra=(es)(dt)=(ed)(st).$$ Hence $ed$ belongs to the new common divisor set, even if a factor is zero. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.common
+  capability: apply
+  reason: Expand the set product and test divisibility entry by entry.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Factor a scaled entry
+  output: If $e\mid r$ and $d\in\operatorname{cd}(A)$ then $ed\mid ra$ for every $a\in A$.
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  note: Only commutativity and associativity of multiplication are needed.
+- hypothesis: The two factors divide the scalar and every entry respectively.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.scaleCD
+  scope: Use mul_dvd_mul on each entry of the scaled list.
+proves: ring.gcd.divisors

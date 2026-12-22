@@ -1,0 +1,25 @@
+id: ring.gcd.common
+kind: definition
+cluster: gcd-domains
+status: draft
+title: Common divisors and common multiples
+gist: A common divisor divides each member of a family, and a common multiple is divisible by each member.
+body: |-
+  Let $A$ be a nonempty finite family in an integral domain $R$. Write
+  $$\operatorname{cd}(A)=\{d\in R:\forall a\in A,\ d\mid a\},\qquad
+  \operatorname{cm}(A)=\{m\in R:\forall a\in A,\ a\mid m\}.$$
+  These are the **common divisors** and **common multiples**. Neither test counts repetitions. We include all signs in the integers and allow $0$ as a divisor of $0$. For instance $\operatorname{cd}(0,0)=R$ and $\operatorname{cm}(0,0)=\{0\}$, since $d\cdot0=0$ and $0$ times anything is zero.
+
+  Write $\operatorname{div}(r)$ for all divisors of $r$, $rA$ for the family of products $ra$, and $ST=\{st:s\in S,\ t\in T\}$ for a product of sets.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Read divisibility through a multiplier in the ring.
+relations:
+- target: ring.coprime.lists
+  reason: Integer lists there use only positive common divisors and also allow no entries.
+  relation: illuminates

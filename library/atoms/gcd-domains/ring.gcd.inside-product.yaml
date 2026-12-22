@@ -1,0 +1,18 @@
+id: ring.gcd.inside-product
+kind: definition
+cluster: gcd-domains
+status: draft
+title: Common multiples bounded by the product
+gist: The restricted common multiples divide the product of the given entries.
+body: |-
+  For a nonempty finite family $A=(a_1,\ldots,a_n)$ in a domain, let $P=\prod_i a_i$. Define
+  $$\operatorname{cm}(a_1,\ldots,a_n\mid P)=\{m\in\operatorname{cm}(A):m\mid P\}.$$
+  The bound is by divisibility. For $2,4$ in the integers the product is $8$. Its divisors divisible by both entries are $\pm4,\pm8$. The common multiple $12$ fails the extra test since $12\nmid8$.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.common
+  capability: read
+  reason: Read both directions of divisibility for a family.

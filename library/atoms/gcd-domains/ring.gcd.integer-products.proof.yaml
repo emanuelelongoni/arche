@@ -1,0 +1,67 @@
+id: ring.gcd.integer-products.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Removing the part shared with the scalar
+gist: Dividing both a new divisor and the scalar by their gcd leaves coprime cofactors.
+body: |-
+  *The idea*
+
+  A divisor $x$ of every $ra$ can take some of its factors from $r$. Removing their full gcd from both $x$ and $r$ leaves no shared factor. A Bézout identity for the remaining parts then forces the rest of $x$ to come from every $a$.
+
+  *The argument*
+
+  *Step 1.* Every product of the proposed kind divides every $ra$. If $e\mid r$ and $d$ divides every entry of $A$, then $ed$ divides every scaled entry by [[ring.gcd.divisors]].
+
+  *Step 2.* For $x\in\operatorname{cd}(rA)$ with $(x,r)\ne(0,0)$ write $x=gd$, $r=gs$ with $ud+vs=1$. Choose the positive gcd $g$ of $x,r$. By [[grp.foundations.lattice-of-z]] applied to their absolute values and absorbing signs in the coefficients, $g=ux+vr$. Substitution gives $$g=g(ud+vs).$$ Cancelling $g\ne0$ gives the identity. It concerns $d,s$, since for $x=4,r=2$ we have $d=2$ and $s=1$.
+
+  *Step 3.* Each $x\in\operatorname{cd}(rA)$ is in the product set. For the nonzero gcd case $gd\mid gsa$ gives $d\mid sa$ by cancellation. Therefore $$a=u da+v sa$$ is divisible by $d$ for each entry. This gives $x=gd$ with $g\mid r$ and $d\in\operatorname{cd}(A)$. If $x=r=0$, use $0=0\cdot1$ since $0\mid0$ and $1$ divides every entry. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.divisors
+  capability: apply
+  reason: Include all proposed products.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Obtain integer Bézout coefficients for the nonnegative gcd after taking absolute values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Include all products
+  output: Every product of the proposed kind divides every $ra$.
+- id: s2
+  title: Separate the shared part
+  output: For $x\in\operatorname{cd}(rA)$ with $(x,r)\ne(0,0)$ write $x=gd$, $r=gs$ with $ud+vs=1$.
+- id: s3
+  title: Recover a common divisor
+  output: Each $x\in\operatorname{cd}(rA)$ is in the product set.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The entries and scalar are integers.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The proposed divisor divides every scaled entry.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.intScale
+  scope: Factor out the integer gcd, cancel it in the Bézout identity and use IsCoprime.dvd_of_dvd_mul_left.
+    If the gcd is zero use the product zero times one.
+proves: ring.gcd.integer-products
+techniques:
+- atom: tech.double-inclusion
+  citation: Show that the proposed products both supply and exhaust the new divisors.
+  span:
+  - s1
+  - s3

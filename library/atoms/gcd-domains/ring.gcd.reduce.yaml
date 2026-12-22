@@ -1,0 +1,21 @@
+id: ring.gcd.reduce
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Removing a gcd from a pair
+gist: After division by any gcd, a pair that was not both zero has only units as gcds.
+body: |-
+  Let $R$ be an integral domain and $x,y\in R$ with at least one nonzero. Given $d\in\gcd(x,y)$ write $x=da$, $y=db$. Then $d\ne0$, the quotients $a,b$ are relatively prime, and
+  $$\gcd(a,b)=R^\times.$$
+  For example, dividing $12,21$ by $-3$ gives $-4,-7$. A divisor of both divides $(-7)-2(-4)=1$.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Read the chosen gcd and the class of resulting gcds.
+- atom: ring.gcd.relative
+  capability: read
+  reason: Interpret relative primality of the quotients.

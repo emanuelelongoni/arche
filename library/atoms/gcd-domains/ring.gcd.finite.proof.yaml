@@ -1,0 +1,57 @@
+id: ring.gcd.finite.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Replacing a family by its gcd
+gist: The common divisors of a family are exactly the divisors of any gcd of that family.
+body: |-
+  *The idea*
+
+  An intermediate gcd $d$ retains exactly the information needed for the next entry. Testing whether $e$ is a common divisor of the original family amounts to testing $e\mid d$. Adjoining $b$ requires just one extra divisibility test.
+
+  *The argument*
+
+  *Step 1.* For $d\in\gcd(A)$ the families $(A,b)$ and $(d,b)$ have identical common divisors. If $e$ divides all entries of $A$, it divides $d$ by greatestness. Conversely $e\mid d$ gives $e\mid d\mid a$ for every $a\in A$. In both descriptions we also require $e$ to be a divisor of $b$. The sets are identical, so their greatest elements under divisibility are identical too.
+
+  *Step 2.* Every nonempty finite family admits a gcd. The only entry of a singleton is itself a gcd. For a longer family, induction gives a gcd $d$ of all but one entry $b$. By the pair hypothesis $d,b$ have a gcd, which is a gcd for the whole family by the equality of sets. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Compare all common divisors before selecting their greatest members.
+- atom: ring.gcd.domains
+  capability: apply
+  reason: Use the gcd domain hypothesis on the intermediate representative and the new entry.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Retain the common divisors
+  output: For $d\in\gcd(A)$ the families $(A,b)$ and $(d,b)$ have identical common divisors.
+- id: s2
+  title: Adjoin one entry
+  output: Every nonempty finite family admits a gcd.
+  after:
+  - s1
+hypotheses:
+- hypothesis: An intermediate gcd is given.
+  used_in:
+  - s1
+- hypothesis: The family is finite and nonempty.
+  used_in:
+  - s2
+- hypothesis: Each pair has a gcd.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.finiteG
+  scope: The companion foldG verifies equality for arbitrary representatives. The shared induction iterate
+    starts with a singleton and applies the pair hypothesis.
+proves: ring.gcd.finite

@@ -1,0 +1,62 @@
+id: ring.gcd.finite-lcm.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Replacing a family by its lcm
+gist: The common multiples of a family are exactly the multiples of any lcm of that family.
+body: |-
+  *The idea*
+
+  An intermediate lcm $d$ retains exactly the information needed for the next entry. Testing whether $e$ is a common multiple of the original family amounts to testing $d\mid e$. Adjoining $b$ requires just one extra divisibility test.
+
+  *The argument*
+
+  *Step 1.* For $d\in\operatorname{lcm}(A)$ the families $(A,b)$ and $(d,b)$ have identical common multiples. If every entry of $A$ divides $e$, leastness gives $d\mid e$. Conversely $d\mid e$ gives $a\mid d\mid e$ for every $a\in A$. In both descriptions we also require $e$ to be a multiple of $b$. The sets are identical, so their least elements under divisibility are identical too.
+
+  *Step 2.* Every nonempty finite family admits an lcm. The only entry of a singleton is itself an lcm. For a longer family, induction gives an lcm $d$ of all but one entry $b$. By the pair hypothesis $d,b$ have an lcm, which is an lcm for the whole family by the equality of sets. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Compare all common multiples before selecting their least members.
+- atom: ring.gcd.domains
+  capability: apply
+  reason: Use the lcm domain hypothesis on the intermediate representative and the new entry.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Retain the common multiples
+  output: For $d\in\operatorname{lcm}(A)$ the families $(A,b)$ and $(d,b)$ have identical common multiples.
+- id: s2
+  title: Adjoin one entry
+  output: Every nonempty finite family admits a lcm.
+  after:
+  - s1
+hypotheses:
+- hypothesis: An intermediate lcm is given.
+  used_in:
+  - s1
+- hypothesis: The family is finite and nonempty.
+  used_in:
+  - s2
+- hypothesis: Each pair has a lcm.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.finiteL
+  scope: The companion foldL verifies equality for arbitrary representatives. The shared induction iterate
+    starts with a singleton and applies the pair hypothesis.
+proves: ring.gcd.finite-lcm
+techniques:
+- atom: tech.dualise-the-statement
+  citation: Reverse divisibility in the reduction to pairs.
+  span:
+  - s1

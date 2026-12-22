@@ -1,0 +1,22 @@
+id: ring.gcd.divisors
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Products of divisors under scaling
+gist: Multiplying a common divisor by a divisor of the scalar gives a common divisor after scaling.
+body: |-
+  For a nonempty finite family $A$ in an integral domain $R$ and $r\in R$,
+  $$\operatorname{div}(r)\operatorname{cd}(A)\subseteq\operatorname{cd}(rA).$$
+  For example $3\mid6$ and $2$ divides both $4,10$, so $3\cdot2$ divides $24$ and $60$.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.common
+  capability: read
+  reason: Read both directions of divisibility for a family.
+relations:
+- target: ring.gcd.false-exhaustion
+  reason: The general inclusion can be strict even for a nonzero scalar.
+  relation: illuminates

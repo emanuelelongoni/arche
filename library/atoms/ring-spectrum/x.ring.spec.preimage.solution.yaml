@@ -1,0 +1,74 @@
+id: x.ring.spec.preimage.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+title: The prime test on images
+gist: Preimages of prime ideals under unital ring maps are proper and prime.
+body: |-
+  *Answer*
+
+  The set $K=\{a\in R:f(a)\in P\}$ is a proper prime ideal of $R$. The inverse image must absorb factors, omit the identity and detect a factor of a product. The key is that $f(ab)$ factors as $f(a)f(b)$, so primality can be tested entirely in the target. The unital map $f:R\to S$ need not be onto.
+
+  *The argument*
+
+  *Step 1.* The preimage is an ideal. For a prime ideal $P$ in the commutative target $S$, the identity $f(0)=0$ puts zero in $K$. Given $a,b\in K$ and $r\in R$, the equations
+  $$f(a-b)=f(a)-f(b),\qquad f(ra)=f(r)f(a)$$
+  have right sides in $P$ by ideal closure. Hence $K$ is closed under differences and absorption, which suffices since $R$ is commutative.
+
+  *Step 2.* $1$ is outside $K$. The map preserves the identity, so $f(1_R)=1_S$. Properness of $P$ excludes this value. Hence $1_R\notin K$.
+
+  *Step 3.* A product in $K$ has a factor there. If $ab\in K$ then $f(a)f(b)=f(ab)\in P$. Since $P$ is prime, $f(a)\in P$ or $f(b)\in P$. These alternatives say exactly that $a\in K$ or $b\in K$, completing the prime ideal test. $\blacksquare$
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 46
+  last: 46
+references: []
+requires:
+- atom: ring.forced.map
+  capability: apply
+  reason: Preserve differences, the identity and the product whose factors are tested.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Use properness and the factor implication in the target separately.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Closure
+  output: The preimage is an ideal.
+  after: []
+- id: s2
+  title: Properness
+  output: $1$ is outside $K$.
+  after: []
+- id: s3
+  title: Prime test
+  output: A product in $K$ has a factor there.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.preimage
+  scope: Mathlib comap supplies the preimage ideal. The proof checks unit exclusion and uses the product of
+    images in the target prime.
+solves: x.ring.spec.preimage
+hypotheses:
+- hypothesis: R and S are commutative rings with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: f is a unital ring homomorphism.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: P is a prime ideal of S.
+  used_in:
+  - s1
+  - s2
+  - s3

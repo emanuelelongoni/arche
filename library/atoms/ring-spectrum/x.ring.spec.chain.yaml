@@ -1,0 +1,26 @@
+id: x.ring.spec.chain
+kind: problem
+cluster: ring-spectrum
+status: draft
+title: A descending sequence of prime ideals
+gist: Determine what nesting changes in the intersection question.
+body: In a commutative unital ring $R$ let $P_1\supseteq P_2\supseteq\cdots$ be a sequence of prime ideals.
+  Must $\bigcap_{j\ge1}P_j$ be prime? Justify your answer.
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 37
+  last: 37
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Apply the prime test to all terms of a descending sequence.
+exercises:
+- atom: ring.spec.prime
+  capability: apply
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

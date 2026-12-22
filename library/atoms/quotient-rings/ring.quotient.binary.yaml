@@ -1,0 +1,29 @@
+id: ring.quotient.binary
+kind: example
+cluster: quotient-rings
+status: draft
+title: Four polynomial classes over the binary field
+gist: The binary quadratic quotient has representatives 0, 1, x and x + 1.
+body: 'Over $\mathbb F_2=\mathbb Z/2\mathbb Z$, every polynomial is a sum of distinct powers of $x$ since
+  its coefficients are zero or $1$. Set $q=x^2+x+1$ and write $[p]=p+(q)$. By [[ring.quotient.linear]]
+  every class modulo this monic quadratic has a unique pair of coefficients $a,b$ in $ax+b$. The two choices
+  in each position give
+
+  $$[0],\qquad [1],\qquad [x],\qquad [x+1].$$
+
+  No two coincide because their pairs differ. For instance $[x^2]=[-x-1]=[x+1]$ because negation fixes
+  both binary coefficients.'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 9
+  last: 9
+references: []
+requires:
+- atom: ring.quotient.linear
+  capability: apply
+  reason: Specialize unique linear remainders to two independent binary digits.
+lean:
+  path: lean/Arche/Lessons/Rings/QuotientRings.lean
+  declaration: Arche.QuotientRings.four
+  scope: Combines the bijection over ZMod 2 with exhaustion of its coefficients by zero and one.

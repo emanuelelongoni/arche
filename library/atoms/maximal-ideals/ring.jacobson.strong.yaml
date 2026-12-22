@@ -1,0 +1,23 @@
+id: ring.jacobson.strong
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: When zero divisors force strong association
+gist: A commutative ring is strongly associate if all its nonzero zero divisors lie in the Jacobson radical.
+body: Let $R$ be a commutative ring with identity. A **zero divisor** here is a nonzero element $z$ with $bz=0$
+  for some nonzero $b\in R$. Suppose every such $z$ lies in the Jacobson radical $J(R)$ [[ring.jacobson]]. Then
+  $R$ is strongly associate. In other words, if $a\mid b$ and $b\mid a$ then $b=ua$ for some unit $u$.
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.strongly-associate
+  capability: state
+  reason: Read the conclusion for all pairs.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Require both the zero divisor and the element it annihilates to be nonzero.
+- atom: ring.jacobson
+  capability: read
+  reason: Read the restriction on the nonzero zero divisors as a condition at every maximal ideal.

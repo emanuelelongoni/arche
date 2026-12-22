@@ -13,12 +13,18 @@ body: |-
 
   *Step 1.* The quadratic is irreducible over $\mathbb Q$. For $t\in\mathbb Q$ we have $f(t)=(t-1)^2+5>0$, so no rational root exists. Since the degree is two, [[ring.reduction.quadratic]] gives the assertion.
 
-  *Step 2.* The ideal $(f)$ is maximal and the quotient is a field. The nonunit $f$ generates a proper ideal. As in [[ring.maps.quadratic-polynomial]], if $(f)\subseteq J$, the allowed principal ideal domain hypothesis gives $J=(g)$ and $f=gq$ for some polynomial $q$. If $g$ is a unit then $J=\mathbb Q[X]$. Otherwise irreducibility forces $q$ to be a unit, so $g=fq^{-1}$ and $J=(f)$. Thus the whole ring is the only strict enlargement of $(f)$. The quoted maximal-ideal criterion gives a field quotient, with distinct zero and identity classes because $(f)$ is proper. $\blacksquare$
+  *Step 2.* The ideal $(f)$ is maximal and the quotient is a field. The nonunit $f$ generates a proper ideal. As in [[ring.maps.quadratic-polynomial]], if $(f)\subseteq J$, the principal ideal theorem [[ring.ideals.polynomial-pid]] gives $J=(g)$ and $f=gq$ for some polynomial $q$. If $g$ is a unit then $J=\mathbb Q[X]$. Otherwise irreducibility forces $q$ to be a unit, so $g=fq^{-1}$ and $J=(f)$. Thus the whole ring is the only strict enlargement of $(f)$. The criterion [[ring.maximal.field]] gives a field quotient, with distinct zero and identity classes because $(f)$ is proper. $\blacksquare$
 source:
   path: library/evidence/isomorphism-family.md
   original: true
 references: []
 requires:
+- atom: ring.maximal.field
+  capability: apply
+  reason: Conclude that every nonzero residue class has an inverse.
+- atom: ring.ideals.polynomial-pid
+  capability: apply
+  reason: Express containment of the quadratic in the larger ideal as a factorisation.
 - atom: ring.reduction.quadratic
   capability: apply
   reason: Use the absence of rational roots at degree two.

@@ -1,0 +1,24 @@
+id: x.ring.ideals.two-variables
+kind: problem
+cluster: ring-ideals
+status: draft
+title: Principal generation in two variables
+gist: Test the principal ideal domain condition for a polynomial ring in two variables over a field.
+body: Let $F$ be a field. Prove that $F[x,y]$ is not a principal ideal domain.
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.generator
+  capability: read
+  reason: Understand which ideal property must fail.
+exercises:
+- atom: ring.chains.span
+  capability: select
+- atom: ring.content.polynomials
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

@@ -1,0 +1,63 @@
+id: ring.maps.preimage-ideal.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Testing absorption in the target
+gist: Every source multiplier has an image, and the target ideal absorbs that image on both sides.
+body: |-
+  *The idea*
+
+  The test for $x$ to belong takes place in $S$, where we already know how to multiply an element of $J$ by any element of $S$. An arbitrary source multiplier $r$ supplies its own target multiplier $f(r)$, so there is no need to lift anything.
+
+  *The argument*
+
+  *Step 1.* $f^{-1}(J)$ is an additive subgroup of $R$. Apply [[grp.homs.preimage-of-subgroup]] to the additive homomorphism underlying $f$ and the additive subgroup $J$ of $S$.
+
+  *Step 2.* Both absorption tests hold in $R$. Take $x$ with $f(x)\in J$ and any $r\in R$. Since $J$ absorbs multiplication by $f(r)$ on both sides,
+
+  $$f(rx)=f(r)f(x)\in J,\qquad f(xr)=f(x)f(r)\in J.$$
+
+  Thus $rx$ and $xr$ belong to $f^{-1}(J)$. $\blacksquare$
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Rewrite products in the preimage test for ideal absorption.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Translate ideal membership into a condition on the mapped element.
+- atom: ring.split.ideals
+  capability: read
+  reason: Apply absorption to the multiplier in the target.
+- atom: grp.homs.preimage-of-subgroup
+  capability: apply
+  reason: Pull back the additive subgroup of $J$.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+proves: ring.maps.preimage-ideal
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Additive preimage
+  output: $f^{-1}(J)$ is an additive subgroup of $R$.
+- id: s2
+  title: Test products in the target
+  output: Both absorption tests hold in $R$.
+hypotheses:
+- hypothesis: $f$ is a unital ring map.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $J$ is a two-sided ideal.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/MapImages.lean
+  declaration: Arche.MapImages.idealPre
+  scope: Take the additive comap and test left and right absorption.

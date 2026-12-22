@@ -1,0 +1,26 @@
+id: ring.ideals.matrix-quotient
+kind: statement
+cluster: ring-ideals
+status: draft
+title: Reducing a matrix entry by entry
+gist: Matrices over a quotient ring form the quotient of the matrix ring by the matrices over the ideal.
+body: For a unital ring $R$, a two-sided ideal [[ring.split.ideals]] $I$ and $n\ge1$, write $M_n(I)$ for the ideal
+  of matrices over $I$ [[ring.ideals.matrix-lattice]]. On quotient rings [[ring.quotient.ring]], the rule $A+M_n(I)\mapsto(A_{ij}+I)_{ij}$
+  is a unital ring isomorphism [[ring.forced.map]] $M_n(R)/M_n(I)\cong M_n(R/I)$.
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Use a two-sided ideal as the modulus in each entry.
+- atom: ring.ideals.matrix-lattice
+  capability: read
+  reason: Identify the source modulus as an ideal of matrices.
+- atom: ring.quotient.ring
+  capability: read
+  reason: Interpret both quotients for possibly noncommutative rings.
+- atom: ring.forced.map
+  capability: read
+  reason: Read the operation and identity requirements on the reduction map.
+source:
+  path: library/evidence/matrix-ideals.md
+  original: true
+references: []

@@ -1,0 +1,22 @@
+id: ring.maps.preimage-subring
+kind: statement
+cluster: ring-maps
+status: draft
+title: Pulling back a subring containing the ambient identity
+gist: Inverse images of unital subrings are unital subrings.
+body: Let $f:R\to S$ be a unital map of rings with identity. If $B$ is a subring containing the ambient identity
+  in $S$, then $f^{-1}(B)=\{x\in R:f(x)\in B\}$ is a subring containing the ambient identity in $R$.
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Use the ring laws to test membership after mapping into $B$.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Read the inverse image of $B$ as a subset of the source.
+- atom: ring.seq.roman
+  capability: read
+  reason: Specify the closure tests on $B$.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []

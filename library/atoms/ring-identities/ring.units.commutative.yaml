@@ -1,0 +1,19 @@
+id: ring.units.commutative
+kind: statement
+cluster: ring-identities
+status: draft
+title: Unit products in commutative rings
+gist: A product in a commutative ring is a unit exactly when both factors are units.
+body: Let $R$ be a commutative ring [[ring.commutative]] and $a,b\in R$. In the sense of [[grp.foundations.invertible-element]],
+  $ab$ is a unit if and only if $a$ and $b$ are units.
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.commutative
+  capability: read
+  reason: Require the ability to reverse the two inverse equations.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Use two-sided inverses for all three unit tests.

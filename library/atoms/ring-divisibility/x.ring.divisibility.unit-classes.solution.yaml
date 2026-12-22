@@ -1,0 +1,40 @@
+id: x.ring.divisibility.unit-classes.solution
+kind: solution
+cluster: ring-divisibility
+status: draft
+title: The three tests for unit multiples
+gist: Unit relatedness is reflexive, symmetric and transitive.
+body: |-
+  *Answer*
+
+  It is an equivalence relation. Each test can be carried out on the multipliers, without cancelling either of the ring elements being compared.
+
+  *The argument*
+
+  *Step 1.* The three equivalence laws hold on all of $R$. The ring is commutative with identity, so [[ring.divisibility.unit-equivalence]] applies. Its multipliers are $1$ for reflexivity, $u^{-1}$ for symmetry and $vu$ for successive multiplications by $u$ and $v$. $\blacksquare$
+requires:
+- atom: ring.divisibility.unit-equivalence
+  capability: apply
+  reason: Apply the three explicit unit constructions even at zero.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+solves: x.ring.divisibility.unit-classes
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the unit relation laws
+  output: The three equivalence laws hold on all of $R$.
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/UnitMultiples.lean
+  declaration: Arche.UnitMultiples.equivalence
+  scope: Uses the three fields of the equivalence established by the unit constructions.

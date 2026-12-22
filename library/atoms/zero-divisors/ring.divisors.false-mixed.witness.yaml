@@ -1,0 +1,42 @@
+id: ring.divisors.false-mixed.witness
+kind: witness
+cluster: zero-divisors
+status: draft
+title: All three numerical tests at zero
+gist: Both diagonal entries of the zero matrix are even, yet neither zero divisor predicate holds.
+body: |-
+  *The idea*
+
+  A condition on the diagonal alone cannot tell the zero matrix from the matrix with just a nonzero corner.
+
+  *The argument*
+
+  *Step 1.* The zero matrix passes all three numerical tests but fails both zero divisor tests. The matrix $[0,0,0]$ is zero by [[ring.divisors.mixed]]. Both entries $a=b=0$ are divisible by $2$ and $ab=0$, but [[ring.divisors.roman]] excludes the candidate. The nonzero restriction in [[ring.divisors.mixed-sides]] is therefore essential. $\blacksquare$
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.mixed
+  capability: read
+  reason: Identify the triple representing zero.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Test the failure of both predicates at the zero candidate.
+- atom: ring.divisors.mixed-sides
+  capability: read
+  reason: Compare the restricted characterisation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: exception
+  title: Set every entry to zero
+  output: The zero matrix passes all three numerical tests but fails both zero divisor tests.
+lean:
+  path: lean/Arche/Lessons/Rings/MixedTriangles.lean
+  declaration: Arche.MixedTriangles.exception
+  scope: Checks parity and the zero diagonal product together with the failure of both predicates.
+refutes: ring.divisors.false-mixed

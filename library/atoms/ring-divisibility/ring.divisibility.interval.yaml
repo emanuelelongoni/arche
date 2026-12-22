@@ -1,0 +1,30 @@
+id: ring.divisibility.interval
+kind: definition
+cluster: ring-divisibility
+status: draft
+title: Three continuous functions on a closed interval
+gist: Two continuous functions on a closed interval can divide each other through a multiplier that changes sign.
+body: |-
+  Let $R=C([0,3],\mathbb R)$ be the commutative ring of continuous real functions with pointwise operations and constant identity $1$. This is the interval subring of [[ring.seq.interval]] for endpoints $0$ and $3$. The affine pieces below are continuous by the real arithmetic laws in [[top.loops.interval]]. Define $a,b,c$ by
+  $$\begin{array}{c|ccc}
+  t &[0,1]&[1,2]&[2,3]\\ \hline
+  a(t)&1-t&0&t-2\\
+  b(t)&1-t&0&2-t\\
+  c(t)&1&3-2t&-1
+  \end{array}$$
+  Each piece is affine. At the two joints both formulas for $a$ and $b$ give zero, and the middle formula for $c$ gives $1$ at $1$ and $-1$ at $2$. Thus the pieces fit continuously.
+requires:
+- atom: top.loops.interval
+  capability: read
+  reason: Use continuity of real arithmetic to form the pointwise ring and its affine pieces.
+- atom: ring.seq.interval
+  reason: Use the commutative pointwise subring on the closed interval from zero to three.
+  capability: apply
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/IntervalDivisors.lean
+  declaration: Arche.IntervalDivisors.pieces
+  scope: Checks all nine affine formulas on the three closed pieces, including their common endpoints.

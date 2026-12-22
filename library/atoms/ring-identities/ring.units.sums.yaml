@@ -1,0 +1,22 @@
+id: ring.units.sums
+kind: statement
+cluster: ring-identities
+status: draft
+title: The six outcomes for sums
+gist: Each pair of unit statuses allows both a unit sum and a nonunit sum, even in residue rings.
+body: In commutative rings with identity, knowing which summands are units [[grp.foundations.invertible-element]]
+  does not decide the status of the sum. For each of two units, two nonunits, and a unit with a nonunit, there
+  are residue ring examples of both outcomes. Here $\mathbb Z/n\mathbb Z$ uses addition and multiplication
+  of integer classes modulo $n$.
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Classify each summand and its sum by invertibility.
+relations:
+- target: ring.local.nonunits
+  reason: In a nonzero commutative local ring the nonunits form an ideal, so their sums are again nonunits.
+  relation: illuminates

@@ -1,0 +1,58 @@
+id: ring.divisibility.unit-multiplier.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Comparing a given multiplier with a unit
+gist: Subtracting two products with the same nonzero factor forces their multipliers to agree.
+body: |-
+  *The idea*
+
+  The relation gives a unit $u$ with $b=ua$, while the equation gives an arbitrary $x$ with the same effect. Their difference annihilates $a$. In a domain the only way this can happen with $a\ne0$ is for the difference to vanish.
+
+  *The argument*
+
+  *Step 1.* $x$ equals a unit $u$. Choose $u$ from [[ring.factors.unit-related]]. Since $xa=b=ua$,
+  $$(x-u)a=xa-ua=0.$$
+  By [[ring.forced.domain]] and $a\ne0$, we get $x-u=0$. Hence $x=u$ is a unit.
+
+  *Step 2.* Any $y$ with $b=ya$ equals $x$. The same calculation gives $(y-x)a=0$, so $y=x$. This proves uniqueness as well as invertibility. $\blacksquare$
+requires:
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Choose an invertible multiplier without assuming the given one is invertible.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Force each difference of multipliers to vanish because the common factor is nonzero.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+proves: ring.divisibility.unit-multiplier
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Identify the unit
+  output: $x$ equals a unit $u$.
+- id: s2
+  title: Exclude a second multiplier
+  output: Any $y$ with $b=ya$ equals $x$.
+hypotheses:
+- hypothesis: The given elements are unit related.
+  used_in:
+  - s1
+- hypothesis: The specified multiplier takes the first element to the second.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The first element is nonzero in an integral domain.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/UnitMultiples.lean
+  declaration: Arche.UnitMultiples.multiplier
+  scope: Cancels the same nonzero right factor first against a unit and then against an arbitrary second multiplier.

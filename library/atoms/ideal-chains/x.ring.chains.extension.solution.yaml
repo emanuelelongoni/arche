@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Both smaller families have ACC if the ambient ring does. An ascending sequence inside $I$ is already an ascending sequence of ambient ideals. For a sequence in $R/I$, full preimages form an ascending sequence by the quoted ideal correspondence. They stop by hypothesis. Taking images returns the original sequence because the quotient map is onto.
+  *Step 1.* The ascending chain condition passes to both smaller families. By [[ring.chains.conditions]], ACC means that each ascending sequence eventually becomes constant. An ascending sequence of ambient ideals inside $I$ is already an ascending sequence in the full ring. For a sequence in $R/I$, full preimages form an ascending sequence by the quoted ideal correspondence. They stop by hypothesis. Taking images returns the original sequence because the quotient map is onto.
 
   *Step 2.* For an ascending sequence $(J_n)$, the intersections $J_n\cap I$ and the sums $J_n+I$ both stabilise under the two smaller conditions. The intersections form an ascending sequence inside $I$. The ideals $(J_n+I)/I$ form an ascending sequence in the quotient. Both sequences therefore stop. Each sum contains $I$, so [[ring.quotient.over]] recovers the sum from its quotient ideal and proves that the sums stop as well.
 
@@ -23,6 +23,9 @@ requires:
 - atom: ring.chains.two-tests
   capability: apply
   reason: Use comparability to finish the ascending implication.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Spell out the stabilisation required in the forward implication.
 source:
   path: library/evidence/hilbert-basis.md
   original: true
@@ -36,7 +39,7 @@ parts:
 steps:
 - id: s1
   title: Inherit the condition
-  output: Both smaller families have ACC if the ambient ring does.
+  output: The ascending chain condition passes to both smaller families.
 - id: s2
   title: Stabilise the two tests
   output: For an ascending sequence $(J_n)$, the intersections $J_n\cap I$ and the sums $J_n+I$ both stabilise under
@@ -51,6 +54,7 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s3
 - hypothesis: The ring has ACC in the forward direction.
   used_in:
   - s1
@@ -69,3 +73,13 @@ lean:
 annotations:
   quoted:
   - 'ring.quotient.ideals and ring.quotient.chain-conditions from #435.'
+techniques:
+- atom: tech.intersection-and-image-determine-the-subgroup
+  citation: Recover equal sums from equal images and compare the intersections at the common stage.
+  span:
+  - s2
+  - s3
+- atom: tech.lift-from-a-quotient
+  citation: Take full preimages of the ascending quotient chain.
+  span:
+  - s1

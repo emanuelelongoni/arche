@@ -47,6 +47,7 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s3
 - hypothesis: The terms are pairwise comparable.
   used_in:
   - s3
@@ -55,3 +56,9 @@ lean:
   declaration: Arche.HilbertBasis.twoTests
   scope: For a pairwise comparable sequence, take the maximum of the two stopping indices and use pieces in either
     order.
+techniques:
+- atom: tech.intersection-and-image-determine-the-subgroup
+  citation: Compare each later term with the same stage by their equal images and intersections.
+  span:
+  - s2
+  - s3

@@ -177,9 +177,24 @@ theorem finiteVariables (h : ACC R) (n : ℕ) :
     let _ := (iterate R n).2
     exact hilbert ih
 
-theorem comparison (K : Type*) [Field K] (h : ACC K) (n : ℕ) :
-    @ACC (iterate K n).1 (iterate K n).2 ∧ ¬ ACC (MvPolynomial ℕ K) :=
-  ⟨finiteVariables h n, (chainFailures K).1⟩
+theorem fieldACC (K : Type*) [Field K] : ACC K := by
+  intro c hc
+  by_cases h : ∃ n, ∃ a : K, a ∈ c n ∧ a ≠ 0
+  · obtain ⟨n,a,ha,ne⟩ := h
+    refine ⟨n,fun m hm => le_antisymm ?_ (hc hm)⟩
+    intro x _
+    have one : (1:K) ∈ c n := by simpa [ne] using (c n).mul_mem_left a⁻¹ a ha
+    simpa using (c n).mul_mem_left x 1 one
+  · push Not at h
+    refine ⟨0,fun m hm => le_antisymm ?_ (hc hm)⟩
+    intro a ha
+    rw [h m a ha]
+    exact (c 0).zero_mem
+
+theorem comparison (R : Type*) [Ring R] (K : Type*) [Field K] :
+    (ACC R → ∀ n : ℕ, @ACC (iterate R n).1 (iterate R n).2) ∧
+    ACC K ∧ ¬ ACC (MvPolynomial ℕ K) :=
+  ⟨finiteVariables, fieldACC K, (chainFailures K).1⟩
 
 theorem pieces (A B D : TwoSidedIdeal R) (h : A ≤ B)
     (cut : A ⊓ D = B ⊓ D) (sum : A ⊔ D = B ⊔ D) : A = B := by
@@ -282,19 +297,125 @@ theorem twoTests (D : TwoSidedIdeal R) (c : ℕ → TwoSidedIdeal R)
     · exact pieces _ _ D e a b
     exact (pieces _ _ D e a.symm b.symm).symm
 
+theorem drops :
+    (3 * (2 * X + 1) : (ZMod 6)[X]) = 3 ∧ (3:ZMod 6) * 2 = 0 ∧ (3:ZMod 6) ≠ 0 := by
+  have h : (3:ZMod 6) * 2 = 0 := by decide
+  refine ⟨?_,h,by decide⟩
+  have hz : (3 : (ZMod 6)[X])*2 = 0 := by
+    simpa only [map_mul,map_ofNat,map_zero] using congrArg (C : ZMod 6 →+* (ZMod 6)[X]) h
+  rw [mul_add,←mul_assoc,hz,zero_mul,zero_add,mul_one]
+
 theorem coefficients (I : TwoSidedIdeal R[X]) :
     (∀ a, a ∈ allLeads I ↔ a = 0 ∨ ∃ p ∈ I, p ≠ 0 ∧ p.leadingCoeff = a) ∧
-    (∀ k a, a ∈ slot I k ↔ a = 0 ∨ ∃ p ∈ I, p ≠ 0 ∧ p.natDegree = k ∧ p.leadingCoeff = a) :=
-  ⟨leading I, fixed I⟩
+    (∀ k a, a ∈ slot I k ↔ a = 0 ∨ ∃ p ∈ I, p ≠ 0 ∧ p.natDegree = k ∧ p.leadingCoeff = a) ∧
+    (∀ k, slot I k ≤ slot I (k+1)) ∧ (∀ a, a ∈ allLeads I ↔ ∃ k, a ∈ slot I k) ∧
+    ((3 * (2 * X + 1) : (ZMod 6)[X]) = 3 ∧ (3:ZMod 6) * 2 = 0 ∧ (3:ZMod 6) ≠ 0) :=
+  ⟨leading I, fixed I, fun k => shift I (Nat.le_succ k), memAll I, drops⟩
 
 theorem explicitBasis (h : ACC R) :
     ACC R[X] ∧ ∀ I : TwoSidedIdeal R[X], Generated I :=
   ⟨hilbert h,fun I => by obtain ⟨_,_,e⟩ := generators I h; exact ⟨_,e⟩⟩
 
+noncomputable section
+
+def low (p : ℤ[X]) : Prop := 2 ∣ p.coeff 0 ∧ 2 ∣ p.coeff 1
+
+theorem lowMul (p q : ℤ[X]) (h : low q) : low (p*q) := by
+  constructor
+  · rw [coeff_mul,Finset.Nat.antidiagonal_zero,Finset.sum_singleton]
+    exact dvd_mul_of_dvd_right h.1 _
+  · rw [mul_coeff_one]
+    exact dvd_add (dvd_mul_of_dvd_right h.2 _) (dvd_mul_of_dvd_right h.1 _)
+
+def evenLow : TwoSidedIdeal ℤ[X] :=
+  mk' {p | low p} (by simp [low])
+    (by
+      intro p q hp hq
+      simp only [Set.mem_ofPred,low,coeff_add] at *
+      exact ⟨dvd_add hp.1 hq.1,dvd_add hp.2 hq.2⟩)
+    (by intro p hp;simpa [low] using hp)
+    (by intro p q h;exact lowMul p q h)
+    (by intro p q h; rw [mul_comm];exact lowMul q p h)
+
+theorem memEvenLow (p : ℤ[X]) : p ∈ evenLow ↔ low p := by
+  erw [evenLow,TwoSidedIdeal.mem_mk'];rfl
+
+abbrev FourPair := ZMod 4 × ZMod 4
+def evenPair (x : FourPair) := (x.1 = 0 ∨ x.1 = 2) ∧ (x.2 = 0 ∨ x.2 = 2)
+def diagonal (x : FourPair) := x = 0 ∨ x = (2,2)
+
+theorem internal :
+    evenPair 0 ∧ (∀ x y, evenPair x → evenPair y → evenPair (x-y)) ∧
+    (∀ x y, evenPair x → evenPair (x*y) ∧ evenPair (y*x)) ∧
+    (∀ x y, evenPair x → evenPair y → x*y = 0) ∧
+    diagonal 0 ∧ (∀ x, diagonal x → evenPair x) ∧
+    (∀ x y, diagonal x → diagonal y → diagonal (x-y)) ∧
+    diagonal (2,2) ∧ ((1,0) * (2,2) : FourPair) = (2,0) ∧ ¬ diagonal (2,0) := by
+  unfold evenPair diagonal
+  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩ <;> decide
+
 theorem worked :
+    (∀ p, p ∈ evenLow ↔ 2 ∣ p.coeff 0 ∧ 2 ∣ p.coeff 1) ∧
+    slot evenLow 0 = span ({2} : Set ℤ) ∧ slot evenLow 1 = span ({2} : Set ℤ) ∧
+    slot evenLow 2 = span ({1} : Set ℤ) ∧ allLeads evenLow = slot evenLow 2 ∧
+    evenLow = span ({2,2*X,X^2} : Set ℤ[X]) ∧ evenLow = span ({2,X^2} : Set ℤ[X]) ∧
+    (3*X^3 + 4*X + 6 : ℤ[X]) ∈ evenLow ∧
     (3*X^3 + 4*X + 6 : ℤ[X]) - 3*X*X^2 = 4*X+6 ∧
     (4*X+6 : ℤ[X]) - 2*X*2 = 6 ∧ (6 : ℤ[X]) - 3*2 = 0 := by
-  constructor
-  · ring
-  constructor <;> ring
+  let H := span ({2,2*X,X^2} : Set ℤ[X])
+  let J := span ({2,X^2} : Set ℤ[X])
+  have incl : J ≤ evenLow := by
+    apply span_le.mpr
+    rintro p (rfl|hp)
+    · rw [SetLike.mem_coe,memEvenLow]; simp [low]
+    rw [Set.mem_singleton_iff] at hp
+    rw [hp,SetLike.mem_coe,memEvenLow]; norm_num [low,coeff_X_pow]
+  have sub : J ≤ H := span_le.mpr (by
+    intro p hp
+    apply subset_span
+    simp at hp ⊢
+    tauto)
+  have gen : (2:ℤ[X]) ∈ J := subset_span (by simp)
+  have sm : H ≤ J := by
+    apply span_le.mpr
+    intro p hp
+    simp at hp
+    rcases hp with rfl|rfl|rfl
+    · exact gen
+    · exact J.mul_mem_right _ _ gen
+    exact subset_span (by simp)
+  have bounded : slot evenLow 1 ≤ span ({2} : Set ℤ) := by
+    intro a ha
+    obtain ⟨p,hp,_,rfl⟩ := (memSlot _ _ _).mp ha
+    exact (multiples _ _).mpr ((memEvenLow _).mp hp).2
+  have two : span ({2} : Set ℤ) ≤ slot H 0 := by
+    apply span_le.mpr
+    rw [Set.singleton_subset_iff,SetLike.mem_coe,memSlot]
+    refine ⟨2,sub gen,?_,?_⟩ <;> simp
+  have one : span ({1} : Set ℤ) ≤ slot H 2 := by
+    apply span_le.mpr
+    rw [Set.singleton_subset_iff,SetLike.mem_coe,memSlot]
+    exact ⟨X^2,subset_span (by simp),by simp,by simp⟩
+  have full : allLeads evenLow ≤ span ({1} : Set ℤ) :=
+    fun a _ => (multiples _ _).mpr (one_dvd a)
+  have he : H ≤ evenLow := sm.trans incl
+  have eq : evenLow = H := by
+    refine le_antisymm (cancel evenLow H he ?_) he
+    intro k
+    rcases le_or_gt k 1 with h|h
+    · exact (shift evenLow h).trans (bounded.trans (two.trans (shift H (Nat.zero_le k))))
+    exact fun a ha => shift H h (one (full ((memAll _ _).mpr ⟨k,ha⟩)))
+  have a0 := (shift evenLow (show 0 ≤ 1 by decide)).trans bounded
+  rw [← eq] at two one
+  have all2 : allLeads evenLow ≤ slot evenLow 2 := full.trans one
+  have at2 : slot evenLow 2 ≤ allLeads evenLow := fun a ha => (memAll _ _).mpr ⟨2,ha⟩
+  have sample : (3*X^3 + 4*X + 6 : ℤ[X]) ∈ evenLow := by
+    have top := J.mul_mem_left (3*X) (X^2) (subset_span (by simp))
+    have mid := J.mul_mem_left 2 (2*X) (J.mul_mem_right _ _ gen)
+    have bot := J.mul_mem_left 3 2 gen
+    rw [show (3*X^3+4*X+6 : ℤ[X]) = 3*X*X^2 + 2*(2*X) + 3*2 by ring]
+    exact incl (J.add_mem (J.add_mem top mid) bot)
+  refine ⟨memEvenLow,a0.antisymm two,bounded.antisymm (two.trans (shift evenLow (by decide))),
+    (at2.trans full).antisymm one,all2.antisymm at2,eq,eq.trans (sm.antisymm sub),sample,?_,?_,?_⟩ <;> ring
+end
 end Arche.HilbertBasis

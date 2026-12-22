@@ -12,13 +12,19 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There is a degree $d$ with $L_d=L$. Use the leading coefficient ideals of [[ring.chains.leading-ideals]]. By [[ring.chains.finish]], $L$ has finitely many generators since $R$ is Noetherian. For each nonzero generator choose a polynomial in $J$ with that leading coefficient. Let $d$ be the largest degree chosen, or $0$ for an empty list. Multiply a chosen polynomial of degree $e$ by $X^{d-e}$. Its leading coefficient is unchanged, so $L_d$ contains every generator. As $L_d$ is an ideal contained in $L$, equality follows from [[ring.chains.span]].
+  For the given two-sided ideal $J$ in the polynomial ring with central variable, use [[ring.chains.leading-ideals]]. Write $\ell(f)$ for the leading coefficient of $f\ne0$. Let $L$ collect these coefficients for members of $J$, and $L_k$ those from degree $k$, with $0$ added to both.
+
+  *Step 1.* There is a degree $d$ with $L_d=L$. By [[ring.chains.finish]], $L$ has finitely many generators since $R$ is Noetherian. For each nonzero generator choose a polynomial in $J$ with that leading coefficient. Let $d$ be the largest degree chosen, or $0$ for an empty list. Multiply a chosen polynomial of degree $e$ by $X^{d-e}$. Its leading coefficient is unchanged, so $L_d$ contains every generator. As $L_d$ is an ideal contained in $L$, equality follows from [[ring.chains.span]].
 
   *Step 2.* One finite list provides every coefficient needed in degrees $0$ through $d$. For each $0\le j\le d$, apply [[ring.chains.finish]] to $L_j$ and discard zero generators. Lift the remaining generators to polynomials of degree $j$ in $J$, taking the empty list when $L_j=0$. Combine the lists into $U=\{q_1,\ldots,q_m\}$ and let $H=(U)\subseteq J$. For each such $j$ the degree-$j$ coefficient ideal of $H$ contains the chosen generators of $L_j$. By [[ring.chains.leading-ideals]] and [[ring.chains.span]] it therefore equals $L_j$.
 
-  *Step 3.* For $0\ne f\in J$ of degree $k$, some $g\in H$ has the same degree and leading coefficient. Put $j=\min(k,d)$. If $k<d$ then $\ell(f)\in L_j$ by definition. If $k\ge d$ then $\ell(f)\in L=L_d$. In either case choose $u\in H$ of degree $j$ with this nonzero leading coefficient and put $$g=uX^{k-j}.$$ To construct such a lift in the commutative case, [[ring.ideals.linear]] writes $u=r_1q_1+\cdots+r_mq_m$ using constant coefficients and setting unused coefficients to zero. In general take finite sums of terms $r q_i s$ for $r,s\in R$ and $q_i$ from the degree-$j$ list. The corresponding sums of $r\ell(q_i)s$ form an ideal containing the generators, by distributivity and absorption on both sides. Thus the desired coefficient is attained without introducing higher terms.
+  *Step 3.* For $0\ne f\in J$ of degree $k$, some $g\in H$ has the same degree and leading coefficient. Put $j=\min(k,d)$. If $k<d$ then $\ell(f)\in L_j$ by definition. If $k\ge d$ then $\ell(f)\in L=L_d$. The chosen degree-$j$ leading coefficients generate $L_j$ in $R$. By [[ring.ideals.elements]] applied in this unital coefficient ring there are $r_i,s_i\in R$ and lifts $q_i$ from the degree-$j$ list, possibly repeated, such that
+  $$\ell(f)=\sum_i r_i\ell(q_i)s_i.$$
+  The corresponding polynomial
+  $$u=\sum_i r_i q_i s_i\in H$$
+  has no term above degree $j$. Since $X$ commutes with the coefficients, its coefficient at $X^j$ is exactly the displayed sum, which is nonzero. Thus $\deg u=j$. This is where noncommutativity matters. When $R$ is commutative the two multipliers combine as $r_i s_i$, whereas in general they must stay on their respective sides. Finally $g=uX^{k-j}$ lies in $H$ and shifts the matching coefficient to degree $k$.
 
-  *Step 4.* $J=H$, and the polynomial ring satisfies the ascending chain condition. If $J\setminus H$ were nonempty, choose $f$ there of least degree. Since $0\in H$, the leading-term construction supplies $g$. Either $f-g=0$ or $\deg(f-g)<\deg f$ because the highest terms cancel. In both cases $f-g\in H$, so $f=(f-g)+g\in H$, a contradiction. Thus every two-sided ideal has a finite generating set and [[ring.chains.reverse]] gives the assertion. $\blacksquare$
+  *Step 4.* $J=H$, and the polynomial ring satisfies the ascending chain condition. If $J\setminus H$ were nonempty, choose $f$ there of least degree by well-ordering [[tech.induct-along-a-well-ordering]]. Since $0\in H$, the leading-term construction supplies $g$. Either $f-g=0$ or $\deg(f-g)<\deg f$ because the highest terms cancel. Since $H\subseteq J$, both $f$ and $g$ belong to $J$ and so does their difference. Zero belongs to $H$, and a nonzero difference outside $H$ would contradict minimality of $\deg f$. Therefore $f-g\in H$, so $f=(f-g)+g\in H$, a contradiction. Thus every two-sided ideal has a finite generating set and [[ring.chains.reverse]] gives the assertion. $\blacksquare$
 requires:
 - atom: ring.chains.leading-ideals
   capability: apply
@@ -29,15 +35,15 @@ requires:
 - atom: ring.chains.span
   capability: apply
   reason: Infer equality of ideals by including generators, and place the generated polynomial ideal inside J.
-- atom: ring.ideals.linear
-  capability: apply
-  reason: Write a chosen leading coefficient as a scalar combination in the commutative case.
 - atom: ring.chains.reverse
   capability: apply
   reason: Convert finite generation of every polynomial ideal into the ascending chain condition.
 - atom: tech.induct-along-a-well-ordering
   capability: apply
   reason: A least missing degree cannot survive subtraction of the matched term.
+- atom: ring.ideals.elements
+  capability: apply
+  reason: Represent the desired coefficient in the two-sided ideal of the base ring, allowing repeated generators.
 source:
   path: library/evidence/hilbert-basis.md
   original: true
@@ -77,6 +83,7 @@ hypotheses:
 - hypothesis: The variable is central.
   used_in:
   - s1
+  - s2
   - s3
 - hypothesis: The polynomial ideal is arbitrary and two-sided.
   used_in:
@@ -87,9 +94,9 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/HilbertBasis.lean
   declaration: Arche.HilbertBasis.explicitBasis
-  scope: For arbitrary rings and two-sided ideals, generators chooses a finite union of lifts through a common cutoff.
-    cancel uses strong induction on the natural degree with zero separate. hilbert applies reverseChain. The commutative
-    case is a specialization.
+  scope: For two-sided ideals generators obtains the cutoff by commonStage and chooses finite lifts. Their generated
+    ideal captures all coefficients by slot closure under both constant multipliers, without extracting a separate
+    list of scalars. cancel uses strong induction on natural degree with zero separate. hilbert applies reverseChain.
 techniques:
 - atom: tech.induct-along-a-well-ordering
   citation: A least missing degree cannot survive subtraction of the matched term.

@@ -7,19 +7,16 @@ gist: The coefficient of a fixed power adds and scales even when the degree fall
 body: |-
   *The idea*
 
-  A leading term can disappear. If two leading terms cancel, the leading coefficient of the difference comes from a lower power. Instead of following it down, keep reading the original power. Its coefficient is now zero, which explains exactly why the sets include zero.
+  A leading term can disappear. If two leading terms cancel, the leading coefficient of the difference comes from a lower power. Multiplication can do the same even with a nonzero scalar. Modulo $6$ we have $$3(2X+1)=6X+3=3.$$ The new leading coefficient is $3$, whereas $3\cdot2=0$ in this ring. To keep the multiplication law, read the coefficient of the original power. Its coefficient is now zero, which explains exactly why the sets include zero.
 
   *The argument*
 
-  *Step 1.* $L_k$ consists of the coefficients of $X^k$ in members of $J$ of degree at most $k$, including the zero polynomial. Write $[X^k]f$ for this coefficient in [[ring.content.polynomials]]. A nonzero value forces degree exactly $k$ under the bound. A zero value is allowed and occurs for $f=0$. Conversely every nonzero member of $L_k$ already has such a representative.
+  *Step 1.* $L_k$ consists of the coefficients of $X^k$ in members of $J$ of degree at most $k$, including the zero polynomial. Write $[X^k]f$ for this coefficient. A nonzero value forces degree exactly $k$ under the bound. A zero value is allowed and occurs for $f=0$. Conversely every nonzero member of $L_k$ already has such a representative.
 
   *Step 2.* $L_k$ is a two-sided ideal. For coefficients $a,b$ choose representatives $f,g$ of degree at most $k$. For $r\in R$, the polynomials $f-g,rf,fr$ belong to $J$ by [[ring.split.ideals]]. None has terms above $k$, and $$[X^k](f-g)=a-b,\qquad [X^k](rf)=ra,\qquad [X^k](fr)=ar.$$ The last equality uses that $X$ commutes with $r$. These three coefficients belong to $L_k$, even when a product is zero.
 
-  *Step 3.* The ideals increase and their union is $L$. Multiplication by $X$ moves the coefficient of $X^k$ to that of $X^{k+1}$ without changing it. The shifted polynomial remains in $J$, so $L_k\subseteq L_{k+1}$. Each nonzero leading coefficient occurs at some finite degree. For subtraction in the union, move both coefficients to the larger of their two indices. There they can be subtracted by closure of the fixed-degree ideal. Multiplication on either side already works at the original index, and zero belongs to every stage. $\blacksquare$
+  *Step 3.* The ideals $L_k$ increase and their union $L$ is a two-sided ideal. Multiplication by $X$ moves the coefficient of $X^k$ to that of $X^{k+1}$ without changing it. The shifted polynomial remains in $J$, so $L_k\subseteq L_{k+1}$. Each nonzero leading coefficient occurs at some finite degree. For subtraction in the union, move both coefficients to the larger of their two indices. There they can be subtracted by closure of the fixed-degree ideal. Multiplication on either side already works at the original index, and zero belongs to every stage. $\blacksquare$
 requires:
-- atom: ring.content.polynomials
-  capability: apply
-  reason: Read the coefficient of a fixed power under subtraction and shifts.
 - atom: ring.split.ideals
   capability: apply
   reason: Apply left and right absorption to the polynomial representatives.
@@ -45,7 +42,7 @@ steps:
   - s1
 - id: s3
   title: Align degrees
-  output: The ideals increase and their union is $L$.
+  output: The ideals $L_k$ increase and their union $L$ is a two-sided ideal.
   after:
   - s1
   - s2
@@ -66,8 +63,8 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/HilbertBasis.lean
   declaration: Arche.HilbertBasis.coefficients
-  scope: slot uses bounded polynomials and the coefficient at k. fixed identifies the nonzero values with leading
-    coefficients of exact degree. shift proves monotonicity and allLeads builds the union as a two-sided ideal.
+  scope: The two ideal constructions, exact leading coefficient descriptions, successive inclusions and union membership
+    are paired with the scalar calculation modulo six via drops.
 annotations:
   quoted:
   - 'ring.poly.degree from #424 supplies degree, leading coefficient and the central variable.'

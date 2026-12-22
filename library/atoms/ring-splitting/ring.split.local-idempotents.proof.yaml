@@ -1,0 +1,67 @@
+id: ring.split.local-idempotents.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: One of an idempotent and its complement is a unit
+gist: An idempotent and its complement multiply to zero, so in a local ring one of them vanishes, and a product
+  is examined entry by entry.
+body: |-
+  *The idea*
+
+  If $e$ is idempotent then $e(1-e)=0$. A unit can be cancelled from such an equation, and in a local ring one of $e$ and $1-e$ is always a unit.
+
+  *The argument*
+
+  *Step 1.* In a local ring $A$ we have $0\ne1$, and every idempotent is $0$ or $1$. The zero ring has no maximal ideal, so it is not local, and hence $0\ne1$ in $A$. Let $e^2=e$. Then
+  $$e(1-e)=e-e^2=0.$$
+  By [[ring.local.criteria]] at least one of $e$ and $1-e$ is a unit. If $e$ is a unit, multiplying by its inverse gives $1-e=0$, so $e=1$. If $1-e$ is a unit, multiplying by its inverse gives $e=0$. Both $0$ and $1$ are idempotent.
+
+  *Step 2.* The idempotents of $A_1\times\cdots\times A_n$ are the tuples with entries $0$ or $1$, and there are $2^n$ of them. Multiplication is entry by entry, so $(a_1,\ldots,a_n)$ is idempotent exactly when $a_i^2=a_i$ for every $i$. By the first step this means that each $a_i$ is $0$ or $1$ in $A_i$. These are two different elements, so there are two choices for each of the $n$ entries, and different choices give different tuples. $\blacksquare$
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.local.criteria
+  capability: apply
+  reason: Apply the complement test to an idempotent to find the factor that can be cancelled.
+- atom: ring.local
+  capability: apply
+  reason: Exclude the zero ring, so that the two idempotents are different.
+- atom: ring.split.direct-sum
+  capability: apply
+  reason: Turn the equation for a tuple into one equation for each entry.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One local ring
+  output: In a local ring $A$ we have $0\ne1$, and every idempotent is $0$ or $1$.
+- id: s2
+  title: Several local rings
+  output: The idempotents of $A_1\times\cdots\times A_n$ are the tuples with entries $0$ or $1$, and there
+    are $2^n$ of them.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Each ring is local, and so commutative with $0\ne1$.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.work-coordinatewise
+  citation: Decide idempotence of a tuple separately in each entry.
+  span:
+  - s2
+proves: ring.split.local-idempotents
+lean:
+  path: lean/Arche/Lessons/Rings/SplittingFinite.lean
+  declaration: Arche.RingSplitting.FiniteFamily.localIdempotents
+  scope: >-
+    Both parts for commutative local rings, without finiteness assumptions
+    on the factors. Cancel a unit in e(1-e) = 0, then characterize the
+    product idempotents coordinatewise and count them by an equivalence
+    with Boolean functions on Fin n, including the empty product.

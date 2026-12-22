@@ -1,0 +1,81 @@
+id: ring.split.finite-local.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Find an idempotent among the powers of an element
+gist: The powers of an element of a finite ring contain an idempotent, and when that idempotent must be 0 or
+  1 the element is nilpotent or a unit.
+body: |-
+  *The idea*
+
+  How can a statement about idempotents say anything about an arbitrary element $a$? In a finite ring the list $a,a^2,a^3,\ldots$ repeats, and a repeating list of powers contains an idempotent. So every element has an idempotent among its powers. If the only idempotents are $0$ and $1$, then some power of $a$ is $0$ or $1$, and either value tells us what $a$ is.
+
+  *The argument*
+
+  We prove that (a) implies (b), that (b) implies (c) and that (c) implies (a).
+
+  *Step 1.* If $R$ is local, its only idempotents are $0$ and $1$. This is part (a) of [[ring.split.local-idempotents]].
+
+  *Step 2.* If the only idempotents are $0$ and $1$, every element is a unit or nilpotent. Let $a\in R$ and consider the set $P=\{a^n:n\ge1\}$. It is not empty, it is closed under multiplication because $a^ma^n=a^{m+n}$, and it is finite because $R$ is. So $P$ is a nonempty finite semigroup under multiplication, and by [[grp.foundations.idempotent-in-finite-semigroup]] it contains an idempotent. This idempotent is $a^n$ for some $n\ge1$. By assumption $a^n=0$ or $a^n=1$. In the first case $a$ is nilpotent. In the second
+  $$a\,a^{n-1}=a^{n-1}a=1,$$
+  where $a^0=1$, so $a$ is a unit.
+
+  *Step 3.* If every element is a unit or nilpotent, $R$ is local. By [[ring.local.criteria]], which applies because $R$ is commutative and $1\ne0$, it is enough to show that for each $a\in R$ at least one of $a$ and $1-a$ is a unit. If $a$ is not a unit then it is nilpotent, and $1-a$ is a unit by [[ring.divisors.geometric-inverse]]. $\blacksquare$
+
+  *Remarks*
+
+  Finiteness was used only in the second step, to find an idempotent among the powers of $a$. In $\mathbb Z$ the powers $3,9,27,\ldots$ never repeat, and none of them is idempotent. The other two implications hold in every commutative ring with $1\ne0$.
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.split.local-idempotents
+  capability: apply
+  reason: Obtain the implication from locality to the absence of further idempotents.
+- atom: grp.foundations.idempotent-in-finite-semigroup
+  capability: apply
+  reason: Apply it to the set of positive powers of one element, which is closed under multiplication.
+- atom: ring.local.criteria
+  capability: apply
+  reason: Reduce locality to finding a unit among each element and its complement.
+- atom: ring.divisors.geometric-inverse
+  capability: apply
+  reason: Turn nilpotence of an element into invertibility of its complement.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Local rings have two idempotents
+  output: If $R$ is local, its only idempotents are $0$ and $1$.
+- id: s2
+  title: Look among the powers
+  output: If the only idempotents are $0$ and $1$, every element is a unit or nilpotent.
+- id: s3
+  title: Apply the complement test
+  output: If every element is a unit or nilpotent, $R$ is local.
+hypotheses:
+- hypothesis: $R$ is finite.
+  used_in:
+  - s2
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s3
+- hypothesis: $1\ne0$ in $R$.
+  used_in:
+  - s3
+proves: ring.split.finite-local
+lean:
+  path: lean/Arche/Lessons/Rings/SplittingFinite.lean
+  declaration: Arche.RingSplitting.FiniteFamily.finiteLocal
+  scope: >-
+    All three equivalent conditions for a finite nontrivial commutative
+    ring. Follow the three implications in order. Apply the compact
+    subsemigroup idempotent lemma with discrete topology to the finite
+    set of positive powers, recover a unit or nilpotent, and apply the
+    complement criterion using the inverse of 1 minus a nilpotent.

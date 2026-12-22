@@ -1,0 +1,101 @@
+id: ring.split.finite-unique.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Multiply the two lists of idempotents
+gist: The identity of a local piece cannot be split further, so it equals exactly one identity from the other
+  list.
+body: |-
+  *The idea*
+
+  Each decomposition writes $1$ as a sum of orthogonal idempotents. Multiplying an idempotent $e_i$ of the first list by the whole second list splits $e_i$ into orthogonal idempotents of the ring $I_i$. A local ring has no idempotents except $0$ and its identity, so this splitting must be trivial, and $e_i$ meets only one member of the second list.
+
+  *The argument*
+
+  *Step 1.* There are nonzero idempotents $e_i$ and $f_j$ with $I_i=Re_i$, $J_j=Rf_j$ and $\sum_ie_i=1=\sum_jf_j$, orthogonal within each list, such that $e_i$ is the identity of $I_i$ and $f_j$ that of $J_j$. These are the components of $1$ in the two decompositions, by [[ring.split.orthogonal-family]]. They are not zero because the rings $I_i$ and $J_j$ are local, and a local ring is not the zero ring.
+
+  *Step 2.* For each $i$ there is exactly one $j$ with $e_if_j\ne0$, and for this $j$ we have $e_if_j=e_i$. The element $e_if_j$ lies in $I_i$, and it is idempotent because $R$ is commutative:
+  $$(e_if_j)^2=e_i^2f_j^2=e_if_j.$$
+  The ring $I_i$ is local with identity $e_i$, so by [[ring.split.local-idempotents]] each $e_if_j$ is $0$ or $e_i$. They cannot all be $0$, since
+  $$e_i=e_i\cdot1=\sum_{j}e_if_j$$
+  and $e_i\ne0$. Nor can two of them be $e_i$. If $e_if_j=e_i=e_if_k$ with $j\ne k$, then $e_i=e_i^2=e_i^2f_jf_k=0$.
+
+  *Step 3.* For each $j$ there is exactly one $i$ with $e_if_j\ne0$, and for this $i$ we have $e_if_j=f_j$. The hypotheses on the two lists are the same, so this is the statement just proved with the lists exchanged.
+
+  *Step 4.* $m=n$ and $I_i=J_{\sigma(i)}$ for a permutation $\sigma$. Let $\sigma(i)$ be the only $j$ with $e_if_j\ne0$. Each $j$ is $\sigma(i)$ for exactly one $i$, so $\sigma$ is a bijection from $\{1,\ldots,m\}$ to $\{1,\ldots,n\}$ and $m=n$. For $j=\sigma(i)$ the product $e_if_j$ equals both $e_i$ and $f_j$. Hence $e_i=f_{\sigma(i)}$, and
+  $$I_i=Re_i=Rf_{\sigma(i)}=J_{\sigma(i)}$$
+  for every $i$. $\blacksquare$
+
+  *Remarks*
+
+  Nothing was assumed about the number of elements of $R$. If one list is empty, the third step or the second shows that the other is empty as well, and $R$ is the zero ring.
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.split.orthogonal-family
+  capability: apply
+  reason: Replace each decomposition by its list of orthogonal idempotents, and recover the ideals from them.
+- atom: ring.split.local-idempotents
+  capability: apply
+  reason: Limit each product of an idempotent from either list to zero or the identity of a piece.
+- atom: ring.split.direct-sum
+  capability: read
+  reason: Judge idempotents of a piece with the identity of that piece.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Take the two lists
+  output: There are nonzero idempotents $e_i$ and $f_j$ with $I_i=Re_i$, $J_j=Rf_j$ and $\sum_ie_i=1=\sum_jf_j$,
+    orthogonal within each list, such that $e_i$ is the identity of $I_i$ and $f_j$ that of $J_j$.
+- id: s2
+  title: Split one identity by the other list
+  output: For each $i$ there is exactly one $j$ with $e_if_j\ne0$, and for this $j$ we have $e_if_j=e_i$.
+  after:
+  - s1
+- id: s3
+  title: Exchange the lists
+  output: For each $j$ there is exactly one $i$ with $e_if_j\ne0$, and for this $i$ we have $e_if_j=f_j$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Match the lists
+  output: $m=n$ and $I_i=J_{\sigma(i)}$ for a permutation $\sigma$.
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $R$ is commutative with identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $R$ is the direct sum of the $I_i$ and also of the $J_j$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Every $I_i$ and every $J_j$ is a local ring under the operations of $R$.
+  used_in:
+  - s1
+  - s2
+  - s3
+proves: ring.split.finite-unique
+lean:
+  path: lean/Arche/Lessons/Rings/SplittingFinite.lean
+  declaration: Arche.RingSplitting.FiniteFamily.finiteUnique
+  scope: >-
+    Arbitrary commutative ring, with no finiteness assumption on its
+    elements. Recover the component identities, prove the unique
+    nonzero product in each row and column of e_i f_j, and construct
+    the matching equivalence Fin m ≃ Fin n. Proves m = n and equality
+    of the matched ideals, including empty decompositions.

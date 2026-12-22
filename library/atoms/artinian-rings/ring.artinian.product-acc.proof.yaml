@@ -3,7 +3,8 @@ kind: proof
 cluster: artinian-rings
 status: draft
 title: Removing one maximal factor at a time
-gist: Multiplying by the last factor leaves fewer factors to handle inside the product and only one on the quotient.
+gist: Multiplying by the last factor leaves fewer factors to handle inside the product and only one on the
+  quotient.
 body: |-
   *The idea*
 
@@ -15,11 +16,11 @@ body: |-
 
   *Step 1.* The ideal $J=NI$ lies in $N\cap I$ and is Noetherian. The products generating $J=NI$ lie in both $N$ and $I$, and by [[ring.crt.sums]] we have $$(M_1\cdots M_{n-1})J=(M_1\cdots M_n)I=0.$$ Apply the induction hypothesis in $R$ to $J$.
 
-  *Step 2.* The ring $R/J$ is Artinian and $N/J$ is maximal in it. Under the surjection $R\to R/J$, inverse images of ideals are ideals by closure under subtraction and multiplication by lifts. Surjectivity recovers each ideal as the image of its inverse image. Thus a descending chain lifts to one that stops by [[ring.chains.conditions]] and so stops downstairs. The ideal $N/J$ of [[ring.quotient.over]] is proper since $1\notin N$. An ideal strictly above it lifts to one strictly above $N$, necessarily $R$ by [[ring.maximal.definition]], and therefore equals $R/J$.
+  *Step 2.* The ring $R/J$ is Artinian and $N/J$ is maximal in it. The descending condition [[ring.chains.conditions]] passes to $R/J$ by [[ring.quotient.chain-conditions]]. The ideal $N/J$ of [[ring.quotient.over]] corresponds to $N$ under [[ring.quotient.ideals]]. Only $R$ lies strictly above $N$ by [[ring.maximal.definition]], so only $R/J$ lies strictly above $N/J$.
 
   *Step 3.* For an ascending chain $A_k\subseteq I$, the intersections $A_k\cap J$ and the images of $A_k$ in $R/J$ both stabilise. The intersections stabilise by the first step. For $u\in N$ and $a\in I$, we have $ua\in NI=J$, hence $$(N/J)(I/J)=0.$$ The commutative Artinian ring $R/J$ therefore satisfies all the hypotheses of [[ring.artinian.single]] for $I/J$. The images are ideals inside it because every multiplier lifts to $R$. They too stabilise.
 
-  *Step 4.* After the later of the two stopping indices the original ideals are equal. Let $k$ be that index and $l\ge k$. For any $b\in A_l$, equality of images gives $a\in A_k$ with $b-a\in J$. Since $A_k\subseteq A_l$, $$b-a\in A_l\cap J=A_k\cap J.$$ Thus $b=a+(b-a)\in A_k$, proving $A_l=A_k$. Every ascending chain inside $I$ therefore stops, completing the induction. $\blacksquare$
+  *Step 4.* After the later of the two stopping indices the original ideals are equal. The inverse image of the image of $A_k$ is $A_k+J$, since two elements have the same image exactly when they differ by an element of $J$. Thus both $A_k\cap J$ and $A_k+J$ have stopped changing. The chain is increasing, so [[ring.chains.two-tests]] applies. More precisely, for $l\ge k$ beyond both stopping indices the nested ideals $A_k\subseteq A_l$ have the same intersection and sum with $J$, hence coincide by [[ring.chains.pieces]]. Every ascending chain inside $I$ therefore stops, completing the induction. $\blacksquare$
 requires:
 - atom: ring.artinian.single
   capability: apply
@@ -28,8 +29,8 @@ requires:
   capability: apply
   reason: Remove the final factor without changing the product.
 - atom: ring.chains.conditions
-  capability: apply
-  reason: Apply DCC upstairs to the inverse images.
+  capability: read
+  reason: Interpret the Artinian hypothesis as stabilisation of descending chains.
 - atom: ring.quotient.over
   capability: apply
   reason: Identify the two quotient ideals and test membership of the identity.
@@ -45,6 +46,18 @@ requires:
 - atom: tech.assemble-from-normal-subgroup-and-quotient
   capability: apply
   reason: Assemble the ascending condition from the additive subgroup NI and the quotient by it.
+- atom: ring.quotient.chain-conditions
+  capability: apply
+  reason: Pass the descending condition from the ring to its quotient.
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Lift quotient ideals by inverse image, preserving and reflecting inclusion.
+- atom: ring.chains.two-tests
+  capability: apply
+  reason: Apply the two stabilisation tests to a sequence of comparable ideals.
+- atom: ring.chains.pieces
+  capability: apply
+  reason: Deduce equality of the nested ideals at and beyond the later stopping index.
 source:
   path: library/evidence/artinian-dimension.md
   original: true
@@ -66,8 +79,8 @@ steps:
   - s1
 - id: s3
   title: Stop both chains
-  output: For an ascending chain $A_k\subseteq I$, the intersections $A_k\cap J$ and the images of $A_k$ in $R/J$
-    both stabilise.
+  output: For an ascending chain $A_k\subseteq I$, the intersections $A_k\cap J$ and the images of $A_k$ in
+    $R/J$ both stabilise.
   after:
   - s1
   - s2
@@ -92,9 +105,10 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/ArtinianDimension.lean
   declaration: Arche.ArtinianDimension.product
-  scope: Induction removing the first factor, with explicit stabilisation of intersections and images. In topLayer,
-    Function.Surjective.isArtinianRing and Ideal.IsMaximal.map_of_surjective_of_ker_le supply the two assertions
-    of step 2. The empty list is also covered.
+  scope: Induction removing the first factor, with explicit stabilisation of intersections and images. For
+    nested terms extensionStep subtracts a representative with the same image to recover equality directly.
+    In topLayer, Function.Surjective.isArtinianRing and Ideal.IsMaximal.map_of_surjective_of_ker_le supply
+    the two assertions of step 2. The empty list is also covered.
 techniques:
 - atom: tech.intersection-and-image-determine-the-subgroup
   citation: Apply the intersection and image test to comparable additive subgroups.
@@ -108,8 +122,3 @@ techniques:
 - atom: tech.assemble-from-normal-subgroup-and-quotient
   citation: Assemble the ascending condition from the additive subgroup NI and the quotient by it.
   span: whole
-annotations:
-  quoted:
-  - ring.quotient.ideals for the ideal correspondence under projection.
-  - ring.quotient.chain-conditions (#663) transfers DCC to the quotient. ring.chains.pieces and ring.chains.two-tests
-    (#693) give the intersection and image comparison used here. Both arguments are given directly.

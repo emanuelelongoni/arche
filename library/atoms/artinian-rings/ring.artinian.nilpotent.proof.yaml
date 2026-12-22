@@ -14,7 +14,7 @@ body: |-
   *Step 1.* For some $s\ge1$, the ideal $K=J^s$ satisfies $K^2=K$ and $K\subseteq J$. Each additional factor is absorbed by the earlier ideal [[ring.split.ideals]], since ideal products consist of finite sums [[ring.crt.sums]]. Thus $J\supseteq J^2\supseteq\cdots$ stabilises by [[ring.chains.conditions]]. Choose $s\ge1$ with $J^{s+i}=J^s$ for every $i\ge0$. Taking $i=s$ gives
   $$K^2=J^{2s}=J^s=K\subseteq J.$$
 
-  *Step 2.* If $K\ne(0)$ there is a minimal ideal $I$ among those with $IK\ne(0)$. Consider $\mathcal F=\{L\text{ ideal of }R:LK\ne(0)\}$. It contains $K$ since $K^2=K\ne(0)$. Apply [[grp.order.acc-iff-maximal-condition]] to ideals ordered by inclusion. If no member of $\mathcal F$ were minimal, dependent choice would give a strictly descending sequence in it, contrary to [[ring.chains.conditions]]. Thus some $I\in\mathcal F$ has no strictly smaller member of $\mathcal F$.
+  *Step 2.* If $K\ne(0)$ there is a minimal ideal $I$ among those with $IK\ne(0)$. Consider $\mathcal F=\{L\text{ ideal of }R:LK\ne(0)\}$. It contains $K$ since $K^2=K\ne(0)$. Apply [[ring.chains.minimal]] to this family of ideals. Recall the order argument [[grp.order.acc-iff-maximal-condition]] for the reverse order. If no member of $\mathcal F$ were minimal, dependent choice would give a strictly descending sequence in it, contrary to [[ring.chains.conditions]]. Thus some $I\in\mathcal F$ has no strictly smaller member of $\mathcal F$.
 
   *Step 3.* $I=(a)$ for an element $a\ne0$. Since $IK\ne(0)$, some $a\in I,b\in K$ satisfy $ab\ne0$. Otherwise every generating product, hence every finite sum in [[ring.crt.sums]], would vanish. The principal ideal [[ring.chains.span]] now gives
   $$(a)\subseteq I,\qquad 0\ne ab\in(a)K.$$
@@ -34,6 +34,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.chains.minimal
+  capability: apply
+  reason: Select a minimal member of the nonempty family whose products with the stable power do not vanish.
 - atom: ring.split.ideals
   capability: apply
   reason: Use absorption for the descending powers and for the final sum in K.

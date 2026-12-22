@@ -18,7 +18,7 @@ body: |-
   $$g_j=\prod_{k=1}^t p_k^{d_k},\qquad 0\le d_k\le e_k.$$
   There are at most $\prod_k(e_k+1)$ choices. Unit multiples generate the same ideal by [[ring.ideals.divides]]. Conversely, equal nonzero principal ideals give $g=bh,\ h=cg$, so $g=bcg$ and cancellation [[ring.divisors.left]] gives $bc=1$ in the domain [[ring.content.domain]]. Thus the associate classes [[ring.factors.associates]] here are exactly unit classes.
 
-  For example, over $\mathbb Q$ the two distinct linear factors of $X^2(X+1)$ are irreducible since degrees add by [[ring.content.polynomials]] and nonzero constants are units by [[ring.content.units]]. The possible generators up to units are $1,X,X^2,X+1,X(X+1),X^2(X+1)$. The bounds $0\le d_1\le2$ and $0\le d_2\le1$ give exactly these six choices.
+  For example, over $\mathbb Q$ the two distinct linear factors of $X^2(X+1)$ are irreducible since degrees [[ring.poly.degree]] add by [[ring.content.polynomials]] and nonzero constants are units by [[ring.content.units]]. The possible generators up to units are $1,X,X^2,X+1,X(X+1),X^2(X+1)$. The bounds $0\le d_1\le2$ and $0\le d_2\le1$ give exactly these six choices.
 
   *Step 3.* The ascending sequence stabilises. The nonempty finite tail range has a maximal member by [[grp.order.finite-poset-has-maximal]]. If this is $I_N$, every $I_m$ for $m\ge N$ contains $I_N$ and is also in the range, forcing equality. This proves ACC [[ring.chains.conditions]].
 
@@ -28,12 +28,18 @@ body: |-
 
   *Remarks*
 
-  For a shorter proof of ACC, apply [[ring.chains.pid]] to the principal ideal domain [[ring.ideals.polynomial-pid]]. A third route uses unique factorisation [[ring.content.inheritance]]. We quote that ascending chains of principal ideals in a unique factorisation domain stabilise, since each strict enlargement after a nonzero term removes at least one irreducible factor from the generator.
+  For a shorter proof of ACC, apply [[ring.chains.pid]] to the principal ideal domain [[ring.ideals.polynomial-pid]]. A third route uses unique factorisation [[ring.content.inheritance]]. By [[ring.factors.principal-chain]], ascending chains of principal ideals in a unique factorisation domain stabilise, since each strict enlargement after a nonzero term removes at least one irreducible factor from the generator.
 source:
   path: library/evidence/chain-conditions.md
   original: true
 references: []
 requires:
+- atom: ring.factors.principal-chain
+  capability: apply
+  reason: Bound strict inclusions by the number of irreducible factors of the first nonzero generator.
+- atom: ring.poly.degree
+  capability: read
+  reason: Read the degree of the two linear polynomials in the numerical illustration.
 - atom: ring.ideals.polynomial-pid
   capability: apply
   reason: Obtain a generator for each nonzero stage.
@@ -123,7 +129,3 @@ techniques:
   span:
   - max
   citation: A maximal remaining ideal forces all later ideals to agree.
-annotations:
-  quoted:
-  - The degree convention in the numerical illustration is ring.poly.degree (#683), pending integration.
-  - The factor count argument for principal ideals is ring.factors.principal-chain (#669).

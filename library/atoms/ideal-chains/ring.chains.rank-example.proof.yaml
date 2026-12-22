@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The coordinate space has dimension $\aleph_\omega$ and $E$ is a ring with identity. Write $e_b$ for the family equal to $1$ at $b$ and zero elsewhere. Every finitely supported family $v$ is uniquely $\sum_{b\in\operatorname{supp}v}v_be_b$, since the $b$ coordinate recovers its coefficient. Thus the basis has size $|B|=\aleph_\omega$. Sums and compositions preserve linearity [[lin.maps.linear]], and linearity gives both distributive laws for composition. Addition and negatives act pointwise, composition is associative and the identity map is its unit.
+  *Step 1.* The coordinate space has dimension $\aleph_\omega$ and $E$ is a ring with identity. Write $e_b$ for the family equal to $1$ at $b$ and zero elsewhere. Every finitely supported family $v$ is uniquely $\sum_{b\in\operatorname{supp}v}v_be_b$, since the $b$ coordinate recovers its coefficient. Thus the basis has size $|B|=\aleph_\omega$. The ring structure is that of [[ring.seq.endomorphisms.linear]]. Sums and compositions preserve linearity [[lin.maps.linear]], and linearity gives both distributive laws for composition. Addition and negatives act pointwise, composition is associative and the identity map is its unit.
 
   *Step 2.* If $f$ belongs to a two-sided ideal $I$ and $\operatorname{rank}g\le\operatorname{rank}f$, then $g\in I$. Write $U=\operatorname{im}g$, $W=\operatorname{im}f$. We quote that all bases of a vector space have the same cardinality. By the dimension inequality, a basis of $U$ can be sent injectively to part of a basis of $W$. Extend linearly to an injection $i:U\to W$. Give it a left inverse $r:W\to U$ by undoing it on the chosen vectors and using zero on the rest. Choose a preimage under $f$ of each basis vector of $W$ and extend linearly to $s:W\to V$ with $fs=\mathrm{id}_W$. Finally extend the basis of $W$ to one of $V$ and project back by $t:V\to W$, killing the added vectors. These basis choices use [[grp.order.basis-exists]] and [[grp.order.axiom-of-choice]].
 
@@ -36,6 +36,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.seq.endomorphisms.linear
+  capability: apply
+  reason: Use composition as multiplication when factoring a map through a given image.
 - atom: lin.maps.linear
   capability: read
   reason: Use both linearity laws in the endomorphism ring.

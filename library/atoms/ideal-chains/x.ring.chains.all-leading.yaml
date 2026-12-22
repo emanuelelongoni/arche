@@ -5,10 +5,13 @@ status: draft
 title: Leading coefficients of an ideal
 gist: Test closure of a set of coefficients when two leading terms can cancel.
 body: |-
-  Let $J$ be a two-sided ideal [[ring.split.ideals]] of $R[X]$ over a unital ring $R$ with central variable $X$. For $f\ne0$ write $\ell(f)$ for the coefficient of the highest power of $X$ with nonzero coefficient. Prove that
+  Let $J$ be a two-sided ideal [[ring.split.ideals]] of $R[X]$ as in [[ring.poly.degree]] over a unital ring $R$ with central variable $X$. For $f\ne0$ write $\ell(f)$ for the coefficient of the highest power of $X$ with nonzero coefficient. Prove that
   $$\{0\}\cup\{\ell(f): f\in J,\ f\ne0\}$$
   is a two-sided ideal of $R$.
 requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Read the leading term convention before testing closure of the coefficient set.
 - atom: ring.split.ideals
   capability: read
   reason: Check closure on both sides for a set in the coefficient ring.
@@ -22,6 +25,3 @@ exercises:
 cue: unnamed
 difficulty:
 - idea
-annotations:
-  quoted:
-  - 'ring.poly.degree from #424 supplies degree, leading coefficient and the central variable.'

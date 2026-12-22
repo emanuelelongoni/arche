@@ -376,7 +376,9 @@
       "status": "exact",
       "atoms": [
         "ring.chains.extension-route",
-        "ring.chains.internal-example"
+        "ring.chains.internal-example",
+        "ring.quotient.chain-conditions",
+        "ring.quotient.chain-conditions.proof"
       ],
       "note": "The criterion from #435 is quoted in the route. Both directions use the same sum and intersection tests, including zero images. Link ring.quotient.chain-conditions when #435 lands."
     },
@@ -395,13 +397,16 @@
         "ring.chains.pieces",
         "ring.chains.pieces.proof",
         "ring.chains.two-tests",
-        "ring.chains.two-tests.proof"
+        "ring.chains.two-tests.proof",
+        "ring.quotient.chain-conditions",
+        "ring.quotient.chain-conditions.proof"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
           "ring.chains.pieces.proof",
-          "ring.chains.two-tests.proof"
+          "ring.chains.two-tests.proof",
+          "ring.quotient.chain-conditions.proof"
         ]
       },
       "note": "The criterion from #435 is quoted in the route. Both directions use the same sum and intersection tests, including zero images. Link ring.quotient.chain-conditions when #435 lands."
@@ -421,12 +426,15 @@
         "ring.chains.pid.proof",
         "ring.chains.generation",
         "ring.chains.reverse",
-        "ring.euclid.generator"
+        "ring.euclid.generator",
+        "ring.factors.pid-chain",
+        "ring.factors.pid-chain.proof"
       ],
       "proof": {
         "compare": "not-printed",
         "atoms": [
-          "ring.chains.pid.proof"
+          "ring.chains.pid.proof",
+          "ring.factors.pid-chain.proof"
         ],
         "note": "PDF 186 leaves the proof to the reader. Apply the finite generation criterion to singleton spans and classify DCC by testing nonzero nonunits. The direct union argument belongs to ring.factors.pid-chain (#669)."
       }
@@ -1163,7 +1171,9 @@
         "ring.chains.integer-pattern.proof",
         "ring.chains.generation",
         "ring.chains.reverse",
-        "grp.order.eg-chain-conditions-in-groups"
+        "grp.order.eg-chain-conditions-in-groups",
+        "ring.factors.pid-chain",
+        "ring.factors.pid-chain.proof"
       ],
       "task": "set",
       "answer": {

@@ -11,12 +11,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $L_k$ consists of the coefficients of $X^k$ in members of $J$ of degree at most $k$, including the zero polynomial. Write $[X^k]f$ for this coefficient. A nonzero value forces degree exactly $k$ under the bound. A zero value is allowed and occurs for $f=0$. Conversely every nonzero member of $L_k$ already has such a representative.
+  *Step 1.* $L_k$ consists of the coefficients of $X^k$ in members of $J$ of degree at most $k$, including the zero polynomial. With degree as in [[ring.poly.degree]], write $[X^k]f$ for this coefficient. A nonzero value forces degree exactly $k$ under the bound. A zero value is allowed and occurs for $f=0$. Conversely every nonzero member of $L_k$ already has such a representative.
 
   *Step 2.* $L_k$ is a two-sided ideal. For coefficients $a,b$ choose representatives $f,g$ of degree at most $k$. For $r\in R$, the polynomials $f-g,rf,fr$ belong to $J$ by [[ring.split.ideals]]. None has terms above $k$, and $$[X^k](f-g)=a-b,\qquad [X^k](rf)=ra,\qquad [X^k](fr)=ar.$$ The last equality uses that $X$ commutes with $r$. These three coefficients belong to $L_k$, even when a product is zero.
 
   *Step 3.* The ideals $L_k$ increase and their union $L$ is a two-sided ideal. Multiplication by $X$ moves the coefficient of $X^k$ to that of $X^{k+1}$ without changing it. The shifted polynomial remains in $J$, so $L_k\subseteq L_{k+1}$. Each nonzero leading coefficient occurs at some finite degree. For subtraction in the union, move both coefficients to the larger of their two indices. There they can be subtracted by closure of the fixed-degree ideal. Multiplication on either side already works at the original index, and zero belongs to every stage. $\blacksquare$
 requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Read the meaning of the degree bound when all coefficients vanish.
 - atom: ring.split.ideals
   capability: apply
   reason: Apply left and right absorption to the polynomial representatives.
@@ -65,6 +68,3 @@ lean:
   declaration: Arche.HilbertBasis.coefficients
   scope: The two ideal constructions, exact leading coefficient descriptions, successive inclusions and union membership
     are paired with the scalar calculation modulo six via drops.
-annotations:
-  quoted:
-  - 'ring.poly.degree from #424 supplies degree, leading coefficient and the central variable.'

@@ -11,12 +11,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* In $\mathbb Z/2$ the ideal $\{0\}$ is proper and contains a member that is not a zero divisor. The two residue classes $0$ and $1$ differ [[ring.residues.classes]]. This finite commutative ring has only finitely many ideals, so by the quoted finite-ideal criterion a descending sequence eventually stops changing [[ring.chains.conditions]]. The zero ideal omits $1$, but contains $0$, which fails the nonzero requirement in [[ring.divisors.roman]]. $\blacksquare$
+  *Step 1.* In $\mathbb Z/2$ the ideal $\{0\}$ is proper and contains a member that is not a zero divisor. The two residue classes $0$ and $1$ differ [[ring.residues.classes]]. This finite commutative ring has only finitely many ideals, so by [[ring.chains.finite]] a descending sequence eventually stops changing [[ring.chains.conditions]]. The zero ideal omits $1$, but contains $0$, which fails the nonzero requirement in [[ring.divisors.roman]]. $\blacksquare$
 source:
   path: library/evidence/artinian-radicals.md
   original: true
 references: []
 requires:
+- atom: ring.chains.finite
+  capability: apply
+  reason: Deduce the Artinian property of the two-element example.
 - atom: ring.chains.conditions
   capability: apply
   reason: Check Artinianity by finiteness of the set of ideals.
@@ -41,6 +44,3 @@ lean:
   scope: ZMod 2 is Artinian by finiteness, has distinct zero and identity and a proper zero ideal containing
     zero, which fails the nonzero test.
 refutes: ring.artinian.false-proper
-annotations:
-  quoted:
-  - 'A finite ring satisfies DCC by ring.chains.finite from #447.'

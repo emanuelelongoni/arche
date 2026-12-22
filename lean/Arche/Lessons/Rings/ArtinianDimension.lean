@@ -1,4 +1,4 @@
-import Mathlib
+import Arche.Lessons.Rings.ArtinianTests
 
 namespace Arche.ArtinianDimension
 noncomputable section
@@ -326,3 +326,10 @@ theorem twelve :
 
 end
 end Arche.ArtinianDimension
+
+theorem Arche.ArtinianDimension.full (R : Type*) [CommRing R] [IsArtinianRing R] :
+    IsNoetherianRing R :=
+  Arche.ArtinianDimension.noetherian R
+    (Arche.ArtinianTests.finitelyMany R)
+    (Arche.ArtinianTests.nilpotent R)
+    Arche.ArtinianTests.maximalPowers

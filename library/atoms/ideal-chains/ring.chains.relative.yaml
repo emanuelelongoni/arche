@@ -25,7 +25,7 @@ requires:
 - atom: ring.chains.multiples
   capability: apply
   reason: Check the strict inclusions inside the even integers.
-annotations:
-  quoted:
-  - The distinction between an internal ideal and an ambient ideal is illustrated by the diagonal in pairs
-    of even residues modulo 4 in ring.chains.internal-example (#693).
+relations:
+- relation: illuminates
+  target: ring.chains.internal-example
+  reason: An ideal of the smaller ring can fail absorption by elements of the ambient ring.

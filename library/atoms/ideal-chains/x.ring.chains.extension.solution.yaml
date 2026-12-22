@@ -7,16 +7,22 @@ gist: Intersecting with the chosen ideal and adding it separate the two parts of
 body: |-
   *Answer*
 
-  Both conditions together are necessary and sufficient. In the reverse implication, the later of the two stopping indices is a stopping index for the original sequence.
+  Both conditions together are necessary and sufficient. This is the ascending case of [[ring.quotient.chain-conditions]]. In the reverse implication, the later of the two stopping indices is a stopping index for the original sequence.
 
   *The argument*
 
-  *Step 1.* The ascending chain condition passes to both smaller families. By [[ring.chains.conditions]], ACC means that each ascending sequence eventually becomes constant. An ascending sequence of ambient ideals inside $I$ is already an ascending sequence in the full ring. For a sequence in $R/I$, full preimages form an ascending sequence by the quoted ideal correspondence. They stop by hypothesis. Taking images returns the original sequence because the quotient map is onto.
+  *Step 1.* The ascending chain condition passes to both smaller families. By [[ring.chains.conditions]], ACC means that each ascending sequence eventually becomes constant. An ascending sequence of ambient ideals inside $I$ is already an ascending sequence in the full ring. For a sequence in $R/I$, full preimages form an ascending sequence by the ideal correspondence [[ring.quotient.ideals]]. They stop by hypothesis. Taking images returns the original sequence because the quotient map is onto.
 
   *Step 2.* For an ascending sequence $(J_n)$, the intersections $J_n\cap I$ and the sums $J_n+I$ both stabilise under the two smaller conditions. The intersections form an ascending sequence inside $I$. The ideals $(J_n+I)/I$ form an ascending sequence in the quotient. Both sequences therefore stop. Each sum contains $I$, so [[ring.quotient.over]] recovers the sum from its quotient ideal and proves that the sums stop as well.
 
   *Step 3.* The original sequence stabilises. Ascending terms are pairwise comparable. Apply [[ring.chains.two-tests]] to the two stabilised sequences. Concretely, beyond their common stopping index $N$, each $b\in J_m$ has the form $a+i$ with $a\in J_N$ and $i\in I$. Then $i=b-a\in J_m\cap I=J_N\cap I$, so $b\in J_N$. $\blacksquare$
 requires:
+- atom: ring.quotient.chain-conditions
+  capability: apply
+  reason: Identify the criterion being established for ascending sequences.
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Pass from an ascending sequence in the quotient to its sequence of preimages.
 - atom: ring.quotient.over
   capability: apply
   reason: Read equality of the stabilised sums from membership of their cosets.
@@ -70,9 +76,6 @@ lean:
   declaration: Arche.HilbertBasis.ascending
   scope: Specialise transfer to ascending chains. Preimages are comaps, upper identifies the preimage of an image
     with a sum and pieces compares nested terms.
-annotations:
-  quoted:
-  - 'ring.quotient.ideals and ring.quotient.chain-conditions from #435.'
 techniques:
 - atom: tech.intersection-and-image-determine-the-subgroup
   citation: Recover equal sums from equal images and compare the intersections at the common stage.

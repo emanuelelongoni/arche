@@ -8,7 +8,7 @@ gist: A finite list handles the low degrees separately and reaches every higher 
 body: |-
   *The idea*
 
-  Fix a two-sided ideal $J$ of $R[X]$. To generate a polynomial it is enough to match its highest term and then handle the smaller remainder. The difficulty is choosing a single finite list that can make those matches in every degree. Multiplication by $X$ moves a term up freely, but moving it down might leave $J$. We therefore find one degree that works from then on, and keep a separate list for each lower degree.
+  Use the degree convention of [[ring.poly.degree]]. Fix a two-sided ideal $J$ of $R[X]$. To generate a polynomial it is enough to match its highest term and then handle the smaller remainder. The difficulty is choosing a single finite list that can make those matches in every degree. Multiplication by $X$ moves a term up freely, but moving it down might leave $J$. We therefore find one degree that works from then on, and keep a separate list for each lower degree.
 
   *The argument*
 
@@ -26,6 +26,9 @@ body: |-
 
   *Step 4.* $J=H$, and the polynomial ring satisfies the ascending chain condition. If $J\setminus H$ were nonempty, choose $f$ there of least degree by well-ordering [[tech.induct-along-a-well-ordering]]. Since $0\in H$, the leading-term construction supplies $g$. Either $f-g=0$ or $\deg(f-g)<\deg f$ because the highest terms cancel. Since $H\subseteq J$, both $f$ and $g$ belong to $J$ and so does their difference. Zero belongs to $H$, and a nonzero difference outside $H$ would contradict minimality of $\deg f$. Therefore $f-g\in H$, so $f=(f-g)+g\in H$, a contradiction. Thus every two-sided ideal has a finite generating set and [[ring.chains.reverse]] gives the assertion. $\blacksquare$
 requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Read the exponent used to measure the decrease after subtracting the leading term.
 - atom: ring.chains.leading-ideals
   capability: apply
   reason: Use the same coefficient ideals for the given ideal and for its proposed finite subideal.
@@ -102,6 +105,3 @@ techniques:
   citation: A least missing degree cannot survive subtraction of the matched term.
   span:
   - s4
-annotations:
-  quoted:
-  - 'ring.poly.degree from #424 supplies degree, leading coefficient and the central variable.'

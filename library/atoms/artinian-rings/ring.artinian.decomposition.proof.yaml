@@ -11,13 +11,17 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There are finitely many maximal ideals and some $s\ge1$ has $I^s=0$. We quote the finiteness and radical theorems for the commutative Artinian ring $R$ with identity. Its nilradical $I$ equals the intersection of its maximal ideals and is nilpotent [[ring.crt.nilpotent]]. If the intersection is over no ideals it means $R$ itself. Let $s\ge1$ be any exponent with $I^s=0$.
+  *Step 1.* There are finitely many maximal ideals and some $s\ge1$ has $I^s=0$. Apply [[ring.artinian.finite]] to $R$. By [[ring.artinian.radicals]] the nilradical $I$ equals the Jacobson radical. This ideal is nilpotent by [[ring.artinian.nilpotent]]. Choose any positive exponent $s$ with $I^s=0$ as in [[ring.crt.nilpotent]].
 
-  *Step 2.* $\bigcap_{M\in\mathcal M}M^s=0$, and $\mathcal M$ is empty exactly when $R$ is the zero ring. For at least two maximal ideals, both the ideals and their powers are pairwise coprime by [[ring.artinian.coprime]] with exponents $1$ and $s$ respectively. Thus [[ring.crt.intersection]] and commutativity give $$\bigcap_M M^s=\prod_M M^s=\left(\prod_M M\right)^s=I^s=0.$$ This is the quoted maximal powers formula. For the middle equality, [[ring.crt.ordered]] and [[ring.crt.sums]] express both ideals as finite sums of products with $s$ factors from each $M$. One order groups factors by ideal and the other groups them in $s$ rounds. Commutativity permits the reordering. For a single ideal the equality is immediate. With no maximal ideal, [[ring.maximal.existence]] forces the zero ring, where even the empty intersection is zero. Conversely that ring has no proper ideal.
+  *Step 2.* $\bigcap_{M\in\mathcal M}M^s=0$, and $\mathcal M$ is empty exactly when $R$ is the zero ring. The product of these powers vanishes by [[ring.artinian.maximal-powers]]. For at least two maximal ideals, their powers are pairwise coprime by [[ring.artinian.coprime]], so [[ring.crt.intersection]] gives
+  $$\bigcap_{M\in\mathcal M}M^s=\prod_{M\in\mathcal M}M^s=0.$$
+  For a single ideal the intersection and product are both that power. With no maximal ideal, [[ring.maximal.existence]] forces the zero ring, where even the empty intersection is zero. Conversely that ring has no proper ideal.
 
-  *Step 3.* The simultaneous reduction map is a ring isomorphism. For a nonempty family the quoted Chinese remainder theorem applies to these finitely many pairwise coprime powers in a commutative ring with identity. It identifies $$R/\bigcap_M M^s\ \cong\ \prod_M R/M^s$$ by reduction. The denominator is zero, so each class has just its original representative [[ring.quotient.ring]]. For the zero ring, reduction sends the sole element to the sole empty tuple.
+  *Step 3.* The simultaneous reduction map is a ring isomorphism. For a nonempty family the Chinese remainder theorem [[ring.crt.family-product]] applies to the pairwise coprime powers. It identifies
+  $$R/\bigcap_M M^s\ \cong\ \prod_M R/M^s$$
+  by reduction. The denominator is zero, so each class has just its original representative [[ring.quotient.ring]]. For the zero ring, reduction sends the sole element to the sole empty tuple.
 
-  *Step 4.* Each factor is Artinian and local. The quoted quotient chain theorem passes the descending chain condition to $R/M^s$ because a descending chain lifts to one of ideals containing $M^s$. By the quoted maximal power quotient theorem, a positive power of a maximal ideal in this commutative ring gives a local quotient. Indeed $s\ge1$ gives $M^s\subseteq M\ne R$ by absorption, so the quoted ideal correspondence makes $M/M^s$ a maximal ideal of the quotient. Any other maximal ideal there would lift to a maximal ideal above $M^s$, which must equal $M$ by [[ring.artinian.power-containment]]. This proves both properties for every factor of the decomposition. $\blacksquare$
+  *Step 4.* Each factor is Artinian and local. By [[ring.quotient.chain-conditions]], $R/M^s$ inherits the descending chain condition. Indeed [[ring.quotient.ideals]] lifts a descending chain to ideals containing $M^s$. Since $M$ is maximal and $s\ge1$, [[ring.quotient.maximal-power]] gives $M/M^s$ as the unique maximal ideal. This proves both properties for every factor. $\blacksquare$
 source:
   path: library/evidence/artinian-products.md
   original: true
@@ -25,30 +29,45 @@ source:
   last: 9
 references: []
 requires:
+- atom: ring.quotient.maximal-power
+  capability: apply
+  reason: Identify the unique maximal ideal in each quotient.
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Interpret quotient chains as chains above the chosen ideal power.
+- atom: ring.quotient.chain-conditions
+  capability: apply
+  reason: Pass the descending condition to every factor.
+- atom: ring.crt.family-product
+  capability: apply
+  reason: Prescribe the residues independently and identify the reduction map.
+- atom: ring.artinian.maximal-powers
+  capability: apply
+  reason: Deduce that the product of the powers vanishes for every such exponent.
+- atom: ring.artinian.nilpotent
+  capability: apply
+  reason: Obtain an exponent killing the common radical.
+- atom: ring.artinian.radicals
+  capability: apply
+  reason: Pass from the specified nilradical to the Jacobson radical.
+- atom: ring.artinian.finite
+  capability: apply
+  reason: List all maximal ideals in a finite family.
 - atom: ring.crt.nilpotent
   capability: read
   reason: Choose a positive vanishing exponent.
 - atom: ring.artinian.coprime
   capability: apply
-  reason: Keep distinct maximal ideals and their powers coprime.
+  reason: Obtain pairwise coprimality after raising all the ideals to the chosen power.
 - atom: ring.crt.intersection
   capability: apply
-  reason: Replace both intersections by products for at least two ideals.
-- atom: ring.crt.ordered
-  capability: read
-  reason: Regroup generator products to commute a common power with a finite product.
+  reason: Replace the intersection of at least two pairwise coprime powers by their product.
 - atom: ring.maximal.existence
   capability: apply
   reason: Identify the ring when no maximal ideal exists.
 - atom: ring.quotient.ring
   capability: read
   reason: Identify reduction modulo zero with the identity.
-- atom: ring.artinian.power-containment
-  capability: apply
-  reason: Explain uniqueness of the maximal ideal over each power.
-- atom: ring.crt.sums
-  capability: apply
-  reason: Expand both groupings into finite sums before reordering their products.
 parts:
 - id: idea
   title: The idea
@@ -99,12 +118,6 @@ techniques:
   span:
   - s3
 - atom: tech.lift-from-a-quotient
-  citation: Lift quotient chains and maximal ideals to ideals over the power.
+  citation: Lift a descending chain to ideals containing the power.
   span:
   - s4
-annotations:
-  quoted:
-  - Pending ring.artinian.finite, ring.artinian.radicals, ring.artinian.nilpotent and the product calculation
-    ring.artinian.maximal-powers (#449), ring.crt.family-product (#436), ring.quotient.chain-conditions
-    and ring.quotient.maximal-power (#435).
-  - Quotient ideal correspondence ring.quotient.ideals (#435) is pending.

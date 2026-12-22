@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* $a_i$ and $b_i$ divide each other in every $R_i$. By [[ring.factors.associates]] write $b=ra$ and $a=sb$. Multiplication is coordinatewise, hence $$b_i=r_i a_i,\qquad a_i=s_i b_i.$$
 
-  *Step 2.* A unit $u$ satisfies $b=ua$. Because $R_i$ is strongly associate, choose $u_i\in R_i^\times$ with $b_i=u_i a_i$. Taking $u=(u_i)_i$ gives $b=ua$, and $$u(u_i^{-1})_i=(1_{R_i})_i$$ in either order, so $u$ is a unit [[ring.local]]. For no factors the unique empty tuple serves as both unit and inverse. $\blacksquare$
+  *Step 2.* A unit $u$ satisfies $b=ua$. Because $R_i$ is strongly associate [[ring.factors.strongly-associate]], choose $u_i\in R_i^\times$ with $b_i=u_i a_i$. Taking $u=(u_i)_i$ gives $b=ua$, and $$u(u_i^{-1})_i=(1_{R_i})_i$$ in either order, so $u$ is a unit [[ring.local]]. For no factors the unique empty tuple serves as both unit and inverse. $\blacksquare$
 source:
   path: library/evidence/artinian-products.md
   original: true
@@ -21,6 +21,9 @@ source:
   last: 18
 references: []
 requires:
+- atom: ring.factors.strongly-associate
+  capability: apply
+  reason: Choose a unit multiplier for each coordinate pair.
 - atom: ring.factors.associates
   capability: read
   reason: Project the two multiplier equations separately.
@@ -64,7 +67,3 @@ techniques:
   citation: Combine units using their coordinate inverses.
   span:
   - s2
-annotations:
-  quoted:
-  - The terminology strongly associate is quoted from ring.factors.strongly-associate (#446), pending
-    integration.

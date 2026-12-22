@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $M=([2])$ is prime in the commutative Artinian ring $\mathbb Z/4$. The four residue classes form a finite ring [[ring.residues.classes]], so by the quoted finite-ring criterion descending chains of ideals become stationary [[ring.chains.conditions]]. By [[ring.ideals.principal]], $M=\{[0],[2]\}$ is proper. The only classes outside $M$ are $[1]$ and $[3]$. Multiplication by $[1]$ fixes both, while $[3]^2=[9]=[1]$. Thus two classes outside $M$ always have product outside $M$, giving primality by [[ring.spec.prime]].
+  *Step 1.* $M=([2])$ is prime in the commutative Artinian ring $\mathbb Z/4$. The four residue classes form a finite ring [[ring.residues.classes]], so by [[ring.chains.finite]] descending chains of ideals become stationary [[ring.chains.conditions]]. By [[ring.ideals.principal]], $M=\{[0],[2]\}$ is proper. The only classes outside $M$ are $[1]$ and $[3]$. Multiplication by $[1]$ fixes both, while $[3]^2=[9]=[1]$. Thus two classes outside $M$ always have product outside $M$, giving primality by [[ring.spec.prime]].
 
   *Step 2.* $M^2=\{0\}\ne M\cap M$. Multiplying principal ideals by [[ring.crt.principal]] gives
   $$M^2=([2]\cdot[2])=([4])=([0]).$$
@@ -21,6 +21,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.chains.finite
+  capability: apply
+  reason: Pass from the four residue classes to stabilisation of descending chains.
 - atom: ring.chains.conditions
   capability: apply
   reason: Prove stationarity by counting the ideals in a finite ring.
@@ -54,6 +57,3 @@ lean:
   scope: Artinianity by finiteness. Checks divisibility by two for all residue products using decide, multiplies
     the principal ideals and proves the intersection equals the nonzero ideal.
 refutes: ring.artinian.false-repeat
-annotations:
-  quoted:
-  - 'A finite ring satisfies DCC by ring.chains.finite from #447.'

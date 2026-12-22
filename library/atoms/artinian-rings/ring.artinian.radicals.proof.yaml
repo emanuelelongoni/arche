@@ -11,14 +11,20 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $J(R)=\operatorname{Nil}(R)$. Since $R$ is commutative and Artinian, [[ring.artinian.primes]] identifies its maximal ideals with its primes. The quoted Jacobson definition and [[ring.spec.radical]] therefore give
+  *Step 1.* $J(R)=\operatorname{Nil}(R)$. Since $R$ is commutative and Artinian, [[ring.artinian.primes]] identifies its maximal ideals with its primes. The definitions [[ring.jacobson]] and [[ring.nilradical]] therefore give
   $$J(R)=\bigcap_{M\text{ maximal}}M=\bigcap_{P\text{ prime}}P=\operatorname{Nil}(R).$$
-  The last equality identifies membership with nilpotence. If $R$ is the zero ring neither family contains an ideal, and both empty intersections are $R$. $\blacksquare$
+  Now [[ring.spec.radical]] identifies membership in this intersection with nilpotence. If $R$ is the zero ring neither family contains an ideal, and both empty intersections are $R$. $\blacksquare$
 source:
   path: library/evidence/artinian-radicals.md
   original: true
 references: []
 requires:
+- atom: ring.nilradical
+  capability: apply
+  reason: Read the prime intersection as the nilradical.
+- atom: ring.jacobson
+  capability: apply
+  reason: Expand the intersection on the maximal side.
 - atom: ring.artinian.primes
   capability: apply
   reason: Replace the maximal ideals indexing the intersection by all primes.
@@ -47,6 +53,3 @@ lean:
   scope: Rewrites Ring.jacobson_eq_sInf_isMaximal and nilradical_eq_sInf by primes. The elementwise equivalence
     follows from mem_nilradical.
 proves: ring.artinian.radicals
-annotations:
-  quoted:
-  - 'The Jacobson radical is the intersection of the maximal ideals, as in ring.jacobson from #445.'

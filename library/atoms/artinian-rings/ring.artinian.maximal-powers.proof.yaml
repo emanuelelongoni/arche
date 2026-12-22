@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $M_1\cdots M_t=J$. Every pair of distinct maximal ideals is coprime by [[ring.artinian.comaximal]]. For $t\ge2$ apply [[ring.crt.intersection]] in the commutative ring. Since the list is exhaustive, the quoted definition of the Jacobson radical gives
+  *Step 1.* $M_1\cdots M_t=J$. Every pair of distinct maximal ideals is coprime by [[ring.artinian.comaximal]]. For $t\ge2$ apply [[ring.crt.intersection]] in the commutative ring. Since the list is exhaustive, the definition of the Jacobson radical [[ring.jacobson]] gives
   $$M_1\cdots M_t=\bigcap_{i=1}^{t}M_i=J.$$
   For $t=1$ the sole factor is also the intersection. For $t=0$ the product is $R$ by [[ring.crt.ordered]], as is the empty intersection.
 
@@ -24,6 +24,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.jacobson
+  capability: apply
+  reason: Identify the full intersection after taking each maximal ideal once.
 - atom: ring.artinian.comaximal
   capability: apply
   reason: Supply pairwise coprimeness for the full list.
@@ -71,6 +74,3 @@ lean:
   scope: For any finite set containing exactly the maximal ideals, applies comaximal, Ideal.prod_eq_iInf_of_pairwise_isCoprime
     and Finset.prod_pow. The given vanishing suffices even without DCC or positivity of the exponent.
 proves: ring.artinian.maximal-powers
-annotations:
-  quoted:
-  - 'The Jacobson radical is the intersection of the maximal ideals, as in ring.jacobson from #445.'

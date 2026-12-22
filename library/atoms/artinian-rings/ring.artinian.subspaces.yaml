@@ -8,7 +8,7 @@ gist: When a maximal ideal kills an ideal, the residue-field subspaces are exact
 body: |-
   Suppose $R$ is a commutative ring with identity, $M$ is maximal [[ring.maximal.definition]] and $I$ is an ideal killed by $M$ [[ring.artinian.annihilator]]. Then $I$ is a vector space [[lin.maps.vector-laws]] over $R/M$ with its usual addition and $(r+M)\cdot a=ra$. Its subspaces are precisely the ideals of $R$ contained in $I$.
 
-  The multiplying elements come from all of $R$. Testing only multipliers in $I$ could admit extra additive subgroups.
+  The multiplying elements come from all of $R$. Testing only multipliers in $I$ can admit extra additive subgroups, as the diagonal in [[ring.chains.internal-example]] shows.
 requires:
 - atom: ring.maximal.definition
   capability: read
@@ -19,11 +19,10 @@ requires:
 - atom: lin.maps.vector-laws
   capability: read
   reason: Read closure under scaling as stability under all residue classes.
+- atom: ring.chains.internal-example
+  capability: read
+  reason: Distinguish ideals of the smaller ring from ambient ideals inside it.
 source:
   path: library/evidence/artinian-dimension.md
   original: true
 references: []
-annotations:
-  quoted:
-  - ring.chains.internal-example (#693) illustrates the distinction using a diagonal in pairs of even residues modulo
-    $4$.

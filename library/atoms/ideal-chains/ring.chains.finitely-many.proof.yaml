@@ -16,8 +16,11 @@ body: |-
 
   *Step 2.* Every finite stage is Noetherian. Assume the assertion for $n$. The ring at stage $n$ has an identity and is Noetherian. Since $X_{n+1}$ commutes with that entire ring, [[ring.chains.hilbert]] applies to give the assertion at $n+1$.
 
-  *Step 3.* The countable polynomial ring over any field fails the ascending chain condition. For a field $K$, [[ring.ideals.field]] leaves just the ideals $0$ and $K$. Thus an ascending chain in $K$ can grow strictly at most once, which gives the quoted field chain condition. In countably many variables [[ring.chains.failure]] gives a different conclusion. In the chain $(X_0)\subsetneq(X_0,X_1)\subsetneq\cdots$, the next variable cannot lie in the preceding ideal by [[ring.chains.separate]], since its index is absent from the generating list. Setting all the earlier variables to zero kills that ideal and leaves the next variable unchanged. $\blacksquare$
+  *Step 3.* The countable polynomial ring over any field fails the ascending chain condition. For a field $K$, [[ring.ideals.field]] leaves just the ideals $0$ and $K$. Thus an ascending chain in $K$ can grow strictly at most once, which gives the field chain condition [[ring.chains.field]]. In countably many variables [[ring.chains.failure]] gives a different conclusion. In the chain $(X_0)\subsetneq(X_0,X_1)\subsetneq\cdots$, the next variable cannot lie in the preceding ideal by [[ring.chains.separate]], since its index is absent from the generating list. Setting all the earlier variables to zero kills that ideal and leaves the next variable unchanged. $\blacksquare$
 requires:
+- atom: ring.chains.field
+  capability: apply
+  reason: Start the induction with the ascending chain condition in the coefficient field.
 - atom: ring.chains.hilbert
   capability: apply
   reason: Repeat the central one-variable construction at the induction step.
@@ -68,6 +71,3 @@ lean:
   scope: The comparison pairs finiteVariables for any unital ring satisfying ACC with fieldACC proved by the first
     nonzero term and chainFailures over any field. Finite polynomial rings are iterated one-variable extensions
     by definition.
-annotations:
-  quoted:
-  - Field chain conditions from ring.chains.field (#447).

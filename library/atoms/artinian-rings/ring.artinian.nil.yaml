@@ -7,7 +7,7 @@ gist: A nil ideal permits a different exponent for each element. Nilpotence impo
 body: |-
   In a ring with identity let $I$ be a two-sided ideal [[ring.split.ideals]]. Call it **nil** when every $a\in I$ is nilpotent [[ring.spec.nil]], so for each $a$ some positive integer $n_a$ satisfies $a^{n_a}=0$.
 
-  In particular the nilradical of a commutative ring is nil. It is the intersection of all prime ideals, and [[ring.spec.radical]] says that every member is nilpotent.
+  In particular the nilradical [[ring.nilradical]] of a commutative ring is nil. It is the intersection of all prime ideals, and [[ring.spec.radical]] says that every member is nilpotent.
 
   For a **nilpotent ideal** [[ring.crt.nilpotent]] its **index of nilpotence** is the least positive $s$ with $I^s=(0)$. By [[ring.crt.nilpotent-test]], this tests every product of $s$ members, which may all be different. For instance the even ideal modulo $4$ has index $2$ since it contains the nonzero class of $2$ but its square vanishes [[ring.artinian.false-repeat.witness]].
 
@@ -17,6 +17,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.nilradical
+  capability: read
+  reason: Recognise the prime intersection as an example of a nil ideal.
 - atom: ring.split.ideals
   capability: read
   reason: Specify the additive and absorption laws for the subset being tested.

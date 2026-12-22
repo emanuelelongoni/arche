@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The integer polynomial ring has exactly two units, while the real polynomial ring has at least three. An isomorphism would have to preserve units, so we first count enough of them to see a difference. The integers are an integral domain [[ring.forced.domain]]. By the quoted polynomial unit criterion [[ring.content.units]] every unit in $\mathbb Z[X]$ is therefore a constant integer unit. The only choices are $1,-1$ by [[grp.foundations.eg-integers-under-multiplication]], and each squares to $1$. In $\mathbb R[X]$ the constant $2$ also has an inverse, the constant $1/2$. Evaluating at zero distinguishes $2$ from both signs.
+  *Step 1.* The integer polynomial ring has exactly two units, while the real polynomial ring has at least three. An isomorphism would have to preserve units, so we first count enough of them to see a difference. The integers are an integral domain [[ring.forced.domain]]. By the polynomial unit criterion [[ring.content.units]] every unit in $\mathbb Z[X]$ is therefore a constant integer unit. The only choices are $1,-1$ by [[grp.foundations.eg-integers-under-multiplication]], and each squares to $1$. In $\mathbb R[X]$ the constant $2$ also has an inverse, the constant $1/2$. Evaluating at zero distinguishes $2$ from both signs.
 
   *Step 2.* No isomorphism exists in either direction. Suppose $f:\mathbb R[X]\to\mathbb Z[X]$ were an isomorphism. By [[ring.maps.units]] the image of $2$ must be a unit. Yet [[ring.forced.map]] gives $f(1)=1$ and $f(-1)=-1$. Thus
   $$f(2)=f(1)\quad\text{or}\quad f(2)=f(-1),$$
@@ -74,6 +74,3 @@ techniques:
   span:
   - s1
   - s2
-annotations:
-  quoted:
-  - The unit criterion over an integral domain is proved in ring.content.units.proof (#683).

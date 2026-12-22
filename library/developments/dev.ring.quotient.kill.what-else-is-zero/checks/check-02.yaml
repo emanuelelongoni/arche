@@ -1,0 +1,29 @@
+id: dev.ring.quotient.kill.what-else-is-zero.check-02
+development: dev.ring.quotient.kill.what-else-is-zero
+about:
+  atom: ring.ideals.kernel
+capability: apply
+form: choice
+question: |-
+  Let $f : R \to S$ be a ring map, where $R$ and $S$ need not be commutative. Let $a, b \in R$ with $f(a) = 0$ and $f(b) = 0$, and let $r, s$ be any elements of $R$. Which of these elements does $f$ send to $0$, whatever the rings, the map and the elements are? Choose every one.
+choice:
+  multiple: true
+  options:
+  - '$ra - bs$'
+  - '$ras$'
+  - '$a + r$'
+  - '$ar - ra$'
+  - '$rs - sr$'
+  answer: [0, 1, 3]
+explanation: |-
+  The kernel absorbs products on both sides and is closed under differences. So it contains $ra$ and $bs$, and their difference $ra - bs$. It contains $ra$, and therefore $(ra)s$. It contains $ar$ and $ra$, and therefore $ar - ra$, although $ar$ and $ra$ may be different.
+
+  The third can fail. We have $f(a + r) = f(a) + f(r) = f(r)$, and this need not be $0$. Take the identity map of $\mathbb{Z}$, with $a = b = 0$ and $r = 1$.
+
+  The fifth can fail, because neither of its factors has to be in the kernel. Take the identity map of the ring of $2 \times 2$ integer matrices, with $a = b = 0$ and
+  $$r = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}, \qquad s = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} .$$
+  Then $rs = r$ and $sr = 0$, so $rs - sr = r \neq 0$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established: for all rings R and S (not assumed commutative), every ring homomorphism f from R to S and all a, b, r, s with f a = 0 and f b = 0, f sends r*a - b*s, r*a*s and a*r - r*a to 0; and there are such data with f (a + r) ≠ 0 (the identity of ℤ) and such data with f (r*s - s*r) ≠ 0 (the identity of the 2 × 2 integer matrices)."

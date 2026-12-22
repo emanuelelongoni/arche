@@ -1,0 +1,36 @@
+id: dev.ring.quotient.kill.what-else-is-zero.check-05
+development: dev.ring.quotient.kill.what-else-is-zero
+about:
+  atom: ring.split.ideals
+capability: recognise
+form: choice
+question: |-
+  Which of these subsets can be the set of all elements that a ring map sends to $0$? In each case the map is defined on the ring named first, and it may go to any ring. Here $M_2(\mathbb{Z})$ is the ring of $2 \times 2$ integer matrices. Choose every one that can.
+choice:
+  multiple: true
+  options:
+  - 'In $\mathbb{Z}$: the empty set'
+  - 'In $\mathbb{Z}$: the integers that are divisible by $4$ or by $6$'
+  - 'In $\mathbb{Q}$: the set $\mathbb{Z}$ of integers'
+  - 'In $M_2(\mathbb{Z})$: the matrices whose first column is zero'
+  - 'In $M_2(\mathbb{Z})$: the matrices whose four entries are all even'
+  - 'In $\mathbb{Z}$: the set $\lbrace 0 \rbrace$'
+  answer: [4, 5]
+explanation: |-
+  A subset can be the kernel of a ring map exactly when it is a two-sided ideal.
+
+  The empty set is not one, since every ring map sends $0$ to $0$.
+
+  The integers divisible by $4$ or by $6$ are closed under multiplication by any integer, but not under addition: $4 + 6 = 10$ is divisible by neither.
+
+  The integers are a subgroup of $\mathbb{Q}$ under addition, but they do not absorb: $\tfrac12 \cdot 1 \notin \mathbb{Z}$.
+
+  The matrices whose first column is zero absorb on the left and not on the right, as the witness in this section shows.
+
+  The matrices with even entries are closed under sums and negatives. If $A$ has even entries and $B$ is any integer matrix, then each entry of $AB$ and of $BA$ is a sum of products in which one factor is an entry of $A$, so it is even. This is a two-sided ideal $I$, and it is the kernel of the projection $M_2(\mathbb{Z}) \to M_2(\mathbb{Z})/I$.
+
+  The set $\lbrace 0 \rbrace$ is the kernel of the identity map of $\mathbb{Z}$.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established: for each of the first four subsets there is no ring S with a ring homomorphism from the named ring to S whose zero set is that subset; for the matrices with all entries even and for {0} in ℤ there are a ring S and a ring homomorphism whose zero set is exactly the subset."

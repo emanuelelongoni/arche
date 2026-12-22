@@ -1,0 +1,31 @@
+id: dev.ring.quotient.kill.what-else-is-zero.check-06
+development: dev.ring.quotient.kill.what-else-is-zero
+about:
+  atom: ring.ideals.principal
+capability: apply
+form: table
+question: |-
+  In the ring $R = \mathbb{Z}/12$ declare one element $a$ to be zero. For each $a$, count the elements of $R$ that must become zero, the element $0$ included, and the elements of the quotient ring $R/(a)$.
+table:
+  columns: ['Elements that must become zero', 'Elements of $R/(a)$']
+  rows:
+  - label: '$a = 6$'
+    answers: [2, 6]
+  - label: '$a = 8$'
+    answers: [3, 4]
+  - label: '$a = 5$'
+    answers: [12, 1]
+  - label: '$a = 0$'
+    answers: [1, 12]
+explanation: |-
+  The elements that must become zero are those of the ideal $(a)$. The ring $\mathbb{Z}/12$ is commutative, so these are the multiples of $a$. The quotient has $12 / |(a)|$ elements, by the theorem on the order of a quotient group.
+
+  The multiples of $6$ in $\mathbb{Z}/12$ are $0$ and $6$. The multiples of $8$ are $0$, $8$ and $16 = 4$, and then $24 = 0$ again. So making $8$ zero makes $4$ zero too.
+
+  The element $5$ is a unit, since $5 \cdot 5 = 25 = 1$. So every element is a multiple of $5$, and the quotient is the zero ring.
+
+  The only multiple of $0$ is $0$. Nothing new becomes zero, and the quotient has the same $12$ elements.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established, in ZMod 12 for a = 6, 8, 5, 0: the elements x such that f x = 0 for every ring S and every ring homomorphism f from ZMod 12 to S with f a = 0 are exactly those of Ideal.span {a}; this ideal has 2, 3, 12, 1 elements and the quotient by it has 6, 4, 1, 12 elements respectively."

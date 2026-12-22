@@ -1,0 +1,27 @@
+id: dev.ring.quotient.kill.what-else-is-zero.check-04
+development: dev.ring.quotient.kill.what-else-is-zero
+about:
+  atom: ring.quotient.ring.proof
+  step: s3
+capability: reconstruct
+form: blanks
+question: |-
+  Let $I$ be a subgroup of the additive group of a ring $R$. Say that $I$ *absorbs on the left* if $ri \in I$ for all $r \in R$ and $i \in I$, and that it *absorbs on the right* if $ir \in I$ for all such $r$ and $i$. Let $a - b \in I$ and $c - d \in I$, so that $a$ and $b$ name one coset, and $c$ and $d$ name one coset. Complete the argument about the products $ac$ and $bd$.
+blanks:
+  text: |-
+    Write $ac - bd = (a - b)c + b(c - d)$. The summand $(a - b)c$ is certain to lie in $I$ if $I$ absorbs on {{1}}. The summand $b(c - d)$ is certain to lie in $I$ if $I$ absorbs on {{2}}. If all we know of $I$ is that it is a left ideal, then the coset of a product is certain to stay the same when we change the name of {{3}}.
+  items:
+  - options: ['the left', 'the right']
+    answer: 1
+  - options: ['the left', 'the right']
+    answer: 0
+  - options: ['the first factor only', 'the second factor only', 'either factor', 'neither factor']
+    answer: 1
+explanation: |-
+  In $(a - b)c$ the element $a - b$ of $I$ is multiplied by $c$ from the right, so this summand needs absorption on the right. In $b(c - d)$ the element $c - d$ of $I$ is multiplied by $b$ from the left, so this one needs absorption on the left.
+
+  A left ideal absorbs on the left. If the name of the second factor is changed from $c$ to $d$, the product changes by $ac - ad = a(c - d)$, which lies in the left ideal. If the name of the first factor is changed from $a$ to $b$, the product changes by $ac - bc = (a - b)c$. For this we would need absorption on the right, and a left ideal need not have it. The matrices whose first column is zero are an example, and they are looked at in section 5.
+lean:
+  status: uncertified
+  reason: no certificate has been written
+  scope: "To be established, for additive subgroups I of an arbitrary ring: if I absorbs on the right then (a - b)*c ∈ I whenever a - b ∈ I, and a left ideal exists for which this fails; if I absorbs on the left then b*(c - d) ∈ I whenever c - d ∈ I, and a right ideal exists for which this fails; for every left ideal L, a*c - a*d ∈ L whenever c - d ∈ L, and there are a left ideal L and elements with a - b ∈ L and a*c - b*c ∉ L."

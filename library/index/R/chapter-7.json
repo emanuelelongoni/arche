@@ -82,11 +82,11 @@
         183
       ],
       "about": "An ideal I is called Artinian or Noetherian when the ideals of R inside I satisfy the condition; the whole ring is the case I = R.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.chains.relative",
         "ring.chains.conditions"
-      ],
-      "gap": "Held for the whole ring only, not for the ideals of R inside a given ideal."
+      ]
     },
     {
       "ticket": 447,
@@ -99,15 +99,18 @@
       "about": "The integers are Noetherian and not Artinian.",
       "status": "exact",
       "atoms": [
+        "ring.chains.integer-pattern",
+        "ring.chains.integer-pattern.proof",
         "ring.chains.integer-acc",
+        "ring.chains.integer-acc.proof",
         "grp.order.eg-chain-conditions-in-groups"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "ring.chains.integer-acc",
-          "grp.order.eg-chain-conditions-in-groups"
-        ]
+          "ring.chains.integer-pattern.proof"
+        ],
+        "note": "The added proof compares positive generators, treating an initial stretch of zero ideals separately and taking the smallest generator encountered. The inherited proof instead generates the union. Both routes give ACC. Include the strict descent by powers of two."
       }
     },
     {
@@ -119,12 +122,16 @@
         184
       ],
       "about": "The polynomials in one variable over a field are Noetherian and not Artinian.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.chains.polynomial",
+        "ring.chains.polynomial.proof",
+        "ring.chains.strict-powers",
+        "ring.chains.strict-powers.proof",
+        "ring.ideals.polynomial-pid",
         "ring.chains.reverse",
         "ring.euclid.generator"
-      ],
-      "gap": "The ascending condition would follow from principal ideals, which are not written for polynomials; the descending chain of powers of x is missing."
+      ]
     },
     {
       "ticket": 447,
@@ -137,7 +144,10 @@
       "about": "The polynomials in infinitely many variables over a field satisfy neither condition.",
       "status": "exact",
       "atoms": [
-        "ring.chains.failure"
+        "ring.chains.failure",
+        "ring.chains.failure.proof",
+        "ring.chains.separate",
+        "ring.chains.separate.proof"
       ]
     },
     {
@@ -149,11 +159,19 @@
         184
       ],
       "about": "A finite ring satisfies both chain conditions.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A finite ring satisfies both chain conditions.",
+      "status": "exact",
+      "atoms": [
+        "ring.chains.finite",
+        "ring.chains.finite.proof",
+        "ring.chains.finite-ideals",
+        "ring.chains.finite-ideals.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.chains.finite.proof"
+        ],
+        "note": "Use the finite collection of subsets and the maximal and minimal conditions, as in the exercise answer."
       }
     },
     {
@@ -165,11 +183,20 @@
         184
       ],
       "about": "A field satisfies both chain conditions.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A field satisfies both chain conditions.",
+      "status": "exact",
+      "atoms": [
+        "ring.chains.field",
+        "ring.chains.field.proof",
+        "ring.chains.finite-ideals",
+        "ring.chains.finite-ideals.proof",
+        "ring.ideals.field"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.chains.field.proof"
+        ],
+        "note": "The field has two ideals, so finiteness of the ideal family applies even over an infinite field."
       }
     },
     {
@@ -181,13 +208,24 @@
         184
       ],
       "about": "Which combinations of the two conditions occur, and the history of the theorem that the descending one implies the ascending one.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.chains.conditions",
-        "ring.chains.failure",
+        "ring.chains.patterns",
+        "ring.chains.patterns.proof",
+        "ring.chains.hopkins",
+        "ring.chains.rank-example",
         "grp.order.false-acc-implies-dcc"
       ],
-      "gap": "Single examples exist, but not the comparison for rings nor the remark on the missing fourth case."
+      "print": {
+        "where": "claim",
+        "fault": "false",
+        "note": "“Any Artinian ring R is Noetherian” fails for the two-sided ideals specified on PDF 43 and 183. The endomorphism ring in dimension ℵ_ω gives the fourth case. Keep one side throughout or require commutativity. The historical note credits Akizuki for commutative rings and Hopkins and Levitzki for the later generalisation. The latter uses one side throughout.",
+        "corrected": [
+          "ring.chains.hopkins",
+          "ring.chains.rank-example",
+          "ring.chains.rank-example.proof"
+        ]
+      }
     },
     {
       "ticket": 447,
@@ -198,15 +236,30 @@
         184
       ],
       "about": "Quoted without proof: Artinian rings are Noetherian.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Quoted without proof: Artinian rings are Noetherian.",
+      "status": "exact",
+      "atoms": [
+        "ring.chains.hopkins",
+        "ring.chains.false-two-sided",
+        "ring.chains.false-two-sided.witness",
+        "ring.chains.rank-example",
+        "ring.chains.rank-example.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "With the definitions of this chapter, which use two-sided ideals, the claim for arbitrary rings is false. For a vector space of dimension aleph\\_omega the two-sided ideals of its endomorphism ring are the maps of rank below a given cardinal; they are well ordered by inclusion, so descending chains stop, while the maps of rank below aleph\\_0, aleph\\_1, aleph\\_2 and so on ascend forever. The theorem is true for left (or right) ideals of any ring with identity, and for commutative rings."
+        "where": "claim",
+        "fault": "false",
+        "note": "“Any Artinian ring R is Noetherian” fails for the two-sided ideals specified on PDF 43 and 183. The endomorphism ring in dimension ℵ_ω gives the fourth case. Keep one side throughout or require commutativity.",
+        "corrected": [
+          "ring.chains.hopkins",
+          "ring.chains.rank-example",
+          "ring.chains.rank-example.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.chains.hopkins"
+        ],
+        "note": "Quoted for left ideals and for right ideals separately. The commutative case follows because the ideals agree. The two-sided counterexample and its rank proof are supplied here."
       }
     },
     {
@@ -232,15 +285,18 @@
         185
       ],
       "about": "The descending condition is equivalent to every nonempty collection of ideals having a minimal member.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.chains.minimal",
+        "ring.chains.minimal.proof",
         "grp.order.acc-iff-maximal-condition"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.order.acc-iff-maximal-condition"
-        ]
+          "ring.chains.minimal.proof"
+        ],
+        "note": "Choose a strictly smaller member at each stage in the absence of a minimal member. In the converse use a minimal member of the range."
       }
     },
     {
@@ -255,14 +311,15 @@
       "status": "exact",
       "atoms": [
         "ring.chains.maximal",
+        "ring.chains.maximal.proof",
         "grp.order.acc-iff-maximal-condition"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.chains.maximal",
-          "grp.order.acc-iff-maximal-condition"
-        ]
+          "ring.chains.maximal.proof"
+        ],
+        "note": "Write out the dual argument using the nonempty range of the ascending sequence."
       }
     },
     {
@@ -277,16 +334,20 @@
       "status": "exact",
       "atoms": [
         "ring.chains.finish",
+        "ring.chains.finish.proof",
         "ring.chains.reverse",
-        "ring.chains.capture"
+        "ring.chains.reverse.proof",
+        "ring.chains.capture",
+        "ring.chains.capture.proof"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.chains.finish",
-          "ring.chains.reverse",
-          "ring.chains.capture"
-        ]
+          "ring.chains.finish.proof",
+          "ring.chains.reverse.proof",
+          "ring.chains.capture.proof"
+        ],
+        "note": "Start the list with zero. Each missing element makes a strict enlargement. Conversely the finitely many generators of the union fit into a single stage."
       }
     },
     {
@@ -329,11 +390,17 @@
       "about": "Every principal ideal domain is Noetherian.",
       "status": "stronger",
       "atoms": [
-        "ring.chains.reverse",
-        "ring.chains.capture"
+        "ring.chains.pid",
+        "ring.chains.pid.proof",
+        "ring.chains.capture",
+        "ring.chains.reverse"
       ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.chains.pid.proof"
+        ],
+        "note": "Use the single generator of the union, as in the answer to the corresponding exercise. Also classify DCC by testing nonzero nonunits."
       }
     },
     {
@@ -746,16 +813,26 @@
         195
       ],
       "about": "Prove both chain conditions for fields and for finite rings.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Prove both chain conditions for fields and for finite rings.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.chains.finite-and-field",
+        "x.ring.chains.finite-and-field.solution",
+        "ring.chains.finite",
+        "ring.chains.finite.proof",
+        "ring.chains.field",
+        "ring.chains.field.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           195,
           195
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.chains.finite-and-field.solution"
+        ],
+        "note": "Use the finite subset bound and the field ideal classification."
       }
     },
     {
@@ -767,20 +844,33 @@
         195
       ],
       "about": "Prove that polynomials in one variable over a field are Noetherian and not Artinian.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Prove that polynomials in one variable over a field are Noetherian and not Artinian.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.chains.polynomial",
+        "x.ring.chains.polynomial.solution",
+        "ring.chains.polynomial",
+        "ring.chains.polynomial.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "\"Only finitely many proper divisors\" holds up to unit factors and for a nonzero polynomial; with those provisos the chain argument is right."
+        "where": "answer",
+        "fault": "false",
+        "note": "“Only finitely many proper divisors” fails literally. On PDF 34 proper excludes associates of the dividend. Over the rationals each nonzero scalar multiple of X properly divides X², and every positive power of X divides zero. Count divisor classes of a fixed nonzero term.",
+        "corrected": [
+          "ring.chains.polynomial.proof",
+          "x.ring.chains.polynomial.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           195,
           195
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.chains.polynomial.solution"
+        ],
+        "note": "Count divisor classes of a fixed nonzero polynomial in one stage. Begin after any zero terms or finish immediately if every term is zero. Use powers of X for descent."
       }
     },
     {
@@ -795,8 +885,11 @@
       "status": "exact",
       "atoms": [
         "x.ring.chains.variables",
+        "x.ring.chains.variables.solution",
         "ring.chains.failure",
-        "ring.chains.separate"
+        "ring.chains.failure.proof",
+        "ring.chains.separate",
+        "ring.chains.separate.proof"
       ],
       "task": "set",
       "answer": {
@@ -806,10 +899,9 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.chains.variables",
-          "ring.chains.failure",
-          "ring.chains.separate"
-        ]
+          "x.ring.chains.variables.solution"
+        ],
+        "note": "Index from zero. Evaluate the omitted variable at 1 and all others at zero to prove strictness of both chains. Retain the additional conclusion about the ascending union."
       },
       "record": "R.x7.3"
     },
@@ -822,16 +914,22 @@
         195
       ],
       "about": "The ring of continuous real functions satisfies neither chain condition.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The ring of continuous real functions satisfies neither chain condition.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.chains.functions",
+        "x.ring.chains.functions.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           195,
           195
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.chains.functions.solution"
+        ],
+        "note": "Use the printed closed half-lines and exhibit continuous positive parts to distinguish successive ideals."
       }
     },
     {
@@ -845,11 +943,17 @@
       "about": "Prove that a principal ideal domain is Noetherian; must it be Artinian?",
       "status": "stronger",
       "atoms": [
+        "x.ring.chains.pid",
+        "x.ring.chains.pid.solution",
+        "ring.chains.pid",
+        "ring.chains.pid.proof",
+        "ring.chains.integer-pattern",
+        "ring.chains.integer-pattern.proof",
         "ring.chains.capture",
         "ring.chains.reverse",
         "grp.order.eg-chain-conditions-in-groups"
       ],
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           195,
@@ -857,10 +961,9 @@
         ],
         "compare": "same",
         "atoms": [
-          "ring.chains.capture",
-          "ring.chains.reverse",
-          "grp.order.eg-chain-conditions-in-groups"
-        ]
+          "x.ring.chains.pid.solution"
+        ],
+        "note": "Use the generator of the ascending union. The integers answer the second question. Add the field characterisation."
       }
     },
     {

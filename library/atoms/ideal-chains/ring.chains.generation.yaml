@@ -2,7 +2,10 @@ id: ring.chains.generation
 kind: definition
 cluster: ideal-chains
 status: draft
-body: An ideal I is finitely generated if I = (S) for a finite set S of elements of R.
+body: |-
+  In a ring $R$ with identity, a two-sided ideal $I$ is **finitely generated** if $I=(S)$ for a finite set $S$ of elements of $R$. The span [[ring.chains.span]] is the least two-sided ideal containing $S$. The empty set generates the zero ideal because that ideal contains the empty set and lies in every ideal.
+
+  For example, $(6,10)=(2)$ in $\mathbb Z$. Both generators are even, so their span lies in $(2)$. Conversely $2=2\cdot6-10$ belongs to the span by absorption and subtraction [[ring.split.ideals]], so the span contains $(2)$.
 source:
   path: library/sources/R.p183-186.chains.json
   part: generation
@@ -12,3 +15,8 @@ requires:
 - atom: ring.chains.span
   capability: read
   reason: Use the least two-sided ideal containing the list.
+- atom: ring.split.ideals
+  capability: read
+  reason: Use subtraction and absorption to produce the smaller generator.
+title: Finite generation of a two-sided ideal
+gist: A finite list generates an ideal if the ideal contains the list and no smaller ideal contains it.

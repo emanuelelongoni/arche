@@ -1,0 +1,56 @@
+id: x.ring.chains.pid.solution
+kind: solution
+cluster: ideal-chains
+status: draft
+title: The field exception among principal ideal domains
+gist: A principal ideal domain always satisfies ACC, and the integers show that DCC can fail.
+body: |-
+  *The answer*
+
+  Every principal ideal domain is Noetherian. It is Artinian exactly when it is a field, so the integers give a negative answer in general.
+
+  *The argument*
+
+  *Step 1.* ACC always holds, and DCC holds exactly in the field case. Apply [[ring.chains.pid]] to the given principal ideal domain. An ascending union has a generator in some stage, so that stage already equals the union. In the descending test, the powers of any nonzero nonunit would strictly decrease as ideals. Thus the absence of such an element is essential.
+
+  *Step 2.* The integers are a principal ideal domain without DCC. They form a principal ideal domain by [[ring.chains.integers]]. By [[ring.chains.integer-pattern]], $(2)\supsetneq(4)\supsetneq(8)\supsetneq\cdots$ never stabilises, giving the required exception. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.pid
+  capability: apply
+  reason: Apply both principal ideal conclusions.
+- atom: ring.chains.integers
+  capability: apply
+  reason: Check the example is principal.
+- atom: ring.chains.integer-pattern
+  capability: apply
+  reason: Use the two integer chains to settle the question.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: apply
+  title: Use the principal generator
+  output: ACC always holds, and DCC holds exactly in the field case.
+- id: example
+  title: Test the integers
+  output: The integers are a principal ideal domain without DCC.
+  after:
+  - apply
+hypotheses:
+- hypothesis: The given ring is a principal ideal domain.
+  used_in:
+  - apply
+- hypothesis: The example is the integer ring.
+  used_in:
+  - example
+lean:
+  path: lean/Arche/Lessons/Rings/ChainExamples.lean
+  declaration: Arche.ChainExamples.principal
+  scope: Combines the principal ideal equivalence with the integer example.
+solves: x.ring.chains.pid

@@ -1,0 +1,30 @@
+id: x.ring.chains.pid
+kind: problem
+cluster: ideal-chains
+status: draft
+title: What follows from principality?
+gist: Determine the ascending and descending behaviour of ideals in a principal ideal domain.
+body: |-
+  Prove that a principal ideal domain [[ring.euclid.generator]] is Noetherian. Must it be Artinian [[ring.chains.conditions]]? Give an example deciding the general question and determine when it is Artinian.
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.generator
+  capability: read
+  reason: Read the requirement on every ideal.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Separate ACC from DCC.
+exercises:
+- atom: ring.chains.union
+  capability: apply
+- atom: ring.chains.capture
+  capability: apply
+- atom: ring.chains.strict-powers
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

@@ -1,0 +1,28 @@
+id: ring.chains.hopkins
+kind: statement
+cluster: ideal-chains
+status: draft
+title: The Akizuki–Hopkins–Levitzki theorem
+gist: For a ring with identity, DCC on left ideals implies ACC on left ideals, and likewise on the right.
+body: |-
+  For a ring $R$ with identity we quote the **Akizuki–Hopkins–Levitzki theorem**. Use the chain conditions [[ring.chains.conditions]] on the indicated family of one-sided ideals [[ring.split.ideals]].
+
+  * If the left ideals satisfy DCC, the left ideals satisfy ACC.
+  * If the right ideals satisfy DCC, the right ideals satisfy ACC.
+
+  In a commutative ring left, right and two-sided ideals agree because $ra=ar$. Thus every commutative Artinian ring with identity is Noetherian. In a noncommutative ring the one-sided hypothesis must also test any ideals of that side which fail absorption on the other side.
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Apply eventual constancy to a fixed side throughout.
+- atom: ring.split.ideals
+  capability: read
+  reason: Distinguish the three ideal families and identify them in the commutative case.
+annotations:
+  quoted:
+  - Akizuki–Hopkins–Levitzki for left ideals of rings with identity and its right-sided form. Quoted without
+    proof.

@@ -1,0 +1,27 @@
+id: ring.chains.relative
+kind: definition
+cluster: ideal-chains
+status: draft
+title: Chain conditions inside an ideal
+gist: An ideal is Artinian or Noetherian according to the descending or ascending condition on ambient ideals
+  contained in it.
+body: |-
+  Let $I$ be a two-sided ideal [[ring.split.ideals]] of a ring $R$ with identity. Consider
+  $$\mathcal F_I=\{J:J\text{ is a two-sided ideal of }R,\ J\subseteq I\}.$$
+  This family contains $(0)$ and $I$. Call $I$ **Artinian** when $\mathcal F_I$ satisfies DCC and **Noetherian** when it satisfies ACC [[ring.chains.conditions]]. Absorption for $J$ uses every multiplier of $R$, even those outside $I$. For $I=R$ the family contains all ideals and gives the ring conditions.
+
+  For example, in $\mathbb Z$ take $I=2\mathbb Z$. The ideals $(2)\supsetneq(4)\supsetneq(8)\supsetneq\cdots$ all lie in $I$. Each power of $2$ divides the next, but the next cannot divide a smaller positive number, so each inclusion is strict by [[ring.chains.multiples]]. Thus $I$ is not Artinian.
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Require absorption by the full ambient ring.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Apply the sequence tests only inside the specified family.
+- atom: ring.chains.multiples
+  capability: apply
+  reason: Check the strict inclusions inside the even integers.

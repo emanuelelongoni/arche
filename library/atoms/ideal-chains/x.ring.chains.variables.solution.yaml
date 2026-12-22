@@ -2,11 +2,22 @@ id: x.ring.chains.variables.solution
 kind: solution
 cluster: ideal-chains
 status: draft
-body: Detect a missing variable by sending it to 1 and every other variable to zero. The kernel contains
-  the ideal of the others but misses this one. In the increasing sequence of initial segments the
-  next variable escapes the old ideal. In the decreasing sequence of tails the removed variable escapes
-  the new one. Neither sequence settles. As a return, the ascending union cannot be finitely generated.
-  Any such generators would fit in a common stage, forcing stabilisation.
+body: |-
+  *The answer*
+
+  Neither chain condition holds. The point is to make the change of generators detectable by evaluation, even when the remaining list is infinite.
+
+  *The argument*
+
+  *Step 1.* Detect a missing variable by sending it to $1$ and every other variable to zero. The kernel contains the ideal of the others but misses this one, as [[ring.chains.separate]] proves for every omitted index over the given field.
+
+  *Step 2.* In the increasing sequence of initial segments the next variable escapes the old ideal. With $A_n=(X_0,\ldots,X_n)$, the difference $A_{n+1}\setminus A_n$ contains $X_{n+1}$.
+
+  *Step 3.* In the decreasing sequence of tails the removed variable escapes the new one. With $B_n=(X_n,X_{n+1},\ldots)$, the difference $B_n\setminus B_{n+1}$ contains $X_n$.
+
+  *Step 4.* Neither sequence settles. These are precisely the two failures of [[ring.chains.failure]], since the field and the countably infinite variable set meet its hypotheses.
+
+  *Step 5.* As a return, the ascending union cannot be finitely generated [[ring.chains.unfinished]]. Any such generators would fit in a common stage, forcing stabilisation by [[ring.chains.capture]] and contradicting strict ascent. $\blacksquare$
 source:
   path: library/sources/R.x7.3.json
   part: variables.solution
@@ -22,6 +33,18 @@ requires:
 - atom: ring.chains.unfinished.proof
   capability: apply
   reason: For the optional return exclude even finite lists of arbitrary polynomials.
+- atom: ring.chains.separate
+  capability: apply
+  reason: Separate each omitted index over this field.
+- atom: ring.chains.failure
+  capability: apply
+  reason: Apply the two sequences of strict inclusions.
+- atom: ring.chains.unfinished
+  capability: apply
+  reason: Read off the consequence for the union of the initial spans.
+- atom: ring.chains.capture
+  capability: apply
+  reason: Show why finite generators would stop this ascent.
 solves: x.ring.chains.variables
 lean:
   path: lean/Arche/Lessons/Rings/IdealChains.lean
@@ -31,20 +54,52 @@ lean:
 steps:
 - id: separate
   output: A missing variable escapes the selected ideal.
+  title: Detect a missing variable
 - id: ascend
-  output: Initial segments grow strictly.
+  output: The initial spans grow strictly.
   after:
   - separate
+  title: Build the ascending chain
 - id: descend
-  output: Tails shrink strictly.
+  output: The tail spans shrink strictly.
   after:
   - separate
+  title: Build the descending chain
 - id: fail
   output: Neither chain condition holds.
   after:
   - ascend
   - descend
+  title: Conclude both failures
 - id: return
   output: The ascending union has no finite generating set.
   after:
   - ascend
+  title: Check the union
+title: Use two chains of variable ideals
+gist: Adding successive variables defeats ACC, and removing successive variables defeats DCC.
+hypotheses:
+- hypothesis: The coefficients form a field.
+  used_in:
+  - separate
+  - fail
+- hypothesis: The variables are indexed by all natural numbers.
+  used_in:
+  - ascend
+  - descend
+  - fail
+  - return
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+techniques:
+- atom: tech.strictly-increasing-union
+  span:
+  - return
+  citation: The same finite list argument works for ideal generators in a strict union.
+- atom: tech.finitely-many-elements-lie-in-one-member
+  span:
+  - return
+  citation: A finite list would fit at one stage of the initial spans.

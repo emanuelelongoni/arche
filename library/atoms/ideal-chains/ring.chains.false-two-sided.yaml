@@ -1,0 +1,19 @@
+id: ring.chains.false-two-sided
+kind: refuted-claim
+cluster: ideal-chains
+status: draft
+title: Does DCC on two-sided ideals force ACC?
+gist: A ring with identity satisfying DCC on its two-sided ideals need not satisfy ACC on them.
+body: |-
+  Suppose $R$ has an identity and is Artinian in the sense of [[ring.chains.conditions]]. Must $R$ be Noetherian when both conditions are tested on two-sided ideals [[ring.split.ideals]]?
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Compare the two stabilisation tests in the same ring.
+- atom: ring.split.ideals
+  capability: read
+  reason: Restrict both tests to ideals absorbing on both sides.

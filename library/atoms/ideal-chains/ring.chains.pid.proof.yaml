@@ -1,0 +1,95 @@
+id: ring.chains.pid.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: One generator fixes the ascending tail
+gist: A generator of the union occurs in a single stage. A nonzero nonunit would give an infinite strict descent.
+body: |-
+  *The idea*
+
+  An ascending sequence may present a different generator at every stage, but the union also has a generator. Once that single element has appeared, its multiples fill the union. In a descending sequence, powers of a nonunit instead give a fresh obstruction to equality at every stage.
+
+  *The argument*
+
+  *Step 1.* The union $U$ is $(a)$ for an element $a$ in some stage $I_N$. Let $I_0\subseteq I_1\subseteq\cdots$ be an ascending sequence. Its union is an ideal by [[ring.chains.union]]. The principal ideal domain hypothesis [[ring.euclid.generator]] gives $U=(a)$, so $a\in U$ belongs to some $I_N$. If $U=(0)$ we can take $a=0$ and $N=0$.
+
+  *Step 2.* $D$ is Noetherian. Since $I_N$ contains $a$, it contains all multiples of $a$ by [[ring.ideals.principal]]. Consequently for $m\ge N$,
+  $$U=(a)\subseteq I_N\subseteq I_m\subseteq U.$$
+  This proves the required eventual equality [[ring.chains.conditions]].
+
+  *Step 3.* If $D$ is Artinian then it is a field. Take any $a\ne0$ in $D$. A nonunit would contradict DCC by [[ring.chains.strict-powers]], since $D$ is a domain. Thus every such element is invertible, which makes the commutative nonzero ring a field by [[ring.witt.field]].
+
+  *Step 4.* Conversely a field is Artinian. If $D$ is a field, [[ring.chains.field]] gives both chain conditions and in particular DCC. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.union
+  capability: apply
+  reason: Treat the union as an ideal before choosing its generator.
+- atom: ring.euclid.generator
+  capability: read
+  reason: Use principality on the union itself.
+- atom: ring.ideals.principal
+  capability: apply
+  reason: Put all multiples of the union generator in its stage.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Conclude ACC for the arbitrary sequence.
+- atom: ring.chains.strict-powers
+  capability: apply
+  reason: Exclude nonzero nonunits under DCC.
+- atom: ring.witt.field
+  capability: read
+  reason: Conclude the field condition from inverses.
+- atom: ring.chains.field
+  capability: apply
+  reason: Obtain DCC in the converse direction.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: union
+  title: Take a generator of the union
+  output: The union $U$ is $(a)$ for an element $a$ in some stage $I_N$.
+- id: tail
+  title: Trap all later terms
+  output: $D$ is Noetherian.
+  after:
+  - union
+- id: necessary
+  title: Test nonzero elements
+  output: If $D$ is Artinian then it is a field.
+- id: sufficient
+  title: Use the field case
+  output: Conversely a field is Artinian.
+hypotheses:
+- hypothesis: $D$ is a principal ideal domain.
+  used_in:
+  - union
+  - tail
+  - necessary
+- hypothesis: The sequence ascends.
+  used_in:
+  - union
+  - tail
+- hypothesis: $D$ is Artinian for necessity.
+  used_in:
+  - necessary
+- hypothesis: $D$ is a field for sufficiency.
+  used_in:
+  - sufficient
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalChains.lean
+  declaration: Arche.PrincipalChains.pid
+  scope: Uses a generator of gather, then notDCC for nonunits and field for sufficiency.
+proves: ring.chains.pid
+techniques:
+- atom: tech.finitely-many-elements-lie-in-one-member
+  span:
+  - union
+  - tail
+  citation: A single generator suffices to trap the entire union.

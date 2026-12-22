@@ -2,9 +2,10 @@ id: ring.chains.conditions
 kind: definition
 cluster: ideal-chains
 status: draft
-body: For a ring with identity, ACC means that for every ascending sequence of two-sided ideals there
-  is an index n with Iₘ = Iₙ for every m ≥ n. DCC uses descending sequences. Call the ring Noetherian
-  for ACC and Artinian for DCC. Repetitions are permitted.
+body: |-
+  For a ring with identity, ACC means that for every ascending sequence of two-sided ideals [[ring.split.ideals]] there is an index $n$ with $I_m=I_n$ for every $m\ge n$. DCC uses descending sequences. Call the ring **Noetherian** for ACC and **Artinian** for DCC. Repetitions are permitted.
+
+  More generally, order any nonempty family of such ideals by inclusion as in [[grp.order.chain-conditions]]. ACC tests all sequences $I_0\subseteq I_1\subseteq\cdots$ in the family. DCC tests all sequences $I_0\supseteq I_1\supseteq\cdots$ in it. For instance, within $\{(0),R\}$ a chain can change strictly at most once in either direction, so the family satisfies both conditions. This does not decide the conditions on all ideals.
 source:
   path: library/sources/R.p183-186.chains.json
   part: conditions
@@ -19,3 +20,6 @@ relations:
 - relation: specialises
   target: grp.order.chain-conditions
   reason: Use the eventual constancy formulation for ideals under inclusion.
+title: Ascending and descending conditions on ideals
+gist: A ring is Noetherian if ascending chains of two-sided ideals stabilise and Artinian if descending chains
+  stabilise.

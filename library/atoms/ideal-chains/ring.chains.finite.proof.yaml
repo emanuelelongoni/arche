@@ -1,0 +1,55 @@
+id: ring.chains.finite.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: Count subsets of the ring
+gist: There are at most $2^n$ ideals in a ring with $n$ elements, enough to force both chain conditions.
+body: |-
+  *The idea*
+
+  Each ideal is determined by which elements it contains. The ring laws restrict which subsets work, but the collection of all subsets is already finite.
+
+  *The argument*
+
+  *Step 1.* The set of ideals is finite. By [[ring.split.ideals]] each ideal is a subset of $R$ with closure properties. The map sending an ideal to its subset is injective, so for $|R|=n$ there are at most $2^n$ ideals.
+
+  *Step 2.* Both chain conditions hold. The ring has an identity and its two-sided ideals form a finite collection. Apply [[ring.chains.finite-ideals]]. In the zero ring the only ideal is the whole ring, so even the first strict change is impossible. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Regard each two-sided ideal as a distinct subset.
+- atom: ring.chains.finite-ideals
+  capability: apply
+  reason: Pass from the finite subset bound to both chain conditions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: subsets
+  title: Forget the ideal laws
+  output: The set of ideals is finite.
+- id: both
+  title: Apply finiteness
+  output: Both chain conditions hold.
+  after:
+  - subsets
+hypotheses:
+- hypothesis: $R$ is finite.
+  used_in:
+  - subsets
+- hypothesis: $R$ is a ring with identity.
+  used_in:
+  - subsets
+  - both
+lean:
+  path: lean/Arche/Lessons/Rings/ExtremalIdeals.lean
+  declaration: Arche.ExtremalIdeals.finiteRing
+  scope: Finite.of_injective into the power set followed by finiteIdeals, allowing subsingletons. The bound
+    motivates finiteness.
+proves: ring.chains.finite

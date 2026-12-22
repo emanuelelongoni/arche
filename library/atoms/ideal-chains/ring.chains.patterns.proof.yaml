@@ -1,0 +1,84 @@
+id: ring.chains.patterns.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: Realise each pair of conditions
+gist: The rational field, the integers, countably many variables and an endomorphism ring realise the four
+  possible truth values.
+body: |-
+  *The idea*
+
+  Forcing both conditions is easy with a field. Passing to the integers permits descent by powers, and infinitely many variables allow strict ascent as well. To force descending chains to stop while allowing strict ascent, use the asymmetry of an infinite well-ordered set of ranks.
+
+  *The argument*
+
+  *Step 1.* Both conditions hold in $\mathbb Q$. The rationals form a field by [[ring.forced.rationals]], so [[ring.chains.field]] applies.
+
+  *Step 2.* Only ACC holds in $\mathbb Z$. This is [[ring.chains.integer-pattern]]. The least positive generator stops ascent, but successive powers of $2$ give strict descent. The same ideals appear as subgroups in [[grp.order.eg-chain-conditions-in-groups]], because integer multiplication is repeated addition and negation.
+
+  *Step 3.* Neither condition holds in $\mathbb Q[X_0,X_1,\ldots]$. The coefficients form a field and the indeterminates are indexed by all natural numbers, so [[ring.chains.failure]] gives both failures.
+
+  *Step 4.* Only DCC holds in the indicated endomorphism ring. The coordinate space in [[ring.chains.rank-example]] has dimension $\aleph_\omega$. Thus the least omitted rank stops descent, while projections of ranks $\aleph_n$ witness strict ascent. This completes the four patterns. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.rationals
+  capability: read
+  reason: Identify the field in both positive and negative examples.
+- atom: ring.chains.field
+  capability: apply
+  reason: Give both properties of the rational field.
+- atom: ring.chains.integer-pattern
+  capability: apply
+  reason: Get exactly the ascending condition for the integers.
+- atom: grp.order.eg-chain-conditions-in-groups
+  capability: read
+  reason: Compare the additive subgroup example on the same integer set.
+- atom: ring.chains.failure
+  capability: apply
+  reason: Use infinitely many independent variables for the two failures.
+- atom: ring.chains.rank-example
+  capability: apply
+  reason: Use the two-sided rank example for the remaining combination.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: both
+  title: Use the rational field
+  output: Both conditions hold in $\mathbb Q$.
+- id: acc
+  title: Allow descending powers
+  output: Only ACC holds in $\mathbb Z$.
+- id: neither
+  title: Allow infinitely many variables
+  output: Neither condition holds in $\mathbb Q[X_0,X_1,\ldots]$.
+  after:
+  - both
+- id: dcc
+  title: Use a well-ordered rank comparison
+  output: Only DCC holds in the indicated endomorphism ring.
+hypotheses:
+- hypothesis: The coefficients are rational in the field and polynomial examples.
+  used_in:
+  - both
+  - neither
+- hypothesis: The second ring is the integers.
+  used_in:
+  - acc
+- hypothesis: The polynomial ring has countably many indeterminates.
+  used_in:
+  - neither
+- hypothesis: The endomorphisms act on the specified rational coordinate space.
+  used_in:
+  - dcc
+lean:
+  path: lean/Arche/Lessons/Rings/ChainExamples.lean
+  declaration: Arche.ChainExamples.patterns
+  scope: All four concrete combinations by the preceding results. The commutative restriction is the separate
+    quoted Hopkins theorem.
+proves: ring.chains.patterns

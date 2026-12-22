@@ -1,0 +1,80 @@
+id: ring.chains.minimal.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: A minimal value stops a descending sequence
+gist: A family without a minimal member gives a strict descent, and a minimal value of a descending sequence
+  forces a constant tail.
+body: |-
+  *The idea*
+
+  Inclusion makes the two-sided ideals a partially ordered set. The dual argument of [[grp.order.acc-iff-maximal-condition]] works because each failure of minimality supplies a strictly smaller ideal, while any minimal value reached by a descending sequence leaves no room to move.
+
+  *The argument*
+
+  *Step 1.* A family without a minimal member admits a strict descent. Suppose $\mathcal F$ is nonempty and has no minimal member. Each $I\in\mathcal F$ then contains a strictly smaller member by [[grp.order.chain-conditions]]. Using [[grp.order.axiom-of-choice]], choose one such $s(I)$ for each $I$. From any $I_0\in\mathcal F$ this gives
+  $$I_0\supsetneq s(I_0)\supsetneq s(s(I_0))\supsetneq\cdots.$$
+
+  *Step 2.* An Artinian ring has the minimal condition. The displayed descent never stabilises, contradicting [[ring.chains.conditions]]. Thus every nonempty family has a minimal member.
+
+  *Step 3.* Conversely, the minimal condition gives DCC. For a descending sequence $(I_n)$ the range is nonempty since it contains $I_0$. Choose a minimal member $I_N$ of that range. For every $m\ge N$, $I_m\subseteq I_N$, and both belong to the range. Minimality forces $I_m=I_N$, exactly the required constant tail. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: grp.order.acc-iff-maximal-condition
+  capability: apply
+  reason: Apply the dual poset argument to two-sided ideals.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: Negate minimality inside the family.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: Select smaller ideals simultaneously for iteration.
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Exclude a strictly descending sequence in an Artinian ring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: choose
+  title: Choose smaller ideals
+  output: A family without a minimal member admits a strict descent.
+- id: contradict
+  title: Apply DCC
+  output: An Artinian ring has the minimal condition.
+  after:
+  - choose
+- id: range
+  title: Use the family of values
+  output: Conversely, the minimal condition gives DCC.
+hypotheses:
+- hypothesis: The nonempty family consists of two-sided ideals.
+  used_in:
+  - choose
+  - contradict
+- hypothesis: $R$ is Artinian in the forward direction.
+  used_in:
+  - contradict
+- hypothesis: Every nonempty family has a minimal member for the converse.
+  used_in:
+  - range
+lean:
+  path: lean/Arche/Lessons/Rings/ExtremalIdeals.lean
+  declaration: Arche.ExtremalIdeals.minimal
+  scope: Fixes smaller ideals, recursively descends, and applies minimality to the range for the converse.
+proves: ring.chains.minimal
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  span:
+  - choose
+  - contradict
+  citation: A choice of smaller ideals would contradict stabilisation.
+- atom: tech.choose-an-extremal-object
+  span:
+  - range
+  citation: Minimality prevents a smaller value later in the range.

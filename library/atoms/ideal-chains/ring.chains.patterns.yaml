@@ -1,0 +1,42 @@
+id: ring.chains.patterns
+kind: statement
+cluster: ideal-chains
+status: draft
+title: All four pairs of chain conditions
+gist: With two-sided ideals, rings with identity realise all four combinations of ACC and DCC.
+body: |-
+  For two-sided ideals [[ring.split.ideals]] of rings with identity, all four patterns of [[ring.chains.conditions]] occur.
+
+  * Both hold in $\mathbb Q$ [[ring.forced.rationals]].
+  * Only ACC holds in $\mathbb Z$.
+  * Neither holds in $\mathbb Q[X_0,X_1,\ldots]$ [[ring.chains.variables]].
+  * Only DCC holds in the endomorphism ring of [[ring.chains.rank-example]].
+
+  The last case is excluded for commutative rings by the quoted [[ring.chains.hopkins]].
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Fix the same side convention for the four examples.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Interpret the four combinations.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Identify the integer and rational rings.
+- atom: ring.chains.variables
+  capability: read
+  reason: Name the countably generated polynomial ring.
+- atom: ring.chains.rank-example
+  capability: read
+  reason: Specify the endomorphism ring used for the last case.
+- atom: ring.chains.hopkins
+  capability: apply
+  reason: Explain why the final pattern requires a noncommutative ring.
+relations:
+- relation: illuminates
+  target: grp.order.false-acc-implies-dcc
+  reason: Compare the failure of both implications already at the level of partially ordered sets.

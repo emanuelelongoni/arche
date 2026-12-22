@@ -1,0 +1,47 @@
+id: x.ring.chains.polynomial.solution
+kind: solution
+cluster: ideal-chains
+status: draft
+title: Control the divisors of one polynomial
+gist: The ascending condition holds by finite divisor classes, and the descending condition fails on powers
+  of $X$.
+body: |-
+  *The answer*
+
+  The ring is Noetherian and is not Artinian. Larger nonzero ideals can only move through divisors of an earlier generator up to units, but smaller ideals can accumulate arbitrary powers of $X$.
+
+  *The argument*
+
+  *Step 1.* Every ascending chain has a constant tail. The hypotheses of [[ring.chains.polynomial]] hold because the coefficients form a field and there is a single indeterminate. If the sequence is not constantly zero, a nonzero polynomial in one term bounds the remaining ideals by its finitely many divisor classes. A maximal one in the tail range is then final.
+
+  *Step 2.* The ring fails DCC. The descending part of [[ring.chains.polynomial]] gives $(X)\supsetneq(X^2)\supsetneq(X^3)\supsetneq\cdots$. At each step $X^n$ lies in the old ideal and cannot lie in the next because cancellation would make $X$ a unit. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.polynomial
+  capability: apply
+  reason: Apply both conclusions to the one-variable ring in the question.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: up
+  title: Apply the finite class argument
+  output: Every ascending chain has a constant tail.
+- id: down
+  title: Use the chain of powers
+  output: The ring fails DCC.
+hypotheses:
+- hypothesis: $K$ is a field and there is a single indeterminate.
+  used_in:
+  - up
+  - down
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalChains.lean
+  declaration: Arche.PrincipalChains.polynomial
+  scope: Uses the two conclusions and the explicit strict descending sequence.
+solves: x.ring.chains.polynomial

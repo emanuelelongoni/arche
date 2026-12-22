@@ -1,0 +1,74 @@
+id: ring.fractions.inclusion.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Reading the domain in the fraction field
+gist: Cross multiplication with both denominators equal to $1$ recovers equality in the domain.
+body: |-
+  *The idea*
+
+  With denominator $1$ there is no need to change the numerator when adding or multiplying. The only possible obstruction to seeing the domain inside the field would be two different inputs having the same class. The equality test compares their numerators directly.
+
+  *The argument*
+
+  *Step 1.* The map $j$ is a unital ring homomorphism. All the following denominators are allowed since $1\ne0$. Applying [[ring.fractions.field]] with both denominators equal to $1$ gives
+  $$j(a-b)=\frac{a-b}{1}=\frac a1+\frac{-b}{1}=j(a)-j(b),$$
+  $$j(a+b)=\frac{a+b}{1}=j(a)+j(b),\qquad j(ab)=\frac{ab}{1}=j(a)j(b).$$
+  Moreover $j(0)=0/1$ and $j(1)=1/1$ are the field constants, so [[ring.forced.map]] applies.
+
+  *Step 2.* The map $j$ is injective. For $a,b\in D$, [[ring.forced.pairs]] gives
+  $$j(a)=j(b)\quad\Longleftrightarrow\quad a\cdot1=1\cdot b\quad\Longleftrightarrow\quad a=b.$$
+  Thus distinct domain elements still have distinct images.
+
+  *Step 3.* Each fraction equals the quotient of the two embedded entries. For $b\ne0$, injectivity and $j(0)=0$ give $j(b)\ne0$. The product $(a/b)j(b)=(ab)/b=a/1$ follows by [[ring.fractions.scale]]. Dividing by $j(b)$ therefore gives $a/b=j(a)/j(b)$. $\blacksquare$
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.fractions.field
+  capability: apply
+  reason: Compute the images under differences, sums and products and identify both constants.
+- atom: ring.forced.pairs
+  capability: apply
+  reason: Use the cross-product test with both denominators equal to $1$.
+- atom: ring.forced.map
+  capability: apply
+  reason: Recognise the unital ring map from its preservation laws.
+- atom: ring.fractions.scale
+  capability: apply
+  reason: Cancel the factor $b$ after multiplying the class by the embedded denominator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: laws
+  title: Preservation of arithmetic
+  output: The map $j$ is a unital ring homomorphism.
+- id: equal
+  title: Recover inputs
+  output: The map $j$ is injective.
+- id: divide
+  title: Recover classes
+  output: Each fraction equals the quotient of the two embedded entries.
+  after:
+  - laws
+  - equal
+hypotheses:
+- hypothesis: The entries lie in an integral domain.
+  used_in:
+  - laws
+  - equal
+  - divide
+- hypothesis: The target has the fraction field operations.
+  used_in:
+  - laws
+  - divide
+lean:
+  path: lean/Arche/Lessons/Rings/FractionConstruction.lean
+  declaration: Arche.Rings.FractionConstruction.inclusion
+  scope: includeD verifies both constants, sums and products. injection proves injectivity and subtraction.
+    inclusion proves the quotient identity and fractionModel packages the field via IsFractionRing.of_field.
+proves: ring.fractions.inclusion

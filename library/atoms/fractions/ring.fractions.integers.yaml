@@ -1,0 +1,16 @@
+id: ring.fractions.integers
+kind: statement
+cluster: fractions
+status: draft
+title: Fractions of integers
+gist: The fraction field of the integers is canonically isomorphic to the ordinary rational field.
+body: |-
+  For the standard inclusion $\mathbb Z\to\mathbb Q$, the map $\operatorname{Frac}(\mathbb Z)\to\mathbb Q$ sending the class of $(a,b)$ to the ordinary quotient $a/b$ is a field isomorphism. Here $a,b$ are integers and $b\ne0$.
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.fractions.field
+  capability: read
+  reason: Distinguish classes of integer pairs from quotients in the given rational field.

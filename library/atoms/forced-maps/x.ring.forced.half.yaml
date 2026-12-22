@@ -2,9 +2,12 @@ id: x.ring.forced.half
 kind: problem
 cluster: forced-maps
 status: draft
-body: Try reducing a/b on a clock with three marks by finding a unique x with bx = a modulo 3. Compare
-  1/2 and 3/6. Can choosing one name for each rational produce a ring map extending reduction? Test
-  1/3.
+title: Rational names on a three-mark clock
+gist: Test whether choosing representatives can reconcile rational division with reduction modulo $3$.
+body: |-
+  Try reducing $a/b$ on a clock with three marks by finding a unique $x$ with $bx=a$ modulo $3$. Here $a,b$ are integers with $b\ne0$, and the marks are $0,1,2$.
+
+  Compare $1/2$ and $3/6$. Can choosing one name for each rational produce a ring map from $\mathbb Q$ to $\mathbb Z/3\mathbb Z$ extending reduction of the integers? Test $1/3$.
 source:
   path: library/sources/R.p109-112.maps.json
   part: half
@@ -14,3 +17,9 @@ requires:
 - atom: ring.forced.clocklaw
   capability: read
   reason: Test the marks and the demand to preserve sums, products and 1.
+exercises:
+- atom: ring.forced.clocklaw
+  capability: apply
+cue: named
+difficulty:
+- idea

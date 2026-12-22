@@ -1,0 +1,31 @@
+id: ring.fractions.choices
+kind: explanation
+cluster: fractions
+status: draft
+title: Three ways of using equivalence classes
+gist: A quotient can be described by chosen names, by names read up to equivalence or by the classes themselves.
+body: |-
+  An equivalence relation in the sense of [[grp.order.equivalence-relation]] partitions its set by [[grp.order.equivalence-and-partition]]. Consider the block of the integer pair $(2,3)$ under cross multiplication.
+
+  **Choose a representative.** For integers one can divide out the greatest common divisor and choose the sign that makes the denominator positive. By [[ring.fractions.reduced]], a further coprime name must be a multiple by $1$ or $-1$, and the sign rule leaves just $(2,3)$. An input such as $(6,9)$ must first be normalised. A general domain need not provide such a reduction procedure.
+
+  **Allow many names.** Keep both $(2,3)$ and $(6,9)$ and agree to treat them as equal in calculations. Each proposed operation must then give equal results on equal names. The numerator rule in [[ring.fractions.numerator.witness]] fails this test.
+
+  **Use the block itself.** Take the fraction to be the set of all equivalent pairs. Now equality is ordinary set equality. A formula on pairs must still give an answer independent of the pair chosen from that set. This is the convention for fraction arithmetic.
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Specify the relation whose related names are to count as equal.
+- atom: grp.order.equivalence-and-partition
+  capability: apply
+  reason: Use each disjoint block as a possible quotient object.
+- atom: ring.fractions.reduced
+  capability: apply
+  reason: Identify all the other integer names of a coprime pair.
+- atom: ring.fractions.numerator.witness
+  capability: apply
+  reason: Locate the conflict in the first-coordinate prescription.

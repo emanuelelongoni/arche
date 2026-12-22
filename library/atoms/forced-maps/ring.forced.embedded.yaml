@@ -2,8 +2,12 @@ id: ring.forced.embedded
 kind: explanation
 cluster: forced-maps
 status: draft
-body: Roman’s inclusion D ⊆ F is already injective. The proposed map takes a/b to a times the inverse
-  of b in F. We keep this formula and the zero test while asking when a given f from D into F will do.
+title: A domain inside a field
+gist: The extension of an inclusion realises the fraction field by division inside the larger field.
+body: |-
+  The inclusion $D\subseteq F$ of an integral domain into a field with the same identity is already injective. The proposed map takes $a/b$ to $a$ times the inverse of $b$ in $F$. We keep this formula and the zero test while asking when a given unital map $f$ from $D$ into $F$ will do.
+
+  For the inclusion $\mathbb Z\subseteq\mathbb R$, the image consists of rational numbers. The reason is general. By [[ring.fractions.smallest]], adjoining every quotient produces exactly the smallest subfield containing the given domain.
 source:
   path: library/sources/R.p109-112.maps.json
   part: embedded
@@ -17,3 +21,6 @@ requires:
 - atom: ring.witt.field
   capability: read
   reason: Use inverses in F.
+- atom: ring.fractions.smallest
+  capability: apply
+  reason: Identify the image of the inclusion extended by division with the least containing subfield.

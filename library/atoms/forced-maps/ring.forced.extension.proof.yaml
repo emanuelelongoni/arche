@@ -2,12 +2,35 @@ id: ring.forced.extension.proof
 kind: proof
 cluster: forced-maps
 status: draft
-body: Each b ≠ 0 gives b·(1/b) = 1, so f(b) has an inverse and cannot vanish. Conversely assume nonvanishing.
-  The equation b·(a/b) = a forces the proposed value f(a)/f(b). For equal names, applying f to ad =
-  cb and cross multiplying in F gives equal answers. Choose any name for each input. For a sum the output
-  is (f(a)f(d) + f(b)f(c))/(f(b)f(d)), for a product f(a)f(c)/(f(b)f(d)). These are the required sum
-  and product since bd ≠ 0 and both images survive. The rule on a/1 returns f(a), including 0 and 1.
-  Every competing map must take the forced value on every name.
+title: Extending by the forced quotient
+gist: An extension must preserve the inverse equation, and nonvanishing lets the forced quotient respect every
+  fraction name.
+body: |-
+  *The idea*
+
+  If $x=a/b$ then multiplying by $b$ recovers $a$. A map extending $f$ must preserve this equation. When $f(b)$ survives, the equation has just one possible solution in the target field. When $f(b)=0$, even the fraction $1/b$ makes an extension impossible.
+
+  *The argument*
+
+  *Step 1.* An extension forces nonvanishing. Write $j(a)=a/1$ for the inclusion of the domain $D$ into its fraction field $K$. If $H$ extends $f$ then $H(j(b))=f(b)$. Each $b\ne0$ gives $j(b)\cdot(1/b)=1$ by [[ring.forced.arithmetic]], so
+  $$f(b)H(1/b)=1.$$
+  Thus $f(b)$ has an inverse and cannot vanish in the field $F$.
+
+  *Step 2.* The denominator equation prescribes every possible value. Conversely assume nonvanishing. The equation $j(b)\cdot(a/b)=j(a)$ forces the proposed value because any extension must satisfy
+  $$f(b)H(a/b)=f(a),\qquad H(a/b)=f(a)/f(b).$$
+
+  *Step 3.* Cross products give independence for surviving denominators. For equal names $a/b=c/d$, applying $f$ to $ad=cb$ and cross multiplying in $F$ gives equal answers,
+  $$f(a)f(d)=f(c)f(b)\quad\Longrightarrow\quad f(a)/f(b)=f(c)/f(d).$$
+  Division is legitimate because $b$ and $d$ are nonzero and both images survive.
+
+  *Step 4.* The prescription defines a function $H:K\to F$. Choose any name for each input and take the quotient of its two images. Every input has such a name by [[ring.forced.arithmetic]], and independence gives $H(a/b)=f(a)/f(b)$ even if a different name was chosen.
+
+  *Step 5.* The function is a unital ring map extending $f$. Since $bd\ne0$ in the domain, [[ring.forced.arithmetic]] gives legal names for a sum and product. By the laws of [[ring.forced.map]] for $f$, their outputs are
+  $$H(a/b+c/d)=\frac{f(a)f(d)+f(b)f(c)}{f(b)f(d)},\qquad
+  H((a/b)(c/d))=\frac{f(a)f(c)}{f(b)f(d)}.$$
+  These are the required sum and product since both images of denominators survive. The rule on $a/1$ returns $f(a)$ because $f(1)=1$, including for $a=0$ and $a=1$. Thus $H$ preserves both constants and satisfies $H\circ j=f$.
+
+  *Step 6.* The extension is unique. Every competing map must take the forced value on every name. Since each element has a name, every competing map agrees everywhere with $H$. $\blacksquare$
 source:
   path: library/sources/R.p109-112.maps.json
   part: extension.proof
@@ -33,29 +56,74 @@ proves: ring.forced.extension
 lean:
   path: lean/Arche/Lessons/Rings/ForcedMaps.lean
   declaration: Arche.ForcedMaps.extensionTest
-  scope: denominators proves necessity. nameFraction uses sameFraction. fractionLaws gives the map.
-    everyFraction uses forced and names.
+  scope: denominators proves necessity. nameFraction uses sameFraction. fractionLaws gives the map. everyFraction
+    uses forced and names.
 steps:
 - id: inverse
   output: An extension forces nonvanishing.
+  title: The inverse obstruction
 - id: forced
   output: The relation with the denominator prescribes every possible value.
+  title: The denominator equation
 - id: cross
   output: Cross products give independence for surviving denominators.
+  title: Compare equal names
 - id: define
-  output: Choose one fraction name for each element.
+  output: The prescription defines a function on all of $K$.
   after:
   - cross
+  title: Choose any name
 - id: laws
-  output: Check sums, products and all inputs over 1.
+  output: The function is a unital ring map extending $f$.
   after:
   - define
+  title: Transport the operations
 - id: unique
   output: Any other extension agrees on all names.
   after:
   - forced
   - laws
+  title: Compare two extensions
 relations:
 - relation: illuminates
   target: ring.forced.descent.proof
   reason: Both maps are forced. Here the denominator relation replaces surjectivity of the projection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+hypotheses:
+- hypothesis: $D$ is an integral domain.
+  used_in:
+  - inverse
+  - forced
+  - cross
+  - define
+  - laws
+  - unique
+- hypothesis: $K$ is its fraction field with inclusion $j$.
+  used_in:
+  - inverse
+  - forced
+  - cross
+  - define
+  - laws
+  - unique
+- hypothesis: $F$ is a field.
+  used_in:
+  - inverse
+  - forced
+  - cross
+  - define
+  - laws
+- hypothesis: $f:D\to F$ is a unital ring map.
+  used_in:
+  - cross
+  - laws
+techniques:
+- atom: tech.check-well-definedness
+  span:
+  - cross
+  - define
+  citation: Compare the images of two names before assigning a value to their common fraction.

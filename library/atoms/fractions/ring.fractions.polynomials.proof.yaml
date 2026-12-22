@@ -1,0 +1,58 @@
+id: ring.fractions.polynomials.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Polynomial quotients are formal expressions
+gist: The extension of the polynomial inclusion reaches every formal rational function without evaluating at
+  any point.
+body: |-
+  *The idea*
+
+  The distinction between formal fractions and values matters even for $X/X$. Its denominator is a nonzero polynomial although its value at $0$ vanishes. The fraction field uses polynomial equality, which allows cancellation before any question about values arises.
+
+  *The argument*
+
+  *Step 1.* The polynomial inclusion extends to a field embedding on fractions. The leading coefficient of a product of nonzero polynomials is the product of their nonzero leading coefficients in $k$, so $k[X]$ is a domain. View $k(X)$ as the field of formal rational expressions $p/q$ modulo cross multiplication. The map $p\mapsto p/1$ preserves the operations and identity by [[ring.fractions.inclusion]] and is injective. By [[ring.fractions.smallest]] its extension is injective and sends the class of $(p,q)$ to the quotient of $p/1$ by $q/1$.
+
+  *Step 2.* The extension is an isomorphism over $k[X]$. Each formal rational function has a presentation $p/q$ with $q\ne0$. By [[ring.fractions.inclusion]],
+  $$\frac{p/1}{q/1}=\frac pq,$$
+  so the class of $(p,q)$ maps to that function. This proves surjectivity, and the extension still sends each embedded polynomial to itself. For instance, $(X^2+X)/X$ represents $X+1$ because $X^2+X=X(X+1)$. $\blacksquare$
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.fractions.inclusion
+  capability: apply
+  reason: Use the polynomial inclusion and rewrite the quotient of embedded polynomials.
+- atom: ring.fractions.smallest
+  capability: apply
+  reason: Identify the image of the extension to formal rational functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: include
+  title: Embed polynomials
+  output: The polynomial inclusion extends to a field embedding on fractions.
+- id: onto
+  title: Read the quotient
+  output: The extension is an isomorphism over $k[X]$.
+  after:
+  - include
+hypotheses:
+- hypothesis: The coefficients lie in a field.
+  used_in:
+  - include
+- hypothesis: The variable is formal and denominators are nonzero polynomials.
+  used_in:
+  - include
+  - onto
+lean:
+  path: lean/Arche/Lessons/Rings/FractionImages.lean
+  declaration: Arche.Rings.FractionImages.polynomials
+  scope: RatFunc.algebraMap_injective supplies the polynomial inclusion. RatFunc.induction_on' gives a nonzero-denominator
+    presentation, mk_eq_div reads it as a quotient and full gives the isomorphism.
+proves: ring.fractions.polynomials

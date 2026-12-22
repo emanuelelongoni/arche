@@ -1,0 +1,28 @@
+id: ring.divisors.shift
+kind: statement
+cluster: zero-divisors
+status: draft
+title: The right shift on real sequences
+gist: The right shift is a right zero divisor but not a left zero divisor among linear endomorphisms.
+body: |-
+  Let $V$ consist of all real sequences indexed from $0$ [[ring.seq.ambient]], with addition and scalar multiplication coordinatewise. In the ring $E$ of real linear maps [[lin.maps.linear]] from $V$ to $V$, add maps pointwise and multiply by composition, with the right factor applied first. Define
+  $$\rho(x_0,x_1,\ldots)=(0,x_0,x_1,\ldots),\qquad P(x_0,x_1,\ldots)=(x_0,0,0,\ldots).$$
+  Both operators are nonzero. We have $P\rho=0$ but $\rho P\ne0$, and $\rho$ is a right zero divisor but not a left zero divisor under [[ring.divisors.roman]].
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.ambient
+  capability: read
+  reason: Fix the first index and read equality of real sequences.
+- atom: lin.maps.linear
+  capability: read
+  reason: Specify the maps allowed in the endomorphism ring.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Read the side from the position of the shift in the zero product.
+annotations:
+  quoted:
+  - ring.seq.shifts and ring.seq.endomorphisms.linear (#411) give linearity and the ambient ring. ring.seq.composition
+    and its witness explain why all maps cannot be used.

@@ -1,0 +1,22 @@
+id: ring.divisors.mixed
+kind: statement
+cluster: zero-divisors
+status: draft
+title: Triangular matrices with a residue in the corner
+gist: Integer diagonal entries and a corner modulo two give a ring with identity under triangular multiplication.
+body: |-
+  Write $[a,u,b]$ for $\begin{pmatrix}a&u\\0&b\end{pmatrix}$ with $a,b\in\mathbb Z$ and $u\in\mathbb Z/2$. Write $\bar a$ for the class of $a$ modulo $2$ [[ring.residues.classes]]. Define
+  $$[a,u,b]+[c,v,d]=[a+c,u+v,b+d],$$
+  $$[a,u,b][c,v,d]=[ac,\bar a v+u\bar d,bd].$$
+  These matrices form a ring [[ring.divisors.ring]] with zero $[0,0,0]$, negatives $[-a,-u,-b]$ and identity $[1,0,1]$.
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.classes
+  capability: read
+  reason: Interpret the corner and the action of diagonal entries on it.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Require both distributive laws for these operations.

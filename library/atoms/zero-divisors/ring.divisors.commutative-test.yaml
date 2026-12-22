@@ -1,0 +1,19 @@
+id: ring.divisors.commutative-test
+kind: statement
+cluster: zero-divisors
+status: draft
+title: Agreement of the side tests in a commutative ring
+gist: In a commutative ring the left and right zero divisors coincide.
+body: |-
+  If $R$ is a commutative ring with identity [[ring.commutative]], $a\in R$ is a left zero divisor if and only if it is a right zero divisor in the nonzero convention [[ring.divisors.roman]].
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.commutative
+  capability: read
+  reason: Read the equality of the two product orders.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Require the same nonzero candidate and a nonzero witness on each side.

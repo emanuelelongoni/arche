@@ -1,0 +1,23 @@
+id: ring.divisors.regular
+kind: definition
+cluster: zero-divisors
+status: draft
+title: Zero divisors and regular elements
+gist: A zero divisor passes at least one side test. A regular element is nonzero and passes neither.
+body: |-
+  Let $R$ be a ring with identity. Use [[ring.divisors.roman]], so both the candidate $a$ and the witness $x$ must be nonzero. The side names refer to the position of $a$. Write
+  $$D_L=\{a\ne0:\exists x\ne0,\ ax=0\},\qquad D_R=\{a\ne0:\exists x\ne0,\ xa=0\}.$$
+  Here $a,x$ range over $R$. A **zero divisor** belongs to $\operatorname{ZeroDiv}(R)=D_L\cup D_R$. A **two-sided zero divisor** belongs to $D_L\cap D_R$, possibly with different witnesses. An element is **regular** if it is nonzero and belongs to neither set. In particular $0$ is neither regular nor a zero divisor.
+
+  For example, modulo $6$ the nonzero classes of $2$ and $3$ multiply to zero in either order [[ring.residues.classes]]. Each is a two-sided zero divisor. The class of $1$ is regular since multiplication by it leaves every nonzero class unchanged.
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Keep both inequalities when combining the one-sided predicates.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Check both orders of the product of the classes of $2$ and $3$.

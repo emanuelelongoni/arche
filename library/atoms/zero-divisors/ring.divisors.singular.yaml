@@ -1,0 +1,22 @@
+id: ring.divisors.singular
+kind: statement
+cluster: zero-divisors
+status: draft
+title: Singularity and the two matrix tests
+gist: For a nonzero real square matrix, singularity is equivalent to either zero divisor test.
+body: |-
+  For $n\ge1$ let $A\ne0$ belong to the ring $M_n(\mathbb R)$ [[ring.divisors.matrices]]. Then $A$ is a left zero divisor if and only if it is a right zero divisor, and each is equivalent to $A$ being singular, meaning $\det A=0$ [[grp.linear.determinant-laws]]. Both tests use [[ring.divisors.roman]].
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Read products and the zero of the real matrix ring.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: Identify singularity with failure of invertibility.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Require a nonzero matrix on each side of the zero product.

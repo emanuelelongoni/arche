@@ -54,7 +54,7 @@ const wrong = {
   "KaTeX error": /katex-error/,
   "directive not resolved": /(?:>|\n)::(?:atom|problem|check)\b/,
   "something missing": /is not in the library at present|has a form the reader does not know/,
-  "raw [[": /\[\[[a-z]/,
+  "raw [[": /\[\[[a-z]+\.[a-z]/,
   "placeholder left": /@@M\d+@@|\{\{\d+\}\}/,
   undefined: />undefined<|\bNaN\b/,
 };

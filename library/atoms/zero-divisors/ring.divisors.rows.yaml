@@ -2,14 +2,16 @@ id: ring.divisors.rows
 kind: definition
 cluster: zero-divisors
 status: draft
-body: Use the ring of 2 × 2 integer matrices. Each bracket encloses one row, top first. Multiply
-  a row by a column by adding the two corresponding products. A matrix equals zero exactly when all
-  entries vanish.
+body: Use the ring of 2 × 2 integer matrices. Each bracket encloses one row, top first. Multiply a row by a
+  column by adding the two corresponding products. A matrix equals zero exactly when all entries vanish. These
+  are the operations of [[ring.divisors.matrices]] with $n=2$ and $R=\mathbb Z$.
 source:
   path: library/evidence/zero-divisors.md
   original: true
 references: []
 requires:
-- atom: ring.divisors.ring
+- atom: ring.divisors.matrices
   capability: read
-  reason: Use the unital matrix ring.
+  reason: Specialise the entry formulas to integer matrices of size two.
+title: Rows of a two by two matrix
+gist: Each entry in a matrix product is the sum of two row and column products.

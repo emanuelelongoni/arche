@@ -1,0 +1,62 @@
+id: ring.seq.endomorphisms.linear.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+title: Scalar multiples under composition
+gist: Sums, negatives and composites of linear maps still preserve scalar multiplication.
+body: |-
+  *The idea*
+
+  The additive group of a vector space already provides a ring of additive maps. To stay inside the linear maps, all that remains is to follow a scalar through each operation.
+
+  *The argument*
+
+  *Step 1.* The additive endomorphisms contain every linear self-map and their zero and identity maps are linear. A linear map [[lin.maps.linear]] is additive. Since vector addition is abelian, [[ring.seq.endomorphisms]] gives a ring of additive self-maps. In it the identity map $i$ and zero map preserve scalar multiples because $i(cv)=cv=ci(v)$ and $0=c0$.
+
+  *Step 2.* The linear maps form a subring with the same identity. For linear $f,g$, any vector $v$ and scalar $c$,
+  $$\begin{aligned}
+  (f+g)(cv)&=cf(v)+cg(v)=c(f+g)(v),\\
+  (-f)(cv)&=-cf(v)=c(-f)(v),\\
+  (fg)(cv)&=f(cg(v))=cf(g(v)).
+  \end{aligned}$$
+  The three maps are already additive in the ambient ring. Each is therefore linear, which gives all the closure conditions of [[ring.seq.roman]]. $\blacksquare$
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.linear
+  capability: apply
+  reason: Check preservation of arbitrary scalar multiples.
+- atom: ring.seq.endomorphisms
+  capability: apply
+  reason: Use the ring laws on additive self-maps.
+- atom: ring.seq.roman
+  capability: apply
+  reason: Conclude from closure and both constants.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Additive maps
+  output: The additive endomorphisms contain every linear self-map and their zero and identity maps are linear.
+  after: []
+- id: s2
+  title: Scalars
+  output: The linear maps form a subring with the same identity.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The space is over a field and all maps are linear self-maps.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FunctionExamples.lean
+  declaration: Arche.FunctionExamples.linearEndRing
+  scope: Characterises membership in linearMaps F A, a subring of AddMonoid.End A defined by preservation of
+    scalar multiples. Checks both constants and the operations there and restricts the laws proved by endRing.
+proves: ring.seq.endomorphisms.linear

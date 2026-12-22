@@ -257,15 +257,24 @@
         90
       ],
       "about": "In a domain, mutual divisors, associates by a unit, and equal principal ideals coincide",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "ring.factors.associates",
-        "ring.factors.prime-is-irreducible.proof"
+        "ring.factors.domain-strong",
+        "ring.factors.domain-strong.proof",
+        "ring.factors.unit-implies-associates",
+        "ring.factors.unit-implies-associates.proof",
+        "ring.ideals.divides",
+        "ring.ideals.divides.proof"
       ],
-      "gap": "The full domain equivalence awaits integration of ring.factors.domain-strong from #446.",
       "proof": {
         "compare": "not-printed",
-        "note": "The list of criteria gives no proof here."
+        "note": "The list of criteria gives no proof here.",
+        "atoms": [
+          "ring.factors.domain-strong.proof",
+          "ring.factors.unit-implies-associates.proof",
+          "ring.ideals.divides.proof"
+        ]
       }
     },
     {
@@ -302,16 +311,18 @@
         90
       ],
       "about": "An ideal is prime exactly when the quotient ring is an integral domain",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.reduction.eisenstein.proof",
-        "ring.content.gauss-ufd.proof",
-        "ring.spec.prime"
+        "ring.spec.prime",
+        "ring.spec.quotient-domain",
+        "ring.spec.quotient-domain.proof"
       ],
-      "gap": "The converse and the standalone forward implication await ring.spec.quotient-domain from #434.",
       "proof": {
         "compare": "not-printed",
-        "note": "The list of criteria gives no proof here."
+        "note": "The list of criteria gives no proof here.",
+        "atoms": [
+          "ring.spec.quotient-domain.proof"
+        ]
       }
     },
     {
@@ -325,8 +336,9 @@
       "about": "For nonzero a dividing b in a domain, the unique cofactor c with b = ac is denoted b/a.",
       "status": "exact",
       "atoms": [
-        "ring.quadratic.quotient",
-        "ring.quadratic.quotient.proof",
+        "ring.divisibility.exact",
+        "ring.divisibility.unique",
+        "ring.divisibility.unique.proof",
         "ring.quadratic.false-zero-quotient",
         "ring.quadratic.false-zero-quotient.witness"
       ],
@@ -334,16 +346,17 @@
         "fault": "false",
         "note": "False for a = b = 0: every element is then a cofactor. The hypothesis a ≠ 0 is missing.",
         "corrected": [
-          "ring.quadratic.quotient",
+          "ring.divisibility.exact",
+          "ring.divisibility.unique",
           "ring.quadratic.false-zero-quotient.witness"
         ]
       },
       "proof": {
         "compare": "not-printed",
         "atoms": [
-          "ring.quadratic.quotient.proof"
+          "ring.divisibility.unique.proof"
         ],
-        "note": "No proof printed here. Writes c for α and b/a for the quotient, reversing the equality ac = b."
+        "note": "The list gives no proof. Cancellation proves uniqueness once the divisor is nonzero."
       }
     },
     {

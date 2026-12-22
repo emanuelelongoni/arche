@@ -165,11 +165,6 @@ theorem matrix (F : Type*) [Field F] (n : ℕ) (hn : 2 ≤ n) :
       simp [Matrix.single_apply,hij.symm]
     simp [Matrix.single_apply,Ne.symm hk]
 
-theorem exactQuotient {R : Type*} [CommRing R] [IsDomain R] (a b : R) (ha : a ≠ 0)
-    (hd : a ∣ b) : ∃! c, b = a*c := by
-  obtain ⟨c,hc⟩ := hd
-  exact ⟨c,hc,fun _ h => (cancelCriterion R).mp inferInstance a ha (h.symm.trans hc)⟩
-
 theorem zeroCofactor (R : Type*) [CommRing R] [IsDomain R] :
     (0:R) ∣ 0 ∧ (∀ x : R, 0 = 0*x) ∧ (0:R) ≠ 1 ∧ ¬∃! x : R, 0 = 0*x := by
   refine ⟨dvd_refl _,by simp,zero_ne_one,?_⟩

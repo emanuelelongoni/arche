@@ -11,7 +11,7 @@ body: |-
 
   *Faithful.* By part 5 of [[grp.actions.coset-action]] the kernel is the core. For a normal $L$ the core is $L$, so of the normal subgroups only $\lbrace e \rbrace$ gives a faithful action. The core of $\langle s \rangle$ is $\langle s \rangle \cap \langle r^2 s \rangle = \lbrace e \rbrace$, and likewise for $\langle rs \rangle$. So three faithful actions, on $8$, $4$ and $4$ points.
 
-  *Geometry.* $\langle s \rangle$ is the stabiliser of corner $1$, so $D_4/\langle s \rangle$ is the action on corners (the pair). The reflection $rs = (1\,2)(3\,4)$ is the reflection in the line through the midpoints of the sides $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$; the stabiliser of the side $\lbrace 1, 2 \rbrace$ has order $8/4 = 2$ and contains $rs$, so it is $\langle rs \rangle$, and $D_4/\langle rs \rangle$ is the action on the four sides.
+  *Geometry.* $\langle s \rangle$ is the stabiliser of corner $1$, so $D_4/\langle s \rangle$ is the action on corners ([[grp.actions.pair-cosets-of-s3-and-d4]]). The reflection $rs = (1\,2)(3\,4)$ is the reflection in the line through the midpoints of the sides $\lbrace 1, 2 \rbrace$ and $\lbrace 3, 4 \rbrace$; the stabiliser of the side $\lbrace 1, 2 \rbrace$ has order $8/4 = 2$ and contains $rs$, so it is $\langle rs \rangle$, and $D_4/\langle rs \rangle$ is the action on the four sides.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 661
@@ -27,9 +27,14 @@ references:
 - grp.actions.coset-actions-isomorphic-iff-conjugate
 - grp.actions.eg-reflection-subgroups-of-dihedral
 - grp.actions.eg-transitive-actions-of-s3
+- grp.actions.pair-cosets-of-s3-and-d4
 - grp.cosets.index-two-normal
 - tech.act-on-cosets
 - tech.combine-all-conjugates
+requires:
+- atom: grp.actions.pair-cosets-of-s3-and-d4
+  capability: read
+  reason: The cosets of $\langle s \rangle$ in $D_4$ are matched there with the corners of the square.
 annotations:
   technique_note:
   - '[[tech.act-on-cosets]], [[tech.combine-all-conjugates]].'

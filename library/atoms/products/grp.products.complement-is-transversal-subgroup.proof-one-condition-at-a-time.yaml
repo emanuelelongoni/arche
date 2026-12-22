@@ -1,0 +1,68 @@
+id: grp.products.complement-is-transversal-subgroup.proof-one-condition-at-a-time
+kind: proof
+cluster: products
+status: draft
+proves: grp.products.complement-is-transversal-subgroup
+title: One condition at a time
+gist: Membership of $g$ in $NH$ is rewritten as an element of $H$ in the coset $Ng$, and two elements of $H$ in one coset as a non-identity element of $N \cap H$.
+body: |-
+  Let $N \trianglelefteq G$ and $H \le G$. The cosets of $N$ are written as right cosets $Ng$; since $N$ is normal these are all the cosets of $N$ ([[grp.cosets.normal-subgroup]]).
+
+  *Step 1.* $NH = G$ if and only if every coset of $N$ contains an element of $H$. Indeed, $g \in NH$ holds exactly when $g = nh$ for some $n \in N$, $h \in H$, that is, when $h = n^{-1} g \in Ng$ for some $h \in H$; so $NH = G$ says that every coset meets $H$.
+
+  *Step 2.* $N \cap H = \lbrace e \rbrace$ if and only if no coset of $N$ contains two different elements of $H$. Two different elements $h \ne h'$ of $H$ lie in one coset exactly when $h' h^{-1} \in N$, which gives an element $h' h^{-1} \ne e$ of $N \cap H$; conversely a non-identity $m \in N \cap H$ puts $e$ and $m$ in the coset $N$. So $N \cap H = \lbrace e \rbrace$ says that no coset meets $H$ twice.
+
+  *Step 3.* $H$ is a complement of $N$ if and only if $H$ is a transversal of $N$. A complement is a subgroup $H$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$ ([[grp.products.complement]]). By Step 1 and Step 2 the two conditions together say that every coset of $N$ contains exactly one element of $H$, which is what it means for $H$ to be a transversal of $N$ ([[grp.cosets.transversal]]). $\blacksquare$
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 162
+  last: 170
+references:
+- grp.cosets.normal-subgroup
+- grp.cosets.transversal
+- grp.products.complement
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: Step 3 puts the two conditions of the definition back together.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Step 1 recognises $n^{-1} g$ as an element of the right coset $Ng$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Step 2 uses that $h$ and $h'$ lie in one right coset of $N$ exactly when $h' h^{-1} \in N$.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: Step 3 names the set with exactly one element in each coset.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The right cosets used in the steps are also the left cosets, so the result is about cosets without a side.
+steps:
+- id: s1
+  title: At least one
+  output: $NH = G$ if and only if every coset of $N$ contains an element of $H$.
+- id: s2
+  title: At most one
+  output: $N \cap H = \lbrace e \rbrace$ if and only if no coset of $N$ contains two different elements of $H$.
+- id: s3
+  title: Exactly one
+  output: $H$ is a complement of $N$ if and only if $H$ is a transversal of $N$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $N$ is a subgroup of $G$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $N$ is normal in $G$
+  used_in: []
+  note: No step uses it. The steps s1 and s2 are about right cosets $Ng$ and hold for any subgroup $N$; normality only lets the statement say coset without a side, and the definition of a complement asks for it.
+- hypothesis: $H$ is a subgroup of $G$
+  used_in:
+  - s2
+  note: The step s1 holds for any subset $H$. The step s2 needs $h' h^{-1} \in H$ and $e \in H$.
+lean:
+  path: lean/Arche/Lessons/Products/ComplementIsTransversalSubgroup.lean
+  declaration: Arche.Lessons.Products.ComplementIsTransversalSubgroup.certificate
+  scope: "Step 1 moves the N factor across by inversion. Step 2 uses the right-coset difference and conversely compares m with the identity. Step 3 combines existence and uniqueness. Right cosets suffice throughout."

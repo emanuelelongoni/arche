@@ -12,7 +12,7 @@ python3 tools/source.py cat.cancel.mono  # an atom: see book_index in the report
 | Chapter | Entries | Exact | Stronger | Partial | Missing | Questions to the reader that a problem atom sets | Printed proofs held by the same route | Closest match has a linked Lean certificate | Closest match has Lean named only in a comment | Faults in print |
 |---|---|---|---|---|---|---|---|---|---|---|
 | [1. Introduction](chapter-1.md) | 1 | 1 | 0 | 0 | 0 | 0 of 0 | 0 of 0 | 0 of 1 | 0 of 1 | 0 |
-| [2. Groups, and categories of groups](chapter-2.md) | 60 | 57 | 3 | 0 | 0 | 4 of 4 | 18 of 18 | 26 of 60 | 6 of 60 | 1 |
+| [2. Groups, and categories of groups](chapter-2.md) | 60 | 57 | 3 | 0 | 0 | 4 of 4 | 18 of 18 | 32 of 60 | 4 of 60 | 1 |
 | [3. Sets, classes, collections, plurals](chapter-3.md) | 3 | 3 | 0 | 0 | 0 | 0 of 0 | 0 of 0 | 1 of 3 | 0 of 3 | 0 |
 | [4. Where do categories of groups live?](chapter-4.md) | 8 | 8 | 0 | 0 | 0 | 0 of 0 | 1 of 2 | 2 of 8 | 0 of 8 | 0 |
 | [5. Categories in general](chapter-5.md) | 49 | 45 | 4 | 0 | 0 | 4 of 4 | 6 of 7 | 39 of 49 | 0 of 49 | 1 |
@@ -37,7 +37,7 @@ python3 tools/source.py cat.cancel.mono  # an atom: see book_index in the report
 | [24. Subobject classifiers](chapter-24.md) | 34 | 34 | 0 | 0 | 0 | 2 of 2 | 23 of 23 | 34 of 34 | 0 of 34 | 3 |
 | [25. Power objects](chapter-25.md) | 8 | 8 | 0 | 0 | 0 | 1 of 1 | 4 of 4 | 7 of 8 | 1 of 8 | 0 |
 | [26. An axiom of infinity: NNOs](chapter-26.md) | 26 | 25 | 1 | 0 | 0 | 6 of 6 | 10 of 10 | 22 of 26 | 0 of 26 | 2 |
-| **Chapters indexed** | 642 | 626 | 16 | 0 | 0 | 96 of 96 | 263 of 273 | 521 of 642 | 7 of 642 | 38 |
+| **Chapters indexed** | 642 | 626 | 16 | 0 | 0 | 96 of 96 | 263 of 273 | 527 of 642 | 5 of 642 | 38 |
 | Interlude and Chapters 27 onwards, PDF 252–528 (234–510) | not indexed |  |  |  |  |  |  |  |  |  |
 <!-- /table -->
 

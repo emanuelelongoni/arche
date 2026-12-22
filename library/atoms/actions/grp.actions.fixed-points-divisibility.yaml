@@ -3,11 +3,15 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Proposition (a divisibility for fixed points).** Let a group $G$ act on a finite set $X$ ($G$ need not be finite). Let $k$ be a positive integer that divides the index $[G : G_x]$ for every $x \in X$ with $[G : G_x] > 1$. Then
+  *The statement*
+
+  Let a group $G$ act on a finite set $X$ ($G$ need not be finite), and write $\operatorname{Fix}_G(X)$ for the set of fixed points of the action, the set written $X^G$ in [[grp.actions.fixed-points]]. Let $k$ be a positive integer that divides the index $[G : G_x]$ for every $x \in X$ with $[G : G_x] > 1$. Then
 
   $$|\operatorname{Fix}_G(X)| \equiv |X| \pmod k .$$
 
   In particular, if $k$ also divides $|X|$, then $k$ divides the number of fixed points. That number may be $0$.
+
+  *Why the indices are finite*
 
   The indices $[G : G_x]$ are finite because $[G : G_x] = |G \cdot x|$ by [[grp.actions.orbit-stabiliser-index]] and $X$ is finite; the indices greater than $1$ are the sizes of the orbits with more than one point.
 source:
@@ -15,4 +19,23 @@ source:
   first: 144
   last: 152
 references:
+- grp.actions.fixed-points
 - grp.actions.orbit-stabiliser-index
+title: A divisibility for fixed points
+gist: A number that divides the size of every orbit with more than one point divides the difference between the size of the set and the number of fixed points.
+parts:
+- id: statement
+  title: The statement
+- id: indices
+  title: Why the indices are finite
+  reason: The group may be infinite, so the hypothesis on the indices has to be seen to speak of whole numbers.
+requires:
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The conclusion counts the points fixed by every element of the group.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: The hypothesis is about the indices of the stabilisers.
+- atom: grp.actions.orbit-stabiliser-index
+  capability: state
+  reason: It turns the hypothesis on indices into one on the sizes of the orbits with more than one point.

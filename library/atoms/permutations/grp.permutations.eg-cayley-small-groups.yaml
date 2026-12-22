@@ -3,13 +3,17 @@ kind: example
 cluster: permutations
 status: draft
 body: |-
-  **Example (small groups as permutation groups).**
+  *$C_3$*
 
-  *$C_3$.* Label $e, a, a^2$ as $1, 2, 3$. Then $\lambda(a) = (1\,2\,3)$ and $\lambda(a^2) = (1\,3\,2)$, so $\lambda(C_3) = A_3$.
+  Label $e, a, a^2$ as $1, 2, 3$. Then $\lambda(a) = (1\,2\,3)$ and $\lambda(a^2) = (1\,3\,2)$, so $\lambda(C_3) = A_3$.
 
-  *$C_4$ and $V_4$.* These are the two cases above: $\lambda(C_4) = \lbrace e, (1\,2\,3\,4), (1\,3)(2\,4), (1\,4\,3\,2) \rbrace$ and $\lambda(V_4) = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$.
+  *$C_4$ and $V_4$*
 
-  *$S_3$ inside $S_6$.* Label the elements of $S_3$ in the order $e, (1\,2\,3), (1\,3\,2), (1\,2), (1\,3), (2\,3)$ as $1, \dots, 6$. To find $\lambda(c)$ for $c = (1\,2\,3)$, multiply each element on the left by $c$; for instance $c\,(1\,2) = (1\,3)$, since $(1\,2)$ is applied first ($1 \mapsto 2 \mapsto 3$, $2 \mapsto 1 \mapsto 2$, $3 \mapsto 3 \mapsto 1$). The results:
+  These are the two tables of [[grp.permutations.pair-cayley-tables-of-c4-and-v4]]: $\lambda(C_4) = \lbrace e, (1\,2\,3\,4), (1\,3)(2\,4), (1\,4\,3\,2) \rbrace$ and $\lambda(V_4) = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$.
+
+  *$S_3$ inside $S_6$*
+
+  Label the elements of $S_3$ in the order $e, (1\,2\,3), (1\,3\,2), (1\,2), (1\,3), (2\,3)$ as $1, \dots, 6$. To find $\lambda(c)$ for $c = (1\,2\,3)$, multiply each element on the left by $c$; for instance $c\,(1\,2) = (1\,3)$, since $(1\,2)$ is applied first ($1 \mapsto 2 \mapsto 3$, $2 \mapsto 1 \mapsto 2$, $3 \mapsto 3 \mapsto 1$). The results:
 
   | $g$ | $\lambda(g)$ | cycle type | sign |
   |---|---|---|---|
@@ -28,3 +32,35 @@ source:
 references:
 - grp.permutations.cycle-type-of-a-translation
 - grp.permutations.order-twice-odd
+- grp.permutations.pair-cayley-tables-of-c4-and-v4
+title: Small groups as permutation groups
+gist: The left regular representation computed by hand for four small groups, with the cycle type and
+  sign of each image in the case of $S_3$.
+parts:
+- id: c3
+  title: $C_3$
+  reason: The smallest case in which the image is a familiar subgroup, the alternating group on three
+    points.
+- id: c4-and-v4
+  title: $C_4$ and $V_4$
+  reason: Two groups of the same order give two different subgroups of the same symmetric group.
+- id: s3
+  title: $S_3$ inside $S_6$
+  reason: A group that is not abelian, where the product of permutations has to be computed with care
+    about the order.
+requires:
+- atom: grp.permutations.regular-representation
+  capability: apply
+  reason: Each λ(g) is computed from its definition, by multiplying every element on the left by g.
+- atom: grp.permutations.cayley
+  capability: read
+  reason: The examples are instances of the embedding of Cayley's theorem.
+- atom: grp.permutations.pair-cayley-tables-of-c4-and-v4
+  capability: read
+  reason: The images of the two groups of order four are read from the tables computed there.
+- atom: grp.permutations.cycle-type-of-a-translation
+  capability: read
+  reason: The cycle types in the table for S_3 are compared with what that theorem predicts.
+- atom: grp.permutations.order-twice-odd
+  capability: read
+  reason: The even permutations in the image of S_3 form the subgroup of index two that the theorem promises.

@@ -2,9 +2,47 @@ id: tech.shear-the-complement
 kind: technique
 cluster: techniques
 status: draft
-body: In a semidirect product of N by H, replace the complement H by the set of elements d(h) h for a
-  suitable map d from H to N; when H acts as conjugation by t(h) for a homomorphism t, the choice d =
-  t^-1 gives a complement that commutes with N, and the product is direct.
+title: Shearing the complement
+gist: A complement that behaves badly is replaced by another one, obtained by multiplying each of its
+  elements by an element of the normal subgroup.
+body: |-
+  *When to use it*
+
+  A normal subgroup $N$ of $G$ has a complement $H$, and $H$ is not the complement wanted: it is not normal, or it does not commute with $N$, or another copy of the quotient is needed. Is there a different complement that does better?
+
+  *The method*
+
+  Let $N \trianglelefteq G$ with a complement $H$. A complement contains exactly one element of each coset of $N$ ([[grp.products.complement-is-transversal-subgroup]]), and the coset of $h \in H$ is $Nh$. So every complement is a set
+
+  $$H_d = \lbrace d(h)\,h : h \in H \rbrace$$
+
+  for one map $d : H \to N$. To shear $H$ is to replace it by such a set. In the semidirect product of $N$ by $H$ this is the move: replace the complement $H$ by the set of elements $d(h)\,h$ for a suitable map $d$ from $H$ to $N$.
+
+  (a) Choose $d$. Write down what the element $d(h)\,h$ is asked to do, and solve for $d(h)$.
+
+  (b) Check that $H_d$ is a subgroup. The product of two of its elements is
+
+  $$d(h)\,h \cdot d(h')\,h' = d(h)\,\bigl(h\,d(h')\,h^{-1}\bigr)\,hh' ,$$
+
+  and $d(h)\,(h\,d(h')\,h^{-1})$ lies in $N$. The only element of $H_d$ in the coset $N hh'$ is $d(hh')\,hh'$, so the product lies in $H_d$ exactly when $d(hh') = d(h)\,h\,d(h')\,h^{-1}$. A map $d$ with this property for all $h, h' \in H$ is a crossed homomorphism for the action of $H$ on $N$ by conjugation ([[grp.products.crossed-homomorphism]]), and for such a $d$ the set $H_d$ is a subgroup and a complement of $N$ ([[grp.products.complements-and-crossed-homomorphisms]]). This is the check that can fail.
+
+  (c) Use the new complement. $G$ is the internal semidirect product of $N$ and $H_d$ ([[grp.products.internal-semidirect-product]]), and if $H_d$ commutes elementwise with $N$ it is their internal direct product ([[grp.products.normal-complement-criteria]]).
+
+  *The case of an inner action*
+
+  Suppose $H$ acts on $N$ as conjugation by $t(h)$ for a homomorphism $t : H \to N$; that is, $h n h^{-1} = t(h)\,n\,t(h)^{-1}$ for all $h \in H$ and $n \in N$. The element asked for is one that commutes with $N$, and $t(h)^{-1} h$ does:
+
+  $$\bigl(t(h)^{-1} h\bigr)\,n\,\bigl(t(h)^{-1} h\bigr)^{-1} = t(h)^{-1}\,(h n h^{-1})\,t(h) = n .$$
+
+  So the choice is $d(h) = t(h)^{-1}$. Check (b) holds because $t$ is a homomorphism:
+
+  $$d(h)\,h\,d(h')\,h^{-1} = t(h)^{-1} \cdot t(h)\,t(h')^{-1}\,t(h)^{-1} = \bigl(t(h)\,t(h')\bigr)^{-1} = t(hh')^{-1} = d(hh') .$$
+
+  So the choice $d = t^{-1}$ gives a complement that commutes with $N$, and the product is direct.
+
+  *In use*
+
+  [[grp.products.inner-action-gives-direct-product.proof-shear-the-complement]] carries out the case of an inner action in the external product $N \rtimes_\varphi H$, where the sheared elements are the pairs $(t(h)^{-1}, h)$. In [[grp.products.false-inner-action-gives-direct-product.witness]] every automorphism $\varphi_h$ is inner and no homomorphism $t$ exists; the sheared element still commutes with the copy of $N$, but check (b) fails: its square is an element of the copy of $N$ other than the identity.
 source:
   path: lessons/groups/products/proposals.yaml
 details:
@@ -31,7 +69,24 @@ requires:
 - atom: grp.products.complements-and-crossed-homomorphisms
   capability: read
   reason: Gives the condition that makes the corrected set a subgroup.
-references: []
+- atom: grp.products.complement-is-transversal-subgroup
+  capability: apply
+  reason: 'It is why every complement has the form $H_d$: a complement meets each coset $Nh$ in exactly
+    one element.'
+- atom: grp.products.crossed-homomorphism
+  capability: state
+  reason: Check (b) is the condition that $d$ be a crossed homomorphism for conjugation.
+- atom: grp.products.normal-complement-criteria
+  capability: apply
+  reason: A complement that commutes elementwise with $N$ makes the product direct.
+references:
+- grp.products.complement-is-transversal-subgroup
+- grp.products.complements-and-crossed-homomorphisms
+- grp.products.crossed-homomorphism
+- grp.products.false-inner-action-gives-direct-product.witness
+- grp.products.inner-action-gives-direct-product.proof-shear-the-complement
+- grp.products.internal-semidirect-product
+- grp.products.normal-complement-criteria
 relations:
 - relation: catalogue-instance
   target: grp.products.false-isomorphic-forces-equivalent-actions
@@ -54,3 +109,20 @@ relations:
 - relation: confusable-with
   target: tech.recognise-a-product-from-inside
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: illuminates
+  target: grp.products.false-inner-action-gives-direct-product.witness
+  reason: The witness is a case where the sheared elements commute with N and still do not form a complement,
+    because the map d is not a crossed homomorphism.
+grain: tactic
+parts:
+- id: cue
+  title: When to use it
+- id: method
+  title: The method
+  reason: Every complement is one of the sets $H_d$, so choosing a complement is choosing the map $d$.
+- id: inner
+  title: The case of an inner action
+  reason: Here the map $d$ can be written down, and the product becomes direct.
+- id: use
+  title: In use
+  reason: One occurrence where the check succeeds and one where it fails.

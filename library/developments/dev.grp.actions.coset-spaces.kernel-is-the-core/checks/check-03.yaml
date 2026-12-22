@@ -1,0 +1,35 @@
+id: dev.grp.actions.coset-spaces.kernel-is-the-core.check-03
+development: dev.grp.actions.coset-spaces.kernel-is-the-core
+about:
+  atom: grp.actions.coset-action.proof-kernel-is-largest-normal-subgroup-inside
+  step: s3
+capability: explain
+form: choice
+question: |-
+  Let $H$ and $N$ be subgroups of a group $G$, and let $G$ act on the left cosets of $H$ by left multiplication. Select every statement that holds for all such $G$, $H$ and $N$.
+choice:
+  multiple: true
+  options:
+  - "If $N$ is normal in $G$ and $N \\subseteq H$, then every element of $N$ fixes every coset of $H$."
+  - "If $N \\subseteq H$, then every element of $N$ fixes every coset of $H$."
+  - "If $N$ is normal in $G$, then every element of $N$ fixes every coset of $H$."
+  - "If every element of $N$ fixes every coset of $H$, then $N \\subseteq H$."
+  - "If every element of $N$ fixes every coset of $H$, then $N$ is normal in $G$."
+  answer: [0, 3]
+explanation: |-
+  The first statement is Step 3 of the proof: for $n \in N$ and $a \in G$, normality puts $a^{-1}na$ in $N$, the inclusion puts it in $H$, and then $naH = a(a^{-1}na)H = aH$. Both hypotheses are used, and neither can be dropped.
+
+  The second statement fails for $G = S_3$ and $N = H = \lbrace e, (1\,2) \rbrace$: the element $(1\,2)$ sends the coset $(1\,3)H$ to $(1\,3\,2)H = (2\,3)H$.
+
+  The third fails for $G = S_3$, $H = \lbrace e, (1\,2) \rbrace$ and $N = A_3$, which is normal in $S_3$: the element $(1\,2\,3)$ lies in none of the stabilisers $\lbrace e, (1\,2) \rbrace$, $\lbrace e, (2\,3) \rbrace$, $\lbrace e, (1\,3) \rbrace$ and fixes no coset.
+
+  The fourth is Step 2 of the proof: an element that fixes every coset fixes the coset $H$, whose stabiliser is $H$.
+
+  The fifth fails in $D_4$, with $r = (1\,2\,3\,4)$ and $s = (2\,4)$, for $H = \lbrace e, r^2, s, r^2 s \rbrace$ and $N = \lbrace e, s \rbrace$. Here $r^2 s = (1\,3)$, the element $r^2$ commutes with every element of $D_4$, and $r s r^{-1} = (1\,3)$, so $rHr^{-1} = H$; also $sHs^{-1} = H$ because $s \in H$. So $H$ is normal in $D_4$, the kernel of the action is $H$, and every element of $N$ fixes every coset. But $rNr^{-1} = \lbrace e, (1\,3) \rbrace$ is not $N$. The elements fixing every coset form a normal subgroup; a subgroup of it need not be normal.
+lean:
+  path: lean/Arche/Developments/ActionsCosetSpacesKernelIsTheCore/Check03.lean
+  declaration: Arche.Developments.ActionsCosetSpacesKernelIsTheCore.Check03.certificate
+  scope: "Proves both universal implications using the actual coset kernel. Checks subgroup closure, the stated normality tests and failure of the other three implications on explicit S₃ and D₄ lists. Uses the explicit permutation enumerations in the text, without a separate proof that they exhaust the abstract groups."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

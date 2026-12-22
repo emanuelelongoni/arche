@@ -3,17 +3,19 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.number-of-conjugates]]: orbit–stabiliser for the action on subgroups.**
+  *The idea*
 
-  *Idea.* The conjugates of $H$ are an orbit and the normaliser is the stabiliser; count the orbit by the index of the stabiliser.
+  The conjugates of $H$ are an orbit and the normaliser is the stabiliser; count the orbit by the index of the stabiliser.
 
-  By [[grp.actions.conjugation-on-subgroups]], $G$ acts on its subgroups by conjugation, the orbit of $H$ is the set of its conjugates, and the stabiliser of $H$ is $N = N_G(H)$. By [[grp.actions.orbit-stabiliser-index]] the orbit has $[G : N]$ elements. That is the formula $\bigl|\lbrace aHa^{-1} : a \in G \rbrace\bigr| = [G : N_G(H)]$.
+  *The argument*
 
-  *Statement 1.* If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $[G : N] = |G| / |N|$, and $|G| = [G:N] \cdot |N|$ shows that it divides $|G|$.
+  *Step 1.* The conjugates of $H$ number $[G : N_G(H)]$. By [[grp.actions.conjugation-on-subgroups]], $G$ acts on its subgroups by conjugation, the orbit of $H$ is the set of its conjugates, and the stabiliser of $H$ is $N = N_G(H)$. By [[grp.actions.orbit-stabiliser-index]] the orbit has $[G : N]$ elements. That is the formula $\bigl|\lbrace aHa^{-1} : a \in G \rbrace\bigr| = [G : N_G(H)]$.
 
-  *Statement 2.* By part 3 of [[grp.actions.conjugation-on-subgroups]], $H \le N \le G$. If $[G : H]$ is finite, the index is multiplicative along this chain ([[grp.cosets.index-multiplicative]]): $[G : H] = [G : N] \cdot [N : H]$, with both factors finite. So $[G : N]$ divides $[G : H]$ and is at most $[G:H]$, with equality exactly when $[N : H] = 1$, that is when $N = H$.
+  *Step 2.* Statement 1 holds: for finite $G$ the number of conjugates is $|G| / |N_G(H)|$ and divides $|G|$. If $G$ is finite, Lagrange's theorem ([[grp.cosets.lagrange]]) gives $[G : N] = |G| / |N|$, and $|G| = [G:N] \cdot |N|$ shows that it divides $|G|$.
 
-  *Statement 3.* $H$ has one conjugate exactly when $[G : N] = 1$, that is $N = G$, which by part 5 of [[grp.actions.conjugation-on-subgroups]] says that $H$ is normal. $\blacksquare$
+  *Step 3.* Statement 2 holds: if $[G : H]$ is finite, the number of conjugates divides $[G : H]$, with equality exactly when $N_G(H) = H$. By part 3 of [[grp.actions.conjugation-on-subgroups]], $H \le N \le G$. If $[G : H]$ is finite, the index is multiplicative along this chain ([[grp.cosets.index-multiplicative]]): $[G : H] = [G : N] \cdot [N : H]$, with both factors finite. So $[G : N]$ divides $[G : H]$ and is at most $[G:H]$, with equality exactly when $[N : H] = 1$, that is when $N = H$.
+
+  *Step 4.* Statement 3 holds: $H$ has one conjugate exactly when it is normal. $H$ has one conjugate exactly when $[G : N] = 1$, that is $N = G$, which by part 5 of [[grp.actions.conjugation-on-subgroups]] says that $H$ is normal. $\blacksquare$
 source:
   path: lessons/groups/actions/07-subgroups-and-subsets.md
   first: 225
@@ -59,3 +61,56 @@ requires:
 - atom: grp.cosets.index-multiplicative
   capability: apply
   reason: Compare the normaliser index with the subgroup index in the subgroup tower.
+title: Proof by orbit and stabiliser for the action on subgroups
+gist: Under conjugation the conjugates of H are one orbit and the normaliser is the stabiliser of H, so
+  the orbit is counted by an index.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The formula comes first and holds for every group; each of the three consequences then adds
+    one hypothesis of its own.
+steps:
+- id: s1
+  title: The formula
+  output: 'The number of conjugates of H is [G : N_G(H)].'
+- id: s2
+  title: Statement 1
+  output: If G is finite, the number of conjugates is |G|/|N_G(H)| and divides |G|.
+  after:
+  - s1
+- id: s3
+  title: Statement 2
+  output: If [G:H] is finite, the number of conjugates divides [G:H], with equality exactly when N_G(H)
+    = H.
+  after:
+  - s1
+- id: s4
+  title: Statement 3
+  output: H has exactly one conjugate exactly when H is normal.
+  after:
+  - s1
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s3
+  - s4
+  note: 's1, s3 and s4 through grp.actions.conjugation-on-subgroups: the orbit and stabiliser of H, H
+    ≤ N_G(H), and the fixed points of the action.'
+- hypothesis: G is finite (statement 1 only)
+  used_in:
+  - s2
+- hypothesis: '[G:H] is finite (statement 2 only)'
+  used_in:
+  - s3
+techniques:
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: The conjugates of H are the orbit of H and N_G(H) is its stabiliser.
+  span:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Actions/FixedCosetCounts.lean
+  declaration: Arche.Lessons.Actions.FixedCosetCounts.conjugates
+  scope: "The conjugation orbit is equivalent to the cosets of the normaliser even for infinite G. Proves the finite order formula and divisibility, the finite index bound with equality criterion, and the normality criterion."

@@ -2,13 +2,10 @@ id: grp.homs.preimage-of-subgroup.proof-kernel-of-composite.comparison
 kind: comparison
 cluster: homomorphisms
 status: draft
-body: '**Comparing the two proofs.** Proof A repeats, for an arbitrary normal $L$, the computation that
-  proved the kernel normal; it needs nothing but the definitions. Proof B does no computation at all:
-  it reuses [[grp.homs.kernel-normal]] by making the preimage into a kernel, and it gives more, namely
-  a homomorphism $G \to H/L$ whose kernel is $f^{-1}(L)$, which the first isomorphism theorem turns into
-  an embedding of $G/f^{-1}(L)$ in $H/L$. Proof B is the habit worth keeping: to prove a subgroup normal,
-  look for a homomorphism that kills exactly it. Proof B covers only the normal case; for the subgroup
-  part a subgroup $L$ that is not normal is not a kernel, and Proof A is the only route given here.'
+body: |-
+  Two proofs are compared: the direct one, [[grp.homs.preimage-of-subgroup.proof-subgroup-test-and-conjugate]], and the one by a kernel, [[grp.homs.preimage-of-subgroup.proof-kernel-of-composite]].
+
+  The direct proof repeats, for an arbitrary normal $L$, the computation that proved the kernel normal; it needs nothing but the definitions. The proof by a kernel makes no computation with conjugates: it reuses [[grp.homs.kernel-normal]] by making the preimage into a kernel, and what it computes is a composite and its kernel; and it gives more, namely a homomorphism $G \to H/L$ whose kernel is $f^{-1}(L)$, which the first isomorphism theorem turns into an embedding of $G/f^{-1}(L)$ in $H/L$. The proof by a kernel is the habit worth keeping: to prove a subgroup normal, look for a homomorphism that kills exactly it. It covers only the normal case; for the subgroup part a subgroup $L$ that is not normal is not a kernel, and the direct proof is the only route of the two.
 source:
   path: lessons/groups/homomorphisms/04-kernels-and-projections.md
   first: 252
@@ -18,3 +15,17 @@ source_proof_group:
 - grp.homs.preimage-of-subgroup.proof-kernel-of-composite
 references:
 - grp.homs.kernel-normal
+- grp.homs.preimage-of-subgroup.proof-kernel-of-composite
+- grp.homs.preimage-of-subgroup.proof-subgroup-test-and-conjugate
+title: Two proofs that preimages of normal subgroups are normal
+gist: One proof conjugates and checks; the other makes the preimage a kernel and so also produces a homomorphism into $H/L$.
+compares:
+- grp.homs.preimage-of-subgroup.proof-subgroup-test-and-conjugate
+- grp.homs.preimage-of-subgroup.proof-kernel-of-composite
+relations:
+- relation: illuminates
+  target: grp.homs.preimage-of-subgroup.proof-subgroup-test-and-conjugate
+  reason: It says that this proof needs only the definitions and is the one of the two that covers a subgroup $L$ that is not normal.
+- relation: illuminates
+  target: grp.homs.preimage-of-subgroup.proof-kernel-of-composite
+  reason: It says what this proof produces beyond normality, a homomorphism into $H/L$ whose kernel is the preimage.

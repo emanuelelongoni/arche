@@ -1,0 +1,21 @@
+id: dev.grp.actions.n-factorial.small-index.check-07
+development: dev.grp.actions.n-factorial.small-index
+about:
+  atom: grp.actions.n-factorial
+capability: apply
+form: number
+question: |-
+  A group $G$ of order $24$ has a subgroup $H$ of order $8$, and $H$ is not normal in $G$. What is the order of the core of $H$?
+number:
+  answer: 4
+explanation: |-
+  The index of $H$ is $24 / 8 = 3$. With $N$ the core, $[G:N]$ is a multiple of $3$ that divides $3! = 6$, so it is $3$ or $6$. If it were $3 = [G:H]$, then $[H:N] = 1$ and $H = N$ would be normal, which it is not. So $[G:N] = 6$ and $|N| = 24 / 6 = 4$.
+
+  Nothing was asked about which group $G$ is, or which subgroup of order $4$ the core is. The theorem gives the order before either is known.
+lean:
+  path: lean/Arche/Developments/ActionsNFactorialSmallIndex/Check07.lean
+  declaration: Arche.Developments.ActionsNFactorialSmallIndex.Check07.certificate
+  scope: "Every nonnormal subgroup of order 8 in a group of order 24 has core of order 4. No existence claim."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

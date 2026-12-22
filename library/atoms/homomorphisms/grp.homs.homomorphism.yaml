@@ -3,19 +3,29 @@ kind: definition
 cluster: homomorphisms
 status: draft
 body: |-
-  **Definition (homomorphism, kernel, image).** A *homomorphism* from $G$ to $H$ is a map $f \colon G \to H$ such that
+  *Homomorphism*
+
+  Let $G$ and $H$ be groups. A *homomorphism* from $G$ to $H$ is a map $f \colon G \to H$ such that
 
   $$f(ab) = f(a)\, f(b) \qquad \text{for all } a, b \in G .$$
 
   The product on the left is taken in $G$ and the product on the right in $H$. In additive notation the rule reads $f(a + b) = f(a) + f(b)$.
 
-  The *kernel* of $f$ is the set of elements sent to the identity of $H$, and the *image* of $f$ is the set of values:
+  *Kernel and image*
+
+  Let $f \colon G \to H$ be a homomorphism. The *kernel* of $f$ is the set of elements sent to the identity of $H$, and the *image* of $f$ is the set of values:
 
   $$\ker f = \lbrace a \in G : f(a) = e_H \rbrace , \qquad \operatorname{im} f = f(G) = \lbrace f(a) : a \in G \rbrace .$$
 
-  For a subset $S \subseteq G$ write $f(S) = \lbrace f(s) : s \in S \rbrace$. For $h \in H$, the *fibre* of $f$ over $h$ is the set $\lbrace a \in G : f(a) = h \rbrace$ of elements sent to $h$; it is non-empty exactly when $h \in \operatorname{im} f$.
+  For a subset $S \subseteq G$ write $f(S) = \lbrace f(s) : s \in S \rbrace$.
 
-  *Notation.* $f(a)^k$ means $(f(a))^k$, and $f(a)^{-1}$ means the inverse of $f(a)$ in $H$. This library writes a map to the left of its argument and composes right to left: $(g \circ f)(a) = g(f(a))$. Some books write maps on the right, as $(a)f$ or $a^f$, and then the composite "first $f$, then $g$" is written $fg$; the mathematics is the same, but formulas must be read in the other order.
+  *Fibre*
+
+  Let $f \colon G \to H$ be a homomorphism. For $h \in H$, the *fibre* of $f$ over $h$ is the set $\lbrace a \in G : f(a) = h \rbrace$ of elements sent to $h$; it is non-empty exactly when $h \in \operatorname{im} f$.
+
+  *Notation*
+
+  $f(a)^k$ means $(f(a))^k$, and $f(a)^{-1}$ means the inverse of $f(a)$ in $H$. This library writes a map to the left of its argument and composes right to left: $(g \circ f)(a) = g(f(a))$. Some books write maps on the right, as $(a)f$ or $a^f$, and then the composite "first $f$, then $g$" is written $fg$; the mathematics is the same, but formulas must be read in the other order.
 source:
   path: lessons/groups/homomorphisms/01-homomorphisms.md
   first: 108
@@ -25,3 +35,20 @@ requires:
 - atom: grp.foundations.group
   capability: read
   reason: The map preserves the group operation in its domain and codomain.
+title: Homomorphism, kernel, image and fibre
+gist: A map between groups that carries products to products, with names for what it sends to the identity,
+  for the values it takes, and for what it sends to one value.
+parts:
+- id: homomorphism
+  title: Homomorphism
+- id: kernel-and-image
+  title: Kernel and image
+  reason: The two sets measure how far the map is from injective and from surjective.
+- id: fibre
+  title: Fibre
+  reason: The kernel is the fibre over the identity, so this widens that definition from one value to
+    every value.
+- id: notation
+  title: Notation
+  reason: Maps are written on the left and composed right to left, and a reader of other books needs to
+    know which convention a formula follows.

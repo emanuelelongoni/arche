@@ -2,15 +2,17 @@ id: grp.fixed.centre
 kind: example
 cluster: fixed-points
 status: draft
-body: For a group P of order pⁿ, p prime and n positive, let P act on itself by conjugation. The equations
-  gxg⁻¹ = x mean gx = xg for every g, so the fixed points are the centre. Its size is divisible by
-  p since p divides |P|. The identity is central, so there are at least p central elements and at
-  least p − 1 others besides the identity.
+title: The centre of a group of order $p^n$ as a fixed-point set
+gist: Conjugation of a group of order $p^n$, $n \ge 1$, on itself has the centre as its fixed points, so
+  the centre has order divisible by $p$.
+body: For a group $P$ of order $p^n$, $p$ prime and $n$ positive, let $P$ act on itself by conjugation.
+  The equations $g x g^{-1} = x$ mean $gx = xg$ for every $g$, so the fixed points are the centre. Its
+  size is divisible by $p$ since $p$ divides $|P|$. The identity is central, so there are at least $p$
+  central elements and at least $p - 1$ others besides the identity.
 source:
   path: library/evidence/fixed-points.md
   original: true
-references:
-- grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
+references: []
 requires:
 - atom: grp.actions.conjugation-action
   capability: apply
@@ -23,7 +25,8 @@ requires:
   reason: Count all points modulo p by the singleton orbits of the p-group.
 - atom: grp.actions.fixed-point-exists
   capability: apply
-  reason: Apply part 2 with the identity as the known point.
+  reason: Since p divides the size of the set and the identity is a fixed point, there are at least p fixed
+    points.
 relations:
 - relation: illuminates
   target: grp.pgroups.centre-nontrivial

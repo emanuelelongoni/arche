@@ -3,11 +3,17 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of the corollary.**
+  *The idea*
 
-  *Idea.* A non-negative number congruent to $\rho$ is at least $\rho$; a positive multiple of $p$ is at least $p$.
+  A non-negative number congruent to $\rho$ is at least $\rho$; a positive multiple of $p$ is at least $p$.
 
-  Let $f = |\operatorname{Fix}_G(X)|$. By [[grp.actions.fixed-point-congruence]], $f \equiv |X| \equiv \rho \pmod p$. The non-negative integers congruent to $\rho$ modulo $p$ are $\rho, \rho + p, \rho + 2p, \dots$, so $f \ge \rho$; if $p$ does not divide $|X|$ then $\rho \ge 1$. If $p$ divides $|X|$ then $p$ divides $f$, and if moreover $f \ge 1$ then $f$ is a positive multiple of $p$, so $f \ge p$. $\blacksquare$
+  *The argument*
+
+  *Step 1.* The number of fixed points is congruent to $\rho$ modulo $p$. Let $f = |\operatorname{Fix}_G(X)|$. By [[grp.actions.fixed-point-congruence]], $f \equiv |X| \equiv \rho \pmod p$.
+
+  *Step 2.* $f \ge \rho$, and $f \ge 1$ when $p$ does not divide $|X|$. The non-negative integers congruent to $\rho$ modulo $p$ are $\rho, \rho + p, \rho + 2p, \dots$, so $f \ge \rho$; if $p$ does not divide $|X|$ then $\rho \ge 1$. This is statement 1.
+
+  *Step 3.* If $p$ divides $|X|$ and $f \ge 1$, then $f \ge p$. If $p$ divides $|X|$ then $p$ divides $f$, and if moreover $f \ge 1$ then $f$ is a positive multiple of $p$, so $f \ge p$. This is statement 2. $\blacksquare$
 source:
   path: lessons/groups/actions/08-fixed-point-congruence.md
   first: 194
@@ -17,6 +23,12 @@ cited_uses:
   citation: '[[grp.actions.fixed-point-congruence]].'
 proves: grp.actions.fixed-point-exists
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Actions/FixedPoints.lean
+  declaration: Arche.FixedPoints.guarantees
+  scope: For every finite action of a group of order p^n with p prime, count takes the congruence from
+    byOrbits (s1). The bound by the remainder gives a fixed point for nonzero residue (s2), and a
+    positive fixed-point count divisible by p is at least p (s3).
 references:
 - grp.actions.fixed-point-congruence
 annotations:
@@ -29,3 +41,45 @@ requires:
   capability: apply
   reason: Compare the nonnegative fixed-point count with the remainder of the acted-on set size modulo
     p.
+title: Reading the congruence for a whole number
+gist: The corollary is the congruence together with two facts about non-negative integers in a residue class.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The congruence is cited once, and each statement is then a remark about the integers in one residue class.
+steps:
+- id: s1
+  title: The residue
+  output: $f = |\operatorname{Fix}_G(X)|$ satisfies $f \equiv \rho \pmod p$.
+- id: s2
+  title: At least the remainder
+  output: $f \ge \rho$, and $f \ge 1$ if $p$ does not divide $|X|$.
+  after:
+  - s1
+- id: s3
+  title: From one fixed point to $p$
+  output: If $p$ divides $|X|$ and $f \ge 1$, then $f \ge p$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $G$ acts on $X$
+  used_in:
+  - s1
+- hypothesis: $G$ has order $p^n$
+  used_in:
+  - s1
+- hypothesis: $p$ is a prime
+  used_in:
+  - s1
+- hypothesis: $X$ is finite
+  used_in:
+  - s1
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: Steps 2 and 3 carry out the first two readings of the move for any action of a group of order $p^n$ on
+    a finite set, and Step 2 also gives the bound by the remainder.
+  span:
+  - s2
+  - s3

@@ -3,21 +3,55 @@ kind: example
 cluster: actions
 status: draft
 body: |-
-  **Example (a group acting on itself is regular).** Let $G$ act on the set $G$ by left multiplication, $g \cdot x = gx$. It is an action, since $ex = x$ and $(gh)x = g(hx)$. It is transitive: $y x^{-1}$ carries $x$ to $y$. It is free: $gx = x$ gives $g = e$ on multiplying by $x^{-1}$ on the right. So it is regular, and the orbit map at $e$ is the identity map of $G$. Every regular action is isomorphic to this one: the orbit map at any point is an equivariant bijection from $G$, acting on itself by left multiplication, onto the set acted on ([[grp.actions.regular-is-the-group-itself]], proved in [[grp.actions.regular-criteria.proof-orbit-map-is-a-bijection]]). Its permutation representation sends $g$ to the permutation $x \mapsto gx$ of $G$; it is injective because the action is free, and that is Cayley's theorem ([[grp.permutations.cayley]]). For $S_3$ acting on its own six elements, each of the five elements other than $e$ acts as a permutation of the six-element set $S_3$ with no fixed point.
+  *The action*
 
-  Other regular actions: the $n$ rotations of a regular $n$-gon on its vertices, the rotation group $C_4$ and the four-group $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ acting on the corners of a square ([[grp.actions.pair-rotations-and-four-group]]), and the translations of $\mathbb{R}^n$ on $\mathbb{R}^n$, where exactly one translation, by $y - x$, carries $x$ to $y$.
+  Let $G$ act on the set $G$ by left multiplication, $g \cdot x = gx$. It is an action, since $ex = x$ and $(gh)x = g(hx)$. It is transitive: $y x^{-1}$ carries $x$ to $y$. It is free: $gx = x$ gives $g = e$ on multiplying by $x^{-1}$ on the right. So it is regular, and the orbit map at $e$ is the identity map of $G$. Every regular action is isomorphic to this one: the orbit map at any point is an equivariant bijection from $G$, acting on itself by left multiplication, onto the set acted on ([[grp.actions.regular-is-the-group-itself]], proved in [[grp.actions.regular-is-the-group-itself.proof-use-the-orbit-map]]).
+
+  *Its permutation representation*
+
+  Let $G$ act on itself by left multiplication. Its permutation representation sends $g$ to the permutation $x \mapsto gx$ of $G$; it is injective because the action is free, and that is Cayley's theorem ([[grp.permutations.cayley]]). For $S_3$ acting on its own six elements, each of the five elements other than $e$ acts as a permutation of the six-element set $S_3$ with no fixed point.
+
+  *Other regular actions*
+
+  The following actions are also regular: the $n$ rotations of a regular $n$-gon on its vertices, the rotation group $C_4$ and the four-group $V = \lbrace e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3) \rbrace$ acting on the corners of a square ([[grp.actions.pair-rotations-and-four-group]]), and the translations of $\mathbb{R}^n$ on $\mathbb{R}^n$, where exactly one translation, by $y - x$, carries $x$ to $y$.
 source:
   path: lessons/groups/actions/03-transitive-and-regular.md
   first: 350
   last: 354
 references:
 - grp.actions.pair-rotations-and-four-group
-- grp.actions.regular-criteria
-- grp.actions.regular-criteria.proof-orbit-map-is-a-bijection
 - grp.actions.regular-is-the-group-itself
+- grp.actions.regular-is-the-group-itself.proof-use-the-orbit-map
 - grp.permutations.cayley
 relations:
 - relation: illuminates
   target: grp.permutations.cayley
   reason: Cayley's embedding of G in the symmetric group on G is the permutation representation of the
     action of G on itself by left multiplication, and it is injective because that action is free.
+title: A group acting on itself is regular
+gist: Left multiplication on the elements of a group is the model of every regular action, and its permutation
+  representation is the embedding of Cayley's theorem.
+parts:
+- id: action
+  title: The action
+  reason: The three defining properties of a regular action are checked for left multiplication, each
+    in one line.
+- id: representation
+  title: Its permutation representation
+  reason: Freeness of the action is what makes the embedding of Cayley's theorem injective.
+- id: others
+  title: Other regular actions
+  reason: Regular actions that do not look like a group multiplying itself until a point is chosen.
+requires:
+- atom: grp.actions.regular-action
+  capability: recognise
+  reason: The example checks that left multiplication is transitive and free.
+- atom: grp.actions.regular-is-the-group-itself
+  capability: read
+  reason: Every regular action is identified with this one by an orbit map.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The second part reads the action as a homomorphism to the symmetric group on G.
+- atom: grp.permutations.cayley
+  capability: read
+  reason: The injectivity of that homomorphism is Cayley's theorem.

@@ -3,12 +3,38 @@ kind: witness
 cluster: homomorphisms
 status: draft
 body: |-
+  *The witnesses*
+
   The smallest: $G = N = C_2$ and $M$ trivial. Then $MN = G$, so the left side is trivial, while $G/M \cong C_2$. A less degenerate one: $G = C_6 = \langle a \rangle$, $N = \langle a^3 \rangle$ of order $2$, $M = \langle a^2 \rangle$ of order $3$. Then $MN = G$ and the left side is trivial, while $G/M$ has order $2$.
 
-  *Where the argument fails.* The map $aN \mapsto aM$ is not well defined: in $C_6$, $N = a^3 N$, but $M \ne a^3 M$ because $a^3 \notin M$. The universal property needs $N \subseteq \ker(G \to G/M) = M$. What is true, by the third theorem for the nested pair $N \le MN$: $(G/N)/(MN/N) \cong G/MN$. Exercise 8 is a proof of the false statement with the wrong step to be found.
+  *Where the argument fails*
+
+  The map $aN \mapsto aM$ is not well defined: in $C_6$, $N = a^3 N$, but $M \ne a^3 M$ because $a^3 \notin M$. The universal property needs $N \subseteq \ker(G \to G/M) = M$. What is true, by the third theorem for the nested pair $N \le MN$: $(G/N)/(MN/N) \cong G/MN$. [[x.grp.homs.correspondence.08]] is a proof of the false statement with the wrong step to be found.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 483
   last: 491
 refutes: grp.homs.false-third-without-containment
-references: []
+references:
+- x.grp.homs.correspondence.08
+title: Cyclic groups of orders two and six
+gist: When $MN$ is the whole group the left side is trivial, while $G/M$ is not.
+parts:
+- id: witness
+  title: The witnesses
+  reason: In the second witness neither subgroup contains the other.
+- id: failure
+  title: Where the argument fails
+  reason: The map of the third theorem needs the containment to be defined at all.
+requires:
+- atom: grp.homs.third-isomorphism
+  capability: read
+  reason: The true statement is this theorem applied to the pair $N \le MN$.
+- atom: grp.homs.quotient-universal-property
+  capability: read
+  reason: It gives the condition under which a map on cosets of $N$ exists, which fails here.
+relations:
+- relation: illuminates
+  target: x.grp.homs.correspondence.08
+  reason: That problem gives a purported proof of the claim and asks for the wrong step, which is the step this
+    witness locates.

@@ -3,9 +3,13 @@ kind: refuted-claim
 cluster: cosets
 status: draft
 body: |-
-  **False: "if $g H g^{-1} \subseteq H$ for one element $g$, then $g H g^{-1} = H$, so $g$ normalises $H$."**
+  *The false claim*
 
-  *Why it is tempting.* Conditions 1 and 2 of [[grp.cosets.normal-subgroup]] are equivalent, and it is natural to read the equivalence one $g$ at a time. When $H$ is finite the reading is correct, by counting.
+  "If $g H g^{-1} \subseteq H$ for one element $g$, then $g H g^{-1} = H$, so $g$ normalises $H$."
+
+  *Why it is tempting*
+
+  Conditions 1 and 2 of [[grp.cosets.normal-subgroup]] are equivalent, and it is natural to read the equivalence one $g$ at a time. When $H$ is finite the reading is correct, by counting.
 source:
   path: lessons/groups/cosets/08-normal-subgroups.md
   first: 409
@@ -17,3 +21,14 @@ relations:
   target: grp.cosets.false-conjugate-into-is-equal
   reason: Both rest on the same witness, the translations by integers conjugated by q ↦ 2q; here the point
     is that the inclusion for one g does not give normality, while the inclusion for every g does.
+title: Inclusion of one conjugate
+gist: That a single conjugate of a subgroup lies inside it does not make that conjugate equal to it.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.cosets.conjugate-subgroup
+  capability: read
+  reason: The claim compares a subgroup with one of its conjugates.

@@ -2,22 +2,94 @@ id: grp.sylow.binomial-congruence.proof-count-in-a-cyclic-group
 kind: proof
 cluster: sylow
 status: draft
+proves: grp.sylow.binomial-congruence
+title: Counting the subsets of a cyclic group orbit by orbit
+gist: A cyclic group of order $p^n m$ translates its subsets of size $p^k$, and exactly one orbit, the cosets of its subgroup of order $p^k$, has size $p^{n-k} m$, while every other orbit has size divisible by $p^{n-k+1}$.
 body: |-
-  **Proof A of the binomial congruence: count the subsets in a cyclic group.**
+  *The idea*
 
-  *Idea.* $\binom{p^n m}{p^k}$ is the number of subsets of size $p^k$ of any group of order $p^n m$. Choose the group whose subgroups are known, a cyclic one, let it translate the subsets, and add up the orbits.
+  $\binom{p^n m}{p^k}$ is the number of subsets of size $p^k$ of any group of order $p^n m$. Choose the group whose subgroups are known, a cyclic one, let it translate the subsets, and add up the orbits.
 
-  Let $N = p^n m$ and let $C$ be a cyclic group of order $N$ (for instance the integers modulo $N$, written multiplicatively). Let $\Omega_k$ be the set of subsets of $C$ of size $p^k$, so $|\Omega_k| = \binom{N}{p^k}$, and let $C$ act on $\Omega_k$ by translation.
+  *The argument*
 
-  *Every orbit has size $p^{n-j} m$ with $j \le k$.* Let $S \in \Omega_k$ with stabiliser $C_S$. By part 2 of [[grp.sylow.stabiliser-of-a-subset]], $|C_S|$ divides $p^k$, so $|C_S| = p^j$ with $j \le k$. By [[grp.actions.orbit-stabiliser-finite-count]] the orbit of $S$ has $N / p^j = p^{n-j} m$ elements.
+  Let $p$ be a prime, $n \ge 0$ and $m \ge 1$ whole numbers, and $0 \le k \le n$.
 
-  *The orbits with $j = k$.* A cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]); let $Z_k$ be the subgroup of $C$ of order $p^k$. If $|C_S| = p^k = |S|$, then by part 3 of the lemma $S$ is a right coset of the subgroup $C_S$, which has order $p^k$, so $C_S = Z_k$ and $S$ is a coset of $Z_k$. Conversely every coset of $Z_k$ is a right coset of a subgroup of order $p^k$, so by part 3 its stabiliser is $Z_k$, of order $p^k$. So the members of $\Omega_k$ with $j = k$ are exactly the cosets of $Z_k$. By part 3 again they form a single orbit, the set of left cosets of $Z_k$, which has $[C : Z_k] = p^{n-k} m$ elements.
+  *Step 1.* A cyclic group $C$ of order $N = p^n m$ acts by translation on the set $\Omega_k$ of its subsets of size $p^k$, and $|\Omega_k| = \binom{N}{p^k}$. Let $N = p^n m$ and let $C$ be a cyclic group of order $N$ (for instance the integers modulo $N$, written multiplicatively). Let $\Omega_k$ be the set of subsets of $C$ of size $p^k$, so $|\Omega_k| = \binom{N}{p^k}$, and let $C$ act on $\Omega_k$ by translation, $g \cdot S = gS$, which is an action and keeps the size of a subset ([[grp.actions.subset-actions-preserve-size]]).
 
-  *The sum.* The orbits partition $\Omega_k$ ([[grp.actions.orbits-partition]]). One orbit has $p^{n-k} m$ elements. Every other orbit has $p^{n-j} m$ elements with $j \le k - 1$, a multiple of $p^{n-k+1}$. So
+  *Step 2.* Every orbit has size $p^{n-j} m$ with $j \le k$, where $p^j$ is the order of the stabiliser of a member of the orbit. Let $S \in \Omega_k$ with stabiliser $C_S$. By part 2 of [[grp.sylow.stabiliser-of-a-subset]], $|C_S|$ divides $p^k$, so $|C_S| = p^j$ with $j \le k$, because $p$ is prime. By [[grp.actions.orbit-stabiliser-finite-count]] the orbit of $S$ has $N / p^j = p^{n-j} m$ elements.
+
+  *Step 3.* The members of $\Omega_k$ with $j = k$ form a single orbit, of size $p^{n-k} m$. A cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]]); let $Z_k$ be the subgroup of $C$ of order $p^k$. If $|C_S| = p^k = |S|$, then by part 3 of [[grp.sylow.stabiliser-of-a-subset]] $S$ is a right coset of the subgroup $C_S$, which has order $p^k$, so $C_S = Z_k$ and $S$ is a coset of $Z_k$. Conversely every coset of $Z_k$ is a right coset of a subgroup of order $p^k$, so by the same part 3 its stabiliser is $Z_k$, of order $p^k$. So the members of $\Omega_k$ with $j = k$ are exactly the cosets of $Z_k$. By the same part 3 once more they form a single orbit, the set of left cosets of $Z_k$, which has $[C : Z_k] = p^{n-k} m$ elements.
+
+  *Step 4.* The number $\binom{N}{p^k}$ is congruent to $p^{n-k} m$ modulo $p^{n-k+1}$. The orbits partition $\Omega_k$ ([[grp.actions.orbits-partition]]). One orbit has $p^{n-k} m$ elements. Every other orbit has $p^{n-j} m$ elements with $j \le k - 1$, a multiple of $p^{n-k+1}$. So
 
   $$\binom{N}{p^k} = |\Omega_k| \equiv p^{n-k} m \pmod{p^{n-k+1}} .$$
 
-  For $k = n$ this reads $\binom{p^n m}{p^n} \equiv m \pmod p$. If $p \nmid m$, then $p^{n-k} m$ is divisible by $p^{n-k}$ and not by $p^{n-k+1}$, and so is $\binom{N}{p^k}$, which differs from it by a multiple of $p^{n-k+1}$. $\blacksquare$
+  *Step 5.* The case $k = n$ is a congruence modulo $p$, and if $p \nmid m$ then $p^{n-k}$ is the exact power of $p$ dividing $\binom{N}{p^k}$. For $k = n$ the congruence of Step 4 reads $\binom{p^n m}{p^n} \equiv m \pmod p$. If $p \nmid m$, then $p^{n-k} m$ is divisible by $p^{n-k}$ and not by $p^{n-k+1}$, and so is $\binom{N}{p^k}$, which differs from it by a multiple of $p^{n-k+1}$. In particular, for $k = n$, $p$ does not divide $\binom{p^n m}{p^n}$. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It sorts the orbits by the order of their stabilisers and shows that every order below the largest possible one gives a term that vanishes modulo $p^{n-k+1}$.
+steps:
+- id: s1
+  title: The cyclic group and its subsets
+  output: A cyclic group $C$ of order $N = p^n m$ acts by translation on the set $\Omega_k$ of its subsets of size $p^k$, and $|\Omega_k| = \binom{N}{p^k}$.
+- id: s2
+  title: The sizes an orbit can have
+  output: The orbit of $S \in \Omega_k$ has $p^{n-j} m$ elements, where $p^j$ is the order of the stabiliser of $S$ and $j \le k$.
+  after:
+  - s1
+- id: s3
+  title: The orbit of cosets
+  output: The members of $\Omega_k$ whose stabiliser has order $p^k$ are the cosets of the subgroup of order $p^k$, and they form one orbit of size $p^{n-k} m$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Add up the orbits
+  output: $\binom{N}{p^k} \equiv p^{n-k} m \pmod{p^{n-k+1}}$.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: The two special readings
+  output: $\binom{p^n m}{p^n} \equiv m \pmod p$, and if $p \nmid m$ then $p^{n-k}$ is the exact power of $p$ dividing $\binom{p^n m}{p^k}$.
+  after:
+  - s4
+hypotheses:
+- hypothesis: $p$ is prime
+  used_in:
+  - s2
+  note: s2 uses that a divisor of $p^k$ is a power of $p$, which can fail when $p$ is composite and $k \ge 1$; for example, $2$ divides $4$ and is not a power of $4$. s3 takes from s2 the exponent $j$ by which it sorts the subsets, and s4 the list of possible orbit sizes.
+- hypothesis: $n \ge 0$ and $m \ge 1$ are whole numbers
+  used_in:
+  - s1
+  note: s1 needs $N = p^n m \ge 1$ for a cyclic group of order $N$ to exist.
+- hypothesis: $0 \le k \le n$
+  used_in:
+  - s1
+  - s3
+  - s4
+  note: s1 takes subsets of size $p^k$; s3 needs $p^k$ to divide $N$ for the subgroup of order $p^k$ to exist; s4 needs $p^{n-k+1}$ to be a whole number.
+- hypothesis: $p$ does not divide $m$
+  used_in:
+  - s5
+  note: Used only for the exact power of $p$ in s5; the congruence in s4 does not need it.
+techniques:
+- atom: tech.count-two-ways
+  citation: The subsets of size $p^k$ are counted once by the binomial coefficient and once orbit by orbit.
+  span: whole
+- atom: tech.act-on-subsets-of-fixed-size
+  citation: A group of the right order translates its subsets of size $p^k$, and the stabilisers have order dividing $p^k$.
+  span:
+  - s1
+  - s2
+- atom: tech.orbit-sizes-divide-the-order
+  citation: The count is a sum of orbit sizes, each of the form $p^{n-j} m$, and every one except that of the orbit of cosets is a multiple of $p^{n-k+1}$.
+  span:
+  - s2
+  - s4
 source:
   path: lessons/groups/sylow/02-existence.md
   first: 202
@@ -35,11 +107,11 @@ cited_uses:
 - atom: grp.sylow.stabiliser-of-a-subset
   citation: '[[grp.sylow.stabiliser-of-a-subset]], [[grp.foundations.subgroups-of-cyclic]], [[grp.actions.orbits-partition]],
     [[grp.actions.orbit-stabiliser]].'
-proves: grp.sylow.binomial-congruence
 scope_review: reconciled
 references:
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.orbits-partition
+- grp.actions.subset-actions-preserve-size
 - grp.foundations.subgroups-of-cyclic
 - grp.sylow.stabiliser-of-a-subset
 annotations:
@@ -49,6 +121,12 @@ annotations:
   packaging:
   - 'Direct: one set counted twice, once by the binomial coefficient and once orbit by orbit.'
 requires:
+- atom: grp.sylow.binomial-congruence
+  capability: read
+  reason: This is the assertion to be proved.
+- atom: grp.actions.subset-actions-preserve-size
+  capability: apply
+  reason: Translation is an action and keeps the size of a subset, so the cyclic group acts on its subsets of size $p^k$.
 - atom: grp.foundations.subgroups-of-cyclic
   capability: apply
   reason: A cyclic group has exactly one subgroup of each possible order, isolating the unique relevant
@@ -62,3 +140,7 @@ requires:
 - atom: grp.actions.orbits-partition
   capability: apply
   reason: The subset count is the sum of the orbit sizes.
+lean:
+  path: lean/Arche/Lessons/Sylow/WielandtCounting.lean
+  declaration: Arche.Lessons.Sylow.WielandtCounting.binomial
+  scope: "Counts fixed-size subsets of a cyclic group, isolates the orbit of the unique subgroup of order p^k and sums remaining multiples. Proves the congruence for every positive m and k ≤ n including zero, its full-power specialization, and both exact divisibility conclusions when p does not divide m."

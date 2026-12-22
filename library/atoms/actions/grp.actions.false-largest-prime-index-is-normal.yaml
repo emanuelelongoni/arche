@@ -3,11 +3,28 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "a subgroup whose index is the largest prime dividing $|G|$ is normal."**
+  *The false claim*
 
-  *Why it is tempting.* If the smallest prime works, the other extreme looks as if it should too, for a reason of the same kind.
+  A subgroup of a finite group $G$ whose index is the largest prime dividing $|G|$ is normal.
+
+  *Why it is tempting*
+
+  If the smallest prime works ([[grp.actions.smallest-prime-index]]), the other extreme looks as if it should too, for a reason of the same kind.
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 400
   last: 408
-references: []
+references:
+- grp.actions.smallest-prime-index
+title: Largest prime index does not give normality
+gist: Putting the largest prime where the theorem has the smallest gives a false statement.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+relations:
+- relation: contrasts-with
+  target: grp.actions.smallest-prime-index
+  reason: The theorem holds for the smallest prime dividing the order of the group, and this claim puts
+    the largest in its place.

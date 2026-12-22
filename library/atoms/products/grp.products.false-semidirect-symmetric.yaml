@@ -2,12 +2,27 @@ id: grp.products.false-semidirect-symmetric
 kind: refuted-claim
 cluster: products
 status: draft
+title: The two factors of a semidirect product are not interchangeable
+gist: A group may act non-trivially on another while the second has no non-trivial action on the first.
 body: |-
-  **False: "$N$ and $H$ play symmetric roles: if a non-direct $N \rtimes H$ exists, so does a non-direct $H \rtimes N$."**
+  *The false claim*
 
-  *Why it is tempting.* For the direct product $N \times H \cong H \times N$, and the two semidirect products have the same order.
+  Let $N$ and $H$ be groups. They play symmetric roles: if a non-direct $N \rtimes H$ exists, that is, a semidirect product $N \rtimes_\varphi H$ whose action is not trivial, so does a non-direct $H \rtimes N$.
+
+  *Why it is tempting*
+
+  For the direct product $N \times H \cong H \times N$, and the two semidirect products have the same order.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 536
   last: 544
 references: []
+requires:
+- atom: grp.products.semidirect-product
+  capability: state
+  reason: The claim exchanges the group that acts with the group acted on, so the reader must know which is which in the definition.

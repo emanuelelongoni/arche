@@ -3,7 +3,9 @@ kind: statement
 cluster: homomorphisms
 status: draft
 body: |-
-  **Theorem (the first isomorphism theorem).** Let $f : G \to H$ be a homomorphism with kernel $K$. Then the rule
+  *The theorem*
+
+  Let $f : G \to H$ be a homomorphism with kernel $K$. Then the rule
 
   $$\bar f : G/K \to \operatorname{im} f, \qquad \bar f(aK) = f(a)$$
 
@@ -11,11 +13,15 @@ body: |-
 
   $$G/\ker f \cong \operatorname{im} f .$$
 
+  *Three consequences*
+
   In particular:
 
   1. if $f$ is surjective then $G/\ker f \cong H$;
   2. $f$ is the composite of three maps, $f = \iota \circ \bar f \circ \pi$: the projection $\pi : G \to G/K$, which is surjective; the isomorphism $\bar f$; and the inclusion $\iota$ of $\operatorname{im} f$ in $H$, which is injective. In particular $\iota \circ \bar f : G/K \to H$, $aK \mapsto f(a)$, is an injective homomorphism, so $G/\ker f$ is isomorphic to a subgroup of $H$ whether or not $f$ is surjective;
   3. a group $Q$ is isomorphic to the image of some homomorphism out of $G$ if and only if $Q$ is isomorphic to $G/N$ for some normal subgroup $N$ of $G$.
+
+  *What is not assumed*
 
   Nothing is assumed about $G$ and $H$: they may be infinite, and $f$ need not be injective or surjective.
 source:
@@ -43,8 +49,9 @@ relations:
     ker f is normal.
 - relation: uses
   target: grp.homs.quotient-universal-property
-  reason: The proof grp.homs.first-isomorphism.proof-universal-property obtains the isomorphism as the map induced on G/N in the case N = ker f, where the kernel
-    of the induced map is (ker f)/N and so is trivial.
+  reason: The proof grp.homs.first-isomorphism.proof-universal-property obtains the isomorphism as the
+    map induced on G/N in the case N = ker f, where the kernel of the induced map is (ker f)/N and so
+    is trivial.
 - relation: specialises
   target: grp.order.canonical-factorisation
   reason: Every map of sets factors as a surjection onto its set of non-empty fibres, a bijection onto
@@ -58,7 +65,8 @@ relations:
   target: grp.products.crt
   reason: For coprime m and n the homomorphism x -> (x + mZ, x + nZ) from Z has kernel mnZ, and it is
     surjective because um + vn = 1 for some integers u, v, so that mZ + nZ = Z; hence Z/mnZ is isomorphic
-    to Z/m x Z/n (part (c) of x.grp.homs.first-isomorphism.13). Counting gives surjectivity too, since the image then has mn elements.
+    to Z/m x Z/n (part (c) of x.grp.homs.first-isomorphism.13). Counting gives surjectivity too, since
+    the image then has mn elements.
 - relation: contrasts-with
   target: grp.products.complement
   reason: The theorem realises G/K as the image of f, which lies in H. A subgroup of G that the projection
@@ -79,3 +87,17 @@ requires:
 - atom: grp.foundations.isomorphic-groups
   capability: read
   reason: The conclusion and all three consequences say that groups are isomorphic.
+title: The first isomorphism theorem
+gist: Dividing a group by the kernel of a homomorphism leaves a copy of the image, each coset going to
+  the one value the homomorphism takes on it.
+parts:
+- id: theorem
+  title: The theorem
+  reason: It names the map on cosets and says that it is a map at all before saying that it is an isomorphism.
+- id: consequences
+  title: Three consequences
+  reason: 'These are the three forms in which the theorem is quoted: for a surjection, as a factorisation
+    into three maps, and as a description of the images of $G$.'
+- id: scope
+  title: What is not assumed
+  reason: Surjectivity is the hypothesis a reader tends to supply, and only consequence 1 has it.

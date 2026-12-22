@@ -3,16 +3,21 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof that a power lands in the subgroup.**
+  *The idea*
 
-  *Idea.* Among the $n + 1$ cosets $H, gH, \dots, g^nH$ two coincide. For the second claim, the image of $g$ in $G/N$ has order dividing $n!$.
+  Among the $n + 1$ cosets $H, gH, \dots, g^nH$ two coincide. For the second claim, the image of $g$ in $G/N$ has order dividing $n!$.
 
-  The $n + 1$ cosets $g^iH$ with $0 \le i \le n$ lie among the $n$ left cosets of $H$, so two of them are equal: $g^iH = g^jH$ with $0 \le i < j \le n$. Then $g^{-i}g^j = g^{j-i} \in H$, and $k = j - i$ satisfies $1 \le k \le n$.
+  *The argument*
 
-  Let $N$ be the core of $H$. By part 2 of [[grp.actions.n-factorial]] the group $G/N$ has order $[G : N]$ dividing $n!$. By Lagrange's theorem ([[grp.cosets.lagrange]]) the order of the element $gN$ divides $|G/N|$, hence divides $n!$, so $(gN)^{n!} = g^{n!}N = N$, that is, $g^{n!} \in N$. $\blacksquare$
+  *Step 1.* There is an integer $k$ with $1 \le k \le n$ and $g^k \in H$. The $n + 1$ cosets $g^iH$ with $0 \le i \le n$ lie among the $n$ left cosets of $H$, so two of them are equal: $g^iH = g^jH$ with $0 \le i < j \le n$. Then $g^{-i}g^j = g^{j-i} \in H$, and $k = j - i$ satisfies $1 \le k \le n$.
 
+  *Step 2.* The quotient of $G$ by the core of $H$ is a group whose order divides $n!$. Let $N$ be the core of $H$. By [[grp.actions.n-factorial]], in its part on the index of the core, $N$ is normal in $G$ and the group $G/N$ has order $[G : N]$ dividing $n!$.
 
-  The first part does not need the core and gives a smaller exponent, but one that depends on $g$; the second gives one exponent, $n!$, that works for every $g$ at once, because it passes through a normal subgroup.
+  *Step 3.* $g^{n!} \in N$. By Lagrange's theorem ([[grp.cosets.lagrange]]) the order of the element $gN$ divides $|G/N|$, hence divides $n!$, so $(gN)^{n!} = g^{n!}N = N$, that is, $g^{n!} \in N$. $\blacksquare$
+
+  *Remarks*
+
+  The first claim does not need the core and gives an exponent that is at most $n$, smaller than $n!$ as soon as $n \ge 3$, but one that depends on $g$; the second gives one exponent, $n!$, that works for every $g$ at once, because it passes through a normal subgroup.
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 306
@@ -51,3 +56,42 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Read the identity coset as membership of the stated power in the core.
+title: Pigeonhole on the cosets, then Lagrange in the quotient
+gist: Two of the first $n+1$ cosets $g^iH$ coincide, which gives the small exponent; the exponent $n!$ comes from the order of the quotient by the core.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The two claims are proved independently, the first in s1 and the second in s2 and s3.
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Two cosets coincide
+  output: There is an integer $k$ with $1 \le k \le n$ and $g^k \in H$.
+- id: s2
+  title: The quotient by the core
+  output: The core $N$ of $H$ is normal in $G$, and $G/N$ is a group whose order divides $n!$.
+- id: s3
+  title: Lagrange in the quotient
+  output: $g^{n!} \in N$.
+  after: [s2]
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in: [s1, s2]
+  note: s1 reads the equality of two cosets as membership in H; s2 through grp.actions.n-factorial.
+- hypothesis: The index of H in G is a finite number n
+  used_in: [s1, s2]
+  note: s1 needs fewer cosets than the n + 1 powers listed; s2 needs it for the quotient by the core to be finite.
+- hypothesis: G is finite
+  used_in: []
+  note: Not assumed. s3 applies Lagrange's theorem to the quotient by the core, which is finite by s2.
+techniques:
+- atom: tech.pigeonhole-on-powers
+  citation: The cosets $g^iH$ for $0 \le i \le n$ are $n+1$ names for at most $n$ cosets, so two coincide.
+  span: [s1]
+lean:
+  path: lean/Arche/Lessons/Actions/FactorialIndex.lean
+  declaration: Arche.Lessons.Actions.FactorialIndex.powers
+  scope: "For every group element, an exponent from one through the index by pigeonholing cosets, and the factorial power in the core by the quotient element order. The remark comparing n with the factorial is left out."

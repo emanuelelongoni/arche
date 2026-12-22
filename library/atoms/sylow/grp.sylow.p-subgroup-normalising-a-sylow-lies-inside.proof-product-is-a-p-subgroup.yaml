@@ -1,0 +1,106 @@
+id: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside.proof-product-is-a-p-subgroup
+kind: proof
+cluster: sylow
+status: draft
+proves: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
+title: Proof by multiplying the two subgroups
+gist: The product ST is a p-subgroup containing S, so maximality collapses it to S.
+body: |-
+  *The idea*
+
+  Inside $N_G(S)$ the subgroup $S$ is normal, so $S$ times any $p$-subgroup of $N_G(S)$ is again a $p$-subgroup, and it cannot be larger than $S$.
+
+  *The argument*
+
+  Write $N = N_G(S)$, and let $T \le N$ be a $p$-subgroup.
+
+  *Step 1.* The product $ST$ is a subgroup of $G$. For $s \in S$ and $t \in T$ we have $tst^{-1} \in S$ and $t^{-1}st \in S$, because $t \in N$. So $ts = (tst^{-1})\,t \in ST$ and $st = t\,(t^{-1}st) \in TS$, which shows $TS \subseteq ST$ and $ST \subseteq TS$. Hence $ST = TS$, and $ST$ is a subgroup of $G$ ([[grp.cosets.product-is-subgroup]]).
+
+  *Step 2.* The subgroup $ST$ is a $p$-subgroup. Its order is
+
+  $$|ST| = \frac{|S| \cdot |T|}{|S \cap T|}$$
+
+  by [[grp.cosets.product-formula]]. Here $|S|$ and $|T|$ are powers of $p$, and $|S \cap T|$ divides $|T|$ ([[grp.cosets.lagrange]]), so it is a power of $p$ too. The quotient is a whole number of the form $p^a p^b / p^c$, a power of $p$. So $ST$ is a $p$-subgroup of $G$.
+
+  *Step 3.* $ST = S$, and therefore $T \le S$. The subgroup $ST$ contains $S$, since $s = se$. As $S$ is contained in no larger $p$-subgroup, $ST = S$. Therefore $T \subseteq ST = S$. $\blacksquare$
+
+  *Remarks*
+
+  The argument uses the criterion for a product of two subgroups to be a subgroup, the product formula and Lagrange's theorem. It forms no quotient group and does not use Cauchy's theorem. The first two steps are [[grp.sylow.product-with-normal-p-subgroup]] inside the group $N$, in which $S$ is a normal $p$-subgroup; they are written out here because that proposition is stated for a subgroup normal in the whole group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: That T normalises S is used once, to make the product a subgroup; after that only orders are
+    compared.
+- id: remarks
+  title: Remarks
+  reason: It records that no quotient group is used, which is why the statement was separated from the
+    lemma on the normaliser.
+steps:
+- id: s1
+  title: The product is a subgroup
+  output: ST = TS, so ST is a subgroup of G.
+- id: s2
+  title: Its order is a power of p
+  output: ST is a p-subgroup of G.
+  after:
+  - s1
+- id: s3
+  title: Maximality
+  output: ST = S, and so T ≤ S.
+  after:
+  - s2
+hypotheses:
+- hypothesis: T ≤ N_G(S)
+  used_in:
+  - s1
+  note: Both tst^{-1} and t^{-1}st lie in S because t and its inverse normalise S.
+- hypothesis: G is finite
+  used_in:
+  - s2
+  note: S and T then have orders that are powers of p, and the product formula counts finite subgroups.
+- hypothesis: S and T are p-subgroups, for a prime p
+  used_in:
+  - s2
+  note: A divisor of a power of a prime is a power of that prime.
+- hypothesis: S is contained in no larger p-subgroup
+  used_in:
+  - s3
+source:
+  path: docs/vision/maps/orbit-sums.md
+  original: true
+references:
+- grp.cosets.lagrange
+- grp.cosets.product-formula
+- grp.cosets.product-is-subgroup
+- grp.sylow.product-with-normal-p-subgroup
+requires:
+- atom: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
+  capability: read
+  reason: The statement proved.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Membership of t in N_G(S) is read as tSt^{-1} = S, for t and for its inverse.
+- atom: grp.cosets.product-is-subgroup
+  capability: apply
+  reason: ST = TS is the criterion that makes the product set a subgroup.
+- atom: grp.cosets.product-formula
+  capability: apply
+  reason: Gives the order of ST from the orders of S, T and their intersection.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of the intersection divides the order of T, so it is a power of p.
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: Maximality of S among p-subgroups ends the argument.
+relations:
+- relation: same-idea-as
+  target: grp.sylow.product-with-normal-p-subgroup
+  reason: That proposition says a normal p-subgroup times a p-subgroup is a p-subgroup; steps one and
+    two are the same computation with S normal only in its normaliser.
+lean:
+  path: lean/Arche/Lessons/Sylow/ConjugateAndCounted.lean
+  declaration: Arche.Lessons.Sylow.ConjugateAndCounted.absorb
+  scope: "Identifies ST with TS and the join, counts by the product formula and cancels the intersection order using Lagrange, then applies maximality."

@@ -1,0 +1,33 @@
+id: dev.grp.products.complement.homomorphic-section.check-04
+development: dev.grp.products.complement.homomorphic-section
+about:
+  atom: grp.products.split-iff-section.proof-invert-the-restricted-projection
+capability: reconstruct
+form: match
+question: |-
+  Let $N \trianglelefteq G$ with projection $\pi : G \to G/N$. In the first two lines $H$ is any subgroup of $G$; in the last two $s$ is any map $G/N \to G$. Each line names a conclusion drawn in Step 1 or Step 2 of the proof. Choose the one hypothesis that is equivalent to it, in the first two lines, or from which it follows, in the last two.
+match:
+  left:
+  - 'Every coset of $N$ is $\pi(h)$ for at least one $h \in H$: the restriction $\pi|_H$ is surjective.'
+  - 'No coset of $N$ is $\pi(h)$ for two different $h \in H$: the restriction $\pi|_H$ is injective.'
+  - '$s$ is injective.'
+  - 'The image of $s$ is a subgroup of $G$.'
+  right:
+  - 'NH = G'
+  - 'N ∩ H = {e}'
+  - 'π ∘ s = id'
+  - 's is a homomorphism'
+  answer: [0, 1, 2, 3]
+explanation: |-
+  Step 1 quotes the statement that a complement contains exactly one element of each coset. That statement has two halves. "At least one" is the condition $NH = G$, and it is what makes $\pi|_H$ surjective. "At most one" is the condition $N \cap H = \lbrace e \rbrace$, and it is what makes $\pi|_H$ injective: the kernel of $\pi|_H$ is the set of elements of $H$ that lie in $N$.
+
+  In Step 2, injectivity of $s$ comes from $\pi \circ s = \mathrm{id}$: if $s(x) = s(y)$, apply $\pi$. The image of $s$ is a subgroup because $s$ is a homomorphism.
+
+  No other pairing is right. With $H = G$ we have $NH = G$, and $\pi|_H = \pi$ is not injective unless $N$ is trivial. With $H = \lbrace e \rbrace$ we have $N \cap H = \lbrace e \rbrace$, and $\pi|_H$ is not surjective unless $N = G$. The trivial homomorphism $G/N \to G$ is a homomorphism and is not injective unless $N = G$. And in $S_3$ over $A_3$ the map sending the coset $A_3$ to $(1\,2\,3)$ and the other coset to $(1\,2)$ satisfies $\pi \circ s = \mathrm{id}$, and its image is not a subgroup.
+lean:
+  path: lean/Arche/Developments/ProductsComplementHomomorphicSection/Check04.lean
+  declaration: Arche.Developments.ProductsComplementHomomorphicSection.Check04.certificate
+  scope: "For any surjective group homomorphism, proves both restriction equivalences with the product and intersection conditions, injectivity of right inverses and subgroup range of homomorphisms. Separates the competing hypotheses with first projection C₂ × C₂ → C₂, its singleton restriction, the zero map and a section missing zero. The two pairs of rows have different input data as in the question."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

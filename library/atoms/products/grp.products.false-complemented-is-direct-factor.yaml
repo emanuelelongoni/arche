@@ -2,13 +2,44 @@ id: grp.products.false-complemented-is-direct-factor
 kind: refuted-claim
 cluster: products
 status: draft
+title: A complemented normal subgroup is a direct factor (false)
+gist: Takes a complement for a direct complement, forgetting that the complement must be normal too.
 body: |-
-  **False statement.** *A normal subgroup with a complement is a direct factor.*
+  *The false claim*
 
-  *Why it is tempting.* It holds in every abelian group, where the complement is automatically normal, and it holds for central subgroups ([[x.grp.products.complements-and-splitting.19]]).
+  A normal subgroup with a complement ([[grp.products.complement]]) is a direct factor ([[grp.products.direct-factor]]).
+
+  *Why it is tempting*
+
+  It holds in every abelian group, where the complement is automatically normal, and it holds for central subgroups ([[x.grp.products.complements-and-splitting.19]]).
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 484
   last: 492
 references:
+- grp.products.complement
+- grp.products.direct-factor
 - x.grp.products.complements-and-splitting.19
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The two families in which the claim holds are the ones a learner meets first.
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The hypothesis of the claim is a subgroup $H$ with $NH = G$ and $N \cap H = \lbrace e \rbrace$.
+- atom: grp.products.direct-factor
+  capability: state
+  reason: The conclusion claimed asks for a complement that is normal.
+relations:
+- relation: same-idea-as
+  target: grp.series.false-complemented-normal-subgroup-is-a-direct-factor
+  reason: The same claim with the same witness, A_3 in S_3, filed with indecomposable groups; its witness
+    adds that S_3 is indecomposable and that no group of smaller order is a witness.
+- relation: same-idea-as
+  target: grp.extensions.false-split-means-direct
+  reason: 'That claim is about the isomorphism type of the middle group of a split extension, not about
+    one subgroup, and it is refuted by the same group: S_3 splits over A_3 and is not isomorphic to A_3
+    × C_2.'

@@ -2,10 +2,22 @@ id: grp.products.false-complements-conjugate
 kind: refuted-claim
 cluster: products
 status: draft
+title: Any two complements are conjugate (false)
+gist: Complements of one normal subgroup are always isomorphic, and in the first examples and in every coprime case they are conjugate as well, but conjugacy does not hold in general.
 body: |-
-  **False statement.** *Any two complements of a normal subgroup are conjugate.*
+  *The false claim*
 
-  *Why it is tempting.* Any two complements are isomorphic ([[grp.products.complements-are-isomorphic]]), and in the complements of $A_3$ in $S_3$ ([[grp.products.eg-complements-of-an-in-sn]]), of $V_4$ in $S_4$ ([[grp.products.eg-complements-of-klein-in-s4]]) and of $Q_8$ in $SL_2(\mathbb{F}_3)$ ([[grp.products.eg-quaternion-in-sl2-and-gl2-f3]]) they are all conjugate. The conjugacy half of the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus-conjugacy]]) even makes them conjugate whenever $|N|$ and $[G:N]$ are coprime: it is proved when $N$ or $G/N$ is solvable, and holds in general by the odd order theorem.
+  Any two complements of a normal subgroup are conjugate.
+
+  *Why it is tempting*
+
+  Any two complements are isomorphic ([[grp.products.complements-are-isomorphic]]), and in the complements of $A_3$ in $S_3$ ([[grp.products.eg-complements-of-an-in-sn]]), of $V_4$ in $S_4$ ([[grp.products.eg-complements-of-klein-in-s4]]) and of $Q_8$ in $SL_2(\mathbb{F}_3)$ ([[grp.products.eg-quaternion-in-sl2-and-gl2-f3]]) they are all conjugate. The conjugacy half of the Schur–Zassenhaus theorem ([[grp.solvable.schur-zassenhaus-conjugacy]]) even makes them conjugate whenever $|N|$ and $[G:N]$ are coprime: it is proved when $N$ or $G/N$ is solvable, and holds in general by the odd order theorem.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Isomorphism of complements is a theorem, and the examples met first, with the coprime case, all have a single class.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 457
@@ -16,3 +28,17 @@ references:
 - grp.products.eg-complements-of-klein-in-s4
 - grp.products.eg-quaternion-in-sl2-and-gl2-f3
 - grp.solvable.schur-zassenhaus-conjugacy
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The claim is about all the complements of one normal subgroup.
+- atom: grp.products.complements-are-isomorphic
+  capability: read
+  reason: The claim strengthens its conclusion from isomorphic to conjugate.
+relations:
+- relation: generalises
+  target: grp.extensions.false-complements-are-conjugate
+  reason: That claim is this one restricted to abelian normal subgroups. Its witness is the one used here, V_4 with a subgroup of order 2, where the normal subgroup is abelian; so one witness refutes both.
+- relation: same-idea-as
+  target: grp.solvable.false-complements-conjugate-without-coprimality
+  reason: That atom states the same false claim as what is left of the conjugacy half of the Schur–Zassenhaus theorem when coprimality is dropped, and refutes it by the same witness, V_4 with a subgroup of order 2.

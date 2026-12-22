@@ -1,0 +1,34 @@
+id: dev.grp.products.semidirect.conjugation-twist.check-05
+development: dev.grp.products.semidirect.conjugation-twist
+about:
+  atom: grp.products.internal-semidirect-product.proof-move-h-past-n
+capability: explain
+form: match
+question: |-
+  The first five steps of the proof establish conclusions 1 and 2 of the recognition theorem. Each of the three hypotheses below is appealed to in exactly one of those steps; a later step may then use what that step established without appealing to the hypothesis again. Match each hypothesis with the step that appeals to it.
+match:
+  left:
+  - '$N$ is normal in $G$'
+  - '$NH = G$'
+  - '$N \cap H = \lbrace e \rbrace$'
+  right:
+  - 'Step 1'
+  - 'Step 2'
+  - 'Step 3'
+  - 'Step 4'
+  answer: [0, 2, 3]
+explanation: |-
+  Normality is appealed to in Step 1: it puts $h n h^{-1}$ back in $N$, so that $\varphi_h$ is a map from $N$ to itself. For a subgroup $N$ that is not normal, $h n h^{-1}$ need not lie in $N$.
+
+  $NH = G$ is appealed to in Step 3: the image of $\mu$ is the product set $NH$, and the hypothesis says that this is all of $G$.
+
+  $N \cap H = \lbrace e \rbrace$ is appealed to in Step 4: an element of the kernel has $n = h^{-1}$, which lies in both subgroups.
+
+  Step 2 appeals to none of the three. Its computation $n\, h m h^{-1}\, h k = nh\, mk$ is an identity among elements of $G$; it uses $\varphi_h(m) = h m h^{-1}$, which Step 1 has made an element of $N$. Step 5 collects Steps 2, 3 and 4.
+lean:
+  path: lean/Arche/Developments/ProductsSemidirectConjugationTwist/Check05.lean
+  declaration: Arche.Developments.ProductsSemidirectConjugationTwist.Check05.certificate
+  scope: "For arbitrary normal N and subgroup H constructs the conjugation action and multiplication homomorphism, and proves surjectivity iff NH is the whole group and injectivity iff the intersection is trivial. Which lines appeal directly to which hypotheses is a reading of the proof."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

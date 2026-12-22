@@ -1,0 +1,147 @@
+id: grp.actions.rotation-of-tuples-with-product-e
+kind: construction
+cluster: actions
+status: draft
+title: Rotating the tuples with product $e$
+gist: A cyclic group of order $n$ rotates the $n$-tuples of group elements whose product is the identity,
+  and the tuples it fixes are the constant ones $(a, \dots, a)$ with $a^n = e$.
+body: |-
+  *The set*
+
+  Let $G$ be a group and let $n \ge 1$ be a whole number. Put
+
+  $$X_n = \lbrace (x_1, x_2, \dots, x_n) \in G^n : x_1 x_2 \cdots x_n = e \rbrace ,$$
+
+  the set of $n$-tuples of elements of $G$ whose product, taken in order, is $e$. The product of $n$ elements needs no brackets ([[grp.foundations.generalised-associativity]]). The order of the factors matters, since $G$ need not be abelian. For $n = 1$ the set is $X_1 = \lbrace (e) \rbrace$.
+
+  *Its size*
+
+  *Step 1.* Forgetting the last entry is a bijection from $X_n$ to $G^{n-1}$, so $|X_n| = |G|^{n-1}$ when $G$ is finite. The first $n - 1$ entries of a tuple in $X_n$ may be chosen freely, and then the last is forced. Indeed, let $x_1, \dots, x_{n-1} \in G$ and put $u = x_1 \cdots x_{n-1}$, with $u = e$ when $n = 1$. A last entry $x_n$ puts the tuple in $X_n$ exactly when $u x_n = e$, and that equation has the one solution $x_n = u^{-1}$ ([[grp.foundations.cancellation-solve-left]]). So each element of $G^{n-1}$ comes from exactly one tuple of $X_n$. A finite group has $|G|^{n-1}$ such $(n-1)$-tuples; for $n = 1$ there is one, the empty tuple.
+
+  *The rotation*
+
+  *Step 2.* Rotation by one place maps $X_n$ to itself. Let
+
+  $$\rho(x_1, x_2, \dots, x_n) = (x_2, \dots, x_n, x_1) ,$$
+
+  which moves the first entry to the end. If $x_1 x_2 \cdots x_n = e$, then
+
+  $$x_2 \cdots x_n x_1 = x_1^{-1} (x_1 x_2 \cdots x_n) x_1 = x_1^{-1} e \, x_1 = e ,$$
+
+  where the first equality inserts $x_1^{-1} x_1 = e$ at the front. So the rotated product is a conjugate of the original product, and the only conjugate of $e$ is $e$. Hence $\rho$ maps $X_n$ into $X_n$.
+
+  *Step 3.* The $n$-th power of $\rho$ is the identity map of $X_n$, so $\rho$ is a bijection. Each application of $\rho$ moves the first entry to the end, so for $0 \le k \le n$ applying $\rho$ to $(x_1, \dots, x_n)$ $k$ times gives $(x_{k+1}, \dots, x_n, x_1, \dots, x_k)$. For $k = n$ this is $(x_1, \dots, x_n)$ again. So $\rho^n = \mathrm{id}$, and $\rho$ has the inverse $\rho^{n-1}$. In particular $\rho^k$ is defined for every integer $k$.
+
+  *The action*
+
+  *Step 4.* A cyclic group of order $n$ acts on $X_n$ by rotation. Let $C_n = \langle c \rangle$ be a cyclic group of order $n$ ([[grp.foundations.cyclic-group]]), and for an integer $k$ and a tuple $t \in X_n$ put
+
+  $$c^k \cdot t = \rho^k(t) .$$
+
+  Every element of $C_n$ is a power $c^k$, but for many $k$, so we must check that the rule does not depend on $k$. If $c^k = c^l$, then $n$ divides $k - l$ ([[grp.foundations.distinct-powers]]), say $k = l + nq$, and $\rho^k = \rho^l (\rho^n)^q = \rho^l$ by Step 3. The two laws of an action ([[grp.actions.action]]) hold: $c^0 \cdot t = \rho^0(t) = t$, and
+
+  $$c^k \cdot (c^l \cdot t) = \rho^k(\rho^l(t)) = \rho^{k+l}(t) = (c^k c^l) \cdot t .$$
+
+  *The fixed tuples*
+
+  *Step 5.* A tuple of $X_n$ is fixed by every element of $C_n$ exactly when it is $(a, a, \dots, a)$ with $a^n = e$. A tuple fixed by every element of $C_n$ is fixed by $c$, so $(x_2, \dots, x_n, x_1) = (x_1, x_2, \dots, x_n)$. Comparing entries gives $x_1 = x_2$, $x_2 = x_3$, ..., $x_{n-1} = x_n$, so the tuple is $(a, a, \dots, a)$ for some $a \in G$. Conversely a constant tuple is fixed by $\rho$, hence by every power of $\rho$. And the constant tuple $(a, \dots, a)$ lies in $X_n$ exactly when $a^n = e$. So the set of fixed points of the action ([[grp.actions.fixed-points]]) is
+
+  $$X_n^{C_n} = \lbrace (a, a, \dots, a) : a \in G,\ a^n = e \rbrace ,$$
+
+  and $a \mapsto (a, \dots, a)$ is a bijection from the set of solutions of $a^n = e$ in $G$ onto it. The tuple $(e, \dots, e)$ is always one of them.
+
+  *What the construction does not need*
+
+  Nothing here asks $G$ to be finite or abelian, or $n$ to be prime; finiteness enters only when $X_n$ is counted. What a prime adds is a statement about the orbits that are not fixed points. For a prime $p$ and a finite group, every such orbit of $C_p$ has exactly $p$ tuples, so the fixed tuples and all the tuples agree in number modulo $p$; [[grp.actions.cauchy.proof-rotate-tuples-with-product-e]] and [[grp.actions.solutions-of-x-to-the-p.proof-read-off-the-fixed-tuples]] both rest on that congruence. For composite $n$ there may be orbits of other sizes. With $n = 4$, let $x \ne y$ in $G$ satisfy $(xy)^2 = e$. Then $(x, y, x, y)$ has product $(xy)^2 = e$, so it lies in $X_4$; $\rho$ sends it to $(y, x, y, x)$, a different tuple, and $\rho^2$ sends it to itself. Its orbit has two tuples.
+parts:
+- id: set
+  title: The set
+  reason: The product is taken in order, which is what makes the rotation worth checking.
+- id: size
+  title: Its size
+  reason: The last entry is the one that is forced, so the count is of the first n − 1.
+- id: rotation
+  title: The rotation
+  reason: Rotating the product conjugates it, and the identity has only itself as a conjugate.
+- id: action
+  title: The action
+  reason: The rotation has n-th power the identity, which is what lets a group of order n act through it.
+- id: fixed
+  title: The fixed tuples
+  reason: Being fixed by one rotation already forces all entries equal.
+- id: scope
+  title: What the construction does not need
+  reason: Primality is absent from all five steps and enters only with the orbit sizes.
+steps:
+- id: s1
+  title: Count the set
+  output: Forgetting the last entry is a bijection from $X_n$ to $G^{n-1}$; if $G$ is finite, $|X_n| = |G|^{n-1}$.
+- id: s2
+  title: The rotation keeps the set
+  output: $\rho$ maps $X_n$ into $X_n$.
+- id: s3
+  title: The rotation has order dividing $n$
+  output: $\rho^n$ is the identity map of $X_n$, and $\rho$ is a bijection.
+  after:
+  - s2
+- id: s4
+  title: The action
+  output: $c^k \cdot t = \rho^k(t)$ is a well-defined action of $C_n = \langle c \rangle$ on $X_n$.
+  after:
+  - s3
+- id: s5
+  title: The fixed tuples
+  output: '$X_n^{C_n} = \lbrace (a, \dots, a) : a^n = e \rbrace$, in bijection with the solutions of $a^n
+    = e$ in $G$.'
+  after:
+  - s4
+requires:
+- atom: grp.foundations.generalised-associativity
+  capability: apply
+  reason: The product of n entries is written without brackets, and s2 regroups it around the first entry.
+- atom: grp.foundations.cancellation-solve-left
+  capability: apply
+  reason: Gives the one last entry that completes n − 1 freely chosen entries to a tuple with product e.
+- atom: grp.foundations.cyclic-group
+  capability: read
+  reason: The acting group is a cyclic group of order n with a chosen generator c.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Two exponents name the same element of C_n exactly when they differ by a multiple of n, which is
+    what the rule for the action must respect.
+- atom: grp.actions.action
+  capability: apply
+  reason: The two laws are checked for the rule that sends a power of c to the same power of the rotation.
+- atom: grp.actions.fixed-points
+  capability: read
+  reason: The fixed tuples are the fixed points of the action in the sense defined there.
+relations:
+- relation: illuminates
+  target: grp.actions.cauchy.proof-rotate-tuples-with-product-e
+  reason: The set and action built inside that proof are the case n = p of this construction; this atom shows
+    that none of the five facts about them needs p to be prime or G to be finite.
+- relation: illuminates
+  target: grp.actions.solutions-of-x-to-the-p.proof-read-off-the-fixed-tuples
+  reason: That proof takes the set, its size, the action and the fixed tuples from here with n = p, and adds
+    only the count modulo p.
+- relation: illuminates
+  target: tech.cyclic-shift-on-tuples
+  reason: The move asks for a set of tuples that rotation maps to itself; the tuples with product e are such
+    a set, and s2 is the check.
+source:
+  path: library/migration/source/blueprint/grp.actions.yaml
+  first: 489
+  last: 489
+references:
+- grp.actions.action
+- grp.actions.cauchy.proof-rotate-tuples-with-product-e
+- grp.actions.fixed-points
+- grp.actions.solutions-of-x-to-the-p.proof-read-off-the-fixed-tuples
+- grp.foundations.cancellation-solve-left
+- grp.foundations.cyclic-group
+- grp.foundations.distinct-powers
+- grp.foundations.generalised-associativity
+lean:
+  path: lean/Arche/Lessons/Actions/RotationOfTuplesWithProductE.lean
+  declaration: Arche.Lessons.Actions.RotationOfTuplesWithProductE.certificate
+  scope: "For every group and length m+1, complete is an equivalence appending the inverse of the ordered product. It gives the count for finite groups. The certificate proves the conjugation identity, bijectivity and full turn, the action of the cyclic residues of order m+1 including integer powers of the generator, and the bijection from roots to fixed tuples. It omits the closing remarks on orbit sizes."

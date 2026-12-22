@@ -134,6 +134,7 @@ theorem quotientCosetSetProduct (H : Subgroup G) [normal : H.Normal] (a b : G) :
     (a • (H : Set G)) * (b • (H : Set G)) = (a * b) • (H : Set G) :=
   NormalSubgroups.normalCosetProductsByAssociativity H (eq_cosets_of_normal H normal) a b
 
+-- grp.cosets.coset-multiplication-well-defined.proof-through-compatible-partitions
 theorem cosetMultiplicationIffNormalByCompatiblePartitions (H : Subgroup G) :
     CosetMultiplicationWellDefined H ↔ H.Normal := by
   constructor
@@ -215,6 +216,7 @@ theorem quotientCosetEqualIffRightFactor (N : Subgroup G) [N.Normal] (a b : G) :
 
 -- Proof B uses associativity of subsets, then checks the identity coset and
 -- inverse coset using the set-product formula.
+-- grp.cosets.quotient-group.proof-set-product-of-cosets
 theorem quotientSetProductAxioms (N : Subgroup G) [N.Normal] (a b c : G) :
     ((a • (N : Set G)) * (b • (N : Set G))) * (c • (N : Set G)) =
       (a • (N : Set G)) * ((b • (N : Set G)) * (c • (N : Set G))) ∧

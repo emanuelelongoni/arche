@@ -3,9 +3,13 @@ kind: refuted-claim
 cluster: cosets
 status: draft
 body: |-
-  **False: "if $N$ and $M$ are isomorphic normal subgroups of $G$, then $G/N \cong G/M$."**
+  *The false claim*
 
-  *Why it is tempting.* $|G/N| = |G|/|N| = |G/M|$ for finite $G$, and isomorphic subgroups look as though they sit in $G$ in the same way.
+  Let $N$ and $M$ be normal subgroups of a group $G$ that are isomorphic to each other. The claim is that $G/N \cong G/M$.
+
+  *Why it is tempting*
+
+  $|G/N| = |G|/|N| = |G/M|$ for finite $G$, and isomorphic subgroups look as though they sit in $G$ in the same way.
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 475
@@ -15,3 +19,16 @@ relations:
 - relation: same-idea-as
   target: grp.homs.false-iso-subgroups-iso-quotients
   reason: The same false statement; here it is settled with the order of a coset, without homomorphisms.
+title: Isomorphic normal subgroups with different quotients
+gist: The quotient depends on how the subgroup lies in the group, and two isomorphic normal subgroups
+  can lie differently.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: For a finite group the two quotients do have the same order, so a count cannot tell them apart.
+requires:
+- atom: grp.cosets.quotient-group
+  capability: state
+  reason: The temptation uses the order formula $|G/N| = |G|/|N|$ of part 3.

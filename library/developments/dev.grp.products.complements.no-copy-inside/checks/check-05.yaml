@@ -1,0 +1,31 @@
+id: dev.grp.products.complements.no-copy-inside.check-05
+development: dev.grp.products.complements.no-copy-inside
+about:
+  atom: tech.split-with-a-section.false-generators-lift-to-their-orders.witness
+capability: apply
+form: blanks
+question: |-
+  In $D_4$ let $Z = \lbrace e, r^2 \rbrace$, and in $D_4/Z$ let $x = sZ$ and $y = rsZ$, as in the witness. A lift of a coset is an element of it. Complete the sentences.
+blanks:
+  text: |-
+    Each lift of $x$ has order {{1}}, and each lift of $y$ has order {{2}}. The product of a lift of $x$ and a lift of $y$, in that order, has order {{3}}. The coset $xy = rZ$ has order {{4}} in $D_4/Z$.
+  items:
+  - options: ["1", "2", "4", "8"]
+    answer: 1
+  - options: ["1", "2", "4", "8"]
+    answer: 1
+  - options: ["1", "2", "4", "8"]
+    answer: 2
+  - options: ["1", "2", "4", "8"]
+    answer: 1
+explanation: |-
+  The lifts of $x$ are $s$ and $r^2 s$, and the lifts of $y$ are $rs$ and $r^3 s$. All four are reflections, of order $2$. A product of a lift of $x$ and a lift of $y$ is $r^{2a} s \cdot r^{2b+1} s = r^{2a - 2b - 1}$, an odd power of $r$, so it is $r$ or $r^3$ and has order $4$. The coset $rZ$ is not $Z$, and its square is $r^2 Z = Z$, so it has order $2$.
+
+  So $x$ and $y$ each have a lift of their own order, and $xy$ has none: its elements are $r$ and $r^3$. A complement of $Z$ would contain a lift of $x$ and a lift of $y$, and so their product, which is an element of order $4$ in the coset $xy$. But a complement contains from each coset only an element of the order of that coset. So $Z$ has no complement.
+lean:
+  path: lean/Arche/Developments/ProductsComplementsNoCopyInside/Check05.lean
+  declaration: Arche.Developments.ProductsComplementsNoCopyInside.Check05.certificate
+  scope: "All lifts of sZ and rsZ have order 2, all ordered products have order 4 and lie in rZ, whose first positive power in Z is 2. Exact first returns exclude all other options. Uses the given Z and omits the final complement discussion."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

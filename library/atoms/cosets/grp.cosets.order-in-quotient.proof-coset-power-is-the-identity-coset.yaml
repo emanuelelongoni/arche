@@ -3,18 +3,23 @@ kind: proof
 cluster: cosets
 status: draft
 body: |-
-  **Proof of the theorem on the order of a coset.**
+  *The idea*
 
-  *Idea.* A power of a coset is the coset of the power, $(gN)^k = g^kN$, and a coset is the identity exactly when its representative lies in $N$. So every question about the order of $gN$ becomes a question about which powers of $g$ lie in $N$.
+  A power of a coset is the coset of the power, $(gN)^k = g^kN$, and a coset is the identity exactly when its representative lies in $N$. So every question about the order of $gN$ becomes a question about which powers of $g$ lie in $N$.
 
-  *Part 1.* By part 2 of [[grp.cosets.quotient-group]], $(gN)^k = g^kN$, and by part 4 this equals the identity $N$ exactly when $g^k \in N$. The order of an element $x$ of a group is the least $k \ge 1$ with $x^k = e$, and $x^m = e$ exactly when the order divides $m$ ([[grp.foundations.order-of-element]]); applied to $x = gN$ this is the rest of part 1.
+  *The argument*
 
-  *Part 2.* If $|g| = m$ then $g^m = e \in N$, so $(gN)^m = N$ by part 1, and $|gN|$ divides $m$ by part 1 again.
+  *Step 1.* For every integer $k$, $(gN)^k = N$ if and only if $g^k \in N$. By part 2 of [[grp.cosets.quotient-group]], $(gN)^k = g^kN$, and by part 4 this equals the identity $N$ exactly when $g^k \in N$.
 
-  *Part 3.* $G/N$ is a group of finite order $n = [G:N]$ ([[grp.cosets.quotient-group]], part 3). The order of an element of a finite group divides the order of the group ([[grp.cosets.order-of-element-divides]]), so $|gN|$ divides $n$, $(gN)^n = N$, and $g^n \in N$ by part 1. $\blacksquare$
+  *Step 2.* The order of $gN$ is the least $k \ge 1$ with $g^k \in N$, or infinite if there is no such $k$; and when it is finite, $g^m \in N$ exactly when $|gN|$ divides $m$. The order of an element $x$ of a group is the least $k \ge 1$ with $x^k = e$, or infinite if there is none, and when it is finite $x^m = e$ exactly when the order divides $m$ ([[grp.foundations.order-of-element]]); applied to $x = gN$ this is the rest of part 1.
 
+  *Step 3.* If $g$ has finite order, $|gN|$ divides $|g|$. If $|g| = m$ then $g^m = e \in N$, so $(gN)^m = N$ by part 1, and $|gN|$ divides $m$ by part 1 again. This is part 2.
 
-  *A remark on part 3.* For an arbitrary subgroup $H$ of index $n$, [[grp.cosets.power-lands-in-finite-index]] gives $g^k \in H$ for some $k$ between $1$ and $n$, and shows that the exponents $k$ with $g^k \in H$ form $d\mathbb{Z}$, where $d$ is the number of distinct cosets among $H, gH, g^2H, \dots$. For a normal $N$ those cosets are the powers of $gN$, so $d = |gN|$: that theorem proves part 1 again. What it cannot give is part 3, which needs Lagrange's theorem in the group $G/N$, and so needs $G/N$ to be a group.
+  *Step 4.* If $[G:N] = n$ is finite, $|gN|$ divides $n$ and $g^n \in N$. $G/N$ is a group of finite order $n = [G:N]$ ([[grp.cosets.quotient-group]], part 3). The order of an element of a finite group divides the order of the group ([[grp.cosets.order-of-element-divides]]), so $|gN|$ divides $n$, $(gN)^n = N$, and $g^n \in N$ by part 1. This is part 3. $\blacksquare$
+
+  *Remarks*
+
+  For an arbitrary subgroup $H$ of index $n$, [[grp.cosets.power-lands-in-finite-index]] gives $g^k \in H$ for some $k$ between $1$ and $n$, and shows that the exponents $k$ with $g^k \in H$ form $d\mathbb{Z}$, where $d$ is the number of distinct cosets among $H, gH, g^2H, \dots$. For a normal $N$ those cosets are the powers of $gN$, so $d = |gN|$: when the index is finite, that theorem proves part 1 again. It does not give part 3, which can fail for a subgroup that is not normal. The argument here takes part 3 from Lagrange's theorem in $G/N$, and so uses that $G/N$ is a group.
 source:
   path: lessons/groups/cosets/11-quotient-group.md
   first: 334
@@ -49,3 +54,77 @@ requires:
 - atom: grp.foundations.order-of-element
   capability: apply
   reason: Identifies the first positive exponent returning to N.
+title: A power of a coset is the coset of the power
+gist: Each claim about the order of $gN$ is turned into a claim about which powers of $g$ lie in $N$,
+  and then settled in the group $G/N$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The first step is the translation; the other three are facts about orders in the group $G/N$
+    read back through it.
+- id: remarks
+  title: Remarks
+  reason: A theorem about subgroups that need not be normal recovers part 1 when the index is finite, and stops short of part 3.
+steps:
+- id: s1
+  title: Translate
+  output: $(gN)^k = N$ if and only if $g^k \in N$, for every integer $k$.
+- id: s2
+  title: The order
+  output: $|gN|$ is the least $k \ge 1$ with $g^k \in N$, or infinite; when it is finite, $g^m \in N$
+    exactly when $|gN|$ divides $m$.
+  after:
+  - s1
+- id: s3
+  title: A divisor of the order of the element
+  output: If $|g|$ is finite, $|gN|$ divides $|g|$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: A divisor of the index
+  output: If $[G:N] = n$ is finite, $|gN|$ divides $n$ and $g^n \in N$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: N is normal in G
+  used_in:
+  - s1
+  - s2
+  - s4
+  note: Normality is what makes G/N a group. s1 quotes the rule for powers and the identity coset from
+    grp.cosets.quotient-group; s2 applies the definition of order in the group G/N; s4 applies grp.cosets.order-of-element-divides
+    to the finite group G/N. s3 uses only what s1 and s2 established, and that e lies in N.
+- hypothesis: g has finite order (part 2 only)
+  used_in:
+  - s3
+- hypothesis: the index [G:N] is finite (part 3 only)
+  used_in:
+  - s4
+  note: 's4 needs G/N finite and nothing else finite: G and N may be infinite.'
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: The equation $(gN)^k = N$ between cosets is replaced by the membership $g^k \in N$.
+  span:
+  - s1
+- atom: tech.work-in-a-quotient
+  citation: The claim $g^n \in N$ about $G$ is read as $(gN)^n = N$ and proved in the finite group $G/N$,
+    where the order of an element divides the order of the group.
+  span:
+  - s4
+relations:
+- relation: contrasts-with
+  target: grp.cosets.power-lands-in-finite-index
+  reason: That theorem asks only for a subgroup of finite index; for a normal subgroup of finite
+    index it gives part 1 again, and it does not give part 3.
+lean:
+  path: lean/Arche/Lessons/Cosets/QuotientRoutes.lean
+  declaration: Arche.Lessons.Cosets.QuotientRoutes.orderInQuotient
+  scope: >-
+    For normal N and arbitrary g, proves the integer power test, least positive return, infinite
+    order (orderOf zero) and integer divisibility. The order of gN divides the order of g when g has
+    finite order. For finite index n it divides n and g^n lies in N. The remarks on subgroups that
+    are not normal are not covered.

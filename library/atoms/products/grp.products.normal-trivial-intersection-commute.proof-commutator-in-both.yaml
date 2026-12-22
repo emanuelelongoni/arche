@@ -2,18 +2,24 @@ id: grp.products.normal-trivial-intersection-commute.proof-commutator-in-both
 kind: proof
 cluster: products
 status: draft
+title: The commutator lies in both subgroups
+gist: One element, $h k h^{-1} k^{-1}$, is shown to belong to $H$ and to $K$, so it is the identity.
 body: |-
-  **Proof that normal subgroups meeting only in $e$ commute.**
+  *The idea*
 
-  *Idea.* The commutator $h k h^{-1} k^{-1}$ can be bracketed in two ways, one showing that it lies in $H$ and the other that it lies in $K$.
+  The commutator $h k h^{-1} k^{-1}$ can be bracketed in two ways, one showing that it lies in $H$ and the other that it lies in $K$.
+
+  *The argument*
 
   Let $h \in H$, $k \in K$, and put $c = h k h^{-1} k^{-1}$.
 
-  Bracket it as $c = h \cdot (k h^{-1} k^{-1})$. The element $k h^{-1} k^{-1}$ is a conjugate of $h^{-1} \in H$, and $H$ is normal, so $k h^{-1} k^{-1} \in H$. So $c$ is a product of two elements of $H$, and $c \in H$.
+  *Step 1.* $c \in H$. Bracket it as $c = h \cdot (k h^{-1} k^{-1})$. The element $k h^{-1} k^{-1}$ is a conjugate of $h^{-1} \in H$, and $H$ is normal, so $k h^{-1} k^{-1} \in H$. So $c$ is a product of two elements of $H$, and $c \in H$.
 
-  Bracket it as $c = (h k h^{-1}) \cdot k^{-1}$. The element $h k h^{-1}$ is a conjugate of $k \in K$, and $K$ is normal, so $h k h^{-1} \in K$. So $c$ is a product of two elements of $K$, and $c \in K$.
+  *Step 2.* $c \in K$. Bracket it as $c = (h k h^{-1}) \cdot k^{-1}$. The element $h k h^{-1}$ is a conjugate of $k \in K$, and $K$ is normal, so $h k h^{-1} \in K$. So $c$ is a product of two elements of $K$, and $c \in K$.
 
-  Hence $c \in H \cap K = \lbrace e \rbrace$, so $h k h^{-1} k^{-1} = e$; multiplying on the right by $k h$ gives $hk = kh$. $\blacksquare$
+  *Step 3.* $c = e$. Hence $c \in H \cap K = \lbrace e \rbrace$, so $h k h^{-1} k^{-1} = e$.
+
+  *Step 4.* $hk = kh$. Multiplying $h k h^{-1} k^{-1} = e$ on the right by $k h$ gives $hk = kh$. $\blacksquare$
 source:
   path: lessons/groups/products/02-internal-direct-product.md
   first: 244
@@ -39,20 +45,55 @@ requires:
   reason: Rebracket the commutator to show that it belongs to each of the two subgroups.
 steps:
 - id: in-h
-  output: The commutator c = h (k h⁻¹ k⁻¹) lies in H, because H is normal.
+  title: In the first subgroup
+  output: The commutator $c = h (k h^{-1} k^{-1})$ lies in $H$, because $H$ is normal.
 - id: in-k
-  output: The same element c = (h k h⁻¹) k⁻¹ lies in K, because K is normal.
+  title: In the second subgroup
+  output: The same element $c = (h k h^{-1}) k^{-1}$ lies in $K$, because $K$ is normal.
 - id: trivial
-  output: So c lies in H ∩ K, and c = e.
+  title: Trivial
+  output: So $c$ lies in $H \cap K$, and $c = e$.
   after:
   - in-h
   - in-k
 - id: commute
-  output: Multiplying c = e on the right by k h gives h k = k h.
+  title: Exchange
+  output: Multiplying $c = e$ on the right by $k h$ gives $h k = k h$.
   after:
   - trivial
 lean:
   path: lean/Arche/Lessons/Products/InternalDirectProduct.lean
   declaration: Arche.Lessons.Products.InternalDirectProduct.normalFactorsCommuteByCommutator
-  scope: The full statement, for any group and with no finiteness. Step in-h is hc, in-k is kc, trivial is
-    one, and commute is equality followed by the cancellation, after multiplying by k h on the right.
+  scope: The full statement, for any group and with no finiteness. Step in-h is hc, in-k is kc, trivial
+    is one, and commute is equality followed by the cancellation, after multiplying by k h on the right.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Each bracketing is one step, and the hypothesis on the intersection enters only when the two
+    are put together.
+hypotheses:
+- hypothesis: $H$ is a subgroup of $G$
+  used_in:
+  - in-h
+  note: in-h needs $h^{-1} \in H$ and that a product of two elements of $H$ is in $H$.
+- hypothesis: $H$ is normal in $G$
+  used_in:
+  - in-h
+- hypothesis: $K$ is a subgroup of $G$
+  used_in:
+  - in-k
+  note: in-k needs $k^{-1} \in K$ and that a product of two elements of $K$ is in $K$.
+- hypothesis: $K$ is normal in $G$
+  used_in:
+  - in-k
+- hypothesis: $H \cap K = \lbrace e \rbrace$
+  used_in:
+  - trivial
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: Steps 1 to 3 place the commutator of $h$ and $k$ in $H$ and in $K$.
+  span:
+  - in-h
+  - trivial

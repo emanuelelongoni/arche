@@ -3,11 +3,32 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "a subgroup of prime index in a finite group is normal."**
+  *The false claim*
 
-  *Why it is tempting.* It is the theorem with the word "smallest" left out, and for index $2$ it is true in every group.
+  A subgroup of prime index in a finite group is normal.
+
+  *Why it is tempting*
+
+  It is the theorem [[grp.actions.smallest-prime-index]] with the word "smallest" left out, and for index $2$ it is true in every group.
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 358
   last: 368
-references: []
+references:
+- grp.actions.smallest-prime-index
+title: Prime index alone does not give normality
+gist: Without the word smallest, the theorem on subgroups of smallest prime index is false.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+relations:
+- relation: contrasts-with
+  target: grp.actions.smallest-prime-index
+  reason: The theorem asks that the index be the smallest prime dividing the order of the group; this
+    claim asks only that it be a prime.
+- relation: same-idea-as
+  target: grp.sylow.false-index-a-prime-not-smallest
+  reason: The same false claim, stated there beside the four sources of normal subgroups and refuted by
+    the same subgroup of the symmetric group on three letters.

@@ -3,11 +3,17 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof that composites are homomorphisms.**
+  *The idea*
 
-  *Idea.* Apply the product rule of $f$, then that of $g$.
+  Apply the product rule of $f$, then that of $g$.
 
-  For $a, b \in G$, $(g \circ f)(ab) = g(f(ab)) = g\big(f(a) f(b)\big) = g(f(a))\, g(f(b)) = (g \circ f)(a)\, (g \circ f)(b)$, using the product rule for $f$ in the second step and for $g$ in the third. A composite of injective maps is injective, of surjective maps surjective, and of bijective maps bijective; these are facts about maps of sets, so the three kinds named are preserved. $\blacksquare$
+  *The argument*
+
+  Let $f \colon G \to H$ and $g \colon H \to K$ be homomorphisms.
+
+  *Step 1.* $g \circ f$ is a homomorphism. For $a, b \in G$, $(g \circ f)(ab) = g(f(ab)) = g\big(f(a) f(b)\big) = g(f(a))\, g(f(b)) = (g \circ f)(a)\, (g \circ f)(b)$, using the product rule for $f$ at the second equality and for $g$ at the third.
+
+  *Step 2.* The composite of two monomorphisms is a monomorphism, and likewise for epimorphisms and for isomorphisms. A composite of injective maps is injective, of surjective maps surjective, and of bijective maps bijective; these are facts about maps of sets, so with Step 1 the three kinds ([[grp.homs.kinds-of-homomorphism]]) are preserved. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/01-homomorphisms.md
   first: 194
@@ -15,10 +21,13 @@ source:
 cited_uses:
 - atom: grp.homs.homomorphism
   citation: '[[grp.homs.homomorphism]].'
+- atom: grp.homs.kinds-of-homomorphism
+  citation: '[[grp.homs.kinds-of-homomorphism]].'
 proves: grp.homs.composite-of-homomorphisms
 scope_review: reconciled
 references:
 - grp.homs.homomorphism
+- grp.homs.kinds-of-homomorphism
 annotations:
   uses_note:
   - '[[grp.homs.homomorphism]].'
@@ -27,5 +36,40 @@ annotations:
 requires:
 - atom: grp.homs.homomorphism
   capability: apply
-  reason: Use the product rule for the inner map and then the outer map, and identify the three map types by
-    their bijectivity conditions.
+  reason: Use the product rule for the inner map and then the outer map.
+- atom: grp.homs.kinds-of-homomorphism
+  capability: apply
+  reason: Replace the three names by injective, surjective and bijective.
+title: Applying the product rule twice
+gist: The product rule of the inner map is used first and that of the outer map second; the three special kinds
+  follow from facts about maps of sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The group structure enters only in the first step.
+steps:
+- id: s1
+  title: The product rule
+  output: $g \circ f$ is a homomorphism.
+- id: s2
+  title: The three kinds
+  output: If $f$ and $g$ are both injective, both surjective or both bijective, so is $g \circ f$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: f is a homomorphism
+  used_in:
+  - s1
+- hypothesis: g is a homomorphism
+  used_in:
+  - s1
+- hypothesis: 'For the second sentence: f and g are both injective, both surjective, or both bijective'
+  used_in:
+  - s2
+  note: A fact about maps of sets; the group structure is not used in s2.
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/RestrictedProjectionRoutes.lean
+  declaration: Arche.Lessons.Homomorphisms.RestrictedProjectionRoutes.composite
+  scope: "Both product rules in order and all three implications for the composite as a function."

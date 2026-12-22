@@ -3,12 +3,33 @@ kind: witness
 cluster: permutations
 status: draft
 body: |-
-  In $S_3$ take $g = (1\,2)$ and $h = (1\,3)$. For any $x$, $\varphi(gh)(x) = x\,gh = \varphi(h)(\varphi(g)(x))$, so $\varphi(gh) = \varphi(h)\varphi(g)$. Since $\varphi$ is injective, $\varphi(g)\varphi(h) = \varphi(hg)$, and $hg \ne gh$ in $S_3$ ($gh = (1\,3\,2)$ and $hg = (1\,2\,3)$), so $\varphi(gh) \ne \varphi(g)\varphi(h)$. For abelian groups the map is a homomorphism, so a witness must be non-abelian, and $S_3$ is the smallest non-abelian group.
+  *The witness*
 
-  *Where the argument fails.* At the regrouping $x(gh) = (xg)h$: it says "first multiply by $g$, then by $h$", so the composite is $\varphi(h)\varphi(g)$, in that order. The repair is $\rho(g)(x) = xg^{-1}$, or equivalently the map $g \mapsto \varphi(g^{-1})$.
+  In $S_3$ take $g = (1\,2)$ and $h = (1\,3)$. For any $x$, $\varphi(gh)(x) = x\,gh = \varphi(h)(\varphi(g)(x))$, so $\varphi(gh) = \varphi(h)\varphi(g)$. The same computation with $g$ and $h$ exchanged gives $\varphi(g)\varphi(h) = \varphi(hg)$. Now $hg \ne gh$ in $S_3$ ($gh = (1\,3\,2)$ and $hg = (1\,2\,3)$), and $\varphi$ is injective, so $\varphi(gh) \ne \varphi(g)\varphi(h)$. For abelian groups the map is a homomorphism, so a witness must be non-abelian, and $S_3$ is the smallest non-abelian group.
+
+  *Where the argument fails*
+
+  At the regrouping $x(gh) = (xg)h$: it says "first multiply by $g$, then by $h$", so the composite is $\varphi(h)\varphi(g)$, in that order. The repair is $\rho(g)(x) = xg^{-1}$, or equivalently the map $g \mapsto \varphi(g^{-1})$.
 source:
   path: lessons/groups/permutations/07-cayley.md
   first: 461
   last: 469
 refutes: grp.permutations.false-right-multiplication-is-a-homomorphism
 references: []
+title: Two transpositions in $S_3$
+gist: Right multiplication sends a product of two transpositions that do not commute to the composite
+  in the other order.
+parts:
+- id: object
+  title: The witness
+  reason: Any two elements that do not commute would do, and the smallest group that has them is taken.
+- id: failure
+  title: Where the argument fails
+  reason: The order of composition is read off from one regrouping of a product.
+requires:
+- atom: grp.permutations.symmetric-group
+  capability: apply
+  reason: The two products of transpositions are computed with the right factor applied first.
+- atom: grp.permutations.regular-representation
+  capability: read
+  reason: The repair named at the end is the right regular representation.

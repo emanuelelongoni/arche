@@ -2,27 +2,35 @@ id: grp.products.multiplication-from-semidirect.proof-move-h-past-k
 kind: proof
 cluster: products
 status: draft
+title: Move $h_1$ past $k_2$
+gist: Rewriting $k_1 h_1 k_2 h_2$ with $h_1$ carried to the right shows that multiplication respects the twisted product, and the kernel is then read off from $kh = e$.
 body: |-
-  **Proof of [[grp.products.multiplication-from-semidirect]], by moving $h_1$ past $k_2$.**
+  *The idea*
 
-  *Idea.* In $G$, the product $k_1h_1 \cdot k_2h_2$ is rewritten as $k_1(h_1k_2h_1^{-1}) \cdot h_1h_2$, which is exactly $\mu$ of the product in $K \rtimes_\varphi H$.
+  In $G$, the product $k_1h_1 \cdot k_2h_2$ is rewritten as $k_1(h_1k_2h_1^{-1}) \cdot h_1h_2$, which is exactly $\mu$ of the product in $K \rtimes_\varphi H$.
 
-  *Step 0. The semidirect product is defined.* Since $hKh^{-1} = K$, each $\varphi_h$ maps $K$ onto $K$; it preserves products and has inverse $\varphi_{h^{-1}}$, so $\varphi_h \in \operatorname{Aut}(K)$. And $\varphi_{hh'}(k) = hh'k(hh')^{-1} = \varphi_h(\varphi_{h'}(k))$, so $\varphi$ is a homomorphism into the group $\operatorname{Aut}(K)$, whose product is composition ([[grp.homs.automorphism-group]]). So $K \rtimes_\varphi H$ is a group, with $|K| \cdot |H|$ elements when $H$ and $K$ are finite ([[grp.products.semidirect-product-is-a-group]]).
+  *The argument*
 
-  *Step 1. $\mu$ is a homomorphism.* For $(k_1, h_1), (k_2, h_2) \in K \rtimes_\varphi H$,
+  Let $H$ and $K$ be subgroups of $G$ with $hKh^{-1} = K$ for every $h \in H$, and let $\varphi_h(k) = hkh^{-1}$ and $\mu(k, h) = kh$, as in [[grp.products.multiplication-from-semidirect]].
+
+  *Step 0.* The semidirect product is defined. Since $hKh^{-1} = K$, each $\varphi_h$ maps $K$ onto $K$; it preserves products and has inverse $\varphi_{h^{-1}}$, so $\varphi_h \in \operatorname{Aut}(K)$. And $\varphi_{hh'}(k) = hh'k(hh')^{-1} = \varphi_h(\varphi_{h'}(k))$, so $\varphi$ is a homomorphism into the group $\operatorname{Aut}(K)$, whose product is composition ([[grp.homs.automorphism-group]]). So $K \rtimes_\varphi H$ is a group, with $|K| \cdot |H|$ elements when $H$ and $K$ are finite ([[grp.products.semidirect-product-is-a-group]]).
+
+  *Step 1.* $\mu$ is a homomorphism. For $(k_1, h_1), (k_2, h_2) \in K \rtimes_\varphi H$,
   $$\mu\bigl((k_1, h_1)(k_2, h_2)\bigr) = k_1\,(h_1k_2h_1^{-1})\,h_1h_2 = k_1h_1\,k_2h_2 = \mu(k_1, h_1)\,\mu(k_2, h_2) .$$
 
-  *Step 2. The image.* The values of $\mu$ are the products $kh$, so the image is $KH$, which is a subgroup as the image of a homomorphism ([[grp.homs.kernel-image-subgroups]]). It equals $HK$: for $h \in H$ and $k \in K$, $hk = (hkh^{-1})h \in KH$ and $kh = h(h^{-1}kh) \in HK$, since $h^{-1} \in H$ also normalises $K$.
+  *Step 2.* The image is $KH = HK$, a subgroup. The values of $\mu$ are the products $kh$, so the image is $KH$, which is a subgroup as the image of a homomorphism ([[grp.homs.kernel-image-subgroups]]). It equals $HK$: for $h \in H$ and $k \in K$, $hk = (hkh^{-1})h \in KH$ and $kh = h(h^{-1}kh) \in HK$, since $h^{-1} \in H$ also normalises $K$.
 
-  *Step 3. The kernel.* $\mu(k, h) = e$ means $k = h^{-1}$. Then $h$ lies in $H$, and in $K$ as the inverse of $k$. So the kernel is $\lbrace (x^{-1}, x) : x \in H \cap K \rbrace$, and every such pair lies in it.
+  *Step 3.* The kernel is $\lbrace (x^{-1}, x) : x \in H \cap K \rbrace$. $\mu(k, h) = e$ means $k = h^{-1}$. Then $h$ lies in $H$, and in $K$ as the inverse of $k$. So the kernel is $\lbrace (x^{-1}, x) : x \in H \cap K \rbrace$, and every such pair lies in it.
 
-  *Step 4. The kernel is a copy of $H \cap K$.* The map $x \mapsto (x^{-1}, x)$ is injective. For $x, y \in H \cap K$,
+  *Step 4.* The kernel is a copy of $H \cap K$. The map $x \mapsto (x^{-1}, x)$ is injective. For $x, y \in H \cap K$,
   $$(x^{-1}, x)(y^{-1}, y) = \bigl(x^{-1}\, x y^{-1} x^{-1},\ xy\bigr) = \bigl((xy)^{-1},\ xy\bigr) ,$$
   so it is a homomorphism onto the kernel.
 
-  *Step 5. The count.* If $H$ and $K$ are finite, $K \rtimes_\varphi H$ has $|K| \cdot |H|$ elements by step 0. By [[grp.homs.first-isomorphism]] the image $KH$ is isomorphic to the quotient of $K \rtimes_\varphi H$ by the kernel, and by [[grp.cosets.lagrange]] that quotient has $|K| \cdot |H|$ divided by the order of the kernel, which is $|H \cap K|$ by step 4. $\blacksquare$
+  *Step 5.* The count $|KH| = |K| \cdot |H| / |H \cap K|$ for finite $H$ and $K$. If $H$ and $K$ are finite, $K \rtimes_\varphi H$ has $|K| \cdot |H|$ elements by step 0. By [[grp.homs.first-isomorphism]] the image $KH$ is isomorphic to the quotient of $K \rtimes_\varphi H$ by the kernel, and by [[grp.cosets.lagrange]] that quotient has $|K| \cdot |H|$ divided by the order of the kernel, which is $|H \cap K|$ by step 4. $\blacksquare$
 
-  *Remark.* No hypothesis on $H \cap K$ is used. When $H \cap K = \lbrace e \rbrace$ the map is injective, so it is an isomorphism of $K \rtimes_\varphi H$ onto $KH$. Then $K$ is normal in $KH$, since $K$ and $H$ both normalise it, $KH$ is the product of $K$ and $H$, and the two meet in $e$: $KH$ is an internal semidirect product of $K$ by $H$, and $\mu$ is the isomorphism of [[grp.products.internal-semidirect-multiplication-isomorphism]].
+  *Remarks*
+
+  No hypothesis on $H \cap K$ is used. When $H \cap K = \lbrace e \rbrace$ the map is injective, so it is an isomorphism of $K \rtimes_\varphi H$ onto $KH$. Then $K$ is normal in $KH$, since $K$ and $H$ both normalise it, $KH$ is the product of $K$ and $H$, and the two meet in $e$: $KH$ is an internal semidirect product of $K$ by $H$, and $\mu$ is the isomorphism of [[grp.products.internal-semidirect-multiplication-isomorphism]].
 source:
   path: library/evidence/uniform-fibres.md
   original: true
@@ -61,6 +69,42 @@ requires:
 - atom: grp.foundations.intersection-of-subgroups
   capability: read
   reason: Steps 3 and 4 parametrise the kernel by the subgroup H n K.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The kernel is found after the homomorphism, since it is the kernel that measures how far the map is from the isomorphism of the recognition theorem.
+- id: remarks
+  title: Remarks
+  reason: The case of trivial intersection is the recognition theorem for the subgroup $KH$.
+hypotheses:
+- hypothesis: $H$ is a subgroup of $G$
+  used_in:
+  - s0
+  - s2
+  - s3
+  - s4
+  note: s0 needs $h^{-1}$ and $hh'$ in $H$; s2 uses that $h^{-1}$ normalises $K$; s3 and s4 use that $H \cap K$ is a subgroup.
+- hypothesis: $K$ is a subgroup of $G$
+  used_in:
+  - s0
+  - s3
+  - s4
+  note: s0 forms $\operatorname{Aut}(K)$; s3 puts $h = k^{-1}$ in $K$; s4 multiplies in $H \cap K$.
+- hypothesis: $hKh^{-1} = K$ for every $h \in H$
+  used_in:
+  - s0
+  - s2
+  note: s0 uses it to make conjugation a map of $K$ onto itself. s2 uses it for $HK = KH$. The computation of s1 is an identity in $G$ once s0 has defined the product.
+- hypothesis: $H$ and $K$ are finite
+  used_in:
+  - s0
+  - s5
+  note: Only the counts use it. s0 counts the pairs of $K \rtimes_\varphi H$, and s5 divides that number by the order of the kernel.
+- hypothesis: $H \cap K = \lbrace e \rbrace$
+  used_in: []
+  note: Not assumed. The remarks say what follows when it holds.
 steps:
 - id: s0
   output: 'Conjugation phi : H -> Aut(K) is a homomorphism, so K x|_phi H is a group.'

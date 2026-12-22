@@ -2,8 +2,23 @@ id: tech.act-on-subsets-of-fixed-size
 kind: technique
 cluster: techniques
 status: draft
-body: 'Let the group act by left translation on all its subsets of size p^k: every stabiliser has order
-  dividing p^k, and counting the subsets modulo p shows that some stabiliser has order exactly p^k.'
+title: Act on the subsets of a fixed size
+gist: A subgroup of a prescribed prime-power order is found as the stabiliser of a subset of that size.
+grain: strategy
+body: |-
+  *When to use it*
+
+  A subgroup of a prescribed order is needed and there is no element or smaller subgroup to start from.
+
+  *The method*
+
+  Let $|G| = p^n m$ with $p$ prime and $p \nmid m$, and let $0 \le k \le n$. Let the group act by left translation on all its subsets of size $p^k$. Every stabiliser has order dividing $p^k$, and counting the subsets modulo $p^{n-k+1}$ shows that some stabiliser has order exactly $p^k$: the number of subsets is not divisible by $p^{n-k+1}$ ([[grp.sylow.binomial-congruence]]), so some orbit has size not divisible by it, and the stabilisers on that orbit have order divisible by $p^k$ ([[grp.actions.orbit-of-size-prime-to-p]]). For the full power, $k = n$, the count is taken modulo $p$. For $k < n$ it has to be the higher power, because the number of subsets is then divisible by $p$.
+parts:
+- id: cue
+  title: When to use it
+- id: method
+  title: The method
+  reason: The set acted on is chosen so that a stabiliser cannot be larger than the subgroup sought, and the count shows that one is not smaller.
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -29,7 +44,15 @@ requires:
 - atom: grp.cosets.lagrange
   capability: read
   reason: Supports the divisibility count for the translation stabiliser acting on a chosen subset.
-references: []
+- atom: grp.sylow.binomial-congruence
+  capability: read
+  reason: It gives the exact power of $p$ dividing the number of subsets of size $p^k$, which is $p^{n-k}$.
+- atom: grp.actions.orbit-of-size-prime-to-p
+  capability: read
+  reason: Its graded form turns a count not divisible by $p^{n-k+1}$ into a stabiliser of order divisible by $p^k$.
+references:
+- grp.actions.orbit-of-size-prime-to-p
+- grp.sylow.binomial-congruence
 relations:
 - relation: catalogue-instance
   target: grp.pgroups.counting-subgroups

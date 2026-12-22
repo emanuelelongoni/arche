@@ -3,11 +3,28 @@ kind: refuted-claim
 cluster: techniques
 status: draft
 body: |-
-  **False: "a subgroup whose index is $p^2$, for $p$ the smallest prime dividing $|G|$, is normal."**
+  *The false claim*
 
-  *Why it is tempting.* Index $p$ works, and in a $p$-group every prime in sight is $p$.
+  A subgroup of a finite group $G$ whose index is $p^2$, for $p$ the smallest prime dividing $|G|$, is normal.
+
+  *Why it is tempting*
+
+  Index $p$ works ([[grp.actions.smallest-prime-index]]), and in a $p$-group every prime in sight is $p$.
 source:
   path: lessons/techniques/use-the-smallest-prime-divisor.md
   first: 186
   last: 194
-references: []
+references:
+- grp.actions.smallest-prime-index
+title: Index the square of the smallest prime is not enough
+gist: The argument that settles index $p$ does not reach index $p^2$, even when $p$ is the only prime
+  dividing the order.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+relations:
+- relation: contrasts-with
+  target: grp.actions.smallest-prime-index
+  reason: The theorem is for index p; the claim puts the square of p in its place.

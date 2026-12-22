@@ -3,11 +3,21 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.right-coset-action-transport]] (parts 1 and 2 of [[grp.actions.right-cosets-need-the-inverse]]): carry the action on left cosets across inversion.**
+  *The idea*
 
-  *Idea.* Inverting every element of a left coset gives a right coset. Any action can be carried along a bijection; carrying the action on left cosets along inversion produces a rule on right cosets, which is then an action with no axioms to check, and computing it gives $Hag^{-1}$.
+  Inverting every element of a left coset gives a right coset. Any action can be carried along a bijection; carrying the action on left cosets along inversion produces a rule on right cosets, which is then an action with no axioms to check, and computing it gives $Hag^{-1}$.
 
-  For a subset $S \subseteq G$ write $S^{-1} = \lbrace s^{-1} : s \in S \rbrace$. Then $(aH)^{-1} = \lbrace h^{-1}a^{-1} : h \in H \rbrace = Ha^{-1}$, because $h \mapsto h^{-1}$ is a bijection of $H$. So $\iota(S) = S^{-1}$ maps $G/H$ to $H \backslash G$; it is defined on sets, so no well-definedness question arises; and applying it twice gives the identity, so it is a bijection with $\iota^{-1}(Hb) = b^{-1}H$. Given any action of $G$ on a set $X$ and a bijection $\iota \colon X \to Y$, the rule $g \cdot y = \iota(g \cdot \iota^{-1}(y))$ is an action on $Y$: $e$ acts as $\iota \circ \mathrm{id} \circ \iota^{-1}$, and $g$ followed by $k$ is $\iota \circ \rho(k) \circ \iota^{-1} \circ \iota \circ \rho(g) \circ \iota^{-1} = \iota \circ \rho(kg) \circ \iota^{-1}$, where $\rho$ is the permutation representation of the action on $X$. By construction $\iota$ is then equivariant. Computing the transported rule: $g \cdot Ha = \iota(g \cdot a^{-1}H) = \iota(ga^{-1}H) = H(ga^{-1})^{-1} = Hag^{-1}$. That gives parts 1 and 2 at once, and the stabilisers and the kernel are carried across by [[grp.actions.stabilisers-under-equivariant-maps]]: the stabiliser of $Ha = \iota(a^{-1}H)$ is the stabiliser of $a^{-1}H$, which is $a^{-1}Ha$ by [[grp.actions.left-coset-action-transitive]]. Its kernel equals the kernel of the action on left cosets, which is the core by [[grp.actions.kernel-of-left-coset-action]]. $\blacksquare$
+  *The argument*
+
+  *Step 1.* Inverting the elements of the left coset $aH$ gives the right coset $Ha^{-1}$. For a subset $S \subseteq G$ write $S^{-1} = \lbrace s^{-1} : s \in S \rbrace$. Then $(aH)^{-1} = \lbrace h^{-1}a^{-1} : h \in H \rbrace = Ha^{-1}$, because $h \mapsto h^{-1}$ is a bijection of $H$.
+
+  *Step 2.* The rule $\iota(S) = S^{-1}$ is a bijection from $G/H$ to $H \backslash G$. By Step 1, $\iota(S) = S^{-1}$ maps $G/H$ to $H \backslash G$; it is defined on sets, so no well-definedness question arises; and applying it twice gives the identity, so it is a bijection with $\iota^{-1}(Hb) = b^{-1}H$.
+
+  *Step 3.* An action carried along a bijection is an action, and the bijection is then equivariant. Given any action of $G$ on a set $X$ and a bijection $\beta \colon X \to Y$, the rule $g \cdot y = \beta(g \cdot \beta^{-1}(y))$ is an action on $Y$: $e$ acts as $\beta \circ \mathrm{id} \circ \beta^{-1}$, and $g$ followed by $k$ is $\beta \circ \rho(k) \circ \beta^{-1} \circ \beta \circ \rho(g) \circ \beta^{-1} = \beta \circ \rho(kg) \circ \beta^{-1}$, where $\rho$ is the permutation representation of the action on $X$. By construction $\beta$ is then equivariant.
+
+  *Step 4.* Carried along $\iota$, the action on left cosets becomes $g \cdot Ha = Hag^{-1}$. Computing the transported rule: $g \cdot Ha = \iota(g \cdot a^{-1}H) = \iota(ga^{-1}H) = H(ga^{-1})^{-1} = Hag^{-1}$. That gives at once that the rule is a well-defined action and that $aH \mapsto Ha^{-1}$ is an equivariant bijection.
+
+  *Step 5.* The action on right cosets is transitive, the stabiliser of $Ha$ is $a^{-1}Ha$, and the kernel is $\operatorname{core}_G(H)$. The orbits, the stabilisers and the kernel are carried across by [[grp.actions.stabilisers-under-equivariant-maps]]: $\iota$ maps the single orbit $G/H$ onto an orbit, which is all of $H \backslash G$; the stabiliser of $Ha = \iota(a^{-1}H)$ is the stabiliser of $a^{-1}H$, which is $a^{-1}Ha$ by [[grp.actions.left-coset-action-transitive]]. Its kernel equals the kernel of the action on left cosets, which is the core by [[grp.actions.kernel-of-left-coset-action]]. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 302
@@ -24,8 +34,6 @@ scope_review: reconciled
 references:
 - grp.actions.kernel-of-left-coset-action
 - grp.actions.left-coset-action-transitive
-- grp.actions.right-coset-action-transport
-- grp.actions.right-cosets-need-the-inverse
 - grp.actions.stabilisers-under-equivariant-maps
 - grp.foundations.inverse-of-product
 annotations:
@@ -46,3 +54,71 @@ requires:
 - atom: grp.actions.stabilisers-under-equivariant-maps
   capability: apply
   reason: Preserve stabilisers and kernel when the action is carried across inversion.
+- atom: grp.actions.equivariant-map
+  capability: read
+  reason: The bijection is shown to be an isomorphism of actions, which is what lets stabilisers and kernel
+    be carried across.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The transported rule is checked to be an action by conjugating the permutation representation.
+title: Carrying the left action across inversion
+gist: Inversion is a bijection from left cosets to right cosets defined on sets, and the action it carries
+  over is right multiplication by the inverse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: 'No axiom is checked on right cosets: each property is brought over from the left cosets.'
+steps:
+- id: s1
+  title: Inverting a left coset
+  output: $(aH)^{-1} = Ha^{-1}$ for every $a \in G$.
+- id: s2
+  title: Inversion is a bijection
+  output: $\iota(S) = S^{-1}$ is a bijection $G/H \to H \backslash G$ with $\iota^{-1}(Hb) = b^{-1}H$.
+  after:
+  - s1
+- id: s3
+  title: Transport of an action
+  output: For an action of $G$ on $X$ and a bijection $\beta \colon X \to Y$, the rule $g \cdot y = \beta(g
+    \cdot \beta^{-1}(y))$ is an action on $Y$ and $\beta$ is equivariant.
+- id: s4
+  title: The transported rule
+  output: The action on $G/H$ carried along $\iota$ is $g \cdot Ha = Hag^{-1}$.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Orbit, stabilisers and kernel
+  output: The action on $H \backslash G$ is transitive, the stabiliser of $Ha$ is $a^{-1}Ha$, and the kernel
+    is $\operatorname{core}_G(H)$.
+  after:
+  - s4
+hypotheses:
+- hypothesis: G is a group
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: s1 and s4 invert products; s2 uses that inverting twice changes nothing; s3 uses that the permutation representation is a homomorphism.
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s5
+  note: s1 uses that inversion maps H onto itself; s5 through the two statements about the action on left cosets.
+- hypothesis: G or the index of H is finite
+  used_in: []
+  note: Not assumed; nothing is counted.
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: The action, and then its orbit, stabilisers and kernel, are carried from left cosets to right cosets
+    along inversion.
+  span:
+  - s3
+  - s5
+lean:
+  path: lean/Arche/Lessons/Actions/TransitiveRoutes.lean
+  declaration: Arche.Lessons.Actions.TransitiveRoutes.transport
+  scope: "Steps 1–5 invert subsets, transport the action by a bijection, compute the right rule and transfer transitivity, stabilisers and kernel. Covers parts 1 and 2 only."

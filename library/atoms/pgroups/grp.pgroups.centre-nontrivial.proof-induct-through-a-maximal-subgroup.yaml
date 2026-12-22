@@ -2,31 +2,132 @@ id: grp.pgroups.centre-nontrivial.proof-induct-through-a-maximal-subgroup
 kind: proof
 cluster: pgroups
 status: draft
+title: Inducting through a maximal subgroup
+gist: The central element is found in the centre of a maximal subgroup, among the points fixed by one element
+  outside that subgroup.
 body: |-
-  **Proof C of [[grp.pgroups.centre-nontrivial]]: induct through a maximal subgroup.**
+  *The idea*
 
-  The proofs in [[lesson.grp.pgroups.centre]] reduce the class equation modulo $p$, or apply the fixed-point congruence to conjugation, which is the same count. This proof has a different skeleton: it finds the central element inside the centre of a maximal subgroup.
+  [[grp.pgroups.centre-nontrivial.proof-class-equation]] reduces the class equation modulo $p$, and [[grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation]] applies the fixed-point congruence to conjugation, which is the same count. This proof has a different skeleton: it finds the central element inside the centre of a maximal subgroup.
 
-  *Idea.* A maximal subgroup $M$ is normal of index $p$, and by induction its centre $Z(M)$ is not trivial. An element $g$ outside $M$ acts on $Z(M)$ by conjugation; a fixed point other than $e$ commutes with $M$ and with $g$, and $M$ and $g$ generate $G$.
+  When $|G| = p^n$ with $n \ge 2$, a maximal subgroup $M$ is normal of index $p$, and by induction its centre $Z(M)$ is not trivial. An element $g$ outside $M$ acts on $Z(M)$ by conjugation; a fixed point other than $e$ commutes with $M$ and with $g$, and $M$ and $g$ generate $G$.
 
-  *No circle.* The theorem on maximal subgroups is used here through its Proof A, which uses the theorem on normalisers, which is used through its Proof B. Neither of those uses the centre.
+  *No circle*
 
-  We prove by induction on $n$ that a group $G$ of order $p^n$ with $n \ge 1$ has $Z(G) \ne \lbrace e \rbrace$; then $|Z(G)|$ is a power of $p$ greater than $1$, so $p$ divides it. If $n = 1$, $G$ is cyclic, hence abelian, and $Z(G) = G$. Let $n \ge 2$.
+  The theorem on maximal subgroups, [[grp.pgroups.maximal-subgroups]], is used here through [[grp.pgroups.maximal-subgroups.proof-normaliser-of-a-maximal-subgroup]], which uses the theorem on normalisers, [[grp.pgroups.normalisers-grow]], which is used through [[grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets]]. Neither of those uses the centre.
 
-  By [[grp.pgroups.maximal-subgroups]], $G$ has a maximal subgroup $M$, normal in $G$, of order $p^{n-1} \ge p$. By the induction hypothesis $Z(M) \ne \lbrace e \rbrace$, and $|Z(M)|$ is a positive power of $p$.
+  *The argument*
 
-  *$Z(M)$ is normal in $G$.* Let $g \in G$, $z \in Z(M)$ and $m \in M$. Since $M$ is normal, $g z g^{-1} \in M$ and $g^{-1} m g \in M$, so
+  *Step 1.* The theorem follows once $Z(G) \ne \lbrace e \rbrace$ for every group $G$ of order $p^n$ with $n \ge 1$. We prove by induction on $n$ that a group $G$ of order $p^n$ with $n \ge 1$ has $Z(G) \ne \lbrace e \rbrace$; then $|Z(G)|$ is a power of $p$ greater than $1$, so $p$ divides it.
+
+  *Step 2.* The claim holds for $n = 1$. If $n = 1$, $G$ is cyclic ([[grp.cosets.prime-order-cyclic]]), hence abelian, and $Z(G) = G$.
+
+  *Step 3.* For $n \ge 2$ the group has a normal maximal subgroup $M$ whose centre is not trivial. Let $n \ge 2$. By [[grp.pgroups.maximal-subgroups]], $G$ has a maximal subgroup $M$, normal in $G$, of order $p^{n-1} \ge p$. By the induction hypothesis $Z(M) \ne \lbrace e \rbrace$, and $|Z(M)|$ is a positive power of $p$.
+
+  *Step 4.* The subgroup $Z(M)$ is normal in $G$. Let $g \in G$, $z \in Z(M)$ and $m \in M$. Since $M$ is normal, $g z g^{-1} \in M$ and $g^{-1} m g \in M$, so
 
   $$(g z g^{-1})\, m = g\, z\, (g^{-1} m g)\, g^{-1} = g\, (g^{-1} m g)\, z\, g^{-1} = m\, (g z g^{-1}) .$$
 
   So $g z g^{-1} \in Z(M)$. (This is the general fact that $Z(M)$ is characteristic in $M$, hence normal in $G$: [[grp.homs.characteristic-subgroup]].)
 
-  *A fixed point.* Choose $g \in G$ with $g \notin M$. The cyclic group $\langle g \rangle$ has order a power of $p$, and it acts on the finite set $Z(M)$ by conjugation, $g^i \cdot z = g^i z g^{-i}$. By the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) the number of fixed points is congruent to $|Z(M)| \equiv 0$ modulo $p$. The identity is fixed, so at least $p \ge 2$ points are fixed, and there is $z \in Z(M)$ with $z \ne e$ and $g z g^{-1} = z$.
+  *Step 5.* Some $z \ne e$ in $Z(M)$ commutes with an element $g$ outside $M$. Choose $g \in G$ with $g \notin M$. The cyclic group $\langle g \rangle$ has order a power of $p$, and it acts on the finite set $Z(M)$ by conjugation, $g^i \cdot z = g^i z g^{-i}$. By the fixed-point congruence ([[grp.actions.fixed-point-congruence]]) the number of fixed points is congruent to $|Z(M)| \equiv 0$ modulo $p$. The identity is fixed, so at least $p \ge 2$ points are fixed, and there is $z \in Z(M)$ with $z \ne e$ and $g z g^{-1} = z$.
 
-  *That $z$ is central.* The quotient $G/M$ has order $p$, so it is generated by any of its non-identity elements, such as $gM$. So every $x \in G$ has $xM = g^i M$ for some $i$, that is $x = g^i m$ with $m \in M$. The element $z$ commutes with $g$, and with $m$ because $z \in Z(M)$, so it commutes with $x$. Hence $z \in Z(G)$ and $Z(G) \ne \lbrace e \rbrace$. $\blacksquare$
+  *Step 6.* That $z$ is central in $G$. The quotient $G/M$ has order $p$, so it is generated by any of its non-identity elements, such as $gM$. So every $x \in G$ has $xM = g^i M$ for some $i$, that is $x = g^i m$ with $m \in M$. The element $z$ commutes with $g$, and with $m$ because $z \in Z(M)$, so it commutes with $x$. Hence $z \in Z(G)$ and $Z(G) \ne \lbrace e \rbrace$. $\blacksquare$
 
+  *Remarks*
 
-  Compared with the class-equation proofs, this one uses the fixed-point congruence twice (once inside Proof B of the theorem on normalisers, once here), but each time for a small, well-chosen action, and never counts conjugacy classes. It also says where to look for central elements: inside the centre of any maximal subgroup, among the elements fixed by one element outside it.
+  Compared with the class-equation proofs, this one uses the fixed-point congruence twice (once inside [[grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets]], once here), but each time for a small, well-chosen action, and never counts conjugacy classes. It also says where to look for central elements when $n \ge 2$: inside the centre of any maximal subgroup, among the elements fixed by one element outside it.
+parts:
+- id: idea
+  title: The idea
+  reason: Sets this proof against the two that count the classes of $G$, and names the smaller group it
+    counts in.
+- id: no-circle
+  title: No circle
+  reason: The maximal subgroup comes from a theorem with several proofs, and only some of them avoid the
+    centre.
+- id: argument
+  title: The argument
+  reason: An induction on the exponent $n$ whose step is taken through one maximal subgroup.
+- id: remarks
+  title: Remarks
+  reason: Counts how often the congruence was used and says where the proof locates central elements.
+steps:
+- id: s1
+  title: The reduction
+  output: It is enough that every group of order $p^n$ with $n \ge 1$ has non-trivial centre; this is proved
+    by induction on $n$.
+- id: s2
+  title: The base
+  output: A group of order $p$ is its own centre.
+  after:
+  - s1
+- id: s3
+  title: A maximal subgroup
+  output: For $n \ge 2$, $G$ has a normal subgroup $M$ of order $p^{n-1}$ with $Z(M) \ne \lbrace e \rbrace$
+    and $|Z(M)|$ a positive power of $p$.
+  after:
+  - s1
+- id: s4
+  title: Normality of $Z(M)$
+  output: $g z g^{-1} \in Z(M)$ for every $g \in G$ and $z \in Z(M)$.
+  after:
+  - s3
+- id: s5
+  title: A fixed point
+  output: For $g \notin M$ there is $z \in Z(M)$ with $z \ne e$ and $g z g^{-1} = z$.
+  after:
+  - s3
+  - s4
+- id: s6
+  title: Centrality
+  output: $z \in Z(G)$, so $Z(G) \ne \lbrace e \rbrace$.
+  after:
+  - s3
+  - s5
+hypotheses:
+- hypothesis: p is a prime
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+  - s6
+  note: s1 and s3 use that a divisor of p^n is a power of p, and s3 also grp.pgroups.maximal-subgroups;
+    s2 and s6 use that a group of order p is generated by any element other than the identity; s5 through
+    grp.actions.fixed-point-congruence.
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s3
+  - s5
+  note: s1 inducts on the exponent of the order; s3 through grp.pgroups.maximal-subgroups; s5 counts the
+    finite set Z(M).
+- hypothesis: G is a p-group
+  used_in:
+  - s1
+  - s3
+  - s5
+  note: s1 writes the order as p^n; s3 through grp.pgroups.maximal-subgroups; s5 needs the order of g to
+    be a power of p.
+- hypothesis: G is not trivial
+  used_in:
+  - s1
+  note: It gives n ≥ 1, where the induction starts.
+techniques:
+- atom: tech.induct-on-the-order
+  citation: The induction hypothesis is applied to a maximal subgroup, and its central elements are carried
+    back to the group.
+  span: whole
+- atom: tech.count-fixed-points-mod-p
+  citation: A cyclic $p$-group acts on $Z(M)$, whose order $p$ divides, and the identity is a fixed point
+    known beforehand.
+  span:
+  - s5
+- atom: tech.interpret-the-fixed-points
+  citation: A point of $Z(M)$ fixed by $g$ is an element commuting with $g$.
+  span:
+  - s5
 source:
   path: lessons/groups/pgroups/05-normalisers-grow.md
   first: 330
@@ -56,12 +157,14 @@ proves: grp.pgroups.centre-nontrivial
 scope_review: reconciled
 references:
 - grp.actions.fixed-point-congruence
+- grp.cosets.prime-order-cyclic
 - grp.homs.characteristic-subgroup
-- grp.pgroups.centre-nontrivial
+- grp.pgroups.centre-nontrivial.proof-class-equation
+- grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
 - grp.pgroups.maximal-subgroups
 - grp.pgroups.maximal-subgroups.proof-normaliser-of-a-maximal-subgroup
+- grp.pgroups.normalisers-grow
 - grp.pgroups.normalisers-grow.proof-h-acts-on-its-own-cosets
-- lesson.grp.pgroups.centre
 annotations:
   uses_note:
   - '[[grp.pgroups.maximal-subgroups]] (through [[grp.pgroups.maximal-subgroups.proof-normaliser-of-a-maximal-subgroup]]
@@ -70,6 +173,9 @@ annotations:
   packaging:
   - Induction on $n$.
 requires:
+- atom: grp.pgroups.maximal-subgroups
+  capability: apply
+  reason: A non-trivial finite p-group has a maximal subgroup, and it is normal of index p.
 - atom: grp.pgroups.maximal-subgroups.proof-normaliser-of-a-maximal-subgroup
   capability: apply
   reason: The normaliser argument supplies a normal maximal subgroup of index p without a prior centre
@@ -81,6 +187,33 @@ requires:
   capability: apply
   reason: The cyclic group generated by an outside element has at least p fixed points on the centre of
     the maximal subgroup.
+- atom: grp.cosets.prime-order-cyclic
+  capability: apply
+  reason: A group of order p is cyclic, which settles n = 1, and G/M is generated by the coset of any element
+    outside M.
 - atom: grp.cosets.lagrange
   capability: apply
   reason: The centre of the smaller subgroup has order divisible by p once induction makes it nontrivial.
+relations:
+- relation: contrasts-with
+  target: grp.pgroups.centre-nontrivial.proof-class-equation
+  reason: That proof counts the classes of G; this one counts only the centre of a maximal subgroup.
+- relation: contrasts-with
+  target: grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
+  reason: That proof lets all of G act on G; this one lets a cyclic subgroup act on the centre of a maximal
+    subgroup.
+- relation: uses
+  target: grp.pgroups.normalisers-grow
+  reason: The maximal subgroup is normal because normalisers grow, taken with a proof that does not use
+    the centre.
+- relation: uses
+  target: grp.homs.characteristic-subgroup
+  reason: The normality of Z(M) in G is the general fact that a characteristic subgroup of a normal subgroup
+    is normal.
+lean:
+  path: lean/Arche/Lessons/PGroups/PCentre.lean
+  declaration: Arche.Lessons.PGroups.PCentre.centreMaximal
+  scope: >-
+    For a group of order p^n with n ≥ 1, induction on n through a maximal subgroup, using fixed
+    cosets for its normality, conjugation for normality of its centre, cyclic fixed points and
+    quotient generation. Includes divisibility and both lower bounds.

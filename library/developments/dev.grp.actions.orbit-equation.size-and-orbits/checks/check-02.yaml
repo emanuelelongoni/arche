@@ -1,0 +1,29 @@
+id: dev.grp.actions.orbit-equation.size-and-orbits.check-02
+development: dev.grp.actions.orbit-equation.size-and-orbits
+about:
+  atom: grp.actions.orbit-representatives
+capability: recognise
+form: choice
+question: |-
+  A group $G$ acts on a set $X$, and $x$ is a point of $X$. Select every condition that holds exactly when $x$ is a fixed point of the action, whatever the group, the set and the action are.
+choice:
+  multiple: true
+  options:
+  - "$G_x = G$"
+  - "$G \\cdot x = \\lbrace x \\rbrace$"
+  - "$[G : G_x] = 1$"
+  - "Some element of $G$ other than $e$ fixes $x$."
+  - "$x \\in \\mathrm{Fix}(g)$ for every $g \\in G$"
+  - "$G_x$ has more than one element."
+  answer: [0, 1, 2, 4]
+explanation: |-
+  A fixed point is a point $x$ with $g \cdot x = x$ for every $g \in G$. That is the fifth condition word for word, since $\mathrm{Fix}(g)$ is the set of points that $g$ fixes. It says that every element of $G$ lies in $G_x$, which is the first condition, and that the only point of the form $g \cdot x$ is $x$, which is the second. The third is the first again: the index $[G : G_x]$ is the number of cosets of $G_x$ in $G$, and that number is $1$ exactly when $G_x$ is all of $G$.
+
+  The fourth and sixth conditions ask only that something other than $e$ fixes $x$. For the six powers of $g = (1\,2)(3\,4\,5)$ acting on seven points, the element $g^3 = (1\,2)$ fixes the point $3$, so both conditions hold at $3$; but $g$ moves $3$, so $3$ is not a fixed point of the action. They also fail in the other direction: when $G$ has one element, every point is a fixed point and neither condition holds.
+lean:
+  path: lean/Arche/Developments/ActionsOrbitEquationSizeAndOrbits/Check02.lean
+  declaration: Arche.Developments.ActionsOrbitEquationSizeAndOrbits.Check02.certificate
+  scope: "For every group action proves all four fixed-point equivalences, including index one. Both remaining conditions hold at the moving point 3 in the seven-point example and fail at a fixed point of the trivial subgroup on Fin 7."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

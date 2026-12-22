@@ -1,0 +1,29 @@
+id: dev.grp.actions.coset-spaces.conjugate-subgroups.check-09
+development: dev.grp.actions.coset-spaces.conjugate-subgroups
+about:
+  atom: grp.actions.false-isomorphic-stabilisers-isomorphic-actions
+capability: explain
+form: choice
+question: |-
+  In $D_4$, with $r$ the rotation of order $4$ and $s$ a reflection, the conjugates of $\langle s \rangle$ are $\langle s \rangle$ and $\langle r^2 s \rangle$, and $r^2$ commutes with every element. The coset spaces $D_4/\langle s \rangle$ and $D_4/\langle r^2 \rangle$ are not isomorphic as actions. Select every statement that is true and is a reason for this.
+choice:
+  multiple: true
+  options:
+  - 'The two coset spaces have different numbers of points.'
+  - 'The element $r^2$ fixes every coset of $\langle r^2 \rangle$ and no coset of $\langle s \rangle$, and an isomorphism of actions keeps the number of points fixed by each element.'
+  - 'The subgroups $\langle s \rangle$ and $\langle r^2 \rangle$ are not isomorphic as groups.'
+  - 'The subgroup $\langle r^2 \rangle$ is its own only conjugate and $\langle s \rangle$ is not among its conjugates, so the two subgroups are not conjugate, and coset spaces are isomorphic only for conjugate subgroups.'
+  answer: [1, 3]
+explanation: |-
+  Both subgroups have order $2$, so both coset spaces have $8/2 = 4$ points, and both subgroups are cyclic of order $2$ and so isomorphic. The first and third statements are false.
+
+  The second is true. Since $r^2$ commutes with every $x$, we have $r^2 \cdot x\langle r^2 \rangle = x r^2 \langle r^2 \rangle = x\langle r^2 \rangle$, so $r^2$ fixes all four cosets of $\langle r^2 \rangle$. The stabiliser of a coset $x\langle s \rangle$ is the conjugate $x\langle s \rangle x^{-1}$, which is $\langle s \rangle$ or $\langle r^2 s \rangle$, and neither contains $r^2$; so $r^2$ fixes no coset of $\langle s \rangle$. An isomorphism of actions would give $r^2$ the same number of fixed points in both.
+
+  The fourth is true. As $r^2$ commutes with every element, $x\langle r^2 \rangle x^{-1} = \langle r^2 \rangle$ for every $x$. So $\langle s \rangle$ is not a conjugate of $\langle r^2 \rangle$, and by part 1 of the theorem the coset spaces are not isomorphic.
+lean:
+  path: lean/Arche/Developments/ActionsCosetSpacesConjugateSubgroups/Check09.lean
+  declaration: Arche.Developments.ActionsCosetSpacesConjugateSubgroups.Check09.certificate
+  scope: "Proves equal index four, subgroup isomorphism, centrality, all versus no fixed cosets, invariance of fixed sets up to bijection, self-conjugacy of the central subgroup under every element, nonconjugacy and nonisomorphism. Does not enumerate the given reflection conjugates."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

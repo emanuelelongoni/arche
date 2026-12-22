@@ -2,9 +2,37 @@ id: tech.rule-out-a-complement-by-element-orders
 kind: technique
 cluster: techniques
 status: draft
-body: 'Show that a normal subgroup N has no complement by showing that the elements of the orders a complement
-  would need cannot form a subgroup that misses N: for instance, every element of order 2 already lies
-  in N.'
+title: Rule out a complement by element orders
+gist: Two ways to prove that a normal subgroup has no complement without listing transversals, one by the orders of the elements in a single coset and one by a subgroup that every candidate must contain.
+grain: tactic
+body: |-
+  *When to use it*
+
+  An extension suspected of not splitting, such as $C_4$ over $C_2$ or $Q_8$ over its centre.
+
+  *The method*
+
+  Show that a normal subgroup $N$ has no complement by showing that the elements of the orders a complement would need cannot form a subgroup that misses $N$: for instance, every element of order $2$ already lies in $N$.
+
+  A complement of $N$ is a subgroup that contains one element of each coset of $N$, is isomorphic to $G/N$, and meets $N$ only in $e$. The move has two forms, and each rests on a statement about arbitrary groups.
+
+  - (a) *No element of the needed order.* Choose one coset $x$ of $N$, find its order $m$ in $G/N$, and find the orders of the elements of $x$. If none of them has order $m$, then $N$ has no complement ([[grp.products.complement-lifts-element-orders]]). The instance in the opening sentence is of this form: if $G/N$ has an element $x$ of order $2$ and every element of order $2$ in $G$ lies in $N$, then $x$, which is a coset other than $N$, contains no element of order $2$.
+  - (b) *A subgroup that every candidate contains.* Show that every subgroup of $G$ that could be a complement, for instance every subgroup of order $[G : N]$ when $G$ is finite, contains an element of $N$ other than $e$. When one subgroup $M \ne \lbrace e \rbrace$ lies in every subgroup of $G$ other than $\lbrace e \rbrace$, this is done at once for every $N$ other than $\lbrace e \rbrace$ and $G$ ([[grp.products.no-complement-when-subgroups-all-meet]]).
+
+  Form (a) can only refute: a subgroup $N$ may have an element of the right order in every coset and still have no complement, as [[grp.products.complement-lifts-element-orders]] records.
+
+  *Applications*
+
+  In $C_4$ over its subgroup of order $2$ both forms apply ([[grp.products.false-quotient-lifts-to-subgroup.witness]]). In $Q_8$ over its centre, form (b) applies with $M$ the centre, and in $SL_2(\mathbb{F}_3)$ over its centre form (b) applies in the same way: a subgroup of order $12$ would contain the one element of order $2$ ([[grp.products.false-centre-has-complement.witness]]). In $D_4$ over its centre, form (b) applies to the three subgroups of order $4$, although $D_4$ has non-trivial subgroups that miss the centre ([[grp.products.false-complement-passes-to-smaller-normal.witness]]).
+parts:
+- id: cue
+  title: When to use it
+- id: method
+  title: The method
+  reason: The two forms are separated because one inspects a single coset and the other inspects the subgroups that could be complements.
+- id: applications
+  title: Applications
+  reason: The four groups show both forms on one object, form (b) through a subgroup inside every other, and form (b) where only the candidates of the right order contain it.
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -33,8 +61,28 @@ requires:
 - atom: grp.cosets.lagrange
   capability: read
   reason: Identifies the possible orders and constrains element orders in the complement.
-references: []
+- atom: grp.products.complement-lifts-element-orders
+  capability: apply
+  reason: Form (a) is its contrapositive, applied to one coset whose elements all have the wrong order.
+- atom: grp.products.no-complement-when-subgroups-all-meet
+  capability: apply
+  reason: Form (b) is applied through it whenever one non-trivial subgroup lies inside every non-trivial subgroup.
+references:
+- grp.products.complement-lifts-element-orders
+- grp.products.false-centre-has-complement.witness
+- grp.products.false-complement-passes-to-smaller-normal.witness
+- grp.products.false-quotient-lifts-to-subgroup.witness
+- grp.products.no-complement-when-subgroups-all-meet
 relations:
+- relation: illuminates
+  target: grp.products.false-quotient-lifts-to-subgroup.witness
+  reason: In C₄ over its subgroup of order 2 the coset {1, 3} has no element of order 2, which is form (a), and N lies in every non-trivial subgroup, which is form (b).
+- relation: illuminates
+  target: grp.products.false-centre-has-complement.witness
+  reason: In Q₈ and in SL₂(𝔽₃) a subgroup of the order a complement of the centre would need has even order, so it would contain the one element of order 2, which is form (b).
+- relation: illuminates
+  target: grp.products.false-complement-passes-to-smaller-normal.witness
+  reason: In D₄ the three subgroups of order 4 all contain r², which is form (b) applied only to the candidates of the right order.
 - relation: catalogue-instance
   target: grp.extensions.central-extension
   reason: The technique author lists this mathematical unit as an instance of the move.

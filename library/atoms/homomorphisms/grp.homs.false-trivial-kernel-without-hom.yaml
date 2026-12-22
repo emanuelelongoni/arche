@@ -3,12 +3,29 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "a map between groups that sends only $e$ to $e$ is injective."** (The hypothesis that $f$ is a homomorphism, dropped from [[grp.homs.injective-iff-trivial-kernel]].)
+  *The false claim*
 
-  *Why it is tempting.* The theorem's statement mentions only the elements sent to $e$, so the product rule seems to play no part.
+  "A map between groups that sends only $e$ to $e$ is injective." This is [[grp.homs.injective-iff-trivial-kernel]] with the hypothesis that $f$ is a homomorphism dropped.
+
+  *Why it is tempting*
+
+  The theorem's statement mentions only the elements sent to $e$, so the product rule seems to play no part.
 source:
   path: lessons/groups/homomorphisms/01-homomorphisms.md
   first: 359
   last: 367
 references:
 - grp.homs.injective-iff-trivial-kernel
+title: The kernel test for an arbitrary map
+gist: For a map between groups that is not a homomorphism, what is sent to the identity says nothing about
+  collisions elsewhere.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The product rule is in the word homomorphism and nowhere else in the theorem.
+relations:
+- relation: contrasts-with
+  target: grp.homs.injective-iff-trivial-kernel
+  reason: The theorem assumes the product rule; the claim keeps the conclusion for every map.

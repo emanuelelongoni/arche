@@ -2,23 +2,58 @@ id: grp.products.semidirect-unique-factorisation.proof-project-onto-h.comparison
 kind: comparison
 cluster: products
 status: draft
-body: '**Comparing the two proofs.** They are two ideas. The second-isomorphism proof ([[grp.products.semidirect-unique-factorisation.proof-second-isomorphism]]) starts from the subgroup $H$ and slides
-  it across to the quotient ([[tech.slide-across-the-diamond]]); the projection $\pi$ comes last, as a
-  composite. The projection proof ([[grp.products.semidirect-unique-factorisation.proof-project-onto-h]]) starts from the surjection $\pi$, which unique factorisation makes available, and
-  reads the quotient off its kernel ([[tech.identify-a-quotient-by-a-surjection]]). The second-isomorphism proof uses no computation
-  in $G$ beyond normality; the projection proof needs the twisted rule to see that $\pi$ is a homomorphism, but in
-  exchange it shows directly why the other coordinate $nh \mapsto n$ is not one: the $N$-coordinate of
-  a product is $n \cdot hmh^{-1}$, not $nm$. The second-isomorphism proof generalises without change to any subgroup $H$ and
-  normal $N$: it always identifies $H/(H \cap N)$ with the image of $H$ in $G/N$.'
+title: Two routes from a complement to the quotient
+gist: One proof slides the complement across to the quotient and gets the projection last; the other builds the projection and reads the quotient off its kernel, and they do not prove the same statement.
+body: |-
+  *What each proves*
+
+  The two proofs have different targets. The second-isomorphism proof ([[grp.products.semidirect-unique-factorisation.proof-second-isomorphism]]) proves what [[grp.products.semidirect-unique-factorisation]] concludes from $G = N \rtimes H$ about $H$ and the coordinate $h$: unique factorisation in both orders, one element of $H$ in each coset of $N$, the isomorphism $H \to G/N$, the projection $\pi(nh) = h$, and that all complements of $N$ are isomorphic. Two things in that statement are not in its steps. The converse, that a subgroup with exactly one element in each coset of $N$ is a complement, is taken there from [[grp.products.complement-is-transversal-subgroup]]; and that the other coordinate need not be a homomorphism is shown there by an example in $S_3$. The projection proof ([[grp.products.semidirect-unique-factorisation.proof-project-onto-h]]) proves [[grp.products.semidirect-projection-and-quotient]], which is the part about the projection and the isomorphism alone: that $\pi$ is a surjective homomorphism with kernel $N$ that is the identity on $H$, and that $h \mapsto hN$ is an isomorphism. It takes unique factorisation from [[grp.products.unique-representation-iff-trivial-intersection]] and stops without stating that each coset holds one element of $H$, which the isomorphism $h \mapsto hN$ would give.
+
+  *Where each starts*
+
+  They are two ideas. The second-isomorphism proof starts from the subgroup $H$ and slides it across to the quotient ([[tech.slide-across-the-diamond]]); the projection $\pi$ comes last, as a composite. The projection proof starts from the surjection $\pi$, which unique factorisation makes available, and reads the quotient off its kernel ([[tech.identify-a-quotient-by-a-surjection]]).
+
+  *What each costs and gives*
+
+  The second-isomorphism proof uses no computation in $G$ beyond normality; the projection proof needs the twisted rule to see that $\pi$ is a homomorphism, but in exchange it shows directly why the other coordinate $nh \mapsto n$ is in general not one: the $N$-coordinate of the product of $nh$ and $mk$ is $n \cdot hmh^{-1}$, which is $nm$ only when $h$ commutes with $m$. In the second-isomorphism proof, the use of the second isomorphism theorem generalises to any subgroup $H$ and normal $N$: the theorem always identifies $H/(H \cap N)$ with $HN/N$, the image of $H$ in $G/N$. The conclusions about a complement do not. The proof takes $N \cap H = \lbrace e \rbrace$ to replace $H/(H \cap N)$ by $H$, and $NH = G$ to replace $HN/N$ by $G/N$; when $H = N = G \ne \lbrace e \rbrace$, for instance, factorisation is not unique and $nh \mapsto h$ is not a map.
+parts:
+- id: targets
+  title: What each proves
+  reason: The shorter proof was written for the part of the theorem about the projection, and its target is the statement of that part.
+- id: starting-points
+  title: Where each starts
+- id: trade
+  title: What each costs and gives
+  reason: The computation that the first proof avoids is the one that explains why the coordinate in $H$ is always a homomorphism and the one in $N$ is in general not.
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 335
   last: 346
+compares:
+- grp.products.semidirect-unique-factorisation.proof-second-isomorphism
+- grp.products.semidirect-unique-factorisation.proof-project-onto-h
 source_proof_group:
 - grp.products.semidirect-unique-factorisation.proof-second-isomorphism
 - grp.products.semidirect-unique-factorisation.proof-project-onto-h
 references:
+- grp.products.complement-is-transversal-subgroup
+- grp.products.semidirect-projection-and-quotient
+- grp.products.semidirect-unique-factorisation
 - grp.products.semidirect-unique-factorisation.proof-project-onto-h
 - grp.products.semidirect-unique-factorisation.proof-second-isomorphism
+- grp.products.unique-representation-iff-trivial-intersection
 - tech.identify-a-quotient-by-a-surjection
 - tech.slide-across-the-diamond
+requires:
+- atom: grp.products.semidirect-projection-and-quotient
+  capability: state
+  reason: It is the target of the proof that builds the projection first, and the comparison says which conclusions of the longer theorem it leaves out.
+- atom: grp.products.unique-representation-iff-trivial-intersection
+  capability: read
+  reason: The projection proof takes unique factorisation from this proposition, where the other proof derives it as its first step.
+- atom: grp.products.semidirect-unique-factorisation
+  capability: state
+  reason: The comparison says which of that theorem's conclusions each proof reaches.
+- atom: grp.products.complement-is-transversal-subgroup
+  capability: read
+  reason: The converse in the longer theorem, which neither proof reaches, is one direction of this statement.

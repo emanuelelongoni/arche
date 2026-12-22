@@ -2,14 +2,34 @@ id: tech.build-a-semidirect-product.false-every-extension-splits
 kind: refuted-claim
 cluster: techniques
 status: draft
+title: A group with a given normal subgroup and quotient need not be a semidirect product of them
+gist: Running the semidirect product construction over all actions does not reach every group with the given normal subgroup and quotient.
 body: |-
-  **False: "a group with normal subgroup $N$ and quotient $H$ is some $N \rtimes H$."**
+  *The false claim*
 
-  *The claim.* If $N$ is a normal subgroup of $G$ and $G/N$ is isomorphic to $H$, then $G$ is isomorphic to $N \rtimes_f H$ for some $f$. So the move, run over all actions, finds every group with normal subgroup $N$ and quotient $H$.
+  A group with normal subgroup $N$ and quotient $H$ is some $N \rtimes H$.
 
-  *Why it is tempting.* $N \rtimes H$ has a normal subgroup $N$ with quotient $H$, and this is how the cue is phrased. The first groups one meets with a normal subgroup and a quotient ($S_3$, $D_n$, $S_4$ over $V_4$) all arise this way.
+  If $N$ is a normal subgroup of $G$ and $G/N$ is isomorphic to $H$, then $G$ is isomorphic to $N \rtimes_f H$ for some $f$. So the move, run over all actions, finds every group with normal subgroup $N$ and quotient $H$.
+
+  *Why it is tempting*
+
+  $N \rtimes H$ has a normal subgroup $N$ with quotient $H$, and this is how the cue is phrased. The first groups one meets with a normal subgroup and a quotient ($S_3$, $D_n$, $S_4$ over $V_4$) all arise this way.
 source:
   path: lessons/techniques/build-a-semidirect-product.md
   first: 246
   last: 256
 references: []
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Every semidirect product has the normal subgroup and the quotient asked for, and the converse is assumed.
+requires:
+- atom: tech.build-a-semidirect-product
+  capability: read
+  reason: The claim is that this construction, run over every action, produces every group with the given normal subgroup and quotient.
+relations:
+- relation: same-idea-as
+  target: grp.products.false-quotient-lifts-to-subgroup
+  reason: That claim implies this one, since a complement of N would make G a semidirect product of N by a copy of the quotient; this claim asks only for an abstract isomorphism, so it is the weaker of the two and a witness against it is a witness against that one. C₄ is one, since the only semidirect product of C₂ by C₂ is C₂ × C₂.

@@ -2,16 +2,18 @@ id: grp.homs.third-isomorphism.proof-compose-projections.comparison
 kind: comparison
 cluster: homomorphisms
 status: draft
-body: '**Comparing the two proofs.** Both identify a quotient by a surjection and finish with the first
-  isomorphism theorem, so they share their main tool; they differ in where the surjection starts, and
-  that decides which checks each one makes and which it avoids. Proof A starts from $G/N$: it never checks
-  by hand that $aN \mapsto aM$ is well defined, because the universal property does it, and that is where
-  $N \le M$ is used; it gets the normality of $M/N$ for free, as a kernel. Proof B starts from $G$: it
-  defines nothing on cosets, so there is no well-definedness to check, but it needs $M/N$ to be normal
-  before it can divide by it, and it uses $N \le M$ in the computation of the kernel. The two isomorphisms
-  are inverse to each other; Proof B''s is the map $aM \mapsto (aN)(M/N)$. Proof B generalises more readily:
-  replacing $\pi_N$ by any surjective homomorphism $f : G \to Q$ whose kernel lies in $M$ gives $G/M \cong
-  Q/f(M)$, with the same kernel computation.'
+body: |-
+  *The common tool*
+
+  [[grp.homs.third-isomorphism.proof-induced-map]] and [[grp.homs.third-isomorphism.proof-compose-projections]] both identify a quotient by a surjection and finish with the first isomorphism theorem, so they share their main tool; they differ in where the surjection starts, and that decides which checks each one makes and which it avoids.
+
+  *Where each surjection starts*
+
+  [[grp.homs.third-isomorphism.proof-induced-map]] starts from $G/N$: it never checks by hand that $aN \mapsto aM$ is well defined, because the universal property does it, and that is where $N \le M$ is used; it gets the normality of $M/N$ for free, as a kernel. [[grp.homs.third-isomorphism.proof-compose-projections]] starts from $G$: it defines nothing on cosets, so there is no well-definedness to check, but it needs $M/N$ to be normal before it can divide by it, and it uses $N \le M$ in the computation of the kernel. The two isomorphisms are inverse to each other; the one of [[grp.homs.third-isomorphism.proof-compose-projections]] is the map $aM \mapsto (aN)(M/N)$.
+
+  *Which one generalises*
+
+  [[grp.homs.third-isomorphism.proof-compose-projections]] generalises more readily: replacing $\pi_N$ by any surjective homomorphism $f : G \to Q$ whose kernel lies in $M$ gives $G/M \cong Q/f(M)$, with the same kernel computation.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 400
@@ -19,4 +21,32 @@ source:
 source_proof_group:
 - grp.homs.third-isomorphism.proof-induced-map
 - grp.homs.third-isomorphism.proof-compose-projections
-references: []
+references:
+- grp.homs.third-isomorphism
+- grp.homs.third-isomorphism.proof-compose-projections
+- grp.homs.third-isomorphism.proof-induced-map
+title: A map out of the quotient against a map out of the group
+gist: The two proofs of [[grp.homs.third-isomorphism]] apply the first isomorphism theorem to surjections with different
+  sources, and that decides where each uses $N \le M$ and the normality of $M/N$.
+compares:
+- grp.homs.third-isomorphism.proof-induced-map
+- grp.homs.third-isomorphism.proof-compose-projections
+parts:
+- id: tool
+  title: The common tool
+- id: source
+  title: Where each surjection starts
+  reason: The source of the surjection fixes the step at which the containment of $N$ in $M$ is spent.
+- id: general
+  title: Which one generalises
+  reason: The proof that starts from $G$ needs no new argument when the first projection is replaced by another surjection.
+requires:
+- atom: grp.homs.third-isomorphism
+  capability: state
+  reason: The comparison is about where each hypothesis of the theorem enters each proof.
+- atom: grp.homs.first-isomorphism
+  capability: state
+  reason: Both proofs end by applying this theorem to a surjection.
+- atom: grp.homs.quotient-universal-property
+  capability: read
+  reason: It is what spares one proof the check that its map on cosets is well defined.

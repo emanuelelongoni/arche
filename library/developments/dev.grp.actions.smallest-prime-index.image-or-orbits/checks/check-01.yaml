@@ -1,0 +1,26 @@
+id: dev.grp.actions.smallest-prime-index.image-or-orbits.check-01
+development: dev.grp.actions.smallest-prime-index.image-or-orbits
+about:
+  atom: grp.cosets.normal-subgroup
+capability: apply
+form: table
+question: |-
+  In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$. Products are composed from right to left, so $(1\,3)(1\,2) = (1\,2\,3)$. Fill in the two numbers.
+table:
+  columns: ["Number"]
+  rows:
+  - label: "The index $[S_3 : H]$"
+    answers: [3]
+  - label: "The elements $g$ of $S_3$ with $gHg^{-1} = H$"
+    answers: [2]
+explanation: |-
+  $S_3$ has $6$ elements and $H$ has $2$, so the index is $3$. The conjugate $gHg^{-1}$ is $\lbrace e,\ g(1\,2)g^{-1} \rbrace$, so it equals $H$ exactly when $g(1\,2)g^{-1} = (1\,2)$. That holds for $g = e$ and $g = (1\,2)$. For the other four elements,
+  $$(1\,3)(1\,2)(1\,3)^{-1} = (2\,3), \quad (2\,3)(1\,2)(2\,3)^{-1} = (1\,3), \quad (1\,2\,3)(1\,2)(1\,2\,3)^{-1} = (2\,3), \quad (1\,3\,2)(1\,2)(1\,3\,2)^{-1} = (1\,3) .$$
+  So exactly two elements carry $H$ to itself, and $H$, of index $3$, is not normal in $S_3$.
+lean:
+  path: lean/Arche/Developments/ActionsSmallestPrimeIndexImageOrOrbits/Check01.lean
+  declaration: Arche.Developments.ActionsSmallestPrimeIndexImageOrOrbits.Check01.certificate
+  scope: "Enumerates all six permutations of Fin 3, checks closure of the identity and swap 0 1, counts three distinct left cosets and exactly two conjugators preserving the subgroup. Individual products in the explanation are outside the claim."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

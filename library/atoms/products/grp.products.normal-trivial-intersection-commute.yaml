@@ -2,8 +2,11 @@ id: grp.products.normal-trivial-intersection-commute
 kind: statement
 cluster: products
 status: draft
-body: '**Lemma (normal subgroups that meet only in $e$ commute).** If $H \trianglelefteq G$, $K \trianglelefteq
-  G$ and $H \cap K = \lbrace e \rbrace$, then $hk = kh$ for every $h \in H$ and every $k \in K$.'
+title: Normal subgroups that meet only in the identity commute
+gist: Elements taken from two normal subgroups with trivial intersection can be exchanged in any product,
+  although neither subgroup need be abelian.
+body: If $H \trianglelefteq G$, $K \trianglelefteq G$ and $H \cap K = \lbrace e \rbrace$, then $hk = kh$
+  for every $h \in H$ and every $k \in K$.
 source:
   path: lessons/groups/products/02-internal-direct-product.md
   first: 155
@@ -18,3 +21,7 @@ relations:
   target: grp.solvable.commutator
   reason: The proof shows that the commutator h k h^-1 k^-1 lies in H ∩ K, which is the inclusion [H,
     K] ≤ H ∩ K for normal subgroups H and K.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Both hypotheses on $H$ and $K$ are normality in $G$.

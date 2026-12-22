@@ -1,0 +1,72 @@
+id: grp.actions.normality-on-the-coset-space
+kind: statement
+cluster: actions
+status: draft
+body: |-
+  *Four conditions*
+
+  Let $H$ be a subgroup of a group $G$, and let $G$ act on the set $G/H$ of left cosets of $H$ by left multiplication, $g \cdot aH = gaH$ ([[grp.actions.coset-action]]). The following are equivalent.
+
+  (a) $H$ is normal in $G$.
+
+  (b) Every element of $H$ fixes every left coset of $H$: $haH = aH$ for all $h \in H$ and $a \in G$.
+
+  (c) The kernel of the action is $H$.
+
+  (d) All points of $G/H$ have the same stabiliser.
+
+  Neither $G$ nor the index of $H$ is assumed finite.
+
+  *The action when they hold*
+
+  Let $H$ be a normal subgroup of a group $G$, so that $G/H$ is the quotient group ([[grp.cosets.quotient-group]]). Then for all $g, a \in G$,
+
+  $$g \cdot aH = gaH = (gH)(aH) ,$$
+
+  where the last product is taken in the group $G/H$. So $g$ moves the cosets as left multiplication by $gH$ does: the action of $G$ on the coset space is the quotient group $G/H$ acting on itself by left multiplication, with $G$ acting through the projection $g \mapsto gH$.
+source:
+  path: library/evidence/coset-actions-kernel.md
+  original: true
+references:
+- grp.actions.coset-action
+- grp.cosets.quotient-group
+requires:
+- atom: grp.actions.coset-action
+  capability: state
+  reason: The conditions are about the action of G on the left cosets of H and its stabilisers.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Condition (a) is normality, which the other three conditions are shown to detect.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Condition (c) is about the kernel of the action.
+- atom: grp.actions.stabiliser
+  capability: read
+  reason: Condition (d) compares the stabilisers of the cosets.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The second part multiplies cosets in the quotient group.
+relations:
+- relation: uses
+  target: grp.actions.kernel-of-left-coset-action
+  reason: 'That statement gives one direction of the equivalence of (a) and (c): for a normal subgroup
+    the kernel of the action is the subgroup itself.'
+- relation: contrasts-with
+  target: grp.actions.false-kernel-of-coset-action-is-h
+  reason: Condition (c) is the claim refuted there; it holds for the normal subgroups and for no others.
+title: Normality read on the coset space
+gist: Whether a subgroup is normal can be seen from how the group moves its cosets, in three ways, and
+  for a normal subgroup the action is the quotient group multiplying itself.
+parts:
+- id: conditions
+  title: Four conditions
+  reason: 'Each of (b), (c) and (d) is a test for normality that looks only at the action: at what H does,
+    at what does nothing, and at the stabilisers.'
+- id: quotient
+  title: The action when they hold
+  reason: 'It identifies the coset space of a normal subgroup, as an action, with something already known:
+    a group multiplying itself.'
+lean:
+  path: lean/Arche/Lessons/Actions/CosetKernel.lean
+  declaration: Arche.Lessons.Actions.CosetKernel.cycle
+  scope: "The four implications in order via the stabiliser membership test, and the multiplication formula in the normal case, with no finiteness assumption."

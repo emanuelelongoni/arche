@@ -2,14 +2,12 @@ id: grp.products.complements-and-crossed-homomorphisms.proof-measure-the-section
 kind: comparison
 cluster: products
 status: draft
-body: '**Comparing the two proofs.** Both rest on the same computation, $d(h)h \cdot d(k)k = d(h)\varphi_h(d(k))
-  \cdot hk$, so by the standard of this library they are one idea in two packagings. The coset proof ([[grp.products.complements-and-crossed-homomorphisms.proof-one-point-in-each-coset]]) works with
-  subsets and gets the bijection of part 2 by hand from unique factorisation. The section proof ([[grp.products.complements-and-crossed-homomorphisms.proof-measure-the-section]]) gets the bijection
-  for free from [[grp.products.split-iff-section]] and shows where crossed homomorphisms come from: they
-  are what is left of the homomorphism condition once one homomorphic section has been fixed and the others
-  are measured against it. That viewpoint is the one that generalises: dropping the requirement that a
-  section be a homomorphism at all, the function $f$ becomes a factor set ([[grp.extensions.factor-set]]).
-  Parts 3 and 4 of [[grp.products.complements-and-crossed-homomorphisms]] are proved only in the coset proof.'
+title: Points in cosets or a measured section
+gist: Sets the proof that works with one point in each coset beside the proof that measures a section, and says which of the two statements each reaches.
+body: |-
+  Both proofs rest on the same computation, $d(h)h \cdot d(k)k = d(h)\varphi_h(d(k)) \cdot hk$, so by the standard of this library they are one idea in two packagings. The coset proof ([[grp.products.complements-and-crossed-homomorphisms.proof-one-point-in-each-coset]]) works with subsets and gets the bijection between crossed homomorphisms and complements by hand from unique factorisation. The section proof ([[grp.products.complements-and-crossed-homomorphisms.proof-measure-the-section]]) gets the bijection for free from [[grp.products.split-iff-section]] and shows where crossed homomorphisms come from: they are what is left of the homomorphism condition once one homomorphic section has been fixed and the others are measured against it. That viewpoint is the one that generalises: dropping the requirement that a section be a homomorphism at all, the function $f(h, k) = \sigma(h)\sigma(k)\sigma(hk)^{-1}$ that measures the failure becomes a factor set, provided $N$ is abelian and the section is normalised, $\sigma(e) = e$ ([[grp.extensions.factor-set]]).
+
+  The two proofs do not prove the same statement. The coset proof proves [[grp.products.complements-and-crossed-homomorphisms]], all of it except two things which that statement takes by citation: the size of the class of $H$ when $N$ is not abelian, and the transfer to an external product. The section proof proves [[grp.products.crossed-homomorphisms-parametrise-complements]], which is the first two conclusions of the longer statement: which sets $H_d$ are subgroups, and that every complement is $H_d$ for exactly one crossed homomorphism. What happens to $d$ under conjugation by an element of $N$, and the classes when $N$ is abelian, are proved only in the coset proof.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 315
@@ -22,4 +20,12 @@ references:
 - grp.products.complements-and-crossed-homomorphisms
 - grp.products.complements-and-crossed-homomorphisms.proof-measure-the-section
 - grp.products.complements-and-crossed-homomorphisms.proof-one-point-in-each-coset
+- grp.products.crossed-homomorphisms-parametrise-complements
 - grp.products.split-iff-section
+relations:
+- relation: illuminates
+  target: grp.products.crossed-homomorphisms-parametrise-complements
+  reason: It is the statement the section proof proves, and the comparison says that it is the first two conclusions of the longer statement which the coset proof proves.
+- relation: illuminates
+  target: grp.products.complements-and-crossed-homomorphisms
+  reason: It is the statement the coset proof proves; the comparison says which of its parts the section proof also reaches.

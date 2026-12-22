@@ -3,11 +3,31 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "if $f : G \to H$ is a homomorphism then $G/\ker f \cong H$" (the hypothesis that $f$ is surjective, dropped from consequence 1).**
+  *The false claim*
 
-  *Why it is tempting.* In the first examples one meets (the determinant, the sign, reduction modulo $n$) the homomorphism is onto its target, and the theorem is often remembered as "$G$ modulo the kernel is the other group".
+  Let $f : G \to H$ be a homomorphism. The claim is that $G/\ker f \cong H$. This is consequence 1 of [[grp.homs.first-isomorphism]] with the hypothesis that $f$ is surjective dropped.
+
+  *Why it is tempting*
+
+  In the first examples one meets (the determinant, the sign, reduction modulo $n$) the homomorphism is onto its target, and the theorem is often remembered as "$G$ modulo the kernel is the other group".
 source:
   path: lessons/groups/homomorphisms/05-first-isomorphism.md
   first: 487
   last: 497
-references: []
+references:
+- grp.homs.first-isomorphism
+title: The quotient by the kernel need not be the codomain
+gist: The quotient by the kernel is a copy of the image, which may be smaller than the target group.
+parts:
+- id: claim
+  title: The false claim
+  reason: It puts the target $H$ where the theorem has the image of $f$.
+- id: temptation
+  title: Why it is tempting
+  reason: The determinant, the sign and reduction modulo $n$ are all onto, so the first examples never show the difference.
+relations:
+- relation: contrasts-with
+  target: grp.homs.first-isomorphism
+  reason: The theorem gives $G/\ker f \cong \operatorname{im} f$ always. The map $a \ker f \mapsto f(a)$ is an
+    isomorphism onto $H$ exactly when $f$ is surjective, and without surjectivity the theorem does not give $G/\ker
+    f \cong H$.

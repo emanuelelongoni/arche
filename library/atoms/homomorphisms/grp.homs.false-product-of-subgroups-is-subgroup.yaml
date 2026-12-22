@@ -3,17 +3,39 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "for any two subgroups $H$ and $N$ of $G$, the set $HN$ is a subgroup", so that the second isomorphism theorem would need no normality.**
+  *The false claim*
 
-  *Why it is tempting.* In an abelian group it is true, and $HN$ looks like the smallest subgroup containing $H$ and $N$. Part 1 of [[grp.homs.second-isomorphism]] even calls it that.
+  For any two subgroups $H$ and $N$ of $G$, the set $HN$ is a subgroup, so that the second isomorphism theorem would need no normality. The first half is the claim refuted in [[grp.cosets.false-product-is-subgroup]]; here it is read against [[grp.homs.second-isomorphism]], whose part 1 it would give for every pair of subgroups.
+
+  *Why it is tempting*
+
+  In an abelian group it is true, and $HN$ looks like the smallest subgroup containing $H$ and $N$. Part 1 of [[grp.homs.second-isomorphism]] even calls it that.
 source:
   path: lessons/groups/homomorphisms/06-second-isomorphism.md
   first: 357
   last: 369
 references:
+- grp.cosets.false-product-is-subgroup
 - grp.homs.second-isomorphism
 relations:
 - relation: equivalent-to
   target: grp.cosets.false-product-is-subgroup
-  reason: Both refute the same claim, that HK is a subgroup for any two subgroups H and K. This atom reads it
-    against the second isomorphism theorem, and the witness in S3 is the same.
+  reason: Both refute the same claim, that HK is a subgroup for any two subgroups H and K. This atom reads it against
+    the second isomorphism theorem, and the witness in S3 is the same.
+title: The second theorem cannot do without normality
+gist: If $HN$ were a subgroup for every pair of subgroups, part 1 of [[grp.homs.second-isomorphism]] would need
+  no hypothesis; it is not.
+parts:
+- id: claim
+  title: The false claim
+  reason: It is a known false claim, restated for what it would do to one theorem.
+- id: temptation
+  title: Why it is tempting
+  reason: The theorem itself uses the words that suggest it.
+requires:
+- atom: grp.cosets.product-set
+  capability: read
+  reason: The claim is about the set of products of two subgroups.
+- atom: grp.homs.second-isomorphism
+  capability: read
+  reason: The claim is read as a weakening of part 1 of this theorem.

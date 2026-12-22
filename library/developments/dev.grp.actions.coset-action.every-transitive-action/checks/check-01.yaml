@@ -1,0 +1,23 @@
+id: dev.grp.actions.coset-action.every-transitive-action.check-01
+development: dev.grp.actions.coset-action.every-transitive-action
+about:
+  atom: grp.actions.coset-action
+capability: apply
+form: match
+question: |-
+  In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$, with left cosets $H$, $(1\,3)H = \lbrace (1\,3), (1\,2\,3) \rbrace$ and $(2\,3)H = \lbrace (2\,3), (1\,3\,2) \rbrace$. Multiply both elements of each coset on the left by $(1\,2\,3)$ and say which coset the two products form. Products are read from right to left: $(1\,2\,3)(1\,2)$ applies $(1\,2)$ first.
+match:
+  left: ['$(1\,2\,3) \cdot H$', '$(1\,2\,3) \cdot (1\,3)H$', '$(1\,2\,3) \cdot (2\,3)H$']
+  right: ['$H$', '$(1\,3)H$', '$(2\,3)H$']
+  answer: [1, 2, 0]
+explanation: |-
+  $(1\,2\,3)e = (1\,2\,3)$ and $(1\,2\,3)(1\,2) = (1\,3)$: these are the two elements of $(1\,3)H$. Next, $(1\,2\,3)(1\,3) = (2\,3)$ and $(1\,2\,3)(1\,2\,3) = (1\,3\,2)$: the two elements of $(2\,3)H$. Last, $(1\,2\,3)(2\,3) = (1\,2)$ and $(1\,2\,3)(1\,3\,2) = e$: the two elements of $H$.
+
+  The three cosets consist of the elements sending $3$ to $3$, to $1$ and to $2$. Multiplying on the left by $(1\,2\,3)$ carried the coset over $3$ to the coset over $1$, the coset over $1$ to the coset over $2$, and the coset over $2$ to the coset over $3$, as $(1\,2\,3)$ carries $3$ to $1$, $1$ to $2$ and $2$ to $3$.
+lean:
+  path: lean/Arche/Developments/ActionsCosetActionEveryTransitiveAction/Check01.lean
+  declaration: Arche.Developments.ActionsCosetActionEveryTransitiveAction.Check01.certificate
+  scope: "Computes all nine image comparisons for the three displayed S3 cosets under left multiplication by (123)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

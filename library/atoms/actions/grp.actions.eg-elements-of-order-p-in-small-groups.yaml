@@ -3,7 +3,9 @@ kind: example
 cluster: actions
 status: draft
 body: |-
-  **Example (elements and subgroups of order $p$ in some small groups).** Here $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ is the quaternion group ([[grp.zoo.q8]]), in which $-1$ is central of order $2$, $i^2 = j^2 = k^2 = -1$, $ij = k$ and $ji = -k$; and $D_4$ is the dihedral group of order $8$, the symmetries of a square ([[grp.zoo.dn]]). For each group and each prime $p$ dividing its order, the number of elements of order $p$ is congruent to $-1$ and the number of subgroups of order $p$ to $1$ modulo $p$, and the first number is $p - 1$ times the second.
+  *The counts*
+
+  Here $Q_8 = \lbrace \pm 1, \pm i, \pm j, \pm k \rbrace$ is the quaternion group ([[grp.zoo.q8]]), in which $-1$ is central of order $2$, $i^2 = j^2 = k^2 = -1$, $ij = k$ and $ji = -k$; and $D_4$ is the dihedral group of order $8$, the symmetries of a square ([[grp.zoo.dn]]). For each group and each prime $p$ dividing its order, the number of elements of order $p$ is congruent to $-1$ and the number of subgroups of order $p$ to $1$ modulo $p$, and the first number is $p - 1$ times the second.
 
   | Group | Order | $p$ | Elements of order $p$ | Subgroups of order $p$ |
   |---|---|---|---|---|
@@ -26,3 +28,16 @@ references:
 - grp.actions.solutions-of-x-to-the-p
 - grp.zoo.dn
 - grp.zoo.q8
+title: Elements and subgroups of order $p$ in some small groups
+gist: A table of the two counts for five groups, each row agreeing with the congruences modulo $p$.
+parts:
+- id: counts
+  title: The counts
+requires:
+- atom: grp.actions.solutions-of-x-to-the-p
+  capability: apply
+  reason: 'Each row is checked against its statements 2 and 3: the first count is −1 and the second is 1 modulo
+    p.'
+- atom: grp.actions.count-of-elements-of-order-p
+  capability: apply
+  reason: In each row the first count is p − 1 times the second.

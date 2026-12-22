@@ -1,0 +1,29 @@
+id: dev.grp.actions.orbit-equation.size-and-orbits.check-08
+development: dev.grp.actions.orbit-equation.size-and-orbits
+about:
+  atom: grp.actions.fixed-points-divisibility
+capability: recognise
+form: choice
+question: |-
+  A group acts on a set of $12$ points, and the number of points of every orbit with more than one point is divisible by $4$. Nothing else is known. Select every statement that must be true.
+choice:
+  multiple: true
+  options:
+  - "The number of fixed points is divisible by $4$."
+  - "There is at least one fixed point."
+  - "There are at most $8$ fixed points."
+  - "The number of fixed points is $0$, $4$, $8$ or $12$."
+  answer: [0, 3]
+explanation: |-
+  The statement applies with $k = 4$, and $4$ divides $12$, so $4$ divides the number of fixed points. That number is at least $0$ and at most $12$, so it is one of $0, 4, 8, 12$.
+
+  A fixed point is not forced. Let $h = (1\,2\,3\,4)(5\,6\,7\,8)(9\,10\,11\,12)$. Its four powers form a group which acts on the $12$ points with three orbits of four points each and no fixed point; the hypothesis holds, and the number of fixed points is $0$.
+
+  Nor is there a bound of $8$. Let a group with one element act on the $12$ points. Every point is a fixed point, there is no orbit with more than one point, so the hypothesis holds with nothing to check, and there are $12$ fixed points.
+lean:
+  path: lean/Arche/Developments/ActionsOrbitEquationSizeAndOrbits/Check08.lean
+  declaration: Arche.Developments.ActionsOrbitEquationSizeAndOrbits.Check08.certificate
+  scope: "Proves divisibility by four and the exhaustive list for every qualifying action. Three regular copies of the cyclic group of order four give zero fixed points and the trivial subgroup on Fin 12 gives twelve. No identification with a particular labelling of the three cycles is needed."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -2,8 +2,27 @@ id: tech.act-on-cosets
 kind: technique
 cluster: techniques
 status: draft
-body: 'Let G act by left multiplication on the cosets of a subgroup H of index n: this gives a homomorphism
-  from G to S_n whose kernel is the core of H, and every transitive action is of this kind.'
+body: |-
+  *When to use it*
+
+  A subgroup $H$ of a group $G$ is given, often of small index, and what is wanted is a normal subgroup of $G$ inside $H$, or a homomorphism from $G$ to a small symmetric group. The move is also read in the other direction: a transitive action is given, and it is to be described from inside the group.
+
+  *The method*
+
+  Let $G$ act on the set $G/H$ of left cosets of $H$ by left multiplication, $a \cdot xH = axH$. The rule is written with a representative $x$, so it has to be checked that another representative of the same coset gives the same result ([[tech.check-well-definedness]]). It is then a transitive action, and the stabiliser of the coset $xH$ is the conjugate $xHx^{-1}$ ([[grp.actions.left-coset-action-transitive]]).
+
+  An action is a homomorphism to a symmetric group ([[grp.actions.permutation-representation]]), here from $G$ to $\mathrm{Sym}(G/H)$. If $H$ has finite index $n$, the set $G/H$ has $n$ points and this is a homomorphism from $G$ to a group isomorphic to $S_n$. Its kernel is the core of $H$, the intersection of the conjugates of $H$, which is the largest normal subgroup of $G$ contained in $H$ ([[grp.actions.kernel-of-left-coset-action]], [[grp.cosets.core]]). So the move turns a subgroup into a normal subgroup inside it, together with a homomorphism that has this normal subgroup as its kernel.
+
+  Every transitive action is of this kind: for an action of $G$ on a set $X$ and a point $x$, the orbit of $x$ with $G$ acting on it is isomorphic to $G/G_x$ ([[grp.actions.transitive-is-coset-action]]).
+
+  *Applications*
+
+  - [[grp.actions.coset-action.proof-well-defined-then-axioms]] carries the move out in full: its first step is the check on representatives, and its later steps find the stabilisers and the kernel.
+  - [[grp.actions.n-factorial]] draws the consequence for a subgroup of finite index $n$: the quotient of $G$ by the core of $H$ is isomorphic to a subgroup of $S_n$, so the index of the core divides $n!$.
+
+  *Neighbouring moves*
+
+  [[tech.act-on-itself-by-translation]], with the whole group acting, is the case of the trivial subgroup, whose cosets are the single elements of the group. [[tech.compare-the-order-with-n-factorial]] is what is usually done next: the homomorphism to $S_n$ is set against the order of $G$.
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -11,8 +30,8 @@ details:
   name: Act on the cosets of a subgroup
   move: 'Let G act by left multiplication on the cosets of a subgroup H of index n: this gives a homomorphism
     from G to S_n whose kernel is the core of H, and every transitive action is of this kind.'
-  cue: A subgroup of small index, and a wish for a normal subgroup inside it or for a homomorphism to
-    a small symmetric group.
+  cue: A subgroup of small index, and a wish for a normal subgroup inside it or for a homomorphism to a small
+    symmetric group.
   instances:
   - grp.actions.coset-action
   - grp.actions.n-factorial
@@ -20,6 +39,7 @@ details:
   - grp.actions.transitive-is-coset-action
   - grp.cosets.core
   - grp.sylow.simple-of-order-60
+  - grp.actions.coset-action.proof-well-defined-then-axioms
   near:
   - tech.compare-the-order-with-n-factorial
   - tech.act-by-conjugation-on-subgroups
@@ -37,12 +57,30 @@ requires:
 - atom: grp.cosets.core
   capability: read
   reason: Describes the largest normal subgroup of H and explains the kernel being measured.
-references: []
+- atom: grp.actions.left-coset-action-transitive
+  capability: read
+  reason: States that the rule is a transitive action and gives the stabiliser of each coset.
+- atom: grp.actions.kernel-of-left-coset-action
+  capability: read
+  reason: Identifies the kernel of the action with the core of the subgroup.
+- atom: grp.actions.transitive-is-coset-action
+  capability: read
+  reason: Says that every transitive action is obtained by this move from a point stabiliser.
+references:
+- grp.actions.coset-action.proof-well-defined-then-axioms
+- grp.actions.kernel-of-left-coset-action
+- grp.actions.left-coset-action-transitive
+- grp.actions.n-factorial
+- grp.actions.permutation-representation
+- grp.actions.transitive-is-coset-action
+- grp.cosets.core
+- tech.act-on-itself-by-translation
+- tech.check-well-definedness
+- tech.compare-the-order-with-n-factorial
 relations:
 - relation: catalogue-instance
   target: grp.cosets.core
-  reason: The technique author lists this mathematical unit as an instance of the
-    move.
+  reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: catalogue-instance
   target: grp.actions.coset-action
   reason: The technique author lists this mathematical unit as an instance of the move.
@@ -76,3 +114,38 @@ relations:
 - relation: confusable-with
   target: tech.rewrite-along-a-transversal
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.actions.coset-action.proof-well-defined-then-axioms
+  reason: The proof builds the action on the cosets from the rule on representatives; its step s1 is the check
+    that the rule is well defined, and its steps s5 and s6 find the stabilisers and the kernel.
+title: Act on the cosets of a subgroup
+gist: Left multiplication on the cosets of a subgroup is a transitive action, so it gives a homomorphism to
+  a symmetric group whose kernel is the largest normal subgroup inside the subgroup.
+grain: setup
+components:
+- tech.check-well-definedness
+parts:
+- id: cue
+  title: When to use it
+  reason: A subgroup of small index, with a normal subgroup or a small symmetric group wanted.
+- id: method
+  title: The method
+  reason: The set of cosets is built, the rule on it is checked, and the kernel of the action is identified.
+- id: applications
+  title: Applications
+  reason: One proof that carries the move out and one theorem that uses what it produces.
+- id: neighbours
+  title: Neighbouring moves
+  reason: The case of the trivial subgroup, and the comparison of orders that usually follows.
+steps:
+- id: build
+  output: The rule $a \cdot xH = axH$ does not depend on the representative $x$ of the coset.
+- id: act
+  output: It is a transitive action of $G$ on $G/H$, and the stabiliser of $xH$ is $xHx^{-1}$.
+  after:
+  - build
+- id: kernel
+  output: The action is a homomorphism from $G$ to $\mathrm{Sym}(G/H)$ whose kernel is the core of $H$; for
+    finite index $n$ the target is isomorphic to $S_n$.
+  after:
+  - act

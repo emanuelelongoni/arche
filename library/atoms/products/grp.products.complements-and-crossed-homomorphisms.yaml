@@ -2,29 +2,86 @@ id: grp.products.complements-and-crossed-homomorphisms
 kind: statement
 cluster: products
 status: draft
+title: All complements from one
+gist: Once one complement is fixed, every other is obtained from it by a crossed homomorphism into the normal subgroup; conjugating by that subgroup changes the crossed homomorphism by an explicit formula, and by a principal one when the subgroup is abelian.
 body: |-
-  **Theorem (all complements from one).** Let $N \trianglelefteq G$ with a complement $H$, and let $H$ act on $N$ by conjugation, $\varphi_h(n) = hnh^{-1}$. For a map $d : H \to N$ put
+  *Which sets are subgroups*
+
+  Let $N \trianglelefteq G$ with a complement $H$, and let $H$ act on $N$ by conjugation, $\varphi_h(n) = hnh^{-1}$. For a map $d : H \to N$ put
 
   $$H_d = \lbrace d(h)\, h : h \in H \rbrace .$$
 
-  1. $H_d$ is a subgroup of $G$ if and only if $d$ is a crossed homomorphism, and then $H_d$ is a complement of $N$.
-  2. Every complement $K$ of $N$ is $H_d$ for exactly one crossed homomorphism $d$: $d(h)$ is the element of $N$ with $d(h)\, h \in K$. So $d \mapsto H_d$ is a bijection from $Z^1(H, N)$ to the set of complements of $N$, and it sends the trivial map to $H$.
-  3. For $n \in N$ and $d \in Z^1(H, N)$, $\; n H_d n^{-1} = H_{d'}$ with $d'(h) = n\, d(h)\, \varphi_h(n)^{-1}$. In particular $nHn^{-1} = H_{\delta_n}$.
-  4. Suppose $N$ is abelian. Then $Z^1(H, N)$ is an abelian group under $(d d')(h) = d(h)\, d'(h)$; the map $n \mapsto \delta_n$ is a homomorphism $N \to Z^1(H, N)$ with image $B^1(H, N)$ and kernel the centraliser $C_N(H) = \lbrace n \in N : nh = hn \text{ for all } h \in H \rbrace$; and $H_d$, $H_{d'}$ are conjugate in $G$ if and only if $d' d^{-1} \in B^1(H, N)$. So the conjugacy classes of complements of $N$ correspond one to one to the elements of $Z^1(H, N) / B^1(H, N)$, and each class has $[N : C_N(H)]$ members.
+  $H_d$ is a subgroup of $G$ if and only if $d$ is a crossed homomorphism ([[grp.products.crossed-homomorphism]]), and then $H_d$ is a complement of $N$.
+
+  *Every complement, once*
+
+  Let $N \trianglelefteq G$ with a complement $H$, and let $H$ act on $N$ by conjugation, $\varphi_h(n) = hnh^{-1}$. For a map $d : H \to N$ put $H_d = \lbrace d(h)\, h : h \in H \rbrace$. Write $Z^1(H, N)$ for the set of crossed homomorphisms. Every complement $K$ of $N$ is $H_d$ for exactly one crossed homomorphism $d$: $d(h)$ is the element of $N$ with $d(h)\, h \in K$. So $d \mapsto H_d$ is a bijection from $Z^1(H, N)$ to the set of complements of $N$, and it sends the trivial map to $H$.
+
+  *Conjugating by an element of the normal subgroup*
+
+  Let $N \trianglelefteq G$ with a complement $H$, and let $H$ act on $N$ by conjugation, $\varphi_h(n) = hnh^{-1}$. For a map $d : H \to N$ put $H_d = \lbrace d(h)\, h : h \in H \rbrace$. For $n \in N$ and $d \in Z^1(H, N)$, $\; n H_d n^{-1} = H_{d'}$ with $d'(h) = n\, d(h)\, \varphi_h(n)^{-1}$. In particular $nHn^{-1} = H_{\delta_n}$, where $\delta_n(h) = n\, \varphi_h(n)^{-1}$ is the principal crossed homomorphism of $n$.
+
+  *Classes when the normal subgroup is abelian*
+
+  Let $N \trianglelefteq G$ with a complement $H$, and let $H$ act on $N$ by conjugation, $\varphi_h(n) = hnh^{-1}$. For a map $d : H \to N$ put $H_d = \lbrace d(h)\, h : h \in H \rbrace$. Write $B^1(H, N)$ for the set of principal crossed homomorphisms $\delta_n$, $n \in N$. Suppose $N$ is abelian. Then:
+
+  - (a) $Z^1(H, N)$ is an abelian group under $(d d')(h) = d(h)\, d'(h)$;
+  - (b) the map $n \mapsto \delta_n$ is a homomorphism $N \to Z^1(H, N)$ with image $B^1(H, N)$ and kernel the centraliser $C_N(H) = \lbrace n \in N : nh = hn \text{ for all } h \in H \rbrace$;
+  - (c) $H_d$, $H_{d'}$ are conjugate in $G$ if and only if $d' d^{-1} \in B^1(H, N)$.
+
+  So the conjugacy classes of complements of $N$ correspond one to one to the elements of $Z^1(H, N) / B^1(H, N)$, and each class has $[N : C_N(H)]$ members. The size of the class of $H$ is $[N : C_N(H)]$ also when $N$ is not abelian ([[grp.products.conjugates-of-a-complement]]).
+
+  *In an external semidirect product*
 
   By [[grp.products.internal-semidirect-product]] the same holds in an external product $N \rtimes_\varphi H$ for any action $\varphi$: the complements of $\widehat{N}$ are the sets $\lbrace (d(h), h) : h \in H \rbrace$ with $d \in Z^1(H, N)$.
+parts:
+- id: subgroup
+  title: Which sets are subgroups
+  reason: A set with one point $d(h)h$ in each coset is closed under multiplication exactly when $d$ obeys the crossed rule.
+- id: bijection
+  title: Every complement, once
+  reason: A complement has one point in each coset $Nh$, and reading off its $N$-coordinate recovers $d$.
+- id: conjugates
+  title: Conjugating by an element of the normal subgroup
+  reason: It says which crossed homomorphisms give the conjugates of a complement, and for $H$ itself they are the principal ones.
+- id: abelian
+  title: Classes when the normal subgroup is abelian
+  reason: With $N$ abelian the pointwise product of two crossed homomorphisms is crossed, which can fail otherwise, so they form a group and classes of complements become cosets of $B^1$.
+- id: external
+  title: In an external semidirect product
+  reason: It restates the bijection for a group given as pairs, where the complement $H_d$ is the graph of $d$.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 200
   last: 211
 references:
+- grp.products.conjugates-of-a-complement
+- grp.products.crossed-homomorphism
 - grp.products.internal-semidirect-product
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The statement starts from one complement $H$ of $N$ and describes all the others.
+- atom: grp.products.crossed-homomorphism
+  capability: state
+  reason: The maps $d$ that give complements are the crossed homomorphisms for conjugation, and the principal ones give the conjugates of $H$.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The kernel of $n \mapsto \delta_n$ is the set of elements of $N$ commuting with every element of $H$.
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: The last part carries the statement to an external semidirect product through the isomorphism given there.
 relations:
-- relation: equivalent-to
+- relation: generalises
   target: grp.extensions.complements-and-h1
-  reason: It is the same statement; the extensions cluster calls the crossed homomorphisms derivations
-    and the quotient Z^1/B^1 the first cohomology group.
+  reason: For abelian N the two say the same about complements and their classes; the extensions cluster calls the
+    crossed homomorphisms derivations and the quotient Z^1/B^1 the first cohomology group. That statement assumes
+    an abelian kernel throughout, while here only the part on classes does.
 - relation: same-idea-as
   target: grp.extensions.factor-set
   reason: Both measure how far a chosen section is from being a homomorphism; crossed homomorphisms record
     the change between two homomorphic sections, factor sets the failure of one section.
+- relation: illuminates
+  target: grp.products.conjugates-of-a-complement
+  reason: The part on classes gives each class of complements [N:C_N(H)] members when N is abelian; that statement
+    gives the same count for the class of H with no hypothesis on N.

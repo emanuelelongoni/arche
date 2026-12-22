@@ -1,0 +1,31 @@
+id: dev.grp.products.complement.homomorphic-section.check-02
+development: dev.grp.products.complement.homomorphic-section
+about:
+  atom: grp.products.section-of-quotient-map
+capability: recognise
+form: choice
+question: |-
+  Let $G = \mathbb{Z}$ under addition and $N = 3\mathbb{Z}$, the multiples of $3$. The quotient $G/N$ has three elements, the cosets $N$, $1 + N$ and $2 + N$, and $\pi : G \to G/N$ is the projection. In additive notation a section $s$ is normalised when $s(N) = 0$ and homomorphic when $s(x + y) = s(x) + s(y)$ for all cosets $x$, $y$. Select every true statement.
+choice:
+  multiple: true
+  options:
+  - 'The rule $N \mapsto 0$, $1 + N \mapsto 1$, $2 + N \mapsto 2$ is a section of $\pi$.'
+  - 'The rule $N \mapsto 0$, $1 + N \mapsto 1$, $2 + N \mapsto 2$ is a homomorphic section of $\pi$.'
+  - 'The rule $N \mapsto 3$, $1 + N \mapsto 4$, $2 + N \mapsto 5$ is a normalised section of $\pi$.'
+  - 'The rule $N \mapsto 0$, $1 + N \mapsto 4$, $2 + N \mapsto -4$ is a normalised section of $\pi$.'
+  - 'The rule $N \mapsto 0$, $1 + N \mapsto 2$, $2 + N \mapsto 1$ is a section of $\pi$.'
+  - 'No section of $\pi$ is a homomorphism.'
+  answer: [0, 3, 5]
+explanation: |-
+  A rule is a section when it sends each coset to one of its own elements. The first rule does: $0 \in N$, $1 \in 1 + N$, $2 \in 2 + N$. It is not a homomorphism: $(1 + N) + (2 + N) = N$, and $s(1 + N) + s(2 + N) = 3$ while $s(N) = 0$.
+
+  The rule $3, 4, 5$ is a section, since $3 \in N$, $4 \in 1 + N$ and $5 \in 2 + N$, but it is not normalised, because $s(N) = 3 \ne 0$. The rule $0, 4, -4$ is a section, since $4 - 1 = 3$ and $-4 - 2 = -6$ are multiples of $3$, and it is normalised. The rule $0, 2, 1$ is not a section: $2$ does not lie in $1 + N$.
+
+  The last statement is true. Let $s$ be a homomorphic section and put $k = s(1 + N)$. Adding $1 + N$ to itself three times gives $N$, so $3k = s(N) = 0$ and $k = 0$. But $s(1 + N)$ must lie in $1 + N$, and $0$ does not. Each coset is infinite, so this projection has infinitely many sections, and not one of them is a homomorphism.
+lean:
+  path: lean/Arche/Developments/ProductsComplementHomomorphicSection/Check02.lean
+  declaration: Arche.Developments.ProductsComplementHomomorphicSection.Check02.certificate
+  scope: "Models ℤ/3ℤ by Fin 3. Checks the four rules by reduction modulo 3 and the specified values at zero, disproves additivity of the first and excludes every additive section. Covers all six options."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

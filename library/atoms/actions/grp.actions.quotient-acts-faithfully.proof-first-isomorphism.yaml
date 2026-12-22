@@ -3,15 +3,21 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A: the first isomorphism theorem.**
+  *The idea*
 
-  *Idea.* The permutation representation is a homomorphism with kernel $K$; the first isomorphism theorem makes $G/K$ isomorphic to its image, which sits inside $\mathrm{Sym}(X)$.
+  The permutation representation is a homomorphism with kernel $K$; the first isomorphism theorem makes $G/K$ isomorphic to its image, which sits inside $\mathrm{Sym}(X)$.
 
-  *Part 1.* The permutation representation $\rho \colon G \to \mathrm{Sym}(X)$ is a homomorphism with kernel $K$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), the rule $\bar\rho(gK) = \rho(g)$ is a well-defined isomorphism from $G/K$ onto the image $\rho(G)$, a subgroup of $\mathrm{Sym}(X)$. Followed by the inclusion of $\rho(G)$ in $\mathrm{Sym}(X)$, it is an injective homomorphism $G/K \to \mathrm{Sym}(X)$ with image $\rho(G)$. By part 2 of [[grp.actions.two-forms-agree]], it is an action of $G/K$ on $X$, given by $(gK) \cdot x = \bar\rho(gK)(x) = \rho(g)(x) = g \cdot x$, and it is faithful because $\bar\rho$ is injective.
+  *The argument*
 
-  *Part 2.* Let $X$ have $n$ elements. Then $\mathrm{Sym}(X)$ is a finite group of order $n!$, and $\rho(G)$ is a subgroup of it, in bijection with $G/K$ through $\bar\rho$. So $G/K$ is finite, that is, $[G:K]$ is finite, and $[G:K] = |\rho(G)|$, which divides $n!$ by Lagrange's theorem ([[grp.cosets.lagrange]]).
+  Let $G$ act on $X$ with kernel $K$ and permutation representation $\rho \colon G \to \mathrm{Sym}(X)$.
 
-  *Part 3.* If the action is faithful then $K = \lbrace e \rbrace$, and $g \mapsto g \lbrace e \rbrace$ is a bijection from $G$ to $G / \lbrace e \rbrace$, so $|G| = [G : \lbrace e \rbrace]$, which is finite and divides $n!$ by part 2. $\blacksquare$
+  *Step 1.* The rule $\bar\rho(gK) = \rho(g)$ is a well-defined injective homomorphism $G/K \to \mathrm{Sym}(X)$ with image $\rho(G)$. The permutation representation $\rho$ is a homomorphism with kernel $K$. By the first isomorphism theorem ([[grp.homs.first-isomorphism]]), the rule $\bar\rho(gK) = \rho(g)$ is a well-defined isomorphism from $G/K$ onto the image $\rho(G)$, a subgroup of $\mathrm{Sym}(X)$. Followed by the inclusion of $\rho(G)$ in $\mathrm{Sym}(X)$, it is an injective homomorphism $G/K \to \mathrm{Sym}(X)$ with image $\rho(G)$.
+
+  *Step 2.* The rule $(gK) \cdot x = g \cdot x$ is a faithful action of $G/K$ on $X$. A homomorphism into $\mathrm{Sym}(X)$ is an action, each element acting as its image does ([[grp.actions.two-forms-agree]]). So the homomorphism of Step 1 is an action of $G/K$ on $X$, given by $(gK) \cdot x = \bar\rho(gK)(x) = \rho(g)(x) = g \cdot x$, and it is faithful because $\bar\rho$ is injective.
+
+  *Step 3.* If $X$ has $n$ elements, $[G:K]$ is finite and divides $n!$. Let $X$ have $n$ elements. Then $\mathrm{Sym}(X)$ is a finite group of order $n!$, and $\rho(G)$ is a subgroup of it, in bijection with $G/K$ through $\bar\rho$. So $G/K$ is finite, that is, $[G:K]$ is finite, and $[G:K] = |\rho(G)|$, which divides $n!$ by Lagrange's theorem ([[grp.cosets.lagrange]]).
+
+  *Step 4.* If moreover the action is faithful, $G$ is finite and $|G|$ divides $n!$. If the action is faithful then $K = \lbrace e \rbrace$, and $g \mapsto g \lbrace e \rbrace$ is a bijection from $G$ to $G / \lbrace e \rbrace$, so $|G| = [G : \lbrace e \rbrace]$, which is finite and divides $n!$ by Step 3. $\blacksquare$
 source:
   path: lessons/groups/actions/01-actions.md
   first: 217
@@ -58,3 +64,59 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Show that the order of the embedded quotient divides the order of the finite symmetric group.
+title: The first isomorphism theorem for an action
+gist: The permutation representation is a homomorphism with the kernel of the action as its kernel, and
+  [[grp.homs.first-isomorphism]] does the rest.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: One application of the isomorphism theorem gives the first part, and the other two parts count
+    its image.
+steps:
+- id: s1
+  title: The induced homomorphism
+  output: gK ↦ ρ(g) is a well-defined injective homomorphism from G/K to Sym(X) with image ρ(G).
+- id: s2
+  title: A faithful action
+  output: (gK)·x = g·x is a faithful action of G/K on X.
+  after:
+  - s1
+- id: s3
+  title: The index divides n!
+  output: If X has n elements, [G:K] = |ρ(G)| is finite and divides n!.
+  after:
+  - s1
+- id: s4
+  title: The faithful case
+  output: If X has n elements and the action is faithful, |G| is finite and divides n!.
+  after:
+  - s3
+hypotheses:
+- hypothesis: G acts on X with kernel K
+  used_in:
+  - s1
+  - s2
+  note: s1 uses the action as the homomorphism ρ with kernel K; s2 turns the induced homomorphism back
+    into an action.
+- hypothesis: X is finite with n elements (for the second and third parts)
+  used_in:
+  - s3
+  - s4
+  note: s3 needs Sym(X) to be a finite group of order n!; s1 and s2 need nothing finite.
+- hypothesis: The action is faithful (for the third part)
+  used_in:
+  - s4
+  note: Used only to make K trivial, so that the index of K is the order of G.
+techniques:
+- atom: tech.compare-the-order-with-n-factorial
+  citation: The quotient by the kernel is a subgroup of a symmetric group on n points, so its order divides
+    n!.
+  span:
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Actions/KernelQuotient.lean
+  declaration: Arche.Lessons.Actions.KernelQuotient.firstIso
+  scope: "Steps s1–s4. First isomorphism onto the range followed by inclusion, the faithful action as an injective permutation homomorphism with the same image, and both finiteness and factorial divisibility conclusions, including the empty set."

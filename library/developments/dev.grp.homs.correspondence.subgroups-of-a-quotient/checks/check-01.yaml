@@ -1,0 +1,30 @@
+id: dev.grp.homs.correspondence.subgroups-of-a-quotient.check-01
+development: dev.grp.homs.correspondence.subgroups-of-a-quotient
+about:
+  atom: grp.homs.image-of-normal-subgroup
+capability: recognise
+form: choice
+question: |-
+  Let $f : G \to H$ be a homomorphism, $A$ a subgroup of $G$, $N$ a normal subgroup of $G$ and $L$ a normal subgroup of $H$. Which of these hold for every such $f$, $A$, $N$ and $L$? Select all that do.
+choice:
+  multiple: true
+  options:
+  - '$f(A)$ is a subgroup of $H$'
+  - '$f(A)$ is a normal subgroup of $\operatorname{im} f$'
+  - '$f(N)$ is a normal subgroup of $\operatorname{im} f$'
+  - '$f(N)$ is a normal subgroup of $H$'
+  - '$f^{-1}(L)$ is a normal subgroup of $G$'
+  answer: [0, 2, 4]
+explanation: |-
+  The first is part 1 of the statement on images, the third is its part 2, and the fifth is part 2 of the statement on preimages. None of the three asks $f$ to be surjective.
+
+  The second fails. Let $f$ be the identity map of $S_3$ and $A = T = \lbrace e, (1\,2) \rbrace$. Then $\operatorname{im} f = S_3$ and $f(A) = T$, which is not normal in $S_3$: the witness computes $(1\,3)(1\,2)(1\,3)^{-1} = (2\,3) \notin T$. Part 2 of the statement is about the image of a *normal* subgroup.
+
+  The fourth fails, and its failure is the witness of this section: for the inclusion of $T$ in $S_3$ and $N = T$, which is normal in $T$, the image $f(N) = T$ is not normal in $S_3$. It is normal in $\operatorname{im} f = T$, as the third option says it must be.
+lean:
+  path: lean/Arche/Developments/HomsCorrespondenceSubgroupsOfAQuotient/Check01.lean
+  declaration: Arche.Developments.HomsCorrespondenceSubgroupsOfAQuotient.Check01.certificate
+  scope: "For arbitrary group homomorphisms, the image set is a subgroup, a normal subgroup maps to a normal subgroup of the range, and normality pulls back. The identity on S₃ and the inclusion of a point stabilizer refute options 2 and 4."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

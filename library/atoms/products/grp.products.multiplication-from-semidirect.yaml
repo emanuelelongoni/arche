@@ -2,8 +2,10 @@ id: grp.products.multiplication-from-semidirect
 kind: statement
 cluster: products
 status: draft
+title: The multiplication map when one subgroup normalises the other
+gist: Whenever $H$ normalises $K$, multiplying the coordinates is a homomorphism from $K \rtimes H$ onto $KH$, and its kernel is a copy of $H \cap K$.
 body: |-
-  **Proposition (multiplication from a semidirect product, when one subgroup normalises the other).** Let $H$ and $K$ be subgroups of a group $G$ such that $H$ normalises $K$: $hKh^{-1} = K$ for every $h \in H$, that is, $H \le N_G(K)$ ([[grp.cosets.normaliser]]). Let $\varphi : H \to \operatorname{Aut}(K)$ be conjugation, $\varphi_h(k) = hkh^{-1}$, and form the semidirect product $K \rtimes_\varphi H$ of [[grp.products.semidirect-product]]: the pairs $(k, h)$ with
+  Let $H$ and $K$ be subgroups of a group $G$ such that $H$ normalises $K$: $hKh^{-1} = K$ for every $h \in H$, that is, $H \le N_G(K)$ ([[grp.cosets.normaliser]]). Let $\varphi : H \to \operatorname{Aut}(K)$ be conjugation, $\varphi_h(k) = hkh^{-1}$, and form the semidirect product $K \rtimes_\varphi H$ of [[grp.products.semidirect-product]]: the pairs $(k, h)$ with
   $$(k_1, h_1)(k_2, h_2) = \bigl(k_1\, h_1 k_2 h_1^{-1},\ h_1 h_2\bigr) .$$
   Then
 
@@ -43,6 +45,11 @@ relations:
   target: grp.products.internal-semidirect-multiplication-isomorphism
   reason: There K is normal in G, G = KH and H n K = {e}; the kernel here is then trivial and mu is an
     isomorphism onto G.
+- relation: generalises
+  target: grp.products.internal-semidirect-product
+  reason: The recognition theorem assumes K normal in G, KH = G and H n K = {e}. Its first conclusion is that
+    conjugation is an action by automorphisms, which here needs only that H normalises K, and its second is
+    the case of trivial kernel and full image of the homomorphism mu.
 - relation: illuminates
   target: grp.products.false-trivial-intersection-not-needed.witness
   reason: The surviving fact recorded there, a surjective multiplication homomorphism with kernel a copy

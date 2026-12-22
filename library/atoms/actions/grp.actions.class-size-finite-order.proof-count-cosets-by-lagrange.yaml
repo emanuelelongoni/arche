@@ -3,7 +3,11 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  In a finite group $G$, the class of $a$ has $[G:C_G(a)]$ elements by [[grp.actions.class-size-is-centraliser-index]]. Lagrange's theorem ([[grp.cosets.lagrange]]) gives $|G| = [G:C_G(a)]\,|C_G(a)|$, so $|G| = |\mathrm{cl}(a)|\,|C_G(a)|$. Divide by $|C_G(a)|$, which is positive because the centraliser contains the identity. The product identity also shows that $|\mathrm{cl}(a)|$ divides $|G|$. $\blacksquare$
+  *Step 1.* The class of $a$ has $[G:C_G(a)]$ elements. In a finite group $G$, the class of $a$ has $[G:C_G(a)]$ elements by [[grp.actions.class-size-is-centraliser-index]].
+
+  *Step 2.* $|G| = |\mathrm{cl}(a)|\,|C_G(a)|$. Lagrange's theorem ([[grp.cosets.lagrange]]) gives $|G| = [G:C_G(a)]\,|C_G(a)|$, so $|G| = |\mathrm{cl}(a)|\,|C_G(a)|$.
+
+  *Step 3.* $|\mathrm{cl}(a)| = |G| / |C_G(a)|$, and $|\mathrm{cl}(a)|$ divides $|G|$. Divide by $|C_G(a)|$, which is positive because the centraliser contains the identity. The product identity also shows that $|\mathrm{cl}(a)|$ divides $|G|$. $\blacksquare$
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 266
@@ -27,3 +31,24 @@ lean:
   path: lean/Arche/Lessons/Cosets/ClassSize.lean
   declaration: Arche.Lessons.Cosets.ClassSize.finiteClassSizeByLagrange
   scope: Deduces the finite group product, quotient and divisibility from the direct coset bijection and Lagrange's formula.
+title: The class size by Lagrange's theorem
+gist: The index of the centraliser becomes a quotient of orders once the group is finite.
+steps:
+- id: s1
+  output: '$|\mathrm{cl}(a)| = [G : C_G(a)]$.'
+- id: s2
+  output: '$|G| = |\mathrm{cl}(a)|\,|C_G(a)|$.'
+  after:
+  - s1
+- id: s3
+  output: '$|\mathrm{cl}(a)| = |G| / |C_G(a)|$, and $|\mathrm{cl}(a)|$ divides $|G|$.'
+  after:
+  - s2
+hypotheses:
+- hypothesis: '$a$ is an element of a group $G$'
+  used_in:
+  - s1
+- hypothesis: '$G$ is finite'
+  used_in:
+  - s2
+  - s3

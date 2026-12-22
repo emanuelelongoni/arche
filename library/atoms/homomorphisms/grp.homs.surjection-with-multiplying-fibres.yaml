@@ -1,0 +1,94 @@
+id: grp.homs.surjection-with-multiplying-fibres
+kind: statement
+cluster: homomorphisms
+status: draft
+title: A surjection out of a group whose fibres multiply
+gist: A surjective map from a group to a set has fibres that can be multiplied through their members exactly
+  when the set carries a group structure making the map a homomorphism, and then there is only one.
+body: |-
+  *The setting*
+
+  Let $G$ be a group, $X$ a set and $f \colon G \to X$ a surjective map. Nothing is assumed about $X$ beyond its being a set. The *fibres* of $f$ are the sets $\lbrace g \in G : f(g) = x \rbrace$ for $x \in X$. Each element of $G$ lies in exactly one of them, and none is empty, because $f$ is surjective.
+
+  *Three equivalent conditions*
+
+  The following are equivalent.
+
+  (a) For all $a, a', b, b' \in G$: if $f(a) = f(a')$ and $f(b) = f(b')$, then $f(ab) = f(a'b')$.
+
+  (b) There is a binary operation $\ast$ on $X$ with $f(ab) = f(a) \ast f(b)$ for all $a, b \in G$.
+
+  (c) The fibre $N$ of $f$ that contains $e$ is a normal subgroup of $G$, and the fibres of $f$ are exactly the left cosets of $N$ (which, $N$ being normal, are also its right cosets).
+
+  *What follows when they hold*
+
+  Suppose that the conditions hold. Then:
+
+  1. the operation $\ast$ in (b) is unique;
+  2. $(X, \ast)$ is a group, with identity $f(e)$, and the inverse of $f(a)$ is $f(a^{-1})$;
+  3. $f$ is a homomorphism from $G$ onto $(X, \ast)$, and its kernel is $N$.
+
+  *How it meets the first isomorphism theorem*
+
+  Condition (a) says that the fibres multiply through their members: the fibre in which a product lies depends only on the fibres of its two factors. So the fibres of a surjection from a group to a set multiply exactly when the set can be made a group for which the surjection is a homomorphism, and then in one way only. That the rule $aN \mapsto f(a)$ is then an isomorphism from $G/N$ onto $(X, \ast)$ is [[grp.homs.first-isomorphism]] applied to the homomorphism $f$ of conclusion 3; it is not part of this statement.
+parts:
+- id: setting
+  title: The setting
+- id: conditions
+  title: Three equivalent conditions
+  reason: One condition is about the map alone, one about the set it maps onto, and one about a subgroup
+    of the group it maps from.
+- id: consequences
+  title: What follows when they hold
+  reason: The operation promised by (b) turns out to be forced, and to be a group operation, although
+    (b) asks for neither.
+- id: onward
+  title: How it meets the first isomorphism theorem
+  reason: The statement stops at a homomorphism with kernel N and leaves the comparison of X with G/N
+    to the theorem that makes it.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: Condition (c) says that the fibre of the identity is a normal subgroup.
+- atom: grp.cosets.coset
+  capability: read
+  reason: Condition (c) names the fibres as the left cosets of that subgroup.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: Conclusion 3 says that the map is a homomorphism and names its kernel.
+relations:
+- relation: uses
+  target: grp.cosets.compatible-partition-is-normal-cosets
+  reason: Condition (a) says that the partition of G into the fibres of f is compatible with multiplication,
+    and (c) is that theorem's description of such a partition.
+- relation: generalises
+  target: grp.foundations.transport-of-structure
+  reason: When f is a bijection every fibre is one element, so (a) holds for a trivial reason, and conclusions
+    1 to 3 are the transported operation, its uniqueness and the group it gives.
+- relation: illuminates
+  target: grp.homs.kernel-normal
+  reason: A surjective homomorphism onto a group satisfies (b), and (c) is then parts 1 and 3 of that
+    theorem; here they are reached with no group structure given on the target.
+- relation: illuminates
+  target: grp.homs.first-isomorphism
+  reason: It supplies the surjective homomorphism with kernel N to which the first isomorphism theorem
+    is applied to identify X with G/N.
+- relation: illuminates
+  target: grp.homs.false-every-subgroup-is-a-kernel.witness
+  reason: For the map from S_3 onto the left cosets of a subgroup that is not normal, (c) fails, so by
+    (b) no operation on the cosets is respected by the map.
+source:
+  path: docs/vision/maps/quotients.md
+  original: true
+references:
+- grp.homs.first-isomorphism
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/SurjectionWithMultiplyingFibres.lean
+  declaration: Arche.Lessons.Homomorphisms.SurjectionWithMultiplyingFibres.certificate
+  scope: >-
+    For any surjection from a group to a type, proves all three conditions equivalent,
+    constructs the unique operation from representatives and uses the correspondence
+    between congruences and normal subgroups for both coset implications. Checks the
+    group laws on representatives, identifies the identity and inverses and bundles
+    the surjective homomorphism with kernel the identity fibre. Excludes the onward
+    comparison with the quotient group.

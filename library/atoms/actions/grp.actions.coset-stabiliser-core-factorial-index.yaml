@@ -4,13 +4,16 @@ cluster: actions
 status: draft
 body: |-
   Let $H\le G$ have finite index $n$, and put $N=\operatorname{core}_G(H)$. Then $[H:N]$ divides $(n-1)!$.
+
+  Here $N$ is the intersection of all the conjugates of $H$ in $G$; it is a subgroup of $H$, because $H$ is one of those conjugates, so the index $[H:N]$ is defined. The group $G$ need not be finite. This is the third conclusion of [[grp.actions.n-factorial]], stated on its own because it has a proof of its own: $H$ fixes the coset $H$ and permutes the other $n - 1$ left cosets, and the elements of $H$ that fix all of them are the elements of $N$.
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 133
   last: 144
 references:
-- grp.cosets.index
+- grp.actions.n-factorial
 - grp.cosets.core
+- grp.cosets.index
 requires:
 - atom: grp.cosets.index
   capability: read
@@ -21,4 +24,6 @@ requires:
 relations:
 - relation: specialises
   target: grp.actions.n-factorial
-  reason: This isolates the factorial divisibility for the base stabiliser.
+  reason: This is its third part alone, the divisibility for the index of the core in the subgroup itself, which is the stabiliser of the coset H.
+title: The core inside a subgroup of index $n$
+gist: The index of the core in $H$ itself divides the factorial of $n-1$, one less than the index of $H$.

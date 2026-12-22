@@ -2,18 +2,31 @@ id: grp.products.retraction-gives-direct-factor.proof-kernel-of-the-retraction
 kind: proof
 cluster: products
 status: draft
+title: The kernel is the other factor
+gist: The kernel of a retraction is shown to be a normal complement, and a normal complement to be the
+  kernel of exactly one retraction.
 body: |-
-  **Proof of [[grp.products.retraction-gives-direct-factor]]: the kernel is the other factor.**
+  *The idea*
 
-  *Idea.* The kernel $K$ of a retraction is normal, meets $N$ only in $e$, and every $g$ factors as $r(g) \cdot r(g)^{-1} g$ with the second factor in $K$.
+  The kernel $K$ of a retraction is normal, meets $N$ only in $e$, and every $g$ factors as $r(g) \cdot r(g)^{-1} g$ with the second factor in $K$.
 
-  *(a) implies (b).* If $G$ is the internal direct product of $N$ and $K$, the map $nk \mapsto n$ is a homomorphism $G \to N$ with kernel $K$ ([[grp.products.direct-factor-quotient]], part 1, with the roles of the factors exchanged). It sends each $n \in N$ to $n$, so it is a retraction.
+  *The argument*
 
-  *(b) implies (a) and (c).* Let $r$ be a retraction and $K = \ker r$, a normal subgroup of $G$ because it is a kernel ([[grp.homs.kernel-normal]]). If $g \in N \cap K$ then $g = r(g) = e$, the first equality because $r$ is the identity on $N$, the second because $g \in K$. For any $g \in G$ put $k = r(g)^{-1} g$. Since $r(g) \in N$, $r(r(g)) = r(g)$, and so $r(k) = r(g)^{-1} r(g) = e$: $k \in K$. Hence $g = r(g)\, k \in NK$, and $NK = G$. Now $N$ and $K$ are both normal, $NK = G$ and $N \cap K = \lbrace e \rbrace$, so $G$ is the internal direct product of $N$ and $K$ ([[grp.products.direct-factor]]). In particular $K$ is a normal complement of $N$.
+  *Step 1.* (a) implies (b). If $G$ is the internal direct product of $N$ and $K$, the map $nk \mapsto n$ is a homomorphism $G \to N$ with kernel $K$. This is the projection of an internal direct product onto one factor, with kernel the other factor ([[grp.products.direct-factor-quotient]]), taken with the roles of the factors exchanged. It sends each $n \in N$ to $n$, so it is a retraction.
 
-  *(c) implies (a).* A normal complement $K$ of the normal subgroup $N$ satisfies the three conditions of the definition of an internal direct product.
+  *Step 2.* The kernel of a retraction is normal and meets $N$ only in $e$. Let $r$ be a retraction and $K = \ker r$, a normal subgroup of $G$ because it is a kernel ([[grp.homs.kernel-normal]]). If $g \in N \cap K$ then $g = r(g) = e$, the first equality because $r$ is the identity on $N$, the second because $g \in K$.
 
-  *The bijection.* From $r$ we obtained the normal complement $\ker r$, and $r(nk) = r(n) r(k) = n$ for $n \in N$, $k \in \ker r$; so $r$ is the map $nk \mapsto n$ built from $\ker r$. From a normal complement $K$, the map $nk \mapsto n$ is a retraction (as in (a) implies (b)) whose kernel is $K$. The two constructions are inverse. $\blacksquare$
+  *Step 3.* $NK = G$. For any $g \in G$ put $k = r(g)^{-1} g$. Since $r(g) \in N$, $r(r(g)) = r(g)$, and so $r(k) = r(g)^{-1} r(g) = e$: $k \in K$. Hence $g = r(g)\, k \in NK$, and $NK = G$.
+
+  *Step 4.* (b) implies (a) and (c). Now $N$ and $K$ are both normal, $NK = G$ and $N \cap K = \lbrace e \rbrace$, so $G$ is the internal direct product of $N$ and $K$ ([[grp.products.direct-factor]]). In particular $K$ is a normal complement of $N$.
+
+  *Step 5.* (c) implies (a). A normal complement $K$ of the normal subgroup $N$ satisfies the three conditions of the definition of an internal direct product.
+
+  *Step 6.* The two constructions are inverse. From $r$ we obtained the normal complement $\ker r$, and $r(nk) = r(n) r(k) = n$ for $n \in N$, $k \in \ker r$; so $r$ is the map $nk \mapsto n$ built from $\ker r$. From a normal complement $K$, the map $nk \mapsto n$ is a retraction (by Step 5 and then Step 1) whose kernel is $K$. The two constructions are inverse. $\blacksquare$
+
+  *Remarks*
+
+  Steps 2 and 3 do not use that $N$ is normal: for any subgroup $N$ with a retraction $r$, the kernel of $r$ is a normal subgroup with $N \cap \ker r = \lbrace e \rbrace$ and $N \ker r = G$. Normality of $N$ enters in Step 4, where both factors must be normal. What Steps 2 and 3 give without it is the subject of [[grp.products.false-retraction-without-normality]].
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 333
@@ -31,6 +44,7 @@ references:
 - grp.homs.kernel-normal
 - grp.products.direct-factor
 - grp.products.direct-factor-quotient
+- grp.products.false-retraction-without-normality
 - grp.products.retraction-gives-direct-factor
 annotations:
   uses_note:
@@ -51,3 +65,80 @@ requires:
 - atom: grp.homs.hom-preserves-structure
   capability: apply
   reason: Move inverses through the retraction when showing that the other coordinate lands in its kernel.
+- atom: grp.products.retraction-onto-subgroup
+  capability: state
+  reason: 'Steps 2, 3 and 6 use the two properties of a retraction: it is a homomorphism, and it fixes
+    every element of $N$.'
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The passage from a retraction to a direct factor is cut into three steps so that the one using
+    normality of $N$ stands alone.
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: From a factor to a retraction
+  output: '(a) implies (b): for an internal direct product of $N$ and $K$, the map $nk \mapsto n$ is a
+    retraction with kernel $K$.'
+- id: s2
+  title: The kernel meets $N$ trivially
+  output: For a retraction $r$, the kernel $K = \ker r$ is normal in $G$ and $N \cap K = \lbrace e \rbrace$.
+- id: s3
+  title: The kernel and $N$ fill the group
+  output: For a retraction $r$ with kernel $K$, $NK = G$.
+- id: s4
+  title: Both factors normal
+  output: '(b) implies (a) and (c): $G$ is the internal direct product of $N$ and $\ker r$.'
+  after:
+  - s2
+  - s3
+- id: s5
+  title: From a normal complement to a factor
+  output: (c) implies (a).
+- id: s6
+  title: The bijection
+  output: $r \mapsto \ker r$ and $K \mapsto (nk \mapsto n)$ are inverse bijections between retractions
+    onto $N$ and normal complements of $N$.
+  after:
+  - s1
+  - s4
+  - s5
+hypotheses:
+- hypothesis: $N$ is a subgroup of $G$
+  used_in:
+  - s2
+  - s3
+  note: The definition of a retraction onto $N$, used in s2 and s3, needs only a subgroup.
+- hypothesis: $N$ is normal in $G$
+  used_in:
+  - s4
+  - s5
+  - s6
+  note: s4 and s5 need both factors normal for the definition of an internal direct product; s6 through
+    s5. s1 does not use it separately, since (a) contains it, and s2 and s3 do not use it.
+techniques:
+- atom: tech.retract-onto-a-factor
+  citation: Steps 2 and 3 read off from the retraction that its kernel meets $N$ trivially and, with $N$,
+    fills the group.
+  span:
+  - s2
+  - s3
+- atom: tech.recognise-a-product-from-inside
+  citation: Step 4 recognises the internal direct product from two normal subgroups.
+  span:
+  - s4
+relations:
+- relation: contrasts-with
+  target: grp.products.false-retraction-without-normality
+  reason: Steps 2 and 3 hold for a subgroup that is not normal, and Step 4 does not; the witness of that
+    claim is a group where exactly this happens.
+lean:
+  path: lean/Arche/Lessons/Products/DirectFactorRoutes.lean
+  declaration: Arche.Lessons.Products.DirectFactorRoutes.kernelRoute
+  scope: >-
+    Steps 1–6 prove all three conditions equivalent and give the kernel bijection with inverse
+    projection on each factorisation, for normal N. The remark that steps 2 and 3 need no normality
+    is not stated, and the counterexample without normality is separate.

@@ -2,12 +2,24 @@ id: grp.actions.small-primes-missing-from-h.proof-orbits-of-h-on-its-cosets-agai
 kind: proof
 cluster: actions
 status: draft
+lean:
+  path: lean/Arche/Lessons/Actions/SmallestPrimeIndex.lean
+  declaration: Arche.Lessons.Actions.SmallestPrimeIndex.generalOrbits
+  scope: "For a finite subgroup of finite index at least two with no smaller prime dividing its order, s1 bounds nonbase orbits, s2 counts by orbit-stabilizer, s3 forces singleton orbits and reads coset equality, and s4 substitutes the inverse conjugator."
 body: |-
-  **Proof that a subgroup with no small primes in its order is normal: orbits on the cosets.**
+  *The idea*
 
-  *Idea.* Proof B of [[grp.actions.smallest-prime-index]] again, with $n$ in place of $p$: the orbits of $H$ on the cosets other than $H$ are too small to have a size other than $1$.
+  The argument of [[grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points]], which proves [[grp.actions.smallest-prime-index]], again, with $n$ in place of $p$: the orbits of $H$ on the cosets other than $H$ are too small to have a size other than $1$.
 
-  Let $H$ act on the $n$ left cosets of $H$ by left multiplication, the action of [[grp.actions.coset-action]] with only elements of $H$ acting. The coset $H$ is fixed, so every other orbit $O$ lies among the remaining $n - 1$ cosets and $|O| \le n - 1$. By [[grp.actions.orbit-stabiliser-finite-count]] for the finite group $H$, $|O|$ divides $|H|$. If $|O| > 1$, a prime factor $q$ of $|O|$ satisfies $q \le n - 1 < n$ and divides $|H|$, against the hypothesis. So every orbit has one element: $haH = aH$, that is $a^{-1}ha \in H$, for all $h \in H$ and $a \in G$. As $a$ runs over $G$ so does $a^{-1}$, so $gHg^{-1} \subseteq H$ for every $g \in G$, and $H$ is normal ([[grp.cosets.normal-subgroup]]). $\blacksquare$
+  *The argument*
+
+  *Step 1.* Every orbit of $H$ on the cosets, other than the fixed coset $H$, has at most $n - 1$ elements. Let $H$ act on the $n$ left cosets of $H$ by left multiplication, the action of [[grp.actions.coset-action]] with only elements of $H$ acting. The coset $H$ is fixed, so every other orbit $O$ lies among the remaining $n - 1$ cosets and $|O| \le n - 1$.
+
+  *Step 2.* The size of every orbit divides $|H|$. By [[grp.actions.orbit-stabiliser-finite-count]] for the finite group $H$, $|O|$ divides $|H|$.
+
+  *Step 3.* Every orbit has one element. If $|O| > 1$, a prime factor $q$ of $|O|$ satisfies $q \le n - 1 < n$ and divides $|H|$, against the hypothesis. So every orbit has one element: $haH = aH$, that is $a^{-1}ha \in H$, for all $h \in H$ and $a \in G$.
+
+  *Step 4.* $H$ is normal in $G$. As $a$ runs over $G$ so does $a^{-1}$, so $gHg^{-1} \subseteq H$ for every $g \in G$, and $H$ is normal ([[grp.cosets.normal-subgroup]]). $\blacksquare$
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 274
@@ -29,6 +41,7 @@ references:
 - grp.actions.orbit
 - grp.actions.orbit-stabiliser-finite-count
 - grp.actions.smallest-prime-index
+- grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
 - grp.cosets.normal-subgroup
 - tech.restrict-the-action-to-a-subgroup
 annotations:
@@ -53,3 +66,63 @@ requires:
 - atom: grp.cosets.normal-subgroup
   capability: apply
   reason: Conclude normality from closure under conjugation.
+title: Small orbits of the subgroup on its cosets
+gist: An orbit of $H$ on the cosets other than $H$ has fewer than $n$ points and a size dividing $|H|$,
+  so it is a point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It is the orbit count for a prime index with the order of H doing the work the order of G did.
+steps:
+- id: s1
+  title: Restrict the action to the subgroup
+  output: Every orbit of $H$ on the cosets other than the coset $H$ has at most $n-1$ elements.
+- id: s2
+  title: Orbit sizes divide the order of the subgroup
+  output: The size of every orbit of $H$ divides $|H|$.
+- id: s3
+  title: Exclude orbits with more than one point
+  output: $haH=aH$ for all $h\in H$ and $a\in G$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Read normality from fixed cosets
+  output: $H$ is normal in $G$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: 's1: H acts and fixes the coset H; s2 counts an orbit of the group H; s3 reads an equality of cosets
+    of H; s4 is the definition of a normal subgroup.'
+- hypothesis: H is finite
+  used_in:
+  - s2
+  note: The count of an orbit by the order of the acting group needs that group finite.
+- hypothesis: The index n of H in G is finite
+  used_in:
+  - s1
+  note: It is the number of cosets, so n-1 remain beside the fixed one.
+- hypothesis: n is at least 2
+  used_in: []
+  note: No step uses it. For n = 1 the subgroup is G and the argument is empty.
+- hypothesis: No prime smaller than n divides the order of H
+  used_in:
+  - s3
+techniques:
+- atom: tech.restrict-the-action-to-a-subgroup
+  citation: H alone acts on the n cosets of H.
+  span:
+  - s1
+relations:
+- relation: same-idea-as
+  target: grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+  reason: It is that argument with the index n in place of p and with the order of H, not of G, bounding
+    the prime factors of an orbit size.

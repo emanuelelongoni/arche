@@ -3,33 +3,37 @@ kind: proof
 cluster: homomorphisms
 status: draft
 body: |-
-  **Proof A of the correspondence for surjections: the two composites are identities.**
+  *The idea*
 
-  *Idea.* Going down and back up adds the kernel, which a subgroup containing the kernel already has; going up and back down cuts to the image, which is everything when $f$ is onto.
+  Going down and back up adds the kernel, which a subgroup containing the kernel already has; going up and back down cuts to the image, which is everything when $f$ is onto.
 
-  *Part 1.* Let $A \in \operatorname{Sub}(G;N)$ and $B \in \operatorname{Sub}(Q)$. Then $f(A)$ is a subgroup of $Q$ ([[grp.homs.image-of-normal-subgroup]], part 1), and $f^{-1}(B)$ is a subgroup of $G$ containing $\ker f = N$ ([[grp.homs.preimage-of-subgroup]], part 1). So the two rules are maps between $\operatorname{Sub}(G;N)$ and $\operatorname{Sub}(Q)$.
+  *The argument*
 
-  *Up after down.* By [[grp.homs.image-preimage-formulas]], part 1, $f^{-1}(f(A)) = AN$. Now $AN \supseteq Ae = A$, and $AN \subseteq A$ because $N \subseteq A$ and $A$ is closed under products. So $f^{-1}(f(A)) = A$.
+  Let $f : G \to Q$ be a surjective homomorphism with kernel $N$.
 
-  *Down after up.* By the same theorem, part 2, $f(f^{-1}(B)) = B \cap \operatorname{im} f = B \cap Q = B$, because $f$ is surjective.
+  *Step 1.* The image of a subgroup containing $N$ is a subgroup of $Q$, and the preimage of a subgroup of $Q$ is a subgroup of $G$ containing $N$. Let $A \in \operatorname{Sub}(G;N)$ and $B \in \operatorname{Sub}(Q)$. Then $f(A)$ is a subgroup of $Q$ ([[grp.homs.image-of-normal-subgroup]], part 1), and $f^{-1}(B)$ is a subgroup of $G$ containing $\ker f = N$ ([[grp.homs.preimage-of-subgroup]], part 1). So the two rules are maps between $\operatorname{Sub}(G;N)$ and $\operatorname{Sub}(Q)$.
 
-  So the two maps are inverse to each other, and in particular both are bijections. Both preserve inclusion ([[grp.homs.image-preimage-set-rules]]). If $f(A) \subseteq f(A')$, then $A = f^{-1}(f(A)) \subseteq f^{-1}(f(A')) = A'$. So $A \subseteq A' \iff f(A) \subseteq f(A')$, and $A \mapsto f(A)$ is a lattice isomorphism.
+  *Step 2.* Up after down is the identity: $f^{-1}(f(A)) = A$. By [[grp.homs.image-preimage-formulas]], part 1, $f^{-1}(f(A)) = AN$. Now $AN \supseteq Ae = A$, and $AN \subseteq A$ because $N \subseteq A$ and $A$ is closed under products. So $f^{-1}(f(A)) = A$.
 
-  For the rest let $N \le H \le K \le G$. Every step below uses only part 1, in the form
+  *Step 3.* Down after up is the identity: $f(f^{-1}(B)) = B$. By the same theorem, part 2, $f(f^{-1}(B)) = B \cap \operatorname{im} f = B \cap Q = B$, because $f$ is surjective.
+
+  *Step 4.* The two maps are inverse bijections, and $A \subseteq A' \iff f(A) \subseteq f(A')$; this is part 1. By Steps 2 and 3 the two maps are inverse to each other, and in particular both are bijections. Both preserve inclusion ([[grp.homs.image-preimage-set-rules]]). If $f(A) \subseteq f(A')$, then $A = f^{-1}(f(A)) \subseteq f^{-1}(f(A')) = A'$. So $A \subseteq A' \iff f(A) \subseteq f(A')$, and $A \mapsto f(A)$ is a lattice isomorphism.
+
+  For the rest let $N \le H \le K \le G$. Steps 7 and 8 use part 1 only in the form
 
   $$x \in H \iff f(x) \in f(H) \qquad \text{for } x \in G , \qquad (\ast)$$
 
   which is $H = f^{-1}(f(H))$.
 
-  *Proper subgroups.* By part 1, $H \le K \iff f(H) \le f(K)$, and since $A \mapsto f(A)$ is injective, $H \ne K \iff f(H) \ne f(K)$.
+  *Step 5.* $H$ is a proper subgroup of $K$ exactly when $f(H)$ is a proper subgroup of $f(K)$. By part 1, $H \le K \iff f(H) \le f(K)$, and since $A \mapsto f(A)$ is injective, $H \ne K \iff f(H) \ne f(K)$.
 
-  *Meets and joins.* By part 1, $A \mapsto f(A)$ is a lattice isomorphism from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(Q)$, so it carries intersections and joins of non-empty families to intersections and joins ([[grp.homs.order-iso-preserves-bounds]]).
+  *Step 6.* Intersections and joins of non-empty families go to intersections and joins. By part 1, $A \mapsto f(A)$ is a lattice isomorphism from $\operatorname{Sub}(G;N)$ to $\operatorname{Sub}(Q)$, so it carries intersections and joins of non-empty families to intersections and joins ([[grp.homs.order-iso-preserves-bounds]]).
 
-  *Index.* For $k, k' \in K$: $\ kH = k'H \iff k^{-1}k' \in H \iff f(k^{-1}k') \in f(H) \iff f(k)^{-1}f(k') \in f(H) \iff f(k)f(H) = f(k')f(H)$, by the criterion for equal left cosets ([[grp.cosets.coset-equality]]) in $K$ and in $f(K)$, by $(\ast)$, and because $f$ is a homomorphism. Read from left to right, the chain says that $kH \mapsto f(k)f(H)$ is well defined; read from right to left, that it is injective. It is onto the left cosets of $f(H)$ in $f(K)$, since every element of $f(K)$ is $f(k)$ with $k \in K$. So $[K : H] = [f(K) : f(H)]$.
+  *Step 7.* $[K : H] = [f(K) : f(H)]$. For $k, k' \in K$: $\ kH = k'H \iff k^{-1}k' \in H \iff f(k^{-1}k') \in f(H) \iff f(k)^{-1}f(k') \in f(H) \iff f(k)f(H) = f(k')f(H)$, by the criterion for equal left cosets ([[grp.cosets.coset-equality]]) in $K$ and in $f(K)$, by $(\ast)$, and because $f$ is a homomorphism. Read from left to right, the chain says that $kH \mapsto f(k)f(H)$ is well defined; read from right to left, that it is injective. It is onto the left cosets of $f(H)$ in $f(K)$, since every element of $f(K)$ is $f(k)$ with $k \in K$. So $[K : H] = [f(K) : f(H)]$.
 
-  *Normality and the quotient.* Let $f_K : K \to f(K)$, $f_K(k) = f(k)$, be the restriction of $f$ to $K$ with its codomain cut down to its image. It is a surjective homomorphism, and $f_K(H) = f(H)$. If $H \trianglelefteq K$, then $f(H) = f_K(H)$ is normal in $f(K)$ ([[grp.homs.image-of-normal-subgroup]], part 3). Conversely, if $f(H) \trianglelefteq f(K)$, then $f_K^{-1}(f(H))$ is normal in $K$ ([[grp.homs.preimage-of-subgroup]], part 2), and $f_K^{-1}(f(H)) = K \cap f^{-1}(f(H)) = K \cap H = H$ by $(\ast)$. When $H \trianglelefteq K$, let $\rho : f(K) \to f(K)/f(H)$ be the projection ([[grp.homs.canonical-projection]]). The composite $\rho \circ f_K : K \to f(K)/f(H)$, $k \mapsto f(k)f(H)$, is a homomorphism ([[grp.homs.composite-of-homomorphisms]]) and onto, as a composite of surjections. Its kernel is $\lbrace k \in K : f(k) \in f(H) \rbrace = H$ by $(\ast)$. The first isomorphism theorem ([[grp.homs.first-isomorphism]]) gives $K/H \cong f(K)/f(H)$ by $kH \mapsto f(k)f(H)$.
+  *Step 8.* $H \trianglelefteq K$ exactly when $f(H) \trianglelefteq f(K)$, and then $K/H \cong f(K)/f(H)$ by $kH \mapsto f(k)f(H)$. Let $f_K : K \to f(K)$, $f_K(k) = f(k)$, be the restriction of $f$ to $K$ with its codomain cut down to its image. It is a surjective homomorphism, and $f_K(H) = f(H)$. If $H \trianglelefteq K$, then $f(H) = f_K(H)$ is normal in $f(K)$ ([[grp.homs.image-of-normal-subgroup]], part 3). Conversely, if $f(H) \trianglelefteq f(K)$, then $f_K^{-1}(f(H))$ is normal in $K$ ([[grp.homs.preimage-of-subgroup]], part 2), and $f_K^{-1}(f(H)) = K \cap f^{-1}(f(H)) = K \cap H = H$ by $(\ast)$. When $H \trianglelefteq K$, let $\rho : f(K) \to f(K)/f(H)$ be the projection ([[grp.homs.canonical-projection]]). The composite $\rho \circ f_K : K \to f(K)/f(H)$, $k \mapsto f(k)f(H)$, is a homomorphism ([[grp.homs.composite-of-homomorphisms]]) and onto, as a composite of surjections. Its kernel is $\lbrace k \in K : f(k) \in f(H) \rbrace = H$ by $(\ast)$. The first isomorphism theorem ([[grp.homs.first-isomorphism]]) gives $K/H \cong f(K)/f(H)$ by $kH \mapsto f(k)f(H)$.
 
-  *The two special cases.* The index clause for the pair $N \le H$ gives $|f(H)| = [f(H) : f(N)] = [H : N]$, because $f(N)$ is the trivial subgroup of $Q$, as $N = \ker f$; when $H$ is finite this is $|H|/|N|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). The normality clause with $K = G$, where $f(G) = Q$, says that $A \trianglelefteq G \iff f(A) \trianglelefteq Q$ for $A \in \operatorname{Sub}(G;N)$; so the bijection of part 1 sends the normal subgroups of $G$ containing $N$ to normal subgroups of $Q$, and every normal subgroup $B$ of $Q$ is reached, as $f(A)$ with $A = f^{-1}(B)$, which is then normal in $G$. $\blacksquare$
+  *Step 9.* $|f(H)| = [H : N]$, and $A \mapsto f(A)$ matches the normal subgroups of $G$ containing $N$ with the normal subgroups of $Q$. The index clause for the pair $N \le H$ gives $|f(H)| = [f(H) : f(N)] = [H : N]$, because $f(N)$ is the trivial subgroup of $Q$, as $N = \ker f$; when $H$ is finite this is $|H|/|N|$ by Lagrange's theorem ([[grp.cosets.lagrange]]). The normality clause with $K = G$, where $f(G) = Q$, says that $A \trianglelefteq G \iff f(A) \trianglelefteq Q$ for $A \in \operatorname{Sub}(G;N)$; so the bijection of part 1 sends the normal subgroups of $G$ containing $N$ to normal subgroups of $Q$, and every normal subgroup $B$ of $Q$ is reached, as $f(A)$ with $A = f^{-1}(B)$, which is then normal in $G$. $\blacksquare$
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 284
@@ -144,3 +148,105 @@ requires:
 - atom: grp.cosets.lagrange
   capability: apply
   reason: Read the finite cardinality of an image subgroup from the index of the kernel.
+title: Surjections, by the two round trips
+gist: The formulas for image-then-preimage and preimage-then-image make the two maps inverse to each other, and the other clauses follow from this bijection, those on index and normality through $H = f^{-1}(f(H))$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Steps 1 to 4 prove part 1 of the theorem; Steps 5 to 9 prove the clauses of part 2 in the order the statement lists them.
+steps:
+- id: s1
+  title: Both rules land in the right sets
+  output: $f(A)$ is a subgroup of $Q$ for $A \in \operatorname{Sub}(G;N)$, and $f^{-1}(B)$ is a subgroup of $G$ containing $N$ for $B \le Q$.
+- id: s2
+  title: Up after down
+  output: $f^{-1}(f(A)) = A$ for every subgroup $A$ containing $N$.
+  after:
+  - s1
+- id: s3
+  title: Down after up
+  output: $f(f^{-1}(B)) = B$ for every subgroup $B$ of $Q$.
+  after:
+  - s1
+- id: s4
+  title: Part 1
+  output: $A \mapsto f(A)$ and $B \mapsto f^{-1}(B)$ are inverse bijections, and $A \subseteq A'$ exactly when $f(A) \subseteq f(A')$. In particular $x \in H$ exactly when $f(x) \in f(H)$, for $H$ containing $N$.
+  after:
+  - s2
+  - s3
+- id: s5
+  title: Proper subgroups
+  output: $H$ is a proper subgroup of $K$ exactly when $f(H)$ is a proper subgroup of $f(K)$.
+  after:
+  - s4
+- id: s6
+  title: Meets and joins
+  output: $A \mapsto f(A)$ carries intersections and joins of non-empty families in $\operatorname{Sub}(G;N)$ to intersections and joins.
+  after:
+  - s4
+- id: s7
+  title: Index
+  output: $kH \mapsto f(k)f(H)$ is a bijection of left cosets, so $[K:H] = [f(K):f(H)]$.
+  after:
+  - s4
+- id: s8
+  title: Normality and the quotient
+  output: $H \trianglelefteq K$ exactly when $f(H) \trianglelefteq f(K)$, and then $K/H \cong f(K)/f(H)$ by $kH \mapsto f(k)f(H)$.
+  after:
+  - s4
+- id: s9
+  title: The two special cases
+  output: $|f(H)| = [H:N]$, and $A \mapsto f(A)$ is a bijection from the normal subgroups of $G$ containing $N$ to the normal subgroups of $Q$.
+  after:
+  - s7
+  - s8
+hypotheses:
+- hypothesis: f is a homomorphism
+  used_in:
+  - s1
+  - s2
+  - s7
+  - s8
+  note: s1 and s2 through the results on images, preimages and the round trip; s7 uses that f carries the quotient of two representatives to the quotient of their values; s8 builds two further homomorphisms from f. s3 and the inclusions in s4 hold for any map of sets.
+- hypothesis: f is surjective
+  used_in:
+  - s3
+  - s9
+  note: s3 is the only place it enters part 1. s9 uses f(G) = Q. In s8 the map from K onto f(K) is onto by construction, whether or not f is.
+- hypothesis: The subgroups A, H and K contain the kernel N
+  used_in:
+  - s2
+  - s7
+  - s8
+  - s9
+  note: In s2 it gives AN = A. In s7 and s8 it enters as the equivalence marked with a star, applied to H. In s9 it makes N ≤ H a pair to which s7 applies.
+- hypothesis: The families in the clause on meets and joins are not empty
+  used_in:
+  - s6
+  note: Through grp.homs.order-iso-preserves-bounds, as the statement is worded. The proof does not examine the empty family.
+- hypothesis: H is finite, for the value |H|/|N|
+  used_in:
+  - s9
+  note: Only for the closing ratio, through grp.cosets.lagrange.
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: The chain in s7 opens and closes by rewriting an equality of cosets as a membership.
+  span:
+  - s7
+- atom: tech.check-well-definedness
+  citation: The chain in s7, read from left to right, shows that the rule on cosets does not depend on k.
+  span:
+  - s7
+- atom: tech.identify-a-quotient-by-a-surjection
+  citation: In s8 the isomorphism with f(K)/f(H) comes from a surjective homomorphism defined on K whose kernel is H, and no map is defined on cosets.
+  span:
+  - s8
+lean:
+  path: lean/Arche/Lessons/Homomorphisms/CorrespondenceRoutes.lean
+  declaration: Arche.Lessons.Homomorphisms.CorrespondenceRoutes.formulas
+  scope: >-
+    Both parts via the image and preimage formulas, with intersections and generated subgroups
+    of nonempty families. Relative indices and image sizes use explicit equivalences, with the
+    finite ratio and normal subgroup correspondence. That surjectivity is needed is not covered.

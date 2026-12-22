@@ -1,0 +1,27 @@
+id: dev.grp.homs.first-isomorphism.dividing-out-the-kernel.check-04
+development: dev.grp.homs.first-isomorphism.dividing-out-the-kernel
+about:
+  atom: grp.homs.quotient-universal-property
+capability: explain
+form: choice
+question: |-
+  Let $f : G \to H$ be a homomorphism and let $N$ be a normal subgroup of $G$ with $N \subseteq \ker f$ and $N \ne \ker f$. What is true of the rule $aN \mapsto f(a)$?
+choice:
+  multiple: false
+  options:
+  - 'It is not a map: some coset of $N$ is given two values.'
+  - 'It is a map and a homomorphism, and it is not injective.'
+  - 'It is an injective homomorphism.'
+  - 'It is a map, and for some such $f$ and $N$ it is not a homomorphism.'
+  answer: [1]
+explanation: |-
+  Since $N \subseteq \ker f$, part 1 of the theorem says that the rule is a map. Part 2 says that it is a homomorphism, for every such $f$ and $N$, and that it is injective if and only if $N = \ker f$. Here $N \ne \ker f$, so it is not injective.
+
+  Directly: choose $k \in \ker f$ with $k \notin N$. The cosets $kN$ and $eN$ are different, and both are sent to $e$.
+lean:
+  path: lean/Arche/Developments/HomsFirstIsomorphismDividingOutTheKernel/Check04.lean
+  declaration: Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check04.certificate
+  scope: "For any normal N strictly inside the kernel, proves existence and that every function satisfying the rule preserves identity and products and fails injectivity. This decides all four alternatives."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

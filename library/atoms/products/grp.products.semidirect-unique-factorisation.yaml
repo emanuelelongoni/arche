@@ -2,17 +2,65 @@ id: grp.products.semidirect-unique-factorisation
 kind: statement
 cluster: products
 status: draft
+title: Unique factorisation, and the complement as a copy of the quotient
+gist: In $G = N \rtimes H$ each element has one expression $nh$, each coset of $N$ holds one element of $H$, and sending $h$ to its coset identifies $H$ with $G/N$.
 body: |-
-  **Theorem (unique factorisation; the complement is a copy of the quotient).** Let $G = N \rtimes H$.
+  *Unique factorisation*
 
-  1. Every $g \in G$ is $nh$ for exactly one pair $(n, h) \in N \times H$. It is also $h n'$ for exactly one pair, and then $n' = h^{-1} n h$.
-  2. Every coset of $N$ (left and right cosets of $N$ agree) contains exactly one element of $H$. So $H$ is a set of coset representatives, a *transversal*, of $N$ in $G$.
-  3. The map $h \mapsto hN$ is an isomorphism $H \to G/N$, and the map $\pi : G \to H$, $\pi(nh) = h$, is a surjective homomorphism with kernel $N$ that is the identity on $H$. In particular all complements of $N$ are isomorphic to $G/N$, and so to each other.
+  Let $G = N \rtimes H$ ([[grp.products.semidirect-decomposition]]). Every $g \in G$ is $nh$ for exactly one pair $(n, h) \in N \times H$. It is also $h n'$ for exactly one pair, and then $n' = h^{-1} n h$.
 
-  The other coordinate, $nh \mapsto n$, is in general not a homomorphism. For $S_3 = A_3 \rtimes \langle t \rangle$ with $c = (1\,2\,3)$ and $t = (1\,2)$ (Case 2 of [[grp.products.pair-s3-and-c6-conjugation]]) it sends $ct$ to $c$, while $(ct)(ct) = c\, c^{-1} t^2 = e$ is sent to $e \ne c^2$.
+  *One element of the complement in each coset*
+
+  Let $G = N \rtimes H$. Every coset of $N$ (left and right cosets of $N$ agree) contains exactly one element of $H$. So $H$ is a set of coset representatives, a *transversal*, of $N$ in $G$ ([[grp.cosets.transversal]]). Conversely, a subgroup that contains exactly one element of each coset of $N$ is a complement of $N$: both directions are [[grp.products.complement-is-transversal-subgroup]].
+
+  *The complement is a copy of the quotient*
+
+  Let $G = N \rtimes H$. The map $h \mapsto hN$ is an isomorphism $H \to G/N$, and the map $\pi : G \to H$, $\pi(nh) = h$, is a surjective homomorphism with kernel $N$ that is the identity on $H$. In particular all complements of $N$ are isomorphic to $G/N$, and so to each other.
+
+  *The other coordinate*
+
+  The other coordinate, $nh \mapsto n$, is in general not a homomorphism. Take $S_3 = A_3 \rtimes \langle t \rangle$ with $c = (1\,2\,3)$ and $t = (1\,2)$, where $t c t^{-1} = c^{-1}$; the rule for products in these coordinates is worked out in [[grp.products.pair-s3-and-c6-conjugation]]. The map sends $ct$ to $c$, while $(ct)(ct) = c\, c^{-1} t^2 = e$ is sent to $e \ne c^2$.
+parts:
+- id: factorisation
+  title: Unique factorisation
+- id: transversal
+  title: One element of the complement in each coset
+  reason: This is unique factorisation read coset by coset, and it is the half of the description of a complement as a transversal that starts from the complement.
+- id: quotient
+  title: The complement is a copy of the quotient
+  reason: The coordinate $h$ of $g = nh$ depends only on the coset of $g$, which is why it multiplies like the cosets.
+- id: other-coordinate
+  title: The other coordinate
+  reason: Of the two coordinates of $g = nh$ the one in $H$ always respects products, and $S_3$ shows that the one in $N$ need not.
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 209
   last: 217
 references:
+- grp.cosets.transversal
+- grp.products.complement-is-transversal-subgroup
 - grp.products.pair-s3-and-c6-conjugation
+- grp.products.semidirect-decomposition
+requires:
+- atom: grp.products.semidirect-decomposition
+  capability: state
+  reason: The hypothesis $G = N \rtimes H$ is the notation fixed there, and every part starts from its two conditions.
+- atom: grp.cosets.transversal
+  capability: read
+  reason: The second part says that $H$ is a transversal of $N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The third part compares $H$ with the group $G/N$ of cosets.
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The third part says that $nh \mapsto h$ respects products, and the last that $nh \mapsto n$ need not.
+relations:
+- relation: implies-in-context
+  target: grp.products.complement-is-transversal-subgroup
+  reason: The second part is the direction of that statement that starts from a complement and concludes that it meets each coset of N once.
+- relation: generalises
+  target: grp.products.semidirect-projection-and-quotient
+  reason: That statement is the third part alone, the projection onto H and the isomorphism of H with G/N, stated so that a proof which builds the projection first has an exact target.
+- relation: specialises
+  target: grp.homs.complement-copies-quotient
+  reason: That corollary assumes only that H meets the normal subgroup trivially and concludes unique factorisation in the product set and an isomorphism of H with the image of H in the quotient; here the product set is all of G, so the image is all of G/N.

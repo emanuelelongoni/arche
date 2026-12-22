@@ -2,8 +2,30 @@ id: tech.check-well-definedness
 kind: technique
 cluster: techniques
 status: draft
-body: When a map or an operation is defined by choosing a representative (of a coset, of a word, of a
-  factorisation), take two representatives of the same object and show that the outputs agree.
+body: |-
+  *When to use it*
+
+  A definition contains a choice that the thing defined does not mention: "pick an element of the coset", "write the element as a product", "choose a transversal". A common sign is a formula with $gN$ or $[x]$ on its left side and $g$ or $x$ on its right.
+
+  *The method*
+
+  When a map or an operation is defined by choosing a representative (of a coset, of a word, of a factorisation), take two representatives of the same object and show that the outputs agree.
+
+  In symbols, the definition reads "pick a name $a$ of the object $A$, and let $F(A)$ be $f(a)$". Before $F$ is used, take two names $a$ and $a'$ of one object and show that $f(a) = f(a')$, where the equality is equality in the set in which $F$ is to take its values.
+
+  (a) What is needed is a description of when two names name the same object, in a form that can be computed with. For the left cosets of a subgroup $H$, $aH = a'H$ means $a' = ah$ with $h \in H$ ([[grp.cosets.coset-equality]]), so the task is to show $f(ah) = f(a)$ for all $a$ and all $h \in H$.
+
+  (b) When the definition makes several choices, change one of them while the others stay fixed, and join the steps; this is enough because equality is transitive ([[tech.change-one-argument-at-a-time]]).
+
+  (c) When two names are not linked by a formula that can be used (two bases, two factorisations, two decompositions), show that $f(a)$ equals a quantity $Q(A)$ defined with no choice at all. Then $f(a) = Q(A) = f(a')$.
+
+  (d) When the definition chooses a whole transversal, one name for each of many objects at once, write the second transversal in terms of the first, $s_i = t_i k_i$, and follow how each piece of the output changes. Often each piece does change, and only some combination of the pieces does not.
+
+  (e) What the check gives is a map, or an operation, on the objects themselves, and nothing else. That the map is a homomorphism, is injective or is surjective are separate statements. Injectivity is the converse of what was checked, "same output, so same object" against "same object, so same output", and the two are easily mistaken for each other ([[grp.order.false-well-defined-so-injective]]).
+
+  *In use*
+
+  In [[grp.cosets.coset-multiplication-well-defined.proof-change-representatives]] the rule is $(aH)(bH) = abH$. Two names of each coset are $a$, $an$ and $b$, $bn'$ with $n, n' \in H$, and the outputs $abH$ and $an\,bn'H$ agree when $H$ is normal, because then $n$ can be carried past $b$. The same proof shows that the check is not a formality: for the two names $e$ and $h$ of the coset $H$, agreement of the outputs is the statement $b^{-1} h b \in H$. A check can also fail outright: the rule $a + 2\mathbb{Z} \mapsto a^2$ on the cosets of the even integers gives $9$ for the name $3$ and $25$ for the name $5$ of one coset, so it defines nothing.
 source:
   path: lessons/techniques/registry.yaml
 details:
@@ -20,6 +42,7 @@ details:
   - grp.homs.first-isomorphism
   - grp.abelian.rank-well-defined
   - grp.order.well-defined-map
+  - grp.cosets.coset-multiplication-well-defined.proof-change-representatives
   near:
   - tech.factor-through-the-quotient
   - tech.turn-coset-equality-into-membership
@@ -29,7 +52,11 @@ requires:
 - atom: grp.order.quotient-set
   capability: read
   reason: Explains why two representatives of the same class must give exactly the same output.
-references: []
+references:
+- grp.cosets.coset-equality
+- grp.cosets.coset-multiplication-well-defined.proof-change-representatives
+- grp.order.false-well-defined-so-injective
+- tech.change-one-argument-at-a-time
 relations:
 - relation: catalogue-instance
   target: grp.abelian.rank-well-defined
@@ -61,3 +88,37 @@ relations:
 - relation: confusable-with
   target: tech.turn-coset-equality-into-membership
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.cosets.coset-multiplication-well-defined.proof-change-representatives
+  reason: Its first three steps take two names for each of two cosets and compare the two products; its
+    last two read the check for the names e and h of the coset H.
+- relation: uses
+  target: grp.cosets.coset-equality
+  reason: For cosets the test for when two names agree is the membership test of that statement.
+- relation: contrasts-with
+  target: grp.order.false-well-defined-so-injective
+  reason: The check shows that equal objects give equal outputs; that refuted claim mistakes it for the
+    converse.
+title: Check that the definition does not depend on the choice
+gist: A rule that names an object by a representative defines something only after two names of one object
+  have been shown to give one output.
+grain: tactic
+components:
+- tech.change-one-argument-at-a-time
+parts:
+- id: cue
+  title: When to use it
+  reason: 'The sign is a choice that the notation hides: the left side names an object and the right side
+    uses one of its names.'
+- id: method
+  title: The method
+  reason: The check needs a computable test for when two names agree, takes a different form when there
+    is none, and delivers a map and no further property of it.
+- id: use
+  title: In use
+  reason: For the product of cosets the check succeeds exactly for normal subgroups, and one instance
+    of it gives normality back.
+steps:
+- id: compare
+  output: $f(a) = f(a')$ whenever $a$ and $a'$ name the same object, so $F(A) = f(a)$ is a map on the
+    objects.

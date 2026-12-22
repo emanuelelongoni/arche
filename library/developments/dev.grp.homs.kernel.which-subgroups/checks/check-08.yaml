@@ -1,0 +1,29 @@
+id: dev.grp.homs.kernel.which-subgroups.check-08
+development: dev.grp.homs.kernel.which-subgroups
+about:
+  atom: grp.homs.false-trivial-kernel-without-hom.witness
+capability: explain
+form: choice
+question: |-
+  The witness is the map $g \colon \mathbb{Z}/3 \to \mathbb{Z}/3$ with $g(0) = 0$, $g(1) = 1$, $g(2) = 1$. The product rule, which is here the rule $g(a + b) = g(a) + g(b)$, fails for some pairs $(a, b)$ and holds for others. Select every pair below at which it fails.
+choice:
+  multiple: true
+  options:
+  - '$(a, b) = (0, 1)$'
+  - '$(a, b) = (1, 1)$'
+  - '$(a, b) = (1, 2)$'
+  - '$(a, b) = (2, 2)$'
+  answer: [1, 2, 3]
+explanation: |-
+  At $(0, 1)$ the rule holds: $g(0 + 1) = g(1) = 1$ and $g(0) + g(1) = 0 + 1 = 1$.
+
+  At $(1, 1)$ it fails: $g(1 + 1) = g(2) = 1$, while $g(1) + g(1) = 2$. At $(1, 2)$ it fails: $g(1 + 2) = g(0) = 0$, while $g(1) + g(2) = 2$. At $(2, 2)$ it fails: $g(2 + 2) = g(1) = 1$, while $g(2) + g(2) = 2$.
+
+  The proof by the kernel test would turn the coincidence $g(1) = g(2)$ into $g(2 - 1) = g(2) - g(1) = 0$, and the first of these equalities is the product rule together with the rule for inverses. For this map it is false: $g(2 - 1) = g(1) = 1$, which is not $0$.
+lean:
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check08.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check08.certificate
+  scope: "Proves the rule at (0,1), disproves it at (1,1), (1,2) and (2,2), and proves that only zero maps to zero although the map is noninjective."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

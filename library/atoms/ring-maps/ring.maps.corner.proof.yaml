@@ -1,0 +1,59 @@
+id: ring.maps.corner.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Arithmetic in one corner
+gist: The first entry transports real arithmetic to the selected matrices.
+body: |-
+  *The idea*
+
+  Let $D(t)$ denote the real two-by-two matrix with $t$ in the top left corner and zero elsewhere. Only the top left entry can contribute to a product of two such matrices, so $D(1)$ preserves every matrix of this form on both sides. Its zero in the bottom right corner prevents it from preserving the full identity matrix.
+
+  *The argument*
+
+  *Step 1.* The map $t\mapsto D(t)$ identifies the real ring with its image equipped with its own identity. The top left entry recovers $t$, and $D(0)=0$. The surviving entries carry the whole calculation. In particular,
+  $$D(s)D(t)=\begin{pmatrix}s&0\\0&0\end{pmatrix}\begin{pmatrix}t&0\\0&0\end{pmatrix}=\begin{pmatrix}st&0\\0&0\end{pmatrix}.$$
+  Entrywise subtraction gives $D(s)-D(t)=D(s-t)$ and row multiplication gives $D(s)D(t)=D(st)$. Thus sums and negatives also correspond, and $D(1)$ acts on both sides as identity.
+
+  *Step 2.* The image fails the shared-identity requirement. Every image has bottom right entry zero, whereas the identity matrix has bottom right entry one. This is the matrix form of the distinction in [[ring.seq.axis]]. $\blacksquare$
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Compute the product and inspect the second diagonal entry of the identity.
+- atom: ring.seq.roman
+  capability: apply
+  reason: Exclude the corner using the ambient identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: transport
+  title: Transport real operations
+  output: The map $t\mapsto D(t)$ identifies the real ring with its image equipped with its own identity.
+- id: exclude
+  title: Test the ambient identity
+  output: The image fails the shared-identity requirement.
+hypotheses:
+- hypothesis: Real two-by-two matrices are restricted to the top left entry.
+  used_in:
+  - transport
+  - exclude
+lean:
+  path: lean/Arche/Lessons/Rings/Subrings.lean
+  declaration: Arche.Subrings.cornerStructure
+  scope: After cornerRing checks the entry calculations, cornerStructure transports a ring to the image with
+    inherited addition and multiplication and excludes any shared-identity subring on it.
+proves: ring.maps.corner
+relations:
+- relation: same-idea-as
+  target: ring.seq.axis
+  reason: Diagonal matrices identify the first coordinate axis with this corner.
+- relation: same-idea-as
+  target: grp.foundations.false-group-needs-ambient-identity
+  reason: Both restrictions admit an internal multiplicative identity different from that of the parent monoid.

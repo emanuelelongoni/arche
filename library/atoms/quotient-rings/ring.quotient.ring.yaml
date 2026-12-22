@@ -1,0 +1,30 @@
+id: ring.quotient.ring
+kind: statement
+cluster: quotient-rings
+status: draft
+title: The quotient ring and its kernel
+gist: Cosets of a two-sided ideal form a ring and the natural projection has precisely that ideal as kernel.
+body: 'Let $R$ be a ring with identity, possibly noncommutative or zero, and $I$ a two-sided ideal. Congruence
+  modulo $I$ is an equivalence relation with classes $[a]=a+I$ that partition $R$. It respects addition,
+  negation and multiplication. The set $R/I$ of these cosets is a ring under
+
+  $$[a]+[b]=[a+b],\qquad -[a]=[-a],\qquad [a][b]=[ab],$$
+
+  with zero $[0]$ and identity $[1]$. The projection $\pi(a)=[a]$ is a surjective unital ring map with
+  kernel $I$. Thus every two-sided ideal occurs as a kernel.'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 23
+  last: 23
+references: []
+requires:
+- atom: ring.quotient.congruence
+  capability: read
+  reason: Interpret the class notation and the three compatibility tests.
+- atom: ring.forced.map
+  capability: read
+  reason: Specify what the projection must preserve.
+- atom: ring.forced.kernel
+  capability: read
+  reason: Identify the preimage of the zero class.

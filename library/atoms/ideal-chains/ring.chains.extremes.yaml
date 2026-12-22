@@ -2,8 +2,10 @@ id: ring.chains.extremes
 kind: definition
 cluster: ideal-chains
 status: draft
-body: In a family F of ideals, I is maximal if it belongs to F and every J in F containing I equals
-  I. A greatest member belongs to F and contains all its members.
+body: |-
+  In a family F of ideals, I is maximal if it belongs to F and every J in F containing I equals I. A greatest member belongs to F and contains all its members.
+
+  In the family $\{2\mathbb Z,3\mathbb Z\}$ both ideals are maximal. The elements $2$ and $3$ show that neither contains the other, so there is no greatest member.
 source:
   path: library/sources/R.p207-210.extremes.json
   part: extremes
@@ -20,3 +22,5 @@ relations:
 - relation: specialises
   target: grp.order.extremal-elements
   reason: Use inclusion as the order and compare only members of F.
+title: Maximal and greatest ideals in a family
+gist: A greatest ideal dominates the entire family, but a maximal one only excludes strict enlargements.

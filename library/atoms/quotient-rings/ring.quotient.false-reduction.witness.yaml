@@ -1,0 +1,63 @@
+id: ring.quotient.false-reduction.witness
+kind: witness
+cluster: quotient-rings
+status: draft
+title: A constant that survives reduction
+gist: The nonzero constant class of k rules out any isomorphism to polynomials over the residues modulo
+  k.
+body: '*The example*
+
+
+  Write $[p]$ for the class of $p$ modulo $(kx)$. Take any integer $k\ge1$ and the constant polynomial
+  $k$. The two rings treat this same sum of $k$ copies of the identity differently.
+
+
+  *The argument*
+
+
+  *Step 1.* The constant $k$ has nonzero class modulo $(kx)$. Every polynomial multiple $kxg(x)$ has constant
+  coefficient zero. Evaluating at zero therefore rules out $k=kxg(x)$ since $k\ne0$. By [[ring.quotient.ring]]
+  this means $[k]\ne[0]$.
+
+
+  *Step 2.* There is no ring isomorphism to the proposed target. In $(\mathbb Z/k\mathbb Z)[x]$ the sum
+  of $k$ copies of the identity is zero. Any unital ring map $f$ to that ring would give
+
+  $$f([k])=k f([1])=k\cdot1=0=f([0]).$$
+
+  These are different source elements, so such a map cannot be injective. For $k=1$ the target itself
+  is the zero ring. $\blacksquare$'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 15
+  last: 15
+references: []
+requires:
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Test whether a nonzero constant can represent zero modulo kx.
+- atom: ring.forced.map
+  capability: apply
+  reason: Track the sum of k copies of the identity under a putative isomorphism.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Source
+  output: The constant $k$ has nonzero class modulo $(kx)$.
+  after: []
+- id: s2
+  title: Target
+  output: There is no ring isomorphism to the proposed target.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/QuotientRings.lean
+  declaration: Arche.QuotientRings.noIso
+  scope: The constantSurvives lemma compares the constant and its coefficient reduction, then noIso rules
+    out even an alternative isomorphism.
+refutes: ring.quotient.false-reduction

@@ -1,0 +1,80 @@
+id: ring.ideals.residues.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Taking remainders before reduction
+gist: Euclidean division by the least positive representative forces every class in the ideal to be a multiple
+  of that class.
+body: |-
+  *The idea*
+
+  Fix $n\ge1$ and an ideal $I$ of $\mathbb Z/n$. Write $[x]$ for the class of $x$. Residue classes themselves have no preferred ordering. Choose an integer representative first. Integer division then provides a genuinely smaller nonnegative remainder whose class is still in the ideal.
+
+  *The argument*
+
+  *Step 1.* The zero ideal is $([0])$, and for $I\ne([0])$ the least positive $d$ with $[d]\in I$ satisfies $d<n$. All multiples of $[0]$ are $[0]$. If $I$ is nonzero, a nonzero class of $I$ has a representative in $\{1,\ldots,n-1\}$ by [[grp.foundations.eg-residues-under-addition]]. Thus the positive integers representing members have a least one smaller than $n$.
+
+  *Step 2.* Every $[x]\in I$ is a multiple of $[d]$. Choose the representative $0\le x<n$ and divide $x=qd+r$ with $0\le r<d$. Since $[d]\in I$, subtraction gives
+  $$[r]=[x]-[q][d]\in I.$$
+  If $r>0$ it is a smaller positive integer than $d$ with class in the ideal, an impossibility. Thus $r=0$ and $[x]=[q][d]$.
+
+  *Step 3.* We have $I=([d])$. The decomposition gives $I\subseteq([d])$. Conversely every residue class times $[d]$ belongs to $I$ by absorption, giving the other inclusion. $\blacksquare$
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Take representatives before division and reduce the resulting identity.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Subtract a multiple of the selected class in the ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find the least positive representative
+  output: The zero ideal is $([0])$, and for $I\ne([0])$ the least positive $d$ with $[d]\in I$ satisfies $d<n$.
+  after: []
+- id: s2
+  title: Divide an integer representative
+  output: Every $[x]\in I$ is a multiple of $[d]$.
+  after:
+  - s1
+- id: s3
+  title: Conclude equality
+  output: We have $I=([d])$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The modulus is positive.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The set I is an ideal of the residue ring.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalExamples.lean
+  declaration: Arche.PrincipalExamples.residue
+  scope: For n nonzero a nonzero ideal of ZMod n has a least positive representative d below n generating the
+    ideal. The zero case has generator zero.
+proves: ring.ideals.residues
+techniques:
+- atom: tech.take-least-exponent-and-divide
+  citation: Compare the remainder with the least positive representative.
+  span:
+  - s1
+  - s2
+- atom: tech.double-inclusion
+  citation: Express an arbitrary member and absorb every multiple of the generator.
+  span:
+  - s2
+  - s3

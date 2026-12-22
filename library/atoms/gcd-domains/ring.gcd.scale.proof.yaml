@@ -29,7 +29,7 @@ requires:
   reason: Pass from one scaled gcd to every associate.
 - atom: ring.forced.domain
   capability: apply
-  reason: Cancel the scalar twice in the divisibility tests.
+  reason: Exclude any nonzero element killed by the scalar in the two gcd comparisons.
 - atom: ring.divisors.left
   capability: apply
   reason: Remove the nonzero scalar when testing both common divisibility and greatestness.

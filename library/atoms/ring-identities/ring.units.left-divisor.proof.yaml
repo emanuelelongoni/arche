@@ -8,11 +8,11 @@ gist: The difference of two right inverses is killed by left multiplication, and
 body: |-
   *The idea*
 
-  To keep $ab=1$ unchanged we may add anything killed by $a$ to $b$. The candidate $ba-1$ measures exactly what prevents $b$ from being a left inverse. It vanishes after multiplication by $a$ because $ab$ occurs in the resulting expression.
+  To keep $ab=1$ unchanged we may add anything killed by $a$ to $b$. The candidate $ba-1$ measures exactly what prevents $b$ from being a left inverse. Indeed, $$a(ba-1)=(ab)a-a=a-a=0.$$
 
   *The argument*
 
-  *Step 1.* Two distinct right inverses make $a$ a left zero divisor. Suppose $ar=as=1$ and $r\ne s$. If $a=0$, then $1=0$ and every $y=1y=0y=0$ by [[ring.divisors.laws]], contradicting $r\ne s$. Thus $a\ne0$. By the same subtraction laws,
+  *Step 1.* Two distinct right inverses make $a$ a left zero divisor. Suppose $ar=as=1$ and $r\ne s$. If $a=0$, then $ar=1$ gives $1=0$ by [[ring.divisors.laws]] and every element is zero by [[ring.divisors.collapse]], contradicting $r\ne s$. Thus $a\ne0$. By the same subtraction laws,
   $$r-s\ne0,\qquad a(r-s)=ar-as=1-1=0.$$
   Both inequalities required by [[ring.divisors.roman]] now hold.
 
@@ -30,6 +30,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.divisors.collapse
+  capability: apply
+  reason: Rule out distinct right inverses when the identity vanishes.
 - atom: ring.divisors.laws
   capability: apply
   reason: Distribute over subtraction and multiply zero in both directions.

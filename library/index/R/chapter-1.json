@@ -341,9 +341,9 @@
       "atoms": [
         "ring.units.columns"
       ],
-      "note": "The product column acts on a finitely supported vector. Composition proves associativity. The all-ones arrays give a divergent entry.",
+      "note": "The page explains why entries are finite sums but asserts the ring laws without a proof. Here composition on finitely supported vectors proves associativity. The all-ones arrays give a divergent entry.",
       "proof": {
-        "compare": "same",
+        "compare": "not-printed",
         "atoms": [
           "ring.units.columns.proof"
         ]
@@ -934,7 +934,7 @@
           "ring.units.false-product.witness"
         ]
       },
-      "note": "L and P denote the left and right shifts on all real sequences indexed from zero."
+      "note": "λ and ρ denote the left and right shifts on all real sequences indexed from zero."
     },
     {
       "ticket": 412,
@@ -1013,21 +1013,13 @@
         "ring.units.false-product",
         "ring.units.false-product.witness"
       ],
-      "print": {
-        "fault": "false",
-        "where": "claim",
-        "note": "All self-maps under composition and pointwise addition fail distributivity, as a nonzero constant map applied to zero plus zero shows. Use real linear endomorphisms instead.",
-        "corrected": [
-          "ring.units.false-product.witness"
-        ]
-      },
       "proof": {
         "compare": "not-printed",
         "atoms": [
           "ring.units.false-product.witness"
         ]
       },
-      "note": "Use the same corrected shift example."
+      "note": "The claim is true. Its supporting example R.e1.25 requires the corrected ambient ring."
     },
     {
       "ticket": 412,

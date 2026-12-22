@@ -7,7 +7,7 @@ gist: All right inverses are obtained by changing the first row of the subdiagon
 body: |-
   *Answer*
 
-  Let $F$ have $1$ on the subdiagonal and zeros elsewhere. The solutions are exactly $F+D$ with $D$ zero below row $0$. Even varying just the top left entry gives infinitely many.
+  Let $F$ have $1$ on the subdiagonal and zeros elsewhere. The solutions are exactly $F+D$ with $D$ zero below row $0$. Taking the entire first row constant at an arbitrary real number already gives infinitely many.
 
   *The argument*
 
@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* The difference $D=X-F$ is unrestricted in row $0$ and zero everywhere else. Only column $i+1$ contributes in row $i$ of $E$, so [[ring.units.columns]] gives
   $$(ED)_{ij}=D_{i+1,j}.$$
-  Thus $ED=0$ exactly under the stated condition. An arbitrary real row adds at most one entry per column, so every such $F+D$ belongs to the ring and solves the original equation.
+  Thus $ED=0$ exactly when $D_{i+1,j}=0$ for all $i,j\ge0$. An arbitrary real row adds at most one entry per column, so every such $F+D$ belongs to the ring and solves the original equation.
 
   *Step 3.* The family is infinite. For each real $t$ choose the entire first row equal to $t$. Distinct parameters give different entries at $(0,0)$ and hence distinct right inverses. $\blacksquare$
 source:

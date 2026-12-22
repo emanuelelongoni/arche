@@ -7,18 +7,21 @@ gist: Distinct right inverses give a nonzero difference annihilated by their com
 body: |-
   *Answer*
 
-  Yes. Both $a$ and $r-s$ are nonzero and $a(r-s)=0$.
+  Both $a$ and $r-s$ are nonzero and $a(r-s)=0$.
 
   *The argument*
 
   *Step 1.* The first condition of [[ring.units.left-divisor]] holds with $b=r$. The given $ar=as=1$ and $r\ne s$ give exactly the two required solutions.
 
-  *Step 2.* Thus $a$ is a left zero divisor. The implication to the second condition gives $a\ne0$, since $a=0$ would force $1=0$ and $r=s$. Its witness is $r-s\ne0$, as $a(r-s)=1-1=0$ by [[ring.divisors.laws]]. $\blacksquare$
+  *Step 2.* Thus $a$ is a left zero divisor. The implication to the second condition gives $a\ne0$, since $a=0$ would force $1=0$ and then $r=s$ by [[ring.divisors.collapse]]. Its witness is $r-s\ne0$, as $a(r-s)=1-1=0$ by [[ring.divisors.laws]]. $\blacksquare$
 source:
   path: library/evidence/one-sided-units.md
   original: true
 references: []
 requires:
+- atom: ring.divisors.collapse
+  capability: apply
+  reason: Show that two distinct inverses cannot belong to a ring with zero identity.
 - atom: ring.units.left-divisor
   capability: apply
   reason: Use the implication from multiple inverses to a nonzero annihilating factor.

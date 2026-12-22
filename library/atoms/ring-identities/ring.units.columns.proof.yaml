@@ -19,7 +19,7 @@ body: |-
 
   *Step 3.* Matrix multiplication is closed and represents composition. Because $B_j$ has finite support, the image of $e_j$ is
   $$T_A(T_B e_j)=T_A B_j=\sum_{k\in\operatorname{supp}B_j}B_{kj}A_k.$$
-  This vector lies in $V$ and its $i$th coordinate is exactly the proposed product entry. For example, if $B_0=2e_1-e_4$, then $(AB)_0=2A_1-A_4$ even if the first row of $A$ has infinitely many nonzero entries.
+  This vector lies in $V$ and its $i$th coordinate is exactly the proposed product entry. Thus column $j$ of $AB$ is $T_A(T_B e_j)$ for every $j$, so the correspondence by columns gives $T_{AB}=T_A\circ T_B$. For example, if $B_0=2e_1-e_4$, then $(AB)_0=2A_1-A_4$ even if the first row of $A$ has infinitely many nonzero entries.
 
   *Step 4.* The operations give a ring with the stated identity. Adding or negating columns adds or negates their maps and preserves finite support, so the additive abelian group laws hold coordinatewise with the zero matrix. Composition is associative since both bracketings send $x$ to $T_A(T_B(T_C x))$. Linearity on the left and pointwise addition on the right give
   $$T_A((T_B+T_C)x)=T_A(T_Bx)+T_A(T_Cx),\qquad (T_A+T_B)(T_Cx)=T_A(T_Cx)+T_B(T_Cx).$$

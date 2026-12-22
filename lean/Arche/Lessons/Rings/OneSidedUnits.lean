@@ -30,10 +30,24 @@ theorem mixed (u : IsUnit a) (n : ¬ IsUnit b) : ¬ IsUnit (a*b) ∧ ¬ IsUnit (
 theorem groupOfUnits (S : Type*) [Ring S] :
     IsUnit (1 : S) ∧ (∀ x y : S, IsUnit x → IsUnit y → IsUnit (x*y)) ∧
     (∀ x : S, IsUnit x → ∃ y, IsUnit y ∧ x*y = 1 ∧ y*x = 1) ∧
+    ((∀ x : ZMod 6, IsUnit x ↔ x = 1 ∨ x = 5) ∧ (5 : ZMod 6)^2 = 1) ∧
     ∃ _G : Group Sˣ, ∀ u v : Sˣ, ((u*v : Sˣ) : S) = (u : S) * (v : S) := by
-  refine ⟨isUnit_one, fun _ _ h k => h.mul k, ?_, inferInstance, fun _ _ => rfl⟩
-  rintro _ ⟨u, rfl⟩
-  exact ⟨↑u⁻¹, u⁻¹.isUnit, u.mul_inv, u.inv_mul⟩
+  refine ⟨isUnit_one, ?_, ?_, ?_, inferInstance, fun _ _ => rfl⟩
+  · intro x y h k
+    obtain ⟨a,ha,ha'⟩ := isUnit_iff_exists.mp h
+    obtain ⟨b,hb,hb'⟩ := isUnit_iff_exists.mp k
+    apply isUnit_iff_exists.mpr
+    refine ⟨b*a, ?_, ?_⟩
+    · rw [mul_assoc, ← mul_assoc y, hb, one_mul, ha]
+    · rw [mul_assoc, ← mul_assoc a, ha', one_mul, hb']
+  · rintro _ ⟨u, rfl⟩
+    exact ⟨↑u⁻¹, u⁻¹.isUnit, u.mul_inv, u.inv_mul⟩
+  · constructor
+    · intro x
+      rw [← ZMod.natCast_zmod_val x, ZMod.isUnit_iff_coprime]
+      have h := ZMod.val_lt x
+      interval_cases x.val <;> decide
+    · decide
 
 def many (a : R) := ∃ r s, a*r = 1 ∧ a*s = 1 ∧ r ≠ s
 def divisor (a : R) := a ≠ 0 ∧ ∃ x, x ≠ 0 ∧ a*x = 0
@@ -116,7 +130,7 @@ theorem sums :
       IsUnit ((4 : ℕ) : ZMod 7) ∧ ¬ IsUnit ((0 : ℕ) : ZMod 7)) ∧
     ((2 : ZMod 6) + 3 = 5 ∧ (4 : ZMod 6) + 4 = 2 ∧ (1 : ZMod 6) + 4 = 5 ∧
       (1 : ZMod 6) + 2 = 3 ∧ IsUnit ((1 : ℕ) : ZMod 6) ∧ IsUnit ((5 : ℕ) : ZMod 6) ∧
-      ¬ IsUnit ((2 : ℕ) : ZMod 6) ∧ ¬ IsUnit ((3 : ℕ) : ZMod 6) ∧ ¬ IsUnit ((4 : ℕ) : ZMod 6)) := by
+      ¬ IsUnit ((0 : ℕ) : ZMod 6) ∧ ¬ IsUnit ((2 : ℕ) : ZMod 6) ∧ ¬ IsUnit ((3 : ℕ) : ZMod 6) ∧ ¬ IsUnit ((4 : ℕ) : ZMod 6)) := by
   simp only [ZMod.isUnit_iff_coprime]
   decide
 theorem problemA {r s : R} (hr : a*r = 1) (hs : a*s = 1) (ne : r ≠ s) :

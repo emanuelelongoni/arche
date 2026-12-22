@@ -18,4 +18,8 @@ references: []
 requires:
 - atom: ring.divisors.ring
   capability: read
-  reason: Specify the additive and multiplicative laws required of this infinite array.
+  reason: Specify the additive and multiplicative laws required of the set of column-finite matrices.
+relations:
+- target: ring.divisors.matrices
+  reason: For finite square matrices each column has finite support automatically.
+  relation: illuminates

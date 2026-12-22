@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The product $EF$ is $I$. The columns of $E$ are $0,e_0,e_1,\ldots$ and those of $F$ are $e_1,e_2,\ldots$, where $e_j$ has entry $1$ at $j$ and zero elsewhere. Each column has at most one nonzero entry, so the multiplication rule of [[ring.units.columns]] applies. Column $j$ of $EF$ is column $j+1$ of $E$, namely $e_j$.
 
-  *Step 2.* There is no left inverse of $E$. The same column rule gives $(XE)_0=X0=0$ for every $X$, since the initial column of $E$ is zero. But $I_0=e_0\ne0$, so $XE\ne I$. $\blacksquare$
+  *Step 2.* There is no left inverse of $E$. Because the first column of $E$ is zero, every coefficient in the combination of columns of $X$ that gives the first column of $XE$ is zero by [[ring.units.columns]]. That column is therefore zero for every $X$, whereas the first column of $I$ begins with $1$. Thus $XE\ne I$. $\blacksquare$
 source:
   path: library/evidence/one-sided-units.md
   original: true
@@ -34,12 +34,11 @@ steps:
 - id: s2
   title: Obstruction
   output: There is no left inverse of $E$.
-  after:
-  - s1
 hypotheses:
 - hypothesis: The matrices have the specified adjacent diagonals and zero entries elsewhere.
   used_in:
   - s1
+  - s2
 - hypothesis: Products are taken in the column-finite matrix ring.
   used_in:
   - s1

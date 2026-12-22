@@ -3,22 +3,28 @@ kind: solution
 cluster: ring-identities
 status: draft
 title: Restrict the multiplicative monoid
-gist: The group of units of the multiplicative monoid uses the original ring product.
+gist: The units of a ring form a group under multiplication.
 body: |-
   *Answer*
 
-  Yes, $R^\times$ is a group with identity $1$ and the original inverses. The point is closure, since associativity already holds on the larger set.
+  $R^\times$ is a group with identity $1$ and the original inverses. Associativity already holds in the ring. To see why the product stays invertible, undo the two multiplications in reverse order.
 
   *The argument*
 
   *Step 1.* The entire set $R$ is a monoid for multiplication. By [[ring.divisors.ring]] the product is associative and has identity $1$. Thus its invertible elements in [[grp.foundations.invertible-element]] are precisely the specified units.
 
-  *Step 2.* The restricted operation makes $R^\times$ a group. Apply [[grp.foundations.units-of-a-monoid]] to this monoid. The set contains $1$, is closed under products and contains the inverse of each of its members. Consequently all group laws hold inside $R^\times$. For instance the units modulo $6$ are $1,5$ by [[grp.foundations.units-mod-n-form-a-group]], and $5^2=25\equiv1\pmod6$. $\blacksquare$
+  *Step 2.* The restricted operation makes $R^\times$ a group. Apply [[grp.foundations.units-of-a-monoid]] to this monoid. The identity $1$ is its own inverse, and $a^{-1}$ is a unit with inverse $a$. For units $a,b$ the reversed order puts each factor next to its inverse, as in [[grp.foundations.inverse-in-a-monoid-unique]].
+  $$(ab)(b^{-1}a^{-1})=a(bb^{-1})a^{-1}=1,\qquad
+  (b^{-1}a^{-1})(ab)=b^{-1}(a^{-1}a)b=1.$$
+  Thus the product is again a unit. Consequently all group laws hold inside $R^\times$. For instance the units modulo $6$ are $1,5$ by [[grp.foundations.units-mod-n-form-a-group]], and $5^2=25\equiv1\pmod6$. $\blacksquare$
 source:
   path: library/evidence/one-sided-units.md
   original: true
 references: []
 requires:
+- atom: grp.foundations.inverse-in-a-monoid-unique
+  capability: apply
+  reason: Compute the inverse of the product by reversing the two factors.
 - atom: ring.divisors.ring
   capability: apply
   reason: Obtain associativity and the identity.
@@ -52,10 +58,7 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/OneSidedUnits.lean
   declaration: Arche.OneSidedUnits.groupOfUnits
-  scope: Specialises the group structure on units and checks the restricted product, identity and inverse closure.
-    The illustration uses the modulo 6 statuses in sums.
+  scope: Checks both products with the reversed inverse explicitly and specialises the group structure on units.
+    The modulo 6 classification follows by the coprimality test on all six representatives, with the square
+    of 5 checked separately.
 solves: x.ring.units.group
-relations:
-- target: grp.foundations.inverse-in-a-monoid-unique
-  reason: The same inverse is recovered regardless of the choice of a left or a right inverse.
-  relation: illuminates

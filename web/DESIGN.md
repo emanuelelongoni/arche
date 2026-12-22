@@ -70,7 +70,7 @@ A small key names them when level 0 is reached.
 
 **The list.** The same content as nested lists of links, one keypress or click away ("As a list"), and always present for a screen reader.
 
-**For now the tree stops at the lessons.** The smallest thing on it is a lesson, and a click on one opens it. The level inside a lesson, described above as level 0, is switched off (`INTO_LESSONS` in `lib/plant/engine.ts`) and waits for higher levels: its shape is meant for a whole lesson in a much larger plant, a leaf for an inquiry, a bubble for a group of inquiries, and a tree for the levels above. Nothing of it was removed.
+**For now the tree stops at the readings.** The smallest thing on it is a reading, and a click on one opens it. The level inside a reading, described above as level 0, is switched off (`INTO_READINGS` in `lib/plant/engine.ts`) and waits for higher levels: its shape is meant for a whole reading in a much larger plant, a leaf for an inquiry, a bubble for a group of inquiries, and a tree for the levels above. Nothing of it was removed.
 
 ## Reading
 
@@ -79,13 +79,13 @@ A small key names them when level 0 is reached.
 - **Exercises** are the one place where the page asks for an answer, so they are the one place with a pane: `--air-2`, hairline, `--r-lg`. The verdict is a chip, `.chip-ok` or `.chip-miss`, with the explanation under it.
 - Solutions are folded.
 - The way back to the plant is always at the top left, next to the mark, and lands on the node one came from.
-- The foot of a lesson says where to go next and which side paths leave from here.
+- The foot of a reading says where to go next and which side paths leave from here.
 
-## A lesson
+## A reading
 
-*A prototype, tried on `dev.grp.cosets.lagrange.equal-cosets` and `dev.grp.cosets.product-formula.ambiguity`.* A development is called a lesson on its page. The rule behind all of it: the eye never has to leave the sentence it is on, and what helps stands beside that sentence.
+*A prototype, tried on `dev.grp.cosets.lagrange.equal-cosets` and `dev.grp.cosets.product-formula.ambiguity`.* A development is called a reading on its page. The rule behind all of it: the eye never has to leave the sentence it is on, and what helps stands beside that sentence.
 
-**The page begins with the mathematics.** Title, then the first sentence. No purpose, no list of what is assumed, no status, no counts. That the lesson is a draft, and which answers have a Lean certificate, stands at the foot.
+**The page begins with the mathematics.** Title, then the first sentence. No purpose, no list of what is assumed, no status, no counts. That the reading is a draft, and which answers have a Lean certificate, stands at the foot.
 
 **The way through** (`Way.tsx`). A stem stands at the far left, one bud for each part. Buds behind the reader are filled, and where the reader is the bud has opened into a leaf. The words show while the page is at its top, and after that when the pointer or the focus is on the column; between 1000 and 1340 px they lie over the edge of the text on their own ground. Below 1000 px a button, "Contents", opens the same list.
 
@@ -93,11 +93,11 @@ A small key names them when level 0 is reached.
 
 What a note is for: a picture of what the sentence says; a habit of mind worth naming; a small proof or a warning that would break the thought if it stood in the text. The text must read whole without its notes.
 
-**Figures in the margin** are SVG files in the lesson's `figures/`, 256 units wide, drawn with classes from `lesson.css` and no colours of their own: `a`, `b`, `c` for three things to tell apart (solid canopy, solid moss, hollow, so that they differ without colour), `wash` for a region, `l` for a line, `h` for a hairline, `i` for a letter that stands for something. A region is a leaf, a set of points is dots, a map runs downward.
+**Figures in the margin** are SVG files in the reading's `figures/`, 256 units wide, drawn with classes from `reading.css` and no colours of their own: `a`, `b`, `c` for three things to tell apart (solid canopy, solid moss, hollow, so that they differ without colour), `wash` for a region, `l` for a line, `h` for a hairline, `i` for a letter that stands for something. A region is a leaf, a set of points is dots, a map runs downward.
 
-**A pause** asks the reader to stop and think, in italic behind an empty bud. What there is to say about it is folded. At most three in a lesson, and only where a guess is worth making.
+**A pause** asks the reader to stop and think, in italic behind an empty bud. What there is to say about it is folded. At most three in a reading, and only where a guess is worth making.
 
-**An atom beside the text** (`Sheet.tsx`). The name of a statement leaves for its own page ("A theorem", below). Any other link to an atom, inside a sentence, opens it in a sheet from the right, over the lesson, with its proofs and examples; the lesson stays where it was. Links inside the sheet stay in the sheet, with a way back. The links are ordinary ones: a new tab, a middle click and a page without scripts reach the atom's own page.
+**An atom beside the text** (`Sheet.tsx`). The name of a statement leaves for its own page ("A theorem", below). Any other link to an atom, inside a sentence, opens it in a sheet from the right, over the reading, with its proofs and examples; the reading stays where it was. Links inside the sheet stay in the sheet, with a way back. The links are ordinary ones: a new tab, a middle click and a page without scripts reach the atom's own page.
 
 **The map of proofs** (`lib/proofmap.ts`). Where a statement has more than one proof, a picture shows how they hang together. It is read as it grows. Under the ground is what the proofs have in common that is not about this subject, such as "a map, a partition and a relation are one thing"; each proof is a stem that rises from it; they meet again in the statements they share; the conclusion is at the top. It is one body, grown and not drawn: rooms and struts are melted together with fillets, so it has the look of a printed bracket or a bone, thick where much depends on it and open where nothing does, with the printer's layer lines along its edge. Rules:
 
@@ -110,13 +110,13 @@ The description is a YAML file of rooms and struts; the body is computed when th
 
 ## A theorem
 
-The name of a statement in a lesson opens a page with everything there is about it (`app/atom/[id]`, `lib/theorem.ts`). From the top: the statement as it stands; its proofs, with their steps, what each uses and how they differ; its neighbours; examples; what is false nearby; exercises; what it rests on and what rests on it; the lessons that tell it.
+The name of a statement in a reading opens a page with everything there is about it (`app/atom/[id]`, `lib/theorem.ts`). From the top: the statement as it stands; its proofs, with their steps, what each uses and how they differ; its neighbours; examples; what is false nearby; exercises; what it rests on and what rests on it; the readings that tell it.
 
-The neighbours are drawn as a compass: stronger statements above, weaker ones below, the same idea elsewhere to the left, what it is easily confused with to the right. A side with nothing on it is left out. The way back goes to the place in the lesson one came from.
+The neighbours are drawn as a compass: stronger statements above, weaker ones below, the same idea elsewhere to the left, what it is easily confused with to the right. A side with nothing on it is left out. The way back goes to the place in the reading one came from.
 
 ## Writing
 
-One may write anywhere: on a lesson, a statement, an inquiry and the tree.
+One may write anywhere: on a reading, a statement, an inquiry and the tree.
 
 - **A pencil just writes.** No mode has to be entered. A finger still scrolls, and a tap of the pencil is a click. With a mouse, or for the other tools, one opens the pencil case at the bottom right: pen, highlighter, eraser, three inks, a note, a whiteboard, a link, a live object, undo and redo.
 - **A mark belongs to the words it was made beside**, not to a place on the screen. It is kept with the nearest passage, so it stays there when the window narrows. If the passage is rewritten, the mark is still kept, but has lost its place.
@@ -126,11 +126,13 @@ One may write anywhere: on a lesson, a statement, an inquiry and the tree.
 - **Review by a model is prepared and not connected.** `lib/study/review.ts` says what is sent and what comes back; `app/api/review` answers that nothing is connected.
 - **Everything is kept in this browser** (IndexedDB) until there are accounts. Clearing the browser's data loses it.
 
-A **live object** is one entry in `components/study/objects.tsx`: a name, a first state, and a component that shows a state and reports a new one. The same object can stand in a lesson, on a page and on a whiteboard.
+**Taking something away.** Everything one has placed carries a cross at its corner, always in sight. The eraser takes away the thing it is put down on, Delete the one that is focused, and the bin in the pencil case everything on the page. Each time the page offers to put it back.
+
+A **live object** is one entry in `components/study/objects.tsx`: a name, a first state, and a component that shows a state and reports a new one. The same object can stand in a reading, on a page and on a whiteboard.
 
 ## Gathered developments
 
-The page has the question, then the atoms the lesson will be built from, in full, set as in a development, each after everything on the page that it needs, a proof as soon after its statement as that allows. The prose that would lead from one to the next is what is missing, and nothing is put in its place. The page has the address the development will have, so links to it stay good when it is written.
+The page has the question, then the atoms the reading will be built from, in full, set as in a development, each after everything on the page that it needs, a proof as soon after its statement as that allows. The prose that would lead from one to the next is what is missing, and nothing is put in its place. The page has the address the development will have, so links to it stay good when it is written.
 
 What is gathered is read from section 5 of the map: the atoms under "Held", the units under "Promised" through the index of the source, and those under "Missing" that have been written since; with their proofs, witnesses and solutions. Nothing of this is copied, so a new atom appears after the next build.
 

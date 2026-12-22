@@ -79,8 +79,8 @@ Archē is a free place to pursue a serious intellectual life for a lifetime: an 
   | Level | What it is |
   |---|---|
   | 0 | Atoms. |
-  | 1 | A **development**: a sustained piece of exposition with its own prose and checks, made of atoms. It is barely one level above an atom. |
-  | 2 | An **inquiry**: a small cluster of developments around one question, with the interconnections between them written, and its design and experience thought through as a whole. |
+  | 1 | A **reading** (called a development until 22 December 2026, and in most of this document): a sustained piece of exposition with its own prose and checks, made of atoms. It is barely one level above an atom. |
+  | 2 | An **inquiry**: a small cluster of readings around one question, with the interconnections between them written, and its design and experience thought through as a whole. |
   | 3 | A **treatise**: a cluster of inquiries. |
   | 4 and up | The same again; a "level-$n$ unit" until one exists to be named. |
 

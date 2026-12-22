@@ -87,6 +87,9 @@ export function Desk() {
               <li key={p.id}>
                 <Link href={hrefOf(p.id)}>{p.title}</Link>
                 <span className="tag">{p.kind}</span>
+                <button type="button" className="rows__let" onClick={() => void remove(p.id)}>
+                  Let go
+                </button>
               </li>
             ))}
           </ul>
@@ -130,7 +133,7 @@ export function Desk() {
           </ul>
         </section>
       )}
-      {!boards.length && !kept.length && !pages.length && !answers.length && <p className="quiet">Whatever you write on a page, and every whiteboard and lesson you keep, will be here.</p>}
+      {!boards.length && !kept.length && !pages.length && !answers.length && <p className="quiet">Whatever you write on a page, and every whiteboard and reading you keep, will be here.</p>}
       <p className="draft">All of this is kept in this browser only, until there are accounts.</p>
     </div>
   );

@@ -9,7 +9,7 @@ What Archē is, and what the owner has ruled, is in [docs/vision/vision.md](docs
 | Work | Status | Where | Start by reading |
 |---|---|---|---|
 | Group theory atoms | Current | `library/atoms/` | [library/README.md](library/README.md), [library/CONTRACT.md](library/CONTRACT.md) (the form of a new or edited atom), the skill for your role (below) |
-| Developments (exposition built from atoms, with checks) | Current, by ticket | `library/developments/` | [library/developments/README.md](library/developments/README.md), which has its own rules for base branch, Lean and review |
+| Readings, called developments in IDs and paths (exposition built from atoms, with checks) | Current, by ticket | `library/developments/` | [library/developments/README.md](library/developments/README.md), which has its own rules for base branch, Lean and review |
 | Research reports | On assignment only | `docs/research/` | [docs/vision/vision-statement.md](docs/vision/vision-statement.md), then "Research assignments" below |
 | Analysis and category theory graph | Frozen | `graph/`, `spec/`, `jobs/` | Do not write nodes, courses, viewpoints or the node schema. All jobs are retired. [docs/agents/older-model.md](docs/agents/older-model.md) keeps the old instructions for reference. |
 

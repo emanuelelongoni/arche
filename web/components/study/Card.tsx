@@ -91,6 +91,11 @@ export function Card(p: {
       style={t.type === "object" ? { width: OBJECTS[t.name]?.width } : undefined}
       onPointerDown={down}
       onPointerMove={move}
+      onKeyDown={(e) => {
+        if (p.editing || (e.key !== "Delete" && e.key !== "Backspace") || (e.target as Element).closest("input, select, textarea")) return;
+        e.preventDefault();
+        p.onRemove();
+      }}
       onClickCapture={(e) => {
         // The end of a drag is not a click.
         if (drag.current?.moved) e.stopPropagation(), e.preventDefault();
@@ -116,7 +121,7 @@ export function Card(p: {
       {t.type === "object" && (OBJECTS[t.name]?.show(t.state, (state) => p.onChange({ state } as Partial<Thing>, false)) ?? <p>This object is not known here.</p>)}
       <span className="card__acts">
         <button type="button" onClick={p.onRemove} aria-label="Remove" title="Remove">
-          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18" />
           </svg>
         </button>

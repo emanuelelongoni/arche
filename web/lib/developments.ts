@@ -23,7 +23,7 @@ export type Block =
   /** Something that computes: one of components/study/objects.tsx, and how it is set at first. */
   | { type: "live"; name: string; state: Record<string, unknown> }
   | { type: "atom" | "problem"; id: string; kind: string; html: string; solution?: string; lean?: LeanRecord }
-  /** An atom told in the words of the lesson. Its link opens the atom itself. */
+  /** An atom told in the words of the reading. Its link opens the atom itself. */
   | { type: "told"; id: string; kind: string; title: string; html: string }
   /** A question to stop at, with what there is to say about it folded away. */
   | { type: "pause"; html: string; answer: string }
@@ -125,7 +125,7 @@ function sectionsIn(html: string, sections: Section[]): string {
   });
 }
 
-export function lessonOf(dev: Development): { blocks: Block[]; sections: Section[] } {
+export function readingOf(dev: Development): { blocks: Block[]; sections: Section[] } {
   const { source, render } = notesOf(dev);
   const blocks: Block[] = [];
   const sections: Section[] = [];

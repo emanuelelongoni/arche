@@ -33,6 +33,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
   const [menu, setMenu] = useState<Menu>(null);
   const [past, setPast] = useState<Marks[]>([]);
   const [future, setFuture] = useState<Marks[]>([]);
+  const [gone, setGone] = useState<string | null>(null);
   const latest = useRef(paper);
   latest.current = paper;
 
@@ -44,6 +45,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
       if (remember) {
         setPast((x) => [...x.slice(-80), before]);
         setFuture([]);
+        setGone(null);
       }
       change((q) => ({ ...q, ...f(q) }));
     },
@@ -57,6 +59,21 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
     setTo((x) => [...x, { strokes: p.strokes, things: p.things }]);
     change((q) => ({ ...q, ...m }));
   };
+
+  /** Takes something away, and offers for a while to put it back. */
+  const discard = useCallback(
+    (thing: Thing) => {
+      alter((p) => ({ things: p.things.filter((o) => o.id !== thing.id) }));
+      setEditing((id) => (id === thing.id ? null : id));
+      setGone(thing.type === "board" ? "Taken off this page. The whiteboard itself is still on your desk." : "Removed.");
+    },
+    [alter],
+  );
+  useEffect(() => {
+    if (!gone) return;
+    const wait = setTimeout(() => setGone(null), 8000);
+    return () => clearTimeout(wait);
+  }, [gone]);
 
   // Everything stands by the matrix of its anchor. This runs at every frame of a movement, so it does not go through React.
   const place = useCallback(() => {
@@ -100,6 +117,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
     let rubbing: { pointer: number; before: Marks; any: boolean } | null = null;
     let last = { t: -1e9, x: 0, y: 0 };
     let quietUntil = 0;
+    let rubbedOut = -1e9;
     let stylus = false;
     const fingers = new Map<number, { x: number; y: number }>();
     let apart = 0;
@@ -144,6 +162,16 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
       const pen = e.pointerType === "pen";
       const { tool, ink, pencil } = tools.get();
       const ours = board || tools.get().on;
+      // The eraser takes away the thing it is put down on. Passing over one while rubbing out ink does not.
+      const card = t.closest?.<HTMLElement>(".card");
+      if (card && e.button === 0 && ((ours && tool === "eraser") || (pen && e.buttons & 32))) {
+        const thing = latest.current?.things.find((o) => cards.current.get(o.id) === card);
+        if (!thing) return;
+        e.preventDefault();
+        e.stopPropagation();
+        rubbedOut = e.timeStamp;
+        return discard(thing);
+      }
       // Fields take the pencil themselves: on an iPad handwriting becomes text there.
       if (t.closest?.("[data-study]:not([data-ground]), input, textarea, select")) return;
       if (e.button > 0 && !(pen && e.button === 5) && !(board && e.button === 1)) return;
@@ -266,6 +294,8 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
     };
     // After a stroke, what the browser takes for a click on the text under it is not one.
     const click = (e: MouseEvent) => {
+      // What stood under the thing just taken away was not pressed.
+      if (e.timeStamp - rubbedOut < 500) return e.preventDefault(), e.stopPropagation();
       if (e.timeStamp < quietUntil && e.isTrusted && !(e.target as Element).closest?.("[data-study]:not([data-ground])")) {
         e.preventDefault();
         e.stopPropagation();
@@ -306,7 +336,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
       host.removeEventListener("touchmove", touch, hard);
       host.removeEventListener("wheel", wheel);
     };
-  }, [alter, board, host, put, space]);
+  }, [alter, board, discard, host, put, space]);
 
   // While the case is open the page shows it, by the cursor and by not being selected.
   useEffect(() => {
@@ -315,7 +345,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
     return () => void delete host.dataset.writing;
   }, [host, on, tool]);
 
-  const undo = () => step(past, setPast, setFuture);
+  const undo = () => (setGone(null), step(past, setPast, setFuture));
   const redo = () => step(future, setFuture, setPast);
   useEffect(() => {
     if (!on) return;
@@ -367,7 +397,7 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
             hold={(el) => void (el ? cards.current.set(t.id, el) : cards.current.delete(t.id))}
             scale={() => space.matrix(t.at)?.k ?? 1}
             onChange={(more, remember) => alter((p) => ({ things: p.things.map((o) => (o.id === t.id ? ({ ...o, ...more } as Thing) : o)) }), remember)}
-            onRemove={() => alter((p) => ({ things: p.things.filter((o) => o.id !== t.id) }))}
+            onRemove={() => discard(t)}
             open={(href) => router.push(href)}
           />
         ))}
@@ -396,7 +426,21 @@ export function Layer({ id, title, space, host, board }: { id: string; title: st
           </ul>
         </div>
       )}
-      <Tools board={board} undo={past.length ? undo : undefined} redo={future.length ? redo : undefined} written={paper.strokes.length + paper.things.length > 0} ink={ink} />
+      {gone && (
+        <p className="gone" role="status" data-study="">
+          {gone}
+          <button type="button" onClick={undo}>
+            Put it back
+          </button>
+        </p>
+      )}
+      <Tools
+        clear={() => {
+          alter(() => ({ strokes: [], things: [] }));
+          setEditing(null);
+          setGone(board ? "This whiteboard is empty." : "Everything you put on this page is gone.");
+        }}
+        board={board} undo={past.length ? undo : undefined} redo={future.length ? redo : undefined} written={paper.strokes.length + paper.things.length > 0} ink={ink} />
     </>
   );
 }

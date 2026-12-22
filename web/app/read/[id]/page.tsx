@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { GatheredAtoms } from "../../../components/Gathered";
-import { Lesson } from "../../../components/Lesson";
+import { Reading } from "../../../components/Reading";
 import { Header } from "../../../components/Mark";
 import { MemberLink } from "../../../components/Members";
 import { Sheet } from "../../../components/Sheet";
 import { Way } from "../../../components/Way";
-import { developments, lessonOf } from "../../../lib/developments";
+import { developments, readingOf } from "../../../lib/developments";
 import { gathered, nextOf, placeOf, type Member } from "../../../lib/inquiries";
 import { inline, plainText } from "../../../lib/render";
 
@@ -37,8 +37,8 @@ export default async function Read({ params }: Props) {
   const place = placeOf(id);
   const next = place && nextOf(place.inquiry, place.member.handle);
   const back = `/?at=${id}`;
-  const lesson = dev && lessonOf(dev);
-  const certified = lesson?.blocks.flatMap((b) => (b.type === "check" && b.check.lean ? [b.check] : [])) ?? [];
+  const reading = dev && readingOf(dev);
+  const certified = reading?.blocks.flatMap((b) => (b.type === "check" && b.check.lean ? [b.check] : [])) ?? [];
   return (
     <>
       <Header home={back}>
@@ -54,13 +54,13 @@ export default async function Read({ params }: Props) {
           )}
         </nav>
       </Header>
-      {lesson && <Way title={inline(dev.title)} parts={lesson.sections} />}
-      <main className="page page--lesson" id="top">
+      {reading && <Way title={inline(dev.title)} parts={reading.sections} />}
+      <main className="page page--reading" id="top">
         <header className="page__head">
           <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(dev?.title ?? plan!.title) }} />
         </header>
         {plan && <GatheredAtoms dev={plan} />}
-        {lesson && <Lesson blocks={lesson.blocks} id={id} />}
+        {reading && <Reading blocks={reading.blocks} id={id} />}
         {next && (
           <nav className="onward" aria-label="Where to go from here">
             {next.spine.length > 0 && (
@@ -87,7 +87,7 @@ export default async function Read({ params }: Props) {
           </nav>
         )}
         <footer className="colophon">
-          <p>{plan ? "This lesson is still to be written; its statements and proofs are drafts." : dev!.status === "draft" ? "This lesson is a draft." : `Status: ${dev!.status}.`}</p>
+          <p>{plan ? "This reading is still to be written; its statements and proofs are drafts." : dev!.status === "draft" ? "This reading is a draft." : `Status: ${dev!.status}.`}</p>
           {certified.length > 0 && (
             <details className="lean">
               <summary>Which answers a computer has proved</summary>

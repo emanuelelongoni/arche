@@ -35,11 +35,11 @@ interface Label {
 }
 
 /**
- * Whether one can go into a lesson and see what it is built from. Not now: a lesson is the smallest
+ * Whether one can go into a reading and see what it is built from. Not now: a reading is the smallest
  * thing of the tree and opens as a page. The opened form is kept for when there are levels above the
  * inquiries, and everything moves one step in.
  */
-const INTO_LESSONS: boolean = false;
+const INTO_READINGS: boolean = false;
 const HEADER = 56;
 const same = (a: Spot | null, b: Spot | null) => a === b || (!!a && !!b && a.type === b.type && a.index === b.index);
 
@@ -132,7 +132,7 @@ export class PlantEngine {
     const near = s.devs.filter((d) => d.dev).map((d) => (s.tall ? d.scale : this.fit(d.region, 30).k)).sort((a, b) => a - b);
     // The nearest level is reached at the scale of a sheet; on a phone sheets differ, and the widest counts.
     this.kNear = Math.max((s.tall ? near[0] : near[near.length >> 1]) ?? 5, this.kMid * 2.6, 4.2);
-    this.kMax = INTO_LESSONS ? Math.max(this.kNear * 1.7, (near.at(-1) ?? 5) * 1.25) : this.kMid * (s.tall ? 2.6 : 2);
+    this.kMax = INTO_READINGS ? Math.max(this.kNear * 1.7, (near.at(-1) ?? 5) * 1.25) : this.kMid * (s.tall ? 2.6 : 2);
     this.measure();
     this.wake();
   }
@@ -153,7 +153,7 @@ export class PlantEngine {
     if (s.type === "canopy") return this.fit(canopies[s.index].box, tall ? 2 : 20);
     if (s.type === "dev") {
       const d = devs[s.index];
-      if (!INTO_LESSONS) return { x: d.at.x, y: d.at.y, k: this.kMid * (tall ? 1.5 : 1.25) };
+      if (!INTO_READINGS) return { x: d.at.x, y: d.at.y, k: this.kMid * (tall ? 1.5 : 1.25) };
       if (!d.dev) return { x: d.at.x, y: d.at.y, k: Math.max(this.view.k, this.kMid * 1.2) };
       const v = this.fit({ ...d.region, y1: d.region.y1 + SKIRT }, 26);
       // On a phone the sheet is as wide as the screen; one taller than the screen is entered at its foot.
@@ -206,7 +206,7 @@ export class PlantEngine {
     const m = Math.log(this.kMid);
     const n = Math.log(this.kNear);
     const k = Math.log(this.view.k);
-    return { t1: clamp((k - f) / (m - f) / 0.8 - 0.14), t0: INTO_LESSONS ? clamp((k - m) / (n - m) / 0.7 - 0.3) : 0 };
+    return { t1: clamp((k - f) / (m - f) / 0.8 - 0.14), t0: INTO_READINGS ? clamp((k - m) / (n - m) / 0.7 - 0.3) : 0 };
   }
 
   private get cx() {
@@ -444,7 +444,7 @@ export class PlantEngine {
     else {
       const d = this.scene.devs[s.index];
       if (!d.dev) return;
-      if (!INTO_LESSONS || newTab || (this.opening.t0 > 0.6 && this.place.dev === s.index)) this.on.open(`/read/${d.dev}`, newTab);
+      if (!INTO_READINGS || newTab || (this.opening.t0 > 0.6 && this.place.dev === s.index)) this.on.open(`/read/${d.dev}`, newTab);
       else this.flyTo(this.viewOf(s));
     }
   }

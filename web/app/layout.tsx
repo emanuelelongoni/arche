@@ -5,7 +5,7 @@ import "../../design/tokens.css";
 import "../../design/base.css";
 import "katex/dist/katex.min.css";
 import "./globals.css";
-import "./lesson.css";
+import "./reading.css";
 import "./study.css";
 import { Study } from "../components/study/Study";
 

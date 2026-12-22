@@ -18,12 +18,13 @@ const DRAW: Record<string, ReactNode> = {
   undo: <path d="M8 5L4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11h-3" />,
   redo: <path d="M16 5l4 4-4 4M20 9H10a5.5 5.5 0 0 0 0 11h3" />,
   done: <path d="M5 12.5l4.5 4.5L19 7.5" />,
+  clear: <path d="M5 7h14M9.5 7V4.5h5V7M7 7l.9 12.5h8.2L17 7M10.3 10.5v5.5M13.7 10.5v5.5" />,
   desk: <path d="M3 9h18M5 9v10M19 9v10M13 9v5h6M7 9V6h6v3" />,
 };
 const NAME: Record<Tool, string> = {
   pen: "Pencil",
   marker: "Highlighter",
-  eraser: "Eraser",
+  eraser: "Eraser, for ink and for things",
   hand: "Move about",
   text: "Type a note",
   board: "Place a whiteboard",
@@ -37,7 +38,7 @@ const Icon = ({ name }: { name: string }) => (
 );
 
 /** The pencil case. Closed it is one button in the corner. */
-export function Tools({ board, undo, redo, written, ink }: { board?: boolean; undo?: () => void; redo?: () => void; written: boolean; ink: Ink }) {
+export function Tools({ board, undo, redo, clear, written, ink }: { board?: boolean; clear: () => void; undo?: () => void; redo?: () => void; written: boolean; ink: Ink }) {
   const { on, tool } = useTools();
   if (!on && !board)
     return (
@@ -69,6 +70,9 @@ export function Tools({ board, undo, redo, written, ink }: { board?: boolean; un
         </button>
         <button type="button" disabled={!redo} onClick={redo} aria-label="Redo" title="Redo">
           <Icon name="redo" />
+        </button>
+        <button type="button" disabled={!written} onClick={clear} aria-label={board ? "Clear this whiteboard" : "Clear this page of what you put on it"} title={board ? "Clear the whiteboard" : "Clear the page"}>
+          <Icon name="clear" />
         </button>
       </span>
       {!board && (

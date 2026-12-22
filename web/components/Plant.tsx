@@ -34,7 +34,7 @@ function fromQuery(e: PlantEngine, search: string): { view: View; focus: Spot | 
   if (at) {
     const dev = e.scene.devs.findIndex((d) => d.dev === at);
     if (dev >= 0) return { view: e.viewOf({ type: "dev", index: dev }), focus: { type: "dev", index: dev } };
-    // An atom is not on the tree itself: the way back from it leads to the first lesson that has it.
+    // An atom is not on the tree itself: the way back from it leads to the first reading that has it.
     const leaf = e.scene.leaves.find((l) => l.id === at);
     if (leaf) return { view: e.viewOf({ type: "dev", index: leaf.dev }), focus: { type: "dev", index: leaf.dev } };
   }
@@ -216,7 +216,7 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
       </Header>
 
       <div className="plant__stage" data-ready={ready}>
-        <canvas ref={canvas} tabIndex={0} role="application" aria-roledescription="plant" aria-label="A garden of trees, one for each subject, with inquiries and their lessons, and roots between the trees. Arrow keys move, Enter goes in, Escape goes out. The same content follows as a list." onKeyDown={keys} onBlur={() => engine.current?.setFocus(null)} />
+        <canvas ref={canvas} tabIndex={0} role="application" aria-roledescription="plant" aria-label="A garden of trees, one for each subject, with inquiries and their readings, and roots between the trees. Arrow keys move, Enter goes in, Escape goes out. The same content follows as a list." onKeyDown={keys} onBlur={() => engine.current?.setFocus(null)} />
         <div ref={words} className="plant__words" aria-hidden="true" />
       </div>
       <p className="sr" aria-live="polite">{spoken}</p>

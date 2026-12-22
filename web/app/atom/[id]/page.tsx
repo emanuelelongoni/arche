@@ -111,7 +111,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const devs = shownIn(id);
   const plans = [...gathered().values()].filter((d) => d.shows.includes(id));
   const inPlant = devs.length + plans.length > 0;
-  const lesson = from ? developments().get(from) : undefined;
+  const reading = from ? developments().get(from) : undefined;
   const places = entriesOf(id);
   const requires = [...new Map((a.requires ?? []).flatMap((r) => (r && hasAtom(r.atom) ? [[r.atom, r.reason] as const] : [])))];
   const parent = a.proves ?? a.refutes ?? a.solves;
@@ -120,7 +120,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
   const comparisons = near.proofs.flatMap((p) => incoming(p).comparisons).filter((c, i, all) => all.indexOf(c) === i);
   const problems = problemsOf(id);
   const uses = usesOf(id);
-  const back = lesson ? `/read/${lesson.id}#${id}` : inPlant ? `/?at=${id}` : "/";
+  const back = reading ? `/read/${reading.id}#${id}` : inPlant ? `/?at=${id}` : "/";
   const title = labelHtml(id);
   // Without a title of its own it is not given its first words twice.
   const bare = isUntitled(id);
@@ -138,11 +138,11 @@ export default async function AtomPage({ params, searchParams }: Props) {
     <>
       <Header home={inPlant ? `/?at=${id}` : "/"}>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href={back}>{lesson ? "Back to the lesson" : "Back to the tree"}</Link>
-          {lesson && (
+          <Link href={back}>{reading ? "Back to the reading" : "Back to the tree"}</Link>
+          {reading && (
             <>
               <i aria-hidden="true" className="crumbs__last" />
-              <Link href={back} className="crumbs__last" dangerouslySetInnerHTML={{ __html: inline(lesson.title) }} />
+              <Link href={back} className="crumbs__last" dangerouslySetInnerHTML={{ __html: inline(reading.title) }} />
             </>
           )}
         </nav>
@@ -249,7 +249,7 @@ export default async function AtomPage({ params, searchParams }: Props) {
         )}
         {(devs.length > 0 || plans.length > 0) && (
           <section className="folio__part">
-            <h2>Lessons that use it</h2>
+            <h2>Readings that use it</h2>
             <ul className="rows">
               {devs.map((d) => (
                 <li key={d.id}>

@@ -7,7 +7,7 @@ export interface Place {
   title: string;
   kind: string;
 }
-/** Finds a lesson, a theorem or any other place by its name. */
+/** Finds a reading, a theorem or any other place by its name. */
 export function Finder({ onPick, onClose }: { onPick: (p: Place) => void; onClose: () => void }) {
   const [q, setQ] = useState("");
   const [found, setFound] = useState<Place[]>([]);
@@ -25,7 +25,7 @@ export function Finder({ onPick, onClose }: { onPick: (p: Place) => void; onClos
   }, [q]);
   return (
     <div className="finder" data-study="" onKeyDown={(e) => e.key === "Escape" && (e.stopPropagation(), onClose())}>
-      <input ref={box} type="search" value={q} placeholder="A lesson, a theorem, a definition" aria-label="Find a place to link to" onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && found[0] && onPick(found[0])} />
+      <input ref={box} type="search" value={q} placeholder="A reading, a theorem, a definition" aria-label="Find a place to link to" onChange={(e) => setQ(e.target.value)} onKeyDown={(e) => e.key === "Enter" && found[0] && onPick(found[0])} />
       <ul>
         {found.map((p) => (
           <li key={p.href}>

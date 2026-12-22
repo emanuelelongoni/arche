@@ -359,7 +359,7 @@
   }
 }
 
-/* A theorem in a lesson: its name is the way to its page. */
+/* A theorem in a reading: its name is the way to its page. */
 .page .atom__open {
   display: inline-block;
   color: inherit;
@@ -629,30 +629,68 @@ body {
 }
 .card__acts {
   position: absolute;
-  right: -13px;
-  top: -13px;
-  opacity: 0;
-  transition: opacity var(--dur-fast);
+  right: -14px;
+  top: -14px;
 }
-.card:is(:hover, :focus-within) .card__acts {
-  opacity: 1;
+[data-writing="eraser"] .card,
+[data-writing="eraser"] .card * {
+  cursor: pointer;
 }
-@media (hover: none) {
-  [data-writing] .card__acts {
-    opacity: 1;
-  }
+[data-writing="eraser"] .card:hover {
+  opacity: 0.45;
+}
+.gone {
+  position: fixed;
+  z-index: 8;
+  left: 50%;
+  bottom: 84px;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  max-width: calc(100vw - 32px);
+  width: max-content;
+  margin: 0;
+  padding: 9px 18px 10px;
+  font-size: 16px;
+  background: var(--air-2);
+  border: var(--hairline) solid var(--rule-strong);
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 60px -34px rgba(33, 51, 40, 0.45);
+}
+.gone button {
+  margin-left: 14px;
+  padding: 6px 0;
+  border: 0;
+  border-bottom: 1.5px solid var(--moss);
+  background: none;
+  color: var(--canopy);
+  font: inherit;
+  cursor: pointer;
 }
 .card__acts button {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
+  position: relative;
+  width: 28px;
+  height: 28px;
   padding: 0;
   border: var(--hairline) solid var(--rule-strong);
   border-radius: 50%;
   background: var(--air-2);
-  color: var(--ink-3);
+  color: var(--ink-4);
   cursor: pointer;
+}
+/* A finger needs more room than the eye. */
+.card__acts button::after {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+.card:is(:hover, :focus-within) .card__acts button {
+  color: var(--ink);
+  border-color: var(--ink-4);
+}
+.card__acts button:hover {
+  background: var(--air-3);
 }
 
 /* Finding a place to link to. */
@@ -726,7 +764,8 @@ ul.finder {
 }
 .mathfield__ways button,
 .pad__acts button,
-.boards__acts button {
+.boards__acts button,
+.rows__let {
   padding: 2px 0;
   border: 0;
   border-bottom: 1.5px solid transparent;
@@ -1083,7 +1122,7 @@ ul.finder {
   fill: var(--canopy-tint);
 }
 @media (max-width: 999.98px) {
-  /* The contents button of a lesson stands in this corner. */
+  /* The contents button of a reading stands in this corner. */
   body:has(.way) .own {
     margin-right: 92px;
   }

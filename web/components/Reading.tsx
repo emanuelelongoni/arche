@@ -8,13 +8,13 @@ import { Html } from "./Html";
 import { Answer } from "./study/Answer";
 import { Live } from "./study/Live";
 
-/** An atom in the words of the lesson. Its kind is the link to the atom. */
-function Told({ id, kind, title, html, lesson }: { id: string; kind: string; title: string; html: string; lesson?: string }) {
+/** An atom in the words of the reading. Its kind is the link to the atom. */
+function Told({ id, kind, title, html, reading }: { id: string; kind: string; title: string; html: string; reading?: string }) {
   return (
     <section className="atom atom--told" id={id} data-kind={kind}>
       <p className="atom__head">
         {/* Its own page has everything known about it, and leads back here. */}
-        <a href={`/atom/${id}${lesson ? `?from=${lesson}` : ""}`} className="atom__open" data-leave="" title="Everything about it">
+        <a href={`/atom/${id}${reading ? `?from=${reading}` : ""}`} className="atom__open" data-leave="" title="Everything about it">
           <span className="atom__kind">{kindName(kind)}</span>
           {title && <span className="atom__title" dangerouslySetInnerHTML={{ __html: title }} />}
         </a>
@@ -49,7 +49,7 @@ function ProofMap({ view }: { view: ProofMapView }) {
   );
 }
 
-export function Lesson({ blocks, id }: { blocks: Block[]; id?: string }) {
+export function Reading({ blocks, id }: { blocks: Block[]; id?: string }) {
   return (
     <article>
       {blocks.map((b, i) => {
@@ -57,7 +57,7 @@ export function Lesson({ blocks, id }: { blocks: Block[]; id?: string }) {
           case "prose":
             return <Html key={i} className="prose" html={b.html} />;
           case "told":
-            return <Told key={i} {...b} lesson={id} />;
+            return <Told key={i} {...b} reading={id} />;
           case "pause":
             return (
               <section key={i} className="pause">

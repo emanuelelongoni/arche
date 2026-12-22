@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { titleOf } from "../../lib/study/space";
 import { blank, remove, save, useAll } from "../../lib/study/store";
 
-const KIND: [string, string][] = [["/read/", "Lesson"], ["/atom/", "Statement"], ["/inquiry/", "Inquiry"]];
+const KIND: [string, string][] = [["/read/", "Reading"], ["/atom/", "Statement"], ["/inquiry/", "Inquiry"]];
 
 /** In the header of every page: to keep the page, and the way to the desk. */
 export function Own() {

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { TRANSLATES, Translates, type TranslatesState } from "./Translates";
 import { PAIRS, Pairs, type PairsState } from "./Pairs";
 
-/** Things that compute, to be set in a lesson, on a page or on a whiteboard. Each keeps its own state. */
+/** Things that compute, to be set in a reading, on a page or on a whiteboard. Each keeps its own state. */
 export const OBJECTS: Record<string, { title: string; about: string; width: number; first: unknown; show: (state: unknown, set: (s: unknown) => void) => ReactNode }> = {
   pairs: {
     title: "Products of two subsets",

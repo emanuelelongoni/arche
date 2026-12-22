@@ -1,0 +1,27 @@
+id: ring.sets.row-example
+kind: example
+cluster: ordered-sets
+status: draft
+title: Finding a representative with one pivot
+gist: A pair of proportional real rows reduces to a single nonzero row followed by zero.
+body: |-
+  Take the real matrix $A=\begin{pmatrix}0&2&6\\0&1&3\end{pmatrix}$. In [[ring.sets.elimination]] the first column offers no pivot. The second offers two. Swap the rows to use the $1$ and subtract twice the new first row from the second. The calculation is
+  $$\begin{pmatrix}0&2&6\\0&1&3\end{pmatrix}\longrightarrow
+  \begin{pmatrix}0&1&3\\0&2&6\end{pmatrix}\longrightarrow
+  \begin{pmatrix}0&1&3\\0&0&0\end{pmatrix}.$$
+  The last matrix is reduced. Had we used the $2$ instead, dividing the first row by two and subtracting it from the second would have produced the same matrix. Both paths must agree by [[ring.sets.row-representatives]].
+requires:
+- atom: ring.sets.elimination
+  capability: apply
+  reason: Choose the leftmost available pivot and clear its column.
+- atom: ring.sets.row-representatives
+  capability: apply
+  reason: Explain why choosing the other available pivot cannot change the output.
+source:
+  path: library/evidence/representatives.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/Representatives.lean
+  declaration: Arche.Representatives.twoPivots
+  scope: Compute the row differences and normalisation along the two paths on real triples.

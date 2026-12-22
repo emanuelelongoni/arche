@@ -2,9 +2,9 @@ id: lin.pivot.reduced
 kind: definition
 cluster: pivots
 status: draft
-body: For a finite rectangular matrix over a field, every row is zero or starts with a pivot 1 after
-  initial zeros. Its column is zero elsewhere and every higher row has already started in a strictly
-  earlier column. These are the reduced row echelon conditions. A column without a pivot is free.
+body: For a finite rectangular matrix over a field, every row [[lin.pivot.rows]] is zero or starts with a pivot
+  1 after initial zeros. Its column is zero elsewhere and every higher row has already started in a strictly earlier
+  column. These are the reduced row echelon conditions. A column without a pivot is free.
 source:
   path: library/sources/L.p377-380.unique.json
   part: reduced
@@ -14,3 +14,5 @@ requires:
 - atom: lin.pivot.rows
   capability: read
   reason: Read the entries, rows and distinct row positions over a field.
+title: Reduced row echelon form
+gist: Each nonzero row has an isolated leading one, and successive leading ones move strictly to the right.

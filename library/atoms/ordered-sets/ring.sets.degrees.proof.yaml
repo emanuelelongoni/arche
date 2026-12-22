@@ -1,0 +1,73 @@
+id: ring.sets.degrees.proof
+kind: proof
+cluster: ordered-sets
+status: draft
+title: Picking the power indexed by the degree
+gist: A finite degree selects one power of the variable, and degree minus infinity selects zero.
+body: |-
+  *The idea*
+
+  The degree forgets every coefficient except the position of the last nonzero one. To represent the class we can put a single one in that position. The zero polynomial needs its own representative because it has no such position.
+
+  *The argument*
+
+  *Step 1.* Equality of degrees is an equivalence relation. This is the kernel relation of the degree map [[grp.order.kernel-of-a-map]]. Reflexivity, symmetry and transitivity in [[grp.order.equivalence-relation]] all follow from the corresponding laws of equality, also for the value $-\infty$.
+
+  *Step 2.* Only zero can represent the class of zero. Every nonzero polynomial has a term of highest exponent [[ring.content.polynomials]], so its degree is a natural number. The value $-\infty$ occurs only at $0\in T$.
+
+  *Step 3.* Every finite degree class has exactly one member in $T$. If $\deg f=n$, the coefficient of $X^n$ in $X^n$ is $1$ and all higher coefficients vanish, so $X^n\sim f$. Any other power $X^m$ in the class would satisfy $m=\deg X^m=n$. This includes $n=0$, where the representative is $1$. Together with the zero class this is precisely the transversal test [[grp.order.transversal]]. $\blacksquare$
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Check the three relation properties before speaking of classes.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Compute the highest exponent for each proposed monomial.
+- atom: grp.order.transversal
+  capability: read
+  reason: Conclude from existence and uniqueness in every class.
+- atom: grp.order.kernel-of-a-map
+  capability: apply
+  reason: Recognise equality of degrees as the equivalence induced by a function.
+source:
+  path: library/evidence/representatives.md
+  original: true
+references: []
+proves: ring.sets.degrees
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the relation
+  output: Equality of degrees is an equivalence relation.
+- id: s2
+  title: Isolate zero
+  output: Only zero can represent the class of zero.
+  after:
+  - s1
+- id: s3
+  title: Choose a power
+  output: Every finite degree class has exactly one member in $T$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The polynomials are over the real field.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The relation compares degrees with the separate value minus infinity at zero.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/Representatives.lean
+  declaration: Arche.Representatives.degreeClasses
+  scope: Use WithBot degree, separate zero and choose X raised to natDegree for a nonzero polynomial.
+annotations:
+  quoted:
+  - ring.poly.degree for the convention at zero.

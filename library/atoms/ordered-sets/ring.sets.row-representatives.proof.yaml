@@ -1,0 +1,71 @@
+id: ring.sets.row-representatives.proof
+kind: proof
+cluster: ordered-sets
+status: draft
+title: Comparing two outcomes of elimination
+gist: Two reduced matrices in one class express each other’s rows as linear combinations and therefore coincide.
+body: |-
+  *The idea*
+
+  Elimination supplies a candidate. To compare it with a second candidate, there is no need to compare their pivot choices. Instead, use the invertible change between the two outputs in both directions. That gives exactly the two systems of coefficients required by row-space uniqueness.
+
+  *The argument*
+
+  *Step 1.* The class of $A$ contains a reduced matrix $B$. The field and finite shape hypotheses permit [[ring.sets.elimination]], giving $A\sim B$ with $B$ reduced.
+
+  *Step 2.* Any reduced matrix $C$ in that class has the same row space as $B$. From $A\sim C$ and $A\sim B$, symmetry and transitivity of [[ring.sets.row-equivalence]] give both $C\sim B$ and $B\sim C$. Hence $PC=B$ and $QB=C$ for some multipliers $P,Q$. These are exactly the two systems in [[lin.pivot.space]].
+
+  *Step 3.* The reduced representative is unique. Both arrays have the given shape over $K$ and are reduced. With the common row space just proved, [[lin.pivot.unique]] gives $C=B$ entry by entry. $\blacksquare$
+requires:
+- atom: ring.sets.elimination
+  capability: apply
+  reason: Produce the first reduced representative.
+- atom: ring.sets.row-equivalence
+  capability: apply
+  reason: Relate the reduced outputs in each direction.
+- atom: lin.pivot.space
+  capability: read
+  reason: Interpret the multipliers as mutual row combinations.
+- atom: lin.pivot.unique
+  capability: apply
+  reason: Conclude equality from reducedness and the common row space.
+source:
+  path: library/evidence/representatives.md
+  original: true
+references: []
+proves: ring.sets.row-representatives
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Obtain a member
+  output: The class of $A$ contains a reduced matrix $B$.
+- id: s2
+  title: Obtain both systems
+  output: Any reduced matrix $C$ in that class has the same row space as $B$.
+  after:
+  - s1
+- id: s3
+  title: Force equality
+  output: The reduced representative is unique.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The matrices have a common finite shape over a field.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The comparison is within one row-equivalence class.
+  used_in:
+  - s2
+- hypothesis: Both candidates are reduced.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/RowRepresentatives.lean
+  declaration: Arche.RowRepresentatives.representatives
+  scope: Apply existence and use inverse and forward multipliers as the two inputs to Pivots.uniqueForm.

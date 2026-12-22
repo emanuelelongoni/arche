@@ -1,0 +1,69 @@
+id: ring.sets.elimination.proof
+kind: proof
+cluster: ordered-sets
+status: draft
+title: Building one isolated pivot at a time
+gist: Clearing a new pivot column can preserve every pivot already isolated.
+body: |-
+  *The idea*
+
+  Work from the top down. A later change may have to alter an earlier row to clear the new column above its pivot. The safe row to add has zeros in all the old pivot columns. Choosing the leftmost available entry ensures this and also keeps the pivots in increasing order.
+
+  *The argument*
+
+  *Step 1.* The next pivot can be placed strictly to the right of all earlier pivots. Suppose the first $k$ rows have isolated leading ones in increasing columns and the remaining rows vanish through the last such column. Initially $k=0$ and there is no restriction. If the remaining rows are all zero, the matrix already satisfies [[lin.pivot.reduced]]. Otherwise take the leftmost column $j$ having a nonzero entry among them. Swap a row with such an entry into place $p=k+1$. The swap is its own inverse, and leaves the first $k$ rows fixed.
+
+  *Step 2.* An invertible row operation makes column $j$ the unit column at $p$. Call the rows after the swap $S_i$ and put $a=S_{pj}\ne0$. With $c_p=a^{-1}-1$ and $c_i=-S_{ij}/a$ for $i\ne p$, set $$B_i=S_i+c_iS_p.$$ This is left multiplication by the matrix of the row combinations [[lin.pivot.product]]. Now $B_p=a^{-1}S_p$, and $B_{ij}=S_{ij}-(S_{ij}/a)a=0$ for $i\ne p$. The inverse is $S_i=B_i-ac_iB_p$, again a left multiplier. Substituting either rule into the other returns every row, giving invertibility [[lin.pivot.invertible]].
+
+  *Step 3.* One more row is finished, with all earlier pivots unchanged. The row $S_p$ is zero to the left of $j$, so adding multiples of it changes no earlier column. The rows below $p$ now vanish through $j$. This restores the starting conditions with $k+1$ rows. There are only $m$ rows, so the procedure ends in reduced form. If either dimension is zero there was nothing to clear. The successive invertible changes compose by [[ring.sets.row-equivalence]]. $\blacksquare$
+requires:
+- atom: lin.pivot.reduced
+  capability: read
+  reason: Test the initial stopping case and the final pivot pattern.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Represent simultaneous row changes by one left multiplier.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Check the two-sided inverse furnished by the recovery formula.
+- atom: ring.sets.row-equivalence
+  capability: apply
+  reason: Combine the changes into one row equivalence.
+source:
+  path: library/evidence/representatives.md
+  original: true
+references: []
+proves: ring.sets.elimination
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Locate the next column
+  output: The next pivot can be placed strictly to the right of all earlier pivots.
+- id: s2
+  title: Normalise and clear
+  output: An invertible row operation makes column $j$ the unit column at $p$.
+  after:
+  - s1
+- id: s3
+  title: Preserve the earlier columns
+  output: One more row is finished, with all earlier pivots unchanged.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The matrix has finitely many rows and columns.
+  used_in:
+  - s1
+  - s3
+- hypothesis: Entries are in a field.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RowRepresentatives.lean
+  declaration: Arche.RowRepresentatives.existence
+  scope: Induct on remaining rows, choose the least available column, swap and apply the invertible simultaneous
+    update.

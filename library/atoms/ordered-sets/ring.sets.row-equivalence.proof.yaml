@@ -1,0 +1,63 @@
+id: ring.sets.row-equivalence.proof
+kind: proof
+cluster: ordered-sets
+status: draft
+title: The three multipliers for row equivalence
+gist: The identity, an inverse and an ordered product give the three equivalence laws.
+body: |-
+  *The idea*
+
+  A multiplier records how to pass from the first matrix to the second. The three tests ask for a way to stay put, to undo a change and to perform two changes in succession. Writing the two changes out fixes the order of the product.
+
+  *The argument*
+
+  *Step 1.* $A\sim A$. The identity of size $m$ is its own inverse [[lin.pivot.invertible]] and $I_m A=A$.
+
+  *Step 2.* $A\sim B$ implies $B\sim A$. If $B=PA$ with $P$ invertible, then $P^{-1}B=(P^{-1}P)A=A$. The multiplier $P^{-1}$ has inverse $P$.
+
+  *Step 3.* $A\sim B$ and $B\sim C$ imply $A\sim C$. If $B=PA$ and $C=QB$, then $C=Q(PA)=(QP)A$. Both $(QP)(P^{-1}Q^{-1})$ and $(P^{-1}Q^{-1})(QP)$ equal $I_m$, so the product is allowed. These are all three laws of [[grp.order.equivalence-relation]]. $\blacksquare$
+requires:
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Use both inverse identities to reverse a change and invert a composite.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Identify the three implications as the full equivalence test.
+source:
+  path: library/evidence/representatives.md
+  original: true
+references: []
+proves: ring.sets.row-equivalence
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Stay put
+  output: $A\sim A$.
+- id: s2
+  title: Undo the change
+  output: $A\sim B$ implies $B\sim A$.
+- id: s3
+  title: Compose changes
+  output: $A\sim B$ and $B\sim C$ imply $A\sim C$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: All matrices have the same finite shape over a field.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The left multipliers are invertible.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/RowRepresentatives.lean
+  declaration: Arche.RowRepresentatives.equivalence
+  scope: Use the unit, inverse and product in the group of square matrix units.

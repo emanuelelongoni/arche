@@ -1,0 +1,20 @@
+id: ring.sets.sum-classes
+kind: refuted-claim
+cluster: ordered-sets
+status: draft
+title: Projecting a sum class onto its first coordinate
+gist: The proposed projection reads the first entry of a pair of integers after pairs with equal sums are identified.
+body: False claim. On $\mathbb Z^2$ put $(a,b)\sim(c,d)$ when $a+b=c+d$. This is the kernel relation of the sum
+  map [[grp.order.kernel-of-a-map]]. The prescription $F([(a,b)])=a$ defines a function from the set of classes
+  to $\mathbb Z$ in the sense of [[grp.order.well-defined-map]].
+requires:
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: Read the assertion that the first coordinate descends to classes of pairs with equal sum.
+- atom: grp.order.kernel-of-a-map
+  capability: apply
+  reason: Recognise equality of coordinate sums as the equivalence induced by a function.
+source:
+  path: library/evidence/representatives.md
+  original: true
+references: []

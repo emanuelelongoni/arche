@@ -183,12 +183,43 @@ theorem evenQuotient :
   obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective e
   exact even ⟨x,(modZero _ _).mp he⟩
 
+def inherited {R : Type*} [Ring R] (J : Ideal R) : Prop :=
+  ∃ s : Ring J, ∀ x y : J, ((s.add x y : J) : R) = x.val + y.val ∧
+    ((s.mul x y : J) : R) = x.val * y.val
+
+theorem internalCriterion {R : Type*} [Ring R] (J : Ideal R) :
+    inherited J ↔ ∃ e, internalUnit J e := by
+  constructor
+  · rintro ⟨s,hs⟩
+    let : Ring J := s
+    refine ⟨(1 : J).val, (1 : J).property, ?_⟩
+    intro x hx
+    let y : J := ⟨x,hx⟩
+    exact ⟨(hs 1 y).2.symm.trans (congrArg Subtype.val (one_mul y)),
+      (hs y 1).2.symm.trans (congrArg Subtype.val (mul_one y))⟩
+  · rintro ⟨e,he,h⟩
+    let : One J := ⟨⟨e,he⟩⟩
+    let : Mul J := ⟨fun x y => ⟨x.val * y.val,J.mul_mem_left _ y.property⟩⟩
+    refine ⟨Ring.ofMinimalAxioms (R := J) add_assoc zero_add neg_add_cancel ?_ ?_ ?_ ?_ ?_,
+      fun x y => ⟨rfl,rfl⟩⟩
+    · exact fun x y z => Subtype.ext (mul_assoc x.val y.val z.val)
+    · exact fun x => Subtype.ext (h x.val x.property).1
+    · exact fun x => Subtype.ext (h x.val x.property).2
+    · exact fun x y z => Subtype.ext (mul_add x.val y.val z.val)
+    · exact fun x y z => Subtype.ext (add_mul x.val y.val z.val)
+
+theorem evenProper : Ideal.span {(2 : ℤ)} ≠ ⊤ := by
+  rw [Ideal.ne_top_iff_one,Ideal.mem_span_singleton]
+  decide
+
 theorem identityCases {R : Type*} [Ring R] {I J : Ideal R} [I.IsTwoSided] [J.IsTwoSided]
     (h : I ≤ J) (hj : J ≠ ⊤) :
     (1 : R ⧸ I) ∉ quotientIdeal h ∧
     (∀ x, x ∈ quotientIdeal (le_refl I) ↔ x = 0) ∧
+    (inherited (quotientIdeal h) ↔ ∃ e, internalUnit (quotientIdeal h) e) ∧
+    Ideal.span {(2 : ℤ)} ≠ ⊤ ∧ Ideal.span {(3 : ZMod 6)} ≠ ⊤ ∧
     (¬∃ e, internalUnit (quotientIdeal (bot_le : (⊥ : Ideal ℤ) ≤ Ideal.span {2})) e) ∧
     internalUnit (quotientIdeal (bot_le : (⊥ : Ideal (ZMod 6)) ≤ Ideal.span {3})) (mk ⊥ 3) :=
-  ⟨proper h hj, equalCase I, evenQuotient, sixQuotient.2.2⟩
+  ⟨proper h hj, equalCase I, internalCriterion _, evenProper, six.1, evenQuotient, sixQuotient.2.2⟩
 
 end Arche.Rings.IsomorphismFamily

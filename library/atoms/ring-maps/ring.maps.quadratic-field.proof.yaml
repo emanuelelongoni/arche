@@ -67,14 +67,14 @@ hypotheses:
   used_in:
   - powers
   - divide
+  - field
 - hypothesis: Only evaluations with nonzero denominator are allowed.
   used_in:
   - divide
-  - field
 lean:
   path: lean/Arche/Lessons/Rings/QuadraticEvaluation.lean
   declaration: Arche.Rings.QuadraticEvaluation.quadraticField
   scope: powers and polynomialValue use the parity of the exponents. normIdentity, normNe, inverse and rationalize
     handle denominators. normalForm proves both containments and fieldOfPairs checks closure. generated identifies
-    the generated field using IntermediateField.mem_adjoin_simple_iff.
+    the generated field by containment both ways using IntermediateField.adjoin_le_iff.
 proves: ring.maps.quadratic-field

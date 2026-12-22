@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Only a two-sided internal identity can be missing. The ideal property in [[ring.maps.quotient-ideal]] gives the additive subgroup and closure under products. Associativity and distributivity hold because the operations are inherited. By [[ring.divisors.ring]], an identity completes the ring laws. If $J=I$, all representatives lie in $I$, so there is just the zero class and it fixes itself under multiplication.
 
-  *Step 3.* An internal identity can exist or fail to exist. With $I=0$ we can identify each class with its unique representative. In $\mathbb Z/6\mathbb Z$, the ideal $\{0,3\}$ has identity $3$ by [[ring.maps.false-no-identity.witness]]. In $\mathbb Z$, the proper ideal $2\mathbb Z$ would require an even integer $e$ with
+  *Step 3.* An internal identity can exist or fail to exist. With $I=0$ we can identify each class with its unique representative. In $\mathbb Z/6\mathbb Z$, the ideal $\{0,3\}$ has identity $3$ by [[ring.maps.false-no-identity.witness]]. In $\mathbb Z$, the ideal $2\mathbb Z$ is proper since it omits $1$. An identity would require an even integer $e$ with
   $$2e=2.$$
   This forces $e=1$, which is not even. Thus the even integers under their inherited operations have no identity. $\blacksquare$
 source:
@@ -50,14 +50,11 @@ steps:
 - id: examples
   title: Compare the two outcomes
   output: An internal identity can exist or fail to exist.
-  after:
-  - internal
 hypotheses:
 - hypothesis: I and J are two-sided ideals of a ring with identity.
   used_in:
   - ambient
   - internal
-  - examples
 - hypothesis: I is contained in J.
   used_in:
   - ambient
@@ -65,11 +62,10 @@ hypotheses:
 - hypothesis: J is proper.
   used_in:
   - ambient
-  - examples
 lean:
   path: lean/Arche/Lessons/Rings/IsomorphismFamily.lean
   declaration: Arche.Rings.IsomorphismFamily.identityCases
   scope: proper excludes the ambient identity. equalCase identifies all classes in the equal case. sixQuotient
-    and evenQuotient check both internal possibilities via modZero. The remaining inherited laws use the two-sided
-    ideal structure in idealClasses.
+    and evenQuotient check both internal possibilities via modZero. internalCriterion builds the ring with the inherited operations via
+    Ring.ofMinimalAxioms. evenProper checks properness of the even ideal.
 proves: ring.maps.quotient-identities

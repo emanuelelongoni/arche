@@ -20,9 +20,11 @@ body: |-
   $$p(1-w)=\overline{p(1+w)}=\overline0=0.$$
   The two roots are distinct because $w\ne0$.
 
-  *Step 3.* The kernel of $\epsilon$ is $(f)$. By the factor theorem each of the two linear factors divides any $p$ vanishing at $1+w$. Their difference is a nonzero constant, so they are coprime in $\mathbb C[X]$ and their product divides $p$. That product is
+  *Step 3.* The kernel of $\epsilon$ is $(f)$. For a polynomial $p$ vanishing at $1+w$, [[geo.vanish.factor]] gives $p=(X-(1+w))h$ in $\mathbb C[X]$. At the conjugate root this becomes
+  $$0=p(1-w)=-2w\,h(1-w).$$
+  Because $w^2=-5$, the factor $-2w$ is nonzero. Thus $h(1-w)=0$ and [[geo.vanish.factor]] gives $X-(1-w)\mid h$. Consequently $p$ is divisible by
   $$(X-(1+w))(X-(1-w))=(X-1)^2-w^2=X^2-2X+6=f.$$
-  For divisibility in $\mathbb Q[X]$, divide $p$ by the monic $f$ there using [[fld.choices.rules]]. The quotient and remainder are also a division in $\mathbb C[X]$, where the remainder is zero. Uniqueness forces the rational remainder to be zero. Conversely, every multiple of $f$ vanishes at $1+w$, so the kernel consists exactly of the multiples of $f$.
+  Divide $p$ by the monic $f$ in $\mathbb Q[X]$ using [[fld.choices.rules]]. The quotient and remainder still give a division in $\mathbb C[X]$. Any two remainders differ by a multiple of $f$. A nonzero such multiple has degree at least $2$, while a difference of remainders has degree below $2$ if nonzero. Hence the remainders agree. Complex divisibility gives remainder zero, so the rational remainder is zero as well. Conversely, every multiple of $f$ vanishes at $1+w$, so the kernel consists exactly of the multiples of $f$.
 
   *Step 4.* The class map $p+(f)\mapsto p(1+w)$ is an isomorphism onto $\mathbb Q(w)$. By [[ring.forced.image]] the induced homomorphism is injective because we quotient by the entire kernel. Its range is the full field by surjectivity of evaluation, proving the claimed isomorphism. $\blacksquare$
 source:
@@ -30,12 +32,15 @@ source:
   original: true
 references: []
 requires:
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Extract a linear factor at the first root and a second one from the remaining polynomial.
 - atom: ring.maps.quadratic-field
   capability: apply
   reason: Give each target element a rational linear representative in w.
 - atom: fld.choices.rules
   capability: apply
-  reason: Use the ring laws for evaluation and uniqueness of monic division.
+  reason: Use the ring laws for evaluation and division by the monic quadratic.
 - atom: ring.forced.image
   capability: apply
   reason: Identify the quotient by the computed kernel with the image of shifted evaluation.
@@ -81,7 +86,7 @@ lean:
   path: lean/Arche/Lessons/Rings/QuadraticEvaluation.lean
   declaration: Arche.Rings.QuadraticEvaluation.evaluation
   scope: shifted and onto construct the map and linear preimages. conjugateValue works by polynomial induction.
-    shiftedKer uses Polynomial.dvd_iff_isRoot, isCoprime_X_sub_C_of_isUnit_sub and Polynomial.map_dvd_map'
+    shiftedKer uses Polynomial.dvd_iff_isRoot, evaluation of the remaining factor and map_modByMonic
     to descend divisibility. RingHom.quotientKerEquivOfSurjective and Ideal.quotEquivOfEq give the induced
     isomorphism.
 proves: ring.maps.shifted-evaluation

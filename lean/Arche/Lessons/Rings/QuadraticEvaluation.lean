@@ -109,17 +109,19 @@ theorem normalForm (x : ℂ) : rationalValue x ↔ pair x := by
     exact ⟨C a + C b * X,1,by simp,by simp⟩
 
 theorem generated (x : ℂ) : x ∈ fieldOfPairs ↔ x ∈ IntermediateField.adjoin ℚ {w} := by
-  rw [IntermediateField.mem_adjoin_simple_iff]
-  constructor
-  · intro hx
-    obtain ⟨p,q,_,he⟩ := (normalForm x).mpr hx
-    exact ⟨p,q,he⟩
-  · rintro ⟨p,q,rfl⟩
-    exact fieldOfPairs.div_mem (polynomialValue p) (polynomialValue q)
+  let T := IntermediateField.adjoin ℚ ({w} : Set ℂ)
+  have hw : w ∈ T := IntermediateField.subset_adjoin ℚ _ (Set.mem_singleton w)
+  have rat (q : ℚ) : (q : ℂ) ∈ T := T.algebraMap_mem q
+  let S : IntermediateField ℚ ℂ := fieldOfPairs.toIntermediateField
+    (fun q => ⟨q,0,by simp⟩)
+  have le : T ≤ S := IntermediateField.adjoin_le_iff.mpr
+    (Set.singleton_subset_iff.mpr (show w ∈ fieldOfPairs from ⟨0,1,by simp⟩))
+  exact ⟨by rintro ⟨a,b,rfl⟩; exact T.add_mem (rat a) (T.mul_mem (rat b) hw),fun h => le h⟩
 
 theorem quadraticField : ∃ K : Subfield ℂ, ∀ x, (x ∈ K ↔ rationalValue x) ∧
-    (x ∈ K ↔ ∃ a b : ℚ, x = (a : ℂ) + b*w) :=
-  ⟨fieldOfPairs, fun x => ⟨(normalForm x).symm, Iff.rfl⟩⟩
+    (x ∈ K ↔ ∃ a b : ℚ, x = (a : ℂ) + b*w) ∧
+    (x ∈ K ↔ x ∈ IntermediateField.adjoin ℚ {w}) :=
+  ⟨fieldOfPairs, fun x => ⟨(normalForm x).symm, Iff.rfl, generated x⟩⟩
 
 def f : ℚ[X] := C 1 * X^2 + C (-2) * X + C 6
 
@@ -198,7 +200,16 @@ theorem shiftedKer : RingHom.ker shifted = Ideal.span {f} := by
   change shifted p = 0 ↔ _
   rw [← Subtype.val_inj]
   change value (1+w) p = 0 ↔ f ∣ p
-  rw [← Polynomial.map_dvd_map' (algebraMap ℚ ℂ), factorization]
+  have mon : f.Monic := by
+    unfold Monic leadingCoeff f
+    rw [natDegree_quadratic (by norm_num)]
+    simp [coeff_X_pow,coeff_mul_X]
+  have descent : f.map (algebraMap ℚ ℂ) ∣ p.map (algebraMap ℚ ℂ) ↔ f ∣ p := by
+    rw [← modByMonic_eq_zero_iff_dvd mon, ← modByMonic_eq_zero_iff_dvd (mon.map _),
+      ← map_modByMonic _ mon]
+    exact ⟨fun H => map_injective _ (algebraMap ℚ ℂ).injective (by rw [H, Polynomial.map_zero]),
+      fun H => by rw [H, Polynomial.map_zero]⟩
+  rw [← descent, factorization]
   have dvd (x : ℂ) : X - C x ∣ p.map (algebraMap ℚ ℂ) ↔ value x p = 0 := by
     rw [dvd_iff_isRoot, IsRoot.def, eval_map]
     rfl
@@ -210,7 +221,13 @@ theorem shiftedKer : RingHom.ker shifted = Ideal.span {f} := by
       have hw : w = 0 := by linear_combination he / 2
       have hs := square
       norm_num [hw] at hs
-    exact (isCoprime_X_sub_C_of_isUnit_sub ne.isUnit).mul_dvd ((dvd _).mpr hp) ((dvd _).mpr hc)
+    obtain ⟨q,hq⟩ := (dvd _).mpr hp
+    have hz : eval (1-w) (p.map (algebraMap ℚ ℂ)) = 0 := by rw [eval_map]; exact hc
+    rw [hq,eval_mul,eval_sub,eval_X,eval_C] at hz
+    have hqz : q.IsRoot (1-w) :=
+      (mul_eq_zero.mp hz).resolve_left (sub_ne_zero.mpr (Ne.symm (sub_ne_zero.mp ne)))
+    obtain ⟨r,hr⟩ := dvd_iff_isRoot.mpr hqz
+    exact ⟨r,by rw [hq,hr,mul_assoc]⟩
   · exact fun h => (dvd _).mp (dvd_of_mul_right_dvd h)
 
 theorem evaluation :

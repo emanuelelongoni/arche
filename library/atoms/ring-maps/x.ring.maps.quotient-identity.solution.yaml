@@ -40,8 +40,6 @@ steps:
 - id: examples
   title: Try identities inside the ideal
   output: The internal identity can exist or fail, and when $J=I$ the quotient is the zero ring.
-  after:
-  - ambient
 hypotheses:
 - hypothesis: I and J are two-sided ideals of a ring with identity.
   used_in:
@@ -54,10 +52,9 @@ hypotheses:
 - hypothesis: J is proper.
   used_in:
   - ambient
-  - examples
 lean:
   path: lean/Arche/Lessons/Rings/IsomorphismFamily.lean
   declaration: Arche.Rings.IsomorphismFamily.identityCases
-  scope: The ambient identity test, equal-ideal case and both examples are proved in identityCases. idealClasses
-    supplies the inherited ideal laws.
+  scope: The ambient identity test, equal-ideal case and both examples are proved in identityCases. internalCriterion constructs the
+    inherited ring from its identity, and evenProper excludes the unit from the even ideal.
 solves: x.ring.maps.quotient-identity

@@ -7,7 +7,7 @@ body: |-
   $$\bar f\colon R/K\longrightarrow S,\qquad r+K\longmapsto f(r)$$
   is a well-defined ring homomorphism. For the quotient by $\ker f$ the induced map has trivial kernel, is injective and has the same range as $f$. Restricting its target to $f(R)$ therefore gives $R/K\cong f(R)$.
 
-  For example, reduction of integers modulo $4$ has kernel $4\mathbb Z$. The induced map sends $7+4\mathbb Z$ and $3+4\mathbb Z$ to the same value because they were already the same class. The kernel test uses the value $0$, as the counterexample in [[ring.forced.fibre.witness]] illustrates.
+  For example, reduction of integers modulo $4$ has kernel $4\mathbb Z$. The induced map sends $7+4\mathbb Z$ and $3+4\mathbb Z$ to the same value because they were already the same class. The kernel test uses the value $0$ rather than $1$, as the counterexample in [[ring.forced.fibre.witness]] illustrates.
 source:
   path: library/sources/R.p073-076.maps.json
   part: image
@@ -32,4 +32,4 @@ gist: A ring map identifies the quotient by its kernel with its image.
 relations:
 - relation: illuminates
   target: ring.forced.fibre.witness
-  reason: The identity on the integers distinguishes the two fibres over zero and the identity.
+  reason: For the identity map on $\mathbb Z$, the fibre over $0$ differs from the fibre over $1$.

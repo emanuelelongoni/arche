@@ -13,7 +13,8 @@ body: |-
 
   *Step 1.* There is a ring map $p\colon R/I\to R/J$ with $p(r+I)=r+J$. If $r+I=s+I$ then $r-s\in I\subseteq J$, so $r+J=s+J$. Thus the rule is independent of representatives. It preserves sums, products and the identity by the class laws in [[ring.forced.classeslaw]].
 
-  *Step 2.* The set $J/I$ is a two-sided ideal of $R/I$. By [[ring.maps.quotient-ideal]] the equality $p(r+I)=0$ holds exactly for $r\in J$. The classes satisfying that test form $\ker p=J/I$, which is a two-sided ideal by [[ring.forced.kernel]]. $\blacksquare$
+  *Step 2.* The set $J/I$ is a two-sided ideal of $R/I$. The zero class in $R/J$ is $J$ itself. Thus
+  $$p(r+I)=0\iff r+J=J\iff r\in J.$$ The classes satisfying that test form $\ker p=J/I$, which is a two-sided ideal by [[ring.forced.kernel]]. This identifies the ideal in [[ring.maps.quotient-ideal]]. $\blacksquare$
 source:
   path: library/evidence/isomorphism-family.md
   original: true
@@ -23,8 +24,8 @@ requires:
   capability: apply
   reason: Check independence of representatives and preservation of the ring laws.
 - atom: ring.maps.quotient-ideal
-  capability: apply
-  reason: Identify the class set as the zero fibre of reduction.
+  capability: recognise
+  reason: Recognise the description of the ideal of classes obtained from the reduction map.
 - atom: ring.forced.kernel
   capability: apply
   reason: Conclude that the zero fibre is a two-sided ideal.

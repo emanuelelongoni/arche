@@ -1,0 +1,37 @@
+id: ring.seq.false-constant.witness
+kind: witness
+status: draft
+cluster: sequence-rings
+title: A nonconstant unit from a matrix
+gist: A single positive-degree coefficient distinguishes this unit from every constant.
+body: '*Step 1.* A linear matrix polynomial is a unit. Over two by two integer matrices take $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$
+  and a central variable x. By [[x.ring.seq.matrix-inverse.solution]], $I+Nx$ has the two-sided inverse
+  $I-Nx$.
+
+
+  *Step 2.* This unit is not constant. Its coefficient in degree one has upper right entry 1, whereas
+  every constant has zero in that position. $\blacksquare$'
+requires:
+- atom: x.ring.seq.matrix-inverse.solution
+  capability: apply
+  reason: Use both multiplication orders to certify the unit in the matrix polynomial ring.
+references: []
+source:
+  path: library/evidence/formal-series.md
+  original: true
+  first: 22
+  last: 22
+refutes: ring.seq.false-constant
+steps:
+- id: unit
+  title: Invertibility
+  output: I+Nx is a unit.
+- id: degree
+  title: Distinguishing coefficient
+  output: The unit differs from every constant.
+  after:
+  - unit
+lean:
+  path: lean/Arche/Lessons/Rings/FormalSeries.lean
+  declaration: Arche.FormalSeries.nonconstantUnit
+  scope: The two product identities build a unit and the coefficient at index one excludes every constant.

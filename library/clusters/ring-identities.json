@@ -1,21 +1,197 @@
 {
   "id": "ring.identities",
-  "scope": "One-sided and two-sided multiplicative identities, characteristic and powers in associative rings. M004 covers the unique left identity problem and its disputed answer. M037 owns the chapter and the wider conventions.",
+  "scope": "Ring axioms, signed multiplication, one-sided and two-sided identities, characteristic and powers.",
   "blueprint": "library/evidence/unique-left-identity.md",
   "anchors": [
-    {"id": "ring.one-sided-identity", "gist": "Read both laws in a ring where a unit is allowed but never assumed."},
-    {"id": "x.ring.unique-left-identity", "gist": "Find the missing law without assuming a unit."},
-    {"id": "x.ring.unique-left-identity.solution", "gist": "Try a difference whose product with every element vanishes. Use uniqueness last."},
-    {"id": "ring.left-identity.false-test", "gist": "Check the sign in the proposed identity."},
-    {"id": "ring.left-identity.false-test.witness", "gist": "Test just one integer."},
-    {"id": "ring.left-identity.false-inference", "gist": "Is the final equality forced even if the earlier line holds?"},
-    {"id": "ring.left-identity.false-inference.witness", "gist": "Change the arithmetic to residues modulo two."},
-    {"id": "x.ring.unique-left-identity.repair", "gist": "Correct the candidate and the conclusion separately."},
-    {"id": "ring.characteristic", "gist": "The first positive number of copies of one that add to zero also annihilates every element."},
-    {"id": "ring.characteristic.divisibility", "gist": "The multiples of the characteristic describe every integer that kills one."},
-    {"id": "ring.characteristic.finite", "gist": "A finite additive group forces a return to zero among the multiples of one."},
-    {"id": "ring.characteristic.domain", "gist": "A positive composite characteristic would create two nonzero factors with zero product."},
-    {"id": "ring.characteristic.prime-power", "gist": "Repeated application of the pth power map preserves sums in characteristic p."}
+    {
+      "id": "ring.one-sided-identity",
+      "gist": "Read both laws in a ring where a unit is allowed but never assumed."
+    },
+    {
+      "id": "x.ring.unique-left-identity",
+      "gist": "Find the missing law without assuming a unit."
+    },
+    {
+      "id": "x.ring.unique-left-identity.solution",
+      "gist": "Try a difference whose product with every element vanishes. Use uniqueness last."
+    },
+    {
+      "id": "ring.left-identity.false-test",
+      "gist": "Check the sign in the proposed identity."
+    },
+    {
+      "id": "ring.left-identity.false-test.witness",
+      "gist": "Test just one integer."
+    },
+    {
+      "id": "ring.left-identity.false-inference",
+      "gist": "Is the final equality forced even if the earlier line holds?"
+    },
+    {
+      "id": "ring.left-identity.false-inference.witness",
+      "gist": "Change the arithmetic to residues modulo two."
+    },
+    {
+      "id": "x.ring.unique-left-identity.repair",
+      "gist": "Correct the candidate and the conclusion separately."
+    },
+    {
+      "id": "ring.commutative",
+      "gist": "Commutativity of addition is automatic, whereas commutativity of multiplication is an extra condition."
+    },
+    {
+      "id": "ring.equal-columns.right-identities.proof",
+      "gist": "A candidate on the right scales both entries of the common column by the same number."
+    },
+    {
+      "id": "ring.equal-columns.right-identities",
+      "gist": "One linear equation describes a whole line of right identities."
+    },
+    {
+      "id": "ring.equal-columns",
+      "gist": "Multiplying on the right scales both copies of a column by the sum of two entries."
+    },
+    {
+      "id": "ring.even-integers",
+      "gist": "Closure under ring operations need not supply an identity."
+    },
+    {
+      "id": "ring.isolated-entry",
+      "gist": "Allowing only the upper right entry to vary produces an additive copy of the real line inside three by three matrices."
+    },
+    {
+      "id": "ring.multiples-and-powers",
+      "gist": "A zero count gives the neutral element of the operation being repeated."
+    },
+    {
+      "id": "ring.product-of-multiples.proof",
+      "gist": "Each fixed factor makes multiplication additive in the other variable."
+    },
+    {
+      "id": "ring.product-of-multiples",
+      "gist": "The two integer coefficients combine without reversing the ring factors."
+    },
+    {
+      "id": "ring.zero-second-row",
+      "gist": "The first entry of the left matrix determines how its product scales the entire top row of the right matrix."
+    },
+    {
+      "id": "x.ring.cancel-summand.solution",
+      "gist": "The unknowns reappear after regrouping with the inverse."
+    },
+    {
+      "id": "x.ring.cancel-summand",
+      "gist": "What can be recovered when the same element has been added on the right?"
+    },
+    {
+      "id": "x.ring.double-negative.solution",
+      "gist": "An inverse can be recognised by the sum that it makes zero."
+    },
+    {
+      "id": "x.ring.double-negative",
+      "gist": "Trace what happens when the negative operation is iterated."
+    },
+    {
+      "id": "x.ring.equal-columns.solution",
+      "gist": "The same candidate would have to reproduce two different coordinate vectors."
+    },
+    {
+      "id": "x.ring.equal-columns",
+      "gist": "Test whether a fixed matrix can preserve every member of an equal-column family."
+    },
+    {
+      "id": "x.ring.one-minus.solution",
+      "gist": "A proposed negative is determined by the sum it makes with the original product."
+    },
+    {
+      "id": "x.ring.one-minus",
+      "gist": "Compare the effects of changing the sign of either input to multiplication."
+    },
+    {
+      "id": "x.ring.opposite-identities.solution",
+      "gist": "Multiplying the left candidate by the right one lets each identity law determine the same product."
+    },
+    {
+      "id": "x.ring.opposite-identities",
+      "gist": "Test how two neutral elements acting from different sides constrain each other."
+    },
+    {
+      "id": "x.ring.right-unit-left-inverses.solution",
+      "gist": "Testing the discrepancy in the missing identity law makes associativity decisive."
+    },
+    {
+      "id": "x.ring.right-unit-left-inverses",
+      "gist": "Determine how a right identity interacts with a supply of left inverses."
+    },
+    {
+      "id": "x.ring.self-negative.solution",
+      "gist": "There are just two possible inputs to the inverse operation."
+    },
+    {
+      "id": "x.ring.self-negative",
+      "gist": "Search for an example in which additive inversion fixes the whole ring."
+    },
+    {
+      "id": "x.ring.two-minuses.solution",
+      "gist": "Keeping the second negative factor fixed reveals a zero sum."
+    },
+    {
+      "id": "x.ring.two-minuses",
+      "gist": "Track the sign when both inputs to a product are changed."
+    },
+    {
+      "id": "x.ring.zero-multiplication.solution",
+      "gist": "One free entry gives nonzero matrices but no pair of entries contributes to a product."
+    },
+    {
+      "id": "x.ring.zero-multiplication",
+      "gist": "Can all products vanish when some elements survive?"
+    },
+    {
+      "id": "x.ring.zero-products.solution",
+      "gist": "Distributing over two copies of zero makes a summand available for cancellation."
+    },
+    {
+      "id": "x.ring.zero-products",
+      "gist": "Investigate the additive identity as a factor on either side."
+    },
+    {
+      "id": "x.ring.zero-second-row.solution",
+      "gist": "The first entry of the left factor controls the entire product."
+    },
+    {
+      "id": "x.ring.zero-second-row",
+      "gist": "Study which identity laws survive a restriction on the rows of a matrix."
+    },
+    {
+      "id": "ring.characteristic",
+      "gist": "The first positive number of copies of one that add to zero also annihilates every element."
+    },
+    {
+      "id": "ring.characteristic.divisibility",
+      "gist": "The multiples of the characteristic describe every integer that kills one."
+    },
+    {
+      "id": "ring.characteristic.finite",
+      "gist": "A finite additive group forces a return to zero among the multiples of one."
+    },
+    {
+      "id": "ring.characteristic.domain",
+      "gist": "A positive composite characteristic would create two nonzero factors with zero product."
+    },
+    {
+      "id": "ring.characteristic.prime-power",
+      "gist": "Repeated application of the pth power map preserves sums in characteristic p."
+    }
   ],
-  "inventory": {"proof": 9, "statement": 9, "example": 1, "definition": 2, "witness": 2, "refuted-claim": 2, "solution": 3, "problem": 2}
+  "inventory": {
+    "solution": 14,
+    "proof": 11,
+    "problem": 13,
+    "definition": 4,
+    "witness": 2,
+    "statement": 11,
+    "example": 5,
+    "refuted-claim": 2
+  }
 }

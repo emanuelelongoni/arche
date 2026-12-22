@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* If $c=\operatorname{char}(D)$ is positive then $c\ge2$. The case $c=0$ already satisfies the conclusion. For $c=1$, the equation $c1_D=0$ would say $1_D=0$, impossible in a nonzero ring.
 
-  *Step 2.* If $c>0$ were composite, there would be $0<a,b<c$ with $(a1_D)(b1_D)=0$. Compositeness gives a factorisation $c=ab$ with $1<a,b<c$. Distribute each of the $a$ ones over the $b$ ones in the second factor. Each pair contributes $1_D1_D=1_D$, so
+  *Step 2.* If $c>0$ were composite, there would be $0<a,b<c$ with $(a1_D)(b1_D)=0$. Compositeness gives a factorisation $c=ab$ with $1<a,b<c$. To apply [[ring.product-of-multiples]] here, distribute each of the $a$ ones over the $b$ ones in the second factor. Each pair contributes $1_D1_D=1_D$, so
   $$(a1_D)(b1_D)=(ab)1_D=c1_D=0.$$
 
   *Step 3.* Thus every positive characteristic $c$ is prime. By Step 1, any positive characteristic is at least two, so failure of primality would give the product in Step 2. Since $D$ has no zero divisors, the vanishing product would give $a1_D=0$ or $b1_D=0$. Either count would be a positive return smaller than $c$, contradicting the definition of characteristic. $\blacksquare$
@@ -28,7 +28,7 @@ requires:
 - atom: ring.characteristic
   capability: apply
   reason: Compare the annihilating factor with the least positive count.
-- atom: ring.characteristic.multiples
+- atom: ring.product-of-multiples
   capability: apply
   reason: Multiply the two multiples of the identity by multiplying their counts.
 - atom: tech.choose-an-extremal-object

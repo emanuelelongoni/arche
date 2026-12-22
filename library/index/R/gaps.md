@@ -87,8 +87,6 @@ Each row is one small obligation. It closes every unit it names.
 | #430 [Exercise 2.9](chapter-2.md#R.x2.9) (ch. 2) | answer | [`x.ring.ideals.two-variables.solution`](../../atoms/ring-ideals/x.ring.ideals.two-variables.solution.yaml) (solution, Lean) |
 | #433 [Exercise 2.10](chapter-2.md#R.x2.10) (ch. 2) | answer | [`x.ring.crt.powers.solution`](../../atoms/ring-crt/x.ring.crt.powers.solution.yaml) (solution, Lean) |
 | #426 [Exercise 2.22](chapter-2.md#R.x2.22) (ch. 2) | answer | [`x.ring.quotient.kx.solution`](../../atoms/quotient-rings/x.ring.quotient.kx.solution.yaml) (solution, Lean) |
-| #427 [Remark, kernel is ideal](chapter-3.md#R.n3.kernel-is-ideal) (ch. 3) | proof | none |
-| #427 [Result 3.2](chapter-3.md#R.t3.2) (ch. 3) | proof | none |
 | #435 [Remark, membership from coset](chapter-3.md#R.n3.membership-from-coset) (ch. 3) | proof | [`grp.homs.correspondence`](../../atoms/homomorphisms/grp.homs.correspondence.yaml) (statement) |
 | #435 [Result 3.7, subrings](chapter-3.md#R.t3.7.subrings) (ch. 3) | proof | none |
 | #435 [Result 3.7, ideals](chapter-3.md#R.t3.7.ideals) (ch. 3) | proof | none |

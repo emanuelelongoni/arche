@@ -1,0 +1,66 @@
+id: ring.multiple.product.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Differentiating a product term by term
+gist: Each pair of monomials contributes the sum of its two exponents.
+body: |-
+  *The idea*
+
+  The exponent of a product is the sum of the two exponents. The multiplier produced by differentiation therefore splits into two summands, one for each possible factor to differentiate.
+
+  *The argument*
+
+  *Step 1.* The two contributions have the same power of $X$. Take $aX^i,bX^j$ over $F$. If $i+j>0$, [[ring.multiple.derivative]] gives
+  $$(abX^{i+j})'=(i+j)abX^{i+j-1}=iabX^{i+j-1}+jabX^{i+j-1}.$$
+  These are the terms from differentiating the first and the second factor respectively. A constant factor contributes zero, and if both are constant the entire identity reads $0=0$.
+
+  *Step 2.* The product rule follows for $g,h$. Because differentiation adds coefficient by coefficient, summing over every pair of terms of $g,h$ collects the first contributions into $g'h$ and the second into $gh'$. Thus $(gh)'=g'h+gh'$.
+
+  *Step 3.* Embedding first gives the same derivative. By [[ring.content.maps]] the coefficient at $X^{i-1}$ for $i>0$ becomes $i\sigma(a_i)$ on differentiating after transport. Since $\sigma$ preserves sums, this equals $\sigma(ia_i)$, the coefficient when differentiating first. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 33
+  last: 33
+references: []
+requires:
+- atom: ring.multiple.derivative
+  capability: apply
+  reason: Differentiate individual powers and distribute over sums.
+- atom: ring.content.maps
+  capability: apply
+  reason: Compare the coefficient of each transported term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two monomials
+  output: The two contributions have the same power of $X$.
+  after: []
+- id: s2
+  title: Finite sums
+  output: The product rule follows for $g,h$.
+  after:
+  - s1
+- id: s3
+  title: Coefficients
+  output: Embedding first gives the same derivative.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/DerivativeTest.lean
+  declaration: Arche.Multiple.product
+  scope: Uses Polynomial.derivative_mul (distributivity and monomials), derivative_map and coeff_derivative
+    for the coefficient calculation.
+proves: ring.multiple.product
+hypotheses:
+- hypothesis: Polynomials over a field
+  used_in:
+  - s1
+  - s2
+- hypothesis: Field embedding
+  used_in:
+  - s3

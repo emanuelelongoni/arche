@@ -1,0 +1,83 @@
+id: ring.crt.family.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Preserve the chosen residue while killing the others
+gist: Multiplying successive lifts of the identity preserves that residue and forces zero in every other quotient.
+body: |-
+  *The idea*
+
+  For a fixed $k$, coprimeness gives a factor that is $1$ modulo $I_k$ and zero modulo one chosen neighbour. Multiplying by such a factor preserves every zero already obtained and adds another. After finitely many multiplications the product belongs to the intersection of the other ideals while still representing $1$ modulo $I_k$.
+
+  *The argument*
+
+  *Step 1.* For every $k$ there is $e_k\in\bigcap_{j\ne k}I_j$ with $1-e_k\in I_k$. Fix $k$. Begin with $x=1$, which represents $1$ modulo $I_k$. For an index $j\ne k$ still to be included, use $I_k+I_j=R$ to write $1=b+y$ with $b\in I_k$, $y\in I_j$. Replace $x$ by $xy$. In $R/I_k$ the two factors both represent $1$, so
+  $$xy+I_k=(x+I_k)(y+I_k)=1+I_k.$$
+  Left absorption puts $xy$ in $I_j$. For any previously included index $l$, right absorption keeps $xy$ in $I_l$ because $x\in I_l$. After every other index has been included, the resulting $x$ is $e_k$. With a single index the initial $1$ already suffices.
+
+  *Step 2.* The map $\Phi$ is onto. The splitting $1=(1-e_k)+e_k$ puts $1$ in $I_k+\bigcap_{j\ne k}I_j$ for each $k$. These sums therefore equal $R$, so [[ring.crt.onto]] supplies a simultaneous lift of any prescribed tuple.
+
+  *Step 3.* The induced map on the quotient by the intersection is an isomorphism. By [[ring.crt.family-map]], $\ker\Phi=\bigcap_i I_i$. Factoring through the kernel as in [[ring.forced.image]] makes the map injective and preserves its full image. It sends the class of $r$ to $\Phi(r)$, so the resulting bijective ring map is precisely the claimed isomorphism. $\blacksquare$
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Multiply the chosen classes without interchanging factors.
+- atom: ring.crt.onto
+  capability: apply
+  reason: Use the splittings between each ideal and the omitted intersection to obtain surjectivity.
+- atom: ring.crt.family-map
+  capability: apply
+  reason: Insert the exact kernel of simultaneous reduction.
+- atom: ring.forced.image
+  capability: apply
+  reason: Preserve the image while making the induced homomorphism injective.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: build
+  title: Add one vanishing coordinate
+  output: For every $k$ there is $e_k\in\bigcap_{j\ne k}I_j$ with $1-e_k\in I_k$.
+- id: onto
+  title: Lift every tuple
+  output: The map $\Phi$ is onto.
+  after:
+  - build
+- id: factor
+  title: Pass through the kernel
+  output: The induced map on the quotient by the intersection is an isomorphism.
+  after:
+  - onto
+hypotheses:
+- hypothesis: R is a ring with identity and the ideals are two-sided.
+  used_in:
+  - build
+  - onto
+  - factor
+- hypothesis: The family of ideals is finite.
+  used_in:
+  - build
+  - onto
+- hypothesis: Distinct positions have coprime ideals.
+  used_in:
+  - build
+- hypothesis: The family is nonempty.
+  used_in: []
+  note: For an empty family the intersection is the whole ring and the target has a single element.
+lean:
+  path: lean/Arche/Lessons/Rings/SeveralRemainders.lean
+  declaration: Arche.Rings.SeveralRemainders.intersectionCRT
+  scope: partialSelector and ontoPair construct the required products. intersectionCRT applies RingHom.quotientKerEquivOfSurjective
+    with kernel.
+proves: ring.crt.family
+techniques:
+- atom: tech.factor-through-the-quotient
+  span:
+  - factor
+  citation: Descend simultaneous reduction through its kernel to obtain the injective map.

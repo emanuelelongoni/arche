@@ -1,0 +1,56 @@
+id: ring.splitting.false-distinct.witness
+kind: witness
+cluster: ring-splitting
+status: draft
+title: A scalar multiple has the same zeros
+gist: The irreducible real polynomials $X^2+1$ and $2X^2+2$ are different associates and both vanish at
+  $i$.
+body: |-
+  *The example*
+
+  Take $f=X^2+1$ and $g=2X^2+2$ in $\mathbb R[X]$. Their constant coefficients differ, but multiplying by a nonzero constant cannot change a zero.
+
+  *The argument*
+
+  *Step 1.* The polynomials are distinct irreducibles and are associates. The values at zero are $1$ and $2$. Since $2$ is a unit with inverse $1/2$, the equality $g=2f$ makes them associates [[ring.factors.associates]]. The polynomial $f$ is irreducible by [[ring.splitting.circle]]. Any factorisation of $g$ can be divided by $2$ in the first factor to give a factorisation of $f$. A unit factor there remains a unit after restoring the scalar, so $g$ is irreducible by [[ring.content.criteria]].
+
+  *Step 2.* Both polynomials vanish at $i$. Using $i^2=-1$ from [[lin.turn.fields]] gives $f(i)=-1+1=0$ and $g(i)=2(-1)+2=0$. Thus distinctness does not rule out a common root. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 12
+  last: 12
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Recognise the unit multiple as an associate.
+- atom: ring.splitting.circle
+  capability: apply
+  reason: Use irreducibility of the real quadratic X squared plus 1.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Transfer the unit-factor condition through multiplication by 2.
+- atom: lin.turn.fields
+  capability: apply
+  reason: Evaluate both polynomials at the imaginary unit.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Keep irreducibility
+  output: The polynomials are distinct irreducibles and are associates.
+  after: []
+- id: s2
+  title: Evaluate at the same point
+  output: Both polynomials vanish at $i$.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/RootExamples.lean
+  declaration: Arche.RootCopy.distinct
+  scope: Uses distinct constant values, the unit multiple, Associated.irreducible_iff and direct substitution
+    at Complex.I in both coefficient images.
+refutes: ring.splitting.false-distinct

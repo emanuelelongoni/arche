@@ -1,0 +1,19 @@
+id: ring.euclid.side-converse
+kind: refuted-claim
+cluster: ring-euclid
+status: draft
+title: Must a side divisor minimise the norm?
+gist: A universal side divisor can have larger norm than another nonzero nonunit.
+body: The following converse is false. In every Euclidean pair of [[ring.euclid.norm]], each universal side divisor
+  of [[ring.euclid.side]] minimises the given norm among nonzero nonunits.
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Fix the division rule whose minimum is being compared.
+- atom: ring.euclid.side
+  capability: read
+  reason: The hypothesis requires a choice of unit or zero remainders.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []

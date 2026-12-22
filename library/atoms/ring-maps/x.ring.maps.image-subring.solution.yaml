@@ -1,0 +1,65 @@
+id: x.ring.maps.image-subring.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Products of elements in a subring image
+gist: A unital ring map sends a subring containing the identity to a subring containing the identity.
+body: |-
+  *Answer*
+
+  The image $f(A)$ is a subring of $S$ containing $1_S$. Every factor in a product of two image elements already has a representative in $A$, so surjectivity onto $S$ is unnecessary.
+
+  *The argument*
+
+  *Step 1.* $f(A)$ is an additive subgroup of $S$. The map $f$ is additive by [[ring.forced.map]], so the subgroup image rule [[grp.homs.kernel-image-subgroups]] applies to the additive subgroup $A$. Concretely, $0=f(0)$ belongs to the image and $f(x)-f(y)=f(x-y)$ still has a representative in $A$ whenever $x,y\in A$.
+
+  *Step 2.* The image is a subring containing $1_S$. The remaining tests are multiplication and the ambient identity [[ring.seq.roman]]. For $x,y\in A$, both $xy$ and $1_R$ belong to $A$, so
+  $$f(x)f(y)=f(xy)\in f(A),\qquad 1_S=f(1_R)\in f(A).$$
+  Every pair of elements of $f(A)$ has this form. $\blacksquare$
+requires:
+- atom: ring.forced.map
+  capability: apply
+  reason: Transport products of subring elements and identify the image of the shared identity.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Apply the subgroup image property to the underlying additive map.
+- atom: ring.seq.roman
+  capability: read
+  reason: Test subring closure and the ambient identity.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+solves: x.ring.maps.image-subring
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: additive
+  title: Keep the additive structure
+  output: $f(A)$ is an additive subgroup of $S$.
+- id: s1
+  title: Check products and the identity
+  output: The image is a subring containing $1_S$.
+  after:
+  - additive
+hypotheses:
+- hypothesis: $f$ preserves the ring operations and identity.
+  used_in:
+  - additive
+  - s1
+- hypothesis: $A$ is a subring containing $1_R$.
+  used_in:
+  - additive
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/MapImages.lean
+  declaration: Arche.MapImages.subImage
+  scope: subImage takes the additive subgroup image, uses the product of representatives as the next representative
+    and uses map_one for the identity.
+relations:
+- relation: illuminates
+  target: ring.maps.image-subring
+  reason: The image theorem isolates the role of the ambient identities.

@@ -1,0 +1,52 @@
+id: ring.localisation.identity.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Multiplying both entries by the denominator
+gist: Multiplication by a diagonal fraction preserves every class because its two cross products agree.
+body: |-
+  *The idea*
+
+  In $R$ we may be unable to cancel $m$. In the fraction relation, multiplying both entries of a name by $m$ needs no cancellation because the resulting cross products are already equal.
+
+  *The argument*
+
+  *Step 1.* The class $m/m$ fixes every fraction on both sides. For $a/n$ arbitrary, [[ring.localisation.arithmetic]] gives
+  $$\frac mm\frac an=\frac{ma}{mn}=\frac an.$$
+  Indeed $(ma)n=a(mn)$, so $1$ witnesses the second equality by [[ring.localisation.relation]]. Commutativity gives the reverse product. This makes $m/m$ the identity. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Multiply the diagonal class by a general fraction and use commutativity.
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Compare the original and simultaneously scaled names without cancelling.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: act
+  title: Action on any fraction
+  output: The class $m/m$ fixes every fraction on both sides.
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - act
+- hypothesis: The denominator set contains $1$ and is closed under products.
+  used_in:
+  - act
+- hypothesis: $m\in M$.
+  used_in:
+  - act
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationClasses.lean
+  declaration: Arche.Rings.LocalisationClasses.identity
+  scope: The act calculation multiplies by an arbitrary class and tests the cross products. Applying it to
+    the identity gives equality with $1$.
+proves: ring.localisation.identity

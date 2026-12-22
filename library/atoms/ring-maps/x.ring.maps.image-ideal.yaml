@@ -1,0 +1,27 @@
+id: x.ring.maps.image-ideal
+kind: problem
+cluster: ring-maps
+status: draft
+title: The image of an ideal
+gist: Check the ideal conditions for an image.
+body: Let $f:R\to S$ be a unital map of rings with identity. Assume $f$ is onto and $I$ is a two-sided ideal of
+  $R$. Prove that $f(I)$ is a two-sided ideal of $S$.
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Transport the ambient multiplier through the unital map.
+- atom: ring.split.ideals
+  capability: read
+  reason: Specify two-sided absorption for the source ideal.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+exercises:
+- atom: ring.forced.map
+  capability: apply
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

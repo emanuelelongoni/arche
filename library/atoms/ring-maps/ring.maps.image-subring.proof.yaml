@@ -1,0 +1,68 @@
+id: ring.maps.image-subring.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Multiplying representatives in the subring
+gist: The product of two representatives stays in the source subring and its identity maps to the target identity.
+body: |-
+  *The idea*
+
+  Every factor in a product of image elements already comes with a representative in $A$. We may multiply the representatives there because $A$ is a subring. The only prescribed element of $S$ that we must find in the image is its identity, and $1_R$ supplies it.
+
+  *The argument*
+
+  *Step 1.* $f(A)$ is an additive subgroup of $S$. The map $f$ preserves sums and $A$ is an additive subgroup of $R$. Hence [[grp.homs.kernel-image-subgroups]] applies directly to $f$ and $A$.
+
+  *Step 2.* The image contains $1_S$ and is closed under multiplication. Indeed $1_R\in A$ gives $f(1_R)=1_S$. For two elements $f(x),f(y)$ with $x,y\in A$, multiplication in $A$ supplies the needed representative.
+
+  $$f(x)f(y)=f(xy),\qquad xy\in A.$$
+
+  This proves both remaining subring conditions. $\blacksquare$
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Rewrite products in the image test for subring closure.
+- atom: ring.seq.roman
+  capability: read
+  reason: Use closure of the representatives under products.
+- atom: grp.homs.image-and-preimage
+  capability: read
+  reason: Translate subring membership into a choice of representative.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Identify the range on $A$ as an additive subgroup.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+proves: ring.maps.image-subring
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Additive image
+  output: $f(A)$ is an additive subgroup of $S$.
+- id: s2
+  title: Products and identity
+  output: The image contains $1_S$ and is closed under multiplication.
+hypotheses:
+- hypothesis: The map preserves the ring operations and identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The source subset is a subring with the ambient identity.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/MapImages.lean
+  declaration: Arche.MapImages.subImage
+  scope: Map the additive subgroup and exhibit representatives for products and the target identity.
+relations:
+- relation: illuminates
+  target: grp.homs.composite-of-homomorphisms
+  reason: Composing with the inclusion also describes restriction to the additive subgroup. The subgroup image theorem
+    already allows this subgroup directly.

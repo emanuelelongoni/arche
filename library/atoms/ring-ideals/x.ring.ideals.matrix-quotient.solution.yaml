@@ -1,0 +1,95 @@
+id: x.ring.ideals.matrix-quotient.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Reducing each matrix entry modulo an ideal
+gist: Entrywise reduction gives a ring isomorphism $M_n(R)/M_n(I)\cong M_n(R/I)$.
+body: |-
+  *Answer*
+
+  Let $[a]$ denote the class of $a$ modulo $I$. The isomorphism is
+  $$\Phi(A+M_n(I))=([A_{ij}])_{ij}.$$
+  Two matrices represent the same coset exactly when every corresponding pair of entries represents the same scalar coset. This one test gives both independence of the representative and injectivity.
+
+  *The argument*
+
+  *Step 1.* The map $\Phi$ is well defined and injective. The matrix ideal construction [[ring.ideals.matrix-lattice]] makes $M_n(I)$ a two-sided ideal. Using the coset test [[ring.quotient.congruence]] twice gives
+  $$A+M_n(I)=B+M_n(I)\iff A-B\in M_n(I)
+  \iff [A_{ij}]=[B_{ij}]\quad\text{for every }i,j.$$
+  The forward implication permits either representative, while the reverse recovers equality of the original cosets.
+
+  *Step 2.* $\Phi$ preserves addition, multiplication and the identity. Addition is entrywise and $[a+b]=[a]+[b]$ by [[ring.quotient.ring]]. For a product the same quotient rules give
+  $$[(AB)_{ij}]=\left[\sum_k A_{ik} B_{kj}\right]=\sum_k[A_{ik}][B_{kj}].$$
+  The order of the factors agrees on both sides, so commutativity is unnecessary. The identity matrix reduces to the identity because its diagonal entries become $[1]$ and the others $[0]$.
+
+  *Step 3.* $\Phi$ is surjective and hence a ring isomorphism. Given $C\in M_n(R/I)$, choose $a_{ij}\in R$ with $[a_{ij}]=C_{ij}$ for each entry. For $A=(a_{ij})$ the image of $A+M_n(I)$ is exactly $C$. Thus the unital ring map is bijective, as required by [[ring.forced.map]]. $\blacksquare$
+requires:
+- atom: ring.ideals.matrix-lattice
+  capability: apply
+  reason: Use the ideal of all matrices with entries in $I$ as the source modulus.
+- atom: ring.quotient.congruence
+  capability: read
+  reason: Test equality of cosets using the difference of the two representatives.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Take quotient rings at both levels and reduce each finite sum of products.
+- atom: ring.forced.map
+  capability: apply
+  reason: Check both ring operations and the identity for the resulting bijection.
+- atom: tech.check-well-definedness
+  capability: apply
+  reason: Check that changing the source representative leaves every reduced entry unchanged.
+source:
+  path: library/evidence/matrix-ideals.md
+  original: true
+references: []
+solves: x.ring.ideals.matrix-quotient
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: descent
+  title: Compare representatives
+  output: The map $\Phi$ is well defined and injective.
+- id: operations
+  title: Check the ring operations
+  output: $\Phi$ preserves addition, multiplication and the identity.
+  after:
+  - descent
+- id: s1
+  title: Lift the entries
+  output: $\Phi$ is surjective and hence a ring isomorphism.
+  after:
+  - descent
+  - operations
+hypotheses:
+- hypothesis: $R$ is a ring with identity.
+  used_in:
+  - descent
+  - operations
+- hypothesis: $I$ is a two-sided ideal of $R$.
+  used_in:
+  - descent
+  - operations
+- hypothesis: The size $n$ is finite and positive.
+  used_in:
+  - descent
+  - operations
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/MatrixIdeals.lean
+  declaration: Arche.MatrixIdeals.quotient
+  scope: Provides an actual RingEquiv and its entry formula on every representative. RingHom.mapMatrix handles
+    the operations, RingCon.lift handles descent and the entry test proves injectivity.
+relations:
+- relation: illuminates
+  target: ring.ideals.matrix-quotient
+  reason: Reducing entries realises the general isomorphism of matrix quotients.
+techniques:
+- atom: tech.check-well-definedness
+  citation: Compare two representatives modulo the matrix ideal by checking every difference in the coefficient
+    ideal.
+  span:
+  - descent

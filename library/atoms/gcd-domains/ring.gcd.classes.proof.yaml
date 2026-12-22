@@ -1,0 +1,69 @@
+id: ring.gcd.classes.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Comparing two greatest or least bounds
+gist: Two extrema of the same kind divide each other, and each associate inherits the extremal property.
+body: |-
+  *The idea*
+
+  Two gcds are common divisors, so the defining property of each makes it divisible by the other. Conversely, an associate of a gcd divides the same entries and is divisible by the same elements. Reversing the divisibilities gives the same conclusion for least common multiples.
+
+  *The argument*
+
+  For any element $d$, write $[d]$ for all $e$ with $e\mid d$ and $d\mid e$.
+
+  *Step 1.* If $d$ is a gcd then $\gcd(A)=[d]$. Any other gcd $e$ divides $d$ because $e$ is a common divisor, and the same reasoning gives $d\mid e$. Conversely for $e\in[d]$, [[ring.gcd.bounds]] makes $e$ a common divisor. Every common divisor $c$ satisfies $c\mid d\mid e$, so $e$ is greatest.
+
+  *Step 2.* If $d$ is an lcm then $\operatorname{lcm}(A)=[d]$. If $e$ is also least, $d\mid e$ because $e$ is a common multiple and $e\mid d$ because $d$ is one too. Conversely an associate $e$ of $d$ remains a common multiple by [[ring.gcd.bounds]]. For every common multiple $c$ we have $e\mid d\mid c$, making $e$ least. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.bounds
+  capability: apply
+  reason: Transfer the common bound to an associate.
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Compare two extrema using the defining divisibilities.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compare gcds
+  output: If $d$ is a gcd then $\gcd(A)=[d]$.
+- id: s2
+  title: Compare lcms
+  output: If $d$ is an lcm then $\operatorname{lcm}(A)=[d]$.
+hypotheses:
+- hypothesis: A gcd is given.
+  used_in:
+  - s1
+- hypothesis: An lcm is given.
+  used_in:
+  - s2
+- hypothesis: The family is nonempty.
+  used_in: []
+  note: The comparisons use only the defining properties of given extrema.
+- hypothesis: The ring is an integral domain.
+  used_in: []
+  note: Mutual divisibility suffices for association, so cancellation is unnecessary.
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.classes
+  scope: Show both equivalences with mutual divisibility starting from the given extremum.
+proves: ring.gcd.classes
+techniques:
+- atom: tech.double-inclusion
+  citation: Show membership implies association and conversely.
+  span:
+  - s1
+  - s2
+- atom: tech.dualise-the-statement
+  citation: Reverse the comparison when passing from gcds to lcms.
+  span:
+  - s2

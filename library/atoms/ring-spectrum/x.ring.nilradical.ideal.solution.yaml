@@ -1,0 +1,77 @@
+id: x.ring.nilradical.ideal.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+title: A common exponent for linear combinations
+gist: Every linear combination of two nilpotents in a commutative ring is nilpotent, so they form an ideal.
+body: |-
+  *Answer*
+
+  Yes, the nilpotents form an ideal as in [[ring.nilradical.ideal]]. Multiplication by a scalar preserves a vanishing power because the scalar can be moved past every copy of the element. Addition is harder, since mixed terms appear. A sufficiently large total degree forces each mixed term to contain a vanishing power of at least one summand.
+
+  *The argument*
+
+  *Step 1.* Two nilpotents $x,y$ have a common positive vanishing exponent $n$. In the commutative ring $R$ choose positive $p,q$ with $x^p=y^q=0$. Every higher power is a multiple of the corresponding vanishing power. Taking the larger exponent $n=\max(p,q)$ therefore gives $x^n=y^n=0$.
+
+  *Step 2.* Every linear combination $ax+by$ has vanishing $2n$th power. Since the factors commute, the binomial formula gives, for $a,b\in R$,
+  $$(ax+by)^{2n}=\sum_{i=0}^{2n}\binom{2n}{i}a^i b^{2n-i} x^i y^{2n-i}.$$
+  If $i\ge n$, then $x^i=0$. Otherwise $2n-i>n$, so $y^{2n-i}=0$. This accounts for every term, making the entire sum zero.
+
+  *Step 3.* The nilpotents form an ideal. Zero belongs because $0^1=0$. Taking $a=1$ and $b=-1$ gives closure under subtraction, while $b=0$ gives closure under multiplication by every scalar. Commutativity gives absorption on both sides. $\blacksquare$
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 25
+  last: 25
+references: []
+requires:
+- atom: ring.spec.nil
+  capability: read
+  reason: Choose exponents killing the two elements separately.
+- atom: ring.split.ideals
+  capability: read
+  reason: Derive the ideal conditions from closure under linear combinations.
+- atom: ring.nilradical.ideal
+  capability: apply
+  reason: Apply the direct ideal criterion and exhibit its common exponent.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose a common bound
+  output: Two nilpotents $x,y$ have a common positive vanishing exponent $n$.
+  after: []
+- id: s2
+  title: Bound the mixed terms
+  output: Every linear combination $ax+by$ has vanishing $2n$th power.
+  after:
+  - s1
+- id: s3
+  title: Recover the ideal operations
+  output: The nilpotents form an ideal.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Radicals.lean
+  declaration: Arche.Radicals.nilIdeal
+  scope: combinations uses add_pow with top 2*n, mul_pow and a split at n, then nilIdeal constructs the
+    ideal by zero, addition and scalar multiplication.
+solves: x.ring.nilradical.ideal
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The ring has an identity.
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.expand-a-power-of-a-sum-of-commuting-nilpotents
+  citation: The total degree forces one exponent to reach the common bound.
+  span:
+  - s1
+  - s2

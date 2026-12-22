@@ -3,8 +3,7 @@ cluster: wedderburn
 kind: statement
 status: draft
 body: |-
-  In a ring with 0 ≠ 1 satisfying III.1.13, an element is a unit if and only if it
-  is nonzero.
+  In a ring with identity and $0\ne1$ satisfying the inverse condition of [[ring.witt.division-literal]], an element is a unit if and only if it is nonzero. Here the condition means that every nonzero element has a two-sided multiplicative inverse. Commutativity is not required.
 source:
   path: library/sources/A.p146-149.wedderburn.json
   part: units
@@ -13,4 +12,7 @@ references:
 requires:
 - atom: ring.witt.division-literal
   capability: read
-  reason: Use the inverse condition exactly as printed in III.1.13.
+  reason: Read the requirement that both products with the inverse equal the identity.
+title: Units under the inverse condition
+gist: When every nonzero element has an inverse and the identities differ, the units are exactly the nonzero
+  elements.

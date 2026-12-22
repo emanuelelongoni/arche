@@ -1,0 +1,62 @@
+id: ring.residues.classes.proof
+kind: proof
+cluster: residues
+status: draft
+title: Passing distributivity to classes
+gist: Compute with integer representatives to transfer distributivity to residue classes.
+body: |-
+  *The idea*
+
+  Arithmetic on residue classes is useful precisely because we can choose representatives, calculate in the integers and then reduce the answer.
+
+  *The argument*
+
+  *Step 1.* The operations give a commutative ring. By [[grp.foundations.eg-residues-under-addition]], the rules
+  $$[a]+[b]=[a+b],\qquad [a][b]=[ab]$$
+  are independent of the chosen representatives. Addition makes the classes an abelian group and multiplication makes them a commutative monoid with identity $[1]$. To see why these two operations fit together, take any three classes and calculate
+  $$[a]([b]+[c])=[a(b+c)]=[ab+ac]=[a][b]+[a][c].$$
+  The middle equality is distributivity in the integers. Since multiplication commutes, this also proves distributivity on the other side.
+
+  *Step 2.* Each class has exactly one representative in the stated range. By [[grp.foundations.eg-residues-under-addition]], writing $a=qn+r$ with $0\le r<n$ gives $[a]=[r]$. Two such representatives in the same class differ by a multiple of $n$ strictly between $-n$ and $n$, hence by $0$. The representatives of $[r]+[s]$ and $[r][s]$ are therefore the remainders of $r+s$ and $rs$ respectively. The same rule sends $[1]$ to $1\bmod n$.
+
+  *Step 3.* Modulo $1$, zero is a unit. Every difference is divisible by $1$, so even $[0]$ equals $[1]$. In particular $[0][0]=[1]$, which makes the only class its own inverse. $\blacksquare$
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Use the additive group and multiplicative monoid of classes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Reduce the integer laws
+  output: The operations give a commutative ring.
+  after: []
+- id: representatives
+  title: Choose the unique remainder
+  output: Each class has exactly one representative in the stated range.
+  after:
+  - s1
+- id: s2
+  title: Check the collapsed ring
+  output: Modulo $1$, zero is a unit.
+  after: []
+hypotheses:
+- hypothesis: The modulus is positive.
+  used_in:
+  - s1
+  - representatives
+lean:
+  path: lean/Arche/Lessons/Rings/FiniteDichotomy.lean
+  declaration: Arche.FiniteDichotomy.residues
+  scope: The canonical ZMod operations satisfy the sum, product and identity cast equations. Integer representatives
+    give distributivity for all classes. Modulo one, zero equals one and is a unit. The other ring laws are
+    inherited from Mathlib. ZMod.val and ZMod.val_natCast give the unique bounded representative and
+    the two remainder operations, including the representative of the identity.
+proves: ring.residues.classes

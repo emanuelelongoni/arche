@@ -1,0 +1,24 @@
+id: x.ring.quadratic.halves
+kind: problem
+cluster: quadratic-rings
+status: draft
+title: A half-integral generator
+gist: Determine which radicands yield a domain for the shifted and halved square root.
+body: Let $m$ be a nonsquare integer and $z\in\mathbb C$ satisfy $z^2=m$. Put $w=(1+z)/2$. Prove that
+  $\mathbb Z+\mathbb Zw$ with the complex operations is an integral domain exactly when $m\equiv1\pmod4$.
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 26
+  last: 26
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Check the domain axioms in the span with the denominator two.
+exercises:
+- atom: ring.forced.domain
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

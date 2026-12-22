@@ -1,0 +1,22 @@
+id: ring.artinian.false-repeat
+kind: refuted-claim
+cluster: artinian-rings
+status: draft
+title: May a prime ideal be repeated?
+gist: The square of an Artinian prime ideal need not equal its intersection with itself.
+body: False claim. For all prime ideals [[ring.spec.prime]] $P,Q$ in a commutative Artinian ring [[ring.chains.conditions]],
+  their product [[ring.crt.ordered]] equals $P\cap Q$, even if $P=Q$.
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: The factors are required to pass the prime ideal test.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Keep the chain condition while dropping distinctness.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Allow the product to be a square of ideals.

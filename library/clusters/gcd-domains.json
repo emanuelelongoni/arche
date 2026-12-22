@@ -1,0 +1,197 @@
+{
+  "id": "ring.gcd",
+  "scope": "Common divisors and multiples of families, scaling in integral domains, and arithmetic and ideals in principal ideal domains.",
+  "anchors": [
+    {
+      "id": "ring.gcd.common",
+      "gist": "A common divisor divides each member of a family, and a common multiple is divisible by each member."
+    },
+    {
+      "id": "ring.gcd.relative",
+      "gist": "A relatively prime family has only units as common divisors."
+    },
+    {
+      "id": "ring.gcd.extrema",
+      "gist": "A gcd is divisible by every common divisor and an lcm divides every common multiple."
+    },
+    {
+      "id": "ring.gcd.domains",
+      "gist": "A gcd domain admits gcds for every pair, and an lcm domain admits lcms for every pair."
+    },
+    {
+      "id": "ring.gcd.classes",
+      "gist": "Each nonempty set of gcds or of lcms is exactly one associate class."
+    },
+    {
+      "id": "ring.gcd.integer-products",
+      "gist": "Over the integers every common divisor after scaling splits into a divisor of the scalar and an original common divisor."
+    },
+    {
+      "id": "ring.gcd.multiples",
+      "gist": "The common multiples after scaling are exactly the scaled common multiples, even for scalar zero."
+    },
+    {
+      "id": "ring.gcd.finite",
+      "gist": "In a gcd domain every nonempty finite family has a gcd, obtained by combining two entries at a time."
+    },
+    {
+      "id": "ring.gcd.finite-lcm",
+      "gist": "In an lcm domain every nonempty finite family has an lcm, obtained by combining two entries at a time."
+    },
+    {
+      "id": "ring.gcd.scale",
+      "gist": "If a nonzero multiple of a family has a gcd, its gcds are exactly the scalar times the original gcds."
+    },
+    {
+      "id": "ring.gcd.scale-lcm",
+      "gist": "Nonzero scaling preserves existence and nonexistence of an lcm and scales the whole lcm set."
+    },
+    {
+      "id": "ring.gcd.scaled-example",
+      "gist": "The pair $1\\pm\\sqrt{-3}$ has gcd $1$ but scaling it by $1+\\sqrt{-3}$ destroys every gcd."
+    },
+    {
+      "id": "ring.gcd.reduce",
+      "gist": "After division by any gcd, a pair that was not both zero has only units as gcds."
+    },
+    {
+      "id": "x.ring.gcd.reduce",
+      "gist": "Determine the gcd set after dividing a pair by a chosen gcd."
+    },
+    {
+      "id": "ring.gcd.families",
+      "gist": "The positive even integers have gcds $\\pm2$ and lcm set $\\{0\\}$."
+    },
+    {
+      "id": "ring.gcd.pid-gcd",
+      "gist": "In a principal ideal domain the gcds of an arbitrary nonempty family generate precisely its generated ideal."
+    },
+    {
+      "id": "ring.gcd.pid-lcm",
+      "gist": "The common multiples form the intersection of the principal ideals, whose generators are exactly the lcms in a principal ideal domain."
+    },
+    {
+      "id": "ring.gcd.pid-extrema",
+      "gist": "Every principal ideal domain is both a gcd domain and an lcm domain, with both extrema even for infinite families."
+    },
+    {
+      "id": "ring.gcd.pid-finite",
+      "gist": "A finite sum of principal ideals gives the gcd test and their intersection gives the lcm test."
+    },
+    {
+      "id": "ring.gcd.pid-coefficients",
+      "gist": "In any finite expression for a nonzero gcd using entries of the family, the coefficients have no common nonunit divisor."
+    },
+    {
+      "id": "ring.gcd.pid-combination",
+      "gist": "Each gcd of a nonempty family in a principal ideal domain has a finite expression with relatively prime coefficients, including the zero gcd."
+    },
+    {
+      "id": "ring.gcd.pid-bezout",
+      "gist": "A finite family in a principal ideal domain is relatively prime exactly when it generates the unit ideal, or equivalently when a linear combination is $1$."
+    },
+    {
+      "id": "ring.gcd.prime-criterion",
+      "gist": "A domain in which every prime ideal is principal is a principal ideal domain."
+    },
+    {
+      "id": "x.ring.gcd.linear",
+      "gist": "Decide whether an integer solution exists and describe all solutions starting from any one of them."
+    },
+    {
+      "id": "x.ring.gcd.integer-product",
+      "gist": "Determine the ideal generators and test the domain condition for the two-coordinate integer ring."
+    },
+    {
+      "id": "ring.gcd.all-pairs",
+      "gist": "A domain has gcds for every pair if and only if it has lcms for every pair."
+    },
+    {
+      "id": "ring.gcd.coprime-product",
+      "gist": "An existing lcm of relatively prime elements is associated to their product."
+    },
+    {
+      "id": "ring.gcd.duality",
+      "gist": "Dividing a nonzero product by each common divisor pairs it with a common multiple dividing the product."
+    },
+    {
+      "id": "ring.gcd.euler",
+      "gist": "A divisor of a product coprime to its first factor divides the second if the two scaled entries have a gcd."
+    },
+    {
+      "id": "ring.gcd.even-linear",
+      "gist": "The pair $2,2X$ has a gcd but no lcm among integer polynomials with even linear coefficient."
+    },
+    {
+      "id": "ring.gcd.existence-survey",
+      "gist": "A pair in a domain can have both extrema, only a gcd, or neither."
+    },
+    {
+      "id": "ring.gcd.existence",
+      "gist": "An lcm has a complementary gcd even for a pair containing zero."
+    },
+    {
+      "id": "ring.gcd.false-one-nonzero",
+      "gist": "The complementary factor map can fail to be injective when only one entry is nonzero."
+    },
+    {
+      "id": "ring.gcd.false-unrelated",
+      "gist": "A gcd of $ab,cb$ for an unrelated $c$ need not force an irreducible divisor of $ab$ to divide either factor."
+    },
+    {
+      "id": "ring.gcd.incompatible",
+      "gist": "Two disjoint factorizations into irreducible pairs yield a pair with neither gcd nor lcm."
+    },
+    {
+      "id": "ring.gcd.ipd",
+      "gist": "An IPD is a domain whose irreducibles and prime elements coincide."
+    },
+    {
+      "id": "ring.gcd.irreducible",
+      "gist": "An irreducible missing the first factor must divide the second if the relevant scaled gcd exists."
+    },
+    {
+      "id": "ring.gcd.least",
+      "gist": "If an lcm exists, the restricted least elements are exactly the lcms."
+    },
+    {
+      "id": "ring.gcd.paired-extrema",
+      "gist": "Complementary factors of nonzero inputs pair gcds with restricted least elements, and with lcms whenever they exist."
+    },
+    {
+      "id": "ring.gcd.primality",
+      "gist": "Every gcd domain is an IPD and admits the coprime divisor test for every product."
+    },
+    {
+      "id": "ring.gcd.product",
+      "gist": "Any gcd times any lcm is associated to the product of the two inputs."
+    },
+    {
+      "id": "ring.gcd.restricted",
+      "gist": "A common multiple can be least among those dividing the product without being least overall."
+    },
+    {
+      "id": "ring.gcd.twenty-one",
+      "gist": "In the integers with $\\sqrt{-5}$ adjoined, $21$ and $3(1+2\\sqrt{-5})$ have neither gcd nor lcm."
+    },
+    {
+      "id": "x.ring.gcd.coprime-product",
+      "gist": "Compare the lcm with the product under a restriction on common divisors."
+    },
+    {
+      "id": "x.ring.gcd.product",
+      "gist": "Compare the products of the inputs and their two extrema using only divisibility."
+    }
+  ],
+  "inventory": {
+    "definition": 7,
+    "solution": 12,
+    "statement": 39,
+    "problem": 12,
+    "proof": 39,
+    "refuted-claim": 6,
+    "witness": 6,
+    "example": 2,
+    "explanation": 1
+  }
+}

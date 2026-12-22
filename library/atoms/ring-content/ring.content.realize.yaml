@@ -1,0 +1,24 @@
+id: ring.content.realize
+kind: statement
+cluster: ring-content
+status: draft
+title: Realising all the extrema at once
+gist: The minimum and maximum prime counts of finitely many nonzero fractions are themselves realised by nonzero
+  fractions.
+body: Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]].
+  For a nonempty finite set $A$ of nonzero elements of $K$, there are nonzero $g,l$ with $v_p(g)=\operatorname{minexp}_p(A)$
+  and $v_p(l)=\operatorname{maxexp}_p(A)$ for every prime $p$, in the notation of [[ring.content.fraction-extrema]].
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Provide a finite set of prime classes per entry.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Form signed power products inside the field.
+- atom: ring.content.fraction-extrema
+  capability: read
+  reason: Interpret the simultaneous target values as the two extrema.

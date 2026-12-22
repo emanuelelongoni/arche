@@ -1,0 +1,42 @@
+id: x.ring.localisation.units.solution
+kind: solution
+cluster: fractions
+status: draft
+title: Reverse the two entries
+gist: The inverse of $m/1$ is $1/m$ since their product is $m/m$.
+body: |-
+  *The answer*
+
+  Yes. Use $1/m$, which is a valid name precisely because $m$ belongs to the denominator set.
+
+  *The argument*
+
+  *Step 1.* The product in either order is $1$. By [[ring.localisation.arithmetic]] both orders give $(m\cdot1)/(1\cdot m)=m/m$. This class is $1$ by [[ring.localisation.identity]], which verifies the unit formula in [[ring.localisation.units]]. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Compute the product of the reversed names.
+- atom: ring.localisation.identity
+  capability: apply
+  reason: Evaluate the diagonal class.
+- atom: ring.localisation.units
+  capability: recognise
+  reason: Read the inverse as an instance of denominator inversion.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: multiply
+  title: Compare with the identity
+  output: The product in either order is $1$.
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationClasses.lean
+  declaration: Arche.Rings.LocalisationClasses.unit
+  scope: The theorem exhibits the proposed inverse in the localisation itself.
+solves: x.ring.localisation.units

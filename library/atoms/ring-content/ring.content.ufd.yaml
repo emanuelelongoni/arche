@@ -2,7 +2,8 @@ id: ring.content.ufd
 kind: statement
 cluster: ring-content
 status: draft
-body: In a unique factorisation domain, an element is irreducible if and only if it is prime.
+body: |-
+  In a unique factorisation domain, an element is irreducible if and only if it is prime. Here [[ring.content.unique]] requires existence as well as uniqueness of factorisations of nonzero nonunits, and [[ring.content.criteria]] excludes $0$ from both tests.
 source:
   path: library/sources/R.p119-122.factorisations.json
   part: ufd
@@ -15,7 +16,5 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Compare the product and divisibility tests.
-annotations:
-  quoted:
-  - Theorem 5.6, UFD implies IPD. In Lean use Prime.irreducible and Irreducible.prime with the available
-    decomposition instances.
+title: Two tests in a unique factorisation domain
+gist: Unique factorisation connects splitting an element with dividing a product.

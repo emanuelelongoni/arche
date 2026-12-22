@@ -1,0 +1,23 @@
+id: ring.equal-columns.right-identities
+kind: statement
+cluster: ring-identities
+status: draft
+title: Right identities among matrices with equal columns
+gist: One linear equation describes a whole line of right identities.
+body: |-
+  For real parameters let
+
+  $$D(a,b)=\begin{pmatrix}a&a\\b&b\end{pmatrix}.$$
+
+  In the ring of all such matrices, $D(x,y)$ is a right identity exactly when $x+y=1$. There are infinitely many such identities and multiplication is noncommutative.
+requires:
+- atom: ring.equal-columns
+  capability: read
+  reason: Interpret the parameters as the common column.
+- atom: ring.one-sided-identity
+  capability: read
+  reason: The candidate must fix every possible column on its left.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []

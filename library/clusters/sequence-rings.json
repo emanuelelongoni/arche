@@ -1,6 +1,6 @@
 {
   "id": "ring.seq",
-  "scope": "Roman III 1.8 on multiplication and identities in three sequence spaces. Transfer to two lines in a product ring. Only the ambient operations and the relevant convention from earlier passages.",
+  "scope": "Roman III 1.8 on multiplication and identities in three sequence spaces. Transfer to two lines in a product ring. Only the ambient operations and the relevant convention from earlier passages. Formal series under convolution, unit tests, and polynomial examples with arbitrary variables or matrix coefficients. Function rings and related constructions, including shifts, endomorphisms, continuous germs and subsets.",
   "blueprint": "library/evidence/sequence-rings.md",
   "anchors": [
     {
@@ -198,17 +198,161 @@
     {
       "id": "x.ring.seq.pairs.solution",
       "gist": "Give three verdicts per design and locate the unavailable test."
+    },
+    {
+      "id": "ring.seq.composition.witness",
+      "gist": "The constant function $1$ sends a sum to $1$, but adding its two outputs gives $1+1$."
+    },
+    {
+      "id": "ring.seq.composition",
+      "gist": "The proposed ring fails left distributivity over every nonzero ring."
+    },
+    {
+      "id": "ring.seq.endomorphisms.examples.proof",
+      "gist": "Integer endomorphisms act by scalars, but swapping coordinates changes which coordinate a projection retains."
+    },
+    {
+      "id": "ring.seq.endomorphisms.examples",
+      "gist": "The endomorphism ring of the integers is commutative, whereas that of two copies of the integers is not."
+    },
+    {
+      "id": "ring.seq.endomorphisms.linear.proof",
+      "gist": "Sums, negatives and composites of linear maps still preserve scalar multiplication."
+    },
+    {
+      "id": "ring.seq.endomorphisms.linear",
+      "gist": "Linear maps from a vector space to itself form a ring under pointwise addition and composition."
+    },
+    {
+      "id": "ring.seq.endomorphisms.proof",
+      "gist": "The outer map preserves sums exactly because it is an endomorphism."
+    },
+    {
+      "id": "ring.seq.endomorphisms",
+      "gist": "Additive self-maps of an abelian group form a ring under pointwise sum and composition."
+    },
+    {
+      "id": "ring.seq.false-constant.witness",
+      "gist": "A single positive-degree coefficient distinguishes this unit from every constant."
+    },
+    {
+      "id": "ring.seq.false-constant",
+      "gist": "Must every polynomial unit be constant even if its coefficient ring has zero divisors?"
+    },
+    {
+      "id": "ring.seq.germs.proof",
+      "gist": "A finite number of local agreements hold simultaneously on a smaller interval around zero."
+    },
+    {
+      "id": "ring.seq.germs",
+      "gist": "Agreement on some interval around zero lets continuous functions be added and multiplied as germs."
+    },
+    {
+      "id": "ring.seq.interval.proof",
+      "gist": "The constant function $1$, differences and products stay continuous on the interval."
+    },
+    {
+      "id": "ring.seq.interval",
+      "gist": "Continuous real functions on a closed interval form a commutative subring of the full pointwise function ring."
+    },
+    {
+      "id": "ring.seq.leading-product",
+      "gist": "The top degree has one contributing pair of terms."
+    },
+    {
+      "id": "ring.seq.numbers.proof",
+      "gist": "Taking absolute values makes both factors of an integer product equal to $1$ in magnitude when the product is $1$."
+    },
+    {
+      "id": "ring.seq.numbers",
+      "gist": "The integers, rationals, reals and complex numbers are commutative rings, and the integer units are exactly $1$ and $-1$."
+    },
+    {
+      "id": "ring.seq.series.order",
+      "gist": "The first surviving coefficient measures how far a series starts from degree zero."
+    },
+    {
+      "id": "ring.seq.series.ring.proof",
+      "gist": "Associativity amounts to two enumerations of the same triples."
+    },
+    {
+      "id": "ring.seq.series.ring",
+      "gist": "The series with coefficient 1 at zero and zeros elsewhere serves as the multiplicative identity."
+    },
+    {
+      "id": "ring.seq.series.unit.geometric",
+      "gist": "A finite geometric identity in each degree replaces analytic convergence."
+    },
+    {
+      "id": "ring.seq.series.unit.recursion",
+      "gist": "A triangular system determines each new coefficient from earlier ones."
+    },
+    {
+      "id": "ring.seq.series.unit",
+      "gist": "Only the coefficient in degree zero decides invertibility."
+    },
+    {
+      "id": "ring.seq.series",
+      "gist": "Every coefficient of a product needs only finitely many entries of each input."
+    },
+    {
+      "id": "ring.seq.shifts.proof",
+      "gist": "Every output position copies a fixed input position or is always zero."
+    },
+    {
+      "id": "ring.seq.shifts",
+      "gist": "Dropping the first term and inserting a leading zero both define linear operators."
+    },
+    {
+      "id": "ring.seq.subsets.proof",
+      "gist": "Intersecting with a fixed set preserves exclusive membership inside it and excludes every outside point."
+    },
+    {
+      "id": "ring.seq.subsets",
+      "gist": "Intersection distributes over symmetric difference, with the whole set as multiplicative identity."
+    },
+    {
+      "id": "ring.seq.variables.proof",
+      "gist": "Two different finiteness conditions keep the set of variables small."
+    },
+    {
+      "id": "ring.seq.variables",
+      "gist": "Each calculation takes place in some finite collection of slots."
+    },
+    {
+      "id": "x.ring.seq.matrix-inverse.solution",
+      "gist": "The quadratic term disappears because its coefficient vanishes."
+    },
+    {
+      "id": "x.ring.seq.matrix-inverse",
+      "gist": "Determine whether a linear polynomial over a matrix ring can be inverted."
+    },
+    {
+      "id": "x.ring.seq.real-addition.solution",
+      "gist": "The zero function and pointwise negatives complete the abelian group of real functions."
+    },
+    {
+      "id": "x.ring.seq.real-addition",
+      "gist": "Check the additive structure of the set of all real self-maps."
+    },
+    {
+      "id": "x.ring.seq.real-composition.solution",
+      "gist": "Composition cannot distribute on the left because a constant function need not preserve doubling."
+    },
+    {
+      "id": "x.ring.seq.real-composition",
+      "gist": "Test composition as multiplication on all real self-maps."
     }
   ],
   "inventory": {
-    "object": 3,
-    "definition": 5,
+    "statement": 22,
+    "refuted-claim": 5,
+    "proof": 24,
     "explanation": 9,
-    "statement": 11,
-    "proof": 11,
-    "problem": 2,
-    "refuted-claim": 3,
-    "witness": 3,
-    "solution": 2
+    "object": 3,
+    "problem": 5,
+    "definition": 7,
+    "solution": 5,
+    "witness": 5
   }
 }

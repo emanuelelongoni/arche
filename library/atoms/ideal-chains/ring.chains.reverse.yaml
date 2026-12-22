@@ -2,7 +2,9 @@ id: ring.chains.reverse
 kind: statement
 cluster: ideal-chains
 status: draft
-body: If every two-sided ideal of a ring is finitely generated, the ring satisfies ACC.
+body: If every two-sided ideal of a ring is finitely generated, the ring satisfies ACC. Here the ring has an identity
+  and ACC means that for every ascending chain $I_0\subseteq I_1\subseteq\cdots$ of two-sided ideals some $I_n$
+  equals every $I_m$ with $m\ge n$.
 source:
   path: library/sources/R.p183-186.chains.json
   part: reverse
@@ -15,3 +17,5 @@ requires:
 - atom: ring.chains.generation
   capability: read
   reason: Recognise finite generation inside the ambient ring.
+title: Finite generation forces the ascending chain condition
+gist: If every ideal has finitely many generators, every ascending sequence of ideals eventually stops.

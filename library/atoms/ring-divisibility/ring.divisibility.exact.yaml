@@ -1,0 +1,33 @@
+id: ring.divisibility.exact
+kind: definition
+cluster: ring-divisibility
+status: draft
+title: Exact division inside a domain
+gist: The expression $a/b$ names an element of the given domain when $b$ is nonzero and divides $a$.
+body: |-
+  In an integral domain $D$ as in [[ring.forced.domain]], suppose $b\ne0$ and $b\mid a$. The **exact quotient** $a/b$ is the unique $q\in D$ satisfying $bq=a$, by [[ring.divisibility.unique]].
+
+  For example, $12/3=4$ in $\mathbb Z$ because $3\cdot4=12$. There is no exact quotient $3/12$ in $\mathbb Z$, since no integer multiplied by $12$ gives $3$. The pair $(3,12)$ still represents a formal fraction [[ring.forced.pairs]]. These two uses of the slash have different conditions on the numerator.
+
+  If $b$ is a unit as in [[grp.foundations.invertible-element]], then $a/b=ab^{-1}$ for every $a$. Indeed, $b(ab^{-1})=a(bb^{-1})=a$, so multiplication by the inverse gives the required quotient.
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Fix the ring in which the quotient has to exist.
+- atom: ring.divisibility.unique
+  capability: apply
+  reason: Justify naming the unique solution by a single expression.
+- atom: ring.forced.pairs
+  capability: read
+  reason: Contrast the conditions on an exact quotient with those on a pair representing a fraction.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Turn the inverse equation into an explicit formula for division by a unit.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/ExactQuotients.lean
+  declaration: Arche.ExactQuotients.unitValue
+  scope: For a unit denominator, its inverse times the dividend satisfies the exact quotient equation.

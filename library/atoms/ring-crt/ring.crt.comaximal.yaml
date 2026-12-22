@@ -1,0 +1,39 @@
+id: ring.crt.comaximal
+kind: definition
+cluster: ring-crt
+status: draft
+title: Coprime ideals and coprime elements
+gist: Two ideals are coprime when their sum fills the ring, or equivalently when they split the identity.
+body: |-
+  In a commutative ring $R$ with identity, ideals $I,J$ [[ring.split.ideals]] are **coprime**, or **comaximal**, if $I+J=R$, where $I+J=\{i+j:i\in I,\ j\in J\}$. This is equivalent to
+  $$1=i+j\quad(i\in I,\ j\in J).$$
+  Indeed, membership of $1$ in the sum gives the splitting, and any splitting gives $r=ri+rj$ in the sum for every $r\in R$.
+
+  Elements $a,b$ are **coprime** here when their principal ideals [[ring.factors.associates]] are coprime. Equivalently, $ua+vb=1$ for some $u,v\in R$. For instance $1=2\cdot3-5$ gives a splitting with $6\in(3)$ and $-5\in(5)$ in $\mathbb Z$. The integers $3$ and $5$ are therefore coprime.
+
+  The name **relatively prime** is also used for this condition. In the divisibility convention for nonzero elements of a domain, **relatively prime** means only that every common divisor is a unit [[ring.gcd.relative]]. A divisor of both $a$ and $b$ divides $ua+vb$, so the identity above implies that test. The converse fails [[ring.gcd.false-bezout]]. In $\mathbb Z[X]$ the pair $2,X$ has only unit common divisors [[ring.gcd.false-bezout.witness]], but $2u+Xv$ always has even constant term.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Use closure under multiplication to pass from the splitting to every ring element.
+- atom: ring.factors.associates
+  capability: read
+  reason: Read coprimeness of elements through the corresponding ideals.
+- atom: ring.gcd.relative
+  capability: read
+  reason: Compare the combination equal to $1$ with the common divisor test.
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.splitting
+  scope: The ideal sum contains the identity exactly when Submodule.mem_sup supplies the two summands.
+relations:
+- relation: contrasts-with
+  target: ring.gcd.false-bezout
+  reason: Only the common divisor test holds for $2,X$ in the integer polynomial ring.
+- relation: illuminates
+  target: ring.gcd.false-bezout.witness
+  reason: The constant and linear coefficients give the two different tests.

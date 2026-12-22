@@ -2,7 +2,9 @@ id: ring.content.naive
 kind: refuted-claim
 cluster: ring-content
 status: draft
-body: Every nonconstant integer polynomial that is irreducible over ℚ is irreducible over ℤ.
+body: The claim is that every nonconstant integer polynomial that is irreducible [[ring.content.criteria]]
+  over $\mathbb Q$ is irreducible over $\mathbb Z$. For the rational test apply the embedding [[ring.forced.rationals]]
+  coefficientwise [[ring.content.maps]].
 source:
   path: library/sources/R.p155-158.gauss.json
   part: naive
@@ -14,7 +16,9 @@ requires:
   reason: Interpret irreducibility in each ring.
 - atom: ring.forced.rationals
   capability: read
-  reason: Use the inclusion into ℚ.
+  reason: View the original integer coefficients in the rational field.
 - atom: ring.content.maps
   capability: read
   reason: Apply it to each coefficient.
+title: Does rational irreducibility suffice?
+gist: Irreducibility over $\mathbb Q$ need not imply irreducibility over $\mathbb Z$.

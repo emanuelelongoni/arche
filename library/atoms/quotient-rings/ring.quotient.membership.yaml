@@ -1,0 +1,23 @@
+id: ring.quotient.membership
+kind: statement
+cluster: quotient-rings
+status: draft
+title: Recovering membership from a class
+gist: An additive subgroup containing the ideal contains every representative of each of its classes.
+body: |-
+  Let $I$ be a two-sided ideal of a ring $R$ with identity, let $H$ be an additive subgroup containing $I$ and let $r\in R$. Then
+  $$r+I\in H/I\quad\Longleftrightarrow\quad r\in H,$$
+  where $H/I=\{h+I:h\in H\}$.
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 22
+  last: 22
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Compare the ideal and the subgroup using their common additive structure.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: Read membership in a set of cosets of the additive group.

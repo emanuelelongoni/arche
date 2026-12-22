@@ -1,0 +1,85 @@
+id: ring.splitting.common.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: A common divisor becomes visible at a root
+gist: A Bézout identity excludes common roots, while a common nonunit divisor supplies one in an extension.
+body: |-
+  *The idea*
+
+  Looking for roots only in the coefficient field can miss a whole common quadratic. A common factor of positive degree already supplies a common root once we adjoin a root of that factor. In the other direction an identity with value $1$ remains valid however far the field is enlarged.
+
+  *The argument*
+
+  *Step 1.* Relative primality rules out a common root in every extension. By [[ring.poly.bezout]], if the pair is relatively prime there are $u,v\in F[X]$ with $uf+vg=1$. In any extension substitute a proposed common root $a$ [[ring.reduction.root]]. Coefficient inclusion and evaluation preserve sums and products by [[ring.poly.induced]] and [[ring.poly.evaluation]], so
+  $$1=u(a)f(a)+v(a)g(a)=0.$$
+  This contradicts the field law $1\ne0$ [[ring.witt.field]].
+
+  *Step 2.* If no extension supplies a common root, every common divisor is a unit. Let $t$ divide both inputs. If $t=0$ then both inputs are zero, so $0\in F$ is a common root. In fact the pair of zero polynomials also has the nonunit common divisor $X$ [[ring.content.units]], as the equivalence predicts.
+
+  For $t\ne0$, suppose $t$ is a nonunit. Its degree is positive by [[ring.content.units]], so [[ring.splitting.root]] gives a root $a$ of $t$ in some extension. By divisibility [[ring.factors.associates]] write $f=tb$ and $g=tc$. Substitution gives
+  $$f(a)=t(a)b(a)=0,\qquad g(a)=t(a)c(a)=0.$$
+  This would be a common root, so every common divisor must be a unit. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 7
+  last: 7
+references: []
+requires:
+- atom: ring.poly.induced
+  capability: apply
+  reason: Transport the polynomial combination to the extension field.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Substitute the proposed common root into the identity.
+- atom: ring.poly.bezout
+  capability: apply
+  reason: Express one as a polynomial combination over the original field.
+- atom: ring.reduction.root
+  capability: apply
+  reason: Evaluate both inputs at the proposed root.
+- atom: ring.witt.field
+  capability: apply
+  reason: Exclude equality of zero and the identity after substitution.
+- atom: ring.content.units
+  capability: apply
+  reason: Turn noninvertibility of a nonzero polynomial into positive degree.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Transfer a root of the common divisor to both multiples.
+- atom: ring.splitting.root
+  capability: apply
+  reason: Adjoin one root of the nonconstant common divisor without needing either input to split.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exclude a common zero
+  output: Relative primality rules out a common root in every extension.
+  after: []
+- id: s2
+  title: Adjoin a root of the common divisor
+  output: If no extension supplies a common root, every common divisor is a unit.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/SplitTower.lean
+  declaration: Arche.RootCopy.common
+  scope: Uses IsRelPrime.isCoprime and evaluation of the identity in exclude. In the converse zero_dvd_iff
+    handles a zero divisor of both inputs, and root gives a root of a positive-degree common divisor.
+    Shared quantifies over fields in the base universe, and exclude works in any universe.
+proves: ring.splitting.common
+hypotheses:
+- hypothesis: The inputs are over a field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The inputs are relatively prime in the forward direction.
+  used_in:
+  - s1
+- hypothesis: No extension supplies a common root in the reverse direction.
+  used_in:
+  - s2

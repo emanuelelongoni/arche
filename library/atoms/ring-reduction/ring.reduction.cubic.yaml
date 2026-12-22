@@ -1,0 +1,30 @@
+id: ring.reduction.cubic
+kind: statement
+cluster: ring-reduction
+status: draft
+title: The root test for cubics
+gist: Over a field, a cubic is irreducible exactly when it has no root in that field.
+body: Let $K$ be a field [[ring.witt.field]] and let $f\in K[X]$ have degree $3$ [[ring.content.polynomials]].
+  Then $f$ is irreducible [[ring.content.criteria]] if and only if $f(t)\ne0$ for every $t\in K$, that is,
+  $f$ has no root [[ring.reduction.root]] in $K$.
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Allow division by a nonzero leading coefficient.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Require degree exactly $3$.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret the failure of every proper split.
+- atom: ring.reduction.root
+  capability: read
+  reason: Read the test as evaluation at each field element.
+relations:
+- target: ring.reduction.quadratic
+  reason: The same root test is valid in degree $2$.
+  relation: illuminates

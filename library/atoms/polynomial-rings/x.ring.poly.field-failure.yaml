@@ -1,0 +1,30 @@
+id: x.ring.poly.field-failure
+kind: problem
+cluster: polynomial-rings
+status: draft
+title: Adjoining a variable to a Euclidean domain
+gist: Give an example deciding whether Euclidean division must pass to a polynomial ring.
+body: Find a Euclidean domain [[ring.euclid.norm]] $R$ such that its polynomial ring [[ring.poly.degree]]
+  $R[Y]$ is not Euclidean. Exclude all possible Euclidean norms.
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 29
+  last: 29
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: The starting domain needs a norm admitting division, and the extension must lack every such
+    norm.
+- atom: ring.poly.degree
+  capability: read
+  reason: Interpret the new indeterminate independently of the original ring.
+exercises:
+- atom: ring.poly.field-failure
+  capability: apply
+- atom: ring.euclid.generator
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

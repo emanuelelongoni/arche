@@ -1,0 +1,30 @@
+id: ring.factors.redistribute
+kind: statement
+cluster: ring-factors
+status: draft
+title: Redistributing units among factors
+gist: After matching associates, unit multipliers preserve the product exactly when their product is $1$.
+body: |-
+  In an integral domain [[ring.forced.domain]], fix an irreducible factorisation $a=\prod_{i=1}^n x_i$ as in [[ring.factors.decomposition]]. For a list $y_1,\ldots,y_n$, the following are equivalent.
+
+  * The $y_i$ are respectively associates [[ring.factors.associates]] of the $x_i$ and have product $a$.
+  * There are units [[ring.content.criteria]] $u_i$ with $y_i=x_i u_i$ and $\prod_i u_i=1$.
+
+  The $y_i$ are then irreducible. If the given factorisation is essentially unique, these changes and permutations give all irreducible factorisations of $a$.
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Work where a nonzero product can be cancelled.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Interpret the final assertion about exhausting all products.
+- atom: ring.factors.associates
+  capability: read
+  reason: Compare each pair in the given order.
+- atom: ring.content.criteria
+  capability: read
+  reason: Read the inverse condition on each multiplier.

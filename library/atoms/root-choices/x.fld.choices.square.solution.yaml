@@ -2,24 +2,61 @@ id: x.fld.choices.square.solution
 kind: solution
 cluster: root-choices
 status: draft
-body: The degree difference excludes squares equal to t. The minimal polynomial X² − t gives degree
-  two but has only one distinct root in the closure, hence just one embedding. It is inseparable.
-  The extension is purely inseparable since b² belongs to K, and is normal. The shortcut counts
-  a name twice.
+body: |-
+  *Answer*
+
+  The minimal polynomial is $X^2-t$, so $[K(b):K]=2$. There is just one embedding fixing $K$. The polynomial is inseparable and the extension is purely inseparable and normal. Thus using the degree as the count fails here.
+
+  *The argument*
+
+  *Step 1.* The minimal polynomial has degree two. Over $K=\mathbb F_2(t)$ the degree difference excludes squares equal to $t$ [[fld.choices.no-square]]. The equation $b^2=t$ therefore gives a monic quadratic with no root in $K$, and no polynomial of degree one over $K$ can vanish at $b$. Hence $X^2-t$ is minimal. The basis of short powers [[fld.choices.powers]] consists of $1,b$.
+
+  *Step 2.* The two degree positions yield just one possible image. In characteristic two
+  $$X^2-t=X^2-b^2=(X-b)^2.$$
+  Every embedding must send $b$ to a root and this root is unique, so only the inclusion works. The split polynomial is inseparable. Since $b^2$ belongs to $K$, the extension is purely inseparable and hence normal, as in [[fld.choices.shortcut.witness]]. The degree shortcut counts a name twice. $\blacksquare$
 source:
   path: library/sources/F.p065-068.choices.json
   part: square.solution
 references:
 - arche.choices.square.answer
 requires:
-- atom: fld.choices.no-square.proof
+- atom: fld.choices.no-square
   capability: apply
   reason: Do the parity test on the base field.
 - atom: fld.choices.shortcut.witness
   capability: apply
   reason: Check all remaining parts for a root in the fixed closure.
+- atom: fld.choices.powers
+  capability: apply
+  reason: Translate the quadratic minimal polynomial into a two-element basis.
 solves: x.fld.choices.square
 lean:
   path: lean/Arche/Lessons/RootChoices.lean
   declaration: Arche.RootChoices.squareCase
   scope: For each b squaring to t, including the repeated factorisation and both field properties.
+title: A single image for a quadratic generator
+gist: The extension has degree two but only one embedding, and it is normal despite the repeated root.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find the degree
+  output: The minimal polynomial has degree two.
+  after: []
+- id: s2
+  title: Count possible images
+  output: The two degree positions yield just one possible image.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Rational function field in characteristic two
+  used_in:
+  - s1
+  - s2
+- hypothesis: A square root in the algebraic closure
+  used_in:
+  - s1
+  - s2

@@ -2,8 +2,8 @@ id: ring.seq.limited-closure
 kind: statement
 cluster: sequence-rings
 status: draft
-body: Over ℝ and over ℂ, ℓ∞(F) is a vector subspace of Seq(F) and contains zero and is closed under
-  sums, negatives and coordinatewise products.
+body: |-
+  Write ℓ∞(F) for the bounded sequences with entries in F. Over ℝ and over ℂ, ℓ∞(F) is a vector subspace of Seq(F) and contains zero and is closed under sums, negatives and coordinatewise products.
 source:
   path: library/sources/R.x1.8.json
   part: limited-closure
@@ -12,13 +12,15 @@ references:
 requires:
 - atom: ring.seq.scalars
   capability: read
-  reason: Use ordinary arithmetic in either ℝ or ℂ.
+  reason: Use the absolute value of a scalar to scale a bound.
 - atom: ring.seq.ambient
   capability: read
-  reason: Read the coordinate formulae and the constant sequences.
+  reason: Compute sums and products at each index before choosing a common bound.
 - atom: ring.seq.limited
   capability: read
-  reason: Test the membership condition for ℓ∞(F).
+  reason: Require a bound independent of the coordinate.
 - atom: lin.maps.vector-laws
   capability: read
-  reason: Read the zero, addition and scalar tests for a subspace.
+  reason: Recognise the subspace conditions among the closure tests.
+title: Closure of bounded sequences
+gist: Uniform bounds control pointwise products as well as linear combinations.

@@ -1,0 +1,32 @@
+id: ring.factors.rational-gcd
+kind: statement
+cluster: ring-factors
+status: draft
+title: A gcd domain without irreducible factorisations
+gist: Finite sums of nonnegative rational powers over the complex numbers have gcds but no irreducibles.
+body: |-
+  Let $S=\mathbb C[x^{\mathbb Q_{\ge0}}]$ consist of the finite sums of [[ring.factors.rational-exponents]]. This is a gcd domain [[ring.gcd.domains]]. More precisely, for every $f,g\in S$, some gcd $d$ in the sense of [[ring.gcd.extrema]] satisfies
+  $$d=fa+gb\qquad (a,b\in S).$$
+  The prime and irreducible elements of $S$ coincide, so $S$ is an IPD [[ring.gcd.ipd]]. Yet $S$ fails the existence condition for a factorisation domain [[ring.factors.decomposition]]. In particular, $x$ is a nonzero nonunit with no factorisation into irreducibles.
+
+  For example, take $f=x^{1/2}$ and $g=x^{1/3}$. Then $f=x^{1/6}g$, so $g$ divides both and any common divisor divides $g$.
+source:
+  path: library/evidence/factorisation-and-closure.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.rational-exponents
+  capability: read
+  reason: Require finite support while allowing denominators of arbitrary size.
+- atom: ring.gcd.domains
+  capability: read
+  reason: Ask for a gcd for every pair, including zero inputs.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Test a proposed gcd against all common divisors in the larger ring.
+- atom: ring.gcd.ipd
+  capability: read
+  reason: Interpret coincidence of the prime and irreducible tests.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Distinguish existence of irreducible lists from existence of gcds.

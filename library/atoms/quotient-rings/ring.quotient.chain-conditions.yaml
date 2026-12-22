@@ -1,0 +1,27 @@
+id: ring.quotient.chain-conditions
+kind: statement
+cluster: quotient-rings
+status: draft
+title: Chain conditions across an ideal
+gist: Either chain condition holds in a ring exactly when it holds in the quotient and among the ambient
+  ideals inside the fixed ideal.
+body: |-
+  Let $R$ be a unital ring, $I$ a two-sided ideal and $C$ either ACC or DCC on two-sided ideals. Then $R$ satisfies $C$ if and only if both of the following hold.
+
+  - The quotient ring $R/I$ satisfies $C$.
+  - The two-sided ideals of $R$ contained in $I$, ordered by inclusion, satisfy $C$.
+
+  Use the same direction of inclusion in all three families.
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 9
+  last: 9
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Choose either the ascending or the descending convention throughout.
+- atom: ring.split.ideals
+  capability: read
+  reason: Use absorption by all ring elements for ideals inside the fixed ideal.

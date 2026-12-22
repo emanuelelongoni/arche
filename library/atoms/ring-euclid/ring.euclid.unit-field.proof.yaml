@@ -1,0 +1,69 @@
+id: ring.euclid.unit-field.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: A sum of units cannot have larger norm
+gist: The sum bound keeps every nonzero sum of units at the minimum norm, so it remains a unit.
+body: |-
+  *The idea*
+
+  Multiplication poses no difficulty because the inverses of two units give an inverse for their product. Addition is different. For example $1+1$ is not a unit of the integers. Unique division forces addition to stay within the smallest norm level unless the sum vanishes.
+
+  *The argument*
+
+  *Step 1.* For $x\ne0$, $\delta(x)=\delta(1)$ exactly when $x$ is a unit. The element $1$ divides $x$, so [[ring.euclid.norm]] gives $\delta(1)\le\delta(x)$. If $x$ is a unit it divides $1$ too. Conversely, when the norms agree, divide $1$ by $x$. A nonzero remainder would have norm below $\delta(1)$, impossible because $1$ divides it. Hence $1=qx$, so $x$ is a unit with inverse $q$.
+
+  *Step 2.* $U_0$ is closed under addition. Adding zero changes nothing. For units $u,v$ with $u+v\ne0$, [[ring.euclid.sum-bound]] gives
+    $$\delta(1)\le\delta(u+v)\le\max\{\delta(u),\delta(v)\}=\delta(1).$$
+    The minimum test makes $u+v$ a unit. A vanishing sum is already in $U_0$.
+
+  *Step 3.* The inherited operations make this a field. Both $0$ and $1$ belong and they are distinct. Negation preserves units since $(-u)(-u^{-1})=1$, and $(uv)^{-1}=v^{-1}u^{-1}$. Zero absorbs products. Every nonzero member has its inverse in $U_0$, and the other laws hold in $R$. This gives [[ring.witt.field]]. $\blacksquare$
+requires:
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Force the remainder on dividing the identity to vanish at the minimum.
+- atom: ring.euclid.sum-bound
+  capability: apply
+  reason: Bound a nonzero sum of units by their common norm.
+- atom: ring.witt.field
+  capability: apply
+  reason: Finish by checking inherited field operations and inverses.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.unit-field
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The minimum
+  output: For $x\ne0$, $\delta(x)=\delta(1)$ exactly when $x$ is a unit.
+- id: s2
+  title: Sums
+  output: $U_0$ is closed under addition.
+  after:
+  - s1
+- id: s3
+  title: Remaining field laws
+  output: The inherited operations make this a field.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The specified norm governs division and is monotone on multiples.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Division is unique.
+  used_in:
+  - s2
+- hypothesis: The original ring is a nonzero commutative ring with identity.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/UniqueDivision.lean
+  declaration: Arche.Division.coefficients
+  scope: Construct a subring with precisely the given membership test and prove IsField by inverting units.

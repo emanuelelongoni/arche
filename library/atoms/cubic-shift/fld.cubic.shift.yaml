@@ -3,8 +3,9 @@ kind: statement
 cluster: cubic-shift
 status: draft
 body: |-
-  Let $K$ be a field, let $F = X^3 + bX^2 + cX + d$ be a monic cubic in $K[X]$, and let $h \in K$. Write $F(Y + h)$ for the polynomial in $K[Y]$ obtained by putting $Y + h$ for $X$. Then
-  $$F(Y + h) = Y^3 + (b + 3h)\,Y^2 + (c + 2bh + 3h^2)\,Y + F(h).$$
+  Let $K$ be a field [[ring.witt.field]], let $F = X^3 + bX^2 + cX + d$ be a monic cubic in $K[X]$ [[ring.content.polynomials]], and let $h \in K$. Write $F(Y + h)$ for the polynomial in $K[Y]$ obtained by putting $Y + h$ for $X$ [[fld.indets.slots]]. Then
+  $$F(Y + h) = Y^3 + (b + 3h)\,Y^2 + (c + 2bh + 3h^2)\,Y + F(h),$$
+  where $F(h)$ means evaluation at $h$ [[ring.reduction.root]].
 source:
   path: library/sources/F.p188-191.cubic-shift.json
   part: shift
@@ -23,3 +24,5 @@ requires:
 - atom: ring.reduction.root
   capability: read
   reason: The constant term F(h) is the value of F at the element h.
+title: Coefficients of a translated monic cubic
+gist: Translation by $h$ changes the quadratic coefficient from $b$ to $b+3h$ and the constant term to $F(h)$.

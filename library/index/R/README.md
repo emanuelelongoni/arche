@@ -25,19 +25,19 @@ existing reading of the passage or task. The first entry in an overlapping
 passage carries the link.
 
 <!-- table -->
-| Chapter | Entries | Exact | Stronger | Partial | Missing | Exercise parts that a problem atom sets | Printed proofs held by the same route | Printed answers held by the same route | Closest match has a linked Lean certificate | Closest match has Lean named only in a comment | Faults in print |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| [1. Ring operations and subrings](chapter-1.md) | 157 | 23 | 21 | 43 | 70 | 4 of 37 | 5 of 16 | 7 of 10 | 22 of 157 | 21 of 157 | 33 |
-| [2. Ideals and quotients](chapter-2.md) | 133 | 13 | 0 | 32 | 88 | 1 of 38 | 9 of 22 | 3 of 6 | 17 of 133 | 2 of 133 | 42 |
-| [3. Ring maps and congruences](chapter-3.md) | 60 | 5 | 2 | 31 | 22 | 0 of 27 | 1 of 11 | 1 of 9 | 24 of 60 | 0 of 60 | 14 |
-| [4. Domains and fractions](chapter-4.md) | 101 | 10 | 4 | 34 | 53 | 0 of 30 | 4 of 12 | 0 of 8 | 23 of 101 | 8 of 101 | 34 |
-| [5. Factorisation and Euclidean norms](chapter-5.md) | 81 | 3 | 1 | 17 | 60 | 0 of 18 | 3 of 14 | 0 of 2 | 4 of 81 | 1 of 81 | 29 |
-| [6. Polynomials](chapter-6.md) | 149 | 15 | 1 | 48 | 85 | 0 of 35 | 5 of 33 | 0 of 3 | 26 of 149 | 3 of 149 | 55 |
-| [7. Chain conditions](chapter-7.md) | 52 | 7 | 3 | 4 | 38 | 1 of 12 | 3 of 5 | 2 of 2 | 8 of 52 | 0 of 52 | 11 |
-| [Appendix A. Background](chapter-A.md) | 29 | 22 | 2 | 3 | 2 | 0 of 0 | 3 of 7 | 0 of 0 | 6 of 29 | 0 of 29 | 4 |
-| [Appendix B. Ordered sets](chapter-B.md) | 67 | 57 | 4 | 5 | 1 | 18 of 20 | 15 of 15 | 0 of 0 | 2 of 67 | 2 of 67 | 17 |
-| [Front and back matter](chapter-F.md) | 7 | 0 | 0 | 6 | 1 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
-| **Whole book** | 836 | 155 | 38 | 223 | 420 | 24 of 217 | 48 of 135 | 13 of 40 | 132 of 836 | 37 of 836 | 242 |
+| Chapter | Entries | Exact | Stronger | Partial | Missing | Exercise parts that a problem atom sets | Questions to the reader that a problem atom sets | Printed proofs held by the same route | Printed answers held by the same route | Closest match has a linked Lean certificate | Closest match has Lean named only in a comment | Faults in print |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| [1. Ring operations and subrings](chapter-1.md) | 159 | 136 | 23 | 0 | 0 | 37 of 37 | 0 of 0 | 37 of 38 | 29 of 30 | 126 of 159 | 6 of 159 | 39 |
+| [2. Ideals and quotients](chapter-2.md) | 133 | 122 | 11 | 0 | 0 | 38 of 38 | 3 of 3 | 51 of 53 | 33 of 38 | 113 of 133 | 1 of 133 | 51 |
+| [3. Ring maps and congruences](chapter-3.md) | 60 | 55 | 5 | 0 | 0 | 27 of 27 | 0 of 0 | 12 of 13 | 17 of 20 | 55 of 60 | 0 of 60 | 18 |
+| [4. Domains and fractions](chapter-4.md) | 101 | 97 | 4 | 0 | 0 | 30 of 30 | 0 of 0 | 23 of 24 | 30 of 30 | 82 of 101 | 0 of 101 | 39 |
+| [5. Factorisation and Euclidean norms](chapter-5.md) | 82 | 75 | 7 | 0 | 0 | 18 of 18 | 0 of 0 | 42 of 45 | 16 of 18 | 70 of 82 | 0 of 82 | 36 |
+| [6. Polynomials](chapter-6.md) | 149 | 140 | 9 | 0 | 0 | 35 of 35 | 0 of 0 | 58 of 67 | 25 of 34 | 116 of 149 | 1 of 149 | 61 |
+| [7. Chain conditions](chapter-7.md) | 52 | 46 | 6 | 0 | 0 | 12 of 12 | 0 of 0 | 28 of 28 | 10 of 11 | 42 of 52 | 0 of 52 | 17 |
+| [Appendix A. Background](chapter-A.md) | 29 | 26 | 3 | 0 | 0 | 0 of 0 | 0 of 0 | 7 of 7 | 0 of 0 | 12 of 29 | 0 of 29 | 5 |
+| [Appendix B. Ordered sets](chapter-B.md) | 67 | 60 | 7 | 0 | 0 | 20 of 20 | 0 of 0 | 16 of 16 | 0 of 0 | 5 of 67 | 2 of 67 | 17 |
+| [Front and back matter](chapter-F.md) | 7 | 7 | 0 | 0 | 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
+| **Whole book** | 839 | 764 | 75 | 0 | 0 | 217 of 217 | 3 of 3 | 274 of 291 | 160 of 181 | 621 of 839 | 10 of 839 | 286 |
 <!-- /table -->
 
 ## Conventions

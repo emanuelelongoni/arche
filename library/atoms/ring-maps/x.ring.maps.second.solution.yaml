@@ -1,0 +1,70 @@
+id: x.ring.maps.second.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Remove the ideal summand
+gist: The isomorphism sends the class of a subring element to its class modulo the larger ideal.
+body: |-
+  *The answer*
+
+  The two ideals are $I$ in $S+I$ and $S\cap I$ in $S$. The isomorphism from $S/(S\cap I)$ to $(S+I)/I$ sends $s+(S\cap I)$ to $s+I$. Its surjectivity rests on the fact that an ideal summand contributes nothing to a class.
+
+  *The argument*
+
+  *Step 1.* $S+I$ is a subring, with $I$ an ideal in it and $S\cap I$ an ideal of $S$. For $s,t\in S$, $i,j\in I$, the product $(s+i)(t+j)=st+(sj+it+ij)$ belongs to $S+I$ by absorption. Addition and negatives separate into the two summands, and $1=1+0$ lies in the sum, as in [[ring.maps.subring-sum]]. Since $i=0+i$, the ideal $I$ lies inside this subring and still absorbs both ways. The intersection is an additive subgroup of $S$ absorbing multiplication on either side by $S$, since both factors stay in $S$ and an ideal factor keeps the product in $I$.
+
+  *Step 2.* The restricted projection gives the required isomorphism. The inclusion of $S$ into the sum followed by projection is a ring map $p(s)=s+I$. It reaches each class $(s+i)+I=s+I$, and $p(s)=0$ precisely for $s\in S\cap I$. Applying [[ring.forced.image]] gives
+  $$S/(S\cap I)\cong(S+I)/I,\qquad s+(S\cap I)\mapsto s+I.$$
+  This is the map in [[ring.maps.second]]. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.subring-sum
+  capability: apply
+  reason: Establish the subring closure of the sum.
+- atom: ring.forced.image
+  capability: apply
+  reason: Identify the quotient of S by the zero fibre of the restricted projection.
+- atom: ring.maps.second
+  capability: recognise
+  reason: Recognise the induced class formula as the second isomorphism.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: ambient
+  title: Check both denominators
+  output: $S+I$ is a subring, with $I$ an ideal in it and $S\cap I$ an ideal of $S$.
+- id: map
+  title: Identify the image and kernel
+  output: The restricted projection gives the required isomorphism.
+  after:
+  - ambient
+hypotheses:
+- hypothesis: S is a subring containing the identity of R.
+  used_in:
+  - ambient
+  - map
+- hypothesis: I is a two-sided ideal of R.
+  used_in:
+  - ambient
+  - map
+lean:
+  path: lean/Arche/Lessons/Rings/IsomorphismFamily.lean
+  declaration: Arche.Rings.IsomorphismFamily.second
+  scope: joined supplies all closure checks. second and onto construct the restricted projection and derive
+    the exact isomorphism from its kernel.
+solves: x.ring.maps.second
+techniques:
+- atom: tech.work-in-a-quotient
+  span:
+  - map
+  citation: Remove the ideal part of any representative.
+- atom: tech.factor-through-the-quotient
+  span:
+  - map
+  citation: Pass through the kernel of the restricted projection.

@@ -1,0 +1,25 @@
+id: ring.content.over
+kind: definition
+cluster: ring-content
+status: draft
+title: Where a polynomial factorisation lives
+gist: A factorisation is over a ring containing the coefficients of both displayed factors.
+body: |-
+  Take rings $R,S$ [[ring.divisors.ring]] inside a common ring. For a polynomial $f\in R[X]$, a factorisation $f=gh$ is **over $S$** if $g,h\in S[X]$. Equality is tested in the common polynomial ring. For instance
+  $$X^2-1=(X-1)(X+1)=\left(\frac{X-1}{2}\right)(2X+2).$$
+  Both products expand to $X^2-1$. The first factorisation is over $\mathbb Z$, whereas the second uses $1/2\in\mathbb Q$ [[ring.forced.rationals]] and is over $\mathbb Q$ only among these two rings.
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Interpret coefficient rings inside a common ring.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Read the nonintegral coefficients in the rescaled factorisation.
+relations:
+- target: fld.choices.generator
+  reason: The field of coefficients matters when testing a polynomial of an algebraic element.
+  relation: illuminates

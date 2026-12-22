@@ -1,0 +1,98 @@
+id: ring.quotient.chain-conditions.proof
+kind: proof
+cluster: quotient-rings
+status: draft
+title: Compare nested ideals by two smaller tests
+gist: Nested ideals agree once their intersections and quotient images agree, giving both chain condition equivalences.
+body: |-
+  *The idea*
+
+  Let $I$ be a two-sided ideal of a unital ring $R$. For two nested ideals, the image modulo $I$ records how closely the smaller one can approximate each element of the larger one. Their intersections with $I$ tell us whether the errors already lie in the smaller ideal. This comparison works in either direction of a chain.
+
+  *The argument*
+
+  *Step 1.* Each of the two smaller families inherits the chosen chain condition. A chain of two-sided ideals of $R$ inside $I$ already belongs to the family being tested. For a chain of quotient ideals, [[ring.quotient.ideals]] takes full preimages to a chain in the same direction. If ambient chains eventually stop, those preimages stop, so the original images stop too.
+
+  *Step 2.* If $A\subseteq B$ have the same image and the same intersection with $I$, then $A=B$. The inverse images of the two equal images are $A+I$ and $B+I$, so equality follows from [[ring.chains.pieces]]. Explicitly, for $b\in B$ take $a\in A$ with $a+I=b+I$. Since $a\in B$ as well, we get
+  $$b-a\in B\cap I=A\cap I,\qquad b=(b-a)+a\in A.$$
+  Thus no member of $B$ lies outside $A$.
+
+  *Step 3.* The two smaller conditions force the original chain to stop. For each term $J_i$ take $J_i\cap I$ and the image $(J_i+I)/I$. These operations preserve inclusion, and adding $I$ does not change the image. Both resulting chains stabilise by hypothesis. From the later of their stopping stages onwards, any two terms have the same image and intersection. They are nested, so they agree. This proves eventual constancy for either choice of direction. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 8
+  last: 8
+references: []
+requires:
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Lift quotient chains and recognise the image of the sum with the ideal.
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Apply the chosen condition to both sequences and compare stopping stages.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: Put the difference of two representatives in the given ideal.
+- atom: ring.chains.pieces
+  capability: apply
+  reason: Recover nested ideals from their common sum and intersection with the given ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Pass the condition down
+  output: Each of the two smaller families inherits the chosen chain condition.
+  after: []
+- id: s2
+  title: Compare two nested terms
+  output: If $A\subseteq B$ have the same image and the same intersection with $I$, then $A=B$.
+  after: []
+- id: s3
+  title: Choose a common stage
+  output: The two smaller conditions force the original chain to stop.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.conditions
+  scope: One Boolean selects the order direction for all three families. descend pulls a chain back and assemble
+    uses the maximum of the two stopping stages with equalOfPieces.
+proves: ring.quotient.chain-conditions
+hypotheses:
+- hypothesis: The ring is unital and the ideal is two-sided.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The ambient chain condition holds in the forward implication.
+  used_in:
+  - s1
+- hypothesis: The quotient chain condition holds in the reverse implication.
+  used_in:
+  - s3
+- hypothesis: The ideals of the ambient ring inside the given ideal satisfy the condition in the reverse implication.
+  used_in:
+  - s3
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: Lift the chain by full preimages.
+  span:
+  - s1
+- atom: tech.intersection-and-image-determine-the-subgroup
+  citation: Use equal images and intersections to identify comparable terms.
+  span:
+  - s2
+  - s3
+- atom: tech.turn-coset-equality-into-membership
+  citation: Place the approximation error in the fixed ideal.
+  span:
+  - s2
+relations:
+- relation: illuminates
+  target: grp.series.chain-conditions-closure
+  reason: This is the two-sided ideal version of the group extension comparison, with the ambient absorption
+    conditions retained.

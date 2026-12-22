@@ -1,0 +1,27 @@
+id: x.ring.sets.maximal
+kind: problem
+cluster: ordered-sets
+status: draft
+title: Finding an endpoint in a finite order
+gist: Determine what finiteness guarantees about moving upward in a nonempty poset.
+body: Let $P$ be a nonempty finite poset [[grp.order.poset]]. Prove that $P$ contains a maximal element in the sense
+  of [[grp.order.extremal-elements]].
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Use the strict comparison induced by the finite partial order.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Identify the required stopping condition.
+source:
+  path: library/evidence/order-notation.md
+  original: true
+references: []
+exercises:
+- atom: grp.order.poset
+  capability: apply
+- atom: grp.order.extremal-elements
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

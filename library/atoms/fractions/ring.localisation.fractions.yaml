@@ -1,0 +1,34 @@
+id: ring.localisation.fractions
+kind: statement
+cluster: fractions
+status: draft
+title: Localising at all nonzero elements
+gist: Localising an integral domain at every nonzero denominator recovers its field of fractions over the domain.
+body: |-
+  Let $R$ be an integral domain as in [[ring.forced.domain]] and $M=R\setminus\{0\}$. Then $M$ is multiplicative [[ring.spec.multiplicative]], and the ring $M^{-1}R$ of [[ring.localisation.arithmetic]] is a field. A **field of fractions** of $R$ means a field $K$ with an injective unital ring map $j:R\to K$ such that every element of $K$ has the form $j(a)/j(m)$ with $a,m\in R$ and $m\ne0$. The construction in [[ring.fractions.field]] with its embedding [[ring.fractions.inclusion]] gives one such field. For any such field, the rule
+  $$a/m\longmapsto j(a)/j(m)$$
+  is a field isomorphism $M^{-1}R\to K$ carrying $a/1$ to $j(a)$.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.fractions.inclusion
+  capability: read
+  reason: Recognise the field of pair classes as a field with the required embedding and quotient representations.
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: State the two conditions to be checked on the complement of zero in the domain.
+- atom: ring.forced.domain
+  capability: read
+  reason: Read nontriviality and the absence of zero divisors.
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Interpret the localisation on the indicated denominator set.
+- atom: ring.fractions.field
+  capability: read
+  reason: Specify the ordinary field of fractions and its copy of the domain.
+relations:
+- relation: illuminates
+  target: ring.fractions.smallest
+  reason: An embedding into another field generates the smallest subfield containing the image by taking all the indicated quotients.

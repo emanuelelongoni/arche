@@ -1,0 +1,64 @@
+id: ring.chains.two-tests.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: Taking the later stopping index
+gist: The later of two stopping indices works for the original sequence.
+body: |-
+  *The idea*
+
+  One test can stop before the other. Past both stopping indices we can compare every term with a single fixed term, whichever of the two contains the other. This also covers a sequence that passes inside $I$ or crosses back out.
+
+  *The argument*
+
+  *Step 1.* A constant tail gives two constant tails. If $J_m=J_n$ for every $m\ge n$, intersecting both sides with $I$ or adding $I$ preserves that equality.
+
+  *Step 2.* One index works for both tests. Conversely suppose the intersections stop changing at $u$ and the sums at $v$. For $N=\max(u,v)$ and $m\ge N$ we have $$J_m\cap I=J_N\cap I,\qquad J_m+I=J_N+I.$$ Each side of the first equality agrees with the intersection at $u$, and each side of the second with the sum at $v$.
+
+  *Step 3.* Every $J_m$ with $m\ge N$ equals $J_N$. If $J_m\subseteq J_N$, apply [[ring.chains.pieces]] to that inclusion and the two equalities. Otherwise comparability gives $J_N\subseteq J_m$, and the same result applies in reverse order. $\blacksquare$
+requires:
+- atom: ring.chains.pieces
+  capability: apply
+  reason: Recover equality from the two constant tails after choosing the direction of inclusion.
+source:
+  path: library/evidence/hilbert-basis.md
+  original: true
+references: []
+proves: ring.chains.two-tests
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Pass to sums and intersections
+  output: A constant tail gives two constant tails.
+- id: s2
+  title: Synchronise the tests
+  output: One index works for both tests.
+- id: s3
+  title: Compare two terms
+  output: Every $J_m$ with $m\ge N$ equals $J_N$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The same ideal is used at every stage.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The terms are pairwise comparable.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/HilbertBasis.lean
+  declaration: Arche.HilbertBasis.twoTests
+  scope: For a pairwise comparable sequence, take the maximum of the two stopping indices and use pieces in either
+    order.
+techniques:
+- atom: tech.intersection-and-image-determine-the-subgroup
+  citation: Compare each later term with the same stage by their equal images and intersections.
+  span:
+  - s2
+  - s3

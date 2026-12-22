@@ -1,0 +1,46 @@
+id: ring.multiple.simple
+kind: definition
+cluster: ring-splitting
+status: draft
+title: Simple roots and multiple roots
+gist: A simple root has one linear factor and a multiple root has at least two copies.
+body: |-
+  Let $f\ne0$ in $F[X]$ over a field [[ring.witt.field]] $F$. For a root $a$ [[ring.reduction.root]] in an extension $E$ [[fld.tower.extension]], its multiplicity $m$ [[ring.splitting.roots]] is the largest integer such that $(X-a)^m$ divides $f$ in $E[X]$. Equivalently, by [[geo.vanish.factor]],
+  $$f=(X-a)^m u,\qquad u(a)\ne0.$$
+  The factor theorem gives $m\ge1$ and degree addition [[ring.content.polynomials]] bounds $m$ by $\deg f$. For the zero polynomial every power would divide it.
+
+  The root is simple if $m=1$ and multiple if $m\ge2$. Call $f$ separable if every root in every extension is simple. Otherwise call it inseparable. This is equivalent to checking a single splitting field [[fld.choices.splitting]] by [[ring.multiple.split-test]]. We do not use the convention that tests each distinct irreducible factor separately, since it would ignore repeated copies.
+
+  For example, over $\mathbb Q$ the polynomial $X^3-X^2=X^2(X-1)$ has a double root at $0$ because the remaining factor is $-1$ there. Its root $1$ is simple since the remaining factor $X^2$ equals $1$ there.
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 39
+  last: 39
+references: []
+requires:
+- atom: ring.splitting.roots
+  capability: read
+  reason: Count repeated occurrences after extending coefficients.
+- atom: ring.reduction.root
+  capability: read
+  reason: Specify the zero whose multiplicity is counted.
+- atom: fld.tower.extension
+  capability: read
+  reason: Allow the linear factor to have coefficients outside the base.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Test whether another copy divides the residual factor.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Bound the number of copies in a nonzero polynomial.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Relate simplicity in extensions to the splitting convention.
+- atom: ring.witt.field
+  capability: read
+  reason: Interpret linear factors in a polynomial ring over a field.
+relations:
+- target: ring.multiple.split-test
+  relation: illuminates
+  reason: Explain why one splitting field detects the same obstructions as all extensions.

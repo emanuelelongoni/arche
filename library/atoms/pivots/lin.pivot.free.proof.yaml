@@ -2,10 +2,23 @@ id: lin.pivot.free.proof
 kind: proof
 cluster: pivots
 status: draft
-body: If Rₖⱼ is nonzero, row k started earlier because column j is free. Its pivot column eₖ agrees
-  in S. Since P times eₖ selects column k, that column of P is eₖ. Column j of PR sums the columns
-  of P with coefficients Rₖⱼ. Drop zero terms and replace every remaining column by eₖ to recover
-  column j of R.
+body: |-
+  *The idea*
+
+  To compute a column of $PR$, we combine columns of $P$. It might seem necessary to know all of $P$, yet each coefficient that matters comes from a row of $R$ that has already started. Its pivot tells us the corresponding column of $P$.
+
+  *The argument*
+
+  *Step 1.* If $R_{kj}\ne0$, row $k$ started earlier because column $j$ is free. Indeed the row is nonzero and so has a leading position $b$ by [[lin.pivot.reduced]]. It cannot lie to the right of $j$, since all entries before $b$ vanish. Nor can $b=j$, since $j$ carries no pivot. Thus $b<j$ and column $b$ of $R$ is the unit column $e_k$.
+
+  *Step 2.* For every such $k$, column $k$ of $P$ is $e_k$. Its pivot column $e_k$ agrees in $S$. With a dot denoting the full column, [[lin.pivot.product]] gives
+  $$P_{\cdot k}=Pe_k=PR_{\cdot b}=S_{\cdot b}=R_{\cdot b}=e_k.$$
+  Multiplication by $e_k$ selects column $k$ because the only nonzero coefficient is its $k$th entry, equal to $1$.
+
+  *Step 3.* Column $j$ of $S$ equals column $j$ of $R$. Column $j$ of $PR$ sums the columns of $P$ with coefficients $R_{kj}$. Drop zero terms and replace every remaining column by $e_k$ to obtain
+  $$S_{\cdot j}=\sum_k P_{\cdot k} R_{kj}
+  =\sum_k e_k R_{kj}=R_{\cdot j}.$$
+  If the column is zero, the same computation has no nonzero terms. $\blacksquare$
 source:
   path: library/sources/L.p377-380.unique.json
   part: free.proof
@@ -21,19 +34,43 @@ requires:
 proves: lin.pivot.free
 steps:
 - id: old
-  output: If Rₖⱼ is nonzero, row k started earlier because column j is free.
+  title: Find an earlier pivot
+  output: If $R_{kj}\ne0$, row $k$ started earlier because column $j$ is free.
 - id: fix
-  output: Its pivot column eₖ agrees in S. Since P times eₖ selects column k, that column of P is
-    eₖ.
+  title: Determine the needed columns
+  output: For every such $k$, column $k$ of $P$ is $e_k$.
   after:
   - old
 - id: sum
-  output: Column j of PR sums the columns of P with coefficients Rₖⱼ. Drop zero terms and replace
-    every remaining column by eₖ to recover column j of R.
+  title: Recover the free column
+  output: Column $j$ of $S$ equals column $j$ of $R$.
   after:
   - fix
 lean:
   path: lean/Arche/Lessons/Linear/Pivots.lean
   declaration: Arche.Pivots.freeColumn
-  scope: Any finite rectangular R over any field. Only R is reduced. One system of coefficients
-    suffices here.
+  scope: Any finite rectangular R over any field. Only R is reduced. One system of coefficients suffices here.
+title: Read the multiplier from earlier pivot columns
+gist: Every nonzero contribution to the free column comes from a column of the multiplier already fixed by
+  an earlier pivot.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+hypotheses:
+- hypothesis: The matrices have a common finite shape over a field.
+  used_in:
+  - old
+  - fix
+  - sum
+- hypothesis: The matrix $R$ is reduced and column $j$ is free in it.
+  used_in:
+  - old
+- hypothesis: The equation $S=PR$ holds.
+  used_in:
+  - fix
+  - sum
+- hypothesis: The matrices agree in every column before $j$.
+  used_in:
+  - fix

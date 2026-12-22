@@ -1,0 +1,26 @@
+id: ring.euclid.remainders
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Two remainders for 5 divided by 2
+gist: The absolute value bound allows both 1 and −1 as remainders, whereas the nonnegative convention
+  gives a unique pair.
+body: In the Euclidean pair [[ring.euclid.norm]] of integers with absolute value [[ring.euclid.absolute]],
+  division of $5$ by $2$ admits distinct quotient and remainder pairs $(2,1)$ and $(3,-1)$. With the nonnegative
+  convention [[ring.euclid.integer-division]] only $(2,1)$ works.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 31
+  last: 31
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Read division as an existence condition.
+- atom: ring.euclid.absolute
+  capability: read
+  reason: Fix the norm for comparing signed remainders.
+- atom: ring.euclid.integer-division
+  capability: read
+  reason: Identify the more restrictive interval for comparison.

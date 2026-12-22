@@ -1,0 +1,28 @@
+id: ring.multiple.derivative
+kind: definition
+cluster: ring-splitting
+status: draft
+title: Formal derivative of a polynomial
+gist: Formal differentiation replaces $a_iX^i$ by $ia_iX^{i-1}$ for $i>0$ and kills constants.
+body: |-
+  Over a field [[ring.witt.field]] $F$ write a polynomial [[ring.content.polynomials]] as $f=\sum_{i=0}^n a_iX^i$. Define its formal derivative by
+  $$f'=\sum_{i=1}^n i a_iX^{i-1}.$$
+  Here $i$ acts by repeated addition in $F$, so its effect depends on the characteristic [[ring.characteristic]]. For a constant the sum is empty and gives $0$. For example, over $\mathbb Q$,
+  $$(X^3-X^2)'=3X^2-2X.$$
+  The derivative vanishes at $0$ but equals $1$ at $1$.
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 12
+  last: 12
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read the coefficient at each nonnegative exponent.
+- atom: ring.characteristic
+  capability: read
+  reason: Interpret the integer multiplier inside the field.
+- atom: ring.witt.field
+  capability: read
+  reason: Take the integer multipliers of coefficients in the field.

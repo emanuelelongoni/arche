@@ -1,0 +1,40 @@
+id: ring.divisors.shift
+kind: statement
+cluster: zero-divisors
+status: draft
+title: The right shift on real sequences
+gist: The right shift is a right zero divisor but not a left zero divisor among linear endomorphisms.
+body: |-
+  Let $V$ consist of all real sequences indexed from $0$ [[ring.seq.ambient]], with addition and scalar multiplication coordinatewise. Let $E=\operatorname{End}_{\mathbb R}(V)$ be the ring of linear endomorphisms [[ring.seq.endomorphisms.linear]]. In a product the right factor acts first. Take the right shift $\rho$ of [[ring.seq.shifts]] and the projection $P$ onto the first coordinate,
+  $$P(x_0,x_1,\ldots)=(x_0,0,0,\ldots).$$
+  Both operators are nonzero. We have $P\rho=0$ but $\rho P\ne0$, and $\rho$ is a right zero divisor but not a left zero divisor under [[ring.divisors.roman]].
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.ambient
+  capability: read
+  reason: Fix the first index and read equality of real sequences.
+- atom: ring.seq.endomorphisms.linear
+  capability: read
+  reason: Specify the ring in which to compare the two orders of composition.
+- atom: ring.seq.shifts
+  capability: read
+  reason: Identify the right shift on real sequences.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Read the side from the position of the shift in the zero product.
+relations:
+- relation: illuminates
+  target: ring.divisors.singular
+  reason: In finite dimension the two tests for a nonzero real matrix always agree.
+- relation: illuminates
+  target: ring.seq.composition.witness
+  reason: Allowing arbitrary self-maps would lose left distributivity.
+- relation: illuminates
+  target: ring.units.false-product.witness
+  reason: The left shift recovers the input of the right shift, but the reverse composition loses the first coordinate.
+- relation: illuminates
+  target: ring.units.left-divisor
+  reason: The left shift has a right inverse and fails to be a unit, so it passes the left zero divisor test.

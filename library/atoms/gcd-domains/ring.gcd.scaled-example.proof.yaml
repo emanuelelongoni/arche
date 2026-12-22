@@ -1,0 +1,71 @@
+id: ring.gcd.scaled-example.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Incomparable divisors of the scaled pair
+gist: The new common divisors include both original entries, yet no common divisor is divisible by both.
+body: |-
+  *The idea*
+
+  A greatest common divisor of the scaled pair must lie on the list of divisors of $4$, since $\alpha\beta=4$. Only a few of these also divide $\alpha^2$. The same short list constrains a least common multiple of the original pair because both scaled entries are common multiples of the original entries.
+
+  *The argument*
+
+  *Step 1.* For $\alpha=1+\sqrt{-3}$ and $\beta=1-\sqrt{-3}$ the common divisors and gcds in $\mathbb Z[\sqrt{-3}]$ are $\pm1$. By [[ring.gcd.quadratic]], the nonunit divisors of $\alpha$ are $\pm\alpha$ and those of $\beta$ are $\pm\beta$. The lists do not meet. The remaining divisors $\pm1$ divide each other and hence are both greatest. Multiplying them by the divisors of $\alpha$ gives just $\pm1,\pm\alpha$.
+
+  *Step 2.* The common divisors of $\alpha^2,\alpha\beta$ are $\pm1,\pm2,\pm\alpha,\pm\beta$. By [[ring.gcd.quadratic]] we need only test divisors of $4$. The identity
+  $$\alpha^2=-2\beta$$
+  supplies $2,\beta$, and $\alpha$ divides its own square. Units and negatives also work. But $4\mid-2\beta$ would imply $2\mid\beta$ by cancelling $2$ with [[ring.divisors.left]] in this domain, impossible by the same divisor lists. This excludes both signs of $4$.
+
+  *Step 3.* The scaled pair has no gcd and the original pair has no lcm. Since $\alpha$ and $\beta$ are common divisors of the scaled pair, a gcd would have to be divisible by both. This rules out the units, since a divisor of a unit is itself a unit by [[ring.units.commutative]]. Each nonunit on the scaled list is associated with just one of $2,\alpha,\beta$, which are incomparable by [[ring.gcd.quadratic]]. Thus none is divisible by both. For the lcm, note that $\alpha$ and $\beta$ divide both scaled entries, so both entries are common multiples of the original pair. An original lcm would have to divide both scaled entries while being divisible by $\alpha,\beta$, exactly the impossible combination. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.units.commutative
+  capability: apply
+  reason: Exclude both units from the possible gcds of the scaled pair.
+- atom: ring.gcd.quadratic
+  capability: apply
+  reason: Use the products and signed divisor lists to exhaust the candidates.
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Test a proposed gcd and lcm against the same divisibility constraints.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Exclude divisibility of the square by four using cancellation of two.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find the original gcds
+  output: For $\alpha=1+\sqrt{-3}$ and $\beta=1-\sqrt{-3}$ the common divisors and gcds in $\mathbb Z[\sqrt{-3}]$
+    are $\pm1$.
+- id: s2
+  title: Test the new divisors
+  output: The common divisors of $\alpha^2,\alpha\beta$ are $\pm1,\pm2,\pm\alpha,\pm\beta$.
+- id: s3
+  title: Rule out both extrema
+  output: The scaled pair has no gcd and the original pair has no lcm.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The pair consists of the conjugate elements in the indicated quadratic domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The scalar is the first entry.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.scaledExample
+  scope: Joins initial, initialG, oldProducts, scaledList and failure and computes the image of the original
+    gcd set.
+proves: ring.gcd.scaled-example

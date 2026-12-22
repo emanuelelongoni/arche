@@ -1,0 +1,72 @@
+id: x.ring.reduction.inverse-root.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Evaluate the reversed terms at the inverse
+gist: Multiplying the reciprocal value at $a^{-1}$ by $a^{\deg f}$ recovers $f(a)$ for nonzero $f$ and $a$.
+body: |-
+  *The answer*
+
+  The two root conditions are equivalent even if the degree drops. For nonzero $f$ the same nonzero power of $a$ clears every denominator, so there is no need to reverse twice. The zero polynomial vanishes at both arguments.
+
+  *The argument*
+
+  *Step 1.* For $f\ne0$ of degree $n$, $a^nf_R(a^{-1})=f(a)$. Write $f=\sum_{i=0}^n b_iX^i$. By [[ring.reduction.reciprocal]], the new exponent is $n-i$. To compute the value [[ring.poly.left-evaluation]] in the root condition [[ring.reduction.root]], substitute $a^{-1}$ for $X$. Evaluation [[ring.poly.evaluation]] preserves sums and products. Since $a$ is invertible by [[ring.witt.field]],
+  $$a^n\sum_{i=0}^n b_i(a^{-1})^{n-i}=\sum_{i=0}^n b_i a^i.$$
+  The exponent $n$ here is the original degree [[ring.poly.degree]], even if $b_0=0$.
+
+  *Step 2.* $f(a)=0\iff f_R(a^{-1})=0$. The multiplier $a^n$ has inverse $(a^{-1})^n$, so it preserves and reflects zero. If $f=0$ then $f_R=0$ by definition and both values are zero.
+
+  For a degree drop over $\mathbb Q$, take $f=X^2-2X$. Its reciprocal is $1-2X$, and the root $2$ of $f$ gives $f_R(1/2)=1-2(1/2)=0$. The root $0$ has no inverse, and indeed $f_R(0)=1$. $\blacksquare$
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Evaluate each power separately before clearing denominators.
+- atom: ring.poly.left-evaluation
+  capability: read
+  reason: Substitute the reciprocal into the reversed coefficients.
+- atom: ring.poly.degree
+  capability: read
+  reason: Choose the correct power to clear denominators despite a possible degree drop.
+- atom: ring.reduction.root
+  capability: read
+  reason: Recognise a root by the zero value after substitution.
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Evaluate using the original upper index.
+- atom: ring.witt.field
+  capability: apply
+  reason: Cancel the common invertible power in both directions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: value
+  title: Clear all denominators together
+  output: For $f\ne0$ of degree $n$, $a^nf_R(a^{-1})=f(a)$.
+- id: zero
+  title: Compare the zeros
+  output: $f(a)=0\iff f_R(a^{-1})=0$.
+  after:
+  - value
+hypotheses:
+- hypothesis: $a$ is nonzero in the field $K$.
+  used_in:
+  - value
+  - zero
+- hypothesis: $f\in K[X]$, possibly zero.
+  used_in:
+  - value
+  - zero
+lean:
+  path: lean/Arche/Lessons/Rings/Reciprocal.lean
+  declaration: Arche.Reciprocal.root
+  scope: Uses eval₂_reverse_mul_pow at a nonzero input to prove both root implications, including zero with
+    natural degree zero.
+solves: x.ring.reduction.inverse-root

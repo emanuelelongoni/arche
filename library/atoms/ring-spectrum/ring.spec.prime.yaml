@@ -2,8 +2,13 @@ id: ring.spec.prime
 kind: definition
 cluster: ring-spectrum
 status: draft
-body: For a commutative ring R with identity, a prime ideal P is a proper ideal such that xy ∈ P implies
+body: 'For a commutative ring R with identity, a prime ideal P is a proper ideal such that xy ∈ P implies
   x ∈ P or y ∈ P. Write Spec R for the set of all such P.
+
+
+  For example, the even integers form a proper ideal because they omit $1$. Two odd integers have odd
+  product, so every even product has an even factor. Thus $(2)$ is a point of $\operatorname{Spec}\mathbb
+  Z$.'
 source:
   path: library/sources/R.p058-061.spectrum.json
   part: prime
@@ -16,3 +21,5 @@ requires:
 - atom: ring.divisors.ring
   capability: read
   reason: Require commutative multiplication as well as a two-sided identity.
+title: Prime ideals and the spectrum
+gist: The prime spectrum consists of the proper ideals that detect a factor of every product they contain.

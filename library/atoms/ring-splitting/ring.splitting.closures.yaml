@@ -1,0 +1,28 @@
+id: ring.splitting.closures
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Existence of algebraic closures
+gist: Every field has an algebraic closure, and the complex numbers are an algebraic closure of the reals.
+body: We quote both assertions. Every field $F$ has an algebraic closure $\overline F$. The field $\mathbb
+  C$ is an algebraic closure of $\mathbb R$. Thus $\mathbb C$ is algebraically closed [[fld.choices.splitting]]
+  and its extension of $\mathbb R$ is algebraic [[fld.indets.algebraic]]. The first condition concerns
+  polynomials with complex coefficients, while the second asks each complex number to satisfy some nonzero
+  polynomial with real coefficients.
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 7
+  last: 7
+references: []
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: Distinguish splitting over the closure from splitting over the original field.
+- atom: fld.indets.algebraic
+  capability: read
+  reason: Require a nonzero polynomial over the real base for every complex number.
+annotations:
+  quoted:
+  - Existence of an algebraic closure for every field and the complex numbers as an algebraic closure
+    of the real numbers.

@@ -1,0 +1,32 @@
+id: ring.splitting.linear
+kind: definition
+cluster: ring-splitting
+status: draft
+title: Splitting into monic linear factors
+gist: A polynomial splits over a larger commutative ring when it is a scalar times a product of monic
+  linear factors there.
+body: |-
+  For commutative rings $R\subseteq S$ with the same identity, a polynomial $p\in R[X]$ **splits over** $S$ if its coefficient image [[ring.content.maps]] can be written
+  $$p=a\prod_{j=1}^n(X-r_j),\qquad a,r_j\in S.$$
+  Here $n$ is a nonnegative integer and the list allows repetitions. The product for $n=0$ is $1$, so constants split. Taking $a=0$ gives the zero polynomial regardless of the list. For a nonzero polynomial the coefficient at the highest power, called its leading coefficient, is $a$. Indeed only the product of all the $X$ terms can contribute to $X^n$, giving $a\ne0$.
+
+  For example, $2X^2-4X+2=2(X-1)^2$ splits over the integers. By the product law for evaluation [[ring.poly.evaluation]] in a commutative ring, substituting $r_j$ gives a product with a zero factor. Each $r_j$ is therefore a root [[ring.splitting.roots]]. Without commutativity this substitution need not preserve products. Even with commutativity the factor list need not count all the roots. For nonconstant polynomials over fields this is the usual splitting condition [[fld.choices.splitting]].
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 19
+  last: 19
+references: []
+requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Check each proposed root by making one factor zero.
+- atom: ring.content.maps
+  capability: read
+  reason: Read the displayed factorisation in the larger coefficient ring.
+- atom: ring.splitting.roots
+  capability: read
+  reason: Distinguish a zero of the polynomial from an entry in one factor list.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Compare the scalar convention with linear factorisation over fields.

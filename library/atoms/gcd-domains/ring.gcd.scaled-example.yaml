@@ -1,0 +1,25 @@
+id: ring.gcd.scaled-example
+kind: statement
+cluster: gcd-domains
+status: draft
+title: A pair whose gcd disappears after scaling
+gist: The pair $1\pm\sqrt{-3}$ has gcd $1$ but scaling it by $1+\sqrt{-3}$ destroys every gcd.
+body: |-
+  In $R=\mathbb Z[\sqrt{-3}]$ take $\alpha=1+\sqrt{-3}$, $\beta=1-\sqrt{-3}$ and $A=(\alpha,\beta)$. Then
+  $$\begin{aligned}
+  \operatorname{cd}(A)&=\gcd(A)=\{\pm1\},\\
+  \operatorname{div}(\alpha)\operatorname{cd}(A)&=\{\pm1,\pm\alpha\},\\
+  \operatorname{cd}(\alpha A)&=\{\pm1,\pm2,\pm\alpha,\pm\beta\}.
+  \end{aligned}$$
+  There is no gcd of $\alpha A=(\alpha^2,\alpha\beta)$ and no lcm of $A$. Thus the scaled gcd set is empty even though $\alpha\gcd(A)=\{\pm\alpha\}$.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Check both extremal properties against the explicit signed lists.
+- atom: ring.gcd.common
+  capability: read
+  reason: Compare the signed common divisors with the product of two divisor sets.

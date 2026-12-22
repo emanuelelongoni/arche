@@ -1,0 +1,20 @@
+id: ring.quotient.simple
+kind: statement
+cluster: quotient-rings
+status: draft
+title: Maximal two-sided ideals and simple quotients
+gist: An ideal is maximal exactly when its quotient is nonzero and simple.
+body: |-
+  Let $R$ be a ring with identity and $I$ a two-sided ideal. Then
+  $$I\text{ is maximal}\iff R/I\text{ is simple and nonzero}.$$
+  Here maximal means proper with no larger proper two-sided ideal. We require a simple ring to be nonzero and to have only the zero ideal and the whole ring as two-sided ideals. No commutativity is required.
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 24
+  last: 24
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Interpret both maximality and simplicity using two-sided ideals.

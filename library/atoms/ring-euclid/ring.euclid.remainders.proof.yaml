@@ -1,0 +1,49 @@
+id: ring.euclid.remainders.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Multiples on either side of 5
+gist: Both 4 and 6 are closer to 5 than the size of the divisor 2.
+body: |-
+  *The idea*
+
+  Choosing the next multiple increases the quotient by $1$ and decreases the remainder by $2$. Here that changes the sign while preserving the magnitude.
+
+  *The argument*
+
+  *Step 1.* Both divisions satisfy the absolute value bound. The adjacent multiples give
+  $$5=2\cdot2+1=3\cdot2+(-1).$$
+  Both $|1|$ and $|-1|$ equal $1<|2|$, yet $2\ne3$ and $1\ne-1$.
+
+  *Step 2.* The ordinary convention selects the first pair uniquely. Only $1$ of the two remainders lies in $[0,2)$, and [[ring.euclid.integer-division]] excludes any further pair in that interval. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 30
+  last: 30
+references: []
+requires:
+- atom: ring.euclid.integer-division
+  capability: apply
+  reason: Rule out a third pair with nonnegative remainder below 2.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two admissible pairs
+  output: Both divisions satisfy the absolute value bound.
+  after: []
+- id: s2
+  title: The sign restriction
+  output: The ordinary convention selects the first pair uniquely.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.twoRemainders
+  scope: Both equalities, strict bounds, unequal quotients and remainders, and uniqueness under the nonnegative
+    bound.
+proves: ring.euclid.remainders

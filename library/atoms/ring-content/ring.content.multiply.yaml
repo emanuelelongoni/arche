@@ -1,0 +1,27 @@
+id: ring.content.multiply
+kind: statement
+cluster: ring-content
+status: draft
+title: Gauss’s lemma for fractional content
+gist: The contents of a product are exactly the products of contents, including when a factor is zero.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] and $K$ its fraction field [[ring.forced.arithmetic]]. For $f,g\in K[X]$, use relative content $c(f)$ [[ring.content.fractional]], computed by the minima in [[ring.content.fraction-extrema]]. Then
+  $$c(fg)=\{ab:a\in c(f),\ b\in c(g)\}.$$
+  In particular, a product of primitive polynomials is primitive.
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Compute relative gcds by prime classes in the base.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Allow arbitrary denominators in both factors.
+- atom: ring.content.fractional
+  capability: read
+  reason: Interpret the set of contents and the primitive condition.
+- atom: ring.content.fraction-extrema
+  capability: read
+  reason: Read the primewise gcd convention for the nonzero coefficients.

@@ -1,0 +1,19 @@
+id: ring.crt.combine
+kind: statement
+cluster: ring-crt
+status: draft
+title: Multiplying two ideals coprime to a fixed ideal
+gist: If two ideals are each coprime to a fixed ideal, their product is also coprime to it.
+body: |-
+  Let $I,J,K$ be ideals in a commutative ring $R$ with identity. If $I+K=J+K=R$, then $IJ+K=R$.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.comaximal
+  capability: read
+  reason: Keep the same comparison ideal K in both sums.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Form the product of the other two ideals.

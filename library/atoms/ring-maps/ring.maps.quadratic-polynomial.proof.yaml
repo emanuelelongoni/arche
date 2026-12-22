@@ -1,0 +1,87 @@
+id: ring.maps.quadratic-polynomial.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Use divisors to control larger ideals
+gist: A rootless quadratic has no proper nonunit factor, so a larger principal ideal must be the whole polynomial
+  ring.
+body: |-
+  *The idea*
+
+  In a principal ideal domain [[ring.ideals.pid]] a larger ideal has a generator dividing the original generator. A quadratic with no rational root cannot supply a linear divisor. This leaves only the original ideal and the entire ring as possible ideals containing it.
+
+  *The argument*
+
+  *Step 1.* The polynomial $f=X^2-2X+6$ is irreducible in $\mathbb Q[X]$. For any $t\in\mathbb Q$ the completed square gives
+  $$f(t)=(t-1)^2+5>0.$$
+  Thus $f$ has degree two and no rational root. The quadratic criterion [[ring.reduction.quadratic]] gives irreducibility.
+
+  *Step 2.* The principal ideal $(f)$ is maximal. By [[ring.factors.prime-irreducible]], $f$ is a nonunit, so $(f)$ is proper. Since $\mathbb Q$ is a field, [[ring.ideals.polynomial-pid]] makes every ideal of $\mathbb Q[X]$ principal. If $(f)\subseteq J$, write $J=(g)$. By [[ring.factors.associates]],
+  $$f\in(g)\quad\Longrightarrow\quad f=gq\qquad(q\in\mathbb Q[X]).$$
+  Irreducibility forces $g$ or $q$ to be a unit. In the first case $J$ contains $1$ and is the whole ring. In the second, $g=fq^{-1}$ gives $J\subseteq(f)$ and hence equality. Thus no proper ideal strictly contains $(f)$.
+
+  *Step 3.* The quotient $\mathbb Q[X]/(f)$ is a field. The polynomial ring is commutative with identity. By [[ring.maximal.field]], a quotient of such a ring by a maximal ideal is a field. In particular every nonzero class has an inverse, and $1+(f)\ne0+(f)$ because $(f)$ is proper. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.field
+  capability: apply
+  reason: Pass from maximality of the quadratic ideal to a field quotient.
+- atom: ring.ideals.polynomial-pid
+  capability: apply
+  reason: Choose a single generator for the intermediate ideal.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Pass from the absence of a rational root to irreducibility of this quadratic.
+- atom: ring.factors.prime-irreducible
+  capability: apply
+  reason: Obtain properness and the unit alternative for any factorisation.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Reverse containment of principal ideals into divisibility of their generators.
+- atom: ring.ideals.pid
+  capability: read
+  reason: Read the principal ideal domain condition used for larger ideals.
+- atom: ring.witt.field
+  capability: read
+  reason: Read the nonzero and inverse conditions obtained from maximality.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: root
+  title: Rule out rational roots
+  output: The polynomial $f=X^2-2X+6$ is irreducible in $\mathbb Q[X]$.
+- id: maximal
+  title: Examine every larger ideal
+  output: The principal ideal $(f)$ is maximal.
+  after:
+  - root
+- id: field
+  title: Apply the field criterion
+  output: The quotient $\mathbb Q[X]/(f)$ is a field.
+  after:
+  - maximal
+hypotheses:
+- hypothesis: The coefficient field is the rationals.
+  used_in:
+  - root
+  - maximal
+  - field
+- hypothesis: The polynomial is X² − 2X + 6.
+  used_in:
+  - root
+- hypothesis: The rational polynomial ring is a principal ideal domain.
+  used_in:
+  - maximal
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticEvaluation.lean
+  declaration: Arche.Rings.QuadraticEvaluation.fieldQuotient
+  scope: noRoot completes the square and irr invokes Polynomial.irreducible_of_degree_le_three_of_not_isRoot.
+    maximal uses Ideal.span_singleton_generator and splits the factorisation using irreducibility. Ideal.Quotient.maximal_ideal_iff_isField_quotient
+    gives the last implication.
+proves: ring.maps.quadratic-polynomial

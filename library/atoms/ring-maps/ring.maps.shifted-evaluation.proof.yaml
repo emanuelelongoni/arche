@@ -1,0 +1,97 @@
+id: ring.maps.shifted-evaluation.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Recover the quadratic from its two roots
+gist: A rational polynomial vanishing at $1+w$ also vanishes at $1-w$, forcing the whole quadratic to divide
+  it.
+body: |-
+  *The idea*
+
+  Evaluation at $1+w$ still reaches $w$ because subtracting $1$ undoes the shift. To determine which polynomials are lost, use that complex conjugation fixes rational coefficients. It carries a root to a second root, and together their linear factors give exactly the polynomial defining the quotient.
+
+  *The argument*
+
+  *Step 1.* The evaluation map $\epsilon$ is an onto ring homomorphism. The subfield $\mathbb Q(w)$ contains $1+w$, so evaluation has values there. The evaluation laws in [[fld.choices.rules]] preserve sums, products and $1$. By [[ring.maps.quadratic-field]], each target element is $a+bw$ with $a,b\in\mathbb Q$, and
+  $$\epsilon\bigl(a+b(X-1)\bigr)=a+bw.$$
+  Thus every target element is attained.
+
+  *Step 2.* If $p(1+w)=0$ then $p(1-w)=0$. Complex conjugation fixes every rational coefficient of $p$ and sends $w=i\sqrt5$ to $-w$. As it preserves sums and products, applying it term by term gives
+  $$p(1-w)=\overline{p(1+w)}=\overline0=0.$$
+  The two roots are distinct because $w\ne0$.
+
+  *Step 3.* The kernel of $\epsilon$ is $(f)$. For a polynomial $p$ vanishing at $1+w$, [[geo.vanish.factor]] gives $p=(X-(1+w))h$ in $\mathbb C[X]$. At the conjugate root this becomes
+  $$0=p(1-w)=-2w\,h(1-w).$$
+  Because $w^2=-5$, the factor $-2w$ is nonzero. Thus $h(1-w)=0$ and [[geo.vanish.factor]] gives $X-(1-w)\mid h$. Consequently $p$ is divisible by
+  $$(X-(1+w))(X-(1-w))=(X-1)^2-w^2=X^2-2X+6=f.$$
+  Divide $p$ by the monic $f$ in $\mathbb Q[X]$ using [[fld.choices.rules]]. The quotient and remainder still give a division in $\mathbb C[X]$. Any two remainders differ by a multiple of $f$. A nonzero such multiple has degree at least $2$, while a difference of remainders has degree below $2$ if nonzero. Hence the remainders agree. Complex divisibility gives remainder zero, so the rational remainder is zero as well. Conversely, every multiple of $f$ vanishes at $1+w$, so the kernel consists exactly of the multiples of $f$.
+
+  *Step 4.* The class map $p+(f)\mapsto p(1+w)$ is an isomorphism onto $\mathbb Q(w)$. By [[ring.forced.image]] the induced homomorphism is injective because we quotient by the entire kernel. Its range is the full field by surjectivity of evaluation, proving the claimed isomorphism. $\blacksquare$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Extract a linear factor at the first root and a second one from the remaining polynomial.
+- atom: ring.maps.quadratic-field
+  capability: apply
+  reason: Give each target element a rational linear representative in w.
+- atom: fld.choices.rules
+  capability: apply
+  reason: Use the ring laws for evaluation and division by the monic quadratic.
+- atom: ring.forced.image
+  capability: apply
+  reason: Identify the quotient by the computed kernel with the image of shifted evaluation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: onto
+  title: Undo the shift
+  output: The evaluation map $\epsilon$ is an onto ring homomorphism.
+- id: conjugate
+  title: Find the second root
+  output: If $p(1+w)=0$ then $p(1-w)=0$.
+- id: kernel
+  title: Bring divisibility back to the rationals
+  output: The kernel of $\epsilon$ is $(f)$.
+  after:
+  - conjugate
+- id: factor
+  title: Pass to polynomial classes
+  output: The class map $p+(f)\mapsto p(1+w)$ is an isomorphism onto $\mathbb Q(w)$.
+  after:
+  - onto
+  - kernel
+hypotheses:
+- hypothesis: The coefficients of p are rational.
+  used_in:
+  - onto
+  - conjugate
+  - kernel
+- hypothesis: The number w is i times the positive square root of 5.
+  used_in:
+  - onto
+  - conjugate
+  - kernel
+- hypothesis: The polynomial is X² − 2X + 6.
+  used_in:
+  - kernel
+  - factor
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticEvaluation.lean
+  declaration: Arche.Rings.QuadraticEvaluation.evaluation
+  scope: shifted and onto construct the map and linear preimages. conjugateValue works by polynomial induction.
+    shiftedKer uses Polynomial.dvd_iff_isRoot, evaluation of the remaining factor and map_modByMonic
+    to descend divisibility. RingHom.quotientKerEquivOfSurjective and Ideal.quotEquivOfEq give the induced
+    isomorphism.
+proves: ring.maps.shifted-evaluation
+techniques:
+- atom: tech.factor-through-the-quotient
+  span:
+  - factor
+  citation: Factor evaluation through the ideal of polynomials vanishing at the shifted root.

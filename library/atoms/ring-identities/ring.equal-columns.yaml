@@ -1,0 +1,31 @@
+id: ring.equal-columns
+kind: example
+cluster: ring-identities
+status: draft
+title: Two equal columns
+gist: Multiplying on the right scales both copies of a column by the sum of two entries.
+body: |-
+  For real $a,b$ write
+
+  $$D(a,b)=\begin{pmatrix}a&a\\ b&b\end{pmatrix}.$$
+
+  To see why these matrices form a ring without requiring an identity, first look at the columns. Adding or subtracting two matrices with equal columns leaves the columns equal. In particular $D(0,0)$ is zero and $-D(a,b)=D(-a,-b)$.
+
+  For a product, each row of the first factor meets the same column twice. Thus
+
+  $$D(a,b)D(x,y)=\begin{pmatrix}ax+ay&ax+ay\\ bx+by&bx+by\end{pmatrix}
+  =D(a(x+y),b(x+y)).$$
+
+  For example, $D(2,3)D(4,-1)=D(6,9)$. The product stays in the family, so associativity and both distributive laws restrict from the full matrix ring.
+requires:
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Inherit associativity and distribution after checking closure for duplicated columns.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/Axioms.lean
+  declaration: Arche.RingAxioms.dupClosed
+  scope: Construct the nonunital subring of exactly these matrices using the displayed product.

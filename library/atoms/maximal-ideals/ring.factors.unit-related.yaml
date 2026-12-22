@@ -1,0 +1,19 @@
+id: ring.factors.unit-related
+kind: definition
+cluster: maximal-ideals
+status: draft
+title: Unit related elements and mutual divisors
+gist: Unit related elements differ by a unit factor, whereas mutual divisors need only generate equal principal
+  ideals.
+body: |-
+  Let $R$ be a commutative ring with identity. Elements $a,b\in R$ are **unit related** if $b=ua$ for some unit $u\in R$. For example, $6$ and $-6$ in $\mathbb Z$ are unit related via $u=-1$, whose inverse is itself.
+
+  Roman calls unit related elements associates. In the catalogue [[ring.factors.associates]] follows Aluffi and calls $a,b$ associates when they divide each other, equivalently when $(a)=(b)$. We use **mutual divisors** for this latter condition when comparing the conventions.
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: state
+  reason: Distinguish the equal ideal convention from the unit factor convention.

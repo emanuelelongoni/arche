@@ -1,0 +1,27 @@
+id: x.ring.ideals.annihilator
+kind: problem
+cluster: ring-ideals
+status: draft
+title: Elements annihilating a subset
+gist: Check the ideal laws for a condition imposed simultaneously at all points of a set.
+body: |-
+  Let $X$ be a nonempty subset of a commutative ring $R$ with identity. Put $aX=\{ax:x\in X\}$. Prove that the annihilator [[ring.ideals.annihilator]]
+  $$\operatorname{ann}(X)=\{a\in R:aX=\{0\}\}$$
+  is an ideal [[ring.split.ideals]] of $R$.
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Test closure while the input ranges over a fixed nonempty set.
+- atom: ring.ideals.annihilator
+  capability: read
+  reason: Read annihilation as vanishing on every member of the subset.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+exercises:
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

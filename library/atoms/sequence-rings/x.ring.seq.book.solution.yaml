@@ -2,12 +2,42 @@ id: x.ring.seq.book.solution
 kind: solution
 cluster: sequence-rings
 status: draft
-body: Finite support survives the union and subset tests. Null sequences use ε/2 for sums, ε/(|a|
-  + 1) for scaling and the two tolerances ε and 1 for products. Bounded sequences use M + N, |a|M
-  and MN. All three are vector subspaces, hence allow negatives, and all three pass the ring test
-  without a unit requirement. The available pulses force every candidate identity to equal 𝟙. This
-  belongs only to ℓ∞(F), so only (c) passes either identity test. This supports blue 8, corrects
-  (a) under Roman’s rule and justifies the vector claims in (b) and (c).
+title: Which sequence spaces contain an identity?
+gist: Among finitely supported, null and bounded sequences, only the bounded sequence space contains the constant sequence one.
+body: |-
+  *Answer*
+
+  All three spaces are vector subspaces and are closed under pointwise multiplication. Only the bounded sequences in (c) form a subring with identity. This remains true even if a subring may choose its own identity. Without any identity requirement all three qualify.
+
+  *Argument*
+
+  Closure can be checked by following the size of each coordinate. To find an identity, test it on a sequence supported at a single coordinate.
+
+  *Step 1.* Finite support survives the ring and vector space operations. The support of a sum lies in the union of the two supports, the support of a product in their intersection, and scaling can only shrink a support. Each of these sets is finite when the original supports are.
+
+  *Step 2.* Null sequences remain null. For $\varepsilon>0$, take a common tail on which $|x_n|,|y_n|<\varepsilon/2$ to obtain $|x_n+y_n|<\varepsilon$. For a scalar $a$, use $|x_n|<\varepsilon/(|a|+1)$ to get $|ax_n|<\varepsilon$. For products, arrange $|x_n|<\varepsilon$ and $|y_n|<1$ on the same tail. Then $|x_ny_n|<\varepsilon$.
+
+  *Step 3.* Bounded sequences remain bounded. If $|x_n|\le M$ and $|y_n|\le N$ for all $n$, then $M+N$, $|a|M$ and $MN$ bound the sum, scalar multiple and product respectively. Each of the three spaces contains zero, and taking $a=-1$ supplies additive inverses.
+
+  *Step 4.* Only the bounded space has an identity. Each space contains the pulse $p$ with a single $1$ at any chosen index $n$. An identity $u$ must satisfy $(up)_n=u_n=1$. Hence $u$ is the constant sequence one. It is bounded, has infinite support and does not tend to zero. This also explains why closure alone cannot justify the proposed subring in (a). $\blacksquare$
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: Argument
+steps:
+- id: finite
+  title: Finite supports
+  output: Finite support survives the ring and vector space operations.
+- id: null-sequences
+  title: Tail estimates
+  output: Null sequences remain null.
+- id: bounded
+  title: Uniform bounds
+  output: Bounded sequences remain bounded.
+- id: unit
+  title: Test a single coordinate
+  output: Only the bounded space has an identity.
 source:
   path: library/sources/R.x1.8.json
   part: solution

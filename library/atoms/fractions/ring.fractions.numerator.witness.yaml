@@ -1,0 +1,51 @@
+id: ring.fractions.numerator.witness
+kind: witness
+cluster: fractions
+status: draft
+title: Two numerators for a single input
+gist: The names $2/3$ and $6/9$ force different outputs for the same argument.
+body: |-
+  *The idea*
+
+  The class forgets a common factor, but reading the first entry keeps that factor. A nonzero first entry makes this discrepancy visible.
+
+  *The argument*
+
+  *Step 1.* The two inputs coincide. By [[ring.forced.pairs]], $2\cdot9=3\cdot6$ gives $2/3=6/9$. Both denominators are nonzero.
+
+  *Step 2.* No function can obey the proposed rule. Equal inputs would have to give equal outputs, whereas the prescription requires
+  $$2=N(2/3)=N(6/9)=6.$$
+  The contradiction concerns arbitrary names. Selecting a reduced name with positive denominator first would give a different rule. $\blacksquare$
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.pairs
+  capability: apply
+  reason: Establish that the conflicting outputs are requested at a single input.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: same
+  title: Compare inputs
+  output: The two inputs coincide.
+- id: different
+  title: Compare outputs
+  output: No function can obey the proposed rule.
+  after:
+  - same
+lean:
+  path: lean/Arche/Lessons/Rings/FractionConstruction.lean
+  declaration: Arche.Rings.FractionConstruction.numerator
+  scope: congrArg applies the putative numerator function to the two equal quotient classes.
+refutes: ring.fractions.numerator
+techniques:
+- atom: tech.check-well-definedness
+  span:
+  - same
+  - different
+  citation: Use two names of the same class with incompatible outputs.

@@ -1,14 +1,14 @@
 {
   "id": "ring.reduction",
-  "scope": "When does an irreducible reduction guarantee irreducibility over the integers? Preserve a genuine split and test each hypothesis separately. What can reduction modulo a prime ideal say about the degrees of factors when only the leading term survives?",
+  "scope": "Irreducibility by reduction, root and degree tests, Eisenstein criteria and polynomial substitutions.",
   "anchors": [
     {
       "id": "ring.reduction.root",
-      "gist": "To evaluate a polynomial at a field element, substitute it for X and perform the indicated operations. A root is an input giving zero."
+      "gist": "A field element is a root precisely when substituting it gives zero."
     },
     {
       "id": "ring.reduction.quadratic",
-      "gist": "Over a field, a polynomial of degree two is irreducible exactly when it has no root in that field."
+      "gist": "A quadratic over a field factors into linear terms if and only if it has a root there."
     },
     {
       "id": "ring.reduction.binary",
@@ -16,15 +16,15 @@
     },
     {
       "id": "ring.reduction.top",
-      "gist": "For nonzero f in ℤ[X] and prime p, the reduction is nonzero of the same degree exactly when p does not divide the leading coefficient."
+      "gist": "A nonzero integer polynomial keeps its degree modulo a prime exactly when the leading coefficient survives."
     },
     {
       "id": "ring.reduction.test",
-      "gist": "For a primitive integer polynomial f and a positive prime p, if the reduction is nonzero of the same degree and irreducible in 𝔽ₚ[X], then f is irreducible in ℤ[X]."
+      "gist": "An irreducible reduction of unchanged degree proves irreducibility of a primitive integer polynomial."
     },
     {
       "id": "ring.reduction.degree",
-      "gist": "For every primitive integer polynomial and positive prime, an irreducible reduction implies irreducibility in ℤ[X]."
+      "gist": "An irreducible reduction of lower degree need not certify irreducibility of a primitive integer polynomial."
     },
     {
       "id": "x.ring.reduction.three",
@@ -36,7 +36,7 @@
     },
     {
       "id": "ring.reduction.content",
-      "gist": "For every integer polynomial and positive prime, an irreducible reduction of the same degree implies irreducibility over the integers."
+      "gist": "An irreducible reduction of unchanged degree need not certify irreducibility over the integers."
     },
     {
       "id": "x.ring.reduction.repair",
@@ -44,26 +44,126 @@
     },
     {
       "id": "ring.reduction.converse",
-      "gist": "For every positive prime p and primitive integer polynomial f whose reduction keeps degree, irreducibility of f over ℤ implies irreducibility of its reduction modulo that p."
+      "gist": "An irreducible primitive integer polynomial can have a reducible prime reduction of unchanged degree."
     },
     {
       "id": "ring.reduction.eisenstein",
-      "gist": "Eisenstein's criterion over a commutative ring. If modulo a prime ideal P only the leading coefficient of f survives and the constant term lies outside P², then f is not a product of two polynomials of smaller degree."
+      "gist": "A leading coefficient outside a prime ideal, all lower coefficients inside it and a constant term outside its square exclude a product of two lower-degree polynomials."
     },
     {
       "id": "ring.reduction.false-eisenstein-full-degree",
       "gist": "Let f have degree n over a commutative ring, and let only its leading coefficient lie outside a prime ideal P. If f is a product of two factors of degree smaller than n, each factor reduces modulo P to its own leading term. Nothing is asked of the constant term modulo P². Refuted over ℤ/4ℤ by x⁴ = (2x³ + x²)²."
+    },
+    {
+      "id": "ring.reduction.map-degree",
+      "gist": "If a coefficient map preserves degree, a degreewise irreducible image certifies degreewise irreducibility of the original."
+    },
+    {
+      "id": "ring.reduction.kronecker",
+      "gist": "A finite search through divisor values and exact divisions factors every nonzero rational polynomial into irreducibles up to a scalar."
+    },
+    {
+      "id": "ring.reduction.monomial-product",
+      "gist": "A nonzero monomial over an integral domain has only monomial factors."
+    },
+    {
+      "id": "ring.reduction.element",
+      "gist": "Eisenstein’s divisibilities exclude a split into smaller degrees and give irreducibility for primitive polynomials."
+    },
+    {
+      "id": "ring.reduction.binomial-prime",
+      "gist": "For every positive integer $n$ and every nonzero prime $p$ in a domain, $X^n-p$ is irreducible."
+    },
+    {
+      "id": "ring.reduction.sextic",
+      "gist": "The polynomial $X^6+10X^2+15X+5$ is irreducible over the integers."
+    },
+    {
+      "id": "ring.reduction.two-variable",
+      "gist": "The polynomial $5X^8+4(Y^2+3)X^5-7(Y^2+3)$ is irreducible in $\\mathbb R[X,Y]$."
+    },
+    {
+      "id": "ring.reduction.prime-sum",
+      "gist": "A sum of a prime number of consecutive powers starting with $1$ is irreducible over the integers."
+    },
+    {
+      "id": "x.ring.reduction.even-quartic",
+      "gist": "Decide whether a given monic quartic factors over the rationals."
+    },
+    {
+      "id": "x.ring.reduction.circle",
+      "gist": "Test a polynomial in two rational variables for a nontrivial factorisation."
+    },
+    {
+      "id": "x.ring.reduction.prime-sum",
+      "gist": "Prove irreducibility of a family of sums in the integer polynomial ring."
+    },
+    {
+      "id": "x.ring.reduction.prime-square",
+      "gist": "Investigate irreducibility when the square of a prime divides the constant term."
+    },
+    {
+      "id": "ring.reduction.reciprocal",
+      "gist": "A reciprocal reverses the coefficient list through the actual degree. A self-reciprocal polynomial is unchanged."
+    },
+    {
+      "id": "ring.reduction.reversal-laws",
+      "gist": "Reversal preserves products over a domain. A nonzero polynomial returns after two reversals exactly when its constant term is nonzero."
+    },
+    {
+      "id": "ring.reduction.false-involution",
+      "gist": "Double reversal need not restore a polynomial over a field."
+    },
+    {
+      "id": "ring.reduction.reverse-irreducible",
+      "gist": "Over a domain, reversal preserves and reflects irreducibility for polynomials with nonzero constant term."
+    },
+    {
+      "id": "ring.reduction.false-backward-integer",
+      "gist": "The reversed divisibility test need not give irreducibility over the integers."
+    },
+    {
+      "id": "ring.reduction.false-even-reciprocal",
+      "gist": "A self-reciprocal irreducible different from $1+X$ can have odd degree."
+    },
+    {
+      "id": "ring.reduction.direct-match",
+      "gist": "Two irreducibles in a self-reciprocal product match their own reversals with a common sign or exchange reversals with inverse scalars."
+    },
+    {
+      "id": "x.ring.reduction.inverse-root",
+      "gist": "Relate the value of a polynomial at a nonzero field element to the value of its reciprocal at the inverse."
+    },
+    {
+      "id": "x.ring.reduction.reverse-irreducible",
+      "gist": "Decide whether reversal can change irreducibility when the constant term is nonzero."
+    },
+    {
+      "id": "x.ring.reduction.backward",
+      "gist": "Find an irreducibility test when a prime divides the leading coefficient but misses the constant."
+    },
+    {
+      "id": "x.ring.reduction.even-reciprocal",
+      "gist": "Determine the degree parity after excluding the associates of $1+X$."
+    },
+    {
+      "id": "x.ring.reduction.direct-match",
+      "gist": "Locate a divisor in the reversed product and determine the possible scalings in a direct match."
+    },
+    {
+      "id": "x.ring.reduction.crossed-match",
+      "gist": "Determine the relation between the two scalars in a crossed match and classify all possible matches."
     }
   ],
   "inventory": {
-    "definition": 1,
-    "statement": 6,
-    "proof": 5,
-    "refuted-claim": 4,
-    "witness": 4,
-    "problem": 2,
+    "problem": 20,
+    "proof": 26,
+    "statement": 25,
+    "witness": 10,
+    "refuted-claim": 10,
+    "solution": 20,
     "explanation": 4,
-    "solution": 2
+    "definition": 2
   },
   "blueprint": "library/evidence/reduction.md"
 }

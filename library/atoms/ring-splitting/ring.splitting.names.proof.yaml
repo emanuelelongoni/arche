@@ -1,0 +1,59 @@
+id: ring.splitting.names.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Multiplication after renaming
+gist: Over the two-element field the renamed root and its translate by $1$ are distinct inverses.
+body: |-
+  *The idea*
+
+  The old elements $0,1$ cannot supply a root. Once the quotient supplies a root, its translate by $1$ must be new too, since subtracting $1$ from an old element would stay in the old field. The quadratic relation should then tell us their product.
+
+  *The argument*
+
+  *Step 1.* The classes $a=[X]$ and $1+a$ are distinct and neither is a constant class. In $\mathbb F_2$ we have $f(0)=1$ and $f(1)=1+1+1=1$ [[ring.forced.reduction]]. The quadratic therefore has no root and is irreducible by [[ring.reduction.quadratic]]. The quotient theorem [[ring.splitting.quotient]] gives a field where $a^2+a+1=0$. Since neither old element solves that equation, $a$ is new. So is $1+a$, by subtraction, and $1+a\ne a$ since $1\ne0$.
+
+  *Step 2.* With $k$ the name of $a$ and $l$ the name of $1+a$, we have $f(k)=0$, $1+k=l$, $k^2=l$ and $kl=1$. In characteristic two every element is its own negative, so
+  $$a^2=1+a,\qquad a(1+a)=a+a^2=a+(1+a)=1.$$
+  The renaming in [[ring.splitting.rename]] preserves both operations and fixes the names of the scalars. The first equation gives $k^2=l=1+k$ and hence $f(k)=0$, and the second gives $kl=1$. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 37
+  last: 37
+references: []
+requires:
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Compute both values and cancel two equal summands modulo two.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Use the two nonzero values to exclude a factorisation of the quadratic.
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: Place the root class in a field where the original constants still differ.
+- atom: ring.splitting.rename
+  capability: apply
+  reason: Carry the sum, square, product and evaluation to the fresh names.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Locate two new classes
+  output: The classes $a=[X]$ and $1+a$ are distinct and neither is a constant class.
+  after: []
+- id: s2
+  title: Transport the arithmetic
+  output: With $k$ the name of $a$ and $l$ the name of $1+a$, we have $f(k)=0$, $1+k=l$, $k^2=l$ and $kl=1$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/SplitCalculations.lean
+  declaration: Arche.RootCopy.newNames
+  scope: Checks both residues and uses irreducible_iff_roots_eq_zero_of_degree_le_three. Uses quotient
+    in AdjoinRoot, excludes both classes from the scalar range, applies CharTwo and transports the identities
+    by rename. The two fresh elements lie in the right summand and are distinct.
+proves: ring.splitting.names

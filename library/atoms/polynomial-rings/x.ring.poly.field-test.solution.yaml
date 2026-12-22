@@ -1,0 +1,71 @@
+id: x.ring.poly.field-test.solution
+kind: solution
+cluster: polynomial-rings
+status: draft
+title: Dividing the identity by a constant
+gist: For a nonzero commutative ring $R$ with identity, full division in $R[X]$ holds exactly when $R$ is a
+  field.
+body: |-
+  *Answer*
+
+  Division by every nonzero polynomial is equivalent to $R$ being a field. In the forward direction it is enough to divide $1$ by each nonzero constant. No nonzero remainder can have degree smaller than a constant, so the resulting quotient supplies an inverse.
+
+  *The argument*
+
+  *Step 1.* Full division makes every nonzero coefficient invertible. Fix $a\ne0$ in $R$. By full division [[ring.poly.full-division]] there are polynomials $q,r$ with
+  $$1=q(X)a+r(X),\qquad \deg r<\deg a=0.$$
+  Every nonzero polynomial has nonnegative degree [[ring.poly.degree]], so $r=0$. Reading the constant coefficient now gives $q_0a=1$. Since $R$ is commutative, also $aq_0=1$. Together with $1\ne0$, this is exactly the field condition [[ring.witt.field]].
+
+  *Step 2.* If $R$ is a field, full division holds. Let $g\ne0$ in $R[X]$. Its leading coefficient is nonzero and therefore a unit in the field. Thus for every dividend $f$, division by a polynomial with invertible leading coefficient [[ring.poly.division]] gives
+  $$f=qg+r,\qquad\deg r<\deg g.$$
+  This holds for every nonzero $g$, proving the equivalence. $\blacksquare$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.full-division
+  capability: read
+  reason: Use the strict degree bound even for a constant divisor.
+- atom: ring.poly.degree
+  capability: apply
+  reason: Compare constant terms and rule out any nonzero remainder.
+- atom: ring.witt.field
+  capability: read
+  reason: Identify the nonzero commutative case with a field.
+- atom: ring.poly.division
+  capability: apply
+  reason: Divide by the arbitrary polynomial after testing its leading coefficient.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: inverse
+  title: Recover inverses
+  output: Full division makes every nonzero coefficient invertible.
+- id: apply
+  title: Divide by any nonzero polynomial
+  output: If $R$ is a field, full division holds.
+hypotheses:
+- hypothesis: $R$ is commutative with identity.
+  used_in:
+  - inverse
+- hypothesis: $R$ is nonzero.
+  used_in:
+  - inverse
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialDivisionTests.lean
+  declaration: Arche.RightDivision.fieldExercise
+  scope: fieldExercise divides the identity by a nonzero constant, excludes a nonzero remainder, compares constant
+    coefficients and uses commutativity. For the converse it applies division with the inverse of the leading
+    coefficient.
+solves: x.ring.poly.field-test
+relations:
+- relation: illuminates
+  target: ring.poly.false-ufd-division
+  reason: Unique factorisation alone cannot justify the implication from fields to full division.
+- relation: illuminates
+  target: ring.poly.full
+  reason: The general criterion also treats division over rings without commutativity.

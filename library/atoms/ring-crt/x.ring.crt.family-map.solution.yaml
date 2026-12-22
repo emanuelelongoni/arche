@@ -1,0 +1,80 @@
+id: x.ring.crt.family-map.solution
+kind: solution
+cluster: ring-crt
+status: draft
+title: Check the ring laws in each coordinate
+gist: The simultaneous reduction is a homomorphism and loses exactly the intersection of the ideals.
+body: |-
+  *The answer*
+
+  The rule is a ring map with kernel $\bigcap_i I_i$. The point to check is multiplication in each quotient, since it is here that both ideal absorption laws matter.
+
+  *The argument*
+
+  *Step 1.* The map $\Phi$ in the problem preserves products. Write $r,s\in R$. Changing the representatives by $u,v\in I_i$ changes the product by
+  $$(r+u)(s+v)-rs=rv+us+uv\in I_i.$$
+  Indeed $rv$ uses left absorption and $us$ uses right absorption, while $uv$ uses either. Thus [[ring.forced.classeslaw]] gives
+  $$\Phi(rs)_i=rs+I_i=(r+I_i)(s+I_i)=\Phi(r)_i\Phi(s)_i.$$
+  Equality in every coordinate gives equality in the product.
+
+  *Step 2.* The remaining homomorphism laws also hold. Addition of cosets is defined by addition of representatives, so $\Phi(r+s)_i=(r+I_i)+(s+I_i)$. Likewise $\Phi(0)_i=I_i$ and $\Phi(1)_i=1+I_i$ are the zero and identity of $R/I_i$. These are exactly the coordinate tests for [[ring.forced.map]].
+
+  *Step 3.* The kernel is the intersection of all the ideals. If $r\in\ker\Phi$, every coordinate is zero by [[ring.forced.kernel]], so $r+I_i=I_i$ forces $r\in I_i$ for every $i$. Conversely, belonging to all the ideals makes each coordinate zero. Hence the kernel contains every element of the intersection and no other element. $\blacksquare$
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Multiply and add classes using representatives in each quotient.
+- atom: ring.forced.map
+  capability: apply
+  reason: Check multiplication, addition and the identity against the definition.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: Use the zero tuple to identify the kernel.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: product
+  title: Multiply representatives
+  output: The map $\Phi$ in the problem preserves products.
+- id: rest
+  title: Add classes and identify the identity
+  output: The remaining homomorphism laws also hold.
+- id: kernel
+  title: Locate the zero tuple
+  output: The kernel is the intersection of all the ideals.
+hypotheses:
+- hypothesis: R is a ring with identity and the ideals are two-sided.
+  used_in:
+  - product
+  - rest
+  - kernel
+- hypothesis: The family is finite and nonempty.
+  used_in: []
+  note: The same coordinate tests apply to any family, including the empty product with its single element.
+lean:
+  path: lean/Arche/Lessons/Rings/SeveralRemainders.lean
+  declaration: Arche.Rings.SeveralRemainders.exerciseMap
+  scope: offset checks the three error terms from changing representatives. residues and kernel verify all
+    the coordinate laws and the exact kernel.
+solves: x.ring.crt.family-map
+relations:
+- relation: illuminates
+  target: ring.crt.family-map
+  reason: The exercise proves the simultaneous reduction theorem by checking explicitly how each product changes with the representatives.
+techniques:
+- atom: tech.map-into-a-product-by-components
+  span:
+  - product
+  - kernel
+  citation: Compute each component of the homomorphism and test when they all vanish.
+- atom: tech.double-inclusion
+  span:
+  - kernel
+  citation: Pass from the zero tuple to all ideals and back.

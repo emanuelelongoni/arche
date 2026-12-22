@@ -1,0 +1,51 @@
+id: ring.divisors.regular-test
+kind: statement
+cluster: zero-divisors
+status: draft
+title: Regularity and cancellation on both sides
+gist: A nonzero element is regular exactly when multiplication by it is injective on each side.
+body: |-
+  *The test*
+
+  In a ring $R$ with identity let $a\in R$. Then $a$ is regular [[ring.divisors.regular]] under the nonzero convention [[ring.divisors.roman]] exactly when $a\ne0$ and both maps
+  $$L_a(x)=ax,\qquad R_a(x)=xa$$
+  are injective [[ring.divisors.injective]].
+
+  *Remarks*
+
+  The ring-wide criterion for a commutative ring [[ring.commutative]] with $1\ne0$ says that every nonzero multiplier cancels exactly when the ring is an integral domain [[ring.forced.domain]]. In the zero ring there is no nonzero multiplier to test, so the cancellation condition is vacuous and the domain condition fails.
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.regular
+  capability: read
+  reason: Read regularity as excluding the union of the two sets.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Exclude zero as a candidate on each side.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Read the two cancellation conditions as injectivity.
+- atom: ring.commutative
+  capability: read
+  reason: Read the hypothesis that equates the two multiplication maps.
+- atom: ring.forced.domain
+  capability: read
+  reason: Contrast the nonzero ring condition with a test on individual multipliers.
+parts:
+- id: test
+  title: The test
+- id: remarks
+  title: Remarks
+relations:
+- relation: illuminates
+  target: ring.quadratic.false-trivial
+  reason: In the zero ring there is no nonzero multiplier to test.
+- relation: illuminates
+  target: ring.quadratic.cancellation
+  reason: In a nonzero commutative ring, testing every nonzero multiplier characterises integral domains.
+- relation: illuminates
+  target: ring.divisors.right
+  reason: The right multiplication criterion accounts for half of regularity.

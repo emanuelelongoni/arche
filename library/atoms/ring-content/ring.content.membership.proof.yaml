@@ -1,0 +1,69 @@
+id: ring.content.membership.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Checking the signs of the minima
+gist: Integral entries have nonnegative minima, and one integral content already forces every entry to have
+  nonnegative counts.
+body: |-
+  *The idea*
+
+  A negative exponent in any coefficient can only decrease the minimum for that prime. Conversely a nonnegative minimum bounds every count from below. This lets a single content test every coefficient.
+
+  *The argument*
+
+  *Step 1.* Base coefficients imply $c(f)\subseteq R$. If $f=0$ this follows from $c(0)=\{0\}$ in [[ring.content.fractional]]. Otherwise every nonzero coefficient has only nonnegative exponents by [[ring.content.integral]]. At each prime its minimum is therefore nonnegative. Every content has those minima, so the same test puts every content in $R$.
+
+  *Step 2.* A single content in $R$ implies that $f$ has base coefficients. Let $\alpha\in c(f)\cap R$. If $f\ne0$, then $\alpha\ne0$ and for every nonzero coefficient $a_i$ we have
+  $$0\le v_p(\alpha)\le v_p(a_i)$$
+  at every prime, by [[ring.content.integral]] and [[ring.content.fractional]]. Thus each $a_i$ belongs to $R$, as do zero coefficients. For $f=0$ every coefficient already belongs to $R$.
+
+  *Step 3.* The reverse implication and the primitive case follow. When $c(f)\subseteq R$, use nonemptiness [[ring.content.class]] to find the required representative. For a primitive polynomial take $1$ itself by [[ring.content.fractional]]. Together the implications give the equivalence and the primitive conclusion. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.fractional
+  capability: apply
+  reason: Use the minimum inequality and the primitive representative.
+- atom: ring.content.integral
+  capability: apply
+  reason: Translate signs to membership for coefficients and contents.
+- atom: ring.content.class
+  capability: apply
+  reason: Choose a content under a subset assumption.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Start from the coefficients
+  output: Base coefficients imply $c(f)\subseteq R$.
+- id: s2
+  title: Start from a representative
+  output: A single content in $R$ implies that $f$ has base coefficients.
+- id: s3
+  title: Choose a representative
+  output: The reverse implication and the primitive case follow.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The base ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The polynomial is over the fraction field.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.membership
+  scope: Both directions via integral and the attained minima, explicitly concluding the case where 1 is a
+    content. The predicate over means every coefficient is in the image.
+proves: ring.content.membership

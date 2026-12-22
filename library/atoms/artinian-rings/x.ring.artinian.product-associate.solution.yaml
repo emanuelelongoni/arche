@@ -1,0 +1,57 @@
+id: x.ring.artinian.product-associate.solution
+kind: solution
+cluster: artinian-rings
+status: draft
+title: Multipliers from the given factors
+gist: A product of commutative local Artinian rings is strongly associate.
+body: |-
+  *Answer*
+
+  Yes, $R$ is strongly associate. Take $u=(u_i)_i$ where $u_i$ is a unit of $R_i$ carrying $a_i$ to $b_i$. Locality supplies each choice and coordinatewise multiplication puts them together.
+
+  *The argument*
+
+  *Step 1.* Each factor is strongly associate. Every $R_i$ is commutative local with identity, so [[ring.artinian.local-associate]] applies without needing the Artinian condition.
+
+  *Step 2.* There is a unit $u$ with $b=ua$. The decomposition is a finite product of these strongly associate rings. Apply [[ring.artinian.product-associate]] to the mutual divisors $a,b$ in it. The resulting tuple satisfies $$u_i\in R_i^\times,\qquad b_i=u_i a_i$$ in every coordinate, so its inverse has coordinates $u_i^{-1}$. $\blacksquare$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 26
+  last: 26
+references: []
+requires:
+- atom: ring.artinian.local-associate
+  capability: apply
+  reason: Check the factor condition from locality.
+- atom: ring.artinian.product-associate
+  capability: apply
+  reason: Obtain a unit multiplier for the given product.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the factor hypothesis
+  output: Each factor is strongly associate.
+  after: []
+- id: s2
+  title: Use the given product
+  output: There is a unit $u$ with $b=ua$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
+  declaration: Arche.ArtinianProducts.localProduct
+  scope: Uses localStrong and productStrong, then transport along any given product isomorphism. The identity
+    suffices here. No Artinian condition.
+solves: x.ring.artinian.product-associate
+hypotheses:
+- hypothesis: Every $R_i$ is commutative local with identity.
+  used_in:
+  - s1
+- hypothesis: $R$ is the given product and $a,b$ divide each other.
+  used_in:
+  - s2

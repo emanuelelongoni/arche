@@ -1,0 +1,30 @@
+id: ring.multiple.largest
+kind: statement
+cluster: ring-splitting
+status: draft
+title: The largest exponent in the substitution
+gist: The largest $d$ in $f=g(X^{p^d})$ exists and is characterized by separability of $g$.
+body: Let $F$ be a field [[ring.witt.field]] of prime characteristic $p$ [[ring.characteristic]]. Let
+  $f\in F[X]$ be irreducible [[ring.content.criteria]]. There exists an integer $d\ge0$ and a separable
+  $g\in F[X]$ [[ring.multiple.simple]] with $f=g(X^{p^d})$. In every such representation with $d\ge0$
+  and arbitrary $g$, the polynomial $g$ is irreducible and is separable exactly when $d$ is as large as
+  possible. This largest $d$ is called the **radical exponent** of $f$.
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 28
+  last: 28
+references: []
+requires:
+- atom: ring.characteristic
+  capability: read
+  reason: Index candidate substitutions by powers of the field characteristic.
+- atom: ring.content.criteria
+  capability: read
+  reason: Recognize irreducibility of the shorter polynomial.
+- atom: ring.multiple.simple
+  capability: read
+  reason: Express the stopping condition as absence of repeated roots.
+- atom: ring.witt.field
+  capability: read
+  reason: Keep every substitution over the same field.

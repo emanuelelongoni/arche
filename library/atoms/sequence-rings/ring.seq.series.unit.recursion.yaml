@@ -1,0 +1,89 @@
+id: ring.seq.series.unit.recursion
+kind: proof
+cluster: sequence-rings
+status: draft
+title: Solving one coefficient at a time
+gist: A triangular system determines each new coefficient from earlier ones.
+body: '*The idea*
+
+
+  The coefficient of degree n of a product uses no indices beyond n. Once the lower coefficients of the
+  inverse are known, only one unknown remains.
+
+
+  *The argument*
+
+
+  *Step 1.* An inverse forces the constant coefficient to be a unit. Let f over a commutative ring R have
+  coefficients $a_n$. If fb=1, degree zero gives $a_0 b_0=1$, and commutativity gives the reverse equality.
+
+
+  *Step 2.* If the constant coefficient is a unit, we can determine the inverse coefficients successively.
+  Put $u=a_0^{-1}$ and $b_0=u$. For n positive we need
+
+  $$0=a_0b_n+\sum_{i=1}^n a_i b_{n-i}.$$
+
+  In the sum, each index n−i is smaller than n. We can therefore define
+
+  $$b_n=-u\sum_{i=1}^n a_i b_{n-i}.$$
+
+  For instance $b_1=-ua_1b_0$ and $b_2=-u(a_1b_1+a_2b_0)$.
+
+
+  *Step 3.* The resulting series b is an inverse. Degree zero gives $a_0u=1$. At positive degree n write
+  S for the sum in the recursion. Then
+
+  $$(fb)_n=a_0(-uS)+S=-S+S=0.$$
+
+  These are exactly the coefficients of 1, so fb=1. Commutativity gives bf=1. $\blacksquare$'
+source:
+  path: library/evidence/formal-series.md
+  original: true
+  first: 17
+  last: 17
+references: []
+requires:
+- atom: ring.seq.series
+  capability: apply
+  reason: Separate the term involving the next unknown coefficient from the convolution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Necessity
+  output: An inverse forces the constant coefficient to be a unit.
+  after: []
+- id: s2
+  title: Recursion
+  output: If the constant coefficient is a unit, we can determine the inverse coefficients successively.
+  after: []
+- id: s3
+  title: Verification
+  output: The resulting series b is an inverse.
+  after:
+  - s2
+hypotheses:
+- hypothesis: R is a commutative ring with identity
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: f belongs to R⟦x⟧
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FormalSeries.lean
+  declaration: Arche.FormalSeries.recursiveUnit
+  scope: The recursive coefficient equation for invOfUnit and the convolution split at the term with first
+    index zero.
+proves: ring.seq.series.unit
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Recursion on the coefficient index.
+  span:
+  - s2

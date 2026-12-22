@@ -1,0 +1,25 @@
+id: ring.units.columns
+kind: statement
+cluster: ring-identities
+status: draft
+title: The ring of column-finite matrices
+gist: Real matrices with finite support in each column form a ring, although matrix multiplication can diverge
+  without that restriction.
+body: |-
+  Index rows and columns by $0,1,\ldots$. A real matrix $A$ is **column-finite** if for every $j$ the set of indices $i$ with $A_{ij}\ne0$ is finite. There is no common bound on these sizes.
+
+  All such matrices form a ring [[ring.divisors.ring]] under entrywise addition and
+  $$(AB)_{ij}=\sum_k A_{ik}B_{kj}.$$
+  Its identity has diagonal entries $1$ and all other entries $0$. For unrestricted real matrices the formula need not give a real number.
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Specify the additive and multiplicative laws required of the set of column-finite matrices.
+relations:
+- target: ring.divisors.matrices
+  reason: For finite square matrices each column has finite support automatically.
+  relation: illuminates

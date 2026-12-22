@@ -2,7 +2,10 @@ id: ring.forced.rationals
 kind: explanation
 cluster: forced-maps
 status: draft
-body: Use ℤ as a domain and ℚ with the ordinary embedding as its fraction field.
+title: The ordinary rational field
+gist: Integer fractions recover all of the rational numbers with their usual arithmetic.
+body: |-
+  Use $\mathbb Z$ as a domain and $\mathbb Q$ with the ordinary embedding as its fraction field. The identification in [[ring.fractions.integers]] sends the class of $(6,-8)$ to $-3/4$, since $6\cdot4=(-8)(-3)$.
 source:
   path: library/sources/R.p109-112.maps.json
   part: rationals
@@ -12,3 +15,6 @@ requires:
 - atom: ring.forced.arithmetic
   capability: read
   reason: Interpret integer names and cross products.
+- atom: ring.fractions.integers
+  capability: apply
+  reason: Justify the use of ordinary rational quotients for the abstract classes.

@@ -1,0 +1,66 @@
+id: ring.quotient.field-simple.proof
+kind: proof
+cluster: quotient-rings
+status: draft
+title: Testing field quotients through simplicity
+gist: A commutative quotient is a field exactly when maximality leaves it two distinct ideals.
+body: |-
+  *The idea*
+
+  A field has no intermediate ideals because one invertible element in an ideal brings in the identity. Conversely, a nonzero principal ideal in a simple commutative ring already contains the identity, which supplies the inverse. The correspondence tells us precisely when the quotient has that ideal structure.
+
+  *The argument*
+
+  *Step 1.* $I$ is maximal exactly when $R/I$ is nonzero and simple. Apply [[ring.quotient.simple]] to the ideal $I$ of the commutative unital ring $R$. In particular, if $I=R$ the quotient has only one element and both conditions fail.
+
+  *Step 2.* The remaining condition is exactly that $R/I$ be a field. The quotient inherits commutativity, so [[ring.ideals.field-iff-simple]] applies. We show that nonzero simplicity implies the field condition and conversely. In a nonzero simple commutative ring, a nonzero $a$ generates the whole ring and therefore
+  $$1\in(a)\implies 1=ba=ab\quad\text{for some }b.$$
+  This makes every nonzero element invertible. Conversely, in a field any ideal containing a nonzero $a$ contains $a^{-1}a=1$, so is the whole field. A zero quotient is excluded by the field definition as well. This proves all three equivalences. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 15
+  last: 15
+references: []
+requires:
+- atom: ring.ideals.field-iff-simple
+  capability: apply
+  reason: Relate the absence of proper nonzero ideals to the existence of inverses in the quotient.
+- atom: ring.quotient.simple
+  capability: apply
+  reason: Read the two distinct ideals of the quotient from maximality.
+- atom: ring.witt.field
+  capability: read
+  reason: Exclude a zero quotient and interpret the inverse produced by a principal ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Read the interval
+  output: $I$ is maximal exactly when $R/I$ is nonzero and simple.
+  after: []
+- id: s2
+  title: Use the commutative criterion
+  output: The remaining condition is exactly that $R/I$ be a field.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.field
+  scope: Combines maximalSimple with simpleField, which extracts an inverse from a principal ideal and
+    puts the identity in each nonzero ideal of a field. Includes the zero ambient ring.
+proves: ring.quotient.field-simple
+hypotheses:
+- hypothesis: The ring has an identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring is commutative.
+  used_in:
+  - s2
+- hypothesis: The quotient is taken by an ideal.
+  used_in:
+  - s1
+  - s2

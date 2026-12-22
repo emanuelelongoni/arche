@@ -3,9 +3,9 @@ kind: statement
 cluster: indets
 status: draft
 body: |-
-  Let $E$ be an extension of a field $F$. For $T \subseteq E$ write $F(T)$ for the least field between $F$ and $E$ that contains $T$. Let $S \subseteq E$ and let $s, a \in E$. Suppose that
+  Let $E$ be an extension of a field $F$ [[fld.tower.extension]]. For $T \subseteq E$ write $F(T)$ for the least field between $F$ and $E$ that contains $T$. Let $S \subseteq E$ and let $s, a \in E$. Suppose that
 
-  1. $a$ is algebraic over $F(S)$, and
+  1. $a$ is algebraic [[fld.indets.algebraic]] over $F(S)$, and
   2. $a$ is transcendental over $F(S \setminus \lbrace s \rbrace)$.
 
   Then $s$ is algebraic over $F\bigl((S \setminus \lbrace s \rbrace) \cup \lbrace a \rbrace\bigr)$.
@@ -30,3 +30,6 @@ requires:
 - atom: fld.tower.extension
   capability: read
   reason: The fields F(T) lie between F and E and share the arithmetic of E.
+title: Exchange through algebraic dependence
+gist: If removing a generator makes an algebraic element transcendental, adjoining that element to the
+  remaining set makes the removed generator algebraic.

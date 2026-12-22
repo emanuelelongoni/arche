@@ -1,0 +1,21 @@
+id: ring.nilradical.sum
+kind: statement
+cluster: ring-spectrum
+status: draft
+title: A commuting nilpotent perturbation of a unit
+gist: Adding a nilpotent to a unit preserves invertibility when the two elements commute.
+body: Let $R$ be a ring with identity [[ring.divisors.ring]], $u$ a unit and $r$ nilpotent [[ring.spec.nil]]. If
+  $ur=ru$, then $u+r$ is a unit. In particular this holds in every commutative unital ring.
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 29
+  last: 29
+references: []
+requires:
+- atom: ring.spec.nil
+  capability: read
+  reason: Require a positive vanishing power of the summand.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Interpret commutation of a pair without requiring the ring to be commutative.

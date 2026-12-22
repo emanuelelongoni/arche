@@ -2,24 +2,35 @@ id: ring.crt.false-product-any-ring.witness
 kind: witness
 cluster: ring-crt
 status: draft
+title: An upper triangular obstruction to the product formula
+gist: In upper triangular matrices a single ordered product can be smaller than the intersection of two comaximal ideals.
 refutes: ring.crt.false-product-any-ring
 body: |-
-  Let $k$ be a field and let $R$ be the ring of upper triangular $2 \times 2$ matrices over $k$. Let
+  *The idea*
+
+  Use upper triangular matrices so that the two diagonal entries can be tested independently. The off-diagonal matrix unit survives both tests, but writing it as a product of the two ideals requires a specific order.
+
+  *The argument*
+
+  *Step 1.* The two diagonal vanishing conditions define two-sided ideals. Let $k$ be a field and let $R$ be the ring of upper triangular $2 \times 2$ matrices over $k$. Let
   $$I = \left\lbrace \begin{pmatrix} 0 & u \\ 0 & v \end{pmatrix} \right\rbrace, \qquad
     J = \left\lbrace \begin{pmatrix} u & v \\ 0 & 0 \end{pmatrix} \right\rbrace \qquad (u, v \in k),$$
-  and write $e_{11}, e_{12}, e_{22}$ for the matrices with one entry $1$, in the place shown, and zeros elsewhere.
+  and write $e_{11}, e_{12}, e_{22}$ for the matrices with one entry $1$, in the place shown, and zeros elsewhere. Each condition is closed under subtraction and holds at zero. Upper triangular matrices multiply on the diagonal entry by entry: the $(1,1)$ entry of $mn$ is $m_{11}n_{11}$, and the $(2,2)$ entry is $m_{22}n_{22}$. So the matrices with $m_{11} = 0$ absorb products on both sides, and so do those with $m_{22} = 0$.
 
-  *Step 1: two-sided ideals.* Upper triangular matrices multiply on the diagonal entry by entry: the $(1,1)$ entry of $mn$ is $m_{11}n_{11}$, and the $(2,2)$ entry is $m_{22}n_{22}$. So the matrices with $m_{11} = 0$ absorb products on both sides, and so do those with $m_{22} = 0$.
+  *Step 2.* The ideals are comaximal. $e_{22} \in I$, $e_{11} \in J$ and $e_{22} + e_{11} = 1$. So $I + J = R$.
 
-  *Step 2: comaximal.* $e_{22} \in I$, $e_{11} \in J$ and $e_{22} + e_{11} = 1$. So $I + J = R$.
-
-  *Step 3: the product $IJ$ is zero.* For an element of $I$ followed by an element of $J$,
+  *Step 3.* The product $IJ$ is zero. For an element of $I$ followed by an element of $J$,
   $$\begin{pmatrix} 0 & u \\ 0 & v \end{pmatrix}\begin{pmatrix} u' & v' \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},$$
   because the zero column of the first meets the only row of the second that can be nonzero.
 
-  *Step 4: the intersection is not zero.* The matrix $e_{12}$ lies in $I$ and in $J$. Its class modulo $IJ = 0$ is not zero, but it is sent to the zero pair. The map is not injective, so it is not an isomorphism.
+  *Step 4.* A nonzero matrix in the intersection vanishes in both quotients. The matrix $e_{12}$ lies in $I$ and in $J$. Its class modulo $IJ = 0$ is not zero, but it is sent to the zero pair. The map is not injective, so it is not an isomorphism.
 
-  *Step 5: what the product misses.* In the other order $e_{11}e_{12} = e_{12}$, with $e_{11} \in J$ and $e_{12} \in I$. If $m \in I \cap J$, then $m = m_{12}e_{12} = e_{11}m$. So $I \cap J \subseteq JI$, and the reverse inclusion holds by absorption. Hence $I \cap J = JI$, and the whole intersection comes from the order that $IJ$ leaves out. This agrees with $I \cap J = IJ + JI$ in [[ring.crt.product]].
+  *Step 5.* Reversing the product recovers the intersection. In the other order $e_{11}e_{12} = e_{12}$, with $e_{11} \in J$ and $e_{12} \in I$. If $m \in I \cap J$, then $m = m_{12}e_{12} = e_{11}m$. So $I \cap J \subseteq JI$, and the reverse inclusion holds by absorption. Hence $I \cap J = JI$, and the whole intersection comes from the order that $IJ$ leaves out. This agrees with $I \cap J = IJ + JI$ in [[ring.crt.product]]. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
 source:
   path: library/sources/R.p077-080.remainders.json
   part: false-product.witness

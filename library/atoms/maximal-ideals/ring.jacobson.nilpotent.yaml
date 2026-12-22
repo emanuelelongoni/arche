@@ -1,0 +1,24 @@
+id: ring.jacobson.nilpotent
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: Nilpotents pass every Jacobson unit test
+gist: Subtracting any multiple of a nilpotent element from $1$ gives a unit.
+body: |-
+  Let $R$ be a commutative ring with identity. If $a\in R$ and $a^n=0$ for some integer $n\ge1$, then
+  $$1-ra\text{ is a unit for every }r\in R.$$
+
+  The power condition says that $a$ is nilpotent [[ring.spec.nil]]. The conclusion gives a multiplicative inverse [[ring.local]] for each tested element.
+
+  For example, modulo $9$ the class of $3$ squares to zero. At $r=2$ the test gives $1-6=4$ modulo $9$, whose inverse is $7$ since $28\equiv1\pmod9$.
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.nil
+  capability: read
+  reason: Read the vanishing power hypothesis.
+- atom: ring.local
+  capability: read
+  reason: A unit has a two-sided inverse in the given ring.

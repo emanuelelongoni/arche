@@ -155,12 +155,10 @@
         13
       ],
       "about": "A commutative ring is a ring whose product commutes.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.forced.domain",
-        "ring.witt.field"
-      ],
-      "gap": "The condition is used inside other definitions, but no atom defines a commutative ring by itself."
+        "ring.commutative"
+      ]
     },
     {
       "ticket": 410,
@@ -178,9 +176,10 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.identity-and-inverse-unique-left-identity"
+          "grp.foundations.identity-and-inverse-unique-left-identity.proof"
         ]
-      }
+      },
+      "note": "Apply the monoid result to multiplication. A second two-sided identity in particular acts on the left."
     },
     {
       "ticket": 410,
@@ -191,12 +190,12 @@
         13
       ],
       "about": "Some authors drop the identity; the even integers satisfy every other axiom.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "ring.one-sided-identity",
-        "ring.seq.conventions"
-      ],
-      "gap": "The convention is held. The even integers as a ring without identity are not."
+        "ring.seq.conventions",
+        "ring.even-integers"
+      ]
     },
     {
       "ticket": 410,
@@ -224,8 +223,11 @@
       "status": "stronger",
       "atoms": [
         "grp.foundations.identity-and-inverse-unique-left-identity",
-        "grp.foundations.identity-and-inverse-unique-right-identity"
-      ]
+        "grp.foundations.identity-and-inverse-unique-right-identity",
+        "grp.foundations.identity-and-inverse-unique-left-identity.proof",
+        "grp.foundations.identity-and-inverse-unique-right-identity.proof"
+      ],
+      "note": "Any left or right identity must be the given two-sided identity. Consequently there is no strictly one-sided identity."
     },
     {
       "ticket": 410,
@@ -236,9 +238,18 @@
         14
       ],
       "about": "The real matrices with rows (a,a) and (b,b) form a noncommutative ring without identity, with infinitely many right identities: rows (x,x),(y,y) with x+y=1.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The real matrices with rows (a,a) and (b,b) form a noncommutative ring without identity, with infinitely many right identities: rows (x,x),(y,y) with x+y=1."
+      "status": "exact",
+      "atoms": [
+        "ring.equal-columns",
+        "ring.equal-columns.right-identities",
+        "ring.equal-columns.right-identities.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.equal-columns.right-identities.proof"
+        ]
+      }
     },
     {
       "ticket": 410,
@@ -249,9 +260,12 @@
         14
       ],
       "about": "That matrix ring has no left identity.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "That matrix ring has no left identity."
+      "status": "exact",
+      "atoms": [
+        "ring.equal-columns",
+        "x.ring.equal-columns.solution"
+      ],
+      "note": "The text leaves this to the reader. The argument appears with the matrix exercise."
     },
     {
       "ticket": 412,
@@ -266,7 +280,8 @@
       "atoms": [
         "grp.foundations.invertible-element",
         "grp.foundations.units-of-a-monoid"
-      ]
+      ],
+      "note": "The multiplicative monoid includes zero. Its invertible elements are the units."
     },
     {
       "ticket": 412,
@@ -280,7 +295,8 @@
       "status": "stronger",
       "atoms": [
         "grp.foundations.inverse-in-a-monoid-unique"
-      ]
+      ],
+      "note": "Specialise the monoid uniqueness theorem."
     },
     {
       "ticket": 412,
@@ -294,7 +310,8 @@
       "status": "stronger",
       "atoms": [
         "grp.foundations.invertible-element"
-      ]
+      ],
+      "note": "The equations use the multiplicative identity."
     },
     {
       "ticket": 412,
@@ -308,7 +325,8 @@
       "status": "stronger",
       "atoms": [
         "grp.foundations.inverse-in-a-monoid-unique"
-      ]
+      ],
+      "note": "Compare either inverse with the opposite side of the two-sided inverse."
     },
     {
       "ticket": 412,
@@ -319,9 +337,17 @@
         15
       ],
       "about": "Infinite real matrices with finitely many nonzero entries in each column form a ring with identity, while unrestricted infinite matrices cannot be multiplied.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Infinite real matrices with finitely many nonzero entries in each column form a ring with identity, while unrestricted infinite matrices cannot be multiplied."
+      "status": "exact",
+      "atoms": [
+        "ring.units.columns"
+      ],
+      "note": "The page explains why entries are finite sums but asserts the ring laws without a proof. Here composition on finitely supported vectors proves associativity. The all-ones arrays give a divergent entry.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.units.columns.proof"
+        ]
+      }
     },
     {
       "ticket": 411,
@@ -346,17 +372,17 @@
         15
       ],
       "about": "In that ring the matrix with ones on the superdiagonal has the matrix with ones on the subdiagonal as right inverse, and has no left inverse.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.false-one-sided-inverse-is-two-sided.witness"
+        "ring.units.superdiagonal"
       ],
-      "gap": "We hold the same point for shifts of the natural numbers in a monoid of maps, not for matrices in a ring.",
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.foundations.false-one-sided-inverse-is-two-sided.witness"
+          "ring.units.superdiagonal.proof"
         ]
-      }
+      },
+      "note": "Use E and F for A and B, starting with coordinate 0. The zero first column prevents a left inverse."
     },
     {
       "ticket": 410,
@@ -367,15 +393,21 @@
         16
       ],
       "about": "Subtraction, sums of subsets, integer multiples ka and powers of a ring element, negative powers only for units.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.multiples-and-powers",
         "grp.foundations.integer-powers",
-        "grp.foundations.powers-in-a-monoid"
+        "grp.foundations.powers-in-a-monoid",
+        "ring.product-of-multiples",
+        "ring.product-of-multiples.proof"
       ],
-      "gap": "Not collected for a ring with both operations; sums of subsets of a ring and the joint laws such as (ma)(nb)=(mn)(ab) are missing.",
       "print": {
-        "fault": "reported",
-        "note": "The definition of ka gives the value 1 for k=0. It must be 0, the zero of the ring; only the power with exponent 0 is 1."
+        "fault": "misprint",
+        "note": "The definition of ka gives the value 1 for k=0. It must be 0, the zero of the ring; only the power with exponent 0 is 1.",
+        "where": "claim",
+        "corrected": [
+          "ring.multiples-and-powers"
+        ]
       },
       "record": "R.p013-016.zero"
     },
@@ -391,13 +423,13 @@
       "status": "exact",
       "atoms": [
         "ring.divisors.collapse",
-        "ring.witt.zero"
+        "ring.witt.zero",
+        "ring.divisors.collapse.proof"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.divisors.collapse",
-          "ring.witt.zero"
+          "ring.divisors.collapse.proof"
         ]
       }
     },
@@ -410,12 +442,12 @@
         16
       ],
       "about": "The integers, rationals, reals and complex numbers are commutative rings, and the only units of the integers are 1 and -1.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.seq.numbers",
         "grp.foundations.eg-integers-as-two-monoids",
         "grp.foundations.eg-integers-under-multiplication"
-      ],
-      "gap": "Held as separate additive and multiplicative structures. The four rings and the unit group of the integers as ring statements are missing."
+      ]
     },
     {
       "ticket": 414,
@@ -425,12 +457,17 @@
         16,
         16
       ],
-      "about": "Residues modulo n form a commutative ring with identity 1.",
-      "status": "partial",
+      "about": "Identify residue classes with the numbers from 0 to n−1. Reduce sums and products by taking remainders, including the identity 1 mod n.",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.eg-residues-under-addition"
+        "ring.residues.classes"
       ],
-      "gap": "Both operations and their separate laws are held. Distributivity and the word ring are missing."
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.residues.classes.proof"
+        ]
+      }
     },
     {
       "ticket": 411,
@@ -441,13 +478,12 @@
         17
       ],
       "about": "For n at least 2 the square matrices over a field form a noncommutative ring.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.divisors.matrices",
         "grp.foundations.eg-maps-of-a-set-under-composition",
-        "ring.divisors.rows",
-        "ring.divisors.matrices"
+        "ring.divisors.rows"
       ],
-      "gap": "The ring result covers real matrices. General fields and the noncommutativity argument for dimension at least two remain.",
       "record": "R.p017-020.sequence"
     },
     {
@@ -459,13 +495,12 @@
         17
       ],
       "about": "All functions from a nonempty set to a ring form a ring under pointwise operations.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.divisors.functions",
         "ring.seq.ambient",
-        "grp.products.family-product-group-laws",
-        "ring.divisors.functions"
-      ],
-      "gap": "The atoms cover sequences and real functions. The general domain and arbitrary ring of values remain."
+        "grp.products.family-product-group-laws"
+      ]
     },
     {
       "ticket": 411,
@@ -476,12 +511,19 @@
         17
       ],
       "about": "All functions from a ring to itself, with pointwise sum and composition.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "All functions from a ring to itself, with pointwise sum and composition.",
+      "status": "exact",
+      "atoms": [
+        "ring.seq.composition",
+        "ring.seq.composition.witness",
+        "ring.seq.endomorphisms"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The claim is false for every nonzero ring R. Composition on the left does not distribute: with f constantly 1, f(g+h)=1 but fg+fh=1+1. The additive functions, that is the endomorphisms of the additive group, do form a ring. Exercise 1.16(b) of the book itself refutes the claim for the reals."
+        "fault": "false",
+        "note": "On p. 17 the product in R^R is composition. For any nonzero R the outer constant 1 and two identity maps give 1 instead of 1+1, so left distributivity fails. For the zero ring the sole map commutes with itself. Additive maps give the ring intended in later examples.",
+        "corrected": [
+          "ring.seq.composition.witness",
+          "ring.seq.endomorphisms"
+        ]
       }
     },
     {
@@ -507,9 +549,11 @@
         17
       ],
       "about": "The right shift and the left shift of a sequence.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The right shift and the left shift of a sequence."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.shifts"
+      ],
+      "note": "Use indices starting at 0 instead of 1. Both shifts preserve linear combinations."
     },
     {
       "ticket": 411,
@@ -520,9 +564,10 @@
         17
       ],
       "about": "Continuous real functions on a closed interval form a commutative ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Continuous real functions on a closed interval form a commutative ring."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.interval"
+      ]
     },
     {
       "ticket": 413,
@@ -533,12 +578,10 @@
         17
       ],
       "about": "Polynomials in one or in finitely many variables over a field form a commutative ring.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "grp.foundations.eg-polynomials-and-rational-functions",
-        "fld.indets.slots"
-      ],
-      "gap": "The additive group is held and the ring is used, but no atom states the ring."
+        "ring.seq.variables"
+      ]
     },
     {
       "ticket": 413,
@@ -549,12 +592,10 @@
         17
       ],
       "about": "Polynomials over a field in any set of variables form a ring; each element uses finitely many variables.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "ring.chains.variables",
-        "fld.indets.slots"
-      ],
-      "gap": "Held for countably many variables. An arbitrary set of variables is missing."
+        "ring.seq.variables"
+      ]
     },
     {
       "ticket": 413,
@@ -565,11 +606,11 @@
         17
       ],
       "about": "Formal power series over a commutative ring form a ring.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.ring.residues.polynomial"
-      ],
-      "gap": "Only identified as a completion in a problem. The coefficientwise definition and the ring laws are missing."
+        "ring.seq.series",
+        "ring.seq.series.ring"
+      ]
     },
     {
       "ticket": 411,
@@ -580,9 +621,17 @@
         18
       ],
       "about": "Germs at 0 of functions continuous near 0: the equivalence relation and the well-defined commutative ring of classes.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Germs at 0 of functions continuous near 0: the equivalence relation and the well-defined commutative ring of classes."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.germs"
+      ],
+      "note": "The two representatives may change simultaneously. Intersect the two intervals of agreement.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.seq.germs.proof"
+        ]
+      }
     },
     {
       "ticket": 411,
@@ -595,12 +644,22 @@
       "about": "The endomorphisms of an abelian group form a ring under pointwise sum and composition.",
       "status": "exact",
       "atoms": [
+        "ring.seq.endomorphisms",
         "x.grp.series.fitting-lemma.10"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "x.grp.series.fitting-lemma.10"
+          "ring.seq.endomorphisms.proof",
+          "x.grp.series.fitting-lemma.10.solution"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "proof",
+        "note": "In the identity formula σa = a, the printed a ∈ R should be a ∈ A. The endomorphisms have domain A. Write the identity as i to distinguish it from an arbitrary σ.",
+        "corrected": [
+          "ring.seq.endomorphisms"
         ]
       }
     },
@@ -613,11 +672,11 @@
         18
       ],
       "about": "Whether the endomorphism ring of an abelian group is commutative.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.seq.endomorphisms.examples",
         "x.grp.series.fitting-lemma.10"
-      ],
-      "gap": "Held for cyclic groups of prime-power order, where it is commutative. A noncommutative example, such as two copies of a group of order 2, is missing."
+      ]
     },
     {
       "ticket": 411,
@@ -628,11 +687,11 @@
         18
       ],
       "about": "The subsets of a set form a commutative ring with symmetric difference as sum and intersection as product.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.seq.subsets",
         "grp.foundations.eg-symmetric-difference"
-      ],
-      "gap": "The additive group is held. Intersection as a product, distributivity and the identity are missing."
+      ]
     },
     {
       "ticket": 412,
@@ -648,8 +707,12 @@
         "grp.foundations.units-of-a-monoid"
       ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "grp.foundations.units-of-a-monoid.proof-invertibles-are-closed"
+        ]
+      },
+      "note": "The monoid theorem supplies the proof left as an exercise."
     },
     {
       "ticket": 413,
@@ -663,7 +726,8 @@
       "status": "stronger",
       "atoms": [
         "lin.pivot.unit"
-      ]
+      ],
+      "note": "Quoted without proof in this example."
     },
     {
       "ticket": 413,
@@ -677,7 +741,8 @@
       "status": "stronger",
       "atoms": [
         "ring.content.units"
-      ]
+      ],
+      "note": "Quoted without proof in this example."
     },
     {
       "ticket": 413,
@@ -688,9 +753,16 @@
         19
       ],
       "about": "A formal power series over a commutative ring is a unit exactly when its constant term is, with the inverse found coefficient by coefficient.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A formal power series over a commutative ring is a unit exactly when its constant term is, with the inverse found coefficient by coefficient."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.series.unit"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.seq.series.unit.recursion"
+        ]
+      }
     },
     {
       "ticket": 413,
@@ -701,12 +773,16 @@
         19
       ],
       "about": "The order of a nonzero formal power series.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The order of a nonzero formal power series.",
+      "status": "exact",
+      "atoms": [
+        "ring.seq.series.order"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The zero series has no nonzero coefficient, so its order must be excluded or set to infinity. The argument that follows needs this, since the series g there may be 0."
+        "fault": "incomplete",
+        "note": "The zero series has no nonzero coefficient, so its order must be excluded or set to infinity. The argument that follows needs this, since the series g there may be 0.",
+        "corrected": [
+          "ring.seq.series.order"
+        ]
       }
     },
     {
@@ -718,9 +794,16 @@
         19
       ],
       "about": "Second proof of the converse: factor out the constant term and sum a geometric series of a series with no constant term.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Second proof of the converse: factor out the constant term and sum a geometric series of a series with no constant term."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.series.unit"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.seq.series.unit.geometric"
+        ]
+      }
     },
     {
       "ticket": 414,
@@ -739,8 +822,7 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.units-mod-n-form-a-group",
-          "fld.frobenius.unit"
+          "grp.foundations.units-mod-n-form-a-group.proof-bezout"
         ]
       }
     },
@@ -753,9 +835,16 @@
         20
       ],
       "about": "A germ at 0 is a unit exactly when its value at 0 is nonzero.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A germ at 0 is a unit exactly when its value at 0 is nonzero."
+      "status": "exact",
+      "atoms": [
+        "ring.local.germs"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.local.germs.proof"
+        ]
+      }
     },
     {
       "ticket": 413,
@@ -769,7 +858,8 @@
       "status": "stronger",
       "atoms": [
         "ring.content.units"
-      ]
+      ],
+      "note": "Quoted without proof in this example."
     },
     {
       "ticket": 413,
@@ -780,9 +870,12 @@
         20
       ],
       "about": "Over a matrix ring a nonconstant polynomial can be a unit: identity plus x times the matrix unit with a one at top right.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Over a matrix ring a nonconstant polynomial can be a unit: identity plus x times the matrix unit with a one at top right."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.false-constant.witness",
+        "ring.seq.false-constant",
+        "x.ring.seq.matrix-inverse.solution"
+      ]
     },
     {
       "ticket": 414,
@@ -793,9 +886,16 @@
         20
       ],
       "about": "The Gaussian integers form a commutative ring, and the square of the absolute value is multiplicative on them.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The Gaussian integers form a commutative ring, and the square of the absolute value is multiplicative on them."
+      "status": "exact",
+      "atoms": [
+        "ring.residues.gaussian-norm"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.residues.gaussian-norm.proof"
+        ]
+      }
     },
     {
       "ticket": 414,
@@ -806,9 +906,16 @@
         20
       ],
       "about": "The units of the Gaussian integers are 1, -1, i and -i.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The units of the Gaussian integers are 1, -1, i and -i."
+      "status": "exact",
+      "atoms": [
+        "ring.residues.gaussian-units"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.residues.gaussian-units.proof"
+        ]
+      }
     },
     {
       "ticket": 412,
@@ -819,9 +926,19 @@
         21
       ],
       "about": "If ab is a unit, then a has a right inverse and b has a left inverse; in a commutative ring both are units.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If ab is a unit, then a has a right inverse and b has a left inverse; in a commutative ring both are units."
+      "status": "exact",
+      "atoms": [
+        "ring.units.product",
+        "ring.units.commutative"
+      ],
+      "note": "Use v for the inverse of u = ab. The inverses are bv and va.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.units.product.proof",
+          "ring.units.commutative.proof"
+        ]
+      }
     },
     {
       "ticket": 412,
@@ -832,21 +949,25 @@
         21
       ],
       "about": "The left shift after the right shift is the identity, so a product of two nonunits can be a unit.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.false-one-sided-inverse-is-two-sided.witness"
+        "ring.units.false-product.witness"
       ],
-      "gap": "The same shifts are held on the natural numbers, in a monoid and not in a ring.",
       "print": {
-        "fault": "reported",
-        "note": "The ambient structure is the set of all functions from sequences to sequences, which is not a ring (see Example 1.11). Use the ring of additive, or of linear, endomorphisms of the sequence space. Both shifts are linear, and units there are the bijective ones."
+        "fault": "false",
+        "where": "claim",
+        "note": "All self-maps under composition and pointwise addition fail distributivity, as a nonzero constant map applied to zero plus zero shows. Use real linear endomorphisms instead.",
+        "corrected": [
+          "ring.units.false-product.witness"
+        ]
       },
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.foundations.false-one-sided-inverse-is-two-sided.witness"
+          "ring.units.false-product.witness"
         ]
-      }
+      },
+      "note": "λ and ρ denote the left and right shifts on all real sequences indexed from zero."
     },
     {
       "ticket": 412,
@@ -862,8 +983,12 @@
         "grp.foundations.units-of-a-monoid"
       ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "grp.foundations.units-of-a-monoid.proof-invertibles-are-closed"
+        ]
+      },
+      "note": "Closure in the group of units."
     },
     {
       "ticket": 412,
@@ -874,12 +999,17 @@
         21
       ],
       "about": "A product of a unit and a nonunit, in either order, is a nonunit.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A product of a unit and a nonunit, in either order, is a nonunit.",
+      "status": "exact",
+      "atoms": [
+        "ring.units.mixed"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.units.mixed.proof"
+        ]
+      },
+      "note": "Remove the unit factor on its own side."
     },
     {
       "ticket": 412,
@@ -890,12 +1020,17 @@
         21
       ],
       "about": "In a commutative ring ab is a unit exactly when a and b are both units.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In a commutative ring ab is a unit exactly when a and b are both units.",
+      "status": "exact",
+      "atoms": [
+        "ring.units.commutative"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.units.commutative.proof"
+        ]
+      },
+      "note": "Reverse the one-sided equations."
     },
     {
       "ticket": 412,
@@ -906,21 +1041,18 @@
         21
       ],
       "about": "The equivalence fails in some noncommutative ring.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.false-one-sided-inverse-is-two-sided"
+        "ring.units.false-product",
+        "ring.units.false-product.witness"
       ],
-      "gap": "Held for a monoid, not for a ring.",
-      "print": {
-        "fault": "reported",
-        "note": "The printed example relies on Example 1.25, whose ambient structure is not a ring. Linear maps of the sequence space repair it."
-      },
       "proof": {
-        "compare": "different",
+        "compare": "not-printed",
         "atoms": [
-          "grp.foundations.false-one-sided-inverse-is-two-sided"
+          "ring.units.false-product.witness"
         ]
-      }
+      },
+      "note": "The claim is true. Its supporting example R.e1.25 requires the corrected ambient ring."
     },
     {
       "ticket": 412,
@@ -931,13 +1063,18 @@
         22
       ],
       "about": "Sums of units and nonunits can be either: six small computations modulo 7 and modulo 6.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Sums of units and nonunits can be either: six small computations modulo 7 and modulo 6.",
+      "status": "exact",
+      "atoms": [
+        "ring.units.sums"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.units.sums.proof"
+        ]
       },
-      "record": "R.p021-024.divisors"
+      "record": "R.p021-024.divisors",
+      "note": "Both sums modulo 7 and all four sums modulo 6 use the displayed representatives."
     },
     {
       "ticket": 411,
@@ -948,9 +1085,11 @@
         22
       ],
       "about": "Announcement that rings whose nonunits are closed under addition are the local rings.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Announcement that rings whose nonunits are closed under addition are the local rings."
+      "status": "exact",
+      "atoms": [
+        "ring.local.criteria"
+      ],
+      "note": "Read the announcement in its later setting of nonzero commutative rings. In the zero ring there are no nonunits and no maximal ideal."
     },
     {
       "ticket": 415,
@@ -961,11 +1100,11 @@
         22
       ],
       "about": "Left, right and general zero divisors; the element 0 is excluded.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.divisors.roman"
-      ],
-      "gap": "The one-sided definitions omit the unqualified term and the set of elements satisfying either test."
+        "ring.divisors.roman",
+        "ring.divisors.regular"
+      ]
     },
     {
       "ticket": 415,
@@ -976,13 +1115,17 @@
         22
       ],
       "about": "A regular element is nonzero and neither a left nor a right zero divisor; for commutative rings the sides agree.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.divisors.regular",
+        "ring.divisors.commutative-test",
+        "ring.divisors.commutative-test.proof",
+        "ring.divisors.regular-test",
+        "ring.divisors.regular-test.proof",
         "ring.divisors.repair",
         "ring.divisors.left",
         "ring.divisors.right"
-      ],
-      "gap": "The cancellation tests are held. The name, the two-sided statement and the remark on commutative rings are missing."
+      ]
     },
     {
       "ticket": 415,
@@ -993,13 +1136,43 @@
         22
       ],
       "about": "The right shift is a right zero divisor, killed on the left by a projection, but not a left zero divisor.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The right shift is a right zero divisor, killed on the left by a projection, but not a left zero divisor.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.shift",
+        "ring.divisors.shift.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The set of all functions from sequences to sequences is not a ring (see Example 1.11). The shift and the projection to the first entry are linear, so the example is right in the ring of linear endomorphisms."
+        "where": "claim",
+        "fault": "false",
+        "note": "S^S includes every self-map, as on PDF 17 and 21. The distributivity failure is recorded in ring.seq.composition.witness. Use the ring of linear endomorphisms instead. Projection kills the right shift, and the shifted tail recovers the input.",
+        "corrected": [
+          "ring.divisors.shift",
+          "ring.divisors.shift.proof"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.divisors.shift.proof"
+        ],
+        "note": "Use the projection and inspect the shifted coordinates in the corrected ambient ring."
       }
+    },
+    {
+      "ticket": 415,
+      "id": "R.n1.coincident-sides",
+      "kind": "remark",
+      "pdf": [
+        22,
+        22
+      ],
+      "about": "Left and right zero divisors can coincide even when multiplication is noncommutative. Real square matrices of size at least two give an example.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.matrices",
+        "ring.divisors.singular",
+        "ring.divisors.singular.proof"
+      ]
     },
     {
       "ticket": 414,
@@ -1009,18 +1182,27 @@
         23,
         23
       ],
-      "about": "The zero divisors modulo n are the nonzero residues that share a factor with n, so every nonzero residue is a unit or a zero divisor.",
-      "status": "partial",
+      "about": "For n at least two, the zero divisors modulo n are the nonzero residues sharing a factor greater than one with n.",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.units-mod-n-form-a-group"
+        "ring.residues.annihilator",
+        "grp.foundations.units-mod-n-form-a-group",
+        "ring.residues.dichotomy"
       ],
-      "gap": "The unit half is held. The zero divisors are missing.",
       "print": {
-        "fault": "reported",
-        "note": "For n=1 the only class is both 0 and a unit, so the union with {0} is not disjoint. The proof also needs the residue to be nonzero: for r=0 and n prime there is no common factor strictly below n."
+        "fault": "edge-case",
+        "note": "For n=1 the only class is both 0 and a unit, so the union with {0} is not disjoint. The proof also needs the residue to be nonzero: for r=0 and n prime there is no common factor strictly below n.",
+        "corrected": [
+          "ring.residues.annihilator",
+          "ring.residues.annihilator.proof"
+        ],
+        "where": "claim"
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.residues.annihilator.proof"
+        ]
       }
     },
     {
@@ -1032,12 +1214,27 @@
         23
       ],
       "about": "For real square matrices, left zero divisor, right zero divisor and singular are the same.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For real square matrices, left zero divisor, right zero divisor and singular are the same.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.singular",
+        "ring.divisors.singular.proof",
+        "ring.divisors.false-singular",
+        "ring.divisors.false-singular.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The zero matrix is singular but is not a zero divisor by the definition of the book, which excludes 0. The equivalence holds for nonzero matrices."
+        "where": "claim",
+        "fault": "false",
+        "note": "The zero matrix has determinant zero in every positive size and satisfies neither predicate on PDF 22. Require a nonzero candidate. The repeated-row argument and its column counterpart then give the two implications.",
+        "corrected": [
+          "ring.divisors.singular",
+          "ring.divisors.singular.proof"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.divisors.singular.proof"
+        ]
       }
     },
     {
@@ -1048,16 +1245,25 @@
         23,
         24
       ],
-      "about": "In a finite commutative ring every nonzero element is either a unit or a zero divisor, never both.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In a finite commutative ring every nonzero element is either a unit or a zero divisor, never both.",
+      "about": "In a nonzero finite commutative ring each nonzero element is exactly one of a unit and a zero divisor.",
+      "status": "exact",
+      "atoms": [
+        "ring.residues.dichotomy"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The zero ring is said to be clear, but there 0 is a unit, so the unit group and {0} are equal and the union is not disjoint. Assume the ring is nonzero. The proof also omits that the products with r are distinct, which is what forces one of them to be 1."
+        "fault": "edge-case",
+        "note": "The zero ring is said to be clear, but there 0 is a unit, so the unit group and {0} are equal and the union is not disjoint. Assume the ring is nonzero. The proof also omits that the products with r are distinct, which is what forces one of them to be 1.",
+        "corrected": [
+          "ring.residues.dichotomy",
+          "ring.residues.dichotomy.proof"
+        ],
+        "where": "claim"
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.residues.dichotomy.proof"
+        ]
       }
     },
     {
@@ -1072,7 +1278,14 @@
       "status": "stronger",
       "atoms": [
         "ring.content.domain"
-      ]
+      ],
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "ring.seq.leading-product"
+        ],
+        "note": "The text invokes the zero-product property. The atom proves it from the leading term."
+      }
     },
     {
       "ticket": 414,
@@ -1083,9 +1296,11 @@
         24
       ],
       "about": "The dichotomy fails for infinite rings.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The dichotomy fails for infinite rings."
+      "status": "exact",
+      "atoms": [
+        "ring.residues.false-unrestricted",
+        "ring.residues.false-unrestricted.witness"
+      ]
     },
     {
       "ticket": 415,
@@ -1098,13 +1313,15 @@
       "about": "A ring is the zero ring exactly when 0=1.",
       "status": "exact",
       "atoms": [
-        "ring.divisors.collapse"
+        "ring.divisors.collapse",
+        "ring.divisors.collapse.proof"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.divisors.collapse"
-        ]
+          "ring.divisors.collapse.proof"
+        ],
+        "note": "Multiply by the identity and then replace it by zero. For the converse test the identity itself."
       }
     },
     {
@@ -1130,11 +1347,12 @@
         24
       ],
       "about": "Nilpotent elements and the index of nilpotence.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.spec.nil"
-      ],
-      "gap": "The index of nilpotence is not defined."
+        "ring.spec.nil",
+        "ring.divisors.zero-index",
+        "ring.divisors.zero-index.proof"
+      ]
     },
     {
       "ticket": 416,
@@ -1159,9 +1377,10 @@
         24
       ],
       "about": "The idempotents modulo 6 are 0, 1, 3 and 4.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The idempotents modulo 6 are 0, 1, 3 and 4."
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.idempotents-six"
+      ]
     },
     {
       "ticket": 416,
@@ -1172,11 +1391,12 @@
         24
       ],
       "about": "A real triangular matrix with zero diagonal is nilpotent.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.divisors.triangular",
+        "x.ring.divisors.triangular.solution",
         "grp.linear.superdiagonal-filtration"
-      ],
-      "gap": "Follows at once for upper triangular matrices over any field. Lower triangular matrices and the statement on nilpotency are not written."
+      ]
     },
     {
       "ticket": 416,
@@ -1187,11 +1407,17 @@
         24
       ],
       "about": "If a is nilpotent then 1-a is a unit, with a finite geometric sum as inverse.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If a is nilpotent then 1-a is a unit, with a finite geometric sum as inverse.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.geometric-inverse",
+        "ring.divisors.geometric-inverse.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.divisors.geometric-inverse.proof"
+        ],
+        "note": "The calculation also checks the product in the reverse order."
       }
     },
     {
@@ -1206,7 +1432,10 @@
       "status": "exact",
       "atoms": [
         "ring.witt.field",
-        "ring.witt.units"
+        "ring.divisors.field-group",
+        "ring.divisors.field-group.proof",
+        "ring.witt.units",
+        "ring.witt.units.proof"
       ]
     },
     {
@@ -1218,14 +1447,16 @@
         25
       ],
       "about": "A finite integral domain is a field.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.residues.finite-domain",
+        "ring.residues.finite-domain.comparison",
         "grp.foundations.finite-cancellative-monoid"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.foundations.finite-cancellative-monoid"
+          "ring.residues.finite-domain.proof"
         ]
       }
     },
@@ -1237,18 +1468,28 @@
         25,
         25
       ],
-      "about": "The residues modulo n form a field exactly when there are no zero divisors, that is when n is prime.",
-      "status": "partial",
+      "about": "For n at least two the residue ring is a field exactly when it has no zero divisors, equivalently when n is prime.",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.units-mod-n-form-a-group"
+        "ring.residues.field-test",
+        "ring.residues.annihilator",
+        "ring.residues.prime-field"
       ],
-      "gap": "The criterion for units is held. The conclusion for fields is missing.",
       "print": {
-        "fault": "reported",
-        "note": "The argument fails for n=1: there are no zero divisors and the list 1 to n-1 is empty, but the ring is not a field and 1 is not prime. Treat n=1 apart or assume n at least 2."
+        "fault": "edge-case",
+        "note": "The argument fails for n=1: there are no zero divisors and the list 1 to n-1 is empty, but the ring is not a field and 1 is not prime. Treat n=1 apart or assume n at least 2.",
+        "corrected": [
+          "ring.residues.field-test",
+          "ring.residues.field-test.proof"
+        ],
+        "where": "proof"
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.residues.field-test.proof",
+          "ring.residues.prime-field.proof"
+        ]
       }
     },
     {
@@ -1260,15 +1501,18 @@
         25
       ],
       "about": "The residues modulo n form a field exactly when n is prime.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.units-mod-n-form-a-group",
+        "ring.residues.prime-field",
         "grp.foundations.units-mod-prime-cyclic"
       ],
-      "gap": "No atom states the equivalence.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.residues.prime-field.proof"
+        ]
+      },
+      "note": "The argument precedes the numbered statement, in the discussion of the field test."
     },
     {
       "ticket": 415,
@@ -1279,18 +1523,34 @@
         25
       ],
       "about": "A commutative ring has cancellation of nonzero factors exactly when it is an integral domain.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.quadratic.cancellation",
+        "ring.quadratic.cancellation.proof",
+        "ring.quadratic.false-trivial",
+        "ring.quadratic.false-trivial.witness",
+        "ring.divisors.regular-test",
+        "ring.divisors.regular-test.proof",
         "ring.divisors.left",
-        "ring.divisors.repair"
+        "ring.divisors.repair",
+        "ring.forced.domain",
+        "ring.divisors.collapse"
       ],
-      "gap": "Cancellation is held one element at a time, not for a whole ring.",
       "print": {
-        "fault": "reported",
-        "note": "The zero ring has cancellation, since the condition is empty, but is not an integral domain. Assume the ring is nonzero."
+        "where": "claim",
+        "fault": "false",
+        "note": "The zero ring has no nonzero multiplier and therefore passes the cancellation test vacuously, yet its identities coincide. Add 1 ≠ 0. Keep a ≠ 0 in the intermediate implications a(x−y)=0 ⇒ x−y=0 and az=0 ⇒ z=0. Without it take a=0, z=1 in the integers.",
+        "corrected": [
+          "ring.quadratic.cancellation",
+          "ring.quadratic.false-trivial.witness"
+        ]
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.quadratic.cancellation.proof"
+        ],
+        "note": "The argument preceding the theorem rewrites equality of products as a zero product. Keep the multiplier nonzero throughout and exclude the zero ring."
       }
     },
     {
@@ -1302,12 +1562,24 @@
         25
       ],
       "about": "The direct product of two rings with componentwise operations.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.divisors.pairs",
+        "ring.divisors.pairs.proof",
         "grp.products.direct-product-group-laws",
-        "ring.crt.kernel"
+        "ring.crt.kernel",
+        "ring.maps.product"
       ],
-      "gap": "The additive group is held, and products of two quotient rings are used. The product of any two rings is missing."
+      "print": {
+        "where": "claim",
+        "fault": "misprint",
+        "note": "The words specify matching coordinates, but the formulas give (r₁+s₁,r₂+s₂) and (r₁s₁,r₂s₂), mixing rings. Use (r₁+r₂,s₁+s₂) and (r₁r₂,s₁s₂). Even on integer pairs the printed sum of (0,1) and (0,0) gives (1,0), and multiplying (1,0) by (1,1) gives (0,1). Neither expected identity acts correctly. The product definition and Exercise 1.19 use ⊗ where the symbol list uses ⊕. Both denote coordinatewise operations on pairs.",
+        "corrected": [
+          "ring.divisors.pairs",
+          "ring.divisors.pairs.proof",
+          "ring.content.symbols"
+        ]
+      }
     },
     {
       "ticket": 417,
@@ -1333,14 +1605,19 @@
         26
       ],
       "about": "A subset is a subring when it contains 1 and is closed under differences and products.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "ring.seq.roman"
+        "ring.maps.subring-test",
+        "ring.maps.subring-test.proof"
       ],
-      "gap": "The test is quoted inside the definition, not proved as a statement.",
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.maps.subring-test.proof"
+        ],
+        "note": "The text explains inheritance before the statement. The atom supplies the two implications."
+      },
+      "note": "The equivalence also proves necessity."
     },
     {
       "ticket": 417,
@@ -1350,14 +1627,13 @@
         26,
         26
       ],
-      "about": "The 2 by 2 real matrices with only a top left entry form a ring with its own identity, so not a subring.",
-      "status": "partial",
+      "about": "The top left corner of the real two by two matrix ring is isomorphic to the reals but has a different identity from the matrix ring.",
+      "status": "exact",
       "atoms": [
-        "ring.seq.shared.witness",
-        "ring.seq.axis",
-        "grp.foundations.false-group-needs-ambient-identity"
-      ],
-      "gap": "We hold the same point in a product of two fields."
+        "ring.maps.corner",
+        "ring.maps.corner.proof",
+        "ring.maps.corner-map"
+      ]
     },
     {
       "ticket": 417,
@@ -1368,11 +1644,11 @@
         27
       ],
       "about": "The subrings of a ring form a complete lattice with intersection as meet.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.order.intersection-structure"
-      ],
-      "gap": "The general theorem is held. That intersections of subrings are subrings is missing."
+        "ring.maps.subring-lattice",
+        "ring.maps.subring-lattice.proof"
+      ]
     },
     {
       "ticket": 417,
@@ -1383,11 +1659,13 @@
         27
       ],
       "about": "The subring generated by a set is the intersection of the subrings containing it.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "grp.order.intersection-structure"
+        "ring.maps.generated-subring",
+        "ring.maps.generated-subring-least",
+        "ring.maps.generated-subring-least.proof"
       ],
-      "gap": "Held for a general intersection-closed family only."
+      "note": "The intersection definition includes the empty generating set."
     },
     {
       "ticket": 417,
@@ -1403,8 +1681,11 @@
         "grp.free.words-over-an-alphabet"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The definition of a proper subword compares it with an undefined symbol omega. The comparison is with the word itself."
+        "fault": "misprint",
+        "note": "The definition of a proper subword compares it with an undefined symbol omega. The comparison is with the word itself.",
+        "corrected": [
+          "grp.free.words-over-an-alphabet"
+        ]
       }
     },
     {
@@ -1416,9 +1697,10 @@
         27
       ],
       "about": "Integer combinations of words in a subset of a ring, where the empty word stands for 1 and letters need not commute.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Integer combinations of words in a subset of a ring, where the empty word stands for 1 and letters need not commute."
+      "status": "exact",
+      "atoms": [
+        "ring.maps.word-values"
+      ]
     },
     {
       "ticket": 417,
@@ -1429,11 +1711,19 @@
         27
       ],
       "about": "The subring generated by a nonempty set consists of the integer combinations of words in it.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The subring generated by a nonempty set consists of the integer combinations of words in it.",
+      "status": "stronger",
+      "atoms": [
+        "ring.maps.generated-values",
+        "ring.maps.generated-values.proof",
+        "ring.maps.empty-generators",
+        "ring.maps.empty-generators.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.maps.generated-values.proof"
+        ],
+        "note": "The generation argument precedes the printed statement. It also works for the empty alphabet."
       }
     },
     {
@@ -1445,13 +1735,19 @@
         28
       ],
       "about": "A group homomorphism preserves the identity by cancellation; for ring maps this argument fails, so the condition is imposed.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.maps.identity",
+        "ring.maps.false-identity",
+        "ring.maps.corner-map",
         "ring.forced.map"
       ],
-      "gap": "The condition is in the definition. The reason for it is missing.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.maps.identity.proof",
+          "ring.maps.false-identity.witness"
+        ]
       }
     },
     {
@@ -1477,11 +1773,13 @@
         28
       ],
       "about": "Epimorphism, monomorphism, embedding, isomorphism, endomorphism and automorphism of rings.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.maps.kinds",
+        "ring.maps.epic",
         "grp.homs.kinds-of-homomorphism"
       ],
-      "gap": "Held for groups only. Surjective and epimorphism must be kept apart: the inclusion of the integers in the rationals is an epimorphism of rings in the sense of category theory and is not surjective."
+      "note": "Use surjective for the elementary convention. Categorical epimorphisms need not be surjective."
     },
     {
       "ticket": 422,
@@ -1491,10 +1789,18 @@
         28,
         28
       ],
-      "about": "A ring map sends units to units and inverses to inverses.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A ring map sends units to units and inverses to inverses."
+      "about": "A ring map preserves zero, negatives, units and inverses of units.",
+      "status": "exact",
+      "atoms": [
+        "ring.maps.units",
+        "ring.forced.map"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.maps.units.proof"
+        ]
+      }
     },
     {
       "ticket": 422,
@@ -1505,9 +1811,11 @@
         28
       ],
       "about": "The zero map between nonzero rings is not a ring homomorphism.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The zero map between nonzero rings is not a ring homomorphism."
+      "status": "exact",
+      "atoms": [
+        "ring.maps.false-identity",
+        "ring.maps.false-identity.witness"
+      ]
     },
     {
       "ticket": 419,
@@ -1520,7 +1828,8 @@
       "about": "Divisibility and multiples in a commutative ring, and an element dividing every member of a subset.",
       "status": "exact",
       "atoms": [
-        "ring.factors.associates"
+        "ring.factors.associates",
+        "ring.divisibility.subset"
       ]
     },
     {
@@ -1532,9 +1841,11 @@
         29
       ],
       "about": "Every element divides 0, and 0 divides only 0.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Every element divides 0, and 0 divides only 0."
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.zero",
+        "ring.divisibility.zero.proof"
+      ]
     },
     {
       "ticket": 419,
@@ -1545,18 +1856,29 @@
         29
       ],
       "about": "In a group every element divides every other; the same holds for nonzero elements of a field.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "grp.foundations.cancellation-solve-right"
+        "grp.foundations.cancellation-solve-right",
+        "grp.foundations.cancellation-solve-right.proof",
+        "ring.divisibility.field",
+        "ring.divisibility.field.proof"
       ],
-      "gap": "The group half is held.",
       "print": {
-        "fault": "reported",
-        "note": "For fields the claim needs the divisor to be nonzero, since 0 divides only 0."
+        "fault": "edge-case",
+        "note": "A field element can divide every element only if it is nonzero. The inverse formula still works for dividend zero.",
+        "corrected": [
+          "ring.divisibility.field",
+          "ring.divisibility.zero"
+        ]
       },
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.cancellation-solve-right.proof",
+          "ring.divisibility.field.proof"
+        ]
+      },
+      "note": "The divisor in the field is nonzero. The dividend may even be zero."
     },
     {
       "ticket": 422,
@@ -1567,11 +1889,12 @@
         29
       ],
       "about": "Evaluation at an element of a field is a ring homomorphism on polynomials.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.maps.evaluation",
+        "geo.vanish.substitution",
         "ring.reduction.root"
-      ],
-      "gap": "Evaluation is defined. That it is a ring homomorphism is missing."
+      ]
     },
     {
       "ticket": 422,
@@ -1596,12 +1919,12 @@
         29
       ],
       "about": "The kernel of evaluation at a is the set of polynomials with root a.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.maps.evaluation",
         "ring.reduction.root",
         "ring.forced.kernel"
-      ],
-      "gap": "The two notions are held but not connected."
+      ]
     },
     {
       "ticket": 422,
@@ -1612,12 +1935,17 @@
         29
       ],
       "about": "A ring homomorphism is injective exactly when its kernel is zero.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.maps.injective",
         "grp.homs.injective-iff-trivial-kernel"
       ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.maps.injective.proof"
+        ],
+        "note": "Exercise 1.13 supplies the proof on PDF 37."
       }
     },
     {
@@ -1629,12 +1957,17 @@
         30
       ],
       "about": "A divisor determines the quotient of two integers.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A divisor determines the quotient of two integers.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.quotient",
+        "ring.divisibility.quotient.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "From b=xa the quotient is printed as a/b. It is b/a. Uniqueness also needs a nonzero, since 0=x0 for every x."
+        "fault": "misprint",
+        "note": "From b=xa the quotient is printed as a/b. It is b/a. Uniqueness also needs a nonzero, since 0=x0 for every x.",
+        "corrected": [
+          "ring.divisibility.quotient"
+        ]
       }
     },
     {
@@ -1649,7 +1982,8 @@
       "status": "exact",
       "atoms": [
         "grp.order.eg-preorders-on-groups"
-      ]
+      ],
+      "note": "Compare the failure of antisymmetry in grp.order.false-divisibility-on-integers."
     },
     {
       "ticket": 418,
@@ -1660,13 +1994,17 @@
         30
       ],
       "about": "For an integer above 1, irreducible and prime are equivalent.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "ring.content.ufd"
+        "ring.divisibility.positive-factors",
+        "ring.divisibility.positive-factors.proof"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The printed irreducibility condition fails over all integers, because a=(-1)(-a). The factors must be positive, or the condition must allow unit factors."
+        "fault": "incomplete",
+        "note": "The printed irreducibility condition fails over all integers, because a=(-1)(-a). The factors must be positive, or the condition must allow unit factors.",
+        "corrected": [
+          "ring.divisibility.positive-factors"
+        ]
       }
     },
     {
@@ -1677,13 +2015,20 @@
         30,
         30
       ],
-      "about": "For integers a and b, d goes to ab/d and back gives a bijection from common divisors to the common multiples that divide ab.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For integers a and b, d goes to ab/d and back gives a bijection from common divisors to the common multiples that divide ab.",
+      "about": "For nonzero integers a and b, pairing d with ab/d exchanges common divisors and common multiples dividing ab.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.duality",
+        "ring.divisibility.duality.proof",
+        "ring.divisibility.six-fifteen"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False when a or b is 0. With a=0 and b=6 every nonzero common divisor goes to 0. Both integers must be nonzero, and then d is nonzero. For positive divisors and multiples the maps are inverse bijections."
+        "fault": "false",
+        "note": "For 0 and 6 the common divisors 1 and 2 have the same image 0. For nonzero inputs use signed divisors. With positive divisors and multiples use the absolute product.",
+        "corrected": [
+          "ring.divisibility.duality",
+          "ring.divisibility.false-zero.witness"
+        ]
       }
     },
     {
@@ -1697,8 +2042,50 @@
       "about": "Every pair of integers has a greatest common divisor and a least common multiple.",
       "status": "exact",
       "atoms": [
+        "ring.gcd.signs",
+        "ring.gcd.signs.proof",
         "grp.foundations.lattice-of-z"
-      ]
+      ],
+      "note": "Pass to absolute values. Use gcd(0,0)=0 and lcm(a,0)=0.",
+      "print": {
+        "fault": "edge-case",
+        "note": "For (0,0) every positive integer is a common divisor and there is no greatest one. The gcd convention assigns 0.",
+        "corrected": [
+          "ring.gcd.signs",
+          "ring.gcd.signs.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 418,
+      "id": "R.n1.integer-limits",
+      "kind": "remark",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "Which properties of divisibility in the integers survive in arbitrary commutative rings with identity?",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.false-unique",
+        "ring.factors.false-unit-multiple",
+        "ring.factors.false-converse",
+        "ring.gcd.common",
+        "ring.gcd.even-linear",
+        "ring.gcd.even-linear.proof"
+      ],
+      "print": {
+        "where": "claim",
+        "fault": "false",
+        "note": "The blanket denial on PDF 30 and 34 misses the existence assertion in item 4. For any a and b, 1 divides both and ab is a multiple of both. Uniqueness of a quotient, association by a unit, equivalence of irreducibility and primality, and existence of an lcm can fail.",
+        "corrected": [
+          "ring.gcd.common",
+          "ring.divisibility.false-unique",
+          "ring.factors.false-unit-multiple",
+          "ring.factors.false-converse",
+          "ring.gcd.even-linear"
+        ]
+      }
     },
     {
       "ticket": 419,
@@ -1709,9 +2096,11 @@
         30
       ],
       "about": "Modulo 14 the equation 2x=8 has the two solutions 4 and 11.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Modulo 14 the equation 2x=8 has the two solutions 4 and 11."
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.false-unique",
+        "ring.divisibility.false-unique.witness"
+      ]
     },
     {
       "ticket": 419,
@@ -1722,12 +2111,29 @@
         31
       ],
       "about": "In an integral domain the quotient s/r is the unique element whose product with r is s.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In an integral domain the quotient s/r is the unique element whose product with r is s.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.exact",
+        "ring.divisibility.unique",
+        "ring.divisibility.unique.proof",
+        "ring.quadratic.false-zero-quotient",
+        "ring.quadratic.false-zero-quotient.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Uniqueness is claimed for every r. It needs r nonzero, and the quotient exists only when r divides s."
+        "fault": "false",
+        "note": "Cancellation fails at zero even in the integers, where 1 times 0 equals 2 times 0. An exact quotient requires divisibility and a nonzero divisor.",
+        "corrected": [
+          "ring.divisibility.unique",
+          "ring.divisibility.exact",
+          "ring.quadratic.false-zero-quotient.witness"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.divisibility.unique.proof"
+        ],
+        "note": "Cancellation is expanded by subtracting the two products."
       }
     },
     {
@@ -1739,14 +2145,29 @@
         31
       ],
       "about": "Five rules for exact quotients in an integral domain: cross multiplication, cancelling a factor, products, dividing by a cofactor, and quotients of quotients.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.forced.pairs"
+        "ring.divisibility.cross",
+        "ring.divisibility.cross.proof",
+        "ring.divisibility.scale",
+        "ring.divisibility.scale.proof",
+        "ring.divisibility.product",
+        "ring.divisibility.product.proof",
+        "ring.divisibility.cofactor",
+        "ring.divisibility.cofactor.proof",
+        "ring.divisibility.nested",
+        "ring.divisibility.nested.proof"
       ],
-      "gap": "Cross multiplication is held for formal fractions. The rules for exact quotients inside the domain are missing.",
       "print": {
-        "fault": "reported",
-        "note": "Every denominator must be nonzero. So rule 2 needs x nonzero, rule 4 needs ab nonzero, and rule 5 needs a nonzero besides b and d."
+        "fault": "incomplete",
+        "note": "All denominators must be nonzero. Scaling requires x nonzero, exchange of factors requires ab nonzero and nested division requires a, b and d nonzero.",
+        "corrected": [
+          "ring.divisibility.cross",
+          "ring.divisibility.scale",
+          "ring.divisibility.product",
+          "ring.divisibility.cofactor",
+          "ring.divisibility.nested"
+        ]
       }
     },
     {
@@ -1758,13 +2179,15 @@
         31
       ],
       "about": "Divisibility is reflexive and transitive in a commutative ring, is a partial order on the naturals and is not antisymmetric on the integers.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.order.false-divisibility-on-integers",
+        "ring.divisibility.preorder",
+        "ring.divisibility.preorder.proof",
         "grp.order.eg-number-orders",
+        "grp.order.false-divisibility-on-integers",
+        "grp.order.false-divisibility-on-integers.witness",
         "grp.order.eg-preorders-on-groups"
-      ],
-      "gap": "Held for numbers. General commutative rings are missing."
+      ]
     },
     {
       "ticket": 419,
@@ -1775,11 +2198,17 @@
         31
       ],
       "about": "For r in a commutative ring: r is a unit, r divides everything, and rR=R are equivalent.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For r in a commutative ring: r is a unit, r divides everything, and rR=R are equivalent.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.unit",
+        "ring.divisibility.unit.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.divisibility.unit.proof"
+        ],
+        "note": "The inverse supplies the multiplier and the converse tests the identity. The set equality is spelled out."
       }
     },
     {
@@ -1793,7 +2222,8 @@
       "about": "Two elements are mutual divisors when each divides the other.",
       "status": "exact",
       "atoms": [
-        "ring.factors.associates"
+        "ring.factors.associates",
+        "ring.factors.unit-related"
       ]
     },
     {
@@ -1805,9 +2235,10 @@
         32
       ],
       "about": "Two elements are unit related when one is a unit times the other.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Two elements are unit related when one is a unit times the other."
+      "status": "exact",
+      "atoms": [
+        "ring.factors.unit-related"
+      ]
     },
     {
       "ticket": 420,
@@ -1818,9 +2249,10 @@
         32
       ],
       "about": "Modulo 14 the elements 2 and 8 are related both by the unit 11 and by the nonunit 4.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Modulo 14 the elements 2 and 8 are related both by the unit 11 and by the nonunit 4."
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.two-multipliers"
+      ]
     },
     {
       "ticket": 420,
@@ -1831,12 +2263,20 @@
         32
       ],
       "about": "In an integral domain two related elements have only one multiplier.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In an integral domain two related elements have only one multiplier.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.unit-multiplier",
+        "ring.divisibility.unit-multiplier.proof",
+        "ring.divisibility.false-multiplier",
+        "ring.divisibility.false-multiplier.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False for the pair 0, 0: every element, unit or not, is a multiplier. It holds when the elements are nonzero."
+        "fault": "false",
+        "note": "In the integers, 0 = 1 times 0 = 0 times 0. Cancellation and uniqueness both fail at zero.",
+        "corrected": [
+          "ring.divisibility.unit-multiplier",
+          "ring.divisibility.false-multiplier.witness"
+        ]
       }
     },
     {
@@ -1848,9 +2288,18 @@
         33
       ],
       "about": "In the ring of continuous functions on [0,3], two explicit functions divide each other but are not unit multiples of each other (Kaplansky).",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In the ring of continuous functions on [0,3], two explicit functions divide each other but are not unit multiples of each other (Kaplansky)."
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.interval",
+        "ring.factors.false-unit-multiple",
+        "ring.factors.false-unit-multiple.witness-continuous-functions"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.factors.false-unit-multiple.witness-continuous-functions"
+        ]
+      }
     },
     {
       "ticket": 420,
@@ -1861,9 +2310,10 @@
         33
       ],
       "about": "A commutative ring is strongly associate when mutual divisors are always unit related.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A commutative ring is strongly associate when mutual divisors are always unit related."
+      "status": "exact",
+      "atoms": [
+        "ring.factors.strongly-associate"
+      ]
     },
     {
       "ticket": 420,
@@ -1874,12 +2324,25 @@
         34
       ],
       "about": "If b is not a zero divisor, mutual divisors a and b are unit related.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If b is not a zero divisor, mutual divisors a and b are unit related.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.regular",
+        "ring.divisibility.regular.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The definition of zero divisor in the book excludes 0, so b=0 passes the test although it cannot be cancelled. The conclusion still holds there, since then a=0, but it needs its own line."
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "When the second element is zero both vanish. The identity works without cancellation.",
+        "corrected": [
+          "ring.divisibility.regular.proof"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.divisibility.regular.proof"
+        ],
+        "note": "The cancellation argument is preceded by a separate zero case."
       }
     },
     {
@@ -1891,11 +2354,20 @@
         34
       ],
       "about": "Unit related elements are mutual divisors, and the converse can fail.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Unit related elements are mutual divisors, and the converse can fail.",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.unit-implies-associates",
+        "ring.factors.unit-implies-associates.proof",
+        "ring.factors.false-unit-multiple",
+        "ring.factors.false-unit-multiple.witness-continuous-functions"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.unit-implies-associates.proof",
+          "ring.factors.false-unit-multiple.witness-continuous-functions"
+        ],
+        "note": "Reverse a unit using its inverse. The continuous functions exhibit failure of the converse."
       }
     },
     {
@@ -1907,15 +2379,25 @@
         34
       ],
       "about": "In an integral domain mutual divisors are unit related.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In an integral domain mutual divisors are unit related.",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.domain-strong",
+        "ring.factors.domain-strong.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The case where both elements are 0 is not covered by the cancellation and must be treated apart."
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "When the second element is zero both vanish. The identity works without cancellation.",
+        "corrected": [
+          "ring.factors.domain-strong.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.domain-strong.proof"
+        ],
+        "note": "The cancellation argument is preceded by a separate zero case."
       }
     },
     {
@@ -1927,11 +2409,13 @@
         34
       ],
       "about": "The word associate is used in this book for unit related elements; an element properly divides another if it divides it without being associate.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.factors.associates"
-      ],
-      "gap": "Our atom calls mutual divisors associates, the other convention. The unit version and proper divisors are missing."
+        "ring.factors.unit-related",
+        "ring.divisibility.proper",
+        "ring.divisibility.unit-equivalence",
+        "ring.divisibility.unit-equivalence.proof"
+      ]
     },
     {
       "ticket": 420,
@@ -1942,9 +2426,11 @@
         34
       ],
       "about": "In an integral domain a properly divides a nonzero b exactly when b/a is a nonunit.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In an integral domain a properly divides a nonzero b exactly when b/a is a nonunit."
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.proper-test",
+        "ring.divisibility.proper-test.proof"
+      ]
     },
     {
       "ticket": 421,
@@ -1955,12 +2441,24 @@
         35
       ],
       "about": "In any ring nr=(n1)r, so nR=0 exactly when n1=0; multiples in polynomial, matrix and residue rings.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In any ring nr=(n1)r, so nR=0 exactly when n1=0; multiples in polynomial, matrix and residue rings.",
+      "status": "exact",
+      "atoms": [
+        "ring.characteristic.multiples",
+        "ring.characteristic.calculations"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The 3 by 3 matrix in the illustration is said to lie in the ring of 2 by 2 matrices. It lies in the ring of 3 by 3 matrices."
+        "fault": "misprint",
+        "note": "The 3 by 3 matrix in the illustration is said to lie in the ring of 2 by 2 matrices. It lies in the ring of 3 by 3 matrices.",
+        "corrected": [
+          "ring.characteristic.calculations"
+        ],
+        "where": "claim"
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.characteristic.multiples.proof"
+        ]
       }
     },
     {
@@ -1972,12 +2470,12 @@
         35
       ],
       "about": "The characteristic of a ring: the least positive c with c1=0, or 0 if there is none.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "fld.finite.quoted-characteristic",
-        "fld.cubic.depress"
-      ],
-      "gap": "The word is used for fields. It is not defined for rings."
+        "ring.characteristic",
+        "ring.characteristic.unique",
+        "ring.characteristic.unique.proof"
+      ]
     },
     {
       "ticket": 421,
@@ -1988,9 +2486,16 @@
         35
       ],
       "about": "The characteristic is n for the residues modulo n and 0 for the integers.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The characteristic is n for the residues modulo n and 0 for the integers."
+      "status": "exact",
+      "atoms": [
+        "ring.characteristic.values"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.characteristic.values.proof"
+        ]
+      }
     },
     {
       "ticket": 421,
@@ -2001,18 +2506,23 @@
         35
       ],
       "about": "In a ring of characteristic c, n1=0 exactly when c divides n.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.characteristic.divisibility",
         "grp.foundations.exponent-divisibility-criterion"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The proof divides by c, so it covers only positive c. For c=0 the claim is the definition: n1=0 only for n=0."
+        "fault": "incomplete",
+        "note": "The proof divides by c, so it covers only positive c. For c=0 the claim is the definition: n1=0 only for n=0.",
+        "corrected": [
+          "ring.characteristic.divisibility.proof"
+        ],
+        "where": "proof"
       },
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.foundations.exponent-divisibility-criterion"
+          "ring.characteristic.divisibility.proof"
         ]
       }
     },
@@ -2025,19 +2535,20 @@
         36
       ],
       "about": "Additive cancellation in a ring.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.cancellation-right"
+        "x.ring.cancel-summand",
+        "x.ring.cancel-summand.solution"
       ],
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           36,
           36
         ],
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.foundations.cancellation-right"
+          "x.ring.cancel-summand.solution"
         ]
       }
     },
@@ -2050,18 +2561,21 @@
         36
       ],
       "about": "The product with 0 on either side is 0.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.divisors.laws"
+        "x.ring.zero-products",
+        "x.ring.zero-products.solution"
       ],
-      "gap": "The identities are quoted without proof from the axioms.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           36,
           36
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.zero-products.solution"
+        ]
       }
     },
     {
@@ -2073,11 +2587,12 @@
         36
       ],
       "about": "The negative of the negative is the element itself.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.inverse-of-product"
+        "x.ring.double-negative",
+        "x.ring.double-negative.solution"
       ],
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           36,
@@ -2085,7 +2600,7 @@
         ],
         "compare": "same",
         "atoms": [
-          "grp.foundations.inverse-of-product"
+          "x.ring.double-negative.solution"
         ]
       }
     },
@@ -2098,16 +2613,21 @@
         36
       ],
       "about": "A minus sign moves out of either factor.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A minus sign moves out of either factor.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.one-minus",
+        "x.ring.one-minus.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           36,
           36
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.one-minus.solution"
+        ]
       }
     },
     {
@@ -2119,16 +2639,29 @@
         36
       ],
       "about": "The product of two negatives.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The product of two negatives.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.two-minuses",
+        "x.ring.two-minuses.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           36,
           36
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.two-minuses.solution"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "The common right factor is −b. Factoring the sum must give (−a+a)(−b) = 0(−b). The dropped sign leaves the final zero unchanged.",
+        "corrected": [
+          "x.ring.two-minuses.solution"
+        ]
       }
     },
     {
@@ -2140,18 +2673,22 @@
         36
       ],
       "about": "A ring in which every element is its own negative.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.eg-symmetric-difference"
+        "x.ring.self-negative",
+        "x.ring.self-negative.solution"
       ],
-      "gap": "Additive groups of this kind are held, no ring.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           36,
           36
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.self-negative.solution"
+        ],
+        "note": "The supplied answer gives the model. The solution checks both residues."
       }
     },
     {
@@ -2163,11 +2700,12 @@
         36
       ],
       "about": "A left identity and a right identity must be equal.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.identity-and-inverse-unique-left-identity"
+        "x.ring.opposite-identities",
+        "x.ring.opposite-identities.solution"
       ],
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           36,
@@ -2175,11 +2713,9 @@
         ],
         "compare": "same",
         "atoms": [
-          "grp.foundations.identity-and-inverse-unique-left-identity"
+          "x.ring.opposite-identities.solution"
         ]
-      },
-      "note": "Read the same computation without assuming a two-sided identity.",
-      "gap": "The monoid argument presupposes a two-sided identity. Here the two one-sided identities are all we may assume."
+      }
     },
     {
       "ticket": 412,
@@ -2190,11 +2726,14 @@
         36
       ],
       "about": "The units of a ring form a group.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.units-of-a-monoid"
+        "x.ring.units.group",
+        "grp.foundations.units-of-a-monoid",
+        "x.ring.units.group.solution"
       ],
-      "task": "none"
+      "task": "set",
+      "note": "The full exercise specialises the multiplicative monoid theorem."
     },
     {
       "ticket": 421,
@@ -2205,11 +2744,15 @@
         36
       ],
       "about": "A finite ring has positive characteristic.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A finite ring has positive characteristic.",
+      "status": "exact",
+      "atoms": [
+        "ring.characteristic.finite"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.characteristic.finite.proof"
+        ]
       }
     },
     {
@@ -2221,15 +2764,23 @@
         36
       ],
       "about": "The characteristic of an integral domain is 0 or a prime.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The characteristic of an integral domain is 0 or a prime.",
+      "status": "exact",
+      "atoms": [
+        "ring.characteristic.domain"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The proof passes from not prime to a product of two factors above 1, which skips n=1. That case is excluded because the ring is nonzero."
+        "fault": "incomplete",
+        "note": "The proof passes from not prime to a product of two factors above 1, which skips n=1. That case is excluded because the ring is nonzero.",
+        "corrected": [
+          "ring.characteristic.domain.proof"
+        ],
+        "where": "proof"
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.characteristic.domain.proof"
+        ]
       }
     },
     {
@@ -2240,21 +2791,31 @@
         36,
         37
       ],
-      "about": "A nonzero ring with a right identity in which nonzero elements have left inverses has a two-sided identity and two-sided inverses.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A nonzero ring with a right identity in which nonzero elements have left inverses has a two-sided identity and two-sided inverses.",
+      "about": "A ring with a right identity in which nonzero elements have left inverses has a two-sided identity and two-sided inverses.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.right-unit-left-inverses",
+        "x.ring.right-unit-left-inverses.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer asserts a left inverse for each a in the ring; it exists only for nonzero a. The argument also needs the nonzero left inverse a', which follows because 1 is not 0."
+        "fault": "incomplete",
+        "note": "The answer asserts a left inverse for each a in the ring; it exists only for nonzero a. The argument also needs the nonzero left inverse a', which follows because 1 is not 0.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.right-unit-left-inverses.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           36,
           37
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.right-unit-left-inverses.solution"
+        ],
+        "note": "The singleton case is immediate. The argument using a nonzero right identity applies to the remaining rings."
       }
     },
     {
@@ -2270,11 +2831,18 @@
       "atoms": [
         "x.ring.unique-left-identity",
         "ring.left-identity.false-test",
-        "ring.left-identity.false-inference"
+        "ring.left-identity.false-inference",
+        "x.ring.unique-left-identity.repair"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The answer, which is printed with the label 7, uses be-b-e and concludes that be=e for all b. Both are wrong. The element be-b+e is a left identity, so uniqueness gives be-b+e=e and be=b."
+        "fault": "false",
+        "note": "The answer, which is printed with the label 7, uses be-b-e and concludes that be=e for all b. Both are wrong. The element be-b+e is a left identity, so uniqueness gives be-b+e=e and be=b.",
+        "corrected": [
+          "ring.left-identity.false-test.witness",
+          "ring.left-identity.false-inference.witness",
+          "x.ring.unique-left-identity.repair"
+        ],
+        "where": "answer"
       },
       "task": "set",
       "answer": {
@@ -2282,12 +2850,10 @@
           37,
           37
         ],
-        "compare": "different",
-        "note": "Printed as 7.",
+        "compare": "same",
+        "note": "Under the printed label 7 the argument tests a second left identity. Correct the sign to obtain be − b + e and conclude be = b.",
         "atoms": [
-          "x.ring.unique-left-identity",
-          "ring.left-identity.false-test",
-          "ring.left-identity.false-inference"
+          "x.ring.unique-left-identity.repair"
         ]
       },
       "record": "R.x1.6"
@@ -2301,16 +2867,20 @@
         37
       ],
       "about": "The inverse of identity plus x times a square-zero integer matrix.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The inverse of identity plus x times a square-zero integer matrix.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.seq.matrix-inverse"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           37,
           37
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.seq.matrix-inverse.solution"
+        ]
       }
     },
     {
@@ -2322,16 +2892,29 @@
         37
       ],
       "about": "An element that is neither a unit nor a zero divisor.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An element that is neither a unit nor a zero divisor.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.residues.outside",
+        "x.ring.residues.outside.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           37,
           37
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.residues.outside.solution"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "The required assertion concerns the element 2 itself. In the integers 2 is neither a unit nor a zero divisor.",
+        "corrected": [
+          "x.ring.residues.outside.solution"
+        ]
       }
     },
     {
@@ -2347,12 +2930,9 @@
       "atoms": [
         "x.ring.seq.book",
         "ring.seq.sparse-identity",
-        "ring.seq.printed"
+        "ring.seq.printed",
+        "x.ring.seq.book.solution"
       ],
-      "print": {
-        "fault": "reported",
-        "note": "The set is described in the question as a subring. It has no identity, so it is not one in the sense of the book; the printed answer says so."
-      },
       "task": "set",
       "answer": {
         "pdf": [
@@ -2361,12 +2941,11 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.seq.book",
-          "ring.seq.sparse-identity",
-          "ring.seq.printed"
+          "x.ring.seq.book.solution"
         ]
       },
-      "record": "R.x1.8"
+      "record": "R.x1.8",
+      "note": "Read the wording about finite support as a proposed classification to test. The answer rejects it under the shared-identity convention."
     },
     {
       "ticket": 417,
@@ -2380,7 +2959,8 @@
       "status": "exact",
       "atoms": [
         "x.ring.seq.book",
-        "ring.seq.fades-identity"
+        "ring.seq.fades-identity",
+        "x.ring.seq.book.solution"
       ],
       "task": "set",
       "answer": {
@@ -2390,8 +2970,7 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.seq.book",
-          "ring.seq.fades-identity"
+          "x.ring.seq.book.solution"
         ]
       },
       "record": "R.x1.8"
@@ -2409,7 +2988,8 @@
       "atoms": [
         "x.ring.seq.book",
         "ring.seq.limited-closure",
-        "ring.seq.limited-identity"
+        "ring.seq.limited-identity",
+        "x.ring.seq.book.solution"
       ],
       "task": "set",
       "answer": {
@@ -2419,9 +2999,7 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.seq.book",
-          "ring.seq.limited-closure",
-          "ring.seq.limited-identity"
+          "x.ring.seq.book.solution"
         ]
       },
       "record": "R.x1.8"
@@ -2435,16 +3013,29 @@
         37
       ],
       "about": "Modulo 14 the element 3 properly divides 6.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Modulo 14 the element 3 properly divides 6.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.divisibility.fourteen",
+        "x.ring.divisibility.fourteen.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           37,
           37
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.divisibility.fourteen.solution"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "answer",
+        "note": "The answer uses the noun property in place of the adverb properly.",
+        "corrected": [
+          "x.ring.divisibility.fourteen.solution"
+        ]
       }
     },
     {
@@ -2456,14 +3047,13 @@
         37
       ],
       "about": "Is the determinant a ring homomorphism?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Is the determinant a ring homomorphism?",
-      "print": {
-        "fault": "reported",
-        "note": "No answer is printed. It is not additive for n at least 2, but for n=1 it is the identity map and is a ring homomorphism."
-      },
-      "task": "none"
+      "status": "exact",
+      "atoms": [
+        "x.ring.maps.determinant",
+        "x.ring.maps.determinant.solution"
+      ],
+      "task": "set",
+      "note": "The determinant question occurs twice. One problem covers arbitrary fields and explicitly includes the reals. The missing printed answer is not a fault."
     },
     {
       "ticket": 422,
@@ -2474,12 +3064,14 @@
         37
       ],
       "about": "A ring homomorphism is injective exactly when its kernel is zero.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "x.ring.maps.injective",
+        "ring.maps.injective",
         "grp.homs.injective-iff-trivial-kernel",
         "x.grp.homs.homomorphisms.05"
       ],
-      "task": "part",
+      "task": "set",
       "answer": {
         "pdf": [
           37,
@@ -2487,8 +3079,7 @@
         ],
         "compare": "same",
         "atoms": [
-          "grp.homs.injective-iff-trivial-kernel",
-          "x.grp.homs.homomorphisms.05"
+          "x.ring.maps.injective.solution"
         ]
       }
     },
@@ -2501,20 +3092,33 @@
         38
       ],
       "about": "Upper triangular matrices with integer diagonal and a top right entry modulo 2 form a ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Upper triangular matrices with integer diagonal and a top right entry modulo 2 form a ring.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.divisors.mixed",
+        "x.ring.divisors.mixed.solution",
+        "ring.divisors.mixed",
+        "ring.divisors.mixed.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer does not check the distributive laws."
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "On PDF 38 the first term in the upper right entry of (AB)C uses the second corner instead of the third. Read aa′α″ in place of aa′α′, as in A(BC). The answer also omits both distributive laws. They hold because reduction modulo two preserves sums and products.",
+        "corrected": [
+          "ring.divisors.mixed.proof",
+          "x.ring.divisors.mixed.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           38,
           39
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.divisors.mixed.solution"
+        ],
+        "note": "Compare the two triple products entry by entry. Add both missing distributive identities and make reduction of integer entries explicit."
       }
     },
     {
@@ -2526,20 +3130,36 @@
         39
       ],
       "about": "The left, right and two-sided zero divisors of that ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The left, right and two-sided zero divisors of that ring.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.divisors.mixed-sides",
+        "x.ring.divisors.mixed-sides.solution",
+        "ring.divisors.mixed-sides",
+        "ring.divisors.mixed-sides.proof",
+        "ring.divisors.false-mixed",
+        "ring.divisors.false-mixed.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The zero matrix satisfies the printed conditions but is not a zero divisor by the definition of the book. For nonzero matrices the three descriptions are right."
+        "where": "answer",
+        "fault": "false",
+        "note": "The zero triple meets all three arithmetic tests, but PDF 22 excludes zero. Require a nonzero matrix throughout.",
+        "corrected": [
+          "ring.divisors.mixed-sides",
+          "ring.divisors.mixed-sides.proof",
+          "x.ring.divisors.mixed-sides.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           38,
           39
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.divisors.mixed-sides.solution"
+        ],
+        "note": "Use a pure corner for even multipliers and an opposite diagonal entry of 1 in the exceptional odd cases. Rename the fixed right candidate A in the second calculation."
       }
     },
     {
@@ -2551,16 +3171,32 @@
         39
       ],
       "about": "For an element with a right inverse: two different right inverses make it a left zero divisor.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For an element with a right inverse: two different right inverses make it a left zero divisor.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "ring.units.left-divisor",
+        "x.ring.units.difference"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           39,
           39
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.units.left-divisor.proof",
+          "x.ring.units.difference.solution"
+        ]
+      },
+      "note": "Subtract the two right inverses.",
+      "print": {
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The difference is nonzero, but the definition also needs a ≠ 0. Otherwise ar = 1 forces the zero ring, contradicting distinctness.",
+        "corrected": [
+          "ring.units.left-divisor.proof",
+          "x.ring.units.difference.solution"
+        ]
       }
     },
     {
@@ -2572,17 +3208,24 @@
         39
       ],
       "about": "For an element with a right inverse: a left zero divisor is not a unit.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For an element with a right inverse: a left zero divisor is not a unit.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "ring.units.left-divisor",
+        "x.ring.units.annihilator"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           39,
           39
         ],
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.units.left-divisor.proof",
+          "x.ring.units.annihilator.solution"
+        ]
+      },
+      "note": "An inverse would recover the nonzero factor."
     },
     {
       "ticket": 412,
@@ -2593,17 +3236,24 @@
         39
       ],
       "about": "For an element with a right inverse: if it is not a unit, the right inverse is not unique.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For an element with a right inverse: if it is not a unit, the right inverse is not unique.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "ring.units.left-divisor",
+        "x.ring.units.second"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           39,
           39
         ],
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.units.left-divisor.proof",
+          "x.ring.units.second.solution"
+        ]
+      },
+      "note": "Use b for the chosen right inverse. The printed correction ba − 1 + b differs from b directly because a is a nonunit, equivalently by contraposition as in print."
     },
     {
       "ticket": 410,
@@ -2614,16 +3264,22 @@
         40
       ],
       "about": "The matrices with rows (a,a) and (b,b) have no left identity.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The matrices with rows (a,a) and (b,b) have no left identity.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.equal-columns",
+        "x.ring.equal-columns.solution",
+        "ring.equal-columns"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           40,
           40
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.equal-columns.solution"
+        ]
       }
     },
     {
@@ -2634,17 +3290,24 @@
         40,
         40
       ],
-      "about": "The real 2 by 2 matrices with zero second row have a left identity and no right identity.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The real 2 by 2 matrices with zero second row have a left identity and no right identity.",
-      "task": "none",
+      "about": "Real two by two matrices with zero second row form a noncommutative ring with a left identity and no right identity.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.zero-second-row",
+        "x.ring.zero-second-row.solution",
+        "ring.zero-second-row"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           40,
           40
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.zero-second-row.solution"
+        ],
+        "note": "The two identity tests are supplemented by an explicit pair of noncommuting matrices."
       }
     },
     {
@@ -2656,18 +3319,14 @@
         40
       ],
       "about": "The functions from the reals to the reals form an abelian group under addition.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "ring.divisors.functions"
+        "x.ring.seq.real-addition",
+        "ring.divisors.functions",
+        "x.ring.seq.real-addition.solution"
       ],
-      "task": "none",
-      "answer": {
-        "pdf": [
-          40,
-          40
-        ],
-        "compare": "pending"
-      }
+      "task": "set",
+      "note": "The printed answer discusses only part (b). The additive solution evaluates each law at an arbitrary point."
     },
     {
       "ticket": 411,
@@ -2678,18 +3337,29 @@
         40
       ],
       "about": "Real functions under pointwise addition and composition fail a distributive law.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Real functions under pointwise addition and composition fail a distributive law.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.seq.real-composition"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           40,
           40
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.seq.real-composition.solution"
+        ]
       },
-      "note": "The nearby ring.divisors.functions distinguishes composition from pointwise multiplication but does not show the failure of distributivity."
+      "print": {
+        "fault": "misprint",
+        "where": "answer",
+        "note": "The first quantifier x ∈ R should read x ∈ ℝ. The functions have real domain and the next quantifier uses ℝ.",
+        "corrected": [
+          "x.ring.seq.real-composition.solution"
+        ]
+      }
     },
     {
       "ticket": 412,
@@ -2700,12 +3370,14 @@
         40
       ],
       "about": "The superdiagonal matrix of Example 1.2 has infinitely many right inverses.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.false-one-sided-inverse-is-two-sided.witness"
+        "x.ring.units.first-row",
+        "ring.units.superdiagonal",
+        "x.ring.units.first-row.solution"
       ],
-      "gap": "We give two one-sided inverses of a shift in a monoid, not infinitely many in this ring.",
-      "task": "none"
+      "task": "set",
+      "note": "Use E for A and F for B. Classify the entire family before restricting to constant first rows."
     },
     {
       "ticket": 415,
@@ -2716,16 +3388,24 @@
         40
       ],
       "about": "A product of two integral domains is never an integral domain.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A product of two integral domains is never an integral domain.",
-      "task": "none",
+      "status": "stronger",
+      "atoms": [
+        "x.ring.divisors.axes",
+        "x.ring.divisors.axes.solution",
+        "ring.divisors.axes",
+        "ring.divisors.axes.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           40,
           40
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.divisors.axes.solution"
+        ],
+        "note": "Use the two complementary identity coordinates. The argument only needs both factors to be nonzero rings with identity."
       }
     },
     {
@@ -2737,20 +3417,33 @@
         40
       ],
       "about": "In an integral domain, if r and s are associates and s=xr, then x is a unit.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In an integral domain, if r and s are associates and s=xr, then x is a unit.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.divisibility.given-factor",
+        "x.ring.divisibility.given-factor.solution",
+        "ring.divisibility.unit-multiplier",
+        "ring.divisibility.unit-multiplier.proof",
+        "ring.divisibility.false-multiplier",
+        "ring.divisibility.false-multiplier.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False for r=s=0, where every x works. Assume r nonzero."
+        "fault": "false",
+        "note": "At zero even the multiplier zero works. The cancellation in the answer needs a nonzero input.",
+        "corrected": [
+          "ring.divisibility.unit-multiplier",
+          "ring.divisibility.false-multiplier.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           40,
           40
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.divisibility.given-factor.solution"
+        ]
       }
     },
     {
@@ -2762,10 +3455,14 @@
         40
       ],
       "about": "Being associate is an equivalence relation.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Being associate is an equivalence relation.",
-      "task": "none"
+      "status": "exact",
+      "atoms": [
+        "x.ring.divisibility.unit-classes",
+        "x.ring.divisibility.unit-classes.solution",
+        "ring.divisibility.unit-equivalence",
+        "ring.divisibility.unit-equivalence.proof"
+      ],
+      "task": "set"
     },
     {
       "ticket": 417,
@@ -2776,10 +3473,13 @@
         41
       ],
       "about": "For a subring S of a commutative ring and an element a, S[a] is the set of polynomials in a over S; different polynomials can give one element.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For a subring S of a commutative ring and an element a, S[a] is the set of polynomials in a over S; different polynomials can give one element.",
-      "task": "none"
+      "status": "stronger",
+      "atoms": [
+        "x.ring.maps.adjoining",
+        "x.ring.maps.adjoining.solution"
+      ],
+      "task": "set",
+      "note": "The printed prompt takes a outside S. The equality holds for all a and the example uses a genuinely outside S."
     },
     {
       "ticket": 410,
@@ -2790,16 +3490,22 @@
         41
       ],
       "about": "A nonzero ring without identity in which all products are zero.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A nonzero ring without identity in which all products are zero.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.zero-multiplication",
+        "x.ring.zero-multiplication.solution",
+        "ring.isolated-entry"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           41,
           41
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.zero-multiplication.solution"
+        ]
       }
     },
     {
@@ -2811,16 +3517,20 @@
         41
       ],
       "about": "A real triangular matrix with zero diagonal is nilpotent.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.linear.superdiagonal-filtration"
+        "x.ring.divisors.triangular",
+        "x.ring.divisors.triangular.solution"
       ],
-      "gap": "Follows at once for upper triangular matrices. The lower case and the task are missing.",
       "print": {
-        "fault": "reported",
-        "note": "In the induction step the first sum must run to n, not m, and the second must stop at k=j-m, not j-m+1. With the printed bound the entries with j=i+m are not covered and the induction does not close."
+        "fault": "misprint",
+        "note": "In the induction step the first sum must run to n, not m, and the second must stop at k=j-m, not j-m+1. With the printed bound the entries with j=i+m are not covered and the induction does not close.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.divisors.triangular.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           41,
@@ -2828,8 +3538,9 @@
         ],
         "compare": "same",
         "atoms": [
-          "grp.linear.superdiagonal-filtration"
-        ]
+          "x.ring.divisors.triangular.solution"
+        ],
+        "note": "The entry induction is followed by transposition."
       }
     },
     {
@@ -2841,20 +3552,30 @@
         41
       ],
       "about": "All idempotents among the real 2 by 2 matrices.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "All idempotents among the real 2 by 2 matrices.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.divisors.idempotent-matrices",
+        "x.ring.divisors.idempotent-matrices.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "For c=0 the answer lists only the identity. It misses the zero matrix, the matrices with rows (1,b),(0,0) and the matrices with rows (0,b),(0,1), for every real b. The case of nonzero c is right. In all, the idempotents are 0, the identity and the matrices of trace 1 and determinant 0."
+        "fault": "incomplete",
+        "note": "For c=0 the answer lists only the identity. It misses the zero matrix, the matrices with rows (1,b),(0,0) and the matrices with rows (0,b),(0,1), for every real b. The case of nonzero c is right. In all, the idempotents are 0, the identity and the matrices of trace 1 and determinant 0.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.divisors.idempotent-matrices.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           41,
           41
         ],
-        "compare": "pending"
+        "compare": "different",
+        "atoms": [
+          "x.ring.divisors.idempotent-matrices.solution"
+        ],
+        "note": "Separate the scalar cases by trace before solving for the lower-left entry cases."
       }
     },
     {
@@ -2866,16 +3587,21 @@
         41
       ],
       "about": "The only subring of the integers is the whole ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The only subring of the integers is the whole ring.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maps.integer-subrings",
+        "x.ring.maps.integer-subrings.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           41,
           41
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maps.integer-subrings.solution"
+        ]
       }
     },
     {
@@ -2887,13 +3613,16 @@
         41
       ],
       "about": "In a commutative ring of prime characteristic p, taking a power with exponent a power of p is additive.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "fld.finite.quoted-frobenius",
-        "tech.expand-one-plus-nilpotent-binomially"
+        "x.ring.characteristic.powers",
+        "x.ring.characteristic.powers.solution",
+        "ring.characteristic.additive-power",
+        "ring.characteristic.middle",
+        "ring.characteristic.prime-power",
+        "ring.characteristic.prime-power.proof"
       ],
-      "gap": "Quoted for finite fields and used for nilpotent elements. The statement for commutative rings is missing.",
-      "task": "none"
+      "task": "set"
     }
   ],
   "differences": {

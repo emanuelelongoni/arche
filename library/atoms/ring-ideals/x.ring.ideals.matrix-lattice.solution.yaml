@@ -1,0 +1,88 @@
+id: x.ring.ideals.matrix-lattice.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Reading an ideal from a single matrix position
+gist: For $n\ge1$, taking matrices with entries in an ideal gives an inclusion-preserving and inclusion-reflecting
+  bijection of two-sided ideals.
+body: |-
+  *Answer*
+
+  The inverse sends a matrix ideal $K$ to the scalars that can appear alone in its upper left corner. Multiplying on the left selects a row and multiplying on the right selects a column. This lets us isolate any entry and move it to the corner or back again.
+
+  *The argument*
+
+  *Step 1.* $M_n(I)$ is a two-sided ideal whenever $I$ is one. The zero matrix belongs and differences stay in the set entry by entry. For $A\in M_n(I)$ and any matrix $B$, the entries
+  $$(BA)_{ij}=\sum_k B_{ik}A_{kj},\qquad (AB)_{ij}=\sum_k A_{ik}B_{kj}$$
+  belong to $I$ because [[ring.split.ideals]] gives absorption on both sides and closure under sums.
+
+  *Step 2.* For every two-sided ideal $K$ in $M_n(R)$ the corner set $I_K$ is a two-sided ideal in $R$. Write $E_{ij}(a)$ for the matrix with $a$ at position $(i,j)$ and zeros elsewhere. Since $n\ge1$, we can put
+  $$I_K=\{a\in R:E_{11}(a)\in K\}.$$
+  This set contains zero and is closed under differences. Multiplication by $E_{11}(r)$ on either side of $E_{11}(a)$ puts $ra$ or $ar$ in that same corner, giving both absorption laws.
+
+  *Step 3.* $K=M_n(I_K)$. For $A\in K$, both matrix multiplications below preserve membership in $K$. Only the entry in row $i$ and column $j$ contributes, since all other terms have a zero multiplier. Thus
+  $$E_{ui}(1)A E_{jv}(1)=E_{uv}(A_{ij})\in K.$$
+  With $u=v=1$ this gives $A_{ij}\in I_K$. Conversely, if every entry of $A$ belongs to $I_K$, then $E_{11}(A_{ij})\in K$. The same operation moves its corner to $(i,j)$, so $K$ contains $\sum_{i,j}E_{ij}(A_{ij})=A$.
+
+  *Step 4.* The bijection preserves and reflects inclusion. Entrywise containment gives $M_n(I)\subseteq M_n(J)$ whenever $I\subseteq J$. In reverse, testing $E_{11}(a)$ for every $a\in I$ yields $a\in J$. Equal matrix ideals therefore give equal scalar ideals. Together with the construction of a preimage for every $K$, this proves the order isomorphism. $\blacksquare$
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Use both orders of multiplication to isolate an entry and prove the corner tests.
+source:
+  path: library/evidence/matrix-ideals.md
+  original: true
+references: []
+solves: x.ring.ideals.matrix-lattice
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: ideal
+  title: Form a matrix ideal
+  output: $M_n(I)$ is a two-sided ideal whenever $I$ is one.
+- id: corner
+  title: Recover a scalar ideal
+  output: For every two-sided ideal $K$ in $M_n(R)$ the corner set $I_K$ is a two-sided ideal in $R$.
+- id: restore
+  title: Move individual entries
+  output: $K=M_n(I_K)$.
+  after:
+  - corner
+- id: s1
+  title: Compare inclusions
+  output: The bijection preserves and reflects inclusion.
+  after:
+  - ideal
+  - restore
+hypotheses:
+- hypothesis: $R$ is a ring with identity.
+  used_in:
+  - ideal
+  - corner
+  - restore
+  - s1
+- hypothesis: $n$ is a positive integer.
+  used_in:
+  - corner
+  - restore
+  - s1
+- hypothesis: $I$ and $J$ are two-sided coefficient ideals.
+  used_in:
+  - ideal
+  - s1
+- hypothesis: $K$ is a two-sided matrix ideal.
+  used_in:
+  - corner
+  - restore
+lean:
+  path: lean/Arche/Lessons/Rings/MatrixIdeals.lean
+  declaration: Arche.MatrixIdeals.classify
+  scope: A chosen index ensures positive size. extract multiplies by matrix units, corner builds the inverse
+    ideal and restore sums the individual entries. A corner test reflects inclusion.
+relations:
+- relation: illuminates
+  target: ring.ideals.matrix-lattice
+  reason: The corner construction is the inverse of the matrix ideal correspondence.

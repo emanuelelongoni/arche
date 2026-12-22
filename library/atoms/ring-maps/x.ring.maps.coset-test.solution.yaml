@@ -1,0 +1,67 @@
+id: x.ring.maps.coset-test.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Multiplying the zero coset on either side
+gist: If coset products are independent of representatives, the subgroup absorbs multiplication on both sides.
+body: |-
+  *Answer*
+
+  $H$ is a two-sided ideal. Only independence of the representatives in a product is needed. If $i\in H$, then $i$ and $0$ name the same coset. Using $0$ makes a product vanish, so using $i$ instead must give an element of $H$.
+
+  *The argument*
+
+  *Step 1.* $ri\in H$ for every $r\in R$ and $i\in H$. Write $[a]=a+H$. Since $[i]=[0]$, the product with the fixed left factor $[r]$ satisfies
+
+  $$[ri]=[r][i]=[r][0]=[r0]=[0].$$
+
+  The elements representing $[0]$ are precisely those in $H$, giving left absorption.
+
+  *Step 2.* $ir\in H$ as well. Multiplication may depend on order, so this time keep the right factor fixed. The same choice of representatives gives
+
+  $$[ir]=[i][r]=[0][r]=[0r]=[0].$$
+
+  This proves right absorption. Together with the given additive subgroup property the two tests prove the claim. $\blacksquare$
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Conclude from the two absorption laws for the given additive subgroup.
+- atom: tech.check-well-definedness
+  capability: apply
+  reason: Apply independence of representatives to the pair $i,0$ in each position.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+solves: x.ring.maps.coset-test
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The second factor
+  output: $ri\in H$ for every $r\in R$ and $i\in H$.
+- id: s2
+  title: The first factor
+  output: $ir\in H$ as well.
+hypotheses:
+- hypothesis: $H$ is an additive subgroup.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Coset multiplication is well defined by representatives.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/MapImages.lean
+  declaration: Arche.MapImages.cosetTest
+  scope: Use congruence of products modulo the additive subgroup with a zero representative in each position.
+techniques:
+- atom: tech.check-well-definedness
+  citation: Apply independence of representatives to the pair $i,0$ in each position.
+  span:
+  - s1
+  - s2

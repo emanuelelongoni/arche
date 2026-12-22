@@ -1,0 +1,56 @@
+id: ring.divisibility.product.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Regrouping two products
+gist: Pairing the two denominators leaves the product of the original multipliers.
+body: |-
+  *The idea*
+
+  Each quotient comes with an equation. Multiplying the equations puts both divisors and both multipliers into a single product. Commutativity lets us group the divisors together, leaving the desired product of multipliers.
+
+  *The argument*
+
+  *Step 1.* The product $pq$ of $p=a/b$ and $q=c/d$ satisfies $(bd)(pq)=ac$. By [[ring.divisibility.exact]] we have $bp=a$ and $dq=c$. Multiplication and rearrangement give
+  $$ac=(bp)(dq)=(bd)(pq).$$
+  In particular $bd\mid ac$.
+
+  *Step 2.* $(ac)/(bd)=pq$. By [[ring.forced.domain]], $bd\ne0$ because both factors are nonzero. Hence the equation just obtained identifies the exact quotient. $\blacksquare$
+requires:
+- atom: ring.divisibility.exact
+  capability: apply
+  reason: Characterise the target quotient by its product with the two denominators.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Combine the two nonzero denominator hypotheses.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []
+proves: ring.divisibility.product
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Multiply the equations
+  output: The product $pq$ of $p=a/b$ and $q=c/d$ satisfies $(bd)(pq)=ac$.
+- id: s2
+  title: Identify the quotient
+  output: $(ac)/(bd)=pq$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The two original quotients exist in the commutative domain.
+  used_in:
+  - s1
+- hypothesis: Neither denominator vanishes.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ExactQuotients.lean
+  declaration: Arche.ExactQuotients.product
+  scope: Exact a b q records b nonzero and bq = a. Exact.uniqueValue identifies any two such q. Multiply the two
+    defining equations and regroup the four factors under a nonzero denominator.

@@ -1,0 +1,76 @@
+id: ring.gcd.duality.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Exchange the two factors of the product
+gist: In the equation $dm=ab$, a common divisor on one side corresponds to a bounded common multiple on the
+  other.
+body: |-
+  *The idea*
+
+  Writing $ab=dm$ avoids any need to divide in a larger field. A factor of both $a$ and $b$ can be removed from either entry, leaving the other entry intact. In reverse, the two ways of writing $m$ as a multiple recover divisibility of both entries by $d$.
+
+  *The argument*
+
+  *Step 1.* Every common divisor gives a unique member of $\operatorname{cm}(a,b\mid ab)$. Since $a,b$ are nonzero, so is $ab$ by [[ring.forced.domain]]. Thus every factor of $ab$ is nonzero. Write $a=du$ and $b=dv$. Then
+  $$ab=d(av)=d(bu).$$
+  Here $d(av-bu)=0$ and $d\ne0$, so [[ring.forced.domain]] gives $av=bu$. Consequently $m=av=bu$ is uniquely determined by $dm=ab$. Both entries divide $m$ and $m\mid ab$, as required by [[ring.gcd.inside-product]].
+
+  *Step 2.* Each bounded multiple gives back its unique common divisor. Write $m=a\alpha=b\beta$ and $ab=dm$. Since $ab\ne0$, cancellation by [[ring.quadratic.cancellation]] gives
+  $$ab=ad\alpha=bd\beta\quad\Longrightarrow\quad b=d\alpha,\quad a=d\beta.$$
+  The factor $d$ is unique since $m\ne0$. By [[ring.divisibility.cofactor]], dividing the nonzero product by either complement recovers the starting factor. This proves both inverse identities.
+
+  *Step 3.* Divisibility reverses in both directions. Let $dm=en=ab$. If $e=dk$, then $dm=dkn$ gives $m=kn$. Conversely $m=kn$ gives $dkn=en$ and hence $e=dk$. Both cancellations are legitimate by [[ring.quadratic.cancellation]] because the factors $d,n$ are nonzero. This is exactly $d\mid e$ if and only if $n\mid m$. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude a zero product and a zero complementary factor.
+- atom: ring.gcd.inside-product
+  capability: read
+  reason: Check all three divisibility conditions defining the target.
+- atom: ring.divisibility.cofactor
+  capability: apply
+  reason: Obtain both inverse identities for division by a complement.
+- atom: ring.quadratic.cancellation
+  capability: apply
+  reason: Cancel each nonzero input to recover the complementary divisor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: forward
+  title: Remove a common divisor
+  output: Every common divisor gives a unique member of $\operatorname{cm}(a,b\mid ab)$.
+- id: inverse
+  title: Recover a common divisor
+  output: Each bounded multiple gives back its unique common divisor.
+  after:
+  - forward
+- id: order
+  title: Transfer a cofactor
+  output: Divisibility reverses in both directions.
+  after:
+  - forward
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - forward
+  - inverse
+  - order
+- hypothesis: Both inputs are nonzero.
+  used_in:
+  - forward
+  - inverse
+  - order
+lean:
+  path: lean/Arche/Lessons/Rings/DivisorDuality.lean
+  declaration: Arche.Rings.DivisorDuality.duality
+  scope: comp constructs both complementary factors. Choice selects the unique factors, cancellation gives
+    the inverse identities and reverse transfers a cofactor.
+proves: ring.gcd.duality

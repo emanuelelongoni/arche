@@ -1,0 +1,24 @@
+id: x.ring.interpolation.three-values
+kind: problem
+cluster: polynomial-rings
+status: draft
+title: Prescribing three real values
+gist: Find a real polynomial with specified values at three consecutive integers.
+body: Find $p\in\mathbb R[x]$ such that $p(5)=1$, $p(6)=2$ and $p(7)=9$.
+source:
+  path: library/evidence/interpolation.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.root
+  capability: read
+  reason: Read the three conditions as evaluations.
+exercises:
+- atom: ring.interpolation.lagrange
+  capability: select
+- atom: ring.reduction.root
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

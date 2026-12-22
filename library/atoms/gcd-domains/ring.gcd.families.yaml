@@ -1,0 +1,28 @@
+id: ring.gcd.families
+kind: example
+cluster: gcd-domains
+status: draft
+title: An infinite family with only zero as a common multiple
+gist: The positive even integers have gcds $\pm2$ and lcm set $\{0\}$.
+body: |-
+  Consider $2,4,6,\ldots$ in $\mathbb Z$. The common divisors [[ring.gcd.common]] are exactly the divisors of $2$, since $2$ occurs and divides every entry. Thus $2$ and $-2$ are exactly the gcds [[ring.gcd.extrema]]. In particular the family is not relatively prime [[ring.gcd.relative]], because $2$ is a nonunit.
+
+  Its only common multiple is $0$. For any nonzero integer $m$, the entry $2(|m|+1)$ exceeds $|m|$ and cannot divide $m$. Every entry divides $0$, and $0$ divides itself, so the lcm set is $\{0\}$.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.common
+  capability: read
+  reason: Test divisibility against every positive even integer.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Compare both signs of the gcd and test zero for leastness.
+- atom: ring.gcd.relative
+  capability: read
+  reason: Use the common nonunit divisor 2 to rule out relative primality.
+relations:
+- target: grp.foundations.lattice-of-z
+  reason: For two integers the nonnegative generators of the sum and intersection select representatives.
+  relation: illuminates

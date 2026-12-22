@@ -1,0 +1,19 @@
+id: ring.gcd.false-restricted
+kind: refuted-claim
+cluster: gcd-domains
+status: draft
+title: Does leastness among divisors of the product suffice for an lcm?
+gist: A common multiple can pass every divisibility test inside the product and still fail the lcm test.
+body: |-
+  In an integral domain, let $m$ be a common multiple of $a,b$ that divides $ab$. If $m$ divides every common multiple that divides $ab$, as in [[ring.gcd.restricted]], then $m$ is an lcm of $a,b$ in the sense of [[ring.gcd.extrema]].
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.restricted
+  capability: read
+  reason: Specify which common multiples enter the restricted test.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Compare with the defining condition for an lcm.

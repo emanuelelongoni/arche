@@ -1,0 +1,22 @@
+id: ring.poly.false-ufd-division
+kind: refuted-claim
+cluster: polynomial-rings
+status: draft
+title: Does unique factorisation give polynomial division?
+gist: Unique factorisation in $R[X]$ need not allow division by every nonzero polynomial.
+body: |-
+  For an integral domain $R$ [[ring.forced.domain]], suppose $R[X]$ has unique factorisation [[ring.content.unique]]. It is claimed that $R[X]$ must then have full division [[ring.poly.full]].
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Specify a domain of coefficients.
+- atom: ring.content.unique
+  capability: read
+  reason: Include existence as well as uniqueness of factorisations.
+- atom: ring.poly.full
+  capability: read
+  reason: Test every nonzero divisor instead of just monic divisors.

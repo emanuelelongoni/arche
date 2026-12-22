@@ -1,0 +1,92 @@
+id: ring.content.symbols
+kind: definition
+cluster: ring-content
+status: draft
+title: Notation for ring constructions and divisibility
+gist: The symbols for common divisors, common multiples, gcds and lcms denote sets. Fraction fields have two
+  standard names.
+body: |-
+  For a nonempty finite list in a domain [[ring.forced.domain]], use the notation of [[ring.gcd.common]]. Write $\operatorname{cd}$ for all common divisors and $\operatorname{cm}$ for all common multiples, using divisibility [[ring.content.criteria]]. The extrema [[ring.gcd.extrema]] are denoted by $\gcd$ and $\operatorname{lcm}$, respectively. Whenever nonempty these sets of extrema are associate classes [[ring.factors.associates]], by [[ring.gcd.classes]]. Use
+  $$\operatorname{lcm}(a,b\mid ab)=\{\ell\in\operatorname{lcm}(a,b):\ell\mid ab\}.$$
+  This set is just $\operatorname{lcm}(a,b)$ because $ab$ is itself a common multiple. To restrict **before** taking least elements as in [[ring.gcd.restricted]], put
+  $$B=\{m\in\operatorname{cm}(a,b):m\mid ab\},\qquad
+  \mathrm{l}[\operatorname{cm}(a,b\mid ab)]=\{m\in B:\forall n\in B,\ m\mid n\}.$$
+  For example, in [[ring.gcd.even-linear]] take the subring of $\mathbb Z[X]$ whose linear coefficient is even. For $2,2X$ the restricted set $B$ consists of $\pm4X$, both least in $B$. Neither divides the common multiple $2X^3$, since the quotient would be $\pm X^2/2$. Any unrestricted lcm would have to belong to $B$, so none exists.
+
+  For a domain $R$, $F_R=\operatorname{Fract}(R)$ denotes its field of fractions [[ring.forced.arithmetic]]. For a ring $R$ [[ring.divisors.ring]], $U_0=R^\times\cup\{0\}$ adjoins zero to its units as in [[ring.euclid.side]]. The direct product $R\oplus S$ of two rings consists of pairs with coordinatewise operations. In the direct product definition and the exercise on pairs, the sign $\otimes$ also denotes this componentwise product. No tensor product is involved. In a commutative ring [[ring.commutative]], $\mathcal J(R)$ denotes the Jacobson radical [[ring.jacobson]], the intersection of maximal ideals, and $\operatorname{nil}(R)$ the nilradical [[ring.nilradical]], the set of nilpotents [[ring.spec.radical]].
+
+  For a group element $a$ and a set $M$ of integers, $a^M=\{a^m:m\in M\}$ collects the powers in [[grp.foundations.laws-of-exponents]]. Write $a\equiv b\bmod H$ when $a^{-1}b\in H$ as in [[grp.cosets.lagrange]]. The dot in $H\mathbin{\bullet}K$ marks the condition $H\cap K=\{1\}$ that gives unique representations in [[grp.products.unique-representation-iff-trivial-intersection]]. The symbol $H_{(i)}$ means the join of all members except $H_i$, written $\widehat H_i$ in [[grp.products.independent-family]]. The family of Sylow $p$-subgroups can be written $Y_p$.
+
+  Write $\iota$ for an identity map. A hooked arrow $E\hookrightarrow L$ denotes a field embedding. A double head $A\twoheadrightarrow B$ here means that every element of $B$ has a preimage. Check the convention in categorical arguments. In [[cat.cancel.decorations]] the same arrow means epic, and [[ring.maps.epic]] gives an epic ring map that misses elements of its codomain.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Fix the setting for families of divisors and fraction fields.
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish common multiples from common divisors.
+- atom: ring.factors.associates
+  capability: read
+  reason: Use mutual divisibility to interpret sets of extrema.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Give two names for the same field of quotients.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Interpret the product and the units with zero for general rings.
+- atom: ring.commutative
+  capability: read
+  reason: Restrict the radical conventions to commutative rings.
+- atom: ring.spec.radical
+  capability: read
+  reason: Identify the nilradical with the nilpotent elements.
+- atom: ring.gcd.common
+  capability: read
+  reason: Identify the common divisors and common multiples of a family.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Take greatest divisors and least multiples in divisibility order.
+- atom: ring.gcd.classes
+  capability: read
+  reason: Identify each nonempty set of extrema with an associate class.
+- atom: ring.gcd.restricted
+  capability: read
+  reason: Restrict the common multiples before selecting least elements.
+- atom: ring.gcd.even-linear
+  capability: read
+  reason: Compare restricted and ordinary least multiples for the same pair.
+- atom: ring.euclid.side
+  capability: read
+  reason: Recognise the allowed remainders for a universal side divisor.
+- atom: ring.jacobson
+  capability: read
+  reason: Identify the intersection of maximal ideals.
+- atom: ring.nilradical
+  capability: read
+  reason: Identify the intersection of prime ideals.
+- atom: grp.foundations.laws-of-exponents
+  capability: read
+  reason: Interpret powers with arbitrary integer exponents.
+- atom: grp.cosets.lagrange
+  capability: read
+  reason: Read the congruence sign using left cosets.
+- atom: grp.products.unique-representation-iff-trivial-intersection
+  capability: read
+  reason: Recognise the condition marked by a dot.
+- atom: grp.products.independent-family
+  capability: read
+  reason: Translate the omitted index into a join.
+- atom: cat.cancel.decorations
+  capability: read
+  reason: Distinguish the categorical meaning of a double head.
+- atom: ring.maps.epic
+  capability: read
+  reason: See why an epic map need not be onto.
+relations:
+- target: ring.split.product
+  reason: Complementary central idempotents give one source of such product rings.
+  relation: illuminates

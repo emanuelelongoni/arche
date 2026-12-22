@@ -1,0 +1,47 @@
+id: x.ring.artinian.power-containment.solution
+kind: solution
+cluster: artinian-rings
+status: draft
+title: Determining the containing ideal
+gist: The containing maximal ideal must be the original one, independently of any chain condition.
+body: |-
+  *Answer*
+
+  $N=M$, even without the Artinian hypothesis. Otherwise $M^k$ and $N$ would sum to the whole ring despite both lying in $N$.
+
+  *The argument*
+
+  *Step 1.* $M=N$ and no chain condition is needed. The ideals are maximal among two-sided ideals in a ring with identity and $k$ is positive. Apply [[ring.artinian.two-sided-powers]] with $l=1$ to the given inclusion $M^k\subseteq N$. In the commutative case [[ring.artinian.power-containment]] gives the same conclusion by primality. $\blacksquare$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 24
+  last: 24
+references: []
+requires:
+- atom: ring.artinian.power-containment
+  capability: apply
+  reason: Compare with the prime ideal argument for commutative rings.
+- atom: ring.artinian.two-sided-powers
+  capability: apply
+  reason: Apply the containment implication for maximal two-sided ideals.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the containment test
+  output: $M=N$ and no chain condition is needed.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
+  declaration: Arche.ArtinianProducts.generalPowers
+  scope: The containment clause applies with second exponent one. The commutative argument is also certified
+    by powerInside.
+solves: x.ring.artinian.power-containment
+hypotheses:
+- hypothesis: Ring with identity, maximal two-sided ideals $M,N$, $k\ge1$ and $M^k\subseteq N$.
+  used_in:
+  - s1

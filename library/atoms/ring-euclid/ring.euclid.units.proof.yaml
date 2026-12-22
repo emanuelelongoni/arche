@@ -1,0 +1,61 @@
+id: ring.euclid.units.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Compare every element with a unit
+gist: All units share a norm strictly below that of each nonzero nonunit.
+body: |-
+  *The idea*
+
+  A unit divides every element because its inverse supplies the quotient. Only a unit can divide a unit, so there are just two comparisons to make. Within the units divisibility runs both ways, and outside them it is proper.
+
+  *The argument*
+
+  *Step 1.* A unit $u$ divides each nonzero $b$, and $b\mid u$ exactly when $b$ is a unit. By [[ring.content.criteria]] the inverse of $u$ exists, so $b=u(u^{-1}b)$. If $u=bc$, then $b(cu^{-1})=1$, making $b$ a unit as well. Conversely a unit divides $u$ by the same inverse calculation.
+
+  *Step 2.* All units attain the least norm and no other nonzero element does. For a unit $b$, [[ring.euclid.associates]] gives $\delta(u)=\delta(b)$. Otherwise [[ring.euclid.proper]] gives $\delta(u)<\delta(b)$. Thus each unit is minimal in norm. Taking $u=1$, nonzero in this domain, excludes every nonzero nonunit from the minimum. $\blacksquare$
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Turn divisibility of a unit into an explicit inverse.
+- atom: ring.euclid.associates
+  capability: apply
+  reason: Compare a pair of units by mutual divisibility.
+- atom: ring.euclid.proper
+  capability: apply
+  reason: Obtain strict inequality when the second entry is a nonunit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: test
+  title: Decide whether divisibility reverses
+  output: A unit $u$ divides each nonzero $b$, and $b\mid u$ exactly when $b$ is a unit.
+- id: minimum
+  title: Compare the norms
+  output: All units attain the least norm and no other nonzero element does.
+  after:
+  - test
+hypotheses:
+- hypothesis: The ring is a commutative domain with identity.
+  used_in:
+  - test
+  - minimum
+- hypothesis: The norm belongs to a Euclidean pair.
+  used_in:
+  - minimum
+- hypothesis: Only nonzero elements are compared.
+  used_in:
+  - minimum
+lean:
+  path: lean/Arche/Lessons/Rings/EuclideanSteps.lean
+  declaration: Arche.Rings.EuclideanSteps.units
+  scope: Compare units by associates, all nonunits by proper, and use the identity to exclude a minimum at
+    a nonunit.
+proves: ring.euclid.units

@@ -1,0 +1,22 @@
+id: ring.content.prime-polynomial
+kind: statement
+cluster: ring-content
+status: draft
+title: Irreducible polynomials over a unique factorisation domain are prime
+gist: Every irreducible polynomial over a unique factorisation domain divides a factor of any product it divides.
+body: If $R$ is a unique factorisation domain [[ring.content.unique]], each irreducible $p\in R[X]$ [[ring.content.polynomials]]
+  is prime [[ring.content.criteria]].
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Require unique factorisation only in the coefficient ring.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Distinguish constants from polynomials of positive degree.
+- atom: ring.content.criteria
+  capability: read
+  reason: Compare irreducibility with the prime product condition.

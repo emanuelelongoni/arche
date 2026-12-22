@@ -1,0 +1,21 @@
+id: ring.gcd.finite-lcm
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Iterating pairwise lcms
+gist: In an lcm domain every nonempty finite family has an lcm, obtained by combining two entries at a time.
+body: |-
+  Let $R$ be an lcm domain. Every finite nonempty family in $R$ has an lcm. More precisely, given a nonempty finite family $A$, any $d\in\operatorname{lcm}(A)$ and any $b\in R$,
+  $$ \operatorname{lcm}(A,b)=\operatorname{lcm}(d,b),$$
+  where $(A,b)$ adjoins $b$ to the family. Thus any intermediate representative works.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.domains
+  capability: read
+  reason: Read the existence hypothesis for lcms of pairs.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Interpret equality as equality of sets of lcms.

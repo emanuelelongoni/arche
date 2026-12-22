@@ -1,6 +1,6 @@
 {
   "id": "ring.split",
-  "scope": "Roman III Exercise 2.25. Direct sums of left ideals, the two-sided test and the product of rings with their own identities. Preserve the nonzero and two-sided objections separately.",
+  "scope": "Direct sums of ideals, product rings, splitting fields and the roots of polynomials.",
   "anchors": [
     {
       "id": "x.ring.split.roman",
@@ -8,7 +8,7 @@
     },
     {
       "id": "ring.split.nonzero",
-      "gist": "Every direct sum of two two-sided ideals I,J in a unital ring admits nonzero orthogonal idempotents e,f with I = Re and J = Rf."
+      "gist": "The claim is that complementary ideals always have nonzero idempotent generators."
     },
     {
       "id": "ring.split.two-sided",
@@ -49,17 +49,237 @@
     {
       "id": "ring.split.coordinates",
       "gist": "For orthogonal idempotents e,f with e + f = 1, the sets Re and Rf are left ideals, possibly zero. The additive isomorphism r ↦ (re,rf) has inverse (x,y) ↦ x + y."
+    },
+    {
+      "id": "ring.splitting.circle",
+      "gist": "In the real polynomial quotient by $X^2+1$ the new root squares to $-1$, gives a linear factorisation and permits explicit division."
+    },
+    {
+      "id": "ring.splitting.common",
+      "gist": "Two polynomials over a field are relatively prime exactly when no field extension contains a root of both."
+    },
+    {
+      "id": "ring.splitting.complex",
+      "gist": "Every real polynomial of degree above one splits over the complex numbers and becomes reducible there, even if it is irreducible over the reals."
+    },
+    {
+      "id": "ring.splitting.false-distinct",
+      "gist": "Distinct irreducible real polynomials can have a common complex root if they are associates."
+    },
+    {
+      "id": "ring.splitting.false-union",
+      "gist": "An infinite set can have the same size as a proposed target even when no bijection respects the prescribed coefficient names."
+    },
+    {
+      "id": "ring.splitting.family",
+      "gist": "A finite family of nonconstant polynomials over one field splits simultaneously in a single extension."
+    },
+    {
+      "id": "ring.splitting.gaussian",
+      "gist": "The complex numbers with rational real and imaginary parts form exactly the field obtained by adjoining the imaginary unit to the rationals."
+    },
+    {
+      "id": "ring.splitting.irreducible",
+      "gist": "An irreducible polynomial shares a root with a second polynomial in some extension exactly when it divides that polynomial."
+    },
+    {
+      "id": "ring.splitting.one",
+      "gist": "Every positive-degree polynomial over a field becomes a product of linear factors and a scalar in some extension."
+    },
+    {
+      "id": "ring.splitting.quotient",
+      "gist": "Modulo an irreducible polynomial the constants embed and substitution of the variable class is the quotient projection."
+    },
+    {
+      "id": "ring.splitting.rename",
+      "gist": "A field containing an embedded copy of the scalars can be renamed to contain the original scalars with their operations unchanged."
+    },
+    {
+      "id": "ring.splitting.root",
+      "gist": "Every positive-degree polynomial over a field has a root in a field containing the original coefficient field."
+    },
+    {
+      "id": "ring.splitting.separate",
+      "gist": "The irreducible real quadratics $2X^2+1$ and $2X^2+2X+1$ cannot have a common root in any extension."
+    },
+    {
+      "id": "ring.splitting.transport",
+      "gist": "Transporting both operations along a bijection makes it a ring isomorphism and preserves the values of polynomials with transported coefficients."
+    },
+    {
+      "id": "x.ring.splitting.quotient",
+      "gist": "Evaluate the coefficient image of a polynomial at the variable class modulo its own ideal."
+    },
+    {
+      "id": "ring.splitting.names",
+      "gist": "Renaming the variable class modulo $X^2+X+1$ over the two-element field gives a root $k$ with $k^2=1+k$ and $k(1+k)=1$."
+    },
+    {
+      "id": "ring.splitting.rounds",
+      "gist": "Adjoining the real cube root of two leaves a quadratic that splits after adjoining the product of that root with a primitive cube root of unity."
+    },
+    {
+      "id": "ring.splitting.binary",
+      "gist": "For $X^3+X+1$ over $\\mathbb F_2$ each root generates the splitting field, and the other roots are its square and the sum of the two."
+    },
+    {
+      "id": "ring.splitting.closures",
+      "gist": "Every field has an algebraic closure, and the complex numbers are an algebraic closure of the reals."
+    },
+    {
+      "id": "ring.splitting.cube",
+      "gist": "The splitting field of $X^3-2$ inside $\\mathbb C$ over $\\mathbb Q$ is $\\mathbb Q(\\sqrt[3]2,i\\sqrt3)$."
+    },
+    {
+      "id": "ring.splitting.determined",
+      "gist": "Over an integral domain, a nonzero scalar times monic linear factors determines their roots with all multiplicities."
+    },
+    {
+      "id": "ring.splitting.false-lists",
+      "gist": "Over a ring with zero divisors two splittings of the same monic polynomial can give different lists of roots."
+    },
+    {
+      "id": "ring.splitting.field",
+      "gist": "A splitting field is an extension in which the whole family splits and no proper intermediate field still splits it."
+    },
+    {
+      "id": "ring.splitting.inside",
+      "gist": "Every family of nonconstant polynomials over a field has a splitting field, unique inside each fixed algebraic closure."
+    },
+    {
+      "id": "ring.splitting.least",
+      "gist": "Inside a field where a family splits, adjoining all its roots gives the least intermediate field where it splits and hence the unique splitting field there."
+    },
+    {
+      "id": "ring.splitting.linear",
+      "gist": "A polynomial splits over a larger commutative ring when it is a scalar times a product of monic linear factors there."
+    },
+    {
+      "id": "ring.splitting.quartic",
+      "gist": "The rational splitting field of $X^4-2$ inside $\\mathbb C$ is generated by the positive fourth root of two and $i$."
+    },
+    {
+      "id": "ring.splitting.roots",
+      "gist": "The root set collects all the zeros of the family, while the multiset counts each occurrence."
+    },
+    {
+      "id": "ring.splitting.square",
+      "gist": "The splitting field of $X^2-2$ over the rationals inside the complex numbers is $\\mathbb Q(\\sqrt2)$."
+    },
+    {
+      "id": "x.ring.splitting.quartics",
+      "gist": "Compare the rational splitting fields of $X^4+2$ and $X^4-2$ in the complex numbers."
+    },
+    {
+      "id": "x.ring.splitting.unity",
+      "gist": "Find a simple description of the rational splitting field of $X^3-1$."
+    },
+    {
+      "id": "ring.multiple.characteristic-zero",
+      "gist": "Every irreducible polynomial over a field of characteristic zero is separable."
+    },
+    {
+      "id": "ring.multiple.coprime",
+      "gist": "A nonzero polynomial has only simple roots in every extension exactly when $f$ and $f'$ are relatively prime."
+    },
+    {
+      "id": "ring.multiple.cubic",
+      "gist": "For $X^3-X^2$ over the rationals the monic gcd with its derivative is $X$ and the quotient is $X(X-1)$."
+    },
+    {
+      "id": "ring.multiple.derivative",
+      "gist": "Formal differentiation replaces $a_iX^i$ by $ia_iX^{i-1}$ for $i>0$ and kills constants."
+    },
+    {
+      "id": "ring.multiple.descent",
+      "gist": "An irreducible polynomial with zero derivative in characteristic $p$ comes from an irreducible of smaller degree by substituting $X^p$."
+    },
+    {
+      "id": "ring.multiple.double",
+      "gist": "Over $\\mathbb F_2(t)$ the irreducible polynomial $X^2-t$ has a root of multiplicity two."
+    },
+    {
+      "id": "ring.multiple.false-existence",
+      "gist": "Some polynomials in characteristic two have no replacement over the same field with the same roots all simple."
+    },
+    {
+      "id": "ring.multiple.false-formula",
+      "gist": "The quotient $f/\\gcd(f,f')$ can lose a root in positive characteristic."
+    },
+    {
+      "id": "ring.multiple.finite",
+      "gist": "Every irreducible polynomial over a finite field is separable."
+    },
+    {
+      "id": "ring.multiple.irreducible",
+      "gist": "An irreducible polynomial is separable exactly when its derivative is not the zero polynomial."
+    },
+    {
+      "id": "ring.multiple.largest",
+      "gist": "The largest $d$ in $f=g(X^{p^d})$ exists and is characterized by separability of $g$."
+    },
+    {
+      "id": "ring.multiple.order",
+      "gist": "Every root of an irreducible polynomial in characteristic $p$ has multiplicity $p^d$ for the largest substitution exponent $d$."
+    },
+    {
+      "id": "ring.multiple.powers",
+      "gist": "In a finite field of characteristic $p$ every element is a $p$th power."
+    },
+    {
+      "id": "ring.multiple.product",
+      "gist": "Formal differentiation obeys $(gh)'=g'h+gh'$ and commutes with coefficient maps."
+    },
+    {
+      "id": "ring.multiple.remove",
+      "gist": "In characteristic zero, $f/\\gcd(f,f')$ has the roots of $f$ with multiplicity one."
+    },
+    {
+      "id": "ring.multiple.shape",
+      "gist": "In characteristic $p$, an irreducible polynomial is inseparable exactly when it is a polynomial in $X^{p^d}$ for some $d>0$."
+    },
+    {
+      "id": "ring.multiple.simple",
+      "gist": "A simple root has one linear factor and a multiple root has at least two copies."
+    },
+    {
+      "id": "ring.multiple.square-depth",
+      "gist": "The polynomial $X^2-t$ over $\\mathbb F_2(t)$ has largest exponent $d=1$ and every root in the closure has multiplicity $2$."
+    },
+    {
+      "id": "ring.multiple.support",
+      "gist": "Having $f'=0$ in characteristic $p$ means every exponent with nonzero coefficient is divisible by $p$."
+    },
+    {
+      "id": "ring.multiple.test",
+      "gist": "A root $a$ of a nonzero polynomial is simple exactly when $f'(a)\\ne0$."
+    },
+    {
+      "id": "ring.multiple.zero-example",
+      "gist": "In characteristic $p$, $X^p+1$ has degree $p$, derivative zero and a proper factorization."
+    },
+    {
+      "id": "x.ring.multiple.simple",
+      "gist": "Find a polynomial over the original field that keeps the same roots with no repetitions, or decide why none exists."
+    },
+    {
+      "id": "ring.multiple.split-test",
+      "gist": "For a nonzero polynomial, simple roots in one splitting field guarantee simple roots in every extension."
+    },
+    {
+      "id": "ring.multiple.field-size",
+      "gist": "Every finite field has prime characteristic $p$ and size $p^n$ for some positive integer $n$."
     }
   ],
   "inventory": {
-    "definition": 3,
-    "problem": 2,
-    "refuted-claim": 3,
-    "witness": 3,
-    "statement": 7,
-    "proof": 7,
-    "explanation": 1,
-    "solution": 2
+    "proof": 50,
+    "statement": 49,
+    "solution": 6,
+    "explanation": 3,
+    "definition": 8,
+    "refuted-claim": 8,
+    "witness": 8,
+    "problem": 6
   },
   "blueprint": "library/evidence/ring-splitting.md"
 }

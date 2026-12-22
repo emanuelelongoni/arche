@@ -1,0 +1,31 @@
+id: x.ring.reduction.crossed-match
+kind: problem
+cluster: ring-reduction
+status: draft
+title: When a factor divides the other reversal
+gist: Determine the relation between the two scalars in a crossed match and classify all possible matches.
+body: |-
+  Let $p,q\in K[X]$ be irreducible [[ring.content.criteria]] over a field $K$ [[ring.witt.field]], and let $pq$ be self-reciprocal [[ring.reduction.reciprocal]]. Assuming $p\mid q_R$, show that $p=a q_R$ and $q=a^{-1}p_R$ for a nonzero scalar $a$. Deduce that either this happens or both factors equal their own reciprocals up to the same sign.
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Read the order of the factors after exchanging the two reversals.
+- atom: ring.content.criteria
+  capability: read
+  reason: Use the nonunit condition for the crossed divisor.
+- atom: ring.witt.field
+  capability: read
+  reason: Interpret the inverse scalar in the crossed equations.
+exercises:
+- atom: ring.reduction.direct-match
+  capability: apply
+- atom: ring.reduction.reverse-irreducible
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

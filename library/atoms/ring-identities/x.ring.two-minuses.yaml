@@ -1,0 +1,21 @@
+id: x.ring.two-minuses
+kind: problem
+cluster: ring-identities
+status: draft
+title: Two negative factors
+gist: Track the sign when both inputs to a product are changed.
+body: For arbitrary $a,b$ in a ring, prove that $(-a)(-b)=ab$.
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Use additive inverses while preserving the order of the two factors.
+source:
+  path: library/evidence/ring-axioms.md
+  original: true
+references: []
+exercises:
+- atom: ring.divisors.ring
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

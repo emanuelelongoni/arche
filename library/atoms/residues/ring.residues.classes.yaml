@@ -1,0 +1,28 @@
+id: ring.residues.classes
+kind: statement
+cluster: residues
+status: draft
+title: The ring of residues
+gist: Residue classes form a commutative ring whose least nonnegative representatives add and multiply modulo
+  $n$.
+body: |-
+  For an integer $n\ge1$, the classes $[a]$ of integers modulo $n$ form a commutative ring with $[a]+[b]=[a+b]$, $[a][b]=[ab]$ and identity $[1]$.
+
+  Write $a\equiv b\pmod n$ when $n\mid(b-a)$, so that $[a]=[b]$ [[grp.foundations.eg-residues-under-addition]]. Each class contains exactly one number in $\{0,\ldots,n-1\}$. Writing $t\bmod n$ for the remainder of $t$ in this range, the operations on these representatives are
+  $$r\oplus s=(r+s)\bmod n,\qquad r\odot s=(rs)\bmod n.$$
+  For example, modulo $5$ we have $4\oplus3=2$ because $7=5+2$, and $4\odot3=2$ because $12=2\cdot5+2$. The identity is $1\bmod n$. At $n=1$ the only class is $[0]=[1]$, itself a unit.
+source:
+  path: library/evidence/finite-dichotomy.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Read equality of classes as divisibility of differences by the modulus.
+- atom: ring.divisors.ring
+  capability: state
+  reason: Identify the laws required to combine the two operations into a ring.
+relations:
+- relation: illuminates
+  target: grp.order.eg-least-residues
+  reason: For moduli at least $2$ the choice of representatives fails to preserve ordinary integer addition.

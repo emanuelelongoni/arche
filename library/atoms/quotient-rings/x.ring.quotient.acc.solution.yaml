@@ -1,0 +1,97 @@
+id: x.ring.quotient.acc.solution
+kind: solution
+cluster: quotient-rings
+status: draft
+title: Recover the later term in an ascending chain
+gist: ACC holds exactly when it holds in the quotient and among ambient ideals inside the fixed ideal.
+body: |-
+  *Answer*
+
+  A unital ring $R$ has ACC on two-sided ideals exactly when $R/I$ does and the two-sided ideals of $R$ contained in $I$ satisfy ACC. In an ascending chain the later term is larger. Its extra elements can differ from earlier representatives only by elements of $I$ once the images agree. Stable intersections put those differences back in the earlier term.
+
+  *The argument*
+
+  *Step 1.* ACC on $R$ implies both smaller conditions. Lift any ascending sequence of two-sided ideals in $R/I$ to an ascending sequence above $I$ by [[ring.quotient.ideals]]. ACC on $R$ makes the lifts eventually constant, so their images are too. A sequence of ambient ideals inside $I$ is itself a sequence covered by the same ACC hypothesis.
+
+  *Step 2.* In the reverse direction, both intersections and sums stabilise. Assume the two smaller conditions and let $J_1\subseteq J_2\subseteq\cdots$ be an ascending sequence of two-sided ideals of $R$. Then $J_i\cap I$ and $(J_i+I)/I$ ascend in the two specified families. At the later of their stopping stages $n$, the correspondence reflects equality of quotient ideals. Consequently, for every $m\ge n$,
+  $$J_m\cap I=J_n\cap I,\qquad J_m+I=J_n+I.$$
+
+  *Step 3.* The original sequence is constant from $n$ onwards. For $x\in J_m$, equality of the sums gives $x=y+i$ with $y\in J_n$, $i\in I$. Since $J_n\subseteq J_m$, the difference satisfies
+  $$i=x-y\in J_m\cap I=J_n\cap I.$$
+  Thus $x\in J_n$, which gives $J_m\subseteq J_n$. The ascending inclusion supplies equality, proving ACC. $\blacksquare$
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 27
+  last: 27
+references: []
+requires:
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Lift quotient chains and reflect equality of the projected sums.
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Apply both ascending hypotheses and take the later stopping stage.
+- atom: ring.split.ideals
+  capability: read
+  reason: Use additive closure to recover the later element from its difference.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Pass to both families
+  output: ACC on $R$ implies both smaller conditions.
+  after: []
+- id: s2
+  title: Find a common stage
+  output: In the reverse direction, both intersections and sums stabilise.
+  after: []
+- id: s3
+  title: Recover later elements
+  output: The original sequence is constant from $n$ onwards.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Correspondence.lean
+  declaration: Arche.RingCorrespondence.acc
+  scope: Applies descend and assemble with increasing orientation. equalOfPieces compares the earlier
+    term with the later one via a common representative and equal intersections.
+solves: x.ring.quotient.acc
+hypotheses:
+- hypothesis: The ring is unital and the ideal is two-sided.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ambient ring satisfies ACC in the forward direction.
+  used_in:
+  - s1
+- hypothesis: The quotient satisfies ACC in the reverse direction.
+  used_in:
+  - s2
+- hypothesis: The ambient ideals inside the given ideal satisfy ACC in the reverse direction.
+  used_in:
+  - s2
+- hypothesis: The original chain ascends.
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.lift-from-a-quotient
+  citation: Lift the increasing quotient chain.
+  span:
+  - s1
+- atom: tech.intersection-and-image-determine-the-subgroup
+  citation: Identify the nested terms once their two images agree.
+  span:
+  - s2
+  - s3
+relations:
+- relation: illuminates
+  target: grp.series.chain-conditions-closure
+  reason: In the ascending group argument the later term is larger, as it is for ideals here.
+- relation: illuminates
+  target: ring.quotient.chain-conditions
+  reason: This specialises both directions to increasing sequences of ideals.

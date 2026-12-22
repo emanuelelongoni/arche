@@ -1,0 +1,28 @@
+id: x.ring.gcd.prime-quotient
+kind: problem
+cluster: gcd-domains
+status: draft
+title: Passing to a prime quotient
+gist: Investigate the domain and generator conditions after quotienting by a prime ideal.
+body: Suppose $R$ is a principal ideal domain in the sense of [[ring.ideals.pid]] and $P$ is a prime ideal
+  as in [[ring.spec.prime]]. Prove that the quotient ring $R/P$ of cosets with addition and multiplication
+  induced by $R$ is a principal ideal domain. Describe the cases $P=(0)$ and $P\ne(0)$ separately.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Identify the product and properness conditions on the ideal.
+- atom: ring.ideals.pid
+  capability: read
+  reason: Separate the two requirements for the quotient.
+exercises:
+- atom: ring.spec.prime
+  capability: apply
+- atom: ring.euclid.generator
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

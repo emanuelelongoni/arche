@@ -1,6 +1,6 @@
 # Ring theory: the inquiries and the order of work
 
-**Status: proposed by Opus 5.6 on 22 December 2026; read twice by GPT-6.3 Astra and revised after each reading; the last, short revision has not been read again; not accepted by the owner.** This page gathers four maps. Each map plans the spine of one inquiry (level 2), its developments (level 1), and the atoms (level 0) that neither the library nor the tickets of issue 408 supply. No atom, development or ticket was written.
+**Status: proposed by Opus 5.6 on 22 December 2026; read twice by GPT-6.3 Astra and revised after each reading; the last, short revision has not been read again. On the same day the owner followed all the recommendations of section 7.** This page gathers four maps. Each map plans the spine of one inquiry (level 2), its developments (level 1), and the atoms (level 0) that neither the library nor the tickets of issue 408 supply. No atom, development or ticket was written.
 
 The words "inquiry", "development", "spine", "connection" and "tangent" are used as in [the map of the first inquiry](../level-2-map.md).
 
@@ -87,7 +87,9 @@ The first developments of the group inquiries showed where a plan of this kind g
 - **A question with two right answers must allow two marks.** The maps say where a choice has more than one correct answer. A typed answer must be accepted in every equivalent form unless one form is asked for.
 - **An atom used by two inquiries needs one owner.** F05 and F15 belong to **forcing**, `ring.local` to **splitting**, and the ideals over $21$ to **factorisation**.
 
-## 7. Decisions for the owner
+## 7. Decisions of the owner
+
+**Decided on 22 December 2026.** The owner first approved the judgment calls in the description of pull request 664 and the start of the work, and then followed the recommendations below on points 2, 4, 6, 7 and 8 ("Follow them all"). Points 1, 3 and 5 are among the judgment calls. So every recommendation below stands as decided. The atoms and developments written from this plan are drafts until the owner accepts them.
 
 GPT-6.3 Astra answered each point in its first reading, and in its second it asked for no further change to the four inquiries. Where it agreed only with a qualification, the qualification is given.
 
@@ -102,7 +104,7 @@ GPT-6.3 Astra answered each point in its first reading, and in its second it ask
 
 ## 8. Relation to the seeds of ticket 475
 
-Ticket #475 will gather, in a file `ring-theory-seeds.md` beside this one, the notes "for levels 1 and 2" left in the pull requests of issue 408. That file will record what the writers of the atoms noticed, and will not decide anything. These maps were written before it, with the notes of the pull requests open on 22 December 2026 at hand. When it exists, each seed should be placed in a development here, listed as a tangent, or set aside with a reason, and the maps should be corrected where a seed shows something better.
+Ticket #475 will gather, in a file `ring-theory-seeds.md` beside this one, the notes "for levels 1 and 2" left in the pull requests of issue 408. **The file now exists**, on pull request 713, and places each question it gathers in a development of these maps or outside the plan. That file will record what the writers of the atoms noticed, and will not decide anything. These maps were written before it, with the notes of the pull requests open on 22 December 2026 at hand. When it exists, each seed should be placed in a development here, listed as a tangent, or set aside with a reason, and the maps should be corrected where a seed shows something better.
 
 ## 9. What I am unsure of
 

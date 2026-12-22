@@ -1,0 +1,38 @@
+id: ring.sets.dominance
+kind: definition
+cluster: ordered-sets
+status: draft
+title: Dominance and mutual dominance of subsets
+gist: Under dominance, each element of the first set can have its own upper witness in the second.
+body: |-
+  Let $A,B$ be subsets of a poset $P$ [[grp.order.poset]]. We say that $B$ **dominates** $A$ when each element of $A$ lies below some element of $B$. Write
+  $$A\sqsubseteq B\quad\Longleftrightarrow\quad(\forall a\in A)(\exists b\in B)\ a\le b,$$
+  and write $A\approx B$ for **mutual dominance**, meaning that $A\sqsubseteq B$ and $B\sqsubseteq A$. For example, $\varnothing\sqsubseteq B$ for every $B$ because no witness is required. Conversely $A\sqsubseteq\varnothing$ forces $A=\varnothing$, since no element could have a witness in the empty set.
+
+  The notation $A\le B$ in [[grp.order.supremum]] instead requires $a\le b$ for every pair $(a,b)\in A\times B$. Likewise $A\le t$ means that $t$ is an upper bound of $A$, and $t\le A$ means that $t$ is a lower bound of $A$.
+
+  For example, take $A=B=\{2,3\}$ ordered by divisibility [[grp.order.eg-number-orders]]. Each element divides itself, so $A\sqsubseteq B$. Neither divides the other, so $A\le B$ fails. There is also no single member of $B$ divisible by both.
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Place each pair of compared points in the same ambient order.
+- atom: grp.order.supremum
+  capability: read
+  reason: Separate the all-pairs notation from the varying witness.
+- atom: grp.order.eg-number-orders
+  capability: read
+  reason: Use divisibility to test whether a common witness can be chosen.
+source:
+  path: library/evidence/order-notation.md
+  original: true
+references: []
+relations:
+- target: x.grp.order.mixed-sheet.01
+  reason: Use the varying witness to compare subsets of natural numbers and families of subgroups.
+  relation: illuminates
+- target: x.grp.order.mixed-sheet.02
+  reason: Read mutual dominance in the comparison of the ambient maximal elements.
+  relation: illuminates
+- target: x.grp.order.mixed-sheet.03
+  reason: Distinguish a witness for each element from one witness for the whole subset.
+  relation: illuminates

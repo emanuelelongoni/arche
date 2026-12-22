@@ -381,3 +381,4 @@ import Arche.Lessons.Rings.QuotientRings
 import Arche.Lessons.Rings.FractionContent
 import Arche.Lessons.Rings.ContentExamples
 import Arche.Lessons.Rings.IdealLattice
+import Arche.Lessons.Rings.MaximalIdeals

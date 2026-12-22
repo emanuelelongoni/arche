@@ -414,3 +414,7 @@ import Arche.Lessons.Rings.LocalisationTests
 import Arche.Lessons.Rings.LocalAtPrime
 import Arche.Lessons.Rings.FactorPowers
 import Arche.Lessons.Rings.NormChanges
+import Arche.Lessons.Rings.EuclideanSteps
+import Arche.Lessons.Rings.EuclideanTables
+import Arche.Lessons.Rings.TwoVariableIdeal
+import Arche.Lessons.Rings.FactorisationObstruction

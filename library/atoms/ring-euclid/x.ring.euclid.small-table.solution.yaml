@@ -1,0 +1,80 @@
+id: x.ring.euclid.small-table.solution
+kind: solution
+cluster: ring-euclid
+status: draft
+title: Divide until the last nonzero entry is $4$
+gist: The integer inputs $816$ and $2260$ have positive gcd $4$.
+body: |-
+  *The answer*
+
+  The answer is $4$. To see why it divides the original entries, follow the last nonzero remainder back through the quotient equations. We can also follow its coefficients forward, keeping $2260$ first throughout.
+
+  *The argument*
+
+  *Step 1.* The first zero is $f_7$, after $f_6=4$. Take $f_0=2260$ and $f_1=816$. Choose the nonnegative remainders of [[ring.residues.division]]. Each positive remainder is smaller than the divisor, as required for the quoted integer Euclidean pair with absolute value.
+  $$\begin{array}{c|rcl|r}
+  k&f_{k-1}&&q_k f_k&f_{k+1}\\\hline
+  1&2260&=&2\cdot816&+628\\
+  2&816&=&1\cdot628&+188\\
+  3&628&=&3\cdot188&+64\\
+  4&188&=&2\cdot64&+60\\
+  5&64&=&1\cdot60&+4\\
+  6&60&=&15\cdot4&+0
+  \end{array}$$
+  Thus [[ring.euclid.algorithm]] gives the positive gcd $4$.
+
+  *Step 2.* The same divisions give $4=13\cdot2260-36\cdot816$. Use [[ring.euclid.coefficients]], writing $f_j=u_j\cdot2260+v_j\cdot816$. The first subtraction gives $(1,0)-2(0,1)=(1,-2)$. Continuing with the displayed quotients gives
+  $$\begin{array}{c|r|r|r}
+  j&f_j&u_j&v_j\\\hline
+  0&2260&1&0\\
+  1&816&0&1\\
+  2&628&1&-2\\
+  3&188&-1&3\\
+  4&64&4&-11\\
+  5&60&-9&25\\
+  6&4&13&-36\\
+  7&0&-204&565
+  \end{array}$$
+  The row for $4$ gives $29380-29376=4$. Every common divisor divides this difference, while $816=204\cdot4$ and $2260=565\cdot4$ confirm the reverse test. $\blacksquare$
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.division
+  capability: apply
+  reason: Use nonnegative remainders for the six divisions.
+- atom: ring.euclid.algorithm
+  capability: apply
+  reason: Read the last nonzero term as a gcd.
+- atom: ring.euclid.coefficients
+  capability: apply
+  reason: Update the coefficient pairs through the final zero row.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: divide
+  title: Run six divisions
+  output: The first zero is $f_7$, so $f_6=4$ is the positive gcd.
+- id: carry
+  title: Track the input coefficients
+  output: The same divisions give $4=13\cdot2260-36\cdot816$.
+  after:
+  - divide
+hypotheses:
+- hypothesis: The given positive integers are taken in descending order.
+  used_in:
+  - divide
+  - carry
+lean:
+  path: lean/Arche/Lessons/Rings/EuclideanTables.lean
+  declaration: Arche.Rings.EuclideanTables.small
+  scope: The theorem checks IsPair, Run, Stop, both gcd divisibilities, greatestness, all eight coefficient
+    pairs and the final identity.
+solves: x.ring.euclid.small-table
+annotations:
+  quoted:
+  - The integers with absolute value are a Euclidean pair.

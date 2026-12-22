@@ -1,0 +1,22 @@
+id: ring.euclid.coefficients
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Coefficients for the Euclidean algorithm
+gist: Updating two coefficients by the same quotient subtraction expresses every remainder and the gcd in the
+  original inputs.
+body: |-
+  Let $(R,\delta)$ be a Euclidean pair as in [[ring.euclid.norm]]. Run [[ring.euclid.algorithm]] with $f_0=a,f_1=b\ne0$ up to the first zero remainder $f_{s+1}$. Set $(u_0,v_0)=(1,0)$ and $(u_1,v_1)=(0,1)$. For $1\le k\le s$ put
+  $$u_{k+1}=u_{k-1}-q_ku_k,\qquad v_{k+1}=v_{k-1}-q_kv_k.$$
+  Then $f_j=u_ja+v_jb$ for $0\le j\le s+1$. In particular $f_s=u_sa+v_sb$ is a gcd of $a,b$.
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Locate the calculation in the ring of the Euclidean pair.
+- atom: ring.euclid.algorithm
+  capability: read
+  reason: Use its indexing of quotient rows and the first zero remainder.

@@ -371,14 +371,20 @@
         76
       ],
       "about": "Figure 3.1: additive subgroups, subrings and ideals above I matched with those of the quotient.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.quotient.correspondence-picture",
+        "ring.quotient.additive",
+        "ring.quotient.subrings",
+        "ring.quotient.ideals",
         "grp.order.correspondence-lattice-isomorphism"
       ],
-      "gap": "Only the subgroup picture is held.",
       "print": {
-        "fault": "reported",
-        "note": "The oval in the figure draws subrings and ideals as separate regions. They meet in the ring itself, which is both, and only there."
+        "fault": "incomplete",
+        "note": "The oval in the figure draws subrings and ideals as separate regions. They meet in the ring itself, which is both, and only there.",
+        "corrected": [
+          "ring.quotient.correspondence-picture"
+        ]
       }
     },
     {
@@ -390,8 +396,10 @@
         77
       ],
       "about": "The subgroup correspondence for the additive group, an order isomorphism that restricts to subrings and ideals.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.quotient.additive",
+        "ring.quotient.additive.proof",
         "grp.order.correspondence-lattice-isomorphism",
         "grp.homs.correspondence"
       ]
@@ -405,14 +413,16 @@
         77
       ],
       "about": "If H contains I and the coset r+I lies in H/I, then r lies in H.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.quotient.membership",
+        "ring.quotient.membership.proof",
         "grp.homs.correspondence"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.homs.correspondence"
+          "ring.quotient.membership.proof"
         ]
       }
     },
@@ -425,13 +435,20 @@
         78
       ],
       "about": "The subrings that contain I correspond to the subrings of the quotient, preserving order both ways.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.quotient.subrings",
+        "ring.quotient.subrings.proof",
+        "ring.quotient.additive",
+        "ring.quotient.membership",
         "grp.homs.correspondence"
       ],
-      "gap": "Held for subgroups.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.quotient.subrings.proof"
+        ],
+        "note": "Uses H for the additive lift and A for the projected subring."
       },
       "record": "R.p077-080.remainders"
     },
@@ -444,13 +461,20 @@
         78
       ],
       "about": "The ideals that contain I correspond to the ideals of the quotient, preserving order both ways.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.quotient.ideals",
+        "ring.quotient.ideals.proof",
+        "ring.quotient.additive",
+        "ring.quotient.membership",
         "grp.homs.correspondence"
       ],
-      "gap": "Held for subgroups and normal subgroups.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.quotient.ideals.proof"
+        ],
+        "note": "Uses H for the additive lift and A for the projected object. Both product orders are explicit for ideals."
       }
     },
     {
@@ -462,12 +486,20 @@
         78
       ],
       "about": "An ideal is maximal exactly when the quotient ring is simple.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An ideal is maximal exactly when the quotient ring is simple.",
+      "status": "exact",
+      "atoms": [
+        "ring.quotient.simple",
+        "ring.quotient.simple.proof",
+        "ring.quotient.false-trivial",
+        "ring.quotient.false-trivial.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The definition of a simple ring in the book allows the zero ring. Then the quotient by R itself is simple although R is not a maximal ideal. Require a simple ring to be nonzero, or the ideal to be proper."
+        "fault": "false",
+        "note": "The definition of a simple ring in the book allows the zero ring. Then the quotient by R itself is simple although R is not a maximal ideal. Require a simple ring to be nonzero, or the ideal to be proper.",
+        "corrected": [
+          "ring.quotient.simple",
+          "ring.quotient.false-trivial.witness"
+        ]
       }
     },
     {
@@ -479,11 +511,17 @@
         78
       ],
       "about": "For a commutative ring, the quotient by I is a field exactly when I is maximal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For a commutative ring, the quotient by I is a field exactly when I is maximal.",
+      "status": "stronger",
+      "atoms": [
+        "ring.quotient.field-simple",
+        "ring.quotient.field-simple.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.quotient.field-simple.proof"
+        ],
+        "note": "The three-way equivalence includes the zero ambient ring, where both field and maximality fail. The printed route is via nonzero simplicity."
       }
     },
     {
@@ -1098,20 +1136,35 @@
         85
       ],
       "about": "An ideal is maximal exactly when the quotient ring is simple.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An ideal is maximal exactly when the quotient ring is simple.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.quotient.simple",
+        "x.ring.quotient.simple.solution",
+        "ring.quotient.simple",
+        "ring.quotient.simple.proof",
+        "ring.quotient.false-trivial",
+        "ring.quotient.false-trivial.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "With the definition of simple in the book the zero ring is simple, so I=R is a counterexample. Require the simple ring to be nonzero or the ideal to be proper."
+        "fault": "false",
+        "note": "With the definition of simple in the book the zero ring is simple, so I=R is a counterexample. Require the simple ring to be nonzero or the ideal to be proper.",
+        "corrected": [
+          "x.ring.quotient.simple",
+          "x.ring.quotient.simple.solution",
+          "ring.quotient.false-trivial.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           85,
           85
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quotient.simple.solution"
+        ],
+        "note": "Uses the two distinct endpoints and adds I = R to test the convention."
       }
     },
     {
@@ -1123,20 +1176,35 @@
         85
       ],
       "about": "The quotient by a power of a maximal ideal is a local ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The quotient by a power of a maximal ideal is a local ring.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.quotient.local",
+        "x.ring.quotient.local.solution",
+        "ring.quotient.false-local",
+        "ring.quotient.false-local.witness",
+        "ring.quotient.maximal-power",
+        "ring.quotient.maximal-power.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The exercise says any ring, but local rings are defined in the book for commutative rings only. For the 2 by 2 matrices over a field, M=0 is maximal and the quotient is not local in the usual sense. Assume the ring is commutative."
+        "fault": "false",
+        "note": "The exercise says any ring, but local rings are defined in the book for commutative rings only. For the 2 by 2 matrices over a field, M=0 is maximal and the quotient is not local in the usual sense. Assume the ring is commutative.",
+        "corrected": [
+          "x.ring.quotient.local",
+          "x.ring.quotient.local.solution",
+          "ring.quotient.false-local.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           85,
           85
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quotient.local.solution"
+        ],
+        "note": "Assumes a commutative ring, writes N for the second maximal ideal, spells out existence and adds a matrix counterexample for the unrestricted question."
       }
     },
     {
@@ -1256,23 +1324,24 @@
         87
       ],
       "about": "The correspondences for subrings and ideals preserve order in both directions.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.quotient.order",
+        "x.ring.quotient.order.solution",
         "grp.homs.correspondence",
         "grp.order.correspondence-lattice-isomorphism"
       ],
-      "gap": "Held for subgroups.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           87,
           87
         ],
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.homs.correspondence",
-          "grp.order.correspondence-lattice-isomorphism"
-        ]
+          "x.ring.quotient.order.solution"
+        ],
+        "note": "Both restriction and the direct difference argument, with A and B in place of X and Y."
       }
     },
     {
@@ -1326,19 +1395,26 @@
         88
       ],
       "about": "If a ring has DCC on ideals, then so do the quotient by I and the ideals of the ring inside I.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.quotient.dcc-down",
+        "x.ring.quotient.dcc-down.solution",
         "grp.series.chain-conditions-closure",
-        "ring.chains.conditions"
+        "ring.chains.conditions",
+        "ring.quotient.chain-conditions",
+        "ring.quotient.chain-conditions.proof"
       ],
-      "gap": "Held for subgroups and normal subgroups of groups.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           88,
           88
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quotient.dcc-down.solution"
+        ],
+        "note": "Lifts the descending chain termwise. The terms inside I are ideals of R."
       }
     },
     {
@@ -1350,19 +1426,26 @@
         88
       ],
       "about": "Conversely, DCC for the quotient and for the ideals inside I gives DCC for the ring.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.quotient.dcc-up",
+        "x.ring.quotient.dcc-up.solution",
         "grp.series.chain-conditions-closure",
-        "ring.chains.conditions"
+        "ring.chains.conditions",
+        "ring.quotient.chain-conditions",
+        "ring.quotient.chain-conditions.proof"
       ],
-      "gap": "Held for groups.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           88,
           88
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quotient.dcc-up.solution"
+        ],
+        "note": "Writes J_i for I_i, m for n+k and y for the representative called i_(n+k). The two eventual equalities and subtraction have the same direction."
       }
     },
     {
@@ -1374,19 +1457,19 @@
         88
       ],
       "about": "The same equivalence for ACC.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.quotient.acc",
+        "x.ring.quotient.acc.solution",
         "grp.series.chain-conditions-closure",
-        "ring.chains.conditions"
+        "ring.chains.conditions",
+        "ring.quotient.chain-conditions",
+        "ring.quotient.chain-conditions.proof"
       ],
-      "gap": "Held for groups.",
-      "task": "none",
-      "answer": {
-        "pdf": [
-          88,
-          88
-        ],
-        "compare": "pending"
+      "task": "set",
+      "proof": {
+        "compare": "not-printed",
+        "note": "The ascending case is requested without a separate printed argument. The solution reverses the inclusions and recovers the later term."
       }
     }
   ],

@@ -1,0 +1,23 @@
+id: ring.quotient.maximal-power
+kind: statement
+cluster: quotient-rings
+status: draft
+title: Local quotients by powers of maximal ideals
+gist: A positive power of a maximal ideal in a commutative ring gives a local quotient whose unique maximal
+  ideal is the image of the original ideal.
+body: For a commutative ring $R$ with identity, a maximal ideal $M$ and an integer $k\ge1$, the quotient
+  $R/M^k$ is local. Its unique maximal ideal is $M/M^k$. Here $M^k$ consists of finite sums of products
+  of $k$ members of $M$.
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 20
+  last: 20
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Use ideal powers and the quotient by the resulting ideal.
+- atom: ring.quotient.simple
+  capability: read
+  reason: Interpret maximality as having no larger proper ideal.

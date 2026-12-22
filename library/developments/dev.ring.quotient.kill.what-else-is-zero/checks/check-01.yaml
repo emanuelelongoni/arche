@@ -1,0 +1,21 @@
+id: dev.ring.quotient.kill.what-else-is-zero.check-01
+development: dev.ring.quotient.kill.what-else-is-zero
+about:
+  atom: ring.forced.map
+capability: apply
+form: number
+question: |-
+  In $\mathbb{Z}$ declare $12 = 0$ and $18 = 0$. Which is the least positive integer that must become zero? In other words, find the least $n \ge 1$ such that $f(n) = 0$ for every ring $S$ and every ring map $f : \mathbb{Z} \to S$ with $f(12) = 0$ and $f(18) = 0$.
+number:
+  answer: 6
+explanation: |-
+  Since $6 = 18 - 12$, we get $f(6) = f(18) - f(12) = 0$ for every such map $f$. So $6$ must become zero.
+
+  No smaller positive integer must. Reduction modulo $6$ is a ring map that sends $12$ and $18$ to $0$, and it sends $1, 2, 3, 4, 5$ to values different from $0$.
+lean:
+  path: lean/Arche/Developments/RingQuotientKillWhatElseIsZero/Check01.lean
+  declaration: Arche.Developments.RingQuotientKillWhatElseIsZero.Check01.certificate
+  scope: "Proves that every ring homomorphism f from ℤ to any ring S (any universe, not assumed commutative) with f 12 = 0 and f 18 = 0 has f 6 = 0, and that for each integer n with 1 ≤ n < 6 there are a ring S and such a homomorphism f with f n ≠ 0 (the proof takes reduction to ZMod 6). Together these say that 6 is the least positive integer that must become zero."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

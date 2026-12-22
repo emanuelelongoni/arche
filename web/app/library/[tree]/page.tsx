@@ -30,7 +30,7 @@ export default async function ShelfPage({ params }: Props) {
           <span className="atom__kind">The library by chapter</span>
           <h1 className="t-h1">{shelf.title}</h1>
           <p className="page__lead">
-            {all.size.toLocaleString("en-GB")} atoms in {shelf.chapters.length} chapters. The tree holds only the atoms that a development uses or will use; the chapters hold many more, though a few on this subject stand in neither.
+            {all.size.toLocaleString("en-GB")} atoms in {shelf.chapters.length} chapters. The tree holds only the atoms that a development uses or will use; the chapters hold many more. Some atoms on this subject are in neither, and are reached only from the pages of other atoms, if at all.
           </p>
           <p className="draft">{shelf.order} All of it is a draft, not yet accepted by the owner of the library.</p>
         </header>

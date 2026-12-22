@@ -5,13 +5,13 @@ The reader of Archē, first version: a garden one zooms into, with a tree for ea
 With Git and Node 24 or later, from nothing:
 
 ```sh
-git clone --branch claude/web-ring-tree https://github.com/emanuelelongoni/arche.git
+git clone --branch claude/inquiry-uniform-fibres https://github.com/emanuelelongoni/arche.git
 cd arche/web
 npm install
 npm run build && npm start
 ```
 
-Then open <http://localhost:3000>; Ctrl-C stops it. Once the pull request is merged, leave out `--branch claude/web-ring-tree`. If port 3000 is taken, end with `npm start -- -p 3001` instead.
+Then open <http://localhost:3000>; Ctrl-C stops it. Once that branch is merged into `main`, leave out `--branch claude/inquiry-uniform-fibres`. If port 3000 is taken, end with `npm start -- -p 3001` instead.
 
 `npm run dev` does the same with reloading while you change the code; pages are slower to open.
 

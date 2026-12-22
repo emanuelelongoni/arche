@@ -3,8 +3,8 @@ kind: proof
 cluster: ring-splitting
 status: draft
 title: Isolating a complex linear factor
-gist: Complex algebraic closedness gives a linear factorisation. At degree at least two a linear factor
-  leaves a nonconstant cofactor.
+gist: A real polynomial of degree at least two splits over the complex numbers with a nonconstant cofactor
+  after one linear factor is removed.
 body: |-
   *The idea*
 
@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* The complex polynomial splits and retains its degree. The inclusion preserves a nonzero leading coefficient by [[fld.choices.embedding]]. The quoted algebraic closedness of $\mathbb C$ in [[fld.choices.real-facts]] now gives a splitting in the sense of [[fld.choices.splitting]].
 
-  *Step 2.* The polynomial is reducible over $\mathbb C$. At degree $n\ge2$ write $p=(X-a_1)\left(c\prod_{j=2}^n(X-a_j)\right)$ with $c\ne0$. The factors have degrees $1$ and $n-1$, since each linear term has leading coefficient $1$. Both degrees are below $n$, giving reducibility by [[fld.choices.generator]]. $\blacksquare$
+  *Step 2.* The polynomial is reducible over $\mathbb C$. At degree $n\ge2$ write $p=(X-a_1)\left(c\prod_{j=2}^n(X-a_j)\right)$ with $c\ne0$. The factors have degrees $1$ and $n-1$, since each linear term has leading coefficient $1$. Both degrees are positive, so neither factor is a unit [[ring.content.units]]. This gives reducibility by [[ring.content.criteria]]. $\blacksquare$
 source:
   path: library/evidence/root-extensions.md
   original: true
@@ -31,9 +31,12 @@ requires:
 - atom: fld.choices.splitting
   capability: apply
   reason: Separate a single linear factor from a full splitting.
-- atom: fld.choices.generator
+- atom: ring.content.criteria
   capability: apply
-  reason: Test reducibility by the two smaller degrees.
+  reason: Conclude reducibility from a product with no unit factor.
+- atom: ring.content.units
+  capability: apply
+  reason: Recognise that the linear factor and its cofactor are both nonunits.
 parts:
 - id: idea
   title: The idea
@@ -52,8 +55,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/RootExamples.lean
   declaration: Arche.RootCopy.complexSplit
-  scope: Uses IsAlgClosed.splits, Splits.natDegree_eq_one_of_irreducible for the linear-factor argument
-    and natDegree_map. No real irreducibility hypothesis is needed.
+  scope: IsAlgClosed.splits provides the splitting. Splits.exists_eval_eq_zero and dvd_iff_isRoot separate
+    a linear factor. natDegree_mul gives positive degree for the cofactor, so both factors are nonunits.
 proves: ring.splitting.complex
 hypotheses:
 - hypothesis: The given coefficients are real and are included in the complex field.
@@ -62,3 +65,6 @@ hypotheses:
 - hypothesis: The original degree is at least two.
   used_in:
   - s2
+annotations:
+  quoted:
+  - Algebraic closedness of the complex field.

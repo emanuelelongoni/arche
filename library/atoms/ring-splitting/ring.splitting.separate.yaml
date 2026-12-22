@@ -4,7 +4,7 @@ cluster: ring-splitting
 status: draft
 title: Nonassociate real quadratics without a common root
 gist: The irreducible real quadratics $2X^2+1$ and $2X^2+2X+1$ cannot have a common root in any extension.
-body: In $\mathbb R[X]$ set $p=2X^2+1$ and $q=2X^2+2X+1$. Both are irreducible [[fld.choices.generator]]
+body: In $\mathbb R[X]$ set $p=2X^2+1$ and $q=2X^2+2X+1$. Both are irreducible [[ring.content.criteria]]
   and they are not associates [[ring.factors.associates]]. Hence they have no common root [[ring.reduction.root]]
   in any field extension [[fld.tower.extension]], in particular none in $\mathbb C$.
 source:
@@ -14,9 +14,9 @@ source:
   last: 31
 references: []
 requires:
-- atom: fld.choices.generator
+- atom: ring.content.criteria
   capability: read
-  reason: Test irreducibility over the real coefficient field.
+  reason: Apply the same unit-factor condition to both real quadratics.
 - atom: ring.factors.associates
   capability: read
   reason: Distinguish different polynomials from different associate classes.

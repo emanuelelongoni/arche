@@ -8,7 +8,7 @@ open scoped Classical
 universe u v
 variable {F : Type u} [Field F]
 
-theorem splitOne (p : F[X]) :
+private theorem splitCore (p : F[X]) :
     ∃ (L : Type u) (_ : Field L) (i : F →+* L), (p.map i).Splits := by
   suffices ∀ n : ℕ, ∀ {K : Type u} [Field K] (q : K[X]), q.natDegree = n →
       ∃ (L : Type u) (_ : Field L) (i : K →+* L), (q.map i).Splits from this _ p rfl
@@ -29,13 +29,22 @@ theorem splitOne (p : F[X]) :
     rw [← Polynomial.map_map,er,Polynomial.map_mul,Polynomial.map_sub,map_X,map_C]
     exact (Splits.X_sub_C _).mul s
 
+theorem splitOne (p : F[X]) :
+    ∃ (L : Type u) (_ : Field L) (i : F →+* L), (p.map i).Splits ∧
+      ∃ s : Multiset L, s.card = p.natDegree ∧
+        p.map i = C (i p.leadingCoeff) * (s.map (X - C ·)).prod := by
+  obtain ⟨L,_,i,hs⟩ := splitCore p
+  refine ⟨L,inferInstance,i,hs,(p.map i).roots,?_,?_⟩
+  · rw [← hs.natDegree_eq_card_roots,natDegree_map]
+  · simpa only [leadingCoeff_map_of_injective i.injective] using hs.eq_prod_roots
+
 theorem splitFamily (ps : List F[X]) :
     ∃ (L : Type u) (_ : Field L) (i : F →+* L), ∀ p ∈ ps, (p.map i).Splits := by
   induction ps with
   | nil => exact ⟨F,inferInstance,RingHom.id _,by simp⟩
   | cons p ps ih =>
     obtain ⟨L,_,i,older⟩ := ih
-    obtain ⟨M,_,j,new⟩ := splitOne (p.map i)
+    obtain ⟨M,_,j,new,_⟩ := splitOne (p.map i)
     refine ⟨M,inferInstance,j.comp i,?_⟩
     intro q hq
     rw [← Polynomial.map_map]
@@ -55,21 +64,21 @@ theorem exclude {f g : F[X]} (h : IsRelPrime f g)
   have bad := congrArg (fun p : F[X] => (p.map i).eval a) e
   simp [hf,hg] at bad
 
-theorem common (f g : F[X]) (h : f ≠ 0 ∨ g ≠ 0) :
+theorem common (f g : F[X]) :
     IsRelPrime f g ↔ ¬ Shared f g := by
   constructor
   · rintro cop ⟨_,_,i,a,ha⟩
     exact exclude cop i a ha
   intro none t tf tg
-  obtain ⟨E,_,i,split⟩ := splitFamily [f,g]
-  have st : (t.map i).Splits := by
-    rcases h with hf | hg
-    · exact (split f (by simp)).of_dvd (map_ne_zero hf) (map_dvd i tf)
-    exact (split g (by simp)).of_dvd (map_ne_zero hg) (map_dvd i tg)
+  by_cases ht : t = 0
+  · subst t
+    rw [zero_dvd_iff] at tf tg
+    exact (none ⟨F,inferInstance,RingHom.id F,0,by simp [tf],by simp [tg]⟩).elim
   by_contra nu
-  have deg : (t.map i).degree ≠ 0 :=
-    fun e => nu ((isUnit_map i).mp (isUnit_iff_degree_eq_zero.mpr e))
-  obtain ⟨a,ha⟩ := st.exists_eval_eq_zero deg
+  have pos : 0 < t.natDegree := by
+    refine Nat.pos_of_ne_zero (fun e => nu ?_)
+    exact isUnit_iff_degree_eq_zero.mpr (by rw [degree_eq_natDegree ht,e]; rfl)
+  obtain ⟨E,_,i,a,_,ha⟩ := root t pos
   refine none ⟨E,inferInstance,i,a,?_,?_⟩
   · obtain ⟨b,hb⟩ := tf
     rw [hb,Polynomial.map_mul,eval_mul,ha,zero_mul]
@@ -85,7 +94,7 @@ theorem irreducibleTest {f g : F[X]} (hf : Irreducible f) :
     constructor
     · intro s
       by_contra h
-      exact (common f g (Or.inl hf.ne_zero)).mp (hf.isRelPrime_iff_not_dvd.mpr h) s
+      exact (common f g).mp (hf.isRelPrime_iff_not_dvd.mpr h) s
     · rintro ⟨q,rfl⟩
       obtain ⟨E,_,i,a,_,ha⟩ := root f hf.natDegree_pos
       exact ⟨E,inferInstance,i,a,ha,by rw [Polynomial.map_mul,eval_mul,ha,zero_mul]⟩
@@ -104,6 +113,16 @@ theorem irreducibleTest {f g : F[X]} (hf : Irreducible f) :
       have u := (hg.isUnit_or_isUnit hb).resolve_left hf.not_isUnit
       exact na ⟨u.unit,hb.symm⟩
     exact ⟨hf.isRelPrime_iff_not_dvd.mpr nd,mt roots.mp nd⟩
+
+theorem identify {E : Type v} [Field E] [Algebra F E] (a : E)
+    {f : F[X]} (hm : f.Monic) (hi : Irreducible f) (h : aeval a f = 0) : f = minpoly F a := by
+  have ia : IsIntegral F a := ⟨f,hm,h⟩
+  have div : f ∣ minpoly F a := by
+    by_contra nd
+    apply exclude (hi.isRelPrime_iff_not_dvd.mpr nd) (algebraMap F E) a
+    simp only [eval_map_algebraMap, h, minpoly.aeval,and_self]
+  exact (eq_of_monic_of_dvd_of_natDegree_le hm (minpoly.monic ia) div
+    (natDegree_le_natDegree (minpoly.min F a hm h))).symm
 
 end
 end Arche.RootCopy

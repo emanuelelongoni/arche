@@ -3,16 +3,15 @@ kind: proof
 cluster: ring-splitting
 status: draft
 title: A root lowers the remaining degree
-gist: One root separates off a linear factor. The remaining polynomial has smaller degree over the new
-  field.
+gist: Removing one linear factor lowers the degree and lets induction continue over the enlarged field.
 body: |-
   *The idea*
 
-  A root in an extension only accounts for one factor. The quotient may have coefficients outside the original field, so the induction must allow a different coefficient field at each stage.
+  A root in an extension only accounts for one factor. The cofactor may have coefficients outside the original field, so the induction must allow a different coefficient field at each stage.
 
   *The argument*
 
-  *Step 1.* One can write $p=(X-a)q$ in a field where $\deg q=n-1$. Induct on the degree for all fields simultaneously, allowing nonzero constants as the starting case. A constant is its own scalar times the empty product. For $n>0$, [[ring.splitting.root]] gives $a$ in an extension $E$ with $p(a)=0$. Coefficient inclusion is injective [[fld.choices.embedding]], so $p$ still has degree $n$. The factor theorem [[geo.vanish.factor]] gives $p=(X-a)q$ there. Since $p\ne0$, both factors are nonzero. The quoted degree law in [[ring.content.polynomials]] yields
+  *Step 1.* One can write $p=(X-a)q$ in a field where $\deg q=n-1$. Induct on the degree for all fields simultaneously, allowing nonzero constants as the starting case. A constant is its own scalar times the empty product. For $n>0$ assume that every nonzero polynomial of degree less than $n$ over any field splits over an extension of that field. Now [[ring.splitting.root]] gives $a$ in an extension $E$ with $p(a)=0$. Coefficient inclusion is injective [[fld.choices.embedding]], so $p$ still has degree $n$. The factor theorem [[geo.vanish.factor]] gives $p=(X-a)q$ there. Since $p\ne0$, both factors are nonzero. The quoted degree law in [[ring.content.polynomials]] yields
   $$n=1+\deg q.$$
   The leading coefficient of $q$ is that of $p$, since the term of degree $n$ comes from $Xq$.
 
@@ -60,9 +59,9 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/SplitTower.lean
   declaration: Arche.RootCopy.splitOne
-  scope: Strong induction over all fields of the same universe. Uses root, dvd_iff_isRoot, natDegree_map,
-    natDegree_mul and Splits.mul. Polynomial.Splits encodes a scalar times linear factors, with its degree
-    and leading coefficient determined by the product. Also covers constants.
+  scope: splitCore uses strong induction over all fields of the same universe, root, dvd_iff_isRoot, natDegree_map,
+    natDegree_mul and Splits.mul. splitOne supplies the product, its exact factor count and the mapped
+    leading coefficient by Splits.eq_prod_roots, natDegree_eq_card_roots and leadingCoeff_map_of_injective.
 proves: ring.splitting.one
 hypotheses:
 - hypothesis: The coefficients lie in a field.

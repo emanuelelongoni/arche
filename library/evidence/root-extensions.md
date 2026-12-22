@@ -1,6 +1,6 @@
 # Root extensions
 
-Original treatments of Roman, Ring Theory (2022). See the R index for comparisons. Build RootCopy, SplitTower and RootExamples in that order. The disjoint union is represented in Lean by a sum type with the old scalars on the left.
+Original treatments of Roman, Ring Theory (2022). See the R index for comparisons. Build RootCopy, SplitTower, RootExamples and SplitCalculations in that order. The disjoint union is represented in Lean by a sum type with the old scalars on the left.
 
 - `ring.splitting.circle.proof` — R.n6.root-in-quotient (PDF 165)
 - `ring.splitting.circle` — R.n6.root-in-quotient (PDF 165)
@@ -33,3 +33,8 @@ Original treatments of Roman, Ring Theory (2022). See the R index for comparison
 - `ring.splitting.transport` — R.t6.26 (PDF 164–166), R.n6.transport-ring-structure (PDF 165)
 - `x.ring.splitting.quotient.solution` — R.x6.10 (PDF 177)
 - `x.ring.splitting.quotient` — R.x6.10 (PDF 177)
+- `ring.splitting.names` — R.n6.figure-root-extension (PDF 166)
+- `ring.splitting.names.proof` — R.n6.figure-root-extension (PDF 166)
+- `ring.splitting.rounds` — R.t6.28.one (PDF 166)
+- `ring.splitting.rounds.proof` — R.t6.28.one (PDF 166)
+- `geo.vanish.minimal.proof` — R.t6.29.irreducible (PDF 166–167)

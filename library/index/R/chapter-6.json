@@ -1399,7 +1399,7 @@
           "ring.splitting.transport.proof",
           "ring.splitting.rename.proof"
         ],
-        "note": "Write p for the given f, f for an irreducible divisor, i for π on constants, z for the variable class and h for ρ. Retain the quotient and the renaming, choosing a copy of the exact complement. The final identity is p(h(z)) = h(p^i(z)) = 0."
+        "note": "Write p for the given f, f for an irreducible divisor, ι for π on constants, z for the variable class and h for ρ. Retain the quotient and the renaming, choosing a copy of the exact complement. The final identity is p(h(z)) = h(p^ι(z)) = 0."
       }
     },
     {
@@ -1423,7 +1423,7 @@
         "atoms": [
           "ring.splitting.quotient.proof"
         ],
-        "note": "In (6.27) write [X] for πx and i for the coefficient restriction of π. Compute p^i([X]) = [p] for general p, then put p=f. An additional example uses X²+1 over ℝ."
+        "note": "In (6.27) write [X] for πx and ι for the coefficient restriction of π. Compute p^ι([X]) = [p] for general p, then put p=f. An additional example uses X²+1 over ℝ."
       }
     },
     {
@@ -1463,8 +1463,11 @@
       "atoms": [
         "ring.splitting.diagram",
         "ring.splitting.rename",
-        "ring.splitting.quotient"
-      ]
+        "ring.splitting.quotient",
+        "ring.splitting.names",
+        "ring.splitting.names.proof"
+      ],
+      "note": "The example names the classes of X and 1+X modulo X²+X+1 over the two-element field and computes their arithmetic after renaming."
     },
     {
       "ticket": 467,
@@ -1478,14 +1481,16 @@
       "status": "exact",
       "atoms": [
         "ring.splitting.one",
-        "ring.splitting.one.proof"
+        "ring.splitting.one.proof",
+        "ring.splitting.rounds",
+        "ring.splitting.rounds.proof"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
           "ring.splitting.one.proof"
         ],
-        "note": "Use p for f and a for the next root r₁. Over the new field write p = (X−a)q in place of f = (x−r₁)f₁. Induct on degree and make the constant stopping case explicit."
+        "note": "Use p for f and a for the next root r₁. Over the new field write p = (X−a)q in place of f = (x−r₁)f₁. Induct on degree and make the constant stopping case explicit. The cubic example carries out two successive adjunctions and computes both cofactors."
       }
     },
     {
@@ -1529,7 +1534,7 @@
         "atoms": [
           "ring.splitting.common.proof"
         ],
-        "note": "Keep f,g. Exclude a common root by evaluating a Bézout identity rather than by a common linear factor. In the reverse direction split the inputs together and test every common divisor t in place of the gcd. This includes a single zero input."
+        "note": "Evaluate a Bézout identity in the forward direction. Conversely adjoin a root of a single common nonunit divisor of positive degree. A zero common divisor forces both inputs to vanish identically, giving a common root in F."
       }
     },
     {
@@ -1546,14 +1551,23 @@
         "geo.vanish.minimal",
         "ring.splitting.irreducible",
         "ring.splitting.irreducible.proof",
-        "ring.splitting.common"
+        "ring.splitting.common",
+        "geo.vanish.minimal.proof"
       ],
       "proof": {
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "ring.splitting.irreducible.proof"
         ],
-        "note": "Use t for h and work with f and g. A nonunit divisor of f is associated to f, which suffices for divisibility. Literal equality with f would fail for t=2X, f=X over ℚ. A combination equal to 1 excludes a new common factor over a larger field."
+        "note": "Use t for h and work with f and g. A nonunit divisor of f is associated to f, which suffices for divisibility. Literal equality with f would fail for t=2X, f=X over ℚ. A combination equal to 1 excludes a new common factor over a larger field. The monic case also identifies the minimal polynomial."
+      },
+      "print": {
+        "where": "proof",
+        "fault": "false",
+        "note": "A nonconstant divisor of an irreducible over the original field need only be associated to it. For instance 2X divides X over ℚ and differs from X.",
+        "corrected": [
+          "ring.splitting.irreducible.proof"
+        ]
       }
     },
     {
@@ -2485,7 +2499,7 @@
         "atoms": [
           "x.ring.splitting.quotient.solution"
         ],
-        "note": "Keep I and the coefficients aⱼ. Write i for π restricted to constants and X for x. Each (aⱼ+I)(X+I)ʲ is aⱼXʲ+I. Their sum is f+I=I."
+        "note": "Keep I and the coefficients aⱼ. Write ι for π restricted to constants and X for x. Each (aⱼ+I)(X+I)ʲ is aⱼXʲ+I. Their sum is f+I=I."
       }
     },
     {

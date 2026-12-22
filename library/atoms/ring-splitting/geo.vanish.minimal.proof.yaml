@@ -1,0 +1,68 @@
+id: geo.vanish.minimal.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Comparing two monic relations
+gist: A monic irreducible polynomial vanishing at an algebraic element divides its minimal polynomial
+  and must equal it.
+body: |-
+  *The idea*
+
+  Minimality controls the degree in one direction. The common root gives a divisibility in the other, so the two monic relations cannot differ even by a scalar.
+
+  *The argument*
+
+  *Step 1.* The irreducible polynomial $f$ divides the minimal polynomial $m$ of $a$. By [[fld.choices.generator]] we have $m(a)=0$. Since $f(a)=0$ too, the common-root test [[ring.splitting.irreducible]] forces $f\mid m$ over the base field.
+
+  *Step 2.* The two monic polynomials coincide. The polynomial $f$ is a monic relation, so $\deg m\le\deg f$ by minimality [[fld.choices.generator]]. Write $m=fh$. The degree law [[ring.content.polynomials]] gives $\deg m=\deg f+\deg h$, hence $h$ is constant. Since both leading coefficients are $1$, the constant must be $1$ as well. Thus $f=m$. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 40
+  last: 40
+references: []
+requires:
+- atom: fld.choices.generator
+  capability: apply
+  reason: Choose the monic relation of least degree at the given element.
+- atom: ring.splitting.irreducible
+  capability: apply
+  reason: Deduce divisibility from the shared root of the two relations.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Force a constant cofactor from the two degree inequalities.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Use the shared root
+  output: The irreducible polynomial $f$ divides the minimal polynomial $m$ of $a$.
+  after: []
+- id: s2
+  title: Remove the scalar
+  output: The two monic polynomials coincide.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/SplitTower.lean
+  declaration: Arche.RootCopy.identify
+  scope: For a root in any extension universe uses the exclusion direction of irreducibleTest via exclude
+    and Irreducible.isRelPrime_iff_not_dvd. minpoly.aeval supplies the second zero and minpoly.min gives
+    the degree bound. eq_of_monic_of_dvd_of_natDegree_le finishes.
+proves: geo.vanish.minimal
+hypotheses:
+- hypothesis: The given element is algebraic over the base field.
+  used_in:
+  - s1
+- hypothesis: The polynomial is irreducible and vanishes at the given element.
+  used_in:
+  - s1
+- hypothesis: The polynomial is monic.
+  used_in:
+  - s2
+annotations:
+  quoted:
+  - Degrees add for nonzero polynomial products over a field.

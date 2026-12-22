@@ -39,10 +39,15 @@ theorem gaussian (z : ℂ) :
 theorem complexSplit (p : ℝ[X]) (hp : 1 < p.natDegree) :
     (p.map Complex.ofRealHom).Splits ∧ ¬ Irreducible (p.map Complex.ofRealHom) := by
   have s := IsAlgClosed.splits (p.map Complex.ofRealHom)
+  have d := natDegree_map (p := p) Complex.ofRealHom
+  have nz : p.map Complex.ofRealHom ≠ 0 := by intro h; rw [h,natDegree_zero] at d; omega
+  obtain ⟨a,ha⟩ := s.exists_eval_eq_zero (by rw [degree_eq_natDegree nz,d]; exact_mod_cast (by omega : p.natDegree ≠ 0))
+  obtain ⟨q,hq⟩ := dvd_iff_isRoot.mpr (show IsRoot (p.map Complex.ofRealHom) a from ha)
+  have nq := right_ne_zero_of_mul (hq ▸ nz)
+  rw [hq,natDegree_mul (X_sub_C_ne_zero a) nq,natDegree_X_sub_C] at d
   refine ⟨s,fun h => ?_⟩
-  have d := s.natDegree_eq_one_of_irreducible h
-  rw [natDegree_map] at d
-  omega
+  exact (h.isUnit_or_isUnit hq).elim
+    (not_isUnit_of_natDegree_pos _ (by simp)) (not_isUnit_of_natDegree_pos _ (by omega))
 
 private theorem quadratic (p : ℝ[X]) (d : p.natDegree = 2) (pos : ∀ t, 0 < p.eval t) :
     Irreducible p := by

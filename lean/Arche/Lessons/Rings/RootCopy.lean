@@ -71,10 +71,28 @@ theorem countableFailure :
   rw [he] at hq
   contradiction
 
+private theorem leastFactor (p : F[X]) (hp : 0 < p.natDegree) :
+    ∃ f : F[X], Irreducible f ∧ f ∣ p := by
+  let P (n : ℕ) := ∃ f : F[X], f ∣ p ∧ f.natDegree = n ∧ 0 < n
+  have ex : ∃ n, P n := ⟨_,p,dvd_refl p,rfl,hp⟩
+  obtain ⟨f,fd,deg,pos⟩ := Nat.find_spec ex
+  have fp : 0 < f.natDegree := deg.symm ▸ pos
+  refine ⟨f,⟨not_isUnit_of_natDegree_pos f fp,?_⟩,fd⟩
+  intro u v e
+  have nz : u*v ≠ 0 := by rw [← e]; intro h; simp [h] at fp
+  have zeroUnit (t : F[X]) (nt : t ≠ 0) (ht : t.natDegree = 0) : IsUnit t :=
+    isUnit_iff_degree_eq_zero.mpr (by rw [degree_eq_natDegree nt,ht];rfl)
+  by_cases hu : u.natDegree = 0
+  · exact Or.inl (zeroUnit _ (left_ne_zero_of_mul nz) hu)
+  have low := Nat.find_min' ex (m := u.natDegree)
+    ⟨u,dvd_trans (show u ∣ f from ⟨v,e⟩) fd,rfl,Nat.pos_of_ne_zero hu⟩
+  rw [e,natDegree_mul (left_ne_zero_of_mul nz) (right_ne_zero_of_mul nz)] at deg
+  exact Or.inr (zeroUnit v (right_ne_zero_of_mul nz) (by omega))
+
 theorem explicitRoot (p : F[X]) (hp : 0 < p.natDegree) :
     ∃ (T : Type u) (_ : Field (F ⊕ T)) (j : F →+* (F ⊕ T)) (a : F ⊕ T),
       (∀ r : F, j r = Sum.inl r) ∧ Function.Injective j ∧ (p.map j).eval a = 0 := by
-  obtain ⟨f,_,hf,div⟩ := exists_monic_irreducible_factor p (not_isUnit_of_natDegree_pos p hp)
+  obtain ⟨f,hf,div⟩ := leastFactor p hp
   let : Fact (Irreducible f) := ⟨hf⟩
   let i := AdjoinRoot.of f
   let := (unpack i).field

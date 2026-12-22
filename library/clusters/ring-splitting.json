@@ -56,7 +56,7 @@
     },
     {
       "id": "ring.splitting.common",
-      "gist": "Two polynomials over a field, not both zero, are relatively prime exactly when no field extension contains a root of both."
+      "gist": "Two polynomials over a field are relatively prime exactly when no field extension contains a root of both."
     },
     {
       "id": "ring.splitting.complex",
@@ -92,7 +92,7 @@
     },
     {
       "id": "ring.splitting.rename",
-      "gist": "Give one fresh name to each element outside the embedded field. The renamed field then contains the original scalars with their original operations."
+      "gist": "A field containing an embedded copy of the scalars can be renamed to contain the original scalars with their operations unchanged."
     },
     {
       "id": "ring.splitting.root",
@@ -108,17 +108,25 @@
     },
     {
       "id": "x.ring.splitting.quotient",
-      "gist": "Compute the value at the variable class by tracing each term through the quotient map."
+      "gist": "Evaluate the coefficient image of a polynomial at the variable class modulo its own ideal."
+    },
+    {
+      "id": "ring.splitting.names",
+      "gist": "Renaming the variable class modulo $X^2+X+1$ over the two-element field gives a root $k$ with $k^2=1+k$ and $k(1+k)=1$."
+    },
+    {
+      "id": "ring.splitting.rounds",
+      "gist": "Adjoining the real cube root of two leaves a quadratic that splits after adjoining the product of that root with a primitive cube root of unity."
     }
   ],
   "inventory": {
-    "proof": 19,
-    "statement": 19,
-    "explanation": 2,
-    "definition": 3,
-    "witness": 5,
-    "refuted-claim": 5,
+    "statement": 21,
     "solution": 3,
+    "explanation": 2,
+    "witness": 5,
+    "proof": 22,
+    "refuted-claim": 5,
+    "definition": 3,
     "problem": 3
   },
   "blueprint": "library/evidence/ring-splitting.md"

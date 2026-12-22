@@ -3,11 +3,11 @@ kind: problem
 cluster: ring-splitting
 status: draft
 title: Evaluating a polynomial modulo its own ideal
-gist: Compute the value at the variable class by tracing each term through the quotient map.
-body: Let $F$ be a field [[ring.witt.field]], $f=\sum_{j=0}^{n}a_jX^j\in F[X]$ irreducible [[fld.choices.generator]]
-  and $I=(f)$. Let $i$ take $a\in F$ to $a+I$ in the quotient [[ring.quotient.ring]]. Apply $i$ to the
-  coefficients of $f$ as in [[ring.content.maps]]. Prove directly that the resulting polynomial $f^i$
-  vanishes at $X+I$.
+gist: Evaluate the coefficient image of a polynomial at the variable class modulo its own ideal.
+body: Let $F$ be a field [[ring.witt.field]], $f=\sum_{j=0}^{n}a_jX^j\in F[X]$ irreducible [[ring.content.criteria]]
+  and $I=(f)$. Let $\iota$ take $a\in F$ to $a+I$ in the quotient [[ring.quotient.ring]]. Apply $\iota$
+  to the coefficients of $f$ as in [[ring.content.maps]]. Prove directly that the resulting polynomial
+  $f^{\iota}$ vanishes at $X+I$.
 source:
   path: library/evidence/root-extensions.md
   original: true
@@ -18,9 +18,9 @@ requires:
 - atom: ring.witt.field
   capability: read
   reason: Identify the coefficient ring of the given polynomial.
-- atom: fld.choices.generator
+- atom: ring.content.criteria
   capability: read
-  reason: Use an irreducible modulus as in the field construction.
+  reason: Specify the irreducible modulus used for this field quotient.
 - atom: ring.quotient.ring
   capability: read
   reason: Use coset arithmetic for the variable class.

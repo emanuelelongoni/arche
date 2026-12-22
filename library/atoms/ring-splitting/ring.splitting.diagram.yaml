@@ -3,14 +3,14 @@ kind: explanation
 cluster: ring-splitting
 status: draft
 title: The two copies of the coefficient field
-gist: The quotient contains the classes of the constants. The renamed field contains the constants themselves
-  and one new symbol for every other class.
+gist: Renaming the classes of the constants by their old names and each other class by a fresh symbol
+  gives a field containing the original scalars.
 body: |-
-  In the quotient construction [[ring.splitting.quotient]] write $E=F[X]/(f)$ for an irreducible $f$ and $i(c)=[c]$. The two rows below show what the bijection of [[ring.splitting.rename]] does.
+  In the quotient construction [[ring.splitting.quotient]] write $E=F[X]/(f)$ for an irreducible $f$ and $\iota(c)=[c]$. Let $K$ consist of one new symbol $k_z$ for each class $z$ outside $\iota(F)$. The two rows below show what the bijection of [[ring.splitting.rename]] does.
   $$\begin{array}{ccc}
    E & \xrightarrow{\ h\ } & F\cup K\\
    \cup && \cup\\
-   i(F)&\xrightarrow{\ i^{-1}\ }&F
+   \iota(F)&\xrightarrow{\ \iota^{-1}\ }&F
   \end{array}$$
   The top row sends the root $[X]$ to $h([X])$. If this class was already $[c]$, its new name is $c$. Otherwise its new name is $k_{[X]}$. For example, modulo $X-3$ over $\mathbb Q$ the two classes $[X]$ and $[3]$ agree. There the root already has its original name $3$.
 source:

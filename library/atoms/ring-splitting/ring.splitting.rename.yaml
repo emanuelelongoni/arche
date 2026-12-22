@@ -3,12 +3,12 @@ kind: statement
 cluster: ring-splitting
 status: draft
 title: Renaming an embedded field without moving its scalars
-gist: Give one fresh name to each element outside the embedded field. The renamed field then contains
-  the original scalars with their original operations.
+gist: A field containing an embedded copy of the scalars can be renamed to contain the original scalars
+  with their operations unchanged.
 body: |-
-  Let $i:F\to E$ be an embedding of fields [[fld.choices.embedding]]. Take a disjoint copy $K$ of $E\setminus i(F)$ with one new symbol $k_z$ for each such $z$. On $S=F\cup K$ there is a field structure [[ring.witt.field]] for which
-  $$h:E\to S,\qquad h(i(c))=c,\qquad h(z)=k_z\quad(z\notin i(F))$$
-  is an isomorphism, a bijection preserving the field operations. Thus $F$ is a subfield [[fld.tower.extension]] of $S$. For $p\in F[X]$, write $p^i$ for its coefficient image [[ring.content.maps]]. Then $p(h(z))=h(p^i(z))$ for every $z\in E$, using the original coefficients in $S$.
+  Let $\iota:F\to E$ be an embedding of fields [[fld.choices.embedding]]. Take a disjoint copy $K$ of $E\setminus \iota(F)$ with one new symbol $k_z$ for each such $z$. On $S=F\cup K$ there is a field structure [[ring.witt.field]] for which
+  $$h:E\to S,\qquad h(\iota(c))=c,\qquad h(z)=k_z\quad(z\notin \iota(F))$$
+  is an isomorphism, a bijection preserving the field operations. Thus $F$ is a subfield [[fld.tower.extension]] of $S$. For $p\in F[X]$, write $p^{\iota}$ for its coefficient image [[ring.content.maps]]. Then $p(h(z))=h(p^{\iota}(z))$ for every $z\in E$, using the original coefficients in $S$.
 source:
   path: library/evidence/root-extensions.md
   original: true

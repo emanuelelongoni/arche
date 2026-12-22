@@ -8,17 +8,17 @@ gist: The inverse on the embedded field and the fresh names on its complement fi
 body: |-
   *The idea*
 
-  Before choosing any new names, the whole of $i(F)$ has already been assigned its names. Only the complement can fill the unused places. Matching the two whole sets by size can fail to respect this assignment, as in [[ring.splitting.false-union]].
+  Before choosing any new names, the whole of $\iota(F)$ has already been assigned its names. Only the complement can fill the unused places. Matching the two whole sets by size can fail to respect this assignment, as in [[ring.splitting.false-union]].
 
   *The argument*
 
-  *Step 1.* The displayed map $h$ is a bijection. The embedding [[fld.choices.embedding]] is injective, so each element of $i(F)$ has a unique original name $c$. The remaining elements correspond bijectively to the symbols $k_z$. These assignments have disjoint domains and disjoint images and together exhaust both sets. When $i(F)=E$, no fresh names are needed.
+  *Step 1.* The displayed map $h$ is a bijection. To make the fresh symbols, choose $t$ outside $\bigcup\bigcup F$. This is possible because no set contains everything. For each $z\in E\setminus \iota(F)$ put $k_z=(z,t)$. With ordered pairs represented as $\{\{z\},\{z,t\}\}$, membership of such a pair in $F$ would put $t$ in $\bigcup\bigcup F$. The symbols are therefore disjoint from $F$, and distinct $z$ give distinct symbols without any appeal to the axiom of choice. The embedding [[fld.choices.embedding]] is injective, so each element of $\iota(F)$ has a unique original name $c$. The remaining elements correspond bijectively to the symbols $k_z$. These assignments have disjoint domains and disjoint images and together exhaust both sets. When $\iota(F)=E$, no fresh names are needed.
 
   *Step 2.* The transported field contains $F$ as a subfield. Transport the ring by [[ring.splitting.transport]]. Commutativity is preserved, $h(0)\ne h(1)$ by injectivity, and a nonzero $h(z)$ has inverse $h(z^{-1})$. These are the field laws [[ring.witt.field]]. For $a,b\in F$,
-  $$a+b=h(i(a)+i(b))=h(i(a+b)),\qquad ab=h(i(a)i(b))=h(i(ab)).$$
+  $$a+b=h(\iota(a)+\iota(b))=h(\iota(a+b)),\qquad ab=h(\iota(a)\iota(b))=h(\iota(ab)).$$
   The right sides are exactly the original sum and product. The same holds for $0,1$, so [[fld.tower.extension]] applies.
 
-  *Step 3.* Evaluation over the renamed field uses the original coefficients. Apply [[ring.splitting.transport]] to $p^i$ and $z$. Every coefficient $i(c)$ becomes $h(i(c))=c$, so the resulting identity is $p(h(z))=h(p^i(z))$. In particular a root in the copy gives a root over the original scalars. $\blacksquare$
+  *Step 3.* Evaluation over the renamed field uses the original coefficients. Apply [[ring.splitting.transport]] to $p^{\iota}$ and $z$. Every coefficient $\iota(c)$ becomes $h(\iota(c))=c$, so the resulting identity is $p(h(z))=h(p^{\iota}(z))$. In particular a root in the copy gives a root over the original scalars. $\blacksquare$
 source:
   path: library/evidence/root-extensions.md
   original: true
@@ -63,13 +63,14 @@ lean:
   declaration: Arche.RootCopy.rename
   scope: Uses a disjoint sum F ⊕ (E minus the image), with Sum.inl the original-coefficient inclusion.
     Equiv.ofInjective and sumCompl supply the bijection. Equiv.field transports the field and map_map
-    with eval_map_apply proves the evaluation identity.
+    with eval_map_apply proves the evaluation identity. Tags make the copies disjoint in Lean, so the
+    set-theoretic coding of the tags is unnecessary there.
 proves: ring.splitting.rename
 hypotheses:
 - hypothesis: The two rings are fields.
   used_in:
   - s2
-- hypothesis: The map i is an injective unital field map.
+- hypothesis: The map ι is an injective unital field map.
   used_in:
   - s1
   - s2

@@ -8,13 +8,13 @@ gist: Adding a point to the rational numbers leaves the total cardinality unchan
 body: |-
   *The example*
 
-  Take $F=E=\mathbb Q$, let $i$ be the identity and let $K=\{\star\}$ consist of one fresh symbol. The proposed map would have to fix every rational.
+  Take $F=E=\mathbb Q$, let $\iota$ be the identity and let $K=\{\star\}$ consist of one fresh symbol. The proposed map would have to fix every rational.
 
   *The argument*
 
   *Step 1.* Both sets are countably infinite. We quote countable infinitude of $\mathbb Q$ and its preservation on adjoining one point. Concretely, in an enumeration $q_0,q_1,\ldots$ one can put $\star$ first and shift each $q_j$ one place. Thus a bijection of the underlying sets exists.
 
-  *Step 2.* No bijection can fix the rational numbers and reach the new point. The identity is an embedding [[fld.choices.embedding]]. If $h(i(q))=q$ then $h(q)=q$ for every input. Hence $\star$ has no preimage. This disproves the extension claim despite equality of the two cardinalities. $\blacksquare$
+  *Step 2.* No bijection can fix the rational numbers and reach the new point. The identity is an embedding [[fld.choices.embedding]]. If $h(\iota(q))=q$ then $h(q)=q$ for every input. Hence $\star$ has no preimage. This disproves the extension claim despite equality of the two cardinalities. $\blacksquare$
 source:
   path: library/evidence/root-extensions.md
   original: true
@@ -38,8 +38,7 @@ steps:
 - id: s2
   title: Respect the prescribed values
   output: No bijection can fix the rational numbers and reach the new point.
-  after:
-  - s1
+  after: []
 lean:
   path: lean/Arche/Lessons/Rings/RootCopy.lean
   declaration: Arche.RootCopy.countableFailure

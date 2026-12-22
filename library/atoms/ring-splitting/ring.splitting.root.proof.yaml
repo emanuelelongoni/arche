@@ -3,8 +3,8 @@ kind: proof
 cluster: ring-splitting
 status: draft
 title: Imposing one irreducible relation
-gist: Taking a quotient by an irreducible factor creates a root. Renaming the embedded scalars makes it
-  a root over the original field.
+gist: Adjoining a root of a least positive-degree divisor and renaming the embedded scalars gives a root
+  over the original field.
 body: |-
   *The idea*
 
@@ -12,12 +12,14 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There is an irreducible factor $f$ of $p$. A positive degree excludes zero and excludes units by [[ring.content.units]]. We quote existence of an irreducible factor of a nonzero nonunit polynomial over a field. Write $p=fg$.
+  *Step 1.* There is an irreducible factor $f$ of $p$. A positive degree excludes zero and excludes units by [[ring.content.units]]. Among the positive-degree divisors of $p$ choose one, $f$, of least degree. There is at least one choice because $p$ divides itself. If $f=uv$ with neither factor a unit, both factors would have positive degree. The product degree law [[ring.content.polynomials]] would then give
+  $$0<\deg u<\deg f.$$
+  But $u$ also divides $p$, contrary to minimality. Thus $f$ is irreducible [[ring.content.criteria]], and we can write $p=fg$.
 
-  *Step 2.* The image of $p$ vanishes at the variable class in $E=F[X]/(f)$. Let $i(c)=[c]$ and $z=[X]$. The quotient theorem [[ring.splitting.quotient]] gives a field, an embedding, and $p^i(z)=[p]$. As $p=fg$ belongs to $(f)$ by [[ring.factors.associates]], this class is zero.
+  *Step 2.* The image of $p$ vanishes at the variable class in $E=F[X]/(f)$. Let $\iota(c)=[c]$ and $z=[X]$. The quotient theorem [[ring.splitting.quotient]] gives a field, an embedding, and $p^{\iota}(z)=[p]$. As $p=fg$ belongs to $(f)$ by [[ring.factors.associates]], this class is zero.
 
-  *Step 3.* The field $L$ containing $F$ has a root $a$ of $p$. Apply [[ring.splitting.rename]] to $i:F\to E$, writing $L$ for the resulting field and $h:E\to L$ for the renaming. With $a=h(z)$ the computation is
-  $$p(a)=p(h(z))=h(p^i(z))=h(0)=0.$$
+  *Step 3.* The field $L$ containing $F$ has a root $a$ of $p$. Apply [[ring.splitting.rename]] to $\iota:F\to E$, writing $L$ for the resulting field and $h:E\to L$ for the renaming. With $a=h(z)$ the computation is
+  $$p(a)=p(h(z))=h(p^{\iota}(z))=h(0)=0.$$
   Thus the same polynomial over the original field has the required root [[ring.reduction.root]]. $\blacksquare$
 source:
   path: library/evidence/root-extensions.md
@@ -41,6 +43,12 @@ requires:
 - atom: ring.reduction.root
   capability: apply
   reason: Conclude from the zero value in the enlarged field.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Bound the degree of a proper nonunit factor strictly below the chosen degree.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Conclude irreducibility by ruling out a factorisation into two nonunits.
 parts:
 - id: idea
   title: The idea
@@ -64,8 +72,9 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/RootCopy.lean
   declaration: Arche.RootCopy.explicitRoot
-  scope: Uses exists_monic_irreducible_factor, quotient and rename. The carrier is F ⊕ T with T the complement
-    names and the embedding agrees with Sum.inl on every coefficient. The final zero test uses AdjoinRoot.mk_eq_zero.
+  scope: Uses leastFactor (Nat.find on positive degrees, natDegree_mul and the unit criterion), quotient
+    and rename. The carrier is F ⊕ T with T the complement names and the embedding agrees with Sum.inl
+    on every coefficient. The final zero test uses AdjoinRoot.mk_eq_zero.
 proves: ring.splitting.root
 hypotheses:
 - hypothesis: The coefficient ring is a field.
@@ -83,4 +92,4 @@ techniques:
   - s3
 annotations:
   quoted:
-  - Every nonzero nonunit polynomial over a field has an irreducible factor.
+  - Degrees add for products of nonzero polynomials over a field.

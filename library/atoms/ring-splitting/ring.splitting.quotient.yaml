@@ -6,11 +6,11 @@ title: The variable becomes a root in a field quotient
 gist: Modulo an irreducible polynomial the constants embed and substitution of the variable class is the
   quotient projection.
 body: |-
-  Let $F$ be a field [[ring.witt.field]], $f\in F[X]$ irreducible [[fld.choices.generator]], and $I=(f)$ the ideal of multiples [[ring.factors.associates]]. The ideal is maximal [[ring.maximal.definition]] and the quotient ring [[ring.quotient.ring]] $E=F[X]/I$ is a field. Write $[p]=p+I$. The map $i:F\to E$, $c\mapsto[c]$, is an embedding [[fld.choices.embedding]].
+  Let $F$ be a field [[ring.witt.field]], $f\in F[X]$ irreducible [[ring.content.criteria]], and $I=(f)$ the ideal of multiples [[ring.factors.associates]]. The ideal is maximal [[ring.maximal.definition]] and the quotient ring [[ring.quotient.ring]] $E=F[X]/I$ is a field. Write $[p]=p+I$. The map $\iota:F\to E$, $c\mapsto[c]$, is an embedding [[fld.choices.embedding]].
 
-  For every $p\in F[X]$ let $p^i$ mean the result of applying $i$ to its coefficients [[ring.content.maps]]. Then
-  $$p^i([X])=[p],\qquad f^i([X])=[f]=0.$$
-  In particular $[X]$ is a root [[ring.reduction.root]] of $f^i$.
+  For every $p\in F[X]$ let $p^{\iota}$ mean the result of applying $\iota$ to its coefficients [[ring.content.maps]]. Then
+  $$p^{\iota}([X])=[p],\qquad f^{\iota}([X])=[f]=0.$$
+  In particular $[X]$ is a root [[ring.reduction.root]] of $f^{\iota}$.
 source:
   path: library/evidence/root-extensions.md
   original: true
@@ -21,9 +21,9 @@ requires:
 - atom: ring.witt.field
   capability: read
   reason: Specify the scalars used for polynomial division.
-- atom: fld.choices.generator
+- atom: ring.content.criteria
   capability: read
-  reason: Interpret irreducibility over a field by polynomial factors.
+  reason: Use irreducibility to test the generators of ideals containing the modulus.
 - atom: ring.factors.associates
   capability: read
   reason: Read membership in the ideal as being a multiple of f.

@@ -3,12 +3,11 @@ kind: proof
 cluster: ring-splitting
 status: draft
 title: A common divisor becomes visible at a root
-gist: A combination equal to $1$ excludes a common zero. In a field splitting both inputs, a common nonunit
-  divisor would supply such a zero.
+gist: A Bézout identity excludes common roots, while a common nonunit divisor supplies one in an extension.
 body: |-
   *The idea*
 
-  Looking for roots only in the coefficient field can miss a whole common quadratic. Passing to a field where both polynomials split removes that difficulty. In the other direction an identity with value $1$ remains valid however far the field is enlarged.
+  Looking for roots only in the coefficient field can miss a whole common quadratic. A common factor of positive degree already supplies a common root once we adjoin a root of that factor. In the other direction an identity with value $1$ remains valid however far the field is enlarged.
 
   *The argument*
 
@@ -16,7 +15,11 @@ body: |-
   $$1=u(a)f(a)+v(a)g(a)=0.$$
   This contradicts the field law $1\ne0$ [[ring.witt.field]].
 
-  *Step 2.* If no extension supplies a common root, every common divisor is a unit. Let $t$ divide both inputs. Since at least one is nonzero, so is $t$. Choose a common extension splitting all nonconstant inputs by [[ring.splitting.family]]. A nonzero constant is already a scalar times an empty product. Thus $t$ divides a nonzero split polynomial there. We quote the fact that a divisor of a nonzero split polynomial over a field also splits. If $t$ were a nonunit, it would have positive degree by [[ring.content.units]] and keep that degree under the embedding [[fld.choices.embedding]]. Its splitting [[fld.choices.splitting]] would supply a root $a$. Writing $f=tu$, $g=tv$ by [[ring.factors.associates]] gives $f(a)=t(a)u(a)=0$ and $g(a)=t(a)v(a)=0$, contrary to the assumption. Thus the pair is relatively prime. $\blacksquare$
+  *Step 2.* If no extension supplies a common root, every common divisor is a unit. Let $t$ divide both inputs. If $t=0$ then both inputs are zero, so $0\in F$ is a common root. In fact the pair of zero polynomials also has the nonunit common divisor $X$ [[ring.content.units]], as the equivalence predicts.
+
+  For $t\ne0$, suppose $t$ is a nonunit. Its degree is positive by [[ring.content.units]], so [[ring.splitting.root]] gives a root $a$ of $t$ in some extension. By divisibility [[ring.factors.associates]] write $f=tb$ and $g=tc$. Substitution gives
+  $$f(a)=t(a)b(a)=0,\qquad g(a)=t(a)c(a)=0.$$
+  This would be a common root, so every common divisor must be a unit. $\blacksquare$
 source:
   path: library/evidence/root-extensions.md
   original: true
@@ -30,21 +33,15 @@ requires:
 - atom: ring.witt.field
   capability: apply
   reason: Exclude equality of zero and the identity after substitution.
-- atom: ring.splitting.family
-  capability: apply
-  reason: Put the inputs in a single field where their nonconstant factors split.
 - atom: ring.content.units
   capability: apply
   reason: Turn noninvertibility of a nonzero polynomial into positive degree.
-- atom: fld.choices.embedding
-  capability: apply
-  reason: Preserve positive degree when coefficients are included.
-- atom: fld.choices.splitting
-  capability: apply
-  reason: Obtain a root from a positive-degree product of linear factors.
 - atom: ring.factors.associates
   capability: apply
   reason: Transfer a root of the common divisor to both multiples.
+- atom: ring.splitting.root
+  capability: apply
+  reason: Adjoin one root of the nonconstant common divisor without needing either input to split.
 parts:
 - id: idea
   title: The idea
@@ -56,23 +53,20 @@ steps:
   output: Relative primality rules out a common root in every extension.
   after: []
 - id: s2
-  title: Split the common divisor
+  title: Adjoin a root of the common divisor
   output: If no extension supplies a common root, every common divisor is a unit.
   after: []
 lean:
   path: lean/Arche/Lessons/Rings/SplitTower.lean
   declaration: Arche.RootCopy.common
-  scope: Uses IsRelPrime.isCoprime and evaluation of the identity in exclude. In the converse splitFamily
-    and Splits.of_dvd apply to a nonzero input. Uses isUnit_map and Splits.exists_eval_eq_zero on the
-    common divisor. Shared quantifies over fields in the base universe, and exclude works in any universe.
+  scope: Uses IsRelPrime.isCoprime and evaluation of the identity in exclude. In the converse zero_dvd_iff
+    handles a zero divisor of both inputs, and root gives a root of a positive-degree common divisor.
+    Shared quantifies over fields in the base universe, and exclude works in any universe.
 proves: ring.splitting.common
 hypotheses:
 - hypothesis: The inputs are over a field.
   used_in:
   - s1
-  - s2
-- hypothesis: At least one input is nonzero.
-  used_in:
   - s2
 - hypothesis: The inputs are relatively prime in the forward direction.
   used_in:
@@ -82,5 +76,5 @@ hypotheses:
   - s2
 annotations:
   quoted:
-  - Bézout identity for relatively prime polynomials over a field, preservation of addition and multiplication
-    by substitution, and splitting of divisors of nonzero split polynomials.
+  - Bézout identity for relatively prime polynomials over a field and preservation of sums and products
+    by substitution.

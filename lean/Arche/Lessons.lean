@@ -373,4 +373,5 @@ import Arche.Lessons.Cosets.CardinalIndices
 import Arche.Lessons.Rings.Axioms
 import Arche.Lessons.Rings.FormalSeries
 import Arche.Lessons.Rings.FiniteDichotomy
+import Arche.Lessons.Rings.IntegerDivisibility
 import Arche.Lessons.Rings.CommonFactors

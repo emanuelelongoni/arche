@@ -1,0 +1,57 @@
+id: ring.split.false-no-idempotents-local.witness
+kind: witness
+cluster: ring-splitting
+status: draft
+title: The integers have two idempotents and are not local
+gist: The integers have no zero divisors, which leaves only two idempotents, while 3 and its complement −2
+  are both nonunits.
+body: |-
+  *The example*
+
+  Take the ring $\mathbb Z$. It is commutative and $1\ne0$.
+
+  *The argument*
+
+  *Step 1.* The only idempotents of $\mathbb Z$ are $0$ and $1$. If $e^2=e$ then $e(1-e)=0$. A product of two nonzero integers is not zero, because $\mathbb Z$ is an integral domain [[ring.forced.domain]]. So $e=0$ or $e=1$.
+
+  *Step 2.* $\mathbb Z$ is not local. The only units of $\mathbb Z$ are $1$ and $-1$. Hence neither $3$ nor $1-3=-2$ is a unit, and $\mathbb Z$ fails the complement test of [[ring.local.criteria]]. $\blacksquare$
+
+  *Remarks*
+
+  The proof for finite rings [[ring.split.finite-local.proof]] looks for an idempotent among the powers of an element. The powers $3,9,27,\ldots$ grow without repeating, so the search finds nothing. The integers cannot be split into two nonzero rings, and still they are not local.
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Conclude from a zero product that an idempotent or its complement vanishes.
+- atom: ring.local.criteria
+  capability: apply
+  reason: Refute locality with one integer such that neither it nor its complement is a unit.
+- atom: ring.split.finite-local.proof
+  capability: read
+  reason: Find the step that needs the powers of an element to repeat.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Two idempotents
+  output: The only idempotents of $\mathbb Z$ are $0$ and $1$.
+- id: s2
+  title: Not local
+  output: $\mathbb Z$ is not local.
+refutes: ring.split.false-no-idempotents-local
+lean:
+  path: lean/Arche/Lessons/Rings/SplittingFinite.lean
+  declaration: Arche.RingSplitting.FiniteFamily.integers
+  scope: >-
+    The integers have only the idempotents 0 and 1 by the zero-product
+    property. The complement criterion fails at 3 because neither 3
+    nor 1 - 3 = -2 is a unit.

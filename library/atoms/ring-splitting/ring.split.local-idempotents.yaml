@@ -1,0 +1,28 @@
+id: ring.split.local-idempotents
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Idempotents in a product of local rings
+gist: A local ring has two idempotents, so counting idempotents counts the factors in a product of local rings.
+body: |-
+  (a) In a local ring [[ring.local]] the elements $0$ and $1$ are different, and they are the only idempotents [[ring.split.notation]].
+
+  (b) Let $n\ge0$ and let $A_1,\ldots,A_n$ be local rings. The idempotents of $A_1\times\cdots\times A_n$ are the tuples in which every entry is $0$ or $1$. There are exactly $2^n$ of them.
+
+  The rings need not be finite. For $n=0$ the product is the zero ring [[ring.split.direct-sum]], whose single element is idempotent, in agreement with $2^0=1$.
+
+  For example, $\mathbb Z/12\cong\mathbb Z/4\times\mathbb Z/3$ has two local factors, and its idempotents are the four classes $0,1,4,9$.
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.local
+  capability: read
+  reason: A local ring is commutative and has a maximal ideal, so it is not the zero ring.
+- atom: ring.split.notation
+  capability: read
+  reason: Read idempotence as the equation that each entry has to satisfy.
+- atom: ring.split.direct-sum
+  capability: read
+  reason: Multiply tuples entry by entry, and read the product of no rings as the zero ring.

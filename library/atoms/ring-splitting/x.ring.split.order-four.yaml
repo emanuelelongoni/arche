@@ -1,0 +1,39 @@
+id: x.ring.split.order-four
+kind: problem
+cluster: ring-splitting
+status: draft
+title: Rings with four elements
+gist: Classify the rings with identity on four elements, and test which of them are local.
+body: |-
+  Rings here have an identity [[ring.divisors.ring]], and commutativity of multiplication is not assumed.
+
+  (a) Find all rings with exactly four elements, up to isomorphism. Show that your list is complete and that no two rings on it are isomorphic.
+
+  (b) Which of them are local rings [[ring.local]]?
+
+  (c) Which of them are isomorphic to a product of two nonzero rings?
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Read which laws may be used, and that commutativity of multiplication is not among them.
+- atom: ring.local
+  capability: read
+  reason: Part (b) asks for commutative rings with exactly one maximal ideal.
+- atom: ring.divisors.pairs
+  capability: read
+  reason: Part (c) asks about the ring of pairs.
+exercises:
+- atom: ring.split.finite-local
+  capability: apply
+- atom: ring.split.product
+  capability: apply
+- atom: ring.quotient.linear
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

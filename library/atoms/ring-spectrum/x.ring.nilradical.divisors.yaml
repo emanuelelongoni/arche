@@ -1,0 +1,33 @@
+id: x.ring.nilradical.divisors
+kind: problem
+cluster: ring-spectrum
+status: draft
+title: Covering zero divisors by primes
+gist: Determine the role of zero in representing the zero divisors by a union of prime ideals.
+body: Let $R$ be a nonzero commutative ring with identity. Write $D$ for its zero divisors [[ring.divisors.roman]],
+  with $0$ excluded. Is $D$ always a union of prime ideals [[ring.spec.prime]]? Prove that $D\cup\{0\}$ is such
+  a union and describe the union for a domain [[ring.forced.domain]].
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 24
+  last: 24
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Exclude zero when forming the first set.
+- atom: ring.spec.prime
+  capability: read
+  reason: Read a union of prime ideals as a set of elements.
+- atom: ring.forced.domain
+  capability: read
+  reason: Interpret the final case with no nonzero zero divisors.
+exercises:
+- atom: ring.spec.separation
+  capability: apply
+- atom: ring.divisors.roman
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

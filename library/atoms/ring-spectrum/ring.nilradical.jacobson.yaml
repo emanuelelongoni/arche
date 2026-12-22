@@ -1,0 +1,22 @@
+id: ring.nilradical.jacobson
+kind: statement
+cluster: ring-spectrum
+status: draft
+title: The nilradical lies in the Jacobson radical
+gist: Every element common to all primes belongs to every maximal ideal.
+body: |-
+  For every commutative ring $R$ with identity,
+  $$\operatorname{Nil}(R)\subseteq J(R).$$
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 13
+  last: 13
+references: []
+requires:
+- atom: ring.nilradical
+  capability: read
+  reason: Read the smaller ideal as an intersection over primes.
+- atom: ring.jacobson
+  capability: read
+  reason: Read the larger ideal as an intersection over maximal ideals.

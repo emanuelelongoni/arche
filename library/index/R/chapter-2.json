@@ -1896,9 +1896,10 @@
         59
       ],
       "about": "Multiplicative set: contains 1 and is closed under multiplication; {1} is one.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Multiplicative set: contains 1 and is closed under multiplication; {1} is one."
+      "status": "exact",
+      "atoms": [
+        "ring.spec.multiplicative"
+      ]
     },
     {
       "ticket": 445,
@@ -1909,9 +1910,11 @@
         60
       ],
       "about": "An ideal maximal among those missing a multiplicative set is prime, because two failing factors would multiply into both the set and the ideal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An ideal maximal among those missing a multiplicative set is prime, because two failing factors would multiply into both the set and the ideal."
+      "status": "exact",
+      "atoms": [
+        "ring.spec.separation",
+        "ring.spec.separation.proof"
+      ]
     },
     {
       "ticket": 445,
@@ -1922,11 +1925,16 @@
         60
       ],
       "about": "Every maximal separating ideal for a multiplicative set is a prime ideal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Every maximal separating ideal for a multiplicative set is a prime ideal.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.separation",
+        "ring.spec.separation.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.spec.separation.proof"
+        ]
       }
     },
     {
@@ -1938,9 +1946,11 @@
         60
       ],
       "about": "One construction gives maximal ideals for X = {1} and prime ideals for any multiplicative X.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "One construction gives maximal ideals for X = {1} and prime ideals for any multiplicative X."
+      "status": "exact",
+      "atoms": [
+        "ring.spec.two-uses",
+        "ring.spec.separation"
+      ]
     },
     {
       "ticket": 445,
@@ -1951,9 +1961,10 @@
         60
       ],
       "about": "The radical attached to a class of ideals: the intersection of its members.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The radical attached to a class of ideals: the intersection of its members."
+      "status": "exact",
+      "atoms": [
+        "ring.radical.family"
+      ]
     },
     {
       "ticket": 445,
@@ -1964,12 +1975,13 @@
         60
       ],
       "about": "The nilradical as intersection of all primes, the Jacobson radical as intersection of all maximal ideals, and the inclusion of the first in the second.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.spec.radical",
-        "ring.spec.nil"
-      ],
-      "gap": "Elements lying in every prime are described; neither radical is defined as an ideal, and the Jacobson radical does not occur."
+        "ring.nilradical",
+        "ring.jacobson",
+        "ring.nilradical.jacobson",
+        "ring.nilradical.jacobson.proof"
+      ]
     },
     {
       "ticket": 445,
@@ -1980,12 +1992,18 @@
         61
       ],
       "about": "A non-nilpotent element is missed by some prime, found by separating {0} from its powers.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A non-nilpotent element is missed by some prime, found by separating {0} from its powers.",
+      "status": "exact",
+      "atoms": [
+        "ring.spec.radical",
+        "ring.spec.radical.proof",
+        "ring.spec.separation"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The separating family is printed with M in place of X, the set of powers of a."
+        "fault": "misprint",
+        "note": "The separating family is printed with M in place of X, the set of powers of a.",
+        "corrected": [
+          "ring.spec.radical.proof"
+        ]
       }
     },
     {
@@ -2000,10 +2018,16 @@
       "status": "exact",
       "atoms": [
         "ring.spec.radical",
-        "ring.spec.powers"
+        "ring.spec.radical.proof",
+        "ring.spec.powers",
+        "ring.nilradical"
       ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.spec.radical.proof"
+        ],
+        "note": "Writes Nil(R) for the intersection of primes and uses X throughout for the powers."
       }
     },
     {
@@ -2015,13 +2039,17 @@
         61
       ],
       "about": "The quotient by the nilradical has no nonzero nilpotent.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.nilradical.quotient",
+        "ring.nilradical.quotient.proof",
         "ring.spec.nil"
       ],
-      "gap": "Reduced rings are defined; that R modulo its nilradical is reduced is missing.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.nilradical.quotient.proof"
+        ]
       }
     },
     {
@@ -2435,20 +2463,36 @@
         64
       ],
       "about": "A unit plus a nilpotent element is a unit.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A unit plus a nilpotent element is a unit.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.nilradical.sum",
+        "x.ring.nilradical.sum.solution",
+        "ring.nilradical.false-sum",
+        "ring.nilradical.false-sum.witness",
+        "ring.nilradical.sum",
+        "ring.nilradical.sum.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Stated for any ring, but the answer uses prime ideals of a commutative ring and the claim is false without commutativity: in the 2 by 2 matrices the unit with rows (0,1),(1,0) plus the nilpotent with rows (0,-1),(0,0) has a zero row. It holds in commutative rings, and more generally when the two elements commute. Also, \"avoids every prime, so is a unit\" uses that a nonunit lies in a maximal ideal."
+        "fault": "false",
+        "note": "Stated for any ring, but the answer uses prime ideals of a commutative ring and the claim is false without commutativity: in the 2 by 2 matrices the unit with rows (0,1),(1,0) plus the nilpotent with rows (0,-1),(0,0) has a zero row. It holds in commutative rings, and more generally when the two elements commute. Also, \"avoids every prime, so is a unit\" uses that a nonunit lies in a maximal ideal.",
+        "corrected": [
+          "x.ring.nilradical.sum",
+          "x.ring.nilradical.sum.solution",
+          "ring.nilradical.false-sum.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           64,
           64
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.nilradical.sum.solution",
+          "ring.nilradical.sum.proof"
+        ],
+        "note": "Prime avoidance in the commutative case. A prime above a hypothetical nonunit comes from separating its principal ideal from the identity. Adds the commuting-pair proof and matrix obstruction."
       }
     },
     {
@@ -2540,17 +2584,24 @@
         66
       ],
       "about": "Directly, without prime ideals: the nilpotent elements of a commutative ring form an ideal.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.nilradical.ideal",
+        "x.ring.nilradical.ideal.solution",
         "tech.expand-a-power-of-a-sum-of-commuting-nilpotents",
-        "ring.spec.radical"
+        "ring.nilradical.ideal",
+        "ring.nilradical.ideal.proof"
       ],
-      "gap": "The technique is described for endomorphisms of groups; the statement for ring elements, proved by the binomial formula, is missing.",
       "print": {
-        "fault": "reported",
-        "note": "The binomial coefficient is printed with top n; it must be 2n."
+        "fault": "misprint",
+        "note": "The binomial coefficient is printed with top n; it must be 2n.",
+        "corrected": [
+          "x.ring.nilradical.ideal",
+          "x.ring.nilradical.ideal.solution"
+        ],
+        "where": "answer"
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           65,
@@ -2558,9 +2609,10 @@
         ],
         "compare": "same",
         "atoms": [
-          "tech.expand-a-power-of-a-sum-of-commuting-nilpotents",
-          "ring.spec.radical"
-        ]
+          "x.ring.nilradical.ideal.solution",
+          "ring.nilradical.ideal.proof"
+        ],
+        "note": "Uses the corrected binomial coefficient with top 2n and supplies the ideal closure details."
       }
     },
     {
@@ -3376,20 +3428,36 @@
         72
       ],
       "about": "The zero divisors of a ring form, with 0, a union of prime ideals.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The zero divisors of a ring form, with 0, a union of prime ideals.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.nilradical.divisors",
+        "x.ring.nilradical.divisors.solution",
+        "ring.nilradical.false-union",
+        "ring.nilradical.false-union.witness",
+        "ring.nilradical.divisors",
+        "ring.nilradical.divisors.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "With the convention of this book a zero divisor is nonzero, so the set of zero divisors contains no ideal. The correct claim, for a nonzero commutative ring, is that the zero divisors together with 0 are a union of prime ideals. For a domain the union is the single prime {0}. The answer also switches between z and a."
+        "fault": "false",
+        "note": "With the convention of this book a zero divisor is nonzero, so the set of zero divisors contains no ideal. The correct claim, for a nonzero commutative ring, is that the zero divisors together with 0 are a union of prime ideals. For a domain the union is the single prime {0}. The answer also switches between z and a.",
+        "corrected": [
+          "x.ring.nilradical.divisors",
+          "x.ring.nilradical.divisors.solution",
+          "ring.nilradical.false-union.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           72,
           72
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.nilradical.divisors.solution",
+          "ring.nilradical.divisors.proof"
+        ],
+        "note": "Uses z throughout in place of the change to a and includes zero. X excludes zero and consists of the regular elements. The union ranges over all primes contained in the corrected set."
       }
     }
   ]

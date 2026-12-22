@@ -1,0 +1,20 @@
+id: ring.radical.family
+kind: definition
+cluster: ring-spectrum
+status: draft
+title: The radical of a family of ideals
+gist: The radical of a family consists of the elements common to all its ideals.
+body: |-
+  For a family $\mathcal C$ of two-sided ideals [[ring.split.ideals]] in a ring $R$, its radical here means
+  $$\bigcap_{I\in\mathcal C} I=\{a\in R: a\in I\text{ for every }I\in\mathcal C\}.$$
+  Every member contains $0$ and is closed under subtraction and multiplication on either side by ring elements, so these conditions hold throughout the intersection. For an empty family every element satisfies the membership condition, giving $R$. For instance, the radical of $\{(2),(3)\}$ in $\mathbb Z$ is $(6)$ because the common multiples of $2$ and $3$ are exactly the multiples of $6$.
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 17
+  last: 17
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Read the closure requirements inherited simultaneously from the whole family.

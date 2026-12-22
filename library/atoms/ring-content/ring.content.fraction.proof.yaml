@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* The finite product $y$ of those powers has exactly the exponents of $x$. Discard classes with $e_p=0$ and call the remaining set of representatives $B$. Each prime is nonzero, so $y=\prod_{p\in B}p^{e_p}$ is defined and nonzero. By [[ring.content.laws]], a prime class represented by $p$ contributes $e_p$ and every other class contributes $0$ to its count. A missing class has count zero in both $x$ and $y$.
 
-  *Step 3.* The product gives a reduced expansion after multiplication by a base unit. By [[ring.content.associates]] equal counts give $x=yu$ with $u$ a unit in $R$. Commuting $u$ to the front gives exactly the desired expansion. $\blacksquare$
+  *Step 3.* The product gives a reduced expansion after multiplication by a base unit. By [[ring.content.associates]] equal counts give $x=yu$ with $u$ a unit in $R$. We can also read off $u$ directly. With the same representatives write $a=s\prod p^{m_p(a)}$ and $b=t\prod p^{m_p(b)}$ by [[ring.content.unique]]. Dividing gives $x=(s/t)y$, so $u=s/t$ by cancellation. Both $s$ and $t$ are units of $R$, hence so is their quotient. $\blacksquare$
 source:
   path: library/evidence/fraction-content.md
   original: true

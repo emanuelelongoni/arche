@@ -684,12 +684,12 @@
         "ring.content.fraction"
       ],
       "proof": {
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "ring.content.fraction.proof"
         ]
       },
-      "note": "F_R becomes K. Use B and p for indexed p_i, x for a/b and v_p(x) for f_i−g_i. The unit u absorbs the quotient of the two outside units."
+      "note": "F_R becomes K. Use B and p for indexed p_i, x for a/b and v_p(x) for f_i−g_i. Equal counts give the unit by the integrality test. Dividing the two outside units also identifies it directly."
     },
     {
       "ticket": 464,
@@ -716,12 +716,12 @@
         ]
       },
       "proof": {
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "ring.content.expansion.proof"
         ]
       },
-      "note": "B,D replace indexed bases p_i,q_i. Write u,w for the two units. Use counts after clearing negative powers, comparing the finite images of both lists in the associate classes."
+      "note": "B,D replace indexed bases p_i,q_i. Write u,w for the two units. Reading each signed count on both sides matches the classes without moving negative powers across the equality."
     },
     {
       "ticket": 464,
@@ -815,7 +815,7 @@
         ]
       },
       "proof": {
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "ring.content.homogeneity.proof"
         ]
@@ -845,7 +845,7 @@
       "print": {
         "fault": "incomplete",
         "where": "proof",
-        "note": "The denominator test requires reduced fractions: 2/2 has a nonunit denominator and no negative count. The other direction uses nonnegative counts of every base coefficient.",
+        "note": "The direction from coefficients in R to contents in R needs the nonnegative counts of every nonzero coefficient. In the converse, a coefficient outside R has a negative count, as one sees by choosing a reduced name.",
         "corrected": [
           "ring.content.integral",
           "ring.content.membership.proof"
@@ -873,11 +873,11 @@
           "ring.content.primitive-part.proof"
         ]
       },
-      "note": "Keep f,α,g. For nonzero f, divide by α then scale the content set. For f=0 the equivalence as an existence statement holds only with α=0, but no choice of primitive part is distinguished.",
+      "note": "Keep f,α,g. For nonzero f, divide by α then scale the content set. For f=0 take g=1 when α=0. The converse follows by scaling, including at zero.",
       "print": {
         "fault": "incomplete",
         "where": "proof",
-        "note": "The inference from α in α c(g) to 1 in c(g) requires α ≠ 0. For α=0 and g=0 the premise holds and the conclusion fails. Keep the nonzero condition for extracting a primitive part.",
+        "note": "Inferring 1 in c(g) from α in α c(g) requires α ≠ 0. For α=0 and g=0 the premise holds and the conclusion fails. At zero choose the primitive witness 1 separately.",
         "corrected": [
           "ring.content.primitive-part",
           "ring.content.fractional"

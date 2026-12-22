@@ -19,12 +19,15 @@ body: |-
 
   *Step 2.* The integer polynomial $84+735X+10X^2$ is the primitive factor. Multiplying the three coefficients by $350/3$ gives $84,735,10$ in order, establishing the displayed factorisation. For a direct check,
   $$4\cdot84+735-107\cdot10=1.$$
-  Thus [[ring.divisibility.coprime]] gives relative primality, so the positive content is $1$ by [[ring.content.gcd]]. $\blacksquare$
+  Thus [[ring.divisibility.coprime]] gives relative primality, so the positive content is $1$ by [[ring.content.gcd]]. The primitive factorisation therefore confirms $3/350\in c(f)$ by [[ring.content.primitive-part]], where $f$ is the given polynomial. $\blacksquare$
 source:
   path: library/evidence/fraction-content.md
   original: true
 references: []
 requires:
+- atom: ring.content.primitive-part
+  capability: apply
+  reason: Check the chosen rational content against the primitive integer factorisation.
 - atom: ring.content.exponent
   capability: apply
   reason: Subtract denominator counts in each reduced rational coefficient.
@@ -64,5 +67,5 @@ lean:
   path: lean/Arche/Lessons/Rings/ContentExamples.lean
   declaration: Arche.ContentExamples.rationalExample
   scope: All three signed expansions, the scalar, minima at every natural index via Nat.factorization, polynomial
-    equality and primitive factor by a coefficient combination giving 1.
+    equality and primitive factor by a coefficient combination giving 1. rationalContent uses extractAll on that factorisation to certify membership in the fractional content set.
 proves: ring.content.rational-example

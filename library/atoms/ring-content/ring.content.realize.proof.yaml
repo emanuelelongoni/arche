@@ -15,7 +15,9 @@ body: |-
 
   *Step 2.* Both products realise their prescribed values. For each $p\in B$ take the minimum $m_p$ and maximum $M_p$ of its counts. They exist as integers because the family is finite, nonempty and contains no zero. Form
   $$g=\prod_{p\in B}p^{m_p},\qquad l=\prod_{p\in B}p^{M_p}.$$
-  Both products are nonzero. By [[ring.content.laws]], each class reads just its own chosen exponent and every omitted class reads zero. This includes the empty base, giving $g=l=1$. $\blacksquare$
+  Both products are nonzero. For $q\in B$, [[ring.content.laws]] gives
+  $$v_q(g)=\sum_{p\in B}m_p v_q(p)=m_q,\qquad v_q(l)=\sum_{p\in B}M_p v_q(p)=M_q.$$
+  Only $p=q$ contributes, since the representatives are pairwise nonassociate. For a class outside $B$ every summand vanishes, giving the required zero counts. This includes the empty base, giving $g=l=1$. $\blacksquare$
 source:
   path: library/evidence/fraction-content.md
   original: true

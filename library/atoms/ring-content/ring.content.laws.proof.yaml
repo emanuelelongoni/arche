@@ -14,7 +14,7 @@ body: |-
   *Step 1.* Exponents add on nonzero products. Write $x=a/b$, $y=c/d$. By [[ring.forced.arithmetic]], $xy=ac/(bd)$. Unique factorisation [[ring.content.unique]] adds counts in each product. The arbitrary-name formula [[ring.content.reduced]] now gives
   $$v_p(xy)=m_p(a)+m_p(c)-m_p(b)-m_p(d)=v_p(x)+v_p(y).$$
 
-  *Step 2.* The identity has exponent zero and a prime contributes exactly to its own class. The list for $1$ is empty and that for $q$ contains only $q$. Counting by [[ring.content.exponent]] gives $v_p(1)=0$ and $v_p(q)=1$ precisely in the class of $p$, with value $0$ outside it.
+  *Step 2.* Every base unit has exponent zero and a prime contributes exactly to its own class. Use the names $u/1$ and $q/1$ by [[ring.content.reduced]]. Both $u$ and $1$ have empty lists, while the list for $q$ contains only $q$. Counting by [[ring.content.exponent]] gives $v_p(u)=v_p(1)=0$ and $v_p(q)=1$ precisely in the class of $p$, with value $0$ outside it.
 
   *Step 3.* Division subtracts exponents and integer powers multiply them. Apply the product law to $(x/y)y=x$ to get $v_p(x/y)=v_p(x)-v_p(y)$. Repetition gives $v_p(x^k)=kv_p(x)$ for positive $k$. The identity handles $k=0$, and $x^{-m}=1/x^m$ gives $-mv_p(x)$ for $m>0$. $\blacksquare$
 source:
@@ -30,7 +30,7 @@ requires:
   reason: Compute multiplicities in both base products.
 - atom: ring.content.reduced
   capability: apply
-  reason: Use an unreduced representation of the product.
+  reason: Read the product from an unreduced name and use denominator $1$ for units and primes.
 - atom: ring.content.exponent
   capability: apply
   reason: Read the counts for a unit and a single prime.
@@ -45,7 +45,7 @@ steps:
   output: Exponents add on nonzero products.
 - id: s2
   title: Count the short lists
-  output: The identity has exponent zero and a prime contributes exactly to its own class.
+  output: Every base unit has exponent zero and a prime contributes exactly to its own class.
 - id: s3
   title: Divide and take powers
   output: Division subtracts exponents and integer powers multiply them.
@@ -68,5 +68,5 @@ lean:
   path: lean/Arche/Lessons/Rings/FractionContent.lean
   declaration: Arche.FractionContent.laws
   scope: Products by multiplication of names, quotients by the product law, powers by natural induction and
-    inversion, and counts of 1 and any prime at a normalized index.
+    inversion, and counts of all units and any prime at a normalized index.
 proves: ring.content.laws

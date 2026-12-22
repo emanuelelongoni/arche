@@ -366,10 +366,21 @@ theorem membership (f : K[X]) :
     obtain ⟨a,ha⟩ := existsContent R f
     exact one a ha (h a ha)
 
-theorem primitivePart (f : K[X]) (hf : f ≠ 0) (a : K) :
+theorem primitivePart (f : K[X]) (a : K) :
     a ∈ contents R f ↔ ∃ g : K[X], f = C a * g ∧ 1 ∈ contents R g ∧ over R g := by
   constructor
   · intro h
+    by_cases hf : f = 0
+    · subst f
+      rw [contentZero] at h
+      have ha : a = 0 := h
+      have hp : (1 : K) ∈ contents R (1 : K[X]) := by
+        refine Or.inr ⟨one_ne_zero,fun p => ⟨?_,⟨0,by simp,by simp⟩⟩⟩
+        intro i hi
+        by_cases h0 : i = 0
+        · simp [h0]
+        · simp [coeff_one,h0] at hi
+      exact ⟨1,by simp [ha],hp,(membership R 1).2 hp⟩
     have ha : a ≠ 0 := by
       rcases h with h|h
       · exact (hf h.1).elim
@@ -426,7 +437,7 @@ theorem divides (r : R) (f : R[X]) :
       rw [h0]
       exact dvd_zero _
     obtain ⟨a,ha⟩ := existsContent R (f.map j)
-    obtain ⟨g,hg,_,ho⟩ := (primitivePart R _ hz a).mp ha
+    obtain ⟨g,hg,_,ho⟩ := (primitivePart R _ a).mp ha
     obtain ⟨b,hb⟩ := h a ha
     rw [C_dvd_iff_dvd_coeff]
     intro i
@@ -496,15 +507,19 @@ theorem samePrime :
     normalize_eq_normalize_iff_associated.mpr assoc]
   simp
 
-theorem extract (f : K[X]) (hf : f ≠ 0) (a : K) :
+theorem extractAll (f : K[X]) (a : K) :
     a ∈ contents R f ↔ ∃ g : R[X], f = C a * g.map j ∧ g.IsPrimitive := by
-  rw [primitivePart R f hf]
+  rw [primitivePart R f]
   constructor
   · rintro ⟨g,hg,hp,ho⟩
     obtain ⟨q,rfl⟩ := (mem_lifts (f := j) g).mp ((lifts_iff_coeff_lifts g).mpr ho)
     exact ⟨q,hg,(primitiveOver q).mp hp⟩
   · rintro ⟨g,hg,hp⟩
     exact ⟨_,hg,(primitiveOver (K := K) g).mpr hp,mapOver g⟩
+
+theorem extract (f : K[X]) (_hf : f ≠ 0) (a : K) :
+    a ∈ contents R f ↔ ∃ g : R[X], f = C a * g.map j ∧ g.IsPrimitive :=
+  extractAll f a
 
 theorem contentClass (R : Type*) [CommRing R] [IsDomain R] [UniqueFactorizationMonoid R]
     [NormalizationMonoid R] [DecidableEq R] [Algebra R K] [IsFractionRing R K] (f : K[X]) :
@@ -516,8 +531,11 @@ theorem contentClass (R : Type*) [CommRing R] [IsDomain R] [UniqueFactorizationM
 theorem laws (p : R) {x y : K} (hx : x ≠ 0) (hy : y ≠ 0) :
     v p (x*y) = v p x + v p y ∧ v p (x/y) = v p x - v p y ∧
     (∀ n : ℤ, v p (x^n) = n * v p x) ∧ v p (1 : K) = 0 ∧
+    (∀ u : Rˣ, v p (j u) = 0) ∧
     ∀ q : R, Prime q → v p (j q) = if normalize q = p then 1 else 0 := by
-  refine ⟨vMul p hx hy,vDiv p hx hy,vPow p hx,vOne p,fun q hq => ?_⟩
+  refine ⟨vMul p hx hy,vDiv p hx hy,vPow p hx,vOne p,?_,fun q hq => ?_⟩
+  · intro u
+    simp [vEmbed,normalizedFactors_of_isUnit u.isUnit]
   rw [vEmbed,normalizedFactors_irreducible hq.irreducible,Multiset.count_singleton]
   split <;> simp_all [eq_comm]
 

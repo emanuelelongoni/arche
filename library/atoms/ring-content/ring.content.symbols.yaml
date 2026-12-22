@@ -6,9 +6,12 @@ title: Notation for ring constructions and divisibility
 gist: The symbols for common divisors, common multiples, gcds and lcms denote sets. Fraction fields have two
   standard names.
 body: |-
-  For a nonempty finite list in a domain [[ring.forced.domain]], write $\operatorname{cd}$ for all common divisors and $\operatorname{cm}$ for all common multiples, using divisibility [[ring.content.criteria]]. Write $\gcd$ for those common divisors divisible by every common divisor, and $\operatorname{lcm}$ for those common multiples dividing every common multiple. Whenever nonempty these sets of extrema are associate classes [[ring.factors.associates]], since two extrema divide one another and mutual divisibility preserves the defining tests. Use
+  For a nonempty finite list in a domain [[ring.forced.domain]], use the following quoted conventions. Write $\operatorname{cd}$ for all common divisors and $\operatorname{cm}$ for all common multiples, using divisibility [[ring.content.criteria]]. Write $\gcd$ for those common divisors divisible by every common divisor, and $\operatorname{lcm}$ for those common multiples dividing every common multiple. Whenever nonempty these sets of extrema are associate classes [[ring.factors.associates]], since two extrema divide one another and mutual divisibility preserves the defining tests. Use
   $$\operatorname{lcm}(a,b\mid ab)=\{\ell\in\operatorname{lcm}(a,b):\ell\mid ab\}.$$
-  For $2,3$ in the integers both $6$ and $-6$ qualify, since a multiple of $2$ and $3$ contains both prime factors and both signs divide $6$.
+  This set is just $\operatorname{lcm}(a,b)$ because $ab$ is itself a common multiple. To restrict **before** taking least elements, put
+  $$B=\{m\in\operatorname{cm}(a,b):m\mid ab\},\qquad
+  \mathrm{l}[\operatorname{cm}(a,b\mid ab)]=\{m\in B:\forall n\in B,\ m\mid n\}.$$
+  For a quoted example take the subring of $\mathbb Z[X]$ whose linear coefficient is even. For $2,2X$ the restricted set $B$ consists of $\pm4X$, both least in $B$. Neither divides the common multiple $2X^3$, since the quotient would be $\pm X^2/2$. Any unrestricted lcm would have to belong to $B$, so none exists.
 
   For a domain $R$, $F_R=\operatorname{Fract}(R)$ denotes its field of fractions [[ring.forced.arithmetic]]. For a ring $R$ [[ring.divisors.ring]], $U_0=R^\times\cup\{0\}$ adjoins zero to its units. The direct product $R\oplus S$ of two rings consists of pairs with coordinatewise operations. In a commutative ring [[ring.commutative]], $\mathcal J(R)$ denotes the Jacobson radical, the intersection of maximal ideals, and $\operatorname{nil}(R)$ the nilradical, the set of nilpotents [[ring.spec.radical]].
 source:

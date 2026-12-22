@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Equal exponents give a unit multiplier. By [[ring.content.laws]], $v_p(x/y)=v_p(y/x)=0$ for each prime. Thus [[ring.content.integral]] puts both ratios in $R$. Their product is $1$, so $u=x/y$ is a unit of $R$ and $x=yu$.
 
-  *Step 2.* A base unit leaves all exponents unchanged. The unit has no prime factors by [[ring.content.exponent]]. Thus [[ring.content.laws]] gives $v_p(yu)=v_p(y)+0=v_p(y)$ at every prime. $\blacksquare$
+  *Step 2.* A base unit leaves all exponents unchanged. By [[ring.content.laws]] the exponent of $u$ is $0$, giving $v_p(yu)=v_p(y)+0=v_p(y)$ at every prime. $\blacksquare$
 source:
   path: library/evidence/fraction-content.md
   original: true
@@ -25,9 +25,6 @@ requires:
 - atom: ring.content.integral
   capability: apply
   reason: Test both ratios for base membership.
-- atom: ring.content.exponent
-  capability: apply
-  reason: Assign zero multiplicity to a unit.
 parts:
 - id: idea
   title: The idea

@@ -37,6 +37,10 @@ steps:
   after:
   - s1
 hypotheses:
+- hypothesis: The coefficient ring is the integers.
+  used_in:
+  - s1
+  - s2
 - hypothesis: The given coefficients are the integers $30,-10,70$.
   used_in:
   - s1
@@ -44,5 +48,5 @@ lean:
   path: lean/Arche/Lessons/Rings/ContentExamples.lean
   declaration: Arche.ContentExamples.integerExample
   scope: Coefficient factorisation, primitivity by the linear coefficient and positive content by scaling,
-    plus all exponent minima.
+    plus all exponent minima. integerContent also certifies membership in the fractional content set.
 proves: ring.content.integer-example

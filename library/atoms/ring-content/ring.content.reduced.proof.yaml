@@ -11,10 +11,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There is a relatively prime name $a/b$ with both entries nonzero. A nonzero fraction has nonzero numerator and denominator [[ring.forced.arithmetic]]. By [[ring.content.unique]] and [[ring.content.ufd]], cancel the smaller count of each common prime from both, absorbing changes of representatives into the units. This keeps the fraction unchanged. The remaining lists share no prime class, so a common nonunit divisor would supply an impossible shared prime.
+  *Step 1.* There is a relatively prime name $a/b$ with both entries nonzero. Write the nonzero fraction as $A/B$ with both entries nonzero by [[ring.forced.arithmetic]]. Choose one prime $p$ in each class occurring in the two entries. By [[ring.content.unique]] and [[ring.content.ufd]] we may write
+  $$A=u\prod_p p^{\alpha_p},\qquad B=w\prod_p p^{\beta_p}.$$
+  Indeed, replacing an associate of $p$ by $p$ leaves a unit factor, which multiplies the outside unit $u$ or $w$. Divide both entries by $D=\prod_p p^{\min(\alpha_p,\beta_p)}$. The resulting $a=A/D$ and $b=B/D$ belong to the base ring and $a/b=A/B$. The remaining lists share no prime class, so a common nonunit divisor would supply an impossible shared prime.
 
-  *Step 2.* Every other pair is $(am,bm)$ with $m
-  e0$. By [[ring.forced.pairs]], $c/d=a/b$ gives $cb=ad$. Every prime factor of $b$, with its full multiplicity, must occur in $d$ because none occurs in $a$ and the lists agree by [[ring.content.unique]]. Thus $d=bm$ with $m\ne0$, and $cb=amb$ gives $c=am$ by multiplying by $b^{-1}$ in the field [[ring.forced.arithmetic]].
+  *Step 2.* Every other pair is $(am,bm)$ with $m\ne0$. For another name $c/d=a/b$, we have $c\ne0$ since the fraction is nonzero. Cross multiplication [[ring.forced.pairs]] gives $cb=ad$. Every prime factor of $b$, with its full multiplicity, must occur in $d$ because none occurs in $a$ and the lists agree by [[ring.content.unique]]. Thus $d=bm$ with $m\ne0$, and $cb=amb$ gives $c=am$ by multiplying by $b^{-1}$ in the field [[ring.forced.arithmetic]].
 
   *Step 3.* The scale leaves every exponent unchanged. Multiplying nonzero elements concatenates their prime lists by [[ring.content.unique]]. Thus the count in [[ring.content.exponent]] satisfies
   $$m_p(c)-m_p(d)=(m_p(a)+m_p(m))-(m_p(b)+m_p(m))=m_p(a)-m_p(b).$$
@@ -51,14 +52,14 @@ steps:
 - id: s2
   title: Compare a second pair
   output: |-
-    Every other pair is $(am,bm)$ with $m
-    e0$.
+    Every other pair is $(am,bm)$ with $m\ne0$.
   after:
   - s1
 - id: s3
   title: Subtract the counts
   output: The scale leaves every exponent unchanged.
   after:
+  - s1
   - s2
 hypotheses:
 - hypothesis: The base ring is a unique factorisation domain.
@@ -69,6 +70,8 @@ hypotheses:
 - hypothesis: The fraction is nonzero.
   used_in:
   - s1
+  - s2
+  - s3
 - hypothesis: The second name represents the same fraction with nonzero denominator.
   used_in:
   - s2

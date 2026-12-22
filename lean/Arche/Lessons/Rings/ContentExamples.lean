@@ -1,4 +1,5 @@
 import Mathlib
+import Arche.Lessons.Rings.FractionContent
 
 set_option autoImplicit false
 
@@ -151,7 +152,7 @@ theorem integerExample :
   · have h := congrArg (fun z : ℤ × ℤ × ℤ × ℤ => z.2.2.2) t
     split_ifs at * <;> exact h
 
-theorem rationalExample :
+theorem rationalCalculation :
     ratPoly = C (3/350 : ℚ) * ratPart.map (algebraMap ℤ ℚ) ∧ ratPart.IsPrimitive ∧
     ratPart.content = 1 ∧
     (18/25 : ℚ) = 2 * 3^2 * 5^(-2 : ℤ) ∧
@@ -176,6 +177,28 @@ theorem rationalExample :
     split_ifs <;> norm_num [hasMinimum, min_def]
   · have h := congrArg (fun z : ℤ × ℤ × ℤ × ℤ => z.2.2.2) t
     split_ifs at * <;> exact h
+
+theorem rationalContent : (3/350 : ℚ) ∈ Arche.FractionContent.contents ℤ ratPoly :=
+  (Arche.FractionContent.extractAll ratPoly _).mpr
+    ⟨ratPart,rationalCalculation.1,rationalCalculation.2.1⟩
+
+theorem rationalExample :
+    (3/350 : ℚ) ∈ Arche.FractionContent.contents ℤ ratPoly ∧
+    ratPoly = C (3/350 : ℚ) * ratPart.map (algebraMap ℤ ℚ) ∧ ratPart.IsPrimitive ∧
+    ratPart.content = 1 ∧
+    (18/25 : ℚ) = 2 * 3^2 * 5^(-2 : ℤ) ∧
+    (63/10 : ℚ) = 2^(-1 : ℤ) * 3^2 * 5^(-1 : ℤ) * 7 ∧
+    (3/35 : ℚ) = 3 * 5^(-1 : ℤ) * 7^(-1 : ℤ) ∧
+    (3/350 : ℚ) = 2^(-1 : ℤ) * 3 * 5^(-2 : ℤ) * 7^(-1 : ℤ) ∧
+    (∀ p : ℕ, min (exponent (18/25) p) (min (exponent (63/10) p) (exponent (3/35) p)) =
+      exponent (3/350) p ∧ exponent (3/350) p =
+      if p = 2 then -1 else if p = 3 then 1 else if p = 5 then -2 else if p = 7 then -1 else 0) :=
+  ⟨rationalContent,rationalCalculation⟩
+
+theorem integerContent :
+    (10 : ℚ) ∈ Arche.FractionContent.contents ℤ (intPoly.map (algebraMap ℤ ℚ)) := by
+  apply (Arche.FractionContent.extractAll _ _).mpr
+  exact ⟨intPart,by rw [integerExample.1,Polynomial.map_mul,map_C]; simp,intPrimitive⟩
 
 end
 

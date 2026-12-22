@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* An extension forces nonvanishing. Write $j(a)=a/1$ for the inclusion of the domain $D$ into its fraction field $K$. If $H$ extends $f$ then $H(j(b))=f(b)$. Each $b\ne0$ gives $j(b)\cdot(1/b)=1$ by [[ring.forced.arithmetic]], so
+  *Step 1.* An extension forces nonvanishing. Write $j(a)=a/1$ for the inclusion of the domain $D$ into its fraction field $K$ from [[ring.fractions.inclusion]]. If $H$ extends $f$ then $H(j(b))=f(b)$. Each $b\ne0$ gives $j(b)\cdot(1/b)=1$ by [[ring.fractions.field]], so
   $$f(b)H(1/b)=1.$$
   Thus $f(b)$ has an inverse and cannot vanish in the field $F$.
 
@@ -25,7 +25,7 @@ body: |-
 
   *Step 4.* The prescription defines a function $H:K\to F$. Choose any name for each input and take the quotient of its two images. Every input has such a name by [[ring.forced.arithmetic]], and independence gives $H(a/b)=f(a)/f(b)$ even if a different name was chosen.
 
-  *Step 5.* The function is a unital ring map extending $f$. Since $bd\ne0$ in the domain, [[ring.forced.arithmetic]] gives legal names for a sum and product. By the laws of [[ring.forced.map]] for $f$, their outputs are
+  *Step 5.* The function is a unital ring map extending $f$. Since $bd\ne0$ in the domain, [[ring.fractions.field]] gives legal names for a sum and product. By the laws of [[ring.forced.map]] for $f$, their outputs are
   $$H(a/b+c/d)=\frac{f(a)f(d)+f(b)f(c)}{f(b)f(d)},\qquad
   H((a/b)(c/d))=\frac{f(a)f(c)}{f(b)f(d)}.$$
   These are the required sum and product since both images of denominators survive. The rule on $a/1$ returns $f(a)$ because $f(1)=1$, including for $a=0$ and $a=1$. Thus $H$ preserves both constants and satisfies $H\circ j=f$.
@@ -37,9 +37,15 @@ source:
 references:
 - arche.forced.fractions.answer
 requires:
+- atom: ring.fractions.inclusion
+  capability: apply
+  reason: Use the specified embedding in the extension equation.
+- atom: ring.fractions.field
+  capability: apply
+  reason: Compute the inverse of an embedded denominator and write names for sums and products.
 - atom: ring.forced.arithmetic
   capability: apply
-  reason: Use the inverse equation, every name, the cross products and both operations.
+  reason: Obtain at least one pair of entries for every fraction.
 - atom: ring.forced.domain
   capability: apply
   reason: Keep bd nonzero in the domain.

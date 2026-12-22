@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Equal fractions give an integer $r$ with $c=ra$ and $d=rb$. By [[ring.forced.pairs]], equality gives $ad=bc$. We quote Bézout’s identity for coprime integers, which supplies $u,v\in\mathbb Z$ with $ua+vb=1$. Put $r=uc+vd$. Then
+  *Step 1.* Equal fractions give an integer $r$ with $c=ra$ and $d=rb$. By [[ring.forced.pairs]], equality gives $ad=bc$. Since $a,b$ are coprime, [[ring.divisibility.coprime]] supplies $u,v\in\mathbb Z$ with $ua+vb=1$. Put $r=uc+vd$. Then
   $$ra=uac+vad=(ua+vb)c=c,\qquad rb=ubc+vbd=(ua+vb)d=d.$$
   Since $d\ne0$, the multiplier cannot be $0$.
 
@@ -21,6 +21,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.divisibility.coprime
+  capability: apply
+  reason: Obtain coefficients expressing $1$ as a combination of the reduced entries.
 - atom: ring.forced.pairs
   capability: apply
   reason: Extract the equality used twice in the Bézout calculation.

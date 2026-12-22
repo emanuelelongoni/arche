@@ -24,15 +24,10 @@ function atomsOf(ids: string[]): AtomIn[] {
 }
 
 function treeOf(t: (typeof trees)[number]): TreeIn {
-  const mine = inquiries().filter((q) => q.tree === t.name);
-  const members = mine.flatMap((q) => q.members);
-  const written = members.filter((m) => m.dev).length;
-  const gathered = members.filter((m) => m.gathered).length;
   return {
     name: t.name,
     title: t.title,
-    line: `${written} development${written === 1 ? "" : "s"} written${gathered ? `, ${gathered} gathered` : ""}`,
-    chapters: t.chapters ? { href: `/library/${t.name}`, label: `${t.title} by chapter` } : null,
+    chapters: t.chapters ? { href: `/library/${t.name}`, label: `${t.title} by subject` } : null,
   };
 }
 

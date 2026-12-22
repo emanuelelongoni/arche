@@ -5,6 +5,7 @@ import "../../design/tokens.css";
 import "../../design/base.css";
 import "katex/dist/katex.min.css";
 import "./globals.css";
+import "./lesson.css";
 
 const newsreader = Newsreader({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], axes: ["opsz"], variable: "--loaded-serif" });
 const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--loaded-mono" });

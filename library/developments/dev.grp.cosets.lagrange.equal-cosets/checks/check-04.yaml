@@ -15,7 +15,7 @@ choice:
   - 'If $G$ is finite, then $|S|$ divides $|G|$.'
   answer: [0, 1]
 explanation: |-
-  The first holds because $s \mapsto gs$ is a bijection from $S$ onto $gS$, with inverse $x \mapsto g^{-1} x$; the proof of the proposition never used that $H$ is a subgroup. The second holds because, for $x \in G$ and any $s \in S$, the element $x = (x s^{-1}) s$ lies in the translate $(x s^{-1}) S$.
+  The first holds because $s \mapsto gs$ is a bijection from $S$ onto $gS$, with inverse $x \mapsto g^{-1} x$; that this pairs the elements off never needed a subgroup. The second holds because, for $x \in G$ and any $s \in S$, the element $x = (x s^{-1}) s$ lies in the translate $(x s^{-1}) S$.
 
   The third and the fourth fail together in $\mathbb{Z}/4$ under addition with $S = \lbrace 0, 1, 2 \rbrace$: the translates $S$ and $1 + S = \lbrace 1, 2, 3 \rbrace$ share $1$ and $2$ and are different, and $3$ does not divide $4$. So what the subgroup conditions add is the third statement. The first two statements hold for every non-empty finite subset. Once the third holds too, the translates partition a finite $G$ into sets of size $|S|$, and the divisibility follows.
 lean:

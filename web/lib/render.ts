@@ -72,6 +72,11 @@ function refs(md: string, { onPage }: RenderOptions): string {
 /** Display conventions for atom bodies: item lists, part subheadings, run-in headings. */
 export function shape(md: string): string {
   return md
+    // Conditions that run along one line, "(i) …; (ii) …; (iii) …", go one under the other.
+    .replace(/^\((?:i|a|1)\) [^\n]*\((?:ii|b|2)\) [^\n]*$/gm, (l) => l.replace(/([;,.])\s+(?:and )?(?=\((?:[ivx]+|[b-h]|\d)\) )/g, "$1\n"))
+    // Parts of a question, each on its own line whatever the source does with them.
+    .replace(/^\*\(([a-h]|i{1,3}|iv|v|vi{0,3}|ix|x)\)\*[ \t]*\n+/gm, "($1) ")
+    .replace(/^> (?=\(\d\) )/gm, ">\n> ")
     .replace(/^\(([a-h]|i{1,3}|iv|v|vi{0,3}|ix|x)\)\s+/gm, (_, l: string) => `- <span class="pl">(${l})</span> `)
     .replace(/^\*(?!\*)([^*\n]+?)\*[ \t]*$/gm, '<div class="parthead">$1</div>')
     .replace(/^\*(?!\*)([^*\n]+?)\*(?=\s|$)/gm, '<span class="runin">$1</span>');
@@ -99,6 +104,13 @@ export function md(source: string, options: RenderOptions = {}): string {
 }
 
 export const atomBody = (body: string, options?: RenderOptions) => md(shape(body), options);
+
+/** The body of an atom under its own title: an opening in bold that is the title again is left out. */
+export function bodyUnderTitle(id: string, options?: RenderOptions): string {
+  const a = loadAtom(id);
+  const body = a?.body ?? "";
+  return atomBody(a?.title || a?.kind === "refuted-claim" ? body : body.replace(/^\s*\*\*[\s\S]+?\*\*\s*(?=\S)/, ""), options);
+}
 
 /** One paragraph's worth of Markdown, without the paragraph. */
 export const inline = (s: string, options?: RenderOptions) => md(s, options).replace(/^\s*<p>([\s\S]*)<\/p>\s*$/, "$1");

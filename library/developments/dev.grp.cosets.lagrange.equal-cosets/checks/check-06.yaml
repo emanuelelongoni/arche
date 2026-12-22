@@ -5,11 +5,11 @@ about:
 capability: reconstruct
 form: order
 question: |-
-  Let $G$ be a finite group and $H \le G$, and let $m$ be the number of left cosets of $H$. The five lines below, put in the right order, are the proof of $|G| = m \cdot |H|$ as this development has told it. Give each line its position.
+  Let $G$ be a finite group and $H \le G$. The five lines below, put in the right order, are a proof of $|G| = [G:H] \cdot |H|$. Give each line its position.
 order:
   items:
   - 'Translation $h \mapsto ah$ is a bijection from $H$ onto $aH$. So each of these fibres has exactly $|H|$ elements.'
-  - 'Since $\pi$ is onto, that image is all of $G/H$, which has $m$ elements. So $|G| = m \cdot |H|$.'
+  - 'Since $\pi$ is onto, that image is all of $G/H$, which has $[G:H]$ elements. So $|G| = [G:H] \cdot |H|$.'
   - 'Let $\pi : G \to G/H$ be the map $\pi(g) = gH$. It is onto, because every left coset is $gH$ for some $g$.'
   - 'Counting by uniform fibres, $|G|$ is $|H|$ times the number of elements of the image of $\pi$.'
   - 'By the criterion for equal cosets, $bH = aH$ exactly when $b \in aH$. So the fibre of $\pi$ over the point $aH$ is the subset $aH$ of $G$.'
@@ -17,7 +17,7 @@ order:
 explanation: |-
   The order is: name the map $\pi$; its fibres are the cosets; each fibre has $|H|$ elements; count by uniform fibres; the image is $G/H$.
 
-  Each line needs the one before it. The fibres cannot be described before the map is named. "Each of these fibres" refers to the fibres just identified as the cosets $aH$. The counting principle can be applied only once every fibre is known to have $|H|$ elements, and "that image" is the image the count has just mentioned. The first two lines are the work of sections 1 and 2, where the subgroup conditions are used. The third is section 3, which uses only that $G$ is a group. Finiteness enters in the fourth.
+  Each line needs the one before it. The fibres cannot be described before the map is named. "Each of these fibres" refers to the fibres just identified as the cosets $aH$. The counting principle can be applied only once every fibre is known to have $|H|$ elements, and "that image" is the image the count has just mentioned. That $H$ is a subgroup is needed to recognise the fibres as the cosets; that each coset has $|H|$ elements needs only that $G$ is a group; and finiteness enters with the counting.
 lean:
   path: lean/Arche/Developments/LagrangeEqualCosets/Check06.lean
   declaration: Arche.Developments.LagrangeEqualCosets.Check06.certificate

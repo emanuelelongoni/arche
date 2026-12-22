@@ -2,8 +2,9 @@ import path from "node:path";
 import { existsSync, readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { ROOT, hasAtom, listDir, loadAtom, type LeanRecord } from "./repo";
-import { atomBody, atomTitle, inline, md, shape, texText, escapeHtml } from "./render";
+import { atomBody, bodyUnderTitle, atomTitle, inline, md, shape, texText, escapeHtml } from "./render";
 import type { CheckView } from "./check";
+import { proofMap, type ProofMapSpec, type ProofMapView } from "./proofmap";
 
 export interface Development {
   id: string;
@@ -20,11 +21,18 @@ export interface Development {
 export type Block =
   | { type: "prose"; html: string }
   | { type: "atom" | "problem"; id: string; kind: string; html: string; solution?: string; lean?: LeanRecord }
+  /** An atom told in the words of the lesson. Its link opens the atom itself. */
+  | { type: "told"; id: string; kind: string; title: string; html: string }
+  /** A question to stop at, with what there is to say about it folded away. */
+  | { type: "pause"; html: string; answer: string }
+  | { type: "proofs"; view: ProofMapView }
   | { type: "missing"; what: string }
   | { type: "check"; check: CheckView };
 
 const DIR = "library/developments";
-const DIRECTIVE = /^::(atom|problem|check)\s+(\S+)\s*$/;
+const DIRECTIVE = /^::(atom|problem|check|proofs)\s+(\S+)\s*$/;
+/** `:::atom <id> | <title>` and `:::pause`, each closed by a line `:::`. */
+const FENCE = /^:::(atom|pause)(?:\s+(\S+))?(?:\s*\|\s*(.+?))?\s*$/;
 
 const g = globalThis as typeof globalThis & { __archeDevs?: Map<string, Development> };
 
@@ -39,8 +47,8 @@ export function developments(): Map<string, Development> {
     const meta = (parse(m[1]) ?? {}) as Partial<Development>;
     const id = meta.id ?? f.slice(0, -3);
     const shows = m[2].split("\n").flatMap((l) => {
-      const d = DIRECTIVE.exec(l);
-      return d && d[1] !== "check" ? [d[2]] : [];
+      const d = DIRECTIVE.exec(l) ?? FENCE.exec(l);
+      return d?.[2] && (d[1] === "atom" || d[1] === "problem") ? [d[2]] : [];
     });
     out.set(id, {
       id,
@@ -59,27 +67,102 @@ export function developments(): Map<string, Development> {
 /** The developments in which an atom is shown. */
 export const shownIn = (atom: string) => [...developments().values()].filter((d) => d.shows.includes(atom));
 
-export function blocksOf(dev: Development): Block[] {
-  const onPage = new Set(dev.shows);
-  const opts = { onPage };
+/** Notes for the margin: `[a phrase][^name]` in the text, `[^name]: the note` anywhere in the source. */
+const NOTE = /^\[\^([\w-]+)\]:\s*([\s\S]*?)(?=\n\s*\n(?! {2})|(?![\s\S]))/gm;
+const CUE = /\[((?:\$[^$]*\$|[^\]$[])+)\]\[\^([\w-]+)\]/g;
+
+const figure = (dev: string, name: string) => {
+  const file = path.join(ROOT, DIR, dev, "figures", `${name}.svg`);
+  return existsSync(file) ? readFileSync(file, "utf8").replace(/<\?xml[^>]*>\s*/, "") : null;
+};
+
+/** A renderer that sets each note beside the phrase it belongs to, and the source without the notes. */
+function notesOf(dev: Development) {
+  const notes = new Map<string, string>();
+  const source = dev.source.replace(NOTE, (_, name: string, text: string) => {
+    notes.set(name, text.replace(/^ {2}/gm, ""));
+    return "";
+  });
+  // A note stands inside a paragraph, so it may hold no block of its own.
+  const flat = (html: string) => html.replace(/<p>/g, '<span class="aside__p">').replace(/<\/p>/g, "</span>");
+  const aside = (name: string) => {
+    const text = notes.get(name);
+    if (text === undefined) return `<span class="aside">Missing note: ${escapeHtml(name)}</span>`;
+    const parts = text.split(/^!\[([\w-]+)\]\s*$/m);
+    const html = parts.map((p, i) => (i % 2 ? `<span class="aside__fig">${figure(dev.id, p) ?? `Missing figure: ${escapeHtml(p)}`}</span>` : p.trim() ? flat(md(p)) : "")).join("");
+    return `<span class="aside" role="note">${html}</span>`;
+  };
+  const render = (text: string) => {
+    const cues: string[] = [];
+    const held = text.replace(CUE, (_, phrase: string, name: string) => {
+      cues.push(`<label class="cue" for="note-${name}">${inline(phrase)}</label><input class="cue__box" type="checkbox" id="note-${name}" aria-label="Show the note">${aside(name)}`);
+      return `@@N${cues.length - 1}@@`;
+    });
+    // The stop after the phrase goes with it, or an unfolded note would leave it alone on the next line.
+    return md(held).replace(/@@N(\d+)@@([.,:;?!]*)/g, (_, i: string, stop: string) =>
+      stop ? cues[Number(i)].replace("</label><input", `<span class="cue__stop">${stop}</span></label><input`) : cues[Number(i)],
+    );
+  };
+  return { source, render };
+}
+
+export interface Section {
+  id: string;
+  html: string;
+}
+
+/** Gives each section heading an anchor, and lists them for the way through the page. */
+function sectionsIn(html: string, sections: Section[]): string {
+  return html.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, t: string) => {
+    const id = `part-${sections.length + 1}`;
+    sections.push({ id, html: t });
+    return `<h2 id="${id}">${t}</h2>`;
+  });
+}
+
+export function lessonOf(dev: Development): { blocks: Block[]; sections: Section[] } {
+  const { source, render } = notesOf(dev);
   const blocks: Block[] = [];
+  const sections: Section[] = [];
   let prose: string[] = [];
   const flush = () => {
-    if (prose.join("").trim()) blocks.push({ type: "prose", html: md(prose.join("\n"), opts) });
+    if (prose.join("").trim()) blocks.push({ type: "prose", html: sectionsIn(render(prose.join("\n")), sections) });
     prose = [];
   };
   let n = 0;
-  for (const line of dev.source.split("\n")) {
-    const d = DIRECTIVE.exec(line);
+  const lines = source.split("\n");
+  for (let i = 0; i < lines.length; i++) {
+    const f = FENCE.exec(lines[i]);
+    if (f) {
+      flush();
+      const body: string[] = [];
+      while (++i < lines.length && lines[i].trim() !== ":::") body.push(lines[i]);
+      const text = body.join("\n");
+      if (f[1] === "pause") {
+        const [ask, reply = ""] = text.split(/^\+\+\+$/m);
+        blocks.push({ type: "pause", html: render(ask), answer: render(reply) });
+        continue;
+      }
+      const a = f[2] ? loadAtom(f[2]) : null;
+      if (!a) blocks.push({ type: "missing", what: f[2] ?? "an atom without a name" });
+      else blocks.push({ type: "told", id: f[2], kind: a.kind, title: inline(f[3] ?? ""), html: render(shape(text)) });
+      continue;
+    }
+    const d = DIRECTIVE.exec(lines[i]);
     if (!d) {
-      prose.push(line);
+      prose.push(lines[i]);
       continue;
     }
     flush();
     const [, type, name] = d;
     if (type === "check") {
-      const check = loadCheck(dev.id, name, ++n, opts);
+      const check = loadCheck(dev.id, name, ++n);
       blocks.push(check ? { type: "check", check } : { type: "missing", what: `the check ${name}` });
+      continue;
+    }
+    if (type === "proofs") {
+      const file = path.join(ROOT, DIR, dev.id, "figures", `${name}.yaml`);
+      blocks.push(existsSync(file) ? { type: "proofs", view: proofMap(parse(readFileSync(file, "utf8")) as ProofMapSpec, (f) => figure(dev.id, f)) } : { type: "missing", what: `the map of proofs ${name}` });
       continue;
     }
     const a = loadAtom(name);
@@ -92,13 +175,13 @@ export function blocksOf(dev: Development): Block[] {
       type: type as "atom" | "problem",
       id: name,
       kind: a.kind,
-      html: atomBody(a.body, opts),
-      solution: sol ? atomBody(sol.body, opts) : undefined,
+      html: bodyUnderTitle(name),
+      solution: sol ? atomBody(sol.body) : undefined,
       lean: a.lean,
     });
   }
   flush();
-  return blocks;
+  return { blocks, sections };
 }
 
 interface RawCheck {
@@ -137,7 +220,7 @@ export function stepsOf(body: string): { id: string; md: string }[] {
   });
 }
 
-function loadCheck(dev: string, name: string, n: number, opts: { onPage: ReadonlySet<string> }): CheckView | null {
+function loadCheck(dev: string, name: string, n: number): CheckView | null {
   const file = path.join(ROOT, DIR, dev, "checks", `${name}.yaml`);
   if (!existsSync(file)) return null;
   let c: RawCheck;
@@ -147,7 +230,7 @@ function loadCheck(dev: string, name: string, n: number, opts: { onPage: Readonl
     console.warn(`check ${dev} ${name} could not be read:`, (e as Error).message);
     return null;
   }
-  const I = (s: string) => inline(String(s), opts);
+  const I = (s: string) => inline(String(s));
   let form = "";
   let key: CheckView["key"] | null = null;
   if (c.number) {
@@ -172,11 +255,11 @@ function loadCheck(dev: string, name: string, n: number, opts: { onPage: Readonl
     form = ch.options
       .map((o, i) => `<label class="opt"><input type="${ch.multiple ? "checkbox" : "radio"}" name="c${n}" value="${i}"><span>${I(o)}</span></label>`)
       .join("");
-    if (ch.multiple) form = `<p class="hint">Choose every one that applies.</p>${form}`;
+    if (ch.multiple && !/select all|choose (all|every)/i.test(c.question ?? "")) form = `<p class="hint">Choose every one that applies.</p>${form}`;
     key = { form: "choice", answer: [ch.answer].flat() };
   } else if (c.blanks) {
     const b = c.blanks;
-    form = `<div class="blanks">${md(b.text, opts).replace(/\{\{(\d+)\}\}/g, (whole, k: string) => {
+    form = `<div class="blanks">${md(b.text).replace(/\{\{(\d+)\}\}/g, (whole, k: string) => {
       const it = b.items[Number(k) - 1];
       return it ? select(Number(k) - 1, "choose", it.options.map(optionText), `blank ${k}`) : whole;
     })}</div>`;
@@ -191,7 +274,7 @@ function loadCheck(dev: string, name: string, n: number, opts: { onPage: Readonl
     const steps = stepsOf(loadAtom(c.locate.proof)?.body ?? "");
     form =
       `<p class="hint">Choose the step, or steps.</p>` +
-      steps.map((s) => `<div class="step" data-step="${s.id}" role="button" tabindex="0" aria-pressed="false">${md(shape(s.md), opts)}</div>`).join("");
+      steps.map((s) => `<div class="step" data-step="${s.id}" role="button" tabindex="0" aria-pressed="false">${md(shape(s.md))}</div>`).join("");
     key = { form: "locate", answer: c.locate.answer };
   } else if (c.order) {
     const o = c.order;
@@ -203,12 +286,12 @@ function loadCheck(dev: string, name: string, n: number, opts: { onPage: Readonl
   return {
     id: c.id ?? `${dev}.${name}`,
     n,
-    question: md(c.question ?? "", opts),
+    question: md(c.question ?? ""),
     form: key ? form : `<p class="hint">This check has a form the reader does not know (${escapeHtml(c.form ?? "none")}).</p>`,
     key,
-    explanation: md(c.explanation ?? "", opts),
+    explanation: md(c.explanation ?? ""),
     about: about
-      ? `<a href="${opts.onPage.has(about) ? `#${about}` : `/atom/${about}`}">${inline(atomTitle(about)).replace(/<\/?a\b[^>]*>/g, "")}</a>${step ? `, ${/^s\d+$/.test(step) ? `step ${step.slice(1)}` : escapeHtml(step)}` : ""}`
+      ? `<a href="/atom/${about}">${inline(atomTitle(about)).replace(/<\/?a\b[^>]*>/g, "")}</a>${step ? `, ${/^s\d+$/.test(step) ? `step ${step.slice(1)}` : escapeHtml(step)}` : ""}`
       : "",
     lean: c.lean?.status === "certified" ? { declaration: c.lean.declaration ?? "", scope: c.lean.scope ?? "" } : null,
   };

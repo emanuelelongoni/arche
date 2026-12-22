@@ -1,16 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { AtomBlock } from "../../../components/Atom";
-import { Check } from "../../../components/Check";
 import { GatheredAtoms } from "../../../components/Gathered";
-import { Html } from "../../../components/Html";
+import { Lesson } from "../../../components/Lesson";
 import { Header } from "../../../components/Mark";
-import { MemberLink, mapText } from "../../../components/Members";
-import { blocksOf, developments } from "../../../lib/developments";
+import { MemberLink } from "../../../components/Members";
+import { Sheet } from "../../../components/Sheet";
+import { Way } from "../../../components/Way";
+import { developments, lessonOf } from "../../../lib/developments";
 import { gathered, nextOf, placeOf, type Member } from "../../../lib/inquiries";
-import { inline, labelHtml, plainText } from "../../../lib/render";
-import { hasAtom } from "../../../lib/repo";
+import { inline, plainText } from "../../../lib/render";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -38,7 +37,8 @@ export default async function Read({ params }: Props) {
   const place = placeOf(id);
   const next = place && nextOf(place.inquiry, place.member.handle);
   const back = `/?at=${id}`;
-  const assumes = dev?.assumes.map((a) => a.atom) ?? plan!.assumes;
+  const lesson = dev && lessonOf(dev);
+  const certified = lesson?.blocks.flatMap((b) => (b.type === "check" && b.check.lean ? [b.check] : [])) ?? [];
   return (
     <>
       <Header home={back}>
@@ -54,62 +54,18 @@ export default async function Read({ params }: Props) {
           )}
         </nav>
       </Header>
-      <main className="page">
+      {lesson && <Way title={inline(dev.title)} parts={lesson.sections} />}
+      <main className="page page--lesson" id="top">
         <header className="page__head">
-          {plan && <span className="atom__kind">Gathered, not written</span>}
           <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: inline(dev?.title ?? plan!.title) }} />
-          <p className="page__lead" dangerouslySetInnerHTML={{ __html: inline(dev?.purpose ?? mapText(place!.inquiry, plan!.purpose)) }} />
-          {plan && (
-            <p className="unwritten">
-              This development is not written yet. Below are the {plan.shows.length} atoms from the library that it will be built from, each after those it needs; the text that will lead from one to the next is still to come.
-              {plan.missing > 0 && ` The plan also asks for ${plan.missing} ${plan.missing === 1 ? "atom that does" : "atoms that do"} not exist yet.`}
-            </p>
-          )}
-          <p className="draft">
-            {plan ? "The plan and the atoms are drafts, not yet accepted by the owner of the library." : dev!.status === "draft" ? "A draft, not yet accepted by the owner of the library." : `Status: ${dev!.status}.`}
-            {place && place.member.role !== "spine" && ` A ${place.member.role} of the inquiry, off its spine.`}
-          </p>
-          {assumes.length > 0 && (
-            <p className="assumes">
-              <b>It assumes</b>{" "}
-              {assumes.map((a, i) => (
-                <span key={a}>
-                  {i > 0 && "; "}
-                  {hasAtom(a) ? <Link href={`/atom/${a}`} prefetch={false} dangerouslySetInnerHTML={{ __html: labelHtml(a) }} /> : a}
-                </span>
-              ))}
-              .
-            </p>
-          )}
         </header>
         {plan && <GatheredAtoms dev={plan} />}
-        {dev && <article>
-          {blocksOf(dev).map((b, i) => {
-            if (b.type === "prose") return <Html key={i} className="prose" html={b.html} />;
-            if (b.type === "check") return <Check key={i} check={b.check} />;
-            if (b.type === "missing")
-              return (
-                <p key={i} className="draft">
-                  Something the text shows here, {b.what}, is not in the library at present.
-                </p>
-              );
-            return (
-              <AtomBlock key={i} id={b.id} kind={b.kind} html={b.html} lean={b.lean}>
-                {b.solution && (
-                  <details>
-                    <summary>Solution</summary>
-                    <Html className="atom__body" html={b.solution} />
-                  </details>
-                )}
-              </AtomBlock>
-            );
-          })}
-        </article>}
+        {lesson && <Lesson blocks={lesson.blocks} />}
         {next && (
           <nav className="onward" aria-label="Where to go from here">
             {next.spine.length > 0 && (
               <>
-                <h2>{next.spine.length > 1 ? "Next on the spine, either way" : "Next on the spine"}</h2>
+                <h2>{next.spine.length > 1 ? "Where to go next, either way" : "Where to go next"}</h2>
                 <ul className="rows">
                   {next.spine.map((m) => (
                     <Row key={m.handle} m={m} lead />
@@ -119,7 +75,7 @@ export default async function Read({ params }: Props) {
             )}
             {next.side.length > 0 && (
               <>
-                <h2>Leaving from here</h2>
+                <h2>Side paths from here</h2>
                 <ul className="rows">
                   {next.side.map((m) => (
                     <Row key={m.handle} m={m} />
@@ -127,13 +83,26 @@ export default async function Read({ params }: Props) {
                 </ul>
               </>
             )}
-            {!next.spine.length && !next.side.length && <h2>Nothing leaves from here yet</h2>}
-            <p className="draft" style={{ marginTop: 28 }}>
-              <Link href={back}>Back to the plant, at this development</Link>
-            </p>
+            {!next.spine.length && !next.side.length && <h2>This path ends here for now</h2>}
           </nav>
         )}
+        <footer className="colophon">
+          <p>{plan ? "This lesson is still to be written; its statements and proofs are drafts." : dev!.status === "draft" ? "This lesson is a draft." : `Status: ${dev!.status}.`}</p>
+          {certified.length > 0 && (
+            <details className="lean">
+              <summary>Which answers a computer has proved</summary>
+              <ul>
+                {certified.map((c) => (
+                  <li key={c.id}>
+                    <a href={`#${c.id}`}>Exercise {c.n}.</a> {c.lean!.scope} <code>{c.lean!.declaration}</code>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
+        </footer>
       </main>
+      <Sheet />
     </>
   );
 }

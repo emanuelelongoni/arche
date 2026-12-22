@@ -60,7 +60,7 @@ function sizeOf(el: HTMLElement, tall: boolean): [number, number] {
 const KIND = { need: "Needed", comparison: "A comparison, not a need" };
 
 function nameOf(scene: Scene, s: Spot): string {
-  if (s.type === "tree") return `${scene.trees[s.index].title}. ${scene.trees[s.index].line}. Press Enter to go in.`;
+  if (s.type === "tree") return `${scene.trees[s.index].title}. Press Enter to go in.`;
   if (s.type === "shelf") return `${scene.trees[s.index].chapters!.label}. Press Enter to open.`;
   if (s.type === "root") {
     const o = scene.roots[s.index];
@@ -69,7 +69,7 @@ function nameOf(scene: Scene, s: Spot): string {
   if (s.type === "canopy") return `${scene.canopies[s.index].title}. ${scene.canopies[s.index].question} Press Enter to go in.`;
   if (s.type === "dev") {
     const d = scene.devs[s.index];
-    if (d.gathered) return `${d.question} Gathered, not yet written: ${d.leaves[1] - d.leaves[0]} atoms. Press Enter to go in, and again for its page.`;
+    if (d.gathered) return `${d.question} To come. Press Enter to go in, and again for its page.`;
     return d.dev ? `${d.question} ${d.role === "spine" ? "On the spine." : "Off the spine."} Press Enter to go in, and again to read.` : `${d.handle.replaceAll("-", " ")}. Planned, not written.`;
   }
   const l = scene.leaves[s.index];
@@ -208,7 +208,7 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
           <div className="go" hidden={listed || (place.level > 1 && !chapters)}>
             {place.level === 0 && dev?.dev ? (
               <button type="button" className="btn btn--primary" onClick={(ev) => engine.current?.open(`/read/${dev.dev}`, ev.metaKey)}>
-                {dev.gathered ? "Read its atoms" : "Read this development"}
+                {dev.gathered ? "See what it is built from" : "Read this lesson"}
               </button>
             ) : inquiry ? (
               <button type="button" className="btn" onClick={(ev) => engine.current?.open(`/inquiry/${inquiry.name}`, ev.metaKey)}>

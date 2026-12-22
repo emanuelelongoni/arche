@@ -21,8 +21,6 @@ export interface Chapter {
 export interface Shelf {
   tree: string;
   title: string;
-  /** Whose order the chapters follow. */
-  order: string;
   chapters: Chapter[];
 }
 
@@ -30,7 +28,6 @@ const g = globalThis as typeof globalThis & { __archeShelves?: Map<string, Shelf
 
 export const entryName = (kind: string) => ({ result: "Result", example: "Example", remark: "Remark", exercise: "Exercise" })[kind] ?? kind;
 
-export const chapterName = (c: Chapter) => (/^\d+$/.test(c.key) ? `Chapter ${c.key}` : c.key === "F" ? "Front and back matter" : `Appendix ${c.key}`);
 
 export function shelves(): Map<string, Shelf> {
   if (g.__archeShelves) return g.__archeShelves;
@@ -45,7 +42,7 @@ export function shelves(): Map<string, Shelf> {
       const raw = JSON.parse(readText(dir, f)) as { entries: Entry[] };
       return [{ key, title: edition.chapters[key]?.title ?? key, entries: raw.entries.map((e) => ({ id: e.id, kind: e.kind, about: e.about, atoms: e.atoms.filter(hasAtom) })) }];
     });
-    out.set(t.name, { tree: t.name, title: t.title, order: t.chapters.order, chapters });
+    out.set(t.name, { tree: t.name, title: t.title, chapters });
   }
   return (g.__archeShelves = out);
 }

@@ -31,3 +31,7 @@ requires:
 - atom: ring.euclid.generator
   capability: read
   reason: Separate the principal ideal property from Euclidean division.
+relations:
+- relation: illuminates
+  target: ring.euclid.polynomials
+  reason: Both degree and two raised to the degree give Euclidean pairs in one variable. Only the latter norm is multiplicative.

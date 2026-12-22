@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The equality becomes $fq=gp$ in a unique factorisation domain. The denominators are nonzero, so [[ring.forced.pairs]] gives this equation. By [[ring.content.inheritance]] the polynomial ring itself has unique factorisation. We may therefore apply the quoted coprime divisor law there. A divisor of a product that is relatively prime to one factor divides the other.
+  *Step 1.* The equality becomes $fq=gp$ in a unique factorisation domain. The denominators are nonzero, so [[ring.forced.pairs]] gives this equation. By [[ring.content.inheritance]] the polynomial ring itself has unique factorisation. By [[ring.factors.gcd-existence]] every pair there has a gcd, so the coprime divisor law [[ring.gcd.euler]] applies. A divisor of a product that is relatively prime to one factor divides the other.
 
   *Step 2.* The numerators are associates. Since $f\mid gp$ and $f,g$ are relatively prime, $f\mid p$. Likewise $p\mid fq$ and relative primality of $p,q$ give $p\mid f$. Mutual divisibility is association [[ring.factors.associates]].
 
@@ -30,6 +30,12 @@ requires:
 - atom: ring.factors.associates
   capability: apply
   reason: Convert each pair of opposite divisibilities into association.
+- atom: ring.factors.gcd-existence
+  capability: apply
+  reason: Supply the gcd of the two scaled entries in every application.
+- atom: ring.gcd.euler
+  capability: apply
+  reason: Pass divisibility to the remaining factor.
 parts:
 - id: answer
   title: Answer
@@ -62,12 +68,8 @@ hypotheses:
   - s3
 lean:
   path: lean/Arche/Lessons/Rings/GaussTransfer.lean
-  declaration: Arche.GaussTransfer.lowest
-  scope: Explicit ContentData input from the preceding fraction-content results. Equality is expressed by the
-    cross product. Use inheritance and IsRelPrime divisibility four times, then associated_of_dvd_dvd twice.
-    Nonzero denominators are needed only to interpret the fractions.
+  declaration: Arche.GaussTransfer.Full.lowest
+  scope: FractionContent supplies every field of ContentData. Equality is expressed by the cross product. Use
+    inheritance and IsRelPrime divisibility four times, then associated_of_dvd_dvd twice. Nonzero denominators
+    are needed only to interpret the fractions.
 solves: x.ring.content.reduced-names
-annotations:
-  quoted:
-  - 'Coprime divisibility uses ring.gcd.euler with existence of gcds from ring.factors.gcd-existence, pending
-    #452 and #455.'

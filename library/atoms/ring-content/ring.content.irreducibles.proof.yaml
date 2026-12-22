@@ -15,7 +15,7 @@ body: |-
 
   *Step 1.* Nonzero constant polynomials have the required factorisations. A nonzero scalar has an irreducible list up to a unit by [[ring.content.unique]]. The list may be empty. Every listed element is prime by [[ring.content.ufd]], hence irreducible as a constant polynomial by [[ring.content.prime-constant]]. The unit remains a unit by [[ring.content.units]].
 
-  *Step 2.* Each nonconstant $f$ has a factorisation $f=ap$ with $a\in R$ nonzero and $p$ primitive of the same degree. In the fraction field [[ring.forced.arithmetic]], choose a content of $f$. The quoted content existence, base membership and primitive-part results give $a\in R$ and $p\in R[X]$. Nonzero $f$ forces $a\ne0$, so additivity of degree [[ring.content.polynomials]] gives $\deg p=\deg f$.
+  *Step 2.* Each nonconstant $f$ has a factorisation $f=ap$ with $a\in R$ nonzero and $p$ primitive of the same degree. In the fraction field [[ring.forced.arithmetic]], choose a content of $f$. The content existence [[ring.content.class]], base membership [[ring.content.membership]] and primitive-part results [[ring.content.primitive-part]] give $a\in R$ and $p\in R[X]$. Nonzero $f$ forces $a\ne0$, so additivity of degree [[ring.content.polynomials]] gives $\deg p=\deg f$.
 
   *Step 3.* The primitive factor and then the original polynomial have irreducible lists. Assume every nonzero polynomial of degree less than $\deg f$ has an irreducible list up to a unit. If $p$ is irreducible use the singleton list. Otherwise [[ring.content.primitive-degree]] gives $p=gh$ with both degrees smaller. The factors are nonzero and induction gives lists for both. Concatenating them and multiplying the outside units gives a list for $p$. Include the constant list for $a$ to obtain the asserted factorisation of $f$. $\blacksquare$
 source:
@@ -44,6 +44,15 @@ requires:
 - atom: ring.content.primitive-degree
   capability: apply
   reason: Force a reducible primitive part to split into smaller degrees.
+- atom: ring.content.class
+  capability: apply
+  reason: Choose a content and describe all possible choices by base units.
+- atom: ring.content.membership
+  capability: apply
+  reason: Use the equivalence between integral coefficients and integral contents.
+- atom: ring.content.primitive-part
+  capability: apply
+  reason: Separate the scalar from a primitive part of the same degree before induction.
 parts:
 - id: idea
   title: The idea
@@ -55,7 +64,8 @@ steps:
   output: Nonzero constant polynomials have the required factorisations.
 - id: s2
   title: Remove all constant factors
-  output: Each nonconstant $f$ has a factorisation $f=ap$ with $a\in R$ nonzero and $p$ primitive of the same degree.
+  output: Each nonconstant $f$ has a factorisation $f=ap$ with $a\in R$ nonzero and $p$ primitive of the same
+    degree.
 - id: s3
   title: Descend in degree
   output: The primitive factor and then the original polynomial have irreducible lists.
@@ -74,9 +84,9 @@ hypotheses:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/GaussTransfer.lean
-  declaration: Arche.GaussTransfer.factorization
-  scope: Explicit ContentData input from the preceding fraction-content results. Strong induction on natDegree,
-    constants by mapped base prime lists, then primitive extraction and concatenation with smaller lists.
+  declaration: Arche.GaussTransfer.Full.factorization
+  scope: FractionContent supplies every field of ContentData. Strong induction on natDegree, constants by mapped
+    base prime lists, then primitive extraction and concatenation with smaller lists.
 proves: ring.content.irreducibles
 techniques:
 - atom: tech.induct-along-a-well-ordering
@@ -84,7 +94,3 @@ techniques:
   span:
   - s1
   - s3
-annotations:
-  quoted:
-  - 'Existence, base membership and extraction cite ring.content.class, ring.content.membership and ring.content.primitive-part
-    from #464.'

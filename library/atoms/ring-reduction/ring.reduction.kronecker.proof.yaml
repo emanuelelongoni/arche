@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* It suffices to split integer polynomials of degree greater than $1$. Test whether every coefficient is zero. Otherwise multiply by the product of the finitely many positive denominators to get $f\in\mathbb Z[X]$. The inverse multiplier is a rational unit [[ring.content.units]] (quoted) and can be restored at the end. Constants join that scalar and a line is already irreducible by [[ring.content.linear]].
+  *Step 1.* It suffices to split integer polynomials of degree greater than $1$. Test whether every coefficient is zero. Otherwise multiply by the product of the finitely many positive denominators to get $f\in\mathbb Z[X]$. The inverse multiplier is a rational unit [[ring.content.units]] and can be restored at the end. Constants join that scalar and a line is already irreducible by [[ring.content.linear]].
 
   *Step 2.* The finite search finds a split exactly when the rational polynomial is reducible. For $n=\deg f>1$ put $d=\lfloor n/2\rfloor$. By [[ring.reduction.divisor-values]] a zero at any of $0,\ldots,d$ gives a factor $X-i$ immediately. Otherwise each list of signed divisors is finite. Interpolation gives at most one candidate of degree at most $d$ per tuple. It has to pass three tests.
 
@@ -81,6 +81,3 @@ techniques:
   citation: Recur on the two strictly smaller degrees.
   span:
   - s3
-annotations:
-  quoted:
-  - 'The unit classification ring.content.units is quoted pending its proof in #424.'

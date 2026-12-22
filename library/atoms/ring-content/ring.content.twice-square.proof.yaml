@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* The quadratic is reducible over the integers. Distribute to get $2(2X^2+1)=4X^2+2$. Neither $2$ nor the positive-degree factor is a unit by [[ring.content.units]]. This gives a proper split of a nonzero nonunit [[ring.content.criteria]].
 
-  *Step 2.* The quadratic is irreducible over the rationals. Now $2$ has inverse $1/2$ [[ring.forced.rationals]]. A proper split would be degreewise by [[ring.content.field-degree]], hence into two lines by degree addition [[ring.content.polynomials]]. A linear factor $aX+b$ vanishes at $-b/a$. By the quoted product rule for evaluation the quadratic would then vanish there too. But
+  *Step 2.* The quadratic is irreducible over the rationals. Now $2$ has inverse $1/2$ [[ring.forced.rationals]]. A proper split would be degreewise by [[ring.content.field-degree]], hence into two lines by degree addition [[ring.content.polynomials]]. A linear factor $aX+b$ vanishes at $-b/a$. By the product rule for evaluation [[ring.poly.evaluation]] the quadratic would then vanish there too. But
   $$4t^2+2\ge2>0\quad(t\in\mathbb Q),$$
   so there is no such factor. $\blacksquare$
 source:
@@ -37,6 +37,9 @@ requires:
 - atom: ring.content.polynomials
   capability: apply
   reason: Force the two smaller degrees to be $1$.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Evaluate a product by evaluating its two factors.
 parts:
 - id: idea
   title: The idea
@@ -62,6 +65,3 @@ lean:
   scope: Check the split and its nonunits, rational unit, positivity and irreducibility via Mathlib’s small-degree
     root criterion.
 proves: ring.content.twice-square
-annotations:
-  quoted:
-  - 'Evaluation preserves products by ring.poly.evaluation in #463.'

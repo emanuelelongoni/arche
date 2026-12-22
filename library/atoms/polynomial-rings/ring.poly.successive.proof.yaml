@@ -12,20 +12,29 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The nonzero remainders are $X^2+X$ and $X$, followed by zero. Put $f=X^4+X^3+2X^2+X$ and $g=X^3+X^2+X$. The leading term of $Xg$ cancels that of $f$. In the next division the same quotient $X$ works again. Writing $r$ for the first remainder, we obtain
+  *Step 1.* The nonzero remainders are $X^2+X$ and $X$, followed by zero. Put $f=X^4+X^3+2X^2+X$ and $g=X^3+X^2+X$. Run [[ring.euclid.algorithm]] with the degree norm over the field [[ring.poly.full]]. The leading term of $Xg$ cancels that of $f$. In the next division the same quotient $X$ works again. Writing $r$ for the first remainder, we obtain
   $$\begin{aligned}
   r&=f-Xg=(X^4+X^3+2X^2+X)-(X^4+X^3+X^2)=X^2+X,\\
   g-Xr&=(X^3+X^2+X)-(X^3+X^2)=X,\\
   r-(X+1)X&=(X^2+X)-(X^2+X)=0.
   \end{aligned}$$
-  By [[ring.content.polynomials]] the nonzero remainders have degrees $2$ and $1$, strictly below the corresponding divisor degrees $3$ and $2$.
+  By [[ring.poly.degree]] the nonzero remainders have degrees $2$ and $1$, strictly below the corresponding divisor degrees $3$ and $2$.
 
-  *Step 2.* The two multipliers are $-X$ and $X^2+1$. To remove $r$ from the expression for $X$, substitute its expression in the original inputs.
+  *Step 2.* The two multipliers are $-X$ and $X^2+1$. To recover the coefficients of [[ring.euclid.coefficients]], substitute its expression in the original inputs.
   $$X=g-Xr=g-X(f-Xg)=(-X)f+(X^2+1)g.$$
 
   *Step 3.* The monic gcd is $X$. The last exact division gives $X\mid r$. Since $g=Xr+X$ and $f=Xg+r$, it follows that $X$ divides $g$ and $f$. Conversely a common divisor of $f,g$ divides both terms in the displayed combination, hence divides $X$. This gives the two divisibility conditions in [[ring.poly.gcd-convention]]. The leading coefficient of $X$ is $1$, so uniqueness in [[ring.poly.monic-gcd]] identifies it as the required gcd. $\blacksquare$
 requires:
-- atom: ring.content.polynomials
+- atom: ring.euclid.coefficients
+  capability: apply
+  reason: Read the final coefficients by undoing the two subtractions.
+- atom: ring.poly.full
+  capability: apply
+  reason: Use polynomial degree as the norm over the rationals.
+- atom: ring.euclid.algorithm
+  capability: apply
+  reason: Compare each remainder degree with the divisor degree before continuing.
+- atom: ring.poly.degree
   capability: apply
   reason: Read the degrees of the nonzero remainders from their highest powers.
 - atom: ring.poly.gcd-convention

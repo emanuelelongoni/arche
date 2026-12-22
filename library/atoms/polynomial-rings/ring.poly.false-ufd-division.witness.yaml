@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $\mathbb Z[X]$ has unique factorisation. The integers form an integral domain [[ring.forced.domain]]. By [[grp.series.arithmetic-from-jordan-holder]], each positive integer factors uniquely into primes up to order. Passing to absolute values leaves only a sign, a unit in the integers. The quoted polynomial inheritance theorem [[ring.content.inheritance]] now applies.
+  *Step 1.* $\mathbb Z[X]$ has unique factorisation. The integers form an integral domain [[ring.forced.domain]]. By [[grp.series.arithmetic-from-jordan-holder]], each positive integer factors uniquely into primes up to order. Passing to absolute values leaves only a sign, a unit in the integers. The polynomial inheritance theorem [[ring.content.inheritance]] now applies.
 
-  *Step 2.* This polynomial ring lacks full division. Take $f=1$ and $g=2$. A remainder of degree less than zero is zero [[ring.poly.left-evaluation]]. Writing $q_0$ for the constant term, $1=q(X)2$ would give $1=2q_0$, impossible because $2q_0$ is even. This contradicts the requirement of [[ring.poly.full-division]]. $\blacksquare$
+  *Step 2.* This polynomial ring lacks full division. Take $f=1$ and $g=2$. A remainder of degree less than zero is zero [[ring.poly.degree]]. Writing $q_0$ for the constant term, $1=q(X)2$ would give $1=2q_0$, impossible because $2q_0$ is even. This contradicts the requirement of [[ring.poly.full-division]]. $\blacksquare$
 source:
   path: library/evidence/polynomial-division.md
   original: true
@@ -28,7 +28,7 @@ requires:
 - atom: ring.content.inheritance
   capability: apply
   reason: Pass unique factorisation from integers to polynomials.
-- atom: ring.poly.left-evaluation
+- atom: ring.poly.degree
   capability: read
   reason: Read the forced zero remainder and the coefficient of degree zero.
 - atom: ring.poly.full-division
@@ -52,6 +52,3 @@ lean:
   scope: Includes the integer domain and polynomial UFD via instances. A constant-term obstruction rules out
     this particular division and the full property.
 refutes: ring.poly.false-ufd-division
-annotations:
-  quoted:
-  - Polynomial rings over unique factorisation domains have unique factorisation.

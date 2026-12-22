@@ -16,7 +16,7 @@ body: |-
   $$p=c\prod_{j=1}^n(X-r_j),\qquad c\in F,\quad r_j\in R.$$
   Indeed $c$ is its leading coefficient and every $r_j$ is a zero of $p$ [[ring.splitting.roots]]. Each displayed factor already has coefficients in $F(R)$, so this is a splitting there.
 
-  *Step 2.* If $F\subseteq T\subseteq E$ splits the family, then $F(R)\subseteq T$. Take a root $s\in R$ of some member $p$. A splitting of $p$ in $T$ remains one in $E$ by coefficient inclusion [[ring.content.maps]]. Its scalar is nonzero since $p$ is nonconstant. Substitution in the factorisation over $T$ gives, by the quoted product law for evaluation,
+  *Step 2.* If $F\subseteq T\subseteq E$ splits the family, then $F(R)\subseteq T$. Take a root $s\in R$ of some member $p$. A splitting of $p$ in $T$ remains one in $E$ by coefficient inclusion [[ring.content.maps]]. Its scalar is nonzero since $p$ is nonconstant. Substitution in the factorisation over $T$ gives, by the product law for evaluation [[ring.poly.evaluation]],
   $$0=p(s)=c\prod_j(s-t_j),\qquad t_j\in T.$$
   Since $E$ is a field and $c\ne0$, one of the factors $s-t_j$ vanishes. Thus $s=t_j\in T$, so $R\subseteq T$. Among the intermediate fields of this extension [[fld.tower.extension]], $F(R)$ is the intersection of those containing $R$. It therefore lies in $T$.
 
@@ -28,6 +28,9 @@ source:
   last: 17
 references: []
 requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Conclude that a root of the product must occur among the displayed linear factors.
 - atom: ring.splitting.linear
   capability: apply
   reason: Keep the leading coefficients in F when rebuilding the factors.
@@ -81,6 +84,3 @@ hypotheses:
 - hypothesis: Every member splits over the ambient field.
   used_in:
   - s1
-annotations:
-  quoted:
-  - Evaluation at a point of a commutative ring preserves products, by Polynomial.eval_mul.

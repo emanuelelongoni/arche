@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* If both inputs vanish, $X$ divides both over either field. Indeed $0=X\cdot0$ and $\deg X=1$. Henceforth at least one input is nonzero.
 
-  *Step 2.* In either field a positive-degree common divisor exists exactly when the gcd has positive degree. By [[ring.poly.monic-gcd]] the gcd $d$ is itself a common divisor and is nonzero. If $t$ is any common divisor, write $d=tu$. The quoted degree law for nonzero products over a domain [[ring.content.polynomials]] gives
+  *Step 2.* In either field a positive-degree common divisor exists exactly when the gcd has positive degree. By [[ring.poly.monic-gcd]] the gcd $d$ is itself a common divisor and is nonzero. If $t$ is any common divisor, write $d=tu$. The degree law for nonzero products over a domain [[ring.poly.product-degree]] gives
 
   $$\deg d=\deg t+\deg u\ge\deg t.$$
 
@@ -24,7 +24,7 @@ requires:
 - atom: ring.poly.monic-gcd
   capability: apply
   reason: Use both halves of greatestness for a pair with a nonzero entry.
-- atom: ring.content.polynomials
+- atom: ring.poly.product-degree
   capability: apply
   reason: Bound the degree of a divisor of a nonzero gcd.
 - atom: ring.poly.field-independent
@@ -65,6 +65,3 @@ lean:
   path: lean/Arche/Lessons/Rings/CommonPolynomial.lean
   declaration: Arche.MonicGCD.invariant
   scope: Use positive degree of the gcd for a nonzero pair, and X for two zero inputs.
-annotations:
-  quoted:
-  - The degree of a nonzero product over a domain is the sum of the degrees.

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Full division gives a left inverse to every nonzero $a\in R$. Apply the assumed division property to $f=1$, $g=a$. Since $\deg a=0$, the remainder has to be zero by [[ring.poly.left-evaluation]]. Comparing constant terms gives
+  *Step 1.* Full division gives a left inverse to every nonzero $a\in R$. Apply the assumed division property to $f=1$, $g=a$. Since $\deg a=0$, the remainder has to be zero by [[ring.poly.degree]]. Comparing constant terms gives
   $$1=q(X)a,\qquad 1=q_0a.$$
   Put $b=q_0$. Then $b\ne0$ since $1\ne0$.
 
@@ -21,7 +21,7 @@ body: |-
 
   *Step 3.* A division ring gives full division. Every nonzero $g$ has a nonzero leading coefficient, which is a unit by [[ring.witt.division-literal]]. Applying [[ring.poly.division]] to this $g$ gives the required quotient and remainder for every dividend.
 
-  *Step 4.* Over a field, degree gives a Euclidean pair. A field is a domain by [[ring.divisors.field]], so its polynomial ring is a domain by [[ring.content.domain]]. For nonzero $f,g$ the degree law [[ring.content.polynomials]] gives
+  *Step 4.* Over a field, degree gives a Euclidean pair. A field is a domain by [[ring.divisors.field]], so its polynomial ring is a domain by [[ring.content.domain]]. For nonzero $f,g$ the degree law [[ring.poly.product-degree]] gives
   $$\deg(fg)=\deg f+\deg g\ge\deg f.$$
   A field has inverses for nonzero elements, so full division gives exactly the other requirement of [[ring.euclid.norm]]. $\blacksquare$
 source:
@@ -29,7 +29,7 @@ source:
   original: true
 references: []
 requires:
-- atom: ring.poly.left-evaluation
+- atom: ring.poly.degree
   capability: apply
   reason: Compare constant terms and rule out any nonzero remainder.
 - atom: ring.divisors.ring
@@ -47,7 +47,7 @@ requires:
 - atom: ring.content.domain
   capability: apply
   reason: Pass the domain property to formal polynomials.
-- atom: ring.content.polynomials
+- atom: ring.poly.product-degree
   capability: apply
   reason: Turn the degree sum into the norm inequality.
 - atom: ring.euclid.norm

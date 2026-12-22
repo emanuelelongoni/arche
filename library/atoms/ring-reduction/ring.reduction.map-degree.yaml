@@ -8,7 +8,7 @@ gist: If a coefficient map preserves degree, a degreewise irreducible image cert
 body: |-
   Let $R,S$ be unital rings [[ring.divisors.ring]], possibly noncommutative, with central polynomial variable $X$. Let $\varphi:R\to S$ be a unital ring map [[ring.forced.map]] and write $\bar f$ for coefficientwise application [[ring.content.maps]]. For nonconstant $f\in R[X]$ assume $\deg\bar f=\deg f$. If $\bar f$ is degreewise irreducible, so is $f$.
 
-  Here we use the quoted degreewise test. A nonconstant polynomial is degreewise irreducible if it has no factorisation into two polynomials each of strictly smaller degree [[ring.content.polynomials]].
+  Here we use the test [[ring.content.degreewise]] with the degree convention [[ring.poly.degree]]. A nonconstant polynomial is degreewise irreducible if it has no factorisation into two polynomials each of strictly smaller degree [[ring.content.polynomials]].
 
   The distinction matters in $\mathbb Z[X]$. The polynomial $3X^2+3X+3$ reduces modulo two to the irreducible $X^2+X+1$, still of degree two. The test therefore excludes a split into two lower degrees. Yet $3(X^2+X+1)$ is a product of nonunits, as in [[ring.reduction.content.witness]].
 source:
@@ -16,6 +16,12 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.content.degreewise
+  capability: read
+  reason: Read the two strict degree inequalities that define a forbidden split.
+- atom: ring.poly.degree
+  capability: read
+  reason: Read the degree of the zero polynomial when comparing the images of the factors.
 - atom: ring.divisors.ring
   capability: read
   reason: Allow coefficient rings with zero divisors and without commutativity.
@@ -28,10 +34,6 @@ requires:
 - atom: ring.content.polynomials
   capability: read
   reason: Specify strict degree comparisons without using degree addition.
-annotations:
-  quoted:
-  - 'The shared degree and degreewise conventions are ring.poly.degree in #424 and ring.content.degreewise
-    in #465.'
 relations:
 - target: ring.reduction.test
   reason: The primitive integer version also excludes constant nonunit factors.

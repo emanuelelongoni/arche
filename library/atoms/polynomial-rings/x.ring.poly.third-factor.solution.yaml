@@ -13,15 +13,15 @@ body: |-
 
   Forming the product needs only sums and products in the smaller field. Recovering a missing factor is more delicate. Its leading coefficient is the only unknown contributing to the highest term of the product. Once found, it can be removed to expose the next one.
 
-  *Step 1.* If $g,h\in F[X]$, then $f\in F[X]$. By the quoted coefficient formula for polynomial multiplication, the coefficient of $X^k$ is $\sum_{j=0}^k g_jh_{k-j}$, using zero coefficients beyond the degrees. Every summand and hence the sum lies in $F$ by [[fld.tower.extension]].
+  *Step 1.* If $g,h\in F[X]$, then $f\in F[X]$. By the coefficient formula for polynomial multiplication [[ring.poly.degree]], the coefficient of $X^k$ is $\sum_{j=0}^k g_jh_{k-j}$, using zero coefficients beyond the degrees. Every summand and hence the sum lies in $F$ by [[fld.tower.extension]].
 
-  *Step 2.* If $f,g\in F[X]$, $g\ne0$ and $h\ne0$, then the leading coefficient $c$ of $h$ belongs to $F$. Write $\ell(t)$ for the leading coefficient of $t$. By [[ring.content.domain]] the product of the two nonzero polynomials is nonzero. Its degree is the sum of their degrees by the quoted law in [[ring.content.polynomials]], so only the product of the two leading terms contributes at that degree. Thus
+  *Step 2.* If $f,g\in F[X]$, $g\ne0$ and $h\ne0$, then the leading coefficient $c$ of $h$ belongs to $F$. Write $\ell(t)$ for the leading coefficient of $t$. By [[ring.content.domain]] the product of the two nonzero polynomials is nonzero. Its degree is the sum of their degrees by [[ring.poly.product-degree]], so only the product of the two leading terms contributes at that degree. Thus
 
   $$\ell(f)=\ell(g)c,\qquad c=\ell(f)/\ell(g).$$
 
   Since $\ell(g)\ne0$, its inverse exists in $F$ by [[ring.witt.field]]. A subring would not suffice. In $\mathbb Z\subseteq\mathbb Q$ the identity $1=2\cdot\tfrac12$ has integer product and nonzero integer first factor, but $\tfrac12$ is not an integer.
 
-  *Step 3.* All coefficients of $h$ lie in $F$. Induct on the number of nonzero terms of $h$, with the zero polynomial immediate. For $n=\deg h$ replace $h$ by $h-cX^n$. The product becomes
+  *Step 3.* All coefficients of $h$ lie in $F$. Induct [[tech.induct-along-a-well-ordering]] on the number of nonzero terms of $h$, with the zero polynomial immediate. For $n=\deg h$ replace $h$ by $h-cX^n$. The product becomes
 
   $$g(h-cX^n)=f-gcX^n\in F[X]$$
 
@@ -29,12 +29,15 @@ body: |-
 
   *Step 4.* Knowing $f,h\in F[X]$ with $h\ne0$ forces $g\in F[X]$, but a zero known factor can hide coefficients outside $F$. Write $f=hg$ by commutativity and apply the same recovery with $h$ known. The unrestricted assertion in [[ring.poly.zero-factor]] fails, since $i\notin\mathbb R$ and every possible constant gives the same product with zero. $\blacksquare$
 requires:
+- atom: ring.poly.degree
+  capability: apply
+  reason: Write each coefficient of the product as a finite sum in the smaller field.
 - atom: fld.tower.extension
   capability: apply
   reason: Keep the finite coefficient sums inside the smaller field.
-- atom: ring.content.polynomials
+- atom: ring.poly.product-degree
   capability: apply
-  reason: Locate the only product contributing to the leading term.
+  reason: Determine the exponent at which the leading coefficients multiply.
 - atom: ring.witt.field
   capability: apply
   reason: Invert the known nonzero leading coefficient within the subfield.
@@ -115,7 +118,3 @@ relations:
 - relation: illuminates
   target: ring.poly.zero-factor
   reason: Identify the missing hypothesis in the unrestricted assertion.
-annotations:
-  quoted:
-  - The coefficient of a product is the convolution of the two coefficient sequences. The degree of a
-    nonzero product over a domain is the sum of the degrees.

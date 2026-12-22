@@ -6,12 +6,12 @@ title: A monic gcd by successive remainders
 gist: The successive nonzero remainders $X^2+X$ and $X$ yield the monic gcd $X$ and the multipliers $-X$
   and $X^2+1$.
 body: |-
-  In the polynomial ring [[ring.content.polynomials]] over the rational field [[ring.forced.rationals]], set
+  In the polynomial ring [[ring.poly.degree]] over the rational field [[ring.forced.rationals]], set
   $$f=X^4+X^3+2X^2+X,\qquad g=X^3+X^2+X.$$
   Dividing $f$ by $g$ gives remainder $X^2+X$. Dividing $g$ by that remainder gives $X$, and the next division is exact. The monic gcd [[ring.poly.gcd-convention]] and its expression as a combination [[ring.poly.monic-gcd]] are
   $$\gcd(f,g)=X=(-X)f+(X^2+1)g.$$
 requires:
-- atom: ring.content.polynomials
+- atom: ring.poly.degree
   capability: read
   reason: Interpret the degree comparison that distinguishes a remainder from an arbitrary difference.
 - atom: ring.forced.rationals

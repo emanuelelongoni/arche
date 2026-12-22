@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The remainder would be zero. Both $X$ and $q(X)(2X)$ have zero constant coefficient by the multiplication rule [[ring.poly.left-evaluation]], so $r=0$.
+  *Step 1.* The remainder would be zero. Both $X$ and $q(X)(2X)$ have zero constant coefficient by the multiplication rule [[ring.poly.degree]], so $r=0$.
 
   *Step 2.* The desired division is impossible. If $q_0$ is the constant coefficient of $q$, then $X=q(X)(2X)$ requires
   $$1=q_0\cdot2.$$
@@ -21,7 +21,7 @@ source:
   original: true
 references: []
 requires:
-- atom: ring.poly.left-evaluation
+- atom: ring.poly.degree
   capability: apply
   reason: Track the constant and linear coefficients of the product.
 - atom: ring.residues.classes

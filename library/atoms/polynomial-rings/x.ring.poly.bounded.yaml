@@ -9,12 +9,12 @@ body: |-
 
   $$ap+bq=0,\qquad \deg a<\deg q,\qquad \deg b<\deg p.$$
 
-  Use degree as in [[ring.content.polynomials]] for nonzero inputs and put $\deg0=-\infty$, below every finite degree. Explain why one cannot allow a zero input.
+  Use degree as in [[ring.poly.degree]] for nonzero inputs and put $\deg0=-\infty$, below every finite degree. Explain why one cannot allow a zero input.
 requires:
 - atom: ring.poly.coprime
   capability: apply
   reason: Use a positive-degree common divisor to build the multipliers.
-- atom: ring.content.polynomials
+- atom: ring.poly.degree
   capability: apply
   reason: Compare each multiplier with the opposite input.
 source:
@@ -26,7 +26,7 @@ exercises:
   capability: apply
 - atom: ring.poly.bezout
   capability: apply
-- atom: ring.content.polynomials
+- atom: ring.poly.degree
   capability: apply
 cue: unnamed
 difficulty:

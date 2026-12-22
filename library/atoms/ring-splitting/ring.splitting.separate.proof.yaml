@@ -16,7 +16,7 @@ body: |-
   $$p(t)=2t^2+1\ge1,\qquad q(t)=2(t+1/2)^2+1/2\ge1/2.$$
   Neither has a real root. Since each has degree two, [[ring.reduction.quadratic]] proves irreducibility.
 
-  *Step 2.* The polynomials are not associates. Otherwise $p$ would divide $q$ by [[ring.factors.associates]], hence would divide $q-p=2X$. By the quoted degree law for nonzero products [[ring.content.polynomials]] this would imply $2\le1$.
+  *Step 2.* The polynomials are not associates. Otherwise $p$ would divide $q$ by [[ring.factors.associates]], hence would divide $q-p=2X$. By the degree law for nonzero products [[ring.content.polynomials]] and [[ring.poly.product-degree]] this would imply $2\le1$.
 
   *Step 3.* No extension contains a root of both quadratics. Apply [[ring.splitting.irreducible]] to the nonassociate irreducibles. The complex numbers are among those extensions by [[fld.choices.real-facts]], so this excludes simultaneous complex roots. $\blacksquare$
 source:
@@ -26,6 +26,9 @@ source:
   last: 30
 references: []
 requires:
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: Exclude a quadratic divisor of the nonzero linear difference.
 - atom: lin.turn.fields
   capability: apply
   reason: Bound the two real squares below by zero.
@@ -70,8 +73,3 @@ lean:
   scope: Uses positivity and irreducible_iff_roots_eq_zero_of_degree_le_three. Uses natDegree_le_of_dvd
     on the difference, irreducibleTest on the pair, and exclude for the complex inclusion.
 proves: ring.splitting.separate
-annotations:
-  quoted:
-  - A divisor of a nonzero polynomial over a field has degree at most that of the polynomial.
-  - Quadratic irreducibility over a field is equivalent to having no root there, as quoted in the linked
-    root criterion.

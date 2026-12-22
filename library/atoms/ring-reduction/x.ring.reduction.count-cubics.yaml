@@ -6,12 +6,15 @@ title: Counting monic irreducible cubics
 gist: Count the monic irreducible cubics over a prime field by classifying those that split.
 body: For a positive prime $p$, show that the number of monic irreducible [[ring.content.criteria]] polynomials
   of degree $3$ [[ring.content.polynomials]] in $\mathbb F_p[X]$ [[ring.forced.reduction]] is $(p^3-p)/3$.
-  Here monic means that the leading coefficient is $1$. Count the reducible ones first.
+  Here monic [[ring.poly.degree]] means that the leading coefficient is $1$. Count the reducible ones first.
 source:
   path: library/evidence/polynomial-reduction.md
   original: true
 references: []
 requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Read the restriction that fixes the cubic coefficient before counting the remaining three.
 - atom: ring.content.criteria
   capability: read
   reason: Distinguish reducible from irreducible cubics.
@@ -29,6 +32,3 @@ exercises:
 cue: hinted
 difficulty:
 - coordination
-annotations:
-  quoted:
-  - 'ring.poly.degree from #424 supplies the monic convention.'

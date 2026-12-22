@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A reducible cubic has a root in the field. By [[ring.content.units]] (quoted), nonunit factors of a nonzero polynomial over a field must have positive degree. The degrees add to $3$ by [[ring.content.polynomials]], so one factor is $aX+b$ with $a\ne0$. At $-b/a$ that factor vanishes, and hence so does the product by the quoted evaluation law.
+  *Step 1.* A reducible cubic has a root in the field. By [[ring.content.units]], nonunit factors of a nonzero polynomial over a field must have positive degree. The degrees add to $3$ by [[ring.content.polynomials]], so one factor is $aX+b$ with $a\ne0$. At $-b/a$ that factor vanishes, and hence so does the product by the evaluation law [[ring.poly.evaluation]].
 
   *Step 2.* A root makes the cubic reducible. If $f(t)=0$, [[geo.vanish.factor]] gives $f=(X-t)g$. Degree addition [[ring.content.polynomials]] gives $\deg g=2$. Both factors are nonunits by [[ring.content.units]], so [[ring.content.criteria]] rules out irreducibility. This proves both implications. $\blacksquare$
 source:
@@ -19,6 +19,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Deduce that a root of a linear factor is also a root of the cubic.
 - atom: ring.content.units
   capability: apply
   reason: Translate positive degree to noninvertibility in the field polynomial ring.
@@ -58,10 +61,6 @@ lean:
   scope: lowDegree derives a linear factor by adding both positive degrees and invokes the Mathlib root formula
     for a line. Conversely dvd_iff_isRoot supplies the linear divisor and the quotient has degree two.
 proves: ring.reduction.cubic
-annotations:
-  quoted:
-  - 'Product evaluation is ring.poly.evaluation from #463.'
-  - 'The unit classification ring.content.units is quoted pending its proof in #424.'
 relations:
 - target: fld.draw.roots
   relation: illuminates

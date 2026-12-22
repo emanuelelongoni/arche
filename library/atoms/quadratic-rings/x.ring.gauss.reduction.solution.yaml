@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Evaluating first gives the desired Gaussian quotient. Put $q=X^2+1$. Every $a+bi$ comes from $a+bX$. The quoted monic division algorithm leaves a remainder of degree below two, so $f(i)=0$ forces both coefficients of that remainder to vanish. This identifies the evaluation kernel as $(q)$. Reducing the value modulo $p$ now kills both $q$ and $p$. Conversely, if $f(i)=pz$, lift $z$ to $h(i)$. Then
+  *Step 1.* Evaluating first gives the desired Gaussian quotient. Put $q=X^2+1$. Every $a+bi$ comes from $a+bX$. Since the divisor is monic, [[ring.poly.division]] leaves a remainder of degree below two, so $f(i)=0$ forces both coefficients of that remainder to vanish. This identifies the evaluation kernel as $(q)$. Reducing the value modulo $p$ now kills both $q$ and $p$. Conversely, if $f(i)=pz$, lift $z$ to $h(i)$. Then
   $$f(i)-ph(i)=0,\qquad f-ph=qg$$
   for some $g$, proving that the composite kernel is exactly $(q,p)$.
 
@@ -21,6 +21,9 @@ body: |-
 
   *Step 3.* The field test gives the two equivalences. Both rings have only principal ideals by [[ring.quadratic.gaussian-principal]] and [[ring.ideals.polynomial-pid]]. For a nonzero generator, [[ring.factors.maximal-principal]] therefore identifies irreducibility with maximality of its ideal. By [[ring.maximal.field]] this means the quotient is a field. Here $p>0$ and the leading coefficient of $q$ is $1$, so neither generator is zero. Since [[ring.factors.pid-prime]] identifies primality with irreducibility, the quotient isomorphism gives the test of [[ring.gauss.polynomial-test]] for $p$. Since $q$ has degree two, [[ring.reduction.quadratic]] gives the equivalent test by roots. $\blacksquare$
 requires:
+- atom: ring.poly.division
+  capability: apply
+  reason: Represent a class by two integer coefficients before reducing them modulo the prime.
 - atom: ring.gauss.polynomial-test
   capability: apply
   reason: Identify the comparison obtained by imposing the two relations in opposite orders.
@@ -86,6 +89,3 @@ techniques:
   span:
   - s1
   - s2
-annotations:
-  quoted:
-  - Division by a monic polynomial works over the integers.

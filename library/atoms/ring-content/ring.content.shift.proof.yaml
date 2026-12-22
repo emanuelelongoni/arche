@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The first factor has the form $g=ap$ with $p$ primitive over $R$ and $a\ne0$. The nonzero product ensures both factors are nonzero. Apply the quoted primitive-part theorem to the chosen $a\in c(g)$. This gives the required $p$, and $g\ne0$ excludes $a=0$.
+  *Step 1.* The first factor has the form $g=ap$ with $p$ primitive over $R$ and $a\ne0$. The nonzero product ensures both factors are nonzero. Apply the primitive-part theorem [[ring.content.primitive-part]] to the chosen $a\in c(g)$. This gives the required $p$, and $g\ne0$ excludes $a=0$.
 
   *Step 2.* The second factor becomes a polynomial over the base. Regroup in $K[X]$ to get
   $$f=(ap)h=p(ah).$$
@@ -33,6 +33,9 @@ requires:
 - atom: ring.content.polynomials
   capability: apply
   reason: Keep both degrees fixed under nonzero scalar multiplication.
+- atom: ring.content.primitive-part
+  capability: apply
+  reason: Divide the first rational factor by its chosen content to obtain a primitive polynomial.
 parts:
 - id: idea
   title: The idea
@@ -78,10 +81,7 @@ hypotheses:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/GaussTransfer.lean
-  declaration: Arche.GaussTransfer.shift
-  scope: Explicit ContentData input from the preceding fraction-content results. For every representative extract
-    the primitive part, descend the second factor and prove both degree equations after the injective map.
+  declaration: Arche.GaussTransfer.Full.shift
+  scope: FractionContent supplies every field of ContentData. For every representative extract the primitive
+    part, descend the second factor and prove both degree equations after the injective map.
 proves: ring.content.shift
-annotations:
-  quoted:
-  - 'Extraction from ring.content.primitive-part in #464.'

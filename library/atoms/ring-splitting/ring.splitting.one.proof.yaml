@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* One can write $p=(X-a)q$ in a field where $\deg q=n-1$. Induct on the degree for all fields simultaneously, allowing nonzero constants as the starting case. A constant is its own scalar times the empty product. For $n>0$ assume that every nonzero polynomial of degree less than $n$ over any field splits over an extension of that field. Now [[ring.splitting.root]] gives $a$ in an extension $E$ with $p(a)=0$. Coefficient inclusion is injective [[fld.choices.embedding]], so $p$ still has degree $n$. The factor theorem [[geo.vanish.factor]] gives $p=(X-a)q$ there. Since $p\ne0$, both factors are nonzero. The quoted degree law in [[ring.content.polynomials]] yields
+  *Step 1.* One can write $p=(X-a)q$ in a field where $\deg q=n-1$. Induct on the degree for all fields simultaneously, allowing nonzero constants as the starting case. A constant is its own scalar times the empty product. For $n>0$ assume that every nonzero polynomial of degree less than $n$ over any field splits over an extension of that field. Now [[ring.splitting.root]] gives $a$ in an extension $E$ with $p(a)=0$. Coefficient inclusion is injective [[fld.choices.embedding]], so $p$ still has degree $n$. The factor theorem [[geo.vanish.factor]] gives $p=(X-a)q$ there. Since $p\ne0$, both factors are nonzero. The degree law in [[ring.content.polynomials]] and [[ring.poly.product-degree]] yields
   $$n=1+\deg q.$$
   The leading coefficient of $q$ is that of $p$, since the term of degree $n$ comes from $Xq$.
 
@@ -23,6 +23,9 @@ source:
   last: 22
 references: []
 requires:
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: Compare the degrees of the linear factor and its cofactor.
 - atom: ring.splitting.root
   capability: apply
   reason: Obtain the first root in an extension of the current coefficient field.
@@ -77,6 +80,3 @@ techniques:
   span:
   - s1
   - s2
-annotations:
-  quoted:
-  - Degrees add for nonzero polynomial products over a field.

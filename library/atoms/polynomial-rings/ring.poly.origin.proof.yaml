@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The ideal consists of exactly the polynomials with zero constant coefficient. Write $I=(X_1,\ldots,X_n)$. Taking the constant term preserves sums and products since only constants can multiply to contribute to the constant term. In the product formula [[ring.poly.degree]] applied in each variable, the exponents adding to zero must both be zero. Its kernel is an ideal [[ring.ideals.kernel]] containing all the variables, hence containing $I$ by [[ring.chains.span]]. Conversely, subtracting the constant from any polynomial leaves an element of $I$. Indeed a constant leaves zero, sums give sums of the differences, and a product with any variable already belongs to $I$ by absorption [[ring.split.ideals]]. These operations build all polynomials. Thus a polynomial with zero constant term belongs to $I$, and evaluation at the origin [[ring.chains.evaluation]] reads exactly that term.
+  *Step 1.* The ideal consists of exactly the polynomials with zero constant coefficient. Write $I=(X_1,\ldots,X_n)$. Taking the constant term preserves sums and products since only constants can multiply to contribute to the constant term. In the product formula [[ring.poly.degree]] applied in each variable, the exponents adding to zero must both be zero. Its kernel is an ideal [[ring.ideals.kernel]] containing all the variables, hence containing $I$ by [[ring.chains.span]]. Conversely, subtracting the constant from any polynomial leaves an element of $I$. Indeed a constant leaves zero, sums give sums of the differences, and a product with any variable already belongs to $I$ by absorption [[ring.split.ideals]]. These operations build all polynomials. Thus a polynomial with zero constant term belongs to $I$, and evaluation at the origin [[ring.poly.evaluation]] reads exactly that term.
 
   *Step 2.* A generator would have degree zero in every variable. The field is a domain [[ring.divisors.field]], so the whole ring and each polynomial ring in the other $n-1$ variables are domains by [[ring.poly.many]]. If $I=(X_1,\ldots,X_n)=(g)$, then $g$ divides every variable by [[ring.factors.associates]]. In particular it divides $X_1\ne0$, so $g\ne0$.
 
@@ -50,7 +50,7 @@ requires:
 - atom: ring.euclid.generator
   capability: apply
   reason: Conclude that the domain fails to be a principal ideal domain.
-- atom: ring.chains.evaluation
+- atom: ring.poly.evaluation
   capability: apply
   reason: Evaluate at zero in every variable to read off the constant coefficient.
 - atom: ring.poly.degree

@@ -3,7 +3,8 @@ kind: proof
 cluster: ring-content
 status: draft
 title: Forcing an integer root to divide $1$
-gist: The only possible integer roots fail, so the monic cubic is irreducible over $\mathbb Z$ and transfer gives irreducibility over $\mathbb Q$.
+gist: The only possible integer roots fail, so the monic cubic is irreducible over $\mathbb Z$ and transfer
+  gives irreducibility over $\mathbb Q$.
 body: |-
   *The idea*
 
@@ -16,9 +17,9 @@ body: |-
 
   *Step 2.* The cubic is irreducible over the integers. Any common divisor of the coefficients divides $1$. Hence by [[ring.content.primitive-degree]] a proper split would have smaller degrees, necessarily $1$ and $2$ by [[ring.content.polynomials]]. Write it as
   $$f=(aX+b)(cX^2+dX+e),\qquad a,b,c,d,e\in\mathbb Z.$$
-  Comparing leading and constant terms gives $ac=1$ and $be=-1$, so both $a$ and $b$ are units. In particular $n=-bc$ is an integer unit with $an+b=-abc+b=0$. By the quoted product rule for evaluation, $f(n)=0$, contrary to Step 1.
+  Comparing leading and constant terms gives $ac=1$ and $be=-1$, so both $a$ and $b$ are units. In particular $n=-bc$ is an integer unit with $an+b=-abc+b=0$. By the product rule for evaluation [[ring.poly.evaluation]], $f(n)=0$, contrary to Step 1.
 
-  *Step 3.* The cubic has no rational root and is irreducible over the rationals. The integers form a principal ideal domain [[ring.chains.integers]], hence a unique factorisation domain by the quoted principal ideal domain theorem. Since $\mathbb Q$ is their fraction field [[ring.forced.rationals]], [[ring.content.criterion]] transfers the irreducibility in Step 2 to $\mathbb Q[X]$.
+  *Step 3.* The cubic has no rational root and is irreducible over the rationals. The integers form a principal ideal domain [[ring.chains.integers]], hence a unique factorisation domain by the principal ideal domain theorem [[ring.factors.pid-unique]]. Since $\mathbb Q$ is their fraction field [[ring.forced.rationals]], [[ring.content.criterion]] transfers the irreducibility in Step 2 to $\mathbb Q[X]$.
   If $t\in\mathbb Q$ were a root, $t(t^2-3)=1$ would give
   $$f=(X-t)(X^2+tX+t^2-3).$$
   Both degrees are smaller than $3$, contradicting [[ring.content.field-degree]]. $\blacksquare$
@@ -51,6 +52,12 @@ requires:
 - atom: ring.content.criterion
   capability: apply
   reason: Carry integer irreducibility to the rational polynomial before testing rational roots.
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: Supply unique factorisation in the integers for the transfer of the cubic to the rationals.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Evaluate a product by evaluating its two factors.
 parts:
 - id: idea
   title: The idea
@@ -82,10 +89,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/TransferExamples.lean
   declaration: Arche.TransferExamples.cubic
-  scope: With ContentData for the integers and rationals, check both candidates, force an integer root from
-    a smaller-degree split, transfer by criterion and exclude a rational root by an explicit factorisation.
+  scope: Check both candidates, force an integer root from a smaller-degree split, transfer by criterion and
+    exclude a rational root by an explicit factorisation.
 proves: ring.content.cubic-test
-annotations:
-  quoted:
-  - 'The principal ideal domain theorem ring.factors.pid-unique in #456 gives unique factorisation from ring.chains.integers.'
-  - 'Evaluation preserves products by ring.poly.evaluation in #463.'

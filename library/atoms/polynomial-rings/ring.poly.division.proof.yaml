@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For nonzero $h$, $\deg(hg)=\deg h+\deg g$. Write $d=\deg g$ and $u$ for its leading coefficient. With $e=\deg h$ and leading coefficient $c$, the product rule in [[ring.poly.left-evaluation]] gives just $cu$ at degree $e+d$. A larger exponent would require a term above the degree of one of the factors. The coefficient $cu$ survives because $cu=0$ would give $c=0$ on multiplying on the right by $u^{-1}$.
+  *Step 1.* For nonzero $h$, $\deg(hg)=\deg h+\deg g$. Write $d=\deg g$ and $u$ for its leading coefficient. With $e=\deg h$ and leading coefficient $c$, the product rule in [[ring.poly.degree]] gives just $cu$ at degree $e+d$. A larger exponent would require a term above the degree of one of the factors. The coefficient $cu$ survives because $cu=0$ would give $c=0$ on multiplying on the right by $u^{-1}$.
 
   *Step 2.* It suffices for existence to divide by the monic polynomial $G=u^{-1}g$. Multiplying on the left by the inverse of the leading coefficient $u$ preserves the degree because $u^{-1}u=1$. If $f=QG+r$ then $f=(Qu^{-1})g+r$ by associativity [[ring.divisors.ring]]. This order avoids moving $u^{-1}$ through any other coefficient.
 
@@ -30,7 +30,7 @@ source:
   original: true
 references: []
 requires:
-- atom: ring.poly.left-evaluation
+- atom: ring.poly.degree
   capability: apply
   reason: Identify the sole possible contribution at the top exponent.
 - atom: ring.divisors.ring

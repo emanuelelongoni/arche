@@ -11,13 +11,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If a factor is zero, both sets equal $\{0\}$. Its content set is $\{0\}$. The other set is nonempty by the quoted content-class theorem, so their product contains zero and nothing else.
+  *Step 1.* If a factor is zero, both sets equal $\{0\}$. Its content set is $\{0\}$. The other set is nonempty by the content-class theorem [[ring.content.class]], so their product contains zero and nothing else.
 
-  *Step 2.* For nonzero $f,g$, any $a\in c(f)$ and $b\in c(g)$ give $ab\in c(fg)$. By the quoted primitive-part theorem write $f=af_0$ and $g=bg_0$ with primitive $f_0,g_0\in R[X]$. The product $f_0g_0$ is primitive by [[ring.content.gauss-ufd]], so
+  *Step 2.* For nonzero $f,g$, any $a\in c(f)$ and $b\in c(g)$ give $ab\in c(fg)$. By the primitive-part theorem [[ring.content.primitive-part]] write $f=af_0$ and $g=bg_0$ with primitive $f_0,g_0\in R[X]$. The product $f_0g_0$ is primitive by [[ring.content.gauss-ufd]], so
   $$fg=(ab)(f_0g_0)$$
   makes $ab$ a content by the converse primitive-part test.
 
-  *Step 3.* Every content of the product has this form. Choose $a,b$ as before. By the quoted content-class theorem, each $d\in c(fg)$ is $abu$ with $u$ a unit in $R$. Thus $d=a(bu)$ with $bu\in c(g)$. This proves both inclusions, and choosing $a=b=1$ gives the primitive conclusion. $\blacksquare$
+  *Step 3.* Every content of the product has this form. Choose $a,b$ as before. By the content-class theorem [[ring.content.class]], each $d\in c(fg)$ is $abu$ with $u$ a unit in $R$. Thus $d=a(bu)$ with $bu\in c(g)$. This proves both inclusions, and choosing $a=b=1$ gives the primitive conclusion. $\blacksquare$
 source:
   path: library/evidence/gauss-transfer.md
   original: true
@@ -26,6 +26,12 @@ requires:
 - atom: ring.content.gauss-ufd
   capability: apply
   reason: Keep the product of the two extracted base polynomials primitive.
+- atom: ring.content.primitive-part
+  capability: apply
+  reason: Choose primitive parts of both nonzero inputs for the specified representatives of their contents.
+- atom: ring.content.class
+  capability: apply
+  reason: Choose a content and describe all possible choices by base units.
 parts:
 - id: idea
   title: The idea
@@ -55,9 +61,9 @@ hypotheses:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/GaussTransfer.lean
-  declaration: Arche.GaussTransfer.gauss
-  scope: Explicit ContentData input from the preceding fraction-content results. Both inclusions, zero cases
-    and primitivity via the inherited gauss_ufd certificate and the content-class and extraction inputs.
+  declaration: Arche.GaussTransfer.Full.gauss
+  scope: FractionContent supplies every field of ContentData. Both inclusions, zero cases and primitivity via
+    the inherited gauss_ufd certificate and the content-class and extraction inputs.
 proves: ring.content.multiply
 techniques:
 - atom: tech.double-inclusion
@@ -65,6 +71,3 @@ techniques:
   span:
   - s2
   - s3
-annotations:
-  quoted:
-  - 'Content classes and extraction are ring.content.class and ring.content.primitive-part from #464.'

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Relative primality rules out a common root in every extension. We quote the Bézout test for polynomials over a field. If the pair is relatively prime there are $u,v\in F[X]$ with $uf+vg=1$. In any extension substitute a proposed common root $a$ [[ring.reduction.root]]. Coefficient inclusion and evaluation preserve sums and products by the quoted substitution laws, so
+  *Step 1.* Relative primality rules out a common root in every extension. By [[ring.poly.bezout]], if the pair is relatively prime there are $u,v\in F[X]$ with $uf+vg=1$. In any extension substitute a proposed common root $a$ [[ring.reduction.root]]. Coefficient inclusion and evaluation preserve sums and products by [[ring.content.maps]] and [[ring.poly.evaluation]], so
   $$1=u(a)f(a)+v(a)g(a)=0.$$
   This contradicts the field law $1\ne0$ [[ring.witt.field]].
 
@@ -27,6 +27,15 @@ source:
   last: 7
 references: []
 requires:
+- atom: ring.content.maps
+  capability: apply
+  reason: Transport the polynomial combination to the extension field.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Substitute the proposed common root into the identity.
+- atom: ring.poly.bezout
+  capability: apply
+  reason: Express one as a polynomial combination over the original field.
 - atom: ring.reduction.root
   capability: apply
   reason: Evaluate both inputs at the proposed root.
@@ -74,7 +83,3 @@ hypotheses:
 - hypothesis: No extension supplies a common root in the reverse direction.
   used_in:
   - s2
-annotations:
-  quoted:
-  - Bézout identity for relatively prime polynomials over a field and preservation of sums and products
-    by substitution.

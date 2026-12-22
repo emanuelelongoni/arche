@@ -6,7 +6,7 @@ title: Degreewise irreducibility over a ring
 gist: A nonconstant polynomial is degreewise irreducible if it has no factorisation into two polynomials of
   strictly smaller degree.
 body: |-
-  Let $R$ be any ring [[ring.divisors.ring]] and $f\in R[X]$ nonconstant. Use the quoted degree convention with a central indeterminate, degree the largest index of a nonzero coefficient and $\deg0=-\infty$. A **degreewise factorisation** over $R$ [[ring.content.over]] is an equality
+  Let $R$ be any ring [[ring.divisors.ring]] and $f\in R[X]$ nonconstant. Use the degree convention of [[ring.poly.degree]]. A **degreewise factorisation** over $R$ [[ring.content.over]] is an equality
   $$f=gh,\qquad \deg g<\deg f,\quad\deg h<\deg f.$$
   Call $f$ **degreewise reducible** if such a pair exists, and **degreewise irreducible** otherwise.
 
@@ -22,9 +22,9 @@ requires:
 - atom: ring.content.over
   capability: read
   reason: Require both smaller factors to have coefficients in the specified ring.
-annotations:
-  quoted:
-  - 'Degree and the convention for zero in ring.poly.degree, pending #424.'
+- atom: ring.poly.degree
+  capability: read
+  reason: Compare polynomial degrees, including the zero polynomial.
 relations:
 - target: ring.reduction.eisenstein
   reason: The ideal form of Eisenstein excludes a degreewise split without assuming a domain.

@@ -6,13 +6,13 @@ title: A common factor over a field extension
 gist: Two polynomials have a common factor of positive degree over an extension exactly when they already have one
   over the original field.
 body: Let $F\subseteq E$ be a field extension of [[fld.tower.extension]] and let $f,g\in F[X]$. There exists a common
-  divisor of positive degree in $E[X]$ if and only if one exists in $F[X]$. Degree is as in [[ring.content.polynomials]]
+  divisor of positive degree in $E[X]$ if and only if one exists in $F[X]$. Degree is as in [[ring.poly.degree]]
   and divisibility as in [[ring.factors.associates]].
 requires:
 - atom: fld.tower.extension
   capability: read
   reason: Allow factors whose coefficients do not belong to the initial field.
-- atom: ring.content.polynomials
+- atom: ring.poly.degree
   capability: read
   reason: Exclude constant common divisors.
 - atom: ring.factors.associates

@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The reduction is degreewise irreducible of the original degree. No prime divides $1$, so [[ring.reduction.top]] gives $\deg\bar f=\deg f>0$. Over the field any split into smaller degrees would have both degrees positive by [[ring.content.polynomials]], hence two nonunits by [[ring.content.units]] (quoted), contradicting irreducibility.
+  *Step 1.* The reduction is degreewise irreducible of the original degree. No prime divides $1$, so [[ring.reduction.top]] gives $\deg\bar f=\deg f>0$. Over the field any split into smaller degrees would have both degrees positive by [[ring.content.polynomials]], hence two nonunits by [[ring.content.units]], contradicting irreducibility.
 
   *Step 2.* The integer polynomial is degreewise and ordinarily irreducible. By [[ring.reduction.map-degree]] the smaller-degree test passes back to $f$. Every common coefficient divisor divides $1$, so $f$ is primitive [[ring.content.gcd]]. Thus the hypotheses of [[ring.reduction.test]] hold and $f$ is irreducible over the integers.
 
-  *Step 3.* The image is irreducible over the rationals. The positive degree and primitivity allow the quoted transfer criterion [[ring.content.transfer]] to carry the integer result into $\mathbb Q[X]$. $\blacksquare$
+  *Step 3.* The image is irreducible over the rationals. The positive degree and primitivity allow the transfer criterion [[ring.content.transfer]] to carry the integer result into $\mathbb Q[X]$. $\blacksquare$
 source:
   path: library/evidence/polynomial-reduction.md
   original: true
@@ -81,7 +81,3 @@ lean:
   scope: Apply mapDegree, then the Mathlib monic small-divisor criterion to exclude an integral split. Mathlib
     monic fraction-field transfer supplies the final implication.
 proves: ring.reduction.monic-lift
-annotations:
-  quoted:
-  - 'The proof of ring.content.transfer is in #465.'
-  - 'The unit classification ring.content.units is quoted pending its proof in #424.'

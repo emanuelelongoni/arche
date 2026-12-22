@@ -18,7 +18,7 @@ body: |-
 
   *Step 2.* There exist $a,b\in K[X]$ with $af+bg=d_K$. If the pair is nonzero apply [[ring.poly.monic-gcd]] in $K[X]$. For two zeros use $a=b=0$ and [[ring.poly.gcd-convention]].
 
-  *Step 3.* The same combination gives $d_F$, whose coefficients all lie in $K$. By [[ring.poly.field-independent]], the image of $d_K$ is $d_F$. Including coefficients in $F$ preserves products by [[ring.content.maps]]. We also use the quoted additivity of coefficient inclusion, which adds the coefficients at each power in exactly the same way. Thus the same $a,b$ work. $\blacksquare$
+  *Step 3.* The same combination gives $d_F$, whose coefficients all lie in $K$. By [[ring.poly.field-independent]], the image of $d_K$ is $d_F$. Including coefficients in $F$ preserves sums and products by [[ring.poly.induced]]. Thus the same $a,b$ work. $\blacksquare$
 requires:
 - atom: ring.poly.coefficient-field
   capability: apply
@@ -32,9 +32,9 @@ requires:
 - atom: ring.poly.field-independent
   capability: apply
   reason: Identify the smaller gcd inside the ambient field.
-- atom: ring.content.maps
+- atom: ring.poly.induced
   capability: apply
-  reason: Transport the two polynomial products in the combination.
+  reason: Preserve both products and their sum when including the coefficients in the larger field.
 source:
   path: library/evidence/polynomial-gcd.md
   original: true
@@ -79,6 +79,3 @@ lean:
   declaration: Arche.MonicGCD.coefficients
   scope: Prove minimality of the generated field, coefficient membership, polynomial lifts and the combination
     in both rings.
-annotations:
-  quoted:
-  - A coefficient inclusion preserves sums of polynomials as well as products (Polynomial.map_add).

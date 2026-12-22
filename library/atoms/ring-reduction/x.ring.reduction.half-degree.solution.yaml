@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A proper rational split has a factor of the required size. Over the field, nonzero nonunits have positive degree by [[ring.content.units]] (quoted). With $f=uv$ and $\deg u\le\deg v$, degree addition [[ring.content.polynomials]] gives $1\le\deg u\le n/2$.
+  *Step 1.* A proper rational split has a factor of the required size. Over the field, nonzero nonunits have positive degree by [[ring.content.units]]. With $f=uv$ and $\deg u\le\deg v$, degree addition [[ring.content.polynomials]] gives $1\le\deg u\le n/2$.
 
   *Step 2.* The same degree bound holds with an integer divisor and quotient. Apply [[ring.reduction.small-factor]] to the given integer polynomial. Its primitive replacement of the smaller factor keeps that degree while moving the outside scalar into the other factor, which then belongs to $\mathbb Z[X]$. $\blacksquare$
 source:
@@ -54,6 +54,3 @@ lean:
   scope: The small-divisor criterion finds the smaller factor over the field. The integral replacement preserves
     its degree and divides the original in the integer polynomial ring.
 solves: x.ring.reduction.half-degree
-annotations:
-  quoted:
-  - 'The unit classification ring.content.units is quoted pending its proof in #424.'

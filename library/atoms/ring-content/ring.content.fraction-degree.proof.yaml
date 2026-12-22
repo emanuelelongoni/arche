@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* A degreewise factorisation over $R$ remains degreewise over $K$. The coefficient map preserves products [[ring.content.maps]]. Injectivity [[ring.forced.arithmetic]] preserves every nonzero leading coefficient, so both strict degree inequalities in [[ring.content.degreewise]] survive.
 
-  *Step 2.* A degreewise factorisation over $K$ yields one over $R$. A nonconstant polynomial is nonzero. For any proposed split use the quoted existence of a content of the first factor and apply [[ring.content.shift]]. Both new factors have exactly the old degrees, so both remain strictly smaller than the degree of $f$.
+  *Step 2.* A degreewise factorisation over $K$ yields one over $R$. A nonconstant polynomial is nonzero. For any proposed split use the existence of a content of the first factor from [[ring.content.class]] and apply [[ring.content.shift]]. Both new factors have exactly the old degrees, so both remain strictly smaller than the degree of $f$.
 
   *Step 3.* Irreducibility in the field is equivalent to degreewise irreducibility over the base. The first two implications show that absence of a smaller-degree split is the same in both rings. The field image is still nonconstant by injectivity, so [[ring.content.field-degree]] identifies this absence with irreducibility over $K$. $\blacksquare$
 source:
@@ -36,6 +36,9 @@ requires:
 - atom: ring.content.field-degree
   capability: apply
   reason: Replace degreewise irreducibility by ordinary irreducibility in the field.
+- atom: ring.content.class
+  capability: apply
+  reason: Choose a content and describe all possible choices by base units.
 parts:
 - id: idea
   title: The idea
@@ -69,10 +72,7 @@ hypotheses:
   - s3
 lean:
   path: lean/Arche/Lessons/Rings/GaussTransfer.lean
-  declaration: Arche.GaussTransfer.fractionIff
-  scope: Explicit ContentData input from the preceding fraction-content results. Equivalence by lifting a smaller
-    split and shifting one back via shift, with fieldIff for the image.
+  declaration: Arche.GaussTransfer.Full.fractionIff
+  scope: FractionContent supplies every field of ContentData. Equivalence by lifting a smaller split and shifting
+    one back via shift, with fieldIff for the image.
 proves: ring.content.fraction-degree
-annotations:
-  quoted:
-  - 'Existence of a representative from ring.content.class in #464.'

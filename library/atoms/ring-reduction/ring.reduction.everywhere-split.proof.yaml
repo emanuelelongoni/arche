@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The quartic is irreducible over the integers. The leading $1$ excludes a constant nonunit [[ring.content.units]] (quoted) and forces both leading coefficients in a split to be units since their product is $1$ [[ring.content.criteria]]. Change both signs if necessary to make the factors monic. Degree addition [[ring.content.polynomials]] allows a line times a cubic or two quadratics. A monic integer line gives an integer root by the quoted evaluation law, whereas $t^4+1>0$ for every integer $t$. For a quadratic split compare coefficients in
+  *Step 1.* The quartic is irreducible over the integers. The leading $1$ excludes a constant nonunit [[ring.content.units]] and forces both leading coefficients in a split to be units since their product is $1$ [[ring.content.criteria]]. Change both signs if necessary to make the factors monic. Degree addition [[ring.content.polynomials]] allows a line times a cubic or two quadratics. A monic integer line gives an integer root by the evaluation law [[ring.poly.evaluation]], whereas $t^4+1>0$ for every integer $t$. For a quadratic split compare coefficients in
   $$X^4+1=(X^2+aX+b)(X^2+cX+d).$$
   The cubic and constant terms give $c=-a$ and $bd=1$, hence $b=d=\pm1$. The quadratic coefficient gives $a^2=2b$. Neither $-2$ nor $2$ is an integer square, since $1^2<2<2^2$ and squares are nonnegative. No proper split remains.
 
@@ -30,6 +30,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Test a proposed integral linear factor by evaluating the quartic at its root.
 - atom: ring.content.units
   capability: apply
   reason: Exclude scalar factors over the integers and certify proper modular splits.
@@ -81,7 +84,3 @@ lean:
     compares coefficients. squareChoice uses cyclicity and parity. always gives the actual degree-two factors
     and degree preservation at every prime. allSplittings collects all three clauses.
 proves: ring.reduction.everywhere-split
-annotations:
-  quoted:
-  - 'Product evaluation is ring.poly.evaluation from #463.'
-  - 'The unit classification ring.content.units is quoted pending its proof in #424.'

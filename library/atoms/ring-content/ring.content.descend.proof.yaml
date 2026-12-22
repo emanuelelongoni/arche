@@ -11,10 +11,10 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every $b\in c(h)$ belongs to $c(f)$. Primitivity of $g$ over the base [[ring.content.gauss-ufd]] gives $1\in c(g)$ by the quoted agreement with base gcds. Multiplicativity [[ring.content.multiply]] now gives
+  *Step 1.* Every $b\in c(h)$ belongs to $c(f)$. Primitivity of $g$ over the base [[ring.content.gauss-ufd]] gives $1\in c(g)$ by the agreement with base gcds [[ring.content.agreement]]. Multiplicativity [[ring.content.multiply]] now gives
   $$b=1\cdot b\in c(g)c(h)=c(f).$$
 
-  *Step 2.* The quotient lies in $R[X]$. Since $f\in R[X]$, the quoted content membership criterion gives $c(f)\subseteq R$. Thus $c(h)\subseteq R$, and the reverse implication of the same criterion puts every coefficient of $h$ in $R$. $\blacksquare$
+  *Step 2.* The quotient lies in $R[X]$. Since $f\in R[X]$, the content membership criterion [[ring.content.membership]] gives $c(f)\subseteq R$. Thus $c(h)\subseteq R$, and the reverse implication of the same criterion puts every coefficient of $h$ in $R$. $\blacksquare$
 source:
   path: library/evidence/gauss-transfer.md
   original: true
@@ -26,6 +26,12 @@ requires:
 - atom: ring.content.multiply
   capability: apply
   reason: Carry $1$ times any quotient representative into the dividend.
+- atom: ring.content.agreement
+  capability: apply
+  reason: Read primitivity over the base as membership of one in the content.
+- atom: ring.content.membership
+  capability: apply
+  reason: Use the equivalence between integral coefficients and integral contents.
 parts:
 - id: idea
   title: The idea
@@ -56,10 +62,7 @@ hypotheses:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/GaussTransfer.lean
-  declaration: Arche.GaussTransfer.descent
-  scope: Explicit ContentData input from the preceding fraction-content results. Obtain membership of all quotient
-    contents, then lift its coefficients to an actual base polynomial.
+  declaration: Arche.GaussTransfer.Full.descent
+  scope: FractionContent supplies every field of ContentData. Obtain membership of all quotient contents, then
+    lift its coefficients to an actual base polynomial.
 proves: ring.content.descend
-annotations:
-  quoted:
-  - 'The agreement and membership statements are ring.content.agreement and ring.content.membership from #464.'

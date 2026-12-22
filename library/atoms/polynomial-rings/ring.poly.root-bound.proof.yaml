@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $a$ is a root, $f=q(X)(X-a)$ with $q\ne0$ and $\deg f=\deg q+1$. The factorisation comes from [[ring.poly.remainder]]. The quotient cannot vanish since $f\ne0$. Degrees add over a domain by [[ring.content.polynomials]], and the factor $X-a$ has degree $1$. In particular successive extractions must stop, so every multiplicity is finite.
+  *Step 1.* If $a$ is a root, $f=q(X)(X-a)$ with $q\ne0$ and $\deg f=\deg q+1$. The factorisation comes from [[ring.poly.remainder]]. The quotient cannot vanish since $f\ne0$. Degrees add over a domain by [[ring.poly.product-degree]], and the factor $X-a$ has degree $1$. In particular successive extractions must stop, so every multiplicity is finite.
 
   *Step 2.* The root multiset of $f$ is that of $q$ with one extra copy of $a$. If $(X-a)^j$ is the largest power dividing $q$, then $(X-a)^{j+1}$ divides $f$. One more copy would give $(X-a)^{j+1}\mid q$ after cancelling $X-a$ in the polynomial domain [[ring.content.domain]], contrary to maximality.
 
@@ -28,7 +28,7 @@ requires:
 - atom: ring.poly.remainder
   capability: apply
   reason: Remove a root and recognise the final nonvanishing quotient.
-- atom: ring.content.polynomials
+- atom: ring.poly.product-degree
   capability: apply
   reason: Decrease the degree by exactly one per extraction.
 - atom: ring.content.domain

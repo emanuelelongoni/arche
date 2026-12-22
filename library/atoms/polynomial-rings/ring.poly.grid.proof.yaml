@@ -21,7 +21,7 @@ body: |-
 
   *Step 2.* For every $a\in S^{n-1}$, all the values $q_j(a)$ are zero. Fix such an $a$. The polynomial $f_a(T)=\sum_j q_j(a)T^j$ over $R$ satisfies
   $$f_a(t)=p(a,t)=0\qquad(t\in S)$$
-  by [[ring.poly.evaluation]] and the grid hypothesis. The univariate root bound, quoted here, says that a nonzero polynomial over a domain has at most its degree many roots. As $S$ is infinite, $f_a$ is formally zero, so every coefficient is $0$.
+  by [[ring.poly.evaluation]] and the grid hypothesis. The univariate root bound [[ring.poly.too-many]] says that a nonzero polynomial over a domain has at most its degree many roots. As $S$ is infinite, $f_a$ is formally zero, so every coefficient is $0$.
 
   *Step 3.* Every coefficient polynomial is zero, hence so is $p$. The point $a$ was arbitrary. Each $q_j$ now vanishes on all of $S^{n-1}$, so induction gives $q_j=0$. In the displayed expansion no term remains. $\blacksquare$
 source:
@@ -29,6 +29,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.poly.too-many
+  capability: apply
+  reason: An infinite line of zeros forces the polynomial on that line to vanish identically.
 - atom: ring.poly.function
   capability: apply
   reason: Group the finite coefficient array by the last exponent.
@@ -78,6 +81,3 @@ lean:
   scope: Induct from zero variables, split off the first coordinate by finSuccEquiv, apply Polynomial.eq_zero_of_infinite_isRoot
     on every line and descend coefficient by coefficient.
 proves: ring.poly.grid
-annotations:
-  quoted:
-  - 'Univariate infinite-root criterion over a domain, ring.poly.too-many from #425, via Polynomial.eq_zero_of_infinite_isRoot.'

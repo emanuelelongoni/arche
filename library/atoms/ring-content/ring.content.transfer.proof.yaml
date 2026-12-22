@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Every common divisor of the integer coefficients is a unit. By [[ring.content.gcd]] such a divisor divides the positive content $1$. A divisor of $1$ has a multiplicative inverse in the integers. This excludes a nonunit integer constant from every factorisation.
 
-  *Step 2.* The two irreducibility tests are equivalent. The integers form a principal ideal domain [[ring.chains.integers]] and hence, by the quoted principal ideal domain theorem, a unique factorisation domain [[ring.content.unique]]. Their fraction field is $\mathbb Q$ [[ring.forced.rationals]]. For nonconstant $f$, [[ring.content.criterion]] gives
+  *Step 2.* The two irreducibility tests are equivalent. The integers form a principal ideal domain [[ring.chains.integers]] and hence, by the principal ideal domain theorem [[ring.factors.pid-unique]], a unique factorisation domain [[ring.content.unique]]. Their fraction field is $\mathbb Q$ [[ring.forced.rationals]]. For nonconstant $f$, [[ring.content.criterion]] gives
   $$f\text{ irreducible over }\mathbb Z\iff f\text{ primitive over }\mathbb Z\ \text{and irreducible over }\mathbb Q.$$
   Step 1 supplies primitivity in the reverse implication. In the forward implication simply retain rational irreducibility. $\blacksquare$
 source:
@@ -26,7 +26,7 @@ requires:
   reason: Supply the principal ideal property of the integers to transfer a primitive integer polynomial.
 - atom: ring.content.unique
   capability: read
-  reason: Use the quoted unique factorisation of the integers for this specialisation.
+  reason: Use the unique factorisation of the integers for this specialisation.
 - atom: ring.forced.rationals
   capability: apply
   reason: Identify the required field of fractions.
@@ -36,6 +36,9 @@ requires:
 - atom: ring.content.criterion
   capability: apply
   reason: Specialise the full criterion and drop the satisfied conjunct.
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: Check the base domain hypothesis for the primitive integer polynomial criterion.
 parts:
 - id: idea
   title: The idea
@@ -63,10 +66,7 @@ hypotheses:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/GaussTransfer.lean
-  declaration: Arche.GaussTransfer.integer
-  scope: Explicit ContentData input from the preceding fraction-content results. Specialisation of criterion
-    at the integer embedding into the rational field.
+  declaration: Arche.GaussTransfer.Full.integer
+  scope: FractionContent supplies every field of ContentData. Specialisation of criterion at the integer embedding
+    into the rational field.
 proves: ring.content.transfer
-annotations:
-  quoted:
-  - 'The principal ideal domain theorem ring.factors.pid-unique in #456 gives unique factorisation from ring.chains.integers.'

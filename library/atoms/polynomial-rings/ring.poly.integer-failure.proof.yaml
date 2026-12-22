@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every integer ideal is principal. The integers form a domain [[ring.forced.domain]]. We quote the Euclidean pair given by absolute value. By [[ring.euclid.generator]], each nonzero ideal has a generator of least absolute value, and $0$ generates the zero ideal. Thus $\mathbb Z$ is a principal ideal domain.
+  *Step 1.* Every integer ideal is principal. The integers form a domain [[ring.forced.domain]]. Absolute value gives a Euclidean pair by [[ring.euclid.absolute]]. By [[ring.euclid.generator]], each nonzero ideal has a generator of least absolute value, and $0$ generates the zero ideal. Thus $\mathbb Z$ is a principal ideal domain.
 
   *Step 2.* The integer polynomial ring is a domain with a nonprincipal ideal. The domain property passes to $\mathbb Z[X]$ by [[ring.content.domain]]. By [[ring.poly.even-constant]], $(X,2)$ consists of precisely the polynomials with even constant term. By the description of a generated ideal [[ring.chains.span]], its members are the combinations $aX+2b$ with polynomial multipliers. Taking $a=X$ and $b=0$ gives $X^2$, which integer multipliers miss since their quadratic coefficient is zero.
 
@@ -26,6 +26,9 @@ source:
   last: 13
 references: []
 requires:
+- atom: ring.euclid.absolute
+  capability: apply
+  reason: Use absolute value as the norm for the least-element argument.
 - atom: ring.forced.domain
   capability: apply
   reason: Use the integers as the coefficient domain.
@@ -73,6 +76,3 @@ lean:
     for nonprincipality, Ideal.mem_span_pair and the quadratic coefficient for the multiplier claims.
     No obstruction is assumed.
 proves: ring.poly.integer-failure
-annotations:
-  quoted:
-  - Absolute value gives a Euclidean pair on the integers (Arche.Lessons.Rings.Euclid.integers).

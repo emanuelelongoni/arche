@@ -16,7 +16,7 @@ body: |-
   $$f(X+1)=(X+1)^4-X=X^4+4X^3+6X^2+3X+1.$$
   Under [[ring.forced.reduction]] the even terms disappear and $3$ and $-1$ both become $1$. Thus the shift is optional.
 
-  *Step 2.* The binary quartic is irreducible. By [[ring.content.units]] (quoted) and degree addition [[ring.content.polynomials]] a proper split would use a line or two quadratics. A line would supply a root by the quoted evaluation law, but $q(0)=1$ and $q(1)=1+1+1=1$. Both quadratic factors must have leading and constant coefficients $1$, so the remaining possibility is
+  *Step 2.* The binary quartic is irreducible. By [[ring.content.units]] and degree addition [[ring.content.polynomials]] a proper split would use a line or two quadratics. A line would supply a root by the evaluation law [[ring.poly.evaluation]], but $q(0)=1$ and $q(1)=1+1+1=1$. Both quadratic factors must have leading and constant coefficients $1$, so the remaining possibility is
   $$q=(X^2+aX+1)(X^2+bX+1).$$
   The cubic coefficient gives $a+b=0$ and the linear one gives $a+b=1$. This is impossible.
 
@@ -26,6 +26,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Turn a potential linear factor into a zero at one of the two field elements.
 - atom: fld.indets.slots
   capability: apply
   reason: Compute the shift by $1$.
@@ -78,7 +81,3 @@ lean:
   scope: quarticF excludes roots and checks all coefficient equations by finite decision. translated applies
     liftMonic and shift. fourth checks direct reduction as well.
 solves: x.ring.reduction.binary-quartic
-annotations:
-  quoted:
-  - 'Product evaluation is ring.poly.evaluation from #463.'
-  - 'The unit classification ring.content.units is quoted pending its proof in #424.'

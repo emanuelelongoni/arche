@@ -10,7 +10,7 @@ body: |-
   $$p=a\prod_{j=1}^n(X-r_j),\qquad a,r_j\in S.$$
   Here $n$ is a nonnegative integer and the list allows repetitions. The product for $n=0$ is $1$, so constants split. Taking $a=0$ gives the zero polynomial regardless of the list. For a nonzero polynomial the coefficient at the highest power, called its leading coefficient, is $a$. Indeed only the product of all the $X$ terms can contribute to $X^n$, giving $a\ne0$.
 
-  For example, $2X^2-4X+2=2(X-1)^2$ splits over the integers. By the quoted product law for evaluation in a commutative ring, substituting $r_j$ gives a product with a zero factor. Each $r_j$ is therefore a root [[ring.splitting.roots]]. Without commutativity this substitution need not preserve products. Even with commutativity the factor list need not count all the roots. For nonconstant polynomials over fields this is the usual splitting condition [[fld.choices.splitting]].
+  For example, $2X^2-4X+2=2(X-1)^2$ splits over the integers. By the product law for evaluation [[ring.poly.evaluation]] in a commutative ring, substituting $r_j$ gives a product with a zero factor. Each $r_j$ is therefore a root [[ring.splitting.roots]]. Without commutativity this substitution need not preserve products. Even with commutativity the factor list need not count all the roots. For nonconstant polynomials over fields this is the usual splitting condition [[fld.choices.splitting]].
 source:
   path: library/evidence/splitting-fields.md
   original: true
@@ -18,6 +18,9 @@ source:
   last: 19
 references: []
 requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Check each proposed root by making one factor zero.
 - atom: ring.content.maps
   capability: read
   reason: Read the displayed factorisation in the larger coefficient ring.
@@ -27,6 +30,3 @@ requires:
 - atom: fld.choices.splitting
   capability: read
   reason: Compare the scalar convention with linear factorisation over fields.
-annotations:
-  quoted:
-  - Evaluation at a point of a commutative ring preserves products, by Polynomial.eval_mul.

@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* If $f$ does not divide $g$, the two polynomials are relatively prime. Suppose $f=tw$ where $t$ also divides $g$. If $t$ is a nonunit then $w$ is a unit by [[ring.content.criteria]]. Thus $t$ is an associate of $f$ by [[ring.factors.associates]], so $f$ divides $g$ after all. Every common divisor must therefore be a unit.
 
-  *Step 2.* A common root or a common divisor of positive degree in any extension forces $f\mid g$. If $f$ does not divide $g$, [[ring.splitting.common]] excludes a common root. For the factor test, use the quoted Bézout identity $uf+vg=1$ over $F$. The identity still holds in the extension by the quoted coefficient inclusion laws. A common divisor there divides both terms [[ring.factors.associates]], so it divides their sum $1$ and is a unit. By [[ring.content.units]] no such divisor has positive degree.
+  *Step 2.* A common root or a common divisor of positive degree in any extension forces $f\mid g$. If $f$ does not divide $g$, [[ring.splitting.common]] excludes a common root. The common divisor test [[ring.poly.common-factor]] also carries relative primality to the extension. To see the obstruction directly, use the Bézout identity [[ring.poly.bezout]] $uf+vg=1$ over $F$. The identity still holds in the extension by coefficient inclusion [[ring.content.maps]]. A common divisor there divides both terms [[ring.factors.associates]], so it divides their sum $1$ and is a unit. By [[ring.content.units]] no such divisor has positive degree.
 
   *Step 3.* If $f\mid g$, both extension tests hold. The irreducible $f$ has positive degree, since it is a nonzero nonunit over a field [[ring.content.units]]. It already supplies the common divisor over $F$. By [[ring.splitting.root]] it has a root $a$ in some extension. Writing $g=fh$ gives $g(a)=f(a)h(a)=0$ by substitution [[ring.reduction.root]]. This includes $g=0$.
 
@@ -26,6 +26,15 @@ source:
   last: 20
 references: []
 requires:
+- atom: ring.poly.common-factor
+  capability: apply
+  reason: Exclude new common factors of positive degree after extending the field.
+- atom: ring.content.maps
+  capability: apply
+  reason: Preserve the constant one when extending coefficients.
+- atom: ring.poly.bezout
+  capability: apply
+  reason: Obtain the combination that any common divisor must divide.
 - atom: ring.content.criteria
   capability: apply
   reason: Force the cofactor to be a unit in either irreducible factorisation.
@@ -90,6 +99,3 @@ hypotheses:
 - hypothesis: The second polynomial is also irreducible and not an associate of the first.
   used_in:
   - s4
-annotations:
-  quoted:
-  - Bézout identity over a field and preservation of sums and products by coefficient inclusion and evaluation.

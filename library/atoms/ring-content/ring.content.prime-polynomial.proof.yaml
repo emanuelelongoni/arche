@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* An irreducible constant $r$ is prime in $R[X]$. It is irreducible in $R$ since a split into base nonunits would remain such a split by [[ring.content.units]]. Hence $r$ is prime in $R$ by [[ring.content.ufd]]. Suppose $r\mid fg$. By the quoted constant divisor and membership tests and [[ring.content.multiply]], $r$ divides every $ab$ with $a\in c(f)$ and $b\in c(g)$ in the base. If $r$ divides every $a$, it divides $f$. Otherwise fix one $a$ not divisible by $r$. Primality forces $r\mid b$ for every $b$, so $r\mid g$.
+  *Step 1.* An irreducible constant $r$ is prime in $R[X]$. It is irreducible in $R$ since a split into base nonunits would remain such a split by [[ring.content.units]]. Hence $r$ is prime in $R$ by [[ring.content.ufd]]. Suppose $r\mid fg$. By the constant divisor test [[ring.content.division]] and membership test [[ring.content.membership]] and [[ring.content.multiply]], $r$ divides every $ab$ with $a\in c(f)$ and $b\in c(g)$ in the base. If $r$ divides every $a$, it divides $f$. Otherwise fix one $a$ not divisible by $r$. Primality forces $r\mid b$ for every $b$, so $r\mid g$.
 
-  *Step 2.* A nonconstant irreducible $p$ is primitive and, over the field, divides a factor of any product it divides. Assume $p\mid fg$. By [[ring.content.criterion]] it is primitive and remains irreducible in $K[X]$ for the fraction field $K$. By the quoted Euclidean theorem over a field, $K[X]$ is Euclidean, hence principal by [[ring.euclid.generator]]. The quoted principal ideal domain theorem gives unique factorisation there, so [[ring.content.ufd]] makes $p$ prime there. Mapping the product and divisibility relation by [[ring.content.maps]] now gives $p\mid f$ or $p\mid g$ over $K$.
+  *Step 2.* A nonconstant irreducible $p$ is primitive and, over the field, divides a factor of any product it divides. Assume $p\mid fg$. By [[ring.content.criterion]] it is primitive and remains irreducible in $K[X]$ for the fraction field $K$. By the Euclidean theorem over a field [[ring.euclid.polynomials]], $K[X]$ is Euclidean, hence principal by [[ring.euclid.generator]]. The principal ideal domain theorem [[ring.factors.pid-unique]] gives unique factorisation there, so [[ring.content.ufd]] makes $p$ prime there. Mapping the product and divisibility relation by [[ring.content.maps]] now gives $p\mid f$ or $p\mid g$ over $K$.
 
   *Step 3.* The divisor is prime over the base in both cases. For the selected factor, say $f=ph$ with $h\in K[X]$, primitivity gives $h\in R[X]$ by [[ring.content.descend]]. The same argument applies if the selected factor is $g$. Thus the product condition holds also for nonconstant $p$. In both cases irreducibility already ensures a nonzero nonunit by [[ring.content.criteria]], completing primality. $\blacksquare$
 source:
@@ -46,6 +46,18 @@ requires:
 - atom: ring.euclid.generator
   capability: apply
   reason: Pass from the Euclidean polynomial ring over the field to a principal ideal domain.
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: Obtain unique factorisation for polynomials over the fraction field before testing a nonconstant irreducible.
+- atom: ring.content.division
+  capability: apply
+  reason: Detect constant polynomial divisibility by testing every content.
+- atom: ring.content.membership
+  capability: apply
+  reason: Use the equivalence between integral coefficients and integral contents.
+- atom: ring.euclid.polynomials
+  capability: apply
+  reason: Apply polynomial division by degree over a field.
 parts:
 - id: idea
   title: The idea
@@ -57,7 +69,8 @@ steps:
   output: An irreducible constant $r$ is prime in $R[X]$.
 - id: s2
   title: Pass to the fraction field
-  output: A nonconstant irreducible $p$ is primitive and, over the field, divides a factor of any product it divides.
+  output: A nonconstant irreducible $p$ is primitive and, over the field, divides a factor of any product it
+    divides.
 - id: s3
   title: Bring back the quotient
   output: The divisor is prime over the base in both cases.
@@ -77,12 +90,8 @@ hypotheses:
   - s3
 lean:
   path: lean/Arche/Lessons/Rings/GaussTransfer.lean
-  declaration: Arche.GaussTransfer.allPrime
-  scope: Explicit ContentData input from the preceding fraction-content results. Constant case via constantPrime,
-    divides and multiplicativity. Positive degree via criterion, primality over the field polynomial ring and
-    descent. No polynomial UFD instance is used for the base conclusion.
+  declaration: Arche.GaussTransfer.Full.allPrime
+  scope: FractionContent supplies every field of ContentData. Constant case via constantPrime, divides and
+    multiplicativity. Positive degree via criterion, primality over the field polynomial ring and descent.
+    No polynomial UFD instance is used for the base conclusion.
 proves: ring.content.prime-polynomial
-annotations:
-  quoted:
-  - 'Constant divisor and membership are ring.content.division and ring.content.membership from #464. The field
-    case uses ring.euclid.polynomials from #457 and ring.factors.pid-unique from #456.'

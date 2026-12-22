@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There are $p(p-1)/2$ monic irreducible quadratics. Of the $p^2$ choices for the two lower coefficients, the reducible ones are products $(X-a)(X-b)$ by [[ring.reduction.quadratic]] and [[geo.vanish.factor]]. The unordered pair of roots including multiplicity determines the product and is recovered by the quoted uniqueness of factorisation over a field. There are $p$ repeated pairs and $\binom p2$ distinct pairs, leaving
+  *Step 1.* There are $p(p-1)/2$ monic irreducible quadratics. Of the $p^2$ choices for the two lower coefficients, the reducible ones are products $(X-a)(X-b)$ by [[ring.reduction.quadratic]] and [[geo.vanish.factor]]. The unordered pair of roots including multiplicity determines the product and is recovered by unique factorisation in $\mathbb F_p[X]$. Indeed, [[ring.ideals.polynomial-pid]] makes this ring principal, so [[ring.factors.pid-unique]] applies. Requiring each factor to be monic removes the ambiguity from units. There are $p$ repeated pairs and $\binom p2$ distinct pairs, leaving
   $$p^2-p-\binom p2=\frac{p(p-1)}2.$$
 
   *Step 2.* The two reducible types contribute $\binom p3+2\binom p2+p$ and $p^2(p-1)/2$ cubics respectively. By [[ring.reduction.cubic]] a reducible cubic has a root and hence a monic linear factor. The remaining monic quadratic either splits or is irreducible. If it splits, the unordered triple of roots has three distinct entries, just two distinct entries with a choice of which repeats, or all entries equal. This gives
@@ -28,6 +28,12 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: Count unordered lists of monic irreducible factors without counting a polynomial twice.
+- atom: ring.ideals.polynomial-pid
+  capability: apply
+  reason: Apply principality over the field of prime order.
 - atom: ring.reduction.quadratic
   capability: apply
   reason: Identify the reducible monic quadratics by their field roots.
@@ -79,7 +85,3 @@ techniques:
   span:
   - s2
   - s3
-annotations:
-  quoted:
-  - 'Unique monic factorisation over the field follows from ring.euclid.polynomials and ring.factors.pid-unique
-    in #457 and #456.'

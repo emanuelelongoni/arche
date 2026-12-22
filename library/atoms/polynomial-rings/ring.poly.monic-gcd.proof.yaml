@@ -11,12 +11,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There is a monic $d$ with $(d)=(f,g)$. The quoted principal ideal theorem for polynomials over a field gives a generator $c$. Since the ideal contains a nonzero input by [[ring.chains.span]], $c\ne0$. Let $u$ be its leading coefficient. By [[ring.witt.field]] the inverse of $u$ exists, so $d=u^{-1}c$ is monic. Each of $c,d$ divides the other, giving identical ideals by [[ring.factors.associates]].
+  *Step 1.* There is a monic $d$ with $(d)=(f,g)$. The principal ideal theorem for polynomials over a field [[ring.ideals.polynomial-pid]] gives a generator $c$. Since the ideal contains a nonzero input by [[ring.chains.span]], $c\ne0$. Let $u$ be its leading coefficient. By [[ring.witt.field]] the inverse of $u$ exists, so $d=u^{-1}c$ is monic. Each of $c,d$ divides the other, giving identical ideals by [[ring.factors.associates]].
 
   *Step 2.* We have $d\mid f$, $d\mid g$ and $af+bg=d$ for some $a,b\in F[X]$. The divisibilities say that the two generators belong to $(d)$. For the reverse inclusion, the combinations $af+bg$ contain $f,g$ and form an ideal since sums, negatives and polynomial multiples are again combinations. Every ideal containing $f,g$ contains them all, so [[ring.chains.span]] identifies this set with $(f,g)$. In particular it contains $d$.
 
   *Step 3.* The generator is the unique monic gcd. Any common divisor divides $af+bg$, hence $d$. A second monic gcd $e$ would divide $d$ and be divisible by it by [[ring.poly.gcd-convention]]. Write $d=ue$ and $e=vd$. Cancelling nonzero $d$ in $d=uvd$ is valid by [[ring.content.domain]]. Thus $uv=1$, and [[ring.content.units]] makes $u$ a constant. Comparing leading coefficients gives $1=u\cdot1$, so $d=e$. $\blacksquare$
 requires:
+- atom: ring.ideals.polynomial-pid
+  capability: apply
+  reason: Choose a generator for the ideal of the two inputs.
 - atom: ring.chains.span
   capability: apply
   reason: Use minimality to identify the pair ideal with the set of combinations.
@@ -74,6 +77,3 @@ lean:
     and monic_normalize, obtains the two divisibilities and Ideal.mem_span_pair, and proves greatestness
     by the combination. eq_of_monic_of_associated supplies the monic uniqueness argument. Only at the
     end do monic and universal identify the result with the library gcd.
-annotations:
-  quoted:
-  - Over a field, polynomial division makes the polynomial ring a principal ideal domain.

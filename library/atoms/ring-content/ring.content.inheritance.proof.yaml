@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The polynomial domain has irreducible factorisations for its nonzero nonunits. It is a domain by [[ring.content.domain]]. By [[ring.content.irreducibles]] every nonzero polynomial has an irreducible list up to a unit. For a nonunit the list cannot be empty, since the empty product is $1$.
 
-  *Step 2.* The factorisations are essentially unique, so the polynomial ring has unique factorisation. By [[ring.content.prime-polynomial]] each listed factor is prime. Apply the quoted prime matching theorem in the polynomial domain. Any two lists agree up to reordering and unit factors, which together with existence gives [[ring.content.unique]]. $\blacksquare$
+  *Step 2.* The factorisations are essentially unique, so the polynomial ring has unique factorisation. By [[ring.content.prime-polynomial]] each listed factor is prime. Apply the prime matching theorem [[ring.factors.matching]] in the polynomial domain. Any two lists agree up to reordering and unit factors, which together with existence gives [[ring.content.unique]]. $\blacksquare$
 source:
   path: library/evidence/gauss-transfer.md
   original: true
@@ -31,6 +31,9 @@ requires:
 - atom: ring.content.unique
   capability: read
   reason: Combine existence with essential uniqueness.
+- atom: ring.factors.matching
+  capability: apply
+  reason: Match the two lists of irreducibles using primality.
 parts:
 - id: idea
   title: The idea
@@ -52,11 +55,7 @@ hypotheses:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/GaussTransfer.lean
-  declaration: Arche.GaussTransfer.inheritance
-  scope: Explicit ContentData input from the preceding fraction-content results. Assemble factorization and
-    allPrime via UniqueFactorizationMonoid.of_exists_prime_factors, without invoking the inherited base polynomial
-    UFD instance.
+  declaration: Arche.GaussTransfer.Full.inheritance
+  scope: FractionContent supplies every field of ContentData. Assemble factorization and allPrime via UniqueFactorizationMonoid.of_exists_prime_factors,
+    without invoking the inherited base polynomial UFD instance.
 proves: ring.content.inheritance
-annotations:
-  quoted:
-  - 'Prime matching is ring.factors.matching from #455.'

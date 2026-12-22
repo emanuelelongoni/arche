@@ -1,3 +1,4 @@
+import Arche.Lessons.Rings.FractionContent
 import Arche.Lessons.Rings.PrimitiveProducts
 import Mathlib.Algebra.Polynomial.Lifts
 import Mathlib.RingTheory.Localization.NumDen
@@ -15,8 +16,7 @@ open UniqueFactorizationMonoid Polynomial
 variable {R K : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
 local notation "j" => algebraMap R K
 
-/-- The content results supplied by the preceding ticket, stated as explicit inputs
-until both modules share a base. The last condition is constant divisibility. -/
+/-- The properties used in the transfer proofs, instantiated by supplied below. The last condition is constant divisibility. -/
 structure ContentData (R K : Type*) [CommRing R] [Field K] [Algebra R K] where
   c : K[X] → Set K
   existsC : ∀ f, (c f).Nonempty
@@ -399,4 +399,92 @@ theorem worked (d : ContentData ℤ ℚ) :
     Prime (line 1) ∧ Prime (line 3) := by
   obtain ⟨a,b,c,e,f,g,h,i,k,l,m⟩ := sample d
   exact ⟨a,b,c,e,f,g,h,i,k,l,m,linePrime d 1,linePrime d 3⟩
+
+section
+open Arche.FractionContent
+variable (R K : Type*) [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
+variable [UniqueFactorizationMonoid R] [NormalizationMonoid R] [DecidableEq R]
+
+/-- The relative content of a polynomial over the fraction field. -/
+noncomputable def supplied : ContentData R K where
+  c := contents R
+  existsC := existsContent R
+  zero := contentZero R
+  extract := extract
+  units := fun _ _ h _ => scalingClass R h
+  membership := fun f => (membership R f).1
+  primitive := primitiveOver
+  divides := divides
+end
+
+namespace Full
+
+theorem gauss [NormalizationMonoid R] [DecidableEq R] (f g : K[X]) :
+    (supplied R K).c (f*g) = {z | ∃ a ∈ (supplied R K).c f, ∃ b ∈ (supplied R K).c g, z = a*b} ∧
+    (1 ∈ (supplied R K).c f → 1 ∈ (supplied R K).c g → 1 ∈ (supplied R K).c (f*g)) := by
+  exact GaussTransfer.gauss (supplied R K) f g
+
+theorem descent {f g : R[X]} {h : K[X]} (hg : g.IsPrimitive) (he : f.map j = g.map j * h) :
+    ∃ q : R[X], q.map j = h := by
+  classical
+  let _ : StrongNormalizationMonoid R := UniqueFactorizationMonoid.strongNormalizationMonoid
+  exact GaussTransfer.descent (supplied R K) hg he
+
+theorem shift [NormalizationMonoid R] [DecidableEq R] {f : R[X]} {g h : K[X]} (hf : f ≠ 0) (he : f.map j = g*h)
+    {a : K} (ha : a ∈ (supplied R K).c g) :
+    ∃ p q : R[X], f = p*q ∧ p.IsPrimitive ∧ g = C a * p.map j ∧
+      q.map j = C a * h ∧ p.natDegree = g.natDegree ∧ q.natDegree = h.natDegree := by
+  exact GaussTransfer.shift (supplied R K) hf he ha
+
+theorem fractionIff {f : R[X]} (hd : 0 < f.natDegree) :
+    Irreducible (f.map j) ↔ ¬ SmallSplit f := by
+  classical
+  let _ : StrongNormalizationMonoid R := UniqueFactorizationMonoid.strongNormalizationMonoid
+  exact GaussTransfer.fractionIff (supplied R K) hd
+
+theorem criterion {f : R[X]} (hd : 0 < f.natDegree) :
+    Irreducible f ↔ f.IsPrimitive ∧ Irreducible (f.map j) := by
+  classical
+  let _ : StrongNormalizationMonoid R := UniqueFactorizationMonoid.strongNormalizationMonoid
+  exact GaussTransfer.criterion (supplied R K) hd
+
+theorem integer (f : ℤ[X]) (hd : 0 < f.natDegree) (hp : f.IsPrimitive) :
+    Irreducible f ↔ Irreducible (f.map (algebraMap ℤ ℚ)) := by
+  classical
+  exact GaussTransfer.integer (supplied ℤ ℚ) f hd hp
+
+theorem factorization (f : R[X]) (hf : f ≠ 0) : Factors f := by
+  classical
+  let _ : StrongNormalizationMonoid R := UniqueFactorizationMonoid.strongNormalizationMonoid
+  exact GaussTransfer.factorization (supplied R (FractionRing R)) f hf
+
+theorem allPrime {p : R[X]} (hi : Irreducible p) : Prime p := by
+  classical
+  let _ : StrongNormalizationMonoid R := UniqueFactorizationMonoid.strongNormalizationMonoid
+  exact GaussTransfer.allPrime (supplied R (FractionRing R)) hi
+
+theorem inheritance : UniqueFactorizationMonoid R[X] := by
+  classical
+  let _ : StrongNormalizationMonoid R := UniqueFactorizationMonoid.strongNormalizationMonoid
+  exact GaussTransfer.inheritance (supplied R (FractionRing R))
+
+theorem lowest {f g p q : R[X]} (_hg : g ≠ 0) (_hq : q ≠ 0)
+    (hfg : IsRelPrime f g) (hpq : IsRelPrime p q) (e : f*q = g*p) :
+    Associated f p ∧ Associated g q := by
+  classical
+  let _ : StrongNormalizationMonoid R := UniqueFactorizationMonoid.strongNormalizationMonoid
+  exact GaussTransfer.lowest (supplied R (FractionRing R)) _hg _hq hfg hpq e
+
+theorem worked :
+    G*H = X^2 + C 4 * X + C 3 ∧
+    (1/2 : ℚ) ∈ (supplied ℤ ℚ).c G ∧ (2 : ℚ) ∈ (supplied ℤ ℚ).c H ∧ (1 : ℚ) ∈ (supplied ℤ ℚ).c (G*H) ∧
+    C (2 : ℚ) * G = L 1 ∧ C (1/2 : ℚ) * H = L 3 ∧
+    (line 1) * (line 3) = X^2 + C 4 * X + C 3 ∧
+    G.natDegree = 1 ∧ H.natDegree = 1 ∧
+    (line 1).natDegree = 1 ∧ (line 3).natDegree = 1 ∧
+    Prime (line 1) ∧ Prime (line 3) := by
+  classical
+  exact GaussTransfer.worked (supplied ℤ ℚ)
+
+end Full
 end Arche.GaussTransfer

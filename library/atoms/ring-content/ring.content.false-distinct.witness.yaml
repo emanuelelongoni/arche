@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The distinct integers $2$ and $-2$ are associate primes. Take the quoted unique factorisation of $\mathbb Z$ [[ring.content.unique]] in its rational field of fractions [[ring.forced.arithmetic]]. The quotient modulo $2$ is a field by [[ring.residues.prime-field]], so a product divisible by $2$ has a factor divisible by $2$. Since $2$ is neither zero nor a unit it is prime. The prime $2$ and its negative divide the same elements, since changing a quotient to its negative reverses the sign of a divisor. Thus they satisfy the same prime test [[ring.content.criteria]] and are associates [[ring.factors.associates]].
+  *Step 1.* The distinct integers $2$ and $-2$ are associate primes. The integers form a principal ideal domain [[ring.chains.integers]], hence by [[ring.factors.pid-unique]] a unique factorisation domain [[ring.content.unique]]. Work in their rational field of fractions [[ring.forced.arithmetic]]. The quotient modulo $2$ is a field by [[ring.residues.prime-field]], so a product divisible by $2$ has a factor divisible by $2$. Since $2$ is neither zero nor a unit it is prime. The prime $2$ and its negative divide the same elements, since changing a quotient to its negative reverses the sign of a divisor. Thus they satisfy the same prime test [[ring.content.criteria]] and are associates [[ring.factors.associates]].
 
   *Step 2.* The claimed invariance fails. The law for a single prime [[ring.content.laws]] gives
   $$v_{-2}(1)=0,\qquad v_{-2}(2\cdot1)=1.$$
@@ -26,7 +26,7 @@ requires:
   reason: Test whether a product vanishes modulo $2$ to establish primality.
 - atom: ring.content.unique
   capability: read
-  reason: Place the two signed primes in a quoted unique factorisation domain.
+  reason: Place the two signed primes in a unique factorisation domain.
 - atom: ring.forced.arithmetic
   capability: read
   reason: Test the identity as a rational fraction.
@@ -39,6 +39,12 @@ requires:
 - atom: ring.content.laws
   capability: apply
   reason: Compute both counts using the prime and identity cases.
+- atom: ring.chains.integers
+  capability: apply
+  reason: Apply the principal ideal property to the integers.
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: Justify working with prime exponents in the integers before comparing opposite primes.
 parts:
 - id: idea
   title: The idea

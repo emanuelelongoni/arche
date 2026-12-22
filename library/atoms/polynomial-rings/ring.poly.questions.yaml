@@ -8,15 +8,15 @@ gist: Polynomial arithmetic connects inheritance of ring properties with factori
 body: |-
   *From coefficients to factors*
 
-  A polynomial ring [[ring.poly.degree]] can retain one property of its coefficients while losing another. Integral domains remain domains [[ring.content.domain]]. Unique factorisation also passes to the polynomial ring by the quoted inheritance theorem [[ring.content.inheritance]]. The principal ideal property can fail, as $\mathbb Z[X]$ shows [[ring.poly.integer-failure]]. Even Euclidean division can be lost when we pass from $F[X]$ to $F[X,Y]$ over a field $F$ [[ring.poly.field-failure]].
+  A polynomial ring [[ring.poly.degree]] can retain one property of its coefficients while losing another. Integral domains remain domains [[ring.content.domain]]. Unique factorisation also passes to the polynomial ring by the inheritance theorem [[ring.content.inheritance]]. The principal ideal property can fail, as $\mathbb Z[X]$ shows [[ring.poly.integer-failure]]. Even Euclidean division can be lost when we pass from $F[X]$ to $F[X,Y]$ over a field $F$ [[ring.poly.field-failure]].
 
-  A factorisation over $S$ requires both factors to have coefficients in $S$. Passing from a domain to its fraction field [[ring.forced.arithmetic]] can make a constant factor invertible. For instance $2$ is a nonunit in $\mathbb Z$ and a unit in $\mathbb Q$. This is why the quoted comparison of irreducibility over these two rings [[ring.content.transfer]] asks for a primitive polynomial.
+  A factorisation over $S$ requires both factors to have coefficients in $S$. Passing from a domain to its fraction field [[ring.forced.arithmetic]] can make a constant factor invertible. For instance $2$ is a nonunit in $\mathbb Z$ and a unit in $\mathbb Q$. This is why the comparison of irreducibility over these two rings [[ring.content.transfer]] asks for a primitive polynomial.
 
   *From division to roots*
 
-  Division asks how to reduce the degree of a remainder when the leading coefficient of a divisor may lack an inverse. Division by $X$ always works. Separate the constant term $r$ and write $p=Xq+r$. In contrast, modulo $4$ there is no expression $X=2Xq+r$ with constant $r$. The coefficient of $X$ on the right would be even. Once a polynomial is evaluated, a different issue appears. For example $X^2-X$ has nonzero coefficients over the field of two elements but takes the value $0$ at both $0$ and $1$. When do values determine coefficients?
+  Division asks how to reduce the degree of a remainder when the leading coefficient of a divisor may lack an inverse. Division by $X$ always works. Separate the constant term $r$ and write $p=Xq+r$. In contrast, modulo $4$ there is no expression $X=2Xq+r$ with constant $r$. The coefficient of $X$ on the right would be even. Once a polynomial is evaluated, a different issue appears. For example $X^2-X$ has nonzero coefficients over the field of two elements but takes the value $0$ at both $0$ and $1$. When do values determine coefficients? Over an infinite integral domain equality of the functions forces equality of the polynomials by [[ring.poly.identity]].
 
-  For two polynomials over a field, at least one nonzero, how does enlarging the field affect a monic greatest common divisor, meaning a monic common divisor divisible by every other common divisor? We quote the field extension result. The monic greatest common divisor stays the same, since it is a common divisor and its expression as a polynomial combination still holds in the larger field. How does division by $X-a$ detect a root $a$, and when does degree bound the number of roots? Modulo $8$ the four distinct classes $1,3,5,7$ are roots of $X^2-1$, since their squares $1,9,25,49$ all reduce to $1$.
+  For two polynomials over a field, at least one nonzero, how does enlarging the field affect a monic greatest common divisor, meaning a monic common divisor divisible by every other common divisor? By [[ring.poly.field-independent]] the monic greatest common divisor stays the same, since it is a common divisor and its expression as a polynomial combination [[ring.poly.monic-gcd]] still holds in the larger field. Division by $X-a$ detects a root $a$ by its zero remainder [[ring.poly.remainder]]. Over a domain the degree bounds the number of roots of a nonzero polynomial [[ring.poly.root-bound]]. Why require a domain? Modulo $8$ the four distinct classes $1,3,5,7$ are roots of $X^2-1$, since their squares $1,9,25,49$ all reduce to $1$.
 
   *Changing fields*
 
@@ -30,6 +30,21 @@ source:
   last: 24
 references: []
 requires:
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Locate the domain hypothesis violated by the four roots modulo eight.
+- atom: ring.poly.remainder
+  capability: apply
+  reason: Test a root by dividing by the corresponding linear polynomial.
+- atom: ring.poly.monic-gcd
+  capability: apply
+  reason: Express a nonzero gcd as a combination of the inputs.
+- atom: ring.poly.field-independent
+  capability: apply
+  reason: Identify the monic gcd after extending coefficients.
+- atom: ring.poly.identity
+  capability: apply
+  reason: Contrast the two-element example with evaluation over an infinite domain.
 - atom: ring.poly.degree
   capability: read
   reason: Use leading terms both to compare factors and to set a division target.
@@ -38,7 +53,7 @@ requires:
   reason: Start with the inherited domain property.
 - atom: ring.content.inheritance
   capability: read
-  reason: Distinguish the quoted inheritance of unique factorisation from that of principality.
+  reason: Distinguish the inheritance of unique factorisation from that of principality.
 - atom: ring.poly.integer-failure
   capability: read
   reason: Identify the integer example where a single generator is lost.
@@ -64,9 +79,3 @@ parts:
   title: From division to roots
 - id: fields
   title: Changing fields
-annotations:
-  quoted:
-  - Unique factorisation inheritance and the primitive integer comparison are quoted in the linked statements.
-    The questions on roots, derivatives and extension of the coefficient field are an overview.
-  - A monic greatest common divisor over a field has a polynomial combination representation and stays
-    a monic greatest common divisor under extension of the field.

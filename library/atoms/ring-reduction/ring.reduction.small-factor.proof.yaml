@@ -12,16 +12,22 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A rational divisor has degree between $1$ and $\lfloor n/2\rfloor$. In a proper rational split $f=uv$ neither nonzero factor is constant by [[ring.content.units]] (quoted). Arrange $\deg u\le\deg v$. Then [[ring.content.polynomials]] gives $2\deg u\le\deg u+\deg v=n$.
+  *Step 1.* A rational divisor has degree between $1$ and $\lfloor n/2\rfloor$. In a proper rational split $f=uv$ neither nonzero factor is constant by [[ring.content.units]]. Arrange $\deg u\le\deg v$. Then [[ring.content.polynomials]] gives $2\deg u\le\deg u+\deg v=n$.
 
-  *Step 2.* The primitive integer divisor has the same degree and its quotient is integral. Clear the denominators of $u$ with a nonzero integer $m$ and write $mu=cg$ with $c$ the positive content and $g$ primitive [[ring.content.gcd]]. Since the two scalars are nonzero, $\deg g=\deg u$. Now
+  *Step 2.* The primitive integer divisor has the same degree and its quotient is integral. To carry out the content shift [[ring.content.shift]], clear the denominators of $u$ with a nonzero integer $m$ and write $mu=cg$ with $c$ the positive content and $g$ primitive [[ring.content.gcd]]. Since the two scalars are nonzero, $\deg g=\deg u$. Now
   $$f=g\left(\frac c m v\right).$$
-  The quoted primitive divisor theorem (ring.content.descend) puts the parenthesised quotient in $\mathbb Z[X]$. This proves integer divisibility with the required upper and lower bounds. $\blacksquare$
+  The primitive divisor theorem [[ring.content.descend]] puts the parenthesised quotient in $\mathbb Z[X]$. This proves integer divisibility with the required upper and lower bounds. $\blacksquare$
 source:
   path: library/evidence/polynomial-reduction.md
   original: true
 references: []
 requires:
+- atom: ring.content.shift
+  capability: apply
+  reason: Move the factorisation to the integers while keeping the degree of each factor.
+- atom: ring.content.descend
+  capability: apply
+  reason: Show that the quotient by the primitive factor has integral coefficients.
 - atom: ring.content.units
   capability: apply
   reason: Ensure both rational factors have positive degree.
@@ -61,8 +67,3 @@ lean:
   scope: Mathlib irreducible_iff_lt_natDegree_lt produces the small rational factor. integerNormalization clears
     denominators. The primitive part divides over the integers by Gauss’s lemma.
 proves: ring.reduction.small-factor
-annotations:
-  quoted:
-  - 'The primitive divisor theorem ring.content.descend and the content shift in #465 allow passage from rational
-    divisibility to integer divisibility.'
-  - 'The unit classification ring.content.units is quoted pending its proof in #424.'

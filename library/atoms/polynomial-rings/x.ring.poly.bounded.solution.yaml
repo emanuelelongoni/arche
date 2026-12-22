@@ -16,13 +16,13 @@ body: |-
 
   $$a=a(up+vq)-u(ap+bq)=q(av-ub).$$
 
-  *Step 2.* The inputs cannot be relatively prime. Since $a\ne0$, both factors on the right are nonzero. By the quoted degree law for nonzero products [[ring.content.polynomials]],
+  *Step 2.* The inputs cannot be relatively prime. Since $a\ne0$, both factors on the right are nonzero. By the degree law for nonzero products [[ring.poly.product-degree]],
 
   $$\deg a=\deg q+\deg(av-ub)\ge\deg q,$$
 
   contradicting the bound on $a$.
 
-  *Step 3.* A common factor of positive degree gives both strict bounds. By [[ring.poly.coprime]], write $p=tr$ and $q=ts$ with $\deg t>0$. Since neither input vanishes, $r,s$ are nonzero. Choose $a=s$, $b=-r$. Then $sp-rq=str-rts=0$. By the quoted degree law for nonzero products [[ring.content.polynomials]],
+  *Step 3.* A common factor of positive degree gives both strict bounds. By [[ring.poly.coprime]], write $p=tr$ and $q=ts$ with $\deg t>0$. Since neither input vanishes, $r,s$ are nonzero. Choose $a=s$, $b=-r$. Then $sp-rq=str-rts=0$. By the degree law for nonzero products [[ring.poly.product-degree]],
 
   $$\deg s=\deg q-\deg t<\deg q,\qquad \deg(-r)=\deg p-\deg t<\deg p.$$
 
@@ -33,7 +33,7 @@ requires:
 - atom: ring.poly.bezout
   capability: apply
   reason: Eliminate the term involving the first input using a combination equal to the identity.
-- atom: ring.content.polynomials
+- atom: ring.poly.product-degree
   capability: apply
   reason: Compare degrees in the forced divisibility and in each quotient by the common factor.
 - atom: ring.poly.coprime
@@ -93,6 +93,3 @@ relations:
 - relation: illuminates
   target: ring.poly.zero-relation
   reason: Locate the obstruction when the first input vanishes.
-annotations:
-  quoted:
-  - Degrees add for nonzero products over a domain, and the degree of zero is minus infinity.

@@ -72,7 +72,7 @@ theorem printed :
   have := congrArg (fun p : ℤ[X] => p.coeff 0) eq
   norm_num [mul_coeff_zero, coeff_add, coeff_X, coeff_C] at this
 
-theorem cubic (data : Arche.GaussTransfer.ContentData ℤ ℚ) :
+theorem cubic :
     ((1 : ℤ)^3 - 3*1 - 1 = -3) ∧ ((-1 : ℤ)^3 - 3*(-1) - 1 = 1) ∧
     (∀ n : ℤ, n^3 - 3*n - 1 ≠ 0) ∧ Irreducible (X^3 - C 3 * X - 1 : ℤ[X]) ∧
     (∀ t : ℚ, t^3 - 3*t - 1 ≠ 0) ∧ Irreducible (X^3 - C 3 * X - 1 : ℚ[X]) := by
@@ -117,7 +117,7 @@ theorem cubic (data : Arche.GaussTransfer.ContentData ℤ ℚ) :
     · exact lineImpossible h g (e.trans (mul_comm _ _)) u
   let q : ℚ[X] := X^3 - C 3 * X - 1
   have irQ : Irreducible q := by
-    have hi := ((Arche.GaussTransfer.criterion data pos).mp irZ).2
+    have hi := ((Arche.GaussTransfer.Full.criterion (K := ℚ) pos).mp irZ).2
     simpa [p,q,Polynomial.map_sub,Polynomial.map_pow,Polynomial.map_mul,map_ofNat] using hi
   refine ⟨by norm_num,by norm_num,noZ,irZ,?_,irQ⟩
   intro t ht

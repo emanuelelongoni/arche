@@ -16,7 +16,7 @@ body: |-
   $$p=(X-s)^k q,\qquad q=a\prod_{r_j\ne s}(X-r_j).$$
   Thus the multiplicity in [[ring.splitting.roots]] is at least $k$.
 
-  *Step 2.* No further copy of $X-s$ divides the product after these $k$ copies are removed. By the quoted product law for evaluation, $q(s)=a\prod_{r_j\ne s}(s-r_j)\ne0$ because every factor is nonzero in the domain [[ring.forced.domain]]. If $(X-s)^{k+1}$ divided $p$, cancellation of $(X-s)^k$ would give $q=(X-s)h$ and hence $q(s)=0$. Cancellation holds since nonzero polynomial products have additive degrees [[ring.content.polynomials]]. The multiplicity is therefore exactly $k$ for every $s$, which determines the multiset [[grp.order.multiset]]. $\blacksquare$
+  *Step 2.* No further copy of $X-s$ divides the product after these $k$ copies are removed. By the product law for evaluation [[ring.poly.evaluation]], $q(s)=a\prod_{r_j\ne s}(s-r_j)\ne0$ because every factor is nonzero in the domain [[ring.forced.domain]]. If $(X-s)^{k+1}$ divided $p$, cancellation of $(X-s)^k$ would give $q=(X-s)h$ and hence $q(s)=0$. Cancellation holds since nonzero polynomial products have additive degrees [[ring.content.polynomials]]. The multiplicity is therefore exactly $k$ for every $s$, which determines the multiset [[grp.order.multiset]]. $\blacksquare$
 source:
   path: library/evidence/splitting-fields.md
   original: true
@@ -24,6 +24,9 @@ source:
   last: 10
 references: []
 requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Evaluate the remaining product to exclude a further copy of the same root.
 - atom: ring.splitting.linear
   capability: apply
   reason: Separate the factors with the chosen label.
@@ -73,6 +76,3 @@ hypotheses:
 - hypothesis: The displayed product splits the polynomial.
   used_in:
   - s1
-annotations:
-  quoted:
-  - Evaluation at a point of a commutative ring preserves products, by Polynomial.eval_mul.

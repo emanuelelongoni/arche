@@ -6,7 +6,7 @@ title: The polynomial Chinese remainder theorem
 gist: Pairwise coprime polynomial moduli allow arbitrary remainders, with a unique solution class modulo their
   product.
 body: |-
-  Let $F$ be a field and let $m_1,\ldots,m_n$ in $F[x]$ be pairwise coprime, with $n\ge1$. Here **coprime** means that polynomial multiples of the two moduli add to $1$. Over a field, the quoted polynomial Bézout theorem says this is equivalent to having no common factor of positive degree. Write $p\equiv q\pmod m$ when $m$ divides $p-q$.
+  Let $F$ be a field and let $m_1,\ldots,m_n$ in $F[x]$ [[ring.content.polynomials]] be pairwise coprime, with $n\ge1$. Here **coprime** means that polynomial multiples of the two moduli add to $1$. Over a field, the polynomial Bézout theorem [[ring.poly.bezout]] says this is equivalent to having no common factor of positive degree. Write $p\equiv q\pmod m$ when $m$ divides $p-q$ [[ring.content.criteria]].
 
   Given any $q_1,\ldots,q_n\in F[x]$, there exists $p\in F[x]$ with
   $$p\equiv q_i\pmod{m_i}\qquad(1\le i\le n).$$
@@ -16,6 +16,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.poly.bezout
+  capability: apply
+  reason: Pass between a polynomial combination equal to one and exclusion of a common factor of positive degree.
 - atom: ring.content.polynomials
   capability: read
   reason: Read polynomial products, sums and differences.
@@ -32,7 +35,3 @@ relations:
 - target: grp.products.crt.proof-bezout-idempotents
   reason: The same coefficients that separate two integer residue coordinates have polynomial counterparts.
   relation: illuminates
-annotations:
-  quoted:
-  - Over a field two polynomials admit a Bézout identity for 1 exactly when they have no common factor of positive
-    degree.

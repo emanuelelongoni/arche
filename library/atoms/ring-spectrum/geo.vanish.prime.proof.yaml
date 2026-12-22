@@ -1,0 +1,55 @@
+id: geo.vanish.prime.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+title: Recovering a prime from its radical
+gist: The prime power test gives one inclusion and exponent one gives the reverse.
+body: |-
+  *The idea*
+
+  Membership in the radical only says that some power has entered the ideal. For a prime ideal the power test removes the exponent. The convention allowing exponent zero calls for checking the unit as well.
+
+  *The argument*
+
+  *Step 1.* For a prime ideal $P$ in a unital commutative ring, $\sqrt P\subseteq P$. Take $a\in\sqrt P$. By [[geo.vanish.power]], $a^n\in P$ for some $n\ge0$. If $n=0$, then $1\in P$, contradicting properness. For $n>0$, [[ring.spec.powers]] gives $a\in P$.
+
+  *Step 2.* The prime ideal equals its radical. For $a\in P$ use the exponent one. Since $a^1=a\in P$, the radical contains $a$. This gives the other inclusion and hence equality. $\blacksquare$
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 9
+  last: 9
+references: []
+requires:
+- atom: geo.vanish.power
+  capability: apply
+  reason: Allow exponent zero when testing radical membership.
+- atom: ring.spec.powers
+  capability: apply
+  reason: Pass from a positive power to its base.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Remove the power
+  output: For a prime ideal $P$ in a unital commutative ring, $\sqrt P\subseteq P$.
+  after: []
+- id: s2
+  title: Insert a power
+  output: The prime ideal equals its radical.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.radicalPrime
+  scope: Unfolds radical membership and checks the prime power induction including zero, with exponent one
+    for the reverse inclusion.
+proves: geo.vanish.prime
+hypotheses:
+- hypothesis: P is a prime ideal in a commutative ring with identity.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,27 @@
+id: x.ring.maps.image-subring
+kind: problem
+cluster: ring-maps
+status: draft
+title: The image of a subring
+gist: Check the subring conditions for an image.
+body: Let $f:R\to S$ be a unital map of rings with identity. Let $A$ be a subring containing $1_R$. Prove that $f(A)$
+  is a subring of $S$ containing $1_S$.
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Transport the subring operations through the unital map.
+- atom: ring.seq.roman
+  capability: read
+  reason: Specify which identity belongs to the source subring.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+exercises:
+- atom: ring.forced.map
+  capability: apply
+- atom: ring.seq.roman
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

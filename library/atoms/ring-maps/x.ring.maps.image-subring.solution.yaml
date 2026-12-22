@@ -1,0 +1,43 @@
+id: x.ring.maps.image-subring.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Using the subring image theorem
+gist: The subring image theorem applies without surjectivity because both factors already have representatives.
+body: |-
+  *Answer*
+
+  If $A$ is a subring of $R$ containing $1_R$, then $f(A)$ is a subring of $S$ containing $1_S$. For products, both factors already have representatives in $A$, so no assumption about the rest of $S$ is needed.
+
+  *The argument*
+
+  *Step 1.* The subset $f(A)$ is a subring of $S$. The inclusion of the ambient identity lets us use the unital conclusion, so [[ring.maps.image-subring]] applies to $A$. $\blacksquare$
+requires:
+- atom: ring.maps.image-subring
+  capability: apply
+  reason: Use the image theorem for the given $A$.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+solves: x.ring.maps.image-subring
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the image theorem
+  output: The subset $f(A)$ is a subring of $S$.
+hypotheses:
+- hypothesis: The map preserves the ring operations and identity.
+  used_in:
+  - s1
+- hypothesis: The source subset is a subring with the ambient identity.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/MapImages.lean
+  declaration: Arche.MapImages.subImage
+  scope: The same theorem applied with the stated source subset.

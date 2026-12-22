@@ -387,3 +387,4 @@ import Arche.Lessons.Rings.PrimeIdeals
 import Arche.Lessons.Rings.MatrixIdeals
 import Arche.Lessons.Rings.Radicals
 import Arche.Lessons.Rings.RadicalUnits
+import Arche.Lessons.Rings.MapImages

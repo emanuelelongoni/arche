@@ -1,0 +1,43 @@
+id: nt.approx.kronecker.proof-by-small-steps
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Repeating a small step
+gist: One multiple is almost an integer, and its own multiples move slowly around the circle.
+body: |-
+  *The idea*
+
+  By Dirichlet's theorem some multiple $q\alpha$ differs from an integer by a small amount $\delta$, and $\delta\ne0$. The multiples of $\delta$ cannot jump over an interval that is longer than $|\delta|$.
+
+  *The argument*
+
+  *Step 1.* There are integers $q\ge1$ and $p$ for which $\delta=q\alpha-p$ satisfies $0<|\delta|<y-x$. Choose $N$ with $\frac1{N+1}<y-x$ in [[nt.approx.dirichlet]]. Since $\alpha$ is irrational, $\delta\ne0$.
+
+  *Step 2.* There are $n\ge1$ and $m$ with $x<n\alpha-m<y$. Suppose $\delta>0$. Choose an integer $s$ with $x+s>0$. Let $k\ge1$ be the least integer with $k\delta>x+s$. Then $k\delta\le x+s+\delta<y+s$. So $x<kq\alpha-(kp+s)<y$. If $\delta<0$, choose $s$ with $y+s<0$, and let $k\ge1$ be the least integer with $k\delta<y+s$. Then $k\delta\ge y+s+\delta>x+s$, and the same formula holds. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.kronecker
+requires:
+- atom: nt.approx.dirichlet
+  capability: apply
+  reason: Find a multiple that is almost an integer.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are integers $q\ge1$ and $p$ for which $\delta=q\alpha-p$ satisfies $0<|\delta|<y-x$.
+  title: A small step
+- id: s2
+  output: There are $n\ge1$ and $m$ with $x<n\alpha-m<y$.
+  title: Walk to the interval
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\alpha$ is irrational.
+  used_in:
+  - s1

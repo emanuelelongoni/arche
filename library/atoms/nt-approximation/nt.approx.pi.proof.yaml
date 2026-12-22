@@ -1,0 +1,57 @@
+id: nt.approx.pi.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: An integral that would be a small positive integer
+gist: If pi were a fraction, a polynomial could be chosen whose integral against the sine is an integer, positive
+  and arbitrarily small.
+body: |-
+  *The idea*
+
+  Suppose $\pi=a/b$. The polynomial $x^n(a-bx)^n/n!$ vanishes to high order at $0$ and at $\pi$. Integrate it against $\sin x$ from $0$ to $\pi$. Integration by parts shows that the result is an integer. It is positive, and it tends to $0$ as $n$ grows.
+
+  *The argument*
+
+  Suppose $\pi=a/b$ with integers $a,b\ge1$. For $n\ge1$ let $f(x)=\frac{x^n(a-bx)^n}{n!}$.
+
+  *Step 1.* All derivatives $f^{(k)}(0)$ and $f^{(k)}(\pi)$ with $k\ge0$ are integers. The polynomial $n!\,f$ has integer coefficients $c_n,\ldots,c_{2n}$ at $x^n,\ldots,x^{2n}$ and no other terms. So $f^{(k)}(0)$ is $\frac{k!}{n!}c_k$ for $n\le k\le2n$ and $0$ otherwise. These are integers. Moreover $f(\pi-x)=f(x)$, because $a-b(\pi-x)=bx$ and $b(\pi-x)=a-bx$. Hence $f^{(k)}(\pi)=(-1)^kf^{(k)}(0)$.
+
+  *Step 2.* The number $I=\int_0^\pi f(x)\sin x\,dx$ is an integer. Let $F=f-f''+f^{(4)}-\cdots+(-1)^nf^{(2n)}$. Then $F+F''=f$, because $f^{(2n+2)}=0$. So
+  $$(F'\sin x-F\cos x)'=F''\sin x+F\sin x=f\sin x,$$
+  and $I=F(\pi)+F(0)$. By the first step this is an integer.
+
+  *Step 3.* For large $n$ we have $0<I<1$, which is a contradiction. For $0<x<\pi$ both $f(x)$ and $\sin x$ are positive, so $I>0$. Also $0<x<\pi$ and $0<a-bx<a$ give $f(x)\sin x\le\frac{(\pi a)^n}{n!}$, so $I\le\pi\frac{(\pi a)^n}{n!}$. This tends to $0$ as $n\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.pi
+requires:
+- atom: nt.approx.pi
+  capability: read
+  reason: Know what is to be proved.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All derivatives $f^{(k)}(0)$ and $f^{(k)}(\pi)$ with $k\ge0$ are integers.
+  title: The derivatives at the ends are integers
+- id: s2
+  output: The number $I=\int_0^\pi f(x)\sin x\,dx$ is an integer.
+  title: The integral is an integer
+  after:
+  - s1
+- id: s3
+  output: For large $n$ we have $0<I<1$, which is a contradiction.
+  title: The integral is small
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\pi=a/b$ is assumed for a contradiction.
+  used_in:
+  - s1
+  - s2
+  - s3

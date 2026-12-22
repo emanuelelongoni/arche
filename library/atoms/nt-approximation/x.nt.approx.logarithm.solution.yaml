@@ -1,0 +1,44 @@
+id: x.nt.approx.logarithm.solution
+kind: solution
+cluster: nt-approximation
+status: draft
+title: Comparing the primes on both sides
+gist: An equation between powers must contain the same primes on both sides.
+body: |-
+  *The answer*
+
+  The number $\log_{10}m$ is rational only for the powers $m=1,10,100,\ldots$ of ten. In particular $\log_{10}2$ is irrational.
+
+  *The argument*
+
+  *Step 1.* If $\log_{10}m=p/q$ with integers $p\ge0$ and $q\ge1$, then $m^q=10^p=2^p5^p$. This is the definition of the logarithm. Since $m\ge1$, the logarithm is not negative.
+
+  *Step 2.* In this case $m$ is a power of $10$. A prime that divides $m$ divides $2^p5^p$, so it is $2$ or $5$. Hence $m=2^s5^t$, and $2^{sq}5^{tq}=2^p5^p$. The number of factors $2$ and the number of factors $5$ on both sides agree, so $sq=p=tq$ and $s=t$. Thus $m=10^s$. Conversely $\log_{10}10^s=s$. The number $2$ is not a power of $10$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.approx.logarithm
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Use that a prime which divides a power divides the base.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\log_{10}m=p/q$ with integers $p\ge0$ and $q\ge1$, then $m^q=10^p=2^p5^p$.
+  title: Write an equation between powers
+- id: s2
+  output: In this case $m$ is a power of $10$.
+  title: The exponents of the primes
+  after:
+  - s1
+hypotheses:
+- hypothesis: $m\ge1$ is an integer.
+  used_in:
+  - s1
+  - s2

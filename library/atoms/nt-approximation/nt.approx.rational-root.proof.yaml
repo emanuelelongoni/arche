@@ -1,0 +1,51 @@
+id: nt.approx.rational-root.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Clearing the denominator
+gist: After clearing denominators all terms but one are divisible by the denominator.
+body: |-
+  *The idea*
+
+  In $f(p/q)=0$ only the leading term keeps the full denominator $q^n$. So a prime in $q$ would have to divide $p$ as well.
+
+  *The argument*
+
+  Let $r=p/q$ with $q\ge1$, where $p$ and $q$ have no common prime divisor.
+
+  *Step 1.* We have $q=1$. Multiply $f(p/q)=0$ by $q^n$:
+  $$p^n=-q\,(c_{n-1}p^{n-1}+c_{n-2}p^{n-2}q+\cdots+c_0q^{n-1}).$$
+  If $q>1$, there is a prime $\ell$ that divides $q$ [[nt.primes.prime-divisor]]. It divides $p^n$ and so divides $p$, because a prime that divides a product divides a factor. This contradicts the choice of $p$ and $q$.
+
+  *Step 2.* The integer $r$ divides $c_0$. We have $c_0=-r(r^{n-1}+c_{n-1}r^{n-2}+\cdots+c_1)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.rational-root
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Take a prime divisor of the denominator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $q=1$.
+  title: The denominator is one
+- id: s2
+  output: The integer $r$ divides $c_0$.
+  title: The root divides the constant term
+  after:
+  - s1
+hypotheses:
+- hypothesis: The leading coefficient is $1$.
+  used_in:
+  - s1
+- hypothesis: The coefficients are integers.
+  used_in:
+  - s1
+  - s2

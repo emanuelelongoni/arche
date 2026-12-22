@@ -1,0 +1,45 @@
+id: nt.approx.root-two.proof-by-parity
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Both would be even
+gist: Numerator and denominator would have to be even, although the fraction was reduced.
+body: |-
+  *The idea*
+
+  A fraction can be written so that numerator and denominator are not both even. The equation $p^2=2q^2$ forces first one and then the other to be even.
+
+  *The argument*
+
+  Suppose that $p^2=2q^2$ with $q\ge1$. Divide $p$ and $q$ by $2$ as long as both are even. This ends, because $q\ne0$. So we may assume that $p$ and $q$ are not both even.
+
+  *Step 1.* The number $p$ is even. The square of an odd number is odd, since $(2k+1)^2=2(2k^2+2k)+1$, and $p^2=2q^2$ is even.
+
+  *Step 2.* The number $q$ is even as well, which is a contradiction. Write $p=2r$. Then $4r^2=2q^2$, so $q^2=2r^2$ is even. As in the first step $q$ is even. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.root-two
+requires:
+- atom: nt.approx.root-two
+  capability: read
+  reason: Know the equation that has no solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $p$ is even.
+  title: The numerator is even
+- id: s2
+  output: The number $q$ is even as well, which is a contradiction.
+  title: The denominator is even
+  after:
+  - s1
+hypotheses:
+- hypothesis: $q\ne0$.
+  used_in:
+  - s2

@@ -1,0 +1,46 @@
+id: nt.approx.beatty.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Counting the terms below a bound
+gist: The two sequences together have exactly m − 1 terms below m.
+body: |-
+  *The idea*
+
+  Do not ask which terms occur. Count how many terms of both sequences are less than $m$. If the count is always $m-1$, each step from $m$ to $m+1$ adds exactly one term.
+
+  *The argument*
+
+  *Step 1.* For every integer $m\ge1$ the two sequences together have exactly $m-1$ terms that are less than $m$. We have $\lfloor n\alpha\rfloor<m$ exactly for $n\alpha<m$, that is, for $1\le n<m/\alpha$. Since $m/\alpha$ is not an integer, there are $\lfloor m/\alpha\rfloor$ such $n$. The number $\beta$ is irrational as well, so the second sequence has $\lfloor m/\beta\rfloor$ such terms. The two numbers $m/\alpha$ and $m/\beta$ are not integers and have the sum $m$. So the sum of their integer parts is less than $m$ and more than $m-2$. It is $m-1$.
+
+  *Step 2.* Every $m\ge1$ occurs exactly once among all terms of both sequences. The number of terms equal to $m$ is the number of terms less than $m+1$ minus the number of terms less than $m$. By the first step this is $m-(m-1)=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.beatty
+requires:
+- atom: nt.approx.beatty
+  capability: read
+  reason: Know the relation between the two numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every integer $m\ge1$ the two sequences together have exactly $m-1$ terms that are less than $m$.
+  title: Count the terms below m
+- id: s2
+  output: Every $m\ge1$ occurs exactly once among all terms of both sequences.
+  title: Exactly one term equals m
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\alpha$ is irrational.
+  used_in:
+  - s1
+- hypothesis: $\frac1\alpha+\frac1\beta=1$.
+  used_in:
+  - s1

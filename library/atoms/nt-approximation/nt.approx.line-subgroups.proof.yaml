@@ -1,0 +1,45 @@
+id: nt.approx.line-subgroups.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: The smallest positive element
+gist: If there is a smallest positive element, it generates the group, and otherwise the group has arbitrarily small
+  steps.
+body: |-
+  *The idea*
+
+  Look at the greatest lower bound $c$ of the positive elements. If $c>0$, it is an element and all others are its multiples. If $c=0$, walk along the line in tiny steps that belong to $G$.
+
+  *The argument*
+
+  If $G=\{0\}$, take $c=0$. Otherwise $G$ has positive elements, because it contains $-g$ with $g$. Let $c\ge0$ be the greatest lower bound of the positive elements.
+
+  *Step 1.* If $c>0$, then $G=c\mathbb Z$. First, $c\in G$. Otherwise there would be elements $g<h$ of $G$ in the interval $(c,2c)$, since $c$ is the greatest lower bound and is not an element. Then $h-g$ would be a positive element less than $c$. Now let $g\in G$ and let $k$ be the integer with $kc\le g<(k+1)c$. Then $g-kc\in G$ and $0\le g-kc<c$, so $g=kc$.
+
+  *Step 2.* If $c=0$, then $G$ is dense. Let $x<y$. There is $g\in G$ with $0<g<y-x$. Let $k$ be the largest integer with $kg\le x$. Then $x<(k+1)g\le x+g<y$, and $(k+1)g\in G$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.line-subgroups
+requires:
+- atom: nt.approx.line-subgroups
+  capability: read
+  reason: Know the two cases.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $c>0$, then $G=c\mathbb Z$.
+  title: No small elements
+- id: s2
+  output: If $c=0$, then $G$ is dense.
+  title: Arbitrarily small elements
+hypotheses:
+- hypothesis: $G$ is closed under addition and subtraction.
+  used_in:
+  - s1
+  - s2

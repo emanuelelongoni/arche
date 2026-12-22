@@ -1,0 +1,19 @@
+id: nt.approx.e-squared
+kind: statement
+cluster: nt-approximation
+status: draft
+title: The square of e is irrational
+gist: Not only e but also its square has no denominator.
+body: The number $e^2$ is irrational. So $e$ is not a root of an equation $ax^2=b$ with integers $a\ne0$ and $b$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.e
+  capability: read
+  reason: Know that $e$ is irrational.
+relations:
+- relation: implies-in-context
+  target: nt.approx.e
+  reason: If $e$ were rational, its square would be rational.

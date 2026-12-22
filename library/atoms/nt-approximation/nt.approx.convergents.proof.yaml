@@ -1,0 +1,53 @@
+id: nt.approx.convergents.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Two inductions and a subtraction
+gist: The recursion preserves a determinant, and that determinant is the numerator of the error.
+body: |-
+  *The idea*
+
+  Neighbouring convergents differ by $1$ over the product of their denominators. The number $\alpha$ itself is the next convergent if $a_{k+1}$ is replaced by the exact number $\alpha_{k+1}$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $k=0$ we have $a_0\cdot0-1\cdot1=-1$. From $k$ to $k+1$,
+  $$p_{k+1}q_k-p_kq_{k+1}=(a_{k+1}p_k+p_{k-1})q_k-p_k(a_{k+1}q_k+q_{k-1})=-(p_kq_{k-1}-p_{k-1}q_k).$$
+
+  *Step 2.* Part (b) holds. For $k=0$ the right side is $\frac{\alpha_1a_0+1}{\alpha_1}=a_0+\frac1{\alpha_1}=\alpha$. Suppose it holds for $k$. Put $\alpha_{k+1}=a_{k+1}+\frac1{\alpha_{k+2}}$ and multiply numerator and denominator by $\alpha_{k+2}$. The numerator becomes $\alpha_{k+2}(a_{k+1}p_k+p_{k-1})+p_k=\alpha_{k+2}p_{k+1}+p_k$, and the denominator becomes $\alpha_{k+2}q_{k+1}+q_k$.
+
+  *Step 3.* Part (c) holds. By the first two steps
+  $$\alpha-\frac{p_k}{q_k}=\frac{p_{k-1}q_k-p_kq_{k-1}}{q_k(\alpha_{k+1}q_k+q_{k-1})}=\frac{(-1)^k}{q_k(\alpha_{k+1}q_k+q_{k-1})}.$$
+  Since $\alpha_{k+1}>a_{k+1}$, the last factor is larger than $q_{k+1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.convergents
+requires:
+- atom: nt.approx.continued-fraction
+  capability: apply
+  reason: Use the recursion for numerators and denominators.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The determinant
+- id: s2
+  output: Part (b) holds.
+  title: The exact value
+- id: s3
+  output: Part (c) holds.
+  title: The error
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $\alpha$ is irrational.
+  used_in:
+  - s2
+  - s3

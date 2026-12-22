@@ -1,0 +1,36 @@
+id: nt.approx.root-n.proof-by-descent
+kind: proof
+cluster: nt-approximation
+status: draft
+title: A smaller denominator
+gist: From the least possible denominator the distance to the next lower integer makes a smaller one.
+body: |-
+  *The idea*
+
+  If $\sqrt n$ is rational, there is a least $q\ge1$ for which $q\sqrt n$ is an integer. Multiply $q$ by the part of $\sqrt n$ after the decimal point. The result has the same property, but it is smaller.
+
+  *The argument*
+
+  *Step 1.* If $\sqrt n$ is rational, it is an integer. Let $q\ge1$ be the least integer for which $q\sqrt n$ is an integer. Let $m$ be the integer with $m\le\sqrt n<m+1$, and put $q'=q(\sqrt n-m)$. Then $q'=q\sqrt n-qm$ is an integer, and $0\le q'<q$. Also $q'\sqrt n=qn-m\cdot q\sqrt n$ is an integer. Since $q$ is the least positive integer with this property, $q'=0$. So $\sqrt n=m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.root-n
+requires:
+- atom: nt.approx.root-n
+  capability: read
+  reason: Know what is to be proved.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\sqrt n$ is rational, it is an integer.
+  title: Construct a smaller denominator
+hypotheses:
+- hypothesis: $n$ is an integer.
+  used_in:
+  - s1

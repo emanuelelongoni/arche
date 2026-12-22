@@ -1,0 +1,46 @@
+id: nt.approx.dirichlet.proof-by-mediants
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Closing in with fractions
+gist: Between two neighbouring fractions insert the mediant, and stop when its denominator is too large.
+body: |-
+  *The idea*
+
+  The *mediant* of $\frac ab<\frac cd$ is $\frac{a+c}{b+d}$. It lies between the two fractions. Start with two neighbouring integers around $\alpha$ and replace one end by the mediant again and again. Stop when the next denominator would be larger than $N$.
+
+  *The argument*
+
+  *Step 1.* There are integers $a,b,c,d$ with $1\le b,d\le N$, $b+d\ge N+1$, $bc-ad=1$ and $\frac ab\le\alpha\le\frac cd$. Start with $\frac m1$ and $\frac{m+1}1$ for the integer $m$ with $m\le\alpha<m+1$. If $b+d\le N$, compare $\alpha$ with the mediant and replace the end on the other side of $\alpha$ by the mediant. The equation is preserved, since $b(a+c)-a(b+d)=bc-ad$ and $(b+d)c-(a+c)d=bc-ad$. The new denominator is $b+d\le N$. The sum of the denominators grows in each step, so the process ends with $b+d\ge N+1$.
+
+  *Step 2.* One of $q=b$, $p=a$ and $q=d$, $p=c$ satisfies the claim. Let $\mu=\frac{a+c}{b+d}$. If $\alpha\le\mu$, then
+  $$0\le\alpha-\frac ab\le\mu-\frac ab=\frac{bc-ad}{b(b+d)}=\frac1{b(b+d)}\le\frac1{b(N+1)}.$$
+  If $\alpha\ge\mu$, then in the same way $0\le\frac cd-\alpha\le\frac cd-\mu=\frac1{d(b+d)}\le\frac1{d(N+1)}$. Multiply by $b$ or by $d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.dirichlet
+requires:
+- atom: nt.approx.dirichlet
+  capability: read
+  reason: Know the bound that is wanted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are integers $a,b,c,d$ with $1\le b,d\le N$, $b+d\ge N+1$, $bc-ad=1$ and $\frac ab\le\alpha\le\frac
+    cd$.
+  title: An interval with small denominators
+- id: s2
+  output: One of $q=b$, $p=a$ and $q=d$, $p=c$ satisfies the claim.
+  title: One end is close enough
+  after:
+  - s1
+hypotheses:
+- hypothesis: $N\ge1$.
+  used_in:
+  - s1

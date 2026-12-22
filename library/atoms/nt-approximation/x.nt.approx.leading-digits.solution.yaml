@@ -1,0 +1,49 @@
+id: x.nt.approx.leading-digits.solution
+kind: solution
+cluster: nt-approximation
+status: draft
+title: Logarithms turn first digits into an interval
+gist: The first digits of a number are determined by the fractional part of its logarithm.
+body: |-
+  *The answer*
+
+  Take logarithms to the base $10$ and use that $\log_{10}2$ is irrational.
+
+  *The argument*
+
+  Let $\alpha=\log_{10}2$.
+
+  *Step 1.* The digits of $2^n$ begin with those of $M$ if $\log_{10}M<n\alpha-m<\log_{10}(M+1)$ for an integer $m\ge0$. The condition says $M\cdot10^m<2^n<(M+1)10^m$. The numbers from $M\cdot10^m$ to $(M+1)10^m-1$ are those that consist of the digits of $M$ followed by $m$ more digits.
+
+  *Step 2.* There are such $n$ and $m$. The number $\alpha$ is irrational [[x.nt.approx.logarithm.solution]]. The open interval from $\log_{10}M$ to $\log_{10}(M+1)$ contains infinitely many disjoint open intervals, and by [[nt.approx.kronecker]] each contains a number $n\alpha-m$ with $n\ge1$. The interval is shorter than $1$, so for a given $n$ at most one of these numbers lies in it. So infinitely many $n$ occur, and $n$ can be chosen with $2^n\ge M+1$. Then $(M+1)10^m>2^n\ge M+1$ gives $m>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.approx.leading-digits
+requires:
+- atom: nt.approx.kronecker
+  capability: apply
+  reason: Reach an interval with multiples of a logarithm.
+- atom: x.nt.approx.logarithm.solution
+  capability: apply
+  reason: Know that $\log_{10}2$ is irrational.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The digits of $2^n$ begin with those of $M$ if $\log_{10}M<n\alpha-m<\log_{10}(M+1)$ for an integer $m\ge0$.
+  title: Translate the condition
+- id: s2
+  output: There are such $n$ and $m$.
+  title: Find the exponent
+  after:
+  - s1
+hypotheses:
+- hypothesis: $M\ge1$ is an integer.
+  used_in:
+  - s1
+  - s2

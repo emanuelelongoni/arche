@@ -1,0 +1,47 @@
+id: nt.approx.e-squared.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Balancing the series for e and for its inverse
+gist: Write the equation as a relation between e and 1/e, so that both series have small rests.
+body: |-
+  *The idea*
+
+  The series for $e^2$ converges too slowly for the argument that works for $e$. But $ae^2=b$ says the same as $ae=be^{-1}$. Both $e$ and $e^{-1}$ have series with the denominators $k!$.
+
+  *The argument*
+
+  For even $n\ge2$ let $R=n!\sum_{k>n}\frac1{k!}$ and $S=n!\sum_{k>n}\frac{(-1)^k}{k!}$.
+
+  *Step 1.* We have $0<R<\frac1n$ and $-\frac1n<S<0$. The first is shown in [[nt.approx.e.proof]]. The terms of $S$ have alternating signs and decreasing absolute values, and the first of them is $-\frac1{n+1}$. So $-\frac1{n+1}\le S<0$.
+
+  *Step 2.* There are no integers $a,b\ge1$ with $ae^2=b$. Otherwise $ae=be^{-1}$. The numbers $n!\,e-R$ and $n!\,e^{-1}-S$ are integers, because $n!/k!$ is an integer for $k\le n$. So
+  $$aR-bS=a(R-n!\,e)-b(S-n!\,e^{-1})$$
+  is an integer. By the first step it is positive and less than $\frac{a+b}n$. For an even $n\ge a+b$ this is impossible. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.e-squared
+requires:
+- atom: nt.approx.e.proof
+  capability: apply
+  reason: Estimate the rest of the series for $e$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $0<R<\frac1n$ and $-\frac1n<S<0$.
+  title: The two rests
+- id: s2
+  output: There are no integers $a,b\ge1$ with $ae^2=b$.
+  title: An integer between zero and one
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a$ and $b$ are fixed while $n$ grows.
+  used_in:
+  - s2

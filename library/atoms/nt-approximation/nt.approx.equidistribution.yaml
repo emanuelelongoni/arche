@@ -1,0 +1,17 @@
+id: nt.approx.equidistribution
+kind: statement
+cluster: nt-approximation
+status: draft
+title: Multiples of an irrational number are evenly spread
+gist: Every part of the circle is visited as often as its length suggests.
+body: |-
+  Let $\alpha$ be irrational and $0\le a<b\le1$. Write $\{t\}$ for the fractional part of $t$. Then
+  $$\frac1N\,\#\{n:1\le n\le N,\ a\le\{n\alpha\}<b\}\longrightarrow b-a\qquad(N\to\infty).$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.kronecker
+  capability: read
+  reason: Know that every interval is visited.

@@ -1,0 +1,45 @@
+id: nt.approx.dirichlet.proof-by-pigeonholes
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Too many points on a short segment
+gist: The fractional parts of the multiples cannot all be far apart from each other.
+body: |-
+  *The idea*
+
+  Mark the fractional parts of $0,\alpha,2\alpha,\ldots,N\alpha$ on the segment from $0$ to $1$, and also the end point $1$. Two of these $N+2$ points are close to each other. Their difference is a multiple of $\alpha$ minus an integer.
+
+  *The argument*
+
+  For $0\le i\le N$ let $t_i=i\alpha-m_i$, where $m_i$ is the integer with $0\le t_i<1$. Let $t_{N+1}=1=0\cdot\alpha-(-1)$.
+
+  *Step 1.* Two of the points $t_0,\ldots,t_{N+1}$, with different indices, have a distance of at most $\frac1{N+1}$. Put the $N+2$ points in order. The least is $0$ and the largest is $1$. The $N+1$ gaps between neighbours have the sum $1$, so one of them is at most $\frac1{N+1}$.
+
+  *Step 2.* There are $p$ and $q$ as claimed. Each of the two points has the form $i\alpha-m$ with $0\le i\le N$ and an integer $m$. The two values of $i$ are different: the only two points with the same $i$ are $0$ and $1$, and their distance is $1>\frac1{N+1}$, because $N\ge1$. Subtract the point with the smaller $i$ from the other. The result is $q\alpha-p$ with $1\le q\le N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.dirichlet
+requires:
+- atom: nt.approx.dirichlet
+  capability: read
+  reason: Know the bound that is wanted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two of the points $t_0,\ldots,t_{N+1}$, with different indices, have a distance of at most $\frac1{N+1}$.
+  title: Two points are close
+- id: s2
+  output: There are $p$ and $q$ as claimed.
+  title: Take the difference
+  after:
+  - s1
+hypotheses:
+- hypothesis: $N\ge1$.
+  used_in:
+  - s2

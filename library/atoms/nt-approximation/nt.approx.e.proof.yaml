@@ -1,0 +1,46 @@
+id: nt.approx.e.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: The rest of the series
+gist: Multiplied by a factorial, the rest of the series would be a positive integer smaller than one.
+body: |-
+  *The idea*
+
+  If $e=p/q$, then $q!\,e$ is an integer. The first terms of $q!\,e$ are integers too, so the rest is one. But the rest is positive and less than $1$.
+
+  *The argument*
+
+  For $q\ge1$ let $R=q!\sum_{k>q}\frac1{k!}$.
+
+  *Step 1.* We have $0<R<\frac1q$. All terms are positive. For $k=q+j$ with $j\ge1$ the term is $\frac1{(q+1)(q+2)\cdots(q+j)}\le\frac1{(q+1)^j}$, with strict inequality for $j\ge2$. The geometric series $\sum_{j\ge1}(q+1)^{-j}$ has the sum $\frac1q$.
+
+  *Step 2.* The number $e$ is not of the form $p/q$ with integers $p$ and $q\ge1$. Otherwise $R=q!\,\frac pq-\sum_{k=0}^q\frac{q!}{k!}$ would be an integer. By the first step $0<R<1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.e
+requires:
+- atom: nt.approx.e
+  capability: read
+  reason: Know the series for $e$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $0<R<\frac1q$.
+  title: The rest is small
+- id: s2
+  output: The number $e$ is not of the form $p/q$ with integers $p$ and $q\ge1$.
+  title: The rest would be an integer
+  after:
+  - s1
+hypotheses:
+- hypothesis: $e$ is the sum of the reciprocals of the factorials.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,52 @@
+id: nt.approx.root-two.proof-by-counting-twos
+kind: proof
+cluster: nt-approximation
+status: draft
+title: An even and an odd number of twos
+gist: A square contains the factor two an even number of times, and twice a square an odd number of times.
+body: |-
+  *The idea*
+
+  Count how often the prime $2$ occurs in both sides of $p^2=2q^2$. On the left the number is even, on the right it is odd.
+
+  *The argument*
+
+  For an integer $m\ne0$ let $v(m)$ be the largest $k$ for which $2^k$ divides $m$.
+
+  *Step 1.* We have $v(mn)=v(m)+v(n)$ for all $m,n\ne0$. Write $m=2^{v(m)}m'$ and $n=2^{v(n)}n'$ with odd $m'$ and $n'$. Then $mn=2^{v(m)+v(n)}m'n'$, and $m'n'$ is odd.
+
+  *Step 2.* If $q\ne0$, then $p^2\ne2q^2$. Otherwise $p\ne0$, and the first step gives $2v(p)=1+2v(q)$. An even number is not odd. $\blacksquare$
+
+  *Remarks*
+
+  The fraction did not have to be reduced. The same count shows that $\sqrt[k]2$ is irrational for every $k\ge2$, because $kv(p)=1+kv(q)$ is impossible.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.root-two
+requires:
+- atom: nt.approx.root-two
+  capability: read
+  reason: Know the equation that has no solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $v(mn)=v(m)+v(n)$ for all $m,n\ne0$.
+  title: Count the factors two
+- id: s2
+  output: If $q\ne0$, then $p^2\ne2q^2$.
+  title: Compare the two sides
+  after:
+  - s1
+hypotheses:
+- hypothesis: $q\ne0$.
+  used_in:
+  - s1
+  - s2

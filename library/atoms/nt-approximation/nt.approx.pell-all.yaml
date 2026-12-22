@@ -1,0 +1,17 @@
+id: nt.approx.pell-all
+kind: statement
+cluster: nt-approximation
+status: draft
+title: All solutions of Pell's equation
+gist: One smallest solution produces all others by taking powers.
+body: |-
+  Let $d\ge1$ be an integer that is not a square. Among the solutions of $x^2-dy^2=1$ in integers $x,y\ge1$ let $(x_1,y_1)$ be the one with the least $y$, and let $\varepsilon=x_1+y_1\sqrt d$. The integer solutions $(x,y)$ of $x^2-dy^2=1$ are exactly those with
+  $$x+y\sqrt d=\pm\varepsilon^k\qquad(k\in\mathbb Z).$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.approx.pell
+  capability: read
+  reason: Know that a solution exists.

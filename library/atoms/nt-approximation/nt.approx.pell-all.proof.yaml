@@ -1,0 +1,57 @@
+id: nt.approx.pell-all.proof
+kind: proof
+cluster: nt-approximation
+status: draft
+title: Nothing fits between two powers
+gist: Dividing by the right power brings every solution into an interval that contains only the trivial one.
+body: |-
+  *The idea*
+
+  Solutions correspond to numbers $x+y\sqrt d$ that can be multiplied and inverted. The number $\varepsilon$ is the smallest one above $1$. If some solution lay between two neighbouring powers of $\varepsilon$, division would give one between $1$ and $\varepsilon$.
+
+  *The argument*
+
+  Let $U$ be the set of the numbers $x+y\sqrt d$ with integers $x,y$ and $x^2-dy^2=1$. The number determines $x$ and $y$, because $\sqrt d$ is irrational [[nt.approx.root-n]].
+
+  *Step 1.* The set $U$ is a group under multiplication, and the inverse of $x+y\sqrt d$ is $x-y\sqrt d$. The product of the two is $x^2-dy^2=1$. For a product, $(x+y\sqrt d)(x'+y'\sqrt d)=(xx'+dyy')+(xy'+yx')\sqrt d$, and
+  $$(xx'+dyy')^2-d(xy'+yx')^2=(x^2-dy^2)(x'^2-dy'^2)=1.$$
+
+  *Step 2.* The number $\varepsilon$ is the smallest element of $U$ that is larger than $1$. Let $\eta=x+y\sqrt d\in U$ with $\eta>1$. By the first step $0<x-y\sqrt d<1<\eta$. Adding and subtracting gives $x>0$ and $y>0$. So $y\ge y_1$. Since $x=\sqrt{1+dy^2}$ and $x_1=\sqrt{1+dy_1^2}$, also $x\ge x_1$. Hence $\eta\ge\varepsilon$.
+
+  *Step 3.* We have $U=\{\pm\varepsilon^k:k\in\mathbb Z\}$. By the first step all these numbers lie in $U$. Let $\eta\in U$. It is not $0$, and $-\eta\in U$, so we may assume $\eta>0$. Let $k$ be the integer with $\varepsilon^k\le\eta<\varepsilon^{k+1}$. Then $\eta\varepsilon^{-k}\in U$ and $1\le\eta\varepsilon^{-k}<\varepsilon$. By the second step $\eta\varepsilon^{-k}=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.pell-all
+requires:
+- atom: nt.approx.pell
+  capability: apply
+  reason: Know that a smallest solution exists.
+- atom: nt.approx.root-n
+  capability: apply
+  reason: Compare coefficients at an irrational root.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $U$ is a group under multiplication, and the inverse of $x+y\sqrt d$ is $x-y\sqrt d$.
+  title: Products and inverses are solutions
+- id: s2
+  output: The number $\varepsilon$ is the smallest element of $U$ that is larger than $1$.
+  title: The smallest solution above one
+  after:
+  - s1
+- id: s3
+  output: We have $U=\{\pm\varepsilon^k:k\in\mathbb Z\}$.
+  title: Every solution is a power
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $d$ is not a square.
+  used_in:
+  - s1

@@ -1,0 +1,36 @@
+id: nt.approx.root-n.proof-by-prime-divisors
+kind: proof
+cluster: nt-approximation
+status: draft
+title: No prime can hide in the denominator
+gist: A prime in the denominator would divide the square of the numerator and so the numerator.
+body: |-
+  *The idea*
+
+  If a reduced fraction is not whole, its square is not whole either. The primes of the denominator cannot be cancelled by the numerator.
+
+  *The argument*
+
+  *Step 1.* If $\sqrt n=p/q$, where $q\ge1$ and $p$ have no common prime divisor, then $q=1$. We have $p^2=nq^2$. If $q>1$, some prime $\ell$ divides $q$ [[nt.primes.prime-divisor]]. Then $\ell$ divides $p^2$. A prime that divides a product divides a factor, so $\ell$ divides $p$. This contradicts the choice of $p$ and $q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.approx.root-n
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Take a prime divisor of the denominator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\sqrt n=p/q$, where $q\ge1$ and $p$ have no common prime divisor, then $q=1$.
+  title: The denominator is one
+hypotheses:
+- hypothesis: $n$ is an integer.
+  used_in:
+  - s1

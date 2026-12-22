@@ -1,0 +1,29 @@
+id: nt.approx.false-cube.witness
+kind: witness
+cluster: nt-approximation
+status: draft
+title: The square root of two keeps its distance
+gist: Because p² − 2q² is a nonzero integer, no fraction can come too close.
+body: |-
+  Let $\alpha=\sqrt2$. For $q\ge1$ the integer $p^2-2q^2$ is not $0$ [[nt.approx.root-two]], so $|p^2-2q^2|\ge1$. Suppose $|\sqrt2-\frac pq|<\frac1{q^3}$. Then $\frac pq<\sqrt2+1$, and also $\frac pq>\sqrt2-1>0$. So $\frac pq+\sqrt2<4$, and
+  $$\Bigl|\sqrt2-\frac pq\Bigr|=\frac{|p^2-2q^2|}{q^2(\frac pq+\sqrt2)}>\frac1{4q^2}.$$
+  Hence $\frac1{4q^2}<\frac1{q^3}$, which means $q<4$. For each of $q=1,2,3$ only finitely many $p$ are possible. So there are finitely many pairs.
+
+  *What is true*
+
+  For $\sqrt2$ the exponent $2$ is the best possible. The same holds for every irrational root of a quadratic equation with integer coefficients, by [[nt.approx.liouville]]. There are numbers for which every exponent is possible, and [[nt.approx.liouville-number]] shows one.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.approx.false-cube
+requires:
+- atom: nt.approx.false-cube
+  capability: read
+  reason: Test the claim on a familiar number.
+- atom: nt.approx.root-two
+  capability: apply
+  reason: Know that $p^2-2q^2$ is never zero.
+parts:
+- id: what-is-true
+  title: What is true

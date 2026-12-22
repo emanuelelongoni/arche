@@ -19,7 +19,9 @@ body: |-
   $$v_p(n!)=\Bigl\lfloor\frac np\Bigr\rfloor+\sum_{i\ge1}\Bigl\lfloor\frac n{p^{i+1}}\Bigr\rfloor=\sum_{i\ge1}\Bigl\lfloor\frac n{p^i}\Bigr\rfloor.$$
 
   *Step 3.* Formula (b) holds for every $n\ge0$. We use induction again, and for $n=0$ both sides are $0$. For $n\ge1$ let $a$ be the last digit of $n$, so $n=pm+a$ and $s_p(n)=s_p(m)+a$. By the first step and the formula for $m$,
-  $$(p-1)\,v_p(n!)=(p-1)m+\bigl(m-s_p(m)\bigr)=pm-s_p(m)=(n-a)-\bigl(s_p(n)-a\bigr)=n-s_p(n).\qquad\blacksquare$$
+  $$(p-1)\,v_p(n!)=(p-1)m+\bigl(m-s_p(m)\bigr)=pm-s_p(m)=(n-a)-\bigl(s_p(n)-a\bigr)=n-s_p(n).$$
+
+  $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true

@@ -16,7 +16,9 @@ body: |-
   *Step 1.* For every $m\ge1$, the product of the primes $p$ with $m+1<p\le2m+1$ is at most $4^m$. Such a prime divides $(2m+1)!=\binom{2m+1}m\,m!\,(m+1)!$. It does not divide $m!$ or $(m+1)!$, whose factors are all smaller than $p$. So it divides $\binom{2m+1}m$. Different primes that divide a number have a product that divides it too, so the product is at most $\binom{2m+1}m$. This number occurs twice, as $\binom{2m+1}m$ and as $\binom{2m+1}{m+1}$, among the terms of $(1+1)^{2m+1}=2\cdot4^m$. Hence $\binom{2m+1}m\le4^m$.
 
   *Step 2.* For every $n\ge0$, $T(n)\le4^n$. We use induction on $n$ and assume the bound for all smaller numbers. For $n=0,1,2$ the products are $1,1,2$, and the bounds are $1,4,16$. If $n>2$ is even, then $n$ is not prime, and $T(n)=T(n-1)\le4^{n-1}<4^n$. If $n>2$ is odd, write $n=2m+1$ with $m\ge1$. Then $m+1<n$, and by the first step
-  $$T(2m+1)\le T(m+1)\cdot4^m\le4^{m+1}\cdot4^m=4^{2m+1}.\qquad\blacksquare$$
+  $$T(2m+1)\le T(m+1)\cdot4^m\le4^{m+1}\cdot4^m=4^{2m+1}.$$
+
+  $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true

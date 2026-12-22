@@ -62,6 +62,11 @@ def test_a_new_mention_needs_a_link():
     assert "unlinked" not in rules([dict(NEW, requires=LINKS[:1])], [OLD])[1]
 
 
+def test_a_comparison_is_linked_to_what_it_compares():
+    atom = dict(NEW, kind="comparison", requires=LINKS[:1], compares=[LINKS[1]["atom"]])
+    assert "unlinked" not in rules([atom])[1]
+
+
 def test_rules_across_atoms():
     twins = [dict(NEW, id="t.one"), dict(NEW, id="t.two")]
     assert "duplicate" in rules(twins)[0]

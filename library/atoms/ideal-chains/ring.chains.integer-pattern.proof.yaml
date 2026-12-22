@@ -19,6 +19,10 @@ body: |-
   *Step 3.* DCC fails in the integers. Consider
   $$(2)\supsetneq(4)\supsetneq(8)\supsetneq\cdots.$$
   For every $n\ge1$, $2^n\mid2^{n+1}$, whereas $2^{n+1}>2^n>0$ rules out the reverse divisibility. By [[ring.chains.multiples]] the inclusion is strict at every step, contradicting eventual constancy [[ring.chains.conditions]]. $\blacksquare$
+
+  *Remarks*
+
+  For a shorter proof of ACC, every ideal of $\mathbb Z$ is principal by [[ring.chains.integers]], so the principal ideal domain criterion [[ring.chains.pid]] applies directly.
 source:
   path: library/evidence/chain-conditions.md
   original: true
@@ -36,11 +40,16 @@ requires:
 - atom: ring.chains.conditions
   capability: read
   reason: Conclude ACC from the constant tail and refute DCC by strict descent.
+- atom: ring.chains.pid
+  capability: apply
+  reason: Recover ACC from the principal ideal domain criterion.
 parts:
 - id: idea
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: min
   title: Find a least positive generator
@@ -61,7 +70,6 @@ hypotheses:
   - powers
 - hypothesis: The sequence in the ACC test is ascending.
   used_in:
-  - min
   - div
 lean:
   path: lean/Arche/Lessons/Rings/PrincipalChains.lean

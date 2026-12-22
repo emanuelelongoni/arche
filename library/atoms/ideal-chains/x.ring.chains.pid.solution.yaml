@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* ACC always holds, and DCC holds exactly in the field case. Apply [[ring.chains.pid]] to the given principal ideal domain. An ascending union has a generator in some stage, so that stage already equals the union. In the descending test, the powers of any nonzero nonunit would strictly decrease as ideals. Thus the absence of such an element is essential.
+  *Step 1.* ACC always holds, and DCC holds exactly in the field case. Apply [[ring.chains.pid]] to the given principal ideal domain. The obstruction to DCC is a nonzero nonunit, whose powers generate strictly decreasing ideals by [[ring.chains.strict-powers]]. So under DCC every nonzero element is a unit, and the domain is a field.
 
   *Step 2.* The integers are a principal ideal domain without DCC. They form a principal ideal domain by [[ring.chains.integers]]. By [[ring.chains.integer-pattern]], $(2)\supsetneq(4)\supsetneq(8)\supsetneq\cdots$ never stabilises, giving the required exception. $\blacksquare$
 source:
@@ -28,6 +28,9 @@ requires:
 - atom: ring.chains.integer-pattern
   capability: apply
   reason: Use the two integer chains to settle the question.
+- atom: ring.chains.strict-powers
+  capability: apply
+  reason: Explain why a nonzero nonunit prevents DCC in a domain.
 parts:
 - id: answer
   title: The answer
@@ -40,8 +43,6 @@ steps:
 - id: example
   title: Test the integers
   output: The integers are a principal ideal domain without DCC.
-  after:
-  - apply
 hypotheses:
 - hypothesis: The given ring is a principal ideal domain.
   used_in:

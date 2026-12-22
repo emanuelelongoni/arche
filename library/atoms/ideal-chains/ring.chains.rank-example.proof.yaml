@@ -14,21 +14,23 @@ body: |-
 
   *Step 1.* The coordinate space has dimension $\aleph_\omega$ and $E$ is a ring with identity. Write $e_b$ for the family equal to $1$ at $b$ and zero elsewhere. Every finitely supported family $v$ is uniquely $\sum_{b\in\operatorname{supp}v}v_be_b$, since the $b$ coordinate recovers its coefficient. Thus the basis has size $|B|=\aleph_\omega$. Sums and compositions preserve linearity [[lin.maps.linear]], and linearity gives both distributive laws for composition. Addition and negatives act pointwise, composition is associative and the identity map is its unit.
 
-  *Step 2.* If $f$ belongs to a two-sided ideal $I$ and $\operatorname{rank}g\le\operatorname{rank}f$, then $g\in I$. Write $U=\operatorname{im}g$, $W=\operatorname{im}f$. By the dimension inequality, a basis of $U$ can be sent injectively to part of a basis of $W$. Extend linearly to an injection $i:U\to W$. Give it a left inverse $r:W\to U$ by undoing it on the chosen vectors and using zero on the rest. Choose a preimage under $f$ of each basis vector of $W$ and extend linearly to $s:W\to V$ with $fs=\mathrm{id}_W$. Finally extend the basis of $W$ to one of $V$ and project back by $t:V\to W$, killing the added vectors. These basis choices use [[grp.order.basis-exists]] and [[grp.order.axiom-of-choice]].
+  *Step 2.* If $f$ belongs to a two-sided ideal $I$ and $\operatorname{rank}g\le\operatorname{rank}f$, then $g\in I$. Write $U=\operatorname{im}g$, $W=\operatorname{im}f$. We quote that all bases of a vector space have the same cardinality. By the dimension inequality, a basis of $U$ can be sent injectively to part of a basis of $W$. Extend linearly to an injection $i:U\to W$. Give it a left inverse $r:W\to U$ by undoing it on the chosen vectors and using zero on the rest. Choose a preimage under $f$ of each basis vector of $W$ and extend linearly to $s:W\to V$ with $fs=\mathrm{id}_W$. Finally extend the basis of $W$ to one of $V$ and project back by $t:V\to W$, killing the added vectors. These basis choices use [[grp.order.basis-exists]] and [[grp.order.axiom-of-choice]].
 
-  Viewing the subspaces inside $V$, both $a=rt$ and $b=sig$ are endomorphisms. For every $v\in V$,
+  The maps carry a vector along the path
+  $$V\xrightarrow{g}U\xrightarrow{i}W\xrightarrow{s}V\xrightarrow{f}W\xrightarrow{t}W\xrightarrow{r}U,$$
+  where $t$ fixes every vector in $W$. Viewing the subspaces inside $V$, both $a=rt$ and $b=sig$ are endomorphisms. For every $v\in V$,
   $$a f b(v)=r t f s i g(v)=r i g(v)=g(v).$$
   Thus $g=afb\in I$ by the two absorption laws [[ring.split.ideals]].
 
-  *Step 3.* Every descending sequence $I_0\supseteq I_1\supseteq\cdots$ stabilises. If no map is omitted by any term, every term is $E$. Otherwise use the well-ordering of cardinals to choose the least rank $\kappa$ of any map omitted by any term, say $f\notin I_N$ with $\operatorname{rank}f=\kappa$. Every $g\in I_N$ has rank below $\kappa$, for otherwise the preceding factorisation would put $f$ in $I_N$. No later term can omit such a $g$ by minimality of $\kappa$. Thus for $m\ge N$,
+  *Step 3.* Every descending sequence $I_0\supseteq I_1\supseteq\cdots$ stabilises. If no map is omitted by any term, every term is $E$. Otherwise we quote that cardinals are well ordered and choose the least rank $\kappa$ of any map omitted by any term, say $f\notin I_N$ with $\operatorname{rank}f=\kappa$. Every $g\in I_N$ has rank below $\kappa$, for otherwise the preceding factorisation would put $f$ in $I_N$. No later term can omit such a $g$ by minimality of $\kappa$. Thus for $m\ge N$,
   $$I_N\subseteq I_m\subseteq I_N.$$
   This proves DCC [[ring.chains.conditions]].
 
-  *Step 4.* $J_n=\{f\in E:\operatorname{rank}f<\aleph_n\}$ is a two-sided ideal for each natural number $n$. The zero map has rank zero and negation preserves the image. Since the image of $f+g$ lies in the sum of the two images, the two image bases together span a space containing it. Hence
+  *Step 4.* $J_n=\{f\in E:\operatorname{rank}f<\aleph_n\}$ is a two-sided ideal for each natural number $n$. The zero map has rank zero and negation preserves the image. We quote that dimension cannot increase on passing to a subspace or a linear image. Since the image of $f+g$ lies in the sum of the two images, the two image bases together span a space containing it. Hence
   $$\operatorname{rank}(f+g)\le\operatorname{rank}f+\operatorname{rank}g<\aleph_n$$
-  for $f,g\in J_n$. Here we use the cardinal sum rule for two cardinals below an infinite cardinal. For arbitrary $h$, $fh$ has image inside that of $f$, while $hf$ maps the image of $f$ linearly onward. Neither composition increases rank, giving both absorption laws [[ring.split.ideals]].
+  for $f,g\in J_n$. Here we quote that the sum of two cardinals below an infinite cardinal is still below it. For arbitrary $h$, $fh$ has image inside that of $f$, while $hf$ maps the image of $f$ linearly onward. Neither composition increases rank, giving both absorption laws [[ring.split.ideals]].
 
-  *Step 5.* $J_n\subsetneq J_{n+1}$ for every $n$, so ACC fails. Since $\aleph_n<\aleph_{n+1}$, the ideals are nested. To test strictness choose $\aleph_n$ basis vectors, possible since $\aleph_n<\aleph_\omega$. Project onto their span, keeping them fixed and killing the others. The image has exactly the selected basis, so the projection has rank $\aleph_n$. It belongs to $J_{n+1}$ but escapes $J_n$. For instance the first projection has countably infinite rank, so it escapes the finite-rank ideal $J_0$ while lying in $J_1$. No constant tail exists by [[ring.chains.conditions]]. $\blacksquare$
+  *Step 5.* $J_n\subsetneq J_{n+1}$ for every $n$, so ACC fails. Since $\aleph_n<\aleph_{n+1}$, the ideals are nested. To test strictness choose $\aleph_n$ basis vectors, possible since $\aleph_n<\aleph_\omega$. Project onto their span, keeping them fixed and killing the others. The image has exactly the selected basis, so the projection has rank $\aleph_n$. It belongs to $J_{n+1}$ but escapes $J_n$. For instance the projection for $n=0$ has countably infinite rank, so it escapes the finite-rank ideal $J_0$ while lying in $J_1$. No constant tail exists by [[ring.chains.conditions]]. $\blacksquare$
 source:
   path: library/evidence/chain-conditions.md
   original: true
@@ -118,3 +120,4 @@ annotations:
   quoted:
   - Cardinals are well ordered. A sum of two cardinals below an infinite cardinal is below it. Dimension is
     the cardinality of a basis and does not increase under taking subspaces or linear images.
+  - All bases of a vector space have the same cardinality.

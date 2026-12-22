@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Every ascending chain has a constant tail. The hypotheses of [[ring.chains.polynomial]] hold because the coefficients form a field and there is a single indeterminate. If the sequence is not constantly zero, a nonzero polynomial in one term bounds the remaining ideals by its finitely many divisor classes. A maximal one in the tail range is then final.
 
-  *Step 2.* The ring fails DCC. The descending part of [[ring.chains.polynomial]] gives $(X)\supsetneq(X^2)\supsetneq(X^3)\supsetneq\cdots$. At each step $X^n$ lies in the old ideal and cannot lie in the next because cancellation would make $X$ a unit. $\blacksquare$
+  *Step 2.* The ring fails DCC. The descending part of [[ring.chains.polynomial]] gives $(X)\supsetneq(X^2)\supsetneq(X^3)\supsetneq\cdots$. Here $K[X]$ is a domain by [[ring.content.domain]] and $X$ is nonzero and nonconstant, hence a nonunit by [[ring.content.units]]. By [[ring.chains.strict-powers]], at each step $X^n$ lies in the old ideal and cannot lie in the next because cancellation would make $X$ a unit. $\blacksquare$
 source:
   path: library/evidence/chain-conditions.md
   original: true
@@ -23,6 +23,15 @@ requires:
 - atom: ring.chains.polynomial
   capability: apply
   reason: Apply both conclusions to the one-variable ring in the question.
+- atom: ring.chains.strict-powers
+  capability: apply
+  reason: Apply the cancellation test to successive powers of the variable.
+- atom: ring.content.domain
+  capability: apply
+  reason: Use the domain property inherited from the field.
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude a nonconstant unit over a field.
 parts:
 - id: answer
   title: The answer

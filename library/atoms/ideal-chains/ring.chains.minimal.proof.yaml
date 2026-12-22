@@ -18,14 +18,18 @@ body: |-
   *Step 2.* An Artinian ring has the minimal condition. The displayed descent never stabilises, contradicting [[ring.chains.conditions]]. Thus every nonempty family has a minimal member.
 
   *Step 3.* Conversely, the minimal condition gives DCC. For a descending sequence $(I_n)$ the range is nonempty since it contains $I_0$. Choose a minimal member $I_N$ of that range. For every $m\ge N$, $I_m\subseteq I_N$, and both belong to the range. Minimality forces $I_m=I_N$, exactly the required constant tail. $\blacksquare$
+
+  *Remarks*
+
+  Choosing a strictly smaller member for every member at once uses the axiom of choice, but dependent choice suffices to make the successive choices along a single sequence. The converse needs no such choices, as in the general order argument [[grp.order.acc-iff-maximal-condition]].
 source:
   path: library/evidence/chain-conditions.md
   original: true
 references: []
 requires:
 - atom: grp.order.acc-iff-maximal-condition
-  capability: apply
-  reason: Apply the dual poset argument to two-sided ideals.
+  capability: recognise
+  reason: Compare the role of choice in constructing successive smaller members with the general order argument.
 - atom: grp.order.chain-conditions
   capability: read
   reason: Negate minimality inside the family.
@@ -40,6 +44,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: choose
   title: Choose smaller ideals

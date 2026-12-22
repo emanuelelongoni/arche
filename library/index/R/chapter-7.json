@@ -71,7 +71,15 @@
         "grp.order.chain-conditions",
         "ring.chains.conditions"
       ],
-      "record": "R.p183-186.chains"
+      "record": "R.p183-186.chains",
+      "print": {
+        "where": "claim",
+        "fault": "misprint",
+        "note": "On PDF 183 both sequences start at I₁ while n ≥ 0 permits I₀ as the terminal value. Start with I₀ for both.",
+        "corrected": [
+          "ring.chains.conditions"
+        ]
+      }
     },
     {
       "ticket": 447,
@@ -111,6 +119,14 @@
           "ring.chains.integer-pattern.proof"
         ],
         "note": "The added proof compares positive generators, treating an initial stretch of zero ideals separately and taking the smallest generator encountered. The inherited proof instead generates the union. Both routes give ACC. Include the strict descent by powers of two."
+      },
+      "print": {
+        "where": "proof",
+        "fault": "incomplete",
+        "note": "A strictly decreasing sequence of positive generators cannot become constant. No infinite such sequence exists. Allow initial zero ideals and compare positive generators after the first nonzero term.",
+        "corrected": [
+          "ring.chains.integer-pattern.proof"
+        ]
       }
     },
     {
@@ -128,9 +144,7 @@
         "ring.chains.polynomial.proof",
         "ring.chains.strict-powers",
         "ring.chains.strict-powers.proof",
-        "ring.ideals.polynomial-pid",
-        "ring.chains.reverse",
-        "ring.euclid.generator"
+        "ring.ideals.polynomial-pid"
       ]
     },
     {
@@ -392,15 +406,16 @@
       "atoms": [
         "ring.chains.pid",
         "ring.chains.pid.proof",
-        "ring.chains.capture",
-        "ring.chains.reverse"
+        "ring.chains.generation",
+        "ring.chains.reverse",
+        "ring.euclid.generator"
       ],
       "proof": {
-        "compare": "same",
+        "compare": "not-printed",
         "atoms": [
           "ring.chains.pid.proof"
         ],
-        "note": "Use the single generator of the union, as in the answer to the corresponding exercise. Also classify DCC by testing nonzero nonunits."
+        "note": "PDF 186 leaves the proof to the reader. Apply the finite generation criterion to singleton spans and classify DCC by testing nonzero nonunits. The direct union argument belongs to ring.factors.pid-chain (#669)."
       }
     },
     {
@@ -949,7 +964,7 @@
         "ring.chains.pid.proof",
         "ring.chains.integer-pattern",
         "ring.chains.integer-pattern.proof",
-        "ring.chains.capture",
+        "ring.chains.generation",
         "ring.chains.reverse",
         "grp.order.eg-chain-conditions-in-groups"
       ],
@@ -959,11 +974,11 @@
           195,
           195
         ],
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "x.ring.chains.pid.solution"
         ],
-        "note": "Use the generator of the ascending union. The integers answer the second question. Add the field characterisation."
+        "note": "Apply the singleton case of the finite generation criterion. The printed direct union argument is held separately in ring.factors.pid-chain (#669). The integers answer the second question. Add the field characterisation."
       }
     },
     {

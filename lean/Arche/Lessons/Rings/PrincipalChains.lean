@@ -36,17 +36,19 @@ theorem powerTest (a : R) (ne : a ≠ 0) (nu : ¬ IsUnit a) :
 
 theorem pid [IsPrincipalIdealRing R] : ACC R ∧ (DCC R ↔ IsField R) := by
   refine ⟨?_,?_,?_⟩
-  · intro c hc
-    let I := (gather c hc).asIdeal
-    let a := Submodule.IsPrincipal.generator I
-    have e : Ideal.span {a} = I := I.span_singleton_generator
-    have ha : a ∈ I := e ▸ Ideal.mem_span_singleton_self a
-    obtain ⟨n,hn⟩ := (gathered hc a).mp ha
-    refine ⟨n,fun m hm => le_antisymm ?_ (hc hm)⟩
+  · apply reverseChain
+    intro I
+    let a := Submodule.IsPrincipal.generator I.asIdeal
+    have e : Ideal.span {a} = I.asIdeal := I.asIdeal.span_singleton_generator
+    refine ⟨{a},?_⟩
+    rw [Finset.coe_singleton]
+    apply le_antisymm
+    · rw [span_le,Set.singleton_subset_iff,SetLike.mem_coe,← mem_asIdeal,← e]
+      exact Ideal.mem_span_singleton_self a
     intro x hx
-    have t : x ∈ I := (gathered hc x).mpr ⟨m,hx⟩
-    exact ((Ideal.span_singleton_le_iff_mem (c n).asIdeal).mpr (show a ∈ (c n).asIdeal from hn))
-      (show x ∈ Ideal.span {a} from e.symm ▸ t)
+    have d : x ∈ Ideal.span {a} := e.symm ▸ (show x ∈ I.asIdeal from hx)
+    obtain ⟨k,rfl⟩ := Ideal.mem_span_singleton.mp d
+    exact (span ({a} : Set R)).mul_mem_right a k (subset_span (Set.mem_singleton a))
   · intro h
     refine ⟨exists_pair_ne R,mul_comm,?_⟩
     intro a ne

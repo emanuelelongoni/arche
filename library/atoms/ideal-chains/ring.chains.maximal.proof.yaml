@@ -18,6 +18,10 @@ body: |-
   *Step 3.* Conversely, the range of an ascending sequence is nonempty. If every nonempty family has a maximal member, apply this to $\{I_i:i\ge0\}$. Take a maximal value and an index $n$ where it occurs.
 
   *Step 4.* Every later value contains that one and belongs to the range, so equals it. Indeed $I_n\subseteq I_m$ for $m\ge n$, and a strict inclusion would contradict maximality. This is ACC. $\blacksquare$
+
+  *Remarks*
+
+  Choosing a strictly larger member for every member at once uses the axiom of choice, but dependent choice suffices to make the successive choices along a single sequence. The converse needs no such choices, as in the general order argument [[grp.order.acc-iff-maximal-condition]].
 source:
   path: library/sources/R.p183-186.chains.json
   part: maximal.proof
@@ -34,8 +38,8 @@ requires:
   capability: apply
   reason: Assign a reply to every possible position before iterating from the specified start.
 - atom: grp.order.acc-iff-maximal-condition
-  capability: apply
-  reason: Specialise the poset argument to the inclusion order on ideals.
+  capability: recognise
+  reason: Compare the role of choice in constructing successive larger members with the general order argument.
 proves: ring.chains.maximal
 lean:
   path: lean/Arche/Lessons/Rings/IdealChains.lean
@@ -80,6 +84,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 techniques:
 - atom: tech.iterate-until-the-chain-stabilises
   span:

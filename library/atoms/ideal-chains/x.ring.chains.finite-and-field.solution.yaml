@@ -7,7 +7,7 @@ gist: Finite rings and fields satisfy both chain conditions because they have on
 body: |-
   *The answer*
 
-  Both classes have ACC and DCC. In the first class the ring is finite. In the second the existence of inverses restricts which subsets can be ideals.
+  Both classes have ACC and DCC. By [[ring.chains.finite-ideals]] it suffices to check that there are only finitely many ideals. For a finite ring we can count all subsets, while for a field we can use inverses to rule out all but two ideals.
 
   *The argument*
 
@@ -25,6 +25,9 @@ requires:
 - atom: ring.chains.field
   capability: apply
   reason: Use the field theorem without a cardinality restriction.
+- atom: ring.chains.finite-ideals
+  capability: apply
+  reason: Reduce both chain conditions to a single finiteness test.
 parts:
 - id: answer
   title: The answer

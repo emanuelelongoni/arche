@@ -1,0 +1,60 @@
+id: ring.poly.real-common.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: A quadratic can gain a linear factor after extension
+gist: The quadratic has no real root but vanishes at the imaginary unit, and the cubic is a multiple of it.
+body: |-
+  *The idea*
+
+  Because $g=Xf$, it suffices to study divisors of $f$. A factorisation into linear terms becomes possible as soon as the field contains a square root of $-1$.
+
+  *The argument*
+
+  *Step 1.* Every nonconstant monic divisor of $f$ in $\mathbb R[X]$ equals $f$. For real $t$, $t^2+1\ge1$, so [[ring.reduction.quadratic]] gives irreducibility. If $f=uv$ and $u$ has positive degree, [[ring.content.units]] rules out a unit $u$. By [[ring.content.criteria]], $v$ must be a unit and hence constant. For monic $u$ the leading coefficients give $1=1\cdot v$, forcing $v=1$. Since $g=Xf$, $f$ itself qualifies.
+
+  *Step 2.* $X-i$ divides both polynomials. We have $f(i)=i^2+1=0$. By [[geo.vanish.factor]] $X-i$ divides $f$, hence also $Xf=g$. This new factor has degree $1$, whereas the smallest positive degree over the reals was $2$. $\blacksquare$
+requires:
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Infer real irreducibility from strict positivity of the quadratic.
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude a unit of positive degree and identify the remaining constant.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Force a unit cofactor in the real factorisation.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Turn the complex root into a common linear divisor.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []
+proves: ring.poly.real-common
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Over the real field
+  output: Every nonconstant monic divisor of $f$ in $\mathbb R[X]$ equals $f$.
+- id: s2
+  title: Over the complex field
+  output: $X-i$ divides both polynomials.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The first coefficient field is real.
+  used_in:
+  - s1
+- hypothesis: The extension contains the imaginary unit.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/CoefficientDescent.lean
+  declaration: Arche.MonicGCD.exampleFactors
+  scope: The two complex divisibilities, real monicity, degree, divisibility and uniqueness of the real monic nonconstant
+    common factor.

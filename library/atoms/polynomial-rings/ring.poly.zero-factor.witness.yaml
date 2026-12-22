@@ -1,0 +1,44 @@
+id: ring.poly.zero-factor.witness
+kind: witness
+cluster: polynomial-rings
+status: draft
+title: A zero product hides the imaginary unit
+gist: Multiplying the constant $i$ by zero loses all information about its coefficient.
+body: |-
+  *The example*
+
+  Multiplication by zero sends every possible factor to the same polynomial, including constants outside the chosen subfield.
+
+  *The argument*
+
+  *Step 1.* $\mathbb R$ is a proper subfield of $\mathbb C$. Use the inclusion of [[fld.tower.extension]] with the usual real and complex operations. Real numbers have imaginary part zero, while $i$ has imaginary part $1$.
+
+  *Step 2.* $0=0\cdot i$ violates the conclusion. Both the product and the known factor are zero polynomials with real coefficients. The other factor is constant with coefficient $i$, which is not real. $\blacksquare$
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: View real constants as complex numbers with zero imaginary part.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose the fields
+  output: $\mathbb R$ is a proper subfield of $\mathbb C$.
+- id: s2
+  title: Choose the factors
+  output: $0=0\cdot i$ violates the conclusion.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/CoefficientDescent.lean
+  declaration: Arche.MonicGCD.zeroProduct
+  scope: The real image is proper and the product, known factor and failed coefficient membership are witnessed
+    explicitly.
+refutes: ring.poly.zero-factor

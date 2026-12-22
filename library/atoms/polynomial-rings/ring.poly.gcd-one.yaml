@@ -1,0 +1,19 @@
+id: ring.poly.gcd-one
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Relative primality and the monic gcd
+gist: Polynomials are relatively prime exactly when their gcd equals $1$, and this test is independent of the field.
+body: For $f,g$ over a field, relative primality in [[ring.poly.coprime]] is equivalent to $\gcd(f,g)=1$ with [[ring.poly.gcd-convention]].
+  The same equivalence holds after every extension of the coefficient field.
+requires:
+- atom: ring.poly.coprime
+  capability: read
+  reason: Compare the absence of a common nonconstant factor with a normalised value.
+- atom: ring.poly.gcd-convention
+  capability: read
+  reason: Interpret the exceptional pair in the numerical test.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []

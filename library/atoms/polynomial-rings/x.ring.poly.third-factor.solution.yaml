@@ -1,0 +1,104 @@
+id: x.ring.poly.third-factor.solution
+kind: solution
+cluster: polynomial-rings
+status: draft
+title: Recover one leading term at a time
+gist: A nonzero known factor lets us recover the missing coefficients by division in the smaller field.
+body: |-
+  *Answer*
+
+  Two factors over $F$ give a product over $F$. From the product and either nonzero factor over $F$ we can recover the other factor over $F$. With a zero known factor the conclusion can fail, as $0=0\cdot i$ over $\mathbb R\subseteq\mathbb C$ shows.
+
+  *The argument*
+
+  *Step 1.* If $g,h\in F[X]$, then $f\in F[X]$. The coefficient of $X^k$ is $\sum_{j=0}^k g_jh_{k-j}$, using zero coefficients beyond the degrees. Every summand and hence the sum lies in $F$ by [[fld.tower.extension]].
+
+  *Step 2.* If $f,g\in F[X]$, $g\ne0$ and $h\ne0$, then the leading coefficient $c$ of $h$ belongs to $F$. Write $\ell(t)$ for the leading coefficient of $t$. By [[ring.content.domain]] the product of the two nonzero polynomials is nonzero. Its degree is the sum of their degrees by [[ring.content.polynomials]], so only the product of the two leading terms contributes at that degree. Thus
+
+  $$\ell(f)=\ell(g)c,\qquad c=\ell(f)/\ell(g).$$
+
+  Since $\ell(g)\ne0$, its inverse exists in $F$ by [[ring.witt.field]].
+
+  *Step 3.* All coefficients of $h$ lie in $F$. Induct on the number of nonzero terms of $h$, with the zero polynomial immediate. For $n=\deg h$ replace $h$ by $h-cX^n$. The product becomes
+
+  $$g(h-cX^n)=f-gcX^n\in F[X]$$
+
+  by the first two steps. The new unknown has one fewer nonzero term. Induction puts it in $F[X]$, and adding $cX^n$ back gives $h\in F[X]$.
+
+  *Step 4.* If $f,h\in F[X]$ and $h\ne0$, then $g\in F[X]$. Write $f=hg$ by commutativity and apply the same recovery with $h$ known. The unrestricted assertion in [[ring.poly.zero-factor]] fails, since $i\notin\mathbb R$ and every possible constant gives the same product with zero. $\blacksquare$
+requires:
+- atom: fld.tower.extension
+  capability: apply
+  reason: Keep the finite coefficient sums inside the smaller field.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Locate the only product contributing to the leading term.
+- atom: ring.witt.field
+  capability: apply
+  reason: Invert the known nonzero leading coefficient within the subfield.
+- atom: tech.induct-along-a-well-ordering
+  capability: apply
+  reason: Recover the unknown factor by decreasing its number of nonzero coefficients.
+- atom: ring.content.domain
+  capability: apply
+  reason: Ensure the product whose leading coefficient we divide is nonzero.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []
+solves: x.ring.poly.third-factor
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Multiply in the subfield
+  output: If $g,h\in F[X]$, then $f\in F[X]$.
+- id: s2
+  title: Recover the highest coefficient
+  output: If $f,g\in F[X]$, $g\ne0$ and $h\ne0$, then the leading coefficient $c$ of $h$ belongs to $F$.
+- id: s3
+  title: Remove that term
+  output: All coefficients of $h$ lie in $F$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Exchange the factors
+  output: If $f,h\in F[X]$ and $h\ne0$, then $g\in F[X]$.
+  after:
+  - s3
+hypotheses:
+- hypothesis: The given equality is a product over the larger field.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: Both factors have coefficients in the subfield in the forward assertion.
+  used_in:
+  - s1
+- hypothesis: The product and the first factor have coefficients in the subfield, and the first factor is nonzero.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The product and the second factor have coefficients in the subfield, and the second factor is nonzero.
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Rings/CoefficientDescent.lean
+  declaration: Arche.MonicGCD.descentExercise
+  scope: Both directions of coefficient recovery, multiplication in the subfield and the explicit failure with zero
+    known factor.
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Recover the unknown factor by decreasing its number of nonzero coefficients.
+  span:
+  - s2
+  - s3
+relations:
+- relation: illuminates
+  target: ring.poly.zero-factor
+  reason: Identify the missing hypothesis in the unrestricted assertion.

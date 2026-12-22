@@ -1,0 +1,21 @@
+id: ring.poly.bezout
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: A Bézout test over the coefficient field
+gist: Relative primality is equivalent to a combination equal to $1$, and the multipliers can be chosen over the
+  smallest coefficient field.
+body: Let $f,g\in F[X]$ and let $K$ be their field of coefficients as in [[ring.poly.coefficient-field]]. They are
+  relatively prime in [[ring.poly.coprime]] exactly when $af+bg=1$ for some $a,b\in K[X]$. Allowing $a,b\in F[X]$
+  gives the same criterion.
+requires:
+- atom: ring.poly.coefficient-field
+  capability: read
+  reason: Specify the smaller ring available for the two multipliers.
+- atom: ring.poly.coprime
+  capability: read
+  reason: Test for a common factor of positive degree.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []

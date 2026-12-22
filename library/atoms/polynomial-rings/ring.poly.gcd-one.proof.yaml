@@ -1,0 +1,67 @@
+id: ring.poly.gcd-one.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: The only monic constant is the identity
+gist: A nonzero gcd of degree zero is forced to be $1$ by its leading coefficient.
+body: |-
+  *The idea*
+
+  A greatest common divisor collects every common factor by divisibility. When no factor of positive degree occurs, the only possible nonzero gcd is a constant. Monicity then fixes its value.
+
+  *The argument*
+
+  *Step 1.* For two zeros both tests fail. The common divisor $X$ excludes relative primality by [[ring.poly.coprime]], and [[ring.poly.gcd-convention]] gives gcd zero.
+
+  *Step 2.* The gcd is $1$ exactly when the pair is relatively prime. For the remaining pairs the monic gcd of [[ring.poly.monic-gcd]] cannot have positive degree if the inputs are relatively prime. It must therefore be the constant $1$. Conversely, if it is $1$, every common divisor divides $1$ and must be constant by [[ring.content.units]].
+
+  *Step 3.* The criterion is unchanged under extension. Apply [[ring.poly.common-factor]] to the absence of a positive-degree common factor, then use the equivalence just proved over each field. $\blacksquare$
+requires:
+- atom: ring.poly.coprime
+  capability: apply
+  reason: Use the positive-degree obstruction for two zero inputs.
+- atom: ring.poly.gcd-convention
+  capability: apply
+  reason: Evaluate the gcd of the exceptional pair.
+- atom: ring.poly.monic-gcd
+  capability: apply
+  reason: Use monicity and the divisor property on all other pairs.
+- atom: ring.content.units
+  capability: apply
+  reason: Show that no positive-degree divisor can divide the identity.
+- atom: ring.poly.common-factor
+  capability: apply
+  reason: Move the absence of a common factor between coefficient fields.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []
+proves: ring.poly.gcd-one
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Handle zero
+  output: For two zeros both tests fail.
+- id: s2
+  title: Test a nonzero pair
+  output: The gcd is $1$ exactly when the pair is relatively prime.
+  after:
+  - s1
+- id: s3
+  title: Enlarge the field
+  output: The criterion is unchanged under extension.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The coefficients lie in a field.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/CommonPolynomial.lean
+  declaration: Arche.MonicGCD.relativeField
+  scope: The normalised value test and invariance under arbitrary field embeddings.

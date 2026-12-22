@@ -393,9 +393,11 @@
         163
       ],
       "about": "The gcd computed over a subfield containing the coefficients equals the one over the larger field.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The gcd computed over a subfield containing the coefficients equals the one over the larger field."
+      "status": "exact",
+      "atoms": [
+        "ring.poly.field-independent",
+        "ring.poly.field-independent.proof"
+      ]
     },
     {
       "ticket": 468,
@@ -1226,12 +1228,25 @@
         163
       ],
       "about": "The greatest common divisor of two polynomials over a field, made unique by asking it to be monic.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The greatest common divisor of two polynomials over a field, made unique by asking it to be monic.",
+      "status": "exact",
+      "atoms": [
+        "ring.poly.gcd-convention",
+        "ring.poly.monic-gcd",
+        "ring.poly.monic-gcd.proof",
+        "ring.poly.zero-monic",
+        "ring.poly.zero-monic.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "No monic polynomial qualifies when both polynomials are 0. Assume that they are not both zero, as the text does afterwards, or set the gcd to 0."
+        "fault": "incomplete",
+        "note": "No monic polynomial qualifies when both polynomials are 0. Assume that they are not both zero, as the text does afterwards, or set the gcd to 0.",
+        "where": "claim",
+        "corrected": [
+          "ring.poly.gcd-convention",
+          "ring.poly.monic-gcd",
+          "ring.poly.monic-gcd.proof",
+          "ring.poly.zero-monic",
+          "ring.poly.zero-monic.witness"
+        ]
       }
     },
     {
@@ -1243,9 +1258,11 @@
         163
       ],
       "about": "The gcd generates the ideal of the two polynomials, so it is a combination of them.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The gcd generates the ideal of the two polynomials, so it is a combination of them."
+      "status": "exact",
+      "atoms": [
+        "ring.poly.monic-gcd",
+        "ring.poly.monic-gcd.proof"
+      ]
     },
     {
       "ticket": 441,
@@ -1256,16 +1273,29 @@
         164
       ],
       "about": "The gcd and its coefficients in a combination can be taken over the smallest field containing the coefficients.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The gcd and its coefficients in a combination can be taken over the smallest field containing the coefficients.",
+      "status": "stronger",
+      "atoms": [
+        "ring.poly.coefficient-field",
+        "ring.poly.smallest-field",
+        "ring.poly.smallest-field.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "f and g must not both be zero."
+        "fault": "incomplete",
+        "note": "The preceding monic definition excludes two zero inputs. With gcd(0,0) defined as zero the conclusion still holds, with both multipliers zero.",
+        "where": "claim",
+        "corrected": [
+          "ring.poly.coefficient-field",
+          "ring.poly.smallest-field",
+          "ring.poly.smallest-field.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.poly.smallest-field.proof"
+        ]
+      },
+      "note": "The zero pair is included by convention."
     },
     {
       "ticket": 441,
@@ -1276,11 +1306,16 @@
         164
       ],
       "about": "Two polynomials have a nonconstant common factor over an extension exactly when they have one over F.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Two polynomials have a nonconstant common factor over an extension exactly when they have one over F.",
+      "status": "exact",
+      "atoms": [
+        "ring.poly.common-factor",
+        "ring.poly.common-factor.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.poly.common-factor.proof"
+        ]
       }
     },
     {
@@ -1292,9 +1327,20 @@
         164
       ],
       "about": "x²+1 and x³+x share x−i over C, but over R their only monic nonconstant common factor is x²+1.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "x²+1 and x³+x share x−i over C, but over R their only monic nonconstant common factor is x²+1."
+      "status": "exact",
+      "atoms": [
+        "ring.poly.real-common",
+        "ring.poly.real-common.proof"
+      ],
+      "print": {
+        "where": "claim",
+        "fault": "incomplete",
+        "note": "The uniqueness of the common factor over the reals needs both monicity and positive degree. Otherwise the identity and scalar multiples also qualify.",
+        "corrected": [
+          "ring.poly.real-common",
+          "ring.poly.real-common.proof"
+        ]
+      }
     },
     {
       "ticket": 441,
@@ -1305,11 +1351,13 @@
         164
       ],
       "about": "Relatively prime polynomials over a field, a notion that does not depend on the field.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.poly.coprime",
+        "ring.poly.gcd-one",
+        "ring.poly.gcd-one.proof",
         "fld.unity.separable-iff"
-      ],
-      "gap": "Used for X^n−1 and its derivative through a Bézout identity; not defined in general."
+      ]
     },
     {
       "ticket": 441,
@@ -1320,11 +1368,16 @@
         164
       ],
       "about": "Two polynomials are relatively prime exactly when a combination of them, over the field of their coefficients, is 1.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Two polynomials are relatively prime exactly when a combination of them, over the field of their coefficients, is 1.",
+      "status": "exact",
+      "atoms": [
+        "ring.poly.bezout",
+        "ring.poly.bezout.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.poly.bezout.proof"
+        ]
       }
     },
     {
@@ -2318,20 +2371,34 @@
         176
       ],
       "about": "If f = gh over a field E and two of the three have coefficients in a subfield F, so has the third.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If f = gh over a field E and two of the three have coefficients in a subfield F, so has the third.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.poly.third-factor",
+        "x.ring.poly.third-factor.solution",
+        "ring.poly.zero-factor",
+        "ring.poly.zero-factor.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False when f = g = 0: then h is arbitrary. The known factor must be nonzero. Also \"polynomials over E[x]\" should be over E."
+        "fault": "false",
+        "note": "False when f = g = 0: then h is arbitrary. The known factor must be nonzero. Also \"polynomials over E[x]\" should be over E.",
+        "where": "claim",
+        "corrected": [
+          "x.ring.poly.third-factor",
+          "x.ring.poly.third-factor.solution",
+          "ring.poly.zero-factor",
+          "ring.poly.zero-factor.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           176,
           176
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.poly.third-factor.solution"
+        ]
       }
     },
     {
@@ -2343,20 +2410,34 @@
         177
       ],
       "about": "Two polynomials satisfy a nontrivial relation ap+bq = 0 with small degrees exactly when they are not relatively prime.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Two polynomials satisfy a nontrivial relation ap+bq = 0 with small degrees exactly when they are not relatively prime.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.poly.bounded",
+        "x.ring.poly.bounded.solution",
+        "ring.poly.zero-relation",
+        "ring.poly.zero-relation.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Both polynomials must be nonzero. For p = 0 and q nonconstant they are not relatively prime, but deg b &lt; deg p leaves only b = 0."
+        "fault": "false",
+        "note": "Both polynomials must be nonzero. For p = 0 and q nonconstant they are not relatively prime, but deg b &lt; deg p leaves only b = 0.",
+        "where": "claim",
+        "corrected": [
+          "x.ring.poly.bounded",
+          "x.ring.poly.bounded.solution",
+          "ring.poly.zero-relation",
+          "ring.poly.zero-relation.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           177,
           177
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.poly.bounded.solution"
+        ]
       }
     },
     {

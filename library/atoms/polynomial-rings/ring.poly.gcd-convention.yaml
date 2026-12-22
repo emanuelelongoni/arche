@@ -1,0 +1,30 @@
+id: ring.poly.gcd-convention
+kind: definition
+cluster: polynomial-rings
+status: draft
+title: The monic convention for polynomial gcds
+gist: The gcd has leading coefficient $1$ unless both inputs vanish, when the gcd is $0$.
+body: |-
+  Fix a field $F$ as in [[ring.witt.field]]. In the polynomial ring $F[X]$ of [[ring.content.polynomials]], a **monic** polynomial is a nonzero polynomial whose highest coefficient is $1$. For $f,g$ not both zero we write $\gcd(f,g)$ for the monic polynomial $d$ satisfying
+
+
+  $$d\mid f,\quad d\mid g,\qquad (t\mid f\ \text{and}\ t\mid g)\Longrightarrow t\mid d$$
+
+
+  for every $t\in F[X]$. Here divisibility has the meaning of [[ring.factors.associates]]. We set $\gcd(0,0)=0$.
+
+  For example, $\gcd(2X,4X^2)=X$ over $\mathbb Q$. Both inputs are multiples of $X$, and every divisor of $2X$ divides $X$ because $2$ has an inverse. Requiring a leading coefficient of $1$ chooses $X$ among its nonzero scalar multiples.
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Allow division by a nonzero leading coefficient.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read the highest coefficient of a nonzero polynomial.
+- atom: ring.factors.associates
+  capability: read
+  reason: Express the greatest divisor condition using multiples.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []

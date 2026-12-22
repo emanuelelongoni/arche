@@ -1,0 +1,21 @@
+id: ring.poly.real-common
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: A real quadratic with a new common factor over the complex numbers
+gist: The only monic common factor of positive degree of $X^2+1$ and $X^3+X$ over $\mathbb R$ is $X^2+1$, but $X-i$
+  divides both over $\mathbb C$.
+body: Consider $f=X^2+1$ and $g=X^3+X$ over the extension $\mathbb R\subseteq\mathbb C$ of [[fld.tower.extension]].
+  Among monic polynomials as in [[ring.poly.gcd-convention]], the only nonconstant common divisor over $\mathbb
+  R$ is $f$. Over $\mathbb C$ there is also a common linear divisor $X-i$, where $i^2=-1$.
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Allow the coefficients of a proposed common divisor to become complex.
+- atom: ring.poly.gcd-convention
+  capability: read
+  reason: Exclude scalar multiples by fixing the leading coefficient.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []

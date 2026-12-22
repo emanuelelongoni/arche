@@ -1,0 +1,44 @@
+id: ring.poly.zero-relation.witness
+kind: witness
+cluster: polynomial-rings
+status: draft
+title: The pair zero and the indeterminate
+gist: Zero and $X$ have a common linear divisor, but no degree is smaller than the degree of zero.
+body: |-
+  *The example*
+
+  Both degree bounds are strict. A zero input puts one of those bounds at the smallest possible degree, so no choice of multiplier can meet it.
+
+  *The argument*
+
+  *Step 1.* $p=0$ and $q=X$ are not relatively prime. The common divisor $X$ has degree $1$ and divides $0=X\cdot0$, so apply [[ring.poly.coprime]].
+
+  *Step 2.* No required relation exists. The condition on $b$ reads $\deg b<\deg0=-\infty$. This is impossible even for $b=0$, when the degrees are equal. $\blacksquare$
+requires:
+- atom: ring.poly.coprime
+  capability: apply
+  reason: Use the common linear factor as the obstruction for this pair.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test the pair
+  output: $p=0$ and $q=X$ are not relatively prime.
+- id: s2
+  title: Test the bound
+  output: No required relation exists.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/CommonPolynomial.lean
+  declaration: Arche.MonicGCD.zeroRelation
+  scope: For every field the second input is nonzero of positive degree, a common factor exists and the bounded
+    relation does not.
+refutes: ring.poly.zero-relation

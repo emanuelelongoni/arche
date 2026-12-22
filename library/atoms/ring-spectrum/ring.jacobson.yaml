@@ -7,7 +7,7 @@ gist: The Jacobson radical is the intersection of all maximal ideals.
 body: |-
   For a commutative ring $R$ with identity define
   $$J(R)=\bigcap_{M\text{ maximal in }R}M.$$
-  Here a maximal ideal is proper and has no strictly larger proper ideal. The ideal $J(R)$ is the Jacobson radical. In $\mathbb Z/4\mathbb Z$, a proper ideal contains neither $1$ nor $3$, since $3^2=1$. The even classes form a proper ideal containing every other proper ideal, so $J(\mathbb Z/4\mathbb Z)=\{0,2\}$. In the zero ring there is no proper ideal, so no maximal ideal. The empty intersection makes the Jacobson radical the whole ring.
+  Here a maximal ideal [[ring.maximal.definition]] is proper and has no strictly larger proper ideal. The intersection [[ring.radical.family]] denoted by $J(R)$ is the Jacobson radical. In $\mathbb Z/4\mathbb Z$, a proper ideal contains neither $1$ nor $3$, since $3^2=1$. The even classes form a proper ideal containing every other proper ideal, so $J(\mathbb Z/4\mathbb Z)=\{0,2\}$. In the zero ring there is no proper ideal, so no maximal ideal. The empty intersection makes the Jacobson radical the whole ring.
 source:
   path: library/evidence/radicals.md
   original: true
@@ -18,3 +18,6 @@ requires:
 - atom: ring.radical.family
   capability: read
   reason: Use the intersection of the maximal members of the proper ideals.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Identify the proper ideals indexing the Jacobson intersection.

@@ -4,15 +4,21 @@ cluster: ring-coprime
 status: draft
 refutes: ring.coprime.false-converse
 body: |-
+  *The example*
+
   Take the list $2, 3, 4$.
 
-  *Step 1: the list is relatively prime.* Let $d$ be a common divisor of the list. Then $2 = dk$ and $3 = dl$ with integers $k$ and $l$, so $1 = 3 - 2 = d(l - k)$. A positive integer that divides $1$ is $1$, so $d = 1$.
+  *The argument*
 
-  *Step 2: it is not pairwise relatively prime.* The entries at positions $1$ and $3$ are $2$ and $4 = 2 \cdot 2$. The integer $2$ divides both, so $2, 4$ is not relatively prime. $\blacksquare$
+  *Step 1.* The list is relatively prime. Let $d$ be a common divisor of the list. Then $2 = dk$ and $3 = dl$ with integers $k$ and $l$, so $1 = 3 - 2 = d(l - k)$. A positive integer that divides $1$ is $1$, so $d = 1$.
+
+  *Step 2.* It is not pairwise relatively prime. The entries at positions $1$ and $3$ are $2$ and $4 = 2 \cdot 2$. The integer $2$ divides both, so $2, 4$ is not relatively prime.
+
+  *Step 3.* No shorter list would do. With two entries, the list and its only pair have the same common divisors, so the two conditions agree. With one entry or none there is no pair to test, and every such list is pairwise relatively prime. $\blacksquare$
+
+  *Remarks*
 
   *What happens.* The entry $3$ is not divisible by $2$. This removes $2$ from the common divisors of the whole list, but $3$ has no say in the pair $2, 4$.
-
-  *Why three entries.* No shorter list would do. With two entries, the list and its only pair have the same common divisors, so the two conditions agree. With one entry or none there is no pair to test, and every such list is pairwise relatively prime.
 source:
   path: library/sources/R.p199-202.coprime.json
   part: converse.witness
@@ -27,17 +33,29 @@ requires:
 lean:
   path: lean/Arche/Lessons/Rings/CoprimeLists.lean
   declaration: Arche.Lessons.Rings.CoprimeLists.converse_fails
-  scope: >-
-    The list 2, 3, 4 is relatively prime (step 1, whole, with 1 = d(l − k)) and is not pairwise relatively prime (step 2,
-    bad_pair, at the first and third positions). The third clause is the negation of the claim over all lists with at
-    least two entries. That 2 is a common divisor of the first and third entries is the first clause of the lemma
-    bad_pair. The linked declaration keeps only its consequence, that the list is not pairwise relatively prime. The remaining clauses are the last paragraph: the same common divisors and the same conditions for
-    two entries (two_agree), pairwise relatively prime for at most one entry (vacuous), and hence no example with fewer
-    than three entries (shortest).
+  scope: 'The list 2, 3, 4 is relatively prime (step 1, whole, with 1 = d(l − k)) and is not pairwise
+    relatively prime (step 2, bad_pair, at the first and third positions). The third clause is the negation
+    of the claim over all lists with at least two entries. That 2 is a common divisor of the first and
+    third entries is the first clause of the lemma bad_pair. The linked declaration keeps only its consequence,
+    that the list is not pairwise relatively prime. The remaining clauses are Step 3: the same common
+    divisors and the same conditions for two entries (two_agree), pairwise relatively prime for at most
+    one entry (vacuous), and hence no example with fewer than three entries (shortest).'
 steps:
 - id: whole
   output: A common divisor of 2, 3, 4 divides 3 − 2 = 1, so it is 1.
+  title: The whole list
 - id: pair
   output: 2 is a common divisor of the entries 2 and 4 at positions 1 and 3.
+  title: The exceptional pair
 - id: shortest
   output: Every relatively prime list with at most two entries is pairwise relatively prime.
+  title: Minimum length
+title: Three integers with a shared factor in one pair
+gist: One extra entry can eliminate a divisor that survives a pairwise test.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks

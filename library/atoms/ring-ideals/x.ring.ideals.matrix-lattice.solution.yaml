@@ -1,0 +1,50 @@
+id: x.ring.ideals.matrix-lattice.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Applying the matrix ideal correspondence
+gist: Every matrix ideal is determined by the entries allowed at a single position.
+body: |-
+  *Answer*
+
+  The correspondence preserves and reflects inclusion and is bijective. Its inverse reads the possible entries of a matrix ideal at position $(1,1)$.
+
+  *The argument*
+
+  *Step 1.* The proposed assignment is an order isomorphism. The hypotheses $n\ge1$ and $1\in R$ allow the corner and matrix units in [[ring.ideals.matrix-lattice]]. That theorem identifies the given assignment and its inverse, including both implications for inclusion. $\blacksquare$
+requires:
+- atom: ring.ideals.matrix-lattice
+  capability: apply
+  reason: Apply the theorem on the ideal lattice of a matrix ring to the given rings.
+source:
+  path: library/evidence/matrix-ideals.md
+  original: true
+references: []
+solves: x.ring.ideals.matrix-lattice
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the theorem
+  output: The proposed assignment is an order isomorphism.
+hypotheses:
+- hypothesis: R has an identity.
+  used_in:
+  - s1
+- hypothesis: The size is positive.
+  used_in:
+  - s1
+- hypothesis: I and J are two-sided coefficient ideals when comparing images.
+  used_in:
+  - s1
+- hypothesis: K is a two-sided matrix ideal.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/MatrixIdeals.lean
+  declaration: Arche.MatrixIdeals.classify
+  scope: A chosen index ensures positive size. extract multiplies by matrix units, corner builds the inverse ideal
+    and restore sums the individual entries. A corner test reflects inclusion.

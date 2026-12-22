@@ -3,8 +3,8 @@ kind: proof
 cluster: ring-spectrum
 status: draft
 title: Why avoiding products forces a prime
-gist: A maximal separator is prime because otherwise two larger ideals would meet the forbidden set in
-  elements whose product belongs to the separator.
+gist: A maximal separator is prime because otherwise two larger ideals would meet the forbidden set in elements
+  whose product belongs to the separator.
 body: |-
   *The idea*
 
@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A maximal separator exists. Order the ideals containing $I$ and avoiding $X$ by inclusion. The family contains $I$. A union of ideals could fail to be an ideal if two elements came from incomparable members. In a nonempty chain, however, the larger of the two members contains both elements and hence their difference. Scalar multiples stay in the same member as the original element, so the union is an ideal. It contains $I$ and still misses $X$ because each element lies in a member of the chain. The empty chain has upper bound $I$. Zorn’s lemma gives a maximal member. Take any such $M$. Since $1\in X$, it is proper.
+  *Step 1.* A maximal separator exists. The ideal $I$ is proper and disjoint from $X$. Since $1\in X$ by [[ring.spec.multiplicative]], the set is nonempty. The maximal separator lemma [[ring.maximal.separation]] therefore applies. Here is why the chain argument works. Order the ideals containing $I$ and avoiding $X$ by inclusion. The family contains $I$. A union of ideals could fail to be an ideal if two elements came from incomparable members. In a nonempty chain, however, the larger of the two members contains both elements and hence their difference. Scalar multiples stay in the same member as the original element, so the union is an ideal. It contains $I$ and still misses $X$ because each element lies in a member of the chain. The empty chain has upper bound $I$. Zorn’s lemma [[grp.order.zorn]] gives a maximal member. Take any such $M$. Since $1\in X$, it is proper.
 
   *Step 2.* Adjoining an element outside $M$ makes the enlarged ideal meet $X$. Suppose $ab\in M$ with $a,b\notin M$. The ideals $M+(a)$ and $M+(b)$ strictly enlarge $M$, so both meet $X$. A multiple of $a$ plus a member of $M$ describes every element of the first ideal, and likewise for $b$. We obtain
   $$x_1=m_1+r_1a,\qquad x_2=m_2+r_2b,\qquad x_1,x_2\in X,$$
@@ -20,7 +20,7 @@ body: |-
 
   *Step 3.* The product would belong to both $M$ and $X$. Closure gives $x_1x_2\in X$. Commutativity puts the two outsiders together in the last term of
   $$x_1x_2=m_1m_2+m_1r_2b+r_1am_2+r_1r_2ab.$$
-  Every term contains $m_1$, $m_2$ or $ab$ as a factor, so the sum belongs to $M$. Disjointness rules this out. Thus $a\in M$ or $b\in M$, proving primality. $\blacksquare$
+  Every term contains $m_1$, $m_2$ or $ab$ as a factor, so absorption [[ring.split.ideals]] puts the sum in $M$. Disjointness rules this out. Thus $a\in M$ or $b\in M$, proving primality [[ring.spec.prime]]. $\blacksquare$
 source:
   path: library/evidence/radicals.md
   original: true
@@ -37,6 +37,12 @@ requires:
 - atom: ring.split.ideals
   capability: read
   reason: Form the enlargements and use absorption on every expanded term.
+- atom: ring.maximal.separation
+  capability: apply
+  reason: Obtain the maximal member before using product closure to force primality.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Take a maximal separator after verifying upper bounds of chains.
 parts:
 - id: idea
   title: The idea
@@ -60,8 +66,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/Radicals.lean
   declaration: Arche.Radicals.separate
-  scope: prime proves primality for every maximal separator by multiplying elements of the two larger
-    ideals. separate supplies existence using Zorn and chain suprema.
+  scope: prime proves primality for every maximal separator by multiplying elements of the two larger ideals. separate
+    supplies existence using Zorn and chain suprema.
 proves: ring.spec.separation
 hypotheses:
 - hypothesis: $I$ is an ideal disjoint from $X$, hence proper because $1\in X$.
@@ -78,10 +84,11 @@ hypotheses:
   - s3
 - hypothesis: The unital ring is commutative.
   used_in:
+  - s1
   - s2
   - s3
 techniques:
 - atom: tech.take-a-maximal-object-by-zorn
-  citation: Unions of chains preserve avoidance of the fixed set.
+  citation: The maximal separator lemma applies Zorn to the chain union described here.
   span:
   - s1

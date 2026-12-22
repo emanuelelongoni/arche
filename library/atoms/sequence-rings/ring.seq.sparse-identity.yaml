@@ -2,7 +2,8 @@ id: ring.seq.sparse-identity
 kind: statement
 cluster: sequence-rings
 status: draft
-body: For F = ℝ or ℂ, Seq₀(F) excludes 𝟙 and has no two-sided identity of its own.
+body: |-
+  Use pointwise operations on the finite-support sequences Seq₀(F), and let 𝟙 denote the constant sequence of ones. For F = ℝ or ℂ, Seq₀(F) excludes 𝟙 and has no two-sided identity of its own.
 source:
   path: library/sources/R.x1.8.json
   part: sparse-identity
@@ -12,13 +13,15 @@ references:
 requires:
 - atom: ring.seq.scalars
   capability: read
-  reason: Use ordinary arithmetic in either ℝ or ℂ.
+  reason: Use the nonzero scalar one at every coordinate singled out by a pulse.
 - atom: ring.seq.ambient
   capability: read
-  reason: Read the coordinate formulae and the constant sequences.
+  reason: Identify the support of the ambient identity in the full sequence ring.
 - atom: ring.one-sided-identity
   capability: read
-  reason: Interpret the left and right laws quantified over the restricted set.
+  reason: An internal identity must act on every sequence supported at a single position.
 - atom: ring.seq.sparse
   capability: read
-  reason: Test the membership condition for Seq₀(F).
+  reason: The constant sequence 𝟙 has infinitely many nonzero entries.
+title: Identities for finite-support sequences
+gist: Coordinate pulses force an identity to be nonzero everywhere, contradicting finite support.

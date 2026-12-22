@@ -7,7 +7,7 @@ gist: An invertible integer matrix and a square-zero matrix can sum to a matrix 
 body: |-
   *The example*
 
-  In $M_2(\mathbb Z)$ the matrix interchanging the two coordinates is invertible. Its first row contains a single off-diagonal entry, which can be cancelled by adding a square-zero matrix.
+  In $M_2(\mathbb Z)$ the matrix interchanging the two coordinates is invertible. Its first row contains a single off-diagonal entry, which can be cancelled by adding a square-zero matrix, hence a nilpotent one [[ring.spec.nil]].
 
   *The argument*
 
@@ -49,6 +49,6 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/Radicals.lean
   declaration: Arche.Radicals.matrixFailure
-  scope: Explicit integer matrices. Checks both squares by decide and excludes a right inverse by its
-    product entry at (0,0).
+  scope: Explicit integer matrices. Checks both squares by decide and excludes a right inverse by its product entry
+    at (0,0).
 refutes: ring.nilradical.false-sum

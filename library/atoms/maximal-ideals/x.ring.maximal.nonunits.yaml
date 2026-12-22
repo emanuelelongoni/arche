@@ -1,0 +1,28 @@
+id: x.ring.maximal.nonunits
+kind: problem
+cluster: maximal-ideals
+status: draft
+title: Units and the union of maximal ideals
+gist: Determine the relationship between invertibility and membership in the union of maximal ideals.
+body: |-
+  Let $R$ be a commutative ring with identity. Write $R^\times$ for its units. Prove that $R$ is the disjoint union of $R^\times$ and $\bigcup_{M\text{ maximal}}M$, where the union ranges over maximal ideals of $R$.
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: Specify the index set for the union.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Include the possibility that the ring is zero.
+exercises:
+- atom: ring.maximal.above
+  capability: select
+- atom: ring.factors.associates
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

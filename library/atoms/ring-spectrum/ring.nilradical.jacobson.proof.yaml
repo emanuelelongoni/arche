@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every element of $\operatorname{Nil}(R)$ passes every maximal ideal test. Let $x\in\operatorname{Nil}(R)$. Let $M$ be any maximal ideal. Since $M$ is proper, it misses $\{1\}$. A larger ideal would be the whole ring and would contain $1$. Thus $M$ itself is maximal among the ideals containing $M$ and avoiding $\{1\}$. By [[ring.spec.separation]] with $I=M$ and $X=\{1\}$, it is prime. Hence $x\in M$ by the defining condition on $x$. This gives $x\in J(R)$ and proves the inclusion. $\blacksquare$
+  *Step 1.* Every element of $\operatorname{Nil}(R)$ passes every maximal ideal test. Let $x\in\operatorname{Nil}(R)$ as in [[ring.nilradical]]. Let $M$ be any maximal ideal. In this commutative ring with identity, [[ring.spec.maximal]] says that $M$ is prime. The separation argument gives the same conclusion directly. Since $M$ is proper, it misses $\{1\}$. A larger ideal would be the whole ring and would contain $1$. Thus $M$ itself is maximal among the ideals containing $M$ and avoiding $\{1\}$. By [[ring.spec.separation]] with $I=M$ and $X=\{1\}$, it is prime. Hence $x\in M$ by the defining condition on $x$. This gives $x\in J(R)$ by [[ring.jacobson]] and proves the inclusion. $\blacksquare$
 source:
   path: library/evidence/radicals.md
   original: true
@@ -28,6 +28,9 @@ requires:
 - atom: ring.spec.separation
   capability: apply
   reason: Deduce primality by forbidding the identity above the maximal ideal itself.
+- atom: ring.spec.maximal
+  capability: apply
+  reason: Recognise every maximal test as one of the prime tests defining the nilradical.
 parts:
 - id: idea
   title: The idea

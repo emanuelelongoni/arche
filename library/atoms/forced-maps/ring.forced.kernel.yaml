@@ -2,8 +2,10 @@ id: ring.forced.kernel
 kind: definition
 cluster: forced-maps
 status: draft
-body: The kernel ker f of a ring map consists of the inputs sent to 0. Use the fact that it is a two-sided
-  ideal.
+body: |-
+  The kernel ker f of a ring map consists of the inputs sent to 0. It is a two-sided ideal by [[ring.ideals.kernel]].
+
+  For $f:R\to S$ this means $\ker f=\{x\in R:f(x)=0_S\}$. For example, reduction modulo three sends $6$ to zero and $7$ to $1$. Its kernel consists of all multiples of three.
 source:
   path: library/sources/R.p073-076.maps.json
   part: kernel
@@ -16,3 +18,9 @@ requires:
 - atom: ring.split.ideals
   capability: read
   reason: Treat the kernel as a two-sided ideal.
+title: Kernel of a unital ring map
+gist: The kernel records exactly which elements of the source map to the additive identity of the target.
+relations:
+- relation: illuminates
+  target: ring.ideals.kernel
+  reason: The zero-fibre description explains why a single kernel factor suffices for absorption.

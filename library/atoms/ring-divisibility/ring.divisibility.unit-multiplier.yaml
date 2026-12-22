@@ -1,0 +1,19 @@
+id: ring.divisibility.unit-multiplier
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: The multiplier between nonzero unit related elements
+gist: Starting at a nonzero domain element, every multiplier to a unit related element equals the same unit.
+body: Let $D$ be an integral domain [[ring.forced.domain]], $a,b,x\in D$ and $a\ne0$. Suppose $a,b$ are unit related
+  [[ring.factors.unit-related]] and $b=xa$. Then $x$ is a unit and every $y\in D$ with $b=ya$ equals $x$.
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Use cancellation only at a nonzero element of the domain.
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Identify the guaranteed unit multiplier for comparison with the given one.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []

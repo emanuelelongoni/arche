@@ -1,0 +1,62 @@
+id: ring.divisibility.proper-test.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Testing one multiplier instead of all of them
+gist: A nonzero dividend makes its divisor cancellable, so the quotient is the only candidate for a unit multiplier.
+body: |-
+  *The idea*
+
+  To show that a divisor is proper one must exclude every possible unit multiplier. The given factorisation supplies just one multiplier. The nonzero dividend ensures that the divisor cannot vanish, so cancellation reduces the entire search to this single candidate.
+
+  *The argument*
+
+  *Step 1.* Neither $a$ nor $x$ is zero, and $x$ is unique. If either factor vanished, [[ring.divisors.laws]] would give $b=0$. If $ay=b=ax$, then $a(y-x)=0$. Since $a\ne0$, [[ring.forced.domain]] gives $y=x$. Thus $x=b/a$.
+
+  *Step 2.* $a$ properly divides $b$ exactly when $x$ is a nonunit. If $x$ is a unit, then $b=xa$ exhibits a unit multiplier, excluding properness by [[ring.divisibility.proper]]. Conversely suppose $x$ is a nonunit. Any unit relation would force $x$ to be a unit by [[ring.divisibility.unit-multiplier]], since $a\ne0$. Hence $a$ divides $b$ without being unit related to it. $\blacksquare$
+requires:
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Exclude zero for both factors of the nonzero dividend.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude an alternative exact quotient by the nonzero product property.
+- atom: ring.divisibility.proper
+  capability: read
+  reason: Reduce properness to the absence of a unit factor.
+- atom: ring.divisibility.unit-multiplier
+  capability: apply
+  reason: Rule out unit relatedness when the given multiplier fails the unit test.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+proves: ring.divisibility.proper-test
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the two factors
+  output: Neither $a$ nor $x$ is zero, and $x$ is unique.
+- id: s2
+  title: Test the quotient
+  output: $a$ properly divides $b$ exactly when $x$ is a nonunit.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The dividend is a nonzero product of the divisor and the given multiplier.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/UnitMultiples.lean
+  declaration: Arche.UnitMultiples.criterion
+  scope: Shows both factors nonzero and tests proper divisibility against invertibility of the multiplier by cancelling
+    the nonzero factor.

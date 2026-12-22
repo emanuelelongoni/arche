@@ -1,0 +1,20 @@
+id: ring.divisibility.regular
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: Cancelling a mutual divisor
+gist: Mutual divisors are unit related if either one is cancellable or zero.
+body: Let $R$ be a commutative ring with identity and let $a,b$ divide each other [[ring.factors.associates]]. Suppose
+  either $b=0$ or $bt=0$ implies $t=0$ for every $t\in R$. Then $b=ua$ for some unit $u$, so $a,b$ are unit related
+  [[ring.factors.unit-related]]. The roles of $a,b$ may be exchanged.
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Obtain multipliers in both directions.
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Distinguish a unit multiplier from the two given multipliers.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []

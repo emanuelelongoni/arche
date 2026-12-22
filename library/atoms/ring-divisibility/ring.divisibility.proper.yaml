@@ -1,0 +1,21 @@
+id: ring.divisibility.proper
+kind: definition
+cluster: ring-divisibility
+status: draft
+title: Proper divisibility with the unit convention
+gist: A divisor is proper when no unit takes it to the dividend.
+body: |-
+  In a commutative ring $R$ with identity, $a$ **properly divides** $b$ if $a\mid b$ and there is no unit $u$ with $b=ua$. Here the excluded relation is being unit related [[ring.factors.unit-related]]. Roman calls this relation association. Aluffi uses association for mutual divisibility [[ring.factors.associates]], which can hold even without a unit multiplier.
+
+  For example, $2$ divides $-2$ in $\mathbb Z$. The elements are different, but the divisor is not proper because $-1$ is its own inverse and $-2=(-1)2$.
+requires:
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Exclude every unit multiplier when testing properness.
+- atom: ring.factors.associates
+  capability: read
+  reason: Keep ordinary divisibility separate from the two conventions for association.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []

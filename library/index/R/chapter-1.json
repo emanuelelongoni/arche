@@ -1944,7 +1944,8 @@
       "about": "Two elements are mutual divisors when each divides the other.",
       "status": "exact",
       "atoms": [
-        "ring.factors.associates"
+        "ring.factors.associates",
+        "ring.factors.unit-related"
       ]
     },
     {
@@ -1956,9 +1957,10 @@
         32
       ],
       "about": "Two elements are unit related when one is a unit times the other.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Two elements are unit related when one is a unit times the other."
+      "status": "exact",
+      "atoms": [
+        "ring.factors.unit-related"
+      ]
     },
     {
       "ticket": 420,
@@ -1969,9 +1971,10 @@
         32
       ],
       "about": "Modulo 14 the elements 2 and 8 are related both by the unit 11 and by the nonunit 4.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Modulo 14 the elements 2 and 8 are related both by the unit 11 and by the nonunit 4."
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.two-multipliers"
+      ]
     },
     {
       "ticket": 420,
@@ -1982,12 +1985,20 @@
         32
       ],
       "about": "In an integral domain two related elements have only one multiplier.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In an integral domain two related elements have only one multiplier.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.unit-multiplier",
+        "ring.divisibility.unit-multiplier.proof",
+        "ring.divisibility.false-multiplier",
+        "ring.divisibility.false-multiplier.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False for the pair 0, 0: every element, unit or not, is a multiplier. It holds when the elements are nonzero."
+        "fault": "edge-case",
+        "note": "Only a nonzero starting element permits cancellation. At zero every multiplier works.",
+        "corrected": [
+          "ring.divisibility.unit-multiplier",
+          "ring.divisibility.false-multiplier.witness"
+        ]
       }
     },
     {
@@ -1999,9 +2010,12 @@
         33
       ],
       "about": "In the ring of continuous functions on [0,3], two explicit functions divide each other but are not unit multiples of each other (Kaplansky).",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In the ring of continuous functions on [0,3], two explicit functions divide each other but are not unit multiples of each other (Kaplansky)."
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.interval",
+        "ring.factors.false-unit-multiple",
+        "ring.divisibility.interval-counterexample.witness"
+      ]
     },
     {
       "ticket": 420,
@@ -2012,9 +2026,10 @@
         33
       ],
       "about": "A commutative ring is strongly associate when mutual divisors are always unit related.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A commutative ring is strongly associate when mutual divisors are always unit related."
+      "status": "exact",
+      "atoms": [
+        "ring.factors.strongly-associate"
+      ]
     },
     {
       "ticket": 420,
@@ -2025,12 +2040,25 @@
         34
       ],
       "about": "If b is not a zero divisor, mutual divisors a and b are unit related.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If b is not a zero divisor, mutual divisors a and b are unit related.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.regular",
+        "ring.divisibility.regular.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The definition of zero divisor in the book excludes 0, so b=0 passes the test although it cannot be cancelled. The conclusion still holds there, since then a=0, but it needs its own line."
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "When the second element is zero both vanish. The identity works without cancellation.",
+        "corrected": [
+          "ring.divisibility.regular.proof"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.divisibility.regular.proof"
+        ],
+        "note": "The cancellation argument is preceded by a separate zero case."
       }
     },
     {
@@ -2042,11 +2070,20 @@
         34
       ],
       "about": "Unit related elements are mutual divisors, and the converse can fail.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Unit related elements are mutual divisors, and the converse can fail.",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.unit-implies-associates",
+        "ring.factors.unit-implies-associates.proof",
+        "ring.factors.false-unit-multiple",
+        "ring.divisibility.interval-counterexample.witness"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.unit-implies-associates.proof",
+          "ring.divisibility.interval-counterexample.witness"
+        ],
+        "note": "Reverse a unit using its inverse. The continuous functions exhibit failure of the converse."
       }
     },
     {
@@ -2058,15 +2095,25 @@
         34
       ],
       "about": "In an integral domain mutual divisors are unit related.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In an integral domain mutual divisors are unit related.",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.domain-strong",
+        "ring.factors.domain-strong.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The case where both elements are 0 is not covered by the cancellation and must be treated apart."
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "When the second element is zero both vanish. The identity works without cancellation.",
+        "corrected": [
+          "ring.factors.domain-strong.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.domain-strong.proof"
+        ],
+        "note": "The cancellation argument is preceded by a separate zero case."
       }
     },
     {
@@ -2078,11 +2125,13 @@
         34
       ],
       "about": "The word associate is used in this book for unit related elements; an element properly divides another if it divides it without being associate.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.factors.associates"
-      ],
-      "gap": "Our atom calls mutual divisors associates, the other convention. The unit version and proper divisors are missing."
+        "ring.factors.unit-related",
+        "ring.divisibility.proper",
+        "ring.divisibility.unit-equivalence",
+        "ring.divisibility.unit-equivalence.proof"
+      ]
     },
     {
       "ticket": 420,
@@ -2093,9 +2142,11 @@
         34
       ],
       "about": "In an integral domain a properly divides a nonzero b exactly when b/a is a nonunit.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In an integral domain a properly divides a nonzero b exactly when b/a is a nonunit."
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.proper-test",
+        "ring.divisibility.proper-test.proof"
+      ]
     },
     {
       "ticket": 421,
@@ -2667,16 +2718,21 @@
         37
       ],
       "about": "Modulo 14 the element 3 properly divides 6.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Modulo 14 the element 3 properly divides 6.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.divisibility.fourteen",
+        "x.ring.divisibility.fourteen.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           37,
           37
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.divisibility.fourteen.solution"
+        ]
       }
     },
     {
@@ -2982,20 +3038,33 @@
         40
       ],
       "about": "In an integral domain, if r and s are associates and s=xr, then x is a unit.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In an integral domain, if r and s are associates and s=xr, then x is a unit.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.divisibility.given-factor",
+        "x.ring.divisibility.given-factor.solution",
+        "ring.divisibility.unit-multiplier",
+        "ring.divisibility.unit-multiplier.proof",
+        "ring.divisibility.false-multiplier",
+        "ring.divisibility.false-multiplier.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False for r=s=0, where every x works. Assume r nonzero."
+        "fault": "false",
+        "note": "At zero even the multiplier zero works. The cancellation in the answer needs a nonzero input.",
+        "corrected": [
+          "ring.divisibility.unit-multiplier",
+          "ring.divisibility.false-multiplier.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           40,
           40
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.divisibility.given-factor.solution"
+        ]
       }
     },
     {
@@ -3007,10 +3076,14 @@
         40
       ],
       "about": "Being associate is an equivalence relation.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Being associate is an equivalence relation.",
-      "task": "none"
+      "status": "exact",
+      "atoms": [
+        "x.ring.divisibility.unit-classes",
+        "x.ring.divisibility.unit-classes.solution",
+        "ring.divisibility.unit-equivalence",
+        "ring.divisibility.unit-equivalence.proof"
+      ],
+      "task": "set"
     },
     {
       "ticket": 417,

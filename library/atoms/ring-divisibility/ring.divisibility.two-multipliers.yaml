@@ -1,0 +1,30 @@
+id: ring.divisibility.two-multipliers
+kind: example
+cluster: ring-divisibility
+status: draft
+title: A unit and a nonunit with the same effect
+gist: Modulo fourteen both eleven and four carry two to eight, although only eleven is invertible.
+body: |-
+  In the commutative residue ring $\mathbb Z/14\mathbb Z$ [[ring.residues.classes]], two different multipliers produce the same result:
+  $$11\cdot2=22\equiv8\equiv4\cdot2\pmod{14}.$$
+  The first multiplier is a unit as in [[grp.foundations.invertible-element]] because $11\cdot9=99\equiv1\pmod{14}$. The second kills a nonzero element, since $4\cdot7=28\equiv0\pmod{14}$. An inverse for $4$ would give $7=0$ on multiplying this equality by it.
+
+  Thus $2$ and $8$ are unit related [[ring.factors.unit-related]] even though the equation $8=x\cdot2$ also admits a nonunit solution.
+requires:
+- atom: ring.residues.classes
+  capability: apply
+  reason: Reduce the products of the multipliers and the proposed inverses modulo fourteen.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Check invertibility of each multiplier separately.
+- atom: ring.factors.unit-related
+  capability: read
+  reason: See why one successful unit multiplier suffices.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/UnitMultiples.lean
+  declaration: Arche.UnitMultiples.residue
+  scope: Checks both products, constructs the inverse nine and excludes invertibility of four by its action on seven.

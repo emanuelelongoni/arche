@@ -1,0 +1,50 @@
+id: ring.divisibility.false-multiplier.witness
+kind: witness
+cluster: ring-divisibility
+status: draft
+title: Every multiplier works at zero
+gist: Zero is unit related to itself, yet every element of the domain carries zero to zero.
+body: |-
+  *The example*
+
+  A unit multiplier certifies the relation, but it does not determine all possible multipliers when the starting element is zero. In fact the identity and zero have exactly the same effect there.
+
+  *The argument*
+
+  *Step 1.* In any integral domain the pair $0,0$ is unit related. We have $0=1\cdot0$ and $1$ is a unit. This meets [[ring.factors.unit-related]].
+
+  *Step 2.* The multiplier need not be unique or invertible. Every $x$ satisfies $x0=0$ by [[ring.divisors.laws]]. Taking $x=0$ gives a second multiplier because $0\ne1$ by [[ring.forced.domain]]. It has no inverse, since $0y=0\ne1$ for every $y$. $\blacksquare$
+requires:
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Use the identity as the unit required for the pair of zeros.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Evaluate the action of an arbitrary multiplier at zero.
+- atom: ring.forced.domain
+  capability: read
+  reason: Separate the two multipliers and exclude an inverse for zero.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the relation
+  output: In any integral domain the pair $0,0$ is unit related.
+- id: s2
+  title: Compare two multipliers
+  output: The multiplier need not be unique or invertible.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/UnitMultiples.lean
+  declaration: Arche.UnitMultiples.zeroPair
+  scope: For every domain, certifies the relation at zero, all multipliers, noninvertibility of zero and its distinction
+    from the identity.
+refutes: ring.divisibility.false-multiplier

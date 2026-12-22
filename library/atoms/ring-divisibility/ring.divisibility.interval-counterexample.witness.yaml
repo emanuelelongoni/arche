@@ -1,0 +1,61 @@
+id: ring.divisibility.interval-counterexample.witness
+kind: witness
+cluster: ring-divisibility
+status: draft
+title: Why no continuous unit can change just one sign
+gist: Two continuous functions divide each other, but any multiplier between them must vanish somewhere.
+body: |-
+  *The example*
+
+  Take the three functions $a,b,c$ in [[ring.divisibility.interval]]. The first two agree on the left and are negatives on the right. Across the middle both vanish, so a multiplier has room to change continuously from $1$ to $-1$. The same change forces every continuous multiplier through zero. A unit cannot do that.
+
+  *The argument*
+
+  *Step 1.* $ca=b$ and $cb=a$. On $[0,1]$ both $a$ and $b$ equal $1-t$ and $c=1$. On $[2,3]$ multiplication by $-1$ interchanges $t-2$ and $2-t$. On $[1,2]$ both functions are zero, so both identities hold there too. This proves mutual divisibility [[ring.factors.associates]]. Although $c(3/2)=0$, that alone only rules out this particular multiplier as a unit.
+
+  *Step 2.* Every $u$ with $ua=b$ takes both values $1$ and $-1$. At $1/2$ and $5/2$ the function $a$ has value $1/2$. Consequently
+  $$u(1/2)\cdot\tfrac12=\tfrac12,\qquad u(5/2)\cdot\tfrac12=-\tfrac12.$$
+  Dividing by the nonzero real number $1/2$ gives the two asserted values.
+
+  *Step 3.* No unit carries $a$ to $b$. The intermediate value theorem [[top.loops.interval]] on the connected interval gives a point $t$ with $u(t)=0$. An inverse $v$ as in [[grp.foundations.invertible-element]] would satisfy $1=(uv)(t)=0\cdot v(t)=0$. Hence these mutual divisors are not unit related. $\blacksquare$
+requires:
+- atom: ring.divisibility.interval
+  capability: read
+  reason: Use the three formulas and continuity at both joints.
+- atom: ring.factors.associates
+  capability: read
+  reason: Read the two multiplication identities as mutual divisibility.
+- atom: top.loops.interval
+  capability: apply
+  reason: Force a zero between positive and negative values of a continuous multiplier.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Test the inverse equation by evaluating it at a zero.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exchange the two functions
+  output: $ca=b$ and $cb=a$.
+- id: s2
+  title: Force the two signs
+  output: Every $u$ with $ua=b$ takes both values $1$ and $-1$.
+- id: s3
+  title: Exclude an inverse
+  output: No unit carries $a$ to $b$.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/IntervalDivisors.lean
+  declaration: Arche.IntervalDivisors.examplePair
+  scope: Constructs continuous maps on the closed interval, checks both products and the middle zero, and applies
+    the intermediate value theorem to any putative unit.
+refutes: ring.factors.false-unit-multiple

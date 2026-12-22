@@ -1,0 +1,64 @@
+id: ring.divisibility.regular.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: When a multiplier has an inverse
+gist: If multiplication by a nonzero mutual divisor kills only zero, the two multipliers must be inverses.
+body: |-
+  *The idea*
+
+  Following a divisibility in one direction and then back fixes $b$. The product of the multipliers therefore acts like the identity on $b$. To deduce that the product equals the identity, it suffices to know that only zero annihilates this particular $b$. At zero the calculation cannot force anything about the multipliers, so we choose a new one.
+
+  *The argument*
+
+  *Step 1.* If $b=0$, then $a=0$ and $b=1a$. By [[ring.factors.associates]] choose $u,v$ with $b=ua$ and $a=vb$. When $b=0$, [[ring.divisors.laws]] gives $a=v0=0$. The identity is its own inverse.
+
+  *Step 2.* If multiplication by $b$ kills only zero, then $u$ is a unit. Substitution gives $b=u(vb)$. Hence
+  $$b(1-uv)=b-uvb=0.$$
+  Our hypothesis gives $1-uv=0$. By commutativity $uv=vu=1$, so $v$ is an inverse for $u$ as in [[grp.foundations.invertible-element]]. Thus $b$ is a unit multiple of $a$ in either case. $\blacksquare$
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Write the two directions of divisibility as successive multiplications.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Deduce that the other mutual divisor of zero vanishes.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Check both products of the proposed inverses.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+proves: ring.divisibility.regular
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Treat the zero pair
+  output: If $b=0$, then $a=0$ and $b=1a$.
+- id: s2
+  title: Test the discrepancy from the identity
+  output: If multiplication by $b$ kills only zero, then $u$ is a unit.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The two elements divide each other.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The second element is zero or annihilates only zero.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/UnitMultiples.lean
+  declaration: Arche.UnitMultiples.regular
+  scope: Splits off zero and tests the annihilator of the difference between the identity and the product.

@@ -1,0 +1,20 @@
+id: ring.divisibility.unit-equivalence
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: Equivalence under multiplication by units
+gist: Being unit related partitions a commutative ring into classes of unit multiples.
+body: In any commutative ring $R$ with identity, the relation $a\sim b$ meaning $b=ua$ for some unit $u$ [[ring.factors.unit-related]]
+  is an equivalence relation [[grp.order.equivalence-relation]]. Its class at $a$ consists of all unit multiples
+  of $a$.
+requires:
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Fix the direction of the unit multiplier in the relation.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Specify the three relation laws and the meaning of a class.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []

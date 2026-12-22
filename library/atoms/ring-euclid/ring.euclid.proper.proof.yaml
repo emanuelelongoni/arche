@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* There is a nonzero remainder $r$ with $\delta(r)<\delta(b)$. By [[ring.euclid.norm]] divide $a=qb+r$, using $b\ne0$. If $r=0$ we would have $b\mid a$, contrary to properness. Thus the strict alternative applies.
 
-  *Step 2.* The strict bound also holds for $a$. Write $b=ax$. Distributivity gives
+  *Step 2.* The strict bound also holds for $a$. Write $b=ax$. Commutativity gives $qax=aqx$, so distributivity gives
   $$r=a-qb=a(1-qx).$$
   The second factor cannot vanish since $r\ne0$. Monotonicity in [[ring.euclid.norm]] now gives $\delta(a)\le\delta(r)<\delta(b)$, as required. $\blacksquare$
 source:
@@ -39,6 +39,9 @@ steps:
   after:
   - divide
 hypotheses:
+- hypothesis: Multiplication is commutative.
+  used_in:
+  - compare
 - hypothesis: $b\ne0$ and $b\nmid a$.
   used_in:
   - divide

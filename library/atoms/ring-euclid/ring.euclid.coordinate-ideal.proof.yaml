@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The coordinate ideal is proper. An element $AX+BY$ has zero constant term, so evaluating it at $(0,0)$ gives $0$. The constant polynomial $1$ gives $1$, so it is absent from the ideal.
+  *Step 1.* The coordinate ideal is proper. Evaluation substitutes $0$ for both variables in each sum and product, so $AX+BY$ gives $A(0,0)\cdot0+B(0,0)\cdot0=0$. The constant polynomial $1$ gives $1$, so it is absent from the ideal.
 
-  *Step 2.* Any proposed generator $p$ must be a nonzero real constant. If $I=(p)$ then [[ring.factors.associates]] gives $X=pq$ and $Y=pr$. In particular $p,q,r$ are nonzero. Regard the ring as polynomials in $Y$ with coefficients in $\mathbb R[X]$, a domain by [[ring.content.domain]]. Degrees add by [[ring.content.polynomials]], so
+  *Step 2.* Any proposed generator $p$ must be a nonzero real constant. If $I=(p)$ then [[ring.factors.associates]] gives $X=pq$ and $Y=pr$. In particular $p,q,r$ are nonzero. Collecting the monomials $c_{ij}X^iY^j$ by their exponent $j$ writes each polynomial uniquely as a sum of powers of $Y$ with coefficients $\sum_i c_{ij}X^i$. We may therefore compute as polynomials in $Y$ with coefficients in $\mathbb R[X]$, a domain by [[ring.content.domain]]. Degrees add by [[ring.content.polynomials]], so
   $$0=\deg_Y X=\deg_Y p+\deg_Y q.$$
   Thus $p$ has degree zero in $Y$. Exchanging the variables gives $0=\deg_X Y=\deg_X p+\deg_X r$, so $p$ is constant in both.
 
@@ -59,9 +59,11 @@ hypotheses:
   used_in:
   - origin
   - degree
-- hypothesis: The coefficients lie in the real field.
+- hypothesis: The coefficients satisfy $1\ne0$.
   used_in:
   - origin
+- hypothesis: The coefficients lie in the real field.
+  used_in:
   - degree
   - exclude
 lean:

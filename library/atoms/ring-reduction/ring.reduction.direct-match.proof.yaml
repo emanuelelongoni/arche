@@ -1,0 +1,104 @@
+id: ring.reduction.direct-match.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Determine the common sign from both ends
+gist: Matching a factor to its own reciprocal forces the scalar to square to $1$, and the product forces the
+  same sign on the other factor.
+body: |-
+  *The idea*
+
+  The reversed product supplies two new factors. Primality tells us where the original factor divides. If it divides its own reversal, the only freedom is a scalar. Reading the constant and leading coefficients exchanges them, so applying the same scalar twice must fix a nonzero coefficient.
+
+  *The argument*
+
+  *Step 1.* $p\mid p_R$ or $p\mid q_R$. By [[ring.reduction.reversal-laws]],
+  $$pq=(pq)_R=p_Rq_R.$$
+  We use the quoted fact that over a field every irreducible polynomial is prime. Thus $p$, which divides the left side, divides at least one factor on the right by [[ring.content.criteria]].
+
+  *Step 2.* If $p\mid p_R$ then $p=a p_R$ for some nonzero $a\in K$. The product $pq$ is nonzero by [[ring.content.domain]]. Its constant equals its leading coefficient by symmetry, so $p(0)q(0)\ne0$. Thus $p_R$ is irreducible by [[ring.reduction.reverse-irreducible]]. In $p_R=pu$ the nonunit $p$ forces $u$ to be a unit. Since degrees add by [[ring.content.polynomials]], $u$ is a nonzero constant, so take $a=u^{-1}$.
+
+  *Step 3.* $a=1$ or $a=-1$. Let $b,c$ be the constant and leading coefficients of $p$. Because $b\ne0$, reversal preserves degree and interchanges them. The equality $p=a p_R$ gives
+  $$b=ac,\qquad c=ab,\qquad b=a^2b.$$
+  Cancel $b$ in the field by [[ring.witt.field]]. Then $(a-1)(a+1)=0$, giving the two signs, which coincide in characteristic $2$.
+
+  *Step 4.* $q=a q_R$ with this same sign. Since $a^2=1$, multiplying $p=a p_R$ by $a$ gives $p_R=ap$. Substituting into the product gives $pq=p(aq_R)$. Cancel the nonzero polynomial $p$ by [[ring.content.domain]]. $\blacksquare$
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.reversal-laws
+  capability: apply
+  reason: Express the original product using reversed factors.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Apply the prime divisor test and extract a unit cofactor.
+- atom: ring.content.domain
+  capability: apply
+  reason: Keep the product nonzero and cancel the matched factor.
+- atom: ring.reduction.reverse-irreducible
+  capability: apply
+  reason: Ensure that the reverse of the matched factor is irreducible.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Recognise a polynomial unit as a nonzero scalar.
+- atom: ring.witt.field
+  capability: apply
+  reason: Cancel the common nonzero endpoint.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: div
+  title: Find a divisor
+  output: $p\mid p_R$ or $p\mid q_R$.
+- id: scale
+  title: Identify the unit
+  output: If $p\mid p_R$ then $p=a p_R$ for some nonzero $a\in K$.
+  after:
+  - div
+- id: sign
+  title: Compare the endpoints
+  output: $a=1$ or $a=-1$.
+  after:
+  - scale
+- id: other
+  title: Cancel the matched factor
+  output: $q=a q_R$ with this same sign.
+  after:
+  - div
+  - scale
+  - sign
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - div
+  - scale
+  - sign
+  - other
+- hypothesis: $p$ is irreducible.
+  used_in:
+  - div
+  - scale
+  - other
+- hypothesis: $q$ is irreducible, hence nonzero.
+  used_in:
+  - scale
+- hypothesis: $pq$ is self-reciprocal.
+  used_in:
+  - div
+  - scale
+- hypothesis: $p\mid p_R$ for the conditional assertion.
+  used_in:
+  - scale
+lean:
+  path: lean/Arche/Lessons/Rings/SelfReciprocal.lean
+  declaration: Arche.Reciprocal.direct
+  scope: Irreducible.prime locates the divisor. matching uses the two coefficients and cancellation.
+proves: ring.reduction.direct-match
+annotations:
+  quoted:
+  - In a polynomial ring in one variable over a field every irreducible is prime.

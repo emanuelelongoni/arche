@@ -1,0 +1,21 @@
+id: ring.reduction.direct-match
+kind: statement
+cluster: ring-reduction
+status: draft
+title: A factor matched to its own reciprocal
+gist: An irreducible factor of a self-reciprocal product of two irreducibles divides a reversed factor. A match
+  with itself gives both factors the same sign.
+body: |-
+  Let $p,q\in K[X]$ be irreducible over a field $K$, and let $pq$ be self-reciprocal. Then $p\mid p_R$ or $p\mid q_R$. If $p\mid p_R$, there is a single $\varepsilon\in\{1,-1\}$ with
+  $$p=\varepsilon p_R,\qquad q=\varepsilon q_R.$$
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Form the separate reciprocals of the two factors.
+- atom: ring.content.criteria
+  capability: read
+  reason: Read divisibility and irreducibility over the given field.

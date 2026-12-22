@@ -1,0 +1,26 @@
+id: x.ring.reduction.inverse-root
+kind: problem
+cluster: ring-reduction
+status: draft
+title: Roots after reversing coefficients
+gist: Relate the value of a polynomial at a nonzero field element to the value of its reciprocal at the inverse.
+body: |-
+  For a field $K$, let $f\in K[X]$ and $a\in K$ with $a\ne0$. Prove $f(a)=0$ if and only if $f_R(a^{-1})=0$, using [[ring.reduction.reciprocal]]. Allow $f(0)=0$ and the zero polynomial.
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Read the new exponent of each coefficient.
+- atom: ring.witt.field
+  capability: read
+  reason: Interpret the inverse of the proposed root.
+exercises:
+- atom: ring.reduction.reciprocal
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

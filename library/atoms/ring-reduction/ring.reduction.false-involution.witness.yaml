@@ -1,0 +1,46 @@
+id: ring.reduction.false-involution.witness
+kind: witness
+cluster: ring-reduction
+status: draft
+title: The reciprocal of the indeterminate
+gist: Over the rationals, reversing $X$ twice leaves the constant $1$.
+body: |-
+  *The idea*
+
+  The shortest list that can lose its final position on reversal has two entries. Taking the initial entry zero leaves a constant after reversal.
+
+  *The argument*
+
+  *Step 1.* For $f=X$ in $\mathbb Q[X]$, $f_R=1$. The list $(0,1)$ reverses to $(1,0)$ by [[ring.reduction.reciprocal]].
+
+  *Step 2.* $(f_R)_R=1\ne X$. The degree is now zero, so the only entry $1$ stays in place. The result has degree zero whereas $X$ has degree $1$. $\blacksquare$
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Reverse the singleton list without padding it.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Choose the rational field for the line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: first
+  title: Reverse a line
+  output: For $f=X$ in $\mathbb Q[X]$, $f_R=1$.
+- id: second
+  title: Reverse a constant
+  output: $(f_R)_R=1\ne X$.
+  after:
+  - first
+lean:
+  path: lean/Arche/Lessons/Rings/Reciprocal.lean
+  declaration: Arche.Reciprocal.loss
+  scope: Checks both reversals over the rationals and compares degrees.
+refutes: ring.reduction.false-involution

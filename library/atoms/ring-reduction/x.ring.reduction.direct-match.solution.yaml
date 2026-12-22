@@ -1,0 +1,55 @@
+id: x.ring.reduction.direct-match.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Apply the direct match to both factors
+gist: The direct match gives either two positive or two negative signs.
+body: |-
+  *The answer*
+
+  We have $p\mid p_R$ or $p\mid q_R$. In the first case $p=\varepsilon p_R$ and $q=\varepsilon q_R$ for the same $\varepsilon=\pm1$, because comparing the two ends of $p$ gives $\varepsilon^2=1$.
+
+  *The argument*
+
+  *Step 1.* $p$ divides at least one of the two reversed factors. The two irreducibles have self-reciprocal product, exactly the hypotheses of [[ring.reduction.direct-match]]. Its first conclusion applies because $pq=p_Rq_R$ and $p$ is prime over the field.
+
+  *Step 2.* If $p\mid p_R$, both factors have the same sign. By the second conclusion of [[ring.reduction.direct-match]], the scalar relating $p$ to $p_R$ equals its own inverse. The product equality therefore gives that same scalar for $q$. For example, take $p=q=X-1$ over $\mathbb Q$. Both reversals are $1-X$, and $pq=X^2-2X+1$ reads the same backwards. Both signs here are negative. $\blacksquare$
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.direct-match
+  capability: apply
+  reason: First locate the divisor, then invoke the conclusion conditional on the direct match.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: locate
+  title: Locate the match
+  output: $p$ divides at least one of the two reversed factors.
+- id: choose
+  title: Use the conditional conclusion
+  output: If $p\mid p_R$, both factors have the same sign.
+  after:
+  - locate
+hypotheses:
+- hypothesis: $K$ is a field and $p,q\in K[X]$ are irreducible.
+  used_in:
+  - locate
+  - choose
+- hypothesis: $pq$ is self-reciprocal.
+  used_in:
+  - locate
+  - choose
+- hypothesis: $p\mid p_R$ in the direct case.
+  used_in:
+  - choose
+lean:
+  path: lean/Arche/Lessons/Rings/SelfReciprocal.lean
+  declaration: Arche.Reciprocal.direct
+  scope: Both the divisibility alternatives and the common sign implication.
+solves: x.ring.reduction.direct-match

@@ -1,6 +1,6 @@
 {
   "id": "ring.reduction",
-  "scope": "When does an irreducible reduction guarantee irreducibility over the integers? Preserve a genuine split and test each hypothesis separately. What can reduction modulo a prime ideal say about the degrees of factors when only the leading term survives?",
+  "scope": "When does an irreducible reduction guarantee irreducibility over the integers? Preserve a genuine split and test each hypothesis separately. What can reduction modulo a prime ideal say about the degrees of factors when only the leading term survives? Reversal, the backward Eisenstein test and symmetric products.",
   "anchors": [
     {
       "id": "ring.reduction.root",
@@ -53,17 +53,69 @@
     {
       "id": "ring.reduction.false-eisenstein-full-degree",
       "gist": "Let f have degree n over a commutative ring, and let only its leading coefficient lie outside a prime ideal P. If f is a product of two factors of degree smaller than n, each factor reduces modulo P to its own leading term. Nothing is asked of the constant term modulo P². Refuted over ℤ/4ℤ by x⁴ = (2x³ + x²)²."
+    },
+    {
+      "id": "ring.reduction.reciprocal",
+      "gist": "A reciprocal reverses the coefficient list through the actual degree. A self-reciprocal polynomial is unchanged."
+    },
+    {
+      "id": "ring.reduction.reversal-laws",
+      "gist": "Reversal preserves products over a domain. A nonzero polynomial returns after two reversals exactly when its constant term is nonzero."
+    },
+    {
+      "id": "ring.reduction.false-involution",
+      "gist": "Double reversal need not restore a polynomial over a field."
+    },
+    {
+      "id": "ring.reduction.reverse-irreducible",
+      "gist": "Over a domain, reversal preserves and reflects irreducibility for polynomials with nonzero constant term."
+    },
+    {
+      "id": "ring.reduction.false-backward-integer",
+      "gist": "The reversed divisibility test need not give irreducibility over the integers."
+    },
+    {
+      "id": "ring.reduction.false-even-reciprocal",
+      "gist": "A self-reciprocal irreducible different from $1+X$ can have odd degree."
+    },
+    {
+      "id": "ring.reduction.direct-match",
+      "gist": "An irreducible factor of a self-reciprocal product of two irreducibles divides a reversed factor. A match with itself gives both factors the same sign."
+    },
+    {
+      "id": "x.ring.reduction.inverse-root",
+      "gist": "Relate the value of a polynomial at a nonzero field element to the value of its reciprocal at the inverse."
+    },
+    {
+      "id": "x.ring.reduction.reverse-irreducible",
+      "gist": "Decide whether reversal can change irreducibility when the constant term is nonzero."
+    },
+    {
+      "id": "x.ring.reduction.backward",
+      "gist": "Find an irreducibility test when a prime divides the leading coefficient but misses the constant."
+    },
+    {
+      "id": "x.ring.reduction.even-reciprocal",
+      "gist": "Determine the degree parity after excluding the associates of $1+X$."
+    },
+    {
+      "id": "x.ring.reduction.direct-match",
+      "gist": "Locate a divisor in the reversed product and determine the possible scalings in a direct match."
+    },
+    {
+      "id": "x.ring.reduction.crossed-match",
+      "gist": "Determine the relation between the two scalars in a crossed match and classify all possible matches."
     }
   ],
   "inventory": {
-    "definition": 1,
-    "statement": 6,
-    "proof": 5,
-    "refuted-claim": 4,
-    "witness": 4,
-    "problem": 2,
+    "definition": 2,
+    "statement": 9,
+    "proof": 8,
+    "refuted-claim": 7,
+    "witness": 7,
+    "problem": 8,
     "explanation": 4,
-    "solution": 2
+    "solution": 8
   },
   "blueprint": "library/evidence/reduction.md"
 }

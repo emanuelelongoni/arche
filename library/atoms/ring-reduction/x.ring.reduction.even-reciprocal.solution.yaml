@@ -1,0 +1,82 @@
+id: x.ring.reduction.even-reciprocal.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Pair opposite powers at the negative identity
+gist: Every odd-degree self-reciprocal polynomial has root $-1$, so an irreducible of odd degree is associated
+  to $1+X$.
+body: |-
+  *The answer*
+
+  The degree must be even. In odd degree each exponent has a distinct partner of opposite parity with equal coefficient. Their values at $-1$ cancel in every characteristic, forcing a forbidden linear divisor.
+
+  *The argument*
+
+  *Step 1.* If $\deg f=2n+1$, the terms cancel in pairs at $-1$. Write $f=\sum_{i=0}^{2n+1}a_iX^i$. For $0\le i\le n$, its partner $j=2n+1-i$ runs through the remaining indices from $2n+1$ down to $n+1$. Self-reciprocity gives $a_j=a_i$ by [[ring.reduction.reciprocal]]. Since $j-i=2(n-i)+1$ is odd,
+  $$a_i(-1)^i+a_j(-1)^j=a_i\big((-1)^i-(-1)^i\big)=0.$$
+  Summing gives $f(-1)=0$. This cancellation involves no division by $2$ and remains valid when $-1=1$.
+
+  *Step 2.* $1+X$ would divide $f$. Apply [[geo.vanish.factor]] in the field $K$ to the root $-1$. Its factor $X-(-1)=1+X$ is a nonunit because its degree is positive and degrees add by [[ring.content.polynomials]].
+
+  *Step 3.* The odd case is impossible, so $\deg f$ is even. In $f=(1+X)g$, irreducibility forces $g$ to be a unit by [[ring.content.criteria]]. Multiplying by $g^{-1}$ gives the reverse divisibility, making $f$ and $1+X$ associates by [[ring.factors.associates]], contrary to hypothesis. $\blacksquare$
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Identify the two coefficients in each pair.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Turn the zero at the negative identity into a divisor.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Exclude a polynomial inverse of the linear divisor.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Make the cofactor of the line a unit.
+- atom: ring.factors.associates
+  capability: read
+  reason: Convert the unit cofactor into the excluded mutual divisibility.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: pair
+  title: Choose each pair once
+  output: If $\deg f=2n+1$, the terms cancel in pairs at $-1$.
+- id: divide
+  title: Use the root
+  output: $1+X$ would divide $f$.
+  after:
+  - pair
+- id: exclude
+  title: Use irreducibility
+  output: The odd case is impossible, so $\deg f$ is even.
+  after:
+  - divide
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - pair
+  - divide
+- hypothesis: $f$ is self-reciprocal.
+  used_in:
+  - pair
+- hypothesis: $f$ is irreducible and not associated to $1+X$.
+  used_in:
+  - exclude
+lean:
+  path: lean/Arche/Lessons/Rings/SelfReciprocal.lean
+  declaration: Arche.Reciprocal.evenDegree
+  scope: oddEval splits the sum into two halves and reflects the second. Uses dvd_iff_isRoot and the divisors
+    of an irreducible.
+solves: x.ring.reduction.even-reciprocal
+techniques:
+- atom: tech.pair-off-with-an-involution
+  span:
+  - pair
+  citation: The reflection of the interval of exponents has no fixed index and matches opposite contributions.

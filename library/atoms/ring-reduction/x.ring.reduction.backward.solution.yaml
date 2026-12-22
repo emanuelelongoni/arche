@@ -1,0 +1,90 @@
+id: x.ring.reduction.backward.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Apply Eisenstein to the reciprocal
+gist: The reversed divisibility test gives rational irreducibility, and integer irreducibility under primitivity.
+body: |-
+  *The answer*
+
+  The polynomial is irreducible over $\mathbb Q$, and over $\mathbb Z$ when primitive. Reversal puts the exceptional coefficient at the top. Eisenstein then forbids two factors of smaller degree but cannot exclude a constant divisor, so we separate the content before passing to the rationals.
+
+  *The argument*
+
+  *Step 1.* $f_R$ has degree $n$ and admits no split over $\mathbb Z$ into two factors of degrees below $n$. Because $p$ would divide zero, $p\nmid a_0$ ensures $a_0\ne0$. By [[ring.reduction.reversal-laws]] we retain degree $n$. In
+  $$f_R=a_n+a_{n-1}X+\cdots+a_0X^n$$
+  the top coefficient lies outside the prime ideal $(p)$ of multiples of $p$, while every lower coefficient belongs to it. Its constant $a_n$ lies outside $(p)^2=(p^2)$, since products of multiples of $p$ generate exactly the multiples of $p^2$. By [[ring.factors.prime-irreducible]], this ideal is prime because a prime integer dividing a product divides a factor. Thus [[ring.reduction.eisenstein]] forbids the indicated split.
+
+  *Step 2.* The primitive part $u$ of $f$ is irreducible over $\mathbb Z$. By [[ring.content.gcd]], $f=cu$ where $c$ is the positive content and $u$ is primitive. Its degree $n>0$ rules out a unit, since degrees add by [[ring.content.polynomials]]. If $u=gh$ with both factors nonunits, neither can be constant because it would divide every coefficient. Their positive degrees sum to $n$, so both are less than $n$. But
+  $$f=(cg)h\quad\Longrightarrow\quad f_R=(cg)_Rh_R.$$
+  Reversal cannot increase either degree by [[ring.reduction.reciprocal]]. This contradicts the preceding exclusion.
+
+  *Step 3.* $f$ is irreducible over $\mathbb Q$, and also over $\mathbb Z$ if primitive. Since $u$ is primitive of positive degree, [[ring.content.transfer]] gives irreducibility over $\mathbb Q$. Under the coefficient map [[ring.content.maps]], $f=cu$ still holds and $c$ has inverse $1/c$ there. A split of $f$ gives a split of $u$ by dividing a factor by $c$, which preserves unit status. Thus the rational conclusion follows. If $f$ is primitive then $c=1$, so $f=u$ already over $\mathbb Z$.
+
+  For example, $f=3+4X+2X^2$ is primitive because $3$ and $4$ are coprime. Its reciprocal $2+4X+3X^2$ has odd leading coefficient, both lower coefficients even and constant $2$ indivisible by $4$. Thus $p=2$ works, proving irreducibility over both rings. Positive degree matters because the constant $1$ passes all three divisibility checks at $2$ but is a unit. $\blacksquare$
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.reversal-laws
+  capability: apply
+  reason: Preserve degree at the exceptional coefficient and reverse the proposed split.
+- atom: ring.factors.prime-irreducible
+  capability: apply
+  reason: Pass from the prime integer to its principal prime ideal.
+- atom: ring.reduction.eisenstein
+  capability: apply
+  reason: Rule out two smaller integer factors of the reciprocal.
+- atom: ring.content.gcd
+  capability: read
+  reason: Extract a primitive part with no nonunit constant divisor.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Bound the two positive degrees strictly below the degree of the product.
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Bound the degrees even if a reversed factor loses terms.
+- atom: ring.content.transfer
+  capability: apply
+  reason: Pass the primitive part to rational coefficients.
+- atom: ring.content.maps
+  capability: apply
+  reason: Carry the scalar decomposition to rational polynomials.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: reverse
+  title: Put the exceptional coefficient first
+  output: $f_R$ has degree $n$ and admits no split over $\mathbb Z$ into two factors of degrees below $n$.
+- id: split
+  title: Separate the content
+  output: The primitive part $u$ of $f$ is irreducible over $\mathbb Z$.
+  after:
+  - reverse
+- id: fields
+  title: Account for the scalar
+  output: $f$ is irreducible over $\mathbb Q$, and also over $\mathbb Z$ if primitive.
+  after:
+  - split
+hypotheses:
+- hypothesis: $f\in\mathbb Z[X]$ has degree $n\ge1$.
+  used_in:
+  - reverse
+  - split
+  - fields
+- hypothesis: $p$ is prime, misses $a_0$, divides $a_1,\ldots,a_n$ and $p^2\nmid a_n$.
+  used_in:
+  - reverse
+- hypothesis: $f$ is primitive for the integer conclusion.
+  used_in:
+  - fields
+lean:
+  path: lean/Arche/Lessons/Rings/ReverseEisenstein.lean
+  declaration: Arche.Reciprocal.backward
+  scope: Applies EisensteinDivisibility.eisenstein to the reversed list, absorbs the content in a hypothetical
+    split, uses the primitive Gauss equivalence and removes a rational unit.
+solves: x.ring.reduction.backward

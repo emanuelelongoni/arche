@@ -1,0 +1,91 @@
+id: x.ring.reduction.crossed-match.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: The companion scalar in a crossed match
+gist: A crossed match exchanges the reciprocal factors with inverse nonzero scalars. Together with a common
+  sign this exhausts the possibilities.
+body: |-
+  *The answer*
+
+  If $p\mid q_R$, then $p=a q_R$ and $q=a^{-1}p_R$ for some $a\ne0$. The product stays fixed, so the scalar on the first factor must be undone on the second. The other alternative is $p=\varepsilon p_R,\ q=\varepsilon q_R$ with $\varepsilon=\pm1$.
+
+  *The argument*
+
+  *Step 1.* $q_R$ is irreducible. Since $p,q$ are nonzero and $K[X]$ is a domain by [[ring.content.domain]], $pq$ has nonzero leading coefficient. By symmetry this equals $p(0)q(0)$, so $q(0)\ne0$. Now [[ring.reduction.reverse-irreducible]] applies to $q$.
+
+  *Step 2.* If $p\mid q_R$ then $p=a q_R$ for $a\in K$ nonzero. Write $q_R=pu$. Since $p$ is a nonunit, [[ring.content.criteria]] forces $u$ to be a unit. Its degree must be zero since degrees add by [[ring.content.polynomials]], so $a=u^{-1}$ is a nonzero scalar.
+
+  *Step 3.* $q=a^{-1}p_R$. By [[ring.reduction.reversal-laws]] and $a\ne0$,
+  $$pq=p_Rq_R=(a q_R)(a^{-1}p_R)=p(a^{-1}p_R).$$
+  Cancel $p\ne0$ by [[ring.content.domain]]. For example, over $\mathbb Q$ take $p=2+4X$ and $q=2+X$, both irreducible because the degrees in a factorisation of a line sum to $1$, forcing a nonzero constant factor. Then $p=2(1+2X)=2q_R$ and $q=(4+2X)/2=p_R/2$, and the product is $4+10X+4X^2$.
+
+  *Step 4.* The crossed match and the common sign cover every case. By [[ring.reduction.direct-match]], $p$ divides at least one of $p_R,q_R$. Divisibility of $p_R$ gives the common sign, while divisibility of $q_R$ gives the crossed match just proved. They may overlap. For $p=q=1+X$ both reversals equal the original line, so both alternatives hold with scalar $1$. $\blacksquare$
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.content.domain
+  capability: apply
+  reason: Ensure the constant of the symmetric product is nonzero and cancel its first factor.
+- atom: ring.reduction.reverse-irreducible
+  capability: apply
+  reason: Keep the second factor irreducible after reversal.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Force a unit when the first factor divides the second reversal.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Make the unit cofactor a scalar.
+- atom: ring.reduction.reversal-laws
+  capability: apply
+  reason: Rewrite the product before inserting inverse scalars.
+- atom: ring.reduction.direct-match
+  capability: apply
+  reason: Exhaust both divisibility cases and obtain the common sign in the first.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: constant
+  title: Keep both endpoints
+  output: $q_R$ is irreducible.
+- id: scale
+  title: Identify the exchanged factor
+  output: If $p\mid q_R$ then $p=a q_R$ for $a\in K$ nonzero.
+  after:
+  - constant
+- id: cancel
+  title: Remove the scalar
+  output: $q=a^{-1}p_R$.
+  after:
+  - scale
+- id: complete
+  title: Cover all matches
+  output: The crossed match and the common sign cover every case.
+  after:
+  - cancel
+hypotheses:
+- hypothesis: $K$ is a field and $p,q$ are irreducible in $K[X]$.
+  used_in:
+  - constant
+  - scale
+  - cancel
+  - complete
+- hypothesis: $pq$ is self-reciprocal.
+  used_in:
+  - constant
+  - cancel
+  - complete
+- hypothesis: $p\mid q_R$ for the crossed case.
+  used_in:
+  - scale
+lean:
+  path: lean/Arche/Lessons/Rings/SelfReciprocal.lean
+  declaration: Arche.Reciprocal.alternatives
+  scope: exchanged proves the conditional assertion. alternatives uses direct for exhaustive divisibility and
+    applies exchanged.
+solves: x.ring.reduction.crossed-match

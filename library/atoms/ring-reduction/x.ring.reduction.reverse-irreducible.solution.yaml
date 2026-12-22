@@ -1,0 +1,53 @@
+id: x.ring.reduction.reverse-irreducible.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Use the domain argument over a field
+gist: The reciprocal irreducibility test over domains applies to every field.
+body: |-
+  *The answer*
+
+  Yes, irreducibility passes in both directions. The crucial point is that the factors as well as the original polynomial retain their degrees.
+
+  *The argument*
+
+  *Step 1.* $K$ is an integral domain. If $ab=0$ with $a\ne0$ in the field $K$, multiplying by $a^{-1}$ gives $b=0$ by [[ring.witt.field]].
+
+  *Step 2.* $f$ and $f_R$ are irreducible together. Apply [[ring.reduction.reverse-irreducible]] using $f(0)\ne0$. In its proof any split $f_R=gh$ has $g(0)h(0)$ equal to the nonzero leading coefficient of $f$, so the reversed split of $f$ loses neither factor to a drop in degree. $\blacksquare$
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: apply
+  reason: Rule out nonzero zero divisors in the coefficients.
+- atom: ring.reduction.reverse-irreducible
+  capability: apply
+  reason: Apply the domain equivalence to the given polynomial.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: domain
+  title: Check the coefficient ring
+  output: $K$ is an integral domain.
+- id: apply
+  title: Use the constant coefficient
+  output: $f$ and $f_R$ are irreducible together.
+  after:
+  - domain
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - domain
+- hypothesis: $f\in K[X]$ has nonzero constant.
+  used_in:
+  - apply
+lean:
+  path: lean/Arche/Lessons/Rings/Reciprocal.lean
+  declaration: Arche.Reciprocal.irreducibility
+  scope: Specialise the domain equivalence to a field.
+solves: x.ring.reduction.reverse-irreducible

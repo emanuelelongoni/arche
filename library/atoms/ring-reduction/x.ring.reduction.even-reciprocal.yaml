@@ -1,0 +1,31 @@
+id: x.ring.reduction.even-reciprocal
+kind: problem
+cluster: ring-reduction
+status: draft
+title: Parity of a self-reciprocal irreducible
+gist: Determine the degree parity after excluding the associates of $1+X$.
+body: |-
+  Let $f\in K[X]$ over a field $K$ be irreducible and self-reciprocal. Prove that its degree is even if it is not an associate of $1+X$. Include characteristic $2$.
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Read the symmetry of opposite coefficients.
+- atom: ring.factors.associates
+  capability: read
+  reason: Interpret the excluded class of polynomials.
+- atom: ring.content.criteria
+  capability: read
+  reason: Know what a nonunit divisor implies.
+exercises:
+- atom: ring.reduction.reciprocal
+  capability: apply
+- atom: geo.vanish.factor
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

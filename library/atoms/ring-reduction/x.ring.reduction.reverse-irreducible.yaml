@@ -1,0 +1,26 @@
+id: x.ring.reduction.reverse-irreducible
+kind: problem
+cluster: ring-reduction
+status: draft
+title: Irreducible factors under reversal
+gist: Decide whether reversal can change irreducibility when the constant term is nonzero.
+body: |-
+  Over a field $K$, suppose $f\in K[X]$ has $f(0)\ne0$. Prove that $f$ is irreducible exactly when its reciprocal $f_R$ is irreducible.
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Form the reciprocal in the field polynomial ring.
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish a proper split from a unit factor.
+exercises:
+- atom: ring.reduction.reversal-laws
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

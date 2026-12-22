@@ -13,7 +13,7 @@ body: |-
 
   Put $h=\frac{p-1}2$ and $l=\frac{q-1}2$.
 
-  *Step 1.* We have $\bigl(\frac qp\bigr)=(-1)^S$ with $S=\sum_{k=1}^h\bigl\lfloor\frac{kq}p\bigr\rfloor$. Let $\varepsilon_kr_k$ be the least absolute residue of $kq$ modulo $p$, with $\varepsilon_k=\pm1$ and $1\le r_k\le h$. The numbers $r_1,\ldots,r_h$ are different, because $r_k=r_j$ would mean that $p$ divides $k-j$ or $k+j$. So they are $1,\ldots,h$ in some order. The remainder of $kq$ is $r_k$ if $\varepsilon_k=1$, and $p-r_k$ if $\varepsilon_k=-1$. Now read the equation
+  *Step 1.* We have $\bigl(\frac qp\bigr)=(-1)^S$ with $S=\sum_{k=1}^h\bigl\lfloor\frac{kq}p\bigr\rfloor$. Let $\varepsilon_kr_k$ be the least absolute residue of $kq$ modulo $p$, with $\varepsilon_k=\pm1$ and $1\le r_k\le h$. The numbers $r_1,\ldots,r_h$ are different, because $r_k=r_j$ would mean that $p$ divides $k-j$ or $k+j$, and for $k\ne j$ both have an absolute value between $1$ and $p-1$. So they are $1,\ldots,h$ in some order. The remainder of $kq$ is $r_k$ if $\varepsilon_k=1$, and $p-r_k$ if $\varepsilon_k=-1$. Now read the equation
   $$kq=p\Bigl\lfloor\frac{kq}p\Bigr\rfloor+(\text{remainder of }kq)$$
   modulo $2$, where $p$ and $q$ are $1$ and signs do not matter. It says that $k\equiv\bigl\lfloor\frac{kq}p\bigr\rfloor+r_k$ if $\varepsilon_k=1$, and that $k\equiv\bigl\lfloor\frac{kq}p\bigr\rfloor+1+r_k$ if $\varepsilon_k=-1$. Add this up over $k$. The numbers $k$ and the numbers $r_k$ have the same sum, so $0\equiv S+\mu\pmod2$, where $\mu$ is the number of $k$ with $\varepsilon_k=-1$. By [[nt.reciprocity.gauss-lemma]] the symbol is $(-1)^\mu=(-1)^S$.
 

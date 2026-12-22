@@ -576,3 +576,14 @@ import Arche.Lessons.Rank.Count
 import Arche.Lessons.Rank.Extension
 import Arche.Lessons.Rank.Minors
 import Arche.Lessons.Rank.Products
+import Arche.Lessons.CharPoly.CayleyHamilton
+import Arche.Lessons.CharPoly.Commutator
+import Arche.Lessons.CharPoly.Companion
+import Arche.Lessons.CharPoly.Minimal
+import Arche.Lessons.CharPoly.Nilpotent
+import Arche.Lessons.CharPoly.Products
+import Arche.Lessons.CharPoly.Triangular
+import Arche.Lessons.Modular.Korselt
+import Arche.Lessons.Modular.LinearFactors
+import Arche.Lessons.Modular.PrimitiveRoots
+import Arche.Lessons.Modular.WilsonDifferences

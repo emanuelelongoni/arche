@@ -14,11 +14,13 @@ body: |-
 
   Work in the field $F=\mathbb Z/p$, and let $N$ be the number of pairs $(x,y)$ in $F^2$ with $x^2+y^2=1$.
 
-  *Step 1.* We have $N\equiv8\pmod8$ if $2$ is a square modulo $p$, and $N\equiv4\pmod8$ if it is not. Sort the solutions into three kinds.
+  *Step 1.* The number $N$ is divisible by $8$ if $2$ is a square modulo $p$, and $N\equiv4\pmod8$ if it is not. Sort the solutions into three kinds.
 
   - *On an axis.* If $x=0$ or $y=0$, the solution is one of the four points $(\pm1,0)$ and $(0,\pm1)$.
   - *On a diagonal.* If $y=\pm x$, then $2x^2=1$. This has a solution exactly if $2$ is a square, since it says $2=(1/x)^2$. Then there are two values $\pm x$, both nonzero, and four points $(\pm x,\pm x)$ with independent signs.
   - *All others.* Here $x$ and $y$ are nonzero and $x\ne\pm y$. The eight pairs $(\pm x,\pm y)$ and $(\pm y,\pm x)$ are solutions of the same kind, and they are different. Each of them leads to the same eight pairs. So the number of these solutions is divisible by $8$.
+
+  Together $N$ is $4+4$ or $4$, plus a multiple of $8$.
 
   *Step 2.* We have $N=p-1$ if $p\equiv1\pmod4$, and $N=p+1$ if $p\equiv3\pmod4$. By [[nt.reciprocity.circle-count]] the number is $p-\bigl(\frac{-1}p\bigr)$, and the symbol is known from [[nt.reciprocity.minus-one]].
 
@@ -48,7 +50,7 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: We have $N\equiv8\pmod8$ if $2$ is a square modulo $p$, and $N\equiv4\pmod8$ if it is not.
+  output: The number $N$ is divisible by $8$ if $2$ is a square modulo $p$, and $N\equiv4\pmod8$ if it is not.
   title: Count by symmetry
 - id: s2
   output: We have $N=p-1$ if $p\equiv1\pmod4$, and $N=p+1$ if $p\equiv3\pmod4$.

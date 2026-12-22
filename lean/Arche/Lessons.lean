@@ -618,3 +618,8 @@ import Arche.Lessons.Spectral.Basis
 import Arche.Lessons.Spectral.Riesz
 import Arche.Lessons.Spectral.Schur
 import Arche.Lessons.Spectral.SelfAdjoint
+import Arche.Lessons.Spectral.Commuting
+import Arche.Lessons.Spectral.Orthogonal
+import Arche.Lessons.Spectral.Positive
+import Arche.Lessons.Spectral.SquareRoot
+import Arche.Lessons.Spectral.Variational

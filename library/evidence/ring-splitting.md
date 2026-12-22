@@ -117,7 +117,9 @@ either side, and is therefore unique.
 [Its proof](../atoms/ring-splitting/ring.split.complement-unique.proof.yaml)
 multiplies by the two pieces of 1.
 [The comparison](../atoms/ring-splitting/ring.split.complement-unique.comparison.yaml)
-sets it beside the group V₄. The proof has no Lean certificate yet.
+sets it beside the group V₄. GPT-6.3 Astra wrote
+its Lean certificate, `lean/Arche/Lessons/Rings/ComplementUnique.lean`, called
+by the writer through the Codex plugin. The comparison has none.
 
 ## Reproduce
 

@@ -1,0 +1,56 @@
+id: ring.divisibility.unique.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Comparing two possible quotients
+gist: The difference of any two solutions is annihilated by the same nonzero divisor.
+body: |-
+  *The idea*
+
+  The hypothesis $b\mid a$ supplies a solution but says nothing about how many there are. Two solutions would have the same product with $b$. Subtracting their equations makes the dividend disappear and brings the domain condition into play.
+
+  *The argument*
+
+  *Step 1.* Some $q\in D$ satisfies $bq=a$. This is the meaning of $b\mid a$ in [[ring.factors.associates]].
+
+  *Step 2.* Every solution $y$ equals $q$. If $by=a$, distributivity gives
+  $$b(y-q)=by-bq=a-a=0.$$
+  Since $b\ne0$, the nonzero product law [[ring.forced.domain]] forces $y-q=0$. Thus $q$ is unique. $\blacksquare$
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Extract one multiplier for the dividend.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude a nonzero difference annihilated by the divisor.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []
+proves: ring.divisibility.unique
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Obtain a solution
+  output: Some $q\in D$ satisfies $bq=a$.
+- id: s2
+  title: Subtract two equations
+  output: Every solution $y$ equals $q$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The divisor divides the dividend.
+  used_in:
+  - s1
+- hypothesis: The ring is an integral domain and the divisor is nonzero.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ExactQuotients.lean
+  declaration: Arche.ExactQuotients.unique
+  scope: Extracts a witness from divisibility and proves uniqueness by the vanishing product of the divisor and
+    the difference.

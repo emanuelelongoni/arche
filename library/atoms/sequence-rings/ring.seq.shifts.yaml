@@ -1,0 +1,27 @@
+id: ring.seq.shifts
+kind: statement
+cluster: sequence-rings
+status: draft
+title: Left and right sequence shifts
+gist: Dropping the first term and inserting a leading zero both define linear operators.
+body: |-
+  For a field $F$ [[ring.witt.field]], take the sequences $\operatorname{Seq}(F)$ [[ring.seq.ambient]] with $(cs)_n=cs_n$ for scalars $c\in F$. These operations make a vector space [[lin.maps.vector-laws]] because each vector space law holds at each index by the field laws. Define the right shift $\rho$ and left shift $\lambda$ by
+  $$\rho(s)=(0,s_0,s_1,\ldots),\qquad \lambda(s)=(s_1,s_2,\ldots).$$
+  Both are $F$-linear [[lin.maps.linear]] self-maps.
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Supply the scalar field of both operators.
+- atom: ring.seq.ambient
+  capability: read
+  reason: Start at index zero and add at matching positions.
+- atom: lin.maps.linear
+  capability: read
+  reason: Test preservation of sums and scalar multiples.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Interpret termwise scaling and addition as vector space operations before testing linearity.

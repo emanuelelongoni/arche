@@ -1,0 +1,26 @@
+id: x.lin.operator.ranks
+kind: problem
+cluster: lin-operator
+status: draft
+title: Which ranks can the powers of an operator have?
+gist: The ranks of successive powers fall by steps that cannot grow.
+body: |-
+  Let $N$ be a nilpotent operator on a space of dimension $7$.
+
+  (a) The operators $N$, $N^2$, $N^3$ and $N^4$ have the ranks $4$, $2$, $1$ and $0$. Find the lengths of the chains in a basis of chains.
+
+  (b) Can $N$ have rank $5$ and $N^2$ rank $2$?
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.operator.chain-lengths
+  capability: read
+  reason: Know how ranks count chains.
+exercises:
+- atom: lin.operator.chain-lengths
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

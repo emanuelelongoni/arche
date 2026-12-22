@@ -1,0 +1,66 @@
+id: lin.operator.nilpotent-form.proof-by-duality
+kind: proof
+cluster: lin-operator
+status: draft
+title: Splitting off a longest chain
+gist: One linear function that sees the end of a longest chain also finds a complement that the operator respects.
+body: |-
+  *The idea*
+
+  Take a vector that survives as long as possible. Its chain spans an invariant subspace. An invariant complement is less obvious, and it is found by looking at linear functions: take the vectors whose whole path is invisible to a function that sees the end of the chain.
+
+  *The argument*
+
+  Use induction on $\dim V$. For $V=\{0\}$ take no chains. Let $V\ne\{0\}$.
+
+  *Step 1.* There are $m\ge1$, a vector $v$ and a linear function $\varphi\colon V\to K$ with $N^m=0$ and $\varphi(N^{m-1}v)=1$. Let $m$ be the least number with $N^m=0$. Then $m\ge1$, because $V\ne\{0\}$, and $N^{m-1}v\ne0$ for some $v$. A vector that is not $0$ belongs to a basis, so some linear function takes the value $1$ there.
+
+  Let $U$ be the span of $v,Nv,\ldots,N^{m-1}v$, and let
+  $$W=\{x\in V:\varphi(N^jx)=0\text{ for }0\le j<m\}.$$
+
+  *Step 2.* The vectors $v,\ldots,N^{m-1}v$ are independent and $U\cap W=\{0\}$. Let $x=\sum_{j<m}c_jN^jv$ with some $c_j\ne0$, and let $i$ be the least index with $c_i\ne0$. In $N^{m-1-i}x$ all terms with $j>i$ contain $N^m$ or a higher power and vanish. So $\varphi(N^{m-1-i}x)=c_i\varphi(N^{m-1}v)=c_i\ne0$. Hence $x\ne0$ and $x\notin W$.
+
+  *Step 3.* We have $V=U\oplus W$, and $N$ maps both subspaces into themselves. $W$ is the kernel of the linear map $V\to K^m$ with $x\mapsto(\varphi(x),\ldots,\varphi(N^{m-1}x))$. So $\dim W\ge\dim V-m$ by [[grp.linear.rank-nullity]]. Since $\dim U=m$ and $U\cap W=\{0\}$, the sum $U+W$ has dimension at least $\dim V$. $U$ is invariant because $N^m=0$. If $x\in W$, then $\varphi(N^jNx)=0$ for $j<m-1$, and for $j=m-1$ because $N^m=0$. So $Nx\in W$.
+
+  *Step 4.* The space $V$ has a basis of chains. By induction $W$ has one, since $\dim W<\dim V$. Add the chain of $v$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.nilpotent-form
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Bound the dimension of a space given by linear conditions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $m\ge1$, a vector $v$ and a linear function $\varphi\colon V\to K$ with $N^m=0$ and $\varphi(N^{m-1}v)=1$.
+  title: Choose a longest chain and a function
+- id: s2
+  output: The vectors $v,\ldots,N^{m-1}v$ are independent and $U\cap W=\{0\}$.
+  title: The chain meets the complement only in zero
+  after:
+  - s1
+- id: s3
+  output: We have $V=U\oplus W$, and $N$ maps both subspaces into themselves.
+  title: The two subspaces fill the space
+  after:
+  - s2
+- id: s4
+  output: The space $V$ has a basis of chains.
+  title: Continue in the complement
+  after:
+  - s3
+hypotheses:
+- hypothesis: $N$ is nilpotent.
+  used_in:
+  - s1
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s3
+  - s4

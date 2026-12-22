@@ -1,0 +1,62 @@
+id: lin.operator.simultaneous.proof-by-projections
+kind: proof
+cluster: lin-operator
+status: draft
+title: Multiplying the projections
+gist: The projections of commuting operators commute, and their products project onto common eigenspaces.
+body: |-
+  *The idea*
+
+  For one operator the identity is the sum of the projections onto its eigenspaces. Multiply these sums for all operators. Each product of projections sends every vector to a common eigenvector.
+
+  *The argument*
+
+  *Step 1.* It is enough to treat finitely many operators $T_1,\ldots,T_m$ in $\mathcal F$. The operators on $V$ form a space of finite dimension. So finitely many members of $\mathcal F$ span the same subspace as all of $\mathcal F$. A common eigenvector of these is an eigenvector of every combination of them.
+
+  *Step 2.* Every vector of $V$ is a sum of vectors $v$ for which each $T_jv$ is a multiple of $v$. By the interpolation argument in [[lin.operator.diagonalisable.proof-by-interpolation]], for each $j$ the identity is a finite sum of operators $P_{j,\lambda}$, one for each eigenvalue $\lambda$ of $T_j$. Each is a polynomial in $T_j$ and satisfies $T_jP_{j,\lambda}=\lambda P_{j,\lambda}$. Multiply the $m$ sums. The identity is the sum of all products $P=P_{1,\lambda_1}P_{2,\lambda_2}\cdots P_{m,\lambda_m}$. All factors commute, because they are polynomials in commuting operators. So $T_jP=\lambda_jP$ for each $j$, and $T_jPw=\lambda_jPw$ for every $w\in V$.
+
+  *Step 3.* There is a basis of common eigenvectors. By the second step the nonzero vectors among the $Pw$ span $V$. A basis can be chosen among them.
+
+  *Step 4.* Operators with a common basis of eigenvectors commute. On each vector of the basis both products multiply by the product of the two eigenvalues. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.simultaneous
+requires:
+- atom: lin.operator.diagonalisable.proof-by-interpolation
+  capability: apply
+  reason: Write the projections onto eigenspaces as polynomials in the operator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to treat finitely many operators $T_1,\ldots,T_m$ in $\mathcal F$.
+  title: Reduce to finitely many operators
+- id: s2
+  output: Every vector of $V$ is a sum of vectors $v$ for which each $T_jv$ is a multiple of $v$.
+  title: Write one as a sum of products
+  after:
+  - s1
+- id: s3
+  output: There is a basis of common eigenvectors.
+  title: Choose a basis
+  after:
+  - s2
+- id: s4
+  output: Operators with a common basis of eigenvectors commute.
+  title: The converse
+hypotheses:
+- hypothesis: The operators commute.
+  used_in:
+  - s2
+- hypothesis: Each operator in $\mathcal F$ is diagonalisable.
+  used_in:
+  - s2
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s1
+  - s3

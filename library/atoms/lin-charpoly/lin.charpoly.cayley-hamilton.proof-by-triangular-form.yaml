@@ -15,7 +15,7 @@ body: |-
 
   *Step 1.* It is enough to treat an upper triangular matrix. Over some field $L$ that contains $K$ the polynomial $\chi_A$ is a product of linear factors. By [[lin.charpoly.triangular]], $A=PTP^{-1}$ over $L$ with $T$ upper triangular. Then $\chi_A=\chi_T$ and $\chi_A(A)=P\chi_T(T)P^{-1}$. Whether a matrix over $K$ is zero does not depend on the field in which its entries are considered.
 
-  *Step 2.* Let $T$ have the diagonal $\lambda_1,\ldots,\lambda_n$ and let $V_i$ be the span of $e_1,\ldots,e_i$. Then $(T-\lambda_iI)V_i\subseteq V_{i-1}$ for $i\ge1$. For $j<i$ the vector $(T-\lambda_iI)e_j$ lies in $V_j\subseteq V_{i-1}$. For $j=i$ the coefficient of $e_i$ in $Te_i$ is $\lambda_i$, so it is removed.
+  *Step 2.* We have $(T-\lambda_iI)V_i\subseteq V_{i-1}$ for $i\ge1$, where $\lambda_1,\ldots,\lambda_n$ is the diagonal of $T$ and $V_i$ is the span of $e_1,\ldots,e_i$. For $j<i$ the vector $(T-\lambda_iI)e_j$ lies in $V_j\subseteq V_{i-1}$. For $j=i$ the coefficient of $e_i$ in $Te_i$ is $\lambda_i$, so it is removed.
 
   *Step 3.* We have $\chi_T(T)=(T-\lambda_1I)(T-\lambda_2I)\cdots(T-\lambda_nI)=0$. The last factor sends $V_n=L^n$ into $V_{n-1}$, the factor before it sends this into $V_{n-2}$, and the first factor sends $V_1$ into $V_0=\{0\}$. $\blacksquare$
 source:
@@ -37,7 +37,8 @@ steps:
   output: It is enough to treat an upper triangular matrix.
   title: Pass to triangular form
 - id: s2
-  output: Let $T$ have the diagonal $\lambda_1,\ldots,\lambda_n$ and let $V_i$ be the span of $e_1,\ldots,e_i$.
+  output: We have $(T-\lambda_iI)V_i\subseteq V_{i-1}$ for $i\ge1$, where $\lambda_1,\ldots,\lambda_n$ is the diagonal
+    of $T$ and $V_i$ is the span of $e_1,\ldots,e_i$.
   title: One factor lowers one level
   after:
   - s1

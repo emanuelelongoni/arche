@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $a<S<b$ be two entries, and replace them by $S$ and $a+b-S$. The sum does not change, the new entries are nonnegative, and the product of the two becomes strictly larger. The sum is clear. The new entry $a+b-S$ is greater than $a\ge0$. For the products,
+  *Step 1.* Replacing two entries $a<S<b$ by $S$ and $a+b-S$ keeps the sum, keeps all entries nonnegative and makes the product of the two strictly larger. The sum is clear. The new entry $a+b-S$ is greater than $a\ge0$. For the products,
   $$S(a+b-S)-ab=(S-a)(b-S)>0.$$
 
   *Step 2.* After at most $n-1$ replacements all entries are $S$, and the product has not become smaller. As long as the entries are not all $S$, some entry is below $S$ and some entry is above it, because $S$ is their mean. A replacement puts at least one more entry equal to $S$ and leaves those that were equal to $S$ untouched. When $n-1$ entries are $S$, the last one is $S$ as well, since the sum is $nS$. The last product is $S^n$, so $a_1\cdots a_n\le S^n$. If at least one replacement was made, consider the product of the entries that were not touched in the last replacement. They are all $S>0$, so the last replacement made the whole product strictly larger. Hence equality holds only if all entries were $S$ from the start. $\blacksquare$
@@ -33,7 +33,8 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $a<S<b$ be two entries, and replace them by $S$ and $a+b-S$.
+  output: Replacing two entries $a<S<b$ by $S$ and $a+b-S$ keeps the sum, keeps all entries nonnegative and makes
+    the product of the two strictly larger.
   title: One replacement
 - id: s2
   output: After at most $n-1$ replacements all entries are $S$, and the product has not become smaller.

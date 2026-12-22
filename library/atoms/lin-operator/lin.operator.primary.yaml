@@ -1,0 +1,23 @@
+id: lin.operator.primary
+kind: statement
+cluster: lin-operator
+status: draft
+title: The primary decomposition
+gist: The prime factors of the minimal polynomial cut the space into independent pieces.
+body: |-
+  Let $T$ be an operator on a vector space $V$ of finite dimension over a field $K$. Let $f=p_1^{e_1}\cdots p_k^{e_k}$ be a polynomial with $f(T)=0$, where $p_1,\ldots,p_k$ are different monic irreducible polynomials and all $e_i\ge1$. Put $V_i=\ker p_i(T)^{e_i}$. Then
+
+  (a) $V=V_1\oplus\cdots\oplus V_k$, and $T$ maps each $V_i$ into itself,
+
+  (b) if $f$ is the minimal polynomial of $T$, then $p_i^{e_i}$ is the minimal polynomial of the restriction of $T$ to $V_i$, and $V_i\ne\{0\}$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.operator.coprime-kernels
+  capability: read
+  reason: Know the case of two factors.
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Name the minimal polynomial.

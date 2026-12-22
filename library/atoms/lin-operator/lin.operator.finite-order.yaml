@@ -1,0 +1,21 @@
+id: lin.operator.finite-order
+kind: statement
+cluster: lin-operator
+status: draft
+title: Complex operators of finite order are diagonalisable
+gist: If repeating an operator leads back to the start, the operator only multiplies suitable coordinates by roots
+  of unity.
+body: Let $V$ be a complex vector space of finite dimension and let $T$ be an operator on $V$ with $T^m=1$ for some
+  $m\ge1$. Then $T$ is diagonalisable, and its eigenvalues are $m$-th roots of unity.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.operator.diagonalisable
+  capability: read
+  reason: Know what is claimed about the operator.
+relations:
+- relation: contrasts-with
+  target: x.grp.extensions.representations-and-maschke.10.solution
+  reason: Over a field of characteristic $p$ an operator of order $p$ need not be diagonalisable.

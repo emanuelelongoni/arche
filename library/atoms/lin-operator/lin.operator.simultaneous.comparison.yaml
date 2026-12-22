@@ -1,0 +1,21 @@
+id: lin.operator.simultaneous.comparison
+kind: comparison
+cluster: lin-operator
+status: draft
+title: Descending into eigenspaces or multiplying projections
+gist: One proof treats the operators one after another, and the other treats them all at once.
+body: |-
+  The proof by induction [[lin.operator.simultaneous.proof-by-induction-on-the-dimension]] uses only that eigenspaces are invariant. The same step gives more: over a field where every polynomial has a root, commuting operators on a nonzero space have a common eigenvector, whether or not they are diagonalisable.
+
+  The proof by projections [[lin.operator.simultaneous.proof-by-projections]] produces the common eigenspaces by a formula. The products of projections that are not zero correspond to the lists of eigenvalues that occur together. It is the finite-dimensional model for the way several commuting measurements are described by one family of projections.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.operator.simultaneous.proof-by-induction-on-the-dimension
+- lin.operator.simultaneous.proof-by-projections
+requires:
+- atom: lin.operator.simultaneous
+  capability: read
+  reason: Know the statement that both proofs establish.

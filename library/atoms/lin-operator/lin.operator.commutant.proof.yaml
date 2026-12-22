@@ -1,0 +1,60 @@
+id: lin.operator.commutant.proof
+kind: proof
+cluster: lin-operator
+status: draft
+title: Following the cyclic vector
+gist: The image of the cyclic vector names the polynomial.
+body: |-
+  *The idea*
+
+  Every vector of $V$ is $g(T)v$ for some polynomial $g$. This holds for $Sv$ too, and $S$ is then known everywhere.
+
+  *The argument*
+
+  *Step 1.* There is a polynomial $f$ with $Sv=f(T)v$. The vectors $T^jv$ span $V$, so $Sv$ is a finite combination of them.
+
+  *Step 2.* We have $S=f(T)$. A vector of $V$ has the form $g(T)v$. Since $S$ commutes with $T$, it commutes with $g(T)$, so
+  $$Sg(T)v=g(T)Sv=g(T)f(T)v=f(T)g(T)v.$$
+
+  *Step 3.* Two operators that commute with $T$ commute with each other. By the second step both are polynomials in $T$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.commutant
+requires:
+- atom: lin.operator.commutant
+  capability: read
+  reason: Know what a cyclic vector is.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a polynomial $f$ with $Sv=f(T)v$.
+  title: Find the polynomial
+- id: s2
+  output: We have $S=f(T)$.
+  title: Compare the two operators
+  after:
+  - s1
+- id: s3
+  output: Two operators that commute with $T$ commute with each other.
+  title: Two operators that commute with T
+  after:
+  - s2
+hypotheses:
+- hypothesis: $v$ is a cyclic vector.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $S$ commutes with $T$.
+  used_in:
+  - s2
+techniques:
+- atom: tech.check-on-generators
+  citation: Two operators that commute with $T$ are compared on the vector that generates the space.
+  span:
+  - s2

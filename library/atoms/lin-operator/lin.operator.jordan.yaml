@@ -1,0 +1,25 @@
+id: lin.operator.jordan
+kind: statement
+cluster: lin-operator
+status: draft
+title: The Jordan form
+gist: Once the eigenvalues are in the field, an operator is described by its eigenvalues and some lengths.
+body: |-
+  Let $T$ be an operator on a vector space $V$ of finite dimension over a field $K$, and suppose that $\chi_T$ is a product of linear factors over $K$. Then $V$ is a direct sum of subspaces $U$ that each have a basis
+  $$v,\ (T-\lambda)v,\ \ldots,\ (T-\lambda)^{m-1}v\qquad\text{with }(T-\lambda)^mv=0,$$
+  for some $\lambda\in K$ and $m\ge1$. On such a subspace, called a *Jordan block* of size $m$ for $\lambda$, the matrix of $T$ has $\lambda$ on the diagonal, $1$ just below it, and $0$ elsewhere.
+
+  For every $\lambda\in K$ and $k\ge1$ the number of blocks for $\lambda$ of size at least $k$ is
+  $$\operatorname{rank}(T-\lambda)^{k-1}-\operatorname{rank}(T-\lambda)^k.$$
+  So the blocks are determined by $T$ up to their order.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Say that the characteristic polynomial splits.
+- atom: lin.operator.nilpotent-form
+  capability: read
+  reason: Know the case of a nilpotent operator.

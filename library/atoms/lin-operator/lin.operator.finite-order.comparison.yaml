@@ -1,0 +1,23 @@
+id: lin.operator.finite-order.comparison
+kind: comparison
+cluster: lin-operator
+status: draft
+title: Factoring the equation or averaging over the powers
+gist: The two proofs meet in the same projections, but they generalise in different directions.
+body: |-
+  The proof by the minimal polynomial [[lin.operator.finite-order.proof-by-the-minimal-polynomial]] is short because the work was done before. It works for every polynomial equation without repeated roots, whether or not it comes from a group.
+
+  The proof by averaging [[lin.operator.finite-order.proof-by-averaging]] uses the powers of $T$ as a finite group. This is the argument that extends to groups which do not commute, where no single polynomial describes the action. The vector $v=\sum P_kv$ is also the finite form of a Fourier expansion: the $P_kv$ are the parts of $v$ on which $T$ acts with one frequency.
+
+  The operators $P_k$ are the interpolation projections $L_i(T)$ for the $m$ roots of unity. Both proofs fail when $m$ is $0$ in the field. In the first the roots coincide, and in the second one cannot divide by $m$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.operator.finite-order.proof-by-the-minimal-polynomial
+- lin.operator.finite-order.proof-by-averaging
+requires:
+- atom: lin.operator.finite-order
+  capability: read
+  reason: Know the statement that both proofs establish.

@@ -1,0 +1,24 @@
+id: lin.operator.false-commutant.witness
+kind: witness
+cluster: lin-operator
+status: draft
+title: The identity operator
+gist: Everything commutes with the identity, but its polynomials are only the scalars.
+body: |-
+  On $K^2$, over any field $K$, let $T=I$ and $S=\begin{pmatrix}0&1\\0&0\end{pmatrix}$. Then $ST=TS$. For every polynomial $f$ the operator $f(T)=f(1)I$ is a scalar multiple of the identity, and $S$ is not. So $S$ is not a polynomial in $T$.
+
+  *What is true*
+
+  The claim holds if $T$ has a cyclic vector [[lin.operator.commutant]]. The identity on $K^2$ has none, because $v,Tv,T^2v,\ldots$ are all equal and span at most a line.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.operator.false-commutant
+requires:
+- atom: lin.operator.false-commutant
+  capability: read
+  reason: Test the claim on the simplest operator.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,46 @@
+id: x.lin.operator.ranks.solution
+kind: solution
+cluster: lin-operator
+status: draft
+title: Reading the steps between the ranks
+gist: The step from one rank to the next counts the chains that are still long enough.
+body: |-
+  *The answer*
+
+  (a) The lengths are $4$, $2$ and $1$. (b) No.
+
+  *The argument*
+
+  *Step 1.* In part (a) there are three chains, of lengths $4$, $2$ and $1$. The ranks $7,4,2,1,0$ fall by $3,2,1,1$. By [[lin.operator.chain-lengths]] there are $3$ chains, of which $2$ have length at least $2$, one has length at least $3$, and one has length at least $4$. None is longer, because $N^4=0$. The lengths add up to $7$.
+
+  *Step 2.* In part (b) such an operator does not exist. The ranks $7,5,2$ fall by $2$ and then by $3$. So there would be $2$ chains in all, and $3$ chains of length at least $2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+solves: x.lin.operator.ranks
+requires:
+- atom: lin.operator.chain-lengths
+  capability: apply
+  reason: Turn differences of ranks into numbers of chains.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In part (a) there are three chains, of lengths $4$, $2$ and $1$.
+  title: Find the lengths
+- id: s2
+  output: In part (b) such an operator does not exist.
+  title: Compare two steps
+hypotheses:
+- hypothesis: The space has dimension $7$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $N$ is nilpotent.
+  used_in:
+  - s1
+  - s2

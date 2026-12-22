@@ -1,0 +1,44 @@
+id: lin.operator.chain-lengths.proof
+kind: proof
+cluster: lin-operator
+status: draft
+title: Counting what is left of each chain
+gist: After k steps a chain of length m has m − k vectors left, or none.
+body: |-
+  *The idea*
+
+  $N^k$ pushes every vector $k$ places along its chain. The vectors that do not fall off land on different members of the basis.
+
+  *The argument*
+
+  *Step 1.* We have $r_k=\sum_i\max(m_i-k,0)$ for $k\ge0$. The image of $N^k$ is spanned by the vectors $N^{j+k}v_i$ with $j<m_i$. Those with $j+k\ge m_i$ are $0$. The others are the members $N^lv_i$ of the basis with $k\le l<m_i$, so they are independent, and chain $i$ contributes $\max(m_i-k,0)$ of them.
+
+  *Step 2.* For $k\ge1$ there are $r_{k-1}-r_k$ chains of length at least $k$, and $r_{k-1}-2r_k+r_{k+1}$ of length exactly $k$. The difference $\max(m-k+1,0)-\max(m-k,0)$ is $1$ for $m\ge k$ and $0$ for $m<k$. This gives the first number. The second is the difference of the first numbers for $k$ and $k+1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.chain-lengths
+requires:
+- atom: lin.operator.nilpotent-form
+  capability: read
+  reason: Apply a power of the operator to a chain.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $r_k=\sum_i\max(m_i-k,0)$ for $k\ge0$.
+  title: The rank of a power
+- id: s2
+  output: For $k\ge1$ there are $r_{k-1}-r_k$ chains of length at least $k$, and $r_{k-1}-2r_k+r_{k+1}$ of length
+    exactly $k$.
+  title: Take differences
+  after:
+  - s1
+hypotheses:
+- hypothesis: The chains form a basis.
+  used_in:
+  - s1

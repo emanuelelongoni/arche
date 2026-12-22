@@ -1,0 +1,57 @@
+id: lin.operator.square-root.proof
+kind: proof
+cluster: lin-operator
+status: draft
+title: The binomial series, cut off
+gist: On each piece the operator is a nonzero scalar times one plus a nilpotent operator, and a polynomial does
+  the rest.
+body: |-
+  *The idea*
+
+  A nonzero complex number has a square root. What remains is an operator $1+M$ with $M$ nilpotent. For such an operator a square root of $1+t$ is needed only up to a high power of $t$.
+
+  *The argument*
+
+  *Step 1.* For every $n\ge1$ there is a polynomial $q\in\mathbb C[t]$ with $q(0)=1$ such that $t^n$ divides $q^2-(1+t)$. For $n=1$ take $q=1$. If $q^2=1+t+t^nr$ for some polynomial $r$, put $q_1=q-\frac{r(0)}2t^n$. Then
+  $$q_1^2=1+t+t^n\bigl(r-r(0)q\bigr)+\frac{r(0)^2}4t^{2n}.$$
+  The polynomial $r-r(0)q$ vanishes at $0$, and $2n\ge n+1$. So $t^{n+1}$ divides $q_1^2-(1+t)$. Also $q_1(0)=1$.
+
+  *Step 2.* If $(T-\lambda)^n=0$ on a space, for some $\lambda\ne0$ and $n\ge1$, then $T$ has a square root there. Put $M=\lambda^{-1}T-1$, so that $T=\lambda(1+M)$ and $M^n=0$. Choose $\mu\in\mathbb C$ with $\mu^2=\lambda$ and $q$ as in the first step. Then $(\mu q(M))^2=\lambda(1+M)=T$.
+
+  *Step 3.* The operator $T$ has a square root on the whole space. Over $\mathbb C$ the minimal polynomial is a product of powers $(t-\lambda_i)^{e_i}$ with different $\lambda_i$. By [[lin.operator.primary]] the space is the direct sum of the invariant subspaces $\ker(T-\lambda_i)^{e_i}$. No $\lambda_i$ is $0$, since $T$ is injective and each $\lambda_i$ is an eigenvalue. Let $S$ be the square root from the second step on each summand. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.square-root
+requires:
+- atom: lin.operator.primary
+  capability: apply
+  reason: Treat one eigenvalue at a time.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $n\ge1$ there is a polynomial $q\in\mathbb C[t]$ with $q(0)=1$ such that $t^n$ divides $q^2-(1+t)$.
+  title: A polynomial square root of 1 + t
+- id: s2
+  output: If $(T-\lambda)^n=0$ on a space, for some $\lambda\ne0$ and $n\ge1$, then $T$ has a square root there.
+  title: One eigenvalue
+  after:
+  - s1
+- id: s3
+  output: The operator $T$ has a square root on the whole space.
+  title: Put the pieces together
+  after:
+  - s2
+hypotheses:
+- hypothesis: $T$ is invertible.
+  used_in:
+  - s2
+- hypothesis: The field is $\mathbb C$.
+  used_in:
+  - s2
+  - s3

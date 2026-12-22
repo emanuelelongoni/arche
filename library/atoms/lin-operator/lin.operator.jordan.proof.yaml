@@ -1,0 +1,55 @@
+id: lin.operator.jordan.proof
+kind: proof
+cluster: lin-operator
+status: draft
+title: Chains inside each primary piece
+gist: On each piece the operator is a scalar plus a nilpotent operator, and the nilpotent operator has a basis of
+  chains.
+body: |-
+  *The idea*
+
+  First separate the eigenvalues, then arrange each piece in chains. For the count, subtract $\lambda$ and take powers. Blocks for other eigenvalues do not become smaller.
+
+  *The argument*
+
+  *Step 1.* The space $V$ is a direct sum of Jordan blocks. Write $\chi_T=(t-\lambda_1)^{n_1}\cdots(t-\lambda_k)^{n_k}$ with different $\lambda_i$. By [[lin.charpoly.cayley-hamilton]] it vanishes at $T$. So by [[lin.operator.primary]] $V$ is the direct sum of the invariant subspaces $V_i=\ker(T-\lambda_i)^{n_i}$. On $V_i$ the operator $T-\lambda_i$ is nilpotent. By [[lin.operator.nilpotent-form]] $V_i$ has a basis of chains for $T-\lambda_i$. Each chain spans a block, and $T((T-\lambda_i)^jv)=\lambda_i(T-\lambda_i)^jv+(T-\lambda_i)^{j+1}v$ gives the matrix.
+
+  *Step 2.* In every decomposition into Jordan blocks, the number of blocks for $\lambda$ of size at least $k$ is $\operatorname{rank}(T-\lambda)^{k-1}-\operatorname{rank}(T-\lambda)^k$. Both ranks are sums over the blocks, since the blocks are invariant. On a block for $\mu\ne\lambda$, the matrix of $T-\lambda$ is triangular with $\mu-\lambda\ne0$ on the diagonal. So $T-\lambda$ is invertible there, and the block contributes its full size to both ranks. A block for $\lambda$ of size $m$ contributes $\max(m-k+1,0)-\max(m-k,0)$ to the difference, as in a chain. This is $1$ if $m\ge k$ and $0$ if not. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.operator.jordan
+requires:
+- atom: lin.operator.primary
+  capability: apply
+  reason: Cut the space into one piece for each eigenvalue.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Know a product of linear factors that vanishes at $T$.
+- atom: lin.operator.nilpotent-form
+  capability: apply
+  reason: Find chains in each piece.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The space $V$ is a direct sum of Jordan blocks.
+  title: Find the blocks
+- id: s2
+  output: In every decomposition into Jordan blocks, the number of blocks for $\lambda$ of size at least $k$ is
+    $\operatorname{rank}(T-\lambda)^{k-1}-\operatorname{rank}(T-\lambda)^k$.
+  title: Count the blocks
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\chi_T$ is a product of linear factors over $K$.
+  used_in:
+  - s1
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s1
+  - s2

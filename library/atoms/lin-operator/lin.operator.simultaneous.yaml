@@ -1,0 +1,18 @@
+id: lin.operator.simultaneous
+kind: statement
+cluster: lin-operator
+status: draft
+title: Commuting diagonalisable operators share a basis
+gist: Operators that can be made diagonal one by one can be made diagonal together, if they commute.
+body: |-
+  Let $V$ be a vector space of finite dimension over a field, and let $\mathcal F$ be a set of diagonalisable operators on $V$ that commute with each other. Then $V$ has a basis whose vectors are eigenvectors of every operator in $\mathcal F$. The set $\mathcal F$ may be infinite.
+
+  Conversely, operators that share a basis of eigenvectors commute.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.operator.diagonalisable
+  capability: read
+  reason: Know what it means that one operator is diagonalisable.

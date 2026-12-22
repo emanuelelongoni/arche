@@ -1,0 +1,24 @@
+id: lin.operator.false-every-square-root.witness
+kind: witness
+cluster: lin-operator
+status: draft
+title: A chain of length two
+gist: A square root of the shift would need a longer chain than the space has room for.
+body: |-
+  Let $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ and suppose $S^2=N$ for a complex $2$ by $2$ matrix $S$. Then $S^4=N^2=0$, so $S$ is nilpotent. A nilpotent matrix of size $2$ satisfies $S^2=0$ [[lin.charpoly.nilpotent]]. But $S^2=N\ne0$.
+
+  *What is true*
+
+  Invertible operators have square roots [[lin.operator.square-root]]. At the eigenvalue $0$ the argument breaks down because one cannot divide by the eigenvalue. The zero operator shows that some operators that are not invertible do have a square root.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.operator.false-every-square-root
+requires:
+- atom: lin.charpoly.nilpotent
+  capability: apply
+  reason: Know that a nilpotent matrix of size two has square zero.
+parts:
+- id: what-is-true
+  title: What is true

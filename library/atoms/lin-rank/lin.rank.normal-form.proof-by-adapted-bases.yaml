@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* There are a basis $v_1,\ldots,v_n$ of $K^n$ and a basis $w_1,\ldots,w_m$ of $K^m$ with $Av_i=w_i$ for $i\le r$ and $Av_i=0$ for $i>r$. Take a basis of $N=\{v:Av=0\}$ and extend it to a basis of $K^n$. Number the basis so that the added vectors $v_1,\ldots,v_s$ come first and the vectors in $N$ come last. By [[grp.linear.range-basis-from-kernel]] the vectors $w_i=Av_i$ with $i\le s$ are a basis of the image. So $s=r$. Extend them to a basis of $K^m$.
 
-  *Step 2.* Let $Q$ have the columns $v_1,\ldots,v_n$ and let $S$ have the columns $w_1,\ldots,w_m$. Then $S^{-1}AQ=J_r$. Both matrices are invertible, since their columns are bases. Column $i$ of $AQ$ is $Av_i$, which is $w_i$ for $i\le r$ and $0$ for $i>r$. The same columns appear in $SJ_r$. So $AQ=SJ_r$, and $P=S^{-1}$ has the property required. $\blacksquare$
+  *Step 2.* We have $S^{-1}AQ=J_r$, where $Q$ has the columns $v_1,\ldots,v_n$ and $S$ has the columns $w_1,\ldots,w_m$. Both matrices are invertible, since their columns are bases. Column $i$ of $AQ$ is $Av_i$, which is $w_i$ for $i\le r$ and $0$ for $i>r$. The same columns appear in $SJ_r$. So $AQ=SJ_r$, and $P=S^{-1}$ has the property required. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/a-linear-algebra.md
   original: true
@@ -37,7 +37,7 @@ steps:
     $i\le r$ and $Av_i=0$ for $i>r$.
   title: Choose the two bases
 - id: s2
-  output: Let $Q$ have the columns $v_1,\ldots,v_n$ and let $S$ have the columns $w_1,\ldots,w_m$.
+  output: We have $S^{-1}AQ=J_r$, where $Q$ has the columns $v_1,\ldots,v_n$ and $S$ has the columns $w_1,\ldots,w_m$.
   title: Write down the matrix
   after:
   - s1

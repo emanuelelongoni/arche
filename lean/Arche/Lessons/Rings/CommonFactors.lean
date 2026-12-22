@@ -391,4 +391,66 @@ theorem zeroImage {A : List R} (ne : A ≠ []) :
       exact ⟨fun h => ⟨d,hp,by simp [h]⟩,by rintro ⟨e,_,rfl⟩; simp⟩
   simp only [fun x => (zeroScale ne x).1,fun x => (zeroScale ne x).2]
   exact ⟨helper _,helper _⟩
+
+omit [IsDomain R] in
+theorem finiteGCD (pair : ∀ a b : R, ∃ d, G [a,b] d) (A : List R) (ne : A ≠ []) :
+    (∃ d, G A d) ∧ ∀ a d, G A d → ∀ x, G (a::A) x ↔ G [a,d] x :=
+  ⟨finiteG pair A ne,fun a d hd => foldG a d hd⟩
+
+omit [IsDomain R] in
+theorem finiteLCM (pair : ∀ a b : R, ∃ d, L [a,b] d) (A : List R) (ne : A ≠ []) :
+    (∃ d, L A d) ∧ ∀ a d, L A d → ∀ x, L (a::A) x ↔ L [a,d] x :=
+  ⟨finiteL pair A ne,fun a d hd => foldL a d hd⟩
+
+theorem distinctClasses : ¬ Associated (2:Q) α ∧ ¬ Associated (2:Q) β ∧ ¬ Associated α β := by
+  have separate {x y : Q} (h : ¬ (y=x ∨ y= -x)) : ¬ Associated x y := by
+    rintro ⟨u,hu⟩
+    rcases (unitQ _).mp u.isUnit with e|e
+    · exact h (Or.inl (by simpa [e] using hu.symm))
+    · exact h (Or.inr (by simpa [e] using hu.symm))
+  exact ⟨separate (by decide),separate (by decide),separate (by decide)⟩
+
+theorem quadratic :
+    (∀ z : Q, IsUnit z ↔ z=1 ∨ z= -1) ∧
+    (∀ z : Q, z=2 ∨ z=α ∨ z=β → Irreducible z ∧ ∀ d : Q, d ∣ z ↔
+      (d=1 ∨ d= -1) ∨ (d=z ∨ d= -z)) ∧
+    (¬ Associated (2:Q) α ∧ ¬ Associated (2:Q) β ∧ ¬ Associated α β) ∧
+    (α*α = -2*β ∧ α*β = 4 ∧ (2:Q)*2=4) ∧
+    ∀ d : Q, d ∣ 4 ↔ d=1 ∨ d= -1 ∨ d=2 ∨ d= -2 ∨ d=α ∨ d= -α ∨ d=β ∨ d= -β ∨ d=4 ∨ d= -4 := by
+  refine ⟨unitQ,?_,distinctClasses,identities,divisorsFour⟩
+  intro z hz
+  have h : z.norm = 4 := by rcases hz with rfl|rfl|rfl <;> decide
+  exact ⟨irreducibleFour h,divisorsOfAtom h⟩
+
+theorem scaledExample :
+    (∀ d : Q, CD [α,β] d ↔ d=1 ∨ d= -1) ∧
+    (∀ d : Q, G [α,β] d ↔ d=1 ∨ d= -1) ∧
+    (∀ d : Q, (∃ e c, e ∣ α ∧ CD [α,β] c ∧ d=e*c) ↔ d=1 ∨ d= -1 ∨ d=α ∨ d= -α) ∧
+    (∀ d : Q, CD [α*α,α*β] d ↔
+      d=1 ∨ d= -1 ∨ d=2 ∨ d= -2 ∨ d=α ∨ d= -α ∨ d=β ∨ d= -β) ∧
+    (∀ d : Q, (∃ c, G [α,β] c ∧ d=α*c) ↔ d=α ∨ d= -α) ∧
+    ((¬ ∃ d, G [α*α,α*β] d) ∧ (¬ ∃ m, L [α,β] m)) := by
+  refine ⟨initial,initialG,oldProducts,scaledList,?_,failure⟩
+  intro d
+  simp only [initialG]
+  constructor
+  · rintro ⟨_,rfl|rfl,rfl⟩ <;> simp
+  · rintro (rfl|rfl)
+    · exact ⟨1,Or.inl rfl,by simp⟩
+    · exact ⟨-1,Or.inr rfl,by simp⟩
+
+theorem reduction {x y d : R} (ne : x ≠ 0 ∨ y ≠ 0) (hd : G [x,y] d) :
+    d ≠ 0 ∧ (∃! a, x = d*a) ∧ (∃! b, y = d*b) ∧
+    ∀ a b, x = d*a → y = d*b →
+      (∀ e, CD [a,b] e ↔ IsUnit e) ∧ (∀ e, G [a,b] e ↔ IsUnit e) := by
+  obtain ⟨dn,a,b,h⟩ := exactQuotients ne hd
+  exact ⟨dn,a,b,fun _ _ ha hb => ⟨h _ _ ha hb,reducePair ne hd ha hb⟩⟩
+
+theorem zeroCriterion {A : List R} (ne : A ≠ []) :
+    (∀ d, (G (times 0 A) d ↔ d = 0) ∧ (L (times 0 A) d ↔ d = 0)) ∧
+    ((∀ x, G (times 0 A) x ↔ ∃ d, G A d ∧ x=0*d) ↔ ∃ d, G A d) ∧
+    ((∀ x, L (times 0 A) x ↔ ∃ d, L A d ∧ x=0*d) ↔ ∃ d, L A d) ∧
+    (G (times 0 [α*α,α*β]) 0 ∧ (¬ ∃ d, G [α*α,α*β] d ∧ (0:Q)=0*d) ∧
+    L (times 0 [α,β]) 0 ∧ (¬ ∃ d, L [α,β] d ∧ (0:Q)=0*d)) :=
+  ⟨zeroScale ne,(zeroImage ne).1,(zeroImage ne).2,zeroFailure⟩
 end Arche.CommonFactors

@@ -7,26 +7,37 @@ gist: The quotients have gcd set equal to the units because the chosen gcd cance
 body: |-
   *Answer*
 
-  The gcd set is $R^\times$ and the quotients are relatively prime. The crucial check is whether the scaled pair has a gcd. It does, because multiplying the quotients by $d$ gives back $x,y$ and we chose $d$ as their gcd.
+  Write $x=da$, $y=db$. The quotients are relatively prime and $\gcd(a,b)=R^\times$. Multiplying $a,b$ by $d$ recovers $x,y$, whose gcd $d$ we know. The scaling theorem can therefore be used in reverse.
 
   *The argument*
 
-  *Step 1.* There are unique $a,b$ with $x=da$, $y=db$. Existence follows from divisibility. Since $d=0$ would force $x=y=0$, cancellation gives uniqueness. If both entries vanished, $d=0$ would indeed be a gcd and the quotients would be undefined.
+  *Step 1.* There are unique $a,b$ with $x=da$, $y=db$. Existence follows from divisibility. Since $d=0$ would force $x=y=0$, cancellation by [[ring.divisors.left]] in the domain gives uniqueness. If both entries vanished, $d=0$ would indeed be a gcd and the quotients would be undefined.
 
-  *Step 2.* We have $\gcd(x/d,y/d)=R^\times$. Apply [[ring.gcd.reduce]] to the factorizations. Its key identity is
+  *Step 2.* We have $\gcd(x/d,y/d)=R^\times$. Since $d\ne0$ and the scaled pair has a gcd, [[ring.gcd.scale]] gives
+  $$d\in\gcd(da,db)=d\gcd(a,b).$$
+  Membership means that
   $$d=dc,\qquad c\in\gcd(a,b).$$
-  Since $d\ne0$, $c=1$. Thus every common divisor is a unit and the gcds are exactly the units, which proves relative primality as well. $\blacksquare$
+  Cancel $d$ by [[ring.divisors.left]] to obtain $c=1$. Every common divisor therefore divides $1$ and is a unit. Conversely any unit divides both quotients, giving relative primality by [[ring.gcd.relative]]. All gcds are the associates of $1$ by [[ring.gcd.classes]], hence exactly the units. $\blacksquare$
 source:
   path: library/evidence/common-factors.md
   original: true
 references: []
 requires:
-- atom: ring.gcd.reduce
-  capability: apply
-  reason: Apply the reduction theorem to the two exact quotients.
 - atom: ring.gcd.extrema
   capability: apply
   reason: Extract the two divisibilities from gcd membership.
+- atom: ring.gcd.scale
+  capability: apply
+  reason: Express the chosen gcd of the recovered pair as a scalar times a gcd of the quotients.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Cancel the original gcd in the equation for the recovered pair and in the quotient comparisons.
+- atom: ring.gcd.relative
+  capability: apply
+  reason: Read the absence of common nonunits as the required relative primality of the quotients.
+- atom: ring.gcd.classes
+  capability: apply
+  reason: Recover all possible gcds from the identity representative.
 parts:
 - id: answer
   title: Answer
@@ -56,7 +67,7 @@ hypotheses:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/CommonFactors.lean
-  declaration: Arche.CommonFactors.reducePair
-  scope: The reduction theorem gives the whole class for any exact quotients and any chosen gcd. The companion
-    exactQuotients supplies nonvanishing, existence and uniqueness of both exact quotients.
+  declaration: Arche.CommonFactors.reduction
+  scope: Combines exactQuotients and reducePair for nonvanishing, existence and uniqueness of exact quotients,
+    relative primality and the entire gcd class.
 solves: x.ring.gcd.reduce

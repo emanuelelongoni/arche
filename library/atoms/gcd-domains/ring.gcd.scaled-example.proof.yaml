@@ -15,9 +15,9 @@ body: |-
 
   *Step 2.* The common divisors of $\alpha^2,\alpha\beta$ are $\pm1,\pm2,\pm\alpha,\pm\beta$. By [[ring.gcd.quadratic]] we need only test divisors of $4$. The identity
   $$\alpha^2=-2\beta$$
-  supplies $2,\beta$, and $\alpha$ divides its own square. Units and negatives also work. But $4\mid-2\beta$ would imply $2\mid\beta$ by cancellation, impossible by the same divisor lists. This excludes both signs of $4$.
+  supplies $2,\beta$, and $\alpha$ divides its own square. Units and negatives also work. But $4\mid-2\beta$ would imply $2\mid\beta$ by cancelling $2$ with [[ring.divisors.left]] in this domain, impossible by the same divisor lists. This excludes both signs of $4$.
 
-  *Step 3.* The scaled pair has no gcd and the original pair has no lcm. Any scaled gcd must be divisible by $\alpha$ and $\beta$. A unit cannot be divisible by either. Each nonunit on the scaled list is associated with just one of $2,\alpha,\beta$, which are incomparable by [[ring.gcd.quadratic]]. Thus none is divisible by both. Conversely both scaled entries are multiples of $\alpha$ and $\beta$. An original lcm would have to divide both scaled entries while being divisible by $\alpha,\beta$, exactly the impossible combination. $\blacksquare$
+  *Step 3.* The scaled pair has no gcd and the original pair has no lcm. Since $\alpha$ and $\beta$ are common divisors of the scaled pair, a gcd would have to be divisible by both. This rules out the units, since a divisor of a unit is itself a unit. Each nonunit on the scaled list is associated with just one of $2,\alpha,\beta$, which are incomparable by [[ring.gcd.quadratic]]. Thus none is divisible by both. For the lcm, note that $\alpha$ and $\beta$ divide both scaled entries, so both entries are common multiples of the original pair. An original lcm would have to divide both scaled entries while being divisible by $\alpha,\beta$, exactly the impossible combination. $\blacksquare$
 source:
   path: library/evidence/common-factors.md
   original: true
@@ -29,6 +29,9 @@ requires:
 - atom: ring.gcd.extrema
   capability: apply
   reason: Test a proposed gcd and lcm against the same divisibility constraints.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Exclude divisibility of the square by four using cancellation of two.
 parts:
 - id: idea
   title: The idea
@@ -59,7 +62,7 @@ hypotheses:
   - s3
 lean:
   path: lean/Arche/Lessons/Rings/CommonFactors.lean
-  declaration: Arche.CommonFactors.failure
-  scope: initial, initialG and oldProducts classify the original pair. scaledList filters divisorsFour using
-    the corrected sign. obstruction excludes any intermediate element, and failure applies it to both extrema.
+  declaration: Arche.CommonFactors.scaledExample
+  scope: Joins initial, initialG, oldProducts, scaledList and failure and computes the image of the original
+    gcd set.
 proves: ring.gcd.scaled-example

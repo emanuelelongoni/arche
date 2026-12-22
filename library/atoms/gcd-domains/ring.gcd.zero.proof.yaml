@@ -47,9 +47,12 @@ hypotheses:
   used_in:
   - s1
   - s2
+- hypothesis: The ring is an integral domain.
+  used_in: []
+  note: The argument for a general family uses only the absorbing zero and the definitions of the extrema.
 lean:
   path: lean/Arche/Lessons/Rings/CommonFactors.lean
-  declaration: Arche.CommonFactors.zeroScale
-  scope: Compute both extrema of a nonempty zero family. The companion zeroFailure applies the two empty-set
-    examples. zeroImage gives the exact equivalence with existence for both images.
+  declaration: Arche.CommonFactors.zeroCriterion
+  scope: Combines zeroScale for the two singleton sets, zeroImage for both equivalences and zeroFailure for
+    both counterexamples.
 proves: ring.gcd.zero

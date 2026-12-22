@@ -7,7 +7,7 @@ gist: Two extrema of the same kind divide each other, and each associate inherit
 body: |-
   *The idea*
 
-  There are two questions. Can two answers belong to different classes? Applying the defining comparison to the other answer rules this out. Conversely a change of associate preserves the bound and supplies a final divisibility linking it to every competing bound.
+  Two gcds are common divisors, so the defining property of each makes it divisible by the other. Conversely, replacing a gcd by an associate preserves both the entries it divides and the divisors it absorbs. Reversing the divisibilities gives the same conclusion for least common multiples.
 
   *The argument*
 
@@ -15,7 +15,7 @@ body: |-
 
   *Step 1.* If $d$ is a gcd then $\gcd(A)=[d]$. Any other gcd $e$ divides $d$ because $e$ is a common divisor, and the same reasoning gives $d\mid e$. Conversely for $e\in[d]$, [[ring.gcd.bounds]] makes $e$ a common divisor. Every common divisor $c$ satisfies $c\mid d\mid e$, so $e$ is greatest.
 
-  *Step 2.* If $d$ is an lcm then $\operatorname{lcm}(A)=[d]$. Each of two least multiples divides the other. Conversely an associate $e$ of $d$ remains a common multiple by [[ring.gcd.bounds]]. For every common multiple $c$ we have $e\mid d\mid c$, making $e$ least. $\blacksquare$
+  *Step 2.* If $d$ is an lcm then $\operatorname{lcm}(A)=[d]$. If $e$ is also least, $d\mid e$ because $e$ is a common multiple and $e\mid d$ because $d$ is one too. Conversely an associate $e$ of $d$ remains a common multiple by [[ring.gcd.bounds]]. For every common multiple $c$ we have $e\mid d\mid c$, making $e$ least. $\blacksquare$
 source:
   path: library/evidence/common-factors.md
   original: true
@@ -46,6 +46,12 @@ hypotheses:
 - hypothesis: An lcm is given.
   used_in:
   - s2
+- hypothesis: The family is nonempty.
+  used_in: []
+  note: The comparisons use only the defining properties of given extrema.
+- hypothesis: The ring is an integral domain.
+  used_in: []
+  note: Mutual divisibility suffices for association, so cancellation is unnecessary.
 lean:
   path: lean/Arche/Lessons/Rings/CommonFactors.lean
   declaration: Arche.CommonFactors.classes

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every $x\in\gcd(rA)$ has the form $rd$ with $d\in\gcd(A)$. Since $r$ divides every $ra$, it divides the gcd $x$. Write $x=rd$. For each $a\in A$ we have $rd\mid ra$, hence $d\mid a$ by cancellation. If $e$ divides every entry, [[ring.gcd.divisors]] gives
+  *Step 1.* Every $x\in\gcd(rA)$ has the form $rd$ with $d\in\gcd(A)$. Since $r$ divides every $ra$, it divides the gcd $x$. Write $x=rd$. For each $a\in A$ we have $rd\mid ra$, so $ra=rdt$ for some $t$. As $r\ne0$, [[ring.forced.domain]] excludes any nonzero element killed by $r$. Thus [[ring.divisors.left]] gives $a=dt$, so $d\mid a$. If $e$ divides every entry, [[ring.gcd.divisors]] gives
   $$re\in\operatorname{cd}(rA),\qquad re\mid x=rd.$$
   Cancelling the nonzero $r$ gives $e\mid d$, proving greatestness.
 
@@ -30,6 +30,9 @@ requires:
 - atom: ring.forced.domain
   capability: apply
   reason: Cancel the scalar twice in the divisibility tests.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Remove the nonzero scalar when testing both common divisibility and greatestness.
 parts:
 - id: idea
   title: The idea
@@ -48,12 +51,16 @@ hypotheses:
 - hypothesis: The ring is an integral domain.
   used_in:
   - s1
+  - s2
 - hypothesis: The scalar is nonzero.
   used_in:
   - s1
 - hypothesis: The scaled family has a gcd.
   used_in:
   - s2
+- hypothesis: The family is nonempty.
+  used_in: []
+  note: The scaled gcd is given, and the proof never needs to select a particular entry.
 lean:
   path: lean/Arche/Lessons/Rings/CommonFactors.lean
   declaration: Arche.CommonFactors.scaleG

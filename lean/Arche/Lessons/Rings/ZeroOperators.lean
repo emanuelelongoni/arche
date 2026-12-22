@@ -1,5 +1,6 @@
 import Mathlib
 import Arche.Lessons.Rings.ZeroDivisors
+import Arche.Lessons.Rings.FunctionExamples
 
 noncomputable section
 namespace Arche.ZeroOperators
@@ -104,6 +105,12 @@ theorem repeated :
     have H := congrArg (fun M : Mat 2 => M 0 0) e
     norm_num [A,B,D,Matrix.mul_apply,Fin.sum_univ_two] at H
   all_goals ext i j; fin_cases i <;> fin_cases j <;> norm_num [A,B,C,D,Matrix.mul_apply,Fin.sum_univ_two]
+
+theorem rightShift :
+    let ρ := Arche.FunctionExamples.rightShift ℝ
+    ρ ≠ 0 ∧ projection ≠ 0 ∧ projection * ρ = 0 ∧ ρ * projection ≠ 0 ∧
+    romanRight ρ ∧ ¬ romanLeft ρ := by
+  exact shift _ (fun _ => rfl) (fun _ _ => rfl)
 
 end Arche.ZeroOperators
 end

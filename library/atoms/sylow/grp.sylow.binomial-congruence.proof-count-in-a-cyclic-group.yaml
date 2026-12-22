@@ -4,7 +4,7 @@ cluster: sylow
 status: draft
 proves: grp.sylow.binomial-congruence
 title: Counting the subsets of a cyclic group orbit by orbit
-gist: A cyclic group of order $p^n m$ translates its subsets of size $p^k$, and exactly one orbit, the cosets of its subgroup of order $p^k$, has size not divisible by $p^{n-k+1}$.
+gist: A cyclic group of order $p^n m$ translates its subsets of size $p^k$, and exactly one orbit, the cosets of its subgroup of order $p^k$, has size $p^{n-k} m$, while every other orbit has size divisible by $p^{n-k+1}$.
 body: |-
   *The idea*
 
@@ -30,7 +30,7 @@ parts:
   title: The idea
 - id: argument
   title: The argument
-  reason: It sorts the orbits by the order of their stabilisers and shows that only the largest possible order gives a term that survives modulo $p^{n-k+1}$.
+  reason: It sorts the orbits by the order of their stabilisers and shows that every order below the largest possible one gives a term that vanishes modulo $p^{n-k+1}$.
 steps:
 - id: s1
   title: The cyclic group and its subsets
@@ -61,7 +61,7 @@ hypotheses:
 - hypothesis: $p$ is prime
   used_in:
   - s2
-  note: s2 uses that a divisor of $p^k$ is a power of $p$, which fails for a number that is not prime. s3 takes from s2 the exponent $j$ by which it sorts the subsets, and s4 the list of possible orbit sizes.
+  note: s2 uses that a divisor of $p^k$ is a power of $p$, which can fail when $p$ is composite and $k \ge 1$; for example, $2$ divides $4$ and is not a power of $4$. s3 takes from s2 the exponent $j$ by which it sorts the subsets, and s4 the list of possible orbit sizes.
 - hypothesis: $n \ge 0$ and $m \ge 1$ are whole numbers
   used_in:
   - s1
@@ -86,7 +86,7 @@ techniques:
   - s1
   - s2
 - atom: tech.orbit-sizes-divide-the-order
-  citation: The count is a sum of orbit sizes, each of the form $p^{n-j} m$, and all but one are multiples of $p^{n-k+1}$.
+  citation: The count is a sum of orbit sizes, each of the form $p^{n-j} m$, and every one except that of the orbit of cosets is a multiple of $p^{n-k+1}$.
   span:
   - s2
   - s4

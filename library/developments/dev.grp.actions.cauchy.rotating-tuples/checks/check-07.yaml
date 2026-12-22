@@ -26,7 +26,7 @@ explanation: |-
 
   Suppose $\rho^2(t) \ne t$. Then the four tuples $t$, $\rho(t)$, $\rho^2(t)$, $\rho^3(t)$ are different. For $\rho(t) = t$ would give $\rho^2(t) = t$; and $\rho^3(t) = t$ would give $\rho(t) = \rho^4(t) = t$ on applying $\rho$. Since $\rho$ is a bijection, an equality between two of $\rho(t)$, $\rho^2(t)$, $\rho^3(t)$ reduces to one of the equalities $\rho(t) = t$ or $\rho^2(t) = t$. So the remaining $64 - 4 - 12 = 48$ tuples lie in orbits of four.
 
-  The congruence for a group of order $4 = 2^2$ is a congruence modulo $2$, and $4 \equiv 64 \pmod 2$. Orbits of two are possible, so the possible orbit sizes alone do not show that the number of fixed tuples is a multiple of $4$. That it is one here is seen only by counting: there are six orbits of two, and $64 - 6 \cdot 2 - 12 \cdot 4 = 4$.
+  The congruence for a group of order $4 = 2^2$ is a congruence modulo $2$, and $4 \equiv 64 \pmod 2$. Orbits of two are possible, so the possible orbit sizes alone do not show that the number of fixed tuples is a multiple of $4$. That it is one here comes from the description of the fixed tuples: they are the $(a, a, a, a)$ with $a^4 = e$, and all four elements of $V_4$ satisfy $a^4 = e$. The full count of the orbits agrees: there are six orbits of two and twelve of four, and $64 - 6 \cdot 2 - 12 \cdot 4 = 4$.
 lean:
   path: lean/Arche/Developments/ActionsCauchyRotatingTuples/Check07.lean
   declaration: Arche.Developments.ActionsCauchyRotatingTuples.Check07.certificate

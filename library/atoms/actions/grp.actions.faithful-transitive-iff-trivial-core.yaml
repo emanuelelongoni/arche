@@ -62,8 +62,8 @@ relations:
     of a subgroup of order 2 with trivial core and the action through the subgroups of orders 3 and 2.
 title: Faithful actions and subgroups with trivial core
 gist: Seeing a group faithfully as permutations of $n$ points is the same as finding subgroups whose indices
-  add up to $n$ and whose cores meet only in the identity; one subgroup is enough exactly when the action
-  is transitive.
+  add up to $n$ and whose cores meet only in the identity; a given action uses one subgroup for each of its
+  orbits, so a single one exactly when it is transitive.
 parts:
 - id: transitive
   title: Transitive actions
@@ -80,4 +80,4 @@ parts:
 lean:
   path: lean/Arche/Lessons/Actions/FaithfulDegrees.lean
   declaration: Arche.Lessons.Actions.FaithfulDegrees.certificate
-  scope: "Positive finite degrees, arbitrary groups, the equivariant stabiliser bijection, Cayley's theorem from the cosets of the trivial subgroup, on which the action is left multiplication, and finite nonempty indexed families with finite coset spaces, allowing repetitions. The C₆ example uses explicit power sets in multiplicative ZMod 6. Existence uses point types in the group universe."
+  scope: "Positive finite degrees, arbitrary groups, the equivariant stabiliser bijection, Cayley's theorem from the cosets of the trivial subgroup, on which the action is left multiplication, and finite nonempty indexed families with finite coset spaces, allowing repetitions. The C₆ example uses explicit sets of powers of the generator in multiplicative ZMod 6. Existence uses point types in the group universe."

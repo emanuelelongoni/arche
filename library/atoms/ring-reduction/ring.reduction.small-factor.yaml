@@ -1,0 +1,24 @@
+id: ring.reduction.small-factor
+kind: statement
+cluster: ring-reduction
+status: draft
+title: An integer divisor of at most half the degree
+gist: If an integer polynomial of degree $n>1$ is reducible over the rationals, it has an integer polynomial
+  divisor of degree between $1$ and $\lfloor n/2\rfloor$.
+body: Let $f\in\mathbb Z[X]$ have degree $n>1$ [[ring.content.polynomials]]. If $f$ is not irreducible [[ring.content.criteria]]
+  over $\mathbb Q$ [[ring.forced.rationals]], there are $g,h\in\mathbb Z[X]$ with $f=gh$ and $1\le\deg g\le\lfloor
+  n/2\rfloor$.
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Specify the degree that governs the bound.
+- atom: ring.content.criteria
+  capability: read
+  reason: Require a proper split in the larger coefficient ring.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Read the original integer coefficients as rationals.

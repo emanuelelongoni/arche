@@ -1,0 +1,86 @@
+id: ring.reduction.kronecker.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: A finite search followed by degree descent
+gist: Every needed small divisor occurs among the interpolants, and every accepted split gives two lower degrees.
+body: |-
+  *The idea*
+
+  Bounds on the coefficients are unnecessary if one can bound enough values instead. The small-factor theorem [[ring.reduction.small-factor]] fixes the number of values. Division rejects interpolants that happen to work at the sample points alone, and restarting on each smaller factor eventually finishes the job.
+
+  *The argument*
+
+  *Step 1.* It suffices to split integer polynomials of degree greater than $1$. Test whether every coefficient is zero. Otherwise multiply by the product of the finitely many positive denominators to get $f\in\mathbb Z[X]$. The inverse multiplier is a rational unit [[ring.content.units]] (quoted) and can be restored at the end. Constants join that scalar and a line is already irreducible by [[ring.content.linear]].
+
+  *Step 2.* The finite search finds a split exactly when the rational polynomial is reducible. For $n=\deg f>1$ put $d=\lfloor n/2\rfloor$. By [[ring.reduction.divisor-values]] a zero at any of $0,\ldots,d$ gives a factor $X-i$ immediately. Otherwise each list of signed divisors is finite. Interpolation gives at most one candidate of degree at most $d$ per tuple. It has to pass three tests.
+
+    - Are all its coefficients integers?
+    - Is its degree between $1$ and $d$?
+    - Does division of $f$ by it give remainder zero and an integer quotient?
+
+  If $f$ was reducible over the rationals, [[ring.reduction.small-factor]] supplies an integer divisor of the tested degrees. Its own values occur and reconstruct it, so it passes division. Conversely any accepted factor and its quotient have positive degree by [[ring.content.polynomials]] and are nonunits over the rationals. Thus failure to find a split certifies irreducibility.
+
+  *Step 3.* The procedure terminates and returns the promised product. In every split $f=gh$ both degrees are positive and $\deg g+\deg h=n$ by [[ring.content.polynomials]]. Hence both degrees are strictly below $n$. By strong induction the two recursive searches return finite irreducible lists up to nonzero scalars. Concatenate the lists and multiply their scalars, including the initial inverse multiplier. If the search found no split, the singleton list containing $f$ suffices. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Record a cleared denominator as a reversible constant factor.
+- atom: ring.content.linear
+  capability: apply
+  reason: End the search on rational lines.
+- atom: ring.reduction.divisor-values
+  capability: apply
+  reason: Handle a zero value or enumerate all interpolation data.
+- atom: ring.reduction.small-factor
+  capability: apply
+  reason: Guarantee that an integral small divisor must appear when needed.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Force both sides of each accepted split to have smaller positive degrees.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Prepare the input
+  output: It suffices to split integer polynomials of degree greater than $1$.
+- id: s2
+  title: Search for a proper divisor
+  output: The finite search finds a split exactly when the rational polynomial is reducible.
+- id: s3
+  title: Recurse on both factors
+  output: The procedure terminates and returns the promised product.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The input has finitely many rational coefficients.
+  used_in:
+  - s1
+- hypothesis: The current nonzero integer polynomial has degree greater than $1$ in the recursive case.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/KroneckerSearch.lean
+  declaration: Arche.KroneckerSearch.rational
+  scope: method certifies finite interpolation search and equality with an actual integral product, including
+    the root branch. finish constructs a terminating Trace by well-founded degree induction. rational clears
+    denominators and returns zero or a trace with a list of irreducibles up to association. Noncomputable proof
+    of the search, not an executable implementation.
+proves: ring.reduction.kronecker
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Recur on the two strictly smaller degrees.
+  span:
+  - s3
+annotations:
+  quoted:
+  - 'The unit classification ring.content.units is quoted pending its proof in #424.'

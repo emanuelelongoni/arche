@@ -2611,11 +2611,18 @@
         172
       ],
       "about": "A polynomial over a field is irreducible exactly when p(x+a) is.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.reduction.shift",
         "fld.cubic.shift"
       ],
-      "gap": "Held for the coefficients of a shifted cubic only."
+      "note": "Write f for p. The inverse substitution is the shift by −a. The worked quartic in the solution of R.x6.11.d checks a shift by 1.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.reduction.shift.proof"
+        ]
+      }
     },
     {
       "ticket": 470,
@@ -2626,19 +2633,19 @@
         172
       ],
       "about": "If a ring map keeps the degree and the image is degreewise irreducible, so is the original.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.reduction.map-degree",
         "ring.reduction.test",
         "ring.reduction.top"
       ],
-      "gap": "Held for reduction from Z modulo a prime, for primitive polynomials.",
-      "print": {
-        "fault": "reported",
-        "note": "p must be nonconstant, as the definition of degreewise irreducible asks."
-      },
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.reduction.map-degree.proof"
+        ]
+      },
+      "note": "Write φ for σ, f for p and a bar for coefficientwise application. Positive image degree and degree equality already imply the original is nonconstant. The reported missing hypothesis is implicit."
     },
     {
       "ticket": 470,
@@ -2649,20 +2656,20 @@
         172
       ],
       "about": "Irreducibility test by reduction modulo a prime element that does not divide the leading coefficient.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.reduction.prime-degree",
         "ring.reduction.test",
         "ring.reduction.top",
         "ring.reduction.degree"
       ],
-      "gap": "Held over Z; the version over an integral domain is missing.",
-      "print": {
-        "fault": "reported",
-        "note": "Called localization; it is reduction modulo p."
-      },
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.reduction.prime-degree.proof"
+        ]
+      },
+      "note": "Use r for the prime and π for the projection. PDF 152 explicitly names this map localization modulo the prime. Retain the mathematical operation under the name reduction. No fault."
     },
     {
       "ticket": 470,
@@ -2673,9 +2680,17 @@
         173
       ],
       "about": "x³+6x²+5x+1 is irreducible over Z, because it has no root modulo 3.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "x³+6x²+5x+1 is irreducible over Z, because it has no root modulo 3."
+      "status": "exact",
+      "atoms": [
+        "ring.reduction.mod-three"
+      ],
+      "note": "Use f for the cubic. Its reduced values are all 1 modulo 3. Monicity also permits transfer to the rational field.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.reduction.mod-three.proof"
+        ]
+      }
     },
     {
       "ticket": 470,
@@ -2686,17 +2701,28 @@
         173
       ],
       "about": "x⁴+1 is irreducible over Z but reducible modulo every prime.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.reduction.everywhere-split",
+        "ring.reduction.wrong-sign",
+        "ring.reduction.wrong-sign.witness",
         "ring.reduction.converse"
       ],
-      "gap": "Our refuted claim concerns one prime at a time; a single polynomial that fails at all primes is missing.",
-      "print": {
-        "fault": "reported",
-        "note": "The first way of writing it is printed as (x²)²−(−1)², which is x⁴−1. It should be (x²)²−(−1). The irreducibility over Z considers only two quadratic factors; a linear factor is excluded because there is no real root."
-      },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.reduction.everywhere-split.proof"
+        ]
+      },
+      "note": "Write s for a square root and use powers of a generator for −1 and 2. Include the missing linear case and compare the integer quadratic coefficients.",
+      "print": {
+        "fault": "false",
+        "where": "proof",
+        "note": "The identity (x²)²−(−1)² gives −1 at zero, not 1. Use (x²)²−(−1). A linear factor is also impossible because t⁴+1 is positive for every integer t.",
+        "corrected": [
+          "ring.reduction.wrong-sign.witness",
+          "ring.reduction.everywhere-split.proof"
+        ]
       }
     },
     {
@@ -3217,20 +3243,32 @@
         177
       ],
       "about": "x³+3x²+5x+2 is irreducible over Q.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "x³+3x²+5x+2 is irreducible over Q.",
-      "print": {
-        "fault": "reported",
-        "note": "The answer is wrong. Putting x−1 for x gives x³+2x−1, not x³+3x+5, and modulo 2 both this and the original have a root. Reduction modulo 3 works at once: x³+2x+2 has no root in Z/3."
-      },
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.reduction.first-cubic",
+        "ring.reduction.wrong-shift",
+        "ring.reduction.wrong-shift.witness"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           177,
           177
         ],
-        "compare": "pending"
+        "compare": "different",
+        "atoms": [
+          "x.ring.reduction.first-cubic.solution"
+        ]
+      },
+      "note": "Use f for the cubic. Reduction modulo 3 yields the constant value 2 as a function. The wrong translation and the binary roots are checked separately.",
+      "print": {
+        "fault": "false",
+        "where": "answer",
+        "note": "The substitution x−1 gives x³+2x−1, not x³+3x+5. At zero these give −1 and 5. Modulo 2 the actual shift has root 1, and the original has root 0. Use reduction modulo 3.",
+        "corrected": [
+          "ring.reduction.wrong-shift.witness",
+          "x.ring.reduction.first-cubic.solution"
+        ]
       }
     },
     {
@@ -3242,20 +3280,32 @@
         177
       ],
       "about": "x³+3x²−6x+9 is irreducible over Q.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "x³+3x²−6x+9 is irreducible over Q.",
-      "print": {
-        "fault": "reported",
-        "note": "The answer is wrong. Modulo 3 the polynomial is x³, not x³+2x+2, which belongs to part b. Reduction modulo 2 works: x³+x²+1 has no root in Z/2."
-      },
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.reduction.second-cubic",
+        "ring.reduction.wrong-prime",
+        "ring.reduction.wrong-prime.witness"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           177,
           177
         ],
-        "compare": "pending"
+        "compare": "different",
+        "atoms": [
+          "x.ring.reduction.second-cubic.solution"
+        ]
+      },
+      "note": "Use f for the second cubic. Reduction modulo 2 gives the value 1 at each input. The polynomial assigned to it modulo 3 belongs to part b.",
+      "print": {
+        "fault": "false",
+        "where": "answer",
+        "note": "The reduction modulo 3 is x³, not x³+2x+2. They differ already at 0. The proposed image belongs to part b. Reduce modulo 2 instead.",
+        "corrected": [
+          "ring.reduction.wrong-prime.witness",
+          "x.ring.reduction.second-cubic.solution"
+        ]
       }
     },
     {
@@ -3267,17 +3317,22 @@
         177
       ],
       "about": "x⁴−x+1 is irreducible over Q.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "x⁴−x+1 is irreducible over Q.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.reduction.binary-quartic"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           177,
           177
         ],
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "x.ring.reduction.binary-quartic.solution"
+        ]
+      },
+      "note": "Write q for the binary image. Both the original and the shift by 1 reduce to X⁴+X+1. The equality of the cubic and linear coefficients in a quadratic split gives the contradiction immediately."
     },
     {
       "ticket": 471,
@@ -3309,17 +3364,22 @@
         178
       ],
       "about": "Find an irreducible cubic over Z/3.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Find an irreducible cubic over Z/3.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.reduction.ternary-cubic"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           177,
           178
         ],
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "x.ring.reduction.ternary-cubic.solution"
+        ]
+      },
+      "note": "Write u for the example with a=b=1 and c=2. The values in order are 2, 2 and 1."
     },
     {
       "ticket": 471,
@@ -3504,17 +3564,22 @@
         180
       ],
       "about": "There are (p³−p)/3 monic irreducible cubics over Z/p, counted through the reducible ones.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "There are (p³−p)/3 monic irreducible cubics over Z/p, counted through the reducible ones.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.reduction.count-cubics"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           179,
           180
         ],
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "x.ring.reduction.count-cubics.solution"
+        ]
+      },
+      "note": "Count multisets of three roots and pairs consisting of one root and an irreducible monic quadratic. Expand the two counts before subtraction. Monic factors avoid scalar repetitions."
     },
     {
       "ticket": 465,
@@ -3607,17 +3672,13 @@
         180
       ],
       "about": "A reducible polynomial of degree n over Q has a nonconstant factor of degree at most n/2.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A reducible polynomial of degree n over Q has a nonconstant factor of degree at most n/2.",
-      "task": "none",
-      "answer": {
-        "pdf": [
-          180,
-          180
-        ],
-        "compare": "pending"
-      }
+      "status": "exact",
+      "atoms": [
+        "x.ring.reduction.half-degree",
+        "ring.reduction.small-factor"
+      ],
+      "task": "set",
+      "note": "The printed answer begins with part b. Order the rational factors u,v by degree. Pass to the primitive integer part g of a cleared u without changing its degree."
     },
     {
       "ticket": 470,
@@ -3628,20 +3689,31 @@
         180
       ],
       "about": "The values of an integer factor at 0, 1, ..., d divide the values of the polynomial there.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The values of an integer factor at 0, 1, ..., d divide the values of the polynomial there.",
-      "print": {
-        "fault": "reported",
-        "note": "If some f(i) = 0 this gives no finite list, but then x−i is a factor and is split off first."
-      },
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.reduction.sampled-values",
+        "ring.reduction.divisor-values"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           180,
           180
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.reduction.sampled-values.solution"
+        ]
+      },
+      "note": "Write g for the small divisor p and use d+1 nodes 0 through d. Distinguish the zero sample before listing signed divisors.",
+      "print": {
+        "fault": "edge-case",
+        "where": "answer",
+        "note": "If f(i)=0, every integer divides the sample. Split off X−i before forming finite lists.",
+        "corrected": [
+          "ring.reduction.divisor-values.proof",
+          "x.ring.reduction.sampled-values.solution"
+        ]
       }
     },
     {
@@ -3653,20 +3725,32 @@
         180
       ],
       "about": "Kronecker's method for factoring over Q, applied to 1−x−x²−2x³ = (1−2x)(1+x+x²).",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Kronecker's method for factoring over Q, applied to 1−x−x²−2x³ = (1−2x)(1+x+x²).",
-      "print": {
-        "fault": "reported",
-        "note": "The answer writes f(0), f(1) for h(0), h(1). It also omits that the factor may be taken with integer coefficients, by Gauss's lemma, and that an interpolated candidate must be tested by division."
-      },
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.reduction.kronecker",
+        "ring.reduction.kronecker"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           180,
           180
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.reduction.kronecker.solution"
+        ]
+      },
+      "note": "Keep h for the worked cubic, q for its quadratic quotient and v for the line value at 1. Include the integer descent, sign normalization, exact division and all remaining candidate remainders.",
+      "print": {
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "Read h(0), h(1) for f(0), f(1) in the worked example. Integral divisors come from a primitive replacement. Interpolation alone does not ensure divisibility. Test by division and recur on lower degrees.",
+        "corrected": [
+          "ring.reduction.small-factor.proof",
+          "ring.reduction.kronecker.proof",
+          "x.ring.reduction.kronecker.solution"
+        ]
       }
     },
     {

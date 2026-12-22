@@ -1,0 +1,27 @@
+id: ring.reduction.wrong-shift
+kind: refuted-claim
+cluster: ring-reduction
+status: draft
+title: A proposed shift of an integer cubic
+gist: The proposed translation of $X^3+3X^2+5X+2$ has incorrect coefficients and the actual shift has a root
+  modulo $2$.
+body: For $f=X^3+3X^2+5X+2$, the claim is that substitution [[fld.indets.slots]] gives $f(X-1)=X^3+3X+5$ and
+  that the reduction [[ring.forced.reduction]] of $f(X-1)$ has no root [[ring.reduction.root]] modulo $2$.
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: fld.indets.slots
+  capability: read
+  reason: Specify the translation by $-1$.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Fix the claimed root test modulo $2$.
+- atom: ring.reduction.root
+  capability: read
+  reason: Read the assertion about zeros in the prime field.
+relations:
+- target: x.ring.reduction.first-cubic
+  reason: The surviving cubic is instead tested modulo $3$.
+  relation: illuminates

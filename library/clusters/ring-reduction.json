@@ -1,6 +1,6 @@
 {
   "id": "ring.reduction",
-  "scope": "When does an irreducible reduction guarantee irreducibility over the integers? Preserve a genuine split and test each hypothesis separately. What can reduction modulo a prime ideal say about the degrees of factors when only the leading term survives?",
+  "scope": "Translation and reduction of polynomial factorisations, the Eisenstein test when only the leading term survives modulo a prime ideal, prime field tests and their limits, counting irreducible cubics, and searching for rational factors by interpolation and division.",
   "anchors": [
     {
       "id": "ring.reduction.root",
@@ -16,15 +16,15 @@
     },
     {
       "id": "ring.reduction.top",
-      "gist": "For nonzero f in ℤ[X] and prime p, the reduction is nonzero of the same degree exactly when p does not divide the leading coefficient."
+      "gist": "A nonzero integer polynomial keeps its degree modulo a prime exactly when the leading coefficient survives."
     },
     {
       "id": "ring.reduction.test",
-      "gist": "For a primitive integer polynomial f and a positive prime p, if the reduction is nonzero of the same degree and irreducible in 𝔽ₚ[X], then f is irreducible in ℤ[X]."
+      "gist": "An irreducible reduction of unchanged degree proves irreducibility of a primitive integer polynomial."
     },
     {
       "id": "ring.reduction.degree",
-      "gist": "For every primitive integer polynomial and positive prime, an irreducible reduction implies irreducibility in ℤ[X]."
+      "gist": "An irreducible reduction of lower degree need not certify irreducibility of a primitive integer polynomial."
     },
     {
       "id": "x.ring.reduction.three",
@@ -44,7 +44,7 @@
     },
     {
       "id": "ring.reduction.converse",
-      "gist": "For every positive prime p and primitive integer polynomial f whose reduction keeps degree, irreducibility of f over ℤ implies irreducibility of its reduction modulo that p."
+      "gist": "An irreducible primitive integer polynomial can have a reducible prime reduction of unchanged degree."
     },
     {
       "id": "ring.reduction.eisenstein",
@@ -53,16 +53,24 @@
     {
       "id": "ring.reduction.false-eisenstein-full-degree",
       "gist": "Let f have degree n over a commutative ring, and let only its leading coefficient lie outside a prime ideal P. If f is a product of two factors of degree smaller than n, each factor reduces modulo P to its own leading term. Nothing is asked of the constant term modulo P². Refuted over ℤ/4ℤ by x⁴ = (2x³ + x²)²."
+    },
+    {
+      "id": "ring.reduction.map-degree",
+      "gist": "If a coefficient map preserves degree, a degreewise irreducible image certifies degreewise irreducibility of the original."
+    },
+    {
+      "id": "ring.reduction.kronecker",
+      "gist": "A finite search through divisor values and exact divisions factors every nonzero rational polynomial into irreducibles up to a scalar."
     }
   ],
   "inventory": {
-    "statement": 6,
-    "witness": 4,
-    "refuted-claim": 4,
+    "proof": 16,
+    "statement": 16,
+    "problem": 10,
+    "witness": 7,
+    "refuted-claim": 7,
+    "solution": 10,
     "explanation": 4,
-    "proof": 6,
-    "problem": 2,
-    "solution": 2,
     "definition": 1
   },
   "blueprint": "library/evidence/reduction.md"

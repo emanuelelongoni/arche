@@ -454,3 +454,6 @@ import Arche.Lessons.Rings.BinaryCubic
 import Arche.Lessons.Rings.DerivativeTest
 import Arche.Lessons.Rings.InseparableShape
 import Arche.Lessons.Rings.SimpleRoots
+import Arche.Lessons.Rings.ReductionTests
+import Arche.Lessons.Rings.CubicCount
+import Arche.Lessons.Rings.KroneckerSearch

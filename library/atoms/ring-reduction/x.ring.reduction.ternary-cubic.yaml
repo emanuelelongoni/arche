@@ -1,0 +1,28 @@
+id: x.ring.reduction.ternary-cubic
+kind: problem
+cluster: ring-reduction
+status: draft
+title: Constructing a cubic over three residues
+gist: Find and justify an irreducible cubic over the field of three elements.
+body: Give a polynomial of degree $3$ [[ring.content.polynomials]] that is irreducible [[ring.content.criteria]]
+  over $\mathbb F_3$ [[ring.forced.reduction]]. Prove your answer.
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Specify the required degree.
+- atom: ring.content.criteria
+  capability: read
+  reason: Require an irreducible example.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Choose coefficients among the three residues.
+exercises:
+- atom: ring.reduction.cubic
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

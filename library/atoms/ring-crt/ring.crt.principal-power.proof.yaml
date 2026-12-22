@@ -1,0 +1,61 @@
+id: ring.crt.principal-power.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Add one factor at a time
+gist: The principal product formula collects one more generator at each induction step.
+body: |-
+  *The idea*
+
+  Each multiplication by $(a)$ adds one copy of $a$ to every product. The two-factor calculation already includes all finite sums, so after collecting the first factors we can apply it again without losing any sums.
+
+  *The argument*
+
+  *Step 1.* The equality holds at $m=1$. With just one factor we have $(a)^1=(a)=(a^1)$.
+
+  *Step 2.* The equality holds for all positive integers $m$. Suppose $(a)^k=(a^k)$ for some $k\ge1$. Using [[ring.crt.sums]] to group factors and [[ring.crt.principal]] to multiply the two principal ideals gives
+  $$(a)^{k+1}=(a)^k(a)=(a^k)(a)=(a^k a)=(a^{k+1}).$$
+  This advances the equality from one positive exponent to the next. $\blacksquare$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.sums
+  capability: apply
+  reason: Group the first k factors of the repeated ideal product.
+- atom: ring.crt.principal
+  capability: apply
+  reason: Collect the last copy of a into the new generator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: start
+  title: Use a single copy
+  output: The equality holds at $m=1$.
+- id: advance
+  title: Multiply by the same ideal
+  output: The equality holds for all positive integers $m$.
+  after:
+  - start
+hypotheses:
+- hypothesis: The element a belongs to a ring with identity.
+  used_in:
+  - start
+  - advance
+- hypothesis: The ring is commutative.
+  used_in:
+  - advance
+- hypothesis: m is a positive integer.
+  used_in:
+  - start
+  - advance
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.principalPower
+  scope: Natural-number induction starts at the empty product and applies principal at each successor, including
+    exponent one.
+proves: ring.crt.principal-power

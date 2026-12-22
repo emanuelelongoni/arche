@@ -73,6 +73,13 @@ def main():
                 faults.append(f"{field}: not an inquiry here: {here}   near: {near(here, field)}")
             joined = find(what, there)
             bridges.append((field, start or plain(here), there, what, kind, carrier, joined))
+    seen, both = set(), []
+    for b in bridges:  # a bridge written down on both sides is one bridge
+        ends = frozenset([(b[0], b[1]), (b[2], b[6] or b[3])])
+        if ends not in seen:
+            seen.add(ends)
+            both.append(b)
+    bridges = both
     total = sum(map(len, inquiries.values()))
     print(f"{total} inquiries in {sum(map(bool, inquiries.values()))} fields; {len(bridges)} bridges, {sum(bool(b[6]) for b in bridges)} of them joined at both ends")
     for b in bridges:

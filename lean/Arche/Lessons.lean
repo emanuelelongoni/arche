@@ -392,3 +392,5 @@ import Arche.Lessons.Rings.IsomorphismFamily
 import Arche.Lessons.Rings.QuadraticEvaluation
 import Arche.Lessons.Rings.ExactQuotients
 import Arche.Lessons.Rings.FunctionExamples
+import Arche.Lessons.Rings.ColumnFinite
+import Arche.Lessons.Rings.OneSidedUnits

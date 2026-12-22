@@ -1,0 +1,29 @@
+id: x.ring.maps.quotient-identity
+kind: problem
+cluster: ring-maps
+status: draft
+title: A ring of classes?
+gist: Determine whether an ideal of classes has an identity and compare it with the identity of the quotient
+  ring.
+body: |-
+  Let $I\subseteq J$ be two-sided ideals in a ring $R$ with identity. Put $J/I=\{j+I:j\in J\}$. Suppose $J$ is proper. With the operations inherited from $R/I$, is $J/I$ necessarily a ring with identity? Determine also whether it can be a subring of $R/I$ under the convention requiring the ambient identity. Give examples to justify any distinctions.
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: Interpret multiplication of the classes whose identity is being tested.
+- atom: ring.seq.roman
+  capability: read
+  reason: Read the ambient identity requirement in the second question.
+exercises:
+- atom: ring.maps.quotient-identities
+  capability: reconstruct
+- atom: ring.divisors.ring
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

@@ -1,0 +1,58 @@
+id: ring.gcd.pid-extrema.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Two ideals that always have generators
+gist: Principality supplies generators for both the ideal of the entries and the intersection of their individual
+  ideals.
+body: |-
+  *The idea*
+
+  A family need not be finite for either associated ideal to exist. Both ideals are principal by the same ring hypothesis, so we can obtain both extrema without taking an infinite product.
+
+  *The argument*
+
+  *Step 1.* Any nonempty family $A$ has a gcd and an lcm. By [[ring.euclid.generator]], its generated ideal has a generator. By [[ring.gcd.pid-gcd]] this generator is a gcd. Applying [[ring.gcd.pid-lcm]] to the same family supplies an lcm from the intersection.
+
+  *Step 2.* The domain is a gcd domain and an lcm domain. A pair is a nonempty family, so both existence requirements hold for every pair. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Generate the ideal of the whole family by a single element.
+- atom: ring.gcd.pid-gcd
+  capability: apply
+  reason: Identify that generator as a greatest common divisor.
+- atom: ring.gcd.pid-lcm
+  capability: apply
+  reason: Obtain a least common multiple by taking the intersection.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find both extrema
+  output: Any nonempty family $A$ has a gcd and an lcm.
+- id: s2
+  title: Specialize to pairs
+  output: The domain is a gcd domain and an lcm domain.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is a principal ideal domain.
+  used_in:
+  - s1
+- hypothesis: The family is nonempty.
+  used_in:
+  - s1
+  note: Both cited existence criteria are stated for nonempty families.
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.existsBounds
+  scope: Proves both existence statements for any family and specializes them to pairs.
+proves: ring.gcd.pid-extrema

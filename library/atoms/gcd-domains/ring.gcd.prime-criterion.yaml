@@ -1,0 +1,23 @@
+id: ring.gcd.prime-criterion
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Testing principality on prime ideals
+gist: A domain in which every prime ideal is principal is a principal ideal domain.
+body: Let $R$ be an integral domain as in [[ring.forced.domain]]. Suppose every prime ideal of $R$ in the sense
+  of [[ring.spec.prime]] has a single generator. Then every ideal of $R$ is principal, so $R$ is a principal
+  ideal domain as defined in [[ring.euclid.generator]].
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Recognise the proper ideals subject to the generator hypothesis.
+- atom: ring.euclid.generator
+  capability: read
+  reason: Read the target as principality of all ideals in the given domain.
+- atom: ring.forced.domain
+  reason: Require an integral domain before applying the prime ideal criterion.
+  capability: read

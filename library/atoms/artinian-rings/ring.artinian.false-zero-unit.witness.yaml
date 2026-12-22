@@ -1,0 +1,52 @@
+id: ring.artinian.false-zero-unit.witness
+kind: witness
+cluster: artinian-rings
+status: draft
+title: The identity in the singleton ring
+gist: The unique element modulo $1$ is invertible.
+body: |-
+  *The idea*
+
+  An inverse has to produce the identity. If the identity itself is zero, a product equal to zero meets that requirement.
+
+  *The argument*
+
+  *Step 1.* $\mathbb Z/1$ is Artinian with $0=1$. All integers give the same class in this quotient [[ring.residues.quotient]], as in [[ring.residues.classes]]. It has only one ideal, so every descending chain is constant by [[ring.chains.conditions]].
+
+  *Step 2.* $0$ is a unit. The equality $0\cdot0=0=1$ makes $0$ its own inverse [[ring.multiples-and-powers]], so the two classes overlap. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Identify all representatives modulo the whole ring.
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Recognise the descending chain condition on a singleton.
+- atom: ring.multiples-and-powers
+  capability: apply
+  reason: Use zero as the multiplicative inverse of itself.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Read off the identity in the unique residue class modulo one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Identify the sole residue
+  output: $\mathbb Z/1$ is Artinian with $0=1$.
+- id: s2
+  title: Check the inverse
+  output: $0$ is a unit.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianTests.lean
+  declaration: Arche.ArtinianTests.singleton
+  scope: ZMod 1 is Artinian by finiteness. Its zero is the identity and hence a unit.
+refutes: ring.artinian.false-zero-unit

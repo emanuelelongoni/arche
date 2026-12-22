@@ -1,0 +1,31 @@
+id: x.ring.factors.square-tower
+kind: problem
+cluster: ring-factors
+status: draft
+title: Successive square roots in a polynomial quotient
+gist: Determine whether irreducibles suffice to factor all nonzero nonunits in this quotient.
+body: |-
+  Let $F$ be a field and let $P=F[X_1,X_2,\ldots]$ be the polynomial ring in countably many variables. Put
+  $$J=(X_k-X_{k+1}^2:k\ge1),\qquad S=P/J,$$
+  and let $x_i$ denote the class of $X_i$.
+
+  Prove that $S$ is a domain but not a factorisation domain. Here a factorisation domain requires every nonzero nonunit to be a finite product of irreducibles up to a unit.
+requires:
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: Compare representatives modulo the ideal of square relations.
+- atom: ring.content.criteria
+  capability: read
+  reason: Test whether a nonunit can be an irreducible factor.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []
+exercises:
+- atom: ring.forced.classeslaw
+  capability: apply
+- atom: ring.content.criteria
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

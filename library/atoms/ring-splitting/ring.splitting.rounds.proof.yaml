@@ -1,0 +1,76 @@
+id: ring.splitting.rounds.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Divide twice and keep the last root
+gist: After the real root and one nonreal root of $X^3-2$ have been adjoined, the last root is the negative
+  of their sum.
+body: |-
+  *The idea*
+
+  Each division lowers the degree, but it may also change the field in which we are working. The first step leaves a quadratic over a real field. A nonreal root enlarges the field once more, and the final linear factor then needs no further adjunction.
+
+  *The argument*
+
+  *Step 1.* Over $K$ the cofactor is $q=X^2+aX+a^2$. Apply [[ring.splitting.one]] starting with the real root $a$ from [[fld.cube.setup]]. Multiplying out gives
+  $$(X-a)(X^2+aX+a^2)=X^3-a^3=X^3-2.$$
+  The coefficients of $q$ are already in $K=\mathbb Q(a)$.
+
+  *Step 2.* The element $b$ lies outside $K$ and satisfies $q(b)=0$. If $b$ were in $K$, division by $a\ne0$ would put $\zeta=b/a$ there, contrary to [[fld.cube.short.witness]]. By [[fld.cube.roots]], $b^3=2$, so substituting in the first factorisation gives $(b-a)q(b)=0$. Since $a\in K$ but $b\notin K$, this forces $q(b)=0$.
+
+  *Step 3.* The second adjunction completes the splitting. The equation $b^2+ab+a^2=0$ gives $b^2=-a(a+b)$. But $b^2=\zeta^2a^2=ac$ [[fld.cube.unity]], so $c=-(a+b)$. Consequently $b+c=-a$ and $bc=-ab-b^2=a^2$. Thus
+  $$q=(X-b)(X-c),\qquad X^3-2=(X-a)(X-b)(X-c).$$
+  The second adjunction gives $\mathbb Q(a,b)=\mathbb Q(a,\zeta)$ because $b/a=\zeta$ and $\zeta a=b$. This is precisely the field of all the roots [[fld.cube.recover]]. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 39
+  last: 39
+references: []
+requires:
+- atom: ring.splitting.one
+  capability: apply
+  reason: Choose a root and divide again over the enlarged coefficient field.
+- atom: fld.cube.setup
+  capability: apply
+  reason: Compute the first cofactor using the real cube relation.
+- atom: fld.cube.short.witness
+  capability: apply
+  reason: Exclude the primitive cube root of unity from the real field.
+- atom: fld.cube.roots
+  capability: apply
+  reason: Use the second cubic root in the cofactor equation.
+- atom: fld.cube.unity
+  capability: apply
+  reason: Identify the last root by the square of the rotation.
+- atom: fld.cube.recover
+  capability: apply
+  reason: Compare the two-step field with the field of all the roots.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Take the real root
+  output: Over $K$ the cofactor is $q=X^2+aX+a^2$.
+  after: []
+- id: s2
+  title: Adjoin a missing root
+  output: The element $b$ lies outside $K$ and satisfies $q(b)=0$.
+  after:
+  - s1
+- id: s3
+  title: Read off the linear factor
+  output: The second adjunction completes the splitting.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/SplitCalculations.lean
+  declaration: Arche.RootCopy.twoRounds
+  scope: Arche.CubeRoutes.realImage, primitive, missing and recover supply the input facts. Expands the
+    first factorisation, excludes b by division, proves the cofactor vanishes and c=−(a+b), factors the
+    quadratic and proves both field inclusions via adjoin_le_iff.
+proves: ring.splitting.rounds

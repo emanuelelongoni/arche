@@ -153,7 +153,7 @@ answers, subparts and cross-page endings independently.
 | R.p093-096 | Divisibility, ideal containment, common multiples and examples. |
 | R.p097-100 | Finish examples and hypotheses for gcd and lcm rules and Euler’s lemma. |
 | R.p101-104 | Check existence and divisibility comparisons, order on common divisors and the GCD domain criterion. |
-| R.p105-108 | Finish PID material. The relation on pairs is drafted, with a Lean certificate, in [its proof](../atoms/forced-maps/ring.forced.pairs.proof.yaml). Supply well-defined operations, field laws and inclusion for the fraction construction. |
+| R.p105-108 | Finish PID material. The relation on pairs is drafted, with a Lean certificate, in [its proof](../atoms/forced-maps/ring.forced.pairs.proof.yaml). See the [operations and field laws](../atoms/fractions/ring.fractions.field.proof.yaml) and [inclusion](../atoms/fractions/ring.fractions.inclusion.proof.yaml) for the construction used here. |
 | R.p109-112 | Complete the remaining fraction examples and R.x4.1–11. The restricted-name test here leaves the local ring exercise open. |
 | R.p113-116 | R.x4.12–18 including the two factors, subrings, and localisation with zero divisors. Continue the answer to 18 on the next page. |
 | R.p117-118 | Finish R.x4.18 and assess R.x4.19 and its answer. |

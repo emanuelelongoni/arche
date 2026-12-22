@@ -1,0 +1,51 @@
+id: ring.artinian.field.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Eliminate the zero-divisor case
+gist: The domain condition leaves only units among nonzero elements.
+body: |-
+  *The idea*
+
+  The Artinian partition offers two possibilities for a nonzero element. A domain excludes exactly the possibility expressed by a vanishing product.
+
+  *The argument*
+
+  *Step 1.* $R$ is a field. By [[ring.forced.domain]], multiplication is commutative and $1\ne0$, so the Artinian hypothesis lets us apply [[ring.artinian.partition]]. For $a\ne0$ the domain law gives
+  $$ab=0\ \Longrightarrow\ b=0.$$
+  The zero-divisor alternative is therefore impossible. Every such $a$ is invertible, giving all the conditions in [[ring.witt.field]]. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Supply the nonzero ring condition and rule out the zero product.
+- atom: ring.artinian.partition
+  capability: apply
+  reason: Reduce invertibility to the exclusion of a nonzero annihilator.
+- atom: ring.witt.field
+  capability: apply
+  reason: Turn inverses and the domain axioms into the field conclusion.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Supply inverses
+  output: $R$ is a field.
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+- hypothesis: The ring is Artinian.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianTests.lean
+  declaration: Arche.ArtinianTests.domainField
+  scope: Applies partition, rules out two nonzero factors of zero, and obtains a right inverse from each unit.
+proves: ring.artinian.field

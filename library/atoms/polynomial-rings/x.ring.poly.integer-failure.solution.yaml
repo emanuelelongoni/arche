@@ -1,0 +1,53 @@
+id: x.ring.poly.integer-failure.solution
+kind: solution
+cluster: polynomial-rings
+status: draft
+title: Even constant terms obstruct principality
+gist: The integers are principal, but the ideal of integer polynomials with even constant coefficient
+  is not.
+body: |-
+  *Answer*
+
+  Take $R=\mathbb Z$, a principal ideal domain. In $\mathbb Z[X]$ the ideal $(X,2)$ consists of all polynomials with even constant term. It has no single generator, so $\mathbb Z[X]$ is not a principal ideal domain.
+
+  *The argument*
+
+  *Step 1.* The ideal $(X,2)$ consists of all integer polynomials with even constant term. By [[ring.poly.even-constant]] and the description in [[ring.poly.integer-failure]], the combinations $aX+2b$ with $a,b\in\mathbb Z[X]$ give exactly the polynomials with even constant term. In particular $X^2$ belongs by taking $a=X$ and $b=0$. Restricting $a,b$ to integers would miss $X^2$ because it would allow no term of degree $2$.
+
+  *Step 2.* The principal ideal property fails after adjoining $X$. By [[ring.poly.integer-failure]], every integer ideal is principal but this ideal of even constant terms has no single generator. Hence the coefficient domain and its polynomial ring differ in precisely the required property. $\blacksquare$
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 30
+  last: 30
+references: []
+requires:
+- atom: ring.poly.even-constant
+  capability: apply
+  reason: Identify the polynomials in the two-generator ideal and test X squared.
+- atom: ring.poly.integer-failure
+  capability: apply
+  reason: Contrast the integer domain with the failure of principality of this ideal.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The ideal
+  output: The ideal $(X,2)$ consists of all integer polynomials with even constant term.
+  after: []
+- id: s2
+  title: The counterexample
+  output: The principal ideal property fails after adjoining $X$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
+  declaration: Arche.PolyInheritance.integerFailure
+  scope: Proves the integer domain and generator properties using the integer domain instance and Euclid.integers
+    with generator. Applies FormalSeries.polynomialDomain via oneVariable. Uses productDegree and evenConstant
+    for nonprincipality, Ideal.mem_span_pair and the quadratic coefficient for the multiplier claims.
+    No obstruction is assumed.
+solves: x.ring.poly.integer-failure

@@ -1,0 +1,73 @@
+id: ring.content.primitive-degree.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Two kinds of nonunit factors
+gist: Positive degrees force a smaller-degree split. A nonunit constant factor obstructs primitivity.
+body: |-
+  *The idea*
+
+  A factorisation of a nonconstant polynomial over a domain can fail to be trivial in two ways. Both degrees can be positive, or one factor can be a constant that divides every coefficient without being invertible.
+
+  *The argument*
+
+  *Step 1.* In a factorisation $f=gh$, both degrees are smaller exactly when both are positive. Since $f$ is nonconstant both factors are nonzero. Additivity [[ring.content.polynomials]] gives
+  $$\deg g+\deg h=\deg f>0.$$
+  A zero degree therefore leaves the other degree unchanged, while two positive degrees make both factors nonunits by [[ring.content.units]].
+
+  *Step 2.* An irreducible $f$ is primitive and has no degreewise split. A degreewise split would have two nonunits, contradicting [[ring.content.criteria]]. If $r$ divides every coefficient, choose a quotient for each nonzero coefficient to get $f=rh$. Since $h$ has positive degree, irreducibility forces the constant $r$ to be a unit by [[ring.content.units]].
+
+  *Step 3.* Primitivity and degreewise irreducibility imply ordinary irreducibility. A split of a degreewise irreducible polynomial [[ring.content.degreewise]] must now have a constant factor. That constant divides every coefficient and so is a unit by primitivity. Since $f$ itself has positive degree, [[ring.content.units]] rules out its being a unit. Thus every split is trivial and $f$ is irreducible by [[ring.content.criteria]]. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Add the degrees of the two nonzero factors.
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude positive-degree units and recognise constant units.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Apply the nonunit factor test in each direction.
+- atom: ring.content.degreewise
+  capability: read
+  reason: Exclude the case of two smaller factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Locate the two cases
+  output: In a factorisation $f=gh$, both degrees are smaller exactly when both are positive.
+- id: s2
+  title: Start from irreducibility
+  output: An irreducible $f$ is primitive and has no degreewise split.
+  after:
+  - s1
+- id: s3
+  title: Start from the two conditions
+  output: Primitivity and degreewise irreducibility imply ordinary irreducibility.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficient ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The polynomial is nonconstant.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.baseIff
+  scope: Both directions via smaller, constant polynomial divisibility and the description of polynomial units.
+    Mathlib primitivity means all constant divisors are units.
+proves: ring.content.primitive-degree

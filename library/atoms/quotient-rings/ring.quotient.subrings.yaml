@@ -1,0 +1,26 @@
+id: ring.quotient.subrings
+kind: statement
+cluster: quotient-rings
+status: draft
+title: Correspondence for subrings
+gist: Taking classes matches subrings containing the ideal with subrings of the quotient, preserving and
+  reflecting inclusion.
+body: |-
+  For a ring $R$ with identity and a two-sided ideal $I$, the function
+  $$A\longmapsto A/I=\{a+I:a\in A\}$$
+  is an order isomorphism from the subrings containing $I$ onto the subrings of $R/I$. Its inverse sends $X$ to $\{r\in R:r+I\in X\}$. Explicitly,
+  $$A\subseteq B\iff A/I\subseteq B/I.$$
+  Subrings contain the identity of their ambient ring.
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 26
+  last: 26
+references: []
+requires:
+- atom: ring.quotient.additive
+  capability: read
+  reason: Read the image and preimage in the ambient additive correspondence.
+- atom: ring.split.ideals
+  capability: read
+  reason: Fix the two-sided ideal that defines the cosets.

@@ -1,0 +1,43 @@
+id: x.ring.maps.product.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: Applying the product theorem
+gist: The specified tuple map is a unital ring map.
+body: |-
+  *Answer*
+
+  $F$ preserves addition, multiplication and the identity. Its value at index $i$ uses only $x_i$, so there are no conditions relating different factors.
+
+  *The argument*
+
+  *Step 1.* The given map is the product homomorphism. Each $f_i$ is unital, so [[ring.maps.product]] gives a unital map with entries $f_i(x_i)$. Those are exactly the defining entries of $F(x)$ for every tuple $x$. $\blacksquare$
+requires:
+- atom: ring.maps.product
+  capability: apply
+  reason: Identify the prescribed function by its coordinate formula.
+source:
+  path: library/evidence/map-images.md
+  original: true
+references: []
+solves: x.ring.maps.product
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Match the coordinate maps
+  output: The given map is the product homomorphism.
+hypotheses:
+- hypothesis: All the component maps preserve the operations and the identity.
+  used_in:
+  - s1
+- hypothesis: The formula for $F$ uses the corresponding component map in each coordinate.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/MapImages.lean
+  declaration: Arche.MapImages.product
+  scope: Specialize the product construction to the finite family in the question.

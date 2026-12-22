@@ -1,0 +1,83 @@
+id: ring.interpolation.crt.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Separating the polynomial remainders
+gist: Bézout coefficients isolate each prescribed remainder and coprimality forces all solutions to agree modulo
+  the product.
+body: |-
+  *The idea*
+
+  For each index $i$, multiplying all the other moduli creates a polynomial that contributes zero in every congruence except possibly the one at $i$. Each of those factors is invertible modulo $m_i$ because it is coprime to $m_i$. Their product is therefore invertible too, so a suitable multiple of it is congruent to $1$ modulo $m_i$. We can then prescribe each remainder independently.
+
+  *The argument*
+
+  *Step 1.* For every $i$ there is $e_i$ with $e_i\equiv1\pmod{m_i}$ and $e_i\equiv0\pmod{m_j}$ for $j\ne i$. Write $M_i=\prod_{j\ne i}m_j$. For each $j\ne i$ a Bézout identity expresses $1$ as a sum of multiples of $m_j$ and $m_i$. Multiplying all these identities gives
+  $$u_i M_i+v_i m_i=1$$
+  for polynomials $u_i,v_i$, because every term except the product of the $m_j$ multiples contains $m_i$. For a single modulus the empty product is $1$, so $u_i=1$ and $v_i=0$ work. Now $e_i=u_i M_i$ has all the required residues.
+
+  *Step 2.* The polynomial $p=\sum_i q_i e_i$ satisfies every congruence. At a fixed index $k$, separate the term chosen for that index. Then
+  $$p-q_k=q_k(e_k-1)+\sum_{i\ne k}q_i e_i.$$
+  Every term on the right is a multiple of $m_k$, proving the desired congruence.
+
+  *Step 3.* All solutions form a single class modulo $M=\prod_i m_i$. Subtracting the congruences for any two solutions shows that every $m_i$ divides their difference $d$. We show by induction that the product of the first $k$ moduli divides $d$. For $k=0$ the product is $1$. Suppose the product $a$ of the first $k$ moduli divides $d$ and $k<n$. Multiplying their Bézout identities with the next modulus $b=m_{k+1}$ gives $ua+vb=1$. Then
+  $$d=uad+vbd,$$
+  where $b\mid d$ makes the first term divisible by $ab$, and $a\mid d$ does the same for the second. Thus $ab\mid d$, proving the induction step. At $k=n$ this gives $M\mid d$. Conversely each $m_i$ divides $M$, so adding $Mh$ for any polynomial $h$ preserves the solution already constructed. $\blacksquare$
+source:
+  path: library/evidence/interpolation.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Expand products of polynomial sums and multiply a congruence by its target polynomial.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Convert divisibility of differences into congruences and back.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Separate each modulus
+  output: For every $i$ there is $e_i$ with $e_i\equiv1\pmod{m_i}$ and $e_i\equiv0\pmod{m_j}$ for $j\ne i$.
+  after: []
+- id: s2
+  title: Combine the remainders
+  output: The polynomial $p=\sum_i q_i e_i$ satisfies every congruence.
+  after:
+  - s1
+- id: s3
+  title: Compare two solutions
+  output: All solutions form a single class modulo $M=\prod_i m_i$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The coefficients lie in a field.
+  used_in: []
+  note: The proof uses only commutative ring operations because coprimality is stated by Bézout identities.
+- hypothesis: The moduli are pairwise coprime.
+  used_in:
+  - s1
+  - s3
+- hypothesis: There is at least one modulus.
+  used_in: []
+  note: The same proof works with no moduli. Every polynomial then solves the empty system and the empty product
+    is the unit modulus.
+lean:
+  path: lean/Arche/Lessons/Rings/Interpolation.lean
+  declaration: Arche.Interpolation.polynomialCRT
+  scope: Use IsCoprime.prod_left for coprimality of each complementary product with the omitted modulus, choose
+    Bézout coefficients and check the sum termwise. Fintype.prod_dvd_of_coprime combines all divisibilities
+    for the difference of two solutions. The companion shift proves that adding any multiple of the product
+    preserves the solution.
+proves: ring.interpolation.crt
+techniques:
+- atom: tech.bezout-idempotents
+  citation: Use polynomial Bézout coefficients to select and combine one residue at a time.
+  span:
+  - s1
+  - s2

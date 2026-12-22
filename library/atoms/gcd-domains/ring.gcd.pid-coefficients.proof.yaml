@@ -1,0 +1,75 @@
+id: ring.gcd.pid-coefficients.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Extracting a shared coefficient factor
+gist: Factoring out a common coefficient divisor leaves another combination of entries, which the gcd must
+  still divide.
+body: |-
+  *The idea*
+
+  If a common factor can be removed from all coefficients, the remaining sum is still a multiple of the gcd. Substituting that multiple back makes the gcd appear on both sides. Its nonvanishing then forces an inverse for the removed factor.
+
+  *The argument*
+
+  *Step 1.* If $s$ divides every $r_i$, then $d=su$ with $u$ a combination of entries. Choose $t_i$ with $r_i=st_i$. Distributivity gives
+  $$d=\sum_i st_ia_i=s\sum_i t_ia_i,\qquad u=\sum_i t_ia_i.$$
+  Each chosen $a_i$ belongs to the family, so $d\mid a_i$ by [[ring.gcd.extrema]]. Writing $a_i=db_i$ gives $u=d\sum_i t_i b_i$.
+
+  *Step 2.* The common divisor $s$ is a unit. Writing $u=dy$ yields
+  $$d=su=sdy=d(sy).$$
+  Since $d\ne0$, multiplication by $d$ is injective by [[ring.divisors.left]] and the domain law in [[ring.forced.domain]]. Thus $sy=1$, making $s$ a unit. By [[ring.gcd.relative]] the coefficients are relatively prime. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Every selected entry must be divisible by the given gcd.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Cancel the gcd in the equation producing an inverse.
+- atom: ring.forced.domain
+  reason: Use commutativity to extract the common factor and exclude nonzero elements killed by the gcd.
+  capability: apply
+- atom: ring.gcd.relative
+  capability: apply
+  reason: Conclude that the coefficients have only unit common divisors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Factor out a divisor
+  output: If $s$ divides every $r_i$, then $d=su$ with $u$ a combination of entries.
+- id: s2
+  title: Produce an inverse
+  output: The common divisor $s$ is a unit.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The gcd is nonzero.
+  used_in:
+  - s2
+- hypothesis: The finite combination of family entries equals the gcd.
+  used_in:
+  - s1
+- hypothesis: The family is nonempty.
+  used_in: []
+  note: The given expression already supplies its own finite list of entries.
+- hypothesis: The chosen element is a gcd of the family.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.coefficients
+  scope: Factors out any common divisor on a finite index set, permits repeated family entries and cancels
+    the given nonzero gcd.
+proves: ring.gcd.pid-coefficients

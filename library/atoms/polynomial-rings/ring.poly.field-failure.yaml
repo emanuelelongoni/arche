@@ -1,0 +1,37 @@
+id: ring.poly.field-failure
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Euclidean division can fail after adjoining a second variable
+gist: For any field F, the ring F[X] is Euclidean, whereas F[X,Y] is neither a principal ideal domain
+  nor Euclidean.
+body: Let $F$ be a field [[ring.witt.field]]. The polynomial ring [[ring.poly.degree]] $F[X]$ is a Euclidean
+  domain [[ring.euclid.norm]] with degree on nonzero polynomials as its norm. But $F[X,Y]=F[X][Y]$ is
+  an integral domain [[ring.forced.domain]] that is neither a principal ideal domain [[ring.euclid.generator]]
+  nor a Euclidean domain.
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 10
+  last: 10
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Allow division by nonzero scalar coefficients in the first variable.
+- atom: ring.poly.degree
+  capability: read
+  reason: Interpret degree in the single variable.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Ask whether any natural-valued norm permits division.
+- atom: ring.forced.domain
+  capability: read
+  reason: Preserve the domain condition in the second extension.
+- atom: ring.euclid.generator
+  capability: read
+  reason: Separate the principal ideal property from Euclidean division.
+relations:
+- relation: illuminates
+  target: ring.euclid.polynomials
+  reason: Both degree and two raised to the degree give Euclidean pairs in one variable. Only the latter norm is multiplicative.

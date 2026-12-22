@@ -1,0 +1,32 @@
+id: x.ring.gcd.coprime-ideals
+kind: problem
+cluster: gcd-domains
+status: draft
+title: Coprimality of two principal ideals
+gist: Compare the common divisors of two elements with the sum of their ideals.
+body: Let $R$ be a principal ideal domain in the sense of [[ring.euclid.generator]] and let $a,b\in R$. Prove
+  that the principal ideals $(a),(b)$ are coprime, meaning $(a)+(b)=R$, if and only if $a,b$ are relatively
+  prime in the common divisor sense of [[ring.gcd.relative]]. The ideal condition is the comaximality hypothesis
+  of [[ring.crt.product]].
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.relative
+  capability: read
+  reason: Distinguish relative primality of elements from the ideal condition.
+- atom: ring.crt.product
+  capability: read
+  reason: Interpret the sum condition for comaximal ideals.
+- atom: ring.euclid.generator
+  reason: Read the principality hypothesis when comparing comaximality and common divisors.
+  capability: read
+exercises:
+- atom: ring.gcd.pid-finite
+  capability: select
+- atom: ring.gcd.pid-bezout
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

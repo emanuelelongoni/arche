@@ -1,0 +1,88 @@
+id: ring.interpolation.unique.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Reducing a solution modulo the node polynomial
+gist: The linear congruences determine one class, and division by its degree-$n$ modulus selects the unique
+  small representative.
+body: |-
+  *The idea*
+
+  The value at each point is a remainder modulo a linear polynomial. Distinct points give coprime moduli, so the Chinese remainder theorem determines a solution up to a multiple of their product. A nonzero multiple has degree at least $n$, too large to be the difference of two candidates of degree below $n$.
+
+  *The argument*
+
+  *Step 1.* The conditions on the values are congruences with pairwise coprime moduli $m_i=x-a_i$. By [[ring.interpolation.value]], $p(a_i)=b_i$ says $p\equiv b_i\pmod{m_i}$. For $i\ne j$ the constant $a_j-a_i$ is nonzero and hence invertible in the field [[ring.witt.field]]. Thus
+  $$(a_j-a_i)^{-1}m_i-(a_j-a_i)^{-1}m_j=1,$$
+  which proves coprimality.
+
+  *Step 2.* There is a solution $p$ which is zero or has degree below $n$. By [[ring.interpolation.crt]] there is some solution $f$. The product $M=\prod_i(x-a_i)$ is monic of degree $n$ because its $n$ factors are monic and linear and degrees add by [[ring.poly.product-degree]]. In particular $M$ is nonzero, so division by $M$ in [[ring.ideals.degree-norm]] gives
+  $$f=hM+p,\qquad p=0\ \text{or}\ \deg p<n.$$
+  Each $m_i$ divides $hM$, so $p$ and $f$ have the same prescribed values.
+
+  *Step 3.* Any different solution has degree at least $n$. If another solution $r$ were zero or of degree below $n$, the difference $r-p$ would have no terms of degree $n$ or higher. But uniqueness modulo $M$ gives $M\mid(r-p)$. For a nonzero difference, [[ring.poly.product-degree]] forces
+  $$\deg(r-p)\ge\deg M=n,$$
+  a contradiction. Hence $r=p$. When all values vanish, the unique small solution is the zero polynomial. Its degree is $-\infty$ in [[ring.poly.degree]], so it also satisfies the strict bound. $\blacksquare$
+source:
+  path: library/evidence/interpolation.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Count the zero solution as having degree below every natural number.
+- atom: ring.ideals.degree-norm
+  capability: apply
+  reason: Reduce a solution modulo the monic product to obtain the required degree bound.
+- atom: ring.interpolation.value
+  capability: apply
+  reason: Convert each evaluation into a linear congruence.
+- atom: ring.interpolation.crt
+  capability: apply
+  reason: Obtain a solution and compare the difference of any two solutions.
+- atom: ring.witt.field
+  capability: apply
+  reason: Invert the difference of two distinct nodes.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: Compute the degree of the product and bound any nonzero multiple.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Separate the points
+  output: The conditions on the values are congruences with pairwise coprime moduli $m_i=x-a_i$.
+  after: []
+- id: s2
+  title: Select a representative
+  output: There is a solution $p$ which is zero or has degree below $n$.
+  after:
+  - s1
+- id: s3
+  title: Use the degree bound
+  output: Any different solution has degree at least $n$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The coefficients lie in a field.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The nodes are pairwise distinct.
+  used_in:
+  - s1
+- hypothesis: The number of nodes is positive.
+  used_in: []
+  note: With no nodes the empty product is 1. The remainder is zero and there is no nonzero polynomial of degree
+    below 0. The Lean natural degree convention needs positive n because it assigns 0 to the zero polynomial.
+lean:
+  path: lean/Arche/Lessons/Rings/Interpolation.lean
+  declaration: Arche.Interpolation.interpolate
+  scope: Obtain a congruence solution, reduce it modulo the product and exclude a nonzero difference using
+    the degree bound. The declaration minimal records the resulting bound for every distinct solution.
+proves: ring.interpolation.unique

@@ -1,0 +1,58 @@
+id: ring.characteristic.values.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Counting copies of one
+gist: Compare the sums of ones before and after reduction modulo a positive integer.
+body: |-
+  *The idea*
+
+  A sum of ones in the integers records the count itself. Passing to residues changes which counts represent zero.
+
+  *The argument*
+
+  *Step 1.* The zero ring has characteristic one. Its only element serves as both identities. Thus $1\cdot 1_R=0$ and there is no smaller positive count.
+
+  *Step 2.* For $n\ge1$ the residue ring modulo $n$ has characteristic $n$. Addition of classes in [[grp.foundations.eg-residues-under-addition]] gives
+  $$k[1]=[k]=[0]\quad\Longleftrightarrow\quad n\mid k.$$
+  The count $n$ works. Any other positive count that works is $mn$ for some $m\ge1$, so it is at least $n$.
+
+  *Step 3.* The integers have characteristic zero. For every positive $k$ we have $k1_{\mathbb Z}=k>0$. No reduction identifies this sum with zero, so the set of positive returns is empty. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic
+  capability: apply
+  reason: Read off the characteristic when the set of positive counts is empty.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: apply
+  reason: Use equality modulo n to test when a count vanishes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Zero ring
+  output: The zero ring has characteristic one.
+  after: []
+- id: s2
+  title: Residue ring
+  output: For $n\ge1$ the residue ring modulo $n$ has characteristic $n$.
+  after: []
+- id: s3
+  title: Integers
+  output: The integers have characteristic zero.
+  after: []
+hypotheses:
+- hypothesis: The modulus for the residue example is positive.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.exampleValues
+  scope: The residue modulus, zero for the integers and one for the zero ring follow from their vanishing multiples.
+proves: ring.characteristic.values

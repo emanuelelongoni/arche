@@ -2,8 +2,8 @@ id: ring.seq.shared.witness
 kind: witness
 cluster: sequence-rings
 status: draft
-body: The set A passes the closure tests and has its own identity (1, 0), but the second entry of the ambient (1, 1) prevents
-  membership.
+body: |-
+  Take F = ℝ or ℂ and A = {(t, 0) | t ∈ F} in F × F with coordinatewise operations. The set A passes the closure tests and has its own identity (1, 0), but the second entry of the ambient (1, 1) prevents membership.
 source:
   path: library/sources/R.x1.8.json
   part: shared.witness
@@ -12,19 +12,21 @@ references:
 requires:
 - atom: ring.seq.scalars
   capability: read
-  reason: Use ordinary arithmetic in either ℝ or ℂ.
+  reason: Use the nonzero scalar one to distinguish the two candidates.
 - atom: ring.seq.lines
   capability: read
-  reason: Read the coordinate formulae and the allowed pairs in A and B.
+  reason: Identify the pairs on which the witness must act.
 - atom: ring.seq.conventions
   capability: read
-  reason: Separate closure from the two possible identity demands.
+  reason: Compare the identity of the subset with the identity of the containing ring.
 - atom: ring.seq.axis.proof
   capability: apply
-  reason: Check the internal identity and the missing second position.
+  reason: Supply closure and the two identity calculations for the first axis.
 refutes: ring.seq.shared
 lean:
   path: lean/Arche/Lessons/Rings/SequenceRings.lean
   declaration: Arche.SequenceRings.own
-  scope: A satisfies RingPart and Internal while excluding the ambient identity. Same calculation
-    as the axis proof.
+  scope: A satisfies RingPart and Internal while excluding the ambient identity. Same calculation as the axis
+    proof.
+title: A unit that acts only on one axis
+gist: The first coordinate axis separates the two identity tests.

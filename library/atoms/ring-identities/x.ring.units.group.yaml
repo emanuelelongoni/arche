@@ -1,0 +1,25 @@
+id: x.ring.units.group
+kind: problem
+cluster: ring-identities
+status: draft
+title: Multiplication restricted to units
+gist: Determine whether the invertible elements form a group under the given multiplication.
+body: In a ring $R$ with identity [[ring.divisors.ring]], prove that the set $R^\times$ of units [[grp.foundations.invertible-element]]
+  is a group for the multiplication of $R$.
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Read multiplication as associative with a two-sided identity.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Specify the elements of the proposed group.
+exercises:
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

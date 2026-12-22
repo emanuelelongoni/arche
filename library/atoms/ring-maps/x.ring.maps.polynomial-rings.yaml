@@ -1,0 +1,27 @@
+id: x.ring.maps.polynomial-rings
+kind: problem
+cluster: ring-maps
+status: draft
+title: Two polynomial rings
+gist: Compare the rings of polynomials with integer and real coefficients.
+body: For the formal polynomial rings [[ring.content.polynomials]] $\mathbb Z[X]$ and $\mathbb R[X]$, prove
+  that no ring isomorphism [[ring.maps.kinds]] exists between them.
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Compare formal polynomials in one variable.
+- atom: ring.maps.kinds
+  capability: read
+  reason: Rule out a bijective unital ring map.
+exercises:
+- atom: ring.maps.units
+  capability: select
+- atom: ring.content.units
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

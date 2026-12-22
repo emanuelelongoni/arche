@@ -1,0 +1,66 @@
+id: ring.content.agreement.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Comparing two greatest divisors
+gist: All contents divide every coefficient, and a greatest common divisor differs from any content by a base
+  unit.
+body: |-
+  *The idea*
+
+  A scalar divides a polynomial exactly when it divides each coefficient, since a finite list of quotients supplies a polynomial quotient. The constant divisor test therefore lets us compare a proposed gcd against the whole content class.
+
+  *The argument*
+
+  *Step 1.* Each content is a greatest common divisor. For $b\in c(f)$ all contents are multiples of $b$ by [[ring.content.class]]. Since $b\in R$ by [[ring.content.membership]], the constant test [[ring.content.division]] gives $b\mid f$, so $b$ divides every coefficient. Conversely if $d$ divides every coefficient, the polynomial of their quotients gives $d\mid f$ by [[ring.content.polynomials]]. The same constant test gives $d\mid b$.
+
+  *Step 2.* Every greatest common divisor belongs to the content class. Choose $b\in c(f)$ using [[ring.content.class]]. If $a$ also satisfies the gcd conditions, then $b\mid a$ and $a\mid b$. Thus $a=bu$ and $b=av$. For $b=0$ we have $a=0=b$. Otherwise $b=buv$ gives $uv=1$ by cancellation in the field [[ring.forced.arithmetic]]. Hence $u$ is a base unit, so $a\in c(f)$ by [[ring.content.class]]. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.class
+  capability: apply
+  reason: Choose a representative and pass to a unit multiple.
+- atom: ring.content.membership
+  capability: apply
+  reason: Put a chosen content in the base ring.
+- atom: ring.content.division
+  capability: apply
+  reason: Pass between constant polynomial divisors and divisors of every content.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Assemble coefficient quotients into a polynomial.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Cancel a nonzero common divisor to exhibit a unit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test a representative
+  output: Each content is a greatest common divisor.
+- id: s2
+  title: Compare a proposed gcd
+  output: Every greatest common divisor belongs to the content class.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The base ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The polynomial and proposed gcd are over the base ring.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.allGCD
+  scope: Both directions via divides, C_dvd_iff_dvd_coeff and associated_of_dvd_dvd including zero. The universal
+    coefficient divisor condition is expressed as constant polynomial divisibility.
+proves: ring.content.agreement

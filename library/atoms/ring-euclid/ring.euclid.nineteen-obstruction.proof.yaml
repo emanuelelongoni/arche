@@ -1,0 +1,78 @@
+id: ring.euclid.nineteen-obstruction.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Test two dividends against a side divisor
+gist: The dividend $2$ forces a side divisor to be $\pm2$ or $\pm3$, and $\theta$ excludes all four.
+body: |-
+  *The idea*
+
+  A Euclidean norm could rank the nonunits quite differently from the quadratic norm. The list of allowed remainders for a side divisor, however, depends only on the units. Testing an integer dividend first limits the possible divisors to ordinary integers. A nonreal dividend then gives three small norms that none of those candidates can divide.
+
+  *The argument*
+
+  *Step 1.* A universal side divisor $z$ would belong to $\{2,-2,3,-3\}$. The remainder required by [[ring.euclid.side]] is zero or a unit. By [[ring.euclid.nineteen]] the only units are $\pm1$, so $2=qz+r$ gives
+  $$z\mid 2-r,\qquad 2-r\in\{1,2,3\}.$$
+  Dividing $1$ would make $z$ a unit. The other two integers are irreducible by the same result. In either factorisation $2=qz$ or $3=qz$ the cofactor $q$ must therefore be a unit by [[ring.content.criteria]], giving the four possibilities.
+
+  *Step 2.* No universal side divisor exists. Writing $\theta=qz+r$ forces $z$ to divide one of $\theta-1,\theta,\theta+1$. The formula in [[ring.euclid.nineteen]] gives
+  $$N(\theta-1)=5,\qquad N(\theta)=5,\qquad N(\theta+1)=7.$$
+  If $t=zq$, then $N(t)=N(z)N(q)$. But neither $4$ nor $9$, the two possible norms of $z$, divides $5$ or $7$.
+
+  *Step 3.* The ring is not Euclidean. Suppose a Euclidean pair [[ring.euclid.norm]] existed. The nonzero nonunits include $2$ by [[ring.euclid.nineteen]], so their natural number values have a least member. Choose $z$ attaining it. By [[ring.euclid.side-minimum]] this $z$ would be a universal side divisor. This contradicts the two dividend tests and excludes every Euclidean norm. $\blacksquare$
+source:
+  path: library/evidence/minus-nineteen.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.nineteen
+  capability: apply
+  reason: Use the two irreducibles, unit list and multiplication of norms.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Force a unit cofactor of a nonunit divisor of an irreducible.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Use division by a least nonunit and the strict remainder inequality.
+- atom: ring.euclid.side
+  capability: read
+  reason: Restrict the remainders for both test dividends to zero and the two units.
+- atom: ring.euclid.side-minimum
+  capability: apply
+  reason: Apply the minimum test to a proposed division norm, independently of the quadratic norm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: integer
+  title: Use the dividend $2$
+  output: A universal side divisor $z$ would belong to $\{2,-2,3,-3\}$.
+- id: theta
+  title: Use the dividend $\theta$
+  output: No universal side divisor exists.
+  after:
+  - integer
+- id: criterion
+  title: Exclude every norm
+  output: The ring is not Euclidean.
+  after:
+  - theta
+hypotheses:
+- hypothesis: The ring is $\mathbb Z+\mathbb Z\theta$ as specified.
+  used_in:
+  - integer
+  - theta
+  - criterion
+lean:
+  path: lean/Arche/Lessons/Rings/MinusNineteen.lean
+  declaration: Arche.Minus19.obstruction
+  scope: Tests both dividends against Division.Side. Extends the norm by zero for Division.Pair, chooses a
+    nonzero nonunit of least value and invokes Division.least to rule out every Euclidean pair.
+proves: ring.euclid.nineteen-obstruction
+techniques:
+- atom: tech.choose-an-extremal-object
+  span:
+  - criterion
+  citation: Minimise the proposed division norm among nonzero nonunits to force unit remainders.

@@ -1,0 +1,41 @@
+id: x.ring.content.reduced-names
+kind: problem
+cluster: ring-content
+status: draft
+title: Comparing polynomial fractions in lowest terms
+gist: Determine what equality of reduced polynomial fractions implies about their two pairs of entries.
+body: Let $R$ be a unique factorisation domain [[ring.content.unique]]. Let $f,g,p,q\in R[X]$ with $g,q\ne0$
+  and $f/g=p/q$ in the field of fractions of $R[X]$ [[ring.forced.pairs]]. Each pair is in lowest terms, meaning
+  that every common divisor of its numerator and denominator is a unit [[ring.content.criteria]]. This is
+  the condition of [[ring.content.reduced]], here allowed for a zero numerator too. Prove that $f$ and $p$
+  are associates [[ring.factors.associates]], and that $g$ and $q$ are associates.
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Require unique factorisation for the coefficient domain of the rational expressions.
+- atom: ring.content.criteria
+  capability: read
+  reason: Detect common nonunit divisors of numerator and denominator.
+- atom: ring.factors.associates
+  capability: read
+  reason: Compare numerators and denominators by mutual divisibility.
+- atom: ring.forced.pairs
+  capability: read
+  reason: Use cross multiplication for equality of rational expressions.
+- atom: ring.content.reduced
+  capability: read
+  reason: Recognise a relatively prime numerator and denominator for a nonzero fraction.
+exercises:
+- atom: ring.content.inheritance
+  capability: select
+- atom: ring.forced.pairs
+  capability: apply
+- atom: ring.factors.associates
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

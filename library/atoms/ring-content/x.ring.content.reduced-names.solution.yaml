@@ -1,0 +1,75 @@
+id: x.ring.content.reduced-names.solution
+kind: solution
+cluster: ring-content
+status: draft
+title: Clearing both denominators
+gist: Coprimality transfers divisibility across the cross product in both directions for each pair.
+body: |-
+  *Answer*
+
+  The two numerators are associates, and so are the two denominators. The cross product makes each numerator divide a product containing the other numerator. Its own denominator is coprime to it, so the divisibility must pass to the other numerator. The same test works for denominators.
+
+  *The argument*
+
+  *Step 1.* The equality becomes $fq=gp$ in a unique factorisation domain. The denominators are nonzero, so [[ring.forced.pairs]] gives this equation. By [[ring.content.inheritance]] the polynomial ring itself has unique factorisation. By [[ring.factors.gcd-existence]] every pair there has a gcd, so the coprime divisor law [[ring.gcd.euler]] applies. A divisor of a product that is relatively prime to one factor divides the other.
+
+  *Step 2.* The numerators are associates. Since $f\mid gp$ and $f,g$ are relatively prime, $f\mid p$. Likewise $p\mid fq$ and relative primality of $p,q$ give $p\mid f$. Mutual divisibility is association [[ring.factors.associates]].
+
+  *Step 3.* The denominators are associates as well. Use $g\mid fq$ with $g,f$ relatively prime to obtain $g\mid q$. Use $q\mid gp$ with $q,p$ relatively prime to obtain $q\mid g$. This gives the second association by [[ring.factors.associates]]. No numerator has been cancelled, so a zero numerator causes no exception. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.pairs
+  capability: apply
+  reason: Replace equality of fraction classes by the cross product.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Apply the coprime divisor law in the polynomial UFD.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Convert each pair of opposite divisibilities into association.
+- atom: ring.factors.gcd-existence
+  capability: apply
+  reason: Supply the gcd of the two scaled entries in every application.
+- atom: ring.gcd.euler
+  capability: apply
+  reason: Pass divisibility to the remaining factor.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Clear denominators
+  output: The equality becomes $fq=gp$ in a unique factorisation domain.
+- id: s2
+  title: Compare the numerators
+  output: The numerators are associates.
+  after:
+  - s1
+- id: s3
+  title: Compare the denominators
+  output: The denominators are associates as well.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficient ring is a unique factorisation domain.
+  used_in:
+  - s1
+- hypothesis: The denominators are nonzero and the fractions equal.
+  used_in:
+  - s1
+- hypothesis: Both pairs have only units as common divisors.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.Full.lowest
+  scope: FractionContent supplies every field of ContentData. Equality is expressed by the cross product. Use
+    inheritance and IsRelPrime divisibility four times, then associated_of_dvd_dvd twice. Nonzero denominators
+    are needed only to interpret the fractions.
+solves: x.ring.content.reduced-names

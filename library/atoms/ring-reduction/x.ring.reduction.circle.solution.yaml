@@ -1,0 +1,83 @@
+id: x.ring.reduction.circle.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Use one of the two linear factors of the constant term
+gist: The polynomial $X^2+Y^2-1$ is irreducible over the rationals.
+body: |-
+  *The answer*
+
+  The polynomial is irreducible in $\mathbb Q[X,Y]$. Looking at the powers of $Y$ leaves the difference of two squares as the constant term. Each of its two linear factors occurs only once, which is exactly the divisibility the test needs.
+
+  *The argument*
+
+  *Step 1.* The polynomial equals $Y^2+(X-1)(X+1)$. The product $(X-1)(X+1)$ expands to $X^2-1$. A common sign slip is to subtract this product. That would give $1$ at $X=Y=0$, whereas the original polynomial gives $-1$.
+
+  *Step 2.* The prime $P=X+1$ divides the constant term exactly once. The line $X+1$ is irreducible by [[ring.content.linear]]. Every nonzero rational is a unit in the field [[ring.witt.field]], so unique factorisation holds there and hence in $\mathbb Q[X]$ by [[ring.content.inheritance]]. Now [[ring.content.ufd]] makes $X+1$ prime. If $P^2$ divided $(X-1)P$, cancelling $P$ in the domain [[ring.content.domain]] would give $P\mid X-1$. But at $X=-1$ each multiple of $P$ vanishes by [[geo.vanish.factor]], while $X-1$ has value $-2$.
+
+  *Step 3.* The polynomial is irreducible in $\mathbb Q[X,Y]$. The coefficient of $Y$ is zero and hence divisible by $P$. The coefficient of $Y^2$ is $1$, which no prime divides [[ring.content.criteria]]. It also makes every common coefficient divisor a unit. Apply [[ring.reduction.element]] over $\mathbb Q[X]$. $\blacksquare$
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.linear
+  capability: apply
+  reason: Prove irreducibility of the degree-one divisor of the constant coefficient.
+- atom: ring.content.ufd
+  capability: apply
+  reason: Use unique factorisation to infer primality of the chosen line.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Obtain unique factorisation in the inner variable X over the rationals.
+- atom: ring.witt.field
+  capability: read
+  reason: Start with the invertibility of each nonzero rational.
+- atom: ring.content.domain
+  capability: apply
+  reason: Cancel the proposed prime from a product.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Use evaluation at the root of the linear divisor.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Exclude a prime divisor of the identity.
+- atom: ring.reduction.element
+  capability: apply
+  reason: Test the quadratic in Y over the polynomial domain in X.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: sign
+  title: Collect powers of the second variable
+  output: The polynomial equals $Y^2+(X-1)(X+1)$.
+- id: prime
+  title: Separate the two factors
+  output: The prime $P=X+1$ divides the constant term exactly once.
+  after:
+  - sign
+- id: conclude
+  title: Check the two remaining coefficients
+  output: The polynomial is irreducible in $\mathbb Q[X,Y]$.
+  after:
+  - sign
+  - prime
+hypotheses:
+- hypothesis: The given polynomial has the indicated signs and coefficients.
+  used_in:
+  - sign
+  - prime
+  - conclude
+- hypothesis: The ground field is the rationals.
+  used_in:
+  - prime
+  - conclude
+lean:
+  path: lean/Arche/Lessons/Rings/EisensteinExamples.lean
+  declaration: Arche.EisensteinElements.circle
+  scope: Checks primality by irreducible_of_degree_eq_one and Irreducible.prime. Verifies both the correct
+    expansion and the mismatch at the origin, then tests the square by evaluation and applies element.
+solves: x.ring.reduction.circle

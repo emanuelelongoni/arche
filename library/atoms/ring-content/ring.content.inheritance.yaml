@@ -2,7 +2,8 @@ id: ring.content.inheritance
 kind: statement
 cluster: ring-content
 status: draft
-body: A polynomial ring over a unique factorisation domain has unique factorisation.
+body: A polynomial ring over a unique factorisation domain has unique factorisation. Explicitly, if $D$ is
+  a commutative integral domain with unique factorisation, then $D[X]$ has the same property.
 source:
   path: library/sources/R.p151-154.polynomials.json
   part: inheritance
@@ -15,6 +16,5 @@ requires:
 - atom: ring.content.unique
   capability: read
   reason: Read the extra hypothesis and conclusion separately.
-annotations:
-  quoted:
-  - Theorem 6.2 (2). Apply the unique factorisation instances for ℤ[X] and ℚ[X].
+title: Unique factorisation in a polynomial ring
+gist: Adjoining a single indeterminate to a unique factorisation domain preserves unique factorisation.

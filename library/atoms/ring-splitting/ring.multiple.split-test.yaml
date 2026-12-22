@@ -1,0 +1,28 @@
+id: ring.multiple.split-test
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Checking separability in one splitting field
+gist: For a nonzero polynomial, simple roots in one splitting field guarantee simple roots in every extension.
+body: Let $F$ be a field [[ring.witt.field]] and $0\ne f\in F[X]$. Suppose $f$ splits [[fld.choices.splitting]]
+  over an extension $E$ [[fld.tower.extension]]. Then $f$ is separable in the sense of [[ring.multiple.simple]]
+  if and only if every root of $f$ in $E$ is simple.
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 41
+  last: 41
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Allow common divisors of polynomials to be tested over a field.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Require all the linear factors in one field.
+- atom: fld.tower.extension
+  capability: read
+  reason: Distinguish the chosen extension from all possible test fields.
+- atom: ring.multiple.simple
+  capability: read
+  reason: Compare the universal simplicity test with a single test.

@@ -1,0 +1,57 @@
+id: ring.interpolation.value.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Moving a prescribed value to zero
+gist: Subtracting the prescribed constant turns an evaluation condition into a root condition.
+body: |-
+  *The idea*
+
+  A linear factor detects a zero, whereas the required value may be nonzero. Subtracting the constant changes the desired value to zero without changing the evaluation point.
+
+  *The argument*
+
+  *Step 1.* The equality $p(a)=b$ is equivalent to $(p-b)(a)=0$. Evaluation respects subtraction and fixes constants by [[ring.poly.evaluation]], so $(p-b)(a)=p(a)-b$. This vanishes exactly for the prescribed value.
+
+  *Step 2.* The value condition is equivalent to $p\equiv b\pmod{x-a}$. For $p-b$ the factor theorem [[geo.vanish.factor]] gives
+  $$(p-b)(a)=0\quad\Longleftrightarrow\quad (x-a)\mid(p-b).$$
+  This divisibility is exactly the congruence by definition. $\blacksquare$
+source:
+  path: library/evidence/interpolation.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Subtract a constant before evaluating at the specified point.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Apply the linear factor criterion to the polynomial after subtracting the constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Subtract the target
+  output: The equality $p(a)=b$ is equivalent to $(p-b)(a)=0$.
+  after: []
+- id: s2
+  title: Apply the factor theorem
+  output: The value condition is equivalent to $p\equiv b\pmod{x-a}$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficients lie in a field.
+  used_in:
+  - s2
+- hypothesis: The point and the prescribed value belong to the coefficient field.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Interpolation.lean
+  declaration: Arche.Interpolation.value
+  scope: Apply Polynomial.dvd_iff_isRoot to the difference from a constant and evaluate the subtraction.
+proves: ring.interpolation.value

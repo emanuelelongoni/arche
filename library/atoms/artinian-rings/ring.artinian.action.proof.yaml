@@ -1,0 +1,61 @@
+id: ring.artinian.action.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Testing the zero class
+gist: Comparing a representative with zero detects the entire obstruction to a well-defined scalar action.
+body: |-
+  *The idea*
+
+  A scalar has many names in a quotient. Their differences are exactly the representatives of zero. Multiplication distributes over subtraction, so it suffices to find out what these representatives do to an arbitrary vector.
+
+  *The argument*
+
+  *Step 1.* Every $m\in M$ must kill $I$. If the action is well defined, for each $a\in I$ we have $$ma=(m+M)\cdot a=(0+M)\cdot a=0.$$ This is the condition in [[ring.artinian.annihilator]].
+
+  *Step 2.* Annihilation makes the output unique and keeps it in $I$. Suppose $M$ kills $I$. When $r+M=s+M$, the difference $r-s$ lies in $M$, hence $$ra-sa=(r-s)a=0.$$ The common value belongs to $I$ by absorption [[ring.split.ideals]]. $\blacksquare$
+requires:
+- atom: ring.artinian.annihilator
+  capability: read
+  reason: Test the zero scalar on every input.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Check that each chosen representative gives an element of the target.
+- atom: tech.check-well-definedness
+  capability: apply
+  reason: Subtract two representatives of the same scalar class.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []
+proves: ring.artinian.action
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test necessity
+  output: Every $m\in M$ must kill $I$.
+- id: s2
+  title: Compare two lifts
+  output: Annihilation makes the output unique and keeps it in $I$.
+hypotheses:
+- hypothesis: The inputs are taken from the ideal I of the ambient commutative ring with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The modulus M is an ideal.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianDimension.lean
+  declaration: Arche.ArtinianDimension.wellDefined
+  scope: Equate the two outputs for representatives differing by an element of the modulus, in both directions.
+techniques:
+- atom: tech.check-well-definedness
+  citation: Subtract two representatives of the same scalar class.
+  span:
+  - s2

@@ -1,0 +1,28 @@
+id: ring.artinian.subspaces
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Ideals as vector spaces over a residue field
+gist: When a maximal ideal kills an ideal, the residue-field subspaces are exactly the ambient ideals contained
+  in it.
+body: |-
+  Suppose $R$ is a commutative ring with identity, $M$ is maximal [[ring.maximal.definition]] and $I$ is an ideal killed by $M$ [[ring.artinian.annihilator]]. Then $I$ is a vector space [[lin.maps.vector-laws]] over $R/M$ with its usual addition and $(r+M)\cdot a=ra$. Its subspaces are precisely the ideals of $R$ contained in $I$.
+
+  The multiplying elements come from all of $R$. Testing only multipliers in $I$ can admit extra additive subgroups, as the diagonal in [[ring.chains.internal-example]] shows.
+requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: Specify the modulus producing the scalar field.
+- atom: ring.artinian.annihilator
+  capability: read
+  reason: State the compatibility between the modulus and the vectors.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read closure under scaling as stability under all residue classes.
+- atom: ring.chains.internal-example
+  capability: read
+  reason: Distinguish ideals of the smaller ring from ambient ideals inside it.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []

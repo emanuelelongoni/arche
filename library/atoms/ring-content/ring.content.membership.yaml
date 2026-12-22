@@ -1,0 +1,25 @@
+id: ring.content.membership
+kind: statement
+cluster: ring-content
+status: draft
+title: Detecting integral coefficients from content
+gist: A polynomial has all coefficients in the base exactly when all its contents lie there. Primitive polynomials
+  have this property.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]]. For $f\in K[X]$ and content as in [[ring.content.fractional]],
+  $$f\in R[X]\iff c(f)\subseteq R.$$
+  In particular every primitive $f$ lies in $R[X]$.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Test the exponents that measure membership in the base.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Compare the base and extension coefficient sets.
+- atom: ring.content.fractional
+  capability: read
+  reason: Read primitivity as containing the representative $1$.

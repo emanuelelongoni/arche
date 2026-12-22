@@ -1,0 +1,52 @@
+id: x.ring.poly.field-failure.solution
+kind: solution
+cluster: polynomial-rings
+status: draft
+title: An extra variable rules out every norm
+gist: One variable over a field gives a Euclidean domain, while two variables give a domain with a nonprincipal
+  ideal.
+body: |-
+  *Answer*
+
+  Take $R=F[X]$ over any field $F$, for example $\mathbb Q$. This is Euclidean, whereas $R[Y]=F[X,Y]$ admits no Euclidean pair.
+
+  *The argument*
+
+  *Step 1.* The two-variable example excludes every choice of norm. By [[ring.poly.field-failure]], degree supplies division on $F[X]$ and $F[X,Y]$ fails to be a principal ideal domain. The ideal $(X,Y)$ of polynomials vanishing at the origin has no single generator by [[ring.poly.origin]] with $n=2$. Any successful norm would make this very ideal principal by [[ring.euclid.generator]]. Thus changing the candidate norm cannot rescue the extension. $\blacksquare$
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 28
+  last: 28
+references: []
+requires:
+- atom: ring.poly.field-failure
+  capability: apply
+  reason: Choose the one-variable polynomial domain and its extension.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Exclude an alternative Euclidean norm through the necessary generator condition.
+- atom: ring.poly.origin
+  capability: apply
+  reason: Name the ideal that defeats any proposed norm in two variables.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The obstruction
+  output: The two-variable example excludes every choice of norm.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
+  declaration: Arche.PolyInheritance.fieldFailure
+  scope: Constructs the degree pair using productDegree and field division (EuclideanDomain.div_add_mod'
+    and degree_mod_lt). Applies oneVariable and transports origin at n = 2 via finSuccEquiv and uniqueAlgEquiv
+    before ruling out every norm by generator. No pair or obstruction is assumed.
+solves: x.ring.poly.field-failure
+hypotheses:
+- hypothesis: The chosen coefficients form a field.
+  used_in:
+  - s1

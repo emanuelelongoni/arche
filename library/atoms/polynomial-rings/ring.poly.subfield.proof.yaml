@@ -1,0 +1,88 @@
+id: ring.poly.subfield.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Separating the coefficients by a basis
+gist: Every basis coordinate of every coefficient vanishes by the identity theorem over the smaller field.
+body: |-
+  *The idea*
+
+  The coefficients may lie outside $K$, so the polynomial identity theorem over $K$ cannot yet be applied to $p$. At a point from $K^n$, every monomial value is a scalar in $K$. Taking a basis coordinate therefore commutes with forming the value, producing an ordinary polynomial test over $K$.
+
+  *The argument*
+
+  *Step 1.* Each basis direction gives a polynomial over $K$. Regard $E$ as a vector space over $K$ by multiplication [[fld.tower.degree-notation]]. Choose a basis $(b_i)$ by [[grp.order.basis-exists]]. For $p=\sum_d c_dX^d$ let $\lambda_i(c)$ be the coefficient of $b_i$ in the unique finite expansion of $c$. Adding or scaling expansions shows $\lambda_i$ is $K$-linear. Put
+  $$p_i=\sum_d\lambda_i(c_d)X^d.$$
+  Only finitely many basis vectors occur in the finitely many coefficients, even for an infinite basis.
+
+  *Step 2.* Each coordinate polynomial vanishes on $K^n$. For $a\in K^n$ the product $a^d$ belongs to $K$ by [[fld.tower.extension]]. Thus linearity and the evaluation formula [[ring.poly.function]] give
+  $$p_i(a)=\sum_d a^d\lambda_i(c_d)=\lambda_i\left(\sum_d a^dc_d\right)=\lambda_i(p(a))=0.$$
+
+  *Step 3.* The original coefficient array is zero. The infinite field $K$ is a domain by [[ring.divisors.field]]. Thus [[ring.poly.identity]] gives $p_i=0$ for every $i$. For each $d$ this says $\lambda_i(c_d)=0$ in every direction. Uniqueness of the basis expansion [[grp.order.basis-exists]] gives $c_d=0$, whence $p=0$. $\blacksquare$
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Choose a basis and recover elements from their finite coordinate arrays.
+- atom: fld.tower.degree-notation
+  capability: apply
+  reason: Use multiplication in the extension as scalar action.
+- atom: fld.tower.extension
+  capability: apply
+  reason: Keep monomial values in the subfield.
+- atom: ring.poly.function
+  capability: apply
+  reason: Expand evaluation into scalar multiples of coefficients.
+- atom: ring.poly.identity
+  capability: apply
+  reason: Conclude each coordinate polynomial over the infinite field is zero.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Use the domain property of K for the coordinate polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Take a coordinate
+  output: Each basis direction gives a polynomial over $K$.
+- id: s2
+  title: Evaluate in the smaller field
+  output: Each coordinate polynomial vanishes on $K^n$.
+  after:
+  - s1
+- id: s3
+  title: Recover each coefficient
+  output: The original coefficient array is zero.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The coefficients lie in a field extension of the test field.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The test field is infinite.
+  used_in:
+  - s3
+- hypothesis: Every tuple over the test field gives value zero.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialFunctions.lean
+  declaration: Arche.PolynomialFunctions.subfield
+  scope: Choose a basis, use componentEval on tuples from K and identity over K, then componentCoeff and uniqueness
+    for every coordinate.
+proves: ring.poly.subfield
+techniques:
+- atom: tech.work-coordinatewise
+  citation: Test each coefficient through its full family of basis coordinates.
+  span:
+  - s1
+  - s3

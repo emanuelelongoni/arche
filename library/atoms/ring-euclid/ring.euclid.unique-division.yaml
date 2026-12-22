@@ -1,0 +1,20 @@
+id: ring.euclid.unique-division
+kind: definition
+cluster: ring-euclid
+status: draft
+title: Unique division in a Euclidean pair
+gist: Unique division requires agreement of both quotient and remainder for every fixed dividend and nonzero divisor.
+body: |-
+  Let $(R,\delta)$ be a Euclidean pair [[ring.euclid.norm]]. It has **unique division** if for every $a\ne0$ and every $b$ there is exactly one pair $q,r\in R$ with
+  $$b=qa+r,\qquad r=0\ \text{or}\ \delta(r)<\delta(a).$$
+  For example, the integers with absolute value fail this test. The two representations
+  $$3=1\cdot2+1=2\cdot2+(-1)$$
+  have different quotients and different remainders. Both remainders have absolute value $1<2$, so both pairs are allowed.
+requires:
+- atom: ring.euclid.norm
+  reason: Use the bound of the given pair to decide which representations count.
+  capability: read
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []

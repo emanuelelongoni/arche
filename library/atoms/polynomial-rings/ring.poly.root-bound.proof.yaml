@@ -1,0 +1,86 @@
+id: ring.poly.root-bound.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Remove a single occurrence of a root
+gist: Dividing out $X-a$ lowers the degree by one and removes exactly one occurrence of $a$.
+body: |-
+  *The idea*
+
+  A root may recur, so deleting its name from the list of distinct roots would lose information. Removing one linear factor instead leaves every other root untouched and lets the same root reappear until its multiplicity is exhausted.
+
+  *The argument*
+
+  *Step 1.* If $a$ is a root, $f=q(X)(X-a)$ with $q\ne0$ and $\deg f=\deg q+1$. The factorisation comes from [[ring.poly.remainder]]. The quotient cannot vanish since $f\ne0$. Degrees add over a domain by [[ring.poly.product-degree]], and the factor $X-a$ has degree $1$. In particular successive extractions must stop, so every multiplicity is finite.
+
+  *Step 2.* The root multiset of $f$ is that of $q$ with one extra copy of $a$. If $(X-a)^j$ is the largest power dividing $q$, then $(X-a)^{j+1}$ divides $f$. One more copy would give $(X-a)^{j+1}\mid q$ after cancelling $X-a$ in the polynomial domain [[ring.content.domain]], contrary to maximality.
+
+  For $b\ne a$, write $q=(X-b)^m h$ with $m$ maximal. Then $h(b)\ne0$ by [[ring.poly.remainder]]. If $(X-b)^{m+1}$ divided $f$, cancelling the nonzero factor $(X-b)^m$ would give
+  $$X-b\mid h(X)(X-a).$$
+  Evaluation preserves products here because commutativity lets us write $u_iv_j b^{i+j}=(u_i b^i)(v_j b^j)$ term by term. The product at $b$ therefore has value $h(b)(b-a)\ne0$ by [[ring.forced.domain]], contradicting divisibility by $X-b$. So the multiplicity at $b$ remains $m$.
+
+  *Step 3.* The number of roots with multiplicity is at most $\deg f\le d$. Use induction on degree [[grp.order.well-founded-induction]]. A polynomial with no roots contributes zero, including any nonzero constant. Otherwise the quotient contributes at most $\deg q$ by induction, so $f$ contributes at most $\deg q+1=\deg f$. $\blacksquare$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.remainder
+  capability: apply
+  reason: Remove a root and recognise the final nonvanishing quotient.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: Decrease the degree by exactly one per extraction.
+- atom: ring.content.domain
+  capability: apply
+  reason: Cancel a nonzero polynomial factor.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Keep the product of two nonzero values nonzero.
+- atom: grp.order.well-founded-induction
+  capability: apply
+  reason: Pass the count from the smaller quotient to the original polynomial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: peel
+  title: Remove the linear factor
+  output: If $a$ is a root, $f=q(X)(X-a)$ with $q\ne0$ and $\deg f=\deg q+1$.
+- id: track
+  title: Track all multiplicities
+  output: The root multiset of $f$ is that of $q$ with one extra copy of $a$.
+  after:
+  - peel
+- id: bound
+  title: Induct on degree
+  output: The number of roots with multiplicity is at most $\deg f\le d$.
+  after:
+  - peel
+  - track
+hypotheses:
+- hypothesis: The coefficients form a commutative integral domain.
+  used_in:
+  - peel
+  - track
+- hypothesis: The polynomial is nonzero.
+  used_in:
+  - peel
+  - bound
+- hypothesis: The degree is at most $d$.
+  used_in:
+  - bound
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialRootCount.lean
+  declaration: Arche.RightDivision.bound
+  scope: Induction splits off one right factor using factor and decreases natDegree. The multiplicity comparison
+    uses the library calls roots_mul and roots_X_sub_C. Both degree bounds are included.
+proves: ring.poly.root-bound
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  span:
+  - peel
+  - bound
+  citation: Pass the root count to a quotient of smaller degree.

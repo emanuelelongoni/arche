@@ -1,0 +1,27 @@
+id: ring.seq.germs
+kind: statement
+cluster: sequence-rings
+status: draft
+title: The ring of continuous germs at zero
+gist: Agreement on some interval around zero lets continuous functions be added and multiplied as germs.
+body: |-
+  Take real functions defined and continuous on some open interval containing $0$. The interval can depend on the function. Write $f\sim g$ when they agree throughout some open interval containing $0$ in both domains. This is an equivalence relation. Its classes $[f]$ are called germs at $0$.
+
+  Use pointwise operations [[ring.divisors.functions]] on any common interval around $0$. The rules
+  $$[f]+[g]=[f+g],\qquad [f][g]=[fg],\qquad -[f]=[-f]$$
+  are well defined and give a commutative ring [[ring.commutative]] with zero $[0]$ and identity $[1]$. The value $[f](0)=f(0)$ is also well defined.
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.functions
+  capability: read
+  reason: Evaluate sums and products on a common interval.
+- atom: ring.commutative
+  capability: read
+  reason: Require commutativity of the induced multiplication.
+relations:
+- target: ring.local.germs
+  relation: illuminates
+  reason: Evaluation at zero tests invertibility of a germ.

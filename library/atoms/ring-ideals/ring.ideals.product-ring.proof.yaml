@@ -1,0 +1,76 @@
+id: ring.ideals.product-ring.proof
+kind: proof
+cluster: ring-ideals
+status: draft
+title: Separate the coordinates before recombining them
+gist: Multiplying by the two coordinate identities lets an ideal contain all pairs from its projections.
+body: |-
+  *The idea*
+
+  Every two-sided ideal is the product of its projections, and every such product is an ideal. The issue is whether coordinates that occur in different pairs may be freely recombined. Multiplication by the coordinate identities removes the unwanted partners, so addition can put the desired pair together. Addition alone does not provide these operations, as the diagonal subgroup of $\mathbb Z\times\mathbb Z$ shows.
+
+  *The argument*
+
+  *Step 1.* For an ideal $K$ its projections $I,J$ are ideals and $K\subseteq I\times J$. Let $I$ contain exactly the first coordinates occurring in $K$, and define $J$ from the second. Both contain zero. Subtracting pairs in $K$ realises the difference of any two chosen first coordinates, and likewise for second coordinates. If $(x,y)\in K$, then for each $r\in R$ the products $(r,0)(x,y)$ and $(x,y)(r,0)$ have first coordinates $rx$ and $xr$. Using $(0,s)$ gives the two absorption laws for $J$ [[ring.split.ideals]]. Every pair in $K$ belongs to the product by definition.
+
+  *Step 2.* $I\times J\subseteq K$. Choose $x\in I$ and $y\in J$. The witnesses may be different pairs $(x,s)$ and $(r,y)$ in $K$. This is precisely where we need the two identities.
+  $$(1_R,0)(x,s)=(x,0),\qquad (0,1_S)(r,y)=(0,y).$$
+  Since $K$ absorbs both products and is closed under addition, it contains their sum $(x,y)$.
+
+  *Step 3.* Any product of two such ideals is an ideal. The pair of zeros belongs and differences stay in the product. For $(x,y)\in I\times J$ and arbitrary $(r,s)$, both $(rx,sy)$ and $(xr,ys)$ belong by the two absorption laws in each factor.
+
+  *Step 4.* An additive subgroup need not be a product. The diagonal $D=\{(n,n):n\in\mathbb Z\}$ contains zero and is closed under differences. A product containing $(1,1)$ and $(0,0)$ would contain $(1,0)$. The diagonal does not. In fact $(1,0)(1,1)=(1,0)$ shows exactly which separation operation fails. $\blacksquare$
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Use left and right absorption to project and then separate coordinates.
+- atom: tech.project-onto-a-factor
+  capability: apply
+  reason: Identify the two candidate factors as the coordinate projections of the ideal.
+source:
+  path: library/evidence/matrix-ideals.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Project the ideal
+  output: For an ideal $K$ its projections $I,J$ are ideals and $K\subseteq I\times J$.
+- id: s2
+  title: Remove the unwanted partners
+  output: $I\times J\subseteq K$.
+  after:
+  - s1
+- id: s3
+  title: Check a product directly
+  output: Any product of two such ideals is an ideal.
+- id: s4
+  title: Compare a diagonal
+  output: An additive subgroup need not be a product.
+hypotheses:
+- hypothesis: K is a two-sided ideal in the forward direction.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The factors have multiplicative identities.
+  used_in:
+  - s2
+- hypothesis: I and J are two-sided ideals in the converse.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/MatrixIdeals.lean
+  declaration: Arche.MatrixIdeals.productCase
+  scope: Constructs the projection ideals, isolates two independently chosen coordinates, constructs the converse
+    product and proves the diagonal subgroup cannot be a product.
+techniques:
+- atom: tech.project-onto-a-factor
+  citation: Project the ideal and multiply by the coordinate identities to isolate each coordinate.
+  span:
+  - s1
+  - s2
+proves: ring.ideals.product-ring

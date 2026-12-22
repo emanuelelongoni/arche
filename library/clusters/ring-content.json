@@ -1,14 +1,14 @@
 {
   "id": "ring.content",
-  "scope": "Factorisation in ℤ[X] and ℚ[X]. Which constant factors matter, and where does the product of two primitive polynomials enter? That product is also treated over any unique factorisation domain.",
+  "scope": "Polynomial content over a unique factorisation domain and its fraction field, signed prime exponents, primitive parts and factorisation over the integers and rationals.",
   "anchors": [
     {
       "id": "ring.content.criteria",
-      "gist": "In an integral domain a unit has a multiplicative inverse and a divides b if b = ac for some c. A nonzero nonunit is irreducible when every factorisation has a unit factor. It is prime when dividing any product forces it to divide at least one factor."
+      "gist": "A prime divides a product only by dividing a factor. An irreducible admits only trivial factorisations."
     },
     {
       "id": "ring.content.unique",
-      "gist": "A domain has unique factorisation when every nonzero nonunit factors into irreducibles, uniquely up to reordering and multiplying factors by units."
+      "gist": "A UFD supplies an irreducible factorisation for every nonzero nonunit and determines its factors up to order and associates."
     },
     {
       "id": "ring.content.ufd",
@@ -28,50 +28,102 @@
     },
     {
       "id": "ring.content.gcd",
-      "gist": "Use the positive gcd of the coefficients of a nonzero integer polynomial as its content. A primitive polynomial has content 1. Equivalently, every integer dividing all coefficients is a unit. The primitive part is obtained by dividing out the content."
+      "gist": "The gcd of integer coefficients gives the positive factor removed to obtain a primitive polynomial."
     },
     {
       "id": "ring.content.transfer",
-      "gist": "A nonconstant primitive integer polynomial is irreducible over ℤ if and only if its image is irreducible over ℚ."
+      "gist": "For a primitive polynomial of positive degree, extending integer coefficients to the rationals preserves and reflects irreducibility."
     },
     {
       "id": "ring.content.gauss",
-      "gist": "The product of two primitive integer polynomials is primitive."
+      "gist": "Two integer polynomials of positive content $1$ have product of positive content $1$."
     },
     {
       "id": "ring.content.gauss-ufd",
-      "gist": "Over a unique factorisation domain the product of two primitive polynomials is primitive."
+      "gist": "The product of two primitive polynomials over a unique factorisation domain is primitive."
     },
     {
       "id": "x.ring.content.line",
-      "gist": "Test 6X + 9 for being a unit, irreducible and prime in ℤ[X] and ℚ[X]. Explain why checking one proposed split might leave work to do. Find its content over ℤ. Divide it out and repeat the tests on the primitive part in both rings. Can you infer irreducibility over ℤ from irreducibility over ℚ for all nonconstant integer polynomials?"
+      "gist": "Compare the unit, irreducible and prime tests for $6X+9$ and its primitive part over the integers and rationals."
     },
     {
       "id": "ring.content.naive",
-      "gist": "Every nonconstant integer polynomial that is irreducible over ℚ is irreducible over ℤ."
+      "gist": "Irreducibility over $\\mathbb Q$ need not imply irreducibility over $\\mathbb Z$."
     },
     {
       "id": "ring.content.extract",
-      "gist": "In ℤ[X], 6X + 9 = 3(2X + 3). The polynomial in brackets is primitive. The original has content 3 and is not primitive."
+      "gist": "The positive content of $6X+9$ is $3$, leaving the primitive factor $2X+3$."
     },
     {
       "id": "ring.content.linear",
-      "gist": "Every degree one polynomial in ℚ[X] is irreducible."
+      "gist": "A rational polynomial of degree $1$ admits only factorisations with a unit factor."
     },
     {
       "id": "x.ring.content.product",
       "gist": "In ℤ[X] predict the content of (6X + 9)(6X + 4). Justify the exact answer without expanding, identifying where Gauss’s lemma applies. Then expand and take the gcd of the three coefficients."
+    },
+    {
+      "id": "ring.content.exponent",
+      "gist": "The exponent of a fraction is the numerator count minus the denominator count in a prime class. At zero it is infinite."
+    },
+    {
+      "id": "ring.content.fraction",
+      "gist": "Every nonzero fraction is a base unit times distinct prime classes raised to nonzero integer powers."
+    },
+    {
+      "id": "ring.content.fraction-extrema",
+      "gist": "Primewise minima define the gcd class of a finite nonempty family of fractions. Maxima define its lcm class."
+    },
+    {
+      "id": "ring.content.fractional",
+      "gist": "The content of a polynomial is the whole class of relative gcds of its coefficients. Primitivity means this class contains $1$."
+    },
+    {
+      "id": "ring.content.homogeneity",
+      "gist": "Multiplication by any field scalar multiplies the whole content set by that scalar."
+    },
+    {
+      "id": "ring.content.membership",
+      "gist": "A polynomial has all coefficients in the base exactly when all its contents lie there. Primitive polynomials have this property."
+    },
+    {
+      "id": "ring.content.primitive-part",
+      "gist": "A scalar is a content of a nonzero polynomial exactly when removing it leaves a primitive polynomial over the base."
+    },
+    {
+      "id": "ring.content.division",
+      "gist": "A base constant divides a base polynomial if and only if it divides every content in the base ring."
+    },
+    {
+      "id": "ring.content.degreewise",
+      "gist": "A nonconstant polynomial is degreewise irreducible if it has no factorisation into two polynomials of strictly smaller degree."
+    },
+    {
+      "id": "ring.content.multiply",
+      "gist": "The contents of a product are exactly the products of contents, including when a factor is zero."
+    },
+    {
+      "id": "ring.content.shift",
+      "gist": "A factorisation of a nonzero base polynomial over the fraction field can be moved to the base without changing either degree."
+    },
+    {
+      "id": "ring.content.criterion",
+      "gist": "A nonconstant base polynomial is irreducible precisely when it is primitive and stays irreducible over the fraction field."
+    },
+    {
+      "id": "ring.content.prime-polynomial",
+      "gist": "Every irreducible polynomial over a unique factorisation domain divides a factor of any product it divides."
     }
   ],
   "inventory": {
-    "definition": 3,
-    "statement": 9,
+    "statement": 39,
     "explanation": 7,
-    "proof": 4,
-    "problem": 2,
-    "refuted-claim": 1,
-    "witness": 1,
-    "solution": 2
+    "proof": 37,
+    "problem": 4,
+    "refuted-claim": 5,
+    "definition": 9,
+    "solution": 4,
+    "witness": 5
   },
   "blueprint": "library/evidence/content.md"
 }

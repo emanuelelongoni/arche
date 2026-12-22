@@ -2,9 +2,10 @@ id: fld.indets.algebraic
 kind: definition
 cluster: indets
 status: draft
-body: An element is algebraic over a field if some nonzero one-variable polynomial over that field
-  vanishes at it. Otherwise it is transcendental. An extension is algebraic if each of its elements
-  is algebraic over the base.
+body: |-
+  An element of an extension [[fld.tower.extension]] is **algebraic** over the base field if some nonzero polynomial in one variable [[ring.content.polynomials]] over that field vanishes at it. Otherwise it is **transcendental**. An extension is algebraic if each of its elements is algebraic over the base.
+
+  For example, $\sqrt2$ is algebraic over $\mathbb Q$ because $X^2-2$ vanishes there. The zero polynomial would vanish at every element, so allowing it would erase the distinction.
 source:
   path: library/sources/F.p180-183.indets.json
   part: algebraic
@@ -17,3 +18,6 @@ requires:
   reason: Read powers, formal coefficients and the zero polynomial in one slot.
 references:
 - F.indets.coefficient
+title: Algebraic elements and extensions
+gist: An element is algebraic over a field exactly when some nonzero polynomial over that field vanishes
+  at it.

@@ -1,0 +1,23 @@
+id: ring.maps.third
+kind: statement
+cluster: ring-maps
+status: draft
+title: Third isomorphism theorem for rings
+gist: Quotienting first by a smaller ideal and then by the remaining classes of a larger ideal gives the quotient
+  by the larger ideal.
+body: |-
+  Let $I\subseteq J$ be two-sided ideals in a ring $R$ with identity. Put $J/I=\{j+I:j\in J\}$. Then $J/I$ is an ideal of $R/I$ and there is a ring isomorphism
+  $$(R/I)/(J/I)\longrightarrow R/J,\qquad (r+I)+(J/I)\longmapsto r+J.$$
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.quotient-ideal
+  capability: read
+  reason: Read the second denominator as an ideal of the first quotient.
+relations:
+- relation: illuminates
+  target: grp.homs.third-isomorphism
+  reason: The kernel computation is the additive case of the third group theorem, with multiplication inherited
+    from quotient rings.

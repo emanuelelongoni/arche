@@ -1,0 +1,58 @@
+id: ring.divisibility.field.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Using the inverse of the divisor
+gist: Multiplication by the inverse supplies the missing factor in the field.
+body: |-
+  *The idea*
+
+  Solving $ya=b$ in a group gives the candidate $y=ba^{-1}$ by [[grp.foundations.cancellation-solve-right]]. Applying the group theorem to the nonzero field elements alone would miss $b=0$. The calculation below uses only the inverse of $a$, so it also covers that case.
+
+  *The argument*
+
+  *Step 1.* The element $ba^{-1}$ solves $ya=b$. Since $a\ne0$, its inverse exists by [[ring.witt.field]]. Associativity then gives
+  $$(ba^{-1})a=b(a^{-1}a)=b\cdot1=b.$$
+
+  *Step 2.* Therefore $a\mid b$. Commutativity gives $b=a(ba^{-1})$, precisely the required form in [[ring.factors.associates]]. $\blacksquare$
+requires:
+- atom: grp.foundations.cancellation-solve-right
+  capability: read
+  reason: Find the candidate by solving the corresponding right multiplication equation in a group.
+- atom: ring.witt.field
+  capability: apply
+  reason: Use the inverse identity for the divisor alone.
+- atom: ring.factors.associates
+  capability: read
+  reason: Put the divisor first in the product representing the dividend.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []
+proves: ring.divisibility.field
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the candidate
+  output: The element $ba^{-1}$ solves $ya=b$.
+- id: s2
+  title: Read the multiple
+  output: Therefore $a\mid b$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ambient ring is a field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The divisor is nonzero.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ExactQuotients.lean
+  declaration: Arche.ExactQuotients.field
+  scope: Checks the product and divisibility for an arbitrary dividend and a nonzero divisor in a field.

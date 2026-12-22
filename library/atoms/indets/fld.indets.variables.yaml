@@ -2,9 +2,12 @@ id: fld.indets.variables
 kind: object
 cluster: indets
 status: draft
-body: Take any field k and the polynomial domain k[X,Y]. In its fraction field E = k(x, y), write
-  x, y for the images of X, Y and s = x + y. In general k(B) means the least intermediate field
-  containing B.
+title: Two independent variables and their sum
+gist: The images of the polynomial variables and their sum are elements of the same rational function field.
+body: |-
+  Take any field $k$ and the polynomial domain $k[X,Y]$. In its fraction field $E=k(x,y)$, write $x,y$ for the images of $X,Y$ and $s=x+y$. In general $k(B)$ means the least intermediate field containing $B$.
+
+  For example, $s/x=(x+y)/x$ is defined because $X$ is a nonzero polynomial. With a single variable the analogous identification is [[ring.fractions.polynomials]].
 source:
   path: library/sources/F.p180-183.indets.json
   part: variables
@@ -14,16 +17,17 @@ requires:
   reason: Read a base and intermediate fields with their common arithmetic inside E.
 - atom: fld.indets.slots
   capability: read
-  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero
-    value.
+  reason: Use simultaneous polynomial substitution and distinguish the zero polynomial from a zero value.
 - atom: ring.forced.arithmetic
   capability: apply
-  reason: Use the injective embedding of the polynomial domain in its fraction field and the expression
-    of every element as a fraction.
+  reason: Use the injective embedding of the polynomial domain in its fraction field and the expression of
+    every element as a fraction.
+- atom: ring.fractions.polynomials
+  capability: read
+  reason: Read fractions of a polynomial ring in a single variable as rational functions.
 annotations:
   quoted:
-  - The polynomial ring over a field is a domain. Use the fraction ring construction with its specified
-    embedding.
+  - The polynomial ring over a field is a domain. Use the fraction ring construction with its specified embedding.
 relations:
 - relation: contrasts-with
   target: grp.foundations.eg-polynomials-and-rational-functions

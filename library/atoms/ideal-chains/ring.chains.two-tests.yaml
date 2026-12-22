@@ -1,0 +1,22 @@
+id: ring.chains.two-tests
+kind: statement
+cluster: ideal-chains
+status: draft
+title: Detecting when a sequence of nested ideals stops changing
+gist: A sequence of pairwise comparable ideals stabilises if and only if its sums and intersections with a fixed
+  ideal both stabilise.
+body: |-
+  Let $I$ and $J_0,J_1,\ldots$ be two-sided ideals [[ring.split.ideals]] of one unital ring. Suppose that any two terms $J_j,J_k$ are comparable by inclusion. Then $(J_j)$ is eventually constant exactly when both
+  $$(J_j\cap I)_{j\ge0}\quad\text{and}\quad(J_j+I)_{j\ge0}$$
+  are eventually constant. Here sums are as in [[ring.ideals.binary-sum]]. The sequence may change direction.
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Interpret the fixed ideal and every term as two-sided ideals of the ambient ring.
+- atom: ring.ideals.binary-sum
+  capability: read
+  reason: Form the second sequence from the two summands at each index.
+source:
+  path: library/evidence/hilbert-basis.md
+  original: true
+references: []

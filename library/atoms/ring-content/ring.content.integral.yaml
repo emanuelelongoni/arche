@@ -1,0 +1,24 @@
+id: ring.content.integral
+kind: statement
+cluster: ring-content
+status: draft
+title: Which fractions lie in the base ring?
+gist: A nonzero fraction lies in the unique factorisation domain precisely when every prime exponent is nonnegative.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]]. For $x\ne0$ in $K$,
+  $$x\in R\iff v_p(x)\ge0\text{ for every prime }p\text{ of }R.$$
+  Here $R$ denotes its embedded copy and exponents are as in [[ring.content.exponent]].
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Apply divisibility by comparison of prime counts.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Identify the base with the image of the specified embedding.
+- atom: ring.content.exponent
+  capability: read
+  reason: Test the signs of the exponents.

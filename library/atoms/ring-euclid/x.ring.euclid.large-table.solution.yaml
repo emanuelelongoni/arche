@@ -1,0 +1,68 @@
+id: x.ring.euclid.large-table.solution
+kind: solution
+cluster: ring-euclid
+status: draft
+title: A last remainder of $1$
+gist: The integer inputs $20800$ and $57760857$ are relatively prime.
+body: |-
+  *The answer*
+
+  The gcd is $1$. The first division leaves a remainder almost as large as the divisor. Subtracting it once in the next division brings the pair down to much smaller numbers.
+
+  *The argument*
+
+  *Step 1.* The first zero is $f_8$ and $f_7=1$. Use $f_0=57760857$, $f_1=20800$ and nonnegative remainders as in [[ring.residues.division]]. For instance $2776\cdot20800=57740800$, leaving $20057$.
+  $$\begin{array}{c|rcl|r}
+  k&f_{k-1}&&q_k f_k&f_{k+1}\\\hline
+  1&57760857&=&2776\cdot20800&+20057\\
+  2&20800&=&1\cdot20057&+743\\
+  3&20057&=&26\cdot743&+739\\
+  4&743&=&1\cdot739&+4\\
+  5&739&=&184\cdot4&+3\\
+  6&4&=&1\cdot3&+1\\
+  7&3&=&3\cdot1&+0
+  \end{array}$$
+  Each positive remainder is smaller than the divisor.
+
+  *Step 2.* The positive gcd is $1$. For the integer Euclidean pair [[ring.euclid.absolute]], [[ring.euclid.algorithm]] makes the last nonzero entry a gcd. Any common divisor must therefore divide $1$, so the inputs are relatively prime in the sense of [[ring.coprime.lists]]. $\blacksquare$
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.absolute
+  capability: apply
+  reason: Apply the gcd conclusion of the algorithm to the integers with absolute value.
+- atom: ring.residues.division
+  capability: apply
+  reason: Choose nonnegative remainders for the seven divisions.
+- atom: ring.euclid.algorithm
+  capability: apply
+  reason: Apply the gcd conclusion to the row ending in 1.
+- atom: ring.coprime.lists
+  capability: read
+  reason: Interpret the absence of a common positive divisor larger than 1.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: divide
+  title: Record each quotient
+  output: The first zero is $f_8$ and $f_7=1$.
+- id: read
+  title: Read off common divisors
+  output: The positive gcd is $1$.
+  after:
+  - divide
+hypotheses:
+- hypothesis: The larger integer is the first dividend.
+  used_in:
+  - divide
+lean:
+  path: lean/Arche/Lessons/Rings/EuclideanTables.lean
+  declaration: Arche.Rings.EuclideanTables.large
+  scope: All seven divisions, the stopping index, the absolute value pair and greatestness are checked, including
+    the unit test on every common divisor.
+solves: x.ring.euclid.large-table

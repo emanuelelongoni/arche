@@ -1,0 +1,16 @@
+id: ring.gcd.twenty-one
+kind: statement
+cluster: gcd-domains
+status: draft
+title: A pair without either extremum above $21$
+gist: In the integers with $\sqrt{-5}$ adjoined, $21$ and $3(1+2\sqrt{-5})$ have neither gcd nor lcm.
+body: |-
+  Take $R=\{a+bt:a,b\in\mathbb Z\}\subset\mathbb C$ with $t^2=-5$. The pair $21,3(1+2t)$ has neither a gcd nor an lcm in the divisibility sense of [[ring.gcd.incompatible]].
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.incompatible
+  capability: read
+  reason: Use divisibility inside the quadratic ring for both tests.

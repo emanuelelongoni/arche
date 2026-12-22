@@ -1,0 +1,30 @@
+id: ring.gcd.pid-combination
+kind: statement
+cluster: gcd-domains
+status: draft
+title: A finite combination for any gcd
+gist: Each gcd of a nonempty family in a principal ideal domain has a finite expression with relatively prime
+  coefficients, including the zero gcd.
+body: |-
+  For a nonempty family $A$ in a principal ideal domain $R$ as in [[ring.euclid.generator]], let $d\in\gcd(A)$. With gcd as in [[ring.gcd.extrema]] and relative primality as in [[ring.gcd.relative]], there are finitely many entries $a_1,\ldots,a_n$ with $n\ge1$ and relatively prime coefficients $r_1,\ldots,r_n\in R$ such that
+  $$d=\sum_{i=1}^n r_i a_i.$$
+  The choice of entries may depend on $d$. No infinite sum in $R$ is required.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.relative
+  capability: read
+  reason: Read relative primality of the selected coefficients.
+- atom: ring.euclid.generator
+  capability: read
+  reason: Specify the ring that makes the gcd a generator.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Allow any representative of the gcd set, including zero.
+relations:
+- target: grp.foundations.subgroups-of-z.proof-gcd-of-the-members
+  reason: For an additive subgroup of the integers the finite combination argument can instead start with the
+    gcd of finitely many members.
+  relation: illuminates

@@ -1,0 +1,26 @@
+id: ring.euclid.unit-field
+kind: statement
+cluster: ring-euclid
+status: draft
+title: The coefficient field of unique division
+gist: When division is unique, the units and zero form a field under the original operations.
+body: Let $(R,\delta)$ be a Euclidean pair of [[ring.euclid.norm]] with unique division as in [[ring.euclid.unique-division]].
+  Then $U_0=R^\times\cup\{0\}$ from [[ring.euclid.side]] is a field in the sense of [[ring.witt.field]] under the
+  operations of $R$.
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Use the division property for the specified norm.
+- atom: ring.euclid.unique-division
+  capability: read
+  reason: Impose uniqueness in the given pair.
+- atom: ring.euclid.side
+  capability: read
+  reason: Use the union of the units with zero.
+- atom: ring.witt.field
+  capability: read
+  reason: Require inverses for all nonzero members of the subring.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []

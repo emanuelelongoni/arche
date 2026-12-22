@@ -1,0 +1,22 @@
+id: ring.maps.subring-sum
+kind: statement
+cluster: ring-maps
+status: draft
+title: Adding a subring and an ideal
+gist: The sum of a unital subring and a two-sided ideal is a subring, and is an ideal exactly when it fills
+  the ring.
+body: |-
+  Let $R$ be a ring with identity, $S$ a subring containing $1_R$ and $I$ a two-sided ideal of $R$. Then
+  $$S+I=\{s+i:s\in S,\ i\in I\}$$
+  is a subring of $R$ containing $1_R$. It is a two-sided ideal of $R$ if and only if $S+I=R$.
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.roman
+  capability: read
+  reason: Use the convention that a subring retains the ambient identity.
+- atom: ring.split.ideals
+  capability: read
+  reason: Distinguish multiplication inside a subring from absorption by an ideal.

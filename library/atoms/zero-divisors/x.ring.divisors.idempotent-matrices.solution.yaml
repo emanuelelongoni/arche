@@ -1,0 +1,85 @@
+id: x.ring.divisors.idempotent-matrices.solution
+kind: solution
+cluster: zero-divisors
+status: draft
+title: Classifying idempotents by their entries
+gist: The off-diagonal equations determine when the diagonal entries must add to one.
+body: |-
+  *The answer*
+
+  The real two-by-two idempotents are the zero matrix, the identity and all matrices of trace one and determinant zero. Equivalently, besides $0$ and $I$ we get the following list.
+  $$\begin{pmatrix}1-d&d(1-d)/c\\c&d\end{pmatrix}\quad(c\ne0,\ d\in\mathbb R),$$
+  $$\begin{pmatrix}1&b\\0&0\end{pmatrix},\qquad \begin{pmatrix}0&b\\0&1\end{pmatrix}\quad(b\in\mathbb R).$$
+
+  *The argument*
+
+  *Step 1.* Idempotence is equivalent to four scalar equations. Write $A=\begin{pmatrix}a&b\\c&d\end{pmatrix}$. Before dividing by any entry, compute
+  $$A^2=\begin{pmatrix}a^2+bc&b(a+d)\\c(a+d)&d^2+bc\end{pmatrix}.$$
+  Comparing with $A$ gives two pairs of equations.
+  $$a^2+bc=a,\qquad d^2+bc=d,$$
+  $$b(a+d-1)=0,\qquad c(a+d-1)=0.$$
+  The shared factor in the second pair suggests splitting according to the trace $a+d$.
+
+  *Step 2.* When $a+d\ne1$, the only possibilities are $0$ and $I$. Indeed the shared factor is nonzero, so $b=c=0$ by [[ring.divisors.field]]. Now the diagonal equations become
+  $$a(a-1)=0,\qquad d(d-1)=0.$$
+  Each diagonal entry must be zero or one. Mixed choices have sum one, so only two equal entries remain. Both resulting matrices square to themselves.
+
+  *Step 3.* For $a+d=1$ the sole remaining condition is $ad=bc$. Both off-diagonal equations hold automatically. The diagonal equations ask that
+  $$bc=a(1-a)=ad=d(1-d).$$
+  Conversely, if $bc=ad$ and $a+d=1$, these equalities give both diagonal equations. Thus determinant zero is necessary and sufficient in this case.
+
+  *Step 4.* The trace-one locus has one parametrisation for $c\ne0$ and two families for $c=0$. Substitute $a=1-d$ into $bc=ad$. When $c\ne0$ we can divide to find $b=d(1-d)/c$. When $c=0$ the equation instead reduces to $ad=0$. One diagonal entry must vanish and the other must be one. No condition on $b$ remains, giving both upper triangular families in the answer. $\blacksquare$
+source:
+  path: library/evidence/ring-nilpotents.md
+  original: true
+references: []
+requires:
+- atom: ring.split.notation
+  capability: apply
+  reason: Use the fixed-point equation for squaring as the classification test.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Compute the four entries of the square in the given coordinate order.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Split the diagonal equations into real factors and use the zero-product law again when c vanishes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: square
+  title: Compare entries
+  output: Idempotence is equivalent to four scalar equations.
+- id: trace
+  title: Separate the scalar cases
+  output: When $a+d\ne1$, the only possibilities are $0$ and $I$.
+  after:
+  - square
+- id: det
+  title: Check necessity and sufficiency
+  output: For $a+d=1$ the sole remaining condition is $ad=bc$.
+  after:
+  - square
+- id: families
+  title: Solve without losing a branch
+  output: The trace-one locus has one parametrisation for $c\ne0$ and two families for $c=0$.
+  after:
+  - det
+hypotheses:
+- hypothesis: The matrix has size two over the real field.
+  used_in:
+  - square
+  - trace
+  - det
+  - families
+- hypothesis: The equation to solve is idempotence.
+  used_in:
+  - square
+lean:
+  path: lean/Arche/Lessons/Rings/Nilpotents.lean
+  declaration: Arche.Nilpotents.two
+  scope: The matrix equivalence follows by entry comparison and a trace split. Arche.Nilpotents.parameters
+    gives both directions of the c split.
+solves: x.ring.divisors.idempotent-matrices

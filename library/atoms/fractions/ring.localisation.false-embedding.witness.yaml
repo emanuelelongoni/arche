@@ -1,0 +1,47 @@
+id: ring.localisation.false-embedding.witness
+kind: witness
+cluster: fractions
+status: draft
+title: A permitted multiplier that kills everything
+gist: The integers with denominators $0,1$ give equal images for $0$ and $1$.
+body: |-
+  *The idea*
+
+  The condition excludes a nonzero annihilator but places no restriction on zero itself. Adjoining zero to the singleton denominator set therefore tests the proposed criterion.
+
+  *The argument*
+
+  *Step 1.* The set $M=\{0,1\}$ in $\mathbb Z$ is multiplicative and contains no zero divisor. It contains the identity, and multiplying any two members gives $0$ or $1$. Zero is excluded by [[ring.divisors.roman]], and $1$ annihilates no nonzero integer.
+
+  *Step 2.* The localisation map fails to be injective. By [[ring.localisation.collapse]] the target is zero. In particular $0/1=1/1$ there, although $0\ne1$ in the integers. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: apply
+  reason: Check the two elements against the nonzero convention.
+- atom: ring.localisation.collapse
+  capability: apply
+  reason: Deduce collapse and hence the collision of the two integer inputs.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: set
+  title: Specify the ring and denominators
+  output: The set $M=\{0,1\}$ in $\mathbb Z$ is multiplicative and contains no zero divisor.
+- id: collision
+  title: Compare two images
+  output: The localisation map fails to be injective.
+  after:
+  - set
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationTests.lean
+  declaration: Arche.Rings.LocalisationTests.counterexample
+  scope: extreme lists $0,1$ in the integers. collapse gives a subsingleton target and equal outputs at distinct
+    inputs.
+refutes: ring.localisation.false-embedding

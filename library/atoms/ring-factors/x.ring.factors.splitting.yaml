@@ -1,0 +1,34 @@
+id: x.ring.factors.splitting
+kind: problem
+cluster: ring-factors
+status: draft
+title: Can successive splittings continue forever?
+gist: Bound the number of replacements by two nonunits in any successive factorisation of a nonzero nonunit.
+body: Let $a$ be a nonzero nonunit [[ring.content.criteria]] in a unique factorisation domain [[ring.content.unique]].
+  Start with the single entry $a$. Whenever an entry $r$ is not irreducible, replace it by two nonunits $s,t$
+  with $r=st$. Prove that every choice of such splittings stops at an irreducible factorisation [[ring.factors.decomposition]].
+  Give a bound on the number of replacements in terms of the number $n$ of factors in a fixed irreducible factorisation
+  of $a$.
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Interpret the prescribed length from a fixed factorisation.
+- atom: ring.content.criteria
+  capability: read
+  reason: Recognise the condition permitting a split.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Read the required endpoint as a nonempty irreducible product.
+exercises:
+- atom: ring.content.unique
+  capability: apply
+- atom: ring.factors.decomposition
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

@@ -1,0 +1,27 @@
+id: ring.multiple.characteristic-zero
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Separability in characteristic zero
+gist: Every irreducible polynomial over a field of characteristic zero is separable.
+body: Let $f\in F[X]$ be irreducible [[ring.content.criteria]] over a field [[ring.witt.field]] $F$. If
+  $F$ has characteristic $0$ [[ring.characteristic]], then $f$ is separable [[ring.multiple.simple]].
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 7
+  last: 7
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Exclude constants and products with repeated factors.
+- atom: ring.characteristic
+  capability: read
+  reason: Specify when all positive integers remain nonzero in the coefficient field.
+- atom: ring.multiple.simple
+  capability: read
+  reason: Describe the simplicity conclusion for every root in characteristic zero.
+- atom: ring.witt.field
+  capability: read
+  reason: Require a field in which no positive integer vanishes.

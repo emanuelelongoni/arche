@@ -1,0 +1,53 @@
+id: ring.factors.stable.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Two properties of the same ideal
+gist: Both element tests can be read on a single ideal, independently of its chosen generator.
+body: |-
+  *The idea*
+
+  Factoring a new generator may produce different expressions. The ideal stays fixed, so its nonvanishing, product test and position among principal ideals do not change.
+
+  *The argument*
+
+  *Step 1.* Associates $a,b$ are prime simultaneously. By [[ring.factors.prime-ideal]] the test asks whether the common ideal $(a)=(b)$ is a nonzero prime ideal.
+
+  *Step 2.* Associates $a,b$ are irreducible simultaneously. By [[ring.factors.maximal-principal]] the test asks whether the same ideal is nonzero, proper and maximal among proper principal ideals. Equality preserves all three conditions. $\blacksquare$
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.prime-ideal
+  capability: apply
+  reason: Test primality on the common ideal.
+- atom: ring.factors.maximal-principal
+  capability: apply
+  reason: Test maximality among principal ideals on the common ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Transfer primality
+  output: Associates $a,b$ are prime simultaneously.
+- id: s2
+  title: Transfer irreducibility
+  output: Associates $a,b$ are irreducible simultaneously.
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The two principal ideals coincide.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalTests.lean
+  declaration: Arche.PrincipalTests.stable
+  scope: Rewrite both tests as statements about ideals and substitute their equality.
+proves: ring.factors.stable

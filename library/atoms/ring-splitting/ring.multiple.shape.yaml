@@ -1,0 +1,29 @@
+id: ring.multiple.shape
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Shape of an inseparable irreducible polynomial
+gist: In characteristic $p$, an irreducible polynomial is inseparable exactly when it is a polynomial
+  in $X^{p^d}$ for some $d>0$.
+body: Let $F$ be a field [[ring.witt.field]] of prime characteristic $p$ [[ring.characteristic]]. Let
+  $f\in F[X]$ be irreducible [[ring.content.criteria]]. Then $f$ is inseparable, meaning it fails [[ring.multiple.simple]],
+  if and only if there are an integer $d>0$ and $g\in F[X]$ with $$f(X)=g(X^{p^d}).$$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 38
+  last: 38
+references: []
+requires:
+- atom: ring.characteristic
+  capability: read
+  reason: Fix the prime whose powers occur in the substitution.
+- atom: ring.content.criteria
+  capability: read
+  reason: Exclude reducible powers that could have repeated roots for other reasons.
+- atom: ring.multiple.simple
+  capability: read
+  reason: Negate simplicity in all extensions to define inseparability.
+- atom: ring.witt.field
+  capability: read
+  reason: Test inseparability of an irreducible over its original field.

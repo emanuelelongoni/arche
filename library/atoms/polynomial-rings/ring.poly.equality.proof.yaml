@@ -1,0 +1,52 @@
+id: ring.poly.equality.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Matching the coefficient arrays
+gist: Substitution uses exactly the same ordered terms when all coefficients agree.
+body: |-
+  *The idea*
+
+  A point supplies the powers in each term. The only other input to the value is the list of coefficients, so preserving that list preserves the whole sum.
+
+  *The argument*
+
+  *Step 1.* Equal arrays give equal sums at each point. For each exponent $d$, formal equality gives $c_d(p)=c_d(q)$. The evaluation rule [[ring.poly.function]] therefore uses identical terms
+  $$c_d(p)a_1^{d_1}\cdots a_n^{d_n}=c_d(q)a_1^{d_1}\cdots a_n^{d_n}.$$
+  Their finite sums agree. This includes the case of one variable.
+
+  *Step 2.* Zero coefficients give the zero function. In [[ring.poly.function]] only nonzero coefficients need be summed. The zero polynomial has none, so its value is the empty sum $0$ at every point, also on the line. $\blacksquare$
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.function
+  capability: apply
+  reason: Use the same ordered evaluation for both arrays and the empty sum for zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Keep the order of factors
+  output: Equal arrays give equal sums at each point.
+- id: s2
+  title: Evaluate the empty sum
+  output: Zero coefficients give the zero function.
+hypotheses:
+- hypothesis: The ordered evaluation is over a ring.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The two formal polynomials are equal.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialFunctions.lean
+  declaration: Arche.PolynomialFunctions.equality
+  scope: Congruence and the empty sum for ordered finitely supported arrays and separately for Polynomial.eval
+    via single.
+proves: ring.poly.equality

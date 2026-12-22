@@ -1,0 +1,85 @@
+id: ring.nilradical.sum.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+title: Prime avoidance or a finite inverse
+gist: A unit remains invertible after a commuting nilpotent is added.
+body: |-
+  *The idea*
+
+  In a commutative ring $R$ with identity, no prime can tell a unit $u$ and its sum with a nilpotent $r$ apart by membership, because it contains $r$. In an arbitrary ring, commutation lets us pull out $u$ and reduce the problem to inverting the identity plus a nilpotent.
+
+  *The argument*
+
+  *Step 1.* In the commutative case $u+r$ is a unit. Otherwise $(u+r)$ would be proper, since $1=s(u+r)$ would give an inverse. By [[ring.spec.separation]] for $X=\{1\}$ some prime $P$ would contain $(u+r)$. But $r\in P$ by [[ring.spec.powers]], so
+  $$u=(u+r)-r\in P,\qquad 1=u^{-1}u\in P,$$
+  contradicting properness.
+
+  *Step 2.* If $ur=ru$, then $a=-ru^{-1}$ is nilpotent. In an arbitrary unital ring multiply $ur=ru$ on both sides by $u^{-1}$ to see $ru^{-1}=u^{-1}r$. Thus for $n\ge1$ with $r^n=0$ we have
+  $$a^n=(-1)^nr^n(u^{-1})^n=0.$$
+
+  *Step 3.* The sum is a product of units. Indeed $u+r=(1-a)u$. By [[ring.divisors.geometric-inverse]] the first factor has two-sided inverse
+  $$1+a+\cdots+a^{n-1}=\sum_{i=0}^{n-1}a^i.$$
+  So both factors are invertible, giving the conclusion for a commuting pair. $\blacksquare$
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 30
+  last: 30
+references: []
+requires:
+- atom: ring.spec.separation
+  capability: apply
+  reason: Put a hypothetical nonunit in a prime by excluding the identity.
+- atom: ring.spec.powers
+  capability: apply
+  reason: Place the nilpotent in the prime containing the sum.
+- atom: ring.divisors.geometric-inverse
+  capability: apply
+  reason: Invert the normalized factor by its finite geometric sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exclude a prime obstruction
+  output: In the commutative case $u+r$ is a unit.
+  after: []
+- id: s2
+  title: Move the inverse past the nilpotent
+  output: If $ur=ru$, then $a=-ru^{-1}$ is nilpotent.
+  after: []
+- id: s3
+  title: Factor the sum
+  output: The sum is a product of units.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Radicals.lean
+  declaration: Arche.Radicals.unitAnswers
+  scope: unitSum uses separate with the trivial submonoid, and commuteSum constructs a two-sided inverse
+    using mul_neg_geom_sum and geom_sum_mul_neg.
+proves: ring.nilradical.sum
+hypotheses:
+- hypothesis: The ring has an identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The ring is commutative in the first argument.
+  used_in:
+  - s1
+- hypothesis: $u$ is a unit.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $r$ is nilpotent.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $ur=ru$ in the second argument.
+  used_in:
+  - s2

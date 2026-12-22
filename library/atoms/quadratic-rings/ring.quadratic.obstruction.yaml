@@ -1,0 +1,23 @@
+id: ring.quadratic.obstruction
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: An obstruction to quadratic division
+gist: For $n\ge3$ the squared modulus cannot give a smaller remainder on dividing $1+i\sqrt n$ by $2$.
+body: |-
+  Let $n\ge3$ be an integer and $u=i\sqrt n$. In $R_n=\mathbb Z+\mathbb Zu$ put $N(a+bu)=a^2+nb^2$. For every $q\in R_n$ the remainder $r=1+u-2q$ is nonzero and
+  $$N(r)\ge1+n\ge4=N(2).$$
+  Thus the division property of [[ring.euclid.norm]] fails for $N$. This does not decide whether some different norm permits division.
+source:
+  path: library/evidence/quadratic-norm.md
+  original: true
+  first: 18
+  last: 18
+references: []
+requires:
+- atom: ring.quadratic.norm
+  capability: read
+  reason: Fix the weighted norm and its integer coordinates.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Specify which division property the chosen dividend tests.

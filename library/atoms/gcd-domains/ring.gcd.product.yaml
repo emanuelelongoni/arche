@@ -1,0 +1,27 @@
+id: ring.gcd.product
+kind: statement
+cluster: gcd-domains
+status: draft
+title: The product of a gcd and an lcm
+gist: Any gcd times any lcm is associated to the product of the two inputs.
+body: Let $R$ be an integral domain in the sense of [[ring.forced.domain]]. Write $u\sim v$ when each divides
+  the other, as in [[ring.factors.associates]]. Use the gcd and lcm tests of [[ring.gcd.extrema]]. Suppose
+  $d$ is a gcd and $m$ is an lcm of $a,b\in R$. Then $md\sim ab$, including when either input is zero.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Use divisibility in a domain with the zero pair included.
+- atom: ring.factors.associates
+  capability: read
+  reason: Compare arbitrary representatives without fixing unit factors.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Interpret d and m as arbitrary representatives of their two extrema sets.
+relations:
+- relation: illuminates
+  target: grp.homs.eg-gcd-and-lcm
+  reason: The subgroup calculation gives literal equality for positive representatives in the integers.

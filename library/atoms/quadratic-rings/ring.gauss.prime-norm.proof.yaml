@@ -1,0 +1,63 @@
+id: ring.gauss.prime-norm.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Read the factors in the norm
+gist: Multiplicativity turns a proposed factorisation into a factorisation of a positive prime.
+body: |-
+  *The idea*
+
+  A nonzero factor has positive integral norm. The only possible way to split a prime norm is therefore to introduce a factor of norm $1$, which gives a unit in the Gaussian ring.
+
+  *The argument*
+
+  *Step 1.* $z$ is nonzero and is not a unit. The norm is greater than $1$. Zero has norm zero and the units have norm $1$ by [[ring.gauss.language]].
+
+  *Step 2.* Every factorisation has a unit factor. If $z=ab$, [[ring.residues.gaussian-norm]] gives $N(z)=N(a)N(b)$. Both norms are positive because both factors are nonzero. By [[ring.divisibility.positive-factors]] one equals $1$. Thus $z$ is irreducible by [[ring.content.criteria]]. The Gaussian integers have unique factorisation by [[ring.quadratic.gaussian-unique]], so [[ring.content.ufd]] makes $z$ prime. $\blacksquare$
+requires:
+- atom: ring.content.ufd
+  capability: apply
+  reason: Conclude primality once a prime norm has forced irreducibility.
+- atom: ring.quadratic.gaussian-unique
+  capability: apply
+  reason: Place the norm argument in a domain where the irreducible element it produces is prime.
+- atom: ring.gauss.language
+  capability: apply
+  reason: Recognise the elements of norm one.
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Factor the norm of the given product.
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: Force one positive norm to be one.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Use the unit factor criterion for irreducibility.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []
+proves: ring.gauss.prime-norm
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exclude trivial elements
+  output: $z$ is nonzero and is not a unit.
+- id: s2
+  title: Test a product
+  output: Every factorisation has a unit factor, so $z$ is irreducible and hence prime.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The norm is prime.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussianSplitting.lean
+  declaration: Arche.Gauss.normPrime
+  scope: Convert prime natural norm to irreducibility, then apply Irreducible.prime with QuadraticNorm.unique.

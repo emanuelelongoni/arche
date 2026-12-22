@@ -1,0 +1,32 @@
+id: ring.divisibility.false-zero.witness
+kind: witness
+cluster: ring-divisibility
+status: draft
+title: Two divisors of zero and six
+gist: A zero product makes the complementary factor independent of the divisor.
+body: |-
+  *Step 1.* Both 1 and 2 divide 0 and 6. Each divides zero, and 6 is both 1 times 6 and 2 times 3.
+
+  *Step 2.* The two images agree. Dividing the product 0 by either nonzero divisor gives 0, although 1 and 2 are distinct. $\blacksquare$
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.quotient
+  capability: apply
+  reason: Evaluate the exact quotients of zero by 1 and 2.
+refutes: ring.divisibility.false-zero
+steps:
+- id: divisors
+  title: Two inputs
+  output: 1 and 2 are common divisors.
+- id: images
+  title: Equal outputs
+  output: Both images are zero.
+  after:
+  - divisors
+lean:
+  path: lean/Arche/Lessons/Rings/IntegerDivisibility.lean
+  declaration: Arche.IntegerDivisibility.zeroFailure
+  scope: Failure of injectivity for 0 and 6 using 1 and 2.

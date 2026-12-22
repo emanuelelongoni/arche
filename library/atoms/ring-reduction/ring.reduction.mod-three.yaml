@@ -1,0 +1,28 @@
+id: ring.reduction.mod-three
+kind: statement
+cluster: ring-reduction
+status: draft
+title: An integer cubic tested modulo $3$
+gist: $X^3+6X^2+5X+1$ is irreducible over the integers and rationals because its reduction has no root modulo
+  $3$.
+body: The polynomial $f=X^3+6X^2+5X+1$ is irreducible [[ring.content.criteria]] in $\mathbb Z[X]$ and $\mathbb
+  Q[X]$ [[ring.forced.rationals]]. Its reduction [[ring.forced.reduction]] in $\mathbb F_3[X]$ takes the value
+  $1$ at every input and is irreducible there.
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Specify the three factorisation claims.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Identify the field containing the original coefficients.
+- atom: ring.forced.reduction
+  capability: read
+  reason: Compute the three residues of the cubic.
+relations:
+- target: x.ring.reduction.ternary-cubic
+  reason: Here a reduction supplies another cubic without roots over the three-element field.
+  relation: illuminates

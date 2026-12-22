@@ -2,8 +2,11 @@ id: ring.euclid.generator
 kind: statement
 cluster: ring-euclid
 status: draft
+title: An element of least norm generates the ideal
+gist: In a Euclidean pair a least-norm nonzero element generates each nonzero ideal, and $0$ generates the
+  zero ideal.
 body: |-
-  **An element of least norm generates the ideal.** Let $(R, \delta)$ be a Euclidean pair and let $I$ be an ideal of $R$. For $a \in R$ write $(a) = \lbrace qa : q \in R \rbrace$.
+  Let $(R, \delta)$ be a Euclidean pair [[ring.euclid.norm]] and let $I$ be an ideal of $R$ [[ring.split.ideals]]. For $a \in R$ write $(a) = \lbrace qa : q \in R \rbrace$ as in [[ring.factors.associates]].
 
   1. If $I \ne \lbrace 0 \rbrace$, then $I$ contains a nonzero element $a$ of least norm, that is, with $\delta(a) \le \delta(b)$ for every nonzero $b \in I$. Every such element generates the ideal: $I = (a)$.
 
@@ -29,4 +32,11 @@ requires:
 relations:
 - relation: generalises
   target: ring.chains.integers
-  reason: The integers with the absolute value form a Euclidean pair, as step 1 of ring.euclid.false-any-norm.witness checks. For this pair the conclusion is that every ideal of ℤ has a single generator.
+  reason: Absolute value makes the integers a Euclidean pair. Minimising it gives an integer generator up to
+    sign.
+- target: ring.ideals.polynomial-pid
+  reason: Apply the minimum principle with degree and normalise the leading coefficient.
+  relation: illuminates
+- target: ring.euclid.false-any-norm.witness
+  reason: The absolute value calculation verifies both Euclidean pair axioms for the integers.
+  relation: illuminates

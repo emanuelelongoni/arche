@@ -1,0 +1,66 @@
+id: ring.nilradical.ideal.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+title: A direct binomial proof
+gist: The nilpotents of a commutative ring form an ideal by the binomial formula alone.
+body: |-
+  *The idea*
+
+  In a commutative ring $R$ with identity, suppose two nilpotents [[ring.spec.nil]] $x$ and $y$ vanish at exponents $p,q\ge1$. Mixed terms in powers of a linear combination may survive longer than either pure power. Once the total degree reaches twice the larger bound, there is no room for both exponents to stay below that bound.
+
+  *The argument*
+
+  *Step 1.* Every combination $ax+by$ with $a,b\in R$ is nilpotent. For $n=\max(p,q)$ both $x^n$ and $y^n$ vanish, since each contains a vanishing power as a factor. Commutativity allows the expansion
+  $$(ax+by)^{2n}=\sum_{i=0}^{2n}\binom{2n}{i}a^ib^{2n-i}x^iy^{2n-i}.$$
+  If $i\ge n$ then $x^i=0$. Otherwise $2n-i>n$, making $y^{2n-i}=0$. Thus the displayed power vanishes.
+
+  *Step 2.* The set of nilpotents is an ideal. It contains zero because $0^1=0$. Taking $a=1$, $b=-1$ gives differences and taking $b=0$ gives all scalar multiples. In a commutative ring these checks supply both absorption laws [[ring.split.ideals]]. $\blacksquare$
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 32
+  last: 32
+references: []
+requires:
+- atom: ring.spec.nil
+  capability: read
+  reason: Choose a power bound for each of the two elements.
+- atom: ring.split.ideals
+  capability: read
+  reason: Recognise the ideal operations among the combinations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Kill every term
+  output: Every combination $ax+by$ with $a,b\in R$ is nilpotent.
+  after: []
+- id: s2
+  title: Specialise the coefficients
+  output: The set of nilpotents is an ideal.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/Radicals.lean
+  declaration: Arche.Radicals.nilIdeal
+  scope: combinations expands using add_pow with top 2*n and mul_pow, splitting at the larger of the exponents.
+    nilIdeal constructs the ideal from these combinations.
+proves: ring.nilradical.ideal
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring has an identity.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.expand-a-power-of-a-sum-of-commuting-nilpotents
+  citation: The large total degree forces a vanishing factor.
+  span:
+  - s1

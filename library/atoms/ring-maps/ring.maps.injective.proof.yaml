@@ -1,0 +1,60 @@
+id: ring.maps.injective.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: The difference of two inputs
+gist: Two inputs map to the same value precisely when their difference maps to zero.
+body: |-
+  *The idea*
+
+  Injectivity compares pairs, whereas the kernel tests one input at a time. Subtracting two elements packages their possible collision into the single element whose image we need to test. This is the additive form of [[grp.homs.injective-iff-trivial-kernel]].
+
+  *The argument*
+
+  *Step 1.* If $f$ is injective, then $\ker f=\{0_R\}$. Since $f(0_R)=0_S$ by [[ring.forced.map]], zero belongs to the kernel [[ring.forced.kernel]]. Any other member $r$ satisfies $f(r)=0_S=f(0_R)$, which by injectivity forces $r=0_R$.
+
+  *Step 2.* If $\ker f=\{0_R\}$, then $f$ is injective. Given $f(r)=f(s)$, the difference rule in [[ring.forced.map]] gives
+  $$f(r-s)=f(r)-f(s)=0_S.$$
+  Hence $r-s$ lies in the kernel, so $r-s=0_R$. This gives $r=s$, which is injectivity [[ring.divisors.injective]]. $\blacksquare$
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: read
+  reason: Recognise the comparison on the additive groups.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: Use the zero fibre in both directions.
+- atom: ring.forced.map
+  capability: apply
+  reason: Carry zero and differences to their images.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Conclude from equality of any two inputs sharing an image.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The fibre of zero
+  output: If $f$ is injective, then $\ker f=\{0_R\}$.
+  after: []
+- id: s2
+  title: Every fibre
+  output: If $\ker f=\{0_R\}$, then $f$ is injective.
+  after: []
+hypotheses:
+- hypothesis: The map is a ring homomorphism, used only through its additive laws.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RingMapTests.lean
+  declaration: Arche.RingMapTests.injective
+  scope: Proves the set equality in one direction by comparing with zero, and injectivity in the other by subtracting
+    inputs.
+proves: ring.maps.injective

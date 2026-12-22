@@ -1,0 +1,88 @@
+id: ring.euclid.classification.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Recover the variable and the degree scale
+gist: A side divisor supplies the variable, and the units supply the coefficients. The resulting polynomial description
+  also determines the norm.
+body: |-
+  *The idea*
+
+  In a field no variable is needed. Outside a field there are nonzero nonunits, so a least norm among them supplies a candidate variable. Evaluation must then pass two tests. Distinct formal polynomials must have distinct values, and every ring element must be a value.
+
+  *The argument*
+
+  *Step 1.* In the nonfield case a universal side divisor exists. The field case already has constant norm by [[ring.euclid.field-division]]. Otherwise some nonzero element lacks an inverse. The natural numbers are well ordered, so choose a nonzero nonunit of least norm. It satisfies [[ring.euclid.side-minimum]].
+
+  *Step 2.* Every such variable gives the asserted isomorphism and norm formula. Now assume unique division and choose any universal side divisor $z$. By [[ring.euclid.unit-field]], the coefficient set is a field. Evaluation preserves sums, products and $1$ by substitution. It is injective by [[ring.euclid.side-independent]] and onto by [[ring.euclid.side-expansion]]. Finally [[ring.euclid.side-degree]] gives the required function $f(n)=\delta(z^n)$.
+
+  *Step 3.* Each alternative implies unique division. In a field apply [[ring.euclid.field-division]]. In the other case choose a side divisor provided by the hypothesis. To transport a sum bound back to $R$, compare coefficients in [[ring.content.polynomials]]. For nonzero $p,q,p+q$, terms above both degrees vanish, so strict increase of $f$ gives
+    $$f(\deg(p+q))\le\max\{f(\deg p),f(\deg q)\}.$$
+    The isomorphism represents every nonzero summand and nonzero sum this way. The norm formula gives [[ring.euclid.sum-bound]] in $R$, hence unique division. $\blacksquare$
+requires:
+- atom: ring.euclid.field-division
+  capability: apply
+  reason: Handle a field in both directions.
+- atom: ring.euclid.side-minimum
+  capability: apply
+  reason: Obtain a variable by minimising among nonzero nonunits.
+- atom: ring.euclid.unit-field
+  capability: apply
+  reason: Construct the coefficient field.
+- atom: ring.euclid.side-independent
+  capability: apply
+  reason: Distinguish evaluated polynomials.
+- atom: ring.euclid.side-expansion
+  capability: apply
+  reason: Represent every element by a polynomial.
+- atom: ring.euclid.side-degree
+  capability: apply
+  reason: Read off the norm and strict increase from powers.
+- atom: ring.euclid.sum-bound
+  capability: apply
+  reason: Turn the transported estimate into uniqueness.
+- atom: ring.content.polynomials
+  reason: Bound the degree of a nonzero sum by examining coefficients above both degrees.
+  capability: apply
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.classification
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find a variable
+  output: In the nonfield case a universal side divisor exists.
+- id: s2
+  title: The polynomial description
+  output: Every such variable gives the asserted isomorphism and norm formula.
+- id: s3
+  title: Recover uniqueness
+  output: Each alternative implies unique division.
+hypotheses:
+- hypothesis: The ring and norm form a Euclidean pair.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Division is unique in the forward direction.
+  used_in:
+  - s2
+- hypothesis: The field or polynomial description holds in the reverse direction.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/DivisionClassification.lean
+  declaration: Arche.Division.classify
+  scope: Separate IsField. In the other case construct a side divisor, the coefficient subring and for every such
+    divisor the evaluation equivalence and norm formula. Transport the degree bound back for sufficiency.
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: Select a nonzero nonunit of least norm to obtain a side divisor.
+  span:
+  - s1

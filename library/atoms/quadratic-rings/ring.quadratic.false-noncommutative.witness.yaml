@@ -1,0 +1,52 @@
+id: ring.quadratic.false-noncommutative.witness
+kind: witness
+cluster: quadratic-rings
+status: draft
+title: Cancellation in the real quaternions
+gist: Nonzero real quaternions cancel even though multiplication is noncommutative.
+body: |-
+  *The example*
+
+  The real quaternions $\mathbb H$ form a division ring, a fact we quote. Its elements have real coordinates in the basis $1,i,j,k$ with $ij=k$ and $ji=-k$. Inverting a left factor does not require moving it past another factor.
+
+  *The argument*
+
+  *Step 1.* Every nonzero quaternion cancels on the left. Because $a\ne0$ has a two-sided inverse, $ab=ac$ gives
+  $$b=(a^{-1}a)b=a^{-1}(ab)=a^{-1}(ac)=c.$$
+  Multiplication on the left puts the inverse next to the factor it cancels.
+
+  *Step 2.* The ring has cancellation and distinct identities but fails commutativity. The real scalars give distinct $0$ and $1$, while the $k$ coordinates of $ij$ and $ji$ are respectively $1$ and $-1$. Thus [[ring.forced.domain]] excludes this ring despite its cancellation law. $\blacksquare$
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 9
+  last: 9
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude a division ring by comparing the two quaternion products.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Use a left inverse
+  output: Every nonzero quaternion cancels on the left.
+  after: []
+- id: s2
+  title: Reverse two factors
+  output: The ring has cancellation and distinct identities but fails commutativity.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
+  declaration: Arche.QuadraticDomains.quaternion
+  scope: Proves distinct identities and calculates with inv_mul_cancel₀ and associativity in the real
+    quaternion division ring instance. Compares imK for i*j and j*i to refute commutativity.
+refutes: ring.quadratic.false-noncommutative
+annotations:
+  quoted:
+  - The real quaternions form a division ring with ij = k and ji = −k.

@@ -1,0 +1,46 @@
+id: ring.artinian.power-implies-nil.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Repeat one element throughout the product
+gist: A pure power is among the products that generate the ideal power.
+body: |-
+  *The idea*
+
+  The ideal test allows the factors to vary independently. Taking all of them equal gives a test for a single element, with the same exponent for every choice.
+
+  *The argument*
+
+  *Step 1.* $a^s=0$ for each $a\in I$, so $I$ is nil. For $a\in I$ choose $a$ in all $s$ positions of the product [[ring.crt.ordered]]. This gives
+  $$a^s=\underbrace{a\cdots a}_{s\text{ factors}}\in I^s=(0).$$
+  Since $s$ is positive, the definition [[ring.artinian.nil]] applies. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.ordered
+  capability: apply
+  reason: Place the repeated product in the ideal power.
+- atom: ring.artinian.nil
+  capability: apply
+  reason: Conclude that every element has a positive annihilating exponent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Specialise the factors
+  output: $a^s=0$ for each $a\in I$, so $I$ is nil.
+hypotheses:
+- hypothesis: A positive power $I^s$ vanishes.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianTests.lean
+  declaration: Arche.ArtinianTests.nilOfPower
+  scope: For an arbitrary ring, even a left ideal suffices. Ideal.pow_mem_pow with a repeated factor proves
+    both vanishing at the given exponent and existence of a positive exponent for each element.
+proves: ring.artinian.power-implies-nil

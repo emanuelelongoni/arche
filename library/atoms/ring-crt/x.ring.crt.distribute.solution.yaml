@@ -1,0 +1,58 @@
+id: x.ring.crt.distribute.solution
+kind: solution
+cluster: ring-crt
+status: draft
+title: Keep the factor order
+gist: Both distributive identities follow by splitting the sum inside each generating product.
+body: |-
+  *The answer*
+
+  Both identities hold without commutativity. Multiplication on the left gives $IJ+IK$ and multiplication on the right gives $JI+KI$.
+
+  *The argument*
+
+  *Step 1.* Each product involving $J+K$ is contained in the indicated sum. Write an arbitrary member of $J+K$ as $j+k$ with $j\in J$ and $k\in K$. For $i\in I$, distributing on each side gives
+  $$i(j+k)=ij+ik\in IJ+IK,\qquad (j+k)i=ji+ki\in JI+KI.$$
+  As in [[ring.crt.distribute.proof]], this accounts for every generator. Since both targets are ideals, they contain all finite sums of these generators.
+
+  *Step 2.* Both reverse inclusions hold as well. Each of $J,K$ is contained in $J+K$, by inserting zero for the other summand. Hence $IJ,IK$ both lie in $I(J+K)$, while $JI,KI$ both lie in $(J+K)I$. Since these target ideals are closed under sums, both equalities follow. $\blacksquare$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.distribute.proof
+  capability: apply
+  reason: Use both generator expansions with i kept on its original side.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: split
+  title: Use both ring laws
+  output: Each product involving $J+K$ is contained in the indicated sum.
+- id: reverse
+  title: Include the separate factors
+  output: Both reverse inclusions hold as well.
+hypotheses:
+- hypothesis: I, J and K are two-sided ideals of the ring.
+  used_in:
+  - split
+  - reverse
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.distribute
+  scope: Each equality uses two inclusions and the ring law on the relevant side.
+solves: x.ring.crt.distribute
+techniques:
+- atom: tech.double-inclusion
+  span:
+  - split
+  - reverse
+  citation: Expand each generator, then insert zero for the missing summand.
+- atom: tech.check-on-generators
+  span:
+  - split
+  citation: Additive closure carries the identities from products to sums.

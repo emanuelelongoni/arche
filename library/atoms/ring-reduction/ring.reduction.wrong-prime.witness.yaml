@@ -1,0 +1,38 @@
+id: ring.reduction.wrong-prime.witness
+kind: witness
+cluster: ring-reduction
+status: draft
+title: Three coefficients divisible by $3$
+gist: Reduction leaves only $X^3$, whose constant term differs from $2$.
+body: |-
+  *The idea*
+
+  A prime dividing every coefficient below the leading term removes every one of those terms. The proposed answer retains two of them.
+
+  *The argument*
+
+  *Step 1.* The image is $X^3$. Since $3,-6,9$ are all multiples of $3$, [[ring.forced.reduction]] gives
+  $$X^3+0X^2+0X+0=X^3.$$
+  Evaluating at $0$ gives $0$, while the claimed image gives $2$. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Send all three lower coefficients to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Reduce the lower terms
+  output: The image is $X^3$.
+lean:
+  path: lean/Arche/Lessons/Rings/ReductionTests.lean
+  declaration: Arche.ReductionTests.wrongPrime
+  scope: Reduce modulo 3 and distinguish the two proposed images at zero.
+refutes: ring.reduction.wrong-prime

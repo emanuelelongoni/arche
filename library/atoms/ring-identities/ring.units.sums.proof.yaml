@@ -1,0 +1,60 @@
+id: ring.units.sums.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Changing a sum modulo six or seven
+gist: Modulo $7$ two units can add to zero, while modulo $6$ two nonunits can add to a unit.
+body: |-
+  *The idea*
+
+  Modulo a prime only zero fails to be a unit. To obtain nonzero nonunits with a unit sum, use a composite modulus with two different prime factors, so that each summand can share a different factor with the modulus.
+
+  *The argument*
+
+  *Step 1.* Two units can sum to a unit or a nonunit. By [[grp.foundations.units-mod-n-form-a-group]] a class is a unit exactly when its representative is coprime to the modulus. Modulo $7$ every class from $1$ to $6$ passes while $0$ fails. Thus
+  $$1+2=3,\qquad 3+4=0$$
+  give a unit and a nonunit respectively.
+
+  *Step 2.* Two nonunits can also give either outcome. Modulo $6$ the coprimality test of [[grp.foundations.units-mod-n-form-a-group]] leaves just $1$ and $5$, because $0,2,4$ are even and $3$ shares the factor $3$. Hence
+  $$2+3=5,\qquad 4+4=8\equiv2\pmod6$$
+  give first a unit and then a nonunit.
+
+  *Step 3.* A mixed pair gives the last two possibilities. Still modulo $6$, adding the unit $1$ to the nonunits $4$ and $2$ gives
+  $$1+4=5,\qquad 1+2=3.$$
+  The first sum is a unit and the second is a nonunit, completing all six cases. $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Apply the coprimality criterion to the representatives modulo both moduli.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two units
+  output: Two units can sum to a unit or a nonunit.
+- id: s2
+  title: Two nonunits
+  output: Two nonunits can also give either outcome.
+- id: s3
+  title: One of each
+  output: A mixed pair gives the last two possibilities.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The examples have commutative multiplication and an identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/OneSidedUnits.lean
+  declaration: Arche.OneSidedUnits.sums
+  scope: ZMod.isUnit_iff_coprime reduces the statuses of all classes used in the six equations to finite arithmetic.
+proves: ring.units.sums

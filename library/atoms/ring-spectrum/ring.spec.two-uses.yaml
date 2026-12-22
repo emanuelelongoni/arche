@@ -1,0 +1,22 @@
+id: ring.spec.two-uses
+kind: explanation
+cluster: ring-spectrum
+status: draft
+title: Two uses of maximal separation
+gist: Avoiding the identity gives maximal ideals. Avoiding a multiplicative set gives prime ideals.
+body: In a commutative unital ring $R$, start with a proper ideal $I$. Choosing $X=\{1\}$ in [[ring.spec.separation]]
+  allows exactly the proper ideals containing $I$, because an ideal containing $1$ contains $r=r\cdot1$
+  for every $r\in R$. Maximality among these candidates is maximality among proper ideals. For a larger
+  multiplicative set disjoint from $I$, the same argument gives a prime, but a larger proper ideal might
+  meet $X$. For example, take $I=(0)$ and $X=\mathbb Z\setminus\{0\}$ in $\mathbb Z$. Only $(0)$ avoids
+  $X$, yet $(0)\subsetneq(2)\subsetneq\mathbb Z$.
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 22
+  last: 22
+references: []
+requires:
+- atom: ring.spec.separation
+  capability: apply
+  reason: Compare the allowed enlargements as the forbidden set changes.

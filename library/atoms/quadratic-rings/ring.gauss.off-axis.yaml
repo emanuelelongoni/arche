@@ -1,0 +1,16 @@
+id: ring.gauss.off-axis
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: Gaussian primes off the axes
+gist: When neither coordinate vanishes, Gaussian primality is equivalent to primality of the norm.
+body: Let $z=x+yi$ in [[ring.gauss.language]] have $x\ne0$ and $y\ne0$. Then $z$ is a Gaussian prime if and only
+  if $N(z)=x^2+y^2$ is a positive prime.
+requires:
+- atom: ring.gauss.language
+  capability: read
+  reason: Use both coordinates and the integer norm of the point.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []

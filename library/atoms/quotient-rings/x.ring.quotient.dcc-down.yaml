@@ -1,0 +1,27 @@
+id: x.ring.quotient.dcc-down
+kind: problem
+cluster: quotient-rings
+status: draft
+title: Descending chains in two smaller families
+gist: Investigate which descending chains must stabilise when the ring has DCC.
+body: Let $R$ be a ring with identity and $I$ a two-sided ideal. Assume $R$ has DCC on two-sided ideals.
+  Prove that $R/I$ has DCC and that every descending sequence of two-sided ideals of $R$ contained in
+  $I$ eventually becomes constant.
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 30
+  last: 30
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Interpret eventual equality even when terms repeat before the final stage.
+exercises:
+- atom: ring.quotient.ideals
+  capability: apply
+- atom: ring.chains.conditions
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

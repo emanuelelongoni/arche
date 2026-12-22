@@ -1,0 +1,19 @@
+id: ring.chains.minimal
+kind: statement
+cluster: ideal-chains
+status: draft
+title: The minimal condition on ideals
+gist: DCC is equivalent to existence of a minimal ideal in every nonempty family of two-sided ideals.
+body: |-
+  A ring $R$ with identity is Artinian [[ring.chains.conditions]] if and only if every nonempty family $\mathcal F$ of two-sided ideals of $R$ contains a minimal member [[grp.order.chain-conditions]]. Thus for some $I\in\mathcal F$, a member $J\subseteq I$ must equal $I$. This does not require $I$ to lie in every member.
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Test the descending condition on the whole ring.
+- atom: grp.order.chain-conditions
+  capability: read
+  reason: Interpret minimality within the specified family.

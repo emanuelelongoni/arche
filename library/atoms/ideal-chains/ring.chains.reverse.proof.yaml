@@ -9,7 +9,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The union is an ideal. Write $I_0\subseteq I_1\subseteq\cdots$ for the sequence and $U=\bigcup_n I_n$. This is a two-sided ideal by [[ring.chains.union]]. To see why, use the common stage in [[ring.chains.union.proof]]. In particular, elements of $I_i$ and $I_j$ can both be treated in $I_{\max(i,j)}$.
+  *Step 1.* The union is an ideal. Write $I_0\subseteq I_1\subseteq\cdots$ for the sequence and $U=\bigcup_n I_n$. This is a two-sided ideal by [[ring.chains.union]]. To see why, use the common stage in [[ring.chains.union.proof]]. Elements of $I_i$ and $I_j$ can both be treated in $I_{\max(i,j)}$.
 
   *Step 2.* The union has a finite generating set. The hypothesis on every ideal supplies a finite generating set for that union. Thus $U=(S)$ for some finite $S\subseteq U$, in the notation of [[ring.chains.generation]].
 
@@ -36,7 +36,7 @@ requires:
   reason: Gather its generators and trap the tail.
 - atom: ring.chains.union.proof
   capability: apply
-  reason: Place two elements in a common stage to check closure under subtraction.
+  reason: Place two elements in a common stage to check closure under addition and negation.
 - atom: ring.chains.capture.proof
   capability: apply
   reason: Bound the indices of a finite generating set, including the empty case.

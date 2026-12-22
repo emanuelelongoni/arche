@@ -8,9 +8,9 @@ gist: A domain has unique factorisation precisely when it has factorisations and
 body: |-
   Let $R$ be an integral domain. Say it has factorisations if each nonzero nonunit is a finite product of irreducibles up to a unit. A gcd of $a,b$ is a common divisor divisible by every common divisor. In a gcd domain each pair has a gcd. Then the following are equivalent.
 
-  * Factorisation in $R$ is unique up to units and order.
-  * $R$ has factorisations and is a gcd domain.
-  * $R$ has factorisations and every irreducible is prime.
+  * (a) $R$ is a unique factorisation domain in the sense of [[ring.content.unique]]. Every nonzero nonunit factors, and the factors are unique up to order and associates.
+  * (b) $R$ has factorisations and is a gcd domain.
+  * (c) $R$ has factorisations and every irreducible is prime.
 requires:
 - atom: ring.content.unique
   capability: read
@@ -22,3 +22,7 @@ source:
   path: library/evidence/factor-chains.md
   original: true
 references: []
+relations:
+- relation: illuminates
+  target: ring.content.ufd
+  reason: Clause (c) identifies the prime test on irreducibles that makes factorisations unique.

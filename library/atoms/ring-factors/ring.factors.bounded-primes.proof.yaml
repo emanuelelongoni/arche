@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A bound of zero is impossible for an infinite set. Only $1$ and $-1$ have no prime factors among the nonzero integers. This gives the base for induction. In particular at bound $1$ a fixed prime $p$ can occur only in $p$ and $-p$. These two have gcd $p$, so taking the whole set need not work.
+  *Step 1.* A bound of zero is impossible for an infinite set. By the quoted fundamental theorem of arithmetic, only $1$ and $-1$ have no prime factors among the nonzero integers. This gives the base for induction.
 
-  *Step 2.* If infinitely many members share a prime $p$, a smaller bound suffices. Assume the assertion for bound $n$ and consider bound $n+1$. The set $U=\{a:pa\in S\}$ is infinite in this case. Each absolute value in $U$ has at most $n$ factors, because multiplication by $p$ adds exactly one. Choose an infinite $V\subseteq U$ with pairwise gcd $e$ on distinct members. Multiplication by $p$ is injective, and for distinct $a,b\in V$
+  *Step 2.* If infinitely many members share a prime $p$, a smaller bound suffices. Assume the assertion for bound $n$ and consider bound $n+1$. The set $U=\{a:pa\in S\}$ is infinite in this case. Each absolute value in $U$ has at most $n$ factors, because multiplication by $p$ adds exactly one. No member of $U$ is zero, since $0\notin S$. By the induction hypothesis choose an infinite $V\subseteq U$ with pairwise gcd $e$ on distinct members. Multiplication by $p$ is injective, and for distinct $a,b\in V$
 
   $$\gcd(pa,pb)=p\gcd(a,b)=pe.$$
 
@@ -24,7 +24,11 @@ body: |-
 
   $$S\setminus\left(A\cup\bigcup_{p\in P}S_p\right).$$
 
-  Only finitely many integers have been excluded. Recursion gives distinct members, and any common prime of two of them would have excluded the later one. All distinct pairs therefore have gcd $1$. $\blacksquare$
+  Only finitely many integers have been excluded. Recursion gives distinct members, and any common prime of two of them would have excluded the later one. Any gcd greater than $1$ would have a prime divisor by integer factorisation, with the prime convention in [[ring.divisibility.positive-factors]]. All distinct pairs therefore have gcd $1$. $\blacksquare$
+
+  *Remarks*
+
+  Even at bound $1$ both $p$ and $-p$ can belong to the set for a prime $p$. Their gcd is $p$, so one cannot simply take the entire set to get coprime pairs. The units $\pm1$ are also allowed.
 requires:
 - atom: ring.divisibility.positive-factors
   capability: apply
@@ -42,6 +46,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   title: Start the induction
@@ -76,3 +82,6 @@ techniques:
   citation: Build a sequence by choosing outside all earlier prime fibres at each finite stage.
   span:
   - s3
+annotations:
+  quoted:
+  - The fundamental theorem of arithmetic gives unique factorisation of positive integers into primes, with the empty product for $1$.

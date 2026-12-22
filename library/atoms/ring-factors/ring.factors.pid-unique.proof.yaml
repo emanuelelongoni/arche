@@ -11,13 +11,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every nonzero nonunit without a factorisation has a proper divisor with the same defect. Let $a$ be such an element. It cannot itself be irreducible, since that would give a factorisation of length $1$. Write $a=bc$ with $b,c$ nonunits. Both are nonzero. If both had factorisations, their product would too, so name a failing factor $b$. If $a$ divided $b$, some $r$ would give
+  *Step 1.* Every nonzero nonunit without a factorisation has a proper divisor with the same defect. Let $a$ be such an element. It cannot itself be irreducible, since that would give a factorisation of length $1$. By [[ring.content.criteria]], write $a=bc$ with $b,c$ nonunits. Both are nonzero. If both had factorisations, their product would too, so name a failing factor $b$. To check proper divisibility as in [[ring.factors.associates]], suppose $a$ divides $b$. Then some $r$ would give
 
   $$b=ar=bcr,\qquad 1=cr$$
 
   by cancellation of $b$. That would make $c$ a unit. Thus $b$ properly divides $a$.
 
-  *Step 2.* All nonzero nonunits have factorisations. From a first failure $a_0$, dependent choice would give a sequence $a_0,a_1,\ldots$ of failures with $a_{i+1}$ a proper divisor of $a_i$. Each choice is possible by the preceding argument. This contradicts [[ring.factors.proper-divisors]], so there is no first failure.
+  *Step 2.* All nonzero nonunits have factorisations. From a first failure $a_0$, dependent choice would give a sequence $a_0,a_1,\ldots$ of failures with $a_{i+1}$ a proper divisor of $a_i$. Each choice is possible because every failure has a failing proper divisor. This contradicts [[ring.factors.proper-divisors]], so there is no first failure.
 
   *Step 3.* These factorisations are unique up to units and order. For $a,b\in R$, write $(a,b)=(d)$ by principality. Then $d$ divides $a$ and $b$. If $c$ divides both, its ideal contains $(a,b)$ and therefore contains $d$. Thus $c\mid d$, proving that $d$ is a gcd. We now have existence and the gcd condition of [[ring.factors.factor-criteria]], so $R$ is a unique factorisation domain. $\blacksquare$
 requires:
@@ -74,7 +74,7 @@ lean:
   path: lean/Arche/Lessons/Rings/FactorChains.lean
   declaration: Arche.FactorChains.pid
   scope: The descent lemma combines multisets and cancels a nonzero factor. Existence iterates a chosen failing
-    divisor. The gcd instance for a principal ideal ring and graph then give uniqueness.
+    divisor. A generator of the ideal of a pair gives its gcd by the span inclusion test. Apply graph for uniqueness.
 techniques:
 - atom: tech.iterate-until-the-chain-stabilises
   citation: Iterate the choice of a proper divisor and apply the ascending chain condition to its ideals.

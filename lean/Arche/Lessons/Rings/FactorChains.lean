@@ -1,3 +1,5 @@
+import Mathlib.Algebra.EuclideanDomain.Int
+import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
@@ -43,6 +45,11 @@ theorem elements [IsPrincipalIdealRing R] (a : ℕ → R) (h : ∀ i, a (i+1) �
     monotone_nat_of_le_succ fun i => Ideal.span_singleton_le_span_singleton.mpr (h i)
   obtain ⟨n,hn⟩ := stop _ hm
   exact ⟨n,fun m hmn => Ideal.span_singleton_eq_span_singleton.mp (hn m hmn)⟩
+
+theorem noStrict [IsPrincipalIdealRing R] (a : ℕ → R) (h : ∀ i, a (i+1) ∣ a i) :
+    ¬ ∀ i, ¬ a i ∣ a (i+1) := by
+  obtain ⟨n,hn⟩ := elements a h
+  exact fun strict => strict n (hn (n+1) (Nat.le_succ n)).symm.dvd
 
 theorem descent {a : R} (ha : a ≠ 0) (bad : ¬ HasFactors a) :
     ∃ b : R, b ≠ 0 ∧ ¬ HasFactors b ∧ b ∣ a ∧ ¬ a ∣ b := by
@@ -96,7 +103,15 @@ theorem graph (A : Type*) [CommRing A] [IsDomain A] :
 
 theorem pid (A : Type*) [CommRing A] [IsDomain A] [IsPrincipalIdealRing A] :
     UniqueFactorizationMonoid A :=
-  (graph A).1.mpr ⟨existence,inferInstance⟩
+  (graph A).1.mpr ⟨existence,by
+    refine isGCDMonoid_iff_exists_gcd.mpr ⟨inferInstance,?_⟩
+    intro a b
+    obtain ⟨c,hc⟩ := (IsPrincipalIdealRing.principal (Ideal.span ({a,b} : Set A))).principal
+    have e : Ideal.span ({a,b} : Set A) = Ideal.span {c} := hc
+    refine ⟨c,fun d => ?_⟩
+    have t : d ∣ c ↔ Ideal.span {c} ≤ Ideal.span {d} := Ideal.span_singleton_le_span_singleton.symm
+    rw [t, ← e, Ideal.span_le]
+    simp [Set.insert_subset_iff, Ideal.mem_span_singleton]⟩
 
 theorem examples (K : Type*) [Field K] :
     UniqueFactorizationMonoid (Polynomial K) ∧ UniqueFactorizationMonoid (PowerSeries K) :=
@@ -133,7 +148,7 @@ end Arche.FactorChains
 
 open Polynomial in
 theorem Arche.FactorChains.gap :
-    Irreducible (X : Polynomial ℤ) ∧
+    UniqueFactorizationMonoid (Polynomial ℤ) ∧ Irreducible (X : Polynomial ℤ) ∧
     Ideal.span ({X} : Set (Polynomial ℤ)) < Ideal.span ({2,X} : Set (Polynomial ℤ)) ∧
     Ideal.span ({2,X} : Set (Polynomial ℤ)) < ⊤ := by
   let f := (Int.castRingHom (ZMod 2)).comp (evalRingHom (0 : ℤ))
@@ -147,7 +162,7 @@ theorem Arche.FactorChains.gap :
       rw [h]
       change f X = 0
       simp [f]
-  refine ⟨prime_X.irreducible,lt_of_le_not_ge (Ideal.span_mono (by simp)) ?_,
+  refine ⟨inferInstance,Monic.irreducible_of_degree_eq_one degree_X monic_X,lt_of_le_not_ge (Ideal.span_mono (by simp)) ?_,
     lt_of_le_not_ge le_top ?_⟩
   · intro h
     have d := Ideal.mem_span_singleton.mp (h (Ideal.subset_span (by simp : (2 : Polynomial ℤ) ∈ ({2,X} : Set (Polynomial ℤ)))))

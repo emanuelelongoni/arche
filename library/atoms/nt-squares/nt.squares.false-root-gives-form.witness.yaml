@@ -1,0 +1,38 @@
+id: nt.squares.false-root-gives-form.witness
+kind: witness
+cluster: nt-squares
+status: draft
+title: Five times a square and the prime three
+gist: Minus five is a square modulo three, but three is too small to contain five.
+body: |-
+  *The counterexample*
+
+  Take $n=5$ and $p=3$.
+
+  *The check*
+
+  The prime $3$ is odd and does not divide $5$. We have $-5=1^2-2\cdot3$, so $-5\equiv1^2\pmod3$ is a square modulo $3$. Suppose $3=x^2+5y^2$. If $y\ne0$, the right side is at least $5$. So $y=0$ and $3=x^2$, which is impossible.
+
+  The size of $p$ is not the reason. The prime $7$ is another counterexample. Here $-5\equiv3^2\pmod7$, and $7=x^2+5y^2$ would need $x^2=7$ or $x^2=2$.
+
+  *What is true*
+
+  If $-n$ is a square modulo an odd prime $p$, then some multiple $kp$ with $1\le k\le n$ is of the form $x^2+ny^2$. Let $a^2\equiv-n\pmod p$ and take $x$ and $y$ from [[nt.squares.thue]], so $x\equiv ay\pmod p$. Then $p$ divides $x^2+ny^2$. Since $p$ is not a square, $x^2<p$ and $y^2<p$, so $0<x^2+ny^2<(n+1)p$. For $n=5$ and $p=3$ one finds $1^2+5\cdot1^2=2\cdot3$.
+
+  For $n=1$, $2$ and $3$ the larger multiples can be turned into $p$ itself, and the claim holds.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.squares.false-root-gives-form
+requires:
+- atom: nt.squares.thue
+  capability: apply
+  reason: Find a small multiple of $p$ that has the form.
+parts:
+- id: the-counterexample
+  title: The counterexample
+- id: the-check
+  title: The check
+- id: what-is-true
+  title: What is true

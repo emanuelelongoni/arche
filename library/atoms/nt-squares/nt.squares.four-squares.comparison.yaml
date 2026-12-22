@@ -1,0 +1,26 @@
+id: nt.squares.four-squares.comparison
+kind: comparison
+cluster: nt-squares
+status: draft
+title: Descent or volume for four squares
+gist: One proof multiplies and divides sums of four squares, the other finds the four numbers at once as a lattice
+  point.
+body: |-
+  Both proofs begin with two integers $a$ and $b$ for which $a^2+b^2+1$ is divisible by a prime. So the theorem on four squares starts from a congruence in two unknowns, which can always be solved. The theorem on two squares starts from $a^2+1\equiv0$, which has no solution modulo the primes that are $3$ modulo $4$.
+
+  *Descent.* The proof [[nt.squares.four-squares.proof-descent-on-the-multiple]] uses integers only. The identity for products [[nt.squares.euler-four]] enters twice, once to pass from primes to all numbers and once to make the multiple smaller. Even multiples need a step of their own. With four remainders of size $\frac m2$ the new multiple $m'$ could be equal to $m$, and nothing would be gained. The proof can be carried out as a calculation.
+
+  *Volume.* The proof [[nt.squares.four-squares.proof-lattice-in-a-ball]] needs no identity for four squares and no descent. It treats all squarefree numbers at once. In exchange it uses volumes and a theorem on convex bodies [[nt.squares.minkowski]]. It does not tell how to find the four numbers.
+
+  *Why the ball matters.* One could look for a small lattice point with the pigeonhole principle, as in [[nt.squares.thue]]. This gives $|x_j|\le\sqrt k$ for each $j$, so a sum of at most $4k$. The multiples $2k$ and $3k$ would remain to be treated. The ball has room for a point with a sum less than $2k$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.squares.four-squares.proof-descent-on-the-multiple
+- nt.squares.four-squares.proof-lattice-in-a-ball
+requires:
+- atom: nt.squares.four-squares
+  capability: read
+  reason: Know the statement that the proofs share.

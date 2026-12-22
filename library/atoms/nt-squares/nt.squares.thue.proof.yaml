@@ -1,0 +1,47 @@
+id: nt.squares.thue.proof
+kind: proof
+cluster: nt-squares
+status: draft
+title: More pairs than remainders
+gist: There are more small pairs than remainders, so two pairs collide, and their difference is the solution.
+body: |-
+  *The idea*
+
+  Look at the remainders of $i-aj$ for all small $i$ and $j$. If there are more than $n$ pairs, two of them give the same remainder. The difference of two small numbers that are not negative is still small.
+
+  *The argument*
+
+  Let $k$ be the largest integer with $k^2\le n$. Then $k\ge1$ and $(k+1)^2>n$.
+
+  *Step 1.* There are two different pairs $(i,j)$ and $(i',j')$ of integers between $0$ and $k$ with $i-aj\equiv i'-aj'\pmod n$. The number of pairs is $(k+1)^2$, which is greater than the number $n$ of remainders. So two pairs give the same remainder.
+
+  *Step 2.* The numbers $x=i-i'$ and $y=j-j'$ have the required properties. They are not both $0$, because the pairs are different. The congruence of the first step says $x\equiv ay\pmod n$. Both $i$ and $i'$ lie between $0$ and $k$, so $|x|\le k$ and $x^2\le k^2\le n$. In the same way $y^2\le n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.thue
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are two different pairs $(i,j)$ and $(i',j')$ of integers between $0$ and $k$ with $i-aj\equiv i'-aj'\pmod
+    n$.
+  title: Two pairs collide
+- id: s2
+  output: The numbers $x=i-i'$ and $y=j-j'$ have the required properties.
+  title: Subtract them
+  after:
+  - s1
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+- hypothesis: $a$ is an integer.
+  used_in:
+  - s1
+  - s2
+  note: It need not be prime to $n$.

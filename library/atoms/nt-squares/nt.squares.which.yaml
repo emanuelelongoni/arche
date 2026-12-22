@@ -1,0 +1,20 @@
+id: nt.squares.which
+kind: statement
+cluster: nt-squares
+status: draft
+title: The numbers that are sums of two squares
+gist: Only the primes with remainder three on division by four can prevent a number from being a sum of two squares.
+body: |-
+  (a) Let $q$ be a prime with $q\equiv3\pmod4$, and let $x$ and $y$ be integers. If $q$ divides $x^2+y^2$, then $q$ divides both $x$ and $y$.
+
+  (b) An integer $n\ge1$ is a sum $x^2+y^2$ of two squares of integers if and only if every prime $q\equiv3\pmod4$ occurs in the prime factorisation of $n$ with an even exponent.
+
+  In (b) one of the squares may be $0$, and the exponent $0$ is even. So $1=1^2+0^2$ and $9=3^2+0^2$ are included.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: ring.gauss.fermat
+  capability: read
+  reason: Know the answer for odd primes.

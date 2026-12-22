@@ -1,0 +1,22 @@
+id: nt.squares.brahmagupta
+kind: statement
+cluster: nt-squares
+status: draft
+title: Products of sums of two squares
+gist: Two numbers of the form a square plus n times a square multiply to a number of the same form.
+body: |-
+  Let $R$ be a commutative ring and let $a,b,c,d,n\in R$. Then
+  $$(a^2+nb^2)(c^2+nd^2)=(ac-nbd)^2+n(ad+bc)^2.$$
+  Replacing $b$ by $-b$ gives a second form,
+  $$(a^2+nb^2)(c^2+nd^2)=(ac+nbd)^2+n(ad-bc)^2.$$
+
+  For $n=1$ and integers it follows that a product of two sums of two squares is again a sum of two squares. For example $5=2^2+1^2$ and $13=3^2+2^2$, and the two forms give
+  $$65=4^2+7^2=8^2+1^2.$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: ring.residues.gaussian-norm
+  reason: For $n=1$ and integers it is the product rule for the norm of $\mathbb Z[i]$.

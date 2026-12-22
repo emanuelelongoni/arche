@@ -1,0 +1,82 @@
+id: ring.gauss.fermat.proof-three-involutions
+kind: proof
+cluster: nt-squares
+status: draft
+title: Three involutions on one finite set
+gist: Count the solutions of one equation by three symmetries; the parity found by two of them forces a fixed point
+  of the third.
+body: |-
+  *The idea*
+
+  Study all solutions of $4xy+z^2=p$ in integers with $x,y>0$. A solution with $x=y$ writes $p$ as $(2x)^2+z^2$. Such a solution is a fixed point of the exchange of $x$ and $y$. An exchange on a set with an odd number of elements always has a fixed point. So one only has to find out that a certain number is odd, and another symmetry does this.
+
+  *The argument*
+
+  Let
+  $$S=\{(x,y,z)\in\mathbb Z^3:x>0,\ y>0,\ 4xy+z^2=p\}.$$
+  This set is finite, since $x$, $y$ and $|z|$ are smaller than $p$. Let $T$ be the set of all $(x,y,z)\in S$ with $z>0$, and let $U$ be the set of all $(x,y,z)\in S$ with $x-y+z>0$.
+
+  *Step 1.* If $p=x^2+y^2$ with integers $x$ and $y$, then $p\equiv1\pmod4$. A square is $0$ or $1$ modulo $4$. So a sum of two squares is $0$, $1$ or $2$ modulo $4$, and $p$ is odd.
+
+  *Step 2.* For every $(x,y,z)\in S$ the numbers $z$ and $x-y+z$ are not $0$. If $z=0$, then $p=4xy$ is even. If $x-y+z=0$, then $z^2=(x-y)^2$ and $p=4xy+(x-y)^2=(x+y)^2$, but a prime is not a square.
+
+  *Step 3.* The sets $T$ and $U$ have the same number of elements, namely half as many as $S$. The map $f(x,y,z)=(y,x,-z)$ sends $S$ to $S$ and is its own inverse. It changes the sign of $z$. It also changes the sign of $x-y+z$, because $y-x-z=-(x-y+z)$. By the second step neither number is $0$. So $f$ exchanges $T$ with the rest of $S$, and it exchanges $U$ with the rest of $S$.
+
+  *Step 4.* If $p\equiv1\pmod4$, then $U$ has an odd number of elements. On $U$ consider
+  $$g(x,y,z)=(x-y+z,\ y,\ 2y-z).$$
+  The first two entries are positive, and
+  $$4(x-y+z)y+(2y-z)^2=4xy+z^2=p.$$
+  For the new triple the number that has to be positive is $(x-y+z)-y+(2y-z)=x>0$. So $g$ maps $U$ to $U$. Applying $g$ twice gives $\bigl(x,\ y,\ 2y-(2y-z)\bigr)=(x,y,z)$, so $g$ is its own inverse.
+
+  A triple of $U$ is fixed by $g$ exactly if $z=y$. Then $p=4xy+y^2=y(4x+y)$. The prime $p$ has only the factorisation $1\cdot p$, and $y<4x+y$, so $y=1$ and $x=\frac{p-1}4$. For $p\equiv1\pmod4$ this gives the triple $\bigl(\frac{p-1}4,1,1\bigr)$, which does lie in $U$. So $g$ has exactly one fixed point. The other elements of $U$ are exchanged in pairs.
+
+  *Step 5.* If $p\equiv1\pmod4$, then $p$ is a sum of two squares. By the third and fourth steps $T$ has an odd number of elements. The map $h(x,y,z)=(y,x,z)$ sends $T$ to $T$ and is its own inverse. So it has a fixed point. This is a triple with $x=y$, and $p=4x^2+z^2=(2x)^2+z^2$. $\blacksquare$
+
+  *Remarks*
+
+  The proof uses no congruence for squares modulo $p$ and no square root of $-1$. It shows that a solution exists and gives no quick way to find one.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: ring.gauss.fermat
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $p=x^2+y^2$ with integers $x$ and $y$, then $p\equiv1\pmod4$.
+  title: The remainder modulo four
+- id: s2
+  output: For every $(x,y,z)\in S$ the numbers $z$ and $x-y+z$ are not $0$.
+  title: Two numbers that are never zero
+- id: s3
+  output: The sets $T$ and $U$ have the same number of elements, namely half as many as $S$.
+  title: Two halves of the same size
+  after:
+  - s2
+- id: s4
+  output: If $p\equiv1\pmod4$, then $U$ has an odd number of elements.
+  title: One half has an odd number of elements
+- id: s5
+  output: If $p\equiv1\pmod4$, then $p$ is a sum of two squares.
+  title: The other half has a fixed point
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $p$ is an odd prime.
+  used_in:
+  - s1
+  - s2
+  - s4
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: A set of odd size has an element that the involution leaves in place.
+  span:
+  - s4
+  - s5

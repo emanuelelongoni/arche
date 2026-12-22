@@ -1,0 +1,78 @@
+id: nt.squares.pythagorean.proof-lines-through-a-point
+kind: proof
+cluster: nt-squares
+status: draft
+title: Lines through a point of the circle
+gist: Every rational point of the unit circle lies on a line with rational slope through one fixed point.
+body: |-
+  *The idea*
+
+  Dividing by $z^2$ turns a triple into the point $\bigl(\frac xz,\frac yz\bigr)$ of the circle $X^2+Y^2=1$. Join it to the point $(-1,0)$. The line has a rational slope $t$, and the point can be computed from $t$. The numerator and the denominator of $t$ are the two parameters.
+
+  *The argument*
+
+  *Step 1.* The line through $(-1,0)$ and $\bigl(\frac xz,\frac yz\bigr)$ has the slope $t=\frac nm$ with integers $m>n\ge1$ that have no common divisor greater than $1$. The slope is
+  $$t=\frac{y/z}{x/z+1}=\frac y{x+z}.$$
+  It is a positive rational number, and it is less than $1$ because $y<z$. Write it in lowest terms.
+
+  *Step 2.* We have $\frac xz=\frac{m^2-n^2}{m^2+n^2}$ and $\frac yz=\frac{2mn}{m^2+n^2}$. The point lies on the line $Y=t(X+1)$ and on the circle. Substituting gives
+  $$0=X^2-1+t^2(X+1)^2=(X+1)\bigl(X-1+t^2(X+1)\bigr).$$
+  Since $X=\frac xz\ne-1$, the second factor is $0$. So $X=\frac{1-t^2}{1+t^2}$ and $Y=t(X+1)=\frac{2t}{1+t^2}$. Put $t=\frac nm$ and multiply the numerators and denominators by $m^2$.
+
+  *Step 3.* If $(x,y,z)$ and $(x',y',z')$ are primitive Pythagorean triples with $\frac xz=\frac{x'}{z'}$ and $\frac yz=\frac{y'}{z'}$, then they are equal. By [[nt.squares.triples]] $x$ and $z$ have no common divisor greater than $1$, and neither have $x'$ and $z'$. So $\frac xz$ and $\frac{x'}{z'}$ are the same fraction in lowest terms with positive denominators. Hence $x=x'$ and $z=z'$, and then $y=y'$.
+
+  *Step 4.* The numbers $m$ and $n$ are not both odd. Suppose they are. Then $M=\frac{m+n}2$ and $N=\frac{m-n}2$ are integers with $M>N\ge1$. A common divisor of $M$ and $N$ divides $M+N=m$ and $M-N=n$, so it is $1$. Since $M+N=m$ is odd, $M$ and $N$ are not both odd. We have
+  $$m^2-n^2=4MN,\qquad2mn=2(M^2-N^2),\qquad m^2+n^2=2(M^2+N^2).$$
+  So by the second step $\frac xz=\frac{2MN}{M^2+N^2}$ and $\frac yz=\frac{M^2-N^2}{M^2+N^2}$. By part (b) of [[nt.squares.triples]], with the first two numbers exchanged, $(2MN,\,M^2-N^2,\,M^2+N^2)$ is a primitive triple. By the third step it is equal to $(x,y,z)$. Then $x=2MN$ is even. But $y$ is even too, and the triple is primitive. This is a contradiction.
+
+  *Step 5.* The triple is given by the pair $(m,n)$ and by no other pair. By the fourth step $m$ and $n$ satisfy the conditions of part (b) of [[nt.squares.triples]], so $(m^2-n^2,\,2mn,\,m^2+n^2)$ is a primitive triple. By the second and third steps it is equal to $(x,y,z)$. Part (c) of [[nt.squares.triples]] says that no other pair gives the same triple. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.pythagorean
+requires:
+- atom: nt.squares.triples
+  capability: apply
+  reason: Recognise the triple given by a pair, and use the uniqueness of the pair.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The line through $(-1,0)$ and $\bigl(\frac xz,\frac yz\bigr)$ has the slope $t=\frac nm$ with integers
+    $m>n\ge1$ that have no common divisor greater than $1$.
+  title: A rational slope
+- id: s2
+  output: We have $\frac xz=\frac{m^2-n^2}{m^2+n^2}$ and $\frac yz=\frac{2mn}{m^2+n^2}$.
+  title: The second point of intersection
+  after:
+  - s1
+- id: s3
+  output: If $(x,y,z)$ and $(x',y',z')$ are primitive Pythagorean triples with $\frac xz=\frac{x'}{z'}$ and $\frac
+    yz=\frac{y'}{z'}$, then they are equal.
+  title: Two primitive triples with the same ratios
+- id: s4
+  output: The numbers $m$ and $n$ are not both odd.
+  title: The two numbers are not both odd
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The triple is given by the pair $(m,n)$ and by no other pair.
+  title: The triple is given by the formula
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: The triple is primitive.
+  used_in:
+  - s3
+  - s4
+  - s5
+- hypothesis: $y$ is even.
+  used_in:
+  - s4

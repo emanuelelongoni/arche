@@ -1,0 +1,50 @@
+id: nt.squares.eg-descent
+kind: example
+cluster: nt-squares
+status: draft
+title: The prime 773 as a sum of two squares
+gist: Three rounds of descent lead from a square root of minus one to the two squares.
+body: |-
+  *The start*
+
+  The prime $p=773$ is $1$ modulo $4$. A square root of $-1$ modulo $773$ is $317$, since
+  $$317^2+1^2=100490=130\cdot773.$$
+
+  *The rounds*
+
+  In each round $x^2+y^2=mp$ is given. One takes the remainders $u$ of $x$ and $v$ of $y$ modulo $m$ that are smallest in absolute value, and replaces $(x,y)$ by the absolute values of $\frac{xu+yv}m$ and $\frac{xv-yu}m$.
+
+  *Round 1.* Here $m=130$ and $(x,y)=(317,1)$, so $(u,v)=(57,1)$. The new numbers are $\frac{18069+1}{130}=139$ and $\frac{317-57}{130}=2$, and
+  $$139^2+2^2=19325=25\cdot773.$$
+
+  *Round 2.* Here $m=25$ and $(x,y)=(139,2)$, so $(u,v)=(-11,2)$. The new numbers are $\frac{1529-4}{25}=61$ and $\frac{278+22}{25}=12$, and
+  $$61^2+12^2=3865=5\cdot773.$$
+
+  *Round 3.* Here $m=5$ and $(x,y)=(61,12)$, so $(u,v)=(1,2)$. The new numbers are $\frac{61+24}5=17$ and $\frac{122-12}5=22$, and
+  $$17^2+22^2=289+484=773.$$
+
+  *What to notice*
+
+  The multiples were $130$, $25$, $5$ and $1$. Each is at most half of the one before, so even a prime with a hundred digits needs only a few hundred rounds.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: ring.gauss.fermat.proof-descent-on-the-multiple
+  capability: apply
+  reason: Carry out its third step until the multiple is $1$.
+- atom: nt.squares.brahmagupta
+  capability: apply
+  reason: Combine the two sums of squares in each round.
+relations:
+- relation: illuminates
+  target: ring.gauss.fermat
+  reason: The proof by descent finds the squares, and not only their existence.
+parts:
+- id: the-start
+  title: The start
+- id: the-rounds
+  title: The rounds
+- id: what-to-notice
+  title: What to notice

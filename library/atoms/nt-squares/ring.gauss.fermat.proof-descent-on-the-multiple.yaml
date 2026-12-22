@@ -1,0 +1,78 @@
+id: ring.gauss.fermat.proof-descent-on-the-multiple
+kind: proof
+cluster: nt-squares
+status: draft
+title: Making the multiple smaller
+gist: Some multiple of p is a sum of two squares, and every multiple above p itself leads to a smaller one.
+body: |-
+  *The idea*
+
+  A square root of $-1$ modulo $p$ gives a multiple $mp$ that is a sum of two squares. The identity for products of such sums can be used to replace $m$ by a smaller number. After finitely many replacements only $p$ itself is left.
+
+  *The argument*
+
+  *Step 1.* If $p=x^2+y^2$ with integers $x$ and $y$, then $p\equiv1\pmod4$. A square is $0$ or $1$ modulo $4$. So a sum of two squares is $0$, $1$ or $2$ modulo $4$, and $p$ is odd.
+
+  *Step 2.* If $p\equiv1\pmod4$, there is an integer $m$ with $1\le m<p$ for which $mp$ is a sum of two squares. By [[nt.reciprocity.minus-one]] there is an integer $x$ with $x^2\equiv-1\pmod p$. Adding a multiple of $p$ we may assume $|x|<\frac p2$. Then $x^2+1^2=mp$ with $m\ge1$, and $mp<\frac{p^2}4+1<p^2$. So $m<p$.
+
+  *Step 3.* If $1<m<p$ and $mp$ is a sum of two squares, then $m'p$ is a sum of two squares for some $m'$ with $1\le m'<m$. Let $mp=x^2+y^2$. Choose $u\equiv x$ and $v\equiv y\pmod m$ with $|u|,|v|\le\frac m2$. Then $u^2+v^2\equiv x^2+y^2\equiv0\pmod m$, so $u^2+v^2=mm'$ with an integer $m'\ge0$. From $mm'\le\frac{m^2}2$ we get $m'\le\frac m2<m$.
+
+  The number $m'$ is not $0$. Otherwise $u=v=0$, so $m$ divides $x$ and $y$, and $m^2$ divides $mp$. Then $m$ divides the prime $p$, which is impossible for $1<m<p$.
+
+  Now multiply the two sums with [[nt.squares.brahmagupta]]:
+  $$m^2m'p=(x^2+y^2)(u^2+v^2)=(xu+yv)^2+(xv-yu)^2.$$
+  Modulo $m$ we have $xu+yv\equiv x^2+y^2\equiv0$ and $xv-yu\equiv xy-yx=0$. So both squares are divisible by $m^2$, and dividing by $m^2$ writes $m'p$ as a sum of two squares.
+
+  *Step 4.* If $p\equiv1\pmod4$, then $p$ is a sum of two squares. By the second step there is a least $m\ge1$ for which $mp$ is a sum of two squares, and $m<p$. By the third step it is not greater than $1$. $\blacksquare$
+
+  *Remarks*
+
+  The proof is also a method. It starts from a square root of $-1$ and at least halves the multiple in each round. An example is worked out in [[nt.squares.eg-descent]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: ring.gauss.fermat
+requires:
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Find a square that is $-1$ modulo $p$.
+- atom: nt.squares.brahmagupta
+  capability: apply
+  reason: Multiply two sums of two squares and then divide by a square.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $p=x^2+y^2$ with integers $x$ and $y$, then $p\equiv1\pmod4$.
+  title: The remainder modulo four
+- id: s2
+  output: If $p\equiv1\pmod4$, there is an integer $m$ with $1\le m<p$ for which $mp$ is a sum of two squares.
+  title: Some multiple is a sum of two squares
+- id: s3
+  output: If $1<m<p$ and $mp$ is a sum of two squares, then $m'p$ is a sum of two squares for some $m'$ with $1\le
+    m'<m$.
+  title: A smaller multiple
+- id: s4
+  output: If $p\equiv1\pmod4$, then $p$ is a sum of two squares.
+  title: The least multiple
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $p$ is an odd prime.
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: The least multiple of $p$ that is a sum of two squares must be $p$.
+  span:
+  - s2
+  - s4

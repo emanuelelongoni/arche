@@ -1,0 +1,20 @@
+id: nt.squares.minkowski
+kind: statement
+cluster: nt-squares
+status: draft
+title: A convex body that must contain a lattice point
+gist: A symmetric convex body of large volume cannot avoid all the points of a lattice other than the origin.
+body: |-
+  Let $n\ge1$, and let $M$ be an invertible $n$ by $n$ matrix with real entries. The set
+  $$L=\{Mk:k\in\mathbb Z^n\}\subseteq\mathbb R^n$$
+  is the *lattice* spanned by the columns of $M$. Put $\Delta=|\det M|$.
+
+  Let $C\subseteq\mathbb R^n$ be a measurable convex set that contains $-c$ for each of its points $c$. If
+  $$\operatorname{vol}(C)>2^n\Delta,$$
+  then $C$ contains a point of $L$ different from $0$.
+
+  The volume of $C$ may be infinite. The bound cannot be lowered. The open cube of all points with coordinates strictly between $-1$ and $1$ has volume $2^n$, and its only point with integer coordinates is $0$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []

@@ -1,0 +1,80 @@
+id: nt.squares.four-squares.proof-lattice-in-a-ball
+kind: proof
+cluster: nt-squares
+status: draft
+title: A lattice point in a ball
+gist: In four dimensions a ball catches a point of a well chosen lattice, and its four coordinates are the solution.
+body: |-
+  *The idea*
+
+  Find a lattice of integer points for which the sum of the four squares is always divisible by $k$. If it is dense enough, a ball of radius $\sqrt{2k}$ contains one of its points besides the centre. The sum of the squares is then a multiple of $k$ between $0$ and $2k$.
+
+  *The argument*
+
+  Call an integer $k\ge1$ *squarefree* if it is a product of different primes. The number $1$ is included, as the empty product.
+
+  *Step 1.* If every squarefree $k\ge1$ is a sum of four squares, then so is every $n\ge0$. The number $0$ is $0^2+0^2+0^2+0^2$. Every $n\ge1$ can be written as $n=m^2k$ with $k$ squarefree, by collecting equal prime factors in pairs. If $k=\sum x_j^2$, then $n=\sum(mx_j)^2$.
+
+  *Step 2.* For every squarefree $k\ge1$ there are integers $a$ and $b$ with $a^2+b^2\equiv-1\pmod k$. For each prime $p$ that divides $k$ there are integers $a_p$ and $b_p$ with $a_p^2+b_p^2\equiv-1\pmod p$ [[x.nt.modular.two-squares-mod-p.solution]]. By [[grp.products.crt-congruences]] there are integers $a$ and $b$ with $a\equiv a_p$ and $b\equiv b_p\pmod p$ for all these $p$. Then $a^2+b^2+1$ is divisible by each prime factor of $k$. These primes are different, so it is divisible by their product $k$. For $k=1$ take $a=b=0$.
+
+  *Step 3.* For every squarefree $k\ge1$ there is a lattice $L$ in $\mathbb R^4$ with $\Delta=k^2$ that consists of integer points for which $x_1^2+x_2^2+x_3^2+x_4^2$ is divisible by $k$. With $a$ and $b$ from the second step let $L$ be spanned by
+  $$(1,0,a,b),\quad(0,1,b,-a),\quad(0,0,k,0),\quad(0,0,0,k).$$
+  The matrix is triangular with diagonal entries $1,1,k,k$, so its determinant is $k^2$. The points of $L$ have integer coordinates with $x_3\equiv ax_1+bx_2$ and $x_4\equiv bx_1-ax_2\pmod k$. The identity [[nt.squares.brahmagupta]] gives $x_3^2+x_4^2\equiv(a^2+b^2)(x_1^2+x_2^2)$, so
+  $$x_1^2+x_2^2+x_3^2+x_4^2\equiv(1+a^2+b^2)(x_1^2+x_2^2)\equiv0\pmod k.$$
+
+  *Step 4.* Every integer $n\ge0$ is a sum of four squares. By the first step let $n=k$ be squarefree. The volume of a ball of radius $r$ in $\mathbb R^4$ is $\frac{\pi^2}2r^4$. Let $C$ be the open ball of all points with $x_1^2+\cdots+x_4^2<2k$. It is convex, it contains $-c$ for each of its points $c$, and its volume is
+  $$\frac{\pi^2}2(2k)^2=2\pi^2k^2>16k^2=2^4\Delta,$$
+  because $\pi^2>8$. By [[nt.squares.minkowski]] it contains a point of $L$ different from $0$. For this point $x_1^2+\cdots+x_4^2$ is a multiple of $k$ that is greater than $0$ and less than $2k$. So it is equal to $k$. $\blacksquare$
+
+  *Remarks*
+
+  The identity for products of sums of four squares was not used.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.four-squares
+requires:
+- atom: nt.squares.minkowski
+  capability: apply
+  reason: Find a lattice point other than the centre in a ball.
+- atom: x.nt.modular.two-squares-mod-p.solution
+  capability: apply
+  reason: Write $-1$ as a sum of two squares modulo each prime.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Combine the solutions for the prime factors of $k$.
+relations:
+- relation: same-idea-as
+  target: ring.gauss.fermat.proof-lattice-in-a-disc
+  reason: The disc becomes a ball in four dimensions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If every squarefree $k\ge1$ is a sum of four squares, then so is every $n\ge0$.
+  title: It is enough to treat squarefree numbers
+- id: s2
+  output: For every squarefree $k\ge1$ there are integers $a$ and $b$ with $a^2+b^2\equiv-1\pmod k$.
+  title: Minus one is a sum of two squares modulo k
+- id: s3
+  output: For every squarefree $k\ge1$ there is a lattice $L$ in $\mathbb R^4$ with $\Delta=k^2$ that consists of
+    integer points for which $x_1^2+x_2^2+x_3^2+x_4^2$ is divisible by $k$.
+  title: A lattice of solutions
+  after:
+  - s2
+- id: s4
+  output: Every integer $n\ge0$ is a sum of four squares.
+  title: A lattice point in the ball
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $n\ge0$.
+  used_in:
+  - s1

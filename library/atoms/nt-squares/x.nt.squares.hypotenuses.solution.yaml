@@ -1,0 +1,59 @@
+id: x.nt.squares.hypotenuses.solution
+kind: solution
+cluster: nt-squares
+status: draft
+title: One good prime factor is enough
+gist: A prime that is one modulo four gives a right triangle, and the other primes can be divided out of any triangle.
+body: |-
+  *The answer*
+
+  Exactly the integers $c$ that have at least one prime factor $p\equiv1\pmod4$. The first ones are $5,10,13,15,17,20$.
+
+  *The argument*
+
+  *Step 1.* If $c=pk$ with a prime $p\equiv1\pmod4$ and an integer $k\ge1$, then $c^2=x^2+y^2$ for some $x,y\ge1$. By [[ring.gauss.fermat]] we can write $p=a^2+b^2$ with $a\ge b\ge0$. Here $b\ne0$, because $p$ is not a square, and $a\ne b$, because $p$ is odd. The identity [[nt.squares.brahmagupta]] for the product of $a^2+b^2$ with itself gives
+  $$p^2=(a^2-b^2)^2+(2ab)^2.$$
+  Both numbers in brackets are positive. Multiplying by $k^2$ gives $x=k(a^2-b^2)$ and $y=2kab$.
+
+  *Step 2.* If $c$ has no prime factor that is $1$ modulo $4$, then $c^2=x^2+y^2$ has no solution with $x,y\ge1$. Suppose there are such $c$ with a solution, and take the smallest one. Since $x^2+y^2\ge2$, we have $c>1$. So $c$ has a prime factor $q$, and $q=2$ or $q\equiv3\pmod4$.
+
+  In both cases $q$ divides $x$ and $y$. For $q\equiv3\pmod4$ this is part (a) of [[nt.squares.which]]. For $q=2$ the sum $x^2+y^2$ is divisible by $4$. Odd squares are $1$ modulo $4$, so the sum would be $1$ or $2$ modulo $4$ if $x$ or $y$ were odd.
+
+  Now $(c/q)^2=(x/q)^2+(y/q)^2$ is a solution in positive integers, and $c/q$ has no prime factor that is $1$ modulo $4$ either. This contradicts the choice of $c$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.squares.hypotenuses
+requires:
+- atom: ring.gauss.fermat
+  capability: apply
+  reason: Write a prime that is $1$ modulo $4$ as a sum of two squares.
+- atom: nt.squares.brahmagupta
+  capability: apply
+  reason: Square a sum of two squares.
+- atom: nt.squares.which
+  capability: apply
+  reason: Divide a prime $q\equiv3\pmod4$ out of both legs.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $c=pk$ with a prime $p\equiv1\pmod4$ and an integer $k\ge1$, then $c^2=x^2+y^2$ for some $x,y\ge1$.
+  title: A prime factor that is one modulo four suffices
+- id: s2
+  output: If $c$ has no prime factor that is $1$ modulo $4$, then $c^2=x^2+y^2$ has no solution with $x,y\ge1$.
+  title: Such a prime factor is necessary
+hypotheses:
+- hypothesis: $x\ge1$ and $y\ge1$.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: A smallest hypotenuse without a good prime factor leads to a smaller one.
+  span:
+  - s2

@@ -1,0 +1,47 @@
+id: nt.squares.coprime-factors.proof
+kind: proof
+cluster: nt-squares
+status: draft
+title: The square of a greatest common divisor
+gist: The rules for greatest common divisors give the root without any factorisation into primes.
+body: |-
+  *The idea*
+
+  If $u=r^2$ and $v=s^2$ with coprime $r$ and $s$, then $w=rs$ and $r=\gcd(u,w)$. So the greatest common divisor of $u$ and $w$ is the only candidate for the root. It remains to compute its square.
+
+  *The argument*
+
+  *Step 1.* We have $\gcd(u,w)^2=u$. For positive integers $\gcd(u,w)^2=\gcd(u^2,w^2)$, because the exponent of each prime in the greatest common divisor is the smaller of the two exponents, and squaring doubles both. A common factor can be taken out of a greatest common divisor. So
+  $$\gcd(u,w)^2=\gcd(u^2,w^2)=\gcd(u^2,uv)=u\cdot\gcd(u,v)=u.$$
+
+  *Step 2.* We have $\gcd(v,w)^2=v$. The hypotheses do not change if $u$ and $v$ are exchanged, so this is the first step again. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.coprime-factors
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\gcd(u,w)^2=u$.
+  title: The square of the greatest common divisor
+- id: s2
+  output: We have $\gcd(v,w)^2=v$.
+  title: The other factor
+  after:
+  - s1
+hypotheses:
+- hypothesis: $uv=w^2$.
+  used_in:
+  - s1
+- hypothesis: $u$ and $v$ have no common divisor greater than $1$.
+  used_in:
+  - s1
+- hypothesis: $u$, $v$ and $w$ are positive.
+  used_in:
+  - s1
+  note: For negative numbers the result holds up to a sign.

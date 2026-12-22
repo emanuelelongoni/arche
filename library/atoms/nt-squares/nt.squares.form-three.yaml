@@ -1,0 +1,18 @@
+id: nt.squares.form-three
+kind: statement
+cluster: nt-squares
+status: draft
+title: Primes of the form x squared plus three y squared
+gist: Apart from three itself, these are the primes with remainder one on division by three.
+body: |-
+  Let $p\ne3$ be a prime. There are integers $x$ and $y$ with $p=x^2+3y^2$ if and only if $p\equiv1\pmod3$.
+
+  For example $7=2^2+3\cdot1^2$, $13=1^2+3\cdot2^2$ and $19=4^2+3\cdot1^2$. The prime $3=0^2+3\cdot1^2$ has the form too, although it is not $1$ modulo $3$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+relations:
+- relation: same-idea-as
+  target: nt.squares.form-two
+  reason: The factor $3$ leads to a remainder modulo $3$.

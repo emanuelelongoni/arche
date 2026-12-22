@@ -1,0 +1,96 @@
+id: nt.squares.fermat-four.proof
+kind: proof
+cluster: nt-squares
+status: draft
+title: A smaller solution from every solution
+gist: The formula for Pythagorean triples, applied twice, turns a solution into one with a smaller z.
+body: |-
+  *The idea*
+
+  A solution is a Pythagorean triple whose shorter sides are squares. The formula for triples produces a second triple, and the square on the even side shows that all its parameters are squares. These squares form a new solution with a smaller $z$. But positive integers cannot decrease for ever.
+
+  *The argument*
+
+  Suppose that there are solutions in positive integers, and let $(x,y,z)$ be one with the smallest $z$.
+
+  *Step 1.* No prime divides both $x$ and $y$. If a prime $q$ divides both, then $q^4$ divides $z^2$, so $q^2$ divides $z$. Then $\bigl(\frac xq,\frac yq,\frac z{q^2}\bigr)$ is a solution with a smaller third number.
+
+  *Step 2.* After exchanging $x$ and $y$ if necessary, there are integers $m>n\ge1$ without a common divisor greater than $1$ and with
+  $$x^2=m^2-n^2,\qquad y^2=2mn,\qquad z=m^2+n^2.$$
+  By the first step $(x^2,y^2,z)$ is a primitive Pythagorean triple. By [[nt.squares.triples]] exactly one of $x^2$ and $y^2$ is even, and we may assume that it is $y^2$. Now apply [[nt.squares.pythagorean]].
+
+  *Step 3.* There are integers $r>s\ge1$ without a common divisor greater than $1$ and with
+  $$x=r^2-s^2,\qquad n=2rs,\qquad m=r^2+s^2.$$
+  The first equation of the second step says $x^2+n^2=m^2$. A prime that divides all three numbers would divide $m$ and $n$. So $(x,n,m)$ is a primitive Pythagorean triple. Since $y^2$ is even, $x$ is odd, and so $n$ is even. Apply [[nt.squares.pythagorean]] again.
+
+  *Step 4.* The numbers $r$, $s$ and $m$ are squares. We have $y^2=2mn=4mrs$, so $y$ is even and
+  $$\Bigl(\frac y2\Bigr)^2=m\cdot rs.$$
+  A prime that divides $m=r^2+s^2$ and one of $r$ and $s$ divides the other one too, which is impossible. So $m$ and $rs$ have no common divisor greater than $1$. By [[nt.squares.coprime-factors]] both are squares. Now $rs$ is a square and $r$ and $s$ have no common divisor greater than $1$, so $r$ and $s$ are squares by the same statement.
+
+  *Step 5.* There is a solution with a smaller third number than $z$. Write $r=X^2$, $s=Y^2$ and $m=Z^2$ with positive integers $X,Y,Z$. The equation $m=r^2+s^2$ becomes $X^4+Y^4=Z^2$. Moreover
+  $$Z\le Z^2=m\le m^2<m^2+n^2=z.$$
+  This contradicts the choice of $z$. So there is no solution. $\blacksquare$
+
+  *Remarks*
+
+  The proof needs the stronger statement with a square on the right. A solution of $x^4+y^4=z^4$ would lead only to a new solution of $X^4+Y^4=Z^2$, and the argument could not be repeated.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.fermat-four
+requires:
+- atom: nt.squares.pythagorean
+  capability: apply
+  reason: Describe two primitive triples by pairs of parameters.
+- atom: nt.squares.triples
+  capability: apply
+  reason: Decide which side of a primitive triple is even.
+- atom: nt.squares.coprime-factors
+  capability: apply
+  reason: Conclude that coprime factors of a square are squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: No prime divides both $x$ and $y$.
+  title: The numbers x and y are coprime
+- id: s2
+  output: After exchanging $x$ and $y$ if necessary, there are integers $m>n\ge1$ without a common divisor greater
+    than $1$ and with
+  title: The first triple
+  after:
+  - s1
+- id: s3
+  output: There are integers $r>s\ge1$ without a common divisor greater than $1$ and with
+  title: The second triple
+  after:
+  - s2
+- id: s4
+  output: The numbers $r$, $s$ and $m$ are squares.
+  title: Three squares
+  after:
+  - s2
+  - s3
+- id: s5
+  output: There is a solution with a smaller third number than $z$.
+  title: A smaller solution
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $x$, $y$ and $z$ are positive.
+  used_in:
+  - s1
+  - s2
+  - s5
+  note: With $y=0$ there are solutions $x^4+0=(x^2)^2$.
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: A solution with the smallest $z$ is shown to produce a smaller one.
+  span: whole

@@ -1,0 +1,65 @@
+id: nt.squares.unique.proof
+kind: proof
+cluster: nt-squares
+status: draft
+title: Two identities for the square of the prime
+gist: The prime must divide one of two mixed terms, and the size of its square leaves two cases.
+body: |-
+  *The idea*
+
+  Multiply the two representations of $p$ with the identity for products. This gives representations of $p^2$ in which one of the two numbers is divisible by $p$. Such a representation has to be $0^2+(\pm p)^2$, and this ties $(c,d)$ to $(a,b)$.
+
+  *The argument*
+
+  *Step 1.* The prime $p$ divides $ad-bc$ or $ad+bc$. Substituting $d^2=p-c^2$ and $b^2=p-a^2$ gives
+  $$(ad-bc)(ad+bc)=a^2d^2-b^2c^2=a^2(p-c^2)-(p-a^2)c^2=p(a^2-c^2).$$
+  A prime that divides a product divides one of the factors.
+
+  The claim does not change if $c$ is replaced by $-c$. This replacement exchanges $ad-bc$ and $ad+bc$. So from now on we may assume that $p$ divides $ad-bc$.
+
+  *Step 2.* Either $ad-bc=0$, or $ad-bc=\pm p$ and $ac+bd=0$. By [[nt.squares.brahmagupta]] we have
+  $$p^2=(a^2+b^2)(c^2+d^2)=(ac+bd)^2+(ad-bc)^2.$$
+  So $|ad-bc|\le p$. A multiple of $p$ in this range is $0$, $p$ or $-p$, and in the last two cases nothing is left for $(ac+bd)^2$.
+
+  *Step 3.* If $ad=bc$, then $(c,d)$ is $(a,b)$ or $(-a,-b)$. The number $a$ is not $0$, since otherwise $p=b^2$ would be a square. The numbers $a$ and $b$ have no common divisor $g>1$, since $g^2$ would divide $p$. So $a\mid bc$ implies $a\mid c$. Write $c=ta$ with an integer $t$. Then $ad=bta$ gives $d=tb$. Now $p=c^2+d^2=t^2p$, so $t=\pm1$.
+
+  *Step 4.* If $ac+bd=0$, then $(c,d)$ is $(-b,a)$ or $(b,-a)$. As in the third step $a\ne0$, and $a$ and $b$ have no common divisor greater than $1$. From $a\mid bd$ we get $a\mid d$. Write $d=ta$. Then $ac=-bta$ gives $c=-tb$, and $p=c^2+d^2=t^2p$ gives $t=\pm1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.squares.unique
+requires:
+- atom: nt.squares.brahmagupta
+  capability: apply
+  reason: Write $p^2$ in two ways as a sum of two squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The prime $p$ divides $ad-bc$ or $ad+bc$.
+  title: The prime divides a mixed term
+- id: s2
+  output: Either $ad-bc=0$, or $ad-bc=\pm p$ and $ac+bd=0$.
+  title: The mixed term is zero or as large as possible
+  after:
+  - s1
+- id: s3
+  output: If $ad=bc$, then $(c,d)$ is $(a,b)$ or $(-a,-b)$.
+  title: The first case
+  after:
+  - s2
+- id: s4
+  output: If $ac+bd=0$, then $(c,d)$ is $(-b,a)$ or $(b,-a)$.
+  title: The second case
+  after:
+  - s2
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s1
+  - s3
+  - s4

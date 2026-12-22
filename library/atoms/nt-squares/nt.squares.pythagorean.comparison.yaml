@@ -1,0 +1,27 @@
+id: nt.squares.pythagorean.comparison
+kind: comparison
+cluster: nt-squares
+status: draft
+title: Three ways to the same formula
+gist: One proof factorises a difference, one draws lines, and one recognises the formula as squaring of complex
+  numbers.
+body: |-
+  All three proofs find the same pair $(m,n)$. For the triple $(5,12,13)$ it is $(3,2)$. Each proof sees something different in it.
+
+  *Two factors.* In [[nt.squares.pythagorean.proof-factorise-the-even-side]] the numbers are square roots: $m^2$ is half of $13+5$, and $n^2$ is half of $13-5$. The proof stays within the integers and is the shortest. It depends on the special fact that $z^2-x^2$ is a product. The same method gives the triples on which the proof of [[nt.squares.fermat-four]] is built.
+
+  *A slope.* In [[nt.squares.pythagorean.proof-lines-through-a-point]] the fraction $\frac nm=\frac23$ is the slope of a line, and it is equal to $\frac{12}{5+13}$. Uniqueness of factorisation plays almost no part. The method finds all rational points of any curve of degree $2$ on which one rational point is known, for example of $X^2+3Y^2=1$. If a line with rational slope meets such a curve in one rational point, then its second point of intersection is rational too, because a quadratic equation with rational coefficients and one rational root has a second rational root. For a curve of degree $3$ the equation has degree $3$. One rational root then says nothing about the two others, and the argument stops.
+
+  *A square root.* In [[nt.squares.pythagorean.proof-a-square-in-the-gaussian-integers]] the pair is the complex number $3+2i$, and $(3+2i)^2=5+12i$. This explains the formula: squaring a complex number squares its length. The proof needs unique factorisation in $\mathbb Z[i]$. With third powers in place of squares it leads to the solutions of $x^2+y^2=z^3$ with coprime $x$ and $y$. For example $(2+i)^3=2+11i$ gives $2^2+11^2=5^3$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.squares.pythagorean.proof-factorise-the-even-side
+- nt.squares.pythagorean.proof-lines-through-a-point
+- nt.squares.pythagorean.proof-a-square-in-the-gaussian-integers
+requires:
+- atom: nt.squares.pythagorean
+  capability: read
+  reason: Know the statement that the proofs share.

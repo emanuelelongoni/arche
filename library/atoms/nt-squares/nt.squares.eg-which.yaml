@@ -1,0 +1,44 @@
+id: nt.squares.eg-which
+kind: example
+cluster: nt-squares
+status: draft
+title: Five consecutive years
+gist: The criterion read from the factorisations of the numbers from 2023 to 2027.
+body: |-
+  *The factorisations*
+
+  $$2023=7\cdot17^2,\quad2024=2^3\cdot11\cdot23,\quad2025=3^4\cdot5^2,\quad2026=2\cdot1013,\quad2027\text{ is prime.}$$
+
+  *Three numbers that are not sums of two squares*
+
+  In $2023$ the prime $7\equiv3\pmod4$ has the exponent $1$. In $2024$ the same is true of $11$ and of $23$. The prime $2027$ is itself $3$ modulo $4$. So by [[nt.squares.which]] none of these three numbers is a sum of two squares.
+
+  *Two numbers that are*
+
+  In $2025$ the only prime that is $3$ modulo $4$ is $3$, and its exponent is $4$. The number is a square, $2025=45^2+0^2$. It has another representation too. Since $25=3^2+4^2$, multiplying by $9^2$ gives
+  $$2025=27^2+36^2.$$
+
+  In $2026$ the prime $1013$ is $1$ modulo $4$. We have $1013=22^2+23^2$ and $2=1^2+1^2$. The identity [[nt.squares.brahmagupta]] with $a=b=1$, $c=22$ and $d=23$ gives
+  $$2026=(22-23)^2+(23+22)^2=1^2+45^2.$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.squares.which
+  capability: apply
+  reason: Decide each case from the prime factorisation.
+- atom: nt.squares.brahmagupta
+  capability: apply
+  reason: Combine the sums for $2$ and $1013$.
+relations:
+- relation: illuminates
+  target: nt.squares.which
+  reason: Neighbouring numbers behave quite differently, because their factorisations have nothing in common.
+parts:
+- id: the-factorisations
+  title: The factorisations
+- id: three-numbers-that-are-not-sums-of-two-squares
+  title: Three numbers that are not sums of two squares
+- id: two-numbers-that-are
+  title: Two numbers that are

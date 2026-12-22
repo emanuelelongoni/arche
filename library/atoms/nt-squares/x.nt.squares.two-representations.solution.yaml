@@ -1,0 +1,84 @@
+id: x.nt.squares.two-representations.solution
+kind: solution
+cluster: nt-squares
+status: draft
+title: A product divisible by n with two small factors
+gist: The number n divides a product of two numbers that are both smaller than n and different from zero.
+body: |-
+  *The answer*
+
+  (a) The number $n$ divides $(ad-bc)(ad+bc)$, but it divides neither factor. So $n$ and $ad-bc$ have a common divisor strictly between $1$ and $n$.
+
+  (b) $1000009=293\cdot3413$.
+
+  *The argument*
+
+  *Step 1.* The number $n$ divides $(ad-bc)(ad+bc)$. With $d^2=n-c^2$ and $b^2=n-a^2$ this product is $a^2(n-c^2)-(n-a^2)c^2=n(a^2-c^2)$.
+
+  *Step 2.* We have $0<|ad-bc|<n$. By [[nt.squares.brahmagupta]], $n^2=(ac+bd)^2+(ad-bc)^2$. Here $a$ and $c$ are odd and not negative, so $ac\ge1$, and $bd\ge0$. Hence $ac+bd>0$ and $|ad-bc|<n$. Suppose $ad=bc$, and put $t=c/a$. Then $c=ta$ and $d=tb$, so $n=c^2+d^2=t^2n$ and $t=\pm1$. Since $a,c>0$, this gives $t=1$ and $(c,d)=(a,b)$, which is excluded.
+
+  *Step 3.* We have $0<ad+bc<n$. The second form of the identity is $n^2=(ac-bd)^2+(ad+bc)^2$. The number $ac-bd$ is odd, since $ac$ is odd and $bd$ is even. So it is not $0$, and $ad+bc<n$. By the second step $ad$ and $bc$ are not equal, so at least one of them is positive and $ad+bc>0$.
+
+  *Step 4.* The greatest common divisor $g$ of $n$ and $ad-bc$ satisfies $1<g<n$. If $g=n$, then $n$ would divide $ad-bc$, against the second step. If $g=1$, then by the first step $n$ would divide $ad+bc$, against the third step.
+
+  *Step 5.* We have $1000009=293\cdot3413$. Take $a=3$, $b=1000$, $c=235$ and $d=972$. Then $ad-bc=2916-235000=-232084$. Euclid's algorithm gives
+  $$\begin{aligned}1000009&=4\cdot232084+71673,\\232084&=3\cdot71673+17065,\\71673&=4\cdot17065+3413,\\17065&=5\cdot3413.\end{aligned}$$
+  So the greatest common divisor is $3413$, and $1000009=293\cdot3413$. $\blacksquare$
+
+  *Remarks*
+
+  Trial division would need all primes up to $293$, which are $62$ primes. Here four divisions with remainder are enough, once the two representations are known.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.squares.two-representations
+requires:
+- atom: nt.squares.brahmagupta
+  capability: apply
+  reason: Bound $ad-bc$ and $ad+bc$ by $n$.
+relations:
+- relation: same-idea-as
+  target: nt.squares.unique.proof
+  reason: The same product appears there, with a prime in place of $n$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number $n$ divides $(ad-bc)(ad+bc)$.
+  title: The product
+- id: s2
+  output: We have $0<|ad-bc|<n$.
+  title: The first factor
+- id: s3
+  output: We have $0<ad+bc<n$.
+  title: The second factor
+- id: s4
+  output: The greatest common divisor $g$ of $n$ and $ad-bc$ satisfies $1<g<n$.
+  title: The common divisor
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: We have $1000009=293\cdot3413$.
+  title: The number 1000009
+  after:
+  - s4
+hypotheses:
+- hypothesis: $a$ and $c$ are odd, $b$ and $d$ are even.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $a,b,c,d\ge0$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $(a,b)\ne(c,d)$.
+  used_in:
+  - s2

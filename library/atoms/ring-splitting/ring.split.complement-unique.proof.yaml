@@ -1,0 +1,111 @@
+id: ring.split.complement-unique.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+proves: ring.split.complement-unique
+title: Multiply by the two pieces of the identity
+gist: An element that annihilates one ideal loses one of its two pieces, and what is left lies in the
+  other ideal.
+body: |-
+  *The idea*
+
+  Elements of $J$ annihilate $I$, because a product of an element of $J$ with an element of $I$ lies in both ideals. To see that nothing else annihilates $I$, write $1 = e + f$ with $e$ in $I$ and $f$ in $J$. An element that annihilates $I$ annihilates $e$, so multiplying it by $1$ leaves only its product with $f$, and that product lies in $J$.
+
+  *The argument*
+
+  *Step 1.* For all $i \in I$ and $j \in J$ we have $ji = 0$ and $ij = 0$. The product $ji$ lies in $I$ by left absorption and in $J$ by right absorption [[ring.split.ideals]]. The product $ij$ lies in $I$ by right absorption and in $J$ by left absorption. Since $I \cap J = \{0\}$, both products are $0$. So $J$ is contained in each of the two sets of the claim.
+
+  *Step 2.* If $ri = 0$ for all $i \in I$, then $r \in J$. Since $R = I \oplus J$ [[ring.split.notation]], there are $e \in I$ and $f \in J$ with $1 = e + f$. The hypothesis on $r$, applied to $i = e$, gives $re = 0$. Hence
+  $$r = r1 = re + rf = rf ,$$
+  and $rf \in J$ by left absorption.
+
+  *Step 3.* If $ir = 0$ for all $i \in I$, then $r \in J$. Take the same $e$ and $f$, and multiply by $1$ on the other side. Now $er = 0$, so
+  $$r = 1r = er + fr = fr ,$$
+  and $fr \in J$ by right absorption. With Steps 1 and 2, this shows that both sets are equal to $J$.
+
+  *Step 4.* The ideal $I$ has no other two-sided complement. Let $J'$ be a two-sided ideal with $R = I \oplus J'$. Steps 1 and 2 apply to $I$ and $J'$, so $J' = \{r \in R : ri = 0 \text{ for all } i \in I\}$. This set is defined by $I$ alone, and it is also equal to $J$. Hence $J' = J$.
+
+  *Step 5.* In $\mathbb Z$ the ideal $2\mathbb Z$ has no complement. If $r \cdot 2 = 0$ then $r = 0$, so only $0$ annihilates $2\mathbb Z$. By Step 2 a complement would be $\{0\}$, but $2\mathbb Z + \{0\} = 2\mathbb Z$ does not contain $1$. $\blacksquare$
+
+  *What the proof uses*
+
+  The elements $e$ and $f$ are the central idempotents of [[ring.split.outward]], with $I = Re$ and $J = Rf$. The proof does not need this. It uses only that they lie in $I$ and $J$ and have sum $1$.
+
+  The identity of $R$ enters in Steps 2 and 3. Step 1 does not use it.
+source:
+  path: library/evidence/ring-splitting.md
+  original: true
+references: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: What the proof uses
+requires:
+- atom: ring.split.complement-unique
+  capability: state
+  reason: Know which two sets are to be shown equal to J.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Place the products ji and ij in both ideals, and the products rf and fr in J.
+- atom: ring.split.notation
+  capability: apply
+  reason: Write 1 as a sum of an element of I and an element of J, and use that the intersection is zero.
+relations:
+- relation: uses
+  target: ring.split.outward
+  reason: The two pieces of 1 chosen here are the central idempotent generators found there. The argument
+    does not use that they are idempotent or central.
+steps:
+- id: products
+  title: Products across the two ideals vanish
+  output: For i in I and j in J, ji = ij = 0, so J lies in both annihilators of I.
+- id: left
+  title: Multiply by the identity on the right
+  output: If ri = 0 for all i in I, then r = rf lies in J.
+- id: right
+  title: Multiply by the identity on the left
+  output: If ir = 0 for all i in I, then r = fr lies in J, so both annihilators equal J.
+  after:
+  - products
+  - left
+- id: unique
+  title: Compare two complements
+  output: Every two-sided complement of I equals J.
+  after:
+  - products
+  - left
+- id: integers
+  title: Test the even integers
+  output: The ideal 2ℤ of ℤ has no complement.
+  after:
+  - left
+hypotheses:
+- hypothesis: R has an identity.
+  used_in:
+  - left
+  - right
+  - unique
+  - integers
+- hypothesis: I and J are two-sided ideals.
+  used_in:
+  - products
+  - left
+  - right
+  - unique
+  - integers
+- hypothesis: I + J = R.
+  used_in:
+  - left
+  - right
+  - unique
+  - integers
+- hypothesis: I ∩ J = {0}.
+  used_in:
+  - products
+  - unique
+- hypothesis: R is commutative.
+  used_in: []
+  note: Not assumed. The two annihilators are treated separately.

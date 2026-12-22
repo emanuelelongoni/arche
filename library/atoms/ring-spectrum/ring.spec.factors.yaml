@@ -2,9 +2,16 @@ id: ring.spec.factors
 kind: statement
 cluster: ring-spectrum
 status: draft
-body: Let R = ℤ/15ℤ. Then 10 and 6 are complementary orthogonal idempotents. The reduction pair C
-  from R to ℤ/3ℤ × ℤ/5ℤ is a ring isomorphism taking them to (1,0) and (0,1). Its inverse is 10u +
-  6v using least representatives of u,v. The images of r·10 and r·6 are (π₃(r),0) and (0,π₅(r)).
+body: |-
+  Let $R = \mathbb Z/15\mathbb Z$. Let $\pi_3 : R \to \mathbb Z/3\mathbb Z$ and $\pi_5 : R \to \mathbb Z/5\mathbb Z$ be the reductions [[ring.residues.all]], and let $C = (\pi_3, \pi_5)$ be the reduction pair from $R$ to $\mathbb Z/3\mathbb Z \times \mathbb Z/5\mathbb Z$.
+
+  (a) The classes $10$ and $6$ in $R$ are orthogonal idempotents [[ring.split.notation]] with sum $1$.
+
+  (b) The map $C$ is an isomorphism of rings, with $C(10) = (1, 0)$ and $C(6) = (0, 1)$.
+
+  (c) The inverse of $C$ sends $(u, v)$ to $10u + 6v$, where $u$ and $v$ are read by their least representatives [[ring.residues.division]].
+
+  (d) For every $r$ in $R$, $C(r \cdot 10) = (\pi_3(r), 0)$ and $C(r \cdot 6) = (0, \pi_5(r))$.
 source:
   path: library/sources/R.p058-061.spectrum.json
   part: factors
@@ -20,3 +27,6 @@ requires:
 - atom: ring.residues.division
   capability: read
   reason: Read u,v by their least representatives.
+title: The integers modulo fifteen as a product of two rings
+gist: The idempotents $10$ and $6$ serve as the two coordinate units for remainders modulo $3$ and modulo
+  $5$.

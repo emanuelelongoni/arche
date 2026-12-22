@@ -108,6 +108,17 @@ membership supplied by the decomposition or `generator`.
 | [Separate multiplication](../atoms/ring-splitting/ring.split.test.proof.yaml) | `separateIff` projects each product equation, applies `rightFromOther` once for each side and uses `criterion`. Sufficiency uses `multiply`. |
 | [Transfer](../atoms/ring-splitting/x.ring.split.triples.solution.yaml) | `triples` forces the multiplier at 1 before the two order checks, applies `ringProduct` and handles the singleton. The return uses `ZeroDivisors.projectRow` and `matrixFailure`. |
 
+## The complement of an ideal (#717)
+
+Original to Archē, for the inquiry "splitting".
+[The statement](../atoms/ring-splitting/ring.split.complement-unique.yaml) says
+that a two-sided complement of a two-sided ideal I is the annihilator of I, on
+either side, and is therefore unique.
+[Its proof](../atoms/ring-splitting/ring.split.complement-unique.proof.yaml)
+multiplies by the two pieces of 1.
+[The comparison](../atoms/ring-splitting/ring.split.complement-unique.comparison.yaml)
+sets it beside the group V₄. The proof has no Lean certificate yet.
+
 ## Reproduce
 
 ```sh

@@ -1,0 +1,76 @@
+id: ring.split.complement-unique.comparison
+kind: comparison
+cluster: ring-splitting
+status: draft
+title: Why an ideal has one complement and a normal subgroup may have several
+gist: The four elements of $V_4$, given different multiplications, show what the identity element adds
+  to the vanishing of products.
+compares:
+- ring.split.complement-unique.proof
+- grp.series.unique-decomposition-without-central-automorphisms.proof-centralisers-of-complementary-factors
+body: |-
+  *The same four elements*
+
+  By [[ring.split.complement-unique]], a two-sided ideal of a ring with identity has at most one two-sided complement. The corresponding statement for normal subgroups is false. In $V_4 = \{1, a, b, ab\}$ the subgroup $\langle a \rangle$ has the two complements $\langle b \rangle$ and $\langle ab \rangle$, both normal [[grp.series.eg-decomposable-in-more-than-one-way]].
+
+  Write the group additively, as $\mathbb Z/2 \times \mathbb Z/2$ with $a = (1, 0)$ and $b = (0, 1)$ [[grp.zoo.v4]], and put
+  $$A = \{(0,0), (1,0)\}, \qquad B = \{(0,0), (0,1)\}, \qquad D = \{(0,0), (1,1)\} .$$
+  As subgroups, $B$ and $D$ are both complements of $A$. Now multiply coordinate by coordinate. This gives a ring with identity $(1, 1)$, in which $A$ and $B$ are ideals. But $D$ is not an ideal, since $(1,0)(1,1) = (1,0)$ is not in $D$. So the multiplication has chosen one of the two complements.
+
+  *Where the vanishing products are used*
+
+  The proof [[ring.split.complement-unique.proof]] has two halves. Let $R = I \oplus J$ as in the theorem. The first half shows that a complement $J$ is contained in the annihilator of $I$. A product $ji$ lies in both ideals, so it is $0$; that is, $JI = 0$. For $A$ in place of $I$, the subgroup $D$ fails this test, because $(1,1)(1,0) = (1,0) \ne 0$.
+
+  A group has only one operation, and the same use of the intersection gives less. Two normal subgroups that meet only in the identity commute element by element [[grp.products.normal-trivial-intersection-commute]]. So if $H$ is a normal subgroup of a group, every normal complement of $H$ lies in the centraliser of $H$, the subgroup of all elements that commute with every element of $H$ [[grp.cosets.centraliser]]. In $V_4$ all elements commute, so the centraliser of $\langle a \rangle$ is the whole group. It contains $\langle b \rangle$, $\langle ab \rangle$ and $\langle a \rangle$ itself, and commuting does not tell them apart.
+
+  *Where the identity is used*
+
+  The second half shows that the annihilator of $I$ is no larger than $J$. The proof multiplies an annihilating element $r$ by $1 = e + f$. To see what this excludes, write $r = x + y$ with $x \in I$ and $y \in J$, and suppose that $r$ annihilates $I$. Since $y$ annihilates $I$, so does $x$. The question is whether an element $x$ of $I$ that annihilates $I$ must be $0$. Here the identity is needed. If $1 = e + f$ with $e \in I$ and $f \in J$, then $x = xe + xf$. The first term is $0$ because $x$ annihilates $I$, and the second is $0$ because it lies in $I \cap J$. So $x = 0$ and $r = y \in J$.
+
+  Without an identity this fails, even though the products between complementary ideals still vanish. Keep the additive group $\mathbb Z/2 \times \mathbb Z/2$ and let every product be $(0,0)$. The associative and distributive laws hold, but there is no identity. Every subgroup is now a two-sided ideal, so $B$ and $D$ are two different ideals that are complements of $A$. We have $BA = 0$ and $DA = 0$, and the first half of the proof is still correct. The conclusion of the second half is false, since the annihilator of $A$ is the whole ring. So the uniqueness needs both facts. The vanishing products put every complement inside the annihilator, and the identity keeps the annihilator from being larger.
+
+  *What replaces the identity in a group*
+
+  There are groups in which a direct factor is determined by its complement. Step 1 of [[grp.series.unique-decomposition-without-central-automorphisms.proof-centralisers-of-complementary-factors]] shows that if $G$ is the internal direct product of $K$ and $M$, and the centre of $G$ is trivial, then $K$ is the centraliser of $M$. The argument has the same two halves. Elements of $K$ commute with $M$. If a product $km$ commutes with $M$, then so does $m$, and it remains to show that an element $m$ of $M$ that commutes with all of $M$ is trivial. Such an $m$ is central in $G$, and the hypothesis on the centre finishes the proof.
+
+  An element of $M$ that commutes with $M$ thus plays the part of an element of $I$ that annihilates $I$. In a group a hypothesis is needed to exclude it, and in $V_4$ the hypothesis fails. In a ring the identity excludes it.
+source:
+  path: library/evidence/ring-splitting.md
+  original: true
+references: []
+parts:
+- id: elements
+  title: The same four elements
+  reason: One additive group carries all three structures, so any difference comes from the multiplication.
+- id: products
+  title: Where the vanishing products are used
+  reason: The diagonal subgroup fails exactly this test, and the test by commuting excludes nothing in
+    V₄.
+- id: identity
+  title: Where the identity is used
+  reason: With all products zero, the first half of the proof holds and the uniqueness is false.
+- id: centre
+  title: What replaces the identity in a group
+  reason: A trivial centre does in the group proof what the identity element does in the ring proof.
+requires:
+- atom: ring.split.complement-unique
+  capability: state
+  reason: Set the uniqueness of the complement ideal against the several normal complements in V₄.
+- atom: ring.split.complement-unique.proof
+  capability: explain
+  reason: Separate the inclusion that uses vanishing products from the one that uses the identity.
+- atom: grp.zoo.v4
+  capability: read
+  reason: Read the four elements additively as pairs of residues modulo 2.
+- atom: grp.series.eg-decomposable-in-more-than-one-way
+  capability: read
+  reason: Take the two complementary direct factors of the subgroup generated by a.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: apply
+  reason: Place every normal complement inside the centraliser.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centraliser takes the place of the annihilator.
+- atom: grp.series.unique-decomposition-without-central-automorphisms.proof-centralisers-of-complementary-factors
+  capability: explain
+  reason: Follow its first step, which recovers a factor from its complement when the centre is trivial.

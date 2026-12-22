@@ -2,8 +2,9 @@ id: ring.split.criterion
 kind: statement
 cluster: ring-splitting
 status: draft
-body: Suppose e and f are orthogonal idempotents summing to 1. Both Re and Rf are two-sided ideals
-  if and only if e is central.
+body: Let $R$ be a ring with identity, and let $e$ and $f$ be orthogonal idempotents of $R$ with $e +
+  f = 1$ [[ring.split.notation]]. Then $Re$ and $Rf$ are both two-sided ideals [[ring.split.ideals]] if
+  and only if $e$ is central [[ring.split.central]].
 source:
   path: library/sources/R.x2.25.json
   part: criterion
@@ -16,3 +17,9 @@ requires:
 - atom: ring.split.central
   capability: read
   reason: Read the universal commutation test and two-sidedness.
+- atom: ring.split.ideals
+  capability: read
+  reason: Both absorption laws are demanded of Re and of Rf.
+title: When complementary idempotents give two-sided ideals
+gist: Centrality of one idempotent is exactly what the two left ideals need in order to absorb on the
+  right as well.

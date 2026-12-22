@@ -2,9 +2,14 @@ id: ring.split.product
 kind: statement
 cluster: ring-splitting
 status: draft
-body: Let e be a central idempotent and f = 1 − e. Then e,f are central orthogonal idempotents
-  summing to 1. The two-sided ideals Re and Rf are rings with identities e and f. The ring isomorphism
-  R → Re × Rf given by r ↦ (re,rf) sends 1 to (e,f) and has inverse (x,y) ↦ x + y.
+body: |-
+  Let $R$ be a ring with identity, let $e$ be a central [[ring.split.central]] idempotent [[ring.split.notation]] of $R$, and let $f = 1 - e$. Then the following hold.
+
+  (a) The elements $e$ and $f$ are central orthogonal idempotents with $e + f = 1$.
+
+  (b) The two-sided ideals $Re$ and $Rf$ are rings, with identities $e$ and $f$ respectively.
+
+  (c) The map $R \to Re \times Rf$ given by $r \mapsto (re, rf)$ is an isomorphism of rings. It sends $1$ to $(e, f)$, and its inverse is $(x, y) \mapsto x + y$.
 source:
   path: library/sources/R.x2.25.json
   part: product
@@ -17,3 +22,5 @@ requires:
 - atom: ring.split.notation
   capability: read
   reason: Read the pair and the left multiples.
+title: A central idempotent splits the ring
+gist: One central solution of $x^2 = x$ is enough to write a ring as a product of two rings.

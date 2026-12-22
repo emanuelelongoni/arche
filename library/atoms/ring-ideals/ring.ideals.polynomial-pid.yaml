@@ -1,0 +1,25 @@
+id: ring.ideals.polynomial-pid
+kind: statement
+cluster: ring-ideals
+status: draft
+title: The monic generator over a field
+gist: Each nonzero ideal of a polynomial ring in one variable over a field has a unique monic generator.
+body: For a field $F$, the ring $F[x]$ is a principal ideal domain. For every $h\in F[x]$ its multiples form
+  the principal ideal $(h)$ by [[geo.vanish.principal]]. For example, $(x)$ consists of the polynomials with
+  zero constant term because multiplying by $x$ shifts each coefficient up one degree. The zero ideal is $(0)$.
+  Every nonzero ideal has a unique **monic** generator, meaning one with leading coefficient $1$. Its degree
+  is least among the degrees of nonzero members of the ideal.
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: geo.vanish.principal
+  capability: read
+  reason: Interpret multiples in a polynomial ring.
+- atom: ring.euclid.generator
+  capability: state
+  reason: Understand the principal ideal domain conclusion.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Compare degrees and leading coefficients.

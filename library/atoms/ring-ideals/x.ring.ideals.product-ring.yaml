@@ -1,0 +1,23 @@
+id: x.ring.ideals.product-ring
+kind: problem
+cluster: ring-ideals
+status: draft
+title: Ideals in a product of two rings
+gist: Determine how much the two projections tell us about an ideal of a product.
+body: Let $R,S$ be rings with identities. Show that the two-sided ideals [[ring.split.ideals]] in $R\times S$ are
+  precisely the sets $I\times J$ for two-sided ideals $I\subseteq R$ and $J\subseteq S$. Explain where identities
+  enter and give an additive subgroup of a product that is not a product of subgroups.
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Test absorption in the two coordinates separately.
+source:
+  path: library/evidence/matrix-ideals.md
+  original: true
+references: []
+exercises:
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

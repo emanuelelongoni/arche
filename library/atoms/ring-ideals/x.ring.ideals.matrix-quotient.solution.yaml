@@ -1,0 +1,44 @@
+id: x.ring.ideals.matrix-quotient.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Applying the entrywise quotient isomorphism
+gist: Matrices over a quotient ring form the quotient of the matrix ring by the matrices over the ideal.
+body: |-
+  *Answer*
+
+  The isomorphism takes $A+M_n(I)$ to $(A_{ij}+I)_{ij}$. Each entry forgets exactly the differences in $I$.
+
+  *The argument*
+
+  *Step 1.* Entrywise reduction gives the required isomorphism. Because $R$ has identity, $I$ is two-sided and $n$ is positive, [[ring.ideals.matrix-quotient]] applies. Its reduction map uses precisely the prescribed modulus $M_n(I)$, so it supplies a well-defined unital bijection preserving both operations. $\blacksquare$
+requires:
+- atom: ring.ideals.matrix-quotient
+  capability: apply
+  reason: Apply the theorem on reducing a matrix entry by entry to the given rings.
+source:
+  path: library/evidence/matrix-ideals.md
+  original: true
+references: []
+solves: x.ring.ideals.matrix-quotient
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the theorem
+  output: Entrywise reduction gives the required isomorphism.
+hypotheses:
+- hypothesis: I is a two-sided ideal of a ring with identity.
+  used_in:
+  - s1
+- hypothesis: The index set is finite.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/MatrixIdeals.lean
+  declaration: Arche.MatrixIdeals.quotient
+  scope: Provides an actual RingEquiv and its entry formula on every representative. RingHom.mapMatrix handles the
+    operations, RingCon.lift handles descent and the entry test proves injectivity.

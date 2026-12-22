@@ -2,8 +2,10 @@ id: ring.spec.bezout
 kind: explanation
 cluster: ring-spectrum
 status: draft
-body: Quote the Bézout rule for powers in a commutative ring with identity. If xa + yb = 1 for some
-  ring elements x,y then for each positive n there exist u,v with uaⁿ + vbⁿ = 1.
+body: |-
+  Use the Bézout rule for powers in a commutative ring with identity. If xa + yb = 1 for some ring elements x,y then for each positive n there exist u,v with uaⁿ + vbⁿ = 1.
+
+  For instance $(-1)2+3=1$ gives coprime integers, and $(-2)2^2+3^2=1$ works for their squares. The general derivation in [[ring.crt.bezout-powers]] also permits unequal exponents.
 source:
   path: library/sources/R.p058-061.spectrum.json
   part: bezout
@@ -12,4 +14,9 @@ references:
 requires:
 - atom: ring.divisors.ring
   capability: read
-  reason: Use commutativity in addition to the unital ring laws.
+  reason: Permit coefficients to commute with the elements used in the two powers.
+- atom: ring.crt.bezout-powers
+  capability: apply
+  reason: Use preservation of coprimeness to justify the power rule.
+title: Bézout coefficients for powers
+gist: A Bézout identity for two elements gives another for their positive powers.

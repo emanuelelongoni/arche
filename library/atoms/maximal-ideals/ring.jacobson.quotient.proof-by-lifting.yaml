@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $x+J\in J(R/J)$ then $(1-rx)+J$ is a unit for every $r\in R$. Here $J=J(R)$. Apply [[ring.jacobson.units]] in the quotient with multiplier $r+J$. The quotient map preserves the operations, so the tested unit is
+  *Step 1.* If $x+J\in J(R/J)$ then $(1-rx)+J$ is a unit for every $r\in R$. Here $J=J(R)$ as in [[ring.jacobson]]. Apply [[ring.jacobson.units]] in the quotient with multiplier $r+J$. The quotient map preserves the operations, so the tested unit is
   $$(1+J)-(r+J)(x+J)=(1-rx)+J.$$
 
   *Step 2.* The class $x+J$ equals $0+J$. By [[ring.jacobson.lift-unit]] every $1-rx$ is therefore invertible in $R$. Applying the criterion now in $R$ gives $x\in J$. Thus only zero can belong to the quotient radical, and zero belongs because it lies in every ideal. $\blacksquare$
@@ -29,6 +29,9 @@ requires:
 - atom: ring.residues.quotient
   capability: apply
   reason: Represent a class and compute its products by representatives.
+- atom: ring.jacobson
+  capability: read
+  reason: Interpret the Jacobson radical as the intersection of all maximal ideals.
 parts:
 - id: idea
   title: The idea
@@ -55,6 +58,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/RadicalUnits.lean
   declaration: Arche.RadicalUnits.liftProof
-  scope: Use a representative, unitTest in the quotient, liftUnit for every multiplier, then unitTest upstairs
-    and the quotient kernel.
+  scope: Use a representative, unitTest in the quotient, liftUnit for every multiplier, then unitTest upstairs and
+    the quotient kernel.
 proves: ring.jacobson.quotient

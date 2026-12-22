@@ -3,8 +3,7 @@ kind: proof
 cluster: maximal-ideals
 status: draft
 title: How a maximal ideal detects a failed unit test
-gist: A failed unit test produces a maximal ideal missing the element, and a missing element produces a failed
-  test.
+gist: A failed unit test produces a maximal ideal missing the element, and a missing element produces a failed test.
 body: |-
   *The idea*
 
@@ -12,11 +11,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $a\in J(R)$ then every $1-ra$ is a unit. Suppose $1-ra$ were a nonunit. Its principal ideal would be proper, since an equation $v(1-ra)=1$ would give an inverse. By the maximal ideal existence theorem it lies in some maximal ideal $M$. Because $a\in M$, absorption and addition give
+  *Step 1.* If $a\in J(R)$ then every $1-ra$ is a unit. Suppose $1-ra$ were a nonunit. Its principal ideal [[ring.chains.span]] would be proper, since by [[ring.factors.associates]] membership of $1$ would give an equation $v(1-ra)=1$, hence an inverse. By [[ring.maximal.above]] the ideal lies in some maximal ideal $M$. This is the nonunit test [[ring.maximal.nonunits]] in this case. By [[ring.jacobson]] we have $a\in M$, so absorption and addition [[ring.split.ideals]] give
   $$1=(1-ra)+ra\in M.$$
   This contradicts properness. In the zero ring this obstruction never arises, since the only element is a unit.
 
-  *Step 2.* If every $1-ra$ is a unit then $a\in J(R)$. If a maximal ideal $M$ missed $a$, the ideal $M+(a)$ would strictly contain $M$ and hence equal $R$. Its elements are sums of an element of $M$ and a multiple of $a$. In particular
+  *Step 2.* If every $1-ra$ is a unit then $a\in J(R)$. If a maximal ideal $M$ missed $a$, the ideal $M+(a)$ would strictly contain $M$ and hence equal $R$ by [[ring.maximal.definition]]. By [[ring.ideals.binary-sum]] its elements are sums of an element of $M$ and a multiple of $a$. In particular
   $$1=ra+m,\qquad m\in M.$$
   But $m=1-ra$ would be a unit, so multiplication by its inverse would put $1$ in $M$. Thus no maximal ideal misses $a$. $\blacksquare$
 source:
@@ -33,6 +32,21 @@ requires:
 - atom: ring.chains.span
   capability: apply
   reason: Generate the least ideal containing the nonunit and the least ideal containing the missing element.
+- atom: ring.jacobson
+  capability: read
+  reason: Interpret the Jacobson radical as the intersection of all maximal ideals.
+- atom: ring.maximal.definition
+  capability: read
+  reason: A maximal ideal is proper and has no strictly larger proper ideal.
+- atom: ring.maximal.above
+  capability: apply
+  reason: Extend the proper principal ideal to a maximal ideal.
+- atom: ring.maximal.nonunits
+  capability: state
+  reason: Recognize the test for nonunits in the forward implication.
+- atom: ring.ideals.binary-sum
+  capability: apply
+  reason: Write 1 in the sum as an element of M plus a multiple of a.
 parts:
 - id: idea
   title: The idea
@@ -58,6 +72,3 @@ lean:
   scope: The radical is the infimum of all maximal ideals. The forward direction uses exists_max_ideal_of_mem_nonunits
     and the reverse uses IsMaximal.exists_inv for the decomposition of the identity.
 proves: ring.jacobson.units
-annotations:
-  quoted:
-  - The maximal ideal existence theorem puts any proper ideal inside a maximal one.

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The product $st$ is a unit. For $1-st\in J(R)$, [[ring.jacobson.units]] permits the multiplier $1$. The resulting unit is
+  *Step 1.* The product $st$ is a unit. Write $J(R)$ for the Jacobson radical [[ring.jacobson]]. Since $1-st\in J(R)$, [[ring.jacobson.units]] permits the multiplier $1$. The resulting unit is
   $$1-1(1-st)=st.$$
 
   *Step 2.* The element $s$ is a unit, so $b=sa$ makes $a,b$ unit related. If $v$ is inverse to $st$, then $s(tv)=(st)v=1$. Commutativity gives $(tv)s=1$ too, proving invertibility. The assertion for $b$ is now [[ring.factors.unit-related]]. $\blacksquare$
@@ -26,6 +26,9 @@ requires:
 - atom: ring.factors.unit-related
   capability: state
   reason: Read the invertible factor as the required relation.
+- atom: ring.jacobson
+  capability: read
+  reason: Interpret the Jacobson radical as the intersection of all maximal ideals.
 parts:
 - id: idea
   title: The idea

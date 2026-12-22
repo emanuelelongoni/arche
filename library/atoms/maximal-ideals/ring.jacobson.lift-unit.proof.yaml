@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There is $y\in R$ with $z=yu-1\in J(R)$. Write $J=J(R)$. Choose $y$ representing the inverse of $u+J$. By [[ring.residues.quotient]] the equality
+  *Step 1.* There is $y\in R$ with $z=yu-1\in J(R)$. Write $J=J(R)$ as in [[ring.jacobson]]. Choose $y$ representing the inverse of $u+J$. By [[ring.residues.quotient]] the equality
   $$(y+J)(u+J)=1+J$$
   means that $yu$ differs from $1$ by an element of $J$.
 
@@ -29,6 +29,9 @@ requires:
 - atom: ring.jacobson.units
   capability: apply
   reason: Apply the unit criterion to the error with multiplier −1.
+- atom: ring.jacobson
+  capability: read
+  reason: Interpret the Jacobson radical as the intersection of all maximal ideals.
 parts:
 - id: idea
   title: The idea

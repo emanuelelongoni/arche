@@ -3,12 +3,12 @@ kind: example
 cluster: maximal-ideals
 status: draft
 title: A Jacobson radical larger than the nilradical
-gist: In formal power series with rational coefficients the variable belongs to the Jacobson radical but is
-  not nilpotent.
+gist: In formal power series with rational coefficients the variable belongs to the Jacobson radical but is not
+  nilpotent.
 body: |-
-  The formal series ring $R=\mathbb Q[\![x]\!]$ has $\operatorname{Nil}(R)\subsetneq J(R)$. Every nilpotent passes the unit test by [[ring.jacobson.nilpotent]], but the variable $x$ passes it too. Every multiple $rx$ has zero constant coefficient. Consequently $1-rx$ has constant coefficient $1$ and is a unit by [[ring.seq.series.unit]], since $1$ is a unit of the coefficient field. Thus $x\in J(R)$ by [[ring.jacobson.units]].
+  The formal series ring $R=\mathbb Q[\![x]\!]$ has $\operatorname{Nil}(R)\subsetneq J(R)$. The intersection over primes [[ring.nilradical]] lies in the intersection over maximal ideals [[ring.jacobson]] by [[ring.nilradical.jacobson]]. Every nilpotent passes the unit test by [[ring.jacobson.nilpotent]], but the variable $x$ passes it too. Every multiple $rx$ has zero constant coefficient. Consequently $1-rx$ has constant coefficient $1$ and is a unit by [[ring.seq.series.unit]], since $1$ is a unit of the coefficient field. Thus $x\in J(R)$ by [[ring.jacobson.units]].
 
-  For example, when $r=2$ the inverse is $1+2x+4x^2+8x^3+\cdots$, since multiplication by $1-2x$ cancels every term of positive degree. But for any $n\ge1$ the coefficient of $x^n$ in the power $x^n$ is $1$. Thus no power vanishes and $x\notin\operatorname{Nil}(R)$.
+  For example, when $r=2$ the inverse is $1+2x+4x^2+8x^3+\cdots$, since multiplication by $1-2x$ cancels every term of positive degree. But for any $n\ge1$ the coefficient of $x^n$ in the power $x^n$ is $1$. Thus no positive power vanishes. The variable is not nilpotent [[ring.spec.nil]], so by [[ring.spec.radical]] $x\notin\operatorname{Nil}(R)$.
 source:
   path: library/evidence/radical-units.md
   original: true
@@ -26,8 +26,20 @@ requires:
 - atom: ring.seq.series.unit
   capability: apply
   reason: Deduce invertibility of $1-rx$ from its constant coefficient $1$.
+- atom: ring.jacobson
+  capability: read
+  reason: Interpret the Jacobson radical as the intersection of all maximal ideals.
+- atom: ring.nilradical
+  capability: read
+  reason: Interpret the nilradical as the intersection of all prime ideals.
+- atom: ring.nilradical.jacobson
+  capability: apply
+  reason: Pass from membership in every prime ideal to membership in every maximal ideal.
+- atom: ring.spec.radical
+  capability: apply
+  reason: Exclude x from the nilradical by showing that no positive power vanishes.
 lean:
   path: lean/Arche/Lessons/Rings/RadicalUnits.lean
   declaration: Arche.RadicalUnits.strictExample
-  scope: Use the constant coefficient criterion for membership and read coefficient n of the nth power of the
-    variable to exclude nilpotence.
+  scope: Use the constant coefficient criterion for membership and read coefficient n of the nth power of the variable
+    to exclude nilpotence.

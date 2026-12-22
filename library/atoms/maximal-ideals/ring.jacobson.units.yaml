@@ -3,12 +3,11 @@ kind: statement
 cluster: maximal-ideals
 status: draft
 title: The unit test for the Jacobson radical
-gist: An element belongs to every maximal ideal exactly when subtracting any multiple of it from $1$ gives
-  a unit.
+gist: An element belongs to every maximal ideal exactly when subtracting any multiple of it from $1$ gives a unit.
 body: |-
-  Let $R$ be a commutative ring with identity. Its Jacobson radical $J(R)$ is the intersection of its maximal ideals, where a maximal ideal is a proper ideal maximal under inclusion among proper ideals. For $a\in R$,
+  Let $R$ be a commutative ring [[ring.commutative]] with identity. Its Jacobson radical $J(R)$ [[ring.jacobson]] is the intersection of its maximal ideals, where a maximal ideal [[ring.maximal.definition]] is a proper ideal maximal under inclusion among proper ideals. For $a\in R$,
   $$a\in J(R)\quad\Longleftrightarrow\quad 1-ra\text{ is a unit for every }r\in R.$$
-  A unit has a multiplicative inverse. If $R$ is the zero ring there are no maximal ideals, so the intersection is $R$. Its sole element is also the identity and is its own inverse.
+  A unit [[ring.local]] has a multiplicative inverse. If $R$ is the zero ring there are no maximal ideals, so the intersection is $R$. Its sole element is also the identity and is its own inverse.
 source:
   path: library/evidence/radical-units.md
   original: true
@@ -17,6 +16,12 @@ requires:
 - atom: ring.commutative
   capability: read
   reason: Read the commutative ring convention including the zero ring.
-- atom: ring.split.ideals
+- atom: ring.jacobson
   capability: read
-  reason: Read absorption in every ideal in the intersection.
+  reason: Interpret the Jacobson radical as the intersection of all maximal ideals.
+- atom: ring.local
+  capability: read
+  reason: A unit has a two-sided inverse in the given ring.
+- atom: ring.maximal.definition
+  capability: read
+  reason: A maximal ideal is proper and has no strictly larger proper ideal.

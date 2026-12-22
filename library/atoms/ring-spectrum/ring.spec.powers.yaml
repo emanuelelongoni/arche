@@ -2,8 +2,8 @@ id: ring.spec.powers
 kind: statement
 cluster: ring-spectrum
 status: draft
-body: For any prime P, if xⁿ ∈ P for a positive integer n, then x ∈ P. In particular every prime contains
-  every nilpotent.
+body: Work in a commutative ring with identity. For any prime ideal P, if xⁿ ∈ P for a positive integer
+  n, then x ∈ P. In particular every prime contains every nilpotent.
 source:
   path: library/sources/R.p058-061.spectrum.json
   part: powers
@@ -16,3 +16,5 @@ requires:
 - atom: ring.spec.nil
   capability: read
   reason: Read the positive power condition.
+title: Powers in a prime ideal
+gist: A prime ideal contains the base of each positive power it contains, hence every nilpotent.

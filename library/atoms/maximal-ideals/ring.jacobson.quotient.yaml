@@ -5,7 +5,7 @@ status: draft
 title: Quotient by the Jacobson radical
 gist: Factoring a commutative ring by its Jacobson radical leaves zero Jacobson radical.
 body: |-
-  For a commutative ring $R$ with identity, write $J=J(R)$ for its Jacobson radical. Then
+  For a commutative ring $R$ with identity, write $J=J(R)$ for its Jacobson radical [[ring.jacobson]]. Then
   $$J(R/J)=\{0+J\}.$$
   Equivalently, every nonzero class misses some maximal ideal of the quotient.
 source:
@@ -13,9 +13,9 @@ source:
   original: true
 references: []
 requires:
-- atom: ring.jacobson.units
-  capability: state
-  reason: Read the radical as an intersection, now in the quotient.
 - atom: ring.residues.quotient
   capability: read
   reason: Identify the class of zero in the quotient.
+- atom: ring.jacobson
+  capability: read
+  reason: Interpret the Jacobson radical as the intersection of all maximal ideals.

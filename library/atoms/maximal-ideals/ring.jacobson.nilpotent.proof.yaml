@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Each nilpotent $a$ belongs to $J(R)$. This is the nilradical inclusion applied to $a$. Indeed, let $a^n=0$ with $n\ge1$. Each maximal ideal $M$ is prime because $R/M$ is a field, so $a^n\in M$ implies $a\in M$ by [[ring.spec.powers]].
+  *Step 1.* Each nilpotent $a$ belongs to $J(R)$. Let $a^n=0$ with $n\ge1$. The inclusion [[ring.nilradical.jacobson]] takes the intersection over primes [[ring.nilradical]] into the intersection over maximal ideals [[ring.jacobson]]. To see how this works for $a$, take any maximal ideal $M$. It is prime by [[ring.spec.maximal]], and $a^n=0\in M$, so $a\in M$ by [[ring.spec.powers]].
 
   *Step 2.* For all $r\in R$ the element $1-ra$ is invertible. This follows from [[ring.jacobson.units]] because $a$ belongs to every maximal ideal. $\blacksquare$
 source:
@@ -25,6 +25,18 @@ requires:
 - atom: ring.jacobson.units
   capability: apply
   reason: Convert membership in every maximal ideal into invertibility for every multiplier.
+- atom: ring.jacobson
+  capability: read
+  reason: Interpret the Jacobson radical as the intersection of all maximal ideals.
+- atom: ring.nilradical
+  capability: read
+  reason: Interpret the nilradical as the intersection of all prime ideals.
+- atom: ring.nilradical.jacobson
+  capability: apply
+  reason: Pass from membership in every prime ideal to membership in every maximal ideal.
+- atom: ring.spec.maximal
+  capability: apply
+  reason: Explain why the intersection over all primes lies in the intersection over maximal ideals.
 parts:
 - id: idea
   title: The idea
@@ -55,9 +67,5 @@ lean:
 proves: ring.jacobson.nilpotent
 relations:
 - target: ring.divisors.geometric-inverse
-  reason: The geometric sum gives an explicit inverse for a nilpotent multiple, without going through maximal
-    ideals.
+  reason: The geometric sum gives an explicit inverse for a nilpotent multiple, without going through maximal ideals.
   relation: illuminates
-annotations:
-  quoted:
-  - The quotient by a maximal ideal of a commutative ring is a field, so the ideal is prime.

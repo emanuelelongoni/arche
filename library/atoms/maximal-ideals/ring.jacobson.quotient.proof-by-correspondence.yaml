@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For every maximal ideal $M$ of $R$, its image $M/J$ is maximal in $R/J$. Here $J=J(R)$ lies in $M$ by definition. Under the quotient map $q$, the preimage of $M/J$ is exactly $M$ because $q(x)=q(m)$ with $m\in M$ implies $x-m\in J\subseteq M$. Thus the image is proper. By the correspondence theorem a strictly larger proper ideal would pull back to a strictly larger proper ideal than $M$, which is impossible.
+  *Step 1.* For every maximal ideal $M$ of $R$, its image $M/J$ is maximal in $R/J$. Here $J=J(R)$ lies in $M$ by definition [[ring.jacobson]]. Under the quotient map [[ring.residues.quotient]] $q$, the preimage of $M/J$ is exactly $M$ because $q(x)=q(m)$ with $m\in M$ implies $x-m\in J\subseteq M$. Thus the image is proper. By the quoted correspondence theorem a strictly larger proper ideal would pull back to a strictly larger proper ideal than $M$, which is impossible.
 
   *Step 2.* Any class in the Jacobson radical of the quotient equals $0+J$. If $x+J$ belongs to every maximal ideal of $R/J$, then it belongs to each $M/J$ by maximality of that image. Taking preimages gives
   $$x\in\bigcap_{M\text{ maximal in }R} M=J.$$
@@ -28,9 +28,9 @@ requires:
 - atom: ring.residues.quotient
   capability: apply
   reason: Pull each maximal image back along the quotient map.
-- atom: ring.jacobson.units
-  capability: state
-  reason: Use the intersection description in the original ring and its quotient.
+- atom: ring.jacobson
+  capability: read
+  reason: Interpret the Jacobson radical as the intersection of all maximal ideals.
 parts:
 - id: idea
   title: The idea
@@ -59,20 +59,18 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/RadicalUnits.lean
   declaration: Arche.RadicalUnits.corresponding
-  scope: For each maximal ideal use the surjective correspondence since the kernel is contained in it, then
-    comap_map_of_surjective to recover membership upstairs.
+  scope: For each maximal ideal use the surjective correspondence since the kernel is contained in it, then comap_map_of_surjective
+    to recover membership upstairs.
 proves: ring.jacobson.quotient
 techniques:
 - atom: tech.lift-from-a-quotient
-  citation: The ideal version of subgroup correspondence pulls a quotient ideal back to a candidate above the
-    kernel.
+  citation: The ideal version of subgroup correspondence pulls a quotient ideal back to a candidate above the kernel.
   span:
   - s1
   - s2
 annotations:
   quoted:
-  - The correspondence theorem identifies ideals of a quotient with ideals containing the kernel, preserving
-    inclusion.
+  - The correspondence theorem identifies ideals of a quotient with ideals containing the kernel, preserving inclusion.
 relations:
 - target: ring.jacobson.quotient.proof-by-lifting
   reason: Compare the use of ideal correspondence with lifting units between two applications of the unit test.

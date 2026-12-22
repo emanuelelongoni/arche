@@ -3,8 +3,8 @@ kind: proof
 cluster: maximal-ideals
 status: draft
 title: Replacing cancellation by radical membership
-gist: The defect of the two multipliers for mutual divisors is annihilated by one divisor, so the radical test
-  supplies a unit.
+gist: The defect of the two multipliers for mutual divisors is annihilated by one divisor, so the radical test supplies
+  a unit.
 body: |-
   *The idea*
 
@@ -18,7 +18,7 @@ body: |-
 
   *Step 2.* For $b\ne0$ we have $1-st\in J(R)$. Substitution and commutativity give
   $$b=sa=stb,\qquad b(1-st)=0.$$
-  If $1-st=0$, it belongs to the radical because the radical is an ideal. Otherwise $b$ witnesses that $1-st$ is a nonzero zero divisor, so the hypothesis puts it in the radical as well.
+  If $1-st=0$, it belongs to the radical because the radical is an intersection of ideals [[ring.jacobson]]. Otherwise $b$ witnesses that $1-st$ is a nonzero zero divisor, so the hypothesis puts it in the radical as well.
 
   *Step 3.* In the nonzero case $b=sa$ is a unit multiple. Since $1-st\in J(R)$, [[ring.jacobson.factor]] makes $s$ a unit. Together with the zero case this settles every pair in [[ring.factors.strongly-associate]]. $\blacksquare$
 source:
@@ -35,6 +35,9 @@ requires:
 - atom: ring.factors.strongly-associate
   capability: state
   reason: Conclude the condition for all pairs after treating zero.
+- atom: ring.jacobson
+  capability: read
+  reason: Interpret the Jacobson radical as the intersection of all maximal ideals.
 parts:
 - id: idea
   title: The idea
@@ -72,6 +75,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/RadicalUnits.lean
   declaration: Arche.RadicalUnits.strongOfDivisors
-  scope: Choose both factors, handle zero separately, then split on vanishing of the defect before invoking
-    the nonzero zero divisor hypothesis and multiplier.
+  scope: Choose both factors, handle zero separately, then split on vanishing of the defect before invoking the
+    nonzero zero divisor hypothesis and multiplier.
 proves: ring.jacobson.strong

@@ -1,0 +1,52 @@
+id: ring.spec.false-improper.witness
+kind: witness
+cluster: ring-spectrum
+status: draft
+title: The whole ring passes every product test
+gist: The whole ring contains every factor but gives the zero quotient.
+body: |-
+  *The example*
+
+  In any commutative ring $R$ with identity choose $P=R$. For instance take the ideal $(1)$ of $\mathbb Z$.
+
+  *The argument*
+
+  *Step 1.* Every element test and every nonempty ideal product test succeeds. Both elements of any pair already lie in $P$, and every ideal is contained in $P$. For a nonempty finite list, even the first factor qualifies regardless of the product.
+
+  *Step 2.* The ideal $P$ is not prime and its quotient is not a domain. The identity belongs to $P$, so properness fails. Every difference lies in $P$, so every class in $R/P$ equals zero. In particular $[1]=[0]$, which a domain forbids. $\blacksquare$
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 12
+  last: 12
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: apply
+  reason: Reject the whole ring even though it contains every possible factor.
+- atom: ring.residues.quotient
+  capability: apply
+  reason: Identify the sole coset modulo the entire ring.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Rule out a domain with coincident identities.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Products
+  output: Every element test and every nonempty ideal product test succeeds.
+  after: []
+- id: s2
+  title: Failure
+  output: The ideal $P$ is not prime and its quotient is not a domain.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.whole
+  scope: Checks the element, binary and finite ideal implications for the top ideal and excludes both primality
+    and a domain quotient.
+refutes: ring.spec.false-improper

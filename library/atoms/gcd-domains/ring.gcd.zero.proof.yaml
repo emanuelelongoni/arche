@@ -1,0 +1,58 @@
+id: ring.gcd.zero.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Zero as a divisor and as a multiple
+gist: Every element divides zero, while the only multiple of zero is zero.
+body: |-
+  *The idea*
+
+  Scaling a nonempty family by zero leaves a family of zeros. The two extremal tests behave differently on this family, but they pick the same element. Scaling an empty set of representatives, on the other hand, produces no element at all.
+
+  *The argument*
+
+  *Step 1.* The only gcd and the only lcm of $0A$ are $0$. Every element divides every scaled entry. In particular $0$ is a common divisor and divides any gcd, forcing it to be $0$. Conversely $0$ is divisible by every common divisor. Since at least one entry is present and equal to $0$, any common multiple is itself $0$. This sole multiple divides itself, so is least.
+
+  *Step 2.* Each scaling formula at zero holds exactly when the original extremum exists. For any nonempty set $S$, $0S=\{0\}$, whereas $0\varnothing=\varnothing$. Both failures occur in $\mathbb Z[\sqrt{-3}]$. With $\alpha=1+\sqrt{-3}$ and $\beta=1-\sqrt{-3}$, [[ring.gcd.scaled-example]] gives no gcd for $(\alpha^2,\alpha\beta)$ and no lcm for $(\alpha,\beta)$. Each empty image differs from the singleton obtained by scaling the entries first. $\blacksquare$
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Test zero against every divisor and multiple.
+- atom: ring.gcd.scaled-example
+  capability: apply
+  reason: Supply instances where one of the original sets of representatives is empty.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Evaluate both extrema
+  output: The only gcd and the only lcm of $0A$ are $0$.
+- id: s2
+  title: Compare the images
+  output: Each scaling formula at zero holds exactly when the original extremum exists.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The family is nonempty.
+  used_in:
+  - s1
+- hypothesis: The scalar is zero.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring is an integral domain.
+  used_in: []
+  note: The argument for a general family uses only the absorbing zero and the definitions of the extrema.
+lean:
+  path: lean/Arche/Lessons/Rings/CommonFactors.lean
+  declaration: Arche.CommonFactors.zeroCriterion
+  scope: Combines zeroScale for the two singleton sets, zeroImage for both equivalences and zeroFailure for
+    both counterexamples.
+proves: ring.gcd.zero

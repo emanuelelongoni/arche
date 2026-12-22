@@ -1,0 +1,20 @@
+id: ring.gcd.bounds
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Existence and associates of common bounds
+gist: Both common bound sets are nonempty and contain every associate of each member.
+body: Let $A$ be a finite nonempty family in an integral domain $R$. Then $1\in\operatorname{cd}(A)$ and $\prod_{a\in
+  A}a\in\operatorname{cm}(A)$, counting each entry once per position. If $x,y$ divide each other and $x$ belongs
+  to either set, then $y$ belongs to that same set.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.common
+  capability: read
+  reason: Interpret membership in each common bound set.
+- atom: ring.factors.associates
+  capability: read
+  reason: Recognise associates by mutual divisibility.

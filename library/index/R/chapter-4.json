@@ -703,11 +703,12 @@
         94
       ],
       "about": "Common divisors and common multiples of a nonempty finite set; both sets are nonempty and closed under associates",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.gcd.common",
+        "ring.gcd.bounds",
         "ring.coprime.lists"
-      ],
-      "gap": "Only common divisors of lists of integers; common multiples and general domains are missing."
+      ]
     },
     {
       "ticket": 439,
@@ -718,9 +719,10 @@
         94
       ],
       "about": "Notation for the common multiples that divide the product of the family",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Notation for the common multiples that divide the product of the family"
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.inside-product"
+      ]
     },
     {
       "ticket": 439,
@@ -731,15 +733,23 @@
         94
       ],
       "about": "Relatively prime elements: only units are common divisors",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.gcd.relative",
+        "ring.gcd.false-bezout",
+        "ring.gcd.false-bezout.witness",
         "ring.coprime.lists",
         "ring.content.gauss-ufd"
       ],
-      "gap": "Defined for integers, and through primitive polynomials over a unique factorisation domain.",
       "print": {
-        "fault": "reported",
-        "note": "The words clash with Chapter 2 (PDF 52), where relatively prime means that the elements generate the whole ring. The two notions differ: 2 and x in the polynomials over the integers have only units as common divisors and generate a proper ideal. They agree in principal ideal domains."
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "Page 52 uses relative primality for a Bézout identity. Here it means only unit common divisors. We extend the test from nonzero entries to families containing zero, as required for the quotients in exercise 5. The pair 2,x in the integer polynomial ring separates the two meanings.",
+        "corrected": [
+          "ring.gcd.relative",
+          "ring.gcd.false-bezout",
+          "ring.gcd.false-bezout.witness"
+        ]
       }
     },
     {
@@ -751,12 +761,12 @@
         95
       ],
       "about": "Greatest common divisors and least common multiples as greatest and least elements under divisibility",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.gcd.extrema",
         "grp.foundations.lattice-of-z",
         "ring.content.gcd"
-      ],
-      "gap": "Only for integers."
+      ]
     },
     {
       "ticket": 439,
@@ -767,9 +777,10 @@
         95
       ],
       "about": "Domains in which every two elements have a gcd, or an lcm",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Domains in which every two elements have a gcd, or an lcm"
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.domains"
+      ]
     },
     {
       "ticket": 439,
@@ -780,9 +791,10 @@
         95
       ],
       "about": "When they are nonempty, the sets of gcds and of lcms are single classes of associates",
-      "status": "missing",
-      "atoms": [],
-      "gap": "When they are nonempty, the sets of gcds and of lcms are single classes of associates"
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.classes"
+      ]
     },
     {
       "ticket": 439,
@@ -793,12 +805,12 @@
         95
       ],
       "about": "The gcds and lcms of 12 and 21 in the integers, with both signs",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.gcd.twelve",
         "grp.homs.eg-gcd-and-lcm",
         "grp.foundations.lattice-of-z"
-      ],
-      "gap": "Our examples take positive representatives and other numbers."
+      ]
     },
     {
       "ticket": 439,
@@ -809,12 +821,17 @@
         96
       ],
       "about": "For integers, the common divisors of a multiplied family are the products of a divisor of the factor and a common divisor",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For integers, the common divisors of a multiplied family are the products of a divisor of the factor and a common divisor",
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.integer-products"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The proof says that x/gcd(x, r) is relatively prime to r. This fails for x = 4, r = 2. The equality is true: x/g is coprime to r/g with g = gcd(x, r), and x/g divides (r/g)a for every a in the family, so it divides a. The case x = r = 0 needs a word."
+        "fault": "false",
+        "where": "proof",
+        "note": "With g the positive gcd of x,r, the cofactor x/g is coprime to r/g. The printed r fails for x = 4, r = 2. Cancel g before applying coprimality. When x = r = 0 use 0 times 1.",
+        "corrected": [
+          "ring.gcd.integer-products"
+        ]
       }
     },
     {
@@ -826,12 +843,19 @@
         98
       ],
       "about": "Products of divisors of r and common divisors of a family divide the multiplied family, possibly not exhausting its common divisors",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Products of divisors of r and common divisors of a family divide the multiplied family, possibly not exhausting its common divisors",
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.divisors",
+        "ring.gcd.false-exhaustion",
+        "ring.gcd.false-exhaustion.witness"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.gcd.divisors.proof"
+        ]
+      },
+      "note": "Multiply the two divisor witnesses. The strict example is worked separately with the corrected sign."
     },
     {
       "ticket": 439,
@@ -842,13 +866,21 @@
         98
       ],
       "about": "In the integers with √−3, multiplying a coprime pair by 1+√−3 creates new common divisors and destroys the gcd",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In the integers with √−3, multiplying a coprime pair by 1+√−3 creates new common divisors and destroys the gcd",
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.quadratic",
+        "ring.gcd.scaled-example"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Sign error, printed twice: with α = 1+√−3, α² is −2(1−√−3), not 2(1−√−3). The lists of common divisors and the conclusion do not change, since the two are associates."
-      }
+        "fault": "misprint",
+        "where": "proof",
+        "note": "On page 97 both occurrences of α² = 2(1−√−3) need a minus sign. The corrected identity is α² = −2β = (1+√−3)². The printed −(1+√−3)² on the right must also change sign. The divisor lists are unaffected. The new divisors beyond the product set include ±β as well as ±2.",
+        "corrected": [
+          "ring.gcd.quadratic",
+          "ring.gcd.scaled-example"
+        ]
+      },
+      "note": "The proof uses the same norm and divisor lists but shortens the irreducibility argument. Instead of expanding the norm equation until a coordinate vanishes, it excludes norm 2 directly. The same lists also exclude an lcm of the original pair."
     },
     {
       "ticket": 439,
@@ -859,15 +891,23 @@
         98
       ],
       "about": "The common multiples of a multiplied family are the multiplied common multiples",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The common multiples of a multiplied family are the multiplied common multiples",
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.multiples"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The statement is true for every r, but the argument divides by r and the equivalence displayed before it fails for r = 0. That case has to be checked directly: both sides are {0}."
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "The equivalence m in cm(A) iff rm in cm(rA) and division by r require r nonzero. The set equality survives r = 0 because both sets are then the singleton zero.",
+        "corrected": [
+          "ring.gcd.multiples"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gcd.multiples.proof"
+        ]
       }
     },
     {
@@ -879,15 +919,26 @@
         98
       ],
       "about": "Gcds and lcms of finite families are obtained by iterating the two-element case",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Gcds and lcms of finite families are obtained by iterating the two-element case",
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.finite",
+        "ring.gcd.finite-lcm"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The statement for lcm is introduced by the word similarly although only the existence of gcds is assumed. It needs the existence of lcms, which follows only from Theorem 4.33."
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "Separate the lcm assertion from the hypothesis on gcds. Iterate pairwise lcms under their own existence hypothesis. Read the inner gcd or lcm in each displayed recursion as any representative.",
+        "corrected": [
+          "ring.gcd.finite",
+          "ring.gcd.finite-lcm"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.gcd.finite.proof",
+          "ring.gcd.finite-lcm.proof"
+        ]
       }
     },
     {
@@ -899,15 +950,27 @@
         99
       ],
       "about": "If the multiplied family has a gcd, then it is r times the gcd of the family; without existence this can fail",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If the multiplied family has a gcd, then it is r times the gcd of the family; without existence this can fail",
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.scale",
+        "ring.gcd.scaled-example",
+        "ring.gcd.zero"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False for r = 0 when the family has no gcd: the multiplied family is {0}, whose gcd is 0, while the right-hand side is empty. An instance is the pair α², αβ of Example 4.16. The proof cancels r. Assume r ≠ 0."
+        "fault": "false",
+        "where": "claim",
+        "note": "Assume r nonzero before cancelling. At zero, the pair α²,αβ has no gcd, so the scaled gcd is zero but the image of the gcd set is empty.",
+        "corrected": [
+          "ring.gcd.scale",
+          "ring.gcd.scaled-example",
+          "ring.gcd.zero"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gcd.scale.proof"
+        ]
       }
     },
     {
@@ -919,15 +982,25 @@
         99
       ],
       "about": "The lcm of a multiplied family is r times the lcm, also as an equality of empty sets",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The lcm of a multiplied family is r times the lcm, also as an equality of empty sets",
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.scale-lcm",
+        "ring.gcd.zero"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False for r = 0 when the family has no lcm, as for 2 and 2x in Example 4.30: the left side is {0} and the right side is empty. Assume r ≠ 0."
+        "fault": "false",
+        "where": "claim",
+        "note": "Require r nonzero. When the original lcm set is empty its image under multiplication by zero is empty, while the scaled family has lcm zero. The original pair α,β supplies an instance.",
+        "corrected": [
+          "ring.gcd.scale-lcm",
+          "ring.gcd.zero"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gcd.scale-lcm.proof"
+        ]
       }
     },
     {
@@ -1573,20 +1646,32 @@
         111
       ],
       "about": "Dividing two elements by their gcd makes them relatively prime",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Dividing two elements by their gcd makes them relatively prime",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gcd.reduce",
+        "x.ring.gcd.reduce.solution",
+        "ring.gcd.reduce"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Fails for x = y = 0, where the gcd is 0 and the quotients are undefined. Assume that x and y are not both 0. In the answer g(x, y) is a misprint for gcd(x, y)."
+        "fault": "edge-case",
+        "where": "claim",
+        "note": "Exclude x = y = 0, where d = 0 gives undefined quotients. In the answer read g(x,y) as gcd(x,y).",
+        "corrected": [
+          "x.ring.gcd.reduce",
+          "x.ring.gcd.reduce.solution",
+          "ring.gcd.reduce"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           111,
           111
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gcd.reduce.solution"
+        ]
       }
     },
     {

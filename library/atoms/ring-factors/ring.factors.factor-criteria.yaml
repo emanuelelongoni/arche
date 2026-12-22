@@ -1,0 +1,24 @@
+id: ring.factors.factor-criteria
+kind: statement
+cluster: ring-factors
+status: draft
+title: What makes factorisation unique?
+gist: A domain has unique factorisation precisely when it has factorisations and gcds, or equivalently factorisations
+  and prime irreducibles.
+body: |-
+  Let $R$ be an integral domain. Say it has factorisations if each nonzero nonunit is a finite product of irreducibles up to a unit. A gcd of $a,b$ is a common divisor divisible by every common divisor. In a gcd domain each pair has a gcd. Then the following are equivalent.
+
+  * Factorisation in $R$ is unique up to units and order.
+  * $R$ has factorisations and is a gcd domain.
+  * $R$ has factorisations and every irreducible is prime.
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Include existence as well as comparison of factorisations.
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish the irreducible and prime conditions for nonzero nonunits.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []

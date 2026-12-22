@@ -2022,20 +2022,32 @@
         118
       ],
       "about": "An infinite set of integers with boundedly many prime factors has an infinite subset with constant pairwise gcd",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An infinite set of integers with boundedly many prime factors has an infinite subset with constant pairwise gcd",
+      "status": "exact",
+      "atoms": [
+        "x.ring.factors.bounded-primes",
+        "x.ring.factors.bounded-primes.solution",
+        "ring.factors.bounded-primes",
+        "ring.factors.bounded-primes.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Two errors in the answer. For n = 1 the whole set need not work, since it may contain both p and −p (and the printed p = 1 should read d = 1). In the last case the n-th member is chosen to avoid only the first n primes, so two members can still share a later prime or even be equal. Each new member must avoid the finitely many primes dividing the earlier ones. The question also means distinct pairs."
+        "fault": "false",
+        "note": "Two errors in the answer. For n = 1 the whole set need not work, since it may contain both p and −p (and the printed p = 1 should read d = 1). In the last case the n-th member is chosen to avoid only the first n primes, so two members can still share a later prime or even be equal. Each new member must avoid the finitely many primes dividing the earlier ones. The question also means distinct pairs.",
+        "where": "answer",
+        "corrected": [
+          "ring.factors.bounded-primes.proof"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           117,
           118
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.factors.bounded-primes.solution",
+          "ring.factors.bounded-primes.proof"
+        ]
       }
     }
   ],

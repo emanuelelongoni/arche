@@ -283,20 +283,17 @@
         123
       ],
       "about": "Ascending chains of ideals stop in a principal ideal domain",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.factors.pid-chain",
+        "ring.factors.pid-chain.proof",
         "ring.chains.reverse",
-        "ring.chains.reverse.proof",
-        "ring.chains.capture",
-        "ring.chains.integer-acc"
+        "ring.chains.reverse.proof"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.chains.reverse",
-          "ring.chains.reverse.proof",
-          "ring.chains.capture",
-          "ring.chains.integer-acc"
+          "ring.factors.pid-chain.proof"
         ]
       }
     },
@@ -309,11 +306,24 @@
         123
       ],
       "about": "No infinite sequence in which each element properly divides the one before",
-      "status": "missing",
-      "atoms": [],
-      "gap": "No infinite sequence in which each element properly divides the one before",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.proper-divisors",
+        "ring.factors.proper-divisors.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.proper-divisors.proof"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "claim",
+        "note": "The direction in the sentence is reversed relative to the displayed divisibility chain. Each next element divides its predecessor. The eventual association conclusion allows repetitions.",
+        "corrected": [
+          "ring.factors.proper-divisors"
+        ]
       }
     },
     {
@@ -325,11 +335,16 @@
         123
       ],
       "about": "Every principal ideal domain is a unique factorisation domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Every principal ideal domain is a unique factorisation domain",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.pid-unique",
+        "ring.factors.pid-unique.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.pid-unique.proof"
+        ]
       }
     },
     {
@@ -341,11 +356,11 @@
         123
       ],
       "about": "Polynomials and power series in one variable over a field have unique factorisation",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.field-series",
         "ring.content.inheritance"
-      ],
-      "gap": "The polynomial case follows from a quoted theorem; power series are missing."
+      ]
     },
     {
       "ticket": 456,
@@ -356,9 +371,13 @@
         123
       ],
       "about": "Summary of implications from principal ideal domains onward",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Summary of implications from principal ideal domains onward"
+      "status": "exact",
+      "atoms": [
+        "ring.factors.pid-unique",
+        "ring.factors.pid-unique.proof",
+        "ring.factors.factor-criteria",
+        "ring.factors.factor-criteria.proof"
+      ]
     },
     {
       "ticket": 459,
@@ -1334,20 +1353,34 @@
         145
       ],
       "about": "Ascending chain condition on principal ideals in a unique factorisation domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Ascending chain condition on principal ideals in a unique factorisation domain",
+      "status": "exact",
+      "atoms": [
+        "x.ring.factors.principal-chain",
+        "x.ring.factors.principal-chain.solution",
+        "ring.factors.principal-chain",
+        "ring.factors.principal-chain.proof",
+        "ring.factors.false-maximal",
+        "ring.factors.false-maximal.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer calls the ideal of an irreducible element maximal. In a unique factorisation domain it is maximal only among principal ideals: (x) is strictly inside (2, x) in the integer polynomials. That is enough for the claim. The answer also factors every generator, so a chain beginning with the zero ideal needs a word."
+        "fault": "false",
+        "note": "The answer calls the ideal of an irreducible element maximal. In a unique factorisation domain it is maximal only among principal ideals: (x) is strictly inside (2, x) in the integer polynomials. That is enough for the claim. The answer also factors every generator, so a chain beginning with the zero ideal needs a word.",
+        "where": "answer",
+        "corrected": [
+          "ring.factors.principal-chain.proof"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           145,
           145
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.factors.principal-chain.solution",
+          "ring.factors.principal-chain.proof"
+        ]
       }
     },
     {
@@ -1380,20 +1413,32 @@
         146
       ],
       "about": "A quotient of a polynomial ring in infinitely many variables that is not a factorisation domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A quotient of a polynomial ring in infinitely many variables that is not a factorisation domain",
+      "status": "exact",
+      "atoms": [
+        "x.ring.factors.square-tower",
+        "x.ring.factors.square-tower.solution",
+        "ring.factors.square-tower",
+        "ring.factors.square-tower.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer shows only that x₁ can be split again and again. This does not exclude another, irreducible factorisation, and it is not checked that the quotient is a domain or that the factors are nonunits. Every divisor of x₁ is a constant times a fractional power of x₁, hence a unit or a product of two nonunits, which settles the matter."
+        "fault": "incomplete",
+        "note": "The answer shows only that x₁ can be split again and again. This does not exclude another, irreducible factorisation, and it is not checked that the quotient is a domain or that the factors are nonunits. Every divisor of x₁ is a constant times a fractional power of x₁, hence a unit or a product of two nonunits, which settles the matter.",
+        "where": "answer",
+        "corrected": [
+          "ring.factors.square-tower.proof"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           146,
           146
         ],
-        "compare": "pending"
+        "compare": "different",
+        "atoms": [
+          "x.ring.factors.square-tower.solution",
+          "ring.factors.square-tower.proof"
+        ]
       }
     },
     {

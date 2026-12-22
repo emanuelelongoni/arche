@@ -1,0 +1,72 @@
+id: ring.factors.factor-criteria.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Comparing multiplicities and cancelling primes
+gist: Minimum multiplicities give gcds, and prime factors can be matched across any two decompositions.
+body: |-
+  *The idea*
+
+  An irreducible factor on the left of a product equality must be paired with something on the right. Primality forces a match with one factor, and irreducibility of that factor makes the match exact up to a unit. A gcd supplies the divisibility test that makes this argument possible.
+
+  *The argument*
+
+  *Step 1.* Unique factorisation supplies both existence and gcds. For nonzero $a,b$, choose one representative $p$ of each associate class occurring in either factorisation. Give a missing factor exponent zero. By uniqueness, divisibility compares the exponents individually, so a greatest common divisor is
+
+  $$\prod_p p^{\min(v_p(a),v_p(b))},$$
+
+  where $v_p$ counts occurrences of $p$. This product divides both elements and contains every factor of any common divisor with at least its required multiplicity. For the pair $a,0$ use $a$, including when $a=0$.
+
+  *Step 2.* Every irreducible in a gcd domain is prime. Suppose an irreducible $p$ divides $ab$ and does not divide $a$. A gcd of $p$ and $a$ divides $p$ and cannot be associate to it. Irreducibility therefore makes that gcd a unit. By the quoted Euclid lemma for gcd domains, $p\mid ab$ and this coprimality give $p\mid b$.
+
+  *Step 3.* Existence together with primality of irreducibles gives unique factorisation. Given two decompositions of a nonzero nonunit, a prime factor $p$ on the left divides the product on the right. Repeated use of primality gives $p\mid q$ for a right-hand irreducible $q$. Writing $q=pu$ makes $u$ a unit since $p$ is not. Move $u$ into the unit coefficient and cancel the nonzero factor $p$. Each cancellation shortens both lists. Neither list can end strictly earlier because a product containing a nonunit cannot be a unit. Thus the lists match up to order and associates. $\blacksquare$
+requires:
+- atom: ring.content.unique
+  capability: apply
+  reason: Compare factor multiplicities of any two nonzero elements.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Use the prime product test to match irreducible factors.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []
+proves: ring.factors.factor-criteria
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Common divisors from unique products
+  output: Unique factorisation supplies both existence and gcds.
+- id: s2
+  title: Prime irreducibles in a gcd domain
+  output: Every irreducible in a gcd domain is prime.
+- id: s3
+  title: Uniqueness by matching factors
+  output: Existence together with primality of irreducibles gives unique factorisation.
+hypotheses:
+- hypothesis: The ambient ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Factorisations are unique in the first implication.
+  used_in:
+  - s1
+- hypothesis: Every pair has a gcd in the second implication.
+  used_in:
+  - s2
+- hypothesis: Factorisations exist and all irreducibles are prime in the last implication.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FactorChains.lean
+  declaration: Arche.FactorChains.graph
+  scope: Build the two equivalences via the standard gcd structure from unique factors, primality in a gcd monoid
+    and the prime multiset criterion for uniqueness.
+annotations:
+  quoted:
+  - Euclid’s lemma in a gcd domain for a divisor coprime to one factor.

@@ -1,0 +1,58 @@
+id: ring.factors.pid-chain.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Where the generator first appears
+gist: A generator of the union belongs to some ideal in the chain, so that ideal already contains the entire union.
+body: |-
+  *The idea*
+
+  An ascending chain can grow only while there are elements of its union still missing. Here a single element generates the whole union. As soon as it appears, ideal closure supplies every missing multiple.
+
+  *The argument*
+
+  *Step 1.* The union has the form $U=(u)$. By [[ring.chains.union]] the union $U=\bigcup_n I_n$ is an ideal. The principal ideal hypothesis therefore applies to the union itself. Even the zero union has the generator $0$.
+
+  *Step 2.* All terms beyond some $I_N$ equal $U$. Because $u\in U$, choose $N$ with $u\in I_N$. The single-generator case of [[ring.chains.capture]] gives, for $m\ge N$,
+
+  $$U=(u)\subseteq I_N\subseteq I_m\subseteq U.$$
+
+  The endpoints agree, so the sequence stabilises. $\blacksquare$
+requires:
+- atom: ring.chains.union
+  capability: apply
+  reason: Form the ideal generated here by a single element.
+- atom: ring.chains.capture
+  capability: apply
+  reason: Trap all later terms using the singleton generating set.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []
+proves: ring.factors.pid-chain
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One generator
+  output: The union has the form $U=(u)$.
+- id: s2
+  title: Capture
+  output: All terms beyond some $I_N$ equal $U$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The sequence is ascending.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Every ideal is principal.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/FactorChains.lean
+  declaration: Arche.FactorChains.stop
+  scope: Take the directed supremum, find its generator at one stage and compare later ideals with that stage.

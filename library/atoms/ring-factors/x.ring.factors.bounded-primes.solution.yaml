@@ -1,0 +1,40 @@
+id: x.ring.factors.bounded-primes.solution
+kind: solution
+cluster: ring-factors
+status: draft
+title: Applying the bound to signed integers
+gist: An infinite subset with constant pairwise gcd exists even when both signs of a prime occur.
+body: |-
+  *Answer*
+
+  Such a subset exists. Each prime occurring in infinitely many entries can be removed at the cost of one unit of the bound, and then restored as a common factor. When none remains, the selection avoids all prime factors of earlier choices.
+
+  *The argument*
+
+  *Step 1.* The resulting gcd is the same positive integer on all distinct pairs. Apply [[ring.factors.bounded-primes]] to the given $S$ and $n$. The count uses absolute values, so both signs are allowed. The set obtained is infinite and contains two distinct nonzero entries, whose gcd is positive. $\blacksquare$
+requires:
+- atom: ring.factors.bounded-primes
+  capability: apply
+  reason: Specialise the signed selection theorem to the positive bound in the problem.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []
+solves: x.ring.factors.bounded-primes
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Use the selection theorem
+  output: The resulting gcd is the same positive integer on all distinct pairs.
+hypotheses:
+- hypothesis: The given infinite set of nonzero integers satisfies the common bound.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/CommonGCD.lean
+  declaration: Arche.CommonGCD.positive
+  scope: Reuse the induction for the given positive bound.

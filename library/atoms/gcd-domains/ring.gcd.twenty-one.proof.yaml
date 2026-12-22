@@ -1,0 +1,51 @@
+id: ring.gcd.twenty-one.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Choose opposite factorizations of $21$
+gist: The complementary factors $1\pm2\sqrt{-5}$ produce incompatible gcd and lcm requirements.
+body: |-
+  *The idea*
+
+  The ordinary factors $3,7$ remain irreducible in the larger ring, but $21$ also splits into a conjugate pair. Multiplying $3$ by one of the conjugates makes a second number that shares a factor from each decomposition.
+
+  *The argument*
+
+  *Step 1.* Put $u=1+2t$ and $v=1-2t$. Then $3\cdot7=uv$. Indeed $uv=1-4t^2=21$. The ring is a domain inside $\mathbb C$ since $t^2=-5$ keeps integer linear combinations closed under multiplication, and $1$ belongs. We quote the quadratic norm result that $3,7,u,v$ are irreducible and pairwise nonassociate in this domain.
+
+  *Step 2.* Neither extremum exists for $21,3u$. Take $x=3,y=7,z=u,w=v$ in [[ring.gcd.incompatible]]. Its two inputs are exactly $xy=21$ and $xz=3(1+2t)$, giving both assertions. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.incompatible
+  capability: apply
+  reason: Apply the obstruction to the ordinary and conjugate factors of 21.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: facts
+  title: Identify the four factors
+  output: Put $u=1+2t$ and $v=1-2t$. Then $3\cdot7=uv$.
+- id: apply
+  title: Form the second entry
+  output: Neither extremum exists for $21,3u$.
+  after:
+  - facts
+hypotheses:
+- hypothesis: The coefficient ring is the integers and $t^2=-5$.
+  used_in:
+  - facts
+lean:
+  path: lean/Arche/Lessons/Rings/IncompatibleFactors.lean
+  declaration: Arche.Rings.IncompatibleFactors.twentyOne
+  scope: Proves the two products and both nonexistence claims in Zsqrtd (-5) given the four irreducibility
+    and nonassociation facts. The quoted fourAtoms declaration was tested separately.
+proves: ring.gcd.twenty-one
+annotations:
+  quoted:
+  - The four elements 3, 7 and 1 ± 2√−5 are pairwise nonassociate irreducibles by the quadratic norm test.

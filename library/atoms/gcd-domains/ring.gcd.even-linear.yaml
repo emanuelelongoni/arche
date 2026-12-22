@@ -1,0 +1,24 @@
+id: ring.gcd.even-linear
+kind: statement
+cluster: gcd-domains
+status: draft
+title: A gcd without an lcm in a polynomial subring
+gist: The pair $2,2X$ has a gcd but no lcm among integer polynomials with even linear coefficient.
+body: |-
+  In the polynomial ring of [[ring.content.polynomials]] take
+  $$S=\{p\in\mathbb Z[X]:\text{the coefficient of }X\text{ is even}\}.$$
+  This is a subring and a domain. In $S$, the divisors of $4X$ are exactly $\pm1,\pm2,\pm2X,\pm4X$. Both $2$ and $2X$ are irreducible in the sense of [[ring.content.criteria]]. Their only common divisors are units, so $1$ is a gcd. The bounded set $B(2,2X)$ of [[ring.gcd.restricted]] is $\{4X,-4X\}$ and both members are restricted least. There is no lcm.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret the irreducibility of the two indicated factors.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use formal integer coefficients, in particular the coefficient of degree one.
+- atom: ring.gcd.restricted
+  capability: read
+  reason: Distinguish the bounded test from divisibility of every common multiple.

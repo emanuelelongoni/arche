@@ -1,0 +1,57 @@
+id: ring.content.ufd.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: From unique factors to prime divisors
+gist: Unique factorisation supplies the gcds needed to test irreducible divisors.
+body: |-
+  *The idea*
+
+  A gcd records exactly the common irreducible factors with their smaller multiplicities. Once these can be read from two factorizations, the test for an irreducible divisor becomes the general test in a gcd domain.
+
+  *The argument*
+
+  *Step 1.* Every pair has a gcd. Use the quoted implication from unique factorisation in the sense of [[ring.content.unique]] to gcd existence. For nonzero entries the gcd takes the minimum multiplicity in each associate class. For a pair $a,0$, every divisor of $a$ divides $0$, so $a$ itself works, including when $a=0$.
+
+  *Step 2.* Each element is irreducible exactly when it is prime. By [[ring.gcd.primality]] the domain is now an IPD. Its defining equivalence [[ring.gcd.ipd]] gives both directions, including the exclusion of zero and units. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Specify existence and uniqueness in the quoted gcd implication.
+- atom: ring.gcd.primality
+  capability: apply
+  reason: Infer the IPD property from gcd existence.
+- atom: ring.gcd.ipd
+  capability: read
+  reason: Unpack the equivalence with zero excluded.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: supply
+  title: Obtain gcds
+  output: Every pair has a gcd.
+- id: test
+  title: Apply the gcd criterion
+  output: Each element is irreducible exactly when it is prime.
+  after:
+  - supply
+hypotheses:
+- hypothesis: The domain has unique factorisation.
+  used_in:
+  - supply
+lean:
+  path: lean/Arche/Lessons/Rings/DivisorDuality.lean
+  declaration: Arche.Rings.DivisorDuality.ufd
+  scope: UniqueFactorizationMonoid.toGCDMonoid supplies gcds, gcd_dvd_left, gcd_dvd_right and dvd_gcd give
+    their universal property, and primality yields both directions.
+proves: ring.content.ufd
+annotations:
+  quoted:
+  - A domain with unique factorisation has gcds by taking minimum factor multiplicities.

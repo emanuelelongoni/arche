@@ -1,0 +1,62 @@
+id: ring.gcd.paired-extrema.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Reverse the two universal tests
+gist: The divisibility condition defining greatest becomes the condition defining least on complementary factors.
+body: |-
+  *The idea*
+
+  A gcd must absorb every other common divisor. Under the pairing, every such divisor supplies a multiple, and absorbing the divisor means dividing that multiple. Surjectivity matters here because the least-element test ranges over the entire bounded set.
+
+  *The argument*
+
+  *Step 1.* A gcd $d$ gives a restricted least element $m$. With $dm=ab$, [[ring.gcd.duality]] puts $m$ in the bounded set. Each member $n$ has form $ab/e$ for a common divisor $e$. Since $e\mid d$, order reversal gives $m\mid n$.
+
+  *Step 2.* A restricted least $m$ gives a gcd $d$. The inverse in [[ring.gcd.duality]] makes $d$ a common divisor. For every other common divisor $e$, leastness gives $m\mid ab/e$. Reversing this divisibility gives $e\mid d$, as required.
+
+  *Step 3.* The two maps are inverse on the extrema. Both directions preserve the pairing $dm=ab$, so the inverse identities in [[ring.gcd.duality]] remain true on these subsets. If an lcm exists, [[ring.gcd.least]] identifies the restricted least elements with the lcms, giving the last equivalence. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.duality
+  capability: apply
+  reason: Pair every competing divisor and bounded multiple and reverse divisibility.
+- atom: ring.gcd.least
+  capability: apply
+  reason: Replace restricted least elements by lcms only under existence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: great
+  title: From greatest to least
+  output: A gcd $d$ gives a restricted least element $m$.
+- id: least
+  title: From least to greatest
+  output: A restricted least $m$ gives a gcd $d$.
+- id: restrict
+  title: Restrict both maps
+  output: The two maps are inverse on the extrema.
+  after:
+  - great
+  - least
+hypotheses:
+- hypothesis: The inputs are nonzero in a domain.
+  used_in:
+  - great
+  - least
+  - restrict
+- hypothesis: An lcm exists for the last assertion.
+  used_in:
+  - restrict
+lean:
+  path: lean/Arche/Lessons/Rings/DivisorDuality.lean
+  declaration: Arche.Rings.DivisorDuality.restrictions
+  scope: extrema tests complementary factors in both directions. restrictions restricts the equivalence itself
+    and includes the lcm clause.
+proves: ring.gcd.paired-extrema

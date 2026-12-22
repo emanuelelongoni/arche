@@ -1,0 +1,53 @@
+id: ring.gcd.irreducible.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: A shared nonunit would force divisibility
+gist: Any nonunit common divisor of $x,a$ would make the irreducible $x$ divide $a$.
+body: |-
+  *The idea*
+
+  A divisor of an irreducible can carry only a unit or essentially the entire irreducible. If the entire factor were shared with $a$, it would divide $a$. This leaves precisely the relative primality needed to use the scaled gcd.
+
+  *The argument*
+
+  *Step 1.* Every common divisor of $x,a$ is a unit. Write $x=dt$ and $a=du$. If $d$ were a nonunit, irreducibility in [[ring.content.criteria]] would make $t$ a unit. Then $a=x(t^{-1}u)$, contrary to $x\nmid a$.
+
+  *Step 2.* The irreducible divides $b$. Apply [[ring.gcd.euler]] with $c=x$. Its two remaining requirements are exactly $x\mid ab$ and the existence of a gcd of $ab,xb$. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: Force the complementary factor of a nonunit divisor to be invertible.
+- atom: ring.gcd.euler
+  capability: apply
+  reason: Use relative primality with the actual pair ab,xb.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: exclude
+  title: Exclude the whole factor
+  output: Every common divisor of $x,a$ is a unit.
+- id: apply
+  title: Use the available gcd
+  output: The irreducible divides $b$.
+  after:
+  - exclude
+hypotheses:
+- hypothesis: $x$ is irreducible and $x\nmid a$.
+  used_in:
+  - exclude
+- hypothesis: $R$ is a domain, $x\mid ab$ and $ab,xb$ have a gcd.
+  used_in:
+  - apply
+lean:
+  path: lean/Arche/Lessons/Rings/DivisorDuality.lean
+  declaration: Arche.Rings.DivisorDuality.irreducible
+  scope: Irreducible.isRelPrime_iff_not_dvd excludes a shared nonunit. euler uses the supplied gcd.
+proves: ring.gcd.irreducible

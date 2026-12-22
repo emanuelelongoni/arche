@@ -1,0 +1,83 @@
+id: ring.gcd.incompatible.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Two forced gcds and two impossible lcm factors
+gist: A gcd would make $x,z$ associates, while an lcm would force one irreducible to divide another.
+body: |-
+  *The idea*
+
+  The same pair can be written as $x(y,z)$ or as $z(w,x)$. Each inner pair has only units in common, so a gcd would have to be both outside factors up to units. For an lcm, dividing out $x$ instead traps an lcm of $y,z$ between $y$ and $xy$. The only space between those bounds comes from the irreducible $x$.
+
+  *The argument*
+
+  *Step 1.* Any two of the four factors have only unit common divisors. A nonunit divisor $d$ of an irreducible $p$ forces $p=du$ with $u$ a unit by [[ring.content.criteria]]. Then $p\mid d$. A shared nonunit divisor would thus give mutual divisibility, contradicting nonassociation in [[ring.factors.associates]]. In particular no factor divides another.
+
+  *Step 2.* The pair has no gcd. Suppose a gcd exists. Because $1$ is a gcd of $y,z$ and of $w,x$, the quoted scaling law for a nonzero scalar when the scaled gcd exists gives
+  $$x\in\gcd(xy,xz),\qquad z\in\gcd(zw,zx)=\gcd(xy,xz).$$
+  Here $\gcd$ denotes the set of gcds. Each would divide the other by greatestness, contradicting the choice of $x,z$.
+
+  *Step 3.* An lcm of $xy,xz$ would give an lcm $n$ of $y,z$ with $y\mid n\mid xy$. By the quoted lcm scaling law, existence descends through the nonzero factor $x$. The resulting $n$ divides $xy$ because $xy=zw$ is a common multiple of $y,z$. Write $n=ry$ and $xy=sn$. Thus $xy=sry$, so cancellation of $y\ne0$ by [[ring.forced.domain]] gives $x=sr$.
+
+  *Step 4.* Neither possibility permits the lcm. By [[ring.content.criteria]] either $r$ or $s$ is a unit. If $r$ is a unit then $z\mid n=ry$ gives $z\mid y$. If $s$ is a unit then $xy=sn$ divides $yz$ because $n$ divides this common multiple. Cancelling $y$ by [[ring.forced.domain]] gives $x\mid z$. Both contradict the separation of the factors. Thus neither extremum exists. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: Reduce nonunit divisors and the factorization of x to unit alternatives.
+- atom: ring.factors.associates
+  capability: read
+  reason: Translate mutual divisibility into the forbidden association.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Cancel y first in the product and later in the divisibility test.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: separate
+  title: Separate distinct irreducibles
+  output: Any two of the four factors have only unit common divisors.
+- id: gcd
+  title: Read the same pair twice
+  output: The pair has no gcd.
+  after:
+  - separate
+- id: descend
+  title: Constrain an lcm
+  output: An lcm of $xy,xz$ would give an lcm $n$ of $y,z$ with $y\mid n\mid xy$.
+- id: split
+  title: Test both unit possibilities
+  output: Neither possibility permits the lcm.
+  after:
+  - separate
+  - descend
+hypotheses:
+- hypothesis: The entries are irreducible in an integral domain.
+  used_in:
+  - separate
+  - gcd
+  - descend
+  - split
+- hypothesis: The factors are pairwise nonassociate.
+  used_in:
+  - separate
+- hypothesis: $xy=zw$.
+  used_in:
+  - gcd
+  - descend
+lean:
+  path: lean/Arche/Lessons/Rings/IncompatibleFactors.lean
+  declaration: Arche.Rings.IncompatibleFactors.neither
+  scope: Uses only the three needed nonassociations. scale gives both gcds. Cancellation descends the lcm and
+    irreducibility excludes both factorizations of x.
+proves: ring.gcd.incompatible
+annotations:
+  quoted:
+  - A nonzero scalar carries gcds to gcds if the scaled pair admits a gcd. An lcm of a nonzero multiple of
+    a pair descends to an lcm of the original pair.

@@ -828,9 +828,11 @@
         99
       ],
       "about": "Name for a domain in which irreducible and prime elements coincide",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Name for a domain in which irreducible and prime elements coincide"
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.ipd"
+      ],
+      "note": "IPD denotes agreement of the nonzero prime and irreducible tests."
     },
     {
       "ticket": 452,
@@ -841,11 +843,17 @@
         100
       ],
       "about": "If c divides ab, c and a are relatively prime, and ab, cb have a gcd, then c divides b",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If c divides ab, c and a are relatively prime, and ab, cb have a gcd, then c divides b",
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.euler",
+        "ring.gcd.euler.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gcd.euler.proof"
+        ],
+        "note": "Expand scaling by factoring the gcd as bt. Treat b=0 before cancellation."
       }
     },
     {
@@ -857,11 +865,25 @@
         100
       ],
       "about": "The special case of an irreducible divisor",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The special case of an irreducible divisor",
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.irreducible",
+        "ring.gcd.irreducible.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gcd.irreducible.proof"
+        ],
+        "note": "Replace c throughout by x, including in the scaled pair ab,xb."
+      },
+      "print": {
+        "fault": "misprint",
+        "note": "The specialization uses x for c. The scaled gcd hypothesis must likewise refer to ab,xb.",
+        "corrected": [
+          "ring.gcd.irreducible",
+          "ring.gcd.irreducible.proof"
+        ]
       }
     },
     {
@@ -873,13 +895,20 @@
         100
       ],
       "about": "In a GCD domain irreducible elements are prime and the coprime divisor lemma holds",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.content.ufd"
+        "ring.gcd.primality",
+        "ring.gcd.primality.proof",
+        "ring.content.ufd",
+        "ring.content.ufd.proof"
       ],
-      "gap": "Held only for unique factorisation domains, where it is quoted.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.gcd.primality.proof",
+          "ring.content.ufd.proof"
+        ],
+        "note": "Apply the two scaled tests with c and x respectively. The older unique factorisation result follows from this one."
       }
     },
     {
@@ -891,9 +920,11 @@
         100
       ],
       "about": "Which combinations of existence of gcd and lcm can occur for a pair",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Which combinations of existence of gcd and lcm can occur for a pair"
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.existence-survey"
+      ],
+      "note": "Use 12 and 18 for the integer case and distinguish a single pair from universal existence."
     },
     {
       "ticket": 452,
@@ -904,9 +935,14 @@
         101
       ],
       "about": "Two essentially different factorisations into two irreducibles give a pair with neither gcd nor lcm",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Two essentially different factorisations into two irreducibles give a pair with neither gcd nor lcm"
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.incompatible",
+        "ring.gcd.incompatible.proof",
+        "ring.gcd.twenty-one",
+        "ring.gcd.twenty-one.proof"
+      ],
+      "note": "Keep x,y,z,w and take u,v for the conjugate factors. The two gcds are x and z, and the proposed lcm descends to n=ry with xy=sn."
     },
     {
       "ticket": 452,
@@ -917,13 +953,20 @@
         101
       ],
       "about": "In the integer polynomials with even coefficient of x, the elements 2 and 2x have a gcd and no lcm",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In the integer polynomials with even coefficient of x, the elements 2 and 2x have a gcd and no lcm",
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.even-linear",
+        "ring.gcd.even-linear.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The list of divisors of 4x omits the units ±1. The full list is ±1, ±2, ±2x, ±4x. The conclusion holds, since ±1 is not a common multiple either."
-      }
+        "fault": "incomplete",
+        "note": "The list of divisors of 4x omits the units ±1. The full list is ±1, ±2, ±2x, ±4x. The conclusion holds, since ±1 is not a common multiple either.",
+        "corrected": [
+          "ring.gcd.even-linear",
+          "ring.gcd.even-linear.proof"
+        ]
+      },
+      "note": "Use X for x. Include both signs of the unit and use the cubic coefficient to rule out division into 2X³."
     },
     {
       "ticket": 452,
@@ -934,9 +977,11 @@
         102
       ],
       "about": "Least elements of the common multiples dividing the product, and why the notation differs from lcm",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Least elements of the common multiples dividing the product, and why the notation differs from lcm"
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.restricted"
+      ],
+      "note": "Use B(A) for multiples dividing the product and call its least elements restricted least."
     },
     {
       "ticket": 452,
@@ -947,11 +992,20 @@
         103
       ],
       "about": "These least elements are the lcms when an lcm exists, but may exist without one",
-      "status": "missing",
-      "atoms": [],
-      "gap": "These least elements are the lcms when an lcm exists, but may exist without one",
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.least",
+        "ring.gcd.least.proof",
+        "ring.gcd.even-linear",
+        "ring.gcd.even-linear.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gcd.least.proof",
+          "ring.gcd.even-linear.proof"
+        ],
+        "note": "Compare each candidate with a chosen lcm. The even linear coefficient example exhibits strict failure without existence."
       }
     },
     {
@@ -963,15 +1017,30 @@
         104
       ],
       "about": "If a pair has an lcm then it has a gcd, but not conversely",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If a pair has an lcm then it has a gcd, but not conversely",
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.existence",
+        "ring.gcd.existence.proof",
+        "ring.gcd.even-linear",
+        "ring.gcd.even-linear.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The formula ab/m needs both elements nonzero. The bare implication is true also with a zero element, where the gcd is the other element, but this needs its own line."
+        "fault": "incomplete",
+        "note": "The formula ab/m needs both elements nonzero. The bare implication is true also with a zero element, where the gcd is the other element, but this needs its own line.",
+        "corrected": [
+          "ring.gcd.existence",
+          "ring.gcd.existence.proof",
+          "ring.gcd.even-linear",
+          "ring.gcd.even-linear.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gcd.existence.proof",
+          "ring.gcd.even-linear.proof"
+        ],
+        "note": "Split off both zero branches. For nonzero inputs use the inverse map and the polynomial example for failure of the converse."
       }
     },
     {
@@ -983,17 +1052,32 @@
         104
       ],
       "about": "Division into ab is a divisibility-reversing bijection between common divisors and common multiples dividing ab",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.gcd.duality",
+        "ring.gcd.duality.proof",
+        "ring.gcd.false-one-nonzero",
+        "ring.gcd.false-one-nonzero.witness",
+        "ring.divisibility.duality",
         "grp.order.eg-order-reversing-bijections"
       ],
-      "gap": "We hold the map d to n/d on the divisors of one positive integer.",
       "print": {
-        "fault": "reported",
-        "note": "False when one element is 0. For a = 2, b = 0 in the integers the common divisors are ±1, ±2, the common multiples dividing 0 are {0}, and the map sends everything to 0. Injectivity cancels ab. Both elements must be nonzero. The line on injectivity also writes cm(a, b) where it means cd(a, b)."
+        "fault": "false",
+        "note": "False when one element is 0. For a = 2, b = 0 in the integers the common divisors are ±1, ±2, the common multiples dividing 0 are {0}, and the map sends everything to 0. Injectivity cancels ab. Both elements must be nonzero. The line on injectivity also writes cm(a, b) where it means cd(a, b).",
+        "corrected": [
+          "ring.gcd.duality",
+          "ring.gcd.duality.proof",
+          "ring.gcd.false-one-nonzero",
+          "ring.gcd.false-one-nonzero.witness",
+          "ring.divisibility.duality"
+        ]
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.gcd.duality.proof"
+        ],
+        "note": "Write D and B for the source and target. Use ab=dm=en and cancel a common factor to transfer divisibility. Include the signed integer special case."
       }
     },
     {
@@ -1005,17 +1089,30 @@
         104
       ],
       "about": "The bijection takes gcds to least elements, and to lcms when these exist",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.gcd.paired-extrema",
+        "ring.gcd.paired-extrema.proof",
+        "ring.gcd.false-one-nonzero",
+        "ring.gcd.false-one-nonzero.witness",
         "grp.homs.eg-gcd-and-lcm"
       ],
-      "gap": "Only for positive integers.",
       "print": {
-        "fault": "reported",
-        "note": "Same failure with a zero element: for 2 and 0 the gcds are ±2 and the target has the single element 0, so this is not a bijection, and ab/m is 0/0."
+        "fault": "false",
+        "note": "Same failure with a zero element: for 2 and 0 the gcds are ±2 and the target has the single element 0, so this is not a bijection, and ab/m is 0/0.",
+        "corrected": [
+          "ring.gcd.paired-extrema",
+          "ring.gcd.paired-extrema.proof",
+          "ring.gcd.false-one-nonzero",
+          "ring.gcd.false-one-nonzero.witness"
+        ]
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.gcd.paired-extrema.proof"
+        ],
+        "note": "Use d,m for complementary factors and reverse both universal tests. Retain the lcm existence condition."
       }
     },
     {
@@ -1027,15 +1124,25 @@
         104
       ],
       "about": "All pairs have gcds exactly when all pairs have lcms",
-      "status": "missing",
-      "atoms": [],
-      "gap": "All pairs have gcds exactly when all pairs have lcms",
+      "status": "exact",
+      "atoms": [
+        "ring.gcd.all-pairs",
+        "ring.gcd.all-pairs.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The proof divides by a gcd of a and b, so it needs a and b not both 0; the pair 0, 0 has lcm 0 and is not mentioned."
+        "fault": "incomplete",
+        "note": "The proof divides by a gcd of a and b, so it needs a and b not both 0; the pair 0, 0 has lcm 0 and is not mentioned.",
+        "corrected": [
+          "ring.gcd.all-pairs",
+          "ring.gcd.all-pairs.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gcd.all-pairs.proof"
+        ],
+        "note": "Write t for the common multiple and v for the quotient of βd by a. Deal separately with zero entries and t=0."
       }
     },
     {
@@ -1521,16 +1628,36 @@
         111
       ],
       "about": "Relatively prime elements with an lcm have their product as lcm, up to a unit",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Relatively prime elements with an lcm have their product as lcm, up to a unit",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gcd.coprime-product",
+        "x.ring.gcd.coprime-product.solution",
+        "ring.gcd.coprime-product",
+        "ring.gcd.coprime-product.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           111,
           111
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gcd.coprime-product.solution",
+          "ring.gcd.coprime-product.proof"
+        ],
+        "note": "Use d for the complementary gcd, with a separate choice for zero input."
+      },
+      "print": {
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "If an entry vanishes the lcm is zero. The inverse division formula cannot then supply the complementary gcd.",
+        "corrected": [
+          "x.ring.gcd.coprime-product",
+          "x.ring.gcd.coprime-product.solution",
+          "ring.gcd.coprime-product",
+          "ring.gcd.coprime-product.proof"
+        ]
       }
     },
     {
@@ -1775,27 +1902,38 @@
         115
       ],
       "about": "Product of lcm and gcd, proved from the definitions only",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.gcd.product",
+        "x.ring.gcd.product.solution",
+        "ring.gcd.product",
+        "ring.gcd.product.proof",
         "grp.homs.eg-gcd-and-lcm",
         "x.grp.order.order-isomorphism.08"
       ],
-      "gap": "Only for positive integers, and by another route.",
       "print": {
-        "fault": "reported",
-        "note": "The end of the answer is wrong as printed: from r = yx one gets that x divides r, not that r divides x, and r is then a greatest common divisor, not a least common multiple. The cancellations also need a and b nonzero. The answer carries no number."
+        "fault": "false",
+        "note": "The unnumbered answer reverses divisibility after r=yx and misnames the gcd as an lcm. Cancellation needs nonzero inputs. Literal equality for arbitrary representatives must be read up to associates.",
+        "corrected": [
+          "x.ring.gcd.product",
+          "x.ring.gcd.product.solution",
+          "ring.gcd.product",
+          "ring.gcd.product.proof"
+        ],
+        "where": "answer"
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           115,
           115
         ],
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.homs.eg-gcd-and-lcm",
-          "x.grp.order.order-isomorphism.08"
-        ]
+          "x.ring.gcd.product.solution",
+          "ring.gcd.product.proof"
+        ],
+        "note": "Use d and m for the two extrema, p,q in place of α,β after division by x, u,v for the cofactors of a,b in m and r=yx for the gcd. Compare associates rather than arbitrary representatives by equality."
       }
     },
     {

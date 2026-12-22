@@ -1,0 +1,17 @@
+id: ring.gcd.euler
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Euclid’s divisibility test with a single gcd
+gist: A divisor of a product coprime to its first factor divides the second if the two scaled entries have
+  a gcd.
+body: |-
+  Let $R$ be an integral domain in the sense of [[ring.forced.domain]]. Suppose $a,b,c\in R$, $c\mid ab$ and $c,a$ are relatively prime. Relatively prime means that every common divisor is a unit. A gcd is a common divisor divisible by every common divisor. If $ab,cb$ have a gcd, then $c\mid b$.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Fix the absence of zero divisors for the scaled pair.

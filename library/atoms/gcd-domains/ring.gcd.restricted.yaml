@@ -1,0 +1,20 @@
+id: ring.gcd.restricted
+kind: definition
+cluster: gcd-domains
+status: draft
+title: Least among the multiples dividing a product
+gist: A common multiple can be least among those dividing the product without being least overall.
+body: |-
+  Let $R$ be an integral domain in the sense of [[ring.forced.domain]]. For a nonempty finite list $A=(a_1,\ldots,a_n)$ with product $p$, put
+  $$B(A)=\{m\in R:(\forall i,\ a_i\mid m)\ \text{and}\ m\mid p\}.$$
+  Call $m$ **restricted least** if $m\in B(A)$ and $m$ divides every member of $B(A)$. An lcm is a common multiple dividing every common multiple. The difference is the order of the tests. First restricting to divisors of $p$ may remove an obstruction to being least. First taking lcms and then requiring divisibility into $p$ removes nothing because $p$ is already a common multiple.
+
+  For instance $B(2,4)$ in the integers is $\{4,-4,8,-8\}$. Both $4$ and $-4$ divide every member. Both also divide every multiple of $4$, so they are lcms.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Use divisibility in a domain, with zero permitted among the entries.

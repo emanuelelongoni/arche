@@ -375,3 +375,6 @@ import Arche.Lessons.Rings.FormalSeries
 import Arche.Lessons.Rings.FiniteDichotomy
 import Arche.Lessons.Rings.IntegerDivisibility
 import Arche.Lessons.Rings.Subrings
+import Arche.Lessons.Rings.DivisorDuality
+import Arche.Lessons.Rings.IncompatibleFactors
+import Arche.Lessons.Rings.EvenLinear

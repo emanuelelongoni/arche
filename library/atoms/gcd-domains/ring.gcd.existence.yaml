@@ -1,0 +1,19 @@
+id: ring.gcd.existence
+kind: statement
+cluster: gcd-domains
+status: draft
+title: A pair with an lcm has a gcd
+gist: An lcm has a complementary gcd even for a pair containing zero.
+body: |-
+  Let $R$ be an integral domain in the sense of [[ring.forced.domain]]. Let $a,b\in R$ have an lcm $m$. An lcm is a common multiple dividing every common multiple. A gcd is a common divisor divisible by every common divisor. There is a gcd $d$ with $dm=ab$. If $a,b$ are nonzero this means $d=ab/m$ in the notation of [[ring.gcd.duality]].
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Allow inputs equal to zero in the existence implication.
+- atom: ring.gcd.duality
+  capability: read
+  reason: Interpret the formula only where exact division makes sense.

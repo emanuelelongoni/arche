@@ -1,0 +1,57 @@
+id: ring.gcd.euler.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Recover the common factor from a gcd
+gist: A gcd of $ab,cb$ can be chosen equal to $b$ when $c,a$ are relatively prime.
+body: |-
+  *The idea*
+
+  The divisor $c$ already divides both $ab$ and $cb$. To make it divide $b$ we need $b$ itself to be greatest among their common divisors. Dividing a gcd by the visible common factor $b$ leaves a common divisor of $a,c$, which can only be a unit.
+
+  *The argument*
+
+  *Step 1.* A nonzero $b$ can be factored out of any gcd $g$ of $ab,cb$. If $b=0$ then $b=c\cdot0$ already. Otherwise $b$ divides both entries, so $g=bt$. Since $g$ divides each entry there are $u,v$ with
+  $$ba=btu,\qquad bc=btv.$$
+  By [[ring.forced.domain]], cancelling a nonzero factor is valid because it kills the difference only if that difference is zero. Thus $a=tu$ and $c=tv$.
+
+  *Step 2.* The divisor $c$ divides $b$. The common divisor $t$ is a unit by relative primality. Since $c\mid ab$ and $c\mid cb$, we have $c\mid g$. Multiplication by $t^{-1}$ now gives $c\mid gt^{-1}=b$. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Cancel the nonzero factor b after extracting it from the scaled gcd.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: extract
+  title: Remove the visible factor
+  output: A nonzero $b$ can be factored out of any gcd $g$ of $ab,cb$.
+- id: unit
+  title: Pass to a unit
+  output: The divisor $c$ divides $b$.
+  after:
+  - extract
+hypotheses:
+- hypothesis: $R$ is a domain.
+  used_in:
+  - extract
+- hypothesis: $ab,cb$ have a gcd.
+  used_in:
+  - extract
+  - unit
+- hypothesis: $c\mid ab$ and $c,a$ are relatively prime.
+  used_in:
+  - unit
+lean:
+  path: lean/Arche/Lessons/Rings/DivisorDuality.lean
+  declaration: Arche.Rings.DivisorDuality.euler
+  scope: descend and scale extract b and compare common divisors. The unit gcd of a,c scales to b. The zero
+    case is separate.
+proves: ring.gcd.euler

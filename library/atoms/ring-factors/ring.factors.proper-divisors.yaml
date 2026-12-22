@@ -1,0 +1,20 @@
+id: ring.factors.proper-divisors
+kind: statement
+cluster: ring-factors
+status: draft
+title: Descending sequences for divisibility
+gist: In a principal ideal domain a sequence of successive divisors eventually consists of associates.
+body: Let $R$ be a principal ideal domain. If $a_{i+1}\mid a_i$ for a sequence in $R$ and all $i\ge0$, then some
+  $a_N$ is associate to every $a_m$ with $m\ge N$. In particular no such sequence has each $a_{i+1}$ a proper divisor
+  of $a_i$, meaning that $a_i\nmid a_{i+1}$.
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Distinguish a proper divisor from an associate.
+- atom: ring.euclid.generator
+  capability: read
+  reason: Assume principality for the ambient domain.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []

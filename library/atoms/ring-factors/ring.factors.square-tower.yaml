@@ -1,0 +1,24 @@
+id: ring.factors.square-tower
+kind: statement
+cluster: ring-factors
+status: draft
+title: A domain in which a variable has no irreducible divisor
+gist: In the ring obtained by repeatedly adjoining a square root of the variable, every nonunit divisor of the original
+  variable splits into two nonunits.
+body: |-
+  Let $F$ be a field and let $P=F[X_1,X_2,\ldots]$ be the polynomial ring in countably many variables. Put
+  $$J=(X_k-X_{k+1}^2:k\ge1),\qquad S=P/J,$$
+  and let $x_i$ denote the class of $X_i$.
+
+  Then $S$ is an integral domain. The element $x_1$ is a nonzero nonunit, and each nonunit divisor of $x_1$ is a product of two nonunits. Consequently $x_1$ has no factorisation into irreducibles.
+requires:
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: Interpret the variables as classes modulo the given relations.
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish a nonunit divisor from an irreducible divisor.
+source:
+  path: library/evidence/factor-chains.md
+  original: true
+references: []

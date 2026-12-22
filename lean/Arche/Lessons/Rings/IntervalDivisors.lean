@@ -9,6 +9,22 @@ def a : C(I, ℝ) := ⟨fun t => max (1-t.val) 0 + max (t.val-2) 0, by fun_prop�
 def b : C(I, ℝ) := ⟨fun t => max (1-t.val) 0 - max (t.val-2) 0, by fun_prop⟩
 def c : C(I, ℝ) := ⟨fun t => max (-1) (min 1 (3-2*t.val)), by fun_prop⟩
 
+theorem pieces (t : I) :
+    (t.val ≤ 1 → a t = 1-t.val ∧ b t = 1-t.val ∧ c t = 1) ∧
+    (1 ≤ t.val → t.val ≤ 2 → a t = 0 ∧ b t = 0 ∧ c t = 3-2*t.val) ∧
+    (2 ≤ t.val → a t = t.val-2 ∧ b t = 2-t.val ∧ c t = -1) := by
+  simp only [a,b,c,ContinuousMap.coe_mk]
+  refine ⟨fun h => ?_, fun h k => ?_, fun k => ?_⟩
+  · rw [max_eq_left (show 0 ≤ 1-t.val by linarith), max_eq_right (show t.val-2 ≤ 0 by linarith),
+        min_eq_left (show 1 ≤ 3-2*t.val by linarith), max_eq_right (show (-1:ℝ) ≤ 1 by norm_num)]
+    simp
+  · rw [max_eq_right (show 1-t.val ≤ 0 by linarith), max_eq_right (show t.val-2 ≤ 0 by linarith),
+        min_eq_right (show 3-2*t.val ≤ 1 by linarith), max_eq_right (show -1 ≤ 3-2*t.val by linarith)]
+    simp
+  · rw [max_eq_right (show 1-t.val ≤ 0 by linarith), max_eq_left (show 0 ≤ t.val-2 by linarith),
+        min_eq_right (show 3-2*t.val ≤ 1 by linarith), max_eq_left (show 3-2*t.val ≤ -1 by linarith)]
+    exact ⟨by ring, by ring, rfl⟩
+
 theorem swap (t : I) : c t * a t = b t ∧ c t * b t = a t := by
   simp only [a,b,c,ContinuousMap.coe_mk]
   by_cases h : t.val ≤ 1

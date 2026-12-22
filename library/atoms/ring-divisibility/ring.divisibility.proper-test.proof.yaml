@@ -11,7 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Neither $a$ nor $x$ is zero, and $x$ is unique. If either factor vanished, [[ring.divisors.laws]] would give $b=0$. If $ay=b=ax$, then $a(y-x)=0$. Since $a\ne0$, [[ring.forced.domain]] gives $y=x$. Thus $x=b/a$.
+  *Step 1.* Neither $a$ nor $x$ is zero, and $x$ is unique. If either factor vanished, [[ring.divisors.laws]] would give $b=0$. To compare a second multiplier $y$ with $x$, subtract the two products:
+  $$ay=b=ax\quad\Longrightarrow\quad a(y-x)=0.$$
+  Since $a\ne0$, the nonzero product law in [[ring.forced.domain]] gives $y=x$. Thus $x=b/a$.
 
   *Step 2.* $a$ properly divides $b$ exactly when $x$ is a nonunit. If $x$ is a unit, then $b=xa$ exhibits a unit multiplier, excluding properness by [[ring.divisibility.proper]]. Conversely suppose $x$ is a nonunit. Any unit relation would force $x$ to be a unit by [[ring.divisibility.unit-multiplier]], since $a\ne0$. Hence $a$ divides $b$ without being unit related to it. $\blacksquare$
 requires:
@@ -58,5 +60,5 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/UnitMultiples.lean
   declaration: Arche.UnitMultiples.criterion
-  scope: Shows both factors nonzero and tests proper divisibility against invertibility of the multiplier by cancelling
-    the nonzero factor.
+  scope: Proves that both factors are nonzero and the multiplier is unique, then characterises properness by its
+    failure to be a unit.

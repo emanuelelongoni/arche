@@ -3,9 +3,9 @@ kind: definition
 cluster: ring-divisibility
 status: draft
 title: Three continuous functions on a closed interval
-gist: Two functions vanish on a common interval, where a third function changes sign.
+gist: Two continuous functions on a closed interval can divide each other through a multiplier that changes sign.
 body: |-
-  Let $R=C([0,3],\mathbb R)$ be the commutative ring of continuous real functions with pointwise operations and constant identity $1$. Sums and products are continuous [[top.loops.interval]], negatives are products by the constant $-1$, and the ring identities hold at each point. Define $a,b,c$ by
+  Let $R=C([0,3],\mathbb R)$ be the commutative ring of continuous real functions with pointwise operations and constant identity $1$. Sums and products are continuous as in [[top.loops.interval]], negatives are products by the constant $-1$, and the ring identities hold at each point. Define $a,b,c$ by
   $$\begin{array}{c|ccc}
   t &[0,1]&[1,2]&[2,3]\\ \hline
   a(t)&1-t&0&t-2\\
@@ -21,3 +21,7 @@ source:
   path: library/evidence/unit-multiples.md
   original: true
 references: []
+lean:
+  path: lean/Arche/Lessons/Rings/IntervalDivisors.lean
+  declaration: Arche.IntervalDivisors.pieces
+  scope: Checks all nine affine formulas on the three closed pieces, including their common endpoints.

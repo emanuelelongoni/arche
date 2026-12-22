@@ -1993,8 +1993,8 @@
         "ring.divisibility.false-multiplier.witness"
       ],
       "print": {
-        "fault": "edge-case",
-        "note": "Only a nonzero starting element permits cancellation. At zero every multiplier works.",
+        "fault": "false",
+        "note": "In the integers, 0 = 1 times 0 = 0 times 0. Cancellation and uniqueness both fail at zero.",
         "corrected": [
           "ring.divisibility.unit-multiplier",
           "ring.divisibility.false-multiplier.witness"
@@ -2014,7 +2014,7 @@
       "atoms": [
         "ring.divisibility.interval",
         "ring.factors.false-unit-multiple",
-        "ring.divisibility.interval-counterexample.witness"
+        "ring.factors.false-unit-multiple.witness-continuous-functions"
       ]
     },
     {
@@ -2075,13 +2075,13 @@
         "ring.factors.unit-implies-associates",
         "ring.factors.unit-implies-associates.proof",
         "ring.factors.false-unit-multiple",
-        "ring.divisibility.interval-counterexample.witness"
+        "ring.factors.false-unit-multiple.witness-continuous-functions"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
           "ring.factors.unit-implies-associates.proof",
-          "ring.divisibility.interval-counterexample.witness"
+          "ring.factors.false-unit-multiple.witness-continuous-functions"
         ],
         "note": "Reverse a unit using its inverse. The continuous functions exhibit failure of the converse."
       }
@@ -2731,6 +2731,14 @@
         ],
         "compare": "same",
         "atoms": [
+          "x.ring.divisibility.fourteen.solution"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "answer",
+        "note": "The answer uses the noun property in place of the adverb properly.",
+        "corrected": [
           "x.ring.divisibility.fourteen.solution"
         ]
       }

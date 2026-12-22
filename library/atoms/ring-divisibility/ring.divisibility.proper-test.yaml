@@ -4,9 +4,10 @@ cluster: ring-divisibility
 status: draft
 title: Detecting proper divisors from the quotient
 gist: A divisor of a nonzero domain element is proper exactly when its exact quotient is a nonunit.
-body: In an integral domain [[ring.forced.domain]], suppose $b\ne0$ and $b=ax$. Then $a,x\ne0$. The exact quotient
-  $b/a$ is the unique multiplier $x$ satisfying this equation. The divisor $a$ properly divides $b$ [[ring.divisibility.proper]]
-  if and only if $x$ is not a unit.
+body: In an integral domain as in [[ring.forced.domain]], suppose $b\ne0$ and $b=ax$. Then $a,x\ne0$. The exact
+  quotient $b/a$ is the unique multiplier $x$ satisfying this equation. The divisor $a$ properly divides $b$ as
+  in [[ring.divisibility.proper]] if and only if $x$ is not a unit. For $b=0$ the divisor might also be zero, and
+  $0/0$ would have no unique value.
 requires:
 - atom: ring.forced.domain
   capability: read

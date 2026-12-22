@@ -1,8 +1,8 @@
-id: ring.divisibility.interval-counterexample.witness
+id: ring.factors.false-unit-multiple.witness-continuous-functions
 kind: witness
 cluster: ring-divisibility
 status: draft
-title: Why no continuous unit can change just one sign
+title: Mutual divisors that no continuous unit relates
 gist: Two continuous functions divide each other, but any multiplier between them must vanish somewhere.
 body: |-
   *The example*
@@ -11,13 +11,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $ca=b$ and $cb=a$. On $[0,1]$ both $a$ and $b$ equal $1-t$ and $c=1$. On $[2,3]$ multiplication by $-1$ interchanges $t-2$ and $2-t$. On $[1,2]$ both functions are zero, so both identities hold there too. This proves mutual divisibility [[ring.factors.associates]]. Although $c(3/2)=0$, that alone only rules out this particular multiplier as a unit.
+  *Step 1.* $ca=b$ and $cb=a$. On $[0,1]$ both $a$ and $b$ equal $1-t$ and $c=1$. On $[2,3]$ multiplication by $-1$ interchanges $t-2$ and $2-t$. On $[1,2]$ both functions are zero, so both identities hold there too. This proves mutual divisibility as in [[ring.factors.associates]]. Although $c(3/2)=0$, that alone only rules out this particular multiplier as a unit.
 
-  *Step 2.* Every $u$ with $ua=b$ takes both values $1$ and $-1$. At $1/2$ and $5/2$ the function $a$ has value $1/2$. Consequently
+  *Step 2.* Every $u\in R$ with $ua=b$ takes both values $1$ and $-1$. At $1/2$ and $5/2$ the function $a$ has value $1/2$. Consequently
   $$u(1/2)\cdot\tfrac12=\tfrac12,\qquad u(5/2)\cdot\tfrac12=-\tfrac12.$$
   Dividing by the nonzero real number $1/2$ gives the two asserted values.
 
-  *Step 3.* No unit carries $a$ to $b$. The intermediate value theorem [[top.loops.interval]] on the connected interval gives a point $t$ with $u(t)=0$. An inverse $v$ as in [[grp.foundations.invertible-element]] would satisfy $1=(uv)(t)=0\cdot v(t)=0$. Hence these mutual divisors are not unit related. $\blacksquare$
+  *Step 3.* The functions $a,b$ divide each other but are not unit related. The intermediate value theorem [[top.loops.interval]] on the connected interval gives a point $t$ with $u(t)=0$. An inverse $v$ as in [[grp.foundations.invertible-element]] would satisfy $1=(uv)(t)=0\cdot v(t)=0$. Hence these mutual divisors are not unit related. $\blacksquare$
 requires:
 - atom: ring.divisibility.interval
   capability: read
@@ -46,10 +46,10 @@ steps:
   output: $ca=b$ and $cb=a$.
 - id: s2
   title: Force the two signs
-  output: Every $u$ with $ua=b$ takes both values $1$ and $-1$.
+  output: Every $u\in R$ with $ua=b$ takes both values $1$ and $-1$.
 - id: s3
   title: Exclude an inverse
-  output: No unit carries $a$ to $b$.
+  output: The functions $a,b$ divide each other but are not unit related.
   after:
   - s1
   - s2
@@ -59,3 +59,8 @@ lean:
   scope: Constructs continuous maps on the closed interval, checks both products and the middle zero, and applies
     the intermediate value theorem to any putative unit.
 refutes: ring.factors.false-unit-multiple
+relations:
+- relation: illuminates
+  target: ring.factors.false-unit-multiple.witness
+  reason: The integer and residue pair construction excludes unit multipliers by projecting to the integers instead
+    of evaluating functions.

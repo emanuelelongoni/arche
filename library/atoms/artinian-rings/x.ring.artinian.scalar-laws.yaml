@@ -4,9 +4,9 @@ cluster: artinian-rings
 status: draft
 title: Scalar identities on an ideal
 gist: Check the vector space axioms for multiplication by representatives of residue classes.
-body: Let $R$ be a commutative ring with identity, $M$ a maximal ideal and $I$ an ideal annihilated by $M$ [[ring.artinian.annihilator]].
-  Use addition in $I$ and the rule $(r+M)\cdot a=ra$ of [[ring.artinian.action]]. Check all the vector space laws
-  over the field $R/M$ [[ring.maximal.field]].
+body: Let $R$ be a commutative ring with identity, $M$ a maximal ideal [[ring.maximal.definition]] and $I$ an ideal
+  annihilated by $M$ [[ring.artinian.annihilator]]. Use addition in $I$ and the rule $(r+M)\cdot a=ra$ of [[ring.artinian.action]].
+  Check all the vector space laws [[lin.maps.vector-laws]] over the field $R/M$ [[ring.maximal.field]].
 requires:
 - atom: ring.artinian.annihilator
   capability: read
@@ -17,6 +17,12 @@ requires:
 - atom: ring.maximal.field
   capability: apply
   reason: Identify the proposed scalar field.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Read the requirement that the chosen ideal be maximal.
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Identify the axioms to test on the ideal with its new scalars.
 source:
   path: library/evidence/artinian-dimension.md
   original: true

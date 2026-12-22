@@ -44,12 +44,21 @@ steps:
   after:
   - s1
 hypotheses:
-- hypothesis: R is a commutative Artinian ring with identity.
+- hypothesis: $R$ is commutative with identity.
   used_in:
   - s1
-- hypothesis: The ideal I is killed by a maximal ideal M.
+  - s2
+- hypothesis: $R$ is Artinian.
   used_in:
   - s1
+- hypothesis: $M$ is maximal.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $I$ is an ideal with $MI=0$.
+  used_in:
+  - s1
+  - s2
 lean:
   path: lean/Arche/Lessons/Rings/ArtinianDimension.lean
   declaration: Arche.ArtinianDimension.single

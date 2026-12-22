@@ -660,7 +660,7 @@
         193,
         193
       ],
-      "about": "The annihilator of an ideal, and what it means to annihilate.",
+      "about": "The left annihilator of a two-sided ideal in any ring with identity, and what it means to annihilate.",
       "status": "exact",
       "atoms": [
         "ring.artinian.annihilator"
@@ -705,12 +705,12 @@
       ],
       "print": {
         "where": "claim",
-        "fault": "incomplete",
+        "fault": "false",
         "corrected": [
           "ring.artinian.single",
           "ring.artinian.single.proof"
         ],
-        "note": "Commutativity is understood in the surrounding discussion but missing locally. The dimension argument requires a residue field."
+        "note": "The section assumes commutativity, omitted in “an Artinian ring” here. False without it for two-sided ideals. Let T be the first Weyl algebra over ℚ and B the direct sum of xᵃℚ[L] for half-integers a ∈ ½+ℤ. Multiplication by x shifts a up, and differentiation shifts it down and sends P to aP+P′. In B, x∂ has distinct generalised eigenvalues a and acts as a+d/dL on each summand. Polynomial projections separate any finite set of components. Differentiating a polynomial of degree n in L repeatedly spans all degrees through n, and both shifts preserve degree because a ≠ 0. Thus the proper T-submodules are zero and the bounds deg_L ≤ n. In the upper triangular ring with diagonal T, ℚ and upper corner B, the diagonal idempotents split every ideal into its three corners. The diagonal rings are simple and the submodules of B satisfy DCC, so the ring satisfies DCC. The kernel of projection onto T is maximal and kills the upper corner on the left. Yet the ideals in that corner of degrees ≤ n increase strictly."
       },
       "proof": {
         "compare": "same",

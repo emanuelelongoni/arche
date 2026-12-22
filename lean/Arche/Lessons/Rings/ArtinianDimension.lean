@@ -314,5 +314,15 @@ theorem noetherian (R : Type*) [CommRing R] [IsArtinianRing R]
   obtain ⟨k,hk⟩ := acc c c.monotone (fun _ => le_top)
   exact ⟨k,fun m hm => (hk m hm).symm⟩
 
+/-- Annihilators of the generators and the two successive layers modulo twelve. -/
+theorem twelve :
+    (∀ a : ZMod 12, a * 4 = 0 ↔ a.val % 3 = 0) ∧
+    (∀ a : ZMod 12, a * 2 = 0 ↔ a.val % 6 = 0) ∧
+    (∀ a : ZMod 12, a * 4 = 0 ∨ a * 4 = 4 ∨ a * 4 = 8) ∧
+    (1 : ZMod 12) * 4 = 4 ∧ (2 : ZMod 12) * 4 = 8 ∧
+    (2 : ZMod 12) * 2 ≠ 0 ∧ (3 : ZMod 12) * 2 = 6 ∧
+    (6 : ZMod 12) ≠ 0 ∧ (2 : ZMod 12) * 6 = 0 := by
+  decide
+
 end
 end Arche.ArtinianDimension

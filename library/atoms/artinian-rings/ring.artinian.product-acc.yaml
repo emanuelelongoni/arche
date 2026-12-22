@@ -6,9 +6,9 @@ title: Ascending chains under a product of maximal ideals
 gist: A finite product of maximal ideals killing an ideal in a commutative Artinian ring forces ACC inside that
   ideal.
 body: |-
-  Let $R$ be a commutative Artinian ring with identity [[ring.chains.conditions]], $I$ an ideal and $M_1,\ldots,M_n$ maximal ideals, with $n\ge1$ and repetitions allowed. If
+  Let $R$ be a commutative Artinian ring with identity [[ring.chains.conditions]], $I$ an ideal and $M_1,\ldots,M_n$ maximal ideals [[ring.maximal.definition]], with $n\ge1$ and repetitions allowed. If
   $$(M_1\cdots M_n)I=0$$
-  with products as in [[ring.crt.sums]], every ascending sequence of ideals of $R$ contained in $I$ is eventually constant.
+  with products as in [[ring.crt.sums]], every ascending sequence of ideals of $R$ contained in $I$ is eventually constant. That is, $I$ is Noetherian.
 requires:
 - atom: ring.chains.conditions
   capability: read
@@ -16,7 +16,13 @@ requires:
 - atom: ring.crt.sums
   capability: read
   reason: Interpret a product that may repeat the same maximal ideal.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Read the maximality requirement for every factor, including repetitions.
 source:
   path: library/evidence/artinian-dimension.md
   original: true
 references: []
+annotations:
+  quoted:
+  - ring.chains.relative (#694) uses the ascending condition on ambient ideals contained in $I$.

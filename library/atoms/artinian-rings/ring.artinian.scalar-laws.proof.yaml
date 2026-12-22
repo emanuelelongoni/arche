@@ -8,13 +8,13 @@ gist: Both distributive laws, scalar associativity and the unit law follow from 
 body: |-
   *The idea*
 
-  These operations make $I$ a vector space over $R/M$. Addition is the abelian group law inherited by the ideal. For the scalar laws, choose representatives $r,s$ once and use their sum and product to represent the corresponding field operations.
+  These operations make $I$ a vector space over $R/M$. Addition is the abelian group law inherited by the ideal. Each scalar law is an identity of $R$ read through representatives. Sums and products of representatives give the corresponding sums and products of classes, and changing a representative adds a multiple that acts as zero on $I$.
 
   *The argument*
 
   *Step 1.* The scalars form a field and the vectors form an abelian group under addition. Maximality gives the field by [[ring.maximal.field]]. The ideal [[ring.split.ideals]] is an additive subgroup, with zero and inverses inherited from $R$. By [[ring.artinian.action]], annihilation makes multiplication independent of the lifts and gives values in $I$.
 
-  *Step 2.* Each input can be added separately. Write $\bar r=r+M$ and $\bar s=s+M$. For $a,b\in I$ the two ring distributive laws give $$\bar r\cdot(a+b)=r(a+b)=ra+rb=\bar r\cdot a+\bar r\cdot b,$$ $$(\bar r+\bar s)\cdot a=(r+s)a=ra+sa=\bar r\cdot a+\bar s\cdot a.$$
+  *Step 2.* Both distributive laws hold. Write $\bar r=r+M$ and $\bar s=s+M$. For $a,b\in I$ the two ring distributive laws give $$\bar r\cdot(a+b)=r(a+b)=ra+rb=\bar r\cdot a+\bar r\cdot b,$$ $$(\bar r+\bar s)\cdot a=(r+s)a=ra+sa=\bar r\cdot a+\bar s\cdot a.$$
 
   *Step 3.* Scalar products act by composition and the identity fixes each vector. Indeed $$(\bar r\bar s)\cdot a=(rs)a=r(sa)=\bar r\cdot(\bar s\cdot a),\qquad \bar1\cdot a=1a=a.$$ Also $\bar0\cdot a=0a=0$ and $\bar r\cdot0=r0=0$. These computations cover all scalars because every class has a representative. $\blacksquare$
 requires:
@@ -43,24 +43,26 @@ steps:
   output: The scalars form a field and the vectors form an abelian group under addition.
 - id: s2
   title: Distribute twice
-  output: Each input can be added separately.
+  output: Both distributive laws hold.
   after:
   - s1
 - id: s3
-  title: Compose and act by one
+  title: Compose scalars and act by the identity
   output: Scalar products act by composition and the identity fixes each vector.
   after:
   - s1
 hypotheses:
-- hypothesis: The ring is commutative with identity.
+- hypothesis: $R$ is commutative.
   used_in:
   - s1
-  - s2
+- hypothesis: $R$ has an identity.
+  used_in:
+  - s1
   - s3
-- hypothesis: M is maximal.
+- hypothesis: $M$ is maximal.
   used_in:
   - s1
-- hypothesis: I is an ideal killed by M.
+- hypothesis: $I$ is an ideal killed by $M$.
   used_in:
   - s1
 lean:

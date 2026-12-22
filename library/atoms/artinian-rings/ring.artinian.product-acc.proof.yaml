@@ -11,13 +11,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $n>1$ the ideal $J=M_n I$ satisfies ACC inside it. Induct on $n$. The case $n=1$ is [[ring.artinian.single]]. For $n>1$ put $N=M_n$. The products generating $J=NI$ lie in both $N$ and $I$, and by [[ring.crt.sums]] we have $$(M_1\cdots M_{n-1})J=(M_1\cdots M_n)I=0.$$ Apply the induction hypothesis in $R$ to $J$.
+  We argue by induction on $n$. The case $n=1$ is [[ring.artinian.single]]. For the induction step suppose $n>1$, put $N=M_n$ and assume the result for $n-1$ factors.
+
+  *Step 1.* The ideal $J=NI$ lies in $N\cap I$ and is Noetherian. The products generating $J=NI$ lie in both $N$ and $I$, and by [[ring.crt.sums]] we have $$(M_1\cdots M_{n-1})J=(M_1\cdots M_n)I=0.$$ Apply the induction hypothesis in $R$ to $J$.
 
   *Step 2.* The ring $R/J$ is Artinian and $N/J$ is maximal in it. Under the surjection $R\to R/J$, inverse images of ideals are ideals by closure under subtraction and multiplication by lifts. Surjectivity recovers each ideal as the image of its inverse image. Thus a descending chain lifts to one that stops by [[ring.chains.conditions]] and so stops downstairs. The ideal $N/J$ of [[ring.quotient.over]] is proper since $1\notin N$. An ideal strictly above it lifts to one strictly above $N$, necessarily $R$ by [[ring.maximal.definition]], and therefore equals $R/J$.
 
   *Step 3.* For an ascending chain $A_k\subseteq I$, the intersections $A_k\cap J$ and the images of $A_k$ in $R/J$ both stabilise. The intersections stabilise by the first step. For $u\in N$ and $a\in I$, we have $ua\in NI=J$, hence $$(N/J)(I/J)=0.$$ The commutative Artinian ring $R/J$ therefore satisfies all the hypotheses of [[ring.artinian.single]] for $I/J$. The images are ideals inside it because every multiplier lifts to $R$. They too stabilise.
 
-  *Step 4.* After the later of the two stopping indices the original ideals are equal. Let $k$ be that index and $l\ge k$. For any $b\in A_l$, equality of images gives $a\in A_k$ with $b-a\in J$. Since $A_k\subseteq A_l$, $$b-a\in A_l\cap J=A_k\cap J.$$ Thus $b=a+(b-a)\in A_k$, proving $A_l=A_k$. $\blacksquare$
+  *Step 4.* After the later of the two stopping indices the original ideals are equal. Let $k$ be that index and $l\ge k$. For any $b\in A_l$, equality of images gives $a\in A_k$ with $b-a\in J$. Since $A_k\subseteq A_l$, $$b-a\in A_l\cap J=A_k\cap J.$$ Thus $b=a+(b-a)\in A_k$, proving $A_l=A_k$. Every ascending chain inside $I$ therefore stops, completing the induction. $\blacksquare$
 requires:
 - atom: ring.artinian.single
   capability: apply
@@ -56,7 +58,7 @@ parts:
 steps:
 - id: s1
   title: Shorten the product
-  output: For $n>1$ the ideal $J=M_n I$ satisfies ACC inside it.
+  output: The ideal $J=NI$ lies in $N\cap I$ and is Noetherian.
 - id: s2
   title: Pass to the quotient ring
   output: The ring $R/J$ is Artinian and $N/J$ is maximal in it.
@@ -90,7 +92,9 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/ArtinianDimension.lean
   declaration: Arche.ArtinianDimension.product
-  scope: Induction through NI and I/NI with explicit stabilisation of intersections and images.
+  scope: Induction removing the first factor, with explicit stabilisation of intersections and images. In topLayer,
+    Function.Surjective.isArtinianRing and Ideal.IsMaximal.map_of_surjective_of_ker_le supply the two assertions
+    of step 2. The empty list is also covered.
 techniques:
 - atom: tech.intersection-and-image-determine-the-subgroup
   citation: Apply the intersection and image test to comparable additive subgroups.
@@ -107,3 +111,5 @@ techniques:
 annotations:
   quoted:
   - ring.quotient.ideals for the ideal correspondence under projection.
+  - ring.quotient.chain-conditions (#663) transfers DCC to the quotient. ring.chains.pieces and ring.chains.two-tests
+    (#693) give the intersection and image comparison used here. Both arguments are given directly.

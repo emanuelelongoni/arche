@@ -11,11 +11,12 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $\dim V=d<\infty$, either chain changes at most $d$ times. For $U\subsetneq W$ choose $w\in W\setminus U$. Adjoining $w$ to a basis of $U$ from [[grp.order.basis-exists]] gives an independent family in $W$, so $$0\le\dim U<\dim W\le d.$$ Thus each strict inclusion changes an integer by at least one in a fixed direction. After the last change the chain is constant, and a chain with no changes is constant from the start.
+  *Step 1.* If $\dim V=d<\infty$, either chain changes at most $d$ times. For $U\subsetneq W$ choose $w\in W\setminus U$. Adjoining $w$ to a basis of $U$ from [[grp.order.basis-exists]] gives an independent family in $W$, since a nonzero coefficient of $w$ in a relation would put it in $U$. Extend this family to a basis of $W$ and that basis to one of $V$ by [[grp.order.basis-exists]]. The last basis has $d$ members by [[grp.series.dimension-from-jordan-holder]], so the two earlier bases are finite and
+  $$0\le\dim U<\dim W\le d.$$ Thus each strict inclusion changes an integer by at least one in a fixed direction. After the last change the chain is constant, and a chain with no changes is constant from the start.
 
-  *Step 2.* In infinite dimension the increasing condition fails. Using [[grp.order.basis-exists]], choose distinct members $v_0,v_1,\ldots$ of an infinite basis [[grp.linear.vector-space-basis]]. Put $H_n=\operatorname{span}\{v_j:j<n\}$, so $H_0=0$. We have $H_n\subseteq H_{n+1}$ and $v_n\in H_{n+1}\setminus H_n$, since an expression for $v_n$ in earlier vectors would contradict independence.
+  *Step 2.* In infinite dimension the increasing condition fails. By [[grp.order.basis-exists]] there is a basis [[grp.linear.vector-space-basis]], necessarily infinite. Use countable choice, which follows from [[grp.order.axiom-of-choice]], to select an ordered list of $m$ distinct basis vectors for each $m\ge1$. Reading the lists in order and skipping repetitions gives distinct vectors $v_0,v_1,\ldots$, since no finite set contains all the lists. Put $H_n=\operatorname{span}\{v_j:j<n\}$, so $H_0=0$. We have $H_n\subseteq H_{n+1}$ and $v_n\in H_{n+1}\setminus H_n$, since an expression for $v_n$ in earlier vectors would contradict independence.
 
-  *Step 3.* The decreasing condition fails as well. Put $T_n=\operatorname{span}\{v_j:j\ge n\}$. Then $T_{n+1}\subseteq T_n$ and $v_n\in T_n\setminus T_{n+1}$. Even a span of infinitely many vectors uses only finite linear combinations, so membership in $T_{n+1}$ would again violate independence. Either chain condition therefore rules out infinite dimension. $\blacksquare$
+  *Step 3.* The decreasing condition fails as well. Put $T_n=\operatorname{span}\{v_j:j\ge n\}$. Then $T_{n+1}\subseteq T_n$ and $v_n\in T_n\setminus T_{n+1}$. Even a span of infinitely many vectors uses only finite linear combinations, so membership in $T_{n+1}$ would again violate independence. Either chain condition therefore rules out infinite dimension. Together with the finite-dimensional case this proves the three conditions equivalent. $\blacksquare$
 requires:
 - atom: grp.linear.vector-space-basis
   capability: read
@@ -23,6 +24,12 @@ requires:
 - atom: grp.order.basis-exists
   capability: apply
   reason: Choose bases of the smaller subspace and of the infinite space.
+- atom: grp.series.dimension-from-jordan-holder
+  capability: apply
+  reason: Bound the extended basis in the ambient space by its given dimension.
+- atom: grp.order.axiom-of-choice
+  capability: apply
+  reason: Choose a list of distinct basis vectors of each positive finite length.
 source:
   path: library/evidence/artinian-dimension.md
   original: true
@@ -44,9 +51,10 @@ steps:
   title: Shrink the remaining span
   output: The decreasing condition fails as well.
   after:
+  - s1
   - s2
 hypotheses:
-- hypothesis: The subspaces are taken over the same field as the ambient vector space.
+- hypothesis: $V$ is a vector space over a field $K$.
   used_in:
   - s1
   - s2
@@ -54,7 +62,5 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/ArtinianDimension.lean
   declaration: Arche.ArtinianDimension.dimension
-  scope: Rank bounds and independence at each cut in the two sequences of spans.
-annotations:
-  quoted:
-  - An independent family in a finite dimensional space has size at most its dimension.
+  scope: The finite rank bound uses Submodule.finrank_lt_finrank_of_lt. Infinite.natEmbedding chooses distinct basis
+    indices. Independence separates both spans at each cut.

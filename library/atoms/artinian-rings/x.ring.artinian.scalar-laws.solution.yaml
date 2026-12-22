@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The additive group and scalar field have the required operations. The ideal is an additive subgroup [[ring.split.ideals]], so addition is associative and commutative with zero and additive inverses. Maximality gives the field [[ring.maximal.field]]. Because $M$ annihilates $I$, [[ring.artinian.action]] permits arbitrary representatives.
 
-  *Step 2.* The four scalar axioms hold for all classes. Apply [[ring.artinian.scalar-laws]] with the given annihilation. For $r,s\in R$ and $a,b\in I$, write $\bar r=r+M$. The two sides of each identity reduce to the same ring expression $$\bar r\cdot(a+b)=ra+rb=\bar r\cdot a+\bar r\cdot b,$$ $$(\bar r+\bar s)\cdot a=ra+sa=\bar r\cdot a+\bar s\cdot a,$$ $$(\bar r\bar s)\cdot a=(rs)a=r(sa)=\bar r\cdot(\bar s\cdot a),\qquad \bar1\cdot a=a.$$ Every scalar occurs this way. $\blacksquare$
+  *Step 2.* The four scalar axioms hold for all classes. For $r,s\in R$ and $a,b\in I$, write $\bar r=r+M$ and $\bar s=s+M$. The two sides of each identity reduce to the same ring expression $$\bar r\cdot(a+b)=ra+rb=\bar r\cdot a+\bar r\cdot b,$$ $$(\bar r+\bar s)\cdot a=ra+sa=\bar r\cdot a+\bar s\cdot a,$$ $$(\bar r\bar s)\cdot a=(rs)a=r(sa)=\bar r\cdot(\bar s\cdot a),\qquad \bar1\cdot a=a.$$ Every scalar occurs this way. $\blacksquare$
 requires:
 - atom: ring.split.ideals
   capability: read
@@ -24,9 +24,6 @@ requires:
 - atom: ring.artinian.action
   capability: apply
   reason: Use unrestricted representatives of the classes.
-- atom: ring.artinian.scalar-laws
-  capability: apply
-  reason: Specialise the four scalar identities to the operations in the problem.
 source:
   path: library/evidence/artinian-dimension.md
   original: true

@@ -13,9 +13,11 @@ body: |-
 
   *Step 1.* The maximal ideals are $(2),(3)$ and their squares are $(4),(3)$ respectively. Since $12=2^2\cdot3>1$, its prime divisors give exactly these maximal ideals by [[ring.maximal.residues]]. By [[ring.crt.principal-power]], the squares have generators $4$ and $9$. But $9=3\cdot3$ and $3=3\cdot9$ modulo $12$, so $(9)=(3)$.
 
-  *Step 2.* The Artinian ring $R$ has nilradical of square zero and the two squared ideals give local Artinian quotients. The quoted finite ring theorem applies to the twelve classes. For this commutative Artinian ring the quoted radical formula and [[ring.crt.intersection]] identify the square of the nilradical with the product of the squared ideals, since [[ring.artinian.coprime]] applies to the two distinct maximal ideals and their squares. By [[ring.crt.principal]], $$(4)(3)=(12)=0.$$ Thus the construction of [[ring.artinian.decomposition]] works with $s=2$.
+  *Step 2.* The Artinian ring $R$ has nilradical of square zero and the two squared ideals give local Artinian quotients. By the quoted finite ring theorem every finite ring is Artinian, since its finitely many ideals permit only finitely many strict decreases. This applies to our twelve classes. The quoted radical formula for a commutative Artinian ring identifies its nilradical with the intersection of its maximal ideals. The common multiples of $2$ and $3$ here give
+  $$(2)\cap(3)=\{0,6\},\qquad 6^2=36\equiv0\pmod{12}.$$
+  Hence all products in that ideal vanish and its square is zero. The squares of the two distinct maximal ideals are coprime by [[ring.artinian.coprime]], so [[ring.crt.intersection]] identifies their intersection with their product. By [[ring.crt.principal]], $$(4)(3)=(12)=0.$$ Thus [[ring.artinian.decomposition]] applies at $s=2$. The reason for squaring is visible on $6$. Its residues modulo $2$ and $3$ are $(0,0)$, but modulo $4$ and $3$ they are $(2,0)$.
 
-  *Step 3.* The inverse to reduction is $(u,v)\mapsto9u+4v$. By [[ring.residues.quotient]] the quotients by $(4)$ and $(3)$ record precisely congruence modulo $4$ and $3$, since both divide $12$. To recover a class from its residues, observe $$9\mapsto(1,0),\qquad4\mapsto(0,1).$$ Thus $9u+4v$ has the required pair and uniqueness follows from the isomorphism.
+  *Step 3.* The inverse to reduction is $(u,v)\mapsto9u+4v$. By [[ring.residues.quotient]] the quotients by $(4)$ and $(3)$ record precisely congruence modulo $4$ and $3$, since both divide $12$. These residue rings are also local directly by [[ring.local.prime-power]], since $4=2^2$ and $3=3^1$. Changing the integer representatives by multiples of $4$ and $3$ does not affect the inverse formula, because $9\cdot4=36$ and $4\cdot3=12$ are multiples of $12$. To recover a class from its residues, observe $$9\mapsto(1,0),\qquad4\mapsto(0,1).$$ Thus $9u+4v$ has the required pair and uniqueness follows from the isomorphism.
 
   *Step 4.* The unit $5$ takes $4$ to $8$. We have $2\cdot4=8$ and $2\cdot8=4$ modulo $12$, yet $2$ cannot have inverse because its products are even. Reduction gives $4\mapsto(0,1)$ and $8\mapsto(0,2)$. Both quotients are commutative local with identity and hence strongly associate by [[ring.artinian.local-associate]]. Following [[ring.artinian.product-associate]], choose $1$ on the two zero entries and $2$ modulo $3$, its own inverse. The lift is $$9\cdot1+4\cdot2=17\equiv5\pmod{12}.$$ Indeed $5^2=25\equiv1$ and $5\cdot4=20\equiv8$ modulo $12$. $\blacksquare$
 source:
@@ -52,6 +54,9 @@ requires:
 - atom: ring.artinian.local-associate
   capability: apply
   reason: Check the factor hypothesis before combining units.
+- atom: ring.local.prime-power
+  capability: apply
+  reason: Recognise the two concrete local rings of residues modulo prime powers.
 parts:
 - id: idea
   title: The idea
@@ -77,13 +82,16 @@ steps:
   title: Choose a unit coordinatewise
   output: The unit $5$ takes $4$ to $8$.
   after:
+  - s2
   - s3
 lean:
   path: lean/Arche/Lessons/Rings/TwelveFactors.lean
   declaration: Arche.ArtinianProducts.twelve
-  scope: Includes TwelveIdeals via idealsTwelve, finite Artinian instance, decomposition at exponent two,
-    ZMod.chineseRemainder with explicit inverse checked on all pairs by decide, and both divisibilities
-    and unit tests.
+  scope: Includes idealsTwelve, finite Artinian instance, lost via nilradical_eq_iInf and finite membership
+    tests, and decomposition for the local factors at exponent two. ZMod.chineseRemainder supplies the
+    concrete reduction. The inverse is checked on all pairs and proved independent of integer representatives.
+    The unit pair is checked by decide, transported by the inverse, and the multiplication tested after
+    reduction.
 proves: ring.artinian.twelve
 hypotheses:
 - hypothesis: $R=\mathbb Z/12$ with its usual operations.

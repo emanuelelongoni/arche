@@ -7,11 +7,11 @@ gist: The containing maximal ideal must be the original one, independently of an
 body: |-
   *Answer*
 
-  $N=M$, even without the Artinian hypothesis. Taking powers does not change which prime ideals contain an ideal.
+  $N=M$, even without the Artinian hypothesis. Otherwise $M^k$ and $N$ would sum to the whole ring despite both lying in $N$.
 
   *The argument*
 
-  *Step 1.* $M=N$ and no chain condition is needed. The given ideals are maximal in a commutative ring with identity, $k$ is positive and $M^k\subseteq N$. Thus [[ring.artinian.power-containment]] applies directly. Its prime ideal test works element by element, without a chain of ideals. $\blacksquare$
+  *Step 1.* $M=N$ and no chain condition is needed. The ideals are maximal among two-sided ideals in a ring with identity and $k$ is positive. Apply [[ring.artinian.two-sided-powers]] with $l=1$ to the given inclusion $M^k\subseteq N$. In the commutative case [[ring.artinian.power-containment]] gives the same conclusion by primality. $\blacksquare$
 source:
   path: library/evidence/artinian-products.md
   original: true
@@ -21,7 +21,10 @@ references: []
 requires:
 - atom: ring.artinian.power-containment
   capability: apply
-  reason: Test the prescribed containment independently of DCC.
+  reason: Compare with the prime ideal argument for commutative rings.
+- atom: ring.artinian.two-sided-powers
+  capability: apply
+  reason: Apply the containment implication for maximal two-sided ideals.
 parts:
 - id: answer
   title: Answer
@@ -34,10 +37,11 @@ steps:
   after: []
 lean:
   path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
-  declaration: Arche.ArtinianProducts.powerInside
-  scope: Direct application of the pure power and maximality argument, without an Artinian assumption.
+  declaration: Arche.ArtinianProducts.generalPowers
+  scope: The containment clause applies with second exponent one. The commutative argument is also certified
+    by powerInside.
 solves: x.ring.artinian.power-containment
 hypotheses:
-- hypothesis: Commutative ring with identity, maximal $M,N$, $k\ge1$ and $M^k\subseteq N$.
+- hypothesis: Ring with identity, maximal two-sided ideals $M,N$, $k\ge1$ and $M^k\subseteq N$.
   used_in:
   - s1

@@ -60,7 +60,31 @@ theorem idealsTwelve : TwelveIdeals := by
 def modPair (x : D) : ZMod 4 × ZMod 3 := (x.val,x.val)
 def joinPair (x : ZMod 4 × ZMod 3) : D := 9*x.1.val + 4*x.2.val
 
+def modFirst (x : D) : ZMod 2 × ZMod 3 := (x.val,x.val)
+
+theorem lost :
+    (∀ x : D, x ∈ nilradical D ↔ x = 0 ∨ x = 6) ∧ (6:D) ^ 2 = 0 ∧
+    (6:D) ≠ 0 ∧ modFirst 6 = (0,0) ∧ modPair 6 = (2,0) := by
+  let : IsArtinianRing D := isArtinian_of_finite
+  have eq : nilradical D = M 2 ⊓ M 3 := by
+    rw [IsArtinianRing.nilradical_eq_iInf]
+    have h := idealsTwelve.1
+    apply le_antisymm
+    · exact le_inf (iInf_le _ (⟨M 2,(h _).mpr (.inl rfl)⟩ : MaximalSpectrum D))
+        (iInf_le _ (⟨M 3,(h _).mpr (.inr rfl)⟩ : MaximalSpectrum D))
+    refine le_iInf fun P => ?_
+    rcases (h _).mp P.isMaximal with e|e
+    · rw [e];exact inf_le_left
+    rw [e];exact inf_le_right
+  refine ⟨?_,by decide,by decide,by decide,by decide⟩
+  rw [eq]
+  simp only [Ideal.mem_inf,M,Ideal.mem_span_singleton,dvd_def]
+  decide
+
 theorem twelve :
+    (∀ x : D, x ∈ nilradical D ↔ x = 0 ∨ x = 6) ∧ (6:D) ^ 2 = 0 ∧
+    (6:D) ≠ 0 ∧ modFirst 6 = (0,0) ∧ modPair 6 = (2,0) ∧
+    (∀ u v : ℤ, joinPair (u,v) = 9*(u:D)+4*(v:D)) ∧
     TwelveIdeals ∧ IsArtinianRing D ∧ nilradical D ^ 2 = ⊥ ∧
     (∀ M : MaximalSpectrum D, IsArtinianRing (D ⧸ M.asIdeal^2) ∧ Local (D ⧸ M.asIdeal^2)) ∧
     (∃ e : D ≃+* ZMod 4 × ZMod 3, (∀ x, e x = modPair x) ∧ ∀ x, e.symm x = joinPair x) ∧
@@ -78,6 +102,23 @@ theorem twelve :
     apply e.injective
     rw [e.apply_symm_apply,ev]
     exact (by decide : ∀ y, y = modPair (joinPair y)) x
-  exact ⟨idealsTwelve,ar,hz,fs,⟨e,ev,iv⟩,by decide,by decide,by decide,⟨2,by decide⟩,⟨2,by decide⟩,
-    mt (ZMod.isUnit_iff_coprime 2 12).mp (by decide),IsUnit.of_mul_eq_one 5 (by decide),by decide⟩
+  have anyRep (u v : ℤ) : joinPair (u,v) = 9*(u:D)+4*(v:D) := by
+    rw [←iv]
+    apply e.injective
+    rw [e.apply_symm_apply,map_add,map_mul,map_mul,map_intCast,map_intCast,ev,ev]
+    rw [show modPair 9 = (1,0) by decide,show modPair 4 = (0,1) by decide]
+    ext <;> simp
+  have unitPair : IsUnit ((1,2) : ZMod 4 × ZMod 3) :=
+    IsUnit.of_mul_eq_one (1,2) (by decide)
+  have unit : IsUnit (5:D) := by
+    have hu := unitPair.map e.symm
+    rw [iv,show joinPair (1,2) = 5 by decide] at hu
+    exact hu
+  have transferEq : (8:D) = 5*4 := by
+    apply e.injective
+    rw [map_mul,ev,ev,ev]
+    decide
+  obtain ⟨a,b,c,d,f⟩ := lost
+  exact ⟨a,b,c,d,f,anyRep,idealsTwelve,ar,hz,fs,⟨e,ev,iv⟩,by decide,by decide,by decide,
+    ⟨2,by decide⟩,⟨2,by decide⟩,mt (ZMod.isUnit_iff_coprime 2 12).mp (by decide),unit,transferEq⟩
 end Arche.ArtinianProducts

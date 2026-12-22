@@ -22,6 +22,50 @@ theorem coprime {M N : Ideal R} (hM : M.IsMaximal) (hN : N.IsMaximal)
   exact ne ((powerInside hM hP (le_sup_left.trans le)).trans
     (powerInside hN hP (le_sup_right.trans le)).symm)
 
+section General
+variable {A : Type*} [Ring A]
+
+def MaxTwo (M : Ideal A) : Prop :=
+  M.IsTwoSided ∧ M ≠ ⊤ ∧ ∀ I : Ideal A, I.IsTwoSided → M ≤ I → I ≠ ⊤ → M = I
+
+theorem raiseLeft (M N : Ideal A) (s : M ⊔ N = ⊤) (k : ℕ) :
+    M^k ⊔ N = ⊤ := by
+  obtain ⟨x,hx,y,hy,xy⟩ := Submodule.mem_sup.mp ((Ideal.eq_top_iff_one _).mp s)
+  have hy' : 1-x ∈ N := by rwa [←xy,add_sub_cancel_left]
+  have sub (n : ℕ) : 1-x^n ∈ N := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [show 1-x^(n+1) = (1-x^n)+x^n*(1-x) by
+        rw [mul_sub,mul_one,←pow_succ,←add_sub_assoc,sub_add_cancel]]
+      exact N.add_mem ih (N.mul_mem_left _ hy')
+  apply (Ideal.eq_top_iff_one _).mpr
+  exact Submodule.mem_sup.mpr ⟨_,Ideal.pow_mem_pow hx k,_,sub k,add_sub_cancel _ _⟩
+
+theorem generalPowers (M N : Ideal A) (m : MaxTwo M) (n : MaxTwo N) (k l : ℕ) :
+    (M^k ≤ N → M = N) ∧ (M ≠ N → M^k ⊔ N^l = ⊤) := by
+  have sm : M.IsTwoSided := m.1
+  have sn : N.IsTwoSided := n.1
+  have both : (M ⊔ N).IsTwoSided := by
+    constructor
+    intro a b ha
+    obtain ⟨x,hx,y,hy,rfl⟩ := Submodule.mem_sup.mp ha
+    rw [add_mul]
+    exact Submodule.mem_sup.mpr ⟨_,sm.mul_mem_of_left b hx,_,sn.mul_mem_of_left b hy,rfl⟩
+  have first (ne : M ≠ N) : M^k ⊔ N = ⊤ := by
+    apply raiseLeft
+    by_contra h
+    exact ne ((m.2.2 _ inferInstance le_sup_left h).trans
+      (n.2.2 _ inferInstance le_sup_right h).symm)
+  constructor
+  · intro sub
+    by_contra ne
+    exact n.2.1 ((sup_eq_right.mpr sub).symm.trans (first ne))
+  intro ne
+  rw [sup_comm]
+  exact raiseLeft _ _ ((sup_comm _ _).trans (first ne)) l
+end General
+
 theorem localStrong (h : Local R) : Strong R := by
   obtain ⟨M,hm,hc⟩ := localMembers h
   rintro a b ⟨r,rfl⟩ ⟨s,e⟩

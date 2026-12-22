@@ -4,10 +4,10 @@ cluster: artinian-rings
 status: draft
 title: Adding powers of two maximal ideals
 gist: Investigate the sum of powers obtained from two distinct maximal ideals.
-body: In a commutative Artinian ring $R$ with identity [[ring.chains.conditions]], let $M,N$ be distinct
-  maximal ideals [[ring.maximal.definition]]. For an integer $k>1$ show that the powers $M^k,N^k$ [[ring.crt.ordered]]
-  are coprime [[ring.crt.comaximal]]. What if the exponents are different positive integers, or the Artinian
-  hypothesis is dropped?
+body: In a possibly noncommutative Artinian ring $R$ with identity [[ring.chains.conditions]], let $M,N$
+  be distinct maximal two-sided ideals [[ring.maximal.definition]]. For an integer $k\ge1$ show that the
+  powers $M^k,N^k$ [[ring.crt.ordered]] have sum $R$ [[ring.ideals.sum]]. What if the exponents are different
+  positive integers, or the Artinian hypothesis is dropped?
 source:
   path: library/evidence/artinian-products.md
   original: true
@@ -24,11 +24,11 @@ requires:
 - atom: ring.crt.ordered
   capability: read
   reason: Set the same positive exponent on both ideals.
-- atom: ring.crt.comaximal
+- atom: ring.ideals.sum
   capability: read
-  reason: Read the target for equal powers as a sum of ideals.
+  reason: Read the sum of the two powered ideals in a possibly noncommutative ring.
 exercises:
-- atom: ring.artinian.coprime
+- atom: ring.artinian.two-sided-powers
   capability: apply
 cue: unnamed
 difficulty:

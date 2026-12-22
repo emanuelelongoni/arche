@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $M\subseteq N$. Indeed, if $a\in M$, then [[ring.crt.ordered]] gives $$a^k\in M^k\subseteq N.$$ We quote that a maximal ideal of a commutative ring with identity is prime. The power test [[ring.spec.powers]] now gives $a\in N$. Indeed by [[ring.spec.prime]], either $a$ or the remaining factor $a^{k-1}$ belongs to $N$ when $k>1$. Repeating until the exponent is $1$ gives $a\in N$.
+  *Step 1.* $M\subseteq N$. Indeed, if $a\in M$, then [[ring.crt.ordered]] gives $$a^k\in M^k\subseteq N.$$ Since $N$ is maximal in the commutative ring with identity, [[ring.spec.maximal]] makes it prime. The power test [[ring.spec.powers]] now gives $a\in N$.
 
   *Step 2.* $M=N$. Because $N$ is proper, maximality of $M$ rules out strict containment by [[ring.maximal.definition]]. $\blacksquare$
 source:
@@ -27,12 +27,12 @@ requires:
 - atom: ring.crt.ordered
   capability: read
   reason: Include every pure power among the generating products.
-- atom: ring.spec.prime
-  capability: read
-  reason: Peel factors from the pure power.
 - atom: ring.spec.powers
   capability: apply
   reason: Apply the positive exponent test in the prime containing the power.
+- atom: ring.spec.maximal
+  capability: apply
+  reason: Check primality of the ideal containing the power.
 parts:
 - id: idea
   title: The idea
@@ -65,6 +65,3 @@ hypotheses:
 - hypothesis: $M$ is maximal.
   used_in:
   - s2
-annotations:
-  quoted:
-  - Maximal implies prime, ring.spec.maximal (#434), pending integration.

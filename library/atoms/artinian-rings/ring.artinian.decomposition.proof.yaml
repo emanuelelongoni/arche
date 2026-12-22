@@ -11,13 +11,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There are finitely many maximal ideals and some $s\ge1$ has $I^s=0$. Fix any positive $s$ killing the nilradical once existence is known. We quote the finiteness and radical theorems for the commutative Artinian ring $R$ with identity. Its nilradical $I$ equals the intersection of its maximal ideals and is nilpotent [[ring.crt.nilpotent]]. If the intersection is over no ideals it means $R$ itself.
+  *Step 1.* There are finitely many maximal ideals and some $s\ge1$ has $I^s=0$. We quote the finiteness and radical theorems for the commutative Artinian ring $R$ with identity. Its nilradical $I$ equals the intersection of its maximal ideals and is nilpotent [[ring.crt.nilpotent]]. If the intersection is over no ideals it means $R$ itself. Let $s\ge1$ be any exponent with $I^s=0$.
 
-  *Step 2.* $\bigcap_{M\in\mathcal M}M^s=0$. For at least two maximal ideals, both the ideals and their powers are pairwise coprime by [[ring.artinian.coprime]] with exponents $1$ and $s$ respectively. Thus [[ring.crt.intersection]] and commutativity give $$\bigcap_M M^s=\prod_M M^s=\left(\prod_M M\right)^s=I^s=0.$$ This is the quoted maximal powers formula. The middle equality groups the same generator products [[ring.crt.ordered]] by ideal. For a single ideal the equality is immediate. With no maximal ideal, [[ring.maximal.existence]] forces the zero ring, where even the empty intersection is zero. Conversely that ring has no proper ideal.
+  *Step 2.* $\bigcap_{M\in\mathcal M}M^s=0$, and $\mathcal M$ is empty exactly when $R$ is the zero ring. For at least two maximal ideals, both the ideals and their powers are pairwise coprime by [[ring.artinian.coprime]] with exponents $1$ and $s$ respectively. Thus [[ring.crt.intersection]] and commutativity give $$\bigcap_M M^s=\prod_M M^s=\left(\prod_M M\right)^s=I^s=0.$$ This is the quoted maximal powers formula. For the middle equality, [[ring.crt.ordered]] and [[ring.crt.sums]] express both ideals as finite sums of products with $s$ factors from each $M$. One order groups factors by ideal and the other groups them in $s$ rounds. Commutativity permits the reordering. For a single ideal the equality is immediate. With no maximal ideal, [[ring.maximal.existence]] forces the zero ring, where even the empty intersection is zero. Conversely that ring has no proper ideal.
 
   *Step 3.* The simultaneous reduction map is a ring isomorphism. For a nonempty family the quoted Chinese remainder theorem applies to these finitely many pairwise coprime powers in a commutative ring with identity. It identifies $$R/\bigcap_M M^s\ \cong\ \prod_M R/M^s$$ by reduction. The denominator is zero, so each class has just its original representative [[ring.quotient.ring]]. For the zero ring, reduction sends the sole element to the sole empty tuple.
 
-  *Step 4.* Each factor is Artinian and local. The quoted quotient chain theorem passes the descending chain condition to $R/M^s$ because a descending chain lifts to one of ideals containing $M^s$. By the quoted maximal power quotient theorem, a positive power of a maximal ideal in this commutative ring gives a local quotient. Indeed a maximal ideal above $M^s$ has to equal $M$ by [[ring.artinian.power-containment]], so only its image can be maximal. This proves both properties for every factor of the decomposition. $\blacksquare$
+  *Step 4.* Each factor is Artinian and local. The quoted quotient chain theorem passes the descending chain condition to $R/M^s$ because a descending chain lifts to one of ideals containing $M^s$. By the quoted maximal power quotient theorem, a positive power of a maximal ideal in this commutative ring gives a local quotient. Indeed $s\ge1$ gives $M^s\subseteq M\ne R$ by absorption, so the quoted ideal correspondence makes $M/M^s$ a maximal ideal of the quotient. Any other maximal ideal there would lift to a maximal ideal above $M^s$, which must equal $M$ by [[ring.artinian.power-containment]]. This proves both properties for every factor of the decomposition. $\blacksquare$
 source:
   path: library/evidence/artinian-products.md
   original: true
@@ -46,6 +46,9 @@ requires:
 - atom: ring.artinian.power-containment
   capability: apply
   reason: Explain uniqueness of the maximal ideal over each power.
+- atom: ring.crt.sums
+  capability: apply
+  reason: Expand both groupings into finite sums before reordering their products.
 parts:
 - id: idea
   title: The idea
@@ -58,7 +61,7 @@ steps:
   after: []
 - id: s2
   title: Compute the common kernel
-  output: $\bigcap_{M\in\mathcal M}M^s=0$.
+  output: $\bigcap_{M\in\mathcal M}M^s=0$, and $\mathcal M$ is empty exactly when $R$ is the zero ring.
   after:
   - s1
 - id: s3
@@ -104,3 +107,4 @@ annotations:
   - Pending ring.artinian.finite, ring.artinian.radicals, ring.artinian.nilpotent and the product calculation
     ring.artinian.maximal-powers (#449), ring.crt.family-product (#436), ring.quotient.chain-conditions
     and ring.quotient.maximal-power (#435).
+  - Quotient ideal correspondence ring.quotient.ideals (#435) is pending.

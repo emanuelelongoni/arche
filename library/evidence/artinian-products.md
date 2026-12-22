@@ -25,3 +25,5 @@ Original treatments of Roman, Ring Theory (2022). The numerical example illustra
 - `x.ring.artinian.power-containment` — R.x7.9.a (PDF 197)
 - `x.ring.artinian.product-associate.solution` — R.x7.10 (PDF 197)
 - `x.ring.artinian.product-associate` — R.x7.10 (PDF 197)
+- `ring.artinian.two-sided-powers` — R.x7.9.a and R.x7.9.b (PDF 197), two-sided extension
+- `ring.artinian.two-sided-powers.proof` — R.x7.9.a and R.x7.9.b (PDF 197), two-sided extension

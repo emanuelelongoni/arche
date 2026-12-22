@@ -7,11 +7,11 @@ gist: Distinct maximal ideals give coprime powers without a common exponent or t
 body: |-
   *Answer*
 
-  The sum is $R$ in every case. A maximal ideal over a proper sum would contain both powers and would have to be both original ideals.
+  The sum is $R$ in every case. A splitting of $1$ remains possible after powering each summand ideal in turn.
 
   *The argument*
 
-  *Step 1.* $M^k+N^l=R$ for every $k,l\ge1$. The ring is commutative with identity and the two ideals are distinct and maximal, precisely the ring and ideal hypotheses of [[ring.artinian.coprime]]. This gives the conclusion for arbitrary positive exponents without the descending chain condition. Setting $l=k>1$ recovers the required coprimality. $\blacksquare$
+  *Step 1.* $M^k+N^l=R$ for every $k,l\ge1$. The two ideals are distinct and maximal among two-sided ideals in a ring with identity. Therefore [[ring.artinian.two-sided-powers]] gives the sum for arbitrary positive exponents without the descending chain condition. Setting $l=k$ includes $k=1$ and gives the required equal powers. In the commutative case this is also [[ring.artinian.coprime]]. $\blacksquare$
 source:
   path: library/evidence/artinian-products.md
   original: true
@@ -21,7 +21,10 @@ references: []
 requires:
 - atom: ring.artinian.coprime
   capability: apply
-  reason: Treat the common exponent as a special case.
+  reason: Recognise the coprimality conclusion in the commutative case.
+- atom: ring.artinian.two-sided-powers
+  capability: apply
+  reason: Take equal exponents in the sum formula and allow unequal ones as well.
 parts:
 - id: answer
   title: Answer
@@ -34,10 +37,11 @@ steps:
   after: []
 lean:
   path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
-  declaration: Arche.ArtinianProducts.coprime
-  scope: Uses the two-exponent theorem, including equal exponents greater than one.
+  declaration: Arche.ArtinianProducts.generalPowers
+  scope: The distinct-ideals clause gives independent exponents, including equal positive ones. The commutative
+    argument is also certified by coprime.
 solves: x.ring.artinian.coprime
 hypotheses:
-- hypothesis: Commutative ring with identity, distinct maximal $M,N$ and positive exponents.
+- hypothesis: Ring with identity, distinct maximal two-sided ideals $M,N$ and positive exponents.
   used_in:
   - s1

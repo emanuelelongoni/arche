@@ -389,7 +389,7 @@
         "corrected": [
           "ring.artinian.plan"
         ],
-        "note": "Items 5 and 6 inherit commutativity from the opening. The disjoint partition in item 1 requires a nonzero ring since 0=1 is a unit otherwise."
+        "note": "Items 5 and 6 inherit commutativity from the opening. The disjoint partition in item 1 requires a nonzero ring since 0=1 is a unit otherwise. Read “radial” in item 3 as “radical”."
       }
     },
     {
@@ -571,6 +571,14 @@
           "ring.artinian.local-divisors.proof"
         ],
         "note": "Nonunits then partition, with units written R^× instead of R* and zero kept separate."
+      },
+      "print": {
+        "fault": "incomplete",
+        "where": "proof",
+        "corrected": [
+          "ring.artinian.local-divisors.proof"
+        ],
+        "note": "Before 7.20 read “in any Artinian ring” with the nonzero commutative hypotheses of the partition. In the zero ring 0 is a unit. The theorem itself assumes locality and commutativity and needs no correction."
       }
     },
     {
@@ -626,7 +634,7 @@
           "ring.artinian.decomposition",
           "ring.artinian.decomposition.proof"
         ],
-        "note": "The zero ring has no maximal ideal and gives the empty product. All nonzero rings here have at least one factor."
+        "note": "The zero ring has no maximal ideal and gives the empty product. All nonzero rings here have at least one factor. In the argument read “is maximal R” as “is maximal in R”."
       }
     },
     {
@@ -977,7 +985,9 @@
         "x.ring.artinian.power-containment",
         "x.ring.artinian.power-containment.solution",
         "ring.artinian.power-containment",
-        "ring.artinian.power-containment.proof"
+        "ring.artinian.power-containment.proof",
+        "ring.artinian.two-sided-powers",
+        "ring.artinian.two-sided-powers.proof"
       ],
       "task": "set",
       "answer": {
@@ -987,12 +997,11 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.artinian.power-containment.solution",
           "ring.artinian.power-containment.proof"
         ],
-        "note": "Use N itself as Q. Test a pure kth power by primality and finish by maximality."
+        "note": "Use N itself as Q. Test a pure kth power by primality and finish by maximality. The printed prime argument applies in the commutative setting. The solution also handles the unrestricted wording by splitting the identity."
       },
-      "note": "No Artinian hypothesis needed. Use N itself as Q. Test a pure kth power by primality and finish by maximality.",
+      "note": "The exercise says “an Artinian ring” without commutativity. For maximal two-sided ideals no chain condition or commutativity is needed. Take l = 1 for containment.",
       "print": {
         "fault": "misprint",
         "where": "answer",
@@ -1016,7 +1025,9 @@
         "x.ring.artinian.coprime",
         "x.ring.artinian.coprime.solution",
         "ring.artinian.coprime",
-        "ring.artinian.coprime.proof"
+        "ring.artinian.coprime.proof",
+        "ring.artinian.two-sided-powers",
+        "ring.artinian.two-sided-powers.proof"
       ],
       "task": "set",
       "answer": {
@@ -1026,12 +1037,19 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.artinian.coprime.solution",
           "ring.artinian.coprime.proof"
         ],
-        "note": "Use P for Q over a proper sum and l for the second exponent. Equal k>1 is included."
+        "note": "Use P for Q over a proper sum and l for the second exponent. Equal k ≥ 1 is included. The printed prime argument applies in the commutative setting. The solution also handles the unrestricted wording by splitting the identity."
       },
-      "note": "No Artinian hypothesis needed. Use P for Q over a proper sum and l for the second exponent. Equal k>1 is included."
+      "note": "The exercise says “an Artinian ring” without commutativity. For maximal two-sided ideals no chain condition or commutativity is needed. Equal k ≥ 1 is included.",
+      "print": {
+        "fault": "misprint",
+        "where": "answer",
+        "corrected": [
+          "x.ring.artinian.coprime.solution"
+        ],
+        "note": "Read “part 2)” as part b). The argument extends to different positive exponents."
+      }
     },
     {
       "ticket": 450,

@@ -1,0 +1,136 @@
+id: x.ring.split.order-four.solution
+kind: solution
+cluster: ring-splitting
+status: draft
+title: The square of one element decides the ring
+gist: If 1 does not generate the additive group, one further element and its square determine both operations.
+body: |-
+  *The answer*
+
+  (a) There are four rings, and all of them are commutative:
+  $$\mathbb Z/4,\qquad \mathbb F_2[X]/(X^2),\qquad \mathbb F_2[X]/(X^2+X+1),\qquad \mathbb Z/2\times\mathbb Z/2,$$
+  where $\mathbb F_2=\mathbb Z/2$. They are told apart by the following table.
+
+  $$\begin{array}{l|c|c|c}
+  &1+1&\text{idempotents}&\text{nonzero nilpotents}\\ \hline
+  \mathbb Z/4&2&0,1&2\\
+  \mathbb F_2[X]/(X^2)&0&0,1&[X]\\
+  \mathbb F_2[X]/(X^2+X+1)&0&0,1&\text{none}\\
+  \mathbb Z/2\times\mathbb Z/2&0&\text{all four elements}&\text{none}
+  \end{array}$$
+
+  (b) The first three are local. The third is a field.
+
+  (c) Only $\mathbb Z/2\times\mathbb Z/2$ is a product of two nonzero rings.
+
+  *The argument*
+
+  *Step 1.* Each of the four rings has four elements. This is clear for $\mathbb Z/4$ and for $\mathbb Z/2\times\mathbb Z/2$. By [[ring.quotient.linear]] every class modulo a monic polynomial of degree two over $\mathbb F_2$ is $[u+vX]$ for exactly one pair $u,v\in\mathbb F_2$, which gives the four classes $[0],[1],[X],[1+X]$.
+
+  Now let $R$ be any ring with identity and exactly four elements. It is not the zero ring, so $1\ne0$.
+
+  *Step 2.* The additive order of $1$ is $4$ or $2$, and if it is $4$ then $R\cong\mathbb Z/4$. The additive group of $R$ has order $4$, so the order of $1$ divides $4$ by [[grp.foundations.order-divides-group-order]], and it is not $1$. Suppose that it is $4$. Then the multiples $0,1,2\cdot1,3\cdot1$ are different, so they are all the elements of $R$. The map $[k]\mapsto k\cdot1$ from $\mathbb Z/4$ to $R$ is therefore well defined and bijective. It respects addition and the identity, and it respects multiplication because $(k\cdot1)(l\cdot1)=(kl)\cdot1$.
+
+  *Step 3.* If the additive order of $1$ is $2$, then $r+r=0$ for every $r$, and $R=\{0,1,a,1+a\}$ is commutative, for any $a$ other than $0$ and $1$. The first claim holds because $r+r=(1+1)r=0$, by [[ring.characteristic.multiples]]. In particular $-1=1$. Choose $a\in R$ different from $0$ and $1$. Then $1+a$ is not $0$, since $a\ne-1=1$. It is not $1$, since $a\ne0$, and it is not $a$, since $1\ne0$. So $0,1,a,1+a$ are the four elements of $R$. Each of them is a sum of copies of $1$ and $a$, and these two elements commute with each other, so all products commute.
+
+  *Step 4.* If the additive order of $1$ is $2$, then $R$ is isomorphic to one of the last three rings on the list. The square $a^2$ is one of $0,1,a,1+a$. Write it as $a^2=u+va$ with $u,v\in\mathbb F_2$, where $0$ and $1$ act on $R$ as usual. We compare $R$ with the ring $Q=\mathbb F_2[X]/(X^2+vX+u)$, in which $[X]^2=[u+vX]$ because signs do not matter over $\mathbb F_2$. The rule
+  $$[c+dX]\longmapsto c+da\qquad(c,d\in\mathbb F_2)$$
+  is a bijection $Q\to R$. It respects addition because twice any element is $0$ in both rings, and it sends the identity to the identity. For products, the distributive laws and $a\cdot1=1\cdot a$ give
+  $$(c+da)(c'+d'a)=cc'+(cd'+dc')a+dd'a^2,$$
+  and the same formula holds in $Q$ with $[X]$ in the place of $a$. Since $a^2=u+va$ and $[X]^2=[u+vX]$ correspond, so do the products, and the bijection is an isomorphism. The four possible values of $a^2$ give the following.
+
+  - If $a^2=0$, then $R\cong\mathbb F_2[X]/(X^2)$.
+  - If $a^2=1$, put $b=1+a$. Then $b$ is also different from $0$ and $1$, and $b^2=1+a+a+a^2=1+1=0$. Using $b$ in the place of $a$ we are back in the first case, and $R\cong\mathbb F_2[X]/(X^2)$.
+  - If $a^2=a$, then $a$ is an idempotent different from $0$ and $1$, and it is central because $R$ is commutative. By [[ring.split.product]], $R\cong Ra\times R(1-a)$. Both factors are nonzero, since they contain $a$ and $1-a$. The product of their sizes is $4$, so each has two elements. A ring with two elements consists of $0$ and its identity $\varepsilon$, with $\varepsilon+\varepsilon=0$, so it is isomorphic to $\mathbb Z/2$. Hence $R\cong\mathbb Z/2\times\mathbb Z/2$.
+  - If $a^2=1+a$, then $R\cong\mathbb F_2[X]/(X^2+X+1)$.
+
+  This shows that the list is complete, and with it that every ring with four elements is commutative.
+
+  *Step 5.* The entries of the table are correct, and no two of the four rings are isomorphic. In $\mathbb Z/4$ the squares of $0,1,2,3$ are $0,1,0,1$. In $\mathbb F_2[X]/(X^2)$ the squares of $[0],[1],[X],[1+X]$ are $[0],[1],[0],[1]$. So in both rings the idempotents are $0$ and $1$ and one nonzero element has square $0$. The remaining nonzero elements are units, since their squares are $1$, and a unit is not nilpotent in a nonzero ring. In $\mathbb F_2[X]/(X^2+X+1)$ we have $[X][1+X]=[X+X^2]=[1]$, so every nonzero element is a unit and the ring is a field, as in [[ring.splitting.names]]. A unit $x$ is never nilpotent there, and it is idempotent only if $x=1$, by cancelling $x$ in $x^2=x$. In $\mathbb Z/2\times\mathbb Z/2$ every element equals its own square, so every power of a nonzero element is that element again and is not $0$.
+
+  An isomorphism preserves whether $1+1=0$, and it carries idempotents to idempotents and nilpotent elements to nilpotent elements. The first column separates $\mathbb Z/4$ from the others, the number of idempotents separates $\mathbb Z/2\times\mathbb Z/2$ from the other two, and the last column separates these two from each other.
+
+  *Step 6.* The first three rings are local and are not products of two nonzero rings, while $\mathbb Z/2\times\mathbb Z/2$ is such a product and is not local. All four rings are finite, commutative and nonzero, so by [[ring.split.finite-local]] each is local exactly when its only idempotents are $0$ and $1$. The table answers (b). In a product of two nonzero rings the element $(1,0)$ is an idempotent different from the zero $(0,0)$ and from the identity $(1,1)$. So none of the first three rings is isomorphic to such a product. $\blacksquare$
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.quotient.linear
+  capability: apply
+  reason: List the classes modulo a monic quadratic over the two-element field by their linear representatives.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Limit the additive order of the identity in a group with four elements.
+- atom: ring.characteristic.multiples
+  capability: apply
+  reason: Pass from the additive order of the identity to a statement about every element.
+- atom: ring.split.product
+  capability: apply
+  reason: Split the ring when the extra element is idempotent.
+- atom: ring.splitting.names
+  capability: read
+  reason: Compare the arithmetic of the field with four elements.
+- atom: ring.split.finite-local
+  capability: apply
+  reason: Read off from the list of idempotents which rings are local.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The rings exist
+  output: Each of the four rings has four elements.
+- id: s2
+  title: The order of the identity
+  output: The additive order of $1$ is $4$ or $2$, and if it is $4$ then $R\cong\mathbb Z/4$.
+- id: s3
+  title: One more element
+  output: If the additive order of $1$ is $2$, then $r+r=0$ for every $r$, and $R=\{0,1,a,1+a\}$ is commutative,
+    for any $a$ other than $0$ and $1$.
+  after:
+  - s2
+- id: s4
+  title: The four possible squares
+  output: If the additive order of $1$ is $2$, then $R$ is isomorphic to one of the last three rings on the
+    list.
+  after:
+  - s1
+  - s3
+- id: s5
+  title: No two are isomorphic
+  output: The entries of the table are correct, and no two of the four rings are isomorphic.
+  after:
+  - s1
+- id: s6
+  title: Local or split
+  output: The first three rings are local and are not products of two nonzero rings, while $\mathbb Z/2\times\mathbb
+    Z/2$ is such a product and is not local.
+  after:
+  - s5
+hypotheses:
+- hypothesis: $R$ has an identity.
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: $R$ has exactly four elements.
+  used_in:
+  - s2
+  - s3
+  - s4
+techniques:
+- atom: tech.separate-existence-completeness-distinctness
+  citation: Show that the four rings exist, that every ring of the given size is one of them, and that no two
+    are isomorphic.
+  span:
+  - s1
+  - s5
+- atom: tech.distinguish-by-an-invariant
+  citation: Compare the characteristic, the idempotents and the nilpotent elements, which every ring isomorphism
+    preserves.
+  span:
+  - s5
+solves: x.ring.split.order-four

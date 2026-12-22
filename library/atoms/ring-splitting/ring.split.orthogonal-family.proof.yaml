@@ -1,0 +1,99 @@
+id: ring.split.orthogonal-family.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Decompose the identity into components
+gist: The components of 1 give the idempotents, and multiplying by them gives the components of every other
+  element.
+body: |-
+  *The idea*
+
+  If $R$ is a direct sum of ideals, the element $1$ has a component in each of them. Elements of different summands multiply to $0$, so multiplying $r$ by the component of $1$ in $I_j$ removes every component of $r$ except the one in $I_j$. The components of the single element $1$ therefore determine the components of all elements.
+
+  *The argument*
+
+  *Step 1.* Under the hypotheses of (a) the sets $Re_i$ are two-sided ideals, $R=Re_1\oplus\cdots\oplus Re_n$, and the component of $r$ in $Re_i$ is $re_i$. Differences of multiples of $e_i$ are multiples of $e_i$, and $s(re_i)=(sr)e_i$. Because $e_i$ is central we also have $(re_i)s=(rs)e_i$, so $Re_i$ is a two-sided ideal. Every $r$ is a sum of the required kind, since
+  $$r=r(e_1+\cdots+e_n)=re_1+\cdots+re_n.$$
+  To see that there is no other, let $r=x_1+\cdots+x_n$ with $x_i=r_ie_i$. Multiply on the right by $e_j$. The terms with $i\ne j$ contain $e_ie_j=0$, and $r_je_je_j=r_je_j$, so $re_j=x_j$. Thus the components are forced.
+
+  *Step 2.* Under the hypotheses of (b) the elements $e_i$ are central orthogonal idempotents with sum $1$, and $I_i=Re_i$. First let $x\in I_i$ and $y\in I_j$ with $i\ne j$. The product $xy$ lies in both ideals by absorption. An element $z$ of $I_i\cap I_j$ has one expression whose only possibly nonzero component is $z$ in $I_i$, and another whose only possibly nonzero component is $z$ in $I_j$. Expressions are unique, so $z=0$. Hence $xy=0$, and $yx=0$ in the same way.
+
+  Now $1=e_1+\cdots+e_n$ with $e_i\in I_i$. For $x\in I_j$ the products of $x$ with the other $e_i$ vanish, so
+  $$x=x\cdot1=xe_j,\qquad x=1\cdot x=e_jx.$$
+  Let $r=x_1+\cdots+x_n$ be any element, with $x_i\in I_i$. Multiplying by $e_j$ on either side kills the components outside $I_j$, and therefore
+  $$re_j=x_je_j=x_j=e_jx_j=e_jr.$$
+  So $e_j$ is central. Taking $x=e_j$ in the formula for elements of $I_j$ gives $e_j=e_j^2$, and $e_ie_j=0$ for $i\ne j$ because the factors lie in different summands. Finally $x=xe_j$ shows $I_j\subseteq Re_j$, and $Re_j\subseteq I_j$ because $e_j\in I_j$.
+
+  *Step 3.* The two constructions undo each other. Start with idempotents as in (a). By the formula for components, the component of $1$ in $Re_i$ is $1e_i=e_i$, so the construction in (b) returns the idempotents. Start with ideals as in (b). Then $Re_i=I_i$, so the construction in (a) returns the ideals. This proves (c).
+
+  *Step 4.* Each $Re_i$ is a ring with identity $e_i$, and $r\mapsto(re_1,\ldots,re_n)$ is a ring isomorphism whose inverse is addition of the entries. The ideal $Re_i$ is closed under the operations of $R$, and $(re_i)e_i=re_i=e_i(re_i)$ since $e_i$ is idempotent and central. The map respects sums by distributivity. It respects products because
+  $$(re_i)(se_i)=rs\,e_i^2=(rs)e_i,$$
+  and it sends $1$ to $(e_1,\ldots,e_n)$, the identity of the product. For any $x_i\in Re_i$ the element $x_1+\cdots+x_n$ has components $x_1,\ldots,x_n$, and it is the only element that has them. So the map is a bijection with the stated inverse. $\blacksquare$
+
+  *Remarks*
+
+  The argument includes $n=0$. In that case both hypotheses say that $1$ equals the empty sum $0$, and all four steps concern the zero ring. That $Re_i=\{0\}$ exactly when $e_i=0$ follows from $e_i=1e_i\in Re_i$.
+source:
+  path: library/evidence/ring-splitting-finite.md
+  original: true
+references: []
+requires:
+- atom: ring.split.direct-sum
+  capability: apply
+  reason: Compare two expressions of one element as a sum and conclude that their components agree.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Put a product of elements from different summands into both summands.
+- atom: ring.split.central
+  capability: apply
+  reason: Move an idempotent past a second factor to get absorption on the right.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: From idempotents to ideals
+  output: Under the hypotheses of (a) the sets $Re_i$ are two-sided ideals, $R=Re_1\oplus\cdots\oplus Re_n$,
+    and the component of $r$ in $Re_i$ is $re_i$.
+- id: s2
+  title: From ideals to idempotents
+  output: Under the hypotheses of (b) the elements $e_i$ are central orthogonal idempotents with sum $1$, and
+    $I_i=Re_i$.
+- id: s3
+  title: Compare the constructions
+  output: The two constructions undo each other.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Multiply component by component
+  output: Each $Re_i$ is a ring with identity $e_i$, and $r\mapsto(re_1,\ldots,re_n)$ is a ring isomorphism
+    whose inverse is addition of the entries.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $R$ has an identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: In (a), the $e_i$ are central.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: In (a), the $e_i$ are idempotent, pairwise orthogonal and have sum $1$.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: In (b), the $I_i$ are two-sided ideals and $R$ is their direct sum.
+  used_in:
+  - s2
+  - s3
+proves: ring.split.orthogonal-family

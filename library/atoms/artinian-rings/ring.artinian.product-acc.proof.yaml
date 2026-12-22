@@ -20,7 +20,7 @@ body: |-
 
   *Step 3.* For an ascending chain $A_k\subseteq I$, the intersections $A_k\cap J$ and the images of $A_k$ in $R/J$ both stabilise. The intersections stabilise by the first step. For $u\in N$ and $a\in I$, we have $ua\in NI=J$, hence $$(N/J)(I/J)=0.$$ The commutative Artinian ring $R/J$ therefore satisfies all the hypotheses of [[ring.artinian.single]] for $I/J$. The images are ideals inside it because every multiplier lifts to $R$. They too stabilise.
 
-  *Step 4.* After the later of the two stopping indices the original ideals are equal. The inverse image of the image of $A_k$ is $A_k+J$, since two elements have the same image exactly when they differ by an element of $J$. Thus both $A_k\cap J$ and $A_k+J$ have stopped changing. The chain is increasing, so [[ring.chains.two-tests]] applies. More precisely, for $l\ge k$ beyond both stopping indices the nested ideals $A_k\subseteq A_l$ have the same intersection and sum with $J$, hence coincide by [[ring.chains.pieces]]. Every ascending chain inside $I$ therefore stops, completing the induction. $\blacksquare$
+  *Step 4.* After the later of the two stopping indices the original ideals are equal. The inverse image of the image of $A_k$ is $A_k+J$, since two elements have the same image exactly when they differ by an element of $J$. Thus both $A_k\cap J$ and $A_k+J$ have stopped changing. For $l\ge k$ beyond both stopping indices the nested ideals $A_k\subseteq A_l$ have the same intersection and sum with $J$, hence coincide by [[ring.chains.pieces]]. Every ascending chain inside $I$ therefore stops, completing the induction. $\blacksquare$
 requires:
 - atom: ring.artinian.single
   capability: apply
@@ -52,9 +52,6 @@ requires:
 - atom: ring.quotient.ideals
   capability: apply
   reason: Lift quotient ideals by inverse image, preserving and reflecting inclusion.
-- atom: ring.chains.two-tests
-  capability: apply
-  reason: Apply the two stabilisation tests to a sequence of comparable ideals.
 - atom: ring.chains.pieces
   capability: apply
   reason: Deduce equality of the nested ideals at and beyond the later stopping index.

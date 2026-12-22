@@ -32,6 +32,9 @@ requires:
   capability: read
   reason: A product of two nonzero elements is nonzero, so its norm is defined.
 relations:
+- target: ring.euclid.false-any-norm
+  relation: illuminates
+  reason: The constant norm on the integers satisfies the inequality but fails the division condition.
 - target: ring.ideals.degree-norm
   reason: Degree gives this structure to polynomials over a field.
   relation: illuminates

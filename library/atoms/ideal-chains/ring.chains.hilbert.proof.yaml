@@ -8,11 +8,11 @@ gist: A finite list handles the low degrees separately and reaches every higher 
 body: |-
   *The idea*
 
-  Use the degree convention of [[ring.poly.degree]]. Fix a two-sided ideal $J$ of $R[X]$. To generate a polynomial it is enough to match its highest term and then handle the smaller remainder. The difficulty is choosing a single finite list that can make those matches in every degree. Multiplication by $X$ moves a term up freely, but moving it down might leave $J$. We therefore find one degree that works from then on, and keep a separate list for each lower degree.
+  Fix a two-sided ideal $J$ of $R[X]$. To generate a polynomial it is enough to match its highest term and then handle the smaller remainder. The difficulty is choosing a single finite list that can make those matches in every degree. Multiplication by $X$ moves a term up freely, but moving it down might leave $J$. We therefore find one degree that works from then on, and keep a separate list for each lower degree.
 
   *The argument*
 
-  For the given two-sided ideal $J$ in the polynomial ring with central variable, use [[ring.chains.leading-ideals]]. Write $\ell(f)$ for the leading coefficient of $f\ne0$. Let $L$ collect these coefficients for members of $J$, and $L_k$ those from degree $k$, with $0$ added to both.
+  For the given two-sided ideal $J$ in the polynomial ring with central variable, use [[ring.chains.leading-ideals]]. Write $\ell(f)$ for the leading coefficient of $f\ne0$ as in [[ring.poly.degree]]. Let $L$ collect these coefficients for members of $J$, and $L_k$ those from degree $k$, with $0$ added to both.
 
   *Step 1.* There is a degree $d$ with $L_d=L$. By [[ring.chains.finish]], $L$ has finitely many generators since $R$ is Noetherian. For each nonzero generator choose a polynomial in $J$ with that leading coefficient. Let $d$ be the largest degree chosen, or $0$ for an empty list. Multiply a chosen polynomial of degree $e$ by $X^{d-e}$. Its leading coefficient is unchanged, so $L_d$ contains every generator. As $L_d$ is an ideal contained in $L$, equality follows from [[ring.chains.span]].
 

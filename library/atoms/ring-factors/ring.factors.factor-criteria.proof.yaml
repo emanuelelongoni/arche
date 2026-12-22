@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Unique factorisation supplies both existence and gcds. To pass from (a) to (b), take existence from [[ring.content.unique]] and gcds from [[ring.factors.gcd-existence]]. For nonzero $a,b$, choose one representative $p$ of each associate class occurring in either factorisation. Give a missing factor exponent zero. Write $v_p(a)$ for the number of copies of $p$ in $a$. If $b=ac$, joining the factors of $a$ and $c$ gives a factorisation of $b$. Uniqueness gives
+  *Step 1.* Unique factorisation supplies both existence and gcds. To pass from (a) to (b), take existence from [[ring.content.unique]]. The gcd assertion is [[ring.factors.gcd-existence]]. Recall how the construction works. For nonzero $a,b$, choose one representative $p$ of each associate class occurring in either factorisation. Give a missing factor exponent zero. Write $v_p(a)$ for the number of copies of $p$ in $a$. If $b=ac$, joining the factors of $a$ and $c$ gives a factorisation of $b$. Uniqueness gives
   $$v_p(b)=v_p(a)+v_p(c)\ge v_p(a).$$
   Conversely, if these inequalities hold for every $p$, the differences give the exponents in a quotient, with the unit coefficients absorbed into its unit. Thus a gcd is
 
@@ -21,7 +21,7 @@ body: |-
 
   *Step 2.* Every irreducible in a gcd domain is prime. For (b) to imply (c), apply the prime test in [[ring.content.criteria]]. Suppose an irreducible $p$ divides $ab$ and does not divide $a$. A gcd of $p$ and $a$ divides $p$ and cannot be associate to it, since that would give $p\mid a$. Irreducibility therefore makes that gcd a unit. Apply [[ring.gcd.primality]] with $c=p$. Since $p\mid ab$ and $p$ is relatively prime to $a$, we obtain $p\mid b$.
 
-  *Step 3.* Existence together with primality of irreducibles gives unique factorisation. To recover (a) from (c), we already have existence. Apply [[ring.factors.matching]] to obtain uniqueness as follows. Given two decompositions of a nonzero nonunit, a prime factor $p$ on the left divides the product on the right. Repeated use of primality gives $p\mid q$ for a right-hand irreducible $q$. Writing $q=pu$ makes $u$ a unit since $p$ is not. Collect the remaining factors and unit coefficients in $A,B$. Commutativity puts the matching factors first, so
+  *Step 3.* Existence together with primality of irreducibles gives unique factorisation. To recover (a) from (c), we already have existence. Uniqueness follows from [[ring.factors.matching]]. Recall the matching argument. Given two decompositions of a nonzero nonunit, a prime factor $p$ on the left divides the product on the right. Repeated use of primality gives $p\mid q$ for a right-hand irreducible $q$. Writing $q=pu$ makes $u$ a unit since $p$ is not. Collect the remaining factors and unit coefficients in $A,B$. Commutativity puts the matching factors first, so
   $$pA=qB=p(uB)\quad\Longrightarrow\quad A=uB.$$
   Indeed $p(A-uB)=0$ and $p\ne0$ in a domain. Each cancellation shortens both lists. Neither list can end strictly earlier because a product containing a nonunit cannot be a unit. Thus the lists match up to order and associates, completing the cycle of implications. $\blacksquare$
 requires:

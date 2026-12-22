@@ -20,7 +20,7 @@ body: |-
   \end{aligned}$$
   By [[ring.poly.degree]] the nonzero remainders have degrees $2$ and $1$, strictly below the corresponding divisor degrees $3$ and $2$.
 
-  *Step 2.* The two multipliers are $-X$ and $X^2+1$. To recover the coefficients of [[ring.euclid.coefficients]], substitute its expression in the original inputs.
+  *Step 2.* The two multipliers are $-X$ and $X^2+1$. To recover the coefficients as in [[ring.euclid.coefficients]], replace $r$ in $X=g-Xr$ by $f-Xg$.
   $$X=g-Xr=g-X(f-Xg)=(-X)f+(X^2+1)g.$$
 
   *Step 3.* The monic gcd is $X$. The last exact division gives $X\mid r$. Since $g=Xr+X$ and $f=Xg+r$, it follows that $X$ divides $g$ and $f$. Conversely a common divisor of $f,g$ divides both terms in the displayed combination, hence divides $X$. This gives the two divisibility conditions in [[ring.poly.gcd-convention]]. The leading coefficient of $X$ is $1$, so uniqueness in [[ring.poly.monic-gcd]] identifies it as the required gcd. $\blacksquare$

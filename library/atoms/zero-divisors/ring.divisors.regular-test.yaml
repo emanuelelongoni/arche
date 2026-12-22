@@ -34,16 +34,18 @@ requires:
 - atom: ring.forced.domain
   capability: read
   reason: Contrast the nonzero ring condition with a test on individual multipliers.
-annotations:
-  quoted:
-  - ring.quadratic.cancellation and ring.quadratic.false-trivial (#437) give the ring-wide test and the singleton
-    exception.
 parts:
 - id: test
   title: The test
 - id: remarks
   title: Remarks
 relations:
+- relation: illuminates
+  target: ring.quadratic.false-trivial
+  reason: In the zero ring there is no nonzero multiplier to test.
+- relation: illuminates
+  target: ring.quadratic.cancellation
+  reason: In a nonzero commutative ring, testing every nonzero multiplier characterises integral domains.
 - relation: illuminates
   target: ring.divisors.right
   reason: The right multiplication criterion accounts for half of regularity.

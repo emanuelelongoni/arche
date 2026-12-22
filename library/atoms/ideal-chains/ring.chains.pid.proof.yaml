@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* $D$ is Noetherian. Here is a finite generation proof of [[ring.factors.pid-chain]]. By the principal ideal domain hypothesis [[ring.euclid.generator]], each ideal has the form $(a)$, even the zero ideal with $a=0$. The singleton $\{a\}$ is a finite generating set [[ring.chains.generation]]. Thus [[ring.chains.reverse]] gives ACC [[ring.chains.conditions]].
 
-  *Step 2.* If $D$ is Artinian then it is a field. In fact [[ring.artinian.field]] needs only the domain hypothesis in addition to DCC. Take any $a\ne0$ in $D$. A nonunit would contradict DCC by [[ring.chains.strict-powers]], since $D$ is a domain. Thus every such element is invertible, which makes the commutative nonzero ring a field by [[ring.witt.field]].
+  *Step 2.* If $D$ is Artinian then it is a field. Take any $a\ne0$ in $D$. A nonunit would contradict DCC by [[ring.chains.strict-powers]], since $D$ is a domain. Thus every such element is invertible, which makes the commutative nonzero ring a field by [[ring.witt.field]]. In fact [[ring.artinian.field]] needs only the domain hypothesis in addition to DCC.
 
   *Step 3.* Conversely a field is Artinian. If $D$ is a field, [[ring.chains.field]] gives both chain conditions and in particular DCC. $\blacksquare$
 source:
@@ -22,10 +22,10 @@ source:
 references: []
 requires:
 - atom: ring.artinian.field
-  capability: apply
+  capability: read
   reason: Separate the descending implication from the assumption of principal ideals.
 - atom: ring.factors.pid-chain
-  capability: apply
+  capability: read
   reason: Identify the ascending conclusion also obtained by taking the union of a chain.
 - atom: ring.euclid.generator
   capability: read
@@ -59,7 +59,7 @@ steps:
   output: $D$ is Noetherian.
 - id: necessary
   title: Test nonzero elements
-  output: If $D$ is Artinian then it is a field. In fact [[ring.artinian.field]] needs only the domain hypothesis in addition to DCC.
+  output: If $D$ is Artinian then it is a field.
 - id: sufficient
   title: Use the field case
   output: Conversely a field is Artinian.

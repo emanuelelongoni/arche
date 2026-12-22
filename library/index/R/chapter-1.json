@@ -1149,7 +1149,30 @@
           "ring.divisors.shift",
           "ring.divisors.shift.proof"
         ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.divisors.shift.proof"
+        ],
+        "note": "Use the projection and inspect the shifted coordinates in the corrected ambient ring."
       }
+    },
+    {
+      "ticket": 415,
+      "id": "R.n1.coincident-sides",
+      "kind": "remark",
+      "pdf": [
+        22,
+        22
+      ],
+      "about": "Left and right zero divisors can coincide even when multiplication is noncommutative. Real square matrices of size at least two give an example.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.matrices",
+        "ring.divisors.singular",
+        "ring.divisors.singular.proof"
+      ]
     },
     {
       "ticket": 414,
@@ -1204,6 +1227,12 @@
         "note": "The zero matrix has determinant zero in every positive size and satisfies neither predicate on PDF 22. Require a nonzero candidate. The repeated-row argument and its column counterpart then give the two implications.",
         "corrected": [
           "ring.divisors.singular",
+          "ring.divisors.singular.proof"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
           "ring.divisors.singular.proof"
         ]
       }
@@ -1544,10 +1573,11 @@
       "print": {
         "where": "claim",
         "fault": "misprint",
-        "note": "The words specify matching coordinates, but the formulas give (r₁+s₁,r₂+s₂) and (r₁s₁,r₂s₂), mixing rings. Use (r₁+r₂,s₁+s₂) and (r₁r₂,s₁s₂). Even on integer pairs the printed sum of (0,1) and (0,0) gives (1,0), and multiplying (1,0) by (1,1) gives (0,1). Neither expected identity acts correctly.",
+        "note": "The words specify matching coordinates, but the formulas give (r₁+s₁,r₂+s₂) and (r₁s₁,r₂s₂), mixing rings. Use (r₁+r₂,s₁+s₂) and (r₁r₂,s₁s₂). Even on integer pairs the printed sum of (0,1) and (0,0) gives (1,0), and multiplying (1,0) by (1,1) gives (0,1). Neither expected identity acts correctly. The product definition and Exercise 1.19 use ⊗ where the symbol list uses ⊕. Both denote coordinatewise operations on pairs.",
         "corrected": [
           "ring.divisors.pairs",
-          "ring.divisors.pairs.proof"
+          "ring.divisors.pairs.proof",
+          "ring.content.symbols"
         ]
       }
     },
@@ -1597,11 +1627,12 @@
         26,
         26
       ],
-      "about": "The 2 by 2 real matrices with only a top left entry form a ring with its own identity, so not a subring.",
+      "about": "The top left corner of the real two by two matrix ring is isomorphic to the reals but has a different identity from the matrix ring.",
       "status": "exact",
       "atoms": [
         "ring.maps.corner",
-        "ring.maps.corner.proof"
+        "ring.maps.corner.proof",
+        "ring.maps.corner-map"
       ]
     },
     {
@@ -1758,10 +1789,11 @@
         28,
         28
       ],
-      "about": "A ring map sends units to units and inverses to inverses.",
+      "about": "A ring map preserves zero, negatives, units and inverses of units.",
       "status": "exact",
       "atoms": [
-        "ring.maps.units"
+        "ring.maps.units",
+        "ring.forced.map"
       ],
       "proof": {
         "compare": "same",
@@ -1909,11 +1941,11 @@
         "grp.homs.injective-iff-trivial-kernel"
       ],
       "proof": {
-        "compare": "same",
+        "compare": "not-printed",
         "atoms": [
           "ring.maps.injective.proof"
         ],
-        "note": "The proof is deferred to the exercise on p. 37."
+        "note": "Exercise 1.13 supplies the proof on PDF 37."
       }
     },
     {
@@ -2021,6 +2053,37 @@
         "corrected": [
           "ring.gcd.signs",
           "ring.gcd.signs.proof"
+        ]
+      }
+    },
+    {
+      "ticket": 418,
+      "id": "R.n1.integer-limits",
+      "kind": "remark",
+      "pdf": [
+        30,
+        30
+      ],
+      "about": "Which properties of divisibility in the integers survive in arbitrary commutative rings with identity?",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.false-unique",
+        "ring.factors.false-unit-multiple",
+        "ring.factors.false-converse",
+        "ring.gcd.common",
+        "ring.gcd.even-linear",
+        "ring.gcd.even-linear.proof"
+      ],
+      "print": {
+        "where": "claim",
+        "fault": "false",
+        "note": "The blanket denial on PDF 30 and 34 misses the existence assertion in item 4. For any a and b, 1 divides both and ab is a multiple of both. Uniqueness of a quotient, association by a unit, equivalence of irreducibility and primality, and existence of an lcm can fail.",
+        "corrected": [
+          "ring.gcd.common",
+          "ring.divisibility.false-unique",
+          "ring.factors.false-unit-multiple",
+          "ring.factors.false-converse",
+          "ring.gcd.even-linear"
         ]
       }
     },
@@ -2230,7 +2293,13 @@
         "ring.divisibility.interval",
         "ring.factors.false-unit-multiple",
         "ring.factors.false-unit-multiple.witness-continuous-functions"
-      ]
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.factors.false-unit-multiple.witness-continuous-functions"
+        ]
+      }
     },
     {
       "ticket": 420,
@@ -2657,10 +2726,11 @@
         36
       ],
       "about": "The units of a ring form a group.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
         "x.ring.units.group",
-        "grp.foundations.units-of-a-monoid"
+        "grp.foundations.units-of-a-monoid",
+        "x.ring.units.group.solution"
       ],
       "task": "set",
       "note": "The full exercise specialises the multiplicative monoid theorem."
@@ -2780,8 +2850,8 @@
           37,
           37
         ],
-        "compare": "different",
-        "note": "Printed as 7.",
+        "compare": "same",
+        "note": "Under the printed label 7 the argument tests a second left identity. Correct the sign to obtain be − b + e and conclude be = b.",
         "atoms": [
           "x.ring.unique-left-identity.repair"
         ]
@@ -2835,6 +2905,14 @@
         ],
         "compare": "same",
         "atoms": [
+          "x.ring.residues.outside.solution"
+        ]
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "The required assertion concerns the element 2 itself. In the integers 2 is neither a unit nor a zero divisor.",
+        "corrected": [
           "x.ring.residues.outside.solution"
         ]
       }
@@ -2971,7 +3049,8 @@
       "about": "Is the determinant a ring homomorphism?",
       "status": "exact",
       "atoms": [
-        "x.ring.maps.determinant"
+        "x.ring.maps.determinant",
+        "x.ring.maps.determinant.solution"
       ],
       "task": "set",
       "note": "The determinant question occurs twice. One problem covers arbitrary fields and explicitly includes the reals. The missing printed answer is not a fault."
@@ -3294,7 +3373,8 @@
       "status": "exact",
       "atoms": [
         "x.ring.units.first-row",
-        "ring.units.superdiagonal"
+        "ring.units.superdiagonal",
+        "x.ring.units.first-row.solution"
       ],
       "task": "set",
       "note": "Use E for A and F for B. Classify the entire family before restricting to constant first rows."

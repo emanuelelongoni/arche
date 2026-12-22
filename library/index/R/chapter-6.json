@@ -286,7 +286,14 @@
         "ring.poly.false-double",
         "ring.poly.false-double.witness"
       ],
-      "note": "Compare constant terms first, then compare the coefficient of X directly instead of cancelling X."
+      "note": "Compare constant terms first, then compare the coefficient of X directly instead of cancelling X.",
+      "proof": {
+        "compare": "different",
+        "atoms": [
+          "ring.poly.false-double.witness"
+        ],
+        "note": "The page uses divisibility by X. The witness reads the constant and linear coefficients directly."
+      }
     },
     {
       "ticket": 464,
@@ -372,7 +379,10 @@
         "ring.content.inheritance",
         "ring.content.transfer",
         "ring.reduction.eisenstein",
-        "fld.choices.splitting"
+        "fld.choices.splitting",
+        "ring.multiple.double",
+        "ring.multiple.characteristic-zero",
+        "ring.multiple.finite"
       ],
       "record": "R.p151-154.polynomials"
     },
@@ -463,7 +473,14 @@
       "atoms": [
         "ring.poly.field-independent",
         "ring.poly.field-independent.proof"
-      ]
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.poly.field-independent.proof"
+        ],
+        "note": "Use Bézout coefficients over the smaller field to obtain the reverse divisibility."
+      }
     },
     {
       "ticket": 468,
@@ -741,7 +758,7 @@
         "ring.content.fractional",
         "ring.content.agreement",
         "ring.content.primitive-part",
-        "ring.content.gauss-ufd",
+        "ring.content.primitive",
         "ring.content.gcd"
       ],
       "print": {
@@ -775,7 +792,14 @@
       "atoms": [
         "ring.content.rational-example"
       ],
-      "note": "X replaces x. The exponents in order 2,3,5,7 have minima −1,1,−2,−1. Multiplication by 350/3 gives exactly 84,735,10. The extra linear combination checks primitivity."
+      "note": "X replaces x. The exponents in order 2,3,5,7 have minima −1,1,−2,−1. Multiplication by 350/3 gives exactly 84,735,10. The extra linear combination checks primitivity.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.content.rational-example.proof"
+        ],
+        "note": "Take the minimum exponents at 2, 3, 5 and 7, then check primitivity."
+      }
     },
     {
       "ticket": 464,
@@ -788,9 +812,19 @@
       "about": "A general field such as R has no prime elements, so factorising fractions needs the subring.",
       "status": "exact",
       "atoms": [
-        "ring.content.field-primes"
+        "ring.content.field-primes",
+        "ring.content.fraction"
       ],
-      "note": "The general field K includes the real example. The claim concerns primes internal to a field. Even a field is its own field of fractions."
+      "note": "The general field K includes the real example. The claim concerns primes internal to a field. Even a field is its own field of fractions.",
+      "print": {
+        "fault": "false",
+        "where": "claim",
+        "note": "The contrast between fields of fractions and other fields fails. Any field is its own field of fractions. The primes in the factorisation belong to a chosen unique factorisation subring.",
+        "corrected": [
+          "ring.content.field-primes",
+          "ring.content.fraction"
+        ]
+      }
     },
     {
       "ticket": 464,
@@ -806,10 +840,11 @@
         "ring.content.fraction"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
           "ring.content.fraction.proof"
-        ]
+        ],
+        "note": "Use common prime representatives, subtract denominator exponents and divide the two units. Comparing exponents adds a check on the result."
       },
       "note": "F_R becomes K. Use B and p for indexed p_i, x for a/b and v_p(x) for f_i−g_i. Equal counts give the unit by the integrality test. Dividing the two outside units also identifies it directly."
     },
@@ -888,7 +923,7 @@
       "print": {
         "fault": "incomplete",
         "where": "claim",
-        "note": "A set containing zero cannot be factored entry by entry as written. Ignore zero entries for a gcd when a nonzero entry remains. Take gcd{0}={0} and the lcm set {0} whenever zero occurs.",
+        "note": "A set containing zero cannot be factored entry by entry as written. Ignore zero entries for a gcd when a nonzero entry remains. Take gcd{0}={0} and the lcm set {0} whenever zero occurs. The set whose members are factored is A, printed as a.",
         "corrected": [
           "ring.content.fraction-extrema"
         ]
@@ -925,7 +960,8 @@
       "atoms": [
         "ring.content.homogeneity",
         "ring.content.false-distinct",
-        "ring.content.false-distinct.witness"
+        "ring.content.false-distinct.witness",
+        "ring.content.fraction-extrema"
       ],
       "print": {
         "fault": "incomplete",
@@ -942,7 +978,7 @@
           "ring.content.homogeneity.proof"
         ]
       },
-      "note": "Keep α,f and write a_i for individual coefficients in coef(f). The shift is v_p(α) rather than k at a selected prime. This gives both inclusions without choosing a common padded list."
+      "note": "Keep α,f and write a_i for individual coefficients in coef(f). The shift is v_p(α) rather than k at a selected prime. This gives both inclusions without choosing a common padded list. For f ≠ 0, minexp_p(f) abbreviates the minimum exponent of p over the nonzero coefficients in coef(f)."
     },
     {
       "ticket": 464,
@@ -1039,7 +1075,8 @@
       "status": "exact",
       "atoms": [
         "ring.content.gauss-ufd",
-        "ring.content.gauss"
+        "ring.content.gauss",
+        "ring.content.primitive"
       ],
       "proof": {
         "compare": "same",
@@ -1142,12 +1179,19 @@
       "print": {
         "fault": "misprint",
         "where": "claim",
-        "note": "The list a,b,c,d misses e in (ax+b)(cx²+dx+e). All five coefficients must be integers. The solution uses the printed alternative via integer roots.",
+        "note": "The list a,b,c,d misses e in (ax+b)(cx²+dx+e). All five coefficients must be integers.",
         "corrected": [
           "ring.content.cubic-test.proof"
         ]
       },
-      "note": "Use n for the integer root α. The checks at 1 and −1 give −3 and 1. In a split (aX+b)(cX²+dX+e), ac=1 and be=−1. The integral root test gives integer irreducibility, then transfer gives rational irreducibility."
+      "note": "Use n for the integer root α. The checks at 1 and −1 give −3 and 1. In a split (aX+b)(cX²+dX+e), ac=1 and be=−1. The integral root test gives integer irreducibility, then transfer gives rational irreducibility.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.content.cubic-test.proof"
+        ],
+        "note": "Compare leading and constant coefficients and check the possible integral roots."
+      }
     },
     {
       "ticket": 465,
@@ -1940,6 +1984,14 @@
           "ring.splitting.common.proof"
         ],
         "note": "Evaluate a Bézout identity in the forward direction. Conversely adjoin a root of a single common nonunit divisor of positive degree. A zero common divisor forces both inputs to vanish identically, giving a common root in F."
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "claim",
+        "note": "The extension must be an extension of F. The preposition is missing in part 1.",
+        "corrected": [
+          "ring.splitting.common"
+        ]
       }
     },
     {
@@ -2038,7 +2090,14 @@
       "atoms": [
         "ring.splitting.least",
         "ring.splitting.least.proof"
-      ]
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.splitting.least.proof"
+        ],
+        "note": "Adjoin all roots and compare the resulting field with any intermediate field that splits the family."
+      }
     },
     {
       "ticket": 468,
@@ -2431,6 +2490,15 @@
           "ring.multiple.largest.proof"
         ],
         "note": "To justify iteration, lift any factorization by substitution and note that contracting divides a positive degree by p > 1."
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.multiple.support.proof",
+          "ring.multiple.descent.proof",
+          "ring.multiple.largest.proof"
+        ],
+        "note": "Read the exponents and repeat the substitution. The proofs also justify irreducibility after each descent and termination."
       }
     },
     {
@@ -3020,7 +3088,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.poly.many.solution"
+          "x.ring.poly.many.solution",
+          "ring.poly.many.proof"
         ],
         "note": "Write Xᵢ for xᵢ. Group by the last variable for induction. Start with zero variables, the coefficient domain itself."
       }
@@ -3061,7 +3130,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.poly.integer-failure.solution"
+          "x.ring.poly.integer-failure.solution",
+          "ring.poly.integer-failure.proof"
         ],
         "note": "Write X for x. Same two generators X and 2. Allow polynomial multipliers. X squared distinguishes the two sets, and evaluation at zero gives the parity test."
       }
@@ -3091,7 +3161,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.poly.field-failure.solution"
+          "x.ring.poly.field-failure.solution",
+          "ring.poly.field-failure.proof"
         ],
         "note": "Write X,Y for x,y. Use degree on F[X], then the ideal (X,Y) in F[X][Y] to exclude every norm."
       }
@@ -3120,7 +3191,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.poly.origin.solution"
+          "x.ring.poly.origin.solution",
+          "ring.poly.origin.proof"
         ],
         "note": "Write S for the ring, I for the ideal S, g for its proposed generator p and Xᵢ for xᵢ. A generator dividing every Xᵢ would have degree zero in every variable. Membership forces that constant to be zero."
       }
@@ -3164,7 +3236,8 @@
         ],
         "compare": "different",
         "atoms": [
-          "x.ring.poly.field-test.solution"
+          "x.ring.poly.field-test.solution",
+          "ring.poly.full.proof"
         ],
         "note": "Use division by a constant and the leading coefficient theorem, with f=1 and g=a in f=qg+r. The printed sufficient direction via unique factorisation fails."
       }
@@ -3594,10 +3667,11 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.poly.zeros.solution"
+          "x.ring.poly.zeros.solution",
+          "ring.poly.grid.proof"
         ]
       },
-      "note": "Use p, q_j, a, t and R consistently, with n−1 fixed coordinates. The solution cites ring.poly.grid, whose induction is in ring.poly.grid.proof, and supplies the omitted diagonal test."
+      "note": "Use p, q_j, a, t and R consistently, with n−1 fixed coordinates. The induction is shared with ring.poly.grid.proof. The diagonal test addresses the missing second part."
     },
     {
       "ticket": 468,
@@ -3659,7 +3733,15 @@
           "x.ring.reduction.count-cubics.solution"
         ]
       },
-      "note": "Count multisets of three roots and pairs consisting of one root and an irreducible monic quadratic. Expand the two counts before subtraction. Monic factors avoid scalar repetitions."
+      "note": "Count multisets of three roots and pairs consisting of one root and an irreducible monic quadratic. Expand the two counts before subtraction. Monic factors avoid scalar repetitions.",
+      "print": {
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The binomial count is correct but stops before the requested simplification to (p³−p)/3. Step 3 expands the counts and subtracts them from p³.",
+        "corrected": [
+          "x.ring.reduction.count-cubics.solution"
+        ]
+      }
     },
     {
       "ticket": 465,
@@ -3772,7 +3854,9 @@
       "status": "exact",
       "atoms": [
         "x.ring.reduction.sampled-values",
-        "ring.reduction.divisor-values"
+        "ring.reduction.divisor-values",
+        "ring.interpolation.unique",
+        "ring.interpolation.lagrange"
       ],
       "task": "set",
       "answer": {
@@ -3785,7 +3869,7 @@
           "x.ring.reduction.sampled-values.solution"
         ]
       },
-      "note": "Write g for the small divisor p and use d+1 nodes 0 through d. Distinguish the zero sample before listing signed divisors.",
+      "note": "Write g for the small divisor p and use d+1 nodes 0 through d. Distinguish the zero sample before listing signed divisors. The interpolation step needs n+1 distinct nodes for a polynomial of degree at most n.",
       "print": {
         "fault": "edge-case",
         "where": "answer",
@@ -3911,7 +3995,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.reduction.reverse-irreducible.solution"
+          "x.ring.reduction.reverse-irreducible.solution",
+          "ring.reduction.reverse-irreducible.proof"
         ],
         "note": "Prove both implications over any domain by recovering unit factors after reversal. The field case follows."
       },
@@ -4027,7 +4112,8 @@
         ],
         "compare": "different",
         "atoms": [
-          "x.ring.reduction.direct-match.solution"
+          "x.ring.reduction.direct-match.solution",
+          "ring.reduction.direct-match.proof"
         ],
         "note": "Instead of reading both associations from uniqueness of factorisation, use primality to locate a divisor. Compare the endpoints for the first sign and cancel p in the product for the second."
       },

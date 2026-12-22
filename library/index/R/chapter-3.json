@@ -117,10 +117,11 @@
         "ring.maps.image-subring.proof"
       ],
       "proof": {
-        "compare": "same",
+        "compare": "not-printed",
         "atoms": [
           "ring.maps.image-subring.proof"
-        ]
+        ],
+        "note": "Exercise 3.5 supplies the argument on PDF 83–84."
       }
     },
     {
@@ -140,10 +141,11 @@
         "ring.maps.false-image.witness"
       ],
       "proof": {
-        "compare": "same",
+        "compare": "not-printed",
         "atoms": [
           "ring.maps.image-ideal.proof"
-        ]
+        ],
+        "note": "Exercise 3.5 supplies the argument on PDF 83–84."
       }
     },
     {
@@ -161,10 +163,11 @@
         "ring.maps.preimage-subring.proof"
       ],
       "proof": {
-        "compare": "same",
+        "compare": "not-printed",
         "atoms": [
           "ring.maps.preimage-subring.proof"
-        ]
+        ],
+        "note": "Exercise 3.5 supplies the argument on PDF 83–84."
       },
       "print": {
         "fault": "misprint",
@@ -190,10 +193,11 @@
         "ring.maps.preimage-ideal.proof"
       ],
       "proof": {
-        "compare": "same",
+        "compare": "not-printed",
         "atoms": [
           "ring.maps.preimage-ideal.proof"
-        ]
+        ],
+        "note": "Exercise 3.5 supplies the argument on PDF 83–84."
       }
     },
     {
@@ -248,7 +252,8 @@
           "ring.quotient.ring.proof"
         ],
         "note": "The page gives the projection formula and leaves the homomorphism, surjectivity and kernel checks to the reader."
-      }
+      },
+      "note": "The natural or canonical projection is written π with subscript I when the ideal needs to be specified."
     },
     {
       "ticket": 431,
@@ -280,7 +285,15 @@
         "ring.maps.false-sum-ideal",
         "ring.maps.false-sum-ideal.witness"
       ],
-      "note": "The ideal criterion is included in both directions. The diagonal in the product of two integer rings supplies the failure."
+      "note": "The ideal criterion is included in both directions. The diagonal in the product of two integer rings supplies the failure.",
+      "print": {
+        "where": "claim",
+        "fault": "misprint",
+        "note": "The displayed sign for I indicates only a subring. The sum argument uses the two-sided ideal condition.",
+        "corrected": [
+          "ring.maps.subring-sum"
+        ]
+      }
     },
     {
       "ticket": 431,
@@ -383,11 +396,12 @@
       ],
       "print": {
         "fault": "incomplete",
-        "note": "The oval in the figure draws subrings and ideals as separate regions. They meet in the ring itself, which is both, and only there.",
+        "note": "The oval in the figure draws subrings and ideals as separate regions. They meet in the ring itself, which is both, and only there. The middle column also ends at I and zero in R/I. For proper I neither endpoint contains the identity of its ambient ring.",
         "corrected": [
           "ring.quotient.correspondence-picture"
         ]
-      }
+      },
+      "note": "The families subgr(R; I), sub(R; I) and ideals(R; I) consist respectively of additive subgroups, unital subrings and ideals containing I."
     },
     {
       "ticket": 435,
@@ -782,7 +796,7 @@
         81,
         82
       ],
-      "about": "The Lagrange interpolation formula from the basis polynomials that are 1 at one point and 0 at the others.",
+      "about": "The Lagrange interpolation formula from the basis polynomials that are 1 at one point and 0 at the others. These values are the Kronecker delta.",
       "status": "exact",
       "atoms": [
         "ring.interpolation.lagrange"
@@ -896,7 +910,8 @@
         "atoms": [
           "x.ring.maps.inverse.solution"
         ]
-      }
+      },
+      "note": "The same assertion is left to the reader just before Theorem 3.1 on PDF 73."
     },
     {
       "ticket": 427,
@@ -920,7 +935,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.maps.image-subring.solution"
+          "x.ring.maps.image-subring.solution",
+          "ring.maps.image-subring.proof"
         ]
       }
     },
@@ -946,7 +962,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.maps.image-ideal.solution"
+          "x.ring.maps.image-ideal.solution",
+          "ring.maps.image-ideal.proof"
         ]
       }
     },
@@ -982,7 +999,9 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.maps.preimages.solution"
+          "x.ring.maps.preimages.solution",
+          "ring.maps.preimage-subring.proof",
+          "ring.maps.preimage-ideal.proof"
         ]
       }
     },
@@ -1042,7 +1061,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.maps.product.solution"
+          "x.ring.maps.product.solution",
+          "ring.maps.product.proof"
         ]
       }
     },
@@ -1295,7 +1315,8 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.quotient.local.solution"
+          "x.ring.quotient.local.solution",
+          "ring.quotient.maximal-power.proof"
         ],
         "note": "Assumes a commutative ring, writes N for the second maximal ideal, spells out existence and adds a matrix counterexample for the unrestricted question."
       }
@@ -1341,7 +1362,8 @@
         "x.ring.maps.quadratic-field",
         "x.ring.maps.quadratic-field.solution",
         "ring.maps.quadratic-field",
-        "ring.maps.quadratic-field.proof"
+        "ring.maps.quadratic-field.proof",
+        "fld.tower.extension"
       ],
       "task": "set",
       "answer": {
@@ -1354,7 +1376,8 @@
           "x.ring.maps.quadratic-field.solution"
         ],
         "note": "Write w for the square root of −5. The denominator must not vanish. Even and odd powers and both coefficients ac+5bd and bc−ad agree with the print. The inverse denominator is positive for a nonzero input."
-      }
+      },
+      "note": "The exercise introduces the definition of a subfield."
     },
     {
       "ticket": 431,
@@ -1383,6 +1406,14 @@
           "x.ring.maps.quadratic-polynomial.solution"
         ],
         "note": "Use X for x and g for the generator p. Completing the square supplies the missing irreducibility check and nonunit status makes the ideal proper."
+      },
+      "print": {
+        "where": "answer",
+        "fault": "misprint",
+        "note": "The intermediate ideal is introduced with strict containment but equality is then considered. Either allow equality at the start or deduce the whole ring directly from strict containment.",
+        "corrected": [
+          "x.ring.maps.quadratic-polynomial.solution"
+        ]
       }
     },
     {

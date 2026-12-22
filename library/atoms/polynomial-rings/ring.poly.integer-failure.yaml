@@ -5,7 +5,7 @@ status: draft
 title: The principal ideal property can fail after adjoining X
 gist: The integers form a principal ideal domain, but the ideal of integer polynomials with even constant
   term has no single generator.
-body: The integers form a principal ideal domain [[ring.euclid.generator]]. The polynomial ring [[ring.poly.degree]]
+body: The integers form a principal ideal domain [[ring.ideals.pid]]. The polynomial ring [[ring.poly.degree]]
   $\mathbb Z[X]$ is an integral domain [[ring.forced.domain]], but its ideal $(X,2)$ [[ring.chains.span]],
   exactly the polynomials with even constant term, is not principal. Its elements are $aX+2b$ for polynomial
   multipliers $a,b$. Integer multipliers alone miss $X^2$. Thus $\mathbb Z[X]$ is not a principal ideal
@@ -17,7 +17,7 @@ source:
   last: 14
 references: []
 requires:
-- atom: ring.euclid.generator
+- atom: ring.ideals.pid
   capability: read
   reason: Require one generator for every ideal of the domain.
 - atom: ring.poly.degree

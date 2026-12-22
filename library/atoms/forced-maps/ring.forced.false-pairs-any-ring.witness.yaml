@@ -2,18 +2,27 @@ id: ring.forced.false-pairs-any-ring.witness
 kind: witness
 cluster: forced-maps
 status: draft
+title: Cross multiplication fails transitivity modulo four
+gist: The denominator two makes the middle pair equivalent by cross multiplication to two incompatible pairs.
 body: |-
-  Take $R = \mathbb{Z}/4\mathbb{Z}$, a commutative ring in which $1 \ne 0$, and the three pairs $(0, 1)$, $(0, 2)$ and $(2, 1)$. Their second entries are nonzero.
+  *The idea*
 
-  *The first two are related.* $0 \cdot 2 = 0 = 1 \cdot 0$, so $(0, 1) \sim (0, 2)$.
+  A cross-product calculation can leave a nonzero denominator multiplying a difference. Modulo four the denominator two can kill a nonzero difference, so it is a useful choice for the middle pair.
 
-  *The last two are related.* $0 \cdot 1 = 0 = 2 \cdot 2$, so $(0, 2) \sim (2, 1)$.
+  *The argument*
 
-  *The outer two are not.* $0 \cdot 1 = 0$ and $1 \cdot 2 = 2 \ne 0$, so $(0, 1) \not\sim (2, 1)$.
+  *Step 1.* Take $R = \mathbb{Z}/4\mathbb{Z}$, a commutative ring in which $1 \ne 0$, and the three pairs $(0, 1)$, $(0, 2)$ and $(2, 1)$. Their second entries are nonzero.
 
-  Transitivity fails, so $\sim$ is not an equivalence relation on these pairs.
+  *Step 2.* The middle pair is related to both neighbours. $0 \cdot 2 = 0 = 1 \cdot 0$, so $(0, 1) \sim (0, 2)$. For the last two pairs, $0 \cdot 1 = 0 = 2 \cdot 2$, so $(0, 2) \sim (2, 1)$.
 
-  *Which step breaks.* In the argument for a domain, [[ring.forced.pairs.proof]], the equation $d(af - be) = 0$ still holds. Here it reads $2 \cdot (0 \cdot 1 - 1 \cdot 2) = 2 \cdot 2 = 0$. The middle denominator $2$ is nonzero and so is the second factor, so the $2$ cannot be cancelled.
+  *Step 3.* The outer pairs fail the test. $0 \cdot 1 = 0$ and $1 \cdot 2 = 2 \ne 0$, so $(0, 1) \not\sim (2, 1)$. Transitivity fails, so $\sim$ is not an equivalence relation on these pairs.
+
+  *Step 4.* Cancellation fails at the middle denominator. In the argument for a domain, [[ring.forced.pairs.proof]], the equation $d(af - be) = 0$ still holds. Here it reads $2 \cdot (0 \cdot 1 - 1 \cdot 2) = 2 \cdot 2 = 0$. The middle denominator $2$ is nonzero and so is the second factor, so the $2$ cannot be cancelled. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
 source:
   path: library/sources/R.p105-108.names.json
   part: any-ring.witness

@@ -3,10 +3,11 @@ kind: statement
 cluster: ring-factors
 status: draft
 title: Principal ideal domains have unique factorisation
-gist: Every nonzero nonunit of a principal ideal domain factors into irreducibles uniquely up to order and units.
-body: If $R$ is an integral domain with every ideal principal, then $R$ is a unique factorisation domain.
+gist: Every nonzero nonunit of a principal ideal domain factors into irreducibles uniquely up to order and
+  units.
+body: If $R$ is a principal ideal domain [[ring.ideals.pid]], then $R$ is a unique factorisation domain [[ring.content.unique]].
 requires:
-- atom: ring.euclid.generator
+- atom: ring.ideals.pid
   capability: read
   reason: Specify the single generator condition on every ideal.
 - atom: ring.content.unique

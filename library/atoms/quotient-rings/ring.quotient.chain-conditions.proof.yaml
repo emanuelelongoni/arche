@@ -3,8 +3,7 @@ kind: proof
 cluster: quotient-rings
 status: draft
 title: Compare nested ideals by two smaller tests
-gist: Nested ideals agree once their intersections and quotient images agree, giving both chain condition
-  equivalences.
+gist: Nested ideals agree once their intersections and quotient images agree, giving both chain condition equivalences.
 body: |-
   *The idea*
 
@@ -14,7 +13,7 @@ body: |-
 
   *Step 1.* Each of the two smaller families inherits the chosen chain condition. A chain of two-sided ideals of $R$ inside $I$ already belongs to the family being tested. For a chain of quotient ideals, [[ring.quotient.ideals]] takes full preimages to a chain in the same direction. If ambient chains eventually stop, those preimages stop, so the original images stop too.
 
-  *Step 2.* If $A\subseteq B$ have the same image and the same intersection with $I$, then $A=B$. For $b\in B$ take $a\in A$ with $a+I=b+I$. Since $a\in B$ as well, we get
+  *Step 2.* If $A\subseteq B$ have the same image and the same intersection with $I$, then $A=B$. The inverse images of the two equal images are $A+I$ and $B+I$, so equality follows from [[ring.chains.pieces]]. Explicitly, for $b\in B$ take $a\in A$ with $a+I=b+I$. Since $a\in B$ as well, we get
   $$b-a\in B\cap I=A\cap I,\qquad b=(b-a)+a\in A.$$
   Thus no member of $B$ lies outside $A$.
 
@@ -35,6 +34,9 @@ requires:
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: Put the difference of two representatives in the given ideal.
+- atom: ring.chains.pieces
+  capability: apply
+  reason: Recover nested ideals from their common sum and intersection with the given ideal.
 parts:
 - id: idea
   title: The idea
@@ -57,8 +59,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/Correspondence.lean
   declaration: Arche.RingCorrespondence.conditions
-  scope: One Boolean selects the order direction for all three families. descend pulls a chain back and
-    assemble uses the maximum of the two stopping stages with equalOfPieces.
+  scope: One Boolean selects the order direction for all three families. descend pulls a chain back and assemble
+    uses the maximum of the two stopping stages with equalOfPieces.
 proves: ring.quotient.chain-conditions
 hypotheses:
 - hypothesis: The ring is unital and the ideal is two-sided.
@@ -72,8 +74,7 @@ hypotheses:
 - hypothesis: The quotient chain condition holds in the reverse implication.
   used_in:
   - s3
-- hypothesis: The ideals of the ambient ring inside the given ideal satisfy the condition in the reverse
-    implication.
+- hypothesis: The ideals of the ambient ring inside the given ideal satisfy the condition in the reverse implication.
   used_in:
   - s3
 techniques:

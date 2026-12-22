@@ -243,7 +243,7 @@
         122
       ],
       "about": "Divisibility is comparison of exponents",
-      "status": "exact",
+      "status": "stronger",
       "atoms": [
         "ring.factors.exponent-order",
         "grp.order.eg-divisors-as-exponent-vectors"
@@ -265,7 +265,7 @@
         122
       ],
       "about": "The gcd takes the smaller exponents",
-      "status": "exact",
+      "status": "stronger",
       "atoms": [
         "ring.factors.exponent-gcd",
         "grp.order.eg-divisors-as-exponent-vectors"
@@ -276,7 +276,16 @@
           "ring.factors.exponent-gcd.proof"
         ]
       },
-      "note": "Write z for the common divisor and hᵢ for its exponents. Align any extra classes by zero padding. Include units."
+      "note": "Write z for the common divisor and hᵢ for its exponents. Align any extra classes by zero padding. Include units.",
+      "print": {
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "The exponent and its position both carry the letter k. Use hᵢ ≤ min(eᵢ,fᵢ) for the exponent of the ith prime in a common divisor. The conclusion about all pairs still needs units and zero entries. A unit gives gcd 1 and gcd(a,0) can be taken to be a.",
+        "corrected": [
+          "ring.factors.exponent-gcd.proof",
+          "ring.factors.gcd-existence.proof"
+        ]
+      }
     },
     {
       "ticket": 455,
@@ -287,7 +296,7 @@
         122
       ],
       "about": "The lcm takes the larger exponents",
-      "status": "exact",
+      "status": "stronger",
       "atoms": [
         "ring.factors.exponent-lcm",
         "grp.order.eg-divisors-as-exponent-vectors"
@@ -458,7 +467,14 @@
       "atoms": [
         "ring.factors.field-series",
         "ring.content.inheritance"
-      ]
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.factors.field-series"
+        ],
+        "note": "Pass from principal ideals to unique factorisation. The example also shows why the ideals in both rings are principal."
+      }
     },
     {
       "ticket": 456,
@@ -885,7 +901,8 @@
         "corrected": [
           "ring.euclid.generator",
           "ring.euclid.generator.proof"
-        ]
+        ],
+        "where": "proof"
       },
       "proof": {
         "compare": "same",
@@ -1105,7 +1122,22 @@
       "atoms": [
         "ring.euclid.side-integers",
         "ring.euclid.side-integers.proof"
-      ]
+      ],
+      "print": {
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "The calculation treats 3 alone and quantifies over an unused a. It leaves 2, the signs and the exclusion of all other integers to check.",
+        "corrected": [
+          "ring.euclid.side-integers.proof"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.side-integers.proof"
+        ],
+        "note": "Use the remainders 0 and ±1 modulo 3. The classification also checks ±2, changes of sign and the obstruction for absolute value at least 4."
+      }
     },
     {
       "ticket": 460,
@@ -1120,7 +1152,14 @@
       "atoms": [
         "ring.euclid.side-linear",
         "ring.euclid.side-linear.proof"
-      ]
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.side-linear.proof"
+        ],
+        "note": "Divide X to force degree one, then divide an arbitrary polynomial by a linear divisor."
+      }
     },
     {
       "ticket": 460,
@@ -1209,7 +1248,14 @@
         "ring.euclid.unique-division",
         "ring.euclid.matching",
         "ring.euclid.matching.proof"
-      ]
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.matching.proof"
+        ],
+        "note": "Compare two divisions of the same element by the same nonzero divisor."
+      }
     },
     {
       "ticket": 460,
@@ -1298,7 +1344,9 @@
       "status": "exact",
       "atoms": [
         "ring.euclid.side-independent",
-        "ring.euclid.side-independent.proof"
+        "ring.euclid.side-independent.proof",
+        "x.ring.euclid.rename",
+        "x.ring.euclid.rename.solution"
       ],
       "proof": {
         "compare": "different",
@@ -1306,7 +1354,8 @@
           "ring.euclid.side-independent.proof"
         ],
         "note": "Retain descent on degree, but deduce invertibility of z by the explicit inverse −q(z)c⁻¹ from the nonzero constant term c, in place of comparing δ(z) with δ(r₀)."
-      }
+      },
+      "note": "Evaluation is injective and has image U₀[z]. The isomorphism onto this image is worked out in R.x5.5."
     },
     {
       "ticket": 460,
@@ -1502,16 +1551,18 @@
         "grp.foundations.wilson-primality-criterion",
         "grp.foundations.wilson-theorem",
         "grp.foundations.wilson-theorem.proof-pair-residues-with-inverses",
-        "grp.foundations.wilson-primality-criterion.proof-proper-divisor"
+        "grp.foundations.wilson-primality-criterion.proof-proper-divisor",
+        "grp.foundations.product-of-all-elements",
+        "grp.foundations.product-of-all-elements.proof-pair-with-inverse-then-pair-by-translation"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.wilson-primality-criterion",
-          "grp.foundations.wilson-theorem",
           "grp.foundations.wilson-theorem.proof-pair-residues-with-inverses",
-          "grp.foundations.wilson-primality-criterion.proof-proper-divisor"
-        ]
+          "grp.foundations.wilson-primality-criterion.proof-proper-divisor",
+          "grp.foundations.product-of-all-elements.proof-pair-with-inverse-then-pair-by-translation"
+        ],
+        "note": "Pair each residue with its inverse. For a self-inverse residue use p ∣ (x−1)(x+1) where the page bounds the roots of a quadratic. The two signs coincide modulo 2."
       }
     },
     {
@@ -1728,7 +1779,7 @@
         144
       ],
       "about": "Prove the exponent theorem; the answer adds that an element has finitely many divisors up to associates",
-      "status": "exact",
+      "status": "stronger",
       "atoms": [
         "x.ring.factors.exponents",
         "x.ring.factors.exponents.solution",
@@ -1760,7 +1811,8 @@
         "atoms": [
           "x.ring.factors.exponents.solution"
         ]
-      }
+      },
+      "note": "The exponent tests allow all nonzero inputs, including units with all exponents zero."
     },
     {
       "ticket": 458,
@@ -1940,7 +1992,8 @@
         "atoms": [
           "x.ring.factors.principal-chain.solution",
           "ring.factors.principal-chain.proof"
-        ]
+        ],
+        "note": "Both arguments count irreducible factors. The page descends to a unit or irreducible and appeals to maximality. Choosing a nonzero generator with the fewest factors rules out any further strict increase directly."
       }
     },
     {
@@ -2003,7 +2056,8 @@
         "atoms": [
           "x.ring.factors.square-tower.solution",
           "ring.factors.square-tower.proof"
-        ]
+        ],
+        "note": "Repeated splitting alone leaves open a different irreducible factorisation. The solution classifies all divisors of the first variable to rule out that possibility."
       }
     },
     {
@@ -2139,6 +2193,16 @@
         "compare": "same",
         "atoms": [
           "x.ring.gauss.reduction.solution"
+        ],
+        "note": "For the Gaussian quotient the page transports the ideal through inverse evaluation and takes a second quotient. The solution computes the kernel of the composite. Both routes use coefficient reduction for the other map."
+      },
+      "print": {
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The isomorphisms settle irreducibility. The requested root test still needs the equivalence between reducibility of a quadratic over a field and having a root there.",
+        "corrected": [
+          "x.ring.gauss.reduction.solution",
+          "ring.gauss.polynomial-test.proof"
         ]
       }
     },

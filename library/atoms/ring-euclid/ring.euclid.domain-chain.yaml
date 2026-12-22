@@ -6,7 +6,7 @@ title: Strict implications among classes of domains
 gist: Euclidean domains, principal ideal domains, unique factorisation domains and integral domains form a
   strictly increasing chain.
 body: |-
-  Among integral domains [[ring.forced.domain]], write ED for Euclidean domains [[ring.euclid.norm]], PID for principal ideal domains [[ring.euclid.generator]], and UFD for unique factorisation domains [[ring.content.unique]]. Write FD for factorisation domains [[ring.factors.decomposition]], GCD for gcd domains [[ring.gcd.domains]] and IPD for domains in which irreducibles and primes coincide [[ring.gcd.ipd]]. Use the nonzero prime convention of [[ring.content.criteria]]. Then
+  Among integral domains [[ring.forced.domain]], write ED for Euclidean domains [[ring.euclid.norm]], PID for principal ideal domains [[ring.ideals.pid]], and UFD for unique factorisation domains [[ring.content.unique]]. Write FD for factorisation domains [[ring.factors.decomposition]], GCD for gcd domains [[ring.gcd.domains]] and IPD for domains in which irreducibles and primes coincide [[ring.gcd.ipd]]. Use the nonzero prime convention of [[ring.content.criteria]]. Then
   $$\mathrm{ED}\subsetneq\mathrm{PID}\subsetneq\mathrm{UFD}\subsetneq\mathrm{ID},\qquad
   \mathrm{UFD}=\mathrm{FD}\cap\mathrm{GCD}=\mathrm{FD}\cap\mathrm{IPD},$$
   where $\mathrm{ID}$ denotes all integral domains.
@@ -26,7 +26,7 @@ requires:
 - atom: ring.euclid.norm
   capability: read
   reason: Read ED as existence of a division norm.
-- atom: ring.euclid.generator
+- atom: ring.ideals.pid
   capability: read
   reason: Read PID as principality of all ideals.
 - atom: ring.content.unique

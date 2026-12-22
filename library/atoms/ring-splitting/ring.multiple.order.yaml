@@ -1,0 +1,29 @@
+id: ring.multiple.order
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Multiplicity at the largest exponent
+gist: Every root of an irreducible polynomial in characteristic $p$ has multiplicity $p^d$ for the largest
+  substitution exponent $d$.
+body: Let $F$ be a field of prime characteristic $p$ [[ring.characteristic]]. Let $f\in F[X]$ be irreducible
+  [[ring.content.criteria]]. Let $d\ge0$ be largest with $f=g(X^{p^d})$ for some $g\in F[X]$, as in [[ring.multiple.largest]].
+  In any extension, every root of $f$ has multiplicity $p^d$ [[ring.multiple.simple]].
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 27
+  last: 27
+references: []
+requires:
+- atom: ring.characteristic
+  capability: read
+  reason: Read the multiplicity as a power of the characteristic.
+- atom: ring.content.criteria
+  capability: read
+  reason: Restrict the uniform order calculation to one irreducible polynomial.
+- atom: ring.multiple.largest
+  capability: read
+  reason: Specify the maximum over representations with coefficients in F.
+- atom: ring.multiple.simple
+  capability: read
+  reason: Interpret the order of the linear factor over the extension.

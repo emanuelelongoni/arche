@@ -1,0 +1,65 @@
+id: ring.multiple.double.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: A nonsquare becomes a repeated root
+gist: The indeterminate lacks a square root in the base, but adjoining one gives two identical factors.
+body: |-
+  *The idea*
+
+  The same equation controls both questions. A solution in the base would factor the quadratic there. In the closure a solution exists and the two possible signs coincide.
+
+  *The argument*
+
+  *Step 1.* The quadratic is irreducible. By [[fld.choices.no-square]], $t$ is not a square in $K=\mathbb F_2(t)$. The prime binomial criterion [[fld.choices.binomial]] for $2$ thus applies to $X^2-t$.
+
+  *Step 2.* The root is double. An algebraic closure supplies $b$ with $b^2=t$ as in [[fld.choices.fractions]]. Because the characteristic is $2$, [[ring.characteristic.prime-power]] gives
+  $$X^2-t=X^2-b^2=(X-b)^2.$$
+  The residual factor is $1$, so [[ring.multiple.simple]] gives multiplicity exactly $2$. This factorization takes place already in $K(b)[X]$. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 14
+  last: 14
+references: []
+requires:
+- atom: fld.choices.no-square
+  capability: apply
+  reason: Exclude a square root in the rational function field.
+- atom: fld.choices.binomial
+  capability: apply
+  reason: Apply the prime exponent criterion with exponent two.
+- atom: fld.choices.fractions
+  capability: read
+  reason: Locate a square root in the chosen closure.
+- atom: ring.characteristic.prime-power
+  capability: apply
+  reason: Factor the difference in characteristic two.
+- atom: ring.multiple.simple
+  capability: apply
+  reason: Count exactly two copies since the residual factor is one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Over the base
+  output: The quadratic is irreducible.
+  after: []
+- id: s2
+  title: Over the larger field
+  output: The root is double.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/SimpleRoots.lean
+  declaration: Arche.Multiple.double
+  scope: Uses RootChoices.noSquare, irreducible_X_pow_sub_C_of_prime, repeated for existence, doubleFactor
+    and rootMultiplicity_X_sub_C_pow.
+proves: ring.multiple.double
+hypotheses:
+- hypothesis: Rational function field in characteristic two
+  used_in:
+  - s1
+  - s2

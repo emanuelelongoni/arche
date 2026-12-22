@@ -1,6 +1,6 @@
 {
   "id": "ring.split",
-  "scope": "Roman III Exercise 2.25. Direct sums of left ideals, the two-sided test and the product of rings with their own identities. Preserve the nonzero and two-sided objections separately.",
+  "scope": "Roman III Exercise 2.25. Direct sums of left ideals, the two-sided test and the product of rings with their own identities. Preserve the nonzero and two-sided objections separately. Formal derivatives, multiple roots and inseparability.",
   "anchors": [
     {
       "id": "x.ring.split.roman",
@@ -49,17 +49,105 @@
     {
       "id": "ring.split.coordinates",
       "gist": "For orthogonal idempotents e,f with e + f = 1, the sets Re and Rf are left ideals, possibly zero. The additive isomorphism r ↦ (re,rf) has inverse (x,y) ↦ x + y."
+    },
+    {
+      "id": "ring.multiple.characteristic-zero",
+      "gist": "Every irreducible polynomial over a field of characteristic zero is separable."
+    },
+    {
+      "id": "ring.multiple.coprime",
+      "gist": "A nonzero polynomial has only simple roots in every extension exactly when $f$ and $f'$ are relatively prime."
+    },
+    {
+      "id": "ring.multiple.cubic",
+      "gist": "For $X^3-X^2$ over the rationals the monic gcd with its derivative is $X$ and the quotient is $X(X-1)$."
+    },
+    {
+      "id": "ring.multiple.derivative",
+      "gist": "Formal differentiation replaces $a_iX^i$ by $ia_iX^{i-1}$ for $i>0$ and kills constants."
+    },
+    {
+      "id": "ring.multiple.descent",
+      "gist": "An irreducible polynomial with zero derivative in characteristic $p$ comes from an irreducible of smaller degree by substituting $X^p$."
+    },
+    {
+      "id": "ring.multiple.double",
+      "gist": "Over $\\mathbb F_2(t)$ the irreducible polynomial $X^2-t$ has a root of multiplicity two."
+    },
+    {
+      "id": "ring.multiple.false-existence",
+      "gist": "Some polynomials in characteristic two have no replacement over the same field with the same roots all simple."
+    },
+    {
+      "id": "ring.multiple.false-formula",
+      "gist": "The quotient $f/\\gcd(f,f')$ can lose a root in positive characteristic."
+    },
+    {
+      "id": "ring.multiple.finite",
+      "gist": "Every irreducible polynomial over a finite field is separable."
+    },
+    {
+      "id": "ring.multiple.irreducible",
+      "gist": "An irreducible polynomial is separable exactly when its derivative is not the zero polynomial."
+    },
+    {
+      "id": "ring.multiple.largest",
+      "gist": "The largest $d$ in $f=g(X^{p^d})$ exists and is characterized by separability of $g$."
+    },
+    {
+      "id": "ring.multiple.order",
+      "gist": "Every root of an irreducible polynomial in characteristic $p$ has multiplicity $p^d$ for the largest substitution exponent $d$."
+    },
+    {
+      "id": "ring.multiple.powers",
+      "gist": "In a finite field of characteristic $p$ every element is a $p$th power."
+    },
+    {
+      "id": "ring.multiple.product",
+      "gist": "Formal differentiation obeys $(gh)'=g'h+gh'$ and commutes with coefficient maps."
+    },
+    {
+      "id": "ring.multiple.remove",
+      "gist": "In characteristic zero, $f/\\gcd(f,f')$ has the roots of $f$ with multiplicity one."
+    },
+    {
+      "id": "ring.multiple.shape",
+      "gist": "In characteristic $p$, an irreducible polynomial is inseparable exactly when it is a polynomial in $X^{p^d}$ for some $d>0$."
+    },
+    {
+      "id": "ring.multiple.simple",
+      "gist": "A simple root has one linear factor and a multiple root has at least two copies."
+    },
+    {
+      "id": "ring.multiple.square-depth",
+      "gist": "The polynomial $X^2-t$ over $\\mathbb F_2(t)$ has largest exponent $d=1$ and every root in the closure has multiplicity $2$."
+    },
+    {
+      "id": "ring.multiple.support",
+      "gist": "Having $f'=0$ in characteristic $p$ means every exponent with nonzero coefficient is divisible by $p$."
+    },
+    {
+      "id": "ring.multiple.test",
+      "gist": "A root $a$ of a nonzero polynomial is simple exactly when $f'(a)\\ne0$."
+    },
+    {
+      "id": "ring.multiple.zero-example",
+      "gist": "In characteristic $p$, $X^p+1$ has degree $p$, derivative zero and a proper factorization."
+    },
+    {
+      "id": "x.ring.multiple.simple",
+      "gist": "Find a polynomial over the original field that keeps the same roots with no repetitions, or decide why none exists."
     }
   ],
   "inventory": {
-    "definition": 3,
-    "problem": 2,
-    "refuted-claim": 3,
-    "witness": 3,
-    "statement": 7,
-    "proof": 7,
+    "definition": 5,
     "explanation": 1,
-    "solution": 2
+    "problem": 3,
+    "proof": 24,
+    "refuted-claim": 5,
+    "solution": 3,
+    "statement": 24,
+    "witness": 5
   },
   "blueprint": "library/evidence/ring-splitting.md"
 }

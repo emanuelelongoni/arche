@@ -1,0 +1,73 @@
+id: x.ring.multiple.simple.solution
+kind: solution
+cluster: ring-splitting
+status: draft
+title: Which repetitions can be removed?
+gist: The gcd construction works in characteristic zero, but even existence fails over some fields of
+  characteristic two.
+body: |-
+  *Answer*
+
+  In characteristic zero take $f/\gcd(f,f')$. The rational cubic gives $X(X-1)$. In characteristic two the formula loses the root of $X^2$ over $\mathbb F_2$, and for $X^2-t$ over $\mathbb F_2(t)$ no replacement exists. The distinction is whether the base field lets us discard a single copy without discarding the whole irreducible factor.
+
+  *The argument*
+
+  *Step 1.* The quotient solves the problem. By [[ring.multiple.remove]], the gcd removes $m-1$ copies at a root of order $m$ and the quotient has no new roots. For the cubic, [[ring.multiple.cubic]] gives $\gcd(X^3-X^2,3X^2-2X)=X$ with monic normalization, so the quotient is $X(X-1)$.
+
+  *Step 2.* A good replacement need not be the quotient. Over $\mathbb F_2$, [[ring.multiple.false-formula.witness]] gives $X^2/\gcd(X^2,0)=1$. Yet $X$ has exactly the required simple root.
+
+  *Step 3.* There is no general construction. By [[ring.multiple.false-existence.witness]], any nonzero polynomial over $\mathbb F_2(t)$ keeping a root $b$ of $X^2-t$ is divisible in the closure by $(X-b)^2$. It cannot make that root simple. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 45
+  last: 45
+references: []
+requires:
+- atom: ring.multiple.remove
+  capability: apply
+  reason: Remove just the excess multiplicity.
+- atom: ring.multiple.cubic
+  capability: apply
+  reason: Evaluate the construction on the specified cubic.
+- atom: ring.multiple.false-formula.witness
+  capability: apply
+  reason: Test the quotient in prime characteristic.
+- atom: ring.multiple.false-existence.witness
+  capability: apply
+  reason: Exclude every possible replacement in the rational function example.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Characteristic zero
+  output: The quotient solves the problem.
+  after: []
+- id: s2
+  title: Failure of the formula
+  output: A good replacement need not be the quotient.
+  after: []
+- id: s3
+  title: Failure of existence
+  output: There is no general construction.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/SimpleRoots.lean
+  declaration: Arche.Multiple.dedup
+  scope: dedup proves the general characteristic-zero construction. Companion cubic computes the example,
+    squareFailure tests the formula, and obstruction rules out all replacements.
+solves: x.ring.multiple.simple
+hypotheses:
+- hypothesis: Nonzero input and characteristic zero
+  used_in:
+  - s1
+- hypothesis: Rational cubic
+  used_in:
+  - s1
+- hypothesis: Arbitrary field allowed
+  used_in:
+  - s2
+  - s3

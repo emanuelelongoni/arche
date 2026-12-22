@@ -1,0 +1,18 @@
+id: ring.multiple.cubic
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Removing repetitions from a cubic
+gist: For $X^3-X^2$ over the rationals the monic gcd with its derivative is $X$ and the quotient is $X(X-1)$.
+body: Take $f=X^3-X^2$ over $\mathbb Q$. In the construction [[ring.multiple.remove]], $f'=3X^2-2X$, $X$
+  is a greatest common divisor, and $f/X=X(X-1)$.
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 10
+  last: 10
+references: []
+requires:
+- atom: ring.multiple.remove
+  capability: read
+  reason: Specify the repeated-root removal procedure being illustrated.

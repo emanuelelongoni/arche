@@ -1,0 +1,63 @@
+id: ring.multiple.square-depth.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: One contraction for the quadratic
+gist: The linear polynomial left after contraction has derivative $1$.
+body: |-
+  *The idea*
+
+  The substitution test can find the order of a root without adjoining it. For this quadratic it takes just one division of the exponents by the characteristic.
+
+  *The argument*
+
+  *Step 1.* The shorter polynomial is separable. By [[ring.multiple.double]], $f=X^2-t$ is irreducible. The exponents $2,0$ become $1,0$, giving $g=X-t$ with $g(X^2)=f$. By [[ring.multiple.largest]] the polynomial $g$ is irreducible. Its derivative is $1$ by [[ring.multiple.derivative]], so [[ring.multiple.irreducible]] gives separability.
+
+  *Step 2.* The largest exponent is $1$. Since $g$ is separable, [[ring.multiple.largest]] excludes any larger exponent. By [[ring.multiple.order]], the multiplicity of each root is therefore $2^1=2$. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 37
+  last: 37
+references: []
+requires:
+- atom: ring.multiple.double
+  capability: apply
+  reason: Supply irreducibility of the starting quadratic.
+- atom: ring.multiple.largest
+  capability: apply
+  reason: Test maximality on the shorter polynomial.
+- atom: ring.multiple.derivative
+  capability: apply
+  reason: Differentiate the contracted linear polynomial.
+- atom: ring.multiple.irreducible
+  capability: apply
+  reason: Infer simplicity from the unit derivative.
+- atom: ring.multiple.order
+  capability: apply
+  reason: Compute the order from the maximal exponent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Contract
+  output: The shorter polynomial is separable.
+  after: []
+- id: s2
+  title: Read off the multiplicity
+  output: The largest exponent is $1$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/SimpleRoots.lean
+  declaration: Arche.Multiple.squareDepth
+  scope: Uses double, maximal, irreducibleTest and exactOrder for every root in RootChoices.Ω.
+proves: ring.multiple.square-depth
+hypotheses:
+- hypothesis: The specified quadratic in characteristic two
+  used_in:
+  - s1
+  - s2

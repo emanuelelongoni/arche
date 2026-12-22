@@ -1,0 +1,64 @@
+id: ring.multiple.descent.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Contracting the list of exponents
+gist: Dividing every exponent by $p$ preserves irreducibility and divides the degree by $p$.
+body: |-
+  *The idea*
+
+  Substitution multiplies positive degrees. If the shorter polynomial could be factored, the same substitution would turn each of its nonconstant factors back into a nonconstant factor of the original.
+
+  *The argument*
+
+  *Step 1.* There is no need to extract roots of coefficients. By [[ring.multiple.support]] only powers $X^{pj}$ occur in $f=\sum_i a_iX^i$. Thus $$g(X)=\sum_j a_{pj}X^j\quad\text{gives}\quad g(X^p)=f(X).$$
+
+  *Step 2.* The new polynomial is smaller and irreducible. Distinct exponents remain distinct under multiplication by $p$. Therefore $\deg f=p\deg g$, and $\deg f>0$ by [[ring.content.units]]. Since $p>1$, $0<\deg g<\deg f$. A factorization $g=uv$ into nonunits would give $f=u(X^p)v(X^p)$ with both degrees still positive. This contradicts irreducibility [[ring.content.criteria]]. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 12
+  last: 12
+references: []
+requires:
+- atom: ring.multiple.support
+  capability: apply
+  reason: Show that keeping coefficients at multiples of p loses nothing.
+- atom: ring.content.units
+  capability: apply
+  reason: Recognize nonunits by positive degree.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Rule out a factorization after substitution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Construct the polynomial
+  output: There is no need to extract roots of coefficients.
+  after: []
+- id: s2
+  title: Degrees and factors
+  output: The new polynomial is smaller and irreducible.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/InseparableShape.lean
+  declaration: Arche.Multiple.descend
+  scope: Uses expand_contract for the coefficient construction, of_irreducible_expand for lifting factors
+    and natDegree_expand for strict decrease.
+proves: ring.multiple.descent
+hypotheses:
+- hypothesis: Irreducibility over a field
+  used_in:
+  - s2
+- hypothesis: Prime characteristic $p$
+  used_in:
+  - s1
+  - s2
+- hypothesis: Zero derivative
+  used_in:
+  - s1

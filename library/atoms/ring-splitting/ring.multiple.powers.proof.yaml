@@ -1,0 +1,47 @@
+id: ring.multiple.powers.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Undoing one Frobenius power
+gist: Applying the $p$th power map a total of $n$ times returns the starting element.
+body: |-
+  *The idea*
+
+  The field size is a power of its characteristic. One can therefore stop one application short of the power known to fix every element.
+
+  *The argument*
+
+  *Step 1.* The proposed element works. Because $n\ge1$, the exponent $p^{n-1}$ is an integer. The finite-field identity [[fld.finite.quoted-power-identity]] gives $$\big(x^{p^{n-1}}\big)^p=x^{p^n}=x.$$ This includes $0$ and $1$, for which the displayed preimage is the element itself. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 28
+  last: 28
+references: []
+requires:
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Replace the final power by the original element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The last power
+  output: The proposed element works.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/InseparableShape.lean
+  declaration: Arche.Multiple.powerFormula
+  scope: Direct exponent calculation for the given cardinality followed by FiniteField.pow_card. Companion
+    pth uses FiniteField.card to obtain the size.
+proves: ring.multiple.powers
+hypotheses:
+- hypothesis: Field of size $p^n$ with $n\ge1$
+  used_in:
+  - s1
+- hypothesis: Element of the field
+  used_in:
+  - s1

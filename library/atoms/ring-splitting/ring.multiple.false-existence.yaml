@@ -1,0 +1,22 @@
+id: ring.multiple.false-existence
+kind: refuted-claim
+cluster: ring-splitting
+status: draft
+title: Can simple roots always replace repeated ones?
+gist: Some polynomials in characteristic two have no replacement over the same field with the same roots
+  all simple.
+body: For every field $F$ and nonzero $f\in F[X]$ there exists a nonzero $q\in F[X]$ with exactly the
+  same roots in an algebraic closure [[fld.choices.splitting]], all simple [[ring.multiple.simple]].
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 17
+  last: 17
+references: []
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: Fix one field in which to compare both sets of roots.
+- atom: ring.multiple.simple
+  capability: read
+  reason: Specify the required multiplicities.

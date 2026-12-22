@@ -1,0 +1,60 @@
+id: ring.multiple.shape.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Detecting the first power of the characteristic
+gist: A single contraction detects inseparability and any positive number of expansions forces zero derivative.
+body: |-
+  *The idea*
+
+  The exponent $d$ need not be optimized to decide whether there is a repeated root. One common factor $p$ in the exponents already kills the entire derivative.
+
+  *The argument*
+
+  *Step 1.* One substitution suffices. If $f$ is inseparable then $f'=0$ by [[ring.multiple.irreducible]]. By [[ring.multiple.descent]] we get $f=g(X^p)$, so take $d=1$.
+
+  *Step 2.* Every positive depth gives inseparability. Each term $a_jX^j$ of $g$ contributes $a_jX^{jp^d}$. Since $d>0$, all indices are divisible by $p$ and [[ring.multiple.support]] gives $f'=0$. The irreducible test [[ring.multiple.irreducible]] now implies inseparability. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 34
+  last: 34
+references: []
+requires:
+- atom: ring.multiple.irreducible
+  capability: apply
+  reason: Convert failure of separability to zero derivative in both directions.
+- atom: ring.multiple.descent
+  capability: apply
+  reason: Produce an expression at depth one.
+- atom: ring.multiple.support
+  capability: apply
+  reason: Check the derivative of a polynomial supported at multiples of p.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: From inseparability
+  output: One substitution suffices.
+  after: []
+- id: s2
+  title: From the substitution
+  output: Every positive depth gives inseparability.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/InseparableShape.lean
+  declaration: Arche.Multiple.shape
+  scope: Forward uses descend. Reverse uses derivative_expand with zero multiplier and irreducibleTest.
+proves: ring.multiple.shape
+hypotheses:
+- hypothesis: Irreducible polynomial over a field
+  used_in:
+  - s1
+  - s2
+- hypothesis: Prime characteristic $p$
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,49 @@
+id: ring.multiple.false-formula.witness
+kind: witness
+cluster: ring-splitting
+status: draft
+title: Losing the only root over the two-element field
+gist: Dividing $X^2$ by its gcd with its zero derivative gives $1$ in characteristic two.
+body: |-
+  *The example*
+
+  Take $F=\mathbb F_2$ and $f=X^2$. Its only root is $0$, of multiplicity $2$. The derivative vanishes identically, so the common divisor will remove the whole polynomial.
+
+  *The argument*
+
+  *Step 1.* The derivative is zero. By [[ring.multiple.derivative]], $f'=2X=0$ in this field. The power $X^2=(X-0)^2$ gives the multiplicity by [[ring.multiple.simple]].
+
+  *Step 2.* The quotient has no root. Every polynomial divides zero, so the monic gcd of $X^2$ and $0$ is $X^2$. Consequently $$X^2/\gcd(X^2,0)=X^2/X^2=1.$$ This loses $0$, even though $X$ alone would retain it as a simple root. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 18
+  last: 18
+references: []
+requires:
+- atom: ring.multiple.derivative
+  capability: apply
+  reason: Calculate the derivative in characteristic two.
+- atom: ring.multiple.simple
+  capability: apply
+  reason: Count the copies of the factor X.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Differentiate
+  output: The derivative is zero.
+  after: []
+- id: s2
+  title: Divide
+  output: The quotient has no root.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/SimpleRoots.lean
+  declaration: Arche.Multiple.squareFailure
+  scope: Computes rootMultiplicity, derivative and Euclidean gcd quotient of the monomial over ZMod 2.
+refutes: ring.multiple.false-formula

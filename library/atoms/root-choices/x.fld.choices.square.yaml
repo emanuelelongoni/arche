@@ -2,9 +2,11 @@ id: x.fld.choices.square
 kind: problem
 cluster: root-choices
 status: draft
-body: 'Over K = 𝔽₂(t) let b in an algebraic closure Ω satisfy b² = t. Find its minimal polynomial
-  and [K(b) : K], count embeddings fixing K into Ω and test separability of the polynomial and normality
-  of K(b) over K. Does using the field degree as the count always work for such a target?'
+body: Over $K=\mathbb F_2(t)$ let $b$ in an algebraic closure $\Omega$ satisfy $b^2=t$ as in [[fld.choices.fractions]].
+  Find its minimal polynomial [[fld.choices.generator]] and $[K(b):K]$ [[fld.tower.degree-notation]],
+  count embeddings [[fld.choices.embedding]] fixing $K$ into $\Omega$ and test separability of the polynomial
+  [[fld.choices.splitting]] and normality of $K(b)$ over $K$ [[fld.choices.normal]]. Does using the field
+  degree as the count always work for such a target?
 source:
   path: library/sources/F.p065-068.choices.json
   part: square
@@ -20,3 +22,26 @@ requires:
 - atom: fld.choices.normal
   capability: read
   reason: Understand the final condition.
+- atom: fld.choices.generator
+  capability: read
+  reason: Interpret the least degree requested for b.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Specify what a possible image of b must preserve.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Interpret repetitions of roots in the chosen closure.
+title: Counting images of a square root in characteristic two
+gist: Compare the field degree with the number of embeddings for a square root of the indeterminate.
+exercises:
+- atom: fld.choices.generator
+  capability: apply
+- atom: fld.choices.embedding
+  capability: apply
+- atom: fld.choices.splitting
+  capability: apply
+- atom: fld.choices.normal
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

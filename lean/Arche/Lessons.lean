@@ -382,3 +382,6 @@ import Arche.Lessons.Rings.IdealLattice
 import Arche.Lessons.Rings.MaximalIdeals
 import Arche.Lessons.Rings.PrincipalExamples
 import Arche.Lessons.Rings.LocalCriteria
+import Arche.Lessons.Rings.DerivativeTest
+import Arche.Lessons.Rings.InseparableShape
+import Arche.Lessons.Rings.SimpleRoots

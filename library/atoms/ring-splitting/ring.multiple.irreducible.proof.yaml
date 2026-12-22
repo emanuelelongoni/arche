@@ -1,0 +1,64 @@
+id: ring.multiple.irreducible.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: A common divisor of an irreducible polynomial
+gist: Only a zero derivative can be divisible by the irreducible polynomial itself.
+body: |-
+  *The idea*
+
+  An irreducible polynomial has no smaller nonunit factor to share with its derivative. The derivative would therefore have to accommodate a whole copy of the polynomial, and its degree leaves no room.
+
+  *The argument*
+
+  *Step 1.* Separability means $f\nmid f'$. By [[ring.multiple.coprime]] we need to exclude a common nonunit divisor. If $f=du$ with $d$ a nonunit, irreducibility [[ring.content.criteria]] makes $u$ a unit. Thus $d$ divides $f'$ exactly when $f$ does.
+
+  *Step 2.* The only divisible derivative is $0$. Since the units are precisely nonzero constants [[ring.content.units]], $n=\deg f$ is positive. Each term in [[ring.multiple.derivative]] has degree at most $n-1$ when nonzero. A nonzero multiple of $f$ has degree at least $n$ by [[ring.content.polynomials]], whereas $0=f\cdot0$. This gives the equivalence. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 22
+  last: 22
+references: []
+requires:
+- atom: ring.multiple.coprime
+  capability: apply
+  reason: Turn separability into a restriction on common divisors.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Identify the complementary factor as a unit.
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude a constant irreducible.
+- atom: ring.multiple.derivative
+  capability: apply
+  reason: Bound each exponent after differentiation.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Bound the degree of a nonzero multiple from below.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Reduce to divisibility
+  output: Separability means $f\nmid f'$.
+  after: []
+- id: s2
+  title: Compare degrees
+  output: The only divisible derivative is $0$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/DerivativeTest.lean
+  declaration: Arche.Multiple.irreducibleTest
+  scope: Polynomial.Separable is the coprimality condition justified by criterion. Uses Irreducible.isRelPrime_iff_not_dvd
+    and natDegree_derivative_lt.
+proves: ring.multiple.irreducible
+hypotheses:
+- hypothesis: Irreducible polynomial over a field
+  used_in:
+  - s1
+  - s2

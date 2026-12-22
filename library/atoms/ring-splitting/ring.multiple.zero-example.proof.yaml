@@ -1,0 +1,60 @@
+id: ring.multiple.zero-example.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Differentiating a prime power
+gist: The multiplier $p$ vanishes and the polynomial is a power of a linear factor.
+body: |-
+  *The idea*
+
+  Characteristic $p$ affects the two calculations in parallel. It removes the multiplier in the derivative and the intermediate binomial terms in the power.
+
+  *The argument*
+
+  *Step 1.* The polynomial has positive degree and zero derivative. Because $p$ is prime it exceeds $1$, so $X^p$ gives degree $p$. By [[ring.multiple.derivative]] and [[ring.characteristic.divisibility]], $$(X^p+1)'=pX^{p-1}=0.$$
+
+  *Step 2.* This example is reducible. Additivity of the $p$th power [[ring.characteristic.prime-power]] gives $X^p+1=(X+1)^p$. Separating one copy leaves another positive-degree factor since $p>1$, so both factors are nonunits by [[ring.content.units]]. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 43
+  last: 43
+references: []
+requires:
+- atom: ring.multiple.derivative
+  capability: apply
+  reason: Differentiate the sole nonconstant term.
+- atom: ring.characteristic.divisibility
+  capability: apply
+  reason: Kill its multiplier.
+- atom: ring.characteristic.prime-power
+  capability: apply
+  reason: Recognize a power of a sum.
+- atom: ring.content.units
+  capability: apply
+  reason: Check both pieces are nonunits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Derivative
+  output: The polynomial has positive degree and zero derivative.
+  after: []
+- id: s2
+  title: Factorization
+  output: This example is reducible.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/DerivativeTest.lean
+  declaration: Arche.Multiple.zeroExample
+  scope: Computes degree, derivative and factorization with add_pow_char and excludes irreducibility by
+    not_irreducible_pow.
+proves: ring.multiple.zero-example
+hypotheses:
+- hypothesis: Prime characteristic $p$
+  used_in:
+  - s1
+  - s2

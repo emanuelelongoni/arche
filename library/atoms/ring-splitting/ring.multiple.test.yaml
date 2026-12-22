@@ -1,0 +1,21 @@
+id: ring.multiple.test
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Testing one root by differentiation
+gist: A root $a$ of a nonzero polynomial is simple exactly when $f'(a)\ne0$.
+body: Let $f\ne0$ in $F[X]$ over a field and let $a$ be a root in any extension. Then $a$ is simple [[ring.multiple.simple]]
+  if and only if $f'(a)\ne0$, with formal derivative [[ring.multiple.derivative]].
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 42
+  last: 42
+references: []
+requires:
+- atom: ring.multiple.simple
+  capability: read
+  reason: Specify multiplicity one after extension.
+- atom: ring.multiple.derivative
+  capability: read
+  reason: Define the polynomial evaluated at the given root.

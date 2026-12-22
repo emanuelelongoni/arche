@@ -1,0 +1,37 @@
+id: x.ring.multiple.simple
+kind: problem
+cluster: ring-splitting
+status: draft
+title: Keeping the distinct roots of a polynomial
+gist: Find a polynomial over the original field that keeps the same roots with no repetitions, or decide
+  why none exists.
+body: |-
+  Let $F$ be a field and $0\ne f\in F[X]$. Find a nonzero polynomial in $F[X]$ whose roots in an algebraic closure [[fld.choices.splitting]] are exactly the roots of $f$, all simple [[ring.multiple.simple]].
+
+  Decide whether this is possible over every field. Give a construction in characteristic zero, carry it out for $X^3-X^2$ over $\mathbb Q$, and test whether dividing by the greatest common divisor with the derivative [[ring.multiple.derivative]] works in positive characteristic.
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 46
+  last: 46
+references: []
+requires:
+- atom: fld.choices.splitting
+  capability: read
+  reason: Compare root sets after passing to one closure.
+- atom: ring.multiple.simple
+  capability: read
+  reason: Distinguish the set of roots from their orders.
+- atom: ring.multiple.derivative
+  capability: read
+  reason: Form the proposed second input to the gcd.
+exercises:
+- atom: ring.multiple.remove
+  capability: apply
+- atom: ring.multiple.false-formula.witness
+  capability: apply
+- atom: ring.multiple.false-existence.witness
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

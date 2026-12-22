@@ -1,0 +1,66 @@
+id: ring.multiple.characteristic-zero.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: The leading term in characteristic zero
+gist: The leading coefficient of the derivative cannot vanish in characteristic zero for a nonconstant
+  polynomial.
+body: |-
+  *The idea*
+
+  Only the highest term can contribute to the highest possible derivative term. A positive integer multiplier cannot kill that coefficient in characteristic zero.
+
+  *The argument*
+
+  *Step 1.* The derivative has a nonzero term. An irreducible $f$ has positive degree $n$ by [[ring.content.units]]. With $a_n\ne0$ its leading coefficient, [[ring.multiple.derivative]] gives
+  $$[X^{n-1}]f'=n a_n.$$
+  Here the brackets select the indicated coefficient. Since $0$ does not divide the positive integer $n$, [[ring.characteristic.divisibility]] gives $n\ne0$ in $F$, so this product is nonzero.
+
+  *Step 2.* Every root is simple. The derivative test for irreducibles [[ring.multiple.irreducible]] now gives separability. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 5
+  last: 5
+references: []
+requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Obtain positive degree from irreducibility.
+- atom: ring.multiple.derivative
+  capability: apply
+  reason: Select the coefficient just below the original degree.
+- atom: ring.characteristic.divisibility
+  capability: apply
+  reason: Show the integer multiplier survives.
+- atom: ring.multiple.irreducible
+  capability: apply
+  reason: Pass from a nonzero derivative to simple roots.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Leading coefficient
+  output: The derivative has a nonzero term.
+  after: []
+- id: s2
+  title: Conclude simplicity
+  output: Every root is simple.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/DerivativeTest.lean
+  declaration: Arche.Multiple.characteristicZero
+  scope: Uses coeff_derivative at natDegree minus one and characteristic-zero injectivity, then irreducibleTest.
+proves: ring.multiple.characteristic-zero
+hypotheses:
+- hypothesis: Irreducible polynomial over a field
+  used_in:
+  - s1
+  - s2
+- hypothesis: Characteristic zero
+  used_in:
+  - s1

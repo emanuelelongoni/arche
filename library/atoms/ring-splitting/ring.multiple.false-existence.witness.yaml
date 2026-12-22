@@ -1,0 +1,62 @@
+id: ring.multiple.false-existence.witness
+kind: witness
+cluster: ring-splitting
+status: draft
+title: A root that cannot be made simple
+gist: Every polynomial over $\mathbb F_2(t)$ vanishing at a square root of $t$ contains the entire quadratic
+  factor.
+body: |-
+  *The example*
+
+  Take $f=X^2-t$ over $K=\mathbb F_2(t)$, with $b^2=t$ in its algebraic closure. Keeping $b$ forces every candidate to contain the minimal polynomial, and that polynomial already supplies two copies of the linear factor.
+
+  *The argument*
+
+  *Step 1.* The minimal polynomial of $b$ is $f$. Indeed [[ring.multiple.double]] gives irreducibility, and $f$ is monic with $f(b)=0$, so [[fld.choices.binomial]] identifies the minimal polynomial.
+
+  *Step 2.* No nonzero candidate can have a simple root at $b$. For any $q\in K[X]$ vanishing at $b$, the quoted minimal-polynomial divisibility theorem gives $f\mid q$. To see why, division by $f$ leaves a remainder vanishing at $b$ of smaller degree, necessarily zero by [[fld.choices.generator]]. Thus in the closure
+  $$(X-b)^2=X^2-t\mid q.$$
+  For $q\ne0$ this gives multiplicity at least $2$ [[ring.multiple.simple]], contradicting simplicity. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 16
+  last: 16
+references: []
+requires:
+- atom: ring.multiple.double
+  capability: apply
+  reason: Obtain the irreducible quadratic with the double root.
+- atom: fld.choices.binomial
+  capability: apply
+  reason: Recognize the monic irreducible as minimal.
+- atom: fld.choices.generator
+  capability: read
+  reason: Exclude a lower-degree nonzero vanishing remainder.
+- atom: ring.multiple.simple
+  capability: apply
+  reason: Translate divisibility into a lower bound for multiplicity.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Minimal polynomial
+  output: The minimal polynomial of $b$ is $f$.
+  after: []
+- id: s2
+  title: Unavoidable repetition
+  output: No nonzero candidate can have a simple root at $b$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/SimpleRoots.lean
+  declaration: Arche.Multiple.obstruction
+  scope: RootChoices.repeated supplies b. squareMinimum, minpoly.dvd, map_dvd and doubleFactor force multiplicity
+    at least two for every nonzero candidate.
+refutes: ring.multiple.false-existence
+annotations:
+  quoted:
+  - minpoly.dvd gives divisibility by the minimal polynomial over an arbitrary base field.

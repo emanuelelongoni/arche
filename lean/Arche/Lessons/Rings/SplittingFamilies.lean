@@ -19,6 +19,11 @@ private theorem extract [DecidableEq R] (s : Multiset R) (u : R) :
       rw [eval_mul,eval_sub,eval_X,eval_C]
       exact mul_ne_zero (sub_ne_zero.mpr huv) e
 
+omit [IsDomain R] in
+theorem positive {p : R[X]} (hp : p ≠ 0) (a : R) :
+    0 < p.rootMultiplicity a ↔ p.eval a = 0 := by
+  rw [← Nat.succ_le_iff, le_rootMultiplicity_iff hp, pow_one, dvd_iff_isRoot, IsRoot]
+
 theorem determined (p : R[X]) (a : R) (ha : a ≠ 0) (s : Multiset R)
     (h : p = C a * (s.map fun z => X - C z).prod) : p.roots = s := by
   classical
@@ -41,15 +46,20 @@ theorem determined (p : R[X]) (a : R) (ha : a ≠ 0) (s : Multiset R)
 theorem eight :
     let p : (ZMod 8)[X] := X^2 - 1
     p = (X-C 1)*(X-C 7) ∧ p = (X-C 3)*(X-C 5) ∧
-    (1 : ZMod 8) ≠ 3 ∧ (1 : ZMod 8) ≠ 5 := by
+    (1 : ZMod 8) ≠ 3 ∧ (1 : ZMod 8) ≠ 5 ∧
+    ({1, 7} : Multiset (ZMod 8)) ≠ {3, 5} := by
   dsimp
   have aux (a b : ZMod 8) (hs : a+b=0) (hp : a*b = -1) :
       X^2 - 1 = (X-C a)*(X-C b) := by
     calc
       _ = X^2 - C (a+b)*X + C (a*b) := by simp [hs,hp]; ring
       _ = _ := by rw [map_add,map_mul]; ring
-  exact ⟨aux 1 7 (by decide) (by decide), aux 3 5 (by decide) (by decide),
-    by decide, by decide⟩
+  refine ⟨aux 1 7 (by decide) (by decide), aux 3 5 (by decide) (by decide),
+    by decide, by decide, ?_⟩
+  intro h
+  have hm := congrArg (Multiset.count (1 : ZMod 8)) h
+  simp [show (1 : ZMod 8) ≠ 3 by decide,
+    show (1 : ZMod 8) ≠ 5 by decide, show (1 : ZMod 8) ≠ 7 by decide] at hm
 
 variable {F E : Type*} [Field F] [Field E] [Algebra F E]
 

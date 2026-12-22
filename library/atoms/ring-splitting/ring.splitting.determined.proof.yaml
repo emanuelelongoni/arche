@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The factors labelled by $s$ contribute their full count. If $s$ occurs $k$ times in the splitting [[ring.splitting.linear]], commutativity lets us write
+  *Step 1.* The factors labelled by $s$ contribute their full count. Since $a\ne0$ and each monic factor is nonzero, their product $p$ is nonzero over the domain [[ring.forced.domain]]. If $s$ occurs $k$ times in the splitting [[ring.splitting.linear]], commutativity lets us write
   $$p=(X-s)^k q,\qquad q=a\prod_{r_j\ne s}(X-r_j).$$
   Thus the multiplicity in [[ring.splitting.roots]] is at least $k$.
 
-  *Step 2.* No further copy of $X-s$ divides the product after these $k$ copies are removed. Indeed $q(s)=a\prod_{r_j\ne s}(s-r_j)\ne0$ because every factor is nonzero in the domain [[ring.forced.domain]]. If $(X-s)^{k+1}$ divided $p$, cancellation of $(X-s)^k$ would give $q=(X-s)h$ and hence $q(s)=0$. Cancellation holds since nonzero polynomial products have additive degrees [[ring.content.polynomials]]. The multiplicity is therefore exactly $k$ for every $s$, which determines the multiset [[grp.order.multiset]]. $\blacksquare$
+  *Step 2.* No further copy of $X-s$ divides the product after these $k$ copies are removed. By the quoted product law for evaluation, $q(s)=a\prod_{r_j\ne s}(s-r_j)\ne0$ because every factor is nonzero in the domain [[ring.forced.domain]]. If $(X-s)^{k+1}$ divided $p$, cancellation of $(X-s)^k$ would give $q=(X-s)h$ and hence $q(s)=0$. Cancellation holds since nonzero polynomial products have additive degrees [[ring.content.polynomials]]. The multiplicity is therefore exactly $k$ for every $s$, which determines the multiset [[grp.order.multiset]]. $\blacksquare$
 source:
   path: library/evidence/splitting-fields.md
   original: true
@@ -68,7 +68,11 @@ hypotheses:
   - s2
 - hypothesis: The scalar is nonzero.
   used_in:
+  - s1
   - s2
 - hypothesis: The displayed product splits the polynomial.
   used_in:
   - s1
+annotations:
+  quoted:
+  - Evaluation at a point of a commutative ring preserves products, by Polynomial.eval_mul.

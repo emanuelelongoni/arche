@@ -5,7 +5,9 @@ status: draft
 body: A $\mathbb Q$-automorphism of a field here is a bijection to itself respecting the field operations
   and fixing all rationals [[fld.choices.embedding]]. Let $G=\operatorname{Aut}_{\mathbb Q}(E)$ be the
   group of these maps on the splitting field $E$ of $X^3-2$ [[fld.cube.setup]]. Read products rightmost
-  first in both $G$ and the symmetric group $S_3$ [[grp.permutations.symmetric-group]] on the three roots.
+  first in both $G$ and the symmetric group $S_3$ [[grp.permutations.symmetric-group]] on the labels $0,1,2$
+  of the three roots $x_j=\zeta^j a$ [[fld.cube.unity]]. Thus a permutation $p$ sends the root with label
+  $j$ to the one with label $p(j)$.
 source:
   path: library/sources/F.p147-150.cube.json
   part: maps
@@ -19,6 +21,9 @@ requires:
 - atom: grp.permutations.symmetric-group
   capability: read
   reason: Use composition on the three labels.
+- atom: fld.cube.unity
+  capability: read
+  reason: Recover the root numbered by each of the labels in the permutation action.
 references:
 - arche.cube.moves.answer
 title: Automorphisms of the pure cubic splitting field

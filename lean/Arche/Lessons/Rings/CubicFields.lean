@@ -13,7 +13,8 @@ theorem dSquare : d^2 = -3 := by
   ring
 
 theorem cubeField :
-    CubeRoutes.ζ = (-1+d)/2 ∧ CubeRoutes.E = adjoin ℚ {CubeRoutes.a,d} ∧
+    CubeRoutes.ζ = (-1+d)/2 ∧ CubeRoutes.E = adjoin ℚ {CubeRoutes.a,CubeRoutes.ζ} ∧
+    CubeRoutes.E = adjoin ℚ {CubeRoutes.a,d} ∧
     Minimal (splitsOver {RootChoices.cubic}) (adjoin ℚ {CubeRoutes.a,d}) := by
   have hz : CubeRoutes.ζ = (-1+d)/2 := by
     have e : CubeRoutes.ζ = exp (((Real.pi - Real.pi / 3 : ℝ) : ℂ) * I) := by
@@ -41,7 +42,7 @@ theorem cubeField :
       simp only [Set.insert_subset_iff, Set.singleton_subset_iff, SetLike.mem_coe]
       have hd : d = CubeRoutes.ζ + CubeRoutes.ζ + 1 := by rw [hz]; ring
       exact ⟨a,hd.symm ▸ add_mem (add_mem b b) (one_mem _)⟩
-  exact ⟨hz,he,single _ _ he⟩
+  exact ⟨hz,CubeRoutes.recover,he,single _ _ he⟩
 
 theorem unity :
     let b := (-1+d)/2

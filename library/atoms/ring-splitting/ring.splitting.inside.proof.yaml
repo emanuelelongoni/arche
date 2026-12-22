@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every member splits in a single algebraic closure. By the quoted existence theorem [[ring.splitting.closures]] choose $\overline F$. Including $F$ in $\overline F$ preserves each nonzero leading coefficient [[fld.choices.embedding]], so each polynomial remains nonconstant. Algebraic closedness [[fld.choices.splitting]] supplies all its linear factors there.
+  *Step 1.* Every member splits in a single algebraic closure. Fix any algebraic closure $\overline F$ of $F$. The quoted existence theorem [[ring.splitting.closures]] guarantees that such a choice is possible. Including $F$ in $\overline F$ preserves each nonzero leading coefficient [[fld.choices.embedding]], so each polynomial remains nonconstant. Algebraic closedness [[fld.choices.splitting]] supplies all its linear factors there.
 
-  *Step 2.* The roots generate the unique splitting field inside $\overline F$. Apply [[ring.splitting.least]] with $E=\overline F$. It uses the splitting of each member separately, so it applies to the whole family without any finiteness condition. This gives existence, and the same argument works inside any chosen closure. $\blacksquare$
+  *Step 2.* The roots generate the unique splitting field inside $\overline F$. Apply [[ring.splitting.least]] with $E=\overline F$. It uses the splitting of each member separately, so it applies to the whole family without any finiteness condition. This proves existence and uniqueness inside the chosen closure. For a finite family the quoted finite splitting theorem already supplies a common ambient extension, so [[ring.splitting.least]] gives existence without an algebraic closure. $\blacksquare$
 source:
   path: library/evidence/splitting-fields.md
   original: true
@@ -59,9 +59,13 @@ hypotheses:
 - hypothesis: The base is a field.
   used_in:
   - s1
+  - s2
 - hypothesis: Each family member is nonconstant.
   used_in:
   - s1
+  - s2
 annotations:
   quoted:
   - Existence of an algebraic closure for an arbitrary field.
+  - A finite family of polynomials over a field splits over a common extension. Only the alternative finite
+    argument uses this quotation.

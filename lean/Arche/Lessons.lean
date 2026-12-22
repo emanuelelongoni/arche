@@ -604,3 +604,17 @@ import Arche.Lessons.Modular.SelectionsPrime
 import Arche.Lessons.Primes.Bertrand
 import Arche.Lessons.Primes.CentralBinomial
 import Arche.Lessons.Primes.Legendre
+import Arche.Lessons.Operator.Chains
+import Arche.Lessons.Operator.Commutant
+import Arche.Lessons.Operator.Coprime
+import Arche.Lessons.Operator.Diagonal
+import Arche.Lessons.Operator.FiniteOrder
+import Arche.Lessons.Operator.Jordan
+import Arche.Lessons.Operator.JordanChevalley
+import Arche.Lessons.Operator.Simultaneous
+import Arche.Lessons.Operator.SquareRoot
+import Arche.Lessons.Spectral.Adjoint
+import Arche.Lessons.Spectral.Basis
+import Arche.Lessons.Spectral.Riesz
+import Arche.Lessons.Spectral.Schur
+import Arche.Lessons.Spectral.SelfAdjoint

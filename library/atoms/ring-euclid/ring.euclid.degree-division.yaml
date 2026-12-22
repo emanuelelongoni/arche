@@ -1,0 +1,27 @@
+id: ring.euclid.degree-division
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Strictly increasing functions of degree
+gist: Every strictly increasing relabelling of polynomial degrees over a field gives a Euclidean pair with unique
+  division.
+body: For a field $K$ of [[ring.witt.field]] and a strictly increasing $f:\mathbb N\to\mathbb N$, set $\delta(p)=f(\deg
+  p)$ for nonzero $p\in K[X]$ as in [[ring.content.polynomials]]. This gives a Euclidean pair in [[ring.euclid.norm]]
+  with unique division in [[ring.euclid.unique-division]].
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Make nonzero leading coefficients invertible.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Measure a nonzero polynomial by its largest exponent.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Require both the lower bound on multiples and division.
+- atom: ring.euclid.unique-division
+  capability: read
+  reason: Interpret uniqueness for the proposed degree scale.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []

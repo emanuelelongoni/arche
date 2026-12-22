@@ -1019,9 +1019,10 @@
         129
       ],
       "about": "The set of units with 0, and universal side divisors",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The set of units with 0, and universal side divisors"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side"
+      ]
     },
     {
       "ticket": 460,
@@ -1032,15 +1033,35 @@
         129
       ],
       "about": "Universal side divisors are irreducible, and associates of them are again such",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Universal side divisors are irreducible, and associates of them are again such",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-irreducible",
+        "ring.euclid.side-irreducible.proof",
+        "ring.euclid.side-associates",
+        "ring.euclid.side-associates.proof",
+        "ring.euclid.side-zero-divisors",
+        "ring.euclid.side-zero-divisors.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The definition is for commutative rings, but irreducibility needs a domain. In the integers modulo 6 the element 2 is a universal side divisor and 2 = 2·4 is a product of two nonunits."
+        "fault": "false",
+        "note": "The definition is for commutative rings, but irreducibility needs a domain. In the integers modulo 6 the element 2 is a universal side divisor and 2 = 2·4 is a product of two nonunits.",
+        "where": "claim",
+        "corrected": [
+          "ring.euclid.side-irreducible",
+          "ring.euclid.side-irreducible.proof",
+          "ring.euclid.side-associates",
+          "ring.euclid.side-associates.proof",
+          "ring.euclid.side-zero-divisors",
+          "ring.euclid.side-zero-divisors.witness"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.side-irreducible.proof",
+          "ring.euclid.side-associates.proof",
+          "ring.euclid.side-zero-divisors.witness"
+        ]
       }
     },
     {
@@ -1052,9 +1073,11 @@
         130
       ],
       "about": "The universal side divisors of the integers are ±2 and ±3",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The universal side divisors of the integers are ±2 and ±3"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-integers",
+        "ring.euclid.side-integers.proof"
+      ]
     },
     {
       "ticket": 460,
@@ -1065,9 +1088,11 @@
         130
       ],
       "about": "The universal side divisors of the polynomials over a field are those of degree 1",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The universal side divisors of the polynomials over a field are those of degree 1"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-linear",
+        "ring.euclid.side-linear.proof"
+      ]
     },
     {
       "ticket": 460,
@@ -1078,11 +1103,16 @@
         130
       ],
       "about": "Fields have no universal side divisors",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Fields have no universal side divisors",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-field",
+        "ring.euclid.side-field.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.side-field.proof"
+        ]
       }
     },
     {
@@ -1094,11 +1124,16 @@
         130
       ],
       "about": "Nonzero nonunits of least norm are universal side divisors",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Nonzero nonunits of least norm are universal side divisors",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-minimum",
+        "ring.euclid.side-minimum.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.side-minimum.proof"
+        ]
       }
     },
     {
@@ -1110,15 +1145,25 @@
         130
       ],
       "about": "A universal side divisor need not have least norm",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A universal side divisor need not have least norm",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-converse",
+        "ring.euclid.side-converse.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "This third part is printed with the label 2), as is the part before it."
+        "fault": "misprint",
+        "note": "This third part is printed with the label 2), as is the part before it.",
+        "where": "claim",
+        "corrected": [
+          "ring.euclid.side-converse",
+          "ring.euclid.side-converse.witness"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.side-converse.witness"
+        ]
       }
     },
     {
@@ -1130,9 +1175,12 @@
         131
       ],
       "about": "Remainders are unique exactly when quotients are",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Remainders are unique exactly when quotients are"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.unique-division",
+        "ring.euclid.matching",
+        "ring.euclid.matching.proof"
+      ]
     },
     {
       "ticket": 460,
@@ -1143,11 +1191,16 @@
         131
       ],
       "about": "Uniqueness holds exactly when the norm of a sum is at most the larger norm",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Uniqueness holds exactly when the norm of a sum is at most the larger norm",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.sum-bound",
+        "ring.euclid.sum-bound.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.sum-bound.proof"
+        ]
       }
     },
     {
@@ -1159,11 +1212,16 @@
         131
       ],
       "about": "Uniqueness makes the units together with 0 a field",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Uniqueness makes the units together with 0 a field",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.unit-field",
+        "ring.euclid.unit-field.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.unit-field.proof"
+        ]
       }
     },
     {
@@ -1175,15 +1233,28 @@
         132
       ],
       "about": "Uniqueness holds for fields and for polynomials over a field with an increasing function of the degree",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Uniqueness holds for fields and for polynomials over a field with an increasing function of the degree",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.field-division",
+        "ring.euclid.field-division.proof",
+        "ring.euclid.degree-division",
+        "ring.euclid.degree-division.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "In the argument before the theorem the first quotient in the difference has lost its index; it should be q₁ − q₂ up to sign."
+        "fault": "misprint",
+        "note": "In the argument before the theorem the first quotient in the difference has lost its index; it should be q₁ − q₂ up to sign.",
+        "where": "proof",
+        "corrected": [
+          "ring.euclid.degree-division.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.field-division.proof",
+          "ring.euclid.degree-division.proof"
+        ],
+        "note": "In a field both remainders vanish, hence the quotients agree. For polynomials write t−q for the difference of the indexed quotients and r−s for the corresponding remainder difference."
       }
     },
     {
@@ -1195,11 +1266,17 @@
         132
       ],
       "about": "A universal side divisor is an independent variable over the field of units with 0",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A universal side divisor is an independent variable over the field of units with 0",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-independent",
+        "ring.euclid.side-independent.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "different",
+        "atoms": [
+          "ring.euclid.side-independent.proof"
+        ],
+        "note": "Retain descent on degree, but deduce invertibility of z by the explicit inverse −q(z)c⁻¹ from the nonzero constant term c, in place of comparing δ(z) with δ(r₀)."
       }
     },
     {
@@ -1211,15 +1288,31 @@
         134
       ],
       "about": "Classification of the Euclidean pairs with unique quotients and remainders",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Classification of the Euclidean pairs with unique quotients and remainders",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.classification",
+        "ring.euclid.classification.proof",
+        "ring.euclid.side-expansion",
+        "ring.euclid.side-expansion.proof",
+        "ring.euclid.side-degree",
+        "ring.euclid.side-degree.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Misprints in the proof: in the second division step r₀ should be r₁, and at the end of the induction the norm of x^m should be that of z^m. The induction also uses the norm of the lower part, which may be 0 and then has no norm; that case is immediate."
+        "fault": "incomplete",
+        "note": "Misprints in the proof: in the second division step r₀ should be r₁, and at the end of the induction the norm of x^m should be that of z^m. The induction also uses the norm of the lower part, which may be 0 and then has no norm; that case is immediate. Repeated division writes δ(q₀) and δ(q₁) without first excluding a zero quotient. Stop with the constant remainder whenever a quotient vanishes.",
+        "where": "proof",
+        "corrected": [
+          "ring.euclid.side-expansion.proof",
+          "ring.euclid.side-degree.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.classification.proof",
+          "ring.euclid.side-expansion.proof",
+          "ring.euclid.side-degree.proof"
+        ]
       }
     },
     {
@@ -1627,20 +1720,32 @@
         145
       ],
       "about": "The expressions in the universal side divisor form a ring isomorphic to the polynomial ring",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The expressions in the universal side divisor form a ring isomorphic to the polynomial ring",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.rename",
+        "x.ring.euclid.rename.solution",
+        "ring.euclid.side-independent",
+        "ring.euclid.side-independent.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The exercise refers to Theorem 5.24; it belongs to Theorem 5.27."
+        "fault": "misprint",
+        "note": "The exercise refers to Theorem 5.24; it belongs to Theorem 5.27.",
+        "where": "claim",
+        "corrected": [
+          "x.ring.euclid.rename",
+          "x.ring.euclid.rename.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           145,
           145
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.euclid.rename.solution"
+        ]
       }
     },
     {

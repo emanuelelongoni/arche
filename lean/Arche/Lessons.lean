@@ -418,3 +418,6 @@ import Arche.Lessons.Rings.EuclideanSteps
 import Arche.Lessons.Rings.EuclideanTables
 import Arche.Lessons.Rings.TwoVariableIdeal
 import Arche.Lessons.Rings.FactorisationObstruction
+import Arche.Lessons.Rings.SideDivisors
+import Arche.Lessons.Rings.UniqueDivision
+import Arche.Lessons.Rings.DivisionClassification

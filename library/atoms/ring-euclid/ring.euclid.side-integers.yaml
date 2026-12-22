@@ -1,0 +1,15 @@
+id: ring.euclid.side-integers
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Universal side divisors of the integers
+gist: Exactly $\pm2$ and $\pm3$ allow only zero and units as the chosen integer remainders.
+body: For $a\in\mathbb Z$, the property in [[ring.euclid.side]] holds exactly when $|a|\in\{2,3\}$.
+requires:
+- atom: ring.euclid.side
+  capability: read
+  reason: The possible integer remainders are zero and the two units.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []

@@ -1,0 +1,95 @@
+id: ring.euclid.side-expansion.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Why the successive quotients get smaller
+gist: Subtracting a coefficient cannot increase the norm of a nonzero input, while removing the nonunit factor strictly
+  lowers it.
+body: |-
+  *The idea*
+
+  A division by $z$ with remainder in the coefficient field produces the constant term we need. The quotient is still an element of $R$. To repeat the argument safely we must show that a nonzero quotient has smaller norm than the original element.
+
+  *The argument*
+
+  *Step 1.* Each $a$ admits a representation $a=qz+r$ with $r\in K$. For $a=0$, take $q=r=0$, so the zero polynomial suffices. For $a\ne0$, use [[ring.euclid.side]] and identify the allowed remainders with [[ring.euclid.unit-field]]. If $q=0$, the expansion is constant and no norm of zero is needed.
+
+  *Step 2.* For $q\ne0$ we have $\delta(q)<\delta(a)$. Since $z$ is a nonzero nonunit, $qz\ne0$ and $q$ properly divides $qz$. Indeed $q=qzt$ would imply $q(1-zt)=0$ and hence $zt=1$ by [[ring.forced.domain]]. By the quoted strict divisor law, $\delta(q)<\delta(qz)$. For $r=0$, $qz=a$. Otherwise $-r$ is a unit with minimum norm by the quoted unit norm law. The bound of [[ring.euclid.sum-bound]] gives
+    $$\delta(qz)=\delta(a-r)\le\max\{\delta(a),\delta(-r)\}=\delta(a).$$
+    In either case the quotient is strictly smaller.
+
+  *Step 3.* Every input has a finite polynomial expansion. Induct on the natural number $\delta(a)$ for nonzero $a$. The constant cases are settled. Otherwise the smaller quotient has the form $p(z)$, so $a=p(z)z+r$ is the value of $Xp(X)+r$ by the polynomial operations [[ring.content.polynomials]]. The descent cannot continue indefinitely in the natural numbers. $\blacksquare$
+requires:
+- atom: ring.euclid.side
+  capability: apply
+  reason: Choose a remainder in the coefficient set.
+- atom: ring.euclid.unit-field
+  capability: apply
+  reason: Regard each remainder as a scalar.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude divisibility in the reverse direction.
+- atom: ring.euclid.sum-bound
+  capability: apply
+  reason: Bound the norm after subtracting a nonzero coefficient.
+- atom: tech.induct-along-a-well-ordering
+  capability: apply
+  reason: Apply the induction hypothesis to the nonzero quotient of smaller norm.
+- atom: ring.content.polynomials
+  reason: Form a polynomial by raising the exponents in the quotient expansion and adjoining the constant remainder.
+  capability: apply
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.side-expansion
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One coefficient
+  output: Each $a$ admits a representation $a=qz+r$ with $r\in K$.
+- id: s2
+  title: Strict descent
+  output: For $q\ne0$ we have $\delta(q)<\delta(a)$.
+  after:
+  - s1
+- id: s3
+  title: Reassemble the coefficients
+  output: Every input has a finite polynomial expansion.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The side divisor is a nonzero nonunit and allows coefficient remainders.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The norm gives a Euclidean pair.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Division is unique in the pair.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Nonzero elements have natural number norms.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/DivisionClassification.lean
+  declaration: Arche.Division.expand
+  scope: Induct on the norm of the dividend, splitting off zero, and use strict for the nonzero quotient.
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Apply the induction hypothesis to the nonzero quotient of smaller norm.
+  span:
+  - s2
+  - s3
+annotations:
+  quoted:
+  - A nonzero proper divisor has strictly smaller norm in a Euclidean pair. The identity has minimum norm, attained
+    by every unit.

@@ -1,6 +1,6 @@
 # A trellis for topology
 
-**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory and nobody has reviewed it, and the owner has ruled on none of it.** What it says about the library was found by searching the atoms.
+**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory, and the owner has ruled on none of it.** GPT-6.3 Astra gave every bridge and turn a first read on 22 December, and its corrections are made. That read was briefed by the writer, so it is not the independent review, which is still owed. What it says about the library was found by searching the atoms.
 
 ## The shape
 
@@ -106,9 +106,9 @@ It teaches one to study a space by what can be cut out of it.
 
 **By maps in against maps out.** Probe a space by mapping spheres into it, or by mapping it into a fixed target. The Sierpiński space, now in the trunk, moves next to cohomology. Open subsets of $X$ correspond to maps from $X$ to the Sierpiński space. For a CW complex $X$, an abelian group $G$ and $n \geq 1$, elements of $H^n(X; G)$ correspond to homotopy classes of maps from $X$ to the Eilenberg–MacLane space $K(G, n)$.
 
-**By inside against outside.** Knots move next to duality. If $K$ is a compact, locally contractible, nonempty, proper subset of $S^n$, then $\tilde H_i(S^n \setminus K) \cong \tilde H^{n-i-1}(K)$ (Alexander duality). So every tame knot has a complement with the homology of a circle. Homology cannot see knotting; the knot group must be used.
+**By inside against outside.** Knots move next to duality. If $K$ is a compact, locally contractible, nonempty, proper subset of $S^n$, then $\tilde H_i(S^n \setminus K) \cong \tilde H^{n-i-1}(K)$ (Alexander duality). So every tame knot has a complement with the homology of a circle. Ordinary homology of the complement cannot distinguish knots, and the knot group often can.
 
-**By local against global.** Partitions of unity, van Kampen's theorem and cohomology meet. De Rham's theorem shows the turn: closed forms modulo exact forms, on a smooth manifold, compute its real cohomology. Every closed form is locally exact, so all that is measured is the failure to agree globally.
+**By local against global.** Partitions of unity, van Kampen's theorem and cohomology meet. De Rham's theorem shows the turn: closed forms modulo exact forms, on a smooth manifold, compute its real cohomology. In positive degrees every closed form is locally exact, so cohomology measures the obstruction to a global primitive.
 
 ## Bridges
 
@@ -117,7 +117,7 @@ It teaches one to study a space by what can be cut out of it.
 | Which spaces lie evenly over a given one? | group-theory | What does a group look like through its action on the cosets of a subgroup? | dictionary | For $X$ connected, locally path connected and semilocally simply connected, coverings of $X$ are equivalent to sets with an action of $\pi_1(X)$, and connected coverings to transitive actions. |
 | Which spaces lie evenly over a given one? | fields-and-galois | Why is every finite group the group of an extension of $\mathbb{C}(t)$? | dual | For a compact connected Riemann surface $X$, connected finite branched coverings of $X$ correspond, with arrows reversed, to finite extensions of its field of meromorphic functions. |
 | Which spaces lie evenly over a given one? | group-theory | Why is every subgroup of a free group free? | same proof | A covering of a graph is a graph, and the fundamental group of a connected graph is free; the library's proof by a free action on a tree is this one seen from the universal covering. |
-| How do the loops of the pieces determine the loops of the whole? | category-theory | From which few constructions do all limits come? | is a case of | For two open sets covering $X$, the fundamental groupoid of $X$ is the pushout of those of the pieces over that of the overlap. |
+| How do the loops of the pieces determine the loops of the whole? | category-theory | How are objects glued along a common part? | uses | For two open sets covering $X$, the fundamental groupoid of $X$ is the pushout of those of the pieces over that of the overlap. |
 | What does the space around a knot know about the knot? | group-theory | Homomorphisms onto $S_3$ | same theorem | Nontrivial colourings of a knot diagram in three colours correspond to homomorphisms of the knot group onto $S_3$ that send meridians to transpositions. |
 | What is left of distance when only the open sets are kept? | category-theory | Is an object anything more than the arrows into it? | is a case of | The functor sending a space to its set of open subsets is represented by the Sierpiński space. |
 | What does compactness let one do? | logic-and-set-theory | What does the finiteness of proofs force on infinite structures? | is a case of | Truth assignments form the compact space $\{0,1\}^P$, and each formula defines a closed subset, so finite satisfiability gives satisfiability. |
@@ -126,7 +126,7 @@ It teaches one to study a space by what can be cut out of it.
 | When is a question about a space answered by maps into one fixed space? | group-theory | What does a choice of representatives leave behind when it is not a homomorphism? | same theorem | For trivial coefficients $A$, $H^n(G; A) \cong H^n(K(G,1); A)$, so central extensions of $G$ by $A$ are classified by $H^2$ of a space. |
 | What does an alternating sum know about a space? | geometry | What does the total curvature know? | same theorem | Gauss–Bonnet: on a closed Riemannian surface the integral of the curvature is $2\pi\chi$. |
 | What does an alternating sum know about a space? | combinatorics | How can a sum over an order be undone? | same theorem | Philip Hall: for $x < y$ in a finite poset, $\mu(x, y)$ is the reduced Euler characteristic of the order complex of the open interval. |
-| How twisted can a family of vector spaces be? | ring-theory | When is a projective module free, and what counts the difference? | dictionary | Serre–Swan: over a compact Hausdorff $X$, real vector bundles are equivalent to finitely generated projective modules over $C(X, \mathbb{R})$. |
+| How twisted can a family of vector spaces be? | ring-theory | When is a projective module free, and what does $K_0$ see of the difference? | dictionary | Serre–Swan: over a compact Hausdorff $X$, real vector bundles are equivalent to finitely generated projective modules over $C(X, \mathbb{R})$. |
 
 **False friends.** "Eckmann–Hilton duality" between homotopy and cohomology is a guide to guessing, not a theorem that turns one proof into the other. The Eckmann–Hilton *argument*, which the library has, is something else. Prime knots and prime numbers both give unique factorisation, but the proofs share nothing.
 

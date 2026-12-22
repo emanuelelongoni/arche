@@ -1,12 +1,12 @@
 # A wheel for geometry
 
-**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory and nobody has reviewed it, and the owner has ruled on none of it.** What it says about the library was found by searching the atoms.
+**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory, and the owner has ruled on none of it.** GPT-6.3 Astra gave every bridge and turn a first read on 22 December, and its corrections are made. That read was briefed by the writer, so it is not the independent review, which is still owed. What it says about the library was found by searching the atoms.
 
 ## The shape
 
 A geometer looks for what does not depend on how a thing was described. One changes coordinates, bends, projects or degenerates a space, and asks what stays: a distance, a curvature, a number of intersections. Much of the day goes into finding the right space and computing an example.
 
-One idea arranges the field. **The oldest geometries look the same at every point, because a group moves any point to any other. The rest of geometry comes from giving that up, in different ways.** Space may curve. Area may be kept and length forgotten. A space may be cut out by polynomials, or be the hull of some points, or keep nothing but a distance.
+One idea arranges the field. **The oldest geometries look the same at every point, because a group moves any point to any other. The other geometries change the structure that is preserved, or let it vary from point to point.** Space may curve. Area may be kept and length forgotten. A space may be cut out by polynomials, or be the hull of some points, or keep nothing but a distance.
 
 So geometry is not a tree: its kinds do not grow from one another, and each touches its neighbours. I would draw a wheel. The **hub** holds the geometries governed by a group. Five **spokes** leave it. The **rim** joins each spoke to the next by a theorem, and the wheel closes.
 
@@ -52,7 +52,7 @@ It teaches one to work in coordinates and to trust only what does not depend on 
 It teaches one to see how much rigidity a single extra structure brings.
 
 - What is left when only areas are measured? (Symplectic geometry.) **Nothing**: alternating forms occur only over finite fields, in group theory
-- Why does a symmetry carry a conserved quantity? **Nothing**
+- When does a continuous symmetry give a conserved quantity? **Nothing**
 - What does one complex coordinate force on a surface? (Riemann surfaces.) **Nothing**
 - What happens when length, area and complex numbers agree? (Kähler geometry.) **Nothing**
 
@@ -100,7 +100,7 @@ Five theorems close the wheel. For a long time Archē could only quote them.
 
 - *1 to 2.* On a compact Kähler manifold the complex cohomology splits into types: $H^k(X, \mathbb{C}) = \bigoplus_{p+q=k} H^{p,q}(X)$ (Hodge).
 - *2 to 3.* Every closed complex analytic subset of complex projective space is cut out by polynomials (Chow).
-- *3 to 4.* For generic Laurent polynomials in $n$ variables with given Newton polytopes, the number of common zeros in $(\mathbb{C}^*)^n$ is the mixed volume of the polytopes, normalised so that $n$ copies of $P$ give $n!\operatorname{vol}(P)$ (Bernstein–Kushnirenko).
+- *3 to 4.* For $n$ generic Laurent polynomials in $n$ variables with given Newton polytopes, the number of common zeros in $(\mathbb{C}^*)^n$ is the mixed volume of the polytopes, normalised so that $n$ copies of $P$ give $n!\operatorname{vol}(P)$ (Bernstein–Kushnirenko).
 - *4 to 5.* The boundary of a convex body in space, with the distance measured along it, has nonnegative curvature in the sense of comparison triangles (Alexandrov).
 - *5 to 1.* A complete, simply connected Riemannian manifold satisfies the comparison inequality CAT(0) exactly when its sectional curvatures are at most $0$ (Cartan, Hadamard, Alexandrov).
 
@@ -108,7 +108,7 @@ Five theorems close the wheel. For a long time Archē could only quote them.
 
 **From spaces to groups.** Start from the group, as Klein proposed. Separate geometries become subgroups of one another: over the reals, Euclidean motions sit inside affine maps, and affine maps inside projective ones. The turn is real because curvature leads back to it. A complete, simply connected Riemannian manifold of constant curvature and dimension at least two is, after scaling, a sphere, a Euclidean space or a hyperbolic space (Killing–Hopf).
 
-**From points to hyperplanes.** Projective geometry, polytopes and algebraic curves meet. The hyperplanes of a projective space form a projective space, and incidence is kept. For a polytope with the origin in its interior, the polar polytope has the same faces in the opposite order, and the polar of the polar is the first. Over an algebraically closed field of characteristic zero, the dual of the dual of an irreducible projective variety is the variety itself.
+**From points to hyperplanes.** Projective geometry, polytopes and algebraic curves meet. The hyperplanes of a projective space form a projective space, and incidence is kept. For a polytope with the origin in its interior, the polar polytope has the same faces in the opposite order, and the polar of the polar is the first. Over an algebraically closed field of characteristic zero, every proper irreducible subvariety of projective space is the dual of its dual.
 
 **By the sign of curvature.** One division into three returns in many places: triangle groups with $1/l + 1/m + 1/n$ greater than, equal to or less than $1$; surfaces; algebraic curves. Uniformisation shows why: every simply connected Riemann surface is the sphere, the plane or the disc. A compact one of genus $0$, $1$ or at least $2$ is covered by these in turn.
 
@@ -127,7 +127,7 @@ Five theorems close the wheel. For a long time Archē could only quote them.
 | What space do all the lines form? | linear-algebra | What does elimination decide? | same proof | Matrices in reduced echelon form with given pivots make one Schubert cell, so the cells also count subspaces over $\mathbb{F}_q$. |
 | When can one solid be cut up and made into another? | other-algebra | Tensor products | uses | Dehn's invariant, the sum of length $\otimes$ dihedral angle in $\mathbb{R} \otimes_{\mathbb{Z}} \mathbb{R}/\pi\mathbb{Z}$, separates a cube from a regular tetrahedron of equal volume. |
 | Which shape encloses the most? | analysis | How much does control of the derivative say about the function? | same theorem | In $\mathbb{R}^n$, $n \geq 2$, the isoperimetric inequality is equivalent to the sharp bound of $\lVert f \rVert_{n/(n-1)}$ by $\lVert \nabla f \rVert_1$. |
-| Why does a symmetry carry a conserved quantity? | physics | What stays constant while everything moves? | same theorem | A function is constant along the flow of $H$ exactly when $H$ is constant along the flow of that function, since both say $\{f, H\} = 0$. |
+| When does a continuous symmetry give a conserved quantity? | physics | What stays constant while everything moves? | same theorem | A function is constant along the flow of $H$ exactly when $H$ is constant along the flow of that function, since both say $\{f, H\} = 0$. |
 
 **False friends.** Bézout's identity in ring theory and Bézout's theorem on curves share a name, and neither is the other in disguise. The symplectic forms on extraspecial $p$-groups are honest linear algebra, but the condition that makes symplectic *geometry*, that the form be closed, has no counterpart there.
 

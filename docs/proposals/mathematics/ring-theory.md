@@ -1,6 +1,6 @@
 # A forked tree for ring theory
 
-**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory and nobody has reviewed it. The owner has ruled on none of it, except that the first four inquiries of the trunk are already planned in [the ring theory maps](../../vision/maps/ring-theory.md).** What it says about the library was found by searching the atoms.
+**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory. The owner has ruled on none of it, except that the first four inquiries of the trunk are already planned in [the ring theory maps](../../vision/maps/ring-theory.md).** GPT-6.3 Astra gave every bridge and turn a first read on 22 December, and its corrections are made. That read was briefed by the writer, so it is not the independent review, which is still owed. What it says about the library was found by searching the atoms.
 
 ## The shape
 
@@ -91,11 +91,11 @@ It teaches one to turn a classification of modules into linear algebra on a diag
 
 ### Crown: measuring by resolutions
 
-It teaches one to measure how far a module is from being free, and is where the two forks meet.
+It teaches one to measure how far a module is from being projective, and is where the two forks meet.
 
-- How far is a module from being free? (Projective dimension.) **Some**: projective modules and the first lift
+- How far is a module from being projective? (Projective dimension.) **Some**: projective modules and the first lift
 - In how many ways can one module sit on top of another? (Ext.) **Some**: only for groups
-- When is a projective module free, and what counts the difference? (The group $K_0$.) **Nothing**
+- When is a projective module free, and what does $K_0$ see of the difference? (The group $K_0$.) **Nothing**
 - When does a ring have a duality with itself? (Frobenius and Gorenstein rings.) **Nothing**
 
 ## Turning it
@@ -148,7 +148,7 @@ The decided order stands: the spine of **splitting** comes first. The list below
 5. **When does a system of polynomial equations have a solution?** It gives branch 1 its first great theorem. Missing: integral elements; Noether normalisation; a proof of the hard inclusion.
 6. **When is every ideal a product of primes?** It repays the promise of "factorisation". Missing: discrete valuation rings; invertible ideals; the equivalent definitions; integral closure in a finite separable extension.
 7. **How many equations does it take to cut a space down to a point?** Missing: lying over and going up; dimension; the height theorem; the dimension of polynomial rings.
-8. **How far is a module from being free?** It begins the crown. Missing: comparison of resolutions in all degrees; Ext; global dimension; Hilbert's syzygy theorem.
+8. **How far is a module from being projective?** It begins the crown. Missing: comparison of resolutions in all degrees; Ext; global dimension; Hilbert's syzygy theorem.
 9. **What can a drawing of arrows say about an algebra?** It opens branch 5 with finite linear algebra. Missing: representations of quivers; path algebras; reflection functors; Gabriel's theorem.
 
 Little here is out of reach of proof. I would only quote Drozd's theorem that a finite-dimensional algebra over an algebraically closed field is either tame or wild, and the Brauer groups of number fields.

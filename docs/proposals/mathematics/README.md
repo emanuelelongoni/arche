@@ -1,6 +1,6 @@
 # The atlas
 
-**Status: 22 December 2026. A proposal by Opus 5.6, written from memory and from what the library holds. No other model has checked the mathematics yet, and the owner has ruled on none of it, beyond saying of the first file, on group theory, that it is a good way to propose.**
+**Status: 22 December 2026. A proposal by Opus 5.6, written from memory and from what the library holds. GPT-6.3 Astra gave every bridge and turn a first read on 22 December, and its corrections are made. That read was briefed by the writer, so it is not the independent review, which is still owed. The owner has ruled on none of it, beyond saying of the first file, on group theory, that it is a good way to propose.**
 
 Each file here says how one field might grow: its shape, its inquiries as questions, how it can be turned, what joins it to other fields, and what to write first. This page joins them, and then says in what order to build.
 
@@ -54,7 +54,7 @@ This part is made from the bridge tables of the files by `python3 tools/atlas.py
 | analysis | 38 | 0 | 0 | 5 | 33 | 20 | topology (5), probability (3), ring theory (2) |
 | number theory | 11 | 0 | 1 | 2 | 8 | 11 | geometry (3), fields and galois (2), logic and set theory (2) |
 | combinatorics | 12 | 0 | 1 | 3 | 8 | 8 | group theory (3), linear algebra (2), topology (1) |
-| probability | 12 | 0 | 0 | 2 | 10 | 9 | analysis (3), linear algebra (2), group theory (1) |
+| probability | 13 | 0 | 0 | 2 | 11 | 9 | analysis (3), linear algebra (2), group theory (1) |
 | dynamics | 12 | 0 | 0 | 0 | 12 | 9 | group theory (2), geometry (2), linear algebra (2) |
 | computation | 12 | 0 | 1 | 4 | 7 | 9 | group theory (3), category theory (1), fields and galois (1) |
 | physics | 12 | 0 | 0 | 2 | 10 | 9 | linear algebra (3), analysis (2), category theory (1) |
@@ -74,17 +74,17 @@ This part is made from the bridge tables of the files by `python3 tools/atlas.py
 | When are two operators the same up to a change of basis? | linear algebra | Some | group theory, other algebra, ring theory |
 | What does it cost to choose? | logic and set theory | Enough | analysis, group theory, ring theory |
 | What does a loop remember after it is deformed? | topology | Some | analysis, fields and galois, linear algebra |
+| Which division rings have a given centre? | fields and galois | Some | group theory, other algebra |
 | Which equations can be solved by radicals? | fields and galois | Some | group theory, linear algebra |
 | What space do all the lines form? | geometry | Some | group theory, linear algebra |
 | What is left when a group has been taken apart as far as it will go? | group theory | Enough | fields and galois, other algebra |
 | When does a linear action fall into pieces? | group theory | Enough | other algebra, ring theory |
-| Of which pure waves is a function made? | analysis | Some | group theory, probability |
 | Is an object anything more than the arrows into it? | category theory | Enough | group theory, topology |
 | What does an adjunction look like when there is at most one arrow each way? | category theory | Enough | fields and galois, logic and set theory |
 | When can functions themselves be an object? | category theory | Enough | computation, logic and set theory |
 | How can a message survive errors? | computation | Enough | fields and galois, probability |
 
-**The kinds of bridge.** uses: 58, is a case of: 24, same proof: 12, same theorem: 22, dual: 6, dictionary: 33.
+**The kinds of bridge.** uses: 60, is a case of: 23, same proof: 11, same theorem: 22, dual: 6, dictionary: 33.
 
 <!-- end -->
 

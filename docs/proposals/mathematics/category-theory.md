@@ -1,6 +1,6 @@
 # A turntable for category theory
 
-**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory and unreviewed, and the owner has ruled on none of it.** What it says about the library was found by searching the atoms.
+**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory, and the owner has ruled on none of it.** GPT-6.3 Astra gave every bridge and turn a first read on 22 December, and its corrections are made. That read was briefed by the writer, so it is not the independent review, which is still owed. What it says about the library was found by searching the atoms.
 
 ## The shape
 
@@ -121,11 +121,11 @@ Where the kind is "is a case of", the matter in the other field is a case of the
 | Can a group be made of something other than elements? | topology | Why do higher loops commute? | uses | The functor $\pi_1$ preserves products, so it sends a topological group, based at its identity, to a group internal to groups, and by Eckmann–Hilton such a group is abelian. |
 | Which categories are categories of algebras? | topology | What does compactness let one do? | is a case of | By Manes's theorem compact Hausdorff spaces are exactly the algebras for the ultrafilter monad on sets, the operation being to take the limit of an ultrafilter. |
 | What is the best way to extend a functor beyond where it was defined? | group-theory | How do the representations of a subgroup produce those of the group? | is a case of | Left Kan extension along the inclusion of a subgroup is induction and right Kan extension is coinduction, and the two agree when the index is finite. |
-| What recovers the exactness that a functor loses? | group-theory | What does a choice of representatives leave behind when it is not a homomorphism? | uses | Group cohomology is the sequence of right derived functors of taking invariants, and its second term classifies the extensions with a given action on the kernel. |
-| When do local pieces determine something global? | geometry | Cohomology of sheaves on a space | uses | Taking global sections is left exact, and its right derived functors measure the failure of local sections to lift globally. |
+| What recovers the exactness that a functor loses? | group-theory | What does a choice of representatives leave behind when it is not a homomorphism? | uses | Group cohomology is the sequence of right derived functors of taking invariants, and its second term classifies the extensions with a given abelian kernel and a given action on it. |
+| When do local pieces determine something global? | geometry | Cohomology of sheaves on a space | uses | Taking global sections is left exact, and the first right derived functor receives the obstruction to lifting a global section that lifts locally. |
 | Which limits commute with which colimits? | ring-theory | What does a single point know about its surroundings? | uses | A localised module over a commutative ring is a filtered colimit of copies of the module, and filtered colimits of modules are exact. |
 | Can a group be recovered from its representations? | group-theory | Finite groups | dictionary | A finite group is the group of tensor-compatible automorphisms of the functor that sends a finite-dimensional representation to its vector space. |
-| What if the arrows form a space, a complex or a number? | analysis | Metric spaces | is a case of | A metric space is a category enriched in $[0, \infty]$ with addition as tensor, the triangle inequality being composition. |
+| What if the arrows form a space, a complex or a number? | analysis | Metric spaces | is a case of | A metric space is a category enriched in $[0, \infty]$, ordered by $\geq$, with addition as tensor, the triangle inequality being composition. |
 | When can functions themselves be an object? | computation | What does a program prove? | dictionary | Simply typed lambda theories with products correspond to cartesian closed categories, abstraction being transposition. |
 | What does it mean for an object to have a dual? | physics | Two-dimensional topological field theories | dictionary | Symmetric monoidal functors from oriented two-dimensional cobordisms to vector spaces are equivalent to commutative Frobenius algebras. |
 

@@ -1,12 +1,12 @@
 # A grove for logic and set theory
 
-**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory and unreviewed, and the owner has ruled on none of it.** What it says about the library was found by searching the atoms.
+**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory, and the owner has ruled on none of it.** GPT-6.3 Astra gave every bridge and turn a first read on 22 December, and its corrections are made. That read was briefed by the writer, so it is not the independent review, which is still owed. What it says about the library was found by searching the atoms.
 
 ## The shape
 
 A logician builds structures in which a sentence holds or fails, finds what can be defined or computed with given means, and measures which assumptions a theorem needs. The one idea is that a language and the worlds it describes determine each other only in part, and that the gap can be studied.
 
-One tree is not natural here. The five parts share their first few results and then become separate professions. I propose a **grove**: a short common trunk, five stems from the same root, and crowns that touch again higher up. Beside it stands a **measuring rod**, the ladder of strength, on which any theorem can be marked. It runs from weak systems of arithmetic, through full arithmetic and the usual axioms of set theory (ZFC), to large cardinals.
+One tree is not natural here. The five parts share their first few results and then become separate professions. I propose a **grove**: a short common trunk, five stems from the same root, and crowns that touch again higher up. Beside it stands a **measuring rod**, the ladder of strength, on which many familiar theorems can be compared. It runs from weak systems of arithmetic, through full arithmetic and the usual axioms of set theory (ZFC), to large cardinals.
 
 The working mathematician needs the trunk, and a little of each stem. For every stem I say what that is, and what the specialist does beyond it.
 
@@ -94,13 +94,13 @@ It teaches one to read "there exists" as "here is one". The working mathematicia
 
 ## Turning it
 
-**From theories to spaces.** Fix a language. Sentences move next to open sets, theories next to closed sets, and complete theories become points. This is Stone duality, applied to the Boolean algebra of sentences up to provable equivalence. The turn is real because the compactness theorem of logic says precisely that this space is compact.
+**From theories to spaces.** Fix a language. Sentences become the sets that are both open and closed, theories become closed sets, and complete consistent theories become points. This is Stone duality, applied to the Boolean algebra of sentences up to provable equivalence. The turn is real because the compactness theorem of logic says precisely that this space is compact.
 
 **By strength.** Forget the subject of a theorem and ask which axioms are equivalent to it over a weak base. Over the weak system RCA$_0$ of second-order arithmetic, "every countable commutative ring with $1 \neq 0$ has a prime ideal" is equivalent to weak König's lemma, and so is the completeness theorem for countable languages. For maximal ideals one needs arithmetical comprehension, which is strictly stronger. Over ZF the same split returns one storey up, for all nonzero commutative rings: prime ideals amount to the Boolean prime ideal theorem, and maximal ideals to the full axiom of choice.
 
-**By the complexity of a definition.** Arrange sets by the quantifiers needed to define them. Computability and topology then show the same ladder. Post's theorem makes it exact for sets of natural numbers: a set can be defined with $n+1$ alternating quantifiers over a computable relation, beginning with either kind, exactly when it is computable from the $n$-th jump of the empty set. For sets of reals, Suslin's theorem says that a set which is both analytic and coanalytic is Borel.
+**By the complexity of a definition.** Arrange sets by the quantifiers needed to define them. Computability and topology then show the same ladder. Post's theorem makes it exact for sets of natural numbers: a set has definitions with $n+1$ alternating quantifiers over computable relations, one beginning with each kind, exactly when it is computable from the $n$-th jump of the empty set. For sets of reals, Suslin's theorem says that a set which is both analytic and coanalytic is Borel.
 
-**By changing the universe.** Ask what stays true in another model of set theory. Arithmetic moves to one side and the continuum hypothesis to the other. A useful theorem follows from Gödel's $L$, which has the same natural numbers: an arithmetical sentence proved in ZF with choice and the generalised continuum hypothesis can be proved in ZF alone.
+**By changing the universe.** Ask what stays true in an inner model or a forcing extension, where the natural numbers are the same. Arithmetic is absolute there, and the continuum hypothesis need not be. A useful theorem follows from Gödel's $L$, which has the same natural numbers: an arithmetical sentence proved in ZF with choice and the generalised continuum hypothesis can be proved in ZF alone.
 
 ## Bridges
 
@@ -153,7 +153,7 @@ Forcing should be the first large undertaking after these. Its proof is within r
 ## What I am unsure of
 
 1. **Whether this is one field.** Set theory might deserve a tree of its own. I kept them together because the trunk and the ladder are shared.
-2. **Whether the ladder is really a ladder.** Natural theories have so far lined up by consistency strength, but artificial ones do not. The rod is an observation, not a theorem.
+2. **Whether the ladder is really a ladder.** Many familiar theories line up by consistency strength, but incomparable examples exist, and how far the pattern reaches is disputed. The rod is an observation, not a theorem.
 3. **What our proof rules mean here.** A Lean certificate for "ZFC does not prove the continuum hypothesis" is a theorem about a formalised ZFC, assumed consistent, inside Lean. The reader must be told which theory speaks about which.
 4. **Where basic set theory belongs.** Functions, equivalence relations and countability might be roots under all the trees, with only the difficult part kept here.
 5. **Whether computability belongs here or with computation.** I left efficient computation to the other field, but the two share their first inquiry.

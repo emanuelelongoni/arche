@@ -4,7 +4,7 @@
 
 ## The arithmetic
 
-The atlas has 460 inquiries. At about eight readings each that is some 3,700 readings, and it looks out of reach. It is not, if growth is by a factor and each step is good:
+The atlas has 461 inquiries. At about eight readings each that is some 3,700 readings, and it looks out of reach. It is not, if growth is by a factor and each step is good:
 
 | Iteration | Readings | Inquiries touched | What is new about the work |
 |---|---:|---:|---|
@@ -14,7 +14,7 @@ The atlas has 460 inquiries. At about eight readings each that is some 3,700 rea
 | 3 | 90 | 14 | New branches, with atoms written for them; the owner samples and no longer reads everything |
 | 4 | 300 | 40 | The first bubbles (level 3) |
 | 5 | 1,000 | 130 | The first whole trees |
-| 6 | 3,700 | 460 | The atlas as it is drawn today |
+| 6 | 3,700 | 461 | The atlas as it is drawn today |
 
 Six successes. The numbers are readings finished in that iteration's form, old ones converted included. They are there to show that quality at each step matters more than speed, since a fault that survives an iteration is multiplied by the next.
 

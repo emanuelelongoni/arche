@@ -1,6 +1,6 @@
 # Fields and Galois theory
 
-**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory and nobody has reviewed it. The owner has ruled on none of it.** What it says about the library was found by searching the atoms. Levels and marks are those of [the group theory proposal](group-theory.md).
+**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory. The owner has ruled on none of it.** GPT-6.3 Astra gave every bridge and turn a first read on 22 December, and its corrections are made. That read was briefed by the writer, so it is not the independent review, which is still owed. What it says about the library was found by searching the atoms. Levels and marks are those of [the group theory proposal](group-theory.md).
 
 ## The shape
 
@@ -55,7 +55,7 @@ It teaches one to compute with a single automorphism, and to assemble an infinit
 - Which finite fields are there, and how do they sit inside one another? **Enough**
 - What do the orbits of Frobenius count? (Irreducible polynomials, finite division rings.) **Some**
 - What does an infinite extension know that its finite parts do not? (The Krull topology.) **Enough**, for unions of finite fields
-- Why must a polynomial in many variables have a zero? (Chevalley–Warning, Tsen, $C_1$ fields.) **Nothing**
+- Over which fields must a form in more variables than its degree have a nontrivial zero? (Chevalley–Warning, Tsen, $C_1$ fields.) **Nothing**
 
 ### Branch 4. Free parameters
 
@@ -109,7 +109,7 @@ It teaches one to treat "the same over a larger field" as a cocycle.
 
 **Sort by base field.** Let the first question be "which field?", and each branch supplies one line about it. For a finite field, the absolute Galois group is $\widehat{\mathbb{Z}}$ and the Brauer group is zero. For $\mathbb{R}$ they are $C_2$ and $\mathbb{Z}/2$. For $\mathbb{C}((t))$ they are $\widehat{\mathbb{Z}}$ and zero. So a finite field and $\mathbb{C}((t))$ come to stand together, as two fields with one topological generator. The turn is real by the theorem of Artin and Schreier: if an algebraically closed field has finite degree greater than one over a subfield $F$, that degree is 2 and $F$ is real closed. So the order of an absolute Galois group, when finite, already says whether the field is like $\mathbb{R}$.
 
-**Replace fields by sets with an action.** Finite products of finite separable extensions of $F$ correspond, with arrows reversed, to finite sets with a continuous action of the absolute Galois group. Adjoining a root becomes choosing a point. If $L_1$ and $L_2$ inside a finite Galois extension with group $G$ are the fixed fields of $H$ and $K$, then $L_1 \otimes_F L_2$ is a product of fields with one factor for each double coset in $H\backslash G/K$. The library's reading on counting double cosets is then a statement about fields.
+**Replace fields by sets with an action.** Finite products of finite separable extensions of $F$ correspond, with arrows reversed, to finite sets with a continuous action of the absolute Galois group. Adjoining a separable root gives the orbit of that root, and choosing a point of it chooses an embedding. If $L_1$ and $L_2$ inside a finite Galois extension with group $G$ are the fixed fields of $H$ and $K$, then $L_1 \otimes_F L_2$ is a product of fields with one factor for each double coset in $H\backslash G/K$. The library's reading on counting double cosets is then a statement about fields.
 
 **Local against global.** Look at one equation over all completions of $\mathbb{Q}$. Orders and $p$-adic sizes now stand side by side, so branches 5 and 6 become one. The theorem of Hasse and Minkowski makes the turn real: a quadratic form over $\mathbb{Q}$ has a nontrivial zero if and only if it has one over $\mathbb{R}$ and over every $\mathbb{Q}_p$. Cubic forms show its limit: Selmer's $3x^3+4y^3+5z^3=0$ has nontrivial zeros at every place and none over $\mathbb{Q}$.
 
@@ -120,10 +120,10 @@ It teaches one to treat "the same over a larger field" as a cocycle.
 | What does a field look like as a set on which a group acts? | group-theory | What does a group look like through its action on the cosets of a subgroup? | dictionary | Finite étale $F$-algebras are anti-equivalent to finite sets with a continuous action of the absolute Galois group, and fields correspond to transitive actions. |
 | How do the fields in between match the subgroups? | category-theory | What does an adjunction look like when there is at most one arrow each way? | is a case of | Fixing fields and fixing groups form a Galois connection for every extension; Galois theory finds its closed elements. |
 | Which equations can be solved by radicals? | group-theory | What is left when a group has been taken apart as far as it will go? | dictionary | In characteristic 0, a polynomial is solvable by radicals if and only if its Galois group is soluble. |
-| What does a field that contains the roots of unity know about its $n$th roots? | group-theory | What do its maps to the circle know about an abelian group? | uses | For a finite abelian extension whose group has exponent dividing $n$, the Kummer pairing makes the group dual to a finite subgroup of $K^\times/(K^\times)^n$. |
+| What does a field that contains the roots of unity know about its $n$th roots? | group-theory | What do its maps to the circle know about an abelian group? | uses | If $K$ contains a primitive $n$th root of unity, the Kummer pairing makes the group of a finite abelian extension of exponent dividing $n$ dual to a finite subgroup of $K^\times/(K^\times)^n$. |
 | What can be said about an element of norm one? | group-theory | What does a choice of representatives leave behind when it is not a homomorphism? | uses | For a cyclic extension with generator $\sigma$, $H^1(G,L^\times)=0$ says that every element of norm one is $a/\sigma(a)$. |
 | Which division rings have a given centre? | group-theory | What does a choice of representatives leave behind when it is not a homomorphism? | uses | For $L/K$ finite Galois, the classes of central simple algebras split by $L$ form $H^2(\mathrm{Gal}(L/K),L^\times)$, through crossed products. |
-| What do the orbits of Frobenius count? | group-theory | Why is something counted the same number of times over every point? | uses | The class equation of the unit group of a finite division ring forces the ring to be commutative (Wedderburn). |
+| Which division rings have a given centre? | group-theory | Why is something counted the same number of times over every point? | uses | The class equation of the unit group of a finite division ring forces the ring to be commutative (Wedderburn). |
 | Which finite fields are there? | computation | How can a message survive errors? | uses | A nonzero polynomial of degree below $k$ has fewer than $k$ roots, which gives Reed–Solomon codes minimum distance $n-k+1$. |
 | How many free parameters does a field have? | linear-algebra | Why do all bases have the same size? | same proof | Steinitz's exchange argument needs only a finitary closure operator with the exchange property, that is, a matroid. |
 | Why is every finite group the group of an extension of $\mathbb{C}(t)$? | topology | What does a loop remember after it is deformed? | dictionary | By Riemann's existence theorem, finite extensions of $\mathbb{C}(t)$ are connected finite branched covers of the sphere, and the sphere without $r+1$ points has a free fundamental group of rank $r$. |

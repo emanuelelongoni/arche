@@ -1,6 +1,6 @@
 # A river for analysis
 
-**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory and nobody has reviewed it, and the owner has ruled on none of it.** What it says about the library was found by searching the atoms.
+**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory, and the owner has ruled on none of it.** GPT-6.3 Astra gave every bridge and turn a first read on 22 December, and its corrections are made. That read was briefed by the writer, so it is not the independent review, which is still owed. What it says about the library was found by searching the atoms.
 
 ## The shape
 
@@ -8,7 +8,7 @@ An analyst wants something that cannot be written down: the solution of an equat
 
 The arrangement follows from that one idea: **approximate, bound uniformly, pass to the limit.** What changes from one part of analysis to another is what is approximated, and in which sense the limit is taken.
 
-A tree would mislead, because the parts of analysis separate and then meet again. I would draw a river. Its **source** is the theory of limits. The **main stream** is calculus and measure. It divides into three **channels**: functions of a complex variable, frequencies, and functions regarded as points of a space. The channels run together again in the **delta**, where the equations are. The Laplace operator $\Delta$ shows why. In the plane, the real functions with $\Delta u = 0$ are locally the real parts of holomorphic functions. On the whole space, $-\Delta u = f$ is solved by dividing by $|\xi|^2$ on the side of frequencies. On a bounded region it is solved by a projection in a Hilbert space.
+A tree would mislead, because the parts of analysis separate and then meet again. I would draw a river. Its **source** is the theory of limits. The **main stream** is calculus and measure. It divides into three **channels**: functions of a complex variable, frequencies, and functions regarded as points of a space. The channels run together again in the **delta**, where the equations are. The Laplace operator $\Delta$ shows why. In the plane, the real functions with $\Delta u = 0$ are locally the real parts of holomorphic functions. On the whole space, away from frequency zero, solving $-\Delta u = f$ becomes division by $|\xi|^2$. On a bounded region it is solved by a projection in a Hilbert space.
 
 ## The river
 
@@ -46,7 +46,7 @@ It teaches one to replace a function by a simpler one near a point, and to measu
 
 It teaches how much follows from a single strong hypothesis, and how to compute by moving a path.
 
-- Why is one complex derivative as good as infinitely many? (Cauchy's theorem.) **Nothing**
+- Why does one complex derivative on an open set give all the others? (Cauchy's theorem.) **Nothing**
 - What does an integral round a loop pick up? (Residues.) **Nothing**
 - How far can a function be continued beyond its power series? **Nothing**: power series are only formal
 - When can one region be carried onto another without changing angles? (The Riemann mapping theorem.) **Nothing**
@@ -98,13 +98,13 @@ It teaches one to prove that something exists before knowing what it looks like,
 
 ## Turning it
 
-**From functions to what tests them.** A function need not be known by its values. It is enough to know its integral against every test function. Measures, distributions and weak limits now stand in one place, which is the dual of a space of functions. The turn is real by a theorem of Riesz and Markov: for a compact Hausdorff space $K$, the continuous linear functionals on the real continuous functions on $K$ are exactly the integrals against finite regular signed Borel measures. So measure theory can be reached from functional analysis as well as the other way round.
+**From functions to what tests them.** A function need not be known by its values. A locally integrable function is determined almost everywhere by its integrals against test functions. Measures, distributions and weak limits now stand in one place, which is the dual of a space of functions. The turn is real by a theorem of Riesz and Markov: for a compact Hausdorff space $K$, the continuous linear functionals on the real continuous functions on $K$ are exactly the integrals against finite regular signed Borel measures. So measure theory can be reached from functional analysis as well as the other way round.
 
 **From position to frequency.** The Fourier transform exchanges translation with multiplication by a wave, and differentiation with multiplication by a coordinate. Smoothness on one side becomes decay on the other, so Sobolev spaces move next to Fourier series, and equations with constant coefficients move next to algebra. The turn loses nothing: a function $f$ in $L^2(\mathbb{R}^n)$ has all weak derivatives up to order $k$ in $L^2$ exactly when $(1+|\xi|)^k \hat f(\xi)$ is in $L^2$.
 
 **From solving to minimising.** Many equations say that something is as small as it can be. The Dirichlet problem moves next to the projection onto a subspace. For a bounded open set $\Omega \subset \mathbb{R}^n$ and $f \in L^2(\Omega)$, a function $u \in H^1_0(\Omega)$ is a weak solution of $-\Delta u = f$ exactly when it minimises $\tfrac12 \int |\nabla u|^2 - \int fu$ over $H^1_0(\Omega)$. There is exactly one such $u$. Not every equation has such a form.
 
-**By change of scale.** Stretch the variable and see which inequalities can survive. For $1 \le p < n$, a bound $\lVert f \rVert_q \le C \lVert \nabla f \rVert_p$ for all smooth $f$ of compact support in $\mathbb{R}^n$ can hold only for $q = np/(n-p)$. This is found by scaling alone, and Sobolev's theorem says that for this $q$ the bound is true. Seen this way, Sobolev's inequality, the restriction problem and the blow-up of solutions belong together, since in each the exponent that scaling leaves unchanged marks the border.
+**By change of scale.** Stretch the variable and see which inequalities can survive. For $1 \le p < n$, a bound $\lVert f \rVert_q \le C \lVert \nabla f \rVert_p$ for all smooth $f$ of compact support in $\mathbb{R}^n$ can hold only for $q = np/(n-p)$. This is found by scaling alone, and Sobolev's theorem says that for this $q$ the bound is true. Seen this way, Sobolev's inequality, the restriction problem and the blow-up of solutions belong together, since in each scaling finds the critical exponents and suggests where the difficult estimates lie.
 
 ## Bridges
 
@@ -112,14 +112,14 @@ It teaches one to prove that something exists before knowing what it looks like,
 |---|---|---|---|---|
 | Of which pure waves is a function made? | group-theory | What do its maps to the circle know about an abelian group? | same theorem | The characters of a compact abelian group form an orthonormal basis of its square-integrable functions; finite groups and the circle are two cases. |
 | How does Newton's method find a root? | ring-theory | What can be solved in power series that could not be solved before? | same proof | Hensel's lemma for a simple root is Newton's iteration, with convergence measured by powers of an ideal in a complete ring. |
-| Are there enough continuous linear measurements? | linear-algebra | When does a system of linear inequalities have a solution? | same proof | Farkas's lemma separates a point from a finitely generated cone, which is closed and convex; the separation theorem does this for any closed convex set in a normed space. |
-| Which operators on a Hilbert space have enough eigenvectors? | linear-algebra | Which operators have perpendicular eigenvectors? | is a case of | A compact self-adjoint operator on a Hilbert space has an orthonormal basis of eigenvectors; the finite-dimensional theorem there is a case of this one. |
+| Are there enough continuous linear measurements? | linear-algebra | When does a system of linear inequalities have a solution? | is a case of | Farkas's lemma separates a point from a finitely generated cone, which is closed and convex; the separation theorem does this for any closed convex set in a normed space. |
+| Which operators on a Hilbert space have enough eigenvectors? | linear-algebra | Which operators have perpendicular eigenvectors? | is a case of | A compact normal operator on a complex Hilbert space has an orthonormal basis of eigenvectors; the finite-dimensional theorem there is a case of this one. |
 | What does completeness force on a family of operators? | topology | What does completeness force to exist? | uses | By Baire's theorem, a family of bounded operators on a Banach space that is bounded at each point is bounded in norm. |
 | What can be known about an operator by counting solutions? | topology | What does a loop remember after it is deformed? | same theorem | The Toeplitz operator of a continuous nowhere zero function on the circle is Fredholm, and its index is minus the winding number of the function. |
 | What can be known about an operator by counting solutions? | topology | How twisted can a family of vector spaces be? | dictionary | Atiyah and Jänich: for compact Hausdorff $X$, homotopy classes of maps from $X$ to the Fredholm operators on a separable infinite-dimensional complex Hilbert space correspond to elements of $K^0(X)$. |
 | When does an algebra of operators come from a space? | ring-theory | What shape do the prime ideals of a ring make? | dictionary | For compact Hausdorff $X$ the points of $X$ are the maximal ideals of $C(X)$, and every commutative unital $C^*$-algebra is $C(X)$ for such an $X$ (Gelfand). |
 | What does the boundary know about the inside? | topology | What can integrals of differential forms detect? | uses | By Stokes's theorem the integral of a closed form over a cycle does not change when a boundary or an exact form is added. |
-| What happens to the solutions on a walk round a singular point? | topology | Which spaces lie evenly over a given one? | dictionary | On a connected open subset of $\mathbb{C}$, local solutions of a linear holomorphic equation continue along paths, and give a representation of the fundamental group. |
+| What happens to the solutions on a walk round a singular point? | topology | Which spaces lie evenly over a given one? | uses | Away from singularities, germs of solutions of a linear holomorphic equation form a covering space, whose path lifting gives the monodromy representation. |
 | How much does control of the derivative say about the function? | geometry | Which shape encloses the most? | same theorem | In $\mathbb{R}^n$, $n \ge 2$, the isoperimetric inequality is equivalent to the sharp bound of $\lVert f \rVert_{n/(n-1)}$ by $\lVert \nabla f \rVert_1$. |
 | When does a law of change fix the future? | geometry | What is a straight path, and when is it shortest? | uses | A geodesic solves an ordinary differential equation of second order, so a point and a velocity determine it. |
 | What can be measured, and what cannot? | logic-and-set-theory | What does it cost to choose? | uses | The axiom of choice gives one number from each coset of $\mathbb{Q}$ in $\mathbb{R}$, taken in $[0,1]$, and the set of these numbers is not Lebesgue measurable (Vitali). |
@@ -155,7 +155,7 @@ My marks rest on word searches for some eighty terms of analysis and its neighbo
 5. **When does a law of change fix the future?** The first reward, and dynamics and geometry wait for it. Missing: the theorem of Picard and Lindelöf; Gronwall's inequality; dependence on the initial value; an equation with more than one solution.
 6. **When may a limit pass through an integral?** It needs the inquiry on measure beside it. Missing: Lebesgue measure, the integral, monotone and dominated convergence, completeness of $L^p$, Fubini's theorem. Probability waits for this one.
 7. **What does completeness force on a family of operators?** Baire's theorem is ready. Missing: bounded operators; the principle of uniform boundedness; the open mapping theorem; a continuous function whose Fourier series diverges at a point.
-8. **Why is one complex derivative as good as infinitely many?** It opens the first channel. Missing: path integrals, Cauchy's theorem and formula, Liouville's theorem. The library could then prove that $\mathbb{C}$ is algebraically closed, which its algebra now quotes.
+8. **Why does one complex derivative on an open set give all the others?** It opens the first channel. Missing: path integrals, Cauchy's theorem and formula, Liouville's theorem. The library could then prove that $\mathbb{C}$ is algebraically closed, which its algebra now quotes.
 9. **Which operators on a Hilbert space have enough eigenvectors?** Missing: the projection theorem in a Hilbert space; compact operators; the theorem itself.
 10. **What can it mean to solve an equation without differentiating?** It opens the delta. Missing: weak derivatives, $H^1_0$, Poincaré's inequality, the Dirichlet problem.
 

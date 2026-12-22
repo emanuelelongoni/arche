@@ -1,6 +1,6 @@
 # Other parts of algebra
 
-**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory and nobody has reviewed it. The owner has ruled on none of it.** What it says about the library was found by searching the atoms. Levels and marks are those of [the group theory proposal](group-theory.md). Representations of finite groups are [branch 5 there](group-theory.md#branch-5-groups-made-linear) and are not repeated here.
+**Status: 22 December 2026. A proposal, drafted by an Opus 5.6 subagent. The mathematics is from memory. The owner has ruled on none of it.** GPT-6.3 Astra gave every bridge and turn a first read on 22 December, and its corrections are made. That read was briefed by the writer, so it is not the independent review, which is still owed. What it says about the library was found by searching the atoms. Levels and marks are those of [the group theory proposal](group-theory.md). Representations of finite groups are [branch 5 there](group-theory.md#branch-5-groups-made-linear) and are not repeated here.
 
 ## The shape
 
@@ -40,7 +40,7 @@ It teaches one to replace a curved group by a linear object, and to read that ob
 - Why are there so few simple Lie algebras? (Root systems and Dynkin diagrams.) **Nothing**
 - What labels the representations of a simple Lie algebra? (Highest weights, the characters of Weyl, category $\mathcal{O}$.) **Nothing**
 - How do matrices and permutations determine each other on tensors? (Schur–Weyl duality.) **Nothing**
-- What survives when the diagram is no longer finite? (Kac–Moody algebras.) **Nothing**
+- What survives when the diagram is no longer of finite type? (Kac–Moody algebras.) **Nothing**
 
 *Beyond finite groups*
 - What replaces averaging when the group is infinite? (Compact groups, Weyl's unitary trick, reductive groups.) **Nothing**
@@ -91,11 +91,11 @@ It teaches one to prove a theorem once for groups, rings, modules and lattices, 
 
 **Follow the diagram.** Take the Dynkin diagrams $A_n$, $D_n$, $E_6$, $E_7$, $E_8$ as the centre and turn the wheel around them. Simple Lie algebras, quivers with finitely many indecomposables, reflection groups and the finite subgroups of $SU(2)$ come together. Gabriel's theorem shows that this is more than a resemblance. Over an algebraically closed field, a connected quiver has finitely many indecomposable representations up to isomorphism exactly when its underlying graph is one of these. Their dimension vectors are then the positive roots of the matching Lie algebra.
 
-**Exchange symmetric and exterior.** Koszul duality swaps generators with relations, and commuting variables with anticommuting ones. For a finite-dimensional space $V$ over a field $k$, the algebra $\mathrm{Ext}^*_{S(V)}(k,k)$ is the exterior algebra on $V^*$. For the exterior algebra $\Lambda(V)$, the same construction gives the symmetric algebra on $V^*$. An algebra with resolutions of length at most $\dim V$ is exchanged with one where a resolution may never end. Bernstein, Gelfand and Gelfand made this an equivalence of bounded derived categories of finitely generated graded modules.
+**Exchange symmetric and exterior.** Koszul duality dualises the generators and takes the orthogonal complement of the quadratic relations, so commuting variables turn into anticommuting ones. For a finite-dimensional space $V$ over a field $k$, the algebra $\mathrm{Ext}^*_{S(V)}(k,k)$ is the exterior algebra on $V^*$. For the exterior algebra $\Lambda(V)$, the same construction gives the symmetric algebra on $V^*$. An algebra with resolutions of length at most $\dim V$ is exchanged with one where a resolution may never end. Derived Koszul duality relates the categories of graded modules on the two sides, and the correspondence of Bernstein, Gelfand and Gelfand relates graded exterior modules, modulo projectives, to complexes of coherent sheaves on projective space.
 
 **Forget the algebra and keep its modules.** Two rings that look different then become the same ring. Morita's theorem says when: $R$ and $S$ have equivalent categories of modules exactly when one is, up to taking the opposite ring, the endomorphism ring of a finitely generated projective generator over the other. So $R$ and $M_n(R)$ coincide. If one keeps only the derived category, algebra meets geometry: Beilinson's theorem identifies the bounded derived category of coherent sheaves on $\mathbb{P}^1$ with that of finite-dimensional representations of the quiver with two vertices and two parallel arrows.
 
-**Let $q$ vary.** The enveloping algebra of a simple complex Lie algebra belongs to a family with a parameter $q$. When $q$ is not a root of unity, the finite-dimensional representations (of type 1) are semisimple and have the same characters as at $q=1$. When $q$ is a root of unity, semisimplicity fails, and the theory comes to stand beside representations in characteristic $p$.
+**Let $q$ vary.** The enveloping algebra of a simple complex Lie algebra belongs to a family with a parameter $q$. When $q$ is not a root of unity, the finite-dimensional representations (of type 1) are semisimple and have the same characters as at $q=1$. At suitable roots of unity other than $1$, semisimplicity fails, and the theory comes to stand beside representations in characteristic $p$.
 
 ## Bridges
 
@@ -112,13 +112,13 @@ It teaches one to prove a theorem once for groups, rings, modules and lattices, 
 | Why does $\mathfrak{sl}_2$ control so much? | geometry | What happens when length, area and complex numbers agree? | uses | By the hard Lefschetz theorem, $\mathfrak{sl}_2$ acts on the complex cohomology of a smooth complex projective variety. |
 | How do matrices and permutations determine each other on tensors? | group-theory | What do the representations of the symmetric groups count? | dual | On $(\mathbb{C}^n)^{\otimes d}$ the algebras generated by $GL_n(\mathbb{C})$ and by $S_d$ are each other's commutants. |
 | When do finitely many pictures describe every module? | linear-algebra | When are two operators the same up to a change of basis? | dictionary | Representations of the quiver with one vertex and one loop are single operators up to change of basis, and over an algebraically closed field Jordan's theorem lists them. |
-| What happens when position and differentiation do not commute? | physics | Why can position and momentum not both be sharp? | uses | The relation $[\partial,x]=1$ has no nonzero finite-dimensional representation in characteristic 0, because a commutator has trace zero. |
-| What algebra does a quadratic form generate? | geometry | Why does a rotation have two square roots? | uses | Inside the Clifford algebra of a positive definite form lies the spin group, a double cover of $SO(n)$. |
+| What happens when position and differentiation do not commute? | physics | Why can position and momentum not both be sharp? | uses | The relation $[Q,P]=i\hbar$ gives $\Delta Q\,\Delta P\ge\hbar/2$ by the Cauchy–Schwarz inequality, on a common domain. |
+| What algebra does a quadratic form generate? | geometry | Why does a rotation have two lifts to the spin group? | uses | Inside the Clifford algebra of a positive definite form lies the spin group, a double cover of $SO(n)$. |
 | How does a solution of the Yang–Baxter equation tie a knot? | topology | What does a polynomial attached to a knot detect? | uses | The solution from the two-dimensional representation of quantum $\mathfrak{sl}_2$ represents the braid groups, and a suitable trace gives the Jones polynomial. |
 | What does the determinant miss? | topology | When are two manifolds the same, and does smoothness matter? | uses | The obstruction in the s-cobordism theorem lies in a quotient of $K_1(\mathbb{Z}[\pi])$, the Whitehead group. |
 | What can be proved from the lattice of substructures alone? | group-theory | What is left when a group has been taken apart as far as it will go? | same theorem | In a modular lattice of finite length all maximal chains have the same length; for the lattice of normal subgroups this says that chief series have equal length. |
 | When is a lattice a lattice of sets? | topology | What does a space know when all its connected pieces are points? | dual | Stone duality is an anti-equivalence between Boolean algebras and compact, totally disconnected Hausdorff spaces. |
-| Can the operations that preserve a problem decide how hard it is? | computation | What separates easy problems from hard ones? | uses | For a finite template, constraint satisfaction is polynomial if a weak near-unanimity operation preserves it and NP-complete otherwise (Bulatov, Zhuk; quoted). |
+| Can the operations that preserve a problem decide how hard it is? | computation | What separates easy problems from hard ones? | uses | For a finite template, constraint satisfaction is polynomial if its core admits a weak near-unanimity polymorphism and NP-complete otherwise (Bulatov, Zhuk; quoted). |
 
 **A false friend.** A quantum group is not a group. It is a Hopf algebra that behaves like the functions on a group, or like its enveloping algebra.
 

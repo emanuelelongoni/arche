@@ -150,7 +150,6 @@ Each row is one small obligation. It closes every unit it names.
 | #457 [Remark, remainders not unique](chapter-5.md#R.n5.remainders-not-unique) (ch. 5) | proof | none |
 | #459 [Example 5.15](chapter-5.md#R.e5.15) (ch. 5) | proof | none |
 | #458 [Remark, euclidean algorithm](chapter-5.md#R.n5.euclidean-algorithm) (ch. 5) | proof | none |
-| #460 [Result 5.26](chapter-5.md#R.t5.26) (ch. 5) | proof | [`ring.euclid.field-division.proof`](../../atoms/ring-euclid/ring.euclid.field-division.proof.yaml) (proof, Lean), [`ring.euclid.degree-division.proof`](../../atoms/ring-euclid/ring.euclid.degree-division.proof.yaml) (proof, Lean) |
 | #461 [Remark, relationships](chapter-5.md#R.n5.relationships) (ch. 5) | proof | none |
 | #462 [Result 5.42](chapter-5.md#R.t5.42) (ch. 5) | proof | none |
 | #455 [Exercise 5.4](chapter-5.md#R.x5.4) (ch. 5) | answer | none |

@@ -4,25 +4,35 @@ cluster: zero-divisors
 status: draft
 proves: ring.divisors.matrices
 body: |-
-  *Idea.* Two matrices are equal when they agree in every position $(i, j)$. Addition works in each position separately. Multiplication mixes positions, so its laws have to be read off from the sums. The one that needs an argument is associativity.
+  *The idea*
 
-  Let $A = (a_{ij})$, $B = (b_{ij})$ and $C = (c_{ij})$ be in $M_n(\mathbb{R})$.
+  Two matrices are equal when they agree in every position $(i, j)$. Addition works in each position separately. Multiplication mixes positions, so its laws have to be read off from the sums. The one that needs an argument is associativity.
 
-  *Step 1: addition.* In position $(i, j)$ the laws of addition are laws for the real numbers $a_{ij}$, $b_{ij}$, $c_{ij}$. So addition is associative and commutative, the zero matrix is neutral, and $(-a_{ij})$ is the negative of $A$.
+  *The argument*
 
-  *Step 2: associativity of the product.* The entry of $(A B) C$ in position $(i, j)$ is
+  Let $A = (a_{ij})$, $B = (b_{ij})$ and $C = (c_{ij})$ be in $M_n(R)$.
+
+  *Step 1.* The matrices form an abelian group under addition. In position $(i, j)$ the laws of addition are laws for the entries $a_{ij}$, $b_{ij}$, $c_{ij}$. So addition is associative and commutative, the zero matrix is neutral, and $(-a_{ij})$ is the negative of $A$.
+
+  *Step 2.* Both products $(AB)C$ and $A(BC)$ have the same entries. The entry of $(A B) C$ in position $(i, j)$ is
   $$\sum_{l=1}^{n} \Big( \sum_{k=1}^{n} a_{ik} b_{kl} \Big) c_{lj} = \sum_{l=1}^{n} \sum_{k=1}^{n} a_{ik} b_{kl} c_{lj} .$$
   Both sums are finite, so they may be exchanged. This gives
   $$\sum_{k=1}^{n} \sum_{l=1}^{n} a_{ik} b_{kl} c_{lj} = \sum_{k=1}^{n} a_{ik} \Big( \sum_{l=1}^{n} b_{kl} c_{lj} \Big) ,$$
-  which is the entry of $A (B C)$ in the same position. Here we used that real numbers multiply associatively and distribute over finite sums.
+  which is the entry of $A (B C)$ in the same position. Here we used that entries of $R$ multiply associatively and distribute over finite sums.
 
-  *Step 3: the identity.* In $(I A)_{ij} = \sum_k I_{ik} a_{kj}$ only the term $k = i$ can be nonzero, and it equals $a_{ij}$. In $(A I)_{ij} = \sum_k a_{ik} I_{kj}$ only the term $k = j$ can be nonzero, and it equals $a_{ij}$. So $I A = A = A I$.
+  *Step 3.* The diagonal matrix $I$ acts as an identity on both sides. In $(I A)_{ij} = \sum_k I_{ik} a_{kj}$ only the term $k = i$ can be nonzero, and it equals $a_{ij}$. In $(A I)_{ij} = \sum_k a_{ik} I_{kj}$ only the term $k = j$ can be nonzero, and it equals $a_{ij}$. So $I A = A = A I$.
 
-  *Step 4: distributivity.* In position $(i, j)$,
+  *Step 4.* Both distributive laws hold, so $M_n(R)$ is a ring. In position $(i, j)$,
   $$\sum_{k} a_{ik} (b_{kj} + c_{kj}) = \sum_{k} a_{ik} b_{kj} + \sum_{k} a_{ik} c_{kj} ,$$
-  so $A (B + C) = A B + A C$. The same computation with the sum in the left factor gives $(B + C) A = B A + C A$. Both have to be checked, because multiplication need not be commutative. $\blacksquare$
+  so $A (B + C) = A B + A C$. The same computation with the sum in the left factor gives $(B + C) A = B A + C A$. Both have to be checked, because multiplication need not be commutative. Together with the additive, associative and identity laws this gives a ring [[ring.divisors.ring]].
 
-  *Where the hypotheses enter.* The matrices are square of one fixed size $n$, so the sum and the product of any two of them are defined and lie in $M_n(\mathbb{R})$. From $\mathbb{R}$ we used only the ring laws. Commutativity of multiplication in $\mathbb{R}$ was not used.
+  *Step 5.* For $n\ge2$ and $1\ne0$ this ring is noncommutative. Write $E_{ij}$ for the matrix whose only nonzero entry is $1$ in position $(i,j)$. A term in a product can survive only when the column index of the first $1$ matches the row index of the second. Thus
+  $$E_{11}E_{12}=E_{12},\qquad E_{12}E_{11}=0.$$
+  The entries in position $(1,2)$ are $1$ and $0$, so the products differ. In particular this works over every field [[ring.witt.field]]. $\blacksquare$
+
+  *Remarks*
+
+  The matrices are square of one fixed size $n$, so the sum and the product of any two of them are defined and lie in $M_n(R)$. From $R$ we used only the ring laws. Commutativity of multiplication in $R$ was not used.
 source:
   path: library/evidence/zero-divisors.md
 references:
@@ -30,21 +40,67 @@ references:
 requires:
 - atom: ring.divisors.ring
   capability: apply
-  reason: Steps 1 to 4 verify the laws in this definition one by one, with distributivity on both sides.
+  reason: Assemble the laws obtained from finite sums.
+- atom: ring.witt.field
+  capability: read
+  reason: Use the distinct field identities in the two products.
 steps:
 - id: additive
+  title: Entrywise addition
   output: The matrices form an abelian group under addition.
+  after: []
 - id: associative
-  output: Exchanging the two finite sums shows that (AB)C and A(BC) have the same entries.
+  title: Exchange the sums
+  output: Both products $(AB)C$ and $A(BC)$ have the same entries.
+  after: []
 - id: identity
-  output: IA = A = AI.
+  title: Diagonal entries
+  output: The diagonal matrix $I$ acts as an identity on both sides.
+  after: []
 - id: distributive
-  output: Multiplication distributes over addition on both sides.
+  title: Expand the sums
+  output: Both distributive laws hold, so $M_n(R)$ is a ring.
+  after:
+  - additive
+  - associative
+  - identity
+- id: order
+  title: Distinguish two products
+  output: For $n\ge2$ and $1\ne0$ this ring is noncommutative.
+  after:
+  - distributive
 lean:
-  path: lean/Arche/Lessons/Rings/FirstExamples.lean
-  declaration: Arche.Lessons.Rings.FirstExamples.matrices
-  scope: >-
-    For n ≥ 1, the entry formulas of the statement and the ring laws checked one by one
-    (structure RingLaws). matrixLaws holds the argument for entries in any ring and any n, with
-    the exchange of the two finite sums as the step for associativity. No ring instance on
-    matrices is used.
+  path: lean/Arche/Lessons/Rings/FunctionExamples.lean
+  declaration: Arche.FunctionExamples.matricesOver
+  scope: Uses FirstExamples.matrixLaws for the entrywise verification and Matrix.single products for the unequal
+    pair over any nonzero ring.
+title: Multiplication by rows and columns
+gist: Exchanging two finite sums proves associativity, while two single entries detect noncommutativity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+hypotheses:
+- hypothesis: $R$ is a ring with identity.
+  used_in:
+  - additive
+  - associative
+  - identity
+  - distributive
+  - order
+- hypothesis: The matrices are square of the same finite size.
+  used_in:
+  - additive
+  - associative
+  - identity
+  - distributive
+  - order
+- hypothesis: For the last assertion $n\ge2$ and $1\ne0$.
+  used_in:
+  - order
+- hypothesis: $n\ge1$.
+  used_in: []
+  note: The ring laws also hold for size zero. The noncommutativity assertion has the stronger size hypothesis.

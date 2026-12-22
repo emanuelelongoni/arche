@@ -1,0 +1,32 @@
+id: ring.split.complement-unique
+kind: statement
+cluster: ring-splitting
+status: draft
+title: The complement of an ideal is its annihilator
+gist: If a two-sided ideal has a two-sided complement, multiplication by the ideal finds that complement,
+  so there is only one.
+body: |-
+  Let $R$ be a ring with identity, and let $I$ and $J$ be two-sided ideals of $R$ [[ring.split.ideals]] with $R = I \oplus J$ [[ring.split.notation]]. Then
+  $$J = \{r \in R : ri = 0 \text{ for all } i \in I\} = \{r \in R : ir = 0 \text{ for all } i \in I\} .$$
+
+  In particular $I$ has no other two-sided complement. If $J'$ is a two-sided ideal of $R$ with $R = I \oplus J'$, then $J' = J$.
+
+  The ring need not be commutative, so the two sets are given by different conditions. That they agree is part of the claim.
+
+  The theorem does not say that a complement exists. It names the only candidate. For example, in $\mathbb Z$ only $0$ annihilates the ideal $2\mathbb Z$, and $2\mathbb Z + \{0\} \ne \mathbb Z$, so $2\mathbb Z$ has no complement.
+source:
+  path: library/evidence/ring-splitting.md
+  original: true
+references: []
+requires:
+- atom: ring.split.notation
+  capability: read
+  reason: Take from R = I ⊕ J that the two ideals have sum R and meet only in zero.
+- atom: ring.split.ideals
+  capability: read
+  reason: Both I and J, and any competing complement, absorb multiplication on both sides.
+relations:
+- relation: contrasts-with
+  target: grp.series.eg-decomposable-in-more-than-one-way
+  reason: In the group V₄ a direct factor of order 2 has two complementary direct factors. An ideal of
+    a ring with identity has at most one two-sided complement.

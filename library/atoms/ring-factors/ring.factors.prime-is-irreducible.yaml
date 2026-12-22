@@ -14,9 +14,18 @@ references:
 requires:
 - atom: ring.factors.prime-irreducible
   capability: read
-  reason: Read prime and irreducible, with 0 allowed as a prime element, so that the word nonzero is a real hypothesis.
+  reason: Read prime and irreducible, with 0 allowed as a prime element, so that the word nonzero is a real
+    hypothesis.
 relations:
 - relation: illuminates
   target: ring.content.ufd
-  reason: That statement assumes unique factorisation and gives both directions. This direction needs an integral domain
-    only.
+  reason: That statement assumes unique factorisation and gives both directions. This direction needs an integral
+    domain only.
+- target: ring.factors.false-converse
+  reason: The converse fails even when both tests exclude zero.
+  relation: illuminates
+- target: ring.factors.prime-ideal
+  reason: The proper nonzero ideal test makes the nonzero convention explicit.
+  relation: illuminates
+title: Nonzero primes are irreducible
+gist: In a domain the product test for a nonzero prime forces a unit in every factorization.

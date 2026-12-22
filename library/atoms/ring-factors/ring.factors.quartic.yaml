@@ -1,0 +1,39 @@
+id: ring.factors.quartic
+kind: example
+cluster: ring-factors
+status: draft
+title: A quartic from two fractional exponents
+gist: Clearing the denominators $2$ and $3$ gives a quartic with a linear factor and a cubic cofactor.
+body: |-
+  Consider $f(x)=1+2x^{1/2}+3x^{2/3}$ in [[ring.factors.rational-exponents]]. The least common denominator is $6$. Multiplying the exponents by $6$ gives $3$ and $4$, so
+  $$P(X)=f(X^6)=1+2X^3+3X^4.$$
+  The leading coefficient is nonzero. By the quoted fundamental theorem of algebra $P$ has a complex root $z$. Now [[geo.vanish.factor]] gives $P(X)=(X-z)T(X)$ with $T$ of degree $4-1=3$ by additivity of degree. Returning to the original variable gives
+  $$f(x)=(x^{1/6}-z)T(x^{1/6}).$$
+  Both factors remain nonconstant by injectivity in [[ring.factors.clear]], so neither is a unit. This is a nontrivial factorization.
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.rational-exponents
+  capability: read
+  reason: Interpret the initial fractional powers formally.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Divide the quartic by the linear factor belonging to a root.
+- atom: ring.factors.clear
+  capability: apply
+  reason: Keep the two factors nonconstant after substituting a sixth root.
+lean:
+  path: lean/Arche/Lessons/Rings/RationalExponents.lean
+  declaration: Arche.RationalExponents.warmup
+  scope: Check the substitution, quartic degree, existence of a root and cubic quotient, the returned product
+    and both nonunit tests.
+annotations:
+  quoted:
+  - Every complex polynomial of positive degree has a complex root (fundamental theorem of algebra).
+relations:
+- target: ring.factors.no-atoms
+  reason: The cubic is already a nonunit. For a constant cofactor the general argument splits the linear term
+    instead.
+  relation: illuminates

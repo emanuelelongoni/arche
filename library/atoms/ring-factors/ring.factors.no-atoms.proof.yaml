@@ -1,0 +1,86 @@
+id: ring.factors.no-atoms.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Splitting even a linear factor
+gist: Halving an exponent and taking a square root of the constant split a linear factor into two nonunits.
+body: |-
+  *The idea*
+
+  A common denominator takes the problem to ordinary polynomials, where a linear factor can be the entire polynomial. To make progress even then, change variables again. Doubling the denominator turns the linear factor into a difference of squares.
+
+  *The argument*
+
+  *Step 1.* A nonzero nonunit must be nonconstant, and every such monomial splits. By [[ring.factors.clear]] nonzero constants are units. For $a\ne0$ and $q>0$ the product
+  $$a x^q=(a x^{q/2})x^{q/2}$$
+  has two nonconstant factors since $q/2$ is again a positive rational.
+
+  *Step 2.* For some positive integer $d$ the element is $(x^{1/d}-z)T(x^{1/d})$. Write the nonconstant element as $P(x^{1/d})$ by [[ring.factors.clear]]. Then $P$ has positive degree. The quoted fundamental theorem of algebra supplies $z\in\mathbb C$ with $P(z)=0$. By [[geo.vanish.factor]], $P(X)=(X-z)T(X)$ for a complex polynomial $T$, giving the asserted product on substitution.
+
+  *Step 3.* The original element is a product of two nonunits. Apply the same root theorem to $X^2-z$ to choose $w$ with $w^2=z$. Then
+  $$x^{1/d}-z=(x^{1/(2d)}-w)(x^{1/(2d)}+w).$$
+  Neither factor is constant, even at $z=0$, so neither is a unit. Group the second with $T(x^{1/d})$. The resulting product cannot be a unit, since an inverse multiplied by $T(x^{1/d})$ would invert $x^{1/(2d)}+w$.
+
+  *Step 4.* No element is irreducible and no nonzero element is prime. The nontrivial factorization rules out every candidate for irreducibility. By [[ring.factors.prime-is-irreducible]] a nonzero prime in this domain would be irreducible. $\blacksquare$
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.clear
+  capability: apply
+  reason: Exclude constants, transfer to an ordinary variable and test both new factors.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Turn a root into a polynomial divisor.
+- atom: ring.factors.prime-is-irreducible
+  capability: apply
+  reason: Use the domain implication to exclude nonzero primes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exclude constants and split monomials
+  output: A nonzero nonunit must be nonconstant, and every such monomial splits.
+- id: s2
+  title: Find an ordinary root
+  output: For some positive integer $d$ the element is $(x^{1/d}-z)T(x^{1/d})$.
+  after:
+  - s1
+- id: s3
+  title: Split the linear term
+  output: The original element is a product of two nonunits.
+  after:
+  - s2
+- id: s4
+  title: Exclude primes too
+  output: No element is irreducible and no nonzero element is prime.
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: All nonnegative rational exponents are allowed, with finite support.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The coefficients are complex numbers.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The element under test is nonzero and not a unit.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/RationalExponents.lean
+  declaration: Arche.RationalExponents.noIrreducible
+  scope: monomialSplit gives the direct monomial calculation. noIrreducible uses common, Complex.exists_root,
+    the factor theorem and splitRoot. noPrime uses the domain implication.
+proves: ring.factors.no-atoms
+annotations:
+  quoted:
+  - Every complex polynomial of positive degree has a complex root (fundamental theorem of algebra).

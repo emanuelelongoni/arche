@@ -1,0 +1,20 @@
+id: ring.factors.rational-exponents
+kind: definition
+cluster: ring-factors
+status: draft
+title: Polynomials with nonnegative rational exponents
+gist: Rational powers of a formal variable multiply by adding exponents, with only finitely many nonzero coefficients.
+body: |-
+  Let $S$ consist of the formal sums
+  $$f=\sum_{q\in\mathbb Q_{\ge0}} a_q x^q,\qquad a_q\in\mathbb C,$$
+  where only finitely many $a_q$ are nonzero. Equality and addition are coefficient by coefficient. Multiply distributively with $x^p x^q=x^{p+q}$, collecting terms with the same exponent. The all-zero family gives $0$ and $x^0=1$ allows constants. For instance
+  $$(1+x^{1/2})(1-x^{1/2})=1-x.$$
+  The variable is formal, so no choice of values for complex fractional powers is involved.
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Interpret the complex coefficients and their arithmetic.

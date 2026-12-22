@@ -1,0 +1,19 @@
+id: ring.factors.stable
+kind: statement
+cluster: ring-factors
+status: draft
+title: Association preserves prime and irreducible elements
+gist: Changing a generator by a unit changes neither primality nor irreducibility.
+body: In an integral domain let $a,b$ be associates. Then $a$ is prime if and only if $b$ is prime, and $a$
+  is irreducible if and only if $b$ is irreducible. Primes here must be nonzero.
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Read the equal-ideal hypothesis.
+- atom: ring.content.criteria
+  capability: read
+  reason: Use the same nonzero convention for both generators.

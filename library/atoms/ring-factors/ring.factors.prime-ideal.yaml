@@ -1,0 +1,24 @@
+id: ring.factors.prime-ideal
+kind: statement
+cluster: ring-factors
+status: draft
+title: A nonzero prime ideal from a prime element
+gist: Under the nonzero convention, prime elements generate precisely the nonzero principal prime ideals.
+body: |-
+  Let $a$ belong to an integral domain $R$. In the convention of [[ring.content.criteria]],
+  $$a\text{ is prime}\iff (a)\ne(0)\text{ and }(a)\text{ is a prime ideal}.$$
+  The definition in [[ring.factors.prime-irreducible]] allows the zero ideal and hence also calls $0$ prime. The nonzero condition distinguishes the conventions.
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Exclude zero and units from prime elements.
+- atom: ring.factors.prime-irreducible
+  capability: read
+  reason: Distinguish the convention allowing the zero ideal.
+- atom: ring.spec.prime
+  capability: read
+  reason: Read the proper ideal product test.

@@ -1,0 +1,22 @@
+id: ring.factors.four-atoms
+kind: statement
+cluster: ring-factors
+status: draft
+title: Four irreducibles above $21$
+gist: The integers with $\sqrt{-5}$ adjoined admit two factorizations of $21$ into four pairwise nonassociate
+  irreducibles.
+body: |-
+  In $R=\mathbb Z[\sqrt{-5}]$, write $u=1+2\sqrt{-5}$ and $v=1-2\sqrt{-5}$. Then
+  $$21=3\cdot7=uv.$$
+  All four elements $3,7,u,v$ are irreducible and pairwise nonassociate, so reordering and multiplication by units cannot turn one factorization into the other.
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Read irreducibility in a domain.
+- atom: ring.factors.associates
+  capability: read
+  reason: Compare factors up to associates.

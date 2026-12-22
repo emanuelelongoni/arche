@@ -1,0 +1,63 @@
+id: ring.factors.prime-ideal.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Reading the prime test through membership
+gist: The hypotheses exclude the zero and whole ideals, and divisibility converts the remaining product test
+  into membership.
+body: |-
+  *The idea*
+
+  For a principal ideal, every membership test is a divisibility test by the same element. This translation preserves the product implication exactly, but the exceptional ideals have to be checked separately.
+
+  *The argument*
+
+  *Step 1.* The ideal $(a)$ is nonzero and proper exactly when $a$ is a nonzero nonunit. It contains $a$ and consists entirely of multiples of $a$, so $(a)=(0)$ exactly for $a=0$. By [[ring.factors.unit-ideal]], $(a)=R$ exactly for a unit.
+
+  *Step 2.* The nonzero prime ideals of the form $(a)$ correspond to prime generators. For all $b,c\in R$, [[ring.factors.associates]] identifies
+  $$bc\in(a)\Rightarrow b\in(a)\text{ or }c\in(a)$$
+  with
+  $$a\mid bc\Rightarrow a\mid b\text{ or }a\mid c.$$
+  With the two exclusions these are precisely the tests in [[ring.spec.prime]] and [[ring.content.criteria]]. $\blacksquare$
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.unit-ideal
+  capability: apply
+  reason: Exclude generators of the whole ring.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Translate membership of each product and factor.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Supply properness and the product implication.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Read the nonzero divisibility version of primality.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the two exclusions
+  output: The ideal $(a)$ is nonzero and proper exactly when $a$ is a nonzero nonunit.
+- id: s2
+  title: Translate the implication
+  output: The nonzero prime ideals of the form $(a)$ correspond to prime generators.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalTests.lean
+  declaration: Arche.PrincipalTests.primeTest
+  scope: Use span_singleton_eq_bot for the nonzero condition and the inherited definitions_agree to translate
+    the product test.
+proves: ring.factors.prime-ideal

@@ -1,0 +1,19 @@
+id: ring.factors.unit-ideal
+kind: statement
+cluster: ring-factors
+status: draft
+title: Units as generators
+gist: A principal ideal is the whole ring exactly when its generator is a unit.
+body: In an integral domain $R$, an element $a$ is a unit if and only if $(a)=R$. For instance in $\mathbb
+  Z$ both signs of $1$ generate the whole ring, whereas $(2)$ misses $1$.
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Read the inverse condition.
+- atom: ring.factors.associates
+  capability: read
+  reason: Recognise the ideal of multiples of the generator.

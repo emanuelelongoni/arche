@@ -1,0 +1,25 @@
+id: ring.factors.clear
+kind: statement
+cluster: ring-factors
+status: draft
+title: A common variable for rational exponents
+gist: Clearing two finite sets of exponent denominators proves the domain law and leaves only nonzero constants
+  as units.
+body: Let $S$ be the complex polynomial ring with nonnegative rational exponents of [[ring.factors.rational-exponents]].
+  For every positive integer $d$, substitution $X\mapsto x^{1/d}$ gives an injective homomorphism $\mathbb
+  C[X]\to S$. Given any $f,g\in S$, some such map has both in its image. Consequently $S$ is an integral domain
+  with $S^\times=\mathbb C^\times$.
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.rational-exponents
+  capability: read
+  reason: Specify the finite exponent sets of the two inputs.
+- atom: ring.forced.domain
+  capability: read
+  reason: Read the assertion about products equal to zero.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret invertibility inside the larger ring.

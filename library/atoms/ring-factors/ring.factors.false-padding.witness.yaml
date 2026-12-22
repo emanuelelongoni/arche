@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* In $\mathbb Z$ the nonzero nonunit $2$ and the element $3$ are nonassociate irreducibles. We quote unique factorisation of integers in the sense of [[ring.content.unique]]. The positive divisor lists $1,2$ and $1,3$ give irreducibility by [[ring.content.criteria]]. The two integers differ even up to sign, so [[grp.order.eg-preorders-on-groups]] separates their classes.
+  *Step 1.* In $\mathbb Z$ the nonzero nonunit $2$ and the element $3$ are nonassociate irreducibles. The integers are a principal ideal domain by [[ring.chains.integers]], so [[ring.factors.pid-unique]] supplies unique factorisation in the sense of [[ring.content.unique]]. The positive divisor lists $1,2$ and $1,3$ give irreducibility by [[ring.content.criteria]]. The two integers differ even up to sign, so [[grp.order.eg-preorders-on-groups]] separates their classes.
 
   *Step 2.* The two bases have different sizes. Indeed $$2=2^1=2^1\cdot3^0.$$ Both expressions are allowed by [[ring.factors.base]], but their base lengths are $1$ and $2$. $\blacksquare$
 source:
@@ -19,6 +19,12 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: Ensure that allowing an unused factor defeats the claim even with unique factorisation.
+- atom: ring.chains.integers
+  capability: apply
+  reason: Recognise the integers as a principal ideal domain before padding the base.
 - atom: ring.content.unique
   capability: apply
   reason: Check the ambient uniqueness requirement for the witness.
@@ -51,6 +57,3 @@ lean:
   scope: Proves the domain, UFD, element, irreducibility, nonassociation, product and unequal length conditions
     in the integers.
 refutes: ring.factors.false-padding
-annotations:
-  quoted:
-  - The integers have unique factorisation.

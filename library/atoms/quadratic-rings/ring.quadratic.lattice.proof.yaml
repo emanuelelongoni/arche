@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every point lies in a rectangle of width $1$ and height $\sqrt n$. Write $u=i\sqrt n$ and $z=s+tu$. With $j=\lfloor s\rfloor$ and $k=\lfloor t\rfloor$, translate by $-j-ku$ to see the cell shown here. The labels are complex numbers. The example point $z'$ lies nearer the right and bottom edges than their opposites.
+  *Step 1.* Every point lies in a rectangle of width $1$ and height $\sqrt n$. In the lattice of [[ring.quadratic.norm]], write $u=i\sqrt n$ and $z=s+tu$. With $j=\lfloor s\rfloor$ and $k=\lfloor t\rfloor$, translate by $-j-ku$ to see the cell shown here. The labels are complex numbers. The example point $z'$ lies nearer the right and bottom edges than their opposites.
 
   ~~~text
   u       ●───────────────● 1+u
@@ -27,12 +27,12 @@ body: |-
 
   The centre marked $+$ is $(1+u)/2$. Translating back restores the original grid and all distances.
 
-  *Step 2.* The rounded corner is nearest and has squared error at most $(1+n)/4$. With $x,y$ nearest integers to $s,t$, respectively, both coordinate errors are at most $1/2$. Because $u$ is purely imaginary with $|u|^2=n$, the distance to any grid point $v+wu$ is given by
+  *Step 2.* The rounded corner is nearest and has squared error at most $(1+n)/4$. Since $j\le s<j+1$, a nearest integer $x$ is $j$ or $j+1$. The distances to those endpoints sum to $1$, so the smaller is at most $1/2$. Likewise a nearest integer $y$ to $t$ is $k$ or $k+1$ and has error at most $1/2$. Thus the rounded point is a corner of this cell. In the translated picture $z'$ rounds to $1$, the lower right corner. Because $u$ is purely imaginary with $|u|^2=n$, the distance to any grid point $v+wu$ is given by
   $$|z-(v+wu)|^2=(s-v)^2+n(t-w)^2.$$
   The rounded integers minimise both terms, and $n>0$ preserves their order. Thus
   $$|z-(x+yu)|^2\le(1/2)^2+n(1/2)^2=(1+n)/4.$$
 
-  *Step 3.* The centre attains the largest possible nearest distance. At the translated centre both real coefficients are $1/2$. Each differs from every integer by at least $1/2$, so the squared distance to any lattice point is at least $(1+n)/4$. Each of the four corners attains this value. Translation returns the same equality in every cell. $\blacksquare$
+  *Step 3.* The centre attains the largest possible nearest distance. At the translated centre both real coefficients are $1/2$. Because each differs from every integer by at least $1/2$ and $n>0$, the distance formula gives a squared distance of at least $(1+n)/4$ to any lattice point. All four corners realise this bound since both errors there equal $1/2$ in absolute value. Translating back shows that the centre of every cell has this same nearest distance. $\blacksquare$
 source:
   path: library/evidence/quadratic-norm.md
   original: true
@@ -56,7 +56,8 @@ steps:
 - id: s2
   title: Round separately
   output: The rounded corner is nearest and has squared error at most $(1+n)/4$.
-  after: []
+  after:
+  - s1
 - id: s3
   title: Attain the bound
   output: The centre attains the largest possible nearest distance.
@@ -65,21 +66,18 @@ steps:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/QuadraticNorm.lean
-  declaration: Arche.QuadraticNorm.nearest
-  scope: distance expands the two coordinates. nearest uses round_le and abs_sub_round on both real coefficients,
-    with the canonical tie choice. midpoint checks the matching lower bound at the centre of the origin
-    cell by oddSquare. Translated cells have the same coordinate differences. anyNearest includes arbitrary
-    ties, and allCentres transports the optimal bound by every lattice translation.
+  declaration: Arche.QuadraticNorm.lattice
+  scope: The named theorem combines anyNearest for arbitrary ties and allCentres for the exact translated
+    midpoint. distance expands both coordinates. nearest uses round_le and abs_sub_round. midpoint proves
+    sharpness with oddSquare, then allCentres translates by a lattice point.
 proves: ring.quadratic.lattice
 hypotheses:
 - hypothesis: $n$ is a positive integer.
   used_in:
   - s1
   - s2
+  - s3
 - hypothesis: $s,t$ are real.
   used_in:
   - s1
   - s2
-annotations:
-  quoted:
-  - A real number admits a nearest integer at distance at most half a unit. Mathlib round_le and abs_sub_round.

@@ -40,14 +40,25 @@ theorem mulN (a b : L n) : N (a*b) = N a * N b := by
   apply Int.cast_injective (α := ℝ)
   rw [Int.cast_mul,formula,formula,formula,map_mul,norm_mul,mul_pow]
 
+theorem injective (hn : 0 < n) : Function.Injective (embed n) := by
+  intro a b hab
+  have hre := congrArg Complex.re hab
+  have him := congrArg Complex.im hab
+  rw [(coord a).1,(coord b).1] at hre
+  rw [(coord a).2,(coord b).2] at him
+  have h := mul_right_cancel₀ (show Real.sqrt (n:ℝ) ≠ 0 by positivity) him
+  ext
+  · exact_mod_cast hre
+  · exact_mod_cast h
+
 theorem domain (hn : 0 < n) : IsDomain (L n) := by
   rw [isDomain_iff_noZeroDivisors_and_nontrivial]
   refine ⟨⟨?_⟩,inferInstance⟩
   intro a b hab
-  by_contra! h
-  have hp := mul_pos (positive hn h.1) (positive hn h.2)
-  rw [← mulN, hab] at hp
-  simp [N] at hp
+  have h := congrArg (embed n) hab
+  rw [map_mul,map_zero,mul_eq_zero] at h
+  exact h.imp (fun ha => injective hn (ha.trans (map_zero _).symm))
+    (fun hb => injective hn (hb.trans (map_zero _).symm))
 
 def delta (n : ℕ) (a : Nonzero (L n)) : ℕ := (N a.val).toNat
 
@@ -70,7 +81,7 @@ theorem oddSquare (a : ℤ) : 1 ≤ (1-2*a)^2 := by
     nlinarith
 
 theorem obstruction (hn : 3 ≤ n) (q : L n) :
-    N (2 : L n) ≤ N ((⟨1,1⟩ : L n)-q*2) := by
+    (1:ℤ)+n ≤ N ((⟨1,1⟩ : L n)-q*2) := by
   have h : (1:ℤ)+n ≤ (1-2*q.re)^2 + n*(1-2*q.im)^2 :=
     add_le_add (oddSquare _) (le_mul_of_one_le_right (by positivity) (oddSquare _))
   simp [N,Zsqrtd.re_mul,Zsqrtd.im_mul,mul_comm _ (2:ℤ)]
@@ -85,6 +96,8 @@ theorem fails (hn : 3 ≤ n) : ¬ HasDivision (delta n) := by
     norm_num at this
   obtain ⟨q,r,he,hr⟩ := hd ⟨2,h2⟩ ⟨1,1⟩
   have hh := obstruction hn q
+  have h4 : N (2 : L n) ≤ (1:ℤ)+n := by norm_num [N]; omega
+  replace hh := h4.trans hh
   change (⟨1,1⟩ : L n) = q*2 + r at he
   rw [he,add_sub_cancel_left] at hh
   rcases hr with h|⟨h,lt⟩
@@ -152,8 +165,7 @@ theorem holds (hn : 0 < n) (hn' : n ≤ 2) :
   exact hr
 
 theorem midpoint (hn : 0 < n) :
-    ∃ z : ℂ, ∀ q : L n, (1+(n:ℝ))/4 ≤ ‖z-embed n q‖^2 := by
-  refine ⟨⟨1/2,Real.sqrt n/2⟩,?_⟩
+    ∀ q : L n, (1+(n:ℝ))/4 ≤ ‖(⟨1/2,Real.sqrt n/2⟩:ℂ)-embed n q‖^2 := by
   intro q
   have hs : Real.sqrt (n:ℝ) ≠ 0 := by positivity
   have lower (x : ℤ) : (1:ℝ)/4 ≤ (1/2-x)^2 := by
@@ -206,14 +218,6 @@ theorem finiteQuotient (I : Ideal G) (hI : I ≠ ⊥) : Finite (G ⧸ I) := by
   change Ideal.Quotient.mk I r = Ideal.Quotient.mk I b
   rw [he,map_add,map_mul,Ideal.Quotient.eq_zero_iff_mem.mpr hin,mul_zero,zero_add]
 
-theorem injective (hn : 0 < n) : Function.Injective (embed n) := by
-  intro a b hab
-  by_contra h
-  have hp := positive hn (sub_ne_zero.mpr h)
-  have he := formula (a-b)
-  rw [map_sub,hab,sub_self,norm_zero,zero_pow (by decide : 2 ≠ 0)] at he
-  exact (ne_of_gt (show (0:ℝ) < N (a-b) by exact_mod_cast hp)) he
-
 theorem normProperties (hn : 0 < n) :
     Function.Injective (embed n) ∧ IsDomain (L n) ∧
     (∀ a : L n, (N a : ℝ) = ‖embed n a‖^2) ∧
@@ -249,11 +253,14 @@ theorem anyNearest (hn : 0 < n) (z : ℂ) (q : L n)
   exact ⟨h,(h (near n z)).trans (nearest hn z).2⟩
 
 theorem allCentres (hn : 0 < n) (v : L n) :
-    ∃ z : ℂ, (∀ p : L n, (1+(n:ℝ))/4 ≤ ‖(z+embed n v)-embed n p‖^2) ∧
+    let z : ℂ := ⟨1/2,Real.sqrt n/2⟩;
+    (∀ p : L n, (1+(n:ℝ))/4 ≤ ‖(z+embed n v)-embed n p‖^2) ∧
       ‖(z+embed n v)-embed n (near n z + v)‖^2 = (1+(n:ℝ))/4 := by
-  obtain ⟨z,h⟩ := midpoint hn
-  refine ⟨z,fun p => ?_,?_⟩
+  intro z
+  have h := midpoint hn
+  refine ⟨fun p => ?_,?_⟩
   · have hh := h (p-v)
+    change _ ≤ ‖z-embed n (p-v)‖^2 at hh
     rw [map_sub,show z-(embed n p-embed n v) = z+embed n v-embed n p by ring] at hh
     exact hh
   · rw [map_add,add_sub_add_right_eq_sub]
@@ -262,5 +269,26 @@ theorem allCentres (hn : 0 < n) (v : L n) :
 theorem gaussian : IsDomain G ∧ IsPrincipalIdealRing G ∧ ∀ I : Ideal G, Parts (delta 1) I := by
   let hd := domain (by decide : 0 < 1)
   exact ⟨hd, principal, (generator G).1 (delta 1) (holds (by decide) (by decide))⟩
+
+theorem obstructionFull (hn : 3 ≤ n) :
+    (∀ q : L n, let r := (⟨1,1⟩ : L n)-q*2;
+                 r ≠ 0 ∧ (1:ℤ)+n ≤ N r) ∧
+    N (2 : L n) = 4 ∧ 4 ≤ (1:ℤ)+n ∧ ¬ HasDivision (delta n) := by
+  refine ⟨fun q => ⟨?_,obstruction hn q⟩,by norm_num [N],by omega,fails hn⟩
+  intro he
+  have h := obstruction hn q
+  rw [he] at h
+  simp [N] at h; omega
+
+theorem lattice (hn : 0 < n) :
+    (∀ (z : ℂ) (q : L n),
+      (∀ a : ℤ, |z.re - q.re| ≤ |z.re - a|) →
+      (∀ b : ℤ, |z.im / Real.sqrt n - q.im| ≤ |z.im / Real.sqrt n - b|) →
+      (∀ p : L n, ‖z-embed n q‖^2 ≤ ‖z-embed n p‖^2) ∧
+      ‖z-embed n q‖^2 ≤ (1+(n:ℝ))/4) ∧
+    (∀ v : L n, let z : ℂ := ⟨1/2,Real.sqrt n/2⟩;
+                 (∀ p : L n, (1+(n:ℝ))/4 ≤ ‖(z+embed n v)-embed n p‖^2) ∧
+                 ‖(z+embed n v)-embed n (near n z + v)‖^2 = (1+(n:ℝ))/4) :=
+  ⟨anyNearest hn, allCentres hn⟩
 
 end Arche.QuadraticNorm

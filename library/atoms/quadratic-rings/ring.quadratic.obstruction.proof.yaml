@@ -48,9 +48,10 @@ steps:
   - s1
 lean:
   path: lean/Arche/Lessons/Rings/QuadraticNorm.lean
-  declaration: Arche.QuadraticNorm.fails
-  scope: obstruction expands the Zsqrtd coordinates and uses oddSquare for the two lower bounds. fails
-    excludes both branches of HasDivision for the divisor 2 and dividend (1,1).
+  declaration: Arche.QuadraticNorm.obstructionFull
+  scope: For every quotient the named theorem gives a nonzero remainder, the lower bound 1+n, the comparison
+    with N(2) = 4 and failure of HasDivision. obstruction applies oddSquare to both coordinates and fails
+    eliminates the two division alternatives.
 proves: ring.quadratic.obstruction
 hypotheses:
 - hypothesis: $n$ is an integer at least $3$.

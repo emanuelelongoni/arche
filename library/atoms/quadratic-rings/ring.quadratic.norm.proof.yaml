@@ -2,7 +2,7 @@ id: ring.quadratic.norm.proof
 kind: proof
 cluster: quadratic-rings
 status: draft
-title: Why the weight is the radicand
+title: The quadratic domain and its multiplicative norm
 gist: The imaginary coordinate is scaled by $\sqrt n$, so its square contributes $nb^2$ to the norm.
 body: |-
   *The idea*
@@ -11,13 +11,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The pairs of integer coefficients give an integral domain. For a positive integer $n$ we have $\sqrt n>0$, so real and imaginary parts recover $a$ and $b$ from $a+bu$. Pairs add and negate coordinatewise, and include $(0,0)$ and $(1,0)$. Since $u^2=-n$,
+  *Step 1.* The pairs of integer coefficients give an integral domain. For a positive integer $n$ we have $\sqrt n>0$, so real and imaginary parts recover $a$ and $b$ from $a+bu$. Because the coordinates are integers, adding or negating pairs stays in the set. The pairs $(0,0)$ and $(1,0)$ give distinct identities. Since $u^2=-n$,
   $$(a+bu)(c+du)=(ac-nbd)+(ad+bc)u.$$
   The ring is commutative with $1\ne0$, and nonzero products remain nonzero by [[ring.divisors.field]] in $\mathbb C$.
 
   *Step 2.* The squared length is integral, positive off zero and multiplicative. The two perpendicular coordinates of $z=a+bu$ give
   $$N(z)=a^2+(b\sqrt n)^2=a^2+nb^2.$$
-  Both terms are nonnegative integers. Since $n>0$, they vanish together only for $a=b=0$. By the complex modulus product law,
+  Both terms are nonnegative integers. Since $n>0$, they vanish together only for $a=b=0$. For nonzero $z,w$ we quote the complex modulus product law in [[grp.homs.eg-standard-maps]]. If either factor is zero, both sides vanish. Squaring gives
   $$N(zw)=|zw|^2=|z|^2|w|^2=N(z)N(w).$$
   For instance, with $n=2$ the factors $1+u$ and $1-u$ have norm $3$ each, and their product $3$ has norm $9$.
 
@@ -35,6 +35,9 @@ requires:
 - atom: ring.euclid.norm
   capability: read
   reason: Test the norm condition on the nonzero part of the ring.
+- atom: grp.homs.eg-standard-maps
+  capability: apply
+  reason: Multiply lengths of two nonzero complex numbers before squaring.
 parts:
 - id: idea
   title: The idea
@@ -59,10 +62,10 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/QuadraticNorm.lean
   declaration: Arche.QuadraticNorm.normProperties
-  scope: Zsqrtd models the integral pairs. Zsqrtd.lift at i√n gives embed, whose coordinates and squared
-    length are checked by coord and formula using Real.sq_sqrt and Complex.normSq_apply. positive and
-    mulN use the two squares and norm_mul. These also prove injectivity and the domain law. normLaw uses
-    the resulting positive integer bound.
+  scope: The ring map Zsqrtd.lift at i√n gives embed. Its real and imaginary parts recover the two coordinates
+    since √n is nonzero. The complex field product law then gives IsDomain. formula uses Complex.normSq_apply
+    and Real.sq_sqrt, positive uses the sum of squares, mulN uses norm_mul, and normLaw applies the positive
+    integer lower bound.
 proves: ring.quadratic.norm
 hypotheses:
 - hypothesis: $n$ is a positive integer.

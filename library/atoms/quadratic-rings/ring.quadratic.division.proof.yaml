@@ -15,11 +15,11 @@ body: |-
   $$|z-q|^2\le\frac{1+n}4\le\frac34<1.$$
   This also covers a quotient on the boundary of two cells.
 
-  *Step 2.* The resulting remainder meets the strict bound. By [[ring.quadratic.norm]], $R_n$ is a domain and the norm is the squared modulus. Set $r=b-qa\in R_n$, so $b=qa+r$. If $r=0$ the division is exact. Otherwise, since $|a|^2>0$,
+  *Step 2.* The resulting remainder meets the strict bound. By [[ring.quadratic.norm]], $R_n$ is a domain and the norm is the squared modulus. Set $r=b-qa\in R_n$, so $b=qa+r$. If $r=0$ the division is exact. Otherwise both $a$ and $z-q$ are nonzero. We quote the modulus product law of [[grp.homs.eg-standard-maps]] and use $|a|^2>0$ to obtain
   $$N(r)=|a(z-q)|^2=|a|^2|z-q|^2<|a|^2=N(a).$$
   For example with $n=2$ and $u=i\sqrt2$, dividing $3+2u$ by $5$ rounds $(3/5,2/5)$ to $(1,0)$. Thus $q=1$ and $r=-2+2u$ has norm $4+8=12<25$.
 
-  *Step 3.* The Euclidean pairs for this norm occur exactly at $n=1,2$. The norm inequality already holds by [[ring.quadratic.norm]], so division gives both requirements of [[ring.euclid.norm]] for $n=1,2$. For any other positive integer $n$ we have $n\ge3$, and [[ring.quadratic.obstruction]] rules out division of $1+i\sqrt n$ by $2$. This single failed division makes no assertion about other norms. $\blacksquare$
+  *Step 3.* The Euclidean pairs for this norm occur exactly at $n=1,2$. The norm inequality already holds by [[ring.quadratic.norm]], so division gives both requirements of [[ring.euclid.norm]] for $n=1,2$. For any other positive integer $n$ we have $n\ge3$, and [[ring.quadratic.obstruction]] rules out division of $1+i\sqrt n$ by $2$. $\blacksquare$
 source:
   path: library/evidence/quadratic-norm.md
   original: true
@@ -39,6 +39,9 @@ requires:
 - atom: ring.euclid.norm
   capability: read
   reason: Combine the norm inequality and division for this particular function.
+- atom: grp.homs.eg-standard-maps
+  capability: apply
+  reason: Scale the nonzero rounding error by the length of the divisor.
 parts:
 - id: idea
   title: The idea

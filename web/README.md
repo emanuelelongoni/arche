@@ -2,13 +2,16 @@
 
 The reader of Archē, first version: a plant one zooms into, with the inquiries as canopies, the developments as fronds and the atoms as leaves, and a page for each development, atom and inquiry. What it looks like and why is in [DESIGN.md](DESIGN.md).
 
-With Node 24 or later:
+With Git and Node 24 or later, from nothing:
 
 ```sh
-cd web
+git clone --branch claude/web-reader https://github.com/emanuelelongoni/arche.git
+cd arche/web
 npm install
-npm run build && npm start      # http://localhost:3000
+npm run build && npm start
 ```
+
+Then open <http://localhost:3000>; Ctrl-C stops it. Once the pull request is merged, leave out `--branch claude/web-reader`. If port 3000 is taken, end with `npm start -- -p 3001` instead.
 
 `npm run dev` does the same with reloading while you change the code; pages are slower to open.
 

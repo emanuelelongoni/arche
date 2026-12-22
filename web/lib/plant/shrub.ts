@@ -52,9 +52,8 @@ interface Sprig {
   core: number;
   /** From the foot up. The first is the core, or what the core's other sprig left over. */
   items: number[];
-  needs: number[];
-  /** Cores that a later item needs. */
-  wants: { core: number; item: number }[];
+  /** Cores this one would like to stand near. */
+  kin: number[];
   rest: boolean;
 }
 
@@ -75,35 +74,59 @@ export function hosts(atoms: AtomIn[]): number[] {
   });
 }
 
-function sprigsOf(atoms: AtomIn[], most: number): Sprig[] {
-  const host = hosts(atoms);
-  const sprigs: Sprig[] = [];
+/** What must stand below each atom: what it needs, and what it hangs on. Where the atoms need each
+ *  other in a circle, the one read first stands lower. */
+function below(atoms: AtomIn[], host: number[]): number[][] {
+  const down: number[][] = atoms.map(() => []);
+  const leads = (a: number, b: number, seen = new Set<number>()): boolean => a === b || (!seen.has(a) && !!seen.add(a) && down[a].some((j) => leads(j, b, seen)));
+  const add = (i: number, j: number) => {
+    if (i !== j && !down[i].includes(j) && !leads(j, i)) down[i].push(j);
+  };
+  atoms.forEach((a, i) => a.needs.forEach((j) => j < i && add(i, j)));
+  atoms.forEach((a, i) => a.needs.forEach((j) => add(i, j)));
+  host.forEach((j, i) => add(i, j));
+  return down;
+}
+
+function sprigsOf(atoms: AtomIn[], host: number[], down: number[][], most: number): Sprig[] {
+  // Each atom begins on a sprig of its own, and sprigs of one core are joined as long as no third
+  // sprig would then have to stand both above and below the joined one.
+  const sprig: Sprig[] = atoms.map((_, i) => ({ core: host[i], items: [i], kin: [], rest: host[i] !== i }));
+  const of = atoms.map((_, i) => i);
+  const under = (k: number) => [...new Set(sprig[k].items.flatMap((i) => down[i].map((j) => of[j])))].filter((j) => j !== k);
+  const leads = (a: number, b: number, seen = new Set<number>()): boolean => a === b || (!seen.has(a) && !!seen.add(a) && under(a).some((j) => leads(j, b, seen)));
+  const round = (a: number, b: number) => under(a).some((j) => j !== b && leads(j, b)) || under(b).some((j) => j !== a && leads(j, a));
+  const join = (into: number, part: number) => {
+    if (sprig[into].items.length + sprig[part].items.length > most || round(into, part)) return false;
+    for (const i of sprig[part].items) of[i] = into;
+    sprig[into].items.push(...sprig[part].items);
+    sprig[part].items = [];
+    return true;
+  };
+  const rank = (i: number) => ({ proof: 0, solution: 1, example: 1, "refuted-claim": 2, problem: 3 })[atoms[i].kind] ?? 2;
+  // A false claim and its witness are one thing and are not parted, unless they have to be.
+  atoms.forEach((a, i) => {
+    if (a.kind === "witness" && a.on !== null && a.on !== i) join(of[a.on], i);
+  });
   atoms.forEach((_, core) => {
     if (host[core] !== core) return;
-    const rank = (i: number) => ({ proof: 0, solution: 1, example: 1, "refuted-claim": 2, problem: 3 })[atoms[i].kind] ?? 2;
-    const mine = atoms.flatMap((_, i) => (i !== core && host[i] === core && atoms[i].kind !== "witness" ? [i] : [])).sort((a, b) => rank(a) - rank(b) || a - b);
-    // A false claim and its witness are one thing and are not parted.
-    const wits = atoms.flatMap((a, i) => (i !== core && host[i] === core && a.kind === "witness" ? [i] : []));
-    const parts = [[core, ...wits.filter((w) => atoms[w].on === core)], ...mine.map((i) => [i, ...wits.filter((w) => atoms[w].on === i)])];
-    const placed = new Set(parts.flat());
-    for (const w of wits) if (!placed.has(w)) parts.push([w]);
-    const own = atoms[core].needs.map((j) => host[j]).filter((j) => j !== core);
-    let sprig: Sprig | null = null;
-    for (const part of parts) {
-      if (!sprig || sprig.items.length + part.length > most) sprigs.push((sprig = { core, items: [], wants: [], needs: sprigs.some((s) => s.core === core) ? [core] : own, rest: sprigs.some((s) => s.core === core) }));
-      sprig.items.push(...part);
-    }
+    const mine = atoms.flatMap((_, i) => (i !== core && host[i] === core && of[i] === i ? [i] : [])).sort((a, b) => rank(a) - rank(b) || a - b);
+    const own = [core];
+    for (const i of mine) if (!own.some((k) => join(k, i))) own.push(i);
   });
-  // What hangs on an atom may need another atom too. That one comes first, unless it is itself waiting.
-  const waits = (a: number, b: number, seen = new Set<number>()): boolean =>
-    a === b || (!seen.has(a) && !!seen.add(a) && sprigs.some((s) => s.core === a && [...s.needs, ...s.wants.map((w) => w.core)].some((j) => waits(j, b, seen))));
-  for (const s of sprigs) {
-    s.items.forEach((k, n) => {
-      if (k === s.core) return;
-      for (const j of atoms[k].needs) if (host[j] !== s.core && !waits(host[j], s.core)) s.wants.push({ core: host[j], item: n });
-    });
+  for (const s of sprig) {
+    // From the foot up in the order they were joined, but each above what it needs.
+    const order: number[] = [];
+    const put = (i: number) => {
+      if (order.includes(i)) return;
+      for (const j of down[i]) if (s.items.includes(j)) put(j);
+      order.push(i);
+    };
+    s.items.forEach(put);
+    s.items = order;
+    s.kin = s.rest ? [s.core] : atoms[s.core].needs.map((j) => host[j]).filter((j) => j !== s.core);
   }
-  return sprigs;
+  return sprig.filter((s) => s.items.length);
 }
 
 /** Height at which a curve that climbs all the way reaches y, as the curve's own parameter. */
@@ -135,35 +158,30 @@ function grow(atoms: AtomIn[], name: string, W: number, H: number, single: boole
   const start = (x: number, axis: number, side: number) => (single ? 58 : axis === 0 ? 96 : (x < 0 ? -1 : 1) === side ? 142 : 166);
   const columns = axes.flatMap((x, axis) => ([1, -1] as const).map((side) => ({ x, axis, side, h: start(x, axis, side) })));
 
-  const sprigs = sprigsOf(atoms, single ? 7 : 6);
+  const host = hosts(atoms);
+  const down = below(atoms, host);
+  const sprigs = sprigsOf(atoms, host, down, single ? 7 : 6);
   const tall = atoms.map((a) => Math.max(CORE.has(a.kind) ? 42 : 34, linesOf(a.name, room) * LINE) * (CORE.has(a.kind) ? 1 : share) + 8);
   const at = new Map<number, { col: (typeof columns)[number]; y: number[]; foot: number }>();
-  const centre = new Map<number, number>();
+  /** Heights of the atoms already placed. */
+  const set: number[] = [];
 
   // The longest climb still to come above a sprig: those with most above them go first.
-  const above = new Map<number, number>();
-  const climb = (core: number, seen: number[]): number => {
-    if (seen.includes(core)) return 0;
-    let v = above.get(core);
-    if (v === undefined) {
-      v = 1 + Math.max(0, ...sprigs.filter((s) => s.needs.includes(core)).map((s) => (s.core === core ? 0 : climb(s.core, [...seen, core]))));
-      if (!seen.length) above.set(core, v);
-    }
-    return v;
-  };
+  const on = sprigs.map((s) => sprigs.flatMap((t, k) => (t !== s && t.items.some((i) => down[i].some((j) => s.items.includes(j))) ? [k] : [])));
+  const above: number[] = [];
+  const climb = (k: number): number => (above[k] ??= 1 + Math.max(0, ...on[k].map((t) => (sprigs[t].core === sprigs[k].core ? 0 : climb(t)))));
   const left = new Set(sprigs.keys());
   while (left.size) {
-    const ready = [...left].filter((i) => sprigs[i].needs.every((j) => centre.has(j)) && sprigs[i].wants.every((w) => centre.has(w.core)));
-    const from = ready.length ? ready : [...left];
-    from.sort((a, b) => climb(sprigs[b].core, []) - climb(sprigs[a].core, []) || Number(sprigs[b].rest) - Number(sprigs[a].rest) || sprigs[b].items.length - sprigs[a].items.length || a - b);
-    const i = from[0];
+    const ready = [...left].filter((k) => sprigs[k].items.every((i) => down[i].every((j) => set[j] !== undefined || sprigs[k].items.includes(j))));
+    ready.sort((a, b) => climb(b) - climb(a) || Number(sprigs[b].rest) - Number(sprigs[a].rest) || sprigs[b].items.length - sprigs[a].items.length || a - b);
+    const i = ready[0];
     const s = sprigs[i];
     const upTo = (n: number) => s.items.slice(0, n).reduce((h, k) => h + tall[k], 0) + tall[s.items[n]] / 2;
-    const floor = Math.max(0, ...s.needs.map((j) => (centre.get(j) ?? 0) + (s.rest ? 8 : 26) - upTo(0)), ...s.wants.map((w) => (centre.get(w.core) ?? 0) + 20 - upTo(w.item)));
+    const floor = Math.max(0, ...s.items.flatMap((k, n) => down[k].flatMap((j) => (set[j] === undefined ? [] : [set[j] + (k === s.core ? 26 : 20) - upTo(n)]))));
     let best = columns[0];
     let cost = Infinity;
     for (const c of columns) {
-      const kin = s.needs.map((j) => [...at.entries()].find(([k]) => sprigs[k].core === j && !sprigs[k].rest)?.[1].col);
+      const kin = s.kin.map((j) => [...at.entries()].find(([k]) => sprigs[k].core === j && !sprigs[k].rest)?.[1].col);
       const v = Math.max(c.h, floor) - (kin.some((k) => k?.axis === c.axis) ? (s.rest ? 400 : 34) : 0) + (c.axis ? 6 : 0) + r() * 6;
       if (v < cost) {
         cost = v;
@@ -179,7 +197,7 @@ function grow(atoms: AtomIn[], name: string, W: number, H: number, single: boole
     });
     best.h = y + 17;
     at.set(i, { col: best, y: ys, foot });
-    if (!s.rest) centre.set(s.core, ys[0]);
+    s.items.forEach((k, n) => (set[k] = ys[n]));
     left.delete(i);
   }
 
@@ -189,32 +207,31 @@ function grow(atoms: AtomIn[], name: string, W: number, H: number, single: boole
   const f = Math.min((H - 30 - low) / (top - low), 2);
   // What belongs together stays together: the drawing out is mostly between sprigs.
   // An axis with less on it is drawn out further, as long as nothing sinks below what it needs.
-  const inner = f > 1 ? 1 + (f - 1) * 0.55 : f;
+  let inner = f > 1 ? 1 + (f - 1) * 0.55 : f;
+  const size = clamp(f * 1.05, 0.72, 1.08);
+  const long = (k: number) => (CORE.has(atoms[k].kind) ? 35 : 27) * size;
   const pull = axes.map(() => f);
   const height = (p: { col: (typeof columns)[number]; foot: number }, y: number) => {
     const v = pull[p.col.axis];
     return low + (p.foot - low) * v + (y - p.foot) * Math.min(v, inner);
   };
-  const where = () => {
-    const y: number[] = [];
-    for (const [i, p] of at) sprigs[i].items.forEach((k, n) => (y[k] = height(p, p.y[n])));
-    return y;
-  };
+  /** Whether every atom's leaf still stands above those of the atoms it needs. */
   const sound = () => {
-    const y = where();
-    return atoms.reduce((n, a, i) => n + a.needs.filter((j) => y[j] > y[i]).length, 0);
+    const y: number[] = [];
+    for (const [i, p] of at) sprigs[i].items.forEach((k, n) => (y[k] = height(p, p.y[n]) - long(k) * 0.45));
+    return down.every((js, i) => js.every((j) => y[i] - y[j] > 4));
   };
-  const faults = sound();
+  // Drawn out evenly throughout, the order is that of the first placing.
+  while (inner < f && !sound()) inner = Math.min(f, inner + 0.06);
   axes.forEach((_, axis) => {
     const most = H * (axis ? 0.86 : 0.93) - 34;
     for (let v = Math.max(3.4, f); v > f; v -= 0.06) {
       pull[axis] = v;
       const crest = Math.max(0, ...[...at.values()].filter((p) => p.col.axis === axis).map((p) => height(p, p.y.at(-1)!)));
-      if (crest <= most && sound() <= faults) return;
+      if (crest <= most && sound()) return;
     }
     pull[axis] = f;
   });
-  const size = clamp(f * 1.05, 0.72, 1.08);
 
   const wander = () => (r() < 0.5 ? -1 : 1) * (8 + r() * 16);
   const crown = (axis: number) => {
@@ -251,9 +268,8 @@ function grow(atoms: AtomIn[], name: string, W: number, H: number, single: boole
     const lone = (n: number) => n > 0 && atoms[s.items[n]].kind === "witness" && atoms[s.items[n]].on === s.items[n - 1];
     const last = s.items.reduce((m, _, n) => (lone(n) ? m : n), 0);
     const feet = s.items.map((k, n) => {
-      const long = (CORE.has(atoms[k].kind) ? 35 : 27) * size;
-      const at = height(held, y[n]) - long * 0.45;
-      return { size: long, y: at, x: x0(at) + c.side * (n === last ? 18 : 22) };
+      const at = height(held, y[n]) - long(k) * 0.45;
+      return { size: long(k), y: at, x: x0(at) + c.side * (n === last ? 18 : 22) };
     });
     const tip = feet[last];
     const path: Cubic =

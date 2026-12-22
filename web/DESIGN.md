@@ -31,7 +31,7 @@ One idea carries the three levels: the same leaves are drawn at every distance a
 
 **Words and lines at level 0** have separate ground: stems and twigs keep to the inner side of the leaves and words to the outer side, so no line crosses a word. That is why the shrub is laid out in the pixels of the opened sheet, and again when the window changes size. Where there is not room for every title, what hangs on an atom gives way before the atom: statements and definitions are named first, the rest when pointed at or nearer. What an atom needs is drawn as threads only while it is pointed at or in focus.
 
-What an atom hangs on is what it proves, refutes or solves; failing that, a recorded relation (example of, contrasts with, illuminates); failing that, the last statement or definition it needs. One with none of these stands on the stem. In a few developments an atom that hangs on one thing needs another that stands higher.
+What an atom hangs on is what it proves, refutes or solves; failing that, a recorded relation (example of, contrasts with, illuminates); failing that, the last statement or definition it needs. One with none of these stands on the stem. Whatever an atom needs stands lower than it does, also when the two hang on different things: an example, a false claim or a problem that needs something from further up leaves its place and grows higher on a sprig of its own. The one exception is a circle in the library itself, where the definition of a normal subgroup and its equivalent conditions each name the other; there the one read first stands lower.
 
 **Kinds of atom** (level 0) are told by shape first, then by fill, then by tone:
 

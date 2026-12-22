@@ -379,3 +379,4 @@ import Arche.Lessons.Rings.Characteristic
 import Arche.Lessons.Rings.SideDivisors
 import Arche.Lessons.Rings.UniqueDivision
 import Arche.Lessons.Rings.DivisionClassification
+import Arche.Lessons.Rings.BasicIdeals

@@ -7,9 +7,9 @@ gist: A relatively prime family has only units as common divisors.
 body: |-
   For a nonempty family $A$ in an integral domain $R$, call the entries **relatively prime** if
   $$\operatorname{cd}(A)=R^\times.$$
-  Every unit divides everything, so it suffices to exclude nonunit common divisors. We extend this test to entries equal to zero. For instance $0,1$ are relatively prime since a divisor of $1$ is a unit.
+  Every unit divides everything, so it suffices to exclude nonunit common divisors. The convention for nonzero entries extends here to entries equal to zero. For instance $0,1$ are relatively prime since a divisor of $1$ is a unit.
 
-  For a pair $a,b$ distinguish the **Bézout condition** $ua+vb=1$ for some $u,v\in R$, also called relative primality. It implies our condition since a common divisor divides the sum. The converse fails even in an integral domain, as [[ring.gcd.false-bezout]] illustrates.
+  For a pair $a,b$ distinguish the **Bézout condition** $ua+vb=1$ for some $u,v\in R$, also called relative primality in the discussion of comaximal ideals [[ring.crt.comaximal]]. It implies our condition since a common divisor divides the sum. The converse fails even in an integral domain, as [[ring.gcd.false-bezout]] illustrates.
 source:
   path: library/evidence/common-factors.md
   original: true
@@ -22,7 +22,7 @@ requires:
   capability: read
   reason: Interpret a divisor of the identity as a unit.
 relations:
-- target: ring.content.gauss-ufd
+- target: ring.content.primitive
   reason: Primitivity uses this common divisor test on the coefficients.
   relation: illuminates
 - target: ring.coprime.lists
@@ -34,3 +34,6 @@ relations:
 - target: ring.gcd.false-bezout
   relation: illuminates
   reason: The pair of an integer and the indeterminate separates the two meanings.
+- relation: contrasts-with
+  target: ring.crt.comaximal
+  reason: Comaximality of the principal ideals asks for a linear combination equal to $1$.

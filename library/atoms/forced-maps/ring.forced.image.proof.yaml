@@ -2,9 +2,27 @@ id: ring.forced.image.proof
 kind: proof
 cluster: forced-maps
 status: draft
-body: Apply descent to ker f. A class [r] is sent to 0 precisely when r ∈ ker f, precisely when [r]
-  is zero. Equal outputs give a difference sent to zero, forcing equal inputs. Every class has a representative,
-  and conversely every r provides a class with output f(r), giving equality of ranges.
+title: Identifying the quotient by the kernel with the image
+gist: Two inputs have the same image precisely when their difference belongs to the kernel.
+body: |-
+  *The idea*
+
+  Quotienting by the kernel identifies inputs that the map cannot distinguish. To check that this removes every collision, first determine the classes sent to zero.
+
+  *The argument*
+
+  *Step 1.* The map factors through its kernel quotient. Apply descent with $I=\ker f$, so the induced map satisfies $g([r])=f(r)$.
+
+  *Step 2.* The kernel of $g$ contains only the zero class. Indeed $g([r])=0$ exactly when $r\in\ker f$, which says $[r]=[0]$.
+
+  *Step 3.* The induced map is injective. Equal outputs give $g([r]-[s])=0$, so $[r]-[s]=[0]$ and $[r]=[s]$.
+
+  *Step 4.* The ranges agree. Every class has a representative $r$, so its image is the value $f(r)$. Conversely every value $f(r)$ occurs at the class $[r]$. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
 source:
   path: library/sources/R.p073-076.maps.json
   part: image.proof

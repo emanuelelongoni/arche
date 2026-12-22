@@ -20,7 +20,7 @@ body: |-
   $$0=\deg_{X_j}X_k=\deg_{X_j}g+\deg_{X_j}b.$$
   Neither summand is negative, so $\deg_{X_j}g=0$. This works for every $j$.
 
-  *Step 3.* The ideal has no generator. Every nonconstant monomial has positive exponent in some variable, so $g$ must be constant. But $g\in I$, hence its constant coefficient is zero by the description of $I$ as the kernel of evaluation. This contradicts $g\ne0$. Thus the domain $S$ fails the principal ideal requirement [[ring.euclid.generator]]. $\blacksquare$
+  *Step 3.* The ideal has no generator. Every nonconstant monomial has positive exponent in some variable, so $g$ must be constant. But $g\in I$, hence its constant coefficient is zero by the description of $I$ as the kernel of evaluation. This contradicts $g\ne0$. Thus the domain $S$ fails the principal ideal requirement [[ring.ideals.pid]]. $\blacksquare$
 source:
   path: library/evidence/polynomial-inheritance.md
   original: true
@@ -42,13 +42,13 @@ requires:
   reason: Use the coefficient field as a domain.
 - atom: ring.poly.many
   capability: apply
-  reason: Supply the domain property for the whole ring and for the coefficients after one variable is
-    singled out.
+  reason: Supply the domain property for the whole ring and for the coefficients after one variable is singled
+    out.
 - atom: ring.factors.associates
   capability: apply
   reason: Turn membership of each variable in the proposed principal ideal into divisibility.
-- atom: ring.euclid.generator
-  capability: apply
+- atom: ring.ideals.pid
+  capability: read
   reason: Conclude that the domain fails to be a principal ideal domain.
 - atom: ring.poly.evaluation
   capability: apply
@@ -83,8 +83,8 @@ lean:
   path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
   declaration: Arche.PolyInheritance.origin
   scope: Proves the constant coefficient test by polynomial induction and evaluation by MvPolynomial.eval_zero.
-    Uses many for the domain clause and MvPolynomial.degreeOf_mul_eq (univariate degree after regrouping)
-    for each variable. The empty set of variables forces a constant by vars_eq_empty_iff_eq_C.
+    Uses many for the domain clause and MvPolynomial.degreeOf_mul_eq (univariate degree after regrouping) for
+    each variable. The empty set of variables forces a constant by vars_eq_empty_iff_eq_C.
 proves: ring.poly.origin
 hypotheses:
 - hypothesis: The coefficients form a field.

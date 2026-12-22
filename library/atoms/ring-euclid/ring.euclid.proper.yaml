@@ -5,7 +5,7 @@ status: draft
 title: Strict growth along proper divisibility
 gist: A proper divisor of a nonzero element has smaller norm in a Euclidean pair.
 body: |-
-  Let $(R,\delta)$ be a Euclidean pair as in [[ring.euclid.norm]]. For nonzero $a,b\in R$ say $a$ **properly divides** $b$ if $a\mid b$ but $b\nmid a$, using the divisibility of [[ring.factors.associates]]. Then
+  Let $(R,\delta)$ be a Euclidean pair as in [[ring.euclid.norm]]. For nonzero $a,b\in R$, proper divisibility [[ring.divisibility.proper]] excludes a unit multiplier. In a domain mutual divisibility [[ring.factors.associates]] is equivalent to such a multiplier by [[ring.factors.domain-strong]]. Thus the following is a strict norm inequality for proper divisors.
   $$a\mid b,\quad b\nmid a\quad\Longrightarrow\quad\delta(a)<\delta(b).$$
 source:
   path: library/evidence/euclidean-algorithm.md
@@ -18,7 +18,9 @@ requires:
 - atom: ring.factors.associates
   capability: read
   reason: Exclude the reverse divisibility of associates.
-relations:
-- relation: illuminates
-  target: ring.divisibility.proper
-  reason: The two definitions of proper divisibility agree because the Euclidean pair has an integral domain as its ring.
+- atom: ring.divisibility.proper
+  capability: read
+  reason: Use the definition excluding unit multiples.
+- atom: ring.factors.domain-strong
+  capability: apply
+  reason: Recognise why mutual divisibility suffices to exclude a proper divisor in a domain.

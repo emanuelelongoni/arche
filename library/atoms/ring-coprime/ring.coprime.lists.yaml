@@ -11,7 +11,7 @@ body: |-
 
   The list is **pairwise relatively prime** if for any two different positions $i \ne j$ the list $a_i, a_j$ of two entries is relatively prime.
 
-  The first condition tests one divisor against all the entries together. The second tests each pair separately. For two entries $a, b$ the first condition says that the integers $a$ and $b$ are relatively prime in the usual sense.
+  The first condition tests one divisor against all the entries together. The second tests each pair separately. For two entries $a, b$ the first condition says that the integers $a$ and $b$ are relatively prime in the usual sense. This is the common divisor test [[ring.gcd.relative]] with positive representatives. For integers it also gives a combination $ua+vb=1$ by [[ring.divisibility.coprime]]. In a general domain the combination required by [[ring.crt.comaximal]] can be a stronger condition.
 
   *With the greatest common divisor*
 
@@ -29,12 +29,12 @@ references:
 lean:
   path: lean/Arche/Lessons/Rings/CoprimeLists.lean
   declaration: Arche.Lessons.Rings.CoprimeLists.lists
-  scope: 'The definitions CommonDivisor, RelPrime and PairwiseRelPrime for lists of integers of every
-    length, with the pairs taken over different positions. The four clauses certify the remarks of the
-    text: relatively prime is the same as having 1 as greatest common divisor, a list of zeros (the empty
-    list included) has every positive integer as a common divisor, has no greatest one and is not relatively
-    prime, the list 2, 2 is not pairwise relatively prime, and for two integers the condition is gcd 1
-    in the library''s sense. The convention gcd = 0 for zeros is only named.'
+  scope: 'The definitions CommonDivisor, RelPrime and PairwiseRelPrime for lists of integers of every length,
+    with the pairs taken over different positions. The four clauses certify the remarks of the text: relatively
+    prime is the same as having 1 as greatest common divisor, a list of zeros (the empty list included) has
+    every positive integer as a common divisor, has no greatest one and is not relatively prime, the list 2,
+    2 is not pairwise relatively prime, and for two integers the condition is gcd 1 in the library''s sense.
+    The convention gcd = 0 for zeros is only named.'
 title: Relative primality of a list
 gist: Testing one pair at a time imposes a different condition from testing the whole list.
 parts:
@@ -44,3 +44,13 @@ parts:
   title: With the greatest common divisor
 - id: repeat
   title: Repeated positions
+relations:
+- relation: illuminates
+  target: ring.gcd.relative
+  reason: The integer test selects the positive member from each nonzero pair of opposite divisors.
+- relation: illuminates
+  target: ring.divisibility.coprime
+  reason: The integer linear combination test works for lists of any length.
+- relation: illuminates
+  target: ring.crt.comaximal
+  reason: A combination equal to $1$ makes the two principal ideals comaximal.

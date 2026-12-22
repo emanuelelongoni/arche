@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Every ideal is principal, so $R$ is a principal ideal domain. By [[ring.gcd.multipliers]], $H=M+(a)$ and $J=\{r:ra\in M\}$ are principal. But [[ring.gcd.product-reverse]] now gives
   $$M=HJ=(\alpha j)$$
-  for generators $\alpha,j$ of $H,J$. This contradicts nonprincipality. Thus every ideal has a single generator. The original domain already has $1\ne0$, commutative multiplication and no zero divisors, giving the conclusion of [[ring.euclid.generator]]. $\blacksquare$
+  for generators $\alpha,j$ of $H,J$. This contradicts nonprincipality. Thus every ideal has a single generator. The original domain already has $1\ne0$, commutative multiplication and no zero divisors, giving the definition in [[ring.ideals.pid]]. $\blacksquare$
 source:
   path: library/evidence/principal-families.md
   original: true
@@ -34,8 +34,8 @@ requires:
 - atom: ring.gcd.product-reverse
   capability: apply
   reason: Reconstruct the obstruction as a principal ideal.
-- atom: ring.euclid.generator
-  capability: apply
+- atom: ring.ideals.pid
+  capability: read
   reason: Combine principality with the domain hypothesis.
 parts:
 - id: idea

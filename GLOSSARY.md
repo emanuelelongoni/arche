@@ -11,7 +11,7 @@ One exactly identified piece of mathematics, in one file with a stable ID: a def
 _Avoid_: node, unit, card, lesson
 
 **Cluster**:
-A named neighbourhood of atoms with a stated scope. Personalisation chooses and orders clusters and developments, not adjacent atoms.
+A named neighbourhood of atoms with a stated scope. Personalisation chooses and orders clusters and readings, not adjacent atoms.
 
 **Relation**:
 A typed link from one atom to another with a reason that can be checked. An atom owns its outgoing relations.
@@ -29,34 +29,34 @@ A named capability on a named atom that a piece of work needs, with the reason. 
 **Glue**:
 A loose word for five different things, which are never one data type: a mathematical connection (an atom), an explanatory connection (an atom), a pedagogical decision, authored prose, and composition. Say which is meant.
 
-**Development** *(proposed)*:
-A sustained piece of exposition, from a few pages to a chapter, with a purpose, a stated assumed background and its own prose, citing the atoms it uses. The unit of teaching. Several developments may treat the same mathematics for different readers.
-_Avoid_: lesson (that is the instance), study page, route
+**Reading**:
+A sustained piece of exposition, from a few pages to a chapter, with a purpose, a stated assumed background and its own prose, citing the atoms it uses. The unit of teaching. Several readings may treat the same mathematics for different readers.
+_Avoid_: development (the older word, kept in the IDs `dev.*`, the folder `library/developments` and older documents), lesson (that is the instance), study page, route
 
 **Block** *(proposed)*:
-One item in a development: an atom shown from the library, a passage of prose, an activity, or a slot the server fills.
+One item in a reading: an atom shown from the library, a passage of prose, an activity, or a slot the server fills.
 
 **Activity** *(proposed)*:
-Mathematical work placed inside a development: a check or an exercise (a problem atom).
+Mathematical work placed inside a reading: a check or an exercise (a problem atom).
 
 **Check**:
-A short piece of work placed in a development where the mathematics calls for it. A dependent atom: it has its own Lean certificate and lives only in reference to its development. Unless it asks for a proof it has a determinate answer, given through an interactive form.
+A short piece of work placed in a reading where the mathematics calls for it. A dependent atom: it has its own Lean certificate and lives only in reference to its reading. Unless it asks for a proof it has a determinate answer, given through an interactive form.
 
 **Inquiry** *(name proposed)*:
-The level-2 unit: a small cluster of developments around one question, with the interconnections between them written and the whole thought through as teaching.
+The level-2 unit: a small cluster of readings around one question, with the interconnections between them written and the whole thought through as teaching.
 _Avoid_: cluster (that is an inventory of atoms), course, module
 
 **Treatise** *(name proposed)*:
 The level-3 unit: a cluster of inquiries.
 
 **Change request** *(proposed)*:
-A ticket from the author of a development or inquiry asking for a new atom or an edit to an existing one, reviewed for appropriateness and redundancy before it is acted on.
+A ticket from the author of a reading or inquiry asking for a new atom or an edit to an existing one, reviewed for appropriateness and redundancy before it is acted on.
 
 **Level**:
-A scale of composition. Level 0 is atoms, level 1 developments, level 2 inquiries, level 3 treatises, and so on; "level-$n$ unit" is always acceptable. Above level 1 the material is a partial order with a suggested spine and marked tangents, not a sequence.
+A scale of composition. Level 0 is atoms, level 1 readings, level 2 inquiries, level 3 treatises, and so on; "level-$n$ unit" is always acceptable. Above level 1 the material is a partial order with a suggested spine and marked tangents, not a sequence.
 
 **Lesson**:
-A development as one student actually receives it: variants chosen, slots filled, stored as read. Two students may never read the same lesson. A lesson has no fixed length and may span several sessions.
+A reading as one student actually receives it: variants chosen, slots filled, stored as read. Two students may never read the same lesson. A lesson has no fixed length and may span several sessions.
 
 **Session**:
 What a student happens to do in one sitting. It may end one lesson, review older work and begin another.

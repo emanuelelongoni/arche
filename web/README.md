@@ -50,4 +50,4 @@ npm run check:pages -- http://localhost:3100
 
 ## Not here
 
-Accounts, progress, search, comments, analytics, dark mode, deployment. The root `vercel.json` still turns off automatic Git deployments. To deploy to Vercel, the project's Root Directory must be `web`, and the server needs `library/` at run time, which has not been set up.
+Accounts, progress, search, comments, analytics, dark mode, deployment. What the owner sets up for accounts and for the review of solutions is in [SETUP.md](SETUP.md). The root `vercel.json` still turns off automatic Git deployments. To deploy to Vercel, the project's Root Directory must be `web`, and the server needs `library/` at run time, which has not been set up.

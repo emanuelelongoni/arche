@@ -5,7 +5,7 @@ about:
 capability: explain
 form: expression
 question: |-
-  Fix $g \in G$ and suppose $hgk = h'gk'$ with $h, h' \in H$ and $k, k' \in K$. Run the argument of the lemma on this equation: sort the letters so that $h^{-1}h'$ stands alone on one side. The element $h^{-1}h'$ lies in $H$. Type the largest subgroup of the form "$H \cap$ something" that the argument shows it lies in.
+  Fix $g \in G$ and suppose $hgk = h'gk'$ with $h, h' \in H$ and $k, k' \in K$. Argue as for $hk = h'k'$: sort the letters so that $h^{-1}h'$ stands alone on one side. The element $h^{-1}h'$ lies in $H$. Type the largest subgroup of the form "$H \cap$ something" that the argument shows it lies in.
 expression:
   grammar: >-
     Letters H, K, g, the symbol ∩ (or \cap), and inverses written ^{-1}, ^-1 or ⁻¹.
@@ -17,7 +17,7 @@ expression:
 explanation: |-
   Multiplying $hgk = h'gk'$ on the left by $h^{-1}$ and on the right by $k'^{-1}g^{-1}$ gives
   $$h^{-1}h' = g\,(k k'^{-1})\,g^{-1} .$$
-  The left side lies in $H$. The right side lies in $gKg^{-1}$, not in $K$. So the element with two addresses lives in $H \cap gKg^{-1}$, and it need not lie in $K$: in $S_3$ with $H = S_3$, $K = \langle (1\,2) \rangle$ and $g = (1\,3)$, the pairs $(e, e)$ and $\bigl((2\,3), (1\,2)\bigr)$ give the same element $g$, and $h^{-1}h' = (2\,3) \notin K$.
+  The left side lies in $H$. The right side lies in $gKg^{-1}$, not in $K$. So the element lies in $H \cap gKg^{-1}$, and it need not lie in $K$: in $S_3$ with $H = S_3$, $K = \langle (1\,2) \rangle$ and $g = (1\,3)$, the pairs $(e, e)$ and $\bigl((2\,3), (1\,2)\bigr)$ give the same element $g$, and $h^{-1}h' = (2\,3) \notin K$.
 lean:
   path: lean/Arche/Developments/ProductFormulaAmbiguity/Check07.lean
   declaration: Arche.Developments.ProductFormulaAmbiguity.Check07.certificate

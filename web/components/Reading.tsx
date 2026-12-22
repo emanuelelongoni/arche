@@ -1,19 +1,23 @@
 import type { Block } from "../lib/developments";
 import type { ProofMapView } from "../lib/proofmap";
+import { plainTitle } from "../lib/render";
 import { kindName } from "../lib/repo";
 import { AtomBlock } from "./Atom";
 import { Check } from "./Check";
 import { Html } from "./Html";
+import { Answer } from "./study/Answer";
+import { Live } from "./study/Live";
 
-/** An atom in the words of the lesson. Its kind is the link to the atom. */
-function Told({ id, kind, title, html }: { id: string; kind: string; title: string; html: string }) {
+/** An atom in the words of the reading. Its kind is the link to the atom. */
+function Told({ id, kind, title, html, reading }: { id: string; kind: string; title: string; html: string; reading?: string }) {
   return (
     <section className="atom atom--told" id={id} data-kind={kind}>
       <p className="atom__head">
-        <a href={`/atom/${id}`} className="atom__kind atom__open" title="Open the full statement and its proof">
-          {kindName(kind)}
+        {/* Its own page has everything known about it, and leads back here. */}
+        <a href={`/atom/${id}${reading ? `?from=${reading}` : ""}`} className="atom__open" data-leave="" title="Everything about it">
+          <span className="atom__kind">{kindName(kind)}</span>
+          {title && <span className="atom__title" dangerouslySetInnerHTML={{ __html: title }} />}
         </a>
-        {title && <span className="atom__title" dangerouslySetInnerHTML={{ __html: title }} />}
       </p>
       <Html className="atom__body" html={html} />
     </section>
@@ -45,7 +49,7 @@ function ProofMap({ view }: { view: ProofMapView }) {
   );
 }
 
-export function Lesson({ blocks }: { blocks: Block[] }) {
+export function Reading({ blocks, id }: { blocks: Block[]; id?: string }) {
   return (
     <article>
       {blocks.map((b, i) => {
@@ -53,7 +57,7 @@ export function Lesson({ blocks }: { blocks: Block[] }) {
           case "prose":
             return <Html key={i} className="prose" html={b.html} />;
           case "told":
-            return <Told key={i} {...b} />;
+            return <Told key={i} {...b} reading={id} />;
           case "pause":
             return (
               <section key={i} className="pause">
@@ -66,6 +70,8 @@ export function Lesson({ blocks }: { blocks: Block[] }) {
                 )}
               </section>
             );
+          case "live":
+            return <Live key={i} name={b.name} state={b.state} />;
           case "proofs":
             return <ProofMap key={i} view={b.view} />;
           case "check":
@@ -79,9 +85,10 @@ export function Lesson({ blocks }: { blocks: Block[] }) {
           default:
             return (
               <AtomBlock key={i} id={b.id} kind={b.kind} html={b.html}>
+                {b.type === "problem" && <Answer problem={b.id} title={plainTitle(b.id)} />}
                 {b.solution && (
-                  <details>
-                    <summary>Solution</summary>
+                  <details className="solution">
+                    <summary>Show a solution</summary>
                     <Html className="atom__body" html={b.solution} />
                   </details>
                 )}

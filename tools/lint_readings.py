@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Find what makes a development hard to read on a screen, in the order in which it is read.
 
-    python3 tools/lint_lessons.py [ID ...] [--summary]
+    python3 tools/lint_readings.py [ID ...] [--summary]
 
 Without IDs, every development. It lays the page out as a reader meets it (prose, the atoms shown,
 the exercises with their explanations) and reports:
@@ -32,9 +32,9 @@ LABEL = r"\((?:[ivx]{1,4}|[a-h]|\d)\)|\d+"
 POINT = re.compile(r"\b(conditions?|parts?|steps?|statements?|items?|cases?|rules?|claims?)\s+(" + LABEL + r")(?!\w)", re.I)
 PLACE = re.compile(
     r"\b(?:sections?|checks?|exercises?)\s+\d+\b|\b(?:in|from) the (?:previous|last|next|first|opening) section\b"
-    r"|\bat the (?:start|beginning|top) of (?:this|the) (?:development|page|lesson)\b|\bthe (?:table|list|example|picture) (?:at the start|above|earlier)\b"
+    r"|\bat the (?:start|beginning|top) of (?:this|the) (?:development|page|lesson|reading)\b|\bthe (?:table|list|example|picture) (?:at the start|above|earlier)\b"
     r"|\b(?:as|we) (?:saw|have seen|noted|said) (?:above|earlier)\b|\bread \S+(?: \S+){0,3} again\b", re.I)
-SELF = re.compile(r"\b(?:the|this) library(?:['’]s)?\b|\bArchē\b|\b(?:this|the next|the previous|another|an? later|an? earlier) development\b|\b(?:the|this|next) checks?\b|\batoms?\b", re.I)
+SELF = re.compile(r"\b(?:the|this) library(?:['’]s)?\b|\bArchē\b|\b(?:this|the next|the previous|another|an? later|an? earlier) (?:development|reading)\b|\b(?:the|this|next) checks?\b|\batoms?\b", re.I)
 BOOK = re.compile(r"\btextbooks?\b|\bchapter \d+\b|\b(?:Roman|Aluffi|Rotman|Dummit|Lang|Isaacs|Hungerford|Herstein|Artin)(?:['’]s)? (?:book|text|chapter|theorem \d|exercise)\b", re.I)
 MATHS = re.compile(r"\$\$[\s\S]+?\$\$|\$[^$]+\$")
 ATOMS = {p.stem: p for p in (ROOT / "library/atoms").glob("*/*.yaml")}

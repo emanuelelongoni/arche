@@ -22,6 +22,14 @@ export interface Atom {
   body: string;
   title?: string;
   gist?: string;
+  parts?: { id: string; title?: string; reason?: string }[];
+  techniques?: { atom: string; citation?: string }[];
+  references?: string[];
+  exercises?: unknown;
+  steps?: { id: string; output?: string; after?: string[] }[];
+  hypotheses?: { hypothesis: string; used_in?: string[] }[];
+  task?: { level?: number; form?: string };
+  source_proof_group?: string[];
   proves?: string;
   refutes?: string;
   solves?: string;
@@ -48,6 +56,7 @@ export const KIND: Record<string, string> = {
 export const kindName = (k: string) => KIND[k] ?? k.charAt(0).toUpperCase() + k.slice(1).replaceAll("-", " ");
 
 interface Store {
+  titled?: { id: string; kind: string; title: string }[];
   paths?: Map<string, string>;
   atoms: Map<string, Atom | null>;
   links?: Links;
@@ -102,9 +111,15 @@ export interface Incoming {
   examples: string[];
   falseClaims: string[];
   problems: string[];
+  /** Atoms of any kind that name this one among what they require. */
+  usedBy: string[];
+  /** Atoms that name this one in a relation. Which relation and why is in the atom that says it. */
+  relatedBy: string[];
+  comparisons: string[];
 }
 
 type Links = Map<string, Incoming>;
+const none = (): Incoming => ({ proofs: [], witnesses: [], solutions: [], examples: [], falseClaims: [], problems: [], usedBy: [], relatedBy: [], comparisons: [] });
 
 const REF = /^(?:- |\s+- |\s+)(?:atom|target): ['"]?([\w.\-]+)['"]?\s*$/;
 
@@ -114,9 +129,10 @@ const REF = /^(?:- |\s+- |\s+)(?:atom|target): ['"]?([\w.\-]+)['"]?\s*$/;
  */
 function scanLinks(): Links {
   const links: Links = new Map();
+  const titles: NonNullable<Store["titled"]> = [];
   const at = (id: string) => {
     let x = links.get(id);
-    if (!x) links.set(id, (x = { proofs: [], witnesses: [], solutions: [], examples: [], falseClaims: [], problems: [] }));
+    if (!x) links.set(id, (x = none()));
     return x;
   };
   for (const [id, file] of atomPaths()) {
@@ -124,30 +140,58 @@ function scanLinks(): Links {
     let kind = "";
     const single: Record<string, string> = {};
     const targets = new Set<string>();
+    const requires = new Set<string>();
+    const relates = new Set<string>();
+    const compares: string[] = [];
+    const mentions = new Set<string>();
     for (const line of readFileSync(file, "utf8").split("\n")) {
       const top = /^([a-z_]+):\s*(.*)$/.exec(line);
       if (top) {
         section = top[1];
         if (section === "kind") kind = top[2].trim();
+        else if (section === "title" && top[2]) titles.push({ id, kind, title: top[2].trim().replace(/^(['"])(.*)\1$/, "$2").replaceAll("''", "'") });
         else if (section === "proves" || section === "refutes" || section === "solves") single[section] = top[2].trim().replace(/^['"]|['"]$/g, "");
       } else if (section === "requires" || section === "relations" || section === "exercises") {
         const m = REF.exec(line);
-        if (m) targets.add(m[1]);
+        if (m) {
+          targets.add(m[1]);
+          if (section === "requires") requires.add(m[1]);
+          if (section === "relations") relates.add(m[1]);
+        }
+      } else if (section === "compares" || section === "source_proof_group") {
+        const m = /^\s*- ([\w.\-]+)\s*$/.exec(line);
+        if (m) compares.push(m[1]);
+      } else if (section === "references" && (kind === "problem" || kind === "solution")) {
+        const m = /^\s*- ([\w.\-]+)\s*$/.exec(line);
+        if (m) mentions.add(m[1]);
       }
     }
+    for (const t of requires) at(t).usedBy.push(id);
+    for (const t of relates) at(t).relatedBy.push(id);
+    for (const t of compares) at(t).comparisons.push(id);
     if (single.proves) at(single.proves).proofs.push(id);
     if (single.refutes) at(single.refutes).witnesses.push(id);
     if (single.solves) at(single.solves).solutions.push(id);
+    // A problem is about what it names, and about what its solution calls on.
+    if (kind === "problem") for (const t of mentions) targets.add(t);
+    if (kind === "solution" && single.solves) for (const t of mentions) if (!at(t).problems.includes(single.solves)) at(t).problems.push(single.solves);
     const list = kind === "example" ? "examples" : kind === "refuted-claim" ? "falseClaims" : kind === "problem" ? "problems" : null;
-    if (list) for (const t of targets) at(t)[list].push(id);
+    if (list) for (const t of targets) if (!at(t)[list].includes(id)) at(t)[list].push(id);
   }
+  store.titled = titles;
   for (const x of links.values()) for (const l of Object.values(x) as string[][]) l.sort();
   return links;
 }
 
 export function incoming(id: string): Incoming {
   store.links ??= scanLinks();
-  return store.links.get(id) ?? { proofs: [], witnesses: [], solutions: [], examples: [], falseClaims: [], problems: [] };
+  return store.links.get(id) ?? none();
+}
+
+/** Every atom that has a title. */
+export function titled() {
+  store.links ??= scanLinks();
+  return store.titled!;
 }
 
 export function readText(...parts: string[]): string {

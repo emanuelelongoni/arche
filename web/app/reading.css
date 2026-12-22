@@ -1,16 +1,16 @@
-/* A lesson: a stem to find one's way at the left, the text, and a margin at the right. */
+/* A reading: a stem to find one's way at the left, the text, and a margin at the right. */
 
-.page--lesson {
+.page--reading {
   --aside: 0px;
 }
-.page--lesson .page__head {
+.page--reading .page__head {
   margin-bottom: 40px;
 }
-.page--lesson .katex-display {
+.page--reading .katex-display {
   max-width: 100%;
 }
 @media (min-width: 1000px) {
-  .page--lesson {
+  .page--reading {
     --aside: 228px;
     --gap: 44px;
     /* The text and its margin are centred together. */
@@ -20,12 +20,12 @@
     left: 14px;
     position: relative;
   }
-  .page--lesson .page__head h1 {
+  .page--reading .page__head h1 {
     margin-right: -120px;
   }
 }
 @media (min-width: 1240px) {
-  .page--lesson {
+  .page--reading {
     --aside: 256px;
     --gap: 52px;
     left: 40px;
@@ -246,6 +246,15 @@
   .way:not(:hover, :focus-within) {
     width: 14px;
   }
+  /* Closed, it is only the stem: hidden words must not lie over the text and take its clicks. */
+  .way:not(:hover, :focus-within) ol {
+    width: 13px;
+    flex: none;
+  }
+  .way:not(:hover, :focus-within) a {
+    width: 13px;
+    overflow: hidden;
+  }
   .way:is(:hover, :focus-within) {
     padding-right: 30px;
     background: var(--air);
@@ -298,25 +307,7 @@
   }
 }
 
-/* ── An atom in the words of the lesson ──────────────────────────────────────────────────── */
-.atom__open {
-  display: inline-block;
-  text-decoration: none;
-}
-.atom__open::after {
-  content: "\2197";
-  font-variant-caps: normal;
-  letter-spacing: 0;
-  font-size: 0.78em;
-  margin-left: 5px;
-  opacity: 0.55;
-}
-.atom__open:hover::after {
-  opacity: 1;
-}
-.atom--told .atom__title {
-  display: block;
-}
+/* ── An atom in the words of the reading ──────────────────────────────────────────────────── */
 
 /* ── A pause ─────────────────────────────────────────────────────────────────────────────── */
 .pause {
@@ -629,5 +620,12 @@
 @media print {
   .way {
     display: none;
+  }
+}
+@media (max-width: 640px) {
+  /* The ground of a step reaches past its text, and on a phone past the card. */
+  .check__form .step {
+    margin-left: 0;
+    margin-right: 0;
   }
 }

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Own } from "./study/Own";
 
 /** The leaf of design/brand/mark-laurel.svg, drawn small. */
 export function Mark() {
@@ -16,11 +17,12 @@ export function Mark() {
 export function Header({ children, home = "/" }: { children?: ReactNode; home?: string }) {
   return (
     <header className="top">
-      <Link href={home} className="top__home" aria-label="Archē, to the plant">
+      <Link href={home} className="top__home" aria-label="Archē, to the tree">
         <Mark />
         <span>Archē</span>
       </Link>
       {children}
+      <Own />
     </header>
   );
 }

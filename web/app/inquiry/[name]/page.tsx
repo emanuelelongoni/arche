@@ -42,7 +42,7 @@ export default async function InquiryPage({ params }: Props) {
     <>
       <Header home={`/?in=${q.name}`}>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href={`/?in=${q.name}`}>Back to the plant</Link>
+          <Link href={`/?in=${q.name}`}>Back to the tree</Link>
         </nav>
       </Header>
       <main className="page">

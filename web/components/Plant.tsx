@@ -7,7 +7,6 @@ import { Header } from "./Mark";
 import { PlantEngine, type Place, type Spot } from "../lib/plant/engine";
 import type { View } from "../lib/plant/flight";
 import { layoutPlant, type PlantIn, type Scene } from "../lib/plant/layout";
-import { KEY, SHAPES, lookOf } from "../lib/plant/paint";
 
 const round = (n: number, d: number) => Number(n.toFixed(d));
 
@@ -35,8 +34,9 @@ function fromQuery(e: PlantEngine, search: string): { view: View; focus: Spot | 
   if (at) {
     const dev = e.scene.devs.findIndex((d) => d.dev === at);
     if (dev >= 0) return { view: e.viewOf({ type: "dev", index: dev }), focus: { type: "dev", index: dev } };
-    const leaf = e.scene.leaves.findIndex((l) => l.id === at);
-    if (leaf >= 0) return { view: e.viewOf({ type: "leaf", index: leaf }), focus: { type: "leaf", index: leaf } };
+    // An atom is not on the tree itself: the way back from it leads to the first reading that has it.
+    const leaf = e.scene.leaves.find((l) => l.id === at);
+    if (leaf) return { view: e.viewOf({ type: "dev", index: leaf.dev }), focus: { type: "dev", index: leaf.dev } };
   }
   const tree = e.scene.trees.findIndex((t) => t.name === q.get("in"));
   if (tree >= 0) return { view: e.viewOf({ type: "tree", index: tree }), focus: null };
@@ -69,8 +69,8 @@ function nameOf(scene: Scene, s: Spot): string {
   if (s.type === "canopy") return `${scene.canopies[s.index].title}. ${scene.canopies[s.index].question} Press Enter to go in.`;
   if (s.type === "dev") {
     const d = scene.devs[s.index];
-    if (d.gathered) return `${d.question} To come. Press Enter to go in, and again for its page.`;
-    return d.dev ? `${d.question} ${d.role === "spine" ? "On the spine." : "Off the spine."} Press Enter to go in, and again to read.` : `${d.handle.replaceAll("-", " ")}. Planned, not written.`;
+    if (d.gathered) return `${d.question} To come. Press Enter to open its page.`;
+    return d.dev ? `${d.question} ${d.role === "spine" ? "On the spine." : "Off the spine."} Press Enter to read.` : `${d.handle.replaceAll("-", " ")}. Planned, not written.`;
   }
   const l = scene.leaves[s.index];
   return `${l.name}, ${l.kind.replaceAll("-", " ")}. Press Enter to read.`;
@@ -167,7 +167,6 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
   }, [listed]);
 
   const inquiry = place.inquiry === null ? null : data.inquiries[place.inquiry];
-  const dev = place.dev === null ? null : engine.current?.scene.devs[place.dev];
   const tree = place.tree === null ? null : data.trees[place.tree];
   // From the garden, the way to the chapters of whichever tree has them.
   const chapters = place.level === 3 ? data.trees.find((t) => t.chapters)?.chapters : place.level === 2 ? tree?.chapters : null;
@@ -192,25 +191,15 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
           {inquiry && (
             <>
               <i aria-hidden="true" />
-              <button type="button" aria-current={dev ? undefined : "true"} onClick={() => engine.current?.enter({ type: "canopy", index: place.inquiry! })}>
+              <button type="button" aria-current="true" onClick={() => engine.current?.enter({ type: "canopy", index: place.inquiry! })}>
                 {inquiry.title}
               </button>
-            </>
-          )}
-          {dev && (
-            <>
-              <i aria-hidden="true" className="crumbs__last" />
-              <span className="crumbs__last">{dev.question}</span>
             </>
           )}
         </nav>
         <div className="top__side">
           <div className="go" hidden={listed || (place.level > 1 && !chapters)}>
-            {place.level === 0 && dev?.dev ? (
-              <button type="button" className="btn btn--primary" onClick={(ev) => engine.current?.open(`/read/${dev.dev}`, ev.metaKey)}>
-                {dev.gathered ? "See what it is built from" : "Read this lesson"}
-              </button>
-            ) : inquiry ? (
+            {inquiry ? (
               <button type="button" className="btn" onClick={(ev) => engine.current?.open(`/inquiry/${inquiry.name}`, ev.metaKey)}>
                 About this inquiry
               </button>
@@ -221,13 +210,13 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
             ) : null}
           </div>
           <button type="button" className="btn btn--quiet" aria-expanded={listed} onClick={() => setListed(!listed)}>
-            {listed ? "As a plant" : "As a list"}
+            {listed ? "As a tree" : "As a list"}
           </button>
         </div>
       </Header>
 
       <div className="plant__stage" data-ready={ready}>
-        <canvas ref={canvas} tabIndex={0} role="application" aria-roledescription="plant" aria-label="A garden of trees, one for each subject, with inquiries, developments and atoms, and roots between the trees. Arrow keys move, Enter goes in, Escape goes out. The same content follows as a list." onKeyDown={keys} onBlur={() => engine.current?.setFocus(null)} />
+        <canvas ref={canvas} tabIndex={0} role="application" aria-roledescription="plant" aria-label="A garden of trees, one for each subject, with inquiries and their readings, and roots between the trees. Arrow keys move, Enter goes in, Escape goes out. The same content follows as a list." onKeyDown={keys} onBlur={() => engine.current?.setFocus(null)} />
         <div ref={words} className="plant__words" aria-hidden="true" />
       </div>
       <p className="sr" aria-live="polite">{spoken}</p>
@@ -246,21 +235,6 @@ export function Plant({ data, children }: { data: PlantIn; children: ReactNode }
           </>
         )}
       </aside>
-
-      <ul className="key" data-on={place.level === 0 && !listed} aria-label="Kinds of leaf">
-        {KEY.map(({ kind, name }) => {
-          const l = lookOf(kind);
-          const v = (t: string | null) => (t ? `var(--${{ deep: "canopy-deep", tint: "canopy-tint", spring: "mastery-learning" }[t] ?? t})` : "none");
-          return (
-            <li key={kind}>
-              <svg viewBox="-12 -21 24 24" width="17" height="17" aria-hidden="true">
-                <path d={SHAPES[l.shape]} transform={`scale(${18 * l.wide * l.long * 1.1} ${18 * l.long})`} fill={v(l.fill)} stroke={v(l.line)} strokeWidth="1.3" vectorEffect="non-scaling-stroke" />
-              </svg>
-              {name}
-            </li>
-          );
-        })}
-      </ul>
 
       <section className="listing" data-on={listed} aria-label="The same as a list" onFocus={() => setListed(true)}>
         {children}

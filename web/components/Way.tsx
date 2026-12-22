@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * The way through a lesson: a stem at the left with a bud for each part. Its words show at the top
+ * The way through a reading: a stem at the left with a bud for each part. Its words show at the top
  * of the page, and afterwards when the pointer or the focus is on it. On a small screen it is a
  * button that opens the same list.
  */
@@ -52,7 +52,7 @@ export function Way({ title, parts }: { title: string; parts: { id: string; html
 
   if (!parts.length) return null;
   return (
-    <nav className="way" ref={nav} aria-label="Parts of this lesson" data-fresh={fresh} data-open={open}>
+    <nav className="way" ref={nav} aria-label="Parts of this reading" data-fresh={fresh} data-open={open}>
       <button type="button" className="way__button" aria-expanded={open} onClick={() => setOpen(!open)}>
         Contents
       </button>

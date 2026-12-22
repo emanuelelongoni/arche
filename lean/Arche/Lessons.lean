@@ -597,3 +597,10 @@ import Arche.Lessons.Modular.LucasCoefficients
 import Arche.Lessons.Modular.LucasColumns
 import Arche.Lessons.Modular.WolstenholmePolynomial
 import Arche.Lessons.Modular.WolstenholmeSquares
+import Arche.Lessons.Modular.PowerSums
+import Arche.Lessons.Modular.ReducedPolynomials
+import Arche.Lessons.Modular.Selections
+import Arche.Lessons.Modular.SelectionsPrime
+import Arche.Lessons.Primes.Bertrand
+import Arche.Lessons.Primes.CentralBinomial
+import Arche.Lessons.Primes.Legendre

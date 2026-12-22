@@ -1,0 +1,58 @@
+id: x.ring.splitting.quotient.solution
+kind: solution
+cluster: ring-splitting
+status: draft
+title: Summing the projected terms
+gist: Each term evaluates to its own residue class and their sum represents the modulus itself.
+body: |-
+  *Answer*
+
+  The value is $f+I=I$, the zero of the quotient. Projecting each term separately gives the same class as projecting the original polynomial.
+
+  *The argument*
+
+  *Step 1.* The evaluated term of index $j$ is $a_jX^j+I$. Indeed $(a_j+I)(X+I)^j=a_jX^j+I$ by [[ring.forced.classeslaw]], including $j=0$ since the projection preserves $1$.
+
+  *Step 2.* The full sum vanishes at $X+I$. The same projection preserves sums, so
+  $$f^i(X+I)=\sum_j(a_jX^j+I)=\left(\sum_j a_jX^j\right)+I=f+I.$$
+  Since $f\in(f)$, this is $I$, as in the general evaluation identity [[ring.splitting.quotient]]. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 34
+  last: 34
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Compute the power of the variable class and add the resulting classes.
+- atom: ring.splitting.quotient
+  capability: apply
+  reason: Identify the class of the modulus with the zero of this field.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Project the terms
+  output: The evaluated term of index $j$ is $a_jX^j+I$.
+  after: []
+- id: s2
+  title: Add the classes
+  output: The full sum vanishes at $X+I$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/RootCopy.lean
+  declaration: Arche.RootCopy.quotient
+  scope: AdjoinRoot is the polynomial quotient. Uses PrincipalIdealRing.isMaximal_of_irreducible, the
+    quotient Field instance and field-map injectivity. Expands every p with as_sum_support_C_mul_X_pow
+    and eval₂_eq_sum, distributes the projection and uses mk_self.
+solves: x.ring.splitting.quotient
+hypotheses:
+- hypothesis: The modulus is irreducible over a field.
+  used_in: []
+  note: These assumptions make the quotient a field. The displayed calculation needs only the quotient
+    ring operations.

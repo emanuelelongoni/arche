@@ -1,0 +1,28 @@
+id: ring.splitting.diagram
+kind: explanation
+cluster: ring-splitting
+status: draft
+title: The two copies of the coefficient field
+gist: The quotient contains the classes of the constants. The renamed field contains the constants themselves
+  and one new symbol for every other class.
+body: |-
+  In the quotient construction [[ring.splitting.quotient]] write $E=F[X]/(f)$ for an irreducible $f$ and $i(c)=[c]$. The two rows below show what the bijection of [[ring.splitting.rename]] does.
+  $$\begin{array}{ccc}
+   E & \xrightarrow{\ h\ } & F\cup K\\
+   \cup && \cup\\
+   i(F)&\xrightarrow{\ i^{-1}\ }&F
+  \end{array}$$
+  The top row sends the root $[X]$ to $h([X])$. If this class was already $[c]$, its new name is $c$. Otherwise its new name is $k_{[X]}$. For example, modulo $X-3$ over $\mathbb Q$ the two classes $[X]$ and $[3]$ agree. There the root already has its original name $3$.
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 11
+  last: 11
+references: []
+requires:
+- atom: ring.splitting.quotient
+  capability: read
+  reason: Locate the embedded scalars and the root class in E.
+- atom: ring.splitting.rename
+  capability: read
+  reason: Read the restriction of the upper map as the inverse on the embedded field.

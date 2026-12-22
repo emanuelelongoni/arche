@@ -1,0 +1,21 @@
+id: ring.splitting.false-union
+kind: refuted-claim
+cluster: ring-splitting
+status: draft
+title: Does equality of the total cardinalities suffice?
+gist: An infinite set can have the same size as a proposed target even when no bijection respects the
+  prescribed coefficient names.
+body: The following claim is false. Let $i:F\to E$ be a field embedding [[fld.choices.embedding]], and
+  take a set $K$ disjoint from $F$. If $F\cup K$ and $E$ have the same cardinality, meaning a bijection
+  exists between them, then one can choose such a bijection $h:E\to F\cup K$ satisfying $h(i(c))=c$ for
+  all $c\in F$.
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 15
+  last: 15
+references: []
+requires:
+- atom: fld.choices.embedding
+  capability: read
+  reason: Specify the coefficient images whose names the claimed bijection must fix.

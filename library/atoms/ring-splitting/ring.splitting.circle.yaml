@@ -1,0 +1,27 @@
+id: ring.splitting.circle
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Calculation in a quadratic quotient
+gist: In the real polynomial quotient by $X^2+1$ the new root squares to $-1$, gives a linear factorisation
+  and permits explicit division.
+body: |-
+  Over $\mathbb R$ the polynomial $f=X^2+1$ is irreducible [[fld.choices.generator]]. In the field $E=\mathbb R[X]/(f)$ of [[ring.splitting.quotient]] put $a=[X]$ and identify real scalars with their classes. Then
+  $$a^2=-1,\qquad (1+a)\frac{1-a}{2}=1,\qquad f(T)=(T-a)(T+a)\quad\text{in }E[T].$$
+  The last identity is a splitting [[fld.choices.splitting]], with a new variable $T$ distinct from the element $a$.
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 6
+  last: 6
+references: []
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Test irreducibility over the reals.
+- atom: ring.splitting.quotient
+  capability: read
+  reason: Interpret the variable class in the quotient field.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Interpret the product in the new indeterminate.

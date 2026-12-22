@@ -1,0 +1,37 @@
+id: x.ring.splitting.quotient
+kind: problem
+cluster: ring-splitting
+status: draft
+title: Evaluating a polynomial modulo its own ideal
+gist: Compute the value at the variable class by tracing each term through the quotient map.
+body: Let $F$ be a field [[ring.witt.field]], $f=\sum_{j=0}^{n}a_jX^j\in F[X]$ irreducible [[fld.choices.generator]]
+  and $I=(f)$. Let $i$ take $a\in F$ to $a+I$ in the quotient [[ring.quotient.ring]]. Apply $i$ to the
+  coefficients of $f$ as in [[ring.content.maps]]. Prove directly that the resulting polynomial $f^i$
+  vanishes at $X+I$.
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 35
+  last: 35
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Identify the coefficient ring of the given polynomial.
+- atom: fld.choices.generator
+  capability: read
+  reason: Use an irreducible modulus as in the field construction.
+- atom: ring.quotient.ring
+  capability: read
+  reason: Use coset arithmetic for the variable class.
+- atom: ring.content.maps
+  capability: read
+  reason: Read the superscript on the transported polynomial.
+exercises:
+- atom: ring.splitting.quotient
+  capability: apply
+- atom: ring.forced.classeslaw
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

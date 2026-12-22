@@ -1,0 +1,89 @@
+id: ring.splitting.rename.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Matching the complementary sets
+gist: The inverse on the embedded field and the fresh names on its complement fit together to give the
+  required isomorphism.
+body: |-
+  *The idea*
+
+  Before choosing any new names, the whole of $i(F)$ has already been assigned its names. Only the complement can fill the unused places. Matching the two whole sets by size can fail to respect this assignment, as in [[ring.splitting.false-union]].
+
+  *The argument*
+
+  *Step 1.* The displayed map $h$ is a bijection. The embedding [[fld.choices.embedding]] is injective, so each element of $i(F)$ has a unique original name $c$. The remaining elements correspond bijectively to the symbols $k_z$. These assignments have disjoint domains and disjoint images and together exhaust both sets. When $i(F)=E$, no fresh names are needed.
+
+  *Step 2.* The transported field contains $F$ as a subfield. Transport the ring by [[ring.splitting.transport]]. Commutativity is preserved, $h(0)\ne h(1)$ by injectivity, and a nonzero $h(z)$ has inverse $h(z^{-1})$. These are the field laws [[ring.witt.field]]. For $a,b\in F$,
+  $$a+b=h(i(a)+i(b))=h(i(a+b)),\qquad ab=h(i(a)i(b))=h(i(ab)).$$
+  The right sides are exactly the original sum and product. The same holds for $0,1$, so [[fld.tower.extension]] applies.
+
+  *Step 3.* Evaluation over the renamed field uses the original coefficients. Apply [[ring.splitting.transport]] to $p^i$ and $z$. Every coefficient $i(c)$ becomes $h(i(c))=c$, so the resulting identity is $p(h(z))=h(p^i(z))$. In particular a root in the copy gives a root over the original scalars. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 26
+  last: 26
+references: []
+requires:
+- atom: fld.choices.embedding
+  capability: apply
+  reason: Use the inverse on the image and the preservation of scalar arithmetic.
+- atom: ring.splitting.transport
+  capability: apply
+  reason: Carry both ring operations and the evaluation identity across the chosen bijection.
+- atom: ring.witt.field
+  capability: apply
+  reason: Check inverses and survival of the identity.
+- atom: fld.tower.extension
+  capability: apply
+  reason: Identify the old field as a subfield with unchanged operations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Match the two pieces
+  output: The displayed map $h$ is a bijection.
+  after: []
+- id: s2
+  title: Recover the old arithmetic
+  output: The transported field contains $F$ as a subfield.
+  after:
+  - s1
+- id: s3
+  title: Preserve the equation
+  output: Evaluation over the renamed field uses the original coefficients.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RootCopy.lean
+  declaration: Arche.RootCopy.rename
+  scope: Uses a disjoint sum F ⊕ (E minus the image), with Sum.inl the original-coefficient inclusion.
+    Equiv.ofInjective and sumCompl supply the bijection. Equiv.field transports the field and map_map
+    with eval_map_apply proves the evaluation identity.
+proves: ring.splitting.rename
+hypotheses:
+- hypothesis: The two rings are fields.
+  used_in:
+  - s2
+- hypothesis: The map i is an injective unital field map.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: There is exactly one fresh name for each element of the complement.
+  used_in:
+  - s1
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: Carry the arithmetic and polynomial identity across the chosen bijection.
+  span:
+  - s2
+  - s3
+relations:
+- target: ring.splitting.false-union
+  relation: illuminates
+  reason: Distinguish unrestricted cardinal equality from agreement on the embedded subfield.

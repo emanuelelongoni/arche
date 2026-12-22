@@ -1,0 +1,29 @@
+id: ring.splitting.root
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Adjoining a root over the original field
+gist: Every positive-degree polynomial over a field has a root in a field containing the original coefficient
+  field.
+body: Let $F$ be a field [[ring.witt.field]] and let $p\in F[X]$ have positive degree [[ring.content.polynomials]].
+  Some field extension $F\subseteq L$ [[fld.tower.extension]] contains a root $a$ of $p$ [[ring.reduction.root]].
+  The arithmetic on the subset $F$ is unchanged.
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 29
+  last: 29
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Work with inverses of all nonzero scalars.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Require a genuine positive power of X to occur.
+- atom: fld.tower.extension
+  capability: read
+  reason: Require the extension to contain the given coefficient field.
+- atom: ring.reduction.root
+  capability: read
+  reason: Specify the vanishing equation in the extension.

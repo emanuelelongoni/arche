@@ -1,0 +1,34 @@
+id: ring.splitting.complex
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Real polynomials over the complex numbers
+gist: Every real polynomial of degree above one splits over the complex numbers and becomes reducible
+  there, even if it is irreducible over the reals.
+body: Let $p\in\mathbb R[X]$ have degree at least $2$ [[ring.content.polynomials]]. After coefficient
+  inclusion into $\mathbb C$ [[ring.content.maps]], $p$ splits into linear factors [[fld.choices.splitting]]
+  and is reducible [[fld.choices.generator]]. This includes every irreducible real polynomial of degree
+  above $1$.
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 10
+  last: 10
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Specify the minimum degree for two nonconstant factors.
+- atom: ring.content.maps
+  capability: read
+  reason: Include the real coefficients in the complex field.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Count linear factors with multiplicities.
+- atom: fld.choices.generator
+  capability: read
+  reason: Interpret reducibility over the new field by lower-degree factors.
+relations:
+- target: geo.vanish.exchange
+  relation: illuminates
+  reason: The real polynomial X squared plus 1 illustrates the transition to conjugate linear factors.

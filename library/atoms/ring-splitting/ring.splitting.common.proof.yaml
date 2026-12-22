@@ -1,0 +1,86 @@
+id: ring.splitting.common.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: A common divisor becomes visible at a root
+gist: A combination equal to $1$ excludes a common zero. In a field splitting both inputs, a common nonunit
+  divisor would supply such a zero.
+body: |-
+  *The idea*
+
+  Looking for roots only in the coefficient field can miss a whole common quadratic. Passing to a field where both polynomials split removes that difficulty. In the other direction an identity with value $1$ remains valid however far the field is enlarged.
+
+  *The argument*
+
+  *Step 1.* Relative primality rules out a common root in every extension. We quote the Bézout test for polynomials over a field. If the pair is relatively prime there are $u,v\in F[X]$ with $uf+vg=1$. In any extension substitute a proposed common root $a$ [[ring.reduction.root]]. Coefficient inclusion and evaluation preserve sums and products by the quoted substitution laws, so
+  $$1=u(a)f(a)+v(a)g(a)=0.$$
+  This contradicts the field law $1\ne0$ [[ring.witt.field]].
+
+  *Step 2.* If no extension supplies a common root, every common divisor is a unit. Let $t$ divide both inputs. Since at least one is nonzero, so is $t$. Choose a common extension splitting all nonconstant inputs by [[ring.splitting.family]]. A nonzero constant is already a scalar times an empty product. Thus $t$ divides a nonzero split polynomial there. We quote the fact that a divisor of a nonzero split polynomial over a field also splits. If $t$ were a nonunit, it would have positive degree by [[ring.content.units]] and keep that degree under the embedding [[fld.choices.embedding]]. Its splitting [[fld.choices.splitting]] would supply a root $a$. Writing $f=tu$, $g=tv$ by [[ring.factors.associates]] gives $f(a)=t(a)u(a)=0$ and $g(a)=t(a)v(a)=0$, contrary to the assumption. Thus the pair is relatively prime. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 7
+  last: 7
+references: []
+requires:
+- atom: ring.reduction.root
+  capability: apply
+  reason: Evaluate both inputs at the proposed root.
+- atom: ring.witt.field
+  capability: apply
+  reason: Exclude equality of zero and the identity after substitution.
+- atom: ring.splitting.family
+  capability: apply
+  reason: Put the inputs in a single field where their nonconstant factors split.
+- atom: ring.content.units
+  capability: apply
+  reason: Turn noninvertibility of a nonzero polynomial into positive degree.
+- atom: fld.choices.embedding
+  capability: apply
+  reason: Preserve positive degree when coefficients are included.
+- atom: fld.choices.splitting
+  capability: apply
+  reason: Obtain a root from a positive-degree product of linear factors.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Transfer a root of the common divisor to both multiples.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exclude a common zero
+  output: Relative primality rules out a common root in every extension.
+  after: []
+- id: s2
+  title: Split the common divisor
+  output: If no extension supplies a common root, every common divisor is a unit.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/SplitTower.lean
+  declaration: Arche.RootCopy.common
+  scope: Uses IsRelPrime.isCoprime and evaluation of the identity in exclude. In the converse splitFamily
+    and Splits.of_dvd apply to a nonzero input. Uses isUnit_map and Splits.exists_eval_eq_zero on the
+    common divisor. Shared quantifies over fields in the base universe, and exclude works in any universe.
+proves: ring.splitting.common
+hypotheses:
+- hypothesis: The inputs are over a field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: At least one input is nonzero.
+  used_in:
+  - s2
+- hypothesis: The inputs are relatively prime in the forward direction.
+  used_in:
+  - s1
+- hypothesis: No extension supplies a common root in the reverse direction.
+  used_in:
+  - s2
+annotations:
+  quoted:
+  - Bézout identity for relatively prime polynomials over a field, preservation of addition and multiplication
+    by substitution, and splitting of divisors of nonzero split polynomials.

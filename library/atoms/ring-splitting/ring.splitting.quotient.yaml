@@ -1,0 +1,44 @@
+id: ring.splitting.quotient
+kind: statement
+cluster: ring-splitting
+status: draft
+title: The variable becomes a root in a field quotient
+gist: Modulo an irreducible polynomial the constants embed and substitution of the variable class is the
+  quotient projection.
+body: |-
+  Let $F$ be a field [[ring.witt.field]], $f\in F[X]$ irreducible [[fld.choices.generator]], and $I=(f)$ the ideal of multiples [[ring.factors.associates]]. The ideal is maximal [[ring.maximal.definition]] and the quotient ring [[ring.quotient.ring]] $E=F[X]/I$ is a field. Write $[p]=p+I$. The map $i:F\to E$, $c\mapsto[c]$, is an embedding [[fld.choices.embedding]].
+
+  For every $p\in F[X]$ let $p^i$ mean the result of applying $i$ to its coefficients [[ring.content.maps]]. Then
+  $$p^i([X])=[p],\qquad f^i([X])=[f]=0.$$
+  In particular $[X]$ is a root [[ring.reduction.root]] of $f^i$.
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 25
+  last: 25
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Specify the scalars used for polynomial division.
+- atom: fld.choices.generator
+  capability: read
+  reason: Interpret irreducibility over a field by polynomial factors.
+- atom: ring.factors.associates
+  capability: read
+  reason: Read membership in the ideal as being a multiple of f.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Specify maximality of the defining ideal.
+- atom: ring.quotient.ring
+  capability: read
+  reason: Interpret each bracket as a residue class.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Distinguish the copy of the constants from a quotient of them.
+- atom: ring.content.maps
+  capability: read
+  reason: Apply the coefficient inclusion before evaluating.
+- atom: ring.reduction.root
+  capability: read
+  reason: Recognise the zero value as a root condition.

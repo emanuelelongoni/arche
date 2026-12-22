@@ -2,8 +2,10 @@ id: geo.vanish.minimal
 kind: statement
 cluster: vanishing
 status: draft
-body: Let a be algebraic over a field K. If a monic irreducible polynomial over K vanishes at a,
-  it is the minimal polynomial of a over K.
+body: Let $a$ be algebraic over a field $K$ as in [[fld.choices.generator]]. If a monic irreducible polynomial
+  over $K$ [[ring.content.criteria]] vanishes at $a$ [[ring.reduction.root]] after coefficient inclusion
+  [[ring.content.maps]], it is the minimal polynomial of $a$ over $K$. Here monic means that the leading
+  coefficient is $1$. This identification is quoted.
 source:
   path: library/sources/F.p021-024.conjugates.json
   part: minimal
@@ -29,3 +31,5 @@ relations:
 - relation: illuminates
   target: fld.tower.polynomial
   reason: The tower reading uses divisibility over ℚ from another part of the same theorem.
+title: Identifying a minimal polynomial by irreducibility
+gist: A monic irreducible polynomial vanishing at an algebraic element is its minimal polynomial.

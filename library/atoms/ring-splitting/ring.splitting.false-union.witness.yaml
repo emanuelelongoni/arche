@@ -1,0 +1,51 @@
+id: ring.splitting.false-union.witness
+kind: witness
+cluster: ring-splitting
+status: draft
+title: A new point with no preimage
+gist: Adding a point to the rational numbers leaves the total cardinality unchanged but a bijection fixing
+  every rational cannot reach the extra point.
+body: |-
+  *The example*
+
+  Take $F=E=\mathbb Q$, let $i$ be the identity and let $K=\{\star\}$ consist of one fresh symbol. The proposed map would have to fix every rational.
+
+  *The argument*
+
+  *Step 1.* Both sets are countably infinite. We quote countable infinitude of $\mathbb Q$ and its preservation on adjoining one point. Concretely, in an enumeration $q_0,q_1,\ldots$ one can put $\star$ first and shift each $q_j$ one place. Thus a bijection of the underlying sets exists.
+
+  *Step 2.* No bijection can fix the rational numbers and reach the new point. The identity is an embedding [[fld.choices.embedding]]. If $h(i(q))=q$ then $h(q)=q$ for every input. Hence $\star$ has no preimage. This disproves the extension claim despite equality of the two cardinalities. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 14
+  last: 14
+references: []
+requires:
+- atom: fld.choices.embedding
+  capability: apply
+  reason: Check that the identity is among the permitted coefficient embeddings.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compare sizes
+  output: Both sets are countably infinite.
+  after: []
+- id: s2
+  title: Respect the prescribed values
+  output: No bijection can fix the rational numbers and reach the new point.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/RootCopy.lean
+  declaration: Arche.RootCopy.countableFailure
+  scope: Uses the countably infinite type equivalence for rationals and rationals plus a singleton. Surjectivity
+    on the extra point contradicts the prescribed left inclusion.
+refutes: ring.splitting.false-union
+annotations:
+  quoted:
+  - The rationals and their disjoint union with a singleton are countably infinite.

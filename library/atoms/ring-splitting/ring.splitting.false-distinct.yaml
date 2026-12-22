@@ -1,0 +1,25 @@
+id: ring.splitting.false-distinct
+kind: refuted-claim
+cluster: ring-splitting
+status: draft
+title: Distinct irreducibles can share a root
+gist: Distinct irreducible real polynomials can have a common complex root if they are associates.
+body: The following claim is false. If $f,g\in\mathbb R[X]$ are distinct irreducible polynomials [[fld.choices.generator]],
+  they cannot have a common complex root [[ring.reduction.root]].
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 13
+  last: 13
+references: []
+requires:
+- atom: fld.choices.generator
+  capability: read
+  reason: Interpret irreducibility in the original coefficient field.
+- atom: ring.reduction.root
+  capability: read
+  reason: Test the same complex number in two real polynomials.
+relations:
+- target: ring.splitting.irreducible
+  relation: illuminates
+  reason: Nonassociation is the additional hypothesis needed for the exclusion of common roots.

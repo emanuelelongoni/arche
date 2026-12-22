@@ -1,0 +1,63 @@
+id: x.ring.reduction.even-quartic.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Separate the integer and rational tests
+gist: The quartic is irreducible over both the integers and the rationals.
+body: |-
+  *The answer*
+
+  The polynomial is irreducible over $\mathbb Q$, and already over $\mathbb Z$. The even lower coefficients suggest first working in the integers, where $2$ is a prime rather than an invertible constant.
+
+  *The argument*
+
+  *Step 1.* The quartic is irreducible in $\mathbb Z[X]$. In ascending degree the four lower coefficients are
+  $$(34,48,28,8)=2(17,24,14,4).$$
+  The constant $34=4\cdot8+2$ is not divisible by $4$. The leading coefficient $1$ is odd and forces primitivity [[ring.content.gcd]], so [[ring.reduction.element]] applies at $2$.
+
+  *Step 2.* The quartic is irreducible in $\mathbb Q[X]$. The polynomial is nonconstant and primitive. The quoted comparison [[ring.content.transfer]] therefore carries the integer conclusion to the rational coefficients of the question. $\blacksquare$
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.gcd
+  capability: apply
+  reason: Use the leading one to eliminate common nonunit divisors.
+- atom: ring.reduction.element
+  capability: apply
+  reason: Apply the prime two in the integer coefficient ring.
+- atom: ring.content.transfer
+  capability: apply
+  reason: Pass from primitive integer irreducibility to the rational field.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: two
+  title: Test the constant modulo four
+  output: The quartic is irreducible in $\mathbb Z[X]$.
+- id: transfer
+  title: Pass to the fraction field
+  output: The quartic is irreducible in $\mathbb Q[X]$.
+  after:
+  - two
+hypotheses:
+- hypothesis: The displayed coefficients are integers.
+  used_in:
+  - two
+  - transfer
+- hypothesis: The requested field is the rationals.
+  used_in:
+  - transfer
+lean:
+  path: lean/Arche/Lessons/Rings/EisensteinExamples.lean
+  declaration: Arche.EisensteinElements.quartic
+  scope: Both coefficient rings. Applies element in the integers and uses IsPrimitive.Int.irreducible_iff_irreducible_map_cast
+    for the rational comparison.
+solves: x.ring.reduction.even-quartic
+annotations:
+  quoted:
+  - Gauss transfer for primitive integer polynomials.

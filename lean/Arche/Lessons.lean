@@ -457,3 +457,7 @@ import Arche.Lessons.Rings.SimpleRoots
 import Arche.Lessons.Rings.ReductionTests
 import Arche.Lessons.Rings.CubicCount
 import Arche.Lessons.Rings.KroneckerSearch
+import Arche.Lessons.Rings.EisensteinElements
+import Arche.Lessons.Rings.EisensteinExamples
+import Arche.Lessons.Rings.PrimeSum
+import Arche.Lessons.Rings.PrimeSquare

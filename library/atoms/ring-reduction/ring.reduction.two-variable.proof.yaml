@@ -1,0 +1,88 @@
+id: ring.reduction.two-variable.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Treat the second variable as part of the coefficients
+gist: The prime $Y^2+3$ divides every lower coefficient and divides the constant term only once.
+body: |-
+  *The idea*
+
+  Testing integers such as $5$ for primality in $\mathbb R[Y]$ cannot work because nonzero real constants are units. Instead collect terms with the same power of $X$. The two nonzero lower coefficients then reveal a common polynomial.
+
+  *The argument*
+
+  *Step 1.* $P=Y^2+3$ is prime in $\mathbb R[Y]$. Every real $t$ has $t^2+3\ge3$, so the quoted quadratic criterion [[ring.reduction.quadratic]] gives irreducibility. The field $\mathbb R$ [[ring.witt.field]] has unique factorisation because every nonzero element is a unit. Thus $\mathbb R[Y]$ has unique factorisation by [[ring.content.inheritance]], and its irreducible $P$ is prime by [[ring.content.ufd]].
+
+  *Step 2.* The Eisenstein conditions hold at $P$. The grouping is
+  $$4Y^2X^5+12X^5=4PX^5,\qquad -7Y^2-21=-7P.$$
+  Thus the coefficients at $8,5,0$ are $5,4P,-7P$, and all others are zero. The constants $5$ and $7$ have constant inverses. A prime cannot divide a unit [[ring.content.criteria]], so $P\nmid5$. If $P^2\mid-7P$, cancellation in [[ring.content.domain]] gives $P\mid7$, again impossible.
+
+  *Step 3.* The polynomial is irreducible in both variables. Every common divisor divides the unit $5$ and is therefore a unit. Apply [[ring.reduction.element]] to this degree-eight polynomial in $X$. A factorisation in two variables is already a factorisation in this ring, since collecting powers of $X$ preserves products by [[ring.content.polynomials]]. $\blacksquare$
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.ufd
+  capability: apply
+  reason: Promote the rootless real quadratic to a prime in the coefficient ring.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Obtain unique factorisation for the real coefficient polynomials in Y.
+- atom: ring.reduction.quadratic
+  capability: apply
+  reason: Use absence of real roots for the proposed quadratic prime.
+- atom: ring.witt.field
+  capability: read
+  reason: Recognise that every nonzero real constant has an inverse.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Exclude divisibility of invertible constants by a prime.
+- atom: ring.content.domain
+  capability: apply
+  reason: Cancel the nonzero polynomial in a square divisibility.
+- atom: ring.reduction.element
+  capability: apply
+  reason: Use the coefficient test in the outer variable.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Regroup a product by the exponent of the outer variable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: prime
+  title: Choose a polynomial prime
+  output: $P=Y^2+3$ is prime in $\mathbb R[Y]$.
+- id: collect
+  title: Read the outer coefficients
+  output: The Eisenstein conditions hold at $P$.
+  after:
+  - prime
+- id: conclude
+  title: Use the leading unit
+  output: The polynomial is irreducible in both variables.
+  after:
+  - prime
+  - collect
+hypotheses:
+- hypothesis: The coefficient field is the ordered field of real numbers.
+  used_in:
+  - prime
+  - collect
+  - conclude
+- hypothesis: The polynomial has the displayed terms.
+  used_in:
+  - collect
+  - conclude
+lean:
+  path: lean/Arche/Lessons/Rings/EisensteinExamples.lean
+  declaration: Arche.EisensteinElements.realPlane
+  scope: In the iterated polynomial ring. Checks the quadratic by the degree-two root criterion and Irreducible.prime,
+    verifies the expansion and invokes element.
+proves: ring.reduction.two-variable
+annotations:
+  quoted:
+  - A quadratic over a field is irreducible if it has no root.

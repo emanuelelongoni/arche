@@ -1,0 +1,30 @@
+id: ring.reduction.binomial-prime
+kind: statement
+cluster: ring-reduction
+status: draft
+title: Irreducibles in every positive degree
+gist: A single prime element $p$ of a domain gives irreducibles $X^n-p$ in every positive degree.
+body: |-
+  In an integral domain $R$ [[ring.forced.domain]] let $p$ be a nonzero prime element [[ring.content.criteria]]. For each integer $n\ge1$, the polynomial $X^n-p$ has degree $n$ [[ring.content.polynomials]] and is irreducible in $R[X]$. Thus a domain with even one such prime has irreducibles of every positive degree.
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Choose a coefficient domain without assuming unique factorisation.
+- atom: ring.content.criteria
+  capability: read
+  reason: Require a nonzero prime and interpret irreducibility.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Distinguish the exponent from the prime coefficient.
+relations:
+- relation: contrasts-with
+  target: fld.choices.binomial
+  reason: Over a field the separate power test instead assumes a prime exponent.
+
+annotations:
+  quoted:
+  - Degree, leading coefficient and monicity use ring.poly.degree from #424.

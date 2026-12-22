@@ -380,6 +380,7 @@ import Arche.Lessons.Rings.BasicIdeals
 import Arche.Lessons.Rings.QuotientRings
 import Arche.Lessons.Rings.IdealLattice
 import Arche.Lessons.Rings.MaximalIdeals
+import Arche.Lessons.Rings.PrincipalExamples
 import Arche.Lessons.Rings.RootCopy
 import Arche.Lessons.Rings.SplitTower
 import Arche.Lessons.Rings.RootExamples

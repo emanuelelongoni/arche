@@ -1,0 +1,20 @@
+id: ring.ideals.degree-norm
+kind: statement
+cluster: ring-ideals
+status: draft
+title: Degree as a Euclidean norm
+gist: Degree on nonzero polynomials over a field is a Euclidean norm with the division property.
+body: |-
+  Let $F$ be a field. For $0\ne f\in F[x]$ put $\delta(f)=\deg f$. Then $(F[x],\delta)$ is a Euclidean pair. In particular for $a\ne0$ and any $b$ in $F[x]$ there are $q,r\in F[x]$ with
+  $$b=qa+r,\qquad r=0\ \text{or}\ \deg r<\deg a.$$
+source:
+  path: library/evidence/principal-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: state
+  reason: Distinguish the product inequality and division requirements.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read degree on a nonzero polynomial.

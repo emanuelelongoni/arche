@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $t^2=-5$ in $\mathbb C$, the element $2$ is irreducible in $R=\mathbb Z[t]$. The elements $u+vt$ with integer coordinates form a domain by [[ring.forced.domain]] because the product rule uses $t^2=-5$, the ring contains $0,1$, and zero products are inherited from $\mathbb C$. By [[ring.factors.minus-five]], the norm $N(u+vt)=u^2+5v^2$ is multiplicative, positive on nonzero elements and equal to $1$ precisely on units. Thus $N(2)=4$ makes $2$ a nonzero nonunit. Two nonunit factors would both have norm $2$, but $u^2+5v^2=2$ would give $v=0$ and $u^2=2$. This proves irreducibility by [[ring.content.criteria]].
+  *Step 1.* For $t^2=-5$ in $\mathbb C$, the element $2$ is irreducible in $R=\mathbb Z[t]$. The elements $u+vt$ with integer coordinates form a domain by [[ring.forced.domain]] because the product rule uses $t^2=-5$, the ring contains $0,1$, and zero products are inherited from $\mathbb C$. Apply [[ring.quadratic.norm]] with $n=5$. The norm $N(u+vt)=u^2+5v^2$ is multiplicative and is positive away from zero. By [[ring.factors.minus-five]], its value is $1$ exactly on the units. Thus $N(2)=4$ makes $2$ a nonzero nonunit. Two nonunit factors would both have norm $2$, but $u^2+5v^2=2$ would give $v=0$ and $u^2=2$. This proves irreducibility by [[ring.content.criteria]].
 
   *Step 2.* For $a=1+t,b=1-t,c=0$ the pair $ab,cb$ has gcd $6$. Indeed $ab=1-t^2=6$ and $cb=0$. The element $6$ divides both entries and every common divisor divides the first entry $6$.
 
@@ -21,6 +21,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: Multiply the positive integral norms of two proposed nonunit factors of $2$.
 - atom: ring.forced.domain
   capability: read
   reason: Check the quadratic integer subring satisfies the domain hypotheses.
@@ -29,7 +32,7 @@ requires:
   reason: Use the factor test after excluding norm two.
 - atom: ring.factors.minus-five
   capability: apply
-  reason: Use the multiplicative integer norm and its unit test to exclude a proper factorisation of 2.
+  reason: Recognise the units by their norm.
 parts:
 - id: idea
   title: The idea

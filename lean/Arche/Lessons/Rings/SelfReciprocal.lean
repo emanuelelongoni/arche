@@ -124,4 +124,34 @@ theorem classification (ip : Irreducible p) (iq : Irreducible q) (s : (p*q).reve
     (∃ a : K, a ≠ 0 ∧ p = C a * q.reverse ∧ q = C a⁻¹ * p.reverse)) :=
   ⟨(direct ip iq s).1,(direct ip iq s).2,alternatives ip iq s⟩
 
+/-- The direct match and a pair for which both signs are negative. -/
+theorem directExercise (ip : Irreducible p) (iq : Irreducible q) (s : (p*q).reverse = p*q) :
+    ((p ∣ p.reverse ∨ p ∣ q.reverse) ∧
+      (p ∣ p.reverse → ∃ a : K, (a = 1 ∨ a = -1) ∧ p = C a * p.reverse ∧ q = C a * q.reverse)) ∧
+    let f := (X - 1 : ℚ[X])
+    Irreducible f ∧ f.reverse = 1 - X ∧ f = C (-1) * f.reverse ∧
+      f*f = X^2 - 2*X + 1 ∧ (f*f).reverse = f*f := by
+  refine ⟨direct ip iq s, ?_⟩
+  let f := (X - 1 : ℚ[X])
+  have d : f.natDegree = 1 := by unfold f; compute_degree!
+  have rev : f.reverse = 1 - X := by
+    ext i
+    rw [coeff_reverse,d]
+    by_cases h : i ≤ 1
+    · rw [revAt_le h]
+      interval_cases i <;> simp [f, coeff_one]
+    rw [revAt_eq_self_of_lt (by omega)]
+    simp [f, coeff_X, coeff_one, show 1 ≠ i by omega, show i ≠ 0 by omega]
+  change Irreducible f ∧ f.reverse = 1 - X ∧ f = C (-1) * f.reverse ∧
+    f*f = X^2 - 2*X + 1 ∧ (f*f).reverse = f*f
+  refine ⟨irreducible_of_degree_eq_one (by unfold f; compute_degree!),rev,?_,?_,?_⟩
+  · rw [rev,map_neg,map_one]
+    unfold f
+    ring
+  · unfold f
+    ring
+  · rw [(laws f f).1,rev]
+    unfold f
+    ring
+
 end Arche.Reciprocal

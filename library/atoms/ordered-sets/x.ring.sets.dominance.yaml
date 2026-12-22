@@ -1,0 +1,55 @@
+id: x.ring.sets.dominance
+kind: problem
+cluster: ordered-sets
+status: draft
+title: How many witnesses does dominance require?
+gist: Compare two finite sets, decide whether one upper witness suffices, and test which maximal elements mutual
+  dominance preserves.
+body: |-
+  In a poset $P$ [[grp.order.poset]] take subsets $A,B$. Use dominance and mutual dominance [[ring.sets.dominance]], so
+  $$A\sqsubseteq B\iff (\forall a\in A)(\exists b\in B)\ a\le b,\qquad
+   A\approx B\iff A\sqsubseteq B\text{ and }B\sqsubseteq A.$$
+
+  (a) For the usual order on $\mathbb N$, prove $\{1,5,9\}\sqsubseteq\{2,11\}$.
+
+  (b) Whenever $A\sqsubseteq B$, must some $b\in B$ be an upper bound [[grp.order.supremum]] for all of $A$?
+
+  (c) Let $\mathcal M$ consist of the maximal elements [[grp.order.extremal-elements]] of the ambient poset $P$. Prove that $A\approx B$ implies $A\cap\mathcal M=B\cap\mathcal M$.
+requires:
+- atom: grp.order.poset
+  capability: read
+  reason: Compare the witnesses and the elements they dominate in the same order.
+- atom: ring.sets.dominance
+  capability: read
+  reason: Use the quantifiers for dominance in each direction.
+- atom: grp.order.extremal-elements
+  capability: read
+  reason: Test maximality against every point of the ambient poset.
+- atom: grp.order.supremum
+  capability: read
+  reason: Read the proposed single witness as an upper bound.
+source:
+  path: library/evidence/arithmetic-and-order.md
+  original: true
+references: []
+exercises:
+- atom: ring.sets.dominance
+  capability: apply
+- atom: grp.order.extremal-elements
+  capability: apply
+- atom: grp.order.supremum
+  capability: apply
+cue: unnamed
+difficulty:
+- notation
+- idea
+relations:
+- relation: same-idea-as
+  target: x.grp.order.mixed-sheet.01
+  reason: The comparison of two finite sets also appears among comparisons of families of subgroups.
+- relation: same-idea-as
+  target: x.grp.order.mixed-sheet.03
+  reason: The order of the two witness quantifiers determines whether one bound suffices.
+- relation: same-idea-as
+  target: x.grp.order.mixed-sheet.02
+  reason: Mutual dominance forces actual equality when a comparison starts at an ambient maximal element.

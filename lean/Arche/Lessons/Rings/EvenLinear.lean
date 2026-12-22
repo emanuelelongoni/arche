@@ -154,5 +154,11 @@ theorem classification :
     rcases (bounds m).mp ⟨hm.1,hm.2 _ ⟨dvd_mul_right a b,dvd_mul_left b a⟩⟩ with rfl|rfl
     · exact no d
     · exact no (neg_dvd.mp d)
+
+theorem restrictedCounterexample :
+    IsDomain S ∧ Least a b (a*b) ∧ ¬ L a b (a*b) := by
+  obtain ⟨dom, _, _, _, _, _, least, _, cm, obstruction, _⟩ := classification
+  exact ⟨dom, least, fun h => obstruction (h.2 _ cm)⟩
+
 end
 end Arche.Rings.EvenLinear

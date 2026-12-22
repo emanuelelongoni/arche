@@ -453,6 +453,8 @@ import Arche.Lessons.Rings.PrincipalFamilies
 import Arche.Lessons.Rings.DivisorDuality
 import Arche.Lessons.Rings.IncompatibleFactors
 import Arche.Lessons.Rings.EvenLinear
+import Arche.Lessons.Rings.ArtinianCounter
+import Arche.Lessons.Rings.ArithmeticAndOrder
 import Arche.Lessons.Rings.CommonGCD
 import Arche.Lessons.Rings.FactorChains
 import Arche.Lessons.Rings.SquareTower
@@ -525,6 +527,12 @@ import Arche.Lessons.Rings.NilVariables
 import Arche.Lessons.Rings.ArtinianDimension
 import Arche.Lessons.Rings.ArtinianProducts
 import Arche.Lessons.Rings.TwelveFactors
+import Arche.Lessons.Rings.Representatives
+import Arche.Lessons.Rings.RowRepresentatives
+import Arche.Lessons.Rings.ExtremalElements
+import Arche.Lessons.Rings.StrictMaps
+import Arche.Lessons.Rings.EightPoints
+import Arche.Lessons.Rings.SubfieldIntersections
 import Arche.Lessons.Rings.ColumnFinite
 import Arche.Lessons.Rings.OneSidedUnits
 import Arche.Lessons.Rings.ZeroSides

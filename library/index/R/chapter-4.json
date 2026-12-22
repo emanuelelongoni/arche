@@ -579,14 +579,7 @@
         "ring.factors.associates",
         "grp.order.eg-preorders-on-groups"
       ],
-      "print": {
-        "fault": "incomplete",
-        "where": "proof",
-        "note": "The invitation to check the equivalence laws is unnumbered. The exercise occurs at R.x1.21 on physical page 40.",
-        "corrected": [
-          "ring.factors.classes"
-        ]
-      }
+      "note": "The invitation to check the equivalence laws is unnumbered. The exercise occurs at R.x1.21 on physical page 40."
     },
     {
       "ticket": 438,
@@ -599,13 +592,16 @@
       "about": "Associate classes of the integers",
       "status": "exact",
       "atoms": [
-        "grp.order.eg-preorders-on-groups"
+        "grp.order.eg-preorders-on-groups",
+        "ring.factors.classes"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
+          "ring.factors.classes",
           "grp.order.eg-preorders-on-groups"
-        ]
+        ],
+        "note": "The two units 1 and −1 give the class {a, −a}. Mutual divisibility gives the same classes."
       }
     },
     {
@@ -1052,7 +1048,8 @@
           "ring.gcd.euler.proof"
         ],
         "note": "Expand scaling by factoring the gcd as bt. Treat b=0 before cancellation."
-      }
+      },
+      "note": "The page uses Euler’s name for this version of Euclid’s lemma."
     },
     {
       "ticket": 452,
@@ -1181,9 +1178,11 @@
       "about": "Least elements of the common multiples dividing the product, and why the notation differs from lcm",
       "status": "exact",
       "atoms": [
-        "ring.gcd.restricted"
+        "ring.gcd.restricted",
+        "ring.gcd.least",
+        "ring.gcd.even-linear"
       ],
-      "note": "Use cm(a₁,…,aₙ ∣ P) from the product bound, where P is the product of the entries. Call its least elements restricted least."
+      "note": "Use cm(a₁,…,aₙ ∣ P) from the product bound, where P is the product of the entries. Call its least elements restricted least. Why can a restricted least element fail to be an lcm? Agreement requires an lcm to exist. In the even-linear ring, 2 and 2X have restricted least elements but no lcm."
     },
     {
       "ticket": 452,
@@ -1199,7 +1198,9 @@
         "ring.gcd.least",
         "ring.gcd.least.proof",
         "ring.gcd.even-linear",
-        "ring.gcd.even-linear.proof"
+        "ring.gcd.even-linear.proof",
+        "ring.gcd.false-restricted",
+        "ring.gcd.false-restricted.witness"
       ],
       "proof": {
         "compare": "same",
@@ -1942,7 +1943,8 @@
         "where": "answer",
         "note": "The notation N in the answer is not introduced. Use N = π⁻¹(I) = (a) for the ideal above I in the correspondence.",
         "corrected": [
-          "x.ring.gcd.prime-quotient"
+          "x.ring.gcd.prime-quotient",
+          "x.ring.gcd.prime-quotient.solution"
         ]
       }
     },
@@ -2039,7 +2041,7 @@
           "x.ring.gcd.linear.solution"
         ]
       },
-      "note": "Use the positive integer gcd. The homogeneous differences are X = x₀ − x and Y = y₀ − y, so the parameter k corresponds to m in the answer. The Bézout coefficient result handles only the special right side equal to the gcd."
+      "note": "Use the positive integer gcd. The homogeneous differences are X = x₀ − x and Y = y₀ − y, so the parameter k corresponds to m in the answer. The Bézout coefficient result handles only the special right side equal to the gcd. The page calls an equation Diophantine when solutions are sought in integers."
     },
     {
       "ticket": 454,
@@ -2106,7 +2108,8 @@
         "note": "Keep M for the maximal nonprincipal ideal throughout. The answer changes to I in the multiplier calculation. Take the union only for nonempty chains and bound the empty chain by the assumed nonprincipal ideal.",
         "corrected": [
           "x.ring.gcd.max-counterexample",
-          "ring.gcd.max-counterexample"
+          "ring.gcd.max-counterexample",
+          "x.ring.gcd.max-counterexample.solution"
         ]
       },
       "task": "set",
@@ -2153,7 +2156,8 @@
         "note": "The multiplier answer switches from M to I and prints b ≠ I where b ∉ I is needed. Use b ∉ M throughout. Include zero in the closure check and prove M is contained in J by absorption.",
         "corrected": [
           "x.ring.gcd.multipliers",
-          "ring.gcd.multipliers"
+          "ring.gcd.multipliers",
+          "x.ring.gcd.multipliers.solution"
         ]
       }
     },
@@ -2178,7 +2182,8 @@
         "note": "The expanded element and the concluding inclusion must land in M, not merely in (M,a). Both m and ja belong to M. The two coefficients in the expansion are rj and rd.",
         "corrected": [
           "x.ring.gcd.product-inclusion",
-          "ring.gcd.product-inclusion"
+          "ring.gcd.product-inclusion",
+          "x.ring.gcd.product-inclusion.solution"
         ]
       },
       "task": "set",
@@ -2337,7 +2342,8 @@
         "where": "answer",
         "note": "The unnumbered answer omits the domain question and restricts to a nontrivial ideal unnecessarily. The second product must be (0,β)(0,m), since (β,0)(0,m) is zero. The two nonzero coordinate idempotents multiply to zero.",
         "corrected": [
-          "x.ring.gcd.integer-product"
+          "x.ring.gcd.integer-product",
+          "x.ring.gcd.integer-product.solution"
         ]
       },
       "task": "set",

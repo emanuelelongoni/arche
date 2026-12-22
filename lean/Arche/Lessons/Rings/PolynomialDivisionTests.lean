@@ -59,6 +59,28 @@ theorem fieldTest (A : Type*) [CommRing A] [Nontrivial A] :
     obtain ⟨b,e⟩ := h.mul_inv_cancel ha
     exact IsUnit.of_mul_eq_one b e
 
+/-- A constant divisor detects a field directly in the commutative case. -/
+theorem fieldExercise (A : Type*) [CommRing A] [Nontrivial A] :
+    Full A ↔ IsField A := by
+  constructor
+  · intro h
+    refine ⟨⟨0,1,zero_ne_one⟩,mul_comm,?_⟩
+    intro a ha
+    obtain ⟨q,r,e,lt⟩ := h 1 (C a) (by simpa)
+    rw [degree_C ha] at lt
+    have zr : r = 0 := by
+      by_contra hn
+      rw [degree_eq_natDegree hn] at lt
+      exact lt.not_ge (Nat.cast_nonneg _)
+    rw [zr,add_zero] at e
+    have inverse : q.coeff 0 * a = 1 :=
+      by simpa using congrArg (fun p : A[X] => p.coeff 0) e.symm
+    exact ⟨q.coeff 0,(mul_comm _ _).trans inverse⟩
+  · intro h f g hg
+    obtain ⟨b,e⟩ := h.mul_inv_cancel (mt leadingCoeff_eq_zero.mp hg)
+    obtain ⟨q,r,good,_⟩ := division f g hg (IsUnit.of_mul_eq_one b e)
+    exact ⟨q,r,good⟩
+
 theorem euclidean (K : Type*) [Field K] :
     IsDomain K[X] ∧ IsPair (fun a : Nonzero K[X] => a.val.natDegree) := by
   refine ⟨inferInstance,?_,?_⟩

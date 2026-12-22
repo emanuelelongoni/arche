@@ -255,7 +255,7 @@ So $g$ is a ring map. Here is the theorem.
 
 ::atom ring.forced.descent.proof
 
-The proof is written in few words. It does the additive part again and does not quote the group theorem. The sentence about $[r] = [s]$ shows that $g$ is well defined, and it is the only place where the hypothesis $I \subseteq \ker f$ is used. The last sentence is the uniqueness: every element of $R/I$ is a coset $[r]$, and there the value has to be $f(r)$.
+The proof does the additive part again and does not quote the group theorem. Steps 2 and 3 show that $g$ is well defined, that is, that $g([r])$ does not depend on the representative $r$. This is the only place where the hypothesis $I \subseteq \ker f$ is used. Step 5 is the uniqueness: every element of $R/I$ is a coset $[r]$, and there the value has to be $f(r)$.
 
 So the ring maps out of $R/I$ correspond to the ring maps out of $R$ that send $I$ to zero. A map $g$ on the quotient gives the map $g \circ \pi$ on $R$. A map $f$ on $R$ that sends $I$ to zero gives the one $g$ with $g \circ \pi = f$.
 

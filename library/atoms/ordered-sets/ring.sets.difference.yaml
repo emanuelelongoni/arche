@@ -1,0 +1,16 @@
+id: ring.sets.difference
+kind: refuted-claim
+cluster: ordered-sets
+status: draft
+title: Recovering the minuend from a difference
+gist: The claim is that an integer determines the first of two nonzero integers whose difference it is.
+body: False claim. There is a function $f:\mathbb Z\to\mathbb Z$ such that $f(x-y)=x$ for every pair of nonzero
+  integers $x,y$. Here pairs represent the same input when their differences agree, as in the class test [[grp.order.well-defined-map]].
+requires:
+- atom: grp.order.well-defined-map
+  capability: read
+  reason: Read the assertion that the first coordinate descends to integers represented by differences.
+source:
+  path: library/evidence/representatives.md
+  original: true
+references: []

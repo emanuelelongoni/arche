@@ -9,7 +9,7 @@ body: Let $M$ be maximal among nonprincipal ideals as in [[ring.gcd.max-countere
   Take $a,b\notin M$ with $ab\in M$. Use [[ring.gcd.multipliers]] to write $H=M+(a)=(\alpha)$ and $J=\{r\in
   R:ra\in M\}=(j)$. Given the containment in [[ring.gcd.product-inclusion]], $HJ=(\alpha j)\subseteq M$, show
   $M\subseteq HJ$. Deduce equality, derive a contradiction and conclude that a domain with all prime ideals
-  principal is a principal ideal domain. The domain condition is part of the definition in [[ring.euclid.generator]].
+  principal is a principal ideal domain. The domain condition is part of the definition in [[ring.ideals.pid]].
 source:
   path: library/evidence/principal-families.md
   original: true
@@ -27,7 +27,7 @@ requires:
 - atom: ring.spec.prime
   reason: Interpret the prime condition in the final domain criterion.
   capability: read
-- atom: ring.euclid.generator
+- atom: ring.ideals.pid
   reason: Read both conditions of the desired principal ideal domain conclusion.
   capability: read
 - atom: ring.forced.domain

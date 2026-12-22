@@ -103,4 +103,32 @@ theorem single [IsAlgClosed E] (p : F[X]) (K : IntermediateField F E)
   rw [← h]
   simp [generated]
 
+/-- Splitting all base polynomials is enough if the extension is minimal. -/
+theorem allPolynomials (F E : Type*) [Field F] [Field E] [Algebra F E] :
+    IsAlgClosure F E ↔
+      (∀ p : F[X], 0 < p.natDegree → (p.map (algebraMap F E)).Splits) ∧
+      ∀ K : IntermediateField F E, splitsOver {p : F[X] | 0 < p.natDegree} K → K = ⊤ := by
+  let S := {p : F[X] | 0 < p.natDegree}
+  constructor
+  · intro h
+    let : IsAlgClosed E := h.isAlgClosed
+    let : Algebra.IsAlgebraic F E := h.isAlgebraic
+    have sp : ∀ p ∈ S, (p.map (algebraMap F E)).Splits := fun _ _ => IsAlgClosed.splits _
+    refine ⟨sp, fun K hK => eq_top_iff.mpr ?_⟩
+    intro x _
+    have hi : IsIntegral F x := Algebra.IsIntegral.isIntegral x
+    exact (least S sp).1.2 hK (show x ∈ generated E S from
+      subset_adjoin F _ ⟨minpoly F x, minpoly.natDegree_pos hi,
+        mem_rootSet.mpr ⟨minpoly.ne_zero hi, minpoly.aeval F x⟩⟩)
+  · rintro ⟨sp, hmin⟩
+    have gen : generated E S = ⊤ := hmin _ (least S sp).1.1
+    have le : generated E S ≤ algebraicClosure F E := by
+      apply adjoin_le_iff.mpr
+      rintro x ⟨p, _, hx⟩
+      exact mem_algebraicClosure_iff.mpr (isAlgebraic_of_mem_rootSet hx)
+    rw [gen] at le
+    let : Algebra.IsAlgebraic F E :=
+      ⟨fun x => mem_algebraicClosure_iff.mp (le (show x ∈ (⊤ : IntermediateField F E) from trivial))⟩
+    exact IsAlgClosure.of_splits fun p _ hp => sp p hp.natDegree_pos
+
 end Arche.SplitFamily

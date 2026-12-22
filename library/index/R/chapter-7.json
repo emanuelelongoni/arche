@@ -380,7 +380,14 @@
         "ring.quotient.chain-conditions",
         "ring.quotient.chain-conditions.proof"
       ],
-      "note": "The route applies ring.quotient.chain-conditions. Both directions use the same sum and intersection tests, including zero images."
+      "note": "The route applies ring.quotient.chain-conditions. Both directions use the same sum and intersection tests, including zero images.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.quotient.chain-conditions.proof"
+        ],
+        "note": "Step 1 lifts the chain by ideal correspondence."
+      }
     },
     {
       "ticket": 448,
@@ -465,7 +472,7 @@
           "ring.chains.leading-ideals.proof",
           "ring.chains.hilbert.proof"
         ],
-        "note": "A nonzero scalar can kill the top coefficient. Modulo 6, multiplying 2X+1 by 3 leaves 3, with leading coefficient 3 rather than 0. Read the coefficient at the original degree instead. In (7.12) the last term needs a_m q_m in place of a_n q_m. Use sums of r a s for two-sided ideals outside the commutative case. On PDF 187 for k < d, the degree-k lists end at n_k, so r_n, a_{k,n} and p_{k,n} need n_k in place of n there. The low-degree occurrence lc(I_k) should be lc₀(I_k) for the coefficient ideal including zero. The full list for k ≥ d still has length n."
+        "note": "A nonzero scalar can kill the top coefficient. Modulo 6, multiplying 2X+1 by 3 leaves 3, with leading coefficient 3 rather than 0. Read the coefficient at the original degree instead. In (7.12) the last term needs a_m q_m in place of a_n q_m. Use sums of r a s for two-sided ideals outside the commutative case. On PDF 187 for k < d, the degree-k lists end at n_k, so r_n, a_{k,n} and p_{k,n} need n_k in place of n there. The low-degree occurrence lc(I_k) should be lc₀(I_k) for the coefficient ideal including zero. The full list for k ≥ d still has length n. Discard zero generators before lifting to polynomials of degree k. Their leading coefficients would have to be nonzero. Allow an empty list for the zero ideal."
       },
       "proof": {
         "compare": "same",
@@ -899,7 +906,15 @@
         "ring.artinian.action.proof",
         "ring.artinian.subspaces",
         "ring.artinian.subspaces.proof"
-      ]
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.action.proof",
+          "ring.artinian.subspaces.proof"
+        ],
+        "note": "Reduce well-definedness to the zero class and compare subspaces with ideals in both directions."
+      }
     },
     {
       "ticket": 451,
@@ -950,7 +965,9 @@
       "status": "exact",
       "atoms": [
         "ring.artinian.single",
-        "ring.artinian.single.proof"
+        "ring.artinian.single.proof",
+        "ring.artinian.false-single",
+        "ring.artinian.false-single.witness"
       ],
       "print": {
         "where": "claim",
@@ -959,7 +976,7 @@
           "ring.artinian.single",
           "ring.artinian.single.proof"
         ],
-        "note": "The section assumes commutativity, omitted in “an Artinian ring” here. False without it for two-sided ideals. Let T be the first Weyl algebra over ℚ and B the direct sum of xᵃℚ[L] for half-integers a ∈ ½+ℤ. Multiplication by x shifts a up, and differentiation shifts it down and sends P to aP+P′. In B, x∂ has distinct generalised eigenvalues a and acts as a+d/dL on each summand. Polynomial projections separate any finite set of components. Differentiating a polynomial of degree n in L repeatedly spans all degrees through n, and both shifts preserve degree because a ≠ 0. Thus the proper T-submodules are zero and the bounds deg_L ≤ n. In the upper triangular ring with diagonal T, ℚ and upper corner B, the diagonal idempotents split every ideal into its three corners. The diagonal rings are simple and the submodules of B satisfy DCC, so the ring satisfies DCC. The kernel of projection onto T is maximal and kills the upper corner on the left. Yet the ideals in that corner of degrees ≤ n increase strictly."
+        "note": "The surrounding section assumes commutativity. Without it the assertion for two-sided ideals fails even when a maximal ideal kills the chosen ideal on the left. The triangular witness uses a simple ring of shifts and weighted operators."
       },
       "proof": {
         "compare": "same",
@@ -980,7 +997,14 @@
       "status": "exact",
       "atoms": [
         "ring.artinian.two-factors"
-      ]
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.two-factors"
+        ],
+        "note": "Apply the single-ideal result to NI and to I/NI."
+      }
     },
     {
       "ticket": 451,

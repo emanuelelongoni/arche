@@ -6,7 +6,7 @@ title: The polynomial Chinese remainder theorem
 gist: Pairwise coprime polynomial moduli allow arbitrary remainders, with a unique solution class modulo their
   product.
 body: |-
-  Let $F$ be a field and let $m_1,\ldots,m_n$ in $F[x]$ [[ring.content.polynomials]] be pairwise coprime, with $n\ge1$. Here **coprime** means that polynomial multiples of the two moduli add to $1$. Over a field, the polynomial Bézout theorem [[ring.poly.bezout]] says this is equivalent to having no common factor of positive degree. Write $p\equiv q\pmod m$ when $m$ divides $p-q$ [[ring.content.criteria]].
+  Let $F$ be a field and let $m_1,\ldots,m_n$ in $F[x]$ [[ring.content.polynomials]] be pairwise coprime, with $n\ge1$. Use the comaximality convention [[ring.crt.comaximal]], so polynomial multiples of the two moduli add to $1$. Over a field, the polynomial Bézout theorem [[ring.poly.bezout]] says this is equivalent to having no common factor of positive degree. Write $p\equiv q\pmod m$ when $m$ divides $p-q$ [[ring.content.criteria]].
 
   Given any $q_1,\ldots,q_n\in F[x]$, there exists $p\in F[x]$ with
   $$p\equiv q_i\pmod{m_i}\qquad(1\le i\le n).$$
@@ -25,9 +25,13 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Interpret divisibility by a polynomial through a product.
+- atom: ring.crt.comaximal
+  capability: read
+  reason: Test comaximality of the principal ideals of each pair of moduli.
 relations:
 - target: ring.crt.family-product
-  reason: Taking the principal ideals of the polynomial moduli identifies the product modulus in the ideal theorem.
+  reason: Taking the principal ideals of the polynomial moduli identifies the product modulus in the ideal
+    theorem.
   relation: illuminates
 - target: ring.crt.preimage
   reason: For two principal ideals, complementary multipliers give the two prescribed classes.

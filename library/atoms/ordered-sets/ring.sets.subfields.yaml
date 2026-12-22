@@ -1,0 +1,21 @@
+id: ring.sets.subfields
+kind: statement
+cluster: ordered-sets
+status: draft
+title: Arbitrary intersections and joins of subfields
+gist: Subfields form a complete lattice in which the join is the smallest subfield containing the union.
+body: |-
+  Let $K$ be a field and let $\mathcal S$ be any family of its subfields [[fld.tower.extension]], ordered by inclusion. Their intersection is a subfield, with the empty intersection taken to be $K$. All subfields of $K$ form a complete lattice [[grp.order.complete-lattice]], with
+  $$\bigwedge\mathcal S=\bigcap\mathcal S,\qquad
+  \bigvee\mathcal S=\bigcap\{L:L\text{ is a subfield of }K,\ \bigcup\mathcal S\subseteq L\}.$$
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Use subfields sharing the ambient operations and constants.
+- atom: grp.order.complete-lattice
+  capability: read
+  reason: Require both extrema even for empty and infinite families.
+source:
+  path: library/evidence/lattice-examples.md
+  original: true
+references: []

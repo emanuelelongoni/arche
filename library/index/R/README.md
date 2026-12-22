@@ -27,17 +27,17 @@ passage carries the link.
 <!-- table -->
 | Chapter | Entries | Exact | Stronger | Partial | Missing | Exercise parts that a problem atom sets | Questions to the reader that a problem atom sets | Printed proofs held by the same route | Printed answers held by the same route | Closest match has a linked Lean certificate | Closest match has Lean named only in a comment | Faults in print |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| [1. Ring operations and subrings](chapter-1.md) | 157 | 133 | 24 | 0 | 0 | 37 of 37 | 0 of 0 | 35 of 36 | 28 of 30 | 123 of 157 | 7 of 157 | 37 |
-| [2. Ideals and quotients](chapter-2.md) | 133 | 122 | 11 | 0 | 0 | 38 of 38 | 1 of 1 | 49 of 51 | 33 of 38 | 114 of 133 | 1 of 133 | 48 |
-| [3. Ring maps and congruences](chapter-3.md) | 60 | 55 | 5 | 0 | 0 | 27 of 27 | 0 of 0 | 16 of 17 | 17 of 20 | 55 of 60 | 0 of 60 | 16 |
-| [4. Domains and fractions](chapter-4.md) | 101 | 97 | 4 | 0 | 0 | 30 of 30 | 0 of 0 | 23 of 24 | 30 of 30 | 82 of 101 | 0 of 101 | 40 |
-| [5. Factorisation and Euclidean norms](chapter-5.md) | 81 | 78 | 3 | 0 | 0 | 18 of 18 | 0 of 0 | 38 of 41 | 16 of 18 | 69 of 81 | 0 of 81 | 33 |
-| [6. Polynomials](chapter-6.md) | 149 | 140 | 9 | 0 | 0 | 35 of 35 | 0 of 0 | 52 of 61 | 25 of 34 | 116 of 149 | 1 of 149 | 58 |
-| [7. Chain conditions](chapter-7.md) | 52 | 46 | 6 | 0 | 0 | 12 of 12 | 0 of 0 | 25 of 25 | 10 of 11 | 42 of 52 | 0 of 52 | 17 |
-| [Appendix A. Background](chapter-A.md) | 29 | 23 | 2 | 3 | 1 | 0 of 0 | 0 of 0 | 4 of 7 | 0 of 0 | 11 of 29 | 0 of 29 | 4 |
-| [Appendix B. Ordered sets](chapter-B.md) | 67 | 57 | 4 | 5 | 1 | 18 of 20 | 0 of 0 | 15 of 15 | 0 of 0 | 2 of 67 | 2 of 67 | 17 |
-| [Front and back matter](chapter-F.md) | 7 | 4 | 0 | 3 | 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
-| **Whole book** | 836 | 755 | 68 | 11 | 2 | 215 of 217 | 1 of 1 | 257 of 277 | 159 of 181 | 614 of 836 | 11 of 836 | 273 |
+| [1. Ring operations and subrings](chapter-1.md) | 159 | 136 | 23 | 0 | 0 | 37 of 37 | 0 of 0 | 37 of 38 | 29 of 30 | 126 of 159 | 6 of 159 | 39 |
+| [2. Ideals and quotients](chapter-2.md) | 133 | 122 | 11 | 0 | 0 | 38 of 38 | 3 of 3 | 51 of 53 | 33 of 38 | 113 of 133 | 1 of 133 | 51 |
+| [3. Ring maps and congruences](chapter-3.md) | 60 | 55 | 5 | 0 | 0 | 27 of 27 | 0 of 0 | 12 of 13 | 17 of 20 | 55 of 60 | 0 of 60 | 18 |
+| [4. Domains and fractions](chapter-4.md) | 101 | 97 | 4 | 0 | 0 | 30 of 30 | 0 of 0 | 23 of 24 | 30 of 30 | 82 of 101 | 0 of 101 | 39 |
+| [5. Factorisation and Euclidean norms](chapter-5.md) | 82 | 75 | 7 | 0 | 0 | 18 of 18 | 0 of 0 | 42 of 45 | 16 of 18 | 70 of 82 | 0 of 82 | 36 |
+| [6. Polynomials](chapter-6.md) | 149 | 140 | 9 | 0 | 0 | 35 of 35 | 0 of 0 | 58 of 67 | 25 of 34 | 116 of 149 | 1 of 149 | 61 |
+| [7. Chain conditions](chapter-7.md) | 52 | 46 | 6 | 0 | 0 | 12 of 12 | 0 of 0 | 28 of 28 | 10 of 11 | 42 of 52 | 0 of 52 | 17 |
+| [Appendix A. Background](chapter-A.md) | 29 | 26 | 3 | 0 | 0 | 0 of 0 | 0 of 0 | 7 of 7 | 0 of 0 | 12 of 29 | 0 of 29 | 5 |
+| [Appendix B. Ordered sets](chapter-B.md) | 67 | 60 | 7 | 0 | 0 | 20 of 20 | 0 of 0 | 16 of 16 | 0 of 0 | 5 of 67 | 2 of 67 | 17 |
+| [Front and back matter](chapter-F.md) | 7 | 7 | 0 | 0 | 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
+| **Whole book** | 839 | 764 | 75 | 0 | 0 | 217 of 217 | 3 of 3 | 274 of 291 | 160 of 181 | 621 of 839 | 10 of 839 | 286 |
 <!-- /table -->
 
 ## Conventions

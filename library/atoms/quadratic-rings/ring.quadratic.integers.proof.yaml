@@ -1,0 +1,63 @@
+id: ring.quadratic.integers.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Multiplying integer combinations
+gist: The relation $z^2=m$ keeps both coefficients of every product integral.
+body: |-
+  *The idea*
+
+  Choose $z\in\mathbb C$ with $z^2=m$ for a nonsquare integer $m$. Adding two expressions of degree at most $1$ in $z$ cannot raise the degree. Multiplication can, but its only new term is a multiple of $z^2$, which is already an integer. This is enough because the ambient field supplies the remaining ring laws and excludes zero divisors.
+
+  *The argument*
+
+  *Step 1.* The set contains $0,1$ and is closed under addition and negation. The pairs $(0,0)$ and $(1,0)$ give the two identities. Adding or negating the integer pairs $(a,b)$ in $a+bz$ gives precisely the coefficients of the sum or negative.
+
+  *Step 2.* Products also stay in the set. Because $z^2=m$, the quadratic term contributes to the constant coefficient:
+  $$(a+bz)(c+dz)=(ac+mbd)+(ad+bc)z.$$
+  Both coefficients are integers. For example, with $m=-1$ this gives $(2+i)(3-i)=7+i$.
+
+  *Step 3.* The ring is an integral domain. Closure gives a subring of $\mathbb C$ containing its identity. Commutativity and $1\ne0$ persist there, and two nonzero elements still have nonzero product because $\mathbb C$ is a field, by [[ring.divisors.field]]. The nonsquare restriction distinguishes the quadratic case. Closure itself also works when $z$ is an integer. $\blacksquare$
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 17
+  last: 17
+references: []
+requires:
+- atom: ring.divisors.field
+  capability: apply
+  reason: Exclude a vanishing product in the ambient complex field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Additive closure
+  output: The set contains $0,1$ and is closed under addition and negation.
+  after: []
+- id: s2
+  title: Product
+  output: Products also stay in the set.
+  after: []
+- id: s3
+  title: Inheritance
+  output: The ring is an integral domain.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
+  declaration: Arche.QuadraticDomains.integers
+  scope: closePair constructs a complex subring by coefficient arithmetic and uses the inherited IsDomain
+    instance. Specialises to z² = m, even for squares.
+proves: ring.quadratic.integers
+hypotheses:
+- hypothesis: $m$ is an integer and $z\in\mathbb C$ has $z^2=m$.
+  used_in:
+  - s2
+- hypothesis: $m$ is nonsquare.
+  used_in: []
+  note: Closure works for any integral square, including the case of an integer generator.

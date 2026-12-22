@@ -102,11 +102,17 @@
       "status": "exact",
       "atoms": [
         "ring.forced.domain",
-        "ring.divisors.roman"
+        "ring.divisors.roman",
+        "ring.quadratic.false-trivial",
+        "ring.quadratic.false-trivial.witness"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The recap omits the condition 1 ≠ 0, so the zero ring would count as an integral domain. The definition in Chapter 1 has the condition, and it is meant here."
+        "fault": "incomplete",
+        "note": "The recap omits the condition 1 ≠ 0, so the zero ring would count as an integral domain. The definition in Chapter 1 has the condition, and it is meant here.",
+        "corrected": [
+          "ring.forced.domain",
+          "ring.quadratic.false-trivial.witness"
+        ]
       },
       "record": "R.p089-092.domains"
     },
@@ -119,12 +125,16 @@
         89
       ],
       "about": "Integers modulo n: zero divisors for composite n, a field for prime n",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "grp.foundations.units-mod-n-form-a-group",
-        "ring.spec.field"
-      ],
-      "gap": "We know which residues are units for every n, but do not state that the ring is a field for prime n and has zero divisors for composite n; the field statement is quoted for 3 and 5 only."
+        "ring.residues.prime-field",
+        "ring.residues.prime-field.proof",
+        "ring.residues.field-test",
+        "ring.residues.field-test.proof",
+        "ring.residues.annihilator",
+        "ring.residues.annihilator.proof",
+        "grp.foundations.units-mod-n-form-a-group"
+      ]
     },
     {
       "ticket": 437,
@@ -138,10 +148,16 @@
       "status": "stronger",
       "atoms": [
         "ring.content.domain",
+        "ring.seq.leading-product",
+        "ring.divisors.field",
         "ring.content.polynomials"
       ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.seq.leading-product"
+        ],
+        "note": "Uses the nonzero product test for polynomials over any domain, proving it by the leading coefficient. The field F is a special case of D."
       }
     },
     {
@@ -153,15 +169,18 @@
         89
       ],
       "about": "Matrix rings of size at least 2 over a field are not integral domains",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.divisors.reverse",
-        "ring.divisors.rows"
+        "ring.quadratic.matrices",
+        "ring.quadratic.matrices.proof"
       ],
-      "gap": "We have two nonzero 2 by 2 integer matrices with product zero; general size and field are missing.",
       "print": {
-        "fault": "reported",
-        "note": "The third item is labelled 3) after a) and b); it should be c)."
+        "fault": "misprint",
+        "note": "The third item is labelled 3) after a) and b); it should be c).",
+        "corrected": [
+          "ring.quadratic.matrices",
+          "ring.quadratic.matrices.proof"
+        ]
       }
     },
     {
@@ -173,9 +192,11 @@
         89
       ],
       "about": "Integer combinations of 1 and √m, with m not a square, form a quadratic integral domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Integer combinations of 1 and √m, with m not a square, form a quadratic integral domain"
+      "status": "exact",
+      "atoms": [
+        "ring.quadratic.integers",
+        "ring.quadratic.integers.proof"
+      ]
     },
     {
       "ticket": 437,
@@ -186,9 +207,11 @@
         89
       ],
       "about": "The half-integral version, with (1+√m)/2, is a ring exactly when m ≡ 1 mod 4",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The half-integral version, with (1+√m)/2, is a ring exactly when m ≡ 1 mod 4"
+      "status": "exact",
+      "atoms": [
+        "ring.quadratic.halves",
+        "ring.quadratic.halves.proof"
+      ]
     },
     {
       "ticket": 437,
@@ -199,19 +222,29 @@
         90
       ],
       "about": "A commutative ring is an integral domain exactly when nonzero elements can be cancelled",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.divisors.left",
+        "ring.quadratic.cancellation",
+        "ring.quadratic.cancellation.proof",
+        "ring.quadratic.false-trivial",
+        "ring.quadratic.false-trivial.witness",
         "ring.divisors.repair",
-        "ring.forced.domain"
+        "ring.divisors.left"
       ],
-      "gap": "We hold the criterion one element at a time, not the equivalence for the ring.",
       "print": {
-        "fault": "reported",
-        "note": "The zero ring satisfies cancellation vacuously, so 1 ≠ 0 must be assumed."
+        "fault": "false",
+        "note": "The zero ring satisfies cancellation vacuously, so 1 ≠ 0 must be assumed.",
+        "corrected": [
+          "ring.quadratic.cancellation",
+          "ring.quadratic.false-trivial.witness"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.quadratic.cancellation.proof"
+        ],
+        "note": "No proof printed here. Writes a,b,c for r,x,y and explicitly requires 1 ≠ 0."
       },
       "record": "R.p089-092.criteria"
     },
@@ -229,9 +262,10 @@
         "ring.factors.associates",
         "ring.factors.prime-is-irreducible.proof"
       ],
-      "gap": "The unit factor between elements with the same principal ideal is announced as needing cancellation, and the argument appears only inside another proof.",
+      "gap": "The full domain equivalence awaits integration of ring.factors.domain-strong from #446.",
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "note": "The list of criteria gives no proof here."
       }
     },
     {
@@ -243,13 +277,20 @@
         90
       ],
       "about": "A finite integral domain is a field",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.residues.finite-domain",
+        "ring.residues.finite-domain.proof",
+        "ring.residues.finite-domain.comparison",
         "grp.foundations.finite-cancellative-monoid",
         "grp.order.finite-injective-iff-surjective"
       ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.residues.finite-domain.proof"
+        ],
+        "note": "The list gives this assertion without a proof on this page."
       }
     },
     {
@@ -267,9 +308,10 @@
         "ring.content.gauss-ufd.proof",
         "ring.spec.prime"
       ],
-      "gap": "Only prime implies domain, and only as a step inside two proofs; no statement of the equivalence.",
+      "gap": "The converse and the standalone forward implication await ring.spec.quotient-domain from #434.",
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "note": "The list of criteria gives no proof here."
       }
     },
     {
@@ -280,16 +322,28 @@
         90,
         90
       ],
-      "about": "If a divides b in a domain the cofactor is unique and is written b/a",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If a divides b in a domain the cofactor is unique and is written b/a",
+      "about": "For nonzero a dividing b in a domain, the unique cofactor c with b = ac is denoted b/a.",
+      "status": "exact",
+      "atoms": [
+        "ring.quadratic.quotient",
+        "ring.quadratic.quotient.proof",
+        "ring.quadratic.false-zero-quotient",
+        "ring.quadratic.false-zero-quotient.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False for a = b = 0: every element is then a cofactor. The hypothesis a ≠ 0 is missing."
+        "fault": "false",
+        "note": "False for a = b = 0: every element is then a cofactor. The hypothesis a ≠ 0 is missing.",
+        "corrected": [
+          "ring.quadratic.quotient",
+          "ring.quadratic.false-zero-quotient.witness"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.quadratic.quotient.proof"
+        ],
+        "note": "No proof printed here. Writes c for α and b/a for the quotient, reversing the equality ac = b."
       }
     },
     {
@@ -1285,20 +1339,30 @@
         110
       ],
       "about": "Is the set of zero divisors an ideal?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Is the set of zero divisors an ideal?",
+      "status": "exact",
+      "atoms": [
+        "x.ring.quadratic.ideal",
+        "x.ring.quadratic.ideal.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Not an error of the answer, but the question is settled trivially by the convention of this book: 0 is not a zero divisor, so the set never contains 0. The printed pair 2, 3 modulo 6 answers the intended question, where 0 is added to the set."
+        "fault": "edge-case",
+        "note": "Not an error of the answer, but the question is settled trivially by the convention of this book: 0 is not a zero divisor, so the set never contains 0. The printed pair 2, 3 modulo 6 answers the intended question, where 0 is added to the set.",
+        "corrected": [
+          "x.ring.quadratic.ideal",
+          "x.ring.quadratic.ideal.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           110,
           110
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quadratic.ideal.solution"
+        ],
+        "note": "Writes T for ZeroDiv and [2],[3],[5] for the classes 2,3,5. Adds the identity test and [5]² = [1]."
       }
     },
     {
@@ -1310,24 +1374,36 @@
         110
       ],
       "about": "Integral domain equivalent to the cancellation law, as an exercise",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.divisors.left",
-        "ring.divisors.sentence",
-        "ring.forced.domain"
+        "x.ring.quadratic.cancellation",
+        "x.ring.quadratic.cancellation.solution",
+        "ring.quadratic.cancellation",
+        "ring.quadratic.cancellation.proof",
+        "ring.quadratic.false-noncommutative",
+        "ring.quadratic.false-noncommutative.witness",
+        "ring.quadratic.false-trivial",
+        "ring.quadratic.false-trivial.witness"
       ],
-      "gap": "The equivalence at ring level is not stated, and the task is not set.",
       "print": {
-        "fault": "reported",
-        "note": "Stated for any ring. A noncommutative division ring and the zero ring satisfy cancellation without being integral domains, so commutative and 1 ≠ 0 must be assumed."
+        "fault": "false",
+        "note": "Stated for any ring. A noncommutative division ring and the zero ring satisfy cancellation without being integral domains, so commutative and 1 ≠ 0 must be assumed.",
+        "corrected": [
+          "x.ring.quadratic.cancellation",
+          "x.ring.quadratic.cancellation.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           110,
           110
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quadratic.cancellation.solution"
+        ],
+        "note": "Writes a,b,c for x,a,b and a,b for a,b in the converse. Adds tests of the two standing hypotheses."
       }
     },
     {
@@ -1339,23 +1415,32 @@
         110
       ],
       "about": "Integral domain equivalent to primeness of the zero ideal",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.factors.false-every-prime.witness",
-        "ring.spec.prime"
+        "x.ring.quadratic.prime",
+        "x.ring.quadratic.prime.solution",
+        "ring.spec.prime",
+        "ring.forced.domain"
       ],
-      "gap": "Only the direction from domain to prime zero ideal is written.",
       "print": {
-        "fault": "reported",
-        "note": "Stated for any ring; it needs a commutative ring with identity. The answer also does not check that the zero ideal is proper, which is 1 ≠ 0."
+        "fault": "incomplete",
+        "note": "Use a commutative ring with identity. Properness of (0) is equivalent to 1 ≠ 0, so for the zero ring both sides fail.",
+        "corrected": [
+          "x.ring.quadratic.prime",
+          "x.ring.quadratic.prime.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           110,
           110
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quadratic.prime.solution"
+        ],
+        "note": "Keeps a,b and (0), adding the properness test in both directions."
       }
     },
     {
@@ -1456,18 +1541,23 @@
         111
       ],
       "about": "Two elements of a domain with equal m-th and equal n-th powers, m and n coprime, are equal",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "x.ring.quadratic.powers",
+        "x.ring.quadratic.powers.solution",
         "x.grp.foundations.exponents.04"
       ],
-      "gap": "Our problem sets this in a group, where negative powers exist. The domain version, with the case of 0 and cancellation, is missing.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           111,
           111
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quadratic.powers.solution"
+        ],
+        "note": "The page assumes m,n ≥ 2. Positive exponents suffice. It takes αm + βn = 1 with opposite signs. Here r = α and s = −β after a shift, allowing zero. The same cancellation is written starting from a b^(ns), ending at b b^(ns)."
       }
     },
     {
@@ -1683,16 +1773,24 @@
         114
       ],
       "about": "Check that the integer combinations of 1 and √m form an integral domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Check that the integer combinations of 1 and √m form an integral domain",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.quadratic.integers",
+        "x.ring.quadratic.integers.solution",
+        "ring.quadratic.integers",
+        "ring.quadratic.integers.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           114,
           114
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quadratic.integers.solution"
+        ],
+        "note": "Uses z for √m. The integer coefficients ac+mbd and ad+bc agree term by term."
       }
     },
     {
@@ -1725,20 +1823,33 @@
         115
       ],
       "about": "Check that the half-integral set is a domain exactly when m ≡ 1 mod 4",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Check that the half-integral set is a domain exactly when m ≡ 1 mod 4",
+      "status": "exact",
+      "atoms": [
+        "x.ring.quadratic.halves",
+        "x.ring.quadratic.halves.solution",
+        "ring.quadratic.halves",
+        "ring.quadratic.halves.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Misprint: a stray letter t ends the second line of the display. The calculation is right: the square of (1+√m)/2 is itself plus (m−1)/4."
+        "fault": "misprint",
+        "note": "Misprint: a stray letter t ends the second line of the display. The calculation is right: the square of (1+√m)/2 is itself plus (m−1)/4.",
+        "corrected": [
+          "x.ring.quadratic.halves",
+          "x.ring.quadratic.halves.solution"
+        ],
+        "where": "answer"
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           114,
           115
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quadratic.halves.solution"
+        ],
+        "note": "Uses z for √m and w for (1+z)/2. Combines (ad+bc)w and bdw into (ad+bc+bd)w and retains bd(m−1)/4. Adds uniqueness of rational coefficients and tests b=d=1."
       }
     },
     {

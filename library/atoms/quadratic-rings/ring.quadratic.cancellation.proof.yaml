@@ -1,0 +1,65 @@
+id: ring.quadratic.cancellation.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: From a collision to a zero product
+gist: A failure to cancel a nonzero factor gives a nonzero element killed by it, and conversely.
+body: |-
+  *The idea*
+
+  Equal products are hard to compare separately. Their difference is a single product, and a failure of cancellation makes both its factors nonzero. Conversely a nonzero element killed by multiplication has the same image as $0$.
+
+  *The argument*
+
+  *Step 1.* In a domain each nonzero $a$ cancels. Indeed [[ring.divisors.left]] tests injectivity of $x\mapsto ax$ by its fibre over $0$. Given $ab=ac$ we get
+  $$a(b-c)=ab-ac=0.$$
+  As $a\ne0$, the domain law forces $b-c=0$, so $b=c$.
+
+  *Step 2.* Cancellation forces the domain law. If $ab=0$ and $a\ne0$, then $ab=a0$ gives $b=0$. Thus no nonzero element is a zero divisor, exactly the nonzero case of [[ring.divisors.repair]]. Together with commutativity and $1\ne0$ this gives an integral domain by [[ring.forced.domain]]. Commutativity also makes the right multiplication test of [[ring.divisors.right]] identical. $\blacksquare$
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 7
+  last: 7
+references: []
+requires:
+- atom: ring.divisors.left
+  capability: apply
+  reason: Apply the subtraction test to a fixed nonzero multiplier.
+- atom: ring.divisors.repair
+  capability: apply
+  reason: Identify the nonzero convention when comparing with cancellation.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Close the reverse implication with both standing assumptions.
+- atom: ring.divisors.right
+  capability: apply
+  reason: Identify right cancellation using commutativity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Subtract
+  output: In a domain each nonzero $a$ cancels.
+  after: []
+- id: s2
+  title: Cancel against zero
+  output: Cancellation forces the domain law.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
+  declaration: Arche.QuadraticDomains.cancelCriterion
+  scope: Expands isDomain_iff_noZeroDivisors_and_nontrivial for commutative nontrivial rings, then uses
+    subtraction and cancellation against zero.
+proves: ring.quadratic.cancellation
+hypotheses:
+- hypothesis: $R$ is a ring.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Multiplication is commutative and $1\ne0$.
+  used_in:
+  - s2

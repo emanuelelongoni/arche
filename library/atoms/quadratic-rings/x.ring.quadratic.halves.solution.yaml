@@ -1,0 +1,44 @@
+id: x.ring.quadratic.halves.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: Testing the square of $w$
+gist: The half-integral span is a domain precisely for radicands congruent to $1$ modulo $4$.
+body: |-
+  *Answer*
+
+  The criterion is $4\mid m-1$. The additive conditions hold for every $m$, but the square of $w$ tests a denominator.
+
+  *The argument*
+
+  *Step 1.* The generator relation decides closure. By [[ring.quadratic.halves]], the unique rational expansion $w^2=w+(m-1)/4$ belongs to the set exactly under this condition. It then puts every product in the set, which already contains $0,1$ and is closed under sums and negatives. The complex operations supply commutativity, $1\ne0$ and the nonvanishing of products of nonzero elements. Conversely a domain must contain the square. $\blacksquare$
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 25
+  last: 25
+references: []
+requires:
+- atom: ring.quadratic.halves
+  capability: apply
+  reason: Test when the fractional constant in the shifted square becomes integral.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the product criterion
+  output: The generator relation decides closure.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
+  declaration: Arche.QuadraticDomains.halves
+  scope: Applies the corresponding complex span theorem with the indicated generator, including the inherited
+    domain laws.
+solves: x.ring.quadratic.halves
+hypotheses:
+- hypothesis: $m$ is a nonsquare integer and $z^2=m$ in $\mathbb C$.
+  used_in:
+  - s1

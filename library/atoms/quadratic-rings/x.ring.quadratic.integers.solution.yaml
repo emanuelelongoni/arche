@@ -1,0 +1,44 @@
+id: x.ring.quadratic.integers.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: Testing the square of $z$
+gist: The square of the generator is integral, so products stay in the quadratic domain.
+body: |-
+  *Answer*
+
+  It is a domain. Only products can introduce a new power of $z$, and $z^2$ already belongs to $\mathbb Z$.
+
+  *The argument*
+
+  *Step 1.* The generator relation decides closure. By [[ring.quadratic.integers]], addition and negation act on integer pairs, $0,1$ occur and multiplication gives the pair $(ac+mbd,ad+bc)$ for factors $a+bz,c+dz$. Thus the set is a commutative subring containing $1\ne0$ with no zero divisors, as required. $\blacksquare$
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 29
+  last: 29
+references: []
+requires:
+- atom: ring.quadratic.integers
+  capability: apply
+  reason: Apply the integral product formula for the unshifted square root.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the product criterion
+  output: The generator relation decides closure.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
+  declaration: Arche.QuadraticDomains.integers
+  scope: Applies the corresponding complex span theorem with the indicated generator, including the inherited
+    domain laws.
+solves: x.ring.quadratic.integers
+hypotheses:
+- hypothesis: $m$ is a nonsquare integer and $z^2=m$ in $\mathbb C$.
+  used_in:
+  - s1

@@ -1,0 +1,39 @@
+id: ring.quadratic.false-zero-quotient.witness
+kind: witness
+cluster: quadratic-rings
+status: draft
+title: Every element is a cofactor of zero by zero
+gist: The equation $0=0c$ has every element of the domain as a solution.
+body: |-
+  *The example*
+
+  Take $a=b=0$ in any integral domain, for instance the integers. Multiplication by $0$ forgets the entire input.
+
+  *The argument*
+
+  *Step 1.* The cofactor is not unique. Absorption gives $0c=0$ for every $c$, so $0$ divides $0$. In particular both $0$ and $1$ work, and [[ring.forced.domain]] ensures that they are distinct. $\blacksquare$
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 13
+  last: 13
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Distinguish the cofactors zero and the identity.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two different solutions
+  output: The cofactor is not unique.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
+  declaration: Arche.QuadraticDomains.zeroCofactor
+  scope: Uses mul_zero or zero_mul by simplification and zero_ne_one in every commutative domain.
+refutes: ring.quadratic.false-zero-quotient

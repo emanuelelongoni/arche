@@ -4,27 +4,33 @@ cluster: ring-reduction
 status: draft
 proves: ring.reduction.eisenstein
 body: |-
-  *Idea.* Modulo $P$ only the top term of $f$ is left. Over an integral domain a single term can be factored only into single terms, and the bounds on the degrees force both of these to contain $x$. Then both constant terms lie in $P$, and $a_0$ lies in $P^2$.
+  *The idea*
+
+  Modulo $P$ only the top term of $f$ is left. Over an integral domain a single term can be factored only into single terms, and the bounds on the degrees force both of these to contain $x$. Then both constant terms lie in $P$, and $a_0$ lies in $P^2$.
 
   Suppose, for a contradiction, that $f = gh$ with $\deg g < n$ and $\deg h < n$. Write $\bar u$ for the class of $u \in R$ in $R/P$, and $\bar g$ for the polynomial obtained from $g$ by reducing each coefficient.
 
-  *Step 1: the reduction is a single term over an integral domain.* The ring $R/P$ is an integral domain. Indeed $\bar 1 \ne \bar 0$ because $1 \notin P$, and if $\bar u \bar v = \bar 0$ then $uv \in P$, so $u \in P$ or $v \in P$, that is, $\bar u = \bar 0$ or $\bar v = \bar 0$. Reduction preserves products, and $\bar a_i = \bar 0$ for $i < n$. Hence
+  *The argument*
+
+  *Step 1.* The reduction has just one term over a domain. We use [[ring.spec.prime]] and [[ring.forced.classeslaw]] to check the domain laws in $R/P$. Indeed $\bar 1 \ne \bar 0$ because $1 \notin P$, and if $\bar u \bar v = \bar 0$ then $uv \in P$, so $u \in P$ or $v \in P$, that is, $\bar u = \bar 0$ or $\bar v = \bar 0$. Reduction preserves products by [[ring.content.maps]], and $\bar a_i = \bar 0$ for $i < n$. Hence
   $$\bar g \, \bar h = \bar f = \bar a_n x^n, \qquad \bar a_n \ne \bar 0.$$
   In particular $\bar g$ and $\bar h$ are not zero.
 
-  *Step 2: both factors are single terms.* Let $r$ be the lowest and $i$ the highest exponent with a nonzero coefficient in $\bar g$, and let $s$ and $j$ be the lowest and the highest for $\bar h$. Write $\beta_k$ and $\gamma_l$ for the coefficients of $x^k$ in $\bar g$ and of $x^l$ in $\bar h$. The coefficient of $x^m$ in $\bar g \bar h$ is
+  *Step 2.* Both reduced factors are monomials. Let $r$ be the lowest and $i$ the highest exponent with a nonzero coefficient in $\bar g$, and let $s$ and $j$ be the lowest and the highest for $\bar h$. Write $\beta_k$ and $\gamma_l$ for the coefficients of $x^k$ in $\bar g$ and of $x^l$ in $\bar h$. By [[ring.content.polynomials]] the coefficient of $x^m$ in $\bar g \bar h$ is
   $$\sum_{k + l = m} \beta_k \gamma_l .$$
-  Take first $m = r + s$. If $k + l = r + s$ and $(k, l) \ne (r, s)$, then $k < r$ or $l < s$, so $\beta_k = \bar 0$ or $\gamma_l = \bar 0$. Only the term $\beta_r \gamma_s$ is left in the sum, and it is not zero, since $R/P$ is an integral domain. Now take $m = i + j$. If $k + l = i + j$ and $(k, l) \ne (i, j)$, then $k > i$ or $l > j$, so again $\beta_k = \bar 0$ or $\gamma_l = \bar 0$. Only $\beta_i \gamma_j$ is left, and it is not zero. But by step 1 the only nonzero coefficient of $\bar g \bar h$ is that of $x^n$. So
+  Take first $m = r + s$. If $k + l = r + s$ and $(k, l) \ne (r, s)$, then $k < r$ or $l < s$, so $\beta_k = \bar 0$ or $\gamma_l = \bar 0$. Only the term $\beta_r \gamma_s$ is left in the sum, and it is not zero, since $R/P$ is an integral domain. Now take $m = i + j$. If $k + l = i + j$ and $(k, l) \ne (i, j)$, then $k > i$ or $l > j$, so again $\beta_k = \bar 0$ or $\gamma_l = \bar 0$. Only $\beta_i \gamma_j$ is left, and it is not zero. But by the reduction formula the only nonzero coefficient of $\bar g \bar h$ is that of $x^n$. So
   $$r + s = n = i + j.$$
   Since $r \le i$ and $s \le j$, this gives $r = i$ and $s = j$. So each reduction has only one nonzero coefficient. With $\beta = \beta_i$ and $\gamma = \gamma_j$ we have $\bar g = \beta x^i$ and $\bar h = \gamma x^j$, where $\beta, \gamma \ne \bar 0$ and $i + j = n$.
 
-  *Step 3: both exponents are positive.* This is where the degrees of $g$ and $h$ count. A coefficient that is zero in $g$ is zero in $\bar g$, so $i \le \deg g < n$, and $j = n - i > 0$. Likewise $j \le \deg h < n$, and $i > 0$. Only the inequality $i \le \deg g$ is used. The leading coefficient of $g$ may lie in $P$, and then $i$ is smaller than $\deg g$.
+  *Step 3.* Both surviving exponents are positive. This is where the degrees of $g$ and $h$ count. A coefficient that is zero in $g$ is zero in $\bar g$, so $i \le \deg g < n$, and $j = n - i > 0$. Likewise $j \le \deg h < n$, and $i > 0$. Only the inequality $i \le \deg g$ is used. The leading coefficient of $g$ may lie in $P$, and then $i$ is smaller than $\deg g$.
 
-  *Step 4: the constant terms.* Let $b_0$ and $c_0$ be the constant terms of $g$ and $h$. Since $i > 0$, the constant term of $\bar g = \beta x^i$ is zero, so $b_0 \in P$. Since $j > 0$, also $c_0 \in P$. Comparing constant terms in $f = gh$ gives $a_0 = b_0 c_0 \in P^2$, against the third hypothesis. $\blacksquare$
+  *Step 4.* The constant coefficient gives a contradiction. Let $b_0$ and $c_0$ be the constant terms of $g$ and $h$. Since $i > 0$, the constant term of $\bar g = \beta x^i$ is zero, so $b_0 \in P$. Since $j > 0$, also $c_0 \in P$. Since $P^2$ is the ideal generated by all products of two members of $P$ as in [[ring.chains.span]], comparing constant terms in $f = gh$ gives $a_0 = b_0 c_0 \in P^2$, against the third hypothesis. $\blacksquare$
 
-  *Where the hypotheses enter.* That $P$ is prime makes $R/P$ an integral domain, which step 2 needs. The condition $a_n \notin P$ makes $\bar f$ nonzero, and the condition on the lower coefficients leaves only one term in it. The bounds $\deg g, \deg h < n$ are used in step 3 alone. The condition $a_0 \notin P^2$ is used only at the end.
+  *Remarks*
 
-  *The printed proof.* Aluffi's argument has the same four stages. He puts $d = \deg g$ and $e = \deg h$, notes that $d$ and $e$ are positive, and states that the factors modulo $P$ are $\bar b_d x^d$ and $\bar c_e x^e$. Then $b_0$ and $c_0$ lie in $P$ because $d, e > 0$. The proposition allows any commutative ring, and there $d + e$ may be larger than $n$ and the leading coefficients of $g$ and $h$ may vanish modulo $P$. So this form of the two factors does not follow from what has been used up to that point, as [[ring.reduction.false-eisenstein-full-degree]] shows. The conclusion does not depend on it. Step 3 uses the exponents $i$ and $j$ that survive modulo $P$ in place of $d$ and $e$. Step 2 gives the reason, left to the reader in the text, why the factors are monomials.
+  That $P$ is prime makes $R/P$ an integral domain, which the extreme coefficient calculation needs. The condition $a_n \notin P$ makes $\bar f$ nonzero, and the condition on the lower coefficients leaves only one term in it. The bounds $\deg g, \deg h < n$ are used in the positivity argument alone. The condition $a_0 \notin P^2$ is used only at the end.
+
+  Aluffi's argument has the same four stages. He puts $d = \deg g$ and $e = \deg h$, notes that $d$ and $e$ are positive, and states that the factors modulo $P$ are $\bar b_d x^d$ and $\bar c_e x^e$. Then $b_0$ and $c_0$ lie in $P$ because $d, e > 0$. The proposition allows any commutative ring, and there $d + e$ may be larger than $n$ and the leading coefficients of $g$ and $h$ may vanish modulo $P$. So this form of the two factors does not follow from what has been used up to that point, as [[ring.reduction.false-eisenstein-full-degree]] shows. The conclusion does not depend on it. The positivity argument uses the exponents $i$ and $j$ that survive modulo $P$ in place of $d$ and $e$. The extreme coefficient argument gives the reason, left to the reader in the text, why the factors are monomials.
 source:
   path: library/sources/A.p310-313.eisenstein.json
   part: eisenstein.proof
@@ -35,50 +41,87 @@ references:
 requires:
 - atom: ring.spec.prime
   capability: apply
-  reason: In step 1 use that P does not contain 1 and that uv ∈ P forces u ∈ P or v ∈ P.
+  reason: Use that P does not contain 1 and that uv ∈ P forces u ∈ P or v ∈ P.
 - atom: ring.forced.classeslaw
   capability: apply
   reason: Calculate with classes in R/P, where a class is zero exactly when its members lie in P.
 - atom: ring.forced.domain
   capability: apply
-  reason: Recognise R/P as an integral domain in step 1, and multiply nonzero coefficients in step 2.
+  reason: Recognise R/P as an integral domain, and multiply nonzero coefficients.
 - atom: ring.content.maps
   capability: apply
   reason: Reduce coefficients along R → R/P while keeping the product f = gh.
 - atom: ring.content.polynomials
   capability: apply
-  reason: Compute a coefficient of a product as a sum over pairs of exponents, and read the degree as the highest
-    exponent present.
+  reason: Compute a coefficient of a product as a sum over pairs of exponents, and read the degree as
+    the highest exponent present.
 - atom: ring.chains.span
   capability: apply
   reason: Place the product b₀c₀ of two elements of P in P².
 steps:
 - id: reduce
-  output: R/P is an integral domain, and there the reductions of g and h multiply to a nonzero constant times xⁿ.
+  output: R/P is an integral domain, and there the reductions of g and h multiply to a nonzero constant
+    times xⁿ.
+  title: The reduced polynomial
 - id: terms
-  output: Comparing lowest and highest exponents, the two reductions are βxⁱ and γxʲ with β, γ nonzero and i + j
-    = n.
+  output: Comparing lowest and highest exponents, the two reductions are βxⁱ and γxʲ with β, γ nonzero
+    and i + j = n.
   after:
   - reduce
+  title: Extreme coefficients
 - id: positive
   output: As i ≤ deg g < n and j ≤ deg h < n, both i and j are positive.
   after:
   - terms
+  title: Positive exponents
 - id: constants
   output: Both constant terms lie in P, so a₀ = b₀c₀ lies in P², a contradiction.
   after:
   - positive
+  title: The constant term
 relations:
 - relation: contrasts-with
   target: ring.reduction.test.proof
-  reason: There the reduction keeps the degree of the product, so it keeps the degree of both factors. Here a factor
-    may lose degree, and only the sum of the two reduced degrees is known.
+  reason: There the reduction keeps the degree of the product, so it keeps the degree of both factors.
+    Here a factor may lose degree, and only the sum of the two reduced degrees is known.
+- target: ring.reduction.false-eisenstein-full-degree
+  relation: illuminates
+  reason: The failed degree claim explains the use of surviving exponents.
 lean:
   path: lean/Arche/Lessons/Rings/Eisenstein.lean
   declaration: Arche.EisensteinDivisibility.eisenstein
-  scope: For every commutative ring, prime ideal P and natural n, zero included, and every f with no term above xⁿ,
-    under the three conditions of the statement. Degrees are in the convention where the zero polynomial has degree
-    −∞. The theorems quotient_domain and reduce are step 1. In step 2 lowest_coeff and highest_coeff isolate one
-    product in the coefficient sum, and single_terms derives r + s = n and i + j = n and concludes that the ends
-    coincide. The theorem positive_exponents is step 3, and constant_terms with constant_product is step 4. No Eisenstein
-    result of Mathlib is used.
+  scope: For every commutative ring, prime ideal P and natural n, zero included, and every f with no term
+    above xⁿ, under the three conditions of the statement. Degrees are in the convention where the zero
+    polynomial has degree −∞. The theorems quotient_domain and reduce are step 1. In step 2 lowest_coeff
+    and highest_coeff isolate one product in the coefficient sum, and single_terms derives r + s = n and
+    i + j = n and concludes that the ends coincide. The theorem positive_exponents is step 3, and constant_terms
+    with constant_product is step 4. No Eisenstein result of Mathlib is used.
+title: The surviving exponents in Eisenstein’s criterion
+gist: Reduction to a monomial forces both constant terms into the prime ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+hypotheses:
+- hypothesis: R is a commutative ring with identity.
+  used_in:
+  - reduce
+- hypothesis: P is prime.
+  used_in:
+  - reduce
+- hypothesis: The coefficient at n lies outside P and all lower coefficients lie in P.
+  used_in:
+  - reduce
+- hypothesis: The putative product is f = gh.
+  used_in:
+  - reduce
+  - constants
+- hypothesis: Both factor degrees are less than n.
+  used_in:
+  - positive
+- hypothesis: The constant term lies outside the square of P.
+  used_in:
+  - constants

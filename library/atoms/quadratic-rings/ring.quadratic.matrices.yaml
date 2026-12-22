@@ -1,0 +1,25 @@
+id: ring.quadratic.matrices
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: Zero products in matrix rings
+gist: Square matrices of size at least $2$ over a field have nonzero factors with zero product.
+body: For a field $F$ and $n\ge2$, the ring $M_n(F)$ of square matrices has zero divisors and therefore
+  is not an integral domain.
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 20
+  last: 20
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Check the nonzero product requirement for matrices.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Require both matrices in the zero product to be nonzero.
+relations:
+- target: ring.divisors.reverse.witness
+  relation: illuminates
+  reason: Compare the integer example, where reversing the factors changes the answer.

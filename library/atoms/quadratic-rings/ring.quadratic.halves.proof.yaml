@@ -1,0 +1,75 @@
+id: ring.quadratic.halves.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: The constant coefficient of the square
+gist: The only obstruction to product closure is the denominator of $(m-1)/4$.
+body: |-
+  *The idea*
+
+  Put $w=(1+z)/2$ where $z^2=m$ and $m$ is a nonsquare integer. In the set $S$ of elements $a+bw$ with integer $a,b$, the generator $w$ always has an integer coefficient. Its square is the only new product we need to express. A fractional constant in that square would be harmless if we could absorb it by changing the coefficient of $w$, but that would make $w$ rational.
+
+  *The argument*
+
+  *Step 1.* The set contains $0,1$, is an additive subgroup, and products have just one potentially fractional coefficient. Integer pairs add and negate componentwise, and $(0,0),(1,0)$ supply the identities. Since $z^2=m$ we have
+  $$w^2=\frac{1+2z+m}{4}=w+\frac{m-1}{4}.$$
+  Consequently
+  $$(a+bw)(c+dw)=ac+\frac{bd(m-1)}4+(ad+bc+bd)w.$$
+  Only the constant coefficient needs checking.
+
+  *Step 2.* The generator $w$ is not rational. Otherwise $z=2w-1$ would be rational. A rational square root $p/q$ of an integer, written in lowest terms with $q>0$, satisfies $p^2=mq^2$. Any prime dividing $q$ then divides $p^2$ and hence $p$, contradicting coprimality. So $q=1$, contrary to the nonsquare assumption. Two distinct rational coefficient pairs for the same number would give $w$ as the ratio of their differences, which is impossible.
+
+  *Step 3.* Product closure forces $m\equiv1\pmod4$. Take both factors to be $w$. If $w^2=a+bw$ with integers $a,b$, the unique rational coefficients are $b=1$ and $a=(m-1)/4$. Thus $4$ divides $m-1$. For $m=2$, for example, the constant $1/4$ rules out closure.
+
+  *Step 4.* If $m\equiv1\pmod4$ then $S$ is an integral domain. Now $(m-1)/4$ is an integer, so the product formula gives closure. For instance $m=5$ gives $w^2=w+1$. The resulting subring is commutative with $1\ne0$ and has no zero divisors by [[ring.divisors.field]] applied in $\mathbb C$. Conversely every domain is closed under multiplication, completing the equivalence. $\blacksquare$
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 15
+  last: 15
+references: []
+requires:
+- atom: ring.divisors.field
+  capability: apply
+  reason: Pass the complex field product law to the half-integral subring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Product formula
+  output: The set contains $0,1$, is an additive subgroup, and products have just one potentially fractional
+    coefficient.
+  after: []
+- id: s2
+  title: Uniqueness
+  output: The generator $w$ is not rational.
+  after: []
+- id: s3
+  title: Necessity
+  output: Product closure forces $m\equiv1\pmod4$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Sufficiency
+  output: If $m\equiv1\pmod4$ then $S$ is an integral domain.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
+  declaration: Arche.QuadraticDomains.halves
+  scope: closureCriterion tests the square of w and uses independence via Rat.isSquare_intCast_iff for rational squares. closePair
+    builds all operations in the reverse direction, using the inherited IsDomain instance. Closure gives
+    the subring because the additive and identity checks hold for every generator.
+proves: ring.quadratic.halves
+hypotheses:
+- hypothesis: $z\in\mathbb C$ squares to an integer $m$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $m$ is nonsquare.
+  used_in:
+  - s2

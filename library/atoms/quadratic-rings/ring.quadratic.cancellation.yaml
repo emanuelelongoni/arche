@@ -1,0 +1,35 @@
+id: ring.quadratic.cancellation
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: The cancellation criterion for a domain
+gist: In a nonzero commutative ring, cancellation by each nonzero factor is equivalent to being an integral
+  domain.
+body: |-
+  Let $R$ be a commutative ring with $1\ne0$. Then $R$ is an integral domain if and only if for every $a,b,c\in R$,
+  $$a\ne0,\quad ab=ac\quad\Longrightarrow\quad b=c.$$
+  Equivalently, no nonzero $a$ is a zero divisor in the convention of [[ring.divisors.roman]].
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 8
+  last: 8
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Unpack the domain condition into nontriviality and a product test.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Exclude zero from the candidates in the equivalent condition.
+relations:
+- target: grp.foundations.finite-cancellative-monoid
+  relation: illuminates
+  reason: In a finite domain the nonzero elements form a cancellative monoid, so every nonzero element
+    has an inverse.
+- target: grp.order.finite-injective-iff-surjective
+  relation: illuminates
+  reason: On a finite domain multiplication by a nonzero element is injective and therefore hits the identity.
+- target: ring.residues.finite-domain.comparison
+  relation: illuminates
+  reason: Compare using the nonzero monoid with permuting the whole ring.

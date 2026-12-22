@@ -2,9 +2,9 @@ id: ring.divisors.rows
 kind: definition
 cluster: zero-divisors
 status: draft
-body: Use the ring of 2 × 2 integer matrices. Each bracket encloses one row, top first. Multiply
-  a row by a column by adding the two corresponding products. A matrix equals zero exactly when all
-  entries vanish.
+body: Use the ring of 2 × 2 integer matrices. Each bracket encloses one row, top first. Multiply a row
+  by a column by adding the two corresponding products. A matrix equals zero exactly when all entries
+  vanish.
 source:
   path: library/evidence/zero-divisors.md
   original: true
@@ -12,4 +12,6 @@ references: []
 requires:
 - atom: ring.divisors.ring
   capability: read
-  reason: Use the unital matrix ring.
+  reason: Use a ring whose multiplication need not commute when testing matrix products.
+title: Reading integer matrix products
+gist: Row by column multiplication tests a zero product entry by entry.

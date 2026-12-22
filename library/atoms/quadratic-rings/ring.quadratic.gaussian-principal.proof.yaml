@@ -1,0 +1,55 @@
+id: ring.quadratic.gaussian-principal.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: The shortest nonzero Gaussian generator
+gist: Gaussian division forces every element of a nonzero ideal to be a multiple of any shortest nonzero
+  member.
+body: |-
+  *The idea*
+
+  The distance bound for the square lattice gives a remainder shorter than the divisor. If the divisor is already shortest among the nonzero elements of the ideal, a remainder still in the ideal has only one possibility, namely $0$.
+
+  *The argument*
+
+  *Step 1.* The Gaussian ring is Euclidean for squared modulus. At $n=1$ we have $i\sqrt n=i$, and the weighted norm becomes $N(a+bi)=a^2+b^2$ as in [[ring.residues.gaussian-norm]]. The case $n=1$ of [[ring.quadratic.division]] supplies a Euclidean pair, in particular an integral domain.
+
+  *Step 2.* Every ideal is principal. By [[ring.euclid.generator]], each nonzero ideal contains a nonzero element of least norm and any such element generates it. Indeed the remainder on dividing another member by that element belongs to the ideal by subtraction and absorption, so a smaller nonzero remainder is impossible. The zero ideal equals $(0)$. Thus the Gaussian integers form a principal ideal domain. $\blacksquare$
+source:
+  path: library/evidence/quadratic-norm.md
+  original: true
+  first: 9
+  last: 9
+references: []
+requires:
+- atom: ring.quadratic.division
+  capability: apply
+  reason: Take the square lattice case to obtain division.
+- atom: ring.residues.gaussian-norm
+  capability: read
+  reason: Match the weighted norm at n = 1 to Gaussian squared length.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Apply least-norm generation to all Gaussian ideals including the zero ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A square lattice
+  output: The Gaussian ring is Euclidean for squared modulus.
+  after: []
+- id: s2
+  title: Generate each ideal
+  output: Every ideal is principal.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticNorm.lean
+  declaration: Arche.QuadraticNorm.gaussian
+  scope: The n = 1 case of holds feeds Arche.Lessons.Rings.Euclid.generator. Its first projection proves
+    existence and the property of every minimiser, with a separate zero case. principal uses its second
+    projection to produce IsPrincipalIdealRing. The domain instance is proved in domain.
+proves: ring.quadratic.gaussian-principal

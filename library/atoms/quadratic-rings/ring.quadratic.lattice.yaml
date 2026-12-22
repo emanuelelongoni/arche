@@ -1,0 +1,20 @@
+id: ring.quadratic.lattice
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: The nearest point in a rectangular lattice
+gist: The largest squared distance to a nearest point of $\mathbb Z+\mathbb Zi\sqrt n$ is $(1+n)/4$.
+body: |-
+  Let $n\ge1$ be an integer, $u=i\sqrt n$ and $z=s+tu$ with real $s,t$. Round $s,t$ separately to nearest integers $x,y$, allowing either choice at a tie. Then $q=x+yu$ minimises $|z-p|^2$ over $p\in R_n=\mathbb Z+\mathbb Zu$, and
+  $$|z-q|^2\le\frac{1+n}{4}.$$
+  Equality occurs at the centre of each lattice rectangle.
+source:
+  path: library/evidence/quadratic-norm.md
+  original: true
+  first: 14
+  last: 14
+references: []
+requires:
+- atom: ring.quadratic.norm
+  capability: read
+  reason: Interpret the horizontal and vertical steps of the lattice.

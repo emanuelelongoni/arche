@@ -1,0 +1,80 @@
+id: x.ring.quadratic.gaussian-quotient.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: A finite box of remainders
+gist: Each class modulo a nonzero Gaussian ideal has a representative in a fixed finite box.
+body: |-
+  *Answer*
+
+  The quotient is finite, including the one-element quotient when $I$ is the whole ring. Division by a fixed generator bounds the norm of every remainder. This bounds both integer coordinates at once, so only finitely many representatives are needed.
+
+  *The argument*
+
+  *Step 1.* There is a generator $\alpha\ne0$ of $I$. By [[ring.quadratic.gaussian-principal]] we have $I=(\alpha)$ for some Gaussian integer $\alpha$. If $\alpha=0$, the ideal would be zero. Thus $M=N(\alpha)=|\alpha|^2$ is a positive integer by [[ring.quadratic.norm]] with $n=1$.
+
+  *Step 2.* Every class has a representative of squared modulus less than $M$. Take any Gaussian integer $\beta$. By [[ring.quadratic.division]] at $n=1$,
+  $$\beta=q\alpha+r,\qquad r=0\text{ or }N(r)<M.$$
+  In either case $|r|^2<M$. Since $\beta-r=q\alpha\in I$, the quotient law [[ring.forced.classeslaw]] gives $\beta+I=r+I$. Every class has this form.
+
+  *Step 3.* The quotient is finite. For $r=x+yi$, [[ring.residues.gaussian-norm]] gives $x^2+y^2<M$. Each integer coordinate therefore lies between $-M$ and $M$, since a larger absolute value would already give a square greater than $M$. This leaves at most $(2M+1)^2$ possible pairs. Their classes cover the quotient even if some pairs represent the same class. When $I$ is the whole ring, every difference belongs to $I$, so all representatives give the same class. $\blacksquare$
+source:
+  path: library/evidence/quadratic-norm.md
+  original: true
+  first: 19
+  last: 19
+references: []
+requires:
+- atom: ring.quadratic.gaussian-principal
+  capability: apply
+  reason: Choose a Gaussian generator before fixing the size bound.
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: Ensure that the generator gives a strictly positive integer bound.
+- atom: ring.quadratic.division
+  capability: apply
+  reason: Find a bounded Gaussian remainder for an arbitrary dividend.
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Transfer each remainder to the class of its dividend.
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Locate the remainder coordinates in a finite integer interval.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Fix a divisor
+  output: There is a generator $\alpha\ne0$ of $I$.
+  after: []
+- id: s2
+  title: Reduce each class
+  output: Every class has a representative of squared modulus less than $M$.
+  after:
+  - s1
+- id: s3
+  title: Count the candidates
+  output: The quotient is finite.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticNorm.lean
+  declaration: Arche.QuadraticNorm.finiteQuotient
+  scope: Extracts a generator from principal and excludes zero. Ideal.Quotient.mk_surjective and divideSmall
+    reduce each class. Ideal.Quotient.eq_zero_iff_mem removes the multiple of the generator. The image
+    of two finite integer intervals covers the quotient by Set.finite_Icc and Set.Finite.prod. Includes
+    the top ideal.
+solves: x.ring.quadratic.gaussian-quotient
+hypotheses:
+- hypothesis: $I$ is an ideal of the Gaussian integers.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $I\ne(0)$.
+  used_in:
+  - s1

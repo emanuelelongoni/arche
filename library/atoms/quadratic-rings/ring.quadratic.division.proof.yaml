@@ -1,0 +1,77 @@
+id: ring.quadratic.division.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Rounding the complex quotient
+gist: Rounding gives a strictly smaller remainder for $n=1,2$, while parity rules out all larger $n$.
+body: |-
+  *The idea*
+
+  The exact quotient $b/a$ may miss the lattice. Replacing it by a lattice point $q$ makes an error $b/a-q$. Multiplication by $a$ turns that error into the remainder, so the error must be shorter than $1$. The furthest point from a nearest corner is at the centre of a lattice rectangle.
+
+  *The argument*
+
+  *Step 1.* For $n=1,2$ there is a lattice quotient with squared error strictly below $1$. Suppose $a,b\in R_n=\mathbb Z+\mathbb Zi\sqrt n$ with $a\ne0$. In the complex plane write $z=b/a$. By [[ring.quadratic.lattice]], rounding its two lattice coefficients gives $q\in R_n$ with
+  $$|z-q|^2\le\frac{1+n}4\le\frac34<1.$$
+  This also covers a quotient on the boundary of two cells.
+
+  *Step 2.* The resulting remainder meets the strict bound. By [[ring.quadratic.norm]], $R_n$ is a domain and the norm is the squared modulus. Set $r=b-qa\in R_n$, so $b=qa+r$. If $r=0$ the division is exact. Otherwise, since $|a|^2>0$,
+  $$N(r)=|a(z-q)|^2=|a|^2|z-q|^2<|a|^2=N(a).$$
+  For example with $n=2$ and $u=i\sqrt2$, dividing $3+2u$ by $5$ rounds $(3/5,2/5)$ to $(1,0)$. Thus $q=1$ and $r=-2+2u$ has norm $4+8=12<25$.
+
+  *Step 3.* The Euclidean pairs for this norm occur exactly at $n=1,2$. The norm inequality already holds by [[ring.quadratic.norm]], so division gives both requirements of [[ring.euclid.norm]] for $n=1,2$. For any other positive integer $n$ we have $n\ge3$, and [[ring.quadratic.obstruction]] rules out division of $1+i\sqrt n$ by $2$. This single failed division makes no assertion about other norms. $\blacksquare$
+source:
+  path: library/evidence/quadratic-norm.md
+  original: true
+  first: 7
+  last: 7
+references: []
+requires:
+- atom: ring.quadratic.lattice
+  capability: apply
+  reason: Apply the nearest-corner bound to the exact quotient in the complex field.
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: Form the remainder in the ring and identify its norm with squared length.
+- atom: ring.quadratic.obstruction
+  capability: apply
+  reason: Exclude every remaining positive radicand with the same test dividend.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Combine the norm inequality and division for this particular function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Small radicands
+  output: For $n=1,2$ there is a lattice quotient with squared error strictly below $1$.
+  after: []
+- id: s2
+  title: Return to the ring
+  output: The resulting remainder meets the strict bound.
+  after:
+  - s1
+- id: s3
+  title: Classify the pairs
+  output: The Euclidean pairs for this norm occur exactly at $n=1,2$.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticNorm.lean
+  declaration: Arche.QuadraticNorm.criterion
+  scope: divideSmall applies nearest to the complex quotient and scales its error using norm_mul. holds
+    converts the strict bound into the zero or smaller remainder alternatives in IsPair. fails supplies
+    the reverse implication. exampleTwo checks the numerical division.
+proves: ring.quadratic.division
+hypotheses:
+- hypothesis: $n$ is a positive integer.
+  used_in:
+  - s1
+  - s2
+  - s3
+annotations:
+  quoted:
+  - Multiplicativity of the complex modulus in scaling the error, via norm_mul.

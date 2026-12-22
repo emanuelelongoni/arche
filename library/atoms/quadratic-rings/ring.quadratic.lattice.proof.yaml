@@ -1,0 +1,85 @@
+id: ring.quadratic.lattice.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Half a step in each direction
+gist: A nearest corner differs by at most half the width and half the height of a lattice rectangle.
+body: |-
+  *The idea*
+
+  The vertical and horizontal errors enter the squared distance as separate squares. Improving either coordinate therefore helps regardless of the other choice. Halfway between two adjacent grid lines the corresponding error is as large as rounding can make it.
+
+  *The argument*
+
+  *Step 1.* Every point lies in a rectangle of width $1$ and height $\sqrt n$. Write $u=i\sqrt n$ and $z=s+tu$. With $j=\lfloor s\rfloor$ and $k=\lfloor t\rfloor$, translate by $-j-ku$ to see the cell shown here. The labels are complex numbers. The example point $z'$ lies nearer the right and bottom edges than their opposites.
+
+  ~~~text
+  u       ●───────────────● 1+u
+          │               │
+          │               │
+          │               │
+          │       +       │
+          │          z'   │
+          │               │
+          │               │
+  0       ●───────────────● 1
+  ~~~
+
+  The centre marked $+$ is $(1+u)/2$. Translating back restores the original grid and all distances.
+
+  *Step 2.* The rounded corner is nearest and has squared error at most $(1+n)/4$. With $x,y$ nearest integers to $s,t$, respectively, both coordinate errors are at most $1/2$. Because $u$ is purely imaginary with $|u|^2=n$, the distance to any grid point $v+wu$ is given by
+  $$|z-(v+wu)|^2=(s-v)^2+n(t-w)^2.$$
+  The rounded integers minimise both terms, and $n>0$ preserves their order. Thus
+  $$|z-(x+yu)|^2\le(1/2)^2+n(1/2)^2=(1+n)/4.$$
+
+  *Step 3.* The centre attains the largest possible nearest distance. At the translated centre both real coefficients are $1/2$. Each differs from every integer by at least $1/2$, so the squared distance to any lattice point is at least $(1+n)/4$. Each of the four corners attains this value. Translation returns the same equality in every cell. $\blacksquare$
+source:
+  path: library/evidence/quadratic-norm.md
+  original: true
+  first: 13
+  last: 13
+references: []
+requires:
+- atom: ring.quadratic.norm
+  capability: read
+  reason: Identify the lattice step as the imaginary number of squared length n.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Draw the cell
+  output: Every point lies in a rectangle of width $1$ and height $\sqrt n$.
+  after: []
+- id: s2
+  title: Round separately
+  output: The rounded corner is nearest and has squared error at most $(1+n)/4$.
+  after: []
+- id: s3
+  title: Attain the bound
+  output: The centre attains the largest possible nearest distance.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticNorm.lean
+  declaration: Arche.QuadraticNorm.nearest
+  scope: distance expands the two coordinates. nearest uses round_le and abs_sub_round on both real coefficients,
+    with the canonical tie choice. midpoint checks the matching lower bound at the centre of the origin
+    cell by oddSquare. Translated cells have the same coordinate differences. anyNearest includes arbitrary
+    ties, and allCentres transports the optimal bound by every lattice translation.
+proves: ring.quadratic.lattice
+hypotheses:
+- hypothesis: $n$ is a positive integer.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $s,t$ are real.
+  used_in:
+  - s1
+  - s2
+annotations:
+  quoted:
+  - A real number admits a nearest integer at distance at most half a unit. Mathlib round_le and abs_sub_round.

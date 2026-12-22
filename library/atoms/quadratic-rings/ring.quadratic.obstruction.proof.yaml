@@ -1,0 +1,59 @@
+id: ring.quadratic.obstruction.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: Two odd coefficients
+gist: Both coordinates of the remainder are odd, so their weighted squares sum to at least $1+n$.
+body: |-
+  *The idea*
+
+  In the integer coordinates for $u=i\sqrt n$, doubling forces each coefficient to be even. Subtracting a double from $1+u$ therefore leaves a nonzero error in both directions. The weight $n$ makes even the smallest such error too large when $n\ge3$.
+
+  *The argument*
+
+  *Step 1.* Every candidate remainder has two nonzero integer coefficients. For any quotient $q=x+yu$ with $x,y\in\mathbb Z$,
+  $$r=1+u-2q=(1-2x)+(1-2y)u.$$
+  Both coefficients are odd. Since the coordinates are unique by [[ring.quadratic.norm]], $r$ cannot be zero.
+
+  *Step 2.* No candidate has smaller norm than the divisor. Each odd square is at least $1$, so the formula in [[ring.quadratic.norm]] gives
+  $$N(r)=(1-2x)^2+n(1-2y)^2\ge1+n\ge4=N(2).$$
+  For $n=3$ even the quotient $q=0$ gives equality, which is insufficient. Neither alternative in [[ring.euclid.norm]] holds for this division. $\blacksquare$
+source:
+  path: library/evidence/quadratic-norm.md
+  original: true
+  first: 17
+  last: 17
+references: []
+requires:
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: Recover the odd coordinates and weight their squares.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Exclude both zero remainder and strict decrease.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Parity
+  output: Every candidate remainder has two nonzero integer coefficients.
+  after: []
+- id: s2
+  title: Compare norms
+  output: No candidate has smaller norm than the divisor.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticNorm.lean
+  declaration: Arche.QuadraticNorm.fails
+  scope: obstruction expands the Zsqrtd coordinates and uses oddSquare for the two lower bounds. fails
+    excludes both branches of HasDivision for the divisor 2 and dividend (1,1).
+proves: ring.quadratic.obstruction
+hypotheses:
+- hypothesis: $n$ is an integer at least $3$.
+  used_in:
+  - s1
+  - s2

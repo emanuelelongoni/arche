@@ -1,0 +1,47 @@
+id: ring.quadratic.gaussian-unique.proof
+kind: proof
+cluster: quadratic-rings
+status: draft
+title: From Gaussian ideals to factorisation
+gist: The principal ideal property of the Gaussian integers implies unique factorisation.
+body: |-
+  *The idea*
+
+  The lattice estimate has already given control of every ideal, not just of individual divisions. That is the hypothesis needed to transfer a general factorisation theorem to this ring.
+
+  *The argument*
+
+  *Step 1.* The Gaussian integers are a unique factorisation domain. By [[ring.quadratic.gaussian-principal]] the Gaussian integers form an integral domain and every ideal is principal. We quote the theorem that every principal ideal domain is a unique factorisation domain. Applying it here gives both existence of irreducible factors for every nonzero nonunit and uniqueness up to order and units as in [[ring.content.unique]]. $\blacksquare$
+source:
+  path: library/evidence/quadratic-norm.md
+  original: true
+  first: 11
+  last: 11
+references: []
+requires:
+- atom: ring.quadratic.gaussian-principal
+  capability: apply
+  reason: Supply both the domain and principal ideal hypotheses for Gaussian integers.
+- atom: ring.content.unique
+  capability: read
+  reason: Read the conclusion as existence and uniqueness up to units and order.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the principal ideal theorem
+  output: The Gaussian integers are a unique factorisation domain.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticNorm.lean
+  declaration: Arche.QuadraticNorm.unique
+  scope: Uses principal with the proved domain instance and the general Mathlib implication PrincipalIdealRing.to_uniqueFactorizationMonoid.
+    No pre-existing Gaussian factorisation instance is used.
+proves: ring.quadratic.gaussian-unique
+annotations:
+  quoted:
+  - A principal ideal domain has unique factorisation. The general proof belongs to the factorisation
+    theory of principal ideal domains.

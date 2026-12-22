@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $\deg f=2n+1$, the terms cancel in pairs at $-1$. Write $f=\sum_{i=0}^{2n+1}a_iX^i$. For $0\le i\le n$, its partner $j=2n+1-i$ runs through the remaining indices from $2n+1$ down to $n+1$. Self-reciprocity gives $a_j=a_i$ by [[ring.reduction.reciprocal]]. Since $j-i=2(n-i)+1$ is odd,
+  *Step 1.* If $\deg f=2n+1$, cancellation in pairs gives $f(-1)=0$. Write $f=\sum_{i=0}^{2n+1}a_iX^i$. For $0\le i\le n$, its partner $j=2n+1-i$ runs through the remaining indices from $2n+1$ down to $n+1$. Self-reciprocity gives $a_j=a_i$ by [[ring.reduction.reciprocal]]. Since $j-i=2(n-i)+1$ is odd,
   $$a_i(-1)^i+a_j(-1)^j=a_i\big((-1)^i-(-1)^i\big)=0.$$
   Summing gives $f(-1)=0$. This cancellation involves no division by $2$ and remains valid when $-1=1$.
 
@@ -47,7 +47,7 @@ parts:
 steps:
 - id: pair
   title: Choose each pair once
-  output: If $\deg f=2n+1$, the terms cancel in pairs at $-1$.
+  output: If $\deg f=2n+1$, cancellation in pairs gives $f(-1)=0$.
 - id: divide
   title: Use the root
   output: $1+X$ would divide $f$.
@@ -61,7 +61,6 @@ steps:
 hypotheses:
 - hypothesis: $K$ is a field.
   used_in:
-  - pair
   - divide
 - hypothesis: $f$ is self-reciprocal.
   used_in:
@@ -80,3 +79,8 @@ techniques:
   span:
   - pair
   citation: The reflection of the interval of exponents has no fixed index and matches opposite contributions.
+annotations:
+  quoted:
+  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.
+  - The value and root conventions agree with ring.poly.function and ring.poly.evaluation (#681) and ring.poly.left-evaluation
+    (#682), pending integration.

@@ -36,10 +36,12 @@ theorem laws (f g : R[X]) :
     have nz := start (f := f.reverse) (mt reverse_eq_zero.mp ne)
     rwa [h] at nz
 
+theorem fixedUnit (u : IsUnit f) : f.reverse = f := by
+  obtain ⟨c,_,rfl⟩ := Polynomial.isUnit_iff.mp u
+  exact reverse_C c
+
 theorem unitRev (u : IsUnit f) : IsUnit f.reverse := by
-  obtain ⟨c,h,rfl⟩ := Polynomial.isUnit_iff.mp u
-  rw [reverse_C]
-  exact isUnit_C.mpr h
+  rwa [fixedUnit u]
 
 theorem reverseIrr (hc : f.coeff 0 ≠ 0) (irr : Irreducible f) : Irreducible f.reverse := by
   constructor

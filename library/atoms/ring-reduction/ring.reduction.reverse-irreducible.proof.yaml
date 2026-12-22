@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Reversal fixes every unit of $D[X]$. A unit times its inverse has degree zero, so both degrees are zero by [[ring.content.polynomials]]. A constant has just one coefficient to reverse. Now assume $f$ irreducible. Its reciprocal has nonzero constant by [[ring.reduction.reversal-laws]], and cannot be a unit because reversing that unit would give the nonunit $f$.
+  *Step 1.* Reversal fixes every unit of $D[X]$, and if $f$ is irreducible then $f_R$ is a nonunit. A unit times its inverse has degree zero, so both degrees are zero by [[ring.content.polynomials]]. Thus polynomial units are unit constants as in [[ring.content.units]], and reversing a constant leaves its single coefficient in place. Now assume $f$ irreducible. Since $f(0)\ne0$, [[ring.reduction.reversal-laws]] gives $(f_R)_R=f$. Thus $f_R$ cannot be a unit, since reversing that unit would fix it and give the nonunit $f$.
 
-  *Step 2.* If $f_R=gh$, then $f=g_Rh_R$ and $g(0),h(0)\ne0$. The constant of the product is $g(0)h(0)\ne0$, forcing both factors there to be nonzero. Since $f(0)\ne0$, [[ring.reduction.reversal-laws]] gives
+  *Step 2.* If $f_R=gh$, then $f=g_Rh_R$ and $g(0),h(0)\ne0$. Since $f(0)\ne0$ implies $f\ne0$, the constant of $f_R$ is nonzero by [[ring.reduction.reversal-laws]]. Thus $g(0)h(0)\ne0$, forcing both factors there to be nonzero. Since $f(0)\ne0$, [[ring.reduction.reversal-laws]] gives
   $$f=(f_R)_R=(gh)_R=g_Rh_R.$$
 
   *Step 3.* $f_R$ is irreducible. By [[ring.content.criteria]], either $g_R$ or $h_R$ is a unit. Reversing the unit fixes it, and double reversal returns the corresponding $g$ or $h$ because its constant is nonzero. Thus every split of $f_R$ contains a unit.
@@ -33,6 +33,9 @@ requires:
 - atom: ring.content.criteria
   capability: apply
   reason: Force a unit in the reversed factorisation.
+- atom: ring.content.units
+  capability: apply
+  reason: Identify the units that reversal fixes.
 parts:
 - id: idea
   title: The idea
@@ -41,12 +44,10 @@ parts:
 steps:
 - id: units
   title: Control the units
-  output: Reversal fixes every unit of $D[X]$.
+  output: Reversal fixes every unit of $D[X]$, and if $f$ is irreducible then $f_R$ is a nonunit.
 - id: split
   title: Reverse both factors
   output: If $f_R=gh$, then $f=g_Rh_R$ and $g(0),h(0)\ne0$.
-  after:
-  - units
 - id: return
   title: Recover the original factors
   output: $f_R$ is irreducible.
@@ -78,5 +79,9 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/Reciprocal.lean
   declaration: Arche.Reciprocal.irreducibility
-  scope: Uses unitRev and reverseIrr in both directions over any integral domain.
+  scope: fixedUnit proves that every unit is fixed via Polynomial.isUnit_iff and reverse_C. reverseIrr and
+    irreducibility use that fact in both directions over a domain.
 proves: ring.reduction.reverse-irreducible
+annotations:
+  quoted:
+  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

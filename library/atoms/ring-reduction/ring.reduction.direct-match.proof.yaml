@@ -2,27 +2,34 @@ id: ring.reduction.direct-match.proof
 kind: proof
 cluster: ring-reduction
 status: draft
-title: Determine the common sign from both ends
-gist: Matching a factor to its own reciprocal forces the scalar to square to $1$, and the product forces the
-  same sign on the other factor.
+title: Compare the two possible matches
+gist: Primality locates a matching factor. Equality of the products forces a common sign or inverse scalars.
 body: |-
   *The idea*
 
-  The reversed product supplies two new factors. Primality tells us where the original factor divides. If it divides its own reversal, the only freedom is a scalar. Reading the constant and leading coefficients exchanges them, so applying the same scalar twice must fix a nonzero coefficient.
+  The reversed product supplies two new factors. Primality tells us where the original factor divides. If it divides its own reversal, the only freedom is a scalar. Reversal exchanges the constant and leading coefficients, so applying the same scalar twice must fix a nonzero coefficient. If the match is with the other factor, the product stays fixed only when the two scalars undo one another.
 
   *The argument*
 
-  *Step 1.* $p\mid p_R$ or $p\mid q_R$. By [[ring.reduction.reversal-laws]],
+  *Step 1.* $pq=p_Rq_R$, and $p\mid p_R$ or $p\mid q_R$. By [[ring.reduction.reversal-laws]],
   $$pq=(pq)_R=p_Rq_R.$$
-  We use the quoted fact that over a field every irreducible polynomial is prime. Thus $p$, which divides the left side, divides at least one factor on the right by [[ring.content.criteria]].
+  Since $p$ is irreducible and $K$ is a field, the quoted [[geo.vanish.prime-generator]] makes $(p)$ a prime ideal. Thus $p$ is prime by [[ring.factors.prime-irreducible]] and is nonzero by irreducibility. Now $p$, which divides the left side, divides at least one factor on the right by [[ring.content.criteria]].
 
-  *Step 2.* If $p\mid p_R$ then $p=a p_R$ for some nonzero $a\in K$. The product $pq$ is nonzero by [[ring.content.domain]]. Its constant equals its leading coefficient by symmetry, so $p(0)q(0)\ne0$. Thus $p_R$ is irreducible by [[ring.reduction.reverse-irreducible]]. In $p_R=pu$ the nonunit $p$ forces $u$ to be a unit. Since degrees add by [[ring.content.polynomials]], $u$ is a nonzero constant, so take $a=u^{-1}$.
+  *Step 2.* If $p\mid p_R$ then $p=a p_R$ for some nonzero $a\in K$. The product $pq$ is nonzero by [[ring.content.domain]]. Its constant equals its leading coefficient by symmetry, so $p(0)q(0)\ne0$. Thus $p_R$ is irreducible by [[ring.reduction.reverse-irreducible]]. In $p_R=pu$ the nonunit $p$ forces $u$ to be a unit. Since $K$ is a field, [[ring.content.units]] identifies $u$ as a nonzero constant, so take $a=u^{-1}$.
 
-  *Step 3.* $a=1$ or $a=-1$. Let $b,c$ be the constant and leading coefficients of $p$. Because $b\ne0$, reversal preserves degree and interchanges them. The equality $p=a p_R$ gives
+  *Step 3.* $a=1$ or $a=-1$. Let $b,c$ be the constant and leading coefficients of $p$. Because $b\ne0$, reversal preserves degree and interchanges them by [[ring.reduction.reversal-laws]]. The equality $p=a p_R$ gives
   $$b=ac,\qquad c=ab,\qquad b=a^2b.$$
   Cancel $b$ in the field by [[ring.witt.field]]. Then $(a-1)(a+1)=0$, giving the two signs, which coincide in characteristic $2$.
 
-  *Step 4.* $q=a q_R$ with this same sign. Since $a^2=1$, multiplying $p=a p_R$ by $a$ gives $p_R=ap$. Substituting into the product gives $pq=p(aq_R)$. Cancel the nonzero polynomial $p$ by [[ring.content.domain]]. $\blacksquare$
+  *Step 4.* $q=a q_R$ with this same sign. Since $a^2=1$, multiplying $p=a p_R$ by $a$ gives $p_R=ap$. Substituting into the product gives $pq=p(aq_R)$. Cancel the nonzero polynomial $p$ in the domain [[ring.content.domain]] by [[ring.divisors.left]].
+
+  *Step 5.* If $p\mid q_R$, then $p=a q_R$ for some $a\ne0$. Indeed $p(0)q(0)$ is the leading coefficient of the nonzero product by symmetry, so $q(0)\ne0$. Thus $q_R$ is irreducible by [[ring.reduction.reverse-irreducible]]. In $q_R=pu$ the factor $p$ is a nonunit, so $u$ is a unit by [[ring.content.criteria]]. It is a nonzero scalar by [[ring.content.units]], giving $a=u^{-1}$.
+
+  *Step 6.* In this exchanged match $q=a^{-1}p_R$. Since $a\ne0$ we can insert the product $aa^{-1}=1$ into the product equality,
+  $$pq=p_Rq_R=(a q_R)(a^{-1}p_R)=p(a^{-1}p_R).$$
+  Cancellation of $p\ne0$ by [[ring.divisors.left]] gives the assertion.
+
+  *Step 7.* Either $p=\varepsilon p_R,\ q=\varepsilon q_R$ with $\varepsilon=\pm1$, or $p=a q_R,\ q=a^{-1}p_R$ with $a\ne0$. The divisibility alternatives exhaust the possibilities. The first gives the common sign and the second gives the inverse scalars. $\blacksquare$
 source:
   path: library/evidence/reciprocal.md
   original: true
@@ -40,12 +47,21 @@ requires:
 - atom: ring.reduction.reverse-irreducible
   capability: apply
   reason: Ensure that the reverse of the matched factor is irreducible.
-- atom: ring.content.polynomials
-  capability: apply
-  reason: Recognise a polynomial unit as a nonzero scalar.
 - atom: ring.witt.field
   capability: apply
   reason: Cancel the common nonzero endpoint.
+- atom: geo.vanish.prime-generator
+  capability: apply
+  reason: Convert irreducibility over this field into primality of the generated ideal.
+- atom: ring.factors.prime-irreducible
+  capability: apply
+  reason: Read the prime ideal conclusion as the divisor property.
+- atom: ring.content.units
+  capability: apply
+  reason: Turn each unit cofactor into a nonzero field scalar.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Cancel the matched polynomial in both product equations.
 parts:
 - id: idea
   title: The idea
@@ -54,12 +70,10 @@ parts:
 steps:
 - id: div
   title: Find a divisor
-  output: $p\mid p_R$ or $p\mid q_R$.
+  output: $pq=p_Rq_R$, and $p\mid p_R$ or $p\mid q_R$.
 - id: scale
   title: Identify the unit
-  output: If $p\mid p_R$ then $p=a p_R$ for some nonzero $a\in K$.
-  after:
-  - div
+  output: If $p\mid p_R$, then $p(0)\ne0$ and $p=a p_R$ for some nonzero $a\in K$.
 - id: sign
   title: Compare the endpoints
   output: $a=1$ or $a=-1$.
@@ -72,6 +86,26 @@ steps:
   - div
   - scale
   - sign
+- id: exchange
+  title: Identify the exchanged factor
+  output: If $p\mid q_R$, then $p=a q_R$ for a nonzero scalar $a$.
+- id: inverse
+  title: Recover the inverse scalar
+  output: The exchanged match gives $q=a^{-1}p_R$.
+  after:
+  - div
+  - exchange
+- id: cases
+  title: Combine the matches
+  output: Either $p=\varepsilon p_R,\ q=\varepsilon q_R$ for $\varepsilon=\pm1$, or $p=a q_R,\ q=a^{-1}p_R$
+    for $a\ne0$.
+  after:
+  - div
+  - scale
+  - sign
+  - other
+  - exchange
+  - inverse
 hypotheses:
 - hypothesis: $K$ is a field.
   used_in:
@@ -79,26 +113,39 @@ hypotheses:
   - scale
   - sign
   - other
+  - exchange
+  - inverse
 - hypothesis: $p$ is irreducible.
   used_in:
   - div
   - scale
   - other
+  - exchange
+  - inverse
 - hypothesis: $q$ is irreducible, hence nonzero.
   used_in:
   - scale
+  - exchange
 - hypothesis: $pq$ is self-reciprocal.
   used_in:
   - div
   - scale
+  - other
+  - exchange
+  - inverse
 - hypothesis: $p\mid p_R$ for the conditional assertion.
   used_in:
   - scale
+- hypothesis: $p\mid q_R$ for the exchanged match.
+  used_in:
+  - exchange
 lean:
   path: lean/Arche/Lessons/Rings/SelfReciprocal.lean
-  declaration: Arche.Reciprocal.direct
-  scope: Irreducible.prime locates the divisor. matching uses the two coefficients and cancellation.
+  declaration: Arche.Reciprocal.classification
+  scope: Both conditional matches, the divisor disjunction and the exhaustive alternative. Irreducible.prime
+    locates the divisor, matching compares the endpoints and exchanged cancels the matched factor.
 proves: ring.reduction.direct-match
 annotations:
   quoted:
   - In a polynomial ring in one variable over a field every irreducible is prime.
+  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

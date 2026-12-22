@@ -42,11 +42,12 @@ steps:
 - id: factor
   title: Extract the other prime
   output: $f$ is reducible in $\mathbb Z[X]$.
-  after:
-  - check
 lean:
   path: lean/Arche/Lessons/Rings/ReverseEisenstein.lean
   declaration: Arche.Reciprocal.counterZ
   scope: Tests the prime two, degree, coefficients and integer split. Also checks the rational conclusion by
     backward.
 refutes: ring.reduction.false-backward-integer
+annotations:
+  quoted:
+  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

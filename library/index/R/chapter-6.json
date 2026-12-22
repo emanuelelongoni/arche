@@ -2800,17 +2800,7 @@
         "ring.reduction.reversal-laws.proof",
         "ring.reduction.false-involution",
         "ring.reduction.false-involution.witness"
-      ],
-      "print": {
-        "where": "claim",
-        "fault": "edge-case",
-        "note": "The definition is sound. For nonzero polynomials a zero constant causes degree loss, so the second reversal discards initial zero coefficients. The erroneous inference occurs in the next answer.",
-        "corrected": [
-          "ring.reduction.reciprocal",
-          "ring.reduction.reversal-laws",
-          "ring.reduction.reversal-laws.proof"
-        ]
-      }
+      ]
     },
     {
       "ticket": 472,
@@ -2919,11 +2909,11 @@
           181,
           181
         ],
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "x.ring.reduction.backward.solution"
         ],
-        "note": "Use the ideal test on the reciprocal. Reverse a proposed split after absorbing the content, then use Gauss on the primitive part."
+        "note": "The printed route invokes reversal of irreducibility. Here apply the prime ideal form of Eisenstein to the reciprocal and reverse a split of the primitive part after absorbing the content. Use Gauss to pass to the rationals."
       }
     },
     {
@@ -2986,11 +2976,11 @@
           181,
           182
         ],
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "x.ring.reduction.direct-match.solution"
         ],
-        "note": "Use p dividing one of the two reversed factors and compare both ends when it divides its own. Cancel p for the other sign."
+        "note": "Instead of reading both associations from uniqueness of factorisation, use primality to locate a divisor. Compare the endpoints for the first sign and cancel p in the product for the second."
       },
       "print": {
         "where": "answer",
@@ -3015,7 +3005,8 @@
       "atoms": [
         "x.ring.reduction.crossed-match",
         "x.ring.reduction.crossed-match.solution",
-        "ring.reduction.direct-match"
+        "ring.reduction.direct-match",
+        "ring.reduction.direct-match.proof"
       ],
       "print": {
         "where": "claim",
@@ -3032,11 +3023,11 @@
           181,
           182
         ],
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "x.ring.reduction.crossed-match.solution"
         ],
-        "note": "Use a for the nonzero scalar. Obtain the inverse by cancelling the original factor in the product and combine with the direct case."
+        "note": "The printed comparison gets two scalars and multiplies them. Here identify one nonzero scalar and cancel the original factor to obtain its inverse. The full classification is stated separately."
       }
     }
   ]

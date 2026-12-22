@@ -5,7 +5,7 @@ status: draft
 title: Excluding just a single linear polynomial
 gist: A self-reciprocal irreducible different from $1+X$ can have odd degree.
 body: |-
-  Over a field $K$, must a self-reciprocal irreducible $f\in K[X]$ with $f\ne1+X$ have even degree?
+  Over a field $K$ [[ring.witt.field]], must a self-reciprocal [[ring.reduction.reciprocal]] irreducible [[ring.content.criteria]] $f\in K[X]$ with $f\ne1+X$ have even degree?
 source:
   path: library/evidence/reciprocal.md
   original: true
@@ -17,3 +17,13 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Permit all irreducibles, including nonmonic ones.
+- atom: ring.witt.field
+  capability: read
+  reason: Interpret the coefficients of the proposed exception.
+relations:
+- relation: illuminates
+  target: x.ring.reduction.even-reciprocal
+  reason: Excluding the entire associate class gives a valid parity test.
+annotations:
+  quoted:
+  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

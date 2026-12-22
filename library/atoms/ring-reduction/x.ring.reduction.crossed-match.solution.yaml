@@ -14,13 +14,13 @@ body: |-
 
   *Step 1.* $q_R$ is irreducible. Since $p,q$ are nonzero and $K[X]$ is a domain by [[ring.content.domain]], $pq$ has nonzero leading coefficient. By symmetry this equals $p(0)q(0)$, so $q(0)\ne0$. Now [[ring.reduction.reverse-irreducible]] applies to $q$.
 
-  *Step 2.* If $p\mid q_R$ then $p=a q_R$ for $a\in K$ nonzero. Write $q_R=pu$. Since $p$ is a nonunit, [[ring.content.criteria]] forces $u$ to be a unit. Its degree must be zero since degrees add by [[ring.content.polynomials]], so $a=u^{-1}$ is a nonzero scalar.
+  *Step 2.* If $p\mid q_R$ then $p=a q_R$ for $a\in K$ nonzero. Write $q_R=pu$. Since $p$ is a nonunit, [[ring.content.criteria]] forces $u$ to be a unit. By [[ring.content.units]] a polynomial unit over a field is a nonzero constant, so $a=u^{-1}$ is a nonzero scalar.
 
   *Step 3.* $q=a^{-1}p_R$. By [[ring.reduction.reversal-laws]] and $a\ne0$,
   $$pq=p_Rq_R=(a q_R)(a^{-1}p_R)=p(a^{-1}p_R).$$
-  Cancel $p\ne0$ by [[ring.content.domain]]. For example, over $\mathbb Q$ take $p=2+4X$ and $q=2+X$, both irreducible because the degrees in a factorisation of a line sum to $1$, forcing a nonzero constant factor. Then $p=2(1+2X)=2q_R$ and $q=(4+2X)/2=p_R/2$, and the product is $4+10X+4X^2$.
+  Cancel $p\ne0$ in the domain [[ring.content.domain]] by [[ring.divisors.left]]. For example, over $\mathbb Q$ take $p=2+4X$ and $q=2+X$, both irreducible because the degrees in a factorisation of a line sum to $1$ by [[ring.content.polynomials]], forcing a nonzero constant factor, which is a unit by [[ring.content.units]]. Then $p=2(1+2X)=2q_R$ and $q=(4+2X)/2=p_R/2$, and the product is $4+10X+4X^2$.
 
-  *Step 4.* The crossed match and the common sign cover every case. By [[ring.reduction.direct-match]], $p$ divides at least one of $p_R,q_R$. Divisibility of $p_R$ gives the common sign, while divisibility of $q_R$ gives the crossed match just proved. They may overlap. For $p=q=1+X$ both reversals equal the original line, so both alternatives hold with scalar $1$. $\blacksquare$
+  *Step 4.* Either $p=\varepsilon p_R,\ q=\varepsilon q_R$ with $\varepsilon=\pm1$, or $p=a q_R,\ q=a^{-1}p_R$ with $a\ne0$. By [[ring.reduction.direct-match]], $p$ divides at least one of $p_R,q_R$. Divisibility of $p_R$ gives the common sign, while divisibility of $q_R$ gives the crossed match just proved. They may overlap. For $p=q=1+X$ both reversals equal the original line, so both alternatives hold with scalar $1$. $\blacksquare$
 source:
   path: library/evidence/reciprocal.md
   original: true
@@ -37,13 +37,19 @@ requires:
   reason: Force a unit when the first factor divides the second reversal.
 - atom: ring.content.polynomials
   capability: apply
-  reason: Make the unit cofactor a scalar.
+  reason: Verify the two example lines are irreducible by adding factor degrees.
 - atom: ring.reduction.reversal-laws
   capability: apply
   reason: Rewrite the product before inserting inverse scalars.
 - atom: ring.reduction.direct-match
   capability: apply
   reason: Exhaust both divisibility cases and obtain the common sign in the first.
+- atom: ring.content.units
+  capability: apply
+  reason: Identify the cofactor and the constant factors of the two example lines as scalar units.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Cancel the original nonzero factor after inserting the inverse scalars.
 parts:
 - id: answer
   title: The answer
@@ -65,8 +71,10 @@ steps:
   - scale
 - id: complete
   title: Cover all matches
-  output: The crossed match and the common sign cover every case.
+  output: Either $p=\varepsilon p_R,\ q=\varepsilon q_R$ with $\varepsilon=\pm1$, or $p=a q_R,\ q=a^{-1}p_R$
+    with $a\ne0$.
   after:
+  - scale
   - cancel
 hypotheses:
 - hypothesis: $K$ is a field and $p,q$ are irreducible in $K[X]$.
@@ -89,3 +97,7 @@ lean:
   scope: exchanged proves the conditional assertion. alternatives uses direct for exhaustive divisibility and
     applies exchanged.
 solves: x.ring.reduction.crossed-match
+annotations:
+  quoted:
+  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.
+  - The field degree criterion is ring.content.field-degree (#686), pending integration.

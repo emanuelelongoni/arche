@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* $(fg)_R=f_Rg_R$. If either polynomial vanishes then both sides vanish by [[ring.reduction.reciprocal]]. Otherwise write $f=\sum a_iX^i$ and $g=\sum b_jX^j$ with degrees $n,m$. Since the domain gives degree $n+m$ by [[ring.content.polynomials]], the contribution $a_ib_jX^{i+j}$ becomes
   $$a_ib_jX^{n+m-(i+j)}=(a_iX^{n-i})(b_jX^{m-j}).$$
-  Summing over all pairs gives the stated product.
+  Pairs giving the same sum $i+j$ all move to the same exponent $n+m-(i+j)$. Thus collecting coefficients before or after reversal gives identical sums, proving the product formula.
 
   *Step 2.* For $f\ne0$, the new constant is nonzero. The degree stays fixed exactly when the old constant is nonzero. Indeed the new constant is the old leading coefficient $a_n\ne0$, regardless of $a_0$. The coefficient of $X^n$ is now $a_0$ and there are no higher powers, so the degree falls precisely if $a_0=0$.
 
@@ -64,3 +64,6 @@ lean:
   scope: Includes zero factors. Uses reflect_mul at the sum of degrees, the trailing degree formula and reflect_reflect
     at the retained degree.
 proves: ring.reduction.reversal-laws
+annotations:
+  quoted:
+  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

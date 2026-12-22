@@ -116,4 +116,12 @@ theorem alternatives (ip : Irreducible p) (iq : Irreducible q) (s : (p*q).revers
   refine ⟨exchanged ip iq s,?_⟩
   exact (direct ip iq s).1.imp (direct ip iq s).2 (exchanged ip iq s)
 
+theorem classification (ip : Irreducible p) (iq : Irreducible q) (s : (p*q).reverse = p*q) :
+    (p ∣ p.reverse ∨ p ∣ q.reverse) ∧
+    (p ∣ p.reverse → ∃ a : K, (a = 1 ∨ a = -1) ∧ p = C a * p.reverse ∧ q = C a * q.reverse) ∧
+    (p ∣ q.reverse → ∃ a : K, a ≠ 0 ∧ p = C a * q.reverse ∧ q = C a⁻¹ * p.reverse) ∧
+    ((∃ a : K, (a = 1 ∨ a = -1) ∧ p = C a * p.reverse ∧ q = C a * q.reverse) ∨
+    (∃ a : K, a ≠ 0 ∧ p = C a * q.reverse ∧ q = C a⁻¹ * p.reverse)) :=
+  ⟨(direct ip iq s).1,(direct ip iq s).2,alternatives ip iq s⟩
+
 end Arche.Reciprocal

@@ -386,3 +386,4 @@ import Arche.Lessons.Rings.IdealProducts
 import Arche.Lessons.Rings.Reciprocal
 import Arche.Lessons.Rings.ReverseEisenstein
 import Arche.Lessons.Rings.SelfReciprocal
+import Arche.Lessons.Rings.ReversalExamples

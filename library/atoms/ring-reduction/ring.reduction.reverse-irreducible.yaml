@@ -5,7 +5,7 @@ status: draft
 title: Irreducibility after reversal
 gist: Over a domain, reversal preserves and reflects irreducibility for polynomials with nonzero constant term.
 body: |-
-  Let $D$ be an integral domain. If $f\in D[X]$ and $f(0)\ne0$, then $f$ is irreducible if and only if $f_R$ is irreducible, with reversal as in [[ring.reduction.reciprocal]].
+  Let $D$ be an integral domain [[ring.forced.domain]]. If $f\in D[X]$ and $f(0)\ne0$, then $f$ is irreducible [[ring.content.criteria]] if and only if $f_R$ is irreducible, with reversal as in [[ring.reduction.reciprocal]].
 source:
   path: library/evidence/reciprocal.md
   original: true
@@ -17,3 +17,6 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Include the nonunit condition over an arbitrary domain.
+- atom: ring.forced.domain
+  capability: read
+  reason: Use the coefficient hypothesis for the domain version of irreducibility.

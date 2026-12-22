@@ -43,10 +43,13 @@ steps:
 - id: line
   title: Test every factorisation
   output: $f$ is irreducible of odd degree.
-  after:
-  - list
 lean:
   path: lean/Arche/Lessons/Rings/SelfReciprocal.lean
   declaration: Arche.Reciprocal.counterOdd
   scope: Checks inequality, exact symmetry, linear irreducibility, degree and association over the rationals.
+    The linear irreducibility step is one call to irreducible_of_degree_eq_one.
 refutes: ring.reduction.false-even-reciprocal
+annotations:
+  quoted:
+  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.
+  - The field degree criterion is ring.content.field-degree (#686), pending integration.

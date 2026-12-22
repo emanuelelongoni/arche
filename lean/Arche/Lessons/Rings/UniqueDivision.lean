@@ -13,9 +13,29 @@ def Bound (d : R → ℕ) := ∀ x y, x ≠ 0 → y ≠ 0 → x+y ≠ 0 → d (x
 
 theorem simultaneous {a q t r s : R} (ha : a ≠ 0) (e : q*a+r=t*a+s) :
     q=t ↔ r=s := by
+  have diff : (q-t)*a = s-r := by linear_combination e
   constructor
-  · intro h; rw [h] at e; exact add_left_cancel e
-  · intro h; rw [h] at e; exact mul_right_cancel₀ ha (add_right_cancel e)
+  · intro h
+    rw [h,sub_self,zero_mul] at diff
+    exact (sub_eq_zero.mp diff.symm).symm
+  · intro h
+    rw [h,sub_self] at diff
+    exact sub_eq_zero.mp ((mul_eq_zero.mp diff).resolve_right ha)
+
+def UniqueEntry (d : R → ℕ) (entry : R → R → R) :=
+  ∀ a q t r s, a ≠ 0 → q*a+r = t*a+s →
+    (r = 0 ∨ d r < d a) → (s = 0 ∨ d s < d a) → entry q r = entry t s
+
+theorem matching (d : R → ℕ) :
+    (∀ a q t r s : R, a ≠ 0 → q*a+r = t*a+s → (q = t ↔ r = s)) ∧
+    (UniqueEntry d (fun q _ => q) ∨ UniqueEntry d (fun _ r => r) → UniqueDiv d) := by
+  refine ⟨fun _ _ _ _ _ ha e => simultaneous ha e, ?_⟩
+  intro h a q t r s ha e hr hs
+  rcases h with hq | hr'
+  · have eq : q = t := hq a q t r s ha e hr hs
+    exact ⟨eq,(simultaneous ha e).mp eq⟩
+  · have eq : r = s := hr' a q t r s ha e hr hs
+    exact ⟨(simultaneous ha e).mpr eq,eq⟩
 
 variable (D : Pair d)
 include D

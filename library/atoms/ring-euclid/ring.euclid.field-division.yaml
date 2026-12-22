@@ -5,7 +5,7 @@ status: draft
 title: Division in a field
 gist: In a Euclidean pair on a field the norm is constant on nonzero elements and division is unique.
 body: If $(K,\delta)$ is a Euclidean pair of [[ring.euclid.norm]] and $K$ is a field of [[ring.witt.field]], then
-  every nonzero $a$ satisfies $\delta(a)=\delta(1)$ and division is unique as in [[ring.euclid.matching]].
+  every nonzero $a$ satisfies $\delta(a)=\delta(1)$ and division is unique as in [[ring.euclid.unique-division]].
 requires:
 - atom: ring.euclid.norm
   capability: read
@@ -13,7 +13,7 @@ requires:
 - atom: ring.witt.field
   capability: read
   reason: Allow division by each nonzero element.
-- atom: ring.euclid.matching
+- atom: ring.euclid.unique-division
   capability: read
   reason: Ask for both entries to be determined.
 source:

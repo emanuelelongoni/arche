@@ -69,16 +69,22 @@ steps:
   - s1
   - s2
 hypotheses:
-- hypothesis: The side divisor is nonzero and is not invertible.
+- hypothesis: The ring and norm form a Euclidean pair.
   used_in:
   - s1
-- hypothesis: Nonzero coefficients are units.
+  - s2
+  - s3
+- hypothesis: The element z is a universal side divisor.
   used_in:
+  - s1
   - s2
 - hypothesis: Division is unique for the given norm.
   used_in:
   - s2
   - s3
+- hypothesis: The polynomial is nonzero.
+  used_in:
+  - s2
 lean:
   path: lean/Arche/Lessons/Rings/DivisionClassification.lean
   declaration: Arche.Division.shape

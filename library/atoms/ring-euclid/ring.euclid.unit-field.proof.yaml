@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $x\ne0$, $\delta(x)=\delta(1)$ exactly when $x$ is a unit. The element $1$ divides $x$, so [[ring.euclid.norm]] gives $\delta(1)\le\delta(x)$. If $x$ is a unit it divides $1$ too. Conversely, when the norms agree, divide $1$ by $x$. A nonzero remainder would have norm below $\delta(1)$, impossible because $1$ divides it. Hence $1=qx$.
+  *Step 1.* For $x\ne0$, $\delta(x)=\delta(1)$ exactly when $x$ is a unit. The element $1$ divides $x$, so [[ring.euclid.norm]] gives $\delta(1)\le\delta(x)$. If $x$ is a unit it divides $1$ too. Conversely, when the norms agree, divide $1$ by $x$. A nonzero remainder would have norm below $\delta(1)$, impossible because $1$ divides it. Hence $1=qx$, so $x$ is a unit with inverse $q$.
 
   *Step 2.* $U_0$ is closed under addition. Adding zero changes nothing. For units $u,v$ with $u+v\ne0$, [[ring.euclid.sum-bound]] gives
     $$\delta(1)\le\delta(u+v)\le\max\{\delta(u),\delta(v)\}=\delta(1).$$
@@ -56,6 +56,7 @@ hypotheses:
 - hypothesis: The specified norm governs division and is monotone on multiples.
   used_in:
   - s1
+  - s2
 - hypothesis: Division is unique.
   used_in:
   - s2

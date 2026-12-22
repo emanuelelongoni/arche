@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* A vanishing polynomial has zero constant coefficient. Write $p=Xq+c$. Evaluation gives $c=-zq(z)$. If $c\ne0$, then $c$ is a unit of $R$ by [[ring.euclid.unit-field]]. The equation
     $$z(-q(z)c^{-1})=1$$
-    contradicts [[ring.euclid.side]].
+    would make $z$ invertible, contrary to [[ring.euclid.side]].
 
   *Step 2.* Only the zero polynomial vanishes. If $p$ were a nonzero relation of least degree, it could not be constant by the first step. We have $p=Xq$ with $q$ nonzero and of smaller degree by [[ring.content.polynomials]]. Now $zq(z)=0$ and $z\ne0$, so [[ring.forced.domain]] forces $q(z)=0$, contrary to minimality. Equal evaluations give a vanishing difference, so the polynomials are equal. $\blacksquare$
 requires:
@@ -52,13 +52,17 @@ steps:
   after:
   - s1
 hypotheses:
-- hypothesis: Nonzero coefficients are units of the ambient ring.
+- hypothesis: The ring and norm form a Euclidean pair.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Division in this pair is unique.
   used_in:
   - s1
 - hypothesis: The side divisor is a nonunit.
   used_in:
   - s1
-- hypothesis: The side divisor is nonzero and the ring a domain.
+- hypothesis: The side divisor is nonzero.
   used_in:
   - s2
 lean:

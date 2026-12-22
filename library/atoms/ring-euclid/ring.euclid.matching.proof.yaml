@@ -13,11 +13,14 @@ body: |-
 
   *Step 1.* We have $(q-t)a=s-r$. Subtract $ta+r$ from $qa+r=ta+s$ and distribute. If $q=t$, this gives $s-r=0$, so $r=s$.
 
-  *Step 2.* Equal remainders force equal quotients. For $r=s$, the product $(q-t)a$ vanishes. By [[ring.forced.domain]] and $a\ne0$, we have $q-t=0$. Thus either entry fixes the other, also when the pairs are restricted by a remainder bound. $\blacksquare$
+  *Step 2.* Equal remainders force equal quotients. For $r=s$, the product $(q-t)a$ vanishes. By [[ring.forced.domain]] and $a\ne0$, we have $q-t=0$. Thus either entry fixes the other. In a Euclidean pair, compare any two allowed divisions of the same dividend by the same nonzero divisor. If either entry is unique, the other agrees too, exactly the condition of [[ring.euclid.unique-division]]. $\blacksquare$
 requires:
 - atom: ring.forced.domain
   capability: apply
   reason: Infer that the quotient difference vanishes from its product with the divisor.
+- atom: ring.euclid.unique-division
+  reason: Apply the comparison to all admissible pairs for the same division.
+  capability: apply
 source:
   path: library/evidence/unique-division.md
   original: true
@@ -31,7 +34,7 @@ parts:
 steps:
 - id: s1
   title: Balance the differences
-  output: We have $(q-t)a=s-r$.
+  output: The identity $(q-t)a=s-r$ implies that equal quotients give equal remainders.
 - id: s2
   title: Use the domain
   output: Equal remainders force equal quotients.
@@ -46,5 +49,6 @@ hypotheses:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/UniqueDivision.lean
-  declaration: Arche.Division.simultaneous
-  scope: Use additive cancellation one way and nonzero multiplicative cancellation the other.
+  declaration: Arche.Division.matching
+  scope: Subtract representations and cancel the nonzero divisor. Deduce UniqueDiv from uniqueness of either entry
+    among all admissible representations.

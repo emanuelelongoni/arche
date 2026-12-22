@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* In the nonfield case a universal side divisor exists. Assume unique division. The field case already has constant norm by [[ring.euclid.field-division]]. Otherwise some nonzero element lacks an inverse. The natural numbers are well ordered, so choose a nonzero nonunit of least norm. It satisfies [[ring.euclid.side-minimum]].
+  *Step 1.* In the nonfield case a universal side divisor exists. The field case already has constant norm by [[ring.euclid.field-division]]. Otherwise some nonzero element lacks an inverse. The natural numbers are well ordered, so choose a nonzero nonunit of least norm. It satisfies [[ring.euclid.side-minimum]].
 
-  *Step 2.* Every such variable gives the asserted isomorphism and norm formula. Choose any universal side divisor $z$. By [[ring.euclid.unit-field]], the coefficient set is a field. Evaluation preserves sums, products and $1$ by substitution. It is injective by [[ring.euclid.side-independent]] and onto by [[ring.euclid.side-expansion]]. Finally [[ring.euclid.side-degree]] gives the required function $f(n)=\delta(z^n)$.
+  *Step 2.* Every such variable gives the asserted isomorphism and norm formula. Now assume unique division and choose any universal side divisor $z$. By [[ring.euclid.unit-field]], the coefficient set is a field. Evaluation preserves sums, products and $1$ by substitution. It is injective by [[ring.euclid.side-independent]] and onto by [[ring.euclid.side-expansion]]. Finally [[ring.euclid.side-degree]] gives the required function $f(n)=\delta(z^n)$.
 
-  *Step 3.* Each alternative implies unique division. In a field apply [[ring.euclid.field-division]]. In the other case choose a side divisor provided by the hypothesis. The polynomial pair has unique division by [[ring.euclid.degree-division]]. To see the bound directly under evaluation, compare the coefficients of a sum. For nonzero $p,q,p+q$, terms above both degrees vanish, so
+  *Step 3.* Each alternative implies unique division. In a field apply [[ring.euclid.field-division]]. In the other case choose a side divisor provided by the hypothesis. To transport a sum bound back to $R$, compare coefficients in [[ring.content.polynomials]]. For nonzero $p,q,p+q$, terms above both degrees vanish, so strict increase of $f$ gives
     $$f(\deg(p+q))\le\max\{f(\deg p),f(\deg q)\}.$$
     The isomorphism represents every nonzero summand and nonzero sum this way. The norm formula gives [[ring.euclid.sum-bound]] in $R$, hence unique division. $\blacksquare$
 requires:
@@ -38,12 +38,12 @@ requires:
 - atom: ring.euclid.side-degree
   capability: apply
   reason: Read off the norm and strict increase from powers.
-- atom: ring.euclid.degree-division
-  capability: apply
-  reason: Identify the polynomial model whose norm is transported by evaluation.
 - atom: ring.euclid.sum-bound
   capability: apply
   reason: Turn the transported estimate into uniqueness.
+- atom: ring.content.polynomials
+  reason: Bound the degree of a nonzero sum by examining coefficients above both degrees.
+  capability: apply
 source:
   path: library/evidence/unique-division.md
   original: true
@@ -61,8 +61,6 @@ steps:
 - id: s2
   title: The polynomial description
   output: Every such variable gives the asserted isomorphism and norm formula.
-  after:
-  - s1
 - id: s3
   title: Recover uniqueness
   output: Each alternative implies unique division.
@@ -74,7 +72,6 @@ hypotheses:
   - s3
 - hypothesis: Division is unique in the forward direction.
   used_in:
-  - s1
   - s2
 - hypothesis: The field or polynomial description holds in the reverse direction.
   used_in:
@@ -84,3 +81,8 @@ lean:
   declaration: Arche.Division.classify
   scope: Separate IsField. In the other case construct a side divisor, the coefficient subring and for every such
     divisor the evaluation equivalence and norm formula. Transport the degree bound back for sufficiency.
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: Select a nonzero nonunit of least norm to obtain a side divisor.
+  span:
+  - s1

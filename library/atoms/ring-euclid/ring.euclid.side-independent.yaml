@@ -4,7 +4,7 @@ cluster: ring-euclid
 status: draft
 title: Independence of the side divisor
 gist: A universal side divisor satisfies no nonzero polynomial equation over the field of units and zero.
-body: Let $(R,\delta)$ be a Euclidean pair of [[ring.euclid.norm]] with unique division as in [[ring.euclid.matching]].
+body: Let $(R,\delta)$ be a Euclidean pair of [[ring.euclid.norm]] with unique division as in [[ring.euclid.unique-division]].
   Write $K=U_0$ for the field of [[ring.euclid.unit-field]] and let $z$ be a universal side divisor as in [[ring.euclid.side]].
   In the polynomial notation of [[ring.content.polynomials]], evaluation $K[X]\to R$ at $z$ is injective. Equivalently,
   $p(z)=0$ forces every coefficient of $p$ to vanish.
@@ -12,9 +12,9 @@ requires:
 - atom: ring.euclid.norm
   capability: read
   reason: Specify the domain in which a scalar relation is evaluated.
-- atom: ring.euclid.matching
+- atom: ring.euclid.unique-division
   capability: read
-  reason: Ensure the unit set with zero is closed under addition.
+  reason: Identify the uniqueness assumed when asserting that evaluation is injective.
 - atom: ring.euclid.unit-field
   capability: read
   reason: Make every nonzero constant coefficient invertible in the ambient ring.

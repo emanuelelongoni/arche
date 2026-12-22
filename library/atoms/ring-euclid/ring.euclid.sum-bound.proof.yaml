@@ -14,9 +14,9 @@ body: |-
 
   *Step 1.* Uniqueness implies the sum bound. By [[ring.euclid.norm]], nonzero multiples have norm at least that of their divisor. Thus $\delta(-y)=\delta(y)$ by multiplying twice by $-1$. If both summands had norm below that of their nonzero sum, then
     $$x=0(x+y)+x=1(x+y)+(-y)$$
-    would give two legal quotients, $0$ and $1$, contradicting [[ring.euclid.matching]].
+    would give two legal quotients, $0$ and $1$, contradicting the assumed uniqueness [[ring.euclid.unique-division]].
 
-  *Step 2.* Under the bound, a nonzero difference of remainders is impossible. Suppose $qa+r=ta+s$ with $a\ne0$ and both remainders legal. If $r\ne s$, then $r-s=(t-q)a$ and [[ring.euclid.norm]] give $\delta(a)\le\delta(r-s)$. If one remainder is zero, the difference has the norm of the other, since each nonzero element and its negative divide each other. This is less than $\delta(a)$. Otherwise apply the assumed bound to $r,-s$ to get
+  *Step 2.* Under the bound, a nonzero difference of remainders is impossible. Suppose $qa+r=ta+s$ with $a\ne0$ and both remainders legal. If $r\ne s$, then $r-s=(t-q)a$ and [[ring.euclid.norm]] give $\delta(a)\le\delta(r-s)$. If one remainder is zero, the difference has the norm of the other, since a nonzero element and its negative divide each other and [[ring.euclid.norm]] bounds their norms in both directions. This is less than $\delta(a)$. Otherwise apply the assumed bound to $r,-s$ to get
     $$\delta(a)\le\delta(r-s)\le\max\{\delta(r),\delta(s)\}<\delta(a).$$
     Both cases contradict the lower bound. Thus $r=s$, and [[ring.euclid.matching]] gives $q=t$. $\blacksquare$
 requires:
@@ -25,7 +25,10 @@ requires:
   reason: Compare the divisor with a nonzero multiple and test each proposed remainder.
 - atom: ring.euclid.matching
   capability: apply
-  reason: Exclude distinct quotients and recover the quotient after proving equality of remainders.
+  reason: Recover equality of quotients from equality of the two remainders.
+- atom: ring.euclid.unique-division
+  reason: Exclude two admissible divisions with distinct quotients for the same sum divisor.
+  capability: apply
 source:
   path: library/evidence/unique-division.md
   original: true
@@ -54,6 +57,9 @@ hypotheses:
 - hypothesis: The sum bound holds in the reverse direction.
   used_in:
   - s2
+- hypothesis: A division exists for every nonzero divisor and every dividend.
+  used_in: []
+  note: The criterion compares admissible representations. The pair supplies existence separately.
 lean:
   path: lean/Arche/Lessons/Rings/UniqueDivision.lean
   declaration: Arche.Division.criterion

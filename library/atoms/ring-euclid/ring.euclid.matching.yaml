@@ -6,9 +6,8 @@ title: Quotient and remainder determine each other
 gist: For a fixed dividend and a nonzero divisor, two quotient and remainder pairs agree in either entry exactly
   when they agree in the other.
 body: Let $R$ be an integral domain of [[ring.forced.domain]], $a\ne0$ and $qa+r=ta+s$ in $R$. Then $q=t$ if and
-  only if $r=s$. In a Euclidean pair as in [[ring.euclid.norm]], **unique division** means that every dividend and
-  every nonzero divisor admit just one pair satisfying the remainder bound. It suffices to have uniqueness in either
-  entry.
+  only if $r=s$. In a Euclidean pair [[ring.euclid.norm]], uniqueness of the quotient for each dividend and nonzero
+  divisor, or uniqueness of the remainder for each such choice, suffices for unique division [[ring.euclid.unique-division]].
 requires:
 - atom: ring.forced.domain
   capability: read
@@ -16,6 +15,9 @@ requires:
 - atom: ring.euclid.norm
   capability: read
   reason: Restrict the definition of unique division to allowed remainders.
+- atom: ring.euclid.unique-division
+  reason: Require both entries to be determined even when only one is known to be unique.
+  capability: read
 source:
   path: library/evidence/unique-division.md
   original: true

@@ -5,7 +5,7 @@ status: draft
 title: The norm of a polynomial in the side divisor
 gist: A nonzero polynomial evaluated at the side divisor has the norm of its highest power, and these norms increase
   strictly.
-body: Let $(R,\delta)$ be a Euclidean pair of [[ring.euclid.norm]] with unique division as in [[ring.euclid.matching]].
+body: Let $(R,\delta)$ be a Euclidean pair of [[ring.euclid.norm]] with unique division as in [[ring.euclid.unique-division]].
   Write $K=U_0$ for the field of [[ring.euclid.unit-field]] and let $z$ be a universal side divisor as in [[ring.euclid.side]].
   For $0\ne p\in K[X]$ of degree $n$ as in [[ring.content.polynomials]], $\delta(p(z))=\delta(z^n)$. The function
   $n\mapsto\delta(z^n)$ is strictly increasing.
@@ -13,9 +13,9 @@ requires:
 - atom: ring.euclid.norm
   capability: read
   reason: Compare the sizes of successive nonzero powers.
-- atom: ring.euclid.matching
+- atom: ring.euclid.unique-division
   capability: read
-  reason: Apply the norm inequality in both directions after removing the leading term.
+  reason: Read uniqueness as a condition on the divisions governed by the norm evaluated on powers of z.
 - atom: ring.euclid.unit-field
   capability: read
   reason: Know that the leading coefficient is an invertible multiplier.

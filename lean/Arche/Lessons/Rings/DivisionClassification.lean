@@ -124,10 +124,17 @@ theorem fieldCase (h : IsField R) :
     (∀ a : R, a ≠ 0 → d a = d 1) ∧ UniqueDiv d := by
   have c (a : R) (n : a ≠ 0) : d a = d 1 := by
     obtain ⟨b,hb⟩ := h.mul_inv_cancel n
-    exact le_antisymm ((unitTest D n).mp (IsUnit.of_mul_eq_one b hb)) (D.lower (one_dvd _) n)
-  refine ⟨c,(criterion D).mpr ?_⟩
-  intro a b ha hb hs
-  rw [c _ ha,c _ hb,c _ hs,max_self]
+    exact le_antisymm (D.lower (show a ∣ (1:R) from ⟨b,hb.symm⟩) one_ne_zero)
+      (D.lower (one_dvd _) n)
+  refine ⟨c,?_⟩
+  intro a q t r s ha e hr hs
+  have vanishes (u : R) (hu : u = 0 ∨ d u < d a) : u = 0 := by
+    by_contra hn
+    have lt := hu.resolve_left hn
+    rw [c u hn,c a ha] at lt
+    exact lt_irrefl _ lt
+  have eq := (vanishes r hr).trans (vanishes s hs).symm
+  exact ⟨(simultaneous ha e).mpr eq,eq⟩
 
 theorem classify : UniqueDiv d ↔
     (IsField R ∧ ∀ x : R, x ≠ 0 → d x = d 1) ∨

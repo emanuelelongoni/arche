@@ -892,6 +892,7 @@
       "about": "Remainders are unique exactly when quotients are",
       "status": "exact",
       "atoms": [
+        "ring.euclid.unique-division",
         "ring.euclid.matching",
         "ring.euclid.matching.proof"
       ]
@@ -959,8 +960,7 @@
         "note": "In the argument before the theorem the first quotient in the difference has lost its index; it should be q₁ − q₂ up to sign.",
         "where": "proof",
         "corrected": [
-          "ring.euclid.field-division",
-          "ring.euclid.field-division.proof"
+          "ring.euclid.degree-division.proof"
         ]
       },
       "proof": {
@@ -968,7 +968,8 @@
         "atoms": [
           "ring.euclid.field-division.proof",
           "ring.euclid.degree-division.proof"
-        ]
+        ],
+        "note": "In a field both remainders vanish, hence the quotients agree. For polynomials write t−q for the difference of the indexed quotients and r−s for the corresponding remainder difference."
       }
     },
     {
@@ -986,10 +987,11 @@
         "ring.euclid.side-independent.proof"
       ],
       "proof": {
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "ring.euclid.side-independent.proof"
-        ]
+        ],
+        "note": "Retain descent on degree, but deduce invertibility of z by the explicit inverse −q(z)c⁻¹ from the nonzero constant term c, in place of comparing δ(z) with δ(r₀)."
       }
     },
     {
@@ -1012,7 +1014,7 @@
       ],
       "print": {
         "fault": "incomplete",
-        "note": "Misprints in the proof: in the second division step r₀ should be r₁, and at the end of the induction the norm of x^m should be that of z^m. The induction also uses the norm of the lower part, which may be 0 and then has no norm; that case is immediate.",
+        "note": "Misprints in the proof: in the second division step r₀ should be r₁, and at the end of the induction the norm of x^m should be that of z^m. The induction also uses the norm of the lower part, which may be 0 and then has no norm; that case is immediate. Repeated division writes δ(q₀) and δ(q₁) without first excluding a zero quotient. Stop with the constant remainder whenever a quotient vanishes.",
         "where": "proof",
         "corrected": [
           "ring.euclid.side-expansion.proof",

@@ -7,11 +7,11 @@ gist: Injectivity of evaluation makes the proposed replacement its unique invers
 body: |-
   *Answer*
 
-  The map is a ring isomorphism. Each value has exactly one polynomial representative, so replacing $z$ by $X$ returns that representative without any choice.
+  The set $K[z]$ is a subring and the proposed map is a well-defined ring isomorphism. Each value has exactly one polynomial representative, so replacing $z$ by $X$ returns that representative without any choice.
 
   *The argument*
 
-  *Step 1.* $K[z]$ is a subring of $R$. Evaluating sums and negatives acts coefficient by coefficient. In a product, $c_i z^i d_j z^j=c_i d_j z^{i+j}$, so collecting terms gives $(pq)(z)=p(z)q(z)$. The image therefore contains $0,1$ and is closed under differences and products.
+  *Step 1.* $K[z]$ is a subring of $R$. Addition and negation in [[ring.content.polynomials]] act coefficient by coefficient, so evaluation preserves them. In a product, $c_i z^i d_j z^j=c_i d_j z^{i+j}$, so collecting terms gives $(pq)(z)=p(z)q(z)$. The image therefore contains $0,1$ and is closed under differences and products.
 
   *Step 2.* The proposed map is well defined and is an isomorphism. By [[ring.euclid.side-independent]], $p(z)=q(z)$ implies $p=q$. Thus $\sigma$ recovers a unique polynomial. The evaluation identities give
     $$\sigma(p(z)+q(z))=p+q,\qquad\sigma(p(z)q(z))=pq,$$
@@ -23,6 +23,9 @@ requires:
 - atom: tech.check-well-definedness
   capability: apply
   reason: Compare any two expressions for the proposed input before defining the inverse.
+- atom: ring.content.polynomials
+  reason: Use coefficient arithmetic to check that evaluation preserves the ring operations.
+  capability: apply
 source:
   path: library/evidence/unique-division.md
   original: true

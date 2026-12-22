@@ -8,13 +8,13 @@ gist: The indeterminate differs from every constant by a polynomial of degree on
 body: |-
   *The idea*
 
-  By [[ring.content.units]] the only invertible polynomials over a field are the nonzero constants. Indeed degrees add in a product of nonzero polynomials by [[ring.content.polynomials]], and a product equal to $1$ has degree zero. Conversely a nonzero constant has its inverse in the field.
+  The polynomial $X$ is the simplest test dividend. Subtracting a constant remainder still leaves degree $1$, so any nonconstant factor of that difference must itself be linear. Conversely, division by a linear polynomial can leave at most a constant.
 
   *The argument*
 
-  *Step 1.* A universal side divisor $p$ has degree $1$. It is nonconstant because it is neither zero nor a unit. By [[ring.euclid.side]], $X=qp+c$ for a constant $c$. Since $X-c$ is nonzero, $q\ne0$ and degree addition in [[ring.content.polynomials]] gives $1=\deg q+\deg p$. Hence $\deg p=1$.
+  *Step 1.* A universal side divisor $p$ has degree $1$. By [[ring.content.units]] a unit polynomial is a constant whose coefficient is a unit. Over a field these are exactly the nonzero constants, since every nonzero coefficient has an inverse. Thus $p$, being neither zero nor a unit, is nonconstant. By [[ring.euclid.side]], $X=qp+c$ for a constant $c$. Since $X-c$ is nonzero, $q\ne0$ and degree addition in [[ring.content.polynomials]] gives $1=\deg q+\deg p$. Hence $\deg p=1$.
 
-  *Step 2.* Every linear polynomial works. For $\deg p=1$, the quoted polynomial division algorithm over a field gives zero remainder or a remainder of degree below $1$. Such a remainder is zero or an invertible constant. The divisor itself is a nonzero nonunit because its degree is positive. $\blacksquare$
+  *Step 2.* Every linear polynomial works. For $\deg p=1$, the quoted polynomial division algorithm over a field gives zero remainder or a remainder of degree below $1$. Every nonzero such remainder is constant and invertible by [[ring.content.units]], while the positive degree of $p$ excludes both zero and all units. Thus $p$ satisfies [[ring.euclid.side]]. $\blacksquare$
 requires:
 - atom: ring.content.polynomials
   capability: apply

@@ -6,15 +6,15 @@ title: Which Euclidean pairs have unique division?
 gist: Unique division occurs exactly for fields and polynomial rings over fields with a strictly increasing function
   of degree as norm.
 body: |-
-  Let $(R,\delta)$ be a Euclidean pair as in [[ring.euclid.norm]]. Division is unique in the sense of [[ring.euclid.matching]] if and only if one of the following holds.
+  Let $(R,\delta)$ be a Euclidean pair as in [[ring.euclid.norm]]. Division is unique in the sense of [[ring.euclid.unique-division]] if and only if one of the following holds.
 
   * $R$ is a field as in [[ring.witt.field]] and $\delta$ is constant on nonzero elements.
-  * $R$ is not a field. It has a universal side divisor as in [[ring.euclid.side]], and $K=R^\times\cup\{0\}$ is a field under the inherited operations. For every such divisor $z$, evaluation at $z$ gives a ring isomorphism $K[X]\to R$. For some strictly increasing $f:\mathbb N\to\mathbb N$ we have $\delta(p(z))=f(\deg p)$ for every nonzero polynomial $p$ of [[ring.content.polynomials]].
+  * $R$ is not a field. It has a universal side divisor as in [[ring.euclid.side]], and $K=R^\times\cup\{0\}$ is a field under the inherited operations. For every such divisor $z$, evaluation at $z$ gives a ring isomorphism $K[X]\to R$ and there is a strictly increasing $f:\mathbb N\to\mathbb N$, possibly depending on $z$, such that $\delta(p(z))=f(\deg p)$ for every nonzero polynomial $p$ of [[ring.content.polynomials]].
 requires:
 - atom: ring.euclid.norm
   capability: read
   reason: Fix both the norm and the division law.
-- atom: ring.euclid.matching
+- atom: ring.euclid.unique-division
   capability: read
   reason: Require agreement for all legal divisions.
 - atom: ring.witt.field

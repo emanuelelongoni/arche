@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The degree rule makes a Euclidean pair. For nonzero $p,q$, [[ring.content.polynomials]] gives $\deg(pq)=\deg p+\deg q\ge\deg p$, so $f$ preserves the lower bound. By the quoted polynomial division algorithm over a field, division by $p$ leaves zero or a polynomial of degree less than $\deg p$. Strict increase gives exactly the bound in [[ring.euclid.norm]].
 
-  *Step 2.* Division is unique. Suppose $b=qp+r=tp+s$ with two allowed remainders. If $r\ne s$, then $r-s=(t-q)p$ is a nonzero multiple of $p$. Degree addition in [[ring.content.polynomials]] gives $\deg p\le\deg(r-s)$. On the other hand, strict increase reflects the strict degree bound on each nonzero remainder. If either is zero, the difference has the degree of the other. If both are nonzero, every coefficient above both degrees vanishes, giving
+  *Step 2.* Two admissible representations must agree. Suppose $b=qp+r=tp+s$ with two allowed remainders. If $r\ne s$, then $r-s=(t-q)p$ is a nonzero multiple of $p$. Degree addition in [[ring.content.polynomials]] gives $\deg p\le\deg(r-s)$. On the other hand, strict increase reflects the strict degree bound on each nonzero remainder. If either is zero, the difference has the degree of the other. If both are nonzero, every coefficient above both degrees vanishes, giving
   $$\deg(r-s)\le\max\{\deg r,\deg s\}<\deg p.$$
   Either way we have a contradiction. Thus $r=s$, so [[ring.euclid.matching]] gives $q=t$. $\blacksquare$
 requires:
@@ -42,13 +42,12 @@ steps:
   output: The degree rule makes a Euclidean pair.
 - id: s2
   title: Compare the difference with the divisor
-  output: Division is unique.
-  after:
-  - s1
+  output: Two admissible representations must agree.
 hypotheses:
 - hypothesis: Coefficients form a field.
   used_in:
   - s1
+  - s2
 - hypothesis: The degree labels strictly increase.
   used_in:
   - s1

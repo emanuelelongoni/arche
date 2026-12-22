@@ -3,7 +3,8 @@ kind: proof
 cluster: ring-euclid
 status: draft
 title: Every nonzero element divides every other
-gist: Mutual divisibility makes the norm constant, so the sum inequality is automatic.
+gist: A constant norm on nonzero field elements rules out nonzero remainders, and the zero remainder determines
+  the quotient.
 body: |-
   *The idea*
 
@@ -13,7 +14,7 @@ body: |-
 
   *Step 1.* All nonzero elements have norm $\delta(1)$. If $a\ne0$, the inverse from [[ring.witt.field]] gives $1=a^{-1}a$, and $a=a\cdot1$. Applying [[ring.euclid.norm]] in both directions gives equality.
 
-  *Step 2.* The remainder must vanish and the quotient is unique. No nonzero remainder could have smaller norm. Equivalently, for $x,y,x+y$ nonzero the three norms coincide, so [[ring.euclid.sum-bound]] gives unique division. $\blacksquare$
+  *Step 2.* The remainder must vanish and the quotient is unique. Given a divisor $a\ne0$ and any dividend $b$, division exists by [[ring.euclid.norm]]. A nonzero remainder $r$ would have to satisfy $\delta(r)<\delta(a)$, impossible since both equal $\delta(1)$. Thus two admissible divisions $b=qa+r=ta+s$ have $r=s=0$, so [[ring.euclid.matching]] gives $q=t$. Both entries are unique. $\blacksquare$
 requires:
 - atom: ring.witt.field
   capability: apply
@@ -21,9 +22,9 @@ requires:
 - atom: ring.euclid.norm
   capability: apply
   reason: Turn mutual divisibility into equality of norms.
-- atom: ring.euclid.sum-bound
+- atom: ring.euclid.matching
+  reason: Recover equality of the two quotients from the forced zero remainders.
   capability: apply
-  reason: Use the sum inequality with equal values.
 source:
   path: library/evidence/unique-division.md
   original: true
@@ -54,4 +55,5 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/DivisionClassification.lean
   declaration: Arche.Division.fieldCase
-  scope: Use the minimum norm test and the sum criterion for a Euclidean pair whose ring satisfies IsField.
+  scope: Compare each nonzero element with the identity by mutual divisibility. Force both remainders to vanish,
+    then cancel to identify the quotients.

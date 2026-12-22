@@ -1,6 +1,6 @@
 # The map of iteration 1: the same number over every point
 
-**Status: written by Opus 5.6 on 22 December 2026. Read once by GPT-6.3 Astra on 22 December, on the writer's brief, and corrected: it found no false labelled statement, one missing qualification (A5), and several atoms that the library already held. The corrections have not been read again. Not accepted by the owner.** It is steps 1 and 2 of [the course of our work](../../proposals/course-of-work.md) for its first iteration. No reading, atom or ticket was written for it.
+**Status: written by Opus 5.6 on 22 December 2026. Read once by GPT-6.3 Astra on 22 December, on the writer's brief, and corrected: it found no false labelled statement, one missing qualification (A5), and several atoms that the library already held. The corrections have not been read again. On 22 December the owner approved the seven titles.** It is steps 1 and 2 of [the course of our work](../../proposals/course-of-work.md) for its first iteration. No reading, atom or ticket was written for it.
 
 Section 1 is for the owner. Sections 2 to 6 say what each reading states, what the library holds, and what is missing, so that every statement can be checked before anything is written.
 
@@ -176,7 +176,7 @@ Each is something the student crosses at a marked place on the page. A resemblan
 | E6 | `ring.crt.preimage`, part 2, in one line |
 | E7, first half; E8 | `ring.split.two-sided.witness`; `ring.crt.values-at-one-and-minus-one` |
 
-The second half of E7 is in no atom. The reading argues it where it stands, as the text of #735 does.
+The second half of E7 is in no atom. The reading argues it where it stands, as the text of #735 does. So it needs an entry with a Lean certificate in the `mathematics.yaml` of the reading (R16), and so do D4 by the difference map, E1, the last sentence of E4, E6, B4, and the bridges of section 5 that a reading argues itself. Readings 1 and 2 get such a file too.
 
 **To be written.** Twenty-one atoms, all but two for reading 5. Each statement has its proof, and each proof its Lean certificate on the same route.
 
@@ -205,7 +205,6 @@ The second half of E7 is in no atom. The reading argues it where it stands, as t
 
 **What was computed.** With SageMath, the example of reading 5 over the fields with $2$, $3$, $4$ and $5$ elements: $q^2$ right sides reached, $q$ solutions each. Also the counts in D5, the two maps on $\mathbb{Z}/6$, the average $2$ for $GL_2(\mathbb{F}_2)$, $GL_2(\mathbb{F}_3)$ and $GL_3(\mathbb{F}_2)$, and the dimension $4$ over $\mathbb{Q}$. These are checks of examples and prove nothing general.
 
-## 7. What the owner is asked
+## 7. What the owner decided
 
-1. **The seven titles**, with the two changes.
-2. **Whether 7 stays**, or gives way to the formula for dimensions.
+On 22 December 2026 the owner approved all seven titles, the two changes included, and all seven in the new form.

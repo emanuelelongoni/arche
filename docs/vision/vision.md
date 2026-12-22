@@ -32,6 +32,8 @@ Archē is a free place to pursue a serious intellectual life for a lifetime: an 
 - **R13. The value is in the network.** Archē's worth comes from how its mathematics is connected and composed, not from any single atom. Atoms compose into larger things that have properties no atom has, those compose again, and so on without a top level (section 5).
 - **R14. A graph that can be turned.** (22 December 2026.) Subjects are interconnected, so they are not strictly trees but "graphs with a tree/root design when natural and multidimensional 'rotations' or symmetries to change perspectives and see interconnections". The proposals for each field are in [docs/proposals/mathematics](../proposals/mathematics/README.md).
 - **R15. Growth by iteration.** (22 December 2026.) Work does not scale at once. It iterates on small units and grows "by a factor of 3–5x after each successful iteration in well-connected directions". How is proposed in [the course of work](../proposals/course-of-work.md).
+- **R16. Every level is certified.** (22 December 2026.) A unit of level 1 or higher can introduce mathematics beyond its atoms. "That maths too needs to be certified in Lean; the formalisation and certificate need to be attached to the corresponding unit." How a reading does this is in [the guide to readings](../../library/developments/README.md).
+- **R17. Different proofs have full dignity.** (22 December 2026.) Genuinely different proofs of one statement, "especially a few that are conceptually illuminating", are atoms in their own right and are commissioned like any other.
 
 ## 2. What Archē is made of
 

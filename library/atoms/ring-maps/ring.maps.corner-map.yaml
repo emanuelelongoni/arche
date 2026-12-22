@@ -1,0 +1,34 @@
+id: ring.maps.corner-map
+kind: statement
+cluster: ring-maps
+status: draft
+title: An injective corner map
+gist: The upper left corner preserves sums and products injectively but misses the matrix identity.
+body: |-
+  Let $R$ be a ring [[ring.divisors.ring]] with $1\ne0$. In the ring $M_2(R)$ of square matrices [[ring.divisors.matrices]] with entrywise addition and row by column multiplication, define
+  $$D:R\to M_2(R),\qquad D(a)=\begin{pmatrix}a&0\\0&0\end{pmatrix}.$$
+  This function is injective [[ring.divisors.injective]] and preserves sums and products. It is not a ring map [[ring.forced.map]] into the full matrix ring.
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Keep multiplication in the stated order for arbitrary coefficient rings.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Test equality by recovering the input.
+- atom: ring.forced.map
+  capability: read
+  reason: Compare the image of the source identity with the ambient matrix identity.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Distinguish a corner identity from the full diagonal matrix.
+relations:
+- target: ring.maps.corner
+  relation: illuminates
+  reason: Over the reals the same corner is a ring with its own identity.
+annotations:
+  quoted:
+  - 'The extension of ring.divisors.matrices to arbitrary coefficient rings is in #702.'

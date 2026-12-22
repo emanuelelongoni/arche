@@ -1,0 +1,59 @@
+id: ring.maps.corner-map.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Recovering an entry does not recover the identity
+gist: The first diagonal entry recovers the input, while the second diagonal entry detects the lost identity.
+body: |-
+  *The idea*
+
+  Every nonzero entry must sit at the intersection of the first row and first column. Products stay in that position, and the second coordinate of a column is always lost when this matrix acts. The identity on two coordinates cannot do that.
+
+  *The argument*
+
+  *Step 1.* The function is injective and preserves both operations. The upper left entry recovers $a$ from $D(a)$. Adding there gives $D(a)+D(b)=D(a+b)$. The row by column formula gives
+  $$D(a)D(b)=\begin{pmatrix}ab+0&0\\0&0\end{pmatrix}=D(ab).$$
+  These calculations generalise the real corner in [[ring.maps.corner]] without commuting the coefficients.
+
+  *Step 2.* The function fails the identity test. The lower right entries of $D(1_R)$ and $I_2$ are $0_R$ and $1_R$, respectively. These are distinct, so $D$ fails [[ring.forced.map]] even though it is injective and preserves both operations. $\blacksquare$
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.map
+  capability: apply
+  reason: Apply the identity rule in the entire matrix ring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Upper left entry
+  output: The function is injective and preserves both operations.
+  after: []
+- id: s2
+  title: Lower right entry
+  output: The function fails the identity test.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Entries lie in a ring with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The identities of the coefficient ring are distinct.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RingMapTests.lean
+  declaration: Arche.RingMapTests.corner
+  scope: Checks injectivity and both operations by the four entries over any nontrivial ring. The lower right
+    entry separates the identities.
+proves: ring.maps.corner-map
+relations:
+- target: ring.maps.corner
+  relation: illuminates
+  reason: Its real calculation is the special case with real coefficients.

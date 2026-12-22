@@ -1,0 +1,60 @@
+id: ring.maps.evaluation.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Constant inputs and zero values
+gist: Constants supply all values, and the zero fibre is the root condition itself.
+body: |-
+  *The idea*
+
+  The chosen point does not restrict which values are possible. A constant polynomial ignores the point altogether. Once we know evaluation respects ring operations, reading its kernel requires only the definition of a root.
+
+  *The argument*
+
+  *Step 1.* Evaluation is a surjective ring map. The field $F$ is commutative. The substitution rule [[geo.vanish.substitution]] applied to a single variable says that $e_a$ is a ring map and fixes every constant. In particular
+  $$e_a(p+q)=p(a)+q(a),\quad e_a(pq)=p(a)q(a),\quad e_a(1)=1.$$
+  For any $c\in F$ the constant polynomial $c$ satisfies $e_a(c)=c$. Thus every element of the target is attained.
+
+  *Step 2.* The kernel consists precisely of the polynomials with root $a$. The kernel test [[ring.forced.kernel]] and the definition of root [[ring.reduction.root]] give
+  $$p\in\ker e_a\quad\Longleftrightarrow\quad p(a)=0\quad\Longleftrightarrow\quad a\text{ is a root of }p.$$
+  This includes the zero polynomial because its value is always zero. $\blacksquare$
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: geo.vanish.substitution
+  capability: apply
+  reason: Specialise substitution fixing constants to a single coordinate.
+- atom: ring.forced.kernel
+  capability: apply
+  reason: Read the kernel as the preimage of zero.
+- atom: ring.reduction.root
+  capability: read
+  reason: Identify the final condition as a root test.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Hit any value
+  output: Evaluation is a surjective ring map.
+  after: []
+- id: s2
+  title: The zero fibre
+  output: The kernel consists precisely of the polynomials with root $a$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficients lie in a field and the evaluation point belongs to that field.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RingMapTests.lean
+  declaration: Arche.RingMapTests.evaluation
+  scope: Uses the Mathlib bundled univariate evalRingHom for the homomorphism laws. Supplies constant preimages
+    and proves the kernel identity by unfolding IsRoot and membership.
+proves: ring.maps.evaluation

@@ -1,0 +1,76 @@
+id: x.ring.maps.polynomial-rings.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: An extra invertible constant
+gist: The real polynomial ring has the unit $2$ in addition to the two signs available over the integers.
+body: |-
+  *Answer*
+
+  The rings $\mathbb Z[X]$ and $\mathbb R[X]$ are not isomorphic.
+
+  *The argument*
+
+  *Step 1.* The integer polynomial ring has exactly two units, while the real polynomial ring has at least three. An isomorphism would have to preserve units, so we first count enough of them to see a difference. The integers are an integral domain [[ring.forced.domain]]. By [[ring.content.units]] every unit in $\mathbb Z[X]$ is therefore a constant integer unit. The only choices are $1,-1$ by [[grp.foundations.eg-integers-under-multiplication]], and each squares to $1$. In $\mathbb R[X]$ the constant $2$ also has an inverse, the constant $1/2$. Evaluating at zero distinguishes $2$ from both signs.
+
+  *Step 2.* No isomorphism exists in either direction. Suppose $f:\mathbb R[X]\to\mathbb Z[X]$ were an isomorphism. By [[ring.maps.units]] the image of $2$ must be a unit. Yet [[ring.forced.map]] gives $f(1)=1$ and $f(-1)=-1$. Thus
+  $$f(2)=f(1)\quad\text{or}\quad f(2)=f(-1),$$
+  contradicting injectivity. An isomorphism in the other direction would have an inverse of the excluded kind by [[ring.maps.inverse]]. $\blacksquare$
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Check the integer domain hypothesis for polynomial units.
+- atom: ring.content.units
+  capability: apply
+  reason: Reduce units over the integers to constant units.
+- atom: grp.foundations.eg-integers-under-multiplication
+  capability: apply
+  reason: Identify the two possible integer coefficients.
+- atom: ring.maps.units
+  capability: apply
+  reason: Trap the image of the extra real unit.
+- atom: ring.forced.map
+  capability: read
+  reason: Fix both signs under the proposed map.
+- atom: ring.maps.inverse
+  capability: apply
+  reason: Reverse an isomorphism if its direction starts at the integer ring.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Units in the two rings
+  output: The integer polynomial ring has exactly two units, while the real polynomial ring has at least three.
+  after: []
+- id: s2
+  title: Force a collision
+  output: No isomorphism exists in either direction.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficient rings are the integers and the reals.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The polynomials are formal in one variable.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/RingMapTests.lean
+  declaration: Arche.RingMapTests.polynomialRings
+  scope: Uses Polynomial.isUnit_iff and Int.isUnit_iff over the integers. Applies units to the constant 2 and
+    evaluates at zero after injectivity forces equality with a sign. Excludes both directions.
+solves: x.ring.maps.polynomial-rings
+techniques:
+- atom: tech.distinguish-by-an-invariant
+  citation: Compare the sizes of the multiplicative groups of units under a proposed ring isomorphism.
+  span:
+  - s1
+  - s2

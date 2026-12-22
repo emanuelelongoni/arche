@@ -1,0 +1,27 @@
+id: x.ring.maps.inverse
+kind: problem
+cluster: ring-maps
+status: draft
+title: Reversing a ring isomorphism
+gist: Check the preservation laws of the inverse function.
+body: Suppose $f:R\to S$ is a ring isomorphism [[ring.maps.kinds]]. Prove that $f^{-1}:S\to R$ is also a ring
+  isomorphism. Include the identity condition of [[ring.forced.map]].
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.kinds
+  capability: read
+  reason: Use the existence of an inverse function.
+- atom: ring.forced.map
+  capability: read
+  reason: Check all three preservation laws on that function.
+exercises:
+- atom: ring.maps.kinds
+  capability: apply
+- atom: ring.forced.map
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

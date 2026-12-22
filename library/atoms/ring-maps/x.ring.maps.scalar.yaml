@@ -1,0 +1,38 @@
+id: x.ring.maps.scalar
+kind: problem
+cluster: ring-maps
+status: draft
+title: Scalar matrices
+gist: Test the map assigning a scalar matrix to each element of a field.
+body: |-
+  Let $F$ be a field [[ring.witt.field]], $n\ge1$ and $I_n$ the identity matrix. With ordinary matrix operations [[ring.divisors.matrices]] on $M_n(F)$ prove that
+  $$s:F\to M_n(F),\qquad a\mapsto aI_n$$
+  is a ring map [[ring.forced.map]] and is injective [[ring.divisors.injective]]. Include the map $\mathbb Q\to M_n(\mathbb Q)$ explicitly.
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Include rational entries and general fields.
+- atom: ring.forced.map
+  capability: read
+  reason: Require the identity matrix as the image of unity.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Test recovery of the original scalar.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Locate the scalar on every diagonal position.
+exercises:
+- atom: ring.forced.map
+  capability: apply
+- atom: ring.divisors.injective
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+annotations:
+  quoted:
+  - 'The extension of ring.divisors.matrices to arbitrary coefficient rings is in #702.'

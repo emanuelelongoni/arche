@@ -1,0 +1,27 @@
+id: x.ring.maps.units
+kind: problem
+cluster: ring-maps
+status: draft
+title: Mapping a unit
+gist: Determine how a ring map acts on a unit and its inverse.
+body: For a ring map [[ring.forced.map]] $f:R\to S$ and a unit [[grp.foundations.invertible-element]] $u$ in
+  $R$, prove that $f(u)$ is a unit in $S$ and that $f(u^{-1})=f(u)^{-1}$.
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Use the unital convention for the given map.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Treat a multiplicative inverse as two-sided.
+exercises:
+- atom: grp.foundations.invertible-element
+  capability: apply
+- atom: ring.forced.map
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

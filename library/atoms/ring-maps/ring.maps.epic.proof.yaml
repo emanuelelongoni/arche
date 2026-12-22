@@ -1,0 +1,60 @@
+id: ring.maps.epic.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Fractions force all the values
+gist: Agreement on integers forces agreement on reciprocal denominators and hence on every rational.
+body: |-
+  *The idea*
+
+  Missing a rational in the image does not make its value under a further ring map arbitrary. The numerator and denominator already come from integers, and the denominator must be sent to a unit with a unique inverse.
+
+  *The argument*
+
+  *Step 1.* The inclusion is not surjective. The inclusion preserves sums, products and $1$ by ordinary arithmetic. An integer $m$ mapping to $1/2$ would satisfy $2m=1$. The left side is even and the right side is odd.
+
+  *Step 2.* The inclusion is categorically epic. Suppose $f,g:\mathbb Q\to T$ are ring maps agreeing on the integers. Write an arbitrary rational as $m/d$ with integers $m,d$ and $d\ne0$ as in [[ring.forced.rationals]]. Since $d$ is a unit in $\mathbb Q$, [[ring.maps.units]] gives $f(d^{-1})=f(d)^{-1}=g(d)^{-1}=g(d^{-1})$. Therefore
+  $$f(m/d)=f(m)f(d^{-1})=g(m)g(d^{-1})=g(m/d).$$
+  This proves $f=g$ for every such $T$, as required by [[cat.cancel.epi]]. $\blacksquare$
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.rationals
+  capability: read
+  reason: Express each rational using integer numerator and nonzero denominator.
+- atom: ring.maps.units
+  capability: apply
+  reason: Force agreement on inverse denominators.
+- atom: cat.cancel.epi
+  capability: apply
+  reason: Conclude from equality for every pair of postcompositions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A missing value
+  output: The inclusion is not surjective.
+  after: []
+- id: s2
+  title: Denominators
+  output: The inclusion is categorically epic.
+  after: []
+hypotheses:
+- hypothesis: The map is the ordinary integer inclusion into the rationals.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The comparison maps preserve products and identities and agree on the integers.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/RingMapTests.lean
+  declaration: Arche.RingMapTests.epic
+  scope: Excludes 1/2 by integer arithmetic. Writes each rational as numerator divided by denominator and uses
+    uniqueness of a two-sided inverse for the two denominator images.
+proves: ring.maps.epic

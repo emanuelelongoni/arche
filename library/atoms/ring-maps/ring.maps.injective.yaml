@@ -1,0 +1,26 @@
+id: ring.maps.injective
+kind: statement
+cluster: ring-maps
+status: draft
+title: Injectivity and the zero kernel
+gist: A ring map is injective exactly when only zero maps to zero.
+body: For a ring map [[ring.forced.map]] $f:R\to S$, injectivity [[ring.divisors.injective]] is equivalent
+  to the kernel [[ring.forced.kernel]] being $\{0_R\}$.
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Use the additive structure of the source and target.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Compare inputs with equal images.
+- atom: ring.forced.kernel
+  capability: read
+  reason: Test membership by the value zero.
+relations:
+- target: grp.homs.injective-iff-trivial-kernel
+  relation: illuminates
+  reason: This is the additive group specialisation of the kernel criterion.

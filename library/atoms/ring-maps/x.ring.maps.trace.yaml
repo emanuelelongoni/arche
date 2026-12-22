@@ -1,0 +1,38 @@
+id: x.ring.maps.trace
+kind: problem
+cluster: ring-maps
+status: draft
+title: The trace and the ring laws
+gist: Determine which positive matrix sizes let the trace define a ring map.
+body: Let $n\ge1$ and $F$ be a field [[ring.witt.field]]. For $A\in M_n(F)$ use ordinary matrix addition and
+  multiplication [[ring.divisors.matrices]], and write $\operatorname{tr}(A)=\sum_{j=1}^n a_{jj}$ [[grp.extensions.elementary-trace-identities]].
+  Is the trace a ring map [[ring.forced.map]] to $F$? In particular, test both products and the identity for
+  real matrices.
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Allow arbitrary characteristic in the product test.
+- atom: grp.extensions.elementary-trace-identities
+  capability: read
+  reason: Read trace as the sum of diagonal entries.
+- atom: ring.forced.map
+  capability: read
+  reason: Test all three conditions for a ring map.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Compute a product before summing its diagonal entries.
+exercises:
+- atom: ring.forced.map
+  capability: apply
+- atom: grp.extensions.elementary-trace-identities
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+annotations:
+  quoted:
+  - 'The extension of ring.divisors.matrices to arbitrary coefficient rings is in #702.'

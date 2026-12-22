@@ -1,0 +1,56 @@
+id: x.ring.maps.units.solution
+kind: solution
+cluster: ring-maps
+status: draft
+title: An inverse in each order
+gist: The images multiply to the target identity in both orders.
+body: |-
+  *Answer*
+
+  The element $f(u)$ is a unit of $S$, and its inverse is $f(u^{-1})$.
+
+  *The argument*
+
+  *Step 1.* The proposed inverse is two-sided. Apply [[ring.maps.units]]. Its hypotheses hold because $u$ has a two-sided inverse and $f$ preserves products and the identity. Both orders matter since $S$ need not be commutative:
+  $$f(u)f(u^{-1})=f(uu^{-1})=f(1_R)=1_S,$$
+  $$f(u^{-1})f(u)=f(u^{-1}u)=f(1_R)=1_S.$$
+
+  *Step 2.* Thus $f(u)$ is a unit and $f(u^{-1})=f(u)^{-1}$. The two equations supply an inverse in the multiplicative monoid of $S$. Uniqueness [[grp.foundations.inverse-in-a-monoid-unique]] identifies it with the inverse denoted by $f(u)^{-1}$. $\blacksquare$
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.units
+  capability: apply
+  reason: Transport the two source inverse equations.
+- atom: grp.foundations.inverse-in-a-monoid-unique
+  capability: apply
+  reason: Name the exhibited inverse without ambiguity.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Transport both products
+  output: The proposed inverse is two-sided.
+  after: []
+- id: s2
+  title: Identify the inverse
+  output: Thus $f(u)$ is a unit and $f(u^{-1})=f(u)^{-1}$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The map is unital and multiplicative.
+  used_in:
+  - s1
+- hypothesis: The element is a unit in the source.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/RingMapTests.lean
+  declaration: Arche.RingMapTests.units
+  scope: The unit image theorem checks both products, invertibility and uniqueness of the inverse.
+solves: x.ring.maps.units

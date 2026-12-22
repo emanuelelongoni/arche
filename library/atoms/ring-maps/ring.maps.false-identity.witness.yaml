@@ -1,0 +1,48 @@
+id: ring.maps.false-identity.witness
+kind: witness
+cluster: ring-maps
+status: draft
+title: The zero function between rings
+gist: The zero function preserves the two operations and sends the identity to zero.
+body: |-
+  *The example*
+
+  Take any rings $R,S$ with $1_R\ne0_R$ and $1_S\ne0_S$ and put $z(r)=0_S$ for all $r\in R$. The element $0_S$ is idempotent, so it can play the role of the image in [[ring.maps.identity]] without being $1_S$.
+
+  *The argument*
+
+  *Step 1.* The zero function preserves addition and multiplication. Adding two outputs gives $0_S+0_S=0_S$. Also $0_S0_S=0_S$, since distributing $(0_S+0_S)0_S$ and cancelling one summand gives this equality. Hence
+  $$z(a+b)=0_S=z(a)+z(b),\qquad z(ab)=0_S=z(a)z(b).$$
+
+  *Step 2.* The zero function is not a ring homomorphism. We have $z(1_R)=0_S\ne1_S$, violating [[ring.forced.map]]. The obstruction is entirely in the target. $\blacksquare$
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.identity
+  capability: read
+  reason: Recognise zero as an allowed idempotent image.
+- atom: ring.forced.map
+  capability: apply
+  reason: Reject the function because the target identity is missing.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Operations
+  output: The zero function preserves addition and multiplication.
+  after: []
+- id: s2
+  title: The missing condition
+  output: The zero function is not a ring homomorphism.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/RingMapTests.lean
+  declaration: Arche.RingMapTests.zeroTest
+  scope: Checks both operations and unequal identities for all sources and nontrivial targets, using zero_mul
+    for absorption.
+refutes: ring.maps.false-identity

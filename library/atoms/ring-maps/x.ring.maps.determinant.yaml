@@ -1,0 +1,38 @@
+id: x.ring.maps.determinant
+kind: problem
+cluster: ring-maps
+status: draft
+title: The determinant as a candidate ring map
+gist: Decide in each size whether the determinant respects all ring operations.
+body: Let $F$ be a field [[ring.witt.field]] and $n\ge1$. On $M_n(F)$ use ordinary matrix addition and multiplication
+  [[ring.divisors.matrices]]. The determinant [[grp.linear.determinant-laws]] satisfies $\det(AB)=\det(A)\det(B)$
+  and $\det(I_n)=1$. Is $\det:M_n(F)\to F$ a ring map [[ring.forced.map]]? Give the answer for every $n$, including
+  the case $F=\mathbb R$.
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Use distinct identities in the field of entries.
+- atom: grp.linear.determinant-laws
+  capability: read
+  reason: Start with multiplicativity and the value on the identity.
+- atom: ring.forced.map
+  capability: read
+  reason: Identify the remaining ring map condition.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Form the sum of two matrices by adding corresponding entries.
+exercises:
+- atom: ring.forced.map
+  capability: apply
+- atom: grp.linear.determinant-laws
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+annotations:
+  quoted:
+  - 'The extension of ring.divisors.matrices to arbitrary coefficient rings is in #702.'

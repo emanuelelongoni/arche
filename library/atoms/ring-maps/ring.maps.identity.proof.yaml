@@ -17,7 +17,14 @@ body: |-
 
   *Step 2.* In a ring the image of the identity is idempotent. For a product-preserving $g:R\to S$ we still have
   $$g(1_R)^2=g(1_R1_R)=g(1_R).$$
-  The ring laws [[ring.divisors.ring]] do not supply a multiplicative inverse of every element. To conclude that $g(1_R)=1_S$ by this argument we would have to justify cancellation of $g(1_R)$. $\blacksquare$
+  The ring laws [[ring.divisors.ring]] do not supply a multiplicative inverse of every element. To conclude that $g(1_R)=1_S$ by this argument we would have to justify cancellation of $g(1_R)$.
+
+  *Step 3.* A surjective product-preserving function sends the identity to the identity. Indeed, the image of $1_R$ acts as an identity on every value. In particular choose $r\in R$ with $g(r)=1_S$. Then
+  $$g(1_R)=g(1_R)1_S=g(1_R)g(r)=g(1_Rr)=1_S.$$
+
+  *Step 4.* In a domain target the image of the identity is $0$ or $1$, and the first case forces the zero function. Put $e=g(1_R)$. Distributing over subtraction [[ring.divisors.laws]] and using idempotence gives
+  $$e(e-1_S)=e^2-e=0_S.$$
+  Since $S$ is an integral domain [[ring.forced.domain]], either $e=0_S$ or $e-1_S=0_S$. The latter gives $e=1_S$. In the former, for every $r\in R$ we have $g(r)=g(1_Rr)=e\,g(r)=0_S$, so every output vanishes. $\blacksquare$
 source:
   path: library/evidence/ring-map-tests.md
   original: true
@@ -29,6 +36,12 @@ requires:
 - atom: ring.divisors.ring
   capability: read
   reason: Identify which inverse law is absent from the ring axioms.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Distribute across the difference and use absorption by zero.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Force a factor of the zero product to vanish.
 parts:
 - id: idea
   title: The idea
@@ -43,6 +56,15 @@ steps:
   title: A ring target
   output: In a ring the image of the identity is idempotent.
   after: []
+- id: s3
+  title: Reach the target identity
+  output: A surjective product-preserving function sends the identity to the identity.
+  after: []
+- id: s4
+  title: Factor the idempotent equation
+  output: In a domain target the image of the identity is $0$ or $1$, and the first case forces the zero function.
+  after:
+  - s2
 hypotheses:
 - hypothesis: The group map preserves products.
   used_in:
@@ -50,9 +72,18 @@ hypotheses:
 - hypothesis: The ring function preserves products.
   used_in:
   - s2
+  - s3
+  - s4
+- hypothesis: The function is surjective for the first refinement.
+  used_in:
+  - s3
+- hypothesis: The target is a domain for the second refinement.
+  used_in:
+  - s4
 lean:
   path: lean/Arche/Lessons/Rings/RingMapTests.lean
   declaration: Arche.RingMapTests.identity
   scope: Applies left cancellation to the idempotent equation in a group and derives the analogous equation
-    without cancellation for rings.
+    without cancellation for rings. Uses a preimage of unity for surjectivity and the zero-product property
+    alone for the domain clause.
 proves: ring.maps.identity

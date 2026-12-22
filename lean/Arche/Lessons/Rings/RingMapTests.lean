@@ -6,14 +6,30 @@ variable {R S : Type*} [Ring R] [Ring S]
 
 theorem identity {G H : Type*} [Group G] [Group H] (f : G → H)
     (hf : ∀ a b, f (a*b) = f a * f b) (g : R → S) (hg : ∀ a b, g (a*b) = g a * g b) :
-    f 1 = 1 ∧ g 1 * g 1 = g 1 := by
+    f 1 = 1 ∧ g 1 * g 1 = g 1 ∧
+    (Function.Surjective g → g 1 = 1) ∧
+    ((∀ x y : S, x*y = 0 → x = 0 ∨ y = 0) →
+      (g 1 = 0 ∨ g 1 = 1) ∧ (g 1 = 0 → ∀ r, g r = 0)) := by
   have h : f 1 * f 1 = f 1 := by rw [← hf,one_mul]
-  exact ⟨mul_left_cancel (h.trans (mul_one _).symm),by rw [← hg,one_mul]⟩
+  have idem : g 1 * g 1 = g 1 := by rw [← hg,one_mul]
+  refine ⟨mul_left_cancel (h.trans (mul_one _).symm),idem,?_,?_⟩
+  · intro onto
+    obtain ⟨r,hr⟩ := onto 1
+    calc g 1 = g 1 * 1 := (mul_one _).symm
+      _ = g 1 * g r := by rw [hr]
+      _ = 1 := by rw [← hg,one_mul,hr]
+  · intro nodiv
+    have hz : g 1 * (g 1 - 1) = 0 := by rw [mul_sub,idem,mul_one,sub_self]
+    refine ⟨(nodiv _ _ hz).imp_right sub_eq_zero.mp,?_⟩
+    intro hzero r
+    calc g r = g (1*r) := by rw [one_mul]
+      _ = 0 := by rw [hg,hzero,zero_mul]
 
-theorem zeroTest (R S : Type*) [Ring R] [Ring S] [Nontrivial S] :
+theorem zeroTest (R S : Type*) [Ring R] [Ring S] :
     let z : R → S := fun _ => 0
-    (∀ a b, z (a+b) = z a + z b ∧ z (a*b) = z a * z b) ∧ z 1 ≠ 1 :=
-  ⟨fun _ _ => ⟨(zero_add _).symm,(zero_mul _).symm⟩,zero_ne_one⟩
+    (∀ a b, z (a+b) = z a + z b ∧ z (a*b) = z a * z b) ∧
+    ((1 : S) ≠ 0 → z 1 ≠ 1) ∧ ((1 : S) = 0 → z 1 = 1) :=
+  ⟨fun _ _ => ⟨(zero_add _).symm,(zero_mul _).symm⟩,fun h => Ne.symm h, fun h => h.symm⟩
 
 theorem corner (R : Type*) [Ring R] [Nontrivial R] :
     let D : R → Matrix (Fin 2) (Fin 2) R := fun a => !![a,0;0,0]

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The function is injective and preserves both operations. The upper left entry recovers $a$ from $D(a)$. Adding there gives $D(a)+D(b)=D(a+b)$. The row by column formula gives
+  *Step 1.* The function is injective and preserves both operations. The upper left entry recovers $a$ from $D(a)$, so equality of outputs forces equality of inputs [[ring.divisors.injective]]. Adding there gives $D(a)+D(b)=D(a+b)$. The row by column formula [[ring.divisors.matrices]] gives
   $$D(a)D(b)=\begin{pmatrix}ab+0&0\\0&0\end{pmatrix}=D(ab).$$
   These calculations generalise the real corner in [[ring.maps.corner]] without commuting the coefficients.
 
@@ -24,6 +24,12 @@ requires:
 - atom: ring.forced.map
   capability: apply
   reason: Apply the identity rule in the entire matrix ring.
+- atom: ring.divisors.injective
+  capability: apply
+  reason: Use the upper left entry to exclude collisions.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Compute the unique potentially nonzero entry of the corner product.
 parts:
 - id: idea
   title: The idea
@@ -57,3 +63,6 @@ relations:
 - target: ring.maps.corner
   relation: illuminates
   reason: Its real calculation is the special case with real coefficients.
+annotations:
+  quoted:
+  - 'The extension of ring.divisors.matrices to arbitrary coefficient rings is in #702.'

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The inverse preserves sums and products. Use [[ring.maps.inverse]] with the given bijective ring map. To see the two operations explicitly, write $s=f(a)$ and $t=f(b)$, possible by surjectivity. Since $f^{-1}(f(x))=x$, the laws of [[ring.forced.map]] give
+  *Step 1.* The inverse preserves sums and products. We must check two operations and the identity. For the operations, the difficulty is that $f$ acts on $R$ while the given inputs lie in $S$. To bring them back to $R$, write $s=f(a)$ and $t=f(b)$, possible by surjectivity. Since $f^{-1}(f(x))=x$, the laws of [[ring.forced.map]] give
   $$f^{-1}(s+t)=f^{-1}(f(a+b))=a+b=f^{-1}(s)+f^{-1}(t),$$
   $$f^{-1}(st)=f^{-1}(f(ab))=ab=f^{-1}(s)f^{-1}(t).$$
 
@@ -21,9 +21,6 @@ source:
   original: true
 references: []
 requires:
-- atom: ring.maps.inverse
-  capability: apply
-  reason: Use the inverse theorem with no commutativity assumption.
 - atom: ring.forced.map
   capability: read
   reason: Pull both target operations back through the map.
@@ -55,3 +52,7 @@ lean:
   declaration: Arche.RingMapTests.inverse
   scope: The inverse construction supplies a ring map with both inverse equations and bijectivity.
 solves: x.ring.maps.inverse
+relations:
+- target: ring.maps.inverse
+  relation: illuminates
+  reason: This exercise establishes the inverse theorem by lifting the two inputs.

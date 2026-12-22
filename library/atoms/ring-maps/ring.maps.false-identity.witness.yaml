@@ -11,10 +11,10 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The zero function preserves addition and multiplication. Adding two outputs gives $0_S+0_S=0_S$. Also $0_S0_S=0_S$, since distributing $(0_S+0_S)0_S$ and cancelling one summand gives this equality. Hence
+  *Step 1.* The zero function preserves addition and multiplication. Adding two outputs gives $0_S+0_S=0_S$. Also $0_S0_S=0_S$, by absorption [[ring.divisors.laws]]. Hence
   $$z(a+b)=0_S=z(a)+z(b),\qquad z(ab)=0_S=z(a)z(b).$$
 
-  *Step 2.* The zero function is not a ring homomorphism. We have $z(1_R)=0_S\ne1_S$, violating [[ring.forced.map]]. The obstruction is entirely in the target. $\blacksquare$
+  *Step 2.* The zero function is not a ring homomorphism. We have $z(1_R)=0_S\ne1_S$, violating [[ring.forced.map]]. With the zero ring as target we would have $0_S=1_S$, so the same function would satisfy all three conditions for a ring map. $\blacksquare$
 source:
   path: library/evidence/ring-map-tests.md
   original: true
@@ -26,6 +26,9 @@ requires:
 - atom: ring.forced.map
   capability: apply
   reason: Reject the function because the target identity is missing.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Use the product of two zero outputs in the target.
 parts:
 - id: example
   title: The example
@@ -43,6 +46,6 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/RingMapTests.lean
   declaration: Arche.RingMapTests.zeroTest
-  scope: Checks both operations and unequal identities for all sources and nontrivial targets, using zero_mul
-    for absorption.
+  scope: Verifies both operations for any source and target. The identity test fails for a nonzero target and
+    succeeds for a zero target.
 refutes: ring.maps.false-identity

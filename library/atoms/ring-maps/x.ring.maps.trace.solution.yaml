@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Trace preserves sums, and in size $1$ it is the identity under the entry identification. Adding matrices adds diagonal entries, so [[grp.extensions.elementary-trace-identities]] gives $\operatorname{tr}(A+B)=\operatorname{tr}(A)+\operatorname{tr}(B)$. In size $1$ the trace sends $[a]$ to $a$ and takes $[a][b]=[ab]$ to $ab$. In all sizes $\operatorname{tr}(I_n)=n\cdot1_F$. This equals $1$ for $n=1$ but differs from $1$ over the reals for every $n\ge2$.
+  *Step 1.* Trace preserves sums and is the identity in size $1$, but $\operatorname{tr}(I_n)\ne1$ over the reals for $n\ge2$. Adding matrices [[ring.divisors.matrices]] adds diagonal entries, so [[grp.extensions.elementary-trace-identities]] gives $\operatorname{tr}(A+B)=\operatorname{tr}(A)+\operatorname{tr}(B)$. In size $1$ the trace sends $[a]$ to $a$ and takes $[a][b]=[ab]$ to $ab$. In all sizes $\operatorname{tr}(I_n)=n\cdot1_F$. This equals $1$ for $n=1$ but differs from $1$ over the reals for every $n\ge2$.
 
   *Step 2.* Trace fails multiplicativity in size at least two over every field. In positive characteristic $n\cdot1_F$ can equal $1_F$ even in larger sizes. To test products directly, let $E_{ij}$ have entry $1$ at $(i,j)$ and zero elsewhere. For $n\ge2$ the second column of $E_{12}$ meets the second row of $E_{21}$, giving $E_{12}E_{21}=E_{11}$. Hence
   $$\operatorname{tr}(E_{12}E_{21})=1\ne0=\operatorname{tr}(E_{12})\operatorname{tr}(E_{21}).$$
-  Since field identities differ, the product rule in [[ring.forced.map]] fails. $\blacksquare$
+  Since $1\ne0$ in a field, the product rule in [[ring.forced.map]] fails. $\blacksquare$
 source:
   path: library/evidence/ring-map-tests.md
   original: true
@@ -28,6 +28,9 @@ requires:
 - atom: ring.forced.map
   capability: apply
   reason: Use nonmultiplicativity even when the identity passes.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Compute the sole possible nonzero entry of the product of two off-diagonal matrices.
 parts:
 - id: answer
   title: Answer
@@ -36,7 +39,8 @@ parts:
 steps:
 - id: s1
   title: The identity
-  output: Trace preserves sums, and in size $1$ it is the identity under the entry identification.
+  output: Trace preserves sums and is the identity in size $1$, but $\operatorname{tr}(I_n)\ne1$ over the reals
+    for $n\ge2$.
   after: []
 - id: s2
   title: An off-diagonal pair
@@ -56,3 +60,6 @@ lean:
   scope: Uses trace_add, trace_one and trace_fin_one. Checks products in size one, evaluates the two off-diagonal
     units and their product, and checks the real identity inequality.
 solves: x.ring.maps.trace
+annotations:
+  quoted:
+  - 'The extension of ring.divisors.matrices to arbitrary coefficient rings is in #702.'

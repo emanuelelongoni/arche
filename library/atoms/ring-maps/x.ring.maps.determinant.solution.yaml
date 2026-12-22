@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The determinant is the identity in size $1$ under the entry identification. The diagonal formula in [[grp.linear.determinant-laws]] gives $\det([a])=a$. Since $[a]+[b]=[a+b]$ and $[a][b]=[ab]$, taking the sole entry preserves both operations and sends $[1]$ to $1$.
+  *Step 1.* The determinant is the identity in size $1$ under the entry identification. The diagonal formula in [[grp.linear.determinant-laws]] gives $\det([a])=a$. By the matrix rules [[ring.divisors.matrices]], $[a]+[b]=[a+b]$ and $[a][b]=[ab]$. Thus taking the sole entry preserves both operations and sends $[1]$ to $1$.
 
   *Step 2.* In every larger size the determinant fails the sum rule. Because products and the identity already pass the tests in [[ring.forced.map]], look for a sum whose determinant cannot be the sum of the two determinants. For $n\ge2$ choose
   $$A=\operatorname{diag}(1,0,\ldots,0),\qquad B=\operatorname{diag}(0,1,\ldots,1).$$
@@ -29,6 +29,9 @@ requires:
 - atom: ring.forced.map
   capability: apply
   reason: Reject a multiplicative function missing additivity.
+- atom: ring.divisors.matrices
+  capability: apply
+  reason: Apply the entry rule to two complementary diagonal matrices.
 parts:
 - id: answer
   title: Answer
@@ -58,3 +61,6 @@ lean:
   scope: Uses det_fin_one, det_one, det_mul and det_diagonal. Checks additivity in size one and constructs
     two zero products of diagonal entries whose matrix sum is the identity in every larger size.
 solves: x.ring.maps.determinant
+annotations:
+  quoted:
+  - 'The extension of ring.divisors.matrices to arbitrary coefficient rings is in #702.'

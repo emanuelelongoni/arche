@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $I=(x,y)$ in $F[x,y]$. Then $1\notin I$. Every polynomial combination of $x$ and $y$ vanishes at the origin, while $1$ takes the value $1$ there. Thus the ideal cannot contain a unit.
+  *Step 1.* Let $I=(x,y)$ in $F[x,y]$. Then $1\notin I$. By [[ring.ideals.linear]] the ideal generated as in [[ring.chains.span]] consists of polynomial combinations. Every polynomial combination of $x$ and $y$ vanishes at the origin, while $1$ takes the value $1$ there. Thus the ideal cannot contain a unit.
 
-  *Step 2.* If $I=(g)$, divisibility of $x$ implies $g\in F[x]$. Indeed $x=gh$ for some polynomial $h$. Degrees in $y$ add because $F[x]$ is a domain, so $\deg_y g+\deg_y h=0$. Neither degree can be negative, hence the first is $0$.
+  *Step 2.* If $I=(g)$, divisibility of $x$ implies $g\in F[x]$. Indeed $x=gh$ for some polynomial $h$. Degrees in $y$ add by [[ring.content.polynomials]] because $F[x]$ is a domain by [[ring.content.domain]], so $\deg_y g+\deg_y h=0$. Neither degree can be negative, hence the first is $0$.
 
   *Step 3.* Divisibility of $y$ now contradicts properness. Since $y\in I$, write $y=gq$. If $q_1(x)$ denotes the coefficient of $y$ in $q$, independence of $g$ from $y$ gives
   $$1=g(x)q_1(x)\in I.$$
@@ -23,6 +23,12 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.content.domain
+  capability: apply
+  reason: Check the coefficient domain before comparing degrees in the second variable.
+- atom: ring.ideals.linear
+  capability: apply
+  reason: Test every member of the ideal by evaluating its two summands at the origin.
 - atom: ring.content.polynomials
   capability: apply
   reason: Compute the outer degree over the polynomial coefficient domain.

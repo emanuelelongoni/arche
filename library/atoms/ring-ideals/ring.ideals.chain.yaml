@@ -1,0 +1,25 @@
+id: ring.ideals.chain
+kind: statement
+cluster: ring-ideals
+status: draft
+title: The union of an ideal chain
+gist: The union of a nonempty chain of ideals is an ideal equal to its sum and join.
+body: |-
+  Let $\mathcal F$ be a nonempty family of two-sided ideals of a ring $R$ with identity. Suppose that for any $I,J\in\mathcal F$ either $I\subseteq J$ or $J\subseteq I$. Then $\bigcup\mathcal F$ is an ideal and
+  $$\bigcup\mathcal F=\sum\mathcal F=\bigvee\mathcal F.$$
+  For an empty family the union is empty and lacks zero.
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.join
+  capability: state
+  reason: Recognise the sum as the least upper ideal of the chain.
+- atom: ring.split.ideals
+  capability: read
+  reason: Read the absorption requirements on the union.
+relations:
+- target: ring.chains.union
+  reason: The ascending sequence is the case indexed by the natural numbers.
+  relation: illuminates

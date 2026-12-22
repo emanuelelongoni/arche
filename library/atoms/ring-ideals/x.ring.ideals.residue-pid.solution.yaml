@@ -19,7 +19,7 @@ body: |-
   $$[a][b]=[n]=[0],$$
   which excludes a domain.
 
-  If $n$ is prime it exceeds $1$, so $[1]\ne[0]$. Whenever $[a][b]=[0]$, primality gives
+  If $n$ is prime it exceeds $1$, so $[1]\ne[0]$. Whenever $[a][b]=[0]$, the product test of [[ring.divisibility.positive-factors]] gives
   $$n\mid ab\quad\Longrightarrow\quad n\mid a\ \text{or}\ n\mid b.$$
   Thus one class must already be zero, proving the domain property. This proves the criterion in [[ring.ideals.residue-pid]]. $\blacksquare$
 source:
@@ -27,6 +27,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: Apply prime divisibility before passing from integer representatives back to classes.
 - atom: ring.ideals.residues
   capability: apply
   reason: Separate the classification of ideals from the domain test.

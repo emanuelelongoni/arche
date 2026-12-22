@@ -17,7 +17,7 @@ body: |-
   $$f=ac^{-1}\in I,\qquad \deg f=\deg a,\qquad \operatorname{lc}(f)=cc^{-1}=1.$$
   Here $\operatorname{lc}$ denotes the leading coefficient. Since the degree is unchanged, the same least-degree test shows $I=(f)$.
 
-  *Step 3.* Any monic generator $g$ of $I$ equals $f$. Since $f\in(g)$, write $f=gq$ with $q\ne0$. Minimality and degree addition give
+  *Step 3.* Any monic generator $g$ of $I$ equals $f$. Since $f\in(g)$, write $f=gq$ with $q\ne0$. Minimality and degree addition by [[ring.content.polynomials]] give
   $$\deg f\le\deg g\le\deg g+\deg q=\deg f.$$
   Thus $q$ is constant. Comparing leading coefficients gives $1=1\cdot q$, so $q=1$. $\blacksquare$
 source:
@@ -25,6 +25,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Bound the degree of the cofactor relating two monic generators.
 - atom: ring.ideals.degree-norm
   capability: apply
   reason: Use the division property and degree addition in the same polynomial ring.

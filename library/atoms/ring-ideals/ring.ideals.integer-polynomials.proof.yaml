@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The ideal $I=(x,2)$ consists of all $ax+2b$ with $a,b\in\mathbb Z[x]$. These expressions include both generators by using coefficients $0$ and $1$. Subtracting two expressions subtracts their corresponding coefficients, while multiplying by a polynomial multiplies both coefficients by that polynomial. Thus they form an ideal. Conversely every ideal containing $x$ and $2$ contains all such sums by absorption and addition.
+  *Step 1.* The ideal $I=(x,2)$ consists of all $ax+2b$ with $a,b\in\mathbb Z[x]$. This is the two-generator case of [[ring.ideals.linear]]. To see the minimality required by [[ring.chains.span]], these expressions include both generators by using coefficients $0$ and $1$. Subtracting two expressions subtracts their corresponding coefficients, while multiplying by a polynomial multiplies both coefficients by that polynomial. Thus they form an ideal. Conversely every ideal containing $x$ and $2$ contains all such sums by absorption and addition.
 
-  *Step 2.* If $I=(g)$ then $g$ is a nonzero constant $c$. Since $2\in I$ we have $2=gq$ for some polynomial $q$. Both factors are nonzero. Their leading coefficients have nonzero product, so
+  *Step 2.* If $I=(g)$ then $g$ is a nonzero constant $c$. Since $2\in I$ we have $2=gq$ for some polynomial $q$. Both factors are nonzero. Their leading coefficients have nonzero product, so by [[ring.content.polynomials]]
   $$0=\deg 2=\deg g+\deg q.$$
   Both degrees are nonnegative, forcing $\deg g=0$.
 
@@ -25,6 +25,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.ideals.linear
+  capability: apply
+  reason: Write a polynomial in the given ideal as a multiple of the variable plus an even polynomial.
 - atom: ring.chains.span
   capability: apply
   reason: Prove the two-generator formula by minimality and closure.

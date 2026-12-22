@@ -17,12 +17,15 @@ body: |-
   $$[a][b]=[ab]=[n]=[0].$$
   This contradicts the domain property.
 
-  *Step 3.* If $n$ is prime then the ring is a principal ideal domain. Since $n>1$, the classes of $0$ and $1$ differ. If $[a][b]=[0]$, then $n\mid ab$. A prime divides at least one factor, so $[a]=[0]$ or $[b]=[0]$. This gives the domain property as well as principality. $\blacksquare$
+  *Step 3.* If $n$ is prime then the ring is a principal ideal domain. Since $n>1$, the classes of $0$ and $1$ differ. If $[a][b]=[0]$, then $n\mid ab$. By [[ring.divisibility.positive-factors]], a prime divides at least one factor, so $[a]=[0]$ or $[b]=[0]$. This gives the domain property as well as principality. $\blacksquare$
 source:
   path: library/evidence/principal-examples.md
   original: true
 references: []
 requires:
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: Convert divisibility of the product of representatives into the zero product law.
 - atom: ring.ideals.residues
   capability: apply
   reason: Supply principality independently of the domain test.

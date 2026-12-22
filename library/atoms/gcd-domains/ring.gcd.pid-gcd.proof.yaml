@@ -15,7 +15,7 @@ body: |-
   *Step 1.* An element $e$ divides all entries if and only if $(A)\subseteq(e)$. Indeed $e\mid a_i$ means $a_i\in(e)$ by [[ring.factors.associates]]. By [[ring.chains.span]], containing every entry is equivalent to containing the ideal they generate. Thus
   $$e\in\operatorname{cd}(A)\iff(A)\subseteq(e).$$
 
-  *Step 2.* If $(d)=(A)$ then $d$ is a gcd. The inclusion gives common divisibility. For any common divisor $e$, the containment $(d)\subseteq(e)$ puts $d$ in $(e)$, so $e\mid d$. This is greatestness in [[ring.gcd.families]].
+  *Step 2.* If $(d)=(A)$ then $d$ is a gcd. The inclusion gives common divisibility. For any common divisor $e$, the containment $(d)\subseteq(e)$ puts $d$ in $(e)$, so $e\mid d$. Thus $d$ is divisible by every common divisor, as [[ring.gcd.families]] requires.
 
   *Step 3.* If $d$ is a gcd then $(d)=(A)$. By [[ring.euclid.generator]] the principal ideal domain hypothesis supplies $g$ with $(A)=(g)$. Hence $g$ divides every entry, so $g\mid d$ and $(d)\subseteq(g)$. Conversely $d$ divides each entry, giving $(A)\subseteq(d)$. $\blacksquare$
 source:
@@ -60,7 +60,7 @@ hypotheses:
   - s3
 - hypothesis: The family is nonempty.
   used_in: []
-  note: No entry needs to be selected for this comparison.
+  note: The ideal containment test works without choosing a particular generating entry.
 lean:
   path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
   declaration: Arche.PrincipalFamilies.gcdTest

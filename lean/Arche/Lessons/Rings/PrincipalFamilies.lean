@@ -42,7 +42,8 @@ theorem gcdTest (v : ι → R) (d : R) : G v d ↔ J d = S v := by
       (show d ∈ S v from e ▸ Ideal.mem_span_singleton_self d))
 
 theorem lcmTest (v : ι → R) (m : R) :
-    (∀ x, x ∈ T v ↔ ∀ i, v i ∣ x) ∧ (L v m ↔ J m = T v) ∧ ∃ x, L v x := by
+    (∀ x, x ∈ T v ↔ ∀ i, v i ∣ x) ∧ (L v m ↔ J m = T v) ∧ (∃ x, L v x) ∧
+      (T v = ⊥ → ∀ x, L v x ↔ x=0) := by
   have eq (z : R) : L v z ↔ J z = T v := by
     constructor
     · intro h
@@ -52,21 +53,25 @@ theorem lcmTest (v : ι → R) (m : R) :
       refine ⟨(lower _ _).mp ((Ideal.span_singleton_le_iff_mem _).mp e.le),fun x hx => ?_⟩
       exact Ideal.mem_span_singleton.mp (e.ge ((lower _ _).mpr hx))
   obtain ⟨a,ha⟩ := Submodule.IsPrincipal.principal (T v)
-  exact ⟨lower v,eq m,a,(eq _).mpr (Eq.symm ha)⟩
+  refine ⟨lower v,eq m,⟨a,(eq _).mpr (Eq.symm ha)⟩,?_⟩
+  intro zero x
+  rw [eq,zero,Ideal.span_singleton_eq_bot]
 
 theorem extrema (v : ι → R) : (∃ d, G v d) ∧ ∃ m, L v m := by
   obtain ⟨a,ha⟩ := Submodule.IsPrincipal.principal (S v)
-  exact ⟨⟨a,(gcdTest _ _).mpr (Eq.symm ha)⟩,(lcmTest v 0).2.2⟩
+  exact ⟨⟨a,(gcdTest _ _).mpr (Eq.symm ha)⟩,(lcmTest v 0).2.2.1⟩
 
-theorem finiteTests (v : ι → R) (d m : R) :
-    (G v d ↔ J d = ⨆ i, J (v i)) ∧ (⨆ i, J (v i)) = S v ∧ (L v m ↔ J m = T v) := by
+theorem finiteTests [Fintype ι] (v : ι → R) (d m : R) :
+    (G v d ↔ J d = ⨆ i, J (v i)) ∧ (⨆ i, J (v i)) = S v ∧ (L v m ↔ J m = T v) ∧
+    ∀ x, x ∈ (⨆ i, J (v i)) ↔ ∃ c : ι → R, ∑ i, c i * v i = x := by
   have e : (⨆ i, J (v i)) = S v := by
     apply le_antisymm
     · exact iSup_le fun i => (Ideal.span_singleton_le_iff_mem _).mpr (Ideal.subset_span ⟨i,rfl⟩)
     · apply Ideal.span_le.mpr
       rintro _ ⟨i,rfl⟩
       exact (le_iSup (fun i => J (v i)) i : J (v i) ≤ _) (Ideal.mem_span_singleton_self _)
-  exact ⟨by rw [e,gcdTest],e,(lcmTest _ _).2.1⟩
+  refine ⟨by rw [e,gcdTest],e,(lcmTest _ _).2.1,fun x => ?_⟩
+  rw [e]; exact Ideal.mem_span_range_iff_exists_fun
 
 theorem bezout [Fintype ι] (v : ι → R) :
     (Relative v ↔ S v = ⊤) ∧ (S v = ⊤ ↔ ∃ c : ι → R, ∑ i, c i * v i = 1) := by
@@ -84,7 +89,11 @@ theorem twoIdeals (a b : R) :
   have e : S v = J a ⊔ J b := by
     rw [← (finiteTests v a b).2.1]
     simp [v,iSup_bool_eq]
-  rw [← e,← (bezout v).1]
+  obtain ⟨d,hd⟩ := (extrema v).1
+  rw [← e,← (gcdTest _ _).mp hd,Ideal.span_singleton_eq_top]
+  have hrel : IsUnit d ↔ Relative v :=
+    ⟨fun h x hx => isUnit_of_dvd_one ((hd.2 x hx).trans h.dvd),fun h => h d hd.1⟩
+  rw [hrel]
   constructor
   · intro h c ha hb
     exact h c (by intro i; cases i <;> simp [v,ha,hb])
@@ -144,7 +153,21 @@ theorem zeroCoefficients : IsDomain ℤ ∧ IsPrincipalIdealRing ℤ ∧ (1:ℤ)
 theorem primeQuotient (P : Ideal R) [P.IsPrime] :
     IsDomain (R ⧸ P) ∧ IsPrincipalIdealRing (R ⧸ P) ∧
     (P = ⊥ → Nonempty ((R ⧸ P) ≃+* R)) ∧ (P ≠ ⊥ → IsField (R ⧸ P)) := by
-  refine ⟨inferInstance,⟨?_⟩,fun e => ⟨(Ideal.quotEquivOfEq e).trans (RingEquiv.quotientBot R)⟩,?_⟩
+  have nz : (1 : R ⧸ P) ≠ 0 := by
+    intro h
+    have e : Ideal.Quotient.mk P 1 = 0 := (map_one _).trans h
+    exact (show P.IsPrime from inferInstance).ne_top ((Ideal.eq_top_iff_one _).mpr
+      (Ideal.Quotient.eq_zero_iff_mem.mp e))
+  let : Nontrivial (R ⧸ P) := ⟨1,0,nz⟩
+  let : NoZeroDivisors (R ⧸ P) := by
+    constructor
+    intro x y h
+    obtain ⟨r,rfl⟩ := Ideal.Quotient.mk_surjective x
+    obtain ⟨s,rfl⟩ := Ideal.Quotient.mk_surjective y
+    rw [← map_mul,Ideal.Quotient.eq_zero_iff_mem] at h
+    rw [Ideal.Quotient.eq_zero_iff_mem,Ideal.Quotient.eq_zero_iff_mem]
+    exact (show P.IsPrime from inferInstance).mem_or_mem h
+  refine ⟨NoZeroDivisors.to_isDomain _,⟨?_⟩,fun e => ⟨(Ideal.quotEquivOfEq e).trans (RingEquiv.quotientBot R)⟩,?_⟩
   · intro I
     let f := Ideal.Quotient.mk P
     obtain ⟨a,ha⟩ := Submodule.IsPrincipal.principal (I.comap f)
@@ -188,9 +211,9 @@ theorem linearSolutions {a b n x₀ y₀ : ℤ} (ha : a ≠ 0) (_hb : b ≠ 0)
       rw [← mul_assoc,← mul_assoc,ea,eb]
       linear_combination h - hn
     have div : A ∣ y₀-y := by
-      apply cop.dvd_of_dvd_mul_left
-      rw [← dvd_neg,← mul_neg,← hom]
-      exact dvd_mul_right _ _
+      obtain ⟨u,v,e⟩ := cop
+      refine ⟨u*(y₀-y)-v*(x₀-x),?_⟩
+      linear_combination v * hom - (y₀-y) * e
     obtain ⟨k,hk⟩ := div
     have hx : x₀-x = -(B*k) := by
       apply mul_left_cancel₀ an
@@ -271,7 +294,15 @@ theorem productInside (M : Ideal A) (a u j : A)
     (hu : M ⊔ J a = J u) (hj : factorsInto M a = J j) :
     (M ⊔ J a) * factorsInto M a = J (u*j) ∧ (M ⊔ J a) * factorsInto M a ≤ M := by
   have e : (M ⊔ J a) * factorsInto M a = J (u*j) := by
-    rw [hu,hj]; exact Ideal.span_singleton_mul_span_singleton u j
+    rw [hu,hj]
+    apply le_antisymm
+    · refine Ideal.mul_le.mpr ?_
+      intro x hx y hy
+      obtain ⟨r,rfl⟩ := Ideal.mem_span_singleton.mp hx
+      obtain ⟨s,rfl⟩ := Ideal.mem_span_singleton.mp hy
+      exact Ideal.mem_span_singleton.mpr ⟨r*s,by ring⟩
+    · exact (Ideal.span_singleton_le_iff_mem _).mpr
+        (Ideal.mul_mem_mul (Ideal.mem_span_singleton_self _) (Ideal.mem_span_singleton_self _))
   refine ⟨e,?_⟩
   have hum : u ∈ M ⊔ J a := by rw [hu]; exact Ideal.mem_span_singleton_self _
   obtain ⟨m,hm,y,hy,hu'⟩ := Submodule.mem_sup.mp hum

@@ -3,8 +3,7 @@ kind: solution
 cluster: gcd-domains
 status: draft
 title: All integer solutions from a single pair
-gist: The positive gcd must divide the right side, and the step between consecutive solutions is the reversed
-  pair of reduced coefficients with one sign changed.
+gist: For $g=\gcd(a,b)>0$, solvability means $g\mid n$ and the step between consecutive solutions is $(b/g,-a/g)$.
 body: |-
   *Answer*
 
@@ -21,7 +20,9 @@ body: |-
 
   *Step 3.* For another solution $(x,y)$ the difference $Y=y_0-y$ is divisible by $A$. Put $X=x_0-x$. Subtracting equations gives $aX=-bY$. Cancel $g\ne0$ by [[ring.divisors.left]] in this equality and in the Bézout expression for $g$ obtained from [[ring.divisibility.combinations]]. Thus
   $$AX=-BY,\qquad Au+Bv=1.$$
-  Multiplying the latter identity by $Y$ gives $Y=AuY-AvX$, visibly a multiple of $A$.
+  Multiplying the latter identity by $Y$ and substituting $BY=-AX$ gives
+  $$Y=AuY+v(BY)=A(uY-vX).$$
+  Thus $A$ divides $Y$.
 
   *Step 4.* One integer $k$ gives both coordinates. Write $Y=kA$. Then $AX=-BkA$. Since $a\ne0$ implies $A\ne0$, cancellation by [[ring.divisors.left]] gives $X=-kB$. Hence $x=x_0+kB$ and $y=y_0-kA$, exhausting the solutions. For example $6x+9y=3$ has $(x_0,y_0)=(-1,1)$, so all solutions are $(-1+3k,1-2k)$. $\blacksquare$
 source:
@@ -78,6 +79,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
   declaration: Arche.PrincipalFamilies.allSolutions
-  scope: solvable uses integer gcd divisibility and Bézout. linearSolutions verifies substitution and applies
-    coprime divisibility to the difference after cancellation.
+  scope: solvable tests the right side by Bézout. linearSolutions substitutes the proposed pairs and multiplies
+    the reduced Bézout identity by the coordinate difference to recover the parameter.
 solves: x.ring.gcd.linear

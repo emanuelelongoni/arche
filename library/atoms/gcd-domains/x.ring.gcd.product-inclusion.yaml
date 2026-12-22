@@ -4,9 +4,11 @@ cluster: gcd-domains
 status: draft
 title: The product of two enlarged ideals
 gist: Determine a generator of the product and compare the product with the original ideal.
-body: Let $M$ be maximal among nonprincipal ideals of an integral domain $R$ in which all prime ideals are
-  principal. Take $a,b\notin M$ with $ab\in M$. Write $H=M+(a)=(\alpha)$ and $J=\{r\in R:ra\in M\}=(j)$. Prove
-  that $HJ$ is principal and that $HJ\subseteq M$.
+body: Let $M$ be maximal among nonprincipal ideals as in [[ring.gcd.max-counterexample]], in an integral domain
+  $R$ as in [[ring.forced.domain]] in which all prime ideals in the sense of [[ring.spec.prime]] are principal.
+  Take $a,b\notin M$ with $ab\in M$. Use [[ring.gcd.multipliers]] to write $H=M+(a)=(\alpha)$ and $J=\{r\in
+  R:ra\in M\}=(j)$. With ideal products as in [[ring.crt.product]], prove that $HJ$ is principal and that $HJ\subseteq
+  M$.
 source:
   path: library/evidence/principal-families.md
   original: true
@@ -18,6 +20,15 @@ requires:
 - atom: ring.crt.product
   capability: read
   reason: Read the product as finite sums of elementary products.
+- atom: ring.gcd.max-counterexample
+  reason: Locate the ideal to which the product must return.
+  capability: read
+- atom: ring.spec.prime
+  reason: Identify the hypothesis that supplies both outside factors.
+  capability: read
+- atom: ring.forced.domain
+  reason: Read the commutative setting for the ideal product.
+  capability: read
 exercises:
 - atom: ring.gcd.product-inclusion
   capability: reconstruct

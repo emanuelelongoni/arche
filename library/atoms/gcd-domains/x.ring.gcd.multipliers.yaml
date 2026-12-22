@@ -5,7 +5,7 @@ status: draft
 title: Multipliers of an outside element
 gist: Test whether the multipliers sending an element into an ideal form a strictly larger ideal.
 body: |-
-  Let $M$ be maximal among nonprincipal ideals of an integral domain $R$ in which all prime ideals are principal. Since $M$ is proper and not prime, take $a,b\notin M$ with $ab\in M$. The larger ideal $H=M+(a)$ is principal. Prove that
+  Let $M$ be maximal among nonprincipal ideals as in [[ring.gcd.max-counterexample]], in an integral domain $R$ as in [[ring.forced.domain]] in which all prime ideals in the sense of [[ring.spec.prime]] are principal. Since $M$ is proper and not prime, take $a,b\notin M$ with $ab\in M$. The larger ideal $H=M+(a)$ is principal. Prove that
   $$J=\{r\in R:ra\in M\}$$
   is an ideal strictly containing $M$. Deduce that $J$ is principal.
 source:
@@ -19,6 +19,9 @@ requires:
 - atom: ring.spec.prime
   capability: read
   reason: Recognise the product supplied by failure of primality.
+- atom: ring.forced.domain
+  reason: Check the scalar laws available when forming multipliers.
+  capability: read
 exercises:
 - atom: ring.split.ideals
   capability: apply

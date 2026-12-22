@@ -8,13 +8,13 @@ gist: A nonempty family of all nonprincipal ideals admits a maximal member, sinc
 body: |-
   *Answer*
 
-  There is such an $M$. The requisite upper bounds are unions for nonempty chains and any nonprincipal ideal for the empty chain.
+  There is such an $M$. The family is nonempty by assumption and unions of chains stay in it.
 
   *The argument*
 
-  *Step 1.* The union $U$ of a nonempty chain of nonprincipal ideals is again a nonprincipal ideal. The quoted chain theorem makes $U$ an ideal. If $U=(u)$ then $u$ occurs in a member $K$ of the chain. Consequently $(u)\subseteq K\subseteq U$, making $K$ principal.
+  *Step 1.* The union $U$ of a nonempty chain of nonprincipal ideals is again a nonprincipal ideal. The quoted chain theorem makes $U$ an ideal. If $U=(u)$ then $u$ occurs in a member $K$ of the chain. Since $K$ contains every multiple of $u$ by [[ring.factors.associates]], we have $(u)\subseteq K\subseteq U$, making $K$ principal. This contradicts the choice of a chain of nonprincipal ideals. Hence $U$ is nonprincipal.
 
-  *Step 2.* Some nonprincipal $M$ has only principal strict enlargements. The assumed nonprincipal ideal also bounds the empty chain. Applying [[grp.order.zorn-for-set-families]] as in [[ring.gcd.max-counterexample]] gives a maximal member of this family. Any larger nonprincipal ideal would violate maximality. $\blacksquare$
+  *Step 2.* Some nonprincipal $M$ has only principal strict enlargements. The family of nonprincipal ideals is nonempty and every chain in the sense of [[grp.order.chains-and-antichains]] has its union in that family. Applying [[grp.order.zorn-for-set-families]] as in [[ring.gcd.max-counterexample]] gives a maximal member of this family. Any larger nonprincipal ideal would violate maximality. $\blacksquare$
 source:
   path: library/evidence/principal-families.md
   original: true
@@ -26,6 +26,12 @@ requires:
 - atom: ring.gcd.max-counterexample
   capability: apply
   reason: Match maximality with the required condition on larger ideals.
+- atom: ring.factors.associates
+  reason: Trap the multiples of the proposed union generator in the member containing it.
+  capability: apply
+- atom: grp.order.chains-and-antichains
+  reason: Use the nonempty chain convention in applying Zorn’s lemma to this family.
+  capability: apply
 parts:
 - id: answer
   title: Answer

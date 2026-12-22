@@ -18,7 +18,7 @@ body: |-
   $$(u)\subseteq I\subseteq U=(u).$$
   This makes $I$ principal, a contradiction.
 
-  *Step 3.* A maximal nonprincipal ideal exists. The empty chain is bounded by the assumed nonprincipal ideal. Thus [[grp.order.zorn-for-set-families]] applies to the nonempty family of underlying sets of nonprincipal ideals, with unions for nonempty chains. Its maximal member has no larger nonprincipal ideal, as required. $\blacksquare$
+  *Step 3.* A maximal nonprincipal ideal exists. The assumed nonprincipal ideal makes the family nonempty. Chains are nonempty by [[grp.order.chains-and-antichains]]. Thus [[grp.order.zorn-for-set-families]] applies to the nonempty family of underlying sets of nonprincipal ideals, with unions for nonempty chains. Its maximal member has no larger nonprincipal ideal, as required. $\blacksquare$
 source:
   path: library/evidence/principal-families.md
   original: true
@@ -30,6 +30,9 @@ requires:
 - atom: grp.order.zorn-for-set-families
   capability: apply
   reason: Choose an inclusion-maximal underlying set among nonprincipal ideals.
+- atom: grp.order.chains-and-antichains
+  reason: Identify the nonempty totally ordered families whose unions must be checked.
+  capability: apply
 parts:
 - id: idea
   title: The idea
@@ -48,6 +51,7 @@ steps:
   title: Apply maximality
   output: A maximal nonprincipal ideal exists.
   after:
+  - s1
   - s2
 hypotheses:
 - hypothesis: The ring is commutative with identity.

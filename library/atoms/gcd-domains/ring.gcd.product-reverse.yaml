@@ -5,7 +5,7 @@ status: draft
 title: Recovering an ideal from its multiplier product
 gist: The enlargement and multiplier ideals, when principal, multiply to the original ideal and make it principal.
 body: |-
-  In a commutative ring $R$ with identity let $M$ be an ideal and $a\in R$. Put $H=M+(a)$ and $J=\{r\in R:ra\in M\}$. Suppose $H=(\alpha)$ and $J=(j)$. Then $M\subseteq HJ$, and hence
+  In a commutative ring $R$ with identity let $M$ be an ideal and $a\in R$. Use the construction in [[ring.gcd.multipliers]] without assuming maximality. Put $H=M+(a)$ and $J=\{r\in R:ra\in M\}$. Suppose $H=(\alpha)$ and $J=(j)$. With the product of [[ring.gcd.product-inclusion]], $M\subseteq HJ$, and hence
   $$M=HJ=(\alpha j).$$
   In particular $M$ is principal.
 source:
@@ -16,3 +16,6 @@ requires:
 - atom: ring.gcd.product-inclusion
   capability: read
   reason: Identify the product and the given generators.
+- atom: ring.gcd.multipliers
+  reason: Identify the multiplier construction without assuming the ideal is a maximal counterexample.
+  capability: read

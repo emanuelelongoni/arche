@@ -11,11 +11,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Each $m\in M$ belongs to $HJ$. Since $m$ and $a$ lie in $H$, write $m=r\alpha$ and $a=s\alpha$. Then
+  *Step 1.* Each $m\in M$ belongs to $HJ$. Since $m$ and $a$ lie in $H$, use [[ring.factors.associates]] to write $m=r\alpha$ and $a=s\alpha$. Then
   $$ra=rs\alpha=sm\in M.$$
   Thus $r\in J$ and $m=\alpha r\in HJ$, as in [[ring.gcd.product-reverse]].
 
-  *Step 2.* The domain has only principal ideals. By [[ring.gcd.product-inclusion]] we now have $M=HJ=(\alpha j)$, impossible for a nonprincipal $M$. As [[ring.gcd.prime-criterion]] shows, any nonprincipal ideal under the prime hypothesis would produce such a maximal counterexample. None exists. The ring is already a commutative domain with $1\ne0$, so it is a principal ideal domain. $\blacksquare$
+  *Step 2.* The domain has only principal ideals. By [[ring.gcd.product-inclusion]] we now have $M=HJ=(\alpha j)$, impossible for a nonprincipal $M$. If any ideal were nonprincipal, [[ring.gcd.max-counterexample]] would supply such an $M$. It would be proper since $R=(1)$, and it could not be prime under the hypothesis. By [[ring.spec.prime]] we could choose $a,b\notin M$ with $ab\in M$. Then [[ring.gcd.multipliers]] would supply the two principal enlargements, giving the contradiction just established. Hence every ideal is principal. The ring is already a commutative domain with $1\ne0$, so it is a principal ideal domain by [[ring.euclid.generator]]. $\blacksquare$
 source:
   path: library/evidence/principal-families.md
   original: true
@@ -27,9 +27,21 @@ requires:
 - atom: ring.gcd.product-inclusion
   capability: apply
   reason: Use the explicit product formula to contradict nonprincipality.
-- atom: ring.gcd.prime-criterion
+- atom: ring.factors.associates
+  reason: Express the chosen element and the adjoined element with the common generator.
   capability: apply
-  reason: Connect the contradiction for this maximal ideal to arbitrary nonprincipal ideals.
+- atom: ring.gcd.max-counterexample
+  reason: Pass from an arbitrary obstruction to one maximal among nonprincipal ideals.
+  capability: apply
+- atom: ring.spec.prime
+  reason: Obtain outside factors once the proper counterexample fails primality.
+  capability: apply
+- atom: ring.gcd.multipliers
+  reason: Check that both enlargements in the contradiction must be principal.
+  capability: apply
+- atom: ring.euclid.generator
+  reason: Conclude the domain criterion after ruling out every nonprincipal ideal.
+  capability: apply
 parts:
 - id: answer
   title: Answer
@@ -49,6 +61,8 @@ hypotheses:
   used_in:
   - s1
   - s2
+  note: The coefficient computation needs only commutativity and the identity. The conclusion also requires
+    the domain assumption.
 - hypothesis: Every prime ideal is principal.
   used_in:
   - s2

@@ -18,7 +18,7 @@ body: |-
 
   *Step 2.* The common divisor $s$ is a unit. Writing $u=dy$ yields
   $$d=su=sdy=d(sy).$$
-  Since $d\ne0$, multiplication by $d$ is injective by [[ring.divisors.left]] and the domain law. Thus $sy=1$, making $s$ a unit. By [[ring.gcd.families]] the coefficients are relatively prime. $\blacksquare$
+  Since $d\ne0$, multiplication by $d$ is injective by [[ring.divisors.left]] and the domain law in [[ring.forced.domain]]. Thus $sy=1$, making $s$ a unit. By [[ring.gcd.families]] the coefficients are relatively prime. $\blacksquare$
 source:
   path: library/evidence/principal-families.md
   original: true
@@ -30,6 +30,9 @@ requires:
 - atom: ring.divisors.left
   capability: apply
   reason: Cancel the gcd in the equation producing an inverse.
+- atom: ring.forced.domain
+  reason: Use commutativity to extract the common factor and exclude nonzero elements killed by the gcd.
+  capability: apply
 parts:
 - id: idea
   title: The idea
@@ -47,6 +50,7 @@ steps:
 hypotheses:
 - hypothesis: The ring is an integral domain.
   used_in:
+  - s1
   - s2
 - hypothesis: The gcd is nonzero.
   used_in:
@@ -56,7 +60,10 @@ hypotheses:
   - s1
 - hypothesis: The family is nonempty.
   used_in: []
-  note: No entry needs to be selected for this comparison.
+  note: The given expression already supplies its own finite list of entries.
+- hypothesis: The chosen element is a gcd of the family.
+  used_in:
+  - s1
 lean:
   path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
   declaration: Arche.PrincipalFamilies.coefficients

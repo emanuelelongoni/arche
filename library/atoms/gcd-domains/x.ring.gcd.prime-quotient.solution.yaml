@@ -12,13 +12,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The quotient $R/P$ is an integral domain. Commutativity and identity descend from $R$. By [[ring.spec.prime]], $P$ is proper, so $1+P\ne0+P$. A zero product of $x+P$ and $y+P$ means $xy\in P$, hence $x\in P$ or $y\in P$ by the same prime test. Thus one coset vanishes.
+  *Step 1.* The quotient $R/P$ is an integral domain. Commutativity and identity descend from $R$. By [[ring.spec.prime]], $P$ is proper, so $1+P\ne0+P$. A zero product of $x+P$ and $y+P$ means $xy\in P$, hence $x\in P$ or $y\in P$ by the same prime test. Thus one coset vanishes, completing the domain test of [[ring.forced.domain]].
 
   *Step 2.* Every ideal $I$ of $R/P$ has a single generator. Let $\pi(r)=r+P$. By the quoted correspondence theorem $I=\pi(\pi^{-1}I)$ and $\pi^{-1}I$ is an ideal containing $P$. By [[ring.euclid.generator]] we can write $\pi^{-1}I=(a)$, so
   $$I=\{ra+P:r\in R\}=\{(r+P)(a+P):r\in R\}=(a+P).$$
   Every quotient coefficient occurs since $\pi$ is onto.
 
-  *Step 3.* The quotient is a principal ideal domain, isomorphic to $R$ for $P=(0)$ and a field for $P\ne(0)$. The domain and generator tests together establish principality in the sense of [[ring.euclid.generator]]. Modulo zero, each coset has a unique element and taking that element is a ring isomorphism. For nonzero $P$, use the quoted facts that nonzero primes in a principal ideal domain are maximal and that a quotient by a maximal ideal is a field. $\blacksquare$
+  *Step 3.* The quotient is a principal ideal domain, isomorphic to $R$ for $P=(0)$ and a field for $P\ne(0)$. The domain and generator tests together say that $R/P$ is a principal ideal domain in the sense of [[ring.euclid.generator]]. Modulo zero, each coset has a unique element and taking that element is a ring isomorphism. For nonzero $P$, use the quoted facts that nonzero primes in a principal ideal domain are maximal and that a quotient by a maximal ideal is a field. $\blacksquare$
 source:
   path: library/evidence/principal-families.md
   original: true
@@ -30,6 +30,9 @@ requires:
 - atom: ring.euclid.generator
   capability: apply
   reason: Generate the preimage ideal and conclude the quotient meets the domain definition.
+- atom: ring.forced.domain
+  reason: Test the quotient identity and the product condition against the domain definition.
+  capability: apply
 parts:
 - id: answer
   title: Answer
@@ -61,8 +64,8 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
   declaration: Arche.PrincipalFamilies.primeQuotient
-  scope: The quotient domain instance, map of the principal comap, zero quotient equivalence and maximal ideal
-    field instance give the four conclusions.
+  scope: Uses properness and the prime product test on representatives, maps the principal inverse image, and
+    gives the zero quotient isomorphism and nonzero prime field case.
 solves: x.ring.gcd.prime-quotient
 annotations:
   quoted:

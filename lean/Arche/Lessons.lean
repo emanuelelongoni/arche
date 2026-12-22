@@ -286,6 +286,7 @@ import Arche.Lessons.Fixing
 import Arche.Lessons.FixingByRelation
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.Centralisers
+import Arche.Lessons.Rings.ComplementUnique
 import Arche.Lessons.Rings.CoprimeLists
 import Arche.Lessons.Rings.Eisenstein
 import Arche.Lessons.Rings.Euclid

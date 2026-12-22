@@ -13,10 +13,13 @@ body: |-
 
   *Step 1.* Equality of degrees is an equivalence relation. This is the kernel relation of the degree map [[grp.order.kernel-of-a-map]]. Reflexivity, symmetry and transitivity in [[grp.order.equivalence-relation]] all follow from the corresponding laws of equality, also for the value $-\infty$.
 
-  *Step 2.* Only zero can represent the class of zero. Every nonzero polynomial has a term of highest exponent [[ring.content.polynomials]], so its degree is a natural number. The value $-\infty$ occurs only at $0\in T$.
+  *Step 2.* Only zero can represent the class of zero. Every nonzero polynomial has a term of highest exponent [[ring.content.polynomials]], so its degree is a natural number. By [[ring.poly.degree]], the value $-\infty$ occurs only at $0\in T$.
 
   *Step 3.* Every finite degree class has exactly one member in $T$. The only property of the real field needed here is $1\ne0$. If $\deg f=n$, the coefficient of $X^n$ in $X^n$ is $1$ and all higher coefficients vanish, so $X^n\sim f$. Any other power $X^m$ in the class would satisfy $m=\deg X^m=n$. This includes $n=0$, where the representative is $1$. Together with the zero class this is precisely the transversal test [[grp.order.transversal]]. $\blacksquare$
 requires:
+- atom: ring.poly.degree
+  capability: apply
+  reason: Exclude every nonzero representative from the class of zero.
 - atom: grp.order.equivalence-relation
   capability: read
   reason: Check the three relation properties before speaking of classes.
@@ -65,6 +68,3 @@ lean:
   path: lean/Arche/Lessons/Rings/Representatives.lean
   declaration: Arche.Representatives.degreeClasses
   scope: Use WithBot degree, separate zero and choose X raised to natDegree for a nonzero polynomial.
-annotations:
-  quoted:
-  - ring.poly.degree for the convention at zero.

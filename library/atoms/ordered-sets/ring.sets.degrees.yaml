@@ -5,10 +5,13 @@ status: draft
 title: Representatives for classes of equal polynomial degree
 gist: Zero and the monomials $X^n$ with coefficient one meet every real polynomial degree class exactly once.
 body: |-
-  On $\mathbb R[X]$ put $f\sim g$ if $\deg f=\deg g$, using the highest exponent with nonzero coefficient for a nonzero polynomial [[ring.content.polynomials]] and $\deg 0=-\infty$. This is an equivalence relation [[grp.order.equivalence-relation]], the class of zero is $\{0\}$, and
+  On $\mathbb R[X]$ put $f\sim g$ if $\deg f=\deg g$, using the highest exponent with nonzero coefficient for a nonzero polynomial [[ring.content.polynomials]] and $\deg 0=-\infty$ as in [[ring.poly.degree]]. This is an equivalence relation [[grp.order.equivalence-relation]], the class of zero is $\{0\}$, and
   $$T=\{0\}\cup\{X^n:n\in\mathbb N\}$$
   is a transversal [[grp.order.transversal]].
 requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Read the extra value that distinguishes the zero class from the constant class.
 - atom: ring.content.polynomials
   capability: read
   reason: Measure the degree of each nonzero representative.
@@ -22,6 +25,3 @@ source:
   path: library/evidence/representatives.md
   original: true
 references: []
-annotations:
-  quoted:
-  - ring.poly.degree for the convention at zero.

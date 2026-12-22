@@ -14,9 +14,9 @@ body: |-
 
   *Step 1.* The full hypothesis forces formal zero. Take $S=R$ in [[ring.poly.grid]]. Indeed, fixing $a\in R^{n-1}$ lets the final coordinate $t$ range through all of $R$. Thus the line polynomial $p(a,t)$ has infinitely many roots for every $a$, precisely the condition that makes coefficient descent work.
 
-  *Step 2.* An infinite zero set can leave only one last coordinate at each base point. Over the infinite domain $\mathbb R$, take $p=X-Y$. By [[ring.poly.evaluation]], $p(1,0)=1$, so $p$ is nonzero, but $p(t,t)=0$ for every real $t$. Fixing $x$ gives
+  *Step 2.* An infinite zero set can leave only one last coordinate at each base point. The infinite field $\mathbb R$ is a domain by [[ring.divisors.field]]. Take $p=X-Y$. By [[ring.poly.evaluation]], $p(1,0)=1$, so $p$ is nonzero, but $p(t,t)=0$ for every real $t$. Fixing $x$ gives
   $$p(x,y)=0\iff y=x.$$
-  There is now just one root of the specialized polynomial $x-Y$, so we cannot conclude that its coefficients vanish. This already disproves sufficiency in general. $\blacksquare$
+  There is now just one root of the specialized polynomial $x-Y$, so we cannot conclude that its coefficients vanish. For every $n>2$ use $X_1-X_2$ as in [[ring.poly.false-infinite.witness]]. All tuples $(t,t,\ldots,t)$ are zeros, but $(1,0,\ldots,0)$ gives $1$. Thus infinitely many zeros never suffice as a general test once there are at least two variables. $\blacksquare$
 source:
   path: library/evidence/polynomial-functions.md
   original: true
@@ -28,6 +28,12 @@ requires:
 - atom: ring.poly.evaluation
   capability: apply
   reason: Evaluate the difference at diagonal and off-diagonal points.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Place the real example within the class of domains in the question.
+- atom: ring.poly.false-infinite.witness
+  capability: apply
+  reason: Extend the diagonal example to every larger dimension.
 parts:
 - id: answer
   title: Answer
@@ -40,8 +46,6 @@ steps:
 - id: s2
   title: Compare a single line of zeros
   output: An infinite zero set can leave only one last coordinate at each base point.
-  after:
-  - s1
 hypotheses:
 - hypothesis: The domain is infinite.
   used_in:
@@ -55,10 +59,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/PolynomialFunctions.lean
   declaration: Arche.PolynomialFunctions.exercise
-  scope: Full-domain specialization of grid and the real two-variable counterexample with singleton vertical
-    fibres.
+  scope: Apply identity on the whole domain. Use diagonal for singleton vertical fibres and extraVariables
+    for nonzero polynomials with infinitely many zeros in every dimension at least two.
 solves: x.ring.poly.zeros
-relations:
-- target: ring.poly.false-infinite.witness
-  reason: The same example extends by ignoring extra variables.
-  relation: illuminates

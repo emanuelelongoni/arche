@@ -16,8 +16,17 @@ theorem functions (p q : MvPolynomial (Fin n) R) (a : Fin n → R) :
     eval a (p * q) = eval a p * eval a q ∧ eval a 1 = 1 ∧
     (∀ r : R, eval a (C r) = r) ∧ (∀ i, eval a (X i) = a i) ∧
     eval a p = ∑ d ∈ p.support, p.coeff d * ∏ i, a i ^ d i := by
-  refine ⟨fun h => congrArg (eval a) h,map_zero _,map_add _ _ _,map_mul _ _ _,map_one _,
+  refine ⟨fun h => congrArg (eval a) h,map_zero _,map_add _ _ _,?_,map_one _,
     fun r => eval_C _,fun i => eval_X _,eval_eq' _ _⟩
+  induction p using MvPolynomial.induction_on' with
+  | add p r hp hr => rw [add_mul, map_add, hp, hr, map_add, add_mul]
+  | monomial d c =>
+    induction q using MvPolynomial.induction_on' with
+    | add q r hq hr => rw [mul_add, map_add, hq, hr, map_add, mul_add]
+    | monomial e b =>
+      rw [monomial_mul_monomial, eval_monomial, eval_monomial, eval_monomial,
+        Finsupp.prod_add_index (by simp) (by intros; simp [pow_add])]
+      ac_rfl
 
 theorem single {A : Type*} [Ring A] (p q : Polynomial A) :
     (p = q → ∀ r, p.eval r = q.eval r) ∧ ∀ r : A, (0 : Polynomial A).eval r = 0 :=
@@ -154,12 +163,6 @@ theorem diagonal :
     ext y
     simp [e,eq_comm]
 
-theorem exercise [IsDomain R] [Infinite R] (p : MvPolynomial (Fin n) R) :
-    ((∀ a, eval a p = 0) → p = 0) ∧ difference ≠ 0 ∧
-    {a | eval a difference = 0}.Infinite ∧
-    ∀ x : ℝ, {y : ℝ | eval ![x,y] difference = 0} = {x} :=
-  ⟨(identity p 0).1.mp,diagonal.2.2.1,diagonal.2.2.2.2⟩
-
 theorem extraVariables (n : ℕ) :
     let p : MvPolynomial (Fin (n+2)) ℝ := X 0 - X 1
     p ≠ 0 ∧ {a | eval a p = 0}.Infinite := by
@@ -174,6 +177,14 @@ theorem extraVariables (n : ℕ) :
     apply (Set.infinite_range_of_injective inj).mono
     rintro _ ⟨x,rfl⟩
     simp [p]
+
+theorem exercise [IsDomain R] [Infinite R] (p : MvPolynomial (Fin n) R) :
+    ((∀ a, eval a p = 0) → p = 0) ∧ difference ≠ 0 ∧
+    {a | eval a difference = 0}.Infinite ∧
+    (∀ x : ℝ, {y : ℝ | eval ![x,y] difference = 0} = {x}) ∧
+    ∀ m : ℕ, let f : MvPolynomial (Fin (m+2)) ℝ := X 0 - X 1
+             f ≠ 0 ∧ {a | eval a f = 0}.Infinite :=
+  ⟨(identity p 0).1.mp,diagonal.2.2.1,diagonal.2.2.2.2.1,diagonal.2.2.2.2.2,extraVariables⟩
 
 theorem positiveValues :
     {x : ℝ | 0 < x}.Infinite ∧ (0 : ℝ) ∉ {x : ℝ | 0 < x} ∧

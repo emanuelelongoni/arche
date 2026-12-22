@@ -11,7 +11,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The coefficients in the last variable are polynomials in the others. Induct on $n$. With no variables the empty tuple tests the sole constant, forcing it to be $0$. Otherwise collect terms of [[ring.poly.function]] according to the exponent of $X_n$, writing $X'=(X_1,\ldots,X_{n-1})$ and
+  We induct on $n$. For the induction step assume that every polynomial in $n-1$ variables over $R$ vanishing on $S^{n-1}$ is formally zero.
+
+  *Step 0.* In zero variables the assertion holds. The only tuple is the empty tuple, and the value there is the constant itself by [[ring.poly.function]]. The vanishing hypothesis therefore makes the constant zero.
+
+  *Step 1.* The coefficients in the last variable are polynomials in the others. For $n\ge1$ collect terms of [[ring.poly.function]] according to the exponent of $X_n$, writing $X'=(X_1,\ldots,X_{n-1})$ and
   $$p=\sum_{j=0}^m q_j(X')X_n^j.$$
   This also allows the zero polynomial, by taking a single zero coefficient.
 
@@ -37,6 +41,9 @@ parts:
 - id: argument
   title: The argument
 steps:
+- id: base
+  title: Test the empty tuple
+  output: In zero variables the assertion holds.
 - id: s1
   title: Separate a variable
   output: The coefficients in the last variable are polynomials in the others.
@@ -55,14 +62,16 @@ hypotheses:
 - hypothesis: The coefficient ring is an integral domain.
   used_in:
   - s2
+  - s3
 - hypothesis: The subset is infinite.
   used_in:
   - s2
   - s3
 - hypothesis: The polynomial vanishes at every tuple of the grid.
   used_in:
-  - s1
+  - base
   - s2
+  - s3
 lean:
   path: lean/Arche/Lessons/Rings/PolynomialFunctions.lean
   declaration: Arche.PolynomialFunctions.grid

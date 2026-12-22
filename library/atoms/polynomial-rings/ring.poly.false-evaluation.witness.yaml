@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Both functions vanish identically over the domain $\mathbb Z/2$. Since $2$ is prime, [[ring.residues.prime-field]] gives a field with $1\ne0$. It is a domain because the only nonzero product to check is $1\cdot1=1$. Its elements are $0,1$, and $0^2-0=1^2-1=0$. Thus $u=X^2-X$ has value $0$ everywhere, and [[ring.poly.evaluation]] gives $v(x,y)=u(x)y=0$ for $v=(X^2-X)Y$ at every pair.
+  *Step 1.* Both functions vanish identically over the domain $\mathbb Z/2$. Put $u=X^2-X$ and $v=(X^2-X)Y$. Since $2$ is prime, [[ring.residues.prime-field]] gives a field with $1\ne0$. It is a domain by [[ring.divisors.field]]. Its elements are $0,1$, and $0^2-0=1^2-1=0$. Thus $u$ has value $0$ everywhere, and [[ring.poly.evaluation]] gives $v(x,y)=u(x)y=0$ at every pair.
 
-  *Step 2.* Both formal polynomials are nonzero. The coefficient of $X^2$ in $u$ is $1\ne0$. Replace $Y$ by $1$ in $v$, leaving $X$ formal. This sends $v$ to $u$ and would send the zero array to zero because there would be no terms to sum [[ring.poly.function]]. Thus neither vanishing function detects the nonzero polynomial that produced it. $\blacksquare$
+  *Step 2.* Both formal polynomials are nonzero. The coefficient of $X^2$ in $u$ is $1\ne0$. Now regard $v$ as a polynomial in $Y$ over $(\mathbb Z/2)[X]$ [[ring.seq.variables]]. Evaluating at $Y=1$ gives $u\cdot1=u\ne0$, whereas the zero polynomial would give zero by [[ring.poly.evaluation]]. Thus neither vanishing function detects the nonzero polynomial that produced it. $\blacksquare$
 source:
   path: library/evidence/polynomial-functions.md
   original: true
@@ -25,9 +25,12 @@ requires:
 - atom: ring.poly.evaluation
   capability: apply
   reason: Evaluate the additional factor at the second coordinate.
-- atom: ring.poly.function
+- atom: ring.divisors.field
   capability: apply
-  reason: Read the square coefficient and specialize just the second variable.
+  reason: Check that the two-element field qualifies as a domain.
+- atom: ring.seq.variables
+  capability: read
+  reason: Use the polynomial ring in X as the coefficient ring for Y.
 parts:
 - id: idea
   title: The idea

@@ -18,15 +18,12 @@ body: |-
   *Step 2.* Each coordinate polynomial vanishes on $K^n$. For $a\in K^n$ the product $a^d$ belongs to $K$ by [[fld.tower.extension]]. Thus linearity and the evaluation formula [[ring.poly.function]] give
   $$p_i(a)=\sum_d a^d\lambda_i(c_d)=\lambda_i\left(\sum_d a^dc_d\right)=\lambda_i(p(a))=0.$$
 
-  *Step 3.* The original coefficient array is zero. The infinite field $K$ is a domain because a nonzero factor has an inverse [[ring.witt.field]] and can be removed from a zero product. Thus [[ring.poly.identity]] gives $p_i=0$ for every $i$. For each $d$ this says $\lambda_i(c_d)=0$ in every direction. Uniqueness of the basis expansion [[grp.order.basis-exists]] gives $c_d=0$, whence $p=0$. $\blacksquare$
+  *Step 3.* The original coefficient array is zero. The infinite field $K$ is a domain by [[ring.divisors.field]]. Thus [[ring.poly.identity]] gives $p_i=0$ for every $i$. For each $d$ this says $\lambda_i(c_d)=0$ in every direction. Uniqueness of the basis expansion [[grp.order.basis-exists]] gives $c_d=0$, whence $p=0$. $\blacksquare$
 source:
   path: library/evidence/polynomial-functions.md
   original: true
 references: []
 requires:
-- atom: ring.witt.field
-  capability: apply
-  reason: Use inverses to rule out zero divisors in the smaller field.
 - atom: grp.order.basis-exists
   capability: apply
   reason: Choose a basis and recover elements from their finite coordinate arrays.
@@ -42,6 +39,9 @@ requires:
 - atom: ring.poly.identity
   capability: apply
   reason: Conclude each coordinate polynomial over the infinite field is zero.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Use the domain property of K for the coordinate polynomials.
 parts:
 - id: idea
   title: The idea
@@ -67,6 +67,7 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s3
 - hypothesis: The test field is infinite.
   used_in:
   - s3

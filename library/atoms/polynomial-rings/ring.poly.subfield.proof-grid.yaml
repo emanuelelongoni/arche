@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The image $S$ of $K$ in $E$ is infinite and $p$ vanishes on $S^n$. The inclusion $\iota$ is injective [[fld.tower.extension]], so its image is infinite. For each tuple in $S^n$ choose a preimage in $K$ for each coordinate. Its image is the original tuple, where the assumed vanishing therefore applies.
+  *Step 1.* The image $S$ of $K$ in $E$ is infinite and $p$ vanishes on $S^n$. Indeed, the subfield inclusion [[fld.tower.extension]] lets us take $S=K$ itself. Thus the given tuples already form the entire grid we need.
 
-  *Step 2.* The polynomial is formally zero. Since $E$ is a field [[ring.witt.field]], a nonzero factor can be inverted in any zero product, so it is a domain. The infinite subset $S\subseteq E$ therefore meets the hypotheses of [[ring.poly.grid]], which gives $p=0$. $\blacksquare$
+  *Step 2.* The polynomial is formally zero. The field $E$ is a domain by [[ring.divisors.field]]. The infinite subset $S\subseteq E$ therefore meets the hypotheses of [[ring.poly.grid]], which gives $p=0$. $\blacksquare$
 source:
   path: library/evidence/polynomial-functions.md
   original: true
@@ -22,12 +22,12 @@ requires:
 - atom: fld.tower.extension
   capability: apply
   reason: Identify a subfield with its injective image.
-- atom: ring.witt.field
-  capability: apply
-  reason: Use the larger field as a domain.
 - atom: ring.poly.grid
   capability: apply
   reason: Test on the Cartesian power of the image.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Apply the grid theorem over the larger field E.
 parts:
 - id: idea
   title: The idea

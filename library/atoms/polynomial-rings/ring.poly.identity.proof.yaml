@@ -29,7 +29,7 @@ requires:
   reason: Evaluate the difference as a difference of values.
 - atom: ring.poly.equality
   capability: apply
-  reason: Deduce both forward implications from formal equality.
+  reason: Deduce equality of values and vanishing of the zero polynomial from formal equality.
 parts:
 - id: idea
   title: The idea
@@ -51,6 +51,7 @@ hypotheses:
 - hypothesis: The coefficients lie in an integral domain.
   used_in:
   - s1
+  - s2
 lean:
   path: lean/Arche/Lessons/Rings/PolynomialFunctions.lean
   declaration: Arche.PolynomialFunctions.identity

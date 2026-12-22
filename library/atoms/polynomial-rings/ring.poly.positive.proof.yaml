@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The positive ray is infinite and omits $0$. It contains the distinct numbers $1,2,3,\ldots$, whereas $0<0$ is false. In particular it cannot be a subfield [[fld.tower.extension]].
 
-  *Step 2.* The polynomial is zero. The reals form a domain, and all tuples from this infinite set give value zero. Applying [[ring.poly.grid]] gives the assertion. $\blacksquare$
+  *Step 2.* The polynomial is zero. The reals form a domain by [[ring.divisors.field]], and all tuples from this infinite set give value zero. Applying [[ring.poly.grid]] gives the assertion. $\blacksquare$
 source:
   path: library/evidence/polynomial-functions.md
   original: true
@@ -25,6 +25,9 @@ requires:
 - atom: ring.poly.grid
   capability: apply
   reason: Test on the positive ray in every coordinate.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Check the domain hypothesis for the positive real grid.
 parts:
 - id: idea
   title: The idea

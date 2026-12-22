@@ -7,7 +7,7 @@ gist: Commuting values let products of evaluated monomials be collected by total
 body: |-
   *The idea*
 
-  Addition combines coefficients already attached to the same powers. Multiplication first puts a coefficient between two strings of powers. Commutativity lets it pass through the first string, which is why the formal product has the desired value.
+  Addition combines coefficients already attached to the same powers. Multiplication first puts a coefficient between two strings of powers. Commutativity lets it pass through the first string, which is why the formal product in [[ring.seq.variables]] has the desired value.
 
   *The argument*
 
@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Substitution also preserves products. By commutativity [[ring.commutative]] each pair of terms satisfies
   $$(c_da^d)(b_ea^e)=c_db_ea^{d+e}.$$
-  Summing over pairs and grouping by $d+e$ gives exactly the coefficients of the formal product evaluated at $a$. Together these laws give the ring map [[ring.forced.map]] with the asserted values. $\blacksquare$
+  Summing over pairs and grouping by $d+e$ gives exactly the coefficients of the formal product in [[ring.seq.variables]] evaluated at $a$. Together these laws give the ring map [[ring.forced.map]] with the asserted values. $\blacksquare$
 source:
   path: library/evidence/polynomial-functions.md
   original: true
@@ -30,6 +30,9 @@ requires:
 - atom: ring.forced.map
   capability: read
   reason: Recognize the sum, product and identity laws as the ring map conditions.
+- atom: ring.seq.variables
+  capability: read
+  reason: Identify the product obtained by grouping pairs of monomials.
 parts:
 - id: idea
   title: The idea
@@ -55,6 +58,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/PolynomialFunctions.lean
   declaration: Arche.PolynomialFunctions.functions
-  scope: Mathlib evaluation homomorphism laws and generator evaluations, with eval_eq’ for the finite sum.
-    Mathlib supplies the multiplication law.
+  scope: Distribute both polynomials into monomials by additive induction. Add exponents and use pow_add in
+    each coordinate. Use Mathlib for generator values, additivity and the finite sum formula.
 proves: ring.poly.evaluation

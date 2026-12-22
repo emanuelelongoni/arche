@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The difference is a nonzero polynomial. The real numbers form an infinite domain. By evaluation [[ring.poly.evaluation]], $p=X-Y$ satisfies $p(1,0)=1-0=1$, whereas the zero polynomial evaluates to $0$.
+  *Step 1.* The difference is a nonzero polynomial. Put $p=X-Y$ over $\mathbb R$. The real field is a domain by [[ring.divisors.field]] and contains the infinitely many distinct integers. By evaluation [[ring.poly.evaluation]], $p$ satisfies $p(1,0)=1-0=1$, whereas the zero polynomial evaluates to $0$.
 
   *Step 2.* Its zero set is infinite, with a singleton above each first coordinate. Indeed $p(x,y)=0$ exactly when $x=y$. The points $(t,t)$ are distinct for distinct real $t$, but at fixed $x$ the only choice for $y$ is $x$.
 
@@ -24,6 +24,9 @@ requires:
 - atom: ring.poly.evaluation
   capability: apply
   reason: Evaluate the difference of two variables and distinguish it from zero.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Use the real field as the infinite domain for the diagonal.
 parts:
 - id: idea
   title: The idea

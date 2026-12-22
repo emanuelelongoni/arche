@@ -330,6 +330,8 @@
       "status": "exact",
       "atoms": [
         "ring.poly.equality",
+        "ring.poly.identity",
+        "ring.poly.identity.proof",
         "ring.poly.false-evaluation",
         "ring.poly.false-evaluation.witness"
       ],
@@ -2642,7 +2644,7 @@
       "print": {
         "fault": "incomplete",
         "where": "answer",
-        "note": "Read F as R, x^n in the linear term as x_n, k ≤ n as k < n and the last subscript in the specialized coefficient as n−1. Use m for d and f_a(T) for q(x_n). The answer omits the second part. The diagonal has just one point above each first coordinate.",
+        "note": "Read F as R, x^n in the linear term as x_n, k ≤ n as k < n and αx_{n−1} in the specialized coefficient as α_{n−1}. Use m for d and f_a(T) for q(x_n). The answer omits the second part. The diagonal has just one point above each first coordinate.",
         "corrected": [
           "x.ring.poly.zeros.solution",
           "ring.poly.grid.proof"
@@ -2659,7 +2661,7 @@
           "x.ring.poly.zeros.solution"
         ]
       },
-      "note": "Use p, q_j, a, t and R consistently, with n−1 fixed coordinates. The solution uses the full-grid induction and supplies the omitted diagonal test."
+      "note": "Use p, q_j, a, t and R consistently, with n−1 fixed coordinates. The solution cites ring.poly.grid, whose induction is in ring.poly.grid.proof, and supplies the omitted diagonal test."
     },
     {
       "ticket": 468,

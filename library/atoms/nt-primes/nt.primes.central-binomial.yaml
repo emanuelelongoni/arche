@@ -1,0 +1,24 @@
+id: nt.primes.central-binomial
+kind: statement
+cluster: nt-primes
+status: draft
+title: The middle binomial coefficient and its prime factors
+gist: The number is large, but every prime power in it is small.
+body: |-
+  Let $n\ge1$ be an integer, let $p$ be a prime, and let $e=v_p\binom{2n}n$ be the exponent of $p$ in the middle binomial coefficient.
+
+  (a) $4^n\le2n\binom{2n}n$.
+
+  (b) $p^e\le2n$.
+
+  (c) If $p^2>2n$, then $e\le1$.
+
+  (d) If $n\ge3$ and $\frac23n<p\le n$, then $e=0$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.legendre
+  capability: read
+  reason: Use the notation $v_p$ for the exponent of $p$.

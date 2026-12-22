@@ -1,0 +1,61 @@
+id: nt.primes.one-mod-four.proof
+kind: proof
+cluster: nt-primes
+status: draft
+title: The square of a factorial plus one
+gist: A prime divisor of a square plus one makes the powers of the root repeat with period four.
+body: |-
+  *The idea*
+
+  If $p$ divides $x^2+1$, then $x^2$ is $-1$ modulo $p$, and $x$ returns to $1$ only at the fourth power. A cycle of length $4$ fits into the group of $p-1$ units only if $4$ divides $p-1$.
+
+  *The argument*
+
+  Let $n\ge2$ be an integer and put $x=n!$.
+
+  *Step 1.* There is a prime $p>n$ that divides $x^2+1$. Since $x^2+1\ge2$, it has a prime divisor $p$ [[nt.primes.prime-divisor]]. If $p\le n$, then $p$ would divide $x=n!$ and hence also $1$. So $p>n\ge2$, and $p$ is odd.
+
+  *Step 2.* The class of $x$ is a unit modulo $p$ and has order $4$. We have $x^2\equiv-1\pmod p$, so $x^4\equiv1\pmod p$. In particular $x$ is a unit. By [[grp.foundations.exponent-divisibility-criterion]] its order divides $4$. It does not divide $2$, because $x^2\equiv-1$ and $-1\not\equiv1$ modulo the odd prime $p$. So it is $4$.
+
+  *Step 3.* We have $p\equiv1\pmod4$, and there are infinitely many such primes. The group of units modulo $p$ has $p-1$ elements [[grp.foundations.units-mod-n-form-a-group]], and the order $4$ divides this number [[grp.foundations.order-divides-group-order]]. So for every $n\ge2$ there is a prime $p>n$ with $p\equiv1\pmod4$. No finite set contains all of these. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.one-mod-four
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Find a prime divisor of $(n!)^2+1$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Work in the group of units modulo $p$, which has $p-1$ elements.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Determine the order of an element from two of its powers.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Conclude that $4$ divides $p-1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a prime $p>n$ that divides $x^2+1$.
+  title: Find a large prime divisor
+- id: s2
+  output: The class of $x$ is a unit modulo $p$ and has order $4$.
+  title: The factorial has order four modulo p
+  after:
+  - s1
+- id: s3
+  output: We have $p\equiv1\pmod4$, and there are infinitely many such primes.
+  title: Conclude
+  after:
+  - s2
+hypotheses:
+- hypothesis: $n\ge2$.
+  used_in:
+  - s1

@@ -1,0 +1,22 @@
+id: nt.primes.euler-product
+kind: statement
+cluster: nt-primes
+status: draft
+title: The harmonic sum is at most a product over primes
+gist: Multiplying one geometric series for each prime produces every reciprocal of an integer.
+body: |-
+  (a) Let $N\ge1$ be an integer, and let $P$ be a finite set of primes that contains every prime $p\le N$. Then
+  $$\sum_{n=1}^N\frac1n\le\prod_{p\in P}\frac1{1-\frac1p}.$$
+
+  (b) For every integer $k\ge0$,
+  $$\sum_{n=1}^{2^k}\frac1n\ge1+\frac k2.$$
+
+  So the sum on the left side of (a) is greater than any given number when $N$ is large enough.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.prime-divisor
+  capability: read
+  reason: Know what a prime number is.

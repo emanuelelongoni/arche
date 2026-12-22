@@ -1,0 +1,75 @@
+id: nt.primes.infinite.proof-topology-on-the-integers
+kind: proof
+cluster: nt-primes
+status: draft
+title: Fürstenberg's topology on the integers
+gist: If progressions are declared open, then finitely many primes would make a set with two elements open.
+body: |-
+  *The idea*
+
+  Call a set of integers open if around each of its points it contains a whole arithmetic progression. Then every progression is closed as well as open, and no nonempty finite set is open. The two integers without prime divisors form a finite set, and with finitely many primes this set would be open.
+
+  *The argument*
+
+  For integers $a$ and $d\ge1$ let $a+d\mathbb Z=\{a+dt:t\in\mathbb Z\}$. Call a set $U\subseteq\mathbb Z$ *open* if for every $a\in U$ there is a $d\ge1$ with $a+d\mathbb Z\subseteq U$.
+
+  *Step 1.* The open sets form a topology on $\mathbb Z$. The axioms are those of [[grp.order.topology-and-sigma-algebra]]. The empty set has no points to test, and $\mathbb Z$ is open with $d=1$. A point of a union lies in one of its members, and the progression that this member contains lies in the union. Let $U$ and $V$ be open and $a\in U\cap V$, with $a+d\mathbb Z\subseteq U$ and $a+e\mathbb Z\subseteq V$. Then $a+de\mathbb Z$ lies in both, so $U\cap V$ is open.
+
+  *Step 2.* Every progression $a+d\mathbb Z$ with $d\ge1$ is open and closed. If $b\in a+d\mathbb Z$, then $b+d\mathbb Z=a+d\mathbb Z$, so the progression is open. The complement of $a+d\mathbb Z$ is the union of the $d-1$ progressions $(a+r)+d\mathbb Z$ with $1\le r\le d-1$, by division with remainder. It is a union of open sets, so it is open, and $a+d\mathbb Z$ is closed [[top.sep.closed-set]].
+
+  *Step 3.* Every nonempty open set is infinite. It contains a progression $a+d\mathbb Z$ with $d\ge1$, and this has infinitely many elements.
+
+  *Step 4.* An integer lies in $p\mathbb Z$ for some prime $p$ if and only if it is neither $1$ nor $-1$. The integer $0$ lies in $2\mathbb Z$. If $|n|\ge2$, then $|n|$ has a prime divisor $p$ [[nt.primes.prime-divisor]], and $n\in p\mathbb Z$. The integers $1$ and $-1$ are not multiples of any prime.
+
+  *Step 5.* There are infinitely many primes. Suppose there are only finitely many. The complement of $p\mathbb Z$ is open for each prime $p$ by the second step. The intersection of these finitely many complements is open by the first step. By the fourth step this intersection is $\{1,-1\}$, which is nonempty and finite. This contradicts the third step. $\blacksquare$
+
+  *Remarks*
+
+  The topology can be taken out again. Let $D$ be the product of the finitely many primes. The intersection of the complements contains $1$, and the first two steps show that it contains the whole progression $1+D\mathbb Z$. So the contradiction is that $1+D$ has no prime divisor.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.infinite
+requires:
+- atom: grp.order.topology-and-sigma-algebra
+  capability: apply
+  reason: Check the axioms for the open sets.
+- atom: top.sep.closed-set
+  capability: read
+  reason: Know that closed means having an open complement.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Place every integer except $1$ and $-1$ in some $p\mathbb Z$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The open sets form a topology on $\mathbb Z$.
+  title: The rule defines a topology
+- id: s2
+  output: Every progression $a+d\mathbb Z$ with $d\ge1$ is open and closed.
+  title: Progressions are open and closed
+- id: s3
+  output: Every nonempty open set is infinite.
+  title: Nonempty open sets are infinite
+- id: s4
+  output: An integer lies in $p\mathbb Z$ for some prime $p$ if and only if it is neither $1$ nor $-1$.
+  title: The multiples of the primes miss only two integers
+- id: s5
+  output: There are infinitely many primes.
+  title: Finitely many primes give a contradiction
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: It is supposed that there are only finitely many primes.
+  used_in:
+  - s5

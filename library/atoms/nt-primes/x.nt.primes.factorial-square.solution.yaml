@@ -1,0 +1,55 @@
+id: x.nt.primes.factorial-square.solution
+kind: solution
+cluster: nt-primes
+status: draft
+title: A prime that occurs only once
+gist: Bertrand's postulate supplies a prime in the upper half, and its double is already too large.
+body: |-
+  *The answer*
+
+  In both parts only $n=0$ and $n=1$, where $n!=1$.
+
+  *The argument*
+
+  For $n=0$ and $n=1$ we have $n!=1=1^k$ for every $k$. From now on let $n\ge2$.
+
+  *Step 1.* There is a prime $p$ with $p\le n<2p$. Put $m=\lfloor n/2\rfloor$, so $m\ge1$ and $2m\le n<2m+2$. By [[nt.primes.bertrand]] there is a prime $p$ with $m<p\le2m$. Then $p\le n$, and $2p\ge2(m+1)>n$.
+
+  *Step 2.* The prime $p$ occurs in the prime factorisation of $n!$ with exponent exactly $1$. Among the factors $1,2,\ldots,n$ the only multiple of $p$ is $p$ itself, since $2p>n$. This factor contains $p$ once.
+
+  *Step 3.* For $n\ge2$ and $k\ge2$ the number $n!$ is not a $k$-th power. In the factorisation of a $k$-th power every exponent is a multiple of $k$. The exponent $1$ is not a multiple of $k\ge2$. The case $k=2$ answers (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.primes.factorial-square
+requires:
+- atom: nt.primes.bertrand
+  capability: apply
+  reason: Find a prime $p$ with $p\le n<2p$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a prime $p$ with $p\le n<2p$.
+  title: A prime in the upper half
+- id: s2
+  output: The prime $p$ occurs in the prime factorisation of $n!$ with exponent exactly $1$.
+  title: This prime occurs exactly once
+  after:
+  - s1
+- id: s3
+  output: For $n\ge2$ and $k\ge2$ the number $n!$ is not a $k$-th power.
+  title: Conclude
+  after:
+  - s2
+hypotheses:
+- hypothesis: $n\ge2$.
+  used_in:
+  - s1
+- hypothesis: $k\ge2$.
+  used_in:
+  - s3

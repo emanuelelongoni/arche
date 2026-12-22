@@ -1,0 +1,24 @@
+id: nt.modular.lucas.comparison
+kind: comparison
+cluster: nt-modular
+status: draft
+title: Coefficients and columns
+gist: The two proofs sort the same subsets, one by powers of X and one by a rotation.
+body: |-
+  The two proofs correspond to each other piece by piece. A column of $p$ objects belongs to a factor $(1+X)^p$. The two subsets of a column that do not change, the empty one and the whole one, are the two terms of $1+X^p$.
+
+  The proof by coefficients [[nt.modular.lucas.proof-a-power-of-a-sum]] is a calculation with polynomials over $\mathbb Z/p$. It is short, and it treats other polynomials in the same way: modulo $p$, the $p$-th power of any polynomial with integer coefficients $f(X)$ is $f(X^p)$. It works modulo $p$ from the first line, so it says nothing modulo $p^2$.
+
+  The proof by rotation [[nt.modular.lucas.proof-rotating-columns]] says what is being divided by $p$, namely the subsets that move. This allows a sharper count. Take $r=s=0$ and let each column turn on its own. Then a group with $p^a$ elements acts. If a subset meets exactly $j$ columns in a part that is neither empty nor whole, it moves in an orbit of $p^j$ subsets. Since its size $pb$ is a multiple of $p$, the value $j=1$ does not occur. So every orbit with more than one element has a size divisible by $p^2$, and
+  $$\binom{pa}{pb}\equiv\binom ab\pmod{p^2}.$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.modular.lucas.proof-a-power-of-a-sum
+- nt.modular.lucas.proof-rotating-columns
+requires:
+- atom: nt.modular.lucas
+  capability: read
+  reason: Know the statement that the proofs share.

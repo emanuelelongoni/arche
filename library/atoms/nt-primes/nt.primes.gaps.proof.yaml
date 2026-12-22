@@ -1,0 +1,40 @@
+id: nt.primes.gaps.proof
+kind: proof
+cluster: nt-primes
+status: draft
+title: The numbers after a factorial
+gist: Adding j to a multiple of j gives a multiple of j.
+body: |-
+  *The idea*
+
+  A factorial is divisible by many small numbers at once. A few steps after it, each number inherits one of these divisors.
+
+  *The argument*
+
+  Put $M=(k+1)!$ and consider the $k$ consecutive integers $M+2,\ M+3,\ \ldots,\ M+(k+1)$.
+
+  *Step 1.* Each of the integers $(k+1)!+2,\ldots,(k+1)!+(k+1)$ is composite. Let $2\le j\le k+1$. Then $j$ is one of the factors of $M$, so $j$ divides $M$ and $M+j$. Also $1<j<M+j$. So $M+j$ has a positive divisor other than $1$ and itself. $\blacksquare$
+
+  *Remarks*
+
+  The gap found in this way lies far out. For $k=3$ it is $26,27,28$, while $8,9,10$ are already composite. Any common multiple of $2,3,\ldots,k+1$ can replace the factorial.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.gaps
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Each of the integers $(k+1)!+2,\ldots,(k+1)!+(k+1)$ is composite.
+  title: Each number has a proper divisor
+hypotheses:
+- hypothesis: $k\ge1$.
+  used_in: []
+  note: For $k=0$ there is nothing to show.

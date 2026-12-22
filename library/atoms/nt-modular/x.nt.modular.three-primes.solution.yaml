@@ -1,0 +1,52 @@
+id: x.nt.modular.three-primes.solution
+kind: solution
+cluster: nt-modular
+status: draft
+title: The larger of two primes asks too much
+gist: With two factors, the condition for the larger prime would have to be met by the smaller one.
+body: |-
+  *The answer*
+
+  Both claims hold. They follow from the two conditions of [[nt.modular.korselt]]: $n$ is a product of distinct primes, and $p-1$ divides $n-1$ for each of these primes $p$.
+
+  *The argument*
+
+  *Step 1.* The number $n$ is odd. It is composite and a product of distinct primes, so it has at least two prime factors, and one of them is an odd prime $p$. The even number $p-1$ divides $n-1$. So $n-1$ is even.
+
+  *Step 2.* The number $n$ is not a product of two primes. Suppose $n=pq$ with primes $p<q$. Then $q-1$ divides $pq-1=p(q-1)+(p-1)$, so it divides $p-1$. But $0<p-1<q-1$, and a positive number is not divisible by a larger one. Since $n$ is composite and a product of distinct primes, it has at least three of them. $\blacksquare$
+
+  *Remarks*
+
+  The bound is reached by $561=3\cdot11\cdot17$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.modular.three-primes
+requires:
+- atom: nt.modular.korselt
+  capability: apply
+  reason: Know that $n$ is squarefree and that $p-1$ divides $n-1$ for each prime factor $p$.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number $n$ is odd.
+  title: The number is odd
+- id: s2
+  output: The number $n$ is not a product of two primes.
+  title: Two primes are not enough
+hypotheses:
+- hypothesis: $n$ is composite.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $a^n\equiv a\pmod n$ for every integer $a$.
+  used_in:
+  - s1
+  - s2

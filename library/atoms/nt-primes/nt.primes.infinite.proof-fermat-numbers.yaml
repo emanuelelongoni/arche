@@ -1,0 +1,55 @@
+id: nt.primes.infinite.proof-fermat-numbers
+kind: proof
+cluster: nt-primes
+status: draft
+title: One prime from each Fermat number
+gist: Infinitely many numbers without common factors need infinitely many primes.
+body: |-
+  *The idea*
+
+  Suppose an infinite sequence of integers greater than $1$ is given in which no two have a common factor. Then each of them brings a prime that no other one has. The Fermat numbers are such a sequence.
+
+  *The argument*
+
+  *Step 1.* For each $n\ge0$ there is a prime $q_n$ that divides $F_n=2^{2^n}+1$. This holds by [[nt.primes.prime-divisor]], since $F_n\ge3$. To avoid any choice, let $q_n$ be the least prime divisor.
+
+  *Step 2.* If $m\ne n$, then $q_m\ne q_n$. A prime $q_m=q_n$ would be a common divisor of $F_m$ and $F_n$ greater than $1$, and by [[nt.primes.fermat-coprime]] there is none.
+
+  *Step 3.* There are infinitely many primes. By the second step $n\mapsto q_n$ is an injective map from the infinite set of integers $n\ge0$ into the set of primes. $\blacksquare$
+
+  *Remarks*
+
+  Any other sequence of integers greater than $1$ without common factors would serve as well. The proof separates the question into two parts, a sequence of that kind and one prime for each of its members.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.infinite
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Choose a prime divisor of each Fermat number.
+- atom: nt.primes.fermat-coprime
+  capability: apply
+  reason: Know that the chosen primes are different.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each $n\ge0$ there is a prime $q_n$ that divides $F_n=2^{2^n}+1$.
+  title: Choose a prime for each index
+- id: s2
+  output: If $m\ne n$, then $q_m\ne q_n$.
+  title: Different indices give different primes
+  after:
+  - s1
+- id: s3
+  output: There are infinitely many primes.
+  title: Conclude
+  after:
+  - s2

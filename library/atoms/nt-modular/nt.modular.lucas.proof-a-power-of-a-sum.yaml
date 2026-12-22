@@ -1,0 +1,63 @@
+id: nt.modular.lucas.proof-a-power-of-a-sum
+kind: proof
+cluster: nt-modular
+status: draft
+title: Comparing coefficients modulo p
+gist: Modulo p the p-th power of 1+X has two terms, so the exponent can be split into its digits.
+body: |-
+  *The idea*
+
+  The number $\binom mn$ is the coefficient of $X^n$ in $(1+X)^m$. Modulo $p$ a factor $(1+X)^p$ may be replaced by $1+X^p$. Then the powers of $X$ are sorted by quotient and remainder on division by $p$.
+
+  *The argument*
+
+  *Step 1.* Over $\mathbb Z/p$ we have $(1+X)^{pa+r}=(1+X^p)^a(1+X)^r$. The polynomial ring over $\mathbb Z/p$ is commutative of characteristic $p$, so $(1+X)^p=1+X^p$ [[ring.characteristic.additive-power]]. Raise this to the power $a$ and multiply by $(1+X)^r$.
+
+  *Step 2.* We have $\binom{pa+r}{pb+s}\equiv\binom ab\binom rs\pmod p$, which is part (a). The right side of the first step is
+  $$\sum_{i=0}^a\sum_{j=0}^r\binom ai\binom rjX^{pi+j}.$$
+  Here $0\le j\le r<p$. So $pi+j=pb+s$ holds only for $i=b$ and $j=s$, because quotient and remainder are unique. The coefficient of $X^{pb+s}$ is therefore $\binom ab\binom rs$. This includes the cases $b>a$ and $s>r$, in which there is no such term and the product is $0$. On the left side the coefficient is $\binom{pa+r}{pb+s}$.
+
+  *Step 3.* We have $\binom mn\equiv\prod_i\binom{m_i}{n_i}\pmod p$, which is part (b). Use induction on $k$. For $k=0$ both sides are $\binom{m_0}{n_0}$. For $k\ge1$ write $m=pm'+m_0$ and $n=pn'+n_0$, where $m'$ and $n'$ have the digits $m_1,\ldots,m_k$ and $n_1,\ldots,n_k$. By part (a), $\binom mn\equiv\binom{m'}{n'}\binom{m_0}{n_0}$, and the induction hypothesis applies to $\binom{m'}{n'}$.
+
+  *Step 4.* The prime $p$ does not divide $\binom mn$ if and only if $n_i\le m_i$ for every $i$, which is part (c). If $n_i>m_i$ for some $i$, then the factor $\binom{m_i}{n_i}$ is $0$, and $p$ divides $\binom mn$ by part (b). If $n_i\le m_i$ for all $i$, then each factor $\binom{m_i}{n_i}$ is a divisor of $m_i!$. This is a product of positive numbers smaller than $p$, so $p$ does not divide it. Then $p$ does not divide the product of the factors. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.modular.lucas
+requires:
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: Replace $(1+X)^p$ by $1+X^p$ in a ring of characteristic $p$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Over $\mathbb Z/p$ we have $(1+X)^{pa+r}=(1+X^p)^a(1+X)^r$.
+  title: Split the exponent
+- id: s2
+  output: We have $\binom{pa+r}{pb+s}\equiv\binom ab\binom rs\pmod p$, which is part (a).
+  title: Compare one coefficient
+  after:
+  - s1
+- id: s3
+  output: We have $\binom mn\equiv\prod_i\binom{m_i}{n_i}\pmod p$, which is part (b).
+  title: Repeat for all digits
+  after:
+  - s2
+- id: s4
+  output: The prime $p$ does not divide $\binom mn$ if and only if $n_i\le m_i$ for every $i$, which is part (c).
+  title: When the product is not zero
+  after:
+  - s3
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s1
+  - s4
+- hypothesis: $0\le r,s<p$.
+  used_in:
+  - s2

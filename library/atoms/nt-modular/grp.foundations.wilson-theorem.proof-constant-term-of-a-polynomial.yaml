@@ -1,0 +1,46 @@
+id: grp.foundations.wilson-theorem.proof-constant-term-of-a-polynomial
+kind: proof
+cluster: nt-modular
+status: draft
+title: The factorial as a constant term
+gist: Multiply out all the factors X minus a, and the last coefficient is a factorial.
+body: |-
+  *The idea*
+
+  The number $(p-1)!$ is, up to sign, the product of the roots of a polynomial. Modulo $p$ this polynomial is $X^{p-1}-1$, whose constant term is $-1$.
+
+  *The argument*
+
+  *Step 1.* We have $(-1)^{p-1}(p-1)!\equiv-1\pmod p$. Substitute $X=0$ in the identity
+  $$(X-1)(X-2)\cdots(X-(p-1))=X^{p-1}-1$$
+  over $\mathbb Z/p$ [[nt.modular.linear-factors]]. The left side becomes $(-1)(-2)\cdots(-(p-1))=(-1)^{p-1}(p-1)!$. The right side becomes $-1$, since $p-1\ge1$.
+
+  *Step 2.* The sign $(-1)^{p-1}$ is congruent to $1$ modulo $p$, so $(p-1)!\equiv-1\pmod p$. For odd $p$ the exponent $p-1$ is even. For $p=2$ the sign is $-1$, and $-1\equiv1\pmod2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: grp.foundations.wilson-theorem
+requires:
+- atom: nt.modular.linear-factors
+  capability: apply
+  reason: Replace the product of all factors $X-a$ by $X^{p-1}-1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $(-1)^{p-1}(p-1)!\equiv-1\pmod p$.
+  title: Two expressions for one constant term
+- id: s2
+  output: The sign $(-1)^{p-1}$ is congruent to $1$ modulo $p$, so $(p-1)!\equiv-1\pmod p$.
+  title: Remove the sign
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s1
+  - s2

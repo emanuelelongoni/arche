@@ -1,0 +1,64 @@
+id: lin.charpoly.minimal-divides.proof
+kind: proof
+cluster: lin-charpoly
+status: draft
+title: Taking a determinant of a factorisation
+gist: The minimal polynomial times the identity is a multiple of tI−A, and determinants turn this into a divisibility.
+body: |-
+  *The idea*
+
+  Part (a) is the Cayley–Hamilton theorem. For part (b), the difference $\mu(t)I-\mu(A)$ is divisible by $tI-A$ in the same way as $\mu(t)-\mu(a)$ is divisible by $t-a$. Since $\mu(A)=0$, the determinant can be taken on both sides.
+
+  *The argument*
+
+  Write $\mu$ for $\mu_A$.
+
+  *Step 1.* The polynomial $\mu$ divides $\chi_A$. By [[lin.charpoly.cayley-hamilton]], $\chi_A(A)=0$, and $\mu$ divides every polynomial that vanishes at $A$.
+
+  *Step 2.* There is a matrix $Q(t)$ with entries in $K[t]$ and $\mu(t)I=(tI-A)Q(t)$. For each $i\ge1$,
+  $$t^iI-A^i=(tI-A)\bigl(t^{i-1}I+t^{i-2}A+\cdots+A^{i-1}\bigr),$$
+  because $tI$ and $A$ commute. Multiply by the coefficient of $t^i$ in $\mu$ and add over $i$. The left side becomes $\mu(t)I-\mu(A)=\mu(t)I$.
+
+  *Step 3.* We have $\mu(t)^n=\chi_A(t)\det Q(t)$. This is the determinant of the equation in the second step.
+
+  *Step 4.* An irreducible polynomial $p$ divides $\mu$ if and only if it divides $\chi_A$. If $p$ divides $\mu$, it divides $\chi_A$ by the first step. If $p$ divides $\chi_A$, it divides $\mu^n$ by the third step, and an irreducible polynomial that divides a power divides the base. The roots $\lambda$ in $K$ are the case $p=t-\lambda$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.charpoly.minimal-divides
+requires:
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Show that the characteristic polynomial vanishes at the matrix.
+- atom: lin.charpoly.polynomials
+  capability: apply
+  reason: Use that the minimal polynomial divides every polynomial that vanishes at the matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomial $\mu$ divides $\chi_A$.
+  title: The minimal polynomial divides
+- id: s2
+  output: There is a matrix $Q(t)$ with entries in $K[t]$ and $\mu(t)I=(tI-A)Q(t)$.
+  title: A factorisation with matrix coefficients
+- id: s3
+  output: We have $\mu(t)^n=\chi_A(t)\det Q(t)$.
+  title: Take determinants
+  after:
+  - s2
+- id: s4
+  output: An irreducible polynomial $p$ divides $\mu$ if and only if it divides $\chi_A$.
+  title: Compare the factors
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $K$ is a field.
+  used_in:
+  - s1
+  - s4

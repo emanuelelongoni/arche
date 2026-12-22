@@ -1,0 +1,75 @@
+id: x.nt.primes.fermat-divisors.solution
+kind: solution
+cluster: nt-primes
+status: draft
+title: The order of two is a power of two
+gist: Only every sixty-fourth number has to be tried as a divisor of the fifth Fermat number.
+body: |-
+  *The answer*
+
+  (a) The remainder is $1$. (b) The prime divisors of the $F_n$ with $n\ge k-1$ are enough. (c) The least prime divisor is $641$, and $F_5=641\cdot6700417$.
+
+  *The argument*
+
+  *Step 1.* If a prime $p$ divides $F_n$, then the class of $2$ modulo $p$ has order $2^{n+1}$, and $p\equiv1\pmod{2^{n+1}}$. We have $2^{2^n}\equiv-1\pmod p$, and squaring gives $2^{2^{n+1}}\equiv1\pmod p$. So the order of $2$ divides $2^{n+1}$ [[grp.foundations.exponent-divisibility-criterion]]. The number $F_n$ is odd, so $p$ is odd and $-1\not\equiv1\pmod p$. So the order does not divide $2^n$. The only divisor of $2^{n+1}$ that does not divide $2^n$ is $2^{n+1}$ itself. This order divides the number $p-1$ of units modulo $p$ [[grp.foundations.order-divides-group-order]]. This answers (a).
+
+  *Step 2.* There are infinitely many primes $p\equiv1\pmod{2^k}$. For each $n\ge k-1$ let $q_n$ be a prime divisor of $F_n$ [[nt.primes.prime-divisor]]. By the first step $q_n\equiv1\pmod{2^{n+1}}$, and $2^k$ divides $2^{n+1}$. For different $n$ these primes are different, because no two Fermat numbers have a common divisor greater than $1$ [[nt.primes.fermat-coprime]].
+
+  *Step 3.* The least prime divisor of $F_5$ is $641$. By the first step every prime divisor of $F_5$ is $1$ modulo $64$. The numbers of this kind from $65$ to $641$ are $65,129,193,257,321,385,449,513,577,641$. The primes among them are $193,257,449,577,641$. The remainders of $2^{32}$ on division by $193,257,449,577$ are $108,1,324,287$. None of them is $-1$, that is, $192,256,448,576$, so none of these four primes divides $F_5$. Finally $641\cdot6700417=4294967297=F_5$. $\blacksquare$
+
+  *Remarks*
+
+  That $641$ divides $F_5$ can be seen without a long division. We have $641=5\cdot2^7+1=5^4+2^4$. Modulo $641$ the first equation gives $5\cdot2^7\equiv-1$, so $5^4\cdot2^{28}\equiv1$. The second gives $5^4\equiv-2^4$. Together $-2^{32}\equiv1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.primes.fermat-divisors
+requires:
+- atom: nt.primes.fermat-coprime
+  capability: apply
+  reason: Know that different Fermat numbers have different prime divisors.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Choose a prime divisor of each Fermat number.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Find the order of $2$ from two of its powers.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Know that there are $p-1$ units modulo $p$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Conclude that the order divides $p-1$.
+relations:
+- relation: specialises
+  target: nt.primes.one-mod-n
+  reason: Part (b) proves the case of a power of two by other means.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If a prime $p$ divides $F_n$, then the class of $2$ modulo $p$ has order $2^{n+1}$, and $p\equiv1\pmod{2^{n+1}}$.
+  title: Find the order of two
+- id: s2
+  output: There are infinitely many primes $p\equiv1\pmod{2^k}$.
+  title: Collect one prime for each index
+  after:
+  - s1
+- id: s3
+  output: The least prime divisor of $F_5$ is $641$.
+  title: Try the candidates for the fifth number
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is a prime divisor of $F_n$.
+  used_in:
+  - s1
+- hypothesis: $k\ge1$, in part (b).
+  used_in:
+  - s2

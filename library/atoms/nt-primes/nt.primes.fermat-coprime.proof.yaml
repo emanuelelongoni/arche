@@ -1,0 +1,48 @@
+id: nt.primes.fermat-coprime.proof
+kind: proof
+cluster: nt-primes
+status: draft
+title: A product that telescopes
+gist: Multiplying one less by one more than a power of two gives one less than its square.
+body: |-
+  *The idea*
+
+  The number $F_n-2=2^{2^n}-1$ is one less than a power whose exponent can be halved $n$ times. Each halving splits off a Fermat number, by $x^2-1=(x-1)(x+1)$.
+
+  *The argument*
+
+  *Step 1.* For every $n\ge0$, $F_0F_1\cdots F_{n-1}=F_n-2$. We use induction on $n$. For $n=0$ the left side is $1$ and the right side is $3-2=1$. If the formula holds for $n$, then
+  $$F_0\cdots F_{n-1}F_n=(F_n-2)F_n=\bigl(2^{2^n}-1\bigr)\bigl(2^{2^n}+1\bigr)=2^{2^{n+1}}-1=F_{n+1}-2.$$
+
+  *Step 2.* If $m<n$ and $d\ge1$ divides both $F_m$ and $F_n$, then $d=1$. The number $F_m$ is one of the factors on the left side of the formula of the first step, so $d$ divides $F_n-2$. It also divides $F_n$, and hence it divides $2$. Now $F_n$ is odd, because $2^n\ge1$ makes $2^{2^n}$ even. So $d\ne2$, and $d=1$. The order of $m$ and $n$ does not matter in (b), so (b) is proved. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.fermat-coprime
+requires:
+- atom: nt.primes.fermat-coprime
+  capability: read
+  reason: Use the definition of the Fermat numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $n\ge0$, $F_0F_1\cdots F_{n-1}=F_n-2$.
+  title: The product formula holds
+- id: s2
+  output: If $m<n$ and $d\ge1$ divides both $F_m$ and $F_n$, then $d=1$.
+  title: A common divisor divides two
+  after:
+  - s1
+hypotheses:
+- hypothesis: $m\ne n$, in part (b).
+  used_in:
+  - s2
+- hypothesis: The base is $2$.
+  used_in:
+  - s1
+  - s2

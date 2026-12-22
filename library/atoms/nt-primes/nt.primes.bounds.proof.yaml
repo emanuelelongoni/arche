@@ -1,0 +1,53 @@
+id: nt.primes.bounds.proof
+kind: proof
+cluster: nt-primes
+status: draft
+title: Reading the bounds from the proofs
+gist: The new prime divides a known number, so it is at most that number.
+body: |-
+  *The idea*
+
+  A proof that finds a new prime as a divisor of some number also bounds this prime by that number. A proof that counts bounds the number of primes directly.
+
+  *The argument*
+
+  *Step 1.* For every $n\ge1$ there is a prime $p$ with $n<p\le n!+1$. Let $p$ be a prime divisor of $n!+1\ge2$ [[nt.primes.prime-divisor]]. Then $p\le n!+1$. If $p\le n$, then $p$ would be one of the factors of $n!$. It would divide $n!$ and $n!+1$, and so it would divide $1$. Hence $p>n$.
+
+  *Step 2.* For every $k\ge1$, $p_k\le2^{2^{k-1}}$. We use induction, and assume the bound for all indices up to $k$. For $k=1$ it reads $2\le2$. The number $M=p_1p_2\cdots p_k+1$ has a prime divisor $q$, which is none of $p_1,\ldots,p_k$, since otherwise it would divide $1$. These are the $k$ smallest primes, so $q\ge p_{k+1}$. The exponents add up to $1+2+4+\cdots+2^{k-1}=2^k-1$. Therefore
+  $$p_{k+1}\le q\le M\le2^{2^k-1}+1\le2^{2^k}.$$
+
+  *Step 3.* For every $N\ge1$, $N\le4^{\pi(N)}$, and $p_k\le4^k$ for every $k\ge1$. The first inequality is the second step of [[nt.primes.infinite.proof-squares-times-squarefree]], which counts the integers up to $N$ as squares times products of distinct primes and does not suppose that the primes are finite in number. For $N=p_k$ there are exactly $k$ primes up to $N$, which gives $p_k\le4^k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.bounds
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Find a prime divisor of $n!+1$ and of the product plus one.
+- atom: nt.primes.infinite.proof-squares-times-squarefree
+  capability: apply
+  reason: Take over the count of all numbers up to $N$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $n\ge1$ there is a prime $p$ with $n<p\le n!+1$.
+  title: A prime between n and its factorial plus one
+- id: s2
+  output: For every $k\ge1$, $p_k\le2^{2^{k-1}}$.
+  title: Bound the k-th prime by a product
+- id: s3
+  output: For every $N\ge1$, $N\le4^{\pi(N)}$, and $p_k\le4^k$ for every $k\ge1$.
+  title: Bound the number of primes from below
+hypotheses:
+- hypothesis: $n\ge1$, in part (a).
+  used_in:
+  - s1
+- hypothesis: The primes are listed in increasing order and none is left out.
+  used_in:
+  - s2

@@ -1,0 +1,78 @@
+id: nt.modular.wolstenholme.proof-one-polynomial-at-two-points
+kind: proof
+cluster: nt-modular
+status: draft
+title: One polynomial at p and at minus p
+gist: The numerator and the denominator of the binomial coefficient are two values of the same polynomial.
+body: |-
+  *The idea*
+
+  Let $f$ be the product of the factors $X-a$ for $a=1,\ldots,p-1$. Then $f(p)$ is the product of the numbers $p-a$ and $f(-p)$ is the product of the numbers $p+a$. So the question is why $f(p)$ and $f(-p)$ are so close to each other. The reason is that both are very close to $f(0)$.
+
+  *The argument*
+
+  Write $f=(X-1)(X-2)\cdots(X-(p-1))=X^{p-1}+c_{p-2}X^{p-2}+\cdots+c_1X+c_0$ with integers $c_i$.
+
+  *Step 1.* We have $f(p)=(p-1)!=c_0$ and $f(-p)=\binom{2p-1}{p-1}(p-1)!$. The factors of $f(p)$ are $p-1,p-2,\ldots,1$. The number $p-1$ is even, so changing the sign of all factors changes nothing. Hence $c_0=f(0)=(p-1)!$, and
+  $$f(-p)=(p+1)(p+2)\cdots(2p-1)=\frac{(2p-1)!}{p!}=\binom{2p-1}{p-1}(p-1)!.$$
+
+  *Step 2.* The coefficient $c_1$ is divisible by $p^2$. By the first step $f(p)-c_0=0$. This says
+  $$c_1p+c_2p^2+c_3p^3+\cdots+p^{p-1}=0.$$
+  All terms after the second are divisible by $p^3$, because $p-1\ge3$. Since $1\le2\le p-2$, the coefficient $c_2$ is divisible by $p$ [[nt.modular.linear-factors]], so the second term is divisible by $p^3$ as well. Hence $p^3$ divides $c_1p$.
+
+  *Step 3.* The numbers $f(-p)$ and $c_0$ are congruent modulo $p^3$. Their difference is $-c_1p+c_2p^2-c_3p^3+\cdots+p^{p-1}$. By the second step $p^3$ divides $c_1p$ and $c_2p^2$, and it divides all the later terms.
+
+  *Step 4.* It follows that $\binom{2p-1}{p-1}\equiv1\pmod{p^3}$. By the first and the third step, $p^3$ divides
+  $$\Bigl(\binom{2p-1}{p-1}-1\Bigr)(p-1)!.$$
+  The prime $p$ does not divide $(p-1)!$, so $p^3$ divides the first factor. $\blacksquare$
+
+  *Remarks*
+
+  The hypothesis $p\ge5$ is needed so that $c_2$ is one of the coefficients divisible by $p$. For $p=3$ the polynomial is $X^2-3X+2$, and $c_2=1$ is its leading coefficient.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.modular.wolstenholme
+requires:
+- atom: nt.modular.linear-factors
+  capability: apply
+  reason: Know that the inner coefficients of the polynomial are divisible by $p$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $f(p)=(p-1)!=c_0$ and $f(-p)=\binom{2p-1}{p-1}(p-1)!$.
+  title: Two values of the polynomial
+- id: s2
+  output: The coefficient $c_1$ is divisible by $p^2$.
+  title: The linear coefficient is divisible by the square of p
+  after:
+  - s1
+- id: s3
+  output: The numbers $f(-p)$ and $c_0$ are congruent modulo $p^3$.
+  title: The two values agree modulo the cube of p
+  after:
+  - s1
+  - s2
+- id: s4
+  output: It follows that $\binom{2p-1}{p-1}\equiv1\pmod{p^3}$.
+  title: Cancel the factorial
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s2
+  - s4
+- hypothesis: $p\ge5$.
+  used_in:
+  - s1
+  - s2
+  - s3

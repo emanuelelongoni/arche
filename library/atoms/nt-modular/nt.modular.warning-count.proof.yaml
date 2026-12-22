@@ -1,0 +1,77 @@
+id: nt.modular.warning-count.proof
+kind: proof
+cluster: nt-modular
+status: draft
+title: Adding up an indicator polynomial
+gist: One polynomial is 1 at the common zeros and 0 elsewhere, and its degree is too small for its values to have
+  a nonzero sum.
+body: |-
+  *The idea*
+
+  Build a polynomial $P$ whose value is $1$ at the common zeros and $0$ at all other points. The sum of all its values is the number of zeros, seen in $F$. The same sum can be computed for each monomial of $P$. Because the degree is small, each of these sums is $0$.
+
+  *The argument*
+
+  Let $q$ be the number of elements of $F$, and let $N$ be the number of common zeros. Put
+  $$P=(1-f_1^{q-1})(1-f_2^{q-1})\cdots(1-f_r^{q-1}).$$
+
+  *Step 1.* The value $P(x)$ is $1$ if $x$ is a common zero, and $0$ for every other $x\in F^n$. If all $f_i(x)$ are $0$, every factor is $1$. If $f_i(x)\ne0$ for some $i$, then $f_i(x)^{q-1}=1$ [[fld.finite.quoted-power-identity]], and the $i$-th factor is $0$.
+
+  *Step 2.* The degree of $P$ is smaller than $n(q-1)$. It is at most $(q-1)(\deg f_1+\cdots+\deg f_r)$, and the sum of the degrees is smaller than $n$.
+
+  *Step 3.* If a monomial $X_1^{k_1}\cdots X_n^{k_n}$ has degree smaller than $n(q-1)$, then the sum of its values over all $x\in F^n$ is $0$. Some exponent satisfies $k_i<q-1$, since otherwise the degree would be at least $n(q-1)$. The sum is a product:
+  $$\sum_{x\in F^n}x_1^{k_1}\cdots x_n^{k_n}=\prod_{j=1}^n\ \sum_{y\in F}y^{k_j}.$$
+  The factor with $j=i$ is $0$ [[nt.modular.power-sum]].
+
+  *Step 4.* The number $N$ is divisible by $p$. By the first step, the sum of $P(x)$ over all $x\in F^n$ is $N\cdot1$ in $F$. The polynomial $P$ is a combination of monomials of degree smaller than $n(q-1)$, by the second step. So the sum is $0$, by the third step. Now $N\cdot1=0$ in a field of characteristic $p$ means that $p$ divides $N$. $\blacksquare$
+
+  *Remarks*
+
+  The case $r=0$ is included. Then $P=1$, all points are common zeros, and the number $q^n$ is divisible by $p$ because $n>0$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.modular.warning-count
+requires:
+- atom: nt.modular.power-sum
+  capability: apply
+  reason: Show that the sum over one variable with a small exponent is $0$.
+- atom: fld.finite.quoted-power-identity
+  capability: apply
+  reason: Know that $y^{q-1}=1$ for every $y\ne0$ in $F$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The value $P(x)$ is $1$ if $x$ is a common zero, and $0$ for every other $x\in F^n$.
+  title: A polynomial that recognises the zeros
+- id: s2
+  output: The degree of $P$ is smaller than $n(q-1)$.
+  title: The degree of this polynomial
+- id: s3
+  output: If a monomial $X_1^{k_1}\cdots X_n^{k_n}$ has degree smaller than $n(q-1)$, then the sum of its values
+    over all $x\in F^n$ is $0$.
+  title: Monomials of small degree have sum zero
+- id: s4
+  output: The number $N$ is divisible by $p$.
+  title: Two values of one sum
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $F$ is a finite field of characteristic $p$.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: $\deg f_1+\cdots+\deg f_r<n$.
+  used_in:
+  - s2
+  - s3

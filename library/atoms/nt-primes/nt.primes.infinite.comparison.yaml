@@ -1,0 +1,56 @@
+id: nt.primes.infinite.comparison
+kind: comparison
+cluster: nt-primes
+status: draft
+title: Seven proofs that the primes do not end
+gist: The proofs agree on the conclusion and differ in what they tell about the primes they find.
+body: |-
+  *Proofs that produce a new prime*
+
+  A product plus one [[nt.primes.infinite.proof-product-plus-one]] uses only that neighbouring integers have no common factor. It turns any finite list into a new prime, and it gives a bound for the next prime, though a very large one. With a different number in place of the product it finds primes with the remainder $3$ modulo $4$ [[nt.primes.mod-four]]. It says nothing about how many primes there are up to $N$ beyond what follows from this bound.
+
+  The Fermat numbers [[nt.primes.infinite.proof-fermat-numbers]] supply one prime for each index, without a list to begin with. The method is to find infinitely many numbers without common factors. It needs a special sequence for which this can be proved.
+
+  A number times its successor [[nt.primes.infinite.proof-n-times-n-plus-one]] is the shortest in its means. It needs no list and no formula for a product. It gives explicit numbers with at least $r$ prime divisors, and these numbers grow very fast.
+
+  The order of two [[nt.primes.infinite.proof-order-of-two]] uses a group. In return it tells something about the new prime $q$, namely that it leaves the remainder $1$ on division by $p$. This is the idea behind the theorem that such primes are infinitely many for every divisor [[nt.primes.one-mod-n]].
+
+  *A proof in another language*
+
+  The topology on the integers [[nt.primes.infinite.proof-topology-on-the-integers]] gives no bound and no new prime. Its finite intersection of open sets hides the product of the primes, so its arithmetic is that of the first proof. What it adds is a point of view: divisibility by $d$ can be read as closeness, and progressions as neighbourhoods.
+
+  *Proofs that count*
+
+  A square times distinct primes [[nt.primes.infinite.proof-squares-times-squarefree]] never looks for a prime. It shows that few primes could not produce enough integers. Its bound is much better than that of the first proof: at least $\frac12\log_2N$ primes up to $N$. The same count, applied to a part of the primes, shows that the sum of their reciprocals diverges [[nt.primes.reciprocals.proof-small-prime-factors]].
+
+  The harmonic series [[nt.primes.infinite.proof-harmonic-series]] also compares all integers with all primes, now by the size of a sum. It needs inequalities between real numbers, and it leads furthest. Its product over the primes also proves that the sum of their reciprocals diverges, with an explicit lower bound [[nt.primes.reciprocals.proof-euler-product]]. This product is where analysis enters questions about primes.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.primes.infinite.proof-product-plus-one
+- nt.primes.infinite.proof-fermat-numbers
+- nt.primes.infinite.proof-n-times-n-plus-one
+- nt.primes.infinite.proof-order-of-two
+- nt.primes.infinite.proof-topology-on-the-integers
+- nt.primes.infinite.proof-squares-times-squarefree
+- nt.primes.infinite.proof-harmonic-series
+requires:
+- atom: nt.primes.infinite
+  capability: read
+  reason: Know the statement that all seven proofs establish.
+relations:
+- relation: illuminates
+  target: nt.primes.bounds
+  reason: It says which proof each of the bounds comes from.
+- relation: illuminates
+  target: nt.primes.mod-four
+  reason: It shows the first proof adapted to a remainder.
+parts:
+- id: proofs-that-produce-a-new-prime
+  title: Proofs that produce a new prime
+- id: a-proof-in-another-language
+  title: A proof in another language
+- id: proofs-that-count
+  title: Proofs that count

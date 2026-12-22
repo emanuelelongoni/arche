@@ -1,0 +1,58 @@
+id: nt.primes.mod-four.proof
+kind: proof
+cluster: nt-primes
+status: draft
+title: Four times a product minus one
+gist: The new number has remainder three, so at least one of its prime divisors has it too.
+body: |-
+  *The idea*
+
+  Products of numbers that are $1$ modulo $4$ are again $1$ modulo $4$. So a number that is $3$ modulo $4$ must have a prime divisor that is $3$ modulo $4$. We construct such a number next to a multiple of the listed primes.
+
+  *The argument*
+
+  Let $p_1,\ldots,p_k$ be primes that are $3$ modulo $4$, with $k\ge0$. Put $N=4p_1\cdots p_k-1$. For $k=0$ this is $N=3$.
+
+  *Step 1.* The number $N$ has a prime divisor $q\equiv3\pmod4$. We have $N\ge3$ and $N\equiv3\pmod4$. Write $N$ as a product of primes [[grp.series.arithmetic-from-jordan-holder]]. Since $N$ is odd, each of them is $1$ or $3$ modulo $4$. If all of them were $1$, their product $N$ would be $1$ modulo $4$. So at least one is $3$.
+
+  *Step 2.* The prime $q$ is not in the list. If $q=p_i$, then $q$ divides $4p_1\cdots p_k$ and $N$, and so their difference $1$. This is impossible. So every finite list of primes with remainder $3$ can be extended by another one, and there are infinitely many. $\blacksquare$
+
+  *Remarks*
+
+  The argument does not carry over to the remainder $1$. A number that is $1$ modulo $4$ can be a product of primes that are all $3$ modulo $4$, for example $21=3\cdot7$. For that remainder another number is needed [[nt.primes.one-mod-four]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.mod-four
+requires:
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Write the new number as a product of primes.
+relations:
+- relation: same-idea-as
+  target: nt.primes.infinite.proof-product-plus-one
+  reason: A number next to a common multiple of the listed primes has only new prime divisors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number $N$ has a prime divisor $q\equiv3\pmod4$.
+  title: The new number has a prime divisor of the right kind
+- id: s2
+  output: The prime $q$ is not in the list.
+  title: This prime is not in the list
+  after:
+  - s1
+hypotheses:
+- hypothesis: The list is finite.
+  used_in:
+  - s1
+- hypothesis: The members of the list are $\equiv3\pmod4$.
+  used_in: []
+  note: They are only needed as integers greater than $1$. The condition serves to say which primes are being listed.

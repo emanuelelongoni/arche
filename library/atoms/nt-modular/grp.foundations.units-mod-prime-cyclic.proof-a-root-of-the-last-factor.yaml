@@ -1,0 +1,73 @@
+id: grp.foundations.units-mod-prime-cyclic.proof-a-root-of-the-last-factor
+kind: proof
+cluster: nt-modular
+status: draft
+title: A class missed by all smaller orders
+gist: Take the last cyclotomic factor out of X to the p-1 minus 1, and what is left is too short to contain all
+  classes.
+body: |-
+  *The idea*
+
+  The classes whose order is a proper divisor of $p-1$ should not fill the whole group. All of them are roots of one polynomial, and its degree is smaller than $p-1$. So some class escapes, and it must have the full order.
+
+  *The argument*
+
+  Let $n=p-1$. For $d\ge1$ let $\Phi_d$ be the $d$-th cyclotomic polynomial [[ring.witt.cyclotomic]]. It is monic with integer coefficients [[ring.witt.integral]] and has degree at least $1$. For every $m\ge1$ the product of the $\Phi_d$ over all $d$ dividing $m$ is $X^m-1$ [[ring.witt.product]]. Let $H$ be the product of the $\Phi_d$ over all divisors $d$ of $n$ with $d<n$, so that $X^n-1=\Phi_n\cdot H$.
+
+  *Step 1.* For every proper divisor $m$ of $n$, the polynomial $X^m-1$ divides $H$ in $\mathbb Z[X]$. The divisors of $m$ are divisors of $n$ and smaller than $n$. So the factors $\Phi_d$ of $X^m-1$ are among the factors of $H$.
+
+  *Step 2.* There is a nonzero class $g$ modulo $p$ with $H(g)\ne0$. The polynomial $H$ is monic, and its degree is $n-\deg\Phi_n<n$. By [[grp.foundations.root-bound-mod-p]] it has fewer than $n=p-1$ roots modulo $p$, and there are $p-1$ nonzero classes.
+
+  *Step 3.* The class $g$ has order $n$ and generates the group of units. Its order $m$ divides $n$ [[grp.foundations.order-divides-group-order]]. If $m<n$, then $g$ would be a root of $X^m-1$, which divides $H$ by the first step. Then $H(g)=0$, against the choice of $g$. So $m=n$, and the $n$ powers of $g$ are all the units. $\blacksquare$
+
+  *Remarks*
+
+  The $n$ nonzero classes are all the roots of $X^n-1=\Phi_nH$, and none of them is a repeated root. So each class is a root of exactly one of the two factors, and the primitive roots modulo $p$ are the roots of $\Phi_n$. They are the solutions of one explicit equation. For $p=7$ it is $\Phi_6=X^2-X+1$, with the roots $3$ and $5$ modulo $7$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: grp.foundations.units-mod-prime-cyclic
+requires:
+- atom: ring.witt.product
+  capability: apply
+  reason: Factor $X^m-1$ into cyclotomic polynomials.
+- atom: ring.witt.integral
+  capability: apply
+  reason: Reduce the cyclotomic polynomials modulo $p$.
+- atom: grp.foundations.root-bound-mod-p
+  capability: apply
+  reason: Bound the number of roots of the remaining factor.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Know that the order of a class divides $p-1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every proper divisor $m$ of $n$, the polynomial $X^m-1$ divides $H$ in $\mathbb Z[X]$.
+  title: One polynomial for all smaller orders
+- id: s2
+  output: There is a nonzero class $g$ modulo $p$ with $H(g)\ne0$.
+  title: A class outside its roots
+- id: s3
+  output: The class $g$ has order $n$ and generates the group of units.
+  title: This class is a generator
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.polynomial-root-bound
+  citation: The remaining factor has degree smaller than the number of classes.
+  span:
+  - s2

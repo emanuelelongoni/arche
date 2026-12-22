@@ -1,0 +1,43 @@
+id: nt.modular.eg-wolstenholme
+kind: example
+cluster: nt-modular
+status: draft
+title: The primes five and seven
+gist: The coefficients of two products, and what their divisibility says about binomial coefficients and harmonic
+  sums.
+body: |-
+  *The prime five*
+
+  The product is
+  $$(X-1)(X-2)(X-3)(X-4)=X^4-10X^3+35X^2-50X+24.$$
+  The inner coefficients $10$, $35$ and $50$ are divisible by $5$, and $24\equiv-1\pmod5$. The linear coefficient $50$ is even divisible by $25$. Accordingly
+  $$1+\frac12+\frac13+\frac14=\frac{50}{24}=\frac{25}{12},$$
+  and the binomial coefficient is $\binom94=126=1+5^3$.
+
+  *The prime seven*
+
+  The product of the six factors is
+  $$X^6-21X^5+175X^4-735X^3+1624X^2-1764X+720.$$
+  All inner coefficients are divisible by $7$, and $720=7\cdot103-1$. The linear coefficient is $1764=49\cdot36$. The harmonic sum is $1+\frac12+\cdots+\frac16=\frac{49}{20}$, and $\binom{13}6=1716=1+5\cdot7^3$.
+
+  *The prime three*
+
+  Here the product is $X^2-3X+2$. The linear coefficient is divisible by $3$ but not by $9$. The sum is $1+\frac12=\frac32$, and $\binom52=10=1+3^2$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.modular.linear-factors
+  capability: apply
+  reason: Check which coefficients are divisible by $p$.
+- atom: nt.modular.wolstenholme
+  capability: recognise
+  reason: See the congruence modulo the cube in numbers.
+parts:
+- id: the-prime-five
+  title: The prime five
+- id: the-prime-seven
+  title: The prime seven
+- id: the-prime-three
+  title: The prime three

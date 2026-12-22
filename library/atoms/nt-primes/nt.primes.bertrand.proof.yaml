@@ -1,0 +1,83 @@
+id: nt.primes.bertrand.proof
+kind: proof
+cluster: nt-primes
+status: draft
+title: The middle binomial coefficient would be too small
+gist: Without a prime between n and 2n, the known bounds on the prime factors contradict the size of the binomial
+  coefficient.
+body: |-
+  *The idea*
+
+  The number $\binom{2n}n$ is nearly as large as $4^n$. Its prime divisors are at most $2n$. If none of them were greater than $n$, all would be at most $\frac23n$, and only the small ones could occur more than once. Such primes cannot build a number of this size when $n$ is large. For small $n$ a short list of primes is enough.
+
+  *The argument*
+
+  *Step 1.* The statement holds for every $n$ with $1\le n<512$. Each of the primes
+  $$2,\ 3,\ 5,\ 7,\ 13,\ 23,\ 43,\ 83,\ 163,\ 317,\ 631$$
+  is at most twice the one before it. Let $p$ be the first of them with $p>n$. If $p=2$, then $n=1$ and $p\le2n$. Otherwise the prime $q$ before it satisfies $q\le n$, and $p\le2q\le2n$.
+
+  From now on let $n\ge512$, and suppose that there is no prime $p$ with $n<p\le2n$.
+
+  *Step 2.* Under this supposition $\binom{2n}n\le(2n)^{\sqrt{2n}}\cdot4^{2n/3}$. Every prime divisor $p$ of $\binom{2n}n$ divides $(2n)!$, so $p\le2n$. By the supposition $p\le n$, and by part (d) of [[nt.primes.central-binomial]] $p\le\frac23n$. The number $\binom{2n}n$ is the product of the powers $p^e$ of its prime divisors. For $p\le\sqrt{2n}$ we use $p^e\le2n$ from part (b). There are at most $\sqrt{2n}$ such primes, so they contribute at most $(2n)^{\sqrt{2n}}$. For $\sqrt{2n}<p\le\frac23n$ we use $e\le1$ from part (c). These primes contribute at most the product of all primes up to $\frac23n$, which is at most $4^{2n/3}$ by [[nt.primes.chebyshev-upper]].
+
+  *Step 3.* With $y=\sqrt{2n}$ we have $y\ge32$ and $\frac{y^2}3\le2(1+y)\log_2y$. By part (a) of [[nt.primes.central-binomial]] and the second step,
+  $$4^n\le2n\binom{2n}n\le(2n)^{1+\sqrt{2n}}\cdot4^{2n/3},\qquad\text{so}\qquad4^{n/3}\le(2n)^{1+\sqrt{2n}}.$$
+  Taking logarithms to base $2$ gives $\frac{2n}3\le(1+\sqrt{2n})\log_2(2n)$. Here $2n=y^2$ and $\log_2(2n)=2\log_2y$. From $n\ge512$ we get $y^2\ge1024$.
+
+  *Step 4.* For every real $y\ge32$, $\;\log_2y\le\frac{5y}{32}$. Write $y=32u$ with $u\ge1$. Then $\log_2y=5+\log_2u$. By [[ana.ineq.exponential-tangent]] with $x=\ln u$ we have $\ln u\le u-1$. Since $e<4$, we have $\ln2>\frac12$. Hence $\log_2u=\frac{\ln u}{\ln2}\le2(u-1)\le5(u-1)$, and $\log_2y\le5u=\frac{5y}{32}$.
+
+  *Step 5.* The supposition is false for $n\ge512$. The third and fourth steps give $\frac{y^2}3\le2(1+y)\cdot\frac{5y}{32}=\frac{5}{16}y(1+y)$. Dividing by $y>0$ and multiplying by $48$ gives $16y\le15+15y$, so $y\le15$. This contradicts $y\ge32$. So there is a prime $p$ with $n<p\le2n$, and with the first step the statement holds for every $n\ge1$. $\blacksquare$
+
+  *Remarks*
+
+  The bound $512$ comes from the estimates and has no deeper meaning. It is chosen so that $2n=1024$ has a convenient square root and a convenient logarithm.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.bertrand
+requires:
+- atom: nt.primes.central-binomial
+  capability: apply
+  reason: Bound the coefficient from below and each of its prime powers from above.
+- atom: nt.primes.chebyshev-upper
+  capability: apply
+  reason: Bound the product of the primes up to $\frac23n$.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Bound a logarithm by a linear function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The statement holds for every $n$ with $1\le n<512$.
+  title: Small numbers
+- id: s2
+  output: Under this supposition $\binom{2n}n\le(2n)^{\sqrt{2n}}\cdot4^{2n/3}$.
+  title: Bound the binomial coefficient
+- id: s3
+  output: With $y=\sqrt{2n}$ we have $y\ge32$ and $\frac{y^2}3\le2(1+y)\log_2y$.
+  title: Take logarithms
+  after:
+  - s2
+- id: s4
+  output: For every real $y\ge32$, $\;\log_2y\le\frac{5y}{32}$.
+  title: Bound the logarithm
+- id: s5
+  output: The supposition is false for $n\ge512$.
+  title: Reach a contradiction
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1
+- hypothesis: It is supposed that there is no prime $p$ with $n<p\le2n$.
+  used_in:
+  - s2

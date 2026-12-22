@@ -1,0 +1,51 @@
+id: nt.modular.egz-prime.proof-two-equations
+kind: proof
+cluster: nt-modular
+status: draft
+title: Two equations in 2p-1 unknowns
+gist: One equation controls how many terms are selected, and the other controls their sum.
+body: |-
+  *The idea*
+
+  Over $\mathbb Z/p$ the power $x^{p-1}$ is $1$ for $x\ne0$ and $0$ for $x=0$. So it says whether a position is selected. The number of selected positions and the sum of the selected terms become two polynomials of degree $p-1$, and there are enough variables for a common zero.
+
+  *The argument*
+
+  *Step 1.* There is a nonzero $x\in(\mathbb Z/p)^{2p-1}$ with $\sum_ix_i^{p-1}=0$ and $\sum_ia_ix_i^{p-1}=0$. The polynomials $\sum_iX_i^{p-1}$ and $\sum_ia_iX_i^{p-1}$ have no constant term, since $p-1\ge1$. The sum of their degrees is at most $2(p-1)$, which is smaller than the number $2p-1$ of variables. So [[nt.modular.chevalley-warning]] applies.
+
+  *Step 2.* The set $I$ of all $i$ with $x_i\ne0$ has $p$ elements, and $\sum_{i\in I}a_i$ is divisible by $p$. By [[grp.cosets.fermat-euler]], $x_i^{p-1}=1$ for $i\in I$, and $x_i^{p-1}=0$ for the other $i$. So the first equation says that the number of elements of $I$ is divisible by $p$. This number is at least $1$, because $x\ne0$, and at most $2p-1$. The only multiple of $p$ in this range is $p$. The second equation says that $\sum_{i\in I}a_i$ is $0$ modulo $p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.modular.egz-prime
+requires:
+- atom: nt.modular.chevalley-warning
+  capability: apply
+  reason: Find a common zero of two polynomials.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Turn $x^{p-1}$ into a sign for $x\ne0$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a nonzero $x\in(\mathbb Z/p)^{2p-1}$ with $\sum_ix_i^{p-1}=0$ and $\sum_ia_ix_i^{p-1}=0$.
+  title: A common zero
+- id: s2
+  output: The set $I$ of all $i$ with $x_i\ne0$ has $p$ elements, and $\sum_{i\in I}a_i$ is divisible by $p$.
+  title: Read off the selection
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s1
+  - s2
+- hypothesis: There are $2p-1$ integers.
+  used_in:
+  - s1
+  - s2

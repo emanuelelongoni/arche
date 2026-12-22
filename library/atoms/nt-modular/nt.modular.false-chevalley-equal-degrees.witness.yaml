@@ -1,0 +1,38 @@
+id: nt.modular.false-chevalley-equal-degrees.witness
+kind: witness
+cluster: nt-modular
+status: draft
+title: A sum of two squares modulo three
+gist: One quadratic equation in two variables can have the obvious solution only.
+body: |-
+  *The counterexample*
+
+  Take $F=\mathbb Z/3$, $n=2$ and the single polynomial $f=X^2+Y^2$. It has no constant term, and its degree is $2=n$.
+
+  *The check*
+
+  The squares in $\mathbb Z/3$ are $0^2=0$, $1^2=1$ and $2^2=1$. So $x^2+y^2$ is $0$, $1$ or $2$, according to whether none, one or two of $x$ and $y$ are nonzero. It is $0$ only for $x=y=0$.
+
+  *What is true*
+
+  One more variable is enough. The polynomial $X^2+Y^2+Z^2$ has degree $2<3$, so it has a zero other than $0$ [[nt.modular.chevalley-warning]]. One such zero is $(1,1,1)$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.modular.false-chevalley-equal-degrees
+requires:
+- atom: nt.modular.chevalley-warning
+  capability: apply
+  reason: Say how many variables are enough.
+relations:
+- relation: contrasts-with
+  target: nt.modular.chevalley-warning
+  reason: There the sum of the degrees is smaller than the number of variables.
+parts:
+- id: the-counterexample
+  title: The counterexample
+- id: the-check
+  title: The check
+- id: what-is-true
+  title: What is true

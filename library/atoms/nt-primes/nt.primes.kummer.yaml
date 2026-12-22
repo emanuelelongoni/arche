@@ -1,0 +1,24 @@
+id: nt.primes.kummer
+kind: statement
+cluster: nt-primes
+status: draft
+title: Carries count the power of a prime in a binomial coefficient
+gist: Adding two numbers by hand in base p shows how often p divides their binomial coefficient.
+body: |-
+  Let $p$ be a prime and let $m,n\ge0$ be integers. Write $m$ and $n$ in base $p$ and add them digit by digit from the last position. A *carry* occurs at a position if the two digits there, together with a carry from the position before, add up to $p$ or more. Then
+  $$v_p\binom{m+n}m$$
+  is the number of carries.
+
+  If $m=0$ or $n=0$, the binomial coefficient is $1$, and there are no carries.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.legendre
+  capability: read
+  reason: Use the notation $v_p$ for the exponent of $p$.
+relations:
+- relation: generalises
+  target: x.grp.sylow.sylow-in-concrete-groups.18
+  reason: Part (b) of that problem is the case of two positive summands.

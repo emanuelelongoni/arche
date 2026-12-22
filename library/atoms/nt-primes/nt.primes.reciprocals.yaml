@@ -1,0 +1,24 @@
+id: nt.primes.reciprocals
+kind: statement
+cluster: nt-primes
+status: draft
+title: The sum of the reciprocals of the primes diverges
+gist: The primes are not only infinite in number but frequent enough for their reciprocals to add up beyond every
+  bound.
+body: |-
+  For every real number $C$ there is a finite set $S$ of primes with
+  $$\sum_{p\in S}\frac1p>C.$$
+
+  By comparison, the reciprocals of the squares $1,4,9,\ldots$ have a bounded sum. In this sense there are more primes than squares.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.prime-divisor
+  capability: read
+  reason: Know what a prime number is.
+relations:
+- relation: generalises
+  target: nt.primes.infinite
+  reason: A finite set of primes would have a finite sum of reciprocals.

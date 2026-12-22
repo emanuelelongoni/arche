@@ -1,0 +1,65 @@
+id: nt.primes.kummer.proof-one-position-at-a-time
+kind: proof
+cluster: nt-primes
+status: draft
+title: One term of Legendre's formula for each position
+gist: The i-th term of the difference of three sums is one if there is a carry at that place, and zero otherwise.
+body: |-
+  *The idea*
+
+  Legendre's formula has one term for each power $p^i$. The binomial coefficient compares three factorials, and so for each $i$ it compares three quotients. This comparison asks whether the last $i$ digits of $m$ and $n$ together reach $p^i$, which is the question whether something is carried out of them.
+
+  *The argument*
+
+  For $i\ge0$ let $r_i$ and $t_i$ be the remainders of $m$ and $n$ on division by $p^i$. They are the numbers formed by the last $i$ digits. Number the positions $1,2,3,\ldots$ from the last digit on. Let $c_i=1$ if there is a carry at position $i$, and $c_i=0$ if not. Put $c_0=0$.
+
+  *Step 1.* For every $i\ge0$, $c_i=1$ if and only if $r_i+t_i\ge p^i$. We use induction on $i$. For $i=0$ we have $r_0+t_0=0<1$ and $c_0=0$. Let $i\ge1$, and let $a$ and $b$ be the digits of $m$ and $n$ at position $i$. Since $r_{i-1}+t_{i-1}<2p^{i-1}$, the statement for $i-1$ says that $r_{i-1}+t_{i-1}=c_{i-1}p^{i-1}+u$ with $0\le u<p^{i-1}$. Therefore
+  $$r_i+t_i=(a+b)p^{i-1}+r_{i-1}+t_{i-1}=(a+b+c_{i-1})p^{i-1}+u.$$
+  As $0\le u<p^{i-1}$, this is at least $p^i$ if and only if $a+b+c_{i-1}\ge p$. That is the condition for a carry at position $i$.
+
+  *Step 2.* For every $i\ge1$, $\;\bigl\lfloor\frac{m+n}{p^i}\bigr\rfloor-\bigl\lfloor\frac m{p^i}\bigr\rfloor-\bigl\lfloor\frac n{p^i}\bigr\rfloor=c_i$. Subtracting the multiples of $p^i$ in $m$ and $n$ leaves $\lfloor(r_i+t_i)/p^i\rfloor$ on the left side. Since $0\le r_i+t_i<2p^i$, this is $1$ if $r_i+t_i\ge p^i$ and $0$ otherwise. By the first step it is $c_i$.
+
+  *Step 3.* The exponent of $p$ in $\binom{m+n}m$ is $\sum_{i\ge1}c_i$, the number of carries. From $(m+n)!=\binom{m+n}m\,m!\,n!$ we get
+  $$v_p\binom{m+n}m=v_p\bigl((m+n)!\bigr)-v_p(m!)-v_p(n!).$$
+  By part (a) of [[nt.primes.legendre]] the right side is the sum over $i\ge1$ of the differences in the second step. Only finitely many of them are not $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.kummer
+requires:
+- atom: nt.primes.legendre
+  capability: apply
+  reason: Write the exponents of $p$ in three factorials as sums of quotients.
+relations:
+- relation: contrasts-with
+  target: x.grp.sylow.sylow-in-concrete-groups.18.solution
+  reason: That proof compares sums of digits, while this one matches each carry with one power of $p$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $i\ge0$, $c_i=1$ if and only if $r_i+t_i\ge p^i$.
+  title: Describe a carry by remainders
+- id: s2
+  output: For every $i\ge1$, $\;\bigl\lfloor\frac{m+n}{p^i}\bigr\rfloor-\bigl\lfloor\frac m{p^i}\bigr\rfloor-\bigl\lfloor\frac
+    n{p^i}\bigr\rfloor=c_i$.
+  title: One position gives one or zero
+  after:
+  - s1
+- id: s3
+  output: The exponent of $p$ in $\binom{m+n}m$ is $\sum_{i\ge1}c_i$, the number of carries.
+  title: Add up the positions
+  after:
+  - s2
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s3
+  note: The first two steps hold for every base $p\ge2$.
+- hypothesis: $m,n\ge0$.
+  used_in:
+  - s1

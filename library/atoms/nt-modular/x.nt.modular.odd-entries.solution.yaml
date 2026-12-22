@@ -1,0 +1,59 @@
+id: x.nt.modular.odd-entries.solution
+kind: solution
+cluster: nt-modular
+status: draft
+title: Choosing the lower number digit by digit
+gist: Each digit of the lower number can be chosen freely up to the same digit of the upper number.
+body: |-
+  *The answer*
+
+  (a) $(m_0+1)(m_1+1)\cdots(m_k+1)$. (b) $8$. (c) Exactly for $m=2^k-1$ with $k\ge0$.
+
+  *The argument*
+
+  *Step 1.* Exactly $(m_0+1)(m_1+1)\cdots(m_k+1)$ of the numbers $\binom mn$ with $0\le n\le m$ are not divisible by $p$. By [[nt.modular.lucas]] this happens if and only if every digit $n_i$ of $n$ satisfies $n_i\le m_i$. So there are $m_i+1$ choices for the digit $n_i$, independently of the others. Every number $n$ built in this way satisfies $n\le m$, so it does occur in the row.
+
+  *Step 2.* Row $100$ contains $8$ odd numbers. In base $2$ we have $100=64+32+4$, so three digits are $1$ and the others are $0$. The product is $2^3$.
+
+  *Step 3.* All numbers in row $m$ are odd if and only if $m=2^k-1$ for some $k\ge0$. If $m=2^k-1$, then $m$ has $k$ binary digits, all equal to $1$. The first step gives $2^k=m+1$ odd numbers, which is the whole row. If $m$ is not of this form, then $m\ge1$, and some binary digit $m_i$ below the leading one is $0$. The number $n=2^i$ is then smaller than $m$, its digit $n_i=1$ is larger than $m_i$, and $\binom mn$ is even. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.modular.odd-entries
+requires:
+- atom: nt.modular.lucas
+  capability: apply
+  reason: Use part (c), the condition on the digits.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Exactly $(m_0+1)(m_1+1)\cdots(m_k+1)$ of the numbers $\binom mn$ with $0\le n\le m$ are not divisible
+    by $p$.
+  title: Count the digits that are allowed
+- id: s2
+  output: Row $100$ contains $8$ odd numbers.
+  title: Row one hundred
+  after:
+  - s1
+- id: s3
+  output: All numbers in row $m$ are odd if and only if $m=2^k-1$ for some $k\ge0$.
+  title: Rows without an even number
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s1
+- hypothesis: $0\le m_i<p$ are the digits of $m$.
+  used_in:
+  - s1
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: The digits of $n$ are chosen one after another.
+  span:
+  - s1

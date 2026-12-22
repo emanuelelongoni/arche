@@ -1,0 +1,64 @@
+id: nt.primes.infinite.proof-squares-times-squarefree
+kind: proof
+cluster: nt-primes
+status: draft
+title: Counting numbers as a square times distinct primes
+gist: With k primes there are too few ways to write all the numbers up to N.
+body: |-
+  *The idea*
+
+  Write each number up to $N$ as a square times a product of distinct primes. There are at most $\sqrt N$ squares to choose from. If there are only $k$ primes, there are at most $2^k$ products of distinct primes. For large $N$ this does not give $N$ numbers.
+
+  *The argument*
+
+  Let $N\ge1$ be an integer, and let $k$ be the number of primes $p\le N$.
+
+  *Step 1.* Every integer $n$ with $1\le n\le N$ is a product $n=m^2s$, where $m\ge1$ and $s$ is a product of distinct primes $p\le N$. Let $m^2$ be the largest square that divides $n$, and let $s=n/m^2$. If some prime occurred twice in a factorisation of $s$ [[grp.series.arithmetic-from-jordan-holder]], then $p^2$ would divide $s$. Then $(pm)^2$ would divide $n$ and be larger than $m^2$. So the primes in $s$ are distinct, and they are at most $s\le N$. For $s=1$ the product is empty.
+
+  *Step 2.* The numbers satisfy $N\le2^k\sqrt N$, and therefore $N\le4^k$. By the first step each $n\le N$ is determined by $m$ and by the set of primes in $s$. Since $m^2\le n\le N$, there are at most $\sqrt N$ possible values of $m$. There are $2^k$ sets of primes $p\le N$. So there are at most $2^k\sqrt N$ numbers $n$, and there are $N$ of them. Dividing by $\sqrt N$ and squaring gives $N\le4^k$.
+
+  *Step 3.* There are infinitely many primes. Suppose there are only $K$ primes in all. Then $k\le K$ for every $N$, and $N\le4^K$ for every $N\ge1$ by the second step. This is false for $N=4^K+1$. $\blacksquare$
+
+  *Remarks*
+
+  The second step holds without any supposition. It says that at least $\frac12\log_2N$ of the numbers up to $N$ are prime.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.infinite
+requires:
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Factor $s$ into primes, which are then shown to be distinct.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Every integer $n$ with $1\le n\le N$ is a product $n=m^2s$, where $m\ge1$ and $s$ is a product of distinct
+    primes $p\le N$.
+  title: Split off the largest square
+- id: s2
+  output: The numbers satisfy $N\le2^k\sqrt N$, and therefore $N\le4^k$.
+  title: Count the possible products
+  after:
+  - s1
+- id: s3
+  output: There are infinitely many primes.
+  title: Finitely many primes are not enough
+  after:
+  - s2
+hypotheses:
+- hypothesis: It is supposed that there are only finitely many primes.
+  used_in:
+  - s3
+techniques:
+- atom: tech.count-by-successive-choices
+  citation: Choose the square first and the set of primes second, and multiply the numbers of choices.
+  span:
+  - s2

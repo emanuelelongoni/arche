@@ -1,0 +1,32 @@
+id: grp.foundations.wilson-theorem.comparison
+kind: comparison
+cluster: nt-modular
+status: draft
+title: Five ways to compute a factorial modulo a prime
+gist: Pairing, exponents, rotations, roots and differences reach the same minus one for five different reasons.
+body: |-
+  *Pairing.* The proof [[grp.foundations.wilson-theorem.proof-pair-residues-with-inverses]] cancels each class against its inverse. Only the classes that are their own inverses remain. It needs the least preparation, and it computes the product of all elements in any finite abelian group. For the units modulo a composite number it still works, but there may be more classes with square $1$ than $\pm1$, and the product can be $1$.
+
+  *Exponents.* The proof [[grp.foundations.wilson-theorem.proof-powers-of-a-generator]] writes every class as a power of one generator and adds the exponents. It uses the existence of a primitive root, which is a deeper fact than the theorem. It applies to every finite cyclic group.
+
+  *Rotations.* The proof [[grp.foundations.wilson-theorem.proof-conjugate-p-cycles]] reads $(p-1)!$ as the number of $p$-cycles in $S_p$ and lets one of them act on all. The $-1$ appears as the number $p-1$ of cycles that stay fixed. No multiplication of classes occurs in it. A related count sorts the same cycles into subgroups of order $p$ [[grp.sylow.sylow-of-sp.proof-count-p-cycles]]. It gives the number $(p-2)!$ of these subgroups, and Sylow's theorem says that this number is $1$ modulo $p$.
+
+  *Roots.* The proof [[grp.foundations.wilson-theorem.proof-constant-term-of-a-polynomial]] reads $-1$ as the constant term of $X^{p-1}-1$. It is one line of a longer table, since all the other coefficients of the product of the $X-a$ are found at the same time [[nt.modular.linear-factors]]. It uses that a polynomial over a field has no more roots than its degree.
+
+  *Differences.* The proof [[grp.foundations.wilson-theorem.proof-repeated-differences]] uses an identity for $m!$ that holds for all integers $m\ge0$. It never speaks of roots or inverses. Primality is used once, through Fermat's theorem.
+
+  All five fail for composite $n\ge2$, as they must, because then $(n-1)!\equiv-1\pmod n$ is false. The reason is short and separate from all of them: a proper divisor of $n$ divides the factorial [[grp.foundations.wilson-primality-criterion.proof-proper-divisor]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- grp.foundations.wilson-theorem.proof-pair-residues-with-inverses
+- grp.foundations.wilson-theorem.proof-powers-of-a-generator
+- grp.foundations.wilson-theorem.proof-conjugate-p-cycles
+- grp.foundations.wilson-theorem.proof-constant-term-of-a-polynomial
+- grp.foundations.wilson-theorem.proof-repeated-differences
+requires:
+- atom: grp.foundations.wilson-theorem
+  capability: read
+  reason: Know the statement that the proofs share.

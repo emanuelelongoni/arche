@@ -1,0 +1,21 @@
+id: lin.charpoly.commutator.comparison
+kind: comparison
+cluster: lin-charpoly
+status: draft
+title: Why the identity is not a commutator, twice
+gist: The trace gives the shorter proof, and differentiation gives the one that survives without a trace.
+body: |-
+  The proof by the trace [[lin.charpoly.commutator.proof-by-the-trace]] shows more about matrices: every commutator has trace $0$, so many other matrices are excluded as well. It depends on the trace, which exists for matrices of finite size.
+
+  The proof by differentiation [[lin.charpoly.commutator.proof-by-differentiation]] uses only that $B$ satisfies some polynomial equation. So it holds in every ring that contains $K$ in its centre, for each element $B$ that is algebraic over $K$. It also explains the relation. Two operators with $AB-BA=1$ behave like differentiation and multiplication by the variable, and such a pair needs infinitely many dimensions.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.charpoly.commutator.proof-by-the-trace
+- lin.charpoly.commutator.proof-by-differentiation
+requires:
+- atom: lin.charpoly.commutator
+  capability: read
+  reason: Know the statement that both proofs establish.

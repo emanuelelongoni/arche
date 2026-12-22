@@ -1,0 +1,55 @@
+id: nt.primes.no-polynomial.proof
+kind: proof
+cluster: nt-primes
+status: draft
+title: A prime value divides many other values
+gist: Moving the argument by a multiple of p does not change the value modulo p.
+body: |-
+  *The idea*
+
+  Let $p$ be a prime value of $f$. In steps of length $p$ the values of $f$ stay divisible by $p$. If they are all prime, they are all equal to $p$ up to sign. A polynomial that is not constant cannot take two values infinitely often.
+
+  *The argument*
+
+  Suppose that $|f(n)|$ is not prime for only finitely many $n\ge0$. Then there is an $n_0\ge0$ such that $|f(n)|$ is prime for every $n\ge n_0$. Put $p=|f(n_0)|$.
+
+  *Step 1.* For every $k\ge0$, the prime $p$ divides $f(n_0+kp)$. For integers $u,v$ the difference $u-v$ divides $u^i-v^i$ for every $i\ge0$. Since the coefficients of $f$ are integers, $u-v$ divides $f(u)-f(v)$. With $u=n_0+kp$ and $v=n_0$ this shows that $kp$ divides $f(n_0+kp)-f(n_0)$. So $p$ divides this difference, and it divides $f(n_0)$.
+
+  *Step 2.* For every $k\ge0$, $\;f(n_0+kp)$ is $p$ or $-p$. The number $|f(n_0+kp)|$ is prime, because $n_0+kp\ge n_0$. It is divisible by $p>1$, so it is equal to $p$.
+
+  *Step 3.* The polynomial $g=f^2-p^2$ is not zero and has infinitely many roots, which is impossible. Since $f$ has a degree $d\ge1$, the polynomial $g$ has degree $2d$. By the second step every integer $n_0+kp$ with $k\ge0$ is a root of $g$, and these integers are all different. But $g$ has at most $2d$ roots [[ring.poly.root-bound]]. So the supposition was false. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.no-polynomial
+requires:
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Know that a nonzero polynomial has only finitely many roots.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $k\ge0$, the prime $p$ divides $f(n_0+kp)$.
+  title: One prime divides infinitely many values
+- id: s2
+  output: For every $k\ge0$, $\;f(n_0+kp)$ is $p$ or $-p$.
+  title: All these values are plus or minus p
+  after:
+  - s1
+- id: s3
+  output: The polynomial $g=f^2-p^2$ is not zero and has infinitely many roots, which is impossible.
+  title: A polynomial would have too many roots
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ has integer coefficients.
+  used_in:
+  - s1
+- hypothesis: $f$ is not constant.
+  used_in:
+  - s3

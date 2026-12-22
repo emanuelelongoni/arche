@@ -1,0 +1,67 @@
+id: nt.modular.linear-factors.proof
+kind: proof
+cluster: nt-modular
+status: draft
+title: A difference with too many roots
+gist: Two monic polynomials of the same degree that vanish at the same p-1 classes must be equal.
+body: |-
+  *The idea*
+
+  Both sides vanish at the nonzero classes, and both begin with $X^{p-1}$. In the difference the leading terms cancel, but the roots remain. Then there are too many roots for the degree.
+
+  *The argument*
+
+  Let $D=X^{p-1}-1-(X-1)(X-2)\cdots(X-(p-1))$, a polynomial over the field $\mathbb Z/p$.
+
+  *Step 1.* The polynomial $D$ is zero or has degree at most $p-2$. Both $X^{p-1}-1$ and the product are monic of degree $p-1\ge1$, so the terms $X^{p-1}$ cancel.
+
+  *Step 2.* Each of the $p-1$ nonzero classes is a root of $D$. A nonzero class $a$ satisfies $a^{p-1}=1$ [[grp.cosets.fermat-euler]], so it is a root of $X^{p-1}-1$. It is also a root of the product, because one of the factors is $X-a$.
+
+  *Step 3.* The polynomial $D$ is zero, which is part (a). By the first two steps it has degree at most $p-2$ and at least $p-1$ distinct roots in a field. Only the zero polynomial has more roots than such a bound on its degree [[ring.poly.too-many]].
+
+  *Step 4.* For $1\le i\le p-2$ the integer $c_i$ is divisible by $p$. The class of $c_i$ is the coefficient of $X^i$ in the product. By the third step it is the coefficient of $X^i$ in $X^{p-1}-1$, and this is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.modular.linear-factors
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Show that $X^{p-1}-1$ vanishes at every nonzero class.
+- atom: ring.poly.too-many
+  capability: apply
+  reason: Conclude that a polynomial of degree at most $p-2$ with $p-1$ roots is zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomial $D$ is zero or has degree at most $p-2$.
+  title: The degree of the difference
+- id: s2
+  output: Each of the $p-1$ nonzero classes is a root of $D$.
+  title: The roots of the difference
+- id: s3
+  output: The polynomial $D$ is zero, which is part (a).
+  title: The difference is zero
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For $1\le i\le p-2$ the integer $c_i$ is divisible by $p$.
+  title: Compare the coefficients
+  after:
+  - s3
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.polynomial-root-bound
+  citation: The difference has more roots than its degree allows.
+  span:
+  - s3

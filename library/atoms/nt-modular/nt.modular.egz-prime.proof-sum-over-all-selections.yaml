@@ -1,0 +1,71 @@
+id: nt.modular.egz-prime.proof-sum-over-all-selections
+kind: proof
+cluster: nt-modular
+status: draft
+title: Adding a power over all selections
+gist: If no selection had sum zero, a certain sum would be 1 modulo p, but it can be computed directly and is 0.
+body: |-
+  *The idea*
+
+  Raise the sum of each selection to the power $p-1$. Modulo $p$ the result is $0$ if the selection succeeds and $1$ if it fails. So the sum of these powers over all selections counts the failures. Expanding the powers shows that the count is divisible by $p$. But the number of all selections is not.
+
+  *The argument*
+
+  Call a set $I$ of $p$ positions a *selection*, and write $s(I)=\sum_{i\in I}a_i$. Put $T=\sum_Is(I)^{p-1}$, where $I$ runs through all selections.
+
+  *Step 1.* If $J$ is a set of $j$ positions with $1\le j\le p-1$, then the number of selections that contain $J$ is divisible by $p$. The other $p-j$ positions are chosen from $2p-1-j$, so the number is
+  $$\binom{2p-1-j}{p-j}=\frac{(2p-1-j)!}{(p-j)!\,(p-1)!}.$$
+  Since $2p-1-j\ge p$, the numerator is divisible by $p$. The two factorials in the denominator are products of numbers smaller than $p$. So $p$ divides the quotient.
+
+  *Step 2.* The integer $T$ is divisible by $p$. Expand the power: $s(I)^{p-1}$ is the sum of the products $a_{i_1}a_{i_2}\cdots a_{i_{p-1}}$ over all lists $(i_1,\ldots,i_{p-1})$ of elements of $I$. So in $T$ each list of $p-1$ positions contributes its product as many times as there are selections containing all its entries. The entries of a list form a set of $j$ positions with $1\le j\le p-1$. By the first step the number of times is divisible by $p$.
+
+  *Step 3.* Modulo $p$, the integer $T$ is the number of selections $I$ for which $s(I)$ is not divisible by $p$. For these $I$ we have $s(I)^{p-1}\equiv1$ [[grp.cosets.fermat-euler]]. For the others $s(I)^{p-1}\equiv0$.
+
+  *Step 4.* The number of selections $I$ for which $s(I)$ is divisible by $p$ is congruent to $1$ modulo $p$, so there is one. The number of all selections is $\binom{2p-1}p$. Since $2p-1=1\cdot p+(p-1)$ and $p=1\cdot p+0$, it is congruent to $\binom11\binom{p-1}0=1$ [[nt.modular.lucas]]. The number of selections that fail is divisible by $p$, by the second and the third step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.modular.egz-prime
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Replace the power $p-1$ of a sum that is not $0$ by $1$.
+- atom: nt.modular.lucas
+  capability: apply
+  reason: Compute $\binom{2p-1}p$ modulo $p$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $J$ is a set of $j$ positions with $1\le j\le p-1$, then the number of selections that contain $J$
+    is divisible by $p$.
+  title: Count the selections that contain given positions
+- id: s2
+  output: The integer $T$ is divisible by $p$.
+  title: The sum is zero modulo p
+  after:
+  - s1
+- id: s3
+  output: Modulo $p$, the integer $T$ is the number of selections $I$ for which $s(I)$ is not divisible by $p$.
+  title: The sum counts the selections that fail
+- id: s4
+  output: The number of selections $I$ for which $s(I)$ is divisible by $p$ is congruent to $1$ modulo $p$, so there
+    is one.
+  title: Some selection succeeds
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: There are $2p-1$ integers.
+  used_in:
+  - s1
+  - s4

@@ -1,0 +1,29 @@
+id: nt.modular.linear-factors
+kind: statement
+cluster: nt-modular
+status: draft
+title: All nonzero classes as roots of one polynomial
+gist: Modulo a prime, the product of the factors X minus a over all nonzero classes a collapses to two terms.
+body: |-
+  Let $p$ be a prime.
+
+  (a) In the polynomial ring over $\mathbb Z/p$,
+  $$X^{p-1}-1=(X-1)(X-2)\cdots(X-(p-1)).$$
+
+  (b) Expand the product on the right with integer coefficients:
+  $$(X-1)(X-2)\cdots(X-(p-1))=X^{p-1}+c_{p-2}X^{p-2}+\cdots+c_1X+c_0.$$
+  Then $p$ divides $c_i$ for every $i$ with $1\le i\le p-2$.
+
+  For $p=5$ the product is $X^4-10X^3+35X^2-50X+24$. For $p=2$ there is no $i$ in the range of (b), and (a) reads $X-1=X-1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: recognise
+  reason: See each nonzero class as a root of $X^{p-1}-1$.
+relations:
+- relation: generalises
+  target: grp.foundations.wilson-theorem
+  reason: The constant terms of the two sides give that theorem, and here the other coefficients are known as well.

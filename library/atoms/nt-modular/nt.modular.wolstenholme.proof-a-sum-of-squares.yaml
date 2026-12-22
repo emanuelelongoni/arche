@@ -1,0 +1,82 @@
+id: nt.modular.wolstenholme.proof-a-sum-of-squares
+kind: proof
+cluster: nt-modular
+status: draft
+title: A sum of squares of binomial coefficients
+gist: Choosing p objects from two heaps of p shows two factors p at once, and the sum of all squares gives the third.
+body: |-
+  *The idea*
+
+  Split $2p$ objects into two heaps of $p$. A choice of $p$ objects that takes some from each heap is counted by a product of two numbers divisible by $p$. So $\binom{2p}p-2$ is $p^2$ times a sum. That this sum is divisible by $p$ once more is a fact about the sum of all squares modulo $p$.
+
+  *The argument*
+
+  *Step 1.* We have $\binom{2p}p=\sum_{k=0}^p\binom pk^2$. Choose $k$ objects from the first heap and $p-k$ from the second. There are $\binom pk\binom p{p-k}=\binom pk^2$ ways to do so.
+
+  *Step 2.* There are integers $b_1,\ldots,b_{p-1}$ with $\binom pk=p\,b_k$, and $\binom{2p}p-2=p^2(b_1^2+\cdots+b_{p-1}^2)$. The prime $p$ divides $\binom pk$ for $0<k<p$ [[ring.characteristic.middle]]. The terms with $k=0$ and $k=p$ in the first step are both $1$.
+
+  *Step 3.* For $1\le k\le p-1$ we have $k^2b_k^2\equiv1\pmod p$. From $k\binom pk=p\binom{p-1}{k-1}$ we get $kb_k=\binom{p-1}{k-1}$. Moreover
+  $$(k-1)!\binom{p-1}{k-1}=(p-1)(p-2)\cdots(p-k+1)\equiv(-1)^{k-1}(k-1)!\pmod p.$$
+  The factor $(k-1)!$ is not divisible by $p$ and can be cancelled. So $kb_k\equiv\pm1$, and the square is $1$.
+
+  *Step 4.* The sum $b_1^2+\cdots+b_{p-1}^2$ is divisible by $p$. By the third step $b_k^2$ is the square of the inverse of $k$ modulo $p$. When $k$ runs through the nonzero classes, so does its inverse [[grp.foundations.units-mod-n-form-a-group]]. Hence
+  $$\sum_{k=1}^{p-1}b_k^2\equiv\sum_{k=1}^{p-1}k^2=\frac{(p-1)p(2p-1)}6\pmod p.$$
+  Since $p\ge5$, the prime $p$ does not divide $6$. So the integer on the right is divisible by $p$.
+
+  *Step 5.* It follows that $\binom{2p-1}{p-1}\equiv1\pmod{p^3}$. By the second and the fourth step $p^3$ divides $\binom{2p}p-2=2\bigl(\binom{2p-1}{p-1}-1\bigr)$, and $p$ is odd. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.modular.wolstenholme
+requires:
+- atom: ring.characteristic.middle
+  capability: apply
+  reason: Take a factor $p$ out of each inner binomial coefficient.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Use that inversion permutes the nonzero classes modulo $p$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\binom{2p}p=\sum_{k=0}^p\binom pk^2$.
+  title: Choose from two heaps
+- id: s2
+  output: There are integers $b_1,\ldots,b_{p-1}$ with $\binom pk=p\,b_k$, and $\binom{2p}p-2=p^2(b_1^2+\cdots+b_{p-1}^2)$.
+  title: Two factors p are visible
+  after:
+  - s1
+- id: s3
+  output: For $1\le k\le p-1$ we have $k^2b_k^2\equiv1\pmod p$.
+  title: The remaining numbers modulo p
+- id: s4
+  output: The sum $b_1^2+\cdots+b_{p-1}^2$ is divisible by $p$.
+  title: The sum of the inverse squares
+  after:
+  - s3
+- id: s5
+  output: It follows that $\binom{2p-1}{p-1}\equiv1\pmod{p^3}$.
+  title: Collect the factors
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: $p\ge5$.
+  used_in:
+  - s4
+  - s5
+techniques:
+- atom: tech.count-two-ways
+  citation: Choose $p$ objects from two heaps, sorted by the share of the first heap.
+  span:
+  - s1

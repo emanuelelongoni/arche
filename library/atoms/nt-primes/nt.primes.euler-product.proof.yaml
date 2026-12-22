@@ -1,0 +1,76 @@
+id: nt.primes.euler-product.proof
+kind: proof
+cluster: nt-primes
+status: draft
+title: Expanding a product of geometric sums
+gist: Each integer up to N is one of the terms that appear when the product is multiplied out.
+body: |-
+  *The idea*
+
+  For one prime $p$, the sum $1+\frac1p+\frac1{p^2}+\cdots$ collects the reciprocals of the powers of $p$. Multiplying such sums for several primes gives the reciprocals of all products of powers of these primes, and every integer is such a product.
+
+  *The argument*
+
+  *Step 1.* For every $p\in P$ and every $e\ge0$, $\;1+\frac1p+\cdots+\frac1{p^e}\le\frac1{1-1/p}$. Put $x=1/p$, so $0<x<1$. Multiplying out gives $(1-x)(1+x+\cdots+x^e)=1-x^{e+1}<1$, and $1-x$ is positive.
+
+  *Step 2.* If $e$ is an integer with $2^e>N$, then every integer $n$ with $1\le n\le N$ is a product $\prod_{p\in P}p^{a_p}$ with $0\le a_p\le e$. The number $n$ is a product of primes [[grp.series.arithmetic-from-jordan-holder]]. Each of them divides $n$, so it is at most $N$ and lies in $P$. If $p$ occurs $a_p$ times, then $2^{a_p}\le p^{a_p}\le n\le N<2^e$, so $a_p<e$.
+
+  *Step 3.* If $2^e>N$, then $\;\sum_{n=1}^N\frac1n\le\prod_{p\in P}\bigl(1+\frac1p+\cdots+\frac1{p^e}\bigr)$. Multiplying out the right side means choosing one term $1/p^{a_p}$ from each factor in every possible way. So the right side is the sum of $1/\prod_{p\in P}p^{a_p}$ over all families $(a_p)$ with $0\le a_p\le e$. All these terms are positive. For each $n\le N$ choose one family as in the second step. Different $n$ have different families, because the family determines the product. So the numbers $\frac1n$ with $n\le N$ are among the terms, at different places.
+
+  *Step 4.* The inequality (a) holds. Choose an $e$ with $2^e>N$. By the first step each of the finitely many factors in the third step is at most $\frac1{1-1/p}$. All factors are positive, so the inequality between the factors carries over to the products.
+
+  *Step 5.* For every $k\ge0$, $\;\sum_{n=1}^{2^k}\frac1n\ge1+\frac k2$. For $k=0$ both sides are $1$. Passing from $k$ to $k+1$ adds the terms with $2^k<n\le2^{k+1}$. There are $2^k$ of them, and each is at least $1/2^{k+1}$. So they add at least $\frac12$, and (b) follows by induction. $\blacksquare$
+
+  *Remarks*
+
+  Only the existence of the factorisation into primes was used. Uniqueness is needed for Euler's equality, in which $\frac1n$ and $\frac1p$ are replaced by $\frac1{n^s}$ and $\frac1{p^s}$ with $s>1$, and the sum and the product are infinite.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.euler-product
+requires:
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Write each integer as a product of primes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $p\in P$ and every $e\ge0$, $\;1+\frac1p+\cdots+\frac1{p^e}\le\frac1{1-1/p}$.
+  title: Bound a geometric sum
+- id: s2
+  output: If $e$ is an integer with $2^e>N$, then every integer $n$ with $1\le n\le N$ is a product $\prod_{p\in
+    P}p^{a_p}$ with $0\le a_p\le e$.
+  title: Choose enough powers of each prime
+- id: s3
+  output: If $2^e>N$, then $\;\sum_{n=1}^N\frac1n\le\prod_{p\in P}\bigl(1+\frac1p+\cdots+\frac1{p^e}\bigr)$.
+  title: Expand the product
+  after:
+  - s2
+- id: s4
+  output: The inequality (a) holds.
+  title: Compare the two sides
+  after:
+  - s1
+  - s3
+- id: s5
+  output: For every $k\ge0$, $\;\sum_{n=1}^{2^k}\frac1n\ge1+\frac k2$.
+  title: Group the harmonic sum in blocks
+hypotheses:
+- hypothesis: $P$ is finite.
+  used_in:
+  - s3
+  - s4
+- hypothesis: $P$ contains every prime $p\le N$.
+  used_in:
+  - s2
+- hypothesis: The members of $P$ are prime.
+  used_in:
+  - s1
+  note: Only $p\ge2$ is used for the members of $P$.

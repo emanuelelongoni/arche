@@ -1,0 +1,26 @@
+id: nt.modular.lucas
+kind: statement
+cluster: nt-modular
+status: draft
+title: Binomial coefficients digit by digit
+gist: Modulo a prime, a binomial coefficient can be computed separately in each digit of the two numbers.
+body: |-
+  Let $p$ be a prime. A binomial coefficient $\binom uv$ with $0\le u<v$ is $0$.
+
+  (a) Let $a,b\ge0$ and $0\le r,s<p$ be integers. Then
+  $$\binom{pa+r}{pb+s}\equiv\binom ab\binom rs\pmod p.$$
+
+  (b) Let $m=\sum_{i=0}^km_ip^i$ and $n=\sum_{i=0}^kn_ip^i$ with $k\ge0$ and digits $0\le m_i,n_i<p$. Then
+  $$\binom mn\equiv\prod_{i=0}^k\binom{m_i}{n_i}\pmod p.$$
+
+  (c) In (b), the prime $p$ does not divide $\binom mn$ if and only if $n_i\le m_i$ for every $i$.
+
+  For example let $p=3$ and $m=13=9+3+1$. For $n=4=3+1$ the product is $\binom10\binom11\binom11=1$, and $\binom{13}4=715=3\cdot238+1$. For $n=2$ the last digit $2$ is larger than the last digit $1$ of $m$, and $\binom{13}2=78$ is divisible by $3$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: grp.actions.lucas-congruence
+  reason: There both numbers are multiples of $p$, and here any last digits are allowed.

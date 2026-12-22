@@ -1,0 +1,37 @@
+id: lin.charpoly.false-substitution.witness
+kind: witness
+cluster: lin-charpoly
+status: draft
+title: The same argument with the trace
+gist: Replacing the determinant by the trace keeps every word of the argument and makes the conclusion false.
+body: |-
+  *The function*
+
+  Take $\varphi=\operatorname{tr}$ and $n=2$ over the rational numbers. The trace is a polynomial in the entries, and $\operatorname{tr}(0)=0$. For
+  $$A=\begin{pmatrix}1&0\\0&0\end{pmatrix}$$
+  we get $f(t)=\operatorname{tr}(tI-A)=2t-1$. Then
+  $$f(A)=2A-I=\begin{pmatrix}1&0\\0&-1\end{pmatrix}\ne0.$$
+
+  *Where the argument fails*
+
+  In $f(t)=\varphi(tI-A)$ the letter $t$ stands for a scalar, and $tI$ is a matrix with $t$ on its diagonal. Putting a matrix for $t$ in $f$ means evaluating the finished polynomial. It does not mean forming $\varphi(AI-A)$. The left side of $f(A)=\varphi(0)$ is a matrix and the right side is a scalar, which shows that two different operations have been confused.
+
+  *What is true*
+
+  For the determinant the conclusion holds, but for a reason of its own. There $f(t)I$ is a multiple of $tI-A$ among polynomials with matrix coefficients, and this is what [[lin.charpoly.cayley-hamilton.proof-by-the-adjugate]] uses. For the trace there is no such factorisation.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.charpoly.false-substitution
+requires:
+- atom: lin.charpoly.false-substitution
+  capability: read
+  reason: Apply the claimed argument to another function.
+parts:
+- id: the-function
+  title: The function
+- id: where-the-argument-fails
+  title: Where the argument fails
+- id: what-is-true
+  title: What is true

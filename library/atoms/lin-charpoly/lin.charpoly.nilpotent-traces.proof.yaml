@@ -1,0 +1,66 @@
+id: lin.charpoly.nilpotent-traces.proof
+kind: proof
+cluster: lin-charpoly
+status: draft
+title: The part on which the matrix is invertible
+gist: If a matrix is not nilpotent, it is invertible on some nonzero part, and there the traces contradict each
+  other.
+body: |-
+  *The idea*
+
+  The space splits into a part on which $A$ is nilpotent and a part on which it is invertible. The first part contributes nothing to the traces. On the second part the Cayley–Hamilton equation has a constant term that is not zero, and taking traces shows that this is impossible unless the part is zero.
+
+  *The argument*
+
+  *Step 1.* If $A$ is nilpotent, then $\operatorname{tr}(A^k)=0$ for all $k\ge1$. Each power $A^k$ is nilpotent, so its characteristic polynomial is $t^n$ [[lin.charpoly.nilpotent]]. For $n\ge1$ its coefficient at $t^{n-1}$ is $0$, and this is minus the trace. For $n=0$ the trace is $0$.
+
+  *Step 2.* We have $K^n=V_0\oplus V_1$ with subspaces that $A$ maps into themselves, such that $A$ is nilpotent on $V_0$ and invertible on $V_1$. Put $V_0=\ker A^n$ and $V_1=\operatorname{im}A^n$. The kernels of $I,A,A^2,\ldots$ increase, and once two neighbours agree all later ones agree. Since dimensions are at most $n$, $\ker A^n=\ker A^{2n}$. If $x=A^ny$ lies in $V_0$, then $A^{2n}y=0$, so $A^ny=0$ and $x=0$. So $V_0\cap V_1=\{0\}$, and by [[grp.linear.rank-nullity]] the dimensions add up to $n$. Finally, if $x\in V_1$ and $Ax=0$, then $x\in V_0\cap V_1=\{0\}$. So $A$ is injective on $V_1$, and hence invertible there.
+
+  *Step 3.* If $\operatorname{tr}(A^k)=0$ for $1\le k\le n$, then $V_1=\{0\}$ and $A$ is nilpotent. Suppose $d=\dim V_1\ge1$. Let $A_1$ be the restriction of $A$ to $V_1$, with characteristic polynomial $t^d+c_{d-1}t^{d-1}+\cdots+c_0$. Here $c_0=(-1)^d\det A_1\ne0$. In a basis made of bases of $V_0$ and $V_1$, $\operatorname{tr}(A^k)$ is the sum of the traces on the two parts, and the first is $0$ by the first step. So $\operatorname{tr}(A_1^k)=0$ for $1\le k\le d$. By [[lin.charpoly.cayley-hamilton]], $A_1^d+c_{d-1}A_1^{d-1}+\cdots+c_0I=0$. Taking traces leaves $c_0d=0$. In characteristic $0$ this is impossible. $\blacksquare$
+
+  *Remarks*
+
+  The contradiction $c_0d=0$ needs only that $d\ne0$ in $K$ for $1\le d\le n$. So the theorem holds in characteristic $p$ as well when $p>n$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.charpoly.nilpotent-traces
+requires:
+- atom: lin.charpoly.nilpotent
+  capability: apply
+  reason: Find the trace of a nilpotent matrix.
+- atom: lin.charpoly.cayley-hamilton
+  capability: apply
+  reason: Obtain a relation between the powers on the invertible part.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Show that kernel and image fill the space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $A$ is nilpotent, then $\operatorname{tr}(A^k)=0$ for all $k\ge1$.
+  title: Nilpotent matrices have trace zero
+- id: s2
+  output: We have $K^n=V_0\oplus V_1$ with subspaces that $A$ maps into themselves, such that $A$ is nilpotent on
+    $V_0$ and invertible on $V_1$.
+  title: Split the space
+- id: s3
+  output: If $\operatorname{tr}(A^k)=0$ for $1\le k\le n$, then $V_1=\{0\}$ and $A$ is nilpotent.
+  title: Suppose the invertible part is not zero
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $K$ has characteristic $0$.
+  used_in:
+  - s3
+- hypothesis: $\operatorname{tr}(A^k)=0$ for $1\le k\le n$, in one direction.
+  used_in:
+  - s3

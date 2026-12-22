@@ -1,0 +1,46 @@
+id: nt.primes.prime-divisor.proof
+kind: proof
+cluster: nt-primes
+status: draft
+title: The least divisor greater than one
+gist: A proper factor of the least divisor would be a smaller divisor of the same number.
+body: |-
+  *The idea*
+
+  A divisor of a divisor of $n$ divides $n$ again. So the least divisor greater than $1$ cannot be broken into smaller ones.
+
+  *The argument*
+
+  *Step 1.* The number $d$ exists and is prime. Since $n\ge2$, the number $n$ is itself a divisor of $n$ greater than $1$, so there is a least one. Let $x$ be a positive divisor of $d$ with $x>1$. Then $x$ divides $n$ and $x\le d$. By the choice of $d$ also $x\ge d$, so $x=d$. The only positive divisors of $d$ are therefore $1$ and $d$.
+
+  *Step 2.* If $n$ is not prime, then $d^2\le n$. Write $n=dm$. Since $d$ is prime and $n$ is not, $d\ne n$, and so $m>1$. The number $m$ is a divisor of $n$ greater than $1$, so $m\ge d$. Hence $n=dm\ge d^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.prime-divisor
+requires:
+- atom: nt.primes.prime-divisor
+  capability: read
+  reason: Know what prime means here and which divisor is considered.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $d$ exists and is prime.
+  title: The least divisor is prime
+- id: s2
+  output: If $n$ is not prime, then $d^2\le n$.
+  title: A composite number has a small divisor
+  after:
+  - s1
+hypotheses:
+- hypothesis: $n\ge2$.
+  used_in:
+  - s1
+- hypothesis: $n$ is not prime, in part (b).
+  used_in:
+  - s2

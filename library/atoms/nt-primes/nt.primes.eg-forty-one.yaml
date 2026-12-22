@@ -1,0 +1,42 @@
+id: nt.primes.eg-forty-one
+kind: example
+cluster: nt-primes
+status: draft
+title: Forty prime values in a row
+gist: Euler's quadratic polynomial succeeds from 0 to 39 and must fail at 40 and 41.
+body: |-
+  *The polynomial*
+
+  Let $f(X)=X^2+X+41$. Its values begin $41,\ 43,\ 47,\ 53,\ 61,\ 71$.
+
+  *Forty primes*
+
+  For every integer $n$ with $0\le n\le39$ the number $f(n)$ is prime. The largest of these values is $f(39)=1601$, which is less than $41^2=1681$. So it is enough to check that no prime up to $37$ divides any of them [[nt.primes.prime-divisor]]. This is a finite check.
+
+  *Where it fails*
+
+  At $n=40$ we have
+  $$f(40)=40\cdot41+41=41\cdot41=1681.$$
+  At $n=41$ we have $f(41)=41\cdot42+41=41\cdot43=1763$. The proof of [[nt.primes.no-polynomial]] predicts the second failure. Since $f(0)=41$, the prime $41$ divides $f(41k)$ for every $k\ge0$, and for $k\ge1$ these values are larger than $41$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.no-polynomial
+  capability: recognise
+  reason: See why the failure could be predicted.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Test a number for primality by divisors up to its square root.
+relations:
+- relation: illuminates
+  target: nt.primes.no-polynomial
+  reason: It shows how long a polynomial can go on before it fails.
+parts:
+- id: the-polynomial
+  title: The polynomial
+- id: forty-primes
+  title: Forty primes
+- id: where-it-fails
+  title: Where it fails

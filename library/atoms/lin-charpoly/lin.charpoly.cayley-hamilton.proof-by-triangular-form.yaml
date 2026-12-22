@@ -1,0 +1,57 @@
+id: lin.charpoly.cayley-hamilton.proof-by-triangular-form
+kind: proof
+cluster: lin-charpoly
+status: draft
+title: Pushing vectors down a flag
+gist: In triangular form each linear factor moves every vector one level down, until nothing is left.
+body: |-
+  *The idea*
+
+  If $A$ is upper triangular with diagonal $\lambda_1,\ldots,\lambda_n$, then $A-\lambda_iI$ sends the span of the first $i$ unit vectors into the span of the first $i-1$. Applying all factors, the last one first, sends everything to zero.
+
+  *The argument*
+
+  Let $R=K$ be a field.
+
+  *Step 1.* It is enough to treat an upper triangular matrix. Over some field $L$ that contains $K$ the polynomial $\chi_A$ is a product of linear factors. By [[lin.charpoly.triangular]], $A=PTP^{-1}$ over $L$ with $T$ upper triangular. Then $\chi_A=\chi_T$ and $\chi_A(A)=P\chi_T(T)P^{-1}$. Whether a matrix over $K$ is zero does not depend on the field in which its entries are considered.
+
+  *Step 2.* Let $T$ have the diagonal $\lambda_1,\ldots,\lambda_n$ and let $V_i$ be the span of $e_1,\ldots,e_i$. Then $(T-\lambda_iI)V_i\subseteq V_{i-1}$ for $i\ge1$. For $j<i$ the vector $(T-\lambda_iI)e_j$ lies in $V_j\subseteq V_{i-1}$. For $j=i$ the coefficient of $e_i$ in $Te_i$ is $\lambda_i$, so it is removed.
+
+  *Step 3.* We have $\chi_T(T)=(T-\lambda_1I)(T-\lambda_2I)\cdots(T-\lambda_nI)=0$. The last factor sends $V_n=L^n$ into $V_{n-1}$, the factor before it sends this into $V_{n-2}$, and the first factor sends $V_1$ into $V_0=\{0\}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.charpoly.cayley-hamilton
+requires:
+- atom: lin.charpoly.triangular
+  capability: apply
+  reason: Choose a basis in which the matrix is upper triangular.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to treat an upper triangular matrix.
+  title: Pass to triangular form
+- id: s2
+  output: Let $T$ have the diagonal $\lambda_1,\ldots,\lambda_n$ and let $V_i$ be the span of $e_1,\ldots,e_i$.
+  title: One factor lowers one level
+  after:
+  - s1
+- id: s3
+  output: We have $\chi_T(T)=(T-\lambda_1I)(T-\lambda_2I)\cdots(T-\lambda_nI)=0$.
+  title: Apply all factors
+  after:
+  - s2
+hypotheses:
+- hypothesis: $R=K$ is a field.
+  used_in:
+  - s1
+techniques:
+- atom: tech.stabilise-a-flag
+  citation: Each factor carries one member of the flag into the one before it.
+  span:
+  - s2

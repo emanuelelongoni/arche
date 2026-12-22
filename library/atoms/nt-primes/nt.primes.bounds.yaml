@@ -1,0 +1,22 @@
+id: nt.primes.bounds
+kind: statement
+cluster: nt-primes
+status: draft
+title: How far one has to look for the next prime
+gist: Two proofs that the primes do not end also say where the primes are, and one says it much better.
+body: |-
+  (a) For every integer $n\ge1$ there is a prime $p$ with $n<p\le n!+1$.
+
+  (b) Let $p_1<p_2<p_3<\cdots$ be the primes in increasing order, so $p_1=2$. Then $p_k\le2^{2^{k-1}}$ for every $k\ge1$.
+
+  (c) For an integer $N\ge1$ let $\pi(N)$ be the number of primes $p\le N$. Then $N\le4^{\pi(N)}$, so $\pi(N)\ge\frac12\log_2N$. For the $k$-th prime this gives $p_k\le4^k$.
+
+  The bound in (b) grows with a power in the exponent. For $k=10$ it is $2^{512}$, while (c) gives $4^{10}=1048576$. The tenth prime is $29$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.primes.infinite
+  capability: read
+  reason: Know that there is a $k$-th prime for every $k$.

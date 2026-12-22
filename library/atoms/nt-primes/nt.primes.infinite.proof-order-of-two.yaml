@@ -1,0 +1,70 @@
+id: nt.primes.infinite.proof-order-of-two
+kind: proof
+cluster: nt-primes
+status: draft
+title: The order of two
+gist: Every prime divisor of the Mersenne number of p is larger than p.
+body: |-
+  *The idea*
+
+  If $q$ divides $2^p-1$, then the powers of $2$ modulo $q$ return to $1$ after $p$ steps. A prime number of steps cannot be shortened. So the cycle has length $p$, and it has to fit among the $q-1$ nonzero remainders.
+
+  *The argument*
+
+  Let $p$ be any prime. Since $2^p-1\ge3$, there is a prime $q$ that divides $2^p-1$ [[nt.primes.prime-divisor]].
+
+  *Step 1.* The class of $2$ is a unit modulo $q$, and its order is $p$. We have $2\cdot2^{p-1}\equiv1\pmod q$, so $2$ is a unit in the group of [[grp.foundations.units-mod-n-form-a-group]]. Since $2^p\equiv1\pmod q$, the order of $2$ divides $p$ [[grp.foundations.exponent-divisibility-criterion]]. So it is $1$ or $p$. If it were $1$, then $2\equiv1\pmod q$ and $q$ would divide $1$.
+
+  *Step 2.* The prime $q$ is larger than $p$. The group of units modulo the prime $q$ has $q-1$ elements. The order $p$ of the class of $2$ divides $q-1$ [[grp.foundations.order-divides-group-order]]. Hence $p\le q-1$.
+
+  *Step 3.* There are infinitely many primes. There is a prime, for example $2$, and by the second step every prime $p$ is followed by a larger prime $q$. So no finite set contains all primes. $\blacksquare$
+
+  *Remarks*
+
+  The proof gives more than $q>p$. It shows that $q$ leaves the remainder $1$ on division by $p$. For $p=11$ the number $2^{11}-1=2047=23\cdot89$ has the prime divisors $23=2\cdot11+1$ and $89=8\cdot11+1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.primes.infinite
+requires:
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Find a prime divisor $q$ of $2^p-1$.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Regard $2$ as an element of the group of units modulo $q$, which has $q-1$ elements.
+- atom: grp.foundations.exponent-divisibility-criterion
+  capability: apply
+  reason: Conclude from $2^p\equiv1$ that the order divides $p$.
+- atom: grp.foundations.order-divides-group-order
+  capability: apply
+  reason: Conclude that the order divides $q-1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The class of $2$ is a unit modulo $q$, and its order is $p$.
+  title: The order of two is p
+- id: s2
+  output: The prime $q$ is larger than $p$.
+  title: The prime q is larger than p
+  after:
+  - s1
+- id: s3
+  output: There are infinitely many primes.
+  title: No prime is the largest
+  after:
+  - s2
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s1
+- hypothesis: $q$ is prime.
+  used_in:
+  - s2

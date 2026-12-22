@@ -1,0 +1,54 @@
+id: x.nt.modular.two-squares-mod-p.solution
+kind: solution
+cluster: nt-modular
+status: draft
+title: A third variable for the constant
+gist: Solve a homogeneous equation in three variables, then divide by the third.
+body: |-
+  *The answer*
+
+  Such $x$ and $y$ always exist. Work in the field $F=\mathbb Z/p$, and write $c$ also for the class of $c$.
+
+  *The argument*
+
+  *Step 1.* There are $u,v,w\in F$, not all $0$, with $u^2+v^2=cw^2$. The polynomial $U^2+V^2-cW^2$ has no constant term, and its degree is $2$. This is smaller than the number $3$ of variables, so [[nt.modular.chevalley-warning]] applies.
+
+  *Step 2.* If $w\ne0$, then $x=u/w$ and $y=v/w$ satisfy $x^2+y^2=c$. Divide the equation by $w^2$.
+
+  *Step 3.* If $w=0$, there is also a solution. For $p=2$ take $x=c$ and $y=0$, since $c^2=c$ in $\mathbb Z/2$. Let $p$ be odd. Now $u^2+v^2=0$, and $u$ and $v$ are not both $0$. If one of them were $0$, the square of the other would be $0$. So both are nonzero, and $t=u/v$ satisfies $t^2=-1$. Put
+  $$x=\frac{c+1}2,\qquad y=t\cdot\frac{c-1}2.$$
+  Then $x^2+y^2=\frac{(c+1)^2-(c-1)^2}4=c$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.modular.two-squares-mod-p
+requires:
+- atom: nt.modular.chevalley-warning
+  capability: apply
+  reason: Find a nonzero solution in three variables.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $u,v,w\in F$, not all $0$, with $u^2+v^2=cw^2$.
+  title: A homogeneous equation
+- id: s2
+  output: If $w\ne0$, then $x=u/w$ and $y=v/w$ satisfy $x^2+y^2=c$.
+  title: The third variable is not zero
+  after:
+  - s1
+- id: s3
+  output: If $w=0$, there is also a solution.
+  title: The third variable is zero
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is a prime.
+  used_in:
+  - s1
+  - s2
+  - s3

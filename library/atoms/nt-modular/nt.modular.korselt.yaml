@@ -1,0 +1,29 @@
+id: nt.modular.korselt
+kind: statement
+cluster: nt-modular
+status: draft
+title: When the n-th power fixes every class modulo n
+gist: The congruence of Fermat for all a can be read off from the prime factors of the modulus.
+body: |-
+  Let $n\ge1$ be an integer. The following are equivalent.
+
+  (a) $a^n\equiv a\pmod n$ for every integer $a$.
+
+  (b) $n$ is not divisible by the square of a prime, and $p-1$ divides $n-1$ for every prime $p$ dividing $n$.
+
+  Every prime satisfies both conditions, and so does $n=1$. A composite number that satisfies them is called a *Carmichael number*. The smallest one is $561=3\cdot11\cdot17$: the numbers $2$, $10$ and $16$ divide $560$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: grp.cosets.fermat-euler
+  capability: recognise
+  reason: See that every prime has property (a).
+relations:
+- relation: generalises
+  target: grp.actions.fermat-congruence-by-rotating-words
+  reason: For a prime $n$ condition (b) is satisfied, and (a) is that congruence.
+- relation: illuminates
+  target: grp.cosets.false-converse-of-fermat
+  reason: It explains which composite numbers behave like primes.

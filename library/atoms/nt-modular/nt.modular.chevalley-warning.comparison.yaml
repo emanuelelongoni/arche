@@ -1,0 +1,25 @@
+id: nt.modular.chevalley-warning.comparison
+kind: comparison
+cluster: nt-modular
+status: draft
+title: Counting zeros and comparing polynomials
+gist: One proof adds the values of an indicator polynomial, and the other asks how small its degree can be.
+body: |-
+  Both proofs use the same polynomial $P=\prod(1-f_i^{q-1})$, which is $1$ at the common zeros and $0$ elsewhere.
+
+  The proof by counting [[nt.modular.chevalley-warning.proof-count-the-zeros]] adds up its values. This gives more than one new zero. It shows that the number of common zeros is divisible by the characteristic, also when the constant terms are not $0$. The fact behind it is that the sums of small powers over $F$ vanish [[nt.modular.power-sum]].
+
+  The proof with reduced polynomials [[nt.modular.chevalley-warning.proof-reduced-polynomials]] compares $P$ with the polynomial that is $1$ at a single point. It gives no count. In exchange it shows where the bound comes from: every function on $F^n$ is given by exactly one reduced polynomial, and the function that singles out one point needs the full degree $n(q-1)$. It needs only that a polynomial in one variable has few roots.
+
+  Neither proof finds the zero. When the sum of the degrees is equal to $n$, both stop at the same place, since the monomial $X_1^{q-1}\cdots X_n^{q-1}$ is then allowed. The claim is false there [[nt.modular.false-chevalley-equal-degrees.witness]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.modular.chevalley-warning.proof-count-the-zeros
+- nt.modular.chevalley-warning.proof-reduced-polynomials
+requires:
+- atom: nt.modular.chevalley-warning
+  capability: read
+  reason: Know the statement that the proofs share.

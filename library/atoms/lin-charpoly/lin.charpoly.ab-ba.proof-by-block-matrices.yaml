@@ -1,0 +1,65 @@
+id: lin.charpoly.ab-ba.proof-by-block-matrices
+kind: proof
+cluster: lin-charpoly
+status: draft
+title: One block matrix that knows both products
+gist: A matrix of twice the size is brought to triangular form in two ways.
+body: |-
+  *The idea*
+
+  Put $tI$, $A$, $B$ and $I$ into one matrix of twice the size. Clearing one block produces $AB$, and clearing the other produces $BA$.
+
+  *The argument*
+
+  Work over the ring $R[t]$ with $M=\begin{pmatrix}tI&A\\B&I\end{pmatrix}$, where all blocks have size $n$.
+
+  *Step 1.* We have $\det M=\chi_{AB}(t)$. Multiply on the left by a matrix of determinant $1$:
+  $$\begin{pmatrix}I&-A\\0&I\end{pmatrix}\begin{pmatrix}tI&A\\B&I\end{pmatrix}=\begin{pmatrix}tI-AB&0\\B&I\end{pmatrix}.$$
+  The determinant of the right side is $\det(tI-AB)$.
+
+  *Step 2.* We have $t^n\det M=t^n\chi_{BA}(t)$. Multiply on the left by a matrix of determinant $t^n$:
+  $$\begin{pmatrix}I&0\\-B&tI\end{pmatrix}\begin{pmatrix}tI&A\\B&I\end{pmatrix}=\begin{pmatrix}tI&A\\0&tI-BA\end{pmatrix}.$$
+  The determinant of the right side is $t^n\det(tI-BA)$.
+
+  *Step 3.* The two polynomials are equal. The steps give $t^n\chi_{AB}(t)=t^n\chi_{BA}(t)$. Multiplying a polynomial by $t^n$ only shifts its coefficients, so the factor $t^n$ can be cancelled over every ring. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.charpoly.ab-ba
+requires:
+- atom: lin.charpoly.polynomials
+  capability: read
+  reason: Express both polynomials as determinants.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\det M=\chi_{AB}(t)$.
+  title: Eliminate below the identity block
+- id: s2
+  output: We have $t^n\det M=t^n\chi_{BA}(t)$.
+  title: Eliminate the other block
+- id: s3
+  output: The two polynomials are equal.
+  title: Compare
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The scalars commute.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $A$ and $B$ are square of the same size.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: The determinant of one matrix is found through each of the two products.
+  span: whole

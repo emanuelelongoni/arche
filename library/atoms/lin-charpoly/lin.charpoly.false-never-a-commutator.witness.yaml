@@ -1,0 +1,36 @@
+id: lin.charpoly.false-never-a-commutator.witness
+kind: witness
+cluster: lin-charpoly
+status: draft
+title: Differentiation and multiplication by the variable
+gist: On polynomials the product rule is exactly this relation.
+body: |-
+  *A space of infinite dimension*
+
+  Let $K$ be any field and $V=K[x]$. Let $B$ be multiplication by $x$ and let $A$ be differentiation, the linear map with $A(x^k)=kx^{k-1}$ for $k\ge1$ and $A(1)=0$. For every $f\in V$ the product rule gives
+  $$ABf-BAf=(xf)'-xf'=f.$$
+  So $AB-BA$ is the identity.
+
+  *A space of finite dimension in characteristic p*
+
+  Let $K$ have characteristic $p>0$. The polynomials divisible by $x^p$ form a subspace $U$ of $K[x]$. Multiplication by $x$ maps $U$ into itself, and so does differentiation, since $(x^pg)'=px^{p-1}g+x^pg'=x^pg'$. So $A$ and $B$ act on the quotient $K[x]/U$, which has the basis $1,x,\ldots,x^{p-1}$ and the dimension $p$. There too $AB-BA$ is the identity.
+
+  *What is true*
+
+  In finite dimension $n\ge1$ and characteristic $0$ the claim holds [[lin.charpoly.commutator]]. In characteristic $p$ the trace shows that $n$ must be a multiple of $p$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.charpoly.false-never-a-commutator
+requires:
+- atom: lin.charpoly.false-never-a-commutator
+  capability: read
+  reason: Test the claim on two spaces.
+parts:
+- id: a-space-of-infinite-dimension
+  title: A space of infinite dimension
+- id: a-space-of-finite-dimension-in-characteristic-p
+  title: A space of finite dimension in characteristic p
+- id: what-is-true
+  title: What is true

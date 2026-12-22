@@ -13,8 +13,11 @@ body: |-
 
   *Step 1.* $2\le |a|\le3$. From [[ring.euclid.side]], write $2=qa+r$. Then $a$ divides $2-r$, one of $1,2,3$. Thus $|a|\le3$, and zero and units are excluded.
 
-  *Step 2.* Both sizes work with either sign. For $2$, use the remainder $0$ or $1$ according to parity. For $3$, divide $b+1=3q+s$ with $s=0,1,2$ by the quoted integer division theorem. Then $b=3q+(s-1)$ and $s-1\in\{-1,0,1\}$. Negating the divisor only negates the quotient. Each listed divisor is a nonzero nonunit. $\blacksquare$
+  *Step 2.* Both sizes work with either sign. For $2$, use the remainder $0$ or $1$ according to parity. For $3$, divide $b+1=3q+s$ with $s=0,1,2$ by [[ring.euclid.integer-division]]. Then $b=3q+(s-1)$ and $s-1\in\{-1,0,1\}$. Negating the divisor only negates the quotient. Each listed divisor is a nonzero nonunit. $\blacksquare$
 requires:
+- atom: ring.euclid.integer-division
+  capability: apply
+  reason: Choose the representative of the shifted dividend modulo three in the range from zero to two.
 - atom: ring.euclid.side
   capability: apply
   reason: Restrict the possible remainders of the dividend two.
@@ -46,6 +49,3 @@ lean:
   path: lean/Arche/Lessons/Rings/SideDivisors.lean
   declaration: Arche.Division.integers
   scope: Bound the absolute value from divisibility of a nonzero difference, then exhibit quotients by integer division.
-annotations:
-  quoted:
-  - Integer division by a positive integer with a nonnegative remainder smaller than the divisor.

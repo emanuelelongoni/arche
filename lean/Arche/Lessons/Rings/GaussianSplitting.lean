@@ -1,4 +1,5 @@
 import Mathlib
+import Arche.Lessons.Rings.QuadraticNorm
 namespace Arche.Gauss
 open Zsqrtd
 abbrev G := GaussianInt
@@ -16,6 +17,7 @@ theorem conjugate (z : G) : (N z : G) = z * star z := by
   exact GaussianInt.natCast_natAbs_norm z
 
 theorem normPrime {z : G} (h : (N z).Prime) : Prime z := by
+  let _ : UniqueFactorizationMonoid G := Arche.QuadraticNorm.unique
   apply Irreducible.prime
   refine ⟨fun u => h.ne_one (unit.mpr u),?_⟩
   intro a b e
@@ -37,6 +39,7 @@ theorem split {p : ℕ} (hp : p.Prime) : Prime (p:G) ↔ ¬ Squares p := by
     by_contra n
     have nu : ¬ IsUnit (p:G) := fun u => hp.ne_one
       (Nat.eq_one_of_mul_eq_one_left (by simpa [normCast,sq] using unit.mpr u : p*p=1))
+    let _ : UniqueFactorizationMonoid G := Arche.QuadraticNorm.unique
     have bad : ¬ Irreducible (p:G) := mt Irreducible.prime n
     obtain ⟨a,b,e,ua,ub⟩ : ∃ a b : G, (p:G) = a*b ∧ ¬ IsUnit a ∧ ¬ IsUnit b := by
       simpa [irreducible_iff,nu,not_forall,not_or] using bad
@@ -97,6 +100,7 @@ theorem alternatives {p : ℕ} (hp : p.Prime) :
   have nz : (p:G) ≠ 0 := by exact_mod_cast hp.ne_zero
   have nu : ¬ IsUnit (p:G) := fun u => hp.ne_one
     (Nat.eq_one_of_mul_eq_one_left (by simpa [normCast,sq] using unit.mpr u : p*p=1))
+  let _ : UniqueFactorizationMonoid G := Arche.QuadraticNorm.unique
   obtain ⟨z,irr,b,e⟩ := WfDvdMonoid.exists_irreducible_factor nu nz
   have nb : ¬ IsUnit b := by
     intro u

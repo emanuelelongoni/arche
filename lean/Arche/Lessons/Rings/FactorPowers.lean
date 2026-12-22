@@ -1,3 +1,4 @@
+import Arche.Lessons.Rings.PrincipalTests
 import Mathlib.RingTheory.Int.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
@@ -389,11 +390,7 @@ theorem descent (a : Q) (ha : a ≠ 0) (hu : ¬ IsUnit a) :
     intro p hp
     exact (Multiset.mem_add.mp hp).elim (hs p) (ht p)
 
-theorem quadratic (four : let u : Q := ⟨1,2⟩
-                          let v : Q := ⟨1,-2⟩
-                          u*v = 3*7 ∧ u*v = 21 ∧ Irreducible (3:Q) ∧ Irreducible (7:Q) ∧
-                            Irreducible u ∧ Irreducible v ∧
-                            ([3,7,u,v] : List Q).Pairwise (fun a b => ¬ Associated a b)) :
+theorem quadratic :
     IsDomain Q ∧
     (∀ a : Q, a ≠ 0 → ¬ IsUnit a →
       ∃ s : Multiset Q, (∀ x ∈ s, Irreducible x) ∧ s.prod = a) ∧
@@ -410,7 +407,7 @@ theorem quadratic (four : let u : Q := ⟨1,2⟩
       Zsqrtd.norm_eq_zero_iff (by decide : (-5 : ℤ) < 0)] at e
   let u : Q := ⟨1,2⟩
   let v : Q := ⟨1,-2⟩
-  obtain ⟨_,_,a,b,c,d,dist⟩ := four
+  obtain ⟨_,_,a,b,c,d,dist⟩ := Arche.PrincipalTests.factorizations
   refine ⟨NoZeroDivisors.to_isDomain _, descent, by decide, ?_, 3 ::ₘ {7},u ::ₘ {v}, ?_, ?_, ?_, ?_, ?_⟩
   · rw [← Zsqrtd.norm_eq_one_iff' (by decide : (-5 : ℤ) ≤ 0)]
     decide

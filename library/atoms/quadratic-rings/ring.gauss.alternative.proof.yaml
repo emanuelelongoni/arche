@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Unless $p$ stays prime, write $p=z b$ with $z$ Gaussian prime and $b$ a nonunit. By [[ring.gauss.language]], $N(p)=p^2>1$ excludes zero and units. The quoted Gaussian unique factorisation theorem gives an irreducible factor $z$ by [[ring.content.unique]], and [[ring.content.ufd]] makes it prime. If $b$ were a unit, $p$ would be an associate of $z$ and hence prime by [[ring.gauss.unit-prime]], contrary to our case.
+  *Step 1.* Unless $p$ stays prime, write $p=z b$ with $z$ Gaussian prime and $b$ a nonunit. By [[ring.gauss.language]], $N(p)=p^2>1$ excludes zero and units. The Gaussian unique factorisation theorem [[ring.quadratic.gaussian-unique]] gives an irreducible factor $z$ by [[ring.content.unique]], and [[ring.content.ufd]] makes it prime. If $b$ were a unit, $p$ would be an associate of $z$ and hence prime by [[ring.gauss.unit-prime]], contrary to our case.
 
   *Step 2.* The chosen factor satisfies $p=N(z)=z\bar z$. By [[ring.residues.gaussian-norm]],
 
@@ -19,6 +19,9 @@ body: |-
 
   Both norms exceed $1$ because the factors are nonzero nonunits. By [[ring.divisibility.positive-factors]], one norm is a multiple $pk$ of $p$. Cancelling $p$ expresses $p$ as $k$ times the other norm. That norm exceeds $1$, so $k=1$. Both norms therefore equal $p$. This gives the second alternative. $\blacksquare$
 requires:
+- atom: ring.quadratic.gaussian-unique
+  capability: apply
+  reason: Obtain a factorisation of the integer prime in the larger ring before choosing one divisor.
 - atom: ring.gauss.language
   capability: read
   reason: Exclude zero and units by the norm of the input.
@@ -64,7 +67,4 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/GaussianSplitting.lean
   declaration: Arche.Gauss.alternatives
-  scope: Choose an irreducible divisor, rule out a unit cofactor and compute the norm and conjugate product.
-annotations:
-  quoted:
-  - The Gaussian integers form a unique factorisation domain, so a nonzero nonunit is prime exactly when it is irreducible.
+  scope: Use QuadraticNorm.unique and WfDvdMonoid.exists_irreducible_factor to choose a divisor, rule out a unit cofactor and compute the norm and conjugate product.

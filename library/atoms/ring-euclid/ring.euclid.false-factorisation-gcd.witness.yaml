@@ -12,13 +12,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $t^2=-5$ in $\mathbb C$ and $D=\{a+bt:a,b\in\mathbb Z\}$. This is a domain. It contains the distinct elements $0,1$, is closed under differences and has product
+  *Step 1.* Let $t^2=-5$ in $\mathbb C$ and $D=\{a+bt:a,b\in\mathbb Z\}$. This is the domain of [[ring.quadratic.norm]] for $n=5$. It contains the distinct elements $0,1$, is closed under differences and has product
   $$(a+bt)(c+dt)=(ac-5bd)+(ad+bc)t.$$
-  It inherits no zero divisors from $\mathbb C$, giving [[ring.forced.domain]]. Choose $t=i\sqrt5$, so $\overline t=-t$. For $z=a+bt$ set $N(z)=z\overline z=a^2+5b^2$. For $w=c+dt$ the product formula gives $\overline{zw}=(ac-5bd)-(ad+bc)t=(a-bt)(c-dt)=\overline z\,\overline w$. Rearranging the four factors gives $N(zw)=N(z)N(w)$. The norm is positive for nonzero $z$. A unit has norm $1$ by multiplying by the norm of its inverse, and $N(z)=1$ gives inverse $\overline z\in D$.
+  It inherits no zero divisors from $\mathbb C$, giving [[ring.forced.domain]]. Choose $t=i\sqrt5$, so $\overline t=-t$. For $z=a+bt$ set $N(z)=z\overline z=a^2+5b^2$. For $w=c+dt$ the product formula gives $\overline{zw}=(ac-5bd)-(ad+bc)t=(a-bt)(c-dt)=\overline z\,\overline w$. Rearranging the four factors gives $N(zw)=N(z)N(w)$. The norm is positive for nonzero $z$. As in [[ring.factors.minus-five]], a unit has norm $1$ by multiplying by the norm of its inverse, and $N(z)=1$ gives inverse $\overline z\in D$.
 
   *Step 2.* Every nonzero nonunit of $D$ factors into irreducibles. Use induction on $N(z)$. An irreducible already gives a factorisation. Otherwise [[ring.content.criteria]] gives $z=xy$ with two nonunits. Neither is zero, so both norms are at least $2$. Since their product is $N(z)$, each is smaller. Joining their factorisations gives one for $z$. This proves the factorisation hypothesis.
 
-  *Step 3.* A gcd $g$ of $21$ and $3u$, where $u=1+2t$, would have norm $63$. Both $3$ and $u$ divide both entries because $21=3\cdot7=u(1-2t)$. By greatestness they divide $g$. Taking norms in these divisibilities and in $g\mid21$, $g\mid3u$ gives
+  *Step 3.* A gcd $g$ of $21$ and $3u$, where $u=1+2t$, would have norm $63$. Both $3$ and $u$ divide both entries because $21=3\cdot7=u(1-2t)$. By the common divisor test [[ring.gcd.common]] and greatestness, both divide $g$. Taking norms in these divisibilities and in $g\mid21$, $g\mid3u$ gives
   $$9\mid N(g),\qquad21\mid N(g),\qquad N(g)\mid441,\qquad N(g)\mid189.$$
   Thus $N(g)$ divides $441-2\cdot189=63$. Of its positive divisors $1,3,7,9,21,63$ only $63$ is divisible by both $9$ and $21$.
 
@@ -28,6 +28,15 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.gcd.common
+  capability: read
+  reason: Check the two candidates against both entries before invoking greatestness.
+- atom: ring.factors.minus-five
+  capability: apply
+  reason: Use the unit test to give both nonunit factors norm at least two.
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: Specialise the multiplicative quadratic norm to the ring with a square root of negative five.
 - atom: ring.forced.domain
   capability: read
   reason: Check that the quadratic ring is a nontrivial commutative domain.
@@ -70,3 +79,7 @@ techniques:
   span:
   - factor
   citation: Induct on the positive integer norm of each nonunit being split.
+relations:
+- relation: illuminates
+  target: ring.gcd.twenty-one
+  reason: The norm obstruction rules out a gcd for the same pair for which the incompatible factors argument also rules out an lcm.

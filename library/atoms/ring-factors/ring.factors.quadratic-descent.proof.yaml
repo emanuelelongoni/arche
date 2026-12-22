@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The ring is a domain and every nonzero nonunit has integer norm at least $2$. Conjugating $a+bt$ to $a-bt$ gives the multiplicative norm
+  *Step 1.* The ring is a domain and every nonzero nonunit has integer norm at least $2$. Specialise [[ring.quadratic.norm]] to $n=5$. Conjugating $a+bt$ to $a-bt$ gives the multiplicative norm
   $$N(a+bt)=(a+bt)(a-bt)=a^2+5b^2.$$
   Conjugation respects products because replacing $t$ by $-t$ preserves $t^2=-5$. Thus
   $$N(xy)=xy\,\overline x\,\overline y=(x\overline x)(y\overline y)=N(x)N(y).$$
-  The sum of squares $a^2+5b^2$ vanishes only at zero, so a product of nonzero elements is nonzero. The ring is commutative with $1\ne0$, giving [[ring.forced.domain]]. Norm $1$ makes the conjugate an inverse, so nonzero nonunits have norm at least $2$.
+  The sum of squares $a^2+5b^2$ vanishes only at zero, so a product of nonzero elements is nonzero. The ring is commutative with $1\ne0$, giving [[ring.forced.domain]]. By [[ring.factors.minus-five]] only units have norm $1$, so nonzero nonunits have norm at least $2$.
 
   *Step 2.* Every nonzero nonunit factors into irreducibles. Otherwise choose a nonzero nonunit $z$ of least norm among those lacking such a product. Since an irreducible would itself supply a product, [[ring.content.criteria]] gives $z=xy$ with both factors nonunits. Neither can be zero. Thus
   $$N(x)=N(z)/N(y)<N(z),\qquad N(y)=N(z)/N(x)<N(z).$$
@@ -24,12 +24,21 @@ body: |-
 
   *Step 3.* The factorisation domain fails uniqueness at $21$. We have $N(21)=441$, so $21$ is nonzero and cannot have an inverse of integral norm. Since $t^2=-5$,
   $$(1+2t)(1-2t)=1-4t^2=21=3\cdot7.$$
-  We quote the quadratic factor test that these four elements are pairwise nonassociate irreducibles. Thus $3$ has no partner on the other side, contradicting the comparison required by [[ring.content.unique]]. $\blacksquare$
+  By [[ring.factors.four-atoms]], these four elements are pairwise nonassociate irreducibles. Thus $3$ has no partner on the other side, contradicting the comparison required by [[ring.content.unique]]. $\blacksquare$
 source:
   path: library/evidence/factor-powers.md
   original: true
 references: []
 requires:
+- atom: ring.factors.four-atoms
+  capability: apply
+  reason: Rule out a match for the factor three in the second product.
+- atom: ring.factors.minus-five
+  capability: apply
+  reason: Exclude norm one for each nonunit before the descent.
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: Measure a product by multiplying its two integer norms.
 - atom: ring.forced.domain
   capability: apply
   reason: Use the norm to check the domain property.
@@ -72,8 +81,7 @@ lean:
   path: lean/Arche/Lessons/Rings/FactorPowers.lean
   declaration: Arche.FactorPowers.quadratic
   scope: Includes IsDomain, existence by strong norm induction, nonzero nonunit 21 and two unmatched irreducible
-    lists. The explicit four-factor premise is PrincipalTests.factorizations, tested separately with the pending
-    certificate.
+    lists. Uses PrincipalTests.factorizations directly for irreducibility and nonassociation.
 proves: ring.factors.quadratic-descent
 techniques:
 - atom: tech.choose-an-extremal-object
@@ -84,6 +92,3 @@ techniques:
   citation: Apply minimality to both strictly smaller positive norms.
   span:
   - s2
-annotations:
-  quoted:
-  - The four factors of 21 in the two displayed products are pairwise nonassociate irreducibles (ring.factors.four-atoms).

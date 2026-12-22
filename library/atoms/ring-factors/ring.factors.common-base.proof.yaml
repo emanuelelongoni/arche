@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Each element has a reduced expression or is itself its unit coefficient. By [[ring.content.unique]], each nonzero nonunit factors. Collect the classes by [[ring.factors.collect]]. For a unit use no factors as allowed in [[ring.factors.base]].
 
-  *Step 2.* The second product can use the representatives of the first base wherever its classes are already listed there. Retain the first base. If the expression of $a$ is prescribed, keep even its unused positions. A class that occurs in $b$ may already have a representative in just such a position. If a member $q_j$ of the second is associate to $p_i$ in the first, the quoted unit description of associates [[ring.factors.associates]] gives $q_j=w_jp_i$. Then
+  *Step 2.* The second product can use the representatives of the first base wherever its classes are already listed there. Retain the first base. If the expression of $a$ is prescribed, keep even its unused positions. A class that occurs in $b$ may already have a representative in just such a position. If a member $q_j$ of the second is associate to $p_i$ in the first, the unit description of associates [[ring.factors.classes]] gives $q_j=w_jp_i$. Then
   $$q_j^{f_j}=w_j^{f_j}p_i^{f_j}.$$
   Each $w_j^{f_j}$ is a unit with inverse $(w_j^{-1})^{f_j}$. Multiply the second coefficient by all these units to obtain its new coefficient $v$. The first coefficient $u$ stays fixed.
 
@@ -35,7 +35,7 @@ requires:
 - atom: ring.factors.base
   capability: apply
   reason: Represent a unit by its empty support.
-- atom: ring.factors.associates
+- atom: ring.factors.classes
   capability: apply
   reason: Identify representatives in the overlap before taking the union.
 parts:
@@ -77,6 +77,3 @@ lean:
     adds exactly the missing classes and recovers the second unit from equality of counts. The common theorem
     preserves the first unit and all original exponents, padding only by zeros.
 proves: ring.factors.common-base
-annotations:
-  quoted:
-  - In a domain the associates of an element are exactly its unit multiples (ring.factors.classes).

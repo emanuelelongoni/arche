@@ -5,17 +5,20 @@ status: draft
 title: Gcd existence in a UFD
 gist: Every pair of elements in a unique factorisation domain has a gcd, including pairs containing zero.
 body: |-
-  Every unique factorisation domain [[ring.content.unique]] is a **gcd domain**. That is, for all $a,b$ there exists an element $d$ satisfying the gcd condition [[ring.factors.exponent-gcd]] with divisibility [[ring.content.criteria]].
+  Every unique factorisation domain [[ring.content.unique]] is a gcd domain [[ring.gcd.domains]]. That is, for all $a,b$ there exists an element $d$ satisfying the gcd condition [[ring.gcd.extrema]] with divisibility [[ring.content.criteria]].
   $$d\mid a,\quad d\mid b,\qquad \forall z,\quad (z\mid a\ \text{and}\ z\mid b)\Longrightarrow z\mid d.$$
 source:
   path: library/evidence/factor-powers.md
   original: true
 references: []
 requires:
+- atom: ring.gcd.domains
+  capability: read
+  reason: Require a greatest common divisor for every pair, with no restriction at zero.
 - atom: ring.content.unique
   capability: read
   reason: Require existence and uniqueness on nonzero nonunits.
-- atom: ring.factors.exponent-gcd
+- atom: ring.gcd.extrema
   capability: read
   reason: Use the common divisor and greatestness conditions for arbitrary pairs.
 - atom: ring.content.criteria

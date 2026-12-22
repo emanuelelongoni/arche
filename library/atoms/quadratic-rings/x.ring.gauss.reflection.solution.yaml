@@ -11,10 +11,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The point lies on an axis or a diagonal. For $z=x+yi$, multiply $x-yi$ by the four units from [[ring.residues.gaussian-units]]. The equations $z=\pm\bar z$ give $y=0$ or $x=0$. Since $i\bar z=y+xi$, the other two give $y=x$ or $y=-x$. Each condition conversely gives a unit multiplier.
+  *Step 1.* The point lies on an axis or a diagonal. For $z=x+yi$, the associate class of $x-yi$ consists of its rotations by the units [[ring.residues.gaussian-units]], as computed in [[ring.factors.gaussian-class]]. The equations $z=\pm\bar z$ give $y=0$ or $x=0$. Since $i\bar z=y+xi$, the other two give $y=x$ or $y=-x$. Each condition conversely gives a unit multiplier.
 
   *Step 2.* Exactly the points in the answer qualify. On the axes apply [[ring.gauss.axes]]. On either diagonal away from zero we have $z=x(1\pm i)$. By [[ring.gauss.off-axis]] the test is primality of $2x^2$. This holds exactly when $x^2=1$, giving all four sign choices. $\blacksquare$
 requires:
+- atom: ring.factors.gaussian-class
+  capability: apply
+  reason: Reduce association with the reflection to four coordinate comparisons.
 - atom: ring.residues.gaussian-units
   capability: apply
   reason: Test all four possible multipliers of the conjugate.

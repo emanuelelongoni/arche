@@ -11,12 +11,17 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The possible lines are $y=0$, $x=0$, $y=x$ and $y=-x$. Write $z=x+yi$. Mutual divisibility in [[ring.factors.associates]] gives $z=u\bar z$ and $\bar z=vz$. Since a prime is nonzero, $z(1-uv)=0$ forces $uv=1$ by [[ring.forced.domain]]. Conversely a unit multiplier gives both divisibilities by inversion. By [[ring.residues.gaussian-units]], the possibilities for $u\bar z$ are $x-yi,-x+yi,y+xi,-y-xi$. Equating each to $z$ gives the four conditions in order. Substitution also proves the converse.
+  *Step 1.* The possible lines are $y=0$, $x=0$, $y=x$ and $y=-x$. Write $z=x+yi$. In the Gaussian domain [[ring.forced.domain]], the associates of $\bar z$ in the sense of [[ring.factors.associates]] are its rotations by the four units [[ring.residues.gaussian-units]]. Substituting $(x,-y)$ in [[ring.factors.gaussian-class]] gives
+  $$x-yi,\qquad -x+yi,\qquad y+xi,\qquad -y-xi.$$
+  Equating each to $z$ gives the four conditions in order. Substitution also proves the converse.
 
   *Step 2.* The axis points that qualify are associates of positive primes congruent to three modulo four. Apply [[ring.gauss.axes]] when $xy=0$. Each point in that list satisfies one of the first two equations.
 
   *Step 3.* The diagonal points that qualify are exactly $\pm1\pm i$. Off the axes we have $z=x(1\pm i)$. By [[ring.gauss.off-axis]], $N(z)=2x^2$ must be prime. Since $2>1$, we need $x^2=1$. Conversely all four choices have prime norm $2$ and lie on the two diagonals. $\blacksquare$
 requires:
+- atom: ring.factors.gaussian-class
+  capability: apply
+  reason: List the four points in the associate class of the reflected point.
 - atom: ring.residues.gaussian-units
   capability: apply
   reason: Enumerate all rotations that could restore the reflected point.
@@ -28,10 +33,10 @@ requires:
   reason: Test primality on each diagonal by the integer norm.
 - atom: ring.factors.associates
   capability: read
-  reason: Turn mutual divisibility into two coordinate equations.
+  reason: Interpret the hypothesis as membership in the associate class of the conjugate.
 - atom: ring.forced.domain
   capability: apply
-  reason: Cancel the nonzero prime to see that the multiplier is invertible.
+  reason: Use the domain condition behind the unit description of associates.
 source:
   path: library/evidence/gaussian-primes.md
   original: true
@@ -65,4 +70,4 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/GaussianAxes.lean
   declaration: Arche.Gauss.selfConjugate
-  scope: Both implications for a prime, with absolute values encoding the independent signs.
+  scope: PrincipalTests.gaussianClass gives the rotations. Both implications use absolute values for the independent signs.

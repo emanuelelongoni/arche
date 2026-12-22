@@ -11,10 +11,33 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $p$ is Gaussian prime exactly when $X^2+1$ is prime over $\mathbb F_p$. By the quoted principal ideal theorems both rings are principal ideal domains. Both generators are nonzero. The quoted quotient criterion tests each generator by asking whether its quotient is a field in the sense of [[ring.witt.field]]. The isomorphism of [[ring.gauss.quotients]] makes the answers identical.
+  *Step 1.* $p$ is Gaussian prime exactly when $X^2+1$ is prime over $\mathbb F_p$. The Gaussian integers are a principal ideal domain by [[ring.quadratic.gaussian-principal]], and the same holds for $\mathbb F_p[X]$ by [[ring.ideals.polynomial-pid]]. The generators are nonzero since $p>0$ and $X^2+1$ has leading coefficient $1$.
 
-  *Step 2.* $p$ is Gaussian prime exactly when $X^2+1$ has no root over $\mathbb F_p$. Over the field [[ring.residues.prime-field]], prime and irreducible coincide for polynomials by the quoted principal ideal theorem. The leading coefficient remains $1$, so apply [[ring.reduction.quadratic]]. Even for $p=2$ the degree is two, but $1^2+1=0$ in that field, and $2=(1+i)(1-i)$ splits. Combining the two equivalences therefore tests the original integer by the absence of a root. $\blacksquare$
+  In either ring, a prime element is irreducible by [[ring.factors.pid-prime]], so its ideal is maximal among proper principal ideals by [[ring.factors.maximal-principal]]. Since every ideal is principal, the ideal is maximal. Conversely a maximal ideal is prime by [[ring.spec.maximal]], so its nonzero generator is prime by [[ring.factors.prime-ideal]]. By [[ring.maximal.field]] the quotient is therefore a field [[ring.witt.field]] exactly when its generator is prime. The isomorphism of [[ring.gauss.quotients]] makes the answers identical.
+
+  *Step 2.* $p$ is Gaussian prime exactly when $X^2+1$ has no root over $\mathbb F_p$. Over the field [[ring.residues.prime-field]], prime and irreducible coincide for polynomials by [[ring.factors.pid-prime]]. The leading coefficient remains $1$, so apply [[ring.reduction.quadratic]]. Even for $p=2$ the degree is two, but $1^2+1=0$ in that field, and $2=(1+i)(1-i)$ splits. Combining the two equivalences therefore tests the original integer by the absence of a root. $\blacksquare$
 requires:
+- atom: ring.maximal.field
+  capability: apply
+  reason: Read maximality in each ring as a field property of its quotient.
+- atom: ring.factors.prime-ideal
+  capability: apply
+  reason: Recover a prime element from its nonzero principal prime ideal.
+- atom: ring.spec.maximal
+  capability: apply
+  reason: Deduce that a maximal ideal passes the prime ideal test.
+- atom: ring.factors.maximal-principal
+  capability: apply
+  reason: Test irreducibility against all larger proper principal ideals.
+- atom: ring.factors.pid-prime
+  capability: apply
+  reason: Identify primality and irreducibility in both rings, in particular for the quadratic.
+- atom: ring.ideals.polynomial-pid
+  capability: apply
+  reason: Use the corresponding principal ideal property for polynomials over the residue field.
+- atom: ring.quadratic.gaussian-principal
+  capability: apply
+  reason: Ensure all ideals in the Gaussian ring are principal when testing maximality of $(p)$.
 - atom: ring.witt.field
   capability: read
   reason: Interpret the inverse property carried by the quotient isomorphisms.
@@ -57,13 +80,9 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/GaussianAxes.lean
   declaration: Arche.Gauss.test
-  scope: Both equivalences for every positive prime, including two.
-annotations:
-  quoted:
-  - The Gaussian integers and the polynomial ring over a field are principal ideal domains. In such domains prime
-    and irreducible coincide.
-  - A nonzero element of a principal ideal domain is prime precisely when its principal ideal is maximal, equivalently
-    when the quotient is a field.
+  scope: Both equivalences include two. The criterion uses QuadraticNorm.principal and PrincipalTests.pid.
+    The primeField lemma uses MaximalIdeals.fieldCriterion, PrincipalIdealRing.isMaximal_of_irreducible,
+    Ideal.IsMaximal.isPrime and PrincipalTests.primeTest.
 techniques:
 - atom: tech.transport-structure-along-an-isomorphism
   citation: Carry the field property between the two quotient presentations.

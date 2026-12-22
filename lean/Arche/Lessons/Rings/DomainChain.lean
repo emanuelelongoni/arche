@@ -1,3 +1,7 @@
+import Arche.Lessons.Rings.PrincipalTests
+import Arche.Lessons.Rings.FactorPowers
+import Arche.Lessons.Rings.RationalExponents
+import Arche.Lessons.Rings.FactorChains
 import Arche.Lessons.Rings.MinusNineteen
 
 namespace Arche.DomainChain
@@ -81,23 +85,16 @@ theorem chain (R : Type) [CommRing R] [IsDomain R]
     exact ⟨s,hs,e ▸ Associated.refl _⟩
   have fail : ¬ ip Q := fun h => three.2 (h _ three.1)
   have notUnique : ¬ UniqueFactorizationMonoid Q := fun h => fail (((graph Q).2.mp h).2)
-  exact ⟨fun A _ _ => ⟨principalOfDivision A,fun _ => inferInstance,graph A⟩,
+  exact ⟨fun A _ _ => ⟨principalOfDivision A,fun _ => Arche.FactorChains.pid A,graph A⟩,
     ⟨inferInstance,principal,noDivision⟩,polynomialGap,
     ⟨domainQ,factors,notUnique,fun g => notUnique ((graph Q).1.mpr ⟨factors,g⟩),fail⟩,
     ⟨domainS,noFactors none proper⟩⟩
 
 open Arche.Minus19
 
-theorem strictChain
-    (graph : ∀ (A : Type) [CommRing A] [IsDomain A],
-      (UniqueFactorizationMonoid A ↔ fd A ∧ IsGCDMonoid A) ∧
-      (UniqueFactorizationMonoid A ↔ fd A ∧ ip A))
-    (domainQ : IsDomain Q)
-    (descent : ∀ a : Q, a ≠ 0 → ¬ IsUnit a →
-      ∃ s : Multiset Q, (∀ x ∈ s, Irreducible x) ∧ s.prod = a)
-    (three : Irreducible (3:Q) ∧ ¬ Prime (3:Q))
-    (domainS : IsDomain S) (none : ∀ f : S, ¬ Irreducible f)
-    (proper : ∃ f : S, f ≠ 0 ∧ ¬ IsUnit f) :
+open Arche.RationalExponents
+
+theorem strictChain :
     (∀ (A : Type) [CommRing A] [IsDomain A],
       (IsEuclideanDomain A → IsPrincipalIdealRing A) ∧
       (IsPrincipalIdealRing A → UniqueFactorizationMonoid A) ∧
@@ -107,6 +104,13 @@ theorem strictChain
     (UniqueFactorizationMonoid ℤ[X] ∧ ¬ IsPrincipalIdealRing ℤ[X]) ∧
     (IsDomain Q ∧ fd Q ∧ ¬ UniqueFactorizationMonoid Q ∧ ¬ IsGCDMonoid Q ∧ ¬ ip Q) ∧
     (IsDomain S ∧ ¬ fd S) := by
-  exact chain R principal noEuclidean graph domainQ descent three domainS none proper
+  obtain ⟨dom,_,irr,_,_,_,_,_,np⟩ := Arche.PrincipalTests.witness
+  refine chain R principal noEuclidean Arche.FactorChains.graph
+    dom Arche.FactorPowers.descent ⟨irr,np⟩ clearing.2.2.1 noIrreducible ?_
+  refine ⟨v 1 - const 0, ?_, linear one_ne_zero 0⟩
+  rw [← subX 1,← subC 1,← map_sub]
+  intro h
+  have bad := (inj (q := 1) one_ne_zero) (h.trans (map_zero (sub 1)).symm)
+  simp at bad
 
 end Arche.DomainChain

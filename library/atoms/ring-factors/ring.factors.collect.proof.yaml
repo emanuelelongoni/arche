@@ -12,19 +12,22 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every irreducible list gives a reduced expression. For each class occurring among the factors choose a member $p_i$. Using the quoted unit description of associates [[ring.factors.associates]], write the $e_i$ factors of this class as $p_i u_{ij}$. Their product is
+  *Step 1.* Every irreducible list gives a reduced expression. For each class occurring among the factors choose a member $p_i$. Using the unit description of associates [[ring.factors.classes]], write the $e_i$ factors of this class as $p_i u_{ij}$. Their product is
   $$p_i^{e_i}\prod_{j=1}^{e_i}u_{ij}.$$
   Gather the units over all classes into a single unit. Since every chosen class occurs, this gives a reduced expression as defined in [[ring.factors.base]].
 
   *Step 2.* Two lists match exactly when their positive class counts agree. A matching preserves the number of entries in each class. Conversely equal counts allow pairing within each class, and the pairings together match the lists. With positive exponents, equality of counts includes equality of the sets of classes and hence of the base sizes.
 
-  *Step 3.* The test covers every reduced expression of the nonzero nonunit. Expand each power into that many copies of its base element. There is a copy available to absorb the unit, since the empty product would give a unit. The quoted invariance of irreducibility under unit multiples keeps this a list of irreducibles in the same classes. Applying the count comparison to all such lists gives exactly essential uniqueness [[ring.factors.decomposition]]. $\blacksquare$
+  *Step 3.* The test covers every reduced expression of the nonzero nonunit. Expand each power into that many copies of its base element. There is a copy available to absorb the unit, since the empty product would give a unit. Invariance of irreducibility under unit multiples [[ring.factors.stable]] keeps this a list of irreducibles in the same classes. Applying the count comparison to all such lists gives exactly essential uniqueness [[ring.factors.decomposition]]. $\blacksquare$
 source:
   path: library/evidence/factor-powers.md
   original: true
 references: []
 requires:
-- atom: ring.factors.associates
+- atom: ring.factors.stable
+  capability: apply
+  reason: Keep irreducibility when absorbing a unit into a factor.
+- atom: ring.factors.classes
   capability: apply
   reason: Identify factors that belong to one class and differ by unit multiples.
 - atom: ring.factors.base
@@ -73,7 +76,3 @@ lean:
     irreducible list of the same product to every reduced class expression, lifting representatives and absorbing
     the residual unit into one factor.
 proves: ring.factors.collect
-annotations:
-  quoted:
-  - In a domain the associates of an element are exactly its unit multiples (ring.factors.classes). A unit
-    multiple of an irreducible is irreducible (ring.factors.stable).

@@ -7,7 +7,7 @@ gist: An lcm of two nonzero elements in a UFD takes the larger multiplicity in e
 body: |-
   In a unique factorisation domain [[ring.content.unique]], let $a,b$ be nonzero with expressions on one base [[ring.factors.base]]
   $$a=u\prod_i p_i^{e_i},\qquad b=v\prod_i p_i^{f_i}.$$
-  An **lcm** is a common multiple dividing every common multiple. With divisibility as in [[ring.content.criteria]], the product
+  An lcm in the sense of [[ring.gcd.extrema]] is a common multiple dividing every common multiple. With divisibility as in [[ring.content.criteria]], the product
   $$\prod_i p_i^{\max(e_i,f_i)}$$
   is such an element. For example $2^3\cdot3^2\cdot5=360$ is an lcm of $60=2^2\cdot3\cdot5$ and $72=2^3\cdot3^2$.
 source:
@@ -15,6 +15,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Compare the proposed product with every common multiple.
 - atom: ring.content.unique
   capability: read
   reason: Assume the domain in which all lcm multiplicities are intrinsic.

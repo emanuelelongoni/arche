@@ -13,8 +13,14 @@ body: |-
 
   *Step 1.* $z$ is nonzero and is not a unit. The norm is greater than $1$. Zero has norm zero and the units have norm $1$ by [[ring.gauss.language]].
 
-  *Step 2.* Every factorisation has a unit factor. If $z=ab$, [[ring.residues.gaussian-norm]] gives $N(z)=N(a)N(b)$. Both norms are positive because both factors are nonzero. By [[ring.divisibility.positive-factors]] one equals $1$. Thus $z$ is irreducible by [[ring.content.criteria]], hence prime by the quoted unique factorisation theorem for Gaussian integers. $\blacksquare$
+  *Step 2.* Every factorisation has a unit factor. If $z=ab$, [[ring.residues.gaussian-norm]] gives $N(z)=N(a)N(b)$. Both norms are positive because both factors are nonzero. By [[ring.divisibility.positive-factors]] one equals $1$. Thus $z$ is irreducible by [[ring.content.criteria]]. The Gaussian integers have unique factorisation by [[ring.quadratic.gaussian-unique]], so [[ring.content.ufd]] makes $z$ prime. $\blacksquare$
 requires:
+- atom: ring.content.ufd
+  capability: apply
+  reason: Conclude primality once a prime norm has forced irreducibility.
+- atom: ring.quadratic.gaussian-unique
+  capability: apply
+  reason: Place the norm argument in a domain where the irreducible element it produces is prime.
 - atom: ring.gauss.language
   capability: apply
   reason: Recognise the elements of norm one.
@@ -43,7 +49,7 @@ steps:
   output: $z$ is nonzero and is not a unit.
 - id: s2
   title: Test a product
-  output: Every factorisation has a unit factor.
+  output: Every factorisation has a unit factor, so $z$ is irreducible and hence prime.
   after:
   - s1
 hypotheses:
@@ -54,7 +60,4 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/GaussianSplitting.lean
   declaration: Arche.Gauss.normPrime
-  scope: Convert prime natural norm to irreducibility, then apply primality of irreducibles in the Euclidean ring.
-annotations:
-  quoted:
-  - The Gaussian integers form a unique factorisation domain, so a nonzero nonunit is prime exactly when it is irreducible.
+  scope: Convert prime natural norm to irreducibility, then apply Irreducible.prime with QuadraticNorm.unique.

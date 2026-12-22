@@ -16,7 +16,7 @@ body: |-
   $$0<\delta(ax+by)<\delta(a).$$
   The first condition makes this combination nonzero. It lies in $I$ by absorption and addition [[ring.split.ideals]], contradicting minimality. Thus $I\subseteq(a)$, and absorption gives $(a)\subseteq I$.
 
-  *Step 2.* A principal ideal domain admits a function satisfying the first two conditions. We quote the theorem that every principal ideal domain has unique factorisation. For $a\ne0$, count its irreducible factors with multiplicity, ignoring its unit factor. This number $n(a)$ is well defined by [[ring.content.unique]], with $n(a)=0$ for units. Put
+  *Step 2.* A principal ideal domain admits a function satisfying the first two conditions. Every principal ideal domain has unique factorisation by [[ring.factors.pid-unique]]. For $a\ne0$, count its irreducible factors with multiplicity, ignoring its unit factor. This number $n(a)$ is well defined by [[ring.content.unique]], with $n(a)=0$ for units. Put
   $$\delta(0)=0,\qquad \delta(a)=2^{n(a)}\quad(a\ne0).$$
   Only zero has value zero. If $a,b\ne0$, combining their factorisations gives $n(ab)=n(a)+n(b)$, so $\delta(ab)=\delta(a)\delta(b)\ge\delta(a)$. For $a=0$ the two values coincide.
 
@@ -46,6 +46,9 @@ requires:
 - atom: ring.divisors.ring
   capability: apply
   reason: Show the linear combinations are closed under multiplication by ring elements.
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: Ensure that counting irreducible factors with multiplicity gives a well-defined number.
 parts:
 - id: idea
   title: The idea
@@ -93,6 +96,3 @@ techniques:
   span:
   - least
   citation: Compare the original ideal and the ideal of the chosen element both ways.
-annotations:
-  quoted:
-  - Every principal ideal domain has unique factorisation.

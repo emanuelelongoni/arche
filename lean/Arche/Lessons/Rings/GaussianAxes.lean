@@ -48,23 +48,10 @@ theorem castPrime (p : ℕ) : Prime (p:G) ↔ p.Prime ∧ p%4 = 3 := by
 def Axis (z : G) := z.re = 0 ∨ z.im = 0
 theorem onAxis (n : ℕ) (z : G) : Associated (n:G) z ↔
     z = ⟨n,0⟩ ∨ z = ⟨-(n:ℤ),0⟩ ∨ z = ⟨0,n⟩ ∨ z = ⟨0,-(n:ℤ)⟩ := by
-  constructor
-  · rintro ⟨u,rfl⟩
-    rcases (Arche.FiniteDichotomy.gaussianUnits _).mp u.isUnit with e|e|e|e
-    · left;rw [e,mul_one,natCast_val]
-    · right;left;rw [e];ext <;> simp
-    · right;right;left;rw [e];ext <;> simp
-    · right;right;right;rw [e];ext <;> simp
-  · rintro (rfl|rfl|rfl|rfl)
-    · rw [← natCast_val]
-    · convert associated_mul_unit_right (n:G) (-1) isUnit_one.neg using 1
-      ext <;> simp
-    · have h := associated_mul_unit_right (n:G) i ((Arche.FiniteDichotomy.gaussianUnits _).mpr (by simp [i]))
-      convert h using 1
-      ext <;> simp [i]
-    · have h := associated_mul_unit_right (n:G) (⟨0,-1⟩:G) ((Arche.FiniteDichotomy.gaussianUnits _).mpr (by simp))
-      convert h using 1
-      ext <;> simp
+  have eq := Arche.PrincipalTests.gaussianClass n 0 z
+  unfold Arche.PrincipalTests.J at eq
+  rw [Ideal.span_singleton_eq_span_singleton] at eq
+  simpa only [neg_zero, natCast_val] using eq
 
 theorem axes (z : G) (h : Axis z) : Prime z ↔ ∃ p : ℕ, p.Prime ∧ p%4=3 ∧ Associated (p:G) z := by
   constructor
@@ -123,23 +110,12 @@ theorem onePrime {z : G} (h : Prime z) : ∃! p : ℕ, p.Prime ∧ z ∣ (p:G) :
 theorem diagonals (z : G) : Associated z (star z) ↔
     Axis z ∨ z.im = z.re ∨ z.im = -z.re := by
   obtain ⟨x,y⟩ := z
-  constructor
-  · rintro ⟨u,h⟩
-    rcases (Arche.FiniteDichotomy.gaussianUnits _).mp u.isUnit with e|e|e|e <;>
-      rw [e] at h <;> have a := congrArg Zsqrtd.re h <;> have b := congrArg Zsqrtd.im h <;>
-      simp [Axis] at a b ⊢ <;> omega
-  · intro h
-    change (x=0 ∨ y=0) ∨ y=x ∨ y= -x at h
-    have mul (w : G) (hw : IsUnit w) (e : (⟨x,y⟩:G)*w = star (⟨x,y⟩:G)) :
-        Associated (⟨x,y⟩:G) (star (⟨x,y⟩:G)) :=
-      ⟨hw.unit,by rw [hw.unit_spec,e]⟩
-    rcases h with (h|h)|h|h
-    · apply mul (-1) isUnit_one.neg;ext <;> simp [h]
-    · apply mul 1 isUnit_one;ext <;> simp [h]
-    · apply mul ⟨0,-1⟩ ((Arche.FiniteDichotomy.gaussianUnits _).mpr (by simp))
-      ext <;> simp [h]
-    · apply mul ⟨0,1⟩ ((Arche.FiniteDichotomy.gaussianUnits _).mpr (by simp))
-      ext <;> simp [h]
+  have eq := Arche.PrincipalTests.gaussianClass x y (star (⟨x,y⟩ : G))
+  unfold Arche.PrincipalTests.J at eq
+  rw [Ideal.span_singleton_eq_span_singleton] at eq
+  rw [eq]
+  simp [Axis, Zsqrtd.ext_iff]
+  omega
 
 theorem selfConjugate {z : G} (h : Prime z) : Associated z (star z) ↔
     (∃ p : ℕ, p.Prime ∧ p%4=3 ∧ Associated (p:G) z) ∨

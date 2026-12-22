@@ -1,3 +1,4 @@
+import Arche.Lessons.Rings.UniqueDivision
 import Arche.Lessons.Rings.Euclid
 
 namespace Arche.Minus19
@@ -86,7 +87,7 @@ theorem arithmetic : (∀ z : R, IsUnit z ↔ z = 1 ∨ z = -1) ∧
   · rcases low z h with rfl|rfl|rfl <;> norm_num [N]
   omega
 
-def Side (z : R) : Prop := z ≠ 0 ∧ ¬ IsUnit z ∧ ∀ b : R, ∃ q r, b = q*z+r ∧ (r = 0 ∨ IsUnit r)
+abbrev Side (z : R) := Arche.Division.Side z
 
 
 theorem choices {z : R} (h : Side z) (x : R) : z ∣ x ∨ z ∣ x-1 ∨ z ∣ x+1 := by
@@ -125,21 +126,28 @@ theorem noSide : ¬ ∃ z : R, Side z := by
 
 theorem noEuclidean : ¬ IsEuclideanDomain R := by
   classical
-  rintro ⟨d,_,div⟩
-  let P := fun n => ∃ z : Nonzero R, ¬ IsUnit z.1 ∧ d z = n
+  rintro ⟨d,lowerD,div⟩
+  -- The value at zero is irrelevant to both division and minimality.
+  let δ : R → ℕ := fun x => if h : x ≠ 0 then d ⟨x,h⟩ else 0
+  have pair : Arche.Division.Pair δ := by
+    constructor
+    · rintro a b ⟨c,rfl⟩ hn
+      have ha := left_ne_zero_of_mul hn
+      have hc := right_ne_zero_of_mul hn
+      simpa only [δ,dite_eq_left ha,dite_eq_left hn] using lowerD ⟨a,ha⟩ ⟨c,hc⟩
+    · intro a b ha
+      obtain ⟨q,r,e,hr⟩ := div ⟨a,ha⟩ b
+      refine ⟨q,r,e,hr.imp_right ?_⟩
+      rintro ⟨nr,hlt⟩
+      simpa only [δ,dite_eq_left nr,dite_eq_left ha] using hlt
+  let P := fun n => ∃ z : R, z ≠ 0 ∧ ¬ IsUnit z ∧ δ z = n
   have two := arithmetic.2.2.1
-  have hp : ∃ n, P n := ⟨_,⟨2,two.ne_zero⟩,two.not_isUnit,rfl⟩
-  obtain ⟨z,hu,hz⟩ := Nat.find_spec hp
+  have hp : ∃ n, P n := ⟨_,2,two.ne_zero,two.not_isUnit,rfl⟩
+  obtain ⟨z,hz,hu,e⟩ := Nat.find_spec hp
   apply noSide
-  refine ⟨z.1,z.2,hu,?_⟩
-  intro b
-  obtain ⟨q,r,e,hr⟩ := div z b
-  refine ⟨q,r,e,?_⟩
-  rcases hr with zero|⟨nr,lt⟩
-  · exact Or.inl zero
-  right
-  by_contra nu
-  rw [hz] at lt
-  exact Nat.find_min hp lt ⟨⟨r,nr⟩,nu,rfl⟩
+  refine ⟨z,Arche.Division.least pair hz hu ?_⟩
+  intro r hr nr
+  rw [e]
+  exact Nat.find_min' hp ⟨r,hr,nr,rfl⟩
 
 end Arche.Minus19

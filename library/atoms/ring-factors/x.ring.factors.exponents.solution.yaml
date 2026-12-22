@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For a base element $p=p_i$ we have $b=p^{f_i}x$ with $p\nmid x$. Here $x=v\prod_{j\ne i}p_j^{f_j}$. By the quoted implication [[ring.content.ufd]], $p$ is prime. It cannot divide a unit. If it divided the remaining product, repeated application of the prime test [[ring.content.criteria]] would make it divide some $p_j$ with $j\ne i$. Irreducibility of $p_j$ would then make it associate to $p$, excluded by [[ring.factors.base]].
+  *Step 1.* For a base element $p=p_i$ we have $b=p^{f_i}x$ with $p\nmid x$. Here $x=v\prod_{j\ne i}p_j^{f_j}$. By [[ring.content.ufd]], $p$ is prime. It cannot divide a unit. If it divided the remaining product, repeated application of the prime test [[ring.content.criteria]] would make it divide some $p_j$ with $j\ne i$. Irreducibility of $p_j$ would then make it associate to $p$, excluded by [[ring.factors.base]].
 
   *Step 2.* Divisibility is equivalent to all the stated inequalities. If $a\mid b$, then
   $$p^{e_i}\mid a=u\prod_j p_j^{e_j}\mid b=p^{f_i}x.$$
@@ -97,6 +97,3 @@ lean:
     and rules out divisibility of the remainder by primality and nonassociation. strip cancels copies. Includes
     both extrema and the finite representative equivalence.
 solves: x.ring.factors.exponents
-annotations:
-  quoted:
-  - Every irreducible in a UFD is prime. The proof of ring.content.ufd is ring.content.ufd.proof.

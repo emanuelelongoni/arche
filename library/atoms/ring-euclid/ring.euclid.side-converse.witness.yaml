@@ -11,10 +11,16 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Absolute value gives a Euclidean pair on $\mathbb Z$. For nonzero $a,b$, $|ab|=|a||b|\ge|a|$. The quoted integer division theorem gives a remainder between $0$ and $|a|-1$, changing the quotient sign if $a<0$. These are the two conditions of [[ring.euclid.norm]].
+  *Step 1.* Absolute value gives a Euclidean pair on $\mathbb Z$. For nonzero $a,b$, $|ab|=|a||b|\ge|a|$. The signed division theorem [[ring.euclid.integer-division]] gives a remainder between $0$ and $|a|-1$, changing the quotient sign if $a<0$. This gives both conditions of [[ring.euclid.norm]] for the pair [[ring.euclid.absolute]].
 
   *Step 2.* $3$ fails the minimum test. By [[ring.euclid.side-integers]], $3$ is a universal side divisor. Yet $2$ is a nonzero nonunit because no integer multiple of $2$ equals $1$, and $|2|=2<3=|3|$. $\blacksquare$
 requires:
+- atom: ring.euclid.absolute
+  capability: apply
+  reason: Fix the absolute value norm when comparing the side divisor with two.
+- atom: ring.euclid.integer-division
+  capability: apply
+  reason: Bound the remainder for either sign of the integer divisor.
 - atom: ring.euclid.norm
   capability: apply
   reason: Check both clauses for absolute value.
@@ -44,6 +50,3 @@ lean:
   declaration: Arche.Division.notLeast
   scope: Prove the Euclidean pair conditions by integer division, then give the divisor and its smaller competitor.
 refutes: ring.euclid.side-converse
-annotations:
-  quoted:
-  - Integer division with nonnegative remainder by a positive integer.

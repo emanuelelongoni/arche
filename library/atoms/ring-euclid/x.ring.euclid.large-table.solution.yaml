@@ -24,12 +24,15 @@ body: |-
   \end{array}$$
   Each positive remainder is smaller than the divisor.
 
-  *Step 2.* The positive gcd is $1$. For the quoted integer Euclidean pair with absolute value, [[ring.euclid.algorithm]] makes the last nonzero entry a gcd. Any common divisor must therefore divide $1$, so the inputs are relatively prime in the sense of [[ring.coprime.lists]]. $\blacksquare$
+  *Step 2.* The positive gcd is $1$. For the integer Euclidean pair [[ring.euclid.absolute]], [[ring.euclid.algorithm]] makes the last nonzero entry a gcd. Any common divisor must therefore divide $1$, so the inputs are relatively prime in the sense of [[ring.coprime.lists]]. $\blacksquare$
 source:
   path: library/evidence/euclidean-algorithm.md
   original: true
 references: []
 requires:
+- atom: ring.euclid.absolute
+  capability: apply
+  reason: Apply the gcd conclusion of the algorithm to the integers with absolute value.
 - atom: ring.residues.division
   capability: apply
   reason: Choose nonnegative remainders for the seven divisions.
@@ -63,6 +66,3 @@ lean:
   scope: All seven divisions, the stopping index, the absolute value pair and greatestness are checked, including
     the unit test on every common divisor.
 solves: x.ring.euclid.large-table
-annotations:
-  quoted:
-  - The integers with absolute value are a Euclidean pair.

@@ -1,4 +1,6 @@
 import Arche.Lessons.Rings.GaussianSplitting
+import Arche.Lessons.Rings.PrincipalTests
+import Arche.Lessons.Rings.MaximalIdeals
 namespace Arche.Gauss
 open Polynomial
 noncomputable section
@@ -126,18 +128,19 @@ theorem quotients (p : ℕ) :
 
 theorem primeField {A : Type*} [CommRing A] [IsDomain A] [IsPrincipalIdealRing A]
     {a : A} (ha : a ≠ 0) : Prime a ↔ IsField (A ⧸ principal a) := by
-  rw [← Ideal.Quotient.maximal_ideal_iff_isField_quotient]
+  rw [Arche.Rings.MaximalIdeals.fieldCriterion]
   exact ⟨fun h => PrincipalIdealRing.isMaximal_of_irreducible h.irreducible,
-    fun h => (Ideal.span_singleton_prime ha).mp h.isPrime⟩
+    fun h => (Arche.PrincipalTests.primeTest a).mpr ⟨mt Ideal.span_singleton_eq_bot.mp ha,h.isPrime⟩⟩
 
 theorem criterion {p : ℕ} (hp : p.Prime) :
     Prime (p:G) ↔ Irreducible (quad (ZMod p)) := by
   let : Fact p.Prime := ⟨hp⟩
+  let _ : IsPrincipalIdealRing G := Arche.QuadraticNorm.principal
   obtain ⟨_,_,⟨e⟩,⟨h⟩⟩ := quotients p
   let φ := e.symm.trans h
   have hn : quad (ZMod p) ≠ 0 := fun n => by have := deg (ZMod p);simp [n] at this
   rw [primeField (show (p:G) ≠ 0 by exact_mod_cast hp.ne_zero),
-    irreducible_iff_prime, primeField hn]
+    ← Arche.PrincipalTests.pid, primeField hn]
   exact φ.toMulEquiv.isField_congr
 
 theorem noRoot {p : ℕ} (hp : p.Prime) : Prime (p:G) ↔ ∀ a : ZMod p, a^2+1 ≠ 0 := by

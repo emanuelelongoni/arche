@@ -309,16 +309,18 @@
         122
       ],
       "about": "Unique factorisation gives a GCD domain, which gives irreducible equals prime",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "ring.factors.gcd-existence",
-        "ring.content.ufd"
+        "ring.content.ufd",
+        "ring.gcd.primality"
       ],
-      "gap": "The UFD to gcd-domain implication includes zero inputs here. The remaining gcd-domain to IPD implication awaits ring.gcd.primality and the proof ring.content.ufd.proof.",
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.factors.gcd-existence.proof"
+          "ring.factors.gcd-existence.proof",
+          "ring.gcd.primality.proof",
+          "ring.content.ufd.proof"
         ]
       }
     },
@@ -331,17 +333,21 @@
         122
       ],
       "about": "Unique factorisation, factorisation with gcds, and factorisation with irreducible equal to prime are equivalent",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.factor-criteria",
         "ring.factors.gcd-existence",
         "ring.factors.matching",
         "ring.content.ufd",
         "ring.factors.decomposition",
-        "ring.content.unique"
+        "ring.content.unique",
+        "ring.gcd.primality"
       ],
-      "gap": "The three-way criterion and its proof await ring.factors.factor-criteria. The gcd-domain to IPD step awaits ring.gcd.primality. Existence is required in both reverse implications.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.factor-criteria.proof"
+        ]
       }
     },
     {

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The first zero is $f_7$, after $f_6=4$. Take $f_0=2260$ and $f_1=816$. Choose the nonnegative remainders of [[ring.residues.division]]. Each positive remainder is smaller than the divisor, as required for the quoted integer Euclidean pair with absolute value.
+  *Step 1.* The first zero is $f_7$, after $f_6=4$. Take $f_0=2260$ and $f_1=816$. Choose the nonnegative remainders of [[ring.residues.division]]. Each positive remainder is smaller than the divisor, as required for the integer Euclidean pair [[ring.euclid.absolute]].
   $$\begin{array}{c|rcl|r}
   k&f_{k-1}&&q_k f_k&f_{k+1}\\\hline
   1&2260&=&2\cdot816&+628\\
@@ -41,6 +41,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.euclid.absolute
+  capability: apply
+  reason: Check that the decreasing positive remainders use the absolute value norm.
 - atom: ring.residues.division
   capability: apply
   reason: Use nonnegative remainders for the six divisions.
@@ -75,6 +78,3 @@ lean:
   scope: The theorem checks IsPair, Run, Stop, both gcd divisibilities, greatestness, all eight coefficient
     pairs and the final identity.
 solves: x.ring.euclid.small-table
-annotations:
-  quoted:
-  - The integers with absolute value are a Euclidean pair.

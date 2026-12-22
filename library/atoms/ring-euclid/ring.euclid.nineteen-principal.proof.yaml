@@ -24,7 +24,7 @@ body: |-
 
   *Step 3.* There is a choice with $\alpha=(r+\beta)/w$ and $2|r|\le w$. Use integers $\lambda,\mu,\nu$ with $\lambda u+\mu v+\nu w=1$ from the preceding combination. Choose $y=\mu+\lambda\beta$ and $x=-q_1+\nu\beta$, both in $R$. Since $\beta^2=-19$ we have
   $$w\alpha=\mu u-19\lambda v-q_1w+(\lambda u+\mu v+\nu w)\beta.$$
-  To choose $q_1$, we quote integer division by a positive integer, with remainder from $0$ to one less than the divisor. Write $\mu u-19\lambda v=Qw+S$, $0\le S<w$. If $2S\le w$, take $(q_1,r)=(Q,S)$. Otherwise take $(Q+1,S-w)$. In both cases $w\alpha=r+\beta$ with the asserted bound.
+  To choose $q_1$, apply [[ring.euclid.integer-division]] with the positive divisor $w$. Write $\mu u-19\lambda v=Qw+S$, $0\le S<w$. If $2S\le w$, take $(q_1,r)=(Q,S)$. Otherwise take $(Q+1,S-w)$. In both cases $w\alpha=r+\beta$ with the asserted bound.
 
   *Step 4.* The centred choices give $0<|\alpha|^2<1$ for every $w\ge5$. The imaginary coefficient prevents vanishing. For $w\ge6$,
   $$|\alpha|^2=\frac{r^2+19}{w^2}\le\frac14+\frac{19}{36}<1.$$
@@ -32,7 +32,7 @@ body: |-
 
   *Step 5.* For smaller denominators it suffices to find $k=1$ or $1/2$ with $k(u-v\beta)\in R$ and $w/k\nmid u^2+19v^2$. Take $y=k(u-v\beta)$. For $k=1$ this belongs to $R$ because $\beta=2\theta-1$. For $k=1/2$ the same holds when $u,v$ have the same parity because
   $$\frac{u-v\beta}{2}=\frac{u+v}{2}-v\theta.$$
-  Put $M=u^2+19v^2=(u-v\beta)(u+v\beta)$. By the quoted integer division rule write $M=q_2(w/k)+m$ with $0\le m<w/k$. Taking $x=-q_2$ leaves
+  Put $M=u^2+19v^2=(u-v\beta)(u+v\beta)$. By [[ring.euclid.integer-division]] with positive divisor $w/k$, write $M=q_2(w/k)+m$ with $0\le m<w/k$. Taking $x=-q_2$ leaves
   $$\alpha=-q_2+\frac{kM}{w}=\frac{km}{w},\qquad |\alpha|^2=\left(\frac{km}{w}\right)^2.$$
   The upper bound is now strict, and the proposed nondivisibility says exactly that $m>0$.
 
@@ -62,6 +62,9 @@ requires:
 - atom: ring.euclid.almost-iff-principal
   capability: apply
   reason: Obtain principality from the constructed almost Euclidean pair.
+- atom: ring.euclid.integer-division
+  capability: apply
+  reason: First centre the numerator modulo w and then divide the conjugate product by w/k.
 parts:
 - id: idea
   title: The idea
@@ -124,6 +127,3 @@ lean:
     twice, centre the remainder, and use the conjugate or half conjugate with all three small cases. The integer
     k in short is the reciprocal of the multiplier in the text.
 proves: ring.euclid.nineteen-principal
-annotations:
-  quoted:
-  - For every integer n and positive m there are integers q,r with n=qm+r and 0≤r<m.

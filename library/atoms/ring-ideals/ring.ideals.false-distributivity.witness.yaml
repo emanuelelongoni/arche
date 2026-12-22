@@ -1,0 +1,62 @@
+id: ring.ideals.false-distributivity.witness
+kind: witness
+cluster: ring-ideals
+status: draft
+title: Strict inclusion for both distributive laws
+gist: The two axes and the diagonal give simultaneous strict inclusions.
+body: |-
+  *The idea*
+
+  A nonzero point on the diagonal has a decomposition along the axes, although neither axis has any nonzero point on the diagonal. For the second law, an axis vector can be reached from the diagonal in two different ways. These two observations give separate witnesses to strictness.
+
+  *The argument*
+
+  *Step 1.* The two inclusions hold for $I=D$, $J=H$, $K=V$. Use [[ring.ideals.three-lines]] with $H=\mathbb Ze$, $V=\mathbb Zf$, $D=\mathbb Z(e+f)$, where $e=(0,1,0)$ and $f=(0,0,1)$. The inclusions follow from [[x.ring.ideals.meet-sum.solution]] and [[x.ring.ideals.sum-meet.solution]]. Each pair of these ideals intersects only in zero.
+
+  *Step 2.* We have $(D\cap H)+(D\cap V)\subsetneq D\cap(H+V)$. The left side is $\{0\}$. But the sum of the two axis vectors satisfies
+  $$0\ne e+f=(0,1,1)\in D\cap(H+V).$$
+  This disproves the first equality.
+
+  *Step 3.* We also have $D+(H\cap V)\subsetneq(D+H)\cap(D+V)$. The left side reduces to $D$, which misses $e$ because its last two coordinates differ. On the right we have two decompositions
+  $$e=0+e\in D+H,\qquad e=(e+f)+(-f)\in D+V.$$
+  So $e$ witnesses the failure of the second equality. $\blacksquare$
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.three-lines
+  capability: apply
+  reason: Use the pairwise intersections and distinguish the diagonal from the axes.
+- atom: x.ring.ideals.meet-sum.solution
+  capability: apply
+  reason: Obtain the inclusion before testing its reverse with the diagonal vector.
+- atom: x.ring.ideals.sum-meet.solution
+  capability: apply
+  reason: Obtain the other inclusion before testing its reverse with an axis vector.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Set up the two inclusions
+  output: The two inclusions hold for $I=D$, $J=H$, $K=V$.
+  after: []
+- id: s2
+  title: Test the diagonal vector
+  output: We have $(D\cap H)+(D\cap V)\subsetneq D\cap(H+V)$.
+  after:
+  - s1
+- id: s3
+  title: Test the first axis vector
+  output: We also have $D+(H\cap V)\subsetneq(D+H)\cap(D+V)$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/IdealLattice.lean
+  declaration: Arche.IdealLattice.strict
+  scope: In the square-zero extension, D, H and V are ideals and both pairwise-sum inclusions for this triple
+    are strict.
+refutes: ring.ideals.false-distributivity

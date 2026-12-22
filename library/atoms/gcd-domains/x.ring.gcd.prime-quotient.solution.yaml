@@ -1,0 +1,70 @@
+id: x.ring.gcd.prime-quotient.solution
+kind: solution
+cluster: gcd-domains
+status: draft
+title: Projecting a single generator
+gist: A prime quotient of a principal ideal domain is a principal ideal domain, and it is a field when the
+  prime is nonzero.
+body: |-
+  *Answer*
+
+  The quotient is a principal ideal domain. Primality prevents zero divisors, while each ideal in the quotient inherits a generator from its inverse image. The zero prime recovers the original ring. A nonzero prime gives a field.
+
+  *The argument*
+
+  *Step 1.* The quotient $R/P$ is an integral domain. Commutativity and identity descend from $R$. By [[ring.spec.prime]], $P$ is proper, so $1+P\ne0+P$. A zero product of $x+P$ and $y+P$ means $xy\in P$, hence $x\in P$ or $y\in P$ by the same prime test. Thus one coset vanishes.
+
+  *Step 2.* Every ideal $I$ of $R/P$ has a single generator. Let $\pi(r)=r+P$. By the quoted correspondence theorem $I=\pi(\pi^{-1}I)$ and $\pi^{-1}I$ is an ideal containing $P$. By [[ring.euclid.generator]] we can write $\pi^{-1}I=(a)$, so
+  $$I=\{ra+P:r\in R\}=\{(r+P)(a+P):r\in R\}=(a+P).$$
+  Every quotient coefficient occurs since $\pi$ is onto.
+
+  *Step 3.* The quotient is a principal ideal domain, isomorphic to $R$ for $P=(0)$ and a field for $P\ne(0)$. The domain and generator tests together establish principality in the sense of [[ring.euclid.generator]]. Modulo zero, each coset has a unique element and taking that element is a ring isomorphism. For nonzero $P$, use the quoted facts that nonzero primes in a principal ideal domain are maximal and that a quotient by a maximal ideal is a field. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: apply
+  reason: Deduce that the quotient identity survives and that zero products have a zero factor.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Generate the preimage ideal and conclude the quotient meets the domain definition.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the domain law
+  output: The quotient $R/P$ is an integral domain.
+- id: s2
+  title: Project a generator
+  output: Every ideal $I$ of $R/P$ has a single generator.
+- id: s3
+  title: Distinguish the primes
+  output: The quotient is a principal ideal domain, isomorphic to $R$ for $P=(0)$ and a field for $P\ne(0)$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ring is a principal ideal domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The ideal P is prime.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.primeQuotient
+  scope: The quotient domain instance, map of the principal comap, zero quotient equivalence and maximal ideal
+    field instance give the four conclusions.
+solves: x.ring.gcd.prime-quotient
+annotations:
+  quoted:
+  - Ideals of a quotient correspond to ideals containing the kernel. A nonzero prime ideal of a principal ideal
+    domain is maximal. The quotient by a maximal ideal is a field.

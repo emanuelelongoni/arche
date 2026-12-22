@@ -1047,19 +1047,39 @@
         105
       ],
       "about": "Gcds are the generators of the generated ideal, and are combinations with relatively prime coefficients",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.gcd.pid-gcd",
+        "ring.gcd.families",
+        "ring.gcd.pid-coefficients",
+        "ring.gcd.pid-combination",
+        "ring.gcd.false-zero-coefficients",
+        "ring.gcd.false-zero-coefficients.witness",
         "grp.foundations.lattice-of-z",
         "grp.foundations.subgroups-of-z.proof-gcd-of-the-members"
       ],
-      "gap": "Only for finitely many integers, and without the statement on the coefficients.",
       "print": {
-        "fault": "reported",
-        "note": "The argument before the theorem says that the coefficients are always relatively prime. It cancels the gcd, so it needs the gcd nonzero: 0 = 2·0 is a counterexample. The theorem claims only that suitable coefficients exist, which is true. The definition of gcd was given for finite sets only, and here the family may be infinite."
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "Every representation has relatively prime coefficients only for a nonzero gcd. Factoring out a common divisor and cancelling the gcd gives an inverse. At zero, 0 = 2·0 fails the universal claim, while 0 = 1·0 proves existence. The family definitions extend to arbitrary nonempty index sets.",
+        "corrected": [
+          "ring.gcd.pid-gcd",
+          "ring.gcd.families",
+          "ring.gcd.pid-coefficients",
+          "ring.gcd.pid-combination",
+          "ring.gcd.false-zero-coefficients",
+          "ring.gcd.false-zero-coefficients.witness"
+        ]
       },
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.gcd.pid-gcd.proof",
+          "ring.gcd.pid-coefficients.proof",
+          "ring.gcd.pid-combination.proof"
+        ]
+      },
+      "note": "Use the same generator comparison and factor extraction. After d = su, write u = dy immediately and cancel d in d = d(sy). This avoids the intermediate cancellation of s."
     },
     {
       "ticket": 440,
@@ -1070,14 +1090,18 @@
         105
       ],
       "about": "A principal ideal domain has gcds of all families, hence is a GCD domain and an LCM domain",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.gcd.pid-extrema",
         "grp.foundations.lattice-of-z"
       ],
-      "gap": "Only for the integers.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "different",
+        "atoms": [
+          "ring.gcd.pid-extrema.proof"
+        ]
+      },
+      "note": "The printed implication from gcd domain to lcm domain is replaced by taking the generator of the intersection directly. This proves existence even for infinite families."
     },
     {
       "ticket": 440,
@@ -1088,14 +1112,17 @@
         105
       ],
       "about": "Relatively prime exactly when the elements generate the ring",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.gcd.pid-bezout",
         "grp.foundations.lattice-of-z",
         "ring.spec.bezout"
       ],
-      "gap": "For two integers.",
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.gcd.pid-bezout.proof"
+        ]
       }
     },
     {
@@ -1107,13 +1134,16 @@
         105
       ],
       "about": "Lcms are the generators of the intersection of the principal ideals",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.gcd.pid-lcm",
         "grp.foundations.lattice-of-z"
       ],
-      "gap": "For two integers.",
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.gcd.pid-lcm.proof"
+        ]
       }
     },
     {
@@ -1125,13 +1155,16 @@
         106
       ],
       "about": "Sum and intersection of finitely many principal ideals",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.gcd.pid-finite",
         "grp.foundations.lattice-of-z"
       ],
-      "gap": "For two integers.",
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.gcd.pid-finite.proof"
+        ]
       }
     },
     {
@@ -1367,17 +1400,23 @@
         110
       ],
       "about": "Two principal ideals are coprime exactly when the generators are relatively prime",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Two principal ideals are coprime exactly when the generators are relatively prime",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gcd.coprime-ideals",
+        "x.ring.gcd.coprime-ideals.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           110,
           110
         ],
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "x.ring.gcd.coprime-ideals.solution"
+        ]
+      },
+      "note": "Read the generator written with d in gcd(a,b) as a choice of any gcd d. The ideal sum equals (d), and the gcd set consists of units exactly when this is the whole ring."
     },
     {
       "ticket": 453,
@@ -1479,16 +1518,29 @@
         111
       ],
       "about": "Quotient of a principal ideal domain by a prime ideal",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Quotient of a principal ideal domain by a prime ideal",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gcd.prime-quotient",
+        "x.ring.gcd.prime-quotient.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           111,
           111
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gcd.prime-quotient.solution"
+        ]
+      },
+      "print": {
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The notation N in the answer is not introduced. Use N = π⁻¹(I) = (a) for the ideal above I in the correspondence.",
+        "corrected": [
+          "x.ring.gcd.prime-quotient"
+        ]
       }
     },
     {
@@ -1500,16 +1552,21 @@
         111
       ],
       "about": "An element of an ideal of polynomials over a field is a gcd of it exactly when it generates it",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An element of an ideal of polynomials over a field is a gcd of it exactly when it generates it",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gcd.polynomial-ideal",
+        "x.ring.gcd.polynomial-ideal.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           111,
           111
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gcd.polynomial-ideal.solution"
+        ]
       }
     },
     {
@@ -1542,17 +1599,24 @@
         112
       ],
       "about": "General integer solution of ax + by = n",
-      "status": "missing",
-      "atoms": [],
-      "gap": "General integer solution of ax + by = n",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gcd.linear",
+        "x.ring.gcd.linear.solution",
+        "ring.divisibility.coefficients"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           111,
           112
         ],
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "x.ring.gcd.linear.solution"
+        ]
+      },
+      "note": "Use the positive integer gcd. The homogeneous differences are X = x₀ − x and Y = y₀ − y, so the parameter k corresponds to m in the answer. The Bézout coefficient result handles only the special right side equal to the gcd."
     },
     {
       "ticket": 454,
@@ -1588,23 +1652,33 @@
         113
       ],
       "about": "Zorn: if some ideal is not principal, there is a maximal one",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.gcd.max-counterexample",
+        "x.ring.gcd.max-counterexample.solution",
+        "ring.gcd.max-counterexample",
         "grp.order.zorn-for-set-families",
         "ring.chains.union"
       ],
-      "gap": "We have the tool for families of sets, not this family of ideals.",
       "print": {
-        "fault": "reported",
-        "note": "The answers to this exercise write I for the ideal that the question calls M."
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "Keep M for the maximal nonprincipal ideal throughout. The answer changes to I in the multiplier calculation. Take the union only for nonempty chains and bound the empty chain by the assumed nonprincipal ideal.",
+        "corrected": [
+          "x.ring.gcd.max-counterexample",
+          "ring.gcd.max-counterexample"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           113,
           114
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gcd.max-counterexample.solution"
+        ]
       }
     },
     {
@@ -1616,16 +1690,31 @@
         113
       ],
       "about": "The ideal of multipliers of a into the maximal nonprincipal ideal is strictly larger",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The ideal of multipliers of a into the maximal nonprincipal ideal is strictly larger",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gcd.multipliers",
+        "x.ring.gcd.multipliers.solution",
+        "ring.gcd.multipliers"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           113,
           114
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gcd.multipliers.solution"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "answer",
+        "note": "The multiplier test uses M where the answer writes I. Include zero in the closure check and prove M is contained in J by absorption.",
+        "corrected": [
+          "x.ring.gcd.multipliers",
+          "ring.gcd.multipliers"
+        ]
       }
     },
     {
@@ -1637,20 +1726,31 @@
         113
       ],
       "about": "The product of the two principal ideals lies in the maximal nonprincipal ideal",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The product of the two principal ideals lies in the maximal nonprincipal ideal",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gcd.product-inclusion",
+        "x.ring.gcd.product-inclusion.solution",
+        "ring.gcd.product-inclusion"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer ends with the product contained in the ideal generated by M and a, which is trivial and not what is asked. The element found, rjm + rd(ja), lies in M because m and ja do; that is the inclusion needed."
+        "fault": "misprint",
+        "where": "answer",
+        "note": "The expanded element and the concluding inclusion must land in M, not merely in (M,a). Both m and ja belong to M. The two coefficients in the expansion are rj and rd.",
+        "corrected": [
+          "x.ring.gcd.product-inclusion",
+          "ring.gcd.product-inclusion"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           113,
           114
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gcd.product-inclusion.solution"
+        ]
       }
     },
     {
@@ -1662,16 +1762,23 @@
         114
       ],
       "about": "The reverse inclusion, and the contradiction",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The reverse inclusion, and the contradiction",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gcd.product-reverse",
+        "x.ring.gcd.product-reverse.solution",
+        "ring.gcd.product-reverse",
+        "ring.gcd.prime-criterion"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           113,
           114
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gcd.product-reverse.solution"
+        ]
       }
     },
     {
@@ -1750,21 +1857,31 @@
         115
       ],
       "about": "All ideals of the direct sum of two copies of the integers are principal",
-      "status": "missing",
-      "atoms": [],
-      "gap": "All ideals of the direct sum of two copies of the integers are principal",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gcd.integer-product",
+        "x.ring.gcd.integer-product.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The second question is never answered. The ring is not a principal ideal domain, because it has zero divisors such as (1, 0) and (0, 1). The answer carries no number."
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The unnumbered answer omits the domain question and restricts to a nontrivial ideal unnecessarily. The second product must be (0,β)(0,m), since (β,0)(0,m) is zero. The two nonzero coordinate idempotents multiply to zero.",
+        "corrected": [
+          "x.ring.gcd.integer-product"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           115,
           115
         ],
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "x.ring.gcd.integer-product.solution"
+        ]
+      },
+      "note": "The unnumbered answer follows the question on physical page 115. The symbol ⊗ on this page denotes the componentwise direct product defined on physical page 25. For two factors it is the direct sum."
     },
     {
       "ticket": 452,

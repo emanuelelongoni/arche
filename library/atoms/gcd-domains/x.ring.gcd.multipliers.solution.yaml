@@ -1,0 +1,62 @@
+id: x.ring.gcd.multipliers.solution
+kind: solution
+cluster: gcd-domains
+status: draft
+title: Testing membership by multiplication
+gist: The multiplier ideal contains the original ideal and also the second outside factor, so it is principal
+  by maximality.
+body: |-
+  *Answer*
+
+  The set $J$ is an ideal with $M\subsetneq J$. The extra element is $b$. Maximality among nonprincipal ideals then makes $J$ principal.
+
+  *The argument*
+
+  *Step 1.* The set $J$ is an ideal containing $M$. Every $m\in M$ satisfies $ma\in M$, so $M\subseteq J$ and $0\in J$. For $r,s\in J$ and $x\in R$, $(r-s)a=ra-sa$ and $(xr)a=x(ra)$ lie in $M$. This gives the ideal conditions of [[ring.split.ideals]] because multiplication is commutative.
+
+  *Step 2.* The inclusion is strict and $J$ is principal. We have $ba=ab\in M$ but $b\notin M$. Thus $b\in J\setminus M$. This is precisely the strict enlargement in [[ring.gcd.multipliers]], so maximality among nonprincipal ideals makes $J$ principal. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Check additive closure and absorption directly for the multiplier set.
+- atom: ring.gcd.multipliers
+  capability: apply
+  reason: Specialize the second enlargement test to the outside pair.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the closure tests
+  output: The set $J$ is an ideal containing $M$.
+- id: s2
+  title: Enlarge strictly
+  output: The inclusion is strict and $J$ is principal.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ideal is maximal among nonprincipal ideals.
+  used_in:
+  - s2
+- hypothesis: The second factor is outside the ideal and the product lies inside.
+  used_in:
+  - s2
+- hypothesis: All primes are principal and the first factor is outside the ideal.
+  used_in: []
+  note: The product and the second outside factor are already given. These assumptions explain the setup and
+    the other strict enlargement.
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.larger
+  scope: The bundled ideal structure supplies closure, and the theorem gives both strict containments and principality.
+solves: x.ring.gcd.multipliers

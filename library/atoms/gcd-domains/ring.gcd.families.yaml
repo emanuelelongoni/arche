@@ -1,0 +1,25 @@
+id: ring.gcd.families
+kind: definition
+cluster: gcd-domains
+status: draft
+title: Divisibility bounds for arbitrary families
+gist: A gcd must absorb every common divisor, and an lcm must divide every common multiple, even for an infinite
+  family.
+body: |-
+  Let $A=(a_i)_{i\in I}$ be a nonempty family in an integral domain $R$, with no finiteness assumption. A **common divisor** $d$ divides every $a_i$. A **common multiple** $m$ is divisible by every $a_i$. Write $\operatorname{cd}(A)$ and $\operatorname{cm}(A)$ for their respective sets.
+
+  A **gcd** is a common divisor divisible by every common divisor. An **lcm** is a common multiple dividing every common multiple. The symbols $\gcd(A)$ and $\operatorname{lcm}(A)$ denote the full sets of such elements. A family is **relatively prime** if every common divisor is a unit.
+
+  For instance the family $2,4,6,\ldots$ in $\mathbb Z$ has gcds $\pm2$ because $2$ occurs and divides every term. Its only common multiple is $0$, since a nonzero integer cannot be divisible by a larger positive integer. Its lcm set is therefore $\{0\}$.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Use divisibility and units for families without an upper bound on the number of entries.
+relations:
+- target: grp.foundations.lattice-of-z
+  reason: For two integers the nonnegative generators of the sum and intersection select representatives.
+  relation: illuminates

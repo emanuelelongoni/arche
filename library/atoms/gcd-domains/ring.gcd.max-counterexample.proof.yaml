@@ -1,0 +1,74 @@
+id: ring.gcd.max-counterexample.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: The generator that would enter a chain
+gist: A chain union cannot acquire a single generator, because that generator would already belong to a member
+  of the chain.
+body: |-
+  *The idea*
+
+  To apply Zorn’s lemma we need an upper bound that stays nonprincipal. The union is the natural candidate. A single generator would be captured at a particular member of the chain and force that member to equal the entire union.
+
+  *The argument*
+
+  *Step 1.* A nonempty chain of nonprincipal ideals has an ideal $U$ as its union. Order the family by inclusion. The quoted chain union theorem applies to any nonempty totally ordered family. Indeed each pair of elements in the union occurs together in the larger of two comparable ideals, so subtraction stays in the union. Zero is present, and multiplication by any ring element stays in the ideal that supplied the chosen element.
+
+  *Step 2.* The upper bound $U$ is nonprincipal. If $U=(u)$ then $u$ belongs to some chain member $I$. By [[ring.factors.associates]] all its multiples belong to $I$, giving
+  $$(u)\subseteq I\subseteq U=(u).$$
+  This makes $I$ principal, a contradiction.
+
+  *Step 3.* A maximal nonprincipal ideal exists. The empty chain is bounded by the assumed nonprincipal ideal. Thus [[grp.order.zorn-for-set-families]] applies to the nonempty family of underlying sets of nonprincipal ideals, with unions for nonempty chains. Its maximal member has no larger nonprincipal ideal, as required. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Trap all the multiples of a proposed generator in one chain member.
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+  reason: Choose an inclusion-maximal underlying set among nonprincipal ideals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Take a chain union
+  output: A nonempty chain of nonprincipal ideals has an ideal $U$ as its union.
+- id: s2
+  title: Prevent a new generator
+  output: The upper bound $U$ is nonprincipal.
+  after:
+  - s1
+- id: s3
+  title: Apply maximality
+  output: A maximal nonprincipal ideal exists.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Some ideal is nonprincipal.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.maximalCounter
+  scope: Uses zorn_le₀ with the assumed example for the empty chain and generator capture in the directed supremum
+    for each nonempty chain.
+proves: ring.gcd.max-counterexample
+techniques:
+- atom: tech.take-a-maximal-object-by-zorn
+  citation: Keep the nonprincipality property under nonempty chain unions, then apply Zorn.
+  span:
+  - s1
+  - s3
+annotations:
+  quoted:
+  - The union of any nonempty chain of ideals is an ideal.

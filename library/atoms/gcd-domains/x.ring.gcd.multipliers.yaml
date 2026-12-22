@@ -1,0 +1,29 @@
+id: x.ring.gcd.multipliers
+kind: problem
+cluster: gcd-domains
+status: draft
+title: Multipliers of an outside element
+gist: Test whether the multipliers sending an element into an ideal form a strictly larger ideal.
+body: |-
+  Let $M$ be maximal among nonprincipal ideals of an integral domain $R$ in which all prime ideals are principal. Since $M$ is proper and not prime, take $a,b\notin M$ with $ab\in M$. The larger ideal $H=M+(a)$ is principal. Prove that
+  $$J=\{r\in R:ra\in M\}$$
+  is an ideal strictly containing $M$. Deduce that $J$ is principal.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.max-counterexample
+  capability: read
+  reason: Read maximality relative to nonprincipal ideals.
+- atom: ring.spec.prime
+  capability: read
+  reason: Recognise the product supplied by failure of primality.
+exercises:
+- atom: ring.split.ideals
+  capability: apply
+- atom: ring.gcd.multipliers
+  capability: reconstruct
+cue: hinted
+difficulty:
+- idea

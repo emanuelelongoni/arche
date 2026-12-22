@@ -1,0 +1,18 @@
+id: ring.gcd.product-reverse
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Recovering an ideal from its multiplier product
+gist: The enlargement and multiplier ideals, when principal, multiply to the original ideal and make it principal.
+body: |-
+  In a commutative ring $R$ with identity let $M$ be an ideal and $a\in R$. Put $H=M+(a)$ and $J=\{r\in R:ra\in M\}$. Suppose $H=(\alpha)$ and $J=(j)$. Then $M\subseteq HJ$, and hence
+  $$M=HJ=(\alpha j).$$
+  In particular $M$ is principal.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.product-inclusion
+  capability: read
+  reason: Identify the product and the given generators.

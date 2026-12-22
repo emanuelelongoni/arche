@@ -1,0 +1,26 @@
+id: ring.gcd.pid-coefficients
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Coefficients of a nonzero gcd
+gist: In any finite expression for a nonzero gcd using entries of the family, the coefficients have no common
+  nonunit divisor.
+body: |-
+  In an integral domain $R$ let $A$ be a nonempty family and $0\ne d\in\gcd(A)$. Suppose $a_1,\ldots,a_n$ are entries of $A$, possibly repeated, with $n\ge1$ and
+  $$d=r_1a_1+\cdots+r_na_n,\qquad r_i\in R.$$
+  Then $r_1,\ldots,r_n$ are relatively prime. For instance $3=2\cdot6-1\cdot9$ uses the coefficients $2,-1$, and no expression of $3$ in terms of $6,9$ can have two even coefficients.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.families
+  capability: read
+  reason: Test the coefficients by their common divisors and the entries by a given gcd.
+- atom: ring.forced.domain
+  capability: read
+  reason: Allow cancellation of the given nonzero element.
+relations:
+- target: ring.gcd.false-zero-coefficients
+  reason: The cancellation used for arbitrary representations fails at zero.
+  relation: illuminates

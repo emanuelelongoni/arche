@@ -1,0 +1,72 @@
+id: x.ring.gcd.product-reverse.solution
+kind: solution
+cluster: gcd-domains
+status: draft
+title: The multiplier hidden in an old element
+gist: The reverse inclusion makes the maximal nonprincipal ideal principal, proving the prime ideal criterion.
+body: |-
+  *Answer*
+
+  For $m\in M$ the coefficient of $\alpha$ in $m$ belongs to $J$. Hence $M=HJ=(\alpha j)$, contradicting nonprincipality. Thus an integral domain with every prime ideal principal is a principal ideal domain.
+
+  *The argument*
+
+  *Step 1.* Each $m\in M$ belongs to $HJ$. Since $m$ and $a$ lie in $H$, write $m=r\alpha$ and $a=s\alpha$. Then
+  $$ra=rs\alpha=sm\in M.$$
+  Thus $r\in J$ and $m=\alpha r\in HJ$, as in [[ring.gcd.product-reverse]].
+
+  *Step 2.* The domain has only principal ideals. By [[ring.gcd.product-inclusion]] we now have $M=HJ=(\alpha j)$, impossible for a nonprincipal $M$. As [[ring.gcd.prime-criterion]] shows, any nonprincipal ideal under the prime hypothesis would produce such a maximal counterexample. None exists. The ring is already a commutative domain with $1\ne0$, so it is a principal ideal domain. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.product-reverse
+  capability: apply
+  reason: Use the coefficient test for the reverse containment.
+- atom: ring.gcd.product-inclusion
+  capability: apply
+  reason: Use the explicit product formula to contradict nonprincipality.
+- atom: ring.gcd.prime-criterion
+  capability: apply
+  reason: Connect the contradiction for this maximal ideal to arbitrary nonprincipal ideals.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find the coefficient
+  output: Each $m\in M$ belongs to $HJ$.
+- id: s2
+  title: Close the contradiction
+  output: The domain has only principal ideals.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Every prime ideal is principal.
+  used_in:
+  - s2
+- hypothesis: The chosen ideal is maximal among nonprincipal ideals.
+  used_in:
+  - s2
+- hypothesis: The two enlargements have the stated generators.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Two outside factors have product in M.
+  used_in: []
+  note: Only the descriptions of the two principal ideals are needed once they have been supplied.
+- hypothesis: The product generator and forward inclusion are given.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.finish
+  scope: Joins productContradiction for the given data with the general domain criterion.
+solves: x.ring.gcd.product-reverse

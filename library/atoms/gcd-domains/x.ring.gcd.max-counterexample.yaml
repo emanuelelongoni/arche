@@ -1,0 +1,28 @@
+id: x.ring.gcd.max-counterexample
+kind: problem
+cluster: gcd-domains
+status: draft
+title: Choosing a nonprincipal ideal by Zorn’s lemma
+gist: Find a nonprincipal ideal above which every larger ideal is principal.
+body: Let $R$ be an integral domain in which every prime ideal is principal. Suppose for contradiction that
+  there is a nonprincipal ideal. Use Zorn’s lemma to find a nonprincipal ideal $M$ such that every ideal strictly
+  containing $M$ is principal.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Identify the class of ideals assumed principal.
+- atom: ring.factors.associates
+  capability: read
+  reason: Recognise the condition imposed on strict enlargements.
+exercises:
+- atom: grp.order.zorn-for-set-families
+  capability: apply
+- atom: ring.gcd.max-counterexample
+  capability: reconstruct
+cue: named
+difficulty:
+- idea

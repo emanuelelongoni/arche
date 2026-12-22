@@ -1,0 +1,83 @@
+id: x.ring.gcd.linear.solution
+kind: solution
+cluster: gcd-domains
+status: draft
+title: All integer solutions from a single pair
+gist: The positive gcd must divide the right side, and the step between consecutive solutions is the reversed
+  pair of reduced coefficients with one sign changed.
+body: |-
+  *Answer*
+
+  With $g=\gcd(a,b)>0$, solvability is equivalent to $g\mid n$. Put $A=a/g$ and $B=b/g$. From any particular solution $(x_0,y_0)$ the complete list is
+  $$(x,y)=(x_0+kB,y_0-kA),\qquad k\in\mathbb Z.$$
+  Subtracting solutions removes $n$, leaving just the relation between the two reduced coefficients.
+
+  *The argument*
+
+  *Step 1.* There is an integer solution if and only if $g\mid n$. By [[ring.divisibility.combinations]] the available integer sums are exactly $g\mathbb Z$. In particular write $g=au+bv$. If $n=gt$, multiplying by $t$ gives the solution $(tu,tv)$.
+
+  *Step 2.* Every displayed pair solves the equation. Since $a=gA$ and $b=gB$, $aB=bA$. Consequently
+  $$a(x_0+kB)+b(y_0-kA)=n+k(aB-bA)=n.$$
+
+  *Step 3.* For another solution $(x,y)$ the difference $Y=y_0-y$ is divisible by $A$. Put $X=x_0-x$. Subtracting equations gives $aX=-bY$. Cancel $g\ne0$ by [[ring.divisors.left]] in this equality and in the Bézout expression for $g$ obtained from [[ring.divisibility.combinations]]. Thus
+  $$AX=-BY,\qquad Au+Bv=1.$$
+  Multiplying the latter identity by $Y$ gives $Y=AuY-AvX$, visibly a multiple of $A$.
+
+  *Step 4.* One integer $k$ gives both coordinates. Write $Y=kA$. Then $AX=-BkA$. Since $a\ne0$ implies $A\ne0$, cancellation by [[ring.divisors.left]] gives $X=-kB$. Hence $x=x_0+kB$ and $y=y_0-kA$, exhausting the solutions. For example $6x+9y=3$ has $(x_0,y_0)=(-1,1)$, so all solutions are $(-1+3k,1-2k)$. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.combinations
+  capability: apply
+  reason: Test membership in the set of integer combinations and produce Bézout coefficients.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Cancel the positive gcd and then the nonzero reduced coefficient in the homogeneous equation.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test solvability
+  output: There is an integer solution if and only if $g\mid n$.
+- id: s2
+  title: Verify the proposed pairs
+  output: Every displayed pair solves the equation.
+- id: s3
+  title: Control the differences
+  output: For another solution $(x,y)$ the difference $Y=y_0-y$ is divisible by $A$.
+- id: s4
+  title: Recover the parameter
+  output: One integer $k$ gives both coordinates.
+  after:
+  - s3
+hypotheses:
+- hypothesis: The coefficients and right side are integers.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: The coefficient a is nonzero.
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: The coefficient b is nonzero.
+  used_in: []
+  note: The same calculation permits a zero second coefficient because only the reduced first coefficient is
+    cancelled.
+- hypothesis: A particular solution is given for the parametrization.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.allSolutions
+  scope: solvable uses integer gcd divisibility and Bézout. linearSolutions verifies substitution and applies
+    coprime divisibility to the difference after cancellation.
+solves: x.ring.gcd.linear

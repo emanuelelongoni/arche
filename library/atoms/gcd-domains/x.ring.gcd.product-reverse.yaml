@@ -1,0 +1,29 @@
+id: x.ring.gcd.product-reverse
+kind: problem
+cluster: gcd-domains
+status: draft
+title: The reverse product inclusion
+gist: Recover the original ideal from two principal enlargements and complete the contradiction argument.
+body: Let $M$ be maximal among nonprincipal ideals of an integral domain $R$ in which all prime ideals are
+  principal. Take $a,b\notin M$ with $ab\in M$. Write $H=M+(a)=(\alpha)$ and $J=\{r\in R:ra\in M\}=(j)$. Given
+  $HJ=(\alpha j)\subseteq M$, show $M\subseteq HJ$. Deduce equality, derive a contradiction and conclude that
+  a domain with all prime ideals principal is a principal ideal domain.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.multipliers
+  capability: read
+  reason: Specify the generators available from maximality.
+- atom: ring.gcd.product-inclusion
+  capability: read
+  reason: Read the known product inclusion.
+exercises:
+- atom: ring.gcd.product-reverse
+  capability: reconstruct
+- atom: ring.gcd.prime-criterion
+  capability: explain
+cue: hinted
+difficulty:
+- coordination

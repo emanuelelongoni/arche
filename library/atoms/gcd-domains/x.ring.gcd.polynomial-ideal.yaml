@@ -1,0 +1,27 @@
+id: x.ring.gcd.polynomial-ideal
+kind: problem
+cluster: gcd-domains
+status: draft
+title: A polynomial dividing an entire ideal
+gist: Compare a gcd of every member of a polynomial ideal with a generator of that ideal.
+body: Let $F$ be a field and $I$ an ideal of the polynomial ring $F[x]$. For $p\in I$ prove that $p$ is a gcd
+  of the elements of $I$ exactly when $I=(p)$. Include the zero ideal.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.families
+  capability: read
+  reason: Test common divisibility for all members of the ideal.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use formal polynomials in one variable.
+exercises:
+- atom: ring.gcd.pid-gcd
+  capability: select
+- atom: ring.factors.associates
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

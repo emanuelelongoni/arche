@@ -1,0 +1,19 @@
+id: ring.gcd.prime-criterion
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Testing principality on prime ideals
+gist: A domain in which every prime ideal is principal is a principal ideal domain.
+body: Let $R$ be an integral domain. Suppose every prime ideal of $R$ has a single generator. Then every ideal
+  of $R$ is principal, so $R$ is a principal ideal domain.
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Recognise the proper ideals subject to the generator hypothesis.
+- atom: ring.euclid.generator
+  capability: read
+  reason: Read the target as principality of all ideals in the given domain.

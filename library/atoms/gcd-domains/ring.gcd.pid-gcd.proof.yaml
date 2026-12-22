@@ -1,0 +1,69 @@
+id: ring.gcd.pid-gcd.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Testing common divisors by inclusion
+gist: A common divisor generates an ideal containing the entries. A generator of the least such ideal is divisible
+  by every common divisor.
+body: |-
+  *The idea*
+
+  The direction of containment reverses divisibility. A generator of the smallest ideal containing all the entries should therefore be greatest among their common divisors. We need principality to know that this smallest ideal has a generator.
+
+  *The argument*
+
+  *Step 1.* An element $e$ divides all entries if and only if $(A)\subseteq(e)$. Indeed $e\mid a_i$ means $a_i\in(e)$ by [[ring.factors.associates]]. By [[ring.chains.span]], containing every entry is equivalent to containing the ideal they generate. Thus
+  $$e\in\operatorname{cd}(A)\iff(A)\subseteq(e).$$
+
+  *Step 2.* If $(d)=(A)$ then $d$ is a gcd. The inclusion gives common divisibility. For any common divisor $e$, the containment $(d)\subseteq(e)$ puts $d$ in $(e)$, so $e\mid d$. This is greatestness in [[ring.gcd.families]].
+
+  *Step 3.* If $d$ is a gcd then $(d)=(A)$. By [[ring.euclid.generator]] the principal ideal domain hypothesis supplies $g$ with $(A)=(g)$. Hence $g$ divides every entry, so $g\mid d$ and $(d)\subseteq(g)$. Conversely $d$ divides each entry, giving $(A)\subseteq(d)$. $\blacksquare$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Convert membership in a principal ideal into divisibility.
+- atom: ring.chains.span
+  capability: apply
+  reason: Pass from containment of all entries to containment of their generated ideal.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Choose a generator to test against the proposed gcd.
+- atom: ring.gcd.families
+  capability: apply
+  reason: Check the two defining conditions for greatestness.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Translate the bound
+  output: An element $e$ divides all entries if and only if $(A)\subseteq(e)$.
+- id: s2
+  title: Test a generator
+  output: If $(d)=(A)$ then $d$ is a gcd.
+  after:
+  - s1
+- id: s3
+  title: Recover the ideal
+  output: If $d$ is a gcd then $(d)=(A)$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is a principal ideal domain.
+  used_in:
+  - s3
+- hypothesis: The family is nonempty.
+  used_in: []
+  note: No entry needs to be selected for this comparison.
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalFamilies.lean
+  declaration: Arche.PrincipalFamilies.gcdTest
+  scope: upper translates common divisibility. gcdTest compares a candidate with a chosen generator and proves
+    the converse.
+proves: ring.gcd.pid-gcd

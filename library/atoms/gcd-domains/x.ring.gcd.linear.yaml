@@ -1,0 +1,33 @@
+id: x.ring.gcd.linear
+kind: problem
+cluster: gcd-domains
+status: draft
+title: A linear equation in two integers
+gist: Decide whether an integer solution exists and describe all solutions starting from any one of them.
+body: |-
+  Let $a,b,n\in\mathbb Z$ with $a,b\ne0$. Determine when $ax+by=n$ has an integer solution. If $(x_0,y_0)$ is one solution and $g$ is the positive gcd of $a,b$, prove that the entire set of solutions is
+  $$\left\{\left(x_0+k\frac b g,\ y_0-k\frac a g\right):k\in\mathbb Z\right\}.$$
+source:
+  path: library/evidence/principal-families.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.combinations
+  capability: read
+  reason: Choose a positive gcd for signed integer inputs.
+- atom: ring.divisibility.quotient
+  capability: read
+  reason: Interpret the two exact quotients.
+exercises:
+- atom: ring.divisibility.combinations
+  capability: apply
+- atom: ring.divisors.left
+  capability: select
+cue: unnamed
+difficulty:
+- idea
+- coordination
+relations:
+- target: ring.divisibility.coefficients
+  reason: For right side equal to the gcd this is precisely the set of Bézout coefficients.
+  relation: illuminates

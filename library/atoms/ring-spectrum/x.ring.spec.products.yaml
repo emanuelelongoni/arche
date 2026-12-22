@@ -8,6 +8,7 @@ body: |-
   Let $P$ be a proper ideal of a commutative ring $R$ with identity. Prove that $P$ is prime if and only if for every $n\ge2$ and all ideals $I_1,\ldots,I_n$,
   $$I_1\cdots I_n\subseteq P\implies I_j\subseteq P\text{ for some }j.$$
   Does testing only two ideals suffice? What fails without properness?
+  Use the ordered ideal product of [[ring.crt.ordered]].
 source:
   path: library/evidence/prime-ideals.md
   original: true
@@ -15,7 +16,7 @@ source:
   last: 49
 references: []
 requires:
-- atom: ring.crt.product.proof
+- atom: ring.crt.ordered
   capability: read
   reason: Use the product convention for two ideals and its iteration.
 exercises:

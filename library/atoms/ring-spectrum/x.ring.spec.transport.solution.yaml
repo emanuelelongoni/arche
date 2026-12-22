@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A class $[a]=a+I$ belongs to $J/I$ precisely when $a\in J$. If $[a]=[j]$ with $j\in J$, then $a-j\in I\subseteq J$, so $a=(a-j)+j\in J$. Conversely $a\in J$ supplies its own representative. Thus changing a representative preserves membership. This set of classes is an ideal because zero, differences and multiplication by any class can be computed on representatives in $R$.
+  *Step 1.* A class $[a]=a+I$ belongs to $J/I$ precisely when $a\in J$. Here is the representative test from [[ring.quotient.over]]. If $[a]=[j]$ with $j\in J$, then $a-j\in I\subseteq J$, so $a=(a-j)+j\in J$. Conversely $a\in J$ supplies its own representative. Thus changing a representative preserves membership. This set of classes is an ideal because zero, differences and multiplication by any class can be computed on representatives in $R$.
 
   *Step 2.* The two ideals are proper simultaneously. Use the membership test at $a=1$. The identity $[1]$ belongs to $J/I$ exactly when $1\in J$, so either both ideals omit their identities or neither does.
 
@@ -31,6 +31,9 @@ requires:
 - atom: ring.spec.prime
   capability: apply
   reason: Check both directions of the product test and transfer properness.
+- atom: ring.quotient.over
+  capability: apply
+  reason: Identify class membership before testing products modulo the smaller ideal.
 parts:
 - id: answer
   title: Answer

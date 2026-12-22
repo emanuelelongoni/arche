@@ -11,7 +11,7 @@ body: |-
   (b) For ideals $I,J$ of $R$, if $IJ\subseteq P$ then $I\subseteq P$ or $J\subseteq P$.
   (c) For every $n\ge2$ and ideals $I_1,\ldots,I_n$, if $I_1\cdots I_n\subseteq P$ then $I_j\subseteq P$ for some $j$.
 
-  The product consists of finite sums of products with one element from each ideal.
+  By [[ring.crt.sums]], the product consists of finite sums of products with one element from each ideal.
 source:
   path: library/evidence/prime-ideals.md
   original: true
@@ -22,6 +22,6 @@ requires:
 - atom: ring.spec.prime
   capability: read
   reason: Compare the test on two elements with the tests on whole ideals.
-- atom: ring.crt.product.proof
+- atom: ring.crt.sums
   capability: read
-  reason: Read the finite sum definition of the binary product without a comaximality assumption.
+  reason: Interpret membership in each finite ideal product as a sum of products.

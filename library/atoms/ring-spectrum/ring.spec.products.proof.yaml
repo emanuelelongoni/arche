@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $P$ is prime, any finite product of at least two ideals contained in $P$ has a factor contained in $P$. Work in a commutative ring $R$ with identity. Suppose $I_1\cdots I_n\subseteq P$ and none of the $I_j$ lies in $P$. Choose $a_j\in I_j\setminus P$ for each $j$. By the definition of the ideal product,
+  *Step 1.* If $P$ is prime, any finite product of at least two ideals contained in $P$ has a factor contained in $P$. Work in a commutative ring $R$ with identity. Suppose $I_1\cdots I_n\subseteq P$ and none of the $I_j$ lies in $P$. Choose $a_j\in I_j\setminus P$ for each $j$. By the definition of the ideal product [[ring.crt.ordered]],
   $$a_1\cdots a_n\in I_1\cdots I_n\subseteq P.$$
   But the product of two elements outside a prime ideal stays outside. Starting with $a_1$ and multiplying by one further $a_j$ at a time therefore keeps the entire product outside $P$. This contradiction proves the assertion.
 
@@ -33,9 +33,9 @@ requires:
 - atom: ring.factors.associates
   capability: apply
   reason: Use containment of principal ideals to recover element membership.
-- atom: ring.crt.product.proof
+- atom: ring.crt.ordered
   capability: read
-  reason: Interpret products of ideals as sums of element products.
+  reason: Place a single product of chosen elements in the ideal product.
 - atom: ring.spec.false-improper.witness
   capability: read
   reason: Check the boundary where P contains $1$.

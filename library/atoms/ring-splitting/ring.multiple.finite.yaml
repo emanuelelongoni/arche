@@ -4,13 +4,13 @@ cluster: ring-splitting
 status: draft
 title: Separability over finite fields
 gist: Every irreducible polynomial over a finite field is separable.
-body: Let $f\in F[X]$ be irreducible [[ring.content.criteria]] over a field $F$. If $F$ is finite then
-  $f$ is separable [[ring.multiple.simple]].
+body: Let $f\in F[X]$ be irreducible [[ring.content.criteria]] over a field [[ring.witt.field]] $F$. If
+  $F$ is finite then $f$ is separable [[ring.multiple.simple]].
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 21
-  last: 21
+  first: 24
+  last: 24
 references: []
 requires:
 - atom: ring.content.criteria
@@ -19,3 +19,6 @@ requires:
 - atom: ring.multiple.simple
   capability: read
   reason: Read simplicity over extensions even when no root lies in the finite field.
+- atom: ring.witt.field
+  capability: read
+  reason: Restrict the separability conclusion to a finite coefficient field.

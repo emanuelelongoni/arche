@@ -70,4 +70,51 @@ theorem simpleEverywhere (hf : f ≠ 0) (hs : f.Separable)
     (f.map (algebraMap F E)).rootMultiplicity a = 1 :=
   (simpleIn hf a ha).mpr ((aeval_ne_zero_of_isCoprime hs a).resolve_left (not_not.mpr ha))
 
+def AllSimple (f : F[X]) : Prop :=
+  ∀ (L : Type u) [Field L] [Algebra F L] (a : L),
+    aeval a f = 0 → (f.map (algebraMap F L)).rootMultiplicity a = 1
+
+theorem allSimple (hf : f ≠ 0) : f.Separable ↔ AllSimple f := by
+  rw [separable_def,← isRelPrime_iff_isCoprime]
+  exact criterion hf
+
+theorem splittingTest (hf : f ≠ 0) (h : (f.map (algebraMap F E)).Splits) :
+    AllSimple f ↔ ∀ a : E, aeval a f = 0 → (f.map (algebraMap F E)).rootMultiplicity a = 1 := by
+  rw [← allSimple hf]
+  refine ⟨simpleEverywhere hf,?_⟩
+  intro hs
+  rw [separable_def,← isRelPrime_iff_isCoprime]
+  intro d hd hd'
+  by_contra hn
+  let i := algebraMap F E
+  have sp := h.of_dvd (map_ne_zero hf) (Polynomial.map_dvd i hd)
+  have dn : (d.map i).degree ≠ 0 := by
+    rw [degree_map]
+    exact mt isUnit_iff_degree_eq_zero.mpr hn
+  obtain ⟨a,ha⟩ := sp.exists_eval_eq_zero dn
+  have root : aeval a d = 0 := by rwa [←eval_map_algebraMap]
+  have atRoot (g : F[X]) (hg : d ∣ g) : aeval a g = 0 := by
+    obtain ⟨b,rfl⟩ := hg
+    rw [map_mul,root,zero_mul]
+  exact (simpleIn hf a (atRoot _ hd)).mp (hs a (atRoot _ hd)) (atRoot _ hd')
+
+theorem irredSimple (hi : Irreducible f) : AllSimple f ↔ f.derivative ≠ 0 :=
+  (allSimple hi.ne_zero).symm.trans (irreducibleTest hi)
+
+theorem charZeroSimple [CharZero F] (hi : Irreducible f) : AllSimple f :=
+  (allSimple hi.ne_zero).mp (characteristicZero hi)
+
+theorem fieldSize [Fintype F] :
+    ∃ p : ℕ, CharP F p ∧ p.Prime ∧ ∃ n : ℕ, 0 < n ∧ Fintype.card F = p^n := by
+  obtain ⟨p,hp,n,hpr,e⟩ := FiniteField.card' F
+  exact ⟨p,hp,hpr,n,n.pos,e⟩
+
+theorem powerIdentity [Fintype F] (x : F) : x ^ Fintype.card F = x := by
+  by_cases z : x = 0
+  · rw [z,zero_pow Fintype.card_ne_zero]
+  have one := FiniteField.pow_card_sub_one_eq_one x z
+  calc
+    _ = x ^ (Fintype.card F - 1 + 1) := by rw [Nat.sub_add_cancel Fintype.card_pos]
+    _ = _ := by rw [pow_succ,one,one_mul]
+
 end Arche.Multiple

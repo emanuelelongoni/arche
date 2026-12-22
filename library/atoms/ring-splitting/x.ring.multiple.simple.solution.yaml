@@ -8,20 +8,20 @@ gist: The gcd construction works in characteristic zero, but even existence fail
 body: |-
   *Answer*
 
-  In characteristic zero take $f/\gcd(f,f')$. The rational cubic gives $X(X-1)$. In characteristic two the formula loses the root of $X^2$ over $\mathbb F_2$, and for $X^2-t$ over $\mathbb F_2(t)$ no replacement exists. The distinction is whether the base field lets us discard a single copy without discarding the whole irreducible factor.
+  In characteristic zero take $f/\gcd(f,f')$. The rational cubic gives $X(X-1)$. In characteristic two the formula loses the root of $X^2$ over $\mathbb F_2$, it also loses $0$ for $X^4+X^3$ over $\mathbb F_3$, and for $X^2-t$ over $\mathbb F_2(t)$ no replacement exists. The distinction is whether the base field lets us discard a single copy without discarding the whole irreducible factor.
 
   *The argument*
 
   *Step 1.* The quotient solves the problem. By [[ring.multiple.remove]], the gcd removes $m-1$ copies at a root of order $m$ and the quotient has no new roots. For the cubic, [[ring.multiple.cubic]] gives $\gcd(X^3-X^2,3X^2-2X)=X$ with monic normalization, so the quotient is $X(X-1)$.
 
-  *Step 2.* A good replacement need not be the quotient. Over $\mathbb F_2$, [[ring.multiple.false-formula.witness]] gives $X^2/\gcd(X^2,0)=1$. Yet $X$ has exactly the required simple root.
+  *Step 2.* A good replacement need not be the quotient. Over $\mathbb F_2$, [[ring.multiple.false-formula.witness]] gives $X^2/\gcd(X^2,0)=1$. Yet $X$ has exactly the required simple root. The same witness gives $(X^4+X^3)/X^3=X+1$ over $\mathbb F_3$, again losing $0$ even though the derivative is nonzero.
 
   *Step 3.* There is no general construction. By [[ring.multiple.false-existence.witness]], any nonzero polynomial over $\mathbb F_2(t)$ keeping a root $b$ of $X^2-t$ is divisible in the closure by $(X-b)^2$. It cannot make that root simple. $\blacksquare$
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 45
-  last: 45
+  first: 50
+  last: 50
 references: []
 requires:
 - atom: ring.multiple.remove
@@ -56,9 +56,10 @@ steps:
   after: []
 lean:
   path: lean/Arche/Lessons/Rings/SimpleRoots.lean
-  declaration: Arche.Multiple.dedup
-  scope: dedup proves the general characteristic-zero construction. Companion cubic computes the example,
-    squareFailure tests the formula, and obstruction rules out all replacements.
+  declaration: Arche.Multiple.solution
+  scope: A conjunction of dedup for any gcd and extension, CubicClaim with both root orders and the division,
+    FormulaFailures for both lost roots and Impossible for nonexistence of a replacement over the rational
+    function field.
 solves: x.ring.multiple.simple
 hypotheses:
 - hypothesis: Nonzero input and characteristic zero

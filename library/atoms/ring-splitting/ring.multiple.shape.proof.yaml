@@ -17,8 +17,8 @@ body: |-
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 34
-  last: 34
+  first: 37
+  last: 37
 references: []
 requires:
 - atom: ring.multiple.irreducible
@@ -46,8 +46,9 @@ steps:
   after: []
 lean:
   path: lean/Arche/Lessons/Rings/InseparableShape.lean
-  declaration: Arche.Multiple.shape
-  scope: Forward uses descend. Reverse uses derivative_expand with zero multiplier and irreducibleTest.
+  declaration: Arche.Multiple.inseparable
+  scope: allSimple converts the root predicate to the coprimality criterion. shape uses descend in one
+    direction and derivative_expand in the other.
 proves: ring.multiple.shape
 hypotheses:
 - hypothesis: Irreducible polynomial over a field

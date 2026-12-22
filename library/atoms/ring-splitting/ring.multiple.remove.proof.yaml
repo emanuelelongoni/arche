@@ -13,7 +13,9 @@ body: |-
 
   *Step 1.* The same gcd can be used after extending coefficients. Write $f=Dq$. Since $f\ne0$, both factors are nonzero. We quote compatibility of the polynomial Euclidean algorithm with field embeddings. Indeed the divisions remain divisions with the same degree bounds, so their last nonzero remainder still gives a gcd. Any other gcd differs by a nonzero constant [[ring.content.units]], which changes no root. Differentiation also commutes with extension by [[ring.multiple.product]].
 
-  *Step 2.* At a root $a$ of multiplicity $m$ the derivative has multiplicity $m-1$, counting a nonroot as order zero. Write $f=(X-a)^m u$ with $u(a)\ne0$ as in [[ring.multiple.simple]]. Repeated use of [[ring.multiple.product]] differentiates one of the $m$ equal factors at a time, giving
+  *Step 2.* At a root $a$ of multiplicity $m$ the derivative has multiplicity $m-1$, counting a nonroot as order zero. Write $f=(X-a)^m u$ with $u(a)\ne0$ as in [[ring.multiple.simple]]. The extension still has characteristic zero, because the inclusion is injective and preserves $1$. Repeated use of [[ring.multiple.product]] differentiates one of the $m$ equal factors at a time. Since all $m$ terms are equal,
+  $$((X-a)^m)'=m(X-a)^{m-1}.$$
+  Applying the product rule to $f$ now gives
   $$f'=(X-a)^{m-1}\big(mu+(X-a)u'\big).$$
   The parentheses evaluate to $mu(a)\ne0$ because $m\ge1$ and the characteristic is zero [[ring.characteristic.divisibility]]. Thus no further copy divides the derivative.
 
@@ -21,8 +23,8 @@ body: |-
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 32
-  last: 32
+  first: 35
+  last: 35
 references: []
 requires:
 - atom: ring.content.units
@@ -51,8 +53,7 @@ steps:
   title: The derivative at a root
   output: At a root $a$ of multiplicity $m$ the derivative has multiplicity $m-1$, counting a nonroot
     as order zero.
-  after:
-  - s1
+  after: []
 - id: s3
   title: Count the quotient
   output: Exactly one copy remains.
@@ -62,9 +63,9 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/SimpleRoots.lean
   declaration: Arche.Multiple.dedup
-  scope: Polynomial.gcd_map and map_div transport the Euclidean gcd representative. orderQuotient uses
-    derivative_rootMultiplicity_of_root, both gcd divisibilities and rootMultiplicity_mul. Other gcd choices
-    only rescale by a unit.
+  scope: Arbitrary gcd by its universal divisibility property. Polynomial.gcd_map transports the Euclidean
+    representative and maximality gives the same divisibility for any gcd. orderQuotient uses derivative_rootMultiplicity_of_root
+    and rootMultiplicity_mul.
 proves: ring.multiple.remove
 hypotheses:
 - hypothesis: Field extension
@@ -72,7 +73,12 @@ hypotheses:
   - s1
   - s2
   - s3
-- hypothesis: Nonzero polynomial and gcd
+- hypothesis: Nonzero polynomial
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: A greatest common divisor
   used_in:
   - s1
   - s3

@@ -2,6 +2,7 @@
 
 Original treatments of Roman, Ring Theory (2022). See the R index for comparisons. Build DerivativeTest and InseparableShape before SimpleRoots, which also imports RootChoices.
 
+- `fld.finite.quoted-power-identity.proof` — R.t6.39.finite (PDF 171)
 - `ring.multiple.characteristic-zero.proof` — R.n6.derivative-zero (PDF 170), R.t6.37.irreducible (PDF 170), R.t6.39.characteristic-zero (PDF 171)
 - `ring.multiple.characteristic-zero` — R.n6.derivative-zero (PDF 170), R.t6.37.irreducible (PDF 170), R.t6.39.characteristic-zero (PDF 171)
 - `ring.multiple.coprime.proof` — R.n6.simple-root-derivative (PDF 169–170), R.t6.37.relatively-prime (PDF 170)
@@ -11,12 +12,14 @@ Original treatments of Roman, Ring Theory (2022). See the R index for comparison
 - `ring.multiple.derivative` — R.n6.simple-root-derivative (PDF 169–170), R.n6.derivative-zero (PDF 170)
 - `ring.multiple.descent.proof` — R.n6.inseparable-shape (PDF 170–171), R.t6.38.shape (PDF 171)
 - `ring.multiple.descent` — R.n6.inseparable-shape (PDF 170–171), R.t6.38.shape (PDF 171)
-- `ring.multiple.double.proof` — R.e6.40 (PDF 171–172)
-- `ring.multiple.double` — R.e6.40 (PDF 171–172)
+- `ring.multiple.double.proof` — R.t6.37.irreducible (PDF 170), R.e6.40 (PDF 171–172)
+- `ring.multiple.double` — R.t6.37.irreducible (PDF 170), R.e6.40 (PDF 171–172)
 - `ring.multiple.false-existence.witness` — R.x6.22 (PDF 180)
 - `ring.multiple.false-existence` — R.x6.22 (PDF 180)
 - `ring.multiple.false-formula.witness` — R.x6.22 (PDF 180)
 - `ring.multiple.false-formula` — R.x6.22 (PDF 180)
+- `ring.multiple.field-size.proof` — R.t6.39.finite (PDF 171)
+- `ring.multiple.field-size` — R.t6.39.finite (PDF 171)
 - `ring.multiple.finite.proof` — R.t6.39.finite (PDF 171)
 - `ring.multiple.finite` — R.t6.39.finite (PDF 171)
 - `ring.multiple.irreducible.proof` — R.t6.37.irreducible (PDF 170)
@@ -34,6 +37,8 @@ Original treatments of Roman, Ring Theory (2022). See the R index for comparison
 - `ring.multiple.shape.proof` — R.t6.38.shape (PDF 171)
 - `ring.multiple.shape` — R.t6.38.shape (PDF 171)
 - `ring.multiple.simple` — R.n6.multiplicity (PDF 169), R.n6.separable-irreducible (PDF 169), R.n6.simple-root-derivative (PDF 169–170)
+- `ring.multiple.split-test.proof` — R.n6.separable-irreducible (PDF 169)
+- `ring.multiple.split-test` — R.n6.separable-irreducible (PDF 169)
 - `ring.multiple.square-depth.proof` — R.t6.38.radical-exponent (PDF 171), R.e6.40 (PDF 171–172)
 - `ring.multiple.square-depth` — R.t6.38.radical-exponent (PDF 171), R.e6.40 (PDF 171–172)
 - `ring.multiple.support.proof` — R.n6.inseparable-shape (PDF 170–171)

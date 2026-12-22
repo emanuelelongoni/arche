@@ -15,8 +15,8 @@ body: |-
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 28
-  last: 28
+  first: 31
+  last: 31
 references: []
 requires:
 - atom: fld.finite.quoted-power-identity
@@ -35,8 +35,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/InseparableShape.lean
   declaration: Arche.Multiple.powerFormula
-  scope: Direct exponent calculation for the given cardinality followed by FiniteField.pow_card. Companion
-    pth uses FiniteField.card to obtain the size.
+  scope: Direct exponent calculation for a given cardinality followed by powerIdentity. The companion
+    pth obtains the cardinality from FiniteField.card.
 proves: ring.multiple.powers
 hypotheses:
 - hypothesis: Field of size $p^n$ with $n\ge1$
@@ -45,3 +45,6 @@ hypotheses:
 - hypothesis: Element of the field
   used_in:
   - s1
+- hypothesis: Prime characteristic $p$
+  used_in: []
+  note: The calculation uses the size equality alone. Only the size matters here.

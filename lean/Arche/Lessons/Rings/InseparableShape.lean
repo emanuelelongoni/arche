@@ -76,7 +76,7 @@ variable [Fintype F]
 omit [Fact p.Prime] [CharP F p] in
 theorem powerFormula (x : F) (n : ℕ) (hn : 0 < n) (e : Fintype.card F = p^n) :
     (x^(p^(n-1)))^p = x := by
-  rw [←pow_mul,←pow_succ,Nat.sub_add_cancel hn, ← e, FiniteField.pow_card]
+  rw [←pow_mul,←pow_succ,Nat.sub_add_cancel hn, ← e, powerIdentity]
 
 omit [Fact p.Prime] in
 theorem pth (x : F) : ∃ y : F, y^p=x := by
@@ -91,5 +91,28 @@ theorem finite (hi : Irreducible f) : f.Separable := by
   rw [←map_expand,map_frobenius_expand] at e
   rw [←e] at hi
   exact not_irreducible_pow (Fact.out : p.Prime).ne_one hi
+
+omit [Fintype F] in
+theorem inseparable (hi : Irreducible f) :
+    ¬AllSimple f ↔ ∃ d : ℕ, 0 < d ∧ ∃ g : F[X], expand F (p^d) g = f := by
+  rw [← allSimple hi.ne_zero,shape p hi]
+
+omit [Fintype F] in
+theorem largest (hi : Irreducible f) :
+    (∃ d : ℕ, ∃ g : F[X], AllSimple g ∧ expand F (p^d) g = f) ∧
+    ∀ d : ℕ, ∀ g : F[X], expand F (p^d) g = f → Irreducible g ∧
+      (AllSimple g ↔ ∀ n : ℕ, ∀ h : F[X], expand F (p^n) h = f → n ≤ d) := by
+  constructor
+  · obtain ⟨d,g,hs,e⟩ := stop p hi
+    exact ⟨d,g,(allSimple (maximal p hi e).1.ne_zero).mp hs,e⟩
+  intro d g e
+  obtain ⟨hg,hs⟩ := maximal p hi e
+  exact ⟨hg,(allSimple hg.ne_zero).symm.trans hs⟩
+
+omit p [CharP F p] [Fact p.Prime] in
+theorem finiteSimple (hi : Irreducible f) : AllSimple f := by
+  obtain ⟨q,hq,prime,_⟩ := fieldSize (F:=F)
+  let : Fact q.Prime := ⟨prime⟩
+  exact (allSimple hi.ne_zero).mp (finite q hi)
 
 end Arche.Multiple

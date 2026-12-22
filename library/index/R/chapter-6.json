@@ -1698,9 +1698,11 @@
       "status": "exact",
       "atoms": [
         "fld.choices.splitting",
-        "ring.multiple.simple"
+        "ring.multiple.simple",
+        "ring.multiple.split-test",
+        "ring.multiple.split-test.proof"
       ],
-      "note": "The inherited splitting convention is retained. The explicit test in all extensions now includes irreducibles."
+      "note": "The two conventions are equivalent by the common divisor test and splitting of a nonconstant divisor. The universal definition calls failure inseparability."
     },
     {
       "ticket": 469,
@@ -1768,7 +1770,7 @@
           "ring.multiple.characteristic-zero.proof",
           "ring.multiple.zero-example.proof"
         ],
-        "note": "The bound n ≥ 0 includes the constant 1, whose derivative is zero even in characteristic zero. Use n ≥ 1 for the leading term argument. In characteristic p the example X^p+1=(X+1)^p is reducible."
+        "note": "The bound n ≥ 0 includes the constant 1, whose derivative is zero even in characteristic zero. Use n ≥ 1 for the leading term argument. In characteristic p the example X^p+1=(X+1)^p is reducible. The printed final “= 0” for the general derivative fails already for f=X. For X^p+1 the printed “px” should be px^(p−1) before reduction. Both expressions vanish in characteristic p."
       },
       "proof": {
         "compare": "same",
@@ -1827,15 +1829,18 @@
         "ring.multiple.irreducible",
         "ring.multiple.irreducible.proof",
         "ring.multiple.characteristic-zero",
-        "ring.multiple.characteristic-zero.proof"
+        "ring.multiple.characteristic-zero.proof",
+        "ring.multiple.double",
+        "ring.multiple.double.proof"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
           "ring.multiple.irreducible.proof",
-          "ring.multiple.characteristic-zero.proof"
+          "ring.multiple.characteristic-zero.proof",
+          "ring.multiple.double.proof"
         ],
-        "note": "Exclude a nonzero derivative divisible by f by comparing degrees, then check the leading term in characteristic zero."
+        "note": "Exclude a nonzero derivative divisible by f by comparing degrees, then check the leading term in characteristic zero. The characteristic-two quadratic supplies failure outside characteristic zero."
       }
     },
     {
@@ -1932,7 +1937,8 @@
           "ring.multiple.order.proof"
         ],
         "note": "Compare representations by cancellation. Supply the missing order calculation using the residual factor at each root."
-      }
+      },
+      "note": "The maximum d is the radical exponent. At d=0 the polynomial is already separable."
     },
     {
       "ticket": 469,
@@ -1973,7 +1979,10 @@
         "ring.multiple.powers",
         "ring.multiple.powers.proof",
         "ring.multiple.finite",
-        "ring.multiple.finite.proof"
+        "ring.multiple.finite.proof",
+        "ring.multiple.field-size",
+        "ring.multiple.field-size.proof",
+        "fld.finite.quoted-power-identity.proof"
       ],
       "print": {
         "fault": "false",
@@ -1986,10 +1995,12 @@
       "proof": {
         "compare": "same",
         "atoms": [
+          "ring.multiple.field-size.proof",
+          "fld.finite.quoted-power-identity.proof",
           "ring.multiple.powers.proof",
           "ring.multiple.finite.proof"
         ],
-        "note": "Use the field-size power identity and take roots coefficient by coefficient."
+        "note": "Count coordinates over the prime field and apply the order theorem to the multiplicative group. The resulting explicit power preimage lets us extract roots coefficient by coefficient."
       }
     },
     {
@@ -2843,7 +2854,7 @@
           "ring.multiple.false-formula.witness",
           "ring.multiple.false-existence.witness"
         ],
-        "note": "The formula gives 1 for X² over F₂. The stronger existence claim fails for X²−t over F₂(t) since every polynomial vanishing at a square root of t contains its full minimal polynomial. Restrict the formula to characteristic zero."
+        "note": "The formula gives 1 for X² over F₂. The stronger existence claim fails for X²−t over F₂(t) since every polynomial vanishing at a square root of t contains its full minimal polynomial. Restrict the formula to characteristic zero. Even a nonzero derivative can lose a root. Over F₃ the quotient for X⁴+X³ is X+1."
       },
       "task": "set",
       "answer": {

@@ -4,16 +4,22 @@ cluster: ring-splitting
 status: draft
 title: Does the gcd formula work in every characteristic?
 gist: The quotient $f/\gcd(f,f')$ can lose a root in positive characteristic.
-body: For every field $F$ and nonzero $f\in F[X]$, dividing by a greatest common divisor of $f$ and $f'$
-  as in [[ring.multiple.remove]] preserves all roots in an algebraic closure and makes them simple, even
-  without the characteristic zero hypothesis.
+body: For every field [[ring.witt.field]] $F$ and nonzero $f\in F[X]$, dividing by a greatest common divisor
+  of $f$ and $f'$ as in [[ring.multiple.remove]] preserves all roots in an algebraic closure [[fld.choices.splitting]]
+  and makes them simple, even without the characteristic zero hypothesis.
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 19
-  last: 19
+  first: 20
+  last: 20
 references: []
 requires:
 - atom: ring.multiple.remove
   capability: read
   reason: Identify the formula being extended beyond characteristic zero.
+- atom: ring.witt.field
+  capability: read
+  reason: Quantify over fields of arbitrary characteristic for the proposed formula.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Fix a field where all the roots can be compared.

@@ -13,7 +13,10 @@ body: |-
 
   *Step 1.* Both polynomials have a factor $X$. By [[ring.multiple.derivative]], $$f=X^2(X-1),\qquad f'=3X^2-2X=X(3X-2).$$
 
-  *Step 2.* Every common divisor divides $X$. Indeed a common divisor divides
+  *Step 2.* Every common divisor divides $X$. To obtain the combination, first subtract $Xf'/3$ from $f$, leaving $-X^2/3$. Subtracting $-f'/9$ next leaves $-2X/9$. Thus
+  $$f=\left(\tfrac13X-\tfrac19\right)f'-\tfrac29X,\qquad
+  f'=\left(9-\tfrac{27}2X\right)\left(-\tfrac29X\right).$$
+  The second division has zero remainder. Multiplying the first equation by $-9$ and rearranging shows that every common divisor divides
   $$-9f+(3X-1)f'=(-9X^3+9X^2)+(9X^3-9X^2+2X)=2X.$$
   The scalar $2$ is a unit over $\mathbb Q$ by [[ring.content.units]]. Cancelling it proves that $X$ is a gcd.
 
@@ -21,8 +24,8 @@ body: |-
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 9
-  last: 9
+  first: 10
+  last: 10
 references: []
 requires:
 - atom: ring.multiple.derivative
@@ -58,8 +61,9 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/SimpleRoots.lean
   declaration: Arche.Multiple.cubic
-  scope: Certifies the derivative, both common divisibilities, maximality by the displayed combination
-    and the polynomial division. Root simplicity follows by dedup.
+  scope: CubicClaim checks both original root orders, the derivative and exact quotient, the first division
+    with denominators cleared, and both common divisibilities including f′ = X(3X−2). The combination
+    proves maximality.
 proves: ring.multiple.cubic
 hypotheses:
 - hypothesis: The given rational cubic

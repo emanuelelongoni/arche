@@ -20,8 +20,8 @@ body: |-
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 5
-  last: 5
+  first: 6
+  last: 6
 references: []
 requires:
 - atom: ring.content.units
@@ -53,8 +53,9 @@ steps:
   - s1
 lean:
   path: lean/Arche/Lessons/Rings/DerivativeTest.lean
-  declaration: Arche.Multiple.characteristicZero
-  scope: Uses coeff_derivative at natDegree minus one and characteristic-zero injectivity, then irreducibleTest.
+  declaration: Arche.Multiple.charZeroSimple
+  scope: characteristicZero checks the leading derivative coefficient, then irredSimple’s bridge allSimple
+    converts coprimality to simple roots.
 proves: ring.multiple.characteristic-zero
 hypotheses:
 - hypothesis: Irreducible polynomial over a field

@@ -5,13 +5,14 @@ status: draft
 title: Which coefficients survive a zero derivative?
 gist: Having $f'=0$ in characteristic $p$ means every exponent with nonzero coefficient is divisible by
   $p$.
-body: Let $F$ be a field of prime characteristic $p$ [[ring.characteristic]]. Write $f=\sum_i a_iX^i\in
-  F[X]$. Then $f'=0$ [[ring.multiple.derivative]] if and only if $p\mid i$ whenever $a_i\ne0$.
+body: Let $F$ be a field [[ring.witt.field]] of prime characteristic $p$ [[ring.characteristic]]. Write
+  $f=\sum_i a_iX^i\in F[X]$. Then $f'=0$ [[ring.multiple.derivative]] if and only if $p\mid i$ whenever
+  $a_i\ne0$.
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 40
-  last: 40
+  first: 45
+  last: 45
 references: []
 requires:
 - atom: ring.characteristic
@@ -20,3 +21,6 @@ requires:
 - atom: ring.multiple.derivative
   capability: read
   reason: Read off the coefficient condition on the vanishing derivative.
+- atom: ring.witt.field
+  capability: read
+  reason: Specify the scalars for the test on exponents.

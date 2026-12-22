@@ -11,14 +11,14 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There is no need to extract roots of coefficients. By [[ring.multiple.support]] only powers $X^{pj}$ occur in $f=\sum_i a_iX^i$. Thus $$g(X)=\sum_j a_{pj}X^j\quad\text{gives}\quad g(X^p)=f(X).$$
+  *Step 1.* There is a polynomial $g\in F[X]$ with $f=g(X^p)$. By [[ring.multiple.support]] only powers $X^{pj}$ occur in $f=\sum_i a_iX^i$. Thus $$g(X)=\sum_j a_{pj}X^j\quad\text{gives}\quad g(X^p)=f(X).$$
 
   *Step 2.* The new polynomial is smaller and irreducible. Distinct exponents remain distinct under multiplication by $p$. Therefore $\deg f=p\deg g$, and $\deg f>0$ by [[ring.content.units]]. Since $p>1$, $0<\deg g<\deg f$. A factorization $g=uv$ into nonunits would give $f=u(X^p)v(X^p)$ with both degrees still positive. This contradicts irreducibility [[ring.content.criteria]]. $\blacksquare$
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 12
-  last: 12
+  first: 13
+  last: 13
 references: []
 requires:
 - atom: ring.multiple.support
@@ -38,7 +38,7 @@ parts:
 steps:
 - id: s1
   title: Construct the polynomial
-  output: There is no need to extract roots of coefficients.
+  output: There is a polynomial $g\in F[X]$ with $f=g(X^p)$.
   after: []
 - id: s2
   title: Degrees and factors

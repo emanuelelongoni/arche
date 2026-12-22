@@ -17,8 +17,8 @@ body: |-
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 37
-  last: 37
+  first: 42
+  last: 42
 references: []
 requires:
 - atom: ring.multiple.double
@@ -54,7 +54,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/SimpleRoots.lean
   declaration: Arche.Multiple.squareDepth
-  scope: Uses double, maximal, irreducibleTest and exactOrder for every root in RootChoices.Ω.
+  scope: Uses double, maximal, irreducibleTest and exactOrder for every root in RootChoices.Ω. allSimple
+    converts separability of the contracted polynomial to simplicity in extensions.
 proves: ring.multiple.square-depth
 hypotheses:
 - hypothesis: The specified quadratic in characteristic two

@@ -17,8 +17,8 @@ body: |-
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 22
-  last: 22
+  first: 25
+  last: 25
 references: []
 requires:
 - atom: ring.multiple.coprime
@@ -53,9 +53,9 @@ steps:
   - s1
 lean:
   path: lean/Arche/Lessons/Rings/DerivativeTest.lean
-  declaration: Arche.Multiple.irreducibleTest
-  scope: Polynomial.Separable is the coprimality condition justified by criterion. Uses Irreducible.isRelPrime_iff_not_dvd
-    and natDegree_derivative_lt.
+  declaration: Arche.Multiple.irredSimple
+  scope: allSimple bridges the universal root test to coprimality via criterion. irreducibleTest uses
+    Irreducible.isRelPrime_iff_not_dvd and natDegree_derivative_lt.
 proves: ring.multiple.irreducible
 hypotheses:
 - hypothesis: Irreducible polynomial over a field

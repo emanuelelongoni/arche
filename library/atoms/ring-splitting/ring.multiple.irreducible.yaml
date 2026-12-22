@@ -4,13 +4,13 @@ cluster: ring-splitting
 status: draft
 title: The derivative test for irreducibles
 gist: An irreducible polynomial is separable exactly when its derivative is not the zero polynomial.
-body: Let $f\in F[X]$ be irreducible [[ring.content.criteria]] over a field $F$. Then $f$ is separable
-  [[ring.multiple.simple]] if and only if $f'\ne0$ in $F[X]$ [[ring.multiple.derivative]].
+body: Let $f\in F[X]$ be irreducible [[ring.content.criteria]] over a field [[ring.witt.field]] $F$. Then
+  $f$ is separable [[ring.multiple.simple]] if and only if $f'\ne0$ in $F[X]$ [[ring.multiple.derivative]].
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 23
-  last: 23
+  first: 26
+  last: 26
 references: []
 requires:
 - atom: ring.content.criteria
@@ -22,3 +22,6 @@ requires:
 - atom: ring.multiple.derivative
   capability: read
   reason: Distinguish a derivative identically zero from one vanishing at a point.
+- atom: ring.witt.field
+  capability: read
+  reason: Restrict the irreducible derivative test to field coefficients.

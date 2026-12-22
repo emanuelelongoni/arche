@@ -11,22 +11,16 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Assume $f$ is inseparable. Since $F$ is finite, [[ring.characteristic.finite]] and [[ring.characteristic.domain]] give a prime characteristic $p$. By [[ring.multiple.irreducible]] and [[ring.multiple.descent]] we get $$f(X)=g(X^p)=\sum_j a_j X^{pj}.$$
+  *Step 1.* Inseparability would give $f=g(X^p)$. Since $F$ is finite, [[ring.multiple.field-size]] gives a prime characteristic $p$ and a size $p^n$ with $n\ge1$. Suppose $f$ is inseparable. By [[ring.multiple.irreducible]] and [[ring.multiple.descent]] we get $$f(X)=g(X^p)=\sum_j a_j X^{pj}.$$
 
-  *Step 2.* The whole polynomial is a power. By the quoted size formula for finite fields $|F|=p^n$ with $n\ge1$. Choose $b_j$ in $F$ with $b_j^p=a_j$ by [[ring.multiple.powers]]. Additivity [[ring.characteristic.prime-power]] now gives $$f(X)=\left(\sum_j b_j X^j\right)^p.$$ Since $p>1$ and $f$ has positive degree, taking out one copy leaves two nonunits by [[ring.content.units]], contradicting irreducibility. $\blacksquare$
+  *Step 2.* The whole polynomial is a power. Because $|F|=p^n$, choose $b_j$ in $F$ with $b_j^p=a_j$ by [[ring.multiple.powers]]. Additivity [[ring.characteristic.prime-power]] now gives $$f(X)=\left(\sum_j b_j X^j\right)^p.$$ Since $p>1$ and $f$ has positive degree, taking out one copy leaves two nonunits by [[ring.content.units]], contradicting irreducibility. $\blacksquare$
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 20
-  last: 20
+  first: 23
+  last: 23
 references: []
 requires:
-- atom: ring.characteristic.finite
-  capability: apply
-  reason: Exclude characteristic zero by finiteness.
-- atom: ring.characteristic.domain
-  capability: apply
-  reason: Identify the positive characteristic as prime.
 - atom: ring.multiple.irreducible
   capability: apply
   reason: Infer vanishing of the derivative.
@@ -42,6 +36,9 @@ requires:
 - atom: ring.content.units
   capability: apply
   reason: Exclude a unit factor in this power.
+- atom: ring.multiple.field-size
+  capability: apply
+  reason: Obtain both the prime characteristic and the exponent needed to invert Frobenius.
 parts:
 - id: idea
   title: The idea
@@ -50,7 +47,7 @@ parts:
 steps:
 - id: s1
   title: The exponents
-  output: Assume $f$ is inseparable.
+  output: Inseparability would give $f=g(X^p)$.
   after: []
 - id: s2
   title: The coefficients
@@ -59,9 +56,9 @@ steps:
   - s1
 lean:
   path: lean/Arche/Lessons/Rings/InseparableShape.lean
-  declaration: Arche.Multiple.finite
-  scope: Prime characteristic is explicit. Uses descend, pth, map_surjective on Frobenius, map_frobenius_expand
-    and not_irreducible_pow.
+  declaration: Arche.Multiple.finiteSimple
+  scope: fieldSize derives prime characteristic from finiteness. finite then uses descend, pth, map_surjective
+    on Frobenius and map_frobenius_expand. allSimple supplies the root formulation.
 proves: ring.multiple.finite
 hypotheses:
 - hypothesis: Finite field
@@ -72,6 +69,3 @@ hypotheses:
   used_in:
   - s1
   - s2
-annotations:
-  quoted:
-  - FiniteField.card gives the field size as a positive power of its characteristic.

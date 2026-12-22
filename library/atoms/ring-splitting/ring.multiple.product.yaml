@@ -4,13 +4,14 @@ cluster: ring-splitting
 status: draft
 title: Product rule and extension of coefficients
 gist: Formal differentiation obeys $(gh)'=g'h+gh'$ and commutes with coefficient maps.
-body: Let $g,h\in F[X]$ for a field $F$ and $\sigma:F\to E$ a field embedding. For the derivative [[ring.multiple.derivative]]
-  and coefficient map [[ring.content.maps]], $$(gh)'=g'h+gh',\qquad (g^\sigma)'=(g')^\sigma.$$
+body: Let $g,h\in F[X]$ for a field [[ring.witt.field]] $F$ and $\sigma:F\to E$ a field embedding [[fld.choices.embedding]].
+  For the derivative [[ring.multiple.derivative]] and coefficient map [[ring.content.maps]], $$(gh)'=g'h+gh',\qquad
+  (g^\sigma)'=(g')^\sigma.$$
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 31
-  last: 31
+  first: 34
+  last: 34
 references: []
 requires:
 - atom: ring.multiple.derivative
@@ -19,3 +20,9 @@ requires:
 - atom: ring.content.maps
   capability: read
   reason: Read the superscript as transport of coefficients.
+- atom: ring.witt.field
+  capability: read
+  reason: Specify the source and target of coefficient transport.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Identify a map preserving the coefficient arithmetic.

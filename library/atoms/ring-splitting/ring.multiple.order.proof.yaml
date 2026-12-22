@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Put $q=p^d$ and $b=a^q$ for a root $a$ of $f$. Then $g(b)=f(a)=0$. Maximality makes $g$ separable by [[ring.multiple.largest]], so [[ring.multiple.simple]] gives $$g(X)=(X-b)u(X),\qquad u(b)\ne0.$$
+  *Step 1.* For $q=p^d$ and a root $a$ of $f$, the element $b=a^q$ is a simple root of $g$. Then $g(b)=f(a)=0$. Maximality makes $g$ separable by [[ring.multiple.largest]], so [[ring.multiple.simple]] gives $$g(X)=(X-b)u(X),\qquad u(b)\ne0.$$
 
   *Step 2.* The multiplicity is $q$. The extension still has characteristic $p$ since the field inclusion preserves $1$ and is injective. By [[ring.characteristic.prime-power]],
   $$f(X)=(X^q-a^q)u(X^q)=(X-a)^q u(X^q).$$
@@ -20,8 +20,8 @@ body: |-
 source:
   path: library/evidence/multiple-roots.md
   original: true
-  first: 26
-  last: 26
+  first: 29
+  last: 29
 references: []
 requires:
 - atom: ring.multiple.largest
@@ -41,7 +41,7 @@ parts:
 steps:
 - id: s1
   title: A simple root of the shorter polynomial
-  output: Put $q=p^d$ and $b=a^q$ for a root $a$ of $f$.
+  output: For $q=p^d$ and a root $a$ of $f$, the element $b=a^q$ is a simple root of $g$.
   after: []
 - id: s2
   title: Exact exponent
@@ -55,7 +55,10 @@ lean:
     out the exact root power and checks the residual value after substitution.
 proves: ring.multiple.order
 hypotheses:
-- hypothesis: Irreducible polynomial and largest exponent
+- hypothesis: Irreducible polynomial over the base field
+  used_in:
+  - s1
+- hypothesis: Largest substitution exponent
   used_in:
   - s1
 - hypothesis: Root in an extension

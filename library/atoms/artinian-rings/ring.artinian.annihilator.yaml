@@ -1,0 +1,37 @@
+id: ring.artinian.annihilator
+kind: definition
+cluster: artinian-rings
+status: draft
+title: The annihilator of an ideal
+gist: The annihilator collects the scalars that send every element of an ideal to zero.
+body: |-
+  For a two-sided ideal $I$ of a ring $R$ with identity, write
+  $$\operatorname{Ann}_R(I)=\{r\in R:\text{ for every }a\in I,\ ra=0\}.$$
+  An element $r$ annihilates (or kills) $I$ when it belongs to this set. A subset $S$ annihilates $I$ when $S\subseteq\operatorname{Ann}_R(I)$. For an ideal $M$ this says $MI=0$, since every element of $MI$ is a finite sum of products $ma$ with $m\in M$ and $a\in I$, and each such product belongs to $MI$ [[ring.crt.sums]].
+
+  The annihilator is itself an ideal [[ring.split.ideals]]. It contains zero, and if $r,s$ kill $I$ then for $a\in I$ and $t\in R$ we have $(r-s)a=ra-sa=0$ and $(tr)a=t(ra)=0$. On the other side, $(rt)a=r(ta)=0$ because $ta\in I$. No commutation of factors is needed.
+
+  For example, in $R=\mathbb Z/12$ a residue $r$ kills $(4)$ exactly when it kills $4$. Indeed $r(4s)=(r4)s$. Now
+  $$4r\equiv0\pmod{12}\quad\Longleftrightarrow\quad 3\mid r,$$
+  so $\operatorname{Ann}_R((4))=(3)$, a maximal ideal by [[ring.maximal.residues]]. The classes of $0,1,2$ modulo $3$ send the generator $4$ to $0,4,8$ respectively. Each element of $(4)$ therefore has a unique expression as a scalar multiple of $4$. Thus $(4)$ is a line over $\mathbb F_3$, with basis $4$.
+requires:
+- atom: ring.crt.sums
+  capability: apply
+  reason: Pass between vanishing of the whole product ideal and vanishing of every elementary product.
+- atom: ring.split.ideals
+  capability: read
+  reason: Recognise the closure conditions on the scalars killing the ideal.
+- atom: ring.maximal.residues
+  capability: apply
+  reason: Identify the annihilator of the multiples of $4$ as maximal modulo $12$.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: x.ring.ideals.annihilator
+  reason: Compare killing a two-sided ideal with killing an arbitrary nonempty subset in a commutative ring.
+- relation: illuminates
+  target: ring.artinian.scalar-laws
+  reason: The residue classes acting on the multiples of $4$ illustrate the vector space laws.

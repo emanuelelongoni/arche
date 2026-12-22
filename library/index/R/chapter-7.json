@@ -819,11 +819,16 @@
         193
       ],
       "about": "For a vector space, finite dimension, the ascending and the descending condition on subspaces are equivalent.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For a vector space, finite dimension, the ascending and the descending condition on subspaces are equivalent.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.dimension",
+        "ring.artinian.dimension.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.dimension.proof"
+        ]
       }
     },
     {
@@ -835,9 +840,13 @@
         193
       ],
       "about": "When the rule (r + M)a = ra is well defined on an ideal I, and that the subspaces are then the ideals inside I.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "When the rule (r + M)a = ra is well defined on an ideal I, and that the subspaces are then the ideals inside I."
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.action",
+        "ring.artinian.action.proof",
+        "ring.artinian.subspaces",
+        "ring.artinian.subspaces.proof"
+      ]
     },
     {
       "ticket": 451,
@@ -847,10 +856,11 @@
         193,
         193
       ],
-      "about": "The annihilator of an ideal, and what it means to annihilate.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The annihilator of an ideal, and what it means to annihilate."
+      "about": "The left annihilator of a two-sided ideal in any ring with identity, and what it means to annihilate.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.annihilator"
+      ]
     },
     {
       "ticket": 451,
@@ -861,11 +871,18 @@
         194
       ],
       "about": "An ideal killed by a maximal ideal M is a vector space over R/M whose subspaces are the ideals of R inside it.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An ideal killed by a maximal ideal M is a vector space over R/M whose subspaces are the ideals of R inside it.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.subspaces",
+        "ring.artinian.subspaces.proof",
+        "ring.artinian.scalar-laws",
+        "ring.artinian.scalar-laws.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.subspaces.proof"
+        ]
       }
     },
     {
@@ -877,15 +894,25 @@
         194
       ],
       "about": "In an Artinian ring an ideal killed by a maximal ideal satisfies the ascending condition.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In an Artinian ring an ideal killed by a maximal ideal satisfies the ascending condition.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.single",
+        "ring.artinian.single.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Commutativity is left out of the statement; without it R/M need not be a field and the argument by dimension does not apply."
+        "where": "claim",
+        "fault": "false",
+        "corrected": [
+          "ring.artinian.single",
+          "ring.artinian.single.proof"
+        ],
+        "note": "The section assumes commutativity, omitted in “an Artinian ring” here. False without it for two-sided ideals. Let T be the first Weyl algebra over ℚ and B the direct sum of xᵃℚ[L] for half-integers a ∈ ½+ℤ. Multiplication by x shifts a up, and differentiation shifts it down and sends P to aP+P′. In B, x∂ has distinct generalised eigenvalues a and acts as a+d/dL on each summand. Polynomial projections separate any finite set of components. Differentiating a polynomial of degree n in L repeatedly spans all degrees through n, and both shifts preserve degree because a ≠ 0. Thus the proper T-submodules are zero and the bounds deg_L ≤ n. In the upper triangular ring with diagonal T, ℚ and upper corner B, the diagonal idempotents split every ideal into its three corners. The diagonal rings are simple and the submodules of B satisfy DCC, so the ring satisfies DCC. The kernel of projection onto T is maximal and kills the upper corner on the left. Yet the ideals in that corner of degrees ≤ n increase strictly."
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.single.proof"
+        ]
       }
     },
     {
@@ -897,9 +924,10 @@
         194
       ],
       "about": "The step from one maximal ideal to a product of two, through NI and I/NI.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The step from one maximal ideal to a product of two, through NI and I/NI."
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.two-factors"
+      ]
     },
     {
       "ticket": 451,
@@ -910,11 +938,16 @@
         194
       ],
       "about": "In a commutative Artinian ring an ideal killed by a finite product of maximal ideals satisfies the ascending condition.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In a commutative Artinian ring an ideal killed by a finite product of maximal ideals satisfies the ascending condition.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.product-acc",
+        "ring.artinian.product-acc.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.product-acc.proof"
+        ]
       }
     },
     {
@@ -926,11 +959,16 @@
         194
       ],
       "about": "Every commutative Artinian ring is Noetherian.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Every commutative Artinian ring is Noetherian.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.noetherian",
+        "ring.artinian.noetherian.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.noetherian.proof"
+        ]
       }
     },
     {
@@ -1265,10 +1303,12 @@
         197
       ],
       "about": "Check the vector space laws for the action of R/M on an ideal killed by M.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Check the vector space laws for the action of R/M on an ideal killed by M.",
-      "task": "none"
+      "status": "exact",
+      "atoms": [
+        "x.ring.artinian.scalar-laws",
+        "x.ring.artinian.scalar-laws.solution"
+      ],
+      "task": "set"
     }
   ]
 }

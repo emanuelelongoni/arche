@@ -472,3 +472,4 @@ import Arche.Lessons.Rings.ChainExamples
 import Arche.Lessons.Rings.HilbertBasis
 import Arche.Lessons.Rings.ArtinianTests
 import Arche.Lessons.Rings.NilVariables
+import Arche.Lessons.Rings.ArtinianDimension

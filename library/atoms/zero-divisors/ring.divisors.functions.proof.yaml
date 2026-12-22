@@ -15,12 +15,12 @@ body: |-
   and $(f + g)(x) = f(x) + g(x) = g(x) + f(x) = (g + f)(x)$. The constant function $0$ satisfies $(f + 0)(x) = f(x) + 0 = f(x)$. The function $x \mapsto -f(x)$ added to $f$ has the value $f(x) - f(x) = 0$ at $x$. So $R^X$ is an abelian group under addition. This is the constant family case of [[grp.products.family-product-group-laws]].
 
   *Step 2.* Multiplication is associative and has a two-sided identity. In the same way
-  $$\big((f g) h\big)(x) = \big(f(x) g(x)\big) h(x) = f(x) \big(g(x) h(x)\big) = \big(f (g h)\big)(x),$$
-   where $f,g,h\in R^X$. Let $\mathbf 1$ be the constant function $1$. Then
+  $$\big((f g) h\big)(x) = \big(f(x) g(x)\big) h(x) = f(x) \big(g(x) h(x)\big) = \big(f (g h)\big)(x).$$
+  Let $\mathbf 1$ be the constant function $1$. Then
   $$(\mathbf 1 f)(x)=1\cdot f(x)=f(x)=f(x)\cdot1=(f\mathbf 1)(x).$$
   If multiplication in $R$ is commutative, then $(fg)(x)=f(x)g(x)=g(x)f(x)=(gf)(x)$ as well.
 
-  *Step 3.* Multiplication distributes over addition on both sides. This is the step that ties the two operations together. At $x$,
+  *Step 3.* Both distributive laws hold, so $R^X$ is a ring. This is the step that ties the two operations together. At $x$,
   $$\big(f (g + h)\big)(x) = f(x) \big(g(x) + h(x)\big) = f(x) g(x) + f(x) h(x) = (f g + f h)(x).$$
   For the other order use the right distributive law of $R$ directly:
   $$((g+h)f)(x)=(g(x)+h(x))f(x)=g(x)f(x)+h(x)f(x).$$
@@ -52,7 +52,7 @@ steps:
   after: []
 - id: distributive
   title: Both orders
-  output: Multiplication distributes over addition on both sides.
+  output: Both distributive laws hold, so $R^X$ is a ring.
   after:
   - additive
   - multiplicative

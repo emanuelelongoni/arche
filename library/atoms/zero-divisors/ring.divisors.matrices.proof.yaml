@@ -22,7 +22,7 @@ body: |-
 
   *Step 3.* The diagonal matrix $I$ acts as an identity on both sides. In $(I A)_{ij} = \sum_k I_{ik} a_{kj}$ only the term $k = i$ can be nonzero, and it equals $a_{ij}$. In $(A I)_{ij} = \sum_k a_{ik} I_{kj}$ only the term $k = j$ can be nonzero, and it equals $a_{ij}$. So $I A = A = A I$.
 
-  *Step 4.* Both distributive laws hold. In position $(i, j)$,
+  *Step 4.* Both distributive laws hold, so $M_n(R)$ is a ring. In position $(i, j)$,
   $$\sum_{k} a_{ik} (b_{kj} + c_{kj}) = \sum_{k} a_{ik} b_{kj} + \sum_{k} a_{ik} c_{kj} ,$$
   so $A (B + C) = A B + A C$. The same computation with the sum in the left factor gives $(B + C) A = B A + C A$. Both have to be checked, because multiplication need not be commutative. Together with the additive, associative and identity laws this gives a ring [[ring.divisors.ring]].
 
@@ -59,7 +59,7 @@ steps:
   after: []
 - id: distributive
   title: Expand the sums
-  output: Both distributive laws hold.
+  output: Both distributive laws hold, so $M_n(R)$ is a ring.
   after:
   - additive
   - associative
@@ -91,7 +91,7 @@ hypotheses:
   - identity
   - distributive
   - order
-- hypothesis: The matrices are square of the same positive finite size.
+- hypothesis: The matrices are square of the same finite size.
   used_in:
   - additive
   - associative
@@ -101,3 +101,6 @@ hypotheses:
 - hypothesis: For the last assertion $n\ge2$ and $1\ne0$.
   used_in:
   - order
+- hypothesis: $n\ge1$.
+  used_in: []
+  note: The ring laws also hold for size zero. The noncommutativity assertion has the stronger size hypothesis.

@@ -136,16 +136,20 @@ def linearMaps (F A : Type*) [Field F] [AddCommGroup A] [Module F A] :
     rw [hg c v,hf c (g v)]
 
 theorem linearEndRing (F A : Type*) [Field F] [AddCommGroup A] [Module F A] :
-    (∀ (f g : Module.End F A) (a : A), (f+g) a = f a + g a ∧ (-f) a = -f a ∧
-      (0 : Module.End F A) a = 0 ∧ (f*g) a = f (g a) ∧ (1 : Module.End F A) a = a) ∧
-    RingLaws (Module.End F A) := by
-  refine ⟨fun _ _ _ => ⟨rfl,rfl,rfl,rfl,rfl⟩,?_⟩
-  exact ⟨fun f g h => LinearMap.ext fun x => add_assoc (f x) (g x) (h x),
-    fun f g => LinearMap.ext fun x => add_comm (f x) (g x),
-    fun f => LinearMap.ext fun x => add_zero (f x),
-    fun f => LinearMap.ext fun x => add_neg_cancel (f x),
-    fun _ _ _ => rfl,fun _ => rfl,fun _ => rfl,
-    fun f g h => LinearMap.ext fun x => map_add f (g x) (h x),fun _ _ _ => rfl⟩
+    (∀ f : AddMonoid.End A, f ∈ linearMaps F A ↔ ∀ (c : F) (v : A), f (c • v) = c • f v) ∧
+    (∀ (f g : linearMaps F A) (a : A), (f+g).val a = f.val a + g.val a ∧
+      (-f).val a = -f.val a ∧ (0 : linearMaps F A).val a = 0 ∧
+      (f*g).val a = f.val (g.val a) ∧ (1 : linearMaps F A).val a = a) ∧
+    RingLaws (linearMaps F A) := by
+  refine ⟨fun _ => Iff.rfl,fun _ _ _ => ⟨rfl,rfl,rfl,rfl,rfl⟩,?_⟩
+  have laws := (endRing A).2
+  exact ⟨fun f g h => Subtype.ext (laws.add_assoc f.val g.val h.val),
+    fun f g => Subtype.ext (laws.add_comm f.val g.val),
+    fun f => Subtype.ext (laws.add_zero f.val), fun f => Subtype.ext (laws.add_neg f.val),
+    fun f g h => Subtype.ext (laws.mul_assoc f.val g.val h.val),
+    fun f => Subtype.ext (laws.one_mul f.val),fun f => Subtype.ext (laws.mul_one f.val),
+    fun f g h => Subtype.ext (laws.left_distrib f.val g.val h.val),
+    fun f g h => Subtype.ext (laws.right_distrib f.val g.val h.val)⟩
 
 def rightShift (F : Type*) [Field F] : Module.End F (ℕ → F) where
   toFun f n := Nat.casesOn n 0 f
@@ -172,15 +176,20 @@ theorem powerSet (X : Type*) :
       ofBoolRing (toBoolRing A * toBoolRing B) = A ∩ B ∧
       ofBoolRing (-toBoolRing A) = A) ∧
     ofBoolRing (0 : AsBoolRing (Set X)) = ∅ ∧
-    ofBoolRing (1 : AsBoolRing (Set X)) = Set.univ := by
+    ofBoolRing (1 : AsBoolRing (Set X)) = Set.univ ∧
+    (IsEmpty X → (0 : AsBoolRing (Set X)) = 1) := by
   have law (A B C : Set X) : A ∩ (B ∆ C) = (A ∩ B) ∆ (A ∩ C) := by
     ext x
     simp only [Set.mem_symmDiff,Set.mem_inter_iff]
     tauto
   have right (A B C : Set X) : (B ∆ C) ∩ A = (B ∩ A) ∆ (C ∩ A) := by
     rw [Set.inter_comm,law,Set.inter_comm A B,Set.inter_comm A C]
-  exact ⟨⟨add_assoc,add_comm,add_zero,add_neg_cancel,Set.inter_assoc,Set.univ_inter,
-    Set.inter_univ,law,right⟩, Set.inter_comm,fun _ _ => ⟨rfl,rfl,rfl⟩,rfl,rfl⟩
+  refine ⟨⟨add_assoc,add_comm,add_zero,add_neg_cancel,Set.inter_assoc,Set.univ_inter,
+    Set.inter_univ,law,right⟩, Set.inter_comm,fun _ _ => ⟨rfl,rfl,rfl⟩,rfl,rfl,?_⟩
+  intro h
+  change (∅ : Set X) = Set.univ
+  ext x
+  exact isEmptyElim x
 
 def interval (a b : ℝ) : Subring (Set.Icc a b → ℝ) where
   carrier := {f | Continuous f}
@@ -204,11 +213,17 @@ theorem germRing :
     (∀ f f' g g' : ℝ → ℝ, f =ᶠ[𝓝 0] f' → g =ᶠ[𝓝 0] g' →
       (f+g =ᶠ[𝓝 0] f'+g') ∧ (f*g =ᶠ[𝓝 0] f'*g') ∧ (-f =ᶠ[𝓝 0] -f') ∧ f 0 = f' 0) ∧
     (∀ u : G, u ∈ germs ↔ ∃ f : ℝ → ℝ, (∀ᶠ t in 𝓝 (0 : ℝ), ContinuousAt f t) ∧ (f : G) = u) ∧
+    (∀ f g : ℝ → ℝ, ((f+g : ℝ → ℝ) : G) = (f : G)+(g : G) ∧
+      ((f*g : ℝ → ℝ) : G) = (f : G)*(g : G) ∧ ((-f : ℝ → ℝ) : G) = -(f : G)) ∧
+    ((0 : ℝ → ℝ) : G) = 0 ∧ ((1 : ℝ → ℝ) : G) = 1 ∧
     RingLaws germs ∧ ∀ f g : germs, f*g = g*f := by
-  refine ⟨⟨fun _ => EventuallyEq.rfl,fun h => h.symm,fun h k => h.trans k⟩,
-    fun _ _ => Germ.coe_eq,?_,fun _ => Iff.rfl,⟨add_assoc,add_comm,add_zero,add_neg_cancel,
+  refine ⟨⟨fun _ => EventuallyEq.rfl,fun h => h.symm,fun h k => (h.and k).mono (fun _ hx => hx.1.trans hx.2)⟩,
+    fun _ _ => Germ.coe_eq,?_,fun _ => Iff.rfl,fun _ _ => ⟨rfl,rfl,rfl⟩,rfl,rfl,
+    ⟨add_assoc,add_comm,add_zero,add_neg_cancel,
       mul_assoc,one_mul,mul_one,mul_add,fun f g h => add_mul g h f⟩,mul_comm⟩
   intro f f' g g' hf hg
-  exact ⟨hf.add hg,hf.mul hg,hf.neg,hf.self_of_nhds⟩
+  have both := hf.and hg
+  exact ⟨both.mono fun _ hx => congrArg₂ (· + ·) hx.1 hx.2,
+    both.mono fun _ hx => congrArg₂ (· * ·) hx.1 hx.2,hf.neg,hf.self_of_nhds⟩
 
 end Arche.FunctionExamples

@@ -5,13 +5,16 @@ status: draft
 title: Continuous germs at zero form a local ring
 gist: A continuous real germ at zero is invertible exactly when its value at zero is nonzero.
 body: |-
-  Consider real functions continuous on a neighbourhood of zero, identifying two functions if they agree throughout some neighbourhood of zero. Their equivalence classes are germs. Use pointwise addition and multiplication on a common neighbourhood. Shrinking the neighbourhood preserves agreement, so these operations and evaluation at zero are well defined.
+  Consider real functions continuous on a neighbourhood of zero, identifying two functions if they agree throughout some neighbourhood of zero. Their equivalence classes are germs [[ring.seq.germs]]. Use pointwise addition and multiplication on a common neighbourhood. Shrinking the neighbourhood preserves agreement, so these operations and evaluation at zero are well defined.
 
   The ring of such germs is local. A germ $[f]$ is a unit if and only if $f(0)\ne0$, and its unique maximal ideal consists of the germs that vanish at zero.
 requires:
 - atom: ring.local
   capability: read
   reason: Express the maximal ideal by a condition on representatives at the base point.
+- atom: ring.seq.germs
+  capability: apply
+  reason: Use the well-defined operations on germs and evaluation at zero when testing invertibility.
 source:
   path: library/evidence/local-criteria.md
   original: true

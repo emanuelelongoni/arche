@@ -7,7 +7,7 @@ gist: Every output position copies a fixed input position or is always zero.
 body: |-
   *The idea*
 
-  To test a linear combination, compare the two orders of shifting and forming the combination. Copying an input entry preserves the arithmetic at that entry. Only the inserted zero needs a separate check.
+  A shift copies an input entry to each new position, except where the right shift inserts zero. Copying preserves any linear combination at the chosen index. At the exceptional position every shifted sequence has value zero, so a linear combination there must vanish as well.
 
   *The argument*
 

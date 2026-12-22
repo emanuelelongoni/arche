@@ -16,13 +16,13 @@ references:
 requires:
 - atom: ring.divisors.ring
   capability: read
-  reason: Keep the order of factors in both distributive laws.
+  reason: Require both distributive laws without assuming commutative multiplication.
 - atom: ring.commutative
   capability: read
   reason: Test whether every pair of matrices commutes.
 - atom: ring.witt.field
   capability: read
-  reason: Use distinct field identities to distinguish two products in entry (1,2).
+  reason: Take a field as a particular nonzero ring of matrix entries.
 relations:
 - relation: same-idea-as
   target: ring.divisors.rows
@@ -30,7 +30,8 @@ relations:
     formulas.
 - relation: illuminates
   target: grp.foundations.eg-invertible-matrices
-  reason: Over the reals the invertible elements form the general linear group.
+  reason: The multiplicative monoid in the real case is the one described there, whose units form the general
+    linear group.
 - target: grp.foundations.eg-maps-of-a-set-under-composition
   relation: illuminates
   reason: An alternative pair of real matrices also distinguishes the orders of multiplication.

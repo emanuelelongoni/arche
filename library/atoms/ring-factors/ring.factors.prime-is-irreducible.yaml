@@ -3,7 +3,7 @@ kind: statement
 cluster: ring-factors
 status: draft
 body: |-
-  Let $R$ be an integral domain and let $a \in R$ be a nonzero prime element. Then $a$ is irreducible.
+  Let $R$ be an integral domain [[ring.forced.domain]] and let $a \in R$ be a nonzero prime element. Then $a$ is irreducible.
 
   In detail, $a$ is not a unit, and if $a = bc$ with $b, c \in R$ then $b$ or $c$ is a unit. The nonzero prime condition agrees with [[ring.content.criteria]], while [[ring.factors.prime-irreducible]] allows the zero prime.
 source:
@@ -19,6 +19,9 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Read primality through the nonzero product convention for the direct proof.
+- atom: ring.forced.domain
+  capability: read
+  reason: Read the domain condition under which a nonzero prime cannot split into two nonunits.
 relations:
 - relation: illuminates
   target: ring.content.ufd

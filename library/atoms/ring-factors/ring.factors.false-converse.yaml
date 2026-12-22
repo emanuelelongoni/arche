@@ -4,7 +4,8 @@ cluster: ring-factors
 status: draft
 title: Does irreducibility force primality?
 gist: An irreducible element of a domain need not be prime.
-body: In every integral domain, every irreducible element is prime, with both terms as in [[ring.content.criteria]].
+body: In every integral domain [[ring.forced.domain]], every irreducible element is prime, with both terms
+  as in [[ring.content.criteria]].
 source:
   path: library/evidence/prime-elements.md
   original: true
@@ -13,3 +14,6 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Compare the factorisation test with divisibility of a product.
+- atom: ring.forced.domain
+  capability: read
+  reason: Require a commutative domain as the ambient ring for the proposed converse.

@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* The two imaginary unit multipliers give $-b+ai$ and $b-ai$. Since $i^2=-1$ by [[ring.residues.gaussian-norm]],
   $$i(a+bi)=ai+b i^2=-b+ai,\qquad -i(a+bi)=b-ai.$$
-  Together with $a+bi$ and $-a-bi$ these exhaust the class. If $z\ne0$, the products are distinct by [[ring.divisors.left]], since the Gaussian integers lie in the field of complex numbers. For $z=0$ they all vanish. $\blacksquare$
+  Together with $a+bi$ and $-a-bi$ these exhaust the class. If $z\ne0$, the products are distinct by the quoted cancellation criterion for domains. Indeed the Gaussian integers lie in the complex field, so multiplication by $z$ is injective by [[ring.divisors.left]]. For $z=0$ they all vanish. $\blacksquare$
 source:
   path: library/evidence/prime-elements.md
   original: true
@@ -58,3 +58,6 @@ lean:
   scope: Use the unit factor criterion and gaussianUnits from FiniteDichotomy, then compute both imaginary
     products by coordinates.
 proves: ring.factors.gaussian-class
+annotations:
+  quoted:
+  - Cancellation by each nonzero element holds in a domain (ring.quadratic.cancellation).

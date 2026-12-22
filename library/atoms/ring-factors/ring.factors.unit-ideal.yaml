@@ -4,9 +4,9 @@ cluster: ring-factors
 status: draft
 title: Units as generators
 gist: A principal ideal is the whole ring exactly when its generator is a unit.
-body: In an integral domain $R$, an element $a$ is a unit in the sense of [[ring.content.criteria]] if and
-  only if $(a)=R$. Here $(a)$ is the ideal of multiples from [[ring.factors.associates]]. For instance in $\mathbb
-  Z$ both signs of $1$ generate the whole ring, whereas $(2)$ misses $1$.
+body: In an integral domain [[ring.forced.domain]] $R$, an element $a$ is a unit in the sense of [[ring.content.criteria]]
+  if and only if $(a)=R$. Here $(a)$ is the ideal of multiples from [[ring.factors.associates]]. For instance
+  in $\mathbb Z$ both signs of $1$ generate the whole ring, whereas $(2)$ misses $1$.
 source:
   path: library/evidence/prime-elements.md
   original: true
@@ -18,3 +18,6 @@ requires:
 - atom: ring.factors.associates
   capability: read
   reason: Recognise the ideal of multiples of the generator.
+- atom: ring.forced.domain
+  capability: read
+  reason: Identify the ambient integral domain in the unit generator criterion.

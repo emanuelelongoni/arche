@@ -82,7 +82,6 @@ hypotheses:
   - s4
 - hypothesis: Both elements are nonzero.
   used_in:
-  - s2
   - s3
   - s4
 - hypothesis: Both expressions use the given base.
@@ -94,8 +93,9 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/FactorPowers.lean
   declaration: Arche.FactorPowers.exercise
-  scope: Combines repeated cancellation in strip with the exact residual power in residual, both extrema and
-    the finite representative equivalence for all nonzero pairs.
+  scope: For arbitrary representatives, units and natural exponents, removePower splits off the prime power
+    and rules out divisibility of the remainder by primality and nonassociation. strip cancels copies. Includes
+    both extrema and the finite representative equivalence.
 solves: x.ring.factors.exponents
 annotations:
   quoted:

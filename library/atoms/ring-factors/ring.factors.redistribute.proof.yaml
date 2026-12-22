@@ -62,14 +62,16 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s3
 - hypothesis: Essential uniqueness is assumed for exhaustiveness.
   used_in:
   - s3
 lean:
   path: lean/Arche/Lessons/Rings/FactorPowers.lean
   declaration: Arche.FactorPowers.redistribute
-  scope: After a matching has indexed the lists by the same finite set, proves both directions, including irreducibility
-    of the new list.
+  scope: Proves the equivalence and irreducibility for aligned lists. Given essential uniqueness, quantifies
+    over any second finite index type and proves that all and only the other factorizations arise by a bijection
+    and units of product 1.
 proves: ring.factors.redistribute
 annotations:
   quoted:

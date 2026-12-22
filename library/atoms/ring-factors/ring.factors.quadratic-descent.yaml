@@ -6,7 +6,7 @@ title: Existence without uniqueness in a quadratic domain
 gist: Every nonzero nonunit in $\mathbb Z[\sqrt{-5}]$ factors into irreducibles, but $21$ has two inequivalent
   products.
 body: |-
-  Let $t=\sqrt{-5}$ and $R=\mathbb Z[t]=\{a+bt:a,b\in\mathbb Z\}$. This is a factorisation domain [[ring.factors.decomposition]] but fails unique factorisation [[ring.content.unique]]. In fact the two irreducible products
+  Let $t=\sqrt{-5}$ and $R=\mathbb Z[t]=\{a+bt:a,b\in\mathbb Z\}$. This is a factorisation domain [[ring.factors.decomposition]] but fails unique factorisation [[ring.content.unique]]. In fact the two irreducible products [[ring.content.criteria]]
   $$21=3\cdot7=(1+2t)(1-2t)$$
   cannot be matched up to order and associates [[ring.factors.associates]].
 source:
@@ -23,3 +23,6 @@ requires:
 - atom: ring.factors.associates
   capability: read
   reason: Compare the two lists of quadratic factors.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret the claim about each of the four irreducible factors.

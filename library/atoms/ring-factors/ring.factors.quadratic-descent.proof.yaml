@@ -3,18 +3,20 @@ kind: proof
 cluster: ring-factors
 status: draft
 title: Descent on the quadratic norm
-gist: Factoring into two nonunits decreases the positive norm on both branches. The norm allows distinct lists
-  for the same product.
+gist: Both nonunit factors have smaller positive norm, forcing existence by descent, while $3$ has no associate
+  among the factors $1\pm2\sqrt{-5}$.
 body: |-
   *The idea*
 
-  The norm turns multiplication into multiplication of integers. Removing a nonunit from a nonzero product divides the norm by at least $2$. A smallest failure of existence would therefore split into two successes. Uniqueness has a different obstacle, since the norm forgets which ring elements supplied the factors.
+  The norm turns multiplication into multiplication of integers. Removing a nonunit from a nonzero product divides the norm by at least $2$. A counterexample of least norm would therefore split into two elements that already factor. To disprove uniqueness, it suffices to find two products in which even the first factor of one has no partner in the other.
 
   *The argument*
 
   *Step 1.* The ring is a domain and every nonzero nonunit has integer norm at least $2$. Conjugating $a+bt$ to $a-bt$ gives the multiplicative norm
   $$N(a+bt)=(a+bt)(a-bt)=a^2+5b^2.$$
-  It vanishes only at zero, so a product of nonzero elements is nonzero. The ring is commutative with $1\ne0$, giving [[ring.forced.domain]]. Norm $1$ makes the conjugate an inverse, so nonzero nonunits have norm at least $2$.
+  Conjugation respects products because replacing $t$ by $-t$ preserves $t^2=-5$. Thus
+  $$N(xy)=xy\,\overline x\,\overline y=(x\overline x)(y\overline y)=N(x)N(y).$$
+  The sum of squares $a^2+5b^2$ vanishes only at zero, so a product of nonzero elements is nonzero. The ring is commutative with $1\ne0$, giving [[ring.forced.domain]]. Norm $1$ makes the conjugate an inverse, so nonzero nonunits have norm at least $2$.
 
   *Step 2.* Every nonzero nonunit factors into irreducibles. Otherwise choose a nonzero nonunit $z$ of least norm among those lacking such a product. Since an irreducible would itself supply a product, [[ring.content.criteria]] gives $z=xy$ with both factors nonunits. Neither can be zero. Thus
   $$N(x)=N(z)/N(y)<N(z),\qquad N(y)=N(z)/N(x)<N(z).$$
@@ -64,6 +66,7 @@ hypotheses:
 - hypothesis: The ring consists of integer pairs with $t^2=-5$.
   used_in:
   - s1
+  - s2
   - s3
 lean:
   path: lean/Arche/Lessons/Rings/FactorPowers.lean

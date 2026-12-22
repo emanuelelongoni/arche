@@ -6,7 +6,9 @@ title: Essential uniqueness from primality alone
 gist: If every irreducible is prime, any irreducible factorisation that exists is essentially unique.
 body: Let $R$ be an integral domain [[ring.forced.domain]] in which every irreducible is prime [[ring.content.criteria]].
   If a nonzero nonunit has an irreducible factorisation [[ring.factors.decomposition]], then that factorisation
-  is essentially unique. No factorisation property for other elements is required.
+  is essentially unique. No factorisation property for other elements is required. In particular, if $R$ is
+  a factorisation domain [[ring.factors.decomposition]] in which every irreducible is prime, then $R$ is a
+  unique factorisation domain [[ring.content.unique]].
 source:
   path: library/evidence/factor-powers.md
   original: true
@@ -21,3 +23,6 @@ requires:
 - atom: ring.factors.decomposition
   capability: read
   reason: Compare lists without assuming their existence for every element.
+- atom: ring.content.unique
+  capability: read
+  reason: Read the global conclusion as both existence and essential uniqueness.

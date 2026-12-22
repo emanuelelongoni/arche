@@ -26,7 +26,7 @@ references: []
 requires:
 - atom: ring.factors.associates
   capability: apply
-  reason: Group factors by equality of principal ideals.
+  reason: Identify factors that belong to one class and differ by unit multiples.
 - atom: ring.factors.base
   capability: apply
   reason: Read the number of copies as a positive exponent.
@@ -45,12 +45,11 @@ steps:
 - id: s2
   title: Compare counts
   output: Two lists match exactly when their positive class counts agree.
-  after:
-  - s1
 - id: s3
   title: Return to a list
   output: The test covers every reduced expression of the nonzero nonunit.
   after:
+  - s1
   - s2
 hypotheses:
 - hypothesis: The ring is an integral domain.
@@ -70,8 +69,9 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/FactorPowers.lean
   declaration: Arche.FactorPowers.collect
-  scope: Maps a multiset to associate classes, proves the power product in Associates and positive irreducible
-    support, and equates factor matching with equal supports and counts.
+  scope: Proves the power product in Associates and matching by positive supports and counts. Compares every
+    irreducible list of the same product to every reduced class expression, lifting representatives and absorbing
+    the residual unit into one factor.
 proves: ring.factors.collect
 annotations:
   quoted:

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every divisor has a representative $\prod_i p_i^{h_i}$ with $0\le h_i\le e_i$, where $a=u\prod_i p_i^{e_i}$. A divisor $z$ is nonzero since $a\ne0$. Use [[ring.factors.common-base]] and [[ring.factors.exponent-order]] to see that a class absent from $a$ is absent from $z$, and that each other exponent lies in its stated range. The outside unit can be removed because mutual divisibility gives association [[ring.factors.associates]].
+  *Step 1.* Every divisor has a representative $\prod_i p_i^{h_i}$ with $0\le h_i\le e_i$, where $a=u\prod_i p_i^{e_i}$. A divisor $z$ is nonzero since $a\ne0$. Fix the displayed expression of $a$ once for all divisors. Use [[ring.factors.common-base]] to extend its base for $z$ without changing any representative or exponent. Then [[ring.factors.exponent-order]] shows that a class absent from $a$ is absent from $z$, and that each other exponent lies in its stated range. The outside unit can be removed because mutual divisibility gives association [[ring.factors.associates]].
 
   *Step 2.* There are finitely many classes. The number of possible vectors is $\prod_i(e_i+1)$ because each of the finitely many positions has $e_i+1$ choices independently. Every partial product divides $a$ by [[ring.factors.exponent-order]], so these products represent all divisor classes. For a unit the empty base gives only $1$. $\blacksquare$
 source:
@@ -54,6 +54,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/FactorPowers.lean
   declaration: Arche.FactorPowers.finiteDivisors
-  scope: Constructs a finite set of representatives by taking products of submultisets, with the divisibility
-    biconditional including units.
+  scope: Chooses a normalization internally and constructs a finite representative set from products of submultisets,
+    with the divisibility biconditional including units.
 proves: ring.factors.finite-divisors

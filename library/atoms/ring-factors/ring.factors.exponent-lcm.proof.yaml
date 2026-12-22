@@ -13,9 +13,9 @@ body: |-
 
   *Step 1.* Both $a$ and $b$ divide $m=\prod_i p_i^{\max(e_i,f_i)}$. The exponent at each position is at least the exponent from either input. All factors are nonzero in the domain, so [[ring.factors.exponent-order]] makes $m$ a common multiple.
 
-  *Step 2.* The element $m$ divides every common multiple $z$, so it is an lcm. For $z=0$, use $0=m\cdot0$. Otherwise align the factors of $z$ with those of $a$ by [[ring.factors.common-base]], adjoining any further classes of $b$ by zero padding [[ring.factors.base]]. Each new class outside the original base has exponent zero in $m$. If $h_i$ is the exponent in $z$, [[ring.factors.exponent-order]] gives
+  *Step 2.* The element $m$ divides every common multiple $z$, so it is an lcm. For $z=0$, use $0=m\cdot0$. Otherwise use [[ring.factors.common-base]] to factor $z$ while keeping every representative of the given base of $a$, including the ones used only by $b$. Pad $b$ by zeros at any new positions as in [[ring.factors.base]]. The maximum at each new position is zero, so the same product $m$ is represented on this larger base. If $h_i$ is the exponent in $z$, [[ring.factors.exponent-order]] gives
   $$e_i\le h_i,\quad f_i\le h_i\quad\Longrightarrow\quad\max(e_i,f_i)\le h_i.$$
-  Applying the comparison again proves $m\mid z$, giving the required leastness. $\blacksquare$
+  The left side is exactly the exponent in $m$. Applying the comparison again proves $m\mid z$, so $m$ is an lcm. $\blacksquare$
 source:
   path: library/evidence/factor-powers.md
   original: true
@@ -59,7 +59,8 @@ hypotheses:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/FactorPowers.lean
-  declaration: Arche.FactorPowers.upper
-  scope: The product is the multiset union product. Proves both multiple tests and leastness, treating the
-    zero multiple separately.
+  declaration: Arche.FactorPowers.extrema
+  scope: For an arbitrary finite base with units and zero exponents, compares every class count, including
+    classes outside the base. Proves both universal properties, with a separate case for the zero multiple.
+    Use the second conjunct for the lcm.
 proves: ring.factors.exponent-lcm

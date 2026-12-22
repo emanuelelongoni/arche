@@ -11,13 +11,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Whenever the left list is nonempty, its first factor $p$ has an associate $q$ on the right. Start with equal products and allow a unit $u$ on the right, initially $1$. As long as the left is nonempty, $p$ divides the right product. It cannot divide $u$, since a divisor of a unit is a unit. Applying the prime test [[ring.content.criteria]] repeatedly gives $p\mid q$ for a right factor $q$. Write $q=pw$. Irreducibility of $q$ and noninvertibility of $p$ make $w$ a unit. Thus $p,q$ are associates [[ring.factors.associates]].
+  *Step 1.* Whenever the left list is nonempty, its first factor $p$ has an associate $q$ on the right. Start with equal products and allow a unit $u$ on the right, initially $1$. As long as the left is nonempty, $p$ divides the right product. It cannot divide $u$, since a divisor of a unit is a unit by [[ring.factors.decomposition]]. Applying the prime test [[ring.content.criteria]] repeatedly gives $p\mid q$ for a right factor $q$. Write $q=pw$. Irreducibility of $q$ and noninvertibility of $p$ make $w$ a unit. Thus $p,q$ are associates [[ring.factors.associates]].
 
   *Step 2.* The remainders still agree up to a unit. Move $q$ to the front. With $A,B$ the remaining products we have
   $$pA=uqB=p(uwB).$$
   Since $p\ne0$ in the domain [[ring.forced.domain]], cancellation [[ring.divisors.left]] gives $A=(uw)B$. The new multiplier is again a unit.
 
-  *Step 3.* The two lists have equal length and match up to associates. Each cancellation removes one factor on each side, so a list must eventually empty. Its product is $1$. The other product must then be a unit, impossible for a nonempty list of irreducibles by [[ring.factors.decomposition]]. Thus every factor has a partner and the matching proves essential uniqueness. $\blacksquare$
+  *Step 3.* The two lists have equal length and match up to associates. Each cancellation removes one factor on each side, so a list must eventually empty. Its product is $1$. The other product must then be a unit, impossible for a nonempty list of irreducibles by [[ring.factors.decomposition]]. Thus every factor has a partner and the matching proves essential uniqueness.
+
+  *Step 4.* A factorisation domain with prime irreducibles is a unique factorisation domain. The factorisation property [[ring.factors.decomposition]] provides a list for each nonzero nonunit. The matching argument applies to every such list, so existence and essential uniqueness both hold as required by [[ring.content.unique]]. $\blacksquare$
 source:
   path: library/evidence/factor-powers.md
   original: true
@@ -38,6 +40,9 @@ requires:
 - atom: ring.factors.decomposition
   capability: apply
   reason: Exclude a nonempty product of irreducibles equal to a unit.
+- atom: ring.content.unique
+  capability: apply
+  reason: Combine existence with the matching result for each nonzero nonunit.
 parts:
 - id: idea
   title: The idea
@@ -58,6 +63,11 @@ steps:
   after:
   - s1
   - s2
+- id: s4
+  title: Apply the local result throughout the domain
+  output: A factorisation domain with prime irreducibles is a unique factorisation domain.
+  after:
+  - s3
 hypotheses:
 - hypothesis: The ring is an integral domain.
   used_in:
@@ -69,11 +79,14 @@ hypotheses:
   used_in:
   - s1
   - s3
+- hypothesis: For the global conclusion the domain has factorisations.
+  used_in:
+  - s4
 lean:
   path: lean/Arche/Lessons/Rings/FactorPowers.lean
   declaration: Arche.FactorPowers.matching
-  scope: Calls prime_factors_unique, whose induction matches a prime, erases its associate and cancels. Includes
-    the explicit equality of lengths.
+  scope: prime_factors_unique matches a prime, erases its associate and cancels. Includes equality of lengths
+    and derives UniqueFactorizationMonoid from existence and this matching theorem.
 proves: ring.factors.matching
 techniques:
 - atom: tech.induct-on-word-length

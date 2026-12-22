@@ -14,13 +14,13 @@ body: |-
 
   *Step 1.* Each element has a reduced expression or is itself its unit coefficient. By [[ring.content.unique]], each nonzero nonunit factors. Collect the classes by [[ring.factors.collect]]. For a unit use no factors as allowed in [[ring.factors.base]].
 
-  *Step 2.* The two products can use identical representatives wherever their supports overlap. Retain the first base. If a member $q_j$ of the second is associate to $p_i$ in the first, the quoted unit description of associates [[ring.factors.associates]] gives $q_j=w_jp_i$. Then
+  *Step 2.* The second product can use the representatives of the first base wherever its classes are already listed there. Retain the first base. If the expression of $a$ is prescribed, keep even its unused positions. A class that occurs in $b$ may already have a representative in just such a position. If a member $q_j$ of the second is associate to $p_i$ in the first, the quoted unit description of associates [[ring.factors.associates]] gives $q_j=w_jp_i$. Then
   $$q_j^{f_j}=w_j^{f_j}p_i^{f_j}.$$
   Each $w_j^{f_j}$ is a unit with inverse $(w_j^{-1})^{f_j}$. Multiply the second coefficient by all these units to obtain its new coefficient $v$. The first coefficient $u$ stays fixed.
 
-  *Step 3.* The union of the supports gives one base for both expressions. Append to the first base just the unmatched representatives from the second. They introduce no repeated class. Put exponent zero in each missing position, so
+  *Step 3.* Extending the first base gives a common base without changing its original exponents. Append to the first base just the unmatched representatives from the second. They introduce no repeated class. Put exponent zero in each missing position, so
   $$a=u\prod_i p_i^{e_i},\qquad b=v\prod_i p_i^{f_i}.$$
-  When both supports are empty the two products equal $1$, leaving $u=a$ and $v=b$. $\blacksquare$
+  If no initial base is prescribed and both supports are empty, the two products equal $1$, leaving $u=a$ and $v=b$. $\blacksquare$
 source:
   path: library/evidence/factor-powers.md
   original: true
@@ -49,12 +49,13 @@ steps:
   output: Each element has a reduced expression or is itself its unit coefficient.
 - id: s2
   title: Identify shared classes
-  output: The two products can use identical representatives wherever their supports overlap.
+  output: The second product can use the representatives of the first base wherever its classes are already
+    listed there.
   after:
   - s1
 - id: s3
   title: Fill the missing positions
-  output: The union of the supports gives one base for both expressions.
+  output: Extending the first base gives a common base without changing its original exponents.
   after:
   - s2
 hypotheses:
@@ -65,11 +66,16 @@ hypotheses:
 - hypothesis: Both elements are nonzero.
   used_in:
   - s1
+- hypothesis: An expression of the first element is prescribed in the extension clause.
+  used_in:
+  - s2
+  - s3
 lean:
   path: lean/Arche/Lessons/Rings/FactorPowers.lean
   declaration: Arche.FactorPowers.common
-  scope: Uses normalized representatives of the union, with irreducibility, pairwise nonassociation and separate
-    units for both products. spread pads by zero counts.
+  scope: Constructs a normalization internally. For arbitrary given representatives extendBase retains them,
+    adds exactly the missing classes and recovers the second unit from equality of counts. The common theorem
+    preserves the first unit and all original exponents, padding only by zeros.
 proves: ring.factors.common-base
 annotations:
   quoted:

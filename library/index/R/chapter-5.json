@@ -121,7 +121,7 @@
         "ring.factors.signed-powers"
       ],
       "print": {
-        "fault": "incomplete",
+        "fault": "false",
         "where": "claim",
         "note": "Positive exponents are necessary for the base-size comparison. With zeros, 2 = 2¹ = 2¹·3⁰. The signed list for 120 omits all four expressions with outside unit −1. A unit itself has an empty power expression, not a nonempty irreducible product.",
         "corrected": [
@@ -180,7 +180,7 @@
       "print": {
         "fault": "misprint",
         "where": "proof",
-        "note": "For qⱼ = wⱼpᵢ the exponent on both wⱼ and pᵢ must be fⱼ. The final products retain u for a and the adjusted v for b. The print omits u and writes u instead of v. Include one or two units by allowing empty supports.",
+        "note": "For qᵢ = uᵢⱼpⱼ, the printed substitution has pᵢ where pⱼ is needed. The exponent fᵢ is correct. The final products retain u for a and the adjusted v for b. The print omits u and writes u instead of v. The argument also permits a prescribed first base, including unused positions.",
         "corrected": [
           "ring.factors.common-base"
         ]
@@ -232,7 +232,7 @@
           "ring.factors.matching.proof"
         ]
       },
-      "note": "Keep the unit u explicitly between residual products after matching associates. State the local uniqueness conclusion without a global existence assumption."
+      "note": "Keep the unit u explicitly between residual products after matching associates. State both local uniqueness and the UFD conclusion under the additional factorisation hypothesis."
     },
     {
       "ticket": 455,
@@ -249,12 +249,12 @@
         "grp.order.eg-divisors-as-exponent-vectors"
       ],
       "proof": {
-        "compare": "same",
+        "compare": "different",
         "atoms": [
           "ring.factors.exponent-order.proof"
         ]
       },
-      "note": "Use pᵢ in place of xᵢ, fᵢ for the second exponent and gᵢ for the quotient count. Compare after removing fᵢ copies by counting in b = ac rather than writing fractions. Include units."
+      "note": "The page cancels the common power of xₖ to contradict excess. Here pᵢ replaces xᵢ and the equation b = ac gives fᵢ = eᵢ + gᵢ by addition of multiplicities. Include units. The exercise solution also gives the cancellation method."
     },
     {
       "ticket": 455,
@@ -316,7 +316,10 @@
       ],
       "gap": "The UFD to gcd-domain implication includes zero inputs here. The remaining gcd-domain to IPD implication awaits ring.gcd.primality and the proof ring.content.ufd.proof.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.gcd-existence.proof"
+        ]
       }
     },
     {
@@ -1291,7 +1294,7 @@
       "print": {
         "fault": "incomplete",
         "where": "answer",
-        "note": "The answer uses labels 1a–1c and 2 absent from the theorem. Include the extra finite-divisor conclusion for nonzero elements. Retain u and v, write pᵢ for aᵢ and fᵢ for the second exponent. Remove a prime only while both exponents are positive. The obstruction is pᵢ not dividing the residual factor, not a coprimality assertion about the whole first element.",
+        "note": "The answer uses labels 1a–1c and 2 absent from the theorem. Include its finite-divisor conclusion for nonzero elements. The residual x already contains the unit of b, and coprimality concerns the base factor aₖ, here pᵢ. Partial products are taken up to associates. Use fᵢ for the second exponent and cancel while both exponents are positive.",
         "corrected": [
           "x.ring.factors.exponents",
           "ring.factors.exponent-order",

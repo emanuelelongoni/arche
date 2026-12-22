@@ -14,9 +14,9 @@ body: |-
 
   *Step 1.* Each nonzero element has well-defined counts by associate class, zero off its support. Use [[ring.content.unique]] to factor nonunits and [[ring.factors.collect]] to see that the positive counts are independent of the list. A unit has empty support by [[ring.factors.base]], so all its counts vanish. This convention lets us compare products even when a quotient introduces another representative.
 
-  *Step 2.* If $a\mid b$, then $e_i\le f_i$ for each $i$. By [[ring.content.criteria]], $b=ac$ with $c\ne0$ since $b\ne0$. Let $g_i$ count the copies of the class of $p_i$ in $c$. Concatenate the factors of $a,c$ and collect by class. If $e_i>f_i$, removing $f_i$ copies would leave none in the displayed expression for $b$ but at least $e_i-f_i>0$ in this product. Indeed uniqueness gives
-  $$f_i=e_i+g_i,$$
-  which rules out the excess.
+  *Step 2.* If $a\mid b$, then $e_i\le f_i$ for each $i$. By [[ring.content.criteria]], $b=ac$ with $c\ne0$ since $b\ne0$. Let $g_i$ count the copies of the class of $p_i$ in $c$. Concatenate the factors of $a$ and $c$. By uniqueness the class of $p_i$ occurs equally often in this list and in the expression for $b$. Thus
+  $$f_i=e_i+g_i\ge e_i.$$
+  Every class contributed by the divisor survives in the product with at least its original multiplicity.
 
   *Step 3.* If $e_i\le f_i$ for every $i$, then $a\mid b$. By the common base convention [[ring.factors.base]] the differences are nonnegative integers, so the element
   $$c=vu^{-1}\prod_i p_i^{f_i-e_i}$$
@@ -71,6 +71,7 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/FactorPowers.lean
   declaration: Arche.FactorPowers.divides
-  scope: Uses normalized representatives for the classes, deriving a contradiction from excess via addition
-    of counts. The converse multiplies the submultiset and transfers divisibility along the two unit associations.
+  scope: For any finite base of pairwise nonassociate irreducibles and any two units and natural exponent lists,
+    compares the class counts in a product and constructs the quotient using exponent differences and the unit
+    ratio.
 proves: ring.factors.exponent-order

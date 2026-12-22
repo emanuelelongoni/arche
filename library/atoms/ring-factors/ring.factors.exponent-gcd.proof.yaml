@@ -13,9 +13,9 @@ body: |-
 
   *Step 1.* The product $d=\prod_i p_i^{\min(e_i,f_i)}$ divides both $a$ and $b$. Each exponent is at most both corresponding exponents. The product is nonzero because irreducibles are nonzero in a domain, so [[ring.factors.exponent-order]] gives both divisibilities, including when $d=1$.
 
-  *Step 2.* Every common divisor $z$ divides $d$, so $d$ is a gcd. Since $z\mid a$ and $a\ne0$, $z\ne0$. Use the same representatives for shared classes. Align the factors of $z$ with those of $a$ by [[ring.factors.common-base]] and include the remaining classes of $b$ by zero padding [[ring.factors.base]]. Any added class has exponent zero in $d$. For each exponent $h_i$ of $z$, [[ring.factors.exponent-order]] gives
+  *Step 2.* Every common divisor $z$ divides $d$, so $d$ is a gcd. Since $z\mid a$ and $a\ne0$, $z\ne0$. Use [[ring.factors.common-base]] to factor $z$ while keeping the given base of $a$, including all positions needed by $b$. At a newly added position, pad $b$ with exponent zero by [[ring.factors.base]]. Both input exponents are then zero, so the minimum still describes $d$ on the enlarged base. For each exponent $h_i$ of $z$, [[ring.factors.exponent-order]] gives
   $$h_i\le e_i,\quad h_i\le f_i\quad\Longrightarrow\quad h_i\le\min(e_i,f_i).$$
-  The same test gives $z\mid d$, completing both gcd requirements. $\blacksquare$
+  The right side is exactly the exponent in $d$. Applying the comparison again gives $z\mid d$, so the common divisor $d$ is a gcd. $\blacksquare$
 source:
   path: library/evidence/factor-powers.md
   original: true
@@ -59,7 +59,8 @@ hypotheses:
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/FactorPowers.lean
-  declaration: Arche.FactorPowers.lower
-  scope: The product over the union of supports equals the multiset intersection product. Count inequalities
-    give both divisibilities and greatestness.
+  declaration: Arche.FactorPowers.extrema
+  scope: For an arbitrary finite base with units and zero exponents, compares every class count, including
+    classes outside the base. Proves both universal properties, with a separate case for the zero multiple.
+    Use the first conjunct for the gcd.
 proves: ring.factors.exponent-gcd

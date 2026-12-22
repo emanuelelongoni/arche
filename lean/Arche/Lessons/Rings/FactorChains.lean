@@ -39,7 +39,7 @@ theorem stop [IsPrincipalIdealRing R] (I : ℕ → Ideal R) (h : Monotone I) :
   exact Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hn)
 
 variable [IsDomain R]
-theorem elements [IsPrincipalIdealRing R] (a : ℕ → R) (h : ∀ i, a (i+1) ∣ a i) :
+theorem stableAssociates [IsPrincipalIdealRing R] (a : ℕ → R) (h : ∀ i, a (i+1) ∣ a i) :
     ∃ n, ∀ m ≥ n, Associated (a m) (a n) := by
   have hm : Monotone (fun i => Ideal.span ({a i} : Set R)) :=
     monotone_nat_of_le_succ fun i => Ideal.span_singleton_le_span_singleton.mpr (h i)
@@ -48,8 +48,12 @@ theorem elements [IsPrincipalIdealRing R] (a : ℕ → R) (h : ∀ i, a (i+1) �
 
 theorem noStrict [IsPrincipalIdealRing R] (a : ℕ → R) (h : ∀ i, a (i+1) ∣ a i) :
     ¬ ∀ i, ¬ a i ∣ a (i+1) := by
-  obtain ⟨n,hn⟩ := elements a h
+  obtain ⟨n,hn⟩ := stableAssociates a h
   exact fun strict => strict n (hn (n+1) (Nat.le_succ n)).symm.dvd
+
+theorem elements [IsPrincipalIdealRing R] (a : ℕ → R) (h : ∀ i, a (i+1) ∣ a i) :
+    (∃ n, ∀ m ≥ n, Associated (a m) (a n)) ∧ (¬ ∀ i, ¬ a i ∣ a (i+1)) :=
+  ⟨stableAssociates a h, noStrict a h⟩
 
 theorem descent {a : R} (ha : a ≠ 0) (bad : ¬ HasFactors a) :
     ∃ b : R, b ≠ 0 ∧ ¬ HasFactors b ∧ b ∣ a ∧ ¬ a ∣ b := by
@@ -75,7 +79,7 @@ theorem existence [IsPrincipalIdealRing R] (a : R) (ha : a ≠ 0) : HasFactors a
     exact ⟨⟨c,hc,g⟩,l,r⟩
   choose next hn using step
   let seq : ℕ → B := Nat.rec ⟨a,ha,h⟩ (fun _ b => next b)
-  obtain ⟨n,e⟩ := elements (fun i => (seq i).val) fun i => (hn (seq i)).1
+  obtain ⟨n,e⟩ := stableAssociates (fun i => (seq i).val) fun i => (hn (seq i)).1
   exact (hn (seq n)).2 (e (n+1) (Nat.le_succ n)).symm.dvd
 
 theorem unique (fd : ∀ a : R, a ≠ 0 → HasFactors a)

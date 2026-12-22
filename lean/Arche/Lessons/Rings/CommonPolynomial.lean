@@ -102,8 +102,10 @@ theorem bounded {p q : F[X]} (hp : p ≠ 0) (hq : q ≠ 0) :
     · rw [natDegree_neg,natDegree_mul nt nr]; omega
 
 theorem zeroRelation (F : Type*) [Field F] :
-    (X : F[X]) ≠ 0 ∧ 0 < (X : F[X]).degree ∧ Common (0 : F[X]) X ∧ ¬ Relation (0:F[X]) X := by
-  refine ⟨X_ne_zero,by simp,⟨X,by simp,dvd_zero _,dvd_rfl⟩,?_⟩
+    (X : F[X]) ≠ 0 ∧ 0 < (X : F[X]).degree ∧
+    (∀ b : F[X], b * X = 0 → b = 0) ∧ Common (0 : F[X]) X ∧ ¬ Relation (0:F[X]) X := by
+  refine ⟨X_ne_zero,by simp,fun _ e => (mul_eq_zero.mp e).resolve_right X_ne_zero,
+    ⟨X,by simp,dvd_zero _,dvd_rfl⟩,?_⟩
   rintro ⟨a,b,_,_,_,lt,_⟩
   simp at lt
 

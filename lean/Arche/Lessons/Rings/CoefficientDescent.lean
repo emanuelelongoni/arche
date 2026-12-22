@@ -70,15 +70,19 @@ theorem descentExercise (K : Subfield E) (f g h : E[X]) (prod : f=g*h) :
     ((Over K g → Over K h → Over K f) ∧
      (g ≠ 0 → Over K f → Over K g → Over K h) ∧
      (h ≠ 0 → Over K f → Over K h → Over K g)) ∧
-    ∃ (L : Subfield ℂ) (u v w : ℂ[X]), L ≠ ⊤ ∧ v = 0 ∧ u = v*w ∧
-      Over L u ∧ Over L v ∧ ¬ Over L w :=
-  ⟨anyTwo K f g h prod,zeroProduct⟩
+    (∃ (L : Subfield ℂ) (u v w : ℂ[X]), L ≠ ⊤ ∧ v = 0 ∧ u = v*w ∧
+      Over L u ∧ Over L v ∧ ¬ Over L w) ∧
+    (1 : ℚ) = 2 * (1/2) ∧ ¬ ∃ z : ℤ, (z : ℚ) = 1/2 := by
+  refine ⟨anyTwo K f g h prod,zeroProduct,by norm_num,?_⟩
+  rintro ⟨z,hz⟩
+  have two : z * 2 = 1 := by exact_mod_cast (eq_div_iff (by norm_num : (2:ℚ) ≠ 0)).mp hz
+  omega
 
 theorem relationExercise {p q : E[X]} (hp : p ≠ 0) (hq : q ≠ 0) :
     (Relation p q ↔ Common p q) ∧
     (Common (0:E[X]) X ∧ ¬ Relation (0:E[X]) X) ∧
     (Common (X:E[X]) 0 ∧ ¬ Relation (X:E[X]) 0) := by
-  refine ⟨bounded hp hq,(zeroRelation E).2.2,⟨X,by simp,dvd_rfl,dvd_zero _⟩,?_⟩
+  refine ⟨bounded hp hq,(zeroRelation E).2.2.2,⟨X,by simp,dvd_rfl,dvd_zero _⟩,?_⟩
   rintro ⟨a,b,_,_,lt,_,_⟩
   simp at lt
 
@@ -88,6 +92,8 @@ def cube (A : Type) [Field A] : A[X] := X^3+X
 theorem exampleFactors :
     (X-C Complex.I : ℂ[X]) ∣ quad ℂ ∧ (X-C Complex.I : ℂ[X]) ∣ cube ℂ ∧
     (quad ℝ).Monic ∧ (quad ℝ).natDegree = 2 ∧ quad ℝ ∣ cube ℝ ∧
+    d (quad ℝ) (cube ℝ) = quad ℝ ∧ d (quad ℂ) (cube ℂ) = quad ℂ ∧
+    quad ℂ = (X-C Complex.I)*(X+C Complex.I) ∧
     ∀ t : ℝ[X], t.Monic → 0 < t.natDegree → t ∣ quad ℝ → t ∣ cube ℝ → t = quad ℝ := by
   have split : (X-C Complex.I : ℂ[X]) ∣ quad ℂ := by
     rw [dvd_iff_isRoot,IsRoot.def]
@@ -102,7 +108,16 @@ theorem exampleFactors :
     have h := (mem_roots m.ne_zero).mp ha
     simp [IsRoot.def,quad] at h
     nlinarith [sq_nonneg a]
-  refine ⟨split,split.trans (e ℂ),m,deg,e ℝ,?_⟩
+  have real : d (quad ℝ) (cube ℝ) = quad ℝ := by
+    symm
+    exact (canonical _ _ (Or.inl m.ne_zero)).2.2.1 _ m ⟨dvd_rfl,e ℝ,fun _ h _ => h⟩
+  have complex := extend Complex.ofRealHom (quad ℝ) (cube ℝ)
+  rw [real] at complex
+  have factor : quad ℂ = (X-C Complex.I)*(X+C Complex.I) := by
+    rw [mul_comm,← sq_sub_sq,← map_pow,Complex.I_sq,map_neg,map_one,sub_neg_eq_add]
+    rfl
+  refine ⟨split,split.trans (e ℂ),m,deg,e ℝ,real,?_,factor,?_⟩
+  · simpa [quad,cube] using complex.symm
   rintro t mt pos ⟨b,eb⟩ _
   have u := (irr.isUnit_or_isUnit eb).resolve_left fun h => by
     rw [mt.isUnit_iff.mp h] at pos

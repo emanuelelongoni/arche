@@ -70,8 +70,10 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/MonicGCD.lean
   declaration: Arche.MonicGCD.canonical
-  scope: Use the normalised gcd, the principal ideal span identity and pair membership to give the combination,
-    universal property and monic uniqueness.
+  scope: Starts from Ideal.span_singleton_generator on the polynomial principal ideal instance. Uses normalize_associated
+    and monic_normalize, obtains the two divisibilities and Ideal.mem_span_pair, and proves greatestness
+    by the combination. eq_of_monic_of_associated supplies the monic uniqueness argument. Only at the
+    end do monic and universal identify the result with the library gcd.
 annotations:
   quoted:
   - Over a field, polynomial division makes the polynomial ring a principal ideal domain.

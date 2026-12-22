@@ -3,7 +3,8 @@ kind: proof
 cluster: polynomial-rings
 status: draft
 title: A quadratic can gain a linear factor after extension
-gist: The quadratic has no real root but vanishes at the imaginary unit, and the cubic is a multiple of it.
+gist: The quadratic has no real root but vanishes at the imaginary unit, and the cubic is a multiple of
+  it.
 body: |-
   *The idea*
 
@@ -13,7 +14,7 @@ body: |-
 
   *Step 1.* Every nonconstant monic divisor of $f$ in $\mathbb R[X]$ equals $f$. For real $t$, $t^2+1\ge1$, so [[ring.reduction.quadratic]] gives irreducibility. If $f=uv$ and $u$ has positive degree, [[ring.content.units]] rules out a unit $u$. By [[ring.content.criteria]], $v$ must be a unit and hence constant. For monic $u$ the leading coefficients give $1=1\cdot v$, forcing $v=1$. Since $g=Xf$, $f$ itself qualifies.
 
-  *Step 2.* $X-i$ divides both polynomials. We have $f(i)=i^2+1=0$. By [[geo.vanish.factor]] $X-i$ divides $f$, hence also $Xf=g$. This new factor has degree $1$, whereas the smallest positive degree over the reals was $2$. $\blacksquare$
+  *Step 2.* $X-i$ divides both polynomials. We have $f(i)=i^2+1=0$. By [[geo.vanish.factor]] $X-i$ divides $f$, hence also $Xf=g$. This new factor has degree $1$, whereas the smallest positive degree over the reals was $2$. Since $f$ is monic and divides $g$, it is itself the real monic gcd by [[ring.poly.monic-gcd]]. By [[ring.poly.field-independent]] the complex monic gcd is the same polynomial. Indeed $(X-i)(X+i)=X^2-i^2=X^2+1$. $\blacksquare$
 requires:
 - atom: ring.reduction.quadratic
   capability: apply
@@ -27,6 +28,12 @@ requires:
 - atom: geo.vanish.factor
   capability: apply
   reason: Turn the complex root into a common linear divisor.
+- atom: ring.poly.monic-gcd
+  capability: apply
+  reason: Identify the monic divisor f of g as the greatest common divisor of f and g.
+- atom: ring.poly.field-independent
+  capability: apply
+  reason: Retain the real gcd even though a new common factor appears.
 source:
   path: library/evidence/polynomial-gcd.md
   original: true
@@ -56,5 +63,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/CoefficientDescent.lean
   declaration: Arche.MonicGCD.exampleFactors
-  scope: The two complex divisibilities, real monicity, degree, divisibility and uniqueness of the real monic nonconstant
-    common factor.
+  scope: The two complex divisibilities, real monicity, degree, divisibility and uniqueness of the real
+    monic nonconstant common factor. Uses the library irreducibility criterion for degree two or three,
+    canonical for the real gcd, extend for the complex gcd, and a difference of squares.

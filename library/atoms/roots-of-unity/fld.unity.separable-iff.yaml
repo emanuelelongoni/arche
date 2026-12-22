@@ -3,16 +3,14 @@ kind: statement
 cluster: roots-of-unity
 status: draft
 body: |-
-  Let $F$ be a field, let $n \ge 1$ be an integer and let $f = X^n - 1$ in $F[X]$, with formal derivative $f'$. The following are equivalent.
+  Let $F$ be a field [[ring.witt.field]], let $n \ge 1$ be an integer and let $f = X^n - 1$ in the polynomial ring $F[X]$ [[ring.content.polynomials]], with formal derivative $f'$. The following are equivalent.
 
   1. $n \ne 0$ in $F$. In other words, the characteristic of $F$ is $0$ or a prime that does not divide $n$.
-  2. $f$ and $f'$ are relatively prime, that is, $Af + Bf' = 1$ for some $A, B \in F[X]$.
-  3. No extension $K$ of $F$ contains a multiple root of $f$, that is, an element $a$ for which $(X - a)^2$ divides $f$ in $K[X]$.
-  4. $f$ is separable, that is, its roots in a splitting field are simple.
+  2. $f$ and $f'$ are relatively prime [[ring.poly.coprime]], that is, by [[ring.poly.bezout]], $Af + Bf' = 1$ for some $A, B \in F[X]$.
+  3. No field extension $K$ of $F$ [[fld.tower.extension]] contains a multiple root of $f$, that is, an element $a$ for which $(X - a)^2$ divides $f$ in $K[X]$.
+  4. $f$ is separable, that is, its roots in a splitting field [[fld.choices.splitting]] are simple.
 
   The exponent $n = 0$ is left out because $X^0 - 1$ is the zero polynomial.
-
-  Here [[ring.witt.field]] supplies the coefficient field and [[ring.content.polynomials]] fixes the polynomial operations. In condition 2 relative primality means the absence of a common factor of positive degree as in [[ring.poly.coprime]]. The identity written there is the equivalent test of [[ring.poly.bezout]]. For the extension and splitting terminology in conditions 3 and 4 see [[fld.tower.extension]] and [[fld.choices.splitting]].
 source:
   path: library/sources/F.x6.3.json
   part: criterion
@@ -41,7 +39,7 @@ requires:
   reason: Identify the displayed combination in condition 2 with relative primality.
 annotations:
   quoted:
-  - The characteristic of a field is 0 or a prime, and n = 0 in F exactly when the characteristic divides n. See
-    CharP.char_is_prime_or_zero and CharP.cast_eq_zero_iff.
+  - The characteristic of a field is 0 or a prime, and n = 0 in F exactly when the characteristic divides
+    n. See CharP.char_is_prime_or_zero and CharP.cast_eq_zero_iff.
 title: When the roots of unity are simple
 gist: The roots of $X^n-1$ are simple exactly when the integer $n$ has nonzero image in the field.

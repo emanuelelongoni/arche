@@ -34,11 +34,63 @@ theorem canonical (f g : F[X]) (h : f ≠ 0 ∨ g ≠ 0) :
     (d f g).Monic ∧ Greatest f g (d f g) ∧
     (∀ t, t.Monic → Greatest f g t → t = d f g) ∧
     Ideal.span {d f g} = Ideal.span {f,g} ∧ ∃ a b, a*f+b*g = d f g := by
-  have q := universal f g
-  refine ⟨monic h,q,?_,span f g,combination f g⟩
-  intro t ht r
-  exact eq_of_monic_of_associated ht (monic h)
-    (associated_of_dvd_dvd (q.2.2 _ r.1 r.2.1) (r.2.2 _ q.1 q.2.1))
+  let I := Ideal.span ({f,g} : Set F[X])
+  let c := Submodule.IsPrincipal.generator I
+  have hc : Ideal.span {c} = I := Ideal.span_singleton_generator I
+  have hf : f ∈ I := Ideal.subset_span (by simp)
+  have hg : g ∈ I := Ideal.subset_span (by simp)
+  have nc : c ≠ 0 := by
+    intro z
+    rw [z,Ideal.span_singleton_eq_bot.mpr rfl] at hc
+    exact h.elim (fun a => a (Ideal.mem_bot.mp (hc.symm ▸ hf)))
+      (fun a => a (Ideal.mem_bot.mp (hc.symm ▸ hg)))
+  let t := normalize c
+  have mt : t.Monic := monic_normalize nc
+  have ht : Ideal.span {t} = I :=
+    (Ideal.span_singleton_eq_span_singleton.mpr (normalize_associated c)).trans hc
+  have ht' : t ∈ I := ht ▸ Ideal.mem_span_singleton_self t
+  obtain ⟨a,b,e⟩ := Ideal.mem_span_pair.mp ht'
+  have q : Greatest f g t := by
+    refine ⟨Ideal.mem_span_singleton.mp (ht.symm ▸ hf),
+      Ideal.mem_span_singleton.mp (ht.symm ▸ hg),?_⟩
+    intro u uf ug
+    rw [← e]
+    exact dvd_add (dvd_mul_of_dvd_right uf a) (dvd_mul_of_dvd_right ug b)
+  have unique (v : F[X]) (mv : v.Monic) (r : Greatest f g v) : v = t :=
+    eq_of_monic_of_associated mv mt
+      (associated_of_dvd_dvd (q.2.2 _ r.1 r.2.1) (r.2.2 _ q.1 q.2.1))
+  rw [unique (d f g) (monic h) (universal f g)]
+  exact ⟨mt,q,unique,ht,a,b,e⟩
+
+/-- Two nonzero remainders, the exact division and the two multipliers over ℚ. -/
+theorem successive :
+    let f : ℚ[X] := X^4 + X^3 + 2*X^2 + X
+    let g : ℚ[X] := X^3 + X^2 + X
+    let r : ℚ[X] := X^2 + X
+    f = X*g + r ∧ r.degree < g.degree ∧
+    g = X*r + X ∧ (X : ℚ[X]).degree < r.degree ∧ r = (X+1)*X ∧
+    d f g = X ∧ (-X)*f+(X^2+1)*g = X := by
+  intro f g r
+  have h₁ : f = X*g + r := by unfold f g r; ring
+  have h₂ : g = X*r + X := by unfold g r; ring
+  have h₃ : r = (X+1)*X := by unfold r; ring
+  have hr : r.natDegree = 2 := by unfold r; compute_degree!
+  have hg : g.natDegree = 3 := by unfold g; compute_degree!
+  have back : (-X)*f+(X^2+1)*g = X := by
+    have e₁ : r = f-X*g := by rw [h₁]; ring
+    have e₂ : X = g-X*r := by rw [h₂]; ring
+    calc
+      _ = g-X*(f-X*g) := by ring
+      _ = X := by rw [← e₁,← e₂]
+  refine ⟨h₁,degree_lt_degree (by omega),h₂,degree_lt_degree (by rw [natDegree_X]; omega),h₃,?_,back⟩
+  have xr : X ∣ r := ⟨X+1,by rw [h₃,mul_comm]⟩
+  have xg : X ∣ g := by rw [h₂]; exact dvd_add (dvd_mul_of_dvd_right xr _) dvd_rfl
+  have xf : X ∣ f := by rw [h₁]; exact dvd_add (dvd_mul_of_dvd_right xg _) xr
+  symm
+  apply (canonical f g (Or.inr (by intro h; simp [h] at hg))).2.2.1 _ monic_X
+  refine ⟨xf,xg,?_⟩
+  intro u uf ug
+  exact back ▸ dvd_add (dvd_mul_of_dvd_right uf (-X)) (dvd_mul_of_dvd_right ug (X^2+1))
 
 theorem bothZero (F : Type*) [Field F] :
     d (0:F[X]) 0 = 0 ∧ ¬ ∃ t : F[X], t.Monic ∧ Greatest 0 0 t := by

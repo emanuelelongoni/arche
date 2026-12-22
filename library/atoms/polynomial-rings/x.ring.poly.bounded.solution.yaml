@@ -3,12 +3,12 @@ kind: solution
 cluster: polynomial-rings
 status: draft
 title: Cancel a common factor to lower both degrees
-gist: A common factor reduces both multipliers, while a Bézout identity forces the first multiplier to contain all
-  of the second input.
+gist: A common factor reduces both multipliers, while a Bézout identity forces the first multiplier to
+  contain all of the second input.
 body: |-
   *Answer*
 
-  The equivalence holds for nonzero inputs. Given a common divisor $t$ of positive degree, take $a=q/t$ and $b=-p/t$. With $p=0$ and $q=X$ the equivalence fails, since $\deg b<\deg0$ is impossible.
+  The equivalence holds for nonzero inputs. Given a common divisor $t$ of positive degree, take $a=q/t$ and $b=-p/t$. With $p=0$ and $q=X$ the equivalence fails, since $\deg b<\deg0=-\infty$ is impossible.
 
   *The argument*
 
@@ -16,15 +16,13 @@ body: |-
 
   $$a=a(up+vq)-u(ap+bq)=q(av-ub).$$
 
-
-
-  *Step 2.* The inputs cannot be relatively prime. Since $a\ne0$, both factors on the right are nonzero. By [[ring.content.polynomials]],
+  *Step 2.* The inputs cannot be relatively prime. Since $a\ne0$, both factors on the right are nonzero. By the quoted degree law for nonzero products [[ring.content.polynomials]],
 
   $$\deg a=\deg q+\deg(av-ub)\ge\deg q,$$
 
   contradicting the bound on $a$.
 
-  *Step 3.* A common factor of positive degree gives both strict bounds. By [[ring.poly.coprime]], write $p=tr$ and $q=ts$ with $\deg t>0$. Since neither input vanishes, $r,s$ are nonzero. Choose $a=s$, $b=-r$. Then $sp-rq=str-rts=0$. By [[ring.content.polynomials]],
+  *Step 3.* A common factor of positive degree gives both strict bounds. By [[ring.poly.coprime]], write $p=tr$ and $q=ts$ with $\deg t>0$. Since neither input vanishes, $r,s$ are nonzero. Choose $a=s$, $b=-r$. Then $sp-rq=str-rts=0$. By the quoted degree law for nonzero products [[ring.content.polynomials]],
 
   $$\deg s=\deg q-\deg t<\deg q,\qquad \deg(-r)=\deg p-\deg t<\deg p.$$
 
@@ -77,6 +75,16 @@ hypotheses:
 - hypothesis: Both inputs are nonzero and share a nonconstant factor in the construction.
   used_in:
   - s3
+- hypothesis: The coefficients lie in a field.
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: The field gives the Bézout identity. The degree comparisons use its domain property.
+- hypothesis: The relation in the forward implication also has $b\ne0$ and $\deg b<\deg p$.
+  used_in: []
+  note: The contradiction uses only the first multiplier and its bound. Both bounds are obtained in the
+    converse.
 lean:
   path: lean/Arche/Lessons/Rings/CoefficientDescent.lean
   declaration: Arche.MonicGCD.relationExercise
@@ -85,3 +93,6 @@ relations:
 - relation: illuminates
   target: ring.poly.zero-relation
   reason: Locate the obstruction when the first input vanishes.
+annotations:
+  quoted:
+  - Degrees add for nonzero products over a domain, and the degree of zero is minus infinity.

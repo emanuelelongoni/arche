@@ -1,0 +1,66 @@
+id: ring.poly.successive.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Recovering the two multipliers by substitution
+gist: The last exact division shows that $X$ divides both inputs. Substitution writes $X$ as their combination,
+  so every common divisor divides it.
+body: |-
+  *The idea*
+
+  A divisor of two polynomials divides their difference after a multiple of either is removed. Repeating that subtraction lowers degrees. Each subtraction can also be read backwards, so we can express the last nonzero remainder using the original pair.
+
+  *The argument*
+
+  *Step 1.* The nonzero remainders are $X^2+X$ and $X$, followed by zero. Put $f=X^4+X^3+2X^2+X$ and $g=X^3+X^2+X$. The leading term of $Xg$ cancels that of $f$. In the next division the same quotient $X$ works again. Writing $r$ for the first remainder, we obtain
+  $$\begin{aligned}
+  r&=f-Xg=(X^4+X^3+2X^2+X)-(X^4+X^3+X^2)=X^2+X,\\
+  g-Xr&=(X^3+X^2+X)-(X^3+X^2)=X,\\
+  r-(X+1)X&=(X^2+X)-(X^2+X)=0.
+  \end{aligned}$$
+  By [[ring.content.polynomials]] the nonzero remainders have degrees $2$ and $1$, strictly below the corresponding divisor degrees $3$ and $2$.
+
+  *Step 2.* The two multipliers are $-X$ and $X^2+1$. To remove $r$ from the expression for $X$, substitute its expression in the original inputs.
+  $$X=g-Xr=g-X(f-Xg)=(-X)f+(X^2+1)g.$$
+
+  *Step 3.* The monic gcd is $X$. The last exact division gives $X\mid r$. Since $g=Xr+X$ and $f=Xg+r$, it follows that $X$ divides $g$ and $f$. Conversely a common divisor of $f,g$ divides both terms in the displayed combination, hence divides $X$. This gives the two divisibility conditions in [[ring.poly.gcd-convention]]. The leading coefficient of $X$ is $1$, so uniqueness in [[ring.poly.monic-gcd]] identifies it as the required gcd. $\blacksquare$
+requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Read the degrees of the nonzero remainders from their highest powers.
+- atom: ring.poly.gcd-convention
+  capability: apply
+  reason: Test the final remainder against all common divisors.
+- atom: ring.poly.monic-gcd
+  capability: apply
+  reason: Use the uniqueness of a monic polynomial satisfying both tests.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []
+proves: ring.poly.successive
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Three divisions
+  output: The nonzero remainders are $X^2+X$ and $X$, followed by zero.
+- id: s2
+  title: Recover the combination
+  output: The two multipliers are $-X$ and $X^2+1$.
+  after:
+  - s1
+- id: s3
+  title: Check both divisibility conditions
+  output: The monic gcd is $X$.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/MonicGCD.lean
+  declaration: Arche.MonicGCD.successive
+  scope: Proves the three division identities over the rationals, strict degree comparisons, back substitution
+    and the two divisibilities. Uses canonical for monic uniqueness.

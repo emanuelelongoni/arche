@@ -1261,7 +1261,9 @@
       "status": "exact",
       "atoms": [
         "ring.poly.monic-gcd",
-        "ring.poly.monic-gcd.proof"
+        "ring.poly.monic-gcd.proof",
+        "ring.poly.successive",
+        "ring.poly.successive.proof"
       ]
     },
     {
@@ -2419,7 +2421,7 @@
       ],
       "print": {
         "fault": "false",
-        "note": "Both polynomials must be nonzero. For p = 0 and q nonconstant they are not relatively prime, but deg b &lt; deg p leaves only b = 0.",
+        "note": "Both inputs must be nonzero. For p = 0 and q = x the factor x divides both, but deg b &lt; deg 0 = −∞ is impossible even for b = 0. Also bx = 0 forces b = 0.",
         "where": "claim",
         "corrected": [
           "x.ring.poly.bounded",

@@ -45,7 +45,23 @@ theorem first :
     (∀ x : A, x^2+x = 0 ↔ x=0 ∨ x=5 ∨ x=9 ∨ x=14) := by
   have two : IsUnit (2:A) := IsUnit.of_mul_eq_one 8 (by decide)
   obtain ⟨_,corr,inv⟩ := formula (1:A) 1 0 two isUnit_one
-  have roots : ∀ s : A, s^2 = 1 ↔ s=1 ∨ s=4 ∨ s=11 ∨ s=14 := by decide
+  have roots : ∀ s : A, s^2 = 1 ↔ s=1 ∨ s=4 ∨ s=11 ∨ s=14 := by
+    have table : ∀ t : A, t.val ≤ 7 → (t^2 = 1 ↔ t=1 ∨ t=4) := by decide
+    have half : ∀ t : A, t.val ≤ 7 ∨ (-t).val ≤ 7 := by decide
+    intro s
+    constructor
+    · intro h
+      rcases half s with pos|neg
+      · exact (table s pos).mp h |>.imp_right Or.inl
+      have hneg : (-s)^2 = 1 := by rw [neg_sq,h]
+      rcases (table (-s) neg).mp hneg with e|e
+      · have : s = -(1:A) := by rw [← e, neg_neg]
+        rw [this]
+        decide
+      · have : s = -(4:A) := by rw [← e, neg_neg]
+        rw [this]
+        decide
+    · rintro (rfl|rfl|rfl|rfl) <;> decide
   have solve : ∀ s : A, s^2 = 1 → 8*(s-1)=0 ∨ 8*(s-1)=5 ∨ 8*(s-1)=9 ∨ 8*(s-1)=14 := by
     intro s h
     rcases (roots s).mp h with rfl|rfl|rfl|rfl <;> decide

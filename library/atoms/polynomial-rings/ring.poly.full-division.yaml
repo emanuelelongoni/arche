@@ -1,0 +1,21 @@
+id: ring.poly.full-division
+kind: definition
+cluster: polynomial-rings
+status: draft
+title: Full polynomial division on the right
+gist: Full division asks for a short remainder for every dividend and every nonzero divisor.
+body: |-
+  For a ring $R$ with identity [[ring.divisors.ring]], say that $R[X]$ has **full division** if for all $f,g\in R[X]$ with $g\ne0$ there exist $q,r\in R[X]$ such that
+  $$f=qg+r,\qquad \deg r<\deg g.$$
+  We use the degree convention in [[ring.poly.left-evaluation]]. In particular, if $g$ is a nonzero constant then the only allowed remainder is zero. The definition asks for existence alone.
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Keep the divisor on the right in a potentially noncommutative product.
+- atom: ring.poly.left-evaluation
+  capability: read
+  reason: Interpret the strict degree bound for a zero remainder.

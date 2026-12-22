@@ -11,14 +11,17 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $\mathbb Z[X]$ has unique factorisation. The integers form an integral domain [[ring.forced.domain]]. We quote unique factorisation of integers and apply [[ring.content.inheritance]] to that domain.
+  *Step 1.* $\mathbb Z[X]$ has unique factorisation. The integers form an integral domain [[ring.forced.domain]]. By [[grp.series.arithmetic-from-jordan-holder]], each positive integer factors uniquely into primes up to order. Passing to absolute values leaves only a sign, a unit in the integers. The quoted polynomial inheritance theorem [[ring.content.inheritance]] now applies.
 
-  *Step 2.* This polynomial ring lacks full division. Take $f=1$ and $g=2$. A remainder of degree less than zero is zero [[ring.poly.left-evaluation]]. Then $1=q(X)2$ would give $1=2q_0$, impossible because $2q_0$ is even. This contradicts the requirement of [[ring.poly.full]]. $\blacksquare$
+  *Step 2.* This polynomial ring lacks full division. Take $f=1$ and $g=2$. A remainder of degree less than zero is zero [[ring.poly.left-evaluation]]. Writing $q_0$ for the constant term, $1=q(X)2$ would give $1=2q_0$, impossible because $2q_0$ is even. This contradicts the requirement of [[ring.poly.full-division]]. $\blacksquare$
 source:
   path: library/evidence/polynomial-division.md
   original: true
 references: []
 requires:
+- atom: grp.series.arithmetic-from-jordan-holder
+  capability: apply
+  reason: Factor the positive absolute value into a unique multiset of primes.
 - atom: ring.forced.domain
   capability: read
   reason: Use the integers as a coefficient domain.
@@ -28,7 +31,7 @@ requires:
 - atom: ring.poly.left-evaluation
   capability: read
   reason: Read the forced zero remainder and the coefficient of degree zero.
-- atom: ring.poly.full
+- atom: ring.poly.full-division
   capability: read
   reason: Test the full division property on the constant divisor two.
 parts:
@@ -43,8 +46,6 @@ steps:
 - id: fail
   title: Compare the constant terms
   output: This polynomial ring lacks full division.
-  after:
-  - ufd
 lean:
   path: lean/Arche/Lessons/Rings/PolynomialDivisionTests.lean
   declaration: Arche.RightDivision.obstruction
@@ -53,4 +54,4 @@ lean:
 refutes: ring.poly.false-ufd-division
 annotations:
   quoted:
-  - The integers have unique factorisation.
+  - Polynomial rings over unique factorisation domains have unique factorisation.

@@ -76,7 +76,7 @@ theorem euclidean (K : Type*) [Field K] :
 
 theorem fullDivision :
     (Full R ↔ ∀ a : R, a ≠ 0 → IsUnit a) ∧
-    (∀ K : Type, [Field K] → IsDomain K[X] ∧ IsPair (fun a : Nonzero K[X] => a.val.natDegree)) :=
+    (∀ K : Type*, [Field K] → IsDomain K[X] ∧ IsPair (fun a : Nonzero K[X] => a.val.natDegree)) :=
   ⟨criterion R,fun K _ => euclidean K⟩
 
 theorem obstruction : IsDomain ℤ ∧ UniqueFactorizationMonoid ℤ[X] ∧

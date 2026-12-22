@@ -8,21 +8,23 @@ gist: Subtracting a suitable left multiple lowers the degree, and no nonzero lef
 body: |-
   *The idea*
 
-  The highest term of a product comes from just one pair of terms if its coefficient survives. A unit on the right prevents that coefficient from vanishing. It also lets us turn the divisor into a monic polynomial. Each subtraction can then erase the current highest term without disturbing any higher coefficient.
+  Only the two leading terms can reach the sum of the degrees. Their coefficients might multiply to zero, but a unit on the right prevents this. It also lets us turn the divisor into a monic polynomial. Each subtraction can then erase the current highest term without disturbing any higher coefficient.
 
   *The argument*
 
-  *Step 1.* For nonzero $h$, $\deg(hg)=\deg h+\deg g$. Write $d=\deg g$ and $u$ for its leading coefficient. With $e=\deg h$ and leading coefficient $c$, the product rule in [[ring.poly.left-evaluation]] gives just $cu$ at degree $e+d$. No larger exponent occurs. If $cu=0$, right multiplication by $u^{-1}$ gives $c=0$, a contradiction.
+  *Step 1.* For nonzero $h$, $\deg(hg)=\deg h+\deg g$. Write $d=\deg g$ and $u$ for its leading coefficient. With $e=\deg h$ and leading coefficient $c$, the product rule in [[ring.poly.left-evaluation]] gives just $cu$ at degree $e+d$. A larger exponent would require a term above the degree of one of the factors. The coefficient $cu$ survives because $cu=0$ would give $c=0$ on multiplying on the right by $u^{-1}$.
 
   *Step 2.* It suffices for existence to divide by the monic polynomial $G=u^{-1}g$. Multiplying on the left by the inverse of the leading coefficient $u$ preserves the degree because $u^{-1}u=1$. If $f=QG+r$ then $f=(Qu^{-1})g+r$ by associativity [[ring.divisors.ring]]. This order avoids moving $u^{-1}$ through any other coefficient.
 
   *Step 3.* The quotient and remainder exist. Use induction on degree [[grp.order.well-founded-induction]], starting with zero. When $f=0$ or $\deg f<d$, take $Q=0$ and $r=f$. Otherwise let $n=\deg f$ and let $a_n$ be its leading coefficient. Set
-  $$t=a_n X^{n-d},\qquad h=f-tG.$$
-  The leading term of $tG$ is $a_nX^n$ because $G$ is monic. Thus $h=0$ or $\deg h<n$. Applying the induction hypothesis gives $h=sG+r$ with $\deg r<d$, so $f=(s+t)G+r$. Converting back gives division by $g$. If $d=0$ the only possible remainder is zero.
+  $$M=a_n X^{n-d},\qquad F=f-MG.$$
+  Since $G$ is monic, the product calculation above gives $MG$ leading term $a_nX^n$. Subtraction therefore leaves $F=0$ or $\deg F<n$. The induction hypothesis writes $F=PG+r$ with $\deg r<d$. Add the removed multiple back before undoing the normalisation.
+  $$f=(P+M)G+r=\big((P+M)u^{-1}\big)g+r.$$
+  Thus the quotient for $g$ is $(P+M)u^{-1}$, with the very same remainder. When $d=0$ only the zero polynomial has sufficiently small degree.
 
   *Step 4.* The quotient and remainder are unique. Suppose $qg+r=sg+t$ with both remainders of degree less than $d$. Subtraction gives
   $$(q-s)g=t-r.$$
-  The right side has no coefficient at degree $d$ or higher, whereas a nonzero $q-s$ makes the left side have degree at least $d$. Therefore $q=s$, and cancellation in the additive group gives $r=t$. $\blacksquare$
+  The right side has no coefficient at degree $d$ or higher, whereas the product calculation in Step 1 gives degree $\deg(q-s)+d\ge d$ on the left if $q-s\ne0$. Therefore $q=s$, and cancellation in the additive group gives $r=t$. $\blacksquare$
 source:
   path: library/evidence/polynomial-division.md
   original: true

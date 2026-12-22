@@ -13,9 +13,11 @@ body: |-
 
   *Step 1.* If $a$ is a root, $f=q(X)(X-a)$ with $q\ne0$ and $\deg f=\deg q+1$. The factorisation comes from [[ring.poly.remainder]]. The quotient cannot vanish since $f\ne0$. Degrees add over a domain by [[ring.content.polynomials]], and the factor $X-a$ has degree $1$. In particular successive extractions must stop, so every multiplicity is finite.
 
-  *Step 2.* The root multiset of $f$ is that of $q$ with one extra copy of $a$. Cancelling a factor $X-a$ is valid in the polynomial domain [[ring.content.domain]], since $h(X-a)=0$ forces $h=0$. Hence the multiplicity at $a$ increases by exactly one on multiplying $q$ by $X-a$. For $b\ne a$, remove all factors $X-b$ from $q$, leaving $h$ with $h(b)\ne0$ by [[ring.poly.remainder]]. Evaluation respects products here because expanding a product gives terms $u_iv_j b^{i+j}=(u_i b^i)(v_j b^j)$ in this commutative ring. The remaining value
-  $$h(b)(b-a)\ne0$$
-  by [[ring.forced.domain]], so no additional copy of $b$ appears.
+  *Step 2.* The root multiset of $f$ is that of $q$ with one extra copy of $a$. If $(X-a)^j$ is the largest power dividing $q$, then $(X-a)^{j+1}$ divides $f$. One more copy would give $(X-a)^{j+1}\mid q$ after cancelling $X-a$ in the polynomial domain [[ring.content.domain]], contrary to maximality.
+
+  For $b\ne a$, write $q=(X-b)^m h$ with $m$ maximal. Then $h(b)\ne0$ by [[ring.poly.remainder]]. If $(X-b)^{m+1}$ divided $f$, cancelling the nonzero factor $(X-b)^m$ would give
+  $$X-b\mid h(X)(X-a).$$
+  Evaluation preserves products here because commutativity lets us write $u_iv_j b^{i+j}=(u_i b^i)(v_j b^j)$ term by term. The product at $b$ therefore has value $h(b)(b-a)\ne0$ by [[ring.forced.domain]], contradicting divisibility by $X-b$. So the multiplicity at $b$ remains $m$.
 
   *Step 3.* The number of roots with multiplicity is at most $\deg f\le d$. Use induction on degree [[grp.order.well-founded-induction]]. A polynomial with no roots contributes zero, including any nonzero constant. Otherwise the quotient contributes at most $\deg q$ by induction, so $f$ contributes at most $\deg q+1=\deg f$. $\blacksquare$
 source:

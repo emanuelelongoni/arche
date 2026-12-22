@@ -12,6 +12,10 @@ body: |-
   A nonzero polynomial has degree the highest exponent with nonzero coefficient. That coefficient is its leading coefficient. A polynomial with leading coefficient $1$ is monic. Use $\deg0=-\infty$ so that even a nonzero constant has higher degree than zero. A unit has a two-sided multiplicative inverse.
 
   At $a$ the value of $Xc=cX$ is $ca$. Multiplying the values of $X$ and $c$ instead gives $ac$. If they differ, evaluation at $a$ does not preserve that product.
+
+  Take integer matrices $a=\begin{pmatrix}0&0\\1&0\end{pmatrix}$ and $c=\begin{pmatrix}1&0\\0&0\end{pmatrix}$. Matrix multiplication gives $ca=0$ and $ac=a$. Therefore
+  $$cX=c(X-a)+0=(X-a)c+a.$$
+  With the divisor on the right the remainder is zero, the value at $a$. With it on the left the remainder is $a\ne0$.
 source:
   path: library/evidence/polynomial-division.md
   original: true

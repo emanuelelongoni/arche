@@ -988,6 +988,7 @@
       "about": "R[x] has the full division algorithm exactly when R is a division ring.",
       "status": "exact",
       "atoms": [
+        "ring.poly.full-division",
         "ring.poly.full",
         "ring.poly.full.proof"
       ],
@@ -1058,9 +1059,17 @@
         "geo.vanish.factor",
         "geo.vanish.factor.proof"
       ],
+      "print": {
+        "fault": "edge-case",
+        "note": "The page excludes zero. This restriction is unnecessary, since division by X leaves the constant coefficient. The printed implication remains true.",
+        "corrected": [
+          "ring.poly.remainder",
+          "ring.poly.remainder.proof"
+        ]
+      },
       "proof": {
         "compare": "same",
-        "note": "Write a for α and X for x. Identify r by evaluating each shifted monomial, including a=0 and the zero ring.",
+        "note": "The page assumes α nonzero unnecessarily. Write a for α and X for x. Identify r by evaluating each shifted monomial, including a=0 and the zero ring.",
         "atoms": [
           "ring.poly.remainder.proof"
         ]
@@ -1143,6 +1152,14 @@
         "grp.foundations.root-bound-mod-p",
         "tech.polynomial-root-bound"
       ],
+      "print": {
+        "fault": "vacuous",
+        "note": "The premise at exact degree d cannot occur, since the zero polynomial has degree minus infinity. The upper bound on degree allows the conclusion.",
+        "corrected": [
+          "ring.poly.too-many",
+          "ring.poly.too-many.proof"
+        ]
+      },
       "proof": {
         "compare": "same",
         "note": "Use degree at most d instead of degree d, more than d distinct roots instead of d+1, and give the infinite-set deduction. The printed implication at exact degree is vacuous for nonzero polynomials.",

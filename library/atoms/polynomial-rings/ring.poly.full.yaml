@@ -6,7 +6,7 @@ title: When every nonzero polynomial permits division
 gist: Full polynomial division characterises division rings, and over a field degree is a Euclidean norm with
   division.
 body: |-
-  Let $R$ be a nonzero ring with identity [[ring.divisors.ring]]. Say $R[X]$ has **full division** if for all $f,g\in R[X]$ with $g\ne0$ there are $q,r\in R[X]$ with $f=qg+r$ and $\deg r<\deg g$, using [[ring.poly.left-evaluation]]. This holds exactly when $R$ is a division ring, meaning every nonzero element is a two-sided unit [[ring.witt.division-literal]].
+  Let $R$ be a nonzero ring with identity [[ring.divisors.ring]]. The polynomial ring $R[X]$ has full division [[ring.poly.full-division]] holds exactly when $R$ is a division ring, meaning every nonzero element is a two-sided unit [[ring.witt.division-literal]].
 
   In particular, for a field $K$ [[ring.witt.field]], the polynomial ring $K[X]$ is an integral domain [[ring.forced.domain]] and degree on its nonzero elements makes it a Euclidean pair [[ring.euclid.norm]].
 source:
@@ -16,10 +16,10 @@ references: []
 requires:
 - atom: ring.divisors.ring
   capability: read
-  reason: Exclude the zero ring and allow noncommutative multiplication.
-- atom: ring.poly.left-evaluation
+  reason: Use a multiplicative identity without assuming commutativity.
+- atom: ring.poly.full-division
   capability: read
-  reason: Use degree minus infinity for the zero remainder.
+  reason: Require a quotient and remainder for every nonzero divisor.
 - atom: ring.witt.division-literal
   capability: read
   reason: Identify the inverse property in the nonzero ring.

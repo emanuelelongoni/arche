@@ -1,0 +1,19 @@
+id: ring.chains.false-two-sided
+kind: refuted-claim
+cluster: ideal-chains
+status: draft
+title: Every ring with identity that is Artinian for two-sided ideals is Noetherian for them
+gist: A ring with identity satisfying DCC on its two-sided ideals need not satisfy ACC on them.
+body: |-
+  Every ring with identity that is Artinian for two-sided ideals [[ring.split.ideals]] is Noetherian for them [[ring.chains.conditions]].
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Compare the two stabilisation tests in the same ring.
+- atom: ring.split.ideals
+  capability: read
+  reason: Restrict both tests to ideals absorbing on both sides.

@@ -1,0 +1,19 @@
+id: ring.chains.finite-ideals
+kind: statement
+cluster: ideal-chains
+status: draft
+title: Finitely many ideals suffice
+gist: A ring with finitely many two-sided ideals satisfies both chain conditions.
+body: |-
+  Let $R$ be a ring with identity. If it has only finitely many two-sided ideals [[ring.split.ideals]], it is both Noetherian and Artinian [[ring.chains.conditions]].
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Count the ideals closed under both multiplications.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Test both conditions on that finite collection.

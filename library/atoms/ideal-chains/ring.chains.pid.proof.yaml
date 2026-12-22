@@ -1,0 +1,79 @@
+id: ring.chains.pid.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: Use singleton generators for ascent and powers for descent
+gist: Singleton generators give ACC. A nonzero nonunit would give an infinite strict descent.
+body: |-
+  *The idea*
+
+  To stop ascending chains it suffices to control how many elements generate an ideal. A principal ideal needs only one. For descent the same simplicity can work against us, since multiplying a generator repeatedly by a nonunit can keep shrinking the ideal.
+
+  *The argument*
+
+  *Step 1.* $D$ is Noetherian. By the principal ideal domain hypothesis [[ring.euclid.generator]], each ideal has the form $(a)$, even the zero ideal with $a=0$. The singleton $\{a\}$ is a finite generating set [[ring.chains.generation]]. Thus [[ring.chains.reverse]] gives ACC [[ring.chains.conditions]].
+
+  *Step 2.* If $D$ is Artinian then it is a field. Take any $a\ne0$ in $D$. A nonunit would contradict DCC by [[ring.chains.strict-powers]], since $D$ is a domain. Thus every such element is invertible, which makes the commutative nonzero ring a field by [[ring.witt.field]].
+
+  *Step 3.* Conversely a field is Artinian. If $D$ is a field, [[ring.chains.field]] gives both chain conditions and in particular DCC. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.generator
+  capability: read
+  reason: Read principality as existence of a single generator.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Conclude ACC for the arbitrary sequence.
+- atom: ring.chains.strict-powers
+  capability: apply
+  reason: Exclude nonzero nonunits under DCC.
+- atom: ring.witt.field
+  capability: read
+  reason: Conclude the field condition from inverses.
+- atom: ring.chains.field
+  capability: apply
+  reason: Obtain DCC in the converse direction.
+- atom: ring.chains.reverse
+  capability: apply
+  reason: Deduce ACC from finite generation of all ideals.
+- atom: ring.chains.generation
+  capability: read
+  reason: Recognise a singleton as a finite generating set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: tail
+  title: Apply finite generation
+  output: $D$ is Noetherian.
+- id: necessary
+  title: Test nonzero elements
+  output: If $D$ is Artinian then it is a field.
+- id: sufficient
+  title: Use the field case
+  output: Conversely a field is Artinian.
+hypotheses:
+- hypothesis: $D$ is a principal ideal domain.
+  used_in:
+  - tail
+  - necessary
+- hypothesis: $D$ is Artinian for necessity.
+  used_in:
+  - necessary
+- hypothesis: $D$ is a field for sufficiency.
+  used_in:
+  - sufficient
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalChains.lean
+  declaration: Arche.PrincipalChains.pid
+  scope: Apply IdealChains.reverseChain to singleton spans, then notDCC for nonunits and field for sufficiency.
+proves: ring.chains.pid
+annotations:
+  quoted:
+  - The ascending assertion is ring.factors.pid-chain (#669), here obtained by the finite generation criterion.
+    The necessity argument holds for all Artinian domains as in ring.artinian.field (#695).

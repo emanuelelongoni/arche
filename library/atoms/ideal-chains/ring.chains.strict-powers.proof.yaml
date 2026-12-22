@@ -1,0 +1,80 @@
+id: ring.chains.strict-powers.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: Cancel the common power
+gist: A reverse inclusion between consecutive principal powers would make their generator a unit.
+body: |-
+  *The idea*
+
+  A multiple of $a^{n+1}$ already carries the factor $a^n$. To go the other way, the missing factor $a$ would have to be supplied by an inverse. Cancellation is safe because no power of $a$ vanishes.
+
+  *The argument*
+
+  *Step 1.* $(a^{n+1})\subseteq(a^n)$. Since $a^{n+1}=a^na$, the generator on the right divides the generator on the left. Inclusion follows by [[ring.ideals.divides]] in the commutative ring $D$.
+
+  *Step 2.* The inclusion is strict. If $a^n\in(a^{n+1})$, then [[ring.ideals.principal]] gives
+  $$a^n=a^{n+1}b=a^n(ab).$$
+  Here $a^n\ne0$ by [[ring.forced.domain]], including $a^0=1$. No nonzero element can annihilate $a^n$, so cancellation [[ring.divisors.left]] yields $1=ab$. This contradicts the nonunit hypothesis [[ring.content.criteria]].
+
+  *Step 3.* DCC fails. Every proposed constant tail contains a consecutive pair with distinct ideals, so [[ring.chains.conditions]] excludes Artinianity. $\blacksquare$
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.divides
+  capability: apply
+  reason: Turn divisibility of successive powers into ideal inclusion.
+- atom: ring.ideals.principal
+  capability: apply
+  reason: Write the smaller power as a multiple under reverse containment.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Keep the common power nonzero.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Cancel that power from the multiplication equation.
+- atom: ring.content.criteria
+  capability: read
+  reason: Read the resulting product as invertibility.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Reject stabilisation at every index.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: nest
+  title: Compare the generators
+  output: $(a^{n+1})\subseteq(a^n)$.
+- id: cancel
+  title: Rule out reverse containment
+  output: The inclusion is strict.
+  after:
+  - nest
+- id: stop
+  title: Test the sequence
+  output: DCC fails.
+  after:
+  - cancel
+hypotheses:
+- hypothesis: $D$ is an integral domain.
+  used_in:
+  - nest
+  - cancel
+- hypothesis: $a\ne0$ and $a$ is not a unit.
+  used_in:
+  - cancel
+- hypothesis: The exponent ranges over the natural numbers.
+  used_in:
+  - nest
+  - stop
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalChains.lean
+  declaration: Arche.PrincipalChains.powerTest
+  scope: strict proves StrictAnti for all principal powers. notDCC uses the strict successor after a proposed
+    stopping index.
+proves: ring.chains.strict-powers

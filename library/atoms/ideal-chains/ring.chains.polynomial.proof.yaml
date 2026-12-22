@@ -1,0 +1,129 @@
+id: ring.chains.polynomial.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: Count divisor classes after the first nonzero term
+gist: Once an ascending chain contains a nonzero polynomial, its remaining ideals come from finitely many divisor
+  classes.
+body: |-
+  *The idea*
+
+  A larger principal ideal has a generator dividing the old one. Counting the divisors themselves would fail over an infinite field because multiplying by a nonzero scalar changes a polynomial without changing its ideal. For example, every $cX$ with $c\in\mathbb Q$ nonzero properly divides $X^2$, yet all give the same ideal $(X)$. Also every $X^n$ divides zero, so we must begin at a nonzero polynomial. Counting the unit classes of its divisors avoids both problems.
+
+  *The argument*
+
+  *Step 1.* Unless the chain is constantly zero, each ideal in a tail has a generator dividing the same nonzero polynomial $f$. Take an ascending sequence $(I_n)$. If no term contains a nonzero polynomial, every term is $(0)$. Otherwise take $0\ne f\in I_i$. For every $j\ge i$ we have $f\in I_j$. Since $K$ is a field, [[ring.ideals.polynomial-pid]] gives $I_j=(g_j)$ and [[ring.ideals.principal]] gives $g_j\mid f$.
+
+  *Step 2.* Only finitely many distinct ideals occur from stage $i$ onwards. A field has unique factorisation [[ring.content.unique]] because it has no nonzero nonunits. Hence $K[X]$ has unique factorisation by [[ring.content.inheritance]]. If $f$ is a unit, every divisor is a unit because $f=gh$ gives $g(hf^{-1})=1$. Otherwise, write $f=u\prod_{k=1}^t p_k^{e_k}$ with $u$ a unit and the $p_k$ pairwise nonassociate irreducibles. Factoring both sides of $f=g_jh_j$ and using uniqueness gives, up to a unit,
+  $$g_j=\prod_{k=1}^t p_k^{d_k},\qquad 0\le d_k\le e_k.$$
+  There are at most $\prod_k(e_k+1)$ choices. Unit multiples generate the same ideal by [[ring.ideals.divides]]. Conversely, equal nonzero principal ideals give $g=bh,\ h=cg$, so $g=bcg$ and cancellation [[ring.divisors.left]] gives $bc=1$ in the domain [[ring.content.domain]]. Thus the associate classes [[ring.factors.associates]] here are exactly unit classes.
+
+  For example, over $\mathbb Q$ the two distinct linear factors of $X^2(X+1)$ are irreducible since degrees add by [[ring.content.polynomials]] and nonzero constants are units by [[ring.content.units]]. The possible generators up to units are $1,X,X^2,X+1,X(X+1),X^2(X+1)$. The bounds $0\le d_1\le2$ and $0\le d_2\le1$ give exactly these six choices.
+
+  *Step 3.* The ascending sequence stabilises. The nonempty finite tail range has a maximal member by [[grp.order.finite-poset-has-maximal]]. If this is $I_N$, every $I_m$ for $m\ge N$ contains $I_N$ and is also in the range, forcing equality. This proves ACC [[ring.chains.conditions]].
+
+  *Step 4.* DCC fails for $K[X]$. The ring is a domain by [[ring.content.domain]], since a field is a domain. The polynomial $X$ is nonzero and is a nonunit by [[ring.content.units]] since it is nonconstant. By [[ring.chains.strict-powers]],
+  $$(X)\supsetneq(X^2)\supsetneq(X^3)\supsetneq\cdots.$$
+  No proposed stopping index survives the next power. $\blacksquare$
+
+  *Remarks*
+
+  For a shorter proof of ACC, apply [[ring.chains.pid]] to the principal ideal domain [[ring.ideals.polynomial-pid]]. A third route uses unique factorisation [[ring.content.inheritance]]. We quote that ascending chains of principal ideals in a unique factorisation domain stabilise, since each strict enlargement after a nonzero term removes at least one irreducible factor from the generator.
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.polynomial-pid
+  capability: apply
+  reason: Obtain a generator for each nonzero stage.
+- atom: ring.ideals.principal
+  capability: apply
+  reason: Turn containment of the fixed polynomial into divisibility.
+- atom: ring.content.unique
+  capability: read
+  reason: Count the possible exponents in a divisor.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Use unique factorisation over the coefficient field.
+- atom: ring.ideals.divides
+  capability: apply
+  reason: Give the same ideal to all unit multiples.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Cancel a nonzero generator in mutual divisibility.
+- atom: ring.content.domain
+  capability: apply
+  reason: Use absence of zero divisors for cancellation and powers.
+- atom: ring.factors.associates
+  capability: read
+  reason: Identify the classes of polynomials defining the same principal ideal.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Apply degree addition to the linear factors in the example.
+- atom: ring.content.units
+  capability: apply
+  reason: Recognise that the variable cannot be a unit.
+- atom: grp.order.finite-poset-has-maximal
+  capability: apply
+  reason: Find a maximal member of the finite tail range.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Read the resulting tail equality as ACC.
+- atom: ring.chains.strict-powers
+  capability: apply
+  reason: Use powers of the variable to refute DCC.
+- atom: ring.chains.pid
+  capability: apply
+  reason: Deduce ACC directly from principality in the shorter proof.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: start
+  title: Fix a nonzero polynomial
+  output: Unless the chain is constantly zero, each ideal in a tail has a generator dividing the same nonzero
+    polynomial $f$.
+- id: count
+  title: Bound the possibilities
+  output: Only finitely many distinct ideals occur from stage $i$ onwards.
+  after:
+  - start
+- id: max
+  title: Stop the ascent
+  output: The ascending sequence stabilises.
+  after:
+  - count
+- id: down
+  title: Use the indeterminate
+  output: DCC fails for $K[X]$.
+hypotheses:
+- hypothesis: $K$ is a field and the polynomial ring has one variable.
+  used_in:
+  - start
+  - count
+  - down
+- hypothesis: The ideals in the ascent test form an ascending sequence.
+  used_in:
+  - start
+  - max
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalChains.lean
+  declaration: Arche.PrincipalChains.polynomial
+  scope: Injects ideals containing a fixed nonzero polynomial into divisors in Associates, using UniqueFactorizationMonoid.fintypeSubtypeDvd
+    for finiteness. Takes a maximal tail member and uses strict powers of X. The exponent count and the list
+    of six classes are worked by hand.
+proves: ring.chains.polynomial
+techniques:
+- atom: tech.choose-an-extremal-object
+  span:
+  - max
+  citation: A maximal remaining ideal forces all later ideals to agree.
+annotations:
+  quoted:
+  - The degree convention in the numerical illustration is ring.poly.degree (#683), pending integration.
+  - The factor count argument for principal ideals is ring.factors.principal-chain (#669).

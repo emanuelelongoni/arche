@@ -2,11 +2,22 @@ id: ring.chains.capture.proof
 kind: proof
 cluster: ideal-chains
 status: draft
-body: Gather the generators together. Let U be the union ideal and S a finite generating set for
-  U. Begin at stage zero. For each member of S take the later of a stage containing it and the stage
-  already reached. Ascending inclusion preserves everything gathered before. This ends at N, even
-  for S empty. Hence I at N contains S, so contains U. Every later ideal contains that stage and
-  lies in U, forcing equality.
+body: |-
+  *The idea*
+
+  Gather the generators together. Each generator need only appear once, since later stages retain it. Finitely many arrival times therefore give a single stage at which nothing more can be added.
+
+  *The argument*
+
+  *Step 1.* Let $U$ be the union ideal [[ring.chains.union]] and $S$ a finite generating set for $U$ as in [[ring.chains.generation]]. For every $s\in S$, membership in the union means $s\in I_i$ for some $i$.
+
+  *Step 2.* Begin at stage zero. For each member of $S$ take the later of a stage containing it and the stage already reached. Ascending inclusion preserves everything gathered before. This ends at $N$, even for $S$ empty, when $N=0$. For example, arrival times $4,2,7$ give successive maxima $4,4,7$.
+
+  *Step 3.* Hence $I_N$ contains $S$, so contains $U$ by [[ring.chains.span]]. Since $I_N$ itself lies in the union, $I_N=U$.
+
+  *Step 4.* Every later ideal contains that stage and lies in $U$, forcing equality. For $m\ge N$,
+  $$U=I_N\subseteq I_m\subseteq U.$$
+  This is stabilisation in the sense of [[ring.chains.conditions]]. $\blacksquare$
 source:
   path: library/sources/R.p183-186.chains.json
   part: capture.proof
@@ -25,24 +36,56 @@ requires:
 - atom: ring.chains.conditions
   capability: read
   reason: Use ascending inclusion at each maximum and conclude equality throughout the tail.
+- atom: ring.chains.union
+  capability: apply
+  reason: Apply the union statement before collecting its generators.
 proves: ring.chains.capture
 lean:
   path: lean/Arche/Lessons/Rings/IdealChains.lean
   declaration: Arche.IdealChains.settle
-  scope: Only the union needs finite generation. commonStage performs finite induction from zero
-    using binary maxima. settle squeezes the tail.
+  scope: Only the union needs finite generation. commonStage performs finite induction from zero using binary
+    maxima. settle squeezes the tail.
 steps:
 - id: locate
   output: Each generator occurs at a stage.
+  title: Locate each generator
 - id: combine
-  output: Induct from zero by taking the maximum with each new stage.
+  output: One stage contains all generators.
   after:
   - locate
+  title: Combine the stages
 - id: span
-  output: The common stage contains the generated ideal.
+  output: The common stage equals the union.
   after:
   - combine
+  title: Use the span
 - id: tail
-  output: All later ideals are squeezed between equal ideals.
+  output: All later ideals equal the common stage.
   after:
   - span
+  title: Trap later ideals
+title: The stage that contains every generator
+gist: An ascending sequence reaches its union as soon as it contains a finite generating set for that union.
+hypotheses:
+- hypothesis: The sequence of two-sided ideals ascends.
+  used_in:
+  - locate
+  - combine
+  - span
+  - tail
+- hypothesis: Its union has a finite generating set.
+  used_in:
+  - locate
+  - combine
+  - span
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+techniques:
+- atom: tech.finitely-many-elements-lie-in-one-member
+  span:
+  - locate
+  - combine
+  citation: Take the largest of finitely many stages of arrival.

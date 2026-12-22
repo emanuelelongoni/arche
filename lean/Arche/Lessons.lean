@@ -465,3 +465,7 @@ import Arche.Lessons.Rings.Reciprocal
 import Arche.Lessons.Rings.ReverseEisenstein
 import Arche.Lessons.Rings.SelfReciprocal
 import Arche.Lessons.Rings.ReversalExamples
+import Arche.Lessons.Rings.ExtremalIdeals
+import Arche.Lessons.Rings.PrincipalChains
+import Arche.Lessons.Rings.RankIdeals
+import Arche.Lessons.Rings.ChainExamples

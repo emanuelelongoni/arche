@@ -7,7 +7,7 @@ gist: A gcd would make $x,z$ associates, while an lcm would force one irreducibl
 body: |-
   *The idea*
 
-  The same pair can be written as $x(y,z)$ or as $z(w,x)$. Each inner pair has only units in common, so a gcd would have to be both outside factors up to units. For an lcm, dividing out $x$ instead traps an lcm of $y,z$ between $y$ and $xy$. The only space between those bounds comes from the irreducible $x$.
+  The same pair can be written as $x(y,z)$ or as $z(w,x)$. Each inner pair has only units in common, so a gcd would have to be both outside factors up to units. For an lcm, dividing out $x$ instead traps an lcm of $y,z$ between $y$ and $xy$. Writing that lcm as $ry$ and multiplying it by $s$ to get $xy$ forces $x=sr$. Since $x$ is irreducible, one of these two factors must be a unit.
 
   *The argument*
 
@@ -67,6 +67,7 @@ hypotheses:
 - hypothesis: The factors are pairwise nonassociate.
   used_in:
   - separate
+  - gcd
 - hypothesis: $xy=zw$.
   used_in:
   - gcd

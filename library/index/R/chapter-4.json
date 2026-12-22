@@ -868,7 +868,9 @@
       "status": "exact",
       "atoms": [
         "ring.gcd.irreducible",
-        "ring.gcd.irreducible.proof"
+        "ring.gcd.irreducible.proof",
+        "ring.gcd.false-unrelated",
+        "ring.gcd.false-unrelated.witness"
       ],
       "proof": {
         "compare": "same",
@@ -878,11 +880,13 @@
         "note": "Replace c throughout by x, including in the scaled pair ab,xb."
       },
       "print": {
-        "fault": "misprint",
-        "note": "The specialization uses x for c. The scaled gcd hypothesis must likewise refer to ab,xb.",
+        "fault": "false",
+        "note": "With c unrelated to x, the statement is false. In the integers with √−5 adjoined, take c=0, x=2 and a,b=1±√−5. The pair ab,cb is 6,0 and has gcd 6, but 2 divides neither factor. Require a gcd of ab,xb.",
         "corrected": [
           "ring.gcd.irreducible",
-          "ring.gcd.irreducible.proof"
+          "ring.gcd.irreducible.proof",
+          "ring.gcd.false-unrelated",
+          "ring.gcd.false-unrelated.witness"
         ]
       }
     },
@@ -1933,7 +1937,7 @@
           "x.ring.gcd.product.solution",
           "ring.gcd.product.proof"
         ],
-        "note": "Use d and m for the two extrema, p,q in place of α,β after division by x, u,v for the cofactors of a,b in m and r=yx for the gcd. Compare associates rather than arbitrary representatives by equality."
+        "note": "Use d and m for the two extrema, p,q in place of α,β after division by x, u,v for the cofactors of a,b in m and r=yx for the gcd. Compare associates rather than arbitrary representatives by equality. The printed calculation multiplies by y and cancels αβx. Here we cancel the nonzero lcm m instead."
       }
     },
     {

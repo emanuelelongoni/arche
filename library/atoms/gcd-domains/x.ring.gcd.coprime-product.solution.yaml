@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Choose a gcd $d$ satisfying $dm=ab$. This is [[ring.gcd.existence]]. At a zero input $m=0$ and the other input works as $d$. Otherwise take $ab/m$.
 
-  *Step 2.* The two products divide each other. Since $d$ divides both inputs it is a unit. Thus $ab=dm$ and $m=d^{-1}ab$ prove the comparison of [[ring.gcd.coprime-product]]. $\blacksquare$
+  *Step 2.* The two products divide each other. Since $d$ divides both inputs it is a unit. Thus $ab=dm$ and $m=d^{-1}ab$ give mutual divisibility and hence association by [[ring.factors.associates]]. $\blacksquare$
 source:
   path: library/evidence/divisor-duality.md
   original: true
@@ -22,9 +22,9 @@ requires:
 - atom: ring.gcd.existence
   capability: apply
   reason: Use the formula for a gcd paired with this lcm.
-- atom: ring.gcd.coprime-product
+- atom: ring.factors.associates
   capability: apply
-  reason: Recognise the coprime product conclusion, including at zero.
+  reason: Use both divisibilities to recognise association.
 parts:
 - id: answer
   title: The answer
@@ -51,3 +51,7 @@ lean:
   declaration: Arche.Rings.DivisorDuality.coprimeProduct
   scope: Choose the gcd cofactor and use its inverse, with zero handled by existsG.
 solves: x.ring.gcd.coprime-product
+relations:
+- relation: illuminates
+  target: ring.gcd.coprime-product
+  reason: The exercise establishes the same comparison by making the complementary gcd a unit.

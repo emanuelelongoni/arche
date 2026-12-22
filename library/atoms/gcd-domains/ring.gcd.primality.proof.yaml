@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Irreducibles and primes coincide. Let $x$ be irreducible with $x\mid ab$. If $x\nmid a$, take a gcd of $ab,xb$ and apply [[ring.gcd.irreducible]] to get $x\mid b$. These alternatives give primality by [[ring.content.criteria]]. Conversely every prime here is nonzero, so [[ring.factors.prime-is-irreducible]] gives irreducibility.
+  *Step 1.* Irreducibles and primes coincide. Let $x$ be irreducible with $x\mid ab$. By [[ring.content.criteria]] it is already a nonzero nonunit. If $x\nmid a$, take a gcd of $ab,xb$ and apply [[ring.gcd.irreducible]] to get $x\mid b$. These alternatives give primality by [[ring.content.criteria]]. Conversely every prime here is nonzero, so [[ring.factors.prime-is-irreducible]] gives irreducibility. This proves that $R$ is an IPD as defined in [[ring.gcd.ipd]].
 
   *Step 2.* The same existence assumption suffices for arbitrary $c$. Given $c\mid ab$ with $c,a$ relatively prime, take a gcd of $ab,cb$. Now [[ring.gcd.euler]] gives $c\mid b$, without testing whether $c$ itself is irreducible. $\blacksquare$
 source:
@@ -31,6 +31,9 @@ requires:
 - atom: ring.gcd.euler
   capability: apply
   reason: Draw the divisibility conclusion for arbitrary coprime divisors.
+- atom: ring.gcd.ipd
+  capability: read
+  reason: Translate the two implications into the IPD property.
 parts:
 - id: idea
   title: The idea

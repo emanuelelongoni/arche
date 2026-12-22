@@ -7,7 +7,7 @@ gist: The product of the extrema and the input product always divide each other.
 body: |-
   *The answer*
 
-  The answer is $md\sim ab$. The direct calculation behind [[ring.gcd.product]] works because removing a common divisor once from the product still leaves a common multiple. We prove that fact and the comparison from the definitions.
+  The answer is $md\sim ab$. The comparison in [[ring.gcd.product]] follows directly because removing a common divisor once from the product still leaves a common multiple. We prove that fact and the comparison from the definitions.
 
   *The argument*
 
@@ -19,7 +19,7 @@ body: |-
   $$mr=ab=pqx^2=myx.$$
   Since $ab\ne0$ by [[ring.forced.domain]], cancellation of $m\ne0$ gives $r=yx$. Hence $x\mid r$ for every common divisor $x$.
 
-  *Step 4.* This proves $md\sim ab$. As $d,r$ are gcds, each divides the other. Thus $md$ divides $mr=ab$ and conversely. This is precisely [[ring.factors.associates]]. $\blacksquare$
+  *Step 4.* This proves $md\sim ab$. Both $d$ and $r$ are common divisors. Since $d$ is greatest it is divisible by $r$, and since $r$ is greatest it is divisible by $d$. Thus $md$ divides $mr=ab$ and conversely. This is precisely [[ring.factors.associates]]. $\blacksquare$
 source:
   path: library/evidence/divisor-duality.md
   original: true

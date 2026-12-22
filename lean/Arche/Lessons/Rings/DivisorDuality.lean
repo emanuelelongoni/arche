@@ -169,14 +169,25 @@ theorem euler (h : r ∣ a*b) (p : Relative r a) (e : ∃ d, G (a*b) (r*b) d) : 
   by_cases hb : b=0
   · rw [hb]; exact dvd_zero _
   rw [mul_comm a b, mul_comm r b] at e
-  have g : G a r 1 := ⟨⟨one_dvd _,one_dvd _⟩,fun x hx => (p _ ⟨hx.2,hx.1⟩).dvd⟩
-  have q := scale hb g e
-  rw [mul_one] at q
-  exact q.2 _ ⟨by rwa [mul_comm],dvd_mul_left _ _⟩
+  obtain ⟨g,hg⟩ := e
+  obtain ⟨t,ht,u⟩ := descend hb hg
+  have v := p t ⟨u.1.2,u.1.1⟩
+  have d := hg.2 r ⟨by rwa [mul_comm],dvd_mul_left _ _⟩
+  rw [ht] at d
+  exact v.dvd_mul_right.mp d
+
+omit [IsDomain R] in
+theorem relOfNotDvd (hr : Irreducible r) (hn : ¬r ∣ a) : Relative r a := by
+  rintro d ⟨⟨t,ht⟩,⟨u,hu⟩⟩
+  rcases hr.isUnit_or_isUnit ht with v|v
+  · exact v
+  obtain ⟨s,hs⟩ := v
+  refine False.elim (hn ⟨↑(s⁻¹)*u,?_⟩)
+  rw [ht,←hs,hu, mul_assoc,←mul_assoc (s : R),Units.mul_inv,one_mul]
 
 theorem irreducible (hr : Irreducible r) (h : r ∣ a*b) (hn : ¬r ∣ a)
     (e : ∃ d, G (a*b) (r*b) d) : r ∣ b :=
-  euler h (fun _ hx => (hr.isRelPrime_iff_not_dvd.mpr hn) hx.1 hx.2) e
+  euler h (relOfNotDvd hr hn) e
 
 theorem primality (H : ∀ a b : R, ∃ d, G a b d) :
     (∀ x : R, Irreducible x ↔ Prime x) ∧

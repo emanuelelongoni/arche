@@ -5,7 +5,7 @@ status: draft
 title: Three possible patterns of existence
 gist: A pair in a domain can have both extrema, only a gcd, or neither.
 body: |-
-  Ask separately whether a pair in an integral domain has a greatest common divisor and a least common multiple. Greatest and least refer to divisibility. A gcd is divisible by all common divisors and an lcm divides all common multiples.
+  Ask separately whether a pair in an integral domain as in [[ring.forced.domain]] has a greatest common divisor and a least common multiple. Greatest and least refer to divisibility. A gcd is divisible by all common divisors and an lcm divides all common multiples.
 
   * **Both.** In the integers the positive pair $12,18$ has gcd $6$ and lcm $36$. Indeed a common divisor divides $18-12=6$, and a common multiple $12r=18s$ satisfies $2r=3s$, forcing $3\mid r$ by testing the three residues. The subgroup argument in [[grp.homs.eg-gcd-and-lcm]] gives both extrema for arbitrary positive integers. Signs do not affect divisibility, and a pair $a,0$ has gcd $a$ and lcm $0$.
   * **A gcd alone.** The linear coefficient restriction in [[ring.gcd.even-linear]] leaves $1$ as a gcd but prevents any lcm. A least element among common multiples dividing the product can therefore survive without an lcm.
@@ -33,6 +33,9 @@ requires:
 - atom: ring.gcd.all-pairs
   capability: apply
   reason: Contrast individual failures with universal existence.
+- atom: ring.forced.domain
+  capability: read
+  reason: Set the ambient ring for all three existence patterns.
 relations:
 - relation: illuminates
   target: x.grp.order.order-isomorphism.08

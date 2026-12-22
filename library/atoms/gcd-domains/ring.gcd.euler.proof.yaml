@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* A nonzero $b$ can be factored out of any gcd $g$ of $ab,cb$. If $b=0$ then $b=c\cdot0$ already. Otherwise $b$ divides both entries, so $g=bt$. Since $g$ divides each entry there are $u,v$ with
   $$ba=btu,\qquad bc=btv.$$
-  By [[ring.forced.domain]], cancelling a nonzero factor is valid because it kills the difference only if that difference is zero. Thus $a=tu$ and $c=tv$.
+  The equations give $b(a-tu)=b(c-tv)=0$. Since $b\ne0$, both differences vanish by [[ring.forced.domain]]. Thus $a=tu$ and $c=tv$.
 
   *Step 2.* The divisor $c$ divides $b$. The common divisor $t$ is a unit by relative primality. Since $c\mid ab$ and $c\mid cb$, we have $c\mid g$. Multiplication by $t^{-1}$ now gives $c\mid gt^{-1}=b$. $\blacksquare$
 source:
@@ -52,6 +52,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/DivisorDuality.lean
   declaration: Arche.Rings.DivisorDuality.euler
-  scope: descend and scale extract b and compare common divisors. The unit gcd of a,c scales to b. The zero
-    case is separate.
+  scope: descend extracts the factor b from the scaled gcd. Relative makes the other factor a unit and IsUnit.dvd_mul_right
+    removes it.
 proves: ring.gcd.euler

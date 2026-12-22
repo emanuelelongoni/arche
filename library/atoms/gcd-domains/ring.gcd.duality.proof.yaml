@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Every common divisor gives a unique member of $B(a,b)$. Since $a,b$ are nonzero, so is $ab$ by [[ring.forced.domain]]. Thus every factor of $ab$ is nonzero. Write $a=du$ and $b=dv$. Then
   $$ab=d(av)=d(bu).$$
-  By [[ring.forced.domain]], cancelling a nonzero factor is valid because it kills the difference only if that difference is zero. Consequently $m=av=bu$ is uniquely determined by $dm=ab$. Both entries divide $m$ and $m\mid ab$, as required by [[ring.gcd.restricted]].
+  Here $d(av-bu)=0$ and $d\ne0$, so [[ring.forced.domain]] gives $av=bu$. Consequently $m=av=bu$ is uniquely determined by $dm=ab$. Both entries divide $m$ and $m\mid ab$, as required by [[ring.gcd.restricted]].
 
   *Step 2.* Each bounded multiple gives back its unique common divisor. Write $m=a\alpha=b\beta$ and $ab=dm$. Since $ab\ne0$, cancellation in [[ring.forced.domain]] gives
   $$ab=ad\alpha=bd\beta\quad\Longrightarrow\quad b=d\alpha,\quad a=d\beta.$$

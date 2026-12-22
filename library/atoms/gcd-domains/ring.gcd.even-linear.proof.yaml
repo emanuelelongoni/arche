@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The set $S$ is a subring and an integral domain. The linear coefficient of a product is $p_0q_1+p_1q_0$ by formal multiplication in [[ring.content.polynomials]], so evenness is preserved. Addition and negatives preserve it too, and $0,1$ have zero linear coefficient. This gives a subring by [[ring.seq.roman]]. It inherits $1\ne0$ and absence of zero divisors from [[ring.content.domain]] over the integer domain [[ring.forced.domain]].
 
-  *Step 2.* The divisors of $4X$ in $S$ are $\pm1,\pm2,\pm2X,\pm4X$. The constant coefficient of a product is the product of the constant coefficients, so at least one factor has constant term zero and contains $X$. Cancelling $X$ in [[ring.content.domain]] leaves a product equal to $4$. Since degrees add by [[ring.content.polynomials]], both remaining factors must be constants. The original factors are therefore $c$ and $dX$. Thus $cd=4$ and $d$ must be even. Up to simultaneous sign change the only possibilities are
+  *Step 2.* The divisors of $4X$ in $S$ are $\pm1,\pm2,\pm2X,\pm4X$. The constant coefficient of a product is the product of the constant coefficients, so at least one factor has constant term zero because the integers form a domain by [[ring.forced.domain]]. This factor contains $X$. Cancelling $X$ in [[ring.content.domain]] leaves a product equal to $4$. Since degrees add by [[ring.content.polynomials]], both remaining factors must be constants. The original factors are therefore $c$ and $dX$. Thus $cd=4$ and $d$ must be even. Up to simultaneous sign change the only possibilities are
   $$4X=1\cdot4X=2\cdot2X.$$
   Both orders are allowed, so the list includes the two units.
 
@@ -21,7 +21,7 @@ body: |-
 
   *Step 4.* The two entries are irreducible. They are nonzero and neither is a unit, since a unit divides everything. A divisor of either entry divides $4X$. By the list and the failed divisibilities, a nonunit divisor can only be the entry itself or its negative. In any factorization with this first factor, cancellation in [[ring.content.domain]] forces the second factor to be $1$ or $-1$. This gives irreducibility by [[ring.content.criteria]].
 
-  *Step 5.* The gcd can be $1$ and the bounded common multiples are exactly $\pm4X$. By irreducibility a nonunit common divisor would differ from each entry by multiplication by a unit. The entries would then divide each other, contrary to $2\nmid2X$. Thus only units are common divisors, giving gcd $1$. Conversely a bounded common multiple cannot divide either smaller entry, or one would divide the other. Only $\pm4X$ remain, and each is a common multiple dividing the other. Both are therefore restricted least by [[ring.gcd.restricted]].
+  *Step 5.* The gcd can be $1$ and the bounded common multiples are exactly $\pm4X$. By irreducibility a nonunit common divisor would differ from each entry by multiplication by a unit. The entries would then divide each other, contrary to $2\nmid2X$. Thus only units are common divisors, giving gcd $1$. For the bounded multiples, a multiple of both entries cannot divide $2$ because $2X\nmid2$. Nor can it divide $2X$ because $2\nmid2X$. Only $\pm4X$ remain, and each is a common multiple dividing the other. Both are therefore restricted least by [[ring.gcd.restricted]].
 
   *Step 6.* There is no lcm. An lcm must divide the common multiple $4X$, so it must be $4X$ or $-4X$. But
   $$2X^3=2\cdot X^3=(2X)X^2$$
@@ -42,7 +42,7 @@ requires:
   reason: Test subring closure and both constants.
 - atom: ring.content.domain
   capability: apply
-  reason: Use absence of zero divisors to cancel a constant polynomial.
+  reason: Cancel X in the product and nonzero factors in the irreducibility tests.
 - atom: ring.forced.domain
   capability: apply
   reason: Start from the integer domain.

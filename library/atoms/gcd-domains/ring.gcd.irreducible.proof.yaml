@@ -49,5 +49,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/DivisorDuality.lean
   declaration: Arche.Rings.DivisorDuality.irreducible
-  scope: Irreducible.isRelPrime_iff_not_dvd excludes a shared nonunit. euler uses the supplied gcd.
+  scope: relOfNotDvd uses irreducibility and the inverse of the complementary factor to exclude a shared nonunit.
+    euler then applies to the actual scaled pair.
 proves: ring.gcd.irreducible

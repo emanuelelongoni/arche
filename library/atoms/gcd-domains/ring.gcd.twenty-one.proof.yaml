@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Put $u=1+2t$ and $v=1-2t$. Then $3\cdot7=uv$. Indeed $uv=1-4t^2=21$. The ring is a domain inside $\mathbb C$ since $t^2=-5$ keeps integer linear combinations closed under multiplication, and $1$ belongs. We quote the quadratic norm result that $3,7,u,v$ are irreducible and pairwise nonassociate in this domain.
+  *Step 1.* Put $u=1+2t$ and $v=1-2t$. Then $3\cdot7=uv$. Indeed $uv=1-4t^2=21$. Because $t^2=-5$, the product of two integer linear combinations of $1,t$ is another such combination. This subring contains $1$ and inherits the absence of zero divisors from $\mathbb C$, so it satisfies [[ring.forced.domain]]. We quote the quadratic norm result that $3,7,u,v$ are irreducible and pairwise nonassociate in this domain.
 
   *Step 2.* Neither extremum exists for $21,3u$. Take $x=3,y=7,z=u,w=v$ in [[ring.gcd.incompatible]]. Its two inputs are exactly $xy=21$ and $xz=3(1+2t)$, giving both assertions. $\blacksquare$
 source:
@@ -22,6 +22,9 @@ requires:
 - atom: ring.gcd.incompatible
   capability: apply
   reason: Apply the obstruction to the ordinary and conjugate factors of 21.
+- atom: ring.forced.domain
+  capability: read
+  reason: Check the quadratic ring is a domain before applying the obstruction.
 parts:
 - id: idea
   title: The idea
@@ -30,7 +33,8 @@ parts:
 steps:
 - id: facts
   title: Identify the four factors
-  output: Put $u=1+2t$ and $v=1-2t$. Then $3\cdot7=uv$.
+  output: For $u=1+2t,v=1-2t$, the factors in $3\cdot7=uv$ are irreducible and pairwise nonassociate in the
+    domain.
 - id: apply
   title: Form the second entry
   output: Neither extremum exists for $21,3u$.

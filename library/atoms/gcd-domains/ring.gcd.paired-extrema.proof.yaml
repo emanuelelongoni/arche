@@ -7,13 +7,17 @@ gist: The divisibility condition defining greatest becomes the condition definin
 body: |-
   *The idea*
 
-  A gcd must absorb every other common divisor. Under the pairing, every such divisor supplies a multiple, and absorbing the divisor means dividing that multiple. Surjectivity matters here because the least-element test ranges over the entire bounded set.
+  A gcd must be divisible by every other common divisor. Under the pairing, every such divisor supplies a multiple, and absorbing the divisor means dividing that multiple. Surjectivity matters here because the least-element test ranges over the entire bounded set.
 
   *The argument*
 
-  *Step 1.* A gcd $d$ gives a restricted least element $m$. With $dm=ab$, [[ring.gcd.duality]] puts $m$ in the bounded set. Each member $n$ has form $ab/e$ for a common divisor $e$. Since $e\mid d$, order reversal gives $m\mid n$.
+  *Step 1.* A gcd $d$ gives a restricted least element $m$. Because $d$ divides both entries, its complement $m=ab/d$ is a bounded common multiple by [[ring.gcd.duality]]. To compare it with an arbitrary bounded multiple $n$, use the inverse map to write $n=ab/e$ for a common divisor $e$. Greatestness and order reversal now give
+  $$e\mid d\quad\Longrightarrow\quad m=ab/d\mid ab/e=n.$$
+  This tests $m$ against the entire bounded set.
 
-  *Step 2.* A restricted least $m$ gives a gcd $d$. The inverse in [[ring.gcd.duality]] makes $d$ a common divisor. For every other common divisor $e$, leastness gives $m\mid ab/e$. Reversing this divisibility gives $e\mid d$, as required.
+  *Step 2.* A restricted least $m$ gives a gcd $d$. By [[ring.gcd.duality]], the complement $d=ab/m$ divides both entries. To see why it is greatest, start with any common divisor $e$. Its complement is bounded, so leastness and order reversal give
+  $$m\mid ab/e\quad\Longrightarrow\quad e\mid ab/m=d.$$
+  Every common divisor therefore divides $d$.
 
   *Step 3.* The two maps are inverse on the extrema. Both directions preserve the pairing $dm=ab$, so the inverse identities in [[ring.gcd.duality]] remain true on these subsets. If an lcm exists, [[ring.gcd.least]] identifies the restricted least elements with the lcms, giving the last equivalence. $\blacksquare$
 source:

@@ -11,9 +11,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Each lcm is restricted least. Every entry divides the product $p$ because the remaining entries supply a cofactor. Thus an lcm $t$ divides $p$. This puts $t$ in $B(A)$ by [[ring.gcd.restricted]], and $t$ divides all its members because they are common multiples.
+  *Step 1.* Each lcm is restricted least. The product $p$ is itself common because deleting any entry leaves a cofactor for that entry. An lcm $t$ must therefore satisfy $t\mid p$, so the bound in [[ring.gcd.restricted]] keeps $t$ in $B(A)$. Since $t$ already divides every common multiple, restricting the test to $B(A)$ preserves its leastness.
 
-  *Step 2.* Each restricted least element is an lcm. Choose an lcm $t$. If $m$ is restricted least, membership of $t$ in $B(A)$ gives $m\mid t$. For every common multiple $x$ we have $t\mid x$, hence $m\mid x$. Since $m$ itself is common, this proves the reverse inclusion. $\blacksquare$
+  *Step 2.* Each restricted least element is an lcm. Choose an lcm $t$ and suppose $m$ is restricted least. To reach any common multiple $x$, even one outside $B(A)$, use the fact that $t$ lies inside it. The two leastness tests then give
+  $$m\mid t\quad\text{and}\quad t\mid x.$$
+  Consequently $m\mid x$ for every common multiple $x$. Since $m$ itself is common, this makes it an lcm. $\blacksquare$
 source:
   path: library/evidence/divisor-duality.md
   original: true
@@ -37,12 +39,15 @@ steps:
   after:
   - inside
 hypotheses:
-- hypothesis: The entries form a nonempty finite list in a domain.
+- hypothesis: The entries form a finite list in a commutative ring.
   used_in:
   - inside
 - hypothesis: An lcm exists.
   used_in:
   - outside
+- hypothesis: The commutative ring is a domain.
+  used_in: []
+  note: No factor is cancelled when comparing the two least-element tests.
 lean:
   path: lean/Arche/Lessons/Rings/DivisorDuality.lean
   declaration: Arche.Rings.DivisorDuality.family

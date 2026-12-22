@@ -17,5 +17,9 @@ explanation: |-
 
   The four fall into two pairs with sum $1$: we have $0 + 1 = 1$ and $4 + 9 = 13 = 1$. The two in a pair are orthogonal, for example $4 \cdot 9 = 36 = 0$.
 lean:
-  status: uncertified
-  reason: "The certificate has not been written yet."
+  path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Check01.lean
+  declaration: Arche.Developments.RingSplittingIdempotentOneElement.Check01.certificate
+  scope: "Proves that for every x in ZMod 12, x*x = x holds exactly when x is 0, 1, 4 or 9, so these four options are right and the other eight are wrong."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

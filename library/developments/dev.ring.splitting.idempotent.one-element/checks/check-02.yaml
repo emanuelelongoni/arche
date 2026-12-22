@@ -24,5 +24,9 @@ explanation: |-
 
   The fourth can fail, because $I$ may itself contain other idempotents. In $\mathbb{Z}/30$ let $I$ be the ideal of even classes and $J = \lbrace 0, 15 \rbrace$. Then $R = I \oplus J$ and $1 = 16 + 15$, so $e = 16$. But $6$ also lies in $I$, and $6^2 = 36 = 6$. What is true is that $e$ is the only element of $I$ that acts as an identity on $I$. The element $6$ does not, since $6 \cdot 2 = 12 \neq 2$.
 lean:
-  status: uncertified
-  reason: "The certificate has not been written yet."
+  path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Check02.lean
+  declaration: Arche.Developments.RingSplittingIdempotentOneElement.Check02.certificate
+  scope: "Proves, for every ring R (any universe, not assumed commutative), all two-sided ideals I, J with I ⊔ J = ⊤ and I ⊓ J = ⊥, and all e in I, f in J with 1 = e + f, that e*r = r*e for every r, that r is in J exactly when r*e = 0, and that x*e = x for every x in I. Proves that 'e ≠ 0' is false as a general statement (ℤ with I = 0, J = ℤ, e = 0) and so is 'the only idempotents of R in I are 0 and e' (ZMod 30 with I the even classes, J = {0, 15}, e = 16, and the idempotent 6 of I)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

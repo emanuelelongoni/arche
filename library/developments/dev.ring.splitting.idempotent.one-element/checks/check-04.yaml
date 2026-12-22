@@ -24,5 +24,9 @@ explanation: |-
 
   In $\mathbb{Z}/30$ they are $0, 1, 6, 10, 15, 16, 21, 25$. The pairs with sum $1$, apart from $0$ and $1$, are $6$ and $25$, $10$ and $21$, $15$ and $16$. They give three splittings.
 lean:
-  status: uncertified
-  reason: "The certificate has not been written yet."
+  path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Check04.lean
+  declaration: Arche.Developments.RingSplittingIdempotentOneElement.Check04.certificate
+  scope: "Proves that ZMod 9, ZMod 20 and ZMod 30 have 2, 4 and 8 elements x with x*x = x, and that the set of unordered pairs {I, J} of nonzero ideals with I ⊔ J = ⊤ and I ⊓ J = ⊥ has 0, 1 and 3 members. The pairs are counted as ideals: each is shown to be {(e), (1 - e)} for an idempotent e other than 0 and 1, and the three pairs in ZMod 30 are shown to be different."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

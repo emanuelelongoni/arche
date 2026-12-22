@@ -24,5 +24,9 @@ explanation: |-
 
   In $U$ the matrix $N$ is not available, but $P$ is still not central. Let $V = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, which lies in $U$. Then $PV = V$ and $VP = 0$. The second coordinates show the failure: that of $PV = V$ is $V(1 - P) = V$, and the product of those of $P$ and $V$ is $P(1 - P) \cdot V(1 - P) = 0$. The first coordinate does preserve products in $U$, but one coordinate is not enough.
 lean:
-  status: uncertified
-  reason: "The certificate has not been written yet."
+  path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Check07.lean
+  declaration: Arche.Developments.RingSplittingIdempotentOneElement.Check07.certificate
+  scope: "Proves that each of the five elements e is idempotent and decides for each whether r ↦ (r*e, r*(1-e)), with pairs multiplied coordinate by coordinate, satisfies φ(r*s) = φ(r)*φ(s) for all r, s of R: it does for 5 in ZMod 10, for 1 in the 2 × 2 integer matrices and for (1, 0) in ℤ × M2(ℤ); it does not for 1 - E11 in the 2 × 2 integer matrices nor for E11 in the ring of upper triangular 2 × 2 integer matrices (a subring, so that r and s range over it alone)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

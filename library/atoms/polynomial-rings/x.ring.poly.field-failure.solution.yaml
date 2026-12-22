@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The two-variable example excludes every choice of norm. By [[ring.poly.field-failure]], degree supplies division on $F[X]$ and $F[X,Y]$ fails to be a principal ideal domain. The force of the second conclusion is that any successful norm would make every ideal principal by [[ring.euclid.generator]]. Thus changing the candidate norm cannot rescue the extension. $\blacksquare$
+  *Step 1.* The two-variable example excludes every choice of norm. By [[ring.poly.field-failure]], degree supplies division on $F[X]$ and $F[X,Y]$ fails to be a principal ideal domain. The ideal $(X,Y)$ of polynomials vanishing at the origin has no single generator by [[ring.poly.origin]] with $n=2$. Any successful norm would make this very ideal principal by [[ring.euclid.generator]]. Thus changing the candidate norm cannot rescue the extension. $\blacksquare$
 source:
   path: library/evidence/polynomial-inheritance.md
   original: true
@@ -26,6 +26,9 @@ requires:
 - atom: ring.euclid.generator
   capability: apply
   reason: Exclude an alternative Euclidean norm through the necessary generator condition.
+- atom: ring.poly.origin
+  capability: apply
+  reason: Name the ideal that defeats any proposed norm in two variables.
 parts:
 - id: answer
   title: Answer
@@ -39,9 +42,9 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
   declaration: Arche.PolyInheritance.fieldFailure
-  scope: Takes the degree pair and nonprincipality of (X,Y) as explicit premises pending integration of
-    Arche.NormChanges.polynomials and Arche.PrincipalExamples.twoVariables. Concludes existence in one
-    variable and excludes every norm in two.
+  scope: Constructs the degree pair using productDegree and field division (EuclideanDomain.div_add_mod'
+    and degree_mod_lt). Applies oneVariable and transports origin at n = 2 via finSuccEquiv and uniqueAlgEquiv
+    before ruling out every norm by generator. No pair or obstruction is assumed.
 solves: x.ring.poly.field-failure
 hypotheses:
 - hypothesis: The chosen coefficients form a field.

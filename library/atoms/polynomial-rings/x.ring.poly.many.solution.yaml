@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The length of the list imposes no restriction. By [[ring.poly.many]] the empty list gives the original domain and each additional variable preserves the conclusion. For example, grouping terms by powers of $X_2$ presents a two-variable polynomial as a polynomial over $R[X_1]$. The single-variable result [[ring.content.domain]] then applies to that domain, exactly as it does at each induction step. $\blacksquare$
+  *Step 1.* The polynomial ring is an integral domain for every $n\ge0$. By [[ring.poly.many]] the empty list gives the original domain and each additional variable preserves the conclusion. For example, grouping terms by powers of $X_2$ presents a two-variable polynomial as a polynomial over $R[X_1]$. The single-variable result [[ring.content.domain]] then applies to that domain, exactly as it does at each induction step. $\blacksquare$
 source:
   path: library/evidence/polynomial-inheritance.md
   original: true
@@ -34,12 +34,13 @@ parts:
 steps:
 - id: s1
   title: The induction
-  output: The length of the list imposes no restriction.
+  output: The polynomial ring is an integral domain for every $n\ge0$.
   after: []
 lean:
   path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
   declaration: Arche.PolyInheritance.many
-  scope: The entire induction over Fin n includes the empty-variable equivalence.
+  scope: Uses the full induction including zero variables. finSuccEquiv singles out the first variable.
+    The prose groups by the last variable instead.
 solves: x.ring.poly.many
 hypotheses:
 - hypothesis: The coefficient ring is an integral domain.

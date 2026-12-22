@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Polynomial coefficients are needed in the combinations. By [[ring.poly.integer-failure]] and [[ring.poly.even-constant]], the combinations $aX+2b$ with $a,b\in\mathbb Z[X]$ give exactly the polynomials with even constant term. In particular $X^2$ belongs by taking $a=X$ and $b=0$. Restricting $a,b$ to integers would miss $X^2$ because it would allow no term of degree $2$.
+  *Step 1.* The ideal $(X,2)$ consists of all integer polynomials with even constant term. By [[ring.poly.even-constant]] and the description in [[ring.poly.integer-failure]], the combinations $aX+2b$ with $a,b\in\mathbb Z[X]$ give exactly the polynomials with even constant term. In particular $X^2$ belongs by taking $a=X$ and $b=0$. Restricting $a,b$ to integers would miss $X^2$ because it would allow no term of degree $2$.
 
   *Step 2.* The principal ideal property fails after adjoining $X$. By [[ring.poly.integer-failure]], every integer ideal is principal but this ideal of even constant terms has no single generator. Hence the coefficient domain and its polynomial ring differ in precisely the required property. $\blacksquare$
 source:
@@ -36,7 +36,7 @@ parts:
 steps:
 - id: s1
   title: The ideal
-  output: Polynomial coefficients are needed in the combinations.
+  output: The ideal $(X,2)$ consists of all integer polynomials with even constant term.
   after: []
 - id: s2
   title: The counterexample
@@ -46,7 +46,8 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
   declaration: Arche.PolyInheritance.integerFailure
-  scope: Uses the multiplier, square and nonprincipality clauses of Arche.PrincipalExamples.intPolynomial
-    as an explicit input pending integration. Proves both domain and principal ideal conclusions and the
-    full constant coefficient test.
+  scope: Proves the integer domain and generator properties using the integer domain instance and Euclid.integers
+    with generator. Applies FormalSeries.polynomialDomain via oneVariable. Uses productDegree and evenConstant
+    for nonprincipality, Ideal.mem_span_pair and the quadratic coefficient for the multiplier claims.
+    No obstruction is assumed.
 solves: x.ring.poly.integer-failure

@@ -8,13 +8,17 @@ gist: The integers admit least-norm generators, while the two conditions imposed
 body: |-
   *The idea*
 
-  The ideal contains $2$ as well as $X$. A divisor of the constant $2$ cannot have positive degree, and the coefficient of $X$ in $X$ is $1$. These two constraints conflict with a generator having even constant term.
+  The ideal contains $2$ as well as $X$. A divisor of the constant $2$ cannot have positive degree, and the coefficient of $X$ in $X$ is $1$. If the generator is constant, what does the coefficient of $X$ in its multiples tell us about that constant?
 
   *The argument*
 
   *Step 1.* Every integer ideal is principal. The integers form a domain [[ring.forced.domain]]. We quote the Euclidean pair given by absolute value. By [[ring.euclid.generator]], each nonzero ideal has a generator of least absolute value, and $0$ generates the zero ideal. Thus $\mathbb Z$ is a principal ideal domain.
 
-  *Step 2.* The integer polynomial ring is a domain with a nonprincipal ideal. The domain property passes to $\mathbb Z[X]$ by [[ring.content.domain]]. By [[ring.poly.even-constant]], $(X,2)$ consists of precisely the polynomials with even constant term. We use the following quoted calculation. Polynomial combinations $aX+2b$ fill the ideal, integer combinations miss $X^2$, and the ideal has no single generator. Consequently this domain fails the requirement in [[ring.euclid.generator]] that every ideal have a single generator. This gives the claimed failure of inheritance from the integers. $\blacksquare$
+  *Step 2.* The integer polynomial ring is a domain with a nonprincipal ideal. The domain property passes to $\mathbb Z[X]$ by [[ring.content.domain]]. By [[ring.poly.even-constant]], $(X,2)$ consists of precisely the polynomials with even constant term. By the description of a generated ideal [[ring.chains.span]], its members are the combinations $aX+2b$ with polynomial multipliers. Taking $a=X$ and $b=0$ gives $X^2$, which integer multipliers miss since their quadratic coefficient is zero.
+
+  Suppose $(X,2)=(g)$. Then $2=ga$ and $X=gh$ for some polynomials $a,h$ by [[ring.factors.associates]]. The first equation has nonzero product, so [[ring.poly.product-degree]] gives
+  $$0=\deg g+\deg a.$$
+  Both degrees are nonnegative, so $g$ is a constant $c$. Since it belongs to $(X,2)$, this constant is even by [[ring.poly.even-constant]]. Comparing coefficients of $X$ in the second equation by [[ring.poly.degree]] now gives $1=ch_1$, impossible for even $c$. Consequently this domain fails the requirement in [[ring.euclid.generator]] that every ideal have a single generator. This gives the claimed failure of inheritance from the integers. $\blacksquare$
 source:
   path: library/evidence/polynomial-inheritance.md
   original: true
@@ -34,6 +38,18 @@ requires:
 - atom: ring.poly.even-constant
   capability: apply
   reason: Describe the nonprincipal ideal by a coefficient test.
+- atom: ring.chains.span
+  capability: apply
+  reason: Use all polynomial combinations of the two generators.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Read membership in a principal ideal as divisibility by its generator.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: A divisor of the nonzero constant 2 must have degree zero.
+- atom: ring.poly.degree
+  capability: apply
+  reason: Compute the linear coefficient of a constant multiple and the missing quadratic coefficient.
 parts:
 - id: idea
   title: The idea
@@ -52,11 +68,11 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
   declaration: Arche.PolyInheritance.integerFailure
-  scope: Uses the multiplier, square and nonprincipality clauses of Arche.PrincipalExamples.intPolynomial
-    as an explicit input pending integration. Proves both domain and principal ideal conclusions and the
-    full constant coefficient test.
+  scope: Proves the integer domain and generator properties using the integer domain instance and Euclid.integers
+    with generator. Applies FormalSeries.polynomialDomain via oneVariable. Uses productDegree and evenConstant
+    for nonprincipality, Ideal.mem_span_pair and the quadratic coefficient for the multiplier claims.
+    No obstruction is assumed.
 proves: ring.poly.integer-failure
 annotations:
   quoted:
-  - The absolute value Euclidean pair (Arche.Lessons.Rings.Euclid.integers) and the polynomial combination,
-    scalar obstruction and nonprincipality clauses for (X,2) in the integer polynomial ring (Arche.PrincipalExamples.intPolynomial).
+  - Absolute value gives a Euclidean pair on the integers (Arche.Lessons.Rings.Euclid.integers).

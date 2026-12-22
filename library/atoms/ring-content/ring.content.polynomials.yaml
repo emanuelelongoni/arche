@@ -2,9 +2,9 @@ id: ring.content.polynomials
 kind: explanation
 cluster: ring-content
 status: draft
-body: In D[X] use formal addition and multiplication of polynomials in the indeterminate X. A nonzero
-  polynomial has degree the highest exponent with nonzero coefficient. Over a domain, degrees add
-  for nonzero factors.
+body: In $D[X]$ use formal addition and multiplication of polynomials in the indeterminate $X$. A nonzero
+  polynomial has degree the highest exponent with nonzero coefficient. Over a domain [[ring.forced.domain]],
+  degrees add for nonzero factors by [[ring.poly.product-degree]].
 source:
   path: library/sources/R.p151-154.polynomials.json
   part: polynomials
@@ -14,6 +14,9 @@ requires:
 - atom: ring.forced.domain
   capability: read
   reason: Exclude zero divisors in the coefficients for degree arithmetic.
-annotations:
-  quoted:
-  - Polynomial.natDegree_mul, used only with both factors nonzero.
+title: Formal polynomials and degree
+gist: The degree of a nonzero polynomial is the highest exponent with a nonzero coefficient.
+relations:
+- relation: illuminates
+  target: ring.poly.product-degree
+  reason: This proof of the degree sum includes the case of a zero factor.

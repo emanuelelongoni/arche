@@ -83,6 +83,13 @@ theorem reduction (p : R) (hp : Prime p) :
     let : NoZeroDivisors (R ⧸ Ideal.span {p}) := ⟨fun e => zero _ _ e⟩
     exact NoZeroDivisors.to_isDomain _
 
+private theorem oneVariable (A : Type*) [CommRing A] [IsDomain A] : IsDomain A[X] := by
+  obtain ⟨_,ho,hp⟩ := Arche.FormalSeries.polynomialDomain (D := A)
+  let : Nontrivial A[X] := ⟨1,0,ho⟩
+  let : NoZeroDivisors A[X] := ⟨fun {x y} e => or_iff_not_imp_left.mpr
+    fun hx => by_contra fun hy => hp x y hx hy e⟩
+  exact NoZeroDivisors.to_isDomain _
+
 theorem many (R : Type*) [CommRing R] [IsDomain R] (n : ℕ) :
     IsDomain (MvPolynomial (Fin n) R) := by
   induction n with
@@ -90,11 +97,7 @@ theorem many (R : Type*) [CommRing R] [IsDomain R] (n : ℕ) :
   | succ n ih =>
     let A := MvPolynomial (Fin n) R
     let : IsDomain A := ih
-    obtain ⟨_,ho,hp⟩ := Arche.FormalSeries.polynomialDomain (D := A)
-    let : Nontrivial A[X] := ⟨1,0,ho⟩
-    let : NoZeroDivisors A[X] := ⟨fun {x y} e => or_iff_not_imp_left.mpr
-      fun hx => by_contra fun hy => hp x y hx hy e⟩
-    let : IsDomain A[X] := NoZeroDivisors.to_isDomain _
+    let : IsDomain A[X] := oneVariable A
     exact MulEquiv.isDomain A[X] (MvPolynomial.finSuccEquiv R n).toRingEquiv.toMulEquiv
 
 def AllPrincipal (A : Type*) [CommRing A] :=
@@ -111,12 +114,7 @@ theorem evenConstant (f : ℤ[X]) :
     obtain ⟨a,ha⟩ := X_dvd_iff.mpr hz
     exact ⟨a,C b,by rw [mul_comm a,← ha]; ring⟩
 
-theorem integerFailure
-    (obstruction : let I := Ideal.span ({X,C (2 : ℤ)} : Set ℤ[X])
-    (∀ p, p ∈ I ↔ ∃ a b : ℤ[X], a * X + b * C 2 = p) ∧
-    (X : ℤ[X])^2 ∈ I ∧
-    (¬∃ a b : ℤ, C a * X + C (2*b) = (X : ℤ[X])^2) ∧
-    ¬∃ g, I = Ideal.span {g}) :
+theorem integerFailure :
     IsDomain ℤ ∧ AllPrincipal ℤ ∧ IsDomain ℤ[X] ∧ ¬ AllPrincipal ℤ[X] ∧
     (∀ f : ℤ[X], f ∈ Ideal.span ({X,C (2:ℤ)} : Set ℤ[X]) ↔ 2 ∣ f.coeff 0) ∧
     let I := Ideal.span ({X,C (2 : ℤ)} : Set ℤ[X])
@@ -124,20 +122,34 @@ theorem integerFailure
     (X : ℤ[X])^2 ∈ I ∧
     (¬∃ a b : ℤ, C a * X + C (2*b) = (X : ℤ[X])^2) ∧
     ¬∃ g, I = Ideal.span {g} := by
-  refine ⟨inferInstance,?_,inferInstance,fun h => obstruction.2.2.2 (h _),evenConstant,obstruction⟩
-  intro I
-  obtain ⟨a,ha,_⟩ := (generator ℤ).2 ⟨_,integers⟩ I
-  exact ⟨a,ha⟩
-
-theorem fieldFailure (K : Type*) [Field K]
-    (hd : IsPair (fun a : Nonzero K[X] => a.val.natDegree))
-    (obstruction : ¬∃ g, Ideal.span ({C (X : K[X]),X} : Set K[X][X]) = Ideal.span {g}) :
-    IsPair (fun a : Nonzero K[X] => a.val.natDegree) ∧ IsEuclideanDomain K[X] ∧ IsDomain K[X][X] ∧ ¬ AllPrincipal K[X][X] ∧
-      ¬ IsEuclideanDomain K[X][X] := by
-  refine ⟨hd,⟨_,hd⟩,inferInstance,fun h => obstruction (h _),?_⟩
-  intro eucl
-  obtain ⟨g,hg,_⟩ := (generator _).2 eucl (Ideal.span {C (X : K[X]),X})
-  exact obstruction ⟨g,hg⟩
+  let I := Ideal.span ({X,C (2 : ℤ)} : Set ℤ[X])
+  have x : X ∈ I := Ideal.subset_span (by simp)
+  have no : ¬∃ g, I = Ideal.span {g} := by
+    rintro ⟨g,hg⟩
+    have two : C (2 : ℤ) ∈ I := Ideal.subset_span (by simp)
+    obtain ⟨a,ha⟩ := Ideal.mem_span_singleton.mp (hg ▸ two)
+    have gn : g ≠ 0 := by intro e; simp [e] at ha
+    have an : a ≠ 0 := by intro e; simp [e] at ha
+    have d := productDegree g a
+    rw [← ha,degree_C (by decide : (2 : ℤ) ≠ 0),degree_eq_natDegree gn,degree_eq_natDegree an,
+      ← Nat.cast_add] at d
+    have sum : g.natDegree + a.natDegree = 0 := WithBot.coe_eq_coe.mp d.symm
+    have ec := (evenConstant g).mp (by change g ∈ I; rw [hg]; exact Ideal.mem_span_singleton_self _)
+    obtain ⟨h,hh⟩ := Ideal.mem_span_singleton.mp (hg ▸ x)
+    rw [eq_C_of_natDegree_eq_zero (show g.natDegree = 0 by omega)] at hh
+    have hc := congrArg (fun p : ℤ[X] => p.coeff 1) hh
+    simp at hc
+    exact (by decide : ¬(2:ℤ) ∣ 1) (hc.symm ▸ dvd_mul_of_dvd_left ec (h.coeff 1))
+  refine ⟨inferInstance,?_,oneVariable ℤ,fun h => no (h _),evenConstant,
+    fun _ => Ideal.mem_span_pair,?_,?_,no⟩
+  · intro J
+    obtain ⟨a,ha,_⟩ := (generator ℤ).2 ⟨_,integers⟩ J
+    exact ⟨a,ha⟩
+  · rw [sq]
+    exact I.mul_mem_left X x
+  · rintro ⟨a,b,e⟩
+    have c := congrArg (fun p : ℤ[X] => p.coeff 2) e
+    simp only [coeff_add,coeff_mul_X,coeff_C,coeff_X_pow] at c; norm_num at c
 
 section Origin
 open MvPolynomial
@@ -147,6 +159,7 @@ theorem origin (n : ℕ) (hn : 2 ≤ n) :
     let I := MvPolynomial.idealOfVars (Fin n) K
     IsDomain (MvPolynomial (Fin n) K) ∧
     (∀ p : MvPolynomial (Fin n) K, p ∈ I ↔ MvPolynomial.constantCoeff p = 0) ∧
+    (∀ p : MvPolynomial (Fin n) K, p ∈ I ↔ MvPolynomial.eval (0 : Fin n → K) p = 0) ∧
     (¬ ∃ g, I = Ideal.span {g}) ∧ ¬ AllPrincipal (MvPolynomial (Fin n) K) := by
   intro I
   have vars (i : Fin n) : MvPolynomial.X i ∈ I := Ideal.subset_span ⟨i,rfl⟩
@@ -176,29 +189,60 @@ theorem origin (n : ℕ) (hn : 2 ≤ n) :
       Ideal.mem_span_singleton.mp (hg ▸ vars l)
     obtain ⟨a,ha⟩ := div i
     have gn : g ≠ 0 := by intro e; simp [e] at ha
-    have an : a ≠ 0 := by intro e; simp [e] at ha
-    have gp : g.totalDegree ≠ 0 := by
-      intro h
-      have e := totalDegree_eq_zero_iff_eq_C.mp h
-      change g.coeff 0 = 0 at cg
-      rw [cg,map_zero] at e
-      exact gn e
-    have d := totalDegree_mul_of_isDomain gn an
-    rw [← ha,totalDegree_X] at d
-    have ea := totalDegree_eq_zero_iff_eq_C.mp (show a.totalDegree = 0 by omega)
-    have ua : IsUnit a := by
-      have nz : a.coeff 0 ≠ 0 := fun h => an (by rw [ea,h,map_zero])
-      exact ea.symm ▸ (isUnit_iff_ne_zero.mpr nz).map MvPolynomial.C
-    have xdiv : MvPolynomial.X i ∣ (MvPolynomial.X j : MvPolynomial (Fin n) K) := by
-      rw [ha]
-      obtain ⟨b,hb⟩ := div j
-      obtain ⟨c,hc⟩ := (ua.dvd : a ∣ b)
-      exact ⟨c,by rw [hb,hc,mul_assoc]⟩
-    let φ := MvPolynomial.eval (fun l : Fin n => if l=i then (0:K) else 1)
-    have h := map_dvd φ xdiv
-    simp [φ,Ne.symm ij] at h
-  exact ⟨many K n,mem,no,fun h => no (h _)⟩
+    have absent (l k : Fin n) (hne : l ≠ k) : g.degreeOf l = 0 := by
+      obtain ⟨b,hb⟩ := div k
+      have bn : b ≠ 0 := by intro e; simp [e] at hb
+      have d := degreeOf_mul_eq (n := l) gn bn
+      rw [← hb,degreeOf_X_of_ne hne] at d
+      omega
+    have empty : g.vars = ∅ := by
+      apply Finset.eq_empty_iff_forall_notMem.mpr
+      intro l
+      rw [mem_vars_iff_degreeOf_ne_zero,not_not]
+      by_cases h : l = i
+      · exact h.symm ▸ absent i j ij
+      exact absent l i h
+    have e := vars_eq_empty_iff_eq_C.mp empty
+    change g.coeff 0 = 0 at cg
+    rw [cg,map_zero] at e
+    exact gn e
+  exact ⟨many K n,mem,by rw [MvPolynomial.eval_zero]; exact mem,no,fun h => no (h _)⟩
 end Origin
+
+theorem fieldFailure (K : Type*) [Field K] :
+    IsPair (fun a : Nonzero K[X] => a.val.natDegree) ∧ IsEuclideanDomain K[X] ∧
+    IsDomain K[X][X] ∧ ¬ AllPrincipal K[X][X] ∧ ¬ IsEuclideanDomain K[X][X] := by
+  have hd : IsPair (fun a : Nonzero K[X] => a.val.natDegree) := by
+    constructor
+    · intro a b
+      have d := productDegree a.val b.val
+      rw [degree_eq_natDegree (mul_ne_zero a.property b.property),degree_eq_natDegree a.property,
+        degree_eq_natDegree b.property,← Nat.cast_add] at d
+      change a.val.natDegree ≤ (a.val*b.val).natDegree
+      rw [show (a.val*b.val).natDegree = _ from WithBot.coe_eq_coe.mp d]
+      exact Nat.le_add_right _ _
+    intro a b
+    refine ⟨b/a.val,b%a.val,(EuclideanDomain.div_add_mod' _ _).symm,?_⟩
+    by_cases h : b%a.val = 0
+    · exact Or.inl h
+    exact Or.inr ⟨h,natDegree_lt_natDegree h (degree_mod_lt _ a.property)⟩
+  have no : ¬ AllPrincipal K[X][X] := by
+    let e := (MvPolynomial.finSuccEquiv K 1).toRingEquiv.trans
+      (Polynomial.mapEquiv (MvPolynomial.uniqueAlgEquiv K (Fin 1)).toRingEquiv)
+    intro h
+    apply (origin K 2 (by decide)).2.2.2.2
+    intro I
+    obtain ⟨g,hg⟩ := h (Ideal.comap e.symm.toRingHom I)
+    refine ⟨e.symm g,?_⟩
+    rw [← Ideal.map_comap_of_surjective e.symm.toRingHom e.symm.surjective I,hg,
+      Ideal.map_span,Set.image_singleton]
+    rfl
+  refine ⟨hd,⟨_,hd⟩,oneVariable K[X],no,?_⟩
+  intro eucl
+  apply no
+  intro I
+  obtain ⟨g,hg,_⟩ := (generator _).2 eucl I
+  exact ⟨g,hg⟩
 
 end
 end Arche.PolyInheritance

@@ -1,6 +1,6 @@
 # Polynomial inheritance
 
-Original treatments of Roman, Ring Theory (2022). See the R index for comparisons. Build Euclid, FormalSeries and PrimitiveProducts before PolynomialInheritance. The integer and field examples take the principal ideal obstructions and field degree pair as explicit inputs.
+Original treatments of Roman, Ring Theory (2022). See the R index for comparisons. Build Euclid, FormalSeries and PrimitiveProducts before PolynomialInheritance. The integer example uses parity and degree. The field example uses division with remainder and the origin ideal in two variables.
 
 - `ring.content.units.proof` — R.n6.units (PDF 152–152)
 - `ring.poly.degree` — R.n6.degree (PDF 151–152)
@@ -18,7 +18,7 @@ Original treatments of Roman, Ring Theory (2022). See the R index for comparison
 - `ring.poly.many.proof` — R.x6.3 (PDF 176–176)
 - `ring.poly.many` — R.x6.3 (PDF 176–176)
 - `ring.poly.origin.proof` — R.x6.8 (PDF 176–176)
-- `ring.poly.origin` — R.x6.8 (PDF 176–176)
+- `ring.poly.origin` — R.x6.5, R.x6.8 (PDF 176–176)
 - `ring.poly.product-degree.proof` — R.n6.degree-of-product (PDF 152–152)
 - `ring.poly.product-degree` — R.n6.degree-of-product (PDF 152–152)
 - `ring.poly.questions` — R.n6.plan-overview (PDF 150–151)

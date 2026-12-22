@@ -16,7 +16,7 @@ body: |-
   $$0=\deg 1=\deg p+\deg q.$$
   Both degrees must therefore be $0$, so $p$ and $q$ are constant by [[ring.poly.degree]].
 
-  *Step 2.* The constant coefficient of $p$ is a unit in $R$. The constant coefficient of a product can come only from the two constant terms. Thus $p_0q_0=1$, and the constant polynomial $p$ comes from the unit $p_0$.
+  *Step 2.* The constant coefficient of $p$ is a unit in $R$. The constant coefficient of a product can come only from the two constant terms by [[ring.poly.degree]]. Thus $p_0q_0=1$, and the constant polynomial $p$ comes from the unit $p_0$.
 
   *Step 3.* Each constant unit gives a polynomial unit. If $a,b\in R$ satisfy $ab=1$, then their constant polynomials have product the constant polynomial $1$. Since the ring is commutative, each is an inverse of the other. $\blacksquare$
 source:
@@ -64,6 +64,7 @@ hypotheses:
 - hypothesis: The coefficient ring is an integral domain.
   used_in:
   - s1
+  - s2
   - s3
 - hypothesis: The polynomial has an inverse in the forward direction.
   used_in:

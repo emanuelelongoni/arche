@@ -7,7 +7,7 @@ gist: The generator X accounts for every positive power, leaving only divisibili
 body: |-
   *The idea*
 
-  Every polynomial multiple of $X$ has zero constant coefficient. Removing a suitable even constant from the dividend can therefore reduce membership in a two-generator ideal to divisibility by $X$.
+  Every polynomial multiple of $X$ has zero constant coefficient. Removing a suitable even constant from the polynomial can therefore reduce membership in a two-generator ideal to divisibility by $X$.
 
   *The argument*
 
@@ -55,6 +55,6 @@ lean:
 proves: ring.poly.even-constant
 hypotheses:
 - hypothesis: The coefficients are integers.
-  used_in:
-  - s1
-  - s2
+  used_in: []
+  note: Over any commutative ring the same argument tests divisibility by the image of 2. Integers give
+    this test its parity interpretation.

@@ -70,12 +70,20 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s3
 - hypothesis: The element p is a nonunit.
   used_in:
   - s2
 - hypothesis: Divisibility by p satisfies the prime product test.
   used_in:
   - s3
+- hypothesis: The coefficient ring is an integral domain.
+  used_in: []
+  note: Beyond commutativity and the identity, the domain assumptions are unnecessary. The nonunit and
+    prime product conditions suffice.
+- hypothesis: The prime element p is nonzero.
+  used_in: []
+  note: The product test and exclusion of units already prove the quotient claim without this convention.
 techniques:
 - atom: tech.turn-coset-equality-into-membership
   citation: Compare the class of a with the zero class.

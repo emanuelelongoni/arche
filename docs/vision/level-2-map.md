@@ -4,6 +4,8 @@
 
 The one development that exists, [`dev.grp.cosets.product-formula.ambiguity`](../../library/developments/dev.grp.cosets.product-formula.ambiguity.md), and the 23 atoms it shows are being revised in another session. They appear below as they stood at commit `3c77a46de` and are marked †. No development, atom or ticket was written for this map.
 
+The ring theory inquiries are planned in [maps/ring-theory.md](maps/ring-theory.md) (proposed, not reviewed).
+
 Each development has a short handle in bold (**lagrange**, **orbit**, and so on) used throughout. The handles are for this document only.
 
 ## 1. What the unit is about

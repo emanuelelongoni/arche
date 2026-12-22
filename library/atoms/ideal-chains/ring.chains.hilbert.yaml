@@ -1,0 +1,24 @@
+id: ring.chains.hilbert
+kind: statement
+cluster: ideal-chains
+status: draft
+title: Hilbert basis theorem for a central indeterminate
+gist: Adjoining a central variable preserves the ascending chain condition on two-sided ideals.
+body: Let $R$ be a unital ring satisfying the ascending chain condition on two-sided ideals [[ring.chains.conditions]].
+  Then every two-sided ideal of the polynomial ring $R[X]$, where $Xr=rX$ for every $r\in R$, is finitely generated
+  [[ring.chains.generation]]. Hence $R[X]$ is Noetherian in the same sense. This includes every commutative Noetherian
+  ring.
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Use ascending chains of two-sided ideals in both rings.
+- atom: ring.chains.generation
+  capability: read
+  reason: Interpret finite generation in the conclusion over the polynomial ring.
+source:
+  path: library/evidence/hilbert-basis.md
+  original: true
+references: []
+annotations:
+  quoted:
+  - Central variable convention from ring.poly.degree (#424).

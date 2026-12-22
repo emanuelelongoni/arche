@@ -1,0 +1,73 @@
+id: ring.chains.finitely-many.proof
+kind: proof
+cluster: ideal-chains
+status: draft
+title: Adjoining one variable at a time
+gist: Induction gives Noetherianity for every finite number of variables, while the successive variable ideals over
+  a field increase strictly.
+body: |-
+  *The idea*
+
+  Collecting terms by the last variable leaves coefficients in a polynomial ring with one fewer variable. This makes the one-variable theorem available repeatedly. With countably many variables each polynomial still uses only finitely many, but an ideal can demand a new variable at every stage.
+
+  *The argument*
+
+  *Step 1.* With no variables the ring is Noetherian. The ring at stage zero is $R$ itself, which has this property by hypothesis.
+
+  *Step 2.* Every finite stage is Noetherian. Assume the assertion for $n$. The ring at stage $n$ has an identity and is Noetherian. Since $X_{n+1}$ commutes with that entire ring, [[ring.chains.hilbert]] applies to give the assertion at $n+1$.
+
+  *Step 3.* The countable polynomial ring over any field fails the ascending chain condition. For a field $K$, [[ring.ideals.field]] leaves just the ideals $0$ and $K$. Thus an ascending chain in $K$ can grow strictly at most once, which gives the quoted field chain condition. In countably many variables [[ring.chains.failure]] gives a different conclusion. In the chain $(X_0)\subsetneq(X_0,X_1)\subsetneq\cdots$, the next variable cannot lie in the preceding ideal by [[ring.chains.separate]], since its index is absent from the generating list. Setting all the earlier variables to zero kills that ideal and leaves the next variable unchanged. $\blacksquare$
+requires:
+- atom: ring.chains.hilbert
+  capability: apply
+  reason: Repeat the central one-variable construction at the induction step.
+- atom: ring.chains.failure
+  capability: apply
+  reason: Use the strictly increasing variable ideals over a field.
+- atom: ring.ideals.field
+  capability: apply
+  reason: Bound the number of strict increases among ideals of the coefficient field.
+- atom: ring.chains.separate
+  capability: apply
+  reason: Exclude the next variable from every preceding finite variable ideal.
+source:
+  path: library/evidence/hilbert-basis.md
+  original: true
+references: []
+proves: ring.chains.finitely-many
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Start the induction
+  output: With no variables the ring is Noetherian.
+- id: s2
+  title: Extend the coefficient ring
+  output: Every finite stage is Noetherian.
+  after:
+  - s1
+- id: s3
+  title: Compare a countable family
+  output: The countable polynomial ring over any field fails the ascending chain condition.
+hypotheses:
+- hypothesis: The initial unital ring is Noetherian.
+  used_in:
+  - s1
+- hypothesis: Every new variable is central over the preceding ring.
+  used_in:
+  - s2
+- hypothesis: The countable polynomial ring has independent variables over a field.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/HilbertBasis.lean
+  declaration: Arche.HilbertBasis.comparison
+  scope: The comparison pairs finiteVariables for any unital ring satisfying ACC with fieldACC proved by the first
+    nonzero term and chainFailures over any field. Finite polynomial rings are iterated one-variable extensions
+    by definition.
+annotations:
+  quoted:
+  - Field chain conditions from ring.chains.field (#447).

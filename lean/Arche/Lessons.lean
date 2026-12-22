@@ -469,3 +469,4 @@ import Arche.Lessons.Rings.ExtremalIdeals
 import Arche.Lessons.Rings.PrincipalChains
 import Arche.Lessons.Rings.RankIdeals
 import Arche.Lessons.Rings.ChainExamples
+import Arche.Lessons.Rings.HilbertBasis

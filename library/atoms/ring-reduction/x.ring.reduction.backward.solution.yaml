@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $f_R$ has degree $n$ and admits no split over $\mathbb Z$ into two factors of degrees below $n$. Because $p$ would divide zero, $p\nmid a_0$ ensures $a_0\ne0$. By [[ring.reduction.reversal-laws]] we retain degree $n$. In
+  *Step 1.* $f_R$ has degree $n$ and admits no split over $\mathbb Z$ into two factors of degrees below $n$. Because $p$ would divide zero, $p\nmid a_0$ ensures $a_0\ne0$. By [[ring.reduction.reversal-laws]] we retain degree $n$. Since $p$ is a positive prime integer, [[ring.spec.integers]] makes $(p)$ a prime ideal of $\mathbb Z$. In
   $$f_R=a_n+a_{n-1}X+\cdots+a_0X^n$$
-  the top coefficient lies outside the prime ideal $(p)$ of multiples of $p$, while every lower coefficient belongs to it. Its constant $a_n$ lies outside $(p)^2=(p^2)$, since products of multiples of $p$ generate exactly the multiples of $p^2$. We quote Euclid’s lemma for integers. Since $p$ is prime, $p\mid bc$ implies $p\mid b$ or $p\mid c$. Moreover $p>1$ makes $p$ a nonunit, so [[ring.factors.prime-irreducible]] makes $(p)$ a prime ideal of the commutative ring $\mathbb Z$. Thus [[ring.reduction.eisenstein]] forbids the indicated split.
+  the top coefficient lies outside the prime ideal $(p)$ of multiples of $p$, while every lower coefficient belongs to it. Its constant $a_n$ lies outside $(p)^2=(p^2)$, since products of multiples of $p$ generate exactly the multiples of $p^2$. Thus [[ring.reduction.eisenstein]] forbids the indicated split.
 
   *Step 2.* The primitive part $u$ of $f$ is irreducible over $\mathbb Z$. Eisenstein still allows a nonunit constant factor. Remove that possibility by writing $f=cu$ with $c$ the positive content and $u$ primitive [[ring.content.gcd]]. Since $c\ne0$, degree addition [[ring.content.polynomials]] gives $\deg u=n>0$, so $u$ is a nonunit by [[ring.content.units]]. To test irreducibility [[ring.content.criteria]], suppose $u=gh$ with both factors nonunits. Neither can be constant, since a constant divisor would divide every coefficient of $u$. Their positive degrees sum to $n$, so both are below $n$. Absorb $c$ in the first factor, which leaves its degree unchanged. Multiplicativity [[ring.reduction.reversal-laws]] then gives
   $$f=(cg)h\quad\Longrightarrow\quad f_R=(cg)_Rh_R.$$
@@ -30,7 +30,7 @@ requires:
 - atom: ring.reduction.reversal-laws
   capability: apply
   reason: Preserve degree at the exceptional coefficient and reverse the proposed split.
-- atom: ring.factors.prime-irreducible
+- atom: ring.spec.integers
   capability: apply
   reason: Pass from the prime integer to its principal prime ideal.
 - atom: ring.reduction.eisenstein
@@ -97,6 +97,5 @@ lean:
 solves: x.ring.reduction.backward
 annotations:
   quoted:
-  - Euclid’s lemma for a positive prime integer dividing a product. Lean uses Nat.prime_iff_prime_int.
   - 'The primitive Gauss comparison ring.content.transfer awaits its proof from #686.'
   - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The quotient is a field and the constants embed in it. We quote the principal ideal property of polynomials over a field and its consequence that a nonzero irreducible generates a maximal ideal. Hence [[ring.maximal.field]] makes $E$ a field. The projection [[ring.forced.classeslaw]] restricted to constant polynomials preserves addition, multiplication and $1$. For $c\ne0$, its image times $[c^{-1}]$ is $1\ne0$ by [[ring.witt.field]]. Thus no nonzero difference maps to zero, proving injectivity.
+  *Step 1.* The quotient is a field and the constants embed in it. By [[ring.ideals.polynomial-pid]], $F[X]$ is a principal ideal domain. We quote the fact that in such a domain every irreducible generates a maximal ideal. Hence [[ring.maximal.field]] makes $E$ a field. The projection [[ring.forced.classeslaw]] restricted to constant polynomials preserves addition, multiplication and $1$. For $c\ne0$, its image times $[c^{-1}]$ is $1\ne0$ by [[ring.witt.field]]. Thus no nonzero difference maps to zero, proving injectivity.
 
   *Step 2.* Every polynomial satisfies $p^i([X])=[p]$. Write $p=\sum_{j=0}^n c_jX^j$, allowing all coefficients to vanish. Applying the coefficient map [[ring.content.maps]] and then substituting [[ring.reduction.root]] gives
   $$\begin{aligned}
@@ -29,6 +29,9 @@ source:
   last: 24
 references: []
 requires:
+- atom: ring.ideals.polynomial-pid
+  capability: apply
+  reason: Establish the principal ideal hypothesis needed to deduce maximality from irreducibility.
 - atom: ring.maximal.field
   capability: apply
   reason: Pass from maximality to the field structure of the quotient.
@@ -83,5 +86,4 @@ hypotheses:
   - s1
 annotations:
   quoted:
-  - Over a field, the polynomial ring is a principal ideal domain and each irreducible polynomial generates
-    a maximal ideal.
+  - In a principal ideal domain each irreducible generates a maximal ideal.

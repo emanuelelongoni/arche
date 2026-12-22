@@ -1,0 +1,25 @@
+id: x.ring.units.annihilator
+kind: problem
+cluster: ring-identities
+status: draft
+title: Annihilation and invertibility
+gist: Test invertibility when a right-invertible element kills a nonzero element.
+body: Suppose $ab=1$ in a ring with identity and $a$ is a left zero divisor [[ring.divisors.roman]]. Prove
+  that $a$ is not a unit [[grp.foundations.invertible-element]].
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Place a on the left of the zero product.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Specify the inverse property to exclude.
+exercises:
+- atom: ring.units.left-divisor
+  capability: apply
+cue: unnamed
+difficulty:
+- notation

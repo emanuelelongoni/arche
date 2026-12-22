@@ -1,0 +1,20 @@
+id: ring.divisibility.nested
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: Dividing one exact quotient by another
+gist: A quotient of exact quotients can be computed by dividing one cross product by the other.
+body: Let $D$ be an integral domain as in [[ring.forced.domain]]. All quotients are exact in $D$ [[ring.divisibility.exact]].
+  Let $a,b,c,d\in D$ with $b,d\ne0$, $b\mid a$ and $d\mid c$. Assume also $a\ne0$ and $a/b\mid c/d$. Then $ad\mid
+  bc$ and $(c/d)/(a/b)=(bc)/(ad)$.
+requires:
+- atom: ring.divisibility.exact
+  capability: read
+  reason: Distinguish inner exact quotients from the quotient of their cross products.
+- atom: ring.forced.domain
+  capability: read
+  reason: Keep the cross product in the denominator nonzero.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []

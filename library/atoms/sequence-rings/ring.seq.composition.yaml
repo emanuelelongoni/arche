@@ -1,0 +1,20 @@
+id: ring.seq.composition
+kind: refuted-claim
+cluster: sequence-rings
+status: draft
+title: Composition on arbitrary self-maps
+gist: The proposed ring fails left distributivity over every nonzero ring.
+body: False claim. For every ring $R$ [[ring.divisors.ring]] with $1\ne0$, all functions $R\to R$ form a noncommutative
+  ring under the pointwise addition of [[ring.divisors.functions]] and multiplication $fg=f\circ g$, where
+  $(f\circ g)(x)=f(g(x))$.
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Demand both distributive laws for the proposed multiplication.
+- atom: ring.divisors.functions
+  capability: read
+  reason: Keep the sum of functions while changing their product.

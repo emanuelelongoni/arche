@@ -1,0 +1,16 @@
+id: ring.divisibility.zero
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: Divisibility and zero
+gist: Every element divides zero, and zero has no other multiple.
+body: In any commutative ring $R$ with identity, for each $a\in R$ we have $a\mid0$ and $0\mid a\iff a=0$. Divisibility
+  is as in [[ring.factors.associates]].
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Distinguish the divisor from its multiple when one of them is zero.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []

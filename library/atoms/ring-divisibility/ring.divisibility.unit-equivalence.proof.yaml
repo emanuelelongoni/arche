@@ -1,0 +1,67 @@
+id: ring.divisibility.unit-equivalence.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: The identity, inverse and product as multipliers
+gist: The identity fixes an element, an inverse undoes a change, and a product makes two changes at once.
+body: |-
+  *The idea*
+
+  View a unit as an operation on the ring by multiplication. One operation does nothing, each operation can be reversed, and two operations in a row can be replaced by a single one. These are precisely the three tests for an equivalence relation as in [[grp.order.equivalence-relation]].
+
+  *The argument*
+
+  *Step 1.* $a\sim a$. The identity is its own inverse, and $a=1a$ gives the relation as in [[ring.factors.unit-related]].
+
+  *Step 2.* $a\sim b$ implies $b\sim a$. If $b=ua$ with $u$ a unit as in [[grp.foundations.invertible-element]], then $u^{-1}b=(u^{-1}u)a=a$. The inverse is itself a unit, with inverse $u$.
+
+  *Step 3.* Transitivity completes the equivalence laws, with the unit multiples of $a$ as its class. If $b=ua$ and $c=vb$ with $u,v$ units, then $c=v(ua)=(vu)a$. The product is a unit because
+  $$(vu)(u^{-1}v^{-1})=v(uu^{-1})v^{-1}=1,$$
+  and the reverse product is the same by commutativity. Thus the relation is an equivalence, and its definition gives exactly the unit multiples as the class of $a$. $\blacksquare$
+requires:
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Check reflexivity, symmetry and transitivity for multiplication by units.
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Translate relations between elements into equations with unit coefficients.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Use two-sided inverses for reversing and composing multipliers.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []
+proves: ring.divisibility.unit-equivalence
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Fix an element
+  output: $a\sim a$.
+- id: s2
+  title: Undo a multiplication
+  output: $a\sim b$ implies $b\sim a$.
+- id: s3
+  title: Compose two multiplications
+  output: Transitivity completes the equivalence laws, with the unit multiples of $a$ as its class.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ring has an identity and associative multiplication.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Multiplication is commutative.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/UnitMultiples.lean
+  declaration: Arche.UnitMultiples.equivalence
+  scope: Constructs Equivalence for the existential unit relation by the identity, the inverse and the product.
+    Class membership unfolds to that relation.

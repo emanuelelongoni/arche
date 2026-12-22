@@ -1,0 +1,29 @@
+id: x.ring.units.first-row
+kind: problem
+cluster: ring-identities
+status: draft
+title: Right inverses of a matrix shift
+gist: Determine the size of the set of right inverses of the superdiagonal matrix.
+body: In [[ring.units.columns]] let $E$ have $1$ in each position $(i,i+1)$ for $i\ge0$ and zero elsewhere.
+  Prove that $E$ has infinitely many right inverses [[grp.foundations.invertible-element]] and describe them
+  all.
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.units.columns
+  capability: read
+  reason: Specify the class of possible inverse matrices.
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Identify the required order in the inverse equation.
+exercises:
+- atom: ring.units.superdiagonal
+  capability: apply
+- atom: ring.units.columns
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

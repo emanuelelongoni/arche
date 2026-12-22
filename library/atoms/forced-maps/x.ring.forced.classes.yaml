@@ -2,9 +2,8 @@ id: x.ring.forced.classes
 kind: problem
 cluster: forced-maps
 status: draft
-body: Given a ring map f from R to S, a two-sided ideal I and the projection π, find a necessary and
-  sufficient condition for a ring map g from R/I to S with g ∘ π = f. Separate well-definedness, the
-  ring laws and uniqueness. For I = ker f prove injectivity and identify the range.
+body: |-
+  Let $R,S$ be rings with identity and let all ring maps preserve the identity. Given a ring map $f$ from $R$ to $S$, a two-sided ideal $I$ of $R$ and the projection $\pi(r)=r+I$, find a necessary and sufficient condition for a ring map $g$ from $R/I$ to $S$ with $g\circ\pi=f$. Separate well-definedness, the ring laws and uniqueness. For $I=\ker f$ prove injectivity and identify the range.
 source:
   path: library/sources/R.p073-076.maps.json
   part: classes
@@ -16,10 +15,21 @@ requires:
   reason: Interpret the projection and compare representatives.
 - atom: ring.forced.kernel
   capability: read
-  reason: State the test as an ideal inclusion.
+  reason: Read the full-kernel case in the last part of the question.
 - atom: cat.quotients.triangle
   capability: read
   reason: Read the composite from R to S.
 - atom: ring.divisors.injective
   capability: read
   reason: State the extra demand for the full kernel.
+title: When does a map descend to classes?
+gist: Determine when a homomorphism factors through a quotient and analyse the factor for the full kernel.
+cue: unnamed
+difficulty:
+- idea
+- coordination
+exercises:
+- atom: ring.forced.descent
+  capability: reconstruct
+- atom: ring.forced.image
+  capability: reconstruct

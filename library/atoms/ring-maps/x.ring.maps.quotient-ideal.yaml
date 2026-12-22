@@ -1,0 +1,25 @@
+id: x.ring.maps.quotient-ideal
+kind: problem
+cluster: ring-maps
+status: draft
+title: Absorption after reduction
+gist: Determine whether classes represented by a larger ideal form an ideal in the quotient by a smaller one.
+body: |-
+  Let $I\subseteq J$ be two-sided ideals in a ring $R$ with identity. Put $J/I=\{j+I:j\in J\}$. Is $J/I$ a two-sided ideal in $R/I$? Justify your answer.
+source:
+  path: library/evidence/isomorphism-family.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: read
+  reason: Read products and equality of representatives in the quotient ring.
+exercises:
+- atom: ring.maps.quotient-ideal
+  capability: reconstruct
+- atom: ring.forced.kernel
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

@@ -5,7 +5,7 @@ status: draft
 title: Eight signed power expressions for $120$
 gist: Choosing the signs of the three base primes freely determines the outside unit for $120$.
 body: |-
-  Consider reduced power expressions [[ring.factors.base]] for $120$ in $\mathbb Z$, ignoring the order of the base. By the quoted unique factorisation [[ring.content.unique]] of integers and [[ring.factors.collect]], $120=2^3\cdot3\cdot5$ fixes the three positive representatives and their exponents. By [[grp.order.eg-preorders-on-groups]] the other representatives differ only by sign.
+  Consider reduced power expressions [[ring.factors.base]] for $120$ in $\mathbb Z$, ignoring the order of the base. The integers form a principal ideal domain by [[ring.chains.integers]], so [[ring.factors.pid-unique]] gives unique factorisation [[ring.content.unique]]. By [[ring.factors.collect]], $120=2^3\cdot3\cdot5$ fixes the three positive representatives and their exponents. By [[grp.order.eg-preorders-on-groups]] the other representatives differ only by sign.
 
   Choose $s,t,w\in\{1,-1\}$. Since all three exponents are odd,
   $$(2s)^3(3t)(5w)=120stw.$$
@@ -15,6 +15,12 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: Exclude any different collection of prime powers for the same integer.
+- atom: ring.chains.integers
+  capability: apply
+  reason: Check the principal ideal hypothesis for the integers before factoring $120$.
 - atom: ring.factors.base
   capability: read
   reason: Keep the unit separate while choosing signed representatives.
@@ -26,7 +32,4 @@ requires:
   reason: List exactly the two signed representatives of each positive class.
 - atom: ring.content.unique
   capability: read
-  reason: Interpret the quoted integer uniqueness used to exclude other choices of base.
-annotations:
-  quoted:
-  - The integers have unique factorisation.
+  reason: Interpret the integer uniqueness used to exclude other choices of base.

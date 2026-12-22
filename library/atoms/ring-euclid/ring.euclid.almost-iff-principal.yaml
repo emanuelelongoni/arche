@@ -5,12 +5,15 @@ status: draft
 title: The almost Euclidean criterion for principal ideals
 gist: An integral domain is almost Euclidean exactly when all its ideals are principal.
 body: |-
-  An integral domain [[ring.forced.domain]] is a **principal ideal domain**, meaning every ideal [[ring.split.ideals]] is of the form $(a)$ of [[ring.factors.associates]], if and only if it is almost Euclidean [[ring.euclid.almost]].
+  An integral domain [[ring.forced.domain]] is a principal ideal domain [[ring.euclid.generator]], meaning every ideal [[ring.split.ideals]] is of the form $(a)$ of [[ring.factors.associates]], if and only if it is almost Euclidean [[ring.euclid.almost]].
 source:
   path: library/evidence/minus-nineteen.md
   original: true
 references: []
 requires:
+- atom: ring.euclid.generator
+  capability: read
+  reason: Read the principal ideal property to be characterised by the almost Euclidean condition.
 - atom: ring.forced.domain
   capability: read
   reason: Fix the class of rings under consideration.

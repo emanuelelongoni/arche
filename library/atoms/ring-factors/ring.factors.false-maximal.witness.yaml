@@ -11,10 +11,16 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $\mathbb Z[X]$ has unique factorisation and $X$ is irreducible. Use the quoted fundamental theorem of arithmetic and the quoted inheritance theorem [[ring.content.inheritance]]. By degree addition in [[ring.content.polynomials]], a product equal to $X$ has degrees adding to $1$, so one factor is constant. That constant divides the leading coefficient $1$ and is a unit. The variable itself is a nonzero nonunit by degree.
+  *Step 1.* $\mathbb Z[X]$ has unique factorisation and $X$ is irreducible. By [[ring.chains.integers]] the integers form a principal ideal domain. Hence [[ring.factors.pid-unique]] gives unique factorisation in the integers. Apply the quoted inheritance theorem [[ring.content.inheritance]] to pass to the polynomial ring. By degree addition in [[ring.content.polynomials]], a product equal to $X$ has degrees adding to $1$, so one factor is constant. That constant divides the leading coefficient $1$ and is a unit. The variable itself is a nonzero nonunit by degree.
 
   *Step 2.* $(X)\subsetneq(2,X)\subsetneq\mathbb Z[X]$. Every multiple of $X$ has constant term zero, so the constant $2$ witnesses strictness of the first inclusion. Every polynomial $2f+Xg$ has even constant term $2f(0)$ and therefore cannot be $1$. Thus the larger ideal is still proper, so $(X)$ is not maximal. $\blacksquare$
 requires:
+- atom: ring.factors.pid-unique
+  capability: apply
+  reason: Supply the unique factorisation required for polynomial inheritance.
+- atom: ring.chains.integers
+  capability: apply
+  reason: Establish principality for the coefficients before adjoining the indeterminate.
 - atom: ring.content.inheritance
   capability: apply
   reason: Pass from unique factorisation in the integers to integer polynomials.
@@ -45,4 +51,4 @@ lean:
 refutes: ring.factors.false-maximal
 annotations:
   quoted:
-  - The fundamental theorem of arithmetic gives unique factorisation of positive integers into primes, with the empty product for $1$.
+  - Unique factorisation passes to the polynomial ring in one variable (ring.content.inheritance).

@@ -13,17 +13,17 @@ body: |-
 
   *Step 1.* The norms $\delta(z^n)$ increase strictly. Every power is nonzero by [[ring.forced.domain]]. Each properly divides the next, since $z^n=z^{n+1}b$ would imply $z^n(1-zb)=0$, making $z$ a unit contrary to [[ring.euclid.side]]. By [[ring.euclid.proper]], $\delta(z^n)<\delta(z^{n+1})$.
 
-  *Step 2.* For $p=cX^n+h$ with $c\ne0$, the term $t=cz^n$ has norm $\delta(z^n)$. By [[ring.euclid.unit-field]], $c$ is a unit. Thus $t$ and $z^n$ divide each other, giving equal norms by [[ring.euclid.associates]] for the norm [[ring.euclid.norm]]. If $h=0$ we are done, including degree zero. Otherwise $\deg h<n$ by [[ring.content.polynomials]], and [[ring.euclid.side-independent]] ensures that $p(z)$ and $h(z)$ are nonzero.
+  *Step 2.* For $p=cX^n+h$ with $c\ne0$, the term $t=cz^n$ has norm $\delta(z^n)$. By [[ring.euclid.unit-field]], $c$ is a unit. Thus $t$ and $z^n$ divide each other, giving equal norms by [[ring.euclid.associates]]. If $h=0$ we are done, including degree zero. Otherwise $\deg h<n$ by [[ring.content.polynomials]], and [[ring.euclid.side-independent]] ensures that $p(z)$ and $h(z)$ are nonzero.
 
   *Step 3.* We have $\delta(p(z))=\delta(t)$. Induct on degree. In the remaining case let $v=h(z)$. By induction and strict increase,
     $$\delta(v)=\delta(z^{\deg h})<\delta(z^n)=\delta(t).$$
-    Apply [[ring.euclid.sum-bound]] to $p(z)=t+v$ and $t=p(z)-v$. Since $v$ and $-v$ divide each other, their norms agree by [[ring.euclid.norm]]. Thus
+    Apply [[ring.euclid.sum-bound]] to $p(z)=t+v$ and $t=p(z)-v$. Since $v$ and $-v$ divide each other, their norms agree by [[ring.euclid.associates]]. Thus
     $$\delta(p(z))\le\delta(t),\qquad \delta(t)\le\max\{\delta(p(z)),\delta(v)\}.$$
     The second maximum cannot be supplied by $\delta(v)$, so equality follows. $\blacksquare$
 requires:
 - atom: ring.euclid.associates
   capability: apply
-  reason: Remove the unit leading coefficient without changing the norm.
+  reason: Remove the unit leading coefficient and change the sign of a remainder without changing either norm.
 - atom: ring.euclid.proper
   capability: apply
   reason: Compare two successive powers of the nonunit side divisor.
@@ -36,9 +36,6 @@ requires:
 - atom: ring.euclid.unit-field
   capability: apply
   reason: Remove the leading coefficient without changing divisibility.
-- atom: ring.euclid.norm
-  capability: apply
-  reason: Compare the norms of mutual multiples.
 - atom: ring.content.polynomials
   capability: apply
   reason: Separate the term at the highest nonzero exponent.

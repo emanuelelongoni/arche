@@ -1,0 +1,27 @@
+id: ring.poly.letters
+kind: explanation
+cluster: polynomial-rings
+status: draft
+title: Reading letters for rings and fields
+gist: The notation F[X] conventionally signals field coefficients, while R[X] allows a general coefficient
+  ring.
+body: When no more specific assignment is given, $R,S,T$ denote rings [[ring.divisors.ring]] and $F,G,H$
+  denote fields [[ring.witt.field]]. Thus $F[X]$ in the polynomial notation [[ring.content.polynomials]]
+  allows division of coefficients by every nonzero scalar. In $R[X]$ that privilege needs a separate hypothesis.
+  For instance $2$ has an inverse in $\mathbb Q$ but none in $\mathbb Z$.
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 17
+  last: 17
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Read the weaker assumption behind R, S and T.
+- atom: ring.witt.field
+  capability: read
+  reason: Recognise the inverse law implicit in the field letters.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Distinguish the role of the coefficient letter from that of X.

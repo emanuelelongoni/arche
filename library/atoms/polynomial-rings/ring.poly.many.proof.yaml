@@ -1,0 +1,67 @@
+id: ring.poly.many.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Adding a variable to a polynomial domain
+gist: Collecting terms in one variable reduces each induction step to the one-variable domain theorem.
+body: |-
+  *The idea*
+
+  In $R[X,Y]$ the coefficient of a power of $Y$ may itself be a polynomial in $X$. Since the one-variable theorem [[ring.content.domain]] works over any domain, it can use $R[X]$ as its coefficient ring. The same choice of coefficient ring works at each stage.
+
+  *The argument*
+
+  *Step 1.* The ring for $n=0$ is a domain. With no variables [[ring.seq.variables]] only constant monomials remain. Identifying them with their coefficients preserves sums, products and the identity and gives the original domain $R$.
+
+  *Step 2.* The domain property passes from $n$ variables to $n+1$. Assume $A=R[X_1,\ldots,X_n]$ is a domain. Collecting terms by the exponent of $X_{n+1}$ identifies
+  $$R[X_1,\ldots,X_{n+1}]\cong A[X_{n+1}].$$
+  Each monomial splits uniquely into its last power and its other powers. Addition collects equal exponents and multiplication adds them, so collecting and expanding are inverse ring maps. The right side is a domain by [[ring.content.domain]]. The isomorphism carries $1$ to $1$, preserves products and reflects zero, so the left side also has $1\ne0$ and no zero divisors. Starting at the empty list proves the claim by induction. $\blacksquare$
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 18
+  last: 18
+references: []
+requires:
+- atom: ring.seq.variables
+  capability: apply
+  reason: Identify the polynomial ring for an empty variable set.
+- atom: ring.content.domain
+  capability: apply
+  reason: Apply the single-variable theorem over the preceding polynomial domain.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: No variables
+  output: The ring for $n=0$ is a domain.
+  after: []
+- id: s2
+  title: One more variable
+  output: The domain property passes from $n$ variables to $n+1$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
+  declaration: Arche.PolyInheritance.many
+  scope: Induction via isEmptyRingEquiv and finSuccEquiv, transporting the explicit nonzero-product theorem
+    Arche.FormalSeries.polynomialDomain by MulEquiv.isDomain.
+proves: ring.poly.many
+hypotheses:
+- hypothesis: The coefficient ring R is an integral domain.
+  used_in:
+  - s1
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Start with no variables and induct on the number adjoined.
+  span:
+  - s1
+  - s2
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: Carry the domain laws across the empty-variable and variable-grouping identifications.
+  span:
+  - s1
+  - s2

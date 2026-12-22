@@ -1,0 +1,74 @@
+id: ring.content.units.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: A polynomial inverse leaves no room for positive degree
+gist: Degrees of inverse polynomials must sum to zero. Their constant coefficients are therefore inverses
+  in the coefficient ring.
+body: |-
+  *The idea*
+
+  A positive power of $X$ cannot be undone by multiplying by another polynomial if degrees add. An inverse would have to contribute a negative finite degree, and no nonzero polynomial can do that.
+
+  *The argument*
+
+  *Step 1.* A unit polynomial is constant. Let $R$ be an integral domain and let $p\in R[X]$ have an inverse $q$ [[ring.content.criteria]]. Since $pq=1\ne0$, neither factor is zero, so both degrees are natural. By [[ring.poly.product-degree]],
+  $$0=\deg 1=\deg p+\deg q.$$
+  Both degrees must therefore be $0$, so $p$ and $q$ are constant by [[ring.poly.degree]].
+
+  *Step 2.* The constant coefficient of $p$ is a unit in $R$. The constant coefficient of a product can come only from the two constant terms. Thus $p_0q_0=1$, and the constant polynomial $p$ comes from the unit $p_0$.
+
+  *Step 3.* Each constant unit gives a polynomial unit. If $a,b\in R$ satisfy $ab=1$, then their constant polynomials have product the constant polynomial $1$. Since the ring is commutative, each is an inverse of the other. $\blacksquare$
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 5
+  last: 5
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: Write down the two inverse polynomials and the inverse of a scalar.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: Force both degrees to vanish from the degree of the identity.
+- atom: ring.poly.degree
+  capability: apply
+  reason: Read degree zero as absence of all positive powers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Degrees of inverses
+  output: A unit polynomial is constant.
+  after: []
+- id: s2
+  title: The coefficient inverse
+  output: The constant coefficient of $p$ is a unit in $R$.
+  after:
+  - s1
+- id: s3
+  title: Converse
+  output: Each constant unit gives a polynomial unit.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
+  declaration: Arche.PolyInheritance.units
+  scope: Both directions via productDegree, comparison of constant coefficients and multiplication of
+    constant polynomials.
+proves: ring.content.units
+hypotheses:
+- hypothesis: The coefficient ring is an integral domain.
+  used_in:
+  - s1
+  - s3
+- hypothesis: The polynomial has an inverse in the forward direction.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The constant coefficient is a unit in the converse.
+  used_in:
+  - s3

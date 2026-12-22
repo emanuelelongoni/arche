@@ -1,0 +1,22 @@
+id: ring.poly.product-degree
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Degree of a product, including zero factors
+gist: Over an integral domain the degrees of two polynomials add under multiplication, even when either
+  polynomial is zero.
+body: Let $R$ be an integral domain [[ring.forced.domain]]. For every $p,q\in R[X]$ with degree as in
+  [[ring.poly.degree]], including $\deg 0=-\infty$, we have $\deg(pq)=\deg p+\deg q$.
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 23
+  last: 23
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Ensure the two leading coefficients cannot annihilate each other.
+- atom: ring.poly.degree
+  capability: read
+  reason: Interpret the formula also when both degrees are minus infinity.

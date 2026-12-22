@@ -1,0 +1,91 @@
+id: ring.poly.origin.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Two independent variables cannot share a generator
+gist: A generator vanishing at the origin and dividing the first variable must be a scalar multiple of
+  it. It then misses the second variable.
+body: |-
+  *The idea*
+
+  A generator of the ideal would divide every variable while having no constant term itself. Total degree leaves just enough room to divide the first variable by a constant factor. The second variable then tests whether this single direction can account for the whole ideal.
+
+  *The argument*
+
+  *Step 1.* The ideal consists of exactly the polynomials with zero constant coefficient. Write $I=(X_1,\ldots,X_n)$. Taking the constant term preserves sums and products since only constants can multiply to contribute to the constant term. Its kernel is an ideal [[ring.ideals.kernel]] containing all the variables, hence containing $I$ by [[ring.chains.span]]. Conversely, subtracting the constant from any polynomial leaves an element of $I$. Indeed a constant leaves zero, sums give sums of the differences, and a product with any variable already belongs to $I$ by absorption [[ring.split.ideals]]. These operations build all polynomials. Thus a polynomial with zero constant term belongs to $I$, and evaluation at the origin reads exactly that term.
+
+  *Step 2.* Any generator would be a nonzero constant multiple of $X_1$. The field is a domain [[ring.divisors.field]], hence so is $S$ by [[ring.poly.many]]. If $I=(g)$, then $X_1=ga$ for some polynomial $a$ by [[ring.factors.associates]]. Both factors are nonzero. Total degree means the largest sum of exponents of a term with nonzero coefficient. Since $g$ belongs to $I$, it has zero constant coefficient, so its total degree is positive. We quote additivity of total degree for nonzero products over a domain. It gives
+  $$1=\deg_{\mathrm{tot}}g+\deg_{\mathrm{tot}}a.$$
+  Thus $a$ is a nonzero constant and is invertible by [[ring.witt.field]]. Consequently $g=X_1a^{-1}$.
+
+  *Step 3.* No such generator can account for $X_2$. Since $n\ge2$, the ideal also contains $X_2$. Writing $X_2=gb$ would express it as $X_1(a^{-1}b)$. Substitute $X_1=0$ and all the other variables equal to $1$. The left side becomes $1$ and the right side $0$, impossible in a field. Thus the ideal is not principal and the domain $S$ fails the principal ideal requirement [[ring.euclid.generator]]. $\blacksquare$
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 20
+  last: 20
+references: []
+requires:
+- atom: ring.ideals.kernel
+  capability: apply
+  reason: Identify the polynomials killed by taking the constant coefficient as an ideal.
+- atom: ring.chains.span
+  capability: apply
+  reason: Include all variable combinations in the kernel.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Place products ending in a variable in the generated ideal.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Use the coefficient field as a domain.
+- atom: ring.poly.many
+  capability: apply
+  reason: Obtain the domain hypothesis for total degree arithmetic.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Express the first variable as a multiple of the proposed generator.
+- atom: ring.witt.field
+  capability: apply
+  reason: Invert a nonzero constant and distinguish the values 0 and 1.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Turn failure of one ideal to be principal into failure of the domain property in question.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Evaluation at the origin
+  output: The ideal consists of exactly the polynomials with zero constant coefficient.
+  after: []
+- id: s2
+  title: A proposed generator
+  output: Any generator would be a nonzero constant multiple of $X_1$.
+  after:
+  - s1
+- id: s3
+  title: A second variable
+  output: No such generator can account for $X_2$.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
+  declaration: Arche.PolyInheritance.origin
+  scope: For arbitrary n at least two, many gives IsDomain. Polynomial induction proves the constant coefficient
+    criterion. Total degree forces a scalar cofactor, and evaluation separates the variables to exclude
+    all generators.
+proves: ring.poly.origin
+hypotheses:
+- hypothesis: The coefficients form a field.
+  used_in:
+  - s2
+  - s3
+- hypothesis: At least two variables are available.
+  used_in:
+  - s3
+annotations:
+  quoted:
+  - Additivity of total degree for a product of nonzero multivariate polynomials over an integral domain
+    (MvPolynomial.totalDegree_mul_of_isDomain).

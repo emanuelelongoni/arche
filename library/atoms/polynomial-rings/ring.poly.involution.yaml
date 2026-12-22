@@ -1,0 +1,19 @@
+id: ring.poly.involution
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: A nonconstant unit modulo four
+gist: Over the integers modulo 4 a polynomial of degree 1 squares to 1, so degrees need not add and units
+  can be nonconstant.
+body: In $(\mathbb Z/4\mathbb Z)[X]$ put $f=1+2X$. Its degree [[ring.poly.degree]] is $1$, but $f^2=1$.
+  Thus $f$ is a unit, meaning an element with a multiplicative inverse, and $\deg(f^2)\ne\deg f+\deg f$.
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 16
+  last: 16
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Compare the exponent of 2X with the exponent left after squaring.

@@ -1,0 +1,67 @@
+id: ring.poly.field-failure.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: An ideal that defeats every norm
+gist: A two-variable ideal with no generator contradicts a necessary consequence of Euclidean division,
+  independently of the choice of norm.
+body: |-
+  *The idea*
+
+  A failed division using a particular degree would leave open the possibility of some other norm. A nonprincipal ideal rules them all out because any successful division would force a generator of least norm by [[ring.euclid.generator]].
+
+  *The argument*
+
+  *Step 1.* The first polynomial ring is Euclidean. We quote the degree pair over a field. For nonzero polynomials degrees add on multiplication by [[ring.poly.product-degree]], and the quoted division law leaves either zero or a polynomial of strictly smaller degree. These conditions give a Euclidean domain [[ring.euclid.norm]], in particular an integral domain.
+
+  *Step 2.* The second polynomial ring is a domain but cannot be Euclidean. Grouping by powers of $Y$ identifies $F[X,Y]$ with $F[X][Y]$, a domain by [[ring.content.domain]]. We quote the fact that its ideal $(X,Y)$ has no single generator. Thus $F[X,Y]$ is not a principal ideal domain. If any Euclidean norm supplied division, [[ring.euclid.generator]] would force this very ideal to be principal, a contradiction. $\blacksquare$
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 9
+  last: 9
+references: []
+requires:
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: Supply the product law for the degree norm over the field.
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Turn the quoted degree pair into the first Euclidean domain.
+- atom: ring.content.domain
+  capability: apply
+  reason: Pass from the first polynomial domain to the second.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Use the generator consequence to exclude every norm on the second ring.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One variable
+  output: The first polynomial ring is Euclidean.
+  after: []
+- id: s2
+  title: Two variables
+  output: The second polynomial ring is a domain but cannot be Euclidean.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
+  declaration: Arche.PolyInheritance.fieldFailure
+  scope: Takes the degree pair and nonprincipality of (X,Y) as explicit premises pending integration of
+    Arche.NormChanges.polynomials and Arche.PrincipalExamples.twoVariables. Concludes existence in one
+    variable and excludes every norm in two.
+proves: ring.poly.field-failure
+hypotheses:
+- hypothesis: The coefficients form a field.
+  used_in:
+  - s1
+  - s2
+annotations:
+  quoted:
+  - Euclidean division by degree over a field (Arche.NormChanges.polynomials) and nonprincipality of (X,Y)
+    in the iterated polynomial ring (Arche.PrincipalExamples.twoVariables).

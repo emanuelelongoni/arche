@@ -1,0 +1,33 @@
+id: ring.poly.reduction
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Reduction modulo a prime element
+gist: Projection modulo a prime element maps onto an integral domain and kills exactly the multiples of
+  that element.
+body: |-
+  Let $R$ be an integral domain [[ring.forced.domain]] and $p$ a prime element [[ring.content.criteria]]. Write $(p)$ for its ideal of multiples [[ring.factors.associates]]. The projection to the quotient ring [[ring.quotient.ring]]
+  $$\pi_p:R\to R/(p),\qquad a\mapsto a+(p)$$
+  is a surjective unital ring map [[ring.forced.map]], $\pi_p(a)=0$ exactly when $p\mid a$, and $R/(p)$ is an integral domain. We call this map **reduction modulo $p$**.
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 27
+  last: 27
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: State the domain condition for source and target.
+- atom: ring.content.criteria
+  capability: read
+  reason: Use the convention that a prime element is a nonzero nonunit satisfying the product test.
+- atom: ring.factors.associates
+  capability: read
+  reason: Read membership in the principal ideal as divisibility by p.
+- atom: ring.quotient.ring
+  capability: read
+  reason: Interpret the coset used as a value of the projection.
+- atom: ring.forced.map
+  capability: read
+  reason: Specify the operations preserved by reduction.

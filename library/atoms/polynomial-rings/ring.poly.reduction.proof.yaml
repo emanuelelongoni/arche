@@ -1,0 +1,83 @@
+id: ring.poly.reduction.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Reading divisibility from the zero class
+gist: A zero product of residue classes says that the prime divides a product of representatives, so one
+  class vanishes.
+body: |-
+  *The idea*
+
+  The quotient remembers whether a representative is a multiple of $p$. That makes the prime product test exactly the condition needed to rule out zero divisors. We must also exclude the zero ring, which would occur if $p$ divided $1$.
+
+  *The argument*
+
+  *Step 1.* Reduction is a surjective unital ring map with the required zero test. Every class has a representative and the projection preserves the ring operations by [[ring.forced.classeslaw]]. Comparing the class of $a$ with that of $0$ and using [[ring.factors.associates]] gives
+  $$\pi_p(a)=0\quad\Longleftrightarrow\quad a\in(p)\quad\Longleftrightarrow\quad p\mid a.$$
+  The quotient is commutative because the products of representatives commute.
+
+  *Step 2.* The quotient identity differs from zero. If $\pi_p(1)=0$, then $p\mid1$, so $1=pc$ for some $c\in R$. This would make $p$ a unit, excluded by [[ring.content.criteria]].
+
+  *Step 3.* The quotient has no zero divisors. Choose representatives $a,b$ for two classes with zero product. Since $\pi_p(a)\pi_p(b)=\pi_p(ab)=0$, we have $p\mid ab$. Primality [[ring.content.criteria]] gives $p\mid a$ or $p\mid b$, so $\pi_p(a)=0$ or $\pi_p(b)=0$. Together with commutativity and the surviving identity, this makes the quotient an integral domain [[ring.forced.domain]]. $\blacksquare$
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 26
+  last: 26
+references: []
+requires:
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Compare a representative with zero in the quotient.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Turn membership in the ideal into divisibility by p.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Exclude a unit and apply the product test to representatives.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Combine the quotient properties into the domain condition.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The projection
+  output: Reduction is a surjective unital ring map with the required zero test.
+  after: []
+- id: s2
+  title: The identity survives
+  output: The quotient identity differs from zero.
+  after:
+  - s1
+- id: s3
+  title: Products of classes
+  output: The quotient has no zero divisors.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
+  declaration: Arche.PolyInheritance.reduction
+  scope: Surjectivity of the quotient map, its kernel test, and IsDomain via Arche.PrimitiveProducts.residue_domain
+    on representatives. The Lean proof works for any commutative ring with this prime element.
+proves: ring.poly.reduction
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The element p is a nonunit.
+  used_in:
+  - s2
+- hypothesis: Divisibility by p satisfies the prime product test.
+  used_in:
+  - s3
+techniques:
+- atom: tech.turn-coset-equality-into-membership
+  citation: Compare the class of a with the zero class.
+  span:
+  - s1

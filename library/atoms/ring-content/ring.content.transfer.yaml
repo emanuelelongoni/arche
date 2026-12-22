@@ -2,8 +2,10 @@ id: ring.content.transfer
 kind: statement
 cluster: ring-content
 status: draft
-body: A nonconstant primitive integer polynomial is irreducible over ℤ if and only if its image
-  is irreducible over ℚ.
+body: |-
+  A nonconstant primitive integer polynomial [[ring.content.gcd]] is irreducible [[ring.content.criteria]] over $\mathbb Z$ if and only if its image is irreducible over $\mathbb Q$. Here the image is obtained by the coefficient map [[ring.content.maps]] for the inclusion of the integers into their fraction field [[ring.forced.rationals]].
+
+  This comparison is quoted. The primitive hypothesis matters because a nonunit integer constant factor can become invertible in the larger ring.
 source:
   path: library/sources/R.p155-158.gauss.json
   part: transfer
@@ -24,5 +26,7 @@ requires:
   reason: Change coefficients along the inclusion into the fraction field.
 annotations:
   quoted:
-  - Theorem 6.13, second equivalence. Use Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast
-    only on the line of content 1.
+  - Gauss’s irreducibility comparison for primitive integer polynomials of positive degree, Polynomial.IsPrimitive.Int.irreducible_iff_irreducible_map_cast.
+title: Irreducibility of a primitive integer polynomial over the rationals
+gist: For a primitive polynomial of positive degree, extending integer coefficients to the rationals preserves
+  and reflects irreducibility.

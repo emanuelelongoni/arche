@@ -17,16 +17,22 @@
         8
       ],
       "about": "The common programme for an algebraic structure: substructures, maps, quotients, isomorphism theorems, correspondence; a vector space can be divided by any subspace, a group by normal subgroups, a ring by ideals.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "grp.foundations.algebraic-structure",
         "ring.forced.classeslaw",
-        "ring.forced.descent"
+        "ring.forced.descent",
+        "ring.poly.quotients",
+        "ring.ideals.unit"
       ],
-      "gap": "No atom compares what may be divided out in the three settings, or shows that a subring containing 1 gives a quotient only if it is the whole ring.",
       "print": {
-        "fault": "reported",
-        "note": "The text names the trivial subring and the whole ring as the only subrings one can divide by. With a subring required to contain the identity of the ring, {0} is a subring only of the zero ring; a subring that is an ideal contains 1 and is therefore the whole ring. So the whole ring is the only such subring; {0} is an ideal, not a subring."
+        "fault": "false",
+        "note": "Under the identity convention on PDF 26, {0} in the integers is an ideal but omits 1. A subring that is an ideal already contains 1 and therefore equals the whole ring.",
+        "where": "claim",
+        "corrected": [
+          "ring.poly.quotients",
+          "ring.ideals.unit"
+        ]
       }
     },
     {

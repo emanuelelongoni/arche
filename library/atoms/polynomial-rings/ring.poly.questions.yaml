@@ -1,0 +1,70 @@
+id: ring.poly.questions
+kind: explanation
+cluster: polynomial-rings
+status: draft
+title: What changes when the coefficients change?
+gist: Polynomial arithmetic connects inheritance of ring properties with factorisation, division, values,
+  roots and the fields where factors split.
+body: |-
+  *From coefficients to factors*
+
+  A polynomial ring [[ring.poly.degree]] can retain one property of its coefficients while losing another. Integral domains remain domains [[ring.content.domain]]. Unique factorisation also passes to the polynomial ring by the quoted inheritance theorem [[ring.content.inheritance]]. But the examples [[ring.poly.integer-failure]] and [[ring.poly.field-failure]] show why a single generator for every ideal, or division governed by a norm, requires separate investigation.
+
+  A factorisation over $S$ requires both factors to have coefficients in $S$. Passing from a domain to its fraction field [[ring.forced.arithmetic]] can make a constant factor invertible. For instance $2$ is a nonunit in $\mathbb Z$ and a unit in $\mathbb Q$. This is why the quoted comparison of irreducibility over these two rings [[ring.content.transfer]] asks for a primitive polynomial.
+
+  *From division to roots*
+
+  Division asks how to reduce the degree of a remainder when the leading coefficient of a divisor may lack an inverse. Once a polynomial is evaluated, a different issue appears. For example $X^2-X$ has nonzero coefficients over the field of two elements but takes the value $0$ at both $0$ and $1$. When do values determine coefficients?
+
+  If the coefficients lie in a field, how does enlarging the field affect a monic greatest common divisor, meaning a monic common divisor divisible by every other common divisor? How does division by $X-a$ detect a root $a$, and when does degree bound the number of roots?
+
+  *Changing fields*
+
+  A splitting field [[fld.choices.splitting]] supplies the roots needed for linear factors. One can ask for a field in which a whole family splits, or for an algebraic closure. Even after all the roots are available, some may occur more than once. Testing whether the formal derivative, obtained by replacing $cX^j$ by $jcX^{j-1}$ for $j>0$ and constants by zero, vanishes at a root addresses this question.
+
+  To exclude a factorisation already over the original ring, Eisenstein’s criterion [[ring.reduction.eisenstein]] uses a prime ideal to test the coefficients, with a stricter condition at the constant term.
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 24
+  last: 24
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Use leading terms both to compare factors and to set a division target.
+- atom: ring.content.domain
+  capability: read
+  reason: Start with the inherited domain property.
+- atom: ring.content.inheritance
+  capability: read
+  reason: Distinguish the quoted inheritance of unique factorisation from that of principality.
+- atom: ring.poly.integer-failure
+  capability: read
+  reason: Identify the integer example where a single generator is lost.
+- atom: ring.poly.field-failure
+  capability: read
+  reason: Ask how a second variable affects Euclidean division.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Interpret the larger field in the comparison of factors.
+- atom: ring.content.transfer
+  capability: read
+  reason: Locate the primitive hypothesis in the integer comparison.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Distinguish splitting from simplicity of the roots.
+- atom: ring.reduction.eisenstein
+  capability: read
+  reason: Identify the coefficient test that excludes two lower-degree factors.
+parts:
+- id: factors
+  title: From coefficients to factors
+- id: roots
+  title: From division to roots
+- id: fields
+  title: Changing fields
+annotations:
+  quoted:
+  - Unique factorisation inheritance and the primitive integer comparison are quoted in the linked statements.
+    The questions on roots, derivatives and extension of the coefficient field are an overview.

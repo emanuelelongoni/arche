@@ -1,0 +1,64 @@
+id: x.ring.characteristic.powers.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: Iterating the prime power map
+gist: The expansion has just the two pure powers at every iteration.
+body: |-
+  *Answer*
+
+  For every $n\ge0$, $(a+b)^{p^n}=a^{p^n}+b^{p^n}$.
+
+  This is the general law [[ring.characteristic.prime-power]]. Here is why the mixed terms disappear at every iteration.
+
+  *The argument*
+
+  *Step 1.* For $n=0$ the expression equals $a+b$. Since $p^0=1$, raising the sum or its two terms separately to this exponent leaves them unchanged.
+
+  *Step 2.* The formula at $m$ implies the formula at $m+1$. Assume it holds at $m$ and write $u=a^{p^m}$ and $v=b^{p^m}$. Raising the assumed identity to the power $p$ gives
+  $$(a+b)^{p^{m+1}}=(u+v)^p=u^p+v^p=a^{p^{m+1}}+b^{p^{m+1}}.$$
+  The middle equality uses [[ring.characteristic.additive-power]]. In the commutative binomial expansion, each coefficient with $0<k<p$ has the form $\binom pk=pt$ by [[ring.characteristic.middle]]. It acts as $t(p1)=0$ because the characteristic is $p$. Only the two endpoint coefficients, both one, remain. This completes the induction. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic.prime-power
+  reason: Identify the general law illustrated by this calculation.
+  capability: recognise
+- atom: ring.characteristic.middle
+  reason: Explain why all the interior coefficients vanish.
+  capability: explain
+- atom: ring.characteristic.additive-power
+  reason: Separate the two powers in the induction step.
+  capability: apply
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Start at exponent one
+  output: For $n=0$ the expression equals $a+b$.
+  after: []
+- id: s2
+  title: Raise both sides to the prime exponent
+  output: The formula at $m$ implies the formula at $m+1$.
+  after: []
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - s2
+- hypothesis: Its characteristic is a prime p.
+  used_in:
+  - s2
+- hypothesis: The iteration count n is nonnegative.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.additive
+  scope: The induction on n expands the sum at exponent p^n using once and its proof of the cancellation of interior terms.
+solves: x.ring.characteristic.powers

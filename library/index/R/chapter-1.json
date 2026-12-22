@@ -446,11 +446,16 @@
         16
       ],
       "about": "Residues modulo n form a commutative ring with identity 1.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.eg-residues-under-addition"
+        "ring.residues.classes"
       ],
-      "gap": "Both operations and their separate laws are held. Distributivity and the word ring are missing."
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.residues.classes.proof"
+        ]
+      }
     },
     {
       "ticket": 411,
@@ -775,8 +780,7 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.units-mod-n-form-a-group",
-          "fld.frobenius.unit"
+          "grp.foundations.units-mod-n-form-a-group.proof-bezout"
         ]
       }
     },
@@ -833,9 +837,16 @@
         20
       ],
       "about": "The Gaussian integers form a commutative ring, and the square of the absolute value is multiplicative on them.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The Gaussian integers form a commutative ring, and the square of the absolute value is multiplicative on them."
+      "status": "exact",
+      "atoms": [
+        "ring.residues.gaussian-norm"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.residues.gaussian-norm.proof"
+        ]
+      }
     },
     {
       "ticket": 414,
@@ -846,9 +857,16 @@
         20
       ],
       "about": "The units of the Gaussian integers are 1, -1, i and -i.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The units of the Gaussian integers are 1, -1, i and -i."
+      "status": "exact",
+      "atoms": [
+        "ring.residues.gaussian-units"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.residues.gaussian-units.proof"
+        ]
+      }
     },
     {
       "ticket": 412,
@@ -1049,18 +1067,27 @@
         23,
         23
       ],
-      "about": "The zero divisors modulo n are the nonzero residues that share a factor with n, so every nonzero residue is a unit or a zero divisor.",
-      "status": "partial",
+      "about": "For n at least two, the zero divisors modulo n are the nonzero residues sharing a factor greater than one with n.",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.units-mod-n-form-a-group"
+        "ring.residues.annihilator",
+        "grp.foundations.units-mod-n-form-a-group",
+        "ring.residues.dichotomy"
       ],
-      "gap": "The unit half is held. The zero divisors are missing.",
       "print": {
-        "fault": "reported",
-        "note": "For n=1 the only class is both 0 and a unit, so the union with {0} is not disjoint. The proof also needs the residue to be nonzero: for r=0 and n prime there is no common factor strictly below n."
+        "fault": "edge-case",
+        "note": "For n=1 the only class is both 0 and a unit, so the union with {0} is not disjoint. The proof also needs the residue to be nonzero: for r=0 and n prime there is no common factor strictly below n.",
+        "corrected": [
+          "ring.residues.annihilator",
+          "ring.residues.annihilator.proof"
+        ],
+        "where": "claim"
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.residues.annihilator.proof"
+        ]
       }
     },
     {
@@ -1088,16 +1115,25 @@
         23,
         24
       ],
-      "about": "In a finite commutative ring every nonzero element is either a unit or a zero divisor, never both.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In a finite commutative ring every nonzero element is either a unit or a zero divisor, never both.",
+      "about": "In a nonzero finite commutative ring each nonzero element is exactly one of a unit and a zero divisor.",
+      "status": "exact",
+      "atoms": [
+        "ring.residues.dichotomy"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The zero ring is said to be clear, but there 0 is a unit, so the unit group and {0} are equal and the union is not disjoint. Assume the ring is nonzero. The proof also omits that the products with r are distinct, which is what forces one of them to be 1."
+        "fault": "edge-case",
+        "note": "The zero ring is said to be clear, but there 0 is a unit, so the unit group and {0} are equal and the union is not disjoint. Assume the ring is nonzero. The proof also omits that the products with r are distinct, which is what forces one of them to be 1.",
+        "corrected": [
+          "ring.residues.dichotomy",
+          "ring.residues.dichotomy.proof"
+        ],
+        "where": "claim"
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.residues.dichotomy.proof"
+        ]
       }
     },
     {
@@ -1130,9 +1166,11 @@
         24
       ],
       "about": "The dichotomy fails for infinite rings.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The dichotomy fails for infinite rings."
+      "status": "exact",
+      "atoms": [
+        "ring.residues.false-unrestricted",
+        "ring.residues.false-unrestricted.witness"
+      ]
     },
     {
       "ticket": 415,
@@ -1274,14 +1312,16 @@
         25
       ],
       "about": "A finite integral domain is a field.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.residues.finite-domain",
+        "ring.residues.finite-domain.comparison",
         "grp.foundations.finite-cancellative-monoid"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.foundations.finite-cancellative-monoid"
+          "ring.residues.finite-domain.proof"
         ]
       }
     },
@@ -1293,18 +1333,28 @@
         25,
         25
       ],
-      "about": "The residues modulo n form a field exactly when there are no zero divisors, that is when n is prime.",
-      "status": "partial",
+      "about": "For n at least two the residue ring is a field exactly when it has no zero divisors, equivalently when n is prime.",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.units-mod-n-form-a-group"
+        "ring.residues.field-test",
+        "ring.residues.annihilator",
+        "ring.residues.prime-field"
       ],
-      "gap": "The criterion for units is held. The conclusion for fields is missing.",
       "print": {
-        "fault": "reported",
-        "note": "The argument fails for n=1: there are no zero divisors and the list 1 to n-1 is empty, but the ring is not a field and 1 is not prime. Treat n=1 apart or assume n at least 2."
+        "fault": "edge-case",
+        "note": "The argument fails for n=1: there are no zero divisors and the list 1 to n-1 is empty, but the ring is not a field and 1 is not prime. Treat n=1 apart or assume n at least 2.",
+        "corrected": [
+          "ring.residues.field-test",
+          "ring.residues.field-test.proof"
+        ],
+        "where": "proof"
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.residues.field-test.proof",
+          "ring.residues.prime-field.proof"
+        ]
       }
     },
     {
@@ -1316,15 +1366,18 @@
         25
       ],
       "about": "The residues modulo n form a field exactly when n is prime.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.units-mod-n-form-a-group",
+        "ring.residues.prime-field",
         "grp.foundations.units-mod-prime-cyclic"
       ],
-      "gap": "No atom states the equivalence.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.residues.prime-field.proof"
+        ]
+      },
+      "note": "The argument precedes the numbered statement, in the discussion of the field test."
     },
     {
       "ticket": 415,
@@ -1389,14 +1442,19 @@
         26
       ],
       "about": "A subset is a subring when it contains 1 and is closed under differences and products.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "ring.seq.roman"
+        "ring.maps.subring-test",
+        "ring.maps.subring-test.proof"
       ],
-      "gap": "The test is quoted inside the definition, not proved as a statement.",
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.maps.subring-test.proof"
+        ],
+        "note": "The text explains inheritance before the statement. The atom supplies the two implications."
+      },
+      "note": "The equivalence also proves necessity."
     },
     {
       "ticket": 417,
@@ -1407,13 +1465,11 @@
         26
       ],
       "about": "The 2 by 2 real matrices with only a top left entry form a ring with its own identity, so not a subring.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.seq.shared.witness",
-        "ring.seq.axis",
-        "grp.foundations.false-group-needs-ambient-identity"
-      ],
-      "gap": "We hold the same point in a product of two fields."
+        "ring.maps.corner",
+        "ring.maps.corner.proof"
+      ]
     },
     {
       "ticket": 417,
@@ -1424,11 +1480,11 @@
         27
       ],
       "about": "The subrings of a ring form a complete lattice with intersection as meet.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.order.intersection-structure"
-      ],
-      "gap": "The general theorem is held. That intersections of subrings are subrings is missing."
+        "ring.maps.subring-lattice",
+        "ring.maps.subring-lattice.proof"
+      ]
     },
     {
       "ticket": 417,
@@ -1439,11 +1495,13 @@
         27
       ],
       "about": "The subring generated by a set is the intersection of the subrings containing it.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "grp.order.intersection-structure"
+        "ring.maps.generated-subring",
+        "ring.maps.generated-subring-least",
+        "ring.maps.generated-subring-least.proof"
       ],
-      "gap": "Held for a general intersection-closed family only."
+      "note": "The intersection definition includes the empty generating set."
     },
     {
       "ticket": 417,
@@ -1459,8 +1517,11 @@
         "grp.free.words-over-an-alphabet"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The definition of a proper subword compares it with an undefined symbol omega. The comparison is with the word itself."
+        "fault": "misprint",
+        "note": "The definition of a proper subword compares it with an undefined symbol omega. The comparison is with the word itself.",
+        "corrected": [
+          "grp.free.words-over-an-alphabet"
+        ]
       }
     },
     {
@@ -1472,9 +1533,10 @@
         27
       ],
       "about": "Integer combinations of words in a subset of a ring, where the empty word stands for 1 and letters need not commute.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Integer combinations of words in a subset of a ring, where the empty word stands for 1 and letters need not commute."
+      "status": "exact",
+      "atoms": [
+        "ring.maps.word-values"
+      ]
     },
     {
       "ticket": 417,
@@ -1485,11 +1547,19 @@
         27
       ],
       "about": "The subring generated by a nonempty set consists of the integer combinations of words in it.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The subring generated by a nonempty set consists of the integer combinations of words in it.",
+      "status": "stronger",
+      "atoms": [
+        "ring.maps.generated-values",
+        "ring.maps.generated-values.proof",
+        "ring.maps.empty-generators",
+        "ring.maps.empty-generators.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.maps.generated-values.proof"
+        ],
+        "note": "The generation argument precedes the printed statement. It also works for the empty alphabet."
       }
     },
     {
@@ -1685,12 +1755,17 @@
         30
       ],
       "about": "A divisor determines the quotient of two integers.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A divisor determines the quotient of two integers.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.quotient",
+        "ring.divisibility.quotient.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "From b=xa the quotient is printed as a/b. It is b/a. Uniqueness also needs a nonzero, since 0=x0 for every x."
+        "fault": "misprint",
+        "note": "From b=xa the quotient is printed as a/b. It is b/a. Uniqueness also needs a nonzero, since 0=x0 for every x.",
+        "corrected": [
+          "ring.divisibility.quotient"
+        ]
       }
     },
     {
@@ -1705,7 +1780,8 @@
       "status": "exact",
       "atoms": [
         "grp.order.eg-preorders-on-groups"
-      ]
+      ],
+      "note": "Compare the failure of antisymmetry in grp.order.false-divisibility-on-integers."
     },
     {
       "ticket": 418,
@@ -1716,13 +1792,17 @@
         30
       ],
       "about": "For an integer above 1, irreducible and prime are equivalent.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "ring.content.ufd"
+        "ring.divisibility.positive-factors",
+        "ring.divisibility.positive-factors.proof"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The printed irreducibility condition fails over all integers, because a=(-1)(-a). The factors must be positive, or the condition must allow unit factors."
+        "fault": "incomplete",
+        "note": "The printed irreducibility condition fails over all integers, because a=(-1)(-a). The factors must be positive, or the condition must allow unit factors.",
+        "corrected": [
+          "ring.divisibility.positive-factors"
+        ]
       }
     },
     {
@@ -1733,13 +1813,20 @@
         30,
         30
       ],
-      "about": "For integers a and b, d goes to ab/d and back gives a bijection from common divisors to the common multiples that divide ab.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For integers a and b, d goes to ab/d and back gives a bijection from common divisors to the common multiples that divide ab.",
+      "about": "For nonzero integers a and b, pairing d with ab/d exchanges common divisors and common multiples dividing ab.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.duality",
+        "ring.divisibility.duality.proof",
+        "ring.divisibility.six-fifteen"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False when a or b is 0. With a=0 and b=6 every nonzero common divisor goes to 0. Both integers must be nonzero, and then d is nonzero. For positive divisors and multiples the maps are inverse bijections."
+        "fault": "false",
+        "note": "For 0 and 6 the common divisors 1 and 2 have the same image 0. For nonzero inputs use signed divisors. With positive divisors and multiples use the absolute product.",
+        "corrected": [
+          "ring.divisibility.duality",
+          "ring.divisibility.false-zero.witness"
+        ]
       }
     },
     {
@@ -1754,7 +1841,15 @@
       "status": "exact",
       "atoms": [
         "grp.foundations.lattice-of-z"
-      ]
+      ],
+      "note": "Pass to absolute values. Use gcd(0,0)=0 and lcm(a,0)=0.",
+      "print": {
+        "fault": "edge-case",
+        "note": "For (0,0) every positive integer is a common divisor and there is no greatest one. The gcd convention assigns 0.",
+        "corrected": [
+          "grp.foundations.lattice-of-z"
+        ]
+      }
     },
     {
       "ticket": 419,
@@ -2011,12 +2106,24 @@
         35
       ],
       "about": "In any ring nr=(n1)r, so nR=0 exactly when n1=0; multiples in polynomial, matrix and residue rings.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In any ring nr=(n1)r, so nR=0 exactly when n1=0; multiples in polynomial, matrix and residue rings.",
+      "status": "exact",
+      "atoms": [
+        "ring.characteristic.multiples",
+        "ring.characteristic.calculations"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The 3 by 3 matrix in the illustration is said to lie in the ring of 2 by 2 matrices. It lies in the ring of 3 by 3 matrices."
+        "fault": "misprint",
+        "note": "The 3 by 3 matrix in the illustration is said to lie in the ring of 2 by 2 matrices. It lies in the ring of 3 by 3 matrices.",
+        "corrected": [
+          "ring.characteristic.calculations"
+        ],
+        "where": "claim"
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.characteristic.multiples.proof"
+        ]
       }
     },
     {
@@ -2028,12 +2135,12 @@
         35
       ],
       "about": "The characteristic of a ring: the least positive c with c1=0, or 0 if there is none.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "fld.finite.quoted-characteristic",
-        "fld.cubic.depress"
-      ],
-      "gap": "The word is used for fields. It is not defined for rings."
+        "ring.characteristic",
+        "ring.characteristic.unique",
+        "ring.characteristic.unique.proof"
+      ]
     },
     {
       "ticket": 421,
@@ -2044,9 +2151,16 @@
         35
       ],
       "about": "The characteristic is n for the residues modulo n and 0 for the integers.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The characteristic is n for the residues modulo n and 0 for the integers."
+      "status": "exact",
+      "atoms": [
+        "ring.characteristic.values"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.characteristic.values.proof"
+        ]
+      }
     },
     {
       "ticket": 421,
@@ -2057,18 +2171,23 @@
         35
       ],
       "about": "In a ring of characteristic c, n1=0 exactly when c divides n.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.characteristic.divisibility",
         "grp.foundations.exponent-divisibility-criterion"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The proof divides by c, so it covers only positive c. For c=0 the claim is the definition: n1=0 only for n=0."
+        "fault": "incomplete",
+        "note": "The proof divides by c, so it covers only positive c. For c=0 the claim is the definition: n1=0 only for n=0.",
+        "corrected": [
+          "ring.characteristic.divisibility.proof"
+        ],
+        "where": "proof"
       },
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.foundations.exponent-divisibility-criterion"
+          "ring.characteristic.divisibility.proof"
         ]
       }
     },
@@ -2287,11 +2406,15 @@
         36
       ],
       "about": "A finite ring has positive characteristic.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A finite ring has positive characteristic.",
+      "status": "exact",
+      "atoms": [
+        "ring.characteristic.finite"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.characteristic.finite.proof"
+        ]
       }
     },
     {
@@ -2303,15 +2426,23 @@
         36
       ],
       "about": "The characteristic of an integral domain is 0 or a prime.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The characteristic of an integral domain is 0 or a prime.",
+      "status": "exact",
+      "atoms": [
+        "ring.characteristic.domain"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The proof passes from not prime to a product of two factors above 1, which skips n=1. That case is excluded because the ring is nonzero."
+        "fault": "incomplete",
+        "note": "The proof passes from not prime to a product of two factors above 1, which skips n=1. That case is excluded because the ring is nonzero.",
+        "corrected": [
+          "ring.characteristic.domain.proof"
+        ],
+        "where": "proof"
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.characteristic.domain.proof"
+        ]
       }
     },
     {
@@ -2423,16 +2554,21 @@
         37
       ],
       "about": "An element that is neither a unit nor a zero divisor.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An element that is neither a unit nor a zero divisor.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.residues.outside",
+        "x.ring.residues.outside.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           37,
           37
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.residues.outside.solution"
+        ]
       }
     },
     {
@@ -2448,12 +2584,9 @@
       "atoms": [
         "x.ring.seq.book",
         "ring.seq.sparse-identity",
-        "ring.seq.printed"
+        "ring.seq.printed",
+        "x.ring.seq.book.solution"
       ],
-      "print": {
-        "fault": "reported",
-        "note": "The set is described in the question as a subring. It has no identity, so it is not one in the sense of the book; the printed answer says so."
-      },
       "task": "set",
       "answer": {
         "pdf": [
@@ -2462,12 +2595,11 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.seq.book",
-          "ring.seq.sparse-identity",
-          "ring.seq.printed"
+          "x.ring.seq.book.solution"
         ]
       },
-      "record": "R.x1.8"
+      "record": "R.x1.8",
+      "note": "Read the wording about finite support as a proposed classification to test. The answer rejects it under the shared-identity convention."
     },
     {
       "ticket": 417,
@@ -2481,7 +2613,8 @@
       "status": "exact",
       "atoms": [
         "x.ring.seq.book",
-        "ring.seq.fades-identity"
+        "ring.seq.fades-identity",
+        "x.ring.seq.book.solution"
       ],
       "task": "set",
       "answer": {
@@ -2491,8 +2624,7 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.seq.book",
-          "ring.seq.fades-identity"
+          "x.ring.seq.book.solution"
         ]
       },
       "record": "R.x1.8"
@@ -2510,7 +2642,8 @@
       "atoms": [
         "x.ring.seq.book",
         "ring.seq.limited-closure",
-        "ring.seq.limited-identity"
+        "ring.seq.limited-identity",
+        "x.ring.seq.book.solution"
       ],
       "task": "set",
       "answer": {
@@ -2520,9 +2653,7 @@
         ],
         "compare": "same",
         "atoms": [
-          "x.ring.seq.book",
-          "ring.seq.limited-closure",
-          "ring.seq.limited-identity"
+          "x.ring.seq.book.solution"
         ]
       },
       "record": "R.x1.8"
@@ -2890,10 +3021,13 @@
         41
       ],
       "about": "For a subring S of a commutative ring and an element a, S[a] is the set of polynomials in a over S; different polynomials can give one element.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For a subring S of a commutative ring and an element a, S[a] is the set of polynomials in a over S; different polynomials can give one element.",
-      "task": "none"
+      "status": "stronger",
+      "atoms": [
+        "x.ring.maps.adjoining",
+        "x.ring.maps.adjoining.solution"
+      ],
+      "task": "set",
+      "note": "The printed prompt takes a outside S. The equality holds for all a and the example uses a genuinely outside S."
     },
     {
       "ticket": 410,
@@ -3001,16 +3135,21 @@
         41
       ],
       "about": "The only subring of the integers is the whole ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The only subring of the integers is the whole ring.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.maps.integer-subrings",
+        "x.ring.maps.integer-subrings.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           41,
           41
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.maps.integer-subrings.solution"
+        ]
       }
     },
     {
@@ -3022,13 +3161,16 @@
         41
       ],
       "about": "In a commutative ring of prime characteristic p, taking a power with exponent a power of p is additive.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "fld.finite.quoted-frobenius",
-        "tech.expand-one-plus-nilpotent-binomially"
+        "x.ring.characteristic.powers",
+        "x.ring.characteristic.powers.solution",
+        "ring.characteristic.additive-power",
+        "ring.characteristic.middle",
+        "ring.characteristic.prime-power",
+        "ring.characteristic.prime-power.proof"
       ],
-      "gap": "Quoted for finite fields and used for nilpotent elements. The statement for commutative rings is missing.",
-      "task": "none"
+      "task": "set"
     }
   ],
   "differences": {

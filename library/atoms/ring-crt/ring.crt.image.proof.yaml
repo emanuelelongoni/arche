@@ -1,0 +1,100 @@
+id: ring.crt.image.proof
+kind: proof
+cluster: ring-crt
+status: draft
+proves: ring.crt.image
+title: Compare the two remainders through a common solution
+gist: A common solution splits the difference of the remainders, and a splitting of the difference gives a common solution.
+body: |-
+  *The idea*
+
+  Suppose $x$ solves both conditions. To go from $s$ to $r$ we may pass through $x$. The part of the way between $s$ and $x$ lies in $J$, and the part between $x$ and $r$ lies in $I$. So $r-s$ is a sum of an element of $I$ and an element of $J$. The same picture read backwards finds $x$: start at $r$, and take away the part that lies in $I$.
+
+  *The argument*
+
+  *Step 1.* If some $x$ satisfies both conditions, then $r-s\in I+J$. Insert $x$ between $r$ and $s$:
+  $$r-s=-(x-r)+(x-s).$$
+  The first term lies in $I$, since $I$ contains the negative of each of its elements, and the second lies in $J$. By [[ring.ideals.binary-sum]] their sum is an element of $I+J$.
+
+  *Step 2.* If $r-s=i+j$ with $i\in I$ and $j\in J$, then $r-i=s+j$, and this element satisfies both conditions. The equality is the equation $r-s=i+j$ with $s$ and $i$ moved to the other sides. Call the common value $x$. The expression $x=r-i$ gives $x-r=-i\in I$, and the expression $x=s+j$ gives $x-s=j\in J$. By [[ring.ideals.binary-sum]] every element of $I+J$ has the form $i+j$, so a solution exists whenever $r-s\in I+J$. With step 1 this proves (a).
+
+  *Step 3.* If $x_0$ is a solution, then $x$ is a solution exactly when $x-x_0\in I\cap J$. Compare the conditions on $x$ with those on $x_0$:
+  $$x-r=(x-x_0)+(x_0-r),\qquad x-s=(x-x_0)+(x_0-s).$$
+  In the first equation $x_0-r$ lies in $I$, so $x-r$ lies in $I$ exactly when $x-x_0$ does. In the second $x_0-s$ lies in $J$, so $x-s$ lies in $J$ exactly when $x-x_0$ does. Both conditions hold exactly when $x-x_0$ lies in both ideals. This proves (b).
+
+  *Step 4.* A pair $(r+I,\ s+J)$ lies in $\varphi(R)$ exactly when $r-s\in I+J$. The equation $\varphi(x)=(r+I,\ s+J)$ says that $x+I=r+I$ and $x+J=s+J$. Two classes are equal exactly when the difference of their representatives lies in the ideal, by [[ring.forced.classeslaw]]. So the equation says that $x-r\in I$ and $x-s\in J$, and (a) tells us when such an $x$ exists. Every element of $R/I\times R/J$ has the form $(r+I,\ s+J)$, so this describes the whole image and proves (c). $\blacksquare$
+
+  *Remarks*
+
+  The sum and the intersection answer different questions. The sum $I+J$ decides whether a solution exists, and the intersection $I\cap J$ measures how many there are.
+
+  The condition $r-s\in I+J$ does not depend on the representatives chosen for the two classes. Changing $r$ by an element of $I$ and $s$ by an element of $J$ changes $r-s$ by an element of $I+J$.
+
+  Steps 1 to 3 only add and subtract. No element is multiplied, so (a) and (b) hold for any two subgroups of an abelian group. Multiplication enters only because (c) speaks of quotient rings.
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.binary-sum
+  capability: apply
+  reason: Recognise the sum of two terms as an element of I + J in step 1, and split an element of I + J into two terms in step 2.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Use that each ideal is closed under sums and negatives in steps 1 to 3.
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Turn the two equalities of classes in step 4 into memberships of x − r in I and x − s in J.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+  reason: They separate the roles of the sum and the intersection and show that the first two parts are about addition alone.
+steps:
+- id: necessary
+  title: Insert the solution between the remainders
+  output: If some $x$ satisfies both conditions, then $r-s\in I+J$.
+- id: construct
+  title: Read a solution from the splitting
+  output: If $r-s=i+j$ with $i\in I$ and $j\in J$, then $r-i=s+j$, and this element satisfies both conditions.
+- id: all-solutions
+  title: Compare two solutions
+  output: If $x_0$ is a solution, then $x$ is a solution exactly when $x-x_0\in I\cap J$.
+- id: image
+  title: Translate to classes
+  output: A pair $(r+I,\ s+J)$ lies in $\varphi(R)$ exactly when $r-s\in I+J$.
+  after:
+  - necessary
+  - construct
+hypotheses:
+- hypothesis: $I$ and $J$ are closed under addition and negatives.
+  used_in:
+  - necessary
+  - construct
+  - all-solutions
+  - image
+- hypothesis: $I$ and $J$ absorb multiplication on both sides.
+  used_in:
+  - image
+  note: It is needed only for $R/I$ and $R/J$ to be rings. The conditions on $x$ do not involve multiplication.
+- hypothesis: $R$ has an identity.
+  used_in: []
+  note: This is the convention for rings here. The argument never uses the element $1$.
+techniques:
+- atom: tech.fibres-are-cosets
+  citation: Step 3 finds all solutions as the translate by one solution of I ∩ J, the kernel of φ.
+  span:
+  - all-solutions
+lean:
+  path: lean/Arche/Lessons/Rings/SeveralRemaindersImage.lean
+  declaration: Arche.Rings.SeveralRemaindersImage.image
+  scope: >-
+    Parts (a) to (c) for arbitrary rings with identity and two-sided
+    ideals. Insert the common solution in the difference, construct
+    r − i = s + j from any splitting, compare solutions by subtraction,
+    and translate equality of quotient classes into ideal membership.
+    Proves both the pointwise criterion and the full image equality.
+    No Chinese remainder theorem is invoked.

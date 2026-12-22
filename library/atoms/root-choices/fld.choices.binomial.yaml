@@ -2,8 +2,11 @@ id: fld.choices.binomial
 kind: statement
 cluster: root-choices
 status: draft
-body: For a prime p and an element c of a field K that is not a pth power in K, Xᵖ − c is irreducible.
+body: |-
+  For a prime p and an element c of a field K that is not a pth power in K, Xᵖ − c is irreducible.
   A monic irreducible polynomial vanishing at a is its minimal polynomial.
+
+  In the first assertion $p$ is a positive prime integer [[ring.content.criteria]] and there is no $b\in K$ with $b^p=c$. In the second, the monic polynomial has coefficients in the field $K$ [[ring.witt.field]], its leading coefficient is $1$, and $a$ lies in an extension of $K$. Irreducibility and the minimal polynomial are taken over $K$ [[fld.choices.generator]]. These are two quoted facts. In combination they identify the minimal polynomial of any root of the indicated binomial.
 source:
   path: library/sources/F.p065-068.choices.json
   part: binomial
@@ -13,7 +16,20 @@ requires:
 - atom: fld.choices.generator
   capability: read
   reason: Read the monic polynomial of least degree.
+- atom: ring.content.criteria
+  capability: read
+  reason: Read the prime exponent as an integer greater than one.
+- atom: ring.witt.field
+  capability: read
+  reason: Interpret powers and monic polynomials over the coefficient field.
 annotations:
   quoted:
-  - irreducible_X_pow_sub_C_of_prime and minpoly.eq_of_irreducible_of_monic. Only exponents two
-    and three are used.
+  - irreducible_X_pow_sub_C_of_prime and minpoly.eq_of_irreducible_of_monic. Only exponents two and three are
+    used.
+title: Prime exponents and the minimal polynomial test
+gist: A binomial with prime exponent is irreducible over a field when its constant parameter has no root of
+  that order.
+relations:
+- relation: contrasts-with
+  target: ring.reduction.binomial-prime
+  reason: There the prime is the coefficient and the exponent need not be prime.

@@ -2,8 +2,10 @@ id: fld.cube.cyclotomic
 kind: explanation
 cluster: cube-routes
 status: draft
-body: Quote the cyclotomic theorem over ℚ at three. The minimal polynomial of a primitive cube root
-  is the third cyclotomic polynomial, of degree φ(3) = 2.
+body: |-
+  Quote the cyclotomic theorem over ℚ at three. The minimal polynomial of a primitive cube root is the third cyclotomic polynomial, of degree φ(3) = 2.
+
+  Indeed, for a primitive cube root $\zeta$ [[fld.cube.unity]], the definition [[ring.witt.cyclotomic]] and [[ring.witt.prime]] give $\Phi_3(\zeta)=0$ and $\Phi_3(X)=1+X+X^2$. The sum is irreducible over the integers by [[ring.reduction.prime-sum]]. Since its leading coefficient is $1$, it is primitive. The quoted comparison [[ring.content.transfer]] gives irreducibility over the rationals. Thus the monic minimal polynomial test [[fld.choices.binomial]] identifies the polynomial in [[fld.choices.generator]]. The count $\varphi(3)$ is the number of positive integers at most $3$ coprime to $3$, namely $1$ and $2$.
 source:
   path: library/sources/F.p147-150.cube.json
   part: cyclotomic
@@ -14,16 +16,32 @@ requires:
 - atom: fld.choices.generator
   capability: read
   reason: Identify the monic minimal polynomial.
+- atom: ring.witt.cyclotomic
+  capability: read
+  reason: See that the primitive cube root occurs in the product.
+- atom: ring.witt.prime
+  capability: apply
+  reason: Write the polynomial of index three explicitly.
+- atom: ring.reduction.prime-sum
+  capability: apply
+  reason: Establish the integer irreducibility of the three-term sum.
+- atom: ring.content.transfer
+  capability: apply
+  reason: Transfer the primitive quadratic to the rationals.
+- atom: fld.choices.binomial
+  capability: apply
+  reason: Apply the monic irreducible test at the chosen root.
 annotations:
   quoted:
-  - IsPrimitiveRoot.minpoly_eq_cyclotomic_of_irreducible, Polynomial.cyclotomic.irreducible_rat
-    and Polynomial.natDegree_cyclotomic.
+  - IsPrimitiveRoot.minpoly_eq_cyclotomic_of_irreducible, Polynomial.cyclotomic.irreducible_rat and Polynomial.natDegree_cyclotomic.
 relations:
 - relation: contrasts-with
   target: fld.fixing.cyclotomic
-  reason: M044 needs the eighth cyclotomic field with its full action. Here only degree two at exponent
-    three is required.
+  reason: M044 needs the eighth cyclotomic field with its full action. Here only degree two at exponent three
+    is required.
 references:
 - F.cube.minimum
 - F.cube.rational
 - arche.cube.moves.answer
+title: The minimal polynomial of a primitive cube root
+gist: A primitive cube root has minimal polynomial $X^2+X+1$ over the rationals.

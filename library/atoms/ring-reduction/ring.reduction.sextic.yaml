@@ -1,0 +1,21 @@
+id: ring.reduction.sextic
+kind: statement
+cluster: ring-reduction
+status: draft
+title: An integer sextic at the prime five
+gist: The polynomial $X^6+10X^2+15X+5$ is irreducible over the integers.
+body: |-
+  In $\mathbb Z[X]$ [[ring.content.polynomials]], the polynomial
+  $$X^6+10X^2+15X+5$$
+  is irreducible [[ring.content.criteria]].
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read the absent coefficients in the integer polynomial.
+- atom: ring.content.criteria
+  capability: read
+  reason: Test factorisations over the integers.

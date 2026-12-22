@@ -1,0 +1,25 @@
+id: ring.reduction.monomial-product
+kind: statement
+cluster: ring-reduction
+status: draft
+title: Factors of a single term over a domain
+gist: A nonzero monomial over an integral domain has only monomial factors.
+body: |-
+  Let $D$ be an integral domain [[ring.forced.domain]], $c\in D$ nonzero and $n\ge0$ an integer. In the formal polynomial ring [[ring.content.polynomials]], if $gh=cX^n$ then
+  $$g=aX^i,\qquad h=bX^j,\qquad i+j=n$$
+  for nonzero $a,b\in D$ and nonnegative integers $i,j$.
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Require nonzero products of coefficient pairs.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read a monomial as one nonzero coefficient at a single exponent.
+relations:
+- relation: illuminates
+  target: ring.reduction.eisenstein.proof
+  reason: This isolates the comparison of the two ends of the product after reduction.

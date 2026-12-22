@@ -1,0 +1,24 @@
+id: ring.reduction.two-variable
+kind: statement
+cluster: ring-reduction
+status: draft
+title: A real polynomial in two variables at the prime $Y^2+3$
+gist: The polynomial $5X^8+4(Y^2+3)X^5-7(Y^2+3)$ is irreducible in $\mathbb R[X,Y]$.
+body: |-
+  In $\mathbb R[X,Y]=(\mathbb R[Y])[X]$, viewed as a polynomial ring [[ring.content.polynomials]] in $X$ over a domain [[ring.content.domain]], the polynomial
+  $$5X^8+4Y^2X^5+12X^5-7Y^2-21$$
+  is irreducible [[ring.content.criteria]].
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Collect the coefficients of powers of the outer variable.
+- atom: ring.content.domain
+  capability: read
+  reason: Use real polynomials as an integral domain.
+- atom: ring.content.criteria
+  capability: read
+  reason: Test factorisations with real polynomial coefficients.

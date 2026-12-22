@@ -4,6 +4,8 @@ kind: statement
 status: draft
 body: |-
   For prime p the polynomial Φₚ(X) is 1 + X + ⋯ + X^(p−1).
+
+  Here $p$ is a positive prime integer [[ring.content.criteria]], and $\Phi_p$ is the product over the primitive complex roots of unity [[ring.witt.cyclotomic]].
 source:
   path: library/sources/A.p468-471.cyclotomic.json
   part: prime
@@ -13,3 +15,13 @@ requires:
 - atom: ring.witt.cyclotomic
   capability: read
   reason: Interpret Φₙ as the product indexed by primitive roots.
+- atom: ring.content.criteria
+  capability: read
+  reason: Restrict the index to positive integer primes.
+title: The cyclotomic polynomial at a prime index
+gist: At prime index $p$, the coefficients of the cyclotomic polynomial are all $1$ from exponent zero through
+  $p-1$.
+relations:
+- relation: illuminates
+  target: ring.reduction.prime-sum
+  reason: The same geometric sum is irreducible over the integers.

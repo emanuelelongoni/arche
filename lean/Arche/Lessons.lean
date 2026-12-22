@@ -382,3 +382,7 @@ import Arche.Lessons.Rings.IdealLattice
 import Arche.Lessons.Rings.MaximalIdeals
 import Arche.Lessons.Rings.PrincipalExamples
 import Arche.Lessons.Rings.LocalCriteria
+import Arche.Lessons.Rings.EisensteinElements
+import Arche.Lessons.Rings.EisensteinExamples
+import Arche.Lessons.Rings.PrimeSum
+import Arche.Lessons.Rings.PrimeSquare

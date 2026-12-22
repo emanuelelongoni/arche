@@ -1,0 +1,62 @@
+id: ring.reduction.monomial-product.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Compare the lowest and highest surviving exponents
+gist: The width of a product is the sum of the widths of its factors.
+body: |-
+  *The idea*
+
+  A middle coefficient may vanish by cancellation. At either end of the product only one pair of terms can contribute, so the distance between the ends records how far each factor stretches.
+
+  *The argument*
+
+  *Step 1.* The lowest and highest exponents in the product are the sums of the corresponding exponents. Neither factor is zero, since their product has coefficient $c\ne0$. Let $r,i$ be the smallest and largest indices with nonzero coefficients in $g$, and $s,j$ the corresponding indices in $h$. In the product rule [[ring.content.polynomials]], the only possible nonzero contribution at $r+s$ is $g_rh_s$, since a different pair would use an index below $r$ or below $s$. At $i+j$ only $g_ih_j$ can contribute for the same reason with the inequalities reversed. Both products are nonzero by [[ring.forced.domain]], and nothing occurs outside these extremes.
+
+  *Step 2.* Both factors have exactly one term. The sole exponent $n$ gives $r+s=n=i+j$, hence
+  $$(i-r)+(j-s)=0.$$
+  Both differences are nonnegative, so each vanishes. Taking $a=g_i$ and $b=h_j$ gives the asserted monomials with $i+j=n$. $\blacksquare$
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Isolate the two unique contributing pairs.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Keep each extremal product nonzero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: ends
+  title: Locate the two ends
+  output: The lowest and highest exponents in the product are the sums of the corresponding exponents.
+- id: width
+  title: Use the single exponent
+  output: Both factors have exactly one term.
+  after:
+  - ends
+hypotheses:
+- hypothesis: The coefficients lie in an integral domain.
+  used_in:
+  - ends
+- hypothesis: The product is a single nonzero term of exponent $n$.
+  used_in:
+  - ends
+  - width
+lean:
+  path: lean/Arche/Lessons/Rings/EisensteinElements.lean
+  declaration: Arche.EisensteinElements.monomialProduct
+  scope: Uses the existing single_terms calculation, whose lowest_coeff and highest_coeff isolate the two extremal
+    pairs.
+proves: ring.reduction.monomial-product
+techniques:
+- atom: tech.choose-an-extremal-object
+  span:
+  - ends
+  citation: Take both ends of each nonempty coefficient support.

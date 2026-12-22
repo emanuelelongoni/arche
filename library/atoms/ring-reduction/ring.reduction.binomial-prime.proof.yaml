@@ -1,0 +1,62 @@
+id: ring.reduction.binomial-prime.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Use the prime itself as the constant up to sign
+gist: The single nonzero lower coefficient is divisible by the prime exactly once.
+body: |-
+  *The idea*
+
+  The coefficient $1$ at the top removes every possible common nonunit. At the other end, divisibility by the square would force the prime to have an inverse.
+
+  *The argument*
+
+  *Step 1.* $p^2\nmid -p$. Otherwise $p=p^2u$ for some $u\in R$, after changing a sign. Cancelling $p\ne0$ in the domain [[ring.forced.domain]] gives $1=pu$, impossible for a prime [[ring.content.criteria]].
+
+  *Step 2.* $X^n-p$ is irreducible of degree $n$. Since $n\ge1$ the constant and leading terms are separate. The coefficient $1$ excludes a common nonunit and is not divisible by $p$. Every intervening coefficient is zero, so $p$ divides it as well as $-p$. Thus [[ring.reduction.element]] applies, even for $n=1$ when there are no intervening coefficients. Taking each positive $n$ gives every requested degree. $\blacksquare$
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Cancel a nonzero prime in the putative square divisibility.
+- atom: ring.content.criteria
+  capability: apply
+  reason: A prime cannot have the inverse obtained by cancellation.
+- atom: ring.reduction.element
+  capability: apply
+  reason: Use the leading unit and the exact single occurrence of the prime.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: ends
+  title: Test the constant term
+  output: $p^2\nmid -p$.
+- id: apply
+  title: Cover every exponent
+  output: $X^n-p$ is irreducible of degree $n$.
+  after:
+  - ends
+hypotheses:
+- hypothesis: The coefficient ring is an integral domain.
+  used_in:
+  - ends
+  - apply
+- hypothesis: The chosen element is a nonzero prime.
+  used_in:
+  - ends
+  - apply
+- hypothesis: The exponent is positive.
+  used_in:
+  - apply
+lean:
+  path: lean/Arche/Lessons/Rings/EisensteinElements.lean
+  declaration: Arche.EisensteinElements.binomial
+  scope: Every positive n. Proves the degree equality, cancels the prime in noSquare and applies the prime
+    element criterion.
+proves: ring.reduction.binomial-prime

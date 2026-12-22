@@ -1,0 +1,67 @@
+id: x.ring.reduction.prime-sum.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Bring the shifted test back to the original variable
+gist: The prime geometric sum is irreducible for every prime index.
+body: |-
+  *The answer*
+
+  The sum is irreducible over the integers for every prime $p$. Translation lets the value $p$ at $1$ serve as the constant term.
+
+  *The argument*
+
+  *Step 1.* The shifted sum is Eisenstein at $p$. For the displayed sum $S_p$ one has
+  $$X S_p(X+1)=(1+X)^p-1.$$
+  The quoted binomial theorem gives coefficients $\binom pk$ for the shifted sum at exponents $k-1$ with $1\le k\le p$. The leading entry is $1$, all earlier ones are multiples of $p$ by [[ring.characteristic.middle]], and the constant is $p$. Thus [[ring.reduction.element]] gives irreducibility. For example $p=3$ gives $1+(X+1)+(X+1)^2=3+3X+X^2$.
+
+  *Step 2.* The original sum is irreducible. A product of nonunits would remain one after translation, because substituting $X-1$ recovers both factors and any inverse equations. This contradicts the shifted result. The sum has positive degree, so is not a unit by [[ring.content.polynomials]]. This is the conclusion of [[ring.reduction.prime-sum]]. $\blacksquare$
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic.middle
+  capability: apply
+  reason: Recognise the divisibilities after shifting.
+- atom: ring.reduction.element
+  capability: apply
+  reason: Test the translated polynomial.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Use positive degree to exclude invertibility.
+- atom: ring.reduction.prime-sum
+  capability: apply
+  reason: Apply the result to the original consecutive powers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: shift
+  title: Match the shifted sum
+  output: The shifted sum is Eisenstein at $p$.
+- id: return
+  title: Use the inverse substitution
+  output: The original sum is irreducible.
+  after:
+  - shift
+hypotheses:
+- hypothesis: The index is a positive prime integer.
+  used_in:
+  - shift
+  - return
+- hypothesis: The polynomial has the specified integer coefficients.
+  used_in:
+  - shift
+  - return
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeSum.lean
+  declaration: Arche.EisensteinElements.primeSum
+  scope: The shifted coefficient identity, irreducibility after translation and the return by inverse substitution.
+    The coefficient identity specialises to p equal to three.
+solves: x.ring.reduction.prime-sum
+annotations:
+  quoted:
+  - The binomial expansion of (1+X) to the pth power.

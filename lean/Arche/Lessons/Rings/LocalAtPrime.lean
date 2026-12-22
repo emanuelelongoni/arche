@@ -85,6 +85,8 @@ theorem localRing :
     (∀ x : fractions P F, ∀ a d : R, d ∉ P → (x:F) = j a / j d →
       (x ∈ numerators P F ↔ a ∈ P)) ∧
     (∀ x : fractions P F, x ∉ numerators P F → IsUnit x) ∧
+    (∀ a d : R, a ∉ P → d ∉ P → j d / j a ∈ fractions P F ∧
+      (j a / j d) * (j d / j a) = 1) ∧
     (numerators P F).IsMaximal ∧
     ∀ J : Ideal (fractions P F), J.IsMaximal → J = numerators P F := by
   have proper : numerators P F ≠ ⊤ := by
@@ -94,8 +96,11 @@ theorem localRing :
     intro x hx
     by_contra hn
     exact h (Ideal.eq_top_of_isUnit_mem J hx (invert P F x hn))
-  refine ⟨fun _ => Iff.rfl,test P F,invert P F,Ideal.isMaximal_def.mpr ⟨proper,?_⟩,
+  refine ⟨fun _ => Iff.rfl,test P F,invert P F,?_,Ideal.isMaximal_def.mpr ⟨proper,?_⟩,
     fun J h => h.eq_of_le proper (greatest J h.ne_top)⟩
+  · intro a d ha hd
+    refine ⟨⟨d,a,ha,rfl⟩,?_⟩
+    rw [div_mul_div_comm,mul_comm (j d), div_self (mul_ne_zero (nz P F ha) (nz P F hd))]
   exact fun J h => Classical.byContradiction fun hj => h.not_ge (greatest J hj)
 
 end Arche.Rings.LocalAtPrime

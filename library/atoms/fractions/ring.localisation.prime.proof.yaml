@@ -18,9 +18,9 @@ body: |-
 
   *Step 2.* Equal allowed fractions have their numerators in $P$ together. If $a/d=b/e$, [[ring.forced.pairs]] gives $ae=bd$. If $a\in P$, then $ae\in P$, so $bd\in P$ and [[ring.spec.prime]] forces $b\in P$ since $d\notin P$. Conversely $b\in P$ puts $ae$ in $P$ and $e\notin P$ forces $a\in P$. Thus any allowed name can be tested.
 
-  *Step 3.* The numerator condition defines a proper ideal $N$ of $R_P$. It includes $0/1$. For $a,b\in P$ the numerator $ae-db$ belongs to $P$. If only $a\in P$, the product numerator $ab$ is still in $P$ by [[ring.split.ideals]]. These are closure under subtraction and absorption by arbitrary fractions. The numerator test for $1/1$ gives $1/1\notin N$, proving properness.
+  *Step 3.* The numerator condition defines a proper ideal $N$ of $R_P$. It includes $0/1$. Consider $a/d,b/e$ with $d,e\notin P$. To check closure under subtraction we need the numerator of the difference to stay in $P$. For $a,b\in P$ the numerator $ae-db$ belongs to $P$. If only $a\in P$, the product numerator $ab$ is still in $P$ by [[ring.split.ideals]]. These are closure under subtraction and absorption by arbitrary fractions. The numerator test for $1/1$ gives $1/1\notin N$, proving properness.
 
-  *Step 4.* Each fraction outside $N$ is a unit of $R_P$. For such an $a/d$ we have $a\notin P$. Consequently $d/a$ is an allowed fraction and $(a/d)(d/a)=1$.
+  *Step 4.* Each fraction outside $N$ is a unit of $R_P$. For such an $a/d$ we have $a\notin P$. In particular $a\ne0$ since $0\in P$. Consequently $d/a$ is an allowed fraction and $(a/d)(d/a)=1$.
 
   *Step 5.* The ideal $N$ is the only maximal ideal. If an ideal $J$ contains $a/d\notin N$, absorption gives $1=(a/d)(d/a)\in J$. Then $x=x\cdot1\in J$ for every $x\in R_P$, so $J=R_P$. Every proper ideal is therefore contained in $N$. Since $N$ itself is proper, it cannot have a larger proper ideal, and any maximal ideal must equal it. $\blacksquare$
 source:
@@ -66,7 +66,6 @@ steps:
   output: Each fraction outside $N$ is a unit of $R_P$.
   after:
   - ring
-  - test
 - id: maximal
   title: Trap all proper ideals
   output: The ideal $N$ is the only maximal ideal.
@@ -78,6 +77,12 @@ hypotheses:
   used_in:
   - ring
   - test
+  - units
+- hypothesis: $P$ is an ideal.
+  used_in:
+  - ring
+  - test
+  - ideal
   - units
 - hypothesis: The ideal is prime.
   used_in:

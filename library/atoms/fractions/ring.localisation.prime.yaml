@@ -8,7 +8,7 @@ gist: Fractions with denominator outside a prime ideal form a subring with exact
 body: |-
   Let $R$ be an integral domain with fraction field $F$, and let $P$ be a prime ideal of $R$. Identify $R$ with its image in $F$. The **localisation at $P$** is
   $$R_P=\{a/d\in F:a,d\in R,\ d\notin P\}.$$
-  This is a subring of $F$. The condition $a\in P$ is independent of the chosen name with $d\notin P$. The elements satisfying it form the unique maximal ideal
+  This is a subring of $F$. In fact $M=R\setminus P$ contains $1$, omits $0$ and is closed under products by primality. By [[ring.localisation.domain]], two names give the same class in $M^{-1}R$ exactly when their cross products agree. This is also the equality test in $F$, so sending a class to its value $a/d$ identifies $M^{-1}R$ with $R_P$ under the same addition and multiplication formulas. The condition $a\in P$ is independent of the chosen name with $d\notin P$. The elements satisfying it form the unique maximal ideal
   $$N=\{a/d:d\notin P,\ a\in P\}$$
   of $R_P$. Every element outside $N$ is a unit. Here a maximal ideal is a proper ideal with no strictly larger proper ideal. A commutative ring having exactly one maximal ideal is called local.
 source:
@@ -28,3 +28,7 @@ requires:
 - atom: ring.split.ideals
   capability: read
   reason: Interpret ideal membership and absorption in the smaller ring.
+relations:
+- relation: illuminates
+  target: ring.localisation.domain
+  reason: Cross multiplication identifies the abstract localisation with a concrete subring of the fraction field.

@@ -55,7 +55,7 @@ def extreme : Submonoid ℤ where
     · exact Or.inl (zero_mul _)
     · rwa [one_mul]
 
-theorem counterexample :
+theorem counterexample : IsDomain ℤ ∧
     (∀ s : ℤ, s ∈ extreme ↔ s = 0 ∨ s = 1) ∧
     (∀ s ∈ extreme, ¬ zeroDivisor s) ∧
     Subsingleton (Localization extreme) ∧ ¬ Function.Injective (natural extreme) ∧
@@ -63,7 +63,7 @@ theorem counterexample :
     mk (0:ℤ) (1:extreme) = mk 1 (1:extreme) ∧ (0:ℤ)*1 ≠ 1*1 := by
   have hz : (0:ℤ) ∈ extreme := Or.inl rfl
   have hc := (collapse extreme).mpr hz
-  refine ⟨fun _ => Iff.rfl,?_,hc,fun inj => zero_ne_one (inj (hc.elim _ _)),?_,
+  refine ⟨inferInstance,fun _ => Iff.rfl,?_,hc,fun inj => zero_ne_one (inj (hc.elim _ _)),?_,
     hc.elim _ _,by decide⟩
   · rintro s _ ⟨hs,t,ht,hst⟩
     exact mul_ne_zero hs ht hst
@@ -76,7 +76,7 @@ theorem embeddingExercise : (
     (Function.Injective (natural M) ↔
       Subsingleton R ∨ ((0:R) ∉ M ∧ ∀ s ∈ M, ¬zeroDivisor s))) ∧
     ((∀ s ∈ extreme, ¬zeroDivisor s) ∧ ¬ Function.Injective (natural extreme)) :=
-  ⟨canonical M, counterexample.2.1, counterexample.2.2.2.1⟩
+  ⟨canonical M, counterexample.2.2.1, counterexample.2.2.2.2.1⟩
 
 variable [IsDomain R]
 
@@ -107,7 +107,7 @@ theorem domainExercise : (IsDomain (Localization M) ↔ (0:R) ∉ M) ∧
     ((0:R) ∉ M → ∀ a b : R, ∀ m n : M, mk a m = mk b n ↔ a*n = b*m) ∧
     (¬ IsDomain (Localization extreme) ∧
       mk (0:ℤ) (1:extreme) = mk 1 (1:extreme) ∧ (0:ℤ)*1 ≠ 1*1) := by
-  refine ⟨⟨?_,fun hz => (domain M hz).2⟩,simple M,counterexample.2.2.2.2⟩
+  refine ⟨⟨?_,fun hz => (domain M hz).2⟩,simple M,counterexample.2.2.2.2.2⟩
   intro h hz
   exact zero_ne_one (((collapse M).mpr hz).elim 0 (1:Localization M))
 

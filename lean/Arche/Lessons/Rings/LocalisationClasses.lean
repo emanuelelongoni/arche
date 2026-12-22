@@ -88,7 +88,7 @@ theorem arithmetic (M : Submonoid R) :
     (∀ a b : R, ∀ m n : M, mk a m + mk b n = mk (a*n+m*b) (m*n) ∧
       mk a m * mk b n = mk (a*b) (m*n)) ∧
     (∀ x y z : Localization M, x+y = y+x ∧ x*y = y*x ∧ (x+y)+z = x+(y+z) ∧
-      (x*y)*z = x*(y*z) ∧ x*(y+z) = x*y+x*z) ∧
+      (x*y)*z = x*(y*z) ∧ x*(y+z) = x*y+x*z ∧ x+0=x ∧ 1*x=x ∧ x+(-x)=0) ∧
     (∀ m : M, mk (m : R) m = 1 ∧ mk 0 m = 0 ∧ ∀ a : R, -(mk a m) = mk (-a) m) := by
   refine ⟨fun _ _ _ _ _ _ _ _ h k => compatible h k,fun a b m n => ⟨sum _ _ _ _,Localization.mk_mul _ _ _ _⟩,?_,
     fun m => ⟨(identity m).1,(zeroNeg 0 m).1,fun a => (zeroNeg a m).2.2.2⟩⟩
@@ -96,7 +96,13 @@ theorem arithmetic (M : Submonoid R) :
   obtain ⟨a,m,rfl⟩ := names x
   obtain ⟨b,n,rfl⟩ := names y
   obtain ⟨c,p,rfl⟩ := names z
-  refine ⟨?_,?_,?_,?_,?_⟩ <;> simp only [sum,Localization.mk_mul] <;> apply direct <;>
+  have h0 := (zeroNeg a m).2.1 (mk a m)
+  rw [(zeroNeg a m).1,add_comm] at h0
+  have h1 := ((identity m).2 (mk a m)).1
+  rw [(identity m).1] at h1
+  have hn := (zeroNeg a m).2.2.1
+  rw [← (zeroNeg a m).2.2.2] at hn
+  refine ⟨?_,?_,?_,?_,?_,h0,h1,hn⟩ <;> simp only [sum,Localization.mk_mul] <;> apply direct <;>
     simp only [Submonoid.coe_mul] <;> ring
 
 theorem unit (m : M) : mk (m : R) (1 : M) * mk 1 m = 1 ∧ IsUnit (mk (m : R) (1 : M)) := by

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Changing representatives preserves both proposed outputs. By [[ring.localisation.relation]], let $s,t\in M$ kill $u=am'-a'm$ and $v=bn'-b'n$ respectively. Product closure allows $mn,m'n'$ as denominators and $st$ as a witness. Expanding the differences to be tested gives
+  *Step 1.* Changing representatives preserves both proposed outputs. Suppose $a/m=a'/m'$ and $b/n=b'/n'$. By [[ring.localisation.relation]], let $s,t\in M$ kill $u=am'-a'm$ and $v=bn'-b'n$ respectively. Product closure allows $mn,m'n'$ as denominators and $st$ as a witness. Expanding the differences to be tested gives
   $$(an+mb)m'n'-(a'n'+m'b')mn=nn'u+mm'v,$$
   $$abm'n'-a'b'mn=bn'u+a'mv.$$
   Each right side vanishes after multiplication by $st$, since $su=tv=0$. Thus both operations are well defined.
@@ -26,7 +26,7 @@ body: |-
 
   *Step 4.* The classes form a commutative ring with the specified constants and negatives. Substitution gives $(1/1)(a/m)=a/m$ and $0/1+a/m=a/m$. For additive inverses,
   $$\frac am+\frac{-a}m=\frac{am-ma}{m^2}=\frac0{m^2}=\frac01,$$
-  where the last equality has witness $1$. Thus each class has a negative and its uniqueness makes the formula independent of the name. The two operations now meet all the laws of [[ring.commutative]], including when $0/1=1/1$. $\blacksquare$
+  where the last equality has witness $1$. Thus each class has a negative. If $y,z$ are both negatives of $x$, then $y=y+(x+z)=(y+x)+z=z$. This makes the formula independent of the name. The two operations now meet all the laws of [[ring.commutative]], including when $0/1=1/1$. $\blacksquare$
 source:
   path: library/evidence/localisation.md
   original: true

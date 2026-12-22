@@ -1,0 +1,25 @@
+id: ring.local.criteria
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: Four tests for a local ring
+gist: Locality can be tested by adding nonunits or by checking whether each element or its complement is invertible.
+body: |-
+  For a commutative ring $R$ with $1\ne0$ the following conditions are equivalent.
+
+  - $R$ is local.
+  - The nonunits form an ideal.
+  - If $x,y$ are nonunits then $x+y$ is a nonunit.
+  - For each $a\in R$, at least one of $a$ and $1-a$ is a unit.
+
+  The last condition allows both to be units. For example, in the rational numbers take $a=1/2$.
+
+  The hypothesis $1\ne0$ matters. In the zero ring the sole element is its own inverse, so there are no nonunits. The addition and complement tests then hold, but the empty set is not an ideal and there is no proper ideal to be maximal.
+requires:
+- atom: ring.local
+  capability: read
+  reason: The four conditions compare uniqueness with tests on the complement of the units.
+source:
+  path: library/evidence/local-criteria.md
+  original: true
+references: []

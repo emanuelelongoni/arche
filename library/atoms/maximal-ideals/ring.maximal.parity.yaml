@@ -1,0 +1,22 @@
+id: ring.maximal.parity
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: The ideal of two and the indeterminate
+gist: In the integer polynomial ring, two and the indeterminate generate a maximal ideal.
+body: |-
+  In $\mathbb Z[x]$ the ideal $I=(2,x)$ is proper and maximal.
+source:
+  path: library/evidence/maximal-ideals.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.span
+  capability: read
+  reason: Form the least ideal containing a constant and a linear polynomial.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Use formal integer polynomials in one variable.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Exclude the unit ideal before testing enlargements.

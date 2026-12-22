@@ -1,0 +1,96 @@
+id: x.ring.nilradical.sum.solution
+kind: solution
+cluster: ring-spectrum
+status: draft
+title: Two reasons a sum is invertible
+gist: A unit plus a commuting nilpotent is a unit, but the conclusion fails without commutation.
+body: |-
+  *Answer*
+
+  Yes in a commutative ring and whenever $ur=ru$, by [[ring.nilradical.sum]]. In general the answer is no, as the integer matrices in [[ring.nilradical.false-sum.witness]] show. In a commutative ring adding $r$ cannot move $u$ into any prime because each prime already contains $r$. For a commuting pair we can instead factor out the unit and use a finite geometric sum.
+
+  *The argument*
+
+  *Step 1.* In the commutative case $u+r$ lies in no prime. Every prime $P$ contains $r$ by [[ring.spec.powers]]. If $u+r\in P$, subtraction would put $u$ in $P$, so $1=u^{-1}u\in P$, contrary to properness.
+
+  *Step 2.* The sum is a unit in the commutative case. If $u+r$ were a nonunit, its principal ideal would be proper, since $1=s(u+r)$ would already give an inverse. By [[ring.spec.separation]] with $X=\{1\}$, a prime would contain that principal ideal and therefore $u+r$. But no prime contains $u+r$.
+
+  *Step 3.* Commutation alone suffices. In an arbitrary unital ring, multiplying $ur=ru$ on both sides by $u^{-1}$ gives $ru^{-1}=u^{-1}r$. If $r^n=0$, then
+  $$(ru^{-1})^n=r^n(u^{-1})^n=0,\qquad u+r=(1+ru^{-1})u.$$
+  The negative of $ru^{-1}$ also has vanishing $n$th power. By [[ring.divisors.geometric-inverse]] the first factor is a unit, so the product is a unit.
+
+  *Step 4.* The unrestricted assertion fails. In [[ring.nilradical.false-sum.witness]] the swap matrix plus a square-zero matrix has a zero first row, so no right inverse exists. $\blacksquare$
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 27
+  last: 27
+references: []
+requires:
+- atom: ring.spec.powers
+  capability: apply
+  reason: Put the nilpotent into each prime before subtracting.
+- atom: ring.spec.separation
+  capability: apply
+  reason: Enclose the principal ideal of a hypothetical nonunit in a prime.
+- atom: ring.divisors.geometric-inverse
+  capability: apply
+  reason: Invert the first factor after extracting the unit.
+- atom: ring.nilradical.false-sum.witness
+  capability: apply
+  reason: Supply the unrestricted counterexample by cancelling a row.
+- atom: ring.nilradical.sum
+  capability: apply
+  reason: Use the two positive cases before testing the unrestricted assertion.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Avoid every prime
+  output: In the commutative case $u+r$ lies in no prime.
+  after: []
+- id: s2
+  title: Exclude nonunits
+  output: The sum is a unit in the commutative case.
+  after:
+  - s1
+- id: s3
+  title: Factor out the unit
+  output: Commutation alone suffices.
+  after: []
+- id: s4
+  title: Drop commutation
+  output: The unrestricted assertion fails.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/Radicals.lean
+  declaration: Arche.Radicals.unitAnswers
+  scope: unitAnswers combines unitSum, using separate on the principal ideal with the trivial submonoid,
+    and commuteSum, constructing the inverse by a finite geometric sum. matrixFailure certifies the unrestricted
+    case.
+solves: x.ring.nilradical.sum
+hypotheses:
+- hypothesis: The ring has an identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: The ring is commutative in the first case.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $u$ is a unit.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $r$ is nilpotent.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $ur=ru$ in the second case.
+  used_in:
+  - s3

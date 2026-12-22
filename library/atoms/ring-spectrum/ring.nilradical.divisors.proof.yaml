@@ -1,0 +1,77 @@
+id: ring.nilradical.divisors.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+title: Separate each principal ideal from regular elements
+gist: Every element killing a nonzero element lies in a prime consisting entirely of such elements.
+body: |-
+  *The idea*
+
+  In a nonzero commutative ring $R$ with identity write $E$ for the zero divisors together with $0$. The multiples of any $z\in E$ kill the same nonzero element that $z$ kills. We can enlarge this family of multiples to a prime if the elements outside $E$ stay outside under multiplication.
+
+  *The argument*
+
+  *Step 1.* $X=R\setminus E$ is multiplicative. Even $0$ kills a nonzero element because $1\ne0$. Thus $x\in X$ exactly when $xy=0$ forces $y=0$. The identity satisfies this test, and for $a,b\in X$,
+  $$(ab)y=0\implies a(by)=0\implies by=0\implies y=0.$$
+  This proves closure under products.
+
+  *Step 2.* Every $z\in E$ belongs to some prime $P\subseteq E$. Choose $y\ne0$ with $zy=0$. Every member of $(z)$ has the form $az$, and $(az)y=a(zy)=0$. Thus $(z)$ misses $X$, which contains $1$. By [[ring.spec.separation]] a prime containing $(z)$ misses $X$ too, giving $z\in P\subseteq E$.
+
+  *Step 3.* The union is exactly $E$. Every element has been covered and each eligible prime lies in $E$. In a domain $E=\{0\}$, so the prime covering zero can only be $(0)$, and no other prime qualifies. $\blacksquare$
+source:
+  path: library/evidence/radicals.md
+  original: true
+  first: 34
+  last: 34
+references: []
+requires:
+- atom: ring.divisors.roman
+  capability: read
+  reason: Read the complement through the annihilator condition.
+- atom: ring.spec.separation
+  capability: apply
+  reason: Choose a prime over each principal ideal while avoiding the full complement.
+- atom: ring.forced.domain
+  capability: read
+  reason: Reduce the permitted set to zero in a domain.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check multiplication
+  output: $X=R\setminus E$ is multiplicative.
+  after: []
+- id: s2
+  title: Enlarge the multiples
+  output: Every $z\in E$ belongs to some prime $P\subseteq E$.
+  after:
+  - s1
+- id: s3
+  title: Read the union
+  output: The union is exactly $E$.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Radicals.lean
+  declaration: Arche.Radicals.unionPrimes
+  scope: Uses the regular submonoid and separate on each principal ideal, with a nonzero identity for
+    zero. domainFamily proves the specialisation to domains.
+proves: ring.nilradical.divisors
+hypotheses:
+- hypothesis: The ring is nonzero.
+  used_in:
+  - s1
+- hypothesis: There is an identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring is commutative.
+  used_in:
+  - s2
+- hypothesis: Zero divisors are nonzero by convention.
+  used_in:
+  - s1
+  - s3

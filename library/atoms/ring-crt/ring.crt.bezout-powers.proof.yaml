@@ -1,0 +1,64 @@
+id: ring.crt.bezout-powers.proof
+kind: proof
+cluster: ring-crt
+status: draft
+title: Repeat each factor independently
+gist: Products preserve coprimeness with a fixed ideal, so each principal ideal may be replaced by a power.
+body: |-
+  *The idea*
+
+  It can be difficult to guess coefficients in an identity between powers. We only need to show that they exist. Passing to ideals lets us multiply one factor at a time without carrying the coefficients.
+
+  *The argument*
+
+  *Step 1.* The ideals $(a)^m$ and $(b)^n$ are coprime. By [[ring.crt.bezout]] the initial equation gives $(a)+(b)=R$. Repeated use of [[ring.crt.combine]] with $(b)$ fixed gives $(a)^m+(b)=R$. Now hold $(a)^m$ fixed instead and repeat $(b)$ to obtain
+  $$(a)^m+(b)^n=R.$$
+  Each repetition uses an ideal already coprime to the fixed one.
+
+  *Step 2.* There exist $u,v$ with $ua^m+vb^n=1$. By [[ring.crt.principal-power]], the sum is $(a^m)+(b^n)$. Applying the Bézout criterion in the opposite direction yields the two required coefficients. $\blacksquare$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.bezout
+  capability: apply
+  reason: Translate the original and final identities in opposite directions.
+- atom: ring.crt.combine
+  capability: apply
+  reason: Preserve coprimeness while repeating the factors.
+- atom: ring.crt.principal-power
+  capability: apply
+  reason: Identify each ideal power with the ideal of the corresponding element power.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: repeat
+  title: Raise the two ideals in turn
+  output: The ideals $(a)^m$ and $(b)^n$ are coprime.
+- id: read
+  title: Read off the coefficients
+  output: There exist $u,v$ with $ua^m+vb^n=1$.
+  after:
+  - repeat
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - repeat
+  - read
+- hypothesis: There are coefficients with xa + yb = 1.
+  used_in:
+  - repeat
+- hypothesis: m and n are positive integers.
+  used_in:
+  - repeat
+  - read
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.bezoutPowers
+  scope: Two inductions using combine preserve the top sum, and principalPower converts the ideals back to
+    generators.
+proves: ring.crt.bezout-powers

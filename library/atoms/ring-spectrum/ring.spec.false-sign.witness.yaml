@@ -1,0 +1,46 @@
+id: ring.spec.false-sign.witness
+kind: witness
+cluster: ring-spectrum
+status: draft
+title: A negative generator for the even integers
+gist: The negative integer −2 generates the same prime ideal as 2.
+body: |-
+  *The example*
+
+  In $\mathbb Z$ take $m=-2$.
+
+  *The argument*
+
+  *Step 1.* The ideal $(-2)$ is prime. The multiples agree because $(-2)a=2(-a)$ and $2a=(-2)(-a)$. Hence $(-2)=(2)$, prime by [[ring.spec.integers]] since two is a prime number.
+
+  *Step 2.* The chosen generator is not a positive prime. It is nonzero but $-2<0$, so it fails the positivity condition even though its ideal is prime. $\blacksquare$
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 16
+  last: 16
+references: []
+requires:
+- atom: ring.spec.integers
+  capability: apply
+  reason: Apply the positive generator test after changing the sign.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Multiples
+  output: The ideal $(-2)$ is prime.
+  after: []
+- id: s2
+  title: Sign
+  output: The chosen generator is not a positive prime.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.negativeTwo
+  scope: Identifies the two principal ideals by divisibility and checks the sign of minus two.
+refutes: ring.spec.false-sign

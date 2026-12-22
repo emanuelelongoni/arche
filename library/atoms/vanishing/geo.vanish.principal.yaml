@@ -2,8 +2,12 @@ id: geo.vanish.principal
 kind: explanation
 cluster: vanishing
 status: draft
-body: For one polynomial g over a field, (g) means the principal ideal consisting of all multiples
-  gh in the same polynomial ring.
+title: A polynomial principal ideal
+gist: The ideal of a single polynomial over a field consists of its polynomial multiples.
+body: |-
+  For one polynomial g over a field, (g) means the principal ideal consisting of all multiples gh in the same polynomial ring.
+
+  The polynomial ring is commutative with identity, so this is the singleton case of [[ring.ideals.principal]].
 source:
   path: library/sources/A.p432-435.vanishing.json
   part: principal
@@ -22,9 +26,9 @@ requires:
 - atom: ring.chains.span
   capability: read
   reason: Generate an ideal from one specified polynomial.
-annotations:
-  quoted:
-  - Ideal.mem_span_singleton in the commutative polynomial ring.
+- atom: ring.ideals.principal
+  capability: apply
+  reason: Apply the singleton formula inside the polynomial ring over the field.
 relations:
 - relation: illuminates
   target: ring.chains.ordinary

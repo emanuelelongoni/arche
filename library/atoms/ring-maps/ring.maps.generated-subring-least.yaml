@@ -1,0 +1,16 @@
+id: ring.maps.generated-subring-least
+kind: statement
+cluster: ring-maps
+status: draft
+title: The least subring containing the generators
+gist: To control everything generated, it suffices to contain the generators.
+body: |-
+  For any subset $X$ of a ring $R$ with identity, $[X]$ is the least subring of $R$ containing $X$.
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.generated-subring
+  capability: read
+  reason: Interpret the brackets as an intersection.

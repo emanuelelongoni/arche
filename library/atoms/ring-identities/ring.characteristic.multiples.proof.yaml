@@ -1,0 +1,51 @@
+id: ring.characteristic.multiples.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Distributing a sum of ones
+gist: Right multiplication takes a sum of ones to the same number of copies of any chosen element.
+body: |-
+  *The idea*
+
+  The identity lets us write each summand $r$ as $1r$. Distributivity then collects all the ones into a single factor.
+
+  *The argument*
+
+  *Step 1.* For every integer $n$, $nr=(n1)r$. Start with $n=0$, when both sides vanish. If the equality holds for $k\ge0$, adding one more copy gives
+  $$((k+1)1)r=(k1+1)r=(k1)r+1r=kr+r=(k+1)r.$$
+  This proves the formula for nonnegative counts. For $n=-k$ use the same distributive law on $k1+(-k1)=0$. It makes $(-k1)r$ the additive inverse of $(k1)r$, as required.
+
+  *Step 2.* We have $nr=0$ for every $r$ exactly when $n1=0$. If $n1=0$, the first step gives $nr=0r=0$ whatever $r$ we choose. Conversely, if the equation holds for every $r$, take $r=1$. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Use the left identity to add one more copy at each induction step.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Distribute
+  output: For every integer $n$, $nr=(n1)r$.
+  after: []
+- id: s2
+  title: Test the identity
+  output: We have $nr=0$ for every $r$ exactly when $n1=0$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring has an identity and its multiplication distributes over addition.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.multiples
+  scope: Integer scaling factors through the multiple of one, including for negative integers.
+proves: ring.characteristic.multiples

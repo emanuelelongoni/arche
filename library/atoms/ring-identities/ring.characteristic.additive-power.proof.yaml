@@ -1,0 +1,61 @@
+id: ring.characteristic.additive-power.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Discarding the mixed terms
+gist: Each mixed monomial occurs a multiple of p times, so its copies add to zero.
+body: |-
+  *The idea*
+
+  Keep track of where each factor comes from. Grouping equal products reveals a coefficient whose image in the ring vanishes, even when the product itself is nonzero.
+
+  *The argument*
+
+  *Step 1.* The expansion is $(a+b)^p=\sum_{k=0}^p\binom pk a^k b^{p-k}$. In the product of $p$ copies of $a+b$, select $k$ positions from which to take $a$ and take $b$ everywhere else. There are $\binom pk$ ways to select those positions. Commutativity puts every resulting product in the order $a^k b^{p-k}$. Summing over the possible counts gives
+  $$(a+b)^p=\sum_{k=0}^p\binom pk a^k b^{p-k}.$$
+
+  *Step 2.* Only the terms $a^p+b^p$ remain. For $0<k<p$, [[ring.characteristic.middle]] gives $\binom pk=pm$. By [[ring.characteristic.multiples]], the coefficient acts through one, so
+  $$\binom pk a^k b^{p-k}=(m(p1))a^k b^{p-k}=0.$$
+  Here $p1=0$ by the characteristic. At $k=0$ and $k=p$ the coefficient is one, giving $b^p$ and $a^p$ respectively. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic.middle
+  capability: apply
+  reason: Write each mixed coefficient as a multiple of the characteristic.
+- atom: ring.characteristic.multiples
+  capability: apply
+  reason: Turn vanishing of the coefficient at one into vanishing on its monomial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Expand in the commutative ring
+  output: The expansion is $(a+b)^p=\sum_{k=0}^p\binom pk a^k b^{p-k}$.
+  after: []
+- id: s2
+  title: Eliminate the interior
+  output: Only the terms $a^p+b^p$ remain.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s1
+- hypothesis: Its characteristic is p.
+  used_in:
+  - s2
+- hypothesis: The number p is prime.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.once
+  scope: For arbitrary x and y in a commutative ring of prime characteristic p, (x+y)^p equals x^p+y^p. The
+    expansion uses Mathlib add_pow.
+proves: ring.characteristic.additive-power

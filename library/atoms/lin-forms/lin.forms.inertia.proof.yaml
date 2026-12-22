@@ -1,0 +1,52 @@
+id: lin.forms.inertia.proof
+kind: proof
+cluster: lin-forms
+status: draft
+title: Two subspaces that cannot meet
+gist: Where the form is positive and where it is not, only the zero vector is shared.
+body: |-
+  *The idea*
+
+  A diagonal basis cuts $V$ into a part where $q$ is positive and a part where it is at most $0$. Any subspace on which $q$ is positive misses the second part, so it cannot be larger than the first.
+
+  *The argument*
+
+  Let $q$ be diagonal in the basis $e_1,\ldots,e_n$, with $p$ positive, $m$ negative and $z$ zero coefficients.
+
+  *Step 1.* The number $p$ is the largest dimension of a subspace on which $q(v)>0$ for all $v\ne0$. The span of the $e_i$ with positive coefficients is such a subspace, because $q(\sum x_ie_i)=\sum a_ix_i^2$. Let $U$ be any such subspace, and let $W$ be the span of the other $e_i$, where $q\le0$. Then $U\cap W=\{0\}$, so $\dim U+(n-p)\le n$ by [[lin.dimension.grassmann]].
+
+  *Step 2.* The numbers $p$, $m$ and $z$ do not depend on the basis. For $p$ this is the first step, since the description does not mention the basis. For $m$ apply it to $-q$. Finally $z=n-p-m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.forms.inertia
+requires:
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: Bound the dimension of a subspace that misses another one.
+- atom: lin.forms.quadratic
+  capability: apply
+  reason: Recognise the vectors orthogonal to everything.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $p$ is the largest dimension of a subspace on which $q(v)>0$ for all $v\ne0$.
+  title: Bound positive subspaces
+- id: s2
+  output: The numbers $p$, $m$ and $z$ do not depend on the basis.
+  title: The three numbers are determined
+  after:
+  - s1
+hypotheses:
+- hypothesis: The field is $\mathbb R$.
+  used_in:
+  - s1
+- hypothesis: $q$ is diagonal in the bases compared.
+  used_in:
+  - s1
+  - s2

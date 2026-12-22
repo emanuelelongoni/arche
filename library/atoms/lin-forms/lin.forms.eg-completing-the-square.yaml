@@ -1,0 +1,36 @@
+id: lin.forms.eg-completing-the-square
+kind: example
+cluster: lin-forms
+status: draft
+title: Completing the square when no square is present
+gist: A change of variables creates a square out of a mixed term.
+body: |-
+  Let $q=xy+yz+zx$ over the real numbers. There is no term $x^2$, $y^2$ or $z^2$ to begin with.
+
+  *Create a square*
+
+  Put $x=u+v$ and $y=u-v$. This change of variables is invertible because $2\ne0$. Then $xy=u^2-v^2$ and $z(x+y)=2uz$, so
+  $$q=u^2-v^2+2uz.$$
+
+  *Complete it*
+
+  $u^2+2uz=(u+z)^2-z^2$. With $w=u+z$ we get $q=w^2-v^2-z^2$.
+
+  *A check*
+
+  At $(x,y,z)=(1,1,1)$ we have $u=1$, $v=0$, $w=2$, and $w^2-v^2-z^2=4-0-1=3=q(1,1,1)$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.diagonal
+  capability: read
+  reason: Know what is wanted.
+parts:
+- id: create-a-square
+  title: Create a square
+- id: complete-it
+  title: Complete it
+- id: a-check
+  title: A check

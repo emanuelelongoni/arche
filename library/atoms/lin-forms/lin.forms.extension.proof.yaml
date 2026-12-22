@@ -1,0 +1,52 @@
+id: lin.forms.extension.proof
+kind: proof
+cluster: lin-forms
+status: draft
+title: The orthogonal spaces are isometric
+gist: Cancellation compares what is left on the two sides.
+body: |-
+  *The idea*
+
+  Both $U$ and $U'$ have orthogonal complements. If these are isometric, combine the two isometries.
+
+  *The argument*
+
+  *Step 1.* The spaces $U^\perp$ and $U'^\perp$ are isometric. By [[lin.forms.orthogonal-split]] $V=U\oplus U^\perp=U'\oplus U'^\perp$. With $T$ the second sum is isometric to $U\perp U'^\perp$. So $U\perp U^\perp$ and $U\perp U'^\perp$ are isometric, and [[lin.forms.cancellation]] applies.
+
+  *Step 2.* The map $T$ extends to an isometry of $V$. Let $S\colon U^\perp\to U'^\perp$ be an isometry. The map $u+w\mapsto Tu+Sw$ is linear and bijective, and $q(Tu+Sw)=q(u)+q(w)=q(u+w)$, because the summands are orthogonal. $\blacksquare$
+
+  *Remarks*
+
+  If $q$ is nondegenerate on $V$, the statement remains true for all subspaces $U$ and $U'$, even if $q$ degenerates on them. This is Witt's extension theorem, and it needs a further argument.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.forms.extension
+requires:
+- atom: lin.forms.orthogonal-split
+  capability: apply
+  reason: Split the space along each subspace.
+- atom: lin.forms.cancellation
+  capability: apply
+  reason: Compare the orthogonal spaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The spaces $U^\perp$ and $U'^\perp$ are isometric.
+  title: Compare the complements
+- id: s2
+  output: The map $T$ extends to an isometry of $V$.
+  title: Put the pieces together
+  after:
+  - s1
+hypotheses:
+- hypothesis: $q$ is nondegenerate on $U$ and $U'$.
+  used_in:
+  - s1

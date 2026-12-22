@@ -1,0 +1,26 @@
+id: lin.forms.false-characteristic-two.witness
+kind: witness
+cluster: lin-forms
+status: draft
+title: The product xy over the field with two elements
+gist: A symmetric product has twice its mixed coefficient, which is zero here.
+body: |-
+  Let $K=\mathbb F_2$ and $q(x,y)=xy$. A symmetric bilinear map has the form
+  $$b\bigl((x,y),(x',y')\bigr)=axx'+c(xy'+yx')+dyy'.$$
+  So $b(v,v)=ax^2+2cxy+dy^2=ax^2+dy^2$. At $(1,0)$ and $(0,1)$ this must be $0$, so $a=d=0$, and then $b(v,v)=0$ for all $v$. But $q(1,1)=1$.
+
+  *What is true*
+
+  If $1+1\ne0$, take half of the mixed coefficient for $c$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.forms.false-characteristic-two
+requires:
+- atom: lin.forms.false-characteristic-two
+  capability: read
+  reason: Test the claim on one polynomial.
+parts:
+- id: what-is-true
+  title: What is true

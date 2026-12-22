@@ -1,0 +1,24 @@
+id: lin.forms.false-semidefinite.witness
+kind: witness
+cluster: lin-forms
+status: draft
+title: A zero in the first corner
+gist: Once a determinant is zero, the later ones no longer see what is added.
+body: |-
+  Let $A=\begin{pmatrix}0&0\\0&-1\end{pmatrix}$. Then $d_1=0$ and $d_2=0$. But for $x=(0,1)$ we get $x^{\mathsf T}Ax=-1$.
+
+  *What is true*
+
+  In the proof of [[lin.forms.definite-minors]] each step divides by the previous determinant. For the weak inequality one has to test more determinants, namely those of all submatrices formed by the rows and the columns with the same numbers.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.forms.false-semidefinite
+requires:
+- atom: lin.forms.false-semidefinite
+  capability: read
+  reason: Test the claim on a diagonal matrix.
+parts:
+- id: what-is-true
+  title: What is true

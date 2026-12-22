@@ -1,0 +1,18 @@
+id: lin.forms.alternating
+kind: statement
+cluster: lin-forms
+status: draft
+title: Alternating forms come in pairs
+gist: A nondegenerate alternating form splits the space into planes that all look the same.
+body: |-
+  Let $K$ be any field, also with $1+1=0$, and let $b$ be a bilinear map on a space $V$ of finite dimension over $K$ with $b(v,v)=0$ for all $v$. Suppose that no $v\ne0$ satisfies $b(v,w)=0$ for all $w$. Then $V$ has a basis $e_1,f_1,\ldots,e_m,f_m$ with
+  $$b(e_i,f_i)=1,\qquad b(f_i,e_i)=-1,$$
+  and all other products of basis vectors are $0$. In particular $\dim V$ is even.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.orthogonal-split
+  capability: read
+  reason: Know when a subspace can be split off.

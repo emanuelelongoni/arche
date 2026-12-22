@@ -1,0 +1,18 @@
+id: lin.forms.diagonal
+kind: statement
+cluster: lin-forms
+status: draft
+title: Every quadratic form is a sum of squares with coefficients
+gist: A suitable basis removes all mixed terms.
+body: |-
+  Let $K$ be a field with $1+1\ne0$, and let $q$ be a quadratic form on a space $V$ of finite dimension $n$ over $K$. There is a basis of $V$ whose vectors are orthogonal to each other. In its coordinates
+  $$q=a_1x_1^2+a_2x_2^2+\cdots+a_nx_n^2.$$
+  In terms of matrices: for every symmetric matrix $A$ over $K$ there is an invertible $P$ for which $P^{\mathsf T}AP$ is diagonal.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.quadratic
+  capability: read
+  reason: Know the matrix of a form.

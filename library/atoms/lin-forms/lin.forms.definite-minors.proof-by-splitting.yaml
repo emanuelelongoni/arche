@@ -1,0 +1,53 @@
+id: lin.forms.definite-minors.proof-by-splitting
+kind: proof
+cluster: lin-forms
+status: draft
+title: Adding one dimension at a time
+gist: The last determinant is the previous one times the value of the form on one orthogonal vector.
+body: |-
+  *The idea*
+
+  Suppose the form is positive definite on the first $n-1$ coordinates. Replace the last basis vector by a vector $w$ orthogonal to the others. Everything then depends on the sign of $q(w)$, and $d_n=d_{n-1}q(w)$.
+
+  *The argument*
+
+  Let $q(x)=x^{\mathsf T}Ax$.
+
+  *Step 1.* If $A$ is positive definite, all $d_k$ are positive. The form is positive definite on the span $U_k$ of $e_1,\ldots,e_k$, whose matrix is the corner of size $k$. So it is enough to treat $\det A$. By [[lin.forms.diagonal]] $P^{\mathsf T}AP$ is diagonal for some invertible $P$. Its entries are values of $q$ at nonzero vectors, so they are positive. Hence $(\det P)^2\det A>0$.
+
+  *Step 2.* If all $d_k$ are positive, $A$ is positive definite. Use induction on $n$. For $n=0$ there is nothing to show. Let $n\ge1$ and $U=U_{n-1}$. By induction $q$ is positive definite on $U$, so it is nondegenerate there. By [[lin.forms.orthogonal-split]] $e_n=u+w$ with $u\in U$ and $w$ orthogonal to $U$. In the basis $e_1,\ldots,e_{n-1},w$ the matrix of $q$ has the corner of size $n-1$, the entry $q(w)$, and zeros elsewhere in the last row and column. The change of basis has determinant $1$. So $d_n=d_{n-1}q(w)$, where $d_0=1$, and $q(w)>0$. For $x=u'+cw$ with $u'\in U$ we get $q(x)=q(u')+c^2q(w)$, which is positive unless $u'=0$ and $c=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.forms.definite-minors
+requires:
+- atom: lin.forms.orthogonal-split
+  capability: apply
+  reason: Find a vector orthogonal to the first ones.
+- atom: lin.forms.diagonal
+  capability: apply
+  reason: Write a positive definite form with squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A$ is positive definite, all $d_k$ are positive.
+  title: Positive definite forms have positive determinant
+- id: s2
+  output: If all $d_k$ are positive, $A$ is positive definite.
+  title: One more row and column
+  after:
+  - s1
+hypotheses:
+- hypothesis: The field is $\mathbb R$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $A$ is symmetric.
+  used_in:
+  - s1
+  - s2

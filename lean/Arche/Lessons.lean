@@ -396,3 +396,5 @@ import Arche.Lessons.Rings.Correspondence
 import Arche.Lessons.Rings.SeveralRemainders
 import Arche.Lessons.Rings.Interpolation
 import Arche.Lessons.Rings.QuadraticDomains
+import Arche.Lessons.Rings.PrincipalTests
+import Arche.Lessons.Rings.RationalExponents

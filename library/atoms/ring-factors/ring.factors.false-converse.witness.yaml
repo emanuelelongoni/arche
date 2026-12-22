@@ -1,0 +1,53 @@
+id: ring.factors.false-converse.witness
+kind: witness
+cluster: ring-factors
+status: draft
+title: An irreducible divisor of a product that misses both factors
+gist: In the integers with $\sqrt{-5}$ adjoined, $3$ divides the product of $1\pm2\sqrt{-5}$ but divides neither
+  factor.
+body: |-
+  *The idea*
+
+  The norm makes $3$ hard to factor within the quadratic ring, while the factorisation of $21$ supplies a product divisible by $3$. Divisibility by an ordinary integer can be tested on the two coordinates separately.
+
+  *The argument*
+
+  *Step 1.* The irreducible element $3$ divides $uv$ in $\mathbb Z[\sqrt{-5}]$. This ring is an integral domain by [[ring.factors.minus-five]]. Put $u=1+2\sqrt{-5}$, $v=1-2\sqrt{-5}$. By [[ring.factors.four-atoms]], $3$ is irreducible and $uv=3\cdot7$.
+
+  *Step 2.* The element $3$ is not prime. If either factor were $3(a+b\sqrt{-5})$ with integers $a,b$, its real part would give
+  $$1=3a.$$
+  This is impossible, so $3$ divides neither factor. Since it divides their product, the prime test of [[ring.content.criteria]] fails. $\blacksquare$
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.four-atoms
+  capability: apply
+  reason: Obtain the irreducibility of three and the two factorisations of its multiple.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Refute the prime condition by exhibiting one offending product.
+- atom: ring.factors.minus-five
+  capability: apply
+  reason: Check that the witness lives in an integral domain before testing the implication.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find the product
+  output: The irreducible element $3$ divides $uv$ in $\mathbb Z[\sqrt{-5}]$.
+- id: s2
+  title: Test each factor
+  output: The element $3$ is not prime.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalTests.lean
+  declaration: Arche.PrincipalTests.witness
+  scope: Includes the domain and nontriviality hypotheses, irreducibility of three, the product identities
+    and divisibility of the product but neither factor.
+refutes: ring.factors.false-converse

@@ -1,0 +1,22 @@
+id: ring.factors.minus-five
+kind: statement
+cluster: ring-factors
+status: draft
+title: The norm in the integers with $\sqrt{-5}$ adjoined
+gist: The norm $a^2+5b^2$ is multiplicative, vanishes only at zero and takes value $1$ only on the units $\pm1$.
+body: |-
+  Let $t=\sqrt{-5}$ and $R=\mathbb Z[t]$. For integers $a,b$ put $N(a+bt)=a^2+5b^2$. Then for all $z,w\in R$,
+  $$N(zw)=N(z)N(w),\qquad N(z)=0\iff z=0,\qquad
+  N(z)=1\iff z=\pm1.$$
+  In particular $R$ is a domain as in [[ring.forced.domain]] and its units in the sense of [[ring.content.criteria]] are exactly $\pm1$.
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Read the nonzero identity and absence of zero divisors.
+- atom: ring.content.criteria
+  capability: read
+  reason: Recognise the unit condition.

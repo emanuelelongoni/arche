@@ -355,11 +355,10 @@
         90
       ],
       "about": "Trivial and nontrivial factorisations; irreducible and reducible elements",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "ring.content.criteria"
-      ],
-      "gap": "The names trivial, nontrivial and reducible are missing."
+      ]
     },
     {
       "ticket": 438,
@@ -385,9 +384,10 @@
         90
       ],
       "about": "An associate of a prime element is prime, and likewise for irreducible",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An associate of a prime element is prime, and likewise for irreducible"
+      "status": "exact",
+      "atoms": [
+        "ring.factors.stable"
+      ]
     },
     {
       "ticket": 438,
@@ -398,11 +398,15 @@
         91
       ],
       "about": "Irreducible exactly when the ideal generated is maximal among proper nonzero principal ideals",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Irreducible exactly when the ideal generated is maximal among proper nonzero principal ideals",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.maximal-principal"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.maximal-principal.proof"
+        ]
       }
     },
     {
@@ -416,14 +420,14 @@
       "about": "Prime exactly when the ideal generated is a nonzero prime ideal",
       "status": "exact",
       "atoms": [
+        "ring.factors.prime-ideal",
         "ring.factors.prime-irreducible",
         "ring.content.criteria"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.factors.prime-irreducible",
-          "ring.content.criteria"
+          "ring.factors.prime-ideal.proof"
         ]
       }
     },
@@ -439,15 +443,16 @@
       "status": "exact",
       "atoms": [
         "ring.factors.prime-is-irreducible",
-        "ring.factors.prime-is-irreducible.proof"
+        "ring.factors.prime-is-irreducible.proof",
+        "ring.factors.prime-is-irreducible.proof-by-divisibility"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.factors.prime-is-irreducible",
-          "ring.factors.prime-is-irreducible.proof"
+          "ring.factors.prime-is-irreducible.proof-by-divisibility"
         ]
-      }
+      },
+      "note": "The direct product divisibility proof needs no ideals. The ideal proof is retained as a second route."
     },
     {
       "ticket": 438,
@@ -458,11 +463,16 @@
         91
       ],
       "about": "An irreducible element need not be prime",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An irreducible element need not be prime",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.false-converse",
+        "ring.factors.false-converse.witness"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.false-converse.witness"
+        ]
       }
     },
     {
@@ -474,14 +484,18 @@
         91
       ],
       "about": "In a principal ideal domain prime and irreducible agree",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.pid-prime",
+        "geo.vanish.prime-generator.proof",
         "geo.vanish.prime-generator",
         "ring.content.ufd"
       ],
-      "gap": "Held for polynomials in one variable over a field, and for unique factorisation domains, but not for principal ideal domains.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.pid-prime.proof"
+        ]
       }
     },
     {
@@ -493,9 +507,22 @@
         92
       ],
       "about": "Norm, units and irreducibles in the integers with √−5; 3 is irreducible and not prime; 21 factors in two ways",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Norm, units and irreducibles in the integers with √−5; 3 is irreducible and not prime; 21 factors in two ways"
+      "status": "exact",
+      "atoms": [
+        "ring.factors.minus-five",
+        "ring.factors.four-atoms",
+        "ring.factors.false-converse",
+        "ring.factors.false-converse.witness"
+      ],
+      "print": {
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "The norm takes values in the nonnegative integers, since its value at zero is zero. For xy = 1 use N(x)N(y) = 1, hence each norm is 1. Inferring the unit list from xy = ±1 alone would assume it.",
+        "corrected": [
+          "ring.factors.minus-five",
+          "ring.factors.minus-five.proof"
+        ]
+      }
     },
     {
       "ticket": 438,
@@ -506,12 +533,21 @@
         93
       ],
       "about": "Complex polynomials with nonnegative rational exponents have no irreducible elements",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Complex polynomials with nonnegative rational exponents have no irreducible elements",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.rational-exponents",
+        "ring.factors.clear",
+        "ring.factors.no-atoms",
+        "ring.factors.quartic"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "In the opening instance the substitution x to x⁶ is computed wrongly. It gives 1 + 2x³ + 3x⁴, not 1 + 3x² + 2x³, and the cofactor is then of degree 3, not quadratic. The general argument is unaffected. The displayed set should also contain 0."
+        "fault": "misprint",
+        "where": "claim",
+        "note": "Multiplying the exponents by 6 gives 3 and 4, with coefficients 2 and 3. The cofactor has degree 3. The finite sums must include zero.",
+        "corrected": [
+          "ring.factors.rational-exponents",
+          "ring.factors.quartic"
+        ]
       }
     },
     {
@@ -523,15 +559,19 @@
         93
       ],
       "about": "Being associate is an equivalence relation; its classes",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.classes",
         "ring.factors.associates",
         "grp.order.eg-preorders-on-groups"
       ],
-      "gap": "The relation is defined by equal ideals, with no statement on classes; the classes are worked out for the integers only.",
       "print": {
-        "fault": "reported",
-        "note": "The check is said to be left as an exercise; none of the exercises of this chapter sets it. It is Exercise 21 of Chapter 1."
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "The invitation to check the equivalence laws is unnumbered. The exercise occurs at R.x1.21 on physical page 40.",
+        "corrected": [
+          "ring.factors.classes"
+        ]
       }
     },
     {
@@ -563,9 +603,11 @@
         93
       ],
       "about": "Units and associate classes of the Gaussian integers",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Units and associate classes of the Gaussian integers"
+      "status": "exact",
+      "atoms": [
+        "ring.factors.gaussian-class",
+        "ring.residues.gaussian-units"
+      ]
     },
     {
       "ticket": 438,
@@ -578,10 +620,14 @@
       "about": "An element is a unit exactly when it generates the whole ring",
       "status": "exact",
       "atoms": [
+        "ring.factors.unit-ideal",
         "ring.factors.prime-irreducible"
       ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.factors.unit-ideal.proof"
+        ]
       }
     },
     {
@@ -595,12 +641,16 @@
       "about": "Divisibility is reverse inclusion of principal ideals",
       "status": "exact",
       "atoms": [
+        "ring.factors.proper",
         "ring.factors.associates",
         "ring.chains.multiples",
         "grp.foundations.lattice-of-z"
       ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.factors.proper.proof"
+        ]
       }
     },
     {
@@ -612,13 +662,16 @@
         94
       ],
       "about": "Associate elements are those with equal principal ideals",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.classes",
         "ring.factors.associates"
       ],
-      "gap": "We take equal ideals as the definition; that a unit factor then exists in a domain is missing as a statement.",
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.factors.classes.proof"
+        ]
       }
     },
     {
@@ -630,11 +683,15 @@
         94
       ],
       "about": "Proper divisors correspond to strictly larger principal ideals",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Proper divisors correspond to strictly larger principal ideals",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.proper"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.factors.proper.proof"
+        ]
       }
     },
     {

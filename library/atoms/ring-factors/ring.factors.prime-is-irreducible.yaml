@@ -3,9 +3,9 @@ kind: statement
 cluster: ring-factors
 status: draft
 body: |-
-  Let $R$ be an integral domain and let $a \in R$ be a nonzero prime element. Then $a$ is irreducible.
+  Let $R$ be an integral domain [[ring.forced.domain]] and let $a \in R$ be a nonzero prime element. Then $a$ is irreducible.
 
-  In detail, $a$ is not a unit, and if $a = bc$ with $b, c \in R$ then $b$ or $c$ is a unit.
+  In detail, $a$ is not a unit, and if $a = bc$ with $b, c \in R$ then $b$ or $c$ is a unit. The nonzero prime condition agrees with [[ring.content.criteria]], while [[ring.factors.prime-irreducible]] allows the zero prime.
 source:
   path: library/sources/A.p270-273.prime-irreducible.json
   part: prime-is-irreducible
@@ -14,9 +14,24 @@ references:
 requires:
 - atom: ring.factors.prime-irreducible
   capability: read
-  reason: Read prime and irreducible, with 0 allowed as a prime element, so that the word nonzero is a real hypothesis.
+  reason: Read prime and irreducible, with 0 allowed as a prime element, so that the word nonzero is a real
+    hypothesis.
+- atom: ring.content.criteria
+  capability: read
+  reason: Read primality through the nonzero product convention for the direct proof.
+- atom: ring.forced.domain
+  capability: read
+  reason: Read the domain condition under which a nonzero prime cannot split into two nonunits.
 relations:
 - relation: illuminates
   target: ring.content.ufd
-  reason: That statement assumes unique factorisation and gives both directions. This direction needs an integral domain
-    only.
+  reason: That statement assumes unique factorisation and gives both directions. This direction needs an integral
+    domain only.
+- target: ring.factors.false-converse
+  reason: The converse fails even when both tests exclude zero.
+  relation: illuminates
+- target: ring.factors.prime-ideal
+  reason: The proper nonzero ideal test makes the nonzero convention explicit.
+  relation: illuminates
+title: Nonzero primes are irreducible
+gist: In a domain the product test for a nonzero prime forces a unit in every factorisation.

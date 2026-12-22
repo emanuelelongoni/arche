@@ -1,0 +1,27 @@
+id: ring.factors.classes
+kind: statement
+cluster: ring-factors
+status: draft
+title: Associate classes in a domain
+gist: Association partitions a domain into the sets of all unit multiples of a fixed element.
+body: |-
+  For an integral domain [[ring.forced.domain]] $R$, the association relation of [[ring.factors.associates]] $a\sim b$ given by $(a)=(b)$ is an equivalence relation. Its **associate class** at $a$ is
+  $$[a]=\{b\in R:(b)=(a)\}=\{ua:u\in R^\times\}.$$
+  Here $R^\times$ is the set of units as in [[ring.content.criteria]]. In particular $[0]=\{0\}$. In $\mathbb Z$ the classes are $\{a,-a\}$ by [[grp.order.eg-preorders-on-groups]]. The signs coincide only at zero since $a=-a$ implies $2a=0$.
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Use equality of principal ideals as the defining relation.
+- atom: grp.order.eg-preorders-on-groups
+  capability: apply
+  reason: Identify the integer classes through mutual divisibility.
+- atom: ring.content.criteria
+  capability: read
+  reason: Identify the multipliers drawn from the unit group.
+- atom: ring.forced.domain
+  capability: read
+  reason: Identify where mutual divisibility gives an invertible multiplier, including the zero class.

@@ -1,0 +1,49 @@
+id: ring.factors.proper.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: When reverse inclusion is strict
+gist: The forward divisibility puts the smaller ideal inside the larger, and the missing reverse divisibility
+  excludes equality.
+body: |-
+  *The idea*
+
+  An ideal contains all multiples of any element it contains. So testing whether it contains another principal ideal requires just a test of the other generator. Failure of the opposite test leaves precisely the strict inclusions.
+
+  *The argument*
+
+  *Step 1.* We have $a\mid b$ exactly when $(b)\subseteq(a)$. By [[ring.factors.associates]], $a\mid b$ means $b\in(a)$. This puts every multiple of $b$ in $(a)$. Conversely $b$ lies in its own ideal, so the inclusion implies $b\in(a)$.
+
+  *Step 2.* Proper divisibility means $(b)\subsetneq(a)$. The two elements are associates precisely when $(a)=(b)$. Thus among inclusions obtained from $a\mid b$ we require exactly those that are strict. Equivalently $b\nmid a$, since the reverse divisibility would supply the missing inclusion. $\blacksquare$
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Translate a divisibility into membership and remove the equality case.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Read the generator test
+  output: We have $a\mid b$ exactly when $(b)\subseteq(a)$.
+- id: s2
+  title: Exclude equality
+  output: Proper divisibility means $(b)\subsetneq(a)$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in: []
+  note: Only commutative ideal arithmetic is used.
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalTests.lean
+  declaration: Arche.PrincipalTests.divisorTests
+  scope: Identifies divisibility with reverse inclusion and divisibility without equality of ideals with strict
+    reverse inclusion.
+proves: ring.factors.proper

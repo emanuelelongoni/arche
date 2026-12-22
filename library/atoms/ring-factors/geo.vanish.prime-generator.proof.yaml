@@ -1,0 +1,56 @@
+id: geo.vanish.prime-generator.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: The prime ideal of an irreducible polynomial
+gist: A polynomial ring in one variable over a field admits the principal ideal test for primality.
+body: |-
+  *The idea*
+
+  Polynomial division over a field supplies a generator for every ideal. This makes maximality among proper principal ideals enough to prove maximality among all proper ideals, which gives primality.
+
+  *The argument*
+
+  *Step 1.* For a field $K$ the ring $K[X]$ is a principal ideal domain. This is the quoted polynomial principal ideal theorem. In a nonzero ideal a polynomial of least degree generates it by division with remainder, while the zero ideal has generator $0$.
+
+  *Step 2.* For an irreducible $f\in K[X]$ the ideal $(f)$ is prime. By [[ring.factors.pid-prime]], $f$ is a prime element. Therefore [[ring.factors.prime-ideal]] gives a nonzero prime ideal of multiples of $f$. $\blacksquare$
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.pid-prime
+  capability: apply
+  reason: Use the principal ideal domain equivalence for the polynomial.
+- atom: ring.factors.prime-ideal
+  capability: apply
+  reason: Transfer its primality to the ideal of polynomial multiples.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Identify the ambient domain
+  output: For a field $K$ the ring $K[X]$ is a principal ideal domain.
+- id: s2
+  title: Pass to the generated ideal
+  output: For an irreducible $f\in K[X]$ the ideal $(f)$ is prime.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficient ring is a field.
+  used_in:
+  - s1
+- hypothesis: The polynomial is irreducible.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalTests.lean
+  declaration: Arche.PrincipalTests.polynomial
+  scope: Use the polynomial principal ideal instance, then pid and primeTest.
+proves: geo.vanish.prime-generator
+annotations:
+  quoted:
+  - Polynomials in a single variable over a field form a principal ideal domain.

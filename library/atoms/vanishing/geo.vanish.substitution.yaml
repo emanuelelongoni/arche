@@ -2,8 +2,10 @@ id: geo.vanish.substitution
 kind: explanation
 cluster: vanishing
 status: draft
-body: For a field K evaluate formal polynomials in n variables at tuples in Kⁿ. This ring map fixes
-  constants and sends Xⱼ to the jth coordinate. In one variable substitute the point itself.
+body: For a field $K$ [[ring.witt.field]] evaluate formal polynomials [[ring.content.polynomials]] in $n$ variables
+  at tuples in $K^n$ as in [[ring.poly.function]]. This ring map [[ring.forced.map]] fixes constants and sends
+  $X_j$ to the $j$th coordinate by [[ring.poly.evaluation]]. In one variable substitute the point itself. For
+  instance $X^2+1$ at $2$ over the rationals gives $4+1=5$.
 source:
   path: library/sources/A.p432-435.vanishing.json
   part: substitution
@@ -19,6 +21,11 @@ requires:
 - atom: ring.forced.map
   capability: read
   reason: Substitution must respect addition, multiplication and identity.
-annotations:
-  quoted:
-  - MvPolynomial.aeval in the general case. Polynomial.eval on the line.
+- atom: ring.poly.function
+  capability: read
+  reason: Evaluate coefficient arrays specifically at field points.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Justify the ring map and its values on constants and coordinates.
+title: Substitution at a field point
+gist: Evaluation at a field point fixes scalars and replaces each variable by its coordinate.

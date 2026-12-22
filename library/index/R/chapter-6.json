@@ -334,9 +334,15 @@
         151
       ],
       "about": "Equal polynomials are equal functions, but x²−x over Z/2 is the zero function and not the zero polynomial.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Equal polynomials are equal functions, but x²−x over Z/2 is the zero function and not the zero polynomial."
+      "status": "exact",
+      "atoms": [
+        "ring.poly.equality",
+        "ring.poly.identity",
+        "ring.poly.identity.proof",
+        "ring.poly.false-evaluation",
+        "ring.poly.false-evaluation.witness"
+      ],
+      "note": "Use X for x and u for the unary polynomial. Coefficients stay on the left."
     },
     {
       "ticket": 468,
@@ -1226,8 +1232,9 @@
         "grp.abelian.maximal-order-and-exponent"
       ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed"
+      },
+      "note": "The exponent equals the attained largest order. The book quotes this result."
     },
     {
       "ticket": 463,
@@ -1240,14 +1247,16 @@
       "about": "A finite subgroup of the multiplicative group of a field is cyclic.",
       "status": "exact",
       "atoms": [
-        "grp.abelian.finite-subgroup-of-field-cyclic"
+        "grp.abelian.finite-subgroup-of-field-cyclic",
+        "grp.foundations.primitive-root-mod-p"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.abelian.finite-subgroup-of-field-cyclic"
+          "grp.abelian.finite-subgroup-of-field-cyclic.proof-roots-against-exponent"
         ]
-      }
+      },
+      "note": "The root argument for X^e−1 uses exactly the exponent e and group order. The residue statement is a specialization."
     },
     {
       "ticket": 463,
@@ -1258,12 +1267,14 @@
         161
       ],
       "about": "A polynomial in n variables gives a function on R^n; its zero set.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.poly.function",
+        "ring.poly.evaluation",
         "geo.vanish.substitution",
         "geo.vanish.dictionary"
       ],
-      "gap": "Defined over a field only."
+      "note": "Use p, d, c_d and a for the polynomial, exponent vector, coefficient and tuple. Z(p) is the inverse image of zero."
     },
     {
       "ticket": 463,
@@ -1274,9 +1285,12 @@
         162
       ],
       "about": "(x²−x)y vanishes on all of (Z/2)² without being the zero polynomial.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "(x²−x)y vanishes on all of (Z/2)² without being the zero polynomial."
+      "status": "exact",
+      "atoms": [
+        "ring.poly.false-evaluation",
+        "ring.poly.false-evaluation.witness"
+      ],
+      "note": "Write v=(X²−X)Y, capitalizing both variables."
     },
     {
       "ticket": 463,
@@ -1287,9 +1301,12 @@
         162
       ],
       "about": "x−y has infinitely many real zeros and is not the zero polynomial.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "x−y has infinitely many real zeros and is not the zero polynomial."
+      "status": "exact",
+      "atoms": [
+        "ring.poly.false-infinite",
+        "ring.poly.false-infinite.witness"
+      ],
+      "note": "X−Y vanishes on (t,t) and fails at (1,0)."
     },
     {
       "ticket": 463,
@@ -1300,12 +1317,19 @@
         162
       ],
       "about": "Over an infinite integral domain, a polynomial in n variables that is the zero function is the zero polynomial.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Over an infinite integral domain, a polynomial in n variables that is the zero function is the zero polynomial.",
+      "status": "exact",
+      "atoms": [
+        "ring.poly.identity",
+        "ring.poly.grid"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.poly.identity.proof",
+          "ring.poly.grid.proof"
+        ]
+      },
+      "note": "Keep p, m and q_j. Write X for x, j for k, a for (a_1,…,a_{n−1}), and f_a(T) for p(a,x_n). Use S for the infinite subset. Take S=R. Lean permutes the last coordinate to the first and starts at zero variables."
     },
     {
       "ticket": 463,
@@ -1316,16 +1340,29 @@
         163
       ],
       "about": "A polynomial over a field that vanishes at all points with coordinates in an infinite subfield is zero.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A polynomial over a field that vanishes at all points with coordinates in an infinite subfield is zero.",
+      "status": "exact",
+      "atoms": [
+        "ring.poly.subfield",
+        "ring.poly.grid",
+        "ring.poly.positive"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The statement is right, but the remark before it suggests that an infinite subfield is needed because a plain infinite subset would not do. An infinite subset S is enough if the polynomial vanishes on all of S^n, by the induction of Theorem 6.21. And in n variables the zero set contains K^n, not just the subfield K."
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "The theorem is true. Read the preceding zero set condition and vanishing on K as containment of K^n, not equality with K. Necessity of subfield closure would be false. Positive reals exclude zero but their full Cartesian power suffices.",
+        "corrected": [
+          "ring.poly.subfield",
+          "ring.poly.grid",
+          "ring.poly.positive"
+        ]
       },
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.poly.subfield.proof"
+        ]
+      },
+      "note": "Write E for the ambient field F, K for the subfield, p for the polynomial and d for a multi-index. Write c_d for λ_{i_1,…,i_n}, b_i for β_k and λ_i(c_d) for a_{i_1,…,i_n,k}. The bracketed sum is p_i and the inputs remain a. The second proof uses the image grid."
     },
     {
       "ticket": 441,
@@ -2801,21 +2838,31 @@
         179
       ],
       "about": "Prove the vanishing theorem in several variables, and explain why infinitely many zeros are not enough.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Prove the vanishing theorem in several variables, and explain why infinitely many zeros are not enough.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.poly.zeros"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer does not address the second question. The induction would need infinitely many values of the last variable for each point, which an infinite zero set such as the line x = y does not give. The answer also swaps F for R and writes x^n for x\\_n."
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "Read F as R, x^n in the linear term as x_n, k ≤ n as k < n and αx_{n−1} in the specialized coefficient as α_{n−1}. Use m for d and f_a(T) for q(x_n). The answer omits the second part. The diagonal has just one point above each first coordinate.",
+        "corrected": [
+          "x.ring.poly.zeros.solution",
+          "ring.poly.grid.proof"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           179,
           179
         ],
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "x.ring.poly.zeros.solution"
+        ]
+      },
+      "note": "Use p, q_j, a, t and R consistently, with n−1 fixed coordinates. The solution cites ring.poly.grid, whose induction is in ring.poly.grid.proof, and supplies the omitted diagonal test."
     },
     {
       "ticket": 468,

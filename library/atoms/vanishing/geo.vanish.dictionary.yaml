@@ -2,10 +2,11 @@ id: geo.vanish.dictionary
 kind: definition
 cluster: vanishing
 status: draft
-body: Over a field K, affine n-space consists of n-tuples in K. I(S) is the ideal of polynomials
-  zero on every point of S. V(J) is the set of tuples where all members of J vanish. On the line
-  take points in K. In both cases the ideal conditions follow by evaluation of zero, sums and arbitrary
-  multiples.
+body: Over a field $K$ [[ring.witt.field]], affine $n$-space consists of $n$-tuples in $K$. Write $I(S)$ for
+  the ideal [[ring.split.ideals]] of polynomials zero on every point of $S\subseteq K^n$. For an ideal $J$
+  of $K[X_1,\ldots,X_n]$, $V(J)$ is the set of tuples where all members of $J$ vanish. On the line take points
+  in $K$. In both cases the ideal conditions follow by evaluation of zero, sums and arbitrary multiples [[geo.vanish.substitution]].
+  For example $X-2$ belongs to $I(\{2\})$ over the rationals because $2-2=0$.
 source:
   path: library/sources/A.p432-435.vanishing.json
   part: dictionary
@@ -24,9 +25,11 @@ requires:
 lean:
   path: lean/Arche/Lessons/Vanishing.lean
   declaration: Arche.Vanishing.vanish
-  scope: vanish builds the ideal in one variable. idealLaws checks the three closure conditions on
-    tuples for MvPolynomial.vanishingIdeal. The V definitions are points and MvPolynomial.zeroLocus.
+  scope: vanish builds the ideal in one variable. idealLaws checks the three closure conditions on tuples for
+    MvPolynomial.vanishingIdeal. The V definitions are points and MvPolynomial.zeroLocus.
 relations:
 - relation: contrasts-with
   target: ring.spec.closed
   reason: That V takes prime ideals as points. Here all coordinates must be field elements.
+title: Vanishing ideals and sets of field points
+gist: The ideal I(S) collects polynomials vanishing on a point set. V(J) collects common zeros of an ideal.

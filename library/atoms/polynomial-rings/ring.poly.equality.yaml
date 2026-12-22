@@ -1,0 +1,24 @@
+id: ring.poly.equality
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: What formal equality implies
+gist: Equal formal polynomials give equal values everywhere, and the zero polynomial vanishes everywhere.
+body: Over any ring [[ring.divisors.ring]], let $p,q$ be polynomials in $n\ge0$ commuting variables with the
+  ordered substitution of [[ring.poly.function]]. If $p=q$, then $p(a)=q(a)$ for every tuple $a$. The formal
+  zero polynomial takes only the value $0$. Both assertions include ordinary univariate polynomials.
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.function
+  capability: read
+  reason: Keep coefficient order fixed when comparing two evaluations.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Allow coefficients that need not commute with the argument.
+relations:
+- target: ring.poly.false-evaluation
+  reason: The converse fails even modulo two.
+  relation: illuminates

@@ -15,9 +15,9 @@ body: |-
   $$\pi^{-1}L_1\supseteq\pi^{-1}L_2\supseteq\cdots.$$
   These ideals stabilise by [[ring.chains.conditions]]. Applying $\pi$ recovers every $L_i$ by surjectivity, so the original chain stabilises too.
 
-  *Step 2.* If $P$ is prime then $P$ is maximal. The quoted prime quotient criterion makes $R/P$ an integral domain. Since this quotient is Artinian, [[ring.artinian.field]] makes it a field. The ambient ring is commutative with identity, so [[ring.maximal.field]] gives maximality of $P$.
+  *Step 2.* If $P$ is prime then $P$ is maximal. The prime quotient criterion [[ring.spec.quotient-domain]] makes $R/P$ an integral domain. Since this quotient is Artinian, [[ring.artinian.field]] makes it a field. The ambient ring is commutative with identity, so [[ring.maximal.field]] gives maximality of $P$.
 
-  *Step 3.* Every maximal $P$ is prime. For the converse, the field quotient given by [[ring.maximal.field]] has no zero divisors by [[ring.divisors.field]], which is the reverse direction of the same quoted prime quotient criterion. $\blacksquare$
+  *Step 3.* Every maximal $P$ is prime. If $P$ is maximal, [[ring.maximal.field]] makes $R/P$ a field and [[ring.divisors.field]] makes this field a domain. Reading [[ring.spec.quotient-domain]] from the quotient back to the ideal gives primality of $P$. $\blacksquare$
 source:
   path: library/evidence/artinian-radicals.md
   original: true
@@ -38,6 +38,9 @@ requires:
 - atom: ring.divisors.field
   capability: apply
   reason: Obtain the domain property for the reverse implication.
+- atom: ring.spec.quotient-domain
+  capability: apply
+  reason: Pass from a prime ideal to a domain and back from a domain to a prime ideal.
 parts:
 - id: idea
   title: The idea
@@ -80,7 +83,7 @@ techniques:
   span:
   - s1
   - s3
-annotations:
-  quoted:
-  - 'A commutative quotient is a domain precisely for a prime ideal, by ring.spec.quotient-domain from #434.
-    The converse also appears as ring.spec.maximal there.'
+- atom: tech.lift-from-a-quotient
+  citation: Lift a descending sequence of ideals along the projection and recover it by surjectivity.
+  span:
+  - s1

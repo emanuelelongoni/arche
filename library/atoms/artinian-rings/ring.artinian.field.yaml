@@ -20,3 +20,8 @@ requires:
 - atom: ring.witt.field
   capability: read
   reason: Recognise the conclusion about inverses of all nonzero elements.
+relations:
+- target: ring.residues.finite-domain
+  reason: In the finite case the injection given by a nonzero multiplier already hits the identity, without
+    an argument by ideal powers.
+  relation: illuminates

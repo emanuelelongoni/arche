@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If infinitely many maximal ideals exist, some $M_{k+1}$ contains $\bigcap_{i=1}^{k}M_i$ for distinct $M_1,\ldots,M_{k+1}$. Choose a sequence of distinct maximal ideals $M_1,M_2,\ldots$ from the infinite family. The intersections $B_j=\bigcap_{i=1}^j M_i$ descend because adding a condition can only remove elements. By [[ring.chains.conditions]], for some $k\ge1$,
+  *Step 1.* If infinitely many maximal ideals exist, some $M_{k+1}$ contains $\bigcap_{i=1}^{k}M_i$ for distinct $M_1,\ldots,M_{k+1}$. After any finite list of distinct maximal ideals, infinitely many remain. Dependent choice therefore supplies a sequence $M_1,M_2,\ldots$ without repetitions. The intersections $B_j=\bigcap_{i=1}^j M_i$ descend because adding a condition can only remove elements. By [[ring.chains.conditions]], for some $k\ge1$,
   $$B_k=B_{k+1}=B_k\cap M_{k+1}.$$
   This equality puts $B_k$ inside $M_{k+1}$.
 
@@ -19,9 +19,13 @@ body: |-
   $$M_1\cdots M_k=B_k\subseteq M_{k+1}.$$
   When $k=1$ this is simply the containment already obtained.
 
-  *Step 3.* The maximal ideals form a finite set. The maximal ideal $M_{k+1}$ is prime by [[ring.artinian.primes]]. By the quoted finite-product test for a prime, some $M_i$ with $1\le i\le k$ lies inside $M_{k+1}$, immediately so for a single factor. Maximality [[ring.maximal.definition]] and properness force
+  *Step 3.* The maximal ideals form a finite set. The maximal ideal $M_{k+1}$ is prime by [[ring.spec.maximal]]. For $k\ge2$ the finite-product test [[ring.spec.products]] shows that some $M_i$ with $1\le i\le k$ lies inside $M_{k+1}$. For a single factor the product itself is that factor. Maximality [[ring.maximal.definition]] and properness force
   $$M_i=M_{k+1},$$
   contradicting the choice of distinct ideals. The assumed infinite family cannot exist. $\blacksquare$
+
+  *Remarks*
+
+  The product equality explains the role of coprimality, but the inclusion $M_1\cdots M_k\subseteq B_k$ suffices. For arbitrary ideals each generating product belongs to each factor by absorption, so the entire product lies in the intersection [[ring.crt.ordered]].
 source:
   path: library/evidence/artinian-radicals.md
   original: true
@@ -36,17 +40,25 @@ requires:
 - atom: ring.crt.intersection
   capability: apply
   reason: Write the stationary finite intersection as a product.
-- atom: ring.artinian.primes
-  capability: apply
-  reason: Obtain primality of the additional maximal ideal.
 - atom: ring.maximal.definition
   capability: apply
   reason: Turn containment in a proper ideal into equality.
+- atom: ring.spec.maximal
+  capability: apply
+  reason: Recognise the next maximal ideal as a prime without a chain hypothesis.
+- atom: ring.spec.products
+  capability: apply
+  reason: Find a factor inside the next prime when the product has at least two factors.
+- atom: ring.crt.ordered
+  capability: apply
+  reason: Use the generators to see why the weaker inclusion holds for arbitrary factors.
 parts:
 - id: idea
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   title: Stabilise the intersections
@@ -61,12 +73,12 @@ steps:
   title: Force a repetition
   output: The maximal ideals form a finite set.
   after:
+  - s1
   - s2
 hypotheses:
 - hypothesis: The ring is Artinian.
   used_in:
   - s1
-  - s3
 - hypothesis: Multiplication is commutative.
   used_in:
   - s2
@@ -82,6 +94,3 @@ techniques:
   citation: Stop the sequence of finite intersections.
   span:
   - s1
-annotations:
-  quoted:
-  - 'A prime ideal containing a finite nonempty product contains some factor, by ring.spec.products from #434.'

@@ -1,0 +1,56 @@
+id: ring.spec.zero.proof
+kind: proof
+cluster: ring-spectrum
+status: draft
+title: Primality at zero
+gist: For the zero ideal, membership means equality to zero.
+body: |-
+  *The idea*
+
+  In a commutative ring $R$ with identity, the zero ideal contains a single element. Since $a\in(0)$ means $a=0$, properness means the ring is nonzero and the prime test says exactly that a zero product has a zero factor.
+
+  *The argument*
+
+  *Step 1.* The zero ideal is proper exactly when $1\ne0$. If $1=0$ then every $a=a\cdot1=a\cdot0=0$. Conversely if the whole ring equals $(0)$, it contains no element distinct from zero, including the identity.
+
+  *Step 2.* The product condition is the domain test for zero products. Since $a\in(0)$ means $a=0$, the prime condition becomes
+  $$ab=0\implies a=0\text{ or }b=0.$$
+  Together with $1\ne0$ this is exactly the definition of a domain. Both translations are reversible. $\blacksquare$
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 34
+  last: 34
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Recognise the condition on a zero product in R.
+- atom: ring.spec.prime
+  capability: apply
+  reason: Read membership in the singleton ideal as vanishing.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Properness
+  output: The zero ideal is proper exactly when $1\ne0$.
+  after: []
+- id: s2
+  title: Zero products
+  output: The product condition is the domain test for zero products.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PrimeIdeals.lean
+  declaration: Arche.PrimeIdeals.zero
+  scope: Translates properness and product membership at the bottom ideal in both directions.
+proves: ring.spec.zero
+hypotheses:
+- hypothesis: R is a commutative ring with identity.
+  used_in:
+  - s1
+  - s2

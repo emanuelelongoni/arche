@@ -62,11 +62,59 @@ theorem outside : (1 : A ⧸ J) ≠ 0 ∧ (1 : A ⧸ J) ∉ I := by
   obtain ⟨n,_,e⟩ := each _ h
   exact ne (by simpa using e)
 
+theorem sharp :
+    (y 1 + y 2) ^ 3 = 3 * y 1 * y 2 ^ 2 ∧ 3 * y 1 * y 2 ^ 2 ≠ 0 := by
+  constructor
+  · have h : y 1 ^ 2 = 0 := relation 1
+    have g : y 2 ^ 3 = 0 := relation 2
+    calc
+      _ = y 1 ^ 2 * (y 1 + 3 * y 2) + 3 * y 1 * y 2 ^ 2 + y 2 ^ 3 := by ring
+      _ = _ := by rw [h, g, zero_mul, zero_add, add_zero]
+  let d : ℕ →₀ ℕ := Finsupp.single 1 1 + Finsupp.single 2 2
+  have vanish (p : A) (hp : p ∈ J) : ∀ q : A, (p * q).coeff d = 0 := by
+    unfold J Ideal.span at hp
+    induction hp using Submodule.span_induction with
+    | mem z hz =>
+      obtain ⟨i,rfl⟩ := hz
+      have ne : ¬ Finsupp.single i (i+1) ≤ d := by
+        intro e
+        have h := e i
+        by_cases h1 : i = 1
+        · subst i
+          simp [d] at h
+        by_cases h2 : i = 2
+        · subst i
+          simp [d] at h
+        simp [d, Ne.symm h1, Ne.symm h2] at h
+      intro q
+      dsimp only
+      rw [MvPolynomial.X_pow_eq_monomial, MvPolynomial.coeff_monomial_mul', ite_eq_right ne]
+    | zero => simp
+    | add a b _ _ ha hb =>
+      intro q
+      simp [add_mul, ha, hb]
+    | smul a b _ h =>
+      intro q
+      rw [smul_eq_mul, mul_comm a b, mul_assoc]
+      exact h _
+  let p := (MvPolynomial.monomial d (3 : ℝ) : A)
+  have ep : Ideal.Quotient.mk J p = 3 * y 1 * y 2 ^ 2 := by
+    have he : p = MvPolynomial.C (3 : ℝ) * MvPolynomial.X 1 * MvPolynomial.X 2 ^ 2 := by
+      dsimp [p,d]
+      rw [MvPolynomial.monomial_add_single, ← MvPolynomial.C_mul_X_pow_eq_monomial, pow_one]
+    rw [he, map_mul, map_mul, map_pow, map_ofNat, map_ofNat]
+    rfl
+  rw [← ep, Ne, Ideal.Quotient.eq_zero_iff_mem]
+  intro hp
+  have eq := vanish p hp 1
+  simp [p] at eq
+
 theorem exercise :
     (∀ x ∈ I, ∃ n : ℕ, 0 < n ∧ x ^ n = 0) ∧
     (∀ n : ℕ, 0 < n → y n ∈ I ∧ y n ^ n ≠ 0 ∧ I ^ n ≠ ⊥) ∧
-    y 1 ^ 2 = 0 ∧ y 2 ^ 2 ≠ 0 ∧ (y 1 + y 2) ^ 4 = 0 := by
-  refine ⟨each, ?_, relation 1, survives 2, ?_⟩
+    y 1 ^ 2 = 0 ∧ y 2 ^ 2 ≠ 0 ∧ (y 1 + y 2) ^ 4 = 0 ∧
+    ((y 1 + y 2) ^ 3 = 3 * y 1 * y 2 ^ 2 ∧ 3 * y 1 * y 2 ^ 2 ≠ 0) := by
+  refine ⟨each, ?_, relation 1, survives 2, ?_, sharp⟩
   case refine_2 =>
     exact (Commute.all _ _).add_pow_eq_zero_of_add_le_succ_of_pow_eq_zero (relation 1) (relation 2) (by decide)
   intro n hn

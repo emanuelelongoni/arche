@@ -385,3 +385,4 @@ import Arche.Lessons.Rings.LocalCriteria
 import Arche.Lessons.Rings.IdealProducts
 import Arche.Lessons.Rings.ArtinianTests
 import Arche.Lessons.Rings.NilVariables
+import Arche.Lessons.Rings.PrimeIdeals

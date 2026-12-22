@@ -18,9 +18,13 @@ body: |-
   $$u^jv^{a+b-1-j}.$$
   If $j<a$, the other exponent is at least $b$. Otherwise $j\ge a$. Thus all words vanish. Iterating this argument handles any finite sum of the given terms, including the empty sum $0$ killed by exponent $1$. For example $(y_2+y_3)^4=0$ because terms with fewer than two copies of $y_2$ have at least three copies of $y_3$. This proves nilness by [[ring.artinian.nil]].
 
-  *Step 3.* $y_{n+1}^{\,n}\ne0$ for every $n\ge1$. Use the quoted evaluation law to substitute $x_{n+1}=T$ and all other variables $0$ in $\mathbb R[T]$. Each polynomial involves finitely many variables [[ring.seq.variables]], so substitution preserves sums and products. All generators of $J$ map to zero except $x_{n+1}^{n+1}$, which maps to $T^{n+1}$. Thus [[ring.ideals.linear]] gives
+  *Step 3.* $y_{n+1}^{\,n}\ne0$ for every $n\ge1$. Each polynomial uses only finitely many variables [[ring.seq.variables]], so it suffices to substitute into finite expressions. Use the evaluation rule [[ring.chains.evaluation]] with values in $\mathbb R[T]$, regarding real coefficients as constant polynomials. Send $x_{n+1}$ to $T$ and the other variables to zero. The same rule works with this commutative target because substitution multiplies the assigned powers on each monomial and extends by addition. Exponents add under multiplication, so distributivity gives preservation of products as well. All generators of $J$ map to zero except $x_{n+1}^{n+1}$, which maps to $T^{n+1}$. Thus [[ring.ideals.linear]] gives
   $$J\longmapsto (T^{n+1}),\qquad x_{n+1}^{n}\longmapsto T^n.$$
   A multiple of $T^{n+1}$ has zero coefficient at exponent $n$ by [[ring.content.polynomials]], whereas $T^n$ has coefficient $1$. Hence $x_{n+1}^n\notin J$, proving the nonvanishing in the quotient [[ring.quotient.ring]].
+
+  The coefficient test also shows why the fourth power in the example cannot be replaced by the third. The relations $y_2^2=y_3^3=0$ leave just
+  $$(y_2+y_3)^3=3y_2y_3^2.$$
+  Every monomial in a multiple of $x_i^i$ has exponent at least $i$ in $x_i$, so no such multiple can contribute to the coefficient of $x_2x_3^2$. Finite sums of these multiples still have coefficient zero there. But $3x_2x_3^2$ has coefficient $3\ne0$ over $\mathbb R$, so its class is nonzero.
 
   *Step 4.* No positive power of $I$ vanishes. Since $n+1\ge2$, the element $y_{n+1}$ is among the generators of $I$. By [[ring.crt.ordered]], its nonzero $n$th power belongs to $I^n$. This excludes every exponent in [[ring.crt.nilpotent]]. $\blacksquare$
 source:
@@ -49,6 +53,9 @@ requires:
 - atom: ring.crt.nilpotent
   capability: apply
   reason: Reject nilpotence by showing each positive ideal power is nonzero.
+- atom: ring.chains.evaluation
+  capability: apply
+  reason: Evaluate the finitely many variables in each expression with real coefficients embedded as constants.
 parts:
 - id: idea
   title: The idea
@@ -82,7 +89,6 @@ hypotheses:
   - s3
 - hypothesis: The coefficient field is the real field.
   used_in:
-  - s2
   - s3
 - hypothesis: The tested exponent $n$ is positive.
   used_in:
@@ -93,14 +99,16 @@ lean:
   scope: Coordinate i in Lean is the variable numbered i+1. Submodule.span_induction and Commute.add_pow_add_eq_zero_of_pow_eq_zero
     perform the repeated expansion. MvPolynomial.eval₂Hom and Polynomial.X_pow_dvd_iff separate the surviving
     power. States all positive exponents and nilness. Includes the examples with the squares and the fourth
-    power of the sum.
+    power of the sum. The sharp lemma computes the cube and tests the coefficient of the surviving monomial
+    by induction on the ideal span.
 proves: ring.artinian.variables
 techniques:
 - atom: tech.expand-a-power-of-a-sum-of-commuting-nilpotents
   citation: Iterate the two-summand expansion along the finite sum.
   span:
   - s2
-annotations:
-  quoted:
-  - 'Substitution uses ring.poly.evaluation from #463 on each finite set of variables and the polynomial coefficient
-    rules of ring.poly.degree from #424.'
+relations:
+- target: ring.chains.separate.proof
+  reason: Both substitutions keep one variable and kill the others. Here the remaining variable must retain
+    its lower powers.
+  relation: illuminates

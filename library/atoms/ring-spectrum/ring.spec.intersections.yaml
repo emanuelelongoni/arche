@@ -1,0 +1,21 @@
+id: ring.spec.intersections
+kind: statement
+cluster: ring-spectrum
+status: draft
+title: Finite intersections inside a prime
+gist: A prime containing a finite intersection contains one of the ideals and equality forces equality with
+  a member.
+body: |-
+  Let $P$ be a prime ideal of a commutative unital ring $R$. For any finite family of ideals $I_j$ of $R$,
+  $$\bigcap_j I_j\subseteq P\implies I_k\subseteq P\text{ for some }k,$$
+  and if $\bigcap_j I_j=P$ then $I_k=P$ for some $k$. The empty intersection is $R$.
+source:
+  path: library/evidence/prime-ideals.md
+  original: true
+  first: 27
+  last: 27
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Use a proper prime even for the empty family.

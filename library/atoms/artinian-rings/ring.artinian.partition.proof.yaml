@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For some $k\ge1$ and $r\in R$, $a^k(1-ar)=0$. Fix $a\ne0$. The $i$th power of $(a)$ is $(a^i)$ by [[ring.crt.principal-power]]. Every multiple of $a^{i+1}$ is a multiple of $a^i$ by [[ring.ideals.principal]], so [[ring.chains.conditions]] gives
+  *Step 1.* For each nonzero $a\in R$ there are $k\ge1$ and $r\in R$ with $a^k(1-ar)=0$. Every multiple of $a^{i+1}$ is a multiple of $a^i$ by [[ring.ideals.principal]], so [[ring.chains.conditions]] gives
   $$(a)\supseteq(a^2)\supseteq\cdots,\qquad (a^k)=(a^{k+1}).$$
   Membership of $a^k$ on the right gives $a^k=a^{k+1}r$. Subtracting and distributing [[ring.divisors.laws]] yields the equation.
 
@@ -46,9 +46,6 @@ requires:
 - atom: ring.ideals.unit
   capability: apply
   reason: Rule out the unit class inside a proper ideal.
-- atom: ring.crt.principal-power
-  capability: apply
-  reason: Compare powers of the principal ideal with ideals of powers.
 parts:
 - id: idea
   title: The idea
@@ -57,7 +54,7 @@ parts:
 steps:
 - id: s1
   title: Find a stationary power
-  output: For some $k\ge1$ and $r\in R$, $a^k(1-ar)=0$.
+  output: For each nonzero $a\in R$ there are $k\ge1$ and $r\in R$ with $a^k(1-ar)=0$.
 - id: s2
   title: Remove the extra factors
   output: Each nonzero element is either a unit or a zero divisor, never both.

@@ -5,11 +5,13 @@ status: draft
 title: Nil ideals and the index of a nilpotent ideal
 gist: A nil ideal permits a different exponent for each element. Nilpotence imposes a bound on all products.
 body: |-
-  In a commutative ring with identity let $I$ be an ideal [[ring.split.ideals]]. Call it **nil** when every $a\in I$ is nilpotent [[ring.spec.nil]], so for each $a$ some positive integer $n_a$ satisfies $a^{n_a}=0$.
+  In a ring with identity let $I$ be a two-sided ideal [[ring.split.ideals]]. Call it **nil** when every $a\in I$ is nilpotent [[ring.spec.nil]], so for each $a$ some positive integer $n_a$ satisfies $a^{n_a}=0$.
+
+  In particular the nilradical of a commutative ring is nil. It is the intersection of all prime ideals, and [[ring.spec.radical]] says that every member is nilpotent.
 
   For a **nilpotent ideal** [[ring.crt.nilpotent]] its **index of nilpotence** is the least positive $s$ with $I^s=(0)$. By [[ring.crt.nilpotent-test]], this tests every product of $s$ members, which may all be different. For instance the even ideal modulo $4$ has index $2$ since it contains the nonzero class of $2$ but its square vanishes [[ring.artinian.false-repeat.witness]].
 
-  A similar change of quantifiers occurs for groups. A finite exponent bounds the orders of all elements [[grp.foundations.exponent-and-element-orders]]. In a periodic group each element has finite order, yet a common exponent can fail to exist [[grp.foundations.false-torsion-group-finite-exponent]]. The complex roots of unity illustrate this failure [[grp.foundations.false-torsion-group-finite-exponent.witness]]. The ideal condition goes further by testing mixed products as well as powers.
+  A similar change of quantifiers occurs for groups. A finite exponent bounds the orders of all elements [[grp.foundations.exponent-and-element-orders]]. In a periodic group each element has finite order, yet a common exponent can fail to exist [[grp.foundations.false-torsion-group-finite-exponent]]. The complex roots of unity illustrate this failure [[grp.foundations.false-torsion-group-finite-exponent.witness]]. Nilpotence of an ideal goes further by testing mixed products as well as powers.
 source:
   path: library/evidence/artinian-radicals.md
   original: true
@@ -30,6 +32,9 @@ requires:
 - atom: grp.foundations.exponent-and-element-orders
   capability: apply
   reason: Compare the common bound with the orders of individual group elements.
+- atom: ring.spec.radical
+  capability: apply
+  reason: Identify the elements of the intersection of primes as nilpotents.
 relations:
 - target: ring.artinian.false-repeat.witness
   reason: Read the least vanishing exponent off the nonzero even ideal and its square.

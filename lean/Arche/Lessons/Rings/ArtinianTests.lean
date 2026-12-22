@@ -15,7 +15,7 @@ theorem indeterminate (K : Type*) [Field K] :
 
 variable {R : Type*} [CommRing R]
 
-theorem nilOfPower (I : Ideal R) (n : ℕ) (hn : 0 < n) (h : I ^ n = ⊥) :
+theorem nilOfPower {A : Type*} [Ring A] (I : Ideal A) (n : ℕ) (hn : 0 < n) (h : I ^ n = ⊥) :
     ∀ a ∈ I, a ^ n = 0 ∧ ∃ k : ℕ, 0 < k ∧ a ^ k = 0 := by
   intro a ha
   have hm := Ideal.pow_mem_pow ha n

@@ -1,0 +1,26 @@
+id: ring.quadratic.quotient
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: Exact division in a domain
+gist: If $a\ne0$ divides $b$ in a domain, the cofactor is unique.
+body: In an integral domain $R$ as in [[ring.forced.domain]], let $a\ne0$ divide $b$, meaning $b=ac$ for
+  some $c\in R$. Exactly one such $c$ exists. Write $b/a$ for this cofactor only under these conditions.
+  For example $12/3=4$ in $\mathbb Z$, but $5/3$ has no integer cofactor.
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 22
+  last: 22
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: The domain product condition lets us cancel the fixed nonzero divisor and so gives uniqueness.
+relations:
+- target: ring.quadratic.false-zero-quotient.witness
+  relation: illuminates
+  reason: See why the exclusion of zero as the denominator matters.
+- target: ring.divisibility.quotient
+  relation: illuminates
+  reason: Specialising the cofactor law to the integers gives the exact integer quotient.

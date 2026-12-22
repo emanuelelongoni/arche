@@ -1,0 +1,29 @@
+id: x.ring.quadratic.prime
+kind: problem
+cluster: quadratic-rings
+status: draft
+title: The zero ideal and the domain law
+gist: Relate a condition on products to a condition on an ideal.
+body: For a commutative ring $R$ with identity, prove that $R$ is an integral domain exactly when $(0)$
+  is a prime ideal. Include the case $1=0$.
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 34
+  last: 34
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Identify which two domain conditions must be recovered.
+- atom: ring.spec.prime
+  capability: read
+  reason: Use properness as well as the product condition.
+exercises:
+- atom: ring.forced.domain
+  capability: apply
+- atom: ring.spec.prime
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

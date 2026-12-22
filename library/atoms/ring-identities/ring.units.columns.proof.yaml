@@ -21,7 +21,7 @@ body: |-
   $$T_A(T_B e_j)=T_A B_j=\sum_{k\in\operatorname{supp}B_j}B_{kj}A_k.$$
   This vector lies in $V$ and its $i$th coordinate is exactly the proposed product entry. Thus column $j$ of $AB$ is $T_A(T_B e_j)$ for every $j$, so the correspondence by columns gives $T_{AB}=T_A\circ T_B$. For example, if $B_0=2e_1-e_4$, then $(AB)_0=2A_1-A_4$ even if the first row of $A$ has infinitely many nonzero entries.
 
-  *Step 4.* The operations give a ring with the stated identity. Adding or negating columns adds or negates their maps and preserves finite support, so the additive abelian group laws hold coordinatewise with the zero matrix. Composition is associative since both bracketings send $x$ to $T_A(T_B(T_C x))$. Linearity on the left and pointwise addition on the right give
+  *Step 4.* The operations give a ring with the stated identity. The linear endomorphisms of $V$ form a ring by [[ring.seq.endomorphisms.linear]]. Adding or negating columns adds or negates their maps and preserves finite support, so the additive abelian group laws hold coordinatewise with the zero matrix. Composition is associative since both bracketings send $x$ to $T_A(T_B(T_C x))$. Linearity on the left and pointwise addition on the right give
   $$T_A((T_B+T_C)x)=T_A(T_Bx)+T_A(T_Cx),\qquad (T_A+T_B)(T_Cx)=T_A(T_Cx)+T_B(T_Cx).$$
   The diagonal matrix sends every $e_j$ to itself, so composition on either side leaves the map unchanged. The bijection transfers all the laws of [[ring.divisors.ring]] to the matrices. $\blacksquare$
 source:
@@ -35,6 +35,9 @@ requires:
 - atom: ring.divisors.ring
   capability: apply
   reason: Collect both distributive laws and the other axioms after transport.
+- atom: ring.seq.endomorphisms.linear
+  capability: apply
+  reason: Apply the endomorphism ring laws on finitely supported vectors before transferring them to columns.
 parts:
 - id: idea
   title: The idea

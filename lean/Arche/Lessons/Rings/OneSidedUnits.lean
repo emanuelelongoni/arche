@@ -1,4 +1,5 @@
 import Mathlib
+import Arche.Lessons.Rings.FunctionExamples
 
 namespace Arche.OneSidedUnits
 variable {R : Type*} [Ring R] {a b : R}
@@ -93,21 +94,18 @@ theorem cycle (h : a*b = 1) :
 
 noncomputable section
 abbrev Seq := ℕ → ℝ
-def left : Module.End ℝ Seq where
-  toFun x i := x (i+1)
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-def right : Module.End ℝ Seq where
-  toFun x i := Nat.casesOn i 0 x
-  map_add' x y := by ext i; cases i <;> simp
-  map_smul' r x := by ext i; cases i <;> simp
+abbrev left : Module.End ℝ Seq := FunctionExamples.leftShift ℝ
+abbrev right : Module.End ℝ Seq := FunctionExamples.rightShift ℝ
 
 theorem shifts :
     left * right = 1 ∧ IsUnit (left * right) ∧ ¬IsUnit left ∧ ¬IsUnit right ∧
     right * left ≠ left * right ∧
     (∃ f g : Seq → Seq, f ∘ (g+g) ≠ f ∘ g + f ∘ g) ∧
     ∀ T : Module.End ℝ Seq, IsUnit T ↔ Function.Bijective T := by
-  have h : left * right = 1 := rfl
+  have h : left * right = 1 := by
+    ext x n
+    exact ((FunctionExamples.shifts ℝ).1 (right x) n).2.2.trans
+      ((FunctionExamples.shifts ℝ).1 x n).2.1
   let z : Seq := fun i => Nat.casesOn i 1 (fun _ => 0)
   have miss (x : Seq) : right x ≠ z := fun e => zero_ne_one (congrFun e 0 : (0 : ℝ) = 1)
   refine ⟨h, h.symm ▸ isUnit_one, ?_, ?_, ?_, ?_, Module.End.isUnit_iff⟩
@@ -119,9 +117,7 @@ theorem shifts :
     exact miss x hx
   · intro q
     exact miss (left z) (DFunLike.congr_fun q z)
-  · refine ⟨fun _ => z, 0, fun he => ?_⟩
-    have q : (1 : ℝ) = 1 + 1 := congrFun (congrFun he z) 0
-    norm_num at q
+  · exact ⟨fun _ => 1, id, (FunctionExamples.composition Seq).2.1⟩
 end
 
 theorem sums :

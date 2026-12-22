@@ -11,31 +11,38 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The self-maps of $V=\mathbb R^{\mathbb N}$ fail left distributivity under pointwise addition and composition. A constant map ignores its argument. Choose $c$ with nonzero constant value $e=(1,0,\ldots)$ and let $z$ be the zero map. For every $x\in V$,
-  $$(c\circ(z+z))(x)=e,\qquad (c\circ z+c\circ z)(x)=2e.$$
-  The first coordinates differ, so these maps cannot form the proposed ring.
+  *Step 1.* The self-maps of $V=\mathbb R^{\mathbb N}$ fail left distributivity under pointwise addition and composition. With coordinatewise operations $V$ is a ring [[ring.seq.ambient]] and its constant sequences $1$ and $0$ differ. Thus the constant-map counterexample [[ring.seq.composition.witness]] applies to this sequence space.
 
-  *Step 2.* Linear endomorphisms of $V=\mathbb R^{\mathbb N}$ form a ring under pointwise addition and composition. For linear maps [[lin.maps.linear]] $A,B,C:V\to V$, sums, negatives and composites preserve addition and scalar multiplication. The additive group laws hold pointwise and composition is associative with identity. Because $A$ preserves addition and the sum of maps is pointwise,
-  $$A(B+C)x=A(Bx)+A(Cx),\qquad (A+B)Cx=A(Cx)+B(Cx).$$
-  These are the two distributive laws.
+  *Step 2.* Linear endomorphisms of $V$ form a ring under pointwise addition and composition. Indeed, real sequences form a vector space under coordinatewise addition and scalar multiplication by [[ring.seq.shifts]], so [[ring.seq.endomorphisms.linear]] gives the ring $\operatorname{End}_{\mathbb R}(V)$.
 
-  *Step 3.* The units of this ring are exactly the bijective linear maps. A two-sided inverse gives injectivity and surjectivity. Conversely, if $A$ is bijective, every $u,v$ can be written as $Ax,Ay$. For each real $s$, linearity gives
+  *Step 3.* The units of this ring are exactly the bijective linear maps. A two-sided inverse gives injectivity and surjectivity. Conversely, if $A$ is bijective, every $u,v$ can be written as $Ax,Ay$. For each real $s$, linearity [[lin.maps.linear]] gives
   $$A^{-1}(su+v)=A^{-1}(A(sx+y))=sx+y=sA^{-1}u+A^{-1}v.$$
   The inverse therefore belongs to the ring.
 
-  *Step 4.* The product of the left shift $\lambda$ and the right shift $\rho$ is the identity. For $x=(x_0,x_1,\ldots)$ take
-  $$\lambda x=(x_1,x_2,\ldots),\qquad \rho x=(0,x_0,x_1,\ldots).$$
-  Selecting a coordinate or inserting zero respects sums and scalar multiples in each position. Thus both shifts belong to the ring, and deleting the inserted zero gives $\lambda\rho x=x$ for every $x$.
+  *Step 4.* The product of the left shift $\lambda$ and the right shift $\rho$ is the identity. Both shifts are linear by [[ring.seq.shifts]]. For $x=(x_0,x_1,\ldots)$, dropping the inserted zero gives
+  $$\lambda\rho x=\lambda(0,x_0,x_1,\ldots)=(x_0,x_1,\ldots)=x.$$
 
-  *Step 5.* Neither factor is a unit and multiplication does not commute. Since $\lambda e=\lambda 0=0$ the left shift fails injectivity, and since $(\rho x)_0=0$ the right shift misses $e$. Also $\rho\lambda e=0\ne e=\lambda\rho e$. Yet $\lambda\rho$ is the identity, its own inverse, giving the required unit product of nonunits. $\blacksquare$
+  *Step 5.* Neither factor is a unit and multiplication does not commute. Let $e=(1,0,\ldots)$. Since $\lambda e=\lambda 0=0$ the left shift fails injectivity, and since $(\rho x)_0=0$ the right shift misses $e$. Also $\rho\lambda e=0\ne e=\lambda\rho e$. Yet $\lambda\rho$ is the identity, its own inverse, giving the required unit product of nonunits. $\blacksquare$
 source:
   path: library/evidence/one-sided-units.md
   original: true
 references: []
 requires:
+- atom: ring.seq.ambient
+  capability: read
+  reason: Give the sequence ring and its distinct constant zero and identity sequences.
+- atom: ring.seq.composition.witness
+  capability: apply
+  reason: Specialise the failure of left distributivity to the nonzero ring of real sequences.
+- atom: ring.seq.shifts
+  capability: apply
+  reason: Use the coordinatewise vector space laws and both linear shifts over the reals.
+- atom: ring.seq.endomorphisms.linear
+  capability: apply
+  reason: Use composition as multiplication of the linear operators on all real sequences.
 - atom: lin.maps.linear
   capability: read
-  reason: Test the two shifts and identify the inverse map of a bijective operator.
+  reason: Test whether the inverse of a bijective operator is linear.
 parts:
 - id: idea
   title: The idea
@@ -48,7 +55,7 @@ steps:
     composition.
 - id: s2
   title: The correct ring
-  output: Linear endomorphisms of $V=\mathbb R^{\mathbb N}$ form a ring under pointwise addition and composition.
+  output: Linear endomorphisms of $V$ form a ring under pointwise addition and composition.
 - id: s3
   title: The units
   output: The units of this ring are exactly the bijective linear maps.
@@ -63,15 +70,14 @@ steps:
   title: Lost information
   output: Neither factor is a unit and multiplication does not commute.
   after:
-  - s1
   - s3
   - s4
 lean:
   path: lean/Arche/Lessons/Rings/OneSidedUnits.lean
   declaration: Arche.OneSidedUnits.shifts
-  scope: Uses Module.End.isUnit_iff for the linear bijection criterion and the inherited endomorphism ring.
-    Checks distributivity failure on unrestricted maps, both linearities, the identity product and its unit
-    status, both nonunits and unequal reverse order.
+  scope: Uses FunctionExamples.composition, leftShift, rightShift and shifts over real sequences. Module.End
+    supplies the linear endomorphism ring and isUnit_iff. Checks the identity product and its unit status,
+    both nonunits and unequal reverse order.
 refutes: ring.units.false-product
 relations:
 - target: grp.foundations.false-one-sided-inverse-is-two-sided.witness

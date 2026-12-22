@@ -113,6 +113,11 @@ requires:
   capability: apply
   reason: Deduce that the multiplication homomorphism is injective.
 lean:
-  path: lean/Arche/Lessons/Products/InternalSemidirectProducts.lean
-  declaration: Arche.Lessons.Products.InternalSemidirectProducts.internalSemidirectByUniversality
-  scope: "The compatible inclusions induce the multiplication isomorphism by semidirectMapFromFactors. Its restrictions follow by unfolding and the identity laws. Surjectivity and trivial kernel use the shared multiplication lemmas. The converse belongs to the longer proof."
+  path: lean/Arche/Lessons/Products/TwistedPairs.lean
+  declaration: Arche.Lessons.Products.TwistedPairs.byUniversality
+  scope: >-
+    For normal N with NH = G and trivial intersection, the inclusions satisfy the compatibility
+    condition by definition of conjugation, and the universal property (universal) gives the one
+    homomorphism extending them. It is multiplication, it is onto and has trivial kernel, so it is
+    an isomorphism restricting to the inclusions of N and H. The action of step 1 is the definition
+    conjugationAction. The converse belongs to the longer proof.

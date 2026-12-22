@@ -95,7 +95,8 @@ local notation "p" => (rightHom : S →* H)
 theorem factors :
     Function.Injective i ∧ Function.Injective j ∧ Function.Surjective p ∧
     (p).ker = (i).range ∧ (∃ normal : (i).range.Normal, letI := normal; Nonempty (S ⧸ (i).range ≃* H)) ∧
-    (i).range ⊓ (j).range = ⊥ ∧ (∀ x : S, ∃! q : N × H, i q.1 * j q.2 = x) ∧
+    (i).range ⊓ (j).range = ⊥ ∧ (∀ x : S, i x.left * j x.right = x ∧
+      ∀ q : N × H, i q.1 * j q.2 = x → q = (x.left,x.right)) ∧
     (∀ h n, j h * i n * (j h)⁻¹ = i (φ h n)) ∧
     (∀ n m, i n * i m = i (n*m)) ∧ (∀ h k, j h * j k = j (h*k)) ∧
     ∀ x y, p (x*y) = p x * p y := by
@@ -120,7 +121,7 @@ theorem factors :
     exact Subgroup.mem_bot.mpr (SemidirectProduct.ext a b)
   · intro x
     have pair (n h) : i n * j h = (⟨n,h⟩ : S) := by ext <;> simp
-    refine ⟨(x.left,x.right),pair _ _,?_⟩
+    refine ⟨pair _ _,?_⟩
     intro q e
     rw [pair] at e
     exact Prod.ext (congrArg left e) (congrArg right e)
@@ -307,11 +308,41 @@ theorem moving :
         ← Subgroup.map_inf _ _ _ e.injective,meet,Subgroup.map_bot]
     · intro g
       obtain ⟨x,rfl⟩ := e.surjective g
-      obtain ⟨q,hq,_⟩ := unique x
-      exact ⟨⟨e (inl q.1),⟨q.1,rfl⟩⟩,⟨e (inr q.2),⟨q.2,rfl⟩⟩,
-        (map_mul e _ _).symm.trans (congrArg e hq)⟩
+      exact ⟨⟨e (inl x.left),⟨x.left,rfl⟩⟩,⟨e (inr x.right),⟨x.right,rfl⟩⟩,
+        (map_mul e _ _).symm.trans (congrArg e (unique x).1)⟩
     · intro h n
       simp only [MonoidHom.comp_apply, ← conj h n, map_mul, map_inv]
 
 #print axioms moving
+
+-- The same isomorphism, with the homomorphism taken from the universal property.
+theorem byUniversality (A B : Subgroup G) [A.Normal] (full : Full A B) (meet : A ⊓ B = ⊥) :
+    (∃ e : (A ⋊[conjugationAction A B] B) ≃* G,
+      (∀ a b, e ⟨a,b⟩ = (a : G) * b) ∧
+      (∀ a, e (inl a) = (a : G)) ∧ ∀ b, e (inr b) = (b : G)) ∧
+    ∃! θ : (A ⋊[conjugationAction A B] B) →* G,
+      θ.comp inl = A.subtype ∧ θ.comp inr = B.subtype := by
+  -- s1 is conjugationAction. s2: both sides of the compatibility condition are h n h⁻¹.
+  obtain ⟨f,rule,fa,fb,only⟩ :=
+    (universal (conjugationAction A B)).2 A.subtype B.subtype (fun _ _ => rfl)
+  -- s3
+  have onto : Function.Surjective f := by
+    intro g
+    obtain ⟨a,b,h⟩ := full g
+    exact ⟨⟨a,b⟩,(rule _).trans h⟩
+  -- s4
+  have ker : f.ker = ⊥ := by
+    apply bot_unique
+    intro x hx
+    have prod : (x.left : G) * x.right = 1 := (rule x).symm.trans hx
+    have both : (x.left : G) ∈ A ⊓ B := ⟨x.left.property, by
+      rw [eq_inv_of_mul_eq_one_left prod]; exact B.inv_mem x.right.property⟩
+    rw [meet, Subgroup.mem_bot] at both
+    rw [both, one_mul] at prod
+    exact Subgroup.mem_bot.mpr (SemidirectProduct.ext (Subtype.ext both) (Subtype.ext prod))
+  exact ⟨⟨MulEquiv.ofBijective f ⟨(MonoidHom.ker_eq_bot_iff f).mp ker,onto⟩,
+      fun a b => rule ⟨a,b⟩, fun a => DFunLike.congr_fun fa a, fun b => DFunLike.congr_fun fb b⟩,
+    f,⟨fa,fb⟩,fun g h => only g h.1 h.2⟩
+
+#print axioms byUniversality
 end Arche.Lessons.Products.TwistedPairs

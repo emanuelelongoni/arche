@@ -178,15 +178,16 @@ theorem byMap [Finite G] : internalFiniteCriterion N H ∧
     (N.Normal → two N H → decomposition N H) :=
   ⟨internalFiniteCriterionByMap N H, assemble N H (internalFiniteCriterionByMap N H)⟩
 
-theorem byCounting [Finite G] [N.Normal] : internalFiniteCriterion N H ∧
-    (two N H → decomposition N H) ∧
+-- Normality is assumed only where the decomposition is concluded.
+theorem byCounting [Finite G] : internalFiniteCriterion N H ∧
+    (N.Normal → two N H → decomposition N H) ∧
     ((Nat.card N).Coprime (Nat.card H) → N ⊓ H = ⊥ ∧
-      (Nat.card N * Nat.card H = Nat.card G → decomposition N H)) := by
+      (N.Normal → Nat.card N * Nat.card H = Nat.card G → decomposition N H)) := by
   have r := internalFiniteCriterionByCounting N H
-  have s5 := assemble N H r inferInstance
+  have s5 := assemble N H r
   refine ⟨r,s5,fun cop => ?_⟩
   have s6 := internalTrivialMeetOfCoprime N H cop
-  exact ⟨s6,fun c => s5 (.inr (.inl ⟨s6,c⟩))⟩
+  exact ⟨s6,fun normal c => s5 normal (.inr (.inl ⟨s6,c⟩))⟩
 
 variable [N.Normal]
 

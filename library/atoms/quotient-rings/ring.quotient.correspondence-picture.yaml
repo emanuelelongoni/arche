@@ -1,0 +1,30 @@
+id: ring.quotient.correspondence-picture
+kind: explanation
+cluster: quotient-rings
+status: draft
+title: Where the two correspondences overlap
+gist: Among additive subgroups the unital subrings and two-sided ideals meet exactly at the whole ring.
+body: |-
+  For a unital ring $R$ and two-sided ideal $I$, the correspondence has three rows, each ordered by inclusion.
+  $$\begin{array}{ccc}
+  \text{additive subgroups containing }I&\longleftrightarrow&\text{additive subgroups of }R/I\\
+  \text{unital subrings containing }I&\longleftrightarrow&\text{unital subrings of }R/I\\
+  \text{two-sided ideals containing }I&\longleftrightarrow&\text{two-sided ideals of }R/I
+  \end{array}$$
+  By [[ring.quotient.subrings]] and [[ring.quotient.ideals]], each arrow takes $A$ to $A/I$ and returns the full preimage. The last two rows sit inside the first, but they overlap. A unital subring contains $1$, and an ideal containing $1$ contains $r=r\cdot1$ for every $r$. Thus exactly the whole ring belongs to both families on each side. For example, with $R=\mathbb Z$ and $I=6\mathbb Z$, the ideal $2\mathbb Z$ maps to $\{0,2,4\}$ modulo $6$. Neither contains the ambient identity, while the top pair $\mathbb Z\leftrightarrow\mathbb Z/6\mathbb Z$ belongs to both rows.
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 10
+  last: 10
+references: []
+requires:
+- atom: ring.quotient.additive
+  capability: read
+  reason: Identify the largest family of additive subgroups.
+- atom: ring.quotient.subrings
+  capability: apply
+  reason: Locate the subrings among those subgroups.
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Compare two-sided absorption with containing the identity.

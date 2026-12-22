@@ -1,0 +1,38 @@
+id: ring.interpolation.crt
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: The polynomial Chinese remainder theorem
+gist: Pairwise coprime polynomial moduli allow arbitrary remainders, with a unique solution class modulo their
+  product.
+body: |-
+  Let $F$ be a field and let $m_1,\ldots,m_n$ in $F[x]$ be pairwise coprime, with $n\ge1$. Here **coprime** means that polynomial multiples of the two moduli add to $1$. Over a field, the quoted polynomial Bézout theorem says this is equivalent to having no common factor of positive degree. Write $p\equiv q\pmod m$ when $m$ divides $p-q$.
+
+  Given any $q_1,\ldots,q_n\in F[x]$, there exists $p\in F[x]$ with
+  $$p\equiv q_i\pmod{m_i}\qquad(1\le i\le n).$$
+  For any two solutions $p,r$, their difference is divisible by $M=\prod_{i=1}^n m_i$. Conversely adding any multiple of $M$ preserves every congruence. This describes one class even if a modulus is zero, since divisibility by zero means equality.
+source:
+  path: library/evidence/interpolation.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read polynomial products, sums and differences.
+- atom: ring.content.criteria
+  capability: read
+  reason: Interpret divisibility by a polynomial through a product.
+relations:
+- target: ring.crt.family-product
+  reason: Taking the principal ideals of the polynomial moduli identifies the product modulus in the ideal theorem.
+  relation: illuminates
+- target: ring.crt.preimage
+  reason: For two principal ideals, complementary multipliers give the two prescribed classes.
+  relation: illuminates
+- target: grp.products.crt.proof-bezout-idempotents
+  reason: The same coefficients that separate two integer residue coordinates have polynomial counterparts.
+  relation: illuminates
+annotations:
+  quoted:
+  - Over a field two polynomials admit a Bézout identity for 1 exactly when they have no common factor of positive
+    degree.

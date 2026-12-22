@@ -1,0 +1,24 @@
+id: ring.interpolation.lagrange
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: The Lagrange interpolation formula
+gist: Normalised products of linear factors isolate the prescribed values, and their weighted sum is the unique
+  interpolant of degree below the number of points.
+body: |-
+  Fix $n\ge1$ distinct points $a_1,\ldots,a_n$ in a field $F$. For each $i$ define
+  $$R_i(x)=\prod_{j\ne i}(x-a_j),\qquad L_i(x)=\frac{R_i(x)}{R_i(a_i)}.$$
+  The denominator is nonzero. The **Lagrange basis polynomial** $L_i$ takes the value $1$ at $a_i$ and $0$ at every other node. For any prescribed values $b_1,\ldots,b_n$ in $F$, the polynomial
+  $$p(x)=\sum_{i=1}^n b_i L_i(x)$$
+  has $p(a_i)=b_i$ for all $i$ and is zero or has degree less than $n$. It is unique with those properties. For $n=1$ the product is empty and equals $1$, so $p$ is the constant $b_1$.
+source:
+  path: library/evidence/interpolation.md
+  original: true
+references: []
+requires:
+- atom: ring.interpolation.unique
+  capability: state
+  reason: Read the degree and value conditions characterising the interpolant.
+- atom: ring.witt.field
+  capability: read
+  reason: Read division by a nonzero constant as scalar multiplication.

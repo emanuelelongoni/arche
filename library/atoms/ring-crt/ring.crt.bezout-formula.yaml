@@ -1,0 +1,30 @@
+id: ring.crt.bezout-formula
+kind: statement
+cluster: ring-crt
+status: draft
+title: The Chinese remainder formula from Bézout coefficients
+gist: A weighted sum of Bézout multiples gives the unique simultaneous residue class modulo the product.
+body: |-
+  Let $m_1,\ldots,m_n$ be pairwise coprime positive integers, $n\ge1$, and $a_1,\ldots,a_n$ any integers. Put $m=\prod_i m_i$ and $M_k=\prod_{j\ne k}m_j=m/m_k$, with an empty product equal to $1$. There are integers $u_k,v_k$ satisfying
+  $$u_kM_k+v_km_k=1.$$
+  For every such choice, the solutions of $x\equiv a_i\pmod{m_i}$ for all $i$ form exactly the class
+  $$x\equiv \sum_{k=1}^n a_ku_kM_k\pmod m.$$
+  This makes the existence and uniqueness in [[grp.products.crt-congruences]] explicit. For two moduli the two weights are those of [[grp.products.crt-two-moduli-bezout-inverse]] modulo $m$.
+source:
+  path: library/evidence/several-remainders.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.integer-congruence
+  capability: read
+  reason: Read a simultaneous solution as a list of quotient classes.
+- atom: grp.products.crt-congruences
+  capability: read
+  reason: Interpret uniqueness as equality of classes modulo the product.
+- atom: grp.products.crt-two-moduli-bezout-inverse
+  capability: read
+  reason: Compare the coefficients for a pair of moduli with the two surviving weights.
+relations:
+- relation: illuminates
+  target: grp.products.eg-solve-by-idempotents
+  reason: The residues in the Sun Zi problem are assembled with three such weights.

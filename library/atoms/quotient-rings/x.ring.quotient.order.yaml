@@ -1,0 +1,27 @@
+id: x.ring.quotient.order
+kind: problem
+cluster: quotient-rings
+status: draft
+title: Comparing two projected families
+gist: Determine how inclusion of subrings and ideals behaves under the quotient bijections.
+body: Let $I$ be a two-sided ideal of a unital ring $R$. For each of the bijections $A\mapsto A/I$ from
+  subrings containing $I$ to subrings of $R/I$ and from two-sided ideals containing $I$ to two-sided ideals
+  of $R/I$, prove that inclusion is preserved and reflected. Give a direct argument using representatives.
+source:
+  path: library/evidence/ring-correspondence.md
+  original: true
+  first: 36
+  last: 36
+references: []
+requires:
+- atom: ring.quotient.additive
+  capability: read
+  reason: Read the two bijections as restrictions of the additive one.
+exercises:
+- atom: ring.quotient.membership
+  capability: apply
+- atom: grp.order.correspondence-lattice-isomorphism
+  capability: apply
+cue: named
+difficulty:
+- idea

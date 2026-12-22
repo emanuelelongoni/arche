@@ -373,14 +373,20 @@
         76
       ],
       "about": "Figure 3.1: additive subgroups, subrings and ideals above I matched with those of the quotient.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.quotient.correspondence-picture",
+        "ring.quotient.additive",
+        "ring.quotient.subrings",
+        "ring.quotient.ideals",
         "grp.order.correspondence-lattice-isomorphism"
       ],
-      "gap": "Only the subgroup picture is held.",
       "print": {
-        "fault": "reported",
-        "note": "The oval in the figure draws subrings and ideals as separate regions. They meet in the ring itself, which is both, and only there."
+        "fault": "incomplete",
+        "note": "The oval in the figure draws subrings and ideals as separate regions. They meet in the ring itself, which is both, and only there.",
+        "corrected": [
+          "ring.quotient.correspondence-picture"
+        ]
       }
     },
     {
@@ -392,8 +398,10 @@
         77
       ],
       "about": "The subgroup correspondence for the additive group, an order isomorphism that restricts to subrings and ideals.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.quotient.additive",
+        "ring.quotient.additive.proof",
         "grp.order.correspondence-lattice-isomorphism",
         "grp.homs.correspondence"
       ]
@@ -407,14 +415,16 @@
         77
       ],
       "about": "If H contains I and the coset r+I lies in H/I, then r lies in H.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.quotient.membership",
+        "ring.quotient.membership.proof",
         "grp.homs.correspondence"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.homs.correspondence"
+          "ring.quotient.membership.proof"
         ]
       }
     },
@@ -427,13 +437,20 @@
         78
       ],
       "about": "The subrings that contain I correspond to the subrings of the quotient, preserving order both ways.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.quotient.subrings",
+        "ring.quotient.subrings.proof",
+        "ring.quotient.additive",
+        "ring.quotient.membership",
         "grp.homs.correspondence"
       ],
-      "gap": "Held for subgroups.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.quotient.subrings.proof"
+        ],
+        "note": "Uses H for the additive lift and A for the projected subring."
       },
       "record": "R.p077-080.remainders"
     },
@@ -446,13 +463,20 @@
         78
       ],
       "about": "The ideals that contain I correspond to the ideals of the quotient, preserving order both ways.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.quotient.ideals",
+        "ring.quotient.ideals.proof",
+        "ring.quotient.additive",
+        "ring.quotient.membership",
         "grp.homs.correspondence"
       ],
-      "gap": "Held for subgroups and normal subgroups.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.quotient.ideals.proof"
+        ],
+        "note": "Uses H for the additive lift and A for the projected object. Both product orders are explicit for ideals."
       }
     },
     {
@@ -464,12 +488,20 @@
         78
       ],
       "about": "An ideal is maximal exactly when the quotient ring is simple.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An ideal is maximal exactly when the quotient ring is simple.",
+      "status": "exact",
+      "atoms": [
+        "ring.quotient.simple",
+        "ring.quotient.simple.proof",
+        "ring.quotient.false-trivial",
+        "ring.quotient.false-trivial.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The definition of a simple ring in the book allows the zero ring. Then the quotient by R itself is simple although R is not a maximal ideal. Require a simple ring to be nonzero, or the ideal to be proper."
+        "fault": "false",
+        "note": "The definition of a simple ring in the book allows the zero ring. Then the quotient by R itself is simple although R is not a maximal ideal. Require a simple ring to be nonzero, or the ideal to be proper.",
+        "corrected": [
+          "ring.quotient.simple",
+          "ring.quotient.false-trivial.witness"
+        ]
       }
     },
     {
@@ -481,11 +513,17 @@
         78
       ],
       "about": "For a commutative ring, the quotient by I is a field exactly when I is maximal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For a commutative ring, the quotient by I is a field exactly when I is maximal.",
+      "status": "stronger",
+      "atoms": [
+        "ring.quotient.field-simple",
+        "ring.quotient.field-simple.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.quotient.field-simple.proof"
+        ],
+        "note": "The three-way equivalence includes the zero ambient ring, where both field and maximality fail. The printed route is via nonzero simplicity."
       }
     },
     {
@@ -511,13 +549,15 @@
         79
       ],
       "about": "The map from a ring to the product of finitely many quotients is a ring homomorphism whose kernel is the intersection.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.crt.family-map",
+        "ring.crt.family-map.proof",
         "ring.crt.kernel"
       ],
-      "gap": "Held for two ideals.",
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "note": "The proof is assigned as exercise 3.18. We write Phi for phi and use indexed product notation for the tuple of classes."
       }
     },
     {
@@ -529,19 +569,35 @@
         79
       ],
       "about": "For pairwise coprime ideals the map is onto and induces an isomorphism.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.crt.family",
+        "ring.crt.family.proof",
+        "ring.crt.family-product",
+        "ring.crt.family-product.proof",
         "ring.crt.preimage",
         "ring.crt.product",
-        "ring.crt.false-product-any-ring"
+        "ring.crt.false-product-any-ring",
+        "ring.crt.false-product-any-ring.witness"
       ],
-      "gap": "Held for two ideals, including the noncommutative case. The case of n ideals is missing.",
       "print": {
-        "fault": "reported",
-        "note": "The theorem is stated for any ring with the product of the ideals as kernel. This is false without commutativity. In the upper triangular 2 by 2 matrices over a field, the ideals with zero first and with zero second diagonal entry are coprime with product 0 in that order, but their intersection is not 0. For any ring use the intersection; the product is right for commutative rings, where Theorem 2.23 is stated. The equation numbers here, 2.10 and 2.11, belong to Chapter 2 and should be 3.10 and 3.11."
+        "fault": "false",
+        "note": "The kernel in part 1 is correct, but part 2 uses the product as denominator for arbitrary rings. Upper triangular matrices give a zero product with nonzero intersection. Use the intersection in general and the product in the commutative case. The printed labels 2.10 and 2.11 should be 3.10 and 3.11.",
+        "where": "claim",
+        "corrected": [
+          "ring.crt.family",
+          "ring.crt.family-product",
+          "ring.crt.false-product-any-ring",
+          "ring.crt.false-product-any-ring.witness"
+        ]
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "different",
+        "atoms": [
+          "ring.crt.family.proof",
+          "ring.crt.family-product.proof"
+        ],
+        "note": "The lift of a single coordinate is retained. The appeal to a commutative theorem is replaced by successive right multiplication in a fixed order. Only the commutative case uses the product-intersection theorem."
       }
     },
     {
@@ -553,13 +609,18 @@
         79
       ],
       "about": "The map is onto exactly when each ideal is coprime to the intersection of the others.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.crt.onto",
+        "ring.crt.onto.proof",
         "ring.crt.preimage"
       ],
-      "gap": "One direction for two ideals only.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.crt.onto.proof"
+        ],
+        "note": "Write J_k for I_{−k} and e_k for x_k. The two membership conditions give the same splitting, and the weighted sum explicitly lifts every tuple."
       }
     },
     {
@@ -571,14 +632,19 @@
         79
       ],
       "about": "Congruence modulo the ideal generated by m is congruence modulo m.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.crt.integer-congruence",
+        "ring.crt.integer-congruence.proof",
         "ring.chains.multiples",
         "grp.foundations.eg-residues-under-addition"
       ],
-      "gap": "Both sides are held, not the link.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.crt.integer-congruence.proof"
+        ],
+        "note": "The class notation x+(m) expresses the printed ideal congruence, with the difference x−y in the same order."
       }
     },
     {
@@ -592,13 +658,16 @@
       "about": "A system of congruences with pairwise coprime moduli has exactly one solution modulo the product.",
       "status": "exact",
       "atoms": [
-        "grp.products.crt-congruences"
+        "grp.products.crt-congruences",
+        "ring.crt.bezout-formula",
+        "ring.crt.bezout-formula.proof"
       ],
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.products.crt-congruences"
-        ]
+          "ring.crt.bezout-formula.proof"
+        ],
+        "note": "Use the ring isomorphism on Z/(m) with coordinates Z/(m_i), canonically the corresponding quotients of Z_m. The proof of uniqueness uses divisibility by the product. The system label 2.13 should be 3.13."
       }
     },
     {
@@ -610,24 +679,29 @@
         81
       ],
       "about": "The solution as a sum of a\\_k times a Bezout multiple of the product of the other moduli.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.crt.bezout-formula",
+        "ring.crt.bezout-formula.proof",
         "tech.bezout-idempotents",
         "grp.products.crt-two-moduli-bezout-inverse",
         "grp.products.eg-solve-by-idempotents"
       ],
-      "gap": "Held as a technique, for two moduli and in an example. The general formula with Bezout coefficients is not a statement; our general proof uses Euler powers.",
       "print": {
-        "fault": "reported",
-        "note": "The Bezout coefficients are said to lie in the ring R. They are integers."
+        "fault": "misprint",
+        "note": "The coefficient domain R should be the integers, as the proof itself uses. The labels 2.14 and 2.15 belong to chapter 3.",
+        "where": "claim",
+        "corrected": [
+          "ring.crt.bezout-formula",
+          "ring.crt.bezout-formula.proof"
+        ]
       },
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "tech.bezout-idempotents",
-          "grp.products.crt-two-moduli-bezout-inverse",
-          "grp.products.eg-solve-by-idempotents"
-        ]
+          "ring.crt.bezout-formula.proof"
+        ],
+        "note": "M_k denotes the printed m_{−k}, u_k and v_k replace alpha_k and beta_k, and e_k denotes the auxiliary solution s_k. The weighted sum is given as a residue class instead of a reduced representative."
       }
     },
     {
@@ -639,16 +713,25 @@
         81
       ],
       "about": "Chinese remainder theorem for pairwise coprime polynomials over a field.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Chinese remainder theorem for pairwise coprime polynomials over a field.",
+      "status": "exact",
+      "atoms": [
+        "ring.interpolation.crt"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Misnumbered: it is printed as Theorem 2.16 in Chapter 3, between Corollary 3.12 and Theorem 3.19, and should be 3.16. The equations near it, 2.13 to 2.18, have the same fault."
+        "fault": "misprint",
+        "note": "Cite this theorem as 3.16. The printed label 2.16 falls between 3.12 and 3.19. The nearby equation labels 2.13–2.15 and 2.17–2.18 likewise use the preceding chapter number.",
+        "where": "claim",
+        "corrected": [
+          "ring.interpolation.crt"
+        ]
       },
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.interpolation.crt.proof"
+        ]
+      },
+      "note": "The text applies the Chinese remainder theorem without a separate polynomial proof. The atom builds the polynomial solution by the complementary products used for integer moduli."
     },
     {
       "ticket": 442,
@@ -659,9 +742,16 @@
         81
       ],
       "about": "A polynomial takes the value b at a exactly when it is congruent to b modulo x-a.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A polynomial takes the value b at a exactly when it is congruent to b modulo x-a."
+      "status": "exact",
+      "atoms": [
+        "ring.interpolation.value"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.interpolation.value.proof"
+        ]
+      }
     },
     {
       "ticket": 442,
@@ -672,12 +762,17 @@
         81
       ],
       "about": "There is exactly one polynomial of degree less than n with prescribed values at n distinct points of a field.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "There is exactly one polynomial of degree less than n with prescribed values at n distinct points of a field.",
+      "status": "exact",
+      "atoms": [
+        "ring.interpolation.unique"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.interpolation.unique.proof"
+        ]
+      },
+      "note": "The remainder upon division by the product supplies the degree bound. Comparing two bounded representatives supplies uniqueness, with zero allowed separately."
     },
     {
       "ticket": 442,
@@ -688,9 +783,16 @@
         82
       ],
       "about": "The Lagrange interpolation formula from the basis polynomials that are 1 at one point and 0 at the others.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The Lagrange interpolation formula from the basis polynomials that are 1 at one point and 0 at the others."
+      "status": "exact",
+      "atoms": [
+        "ring.interpolation.lagrange"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.interpolation.lagrange.proof"
+        ]
+      }
     },
     {
       "ticket": 442,
@@ -701,9 +803,10 @@
         83
       ],
       "about": "The polynomial with values 2, 5, 4 at 1, 2, 3.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The polynomial with values 2, 5, 4 at 1, 2, 3."
+      "status": "exact",
+      "atoms": [
+        "ring.interpolation.three-values"
+      ]
     },
     {
       "ticket": 422,
@@ -1126,20 +1229,35 @@
         85
       ],
       "about": "An ideal is maximal exactly when the quotient ring is simple.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An ideal is maximal exactly when the quotient ring is simple.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.quotient.simple",
+        "x.ring.quotient.simple.solution",
+        "ring.quotient.simple",
+        "ring.quotient.simple.proof",
+        "ring.quotient.false-trivial",
+        "ring.quotient.false-trivial.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "With the definition of simple in the book the zero ring is simple, so I=R is a counterexample. Require the simple ring to be nonzero or the ideal to be proper."
+        "fault": "false",
+        "note": "With the definition of simple in the book the zero ring is simple, so I=R is a counterexample. Require the simple ring to be nonzero or the ideal to be proper.",
+        "corrected": [
+          "x.ring.quotient.simple",
+          "x.ring.quotient.simple.solution",
+          "ring.quotient.false-trivial.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           85,
           85
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quotient.simple.solution"
+        ],
+        "note": "Uses the two distinct endpoints and adds I = R to test the convention."
       }
     },
     {
@@ -1151,20 +1269,35 @@
         85
       ],
       "about": "The quotient by a power of a maximal ideal is a local ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The quotient by a power of a maximal ideal is a local ring.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.quotient.local",
+        "x.ring.quotient.local.solution",
+        "ring.quotient.false-local",
+        "ring.quotient.false-local.witness",
+        "ring.quotient.maximal-power",
+        "ring.quotient.maximal-power.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The exercise says any ring, but local rings are defined in the book for commutative rings only. For the 2 by 2 matrices over a field, M=0 is maximal and the quotient is not local in the usual sense. Assume the ring is commutative."
+        "fault": "false",
+        "note": "The exercise says any ring, but local rings are defined in the book for commutative rings only. For the 2 by 2 matrices over a field, M=0 is maximal and the quotient is not local in the usual sense. Assume the ring is commutative.",
+        "corrected": [
+          "x.ring.quotient.local",
+          "x.ring.quotient.local.solution",
+          "ring.quotient.false-local.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           85,
           85
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quotient.local.solution"
+        ],
+        "note": "Assumes a commutative ring, writes N for the second maximal ideal, spells out existence and adds a matrix counterexample for the unrestricted question."
       }
     },
     {
@@ -1176,17 +1309,23 @@
         85
       ],
       "about": "The polynomial with values 1, 2, 9 at 5, 6, 7.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The polynomial with values 1, 2, 9 at 5, 6, 7.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.interpolation.three-values",
+        "x.ring.interpolation.three-values.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           85,
           85
         ],
-        "compare": "pending"
-      }
+        "compare": "different",
+        "atoms": [
+          "x.ring.interpolation.three-values.solution"
+        ]
+      },
+      "note": "The printed answer gives the polynomial alone. The solution derives it from the three normalised products and checks each substitution."
     },
     {
       "ticket": 431,
@@ -1284,23 +1423,24 @@
         87
       ],
       "about": "The correspondences for subrings and ideals preserve order in both directions.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.quotient.order",
+        "x.ring.quotient.order.solution",
         "grp.homs.correspondence",
         "grp.order.correspondence-lattice-isomorphism"
       ],
-      "gap": "Held for subgroups.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           87,
           87
         ],
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.homs.correspondence",
-          "grp.order.correspondence-lattice-isomorphism"
-        ]
+          "x.ring.quotient.order.solution"
+        ],
+        "note": "Both restriction and the direct difference argument, with A and B in place of X and Y."
       }
     },
     {
@@ -1312,12 +1452,14 @@
         87
       ],
       "about": "The Chinese remainder map is a ring homomorphism with the intersection as kernel.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.crt.family-map",
+        "x.ring.crt.family-map.solution",
+        "ring.crt.family-map",
         "ring.crt.kernel"
       ],
-      "gap": "Held for two ideals.",
-      "task": "none"
+      "task": "set"
     },
     {
       "ticket": 436,
@@ -1328,12 +1470,14 @@
         87
       ],
       "about": "The system x=5 mod 3, x=1 mod 5, x=2 mod 14.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.crt.three-moduli",
+        "x.ring.crt.three-moduli.solution",
+        "ring.crt.bezout-formula",
         "grp.products.eg-solve-by-idempotents"
       ],
-      "gap": "A system with other data is solved in the same way.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           87,
@@ -1341,8 +1485,9 @@
         ],
         "compare": "same",
         "atoms": [
-          "grp.products.eg-solve-by-idempotents"
-        ]
+          "x.ring.crt.three-moduli.solution"
+        ],
+        "note": "The moduli and omitted products are written numerically instead of u_i and u_{−i}. The three weights are 70, −84 and 15, with sum after weighting 296 and residue 86 modulo 210."
       }
     },
     {
@@ -1354,19 +1499,26 @@
         88
       ],
       "about": "If a ring has DCC on ideals, then so do the quotient by I and the ideals of the ring inside I.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.quotient.dcc-down",
+        "x.ring.quotient.dcc-down.solution",
         "grp.series.chain-conditions-closure",
-        "ring.chains.conditions"
+        "ring.chains.conditions",
+        "ring.quotient.chain-conditions",
+        "ring.quotient.chain-conditions.proof"
       ],
-      "gap": "Held for subgroups and normal subgroups of groups.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           88,
           88
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quotient.dcc-down.solution"
+        ],
+        "note": "Lifts the descending chain termwise. The terms inside I are ideals of R."
       }
     },
     {
@@ -1378,19 +1530,26 @@
         88
       ],
       "about": "Conversely, DCC for the quotient and for the ideals inside I gives DCC for the ring.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.quotient.dcc-up",
+        "x.ring.quotient.dcc-up.solution",
         "grp.series.chain-conditions-closure",
-        "ring.chains.conditions"
+        "ring.chains.conditions",
+        "ring.quotient.chain-conditions",
+        "ring.quotient.chain-conditions.proof"
       ],
-      "gap": "Held for groups.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           88,
           88
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.quotient.dcc-up.solution"
+        ],
+        "note": "Writes J_i for I_i, m for n+k and y for the representative called i_(n+k). The two eventual equalities and subtraction have the same direction."
       }
     },
     {
@@ -1402,19 +1561,19 @@
         88
       ],
       "about": "The same equivalence for ACC.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.quotient.acc",
+        "x.ring.quotient.acc.solution",
         "grp.series.chain-conditions-closure",
-        "ring.chains.conditions"
+        "ring.chains.conditions",
+        "ring.quotient.chain-conditions",
+        "ring.quotient.chain-conditions.proof"
       ],
-      "gap": "Held for groups.",
-      "task": "none",
-      "answer": {
-        "pdf": [
-          88,
-          88
-        ],
-        "compare": "pending"
+      "task": "set",
+      "proof": {
+        "compare": "not-printed",
+        "note": "The ascending case is requested without a separate printed argument. The solution reverses the inclusions and recovers the later term."
       }
     }
   ],

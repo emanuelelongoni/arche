@@ -382,15 +382,27 @@
         124
       ],
       "about": "Division with remainder for integers as the model",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.euclid.integer-division",
+        "ring.euclid.integer-division.proof",
         "ring.residues.division",
         "ring.euclid.false-any-norm.witness"
       ],
-      "gap": "Our atom divides natural numbers; for integers the division is used as a step.",
       "print": {
-        "fault": "reported",
-        "note": "The condition 0 ≤ r &lt; a needs a > 0; for other a it should be a ≠ 0 and r &lt; |a|, as on PDF 127."
+        "fault": "edge-case",
+        "note": "Keep b=qa+r. Require a≠0 and use 0≤r<|a| instead of r<a, impossible for a≤0.",
+        "corrected": [
+          "ring.euclid.integer-division"
+        ],
+        "where": "claim"
+      },
+      "proof": {
+        "atoms": [
+          "ring.euclid.integer-division.proof"
+        ],
+        "note": "Signed integer Euclidean division, adding uniqueness to existence.",
+        "compare": "not-printed"
       }
     },
     {
@@ -405,11 +417,18 @@
       "status": "exact",
       "atoms": [
         "ring.euclid.norm",
-        "ring.euclid.false-any-norm"
+        "ring.euclid.false-any-norm",
+        "ring.euclid.false-any-norm.witness"
       ],
       "print": {
-        "fault": "reported",
-        "note": "Taken literally, a Euclidean pair is a Euclidean domain with any Euclidean norm, not necessarily one that allows division. The constant norm on the integers shows that this is not what is meant; division must hold for the norm of the pair."
+        "fault": "incomplete",
+        "note": "Keep δ(a)≤δ(ab) on nonzero factors, b=qa+r with a≠0 and r=0 or δ(r)<δ(a). Require that same δ to supply division. The existential condition on R alone would allow constant 1 on ℤ.",
+        "corrected": [
+          "ring.euclid.norm",
+          "ring.euclid.false-any-norm",
+          "ring.euclid.false-any-norm.witness"
+        ],
+        "where": "claim"
       }
     },
     {
@@ -421,9 +440,19 @@
         124
       ],
       "about": "Positive multiples and shifts of a Euclidean norm are again Euclidean norms",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Positive multiples and shifts of a Euclidean norm are again Euclidean norms"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.scales",
+        "ring.euclid.scales.proof",
+        "ring.euclid.compose"
+      ],
+      "proof": {
+        "atoms": [
+          "ring.euclid.scales.proof"
+        ],
+        "note": "Use k for positive m. The maps a↦kδ(a) and a↦δ(a)+k replace δₘ and δ+m. Evaluating shifts at 1 gives infinitely many distinct functions.",
+        "compare": "not-printed"
+      }
     },
     {
       "ticket": 457,
@@ -434,12 +463,17 @@
         124
       ],
       "about": "Multiplicative Euclidean norms",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Multiplicative Euclidean norms",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.multiplicative"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The rule is required for all a and b, although the norm of 0 is not defined. It should be for nonzero elements."
+        "fault": "edge-case",
+        "note": "Keep δ(ab)=δ(a)δ(b), restricting both inputs to nonzero elements since δ(0) is undefined.",
+        "corrected": [
+          "ring.euclid.multiplicative"
+        ],
+        "where": "claim"
       }
     },
     {
@@ -451,11 +485,18 @@
         124
       ],
       "about": "The integers with the absolute value",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.euclid.false-any-norm.witness"
+        "ring.euclid.absolute",
+        "ring.euclid.absolute.proof"
       ],
-      "gap": "Multiplicativity is not mentioned."
+      "proof": {
+        "atoms": [
+          "ring.euclid.absolute.proof"
+        ],
+        "note": "Write δ(a) for δa. Verify both tests and multiplicativity of |a|.",
+        "compare": "not-printed"
+      }
     },
     {
       "ticket": 457,
@@ -466,9 +507,18 @@
         125
       ],
       "about": "Polynomials over a field under the degree, and under 2 to the degree",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Polynomials over a field under the degree, and under 2 to the degree"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.polynomials",
+        "ring.euclid.polynomials.proof"
+      ],
+      "proof": {
+        "atoms": [
+          "ring.euclid.polynomials.proof"
+        ],
+        "note": "Write X for x, a for p(x), d for δ and e for ε. Keep deg a and 2^(deg a). Test X² for failure of multiplicativity and quote field polynomial division.",
+        "compare": "not-printed"
+      }
     },
     {
       "ticket": 457,
@@ -479,9 +529,30 @@
         125
       ],
       "about": "A positive multiplicative function satisfies the inequality for norms, but need not allow division",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A positive multiplicative function satisfies the inequality for norms, but need not allow division"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.positive",
+        "ring.euclid.positive.proof",
+        "ring.euclid.positive-insufficient",
+        "ring.euclid.positive-insufficient.proof"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "PDF 125 switches from N to δ and calls the pair a domain. The question is whether (R,N) is a Euclidean pair. Use nonzero factors only.",
+        "corrected": [
+          "ring.euclid.positive",
+          "ring.euclid.positive-insufficient"
+        ],
+        "where": "claim"
+      },
+      "proof": {
+        "atoms": [
+          "ring.euclid.positive.proof",
+          "ring.euclid.positive-insufficient.proof"
+        ],
+        "note": "Write d for N and a for r in positivity. Keep d(ab)=d(a)d(b)≥d(a) for a,b≠0. Add the constant 1 example to show division can fail.",
+        "compare": "same"
+      }
     },
     {
       "ticket": 459,
@@ -537,15 +608,30 @@
         127
       ],
       "about": "5 divided by 2 with remainders 1 and −1; the usual division for integers is not the definition used here",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.euclid.remainders",
+        "ring.euclid.remainders.proof",
+        "ring.euclid.integer-division",
         "ring.euclid.norm"
       ],
-      "gap": "Our definition says that quotient and remainder need not be determined, without an example.",
       "proof": {
-        "compare": "not-held"
+        "atoms": [
+          "ring.euclid.remainders.proof"
+        ],
+        "note": "Keep 5=2·2+1 and write 3·2+(−1) for 3·2−1. Expand δ(r)<δ(2) as |±1|<|2|.",
+        "compare": "same"
       },
-      "record": "R.p127-130.principal"
+      "record": "R.p127-130.principal",
+      "print": {
+        "fault": "edge-case",
+        "note": "The uniqueness formula b=qa+r, 0≤r<|a| still requires a≠0. This stronger convention supplies admissible divisions but is not required by the pair definition.",
+        "corrected": [
+          "ring.euclid.remainders",
+          "ring.euclid.integer-division"
+        ],
+        "where": "claim"
+      }
     },
     {
       "ticket": 457,
@@ -556,9 +642,12 @@
         127
       ],
       "about": "Survey of other definitions of a Euclidean norm, quoting Agargün and Fletcher",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Survey of other definitions of a Euclidean norm, quoting Agargün and Fletcher"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.conventions",
+        "ring.euclid.repair",
+        "ring.euclid.hahn"
+      ]
     },
     {
       "ticket": 457,
@@ -569,12 +658,25 @@
         127
       ],
       "about": "Claim that real-valued norms give no further Euclidean domains",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Claim that real-valued norms give no further Euclidean domains",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.real-pair",
+        "ring.euclid.false-real",
+        "ring.euclid.false-real.witness",
+        "ring.euclid.hahn",
+        "ring.euclid.hahn.proof",
+        "ring.euclid.discretise",
+        "ring.euclid.discretise.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False as stated; see R.x5.16. The order on the power series ring in all t^(1/2^k) over a field is a real-valued norm with division on a domain that is not a principal ideal domain."
+        "fault": "false",
+        "note": "Allowing real values admits an order with no natural-valued replacement. Use Hahn series with rational exponents. Finitely many values below each bound restore the implication.",
+        "corrected": [
+          "ring.euclid.false-real.witness",
+          "ring.euclid.hahn",
+          "ring.euclid.discretise"
+        ],
+        "where": "claim"
       }
     },
     {
@@ -586,11 +688,17 @@
         127
       ],
       "about": "Composition with a strictly increasing function preserves and reflects Euclidean pairs",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Composition with a strictly increasing function preserves and reflects Euclidean pairs",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.compose",
+        "ring.euclid.compose.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "atoms": [
+          "ring.euclid.compose.proof"
+        ],
+        "note": "Keep f, δ and f∘δ. PDF 127 defers the proof to R.x5.14, whose printed answer gives the same order argument.",
+        "compare": "not-printed"
       }
     },
     {
@@ -1501,16 +1609,24 @@
         147
       ],
       "about": "The same result as an exercise, with its proof",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The same result as an exercise, with its proof",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.compose",
+        "x.ring.euclid.compose.solution",
+        "ring.euclid.compose",
+        "ring.euclid.compose.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           147,
           147
         ],
-        "compare": "pending"
+        "compare": "same",
+        "note": "Keep m,n,f,δ,ε=f∘δ,a,b,q,r. Use m>n to exclude f(m)≤f(n), obtaining both order equivalences. The same b=qa+r witnesses either division.",
+        "atoms": [
+          "x.ring.euclid.compose.solution"
+        ]
       }
     },
     {
@@ -1522,20 +1638,33 @@
         148
       ],
       "about": "A Euclidean norm can be shifted so that exactly the units take a prescribed value",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A Euclidean norm can be shifted so that exactly the units take a prescribed value",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.prescribe",
+        "x.ring.euclid.prescribe.solution",
+        "ring.euclid.prescribe",
+        "ring.euclid.prescribe.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer checks the inequality only. Division for the shifted norm also has to be noted; it follows because shifting is strictly increasing."
+        "fault": "incomplete",
+        "note": "The answer checks the product inequality but omits division for ε and the full level-set argument. Restrict δ(a)≥δ(1) to a≠0.",
+        "corrected": [
+          "ring.euclid.prescribe",
+          "ring.euclid.prescribe.proof"
+        ],
+        "where": "answer"
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           147,
           148
         ],
-        "compare": "pending"
+        "compare": "same",
+        "note": "Keep ε(a)=δ(a)−δ(1)+n and ε(ab)≥ε(a) on nonzero inputs. Derive the minimum and unit criterion directly and check strict comparisons on the attained range.",
+        "atoms": [
+          "x.ring.euclid.prescribe.solution"
+        ]
       }
     },
     {
@@ -1547,20 +1676,39 @@
         148
       ],
       "about": "Real-valued and integer-valued norms give the same Euclidean domains",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Real-valued and integer-valued norms give the same Euclidean domains",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.real-pair",
+        "x.ring.euclid.real-pair.solution",
+        "ring.euclid.hahn",
+        "ring.euclid.hahn.proof",
+        "ring.euclid.rounding",
+        "ring.euclid.rounding.proof",
+        "ring.euclid.real-pair",
+        "ring.euclid.discretise",
+        "ring.euclid.false-real"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The claim is false and the answer breaks off in mid-sentence where division should be checked. Rounding up can turn a strict inequality into an equality. Counterexample: the union over k of the power series rings F[[t^(1/2^k)]] with the order of a series as norm. If v(b) ≥ v(a) then a divides b, otherwise b is its own remainder, so division holds; the maximal ideal is not principal, so no integer-valued norm exists. The claim is true if only finitely many values lie below each bound."
+        "fault": "false",
+        "note": "The claim fails. The answer breaks off before division. Rounding up can erase strict order, and the Hahn domain rules out every natural scale.",
+        "corrected": [
+          "ring.euclid.hahn",
+          "ring.euclid.rounding",
+          "ring.euclid.discretise"
+        ],
+        "where": "claim"
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           148,
           148
         ],
-        "compare": "pending"
+        "compare": "different",
+        "note": "Write V for the example ring R, v for ε and d for δ. The ceiling inequality d(ab)≥d(a) survives, but 1/4 and 1/2 round to 1. Replace the broken implication with a nonprincipal ideal obstruction and a finite-count repair.",
+        "atoms": [
+          "x.ring.euclid.real-pair.solution"
+        ]
       }
     },
     {
@@ -1572,16 +1720,24 @@
         148
       ],
       "about": "A division function without monotonicity can be improved to a Euclidean norm by taking a minimum over multiples",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A division function without monotonicity can be improved to a Euclidean norm by taking a minimum over multiples",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.repair",
+        "x.ring.euclid.repair.solution",
+        "ring.euclid.repair",
+        "ring.euclid.repair.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           148,
           148
         ],
-        "compare": "pending"
+        "compare": "same",
+        "note": "Keep N,δ,s,x,a,b,c,q,r. Write x for xₐ and cb for the candidate y, spelling out nonzero inputs instead of R′. Keep δ(ab)=N(cab)≥δ(a) and b=(qx)a+r with δ(r)≤N(r)<N(xa)=δ(a).",
+        "atoms": [
+          "x.ring.euclid.repair.solution"
+        ]
       }
     }
   ],

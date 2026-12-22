@@ -1,0 +1,46 @@
+id: x.ring.euclid.compose.solution
+kind: solution
+cluster: ring-euclid
+status: draft
+title: Comparing the tests under composition
+gist: Both directions follow by reflecting weak and strict comparisons of attained values.
+body: |-
+  *Answer*
+
+  The conditions are equivalent. Every admissible quotient and remainder for either scale is admissible for the other.
+
+  *The argument*
+
+  *Step 1.* Both tests are unchanged. The given implication is strict increase, so [[ring.euclid.compose]] applies to $\delta$ and $f$. It preserves and reflects the comparison for each product and the strict comparison for each nonzero remainder, while a zero remainder works on either scale. Hence the pair conditions imply each other. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 38
+  last: 38
+references: []
+requires:
+- atom: ring.euclid.compose
+  capability: apply
+  reason: Apply both directions of the composition equivalence to the proposed scales.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply strict increase
+  output: Both tests are unchanged.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.compose
+  scope: Both pair implications with unchanged quotients and remainders.
+solves: x.ring.euclid.compose
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+- hypothesis: The map f is strictly increasing.
+  used_in:
+  - s1

@@ -1,0 +1,22 @@
+id: ring.euclid.positive-insufficient
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Positivity and multiplicativity need not give division
+gist: The constant value 1 on nonzero integers satisfies multiplicativity and the norm inequality but
+  fails division.
+body: On $\mathbb Z\setminus\{0\}$ the constant function $d(a)=1$ is positive and multiplicative [[ring.euclid.multiplicative]].
+  It is a Euclidean norm [[ring.euclid.norm]] without the division property.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 24
+  last: 24
+references: []
+requires:
+- atom: ring.euclid.multiplicative
+  capability: read
+  reason: Interpret multiplication of constant values.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Separate the product inequality from division with smaller remainder.

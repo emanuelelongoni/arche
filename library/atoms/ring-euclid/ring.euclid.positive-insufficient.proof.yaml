@@ -1,0 +1,42 @@
+id: ring.euclid.positive-insufficient.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: The obstruction to division for the constant value 1
+gist: A constant norm leaves only exact division, which fails for 1 divided by 2.
+body: |-
+  *The idea*
+
+  There is no smaller value for a nonzero remainder to take. Division would therefore force even an odd dividend to be a multiple of $2$.
+
+  *The argument*
+
+  *Step 1.* The constant function is positive, multiplicative and satisfies the inequality. For nonzero $a,b$, the product rule reads $1=1\cdot1$, and the inequality reads $1\le1$. Both hold and $1>0$.
+
+  *Step 2.* Dividing $1$ by $2$ is impossible with this norm. A nonzero remainder would require $1<1$, while a zero remainder would require $1=2q$ for some integer $q$, contrary to parity. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 23
+  last: 23
+references: []
+requires: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Products
+  output: The constant function is positive, multiplicative and satisfies the inequality.
+  after: []
+- id: s2
+  title: Failure of division
+  output: Dividing $1$ by $2$ is impossible with this norm.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.positiveInsufficient
+  scope: Positivity, product equality, inequality and the failure of division at 1 and 2.
+proves: ring.euclid.positive-insufficient

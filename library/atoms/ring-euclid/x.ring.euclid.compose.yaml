@@ -1,0 +1,28 @@
+id: x.ring.euclid.compose
+kind: problem
+cluster: ring-euclid
+status: draft
+title: Comparing two scales for division
+gist: Determine how strict increase affects the two Euclidean pair tests.
+body: Let $R$ be an integral domain [[ring.forced.domain]], $\delta:R\setminus\{0\}\to\mathbb N$ and $f:\mathbb
+  N\to\mathbb N$ satisfy $m<n\Rightarrow f(m)<f(n)$. Prove that $(R,\delta)$ is a Euclidean pair [[ring.euclid.norm]]
+  if and only if $(R,f\circ\delta)$ is.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 39
+  last: 39
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Ensure products can be evaluated on either scale.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Compare the same division condition for two functions.
+exercises:
+- atom: ring.euclid.norm
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

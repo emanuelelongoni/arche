@@ -3,7 +3,7 @@ kind: definition
 cluster: ring-euclid
 status: draft
 body: |-
-  Let $R$ be an integral domain.
+  Let $R$ be an integral domain [[ring.forced.domain]].
 
   A **Euclidean norm** on $R$ is a function $\delta \colon R \setminus \lbrace 0 \rbrace \to \mathbb{N}$ with
   $$\delta(a) \le \delta(ab) \qquad \text{for all nonzero } a, b \in R.$$
@@ -26,3 +26,10 @@ requires:
 - atom: ring.forced.domain
   capability: read
   reason: A product of two nonzero elements is nonzero, so its norm is defined.
+title: Euclidean norms, division and Euclidean pairs
+gist: A Euclidean norm never decreases on multiplication by a nonzero factor. In a Euclidean pair the
+  same norm also controls the remainders.
+relations:
+- target: ring.euclid.false-any-norm
+  relation: illuminates
+  reason: See what fails if another norm on the same ring is allowed to supply division.

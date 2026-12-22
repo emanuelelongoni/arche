@@ -1,0 +1,58 @@
+id: ring.euclid.scales.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Positive slopes and distinct shifts
+gist: Scaling and translation preserve strict order, and evaluating at the identity distinguishes the
+  translates.
+body: |-
+  *The idea*
+
+  A positive slope keeps smaller remainders smaller. To tell infinitely many shifts apart we need only a single input, and the identity is available in every integral domain.
+
+  *The argument*
+
+  *Step 1.* Both changes give Euclidean pairs. For $m<n$, positivity gives $km<kn$ and addition gives $m+k<n+k$. Applying [[ring.euclid.compose]] to each strictly increasing function transfers both pair conditions from $\delta$.
+
+  *Step 2.* Different shifts give different functions. Since $1\ne0$ in the domain [[ring.forced.domain]], equality of shifts by $i,j$ would give $\delta(1)+i=\delta(1)+j$, so $i=j$. The infinitely many positive shifts therefore give infinitely many norms. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 36
+  last: 36
+references: []
+requires:
+- atom: ring.euclid.compose
+  capability: apply
+  reason: Transport both pair tests under the two increasing maps.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Evaluate every shift at the nonzero identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Pair conditions
+  output: Both changes give Euclidean pairs.
+  after: []
+- id: s2
+  title: Distinct shifts
+  output: Different shifts give different functions.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.scales
+  scope: Pair conditions for positive k and injectivity of the family of shifts indexed by natural numbers.
+proves: ring.euclid.scales
+hypotheses:
+- hypothesis: The original function gives a Euclidean pair.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The integer k is positive.
+  used_in:
+  - s1

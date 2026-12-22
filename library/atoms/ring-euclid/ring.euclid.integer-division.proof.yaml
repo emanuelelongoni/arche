@@ -1,0 +1,54 @@
+id: ring.euclid.integer-division.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: The quotient and remainder for either sign of the divisor
+gist: Signed Euclidean division supplies both outputs and its uniqueness rule forces every admissible
+  pair to agree with them.
+body: |-
+  *The idea*
+
+  The interval of allowed remainders has length $|a|$ regardless of which way a change in $q$ moves the multiple $qa$. The signed division operations use precisely that interval.
+
+  *The argument*
+
+  *Step 1.* The signed division operations give a pair in the required interval. Write $q_0$ for the Euclidean quotient of $b$ by $a$ and $r_0$ for its residue. We quote the integer division identities, valid because $a\ne0$,
+  $$r_0+a q_0=b,\qquad 0\le r_0<|a|.$$
+  Reordering the summands and factors gives $b=q_0a+r_0$.
+
+  *Step 2.* Any admissible pair is the pair just obtained. Indeed, if $b=qa+r$ and $0\le r<|a|$, then $r+aq=b$. We quote the uniqueness rule for signed integer division by a nonzero divisor, which identifies $q=q_0$ and $r=r_0$ from these three conditions. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 18
+  last: 18
+references: []
+requires: []
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Existence
+  output: The signed division operations give a pair in the required interval.
+  after: []
+- id: s2
+  title: Uniqueness
+  output: Any admissible pair is the pair just obtained.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.integersQR
+  scope: Signed division identities and uniqueness for an arbitrary nonzero integer divisor.
+proves: ring.euclid.integer-division
+hypotheses:
+- hypothesis: $a\ne0$
+  used_in:
+  - s1
+  - s2
+annotations:
+  quoted:
+  - Integer quotient and residue laws Int.emod_add_mul_ediv, Int.emod_nonneg, Int.emod_lt_abs and Int.ediv_emod_unique''.

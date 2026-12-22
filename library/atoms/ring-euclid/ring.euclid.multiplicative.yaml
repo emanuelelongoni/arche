@@ -1,0 +1,23 @@
+id: ring.euclid.multiplicative
+kind: definition
+cluster: ring-euclid
+status: draft
+title: Multiplicativity on nonzero factors
+gist: A multiplicative Euclidean norm takes products of nonzero elements to products of their values.
+body: |-
+  Let $R$ be an integral domain [[ring.forced.domain]]. A function $d:R\setminus\{0\}\to\mathbb N$ is **multiplicative** if for all nonzero $a,b$,
+  $$d(ab)=d(a)d(b).$$
+  A Euclidean norm [[ring.euclid.norm]] with this property is a **multiplicative Euclidean norm**. A zero factor would put both that factor and the product outside the domain of $d$.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 20
+  last: 20
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Ensure every product tested is in the domain of the function.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Distinguish multiplication of values from the inequality defining a norm.

@@ -1,0 +1,24 @@
+id: ring.euclid.real-pair
+kind: definition
+cluster: ring-euclid
+status: draft
+title: Euclidean pairs with real values
+gist: A real-valued Euclidean pair uses real numbers for both the product inequality and the strict remainder
+  bound.
+body: |-
+  Let $R$ be an integral domain [[ring.forced.domain]]. A **real-valued Euclidean pair** consists of $R$ and a function $v:R\setminus\{0\}\to\mathbb R$ subject to the two tests for a Euclidean pair [[ring.euclid.norm]], with comparisons in $\mathbb R$. Thus $v(a)\le v(ab)$ for nonzero $a,b$. Also, for each $a\ne0$ and every $b$ there must be $q,r\in R$ with
+  $$b=qa+r,\qquad r=0\quad\text{or}\quad v(r)<v(a).$$
+  The value at zero is still undefined. We impose no discreteness condition on the attained real values.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 29
+  last: 29
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Ensure every product tested has a real value.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Keep the same two tests while changing the ordered set of values.

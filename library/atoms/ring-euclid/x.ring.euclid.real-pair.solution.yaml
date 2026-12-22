@@ -1,0 +1,70 @@
+id: x.ring.euclid.real-pair.solution
+kind: solution
+cluster: ring-euclid
+status: draft
+title: The obstruction to an integer scale
+gist: Every natural scale is a real scale, but a Hahn series domain prevents the converse and defeats
+  rounding.
+body: |-
+  *Answer*
+
+  No. A natural-valued pair always gives a real-valued pair, but the Hahn series domain [[ring.euclid.hahn]] has a real-valued pair and no natural-valued pair. Rounding up fails there. Counting works under the additional assumption of finitely many attained values below each bound.
+
+  *The argument*
+
+  *Step 1.* Every natural-valued pair yields a real-valued pair. Keep the integral domain and view each natural number as a real number. Both $\le$ and $<$ are preserved, so the product inequality and each division from [[ring.euclid.norm]] remain valid under [[ring.euclid.real-pair]], with zero remainders still treated separately.
+
+  *Step 2.* A real-valued pair need not admit any natural replacement. The ring of Hahn series with nonnegative rational orders, together with zero, has real division by order and a nonprincipal ideal [[ring.euclid.hahn]]. The same result excludes all natural-valued pairs, so the two existence conditions differ.
+
+  *Step 3.* On that ring rounding up retains the inequality but fails division. Indeed [[ring.euclid.rounding]] gives $\lceil1/4\rceil=\lceil1/2\rceil$ for two distinct orders and excludes division for the rounded norm. With finitely many distinct values below each bound there is a different construction. By [[ring.euclid.discretise]], counting the distinct values below each attained value then gives a natural-valued pair. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 42
+  last: 42
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Retain the original divisions when including natural values into the reals.
+- atom: ring.euclid.real-pair
+  capability: apply
+  reason: Check the two comparisons after inclusion into the reals.
+- atom: ring.euclid.hahn
+  capability: apply
+  reason: Exhibit real division and exclude natural values on the same ring.
+- atom: ring.euclid.rounding
+  capability: apply
+  reason: Test the ceiling construction on that ring.
+- atom: ring.euclid.discretise
+  capability: apply
+  reason: Recover a true implication under a finite counting hypothesis.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Embedding the values
+  output: Every natural-valued pair yields a real-valued pair.
+  after: []
+- id: s2
+  title: Failure of the converse
+  output: A real-valued pair need not admit any natural replacement.
+  after: []
+- id: s3
+  title: The rounding proposal
+  output: On that ring rounding up retains the inequality but fails division.
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.realExercise
+  scope: Natural to real by coercion, Hahn counterexample, ceiling norm without division and finite initial
+    segment repair.
+solves: x.ring.euclid.real-pair
+hypotheses:
+- hypothesis: The ring in the forward implication is an integral domain.
+  used_in:
+  - s1

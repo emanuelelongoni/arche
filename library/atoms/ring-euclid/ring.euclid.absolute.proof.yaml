@@ -1,0 +1,48 @@
+id: ring.euclid.absolute.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Division measured by absolute value
+gist: Absolute values multiply and ordinary integer division gives a remainder of smaller absolute value
+  unless it vanishes.
+body: |-
+  *The idea*
+
+  A nonzero integer has magnitude at least $1$, so multiplication cannot reduce absolute value. A nonnegative remainder is its own absolute value, making the usual upper bound exactly the comparison we need.
+
+  *The argument*
+
+  *Step 1.* Absolute value is multiplicative and satisfies the norm inequality. For nonzero integers $a,b$, the absolute value product law and $|b|\ge1$ give
+  $$|ab|=|a||b|\ge|a|.$$
+  Thus both product tests hold.
+
+  *Step 2.* Every dividend admits a suitable remainder. For any integer $b$ and nonzero integer $a$, [[ring.euclid.integer-division]] gives $b=qa+r$ with $0\le r<|a|$. If $r\ne0$, then $|r|=r<|a|$, and if $r=0$ the division is exact. This supplies division for the absolute value itself. $\blacksquare$
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 7
+  last: 7
+references: []
+requires:
+- atom: ring.euclid.integer-division
+  capability: apply
+  reason: Choose a remainder whose absolute value equals the remainder itself.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Nonzero products
+  output: Absolute value is multiplicative and satisfies the norm inequality.
+  after: []
+- id: s2
+  title: Signed divisors
+  output: Every dividend admits a suitable remainder.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/NormChanges.lean
+  declaration: Arche.NormChanges.absolute
+  scope: Uses integers for both pair conditions and Int.natAbs_mul for multiplicativity.
+proves: ring.euclid.absolute

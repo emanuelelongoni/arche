@@ -14,8 +14,11 @@ body: |-
 
   *Step 1.* A universal side divisor $p$ has degree $1$. By [[ring.content.units]] a unit polynomial is a constant whose coefficient is a unit. Over a field these are exactly the nonzero constants, since every nonzero coefficient has an inverse. Thus $p$, being neither zero nor a unit, is nonconstant. By [[ring.euclid.side]], $X=qp+c$ for a constant $c$. Since $X-c$ is nonzero, $q\ne0$ and degree addition in [[ring.content.polynomials]] gives $1=\deg q+\deg p$. Hence $\deg p=1$.
 
-  *Step 2.* Every linear polynomial works. For $\deg p=1$, the quoted polynomial division algorithm over a field gives zero remainder or a remainder of degree below $1$. Every nonzero such remainder is constant and invertible by [[ring.content.units]], while the positive degree of $p$ excludes both zero and all units. Thus $p$ satisfies [[ring.euclid.side]]. $\blacksquare$
+  *Step 2.* Every linear polynomial works. For $\deg p=1$, divide by $p$, whose leading coefficient is invertible in the field. By [[ring.poly.division]] this gives zero remainder or a remainder of degree below $1$. Every nonzero such remainder is constant and invertible by [[ring.content.units]], while the positive degree of $p$ excludes both zero and all units. Thus $p$ satisfies [[ring.euclid.side]]. $\blacksquare$
 requires:
+- atom: ring.poly.division
+  capability: apply
+  reason: Reduce the remainder modulo a linear polynomial to a constant.
 - atom: ring.content.polynomials
   capability: apply
   reason: Bound the degrees of the factors of the linear difference.
@@ -57,6 +60,3 @@ lean:
   path: lean/Arche/Lessons/Rings/SideDivisors.lean
   declaration: Arche.Division.linear
   scope: Test X and bound the degree of the product. For the converse use polynomial remainder division over a field.
-annotations:
-  quoted:
-  - Division by a nonzero polynomial over a field gives zero or a remainder of smaller degree.

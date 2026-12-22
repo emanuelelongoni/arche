@@ -1,0 +1,23 @@
+id: ring.content.twice-line
+kind: statement
+cluster: ring-content
+status: draft
+title: A linear factorisation lost over the rationals
+gist: The polynomial $2X+4$ is reducible over the integers and irreducible over the rationals.
+body: The polynomial $2X+4=2(X+2)$ is reducible [[ring.content.criteria]] in $\mathbb Z[X]$. In $\mathbb Q[X]$
+  [[ring.forced.rationals]] the constant $2$ is a unit and the polynomial is irreducible.
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Require a split into two nonunits in the integer ring.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Read the same coefficients in the rational polynomial ring.
+relations:
+- target: ring.content.naive
+  reason: A rational line need not be irreducible over the integers.
+  relation: illuminates

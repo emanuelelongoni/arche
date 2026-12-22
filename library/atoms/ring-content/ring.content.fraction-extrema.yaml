@@ -1,0 +1,36 @@
+id: ring.content.fraction-extrema
+kind: definition
+cluster: ring-content
+status: draft
+title: Gcd and lcm of fractions relative to a base
+gist: Primewise minima define the gcd class of a finite nonempty family of fractions. Maxima define its lcm
+  class.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]]. Let $A\subseteq K$ be finite and nonempty. For gcds discard zeros if a nonzero entry remains, and put $\gcd(\{0\})=\{0\}$. For lcms put $\operatorname{lcm}(A)=\{0\}$ whenever $0\in A$.
+
+  For a family of nonzero entries and every prime $p$ use the exponents [[ring.content.exponent]] to put
+  $$\operatorname{minexp}_p(A)=\min_{a\in A}v_p(a),\qquad \operatorname{maxexp}_p(A)=\max_{a\in A}v_p(a).$$
+  The gcd set consists of the nonzero fractions with the prescribed minima at every prime, and the lcm set of the nonzero fractions with the prescribed maxima. In each case all representatives are $R$-associates by [[ring.content.associates]]. If $R$ is a field there are no prime tests and both sets equal $K^\times$.
+
+  For example, over $\mathbb Z$ the numbers $2/3$ and $1/6$ have exponent pairs $(1,-1)$ and $(-1,-1)$ at $2,3$. Thus the gcds are $\pm1/6$ and the lcms are $\pm2/3$. Adjoining $0$ leaves the gcds and changes the lcm set to $\{0\}$.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Take one exponent per prime class in the base.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Allow the input family to have nonintegral entries.
+- atom: ring.content.exponent
+  capability: read
+  reason: Order signed counts with infinity at zero.
+- atom: ring.content.associates
+  capability: apply
+  reason: Recover all base associates after specifying the extrema.
+relations:
+- target: ring.content.realize
+  reason: The two finite extrema are attained simultaneously by products.
+  relation: illuminates

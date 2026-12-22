@@ -1,0 +1,59 @@
+id: ring.multiple.false-formula.witness
+kind: witness
+cluster: ring-splitting
+status: draft
+title: A missing root with zero or nonzero derivative
+gist: The quotient loses $0$ for $X^2$ in characteristic two and for $X^4+X^3$ in characteristic three.
+body: |-
+  *The example*
+
+  Take $F=\mathbb F_2$ and $f=X^2$. Its only root is $0$, of multiplicity $2$. The derivative vanishes identically, so the common divisor will remove the whole polynomial. To see whether a nonzero derivative saves the formula, compare $X^4+X^3$ over $\mathbb F_3$. Its factor $X^3$ still has derivative zero.
+
+  *The argument*
+
+  *Step 1.* The derivative is zero. By [[ring.multiple.derivative]], $f'=2X=0$ in this field. The power $X^2=(X-0)^2$ gives the multiplicity by [[ring.multiple.simple]].
+
+  *Step 2.* The quotient has no root. Every polynomial divides zero, so the monic gcd of $X^2$ and $0$ is $X^2$. Consequently $$X^2/\gcd(X^2,0)=X^2/X^2=1.$$ This loses $0$, even though $X$ alone would retain it as a simple root.
+
+  *Step 3.* A nonzero derivative can also lose a root. Over $\mathbb F_3$ let $h=X^4+X^3=X^3(X+1)$. The factor $X+1$ has value $1$ at $0$, so $0$ has order $3$. Since $3=0$ and $4=1$ in this field,
+  $$h'=4X^3+3X^2=X^3\ne0.$$
+  This derivative divides $h$, so it is already the monic gcd. The quotient is $X+1$, which takes the value $1$ at $0$. Thus the whole factor $X^3$ disappears even though the derivative is nonzero. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 19
+  last: 19
+references: []
+requires:
+- atom: ring.multiple.derivative
+  capability: apply
+  reason: Calculate the derivative in characteristic two.
+- atom: ring.multiple.simple
+  capability: apply
+  reason: Count the copies of the factor X.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Differentiate
+  output: The derivative is zero.
+  after: []
+- id: s2
+  title: Divide
+  output: The quotient has no root.
+  after:
+  - s1
+- id: s3
+  title: A nonzero derivative
+  output: A nonzero derivative can also lose a root.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/SimpleRoots.lean
+  declaration: Arche.Multiple.failures
+  scope: FormulaFailures checks both derivatives, multiplicities and lost roots by evaluation. squareFailure
+    computes the Euclidean gcd in characteristic two. In characteristic three Greatest certifies the monic
+    common divisor X³.
+refutes: ring.multiple.false-formula

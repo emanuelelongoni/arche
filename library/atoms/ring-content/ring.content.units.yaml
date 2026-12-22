@@ -2,8 +2,9 @@ id: ring.content.units
 kind: statement
 cluster: ring-content
 status: draft
-body: Over an integral domain the units of the polynomial ring are the constants that are units of the
-  coefficient ring.
+body: Over an integral domain [[ring.forced.domain]] the units [[ring.content.criteria]] of the polynomial
+  ring [[ring.content.polynomials]] are the constants that are units of the coefficient ring. The proof
+  [[ring.content.units.proof]] compares the degrees of a polynomial and its inverse.
 source:
   path: library/sources/R.p151-154.polynomials.json
   part: units
@@ -16,9 +17,12 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Take the inverse in the stated ring.
-annotations:
-  quoted:
-  - Polynomial.isUnit_iff, Polynomial.isUnit_C and Polynomial.not_isUnit_of_natDegree_pos. Use Int.isUnit_iff
-    for ℤ and isUnit_iff_ne_zero for ℚ.
+- atom: ring.forced.domain
+  capability: read
+  reason: Exclude a product of two nonzero leading coefficients equal to zero.
 title: Units over a domain
 gist: A positive degree prevents a polynomial from having a polynomial inverse.
+relations:
+- relation: illuminates
+  target: ring.content.units.proof
+  reason: The inverse equation forces both factors to have degree zero.

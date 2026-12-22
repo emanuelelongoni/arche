@@ -1,0 +1,16 @@
+id: ring.poly.positive
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Testing only positive inputs
+gist: Positive real inputs suffice for the polynomial zero test even though they omit $0$.
+body: The set $S=\{x\in\mathbb R:x>0\}$ is infinite and excludes $0$. For every $n\ge0$, a real polynomial
+  in $n$ variables whose zero set [[ring.poly.function]] contains $S^n$ is zero.
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.function
+  capability: read
+  reason: Interpret a positive tuple as a point of the real zero set.

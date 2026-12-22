@@ -1,0 +1,30 @@
+id: x.ring.poly.origin
+kind: problem
+cluster: polynomial-rings
+status: draft
+title: Generators in several variables
+gist: Decide whether one generator per ideal suffices for polynomials over a field in at least two variables.
+body: Let $F$ be a field [[ring.witt.field]] and $n>1$ an integer. Prove that the polynomial ring [[ring.seq.variables]]
+  $F[X_1,\ldots,X_n]$ is not a principal ideal domain [[ring.euclid.generator]].
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 35
+  last: 35
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Work over a field so that the coefficient rings in the degree comparison are domains.
+- atom: ring.seq.variables
+  capability: read
+  reason: Work in a finite list containing at least two variables.
+- atom: ring.euclid.generator
+  capability: read
+  reason: Identify the property to disprove by a single ideal.
+exercises:
+- atom: ring.poly.origin
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

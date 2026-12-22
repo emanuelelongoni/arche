@@ -1,0 +1,22 @@
+id: ring.content.rational-example
+kind: statement
+cluster: ring-content
+status: draft
+title: A rational quadratic with fractional content
+gist: The fraction $3/350$ is a content of the polynomial with coefficients $18/25,63/10,3/35$.
+body: |-
+  Take the relative content [[ring.content.fractional]] over $\mathbb Z$ in $\mathbb Q[X]$. Then
+  $$\frac{18}{25}+\frac{63}{10}X+\frac3{35}X^2
+  =\frac3{350}(84+735X+10X^2).$$
+  The scalar $3/350$ is a content and the integer polynomial in parentheses is primitive [[ring.content.gcd]].
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.fractional
+  capability: read
+  reason: Test the positive fraction by the minima of three signed exponent lists.
+- atom: ring.content.gcd
+  capability: read
+  reason: Check the integer factor by its positive gcd.

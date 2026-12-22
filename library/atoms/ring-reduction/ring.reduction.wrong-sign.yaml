@@ -1,0 +1,19 @@
+id: ring.reduction.wrong-sign
+kind: refuted-claim
+cluster: ring-reduction
+status: draft
+title: A misplaced square in a difference of squares
+gist: Squaring $-1$ before subtraction gives the wrong constant term for $X^4+1$.
+body: The proposed identity in the integer polynomial ring [[ring.content.polynomials]] is $X^4+1=(X^2)^2-(-1)^2$.
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Compare polynomial identities over the integers.
+relations:
+- target: ring.reduction.everywhere-split
+  reason: The corrected identity is one of three ways to split this quartic modulo a prime.
+  relation: illuminates

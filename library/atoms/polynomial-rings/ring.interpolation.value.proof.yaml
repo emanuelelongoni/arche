@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The equality $p(a)=b$ is equivalent to $(p-b)(a)=0$. Since evaluation respects subtraction and a constant evaluates to itself, $(p-b)(a)=p(a)-b$. This vanishes exactly for the prescribed value.
+  *Step 1.* The equality $p(a)=b$ is equivalent to $(p-b)(a)=0$. Evaluation respects subtraction and fixes constants by [[ring.poly.evaluation]], so $(p-b)(a)=p(a)-b$. This vanishes exactly for the prescribed value.
 
   *Step 2.* The value condition is equivalent to $p\equiv b\pmod{x-a}$. For $p-b$ the factor theorem [[geo.vanish.factor]] gives
   $$(p-b)(a)=0\quad\Longleftrightarrow\quad (x-a)\mid(p-b).$$
@@ -21,6 +21,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Subtract a constant before evaluating at the specified point.
 - atom: geo.vanish.factor
   capability: apply
   reason: Apply the linear factor criterion to the polynomial after subtracting the constant.

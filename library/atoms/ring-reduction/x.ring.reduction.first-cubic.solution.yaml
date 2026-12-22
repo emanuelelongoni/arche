@@ -1,0 +1,67 @@
+id: x.ring.reduction.first-cubic.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: A cubic detected by reduction modulo $3$
+gist: The reduced cubic takes only the value $2$ modulo $3$, so the integer cubic stays irreducible over the
+  rationals.
+body: |-
+  *Answer*
+
+  The given cubic is irreducible over $\mathbb Q$. The coefficient $3$ suggests eliminating the quadratic term by reduction, while the constant term $2$ survives. Once a prime gives a cubic with no root, the leading $1$ allows the conclusion to pass back to the original polynomial.
+
+  *The argument*
+
+  *Step 1.* The reduction modulo $3$ is $X^3+2X+2$. Apply [[ring.forced.reduction]] coefficient by coefficient. The residue of $3$ is zero and $5=3+2$ leaves $2$.
+
+  *Step 2.* The reduced cubic is irreducible over $\mathbb F_3$. Use [[ring.reduction.cubic]] and compute in the residue field.
+  $$\bar f(0)=2,\quad\bar f(1)=1+2+2=2,\quad\bar f(2)=8+4+2=2.$$
+  Every possible input has been tested and none gives $0$.
+
+  *Step 3.* The given polynomial is irreducible over the rationals. The displayed leading $1$ proves monicity. Thus [[ring.reduction.monic-lift]] applies with $p=3$ and the irreducibility established above. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Compute this cubic over the indicated prime field.
+- atom: ring.reduction.cubic
+  capability: apply
+  reason: Rule out a split by testing the entire field.
+- atom: ring.reduction.monic-lift
+  capability: apply
+  reason: Lift the irreducible image of the given monic polynomial.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compute the residue polynomial
+  output: The reduction modulo $3$ is $X^3+2X+2$.
+- id: s2
+  title: Test every possible root
+  output: The reduced cubic is irreducible over $\mathbb F_3$.
+  after:
+  - s1
+- id: s3
+  title: Lift the result
+  output: The given polynomial is irreducible over the rationals.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The integer cubic has the specified coefficients.
+  used_in:
+  - s1
+  - s3
+- hypothesis: Irreducibility is required over the rationals.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/ReductionTests.lean
+  declaration: Arche.ReductionTests.trial
+  scope: Compute the coefficient image, check its value at every field element and apply cubic and liftMonic.
+solves: x.ring.reduction.first-cubic

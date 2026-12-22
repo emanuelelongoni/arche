@@ -15,14 +15,20 @@ body: |-
 
   $$g(a)=u(-v/u)+v=0,$$
 
-  so $f(a)=g(a)h(a)=0$. This is a root by [[ring.reduction.root]].
+  so $f(a)=g(a)h(a)=0$ by [[ring.poly.evaluation]]. This is a root by [[ring.reduction.root]].
 
-  *Step 2.* If $f(a)=0$, then $f$ is reducible. By the quoted division algorithm,
+  *Step 2.* If $f(a)=0$, then $f$ is reducible. By the remainder theorem [[ring.poly.remainder]],
 
   $$f=(X-a)g+r$$
 
   with $r$ constant. Substitution gives $r=f(a)=0$. Since degrees add, $2=1+\deg g$, so both factors have degree $1$. Neither can be a unit, since multiplying by a nonzero polynomial cannot lower the degree to zero. This factorisation rules out irreducibility. $\blacksquare$
 requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Evaluate the product at the root of its linear factor.
+- atom: ring.poly.remainder
+  capability: apply
+  reason: Identify the remainder upon division by the monic linear factor with the value at the root.
 - atom: ring.content.units
   capability: apply
   reason: Exclude an invertible quadratic before applying the factorisation test for irreducibility.
@@ -66,6 +72,3 @@ lean:
   declaration: Arche.Gauss.quadTest
   scope: From two linear factors obtain a root by division in the field. From a root remove X minus that root and
     compute the remaining degree.
-annotations:
-  quoted:
-  - Division by a monic linear polynomial gives a constant remainder over a field.

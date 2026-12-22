@@ -1,0 +1,73 @@
+id: ring.splitting.transport.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Recovering the old calculation from the new names
+gist: Pulling the operations back through the bijection recovers the original arithmetic, including each
+  term of an evaluated polynomial.
+body: |-
+  *The idea*
+
+  An element of $S$ has exactly one name $e(a)$ with $a\in R$. Thus even a nested expression in the new operations can be calculated by removing those names, doing the arithmetic in $R$ and applying $e$ just once.
+
+  *The argument*
+
+  *Step 1.* The two operations on $S$ satisfy the ring laws. The formulas give $e(a)\oplus e(b)=e(a+b)$ and $e(a)\odot e(b)=e(ab)$. For instance,
+  $$e(a)\odot(e(b)\oplus e(c))=e(a(b+c))=e(ab+ac)=e(ab)\oplus e(ac).$$
+  The two associative laws, right distributivity and additive commutativity follow by evaluating both sides in $R$ in exactly this way, using [[ring.divisors.ring]]. The elements $e(0)$ and $e(1)$ act as the two identities and $e(-a)$ cancels $e(a)$ under addition. Surjectivity covers all elements of $S$. Thus $e$ is a bijective ring map [[ring.forced.map]].
+
+  *Step 2.* Polynomial values are carried to their images under $e$. Powers start at $e(1)$, so repeated multiplication gives $e(a)^j=e(a^j)$. In the coefficient notation of [[ring.content.maps]] this yields
+  $$p^e(e(a))=\sum_j e(c_j)e(a)^j=\sum_j e(c_ja^j)=e\left(\sum_j c_ja^j\right).$$
+  No coefficient has crossed a power. Since $e(0)$ is zero and $e$ is injective, vanishing is preserved and reflected. $\blacksquare$
+source:
+  path: library/evidence/root-extensions.md
+  original: true
+  first: 32
+  last: 32
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Read off the identities on representatives, including right distributivity.
+- atom: ring.forced.map
+  capability: apply
+  reason: Recognise the operation identities as the ring map laws.
+- atom: ring.content.maps
+  capability: apply
+  reason: Keep the coefficient on the left in each transferred term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Transport both operations
+  output: The two operations on $S$ satisfy the ring laws.
+  after: []
+- id: s2
+  title: Evaluate in order
+  output: Polynomial values are carried to their images under $e$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/RootCopy.lean
+  declaration: Arche.RootCopy.transport
+  scope: Equiv.ring and Equiv.ringEquiv implement the two displayed operations. eval_map_apply carries
+    the ordered evaluation of an arbitrary polynomial, without assuming commutativity.
+proves: ring.splitting.transport
+hypotheses:
+- hypothesis: The given operations satisfy the ring laws with identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The relabelling is bijective.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.transport-structure-along-an-isomorphism
+  citation: Compute both operations and each polynomial term on representatives in the original ring.
+  span:
+  - s1
+  - s2

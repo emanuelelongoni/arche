@@ -2,7 +2,9 @@ id: lin.swap.separable
 kind: statement
 cluster: swap-field
 status: draft
-body: K over 𝔽₂ is a separable extension.
+body: Let $K$ be the field of four elements in [[lin.swap.field]]. Then $K$ over $\mathbb F_2$ is a separable
+  extension, meaning that each element has separable minimal polynomial over $\mathbb F_2$ in the sense
+  of [[fld.choices.generator]] and [[fld.choices.splitting]].
 source:
   path: library/sources/F.p204-207.four.json
   part: separable
@@ -12,3 +14,11 @@ requires:
 - atom: lin.swap.field
   capability: read
   reason: Identify the extension being tested.
+- atom: fld.choices.generator
+  capability: read
+  reason: Identify the polynomial attached to each element of the quadratic extension.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Count simple roots after the minimal polynomial splits.
+title: Separability of the four-element field
+gist: The quadratic extension of $\mathbb F_2$ with four elements is separable.

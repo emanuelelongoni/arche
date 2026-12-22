@@ -2,10 +2,11 @@ id: x.ring.content.line
 kind: problem
 cluster: ring-content
 status: draft
-body: Test 6X + 9 for being a unit, irreducible and prime in ℤ[X] and ℚ[X]. Explain why checking
-  one proposed split might leave work to do. Find its content over ℤ. Divide it out and repeat the
-  tests on the primitive part in both rings. Can you infer irreducibility over ℤ from irreducibility
-  over ℚ for all nonconstant integer polynomials?
+body: Test $6X+9$ for being a unit, irreducible and prime [[ring.content.criteria]] in $\mathbb Z[X]$ and $\mathbb
+  Q[X]$ [[ring.forced.rationals]]. Explain why checking one proposed split might leave work to do. Find its
+  content [[ring.content.gcd]] over $\mathbb Z$. Divide it out and repeat the tests on the primitive part in
+  both rings. Can you infer irreducibility over $\mathbb Z$ from irreducibility over $\mathbb Q$ for all nonconstant
+  integer polynomials?
 source:
   path: library/sources/R.p155-158.gauss.json
   part: line
@@ -22,7 +23,24 @@ requires:
   capability: read
   reason: Retain the same integer coefficients inside ℚ.
 task:
-  allowed: Ordinary degree and unit facts, unique factorisation for these rings, Roman 6.13.
+  allowed: Degree and unit facts, unique factorisation for the indicated rings and the primitive transfer criterion.
   hints:
   - ring.content.line-hint1
   - ring.content.line-hint2
+title: Testing a line in two polynomial rings
+gist: Compare the unit, irreducible and prime tests for $6X+9$ and its primitive part over the integers and
+  rationals.
+exercises:
+- atom: ring.content.units
+  capability: apply
+- atom: ring.content.linear
+  capability: apply
+- atom: ring.content.transfer
+  capability: apply
+- atom: ring.content.ufd
+  capability: apply
+- atom: ring.content.gcd
+  capability: apply
+cue: hinted
+difficulty:
+- coordination

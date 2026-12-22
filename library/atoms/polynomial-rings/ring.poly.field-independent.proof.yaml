@@ -1,0 +1,74 @@
+id: ring.poly.field-independent.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Carry a Bézout identity into the larger field
+gist: A common divisor with new coefficients must still divide every combination formed over the old field.
+body: |-
+  *The idea*
+
+  New coefficients can produce new factors, so listing the old common divisors cannot settle the question. Instead the smaller field supplies an identity expressing its gcd as a combination. The identity still holds in the extension and shows that every new common divisor divides the original gcd.
+
+  *The argument*
+
+  Write $d_F=\gcd_F(f,g)$ and $d_E=\gcd_E(f,g)$, identifying $f,g$ with their images when working over $E$.
+
+  *Step 1.* The smaller gcd $d_F$ divides $d_E$ after inclusion. If both inputs vanish, the two gcds are zero by [[ring.poly.gcd-convention]] and equality holds immediately. Otherwise identify coefficients with their images. The two factorizations by $d_F$ remain valid by [[ring.poly.induced]], so $d_F$ is a common divisor over $E$. By [[ring.poly.gcd-convention]], $d_F\mid d_E$.
+
+  *Step 2.* The larger gcd $d_E$ divides $d_F$. By [[ring.poly.monic-gcd]] over $F$ choose $a,b$ with
+
+  $$d_F=af+bg.$$
+
+  The same equation holds in $E[X]$. The coefficient map [[ring.poly.induced]] preserves both sums and products, since the inclusion of fields preserves the operations on coefficients. Both terms on the right are divisible by $d_E$, so their sum is too.
+
+  *Step 3.* The gcds agree. Every common divisor over $E$ divides $d_E$, hence divides $d_F$. Thus $d_F$ is still a greatest common divisor and its leading coefficient remains $1$. Uniqueness in [[ring.poly.monic-gcd]] over $E$ gives equality. $\blacksquare$
+requires:
+- atom: ring.poly.gcd-convention
+  capability: apply
+  reason: Dispose of two zero inputs before using monicity.
+- atom: ring.poly.induced
+  capability: apply
+  reason: Transport the divisibility equations and the sum of products expressing the smaller gcd.
+- atom: ring.poly.monic-gcd
+  capability: apply
+  reason: Use existence of a combination over the smaller field and uniqueness over the larger field.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []
+proves: ring.poly.field-independent
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Transport divisibility
+  output: The smaller gcd $d_F$ divides $d_E$ after inclusion.
+- id: s2
+  title: Transport the combination
+  output: The larger gcd $d_E$ divides $d_F$.
+  after:
+  - s1
+- id: s3
+  title: Use the leading coefficient
+  output: The gcds agree.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The polynomial coefficients belong to the smaller field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The comparison is along an inclusion of fields.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/MonicGCD.lean
+  declaration: Arche.MonicGCD.extend
+  scope: Any field embedding preserves the normalised gcd by the two divisibilities, with a separate zero
+    case.

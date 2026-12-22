@@ -14,24 +14,27 @@ body: |-
 
   *Step 1.* For $R_i(x)=\prod_{j\ne i}(x-a_j)$ we have $R_i(a_i)\ne0$. Each factor in
   $$R_i(a_i)=\prod_{j\ne i}(a_i-a_j)$$
-  is nonzero by distinctness. A field has no zero divisors, so the product is nonzero. With just one node there are no factors and the product is $1$.
+  is nonzero by distinctness. A field has no zero divisors by [[ring.divisors.field]], so the product is nonzero. With just one node there are no factors and the product is $1$.
 
-  *Step 2.* The polynomial $L_i=R_i/R_i(a_i)$ satisfies $L_i(a_i)=1$ and $L_i(a_k)=0$ for $k\ne i$. At $a_i$ the numerator equals its nonzero denominator. At $a_k$ with $k\ne i$, the factor $x-a_k$ occurs in $R_i$, so the numerator vanishes there. Division by the fixed nonzero constant preserves this zero.
+  *Step 2.* The polynomial $L_i=R_i/R_i(a_i)$ satisfies $L_i(a_i)=1$ and $L_i(a_k)=0$ for $k\ne i$. At $a_i$ the numerator equals its nonzero denominator. At $a_k$ with $k\ne i$, the factor $x-a_k$ occurs in $R_i$, so the numerator vanishes there. Division by the fixed nonzero constant [[ring.witt.field]] preserves this zero.
 
   *Step 3.* The sum $p=\sum_i b_i L_i$ is the unique polynomial with the prescribed values and the required degree bound. At the node $a_k$ only the term with $i=k$ can contribute, giving
   $$p(a_k)=\sum_i b_i L_i(a_k)=b_k.$$
-  Every $R_i$ is a product of $n-1$ monic linear factors. Scaling and adding cannot introduce any exponent above $n-1$. Thus $p$ is zero or has degree below $n$, so [[ring.interpolation.unique]] identifies it uniquely. $\blacksquare$
+  Every $R_i$ is a product of $n-1$ monic linear factors and has degree $n-1$ by [[ring.poly.product-degree]], including the empty product of degree zero. Scaling and adding cannot introduce any exponent above $n-1$. Thus $p$ is zero or has degree below $n$, so [[ring.interpolation.unique]] identifies it uniquely. $\blacksquare$
 source:
   path: library/evidence/interpolation.md
   original: true
 references: []
 requires:
+- atom: ring.divisors.field
+  capability: apply
+  reason: Exclude a zero product of nonzero differences of nodes.
 - atom: ring.witt.field
   capability: apply
   reason: Invert the evaluated product after checking every factor.
-- atom: ring.content.polynomials
+- atom: ring.poly.product-degree
   capability: apply
-  reason: Count the degrees of the omitted-factor products and bound their sum.
+  reason: Add the degrees of the linear factors left after omitting one node.
 - atom: ring.interpolation.unique
   capability: apply
   reason: Obtain uniqueness once the values and the degree bound are known.

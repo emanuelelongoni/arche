@@ -1,0 +1,50 @@
+id: ring.splitting.roots
+kind: definition
+cluster: ring-splitting
+status: draft
+title: Roots of a family, with and without repetition
+gist: The root set collects all the zeros of the family, while the multiset counts each occurrence.
+body: |-
+  Let $R\subseteq S$ be commutative rings with the same identity and let $(p_j)_{j\in J}$ be polynomials over $R$. Using the coefficient inclusion [[ring.content.maps]], use [[ring.poly.left-evaluation]] to evaluate $\sum_i c_iX^i$ at $s\in S$ as $\sum_i c_i s^i$. We assume commutativity so that substitution also respects products by [[ring.poly.evaluation]]. As in the field case [[ring.reduction.root]], a root is an input giving zero. The **root set** in $S$ is
+  $$\bigcup_{j\in J}\{s\in S:p_j(s)=0\}.$$
+  If any member is zero this set is all of $S$.
+
+  Suppose $S$ is an integral domain [[ring.forced.domain]] and each polynomial is nonzero. The multiplicity of $s$ for $p_j$ is the greatest $k\ge0$ for which $(X-s)^k$ divides $p_j$ in $S[X]$. Degree addition over a domain [[ring.content.polynomials]] bounds $k$ by $\deg p_j$. The factor theorem [[ring.poly.remainder]] gives
+  $$p_j(s)=0\quad\Longleftrightarrow\quad X-s\mid p_j\quad\Longleftrightarrow\quad k>0.$$
+  Thus the points of positive multiplicity are exactly the roots. By [[ring.poly.root-bound]] the sum of their multiplicities for $p_j$ is at most $\deg p_j$. The **root multiset** for a finite family adds these multiplicities [[grp.order.multiset]]. For $X(X-1)$ and $(X-1)^2$ over $\mathbb Q$, the root set is $\{0,1\}$ but the counts are $1$ at $0$ and $1+2=3$ at $1$.
+
+  For an infinite family keep the multiplicities indexed by member. A total count at a point can be infinite, for example if every member is $X$. Such a total is outside the natural-number convention for multisets.
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 23
+  last: 23
+references: []
+requires:
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Bound the total number of occurrences contributed by one nonzero polynomial.
+- atom: ring.poly.remainder
+  capability: apply
+  reason: Recognise divisibility by the linear factor as vanishing at the point.
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Use commutativity to preserve products under substitution.
+- atom: ring.poly.left-evaluation
+  capability: read
+  reason: Read the coefficient order in the substitution formula.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Read the family as formal polynomials and bound the exponent of a linear divisor.
+- atom: ring.content.maps
+  capability: read
+  reason: Include every coefficient in the ring where substitution takes place.
+- atom: ring.reduction.root
+  capability: read
+  reason: Extend the zero-value test from a field to a commutative ring.
+- atom: ring.forced.domain
+  capability: read
+  reason: Ensure that the product degree bounds multiplicity.
+- atom: grp.order.multiset
+  capability: read
+  reason: Add occurrence counts when pooling the roots of a finite family.

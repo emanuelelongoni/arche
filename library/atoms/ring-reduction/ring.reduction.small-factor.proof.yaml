@@ -1,0 +1,69 @@
+id: ring.reduction.small-factor.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Clearing a small rational factor
+gist: The smaller factor has at most half the degree, and extracting its primitive integer part preserves that
+  degree.
+body: |-
+  *The idea*
+
+  The degree bound comes from splitting a sum into two positive integers. Divisor lists at integer arguments become useful only after replacing the smaller rational factor by an integer factor that actually divides the original in the integer polynomial ring.
+
+  *The argument*
+
+  *Step 1.* A rational divisor has degree between $1$ and $\lfloor n/2\rfloor$. In a proper rational split $f=uv$ neither nonzero factor is constant by [[ring.content.units]]. Arrange $\deg u\le\deg v$. Then [[ring.content.polynomials]] gives $2\deg u\le\deg u+\deg v=n$.
+
+  *Step 2.* The primitive integer divisor has the same degree and its quotient is integral. To carry out the content shift [[ring.content.shift]], clear the denominators of $u$ with a nonzero integer $m$ and write $mu=cg$ with $c$ the positive content and $g$ primitive [[ring.content.gcd]]. Since the two scalars are nonzero, $\deg g=\deg u$. Now
+  $$f=g\left(\frac c m v\right).$$
+  The primitive divisor theorem [[ring.content.descend]] puts the parenthesised quotient in $\mathbb Z[X]$. This proves integer divisibility with the required upper and lower bounds. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.shift
+  capability: apply
+  reason: Move the factorisation to the integers while keeping the degree of each factor.
+- atom: ring.content.descend
+  capability: apply
+  reason: Show that the quotient by the primitive factor has integral coefficients.
+- atom: ring.content.units
+  capability: apply
+  reason: Ensure both rational factors have positive degree.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Compare the smaller degree with half the sum.
+- atom: ring.content.gcd
+  capability: apply
+  reason: Remove the integer content after clearing denominators.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Select the smaller degree
+  output: A rational divisor has degree between $1$ and $\lfloor n/2\rfloor$.
+- id: s2
+  title: Make the factor integral
+  output: The primitive integer divisor has the same degree and its quotient is integral.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The input has integer coefficients.
+  used_in:
+  - s2
+- hypothesis: It is reducible over the rationals.
+  used_in:
+  - s1
+- hypothesis: Its degree is $n>1$.
+  used_in: []
+  note: A factorisation into two nonconstant polynomials already forces degree at least two.
+lean:
+  path: lean/Arche/Lessons/Rings/KroneckerSearch.lean
+  declaration: Arche.KroneckerSearch.small
+  scope: Mathlib irreducible_iff_lt_natDegree_lt produces the small rational factor. integerNormalization clears
+    denominators. The primitive part divides over the integers by Gauss’s lemma.
+proves: ring.reduction.small-factor

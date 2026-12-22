@@ -5,7 +5,7 @@ status: draft
 title: Evaluation as a polynomial congruence
 gist: A polynomial takes the value $b$ at $a$ exactly when its difference from $b$ is divisible by $x-a$.
 body: |-
-  Let $F$ be a field. For $p,q,m\in F[x]$ write $p\equiv q\pmod m$ when $m$ divides $p-q$. Then for $a,b\in F$,
+  Let $F$ be a field. Evaluate at $a$ as in [[ring.poly.function]]. For $p,q,m\in F[x]$ write $p\equiv q\pmod m$ when $m$ divides $p-q$. Then for $a,b\in F$,
   $$p(a)=b\quad\Longleftrightarrow\quad (x-a)\mid(p(x)-b)
   \quad\Longleftrightarrow\quad p(x)\equiv b\pmod{x-a}.$$
   Here $b$ also denotes the constant polynomial with that value. For example, $x^2$ takes the value $9$ at $3$ because $x^2-9=(x-3)(x+3)$.
@@ -14,6 +14,10 @@ source:
   original: true
 references: []
 requires:
-- atom: ring.reduction.root
+- atom: ring.poly.function
   capability: read
   reason: Read evaluation of a polynomial at a field element.
+relations:
+- relation: illuminates
+  target: ring.poly.remainder
+  reason: The value at a node is the remainder on division by its linear polynomial.

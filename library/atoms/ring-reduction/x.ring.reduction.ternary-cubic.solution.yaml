@@ -1,0 +1,53 @@
+id: x.ring.reduction.ternary-cubic.solution
+kind: solution
+cluster: ring-reduction
+status: draft
+title: Choosing three nonzero values
+gist: $X^3+X^2+X+2$ is irreducible over $\mathbb F_3$.
+body: |-
+  *Answer*
+
+  Take $u=X^3+X^2+X+2$. To construct it, first reserve a nonzero constant term. Only two evaluations then remain to constrain the other coefficients.
+
+  *The argument*
+
+  *Step 1.* The choice $a=b=1,c=2$ avoids all roots. For $X^3+aX^2+bX+c$, the values at $0,1,2$ are $c,1+a+b+c,2+a+2b+c$ by [[ring.forced.reduction]]. With the indicated coefficients these are
+  $$2,\quad 1+1+1+2=2,\quad 2+1+2+2=1$$
+  in the field.
+
+  *Step 2.* The displayed cubic is irreducible. The coefficient of $X^3$ is $1$. Since every possible input was tested, [[ring.reduction.cubic]] applies in degree $3$. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.reduction
+  capability: apply
+  reason: Reduce the three evaluations to residues.
+- atom: ring.reduction.cubic
+  capability: apply
+  reason: Conclude from those three nonzero values.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Choose the coefficients
+  output: The choice $a=b=1,c=2$ avoids all roots.
+- id: s2
+  title: Apply the cubic test
+  output: The displayed cubic is irreducible.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The field is the three-element prime field.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ReductionTests.lean
+  declaration: Arche.ReductionTests.exampleThree
+  scope: Checks monicity, degree, the three individual residues and the cubic test.
+solves: x.ring.reduction.ternary-cubic

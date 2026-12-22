@@ -2,7 +2,8 @@ id: ring.content.linear
 kind: statement
 cluster: ring-content
 status: draft
-body: Every degree one polynomial in ℚ[X] is irreducible.
+body: Every degree one polynomial [[ring.content.polynomials]] in $\mathbb Q[X]$ [[ring.forced.rationals]]
+  is irreducible [[ring.content.criteria]].
 source:
   path: library/sources/R.p155-158.gauss.json
   part: linear
@@ -11,10 +12,12 @@ references:
 requires:
 - atom: ring.content.polynomials
   capability: read
-  reason: Interpret degree one.
+  reason: Read the degree restriction that excludes products of two nonconstant factors.
 - atom: ring.forced.rationals
   capability: read
   reason: Work over the rational field.
 - atom: ring.content.criteria
   capability: read
   reason: Test every possible factorisation.
+title: Rational lines are irreducible
+gist: A rational polynomial of degree $1$ admits only factorisations with a unit factor.

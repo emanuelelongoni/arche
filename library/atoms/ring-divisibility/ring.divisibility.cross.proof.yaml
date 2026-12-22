@@ -1,0 +1,58 @@
+id: ring.divisibility.cross.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Clearing both denominators at once
+gist: Multiplying both quotients by the same nonzero product produces the two cross products.
+body: |-
+  *The idea*
+
+  Put $p=a/b$ and $q=c/d$. Multiplication by $bd$ clears either denominator. This turns the two proposed quotients into the cross products, and because $bd\ne0$ the multiplication loses no information.
+
+  *The argument*
+
+  *Step 1.* $ad=(bd)p$ and $bc=(bd)q$. By [[ring.divisibility.exact]], $bp=a$ and $dq=c$. Hence
+  $$ad=(bp)d=(bd)p,\qquad bc=b(dq)=(bd)q.$$
+  Thus $p=q$ implies $ad=bc$.
+
+  *Step 2.* If $ad=bc$, then $p=q$. Now $(bd)p=(bd)q$. Since $b,d\ne0$, [[ring.forced.domain]] gives $bd\ne0$. The two solutions coincide by [[ring.divisibility.unique]]. $\blacksquare$
+requires:
+- atom: ring.divisibility.exact
+  capability: apply
+  reason: Use the defining equation to compare the quotients by multiplying by the nonzero product of their denominators.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use the nonzero product law for the factor cancelled from the two equal products.
+- atom: ring.divisibility.unique
+  capability: apply
+  reason: Cancel the common denominator by uniqueness of the multiplier.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []
+proves: ring.divisibility.cross
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Clear both denominators
+  output: $ad=(bd)p$ and $bc=(bd)q$.
+- id: s2
+  title: Recover the quotients
+  output: If $ad=bc$, then $p=q$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both displayed quotients exist in the domain.
+  used_in:
+  - s1
+- hypothesis: The two denominators are nonzero and the ring is a domain.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ExactQuotients.lean
+  declaration: Arche.ExactQuotients.cross
+  scope: Compare the quotients by multiplying by the nonzero product of their denominators.

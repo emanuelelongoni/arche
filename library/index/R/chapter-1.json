@@ -1646,7 +1646,8 @@
       "about": "Divisibility and multiples in a commutative ring, and an element dividing every member of a subset.",
       "status": "exact",
       "atoms": [
-        "ring.factors.associates"
+        "ring.factors.associates",
+        "ring.divisibility.subset"
       ]
     },
     {
@@ -1658,9 +1659,11 @@
         29
       ],
       "about": "Every element divides 0, and 0 divides only 0.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Every element divides 0, and 0 divides only 0."
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.zero",
+        "ring.divisibility.zero.proof"
+      ]
     },
     {
       "ticket": 419,
@@ -1671,18 +1674,29 @@
         29
       ],
       "about": "In a group every element divides every other; the same holds for nonzero elements of a field.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
-        "grp.foundations.cancellation-solve-right"
+        "grp.foundations.cancellation-solve-right",
+        "grp.foundations.cancellation-solve-right.proof",
+        "ring.divisibility.field",
+        "ring.divisibility.field.proof"
       ],
-      "gap": "The group half is held.",
       "print": {
-        "fault": "reported",
-        "note": "For fields the claim needs the divisor to be nonzero, since 0 divides only 0."
+        "fault": "edge-case",
+        "note": "A field element can divide every element only if it is nonzero. The inverse formula still works for dividend zero.",
+        "corrected": [
+          "ring.divisibility.field",
+          "ring.divisibility.zero"
+        ]
       },
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "grp.foundations.cancellation-solve-right.proof",
+          "ring.divisibility.field.proof"
+        ]
+      },
+      "note": "The divisor in the field is nonzero. The dividend may even be zero."
     },
     {
       "ticket": 422,
@@ -1860,9 +1874,11 @@
         30
       ],
       "about": "Modulo 14 the equation 2x=8 has the two solutions 4 and 11.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Modulo 14 the equation 2x=8 has the two solutions 4 and 11."
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.false-unique",
+        "ring.divisibility.false-unique.witness"
+      ]
     },
     {
       "ticket": 419,
@@ -1873,12 +1889,27 @@
         31
       ],
       "about": "In an integral domain the quotient s/r is the unique element whose product with r is s.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In an integral domain the quotient s/r is the unique element whose product with r is s.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.exact",
+        "ring.divisibility.unique",
+        "ring.divisibility.unique.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Uniqueness is claimed for every r. It needs r nonzero, and the quotient exists only when r divides s."
+        "fault": "incomplete",
+        "note": "A unique multiplier requires divisibility and a nonzero divisor. The earlier integer formula on PDF 30 also reverses the quotient. From b = xa one gets x = b/a.",
+        "corrected": [
+          "ring.divisibility.unique",
+          "ring.divisibility.exact",
+          "ring.divisibility.quotient"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.divisibility.unique.proof"
+        ],
+        "note": "Cancellation is expanded by subtracting the two products."
       }
     },
     {
@@ -1890,14 +1921,29 @@
         31
       ],
       "about": "Five rules for exact quotients in an integral domain: cross multiplication, cancelling a factor, products, dividing by a cofactor, and quotients of quotients.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.forced.pairs"
+        "ring.divisibility.cross",
+        "ring.divisibility.cross.proof",
+        "ring.divisibility.scale",
+        "ring.divisibility.scale.proof",
+        "ring.divisibility.product",
+        "ring.divisibility.product.proof",
+        "ring.divisibility.cofactor",
+        "ring.divisibility.cofactor.proof",
+        "ring.divisibility.nested",
+        "ring.divisibility.nested.proof"
       ],
-      "gap": "Cross multiplication is held for formal fractions. The rules for exact quotients inside the domain are missing.",
       "print": {
-        "fault": "reported",
-        "note": "Every denominator must be nonzero. So rule 2 needs x nonzero, rule 4 needs ab nonzero, and rule 5 needs a nonzero besides b and d."
+        "fault": "incomplete",
+        "note": "All denominators must be nonzero. Scaling requires x nonzero, exchange of factors requires ab nonzero and nested division requires a, b and d nonzero.",
+        "corrected": [
+          "ring.divisibility.cross",
+          "ring.divisibility.scale",
+          "ring.divisibility.product",
+          "ring.divisibility.cofactor",
+          "ring.divisibility.nested"
+        ]
       }
     },
     {
@@ -1909,13 +1955,15 @@
         31
       ],
       "about": "Divisibility is reflexive and transitive in a commutative ring, is a partial order on the naturals and is not antisymmetric on the integers.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.order.false-divisibility-on-integers",
+        "ring.divisibility.preorder",
+        "ring.divisibility.preorder.proof",
         "grp.order.eg-number-orders",
+        "grp.order.false-divisibility-on-integers",
+        "grp.order.false-divisibility-on-integers.witness",
         "grp.order.eg-preorders-on-groups"
-      ],
-      "gap": "Held for numbers. General commutative rings are missing."
+      ]
     },
     {
       "ticket": 419,
@@ -1926,11 +1974,17 @@
         31
       ],
       "about": "For r in a commutative ring: r is a unit, r divides everything, and rR=R are equivalent.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For r in a commutative ring: r is a unit, r divides everything, and rR=R are equivalent.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisibility.unit",
+        "ring.divisibility.unit.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.divisibility.unit.proof"
+        ],
+        "note": "The inverse supplies the multiplier and the converse tests the identity. The set equality is spelled out."
       }
     },
     {

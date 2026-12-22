@@ -1,0 +1,19 @@
+id: ring.divisibility.field
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: Dividing by a nonzero field element
+gist: A nonzero field element divides every field element, including zero.
+body: In a field $F$ [[ring.witt.field]], let $a\ne0$ and let $b\in F$. Then $(ba^{-1})a=b$, so $a\mid b$ in the
+  sense of [[ring.factors.associates]].
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Obtain an inverse for the specified nonzero divisor.
+- atom: ring.factors.associates
+  capability: read
+  reason: Translate the displayed product into divisibility in a commutative ring.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []

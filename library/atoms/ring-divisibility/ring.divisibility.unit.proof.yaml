@@ -1,0 +1,62 @@
+id: ring.divisibility.unit.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Testing divisibility at the identity
+gist: An inverse produces a multiplier for every element, and a multiplier for the identity is already an inverse.
+body: |-
+  *The idea*
+
+  To divide a given $s$ by $r$, an inverse would let us take $r^{-1}s$. The special choice $s=1$ reverses the reasoning. A multiplier that produces $1$ must itself serve as the inverse, since multiplication commutes.
+
+  *The argument*
+
+  *Step 1.* A unit $r$ divides every $s\in R$. Let $u$ be its inverse [[ring.local]]. Multiplying $s$ by $u$ provides the required multiplier because
+  $$r(us)=(ru)s=1s=s.$$
+
+  *Step 2.* If $r$ divides every element then $r$ is a unit. In particular $r\mid1$, so by [[ring.factors.associates]] some $x$ satisfies $rx=1$. Commutativity gives $xr=1$ as well.
+
+  *Step 3.* Universal divisibility is equivalent to $rR=R$. For each $s\in R$, membership in $rR$ says exactly that $s=rx$ for some $x$. This holds for every $s$ precisely when $rR$ exhausts $R$, completing the three-way equivalence. $\blacksquare$
+requires:
+- atom: ring.local
+  capability: read
+  reason: Use both inverse identities to recognise a unit.
+- atom: ring.factors.associates
+  capability: read
+  reason: Convert divisibility of the identity to an equation and membership to divisibility.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []
+proves: ring.divisibility.unit
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Produce all multiples
+  output: A unit $r$ divides every $s\in R$.
+- id: s2
+  title: Test the identity
+  output: If $r$ divides every element then $r$ is a unit.
+- id: s3
+  title: Identify the set of multiples
+  output: Universal divisibility is equivalent to $rR=R$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ring has an identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Multiplication is commutative.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ExactQuotients.lean
+  declaration: Arche.ExactQuotients.units
+  scope: Constructs the equivalence with IsUnit in both directions and identifies the entire range of multiplication
+    with the universal set.

@@ -1,0 +1,46 @@
+id: ring.divisibility.false-unique.witness
+kind: witness
+cluster: ring-divisibility
+status: draft
+title: Two solutions modulo fourteen
+gist: Modulo fourteen, doubling sends precisely the classes of four and eleven to eight.
+body: |-
+  *The example*
+
+  In $\mathbb Z/14\mathbb Z$, adding $7$ to the input adds $14$ to its double. Reduction modulo $14$ erases this change, so the two inputs have the same double.
+
+  *The argument*
+
+  *Step 1.* The residue ring is commutative with identity and $2\ne0$. By [[ring.residues.classes]] we can multiply integer representatives and reduce modulo $14$. The residues $0$ and $2$ are distinct.
+
+  *Step 2.* The solutions of $2x=8$ are precisely $4$ and $11$. For $x=0,1,\ldots,13$ in that order, the doubles reduce to
+  $$0,2,4,6,8,10,12,\quad 0,2,4,6,8,10,12.$$
+  The two occurrences of $8$ give $2\cdot4=8$ and $2\cdot11=22\equiv8\pmod{14}$. Thus $2$ divides $8$, but the two solutions differ by $7$ and are distinct. $\blacksquare$
+requires:
+- atom: ring.residues.classes
+  capability: apply
+  reason: Compute both products using representatives in a commutative unital ring.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the divisor
+  output: The residue ring is commutative with identity and $2\ne0$.
+- id: s2
+  title: List the doubles
+  output: The solutions of $2x=8$ are precisely $4$ and $11$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ExactQuotients.lean
+  declaration: Arche.ExactQuotients.fourteen
+  scope: Decides nonzeroness of the divisor, distinctness of the two answers and the equivalence for all fourteen
+    inputs in ZMod 14.
+refutes: ring.divisibility.false-unique

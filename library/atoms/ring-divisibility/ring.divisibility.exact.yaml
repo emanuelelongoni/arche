@@ -1,0 +1,24 @@
+id: ring.divisibility.exact
+kind: definition
+cluster: ring-divisibility
+status: draft
+title: Exact division inside a domain
+gist: The expression $a/b$ names an element of the given domain when $b$ is nonzero and divides $a$.
+body: |-
+  In an integral domain $D$ [[ring.forced.domain]], suppose $b\ne0$ and $b\mid a$. The **exact quotient** $a/b$ is the unique $q\in D$ satisfying $bq=a$, by [[ring.divisibility.unique]].
+
+  For example, $12/3=4$ in $\mathbb Z$ because $3\cdot4=12$. There is no exact quotient $3/12$ in $\mathbb Z$, since no integer multiplied by $12$ gives $3$. The pair $(3,12)$ still represents a formal fraction [[ring.forced.pairs]]. These two uses of the slash have different conditions on the numerator.
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Fix the ring in which the quotient has to exist.
+- atom: ring.divisibility.unique
+  capability: apply
+  reason: Justify naming the unique solution by a single expression.
+- atom: ring.forced.pairs
+  capability: read
+  reason: Contrast the conditions on an exact quotient with those on a pair representing a fraction.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []

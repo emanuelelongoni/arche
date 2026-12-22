@@ -1,0 +1,19 @@
+id: ring.divisibility.unique
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: Existence and uniqueness of an exact quotient
+gist: A nonzero divisor of a given dividend in an integral domain determines exactly one multiplier.
+body: Let $D$ be an integral domain [[ring.forced.domain]]. For $a,b\in D$ with $b\ne0$ and $b\mid a$ as in [[ring.factors.associates]],
+  there is exactly one $q\in D$ with $bq=a$.
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Use the domain condition to distinguish two possible multipliers.
+- atom: ring.factors.associates
+  capability: read
+  reason: Supply the existence hypothesis for the equation.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []

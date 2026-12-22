@@ -1,0 +1,16 @@
+id: ring.divisibility.cross
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: Cross multiplication for exact quotients
+gist: Two exact quotients agree precisely when the cross products agree.
+body: Let $D$ be an integral domain. All quotients are exact in $D$ [[ring.divisibility.exact]]. Let $a,b,c,d\in
+  D$ with $b,d\ne0$, $b\mid a$ and $d\mid c$. Then $a/b=c/d\iff ad=bc$.
+requires:
+- atom: ring.divisibility.exact
+  capability: read
+  reason: Read equality of the two quotients as equality of their multipliers.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []

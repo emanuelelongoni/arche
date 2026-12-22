@@ -1,0 +1,55 @@
+id: ring.divisibility.scale.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Keeping the same multiplier after scaling
+gist: The multiplier taking the old denominator to the old numerator also works after scaling.
+body: |-
+  *The idea*
+
+  A multiplier turning $b$ into $a$ will still work after both are scaled. The restriction on $x$ matters only when we want to name that multiplier as a quotient. At $x=0$ the equation would reduce to $0=0$ for every multiplier.
+
+  *The argument*
+
+  *Step 1.* $bx\ne0$. Both factors are nonzero, so their product is nonzero by [[ring.forced.domain]].
+
+  *Step 2.* $bx\mid ax$ and $(ax)/(bx)=a/b$. Put $p=a/b$, so $bp=a$ by [[ring.divisibility.exact]]. Commutativity gives
+  $$(bx)p=(bp)x=ax.$$
+  Thus $p$ witnesses divisibility and is the unique quotient by $bx$. $\blacksquare$
+requires:
+- atom: ring.divisibility.exact
+  capability: apply
+  reason: Use the defining equation to scale both entries and verify that the same multiplier gives the scaled numerator.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use the nonzero product law for the scaled denominator.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []
+proves: ring.divisibility.scale
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the new denominator
+  output: $bx\ne0$.
+- id: s2
+  title: Keep the multiplier
+  output: $bx\mid ax$ and $(ax)/(bx)=a/b$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The domain elements $b,x$ are nonzero.
+  used_in:
+  - s1
+- hypothesis: The divisor $b$ divides $a$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ExactQuotients.lean
+  declaration: Arche.ExactQuotients.scale
+  scope: Scale both entries and verify that the same multiplier gives the scaled numerator.

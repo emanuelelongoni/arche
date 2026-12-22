@@ -1,0 +1,62 @@
+id: ring.divisibility.nested.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: One multiplier for two cross products
+gist: Clearing the two inner denominators preserves the multiplier between the quotients.
+body: |-
+  *The idea*
+
+  Write $p=a/b$ and $q=c/d$. A multiplier $x$ with $px=q$ already lies in the domain. Multiplying that equation by $bd$ shows that the same $x$ takes $ad$ to $bc$. No inverse of $p$ in the ring is needed.
+
+  *The argument*
+
+  *Step 1.* $p\ne0$ and $ad\ne0$. By [[ring.divisibility.exact]], $bp=a$ and $dq=c$. If $p=0$, then $a=b0=0$ by [[x.ring.zero-products.solution]]. Also $a,d\ne0$, so $ad\ne0$ by [[ring.forced.domain]].
+
+  *Step 2.* $ad\mid bc$ and both quotients equal the same $x$. Because $p\mid q$, choose $x$ with $px=q$. Now
+  $$(ad)x=(bp)dx=bd(px)=bdq=bc.$$
+  Both divisors are nonzero, so the two equations give $q/p=x=(bc)/(ad)$. $\blacksquare$
+requires:
+- atom: ring.divisibility.exact
+  capability: apply
+  reason: Use the defining equation to transfer the witness of divisibility to the cross products and prove both
+    exact quotient identities.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use the nonzero product law for the product of the numerator and the other denominator.
+- atom: x.ring.zero-products.solution
+  capability: apply
+  reason: Use the nonzero numerator to exclude a vanishing inner quotient.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []
+proves: ring.divisibility.nested
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check both divisors
+  output: $p\ne0$ and $ad\ne0$.
+- id: s2
+  title: Transfer the multiplier
+  output: $ad\mid bc$ and both quotients equal the same $x$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both inner quotients exist and $a$ is nonzero.
+  used_in:
+  - s1
+- hypothesis: The domain has no zero divisors.
+  used_in:
+  - s1
+- hypothesis: The first quotient divides the second.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ExactQuotients.lean
+  declaration: Arche.ExactQuotients.nested
+  scope: Transfer the witness of divisibility to the cross products and prove both exact quotient identities.

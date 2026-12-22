@@ -1,0 +1,57 @@
+id: ring.divisibility.cofactor.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Interchanging divisor and multiplier
+gist: A nonzero dividend prevents either factor from vanishing, so either can serve as divisor.
+body: |-
+  *The idea*
+
+  An equation $rp=ab$ can be read with either $r$ or $p$ as divisor. To read it the second way we must know that $p$ is nonzero. The nonzero dividend supplies that information even before we interchange the factors.
+
+  *The argument*
+
+  *Step 1.* $p=ab/r$ is nonzero. By [[ring.divisibility.exact]], $rp=ab$. If $p=0$, then $ab=r0=0$ by [[x.ring.zero-products.solution]], contrary to hypothesis.
+
+  *Step 2.* $p\mid ab$ and $(ab)/p=r$. Commutativity in [[ring.forced.domain]] gives $pr=rp=ab$. Since $p\ne0$, this equation identifies $r$ as the exact quotient. $\blacksquare$
+requires:
+- atom: ring.divisibility.exact
+  capability: apply
+  reason: Read the second factorisation as exact division by the complementary factor.
+- atom: ring.forced.domain
+  capability: read
+  reason: Use commutativity to interchange the factor and its cofactor.
+- atom: x.ring.zero-products.solution
+  capability: apply
+  reason: Rule out a zero complementary factor by evaluating its product.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []
+proves: ring.divisibility.cofactor
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exclude a zero quotient
+  output: $p=ab/r$ is nonzero.
+- id: s2
+  title: Exchange the factors
+  output: $p\mid ab$ and $(ab)/p=r$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The divisor is nonzero and divides the nonzero product.
+  used_in:
+  - s1
+- hypothesis: Multiplication in the domain is commutative.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ExactQuotients.lean
+  declaration: Arche.ExactQuotients.cofactor
+  scope: Exchange the divisor and multiplier after excluding a zero multiplier. The product identity itself holds
+    in any commutative ring.

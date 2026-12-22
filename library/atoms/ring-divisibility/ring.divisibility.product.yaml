@@ -1,0 +1,16 @@
+id: ring.divisibility.product
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: Products of exact quotients
+gist: The product of two exact quotients is the exact quotient of the products.
+body: Let $D$ be an integral domain. All quotients are exact in $D$ [[ring.divisibility.exact]]. Let $a,b,c,d\in
+  D$ with $b,d\ne0$, $b\mid a$ and $d\mid c$. Then $bd\mid ac$ and $(a/b)(c/d)=(ac)/(bd)$.
+requires:
+- atom: ring.divisibility.exact
+  capability: read
+  reason: Interpret each of the two factors before multiplying them.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []

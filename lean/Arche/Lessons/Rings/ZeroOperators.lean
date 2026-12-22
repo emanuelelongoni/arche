@@ -40,12 +40,6 @@ theorem shift (ρ : Module.End ℝ Seq) (start : ∀ x, ρ x 0 = 0)
   ext x n
   exact (tail (f x) n).symm.trans (congrArg (fun g : Module.End ℝ Seq => g x (n+1)) h)
 
-theorem allMaps :
-    ∃ c z : Seq → Seq, c ∘ (z + z) ≠ c ∘ z + c ∘ z := by
-  refine ⟨fun _ _ => 1,0,fun h => ?_⟩
-  have e : (1:ℝ) = 1+1 := congrArg (fun f : Seq → Seq => f 0 0) h
-  norm_num at e
-
 abbrev Mat (n : ℕ) := Matrix (Fin n) (Fin n) ℝ
 
 theorem singular {n : ℕ} [NeZero n] (A : Mat n) (hA : A ≠ 0) :
@@ -85,18 +79,31 @@ theorem zeroMatrix (n : ℕ) [NeZero n] :
     (0 : Mat n).det = 0 ∧ ¬ romanRight (0 : Mat n) ∧ ¬ romanLeft (0 : Mat n) :=
   ⟨Matrix.det_zero,fun h => h.1 rfl,fun h => h.1 rfl⟩
 
+theorem shared {n : ℕ} (A : Mat n) (h : A.det = 0) :
+    ∃ D : Mat n, D ≠ 0 ∧ A * D = 0 ∧ D * A = 0 := by
+  obtain ⟨v,hv,hvA⟩ := Matrix.exists_vecMul_eq_zero_iff.mpr h
+  obtain ⟨w,hw,hAw⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr h
+  refine ⟨vecMulVec w v, vecMulVec_ne_zero hw hv, ?_, ?_⟩
+  · rw [mul_vecMulVec, hAw, zero_vecMulVec]
+  · rw [vecMulVec_mul, hvA, vecMulVec_zero]
+
 theorem repeated :
     let A : Mat 2 := !![1,2;2,4]
     let B : Mat 2 := !![-2,1;-2,1]
     let C : Mat 2 := !![-2,-2;1,1]
-    A ≠ 0 ∧ B ≠ 0 ∧ C ≠ 0 ∧ A.det = 0 ∧ B*A = 0 ∧ A*C = 0 := by
-  intro A B C
-  refine ⟨fun e => ?_,fun e => ?_,fun e => ?_,?_,?_,?_⟩
+    let D : Mat 2 := !![4,-2;-2,1]
+    A ≠ 0 ∧ B ≠ 0 ∧ C ≠ 0 ∧ A.det = 0 ∧ B*A = 0 ∧ A*C = 0 ∧
+      A*B = !![-6,3;-12,6] ∧ A*B ≠ 0 ∧ D ≠ 0 ∧ A*D = 0 ∧ D*A = 0 := by
+  intro A B C D
+  refine ⟨fun e => ?_,fun e => ?_,fun e => ?_,?_,?_,?_,?_,fun e => ?_,fun e => ?_,?_,?_⟩
   · exact one_ne_zero (show (1:ℝ) = 0 from congrArg (fun M : Mat 2 => M 0 0) e)
   · exact one_ne_zero (show (1:ℝ) = 0 from congrArg (fun M : Mat 2 => M 0 1) e)
   · exact one_ne_zero (show (1:ℝ) = 0 from congrArg (fun M : Mat 2 => M 1 0) e)
   · norm_num [A,Matrix.det_fin_two]
-  all_goals ext i j; fin_cases i <;> fin_cases j <;> norm_num [A,B,C,Matrix.mul_apply,Fin.sum_univ_two]
+  all_goals try
+    have H := congrArg (fun M : Mat 2 => M 0 0) e
+    norm_num [A,B,D,Matrix.mul_apply,Fin.sum_univ_two] at H
+  all_goals ext i j; fin_cases i <;> fin_cases j <;> norm_num [A,B,C,D,Matrix.mul_apply,Fin.sum_univ_two]
 
 end Arche.ZeroOperators
 end

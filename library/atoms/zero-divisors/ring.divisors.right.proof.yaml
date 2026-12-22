@@ -42,7 +42,9 @@ steps:
   output: If no nonzero $x$ satisfies $xa=0$, right multiplication by $a$ is injective.
 - id: collide
   title: Compare a witness with zero
-  output: A witness and zero have equal outputs and distinct inputs.
+  output: Right multiplication by $a$ is injective exactly when no nonzero $x$ satisfies $xa=0$.
+  after:
+  - subtract
 hypotheses:
 - hypothesis: $a$ belongs to the ring $R$ with identity.
   used_in:

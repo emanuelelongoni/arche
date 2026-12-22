@@ -11,9 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Both $\rho$ and $P$ are nonzero elements of $E$. Composition distributes on the left in the linear endomorphism ring because each outer map preserves sums. On the right this follows from pointwise addition. With arbitrary self-maps this fails. For instance, if $c$ is the constant sequence-valued map with output $(1,1,\ldots)$ and $z$ is the zero map, then $c\circ(z+z)$ has first coordinate $1$ everywhere while $c\circ z+c\circ z$ has first coordinate $2$.
-
-  Each output entry of $\rho$ or $P$ is zero or an input coordinate, so both preserve addition and scalar multiplication [[lin.maps.linear]]. On $e=(1,0,0,\ldots)$ they give $\rho e=(0,1,0,\ldots)$ and $Pe=e$, both nonzero.
+  *Step 1.* Both $\rho$ and $P$ are nonzero elements of $E$. Each output entry of $\rho$ or $P$ is zero or an input coordinate, so both preserve addition and scalar multiplication [[lin.maps.linear]]. On $e=(1,0,0,\ldots)$ they give $\rho e=(0,1,0,\ldots)$ and $Pe=e$, both nonzero.
 
   *Step 2.* $P\rho=0$, so $\rho$ is a right zero divisor, while $\rho P\ne0$. Indeed $P(\rho x)$ is zero for every $x$ because $(\rho x)_0=0$. Both factors are nonzero, and $\rho$ is on the right [[ring.divisors.roman]]. Reversing the order gives $(\rho P)e=\rho e\ne0$.
 
@@ -50,7 +48,7 @@ steps:
   - maps
 - id: tail
   title: Recover every output
-  output: No nonzero $T\in E$ can satisfy $\rho T=0$.
+  output: No nonzero $T\in E$ can satisfy $\rho T=0$, so $\rho$ is not a left zero divisor.
 hypotheses:
 - hypothesis: The operators act on real sequences by the indicated formulas.
   used_in:
@@ -66,7 +64,7 @@ lean:
   path: lean/Arche/Lessons/Rings/ZeroOperators.lean
   declaration: Arche.ZeroOperators.shift
   scope: Conditional on the defining shift equations from ring.seq.shifts (#411), checks the projection, both
-    orders and both side tests. The companion allMaps checks the failed distributive law.
+    orders and both side tests.
 proves: ring.divisors.shift
 techniques:
 - atom: tech.work-coordinatewise

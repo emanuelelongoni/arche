@@ -18,13 +18,18 @@ body: |-
 
   *Step 2.* If $\det A=0$, there are a nonzero row $v$ and a nonzero column $w$ with $vA=0$ and $Aw=0$. Indeed the columns cannot be linearly independent [[grp.linear.linear-independence]]. Otherwise they would be a basis, since $n$ independent vectors in $\mathbb R^n$ extend to a basis [[grp.order.basis-exists]] and every basis has size $n$ [[grp.series.dimension-from-jordan-holder]] by comparison with the coordinate vectors. A matrix with these basis columns is invertible [[grp.linear.regular-action-on-bases]], contradicting [[grp.linear.determinant-laws]]. Thus some coefficients $w$, not all zero, give the zero combination of columns, exactly $Aw=0$. Since $\det A^T=\det A$, the same argument for $A^T$ gives a dependence among rows, namely $vA=0$.
 
-  *Step 3.* Singularity gives both zero divisor tests. In $B$ use $v$ for each of the $n$ rows. In $C$ use $w$ for each column. Since $n\ge1$ both are nonzero. Row by column multiplication [[ring.divisors.matrices]] gives
+  *Step 3.* Singularity gives both zero divisor tests. Each row of $BA$ depends only on the corresponding row of $B$, so repeating $v$ as every row of $B$ makes all rows of $BA$ vanish. Likewise each column of $AC$ vanishes if we use $w$ for every column of $C$. Since $n\ge1$ both are nonzero. Row by column multiplication [[ring.divisors.matrices]] gives
   $$(BA)_{ij}=(vA)_j=0,\qquad (AC)_{ij}=(Aw)_i=0.$$
   As $A\ne0$, the first product makes $A$ a right zero divisor, the second a left zero divisor [[ring.divisors.roman]].
 
   *Step 4.* The two tests are equivalent because both detect singularity. For example, take
   $$A=\begin{pmatrix}1&2\\2&4\end{pmatrix},\quad B=\begin{pmatrix}-2&1\\-2&1\end{pmatrix},\quad C=\begin{pmatrix}-2&-2\\1&1\end{pmatrix}.$$
-  Here $\det A=4-4=0$. Each row of $BA$ is $(-2+2,-4+4)$ and each column of $AC$ has the same two zero entries. Thus the two nonzero witnesses need not be the same. $\blacksquare$
+  Here $\det A=4-4=0$. Each row of $BA$ is $(-2+2,-4+4)$ and each column of $AC$ has the same two zero entries. Repeating the row only guarantees $BA=0$. Reversing this product gives
+  $$AB=\begin{pmatrix}-6&3\\-12&6\end{pmatrix}\ne0.$$
+
+  Can one matrix always serve on both sides? Take the column times the row, $D=wv$. An entry $w_i v_j$ is nonzero whenever both chosen coordinates are nonzero, and each vector has such a coordinate. Now
+  $$AD=(Aw)v=0,\qquad DA=w(vA)=0.$$
+  In this example $D=\begin{pmatrix}4&-2\\-2&1\end{pmatrix}$. $\blacksquare$
 source:
   path: library/evidence/zero-sides.md
   original: true
@@ -73,9 +78,10 @@ steps:
   - depend
 - id: example
   title: Compare the two sides
-  output: The two tests are equivalent because both detect singularity.
+  output: Both tests detect singularity. The matrix $wv$ works on both sides even when $AB\ne0$.
   after:
   - inverse
+  - depend
   - repeat
 hypotheses:
 - hypothesis: $A$ is a real square matrix of size $n\ge1$.
@@ -91,8 +97,8 @@ lean:
   path: lean/Arche/Lessons/Rings/ZeroOperators.lean
   declaration: Arche.ZeroOperators.singular
   scope: Uses isUnit_iff_isUnit_det to exclude annihilators of units. The dependence step uses Matrix.exists_vecMul_eq_zero_iff
-    and exists_mulVec_eq_zero_iff. Builds repeated rows and columns explicitly. Companion repeated checks the
-    example.
+    and exists_mulVec_eq_zero_iff. Builds repeated rows and columns explicitly. Companion shared uses vecMulVec_ne_zero,
+    mul_vecMulVec and vecMulVec_mul for the common witness. The declaration repeated checks both orders numerically.
 proves: ring.divisors.singular
 techniques:
 - atom: tech.work-coordinatewise

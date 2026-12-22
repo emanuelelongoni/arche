@@ -16,7 +16,7 @@ body: |-
   *Step 2.* $ef=fe=(0,0)$. By [[ring.divisors.pairs]] and [[ring.divisors.laws]],
   $$ef=(1\cdot0,0\cdot1)=(0,0),\qquad fe=(0\cdot1,1\cdot0)=(0,0).$$
 
-  *Step 3.* Each pair is a two-sided zero divisor and the product ring is not a domain. For either candidate the other pair is nonzero and works on both sides [[ring.divisors.roman]]. Already $ef=0$ contradicts the nonzero product requirement of [[ring.forced.domain]]. $\blacksquare$
+  *Step 3.* Each pair is a two-sided zero divisor and the product ring is not a domain. For either candidate the other pair is nonzero and works on both sides [[ring.divisors.roman]], which gives the intersection in [[ring.divisors.regular]]. Already $ef=0$ contradicts the nonzero product requirement of [[ring.forced.domain]]. $\blacksquare$
 source:
   path: library/evidence/zero-sides.md
   original: true
@@ -34,6 +34,9 @@ requires:
 - atom: ring.forced.domain
   capability: read
   reason: Exclude a domain without assuming the factors commute.
+- atom: ring.divisors.regular
+  capability: read
+  reason: Interpret the two-sided test as the intersection of the side tests.
 parts:
 - id: idea
   title: The idea

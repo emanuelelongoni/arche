@@ -20,3 +20,10 @@ requires:
 - atom: ring.divisors.roman
   capability: read
   reason: Require a nonzero matrix on each side of the zero product.
+relations:
+- relation: illuminates
+  target: ring.divisors.matrix
+  reason: Multiplying a projection by a matrix unit tests the effect of reversing the factors.
+- relation: illuminates
+  target: ring.divisors.reverse
+  reason: The same witness can fail in reverse even when the candidate passes both tests.

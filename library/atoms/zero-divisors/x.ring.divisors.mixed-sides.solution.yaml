@@ -12,12 +12,12 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Only a nonzero $A$ can qualify. This is the ring [[ring.divisors.mixed]] and [[ring.divisors.roman]] excludes zero as a candidate. For $A\ne0$ the side criteria of [[ring.divisors.mixed-sides]] apply. To see the witnesses explicitly, take $B=[c,v,d]$. The tests are
+  *Step 1.* Only a nonzero $A$ can qualify. This is the ring [[ring.divisors.mixed]] and [[ring.divisors.roman]] excludes zero as a candidate. For $A\ne0$ the side criteria of [[ring.divisors.mixed-sides]] apply. To see the witnesses explicitly, take $B=[c,v,d]$. The two products are
   $$AB=[ac,\bar a v+u\bar d,bd],\qquad BA=[ca,\bar c u+v\bar b,db].$$
 
-  *Step 2.* For $AB=0$ a nonzero $B$ exists exactly when $2\mid a$ or $b=0$. For even $a$, $AE=0$. For odd $a$ we have $\bar a=1$. If $b=0$, then $A[0,u,1]=[0,u+u,0]=0$ by [[ring.residues.classes]]. Otherwise both diagonal factors of $A$ are nonzero integers so $c=d=0$ by [[ring.forced.domain]], and the corner forces $v=0$.
+  *Step 2.* For $AB=0$ a nonzero $B$ exists exactly when $2\mid a$ or $b=0$. For even $a$, $E=[0,1,0]$ has nonzero corner but $AE=0$. For odd $a$ we have $\bar a=1$. If $b=0$, use $[0,u,1]$, whose last entry is nonzero. We get $A[0,u,1]=[0,u+u,0]=0$ by [[ring.residues.classes]]. If instead $b\ne0$, both diagonal factors of $A$ are nonzero integers so $c=d=0$ by [[ring.forced.domain]], and the corner forces $v=0$.
 
-  *Step 3.* For $BA=0$ a nonzero $B$ exists exactly when $2\mid b$ or $a=0$. For even $b$, $EA=0$. For odd $b$ and $a=0$, $[1,u,0]A=[0,u+u,0]=0$. Otherwise $b$ odd and $a\ne0$ force $c=d=0$ in the diagonal equations [[ring.forced.domain]], and then $v=0$. In this order the proposed witnesses $E$ and $[1,u,0]$ each have an entry equal to $1$.
+  *Step 3.* For $BA=0$ a nonzero $B$ exists exactly when $2\mid b$ or $a=0$. For even $b$, $E$ again has nonzero corner and now $EA=0$. If $b$ is odd and $a=0$, the first entry makes $[1,u,0]$ nonzero while $[1,u,0]A=[0,u+u,0]=0$. If $b$ is odd and $a\ne0$, the diagonal equations force $c=d=0$ by [[ring.forced.domain]], and then the corner gives $v=0$.
 
   *Step 4.* The two-sided set consists of the nonzero matrices with $ab=0$ or with both diagonal entries even. If either diagonal entry vanishes then it is even and both criteria hold. In all other cases each side requires its own parity condition. This is the intersection in [[ring.divisors.regular]]. $\blacksquare$
 source:
@@ -51,7 +51,7 @@ parts:
 steps:
 - id: test
   title: Write both products
-  output: Only a nonzero $A$ can qualify.
+  output: Only a nonzero $A$ can qualify. For $B=[c,v,d]$, $AB=[ac,\bar a v+u\bar d,bd]$ and $BA=[ca,\bar c u+v\bar b,db]$.
 - id: left
   title: Solve the first equation
   output: For $AB=0$ a nonzero $B$ exists exactly when $2\mid a$ or $b=0$.

@@ -17,3 +17,7 @@ requires:
 - atom: ring.divisors.roman
   capability: read
   reason: Require the same nonzero candidate and a nonzero witness on each side.
+relations:
+- relation: illuminates
+  target: ring.divisors.mixed-sides
+  reason: The two parity tests can differ when multiplication fails to commute.

@@ -359,10 +359,7 @@
       "atoms": [
         "grp.order.supremum"
       ],
-      "print": {
-        "fault": "reported",
-        "note": "Another upper bound b of S is said to satisfy a ≺ b; the display has the right sign, a ≤ b."
-      }
+      "note": "The strict comparison in prose concerns a distinct competing bound. The weak comparison in the display also covers equality."
     },
     {
       "ticket": 474,
@@ -382,7 +379,8 @@
         "atoms": [
           "grp.order.eg-finite-divisor-sets"
         ]
-      }
+      },
+      "note": "In the set {1,2,3,4,9} there is no common upper bound for 2 and 3. Their meet exists and equals 1, the only common divisor in that set."
     },
     {
       "ticket": 474,
@@ -396,12 +394,17 @@
       "status": "exact",
       "atoms": [
         "grp.order.finite-lattice-is-complete",
-        "grp.foundations.lattice"
+        "grp.foundations.lattice",
+        "grp.order.eg-empty-join"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The empty subset must be left out: in Z with its usual order it has neither a join nor a meet."
-      }
+        "fault": "edge-case",
+        "note": "The empty subset must be left out: in Z with its usual order it has neither a join nor a meet.",
+        "corrected": [
+          "grp.order.finite-lattice-is-complete"
+        ]
+      },
+      "note": "Induct starting with a singleton. The usual order on the integers has neither empty extremum."
     },
     {
       "ticket": 474,
@@ -417,7 +420,8 @@
         "grp.foundations.lattice",
         "grp.order.lattice",
         "grp.order.complete-lattice"
-      ]
+      ],
+      "note": "Use the nonempty convention of the appendix and grp.foundations.lattice. The definition in grp.order.lattice also permits the empty lattice."
     },
     {
       "ticket": 474,
@@ -433,8 +437,11 @@
         "grp.order.eg-finite-divisor-sets"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The text points to Figure B.1; the posets are in Figure B.2."
+        "fault": "misprint",
+        "note": "The text points to Figure B.1; the posets are in Figure B.2.",
+        "corrected": [
+          "grp.order.eg-finite-divisor-sets"
+        ]
       }
     },
     {
@@ -467,9 +474,13 @@
         "x.grp.order.lattice.02"
       ],
       "print": {
-        "fault": "reported",
-        "note": "N contains 0 in this book, and then divisibility gives a complete lattice, because every number divides 0. The set of positive integers is the lattice that is not complete."
-      }
+        "fault": "false",
+        "note": "N contains 0 in this book, and then divisibility gives a complete lattice, because every number divides 0. The set of positive integers is the lattice that is not complete.",
+        "corrected": [
+          "grp.order.eg-divisibility-complete"
+        ]
+      },
+      "note": "With zero the infimum of a family of naturals generates the corresponding subgroup of the integers. Every family has a supremum by taking the infimum of all its upper bounds. The positive integers alone lack a greatest element."
     },
     {
       "ticket": 474,
@@ -537,12 +548,22 @@
         212
       ],
       "about": "Strictly monotone maps.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Strictly monotone maps.",
+      "status": "exact",
+      "atoms": [
+        "ring.sets.strict",
+        "ring.sets.strict-implications",
+        "ring.sets.strict-implications.proof",
+        "ring.sets.strict-reflects",
+        "ring.sets.strict-reflects.witness",
+        "ring.sets.constant",
+        "grp.order.order-preserving-map"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The printed condition is the same as for monotone maps. It should be: x &lt; y implies f(x) &lt; f(y)."
+        "fault": "misprint",
+        "note": "The condition for weak preservation is repeated. Strict preservation requires x < y to imply f(x) < f(y).",
+        "corrected": [
+          "ring.sets.strict"
+        ]
       }
     },
     {
@@ -556,12 +577,13 @@
       "about": "A monotone bijection whose inverse is not monotone: two incomparable points sent to two comparable ones.",
       "status": "exact",
       "atoms": [
-        "grp.order.false-monotone-bijection-is-isomorphism"
+        "grp.order.false-monotone-bijection-is-isomorphism",
+        "grp.order.false-monotone-bijection-is-isomorphism.witness"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.order.false-monotone-bijection-is-isomorphism"
+          "grp.order.false-monotone-bijection-is-isomorphism.witness"
         ]
       }
     },
@@ -592,7 +614,8 @@
       "status": "exact",
       "atoms": [
         "grp.order.isomorphism-invariants"
-      ]
+      ],
+      "note": "The page describes relabelling for any order property. The catalogue spells this out for particular invariants rather than giving a formal language of all order properties."
     },
     {
       "ticket": 474,
@@ -612,7 +635,8 @@
         "atoms": [
           "grp.order.order-isomorphism.proof-embedding-is-injective"
         ]
-      }
+      },
+      "note": "The implication from mutually inverse monotone maps to an order isomorphism is in the existing equivalence proof."
     },
     {
       "ticket": 474,
@@ -629,11 +653,15 @@
         "grp.order.eg-order-reversing-bijections",
         "order.transport.reversal",
         "order.transport.weak",
-        "order.transport.weak.witness"
+        "order.transport.weak.witness",
+        "ring.sets.lattice-duality"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The map must also be a bijection, which the definition leaves out; as printed it is only an order-reversing embedding."
+        "fault": "incomplete",
+        "note": "The map must also be a bijection, which the definition leaves out; as printed it is only an order-reversing embedding.",
+        "corrected": [
+          "grp.order.order-isomorphism"
+        ]
       }
     },
     {
@@ -645,14 +673,20 @@
         214
       ],
       "about": "Two order-reversing maps inverse to each other are order anti-isomorphisms.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
         "grp.order.order-isomorphism",
-        "grp.order.order-preserving-map"
+        "grp.order.order-preserving-map",
+        "ring.sets.inverse-reversals",
+        "ring.sets.inverse-reversals.proof"
       ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.sets.inverse-reversals.proof"
+        ]
+      },
+      "note": "The book gives no separate proof. Applying the inverse reverses the inequality again and establishes the reverse comparison."
     },
     {
       "ticket": 474,
@@ -663,11 +697,13 @@
         214
       ],
       "about": "Order isomorphisms and anti-isomorphisms between lattices are called lattice isomorphisms and anti-isomorphisms.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.order.sublattice-and-homomorphism"
-      ],
-      "gap": "The term lattice anti-isomorphism is absent."
+        "grp.order.sublattice-and-homomorphism",
+        "ring.sets.lattice-duality",
+        "grp.order.order-isomorphism",
+        "grp.order.isomorphism-invariants"
+      ]
     },
     {
       "ticket": 474,
@@ -684,7 +720,10 @@
         "grp.foundations.order-isomorphism-preserves-bounds"
       ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "grp.order.isomorphism-invariants.proof-transport-the-defining-property"
+        ]
       }
     },
     {
@@ -700,17 +739,23 @@
       "atoms": [
         "grp.order.isomorphism-invariants",
         "x.order.transport.reverse",
-        "x.order.transport.reverse.solution"
+        "x.order.transport.reverse.solution",
+        "ring.sets.lattice-duality",
+        "order.transport.display",
+        "order.transport.flip"
       ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "grp.order.isomorphism-invariants.proof-transport-the-defining-property"
+        ]
       },
       "print": {
         "fault": "misprint",
         "note": "The second display repeats a join on the right. Reversing the order sends a join to a meet.",
         "corrected": [
-          "order.transport.display",
-          "order.transport.flip"
+          "grp.order.isomorphism-invariants",
+          "ring.sets.lattice-duality"
         ]
       }
     },
@@ -723,13 +768,14 @@
         215
       ],
       "about": "The substructures of an algebraic structure, subfields included, form a family closed under intersections.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "grp.foundations.closed-under-intersections",
         "grp.foundations.eg-subspaces-of-r3",
-        "grp.foundations.intersection-of-subgroups"
-      ],
-      "gap": "Our general statement leaves out subfields, because inversion in a field is not defined at 0."
+        "grp.foundations.intersection-of-subgroups",
+        "ring.sets.subfields",
+        "ring.sets.subfields.proof"
+      ]
     },
     {
       "ticket": 474,
@@ -755,12 +801,26 @@
         215
       ],
       "about": "Figure B.7: meets and joins in an intersection structure, with an example on eight points where the join of three pairs is larger than their union.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "grp.order.intersection-structure",
-        "grp.foundations.intersection-closed-family-is-complete-lattice"
+        "grp.foundations.intersection-closed-family-is-complete-lattice",
+        "ring.sets.eight-points"
       ],
-      "gap": "The worked family of subsets of {1,...,8} is missing."
+      "note": "The eight filled points are supplemented by the ambient set. Intersecting the five upper bounds gives the five-element join.",
+      "print": {
+        "fault": "incomplete",
+        "corrected": [
+          "ring.sets.eight-points"
+        ],
+        "note": "The highest marked member omits 6. The whole eight-point set is required by empty intersection and is included in the example."
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.sets.eight-points"
+        ]
+      }
     },
     {
       "ticket": 474,
@@ -797,18 +857,26 @@
       "atoms": [
         "grp.foundations.eg-subspaces-of-r3",
         "grp.foundations.false-union-of-subgroups",
-        "grp.foundations.union-of-two-subgroups"
+        "grp.foundations.union-of-two-subgroups",
+        "ring.sets.unions-fail",
+        "ring.sets.unions-fail.witness",
+        "grp.order.subgroups-form-a-chain",
+        "grp.foundations.union-of-chain"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The text says that no substructure family is closed under unions. The subgroups of a cyclic group of prime power order form a chain and are closed under nonempty unions, and so are the subspaces of a line. Say: in general not."
+        "fault": "false",
+        "note": "For unions including the empty union, closure does fail for every group, since the empty set lacks the identity. The universal failure is false for nonempty unions. Subgroups of a cyclic group of prime power order form a chain.",
+        "corrected": [
+          "ring.sets.unions-fail.witness"
+        ]
       },
       "proof": {
         "compare": "same",
         "atoms": [
           "grp.foundations.eg-subspaces-of-r3"
         ]
-      }
+      },
+      "note": "A distinction is needed. The empty union is never a subgroup. For nonempty families the cyclic prime-power example refutes universal failure."
     },
     {
       "ticket": 474,
@@ -827,8 +895,7 @@
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.intersection-closed-family-is-complete-lattice",
-          "grp.order.intersection-structure"
+          "grp.foundations.intersection-closed-family-is-complete-lattice.proof-intersect-the-upper-bounds"
         ]
       }
     },
@@ -1052,22 +1119,23 @@
         217
       ],
       "about": "The substructures of an algebraic structure form a complete lattice, with this description.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "grp.foundations.closed-under-intersections",
         "grp.foundations.intersection-closed-family-is-complete-lattice",
-        "grp.foundations.eg-subspaces-of-r3"
+        "grp.foundations.eg-subspaces-of-r3",
+        "ring.sets.subfields",
+        "ring.sets.subfields.proof",
+        "ring.sets.subfield-join"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.closed-under-intersections",
-          "grp.foundations.intersection-closed-family-is-complete-lattice",
-          "grp.foundations.eg-subspaces-of-r3"
+          "ring.sets.subfields.proof",
+          "grp.foundations.intersection-closed-family-is-complete-lattice.proof-intersect-the-upper-bounds"
         ],
         "note": "The intersection argument applies once closure is established."
-      },
-      "gap": "The general intersection argument does not cover subfields, where inversion is only partially defined."
+      }
     },
     {
       "ticket": 474,
@@ -1096,11 +1164,15 @@
       "status": "exact",
       "atoms": [
         "x.grp.order.lattice.02",
-        "grp.order.eg-divisibility-complete"
+        "grp.order.eg-divisibility-complete",
+        "x.grp.order.lattice.02.solution"
       ],
       "print": {
-        "fault": "reported",
-        "note": "With 0 in N the lattice is complete. The claim holds for the positive integers."
+        "fault": "false",
+        "note": "With 0 in N the lattice is complete. The claim holds for the positive integers.",
+        "corrected": [
+          "x.grp.order.lattice.02"
+        ]
       },
       "task": "set"
     },
@@ -1115,7 +1187,8 @@
       "about": "Describe the join of a whole poset.",
       "status": "exact",
       "atoms": [
-        "x.grp.order.lattice.03"
+        "x.grp.order.lattice.03",
+        "x.grp.order.lattice.03.solution"
       ],
       "task": "set"
     },
@@ -1131,10 +1204,15 @@
       "status": "exact",
       "atoms": [
         "x.order.transport.pair",
-        "x.order.transport.pair.solution"
+        "x.order.transport.pair.solution",
+        "grp.order.isomorphism-invariants",
+        "grp.foundations.order-isomorphism-preserves-bounds",
+        "x.grp.foundations.subgroup-lattice.05",
+        "x.grp.foundations.subgroup-lattice.05.solution"
       ],
       "task": "set",
-      "record": "R.xB.9"
+      "record": "R.xB.9",
+      "note": "The live catalogue already has the full two-part problem shared with two other editions. The older group exercise alone covers only part of it."
     },
     {
       "ticket": 473,
@@ -1295,7 +1373,8 @@
       "about": "Subsets of {1,...,n} and binary strings of length n are order isomorphic.",
       "status": "exact",
       "atoms": [
-        "x.grp.order.order-isomorphism.03"
+        "x.grp.order.order-isomorphism.03",
+        "x.grp.order.order-isomorphism.03.solution"
       ],
       "task": "set"
     },
@@ -1310,7 +1389,8 @@
       "about": "Find three incomparable elements such that no two have a join but all three do.",
       "status": "exact",
       "atoms": [
-        "x.grp.order.lattice.04"
+        "x.grp.order.lattice.04",
+        "x.grp.order.lattice.04.solution"
       ],
       "task": "set"
     }

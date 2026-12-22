@@ -1,0 +1,29 @@
+id: ring.sets.subfield-join
+kind: example
+cluster: ordered-sets
+status: draft
+title: Joining subfields of orders four and eight
+gist: Two subfields of a field with 64 elements have a ten-element union but generate the whole field.
+body: |-
+  Let $K$ be a field of $64=2^6$ elements. By [[fld.finite.divisors]], the subfields of $K$ have orders $2^d$ for positive divisors $d$ of $6$, with precisely one subfield for each such $d$. Inclusion corresponds to divisibility of these exponents. Take the subfields $A,B$ of orders $2^2=4$ and $2^3=8$.
+
+  The intersection is the meet [[ring.sets.subfields]], so its exponent divides both $2$ and $3$. Only $1$ does, giving $|A\cap B|=2$. Counting $A$ and $B$ separately counts the intersection twice. Removing one copy gives
+  $$|A\cup B|=4+8-2=10.$$
+
+  The join must contain both fields. Its exponent is therefore divisible by both $2$ and $3$, and also divides $6$. Among $1,2,3,6$ only $6$ works. Thus $A\vee B=K$, with $64$ elements.
+requires:
+- atom: fld.finite.divisors
+  capability: apply
+  reason: Obtain the two subfields and compare inclusions by the exponents of their orders.
+- atom: ring.sets.subfields
+  capability: apply
+  reason: Read the meet as the intersection and the join as the smallest subfield containing both.
+source:
+  path: library/evidence/lattice-examples.md
+  original: true
+references: []
+lean:
+  path: lean/Arche/Lessons/Rings/SubfieldIntersections.lean
+  declaration: Arche.SubfieldIntersections.sixtyFour
+  scope: For any field of size 64 obtain the subfields using Arche.Subfields.classification. Compute the meet
+    and join by divisibility and count the union by Set.ncard_union_add_ncard_inter.

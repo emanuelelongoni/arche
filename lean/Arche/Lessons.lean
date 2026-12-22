@@ -478,3 +478,6 @@ import Arche.Lessons.Rings.TwelveFactors
 import Arche.Lessons.Rings.Representatives
 import Arche.Lessons.Rings.RowRepresentatives
 import Arche.Lessons.Rings.ExtremalElements
+import Arche.Lessons.Rings.StrictMaps
+import Arche.Lessons.Rings.EightPoints
+import Arche.Lessons.Rings.SubfieldIntersections

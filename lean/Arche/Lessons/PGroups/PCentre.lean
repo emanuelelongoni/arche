@@ -273,9 +273,23 @@ private theorem centreInduction (h : Nat.card G = p ^ n) (hn : 0 < n) :
       rw [index, h, pow_succ] at e
       exact Nat.eq_of_mul_eq_mul_right hp.out.pos e
     have d := subgroupDvd order (center M) (ih order (by omega))
-    -- s4. Use the characteristic-in-normal formulation.
+    -- s4. A conjugate of a central element of M commutes with every m in M.
     let Z := (center M).map M.subtype
-    have zn : Z.Normal := inferInstance
+    have zn : Z.Normal := by
+      constructor
+      rintro _ ⟨z, hz, rfl⟩ g
+      refine ⟨⟨g * z.val * g⁻¹, norm.conj_mem _ z.property g⟩, ?_, rfl⟩
+      apply mem_center_iff.mpr
+      intro m
+      have swap : (g⁻¹ * m.val * g) * z.val = z.val * (g⁻¹ * m.val * g) :=
+        congrArg Subtype.val (mem_center_iff.mp hz ⟨g⁻¹ * m.val * g, by
+          simpa only [inv_inv] using norm.conj_mem _ m.property g⁻¹⟩)
+      apply Subtype.ext
+      change m.val * (g * z.val * g⁻¹) = (g * z.val * g⁻¹) * m.val
+      calc
+        _ = g * ((g⁻¹ * m.val * g) * z.val) * g⁻¹ := by group
+        _ = g * (z.val * (g⁻¹ * m.val * g)) * g⁻¹ := by rw [swap]
+        _ = _ := by group
     have zd : p ∣ Nat.card Z := by
       unfold Z
       rw [card_map_of_injective M.subtype_injective]

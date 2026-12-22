@@ -20,7 +20,7 @@ body: |-
 
   *Step 4.* The centraliser of a non-central element $x$ has order at least $p \cdot |Z(G)|$. For the upper bound, $C_G(x)$ is a subgroup that contains $Z(G)$, because central elements commute with $x$, and contains $x$, which is not in $Z(G)$. So $Z(G)$ is a proper subgroup of $C_G(x)$. Both have order a power of $p$, and $|Z(G)|$ divides $|C_G(x)|$ by Lagrange's theorem ([[grp.cosets.lagrange]]), so $|C_G(x)| \ge p \cdot |Z(G)|$.
 
-  *Step 5.* Statement 3 holds: the class of $x$ has size at most $p^{n-2}$. By [[grp.pgroups.centre-nontrivial]], $|Z(G)| \ge p$. So $|C_G(x)| \ge p^2$ and the class of $x$ has size $p^n / |C_G(x)| \le p^{n-2}$. $\blacksquare$
+  *Step 5.* Statement 3 holds: the class of $x$ has size at most $p^{n-2}$. By [[grp.pgroups.centre-nontrivial]], $|Z(G)| \ge p$. So $|C_G(x)| \ge p^2$ and the class of $x$ has size $p^n / |C_G(x)| \le p^{n-2}$. This gives the closing sentence of the statement too. By Step 3 the size is at least $p$, so $n - 2 \ge 1$, that is, $n \ge 3$. A central class has size $1$, which is then less than $p^{n-1}$, so no class has size $p^{n-1}$ or $p^n$. $\blacksquare$
 
   *A remark on $n = 2$*
 
@@ -143,5 +143,7 @@ relations:
 lean:
   path: lean/Arche/Lessons/PGroups/PCentre.lean
   declaration: Arche.Lessons.PGroups.PCentre.classSizes
-  scope: All three claims for arbitrary natural n, including the singleton criterion, the centre
-    congruence and the bounds 1 ≤ k and k + 2 ≤ n for every noncentral class.
+  scope: >-
+    All three claims for arbitrary natural n, including the singleton criterion, the centre
+    congruence and the bounds 1 ≤ k and k + 2 ≤ n for every noncentral class. The closing
+    consequence for n ≥ 3 and the remark on n = 2 are not stated separately.

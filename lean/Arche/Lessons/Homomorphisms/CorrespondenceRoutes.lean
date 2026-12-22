@@ -320,14 +320,34 @@ def LatticePart (N : Subgroup G) (ι : Type*) : Prop :=
     (∀ B, (e.symm B).val = B.comap f) ∧
     (∀ A B, A < B ↔ e A < e B) ∧
     (∀ F : ι → Above N, e (iInf F) = ⨅ i, e (F i)) ∧
-    (∀ F : ι → Above N, e (iSup F) = ⨆ i, e (F i))
+    (∀ F : ι → Above N, e (iSup F) = ⨆ i, e (F i)) ∧
+    (∀ F : ι → Above N, (⨅ i, (F i).val).map f = ⨅ i, (F i).val.map f) ∧
+    (∀ [Nonempty ι] (F : ι → Above N), (closure (⋃ i, ((F i).val : Set G))).map f =
+      closure (⋃ i, ((F i).val.map f : Set Q)))
+
+-- The last two clauses above: read the bounds as intersections and generated subgroups.
+private theorem concrete (N : Subgroup G) (ι : Type*) (e : Above N ≃o Subgroup Q)
+    (a : ∀ A, e A = A.val.map f) (m : ∀ F : ι → Above N, e (iInf F) = ⨅ i, e (F i))
+    (j : ∀ F : ι → Above N, e (iSup F) = ⨆ i, e (F i)) :
+    (∀ F : ι → Above N, (⨅ i, (F i).val).map f = ⨅ i, (F i).val.map f) ∧
+    (∀ [Nonempty ι] (F : ι → Above N), (closure (⋃ i, ((F i).val : Set G))).map f =
+      closure (⋃ i, ((F i).val.map f : Set Q))) := by
+  constructor
+  · intro F
+    have h := m F
+    rw [a,(interval N).1] at h
+    simpa only [a] using h
+  · intro _ F
+    have h := j F
+    rw [a,(interval N).2.1,Subgroup.iSup_eq_closure] at h
+    simpa only [a] using h
 
 private theorem latticePart (N : Subgroup G) (ι : Type*) (e : Above N ≃o Subgroup Q)
     (a : ∀ A, e A = A.val.map f) (b : ∀ B, (e.symm B).val = B.comap f) :
     LatticePart f N ι := by
   -- s5–s6, or transport s4
   have t := (bounds (I := ι) (P := ℕ) (R := ℕ)).2 N e
-  refine ⟨e,a,b,fun A B => ?_,t.1,t.2.1⟩
+  refine ⟨e,a,b,fun A B => ?_,t.1,t.2.1,concrete f N ι e a t.1 t.2.1⟩
   rw [lt_iff_le_and_ne,lt_iff_le_and_ne]
   exact and_congr e.le_iff_le.symm (not_congr e.injective.eq_iff.symm)
 
@@ -368,7 +388,7 @@ theorem projection (ι : Type*) :
     LatticePart (mk' N) N ι ∧
     (∀ B : Subgroup (G ⧸ N), ∀ x : G, x ∈ B.comap (mk' N) ↔
       ∃ a : G, mk' N a ∈ B ∧ a⁻¹*x ∈ N) ∧
-    Pairs (mk' N) N ∧
+    Pairs (mk' N) N ∧ Special (mk' N) N ∧
     (Finite G → ∀ H K : Subgroup G, N ≤ H → H ≤ K →
       Nat.card (H.map (mk' N)) = Nat.card H / Nat.card N ∧
       H.relIndex K = Nat.card K / Nat.card H ∧
@@ -378,14 +398,15 @@ theorem projection (ι : Type*) :
   have l := (formulas (mk' N) (mk'_surjective N) ι).1
   rw [ker_mk'] at l
   have p := restrictPairs (mk' N) N (fun H h => sat _ _ (by rwa [ker_mk']))
-  refine ⟨l,?_,p,?_⟩
+  have sp := special _ (mk'_surjective N) N (ker_mk' N) p
+  refine ⟨l,?_,p,sp,?_⟩
   · intro B x
     exact ⟨fun h => ⟨x,h,by simp⟩,fun ⟨a,ha,h⟩ =>
       show mk' N x ∈ B from (show mk' N a = mk' N x from QuotientGroup.eq.mpr h) ▸ ha⟩
   -- s4; s5 is the relative third isomorphism in p
   intro fin H K h i
   have size (D : Subgroup G) (d : N ≤ D) :=
-    ((special _ (mk'_surjective N) N (ker_mk' N) p).1 D d).2.1 inferInstance
+    (sp.1 D d).2.1 inferInstance
   obtain ⟨e,_⟩ := (p H K h i).1
   have ind : H.relIndex K = (H.map (mk' N)).relIndex (K.map (mk' N)) := Nat.card_congr e
   refine ⟨size H h,ratio _ _ i,ind.trans ?_,ind⟩
@@ -508,17 +529,18 @@ theorem direct (ι : Type*) :
       rw [← im]
       exact Subtype.ext (recover N _ J.property)
   -- s3: apply the inverse to compare the two sides
-  refine ⟨⟨e,fun _ => rfl,fun _ => rfl,fun _ _ => e.lt_iff_lt.symm,?_,?_⟩,meet,join⟩
-  · intro F
+  have meets (F : ι → Above N) : e (iInf F) = ⨅ i, e (F i) := by
     apply e.symm.injective
     rw [e.symm_apply_apply]
     exact (by simpa only [e.symm_apply_apply] using
       (show e.symm (⨅ i, e (F i)) = ⨅ i, e.symm (e (F i)) from meet _).symm)
-  · intro F
+  have joins (F : ι → Above N) : e (iSup F) = ⨆ i, e (F i) := by
     apply e.symm.injective
     rw [e.symm_apply_apply]
     exact (by simpa only [e.symm_apply_apply] using
       (show e.symm (⨆ i, e (F i)) = ⨆ i, e.symm (e (F i)) from join _).symm)
+  exact ⟨⟨e,fun _ => rfl,fun _ => rfl,fun _ _ => e.lt_iff_lt.symm,meets,joins,
+    concrete _ N ι e (fun _ => rfl) meets joins⟩,meet,join⟩
 
 private theorem conjEq (A : Subgroup G) (n : A.Normal) (g : G) :
     A.map (MulAut.conj g).toMonoidHom = A := by

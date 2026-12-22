@@ -1,0 +1,46 @@
+id: lin.dimension.quotient.proof-by-the-projection
+kind: proof
+cluster: lin-dimension
+status: draft
+title: The kernel of the projection
+gist: The map to the quotient is onto and kills exactly the subspace.
+body: |-
+  *The idea*
+
+  A quotient comes with a map onto it. The dimension formula for linear maps then does the count.
+
+  *The argument*
+
+  *Step 1.* The map $\pi\colon V\to V/W$, $\pi(v)=v+W$, is linear and onto, with kernel $W$. It is linear because the operations of $V/W$ are defined on representatives. It is onto because every class has a representative. Finally $v+W=0+W$ means $v\in W$.
+
+  *Step 2.* So $\dim V=\dim W+\dim(V/W)$. This is [[grp.linear.rank-nullity]] for $\pi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.dimension.quotient
+requires:
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Relate the dimensions of $V$, of the kernel and of the image.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\pi\colon V\to V/W$, $\pi(v)=v+W$, is linear and onto, with kernel $W$.
+  title: Kernel and image of the projection
+- id: s2
+  output: So $\dim V=\dim W+\dim(V/W)$.
+  title: Rank and nullity
+  after:
+  - s1
+hypotheses:
+- hypothesis: $V$ is finite-dimensional.
+  used_in:
+  - s2
+- hypothesis: $W$ is a subspace.
+  used_in:
+  - s1

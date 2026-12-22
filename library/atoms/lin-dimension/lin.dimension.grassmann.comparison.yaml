@@ -1,0 +1,36 @@
+id: lin.dimension.grassmann.comparison
+kind: comparison
+cluster: lin-dimension
+status: draft
+title: The dimension formula and the size of a product of subgroups
+gist: Every proof of the dimension formula has a twin that counts elements in a group.
+body: |-
+  For finite subgroups $H$ and $K$ of a group, $|HK|\,|H\cap K|=|H|\,|K|$ [[grp.cosets.product-formula]]. For a field with $q$ elements, a space of dimension $d$ has $q^d$ vectors. So for finite spaces that formula is the dimension formula, written with exponents.
+
+  *What carries over*
+
+  The proof by pairs [[lin.dimension.grassmann.proof-by-the-map-of-pairs]] works in a group. The map $(h,k)\mapsto hk$ has fibres of size $|H\cap K|$, although $HK$ need not be a subgroup. The proof by quotients [[lin.dimension.grassmann.proof-by-an-isomorphism]] becomes a bijection between the cosets of $H\cap K$ in $H$ and the cosets of $K$ that lie in $HK$.
+
+  *What does not*
+
+  The proof by a common basis [[lin.dimension.grassmann.proof-by-a-common-basis]] has no twin. A subgroup need not have a complement, so there is nothing that extends a description of $H\cap K$ to one of $H$ in a free way. In return this proof gives more for spaces: one basis of $U+W$ that contains bases of all four spaces.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.dimension.grassmann.proof-by-the-map-of-pairs
+- lin.dimension.grassmann.proof-by-a-common-basis
+- lin.dimension.grassmann.proof-by-an-isomorphism
+requires:
+- atom: lin.dimension.grassmann
+  capability: read
+  reason: Know the statement that the proofs share.
+- atom: grp.cosets.product-formula
+  capability: read
+  reason: Know the formula for $|HK|$.
+parts:
+- id: what-carries-over
+  title: What carries over
+- id: what-does-not
+  title: What does not

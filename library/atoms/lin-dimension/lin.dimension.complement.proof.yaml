@@ -1,0 +1,67 @@
+id: lin.dimension.complement.proof
+kind: proof
+cluster: lin-dimension
+status: draft
+title: The span of the added vectors
+gist: The vectors that complete a basis of the subspace span a complement.
+body: |-
+  *The idea*
+
+  A basis of $V$ that begins with a basis of $W$ divides itself into two parts. The second part spans what is missing.
+
+  *The argument*
+
+  *Step 1.* Take a basis $B$ of $W$ and extend it to a basis $B\cup B'$ of $V$ with $B\cap B'=\varnothing$. Let $C$ be the span of $B'$. Extending a basis is possible over every field. If $V$ is infinite-dimensional this uses the axiom of choice.
+
+  *Step 2.* We have $W+C=V$. Every vector of $V$ is a combination of $B\cup B'$. The part with vectors of $B$ lies in $W$ and the rest in $C$.
+
+  *Step 3.* We have $W\cap C=\{0\}$. A vector in both is a combination of $B$ and also a combination of $B'$. Its expression in the basis $B\cup B'$ is unique, so all coefficients are $0$.
+
+  *Step 4.* If $w+c=w'+c'$ with $w,w'\in W$ and $c,c'\in C$, then $w=w'$ and $c=c'$. The vector $w-w'=c'-c$ lies in $W\cap C=\{0\}$. $\blacksquare$
+
+  *Remarks*
+
+  The complement is far from unique. In a plane, every line through $0$ other than $W$ is a complement of the line $W$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.dimension.complement
+requires:
+- atom: tech.extend-to-a-basis
+  capability: apply
+  reason: Extend a basis of $W$ to one of $V$.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Compare two expressions of a vector in a basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Take a basis $B$ of $W$ and extend it to a basis $B\cup B'$ of $V$ with $B\cap B'=\varnothing$.
+  title: Choose the complement
+- id: s2
+  output: We have $W+C=V$.
+  title: The sum is everything
+  after:
+  - s1
+- id: s3
+  output: We have $W\cap C=\{0\}$.
+  title: The intersection is zero
+  after:
+  - s1
+- id: s4
+  output: If $w+c=w'+c'$ with $w,w'\in W$ and $c,c'\in C$, then $w=w'$ and $c=c'$.
+  title: The two parts are unique
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The scalars form a field.
+  used_in:
+  - s1

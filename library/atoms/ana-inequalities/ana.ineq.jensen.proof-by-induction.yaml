@@ -38,6 +38,10 @@ hypotheses:
 - hypothesis: $f$ is convex.
   used_in:
   - s2
+- hypothesis: The points $x_i$ lie in the interval $I$.
+  used_in:
+  - s1
+  - s2
 - hypothesis: The weights are nonnegative with sum $1$.
   used_in:
   - s1
@@ -45,3 +49,8 @@ hypotheses:
 - hypothesis: $n\ge1$.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Inequalities/Convex.lean
+  declaration: Arche.Lessons.Inequalities.Convex.jensen
+  scope: Proves interval membership and the convex bound by induction, separating last weight one and renormalizing
+    the other weights otherwise. A real interval and its convex function are represented by ConvexOn.

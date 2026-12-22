@@ -1,0 +1,55 @@
+id: lin.dimension.union.proof-along-a-line
+kind: proof
+cluster: lin-dimension
+status: draft
+title: A line that avoids one subspace and crosses the others once
+gist: Infinitely many points on a line cannot be shared out among subspaces that take one point each.
+body: |-
+  *The idea*
+
+  Suppose the subspaces cover $V$. A line in $V$ has infinitely many points, so two of them lie in the same subspace. That subspace then contains the direction of the line. If the direction was chosen well, this is impossible.
+
+  *The argument*
+
+  *Step 1.* If finitely many proper subspaces cover $V$, there is a cover $V_1,\ldots,V_k$ by some of them, a vector $u\in V_1$ that lies in no other $V_j$, and a vector $w\notin V_1$. Leave out subspaces as long as the rest still cover $V$. In the cover that remains each member is needed. So $V_1$ contains a vector $u$ that lies in no other member. The vector $w$ exists because $V_1\ne V$.
+
+  *Step 2.* No vector $w+tu$ with $t\in K$ lies in $V_1$. Otherwise $w=(w+tu)-tu$ would lie in $V_1$.
+
+  *Step 3.* This is a contradiction. The infinitely many vectors $w+tu$ lie in $V_2\cup\cdots\cup V_k$. So there are $s\ne t$ such that $w+su$ and $w+tu$ lie in the same $V_j$ with $j\ge2$. Their difference $(s-t)u$ lies in $V_j$, and so does $u$, against the choice of $u$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.dimension.union
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If finitely many proper subspaces cover $V$, there is a cover $V_1,\ldots,V_k$ by some of them, a vector
+    $u\in V_1$ that lies in no other $V_j$, and a vector $w\notin V_1$.
+  title: Choose two points in a shortest cover
+- id: s2
+  output: No vector $w+tu$ with $t\in K$ lies in $V_1$.
+  title: The line avoids the first subspace
+  after:
+  - s1
+- id: s3
+  output: This is a contradiction.
+  title: Two points of the line lie together
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $K$ is infinite.
+  used_in:
+  - s3
+- hypothesis: The subspaces are finitely many.
+  used_in:
+  - s1
+  - s3
+- hypothesis: Each $V_i$ is a proper subspace.
+  used_in:
+  - s1

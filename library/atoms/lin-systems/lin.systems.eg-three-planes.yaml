@@ -16,7 +16,7 @@ body: |-
 
   *All solutions*
 
-  Let $c=a+b$. Subtract the second equation from the first, and then the sum of the two first equations from the third. This leaves
+  Let $c=a+b$. From the third equation subtract the sum of the first two. Then subtract the second equation from the first. This leaves
   $$x+2z=a-b,\qquad y-z=b,\qquad 0=0.$$
   The matrix is now reduced, with pivots at $x$ and $y$, and $z$ is free [[lin.systems.read-off]]. With $z=t$ the solutions are
   $$(a-b-2t,\ b+t,\ t)\qquad(t\in K).$$
@@ -47,3 +47,9 @@ parts:
   title: All solutions
 - id: what-the-numbers-say
   title: What the numbers say
+lean:
+  path: lean/Arche/Lessons/LinearSystems/Planes.lean
+  declaration: Arche.Lessons.LinearSystems.Planes.exampleAll
+  scope: The annihilating row gives compatibility and the two subtractions using the original rows give the complete
+    parametrization. The reduced pivots give rank and nullity, with the homogeneous line, finite counts and characteristic-two
+    specialization.

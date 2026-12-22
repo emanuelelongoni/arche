@@ -1,0 +1,57 @@
+id: lin.dimension.complement-count.proof-by-graphs
+kind: proof
+cluster: lin-dimension
+status: draft
+title: Complements are graphs
+gist: Once one complement is chosen, every other one is the graph of a linear map.
+body: |-
+  *The idea*
+
+  Tilt a complement $C$ by adding to each $c\in C$ a vector $h(c)$ of $W$. The result is still a complement, and every complement arises in this way.
+
+  *The argument*
+
+  Fix a complement $C$ of $W$ [[lin.dimension.complement]].
+
+  *Step 1.* For a linear map $h\colon C\to W$ the set $D_h=\{c+h(c):c\in C\}$ is a complement of $W$. It is a subspace, because $h$ is linear. If $c+h(c)\in W$, then $c\in W\cap C=\{0\}$, so $D_h\cap W=\{0\}$. A vector $w+c$ of $V$ is the sum of $w-h(c)\in W$ and $c+h(c)\in D_h$.
+
+  *Step 2.* Every complement $D$ of $W$ is $D_h$ for exactly one $h$. For $c\in C$ write $c=w+d$ with $w\in W$ and $d\in D$. This is possible in exactly one way. Put $h(c)=-w$, so that $c+h(c)=d$ is the only element of $D$ that differs from $c$ by an element of $W$. Uniqueness makes $h$ linear. Clearly $D_h\subseteq D$. Conversely let $d\in D$ and write $d=w'+c$ with $w'\in W$ and $c\in C$. Then $c=-w'+d$, so $h(c)=w'$ and $d=c+h(c)\in D_h$. For the uniqueness of $h$, the element of $D_h$ that differs from $c$ by an element of $W$ is $c+h(c)$, so $D_h$ determines $h$.
+
+  *Step 3.* There are $q^{k(n-k)}$ linear maps $C\to W$. By [[lin.dimension.grassmann]], $\dim C=n-k$. A linear map is given by the images of $n-k$ basis vectors, and each of these is any of the $q^k$ vectors of $W$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.dimension.complement-count
+requires:
+- atom: lin.dimension.complement
+  capability: apply
+  reason: Start from one complement.
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: Find the dimension of a complement.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a linear map $h\colon C\to W$ the set $D_h=\{c+h(c):c\in C\}$ is a complement of $W$.
+  title: A map gives a complement
+- id: s2
+  output: Every complement $D$ of $W$ is $D_h$ for exactly one $h$.
+  title: Every complement comes from one map
+- id: s3
+  output: There are $q^{k(n-k)}$ linear maps $C\to W$.
+  title: Count the maps
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $K$ has $q$ elements.
+  used_in:
+  - s3
+- hypothesis: $\dim V=n$ and $\dim W=k$.
+  used_in:
+  - s3

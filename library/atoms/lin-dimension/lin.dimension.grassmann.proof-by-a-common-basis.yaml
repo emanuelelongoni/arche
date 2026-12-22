@@ -1,0 +1,73 @@
+id: lin.dimension.grassmann.proof-by-a-common-basis
+kind: proof
+cluster: lin-dimension
+status: draft
+title: A basis that fits both subspaces
+gist: Two bases can be chosen so that they overlap exactly in a basis of the intersection.
+body: |-
+  *The idea*
+
+  Start in the middle. A basis of $U\cap W$ is extended to a basis of $U$, and separately to a basis of $W$. The only question is whether the two extensions can interfere, and the intersection forbids it.
+
+  *The argument*
+
+  *Step 1.* There are vectors $x_1,\ldots,x_k$, $u_1,\ldots,u_l$ and $w_1,\ldots,w_m$ such that the $x_i$ are a basis of $U\cap W$, the $x_i$ and $u_j$ a basis of $U$, and the $x_i$ and $w_j$ a basis of $W$. The subspace $U\cap W$ of $U$ is finite-dimensional, and a basis of it can be extended in $U$ and in $W$.
+
+  *Step 2.* The vectors $x_i,u_j,w_j$ together span $U+W$. Every vector of $U$ and every vector of $W$ is a combination of them.
+
+  *Step 3.* They are independent. Suppose $\sum a_ix_i+\sum b_ju_j+\sum c_jw_j=0$. Then $\sum c_jw_j=-\sum a_ix_i-\sum b_ju_j$ lies in $W$ and in $U$. So it is a combination $\sum d_ix_i$. Since the $x_i$ and $w_j$ are a basis of $W$, all $c_j$ are $0$. What remains is a relation between the $x_i$ and $u_j$, which are a basis of $U$. So all $a_i$ and $b_j$ are $0$.
+
+  *Step 4.* The formula follows by counting: $\dim(U+W)=k+l+m$, and $(k+l+m)+k=(k+l)+(k+m)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.dimension.grassmann
+requires:
+- atom: tech.extend-to-a-basis
+  capability: apply
+  reason: Extend one basis in two directions.
+- atom: lin.coords.basis
+  capability: apply
+  reason: Test spanning and independence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are vectors $x_1,\ldots,x_k$, $u_1,\ldots,u_l$ and $w_1,\ldots,w_m$ such that the $x_i$ are a basis
+    of $U\cap W$, the $x_i$ and $u_j$ a basis of $U$, and the $x_i$ and $w_j$ a basis of $W$.
+  title: Choose the bases
+- id: s2
+  output: The vectors $x_i,u_j,w_j$ together span $U+W$.
+  title: Together they span the sum
+  after:
+  - s1
+- id: s3
+  output: They are independent.
+  title: Together they are independent
+  after:
+  - s1
+- id: s4
+  output: 'The formula follows by counting: $\dim(U+W)=k+l+m$, and $(k+l+m)+k=(k+l)+(k+m)$.'
+  title: Count
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $U$ and $W$ are finite-dimensional.
+  used_in:
+  - s1
+- hypothesis: $U$ and $W$ are subspaces.
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.extend-to-a-basis
+  citation: A basis of the intersection is extended once in each subspace.
+  span:
+  - s1

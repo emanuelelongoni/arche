@@ -3,11 +3,11 @@ kind: proof
 cluster: ana-inequalities
 status: draft
 title: Ordering the three numbers
-gist: Once the numbers are in order, the only negative term is outweighed by its neighbour.
+gist: Once the numbers are in order, the only term that can be negative is outweighed by its neighbour.
 body: |-
   *The idea*
 
-  The expression does not change when the numbers are permuted, so they may be put in order. Then only the middle term is negative, and the first term is large enough to cover it.
+  The expression does not change when the numbers are permuted, so they may be put in order. Then only the middle term can be negative, and the first term is large enough to cover it.
 
   *The argument*
 
@@ -42,3 +42,8 @@ hypotheses:
 - hypothesis: $t\ge1$.
   used_in: []
   note: The argument needs only that $u\mapsto u^t$ is increasing and nonnegative on the nonnegative numbers.
+lean:
+  path: lean/Arche/Lessons/Inequalities/Schur.lean
+  declaration: Arche.Lessons.Inequalities.Schur.schur
+  scope: Orders the three nonnegative inputs by symmetry, factors the first two terms and bounds both contributions
+    by zero from below. Positive integer powers use natural exponents at least one.

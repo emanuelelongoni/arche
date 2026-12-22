@@ -569,3 +569,10 @@ import Arche.Lessons.Dimension.Unions
 import Arche.Lessons.Rank.Factorisation
 import Arche.Lessons.Rank.NormalForm
 import Arche.Lessons.Rank.RowColumn
+import Arche.Lessons.Primes.Elementary
+import Arche.Lessons.Primes.Fermat
+import Arche.Lessons.Primes.Furstenberg
+import Arche.Lessons.Rank.Count
+import Arche.Lessons.Rank.Extension
+import Arche.Lessons.Rank.Minors
+import Arche.Lessons.Rank.Products

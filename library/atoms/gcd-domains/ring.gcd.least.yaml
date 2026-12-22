@@ -1,0 +1,19 @@
+id: ring.gcd.least
+kind: statement
+cluster: gcd-domains
+status: draft
+title: When the restricted least elements are lcms
+gist: If an lcm exists, the restricted least elements are exactly the lcms.
+body: |-
+  Let $R$ be an integral domain in the sense of [[ring.forced.domain]]. Let $A$ be a nonempty finite list of elements of $R$. If $A$ has an lcm, then an element is restricted least in $B(A)$ as defined in [[ring.gcd.restricted]] if and only if it is an lcm of $A$.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Allow any finite nonempty family of domain elements.
+- atom: ring.gcd.restricted
+  capability: read
+  reason: Distinguish least among all multiples from least among divisors of the product.

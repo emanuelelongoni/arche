@@ -1,0 +1,31 @@
+id: ring.gcd.duality
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Division reverses divisibility
+gist: Dividing a nonzero product by each common divisor pairs it with a common multiple dividing the product.
+body: |-
+  Let $R$ be an integral domain in the sense of [[ring.forced.domain]]. Let $a,b\in R$ both be nonzero. Put $D=\{d:d\mid a,\ d\mid b\}$ and use $B(a,b)$ from [[ring.gcd.restricted]]. Exact division $u/v$ denotes the unique $w$ with $vw=u$ when $v\ne0$ and $v\mid u$. The maps
+  $$D\longrightarrow B(a,b),\quad d\longmapsto ab/d,\qquad
+  B(a,b)\longrightarrow D,\quad m\longmapsto ab/m$$
+  are inverse bijections. For $d,e\in D$,
+  $$d\mid e\quad\Longleftrightarrow\quad ab/e\mid ab/d.$$
+  For $a=6,b=10$, the divisors $1,2$ give $60,30$, in reverse divisibility order.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Provide cancellation for exact division of a nonzero product.
+- atom: ring.gcd.restricted
+  capability: read
+  reason: Identify the allowed common multiples on the target side.
+relations:
+- relation: illuminates
+  target: grp.order.eg-order-reversing-bijections
+  reason: The positive divisors of a single integer use the same complementary factor operation.
+- relation: illuminates
+  target: ring.divisibility.duality
+  reason: The signed integer correspondence is the special case over the integers.

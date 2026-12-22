@@ -1,0 +1,19 @@
+id: ring.gcd.false-one-nonzero
+kind: refuted-claim
+cluster: gcd-domains
+status: draft
+title: Is one nonzero entry enough for division?
+gist: The complementary factor map can fail to be injective when only one entry is nonzero.
+body: |-
+  The following claim is false. In every integral domain as in [[ring.forced.domain]], if $a,b$ are not both zero, the map $d\mapsto ab/d$ from common divisors to $B(a,b)$ in [[ring.gcd.restricted]] is injective. Here $ab/d$ is the unique $m$ with $dm=ab$.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.restricted
+  capability: read
+  reason: Keep the product bound even for a zero product.
+- atom: ring.forced.domain
+  capability: read
+  reason: Require a domain for division by a nonzero common divisor.

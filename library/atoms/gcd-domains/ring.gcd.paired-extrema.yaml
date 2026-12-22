@@ -1,0 +1,29 @@
+id: ring.gcd.paired-extrema
+kind: statement
+cluster: gcd-domains
+status: draft
+title: Gcds pair with the restricted least elements
+gist: Complementary factors of nonzero inputs pair gcds with restricted least elements, and with lcms whenever
+  they exist.
+body: |-
+  Let $R$ be an integral domain in the sense of [[ring.forced.domain]]. Take nonzero $a,b\in R$. A gcd is a common divisor divisible by every common divisor. The bijection of [[ring.gcd.duality]] restricts to a bijection between the gcds and the restricted least elements of [[ring.gcd.restricted]]. For $dm=ab$,
+  $$d\text{ is a gcd}\quad\Longleftrightarrow\quad m\text{ is restricted least}.$$
+  If an lcm exists, the same equivalence holds with “an lcm” in place of “restricted least”.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Retain a domain for exact division into the product.
+- atom: ring.gcd.duality
+  capability: read
+  reason: Specify the complementary factor and its inverse.
+- atom: ring.gcd.restricted
+  capability: read
+  reason: Name the two types of least element.
+relations:
+- relation: illuminates
+  target: grp.homs.eg-gcd-and-lcm
+  reason: Choosing positive representatives in the integers gives the subgroup product identity.

@@ -1,0 +1,19 @@
+id: ring.gcd.coprime-product
+kind: statement
+cluster: gcd-domains
+status: draft
+title: An lcm of relatively prime elements
+gist: An existing lcm of relatively prime elements is associated to their product.
+body: |-
+  Let $R$ be an integral domain in the sense of [[ring.forced.domain]]. Write $u\sim v$ when each divides the other, as in [[ring.factors.associates]]. Relatively prime means that every common divisor is a unit. An lcm is a common multiple dividing every common multiple. If $a,b\in R$ are relatively prime and $m$ is an lcm, then $m\sim ab$.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Specify the commutative domain for the coprime product comparison.
+- atom: ring.factors.associates
+  capability: read
+  reason: State the conclusion independently of the choice of lcm.

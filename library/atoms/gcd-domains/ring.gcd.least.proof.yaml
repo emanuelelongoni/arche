@@ -1,0 +1,62 @@
+id: ring.gcd.least.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Test against an existing lcm
+gist: An lcm belongs to the restricted set and still divides all common multiples outside it.
+body: |-
+  *The idea*
+
+  The restricted test does not see a common multiple outside the product bound. An existing lcm bridges the gap. It lies inside the bound, where a restricted least element divides it, and it divides every common multiple outside as well.
+
+  *The argument*
+
+  *Step 1.* Each lcm is restricted least. The product $p$ is itself common because deleting any entry leaves a cofactor for that entry. An lcm $t$ must therefore satisfy $t\mid p$, so the bound in [[ring.gcd.restricted]] keeps $t$ in $B(A)$. Since $t$ already divides every common multiple, restricting the test to $B(A)$ preserves its leastness.
+
+  *Step 2.* Each restricted least element is an lcm. Choose an lcm $t$ and suppose $m$ is restricted least. To reach any common multiple $x$, even one outside $B(A)$, use the fact that $t$ lies inside it. The two leastness tests then give
+  $$m\mid t\quad\text{and}\quad t\mid x.$$
+  Consequently $m\mid x$ for every common multiple $x$. Since $m$ itself is common, this makes it an lcm. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.restricted
+  capability: read
+  reason: Use the product bound and both least-element tests.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: inside
+  title: Keep every lcm
+  output: Each lcm is restricted least.
+- id: outside
+  title: Reach the omitted multiples
+  output: Each restricted least element is an lcm.
+  after:
+  - inside
+hypotheses:
+- hypothesis: The entries form a finite list in a commutative ring.
+  used_in:
+  - inside
+- hypothesis: An lcm exists.
+  used_in:
+  - outside
+- hypothesis: The commutative ring is a domain.
+  used_in: []
+  note: No factor is cancelled when comparing the two least-element tests.
+lean:
+  path: lean/Arche/Lessons/Rings/DivisorDuality.lean
+  declaration: Arche.Rings.DivisorDuality.family
+  scope: List.dvd_prod supplies the bound. The proof uses the chosen lcm to pass beyond it. leastIff is the
+    pair version.
+proves: ring.gcd.least
+techniques:
+- atom: tech.double-inclusion
+  span:
+  - inside
+  - outside
+  citation: Compare the set of lcms and the restricted least elements by both inclusions.

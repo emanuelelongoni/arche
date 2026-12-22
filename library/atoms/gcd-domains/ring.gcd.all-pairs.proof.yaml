@@ -1,0 +1,82 @@
+id: ring.gcd.all-pairs.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Use a second gcd to reach all multiples
+gist: The gcd of a scaled pair lets the complementary multiple divide common multiples beyond the product bound.
+body: |-
+  *The idea*
+
+  A gcd $d$ of $a,b$ makes $ab/d$ least among bounded common multiples. A general common multiple $t=\beta b$ need not divide $ab$. But $a$ divides both $\beta a$ and $t$, and a gcd of that new pair is available. It forces $a\mid\beta d$, exactly what is needed to show $ab/d\mid t$.
+
+  *The argument*
+
+  *Step 1.* Universal lcm existence supplies all gcds. For each pair choose an lcm. Applying [[ring.gcd.existence]] gives a gcd of the pair, even when both entries vanish.
+
+  *Step 2.* With all gcds available we obtain a common multiple $m$. If either input is zero, the only common multiple is $0$, itself an lcm. Otherwise take a gcd $d$ of $a,b$. By [[ring.gcd.duality]], $m=ab/d$ is a common multiple with $dm=ab$.
+
+  *Step 3.* For a nonzero common multiple $t=\beta b$, we have $a\mid\beta d$. Here $\beta\ne0$. Use the quoted scaling law for gcds. Since $\beta a,\beta b$ have a gcd, $\beta d$ is a gcd of that pair. Now $a\mid\beta a$ and $a\mid t=\beta b$, giving the claim.
+
+  *Step 4.* The multiple $m$ divides every common multiple. Write $\beta d=av$. Then
+  $$dt=d\beta b=avb=dmv.$$
+  Since $d$ divides the nonzero input $a$, it cannot be zero. Cancellation by [[ring.forced.domain]] gives $t=mv$. Also $m\mid0$, so $m$ is an lcm. This proves the other implication. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.existence
+  capability: apply
+  reason: Produce a gcd from each lcm, including at zero.
+- atom: ring.gcd.duality
+  capability: apply
+  reason: Construct a common multiple complementary to the chosen gcd.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Cancel d to obtain divisibility of the arbitrary multiple.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: reverse
+  title: Start with all lcms
+  output: Universal lcm existence supplies all gcds.
+- id: candidate
+  title: Construct a candidate
+  output: At zero the lcm is zero. Otherwise the chosen gcd $d$ gives a common multiple $m$ with $dm=ab$.
+- id: scale
+  title: Bring in a second pair
+  output: For a nonzero common multiple $t=\beta b$, we have $a\mid\beta d$.
+  after:
+  - candidate
+- id: finish
+  title: Cancel the gcd
+  output: The multiple $m$ divides every common multiple.
+  after:
+  - scale
+  - candidate
+hypotheses:
+- hypothesis: All pairs have lcms in the reverse implication.
+  used_in:
+  - reverse
+- hypothesis: All pairs have gcds in the forward implication.
+  used_in:
+  - candidate
+  - scale
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - reverse
+  - candidate
+  - scale
+  - finish
+lean:
+  path: lean/Arche/Lessons/Rings/DivisorDuality.lean
+  declaration: Arche.Rings.DivisorDuality.allPairs
+  scope: scale derives the required scaled gcd from existence using descend. The final cancellation transfers
+    the divisor to an arbitrary common multiple.
+proves: ring.gcd.all-pairs
+annotations:
+  quoted:
+  - If the scaled pair has a gcd and the scalar is nonzero, scaling a gcd gives a gcd of that pair.

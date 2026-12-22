@@ -400,3 +400,6 @@ import Arche.Lessons.Rings.PrincipalTests
 import Arche.Lessons.Rings.RationalExponents
 import Arche.Lessons.Rings.CommonFactors
 import Arche.Lessons.Rings.PrincipalFamilies
+import Arche.Lessons.Rings.DivisorDuality
+import Arche.Lessons.Rings.IncompatibleFactors
+import Arche.Lessons.Rings.EvenLinear

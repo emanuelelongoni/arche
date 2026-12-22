@@ -1,0 +1,77 @@
+id: ring.gcd.product.proof
+kind: proof
+cluster: gcd-domains
+status: draft
+title: Test the remaining factor directly
+gist: Factoring an lcm out of the product leaves a gcd, whose choice changes the product only by a unit.
+body: |-
+  *The idea*
+
+  An lcm $m$ divides $ab$, so the product has a remaining factor $r$. To show an arbitrary common divisor $x$ divides $r$, take one copy of $x$ out of $ab$. The result still contains both inputs as factors, so it still contains $m$. Cancelling $m$ then exposes the desired divisibility.
+
+  *The argument*
+
+  *Step 1.* If either input is zero then $md=ab=0$. In that case $m$ is a multiple of zero and must be zero. The two products divide each other by equality.
+
+  *Step 2.* For nonzero inputs write $ab=mr$. Then $r$ divides both inputs. The factorization exists since $m$ divides the common multiple $ab$. Write $m=au=bv$. We get
+  $$ab=aur=bvr.$$
+  Since both inputs are nonzero, cancelling in [[ring.forced.domain]] gives $b=ur$ and $a=vr$.
+
+  *Step 3.* Every common divisor $x$ divides $r$. Write $a=px$ and $b=qx$. Then $pqx=aq=bp$ is a common multiple, so $pqx=my$ for some $y$. Consequently
+  $$mr=ab=pqx^2=myx.$$
+  The domain condition [[ring.forced.domain]] gives $ab\ne0$, hence $m\ne0$. Cancelling $m$ gives $r=yx$, which says $x\mid r$. Thus $r$ is a gcd.
+
+  *Step 4.* We have $md\sim ab$. Each gcd is a common divisor and the other is divisible by every common divisor. Therefore $d\mid r$ and $r\mid d$. Multiplying both divisibilities by $m$ gives mutual divisibility of $md$ and $mr=ab$. This is association by [[ring.factors.associates]]. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Cancel a and b to test r, then cancel m to test greatestness.
+- atom: ring.factors.associates
+  capability: read
+  reason: Conclude by the definition using both divisibilities.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: zero
+  title: Handle zero first
+  output: If either input is zero then $md=ab=0$.
+- id: common
+  title: Extract a common divisor
+  output: For nonzero inputs write $ab=mr$. Then $r$ divides both inputs.
+- id: greatest
+  title: Remove one copy of a common divisor
+  output: Every common divisor $x$ divides $r$.
+  after:
+  - common
+- id: compare
+  title: Compare the choices
+  output: We have $md\sim ab$.
+  after:
+  - greatest
+  - common
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - common
+  - greatest
+- hypothesis: The element m is an lcm.
+  used_in:
+  - zero
+  - common
+  - greatest
+- hypothesis: The element d is a gcd.
+  used_in:
+  - compare
+lean:
+  path: lean/Arche/Lessons/Rings/DivisorDuality.lean
+  declaration: Arche.Rings.DivisorDuality.product
+  scope: Direct extraction and cancellation construct a gcd r. associated_of_dvd_dvd converts the two divisibilities
+    and Associated.mul_left multiplies by m.
+proves: ring.gcd.product

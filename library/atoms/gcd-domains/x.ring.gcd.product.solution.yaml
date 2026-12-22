@@ -1,0 +1,78 @@
+id: x.ring.gcd.product.solution
+kind: solution
+cluster: gcd-domains
+status: draft
+title: Compare arbitrary representatives
+gist: The product of the extrema and the input product always divide each other.
+body: |-
+  *The answer*
+
+  The answer is $md\sim ab$. The comparison in [[ring.gcd.product]] follows directly because removing a common divisor once from the product still leaves a common multiple. We prove that fact and the comparison from the definitions.
+
+  *The argument*
+
+  *Step 1.* A zero input forces $md=ab=0$. Indeed $m$ is a multiple of that input, so it vanishes. Equality gives association.
+
+  *Step 2.* For nonzero inputs $ab=mr$ for a common divisor $r$. Since $ab$ is a common multiple, $m$ divides it. Write $m=au=bv$. Cancelling the nonzero factors in $ab=aur=bvr$ using [[ring.forced.domain]] gives $b=ur$ and $a=vr$.
+
+  *Step 3.* The common divisor $r$ is greatest. For $a=px,b=qx$, the element $pqx=aq=bp$ is a common multiple. Thus $pqx=my$ and
+  $$mr=ab=pqx^2=myx.$$
+  Since $ab\ne0$ by [[ring.forced.domain]], cancellation of $m\ne0$ gives $r=yx$. Hence $x\mid r$ for every common divisor $x$.
+
+  *Step 4.* This proves $md\sim ab$. Both $d$ and $r$ are common divisors. Since $d$ is greatest it is divisible by $r$, and since $r$ is greatest it is divisible by $d$. Thus $md$ divides $mr=ab$ and conversely. This is precisely [[ring.factors.associates]]. $\blacksquare$
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.product
+  capability: read
+  reason: Identify the product comparison to be derived again from the definitions.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Justify cancellation by the nonzero entries and their nonzero lcm.
+- atom: ring.factors.associates
+  capability: read
+  reason: Translate the two final divisibilities into the requested relation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: zero
+  title: Test zero
+  output: A zero input forces $md=ab=0$.
+- id: cofactor
+  title: Extract the remaining factor
+  output: For nonzero inputs $ab=mr$ for a common divisor $r$.
+- id: test
+  title: Test every common divisor
+  output: The common divisor $r$ is greatest.
+  after:
+  - cofactor
+- id: conclude
+  title: Multiply back
+  output: This proves $md\sim ab$.
+  after:
+  - cofactor
+  - test
+hypotheses:
+- hypothesis: The inputs lie in an integral domain.
+  used_in:
+  - cofactor
+  - test
+- hypothesis: The element m is an lcm.
+  used_in:
+  - zero
+  - cofactor
+  - test
+- hypothesis: The element d is a gcd.
+  used_in:
+  - conclude
+lean:
+  path: lean/Arche/Lessons/Rings/DivisorDuality.lean
+  declaration: Arche.Rings.DivisorDuality.product
+  scope: The certificate proves the statement directly by removing a common divisor, cancelling the lcm and
+    comparing two gcds.
+solves: x.ring.gcd.product

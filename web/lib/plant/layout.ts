@@ -22,19 +22,36 @@ export interface MemberIn {
   handle: string;
   question: string;
   role: Role;
+  /** Its page, if it is written or gathered. */
   dev: string | null;
+  gathered: boolean;
   atoms: AtomIn[];
 }
 export interface InquiryIn {
+  tree: string;
+  /** Where its canopy stands in its tree, if that is laid down. */
+  place: { wide: [number, number]; tall: [number, number] } | null;
   name: string;
   title: string;
   question: string;
   members: MemberIn[];
   edges: { from: string; to: string; optional: boolean }[];
 }
+export interface TreeIn {
+  name: string;
+  title: string;
+  /** What is written and what is gathered, in words. */
+  line: string;
+  /** The page of its chapters, if it has them. */
+  chapters: { href: string; label: string } | null;
+}
 export interface PlantIn {
+  trees: TreeIn[];
+  /** Those of one tree stand together. */
   inquiries: InquiryIn[];
   between: { from: string; needs: string; to: string; for: string }[];
+  /** Roots from one tree to another, with the reason as HTML and as plain text. */
+  across: { from: string; to: string; kind: "need" | "comparison"; reason: string; spoken: string }[];
 }
 
 export interface Pose extends P {
@@ -74,6 +91,7 @@ export interface Dev {
   question: string;
   role: Role;
   dev: string | null;
+  gathered: boolean;
   inquiry: number;
   at: P;
   side: 1 | -1;
@@ -100,7 +118,32 @@ export interface Stem {
   w0: number;
   w1: number;
 }
+export interface Tree {
+  name: string;
+  title: string;
+  line: string;
+  chapters: TreeIn["chapters"];
+  /** From its crown to a little below its foot. */
+  box: Box;
+  /** Where its trunk meets the ground, and where the trunk ends in its lowest development. */
+  base: P;
+  fork: P;
+  canopies: number[];
+}
+/** A strand below the ground from one tree to another: down from the first trunk, and up to the second. */
+export interface Root {
+  paths: [Cubic, Cubic];
+  /** Its lowest point, half way. */
+  mid: P;
+  /** Canopies. */
+  from: number;
+  to: number;
+  kind: "need" | "comparison";
+  reason: string;
+  spoken: string;
+}
 export interface Canopy {
+  tree: number;
   name: string;
   title: string;
   question: string;
@@ -119,6 +162,8 @@ export interface Scene {
   tall: boolean;
   box: Box;
   ground: number;
+  trees: Tree[];
+  roots: Root[];
   canopies: Canopy[];
   devs: Dev[];
   leaves: Leaf[];
@@ -127,76 +172,148 @@ export interface Scene {
   trunks: { path: Cubic; from: number; to: number; w0: number; w1: number; slight: boolean }[];
 }
 
-// The five inquiries are placed by hand, each above what it takes from; everything inside them is
-// computed. An inquiry not named here goes on top of the rest.
-const PLACES: Record<"wide" | "tall", Record<string, P>> = {
-  wide: {
-    "uniform-fibres": { x: 0, y: 0 },
-    quotients: { x: 1290, y: -500 },
-    "orbit-sums": { x: -1330, y: -640 },
-    "coset-actions": { x: -60, y: -1080 },
-    complements: { x: 1330, y: -1500 },
-  },
-  tall: {
-    "uniform-fibres": { x: 0, y: 0 },
-    quotients: { x: 330, y: -900 },
-    "orbit-sums": { x: -330, y: -1010 },
-    "coset-actions": { x: -300, y: -1960 },
-    complements: { x: 330, y: -1880 },
-  },
-};
-
 /** Left below an opened sheet for the title of the development. */
 export const SKIRT = 19;
 const FOOT = { wide: { w: 246, up: 112, down: 46 }, tall: { w: 226, up: 84, down: 58 } };
 
+/** Between two crowns, and how deep the soil is drawn, in units. */
+const GAP = { wide: 300, tall: 130 };
+const SOIL = { wide: 860, tall: 1500 };
+
 export function layoutPlant(data: PlantIn, screen: Screen): Scene {
   const { tall } = screen;
   const mode = tall ? "tall" : "wide";
-  const scene: Scene = { tall, box: { x0: 0, y0: 0, x1: 0, y1: 0 }, ground: 0, canopies: [], devs: [], leaves: [], stems: [], trunks: [] };
+  const scene: Scene = { tall, box: { x0: 0, y0: 0, x1: 0, y1: 0 }, ground: 0, trees: [], roots: [], canopies: [], devs: [], leaves: [], stems: [], trunks: [] };
 
-  data.inquiries.forEach((q, qi) => {
-    const first = scene.devs.length;
-    const spots = tall ? climb(q) : spread(q);
-    // Centre the canopy on its place.
-    const xs = spots.flatMap((s) => [s.x, s.x + s.side * FOOT[mode].w]);
-    const ys = spots.map((s) => s.y);
-    const mx = (Math.min(...xs) + Math.max(...xs)) / 2;
-    const my = (Math.min(...ys) + Math.max(...ys)) / 2 - 30;
-    const place = PLACES[mode][q.name] ?? { x: 0, y: -1000 * (qi + 1) };
-    q.members.forEach((m, i) => {
-      const s = spots[i];
-      scene.devs.push(unfold(m, qi, { x: s.x - mx + place.x, y: s.y - my + place.y }, s.side, screen, scene));
-    });
-    const mine = q.members.map((_, i) => first + i);
-    scene.canopies.push(canopyOf(q, mine, scene, mode));
-    scatter(q, scene.canopies[qi], scene);
-    const index = new Map(q.members.map((m, i) => [m.handle, first + i]));
-    for (const e of q.edges) {
-      const a = scene.devs[index.get(e.from)!];
-      const b = scene.devs[index.get(e.to)!];
-      const role = b.role === "spine" && a.role === "spine" ? "spine" : b.role === "spine" ? a.role : b.role;
-      const depth = clamp((a.at.y - scene.canopies[qi].box.y0) / (scene.canopies[qi].box.y1 - scene.canopies[qi].box.y0));
-      const w = role === "spine" ? lerp(3.4, 8.5, depth) : 2.6;
-      scene.stems.push({
-        path: rise(a, b, `${q.name}/${e.from}/${e.to}`),
-        from: index.get(e.from)!,
-        to: index.get(e.to)!,
-        role: e.optional ? "tangent" : role,
-        optional: e.optional,
-        w0: e.optional ? 1.2 : w,
-        w1: e.optional ? 1.2 : w * 0.55,
-      });
+  // Each tree is laid out about its own origin and then carried to its place on the common ground.
+  let edge = 0;
+  let foot = 0;
+  data.trees.forEach((t, ti) => {
+    const first = { canopies: scene.canopies.length, devs: scene.devs.length, leaves: scene.leaves.length, stems: scene.stems.length };
+    const mine = data.inquiries.filter((q) => q.tree === t.name);
+    const places = placesOf(mine, data, mode);
+    for (const q of mine) plantCanopy(q, places.get(q.name)!, ti, screen, scene);
+    const canopies = mine.map((_, i) => first.canopies + i);
+    const own = around(canopies.map((i) => scene.canopies[i].box));
+    if (ti === 0) {
+      edge = own.x0;
+      foot = own.y1;
     }
+    carry([scene.canopies.slice(first.canopies), scene.devs.slice(first.devs), scene.leaves.slice(first.leaves), scene.stems.slice(first.stems)], edge - own.x0, foot - own.y1);
+    const box = { x0: edge, x1: edge + own.x1 - own.x0, y0: foot - (own.y1 - own.y0), y1: foot };
+    edge = box.x1 + GAP[mode];
+    scene.trees.push({ ...t, box, base: { x: 0, y: 0 }, fork: { x: 0, y: 0 }, canopies });
   });
-
   scene.trunks = trunksOf(data, scene);
 
-  const boxes = scene.canopies.map((c) => c.box);
-  const box = boxes.reduce((a, b) => ({ x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) }));
-  scene.ground = box.y1 + (tall ? 110 : 150);
-  scene.box = { ...box, y0: box.y0 - 50, y1: scene.ground + (tall ? 60 : 70) };
+  scene.ground = foot + (tall ? 110 : 150);
+  for (const t of scene.trees) {
+    t.box = { ...t.box, y0: t.box.y0 - 50, y1: scene.ground + (tall ? 60 : 70) };
+    t.fork = scene.devs[lowest(t.canopies.flatMap((c) => scene.canopies[c].devs), scene)].at;
+    t.base = { x: t.fork.x - 26, y: scene.ground };
+  }
+  scene.box = { ...around(scene.trees.map((t) => t.box)), y1: scene.ground + SOIL[mode] };
+  scene.roots = rootsOf(data, scene, mode);
   return scene;
+}
+
+/** Where the canopies of a tree stand: as laid down, or in tiers, each above what it takes from. */
+function placesOf(mine: InquiryIn[], data: PlantIn, mode: "wide" | "tall"): Map<string, P> {
+  const known = new Set(mine.map((q) => q.name));
+  const rank = (name: string, seen: string[] = []): number =>
+    seen.includes(name) ? 0 : Math.max(0, ...data.between.filter((b) => b.to === name && known.has(b.from)).map((b) => rank(b.from, [...seen, name]) + 1));
+  const order = [...mine].sort((a, b) => rank(a.name) - rank(b.name));
+  const out = new Map<string, P>();
+  order.forEach((q, i) => {
+    const laid = q.place?.[mode];
+    if (laid) return void out.set(q.name, { x: laid[0], y: laid[1] });
+    if (mode === "tall") return void out.set(q.name, { x: i === 0 ? 0 : i % 2 ? 330 : -330, y: -Math.ceil(i / 2) * 960 });
+    const tier = order.filter((o) => rank(o.name) === rank(q.name));
+    const k = tier.indexOf(q);
+    out.set(q.name, { x: (k - (tier.length - 1) / 2) * 1310, y: -rank(q.name) * 860 - (k % 2) * 150 });
+  });
+  return out;
+}
+
+const around = (boxes: Box[]): Box => boxes.reduce((a, b) => ({ x0: Math.min(a.x0, b.x0), y0: Math.min(a.y0, b.y0), x1: Math.max(a.x1, b.x1), y1: Math.max(a.y1, b.y1) }));
+
+/** Moves every point and box in a piece of the scene. Points are shared between things, and each is moved once. */
+function carry(what: unknown, dx: number, dy: number, done = new Set<object>()) {
+  if (typeof what !== "object" || what === null || done.has(what)) return;
+  done.add(what);
+  const o = what as Record<string, unknown>;
+  for (const k of ["x", "x0", "x1"]) if (typeof o[k] === "number") o[k] += dx;
+  for (const k of ["y", "y0", "y1"]) if (typeof o[k] === "number") o[k] += dy;
+  for (const v of Object.values(o)) carry(v, dx, dy, done);
+}
+
+/** One inquiry with everything in it. */
+function plantCanopy(q: InquiryIn, place: P, tree: number, screen: Screen, scene: Scene) {
+  const { tall } = screen;
+  const mode = tall ? "tall" : "wide";
+  const qi = scene.canopies.length;
+  const first = scene.devs.length;
+  const spots = tall ? climb(q) : spread(q);
+  // Centre the canopy on its place.
+  const xs = spots.flatMap((s) => [s.x, s.x + s.side * FOOT[mode].w]);
+  const ys = spots.map((s) => s.y);
+  const mx = (Math.min(...xs) + Math.max(...xs)) / 2;
+  const my = (Math.min(...ys) + Math.max(...ys)) / 2 - 30;
+  q.members.forEach((m, i) => {
+    const s = spots[i];
+    scene.devs.push(unfold(m, qi, { x: s.x - mx + place.x, y: s.y - my + place.y }, s.side, screen, scene));
+  });
+  scene.canopies.push(canopyOf(q, q.members.map((_, i) => first + i), tree, scene, mode));
+  scatter(q, scene.canopies[qi], scene);
+  const index = new Map(q.members.map((m, i) => [m.handle, first + i]));
+  for (const e of q.edges) {
+    const a = scene.devs[index.get(e.from)!];
+    const b = scene.devs[index.get(e.to)!];
+    const role = b.role === "spine" && a.role === "spine" ? "spine" : b.role === "spine" ? a.role : b.role;
+    const depth = clamp((a.at.y - scene.canopies[qi].box.y0) / (scene.canopies[qi].box.y1 - scene.canopies[qi].box.y0));
+    const w = role === "spine" ? lerp(3.4, 8.5, depth) : 2.6;
+    scene.stems.push({
+      path: rise(a, b, `${q.name}/${e.from}/${e.to}`),
+      from: index.get(e.from)!,
+      to: index.get(e.to)!,
+      role: e.optional ? "tangent" : role,
+      optional: e.optional,
+      w0: e.optional ? 1.2 : w,
+      w1: e.optional ? 1.2 : w * 0.55,
+    });
+  }
+}
+
+/** Strands from trunk to trunk. Those between the same two trees lie one below the other, the needs on top. */
+function rootsOf(data: PlantIn, scene: Scene, mode: "wide" | "tall"): Root[] {
+  const at = new Map(scene.canopies.map((c, i) => [c.name, i]));
+  const between = new Map<string, number>();
+  const step = mode === "tall" ? 150 : 124;
+  return [...data.across]
+    .sort((a, b) => Number(b.kind === "need") - Number(a.kind === "need"))
+    .flatMap((l) => {
+      const from = at.get(l.from);
+      const to = at.get(l.to);
+      if (from === undefined || to === undefined) return [];
+      const a = scene.trees[scene.canopies[from].tree].base;
+      const b = scene.trees[scene.canopies[to].tree].base;
+      const pair = [scene.canopies[from].tree, scene.canopies[to].tree].sort().join();
+      const n = between.get(pair) ?? 0;
+      between.set(pair, n + 1);
+      const r = chance(`${l.from} root ${l.to}`);
+      const deep = 190 + n * step;
+      const span = b.x - a.x;
+      const mid = { x: (a.x + b.x) / 2 + (r() - 0.5) * span * 0.05, y: scene.ground + deep };
+      // It keeps near the surface as far as the name under the trunk reaches, and lies level at its lowest.
+      const half = (end: P, out: number): Cubic => [
+        { x: end.x + out * 8, y: end.y + 6 },
+        { x: end.x + out * Math.abs(span) * 0.17, y: end.y + 16 + n * 9 + r() * 14 },
+        { x: mid.x - out * Math.abs(span) * (0.24 + r() * 0.03), y: mid.y },
+        mid,
+      ];
+      const way = Math.sign(span) || 1;
+      return [{ paths: [half(a, way), half(b, -way)] as [Cubic, Cubic], mid, from, to, kind: l.kind, reason: l.reason, spoken: l.spoken }];
+    });
 }
 
 const lowest = (d: number[], s: Scene) => d.reduce((a, b) => (s.devs[b].at.y > s.devs[a].at.y ? b : a));
@@ -418,6 +535,7 @@ function unfold(m: MemberIn, inquiry: number, at: P, side: 1 | -1, screen: Scree
     question: m.question,
     role: m.role,
     dev: m.dev,
+    gathered: m.gathered,
     inquiry,
     at,
     side,
@@ -496,7 +614,7 @@ function blob(boxes: Box[], name: string, c: P, margin: number, rough: number): 
   });
 }
 
-function canopyOf(q: InquiryIn, devs: number[], scene: Scene, mode: "wide" | "tall"): Canopy {
+function canopyOf(q: InquiryIn, devs: number[], tree: number, scene: Scene, mode: "wide" | "tall"): Canopy {
   const boxes = devs.map((i) => scene.devs[i].foot);
   const mean = { x: (Math.min(...boxes.map((b) => b.x0)) + Math.max(...boxes.map((b) => b.x1))) / 2, y: (Math.min(...boxes.map((b) => b.y0)) + Math.max(...boxes.map((b) => b.y1))) / 2 };
   const outline = blob(boxes, q.name, mean, mode === "tall" ? 26 : 44, 0.05);
@@ -512,7 +630,7 @@ function canopyOf(q: InquiryIn, devs: number[], scene: Scene, mode: "wide" | "ta
     c.y += (p.y + o.y) * cross;
   });
   const centre = { x: c.x / (3 * area), y: c.y / (3 * area) };
-  return { name: q.name, title: q.title, question: q.question, centre, box: { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }, outline, devs };
+  return { tree, name: q.name, title: q.title, question: q.question, centre, box: { x0: Math.min(...xs), x1: Math.max(...xs), y0: Math.min(...ys), y1: Math.max(...ys) }, outline, devs };
 }
 
 /** Foliage: as many places as leaves, spread through the canopy, thicker at the edge, clear in the middle. */

@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import { AtomBlock, AtomRows, Lean } from "../../../components/Atom";
 import { Html } from "../../../components/Html";
 import { Header } from "../../../components/Mark";
+import { chapterName, entriesOf } from "../../../lib/chapters";
 import { shownIn } from "../../../lib/developments";
+import { gathered } from "../../../lib/inquiries";
 import { atomBody, inline, isUntitled, labelHtml, plainTitle } from "../../../lib/render";
 import { hasAtom, incoming, kindName, loadAtom } from "../../../lib/repo";
 
@@ -68,13 +70,16 @@ export default async function AtomPage({ params }: Props) {
   if (!a) notFound();
   const near = incoming(id);
   const devs = shownIn(id);
+  const plans = [...gathered().values()].filter((d) => d.shows.includes(id));
+  const inPlant = devs.length + plans.length > 0;
+  const places = entriesOf(id);
   const requires = (a.requires ?? []).flatMap((r) => (r && hasAtom(r.atom) ? [r.atom] : []));
   const parent = a.proves ?? a.refutes ?? a.solves;
   return (
     <>
-      <Header home={devs.length ? `/?at=${id}` : "/"}>
+      <Header home={inPlant ? `/?at=${id}` : "/"}>
         <nav className="crumbs" aria-label="Where you are">
-          <Link href={devs.length ? `/?at=${id}` : "/"}>Back to the plant</Link>
+          <Link href={inPlant ? `/?at=${id}` : "/"}>Back to the plant</Link>
         </nav>
       </Header>
       <main className="page">
@@ -109,6 +114,34 @@ export default async function AtomPage({ params }: Props) {
                   <Link href={`/read/${d.id}#${id}`} prefetch={false}>
                     {d.title}
                   </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {plans.length > 0 && (
+          <section className="links">
+            <h2>Gathered for</h2>
+            <ul className="rows">
+              {plans.map((d) => (
+                <li key={d.id}>
+                  <Link href={`/read/${d.id}#${id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: inline(d.title) }} />
+                  <span className="tag">not written yet</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {places.length > 0 && (
+          <section className="links">
+            <h2>By chapter</h2>
+            <ul className="rows">
+              {places.map(({ shelf, chapter, entry }) => (
+                <li key={entry.id}>
+                  <Link href={`/library/${shelf.tree}/${chapter.key}#${entry.id}`} prefetch={false}>
+                    {shelf.title}, {chapterName(chapter).toLowerCase()}: {chapter.title}
+                  </Link>
+                  <small dangerouslySetInnerHTML={{ __html: inline(entry.about) }} />
                 </li>
               ))}
             </ul>

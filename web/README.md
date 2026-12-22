@@ -1,17 +1,17 @@
 # web
 
-The reader of Archē, first version: a plant one zooms into, with the inquiries as canopies, the developments as fronds and the atoms as leaves, and a page for each development, atom and inquiry. What it looks like and why is in [DESIGN.md](DESIGN.md).
+The reader of Archē, first version: a garden one zooms into, with a tree for each subject, the inquiries as canopies, the developments as fronds and the atoms as leaves, roots where one subject takes from another, and a page for each development, atom, inquiry and chapter. What it looks like and why is in [DESIGN.md](DESIGN.md).
 
 With Git and Node 24 or later, from nothing:
 
 ```sh
-git clone --branch claude/web-reader https://github.com/emanuelelongoni/arche.git
+git clone --branch claude/inquiry-uniform-fibres https://github.com/emanuelelongoni/arche.git
 cd arche/web
 npm install
 npm run build && npm start
 ```
 
-Then open <http://localhost:3000>; Ctrl-C stops it. Once the pull request is merged, leave out `--branch claude/web-reader`. If port 3000 is taken, end with `npm start -- -p 3001` instead.
+Then open <http://localhost:3000>; Ctrl-C stops it. Once that branch is merged into `main`, leave out `--branch claude/inquiry-uniform-fibres`. If port 3000 is taken, end with `npm start -- -p 3001` instead.
 
 `npm run dev` does the same with reloading while you change the code; pages are slower to open.
 
@@ -23,23 +23,30 @@ Nothing is copied. The server reads the repository above `web/` (or the one name
 |---|---|---|
 | `library/developments/*.md` and their sidecars | `lib/developments.ts` | once, then kept |
 | `library/atoms/**/*.yaml` | `lib/repo.ts` | an atom when a page first needs it; what points at what, when the server starts |
-| The inquiry maps, `docs/vision/level-2-map.md` and `docs/vision/maps/*.md` | `lib/inquiries.ts` | once, then kept |
+| The inquiry maps, `docs/vision/level-2-map.md` and `docs/vision/maps/*.md` | `lib/maps.ts`, `lib/inquiries.ts`, `lib/gather.ts` | once, then kept |
+| `library/index/R/chapter-*.json` | `lib/chapters.ts` | once, then kept |
 | `design/*.css` | `app/globals.css` | at build |
 
-The plant, the developments and the inquiries are made at build; atom pages are made when asked for. **After the content changes, build and start again.** A field the reader does not know is ignored; an atom or check that is missing leaves a line saying so.
+The garden, the developments, the inquiries and the chapters are made at build; atom pages are made when asked for. **After the content changes, build and start again.** A field the reader does not know is ignored; an atom or check that is missing leaves a line saying so.
 
-`data/inquiries.json` is transcribed by hand from the maps: which handle is which development, how the inquiries depend on each other, and the short question under each title. The questions of three inquiries (uniform fibres, coset actions, complements) are shortenings written for this page, and that of quotients is the first part of its map's question. `npm run check:inquiries` compares the file with the maps and the developments, and fails when they disagree; run it after a map or a development is added. A development that no map places has a page but no frond.
+`data/inquiries.json` is transcribed by hand from the maps: the trees, which inquiry stands on which tree and where, which handle is which development, and the short question under each title. The questions of the ring inquiries and of three group inquiries (uniform fibres, coset actions, complements) are shortenings written for this page, and that of quotients is the first part of its map's question. `between` holds the links between the group inquiries; those between ring inquiries are read from section 3 of their maps. `across` names the rows of `docs/vision/maps/ring-theory.md` that a root stands for; further roots follow from the "Assumes" lines and from what the atoms of one tree require of the other. A development that no map places has a page but no frond.
+
+**Written, gathered, planned.** A development in `library/developments/` is written. One that is only in a map of a tree with chapters, and whose map names atoms or entries (`R.…`) that exist, is gathered: it has a frond, and a page with those atoms at the address the written development will have. When it is written under the id its map proposes, it takes its place without a change here. Everything else is a bud. The atoms that the maps of group theory name for unwritten developments are not gathered.
+
+**A third tree** needs no code: an entry in `trees` (with `chapters` if it has an index like that of `library/index/R`, and `overview` for the document whose table the roots cite), and its inquiries with `tree` and `map`. Without a `place` an inquiry is put in tiers by what it needs, which is orderly and not beautiful.
 
 ## Checks
 
 ```sh
 npx tsc --noEmit
 npm run check:inquiries
-npm start -- -p 3210 &          # after a build
-npm run check:pages -- http://localhost:3210
+npm start -- -p 3100 &          # after a build
+npm run check:pages -- http://localhost:3100
 ```
 
-`check:pages` asks the server for every development and inquiry and for about 600 atoms from all clusters, and looks for errors of status, of KaTeX, and for directives or links left unresolved. It looks at structure only, not at the mathematics. The marking of answers follows `tools/render_development.py`.
+`check:inquiries` compares the data file with the maps, the developments, the atoms and the chapters: every handle, atom and entry that is named must exist, and every root must stand on a row of the overview. Run it after a map or a development is added.
+
+`check:pages` asks the server for every development, written or gathered, every inquiry and chapter, and for about 600 atoms from all clusters, and looks for errors of status, of KaTeX, and for directives or links left unresolved. Every page must say that it is a draft, every entry of a chapter must link to an atom, and on a gathered page no atom may stand before one it needs. It looks at structure only, not at the mathematics. The marking of answers follows `tools/render_development.py`.
 
 ## Not here
 

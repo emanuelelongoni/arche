@@ -1471,11 +1471,13 @@
         106
       ],
       "about": "The relation on pairs of integers behind the rational numbers, and the class of a reduced pair",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.forced.pairs"
+        "ring.forced.pairs",
+        "ring.fractions.reduced",
+        "ring.fractions.reduced.proof"
       ],
-      "gap": "Describe all representatives of a reduced pair as its nonzero integer multiples."
+      "note": "The cross-product test alone left the reduced class implicit. A Bézout identity now recovers the integer multiplier."
     },
     {
       "ticket": 453,
@@ -1501,12 +1503,15 @@
         107
       ],
       "about": "Representatives, identification, or classes as objects; the numerator is not a well-defined function of a fraction",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "x.ring.forced.half"
+        "ring.fractions.choices",
+        "x.ring.forced.half",
+        "ring.fractions.numerator",
+        "ring.fractions.numerator.witness"
       ],
-      "gap": "One problem asks whether one name for each rational can be chosen; the comparison and the numerator are missing.",
-      "record": "R.p105-108.names"
+      "record": "R.p105-108.names",
+      "note": "Use 2/3 and 6/9 instead of 1/2 and 2/4. The numerator is taken before reduction."
     },
     {
       "ticket": 453,
@@ -1517,10 +1522,12 @@
         107
       ],
       "about": "A common nonzero factor of numerator and denominator cancels",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "ring.forced.pairs"
-      ]
+        "ring.fractions.scale",
+        "ring.fractions.scale.proof"
+      ],
+      "note": "The general cancellation instance of the cross-product test is now explicit."
     },
     {
       "ticket": 453,
@@ -1535,12 +1542,15 @@
       "atoms": [
         "ring.forced.pairs",
         "ring.forced.pairs.proof",
-        "ring.forced.false-pairs-any-ring"
+        "ring.forced.false-pairs-any-ring",
+        "ring.forced.false-pairs-any-ring.witness"
       ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "note": "The text announces equivalence. Cancellation of the middle denominator supplies transitivity."
       },
-      "record": "R.p109-112.maps"
+      "record": "R.p109-112.maps",
+      "note": "Use D for R and a second pair (c,d) in place of primed entries."
     },
     {
       "ticket": 453,
@@ -1551,14 +1561,20 @@
         110
       ],
       "about": "The operations on fractions are well defined and make a field",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.forced.arithmetic"
+        "ring.forced.arithmetic",
+        "ring.fractions.field",
+        "ring.fractions.field.proof"
       ],
-      "gap": "We quote the field and its operations; none of the checks is written.",
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.fractions.field.proof"
+        ],
+        "note": "The prescribed operations and inverses are checked directly. The text leaves their independence and the ring identities to the reader."
+      },
+      "note": "Use D for R and Frac for Fract. The operations and inverse are unchanged."
     },
     {
       "ticket": 453,
@@ -1569,14 +1585,20 @@
         110
       ],
       "about": "The domain embeds through denominator 1",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.forced.arithmetic"
+        "ring.forced.arithmetic",
+        "ring.fractions.inclusion",
+        "ring.fractions.inclusion.proof"
       ],
-      "gap": "The embedding is taken as given.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.fractions.inclusion.proof"
+        ],
+        "note": "Check the laws with denominator one and use cross products for injectivity."
+      },
+      "note": "Use j for kappa and D for R. Addition and zero are included alongside subtraction, multiplication and identity."
     },
     {
       "ticket": 453,
@@ -1589,18 +1611,30 @@
       "about": "Any field containing the domain contains a copy of the field of fractions (Figure 4.2)",
       "status": "stronger",
       "atoms": [
-        "ring.forced.extension",
+        "ring.fractions.smallest",
+        "ring.fractions.smallest.proof",
         "ring.forced.embedding",
-        "ring.forced.embedded",
-        "ring.forced.extension.proof"
+        "ring.forced.embedding.proof",
+        "ring.forced.extension",
+        "ring.forced.extension.proof",
+        "ring.forced.embedded"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.forced.extension",
-          "ring.forced.embedding",
-          "ring.forced.embedded",
+          "ring.fractions.smallest.proof",
+          "ring.forced.embedding.proof",
           "ring.forced.extension.proof"
+        ],
+        "note": "The quotient formula and zero test are retained. The extension proof uses addition in place of subtraction and proves independence. Uniqueness and the least-subfield argument complete the description."
+      },
+      "note": "Use H for lambda, j for kappa and D for R. Allow an arbitrary embedding f in place of an inclusion and prove minimality in the given ambient field.",
+      "print": {
+        "fault": "incomplete",
+        "note": "Page 109 omits independence of the chosen representative for the division map. A stray preposition after the injectivity argument makes the image sound like a copy of itself. The image is a copy of the fraction field.",
+        "corrected": [
+          "ring.forced.extension.proof",
+          "ring.fractions.smallest"
         ]
       }
     },
@@ -1755,8 +1789,11 @@
       "about": "The rational numbers as the field of fractions of the integers",
       "status": "exact",
       "atoms": [
-        "ring.forced.rationals"
-      ]
+        "ring.forced.rationals",
+        "ring.fractions.integers",
+        "ring.fractions.integers.proof"
+      ],
+      "note": "Extend the usual inclusion by the quotient formula."
     },
     {
       "ticket": 453,
@@ -1767,12 +1804,14 @@
         110
       ],
       "about": "Rational functions as the field of fractions of the polynomials over a field",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "fld.indets.variables",
-        "fld.choices.fractions"
+        "fld.choices.fractions",
+        "ring.fractions.polynomials",
+        "ring.fractions.polynomials.proof"
       ],
-      "gap": "Used for particular fields as a known object, not stated as an identification."
+      "note": "Use k and X for F and x. The rational functions are formal."
     },
     {
       "ticket": 453,
@@ -1783,9 +1822,12 @@
         110
       ],
       "about": "The Gaussian rationals as the field of fractions of the Gaussian integers",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The Gaussian rationals as the field of fractions of the Gaussian integers"
+      "status": "exact",
+      "atoms": [
+        "ring.fractions.gaussian",
+        "ring.fractions.gaussian.proof"
+      ],
+      "note": "The two rational coordinates are obtained by multiplying by the conjugate. Clearing both denominators gives the converse."
     },
     {
       "ticket": 439,

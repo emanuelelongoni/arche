@@ -1,0 +1,56 @@
+id: ring.fractions.polynomials.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Polynomial quotients are formal expressions
+gist: Polynomial cross products decide equality in the rational function field, even over a finite field.
+body: |-
+  *The idea*
+
+  The two constructions have identical names, equality tests and arithmetic. What needs checking is that we may form fractions of polynomials at all. That depends on a product of two nonzero polynomials remaining nonzero, even when testing values at all points of the field could not tell it apart from zero.
+
+  *The argument*
+
+  *Step 1.* The polynomial ring $k[X]$ is a domain. A field has no zero divisors, since multiplying a zero product by the inverse of a nonzero factor forces the other factor to vanish. Thus [[ring.content.domain]] applies. In particular, two nonzero leading coefficients still have nonzero product.
+
+  *Step 2.* The two fields agree by definition. By [[ring.fractions.field]] the fraction field uses precisely the pairs and the cross-product test defining $k(X)$, with the same operations. The identity on classes therefore gives the asserted isomorphism and fixes each $p/1$. Here $q\ne0$ tests coefficients. For instance $X^2+X$ over $\mathbb F_2$ has leading coefficient $1$ but takes the values $0$ and $1+1=0$ at the two points. Hence $1/(X^2+X)$ is a legitimate formal fraction although it has no value at either point. $\blacksquare$
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.domain
+  capability: apply
+  reason: Ensure the product of nonzero polynomial denominators stays nonzero.
+- atom: ring.fractions.field
+  capability: apply
+  reason: Read off the names, equivalence and arithmetic of fractions for this polynomial domain.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: include
+  title: Check the domain condition
+  output: The polynomial ring $k[X]$ is a domain.
+- id: onto
+  title: Compare the two definitions
+  output: The two fields agree by definition.
+  after:
+  - include
+hypotheses:
+- hypothesis: The coefficients lie in a field.
+  used_in:
+  - include
+- hypothesis: The variable is formal and denominators are nonzero polynomials.
+  used_in:
+  - include
+  - onto
+lean:
+  path: lean/Arche/Lessons/Rings/FractionImages.lean
+  declaration: Arche.Rings.FractionImages.polynomials
+  scope: Mathlib wraps the polynomial fraction ring as RatFunc. The instance for polynomial domains
+    supplies the domain condition. RatFunc.algebraMap_injective, RatFunc.induction_on' and mk_eq_div
+    give the inclusion and presentation needed by full to transport between fraction models.
+proves: ring.fractions.polynomials

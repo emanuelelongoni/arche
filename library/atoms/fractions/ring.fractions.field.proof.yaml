@@ -1,0 +1,126 @@
+id: ring.fractions.field.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Field laws by cross multiplication
+gist: Each change of fraction names preserves both operations, and a nonzero class can exchange its two entries.
+body: |-
+  *The idea*
+
+  In an expression like $a/b+c/d$, a new name for $a/b$ changes both the numerator and denominator of the proposed sum. Cross multiplication puts the original and new entries side by side, so that the equality of the old and new names can be used without dividing in $D$. Once the operations are independent of names, common denominators reduce the ring laws to identities in $D$.
+
+  *The argument*
+
+  *Step 1.* Both operations give well-defined classes. Every product of allowed denominators is nonzero by [[ring.forced.domain]]. Write $a/b=a'/b'$ and $c/d=c'/d'$. By [[ring.forced.pairs]], $ab'=ba'$ and $cd'=dc'$. To compare the sums, multiply each numerator by the opposite denominator. Regrouping gives
+  $$(ad+bc)b'd'=(ab')dd'+bb'(cd')=(ba')dd'+bb'(dc')=bd(a'd'+b'c').$$
+  For the products, the same two substitutions give
+  $$(ac)b'd'=(ab')(cd')=(ba')(dc')=bd(a'c').$$
+  Thus neither result changes when either or both names change.
+
+  *Step 2.* The classes $0/1$ and $1/1$ are distinct identities for addition and multiplication respectively. The denominator $1$ is allowed because $1\ne0$. For $x=a/b$, the formulas give
+  $$0/1+x=x=x+0/1,\qquad (1/1)x=x=x(1/1).$$
+  The equality test in [[ring.forced.pairs]] says $a/b=0/1$ exactly when $a\cdot1=b\cdot0$, or $a=0$. In particular $1/1$ is not zero.
+
+  *Step 3.* Addition and multiplication are commutative and associative. Interchanging $a/b$ and $c/d$ replaces $bd$ by $db$, $ad+bc$ by $cb+da$, and $ac$ by $ca$. Commutativity in $D$ leaves all three unchanged. For $x=a/b$, $y=c/d$, $z=e/f$, both ways of grouping a sum have denominator $bdf$. Their numerators agree since
+  $$(ad+bc)f+(bd)e=adf+bcf+bde=a(df)+b(cf+de).$$
+  Thus $(x+y)+z=x+(y+z)$. Both products $(xy)z$ and $x(yz)$ give $(ace)/(bdf)$ by associativity in $D$.
+
+  *Step 4.* Multiplication distributes over addition on both sides. For the same three names, $xy+xz$ uses $b$ twice, while $x(y+z)$ uses it only once. The repeated factor cancels by [[ring.fractions.scale]], since $b\ne0$:
+  $$xy+xz=\frac{acbf+bdae}{b^2df}=\frac{ba(cf+de)}{b(bdf)}=\frac{a(cf+de)}{bdf}=x(y+z).$$
+  Commutativity of multiplication gives the other distributive law.
+
+  *Step 5.* Every class has a negative and every nonzero class has a reciprocal. For the negative, $ab+b(-a)=0$ gives
+  $$a/b+(-a)/b=0/b^2=0/1.$$
+  For a nonzero class the zero test gives $a\ne0$, so $b/a$ is allowed and
+  $$(a/b)(b/a)=ab/(ba)=1/1.$$
+  The last equality follows from [[ring.forced.pairs]]. These inverses do not depend on the name. Indeed, $ab'=ba'$ gives $(-a)b'=b(-a')$ and $ba'=ab'$, the two required cross products. Together with commutativity, associativity, the distinct identities and distributivity, this proves every field axiom in [[ring.witt.field]]. $\blacksquare$
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.pairs
+  capability: apply
+  reason: Turn equality of the two proposed outputs and the zero test into equations in the domain.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Keep every common denominator nonzero.
+- atom: ring.fractions.scale
+  capability: apply
+  reason: Remove the extra copy of the first denominator in the distributive law.
+- atom: ring.witt.field
+  capability: apply
+  reason: Conclude the field property from the commutative ring laws and the two inverse calculations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: names
+  title: Two changes of name
+  output: Both operations give well-defined classes.
+- id: constants
+  title: Zero and identity
+  output: The classes $0/1$ and $1/1$ are distinct identities for addition and multiplication respectively.
+  after:
+  - names
+- id: symmetric
+  title: Commutativity and associativity
+  output: Addition and multiplication are commutative and associative.
+  after:
+  - names
+- id: distribute
+  title: The extra denominator
+  output: Multiplication distributes over addition on both sides.
+  after:
+  - names
+  - symmetric
+- id: inverse
+  title: Negatives and reciprocals
+  output: Every class has a negative and every nonzero class has a reciprocal.
+  after:
+  - names
+  - constants
+  - symmetric
+  - distribute
+hypotheses:
+- hypothesis: $D$ is a commutative ring.
+  used_in:
+  - names
+  - constants
+  - symmetric
+  - distribute
+  - inverse
+- hypothesis: $1\ne0$ in $D$.
+  used_in:
+  - constants
+- hypothesis: Nonzero factors have nonzero product.
+  used_in:
+  - names
+  - symmetric
+  - distribute
+  - inverse
+- hypothesis: Every denominator is nonzero.
+  used_in:
+  - names
+  - constants
+  - symmetric
+  - distribute
+  - inverse
+lean:
+  path: lean/Arche/Lessons/Rings/FractionConstruction.lean
+  declaration: Arche.Rings.FractionConstruction.field
+  scope: The quotient uses fraction_pairs. compatible checks both operations, plusComm checks addition, flip
+    checks the reciprocal and field supplies Field.ofMinimalAxioms with explicit computations using eq, sum,
+    prod, vanishes and reciprocal. Distributivity compares cross products with ring, where the prose cancels a repeated denominator by scale.
+proves: ring.fractions.field
+techniques:
+- atom: tech.check-well-definedness
+  span:
+  - names
+  citation: Compare both outputs after changing both pairs.
+- atom: tech.check-well-definedness
+  span:
+  - inverse
+  citation: Use the same equality for negation and interchange of entries.

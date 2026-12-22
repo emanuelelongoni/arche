@@ -1,0 +1,22 @@
+id: ring.fractions.inclusion
+kind: statement
+cluster: fractions
+status: draft
+title: The denominator-$1$ embedding
+gist: An integral domain occurs as a subring of its field of fractions through the classes with denominator
+  $1$.
+body: |-
+  Let $D$ be an integral domain. The map
+  $$j:D\longrightarrow\operatorname{Frac}(D),\qquad j(a)=a/1$$
+  is an injective unital ring homomorphism. Every class $a/b$ equals $j(a)/j(b)$ in that field.
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.fractions.field
+  capability: read
+  reason: Use the field with the specified pair operations.
+- atom: ring.forced.map
+  capability: read
+  reason: Read the operation and identity requirements for the embedding.

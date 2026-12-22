@@ -407,3 +407,5 @@ import Arche.Lessons.Rings.CommonGCD
 import Arche.Lessons.Rings.FactorChains
 import Arche.Lessons.Rings.SquareTower
 import Arche.Lessons.Rings.QuadraticNorm
+import Arche.Lessons.Rings.FractionConstruction
+import Arche.Lessons.Rings.FractionImages

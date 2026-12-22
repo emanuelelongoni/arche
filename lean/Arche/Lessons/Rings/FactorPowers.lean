@@ -414,7 +414,7 @@ theorem quadratic :
   · rw [Multiset.prod_cons,Multiset.prod_singleton]; decide
   · rw [Multiset.prod_cons,Multiset.prod_singleton]; decide
   · simpa using And.intro a b
-  · simpa using And.intro c d
+  · simpa using (show Irreducible u ∧ Irreducible v from ⟨c, d⟩)
   · intro h
     have mem : Associates.mk (3:Q) ∈ (Multiset.map Associates.mk (u ::ₘ {v} : Multiset Q)) := by
       rw [← Associates.rel_associated_iff_map_eq_map.mp h]

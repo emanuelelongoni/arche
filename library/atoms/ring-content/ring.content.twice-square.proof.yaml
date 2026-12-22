@@ -1,0 +1,64 @@
+id: ring.content.twice-square.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: A scalar factor and no rational root
+gist: A proper integer scalar factor disappears in the larger field, where strict positivity excludes linear
+  factors.
+body: |-
+  *The idea*
+
+  After $2$ becomes invertible the remaining issue is a possible split into two lines. A rational line has a rational root. The quadratic takes only positive values, so no such line divides it.
+
+  *The argument*
+
+  *Step 1.* The quadratic is reducible over the integers. Distribute to get $2(2X^2+1)=4X^2+2$. Neither $2$ nor the positive-degree factor is a unit by [[ring.content.units]]. This gives a proper split of a nonzero nonunit [[ring.content.criteria]].
+
+  *Step 2.* The quadratic is irreducible over the rationals. Now $2$ has inverse $1/2$ [[ring.forced.rationals]]. A proper split would be degreewise by [[ring.content.field-degree]], hence into two lines by degree addition [[ring.content.polynomials]]. A linear factor $aX+b$ gives the rational root $-b/a$. But
+  $$4t^2+2\ge2>0\quad(t\in\mathbb Q),$$
+  so there is no such factor. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Test nonunits in the displayed integer split.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Read that split as reducibility.
+- atom: ring.forced.rationals
+  capability: apply
+  reason: Use a rational inverse for the scalar.
+- atom: ring.content.field-degree
+  capability: apply
+  reason: Reduce ordinary reducibility to the degree test.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Force the two smaller degrees to be $1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the integer split
+  output: The quadratic is reducible over the integers.
+- id: s2
+  title: Exclude a rational split
+  output: The quadratic is irreducible over the rationals.
+hypotheses:
+- hypothesis: The displayed polynomial is taken over the integers.
+  used_in:
+  - s1
+- hypothesis: Its image is taken over the rationals.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/TransferExamples.lean
+  declaration: Arche.TransferExamples.quadratic
+  scope: Check the split and its nonunits, rational unit, positivity and irreducibility via Mathlib’s small-degree
+    root criterion.
+proves: ring.content.twice-square

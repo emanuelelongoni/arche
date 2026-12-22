@@ -36,7 +36,7 @@
     },
     {
       "id": "ring.content.gauss",
-      "gist": "The product of two primitive integer polynomials is primitive."
+      "gist": "Two integer polynomials of positive content $1$ have product of positive content $1$."
     },
     {
       "id": "ring.content.gauss-ufd",
@@ -44,11 +44,11 @@
     },
     {
       "id": "x.ring.content.line",
-      "gist": "Test 6X + 9 for being a unit, irreducible and prime in ℤ[X] and ℚ[X]. Explain why checking one proposed split might leave work to do. Find its content over ℤ. Divide it out and repeat the tests on the primitive part in both rings. Can you infer irreducibility over ℤ from irreducibility over ℚ for all nonconstant integer polynomials?"
+      "gist": "Compare the unit, irreducible and prime tests for $6X+9$ and its primitive part over the integers and rationals."
     },
     {
       "id": "ring.content.naive",
-      "gist": "Every nonconstant integer polynomial that is irreducible over ℚ is irreducible over ℤ."
+      "gist": "Irreducibility over $\\mathbb Q$ need not imply irreducibility over $\\mathbb Z$."
     },
     {
       "id": "ring.content.extract",
@@ -56,22 +56,42 @@
     },
     {
       "id": "ring.content.linear",
-      "gist": "Every degree one polynomial in ℚ[X] is irreducible."
+      "gist": "A rational polynomial of degree $1$ admits only factorisations with a unit factor."
     },
     {
       "id": "x.ring.content.product",
       "gist": "In ℤ[X] predict the content of (6X + 9)(6X + 4). Justify the exact answer without expanding, identifying where Gauss’s lemma applies. Then expand and take the gcd of the three coefficients."
+    },
+    {
+      "id": "ring.content.degreewise",
+      "gist": "A nonconstant polynomial is degreewise irreducible if it has no factorisation into two polynomials of strictly smaller degree."
+    },
+    {
+      "id": "ring.content.multiply",
+      "gist": "The contents of a product are exactly the products of contents, including when a factor is zero."
+    },
+    {
+      "id": "ring.content.shift",
+      "gist": "A factorisation of a nonzero base polynomial over the fraction field can be moved to the base without changing either degree."
+    },
+    {
+      "id": "ring.content.criterion",
+      "gist": "A nonconstant base polynomial is irreducible precisely when it is primitive and stays irreducible over the fraction field."
+    },
+    {
+      "id": "ring.content.prime-polynomial",
+      "gist": "Every irreducible polynomial over a unique factorisation domain divides a factor of any product it divides."
     }
   ],
   "inventory": {
-    "definition": 3,
-    "statement": 9,
     "explanation": 7,
-    "proof": 4,
-    "problem": 2,
-    "refuted-claim": 1,
-    "witness": 1,
-    "solution": 2
+    "proof": 20,
+    "refuted-claim": 3,
+    "statement": 23,
+    "definition": 5,
+    "solution": 3,
+    "witness": 3,
+    "problem": 3
   },
   "blueprint": "library/evidence/content.md"
 }

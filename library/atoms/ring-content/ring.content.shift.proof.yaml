@@ -1,0 +1,82 @@
+id: ring.content.shift.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Sending the scalar to the other factor
+gist: Dividing the first factor by a content leaves a primitive divisor, forcing the rescaled second factor
+  into the base.
+body: |-
+  *The idea*
+
+  Clearing denominators separately could change the product. A scalar taken out of the first factor can instead be transferred to the second. The primitive divisor criterion then guarantees that this single adjustment suffices for both.
+
+  *The argument*
+
+  *Step 1.* The first factor has the form $g=ap$ with $p$ primitive over $R$ and $a\ne0$. The nonzero product ensures both factors are nonzero. Apply the quoted primitive-part theorem to the chosen $a\in c(g)$. This gives the required $p$, and $g\ne0$ excludes $a=0$.
+
+  *Step 2.* The second factor becomes a polynomial over the base. Regroup in $K[X]$ to get
+  $$f=(ap)h=p(ah).$$
+  The divisor $p$ is primitive, so [[ring.content.descend]] gives $q=ah\in R[X]$. Since the coefficient embedding is injective [[ring.forced.arithmetic]], $f=pq$ already over $R$.
+
+  *Step 3.* Both degrees are preserved. Multiplying by the nonzero constant $a$ adds degree zero by [[ring.content.polynomials]]. The coefficient embedding preserves each nonzero leading coefficient, so $\deg p=\deg(ap)=\deg g$ and $\deg q=\deg(ah)=\deg h$. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.descend
+  capability: apply
+  reason: Descend the factor obtained after moving the chosen scalar.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Reflect the polynomial equality coefficientwise.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Keep both degrees fixed under nonzero scalar multiplication.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Remove a content
+  output: The first factor has the form $g=ap$ with $p$ primitive over $R$ and $a\ne0$.
+- id: s2
+  title: Move the scalar
+  output: The second factor becomes a polynomial over the base.
+  after:
+  - s1
+- id: s3
+  title: Compare leading terms
+  output: Both degrees are preserved.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The coefficient ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The product is nonzero.
+  used_in:
+  - s1
+- hypothesis: The dividend belongs to the base polynomial ring.
+  used_in:
+  - s2
+- hypothesis: The first scalar is a content of the first factor.
+  used_in:
+  - s1
+- hypothesis: The field factorisation holds.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.shift
+  scope: Explicit ContentData input from the preceding fraction-content results. For every representative extract
+    the primitive part, descend the second factor and prove both degree equations after the injective map.
+proves: ring.content.shift
+annotations:
+  quoted:
+  - 'Extraction from ring.content.primitive-part in #464.'

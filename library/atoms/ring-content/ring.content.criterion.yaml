@@ -1,0 +1,31 @@
+id: ring.content.criterion
+kind: statement
+cluster: ring-content
+status: draft
+title: The primitive irreducibility criterion
+gist: A nonconstant base polynomial is irreducible precisely when it is primitive and stays irreducible over
+  the fraction field.
+body: Let $R$ be a unique factorisation domain [[ring.content.unique]] and $K$ its fraction field [[ring.forced.arithmetic]].
+  For a nonconstant $f\in R[X]$, irreducibility [[ring.content.criteria]] over $R$ is equivalent to the conjunction
+  of primitivity [[ring.content.gauss-ufd]] over $R$ and irreducibility of its image [[ring.content.maps]]
+  over $K$.
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Require the hypotheses of the fraction-field degreewise comparison.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Fix the extension where all nonzero constants become units.
+- atom: ring.content.criteria
+  capability: read
+  reason: Use the ordinary nonunit condition on both sides.
+- atom: ring.content.gauss-ufd
+  capability: read
+  reason: Impose the coefficient gcd condition on the base polynomial.
+- atom: ring.content.maps
+  capability: read
+  reason: Compare the image of the given polynomial.

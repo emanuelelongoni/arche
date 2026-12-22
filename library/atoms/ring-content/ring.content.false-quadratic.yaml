@@ -1,0 +1,23 @@
+id: ring.content.false-quadratic
+kind: refuted-claim
+cluster: ring-content
+status: draft
+title: Does replacing the constant by a linear term preserve this example?
+gist: The claim that $4X^2+2X$ equals $2(2X^2+1)$ and is irreducible over the rationals is false.
+body: The claim is that $4X^2+2X=2(2X^2+1)$ in $\mathbb Z[X]$ and $4X^2+2X$ is irreducible [[ring.content.criteria]]
+  over the rationals [[ring.forced.rationals]].
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Require irreducibility of the polynomial with zero constant term.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Test the proposed polynomial over the rational field.
+relations:
+- target: ring.content.twice-square
+  reason: Changing the term $2X$ to $2$ gives the actual integer-only split.
+  relation: illuminates

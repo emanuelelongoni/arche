@@ -1,0 +1,50 @@
+id: ring.content.false-quadratic.witness
+kind: witness
+cluster: ring-content
+status: draft
+title: Checking the constant term first
+gist: The proposed factors have constant product two, but the polynomial has a factor $X$.
+body: |-
+  *The idea*
+
+  The missing constant is decisive twice. It prevents the proposed equality, and it makes both terms divisible by the variable.
+
+  *The argument*
+
+  *Step 1.* The two integer polynomials differ. Their constant coefficients are $0$ and $2\cdot1=2$. Thus they already give different values at zero by the quoted substitution rule for integer polynomials.
+
+  *Step 2.* There is a proper split over the rationals. The actual expansion is
+  $$4X^2+2X=(2X)(2X+1).$$
+  Both factors have degree $1$, so both are nonunits by [[ring.content.units]]. Their nonzero product is reducible [[ring.content.criteria]]. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude both linear factors from the units.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Use the actual product to disprove irreducibility.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Evaluate at zero
+  output: The two integer polynomials differ.
+- id: s2
+  title: Factor the polynomial
+  output: There is a proper split over the rationals.
+lean:
+  path: lean/Arche/Lessons/Rings/TransferExamples.lean
+  declaration: Arche.TransferExamples.printed
+  scope: Test the integer mismatch at zero, multiply the two rational lines and prove both are nonunits, excluding
+    irreducibility.
+refutes: ring.content.false-quadratic
+annotations:
+  quoted:
+  - 'Evaluation is ring.poly.function from #463.'

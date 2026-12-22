@@ -1,0 +1,38 @@
+id: ring.content.shift
+kind: statement
+cluster: ring-content
+status: draft
+title: Shifting content between factors
+gist: A factorisation of a nonzero base polynomial over the fraction field can be moved to the base without
+  changing either degree.
+body: |-
+  Let $R$ be a unique factorisation domain [[ring.content.unique]] and $K$ its fraction field [[ring.forced.arithmetic]]. Suppose $0\ne f\in R[X]$ and $f=gh$ over $K$ [[ring.content.over]]. For any content $a\in c(g)$ relative to $R$ [[ring.content.multiply]], there are $p,q\in R[X]$ with $p$ primitive [[ring.content.gauss-ufd]] and
+  $$f=pq,\qquad g=ap,\qquad q=ah,\qquad \deg p=\deg g,\quad \deg q=\deg h.$$
+  Degrees are as in [[ring.content.polynomials]].
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Extract a primitive factor over the base.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Allow both original factors to have denominators.
+- atom: ring.content.over
+  capability: read
+  reason: Read the equality in the larger polynomial ring.
+- atom: ring.content.multiply
+  capability: read
+  reason: Use the same relative content class for the first factor.
+- atom: ring.content.gauss-ufd
+  capability: read
+  reason: Specify the primitivity required of the new first factor.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Compare the degrees before and after rescaling.
+relations:
+- target: ring.content.shift-example
+  reason: The half in the first factor cancels the second factor’s common two.
+  relation: illuminates

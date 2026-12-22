@@ -1,0 +1,30 @@
+id: ring.content.prime-constant
+kind: statement
+cluster: ring-content
+status: draft
+title: Prime constants become units
+gist: A prime of the base gives an irreducible constant polynomial that becomes a unit over the fraction field.
+body: Let $R$ be an integral domain [[ring.forced.domain]], $K$ its field of fractions [[ring.forced.arithmetic]]
+  and $r\in R$ prime [[ring.content.criteria]]. The constant $r$ is irreducible in $R[X]$. Its image [[ring.content.maps]]
+  in $K[X]$ is a unit and is therefore not irreducible.
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Embed the coefficient domain into a field.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Allow the nonzero prime to be inverted.
+- atom: ring.content.criteria
+  capability: read
+  reason: Require a prime element of the coefficient ring.
+- atom: ring.content.maps
+  capability: read
+  reason: Transport the constant via the polynomial map.
+relations:
+- target: ring.content.criterion
+  reason: The nonconstant hypothesis excludes the case of a base prime becoming a unit.
+  relation: illuminates

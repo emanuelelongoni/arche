@@ -1,0 +1,88 @@
+id: ring.content.irreducibles.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Induction after removing the content
+gist: Removing scalar factors ensures that a reducible primitive part splits into two smaller degrees.
+body: |-
+  *The idea*
+
+  Induction on degree alone does not handle a factorisation such as $6X+9=3(2X+3)$, where the second factor has the original degree. Removing the entire content first prevents any further nonunit constant from intervening.
+
+  *The argument*
+
+  *Step 1.* Nonzero constant polynomials have the required factorisations. Use strong induction on the degree. A nonzero scalar has an irreducible list up to a unit by [[ring.content.unique]]. The list may be empty. Every listed element is prime by [[ring.content.ufd]], hence irreducible as a constant polynomial by [[ring.content.prime-constant]]. The unit remains a unit by [[ring.content.units]].
+
+  *Step 2.* For positive degree write $f=ap$ with $a\in R$ nonzero and $p$ primitive of the same degree. In the fraction field [[ring.forced.arithmetic]], choose a content of $f$. The quoted content existence, base membership and primitive-part results give $a\in R$ and $p\in R[X]$. Nonzero $f$ forces $a\ne0$, so additivity of degree [[ring.content.polynomials]] gives $\deg p=\deg f$.
+
+  *Step 3.* The primitive factor and then the original polynomial have irreducible lists. If $p$ is irreducible use the singleton list. Otherwise [[ring.content.primitive-degree]] gives $p=gh$ with both degrees smaller. The factors are nonzero and induction gives lists for both. Concatenating them and multiplying the outside units gives a list for $p$. Include the constant list for $a$ to obtain the asserted factorisation of $f$. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: apply
+  reason: Obtain factorisations of the scalar part, including the empty list for units.
+- atom: ring.content.ufd
+  capability: apply
+  reason: Make each base irreducible a prime.
+- atom: ring.content.prime-constant
+  capability: apply
+  reason: Lift the resulting base primes to irreducible constants.
+- atom: ring.content.units
+  capability: apply
+  reason: Carry the outside scalar unit into the polynomial ring.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: View an integral polynomial in the field for extraction.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Keep the degree unchanged after extracting a scalar.
+- atom: ring.content.primitive-degree
+  capability: apply
+  reason: Force a reducible primitive part to split into smaller degrees.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Handle constants
+  output: Nonzero constant polynomials have the required factorisations.
+- id: s2
+  title: Remove all constant factors
+  output: For positive degree write $f=ap$ with $a\in R$ nonzero and $p$ primitive of the same degree.
+- id: s3
+  title: Descend in degree
+  output: The primitive factor and then the original polynomial have irreducible lists.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The coefficient ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The polynomial is nonzero.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.factorization
+  scope: Explicit ContentData input from the preceding fraction-content results. Strong induction on natDegree,
+    constants by mapped base prime lists, then primitive extraction and concatenation with smaller lists.
+proves: ring.content.irreducibles
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  citation: Construct the list at each degree using only lists at smaller degrees.
+  span:
+  - s1
+  - s3
+annotations:
+  quoted:
+  - 'Existence, base membership and extraction cite ring.content.class, ring.content.membership and ring.content.primitive-part
+    from #464.'

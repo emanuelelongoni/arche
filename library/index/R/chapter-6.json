@@ -268,12 +268,13 @@
         150
       ],
       "about": "A factorisation is over a ring S when both factors have coefficients in S.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.content.over",
         "fld.choices.generator",
         "ring.content.naive"
       ],
-      "gap": "Define factorisation over an arbitrary coefficient ring S."
+      "note": "Write X for x and put the coefficient rings in a common ambient ring. The held field and integer examples illustrate the convention. The new definition states it generally."
     },
     {
       "ticket": 465,
@@ -284,20 +285,31 @@
         150
       ],
       "about": "A constant factor 2 makes a polynomial reducible over Z while it stays irreducible over Q.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.content.twice-square",
+        "ring.content.false-quadratic",
+        "ring.content.false-quadratic.witness",
         "ring.content.naive",
         "ring.reduction.content",
         "x.ring.content.line"
       ],
-      "gap": "Same point with another polynomial.",
       "print": {
-        "fault": "reported",
-        "note": "The displayed polynomial is 4x²+2x, which is not 2(2x²+1) and is 2x(2x+1), reducible over Q. It should be 4x²+2 = 2(2x²+1)."
+        "fault": "misprint",
+        "where": "claim",
+        "note": "The equality 4x²+2x=2(2x²+1) is false, already at 0. The left side is 2x(2x+1), reducible over the rationals. Read 4x²+2 to match the right side and the asserted contrast.",
+        "corrected": [
+          "ring.content.twice-square",
+          "ring.content.false-quadratic.witness"
+        ]
       },
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.content.twice-square.proof"
+        ]
+      },
+      "note": "Keep the right side 2(2X²+1), writing X for x. The witness tests the other reading separately."
     },
     {
       "ticket": 424,
@@ -577,8 +589,12 @@
         "ring.content.inheritance"
       ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.content.inheritance.proof"
+        ]
+      },
+      "note": "This is the announcement. The proof appears on physical page 159 for R.t6.14, with R for the base."
     },
     {
       "ticket": 464,
@@ -813,14 +829,16 @@
       "about": "Gauss's lemma: a product of primitive polynomials over a UFD is primitive.",
       "status": "exact",
       "atoms": [
-        "ring.content.gauss-ufd"
+        "ring.content.gauss-ufd",
+        "ring.content.gauss"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.content.gauss-ufd"
+          "ring.content.gauss-ufd.proof"
         ]
-      }
+      },
+      "note": "Same reduction modulo a prime. The held proof shows the product is nonzero before choosing a prime. Its π is the printed π_p. The integer statement is a specialization."
     },
     {
       "ticket": 465,
@@ -831,12 +849,17 @@
         157
       ],
       "about": "The content of a product is the product of the contents, over the field of fractions.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The content of a product is the product of the contents, over the field of fractions.",
+      "status": "exact",
+      "atoms": [
+        "ring.content.multiply"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.content.multiply.proof"
+        ]
+      },
+      "note": "Write a,b for c_f,c_g and f_0,g_0 for the two primed factors. A second inclusion exhibits the unit that changes a chosen representative. Handle both zero factors separately."
     },
     {
       "ticket": 465,
@@ -847,12 +870,17 @@
         157
       ],
       "about": "If f = gh with f and g over R and g primitive, then h is over R.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If f = gh with f and g over R and g primitive, then h is over R.",
+      "status": "exact",
+      "atoms": [
+        "ring.content.descend"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.content.descend.proof"
+        ]
+      },
+      "note": "Keep f,g,h. Instead of the equality R* c(h)=c(h), use 1 in c(g) to obtain the inclusion c(h) ⊆ c(f), which suffices."
     },
     {
       "ticket": 465,
@@ -863,18 +891,31 @@
         157
       ],
       "about": "A factorisation over the field of fractions becomes one over R with the same degrees when a content is moved across; so irreducible over R implies irreducible over F\\_R.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.content.shift",
+        "ring.content.shift-example",
+        "ring.content.criterion",
+        "ring.content.prime-constant",
         "ring.content.transfer"
       ],
-      "gap": "Only the consequence for irreducibility is held, over Z and without proof.",
       "print": {
-        "fault": "reported",
-        "note": "The last sentence needs f nonconstant: a prime p of R is irreducible in R[x] but a unit over F\\_R. The content shift needs f nonzero."
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "With f=0 and g=0, c_g=0 cannot be divided out and there is no nonzero primitive g_0 of degree −∞. Take f nonzero. The final irreducibility implication is false for a prime constant such as 2 over the integers, which becomes a unit over the rationals. Require f nonconstant there.",
+        "corrected": [
+          "ring.content.shift",
+          "ring.content.prime-constant",
+          "ring.content.criterion"
+        ]
       },
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.content.shift.proof"
+        ]
+      },
+      "note": "Write K for F_R, a for c_g, p for g_0, q for c_g h. Degrees are unchanged and irreducibility transfer is stated for positive degree."
     },
     {
       "ticket": 465,
@@ -885,13 +926,19 @@
         158
       ],
       "about": "x³−3x−1 is irreducible over Q, by comparing integer coefficients or by looking for an integer root.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "x³−3x−1 is irreducible over Q, by comparing integer coefficients or by looking for an integer root.",
+      "status": "exact",
+      "atoms": [
+        "ring.content.cubic-test"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The list of integers omits e, the constant term of the quadratic factor."
-      }
+        "fault": "misprint",
+        "where": "claim",
+        "note": "The list a,b,c,d misses e in (ax+b)(cx²+dx+e). All five coefficients must be integers. The solution uses the printed alternative via integer roots.",
+        "corrected": [
+          "ring.content.cubic-test.proof"
+        ]
+      },
+      "note": "Use the alternative integer root argument with n for the root α. The checks at 1 and −1 give −3 and 1. A rational root would be integral by monicity."
     },
     {
       "ticket": 465,
@@ -902,15 +949,19 @@
         158
       ],
       "about": "2x+4 is reducible over Z and irreducible over Q, so the converse of the last corollary fails.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.content.twice-line",
         "ring.content.naive",
         "ring.content.linear"
       ],
-      "gap": "Our witness is 6X+9.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.content.twice-line.proof"
+        ]
+      },
+      "note": "Write X for x. Both 2 and X+2 are nonunits over the integers and 2 is a unit over the rationals. A linear degree excludes every proper rational split."
     },
     {
       "ticket": 465,
@@ -921,15 +972,22 @@
         158
       ],
       "about": "Degreewise reducible: a nonconstant polynomial that is a product of two of smaller degree; over a field this is ordinary reducibility.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.content.degreewise",
+        "ring.content.field-degree",
         "ring.reduction.eisenstein"
       ],
-      "gap": "The condition is used in our Eisenstein atom but has no name and no comparison with irreducibility.",
       "print": {
-        "fault": "reported",
-        "note": "Defined only over a UFD, but used later over any ring and over any integral domain. Define it over an arbitrary ring."
-      }
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "The definition is introduced for a UFD but the later uses include arbitrary rings. Retain the degree inequalities for any ring with central variable and restrict the field equivalence to fields.",
+        "corrected": [
+          "ring.content.degreewise",
+          "ring.content.field-degree"
+        ]
+      },
+      "note": "Use f=gh for the printed h=fg. Keep both strict inequalities separately. In a domain positive factor degrees are equivalent to this condition. The field comparison is explicit."
     },
     {
       "ticket": 465,
@@ -940,12 +998,17 @@
         159
       ],
       "about": "A nonconstant polynomial over a UFD is irreducible over the field of fractions exactly when it is degreewise irreducible over R.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A nonconstant polynomial over a UFD is irreducible over the field of fractions exactly when it is degreewise irreducible over R.",
+      "status": "exact",
+      "atoms": [
+        "ring.content.fraction-degree"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.content.fraction-degree.proof"
+        ]
+      },
+      "note": "K replaces F_R. Coefficient inclusion carries both degree inequalities into K. Shifting contents returns them unchanged."
     },
     {
       "ticket": 465,
@@ -956,14 +1019,19 @@
         159
       ],
       "about": "A nonconstant polynomial is irreducible over R exactly when it is primitive and irreducible over the field of fractions.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.content.criterion",
+        "ring.content.primitive-degree",
         "ring.content.transfer"
       ],
-      "gap": "Held over Z only, and without proof.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.content.criterion.proof"
+        ]
+      },
+      "note": "Use K for F_R. Separate the primitive and degreewise conditions before substituting the fraction-field equivalence. The older integer comparison is a corollary."
     },
     {
       "ticket": 425,
@@ -989,11 +1057,17 @@
       "about": "A polynomial ring over a UFD is a UFD, proved by showing that irreducible polynomials are prime.",
       "status": "exact",
       "atoms": [
-        "ring.content.inheritance"
+        "ring.content.inheritance",
+        "ring.content.irreducibles",
+        "ring.content.prime-polynomial"
       ],
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.content.inheritance.proof"
+        ]
+      },
+      "note": "Write f=ap for f=αq in the induction. In the prime test write p for the irreducible, f,g for the product factors, and h for the quotient. The constant case tests all content representatives rather than fixing just one. In the positive degree case use f=ph, reversing factor order by commutativity."
     },
     {
       "ticket": 425,
@@ -2672,21 +2746,33 @@
         180
       ],
       "about": "Two equal fractions of polynomials in lowest terms over a UFD have associate numerators and associate denominators.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Two equal fractions of polynomials in lowest terms over a UFD have associate numerators and associate denominators.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.content.reduced-names",
+        "ring.content.false-lowest",
+        "ring.content.false-lowest.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Lowest terms is explained as no common nonconstant factor, which allows common constants. Over Z, 2x/2 = x/1 meets that condition but 2x and x are not associates. Require no common nonunit factor."
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "False under exclusion of common nonconstant factors alone. Over the integers 2X/2=X/1 satisfies that condition but neither pair of corresponding entries is associate. Require no common nonunit factor.",
+        "corrected": [
+          "x.ring.content.reduced-names",
+          "ring.content.false-lowest.witness"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           180,
           180
         ],
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "x.ring.content.reduced-names.solution"
+        ]
+      },
+      "note": "Keep f/g=p/q and fq=gp. Show both divisibilities for each pair, including the denominators that the answer leaves implicit. The test allows a zero numerator."
     },
     {
       "ticket": 469,

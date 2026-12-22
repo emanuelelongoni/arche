@@ -1,0 +1,63 @@
+id: ring.content.transfer.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Specialising the primitive criterion to integers
+gist: For a primitive integer polynomial the coefficient condition is already met.
+body: |-
+  *The idea*
+
+  Any split lost by passage to the rationals would have to involve a constant common divisor. The assumed primitive content has already excluded every such nonunit.
+
+  *The argument*
+
+  *Step 1.* The base and field are the integers and rationals. Use the quoted unique factorisation of integers [[ring.content.unique]] and their fraction field [[ring.forced.rationals]]. Positive content $1$ means every common divisor is a unit [[ring.content.gcd]].
+
+  *Step 2.* The two irreducibility tests are equivalent. The nonconstant polynomial meets the hypotheses of [[ring.content.criterion]]. Its primitive condition holds, so the equivalence reduces exactly to irreducibility over $\mathbb Z$ if and only if the rational image is irreducible. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Use the quoted unique factorisation of the integers for this specialisation.
+- atom: ring.forced.rationals
+  capability: apply
+  reason: Identify the required field of fractions.
+- atom: ring.content.gcd
+  capability: apply
+  reason: Convert positive content $1$ to the coefficient test.
+- atom: ring.content.criterion
+  capability: apply
+  reason: Specialise the full criterion and drop the satisfied conjunct.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Identify the base test
+  output: The base and field are the integers and rationals.
+- id: s2
+  title: Remove the satisfied condition
+  output: The two irreducibility tests are equivalent.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The given polynomial has integer coefficients.
+  used_in:
+  - s1
+- hypothesis: Its positive content is $1$.
+  used_in:
+  - s1
+- hypothesis: The polynomial is nonconstant.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.integer
+  scope: Explicit ContentData input from the preceding fraction-content results. Specialisation of criterion
+    at the integer embedding into the rational field.
+proves: ring.content.transfer

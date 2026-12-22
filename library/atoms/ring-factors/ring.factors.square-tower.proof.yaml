@@ -28,8 +28,11 @@ body: |-
 
   *Step 4.* Every nonunit divisor of the first variable splits into two nonunits. Use the next relation to write
   $$a=vx_N^k=x_{N+1}\bigl(vx_{N+1}^{2k-1}\bigr).$$
-  The first factor is a nonunit, and the second is a multiple of that nonunit since $2k-1\ge1$. A divisor of a unit would be a unit, so neither factor is invertible. By [[ring.content.criteria]] this rules out every irreducible divisor. Because $x_1$ is a nonzero nonunit, any irreducible factorisation would have a first factor. Hence no such factorisation exists. $\blacksquare$
+  The first factor is a nonunit, and the second is a multiple of that nonunit since $2k-1\ge1$. By [[ring.units.commutative]] a divisor of a unit would be a unit, so neither factor is invertible. By [[ring.content.criteria]] this rules out every irreducible divisor. Because $x_1$ is a nonzero nonunit, any irreducible factorisation would have a first factor. Hence no such factorisation exists. $\blacksquare$
 requires:
+- atom: ring.units.commutative
+  capability: apply
+  reason: Exclude invertibility of the second factor because it contains a nonunit.
 - atom: ring.forced.classeslaw
   capability: apply
   reason: Convert equality in the quotient to a finite ideal membership calculation.

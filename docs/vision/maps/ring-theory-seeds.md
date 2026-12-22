@@ -41,7 +41,7 @@ This is the question of the plan's inquiry "forcing". An ideal is what must vani
 The set of matrices with second row zero absorbs on one side only, and the cosets of a one-sided ideal add but do not multiply. The converse asks which multiplication laws can be recovered from the zero coset, so that the definition is seen to be forced.
 
 - Atoms: `ring.ideals.row`, `ring.split.two-sided.witness`, `ring.quotient.ring.proof`, `ring.quotient.false-left.witness`, `x.ring.maps.coset-test.solution`.
-- Group theory: Every additive subgroup is normal, so the quotient group is free and only products need the ideal. The congruences of an additive group are the comparison named in #648.
+- Group theory: Every additive subgroup is normal, so the cosets already form an additive group. For multiplication to be well defined, the subgroup must absorb products on both sides. The congruences of an additive group are the comparison named in #648.
 - Sources: #647 (1), #648 (1), #661 (2).
 - Plan: kill.
 
@@ -97,9 +97,9 @@ Direct enlargement uses parity and subtraction. A quotient approach would identi
 - Sources: #662 (4).
 - Plan: kill.
 
-#### 1.8 Why are the residue rings of the Gaussian integers finite?
+#### 1.8 Why is the quotient of the Gaussian integers by a nonzero ideal finite?
 
-Bounded representatives suffice, without a canonical one for each class.
+Bounded representatives suffice, without a canonical one for each class. The bound comes from the norm of a nonzero generator, and modulo the zero ideal the quotient is infinite.
 
 - Atoms: `x.ring.quadratic.gaussian-quotient.solution`, `ring.forced.classeslaw`.
 - Group theory: The argument uses the equality test for cosets of an additive subgroup.
@@ -1381,7 +1381,7 @@ A binomial can have a prime coefficient in a domain or a prime exponent over a f
 
 #### 10.4 Can a change of variable rescue a test?
 
-A shift changes every lower coefficient, while reversal exchanges the two ends. A direct proof for the quartic avoids the automorphism.
+A shift keeps the leading term and can change the lower coefficients, while reversal exchanges the two ends. A direct proof for the quartic avoids the automorphism.
 
 - Atoms: `ring.reduction.prime-sum`, `ring.characteristic.middle`, `ring.witt.prime`, `fld.cube.cyclotomic`, `ring.reduction.shift`, `ring.reduction.wrong-shift.witness`, `x.ring.reduction.binary-quartic.solution`, `x.ring.reduction.backward`, `ring.reduction.false-backward-integer`.
 - Group theory: The multiplicative order of a root of unity describes the cyclotomic case.
@@ -1985,6 +1985,8 @@ Two remarks go with this list.
 - The plan observes that the equation $1=a+b$, with $a$ and $b$ in two given ideals, returns in all four of its inquiries and may deserve a technique atom. No pull request lists it as a candidate. For moduli and orders it is `tech.bezout-idempotents`.
 
 ## Counts
+
+The collection covers the pull requests through #712. The closing notes of #720 and #722 came later and are not in it. After those two had merged, only the names of the atoms were checked again.
 
 | What | Number |
 |---|---|

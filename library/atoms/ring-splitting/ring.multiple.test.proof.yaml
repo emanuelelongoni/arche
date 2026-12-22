@@ -1,0 +1,63 @@
+id: ring.multiple.test.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Reading the residual factor at a root
+gist: Removing $X-a$ leaves a polynomial whose value at $a$ is $f'(a)$.
+body: |-
+  *The idea*
+
+  Dividing once leaves a direct test for a second copy of the factor. The product rule retrieves exactly the value needed for that test without doing the division.
+
+  *The argument*
+
+  *Step 1.* For $f=(X-a)u$ the root $a$ is simple exactly when $u(a)\ne0$. Such a factorization exists over the extension by [[geo.vanish.factor]] because $f(a)=0$. Since $f\ne0$, the root has multiplicity one [[ring.multiple.simple]] exactly when $u(a)\ne0$.
+
+  *Step 2.* The value of $f'$ at $a$ is $u(a)$. The product rule and compatibility with extension [[ring.multiple.product]] give
+  $$f'=u+(X-a)u',\qquad f'(a)=u(a).$$
+  Thus the derivative is nonzero there precisely for a simple root. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 46
+  last: 46
+references: []
+requires:
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Remove a linear factor in the field containing the root.
+- atom: ring.multiple.simple
+  capability: read
+  reason: Test simplicity on the remaining factor.
+- atom: ring.multiple.product
+  capability: apply
+  reason: Eliminate the term still containing the original factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Remove one factor
+  output: For $f=(X-a)u$ the root $a$ is simple exactly when $u(a)\ne0$.
+  after: []
+- id: s2
+  title: Evaluate the derivative
+  output: The value of $f'$ at $a$ is $u(a)$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/DerivativeTest.lean
+  declaration: Arche.Multiple.simpleIn
+  scope: Uses simple after extending coefficients. Factors once, evaluates the product rule and uses rootMultiplicity_mul
+    and rootMultiplicity_pos.
+proves: ring.multiple.test
+hypotheses:
+- hypothesis: Nonzero polynomial over a field
+  used_in:
+  - s1
+- hypothesis: Root in the extension
+  used_in:
+  - s1
+  - s2

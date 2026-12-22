@@ -1,0 +1,21 @@
+id: ring.multiple.field-size
+kind: statement
+cluster: ring-splitting
+status: draft
+title: The cardinality of a finite field
+gist: Every finite field has prime characteristic $p$ and size $p^n$ for some positive integer $n$.
+body: Let $F$ be a finite field [[ring.witt.field]]. There are a prime $p$ and an integer $n\ge1$ such
+  that $F$ has characteristic $p$ [[ring.characteristic]] and $|F|=p^n$.
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 22
+  last: 22
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Include a nonzero identity and the field operations in the counting hypothesis.
+- atom: ring.characteristic
+  capability: read
+  reason: Identify the prime that measures the additive order of the identity.

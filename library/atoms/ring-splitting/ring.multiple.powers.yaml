@@ -1,0 +1,21 @@
+id: ring.multiple.powers
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Taking a $p$th root in a finite field
+gist: In a finite field of characteristic $p$ every element is a $p$th power.
+body: Let $F$ be a field [[ring.witt.field]] of prime characteristic $p$ [[ring.characteristic]]. Suppose
+  $F$ is finite of size $p^n$ with $n\ge1$. For every $x\in F$, $y=x^{p^{n-1}}$ satisfies $y^p=x$.
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 32
+  last: 32
+references: []
+requires:
+- atom: ring.characteristic
+  capability: read
+  reason: Use the characteristic as the exponent in the power map.
+- atom: ring.witt.field
+  capability: read
+  reason: Seek the power preimage in the finite field itself.

@@ -1,0 +1,71 @@
+id: ring.multiple.order.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Pulling back a simple root
+gist: The factor $X-a^{p^d}$ becomes $(X-a)^{p^d}$ after substitution and the remaining factor stays nonzero
+  at $a$.
+body: |-
+  *The idea*
+
+  The key is to separate the factor that vanishes from all the others before making the substitution. Additivity of a prime power controls the first factor, while evaluation rules out any extra copy in the rest.
+
+  *The argument*
+
+  *Step 1.* For $q=p^d$ and a root $a$ of $f$, the element $b=a^q$ is a simple root of $g$. Then $g(b)=f(a)=0$. Maximality makes $g$ separable by [[ring.multiple.largest]], so [[ring.multiple.simple]] gives $$g(X)=(X-b)u(X),\qquad u(b)\ne0.$$
+
+  *Step 2.* The multiplicity is $q$. The extension still has characteristic $p$ since the field inclusion preserves $1$ and is injective. By [[ring.characteristic.prime-power]],
+  $$f(X)=(X^q-a^q)u(X^q)=(X-a)^q u(X^q).$$
+  At $a$ the residual factor takes the nonzero value $u(b)$. Thus exactly $q$ copies occur. The argument applies to every root in the extension. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 29
+  last: 29
+references: []
+requires:
+- atom: ring.multiple.largest
+  capability: apply
+  reason: Ensure the root before substitution occurs once.
+- atom: ring.multiple.simple
+  capability: apply
+  reason: Keep a residual factor nonzero at the root.
+- atom: ring.characteristic.prime-power
+  capability: apply
+  reason: Turn the difference of powers into one powered factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A simple root of the shorter polynomial
+  output: For $q=p^d$ and a root $a$ of $f$, the element $b=a^q$ is a simple root of $g$.
+  after: []
+- id: s2
+  title: Exact exponent
+  output: The multiplicity is $q$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/InseparableShape.lean
+  declaration: Arche.Multiple.exactOrder
+  scope: In any extension use maximal, simpleEverywhere and rootMultiplicity_expand_pow. The latter factors
+    out the exact root power and checks the residual value after substitution.
+proves: ring.multiple.order
+hypotheses:
+- hypothesis: Irreducible polynomial over the base field
+  used_in:
+  - s1
+- hypothesis: Largest substitution exponent
+  used_in:
+  - s1
+- hypothesis: Root in an extension
+  used_in:
+  - s1
+  - s2
+- hypothesis: Prime characteristic
+  used_in:
+  - s1
+  - s2

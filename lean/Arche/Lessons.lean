@@ -451,3 +451,6 @@ import Arche.Lessons.Rings.SplittingFamilies
 import Arche.Lessons.Rings.CubicFields
 import Arche.Lessons.Rings.QuarticFields
 import Arche.Lessons.Rings.BinaryCubic
+import Arche.Lessons.Rings.DerivativeTest
+import Arche.Lessons.Rings.InseparableShape
+import Arche.Lessons.Rings.SimpleRoots

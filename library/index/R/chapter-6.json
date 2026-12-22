@@ -2231,15 +2231,19 @@
         169
       ],
       "about": "Multiplicity of a root; simple and multiple roots.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "fld.unity.separable-iff",
-        "fld.choices.splitting"
+        "fld.choices.splitting",
+        "ring.multiple.simple"
       ],
-      "gap": "A multiple root is described for X^n−1; the multiplicity of a root is not defined.",
       "print": {
-        "fault": "reported",
-        "note": "The polynomial must be nonzero, or no largest power exists."
+        "fault": "edge-case",
+        "where": "claim",
+        "corrected": [
+          "ring.multiple.simple"
+        ],
+        "note": "Require f ≠ 0. For f = 0 every power of X−a divides f, so there is no largest exponent."
       }
     },
     {
@@ -2253,8 +2257,12 @@
       "about": "An irreducible polynomial is separable if it has no multiple root in any extension.",
       "status": "exact",
       "atoms": [
-        "fld.choices.splitting"
-      ]
+        "fld.choices.splitting",
+        "ring.multiple.simple",
+        "ring.multiple.split-test",
+        "ring.multiple.split-test.proof"
+      ],
+      "note": "The two conventions are equivalent by the common divisor test and splitting of a nonconstant divisor. The universal definition calls failure inseparability."
     },
     {
       "ticket": 469,
@@ -2265,17 +2273,35 @@
         170
       ],
       "about": "By the formal derivative, a root is simple exactly when it is not a root of the derivative; all roots are simple exactly when f and f' are relatively prime.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "fld.unity.separable-iff"
+        "fld.unity.separable-iff",
+        "ring.multiple.simple",
+        "ring.multiple.derivative",
+        "ring.multiple.product",
+        "ring.multiple.product.proof",
+        "ring.multiple.test",
+        "ring.multiple.test.proof",
+        "ring.multiple.coprime",
+        "ring.multiple.coprime.proof"
       ],
-      "gap": "Held for X^n−1 only; no formal derivative of a general polynomial and no product rule.",
       "print": {
-        "fault": "reported",
-        "note": "The factorisation of f omits the leading coefficient, so it covers monic f only. The letter n counts distinct roots here and is the degree just below."
+        "fault": "incomplete",
+        "where": "proof",
+        "corrected": [
+          "ring.multiple.test.proof",
+          "ring.multiple.simple"
+        ],
+        "note": "The displayed product lacks the leading coefficient. For 2(X−1) over the rationals the monic product gives X−1. Use f=(X−a)u with its actual cofactor. Count distinct roots separately from degree n."
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "different",
+        "atoms": [
+          "ring.multiple.product.proof",
+          "ring.multiple.test.proof",
+          "ring.multiple.coprime.proof"
+        ],
+        "note": "Separate a single linear factor and keep its cofactor intact, so no complete splitting is required."
       }
     },
     {
@@ -2287,17 +2313,31 @@
         170
       ],
       "about": "In characteristic p a nonconstant polynomial can have zero derivative, as x^p+1 shows.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "fld.unity.false-n-roots"
+        "fld.unity.false-n-roots",
+        "ring.multiple.derivative",
+        "ring.multiple.zero-example",
+        "ring.multiple.zero-example.proof",
+        "ring.multiple.characteristic-zero",
+        "ring.multiple.characteristic-zero.proof"
       ],
-      "gap": "Same point with X^p−1.",
       "print": {
-        "fault": "reported",
-        "note": "The degree is said to be n ≥ 0; a nonzero derivative in characteristic 0 needs n ≥ 1. Note that x^p+1 = (x+1)^p is reducible, so it is no example of an inseparable irreducible polynomial."
+        "fault": "false",
+        "where": "claim",
+        "corrected": [
+          "ring.multiple.derivative",
+          "ring.multiple.characteristic-zero.proof",
+          "ring.multiple.zero-example.proof"
+        ],
+        "note": "The bound n ≥ 0 includes the constant 1, whose derivative is zero even in characteristic zero. Use n ≥ 1 for the leading term argument. In characteristic p the example X^p+1=(X+1)^p is reducible. The printed final “= 0” for the general derivative fails already for f=X. For X^p+1 the printed “px” should be px^(p−1) before reduction. Both expressions vanish in characteristic p."
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.multiple.zero-example.proof"
+        ],
+        "note": "Differentiate the prime power and the constant separately."
       }
     },
     {
@@ -2309,16 +2349,30 @@
         170
       ],
       "about": "f has no multiple root in any extension exactly when f and f' are relatively prime.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "fld.unity.separable-iff"
+        "fld.unity.separable-iff",
+        "ring.multiple.coprime",
+        "ring.multiple.coprime.proof",
+        "ring.multiple.test",
+        "ring.multiple.test.proof"
       ],
-      "gap": "Held for X^n−1 only.",
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "fld.unity.separable-iff"
-        ]
+          "ring.multiple.coprime.proof",
+          "ring.multiple.test.proof"
+        ],
+        "note": "Common-root criterion applied to f and its derivative, for f nonzero."
+      },
+      "print": {
+        "fault": "edge-case",
+        "where": "claim",
+        "corrected": [
+          "ring.multiple.simple",
+          "ring.multiple.coprime"
+        ],
+        "note": "Take f ≠ 0 since the zero polynomial has no largest root multiplicity."
       }
     },
     {
@@ -2330,11 +2384,23 @@
         170
       ],
       "about": "An irreducible polynomial is separable exactly when its derivative is not zero; in characteristic 0 always.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An irreducible polynomial is separable exactly when its derivative is not zero; in characteristic 0 always.",
+      "status": "exact",
+      "atoms": [
+        "ring.multiple.irreducible",
+        "ring.multiple.irreducible.proof",
+        "ring.multiple.characteristic-zero",
+        "ring.multiple.characteristic-zero.proof",
+        "ring.multiple.double",
+        "ring.multiple.double.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.multiple.irreducible.proof",
+          "ring.multiple.characteristic-zero.proof",
+          "ring.multiple.double.proof"
+        ],
+        "note": "Exclude a nonzero derivative divisible by f by comparing degrees, then check the leading term in characteristic zero. The characteristic-two quadratic supplies failure outside characteristic zero."
       }
     },
     {
@@ -2346,12 +2412,23 @@
         171
       ],
       "about": "In characteristic p an irreducible inseparable polynomial is a polynomial in x^p, and the step can be repeated until a separable one is reached.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In characteristic p an irreducible inseparable polynomial is a polynomial in x^p, and the step can be repeated until a separable one is reached.",
+      "status": "exact",
+      "atoms": [
+        "ring.multiple.support",
+        "ring.multiple.support.proof",
+        "ring.multiple.descent",
+        "ring.multiple.descent.proof",
+        "ring.multiple.largest",
+        "ring.multiple.largest.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The repetition uses that the new polynomial is again irreducible. That is true, since a factorisation would lift, but it is not said; nor is it said that degrees fall, so the process stops."
+        "fault": "incomplete",
+        "where": "proof",
+        "corrected": [
+          "ring.multiple.descent.proof",
+          "ring.multiple.largest.proof"
+        ],
+        "note": "To justify iteration, lift any factorization by substitution and note that contracting divides a positive degree by p > 1."
       }
     },
     {
@@ -2363,15 +2440,28 @@
         171
       ],
       "about": "In characteristic p an irreducible f is inseparable exactly when f(x) = g(x^(p^d)) with d > 0.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In characteristic p an irreducible f is inseparable exactly when f(x) = g(x^(p^d)) with d > 0.",
+      "status": "exact",
+      "atoms": [
+        "ring.multiple.shape",
+        "ring.multiple.shape.proof",
+        "ring.multiple.descent",
+        "ring.multiple.descent.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The statement does not say that F has prime characteristic p. In characteristic 0 there is no p and the claim has no meaning."
+        "fault": "incomplete",
+        "where": "claim",
+        "corrected": [
+          "ring.multiple.shape"
+        ],
+        "note": "Specify prime characteristic p. No such characteristic exponent is defined in characteristic zero."
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.multiple.shape.proof",
+          "ring.multiple.descent.proof"
+        ],
+        "note": "Use the derivative to read off the exponents and reverse the substitution."
       }
     },
     {
@@ -2383,16 +2473,32 @@
         171
       ],
       "about": "g is separable exactly when d is as large as possible, and then every root of f has multiplicity p^d.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "g is separable exactly when d is as large as possible, and then every root of f has multiplicity p^d.",
+      "status": "exact",
+      "atoms": [
+        "ring.multiple.largest",
+        "ring.multiple.largest.proof",
+        "ring.multiple.order",
+        "ring.multiple.order.proof",
+        "ring.multiple.square-depth",
+        "ring.multiple.square-depth.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The multiplicity claim is not proved in print. Over a splitting field each root β of g gives a single root of x^(p^d) = β, of multiplicity p^d, and distinct β give distinct roots."
+        "fault": "incomplete",
+        "where": "proof",
+        "corrected": [
+          "ring.multiple.order.proof"
+        ],
+        "note": "The multiplicity is asserted without the residual-factor calculation. Substitute X^q into g=(X−a^q)u with q=p^d and u(a^q) nonzero."
       },
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "different",
+        "atoms": [
+          "ring.multiple.largest.proof",
+          "ring.multiple.order.proof"
+        ],
+        "note": "Compare representations by cancellation. Supply the missing order calculation using the residual factor at each root."
+      },
+      "note": "The maximum d is the radical exponent. At d=0 the polynomial is already separable."
     },
     {
       "ticket": 469,
@@ -2403,13 +2509,18 @@
         171
       ],
       "about": "Over a field of characteristic 0 every irreducible polynomial is separable.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "fld.choices.real-facts"
+        "fld.choices.real-facts",
+        "ring.multiple.characteristic-zero",
+        "ring.multiple.characteristic-zero.proof"
       ],
-      "gap": "Quoted for use over Q only.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.multiple.characteristic-zero.proof"
+        ],
+        "note": "The leading derivative coefficient does not vanish."
       }
     },
     {
@@ -2421,18 +2532,35 @@
         171
       ],
       "about": "Over a finite field every irreducible polynomial is separable, because every element is a p-th power.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "lin.swap.separable",
-        "fld.finite.quoted-power-identity"
+        "fld.finite.quoted-power-identity",
+        "ring.multiple.powers",
+        "ring.multiple.powers.proof",
+        "ring.multiple.finite",
+        "ring.multiple.finite.proof",
+        "ring.multiple.field-size",
+        "ring.multiple.field-size.proof",
+        "fld.finite.quoted-power-identity.proof"
       ],
-      "gap": "Held for one extension of the field with two elements; the general theorem is missing.",
       "print": {
-        "fault": "reported",
-        "note": "Every element is said to be a p-th power of some other element. For 0 and 1, and for every element of the prime field, it is the p-th power of itself."
+        "fault": "false",
+        "where": "proof",
+        "corrected": [
+          "ring.multiple.powers.proof"
+        ],
+        "note": "A different preimage need not exist. Only 0 has p-th power 0 in a field. Allow the preimage to equal the original element."
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.multiple.field-size.proof",
+          "fld.finite.quoted-power-identity.proof",
+          "ring.multiple.powers.proof",
+          "ring.multiple.finite.proof"
+        ],
+        "note": "Count coordinates over the prime field and apply the order theorem to the multiplicative group. The resulting explicit power preimage lets us extract roots coefficient by coefficient."
       }
     },
     {
@@ -2450,20 +2578,28 @@
         "fld.choices.no-square",
         "fld.choices.pure",
         "fld.choices.fractions",
-        "x.fld.choices.square.solution"
+        "x.fld.choices.square.solution",
+        "ring.multiple.double",
+        "ring.multiple.double.proof",
+        "ring.multiple.square-depth",
+        "ring.multiple.square-depth.proof",
+        "fld.choices.no-square.proof"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The factorisation uses the rational function field in t. The coefficient simplification is valid since c² = c in the two-element field."
+        "fault": "misprint",
+        "where": "proof",
+        "corrected": [
+          "ring.multiple.double.proof"
+        ],
+        "note": "The factorization (X−t)² is over F₂(t), not F₂. The intermediate a²=ct² is valid for constant c in F₂ because c²=c."
       },
       "proof": {
         "compare": "different",
         "atoms": [
-          "x.fld.choices.square",
-          "fld.choices.no-square",
-          "fld.choices.pure",
-          "fld.choices.fractions"
-        ]
+          "fld.choices.no-square.proof",
+          "ring.multiple.double.proof"
+        ],
+        "note": "Use parity of the difference of numerator and denominator degrees. Rename the printed t² as t and its square root as b."
       }
     },
     {
@@ -3426,20 +3562,40 @@
         180
       ],
       "about": "Find a polynomial with the same distinct roots as p, all of them simple.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Find a polynomial with the same distinct roots as p, all of them simple.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.multiple.simple",
+        "x.ring.multiple.simple.solution",
+        "ring.multiple.remove",
+        "ring.multiple.remove.proof",
+        "ring.multiple.cubic",
+        "ring.multiple.cubic.proof",
+        "ring.multiple.false-formula",
+        "ring.multiple.false-formula.witness",
+        "ring.multiple.false-existence",
+        "ring.multiple.false-existence.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False in characteristic p, and the answer p/gcd(p, p') fails there. Over Z/2(t²), x²−t² is irreducible with the double root t, and every polynomial over that field that has t as a root is a multiple of it. Even over Z/2 the formula turns x² into 1. The claim and the formula hold in characteristic 0; over a perfect field the claim holds with the product of the distinct irreducible factors."
+        "fault": "false",
+        "where": "claim",
+        "corrected": [
+          "ring.multiple.remove",
+          "ring.multiple.false-formula.witness",
+          "ring.multiple.false-existence.witness"
+        ],
+        "note": "The formula gives 1 for X² over F₂. The stronger existence claim fails for X²−t over F₂(t) since every polynomial vanishing at a square root of t contains its full minimal polynomial. Restrict the formula to characteristic zero. Even a nonzero derivative can lose a root. Over F₃ the quotient for X⁴+X³ is X+1."
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           180,
           180
         ],
-        "compare": "pending"
+        "compare": "different",
+        "atoms": [
+          "x.ring.multiple.simple.solution"
+        ],
+        "note": "Retain the gcd formula in characteristic zero and disprove both the formula and unrestricted existence in characteristic two."
       }
     },
     {

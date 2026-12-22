@@ -1,0 +1,68 @@
+id: ring.multiple.split-test.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Locating a repeated root in a splitting field
+gist: A common nonconstant factor of the polynomial and its derivative must already have a root in the
+  splitting field.
+body: |-
+  *The idea*
+
+  The repeated root found elsewhere need not belong to our chosen field. A common factor over the base does belong to both polynomial rings, so it can produce a repeated root where the polynomial splits.
+
+  *The argument*
+
+  *Step 1.* Failure in any extension gives a nonconstant common divisor over $F$. Universal simplicity implies simplicity in $E$ directly. Conversely, if some extension contains a multiple root, [[ring.multiple.coprime]] gives a common nonunit divisor $d$ of $f$ and $f^{\prime}$ in $F[X]$. Since $f\ne0$, its divisor $d$ is nonzero and hence nonconstant by [[ring.content.units]].
+
+  *Step 2.* At least one root in $E$ must then be multiple. Over $E$, a nonconstant divisor of a split polynomial splits by the quoted divisor property [[lin.channels.polynomial]]. Thus $d$ has a root $a$ in $E$. Substitution in $f=du$ and $f^{\prime}=dv$ gives $$f(a)=f^{\prime}(a)=0.$$ By [[ring.multiple.test]] this root is multiple, so simplicity in $E$ rules out failure anywhere. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 40
+  last: 40
+references: []
+requires:
+- atom: ring.multiple.coprime
+  capability: apply
+  reason: Find an obstruction defined over the base field.
+- atom: ring.content.units
+  capability: apply
+  reason: Infer positive degree from nonzero nonunit status.
+- atom: ring.multiple.test
+  capability: apply
+  reason: Detect repetition at the root of the common divisor.
+- atom: lin.channels.polynomial
+  capability: apply
+  reason: Keep splitting when passing to the nonconstant common divisor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find a common factor
+  output: Failure in any extension gives a nonconstant common divisor over $F$.
+  after: []
+- id: s2
+  title: Return to the chosen field
+  output: At least one root in $E$ must then be multiple.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/DerivativeTest.lean
+  declaration: Arche.Multiple.splittingTest
+  scope: AllSimple quantifies over extensions in the universe of the base. allSimple identifies this with
+    Polynomial.Separable and simpleEverywhere covers arbitrary universes. Splits.of_dvd and Splits.exists_eval_eq_zero
+    supply a root in the chosen splitting field.
+proves: ring.multiple.split-test
+hypotheses:
+- hypothesis: Nonzero polynomial over a field
+  used_in:
+  - s1
+- hypothesis: Polynomial splits over the chosen extension
+  used_in:
+  - s2
+annotations:
+  quoted:
+  - Over a field, a divisor of a split nonzero polynomial also splits, by Polynomial.Splits.of_dvd.

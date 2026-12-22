@@ -375,3 +375,4 @@ import Arche.Lessons.Rings.FormalSeries
 import Arche.Lessons.Rings.FiniteDichotomy
 import Arche.Lessons.Rings.IntegerDivisibility
 import Arche.Lessons.Rings.CommonFactors
+import Arche.Lessons.Rings.Subrings

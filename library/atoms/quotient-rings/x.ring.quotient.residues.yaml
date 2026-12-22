@@ -1,0 +1,25 @@
+id: x.ring.quotient.residues
+kind: problem
+cluster: quotient-rings
+status: draft
+title: Cosets of integer multiples
+gist: Compare the quotient by multiples of n with arithmetic on least nonnegative residues.
+body: For a positive integer $n$, let $\mathbb Z_n$ denote the ring on $0,\ldots,n-1$ with addition and
+  multiplication followed by reduction modulo $n$. Find a ring isomorphism from $\mathbb Z/n\mathbb Z$
+  to $\mathbb Z_n$ and justify that it preserves the identity as well as both operations.
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 31
+  last: 31
+references: []
+requires:
+- atom: ring.residues.quotient
+  capability: read
+  reason: Interpret the domain as cosets of the ideal of multiples of n.
+exercises:
+- atom: ring.quotient.ring
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

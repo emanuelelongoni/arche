@@ -1,0 +1,56 @@
+id: x.ring.seq.real-addition.solution
+kind: solution
+cluster: sequence-rings
+status: draft
+title: The additive laws at a point
+gist: The zero function and pointwise negatives complete the abelian group of real functions.
+body: |-
+  *Answer*
+
+  The functions $\mathbb R\to\mathbb R$ form an abelian group under pointwise addition. Its zero is $x\mapsto0$ and the inverse of $f$ is $x\mapsto-f(x)$.
+
+  *The argument*
+
+  *Step 1.* The sum is associative and commutative. Use the addition in [[ring.divisors.functions]] with domain and codomain $\mathbb R$. To compare two functions it suffices to compare their values at arbitrary $x$. Since addition of real numbers is associative and commutative,
+  $$((f+g)+h)(x)=(f(x)+g(x))+h(x)=f(x)+(g(x)+h(x))=(f+(g+h))(x),$$
+  $$(f+g)(x)=f(x)+g(x)=g(x)+f(x)=(g+f)(x).$$
+
+  *Step 2.* These functions form an abelian group. The constant zero function and the pointwise negative are both allowed because every real self-map is included. Their roles follow from
+  $$(f+0)(x)=f(x)+0=f(x),\qquad(f+(-f))(x)=f(x)-f(x)=0.$$
+  Commutativity gives the reverse orders, completing the group laws [[grp.foundations.abelian-group]]. $\blacksquare$
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.functions
+  capability: apply
+  reason: Use the additive laws of the real function ring.
+- atom: grp.foundations.abelian-group
+  capability: apply
+  reason: Conclude from commutativity and the group identities.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Evaluate a sum
+  output: The sum is associative and commutative.
+  after: []
+- id: s2
+  title: Neutral and inverse functions
+  output: These functions form an abelian group.
+  after:
+  - s1
+hypotheses:
+- hypothesis: All real self-maps are allowed and addition is pointwise.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FunctionExamples.lean
+  declaration: Arche.FunctionExamples.additiveReal
+  scope: Specialises the four pointwise additive laws of functionsOn to the real numbers.
+solves: x.ring.seq.real-addition

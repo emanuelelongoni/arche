@@ -1,0 +1,70 @@
+id: ring.seq.germs.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+title: Shrinking to a common interval
+gist: A finite number of local agreements hold simultaneously on a smaller interval around zero.
+body: |-
+  *The idea*
+
+  There is no need to choose a single domain for all representatives. A ring law involves only finitely many functions. Intersect their intervals of definition and any intervals on which representatives agree. The intersection still contains an open interval around zero.
+
+  *The argument*
+
+  *Step 1.* The relation $\sim$ is an equivalence relation and the value at zero is independent of the representative. Each function agrees with itself on its defining interval, and equality is symmetric. If $f=g$ on $U$ and $g=h$ on $V$, both open intervals containing $0$, then $f=h$ throughout $U\cap V$. This proves transitivity. Any interval witnessing $f\sim g$ contains $0$, so $f(0)=g(0)$.
+
+  *Step 2.* The operations give continuous representatives and depend only on the classes. On a common interval, negatives, sums and products remain continuous by the usual continuity laws. If $f\sim f'$ and $g\sim g'$, intersect the two intervals of agreement. At every point $t$ there,
+  $$-f(t)=-f'(t),\quad f(t)+g(t)=f'(t)+g'(t),\quad f(t)g(t)=f'(t)g'(t).$$
+  Thus the resulting classes agree. Restricting the computation to a smaller interval likewise leaves the class unchanged.
+
+  *Step 3.* The classes form a commutative ring with zero $[0]$ and identity $[1]$. For any triple of representatives take a common interval. The real function ring on it is commutative by [[ring.divisors.functions]]. Every identity there passes to classes. For instance
+  $$[f]([g]+[h])=[f(g+h)]=[fg+fh]=[f][g]+[f][h].$$
+  In the same way addition is an abelian group with negative $[-f]$, and multiplication is associative and commutative with $[1][f]=[f]$. Commutativity gives the other distributive law. $\blacksquare$
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.functions
+  capability: apply
+  reason: Transfer the pointwise laws from a common domain to equivalence classes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Agreement
+  output: The relation $\sim$ is an equivalence relation and the value at zero is independent of the representative.
+  after: []
+- id: s2
+  title: Representatives
+  output: The operations give continuous representatives and depend only on the classes.
+  after:
+  - s1
+- id: s3
+  title: Ring laws
+  output: The classes form a commutative ring with zero $[0]$ and identity $[1]$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: Agreement and continuity are required only on some open interval about zero.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The values are real and operations are pointwise.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FunctionExamples.lean
+  declaration: Arche.FunctionExamples.germRing
+  scope: Filter.Germ represents equality near zero. Representatives can be extended arbitrarily away from their
+    defining intervals. Proves equivalence, congruence, evaluation and the commutative ring laws on LocalCriteria.germs,
+    whose Subring structure checks continuity near zero.
+proves: ring.seq.germs
+annotations:
+  entry:
+  - Use continuity of sums, negatives and products on open intervals.

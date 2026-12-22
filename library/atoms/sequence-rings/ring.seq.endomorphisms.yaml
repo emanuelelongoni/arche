@@ -1,0 +1,28 @@
+id: ring.seq.endomorphisms
+kind: statement
+cluster: sequence-rings
+status: draft
+title: The endomorphism ring of an abelian group
+gist: Additive self-maps of an abelian group form a ring under pointwise sum and composition.
+body: |-
+  Let $A$ be an abelian group [[grp.foundations.abelian-group]] written additively. An endomorphism of $A$ is a map $f:A\to A$ satisfying $f(x+y)=f(x)+f(y)$. On the set $\operatorname{End}(A)$ of all such maps use
+  $$(f+g)(x)=f(x)+g(x),\qquad (fg)(x)=f(g(x)).$$
+  These operations give a ring [[ring.divisors.ring]] with zero map, negatives $(-f)(x)=-f(x)$ and identity $i(a)=a$ for every $a\in A$.
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.abelian-group
+  capability: read
+  reason: Permute the middle terms when testing the sum of two additive maps.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Require composition to distribute on both sides.
+relations:
+- target: x.grp.series.fitting-lemma.10
+  relation: illuminates
+  reason: Its first part asks for this ring in multiplicative group notation.
+- target: ring.seq.composition
+  relation: illuminates
+  reason: Restricting to additive maps restores the failed law.

@@ -1,0 +1,59 @@
+id: ring.seq.shifts.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+title: A shift preserves linear combinations
+gist: Every output position copies a fixed input position or is always zero.
+body: |-
+  *The idea*
+
+  To test a linear combination, compare the two orders of shifting and forming the combination. Copying an input entry preserves the arithmetic at that entry. Only the inserted zero needs a separate check.
+
+  *The argument*
+
+  *Step 1.* The left shift is linear. Take sequences $s,t$ as in [[ring.seq.ambient]] and a scalar $c$. At each $n\ge0$ the two orders give
+  $$\lambda(cs+t)_n=cs_{n+1}+t_{n+1}=c\lambda(s)_n+\lambda(t)_n.$$
+  Taking $c=1$ gives additivity, and taking $t=0$ gives scalar compatibility since the zero sequence shifts to zero. This proves [[lin.maps.linear]].
+
+  *Step 2.* The right shift is linear as well. At a positive position the calculation reads
+  $$\rho(cs+t)_{n+1}=cs_n+t_n=c\rho(s)_{n+1}+\rho(t)_{n+1}.$$
+  At position $0$ both sides vanish because $c0+0=0$. Thus the equation holds at every position. With $c=1$ and then $t=0$ it gives the two linearity laws, since $\rho(0)=0$. $\blacksquare$
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.ambient
+  capability: read
+  reason: Read a sum at the index copied by each shift.
+- atom: lin.maps.linear
+  capability: apply
+  reason: Deduce linearity from the linear combination identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Drop a term
+  output: The left shift is linear.
+  after: []
+- id: s2
+  title: Insert a zero
+  output: The right shift is linear as well.
+  after: []
+hypotheses:
+- hypothesis: Sequences have all natural numbers as indices and the operations are termwise over the field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The right shift inserts a zero.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FunctionExamples.lean
+  declaration: Arche.FunctionExamples.shifts
+  scope: Constructs both linear maps and proves their coordinate formulas and the two linear combination identities,
+    separating zero and successor for the right shift.
+proves: ring.seq.shifts

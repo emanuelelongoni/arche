@@ -1,0 +1,63 @@
+id: ring.seq.endomorphisms.examples.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+title: One generator or two coordinates
+gist: Integer endomorphisms act by scalars, but swapping coordinates changes which coordinate a projection
+  retains.
+body: |-
+  *The idea*
+
+  A single generator leaves an additive map no freedom once its image is known. In two coordinates a map can instead erase the first or the second component. Interchanging the components changes what gets erased.
+
+  *The argument*
+
+  *Step 1.* All endomorphisms of $\mathbb Z$ commute. Put $a=f(1)$ and $b=g(1)$. By additivity, repeated sums and negatives give $f(n)=na$ and $g(n)=nb$ for every integer $n$. Thus the products in [[ring.seq.endomorphisms]] satisfy
+  $$f(g(n))=nba=nab=g(f(n))$$
+  by commutativity of integer multiplication [[ring.seq.numbers]].
+
+  *Step 2.* The endomorphisms of $\mathbb Z\times\mathbb Z$ need not commute. Both $p(x,y)=(x,0)$ and $s(x,y)=(y,x)$ preserve pairwise sums, since each output coordinate is zero or an unchanged input coordinate. But
+  $$p(s(1,0))=p(0,1)=(0,0),\qquad s(p(1,0))=s(1,0)=(0,1).$$
+  These values differ, so $ps\ne sp$. $\blacksquare$
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.endomorphisms
+  capability: read
+  reason: Read a product by applying the right map first.
+- atom: ring.seq.numbers
+  capability: apply
+  reason: Interchange integer scalar factors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: One generator
+  output: All endomorphisms of $\mathbb Z$ commute.
+  after: []
+- id: s2
+  title: Two coordinates
+  output: The endomorphisms of $\mathbb Z\times\mathbb Z$ need not commute.
+  after: []
+hypotheses:
+- hypothesis: The first group is generated additively by the integer 1.
+  used_in:
+  - s1
+- hypothesis: The second group has two independent integer coordinates.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FunctionExamples.lean
+  declaration: Arche.FunctionExamples.endExamples
+  scope: Uses map_zsmul at the generator 1, then evaluates both orders of projection and swap on the pair (1,0).
+proves: ring.seq.endomorphisms.examples
+techniques:
+- atom: tech.pin-down-a-map-by-generator-images
+  citation: The image of the integer generator determines all values.
+  span:
+  - s1

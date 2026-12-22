@@ -430,12 +430,12 @@
         16
       ],
       "about": "The integers, rationals, reals and complex numbers are commutative rings, and the only units of the integers are 1 and -1.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.seq.numbers",
         "grp.foundations.eg-integers-as-two-monoids",
         "grp.foundations.eg-integers-under-multiplication"
-      ],
-      "gap": "Held as separate additive and multiplicative structures. The four rings and the unit group of the integers as ring statements are missing."
+      ]
     },
     {
       "ticket": 414,
@@ -466,13 +466,12 @@
         17
       ],
       "about": "For n at least 2 the square matrices over a field form a noncommutative ring.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.divisors.matrices",
         "grp.foundations.eg-maps-of-a-set-under-composition",
-        "ring.divisors.rows",
-        "ring.divisors.matrices"
+        "ring.divisors.rows"
       ],
-      "gap": "The ring result covers real matrices. General fields and the noncommutativity argument for dimension at least two remain.",
       "record": "R.p017-020.sequence"
     },
     {
@@ -484,13 +483,12 @@
         17
       ],
       "about": "All functions from a nonempty set to a ring form a ring under pointwise operations.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.divisors.functions",
         "ring.seq.ambient",
-        "grp.products.family-product-group-laws",
-        "ring.divisors.functions"
-      ],
-      "gap": "The atoms cover sequences and real functions. The general domain and arbitrary ring of values remain."
+        "grp.products.family-product-group-laws"
+      ]
     },
     {
       "ticket": 411,
@@ -501,12 +499,19 @@
         17
       ],
       "about": "All functions from a ring to itself, with pointwise sum and composition.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "All functions from a ring to itself, with pointwise sum and composition.",
+      "status": "exact",
+      "atoms": [
+        "ring.seq.composition",
+        "ring.seq.composition.witness",
+        "ring.seq.endomorphisms"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The claim is false for every nonzero ring R. Composition on the left does not distribute: with f constantly 1, f(g+h)=1 but fg+fh=1+1. The additive functions, that is the endomorphisms of the additive group, do form a ring. Exercise 1.16(b) of the book itself refutes the claim for the reals."
+        "fault": "false",
+        "note": "On p. 17 the product in R^R is composition. For any nonzero R the outer constant 1 and two identity maps give 1 instead of 1+1, so left distributivity fails. For the zero ring the sole map commutes with itself. Additive maps give the ring intended in later examples.",
+        "corrected": [
+          "ring.seq.composition.witness",
+          "ring.seq.endomorphisms"
+        ]
       }
     },
     {
@@ -532,9 +537,11 @@
         17
       ],
       "about": "The right shift and the left shift of a sequence.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The right shift and the left shift of a sequence."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.shifts"
+      ],
+      "note": "Use indices starting at 0 instead of 1. Both shifts preserve linear combinations."
     },
     {
       "ticket": 411,
@@ -545,9 +552,10 @@
         17
       ],
       "about": "Continuous real functions on a closed interval form a commutative ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Continuous real functions on a closed interval form a commutative ring."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.interval"
+      ]
     },
     {
       "ticket": 413,
@@ -601,9 +609,17 @@
         18
       ],
       "about": "Germs at 0 of functions continuous near 0: the equivalence relation and the well-defined commutative ring of classes.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Germs at 0 of functions continuous near 0: the equivalence relation and the well-defined commutative ring of classes."
+      "status": "exact",
+      "atoms": [
+        "ring.seq.germs"
+      ],
+      "note": "The two representatives may change simultaneously. Intersect the two intervals of agreement.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.seq.germs.proof"
+        ]
+      }
     },
     {
       "ticket": 411,
@@ -616,12 +632,22 @@
       "about": "The endomorphisms of an abelian group form a ring under pointwise sum and composition.",
       "status": "exact",
       "atoms": [
+        "ring.seq.endomorphisms",
         "x.grp.series.fitting-lemma.10"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "x.grp.series.fitting-lemma.10"
+          "ring.seq.endomorphisms.proof",
+          "x.grp.series.fitting-lemma.10.solution"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "proof",
+        "note": "In the identity formula σa = a, the printed a ∈ R should be a ∈ A. The endomorphisms have domain A. Write the identity as i to distinguish it from an arbitrary σ.",
+        "corrected": [
+          "ring.seq.endomorphisms"
         ]
       }
     },
@@ -634,11 +660,11 @@
         18
       ],
       "about": "Whether the endomorphism ring of an abelian group is commutative.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.seq.endomorphisms.examples",
         "x.grp.series.fitting-lemma.10"
-      ],
-      "gap": "Held for cyclic groups of prime-power order, where it is commutative. A noncommutative example, such as two copies of a group of order 2, is missing."
+      ]
     },
     {
       "ticket": 411,
@@ -649,11 +675,11 @@
         18
       ],
       "about": "The subsets of a set form a commutative ring with symmetric difference as sum and intersection as product.",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.seq.subsets",
         "grp.foundations.eg-symmetric-difference"
-      ],
-      "gap": "The additive group is held. Intersection as a product, distributivity and the identity are missing."
+      ]
     },
     {
       "ticket": 412,
@@ -793,9 +819,16 @@
         20
       ],
       "about": "A germ at 0 is a unit exactly when its value at 0 is nonzero.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A germ at 0 is a unit exactly when its value at 0 is nonzero."
+      "status": "exact",
+      "atoms": [
+        "ring.local.germs"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.local.germs.proof"
+        ]
+      }
     },
     {
       "ticket": 413,
@@ -1006,9 +1039,11 @@
         22
       ],
       "about": "Announcement that rings whose nonunits are closed under addition are the local rings.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Announcement that rings whose nonunits are closed under addition are the local rings."
+      "status": "exact",
+      "atoms": [
+        "ring.local.criteria"
+      ],
+      "note": "Read the announcement in its later setting of nonzero commutative rings. In the zero ring there are no nonunits and no maximal ideal."
     },
     {
       "ticket": 415,
@@ -2901,18 +2936,14 @@
         40
       ],
       "about": "The functions from the reals to the reals form an abelian group under addition.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
-        "ring.divisors.functions"
+        "x.ring.seq.real-addition",
+        "ring.divisors.functions",
+        "x.ring.seq.real-addition.solution"
       ],
-      "task": "none",
-      "answer": {
-        "pdf": [
-          40,
-          40
-        ],
-        "compare": "pending"
-      }
+      "task": "set",
+      "note": "The printed answer discusses only part (b). The additive solution evaluates each law at an arbitrary point."
     },
     {
       "ticket": 411,
@@ -2923,18 +2954,21 @@
         40
       ],
       "about": "Real functions under pointwise addition and composition fail a distributive law.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Real functions under pointwise addition and composition fail a distributive law.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.seq.real-composition"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           40,
           40
         ],
-        "compare": "pending"
-      },
-      "note": "The nearby ring.divisors.functions distinguishes composition from pointwise multiplication but does not show the failure of distributivity."
+        "compare": "same",
+        "atoms": [
+          "x.ring.seq.real-composition.solution"
+        ]
+      }
     },
     {
       "ticket": 412,

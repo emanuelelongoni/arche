@@ -1,0 +1,79 @@
+id: ring.seq.endomorphisms.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+title: Why additivity repairs composition
+gist: The outer map preserves sums exactly because it is an endomorphism.
+body: |-
+  *The idea*
+
+  The formula $f(g(x)+h(x))=f(g(x))+f(h(x))$ asks the outer map to do something specific. An endomorphism does it by definition. To use these maps as ring elements we must also know that adding two of them leaves us with an endomorphism.
+
+  *The argument*
+
+  *Step 1.* The endomorphisms form an abelian group under addition. Let $f,g$ be additive self-maps of the abelian group $A$. Commutativity allows the middle terms to change places:
+  $$(f+g)(x+y)=f(x)+f(y)+g(x)+g(y)=(f+g)(x)+(f+g)(y).$$
+  This is the commuting-images case of [[grp.series.sum-of-endomorphisms]]. The same commutativity gives $-f(x+y)=-f(x)-f(y)$, so negatives are additive too. The zero map is additive, and addition at each input inherits associativity, commutativity, zero and inverses from $A$.
+
+  *Step 2.* Composition is closed and associative with the identity map as unit. Applying $g$ and then $f$ to $x+y$ gives $f(g(x))+f(g(y))$, so $fg$ is additive. The identity map is additive as well. The composition laws of [[grp.foundations.eg-maps-of-a-set-under-composition]] therefore restrict to these maps. Both bracketings send $x$ to $f(g(h(x)))$, and $i(f(x))=f(x)=f(i(x))$.
+
+  *Step 3.* These operations make the endomorphisms a ring. For the left law the outer map $f$ is additive. For the right law we add outputs at the common argument $f(x)$. Thus
+  $$\begin{aligned}
+  (f(g+h))(x)&=f(g(x)+h(x))=f(g(x))+f(h(x)),\\
+  ((g+h)f)(x)&=g(f(x))+h(f(x)).
+  \end{aligned}$$
+  These equalities for all $x$ give $f(g+h)=fg+fh$ and $(g+h)f=gf+hf$, completing [[ring.divisors.ring]]. $\blacksquare$
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: grp.series.sum-of-endomorphisms
+  capability: read
+  reason: Identify why pointwise addition preserves the homomorphism property.
+- atom: grp.foundations.eg-maps-of-a-set-under-composition
+  capability: apply
+  reason: Restrict the composition monoid to additive maps.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Finish the ring test with the two different distributive computations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Sum and negative
+  output: The endomorphisms form an abelian group under addition.
+  after: []
+- id: s2
+  title: Composition
+  output: Composition is closed and associative with the identity map as unit.
+  after: []
+- id: s3
+  title: Two distributive laws
+  output: These operations make the endomorphisms a ring.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The group is abelian.
+  used_in:
+  - s1
+- hypothesis: The maps are additive self-maps.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The operations are pointwise sum and composition.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FunctionExamples.lean
+  declaration: Arche.FunctionExamples.endRing
+  scope: Checks the operations and laws pointwise on AddMonoid.End. Mathlib supplies closure in the bundled
+    maps, and map_add supplies left distributivity.
+proves: ring.seq.endomorphisms

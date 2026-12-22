@@ -1,0 +1,62 @@
+id: ring.seq.subsets.proof
+kind: proof
+cluster: sequence-rings
+status: draft
+title: Membership in an intersection
+gist: Intersecting with a fixed set preserves exclusive membership inside it and excludes every outside point.
+body: |-
+  *The idea*
+
+  Intersection with $A$ keeps exactly the points in $A$. At such a point it does nothing to either membership test for the two summands. Outside $A$ neither summand contributes a point. This explains why the exclusive choice survives intersection.
+
+  *The argument*
+
+  *Step 1.* Addition is an abelian group and intersection is associative and commutative with identity $X$. By [[grp.foundations.eg-symmetric-difference]] the empty set is the additive identity and every set is its own negative. For intersection, either bracketing of three factors asks for membership in all three sets. The order of the tests does not matter, and every point of $X$ already belongs to $X$, so $A\cap X=A$.
+
+  *Step 2.* Both distributive laws hold, giving a commutative ring. Take any $x\in X$. The condition
+  $$x\in A\cap(B\triangle C)$$
+  means that $x$ lies in $A$ and in exactly one of $B,C$. Equivalently $x$ lies in exactly one of $A\cap B,A\cap C$. Indeed, membership in either intersection already forces $x\in A$. Hence
+  $$A\cap(B\triangle C)=(A\cap B)\triangle(A\cap C).$$
+  Commutativity of intersection gives the other distributive law, completing [[ring.divisors.ring]]. $\blacksquare$
+source:
+  path: library/evidence/function-examples.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.eg-symmetric-difference
+  capability: apply
+  reason: Use the additive group with self-inverse elements.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Conclude after checking both orders of distributivity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two operations
+  output: Addition is an abelian group and intersection is associative and commutative with identity $X$.
+  after: []
+- id: s2
+  title: Membership
+  output: Both distributive laws hold, giving a commutative ring.
+  after:
+  - s1
+hypotheses:
+- hypothesis: All operands are subsets of the same set, with symmetric difference and intersection.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FunctionExamples.lean
+  declaration: Arche.FunctionExamples.powerSet
+  scope: Uses the additive group of AsBoolRing (Set X), identifies the operations and constants, proves distributivity
+    by membership and reverses it by commutativity.
+proves: ring.seq.subsets
+techniques:
+- atom: tech.chase-one-element
+  citation: Track membership of a point in the two set expressions.
+  span:
+  - s2

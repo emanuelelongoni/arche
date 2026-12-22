@@ -1,0 +1,54 @@
+id: ring.reduction.false-even-reciprocal.witness
+kind: witness
+cluster: ring-reduction
+status: draft
+title: A different line with equal coefficients
+gist: Over the rationals, $2+2X$ is self-reciprocal and irreducible of degree $1$.
+body: |-
+  *The idea*
+
+  Scaling the exceptional line preserves its symmetry and does not change its degree. A nonzero rational scalar is a unit, so scaling also preserves irreducibility.
+
+  *The argument*
+
+  *Step 1.* $f=2+2X\in\mathbb Q[X]$ is self-reciprocal and differs from $1+X$. Both entries are $2$, so reversing fixes them by [[ring.reduction.reciprocal]]. The constants $2$ and $1$ differ, although $f=2(1+X)$ is an associate since $2$ has rational inverse $1/2$.
+
+  *Step 2.* $f$ is irreducible of odd degree. Its degree $1$ [[ring.poly.degree]] excludes a polynomial inverse. In any factorisation, degrees sum to $1$ by [[ring.content.polynomials]], so a factor is a nonzero constant. It has a rational inverse by [[ring.witt.field]], giving the unit required by [[ring.content.criteria]]. $\blacksquare$
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Recognise the odd degree of the witness.
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Reverse the two equal entries.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Force a constant factor in every split of the line.
+- atom: ring.witt.field
+  capability: apply
+  reason: Invert a nonzero rational constant.
+- atom: ring.content.criteria
+  capability: read
+  reason: Conclude irreducibility from the unit factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: list
+  title: Check the two coefficients
+  output: $f=2+2X\in\mathbb Q[X]$ is self-reciprocal and differs from $1+X$.
+- id: line
+  title: Test every factorisation
+  output: $f$ is irreducible of odd degree.
+lean:
+  path: lean/Arche/Lessons/Rings/SelfReciprocal.lean
+  declaration: Arche.Reciprocal.counterOdd
+  scope: Checks inequality, exact symmetry, linear irreducibility, degree and association over the rationals.
+    The linear irreducibility step is one call to irreducible_of_degree_eq_one.
+refutes: ring.reduction.false-even-reciprocal

@@ -1,0 +1,84 @@
+id: x.ring.poly.zeros.solution
+kind: solution
+cluster: polynomial-rings
+status: draft
+title: Counting the zeros above a fixed point
+gist: Over an infinite domain, vanishing on every tuple forces a polynomial to be zero. In two or more variables
+  infinitely many zeros alone do not suffice.
+body: |-
+  *Answer*
+
+  Vanishing everywhere implies $p=0$. An infinite set of zeros may supply only a single zero on each line parallel to one coordinate axis. The polynomial $X-Y$ shows why this distinction matters, since its zeros lie exactly on the diagonal.
+
+  *The argument*
+
+  *Step 1.* Every coefficient in the last variable vanishes at every tuple of the other variables. Write $X'=(X_1,\ldots,X_{n-1})$. Group the terms of $p$ by powers of $X_n$ as $p=\sum_{j=0}^d q_j(X')X_n^j$. Fix $a\in R^{n-1}$. Evaluation [[ring.poly.evaluation]] gives
+  $$\sum_{j=0}^d q_j(a)t^j=p(a,t)=0\qquad\text{for every }t\in R.$$
+  Since $R$ is an infinite domain, the univariate root bound [[ring.poly.too-many]] forces the polynomial on the left to be formally zero. Thus $q_j(a)=0$ for every $j$. We may take $a$ arbitrarily.
+
+  *Step 2.* The full hypothesis forces formal zero. With no variables the polynomial is a constant and its value at the empty tuple is that constant [[ring.poly.function]]. It is zero if its function is zero. Now assume the result for $n-1$ variables. Step 1 gives exactly the vanishing hypothesis for each $q_j$, so each is the zero polynomial by induction. Substituting into the expansion gives $p=0$.
+
+  *Step 3.* An infinite zero set can leave only one last coordinate at each base point. Over the infinite domain $\mathbb R$ [[ring.divisors.field]], take $p=X-Y$. Then $p(1,0)=1$ but every $(t,t)$ is a zero. For fixed $x$,
+  $$p(x,y)=0\iff y=x.$$
+  There is just one such $y$, so Step 1 cannot infer that the coefficients of $x-Y$ vanish. For $n>2$ the polynomial $X_1-X_2$ likewise vanishes at every $(t,t,\ldots,t)$ but equals $1$ at $(1,0,\ldots,0)$ [[ring.poly.false-infinite.witness]]. $\blacksquare$
+source:
+  path: library/evidence/polynomial-functions.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Specialize all remaining variables before evaluating along a line.
+- atom: ring.poly.too-many
+  capability: apply
+  reason: An infinite line of zeros forces the polynomial on that line to vanish identically.
+- atom: ring.poly.function
+  capability: apply
+  reason: Group the finite coefficient array by the last exponent.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Place the real example within the class of domains in the question.
+- atom: ring.poly.false-infinite.witness
+  capability: apply
+  reason: Extend the diagonal example to every larger dimension.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: coefficients
+  title: Fix all but one coordinate
+  output: Every coefficient in the last variable vanishes at every tuple of the other variables.
+- id: s1
+  title: Descend in the number of variables
+  output: The full hypothesis forces formal zero.
+  after:
+  - coefficients
+- id: s2
+  title: Count the points on a line
+  output: An infinite zero set can leave only one last coordinate at each base point.
+hypotheses:
+- hypothesis: $R$ is an infinite integral domain.
+  used_in:
+  - coefficients
+- hypothesis: $p$ vanishes on all of $R^n$.
+  used_in:
+  - coefficients
+- hypothesis: $n\ge1$ in the first assertion.
+  used_in:
+  - coefficients
+- hypothesis: The second question permits two or more variables.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialFunctions.lean
+  declaration: Arche.PolynomialFunctions.exercise
+  scope: exercise applies identity and grid on the whole domain. finSuccEquiv singles out the first variable
+    instead of the last, and Polynomial.eq_zero_of_infinite_isRoot forces each coefficient function to vanish.
+    diagonal and extraVariables check the counterexamples, including the singleton fibres in two variables.
+solves: x.ring.poly.zeros
+relations:
+- relation: illuminates
+  target: ring.poly.grid
+  reason: The same induction works when each coordinate ranges over an infinite subset.

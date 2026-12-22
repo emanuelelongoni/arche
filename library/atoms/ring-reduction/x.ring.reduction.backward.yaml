@@ -1,0 +1,35 @@
+id: x.ring.reduction.backward
+kind: problem
+cluster: ring-reduction
+status: draft
+title: A prime dividing the high coefficients
+gist: Find an irreducibility test when a prime divides the leading coefficient but misses the constant.
+body: |-
+  Let $f=\sum_{i=0}^n a_iX^i\in\mathbb Z[X]$ have degree $n\ge1$ [[ring.poly.degree]]. Suppose a positive prime $p$ satisfies
+  $$p\nmid a_0,\qquad p\mid a_i\ (1\le i\le n),\qquad p^2\nmid a_n.$$
+  Prove irreducibility [[ring.content.criteria]] over $\mathbb Q$ and show that the same holds over $\mathbb Z$ if $f$ is primitive [[ring.content.gcd]].
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Read the last divisibility condition at the top exponent.
+- atom: ring.content.gcd
+  capability: read
+  reason: Interpret primitivity in the integer conclusion.
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish units in the two coefficient rings.
+exercises:
+- atom: ring.reduction.reversal-laws
+  capability: apply
+- atom: ring.reduction.eisenstein
+  capability: apply
+- atom: ring.content.transfer
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

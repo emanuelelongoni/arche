@@ -1,0 +1,126 @@
+id: grp.actions.fixed-point-counts-compared
+kind: comparison
+cluster: actions
+status: draft
+title: The fixed-point counts side by side
+gist: Seven arguments that use the fixed-point congruence, compared by the group that acts, the set, the meaning
+  of a fixed point and the number that was known first.
+body: |-
+  *The three readings*
+
+  Each of the seven arguments compared here applies [[grp.actions.fixed-point-congruence]] once, the fourth of them by citing [[grp.actions.p-subgroup-fixes-a-coset]], whose proof applies it: a group $A$ whose order is a power of the prime $p$ acts on a finite set $X$, and $|\operatorname{Fix}_A(X)| \equiv |X| \pmod p$. To apply it an argument must name the group, the set, and what a fixed point is in the language of the problem. The arguments differ in which of the two numbers was known before the congruence was written down, and so in what the congruence gives.
+
+  (a) The size of $X$ is known and is not a multiple of $p$. Then the number of fixed points is not $0$: a fixed point exists.
+  (b) The size of $X$ is a multiple of $p$ and one fixed point is known. Then the number of fixed points is a positive multiple of $p$: there are at least $p$.
+  (c) The fixed points are known. Then the size of $X$ is known modulo $p$.
+
+  Readings (a) and (b) are proved in [[grp.actions.fixed-point-exists]]. Reading (b) is its second statement. Reading (a) is part of its first, which says more: there are at least as many fixed points as the remainder of $|X|$ on division by $p$.
+
+  *The counts side by side*
+
+  Throughout, $G$ is a finite group; in the first two rows its order is a power of $p$, in the third $p$ divides its order, and in the last four $\lvert G \rvert = p^n m$ with $p \nmid m$.
+
+  | Argument | The group that acts | The set, and the action | A fixed point is | Known beforehand | Reading, and what it gives |
+  |---|---|---|---|---|---|
+  | [[grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation]] | $G$, of order $p^n$ with $n \ge 1$ | the elements of $G$, by conjugation | an element of the centre $Z(G)$ | the set has $p^n$ points, and $e$ is fixed | (b): $Z(G)$ has at least $p$ elements |
+  | [[grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation]] | $G$, of order $p^n$ | the elements of a normal subgroup $N \ne \lbrace e \rbrace$, by conjugation | an element of $N \cap Z(G)$ | the set has $p^k$ points with $k \ge 1$, and $e$ is fixed | (b): $N \cap Z(G)$ has at least $p$ elements |
+  | [[grp.actions.cauchy.proof-rotate-tuples-with-product-e]] | a cyclic group of order $p$, brought in from outside $G$ | the $p$-tuples of elements of $G$ with product $e$, by rotation | a tuple $(a, \dots, a)$ with $a^p = e$ | the set has $\lvert G \rvert^{p-1}$ points, a multiple of $p$ because $p$ divides $\lvert G \rvert$, and $(e, \dots, e)$ is fixed | (b): at least $p$ elements $a$ have $a^p = e$, so one of them is not $e$ |
+  | [[grp.sylow.conjugacy.proof-fixed-coset]] | any $p$-subgroup $H$ of $G$ | the left cosets of a subgroup $P$ of order $p^n$, by left multiplication | a coset $gP$ with $H \le gPg^{-1}$ | the set has $m$ points, and $p \nmid m$ | (a): $H$ lies in a conjugate of $P$ |
+  | [[grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others]] | a Sylow $p$-subgroup $S$ | the Sylow $p$-subgroups of $G$, by conjugation | a Sylow $p$-subgroup $R$ with $S \le N_G(R)$, and the only one is $R = S$ | there is exactly one fixed point | (c): the number $n_p$ of Sylow $p$-subgroups is congruent to $1$ |
+  | [[grp.sylow.counting.proof-fixed-cosets-of-the-sylow]] | a Sylow $p$-subgroup $S$ | the left cosets of $S$, by left multiplication | a coset $gS$ with $g \in N_G(S)$ | there are $[N_G(S) : S]$ fixed points | (c): $[G : S] \equiv [N_G(S) : S]$ |
+  | [[grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets]] | a subgroup $H$ of $G$ whose order is a power of $p$ | the left cosets of $H$, by left multiplication | a coset $gH$ with $g \in N_G(H)$ | there are $[N_G(H) : H]$ fixed points | (c): $[G : H] \equiv [N_G(H) : H]$ |
+
+  All congruences are modulo $p$.
+
+  *What the table shows*
+
+  In readings (a) and (b) the congruence produces an object: the set and the group were chosen so that a fixed point is the thing sought, a central element, an element of order $p$, a conjugate of $P$ that contains $H$. In reading (c) nothing is found. The fixed points were identified by a separate argument, and the congruence passes their number to the size of the set.
+
+  In the first two rows the group that acts is $G$ itself, the group the theorem is about. In the third it is a group of order $p$ brought in from outside. In the last four it is a $p$-subgroup of $G$, and $G$ need not itself be a $p$-group: the theorems in those rows are about $G$, and the congruence is applied to the subgroup, which can be the whole of $G$ only when $m = 1$.
+
+  The last three rows continue past the congruence. The sixth divides: since $[G : S] = n_p \, [N_G(S) : S]$ and $p$ does not divide $[N_G(S) : S]$, the congruence $[G : S] \equiv [N_G(S) : S]$ gives $n_p \equiv 1$, the conclusion that the fifth row reaches on a different set. The seventh is the sixth with any subgroup $H$ of order a power of $p$ in place of $S$, and it ends with reading (b): the coset $H$ is itself fixed, so if $p$ divides $[G : H]$ then at least $p$ cosets are fixed and $N_G(H) \ne H$. The fourth, sixth and seventh rows are one action, a $p$-subgroup multiplying the cosets of a subgroup, with the subgroup of order $p^n$ in the fourth and the acting group itself in the other two.
+
+  *An argument that is not one of these*
+
+  [[grp.sylow.existence.proof-wielandt-subsets]] also counts a set modulo $p$: the subsets of $G$ with $p^n$ elements, which $G$ moves by left translation. It is not a use of the fixed-point congruence. The group that acts is $G$ itself, whose order $p^n m$ is not a power of $p$ unless $m = 1$, and no fixed point is looked for or counted. What it reads from the residue is this: the number of points of the set is not a multiple of $p$, the sizes of the orbits add up to that number, so some orbit has size not divisible by $p$; and the stabiliser of a point of such an orbit has order divisible by $p^n$. The orbit sizes are added up as before, but the hypothesis that made every orbit size $1$ or a multiple of $p$ is gone, and with it the fixed points.
+parts:
+- id: readings
+  title: The three readings
+  reason: The comparison sorts the arguments by which side of the congruence each one knew.
+- id: table
+  title: The counts side by side
+  reason: Each row names the four things an argument has to choose before it can cite the congruence.
+- id: observations
+  title: What the table shows
+  reason: The acting group changes from the group of the theorem to an outside group to a subgroup, and three rows
+    share one action.
+- id: wielandt
+  title: An argument that is not one of these
+  reason: The proof of existence by subsets counts modulo $p$ with a group that need not be a $p$-group and looks
+    for no fixed points.
+compares:
+- grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
+- grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
+- grp.actions.cauchy.proof-rotate-tuples-with-product-e
+- grp.sylow.conjugacy.proof-fixed-coset
+- grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
+- grp.sylow.counting.proof-fixed-cosets-of-the-sylow
+- grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets
+source:
+  path: docs/vision/maps/orbit-sums.md
+  original: true
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.fixed-point-exists
+- grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
+- grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
+- grp.actions.cauchy.proof-rotate-tuples-with-product-e
+- grp.sylow.conjugacy.proof-fixed-coset
+- grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
+- grp.sylow.counting.proof-fixed-cosets-of-the-sylow
+- grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets
+- grp.actions.p-subgroup-fixes-a-coset
+- grp.sylow.existence.proof-wielandt-subsets
+requires:
+- atom: grp.actions.fixed-point-congruence
+  capability: state
+  reason: Every row is one application of this congruence, and the reader must have its two sides in mind to say
+    which was known.
+- atom: grp.actions.fixed-point-exists
+  capability: state
+  reason: Reading (a) is part of its first statement, and reading (b) is its second.
+- atom: grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
+  capability: read
+  reason: 'The row for the centre is read from this proof: conjugation of a group of order $p^n$ on itself, with
+    $e$ as the fixed point known beforehand.'
+- atom: grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
+  capability: read
+  reason: Its row is read from this proof, where the set acted on is a normal subgroup and not the whole group.
+- atom: grp.actions.cauchy.proof-rotate-tuples-with-product-e
+  capability: read
+  reason: 'Its row is read from this proof: the set of tuples, its size, the rotation and the constant tuples that
+    are fixed.'
+- atom: grp.sylow.conjugacy.proof-fixed-coset
+  capability: read
+  reason: Its row is read from this proof, the one use of the congruence here in which a fixed point is produced
+    with none known.
+- atom: grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
+  capability: read
+  reason: Its row is read from this proof, where a Sylow subgroup is shown to fix only itself.
+- atom: grp.sylow.counting.proof-fixed-cosets-of-the-sylow
+  capability: read
+  reason: 'Its row is read from this proof, including the division by $[N_G(S) : S]$ that follows the congruence.'
+- atom: grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets
+  capability: read
+  reason: Its row is read from this proof, including its closing use of the fixed coset $H$.
+relations:
+- relation: uses
+  target: grp.actions.p-subgroup-fixes-a-coset
+  reason: The argument of the fourth row cites this statement, and the congruence is applied in its proof.
+- relation: contrasts-with
+  target: grp.sylow.existence.proof-wielandt-subsets
+  reason: That proof counts a set modulo p under the whole group, which need not be a p-group, and finds an orbit of
+    size prime to p; the seven compared here count the fixed points of a p-group.
+- relation: illuminates
+  target: tech.count-fixed-points-mod-p
+  reason: Each row is one occurrence of that technique, with the choices the technique asks for filled in.

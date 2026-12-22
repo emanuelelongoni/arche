@@ -1,0 +1,29 @@
+id: dev.grp.products.complements.no-copy-inside.check-06
+development: dev.grp.products.complements.no-copy-inside
+about:
+  atom: grp.products.no-complement-when-subgroups-all-meet
+capability: recognise
+form: choice
+question: |-
+  Select every group in which any two subgroups other than the trivial one have an element other than the identity in common, that is, every group that satisfies the hypothesis of the statement. Here $C_n$ is the cyclic group of order $n$ and $V_4$ is the Klein four-group.
+choice:
+  multiple: true
+  options:
+  - '$C_8$'
+  - '$C_6$'
+  - '$Q_8$'
+  - '$V_4$'
+  - '$\mathbb{Z}$'
+  - '$S_3$'
+  answer: [0, 2, 4]
+explanation: |-
+  $C_8$ is cyclic of order $2^3$, so its subgroup of order $2$ lies in every non-trivial subgroup: instance (a). $Q_8$ has $\lbrace \pm 1 \rbrace$ inside every non-trivial subgroup: instance (b). In $\mathbb{Z}$ two non-zero subgroups share a non-zero product: instance (c).
+
+  The other three fail, and in each the two subgroups that show it are a normal subgroup and a complement of it. In $C_6 = \lbrace 0, \dots, 5 \rbrace$ the subgroups $\lbrace 0, 3 \rbrace$ and $\lbrace 0, 2, 4 \rbrace$ meet only in $0$. In $V_4$ two different subgroups of order $2$ meet only in the identity. In $S_3$ the subgroups $A_3$ and $\lbrace e, (1\,2) \rbrace$ meet only in $e$.
+lean:
+  path: lean/Arche/Developments/ProductsComplementsNoCopyInside/Check06.lean
+  declaration: Arche.Developments.ProductsComplementsNoCopyInside.Check06.certificate
+  scope: "All six options. C₈ and Q₈ have a common nonidentity power, integer subgroups share a nonzero product, and explicit disjoint nontrivial subgroups refute C₆, V₄ and S₃. No assertion about normality or full products of these pairs."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

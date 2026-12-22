@@ -2,15 +2,32 @@ id: grp.actions.action-on-subsets
 kind: definition
 cluster: actions
 status: draft
+title: The actions of a group on its subsets
+gist: A group moves its own subsets in two ways, by left translation and by conjugation.
 body: |-
-  **Definition and proposition (actions on subsets).** Let $\mathcal{P}(G)$ be the set of all subsets of $G$, and for a whole number $k$ let $\mathcal{P}_k(G)$ be the set of subsets with exactly $k$ elements.
+  *The two rules*
+
+  Let $G$ be a group. Let $\mathcal{P}(G)$ be the set of all subsets of $G$, and for a whole number $k$ let $\mathcal{P}_k(G)$ be the set of subsets with exactly $k$ elements. For $a \in G$ and a subset $S$ of $G$:
 
   - *Left translation*: $a \cdot S = aS$.
   - *Conjugation*: $a \cdot S = aSa^{-1}$.
 
-  Each rule is an action of $G$ on $\mathcal{P}(G)$, and each keeps the number of elements of a subset, so each restricts to an action on $\mathcal{P}_k(G)$ for every $k$.
+  *That they are actions*
+
+  Each rule is an action of $G$ on $\mathcal{P}(G)$, and each keeps the number of elements of a subset, so each restricts to an action on $\mathcal{P}_k(G)$ for every $k$. This is the statement [[grp.actions.subset-actions-preserve-size]].
+
+  *How they sit among other actions*
 
   Conjugation of subsets carries subgroups to subgroups; restricted to $\mathrm{Sub}(G)$ it is the action of [[grp.actions.conjugation-on-subgroups]], and restricted to the one-element subsets $\lbrace x \rbrace$ it is the action of $G$ on itself by conjugation ([[grp.actions.class-equation]]). Left translation does not keep subgroups: $aH$ is a subgroup only when $e \in aH$, that is when $a \in H$. Right translation $S \mapsto Sa$ is a left action only when $G$ is abelian; the rule $a \cdot S = Sa^{-1}$ is a left action in every group.
+parts:
+- id: rules
+  title: The two rules
+- id: actions
+  title: That they are actions
+  reason: The definition is of use only because both rules are actions that keep the size of a subset, and that assertion is a statement of its own.
+- id: neighbours
+  title: How they sit among other actions
+  reason: Conjugation restricts to subgroups and to single elements, translation does neither, and right translation needs an inverse to be a left action.
 source:
   path: lessons/groups/actions/07-subgroups-and-subsets.md
   first: 174
@@ -18,3 +35,18 @@ source:
 references:
 - grp.actions.class-equation
 - grp.actions.conjugation-on-subgroups
+- grp.actions.subset-actions-preserve-size
+requires:
+- atom: grp.actions.action
+  capability: read
+  reason: Both rules are offered as actions of the group on the set of its subsets.
+relations:
+- relation: uses
+  target: grp.actions.subset-actions-preserve-size
+  reason: That statement asserts that the two rules defined here are actions, that they keep the size of a subset, and when right translation is a left action.
+- relation: generalises
+  target: grp.actions.conjugation-on-subgroups
+  reason: Conjugation of subsets, restricted to the subsets that are subgroups, is that action.
+- relation: illuminates
+  target: grp.actions.class-equation
+  reason: Conjugation of subsets, restricted to the one-element subsets, is the action of the group on itself by conjugation, whose orbit sum is the class equation.

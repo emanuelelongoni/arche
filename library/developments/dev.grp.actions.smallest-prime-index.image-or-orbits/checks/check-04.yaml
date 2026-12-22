@@ -1,0 +1,28 @@
+id: dev.grp.actions.smallest-prime-index.image-or-orbits.check-04
+development: dev.grp.actions.smallest-prime-index.image-or-orbits
+about:
+  atom: grp.actions.smallest-prime-index.proof-index-of-core-divides-p-minus-one-factorial
+  step: s3
+capability: reconstruct
+form: blanks
+question: |-
+  Rebuild step 3 of the proof. Here $m = [H : N]$, and $p$ is the smallest prime dividing $|G|$. For each blank choose what follows from the fact named just before it, taken alone.
+blanks:
+  text: |-
+    Suppose $m > 1$, and let $q$ be a prime dividing $m$. Since $m$ divides $(p-1)!$, we get {{1}}. Since $m$ divides $|G|$, we get {{2}}. The two cannot both hold, so $m = 1$.
+  items:
+  - options: ["q < p", "q > p", "q = p"]
+    answer: 0
+  - options: ["q ≥ p", "q < p", "q = p"]
+    answer: 0
+explanation: |-
+  If $m$ divides $(p-1)! = 1 \cdot 2 \cdots (p-1)$ then the prime $q$ divides that product, so it divides one of the factors $j$, and $q \le j \le p - 1 < p$. This excludes $q > p$ and $q = p$.
+
+  If $m$ divides $|G|$ then $q$ is a prime dividing $|G|$, and $p$ is the smallest such prime, so $q \ge p$. Neither $q < p$ nor $q = p$ follows from this alone: with $|G| = 15$, $p = 3$ and $m = 5$ the prime $q = 5$ divides $m$, and $5$ is neither smaller than $3$ nor equal to it.
+lean:
+  path: lean/Arche/Developments/ActionsSmallestPrimeIndexImageOrOrbits/Check04.lean
+  declaration: Arche.Developments.ActionsSmallestPrimeIndexImageOrOrbits.Check04.certificate
+  scope: "Proves the strict upper bound from the factorial alone, excludes both alternatives, proves the lower bound from least primality and uses 5 dividing 15 to refute both alternatives as general consequences. Proves the combined divisibilities force one. The example is arithmetic only."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

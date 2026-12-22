@@ -1,6 +1,6 @@
 id: grp.homs.order-of-image-index
 kind: statement
-body: 'For a group homomorphism f from G to H, |im f| equals [G : ker f].'
+body: 'For a group homomorphism $f$ from $G$ to $H$, $|\operatorname{im} f|$ equals $[G : \ker f]$.'
 cluster: homomorphisms
 status: draft
 source:
@@ -8,3 +8,12 @@ source:
   first: 200
   last: 207
 references: []
+title: The image and the index of the kernel
+gist: A homomorphism takes as many values as its kernel has cosets.
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: The kernel and the image are those of the homomorphism $f$.
+- atom: grp.cosets.index
+  capability: read
+  reason: '$[G : \ker f]$ is the number of cosets of the kernel in $G$.'

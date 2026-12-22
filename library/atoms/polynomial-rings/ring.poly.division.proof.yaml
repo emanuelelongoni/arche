@@ -1,0 +1,89 @@
+id: ring.poly.division.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Cancel the highest term from the left
+gist: Subtracting a suitable left multiple lowers the degree, and no nonzero left multiple can fit inside the
+  remainder bound.
+body: |-
+  *The idea*
+
+  Only the two leading terms can reach the sum of the degrees. Their coefficients might multiply to zero, but a unit on the right prevents this. It also lets us turn the divisor into a monic polynomial. Each subtraction can then erase the current highest term without disturbing any higher coefficient.
+
+  *The argument*
+
+  *Step 1.* For nonzero $h$, $\deg(hg)=\deg h+\deg g$. Write $d=\deg g$ and $u$ for its leading coefficient. With $e=\deg h$ and leading coefficient $c$, the product rule in [[ring.poly.degree]] gives just $cu$ at degree $e+d$. A larger exponent would require a term above the degree of one of the factors. The coefficient $cu$ survives because $cu=0$ would give $c=0$ on multiplying on the right by $u^{-1}$.
+
+  *Step 2.* It suffices for existence to divide by the monic polynomial $G=u^{-1}g$. Multiplying on the left by the inverse of the leading coefficient $u$ preserves the degree because $u^{-1}u=1$. If $f=QG+r$ then $f=(Qu^{-1})g+r$ by associativity [[ring.divisors.ring]]. This order avoids moving $u^{-1}$ through any other coefficient.
+
+  *Step 3.* The quotient and remainder exist. Use induction on degree [[grp.order.well-founded-induction]], starting with zero. When $f=0$ or $\deg f<d$, take $Q=0$ and $r=f$. Otherwise let $n=\deg f$ and let $a_n$ be its leading coefficient. Set
+  $$M=a_n X^{n-d},\qquad F=f-MG.$$
+  Since $G$ is monic, the product calculation above gives $MG$ leading term $a_nX^n$. Subtraction therefore leaves $F=0$ or $\deg F<n$. The induction hypothesis writes $F=PG+r$ with $\deg r<d$. Add the removed multiple back before undoing the normalisation.
+  $$f=(P+M)G+r=\big((P+M)u^{-1}\big)g+r.$$
+  Thus the quotient for $g$ is $(P+M)u^{-1}$, with the very same remainder. When $d=0$ only the zero polynomial has sufficiently small degree.
+
+  *Step 4.* The quotient and remainder are unique. Suppose $qg+r=sg+t$ with both remainders of degree less than $d$. Subtraction gives
+  $$(q-s)g=t-r.$$
+  The right side has no coefficient at degree $d$ or higher, whereas the product calculation in Step 1 gives degree $\deg(q-s)+d\ge d$ on the left if $q-s\ne0$. Therefore $q=s$, and cancellation in the additive group gives $r=t$. $\blacksquare$
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: apply
+  reason: Identify the sole possible contribution at the top exponent.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Associate the inverse with the quotient on its left.
+- atom: grp.order.well-founded-induction
+  capability: apply
+  reason: Apply the division construction to the strictly shorter dividend.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: leading
+  title: Control the degree of a multiple
+  output: For nonzero $h$, $\deg(hg)=\deg h+\deg g$.
+- id: monic
+  title: Normalise the divisor
+  output: It suffices for existence to divide by the monic polynomial $G=u^{-1}g$.
+- id: subtract
+  title: Reduce the dividend
+  output: The quotient and remainder exist.
+  after:
+  - leading
+  - monic
+- id: unique
+  title: Compare two short remainders
+  output: The quotient and remainder are unique.
+  after:
+  - leading
+hypotheses:
+- hypothesis: The ring has an identity and associative distributive multiplication.
+  used_in:
+  - leading
+  - monic
+  - subtract
+  - unique
+- hypothesis: The divisor is nonzero and has invertible leading coefficient.
+  used_in:
+  - leading
+  - monic
+- hypothesis: Both candidate remainders have degree strictly less than the divisor.
+  used_in:
+  - unique
+lean:
+  path: lean/Arche/Lessons/Rings/RightDivision.lean
+  declaration: Arche.RightDivision.division
+  scope: Every nonzero divisor with unit leading coefficient in a possibly noncommutative ring. lower and divideMonic
+    cancel the leading term by recursion, and unique compares the difference of the remainders.
+proves: ring.poly.division
+techniques:
+- atom: tech.induct-along-a-well-ordering
+  span:
+  - subtract
+  citation: Recur on a strictly smaller degree, including the zero polynomial first.

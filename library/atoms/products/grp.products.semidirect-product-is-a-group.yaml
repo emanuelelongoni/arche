@@ -2,8 +2,10 @@ id: grp.products.semidirect-product-is-a-group
 kind: statement
 cluster: products
 status: draft
+title: The semidirect product is a group
+gist: The twisted multiplication on pairs satisfies the group axioms, with an explicit identity and inverse, and the group has $|N|\,|H|$ elements when both factors are finite.
 body: |-
-  **Theorem (the semidirect product is a group).** With $N$, $H$ and $\varphi$ as in the definition, $N \rtimes_\varphi H$ is a group. Its identity is $(e, e)$ and the inverse of $(n, h)$ is
+  Let $N$ and $H$ be groups and let $\varphi : H \to \operatorname{Aut}(N)$ be a homomorphism, with $\varphi_h$ written for $\varphi(h)$. Then the semidirect product $N \rtimes_\varphi H$ of [[grp.products.semidirect-product]] is a group. Its identity is $(e, e)$ and the inverse of $(n, h)$ is
 
   $$(n, h)^{-1} = \bigl(\varphi_{h^{-1}}(n^{-1}),\ h^{-1}\bigr) .$$
 
@@ -12,4 +14,9 @@ source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 175
   last: 181
-references: []
+references:
+- grp.products.semidirect-product
+requires:
+- atom: grp.products.semidirect-product
+  capability: state
+  reason: The theorem is about the set of pairs with the multiplication defined there, and its inverse formula is written with the same $\varphi_h$.

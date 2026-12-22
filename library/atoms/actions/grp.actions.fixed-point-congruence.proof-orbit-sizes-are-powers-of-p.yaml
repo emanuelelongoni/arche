@@ -3,19 +3,21 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof A of the fixed-point congruence: every non-trivial orbit has size a multiple of $p$.**
+  *The idea*
 
-  *Idea.* Orbit sizes divide $p^n$, so they are powers of $p$; the orbits of size more than $1$ therefore contribute multiples of $p$ to $|X|$, and only the fixed points are left over.
+  Orbit sizes divide $p^n$, so they are powers of $p$; the orbits of size more than $1$ therefore contribute multiples of $p$ to $|X|$, and only the fixed points are left over.
 
-  *Statement 1.* Let $x \in X$. By [[grp.actions.orbit-stabiliser-index]] and [[grp.actions.orbit-stabiliser-finite-count]], $|G \cdot x| = [G : G_x] = p^n / |G_x|$, which divides $p^n$. By uniqueness of factorisation into primes, the positive divisors of $p^n$ are $p^0, p^1, \dots, p^n$. So $|G \cdot x| = p^t$ with $0 \le t \le n$. If the orbit has more than one point then $t \ge 1$ and $p$ divides $p^t$.
+  *The argument*
 
-  *Statement 2.* By statement 1, $k = p$ divides every index $[G : G_x]$ that is greater than $1$. By the orbit equation ([[grp.actions.orbit-equation]]),
+  *Step 1.* The size of every orbit divides $p^n$. Let $x \in X$. By [[grp.actions.orbit-stabiliser-index]] and [[grp.actions.orbit-stabiliser-finite-count]], $|G \cdot x| = [G : G_x] = p^n / |G_x|$, which divides $p^n$.
+
+  *Step 2.* Every orbit has size $p^t$ with $0 \le t \le n$, and $p$ divides the size of an orbit with more than one point. By uniqueness of factorisation into primes, the positive divisors of $p^n$ are $p^0, p^1, \dots, p^n$. So $|G \cdot x| = p^t$ with $0 \le t \le n$. If the orbit has more than one point then $t \ge 1$ and $p$ divides $p^t$. This is the assertion on orbit sizes.
+
+  *Step 3.* $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$. By Step 2, $k = p$ divides every index $[G : G_x]$ that is greater than $1$. By the orbit equation ([[grp.actions.orbit-equation]]),
 
   $$|X| - |\operatorname{Fix}_G(X)| = \sum_{x \in R'} [G : G_x] ,$$
 
-  where $R'$ is a set of representatives of the orbits with more than one point, and every term on the right is a multiple of $p$. So $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$.
-
-  $\blacksquare$
+  where $R'$ is a set of representatives of the orbits with more than one point, and every term on the right is a multiple of $p$. So $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$. $\blacksquare$
 source:
   path: lessons/groups/actions/08-fixed-point-congruence.md
   first: 176
@@ -27,6 +29,12 @@ cited_uses:
   citation: '[[grp.actions.orbit-stabiliser-finite-count]], [[grp.actions.orbit-equation]].'
 proves: grp.actions.fixed-point-congruence
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Actions/FixedPoints.lean
+  declaration: Arche.FixedPoints.byOrbits
+  scope: For every finite action of a group of order p^n with p prime, sizeOneOrbit uses the stabiliser
+    index and product to prove the bounded power and divisibility assertions (s1–s2). In s3 removeOnce
+    separates fixed points and byOrbits sums the remaining orbit sizes modulo p.
 references:
 - grp.actions.fixed-points-divisibility
 - grp.actions.orbit-equation
@@ -39,10 +47,59 @@ annotations:
   - Direct. Statement 2 is the case $k = p$ of [[grp.actions.fixed-points-divisibility]], and the argument
     above is the proof of that statement written out again with $p$ for $k$.
 requires:
+- atom: grp.actions.orbit-stabiliser-index
+  capability: apply
+  reason: Write the size of the orbit of x as the index of its stabiliser.
 - atom: grp.actions.orbit-stabiliser-finite-count
   capability: apply
   reason: Make each orbit size divide the finite prime-power order of the acting group.
 - atom: grp.actions.orbit-equation
   capability: apply
-  reason: Subtract the fixed-point count and express the difference as a sum of the sizes divisible by
-    p.
+  reason: Subtract the fixed-point count and express the difference as a sum of the sizes divisible by p.
+title: Orbit sizes are powers of $p$
+gist: 'Both assertions of the theorem: orbit–stabiliser gives the size of each orbit, and the orbit equation read
+  modulo $p$ gives the congruence.'
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It proves the assertion on orbit sizes first, because the congruence is deduced from it.
+steps:
+- id: s1
+  title: Orbit sizes divide the order
+  output: For every $x \in X$, $|G \cdot x| = p^n / |G_x|$ divides $p^n$.
+- id: s2
+  title: Orbit sizes are powers of the prime
+  output: Every orbit has size $p^t$ with $0 \le t \le n$, and an orbit with more than one point has size divisible
+    by $p$.
+  after:
+  - s1
+- id: s3
+  title: Reduce the orbit equation
+  output: $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$.
+  after:
+  - s2
+hypotheses:
+- hypothesis: $G$ acts on $X$
+  used_in:
+  - s1
+  - s3
+- hypothesis: $G$ has order $p^n$
+  used_in:
+  - s1
+- hypothesis: $p$ is a prime
+  used_in:
+  - s2
+- hypothesis: $X$ is finite
+  used_in:
+  - s3
+techniques:
+- atom: tech.count-fixed-points-mod-p
+  citation: The whole proof is the move in general form, for any action of a group of order $p^n$.
+  span: whole
+- atom: tech.orbit-sizes-divide-the-order
+  citation: Steps 1 and 2 make each orbit size a divisor of $p^n$ and read off what such a divisor can be.
+  span:
+  - s1
+  - s2

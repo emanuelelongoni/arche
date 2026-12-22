@@ -3,20 +3,29 @@ kind: statement
 cluster: sylow
 status: draft
 body: |-
-  **Lemma (what the normaliser of a Sylow subgroup can contain).** Let $S$ be a Sylow $p$-subgroup of the finite group $G$, that is, a maximal $p$-subgroup, and let $N = N_G(S)$. Then:
+  *The statement*
+
+  Let $S$ be a Sylow $p$-subgroup of the finite group $G$, that is, a maximal $p$-subgroup, and let $N = N_G(S)$. Then:
 
   1. every $p$-subgroup $T$ of $G$ with $T \le N$ satisfies $T \le S$;
   2. every $p$-element of $N$ lies in $S$;
   3. $p$ does not divide the index $[N : S]$;
   4. $S$ is the only Sylow $p$-subgroup of $G$ contained in $N$, and the only Sylow $p$-subgroup of the group $N$.
 
-  The hypothesis $T \le N$ in part 1 says that $T$ *normalises* $S$: $tSt^{-1} = S$ for every $t \in T$. Parts 2 and 3 were set as an exercise in the first lesson of the cluster ([[x.grp.sylow.sylow-subgroups.16]]); they are proved here because everything below rests on them. Maximality of $S$ is used in every part; without it parts 1, 2 and 3 are false ([[grp.sylow.false-normalising-p-subgroup-lies-inside]]).
+  *How the parts depend on one another*
+
+  Part 1 is [[grp.sylow.p-subgroup-normalising-a-sylow-lies-inside]], which is stated and proved apart: its proof needs the product formula and no quotient group. Parts 2 and 4 follow from part 1 and the maximality of $S$. Part 3 is the one that needs more: the proofs recorded for this lemma obtain it from Cauchy's theorem in the quotient group $N/S$ and the correspondence theorem.
+
+  *The hypotheses*
+
+  The hypothesis $T \le N$ in part 1 says that $T$ *normalises* $S$: $tSt^{-1} = S$ for every $t \in T$. Parts 2 and 3 are also set as a problem, [[x.grp.sylow.sylow-subgroups.16]]. Maximality of $S$ is used in every part; without it parts 1, 2 and 3 are false ([[grp.sylow.false-normalising-p-subgroup-lies-inside]]).
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 124
   last: 133
 references:
 - grp.sylow.false-normalising-p-subgroup-lies-inside
+- grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
 - x.grp.sylow.sylow-subgroups.16
 relations:
 - relation: contrasts-with
@@ -24,3 +33,29 @@ relations:
   reason: For a Sylow p-subgroup S the index [N(S):S] is prime to p; for a p-subgroup H that is not a
     Sylow p-subgroup the index [N(H):H] is divisible by p (Exercise 14), as it is for a proper subgroup
     of a p-group.
+- relation: generalises
+  target: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
+  reason: That statement is part 1 alone, separated so that it can be cited without quotient groups.
+- relation: contrasts-with
+  target: grp.sylow.false-normalising-p-subgroup-lies-inside
+  reason: Parts 1, 2 and 3 for a p-subgroup that is not maximal, which are false.
+title: What the normaliser of a Sylow subgroup can contain
+gist: Inside the normaliser of a maximal p-subgroup S, everything of p-power order already lies in S,
+  and the index of S is prime to p.
+parts:
+- id: statement
+  title: The statement
+- id: dependence
+  title: How the parts depend on one another
+  reason: Only part 3 needs a quotient group, and part 1, the part that the fixed-point counts on Sylow
+    subgroups cite, does not.
+- id: hypotheses
+  title: The hypotheses
+  reason: Maximality is used in all four parts, and three of them fail without it.
+requires:
+- atom: grp.sylow.sylow-subgroup
+  capability: read
+  reason: S is a maximal p-subgroup, and part 4 speaks of the Sylow p-subgroups of G and of N.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: All four parts are about the subgroup N_G(S).

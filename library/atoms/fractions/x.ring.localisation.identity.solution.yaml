@@ -1,0 +1,42 @@
+id: x.ring.localisation.identity.solution
+kind: solution
+cluster: fractions
+status: draft
+title: The diagonal class fixes every factor
+gist: Scaling both entries by $m$ keeps the cross products equal.
+body: |-
+  *The answer*
+
+  The class $m/m$ is the identity. The relevant comparison is between two names for the same fraction, so $m$ need not be invertible in $R$.
+
+  *The argument*
+
+  *Step 1.* Both products with $a/n$ equal $a/n$. By [[ring.localisation.arithmetic]] the product in either order is $ma/(mn)$. Since $(ma)n-a(mn)=0$, the witness $1$ gives $ma/(mn)=a/n$ by [[ring.localisation.relation]]. This proves the identity property of [[ring.localisation.identity]] for every $m\in M$. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Obtain the two equal products by multiplication of names.
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Compare the scaled and original pairs.
+- atom: ring.localisation.identity
+  capability: recognise
+  reason: Identify the class by its action on all factors.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: compare
+  title: Test an arbitrary product
+  output: Both products with $a/n$ equal $a/n$.
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationClasses.lean
+  declaration: Arche.Rings.LocalisationClasses.identity
+  scope: The two products are checked using a general fraction representative.
+solves: x.ring.localisation.identity

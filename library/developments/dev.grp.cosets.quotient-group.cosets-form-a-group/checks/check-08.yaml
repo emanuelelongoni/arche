@@ -1,0 +1,28 @@
+id: dev.grp.cosets.quotient-group.cosets-form-a-group.check-08
+development: dev.grp.cosets.quotient-group.cosets-form-a-group
+about:
+  atom: grp.cosets.false-quotient-is-a-subgroup.witness
+capability: recognise
+form: choice
+question: |-
+  For which of the following pairs is $G/N$ **not** isomorphic to any subgroup of $G$? Select all such pairs. Here $V$ is the normal subgroup of order $4$ in $S_4$ and $Z = \lbrace e, r^2 \rbrace$ in $D_4$, as in the examples.
+choice:
+  multiple: true
+  options:
+  - '$G = \mathbb{Z}/4$, $N = \lbrace 0, 2 \rbrace$'
+  - '$G = Q_8$, $N = \lbrace 1, -1 \rbrace$'
+  - '$G = \mathbb{Z}$, $N = 2\mathbb{Z}$'
+  - '$G = D_4$, $N = Z$'
+  - '$G = S_4$, $N = V$'
+  answer: [1, 2]
+explanation: |-
+  $Q_8/\lbrace 1, -1 \rbrace$ is a four-group, with three elements of order $2$, and $Q_8$ has only one element of order $2$. $\mathbb{Z}/2\mathbb{Z}$ has an element of order $2$ and $\mathbb{Z}$ has none. An isomorphism from the quotient onto a subgroup of $G$ would carry each element of order $2$ to an element of order $2$, and different elements to different ones ([[grp.foundations.isomorphism-preserves-element-orders]]). So in these two cases there is no such subgroup. These are the two witnesses.
+
+  In the other three there is one. In $\mathbb{Z}/4$ the quotient by $\lbrace 0, 2 \rbrace$ has order $2$ and is isomorphic to $\lbrace 0, 2 \rbrace$ itself, as the witness notes. $D_4/Z$ is a four-group and so is the subgroup $\lbrace e, r^2, s, r^2 s \rbrace$ of $D_4$. $S_4/V$ is isomorphic to $S_3$, and the permutations in $S_4$ that fix one point form a subgroup isomorphic to $S_3$. The last two are the cases the false claim gives as its temptation.
+lean:
+  path: lean/Arche/Developments/CosetsQuotientGroupCosetsFormAGroup/Check08.lean
+  declaration: Arche.Developments.CosetsQuotientGroupCosetsFormAGroup.Check08.certificate
+  scope: "Proves injective homomorphisms from the indicated quotients into ZMod 4, DihedralGroup 4 and the permutations of Fin 4, and excludes them for QuaternionGroup 2 and the integers. Identifies the first two kernels explicitly. In S₄ builds the normal subgroup of order four from its listed elements, and the embedding comes from the stabilizer of a point, which maps bijectively to the quotient. The types of the quotients and the element counts in the explanation are not stated."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra, strengthened by Opus 5.6

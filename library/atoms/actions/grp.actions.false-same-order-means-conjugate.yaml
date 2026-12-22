@@ -3,12 +3,27 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "two elements of the same order are conjugate."**
+  *The false claim*
 
-  *Why it is tempting.* The converse is true: conjugate elements have the same order ([[grp.actions.conjugacy-class]]). And in $S_3$ and $D_4$, elements of the same order are often conjugate.
+  Two elements of the same order are conjugate.
+
+  *Why it is tempting*
+
+  The converse is true: conjugate elements have the same order ([[grp.actions.conjugacy-class-properties]]). And in $S_3$ and $D_4$, elements of the same order are often conjugate.
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 409
   last: 417
 references:
-- grp.actions.conjugacy-class
+- grp.actions.conjugacy-class-properties
+title: Elements of equal order need not be conjugate
+gist: Order is constant on a conjugacy class, but one order can be spread over several classes.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+requires:
+- atom: grp.actions.conjugacy-class-properties
+  capability: state
+  reason: Its last assertion, that conjugate elements have the same order, is the true converse of the claim.

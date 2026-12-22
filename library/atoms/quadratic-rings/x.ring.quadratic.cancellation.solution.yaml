@@ -1,0 +1,56 @@
+id: x.ring.quadratic.cancellation.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: Two ways to test a multiplier
+gist: Cancellation characterises domains under both standing assumptions.
+body: |-
+  *Answer*
+
+  The equivalence holds. Without nontriviality the zero ring cancels vacuously, and without commutativity the real quaternions cancel by inversion. Neither is an integral domain.
+
+  *The argument*
+
+  *Step 1.* Both directions hold under the given hypotheses. By [[ring.quadratic.cancellation]], in a domain $ab=ac$ gives $a(b-c)=0$, so $a\ne0$ forces $b=c$. Conversely $ab=0=a0$ gives $b=0$ for $a\ne0$. Commutativity and $1\ne0$ supply the remaining domain requirements.
+
+  *Step 2.* Both restrictions are necessary. [[ring.quadratic.false-trivial.witness]] has no nonzero factor to test, while [[ring.quadratic.false-noncommutative.witness]] has inverses for all such factors but $ij\ne ji$. Both satisfy the implication and fail a defining condition of a domain. $\blacksquare$
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 23
+  last: 23
+references: []
+requires:
+- atom: ring.quadratic.cancellation
+  capability: apply
+  reason: Read both directions of the nonzero multiplier criterion.
+- atom: ring.quadratic.false-trivial.witness
+  capability: apply
+  reason: Test the implication when the identities coincide.
+- atom: ring.quadratic.false-noncommutative.witness
+  capability: apply
+  reason: Test the implication with the order of factors fixed.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the criterion
+  output: Both directions hold under the given hypotheses.
+  after: []
+- id: s2
+  title: Drop each hypothesis
+  output: Both restrictions are necessary.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
+  declaration: Arche.QuadraticDomains.cancellationExercise
+  scope: Includes the commutative criterion, the singleton case and the noncommutative division ring witness
+    with both its cancellation law and distinct identities.
+solves: x.ring.quadratic.cancellation
+hypotheses:
+- hypothesis: $R$ is commutative and $1\ne0$.
+  used_in:
+  - s1

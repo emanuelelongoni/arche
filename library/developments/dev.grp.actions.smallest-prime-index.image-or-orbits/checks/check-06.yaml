@@ -1,0 +1,22 @@
+id: dev.grp.actions.smallest-prime-index.image-or-orbits.check-06
+development: dev.grp.actions.smallest-prime-index.image-or-orbits
+about:
+  atom: grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+capability: explain
+form: locate
+question: |-
+  Here is the second proof, step by step. Select every step that uses the hypothesis that no prime smaller than $p$ divides $|G|$.
+locate:
+  proof: grp.actions.smallest-prime-index.proof-orbits-of-h-on-cosets-are-points
+  answer: [s3]
+explanation: |-
+  Only step 3 uses it. Step 1 uses $p$ as the number of cosets and nothing about primes. Step 2 is two divisibilities that hold for any finite group and any subgroup acting. Step 4 does not mention $p$.
+
+  The example of $S_3$ with $H = \lbrace e, (1\,2) \rbrace$ and $p = 3$ shows the same thing. There $3$ is a prime dividing $6$, and the smaller prime $2$ divides $6$ as well. What steps 1 and 2 say is true there: $H$ fixes the coset $H$, the other orbit lies among the remaining two cosets, and the orbit sizes $1$ and $2$ divide $6$. What step 3 says is false there, since one orbit has two cosets.
+lean:
+  path: lean/Arche/Developments/ActionsSmallestPrimeIndexImageOrOrbits/Check06.lean
+  declaration: Arche.Developments.ActionsSmallestPrimeIndexImageOrOrbits.Check06.certificate
+  scope: "Proves the fixed coset, bound, divisibilities and final implication without a least prime assumption. Under that assumption all orbits are singletons. An index-three subgroup of S₃ refutes that conclusion without it. Identifying the textual use in step 3 is a reading judgment."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

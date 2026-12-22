@@ -3,9 +3,13 @@ kind: statement
 cluster: actions
 status: draft
 body: |-
-  **Theorem (the fixed-point congruence for any $p$-group).** Let $p$ be a prime and let $G$ be a $p$-group, finite or infinite: every element of $G$ has finite order, and that order is a power of $p$ ([[grp.pgroups.p-group]]). Let $G$ act on a finite set $X$, and let $X^G$ be the set of points fixed by every element of $G$. Then
+  *The statement*
+
+  Let $p$ be a prime and let $G$ be a $p$-group, finite or infinite: every element of $G$ has finite order, and that order is a power of $p$ ([[grp.pgroups.p-group]]). Let $G$ act on a finite set $X$, and let $X^G$ be the set of points fixed by every element of $G$. Then
 
   $$|X^G| \equiv |X| \pmod p .$$
+
+  *The hypotheses*
 
   The set $X$ may be empty, and then both sides are $0$. Its finiteness cannot be left out, since the congruence compares two whole numbers. $G$ is not assumed to be finite, and so need not have an order $p^n$.
 source:
@@ -29,5 +33,14 @@ relations:
     of this one.
 - relation: generalises
   target: grp.actions.fixed-point-congruence
-  reason: Part 2 of that theorem is the case of a group of order p^n. Its bound on the exponent of an orbit size
-    has no counterpart for an infinite group.
+  reason: The congruence of that theorem is the case of a group of order p^n. Its assertion on orbit sizes bounds
+    the exponent by n, which has no counterpart for an infinite group.
+title: The fixed-point congruence for any $p$-group
+gist: 'The congruence needs the set to be finite and not the group: an infinite group whose elements all have order
+  a power of $p$ obeys it too.'
+parts:
+- id: statement
+  title: The statement
+- id: hypotheses
+  title: The hypotheses
+  reason: Finiteness is asked of the set and dropped for the group, the reverse of what an order $p^n$ suggests.

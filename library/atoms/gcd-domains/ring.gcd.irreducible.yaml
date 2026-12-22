@@ -1,0 +1,23 @@
+id: ring.gcd.irreducible
+kind: statement
+cluster: gcd-domains
+status: draft
+title: An irreducible divisor of a product
+gist: An irreducible missing the first factor must divide the second if the relevant scaled gcd exists.
+body: Let $R$ be an integral domain in the sense of [[ring.forced.domain]]. Suppose $x\in R$ is irreducible
+  as in [[ring.content.criteria]], $x\mid ab$ and $x\nmid a$ for $a,b\in R$. If $ab,xb$ have a gcd [[ring.gcd.extrema]],
+  then $x\mid b$.
+source:
+  path: library/evidence/divisor-duality.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Keep the domain hypothesis for the scaled gcd test.
+- atom: ring.content.criteria
+  capability: read
+  reason: Require a nonzero nonunit with no factorisation into two nonunits.
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Test gcd existence for the pair containing the irreducible factor.

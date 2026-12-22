@@ -1,0 +1,26 @@
+id: x.ring.quadratic.cancellation
+kind: problem
+cluster: quadratic-rings
+status: draft
+title: Cancellation and the domain law
+gist: Compare two tests on products and examine the role of the standing hypotheses.
+body: Let $R$ be a commutative ring with $1\ne0$. Prove that $R$ is an integral domain exactly when $ab=ac$
+  and $a\ne0$ imply $b=c$. Can either commutativity or $1\ne0$ be dropped?
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 24
+  last: 24
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Compare the product law with the implication about equal products.
+exercises:
+- atom: ring.forced.domain
+  capability: apply
+- atom: ring.divisors.left
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,22 @@
+id: dev.grp.actions.coset-action.every-transitive-action.check-02
+development: dev.grp.actions.coset-action.every-transitive-action
+about:
+  atom: grp.actions.coset-action.proof-well-defined-then-axioms
+capability: explain
+form: locate
+question: |-
+  Here is the proof again, step by step. Select every step in which the criterion for equal cosets ($xH = yH$ exactly when $y^{-1}x \in H$) is itself applied. Do not select a step that only rests on the result of an earlier step.
+locate:
+  proof: grp.actions.coset-action.proof-well-defined-then-axioms
+  answer: [s1, s5]
+explanation: |-
+  Step 1 applies the criterion twice: once to pass from $xH = yH$ to $y^{-1}x \in H$, and once to pass from $(ay)^{-1}(ax) \in H$ back to $axH = ayH$. Step 5 applies it once, to pass from $gaH = aH$ to $a^{-1}ga \in H$.
+
+  Steps 2 and 3 compute with cosets that are already known to be well defined, using inverses and associativity in $G$. Step 4 is the equation $a \cdot H = aeH = aH$. Step 6 takes the stabilisers from Step 5 and intersects them, and Step 7 reads off two cases of Step 6; neither goes back to the criterion.
+lean:
+  path: lean/Arche/Developments/ActionsCosetActionEveryTransitiveAction/Check02.lean
+  declaration: Arche.Developments.ActionsCosetActionEveryTransitiveAction.Check02.certificate
+  scope: "Proves descent under left translation and the stabiliser membership test by the coset criterion. Locating the uses in steps 1 and 5 is a reading judgment."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -3,11 +3,23 @@ kind: proof
 cluster: actions
 status: draft
 body: |-
-  **Proof of [[grp.actions.kernel-of-left-coset-action]] (part 5 of [[grp.actions.coset-action]]): the kernel is the largest normal subgroup inside $H$.**
+  *The idea*
 
-  *Idea.* The kernel is normal because it is a kernel, and it lies in $H$ because $H$ is a stabiliser; any normal subgroup inside $H$ fixes every coset, because conjugating it keeps it inside $H$.
+  The kernel is normal because it is a kernel, and it lies in $H$ because $H$ is a stabiliser; any normal subgroup inside $H$ fixes every coset, because conjugating it keeps it inside $H$.
 
-  Let $\mathcal{K} = \ker \mu$. It is a normal subgroup of $G$, as the kernel of the homomorphism $\mu \colon G \to \mathrm{Sym}(G/H)$, $a \mapsto \mu_a$, of part 2 of [[grp.actions.coset-action]] ([[grp.homs.kernel-normal]]). Every element of $\mathcal{K}$ fixes the coset $H$, so $\mathcal{K}$ lies in the stabiliser of $H$, which is $H$ by part 4 of [[grp.actions.coset-action]] with $a = e$. Now let $N$ be any normal subgroup of $G$ with $N \subseteq H$. For $n \in N$ and $a \in G$, $a^{-1}na \in N$ because $N$ is normal, so $a^{-1}na \in H$, and then $naH = a(a^{-1}na)H = aH$, since $yH = H$ for $y \in H$. So $n$ fixes every coset and $N \subseteq \mathcal{K}$. Hence $\mathcal{K}$ is a normal subgroup of $G$ inside $H$ that contains every normal subgroup of $G$ inside $H$: it is the largest one. The core has the same property ([[grp.cosets.core]]), and a largest element is unique, so $\mathcal{K} = \operatorname{core}_G(H)$. $\blacksquare$
+  *The argument*
+
+  Let $H \le G$, let $\mu \colon G \to \mathrm{Sym}(G/H)$ be the homomorphism with $\mu(g)(aH) = gaH$, the permutation representation of the action on the left cosets ([[grp.actions.coset-action]]), and let $\mathcal{K} = \ker \mu$.
+
+  *Step 1.* $\mathcal{K}$ is a normal subgroup of $G$. It is the kernel of the homomorphism $\mu$ ([[grp.homs.kernel-normal]]).
+
+  *Step 2.* $\mathcal{K} \subseteq H$. Every element of $\mathcal{K}$ fixes the coset $H$, so $\mathcal{K}$ lies in the stabiliser of $H$. The stabiliser of the coset $aH$ is $aHa^{-1}$ ([[grp.actions.left-coset-action-transitive]]), and with $a = e$ this is $H$.
+
+  *Step 3.* Every normal subgroup of $G$ contained in $H$ is contained in $\mathcal{K}$. Let $N$ be any normal subgroup of $G$ with $N \subseteq H$. For $n \in N$ and $a \in G$, $a^{-1}na \in N$ because $N$ is normal, so $a^{-1}na \in H$, and then $naH = a(a^{-1}na)H = aH$, since $yH = H$ for $y \in H$. So $n$ fixes every coset and $N \subseteq \mathcal{K}$.
+
+  *Step 4.* $\mathcal{K} = \operatorname{core}_G(H)$. By Steps 1 to 3, $\mathcal{K}$ is a normal subgroup of $G$ inside $H$ that contains every normal subgroup of $G$ inside $H$: it is the largest one. The core has the same property ([[grp.cosets.core]]), and a largest element is unique, so $\mathcal{K} = \operatorname{core}_G(H)$.
+
+  *Step 5.* The action is faithful exactly when $H$ contains no normal subgroup of $G$ other than $\lbrace e \rbrace$, and $\mathcal{K} = H$ when $H$ is normal. The action is faithful exactly when $\mathcal{K} = \lbrace e \rbrace$ ([[grp.actions.permutation-representation]]). Since $\mathcal{K}$ is itself a normal subgroup of $G$ inside $H$ (Steps 1 and 2) and contains every other one (Step 3), it is $\lbrace e \rbrace$ exactly when $\lbrace e \rbrace$ is the only normal subgroup of $G$ inside $H$. Now let $H$ be normal in $G$. Then $H$ is a normal subgroup of $G$ contained in $H$, so $H \subseteq \mathcal{K}$ by Step 3, and $\mathcal{K} \subseteq H$ by Step 2; hence $\mathcal{K} = H$. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 276
@@ -23,7 +35,8 @@ proves: grp.actions.kernel-of-left-coset-action
 scope_review: reconciled
 references:
 - grp.actions.coset-action
-- grp.actions.kernel-of-left-coset-action
+- grp.actions.left-coset-action-transitive
+- grp.actions.permutation-representation
 - grp.cosets.core
 - grp.homs.kernel-normal
 annotations:
@@ -32,6 +45,9 @@ annotations:
   packaging:
   - 'Direct: two inclusions, the second for an arbitrary normal subgroup.'
 requires:
+- atom: grp.actions.coset-action
+  capability: read
+  reason: The action on the left cosets is a homomorphism μ to Sym(G/H); the proof is about its kernel.
 - atom: grp.actions.left-coset-action-transitive
   capability: apply
   reason: Use the coset action and its base stabiliser to place the kernel inside H.
@@ -44,3 +60,69 @@ requires:
 - atom: grp.cosets.core
   capability: apply
   reason: Identify the unique largest normal subgroup of G contained in H.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: Faithful means that the kernel is trivial, which is how the last step reads the first consequence.
+title: The kernel is the largest normal subgroup inside
+gist: The kernel is normal and lies in the subgroup, and a normal subgroup inside the subgroup moves no
+  coset; so the kernel is the core, found with no stabiliser but one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: The kernel is caught between two inclusions, and only the stabiliser of the one coset H is ever
+    computed.
+steps:
+- id: s1
+  title: Normal
+  output: The kernel 𝒦 of the action is a normal subgroup of G.
+- id: s2
+  title: Inside H
+  output: 𝒦 ⊆ H.
+- id: s3
+  title: Contains the others
+  output: Every normal subgroup of G contained in H is contained in 𝒦.
+- id: s4
+  title: The core
+  output: 𝒦 = core_G(H).
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: The two extremes
+  output: The action is faithful exactly when {e} is the only normal subgroup of G inside H; if H is normal,
+    𝒦 = H.
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  note: s1 and s2 through the action on the cosets and its stabilisers; s3 uses yH = H for y in H; s4
+    through grp.cosets.core.
+- hypothesis: H is normal in G (for the third part only)
+  used_in:
+  - s5
+  note: Used only in the last two sentences of s5; the description of the kernel and the test for faithfulness
+    hold for every subgroup.
+techniques:
+- atom: tech.show-normal-as-a-kernel
+  citation: The kernel of the action is normal because it is the kernel of a homomorphism to Sym(G/H).
+  span:
+  - s1
+- atom: tech.define-the-smallest-such-object
+  citation: The kernel and the core are each the largest normal subgroup inside H, and a largest one is
+    unique.
+  span:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Actions/CosetKernel.lean
+  declaration: Arche.Lessons.Actions.CosetKernel.largest
+  scope: "Steps s1–s5. Normality, containment at the base coset and the conjugation argument give maximality. Uniqueness identifies the core. Faithfulness is expressed by trivial kernel, and the normal case by equality."

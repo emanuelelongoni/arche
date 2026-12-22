@@ -1,0 +1,86 @@
+id: ring.fractions.gaussian.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Rationalise and clear the denominators
+gist: A conjugate makes Gaussian denominators integral, and a common denominator recovers Gaussian integer
+  entries.
+body: |-
+  *The idea*
+
+  The denominator of a Gaussian quotient may itself have an imaginary part. Its conjugate turns the product into a sum of two integer squares, so the two coordinates become ordinary rational numbers. In reverse, multiplying both coordinates by the same nonzero integer puts the numerator back in the Gaussian integers.
+
+  *The argument*
+
+  *Step 1.* The smallest containing field consists of the quotients of Gaussian integers. By [[ring.residues.gaussian-norm]], $\mathbb Z[i]$ is a commutative ring. It contains $1$ and has no zero divisors since its multiplication is that of $\mathbb C$. Thus [[ring.fractions.smallest]] applies to the inclusion. It gives the asserted description and an isomorphism from the abstract fraction field onto this subfield by complex division, fixing $\mathbb Z[i]$.
+
+  *Step 2.* Every Gaussian quotient has rational coordinates. If $c+di\ne0$ then $c,d$ are not both zero, so $c^2+d^2>0$. Multiplying both entries by $c-di$ gives
+  $$\frac{a+bi}{c+di}=\frac{ac+bd}{c^2+d^2}+\frac{bc-ad}{c^2+d^2}i.$$
+  Both numerators and the common denominator are integers, so the displayed coordinates are rational.
+
+  *Step 3.* Each pair of rational coordinates gives a quotient of Gaussian integers. Write the coordinates as $r/m$ and $s/n$ with integers $r,m,s,n$ and $mn\ne0$. A common denominator gives
+  $$\frac rm+\frac sn i=\frac{rn+ms\,i}{mn}.$$
+  The numerator is a Gaussian integer and the denominator is a nonzero ordinary integer, hence also a Gaussian integer. For example, $2/3+(1/4)i=(8+3i)/12$.
+
+  *Step 4.* The fraction field is identified with $\mathbb Q[i]$ over $\mathbb Z[i]$. The two inclusions show that the quotient image is exactly the set of numbers with rational coordinates. Step 1 gives minimality of this very image among subfields containing $\mathbb Z[i]$. Thus complex division gives an isomorphism onto $\mathbb Q[i]$ fixing $\mathbb Z[i]$. $\blacksquare$
+source:
+  path: library/evidence/fraction-construction.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Use closure of the Gaussian integers under addition, negatives and multiplication inside the complex field.
+- atom: ring.fractions.smallest
+  capability: apply
+  reason: Realise the smallest subfield by quotients under the inclusion into the complex numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: domain
+  title: Locate the smallest field
+  output: The smallest containing field consists of the quotients of Gaussian integers.
+- id: conjugate
+  title: From Gaussian fractions to coordinates
+  output: Every Gaussian quotient has rational coordinates.
+- id: clear
+  title: From coordinates to a Gaussian fraction
+  output: Each pair of rational coordinates gives a quotient of Gaussian integers.
+- id: identify
+  title: Identify the image
+  output: The fraction field is identified with $\mathbb Q[i]$ over $\mathbb Z[i]$.
+  after:
+  - domain
+  - conjugate
+  - clear
+hypotheses:
+- hypothesis: The ambient field is the complex numbers with the usual imaginary unit.
+  used_in:
+  - domain
+  - conjugate
+  - clear
+- hypothesis: Gaussian integers have integer coordinates.
+  used_in:
+  - domain
+  - conjugate
+  - clear
+- hypothesis: The proposed field consists of pairs of rational coordinates.
+  used_in:
+  - conjugate
+  - clear
+  - identify
+lean:
+  path: lean/Arche/Lessons/Rings/FractionImages.lean
+  declaration: Arche.Rings.FractionImages.gaussian
+  scope: GaussianInt.toComplex_injective and smallest give the abstract image. both computes Complex.div_re
+    and Complex.div_im via the squared norm, then names the two rationals and clears both denominators.
+proves: ring.fractions.gaussian
+techniques:
+- atom: tech.double-inclusion
+  span:
+  - conjugate
+  - clear
+  citation: Identify the Gaussian quotient set with the rational coordinate set in both directions.

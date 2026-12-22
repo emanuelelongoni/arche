@@ -1,0 +1,57 @@
+id: ring.euclid.side-irreducible.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Divide a factor by the product
+gist: A unit remainder makes the chosen factor invertible, while zero remainder makes its partner invertible.
+body: |-
+  *The idea*
+
+  If $a=bc$, subtracting any multiple of $a$ from $b$ leaves a multiple of $b$. The remainder can therefore be a unit only when $b$ is already invertible. A zero remainder gives a different route to a unit.
+
+  *The argument*
+
+  *Step 1.* The remainder has the form $b(1-qc)$. By [[ring.euclid.side]] choose $b=qa+r$ with $r\in U_0$. Since $a=bc$, subtraction gives $r=b-qbc=b(1-qc)$.
+
+  *Step 2.* At least one factor is a unit. If $r$ is a unit then $(1-qc)r^{-1}$ inverts $b$. If $r=0$, then $b=qbc$, so $b(1-qc)=0$. Here $b\ne0$ because $a\ne0$, and [[ring.forced.domain]] forces $qc=1$. Thus $c$ is a unit in the second case. Since $a$ is a nonzero nonunit, [[ring.content.criteria]] gives irreducibility. $\blacksquare$
+requires:
+- atom: ring.euclid.side
+  capability: apply
+  reason: Apply the remainder condition to the first factor.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Deduce that the other factor of a zero product vanishes.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Conclude from the unit alternative for arbitrary factors.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.side-irreducible
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: A factor in the remainder
+  output: The remainder has the form $b(1-qc)$.
+- id: s2
+  title: The two cases
+  output: At least one factor is a unit.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a$ is a universal side divisor.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ring is a domain.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/SideDivisors.lean
+  declaration: Arche.Division.irreducible
+  scope: Split on the remainder and cancel the nonzero factor only in the zero case.

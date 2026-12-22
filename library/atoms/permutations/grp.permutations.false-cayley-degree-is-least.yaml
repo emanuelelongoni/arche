@@ -3,12 +3,38 @@ kind: refuted-claim
 cluster: permutations
 status: draft
 body: |-
-  **False statement.** "A group of order $n$ is not isomorphic to a subgroup of $S_m$ for any positive $m < n$."
+  *The false claim*
 
-  *Why it is tempting.* Cayley's theorem produces exactly $n$ points, and for cyclic groups of prime power order $n$ points are needed ([[grp.permutations.minimal-degree]]).
+  A group of order $n$ is not isomorphic to a subgroup of $S_m$ for any positive $m < n$.
+
+  *Why it is tempting*
+
+  Cayley's theorem produces exactly $n$ points, and for cyclic groups of prime power order $n$ points are needed ([[grp.permutations.minimal-degree]]).
 source:
   path: lessons/groups/permutations/07-cayley.md
   first: 452
   last: 460
 references:
 - grp.permutations.minimal-degree
+title: Cayley's degree is the least possible
+gist: Cayley's theorem uses as many points as the group has elements, which suggests wrongly that fewer
+  never suffice.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The claim is true for a whole family of groups, the cyclic groups of prime power order.
+requires:
+- atom: grp.permutations.cayley
+  capability: state
+  reason: The claim reads the number of points in Cayley's theorem as a lower bound.
+- atom: grp.permutations.minimal-degree
+  capability: read
+  reason: The least number of points on which a group acts faithfully is defined there, with the cyclic
+    groups for which the claim holds.
+relations:
+- relation: contrasts-with
+  target: grp.permutations.cayley
+  reason: Cayley's theorem gives an embedding in the symmetric group on n points and says nothing against
+    a smaller one.

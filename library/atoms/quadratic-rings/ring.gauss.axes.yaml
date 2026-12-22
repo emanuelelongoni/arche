@@ -1,0 +1,20 @@
+id: ring.gauss.axes
+kind: statement
+cluster: quadratic-rings
+status: draft
+title: Gaussian primes on the coordinate axes
+gist: The primes on the axes are $\pm p,\pm pi$ for positive primes $p\equiv3\pmod4$.
+body: Let $z=x+yi$ as in [[ring.gauss.language]] satisfy $xy=0$. Then $z$ is a Gaussian prime exactly when it is
+  one of $\pm p,\pm pi$ for some positive prime $p\equiv3\pmod4$. Equivalently it is an associate of such a $p$
+  in [[ring.factors.associates]].
+requires:
+- atom: ring.gauss.language
+  capability: read
+  reason: Apply primality to points with a zero coordinate.
+- atom: ring.factors.associates
+  capability: read
+  reason: Identify the four orientations of a positive real integer.
+source:
+  path: library/evidence/gaussian-primes.md
+  original: true
+references: []

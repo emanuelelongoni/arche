@@ -1,0 +1,26 @@
+id: ring.splitting.false-lists
+kind: refuted-claim
+cluster: ring-splitting
+status: draft
+title: Does every ring determine the list of linear factors?
+gist: Over a ring with zero divisors two splittings of the same monic polynomial can give different lists
+  of roots.
+body: The claim is that over any commutative ring two splittings [[ring.splitting.linear]] of a monic
+  polynomial always give the same multiset [[grp.order.multiset]] of linear-factor labels. This would
+  extend [[ring.splitting.determined]] beyond integral domains.
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 13
+  last: 13
+references: []
+requires:
+- atom: ring.splitting.linear
+  capability: read
+  reason: Allow any commutative ring as the target of the two splittings.
+- atom: grp.order.multiset
+  capability: read
+  reason: Compare unordered lists while retaining repeated labels.
+- atom: ring.splitting.determined
+  capability: read
+  reason: Identify the domain restriction that the proposed extension drops.

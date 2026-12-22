@@ -2,18 +2,93 @@ id: grp.products.semidirect-finite-criterion.proof-count-the-product-set
 kind: proof
 cluster: products
 status: draft
+title: Proof by counting the product set
+gist: One equation, $|NH| \cdot |N \cap H| = |N| \cdot |H|$, is read three ways, and Lagrange's theorem settles the case of coprime orders.
 body: |-
-  **Proof of [[grp.products.semidirect-finite-criterion]]: count the product set.**
+  *The idea*
 
-  *Idea.* The product formula $|NH| = |N|\,|H| / |N \cap H|$ ties the three conditions together.
+  The product formula $|NH| = |N|\,|H| / |N \cap H|$ ties the three conditions together.
 
-  By the product formula ([[grp.cosets.product-formula]]), $|NH| \cdot |N \cap H| = |N| \cdot |H|$.
+  *The argument*
 
-  - (a) and (c) give $|NH| = |N|\,|H| = |G|$. The set $NH$ lies in $G$ and has as many elements, so $NH = G$, which is (b).
-  - (b) and (c) give $|G| \cdot |N \cap H| = |G|$, so $|N \cap H| = 1$, which is (a).
-  - (a) and (b) give $|G| = |NH| = |N|\,|H|$, which is (c).
+  Let $G$ be finite, $N \trianglelefteq G$ and $H \le G$. Label the conditions (a) $N \cap H = \lbrace e \rbrace$, (b) $NH = G$ and (c) $|N| \cdot |H| = |G|$.
 
-  When (a) and (b) hold and $N$ is normal, $G = N \rtimes H$ by definition. If $|N|$ and $|H|$ are coprime, the order of the subgroup $N \cap H$ divides both by Lagrange's theorem ([[grp.cosets.lagrange]]), so it is $1$. $\blacksquare$
+  *Step 1.* $|NH| \cdot |N \cap H| = |N| \cdot |H|$. This is the product formula ([[grp.cosets.product-formula]]) for the finite subgroups $N$ and $H$.
+
+  *Step 2.* Conditions (a) and (c) imply (b). They give $|NH| = |N|\,|H| = |G|$. The set $NH$ lies in $G$ and has as many elements, so $NH = G$, which is (b).
+
+  *Step 3.* Conditions (b) and (c) imply (a). They give $|G| \cdot |N \cap H| = |G|$, so $|N \cap H| = 1$, which is (a).
+
+  *Step 4.* Conditions (a) and (b) imply (c). They give $|G| = |NH| = |N|\,|H|$, which is (c).
+
+  *Step 5.* When two of the conditions hold, $G = N \rtimes H$. By Steps 2 to 4 all three hold. When (a) and (b) hold and $N$ is normal, $G = N \rtimes H$ by definition ([[grp.products.semidirect-decomposition]]).
+
+  *Step 6.* If $|N|$ and $|H|$ are coprime, then (a) holds. The order of the subgroup $N \cap H$ divides both by Lagrange's theorem ([[grp.cosets.lagrange]]), so it is $1$. With (c) this gives $G = N \rtimes H$, by Step 5. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Each of the three implications is the one equation of Step 1 with two of its four numbers known.
+steps:
+- id: s1
+  title: The product formula
+  output: $|NH| \cdot |N \cap H| = |N| \cdot |H|$.
+- id: s2
+  title: Trivial intersection and the count give the full product
+  output: Conditions (a) and (c) imply (b).
+  after:
+  - s1
+- id: s3
+  title: Full product and the count give trivial intersection
+  output: Conditions (b) and (c) imply (a).
+  after:
+  - s1
+- id: s4
+  title: Trivial intersection and full product give the count
+  output: Conditions (a) and (b) imply (c).
+  after:
+  - s1
+- id: s5
+  title: The decomposition
+  output: If two of the three conditions hold then $G = N \rtimes H$.
+  after:
+  - s2
+  - s3
+  - s4
+- id: s6
+  title: Coprime orders
+  output: If $|N|$ and $|H|$ are coprime then (a) holds, and with (c) this gives $G = N \rtimes H$.
+  after:
+  - s5
+hypotheses:
+- hypothesis: $G$ is finite
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s6
+  note: The step s1 needs $N$ and $H$ finite, s2 that a subset of $G$ with $|G|$ elements is $G$, s3 that $|G|$ can be cancelled, and s6 that $N$ and $H$ have orders to which Lagrange's theorem applies.
+- hypothesis: $N$ is a subgroup of $G$
+  used_in:
+  - s1
+  - s6
+- hypothesis: $H$ is a subgroup of $G$
+  used_in:
+  - s1
+  - s6
+- hypothesis: $N$ is normal in $G$
+  used_in:
+  - s5
+  note: Only the name $G = N \rtimes H$ needs it. The steps s1 to s4 and the first sentence of s6 hold for any two subgroups of a finite group.
+- hypothesis: $|N|$ and $|H|$ are coprime (assumed only for the statement about coprime orders)
+  used_in:
+  - s6
+techniques:
+- atom: tech.compare-sizes-to-force-equality
+  citation: Step 2 passes from $NH \subseteq G$ and $|NH| = |G|$ to $NH = G$.
+  span:
+  - s2
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 347
@@ -24,10 +99,17 @@ cited_uses:
 - atom: grp.cosets.product-formula
   citation: '[[grp.cosets.product-formula]], [[grp.cosets.lagrange]].'
 proves: grp.products.semidirect-finite-criterion
+lean:
+  path: lean/Arche/Lessons/Products/SemidirectRoutes.lean
+  declaration: Arche.Lessons.Products.SemidirectRoutes.byCounting
+  scope: >-
+    Steps 1–6 give all three implications by counting the product set, for any two subgroups of a
+    finite group, the internal decomposition when N is normal, and the coprime case by Lagrange.
 scope_review: reconciled
 references:
 - grp.cosets.lagrange
 - grp.cosets.product-formula
+- grp.products.semidirect-decomposition
 - grp.products.semidirect-finite-criterion
 annotations:
   uses_note:

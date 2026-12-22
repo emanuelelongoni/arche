@@ -1,0 +1,28 @@
+id: ring.reduction.shift
+kind: statement
+cluster: ring-reduction
+status: draft
+title: Translating the variable
+gist: Replacing the variable by a translate preserves and reflects irreducibility over a field.
+body: |-
+  Let $K$ be a field [[ring.witt.field]], $f\in K[X]$ and $a\in K$. Substitute [[fld.indets.slots]] $X+a$ for $X$. Then
+  $$f(X)\text{ is irreducible}\iff f(X+a)\text{ is irreducible}$$
+  in $K[X]$, with irreducibility as in [[ring.content.criteria]].
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Fix the field over which both tests are performed.
+- atom: fld.indets.slots
+  capability: read
+  reason: Interpret translation as polynomial substitution.
+- atom: ring.content.criteria
+  capability: read
+  reason: Test factorizations in the same polynomial ring before and after the shift.
+relations:
+- target: fld.cubic.shift
+  reason: The coefficient calculation implements this change of variable for monic cubics.
+  relation: illuminates

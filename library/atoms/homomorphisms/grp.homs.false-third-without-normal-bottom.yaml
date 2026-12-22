@@ -3,11 +3,37 @@ kind: refuted-claim
 cluster: homomorphisms
 status: draft
 body: |-
-  **False: "if $N \le M \le G$ with $N \trianglelefteq M$ and $M \trianglelefteq G$, then the left cosets of $N$ form a group under $(aN)(bN) = abN$, and the third theorem applies"** (the hypothesis $N \trianglelefteq G$, dropped).
+  *The false claim*
 
-  *Why it is tempting.* All the normality one can see in the chain is there, link by link.
+  If $N \le M \le G$ with $N \trianglelefteq M$ and $M \trianglelefteq G$, then the left cosets of $N$ form a group under $(aN)(bN) = abN$, and the third theorem applies. This is [[grp.homs.third-isomorphism]] with its hypothesis $N \trianglelefteq G$ dropped.
+
+  *Why it is tempting*
+
+  All the normality one can see in the chain is there, link by link.
 source:
   path: lessons/groups/homomorphisms/07-correspondence.md
   first: 501
   last: 509
-references: []
+references:
+- grp.homs.third-isomorphism
+title: A subgroup normal only in the middle group gives no quotient of the whole group
+gist: Normality link by link, $N \trianglelefteq M \trianglelefteq G$, does not make the cosets of $N$ in $G$ a
+  group.
+parts:
+- id: claim
+  title: The false claim
+  reason: Normality of the smaller subgroup in the whole group is the hypothesis dropped.
+- id: temptation
+  title: Why it is tempting
+  reason: Each inclusion of the chain is normal, and only the composite is not.
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The claim replaces normality in $G$ by normality in the intermediate subgroup.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The claim is that a product of cosets is defined.
+relations:
+- relation: contrasts-with
+  target: grp.homs.third-isomorphism
+  reason: The theorem asks for both subgroups to be normal in the whole group.

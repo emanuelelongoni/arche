@@ -1,0 +1,31 @@
+id: dev.grp.homs.first-isomorphism.dividing-out-the-kernel.check-07
+development: dev.grp.homs.first-isomorphism.dividing-out-the-kernel
+about:
+  atom: grp.homs.first-isomorphism
+capability: recognise
+form: choice
+question: |-
+  Which of the following hold for every homomorphism $f : G \to H$ between finite groups, with $K = \ker f$? Choose every one that does.
+choice:
+  multiple: true
+  options:
+  - '$G/K$ is isomorphic to $H$.'
+  - '$G/K$ is isomorphic to a subgroup of $H$.'
+  - '$G/K$ is isomorphic to a subgroup of $G$.'
+  - '$|\operatorname{im} f| \cdot |K| = |G|$.'
+  answer: [1, 3]
+explanation: |-
+  The second option is consequence 2 of the theorem: $aK \mapsto f(a)$ is an injective homomorphism from $G/K$ to $H$, so $G/K$ is isomorphic to its image, the subgroup $\operatorname{im} f$ of $H$.
+
+  The fourth holds because $\bar f$ is a bijection from $G/K$ onto $\operatorname{im} f$, and $G/K$ has $|G| / |K|$ elements when $G$ is finite.
+
+  The first can fail when $f$ is not onto. By the fourth option $G/K$ has $|\operatorname{im} f|$ elements, and if $f$ is not onto that is fewer than the finite group $H$ has. For the homomorphism $x + 2\mathbb{Z} \mapsto 2x + 4\mathbb{Z}$ from $\mathbb{Z}/2\mathbb{Z}$ to $\mathbb{Z}/4\mathbb{Z}$ the quotient by the kernel has two elements and the target has four.
+
+  The third fails for the projection of $Q_8$ onto $Q_8/\lbrace 1, -1 \rbrace$. Its kernel is $\lbrace 1, -1 \rbrace$, and the quotient by it has four elements, each with square the identity, while $Q_8$ has only one element of order $2$, so no subgroup of $Q_8$ is isomorphic to the quotient.
+lean:
+  path: lean/Arche/Developments/HomsFirstIsomorphismDividingOutTheKernel/Check07.lean
+  declaration: Arche.Developments.HomsFirstIsomorphismDividingOutTheKernel.Check07.certificate
+  scope: "Proves the range isomorphism and order formula for all finite groups. Refutes the target option by doubling from C₂ to C₄ and the source option by excluding every subgroup copy for the projection of QuaternionGroup 2 modulo its centre. Uses two distinct nonidentity cosets and uniqueness of the involution without separately counting the quotient; that the quotient has four elements, each with square the identity, is in the explanation and not in the theorem."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

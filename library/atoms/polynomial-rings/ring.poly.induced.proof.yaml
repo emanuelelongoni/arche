@@ -1,0 +1,64 @@
+id: ring.poly.induced.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Passing a ring map through the coefficient sum
+gist: The product coefficient is a finite sum of ordered products, and the coefficient map preserves each
+  operation in that order.
+body: |-
+  *The idea*
+
+  A leading coefficient might disappear under the map, so degree cannot control this calculation. Instead compare the two candidate products at any fixed exponent. Only finitely many pairs of indices can reach that exponent.
+
+  *The argument*
+
+  *Step 1.* The coefficient rule gives a polynomial and preserves $0$, $1$, $X$ and addition. Set $[X^n]\Phi(p)=\sigma(p_n)$, where $[X^n]$ extracts a coefficient. Since $\sigma(0)=0$, only finitely many outputs can be nonzero. Preservation of $0$ and $1$ by [[ring.forced.map]] gives the correct coefficients for the polynomials $0,1,X$. For addition, $\sigma(p_n+q_n)=\sigma(p_n)+\sigma(q_n)$ gives agreement at every exponent.
+
+  *Step 2.* The rule preserves multiplication as well. Using the product formula [[ring.poly.degree]], distribute the ring map through the finite sum and each product to get
+  $$[X^n]\Phi(pq)=\sigma\left(\sum_{i+j=n}p_iq_j\right)=\sum_{i+j=n}\sigma(p_i)\sigma(q_j)=[X^n](\Phi(p)\Phi(q)).$$
+  The factors retain their order, so no commuting of coefficients is needed. Agreement at each exponent gives the product identity, completing the ring map test. $\blacksquare$
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 11
+  last: 11
+references: []
+requires:
+- atom: ring.forced.map
+  capability: apply
+  reason: Apply the coefficient homomorphism to a sum and its ordered products.
+- atom: ring.poly.degree
+  capability: apply
+  reason: Compute the same product coefficient before and after mapping.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Coefficients and constants
+  output: The coefficient rule gives a polynomial and preserves $0$, $1$, $X$ and addition.
+  after: []
+- id: s2
+  title: Ordered products
+  output: The rule preserves multiplication as well.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
+  declaration: Arche.PolyInheritance.induced
+  scope: Builds a RingHom using coeff_map, coefficient addition and coeff_mul with map_sum and map_mul.
+    Tests X separately.
+proves: ring.poly.induced
+hypotheses:
+- hypothesis: The given map preserves zero and the identity.
+  used_in:
+  - s1
+- hypothesis: The map is additive.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The map preserves ordered products.
+  used_in:
+  - s2

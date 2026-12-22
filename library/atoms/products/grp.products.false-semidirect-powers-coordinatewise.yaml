@@ -2,13 +2,35 @@ id: grp.products.false-semidirect-powers-coordinatewise
 kind: refuted-claim
 cluster: products
 status: draft
+title: Powers in a semidirect product are not taken coordinate by coordinate
+gist: When the action is not trivial, the order of a pair need not be the least common multiple of the orders of its coordinates.
 body: |-
-  **False: "$(n, h)^k = (n^k, h^k)$, so the order of $(n, h)$ is the least common multiple of $|n|$ and $|h|$."**
+  *The false claim*
 
-  *Why it is tempting.* Both statements hold in a direct product ([[grp.products.order-in-product]]).
+  Let $(n, h)$ be an element of a semidirect product $N \rtimes_\varphi H$ and $k \ge 1$. Then $(n, h)^k = (n^k, h^k)$, so, when $n$ and $h$ have finite order, the order of $(n, h)$ is the least common multiple of $|n|$ and $|h|$.
+
+  *Why it is tempting*
+
+  Both statements hold in a direct product ([[grp.products.order-in-product]]).
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 527
   last: 535
 references:
 - grp.products.order-in-product
+requires:
+- atom: grp.products.semidirect-product
+  capability: state
+  reason: The claim treats the twisted product as if each coordinate were multiplied on its own.
+relations:
+- relation: contrasts-with
+  target: grp.products.order-in-product
+  reason: In a direct product powers are coordinatewise and the order, when finite, is the least common multiple; the claim carries both over.
+- relation: contrasts-with
+  target: grp.products.semidirect-inverse-and-powers
+  reason: That theorem gives the true first coordinate of a power, a product of twisted copies of n.

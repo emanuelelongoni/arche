@@ -2,17 +2,33 @@ id: grp.pgroups.eg-infinite-p-groups
 kind: example
 cluster: pgroups
 status: draft
-body: '**Example (infinite $p$-groups).** The element-wise definition allows infinite $p$-groups. Let
-  $C_{p^\infty}$ be the group of complex numbers $\omega$ with $\omega^{p^k} = 1$ for some $k \ge 0$,
-  under multiplication ([[grp.zoo.q-and-q-mod-z]]). Every element has order a power of $p$, the group
-  is infinite, and it is abelian, so its centre is everything. Another is the group of all sequences $(a_1,
-  a_2, \dots)$ of elements of $\mathbb{F}_p$ with only finitely many $a_i \ne 0$, under addition: every
-  element other than $0$ has order $p$. Neither has an order that is a power of $p$, so for infinite groups
-  the formulation by order is not available. The false statement below shows that an infinite $p$-group
-  may have trivial centre.'
+title: Two infinite $p$-groups
+gist: The Prüfer group and the finitely supported sequences over $\mathbb{F}_p$ are infinite, and every
+  element of each has order a power of $p$.
+body: 'The element-wise definition allows infinite $p$-groups. Let $C_{p^\infty}$ be the group of complex
+  numbers $\omega$ with $\omega^{p^k} = 1$ for some $k \ge 0$, under multiplication ([[grp.zoo.q-and-q-mod-z]]).
+  Every element has order a power of $p$, the group is infinite, and it is abelian, so its centre is everything.
+  Another is the group of all sequences $(a_1, a_2, \dots)$ of elements of $\mathbb{F}_p$ with only finitely
+  many $a_i \ne 0$, under addition: every element other than $0$ has order $p$. Neither has an order that
+  is a power of $p$, so for infinite groups the formulation by order is not available. An infinite $p$-group
+  may have trivial centre: [[grp.pgroups.false-infinite-p-group-has-centre.witness]] is one, built from
+  the second of these groups.'
 source:
   path: lessons/groups/pgroups/01-centre.md
   first: 310
   last: 312
 references:
+- grp.pgroups.false-infinite-p-group-has-centre.witness
 - grp.zoo.q-and-q-mod-z
+requires:
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: Both groups are p-groups by the element-wise formulation, the only one available for an infinite
+    group.
+relations:
+- relation: example-of
+  target: grp.pgroups.p-group
+  reason: Both are p-groups in the element-wise sense and neither is finite.
+- relation: illuminates
+  target: grp.pgroups.false-infinite-p-group-has-centre.witness
+  reason: The second group is the one that acts in that witness.

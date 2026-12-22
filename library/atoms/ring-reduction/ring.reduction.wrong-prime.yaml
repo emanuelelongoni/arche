@@ -1,0 +1,20 @@
+id: ring.reduction.wrong-prime
+kind: refuted-claim
+cluster: ring-reduction
+status: draft
+title: A proposed reduction of a cubic modulo $3$
+gist: The polynomial $X^3+3X^2-6X+9$ does not reduce to $X^3+2X+2$ modulo $3$.
+body: The claim is that reduction [[ring.forced.reduction]] sends $X^3+3X^2-6X+9$ to $X^3+2X+2$ in $\mathbb
+  F_3[X]$.
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.reduction
+  capability: read
+  reason: Specify the proposed prime field image.
+relations:
+- target: x.ring.reduction.second-cubic
+  reason: Changing the modulus avoids the pure cube.
+  relation: illuminates

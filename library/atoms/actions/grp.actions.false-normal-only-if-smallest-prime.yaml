@@ -3,12 +3,27 @@ kind: refuted-claim
 cluster: actions
 status: draft
 body: |-
-  **False: "a normal subgroup of prime index has, as its index, the smallest prime dividing $|G|$."**
+  *The false claim*
 
-  *Why it is tempting.* It is the converse of [[grp.actions.smallest-prime-index]].
+  A normal subgroup of prime index in a finite group $G$ has, as its index, the smallest prime dividing $|G|$.
+
+  *Why it is tempting*
+
+  It is the converse of [[grp.actions.smallest-prime-index]].
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 409
   last: 417
 references:
 - grp.actions.smallest-prime-index
+title: A normal subgroup of prime index, and the prime not the smallest
+gist: Normality of a subgroup of prime index says nothing about which prime the index is.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+relations:
+- relation: contrasts-with
+  target: grp.actions.smallest-prime-index
+  reason: This is the converse of that theorem, for subgroups of prime index.

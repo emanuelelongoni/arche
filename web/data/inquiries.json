@@ -1,0 +1,90 @@
+{
+  "note": "Transcribed from the maps: names, short questions, which development stands under which handle, and what one inquiry takes from another. Everything else (roles, edges, questions, answers) is read from the maps themselves. Checked by scripts/check-inquiries.mjs.",
+  "inquiries": [
+    {
+      "name": "uniform-fibres",
+      "map": "docs/vision/level-2-map.md",
+      "title": "Uniform fibres",
+      "question": "Why is something counted the same number of times over every point?",
+      "written": {
+        "lagrange": "dev.grp.cosets.lagrange.equal-cosets",
+        "orbit": "dev.grp.actions.orbit-map.fibres-are-cosets",
+        "hk-size": "dev.grp.cosets.product-formula.size",
+        "ambiguity": "dev.grp.cosets.product-formula.ambiguity",
+        "double": "dev.grp.cosets.double-cosets.count",
+        "torsor": "dev.grp.actions.torsors.fibre-of-multiplication",
+        "index": "dev.grp.cosets.product-formula.without-finiteness",
+        "burnside": "dev.grp.actions.burnside.counting-orbits"
+      }
+    },
+    {
+      "name": "orbit-sums",
+      "map": "docs/vision/maps/orbit-sums.md",
+      "title": "Orbit sums",
+      "question": "When, and why, does a number prove that a thing is there?",
+      "written": {
+        "equation": "dev.grp.actions.orbit-equation.size-and-orbits",
+        "classes": "dev.grp.actions.class-equation.conjugating-itself",
+        "congruence": "dev.grp.actions.fixed-point-congruence.modulo-p",
+        "centre": "dev.grp.pgroups.centre.fixed-by-conjugation",
+        "cauchy": "dev.grp.actions.cauchy.rotating-tuples",
+        "sylow-exists": "dev.grp.sylow.existence.full-power-subgroup",
+        "sylow-conjugate": "dev.grp.sylow.conjugacy.conjugate-and-counted"
+      }
+    },
+    {
+      "name": "quotients",
+      "map": "docs/vision/maps/quotients.md",
+      "title": "Quotients",
+      "question": "When can the fibres themselves be multiplied, so that they form a group?",
+      "written": {
+        "blocks": "dev.grp.cosets.normal-subgroups.blocks-that-multiply",
+        "quotient": "dev.grp.cosets.quotient-group.cosets-form-a-group",
+        "kernel": "dev.grp.homs.kernel.which-subgroups",
+        "first-iso": "dev.grp.homs.first-isomorphism.dividing-out-the-kernel",
+        "correspondence": "dev.grp.homs.correspondence.subgroups-of-a-quotient",
+        "second-third": "dev.grp.homs.isomorphism-theorems.second-and-third"
+      }
+    },
+    {
+      "name": "coset-actions",
+      "map": "docs/vision/maps/coset-actions.md",
+      "title": "Coset actions",
+      "question": "What does a group look like through its action on the cosets of a subgroup?",
+      "written": {
+        "transitive": "dev.grp.actions.coset-action.every-transitive-action",
+        "conjugate": "dev.grp.actions.coset-spaces.conjugate-subgroups",
+        "kernel": "dev.grp.actions.coset-spaces.kernel-is-the-core",
+        "factorial": "dev.grp.actions.n-factorial.small-index",
+        "smallest-prime": "dev.grp.actions.smallest-prime-index.image-or-orbits"
+      }
+    },
+    {
+      "name": "complements",
+      "map": "docs/vision/maps/complements.md",
+      "title": "Complements",
+      "question": "When is there a subgroup that is a copy of the quotient?",
+      "written": {
+        "copy": "dev.grp.products.complement.transversal-subgroup",
+        "section": "dev.grp.products.complement.homomorphic-section",
+        "absent": "dev.grp.products.complements.no-copy-inside",
+        "twist": "dev.grp.products.semidirect.conjugation-twist",
+        "direct": "dev.grp.products.direct.normal-complement",
+        "count": "dev.grp.products.complements.count-and-conjugacy"
+      }
+    }
+  ],
+  "between": [
+    { "from": "uniform-fibres", "needs": "orbit", "to": "orbit-sums", "for": "equation" },
+    { "from": "uniform-fibres", "needs": "hk-size", "to": "orbit-sums", "for": "sylow-conjugate" },
+    { "from": "uniform-fibres", "needs": "lagrange", "to": "quotients", "for": "quotient" },
+    { "from": "uniform-fibres", "needs": "orbit", "to": "quotients", "for": "any-map" },
+    { "from": "uniform-fibres", "needs": "orbit", "to": "coset-actions", "for": "transitive" },
+    { "from": "uniform-fibres", "needs": "lagrange", "to": "complements", "for": "copy" },
+    { "from": "quotients", "needs": "first-iso", "to": "coset-actions", "for": "kernel" },
+    { "from": "quotients", "needs": "quotient", "to": "complements", "for": "copy" },
+    { "from": "quotients", "needs": "correspondence", "to": "orbit-sums", "for": "induction" },
+    { "from": "coset-actions", "needs": "transitive", "to": "complements", "for": "stabiliser" },
+    { "from": "orbit-sums", "needs": "sylow-conjugate", "to": "complements", "for": "coprime" }
+  ]
+}

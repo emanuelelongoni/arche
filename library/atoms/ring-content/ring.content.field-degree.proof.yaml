@@ -1,0 +1,55 @@
+id: ring.content.field-degree.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Ruling out a scalar obstruction
+gist: Every nonzero polynomial over a field is primitive, so only smaller-degree factors matter.
+body: |-
+  *The idea*
+
+  A nonconstant polynomial has a nonzero coefficient. Any common divisor must divide this coefficient, ruling out zero and leaving only units in the field.
+
+  *The argument*
+
+  *Step 1.* The polynomial is primitive. Pick $a_i\ne0$. If $d$ divides every coefficient, then $a_i=db$ for some $b$, so $d\ne0$. It is a unit by [[ring.witt.field]], which is exactly the required primitivity.
+
+  *Step 2.* The two irreducibility conditions agree. A field is a domain because any nonzero factor can be inverted. Apply [[ring.content.primitive-degree]]. With primitivity established, ordinary irreducibility is equivalent to degreewise irreducibility. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: apply
+  reason: Invert a nonzero common divisor.
+- atom: ring.content.primitive-degree
+  capability: apply
+  reason: Remove the primitive condition from the domain equivalence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the constant divisors
+  output: The polynomial is primitive.
+- id: s2
+  title: Use the domain test
+  output: The two irreducibility conditions agree.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficients lie in a field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The polynomial is nonconstant.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.fieldIff
+  scope: Specialise baseIff and use Mathlib’s primitive iff nonzero lemma for a field.
+proves: ring.content.field-degree

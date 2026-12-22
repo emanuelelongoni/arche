@@ -2,10 +2,17 @@ id: grp.products.false-retraction-without-normality
 kind: refuted-claim
 cluster: products
 status: draft
+title: A retraction onto any subgroup makes it a direct factor (false)
+gist: Drops normality from the theorem on retractions and direct factors, where it looks as if it were
+  hardly used.
 body: |-
-  **False statement.** *If a subgroup $N \le G$ admits a retraction $r : G \to N$, then $N$ is a direct factor of $G$.*
+  *The false claim*
 
-  *Why it is tempting.* It is [[grp.products.retraction-gives-direct-factor]] with the hypothesis that $N$ is normal dropped, and no step of its kernel proof ([[grp.products.retraction-gives-direct-factor.proof-kernel-of-the-retraction]]) seems to use that hypothesis until the last line.
+  If a subgroup $N \le G$ admits a retraction $r : G \to N$ ([[grp.products.retraction-onto-subgroup]]), then $N$ is a direct factor of $G$.
+
+  *Why it is tempting*
+
+  It is [[grp.products.retraction-gives-direct-factor]] with the hypothesis that $N$ is normal dropped, and no step of its kernel proof ([[grp.products.retraction-gives-direct-factor.proof-kernel-of-the-retraction]]) seems to use that hypothesis until the step that calls both factors normal.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 502
@@ -13,3 +20,18 @@ source:
 references:
 - grp.products.retraction-gives-direct-factor
 - grp.products.retraction-gives-direct-factor.proof-kernel-of-the-retraction
+- grp.products.retraction-onto-subgroup
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The proof it imitates really does run for three steps without normality.
+requires:
+- atom: grp.products.retraction-onto-subgroup
+  capability: state
+  reason: The claim is about a homomorphism $G \to N$ fixing every element of a subgroup $N$ that need
+    not be normal.
+- atom: grp.products.direct-factor
+  capability: state
+  reason: The conclusion claimed is that $N$ is a direct factor.

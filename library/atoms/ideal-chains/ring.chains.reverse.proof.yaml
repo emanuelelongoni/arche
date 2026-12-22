@@ -2,9 +2,20 @@ id: ring.chains.reverse.proof
 kind: proof
 cluster: ideal-chains
 status: draft
-body: Generate one ideal that contains every stage. Given any ascending sequence, take its union.
-  This is a two-sided ideal by closure in common stages. The hypothesis on every ideal supplies a
-  finite generating set for that union. The common stage argument now makes the whole tail constant.
+body: |-
+  *The idea*
+
+  Generate one ideal that contains every stage. Given any ascending sequence, take its union. Each generator of the union appears somewhere in the sequence. With finitely many generators there is a stage late enough to contain them all.
+
+  *The argument*
+
+  *Step 1.* The union is an ideal. Write $I_0\subseteq I_1\subseteq\cdots$ for the sequence and $U=\bigcup_n I_n$. This is a two-sided ideal by [[ring.chains.union]]. To see why, use the common stage in [[ring.chains.union.proof]]. Elements of $I_i$ and $I_j$ can both be treated in $I_{\max(i,j)}$.
+
+  *Step 2.* The union has a finite generating set. The hypothesis on every ideal supplies a finite generating set for that union. Thus $U=(S)$ for some finite $S\subseteq U$, in the notation of [[ring.chains.generation]].
+
+  *Step 3.* Every term from a common stage onward is the same. The common stage argument of [[ring.chains.capture]] now makes the whole tail constant. As in [[ring.chains.capture.proof]], take the largest of the finitely many indices needed to include the elements of $S$, or take $n=0$ if $S$ is empty. For every $m\ge n$,
+  $$U=(S)\subseteq I_n\subseteq I_m\subseteq U.$$
+  All inclusions are equalities, which is ACC in [[ring.chains.conditions]]. $\blacksquare$
 source:
   path: library/sources/R.p183-186.chains.json
   part: reverse.proof
@@ -14,15 +25,21 @@ requires:
 - atom: ring.chains.conditions
   capability: read
   reason: Start with an arbitrary ascending sequence and seek eventual constancy.
-- atom: ring.chains.union.proof
+- atom: ring.chains.union
   capability: apply
   reason: The two-sided union ideal is eligible for the universal hypothesis.
 - atom: ring.chains.generation
   capability: apply
   reason: Apply the assumption to the union itself.
-- atom: ring.chains.capture.proof
+- atom: ring.chains.capture
   capability: apply
   reason: Gather its generators and trap the tail.
+- atom: ring.chains.union.proof
+  capability: apply
+  reason: Place two elements in a common stage to check closure under addition and negation.
+- atom: ring.chains.capture.proof
+  capability: apply
+  reason: Bound the indices of a finite generating set, including the empty case.
 proves: ring.chains.reverse
 lean:
   path: lean/Arche/Lessons/Rings/IdealChains.lean
@@ -31,11 +48,29 @@ lean:
 steps:
 - id: gather
   output: The union is an ideal.
+  title: The union
 - id: generate
   output: The union has a finite generating set.
   after:
   - gather
+  title: Finite generation
 - id: capture
   output: Every term from a common stage onward is the same.
   after:
+  - generate
+  title: Capture of the tail
+title: A common stage for the generators
+gist: All generators of the union occur together at a finite stage, which then contains every later ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+hypotheses:
+- hypothesis: The ideals form an ascending sequence.
+  used_in:
+  - gather
+  - capture
+- hypothesis: Every two-sided ideal is finitely generated.
+  used_in:
   - generate

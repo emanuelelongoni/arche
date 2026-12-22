@@ -1,0 +1,20 @@
+id: ring.content.cubic-test
+kind: statement
+cluster: ring-content
+status: draft
+title: An integer-root test for a monic cubic
+gist: The polynomial $X^3-3X-1$ has no integer or rational root and is irreducible over both rings.
+body: Let $f=X^3-3X-1$. Neither an integer nor a rational number [[ring.forced.rationals]] is a root, meaning
+  a value $a$ with $f(a)=0$. The polynomial is irreducible [[ring.content.criteria]] over both $\mathbb Z$
+  and $\mathbb Q$.
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.rationals
+  capability: read
+  reason: Compare integer and rational candidates for the same equation.
+- atom: ring.content.criteria
+  capability: read
+  reason: Rule out nonunit factors in both coefficient rings.

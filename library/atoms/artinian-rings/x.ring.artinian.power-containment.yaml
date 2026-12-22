@@ -1,0 +1,31 @@
+id: x.ring.artinian.power-containment
+kind: problem
+cluster: artinian-rings
+status: draft
+title: A maximal ideal containing a power
+gist: Determine how much choice there is for a maximal ideal over a given maximal ideal power.
+body: Let $M,N$ be maximal two-sided ideals [[ring.maximal.definition]] of a possibly noncommutative Artinian
+  ring with identity [[ring.chains.conditions]] and let $k\ge1$ be an integer. If $M^k\subseteq N$ [[ring.crt.ordered]],
+  prove $M=N$. Does the argument need the chain condition?
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 25
+  last: 25
+references: []
+requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: Read the maximality assumptions before testing containment.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Identify the chain assumption to test for containment.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Interpret containment for the full ideal power.
+exercises:
+- atom: ring.artinian.two-sided-powers
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

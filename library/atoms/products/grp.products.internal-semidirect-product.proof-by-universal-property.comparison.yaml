@@ -2,16 +2,10 @@ id: grp.products.internal-semidirect-product.proof-by-universal-property.compari
 kind: comparison
 cluster: products
 status: draft
-body: '**Comparing the two proofs.** Both rest on the identity $hm = (hmh^{-1})h$: the proof that moves $h$ past $m$ ([[grp.products.internal-semidirect-product.proof-move-h-past-n]]) uses it in
-  the open, and the proof by the universal property ([[grp.products.internal-semidirect-product.proof-by-universal-property]]) uses it inside the proof of the universal property, where the homomorphism $(n,
-  h) \mapsto \alpha(n)\beta(h)$ is checked by the same computation. By the standard of this library they
-  are one idea in two packagings. What the universal-property proof adds is a view of the general situation: for any homomorphisms
-  $\alpha : N_0 \to G$ and $\beta : H_0 \to G$ that satisfy the condition, the induced map has image $\alpha(N_0)\beta(H_0)$,
-  and it is injective exactly when $\alpha$ and $\beta$ are injective and their images meet only in $e$.
-  The proof that moves $h$ past $m$ shows where the normality of $N$ enters: only in part 1 of [[grp.products.internal-semidirect-product]], to make $\varphi_h$ a map from $N$
-  to $N$. In part 2 the homomorphism property and surjectivity need no hypothesis beyond $NH = G$, and
-  injectivity needs only $N \cap H = \lbrace e \rbrace$; the false statement [[grp.products.false-trivial-intersection-not-needed]]
-  shows what is left when that is dropped.'
+title: Moving $h$ past $m$ or the universal property
+gist: The two proofs of the recognition theorem rest on one identity, prove statements of different scope, and each shows something the other hides.
+body: |-
+  The proof that moves $h$ past $m$ proves all of [[grp.products.internal-semidirect-product]], its converse included. The proof by the universal property proves [[grp.products.internal-semidirect-multiplication-isomorphism]], which is the second conclusion alone, and takes the first conclusion from the other proof. Both rest on the identity $hm = (hmh^{-1})h$: the proof that moves $h$ past $m$ ([[grp.products.internal-semidirect-product.proof-move-h-past-n]]) uses it in the open, and the proof by the universal property ([[grp.products.internal-semidirect-product.proof-by-universal-property]]) uses it inside the proof of the universal property, where the homomorphism $(n, h) \mapsto \alpha(n)\beta(h)$ is checked by the same computation. By the standard of this library they are one idea in two packagings. What the universal-property proof adds is a view of the general situation: for any homomorphisms $\alpha : N_0 \to G$ and $\beta : H_0 \to G$ that satisfy the condition, the induced map has image $\alpha(N_0)\beta(H_0)$, and it is injective exactly when $\alpha$ and $\beta$ are injective and their images meet only in $e$. The proof that moves $h$ past $m$ shows where the normality of $N$ enters: only in the first conclusion of [[grp.products.internal-semidirect-product]], to make $\varphi_h$ a map from $N$ to $N$. Once that action is defined, the homomorphism property in the second conclusion needs no further hypothesis, surjectivity needs only $NH = G$, and injectivity needs only $N \cap H = \lbrace e \rbrace$; the false statement [[grp.products.false-trivial-intersection-not-needed]] shows what is left when that is dropped.
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 283
@@ -21,6 +15,23 @@ source_proof_group:
 - grp.products.internal-semidirect-product.proof-by-universal-property
 references:
 - grp.products.false-trivial-intersection-not-needed
+- grp.products.internal-semidirect-multiplication-isomorphism
 - grp.products.internal-semidirect-product
 - grp.products.internal-semidirect-product.proof-by-universal-property
 - grp.products.internal-semidirect-product.proof-move-h-past-n
+relations:
+- relation: illuminates
+  target: grp.products.internal-semidirect-product.proof-move-h-past-n
+  reason: It says that this proof uses the identity hm = (hmh^-1)h in the open and shows where each hypothesis enters.
+- relation: illuminates
+  target: grp.products.internal-semidirect-product.proof-by-universal-property
+  reason: It says that this proof uses the same identity inside the universal property, and what it adds for arbitrary pairs of homomorphisms.
+- relation: illuminates
+  target: grp.products.internal-semidirect-product
+  reason: The first proof compared proves this statement in full.
+- relation: illuminates
+  target: grp.products.internal-semidirect-multiplication-isomorphism
+  reason: The second proof compared proves this statement, the second conclusion of the longer one.
+- relation: uses
+  target: grp.products.false-trivial-intersection-not-needed
+  reason: That refuted claim shows what remains of the multiplication map when the intersection is not trivial.

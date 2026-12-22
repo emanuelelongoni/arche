@@ -5,7 +5,7 @@ status: draft
 body: |-
   **Answer.** (2): $(ay)^{-1}(ax) = y^{-1}a^{-1}ax = y^{-1}x$, which lies in $H$.
 
-  Its reason: the inverse of a product is the product of the inverses in the reverse order, $(ay)^{-1} = y^{-1}a^{-1}$, and then $a^{-1}a = e$. Step (3) then follows from the criterion that $uH = vH$ exactly when $v^{-1}u \in H$ ([[grp.cosets.coset]]), with $u = ax$ and $v = ay$. Step (1) is the same criterion with $u = x$, $v = y$.
+  Its reason: the inverse of a product is the product of the inverses in the reverse order, $(ay)^{-1} = y^{-1}a^{-1}$, and then $a^{-1}a = e$. Step (3) then follows from the criterion that $uH = vH$ exactly when $v^{-1}u \in H$ ([[grp.cosets.coset-equality]]), with $u = ax$ and $v = ay$. Step (1) is the same criterion with $u = x$, $v = y$.
 
   The point of (2) is that left multiplication by $a$ does not change the element $y^{-1}x$ that tests whether two cosets are equal. Right multiplication would change it: $(yg)^{-1}(xg) = g^{-1}(y^{-1}x)g$, a conjugate, which is why multiplying left cosets on the right is not well defined unless $H$ is normal.
 source:
@@ -20,7 +20,7 @@ techniques:
   citation: '[[tech.check-well-definedness]], [[tech.turn-coset-equality-into-membership]].'
 references:
 - grp.actions.right-cosets-need-the-inverse.proof-check-the-axioms-and-a-failing-case
-- grp.cosets.coset
+- grp.cosets.coset-equality
 - grp.cosets.quotient-group
 - tech.check-well-definedness
 - tech.turn-coset-equality-into-membership

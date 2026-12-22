@@ -2,10 +2,22 @@ id: grp.products.false-trivial-intersection-not-needed
 kind: refuted-claim
 cluster: products
 status: draft
+title: A full product alone does not give the semidirect product
+gist: Dropping the trivial intersection from the recognition of a semidirect product leaves a surjection onto the group that need not be an isomorphism.
 body: |-
-  **False: "if $N \trianglelefteq G$, $H \le G$ and $NH = G$, then $G \cong N \rtimes_\varphi H$ for the conjugation action" (the hypothesis $N \cap H = \lbrace e \rbrace$ dropped).**
+  *The false claim*
 
-  *Why it is tempting.* The proof [[grp.products.internal-semidirect-product.proof-move-h-past-n]] of the recognition theorem [[grp.products.internal-semidirect-product]] shows that $\mu(n, h) = nh$ is a surjective homomorphism without using $N \cap H = \lbrace e \rbrace$, and normality is what makes the action exist.
+  If $N \trianglelefteq G$, $H \le G$ and $NH = G$, then $G \cong N \rtimes_\varphi H$ for the conjugation action $\varphi$ of $H$ on $N$. This is the recognition theorem [[grp.products.internal-semidirect-product]] with the hypothesis $N \cap H = \lbrace e \rbrace$ dropped.
+
+  *Why it is tempting*
+
+  The proof [[grp.products.internal-semidirect-product.proof-move-h-past-n]] of the recognition theorem [[grp.products.internal-semidirect-product]] shows that $\mu(n, h) = nh$ is a surjective homomorphism without using $N \cap H = \lbrace e \rbrace$, and normality is what makes the action exist.
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: Two of the three things the recognition theorem checks about the multiplication map survive without the dropped hypothesis.
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 512
@@ -13,6 +25,13 @@ source:
 references:
 - grp.products.internal-semidirect-product
 - grp.products.internal-semidirect-product.proof-move-h-past-n
+requires:
+- atom: grp.products.internal-semidirect-product
+  capability: state
+  reason: The claim is that theorem with one hypothesis removed, and it cannot be read without the multiplication map $\mu$ of the theorem.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The conclusion concerns the external product $N \rtimes_\varphi H$ built from $N$, $H$ and the conjugation action.
 relations:
 - relation: contrasts-with
   target: grp.products.false-normal-and-product-suffice

@@ -1,0 +1,27 @@
+id: dev.grp.actions.coset-spaces.conjugate-subgroups.check-01
+development: dev.grp.actions.coset-spaces.conjugate-subgroups
+about:
+  atom: grp.actions.transitive-is-coset-action
+capability: state
+form: choice
+question: |-
+  A group $G$ acts transitively on a set $X$. Let $x$ and $y$ be points of $X$ and let $g \in G$ with $y = g \cdot x$. Select every coset space that must be isomorphic to $X$ as an action, whatever the group, the transitive action and the points are.
+choice:
+  multiple: true
+  options:
+  - '$G/G_x$'
+  - '$G/(G_x \cap G_y)$'
+  - '$G/G_y$'
+  - '$G/gG_xg^{-1}$'
+  answer: [0, 2, 3]
+explanation: |-
+  A transitive action is isomorphic to the coset space of the stabiliser of any one of its points, so $X \cong G/G_x$ and $X \cong G/G_y$. The fourth option is the third under another name, because $G_y = G_{g \cdot x} = g\,G_x\,g^{-1}$.
+
+  The second need not be isomorphic to $X$. Let $S_3$ act on the points $1, 2, 3$, with $x = 3$ and $y = 1$. The stabilisers are $\lbrace e, (1\,2) \rbrace$ and $\lbrace e, (2\,3) \rbrace$, which meet in $\lbrace e \rbrace$, and $S_3/\lbrace e \rbrace$ has six points while $X$ has three.
+lean:
+  path: lean/Arche/Developments/ActionsCosetSpacesConjugateSubgroups/Check01.lean
+  declaration: Arche.Developments.ActionsCosetSpacesConjugateSubgroups.Check01.certificate
+  scope: "For every transitive action whose set of points lies in the group's universe, and every x and g, identifies the three indicated coset actions with X and proves the stabiliser conjugation formula. For S₃ on three letters the intersection is trivial, with six cosets and no bijection to the three points."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

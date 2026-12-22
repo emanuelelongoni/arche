@@ -2,19 +2,39 @@ id: tech.multiply-by-a-normal-subgroup
 kind: technique
 cluster: techniques
 status: draft
-body: 'Form the product HN of a subgroup H with a normal subgroup N, or with any subgroup that H normalises:
-  it is a subgroup, of order |H||N| / |H cap N| when these are finite, and so supplies subgroups of new
-  orders.'
+body: |-
+  *When to use it*
+
+  Two subgroups, one of which normalises the other, and a need for a subgroup of a particular order, or for a $p$-subgroup larger than the one in hand.
+
+  *The method*
+
+  Let $H$ and $N$ be subgroups of $G$, and suppose that $H$ normalises $N$: $hNh^{-1} = N$ for every $h \in H$. This holds for every subgroup $H$ when $N \trianglelefteq G$. Form the set $HN$ of products.
+
+  (a) $HN = NH$, and it is a subgroup of $G$ in which $N$ is normal ([[grp.cosets.normalising-product]]; for $N \trianglelefteq G$ this is parts 1 and 2 of [[grp.cosets.subgroup-times-normal]]).
+
+  (b) When $H$ and $N$ are finite, $|HN| = |H|\,|N| / |H \cap N|$ ([[grp.cosets.finite-subgroup-product-cardinality]]). So the order of the new subgroup is known as soon as the intersection is.
+
+  *What to check*
+
+  (a) That one factor normalises the other. Without that the product of two subgroups need not be a subgroup ([[grp.cosets.false-product-is-subgroup]]), although the formula in (b) for its size still holds.
+
+  (b) The intersection $H \cap N$, since the order of $HN$ depends on it. It is a subgroup of both, so its order divides $|H|$ and $|N|$; when these are coprime it is trivial and $|HN| = |H|\,|N|$.
+
+  (c) What has not been shown. Only $N$ is known to be normal in $HN$. The other factor $H$ need not be normal in $HN$, and $HN$ need not be normal in $G$ ([[grp.cosets.eg-hn-in-s4]]).
+
+  *In use*
+
+  In [[grp.cosets.subgroup-times-normal.proof-move-n-across-h]] the input is a subgroup $H$ and a normal subgroup $N$; its first two steps move an element of $N$ across an element of $H$ to get $hN = Nh$, and conclude that $HN$ is a subgroup. [[grp.homs.second-isomorphism.proof-check-by-hand]] does the same in its first two steps from the weaker hypothesis that $H$ normalises $N$. In [[grp.sylow.product-with-normal-p-subgroup]] the input is a normal $p$-subgroup $N$ and any $p$-subgroup $T$ of a finite group, and the output is the $p$-subgroup $NT$, of order $|N|\,|T| / |N \cap T|$.
 source:
   path: lessons/techniques/registry.yaml
 details:
   id: tech.multiply-by-a-normal-subgroup
   name: Multiply by a normal subgroup
-  move: 'Form the product HN of a subgroup H with a normal subgroup N, or with any subgroup that H normalises:
-    it is a subgroup, of order |H||N| / |H cap N| when these are finite, and so supplies subgroups of
-    new orders.'
-  cue: Two subgroups, one of which normalises the other, and a need for a subgroup of a particular order
-    or for a p-subgroup larger than the one in hand.
+  move: 'Form the product HN of a subgroup H with a normal subgroup N, or with any subgroup that H normalises: it
+    is a subgroup, of order |H||N| / |H cap N| when these are finite, and so supplies subgroups of new orders.'
+  cue: Two subgroups, one of which normalises the other, and a need for a subgroup of a particular order or for
+    a p-subgroup larger than the one in hand.
   instances:
   - grp.cosets.product-is-subgroup
   - grp.homs.second-isomorphism
@@ -22,6 +42,8 @@ details:
   - grp.sylow.counting
   - grp.classification.order-30
   - grp.cosets.permutable-subgroups
+  - grp.cosets.subgroup-times-normal.proof-move-n-across-h
+  - grp.homs.second-isomorphism.proof-check-by-hand
   near:
   - tech.slide-across-the-diamond
   - tech.recognise-a-product-from-inside
@@ -34,7 +56,18 @@ requires:
 - atom: grp.cosets.finite-subgroup-product-cardinality
   capability: read
   reason: Explains why dividing by the size of the intersection gives the order of the product.
-references: []
+- atom: grp.cosets.subgroup-times-normal
+  capability: read
+  reason: It is the form of the construction in which the second factor is normal in the whole group.
+references:
+- grp.cosets.eg-hn-in-s4
+- grp.cosets.false-product-is-subgroup
+- grp.cosets.finite-subgroup-product-cardinality
+- grp.cosets.normalising-product
+- grp.cosets.subgroup-times-normal
+- grp.cosets.subgroup-times-normal.proof-move-n-across-h
+- grp.homs.second-isomorphism.proof-check-by-hand
+- grp.sylow.product-with-normal-p-subgroup
 relations:
 - relation: catalogue-instance
   target: grp.classification.order-30
@@ -66,3 +99,41 @@ relations:
 - relation: confusable-with
   target: tech.supplement-a-maximal-subgroup
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.cosets.subgroup-times-normal.proof-move-n-across-h
+  reason: Its first two steps show that hN = Nh for each h in H and conclude that HN is a subgroup.
+- relation: catalogue-instance
+  target: grp.homs.second-isomorphism.proof-check-by-hand
+  reason: Its first two steps form HN from a subgroup H that normalises N and show that it is a subgroup equal to
+    NH.
+- relation: contrasts-with
+  target: grp.cosets.false-product-is-subgroup
+  reason: Without the normalising condition the product of two subgroups can fail to be a subgroup.
+- relation: illuminates
+  target: grp.cosets.eg-hn-in-s4
+  reason: That example forms HN for a subgroup of order two and the four-group in the symmetric group on four letters,
+    and shows that H is not normal in the product.
+- relation: illuminates
+  target: grp.sylow.product-with-normal-p-subgroup
+  reason: That proposition is the move applied to a normal p-subgroup and a p-subgroup.
+title: Multiplying by a normal subgroup
+gist: A subgroup $H$ and a subgroup $N$ that it normalises give a new subgroup $HN$, whose order is known once $H
+  \cap N$ is.
+grain: move
+parts:
+- id: cue
+  title: When to use it
+  reason: The cue is a pair of subgroups together with a wanted order.
+- id: method
+  title: The method
+  reason: The construction is one line, and each of its two conclusions is a cited statement.
+- id: check
+  title: What to check
+  reason: The normalising condition is what separates a subgroup from a mere set of products.
+- id: use
+  title: In use
+  reason: Three occurrences, with what goes in and what comes out.
+steps:
+- id: form
+  output: $HN = NH$ is a subgroup of $G$ with $N \trianglelefteq HN$; for finite $H$ and $N$, $|HN| = |H|\,|N|/|H
+    \cap N|$.

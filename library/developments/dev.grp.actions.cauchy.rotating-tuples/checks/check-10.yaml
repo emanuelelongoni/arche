@@ -1,0 +1,28 @@
+id: dev.grp.actions.cauchy.rotating-tuples.check-10
+development: dev.grp.actions.cauchy.rotating-tuples
+about:
+  atom: grp.actions.prime-power-order-by-elements
+capability: apply
+form: choice
+question: |-
+  In a finite group $G$ every element $x$ satisfies $x^3 = e$. Select every number that can be the order of $G$.
+choice:
+  multiple: true
+  options:
+  - '$1$'
+  - '$9$'
+  - '$12$'
+  - '$18$'
+  - '$27$'
+  answer: [0, 1, 4]
+explanation: |-
+  The order of each element divides $3$, so it is $1$ or $3$, and both are powers of $3$. By the statement just proved, $|G|$ is a power of $3$. That excludes $12$ and $18$. Directly: both are even, so by Cauchy's theorem such a group would have an element of order $2$, and $2$ does not divide $3$.
+
+  The powers $1$, $9$ and $27$ all occur. The trivial group has order $1$. In $C_3 \times C_3$ every element satisfies $(x, y)^3 = (x^3, y^3) = e$, and the group has order $9$. In the same way the triples $(x, y, z)$ of elements of $C_3$, multiplied entry by entry, form a group of order $27$ in which $(x, y, z)^3 = (x^3, y^3, z^3) = e$.
+lean:
+  path: lean/Arche/Developments/ActionsCauchyRotatingTuples/Check10.lean
+  declaration: Arche.Developments.ActionsCauchyRotatingTuples.Check10.certificate
+  scope: "Proves that every finite group satisfying x³ = 1 has order a power of three and excludes 12 and 18. Exhibits the trivial group and products of two and three cyclic groups of order three."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

@@ -1,0 +1,55 @@
+id: ring.euclid.side-associates.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: The same multiples give the same remainders
+gist: Writing the old divisor as a multiple of the new one changes only the quotient.
+body: |-
+  *The idea*
+
+  Only the multiple in a representation $x=qa+r$ needs to change. Equality of the principal ideals also keeps the two forbidden cases, zero and units, out of consideration.
+
+  *The argument*
+
+  *Step 1.* $b$ is neither zero nor a unit. By [[ring.factors.associates]] write $a=bv$ and $b=aw$. If $b=0$, then $a=0$. If $b$ has inverse $c$, then $a(wc)=1$. Both contradict [[ring.euclid.side]].
+
+  *Step 2.* Every $x$ has an allowed remainder for $b$. Choose $x=qa+r$ by [[ring.euclid.side]]. Substitution gives $x=(qv)b+r$ with the very same $r\in U_0$. Together with the exclusions this proves the claim. $\blacksquare$
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Obtain both multiplier equations.
+- atom: ring.euclid.side
+  capability: apply
+  reason: Exclude the zero and unit cases and choose an allowed remainder.
+source:
+  path: library/evidence/unique-division.md
+  original: true
+references: []
+proves: ring.euclid.side-associates
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Excluded elements
+  output: $b$ is neither zero nor a unit.
+- id: s2
+  title: New quotient
+  output: Every $x$ has an allowed remainder for $b$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a$ is a universal side divisor.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $a$ and $b$ divide one another.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/SideDivisors.lean
+  declaration: Arche.Division.transfer
+  scope: Use both directions of divisibility in a commutative ring and transfer the quotient.

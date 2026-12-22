@@ -3,7 +3,7 @@ kind: statement
 cluster: cosets
 status: draft
 body: |-
-  **Theorem (coset multiplication is well defined exactly for normal subgroups).** Let $H \le G$. Say that *the rule $(aH)(bH) = abH$ is well defined* when for all $a, a', b, b' \in G$,
+  Let $H \le G$. Say that *the rule $(aH)(bH) = abH$ is well defined* when for all $a, a', b, b' \in G$,
 
   $$aH = a'H \ \text{ and } \ bH = b'H \quad \Longrightarrow \quad abH = a'b'H .$$
 
@@ -28,3 +28,13 @@ relations:
   target: grp.order.well-defined-operation
   reason: Multiplication of the cosets of a normal subgroup N is the operation induced on the quotient
     set by 'x^{-1} y lies in N', whose compatibility on each side is checked with gN = Ng.
+title: Coset multiplication is well defined exactly for normal subgroups
+gist: Which subgroups allow their cosets to be multiplied through representatives, and the one instance
+  of the rule that already decides it.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The rule is a rule on left cosets, each named by one of its elements.
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The answer is that H must be normal.

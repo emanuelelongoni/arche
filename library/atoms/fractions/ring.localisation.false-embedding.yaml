@@ -1,0 +1,22 @@
+id: ring.localisation.false-embedding
+kind: refuted-claim
+cluster: fractions
+status: draft
+title: Excluding only zero divisors
+gist: A denominator set free of nonzero zero divisors need not give an injective localisation map.
+body: |-
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a multiplicative set [[ring.spec.multiplicative]]. The following assertion is false. If $M$ contains no zero divisors in the sense of [[ring.divisors.roman]], then $a\mapsto a/1$ from $R$ into $M^{-1}R$ is injective.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Distinguish the permitted multiplier $0$ from nonzero elements that annihilate other elements.
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Read the target of the proposed embedding.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Use the convention that zero is excluded from the zero divisors.

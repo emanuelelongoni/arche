@@ -1,0 +1,79 @@
+id: grp.products.no-complement-when-subgroups-all-meet.proof-the-complement-meets-the-subgroup
+kind: proof
+cluster: products
+status: draft
+proves: grp.products.no-complement-when-subgroups-all-meet
+title: The complement would have to meet the subgroup
+gist: A complement of a proper normal subgroup is itself non-trivial, so by hypothesis it shares a non-identity element with the subgroup it is meant to avoid.
+body: |-
+  *The idea*
+
+  A complement of $N$ must do two things: fill out $G$ together with $N$, and avoid $N$ away from the identity. Filling out $G$ forces it to be more than $\lbrace e \rbrace$ when $N \ne G$, and in this group nothing more than $\lbrace e \rbrace$ avoids $N$.
+
+  *The argument*
+
+  Let $G$ be a group in which any two subgroups other than $\lbrace e \rbrace$ have an element other than $e$ in common, and let $N \trianglelefteq G$ with $N \ne \lbrace e \rbrace$ and $N \ne G$. Suppose $H$ is a complement of $N$ in $G$, so that $NH = G$ and $N \cap H = \lbrace e \rbrace$ ([[grp.products.complement]]).
+
+  *Step 1.* $H \ne \lbrace e \rbrace$. If $H$ were $\lbrace e \rbrace$, then $NH = N$, and $NH = G$ would give $N = G$, which is excluded.
+
+  *Step 2.* $N$ has no complement. By Step 1 and the assumption $N \ne \lbrace e \rbrace$, both $N$ and $H$ are subgroups other than $\lbrace e \rbrace$, so by the hypothesis on $G$ they have an element other than $e$ in common: $N \cap H \ne \lbrace e \rbrace$. This contradicts $N \cap H = \lbrace e \rbrace$. So no such $H$ exists.
+
+  *Step 3.* The hypothesis on $G$ holds when a subgroup $M \ne \lbrace e \rbrace$ is contained in every subgroup of $G$ other than $\lbrace e \rbrace$. If $A$ and $B$ are subgroups other than $\lbrace e \rbrace$, then $M \le A$ and $M \le B$, so $M \le A \cap B$, and $A \cap B \ne \lbrace e \rbrace$ because $M \ne \lbrace e \rbrace$. $\blacksquare$
+
+  *Remarks*
+
+  Normality of $N$ is not used. The argument shows that in such a group there are no two subgroups $N$ and $H$, both different from $\lbrace e \rbrace$, with $N \cap H = \lbrace e \rbrace$, whether or not $NH = G$ and whether or not either is normal. The condition $NH = G$ enters only in Step 1, to exclude $H = \lbrace e \rbrace$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: It shows that the two conditions on a complement cannot both hold in a group whose non-trivial subgroups all meet.
+- id: remarks
+  title: Remarks
+  reason: The normality of $N$ and most of the condition $NH = G$ are not needed, which is why the same groups have no direct decomposition either.
+source:
+  path: docs/vision/maps/complements.md
+  original: true
+references:
+- grp.products.complement
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: Step 1 uses the condition $NH = G$ and Step 2 contradicts the condition $N \cap H = \lbrace e \rbrace$.
+- atom: grp.cosets.product-set
+  capability: read
+  reason: Step 1 computes the set $NH$ when $H = \lbrace e \rbrace$.
+steps:
+- id: s1
+  title: A complement is not trivial
+  output: $H \ne \lbrace e \rbrace$.
+- id: s2
+  title: The two subgroups meet
+  output: $N$ has no complement in $G$.
+  after:
+  - s1
+- id: s3
+  title: The case of a subgroup inside every other
+  output: The hypothesis on $G$ holds when a subgroup $M \ne \lbrace e \rbrace$ is contained in every subgroup of $G$ other than $\lbrace e \rbrace$.
+hypotheses:
+- hypothesis: Any two subgroups of $G$ other than $\lbrace e \rbrace$ have an element other than $e$ in common
+  used_in:
+  - s2
+- hypothesis: $N \ne G$
+  used_in:
+  - s1
+- hypothesis: $N \ne \lbrace e \rbrace$
+  used_in:
+  - s2
+- hypothesis: $N$ is normal in $G$
+  used_in: []
+  note: No step uses it. The definition of a complement asks for it, and the steps s1 and s2 hold for any subgroup $N$.
+- hypothesis: $M \ne \lbrace e \rbrace$ is contained in every subgroup of $G$ other than $\lbrace e \rbrace$
+  used_in:
+  - s3
+  note: This is the hypothesis of the second form of the statement only. The step s3 derives the first hypothesis from it.
+lean:
+  path: lean/Arche/Lessons/Products/NoComplementWhenSubgroupsAllMeet.lean
+  declaration: Arche.Lessons.Products.NoComplementWhenSubgroupsAllMeet.certificate
+  scope: "The three steps in the order of the prose, as separate lemmas, for an arbitrary subgroup N; normality is not assumed. Of the remarks, only that normality is not needed is covered."

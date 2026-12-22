@@ -1,0 +1,57 @@
+id: ring.reduction.shift.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: Undoing translation
+gist: Translation by the negative scalar returns every factor and every inverse to its original position.
+body: |-
+  *The idea*
+
+  A change of variable can obscure a factorisation if it cannot be reversed. Here a second translation recovers the first polynomial, so a nonunit factor on either side cannot disappear.
+
+  *The argument*
+
+  *Step 1.* The two substitutions are inverse ring maps. Substitution [[fld.indets.slots]] preserves constants, sums and products. On $X$ the composites give
+  $$(X+a)-a=X,\qquad (X-a)+a=X.$$
+  They therefore fix every power and every linear combination of powers.
+
+  *Step 2.* Irreducibility holds on both sides or on neither. Each substitution takes inverses to inverses and $0$ to $0$. The inverse substitution therefore preserves nonzero nonunits too. A product of two nonunits on either side gives such a product on the other, proving the equivalence by [[ring.content.criteria]]. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: fld.indets.slots
+  capability: apply
+  reason: Substitute into each finite sum of powers.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Use preservation of nonzero nonunits and of proper splits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Build inverse substitutions
+  output: The two substitutions are inverse ring maps.
+- id: s2
+  title: Transport the factor test
+  output: Irreducibility holds on both sides or on neither.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The translation parameter belongs to the field of coefficients.
+  used_in:
+  - s1
+- hypothesis: The polynomial lies in the polynomial ring over that field.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ReductionTests.lean
+  declaration: Arche.ReductionTests.shift
+  scope: Mathlib taylorEquiv packages the inverse shifts. MulEquiv.irreducible_iff transports the factorisation
+    test.
+proves: ring.reduction.shift

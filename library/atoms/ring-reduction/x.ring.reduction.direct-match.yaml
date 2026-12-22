@@ -1,0 +1,29 @@
+id: x.ring.reduction.direct-match
+kind: problem
+cluster: ring-reduction
+status: draft
+title: When a factor divides its own reversal
+gist: Locate a divisor in the reversed product and determine the possible scalings in a direct match.
+body: |-
+  Let $p,q\in K[X]$ be irreducible [[ring.content.criteria]] over a field $K$ [[ring.witt.field]], and let $pq$ be self-reciprocal [[ring.reduction.reciprocal]]. Prove that $p$ divides $p_R$ or $q_R$. In the first case show $p$ and $q$ agree with their respective reversals up to a common sign.
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Distinguish a match with the original factor from an exchange.
+- atom: ring.content.criteria
+  capability: read
+  reason: Use irreducibility when a factor divides its own reversal.
+- atom: ring.witt.field
+  capability: read
+  reason: Interpret the possible signs over the chosen field.
+exercises:
+- atom: ring.reduction.direct-match
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

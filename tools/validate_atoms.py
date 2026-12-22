@@ -14,6 +14,10 @@ from source import sources
 ROOT = Path(__file__).resolve().parents[1]
 LIB = ROOT / "library"
 
+# A lost LaTeX backslash: "§subseteq", "§Gamma", "§{". A section sign before a number,
+# a Roman numeral or a second § ("§3.1", "§IV", "§§5–6") is ordinary text.
+LOST_BACKSLASH = re.compile(r"§(?:[a-z]\w*|[A-Z][a-z]\w*|[{}|,;!])")
+
 
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -23,7 +27,11 @@ def check(emit_lean_checks=False, report=False):
     validator = Draft202012Validator(read_json(ROOT / "schema/atom.schema.json"))
     catalog = {}
     for path in sorted((LIB / "atoms").glob("*/*.yaml")):
-        atom = yaml.load(path.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
+        text = path.read_text(encoding="utf-8")
+        if lost := LOST_BACKSLASH.search(text):
+            line = text.count("\n", 0, lost.start()) + 1
+            raise ValueError(f"{path}:{line}: '{lost.group(0)}' has § where a LaTeX backslash belongs")
+        atom = yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader))
         validator.validate(atom)
         key = atom["id"]
         if key in catalog or path.stem != key or atom["cluster"] != path.parent.name:

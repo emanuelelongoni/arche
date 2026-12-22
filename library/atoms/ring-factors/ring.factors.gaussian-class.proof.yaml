@@ -1,0 +1,63 @@
+id: ring.factors.gaussian-class.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Rotating the two coordinates
+gist: Multiplication by $i$ interchanges the coordinates and negates the new real part.
+body: |-
+  *The idea*
+
+  A class consists of all unit multiples. Two Gaussian units change only the sign, leaving the other two products to calculate. Since these other units differ by a sign, just one multiplication is needed.
+
+  *The argument*
+
+  *Step 1.* The class of $z=a+bi$ consists of $z,-z,iz,-iz$. Use [[ring.factors.classes]] with the units from [[ring.residues.gaussian-units]]. This both produces every listed associate and excludes any others.
+
+  *Step 2.* The two imaginary unit multipliers give $-b+ai$ and $b-ai$. Since $i^2=-1$ by [[ring.residues.gaussian-norm]],
+  $$i(a+bi)=ai+b i^2=-b+ai,\qquad -i(a+bi)=b-ai.$$
+  Together with $a+bi$ and $-a-bi$ these exhaust the class. If $z\ne0$, the products are distinct. The Gaussian integers form a domain by [[ring.quadratic.norm]] with $n=1$, so [[ring.quadratic.cancellation]] turns $zu=zv$ into $u=v$. For $z=0$ they all vanish. $\blacksquare$
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: Recognise the Gaussian integers as the quadratic domain with parameter one.
+- atom: ring.factors.classes
+  capability: apply
+  reason: Obtain all associates as unit multiples.
+- atom: ring.residues.gaussian-units
+  capability: apply
+  reason: Exhaust the multipliers before computing their action.
+- atom: ring.residues.gaussian-norm
+  capability: apply
+  reason: Use the coordinate product for the imaginary unit.
+- atom: ring.quadratic.cancellation
+  capability: apply
+  reason: Cancel a nonzero Gaussian integer to distinguish the four unit multiples.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Identify the products
+  output: The class of $z=a+bi$ consists of $z,-z,iz,-iz$.
+- id: s2
+  title: Write the coordinates
+  output: The two imaginary unit multipliers give $-b+ai$ and $b-ai$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The element lies in the Gaussian integers.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalTests.lean
+  declaration: Arche.PrincipalTests.gaussianClass
+  scope: Use the unit factor criterion and gaussianUnits from FiniteDichotomy, then compute both imaginary
+    products by coordinates.
+proves: ring.factors.gaussian-class

@@ -6,7 +6,7 @@ title: Euclidean norms and division
 gist: A Euclidean pair has a norm that cannot decrease on nonzero multiples and allows division with smaller
   remainders.
 body: |-
-  Let $R$ be an integral domain.
+  Let $R$ be an integral domain [[ring.forced.domain]].
 
   A **Euclidean norm** on $R$ is a function $\delta \colon R \setminus \lbrace 0 \rbrace \to \mathbb{N}$ with
   $$\delta(a) \le \delta(ab) \qquad \text{for all nonzero } a, b \in R.$$
@@ -32,6 +32,9 @@ requires:
   capability: read
   reason: A product of two nonzero elements is nonzero, so its norm is defined.
 relations:
+- target: ring.euclid.false-any-norm
+  relation: illuminates
+  reason: The constant norm on the integers satisfies the inequality but fails the division condition.
 - target: ring.ideals.degree-norm
   reason: Degree gives this structure to polynomials over a field.
   relation: illuminates

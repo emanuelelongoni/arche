@@ -2,16 +2,33 @@ id: grp.products.eg-complements-of-an-in-sn
 kind: example
 cluster: products
 status: draft
+title: The complements of $A_n$ in $S_n$
+gist: Identifies the complements of the alternating group with the odd involutions, counts them by cycle type, and finds a single conjugacy class up to $n = 5$ and a second from $n = 6$.
 body: |-
-  **Example (the complements of $A_n$ in $S_n$).** Let $n \ge 2$. A complement $H$ of $A_n$ is isomorphic to $S_n / A_n$, of order $2$ ([[grp.products.complements-are-isomorphic]]), so $H = \lbrace e, \tau \rbrace$ with $\tau$ an involution, and $H \cap A_n = \lbrace e \rbrace$ says $\tau$ is odd. Conversely, for an odd involution $\tau$, the subgroup $\langle \tau \rangle$ has order $2$, meets $A_n$ only in $e$, and $|A_n| \cdot 2 = |S_n|$, so it is a complement ([[grp.products.semidirect-finite-criterion]]). Different involutions give different subgroups. So the complements of $A_n$ correspond one to one to the odd involutions.
+  *Complements are odd involutions*
+
+  Let $n \ge 2$. A complement $H$ of $A_n$ is isomorphic to $S_n / A_n$, of order $2$ ([[grp.products.complements-are-isomorphic]]), so $H = \lbrace e, \tau \rbrace$ with $\tau$ an involution, and $H \cap A_n = \lbrace e \rbrace$ says $\tau$ is odd. Conversely, for an odd involution $\tau$, the subgroup $\langle \tau \rangle$ has order $2$, meets $A_n$ only in $e$, and $|A_n| \cdot 2 = |S_n|$, so it is a complement ([[grp.products.semidirect-finite-criterion]]). Different involutions give different subgroups. So the complements of $A_n$ correspond one to one to the odd involutions.
+
+  *Counting, and classes*
 
   An involution is a product of $k \ge 1$ disjoint transpositions, its sign is $(-1)^k$, and the number with exactly $k$ transpositions is $n! / (2^k\, k!\, (n - 2k)!)$. Two complements $\langle \tau \rangle$, $\langle \tau' \rangle$ are conjugate exactly when $\tau$ and $\tau'$ are, since each is the only non-identity element of its subgroup, that is, when they have the same cycle type ([[grp.permutations.conjugacy-is-cycle-type]]). So the conjugacy classes of complements correspond to the odd numbers $k$ with $2k \le n$.
+
+  *Small cases*
 
   - $n = 3$: the $3$ transpositions; one class.
   - $n = 4$: the $6$ transpositions (a product of two transpositions is even); one class.
   - $n = 5$: the $10$ transpositions; one class.
 
   From $n = 6$ on there is a second class, formed by the products of three disjoint transpositions ([[x.grp.products.complements-and-splitting.07]]).
+parts:
+- id: involutions
+  title: Complements are odd involutions
+- id: classes
+  title: Counting, and classes
+  reason: A complement of order $2$ is known by its one non-identity element, so counting and conjugacy pass to involutions and their cycle types.
+- id: small
+  title: Small cases
+  reason: Up to $n = 5$ the only odd involutions are transpositions, which is why the first examples show one class.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 407
@@ -21,3 +38,16 @@ references:
 - grp.products.complements-are-isomorphic
 - grp.products.semidirect-finite-criterion
 - x.grp.products.complements-and-splitting.07
+requires:
+- atom: grp.products.complements-are-isomorphic
+  capability: apply
+  reason: It gives every complement of $A_n$ the order of $S_n / A_n$, which is $2$.
+- atom: grp.products.semidirect-finite-criterion
+  capability: apply
+  reason: A subgroup of order $2$ meeting $A_n$ trivially is recognised as a complement by counting.
+- atom: grp.permutations.conjugacy-is-cycle-type
+  capability: apply
+  reason: Two involutions are conjugate in $S_n$ exactly when they have the same number of transpositions.
+- atom: grp.permutations.alternating-group
+  capability: read
+  reason: The normal subgroup is $A_n$, the even permutations, of index $2$ in $S_n$.

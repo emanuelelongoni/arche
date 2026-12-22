@@ -1,0 +1,26 @@
+id: x.ring.reduction.sampled-values
+kind: problem
+cluster: ring-reduction
+status: draft
+title: Restricting the sampled values of a factor
+gist: Determine the possibilities for the first values of an integer factor of bounded degree.
+body: Let $f\in\mathbb Z[X]$ have degree $n>1$ and let a nonconstant $g\in\mathbb Z[X]$ of degree at most $d\le\lfloor
+  n/2\rfloor$ [[ring.content.polynomials]] divide $f$ [[ring.content.criteria]]. What restrictions do $g(0),\ldots,g(d)$
+  satisfy? Explain when they give a finite list of possibilities and what to do if a sampled value of $f$ vanishes.
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.polynomials
+  capability: read
+  reason: Choose $d+1$ nodes for the prescribed degree bound.
+- atom: ring.content.criteria
+  capability: read
+  reason: Require divisibility with integer quotient.
+exercises:
+- atom: ring.reduction.divisor-values
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

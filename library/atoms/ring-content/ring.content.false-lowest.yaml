@@ -1,0 +1,32 @@
+id: ring.content.false-lowest
+kind: refuted-claim
+cluster: ring-content
+status: draft
+title: Is excluding nonconstant common factors enough?
+gist: Excluding only nonconstant common factors need not make equal fractions have associate numerators or
+  denominators.
+body: Over a unique factorisation domain [[ring.content.unique]] $R$, let $f/g=p/q$ be fractions [[ring.forced.pairs]]
+  of polynomials in $R[X]$ with nonzero denominators. Assume neither numerator and denominator pair shares
+  a nonconstant factor [[ring.content.polynomials]]. The claim is that $f,p$ and $g,q$ must be respective associates
+  [[ring.factors.associates]].
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Test the weaker condition even over a unique factorisation domain.
+- atom: ring.forced.pairs
+  capability: read
+  reason: Interpret equality with both denominators nonzero.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Exclude only positive-degree common factors.
+- atom: ring.factors.associates
+  capability: read
+  reason: State both predicted associations.
+relations:
+- target: x.ring.content.reduced-names
+  reason: Requiring every common divisor to be a unit closes this gap.
+  relation: illuminates

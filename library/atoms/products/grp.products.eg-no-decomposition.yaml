@@ -2,8 +2,10 @@ id: grp.products.eg-no-decomposition
 kind: example
 cluster: products
 status: draft
+title: Three groups that are not semidirect products
+gist: In the cyclic groups of orders four and nine and in the quaternion group, the list of subgroups shows that no two non-trivial ones meet trivially.
 body: |-
-  **Non-examples ($C_4$, $C_9$, $Q_8$).** A group whose non-trivial subgroups all meet each other in more than $e$ has no decomposition $N \rtimes H$ with $N$ and $H$ both different from $\lbrace e \rbrace$.
+  A group whose non-trivial subgroups all meet each other in more than $e$ has no decomposition $N \rtimes H$ with $N$ and $H$ both different from $\lbrace e \rbrace$ ([[grp.products.no-complement-when-subgroups-all-meet]]).
 
   - The subgroups of $C_4 = \lbrace 0, 1, 2, 3 \rbrace$ are $\lbrace 0 \rbrace$, $\lbrace 0, 2 \rbrace$ and $C_4$; those of $C_9$ are $\lbrace 0 \rbrace$, $\lbrace 0, 3, 6 \rbrace$ and $C_9$. In each, the non-trivial subgroups form a chain.
   - $Q_8$ has six subgroups: $\lbrace 1 \rbrace$, $\lbrace \pm 1 \rbrace$, $\langle i \rangle$, $\langle j \rangle$, $\langle k \rangle$ and $Q_8$ ([[grp.zoo.q8-subgroup-lattice]]). Every one other than $\lbrace 1 \rbrace$ contains $-1$.
@@ -14,5 +16,23 @@ source:
   first: 495
   last: 502
 references:
+- grp.products.no-complement-when-subgroups-all-meet
 - grp.zoo.q8-subgroup-lattice
 - x.grp.products.internal-semidirect-product.20
+requires:
+- atom: grp.products.no-complement-when-subgroups-all-meet
+  capability: apply
+  reason: Its hypothesis is checked on the full list of subgroups of each of the three groups.
+- atom: grp.zoo.q8-subgroup-lattice
+  capability: read
+  reason: The six subgroups of $Q_8$ are taken from it.
+- atom: grp.products.internal-semidirect-product
+  capability: read
+  reason: The conclusion is that none of the three groups is $N \rtimes H$ with both factors non-trivial.
+relations:
+- relation: illuminates
+  target: grp.products.no-complement-when-subgroups-all-meet
+  reason: Each of the three groups has a subgroup inside every non-trivial subgroup, of order 2 in C₄ and Q₈ and of order 3 in C₉.
+- relation: illuminates
+  target: x.grp.products.internal-semidirect-product.20
+  reason: That problem shows that in SL₂(𝔽₃) one normal subgroup has a complement and another, the centre, has none, so the conclusion here is about a group and not about one normal subgroup.

@@ -2,14 +2,35 @@ id: tech.split-with-a-section.false-generators-lift-to-their-orders
 kind: refuted-claim
 cluster: techniques
 status: draft
+title: Lifts of the right orders do not give a section
+gist: Refutes the test that looks only at the order of each lifted generator and ignores the relations that involve several generators.
 body: |-
-  **False: "if each element of a generating set of $Q$ has a lift of the same order, then $\pi \colon G \to Q$ splits."**
+  *The false claim*
 
-  *The claim.* Let $\pi \colon G \to Q$ be surjective and let $S$ generate $Q$. If for each $x \in S$ there is $g_x \in G$ with $\pi(g_x) = x$ and $|g_x| = |x|$, then $\pi$ has a homomorphic section.
+  Let $\pi \colon G \to Q$ be surjective and let $S$ generate $Q$. If for each $x \in S$ there is $g_x \in G$ with $\pi(g_x) = x$ and $|g_x| = |x|$, then $\pi$ has a homomorphic section. In words: if each element of a generating set of $Q$ has a lift of the same order, then $\pi \colon G \to Q$ splits.
 
-  *Why it is tempting.* For a cyclic quotient with $S = \lbrace c \rbrace$ it is true: a lift of $c$ of the same order defines a homomorphism back. And the failures one meets first are failures of order: in $C_4 \to C_2$ and in $Q_8 \to Q_8/\lbrace \pm 1 \rbrace$ every lift of a generator has order $4$.
+  *Why it is tempting*
+
+  For a cyclic quotient with $S = \lbrace c \rbrace$ it is true: a lift of $c$ of the same order defines a homomorphism back. And the failures one meets first are failures of order: in $C_4 \to C_2$ and in $Q_8 \to Q_8/\lbrace \pm 1 \rbrace$ every lift of a generator has order $4$.
 source:
   path: lessons/techniques/split-with-a-section.md
   first: 160
   last: 176
 references: []
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The claim is true for one generator, and the first failures of splitting that a reader meets are caught by it.
+requires:
+- atom: tech.split-with-a-section
+  capability: apply
+  reason: The claim replaces that method's check of every relator by a check of the orders of the lifts alone.
+- atom: grp.homs.homs-from-cyclic
+  capability: state
+  reason: It is the case of one generator, in which the claim holds and from which it is wrongly extended.
+relations:
+- relation: contrasts-with
+  target: tech.split-with-a-section
+  reason: The method asks that every relator of the quotient hold among the lifts; the claim keeps only the relators that give the order of a single generator.

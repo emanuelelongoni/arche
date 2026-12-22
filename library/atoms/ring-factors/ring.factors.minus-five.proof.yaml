@@ -1,0 +1,59 @@
+id: ring.factors.minus-five.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Testing inverses by their norms
+gist: An inverse pair has norms whose product is $1$, and a nonzero second coordinate would contribute at least $5$.
+body: |-
+  *The idea*
+
+  Solving for an inverse in the quadratic ring would introduce two further integer coordinates. The norm turns that problem into a factorisation of $1$ by nonnegative integers. The weight $5$ then rules out even the smallest nonzero second coordinate.
+
+  *The argument*
+
+  *Step 1.* Every unit has norm $1$. For a unit $z$, take an inverse $w$ by [[ring.content.criteria]]. With $n=5$, [[ring.quadratic.norm]] gives nonnegative integer norms and
+  $$N(z)N(w)=N(zw)=N(1)=1.$$
+  The only possibility is $N(z)=N(w)=1$.
+
+  *Step 2.* The elements of norm $1$ are exactly $1$ and $-1$, both units. Write $z=a+bt$ with $a,b\in\mathbb Z$. By [[ring.quadratic.norm]], $N(z)=1$ means $a^2+5b^2=1$. If $b\ne0$, then $5b^2\ge5$, which is impossible. Thus $b=0$ and $a^2=1$, so $a=\pm1$. Conversely each sign has norm $1$ and is its own inverse. Together with Step 1 this gives the unit list. $\blacksquare$
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: Multiply the integer norms and evaluate the coordinate formula at parameter five.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Use an inverse pair to force norm one and exhibit both inverses.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Take norms of an inverse pair
+  output: Every unit has norm $1$.
+- id: s2
+  title: Solve the weighted sum of squares
+  output: The elements of norm $1$ are exactly $1$ and $-1$, both units.
+  after:
+  - s1
+hypotheses:
+- hypothesis: Coordinates are integers.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The adjoined element squares to −5.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalTests.lean
+  declaration: Arche.PrincipalTests.normTests
+  scope: Checks both lists via normLow and units. The latter uses Zsqrtd.norm_eq_one_iff' for the unit
+    criterion. The stronger normTests also checks the domain and norm laws, using Zsqrtd.norm_mul
+    through norm for the product.
+proves: ring.factors.minus-five

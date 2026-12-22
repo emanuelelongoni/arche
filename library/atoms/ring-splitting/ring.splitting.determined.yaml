@@ -1,0 +1,26 @@
+id: ring.splitting.determined
+kind: statement
+cluster: ring-splitting
+status: draft
+title: Uniqueness of the multiset in a splitting
+gist: Over an integral domain, a nonzero scalar times monic linear factors determines their roots with
+  all multiplicities.
+body: Let $S$ be an integral domain [[ring.forced.domain]]. If $p\in S[X]$ splits [[ring.splitting.linear]]
+  as $a\prod_{j=1}^n(X-r_j)$ with $a\ne0$, its root multiset [[ring.splitting.roots]] is exactly the list
+  of the $r_j$ up to permutation. In particular every splitting gives the same multiplicities.
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 11
+  last: 11
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Rule out extra zeros arising from nonzero factors.
+- atom: ring.splitting.linear
+  capability: read
+  reason: Specify the scalar and linear factors being compared.
+- atom: ring.splitting.roots
+  capability: read
+  reason: Measure the number of copies of each root by divisibility.

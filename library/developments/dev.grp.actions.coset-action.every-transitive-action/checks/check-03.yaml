@@ -1,0 +1,23 @@
+id: dev.grp.actions.coset-action.every-transitive-action.check-03
+development: dev.grp.actions.coset-action.every-transitive-action
+about:
+  atom: grp.actions.coset-action
+capability: apply
+form: match
+question: |-
+  Let $S_3$ act on the left cosets of $H = \lbrace e, (1\,2) \rbrace$ by left multiplication. For each coset choose its stabiliser. Products are read from right to left.
+match:
+  left: ['$H$', '$(1\,3)H$', '$(2\,3)H$']
+  right: ['$\lbrace e, (1\,2) \rbrace$', '$\lbrace e, (1\,3) \rbrace$', '$\lbrace e, (2\,3) \rbrace$', '$\lbrace e, (1\,2\,3), (1\,3\,2) \rbrace$']
+  answer: [0, 2, 1]
+explanation: |-
+  The stabiliser of $aH$ is $aHa^{-1}$. For $a = e$ it is $H$. For $a = (1\,3)$ it is $\lbrace e, (1\,3)(1\,2)(1\,3) \rbrace = \lbrace e, (2\,3) \rbrace$. For $a = (2\,3)$ it is $\lbrace e, (2\,3)(1\,2)(2\,3) \rbrace = \lbrace e, (1\,3) \rbrace$.
+
+  The three stabilisers are different subgroups, so each coset has exactly one right answer among the first three options. The last option has three elements, and a conjugate of $H$ has two.
+lean:
+  path: lean/Arche/Developments/ActionsCosetActionEveryTransitiveAction/Check03.lean
+  declaration: Arche.Developments.ActionsCosetActionEveryTransitiveAction.Check03.certificate
+  scope: "Computes the three S3 stabilisers as the elements that carry each coset, as a set, to itself, and tests every candidate for each row."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

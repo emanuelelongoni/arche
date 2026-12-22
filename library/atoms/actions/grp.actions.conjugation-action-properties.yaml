@@ -2,14 +2,28 @@ id: grp.actions.conjugation-action-properties
 kind: statement
 cluster: actions
 status: draft
+title: Orbits, stabilisers and fixed points of conjugation
+gist: Conjugation is an action whose orbits are the conjugacy classes, whose stabilisers are the centralisers, and whose fixed points and kernel are the centre.
 body: |-
-  The rule $g\cdot x=gxg^{-1}$ is an action of $G$ on itself. The orbit of $x$ is its conjugacy class, its stabiliser is $C_G(x)$, and both the fixed-point set and the kernel are $Z(G)$. In particular the action is faithful exactly when the centre is trivial.
+  The rule $g\cdot x=gxg^{-1}$ is an action of $G$ on itself, the conjugation action ([[grp.actions.conjugation-action]]). For it:
+
+  (a) the orbit of $x$ is $\lbrace g x g^{-1} : g \in G \rbrace$, the *conjugacy class* of $x$ ([[grp.actions.conjugacy-class]]);
+
+  (b) the stabiliser of $x$ is the centraliser $C_G(x)$;
+
+  (c) $x$ is a fixed point exactly when $x \in Z(G)$, so the set of fixed points is $Z(G)$;
+
+  (d) the kernel of the action, the set of $g \in G$ with $g \cdot x = x$ for every $x \in G$, is also $Z(G)$. So the action is faithful exactly when $Z(G) = \lbrace e \rbrace$.
+
+  In (b) and (c) the element $x$ is a point of the set; in (d) the element $g$ is a member of the acting group. Statements (c) and (d) name the same subset of $G$, in its two parts.
 source:
   path: lessons/groups/actions/06-class-equation.md
   first: 144
   last: 159
 references:
 - grp.actions.action
+- grp.actions.conjugacy-class
+- grp.actions.conjugation-action
 - grp.actions.stabiliser
 - grp.actions.permutation-representation
 - grp.cosets.centraliser
@@ -30,6 +44,9 @@ requires:
 - atom: grp.cosets.centre
   capability: read
   reason: The fixed-point set and kernel use the elements commuting with the whole group.
+- atom: grp.actions.conjugacy-class
+  capability: read
+  reason: Statement (a) names the orbit of an element as its conjugacy class.
 relations:
 - relation: specialises
   target: grp.actions.conjugation-action

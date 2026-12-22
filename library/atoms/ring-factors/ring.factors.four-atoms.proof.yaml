@@ -1,0 +1,79 @@
+id: ring.factors.four-atoms.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Missing norms prevent nontrivial factorisations
+gist: A nontrivial factorisation of any of the four elements would require a factor of norm $3$ or $7$.
+body: |-
+  *The idea*
+
+  A nonunit factor of a nonzero element has norm greater than $1$. For the four numbers in these factorisations there are very few ways of splitting the norm into two such integers, and none of the required smaller norms occurs in the ring.
+
+  *The argument*
+
+  *Step 1.* For $t=\sqrt{-5}$, $u=1+2t$, $v=1-2t$ we have $uv=21=3\cdot7$. Multiplication gives $uv=(1+2t)(1-2t)=1-4t^2=21$. By [[ring.quadratic.norm]] with $n=5$ the norms are
+  $$N(3)=9,\quad N(7)=49,\quad N(u)=N(v)=21.$$
+  All four elements have positive norms different from $1$, so they are nonzero nonunits by [[ring.factors.minus-five]] and the norm formula.
+
+  *Step 2.* No element has norm $3$ or $7$. For $a^2+5b^2\le7$ we have $|b|\le1$. When $b=0$ neither target is a square. When $|b|=1$, the smaller target is impossible and the larger requires $a^2=2$.
+
+  *Step 3.* Each of the four elements is irreducible. By multiplicativity in [[ring.quadratic.norm]] and the unit test [[ring.factors.minus-five]], two nonunit factors would split the norm into two positive factors greater than $1$. Up to order the only possibilities are $3\cdot3$, $7\cdot7$ and $3\cdot7$. None can occur because the required norms are absent. Thus every factorisation has a unit factor, as required by [[ring.content.criteria]].
+
+  *Step 4.* No two of the four elements are associates. By [[ring.factors.classes]] and [[ring.factors.minus-five]] only a sign can change. Distinct norms exclude all pairs except $u,v$. These have the same nonzero real part and opposite nonzero coefficients of $t$, so they are neither equal nor negatives. Thus the factorisations are inequivalent. $\blacksquare$
+source:
+  path: library/evidence/prime-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.quadratic.norm
+  capability: apply
+  reason: Evaluate the four norms and factor them into positive integers for nonzero factors.
+- atom: ring.factors.minus-five
+  capability: apply
+  reason: Identify norm one with being a unit and restrict units to the two signs.
+- atom: ring.factors.classes
+  capability: apply
+  reason: Restrict a possible associate relation to multiplication by a unit.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Rule out all factorisations into nonunits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compare norms and products
+  output: For $t=\sqrt{-5}$, $u=1+2t$, $v=1-2t$ we have $uv=21=3\cdot7$.
+- id: s2
+  title: Exclude smaller norms
+  output: No element has norm $3$ or $7$.
+- id: s3
+  title: Test all factorisations
+  output: Each of the four elements is irreducible.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Distinguish associates
+  output: No two of the four elements are associates.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is the indicated quadratic domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: The elements are the two rational integers and the indicated conjugates.
+  used_in:
+  - s1
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Rings/PrincipalTests.lean
+  declaration: Arche.PrincipalTests.factorizations
+  scope: Joins the two products equal to 21, the four irreducibility statements and all six pairwise nonassociations.
+proves: ring.factors.four-atoms

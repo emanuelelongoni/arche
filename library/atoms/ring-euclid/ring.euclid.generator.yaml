@@ -6,13 +6,13 @@ title: An element of least norm generates the ideal
 gist: In a Euclidean pair a least-norm nonzero element generates each nonzero ideal, and $0$ generates the
   zero ideal.
 body: |-
-  Let $(R, \delta)$ be a Euclidean pair and let $I$ be an ideal of $R$. For $a \in R$ write $(a) = \lbrace qa : q \in R \rbrace$.
+  Let $(R, \delta)$ be a Euclidean pair [[ring.euclid.norm]] and let $I$ be an ideal of $R$ [[ring.split.ideals]]. For $a \in R$ write $(a) = \lbrace qa : q \in R \rbrace$ as in [[ring.factors.associates]].
 
   1. If $I \ne \lbrace 0 \rbrace$, then $I$ contains a nonzero element $a$ of least norm, that is, with $\delta(a) \le \delta(b)$ for every nonzero $b \in I$. Every such element generates the ideal: $I = (a)$.
 
   2. If $I = \lbrace 0 \rbrace$, then $I = (0)$. Here no element has a norm, so the generator $0$ is named directly.
 
-  In particular every ideal of a Euclidean domain is **principal**, meaning that it has the form $(a)$. An integral domain with this property is called a **principal ideal domain**. So every Euclidean domain is a principal ideal domain.
+  In particular every ideal of a Euclidean domain is **principal**, meaning that it has the form $(a)$. Thus every Euclidean domain is a principal ideal domain [[ring.ideals.pid]].
 source:
   path: library/sources/R.p127-130.principal.json
   part: generator
@@ -29,6 +29,9 @@ requires:
 - atom: ring.factors.associates
   capability: read
   reason: Read (a) as the ideal of all multiples of a in a commutative ring.
+- atom: ring.ideals.pid
+  capability: read
+  reason: Read the conclusion as the single-generator condition on every ideal of a domain.
 relations:
 - relation: generalises
   target: ring.chains.integers

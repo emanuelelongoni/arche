@@ -2,17 +2,33 @@ id: tech.count-fixed-points-mod-p
 kind: technique
 cluster: techniques
 status: draft
-body: When a p-group acts on a finite set, every orbit other than a fixed point has size divisible by
-  p, so the number of fixed points is congruent to the size of the set modulo p.
+body: |-
+  *The move*
+
+  When a $p$-group acts on a finite set, every orbit other than a fixed point has size divisible by $p$, so the number of fixed points is congruent to the size of the set modulo $p$. The statement is [[grp.actions.fixed-point-congruence]] for a group of order $p^n$, and [[grp.actions.p-group-fixed-point-congruence]] for any $p$-group, finite or infinite. To use it, name three things: a $p$-group, which for a finite group means a group whose order is a power of $p$; a finite set on which it acts; and what it means for a point of that set to be fixed. One of the two numbers in the congruence is then known, and the other is read from it.
+
+  *Three readings*
+
+  The congruence $|\operatorname{Fix}_G(X)| \equiv |X| \pmod p$ is read in one of three ways, according to what is known beforehand.
+
+  (a) The size of the set is known and is not a multiple of $p$. Then the number of fixed points is not $0$, so a fixed point exists.
+  (b) The size of the set is a multiple of $p$ and one fixed point is known. Then the number of fixed points is a positive multiple of $p$, so there are at least $p$ of them.
+  (c) The fixed points are known. Then the size of the set is known modulo $p$.
+
+  For a group of order $p^n$, readings (a) and (b) are proved in [[grp.actions.fixed-point-exists]]. The same arithmetic, applied to the congruence of [[grp.actions.p-group-fixed-point-congruence]], gives both for any $p$-group acting on a finite set. In [[grp.actions.fixed-point-exists]], reading (b) is its second statement. Reading (a) is part of its first, which says more: there are at least as many fixed points as the remainder of $|X|$ on division by $p$. The arguments that use the move are set side by side, each with its group, its set and its reading, in [[grp.actions.fixed-point-counts-compared]].
+
+  *What the residue does not give*
+
+  The move yields a residue and nothing more. If $p$ divides the size of the set and no fixed point is known beforehand, the residue is $0$ and there may be no fixed point at all. And a finite group must have order a power of $p$: for a finite group whose order $p$ merely divides, an orbit can have size prime to $p$ and the congruence can fail.
 source:
   path: lessons/techniques/registry.yaml
 details:
   id: tech.count-fixed-points-mod-p
   name: Count fixed points modulo p
-  move: When a p-group acts on a finite set, every orbit other than a fixed point has size divisible by
-    p, so the number of fixed points is congruent to the size of the set modulo p.
-  cue: A group of prime power order acts on a set whose size is known modulo p, and one fixed point, or
-    a count modulo p, is needed.
+  move: When a p-group acts on a finite set, every orbit other than a fixed point has size divisible by p, so the
+    number of fixed points is congruent to the size of the set modulo p.
+  cue: A group of prime power order acts on a set whose size is known modulo p, and one fixed point, or a count
+    modulo p, is needed.
   instances:
   - grp.actions.fixed-point-congruence
   - grp.pgroups.centre-nontrivial
@@ -20,6 +36,15 @@ details:
   - grp.sylow.counting
   - grp.sylow.conjugacy
   - grp.pgroups.normal-meets-centre
+  - grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+  - grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time
+  - grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
+  - grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
+  - grp.actions.cauchy.proof-rotate-tuples-with-product-e
+  - grp.sylow.conjugacy.proof-fixed-coset
+  - grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
+  - grp.sylow.counting.proof-fixed-cosets-of-the-sylow
+  - grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets
   near:
   - tech.count-two-ways
   - tech.orbit-sizes-divide-the-order
@@ -35,7 +60,14 @@ requires:
 - atom: grp.actions.fixed-points
   capability: read
   reason: Identifies the singleton orbits that contribute to the congruence.
-references: []
+- atom: grp.actions.fixed-point-congruence
+  capability: state
+  reason: The move is the use of this theorem; its hypotheses are what must be checked before the residue is read.
+references:
+- grp.actions.fixed-point-congruence
+- grp.actions.p-group-fixed-point-congruence
+- grp.actions.fixed-point-exists
+- grp.actions.fixed-point-counts-compared
 relations:
 - relation: catalogue-instance
   target: grp.actions.cauchy
@@ -57,22 +89,101 @@ relations:
   reason: The technique author lists this mathematical unit as an instance of the move.
 - relation: confusable-with
   target: tech.act-on-subsets-of-fixed-size
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: Both count a set modulo p. There the whole group acts and need not be a p-group, and what is found is
+    an orbit of size prime to p with its stabiliser; here a p-group acts and what is found is a fixed point.
 - relation: confusable-with
   target: tech.count-orbits-by-averaging
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: Averaging adds up the points fixed by each element separately and gives the exact number of orbits, for
+    any finite group; this move counts the points fixed by all elements at once and gives a residue, for a p-group.
 - relation: confusable-with
   target: tech.count-two-ways
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: Counting two ways sets two exact totals of one set equal; here the two numbers are the sizes of a set
+    and of its subset of fixed points, and they agree only modulo p.
 - relation: confusable-with
   target: tech.interpret-the-fixed-points
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: That move says what a fixed point means in the language of the group; this one shows that a fixed point
+    exists, or counts them. They are used one after the other and are different steps.
 - relation: confusable-with
   target: tech.orbit-sizes-divide-the-order
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: 'For a finite acting group that move is a component of this one, and it goes further afield: it forces
+    an orbit of some size by arithmetic on divisors of the order of any finite group. This one takes a p-group,
+    so that every orbit size but 1 is a multiple of p, and keeps only the orbits of size 1. When the p-group is
+    infinite, that move applies to the finite group of permutations that it produces on the set.'
 - relation: confusable-with
   target: tech.pair-off-with-an-involution
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: 'Pairing by a self-inverse map is this move for a group of order 2: the elements paired with themselves
+    are the fixed points and the congruence is a parity. It is usually run without naming a group.'
 - relation: confusable-with
   target: tech.restrict-the-action-to-a-subgroup
-  reason: The technique catalogue identifies these moves as easily confused.
+  reason: Restricting is often how the p-group that acts is obtained, from an action of a larger group; it supplies
+    the action and says nothing about fixed points.
+- relation: catalogue-instance
+  target: grp.actions.fixed-point-congruence.proof-orbit-sizes-are-powers-of-p
+  reason: 'The proof is the move in general form: any group of order p^n on any finite set, every non-trivial orbit
+    discarded modulo p.'
+- relation: catalogue-instance
+  target: grp.actions.fixed-point-congruence.proof-one-central-step-at-a-time
+  reason: Its third step is the move for a central subgroup of order p, whose orbits have 1 or p points.
+- relation: catalogue-instance
+  target: grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation
+  reason: A group of order p^n with n at least 1 conjugates itself; the fixed points are the centre, the set has
+    p^n points and e is fixed, so the centre has at least p elements.
+- relation: catalogue-instance
+  target: grp.pgroups.normal-meets-centre.proof-fixed-points-of-conjugation
+  reason: A group of order p^n conjugates a non-trivial normal subgroup N; the fixed points are the elements
+    of N that are central in the whole group, and e is one of them.
+- relation: catalogue-instance
+  target: grp.actions.cauchy.proof-rotate-tuples-with-product-e
+  reason: A group of order p rotates the p-tuples with product e; the fixed tuples are the constant ones, and the
+    tuple of identities is one of them.
+- relation: catalogue-instance
+  target: grp.sylow.conjugacy.proof-fixed-coset
+  reason: A p-subgroup acts on the m cosets of a subgroup of order p^n; as p does not divide m, a coset is fixed.
+- relation: catalogue-instance
+  target: grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
+  reason: A Sylow subgroup conjugates the set of all Sylow subgroups and fixes only itself, so
+    their number is 1 modulo p.
+- relation: catalogue-instance
+  target: grp.sylow.counting.proof-fixed-cosets-of-the-sylow
+  reason: A Sylow subgroup S acts on its own cosets and fixes those in its normaliser, which gives [N_G(S):S] congruent
+    to [G:S] modulo p.
+- relation: catalogue-instance
+  target: grp.actions.p-subgroup-normaliser-congruence.proof-fixed-cosets
+  reason: A subgroup H of order a power of p acts on its own cosets and fixes those in its normaliser, which gives
+    [N_G(H):H] congruent to [G:H] modulo p.
+- relation: uses
+  target: grp.actions.fixed-point-counts-compared
+  reason: The comparison lists the arguments that make the move, each with its group, its set and its reading.
+- relation: uses
+  target: grp.actions.p-group-fixed-point-congruence
+  reason: This wider congruence lets the move be made with a p-group that may be infinite, as long as the set is
+    finite.
+- relation: illuminates
+  target: grp.actions.fixed-point-exists
+  reason: The first reading of the move is part of the first statement of that corollary, and the second reading
+    is its second statement.
+- relation: contrasts-with
+  target: grp.actions.false-congruence-for-any-group
+  reason: For a finite group the move needs the order to be a power of p; with p only dividing the order an orbit can have size prime
+    to p.
+- relation: contrasts-with
+  target: grp.actions.false-elementwise-fixed-points-give-common-one
+  reason: When p divides the size of the set and no fixed point is known beforehand, the residue 0 does not produce
+    one.
+grain: strategy
+components:
+- tech.orbit-sizes-divide-the-order
+- tech.sum-over-orbits
+title: Counting fixed points modulo $p$
+gist: Choose a $p$-group, a finite set and the meaning of a fixed point; the fixed-point congruence then turns what
+  is known of one count into a residue for the other.
+parts:
+- id: move
+  title: The move
+  reason: The three things to be named are what distinguishes one use of the congruence from another.
+- id: readings
+  title: Three readings
+  reason: Which of the two numbers is known beforehand decides what the congruence proves.
+- id: limits
+  title: What the residue does not give
+  reason: A residue of $0$ cannot tell no fixed point from $p$ of them.

@@ -2,15 +2,32 @@ id: grp.products.false-multiplication-is-homomorphism
 kind: refuted-claim
 cluster: products
 status: draft
+title: Multiplication is not a homomorphism from the direct product
+gist: For two subgroups that do not commute elementwise, multiplying the coordinates does not respect the componentwise product.
 body: |-
-  **False: "for subgroups $H$ and $K$ of a group $G$, the multiplication map $\mu : H \times K \to G$, $\mu(h, k) = hk$, is a homomorphism from the direct product $H \times K$."**
+  *The false claim*
 
-  *Why it is tempting.* In an abelian group it is true, and then, for finite $H$ and $K$, the first isomorphism theorem ([[grp.homs.first-isomorphism]]) with Lagrange's theorem ([[grp.cosets.lagrange]]) proves the product formula in one line: the image is $HK$ and the kernel is a copy of $H \cap K$. The map looks like the natural one, and the direct product looks like the natural group structure on its domain.
+  For subgroups $H$ and $K$ of a group $G$, the multiplication map $\mu : H \times K \to G$, $\mu(h, k) = hk$, is a homomorphism from the direct product $H \times K$.
 
-  *What is true.* $\mu$ is a homomorphism exactly when $H$ and $K$ commute elementwise ([[grp.products.multiplication-homomorphism-iff-commute]]). When $H$ only normalises $K$, multiplication is a homomorphism from a semidirect product $K \rtimes H$ in place of the direct product ([[grp.products.multiplication-from-semidirect]]). In general no group structure on the domain can help when $HK$ is not a subgroup, since the image of a homomorphism is a subgroup ([[grp.homs.kernel-image-subgroups]]).
+  *Why it is tempting*
+
+  In an abelian group it is true, and then, for finite $H$ and $K$, the first isomorphism theorem ([[grp.homs.first-isomorphism]]) with Lagrange's theorem ([[grp.cosets.lagrange]]) proves the product formula in one line: the image is $HK$ and the kernel is a copy of $H \cap K$. The map looks like the natural one, and the direct product looks like the natural group structure on its domain.
+
+  *What is true*
+
+  $\mu$ is a homomorphism exactly when $H$ and $K$ commute elementwise ([[grp.products.multiplication-homomorphism-iff-commute]]). When $H$ only normalises $K$, multiplication is a homomorphism from a semidirect product $K \rtimes H$ in place of the direct product ([[grp.products.multiplication-from-semidirect]]). In general no group structure on the domain can help when $HK$ is not a subgroup, since the image of a homomorphism is a subgroup ([[grp.homs.kernel-image-subgroups]]).
 source:
   path: library/evidence/uniform-fibres.md
   original: true
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The claim would give the product formula for $|HK|$ in one line.
+- id: truth
+  title: What is true
+  reason: The semidirect product is the group structure on the pairs for which multiplication is a homomorphism, when one subgroup normalises the other.
 references:
 - grp.products.multiplication-homomorphism-iff-commute
 - grp.products.multiplication-from-semidirect

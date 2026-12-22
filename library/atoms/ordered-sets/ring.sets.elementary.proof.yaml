@@ -1,0 +1,82 @@
+id: ring.sets.elementary.proof
+kind: proof
+cluster: ordered-sets
+status: draft
+title: Reduce the multiplier to the identity
+gist: Reducing the invertible multiplier to the identity gives row operations that can be reversed on any matrix
+  with the same number of rows.
+body: |-
+  *The idea*
+
+  An operation on the rows of $P$ changes the rows of $PA$ in exactly the same way. It is enough to find a path from $P$ to $I_m$. Invertibility puts both matrices in one class, and $I_m$ already has the pivot pattern that ends elimination.
+
+  *The argument*
+
+  *Step 1.* Elementary operations preserve row equivalence. Apply a move [[lin.pivot.rows]] to $I_m$ to obtain $E$. Each row of $E$ records a combination, so multiplying any matrix on the left by $E$ performs that move [[lin.pivot.product]]. A swap undoes itself. To undo scaling by $u\ne0$ use $u^{-1}$, and to undo adding $v$ times another row use $-v$. Each pair of operations cancels in both orders on $I_m$, so $E$ is invertible [[lin.pivot.invertible]]. By [[ring.sets.row-equivalence]] a sequence of moves therefore gives a single invertible multiplier, including $I_m$ for no moves.
+
+  *Step 2.* An invertible $P$ can be taken to $I_m$ by elementary moves. Run [[ring.sets.elimination]] on $P$. In each round swap the chosen row into place if necessary. Before scaling the pivot row, add $-S_{ij}/a$ times that row to each other row $i$, where $a$ is the chosen entry in column $j$ of the current matrix $S$. No such addition changes the pivot row. Scaling it last by $a^{-1}$ gives exactly the simultaneous update. The output is reduced and equivalent to $P$. Since $P=P I_m$, it is also equivalent to $I_m$. The identity is reduced [[lin.pivot.reduced]] because its unit columns occur in increasing order, even vacuously for $m=0$. Uniqueness [[ring.sets.row-representatives]] forces the output to be $I_m$.
+
+  *Step 3.* If $B=PA$ with $P$ invertible, elementary moves carry $A$ to $B$. Perform the same moves on $B$. For each elementary multiplier $E$ and current square matrix $D$, the entry formula [[lin.pivot.product]] expands both sides of $E(DA)=(ED)A$ into the same finite sums $\sum_{k,l}E_{ik}D_{kl}A_{lj}$. Thus the path from $P$ to $I_m$ gives a path from $PA$ to $I_m A=A$. Reversing the moves by their elementary inverses gives the required path from $A$ to $B$, completing both directions. $\blacksquare$
+requires:
+- atom: lin.pivot.rows
+  capability: apply
+  reason: Check each allowed move and identify its elementary inverse.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Read a move on the identity as coefficients and transfer it to a rectangular matrix.
+- atom: lin.pivot.invertible
+  capability: apply
+  reason: Recognise the two inverse equations on the identity.
+- atom: ring.sets.row-equivalence
+  capability: apply
+  reason: Compose elementary multipliers and compare the square multiplier to the identity.
+- atom: ring.sets.elimination
+  capability: apply
+  reason: Realise each simultaneous pivot update as individual additions followed by scaling.
+- atom: lin.pivot.reduced
+  capability: apply
+  reason: Check that the identity is already a reduced form.
+- atom: ring.sets.row-representatives
+  capability: apply
+  reason: Determine the output of reducing the invertible square matrix.
+source:
+  path: library/evidence/representatives.md
+  original: true
+references: []
+proves: ring.sets.elementary
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Realise a move by a multiplier
+  output: Elementary operations preserve row equivalence.
+- id: s2
+  title: Find the reduced multiplier
+  output: An invertible $P$ can be taken to $I_m$ by elementary moves.
+  after:
+  - s1
+- id: s3
+  title: Transfer the sequence
+  output: If $B=PA$ with $P$ invertible, elementary moves carry $A$ to $B$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The matrices have the same finite shape over a field.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: In the reverse implication the multiplier is invertible.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/RowRepresentatives.lean
+  declaration: Arche.RowRepresentatives.elementary
+  scope: Moves uses swaps and one-target additions. For target equal to source, the row is scaled by 1 plus
+    the coefficient, required nonzero. The finish induction tracks these moves. Reduce the unit to identity
+    by representatives, reverse the steps and multiply on the right.

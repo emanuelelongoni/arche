@@ -1,0 +1,33 @@
+id: dev.grp.products.complements.count-and-conjugacy.check-06
+development: dev.grp.products.complements.count-and-conjugacy
+about:
+  atom: grp.products.complements-and-crossed-homomorphisms
+capability: explain
+form: choice
+question: |-
+  Let $N \trianglelefteq G$ with a complement $H$, let $H$ act on $N$ by conjugation, and for a map $d : H \to N$ put $H_d = \lbrace d(h)\, h : h \in H \rbrace$. Do not assume that $N$ is abelian. Select every statement that holds for all such $G$, $N$ and $H$.
+choice:
+  multiple: true
+  options:
+  - "The set $H_d$ is a subgroup of $G$ if and only if $d$ is a crossed homomorphism."
+  - "Every complement of $N$ is $H_d$ for exactly one crossed homomorphism $d$."
+  - "If $d$ and $d'$ are crossed homomorphisms $H \\to N$, then so is their pointwise product $h \\mapsto d(h)\\, d'(h)$."
+  - "The number of conjugates of $H$ in $G$ is $[N : C_N(H)]$."
+  - "Every complement of $N$ has the same number of conjugates in $G$ as $H$ has."
+  - "For $n \\in N$ and a crossed homomorphism $d$, $n H_d n^{-1} = H_{d'}$ with $d'(h) = n\\, d(h)\\, \\varphi_h(n)^{-1}$."
+  answer: [0, 1, 3, 5]
+explanation: |-
+  The first, second and sixth statements are the first three parts of the theorem, which assume only that $H$ is a complement of the normal subgroup $N$. The fourth is the statement on the conjugates of a complement, which says in so many words that $N$ is not assumed abelian.
+
+  The third and fifth are true when $N$ is abelian, by the fourth part of the theorem, and one group shows that both can fail otherwise. Let $G = S_3 \times C_2$ with $C_2 = \lbrace e, t \rbrace$, let $N = S_3 \times \lbrace e \rbrace$ and $H = \lbrace e \rbrace \times C_2$. Then $N$ is normal, $NH = G$ and $N \cap H$ is trivial. The elements of $H$ commute with those of $N$, so the action is trivial and a crossed homomorphism is a homomorphism $d : C_2 \to S_3$. Such a $d$ is given by an element $d(t)$ whose square is $e$: one of $e$, $(1\,2)$, $(1\,3)$, $(2\,3)$. So there are four complements.
+
+  The homomorphisms with $d(t) = (1\,2)$ and $d'(t) = (1\,3)$ have pointwise product sending $t$ to $(1\,2)(1\,3)$, a $3$-cycle, whose square is not $e$. The product is not a homomorphism, so the third statement fails: the crossed homomorphisms into a group that is not abelian need not be closed under the pointwise product.
+
+  Every element of $N$ commutes with every element of $H$, so $C_N(H) = N$ and $H$ has $[N : N] = 1$ conjugate. The complement $K = H_d$ with $d(t) = (1\,2)$ is $\lbrace (e, e),\ ((1\,2), t) \rbrace$. An element $(\sigma, e)$ of $N$ commutes with $((1\,2), t)$ exactly when $\sigma$ commutes with $(1\,2)$, that is, for $\sigma = e$ and $\sigma = (1\,2)$. So $C_N(K)$ has $2$ elements, and by the statement on conjugates, applied to the complement $K$, it has $6/2 = 3$ conjugates. The fifth statement fails.
+lean:
+  path: lean/Arche/Developments/ProductsComplementsCountAndConjugacy/Check06.lean
+  declaration: Arche.Developments.ProductsComplementsCountAndConjugacy.Check06.certificate
+  scope: "For a projection bijective on H, proves the subgroup criterion, unique graph representation of each complement, coset equivalence with the conjugate family, and conjugation formula. For S₃ × C₂ uses the direct product graph coordinates (u,t), checking failed product closure and inequivalent orbit sizes on u. That these graphs, for u² = 1, are the complements of S₃ × 1 is read off the coordinates, not proved. The two orbits are shown to have different sizes; the numbers 1 and 3 are not proved."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

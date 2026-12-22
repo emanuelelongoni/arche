@@ -2,37 +2,68 @@ id: grp.pgroups.centre-nontrivial
 kind: statement
 cluster: pgroups
 status: draft
+title: The centre of a finite $p$-group is not trivial
+gist: In a non-trivial group of prime power order the number of central elements is a multiple of the prime,
+  so there are at least $p$ of them.
 body: |-
-  **Theorem (the centre of a $p$-group is not trivial).** Let $G$ be a finite $p$-group with $G \ne \lbrace e \rbrace$. Then $p$ divides $|Z(G)|$. In particular $|Z(G)| \ge p$, so $Z(G)$ contains at least $p - 1$ elements other than $e$.
+  *The statement*
 
-  All three hypotheses are needed: $G$ finite, $G$ a $p$-group, $G$ non-trivial. The section "Examples and false neighbours" drops each in turn.
+  Let $p$ be a prime and let $G$ be a finite $p$-group with $G \ne \lbrace e \rbrace$. Then $p$ divides $|Z(G)|$. In particular $|Z(G)| \ge p$, so $Z(G)$ contains at least $p - 1$ elements other than $e$.
+
+  *The hypotheses*
+
+  All three hypotheses are needed: $G$ finite, $G$ a $p$-group, $G$ non-trivial. Each can be dropped in turn, and each time the conclusion fails.
+
+  (a) Without finiteness: [[grp.pgroups.false-infinite-p-group-has-centre]] is the statement for a $p$-group that may be infinite, and it is false.
+
+  (b) Without a single prime: [[grp.pgroups.eg-two-primes-centreless]] gives two groups whose orders involve two primes and whose centres are trivial. It does not help to ask that every class size be a power of some prime ([[grp.pgroups.false-prime-power-class-sizes]]).
+
+  (c) Without $G \ne \lbrace e \rbrace$: the trivial group is a $p$-group for every prime $p$, its centre has one element, and $p$ does not divide $1$.
+parts:
+- id: statement
+  title: The statement
+  reason: The conclusion is a divisibility; the element other than $e$ follows from it because $e$ is already
+    central.
+- id: hypotheses
+  title: The hypotheses
+  reason: Each of the three hypotheses is matched with the group that shows it cannot be dropped.
 source:
   path: lessons/groups/pgroups/01-centre.md
   first: 123
   last: 127
-references: []
+references:
+- grp.pgroups.eg-two-primes-centreless
+- grp.pgroups.false-infinite-p-group-has-centre
+- grp.pgroups.false-prime-power-class-sizes
 relations:
 - relation: uses
   target: grp.actions.class-equation
   reason: In a group of order p^n every term of the class equation other than |Z(G)| is a power of p greater
-    than 1, so p divides |Z(G)|; this lesson writes out that proof.
+    than 1, so p divides |Z(G)|; grp.pgroups.centre-nontrivial.proof-class-equation writes out that proof.
 - relation: uses
   target: grp.actions.class-size-finite-order
-  reason: Each class of a group of order p^n has size a power of p because it is the index of a centraliser;
-    Exercise 18 gives the argument.
-- relation: uses
-  target: grp.actions.class-equation
-  reason: Proof A reduces the class equation modulo p, using that every non-central class has size a positive
-    power of p.
+  reason: Each class of a group of order p^n has size a power of p because it is the index of a centraliser.
 - relation: specialises
   target: grp.actions.fixed-point-congruence
-  reason: Proof B is the congruence for the action of G on itself by conjugation, whose fixed points are
-    the elements of Z(G).
+  reason: The theorem is the congruence for the action of G on itself by conjugation, whose fixed points
+    are the elements of Z(G); grp.pgroups.centre-nontrivial.proof-fixed-points-of-conjugation gives that
+    proof.
 - relation: contrasts-with
   target: grp.pgroups.false-infinite-p-group-has-centre
   reason: The element-wise definition of a p-group makes sense for infinite groups, but the theorem needs
     finiteness; the restricted wreath product is an infinite p-group of exponent p^2 with trivial centre.
+- relation: contrasts-with
+  target: grp.pgroups.eg-two-primes-centreless
+  reason: S_3 and A_4 have orders divisible by two primes and trivial centres, so the theorem needs the
+    order to be a power of one prime.
+- relation: contrasts-with
+  target: grp.pgroups.false-prime-power-class-sizes
+  reason: That claim keeps class sizes that are prime powers but lets the prime change from class to class,
+    and S_3 refutes it.
 requires:
 - atom: grp.cosets.centre
   capability: read
   reason: The conclusion concerns elements commuting with every group element.
+- atom: grp.pgroups.p-group
+  capability: read
+  reason: 'The hypothesis is that G is a finite p-group: a finite group whose order is a power of p.'

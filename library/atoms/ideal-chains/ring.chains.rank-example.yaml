@@ -1,0 +1,25 @@
+id: ring.chains.rank-example
+kind: statement
+cluster: ideal-chains
+status: draft
+title: Endomorphisms of a space of dimension aleph omega
+gist: A rational vector space of dimension $\aleph_\omega$ has an endomorphism ring with DCC but without ACC
+  on two-sided ideals.
+body: |-
+  Let $\aleph_0$ be the cardinality of the natural numbers, $\aleph_{n+1}$ the next larger cardinal after $\aleph_n$, and $\aleph_\omega=\sup_{n<\omega}\aleph_n$ their supremum. Here $\omega$ denotes the first infinite ordinal. Take a set $B$ of size $\aleph_\omega$ and the rational vector space [[lin.maps.vector-laws]] $V=\mathbb Q^{(B)}$ of finitely supported families indexed by $B$. Its coordinate vectors form a basis, so $\dim V=\aleph_\omega$.
+
+  Let $E=\operatorname{End}_{\mathbb Q}(V)$ consist of the linear maps [[lin.maps.linear]] $V\to V$, with pointwise addition and composition $fg=f\circ g$. Then $E$ has an identity and is Artinian but not Noetherian for the two-sided ideal conditions [[ring.chains.conditions]].
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.vector-laws
+  capability: read
+  reason: Read the coordinate space with rational scalars.
+- atom: lin.maps.linear
+  capability: read
+  reason: Specify the maps composing in the example.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Restrict both tests to two-sided ideals of the endomorphism ring.

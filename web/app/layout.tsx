@@ -1,14 +1,23 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Newsreader } from "next/font/google";
 import type { ReactNode } from "react";
+import "../../design/tokens.css";
+import "../../design/base.css";
+import "katex/dist/katex.min.css";
+import "./globals.css";
+
+const newsreader = Newsreader({ subsets: ["latin", "latin-ext"], style: ["normal", "italic"], axes: ["opsz"], variable: "--loaded-serif" });
+const mono = JetBrains_Mono({ subsets: ["latin", "latin-ext"], variable: "--loaded-mono" });
 
 export const metadata: Metadata = {
-  title: "Archē",
-  description: "An open mathematical library.",
+  title: { default: "Archē", template: "%s · Archē" },
+  description: "An open mathematical library for long-term study.",
 };
+export const viewport: Viewport = { themeColor: "#FAFCF7" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en-GB" className={`${newsreader.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

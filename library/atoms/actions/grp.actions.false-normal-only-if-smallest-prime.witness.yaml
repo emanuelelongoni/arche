@@ -3,12 +3,30 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
+  *The subgroup*
+
   $V_4$ is normal in $A_4$, of index $3$, and the smallest prime dividing $12$ is $2$.
 
-  *Where the argument fails.* The theorem gives a sufficient condition for normality only; nothing was ever argued in the other direction. Every subgroup of an abelian group is normal, whatever its index, which gives more witnesses: $C_6$ has a normal subgroup of index $3$.
+  *Where the argument fails*
+
+  The theorem [[grp.actions.smallest-prime-index]] gives a sufficient condition for normality only; nothing was ever argued in the other direction. Every subgroup of an abelian group is normal, whatever its index, which gives more witnesses: $C_6$ has a normal subgroup of index $3$.
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 409
   last: 417
 refutes: grp.actions.false-normal-only-if-smallest-prime
-references: []
+references:
+- grp.actions.smallest-prime-index
+title: The four-group in the alternating group on four letters
+gist: A normal subgroup of index $3$ in a group of order $12$.
+parts:
+- id: object
+  title: The subgroup
+- id: failure
+  title: Where the argument fails
+  reason: The theorem was an implication in one direction.
+relations:
+- relation: illuminates
+  target: grp.actions.smallest-prime-index
+  reason: A normal subgroup whose index is a prime other than the smallest, so the condition of that theorem
+    is sufficient and not necessary.

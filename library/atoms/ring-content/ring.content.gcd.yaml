@@ -2,9 +2,11 @@ id: ring.content.gcd
 kind: definition
 cluster: ring-content
 status: draft
-body: Use the positive gcd of the coefficients of a nonzero integer polynomial as its content. A
-  primitive polynomial has content 1. Equivalently, every integer dividing all coefficients is a
-  unit. The primitive part is obtained by dividing out the content.
+body: Use the positive gcd of the coefficients of a nonzero integer polynomial as its **content**. A polynomial
+  is primitive [[ring.content.primitive]] exactly when this content is $1$. Equivalently, every integer dividing
+  all coefficients is a unit. The **primitive part** is obtained by dividing out the content. For example,
+  $6X+9$ has positive content $3$ and primitive part $2X+3$. The relative content [[ring.content.fractional]]
+  instead keeps all gcds, here $3$ and $-3$, by [[ring.content.agreement]].
 source:
   path: library/sources/R.p151-154.polynomials.json
   part: gcd
@@ -17,7 +19,22 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Recognise a common divisor and a unit in the integer ring.
+- atom: ring.content.primitive
+  capability: read
+  reason: Use the domain definition for integer coefficients.
 annotations:
   quoted:
-  - Use ordinary integer gcd arithmetic and scaling. Lean uses Polynomial.isPrimitive_iff_content_eq_one
-    and Polynomial.C_dvd_iff_dvd_coeff to identify the two tests.
+  - Use ordinary integer gcd arithmetic and scaling. Lean uses Polynomial.isPrimitive_iff_content_eq_one and
+    Polynomial.C_dvd_iff_dvd_coeff to identify the two tests.
+title: Content and primitive part
+gist: The gcd of integer coefficients gives the positive factor removed to obtain a primitive polynomial.
+relations:
+- target: ring.gcd.extrema
+  reason: Use the positive representative of the gcd class for a nonzero polynomial.
+  relation: illuminates
+- relation: illuminates
+  target: ring.content.fractional
+  reason: Relative content retains the full class of representatives.
+- relation: illuminates
+  target: ring.content.agreement
+  reason: For base polynomials the two gcd tests agree.

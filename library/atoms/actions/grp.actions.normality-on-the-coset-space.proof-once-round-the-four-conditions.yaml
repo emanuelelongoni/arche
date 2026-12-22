@@ -1,0 +1,105 @@
+id: grp.actions.normality-on-the-coset-space.proof-once-round-the-four-conditions
+kind: proof
+cluster: actions
+status: draft
+body: |-
+  *The idea*
+
+  The stabiliser of the coset $aH$ is $aHa^{-1}$. Each of the four conditions says something about these conjugates: that they all equal $H$, that they all contain $H$, that their intersection is $H$, that they are all equal. So the proof goes once round, from (a) to (d) to (c) to (b) and back to (a).
+
+  *The argument*
+
+  Let $H \le G$, and let $G$ act on $G/H$ by $g \cdot aH = gaH$.
+
+  *Step 1.* An element $g \in G$ fixes the coset $aH$ exactly when $a^{-1}ga \in H$; so the stabiliser of $aH$ is $aHa^{-1}$, and the stabiliser of the coset $H$ is $H$. This is the description of the stabilisers in [[grp.actions.left-coset-action-transitive]]; the case $a = e$ gives the stabiliser of $H$.
+
+  *Step 2.* (a) implies (d). If $H$ is normal then $aHa^{-1} = H$ for every $a \in G$ ([[grp.cosets.normal-subgroup]]). By Step 1 every coset has stabiliser $H$.
+
+  *Step 3.* (d) implies (c). Suppose all cosets have the same stabiliser. One of the cosets is $H$, whose stabiliser is $H$ by Step 1, so every coset has stabiliser $H$. The kernel of an action is the intersection of the stabilisers of all the points ([[grp.actions.kernel-is-intersection-of-stabilisers]]), and here every term of that intersection is $H$. So the kernel is $H$.
+
+  *Step 4.* (c) implies (b). The elements of the kernel are those that fix every point of $G/H$ ([[grp.actions.permutation-representation]]). If the kernel is $H$, every $h \in H$ fixes every coset: $haH = aH$ for all $a \in G$.
+
+  *Step 5.* (b) implies (a). Let $h \in H$ and $a \in G$. By (b), $h$ fixes the coset $aH$, so $a^{-1}ha \in H$ by Step 1. As $h$ and $a$ were arbitrary, $a^{-1}Ha \subseteq H$ for every $a \in G$. Every element of $G$ is the inverse of an element of $G$, so this says $bHb^{-1} \subseteq H$ for every $b \in G$, and that is normality ([[grp.cosets.normal-subgroup]]).
+
+  *Step 6.* If $H$ is normal, $g \cdot aH = (gH)(aH)$ in the quotient group. The product in the quotient group is $(gH)(aH) = gaH$ ([[grp.cosets.quotient-group]]), and $gaH$ is $g \cdot aH$ by the definition of the action. $\blacksquare$
+source:
+  path: library/evidence/coset-actions-kernel.md
+  original: true
+proves: grp.actions.normality-on-the-coset-space
+references:
+- grp.actions.kernel-is-intersection-of-stabilisers
+- grp.actions.left-coset-action-transitive
+- grp.actions.permutation-representation
+- grp.cosets.normal-subgroup
+- grp.cosets.quotient-group
+requires:
+- atom: grp.actions.left-coset-action-transitive
+  capability: apply
+  reason: The stabiliser of the coset aH is aHa⁻¹, which is how every one of the four conditions is read.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Normality is used as aHa⁻¹ = H for every a, and recovered from the inclusions aHa⁻¹ ⊆ H.
+- atom: grp.actions.kernel-is-intersection-of-stabilisers
+  capability: apply
+  reason: When every stabiliser is H, their intersection, the kernel, is H.
+- atom: grp.actions.permutation-representation
+  capability: read
+  reason: The kernel of an action is the set of elements fixing every point.
+- atom: grp.cosets.quotient-group
+  capability: apply
+  reason: For a normal subgroup the product of the cosets gH and aH is gaH.
+title: Once round the four conditions
+gist: Each condition is read on the stabilisers of the cosets, which are the conjugates of the subgroup,
+  and the four implications close a circle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: One description of the stabilisers serves all four implications, so it is set down first.
+steps:
+- id: s1
+  title: The stabilisers
+  output: g fixes aH exactly when a⁻¹ga ∈ H; the stabiliser of aH is aHa⁻¹ and that of H is H.
+- id: s2
+  title: (a) to (d)
+  output: If H is normal, every coset has stabiliser H.
+  after:
+  - s1
+- id: s3
+  title: (d) to (c)
+  output: If all cosets have the same stabiliser, the kernel of the action is H.
+  after:
+  - s1
+- id: s4
+  title: (c) to (b)
+  output: If the kernel is H, every element of H fixes every coset.
+- id: s5
+  title: (b) to (a)
+  output: If every element of H fixes every coset, H is normal in G.
+  after:
+  - s1
+- id: s6
+  title: Through the quotient
+  output: If H is normal, g·aH = (gH)(aH) in the quotient group G/H.
+hypotheses:
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s5
+  note: s1 through the action on the cosets, which needs a subgroup; s2, s3 and s5 use s1. s4 only unwinds
+    what a kernel is.
+- hypothesis: H is normal in G (for the second part)
+  used_in:
+  - s6
+  note: s6 needs the quotient group to exist. In s2 normality is condition (a), assumed for that implication
+    only.
+- hypothesis: G is finite, or H has finite index
+  used_in: []
+  note: Not assumed; no step counts anything.
+lean:
+  path: lean/Arche/Lessons/Actions/CosetKernel.lean
+  declaration: Arche.Lessons.Actions.CosetKernel.cycle
+  scope: "Steps s1–s6. The four implications in order via the stabiliser membership test, and the multiplication formula in the normal case, with no finiteness assumption."

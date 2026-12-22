@@ -1,0 +1,19 @@
+id: ring.localisation.identity
+kind: statement
+cluster: fractions
+status: draft
+title: Diagonal fractions
+gist: Every permitted denominator divided by itself represents the multiplicative identity.
+body: |-
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a multiplicative set [[ring.spec.multiplicative]]. Use the classes $a/m$ in the localisation $M^{-1}R$ of [[ring.localisation.arithmetic]]. For every $m\in M$, the class $m/m$ is the identity of $M^{-1}R$.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.multiplicative
+  capability: read
+  reason: Read $m/m$ and $1/1$ as admissible names for the same identity.
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Read the identity and multiplication in the ring of fractions.

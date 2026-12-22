@@ -1,0 +1,71 @@
+id: ring.multiple.finite.proof
+kind: proof
+cluster: ring-splitting
+status: draft
+title: Taking roots coefficient by coefficient
+gist: An inseparable irreducible over a finite field would itself be a $p$th power.
+body: |-
+  *The idea*
+
+  Having only exponents divisible by $p$ is half of what is needed to extract a polynomial $p$th root. The other half is to extract that root from each coefficient, which finiteness permits.
+
+  *The argument*
+
+  *Step 1.* Inseparability would give $f=g(X^p)$. Since $F$ is finite, [[ring.multiple.field-size]] gives a prime characteristic $p$ and a size $p^n$ with $n\ge1$. Suppose $f$ is inseparable. By [[ring.multiple.irreducible]] and [[ring.multiple.descent]] we get $$f(X)=g(X^p)=\sum_j a_j X^{pj}.$$
+
+  *Step 2.* The whole polynomial is a power. Because $|F|=p^n$, choose $b_j$ in $F$ with $b_j^p=a_j$ by [[ring.multiple.powers]]. Additivity [[ring.characteristic.prime-power]] now gives $$f(X)=\left(\sum_j b_j X^j\right)^p.$$ Since $p>1$ and $f$ has positive degree, taking out one copy leaves two nonunits by [[ring.content.units]], contradicting irreducibility. $\blacksquare$
+source:
+  path: library/evidence/multiple-roots.md
+  original: true
+  first: 23
+  last: 23
+references: []
+requires:
+- atom: ring.multiple.irreducible
+  capability: apply
+  reason: Infer vanishing of the derivative.
+- atom: ring.multiple.descent
+  capability: apply
+  reason: Write the exponents as multiples of p.
+- atom: ring.multiple.powers
+  capability: apply
+  reason: Extract each coefficient root in the same field.
+- atom: ring.characteristic.prime-power
+  capability: apply
+  reason: Recombine the coefficient roots as a single polynomial power.
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude a unit factor in this power.
+- atom: ring.multiple.field-size
+  capability: apply
+  reason: Obtain both the prime characteristic and the exponent needed to invert Frobenius.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The exponents
+  output: Inseparability would give $f=g(X^p)$.
+  after: []
+- id: s2
+  title: The coefficients
+  output: The whole polynomial is a power.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/InseparableShape.lean
+  declaration: Arche.Multiple.finiteSimple
+  scope: fieldSize derives prime characteristic from finiteness. finite then uses descend, pth, map_surjective
+    on Frobenius and map_frobenius_expand. allSimple supplies the root formulation.
+proves: ring.multiple.finite
+hypotheses:
+- hypothesis: Finite field
+  used_in:
+  - s1
+  - s2
+- hypothesis: Irreducible polynomial over a field
+  used_in:
+  - s1
+  - s2

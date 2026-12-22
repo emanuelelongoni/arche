@@ -1,0 +1,57 @@
+id: x.ring.quadratic.prime.solution
+kind: solution
+cluster: quadratic-rings
+status: draft
+title: Properness and vanishing products
+gist: The zero ideal is prime precisely in integral domains.
+body: |-
+  *Answer*
+
+  The two conditions agree, including in the zero ring where both fail. The properness requirement detects $1\ne0$, while the prime product test detects zero divisors.
+
+  *The argument*
+
+  *Step 1.* The ideal $(0)$ is proper exactly when $1\ne0$. It contains only $0$, so $1\ne0$ puts an element outside it. If $1=0$, then every $a=a1=a0=0$ and the ideal is the whole ring.
+
+  *Step 2.* The product test is precisely the domain product law. By [[ring.spec.prime]], the remaining condition is
+  $$ab\in(0)\Longrightarrow a\in(0)\text{ or }b\in(0).$$
+  Replacing membership by equality to zero gives $ab=0\Rightarrow a=0$ or $b=0$, reversibly. With properness and the assumed commutativity these are just the conditions of [[ring.forced.domain]], proving both directions. $\blacksquare$
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 33
+  last: 33
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: apply
+  reason: Translate the two clauses of primeness for the singleton ideal.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Identify the conjunction recovered from properness and the product implication.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check properness
+  output: The ideal $(0)$ is proper exactly when $1\ne0$.
+  after: []
+- id: s2
+  title: Read membership as equality
+  output: The product test is precisely the domain product law.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
+  declaration: Arche.QuadraticDomains.primeZero
+  scope: Expands isDomain_iff_noZeroDivisors_and_nontrivial. Uses bot_ne_top with nontriviality, Ideal.IsPrime.one_notMem
+    in reverse and the defining membership test at bottom.
+solves: x.ring.quadratic.prime
+hypotheses:
+- hypothesis: $R$ is a commutative ring with identity.
+  used_in:
+  - s1
+  - s2

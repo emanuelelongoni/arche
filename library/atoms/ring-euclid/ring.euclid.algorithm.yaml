@@ -1,0 +1,26 @@
+id: ring.euclid.algorithm
+kind: statement
+cluster: ring-euclid
+status: draft
+title: The Euclidean algorithm in a domain
+gist: Starting with a nonzero second input, every allowed run terminates and the last nonzero remainder is
+  a gcd.
+body: |-
+  Let $(R,\delta)$ be a Euclidean pair as in [[ring.euclid.norm]]. Put $f_0=a$, $f_1=b$ with $a,b\in R$ and $b\ne0$. At stage $k\ge1$ with $f_k\ne0$, choose $q_k,f_{k+1}$ such that
+  $$f_{k-1}=q_k f_k+f_{k+1},\qquad f_{k+1}=0\quad\text{or}\quad\delta(f_{k+1})<\delta(f_k).$$
+  Such choices exist, and for every run there is a first zero remainder $f_{s+1}$ with $s\ge1$. The last nonzero term $f_s$ is a gcd of $a,b$. A gcd is a common divisor divisible by every common divisor. If the first division is exact, this term is $f_1=b$.
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Use the division property and the natural number measure for successive remainders.
+relations:
+- relation: illuminates
+  target: grp.linear.sl2-over-the-integers.proof-euclidean-algorithm-on-a-column
+  reason: Subtracting integer row multiples performs these divisions on a matrix column.
+- relation: illuminates
+  target: grp.linear.eg-euclid-on-a-matrix-of-sl2-z
+  reason: The successive column entries for the integer pair 7 and 4 exhibit a concrete run.

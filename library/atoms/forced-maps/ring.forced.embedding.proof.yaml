@@ -2,9 +2,25 @@ id: ring.forced.embedding.proof
 kind: proof
 cluster: forced-maps
 status: draft
-body: Apply the forced formula. If H(a/b) = 0 the denominator survives, so f(a) = 0. The denominator
-  test gives injectivity of f, hence a = 0 and a/b = 0. Apply this zero test to the difference of inputs
-  with equal outputs.
+title: Why a map on fractions has trivial kernel
+gist: A fraction can map to zero only if its numerator already maps to zero.
+body: |-
+  *The idea*
+
+  An extension already determines what happens to every inverse. A denominator must stay invertible, so the numerator alone decides whether a fraction maps to zero.
+
+  *The argument*
+
+  *Step 1.* The extension forces the quotient formula. For $b\ne0$, the images of $b/1$ and $1/b$ multiply to one. Hence $f(b)\ne0$ and $H(a/b)=H(a/1)H(1/b)=f(a)/f(b)$.
+
+  *Step 2.* Only the zero fraction maps to zero. If $H(a/b)=0$, multiplication by $f(b)$ gives $f(a)=0$. Every nonzero element can serve as a denominator, so the preceding test forces $a=0$. Thus $a/b=0$.
+
+  *Step 3.* The map is injective. Equal outputs $H(x)=H(y)$ give $H(x-y)=0$, so $x-y=0$ and $x=y$. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
 source:
   path: library/sources/R.p109-112.maps.json
   part: embedding.proof

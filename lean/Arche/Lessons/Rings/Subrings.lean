@@ -43,13 +43,14 @@ theorem cornerStructure :
     (∃ _inst : Ring (Set.range corner),
       (∀ a b : Set.range corner, (↑(a+b) : Matrix (Fin 2) (Fin 2) ℝ) = a.val + b.val) ∧
       (∀ a b : Set.range corner, (↑(a*b) : Matrix (Fin 2) (Fin 2) ℝ) = a.val * b.val) ∧
-      ((1 : Set.range corner).val = corner 1)) ∧
+      ((1 : Set.range corner).val = corner 1) ∧
+      ∃ f : ℝ ≃+* Set.range corner, ∀ t, (f t).val = corner t) ∧
     ¬ ∃ S : Subring (Matrix (Fin 2) (Fin 2) ℝ), (S : Set _) = Set.range corner := by
   let e := Equiv.ofInjective corner cornerRing.1
   let _ := e.symm.ring
   have he (a : Set.range corner) : corner (e.symm a) = a.val :=
     congrArg Subtype.val (e.apply_symm_apply a)
-  refine ⟨⟨inferInstance,?_,?_,rfl⟩, ?_⟩
+  refine ⟨⟨inferInstance,?_,?_,rfl,?_⟩, ?_⟩
   · intro a b
     change corner (e.symm a + e.symm b) = a.val + b.val
     conv_rhs => rw [← he a, ← he b]
@@ -57,6 +58,13 @@ theorem cornerStructure :
   · intro a b
     change corner (e.symm a * e.symm b) = a.val * b.val
     rw [cornerRing.2.2.2.1, he, he]
+  · refine ⟨{ e with map_add' := ?_, map_mul' := ?_ }, fun _ => rfl⟩
+    · intro a b
+      change e (a*b) = e (e.symm (e a) * e.symm (e b))
+      rw [e.symm_apply_apply, e.symm_apply_apply]
+    · intro a b
+      change e (a+b) = e (e.symm (e a) + e.symm (e b))
+      rw [e.symm_apply_apply, e.symm_apply_apply]
   · intro h
     exact cornerRing.2.2.2.2.2 ((test _).mp h).1
 

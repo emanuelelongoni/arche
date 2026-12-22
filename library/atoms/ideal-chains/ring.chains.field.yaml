@@ -1,0 +1,19 @@
+id: ring.chains.field
+kind: statement
+cluster: ideal-chains
+status: draft
+title: Chain conditions on fields
+gist: Even an infinite field satisfies both chain conditions on ideals.
+body: |-
+  Every field [[ring.witt.field]] is both Artinian and Noetherian [[ring.chains.conditions]].
+source:
+  path: library/evidence/chain-conditions.md
+  original: true
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Allow all fields regardless of cardinality.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Read the conditions on ideals of the field.

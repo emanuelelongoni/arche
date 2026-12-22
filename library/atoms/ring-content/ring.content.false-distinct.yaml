@@ -1,0 +1,26 @@
+id: ring.content.false-distinct
+kind: refuted-claim
+cluster: ring-content
+status: draft
+title: Do different primes always affect different exponents?
+gist: Unequal prime elements can contribute to the very same exponent.
+body: Let $R$ be a unique factorisation domain [[ring.content.unique]] with fraction field $K$ [[ring.forced.arithmetic]].
+  For two distinct primes $p,q$ of $R$ [[ring.content.criteria]], the claim is that multiplication by $p$ leaves
+  the exponent [[ring.content.exponent]] of $q$ unchanged for every nonzero fraction.
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Test the counting claim in a unique factorisation domain.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Allow the input to be any nonzero fraction.
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish different prime elements.
+- atom: ring.content.exponent
+  capability: read
+  reason: Compare counts for the second prime before and after multiplication.

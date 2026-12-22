@@ -1,0 +1,26 @@
+id: x.ring.reduction.binary-quartic
+kind: problem
+cluster: ring-reduction
+status: draft
+title: Testing a rational quartic
+gist: Test the irreducibility of $X^4-X+1$ over the rationals.
+body: Prove that $f=X^4-X+1$ is irreducible [[ring.content.criteria]] in $\mathbb Q[X]$ [[ring.forced.rationals]].
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Seek to exclude every proper split of the quartic.
+- atom: ring.forced.rationals
+  capability: read
+  reason: Fix the requested field.
+exercises:
+- atom: ring.reduction.shift
+  capability: apply
+- atom: ring.reduction.monic-lift
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

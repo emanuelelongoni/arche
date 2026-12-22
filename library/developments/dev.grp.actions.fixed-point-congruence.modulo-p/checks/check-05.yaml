@@ -1,0 +1,30 @@
+id: dev.grp.actions.fixed-point-congruence.modulo-p.check-05
+development: dev.grp.actions.fixed-point-congruence.modulo-p
+about:
+  atom: grp.actions.fixed-point-exists
+capability: apply
+form: choice
+question: |-
+  A group $G$ acts on a set $X$. Only the order of $G$ and the size of $X$ are given. Select every case in which $G$ must fix at least one point of $X$, whichever group of that order it is and whatever the action.
+choice:
+  multiple: true
+  options:
+  - "$|G| = 32$ and $|X| = 45$"
+  - "$|G| = 27$ and $|X| = 12$"
+  - "$|G| = 25$ and $|X| = 37$"
+  - "$|G| = 49$ and $|X| = 14$"
+  - "$|G| = 7$ and $|X| = 6$"
+  answer: [0, 2, 4]
+explanation: |-
+  By statement 1 of the theorem, a group of order $p^n$ fixes at least as many points as the remainder of $|X|$ on division by $p$.
+
+  $32 = 2^5$ and $45$ is odd: at least one fixed point. $25 = 5^2$ and $37$ leaves remainder $2$ on division by $5$: at least two. $7 = 7^1$ and $6$ leaves remainder $6$: at least six, so here every point is fixed and the action is trivial.
+
+  In the other two cases the remainder is $0$, and a fixed point is not forced. Let $h = (1\,2\,3)(4\,5\,6)(7\,8\,9)(10\,11\,12)$. Then $h^3 = e$, so $h^{27} = e$, and $k \cdot x = h^k(x)$ is a well-defined action of $\mathbb{Z}/27\mathbb{Z}$ on the twelve points: the element $0$ acts as $e$, and $h^{k+l} = h^k h^l$. The element $1$ moves every point. Likewise $\mathbb{Z}/49\mathbb{Z}$ acts on fourteen points through the powers of $(1\,2\,3\,4\,5\,6\,7)(8\,9\,10\,11\,12\,13\,14)$, whose seventh power is $e$, and no point is fixed.
+lean:
+  path: lean/Arche/Developments/ActionsFixedPointCongruenceModuloP/Check05.lean
+  declaration: Arche.Developments.ActionsFixedPointCongruenceModuloP.Check05.certificate
+  scope: "Universal lower bounds of one and two for the first and third rows and pointwise fixation for the fifth. The second and fourth have cyclic actions without a common fixed point, using four blocks of three and two blocks of seven in place of consecutive labels."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

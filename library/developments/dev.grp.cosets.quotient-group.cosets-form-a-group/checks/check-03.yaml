@@ -1,0 +1,24 @@
+id: dev.grp.cosets.quotient-group.cosets-form-a-group.check-03
+development: dev.grp.cosets.quotient-group.cosets-form-a-group
+about:
+  atom: grp.cosets.quotient-group.proof-set-product-of-cosets
+  step: s1
+capability: explain
+form: number
+question: |-
+  In $S_3$ let $H = \lbrace e, (1\,2) \rbrace$, which is not normal. Products are composed from right to left, so $(1\,3)(1\,2) = (1\,2\,3)$, and the coset $(1\,3)H$ is $\lbrace (1\,3), (1\,2\,3) \rbrace$. Form the product of this coset with itself as a subset of $S_3$: the set of all $xy$ with $x$ and $y$ in $(1\,3)H$. How many elements has it?
+number:
+  answer: 4
+explanation: |-
+  There are four products to compute:
+  $$(1\,3)(1\,3) = e, \qquad (1\,3)(1\,2\,3) = (1\,2), \qquad (1\,2\,3)(1\,3) = (2\,3), \qquad (1\,2\,3)(1\,2\,3) = (1\,3\,2) .$$
+  They are four different elements, so the set product is $\lbrace e, (1\,2), (2\,3), (1\,3\,2) \rbrace$. Every coset of $H$ has two elements. So this product of two cosets of $H$ is not a coset of $H$.
+
+  Compare the display in step 1. To turn $(aH)(bH)$ into $abH$ it replaces $Hb$ by $bH$. Here $b = (1\,3)$, and $H(1\,3) = \lbrace (1\,3), (1\,3\,2) \rbrace$ is not $(1\,3)H$, so the replacement is not available.
+lean:
+  path: lean/Arche/Developments/CosetsQuotientGroupCosetsFormAGroup/Check03.lean
+  declaration: Arche.Developments.CosetsQuotientGroupCosetsFormAGroup.Check03.certificate
+  scope: "In Equiv.Perm (Fin 3), with labels shifted down by one, computes both cosets, all four ordered products and the set of products. It has size four and differs from every left coset, each of size two. Three-cycles are written as products of swaps."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

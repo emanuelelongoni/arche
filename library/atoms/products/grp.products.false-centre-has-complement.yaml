@@ -2,13 +2,39 @@ id: grp.products.false-centre-has-complement
 kind: refuted-claim
 cluster: products
 status: draft
+title: The centre need not have a complement
+gist: Being central, abelian and normal does not make a subgroup a factor of a decomposition.
 body: |-
-  **False statement.** *The centre of a group has a complement.*
+  *The false claim*
 
-  *Why it is tempting.* The centre is normal and abelian and commutes with everything, and for $D_6$ it does have a complement: $D_6 \cong C_2 \times S_3$ ([[x.grp.products.complements-and-splitting.02]]).
+  The centre of a group has a complement.
+
+  *Why it is tempting*
+
+  The centre is normal and abelian and commutes with everything, and for $D_6$ it does have a complement: $D_6 \cong C_2 \times S_3$ ([[x.grp.products.complements-and-splitting.02]]).
+parts:
+- id: claim
+  title: The false claim
+- id: temptation
+  title: Why it is tempting
+  reason: The centre of $D_6$ is a direct factor, and commuting with everything looks like the only obstacle to splitting off.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 493
   last: 501
 references:
 - x.grp.products.complements-and-splitting.02
+requires:
+- atom: grp.products.complement
+  capability: state
+  reason: The claim asserts that a subgroup satisfying the two conditions of that definition exists when $N$ is the centre.
+- atom: grp.cosets.centre
+  capability: read
+  reason: The normal subgroup in question is the set of elements commuting with every element of the group.
+relations:
+- relation: specialises
+  target: grp.products.false-quotient-lifts-to-subgroup
+  reason: That claim asserts a complement for every normal subgroup; this one asserts it only for the centre, and is still false.
+- relation: illuminates
+  target: x.grp.products.complements-and-splitting.02
+  reason: That problem asks for the complements of every normal subgroup of D₆, the centre among them, which is the case that makes the claim look true.

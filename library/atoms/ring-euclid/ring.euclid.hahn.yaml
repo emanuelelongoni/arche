@@ -1,0 +1,36 @@
+id: ring.euclid.hahn
+kind: statement
+cluster: ring-euclid
+status: draft
+title: Real division in a Hahn series domain with a nonprincipal maximal ideal
+gist: Series of nonnegative rational order admit real-valued division but no natural-valued Euclidean
+  pair, since their positive-order ideal has no generator.
+body: |-
+  In the Hahn series field [[ring.witt.field]] $K=\mathbb Q((t^{\mathbb Q}))$, an element is a formal sum $\sum_{d\in\mathbb Q}c_dt^d$ with $c_d\in\mathbb Q$. Its support, the set of exponents with nonzero coefficient, is well ordered, meaning every nonempty subset has a least element. Addition is coefficientwise and multiplication collects products whose exponents add to the desired exponent. For $x\ne0$, let $v(x)$ be the least exponent in its support, viewed in $\mathbb R$. Put
+  $$V=\{0\}\cup\{x\ne0:v(x)\ge0\},\qquad P=\{0\}\cup\{x\ne0:v(x)>0\}.$$
+  Then $V$ is an integral domain [[ring.forced.domain]] and $(V,v)$ is a real-valued Euclidean pair [[ring.euclid.real-pair]]. The ideal [[ring.split.ideals]] $P$ is maximal, meaning proper with no larger proper ideal, and is not principal [[ring.ideals.pid]]. Consequently $V$ admits no Euclidean pair [[ring.euclid.norm]] with natural values.
+source:
+  path: library/evidence/norm-changes.md
+  original: true
+  first: 17
+  last: 17
+references: []
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Locate quotients of series in an ambient field.
+- atom: ring.forced.domain
+  capability: read
+  reason: Specify the ring structure asserted for V.
+- atom: ring.euclid.real-pair
+  capability: read
+  reason: Interpret the order comparison for remainders.
+- atom: ring.split.ideals
+  capability: read
+  reason: Identify the closure conditions on the positive-order subset.
+- atom: ring.ideals.pid
+  capability: read
+  reason: Read principality as generation by a single element.
+- atom: ring.euclid.norm
+  capability: read
+  reason: Specify the stronger existence claim excluded for V.

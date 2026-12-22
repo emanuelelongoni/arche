@@ -1,0 +1,51 @@
+id: ring.poly.quotients
+kind: explanation
+cluster: polynomial-rings
+status: draft
+title: What can be divided out of an algebraic structure?
+gist: Every vector subspace gives a quotient, groups require normality and rings require two-sided ideals.
+  A subring containing the ambient identity can be an ideal only if it is the whole ring.
+body: |-
+  An algebraic structure [[grp.foundations.algebraic-structure]] specifies operations. To study it, ask which subsets inherit them, which maps preserve them and which identifications leave them well defined. Isomorphism theorems compare the resulting quotient with an image. Correspondence theorems compare substructures in the quotient with those containing the part collapsed by the projection.
+
+  The operation that is hardest to preserve depends on the structure.
+
+  - In a vector space, adding vectors from a subspace to the representatives changes a linear combination only by another vector in that subspace. Thus any subspace works.
+  - In a group, multiplication must respect both changes of representative. The identity class of a compatible equivalence is a normal subgroup, and every normal subgroup works [[grp.order.congruence-on-group]].
+  - In a ring, the kernel of a ring map is a two-sided ideal [[ring.ideals.kernel]]. Conversely the quotient construction [[ring.quotient.ring]] gives a ring for each such ideal $I$. Its projection [[ring.forced.classeslaw]] identifies $a$ and $b$ when $a-b\in I$. A map factors through it just when its kernel contains $I$ [[ring.forced.descent]].
+
+  A subring [[ring.seq.roman]] must contain the ambient identity. If it is also an ideal [[ring.split.ideals]], then it contains $r1=r$ for every $r$ by [[ring.ideals.unit]]. So only the whole ring qualifies. In $\mathbb Z$, for example, $\{0\}$ is an ideal but misses $1$. In general $\{0\}$ is a unital subring only of the zero ring, where it is already the whole ring.
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 25
+  last: 25
+references: []
+requires:
+- atom: grp.foundations.algebraic-structure
+  capability: read
+  reason: Identify which operations must pass to classes.
+- atom: grp.order.congruence-on-group
+  capability: apply
+  reason: Distinguish a normal subgroup from an arbitrary identity class candidate.
+- atom: ring.ideals.kernel
+  capability: apply
+  reason: Explain why the elements collapsed by a ring projection form a two-sided ideal.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Show that two-sided absorption suffices to form the quotient ring.
+- atom: ring.forced.classeslaw
+  capability: apply
+  reason: Translate equality of projected elements into membership of their difference.
+- atom: ring.forced.descent
+  capability: apply
+  reason: Read the factorisation test for a ring map through the chosen quotient.
+- atom: ring.seq.roman
+  capability: read
+  reason: Use the convention that a subring contains the ambient identity.
+- atom: ring.split.ideals
+  capability: read
+  reason: Apply absorption by any ambient multiplier to the member 1.
+- atom: ring.ideals.unit
+  capability: apply
+  reason: Rule out every proper unital subring as an ideal.

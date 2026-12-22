@@ -2,17 +2,51 @@ id: grp.products.false-quotient-lifts-to-subgroup.witness
 kind: witness
 cluster: products
 status: draft
+title: The cyclic group of order four over its subgroup of order two
+gist: The smallest group with a normal subgroup that has no complement, with the transversals that fail to be subgroups.
 body: |-
+  *The object*
+
   $G = C_4 = \lbrace 0, 1, 2, 3 \rbrace$ and $N = \lbrace 0, 2 \rbrace$. Then $G/N$ has order $2$, but the only subgroup of $C_4$ of order $2$ is $N$ itself, which cannot be a complement of $N$. No smaller witness exists: a group with a normal subgroup other than $\lbrace e \rbrace$ and $G$ has order at least $4$, since a group of prime order has no other subgroups.
 
-  *Where the argument fails.* A choice of one element in each coset, such as $\lbrace 0, 1 \rbrace$, need not be closed under multiplication: $1 + 1 = 2 \notin \lbrace 0, 1 \rbrace$. A complement is a transversal that happens to be a subgroup, and the hypothesis $N \trianglelefteq G$ does not supply one. [[x.grp.products.internal-semidirect-product.07]] tests four natural extra hypotheses.
+  *Two general reasons*
+
+  Two statements about arbitrary groups give the same conclusion. The coset $\lbrace 1, 3 \rbrace$ has order $2$ in $G/N$ and its elements $1$ and $3$ have order $4$, so it contains no element of its own order, and [[grp.products.complement-lifts-element-orders]] excludes a complement. And $N$ lies in both subgroups of $C_4$ other than $\lbrace 0 \rbrace$, namely $N$ and $C_4$, so [[grp.products.no-complement-when-subgroups-all-meet]] excludes one too.
+
+  *Where the argument fails*
+
+  A choice of one element in each coset, such as $\lbrace 0, 1 \rbrace$, need not be closed under multiplication: $1 + 1 = 2 \notin \lbrace 0, 1 \rbrace$. A complement is a transversal that happens to be a subgroup, and the hypothesis $N \trianglelefteq G$ does not supply one. [[x.grp.products.internal-semidirect-product.07]] tests four natural extra hypotheses.
+parts:
+- id: object
+  title: The object
+- id: reasons
+  title: Two general reasons
+  reason: The same group fails both general tests for a complement, one by the orders in a coset and one by the subgroups that all contain $N$.
+- id: failure
+  title: Where the argument fails
+  reason: The transversal $\lbrace 0, 1 \rbrace$ is the set the tempting argument produces, and it is not closed.
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 503
   last: 511
 refutes: grp.products.false-quotient-lifts-to-subgroup
 references:
+- grp.products.complement-lifts-element-orders
+- grp.products.no-complement-when-subgroups-all-meet
 - x.grp.products.internal-semidirect-product.07
+requires:
+- atom: grp.products.complement
+  capability: apply
+  reason: The object is tested against the two conditions, and the only subgroup of the right order fails the condition $N \cap H = \lbrace e \rbrace$.
+- atom: grp.products.semidirect-unique-factorisation
+  capability: apply
+  reason: A complement is isomorphic to $G/N$, so here it would have order $2$.
+- atom: grp.products.complement-lifts-element-orders
+  capability: apply
+  reason: The coset with elements $1$ and $3$ is checked for an element of order $2$.
+- atom: grp.products.no-complement-when-subgroups-all-meet
+  capability: apply
+  reason: Its hypothesis is checked on the three subgroups of $C_4$.
 relations:
 - relation: uses
   target: grp.zoo.cyclic-subgroup-divisor-correspondence
@@ -20,3 +54,9 @@ relations:
 - relation: same-idea-as
   target: grp.solvable.false-normal-subgroup-has-complement.witness
   reason: Both exhibit C₄ over its subgroup of order 2, whose only subgroup of order 2 is N itself, so N has no complement.
+- relation: illuminates
+  target: grp.products.complement-is-transversal-subgroup
+  reason: The two transversals of N containing 0 are {0, 1} and {0, 3}, and neither is a subgroup, so by that statement N has no complement.
+- relation: illuminates
+  target: x.grp.products.internal-semidirect-product.07
+  reason: That problem asks whether each of four extra hypotheses on N or G rescues the claim this object refutes.

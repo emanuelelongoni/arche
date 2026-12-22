@@ -1,0 +1,23 @@
+id: ring.poly.too-many
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: Too many roots force the zero polynomial
+gist: Over an integral domain, more than $d$ distinct roots force a polynomial of degree at most $d$ to vanish
+  identically.
+body: |-
+  Let $R$ be an integral domain [[ring.forced.domain]], $d\in\mathbb N$, and $f\in R[X]$ of degree at most $d$, with $\deg0=-\infty$ as in [[ring.poly.degree]]. If $f$ has more than $d$ distinct roots [[ring.poly.left-evaluation]] in $R$, then $f=0$. In particular any polynomial over $R$ with infinitely many roots is zero.
+source:
+  path: library/evidence/polynomial-division.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Include the zero polynomial in every finite upper degree bound.
+- atom: ring.forced.domain
+  capability: read
+  reason: Limit the assertion to a ring without zero divisors.
+- atom: ring.poly.left-evaluation
+  capability: read
+  reason: Count distinct inputs where evaluation vanishes.

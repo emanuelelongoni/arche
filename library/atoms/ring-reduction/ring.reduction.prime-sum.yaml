@@ -1,0 +1,23 @@
+id: ring.reduction.prime-sum
+kind: statement
+cluster: ring-reduction
+status: draft
+title: The prime geometric sum
+gist: A sum of a prime number of consecutive powers starting with $1$ is irreducible over the integers.
+body: |-
+  For a positive integer prime $p$ [[ring.content.criteria]], put $S_p(X)=\sum_{j=0}^{p-1}X^j$ in $\mathbb Z[X]$ [[ring.content.polynomials]]. Then $S_p$ is irreducible over $\mathbb Z$.
+source:
+  path: library/evidence/eisenstein-elements.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: read
+  reason: Use primality of the integer index and irreducibility in the integer polynomial ring.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Count consecutive terms beginning at exponent zero.
+relations:
+- relation: illuminates
+  target: ring.witt.prime
+  reason: This is the integer polynomial representing the cyclotomic polynomial of prime index.

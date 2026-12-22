@@ -12,22 +12,25 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The conditions on the values are congruences with pairwise coprime moduli $m_i=x-a_i$. By [[ring.interpolation.value]], $p(a_i)=b_i$ says $p\equiv b_i\pmod{m_i}$. For $i\ne j$ the constant $a_j-a_i$ is nonzero and hence invertible in the field. Thus
+  *Step 1.* The conditions on the values are congruences with pairwise coprime moduli $m_i=x-a_i$. By [[ring.interpolation.value]], $p(a_i)=b_i$ says $p\equiv b_i\pmod{m_i}$. For $i\ne j$ the constant $a_j-a_i$ is nonzero and hence invertible in the field [[ring.witt.field]]. Thus
   $$(a_j-a_i)^{-1}m_i-(a_j-a_i)^{-1}m_j=1,$$
   which proves coprimality.
 
-  *Step 2.* There is a solution $p$ which is zero or has degree below $n$. By [[ring.interpolation.crt]] there is some solution $f$. The product $M=\prod_i(x-a_i)$ is monic of degree $n$ because its $n$ factors are monic and linear. In particular $M$ is nonzero, so division by $M$ in [[ring.ideals.degree-norm]] gives
+  *Step 2.* There is a solution $p$ which is zero or has degree below $n$. By [[ring.interpolation.crt]] there is some solution $f$. The product $M=\prod_i(x-a_i)$ is monic of degree $n$ because its $n$ factors are monic and linear and degrees add by [[ring.poly.product-degree]]. In particular $M$ is nonzero, so division by $M$ in [[ring.ideals.degree-norm]] gives
   $$f=hM+p,\qquad p=0\ \text{or}\ \deg p<n.$$
   Each $m_i$ divides $hM$, so $p$ and $f$ have the same prescribed values.
 
-  *Step 3.* Any different solution has degree at least $n$. If another solution $r$ were zero or of degree below $n$, the difference $r-p$ would have no terms of degree $n$ or higher. But uniqueness modulo $M$ gives $M\mid(r-p)$. For a nonzero difference this forces
+  *Step 3.* Any different solution has degree at least $n$. If another solution $r$ were zero or of degree below $n$, the difference $r-p$ would have no terms of degree $n$ or higher. But uniqueness modulo $M$ gives $M\mid(r-p)$. For a nonzero difference, [[ring.poly.product-degree]] forces
   $$\deg(r-p)\ge\deg M=n,$$
-  a contradiction. Hence $r=p$. When all values vanish, the unique small solution is the zero polynomial. It has no ordinary degree, which is why we allow zero separately from polynomials of degree below $n$. $\blacksquare$
+  a contradiction. Hence $r=p$. When all values vanish, the unique small solution is the zero polynomial. Its degree is $-\infty$ in [[ring.poly.degree]], so it also satisfies the strict bound. $\blacksquare$
 source:
   path: library/evidence/interpolation.md
   original: true
 references: []
 requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Count the zero solution as having degree below every natural number.
 - atom: ring.ideals.degree-norm
   capability: apply
   reason: Reduce a solution modulo the monic product to obtain the required degree bound.
@@ -40,7 +43,7 @@ requires:
 - atom: ring.witt.field
   capability: apply
   reason: Invert the difference of two distinct nodes.
-- atom: ring.content.polynomials
+- atom: ring.poly.product-degree
   capability: apply
   reason: Compute the degree of the product and bound any nonzero multiple.
 parts:

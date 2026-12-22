@@ -3,14 +3,45 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
-  $A_4$, of order $12$, and $d = 2$. A transitive action on $2$ points would be isomorphic to $A_4/L$ with $[A_4 : L] = 2$ ([[grp.actions.transitive-is-coset-action]]), so $|L| = 6$; but $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]).
+  *The group*
 
-  *Where the argument fails.* "Orbit sizes divide $|G|$" is the converse direction. A transitive action on $d$ points is the same as a subgroup of index $d$, up to conjugacy, so the statement is the false converse of Lagrange's theorem in disguise.
+  Take $A_4$, of order $12$, and $d = 2$. A transitive action on $2$ points would be isomorphic to $A_4/L$ with $[A_4 : L] = 2$ ([[grp.actions.transitive-is-coset-action]]), so $|L| = 6$; but $A_4$ has no subgroup of order $6$ ([[grp.permutations.a4-no-subgroup-of-order-6]]).
+
+  *Where the argument fails*
+
+  "Orbit sizes divide $|G|$" is the converse direction. A transitive action on $d$ points is the same as a subgroup of index $d$, up to conjugacy ([[grp.actions.coset-actions-isomorphic-iff-conjugate]]), so the statement is the false converse of Lagrange's theorem in disguise.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 569
   last: 577
 refutes: grp.actions.false-transitive-action-of-every-divisor-size
 references:
+- grp.actions.coset-actions-isomorphic-iff-conjugate
 - grp.actions.transitive-is-coset-action
 - grp.permutations.a4-no-subgroup-of-order-6
+title: The alternating group $A_4$ has no transitive action on two points
+gist: Two divides twelve, but a transitive action of $A_4$ on two points would give a subgroup of order
+  six, and there is none.
+parts:
+- id: object
+  title: The group
+  reason: Two divides the order of this group and is the index of none of its subgroups.
+- id: failure
+  title: Where the argument fails
+  reason: The claim is recognised as the converse of the theorem of Lagrange, stated for actions.
+requires:
+- atom: grp.actions.transitive-is-coset-action
+  capability: apply
+  reason: A transitive action on two points is turned into a subgroup of index two, the stabiliser of
+    a point.
+- atom: grp.permutations.a4-no-subgroup-of-order-6
+  capability: apply
+  reason: It rules out the subgroup of order six that such an action would need.
+- atom: grp.cosets.index
+  capability: apply
+  reason: In a finite group the index is the quotient of the orders, so index two in a group of order
+    twelve means order six.
+- atom: grp.actions.coset-actions-isomorphic-iff-conjugate
+  capability: state
+  reason: Its classification is what turns the claim about actions on $d$ points into one about subgroups
+    of index $d$.

@@ -1,0 +1,27 @@
+id: ring.reduction.direct-match
+kind: statement
+cluster: ring-reduction
+status: draft
+title: Matching two irreducibles in a self-reciprocal product
+gist: Two irreducibles in a self-reciprocal product match their own reversals with a common sign or exchange
+  reversals with inverse scalars.
+body: |-
+  Let $p,q\in K[X]$ be irreducible [[ring.content.criteria]] over a field $K$ [[ring.witt.field]], and let $pq$ be self-reciprocal [[ring.reduction.reciprocal]]. Then $p\mid p_R$ or $p\mid q_R$. If $p\mid p_R$, there is a single $\varepsilon\in\{1,-1\}$ with
+  $$p=\varepsilon p_R,\qquad q=\varepsilon q_R.$$
+  If $p\mid q_R$, there is an $a\in K$ with $a\ne0$ such that
+  $$p=a q_R,\qquad q=a^{-1}p_R.$$
+  Thus at least one of the two matches occurs.
+source:
+  path: library/evidence/reciprocal.md
+  original: true
+references: []
+requires:
+- atom: ring.reduction.reciprocal
+  capability: read
+  reason: Read the symmetry of the product and the separate reversals.
+- atom: ring.content.criteria
+  capability: read
+  reason: Locate the nonunit divisors of the reversed product.
+- atom: ring.witt.field
+  capability: read
+  reason: Use field scalars in the two matching formulas.

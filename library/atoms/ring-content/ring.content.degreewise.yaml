@@ -1,0 +1,34 @@
+id: ring.content.degreewise
+kind: definition
+cluster: ring-content
+status: draft
+title: Degreewise irreducibility over a ring
+gist: A nonconstant polynomial is degreewise irreducible if it has no factorisation into two polynomials of
+  strictly smaller degree.
+body: |-
+  Let $R$ be any ring [[ring.divisors.ring]] and $f\in R[X]$ nonconstant. Use the degree convention of [[ring.poly.degree]]. A **degreewise factorisation** over $R$ [[ring.content.over]] is an equality
+  $$f=gh,\qquad \deg g<\deg f,\quad\deg h<\deg f.$$
+  Call $f$ **degreewise reducible** if such a pair exists, and **degreewise irreducible** otherwise.
+
+  Over $\mathbb Z$, $2X+4=2(X+2)$ leaves a factor of degree $1$. A degreewise split would need two constants, whose product is constant. Thus the line is degreewise irreducible.
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Permit zero divisors and noncommutative coefficients.
+- atom: ring.content.over
+  capability: read
+  reason: Require both smaller factors to have coefficients in the specified ring.
+- atom: ring.poly.degree
+  capability: read
+  reason: Compare polynomial degrees, including the zero polynomial.
+relations:
+- target: ring.reduction.eisenstein
+  reason: The ideal form of Eisenstein excludes a degreewise split without assuming a domain.
+  relation: illuminates
+- target: ring.content.twice-line
+  reason: A constant nonunit can split a line without lowering both degrees.
+  relation: illuminates

@@ -2,7 +2,8 @@ id: ring.divisors.left
 kind: statement
 cluster: zero-divisors
 status: draft
-body: For every a, there is no nonzero x with ax = 0 iff multiplication x ↦ ax on R is injective.
+body: Let $R$ be a ring with identity, possibly noncommutative. For every a, there is no nonzero x with
+  ax = 0 iff multiplication x ↦ ax on R is injective.
 source:
   path: library/sources/A.p142-145.divisors.json
   part: left
@@ -11,7 +12,9 @@ references:
 requires:
 - atom: ring.divisors.aluffi
   capability: read
-  reason: Read the left predicate.
+  reason: Identify the existence of a nonzero input killed by this left multiplier.
 - atom: ring.divisors.injective
   capability: read
-  reason: Interpret cancellation as equality of inputs with equal outputs.
+  reason: Express injectivity as cancellation of this fixed multiplier.
+title: A fixed multiplier on the left
+gist: Left multiplication is injective exactly when it kills no nonzero input.

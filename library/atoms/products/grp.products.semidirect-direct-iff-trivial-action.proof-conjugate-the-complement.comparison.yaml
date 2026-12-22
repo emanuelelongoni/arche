@@ -2,13 +2,13 @@ id: grp.products.semidirect-direct-iff-trivial-action.proof-conjugate-the-comple
 kind: comparison
 cluster: products
 status: draft
-body: '**Comparing the two proofs of (3) ⇒ (1).** Proof A quotes a general lemma: the commutator of an
-  element of one normal subgroup with an element of another lies in both, so it is the identity when the
-  two meet only in the identity. Proof B does, in this group, the one computation that the lemma hides.
-  It shows more: it measures exactly how far $\widehat{H}$ is from normal, since the conjugate of $(e,
-  h)$ by $(n, e)$ is $(n\, \varphi_h(n)^{-1}, e)\,(e, h)$, which equals $(e, h)$ only for the $n$ fixed
-  by $\varphi_h$. Proof A generalises: it applies to any group with two normal subgroups that meet only
-  in the identity, with no coordinates in sight ([[grp.products.internal-direct-product]]).'
+title: A general lemma or one computation
+gist: The passage from a normal complement to a trivial action is made once by a lemma on normal subgroups
+  and once by a conjugation in coordinates.
+body: |-
+  [[grp.products.semidirect-direct-iff-trivial-action.proof-normal-complement-commutes]] proves all of [[grp.products.semidirect-direct-iff-trivial-action]]. [[grp.products.semidirect-direct-iff-trivial-action.proof-conjugate-the-complement]] proves [[grp.products.normal-standard-complement-trivial-action]], which is the implication from condition 3 to condition 1 of that theorem, and nothing else. The comparison is of the two ways from 3 to 1.
+
+  The first proof quotes a general lemma: the commutator of an element of one normal subgroup with an element of another lies in both, so it is the identity when the two meet only in the identity ([[grp.products.normal-trivial-intersection-commute]]). The second does, in this group, the one computation that the lemma hides. It shows more: it measures exactly how far $\widehat{H}$ is from normal, since the conjugate of $(e, h)$ by $(n, e)$ is $(n\, \varphi_h(n)^{-1}, e)\,(e, h)$, which equals $(e, h)$ only for the $n$ fixed by $\varphi_h$. The first generalises: it applies to any group with two normal subgroups that meet only in the identity, with no coordinates in sight ([[grp.products.internal-direct-product]]).
 source:
   path: lessons/groups/products/07-semidirect-product.md
   first: 408
@@ -18,3 +18,26 @@ source_proof_group:
 - grp.products.semidirect-direct-iff-trivial-action.proof-conjugate-the-complement
 references:
 - grp.products.internal-direct-product
+- grp.products.normal-standard-complement-trivial-action
+- grp.products.normal-trivial-intersection-commute
+- grp.products.semidirect-direct-iff-trivial-action
+- grp.products.semidirect-direct-iff-trivial-action.proof-normal-complement-commutes
+- grp.products.semidirect-direct-iff-trivial-action.proof-conjugate-the-complement
+requires:
+- atom: grp.products.semidirect-direct-iff-trivial-action
+  capability: read
+  reason: The first proof compared proves all four equivalences of this theorem.
+- atom: grp.products.normal-standard-complement-trivial-action
+  capability: read
+  reason: The second proof compared proves this one implication.
+- atom: grp.products.normal-trivial-intersection-commute
+  capability: read
+  reason: It is the general lemma the first proof quotes.
+relations:
+- relation: illuminates
+  target: grp.products.semidirect-direct-iff-trivial-action.proof-normal-complement-commutes
+  reason: Says what its quotation of the lemma on two normal subgroups hides and what it gains in generality.
+- relation: illuminates
+  target: grp.products.semidirect-direct-iff-trivial-action.proof-conjugate-the-complement
+  reason: 'Says what its computation shows beyond the implication: the conjugate of (e, h) by (n, e) for
+    every n.'

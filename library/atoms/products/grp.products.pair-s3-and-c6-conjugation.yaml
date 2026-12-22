@@ -1,11 +1,13 @@
 id: grp.products.pair-s3-and-c6-conjugation
-kind: comparison
+kind: example
 cluster: products
 status: draft
+title: Multiplying in $C_6$ and in $S_3$ through a normal subgroup and a complement
+gist: Two groups of order $6$, each written as an element of order dividing $3$ times an element of order dividing $2$, with a question about what the product of two such expressions depends on.
 body: |-
-  **Two groups of order $6$, each written as (element of order dividing $3$) times (element of order dividing $2$).**
+  *The cyclic group of order $6$*
 
-  *Case 1: the cyclic group of order $6$.* Let $C_6 = \langle g \rangle$, $N = \langle g^2 \rangle = \lbrace e, g^2, g^4 \rbrace$ and $H = \langle g^3 \rangle = \lbrace e, g^3 \rbrace$. The six products $nh$ with $n \in N$, $h \in H$ are
+  Let $C_6 = \langle g \rangle$, $N = \langle g^2 \rangle = \lbrace e, g^2, g^4 \rbrace$ and $H = \langle g^3 \rangle = \lbrace e, g^3 \rbrace$. The six products $nh$ with $n \in N$, $h \in H$ are
 
   $$e,\quad g^2,\quad g^4,\quad g^3,\quad g^2 g^3 = g^5,\quad g^4 g^3 = g,$$
 
@@ -13,7 +15,9 @@ body: |-
 
   $$(nh)(mk) = (nm)(hk) .$$
 
-  *Case 2: the symmetric group $S_3$.* Let $c = (1\,2\,3)$, $t = (1\,2)$, $N = A_3 = \lbrace e, c, c^2 \rbrace$ and $H = \lbrace e, t \rbrace$. The six products $c^i t^j$ are
+  *The symmetric group $S_3$*
+
+  Let $c = (1\,2\,3)$, $t = (1\,2)$, $N = A_3 = \lbrace e, c, c^2 \rbrace$ and $H = \lbrace e, t \rbrace$. The six products $c^i t^j$ are
 
   $$e,\quad c,\quad c^2,\quad t,\quad ct = (1\,3),\quad c^2 t = (2\,3),$$
 
@@ -23,20 +27,32 @@ body: |-
 
   For instance $(ct)(c^2 t) = c^{1 - 2} t^2 = c^{-1} = c^2$, and indeed $(1\,3)(2\,3) = (1\,3\,2)$.
 
-  **Prompt.** In both cases $N$ is normal, $H$ is a subgroup, and every element is $nh$ in exactly one way. Write the product $(nh)(mk)$ again in the form $n'h'$, for any $n, m \in N$ and $h, k \in H$. What does $n'$ depend on, besides $n$ and $m$? Compare the two rules with the multiplication of $C_3 \times C_2$ and of $C_3 \rtimes_{-1} C_2$.
+  *Prompt*
 
-  <details>
-  <summary>What the two cases share</summary>
+  In both cases $N$ is normal, $H$ is a subgroup, and every element is $nh$ in exactly one way. Write the product $(nh)(mk)$ again in the form $n'h'$, for any $n, m \in N$ and $h, k \in H$. What does $n'$ depend on, besides $n$ and $m$? Compare the two rules with the multiplication of $C_3 \times C_2$ and of $C_3 \rtimes_{-1} C_2$.
+
+  *What the two cases share*
 
   In both cases
 
   $$(nh)(mk) = n\, (h m h^{-1})\, h k ,$$
 
-  because $h^{-1} h = e$ may be inserted after $m$. The element $h m h^{-1}$ lies in $N$ because $N$ is normal, so $n' = n \cdot hmh^{-1}$ and $h' = hk$. The only thing the rule needs to know, beyond the multiplications of $N$ and of $H$, is how each $h$ acts on $N$ by conjugation. In Case 1 that action is trivial and the rule is the componentwise rule of $C_3 \times C_2$. In Case 2 the element $t$ acts on $N$ by inversion, and writing $c^i t^j$ as the pair $(i, j)$ the rule becomes $(i, j)(k, l) = (i + (-1)^j k,\ j + l)$, which is the multiplication of $C_3 \rtimes_{-1} C_2$ ([[grp.products.semidirect-product]]).
+  because $h^{-1} h = e$ may be inserted after $m$. The element $h m h^{-1}$ lies in $N$ because $N$ is normal, so $n' = n \cdot hmh^{-1}$ and $h' = hk$. The only thing the rule needs to know, beyond the multiplications of $N$ and of $H$, is how each $h$ acts on $N$ by conjugation. In $C_6$ that action is trivial and the rule is the componentwise rule of $C_3 \times C_2$. In $S_3$ the element $t$ acts on $N$ by inversion, and writing $c^i t^j$ as the pair $(i, j)$ the rule becomes $(i, j)(k, l) = (i + (-1)^j k,\ j + l)$, which is the multiplication of $C_3 \rtimes_{-1} C_2$ ([[grp.products.semidirect-product]]).
 
-  The comparison [[grp.products.pair-c6-and-s3]] asked of the same two groups whether the map $(n, h) \mapsto nh$ is a homomorphism from the direct product $N \times H$; in Case 2 it is not. The recognition theorem [[grp.products.internal-semidirect-product]] shows that it is always a homomorphism, and indeed an isomorphism, from the semidirect product $N \rtimes_\varphi H$ in which $\varphi_h$ is conjugation by $h$, as soon as $N$ is normal, $NH = G$ and $N \cap H = \lbrace e \rbrace$.
-
-  </details>
+  The comparison [[grp.products.pair-c6-and-s3]] asked of the same two groups whether the map $(n, h) \mapsto nh$ is a homomorphism from the direct product $N \times H$; for $S_3$ it is not. The recognition theorem [[grp.products.internal-semidirect-product]] shows that it is always a homomorphism, and indeed an isomorphism, from the semidirect product $N \rtimes_\varphi H$ in which $\varphi_h$ is conjugation by $h$, as soon as $N$ is normal, $NH = G$ and $N \cap H = \lbrace e \rbrace$.
+parts:
+- id: first
+  title: The cyclic group of order $6$
+  reason: The group is abelian, so an element of $H$ passes an element of $N$ at no cost.
+- id: second
+  title: The symmetric group $S_3$
+  reason: The transposition does not commute with the three-cycle, and passing it costs an inversion.
+- id: prompt
+  title: Prompt
+  reason: The question is put before the recognition theorem that answers it.
+- id: answer
+  title: What the two cases share
+  reason: One formula covers both groups, and the conjugation action of $H$ on $N$ is all that tells them apart.
 source:
   path: lessons/groups/products/08-internal-semidirect-product.md
   first: 134
@@ -45,3 +61,17 @@ references:
 - grp.products.internal-semidirect-product
 - grp.products.pair-c6-and-s3
 - grp.products.semidirect-product
+requires:
+- atom: grp.cosets.normal-subgroup
+  capability: read
+  reason: The last part uses that $h m h^{-1}$ lies in $N$ again, which is what lets the product be written in the same form.
+- atom: grp.products.semidirect-product
+  capability: read
+  reason: The last part compares the rule found for $S_3$ with the multiplication of $C_3 \rtimes_{-1} C_2$.
+relations:
+- relation: illuminates
+  target: grp.products.internal-semidirect-product
+  reason: The formula found here in two groups of order 6 is the computation that proves the recognition theorem in general.
+- relation: illuminates
+  target: grp.products.pair-c6-and-s3
+  reason: That atom asks of the same two groups whether multiplication is a homomorphism from the direct product; this one finds the rule that repairs it for S_3.

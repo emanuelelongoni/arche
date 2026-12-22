@@ -1,0 +1,42 @@
+id: ring.quadratic.false-trivial.witness
+kind: witness
+cluster: quadratic-rings
+status: draft
+title: Cancellation in the singleton
+gist: The zero ring has no nonzero multiplier to test.
+body: |-
+  *The example*
+
+  In $\mathbb Z/1$ every integer represents the same class. The cancellation implication can therefore never have a true premise.
+
+  *The argument*
+
+  *Step 1.* The singleton cancels every nonzero multiplier but is not a domain. Here $1=0$ and every element is $0$ by [[ring.divisors.single]]. No $a\ne0$ exists, so the implication holds, yet [[ring.forced.domain]] requires $1\ne0$. $\blacksquare$
+source:
+  path: library/evidence/quadratic-domains.md
+  original: true
+  first: 11
+  last: 11
+references: []
+requires:
+- atom: ring.divisors.single
+  capability: apply
+  reason: Remove every candidate multiplier in the singleton.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Check the failed identity condition in the singleton.
+parts:
+- id: example
+  title: The example
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Vacuous cancellation
+  output: The singleton cancels every nonzero multiplier but is not a domain.
+  after: []
+lean:
+  path: lean/Arche/Lessons/Rings/QuadraticDomains.lean
+  declaration: Arche.QuadraticDomains.zeroRing
+  scope: Uses the Subsingleton instance on ZMod 1 to prove cancellation and equality of the identities.
+refutes: ring.quadratic.false-trivial

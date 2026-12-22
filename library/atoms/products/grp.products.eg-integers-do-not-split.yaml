@@ -2,16 +2,35 @@ id: grp.products.eg-integers-do-not-split
 kind: example
 cluster: products
 status: draft
-body: '**Example (a finite cyclic quotient of $\mathbb{Z}$).** Let $n \ge 2$. The subgroup $n\mathbb{Z}$
+title: A finite cyclic quotient of the integers does not split
+gist: No subgroup of the integers is a complement of the multiples of a fixed integer greater than one, because two non-zero subgroups always share a non-zero element.
+body: Let $n \ge 2$. The subgroup $n\mathbb{Z}$
   of $\mathbb{Z}$ has no complement. A complement $H$ would be $m\mathbb{Z}$ for some $m \ge 0$. If $m
   \ge 1$ then $nm \in n\mathbb{Z} \cap m\mathbb{Z}$ and $nm \ne 0$; if $m = 0$ then $n\mathbb{Z} + H =
   n\mathbb{Z} \ne \mathbb{Z}$. Here $\mathbb{Z}/n\mathbb{Z}$ is finite cyclic; compare [[grp.products.infinite-cyclic-quotient-splits]],
   where the quotient is infinite cyclic and a complement always exists. A finite cyclic quotient of the
   same order can also occur in a split extension, such as the projection of $C_n \times \mathbb{Z}$ onto
-  $C_n$.'
+  $C_n$.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 454
   last: 456
 references:
 - grp.products.infinite-cyclic-quotient-splits
+requires:
+- atom: grp.products.complement
+  capability: apply
+  reason: Each candidate $m\mathbb{Z}$ is tested against the two conditions, and fails the intersection when $m \ge 1$ and the product when $m = 0$.
+- atom: grp.foundations.subgroups-of-z
+  capability: apply
+  reason: The candidates are all of the form $m\mathbb{Z}$ with $m \ge 0$ because these are the only subgroups of $\mathbb{Z}$.
+relations:
+- relation: contrasts-with
+  target: grp.products.infinite-cyclic-quotient-splits
+  reason: There the quotient is infinite cyclic and a complement always exists; here the quotient is finite cyclic and none does.
+- relation: illuminates
+  target: grp.products.no-complement-when-subgroups-all-meet
+  reason: The intersection of nℤ and mℤ contains nm, which is the reason any two non-zero subgroups of ℤ meet, and that statement then excludes a complement for every proper non-zero subgroup at once.
+- relation: illuminates
+  target: grp.products.complement-lifts-element-orders
+  reason: The coset 1 + nℤ has order n in ℤ/nℤ and consists of non-zero integers, all of infinite order, so the test of that statement also excludes a complement.

@@ -1,0 +1,73 @@
+id: ring.artinian.associate.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Pulling a unit back from the local factors
+gist: The local decomposition gives a unit multiplier for any pair of mutual divisors in a commutative
+  Artinian ring.
+body: |-
+  *The idea*
+
+  A multiplier can work in one local factor and fail to be a unit in another. The product lets us choose the multipliers independently and the decomposition transports the resulting unit back.
+
+  *The argument*
+
+  *Step 1.* There is an isomorphism $f:R\to S$ to a product where mutual divisors differ by a unit. Apply [[ring.artinian.decomposition]] to the commutative Artinian ring with identity. Each of the finitely many factors is commutative local with identity, hence strongly associate by [[ring.artinian.local-associate]]. Now [[ring.artinian.product-associate]] applies to their product $S$, including the empty product.
+
+  *Step 2.* Mutual divisors $a,b$ in $R$ satisfy $b=ua$ for a unit $u$. Applying $f$ to the two multiplication equations [[ring.factors.associates]] shows $f(a)$ and $f(b)$ divide each other. Hence $f(b)=v f(a)$ for a unit $v$ of $S$. The inverse is a unital ring map by [[ring.maps.inverse]]. It preserves products [[ring.forced.map]] and carries $v$ to a unit by [[ring.maps.units]]. Thus $$b=f^{-1}(v)a,\qquad f^{-1}(v)f^{-1}(v^{-1})=1,$$ so $u=f^{-1}(v)$ works. $\blacksquare$
+source:
+  path: library/evidence/artinian-products.md
+  original: true
+  first: 5
+  last: 5
+references: []
+requires:
+- atom: ring.maps.units
+  capability: apply
+  reason: Take the inverse image of the unit multiplier under the isomorphism.
+- atom: ring.maps.inverse
+  capability: apply
+  reason: Transport the factorisation from the product back to the original ring.
+- atom: ring.artinian.decomposition
+  capability: apply
+  reason: Pass to the product by a ring isomorphism.
+- atom: ring.artinian.local-associate
+  capability: apply
+  reason: Obtain unit multipliers in the local factors.
+- atom: ring.artinian.product-associate
+  capability: apply
+  reason: Pass the property to the product.
+- atom: ring.factors.associates
+  capability: read
+  reason: Transport both multiplier equations across the isomorphism.
+- atom: ring.forced.map
+  capability: read
+  reason: Transport multiplication and the identity in both directions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find a product with the property
+  output: There is an isomorphism $f:R\to S$ to a product where mutual divisors differ by a unit.
+  after: []
+- id: s2
+  title: Transport the multiplier
+  output: Mutual divisors $a,b$ in $R$ satisfy $b=ua$ for a unit $u$.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianProducts.lean
+  declaration: Arche.ArtinianProducts.artinianStrong
+  scope: decomposition, localStrong and productStrong followed by transfer using map_dvd and IsUnit.map
+    for the inverse.
+proves: ring.artinian.associate
+hypotheses:
+- hypothesis: $R$ is commutative Artinian with identity.
+  used_in:
+  - s1
+- hypothesis: $a\mid b$ and $b\mid a$.
+  used_in:
+  - s2

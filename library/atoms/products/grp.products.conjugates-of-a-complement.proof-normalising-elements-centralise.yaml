@@ -1,0 +1,126 @@
+id: grp.products.conjugates-of-a-complement.proof-normalising-elements-centralise
+kind: proof
+cluster: products
+status: draft
+proves: grp.products.conjugates-of-a-complement
+title: An element of the normal subgroup that normalises a complement centralises it
+gist: Traps the commutator of such an element with an element of the complement in the trivial intersection, and then compares conjugates of the complement through the elements of the normal subgroup alone.
+body: |-
+  *The idea*
+
+  Let $n \in N$ normalise $H$ and let $h \in H$. The element $nhn^{-1}$ is again in $H$, and it lies in the same coset of $N$ as $h$, because $N$ is normal. A complement has only one element in each coset, so $nhn^{-1} = h$. Inside $N$, then, normalising $H$ is the same as commuting with every element of $H$. Everything else follows by writing an element of $G$ as $nh$ and noticing that the factor $h$ does not move $H$.
+
+  *The argument*
+
+  Let $N \trianglelefteq G$, let $H$ be a complement of $N$, and let $C_N(H)$ be the set of elements of $N$ that commute with every element of $H$.
+
+  *Step 1.* An element of $N$ normalises $H$ if and only if it lies in $C_N(H)$. Let $n \in N$ with $nHn^{-1} = H$, and let $h \in H$. Consider the commutator $nhn^{-1}h^{-1}$, bracketed in two ways. As $n \cdot (hn^{-1}h^{-1})$ it is a product of two elements of $N$, since $hn^{-1}h^{-1} \in N$ by normality of $N$. As $(nhn^{-1}) \cdot h^{-1}$ it is a product of two elements of $H$, since $nhn^{-1} \in nHn^{-1} = H$. So it lies in $N \cap H = \lbrace e \rbrace$, which gives $nh = hn$. This holds for every $h \in H$, so $n \in C_N(H)$. Conversely, if $n \in C_N(H)$ then $nhn^{-1} = h$ for every $h \in H$, so $nHn^{-1} = H$. Hence $N \cap N_G(H) = C_N(H)$, which is (a).
+
+  *Step 2.* For $g = nh$ with $n \in N$ and $h \in H$, $gHg^{-1} = nHn^{-1}$. Since $H$ is a subgroup, $hHh^{-1} = H$, so $gHg^{-1} = n(hHh^{-1})n^{-1} = nHn^{-1}$. Every $g \in G$ can be written in this way, because $NH = G$.
+
+  *Step 3.* $N_G(H) = C_N(H)\, H$. Let $g \in G$ and write $g = nh$ with $n \in N$, $h \in H$. By Step 2, $g$ normalises $H$ exactly when $n$ does, and by Step 1 that is exactly when $n \in C_N(H)$. So the elements of $N_G(H)$ are the products $nh$ with $n \in C_N(H)$ and $h \in H$, which is (b).
+
+  *Step 4.* For $n, m \in N$, $nHn^{-1} = mHm^{-1}$ if and only if $n\, C_N(H) = m\, C_N(H)$. Conjugating both sides by $m^{-1}$ shows that $nHn^{-1} = mHm^{-1}$ exactly when $(m^{-1}n)\, H\, (m^{-1}n)^{-1} = H$, that is, when $m^{-1}n$ normalises $H$. The element $m^{-1}n$ lies in $N$, so by Step 1 this holds exactly when $m^{-1}n \in C_N(H)$, and that is the condition for the left cosets $m\, C_N(H)$ and $n\, C_N(H)$ to be equal ([[grp.cosets.coset-equality]]).
+
+  *Step 5.* The map $n\, C_N(H) \mapsto nHn^{-1}$ is a bijection from the left cosets of $C_N(H)$ in $N$ to the conjugates of $H$ in $G$. By Step 4 the subgroup $nHn^{-1}$ depends only on the coset of $n$, so the map is well defined, and two different cosets give two different subgroups, so it is injective. It is surjective because, by Step 2, every conjugate $gHg^{-1}$ with $g \in G$ equals $nHn^{-1}$ for an element $n \in N$. $\blacksquare$
+
+  *Remarks*
+
+  Step 2 is the computation by which [[grp.products.complements-are-isomorphic]] shows that conjugates of a complement by $G$ are conjugates by $N$; it is repeated because Step 3 needs it for one element at a time. Steps 4 and 5 are the bijection between an orbit and the cosets of a stabiliser ([[grp.actions.orbit-stabiliser-bijection]]) for $N$ acting by conjugation on the conjugates of $H$, where the stabiliser of $H$ is $N \cap N_G(H)$; they are written out directly because the argument is two lines. No step counts anything, so the proof holds for infinite groups, and no step uses that $N$ is abelian. The hypothesis $N \cap H = \lbrace e \rbrace$ is used once, in Step 1, and $NH = G$ once, in Step 2.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+  reason: Step 1 is the only place where the two subgroups interact; the other steps move it from elements of $N$ to elements of $G$ and to pairs of conjugates.
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  title: Normalising inside the normal subgroup
+  output: $N \cap N_G(H) = C_N(H)$.
+- id: s2
+  title: The factor in the complement does nothing
+  output: If $g = nh$ with $n \in N$ and $h \in H$ then $gHg^{-1} = nHn^{-1}$, and every $g \in G$ has such an expression.
+- id: s3
+  title: The normaliser
+  output: $N_G(H) = C_N(H)\,H$.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: When two conjugates agree
+  output: For $n, m \in N$, $nHn^{-1} = mHm^{-1}$ if and only if $n\,C_N(H) = m\,C_N(H)$.
+  after:
+  - s1
+- id: s5
+  title: The bijection
+  output: $n\,C_N(H) \mapsto nHn^{-1}$ is a bijection from the left cosets of $C_N(H)$ in $N$ to the conjugates of $H$ in $G$.
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: N is a normal subgroup of G
+  used_in:
+  - s1
+  note: It puts $hn^{-1}h^{-1}$ in $N$. s3 and s4 use it only through s1.
+- hypothesis: H is a subgroup of G
+  used_in:
+  - s1
+  - s2
+  note: s1 needs $h^{-1} \in H$ and closure of $H$ under products; s2 needs $hHh^{-1} = H$ for $h \in H$.
+- hypothesis: N ∩ H = {e}
+  used_in:
+  - s1
+  note: The commutator lies in both subgroups and is therefore trivial.
+- hypothesis: NH = G
+  used_in:
+  - s2
+  note: Every element of $G$ is $nh$. s3 and s5 use it only through s2.
+- hypothesis: G or N is finite, or N is abelian
+  used_in: []
+  note: Not assumed. No step counts, and no step rearranges a product in $N$.
+techniques:
+- atom: tech.trap-a-commutator-in-two-normal-subgroups
+  citation: Step 1 brackets $nhn^{-1}h^{-1}$ in two ways. The technique is stated for two normal subgroups; here $N$ is normal and, in place of normality of $H$, the one element $n$ is assumed to normalise $H$, which is all the second bracketing needs.
+  span:
+  - s1
+- atom: tech.act-by-conjugation-on-subgroups
+  citation: Steps 4 and 5 are the orbit of $H$ under conjugation by $N$, matched with the cosets of the stabiliser $N \cap N_G(H)$, written out without naming the action.
+  span:
+  - s4
+  - s5
+source:
+  path: docs/vision/maps/complements.md
+  original: true
+references:
+- grp.actions.orbit-stabiliser-bijection
+- grp.cosets.coset-equality
+- grp.products.complements-are-isomorphic
+requires:
+- atom: grp.products.complement
+  capability: apply
+  reason: Step 1 uses the trivial intersection and Step 2 uses $NH = G$, each once.
+- atom: grp.cosets.normaliser
+  capability: apply
+  reason: Membership of $n$, of $nh$ and of $m^{-1}n$ in the normaliser of $H$ is tested from its definition.
+- atom: grp.cosets.normal-subgroup
+  capability: apply
+  reason: Step 1 uses that a conjugate of an element of $N$ lies in $N$.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Step 4 turns $m^{-1}n \in C_N(H)$ into the equality of two left cosets.
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The proof identifies the elements of $N$ that normalise $H$ with those that centralise it.
+relations:
+- relation: illuminates
+  target: grp.actions.orbit-stabiliser-bijection
+  reason: Steps 4 and 5 prove an instance of that bijection directly, for N acting by conjugation on the conjugates of a complement H, with stabiliser C_N(H).
+- relation: uses
+  target: grp.products.complements-are-isomorphic
+  reason: Step 2 repeats, for one element g = nh, the computation by which that statement's proof shows gHg^{-1} = nHn^{-1}.
+lean:
+  path: lean/Arche/Lessons/Products/ConjugatesOfAComplement.lean
+  declaration: Arche.Lessons.Products.ConjugatesOfAComplement.certificate
+  scope: "All five steps for arbitrary groups. The commutator gives the normaliser intersection, factorisation gives the normaliser product, and equality of conjugates gives equality of left cosets and an explicit equivalence sending each coset to its conjugate. Cardinal equality is expressed by the equivalence."

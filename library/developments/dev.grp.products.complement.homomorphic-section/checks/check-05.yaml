@@ -1,0 +1,31 @@
+id: dev.grp.products.complement.homomorphic-section.check-05
+development: dev.grp.products.complement.homomorphic-section
+about:
+  atom: grp.products.split-iff-section.proof-invert-the-restricted-projection
+  step: s2
+capability: explain
+form: choice
+question: |-
+  Step 2 of the proof starts from a homomorphic section. Suppose instead that $s$ is only assumed to be a section of $\pi : G \to G/N$, a map with $\pi \circ s = \mathrm{id}$. Select every conclusion that holds for every such $s$, whatever the group $G$ and its normal subgroup $N$ are.
+choice:
+  multiple: true
+  options:
+  - '$s$ is injective.'
+  - 'The image $s(G/N)$ contains exactly one element of each coset of $N$.'
+  - 'The image $s(G/N)$ is a subgroup of $G$.'
+  - 'The image $s(G/N)$ is a complement of $N$.'
+  - '$s(N) = e$.'
+  answer: [0, 1]
+explanation: |-
+  The first two conclusions use only $\pi \circ s = \mathrm{id}$. If $s(x) = s(y)$, apply $\pi$ to get $x = y$. The coset $x$ contains $s(x)$; and if $s(y)$ lies in the coset $x$, then $x = \pi(s(y)) = y$. These are the sentences of Step 2 that do not mention the product.
+
+  The other three can fail. In $S_3$ over $A_3$ let $s$ send the coset $A_3$ to $(1\,2\,3)$ and the coset of the transpositions to $(1\,2)$. This is a section. Its image $\lbrace (1\,2\,3), (1\,2) \rbrace$ does not contain $e$, so it is not a subgroup and not a complement, and $s(A_3) \ne e$.
+
+  Step 2 uses the hypothesis that $s$ is a homomorphism at one point, to make the image a subgroup. With that, the image is a subgroup with one element in each coset, which is a complement.
+lean:
+  path: lean/Arche/Developments/ProductsComplementHomomorphicSection/Check05.lean
+  declaration: Arche.Developments.ProductsComplementHomomorphicSection.Check05.certificate
+  scope: "For any group homomorphism with a right inverse, proves injectivity and unique representation in each fibre. In S₃ a choice constant on sign fibres preserves sign and misses the identity, so its range cannot be a subgroup or complement and it is not normalised. Uses parity to represent S₃/A₃."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: GPT-6.3 Astra

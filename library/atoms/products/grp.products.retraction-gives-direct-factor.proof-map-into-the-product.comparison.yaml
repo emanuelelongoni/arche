@@ -2,12 +2,13 @@ id: grp.products.retraction-gives-direct-factor.proof-map-into-the-product.compa
 kind: comparison
 cluster: products
 status: draft
-body: '**Comparing the two proofs.** The kernel proof ([[grp.products.retraction-gives-direct-factor.proof-kernel-of-the-retraction]]) builds the other factor, $\ker r$, and checks the three conditions
-  inside $G$. The product proof ([[grp.products.retraction-gives-direct-factor.proof-map-into-the-product]]) never names the other factor until the end: it shows at once that $G \cong N \times
-  G/N$, which is more than condition (a) of [[grp.products.retraction-gives-direct-factor]] says, since it identifies the direct complement with the quotient. The
-  product proof is the one that generalises to a map into a product of several quotients ([[tech.map-into-a-product-by-components]]);
-  The kernel proof is the one that shows, when $N$ is not normal, exactly which step breaks, since without normality
-  of $N$ it still gives $G = \ker r \rtimes N$.'
+title: Building the other factor or mapping into the product
+gist: One proof finds the direct complement as a kernel inside the group; the other identifies the group
+  with $N \times G/N$ and meets the complement only at the end.
+body: |-
+  The kernel proof ([[grp.products.retraction-gives-direct-factor.proof-kernel-of-the-retraction]]) proves the whole of [[grp.products.retraction-gives-direct-factor]]. The product proof ([[grp.products.retraction-gives-direct-factor.proof-map-into-the-product]]) proves [[grp.products.retraction-onto-normal-subgroup-product]], the passage from a retraction to a direct product, which is the implication from (b) to (a) of that theorem with an explicit isomorphism.
+
+  The kernel proof builds the other factor, $\ker r$, and checks the three conditions inside $G$. The product proof never names the other factor until the end: it shows at once that $G \cong N \times G/N$, which is more than condition (a) of [[grp.products.retraction-gives-direct-factor]] says, since it identifies the direct complement with the quotient. The product proof is the one that generalises to a map into a product of several quotients ([[tech.map-into-a-product-by-components]]). The kernel proof is the one that shows, when $N$ is not normal, exactly which step breaks, since without normality of $N$ it still gives $G = \ker r \rtimes N$.
 source:
   path: lessons/groups/products/09-complements-and-splitting.md
   first: 349
@@ -19,4 +20,12 @@ references:
 - grp.products.retraction-gives-direct-factor
 - grp.products.retraction-gives-direct-factor.proof-kernel-of-the-retraction
 - grp.products.retraction-gives-direct-factor.proof-map-into-the-product
+- grp.products.retraction-onto-normal-subgroup-product
 - tech.map-into-a-product-by-components
+requires:
+- atom: grp.products.retraction-gives-direct-factor
+  capability: read
+  reason: The kernel proof proves this theorem, and the comparison refers to its condition (a).
+- atom: grp.products.retraction-onto-normal-subgroup-product
+  capability: read
+  reason: The product proof proves this shorter statement.

@@ -1,0 +1,29 @@
+id: dev.grp.homs.kernel.which-subgroups.check-03
+development: dev.grp.homs.kernel.which-subgroups
+about:
+  atom: grp.homs.fibres-of-homomorphism
+capability: apply
+form: choice
+question: |-
+  Let $f \colon \mathbb{Z}/12 \to \mathbb{Z}/12$ be the homomorphism $x \mapsto 8x$, whose kernel is $N = \lbrace 0, 3, 6, 9 \rbrace$. Without computing any value of $f$, use the criterion of the statement, which in additive notation reads $f(a) = f(b) \iff b - a \in N$, to decide which of these elements $b$ have $f(b) = f(5)$. Select all that do.
+choice:
+  multiple: true
+  options:
+  - '$b = 2$'
+  - '$b = 7$'
+  - '$b = 8$'
+  - '$b = 9$'
+  answer: [0, 2]
+explanation: |-
+  With $a = 5$ the differences $b - 5$ in $\mathbb{Z}/12$ are
+  $$2 - 5 = 9, \qquad 7 - 5 = 2, \qquad 8 - 5 = 3, \qquad 9 - 5 = 4 .$$
+  Only $9$ and $3$ lie in $N = \lbrace 0, 3, 6, 9 \rbrace$. So $f(b) = f(5)$ for $b = 2$ and for $b = 8$, and for neither of the other two. The whole fibre over $f(5)$ is the coset $5 + N = \lbrace 5, 8, 11, 2 \rbrace$.
+
+  The values confirm it: $8 \cdot 5 = 40$, $8 \cdot 2 = 16$ and $8 \cdot 8 = 64$ all leave remainder $4$ on division by $12$, while $8 \cdot 7 = 56$ leaves $8$ and $8 \cdot 9 = 72$ leaves $0$.
+lean:
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check03.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check03.certificate
+  scope: "Uses the kernel test on differences from 5 modulo 12 to prove equality for 2 and 8 and inequality for 7 and 9 under multiplication by 8. The whole fibre 5 + N in the explanation is outside the theorem."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

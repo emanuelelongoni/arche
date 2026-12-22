@@ -1,0 +1,29 @@
+id: dev.grp.products.direct.normal-complement.check-06
+development: dev.grp.products.direct.normal-complement
+about:
+  atom: grp.products.eg-only-the-trivial-action
+capability: apply
+form: choice
+question: |-
+  Select every pair $(N, H)$ for which the trivial homomorphism is the only homomorphism $H \to \operatorname{Aut}(N)$, so that every semidirect product $N \rtimes_\varphi H$ is the direct product $N \times H$. You may use that $\operatorname{Aut}(C_3)$, $\operatorname{Aut}(C_5)$ and $\operatorname{Aut}(C_7)$ have orders $2$, $4$ and $6$.
+choice:
+  multiple: true
+  options:
+  - "$N = C_5$, $H = C_3$"
+  - "$N = C_7$, $H = C_3$"
+  - "$N = C_3$, $H = C_4$"
+  - "$N = C_2$, $H = S_3$"
+  - "$N = C_7$, $H = A_5$"
+  - "$N = C_3$, $H = C_5$"
+  answer: [0, 3, 4, 5]
+explanation: |-
+  For $(C_5, C_3)$ and $(C_3, C_5)$ the orders of $H$ and of $\operatorname{Aut}(N)$ are $3$ and $4$, and $5$ and $2$: coprime, so the image of a homomorphism has order $1$. For $(C_2, S_3)$ the group $\operatorname{Aut}(C_2)$ is trivial. For $(C_7, A_5)$ the orders $60$ and $6$ are not coprime, but the example shows that a non-trivial homomorphism from $A_5$ would be injective, which a group of order $6$ cannot receive.
+
+  The other two pairs admit a twist, and the definition of the semidirect product of cyclic groups supplies it. For $(C_7, C_3)$: $2^3 = 8 \equiv 1 \pmod 7$, so $j \mapsto (x \mapsto 2^j x)$ is a homomorphism $\mathbb{Z}/3 \to \operatorname{Aut}(\mathbb{Z}/7)$, and it is not trivial because $2 \cdot 1 \ne 1$ modulo $7$. For $(C_3, C_4)$: $(-1)^4 = 1$, so $j \mapsto (x \mapsto (-1)^j x)$ is a homomorphism $\mathbb{Z}/4 \to \operatorname{Aut}(\mathbb{Z}/3)$, and it is not trivial because $-1 \ne 1$ modulo $3$.
+lean:
+  path: lean/Arche/Developments/ProductsDirectNormalComplement/Check06.lean
+  declaration: Arche.Developments.ProductsDirectNormalComplement.Check06.certificate
+  scope: "All four universal triviality assertions for homomorphisms to MulAut, including simplicity and the order obstruction for A₅, and nontrivial homomorphisms from C₃ and C₄ via the units 2 modulo 7 and −1 modulo 3. Uses the stated equivalence with trivial actions without rebuilding the products."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

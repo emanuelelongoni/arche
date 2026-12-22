@@ -1,0 +1,17 @@
+id: ring.gcd.domains
+kind: definition
+cluster: gcd-domains
+status: draft
+title: Gcd domains and lcm domains
+gist: A gcd domain admits gcds for every pair, and an lcm domain admits lcms for every pair.
+body: Let $R$ be an integral domain. It is a **gcd domain** if $\gcd(a,b)\ne\varnothing$ for all $a,b\in R$.
+  It is an **lcm domain** if $\operatorname{lcm}(a,b)\ne\varnothing$ for all $a,b\in R$. These are existence
+  conditions, with no choice of representatives required.
+source:
+  path: library/evidence/common-factors.md
+  original: true
+references: []
+requires:
+- atom: ring.gcd.extrema
+  capability: read
+  reason: Express existence for every pair by nonempty sets of extrema.

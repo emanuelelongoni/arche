@@ -3,9 +3,17 @@ kind: witness
 cluster: actions
 status: draft
 body: |-
-  Let $V_4 = \lbrace e, a, b, c \rbrace$ be the Klein four-group. In $V_4/\langle a \rangle$ the element $a$ fixes both points and $b$ swaps them; in $V_4/\langle b \rangle$ it is the other way round. Both subgroups are normal, so the kernels are $\langle a \rangle$ and $\langle b \rangle$, which differ, and isomorphic actions have equal kernels ([[grp.actions.stabilisers-under-equivariant-maps]], part 5). A witness in which the actions differ even more: in $D_4$ the subgroups $\langle s \rangle$ and $\langle r^2 \rangle$ both have order $2$, but the action on the cosets of the first is faithful and on the cosets of the second it is not, since $r^2$ fixes every coset of $\langle r^2 \rangle$ (Case 2 of [[grp.actions.pair-cosets-of-s3-and-d4]]).
+  *The Klein four-group*
 
-  *Where the argument fails.* An isomorphism of actions preserves stabilisers as subgroups of $G$, not only up to isomorphism; the stabilisers of $G/H$ are the conjugates of $H$. So what matters is how $H$ sits inside $G$, which [[grp.actions.coset-actions-isomorphic-iff-conjugate]] captures: conjugacy, not isomorphism. In $V_4$, which is abelian, conjugacy is equality.
+  Let $V_4 = \lbrace e, a, b, c \rbrace$ be the Klein four-group. In $V_4/\langle a \rangle$ the element $a$ fixes both points and $b$ swaps them; in $V_4/\langle b \rangle$ it is the other way round. Both subgroups are normal, so the kernels are $\langle a \rangle$ and $\langle b \rangle$, which differ, and isomorphic actions have equal kernels: the kernel is among the things that [[grp.actions.stabilisers-under-equivariant-maps]] shows an isomorphism of actions to preserve.
+
+  *A second witness in the dihedral group*
+
+  A witness in which the actions differ even more: in $D_4$ the subgroups $\langle s \rangle$ and $\langle r^2 \rangle$ both have order $2$, but the action on the cosets of the first is faithful and on the cosets of the second it is not, since $r^2$ fixes every coset of $\langle r^2 \rangle$ (both actions are computed in [[grp.actions.pair-cosets-of-s3-and-d4]]).
+
+  *Where the argument fails*
+
+  An isomorphism of actions preserves stabilisers as subgroups of $G$, not only up to isomorphism; the stabilisers of $G/H$ are the conjugates of $H$. So what matters is how $H$ sits inside $G$, which [[grp.actions.coset-actions-isomorphic-iff-conjugate]] captures: conjugacy, not isomorphism. In $V_4$, which is abelian, conjugacy is equality.
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 529
@@ -15,3 +23,31 @@ references:
 - grp.actions.coset-actions-isomorphic-iff-conjugate
 - grp.actions.pair-cosets-of-s3-and-d4
 - grp.actions.stabilisers-under-equivariant-maps
+title: Two subgroups of order two in the Klein four-group
+gist: Coset actions for two subgroups of order two have different kernels in the Klein four-group, and
+  in $D_4$ one is faithful and the other is not.
+parts:
+- id: object
+  title: The Klein four-group
+  reason: In an abelian group a subgroup is conjugate only to itself, so any two different subgroups
+    that are isomorphic will do.
+- id: second
+  title: A second witness in the dihedral group
+  reason: Here the two actions differ in a property, faithfulness, and not only in which elements lie
+    in the kernel.
+- id: failure
+  title: Where the argument fails
+  reason: A stabiliser is a particular subgroup of the acting group, and an isomorphism of actions must
+    keep it exactly.
+requires:
+- atom: grp.actions.stabilisers-under-equivariant-maps
+  capability: apply
+  reason: Equal kernels are necessary for two actions to be isomorphic, and the two kernels here differ.
+- atom: grp.actions.pair-cosets-of-s3-and-d4
+  capability: read
+  reason: The actions of $D_4$ on the cosets of the two subgroups of order two used here are worked
+    out there.
+relations:
+- relation: illuminates
+  target: grp.actions.coset-actions-isomorphic-iff-conjugate
+  reason: The witness shows that conjugacy in the criterion cannot be weakened to isomorphism of the subgroups.

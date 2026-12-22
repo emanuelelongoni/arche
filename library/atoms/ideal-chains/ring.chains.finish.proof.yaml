@@ -2,10 +2,19 @@ id: ring.chains.finish.proof
 kind: proof
 cluster: ideal-chains
 status: draft
-body: Force a genuine change on every move. If I has no finite generating set, begin with 0. For
-  every finite S inside I, (S) lies in I and misses some x there. Adjoining x gives a finite set
-  still inside I. Its span includes the old one and contains x, so inclusion is strict. By choice
-  fix one such reply to every list. Iteration from {0} contradicts ACC.
+body: |-
+  *The idea*
+
+  Force a genuine change on every move. Adding an arbitrary new element to a list can leave the same ideal, as when $6$ follows $2$ in the integers. An element outside the current span guarantees a larger ideal.
+
+  *The argument*
+
+  *Step 1.* If $I$ has no finite generating set [[ring.chains.generation]], begin with $0$. For every finite $S$ inside $I$, $(S)$ lies in $I$ by [[ring.chains.span]] and misses some $x$ there. Otherwise $(S)=I$ would give a finite generating set.
+
+  *Step 2.* Adjoining $x$ gives a finite set still inside $I$. Its span includes the old one and contains $x$, so inclusion is strict.
+  $$(S)\subsetneq(S\cup\{x\})\subseteq I.$$
+
+  *Step 3.* By choice [[grp.order.axiom-of-choice]] fix one such reply to every list. Iteration from $\{0\}$ contradicts ACC [[ring.chains.conditions]], because every new finite list produces a strictly larger ideal. Thus $I$ must be finitely generated. $\blacksquare$
 source:
   path: library/sources/R.p183-186.chains.json
   part: finish.proof
@@ -28,16 +37,40 @@ proves: ring.chains.finish
 lean:
   path: lean/Arche/Lessons/Rings/IdealChains.lean
   declaration: Arche.IdealChains.finish
-  scope: All two-sided ideals in any ring. enlarge supplies the strict move and climb fixes successive
-    replies from the singleton zero.
+  scope: All two-sided ideals in any ring. enlarge supplies the strict move and climb fixes successive replies
+    from the singleton zero.
 steps:
 - id: miss
-  output: Each finite span in I falls short.
+  output: Every finite span inside the proposed counterexample falls short.
+  title: Find a missing element
 - id: adjoin
-  output: The enlarged list stays in I and its span strictly increases.
+  output: Adjoining a missing element strictly enlarges the span inside the same ideal.
   after:
   - miss
+  title: Adjoin the missing element
 - id: iterate
-  output: Choice and iteration from zero give an impossible sequence.
+  output: The resulting strict ascent contradicts ACC.
   after:
   - adjoin
+  title: Repeat without stopping
+title: Enlarge the list with a missing element
+gist: An ideal with no finite generating set produces an infinite strict ascent of finitely generated ideals.
+hypotheses:
+- hypothesis: $I$ is a two-sided ideal.
+  used_in:
+  - miss
+  - adjoin
+- hypothesis: The ring is Noetherian.
+  used_in:
+  - iterate
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  span:
+  - miss
+  - iterate
+  citation: The absence of finite generators allows a strict increase at every stage.

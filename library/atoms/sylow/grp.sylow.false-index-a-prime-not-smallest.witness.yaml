@@ -3,12 +3,35 @@ kind: witness
 cluster: sylow
 status: draft
 body: |-
+  *The subgroup*
+
   In $S_3$ the subgroup $\lbrace e, (1\,2) \rbrace$ has index $3$ and is not normal: $(1\,3)(1\,2)(1\,3) = (2\,3)$. Its core is $\lbrace e \rbrace$. The smallest prime dividing $6$ is $2$, not $3$.
 
-  *Where the argument fails.* In the proof of tool 3, $\gcd(|G|, p!)$ divides $p$ only because no prime smaller than $p$ divides $|G|$. Here $\gcd(6, 3!) = 6$, so $|G/K|$ may be $6$ and $K$ may be trivial.
+  *Where the argument fails*
+
+  In [[grp.sylow.normal-subgroup-toolkit.proof-assemble]], in the argument for the third source, index the smallest prime, $\gcd(|G|, p!)$ divides $p$ only because no prime smaller than $p$ divides $|G|$. Here $\gcd(6, 3!) = 6$, so, with $K$ the core of the subgroup, $|G/K|$ may be $6$ and $K$ may be trivial.
 source:
   path: lessons/groups/sylow/07-forcing-a-normal-sylow.md
   first: 327
   last: 335
 refutes: grp.sylow.false-index-a-prime-not-smallest
-references: []
+references:
+- grp.sylow.normal-subgroup-toolkit.proof-assemble
+title: A subgroup of index 3 in the symmetric group on three letters
+gist: A transposition's subgroup has prime index and trivial core in a group whose order is also divisible
+  by a smaller prime.
+parts:
+- id: object
+  title: The subgroup
+- id: failure
+  title: Where the argument fails
+  reason: The greatest common divisor of 6 and 3! is 6, not 3.
+relations:
+- relation: same-idea-as
+  target: grp.actions.false-prime-index-is-normal.witness
+  reason: The same subgroup refutes the same claim there, where the two proofs of the theorem are run
+    on it.
+- relation: illuminates
+  target: grp.sylow.normal-subgroup-toolkit.proof-assemble
+  reason: 'It marks the line of that proof where the smallest prime is used: the greatest common divisor
+    of the order with p!.'

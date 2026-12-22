@@ -1,0 +1,78 @@
+id: ring.euclid.algorithm.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Read the remainder equations in both directions
+gist: Backward substitution proves common divisibility, and forward subtraction proves greatestness.
+body: |-
+  *The idea*
+
+  A remainder replaces the older entry of a pair without changing its common divisors. Forward, each common divisor divides the difference used to form the remainder. Backward, the discarded entry is a sum made from the new pair. When the second entry reaches zero the common divisors are simply the divisors of the first.
+
+  *The argument*
+
+  *Step 1.* There is a run and every run reaches a first zero remainder $f_{s+1}$. Start with $f_0=a,f_1=b\ne0$. The division property of [[ring.euclid.norm]] supplies the next row whenever the divisor is nonzero. If no remainder vanished, the natural numbers
+  $$\delta(f_1)>\delta(f_2)>\delta(f_3)>\cdots$$
+  would decrease forever. After $j$ decreases the value would be at most $\delta(f_1)-j$, impossible for $j>\delta(f_1)$. Stop at the first zero. For $a=0$ the choice $q_1=0$ already gives $f_2=0$.
+
+  *Step 2.* The last nonzero term $f_s$ divides $a$ and $b$. It divides itself and $f_{s+1}=0$. If it divides $f_k$ and $f_{k+1}$ then it divides their combination
+  $$f_{k-1}=q_kf_k+f_{k+1}.$$
+  Moving back to $f_0,f_1$ proves common divisibility, also when the first row is the last.
+
+  *Step 3.* Every common divisor divides $f_s$, making it a gcd. Let $h\mid a$ and $h\mid b$. Whenever $h$ divides $f_{k-1},f_k$, subtracting the quotient multiple gives
+  $$h\mid f_{k-1}-q_kf_k=f_{k+1}.$$
+  Moving forward therefore gives $h\mid f_s$. Together with common divisibility this proves the gcd assertion. $\blacksquare$
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Choose each division and obtain the strictly decreasing natural number values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: stop
+  title: Exclude an infinite descent
+  output: There is a run and every run reaches a first zero remainder $f_{s+1}$.
+- id: back
+  title: Recover the earlier entries
+  output: The last nonzero term $f_s$ divides $a$ and $b$.
+  after:
+  - stop
+- id: forward
+  title: Carry an arbitrary common divisor
+  output: Every common divisor divides $f_s$, making it a gcd.
+  after:
+  - stop
+  - back
+hypotheses:
+- hypothesis: $b\ne0$.
+  used_in:
+  - stop
+- hypothesis: The norm supplies divisions and takes natural number values.
+  used_in:
+  - stop
+- hypothesis: The calculations take place in a commutative ring.
+  used_in:
+  - back
+  - forward
+- hypothesis: The norm is monotone under nonzero multiplication.
+  used_in: []
+  note: The strict decrease for nonzero remainders is part of the division property itself.
+lean:
+  path: lean/Arche/Lessons/Rings/EuclideanSteps.lean
+  declaration: Arche.Rings.EuclideanSteps.algorithm
+  scope: Choice supplies a complete sequence from the division property. termination bounds the number of decreases,
+    and last uses descending and ascending induction to prove both divisor assertions.
+proves: ring.euclid.algorithm
+techniques:
+- atom: tech.find-an-invariant-of-the-moves
+  span:
+  - back
+  - forward
+  citation: Preserve the common divisors when passing between adjacent pairs of entries.

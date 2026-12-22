@@ -1,0 +1,45 @@
+id: grp.products.retraction-onto-subgroup
+kind: definition
+cluster: products
+status: draft
+title: Retraction onto a subgroup
+gist: Names a homomorphism from a group onto one of its subgroups that leaves every element of the subgroup where it is.
+body: |-
+  Let $N$ be a subgroup of a group $G$, normal or not. A *retraction* of $G$ onto $N$ is a homomorphism $r : G \to N$ with $r(n) = n$ for every $n \in N$.
+
+  In terms of the inclusion $\iota : N \to G$, the condition is $r \circ \iota = \mathrm{id}_N$. A retraction is surjective, since each $n \in N$ is $r(n)$.
+
+  The definition does not ask $N$ to be normal, and whether $N$ is normal changes what a retraction gives. For $N \trianglelefteq G$, a retraction onto $N$ exists exactly when $N$ is a direct factor of $G$ ([[grp.products.retraction-gives-direct-factor]]); the same conclusion for a subgroup that is not normal is the false statement [[grp.products.false-retraction-without-normality]].
+source:
+  path: lessons/groups/products/09-complements-and-splitting.md
+  first: 162
+  last: 170
+references:
+- grp.products.false-retraction-without-normality
+- grp.products.retraction-gives-direct-factor
+requires:
+- atom: grp.homs.homomorphism
+  capability: read
+  reason: A retraction is a homomorphism from $G$ to the subgroup $N$.
+relations:
+- relation: illuminates
+  target: grp.products.retraction-gives-direct-factor
+  reason: That theorem is stated with the word defined here; for N normal in G it says a retraction of G
+    onto N exists exactly when N is a direct factor of G.
+- relation: contrasts-with
+  target: grp.products.false-retraction-without-normality
+  reason: The definition allows a subgroup that is not normal, and that false statement is the theorem on
+    direct factors read for such a subgroup.
+- relation: same-idea-as
+  target: cat.cancel.retraction
+  reason: That atom calls a left inverse r of an arrow s a retraction of s. A retraction of G onto N is a
+    retraction, in the category of groups, of the inclusion of N in G.
+- relation: illuminates
+  target: grp.extensions.retraction-gives-direct-product
+  reason: Condition (a) there, a homomorphism r from G to N with r ∘ i the identity of N, gives the retraction
+    i ∘ r of G onto the subgroup i(N); when i is the inclusion of a subgroup the two notions are the same.
+- relation: contrasts-with
+  target: grp.products.section-of-quotient-map
+  reason: A homomorphic section is a homomorphism into G that the projection G → G/N undoes; a retraction is
+    a homomorphism out of G that undoes the inclusion of N. The first gives a complement of N, the second,
+    for N normal, a normal complement ([[grp.products.retraction-gives-direct-factor]]).

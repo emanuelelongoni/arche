@@ -1,0 +1,29 @@
+id: dev.grp.homs.kernel.which-subgroups.check-01
+development: dev.grp.homs.kernel.which-subgroups
+about:
+  atom: grp.homs.homomorphism
+capability: recognise
+form: choice
+question: |-
+  Which of these maps are homomorphisms? Select all that are. The groups $\mathbb{Z}/10$ are taken under addition, $\mathbb{R}^\times$ is the group of non-zero real numbers under multiplication, and in $S_3$ products are composed from right to left, so $(1\,2)(1\,3) = (1\,3\,2)$.
+choice:
+  multiple: true
+  options:
+  - '$\mathbb{Z}/10 \to \mathbb{Z}/10$, $x \mapsto 4x$'
+  - '$\mathbb{Z}/10 \to \mathbb{Z}/10$, $x \mapsto x + 1$'
+  - '$S_3 \to S_3$, $\sigma \mapsto \sigma^{-1}$'
+  - '$\mathbb{R}^\times \to \mathbb{R}^\times$, $x \mapsto x^2$'
+  answer: [0, 3]
+explanation: |-
+  The first map is a homomorphism, since $4(x + y) = 4x + 4y$ in $\mathbb{Z}/10$. So is the last, since $(xy)^2 = x^2 y^2$ for real numbers, whose multiplication is commutative.
+
+  The second is not: it sends $0 + 0 = 0$ to $1$, while the sum of the values of $0$ and $0$ is $1 + 1 = 2$. Rule 1 says the same more quickly, since a homomorphism sends the identity $0$ to the identity $0$ and this map sends it to $1$.
+
+  The third is not. With $\sigma = (1\,2)$ and $\tau = (1\,3)$ we have $\sigma\tau = (1\,3\,2)$, whose inverse is $(1\,2\,3)$. But $\sigma^{-1}\tau^{-1} = (1\,2)(1\,3) = (1\,3\,2)$, which is a different element. Note that this map does send $e$ to $e$, inverses to inverses and powers to powers, so the three rules of the theorem are consequences of the product rule and not a test for it.
+lean:
+  path: lean/Arche/Developments/HomsKernelWhichSubgroups/Check01.lean
+  declaration: Arche.Developments.HomsKernelWhichSubgroups.Check01.certificate
+  scope: "Proves the product rule for multiplication by 4 modulo 10 and squaring real units. Refutes translation by 1 at (0,0) and inversion in S₃ on two transpositions. Also proves inversion preserves every integer power."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

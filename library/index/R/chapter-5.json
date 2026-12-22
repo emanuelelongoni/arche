@@ -89,14 +89,19 @@
         119
       ],
       "about": "Irreducible factorisation of a nonzero nonunit, essential uniqueness, and spreading units with product 1 over the factors",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.decomposition",
+        "ring.factors.redistribute",
         "ring.content.unique"
       ],
-      "gap": "The definition of uniqueness is there; the description of all factorisations through units is missing.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.factors.redistribute.proof"
+        ]
+      },
+      "note": "Use right unit multipliers yᵢ = xᵢuᵢ instead of left multipliers, by commutativity. Prove the reverse change as well."
     },
     {
       "ticket": 455,
@@ -107,14 +112,33 @@
         120
       ],
       "about": "Collecting associates into powers, base irreducibles, zero exponents, and uniqueness in that form",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Collecting associates into powers, base irreducibles, zero exponents, and uniqueness in that form",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.base",
+        "ring.factors.collect",
+        "ring.factors.false-padding",
+        "ring.factors.false-padding.witness",
+        "ring.factors.signed-powers"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "With zero exponents allowed, as the text decides, the equivalence stated is false: 2 = 2¹ = 2¹·3⁰ have different numbers of base irreducibles. Positive exponents are needed for the uniqueness statement. The list of the factorisations of 120 is also incomplete, since the unit factor −1 gives four more, such as −(−2)³·3·5."
+        "fault": "false",
+        "where": "claim",
+        "note": "Positive exponents are necessary for the base-size comparison. With zeros, 2 = 2¹ = 2¹·3⁰. The signed list for 120 omits all four expressions with outside unit −1. A unit itself has an empty power expression, not a nonempty irreducible product.",
+        "corrected": [
+          "ring.factors.base",
+          "ring.factors.collect",
+          "ring.factors.false-padding",
+          "ring.factors.false-padding.witness",
+          "ring.factors.signed-powers"
+        ]
       },
-      "record": "R.p119-122.factorisations"
+      "record": "R.p119-122.factorisations",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.factors.collect.proof"
+        ]
+      }
     },
     {
       "ticket": 455,
@@ -125,14 +149,19 @@
         120
       ],
       "about": "Factorisation domain and unique factorisation domain",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.decomposition",
         "ring.content.unique"
       ],
-      "gap": "The weaker notion, existence without uniqueness, has no atom.",
       "print": {
-        "fault": "reported",
-        "note": "Uniqueness is required of every element; 0 and units have no irreducible factorisation. It should say every nonzero nonunit."
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "Both existence and uniqueness apply to nonzero nonunits only. Every element would include zero and units.",
+        "corrected": [
+          "ring.factors.decomposition",
+          "ring.content.unique"
+        ]
       }
     },
     {
@@ -144,15 +173,23 @@
         120
       ],
       "about": "Two nonzero elements have factorisations over a common set of base irreducibles",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Two nonzero elements have factorisations over a common set of base irreducibles",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.common-base"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "In the last display of the proof the unit u is dropped from a, and b carries u where it should carry v. In the replacement step the power should be of the irreducible with index j."
+        "fault": "misprint",
+        "where": "proof",
+        "note": "For qᵢ = uᵢⱼpⱼ, the printed substitution has pᵢ where pⱼ is needed. The exponent fᵢ is correct. The final products retain u for a and the adjusted v for b. The print omits u and writes u instead of v. The argument also permits a prescribed first base, including unused positions.",
+        "corrected": [
+          "ring.factors.common-base"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.common-base.proof"
+        ]
       }
     },
     {
@@ -164,9 +201,17 @@
         121
       ],
       "about": "The integers with √−5 have factorisations, but not uniquely",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The integers with √−5 have factorisations, but not uniquely"
+      "status": "exact",
+      "atoms": [
+        "ring.factors.quadratic-descent"
+      ],
+      "note": "Write t for the square root of −5. The norm calculation is included and the four irreducible factors are cited from the earlier quadratic example.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.factors.quadratic-descent.proof"
+        ]
+      }
     },
     {
       "ticket": 455,
@@ -177,12 +222,17 @@
         121
       ],
       "about": "Where irreducible means prime, an irreducible factorisation is essentially unique",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Where irreducible means prime, an irreducible factorisation is essentially unique",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.matching"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.factors.matching.proof"
+        ]
+      },
+      "note": "Keep the unit u explicitly between residual products after matching associates. State both local uniqueness and the UFD conclusion under the additional factorisation hypothesis."
     },
     {
       "ticket": 455,
@@ -193,14 +243,18 @@
         122
       ],
       "about": "Divisibility is comparison of exponents",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.factors.exponent-order",
         "grp.order.eg-divisors-as-exponent-vectors"
       ],
-      "gap": "For divisors of a positive integer.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "different",
+        "atoms": [
+          "ring.factors.exponent-order.proof"
+        ]
+      },
+      "note": "The page cancels the common power of xₖ to contradict excess. Here pᵢ replaces xᵢ and the equation b = ac gives fᵢ = eᵢ + gᵢ by addition of multiplicities. Include units. The exercise solution also gives the cancellation method."
     },
     {
       "ticket": 455,
@@ -211,13 +265,26 @@
         122
       ],
       "about": "The gcd takes the smaller exponents",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.factors.exponent-gcd",
         "grp.order.eg-divisors-as-exponent-vectors"
       ],
-      "gap": "For positive integers, through the order on exponent vectors, not stated as a formula.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.exponent-gcd.proof"
+        ]
+      },
+      "note": "Write z for the common divisor and hᵢ for its exponents. Align any extra classes by zero padding. Include units.",
+      "print": {
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "The exponent and its position both carry the letter k. Use hᵢ ≤ min(eᵢ,fᵢ) for the exponent of the ith prime in a common divisor. The conclusion about all pairs still needs units and zero entries. A unit gives gcd 1 and gcd(a,0) can be taken to be a.",
+        "corrected": [
+          "ring.factors.exponent-gcd.proof",
+          "ring.factors.gcd-existence.proof"
+        ]
       }
     },
     {
@@ -229,14 +296,18 @@
         122
       ],
       "about": "The lcm takes the larger exponents",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.factors.exponent-lcm",
         "grp.order.eg-divisors-as-exponent-vectors"
       ],
-      "gap": "As for the gcd.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.factors.exponent-lcm.proof"
+        ]
+      },
+      "note": "Complete the omitted argument for the maximum product. Include units and the zero common multiple."
     },
     {
       "ticket": 455,
@@ -247,14 +318,42 @@
         122
       ],
       "about": "Unique factorisation gives a GCD domain, which gives irreducible equals prime",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.content.ufd"
+        "ring.factors.gcd-existence",
+        "ring.content.ufd",
+        "ring.gcd.primality"
       ],
-      "gap": "Only the composite implication, quoted from the book.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.gcd-existence.proof",
+          "ring.gcd.primality.proof",
+          "ring.content.ufd.proof"
+        ]
       }
+    },
+    {
+      "ticket": 475,
+      "id": "R.n5.gcd-without-factorisations",
+      "kind": "remark",
+      "pdf": [
+        122,
+        122
+      ],
+      "about": "A gcd domain, and hence an IPD, need not have factorisations",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.rational-gcd",
+        "ring.factors.rational-gcd.proof"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.factors.rational-gcd.proof"
+        ]
+      },
+      "note": "The remark following (5.5) gives no example there. A polynomial combination survives the introduction of new rational exponents."
     },
     {
       "ticket": 455,
@@ -265,13 +364,21 @@
         122
       ],
       "about": "Unique factorisation, factorisation with gcds, and factorisation with irreducible equal to prime are equivalent",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.content.ufd"
+        "ring.factors.factor-criteria",
+        "ring.factors.gcd-existence",
+        "ring.factors.matching",
+        "ring.content.ufd",
+        "ring.factors.decomposition",
+        "ring.content.unique",
+        "ring.gcd.primality"
       ],
-      "gap": "One implication, quoted without proof.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.factor-criteria.proof"
+        ]
       }
     },
     {
@@ -283,20 +390,17 @@
         123
       ],
       "about": "Ascending chains of ideals stop in a principal ideal domain",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
+        "ring.factors.pid-chain",
+        "ring.factors.pid-chain.proof",
         "ring.chains.reverse",
-        "ring.chains.reverse.proof",
-        "ring.chains.capture",
-        "ring.chains.integer-acc"
+        "ring.chains.reverse.proof"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.chains.reverse",
-          "ring.chains.reverse.proof",
-          "ring.chains.capture",
-          "ring.chains.integer-acc"
+          "ring.factors.pid-chain.proof"
         ]
       }
     },
@@ -309,11 +413,24 @@
         123
       ],
       "about": "No infinite sequence in which each element properly divides the one before",
-      "status": "missing",
-      "atoms": [],
-      "gap": "No infinite sequence in which each element properly divides the one before",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.proper-divisors",
+        "ring.factors.proper-divisors.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.proper-divisors.proof"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "claim",
+        "note": "The proof has principle for principal. In the claim the word next is ambiguous between display order and index order. In index order each term divides its predecessor. The eventual association conclusion allows repetitions.",
+        "corrected": [
+          "ring.factors.proper-divisors"
+        ]
       }
     },
     {
@@ -325,11 +442,16 @@
         123
       ],
       "about": "Every principal ideal domain is a unique factorisation domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Every principal ideal domain is a unique factorisation domain",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.pid-unique",
+        "ring.factors.pid-unique.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.pid-unique.proof"
+        ]
       }
     },
     {
@@ -341,11 +463,18 @@
         123
       ],
       "about": "Polynomials and power series in one variable over a field have unique factorisation",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.field-series",
         "ring.content.inheritance"
       ],
-      "gap": "The polynomial case follows from a quoted theorem; power series are missing."
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.factors.field-series"
+        ],
+        "note": "Pass from principal ideals to unique factorisation. The example also shows why the ideals in both rings are principal."
+      }
     },
     {
       "ticket": 456,
@@ -356,9 +485,13 @@
         123
       ],
       "about": "Summary of implications from principal ideal domains onward",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Summary of implications from principal ideal domains onward"
+      "status": "exact",
+      "atoms": [
+        "ring.factors.pid-unique",
+        "ring.factors.pid-unique.proof",
+        "ring.factors.factor-criteria",
+        "ring.factors.factor-criteria.proof"
+      ]
     },
     {
       "ticket": 459,
@@ -369,9 +502,19 @@
         123
       ],
       "about": "The Gaussian integers have unique factorisation",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The Gaussian integers have unique factorisation"
+      "status": "exact",
+      "atoms": [
+        "ring.quadratic.gaussian-unique",
+        "ring.quadratic.gaussian-unique.proof",
+        "ring.quadratic.gaussian-principal"
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.quadratic.gaussian-unique.proof"
+        ],
+        "note": "The Gaussian case is announced. Apply the principal ideal domain implication after the Gaussian division argument."
+      }
     },
     {
       "ticket": 457,
@@ -382,15 +525,27 @@
         124
       ],
       "about": "Division with remainder for integers as the model",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.euclid.integer-division",
+        "ring.euclid.integer-division.proof",
         "ring.residues.division",
         "ring.euclid.false-any-norm.witness"
       ],
-      "gap": "Our atom divides natural numbers; for integers the division is used as a step.",
       "print": {
-        "fault": "reported",
-        "note": "The condition 0 ≤ r &lt; a needs a > 0; for other a it should be a ≠ 0 and r &lt; |a|, as on PDF 127."
+        "fault": "edge-case",
+        "note": "Keep b=qa+r. Require a≠0 and use 0≤r<|a| instead of r<a, impossible for a≤0.",
+        "corrected": [
+          "ring.euclid.integer-division"
+        ],
+        "where": "claim"
+      },
+      "proof": {
+        "atoms": [
+          "ring.euclid.integer-division.proof"
+        ],
+        "note": "First divide |b| by A=|a| over the naturals. For b<0 and positive remainder v use quotient −u−1 and remainder A−v. Reverse the quotient sign if a<0 and compare the absolute difference for uniqueness.",
+        "compare": "not-printed"
       }
     },
     {
@@ -405,11 +560,18 @@
       "status": "exact",
       "atoms": [
         "ring.euclid.norm",
-        "ring.euclid.false-any-norm"
+        "ring.euclid.false-any-norm",
+        "ring.euclid.false-any-norm.witness"
       ],
       "print": {
-        "fault": "reported",
-        "note": "Taken literally, a Euclidean pair is a Euclidean domain with any Euclidean norm, not necessarily one that allows division. The constant norm on the integers shows that this is not what is meant; division must hold for the norm of the pair."
+        "fault": "incomplete",
+        "note": "Keep δ(a)≤δ(ab) on nonzero factors, b=qa+r with a≠0 and r=0 or δ(r)<δ(a). Require that same δ to supply division. The existential condition on R alone would allow constant 1 on ℤ.",
+        "corrected": [
+          "ring.euclid.norm",
+          "ring.euclid.false-any-norm",
+          "ring.euclid.false-any-norm.witness"
+        ],
+        "where": "claim"
       }
     },
     {
@@ -421,9 +583,27 @@
         124
       ],
       "about": "Positive multiples and shifts of a Euclidean norm are again Euclidean norms",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Positive multiples and shifts of a Euclidean norm are again Euclidean norms"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.scales",
+        "ring.euclid.scales.proof",
+        "ring.euclid.compose"
+      ],
+      "proof": {
+        "atoms": [
+          "ring.euclid.scales.proof"
+        ],
+        "note": "Use k for positive m. The maps a↦kδ(a) and a↦δ(a)+k replace δₘ and δ+m. Evaluating shifts at 1 gives infinitely many distinct functions.",
+        "compare": "not-printed"
+      },
+      "print": {
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "Scaling alone need not give infinitely many distinct functions. A field permits the constant zero norm by exact division, and all its positive multiples agree. The shifts are distinct at 1.",
+        "corrected": [
+          "ring.euclid.scales.proof"
+        ]
+      }
     },
     {
       "ticket": 457,
@@ -434,12 +614,17 @@
         124
       ],
       "about": "Multiplicative Euclidean norms",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Multiplicative Euclidean norms",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.multiplicative"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The rule is required for all a and b, although the norm of 0 is not defined. It should be for nonzero elements."
+        "fault": "edge-case",
+        "note": "Keep δ(ab)=δ(a)δ(b), restricting both inputs to nonzero elements since δ(0) is undefined.",
+        "corrected": [
+          "ring.euclid.multiplicative"
+        ],
+        "where": "claim"
       }
     },
     {
@@ -451,11 +636,18 @@
         124
       ],
       "about": "The integers with the absolute value",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.euclid.false-any-norm.witness"
+        "ring.euclid.absolute",
+        "ring.euclid.absolute.proof"
       ],
-      "gap": "Multiplicativity is not mentioned."
+      "proof": {
+        "atoms": [
+          "ring.euclid.absolute.proof"
+        ],
+        "note": "Write δ(a) for δa. Verify both tests and multiplicativity of |a|.",
+        "compare": "not-printed"
+      }
     },
     {
       "ticket": 457,
@@ -466,9 +658,18 @@
         125
       ],
       "about": "Polynomials over a field under the degree, and under 2 to the degree",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Polynomials over a field under the degree, and under 2 to the degree"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.polynomials",
+        "ring.euclid.polynomials.proof"
+      ],
+      "proof": {
+        "atoms": [
+          "ring.euclid.polynomials.proof"
+        ],
+        "note": "Write X for x, a for p(x), d for δ and e for ε. Keep deg a and 2^(deg a). Test X² for failure of multiplicativity and quote field polynomial division.",
+        "compare": "not-printed"
+      }
     },
     {
       "ticket": 457,
@@ -479,9 +680,30 @@
         125
       ],
       "about": "A positive multiplicative function satisfies the inequality for norms, but need not allow division",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A positive multiplicative function satisfies the inequality for norms, but need not allow division"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.positive",
+        "ring.euclid.positive.proof",
+        "ring.euclid.positive-insufficient",
+        "ring.euclid.positive-insufficient.proof"
+      ],
+      "print": {
+        "fault": "misprint",
+        "note": "PDF 125 switches from N to δ and calls the pair a domain. The question is whether (R,N) is a Euclidean pair. Use nonzero factors only.",
+        "corrected": [
+          "ring.euclid.positive",
+          "ring.euclid.positive-insufficient"
+        ],
+        "where": "claim"
+      },
+      "proof": {
+        "atoms": [
+          "ring.euclid.positive.proof",
+          "ring.euclid.positive-insufficient.proof"
+        ],
+        "note": "Write d for N and a for r in positivity. Keep d(ab)=d(a)d(b)≥d(a) for a,b≠0. Add the constant 1 example to show division can fail.",
+        "compare": "same"
+      }
     },
     {
       "ticket": 459,
@@ -492,9 +714,20 @@
         125
       ],
       "about": "The norm of the integers with √−n is positive and multiplicative",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The norm of the integers with √−n is positive and multiplicative"
+      "status": "stronger",
+      "atoms": [
+        "ring.quadratic.norm",
+        "ring.quadratic.norm.proof",
+        "ring.residues.gaussian-norm",
+        "ring.euclid.norm"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.quadratic.norm.proof"
+        ],
+        "note": "Uses u = i√n for √−n. Proves the norm formula and multiplicativity for all positive n, then gives the growth inequality for z,w in place of a,b. The page assumes squarefreeness."
+      }
     },
     {
       "ticket": 459,
@@ -505,11 +738,18 @@
         126
       ],
       "about": "Division fails for this norm when n ≥ 3",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Division fails for this norm when n ≥ 3",
+      "status": "stronger",
+      "atoms": [
+        "ring.quadratic.obstruction",
+        "ring.quadratic.obstruction.proof",
+        "ring.quadratic.division"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.quadratic.obstruction.proof"
+        ],
+        "note": "Uses u for √−n. Keeps divisor 2, dividend 1+u and coefficients x,y of q. The lower bound 1+n works for all n ≥ 3 without squarefreeness."
       }
     },
     {
@@ -521,11 +761,22 @@
         126
       ],
       "about": "Division holds for n = 1 and n = 2 by rounding to the nearest lattice point (Figure 5.1)",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Division holds for n = 1 and n = 2 by rounding to the nearest lattice point (Figure 5.1)",
+      "status": "exact",
+      "atoms": [
+        "ring.quadratic.division",
+        "ring.quadratic.division.proof",
+        "ring.quadratic.lattice",
+        "ring.quadratic.lattice.proof",
+        "ring.quadratic.norm",
+        "ring.quadratic.obstruction"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.quadratic.lattice.proof",
+          "ring.quadratic.division.proof"
+        ],
+        "note": "Uses u for √−n and z=s+tu for b/a. Lower left indices j,k replace x,y. Translate the cell by −j−ku. The point (1+u)/2 becomes its centre and x,y are now rounded coordinates. Same bound (1+n)/4 and scaling by |a|². The result for 1,2 needs no squarefreeness test. The division statement uses x,y for norm coordinates to reserve a,b for divisor and dividend."
       }
     },
     {
@@ -537,15 +788,30 @@
         127
       ],
       "about": "5 divided by 2 with remainders 1 and −1; the usual division for integers is not the definition used here",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.euclid.remainders",
+        "ring.euclid.remainders.proof",
+        "ring.euclid.integer-division",
         "ring.euclid.norm"
       ],
-      "gap": "Our definition says that quotient and remainder need not be determined, without an example.",
       "proof": {
-        "compare": "not-held"
+        "atoms": [
+          "ring.euclid.remainders.proof"
+        ],
+        "note": "Keep 5=2·2+1 and write 3·2+(−1) for 3·2−1. Expand δ(r)<δ(2) as |±1|<|2|.",
+        "compare": "same"
       },
-      "record": "R.p127-130.principal"
+      "record": "R.p127-130.principal",
+      "print": {
+        "fault": "edge-case",
+        "note": "The uniqueness formula b=qa+r, 0≤r<|a| still requires a≠0. This stronger convention supplies admissible divisions but is not required by the pair definition.",
+        "corrected": [
+          "ring.euclid.remainders",
+          "ring.euclid.integer-division"
+        ],
+        "where": "claim"
+      }
     },
     {
       "ticket": 457,
@@ -556,9 +822,12 @@
         127
       ],
       "about": "Survey of other definitions of a Euclidean norm, quoting Agargün and Fletcher",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Survey of other definitions of a Euclidean norm, quoting Agargün and Fletcher"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.conventions",
+        "ring.euclid.repair",
+        "ring.euclid.hahn"
+      ]
     },
     {
       "ticket": 457,
@@ -569,12 +838,25 @@
         127
       ],
       "about": "Claim that real-valued norms give no further Euclidean domains",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Claim that real-valued norms give no further Euclidean domains",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.real-pair",
+        "ring.euclid.false-real",
+        "ring.euclid.false-real.witness",
+        "ring.euclid.hahn",
+        "ring.euclid.hahn.proof",
+        "ring.euclid.discretise",
+        "ring.euclid.discretise.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False as stated; see R.x5.16. The order on the power series ring in all t^(1/2^k) over a field is a real-valued norm with division on a domain that is not a principal ideal domain."
+        "fault": "false",
+        "note": "Allowing real values admits an order with no natural-valued replacement. Use Hahn series with rational exponents. Finitely many values below each bound restore the implication.",
+        "corrected": [
+          "ring.euclid.false-real.witness",
+          "ring.euclid.hahn",
+          "ring.euclid.discretise"
+        ],
+        "where": "claim"
       }
     },
     {
@@ -586,11 +868,17 @@
         127
       ],
       "about": "Composition with a strictly increasing function preserves and reflects Euclidean pairs",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Composition with a strictly increasing function preserves and reflects Euclidean pairs",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.compose",
+        "ring.euclid.compose.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "atoms": [
+          "ring.euclid.compose.proof"
+        ],
+        "note": "Keep f, δ and f∘δ. PDF 127 defers the proof to R.x5.14, whose printed answer gives the same order argument.",
+        "compare": "not-printed"
       }
     },
     {
@@ -608,15 +896,20 @@
         "ring.euclid.generator.proof"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The proof starts with a nonzero ideal. The zero ideal needs separate treatment because its only element has no norm."
+        "fault": "incomplete",
+        "note": "The proof starts with a nonzero ideal. The zero ideal needs separate treatment because its only element has no norm.",
+        "corrected": [
+          "ring.euclid.generator",
+          "ring.euclid.generator.proof"
+        ],
+        "where": "proof"
       },
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.euclid.generator",
           "ring.euclid.generator.proof"
-        ]
+        ],
+        "note": "Separate the zero ideal. For any least nonzero member a of a nonzero ideal, use s=qa+r and exclude a smaller nonzero remainder as in print."
       }
     },
     {
@@ -628,13 +921,20 @@
         128
       ],
       "about": "Summary chain ending with factorisation domain implies GCD domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Summary chain ending with factorisation domain implies GCD domain",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.false-factorisation-gcd",
+        "ring.euclid.false-factorisation-gcd.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The last implication is false. The integers with √−5 are a factorisation domain (Example 5.2) and the pair 21, 3(1+2√−5) has no gcd (Example 4.29). Unique factorisation implies both properties, and a factorisation domain is a GCD domain exactly when it has unique factorisation."
-      }
+        "fault": "false",
+        "note": "The last implication is false. The integers with √−5 are a factorisation domain (Example 5.2) and the pair 21, 3(1+2√−5) has no gcd (Example 4.29). Unique factorisation implies both properties, and a factorisation domain is a GCD domain exactly when it has unique factorisation.",
+        "corrected": [
+          "ring.euclid.false-factorisation-gcd",
+          "ring.euclid.false-factorisation-gcd.witness"
+        ]
+      },
+      "note": "Use the same quadratic domain and the pair from the incompatible factorizations of 21. Norm descent gives existence, while the norm of a gcd would have to be 63."
     },
     {
       "ticket": 458,
@@ -645,11 +945,17 @@
         128
       ],
       "about": "Associates have the same norm",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Associates have the same norm",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.associates",
+        "ring.euclid.associates.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.associates.proof"
+        ],
+        "note": "Write b=au and a=bv for the two divisibilities rather than choosing an inverse unit explicitly."
       }
     },
     {
@@ -661,11 +967,17 @@
         128
       ],
       "about": "A proper divisor has strictly smaller norm",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A proper divisor has strictly smaller norm",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.proper",
+        "ring.euclid.proper.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.proper.proof"
+        ],
+        "note": "Write b=ax and r=a(1−qx). If r were zero we would have reverse divisibility immediately."
       }
     },
     {
@@ -677,11 +989,17 @@
         128
       ],
       "about": "The elements of least norm are the units",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The elements of least norm are the units",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.units",
+        "ring.euclid.units.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.units.proof"
+        ],
+        "note": "Use u for a unit and b for the comparison element. Use the identity to exclude every nonunit from the minimum."
       }
     },
     {
@@ -693,13 +1011,21 @@
         128
       ],
       "about": "The Gaussian integers are a principal ideal domain",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.euclid.generator"
+        "ring.quadratic.gaussian-principal",
+        "ring.quadratic.gaussian-principal.proof",
+        "ring.euclid.generator",
+        "ring.euclid.generator.proof",
+        "ring.quadratic.division",
+        "ring.residues.gaussian-norm"
       ],
-      "gap": "The general theorem is there; the Gaussian norm is not.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.quadratic.gaussian-principal.proof"
+        ],
+        "note": "Specialises n=1, retaining a,b and a²+b². Uses the least-norm ideal generator and names the zero ideal separately."
       }
     },
     {
@@ -711,19 +1037,23 @@
         129
       ],
       "about": "The Euclidean algorithm computes a gcd in a Euclidean domain",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.euclid.algorithm",
+        "ring.euclid.algorithm.proof",
+        "ring.euclid.coefficients",
+        "ring.euclid.coefficients.proof",
         "grp.linear.sl2-over-the-integers.proof-euclidean-algorithm-on-a-column",
         "grp.linear.eg-euclid-on-a-matrix-of-sl2-z"
       ],
-      "gap": "Only as a device for integer matrices.",
-      "print": {
-        "fault": "reported",
-        "note": "Stated for nonzero nonunits only. This restriction is unnecessary; it works whenever the second element is nonzero."
-      },
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.algorithm.proof"
+        ],
+        "note": "Keep the remainder numbering f₀=a and f₁=b. Row k has quotient qₖ and remainder fₖ₊₁. Allow the first row to be the last."
+      },
+      "note": "Stated for nonzero nonunits only. This restriction is unnecessary; it works whenever the second element is nonzero."
     },
     {
       "ticket": 460,
@@ -734,9 +1064,10 @@
         129
       ],
       "about": "The set of units with 0, and universal side divisors",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The set of units with 0, and universal side divisors"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side"
+      ]
     },
     {
       "ticket": 460,
@@ -747,15 +1078,35 @@
         129
       ],
       "about": "Universal side divisors are irreducible, and associates of them are again such",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Universal side divisors are irreducible, and associates of them are again such",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-irreducible",
+        "ring.euclid.side-irreducible.proof",
+        "ring.euclid.side-associates",
+        "ring.euclid.side-associates.proof",
+        "ring.euclid.side-zero-divisors",
+        "ring.euclid.side-zero-divisors.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The definition is for commutative rings, but irreducibility needs a domain. In the integers modulo 6 the element 2 is a universal side divisor and 2 = 2·4 is a product of two nonunits."
+        "fault": "false",
+        "note": "The definition is for commutative rings, but irreducibility needs a domain. In the integers modulo 6 the element 2 is a universal side divisor and 2 = 2·4 is a product of two nonunits.",
+        "where": "claim",
+        "corrected": [
+          "ring.euclid.side-irreducible",
+          "ring.euclid.side-irreducible.proof",
+          "ring.euclid.side-associates",
+          "ring.euclid.side-associates.proof",
+          "ring.euclid.side-zero-divisors",
+          "ring.euclid.side-zero-divisors.witness"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.side-irreducible.proof",
+          "ring.euclid.side-associates.proof",
+          "ring.euclid.side-zero-divisors.witness"
+        ]
       }
     },
     {
@@ -767,9 +1118,26 @@
         130
       ],
       "about": "The universal side divisors of the integers are ±2 and ±3",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The universal side divisors of the integers are ±2 and ±3"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-integers",
+        "ring.euclid.side-integers.proof"
+      ],
+      "print": {
+        "fault": "incomplete",
+        "where": "proof",
+        "note": "The calculation treats 3 alone and quantifies over an unused a. It leaves 2, the signs and the exclusion of all other integers to check.",
+        "corrected": [
+          "ring.euclid.side-integers.proof"
+        ]
+      },
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.side-integers.proof"
+        ],
+        "note": "Use the remainders 0 and ±1 modulo 3. The classification also checks ±2, changes of sign and the obstruction for absolute value at least 4."
+      }
     },
     {
       "ticket": 460,
@@ -780,9 +1148,18 @@
         130
       ],
       "about": "The universal side divisors of the polynomials over a field are those of degree 1",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The universal side divisors of the polynomials over a field are those of degree 1"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-linear",
+        "ring.euclid.side-linear.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.side-linear.proof"
+        ],
+        "note": "Divide X to force degree one, then divide an arbitrary polynomial by a linear divisor."
+      }
     },
     {
       "ticket": 460,
@@ -793,11 +1170,16 @@
         130
       ],
       "about": "Fields have no universal side divisors",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Fields have no universal side divisors",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-field",
+        "ring.euclid.side-field.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.side-field.proof"
+        ]
       }
     },
     {
@@ -808,13 +1190,19 @@
         130,
         130
       ],
-      "about": "Nonzero nonunits of least norm are universal side divisors",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Nonzero nonunits of least norm are universal side divisors",
+      "about": "Least-norm nonzero nonunits are universal side divisors and exist in every Euclidean pair outside the field case",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-minimum",
+        "ring.euclid.side-minimum.proof"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.side-minimum.proof"
+        ]
+      },
+      "note": "Includes the existence argument in the paragraph immediately before the theorem."
     },
     {
       "ticket": 460,
@@ -825,15 +1213,25 @@
         130
       ],
       "about": "A universal side divisor need not have least norm",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A universal side divisor need not have least norm",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-converse",
+        "ring.euclid.side-converse.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "This third part is printed with the label 2), as is the part before it."
+        "fault": "misprint",
+        "note": "This third part is printed with the label 2), as is the part before it.",
+        "where": "claim",
+        "corrected": [
+          "ring.euclid.side-converse",
+          "ring.euclid.side-converse.witness"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.side-converse.witness"
+        ]
       }
     },
     {
@@ -845,9 +1243,19 @@
         131
       ],
       "about": "Remainders are unique exactly when quotients are",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Remainders are unique exactly when quotients are"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.unique-division",
+        "ring.euclid.matching",
+        "ring.euclid.matching.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.matching.proof"
+        ],
+        "note": "Compare two divisions of the same element by the same nonzero divisor."
+      }
     },
     {
       "ticket": 460,
@@ -858,11 +1266,16 @@
         131
       ],
       "about": "Uniqueness holds exactly when the norm of a sum is at most the larger norm",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Uniqueness holds exactly when the norm of a sum is at most the larger norm",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.sum-bound",
+        "ring.euclid.sum-bound.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.sum-bound.proof"
+        ]
       }
     },
     {
@@ -874,11 +1287,16 @@
         131
       ],
       "about": "Uniqueness makes the units together with 0 a field",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Uniqueness makes the units together with 0 a field",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.unit-field",
+        "ring.euclid.unit-field.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.unit-field.proof"
+        ]
       }
     },
     {
@@ -890,15 +1308,28 @@
         132
       ],
       "about": "Uniqueness holds for fields and for polynomials over a field with an increasing function of the degree",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Uniqueness holds for fields and for polynomials over a field with an increasing function of the degree",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.field-division",
+        "ring.euclid.field-division.proof",
+        "ring.euclid.degree-division",
+        "ring.euclid.degree-division.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "In the argument before the theorem the first quotient in the difference has lost its index; it should be q₁ − q₂ up to sign."
+        "fault": "misprint",
+        "note": "In the argument before the theorem the first quotient in the difference has lost its index; it should be q₁ − q₂ up to sign.",
+        "where": "proof",
+        "corrected": [
+          "ring.euclid.degree-division.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.field-division.proof",
+          "ring.euclid.degree-division.proof"
+        ],
+        "note": "In a field both remainders vanish, hence the quotients agree. For polynomials write t−q for the difference of the indexed quotients and r−s for the corresponding remainder difference."
       }
     },
     {
@@ -910,12 +1341,21 @@
         132
       ],
       "about": "A universal side divisor is an independent variable over the field of units with 0",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A universal side divisor is an independent variable over the field of units with 0",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.side-independent",
+        "ring.euclid.side-independent.proof",
+        "x.ring.euclid.rename",
+        "x.ring.euclid.rename.solution"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "different",
+        "atoms": [
+          "ring.euclid.side-independent.proof"
+        ],
+        "note": "Retain descent on degree, but deduce invertibility of z by the explicit inverse −q(z)c⁻¹ from the nonzero constant term c, in place of comparing δ(z) with δ(r₀)."
+      },
+      "note": "Evaluation is injective and has image U₀[z]. The isomorphism onto this image is worked out in R.x5.5."
     },
     {
       "ticket": 460,
@@ -926,15 +1366,31 @@
         134
       ],
       "about": "Classification of the Euclidean pairs with unique quotients and remainders",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Classification of the Euclidean pairs with unique quotients and remainders",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.classification",
+        "ring.euclid.classification.proof",
+        "ring.euclid.side-expansion",
+        "ring.euclid.side-expansion.proof",
+        "ring.euclid.side-degree",
+        "ring.euclid.side-degree.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Misprints in the proof: in the second division step r₀ should be r₁, and at the end of the induction the norm of x^m should be that of z^m. The induction also uses the norm of the lower part, which may be 0 and then has no norm; that case is immediate."
+        "fault": "incomplete",
+        "note": "Misprints in the proof: in the second division step r₀ should be r₁, and at the end of the induction the norm of x^m should be that of z^m. The induction also uses the norm of the lower part, which may be 0 and then has no norm; that case is immediate. Repeated division writes δ(q₀) and δ(q₁) without first excluding a zero quotient. Stop with the constant remainder whenever a quotient vanishes.",
+        "where": "proof",
+        "corrected": [
+          "ring.euclid.side-expansion.proof",
+          "ring.euclid.side-degree.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.classification.proof",
+          "ring.euclid.side-expansion.proof",
+          "ring.euclid.side-degree.proof"
+        ]
       }
     },
     {
@@ -946,15 +1402,20 @@
         135
       ],
       "about": "The implications between the classes of domains and the examples showing that they cannot be reversed",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.euclid.domain-chain",
+        "ring.euclid.domain-chain.proof",
         "ring.content.inheritance",
         "ring.euclid.generator",
         "ring.content.ufd"
       ],
-      "gap": "Single implications are there; the diagram and the separating examples are missing.",
       "proof": {
-        "compare": "not-held"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.euclid.domain-chain.proof"
+        ],
+        "note": "Retain ED, PID, UFD, FD, GCD, IPD and ID, writing the implications as class inclusions and conjunctions as intersections. Name the rational power and quadratic examples explicitly. The page recalls earlier results. The proof assembles the implications and tests the ideal generated by 2 and X."
       }
     },
     {
@@ -966,15 +1427,30 @@
         135
       ],
       "about": "The integers with (1+√−19)/2 adjoined are not a Euclidean domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The integers with (1+√−19)/2 adjoined are not a Euclidean domain",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.nineteen-obstruction",
+        "ring.euclid.nineteen-obstruction.proof",
+        "ring.euclid.nineteen",
+        "ring.euclid.nineteen.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The theorem is true but the proof has a gap. It takes the elements of least value for the quadratic norm and applies Theorem 5.21, which concerns elements of least value for a given Euclidean norm. An arbitrary Euclidean norm need not have its least nonunits at ±2, so only the quadratic norm is excluded. Repair: any universal side divisor divides one of 1, 2, 3 and one of θ−1, θ, θ+1; the first makes it ±2 or ±3, the second has norms 5, 5, 7, so there is none. The elements θ − r are also wrongly called Gaussian integers."
+        "fault": "incomplete",
+        "note": "The theorem is true but the proof has a gap. It takes the elements of least value for the quadratic norm and applies Theorem 5.21, which concerns elements of least value for a given Euclidean norm. An arbitrary Euclidean norm need not have its least nonunits at ±2, so only the quadratic norm is excluded. Repair: any universal side divisor divides one of 1, 2, 3 and one of θ−1, θ, θ+1; the first makes it ±2 or ±3, the second has norms 5, 5, 7, so there is none. The elements θ − r are also wrongly called Gaussian integers.",
+        "where": "proof",
+        "corrected": [
+          "ring.euclid.nineteen-obstruction",
+          "ring.euclid.nineteen-obstruction.proof",
+          "ring.euclid.nineteen",
+          "ring.euclid.nineteen.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "different",
+        "atoms": [
+          "ring.euclid.nineteen-obstruction.proof"
+        ],
+        "note": "Keep θ and write β=i√19. Use N for the printed quadratic norm. Replace the unsupported inference from the least nonunits of N by testing both 2 and θ against any proposed universal side divisor. The norm calculation and irreducibility are separate."
       }
     },
     {
@@ -986,9 +1462,11 @@
         135
       ],
       "about": "Almost Euclidean domains: a positive function for which some combination of a and b is smaller than a unless a divides b",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Almost Euclidean domains: a positive function for which some combination of a and b is smaller than a unless a divides b"
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.almost"
+      ],
+      "note": "Keep δ, a,b,x,y. Use a standard divisibility exception instead of a separate disjunction and specify 0 in the naturals."
     },
     {
       "ticket": 461,
@@ -999,11 +1477,17 @@
         136
       ],
       "about": "Principal ideal domains are exactly the almost Euclidean domains",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Principal ideal domains are exactly the almost Euclidean domains",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.almost-iff-principal",
+        "ring.euclid.almost-iff-principal.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.almost-iff-principal.proof"
+        ],
+        "note": "Keep δ and n, writing n(a) for the factor count. Include the zero ideal at once, and use c=ax+by in place of ax+by=c. The minimum argument also works for fields."
       }
     },
     {
@@ -1015,15 +1499,26 @@
         140
       ],
       "about": "The integers with (1+√−19)/2 adjoined form a principal ideal domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The integers with (1+√−19)/2 adjoined form a principal ideal domain",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.nineteen-principal",
+        "ring.euclid.nineteen-principal.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Three slips in the proof. In the case of denominators 2, 3, 4 the value is (kr/w)², not (r/w)²; for k = 1/2 the printed bound r²/w² &lt; 1 does not follow from r &lt; 2w. For w = 3 only the case where neither u nor v is divisible by 3 is treated; if exactly one is, the sum of squares is 1 modulo 3. And arbitrary half-integer coordinates do not all lie in the ring, so x and y must be chosen with care, as the integer choice made later does."
+        "fault": "incomplete",
+        "note": "For w = 2 the coefficient v′ must multiply β, giving u′ + v′β + (1 + β)/2. In the case of denominators 2, 3, 4 the value is (kr/w)², not (r/w)²; for k = 1/2 the printed bound r²/w² &lt; 1 fails when u = v = 1 and w = 4, since 20 leaves remainder 4 modulo 8, giving r²/w² = 1 and (kr/w)² = 1/4. For w = 3 only the case where neither u nor v is divisible by 3 is treated; if exactly one is, the sum of squares is 1 modulo 3. And arbitrary half-integer coordinates do not all lie in the ring, so x and y must be chosen with care, as the integer choice made later does.",
+        "where": "proof",
+        "corrected": [
+          "ring.euclid.nineteen-principal",
+          "ring.euclid.nineteen-principal.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.nineteen-principal.proof"
+        ],
+        "note": "Use N for δ and β=i√19. Write b times the conjugate of a as c+dθ, replacing the two rational denominators by 2N(a) before cancellation. Replace x₁,x₂,y₁,y₂ by −q,ℓ,j,i₀ after choosing the Bézout coefficients. Use 2|r|≤w. Write M=u²+19v² and square kr/w, including the case of one coordinate divisible by 3. Lean clears denominators and uses the reciprocal of k."
       }
     },
     {
@@ -1035,9 +1530,12 @@
         140
       ],
       "about": "Units of norm 1, and the role of the Gaussian integers for Pythagorean triples and sums of squares",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Units of norm 1, and the role of the Gaussian integers for Pythagorean triples and sums of squares"
+      "status": "exact",
+      "atoms": [
+        "ring.gauss.language",
+        "ring.residues.gaussian-norm",
+        "ring.residues.gaussian-units"
+      ]
     },
     {
       "ticket": 462,
@@ -1053,16 +1551,18 @@
         "grp.foundations.wilson-primality-criterion",
         "grp.foundations.wilson-theorem",
         "grp.foundations.wilson-theorem.proof-pair-residues-with-inverses",
-        "grp.foundations.wilson-primality-criterion.proof-proper-divisor"
+        "grp.foundations.wilson-primality-criterion.proof-proper-divisor",
+        "grp.foundations.product-of-all-elements",
+        "grp.foundations.product-of-all-elements.proof-pair-with-inverse-then-pair-by-translation"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "grp.foundations.wilson-primality-criterion",
-          "grp.foundations.wilson-theorem",
           "grp.foundations.wilson-theorem.proof-pair-residues-with-inverses",
-          "grp.foundations.wilson-primality-criterion.proof-proper-divisor"
-        ]
+          "grp.foundations.wilson-primality-criterion.proof-proper-divisor",
+          "grp.foundations.product-of-all-elements.proof-pair-with-inverse-then-pair-by-translation"
+        ],
+        "note": "Pair each residue with its inverse. For a self-inverse residue use p ∣ (x−1)(x+1) where the page bounds the roots of a quadratic. The two signs coincide modulo 2."
       }
     },
     {
@@ -1074,15 +1574,30 @@
         141
       ],
       "about": "A prime integer is a Gaussian prime exactly when it is not a sum of two squares",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A prime integer is a Gaussian prime exactly when it is not a sum of two squares",
+      "status": "exact",
+      "atoms": [
+        "ring.gauss.split",
+        "ring.gauss.split.proof",
+        "ring.gauss.signed-test",
+        "ring.gauss.signed-test.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The text before it says that an integer that is not prime is not a Gaussian prime. With prime integers positive, −3 is an exception. The statement holds up to sign."
+        "fault": "false",
+        "note": "The theorem is right. The text before it says that an integer that is not prime is not a Gaussian prime. With prime integers positive, −3 is an exception. The statement holds up to sign.",
+        "where": "claim",
+        "corrected": [
+          "ring.gauss.split",
+          "ring.gauss.split.proof",
+          "ring.gauss.signed-test",
+          "ring.gauss.signed-test.witness"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gauss.split.proof",
+          "ring.gauss.signed-test.witness"
+        ]
       }
     },
     {
@@ -1094,14 +1609,24 @@
         142
       ],
       "about": "An odd prime is a sum of two squares exactly when it is 1 modulo 4",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.gauss.fermat",
+        "ring.gauss.fermat.proof",
+        "ring.gauss.half-factorial",
+        "ring.gauss.half-factorial.proof",
+        "ring.gauss.root-product",
+        "ring.gauss.root-product.proof",
         "x.grp.foundations.mixed-sheet.19",
         "x.grp.foundations.mixed-sheet.19.solution"
       ],
-      "gap": "We have the square root of −1 modulo p from Wilson’s theorem; the step to two squares is missing.",
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.gauss.fermat.proof",
+          "ring.gauss.half-factorial.proof",
+          "ring.gauss.root-product.proof"
+        ]
       }
     },
     {
@@ -1113,11 +1638,16 @@
         142
       ],
       "about": "A prime integer is a Gaussian prime exactly when it is 3 modulo 4",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A prime integer is a Gaussian prime exactly when it is 3 modulo 4",
+      "status": "exact",
+      "atoms": [
+        "ring.gauss.integer",
+        "ring.gauss.integer.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gauss.integer.proof"
+        ]
       }
     },
     {
@@ -1129,15 +1659,28 @@
         143
       ],
       "about": "Gaussian primes on the axes",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Gaussian primes on the axes",
+      "status": "exact",
+      "atoms": [
+        "ring.gauss.axes",
+        "ring.gauss.axes.proof",
+        "ring.gauss.unit-prime",
+        "ring.gauss.unit-prime.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The prime p must be positive: −5 is 3 modulo 4 and is not a Gaussian prime. The signs are already listed separately in the statement."
+        "fault": "incomplete",
+        "note": "The prime p must be positive: −5 is 3 modulo 4 and is not a Gaussian prime. The signs are already listed separately in the statement.",
+        "where": "claim",
+        "corrected": [
+          "ring.gauss.axes",
+          "ring.gauss.axes.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gauss.axes.proof",
+          "ring.gauss.unit-prime.proof"
+        ]
       }
     },
     {
@@ -1149,11 +1692,19 @@
         143
       ],
       "about": "Off the axes, Gaussian prime exactly when the norm is prime",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Off the axes, Gaussian prime exactly when the norm is prime",
+      "status": "exact",
+      "atoms": [
+        "ring.gauss.off-axis",
+        "ring.gauss.off-axis.proof",
+        "ring.gauss.prime-norm",
+        "ring.gauss.prime-norm.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.gauss.off-axis.proof",
+          "ring.gauss.prime-norm.proof"
+        ]
       }
     },
     {
@@ -1165,20 +1716,31 @@
         143
       ],
       "about": "Run the algorithm on 816 and 2260",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Run the algorithm on 816 and 2260",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.small-table",
+        "x.ring.euclid.small-table.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The table is right and gives 4, but the last line names the pair 816, 2220, whose gcd is 12. It should say 2260."
+        "fault": "misprint",
+        "note": "The table is right and gives 4, but the last line names the pair 816, 2220, whose gcd is 12. It should say 2260.",
+        "corrected": [
+          "x.ring.euclid.small-table",
+          "x.ring.euclid.small-table.solution"
+        ],
+        "where": "answer"
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           143,
           144
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.euclid.small-table.solution"
+        ],
+        "note": "Retain the larger number as the first dividend. Write 60=15·4+0 and add the two coefficient columns."
       }
     },
     {
@@ -1190,16 +1752,22 @@
         144
       ],
       "about": "Run the algorithm on 20800 and 57760857",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Run the algorithm on 20800 and 57760857",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.large-table",
+        "x.ring.euclid.large-table.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           143,
           144
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.euclid.large-table.solution"
+        ],
+        "note": "Retain all quotients and write the last row as 3=3·1+0."
       }
     },
     {
@@ -1211,23 +1779,40 @@
         144
       ],
       "about": "Prove the exponent theorem; the answer adds that an element has finitely many divisors up to associates",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "x.ring.factors.exponents",
+        "x.ring.factors.exponents.solution",
+        "ring.factors.exponent-order",
+        "ring.factors.exponent-gcd",
+        "ring.factors.exponent-lcm",
+        "ring.factors.finite-divisors",
         "grp.order.eg-divisors-as-exponent-vectors"
       ],
-      "gap": "For positive integers.",
       "print": {
-        "fault": "reported",
-        "note": "The answer follows parts 1a, 1b, 1c and 2, which the printed Theorem 5.4 does not have. Its part 2, finitely many divisors up to associates, is proved only here. The first display also uses the base elements without the unit factors."
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The answer uses labels 1a–1c and 2 absent from the theorem. Include its finite-divisor conclusion for nonzero elements. The residual x already contains the unit of b, and coprimality concerns the base factor aₖ, here pᵢ. Partial products are taken up to associates. Use fᵢ for the second exponent and cancel while both exponents are positive.",
+        "corrected": [
+          "x.ring.factors.exponents",
+          "ring.factors.exponent-order",
+          "ring.factors.exponent-gcd",
+          "ring.factors.exponent-lcm",
+          "ring.factors.finite-divisors"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           144,
           144
         ],
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "x.ring.factors.exponents.solution"
+        ]
+      },
+      "note": "The exponent tests allow all nonzero inputs, including units with all exponents zero."
     },
     {
       "ticket": 458,
@@ -1238,20 +1823,36 @@
         144
       ],
       "about": "The algorithm also yields coefficients expressing the gcd",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The algorithm also yields coefficients expressing the gcd",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.coefficients",
+        "x.ring.euclid.coefficients.solution",
+        "ring.euclid.coefficients",
+        "ring.euclid.coefficients.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The reference should be to (5.17), not (4.17). In the last line of the answer the new coefficients are a\\_(k−1) − q\\_k·a\\_k and b\\_(k−1) − q\\_k·b\\_k; the print has the remainder f\\_k in place of a\\_k and b\\_k."
+        "fault": "misprint",
+        "note": "The reference should be to (5.17), not (4.17). In the last line of the answer the new coefficients are a\\_(k−1) − q\\_k·a\\_k and b\\_(k−1) − q\\_k·b\\_k; the print has the remainder f\\_k in place of a\\_k and b\\_k.",
+        "corrected": [
+          "x.ring.euclid.coefficients",
+          "x.ring.euclid.coefficients.solution",
+          "ring.euclid.coefficients",
+          "ring.euclid.coefficients.proof"
+        ],
+        "where": "answer"
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           144,
           144
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.euclid.coefficients.solution",
+          "ring.euclid.coefficients.proof"
+        ],
+        "note": "Use uⱼ,vⱼ for the coefficients of a,b. The right remainder index is k+1 and the multipliers are qₖuₖ and qₖvₖ."
       }
     },
     {
@@ -1263,16 +1864,25 @@
         144
       ],
       "about": "Are the real polynomials in two variables a Euclidean domain?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Are the real polynomials in two variables a Euclidean domain?",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.coordinate-ideal",
+        "x.ring.euclid.coordinate-ideal.solution",
+        "ring.euclid.coordinate-ideal",
+        "ring.euclid.coordinate-ideal.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           144,
           144
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.euclid.coordinate-ideal.solution",
+          "ring.euclid.coordinate-ideal.proof"
+        ],
+        "note": "Use X,Y for the variables and p for a generator. Spell out both partial degree equations and evaluation at the origin."
       }
     },
     {
@@ -1284,20 +1894,32 @@
         145
       ],
       "about": "The expressions in the universal side divisor form a ring isomorphic to the polynomial ring",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The expressions in the universal side divisor form a ring isomorphic to the polynomial ring",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.rename",
+        "x.ring.euclid.rename.solution",
+        "ring.euclid.side-independent",
+        "ring.euclid.side-independent.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The exercise refers to Theorem 5.24; it belongs to Theorem 5.27."
+        "fault": "misprint",
+        "note": "The exercise refers to Theorem 5.24; it belongs to Theorem 5.27.",
+        "where": "claim",
+        "corrected": [
+          "x.ring.euclid.rename",
+          "x.ring.euclid.rename.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           145,
           145
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.euclid.rename.solution"
+        ]
       }
     },
     {
@@ -1309,20 +1931,29 @@
         145
       ],
       "about": "Repeated factoring in a unique factorisation domain stops",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Repeated factoring in a unique factorisation domain stops",
+      "status": "exact",
+      "atoms": [
+        "x.ring.factors.splitting",
+        "x.ring.factors.splitting.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer carries no number."
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The answer has no number. Start at a nonzero nonunit, since 0 = 0·2 could be repeated forever in the integers and units cannot split into two nonunits. Use a for the initial element and k for the number of splits. Compare k + 1 current factors with n irreducibles.",
+        "corrected": [
+          "x.ring.factors.splitting"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           145,
           145
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.factors.splitting.solution"
+        ]
       }
     },
     {
@@ -1334,20 +1965,35 @@
         145
       ],
       "about": "Ascending chain condition on principal ideals in a unique factorisation domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Ascending chain condition on principal ideals in a unique factorisation domain",
+      "status": "exact",
+      "atoms": [
+        "x.ring.factors.principal-chain",
+        "x.ring.factors.principal-chain.solution",
+        "ring.factors.principal-chain",
+        "ring.factors.principal-chain.proof",
+        "ring.factors.false-maximal",
+        "ring.factors.false-maximal.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer calls the ideal of an irreducible element maximal. In a unique factorisation domain it is maximal only among principal ideals: (x) is strictly inside (2, x) in the integer polynomials. That is enough for the claim. The answer also factors every generator, so a chain beginning with the zero ideal needs a word."
+        "fault": "false",
+        "note": "The answer calls the ideal of an irreducible element maximal. In a unique factorisation domain it is maximal only among principal ideals: (x) is strictly inside (2, x) in the integer polynomials. That is enough for the claim. The answer also factors every generator, so a chain beginning with the zero ideal needs a word.",
+        "where": "answer",
+        "corrected": [
+          "ring.factors.principal-chain.proof"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           145,
           145
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.factors.principal-chain.solution",
+          "ring.factors.principal-chain.proof"
+        ],
+        "note": "Both arguments count irreducible factors. The page descends to a unit or irreducible and appeals to maximality. Choosing a nonzero generator with the fewest factors rules out any further strict increase directly."
       }
     },
     {
@@ -1359,16 +2005,21 @@
         145
       ],
       "about": "Factor 30 into Gaussian primes",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Factor 30 into Gaussian primes",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gauss.thirty",
+        "x.ring.gauss.thirty.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           145,
           145
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gauss.thirty.solution"
+        ]
       }
     },
     {
@@ -1380,20 +2031,33 @@
         146
       ],
       "about": "A quotient of a polynomial ring in infinitely many variables that is not a factorisation domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A quotient of a polynomial ring in infinitely many variables that is not a factorisation domain",
+      "status": "exact",
+      "atoms": [
+        "x.ring.factors.square-tower",
+        "x.ring.factors.square-tower.solution",
+        "ring.factors.square-tower",
+        "ring.factors.square-tower.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer shows only that x₁ can be split again and again. This does not exclude another, irreducible factorisation, and it is not checked that the quotient is a domain or that the factors are nonunits. Every divisor of x₁ is a constant times a fractional power of x₁, hence a unit or a product of two nonunits, which settles the matter."
+        "fault": "incomplete",
+        "note": "The answer shows only that x₁ can be split again and again. This does not exclude another, irreducible factorisation, and it is not checked that the quotient is a domain or that the factors are nonunits. Every divisor of x₁ is a constant times a fractional power of x₁, hence a unit or a product of two nonunits, which settles the matter.",
+        "where": "answer",
+        "corrected": [
+          "ring.factors.square-tower.proof"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           146,
           146
         ],
-        "compare": "pending"
+        "compare": "different",
+        "atoms": [
+          "x.ring.factors.square-tower.solution",
+          "ring.factors.square-tower.proof"
+        ],
+        "note": "Repeated splitting alone leaves open a different irreducible factorisation. The solution classifies all divisors of the first variable to rule out that possibility."
       }
     },
     {
@@ -1405,20 +2069,32 @@
         146
       ],
       "about": "A Gaussian prime divides exactly one prime integer",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A Gaussian prime divides exactly one prime integer",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gauss.below",
+        "x.ring.gauss.below.solution",
+        "ring.gauss.one-prime",
+        "ring.gauss.one-prime.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer introduces the element as a+bi and then uses x and y for its coordinates."
+        "fault": "misprint",
+        "note": "The answer introduces the element as a+bi and then uses x and y for its coordinates.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.gauss.below",
+          "x.ring.gauss.below.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           146,
           146
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gauss.below.solution"
+        ]
       }
     },
     {
@@ -1430,20 +2106,32 @@
         146
       ],
       "about": "Gaussian primes associate to their conjugates",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Gaussian primes associate to their conjugates",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gauss.reflection",
+        "x.ring.gauss.reflection.solution",
+        "ring.gauss.conjugate",
+        "ring.gauss.conjugate.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer prints x²(1±i); comparing α with ±i times its conjugate gives α = x(1±i). The final list ±(1±i) is right, since the norm 2x² is prime only for x = ±1."
+        "fault": "misprint",
+        "note": "The answer prints x²(1±i); comparing α with ±i times its conjugate gives α = x(1±i). The final list ±(1±i) is right, since the norm 2x² is prime only for x = ±1.",
+        "where": "answer",
+        "corrected": [
+          "x.ring.gauss.reflection",
+          "x.ring.gauss.reflection.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           146,
           146
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gauss.reflection.solution"
+        ]
       }
     },
     {
@@ -1455,16 +2143,23 @@
         146
       ],
       "about": "A prime integer is a Gaussian prime or the norm of one",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A prime integer is a Gaussian prime or the norm of one",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.gauss.either",
+        "x.ring.gauss.either.solution",
+        "ring.gauss.alternative",
+        "ring.gauss.alternative.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           146,
           146
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gauss.either.solution"
+        ]
       }
     },
     {
@@ -1476,20 +2171,39 @@
         147
       ],
       "about": "A prime p is a Gaussian prime exactly when x² + 1 is irreducible modulo p, through a chain of quotient rings",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.gauss.reduction",
+        "x.ring.gauss.reduction.solution",
+        "ring.gauss.quotients",
+        "ring.gauss.quotients.proof",
+        "ring.gauss.polynomial-test",
+        "ring.gauss.polynomial-test.proof",
         "ring.reduction.quadratic",
+        "ring.reduction.quadratic.proof",
         "ring.forced.image",
         "ring.forced.descent"
       ],
-      "gap": "We have the root test for quadratics and the maps induced on quotients, but not these isomorphisms.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           146,
           147
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.gauss.reduction.solution"
+        ],
+        "note": "For the Gaussian quotient the page transports the ideal through inverse evaluation and takes a second quotient. The solution computes the kernel of the composite. Both routes use coefficient reduction for the other map."
+      },
+      "print": {
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The isomorphisms settle irreducibility. The requested root test still needs the equivalence between reducibility of a quadratic over a field and having a root there.",
+        "corrected": [
+          "x.ring.gauss.reduction.solution",
+          "ring.gauss.polynomial-test.proof"
+        ]
       }
     },
     {
@@ -1501,16 +2215,24 @@
         147
       ],
       "about": "The same result as an exercise, with its proof",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The same result as an exercise, with its proof",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.compose",
+        "x.ring.euclid.compose.solution",
+        "ring.euclid.compose",
+        "ring.euclid.compose.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           147,
           147
         ],
-        "compare": "pending"
+        "compare": "same",
+        "note": "Keep m,n,f,δ,ε=f∘δ,a,b,q,r. Use m>n to exclude f(m)≤f(n), obtaining both order equivalences. The same b=qa+r witnesses either division.",
+        "atoms": [
+          "x.ring.euclid.compose.solution"
+        ]
       }
     },
     {
@@ -1522,20 +2244,33 @@
         148
       ],
       "about": "A Euclidean norm can be shifted so that exactly the units take a prescribed value",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A Euclidean norm can be shifted so that exactly the units take a prescribed value",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.prescribe",
+        "x.ring.euclid.prescribe.solution",
+        "ring.euclid.prescribe",
+        "ring.euclid.prescribe.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer checks the inequality only. Division for the shifted norm also has to be noted; it follows because shifting is strictly increasing."
+        "fault": "incomplete",
+        "note": "The answer checks the product inequality but omits division for ε and the full level-set argument. Restrict δ(a)≥δ(1) to a≠0.",
+        "corrected": [
+          "ring.euclid.prescribe",
+          "ring.euclid.prescribe.proof"
+        ],
+        "where": "answer"
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           147,
           148
         ],
-        "compare": "pending"
+        "compare": "same",
+        "note": "Keep ε(a)=δ(a)−δ(1)+n and ε(ab)≥ε(a) on nonzero inputs. Derive the minimum and unit criterion directly and check strict comparisons on the attained range.",
+        "atoms": [
+          "x.ring.euclid.prescribe.solution"
+        ]
       }
     },
     {
@@ -1547,20 +2282,39 @@
         148
       ],
       "about": "Real-valued and integer-valued norms give the same Euclidean domains",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Real-valued and integer-valued norms give the same Euclidean domains",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.real-pair",
+        "x.ring.euclid.real-pair.solution",
+        "ring.euclid.hahn",
+        "ring.euclid.hahn.proof",
+        "ring.euclid.rounding",
+        "ring.euclid.rounding.proof",
+        "ring.euclid.real-pair",
+        "ring.euclid.discretise",
+        "ring.euclid.false-real"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The claim is false and the answer breaks off in mid-sentence where division should be checked. Rounding up can turn a strict inequality into an equality. Counterexample: the union over k of the power series rings F[[t^(1/2^k)]] with the order of a series as norm. If v(b) ≥ v(a) then a divides b, otherwise b is its own remainder, so division holds; the maximal ideal is not principal, so no integer-valued norm exists. The claim is true if only finitely many values lie below each bound."
+        "fault": "false",
+        "note": "The claim fails. The answer breaks off before division. Rounding up can erase strict order, and the Hahn domain rules out every natural scale. The answer also prints a norm on r instead of R.",
+        "corrected": [
+          "ring.euclid.hahn",
+          "ring.euclid.rounding",
+          "ring.euclid.discretise"
+        ],
+        "where": "claim"
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           148,
           148
         ],
-        "compare": "pending"
+        "compare": "different",
+        "note": "Write V for the example ring R, v for ε and d for δ. The ceiling inequality d(ab)≥d(a) survives, but 1/4 and 1/2 round to 1. Replace the broken implication with a nonprincipal ideal obstruction and a finite-count repair. Normalize arbitrary integer values by subtracting d(1). Subtracting q times the monomial of order 1/2 leaves order 1/4 for every quotient.",
+        "atoms": [
+          "x.ring.euclid.real-pair.solution"
+        ]
       }
     },
     {
@@ -1572,16 +2326,32 @@
         148
       ],
       "about": "A division function without monotonicity can be improved to a Euclidean norm by taking a minimum over multiples",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A division function without monotonicity can be improved to a Euclidean norm by taking a minimum over multiples",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.repair",
+        "x.ring.euclid.repair.solution",
+        "ring.euclid.repair",
+        "ring.euclid.repair.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           148,
           148
         ],
-        "compare": "pending"
+        "compare": "same",
+        "note": "Keep N,δ,s,x,a,b,c,q,r. Write x for xₐ and cb for the candidate y, spelling out nonzero inputs instead of R′. Keep δ(ab)=N(cab)≥δ(a) and b=(qx)a+r with δ(r)≤N(r)<N(xa)=δ(a).",
+        "atoms": [
+          "x.ring.euclid.repair.solution"
+        ]
+      },
+      "print": {
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The minimum exists by well-ordering since x=1 is available. The comparison N(r)<N(xₐa) requires r≠0, forced by a not dividing b.",
+        "corrected": [
+          "ring.euclid.repair.proof"
+        ]
       }
     }
   ],

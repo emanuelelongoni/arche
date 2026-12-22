@@ -3,7 +3,7 @@ kind: definition
 cluster: homomorphisms
 status: draft
 body: |-
-  **Definition (factoring through a quotient; the induced map).** Let $N$ be a normal subgroup of $G$ with projection $\pi : G \to G/N$, and let $f : G \to H$ be a homomorphism. We say that $f$ *factors through* $G/N$ if there is a map $g : G/N \to H$ with $g \circ \pi = f$, that is,
+  Let $N$ be a normal subgroup of $G$ with projection $\pi : G \to G/N$, and let $f : G \to H$ be a homomorphism. We say that $f$ *factors through* $G/N$ if there is a map $g : G/N \to H$ with $g \circ \pi = f$, that is,
 
   $$g(aN) = f(a) \quad \text{for all } a \in G .$$
 
@@ -14,3 +14,17 @@ source:
   last: 171
 references:
 - grp.homs.quotient-universal-property
+title: Factoring through a quotient; the induced map
+gist: Names a map on the quotient that, placed after the projection, gives back a homomorphism defined on the group.
+requires:
+- atom: grp.homs.canonical-projection
+  capability: read
+  reason: The defining condition $g \circ \pi = f$ is written with the projection onto $G/N$.
+- atom: grp.cosets.quotient-group
+  capability: read
+  reason: The induced map is defined on the cosets $aN$ that are the elements of $G/N$.
+relations:
+- relation: illuminates
+  target: grp.homs.quotient-universal-property
+  reason: The definition asks only for a map with $g(aN) = f(a)$; the universal property says when one exists,
+    that it is unique and that it is a homomorphism.

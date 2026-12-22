@@ -1,0 +1,49 @@
+id: ring.maps.generated-subring-least.proof
+kind: proof
+cluster: ring-maps
+status: draft
+title: Why the intersection is least
+gist: Membership in every candidate gives both containment tests.
+body: |-
+  *The idea*
+
+  For a subset $X$ of a ring with identity, write $[X]$ for the intersection of subrings containing $X$. Separate the requirement to contain the generators from the requirement of minimality.
+
+  *The argument*
+
+  *Step 1.* The intersection $[X]$ is a subring containing $X$. Intersections preserve subrings by [[ring.maps.subring-lattice]], and each candidate contains every generator.
+
+  *Step 2.* Every subring containing $X$ contains $[X]$. Such a subring is one of the sets being intersected. Together these two inclusions give the least member. $\blacksquare$
+source:
+  path: library/evidence/ring-subrings.md
+  original: true
+references: []
+requires:
+- atom: ring.maps.generated-subring
+  capability: apply
+  reason: Identify the family of candidates.
+- atom: ring.maps.subring-lattice
+  capability: apply
+  reason: Ensure its intersection belongs to the subring lattice.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: contain
+  title: Retain the generators
+  output: The intersection $[X]$ is a subring containing $X$.
+- id: least
+  title: Compare with any candidate
+  output: Every subring containing $X$ contains $[X]$.
+hypotheses:
+- hypothesis: X is a subset of a ring with identity.
+  used_in:
+  - contain
+  - least
+lean:
+  path: lean/Arche/Lessons/Rings/Subrings.lean
+  declaration: Arche.Subrings.generated
+  scope: Membership in the intersection supplies both generator containment and minimality for arbitrary X.
+proves: ring.maps.generated-subring-least

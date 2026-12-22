@@ -4,8 +4,8 @@ cluster: ring-spectrum
 status: draft
 title: Maximal ideals are prime
 gist: Every maximal ideal in a commutative ring with identity is prime.
-body: Let $R$ be a commutative ring with identity. If $M$ is maximal, meaning proper with no larger proper
-  ideal, then $M$ is prime.
+body: Let $R$ be a commutative ring with identity. If $M$ is maximal [[ring.maximal.definition]], meaning proper
+  with no larger proper ideal, then $M$ is prime [[ring.spec.prime]].
 source:
   path: library/evidence/prime-ideals.md
   original: true
@@ -16,3 +16,6 @@ requires:
 - atom: ring.spec.prime
   capability: read
   reason: Identify the product test forced by maximality.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Specify the proper ideals to which the implication applies.

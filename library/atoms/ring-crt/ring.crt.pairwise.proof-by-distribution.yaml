@@ -1,0 +1,57 @@
+id: ring.crt.pairwise.proof-by-distribution
+kind: proof
+cluster: ring-crt
+status: draft
+title: Collect the ideal terms containing a chosen factor
+gist: Repeated distributivity keeps the common ideal in the sum while the other ideals accumulate into one
+  product.
+body: |-
+  *The idea*
+
+  Fix $I_k$. In the product of the sums $I_j+I_k$ only the choice of $I_j$ at every position can produce a term with no factor $I_k$. We can collect the other terms after each multiplication, so there is no need to list them all.
+
+  *The argument*
+
+  *Step 1.* If $P_k+I_k=R$ for every $k$, the ideals are pairwise coprime. Fix $j\ne k$. Each summand of an element of $P_k$ has a factor from $I_j$, so by absorption and addition $P_k\subseteq I_j$. Consequently
+  $$R=P_k+I_k\subseteq I_j+I_k\subseteq R.$$
+  This proves the pairwise condition for every distinct pair, and there is nothing to check for a singleton family.
+
+  *Step 2.* Pairwise coprimeness implies $P_k+I_k=R$ for each $k$. Begin with the empty product $R$, which is coprime to $I_k$. If the product $P$ already formed satisfies $P+I_k=R$, the next index $j\ne k$ supplies $I_j+I_k=R$. By [[ring.crt.combine]],
+  $$R=(P+I_k)(I_j+I_k)\subseteq PI_j+I_k\subseteq R.$$
+  Thus the next product still works. After all other indices have been used, it is $P_k$, proving the reverse implication. $\blacksquare$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.sums
+  capability: apply
+  reason: Bound the omitted product by every ideal that occurs in it.
+- atom: ring.crt.combine
+  capability: apply
+  reason: Keep coprimeness with the fixed ideal when multiplying in each new factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: recover
+  title: Recover each pair
+  output: If $P_k+I_k=R$ for every $k$, the ideals are pairwise coprime.
+- id: combine
+  title: Accumulate the remaining ideals
+  output: Pairwise coprimeness implies $P_k+I_k=R$ for each $k$.
+hypotheses:
+- hypothesis: The family of ideals is finite.
+  used_in:
+  - recover
+  - combine
+- hypothesis: R is commutative with identity.
+  used_in:
+  - combine
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.byIdeals
+  scope: recover uses Ideal.prod_le_inf for one inclusion. productSum inducts on the other indices with combine.
+proves: ring.crt.pairwise

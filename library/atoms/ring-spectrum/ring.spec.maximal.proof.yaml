@@ -11,11 +11,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The quotient $R/M$ is a field. The maximal ideal criterion for a commutative unital ring $R$ says that $R/M$ is a field exactly when $M$ is maximal. Since $M$ is maximal by hypothesis, every nonzero class has a multiplicative inverse.
+  *Step 1.* The quotient $R/M$ is a field. The maximal ideal criterion [[ring.maximal.field]] for a commutative unital ring $R$ says that $R/M$ is a field exactly when $M$ is maximal. Since $M$ is maximal by hypothesis, every nonzero class has a multiplicative inverse.
 
-  *Step 2.* The ideal $M$ is prime. A field is nonzero. If $uv=0$ in this field with $u\ne0$, its inverse gives
+  *Step 2.* The ideal $M$ is prime. A field [[ring.witt.field]] is nonzero. If $uv=0$ in this field with $u\ne0$, its inverse gives
   $$v=(u^{-1}u)v=u^{-1}(uv)=0.$$
-  So $R/M$ is a domain. By [[ring.spec.quotient-domain]] this makes $M$ prime. $\blacksquare$
+  This is the cancellation argument of [[ring.divisors.field]], so $R/M$ is a domain. By [[ring.spec.quotient-domain]] this makes $M$ prime. $\blacksquare$
 source:
   path: library/evidence/prime-ideals.md
   original: true
@@ -29,6 +29,12 @@ requires:
 - atom: ring.spec.quotient-domain
   capability: apply
   reason: Recover primality from the domain quotient.
+- atom: ring.maximal.field
+  capability: apply
+  reason: Use maximality to obtain a field structure on the quotient.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Pass from the quotient field to the domain needed for the prime ideal test.
 parts:
 - id: idea
   title: The idea
@@ -58,6 +64,3 @@ hypotheses:
 - hypothesis: M is maximal.
   used_in:
   - s1
-annotations:
-  quoted:
-  - Maximal ideal criterion for commutative rings with identity.

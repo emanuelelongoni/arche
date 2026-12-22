@@ -1,0 +1,26 @@
+id: x.ring.ideals.sum-meet
+kind: problem
+cluster: ring-ideals
+status: draft
+title: Adding to an ideal intersection
+gist: Compare a sum involving an intersection with an intersection of two sums.
+body: Let $I,J,K$ be two-sided ideals in a ring $R$ with identity. Prove that $I+(J\cap K)\subseteq (I+J)\cap(I+K)$.
+source:
+  path: library/evidence/ideal-lattice.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.sum
+  capability: read
+  reason: Read the plus signs in this inclusion as sums of ideals.
+- atom: ring.split.ideals
+  capability: read
+  reason: Read the three ideals as additive subgroups of a common ring.
+exercises:
+- atom: ring.ideals.binary-sum
+  capability: select
+- atom: ring.ideals.lattice
+  capability: apply
+cue: unnamed
+difficulty:
+- coordination

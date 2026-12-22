@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* A positive prime number $m$ generates a prime ideal. Since $m>1$, it does not divide $1$. Thus $(m)$ is proper. We quote Euclid’s lemma for integers. A positive integer with exactly $1$ and itself as two distinct positive divisors divides a product of signed integers only if it divides a factor. By [[ring.factors.associates]],
+  *Step 1.* A positive prime number $m$ generates a prime ideal. Since $m>1$, it does not divide $1$. Thus $(m)$ is proper. If $m=xy$ with $x,y>0$, then $x$ divides $m$, so $x=1$ or $x=m$. In the latter case $y=1$. Thus [[ring.divisibility.positive-factors]] gives the product test even for signed integers. By [[ring.factors.associates]],
   $$ab\in(m)\iff m\mid ab\implies m\mid a\text{ or }m\mid b.$$
   Consequently $a$ or $b$ lies in the ideal.
 
@@ -31,6 +31,9 @@ requires:
 - atom: ring.spec.prime
   capability: apply
   reason: Exclude $1$ and apply primality to a positive factorisation.
+- atom: ring.divisibility.positive-factors
+  capability: apply
+  reason: Pass from the positive factorizations of the generator to products of signed integers.
 parts:
 - id: idea
   title: The idea

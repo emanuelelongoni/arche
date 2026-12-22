@@ -378,3 +378,4 @@ import Arche.Lessons.Rings.IntegerDivisibility
 import Arche.Lessons.Rings.PrincipalTests
 import Arche.Lessons.Rings.RationalExponents
 import Arche.Lessons.Rings.Subrings
+import Arche.Lessons.Rings.Characteristic

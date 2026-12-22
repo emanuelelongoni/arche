@@ -307,7 +307,8 @@
       "status": "exact",
       "atoms": [
         "grp.order.cartesian-product"
-      ]
+      ],
+      "note": "The catalogue calls a component function a choice function on the indexed family."
     },
     {
       "ticket": 443,
@@ -498,7 +499,8 @@
       "status": "exact",
       "atoms": [
         "grp.order.transversal"
-      ]
+      ],
+      "note": "The catalogue calls a system of distinct representatives a transversal."
     },
     {
       "ticket": 443,
@@ -529,7 +531,7 @@
         205,
         205
       ],
-      "about": "Row equivalence of real matrices, with reduced row echelon matrices as representatives.",
+      "about": "Elementary row operations and invertible left multiplication yield the same classes of real matrices, each with a unique reduced representative.",
       "status": "stronger",
       "atoms": [
         "lin.pivot.unique",
@@ -541,7 +543,11 @@
         "ring.sets.elimination.proof",
         "ring.sets.row-representatives",
         "ring.sets.row-representatives.proof",
-        "ring.sets.row-example"
+        "ring.sets.row-example",
+        "lin.pivot.rows",
+        "lin.pivot.free",
+        "ring.sets.elementary",
+        "ring.sets.elementary.proof"
       ],
       "proof": {
         "compare": "not-printed",
@@ -549,9 +555,11 @@
           "ring.sets.row-equivalence.proof",
           "ring.sets.elimination.proof",
           "ring.sets.row-representatives.proof",
-          "lin.pivot.unique.proof"
+          "lin.pivot.unique.proof",
+          "lin.pivot.free.proof",
+          "ring.sets.elementary.proof"
         ],
-        "note": "The text uses reduced-form existence and uniqueness without a proof. Here invertible left multiplication is the defining relation."
+        "note": "The text assumes existence, uniqueness and the elementary operation criterion. Elimination gives the reduced form. Applying it to an invertible multiplier proves the criterion by reduction to the identity."
       },
       "note": "All fields and finite shapes, including the real case. The names of the two matrices in the left multiplication formula may be interchanged by inverting the multiplier."
     }

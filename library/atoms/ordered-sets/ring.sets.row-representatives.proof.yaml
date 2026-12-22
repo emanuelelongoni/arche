@@ -7,7 +7,7 @@ gist: Two reduced matrices in one class express each other’s rows as linear co
 body: |-
   *The idea*
 
-  Elimination supplies a candidate. To compare it with a second candidate, there is no need to compare their pivot choices. Instead, use the invertible change between the two outputs in both directions. That gives exactly the two systems of coefficients required by row-space uniqueness.
+  A row combination can shrink the space spanned by the rows, but an invertible change lets us recover all the original rows. The span therefore stays fixed. A reduced matrix is determined by this span, so different choices during elimination cannot give different reduced outputs.
 
   *The argument*
 
@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Any reduced matrix $C$ in that class has the same row space as $B$. From $A\sim C$ and $A\sim B$, symmetry and transitivity of [[ring.sets.row-equivalence]] give both $C\sim B$ and $B\sim C$. Hence $PC=B$ and $QB=C$ for some multipliers $P,Q$. These are exactly the two systems in [[lin.pivot.space]].
 
-  *Step 3.* The reduced representative is unique. Both arrays have the given shape over $K$ and are reduced. With the common row space just proved, [[lin.pivot.unique]] gives $C=B$ entry by entry. $\blacksquare$
+  *Step 3.* The reduced representative is unique. Both arrays have the given shape over $K$ and are reduced. With the common row space just proved, [[lin.pivot.unique]] gives $C=B$ entry by entry. Thus the reduced matrices meet each class exactly once and form a transversal [[grp.order.transversal]]. $\blacksquare$
 requires:
 - atom: ring.sets.elimination
   capability: apply
@@ -29,6 +29,9 @@ requires:
 - atom: lin.pivot.unique
   capability: apply
   reason: Conclude equality from reducedness and the common row space.
+- atom: grp.order.transversal
+  capability: apply
+  reason: Translate existence and uniqueness in each matrix class into the transversal condition.
 source:
   path: library/evidence/representatives.md
   original: true

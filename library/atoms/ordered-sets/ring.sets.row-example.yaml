@@ -2,14 +2,26 @@ id: ring.sets.row-example
 kind: example
 cluster: ordered-sets
 status: draft
-title: Finding a representative with one pivot
-gist: A pair of proportional real rows reduces to a single nonzero row followed by zero.
+title: Clearing above a second pivot
+gist: Two pivots reduce a real three-row matrix to two nonzero rows and a zero row, with the first pivot unchanged.
 body: |-
-  Take the real matrix $A=\begin{pmatrix}0&2&6\\0&1&3\end{pmatrix}$. In [[ring.sets.elimination]] the first column offers no pivot. The second offers two. Swap the rows to use the $1$ and subtract twice the new first row from the second. The calculation is
-  $$\begin{pmatrix}0&2&6\\0&1&3\end{pmatrix}\longrightarrow
-  \begin{pmatrix}0&1&3\\0&2&6\end{pmatrix}\longrightarrow
-  \begin{pmatrix}0&1&3\\0&0&0\end{pmatrix}.$$
-  The last matrix is reduced. Had we used the $2$ instead, dividing the first row by two and subtracting it from the second would have produced the same matrix. Both paths must agree by [[ring.sets.row-representatives]].
+  Take the real matrix
+  $$A=\begin{pmatrix}0&2&4&2\\1&1&3&4\\2&4&10&10\end{pmatrix}.$$
+  The first column offers a pivot $1$ in the second row. Following [[ring.sets.elimination]], swap the first two rows and subtract twice the new first row from the third. The third row becomes
+  $$(2,4,10,10)-2(1,1,3,4)=(0,2,4,2),$$
+  so the intermediate matrix is
+  $$S=\begin{pmatrix}1&1&3&4\\0&2&4&2\\0&2&4&2\end{pmatrix}.$$
+
+  Now divide the second row by $2$ to obtain $v=(0,1,2,1)$. The first entry of $v$ is zero, so we can use it above the new pivot without changing the old pivot. The first and third rows become
+  $$S_1-v=(1,0,1,3),\qquad S_3-2v=(0,0,0,0).$$
+  The result
+  $$R=\begin{pmatrix}1&0&1&3\\0&1&2&1\\0&0&0&0\end{pmatrix}$$
+  is reduced [[lin.pivot.reduced]]. Its first two columns are unit columns with the pivots in increasing order, and the zero row comes last.
+
+  To see the multiplier behind these moves [[ring.sets.elementary]], write the final rows in terms of the original rows. They are $A_2-\frac12 A_1$, $\frac12 A_1$ and $A_3-2A_2-A_1$. Thus [[lin.pivot.product]] gives $R=PA$ with
+  $$P=\begin{pmatrix}-\frac12&1&0\\\frac12&0&0\\-1&-2&1\end{pmatrix},\qquad
+  Q=\begin{pmatrix}0&2&0\\1&1&0\\2&4&1\end{pmatrix}.$$
+  Indeed $PQ=QP=I_3$. Thus $P$ is invertible [[lin.pivot.invertible]], and by [[ring.sets.row-representatives]] every reduction of $A$ to reduced form ends at $R$.
 requires:
 - atom: ring.sets.elimination
   capability: apply
@@ -17,6 +29,18 @@ requires:
 - atom: ring.sets.row-representatives
   capability: apply
   reason: Explain why choosing the other available pivot cannot change the output.
+- atom: lin.pivot.reduced
+  capability: apply
+  reason: Read the two unit columns and final zero row as the reduced pattern.
+- atom: ring.sets.elementary
+  capability: apply
+  reason: Interpret the successive elementary moves as a single invertible change.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Extract the three rows of coefficients from the displayed combinations.
+- atom: lin.pivot.invertible
+  capability: apply
+  reason: Check the proposed multiplier against its two-sided inverse.
 source:
   path: library/evidence/representatives.md
   original: true
@@ -24,4 +48,5 @@ references: []
 lean:
   path: lean/Arche/Lessons/Rings/Representatives.lean
   declaration: Arche.Representatives.twoPivots
-  scope: Compute the row differences and normalisation along the two paths on real triples.
+  scope: Compute the intermediate and final rows over the reals, the multiplier product and both inverse equations.
+    Prove row equivalence, elementary reachability, reducedness and uniqueness in the class.

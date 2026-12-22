@@ -11,11 +11,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The next pivot can be placed strictly to the right of all earlier pivots. Suppose the first $k$ rows have isolated leading ones in increasing columns and the remaining rows vanish through the last such column. Initially $k=0$ and there is no restriction. If the remaining rows are all zero, the matrix already satisfies [[lin.pivot.reduced]]. Otherwise take the leftmost column $j$ having a nonzero entry among them. Swap a row with such an entry into place $p=k+1$. The swap is its own inverse, and leaves the first $k$ rows fixed.
+  *Step 1.* The next pivot can be placed strictly to the right of all earlier pivots. Suppose the first $k$ rows have isolated leading ones in increasing columns and the remaining rows vanish through the last such column. Initially $k=0$ and there is no restriction. If the remaining rows are all zero, the matrix already satisfies [[lin.pivot.reduced]]. Otherwise take the leftmost column $j$ having a nonzero entry among them. Put a row with such an entry in place $p=k+1$, swapping if needed. The swap is left multiplication by the identity with those two rows exchanged [[lin.pivot.product]]. It leaves the first $k$ rows fixed and is its own inverse.
 
-  *Step 2.* An invertible row operation makes column $j$ the unit column at $p$. Call the rows after the swap $S_i$ and put $a=S_{pj}\ne0$. With $c_p=a^{-1}-1$ and $c_i=-S_{ij}/a$ for $i\ne p$, set $$B_i=S_i+c_iS_p.$$ This is left multiplication by the matrix of the row combinations [[lin.pivot.product]]. Now $B_p=a^{-1}S_p$, and $B_{ij}=S_{ij}-(S_{ij}/a)a=0$ for $i\ne p$. The inverse is $S_i=B_i-ac_iB_p$, again a left multiplier. Substituting either rule into the other returns every row, giving invertibility [[lin.pivot.invertible]].
+  *Step 2.* An invertible row operation makes column $j$ the unit column at $p$. Call the rows after the swap $S_i$ and put $a=S_{pj}\ne0$. Divide the pivot row by $a$ and subtract the appropriate multiple of the resulting row from each other row to cancel its entry in column $j$. Express both changes in terms of the original rows. With $c_p=a^{-1}-1$ and $c_i=-S_{ij}/a$ for $i\ne p$, set
+  $$T_i=S_i+c_iS_p.$$
+  This is left multiplication by the matrix of the row combinations [[lin.pivot.product]]. Now $T_p=a^{-1}S_p$, and $T_{ij}=S_{ij}-(S_{ij}/a)a=0$ for $i\ne p$. The inverse is $S_i=T_i-ac_iT_p$, again a left multiplier. Keep $a$ and all $c_i$ fixed. The first rule scales row $p$ by $a^{-1}$ and the second scales it by $a$. Hence in either order their added multiples cancel on every row of any matrix with $m$ rows. Applying the two orders to $I_m$ gives both inverse identities [[lin.pivot.invertible]].
 
-  *Step 3.* One more row is finished, with all earlier pivots unchanged. The row $S_p$ is zero to the left of $j$, so adding multiples of it changes no earlier column. The rows below $p$ now vanish through $j$. This restores the starting conditions with $k+1$ rows. There are only $m$ rows, so the procedure ends in reduced form. If either dimension is zero there was nothing to clear. The successive invertible changes compose by [[ring.sets.row-equivalence]]. $\blacksquare$
+  *Step 3.* The process terminates with all chosen pivots intact. The row $S_p$ is zero to the left of $j$, so adding multiples of it changes no earlier column. The rows below $p$ now vanish through $j$. This restores the starting conditions with $k+1$ rows. There are only $m$ rows, so the procedure ends in reduced form. If either dimension is zero there was nothing to clear. The successive invertible changes compose by [[ring.sets.row-equivalence]]. Thus for the final reduced matrix $B$ we have $A\sim B$. $\blacksquare$
 requires:
 - atom: lin.pivot.reduced
   capability: read
@@ -50,7 +52,7 @@ steps:
   - s1
 - id: s3
   title: Preserve the earlier columns
-  output: One more row is finished, with all earlier pivots unchanged.
+  output: The process terminates with all chosen pivots intact.
   after:
   - s1
   - s2

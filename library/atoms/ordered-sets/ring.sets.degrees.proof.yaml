@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Only zero can represent the class of zero. Every nonzero polynomial has a term of highest exponent [[ring.content.polynomials]], so its degree is a natural number. The value $-\infty$ occurs only at $0\in T$.
 
-  *Step 3.* Every finite degree class has exactly one member in $T$. If $\deg f=n$, the coefficient of $X^n$ in $X^n$ is $1$ and all higher coefficients vanish, so $X^n\sim f$. Any other power $X^m$ in the class would satisfy $m=\deg X^m=n$. This includes $n=0$, where the representative is $1$. Together with the zero class this is precisely the transversal test [[grp.order.transversal]]. $\blacksquare$
+  *Step 3.* Every finite degree class has exactly one member in $T$. The only property of the real field needed here is $1\ne0$. If $\deg f=n$, the coefficient of $X^n$ in $X^n$ is $1$ and all higher coefficients vanish, so $X^n\sim f$. Any other power $X^m$ in the class would satisfy $m=\deg X^m=n$. This includes $n=0$, where the representative is $1$. Together with the zero class this is precisely the transversal test [[grp.order.transversal]]. $\blacksquare$
 requires:
 - atom: grp.order.equivalence-relation
   capability: read
@@ -46,8 +46,6 @@ steps:
 - id: s2
   title: Isolate zero
   output: Only zero can represent the class of zero.
-  after:
-  - s1
 - id: s3
   title: Choose a power
   output: Every finite degree class has exactly one member in $T$.
@@ -57,7 +55,6 @@ steps:
 hypotheses:
 - hypothesis: The polynomials are over the real field.
   used_in:
-  - s2
   - s3
 - hypothesis: The relation compares degrees with the separate value minus infinity at zero.
   used_in:

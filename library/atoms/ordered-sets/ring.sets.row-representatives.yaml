@@ -4,9 +4,9 @@ cluster: ordered-sets
 status: draft
 title: One reduced matrix per row class
 gist: Reduced row echelon matrices form a transversal for invertible left multiplication over any field.
-body: For nonnegative integers $m,n$ and a field $K$, each row-equivalence class [[ring.sets.row-equivalence]] of
-  $m$ by $n$ matrices over $K$ contains exactly one reduced row echelon matrix [[lin.pivot.reduced]]. Thus the reduced
-  matrices are a transversal [[grp.order.transversal]], in particular for real matrices.
+body: For nonnegative integers $m,n$ and a field $K$, each row-equivalence class [[ring.sets.row-equivalence]]
+  of $m$ by $n$ matrices over $K$ contains exactly one reduced row echelon matrix [[lin.pivot.reduced]]. Thus
+  the reduced matrices are a transversal [[grp.order.transversal]], in particular for real matrices.
 requires:
 - atom: ring.sets.row-equivalence
   capability: read
@@ -21,3 +21,8 @@ source:
   path: library/evidence/representatives.md
   original: true
 references: []
+relations:
+- target: x.grp.linear.order-of-gl.19
+  relation: illuminates
+  reason: Supply both existence and uniqueness for the reduced representatives used to count subspaces over
+    a finite field.

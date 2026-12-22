@@ -13,9 +13,11 @@ body: |-
 
   *Step 1.* $A\sim A$. The identity of size $m$ is its own inverse [[lin.pivot.invertible]] and $I_m A=A$.
 
-  *Step 2.* $A\sim B$ implies $B\sim A$. If $B=PA$ with $P$ invertible, then $P^{-1}B=(P^{-1}P)A=A$. The multiplier $P^{-1}$ has inverse $P$.
+  *Step 2.* $A\sim B$ implies $B\sim A$. Matrix multiplication is associative. By [[lin.pivot.product]] the $(i,j)$ entry of either $U(VA)$ or $(UV)A$ is the same finite sum
+  $$\sum_{k,l}U_{ik}V_{kl}A_{lj},$$
+  by distributivity and rearrangement of finite sums. Thus if $B=PA$ with $P$ invertible, $P^{-1}B=(P^{-1}P)A=A$. The multiplier $P^{-1}$ has inverse $P$.
 
-  *Step 3.* $A\sim B$ and $B\sim C$ imply $A\sim C$. If $B=PA$ and $C=QB$, then $C=Q(PA)=(QP)A$. Both $(QP)(P^{-1}Q^{-1})$ and $(P^{-1}Q^{-1})(QP)$ equal $I_m$, so the product is allowed. These are all three laws of [[grp.order.equivalence-relation]]. $\blacksquare$
+  *Step 3.* Row equivalence is an equivalence relation. For transitivity, if $B=PA$ and $C=QB$, associativity gives $C=Q(PA)=(QP)A$. Both $(QP)(P^{-1}Q^{-1})$ and $(P^{-1}Q^{-1})(QP)$ equal $I_m$, so the product is allowed. These are all three laws of [[grp.order.equivalence-relation]]. $\blacksquare$
 requires:
 - atom: lin.pivot.invertible
   capability: read
@@ -23,6 +25,9 @@ requires:
 - atom: grp.order.equivalence-relation
   capability: read
   reason: Identify the three implications as the full equivalence test.
+- atom: lin.pivot.product
+  capability: apply
+  reason: Expand both bracketings of a triple product to justify reversing and composing changes.
 source:
   path: library/evidence/representatives.md
   original: true
@@ -42,7 +47,7 @@ steps:
   output: $A\sim B$ implies $B\sim A$.
 - id: s3
   title: Compose changes
-  output: $A\sim B$ and $B\sim C$ imply $A\sim C$.
+  output: Row equivalence is an equivalence relation.
   after:
   - s1
   - s2

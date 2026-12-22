@@ -1,0 +1,87 @@
+id: ring.divisors.mixed-sides.proof
+kind: proof
+cluster: zero-divisors
+status: draft
+title: Isolate the corner after checking the diagonal
+gist: In the mixed triangular ring the pure corner tests parity. An odd first diagonal entry forces a left zero divisor to have last entry zero, and the right test exchanges the diagonals.
+body: |-
+  *The idea*
+
+  A matrix with only a corner entry has zero diagonal products automatically. It tests parity because the corner sees only residues. If this witness fails, a nonzero integer on each diagonal forces both diagonal entries of any witness to vanish. A zero diagonal entry instead leaves a free variable that can cancel the corner.
+
+  *The argument*
+
+  *Step 1.* $A$ is a left zero divisor exactly when $a$ is even or $b=0$. For $B=[c,v,d]$, [[ring.divisors.mixed]] gives
+  $$AB=[ac,\bar a v+u\bar d,bd].$$
+  If $a$ is even use $E=[0,1,0]$, since $AE=[0,\bar a,0]=0$. Otherwise $\bar a=1$ by [[ring.residues.classes]]. If $b=0$, take $B=[0,u,1]$. Its corner product $u+u$ is zero modulo $2$ and both diagonal products vanish. Both proposed witnesses are nonzero.
+
+  If $a$ is odd and $b\ne0$, then $AB=0$ forces $c=d=0$ because both diagonal entries of $A$ are nonzero integers [[ring.forced.domain]]. The corner now gives $v=0$, leaving no nonzero witness. Since $A$ itself is nonzero, these cases prove the test [[ring.divisors.roman]].
+
+  *Step 2.* $A$ is a right zero divisor exactly when $b$ is even or $a=0$. Writing $B=[c,v,d]$ again, the reverse product is
+  $$BA=[ca,\bar c u+v\bar b,db].$$
+  For even $b$ we have $[0,1,0]A=[0,\bar b,0]=0$. For odd $b$ and $a=0$ take $B=[1,u,0]$, so the corner is $u+u=0$ by [[ring.residues.classes]]. Each witness is nonzero. For odd $b$ and $a\ne0$ the two integer equations force $c=d=0$ by [[ring.forced.domain]], and $\bar b=1$ forces $v=0$. Thus the right test of [[ring.divisors.roman]] holds exactly as claimed.
+
+  *Step 3.* Both tests hold exactly when $ab=0$ or both entries are even. If either integer is zero it is even, so both tests hold. If neither is zero, the tests reduce to the two parity conditions. In the integers $ab=0$ means exactly that at least one entry is zero [[ring.forced.domain]]. This proves the intersection test [[ring.divisors.regular]].
+
+  For example, $A=[2,1,3]$ is a left zero divisor only. The corner witness gives $AE=0$, whereas $EA=E$ since $3$ is odd, and the right test rules out every other witness. For $A=[1,1,0]$ both tests hold. Here $A[0,1,1]=0$ because $1+1=0$ in the corner, and $EA=0$. $\blacksquare$
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.mixed
+  capability: apply
+  reason: Expand the two orders of multiplication in triples.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Use the two possible residues and the equality $u+u=0$.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Exclude nonzero integer factors in a vanishing diagonal product.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Require a nonzero witness and a nonzero candidate in both orders.
+- atom: ring.divisors.regular
+  capability: read
+  reason: Intersect the two predicates while allowing different witnesses.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: left
+  title: Keep the candidate on the left
+  output: $A$ is a left zero divisor exactly when $a$ is even or $b=0$.
+- id: right
+  title: Keep the candidate on the right
+  output: $A$ is a right zero divisor exactly when $b$ is even or $a=0$.
+- id: both
+  title: Intersect the conditions
+  output: Both tests hold exactly when $ab=0$ or both entries are even.
+  after:
+  - left
+  - right
+hypotheses:
+- hypothesis: $A$ is in the mixed triangular ring.
+  used_in:
+  - left
+  - right
+  - both
+- hypothesis: $A\ne0$.
+  used_in:
+  - left
+  - right
+lean:
+  path: lean/Arche/Lessons/Rings/MixedTriangles.lean
+  declaration: Arche.MixedTriangles.classify
+  scope: The left and right lemmas use the indicated nonzero witnesses and force all entries to vanish in the
+    remaining cases. Uses ZMod.intCast_zmod_eq_zero_iff_dvd and integer mul_eq_zero. The examples declaration
+    checks both classifications.
+proves: ring.divisors.mixed-sides
+techniques:
+- atom: tech.work-coordinatewise
+  span:
+  - left
+  - right
+  citation: Force the two integer entries of the witness before reading its residue.

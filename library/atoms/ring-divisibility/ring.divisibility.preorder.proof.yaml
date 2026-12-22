@@ -1,0 +1,53 @@
+id: ring.divisibility.preorder.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Composing two divisibilities
+gist: A chain of two divisibilities gives a single multiplier for its endpoints.
+body: |-
+  *The idea*
+
+  A multiple of $a$ records the effect of multiplying $a$ by some element of the ring. Leaving $a$ unchanged calls for the identity. Performing two such multiplications in succession calls for the product of their multipliers, which stays in the ring.
+
+  *The argument*
+
+  *Step 1.* $a\mid a$ for each $a$. The identity gives $a=a\cdot1$, as required by [[ring.factors.associates]].
+
+  *Step 2.* If $a\mid b$ and $b\mid c$, then $a\mid c$. Write $b=ax$ and $c=by$. Substituting for $b$ and using associativity gives
+  $$c=(ax)y=a(xy).$$
+  Thus $xy$ witnesses divisibility. $\blacksquare$
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Interpret both the identity and the product as divisibility witnesses.
+source:
+  path: library/evidence/exact-quotients.md
+  original: true
+references: []
+proves: ring.divisibility.preorder
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Keep the element fixed
+  output: $a\mid a$ for each $a$.
+- id: s2
+  title: Compose the multipliers
+  output: If $a\mid b$ and $b\mid c$, then $a\mid c$.
+hypotheses:
+- hypothesis: The ring has an identity.
+  used_in:
+  - s1
+- hypothesis: Ring multiplication is associative and closed.
+  used_in:
+  - s2
+- hypothesis: Multiplication is commutative.
+  used_in: []
+  note: Both witnesses work with the same order of the factors throughout.
+lean:
+  path: lean/Arche/Lessons/Rings/ExactQuotients.lean
+  declaration: Arche.ExactQuotients.preorder
+  scope: Proves reflexivity and transitivity using the identity and the product of the two supplied factors.

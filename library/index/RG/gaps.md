@@ -79,7 +79,7 @@ Each row is one small obligation. It closes every unit it names.
 | [Exercise 11.19](chapter-11.md#RG.x11.19) (ch. 11) | answer | [`x.grp.permutations.generators-of-sn.17.solution`](../../atoms/permutations/x.grp.permutations.generators-of-sn.17.solution.yaml) (solution) |
 | [Exercise 12.1](chapter-12.md#RG.x12.1) (ch. 12) | answer | [`grp.actions.orbits-partition.proof-check-equivalence`](../../atoms/actions/grp.actions.orbits-partition.proof-check-equivalence.yaml) (proof) |
 | [Exercise 12.5](chapter-12.md#RG.x12.5) (ch. 12) | answer | [`grp.cosets.poincare.proof-tower-then-inject`](../../atoms/cosets/grp.cosets.poincare.proof-tower-then-inject.yaml) (proof, Lean) |
-| [Result 13.3, 2](chapter-13.md#RG.t13.3.2) (ch. 13) | proof | [`grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy`](../../atoms/sylow/grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy.yaml) (proof) |
+| [Result 13.3, 2](chapter-13.md#RG.t13.3.2) (ch. 13) | proof | [`grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy`](../../atoms/sylow/grp.sylow.normaliser-p-elements.proof-absorb-then-cauchy.yaml) (proof, Lean) |
 | [Argument, order 9](chapter-13.md#RG.n13.order-9) (ch. 13) | proof | [`grp.classification.eg-order-9`](../../atoms/classification/grp.classification.eg-order-9.yaml) (example) |
 | [Exercise 13.3](chapter-13.md#RG.x13.3) (ch. 13) | answer | [`grp.classification.order-12-five-distinct.proof-three-questions`](../../atoms/classification/grp.classification.order-12-five-distinct.proof-three-questions.yaml) (proof) |
 | [Exercise 13.5](chapter-13.md#RG.x13.5) (ch. 13) | answer | [`x.grp.sylow.counting-elements.06.solution`](../../atoms/sylow/x.grp.sylow.counting-elements.06.solution.yaml) (solution) |

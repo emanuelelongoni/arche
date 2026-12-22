@@ -14,6 +14,9 @@ explanation: |-
 
   Steps 1, 2 and 3 concern two coset spaces from the outset. Step 1 cites a different fact, the stabilisers of the points of a coset space. Step 6 cites only Steps 3 and 5.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "The key is a fact about the text of the proof atom (which steps cite grp.actions.transitive-is-coset-action) and has no Lean content. What a certificate of the proof atom must establish is listed for that atom: steps s1 to s6 of grp.actions.coset-actions-isomorphic-iff-conjugate.proof-compare-stabilisers."
+  path: lean/Arche/Developments/ActionsCosetSpacesConjugateSubgroups/Check05.lean
+  declaration: Arche.Developments.ActionsCosetSpacesConjugateSubgroups.Check05.certificate
+  scope: "Proves the reduction of action isomorphism to the two stabiliser quotients and surjectivity onto action classes. Point sets lie in the group's universe. Which steps cite the theorem is a textual judgement outside Lean."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

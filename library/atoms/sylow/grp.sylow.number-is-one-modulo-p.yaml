@@ -3,15 +3,14 @@ kind: statement
 cluster: sylow
 status: draft
 title: The number of Sylow subgroups is 1 modulo p
-gist: One Sylow p-subgroup, conjugating all of them, leaves only itself in place, and that settles their
-  number modulo p.
+gist: However many Sylow p-subgroups a finite group has, their number leaves the remainder 1 on division
+  by p.
 body: |-
   *The statement*
 
-  Let $G$ be a finite group, $p$ a prime, and $n_p$ the number of Sylow $p$-subgroups of $G$.
+  Let $G$ be a finite group, $p$ a prime, and $n_p$ the number of Sylow $p$-subgroups of $G$. Then
 
-  1. Let a Sylow $p$-subgroup $S$ of $G$ act on the set $\operatorname{Syl}_p(G)$ of all Sylow $p$-subgroups by conjugation, $s \cdot R = sRs^{-1}$. The only Sylow $p$-subgroup fixed by every element of $S$ is $S$ itself.
-  2. $n_p \equiv 1 \pmod p$.
+  $$n_p \equiv 1 \pmod p .$$
 
   *What it does not need*
 
@@ -32,10 +31,11 @@ requires:
 - atom: grp.sylow.sylow-subgroup
   capability: read
   reason: The set counted is the set of maximal p-subgroups, and n_p is its size.
-- atom: grp.cosets.conjugate-subgroup
-  capability: read
-  reason: The action in the first statement sends R to sRs^{-1}.
 relations:
+- relation: specialises
+  target: grp.fixed.sylow
+  reason: That statement also names the one Sylow p-subgroup that S fixes under conjugation; this is its
+    congruence alone.
 - relation: specialises
   target: grp.sylow.counting
   reason: It is the second of the three parts of that theorem, and the one that does not use conjugacy.
@@ -49,3 +49,7 @@ relations:
 - relation: contrasts-with
   target: grp.sylow.conjugacy
   reason: The count modulo p holds without this theorem, while the formula for n_p as an index needs it.
+lean:
+  path: lean/Arche/Lessons/Sylow/ConjugateAndCounted.lean
+  declaration: Arche.Lessons.Sylow.ConjugateAndCounted.oneMod
+  scope: "The statement is the second assertion of the declaration, for any finite group and any prime. The first, that each Sylow subgroup fixes only itself among all of them, is proved on the way. Conjugacy is not used."

@@ -9,6 +9,7 @@ def Result : Prop :=
   ∃ _ : (M.map (mk' N)).Normal,
   ∃ φ : G ⧸ N →* G ⧸ M, Function.Surjective φ ∧ φ.ker = M.map (mk' N) ∧
   (∀ a, φ (mk' N a) = mk' M a) ∧
+  (∀ χ : G ⧸ N → G ⧸ M, (∀ a, χ (mk' N a) = mk' M a) → χ = φ) ∧
   ∃ e : G ⧸ M ≃* (G ⧸ N) ⧸ M.map (mk' N),
     (∀ a, e (mk' M a) = mk' _ (mk' N a)) ∧
     (∀ a, e.symm (mk' _ (mk' N a)) = mk' M a) ∧
@@ -22,8 +23,11 @@ private theorem finish (h : N ≤ M) [n : (M.map (mk' N)).Normal]
     (ker : φ.ker = M.map (mk' N)) (rule : ∀ a, φ (mk' N a) = mk' M a)
     (e : G ⧸ M ≃* (G ⧸ N) ⧸ M.map (mk' N))
     (act : ∀ a, e (mk' M a) = mk' _ (mk' N a)) : Result N M := by
-  refine ⟨n,φ,onto,ker,rule,e,act,fun a => e.symm_apply_eq.mpr (act a).symm,
+  refine ⟨n,φ,onto,ker,rule,fun χ hχ => funext fun q => ?_,e,act,fun a => e.symm_apply_eq.mpr (act a).symm,
     Cardinal.mk_congr e.toEquiv, fun fin => ⟨M.index_eq_card_div,?_⟩⟩
+  · -- Every coset has a representative, so the rule determines the map.
+    obtain ⟨a,rfl⟩ := mk'_surjective N q
+    exact (hχ a).trans (rule a).symm
   have count : Nat.card (M.map (mk' N)) = Nat.card M / Nat.card N := by
     rw [← Subgroup.relIndex_ker, ker_mk', Subgroup.relIndex, Subgroup.index_eq_card_div,
       Nat.card_congr (Subgroup.subgroupOfEquivOfLe h).toEquiv]

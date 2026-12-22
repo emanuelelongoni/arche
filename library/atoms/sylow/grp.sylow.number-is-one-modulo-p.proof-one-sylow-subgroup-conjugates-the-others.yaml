@@ -17,13 +17,13 @@ body: |-
 
   *Step 2.* A Sylow $p$-subgroup $R$ is fixed by $S$ exactly when $S \le N_G(R)$. To be fixed is to have $sRs^{-1} = R$ for every $s \in S$, and that says that every $s \in S$ lies in the normaliser $N_G(R)$ ([[grp.cosets.normaliser]]).
 
-  *Step 3.* The only fixed point is $S$. If $S \le N_G(R)$, then $S \le R$ by [[grp.sylow.p-subgroup-normalising-a-sylow-lies-inside]], applied to the Sylow $p$-subgroup $R$ and the $p$-subgroup $S$, and so $S = R$, because $S$ is contained in no larger $p$-subgroup. Conversely $S$ is fixed by $S$, since $sSs^{-1} = S$ for $s \in S$. So $S$ has exactly one fixed point on $\operatorname{Syl}_p(G)$. This is statement 1.
+  *Step 3.* The only fixed point is $S$. If $S \le N_G(R)$, then $S \le R$ by [[grp.sylow.p-subgroup-normalising-a-sylow-lies-inside]], applied to the Sylow $p$-subgroup $R$ and the $p$-subgroup $S$, and so $S = R$, because $S$ is contained in no larger $p$-subgroup. Conversely $S$ is fixed by $S$, since $sSs^{-1} = S$ for $s \in S$. So $S$ has exactly one fixed point on $\operatorname{Syl}_p(G)$.
 
-  *Step 4.* $n_p \equiv 1 \pmod p$. The group $S$ has order a power of $p$ and acts on the finite set $\operatorname{Syl}_p(G)$, which has $n_p$ elements. By [[grp.actions.fixed-point-congruence]] the number of fixed points, which is $1$, is congruent to $n_p$ modulo $p$. This is statement 2. $\blacksquare$
+  *Step 4.* $n_p \equiv 1 \pmod p$. The group $S$ has order a power of $p$ and acts on the finite set $\operatorname{Syl}_p(G)$, which has $n_p$ elements. By [[grp.actions.fixed-point-congruence]] the number of fixed points, which is $1$, is congruent to $n_p$ modulo $p$. $\blacksquare$
 
   *Remarks*
 
-  Nothing in the argument used that the action of $G$ on $\operatorname{Syl}_p(G)$ is transitive, so the congruence does not depend on [[grp.sylow.conjugacy]]. Nor is a quotient group formed: the statement cited in Step 3 is proved from the product formula.
+  Nothing in the argument used that the action of $G$ on $\operatorname{Syl}_p(G)$ is transitive, so the congruence does not depend on [[grp.sylow.conjugacy]]. Nor is a quotient group formed: the statement cited in Step 3 is proved from the product formula. Step 3 shows more than the congruence asks for: it says which Sylow $p$-subgroup is fixed by $S$, and not only that there is one. The two facts are stated together in [[grp.fixed.sylow]].
 parts:
 - id: idea
   title: The idea
@@ -33,7 +33,8 @@ parts:
     is read from the fixed points to the set.
 - id: remarks
   title: Remarks
-  reason: It records that neither conjugacy of the Sylow subgroups nor a quotient group was used.
+  reason: It records that neither conjugacy of the Sylow subgroups nor a quotient group was used, and that
+    the fixed subgroup has been named and not only counted.
 steps:
 - id: s1
   title: The action
@@ -69,8 +70,12 @@ hypotheses:
   note: Through the statement cited in s3 and through grp.actions.fixed-point-congruence.
 - hypothesis: S is a Sylow p-subgroup, that is, a maximal p-subgroup
   used_in:
+  - s1
   - s3
-  note: Maximality of R puts S inside R, and maximality of S makes them equal.
+  - s4
+  note: S is chosen in s1, where the set of maximal p-subgroups is carried to itself by conjugation; in
+    s3 maximality of R puts S inside R, and maximality of S makes them equal; s4 uses only that S is a
+    p-subgroup.
 - hypothesis: The Sylow p-subgroups of G are conjugate
   used_in: []
   note: Not assumed; the set acted on is all Sylow p-subgroups, whatever its orbits under G.
@@ -100,13 +105,14 @@ source:
 references:
 - grp.actions.fixed-point-congruence
 - grp.cosets.normaliser
+- grp.fixed.sylow
 - grp.sylow.conjugacy
 - grp.sylow.first-facts
 - grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
 requires:
 - atom: grp.sylow.number-is-one-modulo-p
   capability: read
-  reason: The two statements proved.
+  reason: The congruence proved.
 - atom: grp.sylow.first-facts
   capability: apply
   reason: A Sylow p-subgroup exists, and conjugation carries Sylow p-subgroups to Sylow p-subgroups, so
@@ -125,7 +131,15 @@ requires:
   capability: read
   reason: S ≤ R forces S = R because S is contained in no larger p-subgroup.
 relations:
+- relation: illuminates
+  target: grp.fixed.sylow
+  reason: Steps 3 and 4 prove both assertions of that statement, that S fixes only itself and that the
+    number is 1 modulo p.
 - relation: contrasts-with
   target: grp.sylow.conjugacy
   reason: The remarks observe that transitivity of the action on the Sylow p-subgroups, which is this
     theorem, is used at no step.
+lean:
+  path: lean/Arche/Lessons/Sylow/ConjugateAndCounted.lean
+  declaration: Arche.Lessons.Sylow.ConjugateAndCounted.oneMod
+  scope: "For every Sylow subgroup its fixed set on all Sylow subgroups is the singleton consisting of itself, by normalisation, absorption and maximality. Choosing one and applying the fixed point congruence gives the residue without transitivity."

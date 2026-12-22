@@ -19,6 +19,9 @@ explanation: |-
 
   The second need not be isomorphic to $X$. Let $S_3$ act on the points $1, 2, 3$, with $x = 3$ and $y = 1$. The stabilisers are $\lbrace e, (1\,2) \rbrace$ and $\lbrace e, (2\,3) \rbrace$, which meet in $\lbrace e \rbrace$, and $S_3/\lbrace e \rbrace$ has six points while $X$ has three.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. For any group G acting transitively on a set X, any x in X and any g in G: the coset spaces G/G_x, G/G_(g·x) and G/(g G_x g⁻¹) are each isomorphic to X as actions of G, and G_(g·x) = g G_x g⁻¹. For Equiv.Perm (Fin 3) acting on Fin 3, with x = 3 and y = 1: the two stabilisers meet in the trivial subgroup, whose coset space has 6 points and so is not in bijection with Fin 3."
+  path: lean/Arche/Developments/ActionsCosetSpacesConjugateSubgroups/Check01.lean
+  declaration: Arche.Developments.ActionsCosetSpacesConjugateSubgroups.Check01.certificate
+  scope: "For every transitive action whose set of points lies in the group's universe, and every x and g, identifies the three indicated coset actions with X and proves the stabiliser conjugation formula. For S₃ on three letters the intersection is trivial, with six cosets and no bijection to the three points."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

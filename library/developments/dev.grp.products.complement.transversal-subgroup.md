@@ -51,17 +51,17 @@ The last part of the example has run ahead and given the successful choices a na
 
 ## 1. A copy of the quotient
 
-It is worth saying exactly in what sense a successful choice is the quotient "found again". Let $H$ be a subgroup of $G$, and restrict $\pi$ to it. The restriction $h \mapsto hN$ is a homomorphism $H \to G/N$, being the restriction of one. For a coset $C$ of $N$, the elements of $H$ that it sends to $C$ are the elements of $H$ that lie in $C$. So the restriction is onto exactly when every coset contains at least one element of $H$, and it is one-to-one exactly when no coset contains two. Hence
+It is worth saying exactly in what sense a successful choice is the quotient "found again". Let $H$ be a subgroup of $G$, and restrict $\pi$ to it. The restriction $h \mapsto hN$ is a homomorphism $H \to G/N$, being the restriction of one. The coset $hN$ is the one that contains $h$, so for a coset $C$ of $N$ the elements of $H$ that the restriction sends to $C$ are the elements of $H$ that lie in $C$. So the restriction is onto exactly when every coset contains at least one element of $H$, and it is one-to-one exactly when no coset contains two. A homomorphism is an isomorphism exactly when it is both. Hence
 
 > a subgroup $H$ contains exactly one element of each coset of $N$ if and only if $h \mapsto hN$ is an isomorphism $H \to G/N$.
 
-A subgroup of this kind is a copy of the quotient in a strong sense: the isomorphism is the projection itself. This is more than being isomorphic to $G/N$ by some map or other. In the cyclic group of order $4$ the subgroup $N = \lbrace e, a^2 \rbrace$ is isomorphic to the quotient, since both have two elements, but the projection sends both of its elements to the one coset $N$. The example put it this way: a subgroup isomorphic to the quotient is not enough.
+A subgroup of this kind is a copy of the quotient in a strong sense: the isomorphism is the projection itself, restricted to $H$. This is more than being isomorphic to $G/N$ by some map or other. In the cyclic group of order $4$ the subgroup $N = \lbrace e, a^2 \rbrace$ is isomorphic to the quotient, since both have two elements, but the projection sends both of its elements to the one coset $N$. The example put it this way: a subgroup isomorphic to the quotient is not enough.
 
 Here is the definition.
 
 ::atom grp.products.complement
 
-The definition does not mention cosets. It imposes two conditions on the pair, $NH = G$ and $N \cap H = \lbrace e \rbrace$, and its second part announces that together they say what we have been asking for. Its first part also uses the words *extension* and *internal semidirect product*; of these we shall need only the notation $G = N \rtimes H$, in section 4. The sections and retractions of its third part are not needed for the argument that follows.
+The definition imposes two conditions on the pair, $NH = G$ and $N \cap H = \lbrace e \rbrace$. Neither of them mentions cosets, and the second part announces that together they say what we have been asking for. Its first part also uses the words *extension* and *internal semidirect product*; of these we shall need only the notation $G = N \rtimes H$, in section 4. The sections and retractions of its third part are not needed for the argument that follows.
 
 ::check check-02
 
@@ -127,7 +127,7 @@ The third part of the theorem contains two maps: the isomorphism $h \mapsto hN$ 
 
 ::atom grp.products.semidirect-unique-factorisation.proof-project-onto-h
 
-This second proof is aimed at the short statement and stops when it is reached. The long statement says three things more, which only the first proof draws out, though each is now a short step away. Every $g$ is $h n'$ in one way: $nh = h(h^{-1} n h)$ is such an expression, and $h n' = (h n' h^{-1}) h$ shows that $h$, and then $n'$, is determined by $g$ through the factorisation of Step 1. Each coset holds one element of $H$: by section 1 this says the same as that $h \mapsto hN$ is an isomorphism. And all complements of $N$ are isomorphic to each other, since each is isomorphic to $G/N$. The library compares the two proofs.
+This second proof is aimed at the short statement and stops when it is reached. The first proof draws out three further conclusions, and each is now a short step away. Every $g$ is $h n'$ in one way: $nh = h(h^{-1} n h)$ is such an expression, and $h n' = (h n' h^{-1}) h$ shows that $h$, and then $n'$, is determined by $g$ through the factorisation of Step 1. Each coset holds one element of $H$: by section 1 this says the same as that $h \mapsto hN$ is an isomorphism. And all complements of $N$ are isomorphic to each other, since each is isomorphic to $G/N$. The long statement holds two things besides, which are in the steps of neither proof. One is the converse, that a subgroup with exactly one element in each coset of $N$ is a complement; we have it from the theorem of section 2. The other is that the coordinate $nh \mapsto n$ need not be a homomorphism, which the statement shows with an example in $S_3$. The library compares the two proofs.
 
 ::atom grp.products.semidirect-unique-factorisation.proof-project-onto-h.comparison
 

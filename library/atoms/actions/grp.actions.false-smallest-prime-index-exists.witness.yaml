@@ -9,7 +9,7 @@ body: |-
 
   *Where the argument fails*
 
-  The theorem [[grp.actions.smallest-prime-index]] is conditional: if a subgroup of index $p$ exists, it is normal. It gives no subgroup. Lagrange's theorem has no converse, and this witness is the smallest example of that.
+  The theorem [[grp.actions.smallest-prime-index]] is conditional: if a subgroup of index $p$ exists, it is normal. It gives no subgroup. Lagrange's theorem has no converse, and $A_4$ is an example of that of the smallest possible order: no group of order less than $12$ is one ([[grp.cosets.false-converse-of-lagrange.witness]]).
 source:
   path: lessons/groups/actions/05-n-factorial.md
   first: 369
@@ -17,6 +17,7 @@ source:
 refutes: grp.actions.false-smallest-prime-index-exists
 references:
 - grp.actions.smallest-prime-index
+- grp.cosets.false-converse-of-lagrange.witness
 - grp.permutations.a4-no-subgroup-of-order-6
 title: The alternating group on four letters has no subgroup of index 2
 gist: A group of order $12$ in which the smallest prime dividing the order is $2$ and no subgroup has
@@ -36,3 +37,7 @@ relations:
   target: grp.actions.smallest-prime-index
   reason: It is a group in which the hypothesis of that theorem, a subgroup of index the smallest prime,
     is met by no subgroup.
+- relation: same-idea-as
+  target: grp.cosets.false-converse-of-lagrange.witness
+  reason: The same group and the same missing order 6, met there as the failure of the converse of Lagrange's
+    theorem; the reason why no smaller group will do is cited there.

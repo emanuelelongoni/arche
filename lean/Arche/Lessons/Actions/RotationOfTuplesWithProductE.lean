@@ -105,4 +105,191 @@ theorem certificate (G : Type*) [Group G] (m : ℕ) :
 
 #print axioms certificate
 
+section Prime
+variable {p : ℕ}
+
+private lemma rootCount [Finite G] (hp : p.Prime) (hd : p ∣ Nat.card G) :
+    p ∣ Nat.card {a : G // a ^ p = 1} := by
+  classical
+  cases p with
+  | zero => exact (hp.ne_zero rfl).elim
+  | succ m =>
+    let := Fintype.ofFinite G
+    let : Fact (m+1).Prime := ⟨hp⟩
+    -- s1–s4: complete the last entry, rotate, act and identify fixed tuples.
+    obtain ⟨_, size, _, _, _, hc, _, _, bij⟩ := certificate G m
+    have hx : m+1 ∣ Nat.card (X G (m+1)) := by
+      rw [Nat.card_eq_fintype_card, size]
+      rw [Nat.card_eq_fintype_card] at hd
+      exact dvd_pow hd (by have := hp.one_lt; omega)
+    -- s5: transfer divisibility through the fixed-point congruence.
+    have hg : IsPGroup (m+1) (C (m+1)) :=
+      IsPGroup.of_card (n := 1) (by rw [pow_one]; exact hc)
+    rw [Nat.card_congr (Equiv.ofBijective _ bij)]
+    exact Nat.modEq_zero_iff_dvd.mp
+      ((hg.card_modEq_card_fixedPoints (X G (m+1))).symm.trans hx.modEq_zero_nat)
+
+theorem cauchyByRotation [Finite G] (hp : p.Prime) (hd : p ∣ Nat.card G) :
+    ∃ a : G, orderOf a = p ∧ Nat.card (Subgroup.zpowers a) = p := by
+  -- s1–s5: the identity gives a positive multiple of p.
+  let R := {a : G // a ^ p = 1}
+  let e : R := ⟨1, one_pow _⟩
+  let : Nonempty R := ⟨e⟩
+  have h : p ≤ Nat.card R := Nat.le_of_dvd Nat.card_pos (rootCount hp hd)
+  -- s6: another constant tuple yields an element and its cyclic subgroup.
+  let := Fintype.ofFinite R
+  rw [Nat.card_eq_fintype_card] at h
+  have : Nontrivial R := Fintype.one_lt_card_iff_nontrivial.mp (hp.one_lt.trans_le h)
+  obtain ⟨a, ha⟩ := exists_ne e
+  let : Fact p.Prime := ⟨hp⟩
+  have ho : orderOf a.val = p := orderOf_eq_prime a.property (fun h => ha (Subtype.ext h))
+  exact ⟨a.val, ho, (Nat.card_zpowers _).trans ho⟩
+
+private lemma lagrangePowers [Finite G] (hp : p.Prime) (h : ∃ n : ℕ, Nat.card G = p ^ n)
+    (x : G) : ∃ k : ℕ, orderOf x = p ^ k := by
+  obtain ⟨n, hn⟩ := h
+  have hd := (Subgroup.zpowers x).card_subgroup_dvd_card
+  rw [Nat.card_zpowers, hn] at hd
+  obtain ⟨k, _, hk⟩ := (Nat.dvd_prime_pow hp).mp hd
+  exact ⟨k, hk⟩
+
+theorem powersDirect [Finite G] (hp : p.Prime) :
+    (∃ n : ℕ, Nat.card G = p ^ n) ↔ ∀ x : G, ∃ k : ℕ, orderOf x = p ^ k := by
+  -- s1: Lagrange on each cyclic subgroup.
+  refine ⟨lagrangePowers hp, fun h => ?_⟩
+  -- s2: identify every prime divisor, including the vacuous case.
+  refine ⟨_, Nat.eq_prime_pow_of_unique_prime_dvd Nat.card_pos.ne' ?_⟩
+  intro q hq hd
+  obtain ⟨x, hx, _⟩ := cauchyByRotation hq hd
+  obtain ⟨k, hk⟩ := h x
+  exact (hq.pow_eq_iff.mp (hk.symm.trans hx)).1.symm
+
+theorem powersContradiction [Finite G] (hp : p.Prime) :
+    (∀ x : G, ∃ k : ℕ, orderOf x = p ^ k) ↔ ∃ n : ℕ, Nat.card G = p ^ n := by
+  -- s1: Lagrange on each cyclic subgroup.
+  refine ⟨fun h => ?_, lagrangePowers hp⟩
+  -- s2: a counterexample has a forbidden prime divisor.
+  by_contra hn
+  have bad : ∃ q : ℕ, q.Prime ∧ q ∣ Nat.card G ∧ q ≠ p := by
+    by_contra! hq
+    exact hn ⟨_, Nat.eq_prime_pow_of_unique_prime_dvd Nat.card_pos.ne' (fun {q} => hq q)⟩
+  obtain ⟨q, hq, hd, ne⟩ := bad
+  obtain ⟨x, hx, _⟩ := cauchyByRotation hq hd
+  obtain ⟨k, hk⟩ := h x
+  exact ne (hq.pow_eq_iff.mp (hk.symm.trans hx)).1.symm
+
+#print axioms cauchyByRotation
+#print axioms powersDirect
+#print axioms powersContradiction
+end Prime
+
+section Counts
+variable {p : ℕ}
+
+private lemma deleted {T : Type*} [Finite T] (e : T) :
+    Nat.card {x : T // x ≠ e} = Nat.card T - 1 := by
+  classical
+  let := Fintype.ofFinite T
+  simp only [Nat.card_eq_fintype_card, Ne, Fintype.card_subtype_compl, Fintype.card_subtype_eq]
+
+abbrev Blocks (G : Type*) [Group G] (p : ℕ) := {P : Subgroup G // Nat.card P = p}
+abbrev Elements (G : Type*) [Group G] (p : ℕ) := {x : G // orderOf x = p}
+
+theorem partitionByGenerator (G : Type*) [Group G] (hp : p.Prime) :
+    (∀ P : Blocks G p, Nat.card {x : P.val // x ≠ 1} = p - 1 ∧
+      ∀ x : G, x ∈ P.val → x ≠ 1 → orderOf x = p ∧ Subgroup.zpowers x = P.val) ∧
+    (∀ x : Elements G p, ∃! P : Blocks G p, x.val ∈ P.val) ∧
+    (∀ P Q : Blocks G p, P ≠ Q → ∀ x : G, x ∈ P.val → x ∈ Q.val → x = 1) ∧
+    (Finite (Elements G p) → Finite (Blocks G p) ∧
+      Nat.card (Elements G p) = (p - 1) * Nat.card (Blocks G p)) := by
+  classical
+  have fin (P : Blocks G p) : Finite P.val :=
+    Nat.finite_of_card_ne_zero (P.property.trans_ne hp.ne_zero)
+  have s1 (P : Blocks G p) (x : G) (hx : x ∈ P.val) (hne : x ≠ 1) :
+      orderOf x = p ∧ Subgroup.zpowers x = P.val := by
+    have := fin P
+    have le := Subgroup.zpowers_le_of_mem hx
+    have hd := Subgroup.card_dvd_of_le le
+    rw [Nat.card_zpowers, P.property] at hd
+    have ho := (Nat.dvd_prime hp).mp hd |>.resolve_left (mt orderOf_eq_one_iff.mp hne)
+    exact ⟨ho, Subgroup.eq_of_le_of_card_ge le (by rw [Nat.card_zpowers, ho, P.property])⟩
+  have size (P : Blocks G p) : Nat.card {x : P.val // x ≠ 1} = p - 1 := by
+    have := fin P
+    rw [deleted, P.property]
+  let f (x : Elements G p) : Blocks G p :=
+    ⟨Subgroup.zpowers x.val, (Nat.card_zpowers _).trans x.property⟩
+  have ne (x : Elements G p) : x.val ≠ 1 :=
+    fun h => hp.ne_one (x.property.symm.trans (orderOf_eq_one_iff.mpr h))
+  have s2 (x : Elements G p) (P : Blocks G p) (hx : x.val ∈ P.val) : f x = P :=
+    Subtype.ext (s1 P _ hx (ne x)).2
+  refine ⟨fun P => ⟨size P, s1 P⟩, fun x => ⟨f x, Subgroup.mem_zpowers _, fun P h =>
+    (s2 x P h).symm⟩, ?_, ?_⟩
+  · intro P Q h x hx hy
+    by_contra hn
+    exact h (Subtype.ext ((s1 P x hx hn).2.symm.trans (s1 Q x hy hn).2))
+  -- s3: each fibre is the subgroup with its identity deleted.
+  intro hfin
+  have fibre (P : Blocks G p) : Nat.card {x // f x = P} = p - 1 := by
+    let e : {x // f x = P} ≃ {x : P.val // x ≠ 1} := {
+      toFun := fun x => ⟨⟨x.val.val, by
+        exact (congrArg (fun Q : Blocks G p => x.val.val ∈ Q.val) x.property).mp
+          (Subgroup.mem_zpowers _)⟩,
+        fun h => ne x.val (congrArg Subtype.val h)⟩
+      invFun := fun y => by
+        have hn : y.val.val ≠ 1 := fun h => y.property (Subtype.ext h)
+        exact ⟨⟨y.val.val, (s1 P _ y.val.property hn).1⟩, s2 _ P y.val.property⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl }
+    exact (Nat.card_congr e).trans (size P)
+  have onto : Function.Surjective f := by
+    intro P
+    have pos : 0 < Nat.card {x // f x = P} := by rw [fibre]; exact Nat.sub_pos_of_lt hp.one_lt
+    obtain ⟨x⟩ := (Nat.card_pos_iff.mp pos).1
+    exact ⟨_, x.property⟩
+  have := Finite.of_surjective f onto
+  let := Fintype.ofFinite (Blocks G p)
+  refine ⟨inferInstance, ?_⟩
+  rw [← Nat.card_congr (Equiv.sigmaFiberEquiv f), Nat.card_sigma]
+  simp only [fibre, Finset.sum_const, Finset.card_univ, smul_eq_mul, Nat.card_eq_fintype_card,
+    Nat.mul_comm]
+
+#print axioms partitionByGenerator
+end Counts
+
+theorem solutionsByFixedTuples [Finite G] {p : ℕ} (hp : p.Prime) (hd : p ∣ Nat.card G) :
+    p ∣ Nat.card {x : G // x ^ p = 1} ∧
+    Nat.card (Elements G p) ≡ p - 1 [MOD p] ∧
+    p - 1 ≤ Nat.card (Elements G p) ∧ Nat.card (Blocks G p) ≡ 1 [MOD p] := by
+  let R := {x : G // x ^ p = 1}
+  let e : R := ⟨1, one_pow _⟩
+  have : Nonempty R := ⟨e⟩
+  have s1 : p ∣ Nat.card R := rootCount hp hd
+  -- s2: remove the identity from the roots.
+  have : Fact p.Prime := ⟨hp⟩
+  let eqv : {x : R // x ≠ e} ≃ Elements G p := {
+    toFun := fun x => ⟨x.val.val, orderOf_eq_prime x.val.property
+      (fun h => x.property (Subtype.ext h))⟩
+    invFun := fun y => ⟨⟨y.val, orderOf_dvd_iff_pow_eq_one.mp y.property.dvd⟩,
+      fun h => hp.ne_one (y.property.symm.trans
+        (orderOf_eq_one_iff.mpr (congrArg Subtype.val h)))⟩
+    left_inv := fun _ => rfl
+    right_inv := fun _ => rfl }
+  have count := (Nat.card_congr eqv).symm.trans (deleted e)
+  have lower := Nat.le_of_dvd Nat.card_pos s1
+  have hpos := hp.pos
+  have plus : Nat.card (Elements G p) + 1 ≡ 0 [MOD p] := by
+    rw [count, Nat.sub_add_cancel (hpos.trans_le lower)]
+    exact s1.modEq_zero_nat
+  refine ⟨s1, Nat.ModEq.add_right_cancel' 1 ?_, by omega, ?_⟩
+  · rw [Nat.sub_add_cancel hpos]
+    exact plus.trans (dvd_refl p).modEq_zero_nat.symm
+  -- s3: adding t to (p-1)t gives pt, so cancel the common summand.
+  have blocks := ((partitionByGenerator G hp).2.2.2 inferInstance).2
+  apply Nat.ModEq.add_left_cancel' (Nat.card (Elements G p))
+  apply Nat.ModEq.trans _ plus.symm
+  rw [blocks, ← Nat.succ_mul, Nat.succ_eq_add_one, Nat.sub_add_cancel hpos]
+  exact (dvd_mul_right p _).modEq_zero_nat
+
+#print axioms solutionsByFixedTuples
+
 end Arche.Lessons.Actions.RotationOfTuplesWithProductE

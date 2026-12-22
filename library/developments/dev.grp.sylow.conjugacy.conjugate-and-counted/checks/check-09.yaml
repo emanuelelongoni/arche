@@ -33,6 +33,9 @@ explanation: |-
 
   In the third row the two conditions leave only $n_5 = 1$: a group of order $20$ has exactly one subgroup of order $5$. In the other rows they leave more than one value, and the theorem does not say which of them a given group has.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "Arithmetic, to be decided: for (order, p) = (12, 2), (12, 3), (20, 5), (20, 2), (56, 7), (56, 2), with m the largest divisor of the order prime to p, the largest d dividing m with d ≡ 1 (mod p) is 3, 4, 1, 5, 8, 7. Behind the question: for a finite group of order pⁿm with p ∤ m, n_p divides m and n_p ≡ 1 (mod p)."
+  path: lean/Arche/Developments/SylowConjugacyConjugateAndCounted/Check09.lean
+  declaration: Arche.Developments.SylowConjugacyConjugateAndCounted.Check09.certificate
+  scope: "Checks each factorisation and proves the largest admissible divisors are 3, 4, 1, 5, 8, 7 against all natural numbers. Makes no assertion of realisability."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

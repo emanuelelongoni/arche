@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* The subgroup $T$ fixes a left coset of $S$. Let $T$ act on the left cosets of $S$ by left multiplication. By [[grp.actions.fixed-point-congruence]] the number of fixed cosets is congruent to $m$ modulo $p$, so it is not $0$.
 
-  *Step 3.* A fixed coset $gS$ gives $T \le gSg^{-1}$. If $gS$ is fixed then $tgS = gS$ for all $t \in T$, that is, $g^{-1}tg \in S$ for all $t \in T$, that is, $T \le gSg^{-1}$. $\blacksquare$
+  *Step 3.* A fixed coset $gS$ gives $T \le gSg^{-1}$. If $gS$ is fixed then $tgS = gS$ for all $t \in T$, that is, $g^{-1}tg \in S$ for all $t \in T$ ([[grp.cosets.coset-equality]]), that is, $T \le gSg^{-1}$. $\blacksquare$
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 382
@@ -30,6 +30,7 @@ scope_review: reconciled
 references:
 - grp.actions.coset-action
 - grp.actions.fixed-point-congruence
+- grp.cosets.coset-equality
 - grp.sylow.maximal-has-full-order
 annotations:
   uses_note:
@@ -47,6 +48,9 @@ requires:
 - atom: grp.actions.fixed-point-congruence
   capability: apply
   reason: The coset count prime to p forces a fixed coset.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Turns tgS = gS into the membership of g^{-1}tg in S.
 title: Proof by a fixed coset of the Sylow subgroup
 gist: The p-subgroup acts on the cosets of S, whose number is prime to p, and a coset it fixes names the
   conjugate; these are the steps of [[grp.actions.p-subgroup-fixes-a-coset]] for the subgroup S.
@@ -87,8 +91,9 @@ hypotheses:
   - s2
 - hypothesis: p is a prime
   used_in:
+  - s1
   - s2
-  note: Through grp.actions.fixed-point-congruence.
+  note: s1 through grp.sylow.maximal-has-full-order; s2 through grp.actions.fixed-point-congruence.
 techniques:
 - atom: tech.restrict-the-action-to-a-subgroup
   citation: Only T acts on the cosets of S, on which all of G acts.
@@ -107,3 +112,7 @@ relations:
   target: grp.actions.p-subgroup-fixes-a-coset.proof-count-the-fixed-cosets
   reason: The second and third steps are that proof for the subgroup S; this proof adds only that the
     index of a Sylow subgroup is prime to p.
+lean:
+  path: lean/Arche/Lessons/Sylow/ConjugateAndCounted.lean
+  declaration: Arche.Lessons.Sylow.ConjugateAndCounted.containment
+  scope: "Derives the index from full order, applies the fixed point congruence to the cosets, and translates a fixed coset to containment."

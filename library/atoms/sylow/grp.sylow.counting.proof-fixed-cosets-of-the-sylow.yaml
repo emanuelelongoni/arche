@@ -15,7 +15,7 @@ body: |-
 
   $$sgS = gS \text{ for all } s \in S \iff g^{-1}sg \in S \text{ for all } s \in S \iff g^{-1}Sg \le S \iff g^{-1}Sg = S \iff g \in N .$$
 
-  The third step holds because $g^{-1}Sg$ and $S$ are finite of the same order; the last because $g^{-1} \in N$ exactly when $g \in N$, as $N$ is a subgroup. So the fixed cosets are the cosets $gS$ with $g \in N$, which are the left cosets of $S$ in $N$: there are $[N : S]$ of them.
+  The first step is the criterion for two left cosets to be equal ([[grp.cosets.coset-equality]]). The third holds because $g^{-1}Sg$ and $S$ are finite of the same order ([[grp.cosets.conjugate-subgroup]]); the last because $g^{-1} \in N$ exactly when $g \in N$, as $N$ is a subgroup. So the fixed cosets are the cosets $gS$ with $g \in N$, which are the left cosets of $S$ in $N$: there are $[N : S]$ of them.
 
   *Step 2.* $[N : S] \equiv [G : S] \pmod p$. By [[grp.actions.fixed-point-congruence]],
 
@@ -27,7 +27,7 @@ body: |-
 
   *Remarks*
 
-  This proof assumes more than [[grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others]]. Part 1 of [[grp.sylow.counting]], used in Step 3, rests on the conjugacy theorem, and part 3 of [[grp.sylow.normaliser-p-elements]], used in Step 4, is proved with Cauchy's theorem in a quotient group. Part 1 of [[grp.sylow.counting]] is proved in [[grp.sylow.counting.proof-orbit-stabiliser-on-sylows]] without the congruence, so citing it here makes no circle. Of the two statements of [[grp.sylow.number-is-one-modulo-p]], this proof gives the congruence and not the description of the fixed points of $S$ on the Sylow $p$-subgroups.
+  This proof assumes more than [[grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others]]. Part 1 of [[grp.sylow.counting]], used in Step 3, rests on the conjugacy theorem, and part 3 of [[grp.sylow.normaliser-p-elements]], used in Step 4, is proved with Cauchy's theorem in a quotient group. Part 1 of [[grp.sylow.counting]] is proved in [[grp.sylow.counting.proof-orbit-stabiliser-on-sylows]] without the congruence, so citing it here makes no circle. This proof does not show, as that one does, that $S$ fixes no Sylow $p$-subgroup but itself.
 source:
   path: lessons/groups/sylow/03-conjugacy-and-counting.md
   first: 312
@@ -46,11 +46,12 @@ proves: grp.sylow.number-is-one-modulo-p
 scope_review: reconciled
 references:
 - grp.actions.fixed-point-congruence
+- grp.cosets.conjugate-subgroup
+- grp.cosets.coset-equality
 - grp.cosets.index-multiplicative
 - grp.sylow.counting
 - grp.sylow.counting.proof-orbit-stabiliser-on-sylows
 - grp.sylow.normaliser-p-elements
-- grp.sylow.number-is-one-modulo-p
 - grp.sylow.number-is-one-modulo-p.proof-one-sylow-subgroup-conjugates-the-others
 annotations:
   uses_note:
@@ -62,6 +63,12 @@ requires:
 - atom: grp.actions.coset-action
   capability: apply
   reason: The subgroup acts by left multiplication on its own left cosets.
+- atom: grp.cosets.coset-equality
+  capability: apply
+  reason: Turns sgS = gS into the membership of g^{-1}sg in S.
+- atom: grp.cosets.conjugate-subgroup
+  capability: apply
+  reason: The conjugate g^{-1}Sg has as many elements as S, so lying inside S makes it S.
 - atom: grp.actions.fixed-point-congruence
   capability: apply
   reason: The number of fixed cosets agrees modulo p with the full coset count.
@@ -86,7 +93,7 @@ parts:
 - id: remarks
   title: Remarks
   reason: Unlike the proof on the Sylow subgroups themselves, this one uses conjugacy and a quotient group,
-    and proves only the congruence.
+    and does not find the Sylow subgroups that S fixes.
 steps:
 - id: s1
   title: The fixed cosets
@@ -118,9 +125,10 @@ hypotheses:
 - hypothesis: p is a prime
   used_in:
   - s2
+  - s3
   - s4
-  note: s2 through grp.actions.fixed-point-congruence; s4 because a prime dividing a product divides a
-    factor.
+  note: s2 through grp.actions.fixed-point-congruence; s3 through part 1 of grp.sylow.counting; s4 because
+    a prime dividing a product divides a factor, and through grp.sylow.normaliser-p-elements.
 - hypothesis: S is a Sylow p-subgroup, that is, a maximal p-subgroup
   used_in:
   - s2
@@ -147,3 +155,7 @@ relations:
   target: grp.sylow.counting.proof-orbit-stabiliser-on-sylows
   reason: Its first step proves part 1 of the counting theorem without the congruence, which is what keeps
     this proof from being circular.
+lean:
+  path: lean/Arche/Lessons/Sylow/ConjugateAndCounted.lean
+  declaration: Arche.Lessons.Sylow.ConjugateAndCounted.byFixedCosets
+  scope: "The whole statement. Counts fixed cosets in the normaliser, applies the congruence, factors the index by orbit counting and cancels using the quotient argument."

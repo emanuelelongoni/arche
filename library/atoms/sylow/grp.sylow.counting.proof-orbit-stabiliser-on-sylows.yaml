@@ -114,13 +114,24 @@ steps:
   after:
   - s1
 hypotheses:
-- hypothesis: G is finite of order p^n m with p not dividing m
+- hypothesis: G is finite
   used_in:
   - s1
   - s2
   - s3
   note: s1 through grp.sylow.conjugacy and to write |G| as index times order; s2 through the statement
     it cites; s3 through grp.sylow.maximal-has-full-order.
+- hypothesis: '|G| = p^n m with p not dividing m'
+  used_in:
+  - s3
+  note: It is what makes |S| = p^n and [G:S] = m; s1 and s2 do not mention n or m.
+- hypothesis: p is a prime
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: Through the statements cited, grp.sylow.conjugacy in s1, the congruence in s2 and grp.sylow.maximal-has-full-order
+    in s3.
 - hypothesis: S is a Sylow p-subgroup of G
   used_in:
   - s1
@@ -145,3 +156,7 @@ relations:
   target: grp.sylow.maximal-has-full-order.proof-conjugate-to-one-of-full-order
   reason: Named in the remarks as a second proof of the cited theorem independent of the counting theorem;
     it rests on existence and a fixed coset.
+lean:
+  path: lean/Arche/Lessons/Sylow/ConjugateAndCounted.lean
+  declaration: Arche.Lessons.Sylow.ConjugateAndCounted.counting
+  scope: "All three parts, using the transitive orbit and its stabiliser, the separate oneMod proof, and index multiplication with full order."

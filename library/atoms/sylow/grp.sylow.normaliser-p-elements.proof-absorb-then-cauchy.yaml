@@ -13,7 +13,7 @@ body: |-
 
   *Step 2.* Part 2 holds: every $p$-element of $N$ lies in $S$. Let $x \in N$ have order $p^k$. Then $\langle x \rangle$ is a $p$-subgroup of $G$ contained in $N$, so $\langle x \rangle \le S$ by Step 1, and $x \in S$.
 
-  *Step 3.* Part 3 holds: $p$ does not divide $[N : S]$. Suppose, for a contradiction, that $p$ divides $[N : S]$. Since $S$ is normal in $N$, the quotient group $N/S$ exists ([[grp.cosets.quotient-group]]) and has order $[N : S]$. By Cauchy's theorem ([[grp.actions.cauchy]]) it has an element of order $p$, which generates a subgroup $C$ of $N/S$ of order $p$. By the correspondence theorem ([[grp.homs.correspondence]]) the set $K = \lbrace x \in N : xS \in C \rbrace$ is a subgroup of $N$ containing $S$, with $K/S = C$. So $|K| = |K/S| \cdot |S| = p\,|S|$, a power of $p$. Then $K$ is a $p$-subgroup of $G$ that properly contains $S$, which contradicts the maximality of $S$. So $p \nmid [N : S]$.
+  *Step 3.* Part 3 holds: $p$ does not divide $[N : S]$. Suppose, for a contradiction, that $p$ divides $[N : S]$. Every element of $N$ carries $S$ onto itself by conjugation ([[grp.cosets.normaliser]]), so $S$ is normal in $N$, and the quotient group $N/S$ exists ([[grp.cosets.quotient-group]]) and has order $[N : S]$. By Cauchy's theorem ([[grp.actions.cauchy]]) it has an element of order $p$, which generates a subgroup $C$ of $N/S$ of order $p$. By the correspondence theorem ([[grp.homs.correspondence]]) the set $K = \lbrace x \in N : xS \in C \rbrace$ is a subgroup of $N$ containing $S$, with $K/S = C$. So $|K| = |K/S| \cdot |S| = p\,|S|$, a power of $p$. Then $K$ is a $p$-subgroup of $G$ that properly contains $S$, which contradicts the maximality of $S$. So $p \nmid [N : S]$.
 
   *Step 4.* Part 4 holds: $S$ is the only Sylow $p$-subgroup of $G$ inside $N$, and the only Sylow $p$-subgroup of $N$. Let $R$ be a Sylow $p$-subgroup of $G$ with $R \le N$. By Step 1, $R \le S$; and $R$ is contained in no larger $p$-subgroup, so $R = S$. For the group $N$: $S$ is a $p$-subgroup of $N$, and any $p$-subgroup of $N$ containing $S$ is a $p$-subgroup of $G$ containing $S$, so it is $S$; thus $S$ is a Sylow $p$-subgroup of $N$. If $R$ is any Sylow $p$-subgroup of $N$, then $R$ is a $p$-subgroup of $G$ inside $N$, so $R \le S$ by Step 1, and $R = S$ because $R$ is contained in no larger $p$-subgroup of $N$. $\blacksquare$
 source:
@@ -37,6 +37,7 @@ proves: grp.sylow.normaliser-p-elements
 scope_review: reconciled
 references:
 - grp.actions.cauchy
+- grp.cosets.normaliser
 - grp.cosets.quotient-group
 - grp.homs.correspondence
 - grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
@@ -51,6 +52,9 @@ requires:
 - atom: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside
   capability: apply
   reason: It is part 1, and parts 2 and 4 are deduced from it.
+- atom: grp.cosets.normaliser
+  capability: read
+  reason: Its elements are those that carry S onto itself by conjugation, so S is normal in N.
 - atom: grp.cosets.quotient-group
   capability: apply
   reason: S is normal in N, so N/S is a group, of order [N:S].
@@ -115,3 +119,7 @@ relations:
   target: grp.sylow.p-subgroup-normalising-a-sylow-lies-inside.proof-product-is-a-p-subgroup
   reason: The argument for part 1, which this proof used to carry, is that proof; the first step cites
     it and summarises it.
+lean:
+  path: lean/Arche/Lessons/Sylow/ConjugateAndCounted.lean
+  declaration: Arche.Lessons.Sylow.ConjugateAndCounted.normaliser
+  scope: "All four parts by absorption, cyclic subgroups, Cauchy and the preimage of a cyclic subgroup of the quotient, then maximality in G and in the normaliser."

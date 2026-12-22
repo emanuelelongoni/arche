@@ -14,6 +14,9 @@ explanation: |-
 
   This agrees with what the statement says of its own parts: part 2 does not need the conjugacy theorem, and parts 1 and 3 do.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "Where a written proof cites a theorem is not something a certificate decides; the key agrees with the citations in the proof atom's Steps 1 to 3 and with the part 'What each part needs' of the statement. What a certificate can establish behind it: for a finite group G and a maximal p-subgroup S, the number of conjugates of S is [G : N_G(S)] with no use of conjugacy; that this number is the number of all maximal p-subgroups is derived from the conjugacy theorem; and the congruence n_p ≡ 1 (mod p) is derived without it."
+  path: lean/Arche/Developments/SylowConjugacyConjugateAndCounted/Check06.lean
+  declaration: Arche.Developments.SylowConjugacyConjugateAndCounted.Check06.certificate
+  scope: "Uses conjugacy to identify the orbit with the whole set and carries its index into the tower formula. Proves the congruence separately using the unique fixed point. Does not classify textual citations or prove that no alternative argument exists."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

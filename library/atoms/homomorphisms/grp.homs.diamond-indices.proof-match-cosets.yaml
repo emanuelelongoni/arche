@@ -17,11 +17,11 @@ body: |-
 
   by [[grp.cosets.coset-equality]] at both ends and because $h^{-1}h' \in H$ in the middle. From left to right this says that the rule $h(H \cap K) \mapsto hK$ is well defined. From right to left it says that the rule is injective.
 
-  *Step 2.* Its image is the set of left cosets of $K$ that meet $H$. Every $hK$ meets $H$, at $h$. Conversely, if a coset $xK$ meets $H$, say at $h$, then $h \in xK$ gives $xK = hK$. So the rule is a bijection onto the cosets of $K$ that meet $H$.
+  *Step 2.* Its image is the set of left cosets of $K$ that meet $H$. Every $hK$ meets $H$, at $h$. Conversely, if a coset $xK$ meets $H$, say at $h$, then $h \in xK$ gives $xK = hK$ ([[grp.cosets.coset-equality]]). So the rule is a bijection onto the cosets of $K$ that meet $H$.
 
   *Step 3.* $HK$ is the union of these cosets. Finally $HK = \bigcup_{h \in H} hK$, the union of exactly these cosets. With Steps 1 and 2 this is part 1.
 
-  *Step 4.* $HK$ is the disjoint union of $[H : H \cap K]$ left cosets of $K$, and $|HK| = |H|\,|K| / |H \cap K|$ when $H$ and $K$ are finite. Distinct left cosets of $K$ are disjoint ([[grp.cosets.coset]]), and by Steps 1 to 3 there are $[H : H \cap K]$ of them in $HK$. When $K$ is finite each has $|K|$ elements ([[grp.cosets.cosets-same-size]]). So $|HK| = [H : H \cap K]\,|K| = |H|\,|K| / |H \cap K|$ when $H$ and $K$ are finite, using $[H : H \cap K] = |H| / |H \cap K|$ ([[grp.cosets.lagrange]]). This is part 2.
+  *Step 4.* $HK$ is the disjoint union of $[H : H \cap K]$ left cosets of $K$, and $|HK| = |H|\,|K| / |H \cap K|$ when $H$ and $K$ are finite. Distinct left cosets of $K$ are disjoint ([[grp.cosets.coset-partitions]]), and by Steps 1 to 3 there are $[H : H \cap K]$ of them in $HK$. When $K$ is finite each has $|K|$ elements ([[grp.cosets.cosets-same-size]]). So $|HK| = [H : H \cap K]\,|K| = |H|\,|K| / |H \cap K|$ when $H$ and $K$ are finite, using $[H : H \cap K] = |H| / |H \cap K|$ ([[grp.cosets.lagrange]]). This is part 2.
 
   *Step 5.* If $HK$ is a subgroup, then $[HK : K] = [H : H \cap K]$. If $HK$ is a subgroup, its left cosets of $K$ are the $xK$ with $x \in HK$. Each meets $H$: write $x = hk$, so that $xK = hK \ni h$. And every coset that meets $H$ lies in $HK$. So the cosets of $K$ in $HK$ are exactly the cosets of Step 2, and $[HK : K] = [H : H \cap K]$. This is part 3. $\blacksquare$
 source:
@@ -29,24 +29,24 @@ source:
   first: 278
   last: 295
 cited_uses:
-- atom: grp.cosets.coset
-  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
+- atom: grp.cosets.coset-partitions
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset-partitions]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.coset-equality
-  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset-partitions]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.cosets-same-size
-  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset-partitions]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
 - atom: grp.cosets.lagrange
-  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
+  citation: '[[grp.cosets.coset-equality]], [[grp.cosets.coset-partitions]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
 proves: grp.homs.diamond-indices
 scope_review: reconciled
 references:
-- grp.cosets.coset
 - grp.cosets.coset-equality
+- grp.cosets.coset-partitions
 - grp.cosets.cosets-same-size
 - grp.cosets.lagrange
 annotations:
   uses_note:
-  - '[[grp.cosets.coset-equality]], [[grp.cosets.coset]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
+  - '[[grp.cosets.coset-equality]], [[grp.cosets.coset-partitions]], [[grp.cosets.cosets-same-size]], [[grp.cosets.lagrange]].'
   packaging:
   - Direct. The proof does not use the product formula, and its part 2 is a proof of it.
 requires:
@@ -54,9 +54,9 @@ requires:
   capability: apply
   reason: Compare equality of cosets of the intersection with equality of cosets of K using the same representative
     quotient.
-- atom: grp.cosets.coset
+- atom: grp.cosets.coset-partitions
   capability: apply
-  reason: Use disjointness and coverage of the cosets to count those that meet H.
+  reason: Distinct left cosets of K are disjoint, so the number of those that meet H gives the size of the union HK.
 - atom: grp.cosets.cosets-same-size
   capability: apply
   reason: Count each coset in HK by the size of K.
@@ -131,4 +131,4 @@ techniques:
 lean:
   path: lean/Arche/Lessons/Homomorphisms/DiamondIndexRoutes.lean
   declaration: Arche.Lessons.Homomorphisms.DiamondIndexRoutes.matching
-  scope: "The coset rule and union, disjoint blocks, finite size and conditional index equality as cardinals, without normality."
+  scope: "The coset rule and union, disjoint blocks, finite size and conditional index equality as cardinals, without normality. A coset of K meeting H is represented as the class of an element of H."

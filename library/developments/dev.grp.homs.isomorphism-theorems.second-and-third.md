@@ -2,7 +2,7 @@
 id: dev.grp.homs.isomorphism-theorems.second-and-third
 title: What is a quotient of a subgroup, and a quotient of a quotient?
 status: draft
-commission: the entry "second-third" in docs/vision/maps/quotients.md (level-2 unit "quotients", the spine; the map is on pull request 586 and is not on this branch)
+commission: the entry "second-third" in docs/vision/maps/quotients.md (inquiry "quotients", issue 582, the spine)
 checks: dev.grp.homs.isomorphism-theorems.second-and-third/checks/
 purpose: >-
   Two questions that the correspondence theorem leaves, each answered by applying the first
@@ -130,7 +130,7 @@ The proofs are [[grp.homs.diamond-indices.proof-match-cosets]] and [[grp.homs.di
 
 ::check check-04
 
-One more variation suggests itself. Return to $H \le G$ and $N \trianglelefteq G$. The picture of $H$, $N$, $HN$ and $H \cap N$ looks symmetric in $H$ and $N$, and the indices match on both pairs of opposite sides. The isomorphism does not.
+One more variation suggests itself. Return to $H \le G$ and $N \trianglelefteq G$. The picture of $H$, $N$, $HN$ and $H \cap N$ looks symmetric in $H$ and $N$, and the indices match on both pairs of opposite sides. The isomorphism need not exist on the other pair.
 
 ::atom grp.homs.false-diamond-other-side
 

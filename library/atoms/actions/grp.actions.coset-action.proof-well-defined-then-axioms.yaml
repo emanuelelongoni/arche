@@ -21,7 +21,7 @@ body: |-
 
   *Step 6.* The kernel of the action is $\operatorname{core}_G(H)$, the largest normal subgroup of $G$ inside $H$. The kernel of an action is the intersection of the stabilisers of all the points ([[grp.actions.kernel-is-intersection-of-stabilisers]]). By Step 5 this is $\bigcap_{a \in G} aHa^{-1}$, which is $\operatorname{core}_G(H)$ by definition, and the core is the largest normal subgroup of $G$ inside $H$ ([[grp.cosets.core]]).
 
-  *Step 7.* The action is faithful exactly when $H$ contains no normal subgroup of $G$ other than $\lbrace e \rbrace$, and if $H$ is normal the kernel is $H$. The action is faithful when the kernel is $\lbrace e \rbrace$, that is when the largest normal subgroup of $G$ inside $H$ is $\lbrace e \rbrace$. If $H$ is normal, every conjugate $aHa^{-1}$ equals $H$ ([[grp.cosets.normal-subgroup]]), so the intersection is $H$. $\blacksquare$
+  *Step 7.* The action is faithful exactly when $H$ contains no normal subgroup of $G$ other than $\lbrace e \rbrace$, and if $H$ is normal the kernel is $H$. The action is faithful exactly when the kernel is $\lbrace e \rbrace$ ([[grp.actions.permutation-representation]]), that is when the largest normal subgroup of $G$ inside $H$ is $\lbrace e \rbrace$. If $H$ is normal, every conjugate $aHa^{-1}$ equals $H$ ([[grp.cosets.normal-subgroup]]), so the intersection is $H$. $\blacksquare$
 source:
   path: lessons/groups/actions/04-actions-on-cosets.md
   first: 248
@@ -51,6 +51,7 @@ references:
 - grp.actions.action
 - grp.actions.coset-action
 - grp.actions.kernel-is-intersection-of-stabilisers
+- grp.actions.permutation-representation
 - grp.actions.transitive-action
 - grp.cosets.core
 - grp.cosets.coset-equality
@@ -77,6 +78,9 @@ requires:
 - atom: grp.actions.kernel-is-intersection-of-stabilisers
   capability: apply
   reason: Turn the kernel into the intersection of all conjugates of H.
+- atom: grp.actions.permutation-representation
+  capability: apply
+  reason: Name the homomorphism that the action is, and read faithfulness as a trivial kernel.
 - atom: grp.cosets.core
   capability: apply
   reason: Identify the intersection of conjugates as the largest normal subgroup contained in H.
@@ -138,7 +142,10 @@ hypotheses:
   - s1
   - s2
   - s3
-  note: s1 and s2 cancel $a^{-1}a$; s3 is associativity and the identity law.
+  - s4
+  - s5
+  note: s1 and s2 cancel $a^{-1}a$; s3 is associativity and the identity law; s4 uses $ae = a$; s5 moves
+    $a$ to the other side.
 - hypothesis: H is a subgroup of G
   used_in:
   - s1
@@ -165,3 +172,7 @@ techniques:
   citation: Fixing the coset $aH$ is rewritten as $a^{-1}ga \in H$.
   span:
   - s5
+lean:
+  path: lean/Arche/Lessons/Actions/TransitiveRoutes.lean
+  declaration: Arche.Lessons.Actions.TransitiveRoutes.direct
+  scope: "Steps 1–7 prove descent, inverse permutations, action laws, transitivity, stabilisers and the kernel by intersection. The core is Mathlib's normalCore, the elements whose conjugates all lie in H. Includes maximality, faithfulness as trivial kernel, the normal case and the finite-index target."

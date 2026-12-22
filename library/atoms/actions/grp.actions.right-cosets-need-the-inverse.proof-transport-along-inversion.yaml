@@ -99,9 +99,10 @@ hypotheses:
 - hypothesis: G is a group
   used_in:
   - s1
+  - s2
   - s3
   - s4
-  note: s1 and s4 invert products; s3 uses that the permutation representation is a homomorphism.
+  note: s1 and s4 invert products; s2 uses that inverting twice changes nothing; s3 uses that the permutation representation is a homomorphism.
 - hypothesis: H is a subgroup of G
   used_in:
   - s1
@@ -117,3 +118,7 @@ techniques:
   span:
   - s3
   - s5
+lean:
+  path: lean/Arche/Lessons/Actions/TransitiveRoutes.lean
+  declaration: Arche.Lessons.Actions.TransitiveRoutes.transport
+  scope: "Steps 1–5 invert subsets, transport the action by a bijection, compute the right rule and transfer transitivity, stabilisers and kernel. Covers parts 1 and 2 only."

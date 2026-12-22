@@ -5,7 +5,7 @@ status: draft
 body: |-
   *The witness*
 
-  $D_4$ with $N = \langle s \rangle$ and $M = \lbrace e, r^2, s, r^2 s \rbrace$. Here $M$ has index $2$ in $D_4$, so it is normal, and $N$ has index $2$ in $M$, so it is normal in $M$. But the product of cosets is not defined: $rN = \lbrace r, rs \rbrace$, so $r$ and $rs$ name the same coset; yet $r \cdot r = r^2 \in r^2 N$, while $(rs) \cdot r = s \in N$, and $r^2 N = \lbrace r^2, r^2 s \rbrace \ne N$. No group of order less than $8$ is a witness ([[grp.cosets.false-normality-transitive]]).
+  $D_4$ with $N = \langle s \rangle$ and $M = \lbrace e, r^2, s, r^2 s \rbrace$. Here $M$ has index $2$ in $D_4$, so it is normal, and $N$ has index $2$ in $M$, so it is normal in $M$. But the product of cosets is not defined: $rN = \lbrace r, rs \rbrace$, so $r$ and $rs$ name the same coset; yet $r \cdot r = r^2 \in r^2 N$, while $(rs) \cdot r = s \in N$, and $r^2 N = \lbrace r^2, r^2 s \rbrace \ne N$. No group of order less than $8$ is a witness, because in none of them is there such a chain with $N$ not normal in $G$ ([[grp.cosets.false-normality-transitive.witness]]).
 
   *Where the argument fails*
 
@@ -16,7 +16,7 @@ source:
   last: 509
 refutes: grp.homs.false-third-without-normal-bottom
 references:
-- grp.cosets.false-normality-transitive
+- grp.cosets.false-normality-transitive.witness
 - grp.cosets.false-quotient-by-any-subgroup
 title: A reflection subgroup of the dihedral group of order eight
 gist: Two names of one coset of $\langle s \rangle$ in $D_4$ give products that lie in different cosets.

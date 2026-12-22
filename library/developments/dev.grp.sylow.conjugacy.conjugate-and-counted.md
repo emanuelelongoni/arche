@@ -149,7 +149,7 @@ A Sylow $p$-subgroup $R$ is fixed by $S$ when $sRs^{-1} = R$ for every $s \in S$
 
 ::check check-07
 
-So if $S$ fixes $R$, then $S \le R$, and then $S = R$, because $S$ is maximal. The only fixed point is $S$.
+So if $S$ fixes $R$, then $S \le R$, and then $S = R$, because $S$ is maximal. The only fixed point is $S$. The number of fixed points is $1$, and reading (c) gives $n_p$ modulo $p$.
 
 ::atom grp.sylow.number-is-one-modulo-p
 

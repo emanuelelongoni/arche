@@ -169,3 +169,16 @@ requires:
 - atom: grp.homs.kernel-normal
   capability: apply
   reason: Recognise the infinite cyclic translations as the normal kernel of the sign map.
+lean:
+  path: lean/Arche/Lessons/Products/DihedralRecognition.lean
+  declaration: Arche.Lessons.Products.DihedralRecognition.recognition
+  scope: >-
+    For any group G with elements r and s, assumes what the proof cites, namely a faithful action on
+    Z/n in which r is x+1 and s is -x, with n at least 3 and order 2n. In the infinite case it
+    assumes the same on Z and that every element is x+k or -x+k, which is the definition. That the
+    polygon group satisfies these assumptions is not proved here. From them proves steps 1 to 4 and
+    6, namely the generator relations, index two, normality, complement, signed product rule,
+    isomorphism and finite element orders. Unique normal forms are the bijectivity of that
+    isomorphism. In step 6 the sign is read from the normal form instead of the coefficient of x.
+    Step 5 shows that the twisted product is the direct product for n = 1 and 2; that these are D_1
+    and D_2 is the convention.

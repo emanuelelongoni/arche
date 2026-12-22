@@ -17,4 +17,10 @@ The arguments are standard. Points where the atoms differ from the map's specifi
 
 ## Evidence
 
-None. No Sage or GAP replay and no Lean certificate has been written for these atoms, and no agent other than the writer has read them. What needs a certificate is listed in the pull request that added this note.
+Each of the three statements has a Lean certificate, written by GPT-6.3 Astra and reviewed by Opus 5.6 (who added one clause to the third, that the action on the cosets of the trivial subgroup is left multiplication), linked from the statement and from its proof with its scope. There is no Sage or GAP replay.
+
+| Atoms | Declaration |
+|---|---|
+| N01, N02 | `Arche.Lessons.Actions.KernelStabilizers.transitive` |
+| N03, N04 | `Arche.Lessons.Actions.CosetKernel.cycle` |
+| N05, N06 | `Arche.Lessons.Actions.FaithfulDegrees.certificate` |

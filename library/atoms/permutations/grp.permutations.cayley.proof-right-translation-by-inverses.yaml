@@ -45,6 +45,16 @@ requires:
 - atom: grp.foundations.group
   capability: apply
   reason: Use the reversed order of factors when inverting a product and the bijectivity of inversion.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: The image ρ(G) is a subgroup of Sym(G), and so is its copy in Sₙ.
+- atom: grp.foundations.isomorphic-groups
+  capability: apply
+  reason: An injective homomorphism is an isomorphism onto its image, which gives G ≅ ρ(G).
+- atom: grp.homs.composite-of-homomorphisms
+  capability: apply
+  reason: Following ρ by the relabelling, or by conjugation with inversion, gives a homomorphism that
+    is again injective.
 - atom: grp.permutations.sym-depends-only-on-cardinality
   capability: apply
   reason: Transport the regular image to the symmetric group on n named labels.

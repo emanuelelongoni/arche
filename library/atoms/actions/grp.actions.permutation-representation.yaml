@@ -17,11 +17,11 @@ body: |-
 
   $$K = \lbrace g \in G : g \cdot x = x \text{ for every } x \in X \rbrace ,$$
 
-  is the *kernel of the action*. Two elements $g, h$ act in the same way, $\rho(g) = \rho(h)$, exactly when $h^{-1} g \in K$.
+  is the *kernel of the action*. Two elements $g, h$ act in the same way, $\rho(g) = \rho(h)$, exactly when $h^{-1} g \in K$ ([[grp.homs.fibres-of-homomorphism]]).
 
   *Faithful actions*
 
-  Let $G$ act on $X$ with permutation representation $\rho$. The action is *faithful* if $\rho$ is injective; since a homomorphism is injective exactly when its kernel is $\lbrace e \rbrace$ ([[grp.homs.homomorphism]]), the action is faithful exactly when the only element of $G$ fixing every point of $X$ is $e$.
+  Let $G$ act on $X$ with permutation representation $\rho$. The action is *faithful* if $\rho$ is injective; since a homomorphism is injective exactly when its kernel is $\lbrace e \rbrace$ ([[grp.homs.injective-iff-trivial-kernel]]), the action is faithful exactly when the only element of $G$ fixing every point of $X$ is $e$.
 
   *The trivial action*
 
@@ -31,7 +31,8 @@ source:
   first: 123
   last: 133
 references:
-- grp.homs.homomorphism
+- grp.homs.fibres-of-homomorphism
+- grp.homs.injective-iff-trivial-kernel
 title: The permutation representation of an action
 gist: An action seen as one homomorphism into a symmetric group, with the names for what that homomorphism
   loses and for the cases in which it loses nothing or everything.
@@ -55,3 +56,9 @@ requires:
 - atom: grp.homs.homomorphism
   capability: read
   reason: The kernel of the action is the kernel of the homomorphism ρ, and faithfulness is its injectivity.
+- atom: grp.homs.fibres-of-homomorphism
+  capability: state
+  reason: Two elements have the same image under ρ exactly when they differ by an element of its kernel.
+- atom: grp.homs.injective-iff-trivial-kernel
+  capability: state
+  reason: It turns the injectivity of ρ into the condition that only e fixes every point.

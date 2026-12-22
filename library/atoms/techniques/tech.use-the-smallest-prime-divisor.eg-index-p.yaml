@@ -21,14 +21,16 @@ body: |-
 
   *Witnesses for the last two rows*
 
-  In $S_4 \times C_2$, of order $48$, the subgroup $D_4 \times C_2$ has index $3$ and is not normal. In $F_{20}$ ([[grp.zoo.f20]]) each subgroup of order $4$ has index $5$ and is not normal, since there are five of them.
+  In $S_4 \times C_2$, of order $48$, the subgroup $D_4 \times C_2$ has index $3$ and is not normal. In $F_{20}$ ([[grp.zoo.f20]]) each subgroup of order $4$ has index $5$ and is not normal. There are five of them, the stabilisers of the five points on which $F_{20}$ acts ([[grp.zoo.f20-data-sheet]]); the translations carry any point to any other, so the five are conjugate to one another ([[grp.actions.stabilisers-conjugate]]).
 source:
   path: lessons/techniques/use-the-smallest-prime-divisor.md
   first: 125
   last: 139
 references:
 - grp.actions.smallest-prime-index
+- grp.actions.stabilisers-conjugate
 - grp.zoo.f20
+- grp.zoo.f20-data-sheet
 title: Index p, with the arithmetic in view
 gist: 'A table of $\gcd(|G|, \ell!)$ for five orders: the prime index $\ell$ forces normality when it
   is the smallest prime dividing $|G|$, and the gcd decides nothing in the two rows where it is not.'
@@ -44,6 +46,13 @@ requires:
 - atom: grp.zoo.f20
   capability: read
   reason: The witness of order 20 is that group; its subgroups of order 4 are named without being constructed.
+- atom: grp.zoo.f20-data-sheet
+  capability: read
+  reason: It lists the five subgroups of order 4 and says that they are the stabilisers of the five points.
+- atom: grp.actions.stabilisers-conjugate
+  capability: apply
+  reason: It makes those five stabilisers conjugate, since they belong to points of one orbit, so none is
+    normal.
 relations:
 - relation: illuminates
   target: grp.actions.smallest-prime-index

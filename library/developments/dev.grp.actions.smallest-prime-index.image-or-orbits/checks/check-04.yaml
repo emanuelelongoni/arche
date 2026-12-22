@@ -20,6 +20,9 @@ explanation: |-
 
   If $m$ divides $|G|$ then $q$ is a prime dividing $|G|$, and $p$ is the smallest such prime, so $q \ge p$. Neither $q < p$ nor $q = p$ follows from this alone: with $|G| = 15$, $p = 3$ and $m = 5$ the prime $q = 5$ divides $m$, and $5$ is neither smaller than $3$ nor equal to it.
 lean:
-  status: uncertified
-  reason: not yet written
-  scope: "To be certified. First blank: for every prime p, every natural number m dividing (p-1)! and every prime q dividing m, q < p; hence q > p and q = p are impossible under that premise. Second blank: for natural numbers N > 1 and m dividing N, with p the smallest prime factor of N, every prime q dividing m satisfies q ≥ p; and for N = 15, p = 3, m = 5, q = 5 the premise holds while q < p and q = p are both false. Together: a number m dividing both (p-1)! and N, with p the smallest prime factor of N, is 1."
+  path: lean/Arche/Developments/ActionsSmallestPrimeIndexImageOrOrbits/Check04.lean
+  declaration: Arche.Developments.ActionsSmallestPrimeIndexImageOrOrbits.Check04.certificate
+  scope: "Proves the strict upper bound from the factorial alone, excludes both alternatives, proves the lower bound from least primality and uses 5 dividing 15 to refute both alternatives as general consequences. Proves the combined divisibilities force one. The example is arithmetic only."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "GPT-6.3 Astra"

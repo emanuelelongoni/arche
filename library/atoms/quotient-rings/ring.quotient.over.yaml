@@ -1,0 +1,22 @@
+id: ring.quotient.over
+kind: statement
+cluster: quotient-rings
+status: draft
+title: An ideal inside a quotient ring
+gist: Cosets meeting a larger ideal form a two-sided ideal of the quotient.
+body: 'Let $I\subseteq J$ be two-sided ideals of a unital ring $R$, with no commutativity assumption.
+  Then
+
+  $$J/I=\{j+I:j\in J\}$$
+
+  is a two-sided ideal of $R/I$, and $a+I\in J/I$ exactly when $a\in J$.'
+source:
+  path: library/evidence/quotient-rings.md
+  original: true
+  first: 21
+  last: 21
+references: []
+requires:
+- atom: ring.quotient.ring
+  capability: read
+  reason: Give the containing ring for the classes meeting J.

@@ -377,6 +377,8 @@ import Arche.Lessons.Rings.IntegerDivisibility
 import Arche.Lessons.Rings.Subrings
 import Arche.Lessons.Rings.Characteristic
 import Arche.Lessons.Rings.BasicIdeals
+import Arche.Lessons.Rings.QuotientRings
+import Arche.Lessons.Rings.IdealLattice
 import Arche.Lessons.Rings.GaussianSplitting
 import Arche.Lessons.Rings.GaussianQuotients
 import Arche.Lessons.Rings.GaussianAxes

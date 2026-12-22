@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* $p$ is Gaussian prime exactly when $X^2+1$ is prime over $\mathbb F_p$. By the quoted principal ideal theorems both rings are principal ideal domains. Both generators are nonzero. The quoted quotient criterion tests each generator by asking whether its quotient is a field in the sense of [[ring.witt.field]]. The isomorphism of [[ring.gauss.quotients]] makes the answers identical.
 
-  *Step 2.* The polynomial is prime exactly when it has no root. Over the field [[ring.residues.prime-field]], prime and irreducible coincide for polynomials by the quoted principal ideal theorem. The leading coefficient remains $1$, so apply [[ring.reduction.quadratic]]. Even for $p=2$ the degree is two, but $1^2+1=0$ in that field, and $2=(1+i)(1-i)$ splits. Combining the two equivalences proves the Gaussian root test. $\blacksquare$
+  *Step 2.* $p$ is Gaussian prime exactly when $X^2+1$ has no root over $\mathbb F_p$. Over the field [[ring.residues.prime-field]], prime and irreducible coincide for polynomials by the quoted principal ideal theorem. The leading coefficient remains $1$, so apply [[ring.reduction.quadratic]]. Even for $p=2$ the degree is two, but $1^2+1=0$ in that field, and $2=(1+i)(1-i)$ splits. Combining the two equivalences therefore tests the original integer by the absence of a root. $\blacksquare$
 requires:
 - atom: ring.witt.field
   capability: read
@@ -46,7 +46,7 @@ steps:
   output: $p$ is Gaussian prime exactly when $X^2+1$ is prime over $\mathbb F_p$.
 - id: s2
   title: Use the degree
-  output: The polynomial is prime exactly when it has no root.
+  output: $p$ is Gaussian prime exactly when $X^2+1$ has no root over $\mathbb F_p$.
   after:
   - s1
 hypotheses:

@@ -82,7 +82,7 @@ theorem normFacts :
   ⟨inferInstance, coordinates.1, coordinates.2.1, coordinates.2.2, mult, nz,
    fun _ hz => pos hz, arithmetic⟩
 
-theorem obstruction : (¬ ∃ z : R, Side z) ∧ (Criterion → ¬ Arche.Lessons.Rings.Euclid.IsEuclideanDomain R) :=
+theorem obstruction : (¬ ∃ z : R, Side z) ∧ (¬ Arche.Lessons.Rings.Euclid.IsEuclideanDomain R) :=
   ⟨noSide,noEuclidean⟩
 
 theorem almostPrincipal : Arche.Almost.Pair δ ∧ IsPrincipalIdealRing R := ⟨almost,principal⟩

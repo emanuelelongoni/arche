@@ -7,7 +7,7 @@ gist: The quadratic norm makes $\mathbb Z[(1+\sqrt{-19})/2]$ almost Euclidean an
 body: |-
   In the integral domain $R=\mathbb Z+\mathbb Z\theta$ of [[ring.euclid.nineteen]], with $\theta=(1+i\sqrt{19})/2$, the function
   $$N(c+d\theta)=c^2+cd+5d^2$$
-  makes $(R,N)$ an almost Euclidean pair [[ring.euclid.almost]]. In particular $R$ is a principal ideal domain in the sense of [[ring.euclid.almost-iff-principal]].
+  makes $(R,N)$ an almost Euclidean pair [[ring.euclid.almost]]. In particular $R$ is a principal ideal domain in the sense of [[ring.euclid.generator]].
 source:
   path: library/evidence/minus-nineteen.md
   original: true
@@ -19,6 +19,6 @@ requires:
 - atom: ring.euclid.almost
   capability: read
   reason: Read the three conditions to be checked.
-- atom: ring.euclid.almost-iff-principal
+- atom: ring.euclid.generator
   capability: read
   reason: Interpret the conclusion about every ideal.

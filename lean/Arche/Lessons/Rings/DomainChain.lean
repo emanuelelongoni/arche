@@ -21,7 +21,25 @@ theorem principalOfDivision (A : Type) [CommRing A] [IsDomain A]
 theorem polynomialGap : UniqueFactorizationMonoid ℤ[X] ∧ ¬ IsPrincipalIdealRing ℤ[X] := by
   refine ⟨inferInstance, ?_⟩
   intro h
-  exact Int.not_isField (Ideal.IsField.of_isPrincipalIdealRing_polynomial (R := ℤ))
+  let I : Ideal ℤ[X] := Ideal.span {C 2,X}
+  obtain ⟨⟨g,e⟩⟩ := h.principal I
+  change I = Ideal.span {g} at e
+  have d : g ∣ C (2:ℤ) := Ideal.mem_span_singleton.mp (e ▸ (show C 2 ∈ I from
+    Ideal.subset_span (by simp)))
+  have dx : g ∣ X := Ideal.mem_span_singleton.mp (e ▸ (show X ∈ I from
+    Ideal.subset_span (by simp)))
+  obtain ⟨v,hv⟩ := dx
+  rcases (irreducible_X (R := ℤ)).isUnit_or_isUnit hv with u|u
+  · have one : 1 ∈ I := by rw [e]; exact Ideal.mem_span_singleton.mpr (isUnit_iff_dvd_one.mp u)
+    obtain ⟨a,b,t⟩ := Ideal.mem_span_pair.mp one
+    have := congrArg (eval (0:ℤ)) t
+    simp at this
+    omega
+  · obtain ⟨a,ha⟩ := d
+    obtain ⟨b,hb⟩ := isUnit_iff_dvd_one.mp u
+    have t : C (2:ℤ) = X * (b*a) := by rw [ha,hv,mul_assoc,← mul_assoc v,← hb,one_mul]
+    have := congrArg (eval (0:ℤ)) t
+    norm_num at this
 
 theorem noFactors (none : ∀ f : S, ¬ Irreducible f)
     (proper : ∃ f : S, f ≠ 0 ∧ ¬ IsUnit f) : ¬ fd S := by
@@ -37,8 +55,6 @@ theorem noFactors (none : ∀ f : S, ¬ Irreducible f)
 
 theorem chain (R : Type) [CommRing R] [IsDomain R]
     (principal : IsPrincipalIdealRing R) (noDivision : ¬ IsEuclideanDomain R)
-    (pid : ∀ (A : Type) [CommRing A] [IsDomain A] [IsPrincipalIdealRing A],
-      UniqueFactorizationMonoid A)
     (graph : ∀ (A : Type) [CommRing A] [IsDomain A],
       (UniqueFactorizationMonoid A ↔ fd A ∧ IsGCDMonoid A) ∧
       (UniqueFactorizationMonoid A ↔ fd A ∧ ip A))
@@ -65,16 +81,14 @@ theorem chain (R : Type) [CommRing R] [IsDomain R]
     exact ⟨s,hs,e ▸ Associated.refl _⟩
   have fail : ¬ ip Q := fun h => three.2 (h _ three.1)
   have notUnique : ¬ UniqueFactorizationMonoid Q := fun h => fail (((graph Q).2.mp h).2)
-  exact ⟨fun A _ _ => ⟨principalOfDivision A,fun _ => pid A,graph A⟩,
+  exact ⟨fun A _ _ => ⟨principalOfDivision A,fun _ => inferInstance,graph A⟩,
     ⟨inferInstance,principal,noDivision⟩,polynomialGap,
     ⟨domainQ,factors,notUnique,fun g => notUnique ((graph Q).1.mpr ⟨factors,g⟩),fail⟩,
     ⟨domainS,noFactors none proper⟩⟩
 
 open Arche.Minus19
 
-theorem strictChain (criterion : Criterion)
-    (pid : ∀ (A : Type) [CommRing A] [IsDomain A] [IsPrincipalIdealRing A],
-      UniqueFactorizationMonoid A)
+theorem strictChain
     (graph : ∀ (A : Type) [CommRing A] [IsDomain A],
       (UniqueFactorizationMonoid A ↔ fd A ∧ IsGCDMonoid A) ∧
       (UniqueFactorizationMonoid A ↔ fd A ∧ ip A))
@@ -93,6 +107,6 @@ theorem strictChain (criterion : Criterion)
     (UniqueFactorizationMonoid ℤ[X] ∧ ¬ IsPrincipalIdealRing ℤ[X]) ∧
     (IsDomain Q ∧ fd Q ∧ ¬ UniqueFactorizationMonoid Q ∧ ¬ IsGCDMonoid Q ∧ ¬ ip Q) ∧
     (IsDomain S ∧ ¬ fd S) := by
-  exact chain R principal (noEuclidean criterion) pid graph domainQ descent three domainS none proper
+  exact chain R principal noEuclidean graph domainQ descent three domainS none proper
 
 end Arche.DomainChain

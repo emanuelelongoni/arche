@@ -19,7 +19,7 @@ body: |-
   $$N(\theta-1)=5,\qquad N(\theta)=5,\qquad N(\theta+1)=7.$$
   If $t=zq$, then $N(t)=N(z)N(q)$. But neither $4$ nor $9$, the two possible norms of $z$, divides $5$ or $7$.
 
-  *Step 3.* The ring is not Euclidean. It fails the inverse requirement for a field [[ring.witt.field]] because $2$ is a nonzero nonunit by [[ring.euclid.nineteen]]. We quote the side divisor criterion. A Euclidean domain that is not a field has a universal side divisor. Applying that implication to any proposed Euclidean pair [[ring.euclid.norm]] contradicts the preceding test. $\blacksquare$
+  *Step 3.* The ring is not Euclidean. Suppose a Euclidean pair [[ring.euclid.norm]] existed. The nonzero nonunits include $2$ by [[ring.euclid.nineteen]], so their natural number values have a least member. Choose $z$ attaining it. Dividing any $b$ by $z$ gives a remainder that is zero or has smaller value. In the latter case the minimum forces the remainder to be a unit. Thus $z$ would be a universal side divisor, contradicting the preceding test. $\blacksquare$
 source:
   path: library/evidence/minus-nineteen.md
   original: true
@@ -33,10 +33,7 @@ requires:
   reason: Force a unit cofactor of a nonunit divisor of an irreducible.
 - atom: ring.euclid.norm
   capability: read
-  reason: Apply the criterion to the norm that actually controls division.
-- atom: ring.witt.field
-  capability: read
-  reason: Exclude the field exception using the nonunit integer $2$.
+  reason: Use division by a least nonunit and the strict remainder inequality.
 parts:
 - id: idea
   title: The idea
@@ -62,16 +59,13 @@ hypotheses:
   - integer
   - theta
   - criterion
-- hypothesis: The proposed divisor is a nonunit with zero or unit remainders for all dividends.
-  used_in:
-  - integer
-  - theta
 lean:
   path: lean/Arche/Lessons/Rings/MinusNineteen.lean
   declaration: Arche.Minus19.obstruction
-  scope: Unconditionally excludes a side divisor using both dividends. The last implication takes the quoted
-    nonfield criterion explicitly. A separate compilation supplies it from existsSide.
+  scope: Tests both dividends and minimises the proposed division norm on nonzero nonunits to exclude every Euclidean pair.
 proves: ring.euclid.nineteen-obstruction
-annotations:
-  quoted:
-  - A Euclidean domain that is not a field has a universal side divisor.
+techniques:
+- atom: tech.choose-an-extremal-object
+  span:
+  - criterion
+  citation: Minimise the proposed division norm among nonzero nonunits to force unit remainders.

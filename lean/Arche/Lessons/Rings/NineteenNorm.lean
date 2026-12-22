@@ -87,7 +87,7 @@ theorem arithmetic : (∀ z : R, IsUnit z ↔ z = 1 ∨ z = -1) ∧
   omega
 
 def Side (z : R) : Prop := z ≠ 0 ∧ ¬ IsUnit z ∧ ∀ b : R, ∃ q r, b = q*z+r ∧ (r = 0 ∨ IsUnit r)
-def Criterion := IsEuclideanDomain R → ¬ IsField R → ∃ z : R, Side z
+
 
 theorem choices {z : R} (h : Side z) (x : R) : z ∣ x ∨ z ∣ x-1 ∨ z ∣ x+1 := by
   obtain ⟨q,r,e,hr⟩ := h.2.2 x
@@ -123,12 +123,23 @@ theorem noSide : ¬ ∃ z : R, Side z := by
     · right; have := de _ d; norm_num [N,θ] at this; exact this
   rcases hn with e|e <;> rw [e] at hd <;> exact absurd hd (by decide)
 
-theorem noEuclidean (h : Criterion) : ¬ IsEuclideanDomain R := by
-  intro ed
+theorem noEuclidean : ¬ IsEuclideanDomain R := by
+  classical
+  rintro ⟨d,_,div⟩
+  let P := fun n => ∃ z : Nonzero R, ¬ IsUnit z.1 ∧ d z = n
+  have two := arithmetic.2.2.1
+  have hp : ∃ n, P n := ⟨_,⟨2,two.ne_zero⟩,two.not_isUnit,rfl⟩
+  obtain ⟨z,hu,hz⟩ := Nat.find_spec hp
   apply noSide
-  apply h ed
-  intro field
-  obtain ⟨u,hu⟩ := field.mul_inv_cancel arithmetic.2.2.1.ne_zero
-  exact arithmetic.2.2.1.not_isUnit (IsUnit.of_mul_eq_one u hu)
+  refine ⟨z.1,z.2,hu,?_⟩
+  intro b
+  obtain ⟨q,r,e,hr⟩ := div z b
+  refine ⟨q,r,e,?_⟩
+  rcases hr with zero|⟨nr,lt⟩
+  · exact Or.inl zero
+  right
+  by_contra nu
+  rw [hz] at lt
+  exact Nat.find_min hp lt ⟨⟨r,nr⟩,nu,rfl⟩
 
 end Arche.Minus19

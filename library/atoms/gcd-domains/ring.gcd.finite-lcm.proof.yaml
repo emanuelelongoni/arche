@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* For $d\in\operatorname{lcm}(A)$ the families $(A,b)$ and $(d,b)$ have identical common multiples. If every entry of $A$ divides $e$, leastness gives $d\mid e$. Conversely $d\mid e$ gives $a\mid d\mid e$ for every $a\in A$. In both descriptions we also require $e$ to be a multiple of $b$. The sets are identical, so their least elements under divisibility are identical too.
 
-  *Step 2.* Every nonempty finite family admits an lcm. The only entry of a singleton is itself an lcm. For a longer family, induction gives an lcm $d$ of all but one entry $b$. By the pair hypothesis $d,b$ have an lcm, which is an lcm for the whole family by the equality of sets. $\blacksquare$
+  *Step 2.* Every nonempty finite family admits an lcm. For the singleton $\{a\}$, $a$ divides itself and divides every multiple of $a$, so it is an lcm. For a longer family, induction gives an lcm $d$ of all but one entry $b$. By the pair hypothesis $d,b$ have an lcm, which is an lcm for the whole family by the equality of sets. $\blacksquare$
 source:
   path: library/evidence/common-factors.md
   original: true
@@ -36,7 +36,7 @@ steps:
   output: For $d\in\operatorname{lcm}(A)$ the families $(A,b)$ and $(d,b)$ have identical common multiples.
 - id: s2
   title: Adjoin one entry
-  output: Every nonempty finite family admits a lcm.
+  output: Every nonempty finite family admits an lcm.
   after:
   - s1
 hypotheses:
@@ -46,7 +46,7 @@ hypotheses:
 - hypothesis: The family is finite and nonempty.
   used_in:
   - s2
-- hypothesis: Each pair has a lcm.
+- hypothesis: Each pair has an lcm.
   used_in:
   - s2
 lean:

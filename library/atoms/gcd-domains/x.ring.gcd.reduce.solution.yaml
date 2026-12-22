@@ -13,7 +13,9 @@ body: |-
 
   *Step 1.* There are unique $a,b$ with $x=da$, $y=db$. Existence follows from divisibility. Since $d=0$ would force $x=y=0$, cancellation gives uniqueness. If both entries vanished, $d=0$ would indeed be a gcd and the quotients would be undefined.
 
-  *Step 2.* We have $\gcd(x/d,y/d)=R^\times$. Apply [[ring.gcd.reduce]] to the factorizations. Its key identity is $$d=dc,\qquad c\in\gcd(a,b).$$ Since $d\ne0$, $c=1$. Thus every common divisor is a unit and the gcds are exactly the units, which proves relative primality as well. $\blacksquare$
+  *Step 2.* We have $\gcd(x/d,y/d)=R^\times$. Apply [[ring.gcd.reduce]] to the factorizations. Its key identity is
+  $$d=dc,\qquad c\in\gcd(a,b).$$
+  Since $d\ne0$, $c=1$. Thus every common divisor is a unit and the gcds are exactly the units, which proves relative primality as well. $\blacksquare$
 source:
   path: library/evidence/common-factors.md
   original: true
@@ -55,5 +57,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/CommonFactors.lean
   declaration: Arche.CommonFactors.reducePair
-  scope: The reduction theorem gives the whole class for any exact quotients and any chosen gcd.
+  scope: The reduction theorem gives the whole class for any exact quotients and any chosen gcd. The companion
+    exactQuotients supplies nonvanishing, existence and uniqueness of both exact quotients.
 solves: x.ring.gcd.reduce

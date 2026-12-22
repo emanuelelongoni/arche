@@ -13,7 +13,9 @@ body: |-
 
   *Step 1.* For $d\in\gcd(x,y)$ with $x,y$ not both zero we have $d\ne0$. Write $x=da$, $y=db$ because $d$ divides both entries. If $d=0$ both entries would vanish. Thus cancellation also makes $a,b$ uniquely determined.
 
-  *Step 2.* The identity is a gcd of $a,b$. Apply [[ring.gcd.scale]] to $a,b$ with scalar $d$. Its existence hypothesis holds because $$d\in\gcd(da,db)=d\gcd(a,b).$$ Hence $d=dc$ for some gcd $c$ of $a,b$. Cancelling $d$ gives $c=1$.
+  *Step 2.* The identity is a gcd of $a,b$. Apply [[ring.gcd.scale]] to $a,b$ with scalar $d$. The scaled family has a gcd by our choice of $d$. Thus
+  $$d\in\gcd(da,db)=d\gcd(a,b).$$
+  Hence $d=dc$ for some gcd $c$ of $a,b$. Cancelling $d$ gives $c=1$.
 
   *Step 3.* The quotients are relatively prime and $\gcd(a,b)=R^\times$. Every common divisor divides the gcd $1$ and hence is a unit. By [[ring.gcd.classes]] every associate of $1$ is a gcd, and these associates are exactly the units since $1$ divides every element. $\blacksquare$
 source:
@@ -65,5 +67,6 @@ lean:
   path: lean/Arche/Lessons/Rings/CommonFactors.lean
   declaration: Arche.CommonFactors.reducePair
   scope: Express the two exact quotients by factorizations. Exclude d = 0, descend the given gcd, cancel and
-    apply classes.
+    apply classes. The companion exactQuotients supplies nonvanishing, existence and uniqueness of both exact
+    quotients.
 proves: ring.gcd.reduce

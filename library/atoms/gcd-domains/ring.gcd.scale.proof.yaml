@@ -11,9 +11,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every $x\in\gcd(rA)$ has the form $rd$ with $d\in\gcd(A)$. Since $r\mid x$, write $x=rd$. For each $a\in A$ we have $rd\mid ra$, hence $d\mid a$ by cancellation. If $e$ divides every entry, [[ring.gcd.divisors]] gives $$re\in\operatorname{cd}(rA),\qquad re\mid x=rd.$$ Cancelling the nonzero $r$ gives $e\mid d$, proving greatestness.
+  *Step 1.* Every $x\in\gcd(rA)$ has the form $rd$ with $d\in\gcd(A)$. Since $r$ divides every $ra$, it divides the gcd $x$. Write $x=rd$. For each $a\in A$ we have $rd\mid ra$, hence $d\mid a$ by cancellation. If $e$ divides every entry, [[ring.gcd.divisors]] gives
+  $$re\in\operatorname{cd}(rA),\qquad re\mid x=rd.$$
+  Cancelling the nonzero $r$ gives $e\mid d$, proving greatestness.
 
-  *Step 2.* The original gcd set is nonempty and every $c\in\gcd(A)$ gives $rc\in\gcd(rA)$. Choose an existing scaled gcd $x=rd$ because every scaled gcd has this form. The gcds $d,c$ divide each other by [[ring.gcd.classes]], so $rd,rc$ divide each other too. By the same class theorem for $rA$, $rc$ is also a gcd. This supplies the reverse inclusion. $\blacksquare$
+  *Step 2.* The original gcd set is nonempty and every $c\in\gcd(A)$ gives $rc\in\gcd(rA)$. By hypothesis there is a scaled gcd $x$. Write $x=rd$ with $d$ an original gcd. The gcds $d,c$ divide each other by [[ring.gcd.classes]], so $rd,rc$ divide each other too. By the same class theorem for $rA$, $rc$ is also a gcd. This supplies the reverse inclusion. $\blacksquare$
 source:
   path: library/evidence/common-factors.md
   original: true

@@ -365,4 +365,30 @@ theorem zeroFailure :
   refine ⟨((zeroScale (by simp) _).1).mpr rfl,?_,((zeroScale (by simp) _).2).mpr rfl,?_⟩
   · rintro ⟨d,h,_⟩; exact failure.1 ⟨d,h⟩
   · rintro ⟨d,h,_⟩; exact failure.2 ⟨d,h⟩
+
+theorem exactQuotients {x y d : R} (ne : x ≠ 0 ∨ y ≠ 0) (hd : G [x,y] d) :
+    d ≠ 0 ∧ (∃! a, x = d*a) ∧ (∃! b, y = d*b) ∧
+    ∀ a b, x = d*a → y = d*b → ∀ e, CD [a,b] e ↔ IsUnit e := by
+  obtain ⟨a,ha⟩ := hd.1 x (by simp)
+  obtain ⟨b,hb⟩ := hd.1 y (by simp)
+  have dn : d ≠ 0 := by rintro rfl; simp [ha,hb] at ne
+  refine ⟨dn,⟨a,ha,fun _ h => mul_left_cancel₀ dn (h.symm.trans ha)⟩,
+    ⟨b,hb,fun _ h => mul_left_cancel₀ dn (h.symm.trans hb)⟩,?_⟩
+  intro u v hu hv e
+  have g : G [u,v] 1 := (reducePair ne hd hu hv 1).mpr isUnit_one
+  exact ⟨fun h => isUnit_of_dvd_one (g.2 e h),fun h _ _ => h.dvd⟩
+
+theorem zeroImage {A : List R} (ne : A ≠ []) :
+    ((∀ x, G (times 0 A) x ↔ ∃ d, G A d ∧ x=0*d) ↔ ∃ d, G A d) ∧
+    ((∀ x, L (times 0 A) x ↔ ∃ d, L A d ∧ x=0*d) ↔ ∃ d, L A d) := by
+  have helper (P : R → Prop) :
+      ((∀ x, x = 0 ↔ ∃ d, P d ∧ x = 0*d) ↔ ∃ d, P d) := by
+    constructor
+    · intro h
+      obtain ⟨d,hp,_⟩ := (h 0).mp rfl
+      exact ⟨d,hp⟩
+    · rintro ⟨d,hp⟩ x
+      exact ⟨fun h => ⟨d,hp,by simp [h]⟩,by rintro ⟨e,_,rfl⟩; simp⟩
+  simp only [fun x => (zeroScale ne x).1,fun x => (zeroScale ne x).2]
+  exact ⟨helper _,helper _⟩
 end Arche.CommonFactors

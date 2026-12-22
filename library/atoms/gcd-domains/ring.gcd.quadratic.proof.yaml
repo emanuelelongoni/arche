@@ -11,11 +11,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $t=\sqrt{-3}$, $\alpha=1+t$, $\beta=1-t$, we have $\alpha^2=-2\beta$, $\alpha\beta=4$, and the units of $\mathbb Z[t]$ are $\pm1$. Expanding gives $1+2t+t^2=-2+2t$ and $1-t^2=4$. Conjugation replaces $t$ by $-t$ and preserves multiplication, so $$N(a+bt)=(a+bt)(a-bt)=a^2+3b^2$$ is multiplicative. It vanishes only at zero, so a product of nonzero elements cannot vanish. A unit must have norm $1$, forcing $b=0$ and $a=\pm1$, both units.
+  *Step 1.* For $t=\sqrt{-3}$, $\alpha=1+t$, $\beta=1-t$, we have $\alpha^2=-2\beta$, $\alpha\beta=4$, and the units of $\mathbb Z[t]$ are $\pm1$. Expanding gives $1+2t+t^2=-2+2t$ and $1-t^2=4$. Every element is $a+bt$ for integers $a,b$. Conjugation replaces $t$ by $-t$ and preserves multiplication, so
+  $$N(a+bt)=(a+bt)(a-bt)=a^2+3b^2$$
+  is multiplicative. It vanishes only at zero, so a product of nonzero elements cannot vanish. A unit must have norm $1$, forcing $b=0$ and $a=\pm1$, both units.
 
   *Step 2.* The elements $2,\alpha,\beta$ are irreducible and pairwise nonassociate. Each has norm $4$ and is a nonzero nonunit. In a factorization into two nonunits both norms would have to be $2$. But $a^2+3b^2=2$ forces $b=0$ and then $a^2=2$, impossible in the integers. Thus a divisor of each element is either a unit or the element up to sign. None of the three agree up to sign, so no two divide one another.
 
-  *Step 3.* The divisors of $4$ are precisely $\pm1,\pm2,\pm4,\pm\alpha,\pm\beta$. For $zw=4$ the norms multiply to $16$. Interchanging factors if necessary, take $N(z)\le4$. It divides $16$, so the only possibilities are $1,2,4$, and $2$ was excluded. Norm $1$ gives $z=\pm1$ with partner $\pm4$. For norm $4$ we solve $$a^2+3b^2=4.$$ If $b=0$ then $a=\pm2$. If $|b|=1$ then $a=\pm1$. Larger $|b|$ are impossible. Thus up to sign the possibilities are $2,\alpha,\beta$, with respective partners $2,\beta,\alpha$. Cancellation makes each partner unique. $\blacksquare$
+  *Step 3.* The divisors of $4$ are precisely $\pm1,\pm2,\pm4,\pm\alpha,\pm\beta$. For $zw=4$ the norms multiply to $16$. Interchanging factors if necessary, take $N(z)\le4$. It divides $16$, so the only possibilities are $1,2,4$, and $2$ was excluded. Norm $1$ gives $z=\pm1$ with partner $\pm4$. For norm $4$ we solve
+  $$a^2+3b^2=4.$$
+  If $b=0$ then $a=\pm2$. If $|b|=1$ then $a=\pm1$. Larger $|b|$ are impossible. Thus up to sign the possibilities are $2,\alpha,\beta$, with respective partners $2,\beta,\alpha$. Cancellation makes each partner unique. $\blacksquare$
 source:
   path: library/evidence/common-factors.md
   original: true

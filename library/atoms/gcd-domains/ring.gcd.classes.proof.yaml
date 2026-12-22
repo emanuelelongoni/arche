@@ -11,6 +11,8 @@ body: |-
 
   *The argument*
 
+  For any element $d$, write $[d]$ for all $e$ with $e\mid d$ and $d\mid e$.
+
   *Step 1.* If $d$ is a gcd then $\gcd(A)=[d]$. Any other gcd $e$ divides $d$ because $e$ is a common divisor, and the same reasoning gives $d\mid e$. Conversely for $e\in[d]$, [[ring.gcd.bounds]] makes $e$ a common divisor. Every common divisor $c$ satisfies $c\mid d\mid e$, so $e$ is greatest.
 
   *Step 2.* If $d$ is an lcm then $\operatorname{lcm}(A)=[d]$. Each of two least multiples divides the other. Conversely an associate $e$ of $d$ remains a common multiple by [[ring.gcd.bounds]]. For every common multiple $c$ we have $e\mid d\mid c$, making $e$ least. $\blacksquare$

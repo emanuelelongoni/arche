@@ -13,7 +13,9 @@ body: |-
 
   *Step 1.* For $\alpha=1+\sqrt{-3}$ and $\beta=1-\sqrt{-3}$ the common divisors and gcds in $\mathbb Z[\sqrt{-3}]$ are $\pm1$. By [[ring.gcd.quadratic]], the nonunit divisors of $\alpha$ are $\pm\alpha$ and those of $\beta$ are $\pm\beta$. The lists do not meet. The remaining divisors $\pm1$ divide each other and hence are both greatest. Multiplying them by the divisors of $\alpha$ gives just $\pm1,\pm\alpha$.
 
-  *Step 2.* The common divisors of $\alpha^2,\alpha\beta$ are $\pm1,\pm2,\pm\alpha,\pm\beta$. By [[ring.gcd.quadratic]] we need only test divisors of $4$. The identity $$\alpha^2=-2\beta$$ supplies $2,\beta$, and $\alpha$ divides its own square. Units and negatives also work. But $4\mid-2\beta$ would imply $2\mid\beta$ by cancellation, impossible by the same divisor lists. This excludes both signs of $4$.
+  *Step 2.* The common divisors of $\alpha^2,\alpha\beta$ are $\pm1,\pm2,\pm\alpha,\pm\beta$. By [[ring.gcd.quadratic]] we need only test divisors of $4$. The identity
+  $$\alpha^2=-2\beta$$
+  supplies $2,\beta$, and $\alpha$ divides its own square. Units and negatives also work. But $4\mid-2\beta$ would imply $2\mid\beta$ by cancellation, impossible by the same divisor lists. This excludes both signs of $4$.
 
   *Step 3.* The scaled pair has no gcd and the original pair has no lcm. Any scaled gcd must be divisible by $\alpha$ and $\beta$. A unit cannot be divisible by either. Each nonunit on the scaled list is associated with just one of $2,\alpha,\beta$, which are incomparable by [[ring.gcd.quadratic]]. Thus none is divisible by both. Conversely both scaled entries are multiples of $\alpha$ and $\beta$. An original lcm would have to divide both scaled entries while being divisible by $\alpha,\beta$, exactly the impossible combination. $\blacksquare$
 source:

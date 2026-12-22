@@ -11,7 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The identity divides each entry and each entry divides the product. For every position $i$, $$a_i=1a_i,\qquad \prod_j a_j=a_i\prod_{j\ne i}a_j.$$ This even works when $a_i=0$, since it requires no cancellation.
+  *Step 1.* The identity divides each entry and each entry divides the product. For every position $i$,
+  $$a_i=1a_i,\qquad \prod_j a_j=a_i\prod_{j\ne i}a_j.$$
+  This even works when $a_i=0$, since it requires no cancellation.
 
   *Step 2.* Each associate of a common bound is the same kind of bound. If $x\mid y$ and $y\mid x$, then $x\mid a$ gives $y\mid x\mid a$, while $a\mid x$ gives $a\mid x\mid y$. These implications apply to every entry. $\blacksquare$
 source:
@@ -41,7 +43,8 @@ hypotheses:
 - hypothesis: The ring is an integral domain.
   used_in:
   - s1
-  note: A commutative monoid suffices for the products.
+  - s2
+  note: A commutative monoid suffices for the product and for transitivity of divisibility.
 - hypothesis: There are finitely many positions.
   used_in:
   - s1

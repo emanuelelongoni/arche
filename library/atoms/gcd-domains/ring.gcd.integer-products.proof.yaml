@@ -13,9 +13,13 @@ body: |-
 
   *Step 1.* Every product of the proposed kind divides every $ra$. If $e\mid r$ and $d$ divides every entry of $A$, then $ed$ divides every scaled entry by [[ring.gcd.divisors]].
 
-  *Step 2.* For $x\in\operatorname{cd}(rA)$ with $(x,r)\ne(0,0)$ write $x=gd$, $r=gs$ with $ud+vs=1$. Choose the positive gcd $g$ of $x,r$. By [[grp.foundations.lattice-of-z]] applied to their absolute values and absorbing signs in the coefficients, $g=ux+vr$. Substitution gives $$g=g(ud+vs).$$ Cancelling $g\ne0$ gives the identity. It concerns $d,s$, since for $x=4,r=2$ we have $d=2$ and $s=1$.
+  *Step 2.* For $x\in\operatorname{cd}(rA)$ with $(x,r)\ne(0,0)$ write $x=gd$, $r=gs$ with $ud+vs=1$. Choose the positive gcd $g$ of $x,r$. By [[grp.foundations.lattice-of-z]] applied to their absolute values and absorbing signs in the coefficients, $g=ux+vr$. Substitution gives
+  $$g=g(ud+vs).$$
+  Cancelling $g\ne0$ gives the identity. It concerns $d,s$, since for $x=4,r=2$ we have $d=2$ and $s=1$.
 
-  *Step 3.* Each $x\in\operatorname{cd}(rA)$ is in the product set. For the nonzero gcd case $gd\mid gsa$ gives $d\mid sa$ by cancellation. Therefore $$a=u da+v sa$$ is divisible by $d$ for each entry. This gives $x=gd$ with $g\mid r$ and $d\in\operatorname{cd}(A)$. If $x=r=0$, use $0=0\cdot1$ since $0\mid0$ and $1$ divides every entry. $\blacksquare$
+  *Step 3.* Each $x\in\operatorname{cd}(rA)$ is in the product set. When $g\ne0$, the divisibility $x\mid ra$ means $gd\mid gsa$, which gives $d\mid sa$ by cancellation. Therefore
+  $$a=u da+v sa$$
+  is divisible by $d$ for each entry. This gives $x=gd$ with $g\mid r$ and $d\in\operatorname{cd}(A)$. If $x=r=0$, use $0=0\cdot1$ since $0\mid0$ and $1$ divides every entry. $\blacksquare$
 source:
   path: library/evidence/common-factors.md
   original: true

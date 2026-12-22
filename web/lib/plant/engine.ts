@@ -99,6 +99,7 @@ export class PlantEngine {
 
   destroy() {
     cancelAnimationFrame(this.raf);
+    clearTimeout(this.ahead);
     for (const f of this.off) f();
     for (const l of this.labels.values()) l.el.remove();
   }
@@ -395,8 +396,8 @@ export class PlantEngine {
         let near = (this.scene.tall ? 18 : 13) / this.view.k;
         this.scene.roots.forEach((o, i) => {
           for (const c of o.paths) {
-            for (let t = 0.04; t <= 1; t += 0.04) {
-              const q = onCubic(c, t);
+            for (let n = 3; n <= 80; n++) {
+              const q = onCubic(c, n / 80);
               const d = Math.hypot(q.x - w.x, q.y - w.y);
               if (d < near) {
                 near = d;
@@ -1034,6 +1035,7 @@ export class PlantEngine {
     return l;
   }
 
+  private ahead = 0;
   private slots = new Map<number, Map<number, Slot>>();
 
   /**
@@ -1047,58 +1049,73 @@ export class PlantEngine {
     const { scene } = this;
     const mine = scene.canopies[canopy].devs;
     const { k, x: cx, y: cy } = this.viewOf({ type: "canopy", index: canopy });
-    const walk = (c: Cubic) => Array.from({ length: 41 }, (_, i) => onCubic(c, i / 40)).map((p) => ({ x: p.x * k, y: p.y * k }));
+    const walk = (c: Cubic) => Array.from({ length: 31 }, (_, i) => onCubic(c, i / 30)).map((p) => ({ x: p.x * k, y: p.y * k }));
     const lines = [...scene.stems.filter((s) => mine.includes(s.to)).map((s) => walk(s.path)), ...mine.map((i) => walk(scene.devs[i].frond))];
     const leaves = mine.flatMap((i) => scene.leaves.slice(...scene.devs[i].leaves).map((l) => ({ x: l.mid.x * k, y: l.mid.y * k })));
+
+    // How the words fall for each width and side. All are set and then all are read, so that the page is laid out once for each.
+    const labels = new Map(mine.map((i) => [i, this.devLabel(i)]));
+    const set = (i: number, side: 1 | -1, width: number) => {
+      const { el } = labels.get(i)!;
+      el.style.maxWidth = width && scene.devs[i].dev ? `${width}px` : "";
+      el.classList.toggle("word--left", side < 0);
+    };
+    const falls = new Map<number, { side: 1 | -1; width: number; w: number; h: number; lines: Box[]; order: number }[]>(mine.map((i) => [i, []]));
+    (scene.tall ? [158, 138, 176] : [206, 178, 236, 156]).forEach((width, order) => {
+      for (const side of [1, -1] as const) {
+        for (const i of mine) set(i, side, width);
+        for (const i of mine) {
+          if (order > 0 && !scene.devs[i].dev) continue;
+          const { el } = labels.get(i)!;
+          const own = el.getBoundingClientRect();
+          const range = document.createRange();
+          range.selectNodeContents(el);
+          const text = [...range.getClientRects()].map((b) => ({ x0: b.left - own.left, x1: b.right - own.left, y0: b.top - own.top, y1: b.bottom - own.top }));
+          falls.get(i)!.push({ side, width, w: own.width, h: own.height, lines: text, order });
+        }
+      }
+    });
+
     const out = new Map<number, Slot>();
     const taken = new Map<number, Box>();
     const choose = (i: number) => {
       const d = scene.devs[i];
       const bud = !d.dev;
-      const { el } = this.devLabel(i);
       const from = bud ? onCubic(d.frond, 1) : d.at;
-      const widths = bud ? [0] : scene.tall ? [158, 138, 176] : [206, 178, 236, 156];
       let best: { slot: Slot; cost: number; whole: Box } | null = null;
-      widths.forEach((width, wi) => {
-        el.style.maxWidth = width ? `${width}px` : "";
-        const own = el.getBoundingClientRect();
-        for (const side of [d.side, -d.side] as (1 | -1)[]) {
-          el.classList.toggle("word--left", side < 0);
-          const range = document.createRange();
-          range.selectNodeContents(el);
-          const rects = [...range.getClientRects()].map((b) => ({ x0: b.left - own.left, x1: b.right - own.left, y0: b.top - own.top, y1: b.bottom - own.top }));
-          const h = own.height;
-          const downs = bud ? [-h * 0.62, -h * 1.05, -h * 0.1, 8, -h - 12] : [7, 16, 27, 40, -h * 0.5, -h - 6];
-          downs.forEach((down, di) => {
-            for (const reach of bud ? [27, 14] : [16, 30, 46, 10]) {
-              const x = from.x * k + (side > 0 ? reach : -reach - own.width);
-              const y = from.y * k + down;
-              const boxes = rects.map((b) => ({ x0: b.x0 + x, x1: b.x1 + x, y0: b.y0 + y, y1: b.y1 + y }));
-              const whole = { x0: x, x1: x + own.width, y0: y, y1: y + h };
-              const within = (p: P, m: number) => boxes.some((b) => p.x > b.x0 - m && p.x < b.x1 + m && p.y > b.y0 + 3 - m && p.y < b.y1 - 3 + m);
-              let cost = wi * 0.6 + di * 0.7 + Math.abs(reach - (bud ? 27 : 16)) * 0.05 + (side === d.side ? 0 : 3);
-              for (const line of lines) if (line.some((p) => within(p, 3))) cost += 14;
-              for (const leaf of leaves) if (within(leaf, 7)) cost += 4;
-              for (const [j, o] of taken) if (j !== i && o.x0 < whole.x1 + 5 && o.x1 > whole.x0 - 5 && o.y0 < whole.y1 + 4 && o.y1 > whole.y0 - 4) cost += 30;
-              if (boxes.some((b) => b.x0 < cx * k - this.W / 2 + 6 || b.x1 > cx * k + this.W / 2 - 6)) cost += 9;
-              if (boxes.some((b) => b.y1 > cy * k + (this.H - HEADER) / 2 - 4)) cost += 9;
-              if (!best || cost < best.cost) best = { slot: { side, out: reach, down, width }, cost, whole };
-            }
-          });
+      for (const { side, width, w, h, lines: text, order } of falls.get(i)!) {
+        const downs = bud ? [-h * 0.62, -h * 1.05, -h * 0.1, 8, -h - 12] : [7, 16, 27, 40, -h * 0.5, -h - 6, 54, (d.foot.y0 - from.y) * k - h - 4];
+        const outs = bud ? [27, 14] : [16, 30, 46, 10, 64, 84];
+        for (const [di, down] of downs.entries()) {
+          for (const reach of outs) {
+            let cost = order * 0.6 + di * 0.7 + Math.abs(reach - outs[0]) * 0.05 + (side === d.side ? 0 : 3);
+            if (best && cost >= best.cost) continue;
+            const x = from.x * k + (side > 0 ? reach : -reach - w);
+            const y = from.y * k + down;
+            const whole = { x0: x, x1: x + w, y0: y, y1: y + h };
+            const within = (p: P, m: number) =>
+              p.x > whole.x0 - m && p.x < whole.x1 + m && p.y > whole.y0 - m && p.y < whole.y1 + m &&
+              text.some((b) => p.x > x + b.x0 - m && p.x < x + b.x1 + m && p.y > y + b.y0 + 3 - m && p.y < y + b.y1 - 3 + m);
+            for (const [j, o] of taken) if (j !== i && o.x0 < whole.x1 + 5 && o.x1 > whole.x0 - 5 && o.y0 < whole.y1 + 4 && o.y1 > whole.y0 - 4) cost += 30;
+            if (whole.x0 < cx * k - this.W / 2 + 6 || whole.x1 > cx * k + this.W / 2 - 6) cost += 9;
+            if (whole.y1 > cy * k + (this.H - HEADER) / 2 - 4) cost += 9;
+            for (const line of lines) if (line.some((p) => within(p, 3))) cost += 14;
+            for (const leaf of leaves) if (within(leaf, 7)) cost += 4;
+            if (!best || cost < best.cost) best = { slot: { side, out: reach, down, width }, cost, whole };
+          }
         }
-      });
-      const { slot, whole } = best!;
-      out.set(i, slot);
-      taken.set(i, whole);
-      el.style.maxWidth = slot.width ? `${slot.width}px` : "";
-      el.classList.toggle("word--left", slot.side < 0);
-      const l = this.labels.get(`dev${i}`)!;
-      l.w = el.offsetWidth;
-      l.h = el.offsetHeight;
+      }
+      out.set(i, best!.slot);
+      taken.set(i, best!.whole);
     };
     const order = [...mine].sort((a, b) => rankOf(scene.devs[a]) - rankOf(scene.devs[b]) || a - b);
     // The second time each knows where all the others are.
     for (let round = 0; round < 3; round++) order.forEach(choose);
+    for (const [i, slot] of out) {
+      set(i, slot.side, slot.width);
+      const f = falls.get(i)!.find((f) => f.side === slot.side && (f.width === slot.width || !scene.devs[i].dev))!;
+      Object.assign(labels.get(i)!, { w: Math.round(f.w), h: Math.round(f.h) });
+    }
     this.slots.set(canopy, out);
     return out;
   }
@@ -1121,6 +1138,15 @@ export class PlantEngine {
   /** Sizes change with the fonts and with the screen. */
   measure() {
     this.slots.clear();
+    // Found ahead of time, a canopy at a time, so that nothing waits when one first comes near.
+    clearTimeout(this.ahead);
+    const next = () => {
+      const c = this.scene.canopies.findIndex((_, i) => !this.slots.has(i));
+      if (c < 0) return;
+      this.slotsOf(c);
+      this.ahead = window.setTimeout(next, 40);
+    };
+    this.ahead = window.setTimeout(next, 250);
     for (const l of this.labels.values()) {
       l.w = l.el.offsetWidth;
       l.h = l.el.offsetHeight;
@@ -1205,10 +1231,10 @@ export class PlantEngine {
       });
       // The two ends of a strand, once there is room between it and the one above.
       // On a phone they bend too much to carry one.
-      const room = scene.tall ? 0 : smooth((this.view.k * 124 - 21) / 8);
+      const room = scene.tall ? 0 : smooth((this.view.k * 124 - 26) / 8);
       scene.roots.forEach((o, i) => {
         const chosen = pointed?.type === "root" && pointed.index === i;
-        if (scene.tall || (room <= 0 && !chosen)) return;
+        if (room <= 0) return;
         const l = this.label(`root${i}`, `word--root word--${o.kind}`, () => `${scene.canopies[o.from].title}<i aria-hidden="true"></i>${scene.canopies[o.to].title}`);
         l.el.classList.toggle("is-lit", chosen);
         put(`root${i}`, l, this.sx(o.mid.x) - l.w / 2, this.sy(o.mid.y) - l.h - 3, a2 * (chosen ? 1 : room));

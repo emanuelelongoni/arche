@@ -37,7 +37,7 @@ export default function Home() {
                       const shows = m.gathered?.shows ?? (m.dev ? developments().get(m.dev)!.shows : []);
                       return (
                         <li key={m.handle} data-role={m.role}>
-                          <MemberLink m={m} />
+                          <MemberLink m={m} bare />
                           {shows.length > 0 && (
                             <>
                               {m.role !== "spine" && <span className="tag">{m.role}</span>}

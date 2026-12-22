@@ -1,0 +1,45 @@
+id: lin.svd.uniqueness.proof
+kind: proof
+cluster: lin-singular-values
+status: draft
+title: Reading the eigenvalues of A*A
+gist: Any decomposition also diagonalises A*A.
+body: |-
+  *The idea*
+
+  Whatever the bases are, $v_i$ is an eigenvector of $A^*A$ for $\sigma_i^2$. The eigenvalues of a matrix do not depend on choices.
+
+  *The argument*
+
+  *Step 1.* The numbers $\sigma_1^2\ge\cdots\ge\sigma_p^2$ are the $p$ largest eigenvalues of $A^*A$. Put $\sigma_i=0$ for $p<i\le n$. For all $i,j\le n$ we have $\langle A^*Av_i,v_j\rangle=\langle Av_i,Av_j\rangle$, which is $\sigma_i^2$ for $i=j$ and $0$ otherwise. So $A^*Av_i=\sigma_i^2v_i$. The ordered list of eigenvalues does not depend on the orthonormal basis of eigenvectors [[lin.spectral.courant-fischer]]. Since $\sigma_i\ge0$, the $\sigma_i$ are determined by their squares.
+
+  *Step 2.* The matrices $A$ and $A^*$ have the same singular values. For $i\le p$ and all $j$ we have $\langle A^*u_i,v_j\rangle=\langle u_i,Av_j\rangle$. This is $\sigma_i$ for $j=i$ and $0$ otherwise. So $A^*u_i=\sigma_iv_i$. For $i>p$ all these numbers are $0$, so $A^*u_i=0$. This is a singular value decomposition of $A^*$ with the same numbers. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.svd.uniqueness
+requires:
+- atom: lin.spectral.courant-fischer
+  capability: apply
+  reason: Know that the ordered list of eigenvalues is determined.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers $\sigma_1^2\ge\cdots\ge\sigma_p^2$ are the $p$ largest eigenvalues of $A^*A$.
+  title: Diagonalise A*A
+- id: s2
+  output: The matrices $A$ and $A^*$ have the same singular values.
+  title: The conjugate transpose
+hypotheses:
+- hypothesis: The bases are orthonormal.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The $\sigma_i$ are not negative.
+  used_in:
+  - s1

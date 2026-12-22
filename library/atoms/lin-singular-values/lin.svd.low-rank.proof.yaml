@@ -1,0 +1,51 @@
+id: lin.svd.low-rank.proof
+kind: proof
+cluster: lin-singular-values
+status: draft
+title: A kernel that meets the strong directions
+gist: A matrix of rank k kills some unit vector that the given matrix still stretches by the next singular value.
+body: |-
+  *The idea*
+
+  If $Bw=0$, then $\|A-B\|\ge\|(A-B)w\|=\|Aw\|$ for a unit vector $w$. The kernel of $B$ is large, so $w$ can be chosen among the directions that $A$ stretches strongly.
+
+  *The argument*
+
+  *Step 1.* For $k\le p$ the matrix $A_k$ has rank at most $k$ and $\|A-A_k\|=\sigma_{k+1}$. Its image is spanned by $u_1,\ldots,u_k$. The matrix $A-A_k$ sends $v_i$ to $\sigma_iu_i$ for $k<i\le p$ and the other $v_i$ to $0$. So, after renumbering, its singular values are $\sigma_{k+1},\ldots,\sigma_p$ and zeros, and its norm is $\sigma_{k+1}$ by [[lin.svd.norm]]. For $k>p$ take $B=A$, which has rank at most $p$.
+
+  *Step 2.* If $B$ has rank at most $k$, then $\|A-B\|\ge\sigma_{k+1}$. For $k\ge p$ the right side is $0$. Let $k<p$. The kernel of $B$ has dimension at least $n-k$ [[grp.linear.rank-nullity]], and the span of $v_1,\ldots,v_{k+1}$ has dimension $k+1$. By [[lin.dimension.grassmann]] they have a unit vector $w$ in common. Then $\|(A-B)w\|=\|Aw\|\ge\sigma_{k+1}$ by [[lin.svd.norm]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.svd.low-rank
+requires:
+- atom: lin.svd.norm
+  capability: apply
+  reason: Compute one norm and bound another one from below.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Bound the dimension of a kernel.
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: Show that two subspaces have a nonzero vector in common.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $k\le p$ the matrix $A_k$ has rank at most $k$ and $\|A-A_k\|=\sigma_{k+1}$.
+  title: The truncated matrix reaches the value
+- id: s2
+  output: If $B$ has rank at most $k$, then $\|A-B\|\ge\sigma_{k+1}$.
+  title: No matrix does better
+hypotheses:
+- hypothesis: $B$ has rank at most $k$.
+  used_in:
+  - s2
+- hypothesis: $m,n\ge1$.
+  used_in:
+  - s1
+  - s2

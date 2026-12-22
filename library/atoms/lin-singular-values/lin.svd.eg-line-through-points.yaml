@@ -1,0 +1,36 @@
+id: lin.svd.eg-line-through-points
+kind: example
+cluster: lin-singular-values
+status: draft
+title: The best line through three points
+gist: Fitting a line is a small least squares problem.
+body: |-
+  Find the line $y=c+dx$ that fits the points $(0,0)$, $(1,1)$ and $(2,1)$ best, in the sense that the sum of the squares of the vertical errors is least.
+
+  *The system*
+
+  The three conditions $c=0$, $c+d=1$ and $c+2d=1$ contradict each other. In matrix form
+  $$A=\begin{pmatrix}1&0\\1&1\\1&2\end{pmatrix},\qquad b=\begin{pmatrix}0\\1\\1\end{pmatrix}.$$
+
+  *The normal equations*
+
+  Here $A^{\mathsf T}A=\begin{pmatrix}3&3\\3&5\end{pmatrix}$ and $A^{\mathsf T}b=\begin{pmatrix}2\\3\end{pmatrix}$. So $3c+3d=2$ and $3c+5d=3$, which gives $d=\frac12$ and $c=\frac16$. The best line is $y=\frac16+\frac12x$.
+
+  *A check*
+
+  The errors $b-A\binom cd$ are $-\frac16,\frac13,-\frac16$. They are perpendicular to both columns of $A$: their sum is $0$, and $0\cdot(-\frac16)+1\cdot\frac13+2\cdot(-\frac16)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.svd.least-squares
+  capability: apply
+  reason: Solve the normal equations.
+parts:
+- id: the-system
+  title: The system
+- id: the-normal-equations
+  title: The normal equations
+- id: a-check
+  title: A check

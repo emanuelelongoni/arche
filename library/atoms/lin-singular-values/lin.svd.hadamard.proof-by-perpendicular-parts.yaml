@@ -1,0 +1,44 @@
+id: lin.svd.hadamard.proof-by-perpendicular-parts
+kind: proof
+cluster: lin-singular-values
+status: draft
+title: Replacing each edge by its height
+gist: Subtracting what lies in the span of the earlier columns keeps the determinant and makes each column shorter.
+body: |-
+  *The idea*
+
+  The volume of a box with slanted edges is the product of its heights. Each height is at most as long as its edge.
+
+  *The argument*
+
+  *Step 1.* If the columns $b_1,\ldots,b_n$ of $B$ are perpendicular to each other, then $|\det B|=\|b_1\|\cdots\|b_n\|$. The matrix $B^*B$ has the entries $\langle b_j,b_i\rangle$, so it is diagonal with the entries $\|b_i\|^2$. Its determinant is $\overline{\det B}\,\det B=|\det B|^2$.
+
+  *Step 2.* We have $|\det A|\le\|a_1\|\cdots\|a_n\|$. For each $j$ split $a_j=b_j+c_j$ with $c_j$ in the span of $a_1,\ldots,a_{j-1}$ and $b_j$ perpendicular to this span [[lin.spectral.orthonormal-basis]]. Starting with the last column, subtract $c_j$ from $a_j$. This subtracts a combination of the earlier columns, so the determinant does not change, and the result is $B$ with the columns $b_j$. For $i<j$, $b_i=a_i-c_i$ lies in the span of $a_1,\ldots,a_{j-1}$, so $b_j$ is perpendicular to $b_i$. By the first step $|\det A|=\|b_1\|\cdots\|b_n\|$. Finally $\|a_j\|^2=\|b_j\|^2+\|c_j\|^2\ge\|b_j\|^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.svd.hadamard
+requires:
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: Split a column into two perpendicular parts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the columns $b_1,\ldots,b_n$ of $B$ are perpendicular to each other, then $|\det B|=\|b_1\|\cdots\|b_n\|$.
+  title: Perpendicular columns
+- id: s2
+  output: We have $|\det A|\le\|a_1\|\cdots\|a_n\|$.
+  title: Make the columns perpendicular
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A$ is square.
+  used_in:
+  - s1
+  - s2

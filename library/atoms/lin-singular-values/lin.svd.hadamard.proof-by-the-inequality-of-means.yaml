@@ -1,0 +1,57 @@
+id: lin.svd.hadamard.proof-by-the-inequality-of-means
+kind: proof
+cluster: lin-singular-values
+status: draft
+title: Eigenvalues with a fixed sum
+gist: Scaled to columns of length one, the Gram matrix has trace n, so its eigenvalues have a product of at most
+  one.
+body: |-
+  *The idea*
+
+  After scaling, the Gram matrix has ones on its diagonal. The sum of its eigenvalues is then known, and among nonnegative numbers with a given sum the product is largest when all are equal.
+
+  *The argument*
+
+  *Step 1.* It is enough to show $|\det C|\le1$ when all columns of $C$ have length $1$. If some $a_j=0$, both sides of the claim are $0$. Otherwise let $C$ have the columns $a_j/\|a_j\|$. Then $\det A=\|a_1\|\cdots\|a_n\|\det C$.
+
+  *Step 2.* If all columns of $C$ have length $1$, then $|\det C|\le1$. For $n=0$ the determinant is $1$. Let $n\ge1$ and $G=C^*C$. This is the Gram matrix of the columns. It is self-adjoint and $\langle Gx,x\rangle=\|Cx\|^2$, so its eigenvalues $\lambda_1,\ldots,\lambda_n$ are at least $0$ [[lin.spectral.positive]]. Their sum is the trace of $G$, which is $n$. By [[ana.ineq.amgm]]
+  $$|\det C|^2=\det G=\lambda_1\cdots\lambda_n\le\Bigl(\frac{\lambda_1+\cdots+\lambda_n}n\Bigr)^n=1.$$
+
+  *Step 3.* If the columns of $A$ are perpendicular, equality holds. Then $A^*A$ is diagonal with the entries $\|a_j\|^2$, and its determinant is $|\det A|^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.svd.hadamard
+requires:
+- atom: ana.ineq.amgm
+  capability: apply
+  reason: Bound the product of the eigenvalues by their sum.
+- atom: lin.svd.gram
+  capability: apply
+  reason: Know that the Gram matrix is positive.
+- atom: lin.spectral.positive
+  capability: apply
+  reason: Know that its eigenvalues are not negative.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to show $|\det C|\le1$ when all columns of $C$ have length $1$.
+  title: Reduce to columns of length one
+- id: s2
+  output: If all columns of $C$ have length $1$, then $|\det C|\le1$.
+  title: Bound the determinant
+  after:
+  - s1
+- id: s3
+  output: If the columns of $A$ are perpendicular, equality holds.
+  title: Perpendicular columns
+hypotheses:
+- hypothesis: $A$ is square.
+  used_in:
+  - s1
+  - s2

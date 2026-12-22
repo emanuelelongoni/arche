@@ -1,0 +1,59 @@
+id: lin.svd.gram.proof
+kind: proof
+cluster: lin-singular-values
+status: draft
+title: The length of a combination
+gist: The quadratic form of the matrix is the squared length of the combination of the vectors.
+body: |-
+  *The idea*
+
+  For a column $x$, the number $\langle Gx,x\rangle$ is the squared length of $x_1a_1+\cdots+x_ka_k$. So $G$ is positive, and it kills exactly the relations between the vectors.
+
+  *The argument*
+
+  *Step 1.* For every $x\in K^k$ we have $\langle Gx,x\rangle=\bigl\|\sum_jx_ja_j\bigr\|^2$, and $G$ is self-adjoint. The left side is $\sum_{i,j}x_j\overline{x_i}\langle a_j,a_i\rangle$. The entry for $(j,i)$ is $\langle a_i,a_j\rangle$, the conjugate of the entry for $(i,j)$.
+
+  *Step 2.* The determinant of $G$ is real and at least $0$. By the first step and [[lin.spectral.positive]] all eigenvalues of $G$ are at least $0$. By the spectral theorem ([[lin.spectral.real-spectral]] or [[lin.channels.spectral]]) $G$ is similar to the diagonal matrix of its eigenvalues, so $\det G$ is their product.
+
+  *Step 3.* We have $\det G=0$ if and only if the vectors are dependent. If $\sum x_ja_j=0$ with $x\ne0$, then row $i$ of $Gx$ is $\langle\sum_jx_ja_j,a_i\rangle=0$. So $Gx=0$, $G$ is not invertible, and $\det G=0$ [[lin.pivot.unit]]. Conversely, if $\det G=0$, there is $x\ne0$ with $Gx=0$. The first step gives $\sum x_ja_j=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.svd.gram
+requires:
+- atom: lin.spectral.positive
+  capability: apply
+  reason: Read the eigenvalues from the quadratic form.
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Diagonalise $G$ over $\mathbb R$.
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Diagonalise $G$ over $\mathbb C$.
+- atom: lin.pivot.unit
+  capability: apply
+  reason: Connect the determinant with solutions of $Gx=0$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $x\in K^k$ we have $\langle Gx,x\rangle=\bigl\|\sum_jx_ja_j\bigr\|^2$, and $G$ is self-adjoint.
+  title: The quadratic form
+- id: s2
+  output: The determinant of $G$ is real and at least $0$.
+  title: The determinant is not negative
+  after:
+  - s1
+- id: s3
+  output: We have $\det G=0$ if and only if the vectors are dependent.
+  title: When it is zero
+  after:
+  - s1
+hypotheses:
+- hypothesis: The field is $\mathbb R$ or $\mathbb C$.
+  used_in:
+  - s2

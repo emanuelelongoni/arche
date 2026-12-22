@@ -1,0 +1,27 @@
+id: x.lin.svd.largest-determinant
+kind: problem
+cluster: lin-singular-values
+status: draft
+title: The largest determinant with small entries
+gist: How large a determinant can become when no entry is larger than one.
+body: |-
+  Consider real $n$ by $n$ matrices whose entries all lie between $-1$ and $1$.
+
+  (a) Show that for $n=4$ the largest determinant is $16$.
+
+  (b) Show that for $n=3$ the largest determinant is $4$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.svd.hadamard
+  capability: read
+  reason: Bound a determinant by the lengths of the columns.
+exercises:
+- atom: lin.svd.hadamard
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

@@ -1,0 +1,18 @@
+id: lin.svd.pseudo-inverse
+kind: statement
+cluster: lin-singular-values
+status: draft
+title: The pseudo-inverse
+gist: Every matrix, even a rectangular one, has exactly one partner that undoes it as far as this is possible.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix over $\mathbb R$ or $\mathbb C$. There is exactly one $n$ by $m$ matrix $X$ with
+  $$AXA=A,\qquad XAX=X,\qquad(AX)^*=AX,\qquad(XA)^*=XA.$$
+  It is written $A^+$. If $A$ is invertible, $A^+=A^{-1}$. For every column $b$, $x=A^+b$ is the shortest of all $x$ for which $\|Ax-b\|$ is least.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.svd.least-squares
+  capability: read
+  reason: Know what the partner is used for.

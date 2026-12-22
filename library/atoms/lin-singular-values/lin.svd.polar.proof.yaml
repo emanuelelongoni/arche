@@ -1,0 +1,54 @@
+id: lin.svd.polar.proof
+kind: proof
+cluster: lin-singular-values
+status: draft
+title: Splitting the singular value decomposition
+gist: Stretch the first frame in place, then carry it to the second frame.
+body: |-
+  *The idea*
+
+  In $Av_i=\sigma_iu_i$ two things happen: $v_i$ is stretched by $\sigma_i$ and $v_i$ is turned into $u_i$. Do these one after the other.
+
+  *The argument*
+
+  *Step 1.* There are $P$ and $U$ with the required properties. Take a singular value decomposition $Av_i=\sigma_iu_i$ for $i=1,\ldots,n$. Let $Pv_i=\sigma_iv_i$ and $Uv_i=u_i$. $P$ is self-adjoint with eigenvalues $\sigma_i\ge0$, so it is positive. $U$ carries an orthonormal basis to an orthonormal basis, so $\langle Ux,Uy\rangle=\langle x,y\rangle$ and $U^*U=I$. Also $UPv_i=\sigma_iu_i=Av_i$.
+
+  *Step 2.* If $A=UP$ with $P$ positive and $U^*U=I$, then $P$ is the positive square root of $A^*A$. We have $A^*A=PU^*UP=P^2$. The positive root is unique [[lin.spectral.square-root]].
+
+  *Step 3.* If $A$ is invertible, then $U=AP^{-1}$. Since $U$ is square with $U^*U=I$, it is invertible, so $P=U^{-1}A$ is invertible as well. By the second step $P$ is determined by $A$, and so is $AP^{-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.svd.polar
+requires:
+- atom: lin.svd.existence
+  capability: apply
+  reason: Take the two frames and the factors.
+- atom: lin.spectral.square-root
+  capability: apply
+  reason: Know that the positive square root is unique.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $P$ and $U$ with the required properties.
+  title: Existence
+- id: s2
+  output: If $A=UP$ with $P$ positive and $U^*U=I$, then $P$ is the positive square root of $A^*A$.
+  title: The positive factor is determined
+- id: s3
+  output: If $A$ is invertible, then $U=AP^{-1}$.
+  title: The other factor
+  after:
+  - s2
+hypotheses:
+- hypothesis: $A$ is square.
+  used_in:
+  - s1
+- hypothesis: $A$ is invertible, for the uniqueness of $U$.
+  used_in:
+  - s3

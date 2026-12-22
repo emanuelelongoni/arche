@@ -562,3 +562,7 @@ import Arche.Lessons.LinearSystems.Planes
 import Arche.Lessons.LinearSystems.Rank
 import Arche.Lessons.LinearSystems.Reduction
 import Arche.Lessons.LinearSystems.Square
+import Arche.Lessons.Dimension.Complements
+import Arche.Lessons.Dimension.Quotient
+import Arche.Lessons.Dimension.Sums
+import Arche.Lessons.Dimension.Unions

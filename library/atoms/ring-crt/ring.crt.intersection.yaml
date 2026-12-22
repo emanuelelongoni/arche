@@ -1,0 +1,20 @@
+id: ring.crt.intersection
+kind: statement
+cluster: ring-crt
+status: draft
+title: Intersection of pairwise coprime ideals
+gist: For pairwise coprime ideals the product equals the intersection and is independent of the order of factors.
+body: |-
+  Let $I_1,\ldots,I_n$ be pairwise coprime ideals of a commutative ring $R$ with identity, $n\ge2$. Then in any order of the factors,
+  $$I_1\cdots I_n=\bigcap_{j=1}^n I_j.$$
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.comaximal
+  capability: read
+  reason: Require coprimeness for every pair of distinct positions.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Understand the left side as a product of ideals.

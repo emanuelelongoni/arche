@@ -382,6 +382,7 @@ import Arche.Lessons.Rings.IdealLattice
 import Arche.Lessons.Rings.MaximalIdeals
 import Arche.Lessons.Rings.PrincipalExamples
 import Arche.Lessons.Rings.LocalCriteria
+import Arche.Lessons.Rings.IdealProducts
 import Arche.Lessons.Rings.Reciprocal
 import Arche.Lessons.Rings.ReverseEisenstein
 import Arche.Lessons.Rings.SelfReciprocal

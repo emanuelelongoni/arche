@@ -421,3 +421,9 @@ import Arche.Lessons.Rings.FactorisationObstruction
 import Arche.Lessons.Rings.SideDivisors
 import Arche.Lessons.Rings.UniqueDivision
 import Arche.Lessons.Rings.DivisionClassification
+import Arche.Lessons.Rings.AlmostEuclidean
+import Arche.Lessons.Rings.NineteenNorm
+import Arche.Lessons.Rings.NineteenFractions
+import Arche.Lessons.Rings.NineteenSmall
+import Arche.Lessons.Rings.MinusNineteen
+import Arche.Lessons.Rings.DomainChain

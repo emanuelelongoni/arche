@@ -1,0 +1,129 @@
+id: ring.euclid.nineteen-principal.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Choose a combination according to the denominator
+gist: A centred remainder treats denominators at least $5$, and conjugation gives a shorter combination for
+  $2,3,4$.
+body: |-
+  *The idea*
+
+  Divide the desired combination $ax+by$ by $a$. We want $x+y(b/a)$ to be nonzero but shorter than $1$. Write $b/a=(u+v\beta)/w$ with $\beta=i\sqrt{19}$. If we can make the coefficient of $\beta$ equal to $1/w$, we need only move the real part to within $1/2$ of zero. For small $w$ that imaginary part is too expensive. Multiplying by the conjugate numerator instead removes it altogether. Then we must make sure the real part does not disappear too.
+
+  *The argument*
+
+  *Step 1.* The first two conditions hold, and for $a\ne0$ we have $N(ax+by)=N(a)|\alpha|^2$ with $\alpha=x+y(b/a)$. By [[ring.euclid.nineteen]], $N$ vanishes only at zero, and $N(ab)=N(a)N(b)\ge N(a)$ for $b\ne0$ since $N(b)$ is a positive integer. This verifies the first two conditions of [[ring.euclid.almost]].
+
+  For $a=h+j\theta$, complex conjugation sends $\theta$ to $1-\theta$, so $\overline a=(h+j)-j\theta\in R$ and $a\overline a=h^2+hj+5j^2=N(a)$ by expansion.
+
+  Put $\alpha=x+y(b/a)$. The squared absolute value of $z\in R$ is $N(z)$ because $z\overline z=N(z)$. Multiplying by $a$ scales squared absolute value by $N(a)$, because for real $s,t,p,q$ the identity $$(sp-tq)^2+(sq+tp)^2=(s^2+t^2)(p^2+q^2)$$ applies to $a=s+it$ and $\alpha=p+iq$. Thus with $a\nmid b$ we need $0<|\alpha|^2<1$ with $x,y\in R$.
+
+  *Step 2.* For $a\ne0$ and $a\nmid b$ we have $b/a=(u+v\beta)/w$ with integers $u,v,w$, $w\ge2$ and $\gcd(u,v,w)=1$. With $b\overline a=c+d\theta$ we obtain
+  $$\frac ba=\frac{(2c+d)+d\beta}{2N(a)}.$$
+  Divide all three integer coordinates by their positive gcd. By [[ring.divisibility.combinations]] that gcd is a combination of them, so after division some integer combination of $u,v,w$ equals $1$. If $w=1$ the quotient belongs to $R$ because $\beta=2\theta-1$, contrary to $a\nmid b$. Thus $w\ge2$.
+
+  *Step 3.* There is a choice with $\alpha=(r+\beta)/w$ and $2|r|\le w$. Use integers $\lambda,\mu,\nu$ with $\lambda u+\mu v+\nu w=1$ from the preceding combination. Choose $y=\mu+\lambda\beta$ and $x=-q_1+\nu\beta$, both in $R$. Since $\beta^2=-19$ we have
+  $$w\alpha=\mu u-19\lambda v-q_1w+(\lambda u+\mu v+\nu w)\beta.$$
+  To choose $q_1$, we quote integer division by a positive integer, with remainder from $0$ to one less than the divisor. Write $\mu u-19\lambda v=Qw+S$, $0\le S<w$. If $2S\le w$, take $(q_1,r)=(Q,S)$. Otherwise take $(Q+1,S-w)$. In both cases $w\alpha=r+\beta$ with the asserted bound.
+
+  *Step 4.* The centred choices give $0<|\alpha|^2<1$ for every $w\ge5$. The imaginary coefficient prevents vanishing. For $w\ge6$,
+  $$|\alpha|^2=\frac{r^2+19}{w^2}\le\frac14+\frac{19}{36}<1.$$
+  For $w=5$, integrality gives $|r|\le2$, so the bound is $23/25$.
+
+  *Step 5.* For smaller denominators it suffices to find $k=1$ or $1/2$ with $k(u-v\beta)\in R$ and $w/k\nmid u^2+19v^2$. Take $y=k(u-v\beta)$. For $k=1$ this belongs to $R$ because $\beta=2\theta-1$. For $k=1/2$ the same holds when $u,v$ have the same parity because
+  $$\frac{u-v\beta}{2}=\frac{u+v}{2}-v\theta.$$
+  Put $M=u^2+19v^2=(u-v\beta)(u+v\beta)$. By the quoted integer division rule write $M=q_2(w/k)+m$ with $0\le m<w/k$. Taking $x=-q_2$ leaves
+  $$\alpha=-q_2+\frac{kM}{w}=\frac{km}{w},\qquad |\alpha|^2=\left(\frac{km}{w}\right)^2.$$
+  The upper bound is now strict, and the proposed nondivisibility says exactly that $m>0$.
+
+  *Step 6.* Each of $w=2,3,4$ admits such a multiplier. For $w=2$ or $4$, $u,v$ cannot both be even since $2$ would then divide all three of $u,v,w$, contradicting $\gcd(u,v,w)=1$. Opposite parity makes $M$ odd, so $k=1$ works. If $w=2$ and both are odd then
+  $$\frac{u+v\beta}{2}=\frac{u-v}{2}+v\theta\in R,$$
+  contradicting $a\nmid b$. When $w=4$ and both are odd, the squares of $1,3,5,7$ are all $1$ modulo $8$. Consequently $M\equiv1+19\equiv4\pmod8$, so $k=1/2$ works with divisor $8$. For instance, if $b/a=(1+\beta)/4$, then $M=20=2\cdot8+4$ and $x=-2$, $y=(1-\beta)/2$ give $\alpha=1/2$. Here $m/w=1$, yet the squared length is $1/4$.
+
+  For $w=3$, $M\equiv u^2+v^2\pmod3$. Squaring $0,1,2$ gives residues $0,1,1$. Both coordinates cannot be divisible by $3$. Exactly one divisible gives residue $1$, and neither divisible gives $2$. Thus $k=1$ works in both cases.
+
+  *Step 7.* The norm makes the ring almost Euclidean, so every ideal is principal. The two constructions exhaust the possible denominators and give
+  $$0<N(ax+by)=N(a)|\alpha|^2<N(a).$$
+  This is the remaining condition of [[ring.euclid.almost]], so [[ring.euclid.almost-iff-principal]] applies. $\blacksquare$
+source:
+  path: library/evidence/minus-nineteen.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.nineteen
+  capability: apply
+  reason: Multiply norms and use the exact quadratic relation.
+- atom: ring.euclid.almost
+  capability: read
+  reason: Separate the zero test and monotonicity from strict descent.
+- atom: ring.divisibility.combinations
+  capability: apply
+  reason: Express the gcd of the three integer coordinates as a combination.
+- atom: ring.euclid.almost-iff-principal
+  capability: apply
+  reason: Obtain principality from the constructed almost Euclidean pair.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: scale
+  title: Measure the combination relative to the divisor
+  output: The first two conditions hold, and for $a\ne0$ we have $N(ax+by)=N(a)|\alpha|^2$ with $\alpha=x+y(b/a)$.
+- id: fraction
+  title: Reduce to a primitive numerator and denominator
+  output: For $a\ne0$ and $a\nmid b$ we have $b/a=(u+v\beta)/w$ with integers $u,v,w$, $w\ge2$ and $\gcd(u,v,w)=1$.
+  after:
+  - scale
+- id: centre
+  title: Keep one imaginary coordinate
+  output: There is a choice with $\alpha=(r+\beta)/w$ and $2|r|\le w$.
+  after:
+  - fraction
+- id: large
+  title: Bound the squared length
+  output: The centred choices give $0<|\alpha|^2<1$ for every $w\ge5$.
+  after:
+  - centre
+- id: conjugate
+  title: Remove the imaginary coordinate
+  output: For smaller denominators it suffices to find $k=1$ or $1/2$ with $k(u-v\beta)\in R$ and $w/k\nmid
+    u^2+19v^2$.
+  after:
+  - fraction
+- id: small
+  title: Check all three small denominators
+  output: Each of $w=2,3,4$ admits such a multiplier.
+  after:
+  - fraction
+  - conjugate
+- id: finish
+  title: Return to the ideal
+  output: The norm makes the ring almost Euclidean, so every ideal is principal.
+  after:
+  - scale
+  - fraction
+  - conjugate
+  - large
+  - small
+hypotheses:
+- hypothesis: The ring has the given integral basis and norm.
+  used_in:
+  - scale
+  - fraction
+  - centre
+  - large
+  - conjugate
+  - small
+  - finish
+lean:
+  path: lean/Arche/Lessons/Rings/MinusNineteen.lean
+  declaration: Arche.Minus19.almostPrincipal
+  scope: Both the three properties and principality. Clear positive denominators, use the integer gcd identity
+    twice, centre the remainder, and use the conjugate or half conjugate with all three small cases. The integer
+    k in short is the reciprocal of the multiplier in the text.
+proves: ring.euclid.nineteen-principal
+annotations:
+  quoted:
+  - For every integer n and positive m there are integers q,r with n=qm+r and 0≤r<m.

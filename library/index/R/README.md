@@ -31,13 +31,13 @@ passage carries the link.
 | [2. Ideals and quotients](chapter-2.md) | 133 | 122 | 11 | 0 | 0 | 38 of 38 | 1 of 1 | 49 of 51 | 33 of 38 | 114 of 133 | 1 of 133 | 48 |
 | [3. Ring maps and congruences](chapter-3.md) | 60 | 51 | 2 | 4 | 3 | 21 of 27 | 0 of 0 | 16 of 17 | 14 of 18 | 48 of 60 | 0 of 60 | 16 |
 | [4. Domains and fractions](chapter-4.md) | 101 | 97 | 4 | 0 | 0 | 30 of 30 | 0 of 0 | 23 of 24 | 30 of 30 | 82 of 101 | 0 of 101 | 40 |
-| [5. Factorisation and Euclidean norms](chapter-5.md) | 81 | 60 | 3 | 5 | 13 | 13 of 18 | 0 of 0 | 30 of 35 | 11 of 14 | 55 of 81 | 1 of 81 | 33 |
+| [5. Factorisation and Euclidean norms](chapter-5.md) | 81 | 65 | 3 | 4 | 9 | 13 of 18 | 0 of 0 | 32 of 37 | 11 of 14 | 59 of 81 | 1 of 81 | 33 |
 | [6. Polynomials](chapter-6.md) | 149 | 15 | 1 | 48 | 85 | 0 of 35 | 0 of 0 | 5 of 33 | 0 of 3 | 28 of 149 | 3 of 149 | 55 |
 | [7. Chain conditions](chapter-7.md) | 52 | 7 | 3 | 4 | 38 | 1 of 12 | 0 of 0 | 3 of 5 | 2 of 2 | 8 of 52 | 0 of 52 | 11 |
 | [Appendix A. Background](chapter-A.md) | 29 | 23 | 2 | 3 | 1 | 0 of 0 | 0 of 0 | 4 of 7 | 0 of 0 | 11 of 29 | 0 of 29 | 4 |
 | [Appendix B. Ordered sets](chapter-B.md) | 67 | 57 | 4 | 5 | 1 | 18 of 20 | 0 of 0 | 15 of 15 | 0 of 0 | 2 of 67 | 2 of 67 | 17 |
 | [Front and back matter](chapter-F.md) | 7 | 0 | 0 | 6 | 1 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
-| **Whole book** | 836 | 523 | 55 | 88 | 170 | 145 of 217 | 1 of 1 | 169 of 217 | 110 of 127 | 434 of 836 | 18 of 836 | 263 |
+| **Whole book** | 836 | 528 | 55 | 87 | 166 | 145 of 217 | 1 of 1 | 171 of 219 | 110 of 127 | 438 of 836 | 18 of 836 | 263 |
 <!-- /table -->
 
 ## Conventions

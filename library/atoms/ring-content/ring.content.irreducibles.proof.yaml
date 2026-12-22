@@ -11,11 +11,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Nonzero constant polynomials have the required factorisations. Use strong induction on the degree. A nonzero scalar has an irreducible list up to a unit by [[ring.content.unique]]. The list may be empty. Every listed element is prime by [[ring.content.ufd]], hence irreducible as a constant polynomial by [[ring.content.prime-constant]]. The unit remains a unit by [[ring.content.units]].
+  We argue by strong induction on $\deg f$.
 
-  *Step 2.* For positive degree write $f=ap$ with $a\in R$ nonzero and $p$ primitive of the same degree. In the fraction field [[ring.forced.arithmetic]], choose a content of $f$. The quoted content existence, base membership and primitive-part results give $a\in R$ and $p\in R[X]$. Nonzero $f$ forces $a\ne0$, so additivity of degree [[ring.content.polynomials]] gives $\deg p=\deg f$.
+  *Step 1.* Nonzero constant polynomials have the required factorisations. A nonzero scalar has an irreducible list up to a unit by [[ring.content.unique]]. The list may be empty. Every listed element is prime by [[ring.content.ufd]], hence irreducible as a constant polynomial by [[ring.content.prime-constant]]. The unit remains a unit by [[ring.content.units]].
 
-  *Step 3.* The primitive factor and then the original polynomial have irreducible lists. If $p$ is irreducible use the singleton list. Otherwise [[ring.content.primitive-degree]] gives $p=gh$ with both degrees smaller. The factors are nonzero and induction gives lists for both. Concatenating them and multiplying the outside units gives a list for $p$. Include the constant list for $a$ to obtain the asserted factorisation of $f$. $\blacksquare$
+  *Step 2.* Each nonconstant $f$ has a factorisation $f=ap$ with $a\in R$ nonzero and $p$ primitive of the same degree. In the fraction field [[ring.forced.arithmetic]], choose a content of $f$. The quoted content existence, base membership and primitive-part results give $a\in R$ and $p\in R[X]$. Nonzero $f$ forces $a\ne0$, so additivity of degree [[ring.content.polynomials]] gives $\deg p=\deg f$.
+
+  *Step 3.* The primitive factor and then the original polynomial have irreducible lists. Assume every nonzero polynomial of degree less than $\deg f$ has an irreducible list up to a unit. If $p$ is irreducible use the singleton list. Otherwise [[ring.content.primitive-degree]] gives $p=gh$ with both degrees smaller. The factors are nonzero and induction gives lists for both. Concatenating them and multiplying the outside units gives a list for $p$. Include the constant list for $a$ to obtain the asserted factorisation of $f$. $\blacksquare$
 source:
   path: library/evidence/gauss-transfer.md
   original: true
@@ -53,7 +55,7 @@ steps:
   output: Nonzero constant polynomials have the required factorisations.
 - id: s2
   title: Remove all constant factors
-  output: For positive degree write $f=ap$ with $a\in R$ nonzero and $p$ primitive of the same degree.
+  output: Each nonconstant $f$ has a factorisation $f=ap$ with $a\in R$ nonzero and $p$ primitive of the same degree.
 - id: s3
   title: Descend in degree
   output: The primitive factor and then the original polynomial have irreducible lists.

@@ -18,12 +18,15 @@ body: |-
   All four degrees are $1$. Multiplication now gives
   $$gh=(X+1)(X+3)=X^2+3X+X+3=X^2+4X+3.$$
 
-  *Step 3.* These two integer factors are prime. A line cannot be a product of two lower-degree polynomials, since both would have to be constant. Thus primitivity gives irreducibility by [[ring.content.primitive-degree]]. With the quoted unique factorisation of integers [[ring.content.unique]], [[ring.content.prime-polynomial]] gives primality of both factors. $\blacksquare$
+  *Step 3.* These two integer factors are prime. A line cannot be a product of two lower-degree polynomials, since both would have to be constant. Thus primitivity gives irreducibility by [[ring.content.primitive-degree]]. The integers form a principal ideal domain [[ring.chains.integers]], so the quoted principal ideal domain theorem gives unique factorisation [[ring.content.unique]]. Now [[ring.content.prime-polynomial]] gives primality of both factors. $\blacksquare$
 source:
   path: library/evidence/gauss-transfer.md
   original: true
 references: []
 requires:
+- atom: ring.chains.integers
+  capability: apply
+  reason: Supply the principal ideal property of the integers to prove primality of the two integer lines.
 - atom: ring.content.gcd
   capability: apply
   reason: Test the two integer lines by the coefficient $1$.
@@ -80,3 +83,4 @@ proves: ring.content.shift-example
 annotations:
   quoted:
   - 'Primitive extraction and the converse use ring.content.primitive-part from #464.'
+  - 'The principal ideal domain theorem ring.factors.pid-unique in #456 gives unique factorisation from ring.chains.integers.'

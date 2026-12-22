@@ -177,11 +177,11 @@ theorem integer (d : ContentData ℤ ℚ) (f : ℤ[X]) (hd : 0 < f.natDegree) (h
 
 omit [UniqueFactorizationMonoid R] in
 theorem primeConstant {r : R} (h : Prime r) :
-    Irreducible (C r) ∧ IsUnit ((C r).map j) ∧ ¬ Irreducible ((C r).map j) := by
+    Prime (C r) ∧ Irreducible (C r) ∧ IsUnit ((C r).map j) ∧ ¬ Irreducible ((C r).map j) := by
   have hu : IsUnit ((C r).map j) := by
     rw [map_C,isUnit_C,isUnit_iff_ne_zero]
     exact fun e => h.ne_zero (IsFractionRing.injective R K (e.trans (map_zero j).symm))
-  exact ⟨(prime_C_iff.mpr h).irreducible,hu,fun hi => hi.not_isUnit hu⟩
+  exact ⟨prime_C_iff.mpr h,(prime_C_iff.mpr h).irreducible,hu,fun hi => hi.not_isUnit hu⟩
 
 def Factors (f : R[X]) : Prop :=
   ∃ s : Multiset R[X], (∀ p ∈ s, Irreducible p) ∧ Associated s.prod f
@@ -295,6 +295,7 @@ theorem lowest {f g p q : R[X]} (_hg : g ≠ 0) (_hq : q ≠ 0)
   exact ⟨associated_of_dvd_dvd fp pf,associated_of_dvd_dvd gq qg⟩
 
 theorem weak :
+    UniqueFactorizationMonoid ℤ ∧
     let f := C (2 : ℤ) * X
     let g := C (2 : ℤ)
     let p : ℤ[X] := X
@@ -303,6 +304,7 @@ theorem weak :
     (∀ d : ℤ[X], d ∣ f → d ∣ g → d.natDegree = 0) ∧
     (∀ d : ℤ[X], d ∣ p → d ∣ q → d.natDegree = 0) ∧
     ¬ Associated f p ∧ ¬ Associated g q := by
+  refine ⟨inferInstance,?_⟩
   intro f g p q
   have ng : g ≠ 0 := C_ne_zero.mpr (by decide)
   have nq : q ≠ 0 := one_ne_zero

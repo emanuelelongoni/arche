@@ -3,7 +3,7 @@ kind: witness
 cluster: ring-content
 status: draft
 title: Checking the constant term first
-gist: The proposed factors have constant product two, but the polynomial has a factor $X$.
+gist: The proposed factors have constant product $2$, but the polynomial has a factor $X$.
 body: |-
   *The idea*
 
@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The two integer polynomials differ. Their constant coefficients are $0$ and $2\cdot1=2$. Thus they already give different values at zero by the quoted substitution rule for integer polynomials.
+  *Step 1.* The two integer polynomials differ. Their constant coefficients are $0$ and $2\cdot1=2$.
 
   *Step 2.* There is a proper split over the rationals. The actual expansion is
   $$4X^2+2X=(2X)(2X+1).$$
@@ -34,7 +34,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  title: Evaluate at zero
+  title: Compare constant coefficients
   output: The two integer polynomials differ.
 - id: s2
   title: Factor the polynomial
@@ -42,9 +42,6 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/TransferExamples.lean
   declaration: Arche.TransferExamples.printed
-  scope: Test the integer mismatch at zero, multiply the two rational lines and prove both are nonunits, excluding
+  scope: Compare the integer constant coefficients, multiply the two rational lines and prove both are nonunits, excluding
     irreducibility.
 refutes: ring.content.false-quadratic
-annotations:
-  quoted:
-  - 'Evaluation is ring.poly.function from #463.'

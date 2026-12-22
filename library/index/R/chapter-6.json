@@ -900,7 +900,7 @@
         "ring.content.transfer"
       ],
       "print": {
-        "fault": "incomplete",
+        "fault": "false",
         "where": "claim",
         "note": "With f=0 and g=0, c_g=0 cannot be divided out and there is no nonzero primitive g_0 of degree −∞. Take f nonzero. The final irreducibility implication is false for a prime constant such as 2 over the integers, which becomes a unit over the rationals. Require f nonconstant there.",
         "corrected": [
@@ -938,7 +938,7 @@
           "ring.content.cubic-test.proof"
         ]
       },
-      "note": "Use the alternative integer root argument with n for the root α. The checks at 1 and −1 give −3 and 1. A rational root would be integral by monicity."
+      "note": "Use n for the integer root α. The checks at 1 and −1 give −3 and 1. In a split (aX+b)(cX²+dX+e), ac=1 and be=−1. The integral root test gives integer irreducibility, then transfer gives rational irreducibility."
     },
     {
       "ticket": 465,
@@ -1003,12 +1003,12 @@
         "ring.content.fraction-degree"
       ],
       "proof": {
-        "compare": "not-printed",
+        "compare": "same",
         "atoms": [
           "ring.content.fraction-degree.proof"
         ]
       },
-      "note": "K replaces F_R. Coefficient inclusion carries both degree inequalities into K. Shifting contents returns them unchanged."
+      "note": "K replaces F_R. Coefficient inclusion carries both degree inequalities into K. Shifting contents returns them unchanged. The paragraph before the theorem on PDF 158 contains both implications."
     },
     {
       "ticket": 465,
@@ -2753,7 +2753,7 @@
         "ring.content.false-lowest.witness"
       ],
       "print": {
-        "fault": "incomplete",
+        "fault": "false",
         "where": "claim",
         "note": "False under exclusion of common nonconstant factors alone. Over the integers 2X/2=X/1 satisfies that condition but neither pair of corresponding entries is associate. Require no common nonunit factor.",
         "corrected": [

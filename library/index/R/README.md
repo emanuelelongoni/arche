@@ -32,12 +32,12 @@ passage carries the link.
 | [3. Ring maps and congruences](chapter-3.md) | 60 | 5 | 2 | 31 | 22 | 0 of 27 | 0 of 0 | 1 of 11 | 1 of 9 | 10 of 60 | 3 of 60 | 14 |
 | [4. Domains and fractions](chapter-4.md) | 101 | 10 | 4 | 34 | 53 | 0 of 30 | 0 of 0 | 4 of 12 | 0 of 8 | 24 of 101 | 8 of 101 | 34 |
 | [5. Factorisation and Euclidean norms](chapter-5.md) | 81 | 3 | 1 | 17 | 60 | 0 of 18 | 0 of 0 | 3 of 14 | 0 of 2 | 6 of 81 | 1 of 81 | 29 |
-| [6. Polynomials](chapter-6.md) | 149 | 26 | 1 | 42 | 80 | 1 of 35 | 0 of 0 | 11 of 34 | 1 of 4 | 37 of 149 | 3 of 149 | 55 |
+| [6. Polynomials](chapter-6.md) | 149 | 26 | 1 | 42 | 80 | 1 of 35 | 0 of 0 | 12 of 35 | 1 of 4 | 37 of 149 | 3 of 149 | 55 |
 | [7. Chain conditions](chapter-7.md) | 52 | 7 | 3 | 4 | 38 | 1 of 12 | 0 of 0 | 3 of 5 | 2 of 2 | 8 of 52 | 0 of 52 | 11 |
 | [Appendix A. Background](chapter-A.md) | 29 | 23 | 2 | 3 | 1 | 0 of 0 | 0 of 0 | 4 of 7 | 0 of 0 | 11 of 29 | 0 of 29 | 4 |
 | [Appendix B. Ordered sets](chapter-B.md) | 67 | 57 | 4 | 5 | 1 | 18 of 20 | 0 of 0 | 15 of 15 | 0 of 0 | 2 of 67 | 2 of 67 | 17 |
 | [Front and back matter](chapter-F.md) | 7 | 0 | 0 | 6 | 1 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
-| **Whole book** | 836 | 269 | 48 | 174 | 345 | 60 of 217 | 1 of 1 | 87 of 158 | 38 of 66 | 232 of 836 | 32 of 836 | 246 |
+| **Whole book** | 836 | 269 | 48 | 174 | 345 | 60 of 217 | 1 of 1 | 88 of 159 | 38 of 66 | 232 of 836 | 32 of 836 | 246 |
 <!-- /table -->
 
 ## Conventions

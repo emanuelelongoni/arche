@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* An irreducible constant $r$ is prime in $R[X]$. It is irreducible in $R$ since a split into base nonunits would remain such a split by [[ring.content.units]]. Hence $r$ is prime in $R$ by [[ring.content.ufd]]. Suppose $r\mid fg$. By the quoted constant divisor and membership tests and [[ring.content.multiply]], $r$ divides every $ab$ with $a\in c(f)$ and $b\in c(g)$ in the base. If $r$ divides every $a$, it divides $f$. Otherwise fix one $a$ not divisible by $r$. Primality forces $r\mid b$ for every $b$, so $r\mid g$.
 
-  *Step 2.* A nonconstant irreducible $p$ is primitive and divides a factor over the field. Assume $p\mid fg$. By [[ring.content.criterion]] it is primitive and remains irreducible in $K[X]$ for the fraction field $K$. By the quoted Euclidean theorem over a field, $K[X]$ is Euclidean, hence principal by [[ring.euclid.generator]]. The quoted principal ideal domain theorem gives unique factorisation there, so [[ring.content.ufd]] makes $p$ prime there. Mapping the product and divisibility relation by [[ring.content.maps]] now gives $p\mid f$ or $p\mid g$ over $K$.
+  *Step 2.* A nonconstant irreducible $p$ is primitive and, over the field, divides a factor of any product it divides. Assume $p\mid fg$. By [[ring.content.criterion]] it is primitive and remains irreducible in $K[X]$ for the fraction field $K$. By the quoted Euclidean theorem over a field, $K[X]$ is Euclidean, hence principal by [[ring.euclid.generator]]. The quoted principal ideal domain theorem gives unique factorisation there, so [[ring.content.ufd]] makes $p$ prime there. Mapping the product and divisibility relation by [[ring.content.maps]] now gives $p\mid f$ or $p\mid g$ over $K$.
 
   *Step 3.* The divisor is prime over the base in both cases. For the selected factor, say $f=ph$ with $h\in K[X]$, primitivity gives $h\in R[X]$ by [[ring.content.descend]]. The same argument applies if the selected factor is $g$. Thus the product condition holds also for nonconstant $p$. In both cases irreducibility already ensures a nonzero nonunit by [[ring.content.criteria]], completing primality. $\blacksquare$
 source:
@@ -57,7 +57,7 @@ steps:
   output: An irreducible constant $r$ is prime in $R[X]$.
 - id: s2
   title: Pass to the fraction field
-  output: A nonconstant irreducible $p$ is primitive and divides a factor over the field.
+  output: A nonconstant irreducible $p$ is primitive and, over the field, divides a factor of any product it divides.
 - id: s3
   title: Bring back the quotient
   output: The divisor is prime over the base in both cases.
@@ -69,6 +69,7 @@ hypotheses:
   used_in:
   - s1
   - s2
+  - s3
 - hypothesis: The polynomial is irreducible.
   used_in:
   - s1

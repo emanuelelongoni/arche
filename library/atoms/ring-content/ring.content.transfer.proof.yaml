@@ -11,14 +11,19 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The base and field are the integers and rationals. Use the quoted unique factorisation of integers [[ring.content.unique]] and their fraction field [[ring.forced.rationals]]. Positive content $1$ means every common divisor is a unit [[ring.content.gcd]].
+  *Step 1.* Every common divisor of the integer coefficients is a unit. By [[ring.content.gcd]] such a divisor divides the positive content $1$. A divisor of $1$ has a multiplicative inverse in the integers. This excludes a nonunit integer constant from every factorisation.
 
-  *Step 2.* The two irreducibility tests are equivalent. The nonconstant polynomial meets the hypotheses of [[ring.content.criterion]]. Its primitive condition holds, so the equivalence reduces exactly to irreducibility over $\mathbb Z$ if and only if the rational image is irreducible. $\blacksquare$
+  *Step 2.* The two irreducibility tests are equivalent. The integers form a principal ideal domain [[ring.chains.integers]] and hence, by the quoted principal ideal domain theorem, a unique factorisation domain [[ring.content.unique]]. Their fraction field is $\mathbb Q$ [[ring.forced.rationals]]. For nonconstant $f$, [[ring.content.criterion]] gives
+  $$f\text{ irreducible over }\mathbb Z\iff f\text{ primitive over }\mathbb Z\ \text{and irreducible over }\mathbb Q.$$
+  Step 1 supplies primitivity in the reverse implication. In the forward implication simply retain rational irreducibility. $\blacksquare$
 source:
   path: library/evidence/gauss-transfer.md
   original: true
 references: []
 requires:
+- atom: ring.chains.integers
+  capability: apply
+  reason: Supply the principal ideal property of the integers to transfer a primitive integer polynomial.
 - atom: ring.content.unique
   capability: read
   reason: Use the quoted unique factorisation of the integers for this specialisation.
@@ -39,7 +44,7 @@ parts:
 steps:
 - id: s1
   title: Identify the base test
-  output: The base and field are the integers and rationals.
+  output: Every common divisor of the integer coefficients is a unit.
 - id: s2
   title: Remove the satisfied condition
   output: The two irreducibility tests are equivalent.
@@ -49,6 +54,7 @@ hypotheses:
 - hypothesis: The given polynomial has integer coefficients.
   used_in:
   - s1
+  - s2
 - hypothesis: Its positive content is $1$.
   used_in:
   - s1
@@ -61,3 +67,6 @@ lean:
   scope: Explicit ContentData input from the preceding fraction-content results. Specialisation of criterion
     at the integer embedding into the rational field.
 proves: ring.content.transfer
+annotations:
+  quoted:
+  - 'The principal ideal domain theorem ring.factors.pid-unique in #456 gives unique factorisation from ring.chains.integers.'

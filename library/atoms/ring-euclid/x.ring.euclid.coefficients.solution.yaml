@@ -1,0 +1,69 @@
+id: x.ring.euclid.coefficients.solution
+kind: solution
+cluster: ring-euclid
+status: draft
+title: Subtract quotient multiples from both columns
+gist: The coefficients of each remainder follow the same subtraction as the remainders.
+body: |-
+  *The answer*
+
+  Set $(u_0,v_0)=(1,0)$ and $(u_1,v_1)=(0,1)$. For $1\le k\le s$ put
+  $$u_{k+1}=u_{k-1}-q_ku_k,\qquad v_{k+1}=v_{k-1}-q_kv_k.$$
+  Then $f_j=u_ja+v_jb$ for every row, and $(u_s,v_s)$ expresses the gcd. The quotient multiplies an entire coefficient pair, which is why the two updates use different entries.
+
+  *The argument*
+
+  *Step 1.* The proposed formula holds for $j=0,1$. The starting pairs give $1a+0b=a$ and $0a+1b=b$. Hence $f_2=a-q_1b$ has pair $(1,-q_1)$.
+
+  *Step 2.* The formula persists through every division. Using the row of [[ring.euclid.algorithm]] and the two previous representations gives
+  $$\begin{aligned}
+  f_{k+1}&=(u_{k-1}a+v_{k-1}b)-q_k(u_ka+v_kb)\\
+  &=(u_{k-1}-q_ku_k)a+(v_{k-1}-q_kv_k)b.
+  \end{aligned}$$
+  This is exactly the update in [[ring.euclid.coefficients]]. By induction it gives the representation even in the final zero row.
+
+  *Step 3.* The gcd is $u_sa+v_sb$. The row $s$ precedes the first zero remainder, so [[ring.euclid.algorithm]] identifies its entry as a gcd. If the first division is exact then $s=1$ and the original pair $(0,1)$ represents it. $\blacksquare$
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.algorithm
+  capability: apply
+  reason: Use the division equation and identify the stopping row.
+- atom: ring.euclid.coefficients
+  capability: apply
+  reason: Identify the resulting coefficient update and both initial values.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: start
+  title: Read the starting pairs
+  output: The proposed formula holds for $j=0,1$.
+- id: induct
+  title: Check the recurrence
+  output: The formula persists through every division.
+  after:
+  - start
+- id: read
+  title: Take the gcd row
+  output: The gcd is $u_sa+v_sb$.
+  after:
+  - induct
+hypotheses:
+- hypothesis: The initial entries are a and b.
+  used_in:
+  - start
+- hypothesis: The entries follow a Euclidean run with nonzero second input.
+  used_in:
+  - induct
+  - read
+lean:
+  path: lean/Arche/Lessons/Rings/EuclideanSteps.lean
+  declaration: Arche.Rings.EuclideanSteps.coefficients
+  scope: The row recurrence uses both previous coefficient pairs and coefficients proves every representation
+    plus the gcd conclusion.
+solves: x.ring.euclid.coefficients

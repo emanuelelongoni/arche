@@ -608,15 +608,19 @@
         "ring.euclid.generator.proof"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The proof starts with a nonzero ideal. The zero ideal needs separate treatment because its only element has no norm."
+        "fault": "incomplete",
+        "note": "The proof starts with a nonzero ideal. The zero ideal needs separate treatment because its only element has no norm.",
+        "corrected": [
+          "ring.euclid.generator",
+          "ring.euclid.generator.proof"
+        ]
       },
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.euclid.generator",
           "ring.euclid.generator.proof"
-        ]
+        ],
+        "note": "Separate the zero ideal. For any least nonzero member a of a nonzero ideal, use s=qa+r and exclude a smaller nonzero remainder as in print."
       }
     },
     {
@@ -628,13 +632,20 @@
         128
       ],
       "about": "Summary chain ending with factorisation domain implies GCD domain",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Summary chain ending with factorisation domain implies GCD domain",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.false-factorisation-gcd",
+        "ring.euclid.false-factorisation-gcd.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The last implication is false. The integers with √−5 are a factorisation domain (Example 5.2) and the pair 21, 3(1+2√−5) has no gcd (Example 4.29). Unique factorisation implies both properties, and a factorisation domain is a GCD domain exactly when it has unique factorisation."
-      }
+        "fault": "false",
+        "note": "The last implication is false. The integers with √−5 are a factorisation domain (Example 5.2) and the pair 21, 3(1+2√−5) has no gcd (Example 4.29). Unique factorisation implies both properties, and a factorisation domain is a GCD domain exactly when it has unique factorisation.",
+        "corrected": [
+          "ring.euclid.false-factorisation-gcd",
+          "ring.euclid.false-factorisation-gcd.witness"
+        ]
+      },
+      "note": "Use the same quadratic domain and the pair from the incompatible factorizations of 21. Norm descent gives existence, while the norm of a gcd would have to be 63."
     },
     {
       "ticket": 458,
@@ -645,11 +656,17 @@
         128
       ],
       "about": "Associates have the same norm",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Associates have the same norm",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.associates",
+        "ring.euclid.associates.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.associates.proof"
+        ],
+        "note": "Write b=au and a=bv for the two divisibilities rather than choosing an inverse unit explicitly."
       }
     },
     {
@@ -661,11 +678,17 @@
         128
       ],
       "about": "A proper divisor has strictly smaller norm",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A proper divisor has strictly smaller norm",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.proper",
+        "ring.euclid.proper.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.proper.proof"
+        ],
+        "note": "Write b=ax and r=a(1−qx). If r were zero we would have reverse divisibility immediately."
       }
     },
     {
@@ -677,11 +700,17 @@
         128
       ],
       "about": "The elements of least norm are the units",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The elements of least norm are the units",
+      "status": "exact",
+      "atoms": [
+        "ring.euclid.units",
+        "ring.euclid.units.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.units.proof"
+        ],
+        "note": "Use u for a unit and b for the comparison element. Use the identity to exclude every nonunit from the minimum."
       }
     },
     {
@@ -711,19 +740,23 @@
         129
       ],
       "about": "The Euclidean algorithm computes a gcd in a Euclidean domain",
-      "status": "partial",
+      "status": "stronger",
       "atoms": [
+        "ring.euclid.algorithm",
+        "ring.euclid.algorithm.proof",
+        "ring.euclid.coefficients",
+        "ring.euclid.coefficients.proof",
         "grp.linear.sl2-over-the-integers.proof-euclidean-algorithm-on-a-column",
         "grp.linear.eg-euclid-on-a-matrix-of-sl2-z"
       ],
-      "gap": "Only as a device for integer matrices.",
-      "print": {
-        "fault": "reported",
-        "note": "Stated for nonzero nonunits only. This restriction is unnecessary; it works whenever the second element is nonzero."
-      },
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.euclid.algorithm.proof"
+        ],
+        "note": "Keep the remainder numbering f₀=a and f₁=b. Row k has quotient qₖ and remainder fₖ₊₁. Allow the first row to be the last."
+      },
+      "note": "Stated for nonzero nonunits only. This restriction is unnecessary; it works whenever the second element is nonzero."
     },
     {
       "ticket": 460,
@@ -1165,20 +1198,31 @@
         143
       ],
       "about": "Run the algorithm on 816 and 2260",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Run the algorithm on 816 and 2260",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.small-table",
+        "x.ring.euclid.small-table.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The table is right and gives 4, but the last line names the pair 816, 2220, whose gcd is 12. It should say 2260."
+        "fault": "misprint",
+        "note": "The table is right and gives 4, but the last line names the pair 816, 2220, whose gcd is 12. It should say 2260.",
+        "corrected": [
+          "x.ring.euclid.small-table",
+          "x.ring.euclid.small-table.solution"
+        ],
+        "where": "answer"
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           143,
           144
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.euclid.small-table.solution"
+        ],
+        "note": "Retain the larger number as the first dividend. Write 60=15·4+0 and add the two coefficient columns."
       }
     },
     {
@@ -1190,16 +1234,22 @@
         144
       ],
       "about": "Run the algorithm on 20800 and 57760857",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Run the algorithm on 20800 and 57760857",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.large-table",
+        "x.ring.euclid.large-table.solution"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           143,
           144
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.euclid.large-table.solution"
+        ],
+        "note": "Retain all quotients and write the last row as 3=3·1+0."
       }
     },
     {
@@ -1238,20 +1288,36 @@
         144
       ],
       "about": "The algorithm also yields coefficients expressing the gcd",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The algorithm also yields coefficients expressing the gcd",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.coefficients",
+        "x.ring.euclid.coefficients.solution",
+        "ring.euclid.coefficients",
+        "ring.euclid.coefficients.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The reference should be to (5.17), not (4.17). In the last line of the answer the new coefficients are a\\_(k−1) − q\\_k·a\\_k and b\\_(k−1) − q\\_k·b\\_k; the print has the remainder f\\_k in place of a\\_k and b\\_k."
+        "fault": "misprint",
+        "note": "The reference should be to (5.17), not (4.17). In the last line of the answer the new coefficients are a\\_(k−1) − q\\_k·a\\_k and b\\_(k−1) − q\\_k·b\\_k; the print has the remainder f\\_k in place of a\\_k and b\\_k.",
+        "corrected": [
+          "x.ring.euclid.coefficients",
+          "x.ring.euclid.coefficients.solution",
+          "ring.euclid.coefficients",
+          "ring.euclid.coefficients.proof"
+        ],
+        "where": "answer"
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           144,
           144
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.euclid.coefficients.solution",
+          "ring.euclid.coefficients.proof"
+        ],
+        "note": "Use uⱼ,vⱼ for the coefficients of a,b. The right remainder index is k+1 and the multipliers are qₖuₖ and qₖvₖ."
       }
     },
     {
@@ -1263,16 +1329,25 @@
         144
       ],
       "about": "Are the real polynomials in two variables a Euclidean domain?",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Are the real polynomials in two variables a Euclidean domain?",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.euclid.coordinate-ideal",
+        "x.ring.euclid.coordinate-ideal.solution",
+        "ring.euclid.coordinate-ideal",
+        "ring.euclid.coordinate-ideal.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           144,
           144
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.euclid.coordinate-ideal.solution",
+          "ring.euclid.coordinate-ideal.proof"
+        ],
+        "note": "Use X,Y for the variables and p for a generator. Spell out both partial degree equations and evaluation at the origin."
       }
     },
     {

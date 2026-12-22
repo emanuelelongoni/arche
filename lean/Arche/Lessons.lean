@@ -376,3 +376,7 @@ import Arche.Lessons.Rings.FiniteDichotomy
 import Arche.Lessons.Rings.IntegerDivisibility
 import Arche.Lessons.Rings.Subrings
 import Arche.Lessons.Rings.Characteristic
+import Arche.Lessons.Rings.EuclideanSteps
+import Arche.Lessons.Rings.EuclideanTables
+import Arche.Lessons.Rings.TwoVariableIdeal
+import Arche.Lessons.Rings.FactorisationObstruction

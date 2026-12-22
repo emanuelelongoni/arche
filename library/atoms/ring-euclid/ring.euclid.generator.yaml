@@ -3,9 +3,9 @@ kind: statement
 cluster: ring-euclid
 status: draft
 body: |-
-  **An element of least norm generates the ideal.** Let $(R, \delta)$ be a Euclidean pair and let $I$ be an ideal of $R$. For $a \in R$ write $(a) = \lbrace qa : q \in R \rbrace$.
+  Let $(R, \delta)$ be a Euclidean pair as in [[ring.euclid.norm]] and let $I$ be an ideal of $R$ as in [[ring.split.ideals]]. As in [[ring.factors.associates]], for $a \in R$ write $(a) = \lbrace qa : q \in R \rbrace$.
 
-  1. If $I \ne \lbrace 0 \rbrace$, then $I$ contains a nonzero element $a$ of least norm, that is, with $\delta(a) \le \delta(b)$ for every nonzero $b \in I$. Every such element generates the ideal: $I = (a)$.
+  1. If $I \ne \lbrace 0 \rbrace$, then $I$ contains a nonzero element $a$ of least norm, that is, with $\delta(a) \le \delta(b)$ for every nonzero $b \in I$. Every such element generates the ideal, so $I = (a)$.
 
   2. If $I = \lbrace 0 \rbrace$, then $I = (0)$. Here no element has a norm, so the generator $0$ is named directly.
 
@@ -29,4 +29,7 @@ requires:
 relations:
 - relation: generalises
   target: ring.chains.integers
-  reason: The integers with the absolute value form a Euclidean pair, as step 1 of ring.euclid.false-any-norm.witness checks. For this pair the conclusion is that every ideal of ℤ has a single generator.
+  reason: With absolute value on the integers, the least norm argument gives a single generator for every integer
+    ideal.
+title: Generators of ideals by least norm
+gist: Any nonzero element of least norm in a nonzero ideal generates it, while zero generates the zero ideal.

@@ -1,0 +1,59 @@
+id: ring.euclid.associates.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Compare both directions of divisibility
+gist: Each divisibility gives one of the opposite norm inequalities.
+body: |-
+  *The idea*
+
+  The norm cannot decrease when we pass from a nonzero divisor to a nonzero multiple. Associates allow this comparison in either direction, so a strict increase would prevent the return trip.
+
+  *The argument*
+
+  *Step 1.* We have $\delta(a)\le\delta(b)$. By [[ring.factors.associates]], write $b=au$. Since $b\ne0$, its cofactor $u$ is nonzero. Thus [[ring.euclid.norm]] gives
+  $$\delta(a)\le\delta(au)=\delta(b).$$
+
+  *Step 2.* The norms are equal. The reverse divisibility in [[ring.factors.associates]] gives $a=bv$ with $v\ne0$ because $a\ne0$. Now [[ring.euclid.norm]] gives $\delta(b)\le\delta(bv)=\delta(a)$. Together the inequalities force equality. $\blacksquare$
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: read
+  reason: Extract a cofactor from each divisibility.
+- atom: ring.euclid.norm
+  capability: apply
+  reason: Compare norms after multiplying by each nonzero cofactor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: forward
+  title: Compare with a multiple
+  output: We have $\delta(a)\le\delta(b)$.
+- id: reverse
+  title: Reverse the comparison
+  output: The norms are equal.
+  after:
+  - forward
+hypotheses:
+- hypothesis: The entries are nonzero associates.
+  used_in:
+  - forward
+  - reverse
+- hypothesis: The norm is monotone under nonzero multiplication.
+  used_in:
+  - forward
+  - reverse
+- hypothesis: The norm has the division property.
+  used_in: []
+  note: Mutual divisibility supplies the two comparisons directly.
+lean:
+  path: lean/Arche/Lessons/Rings/EuclideanSteps.lean
+  declaration: Arche.Rings.EuclideanSteps.associates
+  scope: divides checks that the cofactor is nonzero, and le_antisymm combines the two comparisons.
+proves: ring.euclid.associates

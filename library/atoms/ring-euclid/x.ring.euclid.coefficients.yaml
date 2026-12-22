@@ -1,0 +1,26 @@
+id: x.ring.euclid.coefficients
+kind: problem
+cluster: ring-euclid
+status: draft
+title: Find coefficients during division
+gist: Recover a linear combination of the starting entries from the successive quotient equations.
+body: |-
+  Let $(R,\delta)$ be a Euclidean pair as in [[ring.euclid.norm]]. In [[ring.euclid.algorithm]], take $f_0=a,f_1=b\ne0$ and let $f_s$ be the last nonzero term. Show how to compute coefficients $u_j,v_j$ during the algorithm such that $f_j=u_ja+v_jb$ for every term, in particular for the gcd $f_s$. Give initial values and prove the update rule.
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Use a Euclidean pair so that the remainder process terminates.
+- atom: ring.euclid.algorithm
+  capability: read
+  reason: Interpret the indexing of the quotient and remainder rows.
+exercises:
+- atom: ring.euclid.algorithm
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

@@ -1,0 +1,19 @@
+id: ring.euclid.associates
+kind: statement
+cluster: ring-euclid
+status: draft
+title: The norm on an associate class
+gist: Nonzero associates in a Euclidean pair have equal norm.
+body: |-
+  Let $(R,\delta)$ be a Euclidean pair as in [[ring.euclid.norm]]. Suppose $a,b\in R$ are nonzero and are associates, so $a\mid b$ and $b\mid a$ as in [[ring.factors.associates]]. Then $\delta(a)=\delta(b)$.
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.norm
+  capability: read
+  reason: Use the same norm for both nonzero inputs.
+- atom: ring.factors.associates
+  capability: read
+  reason: Read association as divisibility in both directions.

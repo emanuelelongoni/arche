@@ -1,0 +1,67 @@
+id: ring.euclid.coefficients.proof
+kind: proof
+cluster: ring-euclid
+status: draft
+title: Subtract the same multiple in both coordinates
+gist: Linear combinations of two successive remainders propagate by subtracting their coefficient pairs.
+body: |-
+  *The idea*
+
+  The remainder is formed by subtraction and multiplication by a known quotient. Both operations distribute over an expression in the original inputs. Applying the same operations to the coefficient pairs therefore keeps their interpretation without ever dividing a coefficient.
+
+  *The argument*
+
+  *Step 1.* The two starting pairs represent $f_0=a$ and $f_1=b$. Indeed $1a+0b=a$ and $0a+1b=b$. The first subtraction will turn these into the pair $(1,-q_1)$.
+
+  *Step 2.* Every row through the zero remainder represents its term. Suppose the two preceding representations hold. The division row of [[ring.euclid.algorithm]] and distributivity give
+  $$\begin{aligned}
+  f_{k+1}&=f_{k-1}-q_k f_k\\
+  &=(u_{k-1}-q_k u_k)a+(v_{k-1}-q_k v_k)b.
+  \end{aligned}$$
+  Thus the prescribed coefficients give the next representation. Starting with the two input rows, induction reaches $k=s$.
+
+  *Step 3.* The required gcd is $u_sa+v_sb$. By [[ring.euclid.algorithm]] the last nonzero entry $f_s$ is a gcd. Its representation uses row $s$, since the following pair represents zero. $\blacksquare$
+source:
+  path: library/evidence/euclidean-algorithm.md
+  original: true
+references: []
+requires:
+- atom: ring.euclid.algorithm
+  capability: apply
+  reason: Read the recurrence row and identify the last nonzero term as a gcd.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: start
+  title: Represent the inputs
+  output: The two starting pairs represent $f_0=a$ and $f_1=b$.
+- id: update
+  title: Collect the two coefficients
+  output: Every row through the zero remainder represents its term.
+  after:
+  - start
+- id: last
+  title: Read the last nonzero row
+  output: The required gcd is $u_sa+v_sb$.
+  after:
+  - update
+hypotheses:
+- hypothesis: The entries start with a,b and the indicated two coefficient pairs.
+  used_in:
+  - start
+- hypothesis: The entries follow the Euclidean division rows and the coefficient recurrence.
+  used_in:
+  - update
+- hypothesis: The ring is a Euclidean pair, the second input is nonzero and the run stops at its first zero
+    remainder.
+  used_in:
+  - last
+lean:
+  path: lean/Arche/Lessons/Rings/EuclideanSteps.lean
+  declaration: Arche.Rings.EuclideanSteps.coefficients
+  scope: row implements both recursive updates. Nat.twoStepInduction establishes each representation and last
+    supplies the gcd of the initial pair.
+proves: ring.euclid.coefficients

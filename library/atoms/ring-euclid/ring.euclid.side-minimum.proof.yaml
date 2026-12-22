@@ -11,8 +11,18 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every dividend admits a remainder in $U_0$. By [[ring.euclid.norm]], write $b=qz+r$. If $r=0$ it is allowed. Otherwise $\delta(r)<\delta(z)$, whereas a nonunit would satisfy $\delta(z)\le\delta(r)$. Thus $r$ must be a unit. Since $z$ itself is a nonzero nonunit, [[ring.euclid.side]] applies. $\blacksquare$
+  *Step 1.* Every dividend admits a remainder in $U_0$. By [[ring.euclid.norm]], write $b=qz+r$. If $r=0$ it is allowed. Otherwise $\delta(r)<\delta(z)$, whereas a nonunit would satisfy $\delta(z)\le\delta(r)$. Thus $r$ must be a unit. Since $z$ itself is a nonzero nonunit, [[ring.euclid.side]] applies.
+
+  *Step 2.* If $R$ is not a field, there exists a minimiser and hence a universal side divisor. The domain $R$ must contain a nonzero nonunit, since otherwise every nonzero element would have an inverse and $R$ would be a field [[ring.witt.field]]. Hence the set
+  $$\{\delta(a):a\ne0,\ a\notin R^\times\}\subseteq\mathbb N$$
+  is nonempty and has a least member by well-ordering [[grp.order.eg-well-ordering-of-n]]. Choose $z$ attaining that value and apply Step 1. $\blacksquare$
 requires:
+- atom: ring.witt.field
+  capability: apply
+  reason: Obtain a nonzero element without an inverse in a domain that is not a field.
+- atom: grp.order.eg-well-ordering-of-n
+  capability: apply
+  reason: Take the minimum of the nonempty set of natural number norms.
 - atom: ring.euclid.norm
   capability: apply
   reason: Force each nonzero remainder below the chosen norm.
@@ -33,6 +43,11 @@ steps:
 - id: s1
   title: Divide by the minimiser
   output: Every dividend admits a remainder in $U_0$.
+- id: s2
+  title: Find a minimiser outside the field case
+  output: If $R$ is not a field, there exists a minimiser and hence a universal side divisor.
+  after:
+  - s1
 hypotheses:
 - hypothesis: Division is governed by the given norm.
   used_in:
@@ -40,7 +55,17 @@ hypotheses:
 - hypothesis: The divisor minimises that norm among nonzero nonunits.
   used_in:
   - s1
+- hypothesis: For existence the ring is not a field.
+  used_in:
+  - s2
 lean:
   path: lean/Arche/Lessons/Rings/UniqueDivision.lean
-  declaration: Arche.Division.least
-  scope: Split off zero before applying the lower bound on nonzero nonunits.
+  declaration: Arche.Division.leastAndExists
+  scope: Uses least to separate the zero remainder from those below the minimum, then Nat.find to realise
+    a least norm on the nonempty set of nonzero nonunits. The value of the total Lean function at zero
+    is never used.
+techniques:
+- atom: tech.choose-an-extremal-object
+  span:
+  - s2
+  citation: Choose a nonzero nonunit attaining the least available norm.

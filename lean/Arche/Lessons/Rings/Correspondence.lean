@@ -300,5 +300,14 @@ theorem acc : Condition (TwoSidedIdeal R) true ↔
     Condition (TwoSidedIdeal (Q I)) true ∧ Condition (Set.Iic I) true :=
   ⟨descend I true,fun h => assemble I true h.1 h.2⟩
 
+/-- The positive-power quotient and the failure of the two-sided version. -/
+theorem powerExercise {A : Type*} [CommRing A] (M : Ideal A) [M.IsMaximal] (k : ℕ) (hk : 0 < k) :
+    (IsLocalRing (A ⧸ M^k) ∧ ∀ P : Ideal (A ⧸ M^k),
+      P.IsMaximal ↔ P = M.map (mk (M^k))) ∧
+    let B := Matrix (Fin 2) (Fin 2) (ZMod 2)
+    IsCoatom (⊥ : TwoSidedIdeal B) ∧ (⊥ : Ideal B)^1 = ⊥ ∧
+      ¬ IsLocalRing (B ⧸ (⊥ : Ideal B)) :=
+  ⟨powerLocal M k hk, matrixFailure⟩
+
 end
 end Arche.RingCorrespondence

@@ -1,0 +1,71 @@
+id: x.ring.sets.dominance.solution
+kind: solution
+cluster: ordered-sets
+status: draft
+title: A maximal element forces its witness
+gist: The finite comparison holds. A single bound can fail, but mutual dominance preserves the ambient maximal
+  elements.
+body: |-
+  *Answer*
+
+  (a) Yes, $11$ works for all three numbers. (b) No, the natural numbers dominate themselves without an upper bound. (c) The two intersections are equal. A maximal element can only be dominated by itself.
+
+  *The argument*
+
+  *Step 1.* Each of $1,5,9$ has a witness in $\{2,11\}$. Indeed $1\le11$, $5\le11$ and $9\le11$. This verifies [[ring.sets.dominance]] even with the same witness each time.
+
+  *Step 2.* Dominance need not supply a single upper bound in $B$. Take $A=B=\mathbb N$ with its usual order. For each $a$ the choice $b=a$ gives $a\le b$ by reflexivity [[grp.order.poset]]. Yet any proposed upper bound $b$ [[grp.order.supremum]] fails at $a=b+1$, since $b+1>b$.
+
+  *Step 3.* Mutual dominance gives $A\cap\mathcal M=B\cap\mathcal M$. If $a\in A\cap\mathcal M$, dominance yields $b\in B$ with $a\le b$. Since $b$ lies in the ambient poset, maximality [[grp.order.extremal-elements]] forces $a=b$. Thus $a\in B\cap\mathcal M$. Conversely each $b\in B\cap\mathcal M$ has an $a\in A$ with $b\le a$, so maximality forces $b=a$ and gives the reverse inclusion. $\blacksquare$
+requires:
+- atom: ring.sets.dominance
+  capability: apply
+  reason: Choose a witness for each element and use both directions in the maximality argument.
+- atom: grp.order.poset
+  capability: apply
+  reason: Use reflexivity to show that a set dominates itself.
+- atom: grp.order.supremum
+  capability: apply
+  reason: Disprove the bound by producing a larger natural number.
+- atom: grp.order.extremal-elements
+  capability: apply
+  reason: Turn the comparison with a witness into equality in the full poset.
+source:
+  path: library/evidence/arithmetic-and-order.md
+  original: true
+references: []
+solves: x.ring.sets.dominance
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the finite comparison
+  output: Each of $1,5,9$ has a witness in $\{2,11\}$.
+  after: []
+- id: s2
+  title: Let the witnesses vary
+  output: Dominance need not supply a single upper bound in $B$.
+  after: []
+- id: s3
+  title: Force membership in both sets
+  output: Mutual dominance gives $A\cap\mathcal M=B\cap\mathcal M$.
+  after: []
+hypotheses:
+- hypothesis: The natural numbers carry their usual order in the finite comparison and the example.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The two subsets dominate each other in the final assertion.
+  used_in:
+  - s3
+- hypothesis: Maximality is measured in the ambient poset.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/ArithmeticAndOrder.lean
+  declaration: Arche.ArithmeticAndOrder.dominance
+  scope: Checks the given sets with witness 11 and the unbounded natural numbers with successor. Applies the
+    ambient maximality test in each direction for arbitrary subsets of a partial order.

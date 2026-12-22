@@ -1,0 +1,86 @@
+id: ring.factors.rational-gcd.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: A polynomial combination survives enlargement
+gist: After clearing exponent denominators, a Bézout identity tests all common divisors in the larger ring.
+body: |-
+  *The idea*
+
+  Two finite sums fit inside one ordinary polynomial ring, but a common divisor might need a new denominator. For example $x=x^{1/3}x^{2/3}$ and $x^2=x^{1/3}x^{5/3}$, although $x^{1/3}$ lies outside $\mathbb C[x]$. To test all such divisors at once, keep the equation expressing the gcd in terms of the two inputs.
+
+  *The argument*
+
+  *Step 1.* Inside a single polynomial ring the two inputs have a gcd that is a combination of them. By [[ring.factors.clear]], $S$ is a domain and there is a positive integer $N$ such that
+  $$f=P(x^{1/N}),\qquad g=Q(x^{1/N})\qquad(P,Q\in\mathbb C[X]).$$
+  The polynomial ring over $\mathbb C$ is a principal ideal domain by [[ring.ideals.polynomial-pid]]. Choose a generator $D$ of $(P,Q)$, taking $D=0$ if both vanish. By [[ring.gcd.pid-gcd]] this is a gcd, and membership in the ideal of combinations [[ring.ideals.linear]] gives
+  $$D=PA+QB\qquad(A,B\in\mathbb C[X]).$$
+
+  *Step 2.* The image $d=D(x^{1/N})$ is a gcd in $S$. Substitution [[ring.factors.clear]] takes $D\mid P$ and $D\mid Q$ to $d\mid f$ and $d\mid g$. It also gives
+  $$d=fA(x^{1/N})+gB(x^{1/N}).$$
+  Every common divisor of $f,g$ in $S$ divides both summands and therefore $d$. This proves the universal condition in [[ring.gcd.extrema]], including when $f=g=0$.
+
+  *Step 3.* The prime and irreducible tests agree, but $x$ has no irreducible factorisation. The IPD conclusion follows from [[ring.gcd.primality]]. Here one can see the agreement directly, since [[ring.factors.no-atoms]] excludes both primes and irreducibles. The coefficient of $x$ in $x$ is $1$, so $x$ is nonzero and is not a constant. By [[ring.factors.clear]] it is not a unit. A product representing it as in [[ring.factors.decomposition]] would require at least one irreducible, which is impossible. $\blacksquare$
+source:
+  path: library/evidence/factorisation-and-closure.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.clear
+  capability: apply
+  reason: Choose one substitution for both inputs and recognise the nonconstant monomial as a nonunit.
+- atom: ring.ideals.polynomial-pid
+  capability: apply
+  reason: Generate the ideal of the two ordinary polynomials by one element.
+- atom: ring.gcd.pid-gcd
+  capability: apply
+  reason: Read the generator as a common divisor of the inputs.
+- atom: ring.ideals.linear
+  capability: apply
+  reason: Write the generator as a sum of two polynomial multiples.
+- atom: ring.gcd.extrema
+  capability: apply
+  reason: Verify greatestness against divisors with arbitrary denominators.
+- atom: ring.gcd.primality
+  capability: apply
+  reason: Deduce the IPD condition from the gcd property.
+- atom: ring.factors.no-atoms
+  capability: apply
+  reason: Exclude both a prime element and a first irreducible factor.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Require a nonempty list for the monomial.
+proves: ring.factors.rational-gcd
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Clear the exponent denominators
+  output: Inside a single polynomial ring the two inputs have a gcd that is a combination of them.
+- id: s2
+  title: Test divisors after substitution
+  output: The image $d=D(x^{1/N})$ is a gcd in $S$.
+  after:
+  - s1
+- id: s3
+  title: Separate the two existence questions
+  output: The prime and irreducible tests agree, but $x$ has no irreducible factorisation.
+  after:
+  - s2
+hypotheses:
+- hypothesis: Each input has only finitely many nonnegative rational exponents.
+  used_in:
+  - s1
+- hypothesis: Coefficients are complex.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/RationalExponents.lean
+  declaration: Arche.RationalExponents.rationalGcd
+  scope: Uses clearing and EuclideanDomain.gcd_eq_gcd_ab, maps divisibility and the combination, then tests
+    arbitrary divisors. Proves the IPD clause directly by noIrreducible and noPrime. Excludes an irreducible
+    multiset with product the variable and checks the fractional power example.

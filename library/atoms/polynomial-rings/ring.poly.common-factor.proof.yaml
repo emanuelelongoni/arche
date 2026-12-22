@@ -1,0 +1,70 @@
+id: ring.poly.common-factor.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Test the degree of the unchanged gcd
+gist: The gcd detects the existence of a positive-degree common divisor even if its own factors change.
+body: |-
+  *The idea*
+
+  An extension can split an old irreducible polynomial into smaller factors. A yes or no test for the existence of a common factor need not track these changes. It is enough to see whether the gcd has positive degree, with a separate check when both inputs vanish.
+
+  *The argument*
+
+  *Step 1.* If both inputs vanish, $X$ divides both over either field. Indeed $0=X\cdot0$ and $\deg X=1$. Henceforth at least one input is nonzero.
+
+  *Step 2.* In either field a positive-degree common divisor exists exactly when the gcd has positive degree. By [[ring.poly.monic-gcd]] the gcd $d$ is itself a common divisor and is nonzero. If $t$ is any common divisor, write $d=tu$. The quoted degree law for nonzero products over a domain [[ring.content.polynomials]] gives
+
+  $$\deg d=\deg t+\deg u\ge\deg t.$$
+
+  Thus any positive degree among common divisors forces the gcd to have positive degree.
+
+  *Step 3.* Both degree tests have the same outcome. By [[ring.poly.field-independent]], the larger gcd is obtained by including the smaller coefficients. The leading coefficient remains $1$, so the degree cannot change. $\blacksquare$
+requires:
+- atom: ring.poly.monic-gcd
+  capability: apply
+  reason: Use both halves of greatestness for a pair with a nonzero entry.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Bound the degree of a divisor of a nonzero gcd.
+- atom: ring.poly.field-independent
+  capability: apply
+  reason: Compare the degrees by identifying the two monic polynomials.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []
+proves: ring.poly.common-factor
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Two zero inputs
+  output: If both inputs vanish, $X$ divides both over either field.
+- id: s2
+  title: Detect a factor
+  output: In either field a positive-degree common divisor exists exactly when the gcd has positive degree.
+  after:
+  - s1
+- id: s3
+  title: Compare the fields
+  output: Both degree tests have the same outcome.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The given extension preserves the field operations and identity.
+  used_in:
+  - s3
+- hypothesis: The coefficients lie in a field.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/CommonPolynomial.lean
+  declaration: Arche.MonicGCD.invariant
+  scope: Use positive degree of the gcd for a nonzero pair, and X for two zero inputs.
+annotations:
+  quoted:
+  - The degree of a nonzero product over a domain is the sum of the degrees.

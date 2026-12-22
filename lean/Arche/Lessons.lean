@@ -436,3 +436,6 @@ import Arche.Lessons.Rings.PolynomialDivisionTests
 import Arche.Lessons.Rings.PolynomialRootCount
 import Arche.Lessons.Rings.QuadraticResidues
 import Arche.Lessons.Rings.PolynomialFunctions
+import Arche.Lessons.Rings.MonicGCD
+import Arche.Lessons.Rings.CommonPolynomial
+import Arche.Lessons.Rings.CoefficientDescent

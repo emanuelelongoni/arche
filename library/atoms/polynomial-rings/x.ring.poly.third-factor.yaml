@@ -1,0 +1,31 @@
+id: x.ring.poly.third-factor
+kind: problem
+cluster: polynomial-rings
+status: draft
+title: Recover the coefficients of a product or factor
+gist: Determine when two polynomials in a product identity force the third to have coefficients in a given subfield.
+body: Let $F\subseteq E$ be a field extension of [[fld.tower.extension]] and let $f=gh$ in $E[X]$. Prove that $g,h\in
+  F[X]$ implies $f\in F[X]$. If $f,g\in F[X]$ and $g\ne0$, prove that $h\in F[X]$. State and prove the corresponding
+  assertion when $f,h$ are known instead. Decide whether the nonzero condition on the known factor can be omitted.
+  Use the coefficient conventions of [[ring.content.polynomials]].
+requires:
+- atom: fld.tower.extension
+  capability: apply
+  reason: Use closure of the smaller field under the operations needed to recover coefficients.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Track the highest term of a product and the terms below it.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []
+exercises:
+- atom: fld.tower.extension
+  capability: apply
+- atom: ring.content.polynomials
+  capability: apply
+- atom: ring.witt.field
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

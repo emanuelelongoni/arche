@@ -161,17 +161,41 @@
     {
       "id": "ring.poly.subfield",
       "gist": "A polynomial with coefficients in a larger field is determined to be zero by vanishing at all tuples from an infinite subfield."
+    },
+    {
+      "id": "ring.poly.gcd-convention",
+      "gist": "The gcd has leading coefficient $1$ unless both inputs vanish, when the gcd is $0$."
+    },
+    {
+      "id": "ring.poly.monic-gcd",
+      "gist": "Two polynomials over a field, not both zero, have exactly one monic gcd, and it is a polynomial combination of them."
+    },
+    {
+      "id": "ring.poly.field-independent",
+      "gist": "The monic gcd computed in a smaller field is still the gcd after any field extension."
+    },
+    {
+      "id": "ring.poly.coprime",
+      "gist": "Two polynomials over a field are relatively prime when no polynomial of positive degree divides both."
+    },
+    {
+      "id": "ring.poly.bezout",
+      "gist": "Relative primality is equivalent to a combination equal to $1$, and the multipliers can be chosen over the smallest coefficient field."
+    },
+    {
+      "id": "ring.poly.successive",
+      "gist": "The successive nonzero remainders $X^2+X$ and $X$ yield the monic gcd $X$ and the multipliers $-X$ and $X^2+1$."
     }
   ],
   "inventory": {
     "explanation": 4,
-    "statement": 25,
-    "proof": 27,
-    "definition": 4,
-    "solution": 10,
-    "problem": 10,
-    "witness": 5,
-    "refuted-claim": 5,
+    "statement": 33,
+    "proof": 35,
+    "definition": 7,
+    "solution": 12,
+    "problem": 12,
+    "witness": 8,
+    "refuted-claim": 8,
     "example": 1
   },
   "blueprint": "library/evidence/polynomial-inheritance.md"

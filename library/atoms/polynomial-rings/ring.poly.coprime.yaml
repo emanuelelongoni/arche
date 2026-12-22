@@ -1,0 +1,35 @@
+id: ring.poly.coprime
+kind: definition
+cluster: polynomial-rings
+status: draft
+title: Relatively prime polynomials
+gist: Two polynomials over a field are relatively prime when no polynomial of positive degree divides
+  both.
+body: |-
+  In $F[X]$ over a field as in [[ring.witt.field]], $f$ and $g$ are **relatively prime** if they have no common divisor of positive degree, with degree as in [[ring.content.polynomials]]. This is the common-divisor convention. Equivalently every common divisor must be a unit. The pair of zeros fails both tests since $X$ divides both. For other pairs each common divisor is nonzero and the units are exactly the nonzero constants by [[ring.content.units]]. The combination criterion $af+bg=1$ is equivalent by [[ring.poly.bezout]]. By [[ring.poly.common-factor]] the definition gives the same answer in every extension.
+
+  For instance $X$ and $X+1$ are relatively prime. A divisor of both divides $(X+1)-X=1$, and so must be constant by [[ring.content.units]]. On the other hand $0,0$ are not relatively prime because $X$ divides both.
+requires:
+- atom: ring.witt.field
+  capability: read
+  reason: Restrict the definition to polynomial rings over fields.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Distinguish positive degree from a nonzero constant.
+- atom: ring.poly.common-factor
+  capability: apply
+  reason: Exclude a new common factor after extension.
+- atom: ring.content.units
+  capability: apply
+  reason: Identify the divisors of the constant identity in the example.
+source:
+  path: library/evidence/polynomial-gcd.md
+  original: true
+references: []
+relations:
+- relation: illuminates
+  target: ring.poly.bezout
+  reason: The common-divisor condition is equivalent to generating the unit ideal over the field.
+- relation: illuminates
+  target: ring.divisibility.coprime
+  reason: Compare the integer form of the same identity.

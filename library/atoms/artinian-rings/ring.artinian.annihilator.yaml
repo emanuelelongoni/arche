@@ -1,0 +1,23 @@
+id: ring.artinian.annihilator
+kind: definition
+cluster: artinian-rings
+status: draft
+title: The annihilator of an ideal
+gist: The annihilator collects the scalars that send every element of an ideal to zero.
+body: |-
+  For an ideal $I$ of a commutative ring $R$ with identity, write
+  $$\operatorname{Ann}_R(I)=\{r\in R:\text{ for every }a\in I,\ ra=0\}.$$
+  An element $r$ annihilates (or kills) $I$ when it belongs to this set. A subset $S$ annihilates $I$ when $S\subseteq\operatorname{Ann}_R(I)$. For an ideal $M$ this says $MI=0$, since the sums in [[ring.crt.sums]] vanish precisely when each individual product does.
+
+  The annihilator is itself an ideal [[ring.split.ideals]]. It contains zero, and if $r,s$ kill $I$ then for $a\in I$ and $t\in R$ we have $(r-s)a=ra-sa=0$ and $(tr)a=t(ra)=0$.
+requires:
+- atom: ring.crt.sums
+  capability: apply
+  reason: Interpret annihilation by an ideal as vanishing of every summand.
+- atom: ring.split.ideals
+  capability: read
+  reason: Recognise the closure conditions on the scalars killing the ideal.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []

@@ -1,0 +1,21 @@
+id: ring.artinian.scalar-laws
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Vector laws on an annihilated ideal
+gist: Multiplication by representatives gives an ideal killed by a maximal ideal the structure of a vector space
+  over the residue field.
+body: Let $M$ be a maximal ideal of a commutative ring $R$ with identity and $I$ an ideal annihilated by $M$ [[ring.artinian.annihilator]].
+  Then addition in $I$ and the scalar action $(r+M)\cdot a=ra$ of [[ring.artinian.action]] satisfy the vector space
+  axioms over $R/M$.
+requires:
+- atom: ring.artinian.annihilator
+  capability: read
+  reason: Specify how the modulus acts on all vectors.
+- atom: ring.artinian.action
+  capability: read
+  reason: Identify the operation whose laws are asserted.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []

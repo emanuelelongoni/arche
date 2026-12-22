@@ -33,11 +33,11 @@ passage carries the link.
 | [4. Domains and fractions](chapter-4.md) | 101 | 10 | 4 | 34 | 53 | 0 of 30 | 0 of 0 | 4 of 12 | 0 of 8 | 24 of 101 | 8 of 101 | 34 |
 | [5. Factorisation and Euclidean norms](chapter-5.md) | 81 | 3 | 1 | 17 | 60 | 0 of 18 | 0 of 0 | 3 of 14 | 0 of 2 | 4 of 81 | 1 of 81 | 29 |
 | [6. Polynomials](chapter-6.md) | 149 | 15 | 1 | 48 | 85 | 0 of 35 | 0 of 0 | 5 of 33 | 0 of 3 | 28 of 149 | 3 of 149 | 55 |
-| [7. Chain conditions](chapter-7.md) | 52 | 7 | 3 | 4 | 38 | 1 of 12 | 0 of 0 | 3 of 5 | 2 of 2 | 8 of 52 | 0 of 52 | 11 |
+| [7. Chain conditions](chapter-7.md) | 52 | 16 | 3 | 4 | 29 | 2 of 12 | 0 of 0 | 8 of 10 | 2 of 2 | 15 of 52 | 0 of 52 | 11 |
 | [Appendix A. Background](chapter-A.md) | 29 | 23 | 2 | 3 | 1 | 0 of 0 | 0 of 0 | 4 of 7 | 0 of 0 | 11 of 29 | 0 of 29 | 4 |
 | [Appendix B. Ordered sets](chapter-B.md) | 67 | 57 | 4 | 5 | 1 | 18 of 20 | 0 of 0 | 15 of 15 | 0 of 0 | 2 of 67 | 2 of 67 | 17 |
 | [Front and back matter](chapter-F.md) | 7 | 0 | 0 | 6 | 1 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
-| **Whole book** | 836 | 277 | 50 | 177 | 332 | 65 of 217 | 1 of 1 | 87 of 162 | 42 of 71 | 237 of 836 | 32 of 836 | 246 |
+| **Whole book** | 836 | 286 | 50 | 177 | 323 | 66 of 217 | 1 of 1 | 92 of 167 | 42 of 71 | 244 of 836 | 32 of 836 | 246 |
 <!-- /table -->
 
 ## Conventions

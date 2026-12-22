@@ -1,0 +1,22 @@
+id: ring.artinian.product-acc
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Ascending chains under a product of maximal ideals
+gist: A finite product of maximal ideals killing an ideal in a commutative Artinian ring forces ACC inside that
+  ideal.
+body: |-
+  Let $R$ be a commutative Artinian ring with identity [[ring.chains.conditions]], $I$ an ideal and $M_1,\ldots,M_n$ maximal ideals, with $n\ge1$ and repetitions allowed. If
+  $$(M_1\cdots M_n)I=0$$
+  with products as in [[ring.crt.sums]], every ascending sequence of ideals of $R$ contained in $I$ is eventually constant.
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Require the descending condition on the ambient ideals.
+- atom: ring.crt.sums
+  capability: read
+  reason: Interpret a product that may repeat the same maximal ideal.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []

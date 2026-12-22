@@ -383,3 +383,4 @@ import Arche.Lessons.Rings.MaximalIdeals
 import Arche.Lessons.Rings.PrincipalExamples
 import Arche.Lessons.Rings.LocalCriteria
 import Arche.Lessons.Rings.IdealProducts
+import Arche.Lessons.Rings.ArtinianDimension

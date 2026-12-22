@@ -1,0 +1,21 @@
+id: ring.artinian.dimension
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Dimension and chains of subspaces
+gist: Either chain condition on all subspaces forces a vector space to have finite dimension.
+body: |-
+  For a vector space $V$ over a field $K$, the following are equivalent.
+  1. $V$ is finite dimensional, meaning that it has a finite basis [[grp.linear.vector-space-basis]].
+  2. Every increasing sequence of subspaces is eventually constant.
+  3. Every decreasing sequence of subspaces is eventually constant.
+
+  In either direction the inclusions may be equalities.
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Identify the finite spanning independent set in the dimension condition.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []

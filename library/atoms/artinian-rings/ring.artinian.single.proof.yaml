@@ -1,0 +1,56 @@
+id: ring.artinian.single.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Changing direction by counting dimensions
+gist: The descending condition bounds the dimension over the residue field, which then bounds ascending chains.
+body: |-
+  *The idea*
+
+  The Artinian hypothesis controls chains running in the wrong direction for our goal. A vector space lets us reverse direction, since both chain conditions measure the same thing there. We must first check that all its subspaces are among the ideals controlled by the hypothesis.
+
+  *The argument*
+
+  *Step 1.* Every descending sequence of $R/M$-subspaces of $I$ stabilises. Commutativity, maximality and $MI=0$ give precisely the vector space of [[ring.artinian.subspaces]]. Each subspace is an ideal of $R$, so the descending condition [[ring.chains.conditions]] applies to the sequence itself.
+
+  *Step 2.* Every ascending sequence of ambient ideals inside $I$ stabilises. By [[ring.artinian.dimension]] the first step gives $\dim_{R/M}I<\infty$, hence the ascending condition on subspaces. The other direction of [[ring.artinian.subspaces]] identifies every ideal in the proposed sequence with just such a subspace. $\blacksquare$
+requires:
+- atom: ring.artinian.subspaces
+  capability: apply
+  reason: Translate both ways without changing any inclusion.
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Stop the descending sequence of ambient ideals.
+- atom: ring.artinian.dimension
+  capability: apply
+  reason: Pass between chain directions through finite dimension.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []
+proves: ring.artinian.single
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Transfer the descending condition
+  output: Every descending sequence of $R/M$-subspaces of $I$ stabilises.
+- id: s2
+  title: Return with the ascending condition
+  output: Every ascending sequence of ambient ideals inside $I$ stabilises.
+  after:
+  - s1
+hypotheses:
+- hypothesis: R is a commutative Artinian ring with identity.
+  used_in:
+  - s1
+- hypothesis: The ideal I is killed by a maximal ideal M.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianDimension.lean
+  declaration: Arche.ArtinianDimension.single
+  scope: Transfer DCC to the subspace lattice, obtain finite dimension and transfer ACC back.

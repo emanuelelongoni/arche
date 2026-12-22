@@ -1,0 +1,18 @@
+id: ring.artinian.action
+kind: statement
+cluster: artinian-rings
+status: draft
+title: When residue classes act on an ideal
+gist: Multiplication on an ideal descends to residue classes exactly when the modulus annihilates the ideal.
+body: |-
+  Let $I,M$ be ideals of a commutative ring $R$ with identity. The rule
+  $$(r+M)\cdot a=ra\qquad(a\in I)$$
+  defines a function $(R/M)\times I\to I$ exactly when $M\subseteq\operatorname{Ann}_R(I)$ as in [[ring.artinian.annihilator]].
+requires:
+- atom: ring.artinian.annihilator
+  capability: read
+  reason: Specify which changes of scalar must act by zero.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []

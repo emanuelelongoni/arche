@@ -1,0 +1,60 @@
+id: ring.artinian.dimension.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Spans of initial segments and tails
+gist: An infinite independent sequence gives both a strictly increasing and a strictly decreasing chain of subspaces.
+body: |-
+  *The idea*
+
+  Dimension measures how much room a strict inclusion uses. In finite dimension there is a bound on the number of such inclusions in either direction. To see why both bounds fail together, arrange independent vectors in a row. At each cut, the vectors before the cut span one subspace and those beyond it span another. Moving the cut adds a vector on one side and loses it on the other.
+
+  *The argument*
+
+  *Step 1.* If $\dim V=d<\infty$, either chain changes at most $d$ times. For $U\subsetneq W$ choose $w\in W\setminus U$. Adjoining $w$ to a basis of $U$ from [[grp.order.basis-exists]] gives an independent family in $W$, so $$0\le\dim U<\dim W\le d.$$ Thus each strict inclusion changes an integer by at least one in a fixed direction. After the last change the chain is constant, and a chain with no changes is constant from the start.
+
+  *Step 2.* In infinite dimension the increasing condition fails. Using [[grp.order.basis-exists]], choose distinct members $v_0,v_1,\ldots$ of an infinite basis [[grp.linear.vector-space-basis]]. Put $H_n=\operatorname{span}\{v_j:j<n\}$, so $H_0=0$. We have $H_n\subseteq H_{n+1}$ and $v_n\in H_{n+1}\setminus H_n$, since an expression for $v_n$ in earlier vectors would contradict independence.
+
+  *Step 3.* The decreasing condition fails as well. Put $T_n=\operatorname{span}\{v_j:j\ge n\}$. Then $T_{n+1}\subseteq T_n$ and $v_n\in T_n\setminus T_{n+1}$. Even a span of infinitely many vectors uses only finite linear combinations, so membership in $T_{n+1}$ would again violate independence. Either chain condition therefore rules out infinite dimension. $\blacksquare$
+requires:
+- atom: grp.linear.vector-space-basis
+  capability: read
+  reason: Use independence of a basis to separate the two spans.
+- atom: grp.order.basis-exists
+  capability: apply
+  reason: Choose bases of the smaller subspace and of the infinite space.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []
+proves: ring.artinian.dimension
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Count changes
+  output: If $\dim V=d<\infty$, either chain changes at most $d$ times.
+- id: s2
+  title: Grow the initial span
+  output: In infinite dimension the increasing condition fails.
+- id: s3
+  title: Shrink the remaining span
+  output: The decreasing condition fails as well.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The subspaces are taken over the same field as the ambient vector space.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianDimension.lean
+  declaration: Arche.ArtinianDimension.dimension
+  scope: Rank bounds and independence at each cut in the two sequences of spans.
+annotations:
+  quoted:
+  - An independent family in a finite dimensional space has size at most its dimension.

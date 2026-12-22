@@ -1,0 +1,109 @@
+id: ring.artinian.product-acc.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Removing one maximal factor at a time
+gist: Multiplying by the last factor leaves fewer factors to handle inside the product and only one on the quotient.
+body: |-
+  *The idea*
+
+  Write $N$ for the last factor. Multiplication by $N$ need not kill $I$, but it sends $I$ into $NI$. This makes $NI$ useful twice. Inside it, we have already used up one factor of the annihilator. Outside it, we remember only residues modulo $NI$, where multiplication by $N$ now gives zero. The final step recovers each ideal from the stabilisation of these two measurements along the chain.
+
+  *The argument*
+
+  *Step 1.* For $n>1$ the ideal $J=M_n I$ satisfies ACC inside it. Induct on $n$. The case $n=1$ is [[ring.artinian.single]]. For $n>1$ put $N=M_n$. The products generating $J=NI$ lie in both $N$ and $I$, and by [[ring.crt.sums]] we have $$(M_1\cdots M_{n-1})J=(M_1\cdots M_n)I=0.$$ Apply the induction hypothesis in $R$ to $J$.
+
+  *Step 2.* The ring $R/J$ is Artinian and $N/J$ is maximal in it. Under the surjection $R\to R/J$, inverse images of ideals are ideals by closure under subtraction and multiplication by lifts. Surjectivity recovers each ideal as the image of its inverse image. Thus a descending chain lifts to one that stops by [[ring.chains.conditions]] and so stops downstairs. The ideal $N/J$ of [[ring.quotient.over]] is proper since $1\notin N$. An ideal strictly above it lifts to one strictly above $N$, necessarily $R$ by [[ring.maximal.definition]], and therefore equals $R/J$.
+
+  *Step 3.* For an ascending chain $A_k\subseteq I$, the intersections $A_k\cap J$ and the images of $A_k$ in $R/J$ both stabilise. The intersections stabilise by the first step. For $u\in N$ and $a\in I$, we have $ua\in NI=J$, hence $$(N/J)(I/J)=0.$$ The commutative Artinian ring $R/J$ therefore satisfies all the hypotheses of [[ring.artinian.single]] for $I/J$. The images are ideals inside it because every multiplier lifts to $R$. They too stabilise.
+
+  *Step 4.* After the later of the two stopping indices the original ideals are equal. Let $k$ be that index and $l\ge k$. For any $b\in A_l$, equality of images gives $a\in A_k$ with $b-a\in J$. Since $A_k\subseteq A_l$, $$b-a\in A_l\cap J=A_k\cap J.$$ Thus $b=a+(b-a)\in A_k$, proving $A_l=A_k$. $\blacksquare$
+requires:
+- atom: ring.artinian.single
+  capability: apply
+  reason: Start the induction and then stop the images over the quotient ring.
+- atom: ring.crt.sums
+  capability: apply
+  reason: Remove the final factor without changing the product.
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Apply DCC upstairs to the inverse images.
+- atom: ring.quotient.over
+  capability: apply
+  reason: Identify the two quotient ideals and test membership of the identity.
+- atom: ring.maximal.definition
+  capability: apply
+  reason: Rule out a proper ideal strictly above the lifted modulus.
+- atom: tech.intersection-and-image-determine-the-subgroup
+  capability: apply
+  reason: Apply the intersection and image test to comparable additive subgroups.
+- atom: tech.lift-from-a-quotient
+  capability: apply
+  reason: Lift quotient ideals by full inverse image to transfer the descending condition and maximality.
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  capability: apply
+  reason: Assemble the ascending condition from the additive subgroup NI and the quotient by it.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []
+proves: ring.artinian.product-acc
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Shorten the product
+  output: For $n>1$ the ideal $J=M_n I$ satisfies ACC inside it.
+- id: s2
+  title: Pass to the quotient ring
+  output: The ring $R/J$ is Artinian and $N/J$ is maximal in it.
+  after:
+  - s1
+- id: s3
+  title: Stop both chains
+  output: For an ascending chain $A_k\subseteq I$, the intersections $A_k\cap J$ and the images of $A_k$ in $R/J$
+    both stabilise.
+  after:
+  - s1
+  - s2
+- id: s4
+  title: Recover the chain
+  output: After the later of the two stopping indices the original ideals are equal.
+  after:
+  - s3
+hypotheses:
+- hypothesis: R is commutative and Artinian with identity.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The list of maximal ideals is finite and nonempty.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The product kills I.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianDimension.lean
+  declaration: Arche.ArtinianDimension.product
+  scope: Induction through NI and I/NI with explicit stabilisation of intersections and images.
+techniques:
+- atom: tech.intersection-and-image-determine-the-subgroup
+  citation: Apply the intersection and image test to comparable additive subgroups.
+  span:
+  - s3
+  - s4
+- atom: tech.lift-from-a-quotient
+  citation: Lift quotient ideals by full inverse image to transfer the descending condition and maximality.
+  span:
+  - s2
+- atom: tech.assemble-from-normal-subgroup-and-quotient
+  citation: Assemble the ascending condition from the additive subgroup NI and the quotient by it.
+  span: whole
+annotations:
+  quoted:
+  - ring.quotient.ideals for the ideal correspondence under projection.

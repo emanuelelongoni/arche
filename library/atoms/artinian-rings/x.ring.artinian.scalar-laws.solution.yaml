@@ -1,0 +1,61 @@
+id: x.ring.artinian.scalar-laws.solution
+kind: solution
+cluster: artinian-rings
+status: draft
+title: Testing sums and products of classes
+gist: Compute with representatives to check each scalar identity on the additive group of the ideal.
+body: |-
+  *Answer*
+
+  All the vector space axioms hold. Addition is inherited from $R$, and multiplication by classes is independent of representatives. The two distributive laws use different additions, one in the ideal and one in the residue field.
+
+  *The argument*
+
+  *Step 1.* The additive group and scalar field have the required operations. The ideal is an additive subgroup [[ring.split.ideals]], so addition is associative and commutative with zero and additive inverses. Maximality gives the field [[ring.maximal.field]]. Because $M$ annihilates $I$, [[ring.artinian.action]] permits arbitrary representatives.
+
+  *Step 2.* The four scalar axioms hold for all classes. Apply [[ring.artinian.scalar-laws]] with the given annihilation. For $r,s\in R$ and $a,b\in I$, write $\bar r=r+M$. The two sides of each identity reduce to the same ring expression $$\bar r\cdot(a+b)=ra+rb=\bar r\cdot a+\bar r\cdot b,$$ $$(\bar r+\bar s)\cdot a=ra+sa=\bar r\cdot a+\bar s\cdot a,$$ $$(\bar r\bar s)\cdot a=(rs)a=r(sa)=\bar r\cdot(\bar s\cdot a),\qquad \bar1\cdot a=a.$$ Every scalar occurs this way. $\blacksquare$
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Obtain the additive group on the vectors.
+- atom: ring.maximal.field
+  capability: apply
+  reason: Identify the field in which scalar addition takes place.
+- atom: ring.artinian.action
+  capability: apply
+  reason: Use unrestricted representatives of the classes.
+- atom: ring.artinian.scalar-laws
+  capability: apply
+  reason: Specialise the four scalar identities to the operations in the problem.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []
+solves: x.ring.artinian.scalar-laws
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the inputs
+  output: The additive group and scalar field have the required operations.
+- id: s2
+  title: Evaluate the identities
+  output: The four scalar axioms hold for all classes.
+  after:
+  - s1
+hypotheses:
+- hypothesis: R is commutative with identity and M is maximal.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The ideal I is annihilated by M.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianDimension.lean
+  declaration: Arche.ArtinianDimension.laws
+  scope: The same four scalar equalities for arbitrary representatives, including both zero laws.

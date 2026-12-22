@@ -1,0 +1,29 @@
+id: ring.artinian.two-factors
+kind: explanation
+cluster: artinian-rings
+status: draft
+title: Why split at the product NI?
+gist: If $MNI=0$, then $M$ kills $NI$ and $N$ kills the remaining classes in $I/NI$.
+body: |-
+  Suppose $M,N$ are maximal ideals of a commutative Artinian ring $R$ with identity, and $I$ is an ideal with $MNI=0$. Neither factor is required to kill $I$ on its own. Instead, put $J=NI$. Regrouping [[ring.crt.sums]] gives $MJ=0$, so [[ring.artinian.single]] controls ascending chains inside $J$.
+
+  What about elements of $I$ outside $J$? Keep only their classes modulo $J$. Every $n\in N$ sends every $a\in I$ into $J$, so in the ideal $I/J$ of $R/J$ [[ring.quotient.over]] we have
+  $$(n+J)(a+J)=na+J=0+J.$$
+  Thus $N/J$ kills $I/J$. The proof of [[ring.artinian.product-acc]] shows why $N/J$ is maximal and how to combine the two stopping indices.
+requires:
+- atom: ring.crt.sums
+  capability: apply
+  reason: Regroup the two maximal factors around the intermediate ideal.
+- atom: ring.artinian.single
+  capability: apply
+  reason: Control the terms inside the intermediate ideal.
+- atom: ring.quotient.over
+  capability: apply
+  reason: Place the surviving classes in their quotient ring.
+- atom: ring.artinian.product-acc
+  capability: read
+  reason: Locate the reconstruction argument for the two pieces.
+source:
+  path: library/evidence/artinian-dimension.md
+  original: true
+references: []

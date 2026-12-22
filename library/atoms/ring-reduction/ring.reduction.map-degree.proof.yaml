@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* A degreewise split gives a product of the two images. Suppose $f=gh$ with $\deg g,\deg h<\deg f$. Because the variable is central, the coefficient map preserves products by [[ring.content.maps]], so $\bar f=\bar g\bar h$. Since $\bar f$ is nonconstant, neither image factor is zero.
 
-  *Step 2.* The smaller-degree inequalities survive. Every zero coefficient remains zero, so by the degree definition [[ring.content.polynomials]]
+  *Step 2.* Both factor degrees would remain smaller, so the original polynomial is degreewise irreducible. Every zero coefficient remains zero, so by the degree definition [[ring.content.polynomials]]
   $$\deg\bar g\le\deg g<\deg f=\deg\bar f,\qquad
   \deg\bar h\le\deg h<\deg f=\deg\bar f.$$
   This contradicts degreewise irreducibility of the image. Since $f$ is nonconstant, the absence of such a split gives the conclusion. $\blacksquare$
@@ -39,7 +39,7 @@ steps:
   output: A degreewise split gives a product of the two images.
 - id: s2
   title: Compare both degrees
-  output: The smaller-degree inequalities survive.
+  output: Both factor degrees would remain smaller, so the original polynomial is degreewise irreducible.
   after:
   - s1
 hypotheses:

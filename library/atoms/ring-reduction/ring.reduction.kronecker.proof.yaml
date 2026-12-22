@@ -7,13 +7,17 @@ gist: Every needed small divisor occurs among the interpolants, and every accept
 body: |-
   *The idea*
 
-  Bounds on the coefficients are unnecessary if one can bound enough values instead. The small-factor theorem fixes the number of values. Division rejects interpolants that happen to work at the sample points alone, and restarting on each smaller factor eventually finishes the job.
+  Bounds on the coefficients are unnecessary if one can bound enough values instead. The small-factor theorem [[ring.reduction.small-factor]] fixes the number of values. Division rejects interpolants that happen to work at the sample points alone, and restarting on each smaller factor eventually finishes the job.
 
   *The argument*
 
-  *Step 1.* It suffices to split integer polynomials of degree greater than $1$. Test whether every coefficient is zero. Otherwise multiply by the product of the finitely many positive denominators to get $f\in\mathbb Z[X]$. The inverse multiplier is a rational unit [[ring.content.units]] and can be restored at the end. Constants join that scalar and a line is already irreducible by [[ring.content.linear]].
+  *Step 1.* It suffices to split integer polynomials of degree greater than $1$. Test whether every coefficient is zero. Otherwise multiply by the product of the finitely many positive denominators to get $f\in\mathbb Z[X]$. The inverse multiplier is a rational unit [[ring.content.units]] (quoted) and can be restored at the end. Constants join that scalar and a line is already irreducible by [[ring.content.linear]].
 
-  *Step 2.* The finite search finds a split exactly when the rational polynomial is reducible. For $n=\deg f>1$ put $d=\lfloor n/2\rfloor$. By [[ring.reduction.divisor-values]] a zero at any of $0,\ldots,d$ gives a factor $X-i$ immediately. Otherwise list all signed divisors of each $f(i)$ and interpolate each tuple. Reject every interpolant outside $\mathbb Z[X]$ or of degree outside $1,\ldots,d$. Divide $f$ by each survivor over the rationals. Accept only remainder zero with an integer quotient.
+  *Step 2.* The finite search finds a split exactly when the rational polynomial is reducible. For $n=\deg f>1$ put $d=\lfloor n/2\rfloor$. By [[ring.reduction.divisor-values]] a zero at any of $0,\ldots,d$ gives a factor $X-i$ immediately. Otherwise each list of signed divisors is finite. Interpolation gives at most one candidate of degree at most $d$ per tuple. It has to pass three tests.
+
+    - Are all its coefficients integers?
+    - Is its degree between $1$ and $d$?
+    - Does division of $f$ by it give remainder zero and an integer quotient?
 
   If $f$ was reducible over the rationals, [[ring.reduction.small-factor]] supplies an integer divisor of the tested degrees. Its own values occur and reconstruct it, so it passes division. Conversely any accepted factor and its quotient have positive degree by [[ring.content.polynomials]] and are nonunits over the rationals. Thus failure to find a split certifies irreducibility.
 
@@ -50,8 +54,6 @@ steps:
 - id: s2
   title: Search for a proper divisor
   output: The finite search finds a split exactly when the rational polynomial is reducible.
-  after:
-  - s1
 - id: s3
   title: Recurse on both factors
   output: The procedure terminates and returns the promised product.
@@ -78,5 +80,7 @@ techniques:
 - atom: tech.induct-along-a-well-ordering
   citation: Recur on the two strictly smaller degrees.
   span:
-  - s2
   - s3
+annotations:
+  quoted:
+  - 'The unit classification ring.content.units is quoted pending its proof in #424.'

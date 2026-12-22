@@ -7,11 +7,11 @@ gist: The top coefficient survives exactly because it lies outside the kernel of
 body: |-
   *The idea*
 
-  Two features of the quotient matter. Primality prevents new zero products between nonzero classes, and the leading coefficient test prevents a change in the degree against which both factors are measured.
+  The general reduction argument needs the top coefficient to survive. Its image vanishes precisely when it belongs to the kernel, so divisibility by $r$ is the test to make. Primality serves the separate purpose of making the quotient a domain.
 
   *The argument*
 
-  *Step 1.* The quotient is an integral domain. By [[ring.quotient.ring]], $\pi(a)=0$ exactly when $a\in(r)$, that is, $r\mid a$. The class of $1$ survives because a prime is a nonunit. If $\pi(a)\pi(b)=0$, then $r\mid ab$, so by [[ring.content.criteria]] one class is zero.
+  *Step 1.* The kernel is $(r)$ and the quotient is an integral domain. By [[ring.quotient.ring]], $\pi(a)=0$ exactly when $a\in(r)$, that is, $r\mid a$. The class of $1$ survives because a prime is a nonunit. If $\pi(a)\pi(b)=0$, then $r\mid ab$, so by [[ring.content.criteria]] one class is zero.
 
   *Step 2.* The reduced polynomial still has degree $n$. The kernel calculation gives $\pi(a_n)\ne0$ because $r\nmid a_n$. The image [[ring.content.maps]] is
   $$\bar f=\pi(a_n)X^n+\sum_{i<n}\pi(a_i)X^i,$$
@@ -43,7 +43,7 @@ parts:
 steps:
 - id: s1
   title: Check the quotient
-  output: The quotient is an integral domain.
+  output: The kernel is $(r)$ and the quotient is an integral domain.
 - id: s2
   title: Keep the leading term
   output: The reduced polynomial still has degree $n$.

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The correct subtraction is $(X^2)^2-(-1)$. By substitution [[fld.indets.slots]] over the rationals, the proposed left side gives $1$ at $0$ and the right gives $0-1=-1$. They cannot agree. Removing the exponent on $-1$ gives $X^4-(-1)=X^4+1$ identically. $\blacksquare$
+  *Step 1.* The proposed identity gives opposite values at zero. By substitution [[fld.indets.slots]] over the rationals, the proposed left side gives $1$ at $0$ and the right gives $0-1=-1$. They cannot agree. Removing the exponent on $-1$ gives $X^4-(-1)=X^4+1$ identically. $\blacksquare$
 source:
   path: library/evidence/polynomial-reduction.md
   original: true
@@ -28,7 +28,7 @@ parts:
 steps:
 - id: s1
   title: Evaluate and repair
-  output: The correct subtraction is $(X^2)^2-(-1)$.
+  output: The proposed identity gives opposite values at zero.
 lean:
   path: lean/Arche/Lessons/Rings/ReductionTests.lean
   declaration: Arche.ReductionTests.allPrimes

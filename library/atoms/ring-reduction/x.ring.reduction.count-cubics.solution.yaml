@@ -12,14 +12,14 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There are $p(p-1)/2$ monic irreducible quadratics. Of the $p^2$ choices for the two lower coefficients, the reducible ones are products $(X-a)(X-b)$ by [[ring.reduction.quadratic]] and the quoted linear factor theorem. The unordered pair of roots including multiplicity determines the product and is recovered by the quoted uniqueness of factorisation over a field. There are $p$ repeated pairs and $\binom p2$ distinct pairs, leaving
+  *Step 1.* There are $p(p-1)/2$ monic irreducible quadratics. Of the $p^2$ choices for the two lower coefficients, the reducible ones are products $(X-a)(X-b)$ by [[ring.reduction.quadratic]] and [[geo.vanish.factor]]. The unordered pair of roots including multiplicity determines the product and is recovered by the quoted uniqueness of factorisation over a field. There are $p$ repeated pairs and $\binom p2$ distinct pairs, leaving
   $$p^2-p-\binom p2=\frac{p(p-1)}2.$$
 
-  *Step 2.* The two disjoint types account for every reducible monic cubic. By [[ring.reduction.cubic]] a reducible cubic has a root and hence a monic linear factor. The remaining monic quadratic either splits or is irreducible. If it splits, the unordered triple of roots has three distinct entries, just two distinct entries with a choice of which repeats, or all entries equal. This gives
+  *Step 2.* The two reducible types contribute $\binom p3+2\binom p2+p$ and $p^2(p-1)/2$ cubics respectively. By [[ring.reduction.cubic]] a reducible cubic has a root and hence a monic linear factor. The remaining monic quadratic either splits or is irreducible. If it splits, the unordered triple of roots has three distinct entries, just two distinct entries with a choice of which repeats, or all entries equal. This gives
   $$\binom p3+2\binom p2+p=\binom{p+2}3.$$
   Otherwise the unique monic linear factor and its irreducible quadratic partner are independent choices, giving $p\cdot p(p-1)/2$ products. Uniqueness of the monic factors prevents repetitions within or between these counts.
 
-  *Step 3.* The claimed count follows. The three lower coefficients give $p^3$ possibilities. Subtracting both counts gives
+  *Step 3.* There are $(p^3-p)/3$ irreducible monic cubics. The three lower coefficients give $p^3$ possibilities. Subtracting both counts gives
   $$p^3-\frac{p(p+1)(p+2)}6-\frac{p^2(p-1)}2
   =\frac{6p^3-(p^3+3p^2+2p)-(3p^3-3p^2)}6
   =\frac{p^3-p}3.$$ $\blacksquare$
@@ -34,6 +34,9 @@ requires:
 - atom: ring.reduction.cubic
   capability: apply
   reason: Extract a first root from every reducible cubic.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Write a quadratic with a field root as a product of monic lines.
 parts:
 - id: answer
   title: Answer
@@ -45,12 +48,12 @@ steps:
   output: There are $p(p-1)/2$ monic irreducible quadratics.
 - id: s2
   title: Classify the reducible cubics
-  output: The two disjoint types account for every reducible monic cubic.
+  output: The two reducible types contribute $\binom p3+2\binom p2+p$ and $p^2(p-1)/2$ cubics respectively.
   after:
   - s1
 - id: s3
   title: Subtract from the coefficient count
-  output: The claimed count follows.
+  output: There are $(p^3-p)/3$ irreducible monic cubics.
   after:
   - s2
 hypotheses:
@@ -78,6 +81,5 @@ techniques:
   - s3
 annotations:
   quoted:
-  - 'The root and linear factor equivalence is ring.poly.remainder in #425.'
   - 'Unique monic factorisation over the field follows from ring.euclid.polynomials and ring.factors.pid-unique
     in #457 and #456.'

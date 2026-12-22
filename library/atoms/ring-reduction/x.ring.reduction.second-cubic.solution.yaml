@@ -8,7 +8,7 @@ gist: The reduced cubic takes only the value $1$ modulo $2$, so the integer cubi
 body: |-
   *Answer*
 
-  The given cubic is irreducible over $\mathbb Q$. Using $3$ would erase the constant term. Modulo $2$ it survives and there are only two possible roots to test. Once a prime gives a cubic with no root, the leading $1$ allows the conclusion to pass back to the original polynomial.
+  The given cubic is irreducible over $\mathbb Q$. Using $3$ would erase the constant term. Modulo $2$ it survives and there are only two possible roots to test. In fact the image modulo $3$ is $X^3$, with a triple root at zero. That test cannot certify irreducibility.
 
   *The argument*
 
@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* The reduced cubic is irreducible over $\mathbb F_2$. Use [[ring.reduction.cubic]] and compute in the residue field.
   $$\bar f(0)=1,\qquad\bar f(1)=1+1+1=1.$$
-  Every possible input has been tested and none gives $0$.
+  These are the only two classes, so the binary reduction has no root.
 
   *Step 3.* The given polynomial is irreducible over the rationals. The displayed leading $1$ proves monicity. Thus [[ring.reduction.monic-lift]] applies with $p=2$ and the irreducibility established above. $\blacksquare$
 source:

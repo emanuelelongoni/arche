@@ -1,3 +1,4 @@
+import Arche.Lessons.Rings.ReductionTests
 import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.RingTheory.UniqueFactorizationDomain.Finite
@@ -216,5 +217,36 @@ theorem samples {g : ℤ[X]} (hg : g ∣ f) (hd : g.natDegree ≤ d) :
       exact Fin.ext (Int.ofNat_injective e)
   · intro i hi
     exact ⟨dvd_iff_isRoot.mpr hi,fun a => by rw [hi]; exact dvd_zero _⟩
+theorem sampleAndRoot {g : ℤ[X]} (hg : g ∣ f) (hd : g.natDegree ≤ d) :
+    ((∀ i : ℤ, g.eval i ∣ f.eval i) ∧
+    (∃ v : Choices f d, liftQ g = interpolate f d v) ∧
+    (∀ q : ℤ[X], q.natDegree ≤ d → (∀ i : Node d, g.eval (i.val : ℤ) = q.eval (i.val : ℤ)) → g = q) ∧
+    ((∀ i : Node d, f.eval (i.val : ℤ) ≠ 0) → Finite (Choices f d)) ∧
+    (∀ i : ℤ, f.eval i = 0 → X-C i ∣ f ∧ ∀ a : ℤ, a ∣ f.eval i)) ∧
+    (1 < f.natDegree → ∀ i : ℤ, f.eval i = 0 → ∃ k : ℤ[X], f = (X-C i)*k ∧
+      0 < k.natDegree ∧ k.natDegree < f.natDegree ∧ (X-C i).natDegree < f.natDegree) :=
+  ⟨samples f d hg hd, rootStep f⟩
+
+open Arche.ReductionTests in
+theorem procedureAndExample :
+    (∀ q : ℚ[X], q = 0 ∨ ∃ f : ℤ[X], ∃ s, Associated (liftQ f) q ∧ Trace f s ∧
+      (∀ g ∈ s, Irreducible (liftQ g)) ∧ Associated ((s.map liftQ).prod) q) ∧
+    (∀ f : ℤ[X], 1 < f.natDegree → ((∃ i : Node (f.natDegree / 2), ∃ k : ℤ[X],
+      f = (X-C (i.val : ℤ))*k ∧ 0 < k.natDegree ∧ k.natDegree < f.natDegree ∧
+        (X-C (i.val : ℤ)).natDegree < f.natDegree) ∨
+    ((candidates f (f.natDegree / 2)).Finite ∧
+      (¬ Irreducible (liftQ f) ↔ (candidates f (f.natDegree / 2)).Nonempty) ∧
+      ∀ p ∈ candidates f (f.natDegree / 2), ∃ g k : ℤ[X], liftQ g = p ∧ f = g*k ∧
+        0 < g.natDegree ∧ 0 < k.natDegree ∧
+        g.natDegree < f.natDegree ∧ k.natDegree < f.natDegree))) ∧
+    (H.eval 0 = 1 ∧ H.eval 1 = -3 ∧ G.eval 0 = 1 ∧ G.eval 1 = 3 ∧
+    L.eval 0 = 1 ∧ L.eval 1 = -1 ∧ H = L*G ∧
+    let j := algebraMap ℤ ℚ
+    (G.map j).eval (1/4) = 21/16 ∧ (G.map j).eval (1/2) = 7/4 ∧
+    (G.map j).eval (-1/2) = 3/4 ∧
+    (∀ a : ℤ, a ≠ 0 → 1+a ∣ (3 : ℤ) → ¬ (1+C a*X) ∣ G) ∧
+    Irreducible (L.map j) ∧ Irreducible (G.map j) ∧
+    H.map j = L.map j * G.map j) :=
+  ⟨rational,method,kroneckerExample⟩
 end
 end Arche.KroneckerSearch

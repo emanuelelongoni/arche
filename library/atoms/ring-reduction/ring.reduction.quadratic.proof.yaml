@@ -1,0 +1,65 @@
+id: ring.reduction.quadratic.proof
+kind: proof
+cluster: ring-reduction
+status: draft
+title: The two linear factors of a reducible quadratic
+gist: A nonunit split of a quadratic over a field forces two linear factors, either of which supplies a field
+  root.
+body: |-
+  *The idea*
+
+  A field lets us solve $aX+b=0$ by division whenever $a\ne0$. Thus the question is whether a factorisation would have to contain such a linear factor. The degree bound forces both factors to be linear.
+
+  *The argument*
+
+  *Step 1.* A quadratic split into two nonunits has a root in the field. By [[ring.content.units]] (quoted), nonunit factors of a nonzero polynomial over a field must have positive degree. The degrees add to $2$ by [[ring.content.polynomials]], so each has degree one. Write the first as $aX+b$ with $a\ne0$. At $-b/a$ that factor vanishes, and hence so does the product by the quoted evaluation law.
+
+  *Step 2.* A field root splits the quadratic into two nonunits. If $f(t)=0$, [[geo.vanish.factor]] gives $f=(X-t)g$. Degree addition [[ring.content.polynomials]] gives $\deg g=1$. Both factors are nonunits by [[ring.content.units]], so [[ring.content.criteria]] rules out irreducibility. This proves both implications. $\blacksquare$
+source:
+  path: library/evidence/polynomial-reduction.md
+  original: true
+references: []
+requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Rule out a nonunit constant in a quadratic split over a field.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Force two positive degrees summing to two to be one each.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Conclude reducibility from the pair of linear factors.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Extract a monic linear factor from a field root of the quadratic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find the line
+  output: A quadratic split into two nonunits has a root in the field.
+- id: s2
+  title: Recover a proper split
+  output: A field root splits the quadratic into two nonunits.
+hypotheses:
+- hypothesis: The coefficient ring is a field.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The degree is $2$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ReductionTests.lean
+  declaration: Arche.ReductionTests.quadratic
+  scope: lowDegree uses the sum of two positive degrees, the Mathlib root formula for a linear polynomial and
+    dvd_iff_isRoot to split off a linear divisor.
+proves: ring.reduction.quadratic
+annotations:
+  quoted:
+  - 'Product evaluation is ring.poly.evaluation from #463.'
+  - 'The unit classification ring.content.units is quoted pending its proof in #424.'

@@ -33,12 +33,6 @@ theorem primeDegree {R : Type*} [CommRing R] [IsDomain R] (r : R) (hr : Prime r)
   have hd := degree_map_eq_of_leadingCoeff_ne_zero φ hn
   exact ⟨inferInstance,hd,mapDegree φ f (natDegree_eq_of_degree_eq hd)⟩
 
-theorem cubic {K : Type*} [Field K] (p : K[X]) (d : p.natDegree = 3) :
-    Irreducible p ↔ ∀ x : K, p.eval x ≠ 0 := by
-  rw [irreducible_iff_roots_eq_zero_of_degree_le_three (by omega) d.le,
-      roots_eq_zero_iff_not_isRoot (ne_zero_of_natDegree_gt (show 0 < p.natDegree by omega))]
-  rfl
-
 theorem unsplitOfIrred {K : Type*} [Field K] {p : K[X]} (hd : 0 < p.natDegree)
     (hi : Irreducible p) : Unsplit p := by
   refine ⟨hd,?_⟩
@@ -47,6 +41,42 @@ theorem unsplitOfIrred {K : Type*} [Field K] {p : K[X]} (hd : 0 < p.natDegree)
   have d := congrArg natDegree e
   rw [natDegree_mul (left_ne_zero_of_mul nz) (right_ne_zero_of_mul nz)] at d
   rcases hi.isUnit_or_isUnit e with hu|hu <;> have := natDegree_eq_zero_of_isUnit hu <;> omega
+
+theorem lowDegree {K : Type*} [Field K] (p : K[X]) (lo : 2 ≤ p.natDegree)
+    (hi : p.natDegree ≤ 3) : Irreducible p ↔ ∀ x : K, p.eval x ≠ 0 := by
+  have nz := ne_zero_of_natDegree_gt (show 0 < p.natDegree by omega)
+  constructor
+  · intro irr x hx
+    obtain ⟨q,e⟩ := dvd_iff_isRoot.mpr (show p.IsRoot x from hx)
+    have hprod : (X-C x)*q ≠ 0 := e ▸ nz
+    have d := congrArg natDegree e
+    rw [natDegree_mul (left_ne_zero_of_mul hprod) (right_ne_zero_of_mul hprod),
+      natDegree_X_sub_C] at d
+    exact (unsplitOfIrred (by omega) irr).2 _ _ e (by rw [natDegree_X_sub_C]; omega) (by omega)
+  · intro no
+    refine ⟨not_isUnit_of_natDegree_pos _ (by omega),?_⟩
+    intro g h e
+    have hprod : g*h ≠ 0 := e ▸ nz
+    have gn := left_ne_zero_of_mul hprod
+    have hn := right_ne_zero_of_mul hprod
+    have d := congrArg natDegree e
+    rw [natDegree_mul gn hn] at d
+    by_cases dg : g.natDegree = 0
+    · exact .inl (isUnit_iff_degree_eq_zero.mpr (by rw [degree_eq_natDegree gn,dg]; rfl))
+    by_cases dh : h.natDegree = 0
+    · exact .inr (isUnit_iff_degree_eq_zero.mpr (by rw [degree_eq_natDegree hn,dh]; rfl))
+    exfalso
+    rcases (show g.natDegree = 1 ∨ h.natDegree = 1 by omega) with u|u
+    · obtain ⟨x,hx⟩ := g.exists_root_of_natDegree_eq_one u
+      exact no x (by rw [e,eval_mul,show g.eval x = 0 from hx,zero_mul])
+    · obtain ⟨x,hx⟩ := h.exists_root_of_natDegree_eq_one u
+      exact no x (by rw [e,eval_mul,show h.eval x = 0 from hx,mul_zero])
+
+theorem quadratic {K : Type*} [Field K] (p : K[X]) (d : p.natDegree = 2) :
+    Irreducible p ↔ ∀ x : K, p.eval x ≠ 0 := lowDegree p d.ge (by omega)
+
+theorem cubic {K : Type*} [Field K] (p : K[X]) (d : p.natDegree = 3) :
+    Irreducible p ↔ ∀ x : K, p.eval x ≠ 0 := lowDegree p (by omega) d.le
 
 theorem liftMonic {p : ℕ} [Fact p.Prime] (f : ℤ[X]) (hm : f.Monic) (hd : 0 < f.natDegree)
     (hi : Irreducible (f.map (Int.castRingHom (ZMod p)))) :
@@ -336,4 +366,12 @@ theorem translated :
   rw [Polynomial.map_comp] at tr
   simp only [Polynomial.map_add,map_X,Polynomial.map_one] at tr
   exact ⟨e,he,tr,(shift _ (1 : ℚ)).mpr (by simpa using tr)⟩
+theorem allSplittings :
+    Irreducible (X^4+1 : ℤ[X]) ∧ ∀ p : ℕ, ∀ [Fact p.Prime],
+      (let f := res p (X^4+1)
+       f = X^4+1 ∧ f.natDegree = 4 ∧ ¬ IsUnit f ∧ ¬ Irreducible f ∧
+        ∃ g h : (ZMod p)[X], f = g*h ∧ g.natDegree = 2 ∧ h.natDegree = 2) ∧
+      (p ≠ 2 → (∃ x : ZMod p, x^2 = -1) ∨ (∃ x : ZMod p, x^2 = 2) ∨
+        (∃ x : ZMod p, x^2 = -2)) :=
+  ⟨quarticZ, fun p _ => ⟨always p, squareChoice p⟩⟩
 end Arche.ReductionTests

@@ -9,6 +9,8 @@ body: |-
   Let $R,S$ be unital rings [[ring.divisors.ring]], possibly noncommutative, with central polynomial variable $X$. Let $\varphi:R\to S$ be a unital ring map [[ring.forced.map]] and write $\bar f$ for coefficientwise application [[ring.content.maps]]. For nonconstant $f\in R[X]$ assume $\deg\bar f=\deg f$. If $\bar f$ is degreewise irreducible, so is $f$.
 
   Here we use the quoted degreewise test. A nonconstant polynomial is degreewise irreducible if it has no factorisation into two polynomials each of strictly smaller degree [[ring.content.polynomials]].
+
+  The distinction matters in $\mathbb Z[X]$. The polynomial $3X^2+3X+3$ reduces modulo two to the irreducible $X^2+X+1$, still of degree two. The test therefore excludes a split into two lower degrees. Yet $3(X^2+X+1)$ is a product of nonunits, as in [[ring.reduction.content.witness]].
 source:
   path: library/evidence/polynomial-reduction.md
   original: true
@@ -34,3 +36,6 @@ relations:
 - target: ring.reduction.test
   reason: The primitive integer version also excludes constant nonunit factors.
   relation: illuminates
+- target: ring.reduction.content.witness
+  relation: illuminates
+  reason: The constant factor three explains why the degree test cannot rule out every nonunit factor.

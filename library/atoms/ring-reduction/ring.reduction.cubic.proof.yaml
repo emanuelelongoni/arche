@@ -7,13 +7,13 @@ gist: Both positive degrees must sum to $3$, forcing one factor to be linear.
 body: |-
   *The idea*
 
-  Only a line can fit beside a nonconstant factor of degree at least $2$ in a cubic. A line over a field has a root there, and a root gives a line by division.
+  Two positive degrees with sum $3$ must be $1$ and $2$. A line over a field has a root there, and a root gives a line by division.
 
   *The argument*
 
-  *Step 1.* A reducible cubic has a root in the field. By [[ring.content.units]], nonunit factors of a nonzero polynomial over a field must have positive degree. The degrees add to $3$ by [[ring.content.polynomials]], so one factor is $aX+b$ with $a\ne0$. At $-b/a$ that factor vanishes, and hence so does the product by the quoted evaluation law.
+  *Step 1.* A reducible cubic has a root in the field. By [[ring.content.units]] (quoted), nonunit factors of a nonzero polynomial over a field must have positive degree. The degrees add to $3$ by [[ring.content.polynomials]], so one factor is $aX+b$ with $a\ne0$. At $-b/a$ that factor vanishes, and hence so does the product by the quoted evaluation law.
 
-  *Step 2.* A root makes the cubic reducible. If $f(t)=0$, the quoted remainder theorem gives $f=(X-t)g$. Degree addition gives $\deg g=2$. Both factors are nonunits by [[ring.content.units]], so [[ring.content.criteria]] rules out irreducibility. This proves both implications. $\blacksquare$
+  *Step 2.* A root makes the cubic reducible. If $f(t)=0$, [[geo.vanish.factor]] gives $f=(X-t)g$. Degree addition [[ring.content.polynomials]] gives $\deg g=2$. Both factors are nonunits by [[ring.content.units]], so [[ring.content.criteria]] rules out irreducibility. This proves both implications. $\blacksquare$
 source:
   path: library/evidence/polynomial-reduction.md
   original: true
@@ -28,6 +28,9 @@ requires:
 - atom: ring.content.criteria
   capability: apply
   reason: Use the factorisation with two nonunit factors.
+- atom: geo.vanish.factor
+  capability: apply
+  reason: Extract a monic linear factor from a field root of the cubic.
 parts:
 - id: idea
   title: The idea
@@ -52,10 +55,14 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/ReductionTests.lean
   declaration: Arche.ReductionTests.cubic
-  scope: Mathlib irreducible_iff_roots_eq_zero_of_degree_le_three gives the small-degree equivalence. Convert
-    the empty multiset to pointwise nonvanishing.
+  scope: lowDegree derives a linear factor by adding both positive degrees and invokes the Mathlib root formula
+    for a line. Conversely dvd_iff_isRoot supplies the linear divisor and the quotient has degree two.
 proves: ring.reduction.cubic
 annotations:
   quoted:
   - 'Product evaluation is ring.poly.evaluation from #463.'
-  - 'The root and linear factor equivalence is ring.poly.remainder in #425.'
+  - 'The unit classification ring.content.units is quoted pending its proof in #424.'
+relations:
+- target: fld.draw.roots
+  relation: illuminates
+  reason: Supplies the no-root implication used for a cubic in the straightedge argument.

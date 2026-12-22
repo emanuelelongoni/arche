@@ -1,6 +1,6 @@
 {
   "id": "ring.reduction",
-  "scope": "Translation and reduction of polynomial factorisations, prime field tests and their limits, counting irreducible cubics, and searching for rational factors by interpolation and division.",
+  "scope": "Translation and reduction of polynomial factorisations, the Eisenstein test when only the leading term survives modulo a prime ideal, prime field tests and their limits, counting irreducible cubics, and searching for rational factors by interpolation and division.",
   "anchors": [
     {
       "id": "ring.reduction.root",
@@ -53,17 +53,25 @@
     {
       "id": "ring.reduction.false-eisenstein-full-degree",
       "gist": "Let f have degree n over a commutative ring, and let only its leading coefficient lie outside a prime ideal P. If f is a product of two factors of degree smaller than n, each factor reduces modulo P to its own leading term. Nothing is asked of the constant term modulo P². Refuted over ℤ/4ℤ by x⁴ = (2x³ + x²)²."
+    },
+    {
+      "id": "ring.reduction.map-degree",
+      "gist": "If a coefficient map preserves degree, a degreewise irreducible image certifies degreewise irreducibility of the original."
+    },
+    {
+      "id": "ring.reduction.kronecker",
+      "gist": "A finite search through divisor values and exact divisions factors every nonzero rational polynomial into irreducibles up to a scalar."
     }
   ],
   "inventory": {
-    "definition": 1,
+    "proof": 16,
     "statement": 16,
-    "proof": 15,
-    "refuted-claim": 7,
-    "witness": 7,
     "problem": 10,
+    "witness": 7,
+    "refuted-claim": 7,
+    "solution": 10,
     "explanation": 4,
-    "solution": 10
+    "definition": 1
   },
   "blueprint": "library/evidence/reduction.md"
 }

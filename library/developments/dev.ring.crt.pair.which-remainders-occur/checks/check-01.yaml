@@ -1,0 +1,17 @@
+id: dev.ring.crt.pair.which-remainders-occur.check-01
+development: dev.ring.crt.pair.which-remainders-occur
+about:
+  atom: ring.crt.image
+capability: apply
+form: number
+question: |-
+  There are $60$ pairs $(r, s)$ in which $r$ is one of the integers $0, 1, \dots, 5$ and $s$ is one of the integers $0, 1, \dots, 9$. For how many of them is there an integer with remainder $r$ on division by $6$ and remainder $s$ on division by $10$?
+number:
+  answer: 30
+explanation: |-
+  Two integers give the same pair exactly when their difference is divisible by $6$ and by $10$, that is, by $30$. So the integers $0, 1, \dots, 29$ give $30$ different pairs, and every other integer gives one of these again.
+
+  They are the pairs in which $r - s$ is even. For each of the $6$ values of $r$ there are $5$ values of $s$ with the same parity, and $6 \cdot 5 = 30$. So half of the $60$ pairs occur.
+lean:
+  status: pending
+  reason: "the certificate is not written yet"

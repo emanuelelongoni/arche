@@ -1,0 +1,17 @@
+id: dev.ring.crt.pair.which-remainders-occur.check-04
+development: dev.ring.crt.pair.which-remainders-occur
+about:
+  atom: ring.crt.preimage
+capability: apply
+form: number
+question: |-
+  Find the integer from $0$ to $34$ that has remainder $2$ on division by $5$ and remainder $3$ on division by $7$.
+number:
+  answer: 17
+explanation: |-
+  From $1 = 15 - 14$ we get $a = 15 \in (5)$ and $b = -14 \in (7)$. With $r = 2$ and $s = 3$ the formula gives $x = rb + sa = 2 \cdot (-14) + 3 \cdot 15 = 17$. Indeed $17 = 3 \cdot 5 + 2 = 2 \cdot 7 + 3$.
+
+  It is the only one in the range. Two solutions differ by a number that is divisible by $5$ and by $7$, hence by $35$.
+lean:
+  status: pending
+  reason: "the certificate is not written yet"

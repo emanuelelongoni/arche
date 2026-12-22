@@ -1,0 +1,32 @@
+id: dev.ring.crt.pair.which-remainders-occur.check-06
+development: dev.ring.crt.pair.which-remainders-occur
+about:
+  atom: ring.crt.preimage
+capability: explain
+form: choice
+question: |-
+  Let $I$ and $J$ be two-sided ideals of a ring $R$, and let
+  $$\begin{aligned}
+  \bar\varphi : R/(I \cap J) &\to R/I \times R/J, \\
+  r + (I \cap J) &\mapsto (r + I,\ r + J) .
+  \end{aligned}$$
+  Nothing is assumed about $I + J$. Which of these statements hold for all such $R$, $I$ and $J$? Choose every one.
+choice:
+  multiple: true
+  options:
+  - '$\bar\varphi$ is injective.'
+  - 'If $R/(I \cap J)$ is finite, then $\bar\varphi$ is onto.'
+  - 'If $R/I$ and $R/J$ are finite and $R/(I \cap J)$ has $|R/I| \cdot |R/J|$ elements, then $\bar\varphi$ is onto.'
+  - 'If $\bar\varphi$ is onto, then $I + J = R$.'
+  answer: [0, 2, 3]
+explanation: |-
+  The first holds. If $r$ and $r'$ have the same pair of remainders, then $r - r'$ lies in $I$ and in $J$.
+
+  The third follows from it. An injective map between finite sets with the same number of elements is onto. This is the proof by counting.
+
+  The fourth holds because, if $\bar\varphi$ is onto, some $x \in R$ has remainder $1$ modulo $I$ and $0$ modulo $J$. Then $1 = -(x - 1) + x$ lies in $I + J$, so $I + J = R$.
+
+  The second can fail. For $I = (8)$ and $J = (12)$ in $\mathbb{Z}$ the ring $R/(I \cap J)$ has $24$ elements and there are $96$ pairs. Finiteness alone does not help. The two sets must also have the same size.
+lean:
+  status: pending
+  reason: "the certificate is not written yet"

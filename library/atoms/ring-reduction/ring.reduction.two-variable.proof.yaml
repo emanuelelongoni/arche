@@ -3,7 +3,7 @@ kind: proof
 cluster: ring-reduction
 status: draft
 title: Treat the second variable as part of the coefficients
-gist: The positive quadratic $Y^2+3$ divides the lower coefficients once or more, while $5$ is a unit.
+gist: The prime $Y^2+3$ divides every lower coefficient and divides the constant term only once.
 body: |-
   *The idea*
 
@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $P=Y^2+3$ is prime in $\mathbb R[Y]$. Every real $t$ has $t^2+3\ge3$, so the quoted quadratic criterion [[ring.reduction.quadratic]] gives irreducibility. We use the quoted fact that an irreducible polynomial over a field is prime. Here the coefficient field [[ring.witt.field]] is $\mathbb R$.
+  *Step 1.* $P=Y^2+3$ is prime in $\mathbb R[Y]$. Every real $t$ has $t^2+3\ge3$, so the quoted quadratic criterion [[ring.reduction.quadratic]] gives irreducibility. The field $\mathbb R$ [[ring.witt.field]] has unique factorisation because every nonzero element is a unit. Thus $\mathbb R[Y]$ has unique factorisation by [[ring.content.inheritance]], and its irreducible $P$ is prime by [[ring.content.ufd]].
 
   *Step 2.* The Eisenstein conditions hold at $P$. The grouping is
   $$4Y^2X^5+12X^5=4PX^5,\qquad -7Y^2-21=-7P.$$
@@ -23,12 +23,18 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.content.ufd
+  capability: apply
+  reason: Promote the rootless real quadratic to a prime in the coefficient ring.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Obtain unique factorisation for the real coefficient polynomials in Y.
 - atom: ring.reduction.quadratic
   capability: apply
   reason: Use absence of real roots for the proposed quadratic prime.
 - atom: ring.witt.field
   capability: read
-  reason: Apply the prime property for irreducibles over a field.
+  reason: Recognise that every nonzero real constant has an inverse.
 - atom: ring.content.criteria
   capability: apply
   reason: Exclude divisibility of invertible constants by a prime.
@@ -59,12 +65,14 @@ steps:
   title: Use the leading unit
   output: The polynomial is irreducible in both variables.
   after:
+  - prime
   - collect
 hypotheses:
 - hypothesis: The coefficient field is the ordered field of real numbers.
   used_in:
   - prime
   - collect
+  - conclude
 - hypothesis: The polynomial has the displayed terms.
   used_in:
   - collect
@@ -77,5 +85,4 @@ lean:
 proves: ring.reduction.two-variable
 annotations:
   quoted:
-  - A quadratic over a field is irreducible if it has no root. Every irreducible in a polynomial ring over
-    a field is prime.
+  - A quadratic over a field is irreducible if it has no root.

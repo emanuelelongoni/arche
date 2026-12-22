@@ -11,23 +11,26 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The shifted sum is Eisenstein at $p$. For the displayed sum $S_p$ one has
-  $$X S_p(X+1)=(1+X)^p-1.$$
-  The quoted binomial theorem gives coefficients $\binom pk$ for the shifted sum at exponents $k-1$ with $1\le k\le p$. The leading entry is $1$, all earlier ones are multiples of $p$ by [[ring.characteristic.middle]], and the constant is $p$. Thus [[ring.reduction.element]] gives irreducibility. For example $p=3$ gives $1+(X+1)+(X+1)^2=3+3X+X^2$.
+  *Step 1.* The shifted sum is irreducible in $\mathbb Z[X]$. Put $S_p(X)=\sum_{j=0}^{p-1}X^j$. The prime sum theorem [[ring.reduction.prime-sum]] tests $S_p(X+1)$ by moving the value $S_p(1)=p$ to the constant term. For instance,
+  $$S_3(X+1)=1+(X+1)+(X+1)^2=1+X+1+X^2+2X+1=X^2+3X+3.$$
+  Here $3\mid3$ but $9\nmid3$. For general prime $p$, the shifted coefficient of $X^{k-1}$ is $\binom pk$ for $1\le k\le p$ by the quoted binomial expansion of $X S_p(X+1)=(1+X)^p-1$. Thus the degree is $p-1>0$. The leading $1$ is indivisible by $p$ and makes every common coefficient divisor a unit. All lower coefficients are multiples of $p$ by [[ring.characteristic.middle]]. The constant is $p$ and $p^2\nmid p$ since cancelling $p$ would make it a unit [[ring.content.criteria]]. These are all the hypotheses of [[ring.reduction.element]].
 
-  *Step 2.* The original sum is irreducible. A product of nonunits would remain one after translation, because substituting $X-1$ recovers both factors and any inverse equations. This contradicts the shifted result. The sum has positive degree, so is not a unit by [[ring.content.polynomials]]. This is the conclusion of [[ring.reduction.prime-sum]]. $\blacksquare$
+  *Step 2.* The original sum is irreducible. The return argument in [[ring.reduction.prime-sum]] uses the inverse substitution $X\mapsto X-1$. A product of two nonunits would still be a product of two nonunits after translation, since any inverse equation could be translated back. This contradicts irreducibility of the shifted sum. Also $S_p$ has degree $p-1>0$, so it is a nonunit by [[ring.content.units]]. $\blacksquare$
 source:
   path: library/evidence/eisenstein-elements.md
   original: true
 references: []
 requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: Exclude a unit prime when testing the constant coefficient of the translated sum.
 - atom: ring.characteristic.middle
   capability: apply
   reason: Recognise the divisibilities after shifting.
 - atom: ring.reduction.element
   capability: apply
   reason: Test the translated polynomial.
-- atom: ring.content.polynomials
+- atom: ring.content.units
   capability: apply
   reason: Use positive degree to exclude invertibility.
 - atom: ring.reduction.prime-sum
@@ -41,7 +44,7 @@ parts:
 steps:
 - id: shift
   title: Match the shifted sum
-  output: The shifted sum is Eisenstein at $p$.
+  output: The shifted sum is irreducible in $\mathbb Z[X]$.
 - id: return
   title: Use the inverse substitution
   output: The original sum is irreducible.
@@ -58,9 +61,9 @@ hypotheses:
   - return
 lean:
   path: lean/Arche/Lessons/Rings/PrimeSum.lean
-  declaration: Arche.EisensteinElements.primeSum
-  scope: The shifted coefficient identity, irreducibility after translation and the return by inverse substitution.
-    The coefficient identity specialises to p equal to three.
+  declaration: Arche.EisensteinElements.sumExercise
+  scope: Uses primeSum for the shifted coefficients, primitivity, square exclusion and both irreducibility
+    conclusions. Expands the translated polynomial at prime index three.
 solves: x.ring.reduction.prime-sum
 annotations:
   quoted:

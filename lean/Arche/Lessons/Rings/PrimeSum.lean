@@ -26,7 +26,8 @@ theorem shiftedCoeff (p i : ℕ) :
 
 theorem primeSum {p : ℕ} (hp : p.Prime) :
     (∀ i, (taylor 1 (series p)).coeff i = (p.choose (i+1) : ℤ)) ∧
-    Irreducible (taylor 1 (series p)) ∧ Irreducible (series p) := by
+    Irreducible (taylor 1 (series p)) ∧ Irreducible (series p) ∧
+    (taylor 1 (series p)).IsPrimitive ∧ ¬ (p : ℤ)^2 ∣ (taylor 1 (series p)).coeff 0 := by
   have pp := Nat.prime_iff_prime_int.mp hp
   have h := hp.two_le
   have tc : (taylor 1 (series p)).coeff (p-1) = 1 := by
@@ -38,16 +39,28 @@ theorem primeSum {p : ℕ} (hp : p.Prime) :
     rw [shiftedCoeff,Nat.choose_eq_zero_of_lt (by omega),Nat.cast_zero]
   have m : (taylor 1 (series p)).Monic := by
     rw [Monic,leadingCoeff,d,tc]
+  have once : ¬ (p : ℤ)^2 ∣ (taylor 1 (series p)).coeff 0 := by
+    rw [shiftedCoeff,zero_add,Nat.choose_one_right]
+    exact noSquare pp
   have irr : Irreducible (taylor 1 (series p)) := by
     refine applyElement pp (by omega) d ?_ ?_ ?_ m.isPrimitive
     · rw [tc]; exact mt isUnit_of_dvd_one pp.not_isUnit
     · intro i hi
       rw [shiftedCoeff]
       exact_mod_cast Arche.RingCharacteristic.middle hp (Nat.zero_lt_succ i) (by omega)
-    · rw [shiftedCoeff,zero_add,Nat.choose_one_right]
-      exact noSquare pp
+    · exact once
   exact ⟨shiftedCoeff p,irr,
-    (MulEquiv.irreducible_iff (taylorEquiv (1:ℤ)).toMulEquiv).mp irr⟩
+    (MulEquiv.irreducible_iff (taylorEquiv (1:ℤ)).toMulEquiv).mp irr, m.isPrimitive, once⟩
+
+theorem sumExercise {p : ℕ} (hp : p.Prime) :
+    taylor 1 (series 3) = 3 + 3*X + X^2 ∧
+    (taylor 1 (series p)).IsPrimitive ∧
+    (¬ (p : ℤ)^2 ∣ (taylor 1 (series p)).coeff 0) ∧
+    Irreducible (taylor 1 (series p)) ∧ Irreducible (series p) := by
+  obtain ⟨_, shift, back, prim, once⟩ := primeSum hp
+  refine ⟨?_, prim, once, shift, back⟩
+  norm_num [series, Finset.sum_range_succ, taylor_X, taylor_X_pow]
+  ring
 
 end
 end Arche.EisensteinElements

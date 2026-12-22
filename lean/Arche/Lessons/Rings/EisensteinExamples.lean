@@ -6,7 +6,13 @@ noncomputable section
 
 def six : ℤ[X] := X^6 + C 10 * X^2 + C 15 * X + C 5
 
-theorem sextic : Irreducible six := by
+theorem sextic : six.map (Int.castRingHom (ZMod 5)) = X^6 ∧ Irreducible six := by
+  constructor
+  · have z : (5 : ZMod 5) = 0 := by decide
+    have t : (10 : ZMod 5) = 0 := by decide
+    have u : (15 : ZMod 5) = 0 := by decide
+    simp only [six, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, map_C, map_X,
+      Int.coe_castRingHom, Int.cast_ofNat, z, t, u, map_zero, zero_mul, add_zero]
   have m : six.Monic := by unfold six; monicity!
   refine applyElement (show Prime (5:ℤ) by norm_num) (n:=6) (by decide)
     (by unfold six; compute_degree!) ?_ ?_ ?_ m.isPrimitive

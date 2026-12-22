@@ -14,7 +14,13 @@ body: |-
 
   *Step 1.* The prime $5$ divides every lower coefficient and its square misses the constant. In ascending order the coefficients are
   $$(5,15,10,0,0,0,1).$$
-  The first six are $5$ times $(1,3,2,0,0,0)$, while $25\nmid5$.
+  The first six are $5$ times $(1,3,2,0,0,0)$, while $25\nmid5$. Reducing coefficient by coefficient [[ring.content.maps]] gives
+  $$\begin{aligned}
+  \overline{X^6+10X^2+15X+5}
+  &=X^6+\overline{2\cdot5}X^2+\overline{3\cdot5}X+\overline5\\
+  &=X^6+0X^2+0X+0=X^6\quad\text{in }\mathbb F_5[X].
+  \end{aligned}$$
+  The reduction loses the distinction between $5$ and $25$, which is why the square condition must be checked in the integers.
 
   *Step 2.* The sextic is irreducible over the integers. The last entry is $1$, so $5\nmid1$ and any common divisor is a unit [[ring.content.criteria]]. The polynomial has positive degree $6$, so [[ring.reduction.element]] gives irreducibility. $\blacksquare$
 source:
@@ -22,6 +28,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.content.maps
+  capability: apply
+  reason: Reduce the coefficients of the integer sextic in the field with five elements.
 - atom: ring.content.criteria
   capability: apply
   reason: Use the fact that any divisor of the identity is a unit.
@@ -50,6 +59,6 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/EisensteinExamples.lean
   declaration: Arche.EisensteinElements.sextic
-  scope: Checks the lower indices individually, the leading term, monicity and the constant before applying
+  scope: Proves the reduction modulo five is X to the sixth and checks the lower indices individually, the leading term, monicity and the constant before applying
     element.
 proves: ring.reduction.sextic

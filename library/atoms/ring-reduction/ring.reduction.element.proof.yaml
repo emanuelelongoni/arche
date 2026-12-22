@@ -8,15 +8,15 @@ gist: The principal prime ideal detects a split into positive degrees, while the
 body: |-
   *The idea*
 
-  A factorisation can escape the degree test if a constant is pulled out. For instance $2X+6=2(X+3)$ passes the divisibility test at $3$ but has a nonunit constant factor. The two parts of the criterion address these two possibilities separately.
+  A factorisation can escape the degree test if a constant is pulled out. For instance $2X+6$ passes the divisibility test at $3$ since $3\nmid 2$, $3\mid6$ and $9\nmid6$. Reducing the coefficients modulo $3$ leaves $2X+0=2X$. Yet $2X+6=2(X+3)$ has a nonunit constant factor. The two parts of the criterion address these two possibilities separately.
 
   *The argument*
 
   *Step 1.* The prime ideal $(p)$ satisfies the ideal test for $f$. By [[ring.factors.prime-irreducible]], $P=(p)$ is prime and membership means divisibility by $p$. Moreover $P^2=(p^2)$, because each product $(pu)(pv)$ is a multiple of $p^2$ and $p^2$ is itself such a product. These inclusions use the generated ideal convention [[ring.chains.span]]. Thus $a_n\notin P$, all lower coefficients lie in $P$, and $a_0\notin P^2$.
 
-  *Step 2.* There is no degreewise factorisation. Apply [[ring.reduction.eisenstein]]. To see why both constant terms would vanish modulo $P$, the surviving exponents $i,j$ in its proof add to $n$ and each is bounded by the original factor degree. Since both degrees are less than $n$, neither exponent can be zero.
+  *Step 2.* There is no degreewise factorisation. The three ideal conditions are precisely the hypotheses of [[ring.reduction.eisenstein]], which excludes a product of two polynomials of degree less than $n$.
 
-  *Step 3.* If $f$ is primitive, it is irreducible. The ring $R[X]$ is a domain by [[ring.content.domain]]. Degrees add for nonzero factors by [[ring.content.polynomials]], so positive degree prevents $f$ from being a unit. If $f=gh$ and both degrees were positive, both would be less than $n$. One factor must therefore be constant, say $g=d$. Comparing $a_i=d h_i$ shows that $d$ divides every coefficient. Primitivity makes it a unit, which gives irreducibility by [[ring.content.criteria]]. $\blacksquare$
+  *Step 3.* If $f$ is primitive, it is irreducible. The ring $R[X]$ is a domain by [[ring.content.domain]]. Degrees add for nonzero factors by [[ring.content.polynomials]], so positive degree prevents $f$ from being a unit. If $f=gh$ and both degrees were positive, both would be less than $n$, contradicting the exclusion of a degreewise factorisation. One factor must therefore be constant, say $g=d$. Comparing $a_i=d h_i$ shows that $d$ divides every coefficient. Primitivity makes it a unit, which gives irreducibility by [[ring.content.criteria]]. $\blacksquare$
 source:
   path: library/evidence/eisenstein-elements.md
   original: true
@@ -63,7 +63,6 @@ hypotheses:
 - hypothesis: The coefficient ring is an integral domain.
   used_in:
   - ideal
-  - split
   - constant
 - hypothesis: The element $p$ is prime.
   used_in:
@@ -73,7 +72,6 @@ hypotheses:
   - ideal
 - hypothesis: The degree is positive.
   used_in:
-  - split
   - constant
 - hypothesis: In the second conclusion every common coefficient divisor is a unit.
   used_in:

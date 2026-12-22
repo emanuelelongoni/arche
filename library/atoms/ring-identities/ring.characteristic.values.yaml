@@ -1,0 +1,19 @@
+id: ring.characteristic.values
+kind: statement
+cluster: ring-identities
+status: draft
+title: Characteristics of the zero ring, residues and integers
+gist: The three examples distinguish characteristic one, a prescribed positive modulus and characteristic zero.
+body: The zero ring has characteristic $1$. For every integer $n\ge1$, the residue ring $\mathbb Z/n$ has characteristic
+  $n$. The integer ring has characteristic $0$.
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.characteristic
+  capability: state
+  reason: Identify the characteristic by the first vanishing positive multiple.
+- atom: grp.foundations.eg-residues-under-addition
+  capability: read
+  reason: Interpret the identity class in a residue ring.

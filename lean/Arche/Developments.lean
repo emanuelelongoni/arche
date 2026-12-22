@@ -295,3 +295,11 @@ import Arche.Developments.RingQuotientKillWhatElseIsZero.Check05
 import Arche.Developments.RingQuotientKillWhatElseIsZero.Check06
 import Arche.Developments.RingQuotientKillWhatElseIsZero.Check07
 import Arche.Developments.RingQuotientKillWhatElseIsZero.Check08
+import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check01
+import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check02
+import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check03
+import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check04
+import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check05
+import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check06
+import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check07
+import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check08

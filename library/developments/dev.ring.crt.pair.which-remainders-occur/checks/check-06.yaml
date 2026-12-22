@@ -28,5 +28,9 @@ explanation: |-
 
   The second can fail. For $I = (8)$ and $J = (12)$ in $\mathbb{Z}$ the ring $R/(I \cap J)$ has $24$ elements and there are $96$ pairs. Finiteness alone does not help. The two sets must also have the same size.
 lean:
-  status: pending
-  reason: "the certificate is not written yet"
+  path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Check06.lean
+  declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Check06.certificate
+  scope: "Proves, for every ring R (any universe, not assumed commutative) and all two-sided ideals I, J, that there is a ring homomorphism φ from R/(I ⊓ J) to R/I × R/J sending the class of r to the pair of classes of r, and that it is injective, is onto if R/I and R/J are finite and the size of R/(I ⊓ J) is the product of their sizes, and can only be onto if I + J = R. A class determines φ, so this is the map of the question. Proves that statement 2 fails: for I = (8), J = (12) in ℤ the ring R/(I ⊓ J) is finite and the map is not onto."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

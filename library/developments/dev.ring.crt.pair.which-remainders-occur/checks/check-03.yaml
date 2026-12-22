@@ -23,5 +23,9 @@ explanation: |-
 
   If $p$ and $q$ are exchanged, the result is $105 - 40 = 65$, which is $9$ modulo $28$. It has remainder $2$ modulo $7$ and $1$ modulo $4$. The number $19$ has remainder $5$ modulo $7$, but $3$ modulo $4$.
 lean:
-  status: pending
-  reason: "the certificate is not written yet"
+  path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Check03.lean
+  declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Check03.certificate
+  scope: "Proves that for all integers p and q the number 21p - 20q has the remainder of q modulo 7 and of p modulo 4; that it does not always have the remainder of p modulo 7, nor that of q modulo 4; and that an integer n from 0 to 27 has n % 7 = 5 and n % 4 = 2 if and only if n = 26."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

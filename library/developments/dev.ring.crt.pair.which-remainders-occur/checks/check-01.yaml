@@ -13,5 +13,9 @@ explanation: |-
 
   They are the pairs in which $r - s$ is even. For each of the $6$ values of $r$ there are $5$ values of $s$ with the same parity, and $6 \cdot 5 = 30$. So half of the $60$ pairs occur.
 lean:
-  status: pending
-  reason: "the certificate is not written yet"
+  path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Check01.lean
+  declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Check01.certificate
+  scope: "Proves that there are 60 pairs (r, s) with r in Fin 6 and s in Fin 10, and that the set of those for which some integer x has x % 6 = r and x % 10 = s has exactly 30 elements (by first showing that such an x exists if and only if r + s is even)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

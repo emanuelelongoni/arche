@@ -1,0 +1,79 @@
+id: nt.reciprocity.gauss-sum-square.proof
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: Replacing two summation variables by a product
+gist: Write the second variable as a multiple of the first, and the inner sum over the first becomes geometric.
+body: |-
+  *The idea*
+
+  The symbol and the power of $\zeta$ behave well under different operations: the symbol under multiplication of classes, the power under addition. In a double sum over $s$ and $t$ the substitution $t=su$ separates them. The symbols then depend on $u$ only, and the powers can be summed over $s$.
+
+  *The argument*
+
+  *Step 1.* For an integer $c$ the sum of $\zeta^{sc}$ over the nonzero classes $s$ is $p-1$ if $p$ divides $c$, and $-1$ if not. If $p$ divides $c$, all $p-1$ terms are $1$. If not, then $\omega=\zeta^c\ne1$, because $\zeta$ is a power of $\zeta^c$: choose $b$ with $bc\equiv1\pmod p$. Since $\omega^p=1$, the geometric sum $1+\omega+\cdots+\omega^{p-1}=\frac{\omega^p-1}{\omega-1}$ is $0$. Without the term for $s=0$ it is $-1$.
+
+  *Step 2.* For every integer $a$ we have $g_a=\bigl(\frac ap\bigr)g$. If $p$ divides $a$, then $g_a$ is the sum of all symbols, which is $0$ [[nt.reciprocity.half]]. If not, put $s=at$. As $t$ runs through all classes, so does $s$. Since $\bigl(\frac ap\bigr)^2=1$, we have $\bigl(\frac tp\bigr)=\bigl(\frac ap\bigr)\bigl(\frac sp\bigr)$. So $g_a=\bigl(\frac ap\bigr)\sum_s\bigl(\frac sp\bigr)\zeta^s$. This is part (a).
+
+  *Step 3.* We have $g^2=\sum_{u}\bigl(\frac up\bigr)\sum_{s}\zeta^{s(1+u)}$, where $u$ and $s$ run through the nonzero classes. Multiplying out gives $g^2=\sum_{s,t}\bigl(\frac{st}p\bigr)\zeta^{s+t}$ over nonzero $s$ and $t$. For fixed $s$ every nonzero $t$ is $su$ for exactly one nonzero $u$. Then $\bigl(\frac{st}p\bigr)=\bigl(\frac{s^2u}p\bigr)=\bigl(\frac up\bigr)$, and $\zeta^{s+t}=\zeta^{s(1+u)}$.
+
+  *Step 4.* We have $g^2=(-1)^{(p-1)/2}p$. By the first step the inner sum is $p-1$ for $u=-1$ and $-1$ for the other $u$. This is the same as $-1$ for every $u$, with $p$ added for $u=-1$. So
+  $$g^2=p\Bigl(\frac{-1}p\Bigr)-\sum_u\Bigl(\frac up\Bigr)=p\Bigl(\frac{-1}p\Bigr),$$
+  because the symbols add up to $0$ [[nt.reciprocity.half]]. The symbol of $-1$ is $(-1)^{(p-1)/2}$ [[nt.reciprocity.minus-one]]. $\blacksquare$
+
+  *Remarks*
+
+  The characteristic of $K$ is never $p$, although this was not assumed. In characteristic $p$ we have $\zeta^p-1=(\zeta-1)^p$, so $\zeta^p=1$ would force $\zeta=1$. Hence $p\ne0$ in $K$, and $g\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.gauss-sum-square
+requires:
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Use that the symbol is multiplicative and that its values add up to zero.
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Evaluate the symbol at $-1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For an integer $c$ the sum of $\zeta^{sc}$ over the nonzero classes $s$ is $p-1$ if $p$ divides $c$, and
+    $-1$ if not.
+  title: Sums of roots of unity
+- id: s2
+  output: For every integer $a$ we have $g_a=\bigl(\frac ap\bigr)g$.
+  title: The twisted sums
+- id: s3
+  output: We have $g^2=\sum_{u}\bigl(\frac up\bigr)\sum_{s}\zeta^{s(1+u)}$, where $u$ and $s$ run through the nonzero
+    classes.
+  title: Expand the square
+- id: s4
+  output: We have $g^2=(-1)^{(p-1)/2}p$.
+  title: Evaluate the double sum
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $p$ is an odd prime.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $\zeta^p=1$ and $\zeta\ne1$.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.translate-the-sum
+  citation: Replacing $t$ by $at$ rearranges the terms.
+  span:
+  - s2

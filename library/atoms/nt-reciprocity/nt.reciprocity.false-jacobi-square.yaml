@@ -1,0 +1,20 @@
+id: nt.reciprocity.false-jacobi-square
+kind: refuted-claim
+cluster: nt-reciprocity
+status: draft
+title: Does the Jacobi symbol detect squares?
+gist: For a composite modulus two failures can multiply to a success.
+body: Let $n$ be an odd positive integer and let $a$ be an integer coprime to $n$. If $\bigl(\frac an\bigr)=1$,
+  then $a$ is a square modulo $n$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.jacobi-symbol
+  capability: read
+  reason: Know the symbol for a composite modulus.
+relations:
+- relation: contrasts-with
+  target: nt.reciprocity.symbol
+  reason: For a prime modulus the value $1$ does mean that the number is a square.

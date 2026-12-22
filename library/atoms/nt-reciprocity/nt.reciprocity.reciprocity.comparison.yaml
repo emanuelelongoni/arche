@@ -1,0 +1,38 @@
+id: nt.reciprocity.reciprocity.comparison
+kind: comparison
+cluster: nt-reciprocity
+status: draft
+title: What five proofs of reciprocity count
+gist: Points in a rectangle, a power of a sum, inversions of a deck, points of a sphere, and signs in a product
+  all give the same exponent.
+body: |-
+  Each proof has to bring the two moduli together in one object, and then to find the number $\frac{p-1}2\cdot\frac{q-1}2$ in it. The object is different each time.
+
+  *A rectangle.* The proof [[nt.reciprocity.reciprocity.proof-lattice-points]] counts the lattice points with $1\le x\le\frac{p-1}2$ and $1\le y\le\frac{q-1}2$. A line divides them into two parts, and each part has the parity that belongs to one symbol. The exponent is the number of all points. The proof uses only Gauss's lemma and whole parts. It depends on the order of the integers, since it speaks of points below a line, and this is hard to carry over to other number systems.
+
+  *A field.* The proof [[nt.reciprocity.reciprocity.proof-gauss-sums]] counts nothing. It takes one element $g$ with $g^2=\pm p$ in a field of characteristic $q$ and computes $g^q$ in two ways. It explains why the law is true: a square root of $\pm p$ is made of $p$-th roots of unity, and on these the $q$-th power depends only on $q$ modulo $p$. It is also the proof whose method goes furthest, since sums of the same kind exist for cubes and higher powers. The price is a field extension. The method needs $q$ odd, because in characteristic $2$ the signs $1$ and $-1$ are equal.
+
+  *A deck of cards.* The proof [[nt.reciprocity.reciprocity.proof-dealing-cards]] counts the inversions between two orders of $pq$ cards. The exponent has the parity of the number of ways to choose two rows and two columns. The three arrangements need only that the two numbers of rows and columns are odd and coprime. Primes are needed only to recognise the sign of a multiplication as a Legendre symbol.
+
+  *A sphere.* The proof [[nt.reciprocity.reciprocity.proof-points-on-a-sphere]] counts the solutions of $x_1^2+\cdots+x_q^2=1$ modulo $p$, and looks at their number modulo $q$. The exponent comes from the formula for this number, where $(-1)^{(p-1)/2}$ is raised to the power $\frac{q-1}2$. Here the two primes play very different parts: $p$ gives the field and $q$ the dimension. The proof shows that a symbol is a statement about numbers of solutions of equations.
+
+  *A product.* The proof [[nt.reciprocity.reciprocity.proof-one-product-from-two-halves]] multiplies half of the units modulo $pq$, chosen in two ways. The exponent appears when a factorial is raised to the power $\frac{p-1}2$. Beside Euler's criterion it needs only Wilson's theorem and the Chinese remainder theorem, so it has the shortest preparation of the five.
+
+  All five use Euler's criterion, directly or through a lemma, to connect a symbol with something that can be computed. None of them finds a square root. If the law says that $p$ is a square modulo $q$, one still has to look for the root.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.reciprocity.reciprocity.proof-lattice-points
+- nt.reciprocity.reciprocity.proof-gauss-sums
+- nt.reciprocity.reciprocity.proof-dealing-cards
+- nt.reciprocity.reciprocity.proof-points-on-a-sphere
+- nt.reciprocity.reciprocity.proof-one-product-from-two-halves
+requires:
+- atom: nt.reciprocity.reciprocity
+  capability: read
+  reason: Know the statement that the proofs share.
+- atom: nt.reciprocity.eg-three-and-seven
+  capability: read
+  reason: See every count carried out for two small primes.

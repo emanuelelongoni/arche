@@ -1,0 +1,75 @@
+id: nt.reciprocity.gauss-lemma.proof
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: One half of the classes, up to signs
+gist: Multiplication by a permutes the numbers from 1 to (p-1)/2 if signs are ignored, and the ignored signs are
+  the answer.
+body: |-
+  *The idea*
+
+  The proof of Fermat's theorem multiplies all nonzero classes by $a$ and compares products. Here only half of the classes are used, one from each pair $\pm x$. The multiples represent the same pairs again, but some of them come with the wrong sign. The product of these signs is the power in Euler's criterion.
+
+  *The argument*
+
+  Put $h=\frac{p-1}2$. For $1\le k\le h$ let $\varepsilon_kr_k$ be the least absolute residue of $ka$, with $\varepsilon_k=\pm1$ and $0\le r_k\le h$.
+
+  *Step 1.* The numbers $r_1,\ldots,r_h$ are the numbers $1,\ldots,h$ in some order. Since $p$ divides neither $k$ nor $a$, no $r_k$ is $0$. If $r_k=r_l$, then $ka\equiv\pm la$, so $p$ divides $k-l$ or $k+l$. The number $k+l$ lies between $2$ and $p-1$, so it is not divisible by $p$. And $|k-l|<p$, so $k=l$. Thus the $h$ numbers $r_k$ are different, and all lie between $1$ and $h$.
+
+  *Step 2.* We have $a^h\equiv(-1)^\mu\pmod p$. Multiply the congruences $ka\equiv\varepsilon_kr_k$ for $k=1,\ldots,h$. By the first step the product of the $r_k$ is $h!$. So
+  $$a^h\,h!\equiv(-1)^\mu\,h!\pmod p.$$
+  The number $h!$ is not divisible by $p$ and can be cancelled.
+
+  *Step 3.* The symbol $\bigl(\frac ap\bigr)$ is equal to $(-1)^\mu$. By [[nt.reciprocity.euler-criterion]] the symbol is congruent to $a^h$, and so to $(-1)^\mu$. Both are $1$ or $-1$, and these are different modulo $p>2$. $\blacksquare$
+
+  *Remarks*
+
+  The numbers $1,\ldots,h$ can be replaced by any set that contains exactly one class from each pair $\pm x$. In the language of groups the sign $(-1)^\mu$ is the value of a transfer homomorphism, and this is the route of [[x.grp.extensions.transfer.12.solution]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.gauss-lemma
+requires:
+- atom: nt.reciprocity.euler-criterion
+  capability: apply
+  reason: Recognise $a^{(p-1)/2}$ as the symbol.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The numbers $r_1,\ldots,r_h$ are the numbers $1,\ldots,h$ in some order.
+  title: The absolute values are a rearrangement
+- id: s2
+  output: We have $a^h\equiv(-1)^\mu\pmod p$.
+  title: Multiply the congruences
+  after:
+  - s1
+- id: s3
+  output: The symbol $\bigl(\frac ap\bigr)$ is equal to $(-1)^\mu$.
+  title: Pass to the symbol
+  after:
+  - s2
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $p$ is odd.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $p$ does not divide $a$.
+  used_in:
+  - s1
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: The product of the multiples $ka$ is computed from the factors and from their residues.
+  span:
+  - s2

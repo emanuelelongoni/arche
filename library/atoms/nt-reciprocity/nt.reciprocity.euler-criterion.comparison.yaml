@@ -1,0 +1,28 @@
+id: nt.reciprocity.euler-criterion.comparison
+kind: comparison
+cluster: nt-reciprocity
+status: draft
+title: Three reasons for Euler's criterion
+gist: One proof bounds the roots of a polynomial, one multiplies all classes, and one reads exponents.
+body: |-
+  *Roots.* The proof [[nt.reciprocity.euler-criterion.proof-the-roots-are-used-up]] never looks at a single nonresidue. It counts the squares and sees that the equation $x^{(p-1)/2}=1$ has no room for more. The same argument works in every finite field with an odd number of elements.
+
+  *Pairs.* The proof [[nt.reciprocity.euler-criterion.proof-pairs-with-product-a]] uses neither Fermat's theorem nor polynomials. It contains the proof of Wilson's theorem by pairing [[grp.foundations.wilson-theorem.proof-pair-residues-with-inverses]] as the case $a=1$. It shows the two roots of $a$ at work: they are the reason for the change of sign.
+
+  *Exponents.* If $g$ is a primitive root and $a=g^k$, then $a^{(p-1)/2}=1$ exactly if $k$ is even, which means that $a$ is a square. This is part (c) of [[x.grp.extensions.transfer.12.solution]]. It uses the deepest fact, that the group of units is cyclic. In return it applies to other powers: for a divisor $d$ of $p-1$, the class $a$ is a $d$-th power exactly if $a^{(p-1)/d}=1$.
+
+  The criterion also gives a second proof that the symbol is multiplicative, because $(ab)^{(p-1)/2}=a^{(p-1)/2}b^{(p-1)/2}$. For a composite odd modulus $n$ the criterion fails as a test. The number $2$ is not a square modulo $15$, and $2^7=128\equiv8\pmod{15}$ is neither $1$ nor $-1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.reciprocity.euler-criterion.proof-the-roots-are-used-up
+- nt.reciprocity.euler-criterion.proof-pairs-with-product-a
+requires:
+- atom: nt.reciprocity.euler-criterion
+  capability: read
+  reason: Know the statement that the proofs share.
+- atom: x.grp.extensions.transfer.12.solution
+  capability: read
+  reason: Follow the argument with a generator in part (c).

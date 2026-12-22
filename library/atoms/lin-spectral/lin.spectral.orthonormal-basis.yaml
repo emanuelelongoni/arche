@@ -1,0 +1,21 @@
+id: lin.spectral.orthonormal-basis
+kind: statement
+cluster: lin-spectral
+status: draft
+title: Orthonormal bases and orthogonal complements
+gist: In a space with an inner product, an orthonormal list can always be completed, and every subspace has a perpendicular
+  partner.
+body: |-
+  Let $V$ be an inner product space of finite dimension over $\mathbb R$ or $\mathbb C$.
+
+  (a) Every orthonormal list in $V$ can be extended to an orthonormal basis of $V$. In particular $V$ has an orthonormal basis.
+
+  (b) For a subspace $U$ let $U^\perp$ be the set of all $v\in V$ with $\langle v,u\rangle=0$ for every $u\in U$. Then $V=U\oplus U^\perp$, so $\dim U^\perp=\dim V-\dim U$ and $(U^\perp)^\perp=U$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.dimension.complement
+  capability: read
+  reason: Compare with complements in a space without an inner product.

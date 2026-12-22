@@ -1,0 +1,23 @@
+id: lin.spectral.real-spectral.comparison
+kind: comparison
+cluster: lin-spectral
+status: draft
+title: A maximum or a complex root
+gist: Both proofs find one eigenvector and repeat, but they take its existence from different parts of mathematics.
+body: |-
+  The two proofs share their last step: the complement of an eigenvector is invariant. They differ in how the first eigenvector is found.
+
+  The proof by a maximum [[lin.spectral.real-spectral.proof-by-maximising]] uses compactness and stays in the real space. It says which eigenvalue it finds, namely the largest one, and it describes this eigenvalue without a determinant. This leads to estimates for eigenvalues. With more care it also works for compact self-adjoint operators on spaces of infinite dimension.
+
+  The proof through the complex numbers [[lin.spectral.real-spectral.proof-through-the-complex-numbers]] uses that every polynomial of positive degree has a complex root. The geometry enters only once, to show that this root is real. It finds some eigenvalue and does not say which one.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.spectral.real-spectral.proof-by-maximising
+- lin.spectral.real-spectral.proof-through-the-complex-numbers
+requires:
+- atom: lin.spectral.real-spectral
+  capability: read
+  reason: Know the statement that both proofs establish.

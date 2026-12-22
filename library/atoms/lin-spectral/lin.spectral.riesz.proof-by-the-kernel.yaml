@@ -1,0 +1,44 @@
+id: lin.spectral.riesz.proof-by-the-kernel
+kind: proof
+cluster: lin-spectral
+status: draft
+title: Perpendicular to the kernel
+gist: A functional that is not zero can only change in one direction, and that direction is perpendicular to its
+  kernel.
+body: |-
+  *The idea*
+
+  If $f(v)=\langle v,w\rangle$, then $w$ is perpendicular to the kernel of $f$. So look for $w$ there. The length of $w$ has to be adjusted.
+
+  *The argument*
+
+  *Step 1.* There is $w\in V$ with $f(v)=\langle v,w\rangle$ for all $v$. If $f=0$, take $w=0$. If not, $\ker f\ne V$. By [[lin.spectral.orthonormal-basis]] there is a unit vector $u$ in $(\ker f)^\perp$. For every $v$ the vector $f(u)v-f(v)u$ lies in $\ker f$, so it is perpendicular to $u$:
+  $$0=f(u)\langle v,u\rangle-f(v)\langle u,u\rangle=f(u)\langle v,u\rangle-f(v).$$
+  So $f(v)=f(u)\langle v,u\rangle=\langle v,\overline{f(u)}\,u\rangle$, and $w=\overline{f(u)}\,u$ has the property.
+
+  *Step 2.* There is only one such vector. If $w$ and $w'$ have the property, then $\langle v,w-w'\rangle=0$ for all $v$, in particular for $v=w-w'$. So $w=w'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.riesz
+requires:
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: Find a vector perpendicular to the kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $w\in V$ with $f(v)=\langle v,w\rangle$ for all $v$.
+  title: Existence
+- id: s2
+  output: There is only one such vector.
+  title: Uniqueness
+hypotheses:
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s1

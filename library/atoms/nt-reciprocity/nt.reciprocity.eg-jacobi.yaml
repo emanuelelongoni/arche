@@ -1,0 +1,43 @@
+id: nt.reciprocity.eg-jacobi
+kind: example
+cluster: nt-reciprocity
+status: draft
+title: A symbol computed without factoring
+gist: Exchange, reduce and take out twos until nothing is left, as in Euclid's algorithm.
+body: |-
+  *The question*
+
+  Is $1001$ a square modulo the prime $9907$? To use the law for primes alone, one would first factor $1001=7\cdot11\cdot13$ and then treat three symbols.
+
+  *The computation*
+
+  Since $1001\equiv1\pmod4$, the two entries can be exchanged without a sign. Then reduce $9907=9\cdot1001+898$ and take out the factor $2$ of $898=2\cdot449$:
+  $$\Bigl(\frac{1001}{9907}\Bigr)=\Bigl(\frac{9907}{1001}\Bigr)=\Bigl(\frac{898}{1001}\Bigr)=\Bigl(\frac2{1001}\Bigr)\Bigl(\frac{449}{1001}\Bigr)=\Bigl(\frac{449}{1001}\Bigr),$$
+  because $1001\equiv1\pmod8$. Next, $449\equiv1\pmod4$ and $1001=2\cdot449+103$, and $449=4\cdot103+37$:
+  $$\Bigl(\frac{449}{1001}\Bigr)=\Bigl(\frac{1001}{449}\Bigr)=\Bigl(\frac{103}{449}\Bigr)=\Bigl(\frac{449}{103}\Bigr)=\Bigl(\frac{37}{103}\Bigr).$$
+  Finally $37\equiv1\pmod4$, $103=2\cdot37+29$, $29\equiv1\pmod4$ and $37=29+8$:
+  $$\Bigl(\frac{37}{103}\Bigr)=\Bigl(\frac{103}{37}\Bigr)=\Bigl(\frac{29}{37}\Bigr)=\Bigl(\frac{37}{29}\Bigr)=\Bigl(\frac8{29}\Bigr)=\Bigl(\frac2{29}\Bigr)^3=-1,$$
+  because $29\equiv-3\pmod8$.
+
+  *The answer*
+
+  The symbol is $-1$, so $1001$ is not a square modulo $9907$. The entries became smaller in every reduction. This is the reason why the method is fast for large numbers as well.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.jacobi
+  capability: apply
+  reason: Exchange the two entries and evaluate the symbol of $2$.
+relations:
+- relation: illuminates
+  target: nt.reciprocity.jacobi
+  reason: It shows how the three laws work together as an algorithm.
+parts:
+- id: the-question
+  title: The question
+- id: the-computation
+  title: The computation
+- id: answer
+  title: The answer

@@ -1,0 +1,78 @@
+id: lin.spectral.orthogonal-form.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: An eigenvector of T plus its inverse
+gist: Adding the inverse makes the operator self-adjoint, and an eigenvector of the sum spans an invariant plane
+  or line.
+body: |-
+  *The idea*
+
+  A rotation of the plane by $\theta$ has no real eigenvector, but $T+T^{-1}$ is the scalar $2\cos\theta$ there. In general $T+T^{-1}=T+T^*$ is self-adjoint, so it has eigenvectors.
+
+  *The argument*
+
+  From $T^*T=1$ it follows that $T$ is injective, hence invertible, and $T^{-1}=T^*$.
+
+  *Step 1.* If $V\ne\{0\}$, there is an invariant subspace $U$ of dimension $1$ or $2$. The operator $T+T^*$ is self-adjoint. By [[lin.spectral.real-spectral]] there are $v\ne0$ and $c\in\mathbb R$ with $Tv+T^{-1}v=cv$. Applying $T$ gives $T^2v=cTv-v$. So the span $U$ of $v$ and $Tv$ is invariant.
+
+  *Step 2.* If $U$ is invariant, then $U^\perp$ is invariant. Since $T$ is injective and $T(U)\subseteq U$, we have $T(U)=U$. For $w\in U^\perp$ and $u\in U$ write $u=Tu'$ with $u'\in U$. Then $\langle Tw,u\rangle=\langle Tw,Tu'\rangle=\langle w,u'\rangle=0$.
+
+  *Step 3.* On an invariant line $T$ is $1$ or $-1$. If $Tv=\lambda v$ with $v\ne0$, then $\|v\|=\|Tv\|=|\lambda|\,\|v\|$, so $\lambda$ is $1$ or $-1$.
+
+  *Step 4.* An invariant plane is of kind (b), or it is the sum of two perpendicular invariant lines. In an orthonormal basis of the plane the first column of the matrix of $T$ is a unit vector $(a,b)$. The second is a unit vector perpendicular to it, so it is $(-b,a)$ or $(b,-a)$. In the first case write $a=\cos\theta$ and $b=\sin\theta$. In the second case the matrix is symmetric, so by [[lin.spectral.real-spectral]] the plane has an orthonormal basis of eigenvectors.
+
+  *Step 5.* The space $V$ has a decomposition as claimed. Use induction on $\dim V$. For $V=\{0\}$ take no subspaces. Otherwise take $U$ from the first step, which has the form claimed by the third and fourth steps. By the second step and [[lin.spectral.orthonormal-basis]], $V=U\oplus U^\perp$ with $U^\perp$ invariant and smaller. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.orthogonal-form
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Find an eigenvector of a self-adjoint operator.
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: Split off an invariant subspace and its complement.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $V\ne\{0\}$, there is an invariant subspace $U$ of dimension $1$ or $2$.
+  title: A small invariant subspace
+- id: s2
+  output: If $U$ is invariant, then $U^\perp$ is invariant.
+  title: The complement is invariant
+- id: s3
+  output: On an invariant line $T$ is $1$ or $-1$.
+  title: Dimension one
+  after:
+  - s1
+- id: s4
+  output: An invariant plane is of kind (b), or it is the sum of two perpendicular invariant lines.
+  title: Dimension two
+  after:
+  - s1
+- id: s5
+  output: The space $V$ has a decomposition as claimed.
+  title: Conclude
+  after:
+  - s1
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $T^*T=1$.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $V$ has finite dimension over $\mathbb R$.
+  used_in:
+  - s1
+  - s5

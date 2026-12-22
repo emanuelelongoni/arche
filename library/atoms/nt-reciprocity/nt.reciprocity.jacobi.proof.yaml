@@ -1,0 +1,70 @@
+id: nt.reciprocity.jacobi.proof
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: Both sides multiply in the same way
+gist: The signs on the right are multiplicative too, so the laws pass from primes to products.
+body: |-
+  *The idea*
+
+  The Jacobi symbol is defined as a product, so the left sides of the laws are products over primes. On the right side stand powers of $-1$. One has to check that their exponents, which are not additive as integers, are additive modulo $2$.
+
+  *The argument*
+
+  For an odd positive integer $n$ put $e(n)=\frac{n-1}2$ and $f(n)=\frac{n^2-1}8$. Both are integers, since one of the two even numbers $n-1$ and $n+1$ is divisible by $4$.
+
+  *Step 1.* For odd positive $m$ and $n$ we have $e(mn)\equiv e(m)+e(n)$ and $f(mn)\equiv f(m)+f(n)\pmod2$. The identity
+  $$xy-1=(x-1)(y-1)+(x-1)+(y-1)$$
+  with $x=m$ and $y=n$ has a first term that is divisible by $4$. Dividing by $2$ gives the claim for $e$. With $x=m^2$ and $y=n^2$ the first term is divisible by $64$. Dividing by $8$ gives the claim for $f$. By repetition, both rules hold for products of any number of factors, and $e(1)=f(1)=0$.
+
+  *Step 2.* We have $\bigl(\frac{-1}n\bigr)=(-1)^{e(n)}$ and $\bigl(\frac2n\bigr)=(-1)^{f(n)}$. Let $n=p_1\cdots p_r$ with primes $p_i$. By [[nt.reciprocity.minus-one]] the first symbol is $-1$ to the power $e(p_1)+\cdots+e(p_r)$, which has the parity of $e(n)$ by the first step. The second symbol is treated in the same way with [[nt.reciprocity.two]] and $f$. For the last part of (b), $n=8k\pm1$ gives $f(n)=8k^2\pm2k$, which is even, and $n=8k\pm3$ gives $f(n)=8k^2\pm6k+1$, which is odd.
+
+  *Step 3.* If $m$ and $n$ are coprime, then the product of $\bigl(\frac mn\bigr)$ and $\bigl(\frac nm\bigr)$ is $(-1)^{e(m)e(n)}$. Let $m=q_1\cdots q_s$ and $n=p_1\cdots p_r$ with primes. No $q_j$ is equal to a $p_i$. The product of the two symbols is the product of $\bigl(\frac{q_j}{p_i}\bigr)\bigl(\frac{p_i}{q_j}\bigr)$ over all $i$ and $j$. By [[nt.reciprocity.reciprocity]] it is $-1$ to the power
+  $$\sum_{i,j}e(q_j)e(p_i)=\Bigl(\sum_je(q_j)\Bigr)\Bigl(\sum_ie(p_i)\Bigr)\equiv e(m)e(n)\pmod2,$$
+  where the last congruence is the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.jacobi
+requires:
+- atom: nt.reciprocity.jacobi-symbol
+  capability: apply
+  reason: Split the symbols over prime factors.
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Know (a) for primes.
+- atom: nt.reciprocity.two
+  capability: apply
+  reason: Know (b) for primes.
+- atom: nt.reciprocity.reciprocity
+  capability: apply
+  reason: Know (c) for primes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For odd positive $m$ and $n$ we have $e(mn)\equiv e(m)+e(n)$ and $f(mn)\equiv f(m)+f(n)\pmod2$.
+  title: Two exponents that add
+- id: s2
+  output: We have $\bigl(\frac{-1}n\bigr)=(-1)^{e(n)}$ and $\bigl(\frac2n\bigr)=(-1)^{f(n)}$.
+  title: The symbols of minus one and two
+  after:
+  - s1
+- id: s3
+  output: If $m$ and $n$ are coprime, then the product of $\bigl(\frac mn\bigr)$ and $\bigl(\frac nm\bigr)$ is $(-1)^{e(m)e(n)}$.
+  title: The product of two symbols
+  after:
+  - s1
+hypotheses:
+- hypothesis: $m$ and $n$ are odd and positive.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $m$ and $n$ are coprime, for (c).
+  used_in:
+  - s3

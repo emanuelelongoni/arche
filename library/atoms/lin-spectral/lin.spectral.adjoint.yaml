@@ -1,0 +1,18 @@
+id: lin.spectral.adjoint
+kind: statement
+cluster: lin-spectral
+status: draft
+title: The adjoint of an operator
+gist: Every operator can be moved to the other side of the inner product, where it becomes another operator.
+body: |-
+  Let $V$ be an inner product space of finite dimension over $\mathbb R$ or $\mathbb C$, and let $T$ be an operator on $V$. There is exactly one map $T^*\colon V\to V$ with
+  $$\langle Tv,w\rangle=\langle v,T^*w\rangle\qquad\text{for all }v,w\in V.$$
+  It is linear, and it is called the *adjoint* of $T$. In an orthonormal basis its matrix is the conjugate transpose of the matrix of $T$. Moreover $(T^*)^*=T$ and $(ST)^*=T^*S^*$. An operator with $T^*=T$ is called *self-adjoint*, and one with $T^*T=TT^*$ is called *normal*.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.riesz
+  capability: read
+  reason: Represent functionals by vectors.

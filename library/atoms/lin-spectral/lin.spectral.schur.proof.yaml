@@ -1,0 +1,49 @@
+id: lin.spectral.schur.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: An eigenvector of the adjoint goes last
+gist: The complement of an eigenvector of the adjoint is invariant, so the basis can be built from its end.
+body: |-
+  *The idea*
+
+  Upper triangular means that the span of the first $k$ basis vectors is invariant for each $k$. So the last vector should be perpendicular to an invariant subspace of dimension $n-1$. An eigenvector of the adjoint is such a vector.
+
+  *The argument*
+
+  Use induction on $n=\dim V$. For $n=0$ there is nothing to do. Let $n\ge1$.
+
+  *Step 1.* There is a unit vector $u$ whose orthogonal complement $W$ is mapped into itself by $T$. The characteristic polynomial of $T^*$ has a complex root, so $T^*u=\mu u$ for some unit vector $u$ and $\mu\in\mathbb C$. For $w\in W$ we get $\langle Tw,u\rangle=\langle w,T^*u\rangle=\overline\mu\langle w,u\rangle=0$, so $Tw\in W$.
+
+  *Step 2.* There is an orthonormal basis in which $T$ is upper triangular. By induction $W$ has an orthonormal basis $e_1,\ldots,e_{n-1}$ in which the restriction of $T$ is upper triangular. Put $e_n=u$. Then $Te_k$ is a combination of $e_1,\ldots,e_k$ for $k<n$, and for $k=n$ this holds for any vector. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.schur
+requires:
+- atom: lin.spectral.adjoint
+  capability: apply
+  reason: Move the operator across the inner product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a unit vector $u$ whose orthogonal complement $W$ is mapped into itself by $T$.
+  title: An invariant subspace of dimension one less
+- id: s2
+  output: There is an orthonormal basis in which $T$ is upper triangular.
+  title: Complete the basis
+  after:
+  - s1
+hypotheses:
+- hypothesis: The field is $\mathbb C$.
+  used_in:
+  - s1
+- hypothesis: $V$ has finite dimension.
+  used_in:
+  - s1
+  - s2

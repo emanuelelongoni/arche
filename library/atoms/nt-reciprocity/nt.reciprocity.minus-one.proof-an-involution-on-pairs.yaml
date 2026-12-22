@@ -1,0 +1,57 @@
+id: nt.reciprocity.minus-one.proof-an-involution-on-pairs
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: An involution on the pairs plus and minus x
+gist: Inversion acts on the pairs of opposite classes, and it fixes one pair or two.
+body: |-
+  *The idea*
+
+  Put each nonzero class together with its negative. Taking inverses permutes these pairs. The pair of $1$ stays in its place, and one other pair can do so only if it consists of square roots of $-1$. So the parity of the number of pairs decides whether such roots exist.
+
+  *The argument*
+
+  Since $p$ is odd, $x\ne-x$ for every nonzero class $x$. So the $p-1$ nonzero classes form $\frac{p-1}2$ pairs $\{x,-x\}$. Let $\iota$ send the pair $\{x,-x\}$ to $\{x^{-1},-x^{-1}\}$. This is well defined, and $\iota$ is its own inverse.
+
+  *Step 1.* The map $\iota$ fixes exactly two pairs if $-1$ is a square, and exactly one if it is not. The pair of $x$ is fixed if $x^{-1}=x$ or $x^{-1}=-x$, that is, if $x^2=1$ or $x^2=-1$. The equation $x^2=1$ means $(x-1)(x+1)=0$, so it gives the one pair $\{1,-1\}$. If $x^2=-1$ has a solution $i$, then the solutions are $i$ and $-i$, because $x^2=i^2$ means $(x-i)(x+i)=0$. They form one pair, and it is different from $\{1,-1\}$, since $1\ne-1$.
+
+  *Step 2.* The number $\frac{p-1}2$ is even if and only if $-1$ is a square modulo $p$. The pairs that are not fixed by $\iota$ are exchanged two by two. So $\frac{p-1}2$ has the same parity as the number of fixed pairs, which is $2$ or $1$ by the first step.
+
+  *Step 3.* The number $-1$ is a square modulo $p$ if and only if $p\equiv1\pmod4$, and $\bigl(\frac{-1}p\bigr)=(-1)^{(p-1)/2}$. Both follow from the second step, because $\frac{p-1}2$ is even exactly if $4$ divides $p-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.minus-one
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\iota$ fixes exactly two pairs if $-1$ is a square, and exactly one if it is not.
+  title: The fixed pairs
+- id: s2
+  output: The number $\frac{p-1}2$ is even if and only if $-1$ is a square modulo $p$.
+  title: Compare parities
+  after:
+  - s1
+- id: s3
+  output: The number $-1$ is a square modulo $p$ if and only if $p\equiv1\pmod4$, and $\bigl(\frac{-1}p\bigr)=(-1)^{(p-1)/2}$.
+  title: Conclude
+  after:
+  - s2
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s1
+- hypothesis: $p$ is odd.
+  used_in:
+  - s1
+  - s2
+techniques:
+- atom: tech.pair-off-with-an-involution
+  citation: The number of fixed pairs has the parity of the number of all pairs.
+  span:
+  - s2

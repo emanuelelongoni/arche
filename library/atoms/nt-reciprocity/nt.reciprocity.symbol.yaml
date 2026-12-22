@@ -1,0 +1,19 @@
+id: nt.reciprocity.symbol
+kind: definition
+cluster: nt-reciprocity
+status: draft
+title: Quadratic residues and the Legendre symbol
+gist: One of the values 1, -1 and 0 records whether an integer is a square modulo an odd prime.
+body: |-
+  Let $p$ be an odd prime and let $a$ be an integer. If $p$ does not divide $a$, then $a$ is called a *quadratic residue* modulo $p$ if there is an integer $x$ with $x^2\equiv a\pmod p$, and a *nonresidue* if there is none. The *Legendre symbol* is
+  $$\Bigl(\frac ap\Bigr)=\begin{cases}1&\text{if }a\text{ is a quadratic residue modulo }p,\\-1&\text{if }a\text{ is a nonresidue modulo }p,\\0&\text{if }p\text{ divides }a.\end{cases}$$
+
+  It depends only on the class of $a$ modulo $p$, so it is also written for classes. A multiple of $p$ is a square modulo $p$, namely $0^2$, but it is not counted among the residues.
+
+  For $p=7$ the squares of $1,2,3,4,5,6$ are $1,4,2,2,4,1$. So $1,2,4$ are residues and $3,5,6$ are nonresidues.
+
+  The prime $2$ is left out because modulo $2$ every integer is a square.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []

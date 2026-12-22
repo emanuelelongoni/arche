@@ -1,0 +1,24 @@
+id: lin.spectral.false-zero-form.witness
+kind: witness
+cluster: lin-spectral
+status: draft
+title: A quarter turn
+gist: Turning every vector by a right angle makes it perpendicular to where it was.
+body: |-
+  In $\mathbb R^2$ let $T(x,y)=(-y,x)$. Then $\langle T(x,y),(x,y)\rangle=-yx+xy=0$ for every vector, but $T\ne0$.
+
+  *What is true*
+
+  For a self-adjoint operator the claim holds [[lin.spectral.normal-criterion.proof]]. Here $T^*=-T$. Over the complex numbers the claim holds for every operator. The same matrix on $\mathbb C^2$ sends $(1,i)$ to $(-i,1)=-i\,(1,i)$, so its quadratic form at $(1,i)$ is $-2i$ and not $0$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.spectral.false-zero-form
+requires:
+- atom: lin.spectral.false-zero-form
+  capability: read
+  reason: Test the claim in the plane.
+parts:
+- id: what-is-true
+  title: What is true

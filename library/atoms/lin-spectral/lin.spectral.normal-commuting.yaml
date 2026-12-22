@@ -1,0 +1,24 @@
+id: lin.spectral.normal-commuting
+kind: statement
+cluster: lin-spectral
+status: draft
+title: Commuting normal operators
+gist: Over the complex numbers, normal operators that commute also commute with each other's adjoints, and they
+  share an orthonormal basis.
+body: |-
+  Let $V$ be a complex inner product space of finite dimension, and let $\mathcal F$ be a set of normal operators on $V$ that commute with each other. Then
+
+  (a) $ST^*=T^*S$ for all $S,T\in\mathcal F$,
+
+  (b) $V$ has an orthonormal basis whose vectors are eigenvectors of every operator in $\mathcal F$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.channels.spectral
+  capability: read
+  reason: Know the case of one normal operator.
+- atom: lin.spectral.adjoint
+  capability: read
+  reason: Know what normal means.

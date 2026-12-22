@@ -1,0 +1,94 @@
+id: nt.reciprocity.reciprocity.proof-dealing-cards
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: Dealing pq cards in three ways
+gist: Rows, columns and diagonals arrange the same cards, and the signs of the three rearrangements are the three
+  terms of the law.
+body: |-
+  *The idea*
+
+  Lay out cards with the numbers $0,\ldots,pq-1$ in a rectangle with $p$ rows and $q$ columns. One can fill it row by row, or column by column, or along the diagonal, going around at the edges. Passing from rows to diagonals moves cards within their columns by a multiplication by $q$. Passing from columns to diagonals moves them within their rows by a multiplication by $p$. Passing from rows to columns is a permutation whose inversions can be counted. The three signs fit together.
+
+  *The argument*
+
+  Let $X$ be the set of places $(i,j)$ with $0\le i\le p-1$ and $0\le j\le q-1$. Read $i$ also as a class modulo $p$ and $j$ as a class modulo $q$.
+
+  *Step 1.* The following three rules define bijections $R$, $C$ and $D$ from $X$ to $\{0,\ldots,pq-1\}$. The rule $R(i,j)=qi+j$ fills the rows one after the other. The rule $C(i,j)=i+pj$ fills the columns. Both are division with remainder. The number $D(i,j)$ is the one with $D(i,j)\equiv i\pmod p$ and $D(i,j)\equiv j\pmod q$. It exists and is unique by [[grp.products.crt-congruences]].
+
+  *Step 2.* The permutation $D^{-1}R$ of $X$ has the sign $\bigl(\frac qp\bigr)$. The place of the number $qi+j$ on the diagonal is given by its two remainders. So $D^{-1}R$ sends $(i,j)$ to $(qi+j,\,j)$, with the first entry modulo $p$. It keeps each of the $q$ columns, and in the column $j$ it is the multiplication $i\mapsto qi$ followed by the translation $i\mapsto i+j$. The multiplication has the sign $\bigl(\frac qp\bigr)$ [[nt.reciprocity.zolotarev]]. The translation is the identity or a cycle of the odd length $p$, so it is even [[grp.permutations.sign-of-a-cycle]]. The sign on $X$ is the product over the columns, $\bigl(\frac qp\bigr)^q=\bigl(\frac qp\bigr)$, since $q$ is odd.
+
+  *Step 3.* The permutation $D^{-1}C$ of $X$ has the sign $\bigl(\frac pq\bigr)$. It sends $(i,j)$ to $(i,\,i+pj)$. The argument of the second step applies, with the $p$ rows in place of the columns, and gives $\bigl(\frac pq\bigr)^p=\bigl(\frac pq\bigr)$.
+
+  *Step 4.* The permutation $R^{-1}C$ of $X$ has the sign $(-1)^{\frac{p-1}2\cdot\frac{q-1}2}$. Use $R$ to rename the places. Then $R^{-1}C$ becomes the permutation $CR^{-1}$ of $\{0,\ldots,pq-1\}$, which has the same sign [[grp.permutations.sign-on-a-finite-set]]. Its inversions are the pairs of places $(i,j)$ and $(i',j')$ with $R(i,j)<R(i',j')$ and $C(i,j)>C(i',j')$. The first condition says that $i<i'$, or $i=i'$ and $j<j'$. The second says that $j>j'$, or $j=j'$ and $i>i'$. Together they say that $i<i'$ and $j>j'$. So an inversion is a choice of two rows and two columns, and there are
+  $$\binom p2\binom q2=p\,\frac{p-1}2\cdot q\,\frac{q-1}2$$
+  of them. Since $p$ and $q$ are odd, this number has the parity of $\frac{p-1}2\cdot\frac{q-1}2$. By [[grp.permutations.sign-formulas]] the sign is $-1$ to this power.
+
+  *Step 5.* The product of the two symbols is $(-1)^{\frac{p-1}2\cdot\frac{q-1}2}$. We have $D^{-1}C=(D^{-1}R)(R^{-1}C)$. Taking signs gives
+  $$\Bigl(\frac pq\Bigr)=\Bigl(\frac qp\Bigr)\,(-1)^{\frac{p-1}2\cdot\frac{q-1}2}.$$
+  Multiply both sides by $\bigl(\frac qp\bigr)$, whose square is $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.reciprocity
+requires:
+- atom: nt.reciprocity.zolotarev
+  capability: apply
+  reason: Read each symbol as the sign of a multiplication.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Know that the two remainders determine a card.
+- atom: grp.permutations.sign-on-a-finite-set
+  capability: apply
+  reason: Use that the sign is multiplicative and does not depend on the names of the points.
+- atom: grp.permutations.sign-formulas
+  capability: apply
+  reason: Compute a sign by counting inversions.
+- atom: grp.permutations.sign-of-a-cycle
+  capability: apply
+  reason: Know that a cycle of odd length is even.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The following three rules define bijections $R$, $C$ and $D$ from $X$ to $\{0,\ldots,pq-1\}$.
+  title: Three arrangements
+- id: s2
+  output: The permutation $D^{-1}R$ of $X$ has the sign $\bigl(\frac qp\bigr)$.
+  title: From rows to diagonals
+  after:
+  - s1
+- id: s3
+  output: The permutation $D^{-1}C$ of $X$ has the sign $\bigl(\frac pq\bigr)$.
+  title: From columns to diagonals
+  after:
+  - s1
+- id: s4
+  output: The permutation $R^{-1}C$ of $X$ has the sign $(-1)^{\frac{p-1}2\cdot\frac{q-1}2}$.
+  title: From rows to columns
+  after:
+  - s1
+- id: s5
+  output: The product of the two symbols is $(-1)^{\frac{p-1}2\cdot\frac{q-1}2}$.
+  title: Multiply the signs
+  after:
+  - s2
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $p$ and $q$ are odd primes.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5
+- hypothesis: $p\ne q$.
+  used_in:
+  - s1
+  - s2
+  - s3

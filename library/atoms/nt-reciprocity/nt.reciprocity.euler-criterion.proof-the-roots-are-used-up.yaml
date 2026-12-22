@@ -1,0 +1,75 @@
+id: nt.reciprocity.euler-criterion.proof-the-roots-are-used-up
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: The squares use up all the roots
+gist: The squares already supply as many solutions of one equation as its degree allows.
+body: |-
+  *The idea*
+
+  The power $a^{(p-1)/2}$ is a square root of $a^{p-1}=1$, so it is $1$ or $-1$. It is $1$ for every square. The equation has room for as many solutions as there are squares, and so the nonsquares must give $-1$.
+
+  *The argument*
+
+  Put $h=\frac{p-1}2\ge1$ and work in the field $\mathbb Z/p$.
+
+  *Step 1.* Every nonzero square $a$ satisfies $a^h=1$. If $a=b^2$ with $b\ne0$, then $a^h=b^{p-1}=1$ by [[grp.cosets.fermat-euler]].
+
+  *Step 2.* A nonzero class $a$ with $a^h=1$ is a square. The polynomial $X^h-1$ has at most $h$ roots [[grp.foundations.root-bound-mod-p]]. By the first step the nonzero squares are roots, and there are $h$ of them [[nt.reciprocity.half]]. So they are all the roots.
+
+  *Step 3.* If $a$ is a nonresidue, then $a^h=-1$. We have $(a^h)^2=a^{p-1}=1$, so $(a^h-1)(a^h+1)=0$. By the second step $a^h\ne1$. So $a^h=-1$.
+
+  *Step 4.* If $p$ divides $a$, then $a^h=0$, which is the value of the symbol. This holds because $h\ge1$. The other two cases are the first and the third step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.euler-criterion
+requires:
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Know that there are $\frac{p-1}2$ nonzero squares.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Evaluate the power $p-1$ of a nonzero class.
+- atom: grp.foundations.root-bound-mod-p
+  capability: apply
+  reason: Bound the number of roots of $X^{(p-1)/2}-1$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every nonzero square $a$ satisfies $a^h=1$.
+  title: Squares are roots
+- id: s2
+  output: A nonzero class $a$ with $a^h=1$ is a square.
+  title: There are no other roots
+  after:
+  - s1
+- id: s3
+  output: If $a$ is a nonresidue, then $a^h=-1$.
+  title: The value at a nonresidue
+  after:
+  - s2
+- id: s4
+  output: If $p$ divides $a$, then $a^h=0$, which is the value of the symbol.
+  title: Multiples of the prime
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $p$ is odd.
+  used_in:
+  - s1
+  - s2
+  - s4
+techniques:
+- atom: tech.polynomial-root-bound
+  citation: A polynomial of degree $\frac{p-1}2$ has no root besides the squares.
+  span:
+  - s2

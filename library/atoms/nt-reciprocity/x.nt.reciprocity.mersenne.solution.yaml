@@ -1,0 +1,67 @@
+id: x.nt.reciprocity.mersenne.solution
+kind: solution
+cluster: nt-reciprocity
+status: draft
+title: The exponent is half of q minus one
+gist: The power in question is the one in Euler's criterion for the number two.
+body: |-
+  *The answer*
+
+  Both claims hold. For $p=11$ and $q=23$ the statement is $2^{11}-1=2047=23\cdot89$.
+
+  *The argument*
+
+  *Step 1.* The number $2$ is a square modulo $q$. Write $p=4k+3$ with $k\ge0$. Then $q=8k+7\equiv-1\pmod8$, and [[nt.reciprocity.two]] applies.
+
+  *Step 2.* We have $2^p\equiv1\pmod q$, which is part (a). Since $p=\frac{q-1}2$, Euler's criterion [[nt.reciprocity.euler-criterion]] says that $2^p\equiv\bigl(\frac2q\bigr)=1\pmod q$.
+
+  *Step 3.* If $p>3$, then $2^p-1$ has the divisor $q$ with $1<q<2^p-1$, so it is not a prime. For every integer $m\ge4$ we have $2^m>2m+2$. This is true for $m=4$, since $16>10$. In each further step the left side is doubled, which adds at least $16$, and the right side grows by $2$. For $m=p$ this says $2^p-1>2p+1=q$. $\blacksquare$
+
+  *Remarks*
+
+  For $p=3$ we have $q=7=2^3-1$. Here $q$ divides $2^p-1$ because the two are equal, and $7$ is a prime.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.reciprocity.mersenne
+requires:
+- atom: nt.reciprocity.two
+  capability: apply
+  reason: Show that $2$ is a square modulo $q$.
+- atom: nt.reciprocity.euler-criterion
+  capability: apply
+  reason: Turn this into the value of a power.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number $2$ is a square modulo $q$.
+  title: Two is a square
+- id: s2
+  output: We have $2^p\equiv1\pmod q$, which is part (a).
+  title: The power is one
+  after:
+  - s1
+- id: s3
+  output: If $p>3$, then $2^p-1$ has the divisor $q$ with $1<q<2^p-1$, so it is not a prime.
+  title: The quotient is not one
+  after:
+  - s2
+hypotheses:
+- hypothesis: $p\equiv3\pmod4$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $q=2p+1$ is prime.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $p$ is prime.
+  used_in: []
+  note: Only its remainder modulo $4$ and the primality of $q$ are used.

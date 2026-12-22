@@ -1,0 +1,21 @@
+id: lin.spectral.commuting
+kind: statement
+cluster: lin-spectral
+status: draft
+title: Commuting self-adjoint operators share an orthonormal basis
+gist: Operators that commute can be measured along the same perpendicular axes.
+body: Let $V$ be an inner product space of finite dimension over $\mathbb R$ or $\mathbb C$, and let $\mathcal F$
+  be a set of self-adjoint operators on $V$ that commute with each other. Then $V$ has an orthonormal basis whose
+  vectors are eigenvectors of every operator in $\mathcal F$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.real-spectral
+  capability: read
+  reason: Know the case of one operator.
+relations:
+- relation: same-idea-as
+  target: lin.operator.simultaneous
+  reason: The same conclusion without an inner product, for diagonalisable operators.

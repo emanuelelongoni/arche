@@ -1,0 +1,79 @@
+id: nt.reciprocity.two.proof-an-eighth-root-of-unity
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: A square root of two made of eighth roots of unity
+gist: Write the square root of two as a sum of two roots of unity, and watch what the p-th power does to it.
+body: |-
+  *The idea*
+
+  In the complex numbers $\sqrt2=e^{\pi i/4}+e^{-\pi i/4}$ is a sum of two eighth roots of unity. The same formula gives a square root of $2$ in a field that contains $\mathbb Z/p$. The remaining question is whether this root lies in $\mathbb Z/p$ itself. Taking the $p$-th power answers it, and for eighth roots of unity this power depends only on $p$ modulo $8$.
+
+  *The argument*
+
+  Let $K$ be a field that contains $\mathbb Z/p$ and an element $\zeta$ with $\zeta^4=-1$. It exists by [[ring.splitting.one]], applied to $X^4+1$. Then $\zeta\ne0$ and $\zeta^8=1$. Put $y=\zeta+\zeta^{-1}$.
+
+  *Step 1.* We have $y^2=2$. Expanding gives $y^2=\zeta^2+2+\zeta^{-2}$. From $\zeta^4=-1$ we get $\zeta^2=-\zeta^{-2}$, so the outer terms cancel.
+
+  *Step 2.* An element $x$ of $K$ lies in $\mathbb Z/p$ exactly if $x^p=x$. The $p$ elements of $\mathbb Z/p$ satisfy this equation [[grp.cosets.fermat-euler]]. The polynomial $X^p-X$ has degree $p$, so it has no other roots in the field $K$ [[ring.poly.too-many]].
+
+  *Step 3.* If $p\equiv\pm1\pmod8$, then $y^p=y$, and if $p\equiv\pm3\pmod8$, then $y^p=-y$. The field $K$ has characteristic $p$, so $y^p=\zeta^p+\zeta^{-p}$ by [[ring.characteristic.additive-power]]. Since $\zeta^8=1$, only $p$ modulo $8$ matters, and exchanging $p$ and $-p$ changes nothing. For $p\equiv\pm1$ the sum is $\zeta+\zeta^{-1}=y$. For $p\equiv\pm3$ it is $\zeta^3+\zeta^{-3}$. Here $\zeta^3=\zeta^4\zeta^{-1}=-\zeta^{-1}$ and $\zeta^{-3}=\zeta^{-4}\zeta=-\zeta$, so the sum is $-y$.
+
+  *Step 4.* The number $2$ is a square modulo $p$ exactly if $p\equiv\pm1\pmod8$. The roots of $X^2-2$ in $K$ are $y$ and $-y$. So $2$ is a square in $\mathbb Z/p$ exactly if $y$ lies in $\mathbb Z/p$, which means $y^p=y$ by the second step. In the third step the value $-y$ is different from $y$, since $2y\ne0$: the prime $p$ is odd, and $y^2=2\ne0$. $\blacksquare$
+
+  *Remarks*
+
+  The field $K$ is a tool only. No property of it is used except its characteristic and the element $\zeta$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.two
+requires:
+- atom: ring.splitting.one
+  capability: apply
+  reason: Find a root of $X^4+1$ in an extension of $\mathbb Z/p$.
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: Take the $p$-th power of a sum term by term.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Know that $x^p=x$ for the $p$ classes modulo $p$.
+- atom: ring.poly.too-many
+  capability: apply
+  reason: Know that $X^p-X$ has no further roots in the extension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $y^2=2$.
+  title: A square root of two
+- id: s2
+  output: An element $x$ of $K$ lies in $\mathbb Z/p$ exactly if $x^p=x$.
+  title: A test for lying in the small field
+- id: s3
+  output: If $p\equiv\pm1\pmod8$, then $y^p=y$, and if $p\equiv\pm3\pmod8$, then $y^p=-y$.
+  title: The p-th power
+  after:
+  - s1
+- id: s4
+  output: The number $2$ is a square modulo $p$ exactly if $p\equiv\pm1\pmod8$.
+  title: Conclude
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $p$ is prime.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $p$ is odd.
+  used_in:
+  - s3
+  - s4

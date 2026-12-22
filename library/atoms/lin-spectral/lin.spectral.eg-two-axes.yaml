@@ -1,0 +1,38 @@
+id: lin.spectral.eg-two-axes
+kind: example
+cluster: lin-spectral
+status: draft
+title: A symmetric matrix with two axes
+gist: One small matrix shows the axes, the extreme values of the quadratic form and the positive square root.
+body: |-
+  Let $A=\begin{pmatrix}5&4\\4&5\end{pmatrix}$ on $\mathbb R^2$.
+
+  *The axes*
+
+  $A(1,1)=(9,9)$ and $A(1,-1)=(1,-1)$. So the unit vectors $\frac1{\sqrt2}(1,1)$ and $\frac1{\sqrt2}(1,-1)$ form an orthonormal basis of eigenvectors, with the eigenvalues $9$ and $1$.
+
+  *The quadratic form*
+
+  For $v=(x,y)$, $\langle Av,v\rangle=5x^2+8xy+5y^2=\frac92(x+y)^2+\frac12(x-y)^2$. On the unit circle its values lie between $1$ and $9$, and both are reached on the axes.
+
+  *The square root*
+
+  The positive root multiplies the axes by $3$ and $1$. It is $\begin{pmatrix}2&1\\1&2\end{pmatrix}$, whose square is $A$. The matrix $\begin{pmatrix}1&2\\2&1\end{pmatrix}$ has the same square. Its eigenvalues are $3$ and $-1$, so it is not positive.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.real-spectral
+  capability: read
+  reason: Know what to look for.
+- atom: lin.spectral.square-root
+  capability: read
+  reason: Know what the positive root is.
+parts:
+- id: the-axes
+  title: The axes
+- id: the-quadratic-form
+  title: The quadratic form
+- id: the-square-root
+  title: The square root

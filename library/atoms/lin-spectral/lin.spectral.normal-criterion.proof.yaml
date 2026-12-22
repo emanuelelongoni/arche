@@ -1,0 +1,46 @@
+id: lin.spectral.normal-criterion.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: A self-adjoint operator with no quadratic form
+gist: The difference of the two products is self-adjoint, and such an operator is zero if its quadratic form is.
+body: |-
+  *The idea*
+
+  The squares of the two lengths are $\langle T^*Tv,v\rangle$ and $\langle TT^*v,v\rangle$. So equal lengths say that the quadratic form of $T^*T-TT^*$ is zero.
+
+  *The argument*
+
+  *Step 1.* If $S$ is self-adjoint and $\langle Sv,v\rangle=0$ for all $v$, then $S=0$. For all $v$ and $w$,
+  $$0=\langle S(v+w),v+w\rangle=\langle Sv,w\rangle+\langle Sw,v\rangle=\langle Sv,w\rangle+\overline{\langle Sv,w\rangle}.$$
+  For the last equality, $\langle Sw,v\rangle=\langle w,Sv\rangle$. With $w=Sv$ this reads $2\|Sv\|^2=0$.
+
+  *Step 2.* The operator $T$ is normal if and only if $\|Tv\|=\|T^*v\|$ for all $v$. If $T$ is normal, the lengths are equal [[lin.channels.equal-norms]]. Conversely let $S=T^*T-TT^*$. It is self-adjoint, and $\langle Sv,v\rangle=\langle Tv,Tv\rangle-\langle T^*v,T^*v\rangle=0$ for all $v$. By the first step $S=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.normal-criterion
+requires:
+- atom: lin.channels.equal-norms
+  capability: apply
+  reason: Know one direction.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $S$ is self-adjoint and $\langle Sv,v\rangle=0$ for all $v$, then $S=0$.
+  title: Self-adjoint operators are seen by their quadratic form
+- id: s2
+  output: The operator $T$ is normal if and only if $\|Tv\|=\|T^*v\|$ for all $v$.
+  title: The criterion
+  after:
+  - s1
+hypotheses:
+- hypothesis: $S=T^*T-TT^*$ is self-adjoint.
+  used_in:
+  - s1
+  - s2

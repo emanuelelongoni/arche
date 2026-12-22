@@ -1,0 +1,48 @@
+id: nt.reciprocity.false-root-modulo-every-prime.witness
+kind: witness
+cluster: nt-reciprocity
+status: draft
+title: Minus one, two and minus two
+gist: Of three numbers, one of which is the product of the other two, at least one is a square modulo each prime.
+body: |-
+  *The argument*
+
+  Take $f=(X^2+1)(X^2-2)(X^2+2)$, a polynomial of degree $6$ with integer coefficients.
+
+  *Step 1.* The polynomial $f$ has no rational root. A rational root $x$ would satisfy $x^2=-1$, $x^2=2$ or $x^2=-2$. A square is not negative, and $\sqrt2$ is irrational.
+
+  *Step 2.* Modulo $2$ the number $1$ is a root. The first factor has the value $1+1=2$ there.
+
+  *Step 3.* Modulo every odd prime $p$ the polynomial $f$ has a root. If $-1$ or $2$ is a square modulo $p$, then the first or the second factor has a root. If neither is a square, then both are nonresidues, since $p$ divides neither of them. So their product $-2$ is a residue [[nt.reciprocity.half]], and the third factor has a root. $\blacksquare$
+
+  *Remarks*
+
+  No single factor has a root modulo every prime. By [[nt.reciprocity.local-global-square]] each of the numbers $-1$, $2$ and $-2$ fails to be a square modulo some prime. The three factors help each other out.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.reciprocity.false-root-modulo-every-prime
+requires:
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Know that the product of two nonresidues is a residue.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The polynomial $f$ has no rational root.
+  title: No rational root
+- id: s2
+  output: Modulo $2$ the number $1$ is a root.
+  title: A root modulo two
+- id: s3
+  output: Modulo every odd prime $p$ the polynomial $f$ has a root.
+  title: A root modulo every odd prime
+hypotheses:
+- hypothesis: $f$ has degree at least $1$ and integer coefficients.
+  used_in:
+  - s1

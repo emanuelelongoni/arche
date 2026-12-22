@@ -1,0 +1,79 @@
+id: nt.reciprocity.reciprocity.proof-lattice-points
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: Lattice points on two sides of a diagonal
+gist: Each symbol counts the lattice points on one side of a line, and together they count a rectangle.
+body: |-
+  *The idea*
+
+  Gauss's lemma expresses a symbol by the parity of a number. This parity can also be computed from the whole parts of the fractions $\frac{kq}p$. A whole part counts the lattice points in one column under a line. The same line, seen from the other axis, gives the other symbol. So the product of the symbols has the parity of the number of all points in a rectangle.
+
+  *The argument*
+
+  Put $h=\frac{p-1}2$ and $l=\frac{q-1}2$.
+
+  *Step 1.* We have $\bigl(\frac qp\bigr)=(-1)^S$ with $S=\sum_{k=1}^h\bigl\lfloor\frac{kq}p\bigr\rfloor$. Let $\varepsilon_kr_k$ be the least absolute residue of $kq$ modulo $p$, with $\varepsilon_k=\pm1$ and $1\le r_k\le h$. The numbers $r_1,\ldots,r_h$ are different, because $r_k=r_j$ would mean that $p$ divides $k-j$ or $k+j$. So they are $1,\ldots,h$ in some order. The remainder of $kq$ is $r_k$ if $\varepsilon_k=1$, and $p-r_k$ if $\varepsilon_k=-1$. Now read the equation
+  $$kq=p\Bigl\lfloor\frac{kq}p\Bigr\rfloor+(\text{remainder of }kq)$$
+  modulo $2$, where $p$ and $q$ are $1$ and signs do not matter. It says that $k\equiv\bigl\lfloor\frac{kq}p\bigr\rfloor+r_k$ if $\varepsilon_k=1$, and that $k\equiv\bigl\lfloor\frac{kq}p\bigr\rfloor+1+r_k$ if $\varepsilon_k=-1$. Add this up over $k$. The numbers $k$ and the numbers $r_k$ have the same sum, so $0\equiv S+\mu\pmod2$, where $\mu$ is the number of $k$ with $\varepsilon_k=-1$. By [[nt.reciprocity.gauss-lemma]] the symbol is $(-1)^\mu=(-1)^S$.
+
+  *Step 2.* The number $S$ counts the pairs $(x,y)$ of integers with $1\le x\le h$, $1\le y\le l$ and $py<qx$. For given $x$ the positive integers $y$ with $py<qx$ are those with $y\le\frac{qx}p$. This fraction is not an integer, because $p$ divides neither $q$ nor $x$. So there are $\bigl\lfloor\frac{qx}p\bigr\rfloor$ of them. They are all at most $l$, since $\frac{qx}p\le\frac{qh}p<\frac q2$, and the largest integer below $\frac q2$ is $l$.
+
+  *Step 3.* If $T=\sum_{j=1}^l\bigl\lfloor\frac{jp}q\bigr\rfloor$, then $S+T=hl$. By the second step with $p$ and $q$ exchanged, $T$ counts the pairs in the same rectangle with $qx<py$. No pair has $qx=py$, because $p$ would divide $x$, and $1\le x<p$. So each of the $hl$ pairs is counted exactly once.
+
+  *Step 4.* The product of the two symbols is $(-1)^{hl}$. By the first step, used for both symbols, the product is $(-1)^{S+T}$, and $S+T=hl$. $\blacksquare$
+
+  *Remarks*
+
+  The first step holds for every odd integer $a$ that is not divisible by $p$, in place of $q$. For an even integer such as $a=2$ the reduction modulo $2$ gives something else.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.reciprocity
+requires:
+- atom: nt.reciprocity.gauss-lemma
+  capability: apply
+  reason: Replace each symbol by the parity of a count.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\bigl(\frac qp\bigr)=(-1)^S$ with $S=\sum_{k=1}^h\bigl\lfloor\frac{kq}p\bigr\rfloor$.
+  title: A sum of whole parts
+- id: s2
+  output: The number $S$ counts the pairs $(x,y)$ of integers with $1\le x\le h$, $1\le y\le l$ and $py<qx$.
+  title: The sum counts points under a line
+- id: s3
+  output: If $T=\sum_{j=1}^l\bigl\lfloor\frac{jp}q\bigr\rfloor$, then $S+T=hl$.
+  title: The two sides fill the rectangle
+  after:
+  - s2
+- id: s4
+  output: The product of the two symbols is $(-1)^{hl}$.
+  title: Multiply the symbols
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $p$ and $q$ are odd primes.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $p\ne q$.
+  used_in:
+  - s1
+  - s3
+techniques:
+- atom: tech.count-two-ways
+  citation: The points of a rectangle are counted all together and on each side of a line.
+  span:
+  - s2
+  - s3

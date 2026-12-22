@@ -1,0 +1,73 @@
+id: nt.reciprocity.two.proof-points-on-a-circle
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: Points of a circle in groups of eight
+gist: The points of the circle modulo p come in groups of eight, except for four on the axes and perhaps four on
+  the diagonals.
+body: |-
+  *The idea*
+
+  Look at the solutions of $x^2+y^2=1$ modulo $p$. Changing signs and exchanging the coordinates turns a solution into seven others, unless it lies on an axis or on a diagonal. The points on a diagonal satisfy $2x^2=1$, and they exist only if $2$ is a square. So the number of all points, taken modulo $8$, knows whether $2$ is a square.
+
+  *The argument*
+
+  Work in the field $F=\mathbb Z/p$, and let $N$ be the number of pairs $(x,y)$ in $F^2$ with $x^2+y^2=1$.
+
+  *Step 1.* We have $N\equiv8\pmod8$ if $2$ is a square modulo $p$, and $N\equiv4\pmod8$ if it is not. Sort the solutions into three kinds.
+
+  - *On an axis.* If $x=0$ or $y=0$, the solution is one of the four points $(\pm1,0)$ and $(0,\pm1)$.
+  - *On a diagonal.* If $y=\pm x$, then $2x^2=1$. This has a solution exactly if $2$ is a square, since it says $2=(1/x)^2$. Then there are two values $\pm x$, both nonzero, and four points $(\pm x,\pm x)$ with independent signs.
+  - *All others.* Here $x$ and $y$ are nonzero and $x\ne\pm y$. The eight pairs $(\pm x,\pm y)$ and $(\pm y,\pm x)$ are solutions of the same kind, and they are different. Each of them leads to the same eight pairs. So the number of these solutions is divisible by $8$.
+
+  *Step 2.* We have $N=p-1$ if $p\equiv1\pmod4$, and $N=p+1$ if $p\equiv3\pmod4$. By [[nt.reciprocity.circle-count]] the number is $p-\bigl(\frac{-1}p\bigr)$, and the symbol is known from [[nt.reciprocity.minus-one]].
+
+  *Step 3.* The number $2$ is a square modulo $p$ exactly if $p\equiv\pm1\pmod8$. By the first step $2$ is a square exactly if $8$ divides $N$. For $p\equiv1\pmod4$ this says that $8$ divides $p-1$. For $p\equiv3\pmod4$ it says that $8$ divides $p+1$. A prime with $p\equiv1\pmod8$ is $1$ modulo $4$, and one with $p\equiv-1\pmod8$ is $3$ modulo $4$. So the two cases together are the claim. $\blacksquare$
+
+  *Remarks*
+
+  For $p=7$ there are eight solutions: four on the axes, and $(\pm2,\pm2)$ on the diagonals, since $4+4=8\equiv1$. For $p=5$ only the four points on the axes remain.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.two
+requires:
+- atom: nt.reciprocity.circle-count
+  capability: apply
+  reason: Know the number of points of the circle.
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Evaluate the sign in this number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $N\equiv8\pmod8$ if $2$ is a square modulo $p$, and $N\equiv4\pmod8$ if it is not.
+  title: Count by symmetry
+- id: s2
+  output: We have $N=p-1$ if $p\equiv1\pmod4$, and $N=p+1$ if $p\equiv3\pmod4$.
+  title: Count by the formula
+- id: s3
+  output: The number $2$ is a square modulo $p$ exactly if $p\equiv\pm1\pmod8$.
+  title: Compare
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $p$ is an odd prime.
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.count-two-ways
+  citation: The points are counted by symmetry and by a formula.
+  span:
+  - s1
+  - s3

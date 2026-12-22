@@ -1,0 +1,28 @@
+id: lin.spectral.false-product-positive.witness
+kind: witness
+cluster: lin-spectral
+status: draft
+title: A product that is not symmetric
+gist: Two positive matrices that do not commute have a product that is not self-adjoint.
+body: |-
+  On $\mathbb R^2$ let
+  $$S=\begin{pmatrix}2&1\\1&1\end{pmatrix},\qquad T=\begin{pmatrix}1&0\\0&0\end{pmatrix}.$$
+  Both are symmetric. For $v=(x,y)$ we have $\langle Sv,v\rangle=2x^2+2xy+y^2=x^2+(x+y)^2\ge0$ and $\langle Tv,v\rangle=x^2\ge0$. So both are positive. But
+  $$ST=\begin{pmatrix}2&0\\1&0\end{pmatrix}$$
+  is not symmetric.
+
+  *What is true*
+
+  $(ST)^*=TS$. So the product is self-adjoint exactly when $S$ and $T$ commute, and then it is positive, because it is diagonal with entries at least $0$ in a common basis of eigenvectors [[lin.spectral.commuting]].
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.spectral.false-product-positive
+requires:
+- atom: lin.spectral.positive
+  capability: apply
+  reason: Check that both matrices are positive.
+parts:
+- id: what-is-true
+  title: What is true

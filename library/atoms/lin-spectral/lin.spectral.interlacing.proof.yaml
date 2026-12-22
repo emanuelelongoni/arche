@@ -1,0 +1,46 @@
+id: lin.spectral.interlacing.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: Fewer subspaces to choose from
+gist: The smaller matrix has the same quadratic form on a hyperplane, so its maxima run over fewer subspaces.
+body: |-
+  *The idea*
+
+  If a coordinate of $x$ is $0$, the removed row and column do not contribute to $\langle Ax,x\rangle$. So $B$ has the quadratic form of $A$ on a hyperplane. The other half follows by changing the sign.
+
+  *The argument*
+
+  Let $H\subseteq K^n$ be the subspace of the vectors whose coordinate with the removed number is $0$. Leaving out this coordinate identifies $H$ with $K^{n-1}$, and $\langle Bx',x'\rangle=\langle Ax,x\rangle$ if $x\in H$ becomes $x'$. Lengths are kept too.
+
+  *Step 1.* We have $\mu_k\le\lambda_k$ for $1\le k\le n-1$. By [[lin.spectral.courant-fischer]] $\mu_k$ is a maximum over the subspaces of $H$ of dimension $k$, and $\lambda_k$ is the maximum of the same quantity over all subspaces of $K^n$ of dimension $k$.
+
+  *Step 2.* We have $\mu_k\ge\lambda_{k+1}$ for $1\le k\le n-1$. Apply the first step to $-A$ and $-B$. The $j$-th largest eigenvalue of $-A$ is $-\lambda_{n+1-j}$, and that of $-B$ is $-\mu_{n-j}$. So $-\mu_{n-j}\le-\lambda_{n+1-j}$ for $1\le j\le n-1$. Put $j=n-k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.interlacing
+requires:
+- atom: lin.spectral.courant-fischer
+  capability: apply
+  reason: Describe the eigenvalues of both matrices by maxima.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\mu_k\le\lambda_k$ for $1\le k\le n-1$.
+  title: The upper bounds
+- id: s2
+  output: We have $\mu_k\ge\lambda_{k+1}$ for $1\le k\le n-1$.
+  title: The lower bounds
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A$ is symmetric or Hermitian.
+  used_in:
+  - s1
+  - s2

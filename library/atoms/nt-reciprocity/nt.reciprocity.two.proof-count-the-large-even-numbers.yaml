@@ -1,0 +1,55 @@
+id: nt.reciprocity.two.proof-count-the-large-even-numbers
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: Counting even numbers in the upper half
+gist: Doubling the first half of the numbers gives the even numbers, and one counts how many are large.
+body: |-
+  *The idea*
+
+  For $a=2$ the count in Gauss's lemma can be carried out. The numbers $2k$ with $k\le\frac{p-1}2$ are smaller than $p$, so they are their own remainders. One has to count the even numbers between $\frac p2$ and $p$.
+
+  *The argument*
+
+  Put $h=\frac{p-1}2$.
+
+  *Step 1.* The symbol $\bigl(\frac2p\bigr)$ is $(-1)^\mu$ with $\mu=h-\lfloor h/2\rfloor$. For $1\le k\le h$ the number $2k$ lies between $2$ and $p-1$. Its least absolute residue is negative exactly if $2k>h$. So the $k$ that are not counted by $\mu$ are those with $1\le k\le\frac h2$, and there are $\lfloor h/2\rfloor$ of them. Now apply [[nt.reciprocity.gauss-lemma]].
+
+  *Step 2.* The number $\mu$ is even exactly if $p\equiv\pm1\pmod8$. Write $p=8m+r$ with $r\in\{1,3,5,7\}$ and $m\ge0$. The values are
+
+  | $p$ | $h$ | $\lfloor h/2\rfloor$ | $\mu$ |
+  |---|---|---|---|
+  | $8m+1$ | $4m$ | $2m$ | $2m$ |
+  | $8m+3$ | $4m+1$ | $2m$ | $2m+1$ |
+  | $8m+5$ | $4m+2$ | $2m+1$ | $2m+1$ |
+  | $8m+7$ | $4m+3$ | $2m+1$ | $2m+2$ |
+
+  So $\mu$ is even in the first and the last case and odd in the other two. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.two
+requires:
+- atom: nt.reciprocity.gauss-lemma
+  capability: apply
+  reason: Express the symbol by a number of multiples of $2$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The symbol $\bigl(\frac2p\bigr)$ is $(-1)^\mu$ with $\mu=h-\lfloor h/2\rfloor$.
+  title: The number of large multiples
+- id: s2
+  output: The number $\mu$ is even exactly if $p\equiv\pm1\pmod8$.
+  title: Four cases
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is an odd prime.
+  used_in:
+  - s1
+  - s2

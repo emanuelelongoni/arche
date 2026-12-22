@@ -1,0 +1,65 @@
+id: nt.reciprocity.circle-count.proof
+kind: proof
+cluster: nt-reciprocity
+status: draft
+title: All nonzero values are taken equally often
+gist: Multiplying by a fixed pair carries the solutions for one value to those for another, so one count settles
+  all.
+body: |-
+  *The idea*
+
+  There are $p^2$ pairs $(x,y)$, and each has one value $x^2+y^2$. The value $0$ can be counted directly. If the other $p-1$ values are taken equally often, division gives the answer. They are, because the identity for a product of two sums of two squares moves the solutions around.
+
+  *The argument*
+
+  Work in the field $F=\mathbb Z/p$.
+
+  *Step 1.* We have $N(0)=p+(p-1)\varepsilon$. For $y=0$ the equation $x^2=-y^2$ has the one solution $x=0$. For each of the $p-1$ nonzero $y$ it says $(x/y)^2=-1$. This has two solutions if $\varepsilon=1$ and none if $\varepsilon=-1$ [[nt.reciprocity.half]], so $1+\varepsilon$ in both cases. The total is $1+(p-1)(1+\varepsilon)=p+(p-1)\varepsilon$.
+
+  *Step 2.* We have $N(d)=N(1)$ for every $d\ne0$. By [[x.nt.modular.two-squares-mod-p.solution]] there are $a,b\in F$ with $a^2+b^2=d$. Consider the map
+  $$(x,y)\longmapsto(ax-by,\ bx+ay).$$
+  Expanding shows $(ax-by)^2+(bx+ay)^2=(a^2+b^2)(x^2+y^2)$, so the value is multiplied by $d$. The map is linear with determinant $a^2+b^2=d\ne0$, so it is a bijection of $F^2$. It carries the solutions for the value $1$ onto the solutions for the value $d$.
+
+  *Step 3.* We have $N(c)=p-\varepsilon$ for every $c\ne0$. All $p^2$ pairs together give $N(0)+(p-1)N(c)=p^2$, by the second step. With the first step,
+  $$(p-1)N(c)=p^2-p-(p-1)\varepsilon=(p-1)(p-\varepsilon).\qquad\blacksquare$$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.reciprocity.circle-count
+requires:
+- atom: x.nt.modular.two-squares-mod-p.solution
+  capability: apply
+  reason: Write a given nonzero class as a sum of two squares.
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Know that a nonzero square has exactly two roots.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $N(0)=p+(p-1)\varepsilon$.
+  title: The value zero
+- id: s2
+  output: We have $N(d)=N(1)$ for every $d\ne0$.
+  title: The nonzero values
+- id: s3
+  output: We have $N(c)=p-\varepsilon$ for every $c\ne0$.
+  title: Count all pairs
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $p$ is an odd prime.
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.count-by-fibres
+  citation: The $p^2$ pairs are sorted by the value of $x^2+y^2$.
+  span:
+  - s3

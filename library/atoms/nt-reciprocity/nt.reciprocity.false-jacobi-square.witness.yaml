@@ -1,0 +1,43 @@
+id: nt.reciprocity.false-jacobi-square.witness
+kind: witness
+cluster: nt-reciprocity
+status: draft
+title: Two modulo fifteen
+gist: Two is a nonsquare modulo three and modulo five, and the two signs cancel.
+body: |-
+  *The argument*
+
+  Take $n=15$ and $a=2$. The number $15$ is odd and positive, and $2$ is coprime to it.
+
+  *Step 1.* We have $\bigl(\frac2{15}\bigr)=1$. Modulo $3$ the only nonzero square is $1$, and modulo $5$ the nonzero squares are $1$ and $4$. So $2$ is a nonresidue for both primes, and the symbol is $(-1)(-1)=1$.
+
+  *Step 2.* The number $2$ is not a square modulo $15$. If $x^2\equiv2\pmod{15}$, then also $x^2\equiv2\pmod3$, and this has no solution. $\blacksquare$
+
+  *Remarks*
+
+  For $a$ coprime to an odd $n$, being a square modulo $n$ requires that $a$ is a square modulo every prime factor of $n$. The Jacobi symbol records only whether the number of failures is even, with repeated factors counted repeatedly. So $\bigl(\frac an\bigr)=-1$ does prove that $a$ is not a square modulo $n$. In the other direction, the symbol is $1$ for every $a$ coprime to $n$ if $n$ is itself a square. For $n=9$ and $a=2$ the symbol is $(-1)^2=1$, and $2$ is not a square modulo $9$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.reciprocity.false-jacobi-square
+requires:
+- atom: nt.reciprocity.jacobi-symbol
+  capability: apply
+  reason: Compute the symbol from the prime factors of $15$.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\bigl(\frac2{15}\bigr)=1$.
+  title: The symbol is one
+- id: s2
+  output: The number $2$ is not a square modulo $15$.
+  title: Two is not a square
+hypotheses:
+- hypothesis: $n$ is odd and positive, and $a$ is coprime to $n$.
+  used_in:
+  - s1

@@ -1,0 +1,21 @@
+id: nt.reciprocity.least-nonresidue
+kind: statement
+cluster: nt-reciprocity
+status: draft
+title: The least nonresidue is small
+gist: Among the first numbers up to about the square root of p there is always one that is not a square modulo p.
+body: |-
+  Let $p$ be an odd prime, and let $n$ be the least positive integer that is a nonresidue modulo $p$. Then
+  $$n<1+\sqrt p.$$
+
+  A nonresidue exists, since half of the nonzero classes are nonresidues [[nt.reciprocity.half]], and so $2\le n\le p-1$.
+
+  For $p=23$ the residues include $1,2,3,4$, since $5^2\equiv2$ and $7^2\equiv3$. The least nonresidue is $5$, and $1+\sqrt{23}$ is about $5.8$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: Know what a nonresidue is.

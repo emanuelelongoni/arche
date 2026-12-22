@@ -1,0 +1,21 @@
+id: nt.reciprocity.two
+kind: statement
+cluster: nt-reciprocity
+status: draft
+title: When two is a square
+gist: The remainder of the prime on division by eight decides whether two has a square root.
+body: |-
+  Let $p$ be an odd prime. Then $2$ is a square modulo $p$ if and only if $p\equiv1$ or $p\equiv-1\pmod8$. In symbols,
+  $$\Bigl(\frac2p\Bigr)=(-1)^{(p^2-1)/8}.$$
+
+  The two forms agree: for $p=8m\pm1$ the number $\frac{p^2-1}8=8m^2\pm2m$ is even, and for $p=8m\pm3$ it is $8m^2\pm6m+1$, which is odd.
+
+  For example $3^2=7+2$ and $6^2=2\cdot17+2$. Modulo $3$ and modulo $5$ the nonzero squares are $1$ and $1,4$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.reciprocity.symbol
+  capability: read
+  reason: Know the symbol $\bigl(\frac2p\bigr)$.

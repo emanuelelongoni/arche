@@ -1,0 +1,63 @@
+id: lin.spectral.normal-commuting.proof
+kind: proof
+cluster: lin-spectral
+status: draft
+title: The adjoint is a polynomial in the operator
+gist: Interpolation writes the adjoint as a polynomial, and then real and imaginary parts all commute.
+body: |-
+  *The idea*
+
+  In an orthonormal basis of eigenvectors, $T$ is diagonal with entries $\lambda_i$ and $T^*$ is diagonal with entries $\overline{\lambda_i}$. A polynomial that sends each $\lambda_i$ to $\overline{\lambda_i}$ turns $T$ into $T^*$.
+
+  *The argument*
+
+  *Step 1.* For every normal $T$ there is a polynomial $p\in\mathbb C[t]$ with $T^*=p(T)$. By [[lin.channels.spectral]] there is an orthonormal basis with $Te_i=\lambda_ie_i$. The matrix of $T^*$ is the conjugate transpose, so $T^*e_i=\overline{\lambda_i}e_i$. Choose $p$ with $p(\lambda)=\overline\lambda$ for each of the finitely many eigenvalues $\lambda$. Then $p(T)e_i=\overline{\lambda_i}e_i$ for every $i$.
+
+  *Step 2.* We have $ST^*=T^*S$ for all $S,T\in\mathcal F$. The operator $S$ commutes with $T$, and so with every polynomial in $T$. Applying the first step to $S$ as well, $S^*$ and $T^*$ commute.
+
+  *Step 3.* There is an orthonormal basis of common eigenvectors. For $T\in\mathcal F$ let $T_1=\frac12(T+T^*)$ and $T_2=\frac1{2i}(T-T^*)$. Both are self-adjoint, and $T=T_1+iT_2$. By the second step all these operators, for all $T\in\mathcal F$, commute. By [[lin.spectral.commuting]] they have a common orthonormal basis of eigenvectors, and each vector of it is an eigenvector of every $T_1+iT_2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.spectral.normal-commuting
+requires:
+- atom: lin.channels.spectral
+  capability: apply
+  reason: Diagonalise one normal operator.
+- atom: lin.spectral.commuting
+  capability: apply
+  reason: Find a common basis for commuting self-adjoint operators.
+- atom: lin.spectral.adjoint
+  capability: apply
+  reason: Read the adjoint from an orthonormal basis.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every normal $T$ there is a polynomial $p\in\mathbb C[t]$ with $T^*=p(T)$.
+  title: The adjoint as a polynomial
+- id: s2
+  output: We have $ST^*=T^*S$ for all $S,T\in\mathcal F$.
+  title: Adjoints commute with the other operators
+  after:
+  - s1
+- id: s3
+  output: There is an orthonormal basis of common eigenvectors.
+  title: Real and imaginary parts
+  after:
+  - s2
+hypotheses:
+- hypothesis: The operators are normal.
+  used_in:
+  - s1
+- hypothesis: The operators commute.
+  used_in:
+  - s2
+- hypothesis: The field is $\mathbb C$.
+  used_in:
+  - s1
+  - s3

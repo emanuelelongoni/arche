@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* In a domain each nonzero $a$ cancels. Given $ab=ac$ we get
   $$a(b-c)=ab-ac=0.$$
-  As $a\ne0$, the domain law forces $b-c=0$, so $b=c$.
+  As $a\ne0$, the domain law in [[ring.forced.domain]] forces $b-c=0$, so $b=c$.
 
   *Step 2.* Cancellation forces the domain law. If $ab=0$ and $a\ne0$, then $ab=a0$ gives $b=0$. Thus no nonzero element is a zero divisor. Together with commutativity and $1\ne0$ this gives an integral domain by [[ring.forced.domain]]. $\blacksquare$
 
@@ -27,18 +27,19 @@ source:
   last: 7
 references: []
 requires:
-- atom: ring.divisors.left
-  capability: apply
-  reason: Apply the subtraction test to a fixed nonzero multiplier.
-- atom: ring.divisors.repair
-  capability: apply
-  reason: Identify the nonzero convention when comparing with cancellation.
 - atom: ring.forced.domain
   capability: apply
-  reason: Close the reverse implication with both standing assumptions.
-- atom: ring.divisors.right
-  capability: apply
-  reason: Identify right cancellation using commutativity.
+  reason: Use the nonzero product law on the difference and recover it from cancellation in a nonzero commutative ring.
+relations:
+- target: ring.divisors.left
+  relation: illuminates
+  reason: The left multiplication test examines the fibre over zero for one multiplier, while the domain criterion ranges over every nonzero multiplier.
+- target: ring.divisors.repair
+  relation: illuminates
+  reason: The two conventions for zero divisors give the same cancellation test on the nonzero multipliers used here.
+- target: ring.divisors.right
+  relation: illuminates
+  reason: Commutativity identifies the right multiplication test with the left cancellation law in this criterion.
 parts:
 - id: idea
   title: The idea

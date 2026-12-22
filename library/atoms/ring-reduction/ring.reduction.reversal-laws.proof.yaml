@@ -15,7 +15,7 @@ body: |-
   $$a_ib_jX^{n+m-(i+j)}=(a_iX^{n-i})(b_jX^{m-j}).$$
   Pairs giving the same sum $i+j$ all move to the same exponent $n+m-(i+j)$. Thus collecting coefficients before or after reversal gives identical sums, proving the product formula.
 
-  *Step 2.* For $f\ne0$, the new constant is nonzero. The degree stays fixed exactly when the old constant is nonzero. Indeed the new constant is the old leading coefficient $a_n\ne0$, regardless of $a_0$. The coefficient of $X^n$ is now $a_0$ and there are no higher powers, so the degree falls precisely if $a_0=0$.
+  *Step 2.* For $f\ne0$, the new constant is nonzero. The degree stays fixed exactly when the old constant is nonzero. Indeed the new constant is the old leading coefficient $a_n\ne0$ [[ring.poly.degree]], regardless of $a_0$. The coefficient of $X^n$ is now $a_0$ and there are no higher powers, so the degree falls precisely if $a_0=0$.
 
   *Step 3.* For nonzero $f$, $(f_R)_R=f$ exactly when $a_0\ne0$. With the full degree retained, the second exponent is $n-(n-i)=i$. If $a_0=0$, the second reversal starts with the nonzero leading coefficient of $f_R$ and cannot give back a polynomial with zero constant term. $\blacksquare$
 source:
@@ -23,6 +23,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Locate the constant coefficient of the reversed polynomial.
 - atom: ring.content.polynomials
   capability: apply
   reason: Use the full sum of degrees to reverse each exponent in the product.
@@ -64,6 +67,3 @@ lean:
   scope: Includes zero factors. Uses reflect_mul at the sum of degrees, the trailing degree formula and reflect_reflect
     at the retained degree.
 proves: ring.reduction.reversal-laws
-annotations:
-  quoted:
-  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

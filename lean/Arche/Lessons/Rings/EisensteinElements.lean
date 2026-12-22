@@ -1,4 +1,5 @@
 import Arche.Lessons.Rings.Eisenstein
+import Arche.Lessons.Rings.GaussTransfer
 
 namespace Arche.EisensteinElements
 open Polynomial Arche.EisensteinDivisibility
@@ -13,26 +14,12 @@ theorem monomialProduct (g h : R[X]) (c : R) (n : ℕ) (hc : c ≠ 0)
 def NoSplit (f : R[X]) : Prop :=
   ¬ ∃ g h : R[X], g.degree < f.natDegree ∧ h.degree < f.natDegree ∧ f = g * h
 
-omit [IsDomain R] in
-theorem positive {f g : R[X]} (prim : f.IsPrimitive)
-    (d : g ∣ f) (nu : ¬ IsUnit g) : 0 < g.natDegree := by
-  by_contra! h
-  rw [eq_C_of_natDegree_le_zero h] at d nu
-  exact nu (isUnit_C.mpr (prim _ d))
-
 theorem primitiveIrr {f : R[X]} (hd : 0 < f.natDegree) (prim : f.IsPrimitive)
     (ns : NoSplit f) : Irreducible f := by
-  refine ⟨not_isUnit_of_natDegree_pos f hd, ?_⟩
-  intro g h e
-  by_contra! bad
-  have a := positive prim (show g ∣ f from ⟨h,e⟩) bad.1
-  have b := positive prim (show h ∣ f from ⟨g,e.trans (mul_comm _ _)⟩) bad.2
-  have ne := prim.ne_zero
-  rw [e] at ne
-  obtain ⟨gn,hn⟩ := mul_ne_zero_iff.mp ne
-  have sum : f.natDegree = g.natDegree + h.natDegree := by rw [e,natDegree_mul gn hn]
-  exact ns ⟨g,h,(natDegree_lt_iff_degree_lt gn).mp (by omega),
-    (natDegree_lt_iff_degree_lt hn).mp (by omega),e⟩
+  refine (Arche.GaussTransfer.baseIff hd).mpr ⟨prim,?_⟩
+  rintro ⟨g,h,e,dg,dh⟩
+  exact ns ⟨g,h,degree_le_natDegree.trans_lt (WithBot.coe_lt_coe.mpr dg),
+    degree_le_natDegree.trans_lt (WithBot.coe_lt_coe.mpr dh),e⟩
 
 theorem element {p : R} {f : R[X]} (hp : Prime p) (hd : 0 < f.natDegree)
     (top : ¬ p ∣ f.leadingCoeff) (low : ∀ i, i < f.natDegree → p ∣ f.coeff i)

@@ -13,12 +13,15 @@ body: |-
 
   *Step 1.* For $f=X$ in $\mathbb Q[X]$ [[ring.forced.rationals]], $f_R=1$. The list $(0,1)$ reverses to $(1,0)$ by [[ring.reduction.reciprocal]].
 
-  *Step 2.* $(f_R)_R=1\ne X$. The degree is now zero, so the only entry $1$ stays in place. The result has degree zero whereas $X$ has degree $1$. $\blacksquare$
+  *Step 2.* $(f_R)_R=1\ne X$. The degree is now zero [[ring.poly.degree]], so the only entry $1$ stays in place. The result has degree zero whereas $X$ has degree $1$. $\blacksquare$
 source:
   path: library/evidence/reciprocal.md
   original: true
 references: []
 requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: See why the second reversal uses a shorter list.
 - atom: ring.reduction.reciprocal
   capability: read
   reason: Reverse the singleton list without padding it.
@@ -44,6 +47,3 @@ lean:
   declaration: Arche.Reciprocal.loss
   scope: Checks both reversals over the rationals and compares degrees.
 refutes: ring.reduction.false-involution
-annotations:
-  quoted:
-  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

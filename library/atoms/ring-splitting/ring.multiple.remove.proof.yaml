@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The same gcd can be used after extending coefficients. Write $f=Dq$. Since $f\ne0$, both factors are nonzero. We quote compatibility of the polynomial Euclidean algorithm with field embeddings. Indeed the divisions remain divisions with the same degree bounds, so their last nonzero remainder still gives a gcd. Any other gcd differs by a nonzero constant [[ring.content.units]], which changes no root. Differentiation also commutes with extension by [[ring.multiple.product]].
+  *Step 1.* The same gcd can be used after extending coefficients. Write $f=Dq$. Since $f\ne0$, both factors are nonzero. By [[ring.poly.field-independent]] the monic gcd maps to the monic gcd in any extension. Any other gcd differs by a nonzero constant [[ring.content.units]], which changes no root. Differentiation also commutes with extension by [[ring.multiple.product]].
 
   *Step 2.* At a root $a$ of multiplicity $m$ the derivative has multiplicity $m-1$, counting a nonroot as order zero. Write $f=(X-a)^m u$ with $u(a)\ne0$ as in [[ring.multiple.simple]]. The extension still has characteristic zero, because the inclusion is injective and preserves $1$. Repeated use of [[ring.multiple.product]] differentiates one of the $m$ equal factors at a time. Since all $m$ terms are equal,
   $$((X-a)^m)'=m(X-a)^{m-1}.$$
@@ -27,6 +27,9 @@ source:
   last: 35
 references: []
 requires:
+- atom: ring.poly.field-independent
+  capability: apply
+  reason: Preserve the common divisor calculation in a field containing the root.
 - atom: ring.content.units
   capability: apply
   reason: Account for changes of normalization by constant units.
@@ -85,7 +88,3 @@ hypotheses:
 - hypothesis: Characteristic zero
   used_in:
   - s2
-annotations:
-  quoted:
-  - Polynomial.gcd_map transports the Euclidean algorithm. The representative differs from the monic gcd
-    by a nonzero scalar.

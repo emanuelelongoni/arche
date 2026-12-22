@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* The value of $f'$ at $a$ is $u(a)$. The product rule and compatibility with extension [[ring.multiple.product]] give
   $$f'=u+(X-a)u',\qquad f'(a)=u(a).$$
-  Thus the derivative is nonzero there precisely for a simple root. $\blacksquare$
+  Here evaluation [[ring.poly.evaluation]] sends the factor $X-a$ to $0$, so the derivative is nonzero there precisely for a simple root. $\blacksquare$
 source:
   path: library/evidence/multiple-roots.md
   original: true
@@ -23,6 +23,9 @@ source:
   last: 46
 references: []
 requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Kill the term containing the vanishing factor when evaluating the product rule.
 - atom: geo.vanish.factor
   capability: apply
   reason: Remove a linear factor in the field containing the root.

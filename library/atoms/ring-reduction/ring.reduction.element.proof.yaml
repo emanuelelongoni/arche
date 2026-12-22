@@ -16,12 +16,15 @@ body: |-
 
   *Step 2.* There is no degreewise factorisation. The three ideal conditions are precisely the hypotheses of [[ring.reduction.eisenstein]], which excludes a product of two polynomials of degree less than $n$.
 
-  *Step 3.* If $f$ is primitive, it is irreducible. The ring $R[X]$ is a domain by [[ring.content.domain]]. Degrees add for nonzero factors by [[ring.content.polynomials]], so positive degree prevents $f$ from being a unit. If $f=gh$ and both degrees were positive, both would be less than $n$, contradicting the exclusion of a degreewise factorisation. One factor must therefore be constant, say $g=d$. Comparing $a_i=d h_i$ shows that $d$ divides every coefficient. Primitivity makes it a unit, which gives irreducibility by [[ring.content.criteria]]. $\blacksquare$
+  *Step 3.* If $f$ is primitive, it is irreducible. The ring $R[X]$ is a domain by [[ring.content.domain]]. Degrees add for nonzero factors by [[ring.content.polynomials]], so positive degree prevents $f$ from being a unit. The remaining obstruction would be a nonunit constant dividing every coefficient. Since $f$ is primitive, [[ring.content.primitive-degree]] now gives irreducibility in the sense of [[ring.content.criteria]]. $\blacksquare$
 source:
   path: library/evidence/eisenstein-elements.md
   original: true
 references: []
 requires:
+- atom: ring.content.primitive-degree
+  capability: apply
+  reason: Combine primitivity with the exclusion of two smaller degrees.
 - atom: ring.factors.prime-irreducible
   capability: apply
   reason: Pass from a nonzero prime to its principal prime ideal.
@@ -36,7 +39,7 @@ requires:
   reason: Work with irreducibility in a polynomial domain.
 - atom: ring.content.polynomials
   capability: apply
-  reason: Force a constant factor by adding the two degrees.
+  reason: Exclude a positive degree for a polynomial with an inverse.
 - atom: ring.content.criteria
   capability: apply
   reason: Translate a unit factor in every split into irreducibility.
@@ -79,6 +82,5 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/EisensteinElements.lean
   declaration: Arche.EisensteinElements.element
-  scope: Invokes the existing ideal proof for the principal prime, then proves the implication from common
-    coefficient divisors using C_dvd_iff_dvd_coeff and degree addition.
+  scope: Applies the ideal test to the principal prime, then GaussTransfer.baseIff to the primitive case.
 proves: ring.reduction.element

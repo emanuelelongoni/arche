@@ -13,11 +13,11 @@ body: |-
 
   *Step 1.* $pq=p_Rq_R$, and $p\mid p_R$ or $p\mid q_R$. By [[ring.reduction.reversal-laws]],
   $$pq=(pq)_R=p_Rq_R.$$
-  Since $p$ is irreducible and $K$ is a field, the quoted [[geo.vanish.prime-generator]] makes $(p)$ a prime ideal. Thus $p$ is prime by [[ring.factors.prime-irreducible]] and is nonzero by irreducibility. Now $p$, which divides the left side, divides at least one factor on the right by [[ring.content.criteria]].
+  Since $p$ is irreducible and $K$ is a field, [[geo.vanish.prime-generator]] makes $(p)$ a prime ideal. Thus $p$ is prime by [[ring.factors.prime-irreducible]] and is nonzero by irreducibility. Now $p$, which divides the left side, divides at least one factor on the right by [[ring.content.criteria]].
 
   *Step 2.* If $p\mid p_R$ then $p=a p_R$ for some nonzero $a\in K$. The product $pq$ is nonzero by [[ring.content.domain]]. Its constant equals its leading coefficient by symmetry, so $p(0)q(0)\ne0$. Thus $p_R$ is irreducible by [[ring.reduction.reverse-irreducible]]. In $p_R=pu$ the nonunit $p$ forces $u$ to be a unit. Since $K$ is a field, [[ring.content.units]] identifies $u$ as a nonzero constant, so take $a=u^{-1}$.
 
-  *Step 3.* $a=1$ or $a=-1$. Let $b,c$ be the constant and leading coefficients of $p$. Because $b\ne0$, reversal preserves degree and interchanges them by [[ring.reduction.reversal-laws]]. The equality $p=a p_R$ gives
+  *Step 3.* $a=1$ or $a=-1$. Let $b,c$ be the constant and leading coefficients of $p$ [[ring.poly.degree]]. Because $b\ne0$, reversal preserves degree and interchanges them by [[ring.reduction.reversal-laws]]. The equality $p=a p_R$ gives
   $$b=ac,\qquad c=ab,\qquad b=a^2b.$$
   Cancel $b$ in the field by [[ring.witt.field]]. Then $(a-1)(a+1)=0$, giving the two signs, which coincide in characteristic $2$.
 
@@ -35,6 +35,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Compare the endpoints before and after reversing the product.
 - atom: ring.reduction.reversal-laws
   capability: apply
   reason: Express the original product using reversed factors.
@@ -145,7 +148,3 @@ lean:
   scope: Both conditional matches, the divisor disjunction and the exhaustive alternative. Irreducible.prime
     locates the divisor, matching compares the endpoints and exchanged cancels the matched factor.
 proves: ring.reduction.direct-match
-annotations:
-  quoted:
-  - In a polynomial ring in one variable over a field every irreducible is prime.
-  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

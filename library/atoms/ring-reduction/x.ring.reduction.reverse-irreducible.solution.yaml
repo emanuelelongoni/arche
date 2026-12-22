@@ -13,12 +13,15 @@ body: |-
 
   *Step 1.* $K$ is an integral domain. The field is commutative with $1\ne0$ by [[ring.witt.field]]. If $ab=0$ with $a\ne0$ in the field $K$, multiplying by $a^{-1}$ gives $b=0$ by [[ring.witt.field]].
 
-  *Step 2.* $f$ and $f_R$ are irreducible together. Apply [[ring.reduction.reverse-irreducible]] using $f(0)\ne0$. This supplies the forward implication and its converse at once. The endpoint condition is essential. For example $X$ is irreducible over $\mathbb Q$ because the degrees in a factorisation sum to $1$ by [[ring.content.polynomials]], forcing a nonzero constant factor, a unit by [[ring.content.units]]. Yet $X$ reverses to the unit $1$ by [[ring.reduction.false-involution.witness]]. $\blacksquare$
+  *Step 2.* $f$ and $f_R$ are irreducible together. Apply [[ring.reduction.reverse-irreducible]] using $f(0)\ne0$. This supplies the forward implication and its converse at once. The endpoint condition is essential. For example $X$ is irreducible over $\mathbb Q$ because the degrees in a factorisation [[ring.poly.degree]] sum to $1$ by [[ring.content.polynomials]], forcing a nonzero constant factor, a unit by [[ring.content.units]]. Yet $X$ reverses to the unit $1$ by [[ring.reduction.false-involution.witness]]. $\blacksquare$
 source:
   path: library/evidence/reciprocal.md
   original: true
 references: []
 requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Read the possible factor degrees for a polynomial of degree one.
 - atom: ring.witt.field
   capability: apply
   reason: Rule out nonzero zero divisors in the coefficients.
@@ -60,6 +63,3 @@ lean:
   declaration: Arche.Reciprocal.irreducibility
   scope: One specialisation of irreducibility to a field. Lean obtains the domain laws from the field instance.
 solves: x.ring.reduction.reverse-irreducible
-annotations:
-  quoted:
-  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

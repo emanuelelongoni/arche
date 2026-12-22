@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The quadratic is irreducible. By [[fld.choices.no-square]], $t$ is not a square in $K=\mathbb F_2(t)$. Thus $X^2-t$ has no root in $K$. If it were a product of two nonunits, each would have positive degree by [[ring.content.units]], so degree addition [[ring.content.polynomials]] forces both degrees to equal $1$. A linear factor $uX+v$ has root $-v/u$ in $K$, impossible. This also explains why the lower-degree test [[fld.choices.generator]] and the nonunit test [[ring.content.criteria]] agree here.
+  *Step 1.* The quadratic is irreducible. By [[fld.choices.no-square]], $t$ is not a square in $K=\mathbb F_2(t)$. Thus $X^2-t$ has no root in $K$. If it were a product of two nonunits, each would have positive degree by [[ring.content.units]], so degree addition [[ring.content.polynomials]] forces both degrees to equal $1$. A linear factor $uX+v$ has root $-v/u$ in $K$, impossible. This illustrates [[ring.content.field-degree]], which explains why the lower-degree test [[fld.choices.generator]] and the nonunit test [[ring.content.criteria]] agree here.
 
   *Step 2.* The root is double. An algebraic closure supplies $b$ with $b^2=t$ as in [[fld.choices.fractions]]. Because the characteristic is $2$, [[ring.characteristic.prime-power]] gives
   $$X^2-t=X^2-b^2=(X-b)^2.$$
@@ -23,6 +23,9 @@ source:
   last: 15
 references: []
 requires:
+- atom: ring.content.field-degree
+  capability: apply
+  reason: Compare the two irreducibility tests for a quadratic over a field.
 - atom: fld.choices.no-square
   capability: apply
   reason: Exclude a square root in the rational function field.

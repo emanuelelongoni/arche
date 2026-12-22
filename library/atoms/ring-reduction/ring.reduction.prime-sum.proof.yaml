@@ -19,12 +19,15 @@ body: |-
 
   *Step 2.* $T$ is irreducible in $\mathbb Z[X]$. Since $p$ is prime it is at least $2$. The polynomial has positive degree $p-1$ with leading coefficient $1$. Every other coefficient is divisible by $p$ by [[ring.characteristic.middle]], but $p^2\nmid p$. The leading coefficient forces primitivity [[ring.content.gcd]], so [[ring.reduction.element]] applies.
 
-  *Step 3.* $S_p$ is irreducible in $\mathbb Z[X]$. View $S_p$ first as a polynomial in $U$ with coefficients in $\mathbb Z[X]$, using the constant inclusion [[ring.content.maps]]. By the quoted evaluation law, setting $U=X+1$ preserves addition and multiplication. The resulting substitution on $\mathbb Z[X]$ has inverse $X\mapsto X-1$. It preserves units and reflects them, since applying the inverse substitution to an inverse equation gives another inverse equation. A factorisation of $S_p$ into two nonunits would therefore give one of $T$, contradicting [[ring.content.criteria]]. Nor can $S_p$ be a unit, since its image is not. $\blacksquare$
+  *Step 3.* $S_p$ is irreducible in $\mathbb Z[X]$. View $S_p$ first as a polynomial in $U$ with coefficients in $\mathbb Z[X]$, using the constant inclusion [[ring.content.maps]]. By [[ring.poly.evaluation]], setting $U=X+1$ preserves addition and multiplication. The resulting substitution on $\mathbb Z[X]$ has inverse $X\mapsto X-1$. It preserves units and reflects them, since applying the inverse substitution to an inverse equation gives another inverse equation. A factorisation of $S_p$ into two nonunits would therefore give one of $T$, contradicting [[ring.content.criteria]]. Nor can $S_p$ be a unit, since its image is not. $\blacksquare$
 source:
   path: library/evidence/eisenstein-elements.md
   original: true
 references: []
 requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Substitute $X+1$ for the auxiliary variable while preserving the product.
 - atom: ring.content.maps
   capability: apply
   reason: Regard integer coefficients as constants before evaluating at the translated variable.
@@ -81,5 +84,4 @@ lean:
 proves: ring.reduction.prime-sum
 annotations:
   quoted:
-  - Evaluation at an element of a commutative ring preserves sums and products, as in ring.poly.evaluation from #463.
   - The binomial expansion of a positive integral power of X+1.

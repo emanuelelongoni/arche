@@ -1,5 +1,6 @@
 import Arche.Lessons.Rings.Reciprocal
 import Arche.Lessons.Rings.Eisenstein
+import Arche.Lessons.Rings.GaussTransfer
 
 namespace Arche.Reciprocal
 open Polynomial Arche.EisensteinDivisibility
@@ -19,25 +20,16 @@ theorem backward {f : ℤ[X]} {p : ℕ} (hp : p.Prime) (hd : 0 < f.natDegree)
     degree_le_natDegree.trans_lt (WithBot.coe_lt_coe.mpr (((show g.reverse.natDegree ≤ g.natDegree by rw [reverse_natDegree]; exact Nat.sub_le _ _)).trans_lt d))
   have prim := isPrimitive_primPart f
   have irr : Irreducible f.primPart := by
-    refine ⟨not_isUnit_of_natDegree_pos _ (by rwa [natDegree_primPart]),?_⟩
-    intro g h e
-    by_cases dg : g.natDegree ≤ 0
-    · left
-      rw [eq_C_of_natDegree_le_zero dg] at e ⊢
-      exact isUnit_C.mpr (prim _ ⟨h,e⟩)
-    by_cases dh : h.natDegree ≤ 0
-    · right
-      rw [eq_C_of_natDegree_le_zero dh] at e ⊢
-      exact isUnit_C.mpr (prim _ ⟨g,e.trans (mul_comm _ _)⟩)
-    have sum : f.natDegree = g.natDegree + h.natDegree := by
-      rw [← natDegree_primPart f,e,natDegree_mul (ne_zero_of_natDegree_gt (Nat.lt_of_not_ge dg))
-        (ne_zero_of_natDegree_gt (Nat.lt_of_not_ge dh))]
+    have dp : 0 < f.primPart.natDegree := by rwa [natDegree_primPart]
+    refine (Arche.GaussTransfer.baseIff dp).mpr ⟨prim,?_⟩
+    rintro ⟨g,h,e,dg,dh⟩
+    rw [natDegree_primPart] at dg dh
     have t : f = (C f.content*g)*h := by
       calc f = C f.content*f.primPart := eq_C_content_mul_primPart f
            _ = _ := by rw [e,mul_assoc]
     have b : (C f.content*g).natDegree < f.natDegree :=
       natDegree_mul_le.trans_lt (by rw [natDegree_C]; omega)
-    exact (ns ⟨_,_,bound b,bound (g:=h) (by omega),
+    exact (ns ⟨_,_,bound b,bound (g:=h) dh,
       (congrArg reverse t).trans (laws _ _).1⟩).elim
   refine ⟨?_,fun h => by rwa [h.primPart_eq] at irr⟩
   have q := (IsPrimitive.Int.irreducible_iff_irreducible_map_cast prim).mp irr

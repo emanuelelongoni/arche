@@ -1,4 +1,5 @@
 import Mathlib
+import Arche.Lessons.Rings.SplitTower
 noncomputable section
 namespace Arche.Multiple
 open Polynomial
@@ -33,16 +34,21 @@ theorem simpleIn (hf : f ≠ 0) (a : E) (ha : aeval a f = 0) :
 theorem criterion (hf : f ≠ 0) :
     IsRelPrime f f.derivative ↔ ∀ (L : Type u) [Field L] [Algebra F L] (a : L),
       aeval a f = 0 → (f.map (algebraMap F L)).rootMultiplicity a = 1 := by
-  rw [isRelPrime_iff_isCoprime]
+  rw [Arche.RootCopy.common]
   constructor
-  · intro h L _ _ a ha
-    exact (simpleIn hf a ha).mpr ((aeval_ne_zero_of_isCoprime h a).resolve_left (not_not.mpr ha))
-  · intro h
-    apply (isCoprime_iff_aeval_ne_zero_of_isAlgClosed F (AlgebraicClosure F) _ _).mpr
-    intro a
-    by_cases ha : aeval a f = 0
-    · exact Or.inr ((simpleIn hf a ha).mp (h _ a ha))
-    exact Or.inl ha
+  · intro no L _ _ a ha
+    apply (simpleIn hf a ha).mpr
+    intro hd
+    apply no
+    refine ⟨L, inferInstance, algebraMap F L, a, ?_, ?_⟩
+    · rw [eval_map_algebraMap]; exact ha
+    · rw [eval_map_algebraMap]; exact hd
+  · rintro h ⟨L, inst, i, a, ha, hd⟩
+    let _ := i.toAlgebra
+    change (f.map (algebraMap F L)).eval a = 0 at ha
+    change (f.derivative.map (algebraMap F L)).eval a = 0 at hd
+    rw [eval_map_algebraMap] at ha hd
+    exact (simpleIn hf a ha).mp (h L a ha) hd
 
 theorem irreducibleTest (hi : Irreducible f) : f.Separable ↔ f.derivative ≠ 0 := by
   rw [separable_def,← isRelPrime_iff_isCoprime,hi.isRelPrime_iff_not_dvd]

@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $\deg f=2n+1$, cancellation in pairs gives $f(-1)=0$. Write $f=\sum_{i=0}^{2n+1}a_iX^i$. For $0\le i\le n$, its partner $j=2n+1-i$ runs through the remaining indices from $2n+1$ down to $n+1$. Self-reciprocity gives $a_j=a_i$ by [[ring.reduction.reciprocal]]. Since $j-i=2(n-i)+1$ is odd,
+  *Step 1.* If $\deg f=2n+1$, cancellation in pairs gives $f(-1)=0$. Write $f=\sum_{i=0}^{2n+1}a_iX^i$ [[ring.poly.degree]]. By [[ring.poly.evaluation]], substituting $-1$ gives the sum of the values of the individual terms. For $0\le i\le n$, its partner $j=2n+1-i$ runs through the remaining indices from $2n+1$ down to $n+1$. Self-reciprocity gives $a_j=a_i$ by [[ring.reduction.reciprocal]]. Since $j-i=2(n-i)+1$ is odd,
   $$a_i(-1)^i+a_j(-1)^j=a_i\big((-1)^i-(-1)^i\big)=0.$$
   Summing gives $f(-1)=0$. This cancellation involves no division by $2$ and remains valid when $-1=1$.
 
-  *Step 2.* $1+X$ would divide $f$. Apply [[geo.vanish.factor]] in the field $K$ to the root $-1$. Its factor $X-(-1)=1+X$ is a nonunit because its degree is positive and degrees add by [[ring.content.polynomials]].
+  *Step 2.* $1+X$ would divide $f$. Apply [[geo.vanish.factor]] in the field $K$ to the root $-1$ [[ring.poly.left-evaluation]]. Its factor $X-(-1)=1+X$ is a nonunit because its degree is positive and degrees add by [[ring.content.polynomials]].
 
   *Step 3.* The odd case is impossible, so $\deg f$ is even. In $f=(1+X)g$, irreducibility forces $g$ to be a unit by [[ring.content.criteria]]. Multiplying by $g^{-1}$ gives the reverse divisibility, making $f$ and $1+X$ associates by [[ring.factors.associates]], contrary to hypothesis. $\blacksquare$
 source:
@@ -24,6 +24,15 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Evaluate paired terms in the coefficient sum at $-1$.
+- atom: ring.poly.left-evaluation
+  capability: read
+  reason: Identify the vanishing sum with a root at the negative of the identity.
+- atom: ring.poly.degree
+  capability: read
+  reason: Index the terms up to the assumed odd degree.
 - atom: ring.reduction.reciprocal
   capability: read
   reason: Identify the two coefficients in each pair.
@@ -79,8 +88,3 @@ techniques:
   span:
   - pair
   citation: The reflection of the interval of exponents has no fixed index and matches opposite contributions.
-annotations:
-  quoted:
-  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.
-  - The value and root conventions agree with ring.poly.function and ring.poly.evaluation (#681) and ring.poly.left-evaluation
-    (#682), pending integration.

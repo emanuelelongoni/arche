@@ -5,7 +5,7 @@ status: draft
 title: Removing repeated factors in characteristic zero
 gist: In characteristic zero, $f/\gcd(f,f')$ has the roots of $f$ with multiplicity one.
 body: |-
-  Let $F$ be a field [[ring.witt.field]] of characteristic zero [[ring.characteristic]] and $0\ne f\in F[X]$. Take a greatest common divisor $D$ of $f$ and its derivative [[ring.multiple.derivative]], meaning a common divisor divisible by every common divisor [[ring.content.criteria]]. Then
+  Let $F$ be a field [[ring.witt.field]] of characteristic zero [[ring.characteristic]] and $0\ne f\in F[X]$. Take a greatest common divisor $D$ of $f$ and its derivative [[ring.multiple.derivative]], meaning a common divisor divisible by every common divisor [[ring.content.criteria]]. The monic choice [[ring.poly.gcd-convention]] is convenient but any gcd works. Then
   $$q=f/D$$
   is nonzero and in every extension [[fld.tower.extension]] has exactly the roots of $f$, each simple [[ring.multiple.simple]].
 source:
@@ -15,6 +15,9 @@ source:
   last: 36
 references: []
 requires:
+- atom: ring.poly.gcd-convention
+  capability: read
+  reason: Distinguish the normalised gcd from an arbitrary representative.
 - atom: ring.characteristic
   capability: read
   reason: Prevent a positive order from vanishing as a scalar.

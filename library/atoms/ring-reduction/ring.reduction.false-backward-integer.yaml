@@ -5,7 +5,7 @@ status: draft
 title: Dropping primitivity in the integer test
 gist: The reversed divisibility test need not give irreducibility over the integers.
 body: |-
-  Let $f=\sum_{i=0}^n a_iX^i\in\mathbb Z[X]$ have degree $n\ge1$. Suppose a positive prime $p$ satisfies
+  Let $f=\sum_{i=0}^n a_iX^i\in\mathbb Z[X]$ have degree $n\ge1$ [[ring.poly.degree]]. Suppose a positive prime $p$ satisfies
   $$p\nmid a_0,\qquad p\mid a_i\ (1\le i\le n),\qquad p^2\nmid a_n.$$
   Must $f$ be irreducible [[ring.content.criteria]] in $\mathbb Z[X]$ even without primitivity [[ring.content.gcd]]?
 source:
@@ -13,6 +13,9 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Distinguish the top coefficient from the terms below it.
 - atom: ring.content.criteria
   capability: read
   reason: Count constant nonunits among possible factors.
@@ -23,6 +26,3 @@ relations:
 - relation: illuminates
   target: x.ring.reduction.backward
   reason: Requiring primitivity recovers the integer conclusion.
-annotations:
-  quoted:
-  - Degree and leading coefficient follow ring.poly.degree (#683), pending integration.

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $P=Y^2+3$ is prime in $\mathbb R[Y]$. Every real $t$ has $t^2+3\ge3$, so the quoted quadratic criterion [[ring.reduction.quadratic]] gives irreducibility. The field $\mathbb R$ [[ring.witt.field]] has unique factorisation because every nonzero element is a unit. Thus $\mathbb R[Y]$ has unique factorisation by [[ring.content.inheritance]], and its irreducible $P$ is prime by [[ring.content.ufd]].
+  *Step 1.* $P=Y^2+3$ is prime in $\mathbb R[Y]$. Every real $t$ has $t^2+3\ge3$, so the quadratic criterion [[ring.reduction.quadratic]] gives irreducibility. The field $\mathbb R$ [[ring.witt.field]] has unique factorisation because every nonzero element is a unit. Thus $\mathbb R[Y]$ has unique factorisation by [[ring.content.inheritance]], and its irreducible $P$ is prime by [[ring.content.ufd]].
 
   *Step 2.* The Eisenstein conditions hold at $P$. The grouping is
   $$4Y^2X^5+12X^5=4PX^5,\qquad -7Y^2-21=-7P.$$
@@ -83,6 +83,3 @@ lean:
   scope: In the iterated polynomial ring. Checks the quadratic by the degree-two root criterion and Irreducible.prime,
     verifies the expansion and invokes element.
 proves: ring.reduction.two-variable
-annotations:
-  quoted:
-  - A quadratic over a field is irreducible if it has no root.

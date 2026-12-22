@@ -16,13 +16,13 @@ body: |-
   $$p^2-(1+p)(p-1)=1$$
   makes every common coefficient divisor a unit. Since degrees add for nonzero factors [[ring.content.polynomials]], any factorisation of a line has a constant factor. That factor divides both coefficients and so is a unit [[ring.content.criteria]]. The line itself has positive degree and cannot be a unit by [[ring.content.units]].
 
-  *Step 2.* For $n\ge2$ a nontrivial split $f=gh$ of $f=X^n+pX+p^2$ would give $\bar g=X^i$ and $\bar h=X^j$ with $i,j>0$. The leading coefficients multiply to $1$, so they are both $1$ or both $-1$. Negate both factors in the second case. They are now monic, meaning their leading coefficients are $1$. A constant monic factor would be a unit, so $i=\deg g$ and $j=\deg h$ are positive. Their leading coefficients survive modulo $p$, preserving both degrees. By [[ring.residues.prime-field]] the residue ring is a field, and reduction preserves products [[ring.content.maps]]. Hence
+  *Step 2.* For $n\ge2$ a nontrivial split $f=gh$ of $f=X^n+pX+p^2$ would give $\bar g=X^i$ and $\bar h=X^j$ with $i,j>0$. The leading coefficients multiply to $1$, so they are both $1$ or both $-1$. Negate both factors in the second case. They are now monic, meaning their leading coefficients are $1$ [[ring.poly.degree]]. A constant monic factor would be a unit, so $i=\deg g$ and $j=\deg h$ are positive. Their leading coefficients survive modulo $p$, preserving both degrees. By [[ring.residues.prime-field]] the residue ring is a field, and reduction preserves products [[ring.content.maps]]. Hence
   $$\bar g\,\bar h=X^n.$$
   The single-term product theorem [[ring.reduction.monomial-product]] gives the asserted monomials, with coefficients $1$ by monicity.
 
   *Step 3.* Both constant terms are $p$, or both are $-p$. The reductions have positive exponents, so both constants vanish modulo $p$. Write $g_0=pu$ and $h_0=pv$. The constant coefficient of the product is $p^2uv=p^2$. Cancelling in the integer domain [[ring.forced.domain]] gives $uv=1$. The integers with an integer inverse are $1$ and $-1$, since absolute values multiply.
 
-  *Step 4.* Both degrees are at least $2$. A monic linear factor would be $X+p$ or $X-p$. Substituting its root into the product would give zero, by the quoted product law for evaluation. But
+  *Step 4.* Both degrees are at least $2$. A monic linear factor would be $X+p$ or $X-p$. Substituting its root into the product would give zero, by [[ring.poly.evaluation]]. But
   $$f(p)=p^n+2p^2>0,\qquad f(-p)=(-p)^n-p^2+p^2=(-p)^n\ne0.$$
   Thus neither factor can be linear. This matters because $X+p$ reduces to a monomial but its linear coefficient is $1$.
 
@@ -34,6 +34,12 @@ source:
   original: true
 references: []
 requires:
+- atom: ring.poly.evaluation
+  capability: apply
+  reason: Pass a zero of a possible linear factor to the product.
+- atom: ring.poly.degree
+  capability: read
+  reason: Track monicity when changing the signs of both factors.
 - atom: ring.content.units
   capability: apply
   reason: Exclude units both for the combined line and for the positive-degree trinomial.
@@ -119,8 +125,3 @@ techniques:
   span:
   - reduce
   citation: Reduce coefficientwise modulo p to remove both lower terms.
-
-annotations:
-  quoted:
-  - Degree, leading coefficient and monicity use ring.poly.degree from #424.
-  - Integer evaluation preserves products by ring.poly.evaluation from #463.

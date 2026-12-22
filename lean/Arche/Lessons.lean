@@ -379,3 +379,4 @@ import Arche.Lessons.Rings.Characteristic
 import Arche.Lessons.Rings.BasicIdeals
 import Arche.Lessons.Rings.QuotientRings
 import Arche.Lessons.Rings.PolynomialInheritance
+import Arche.Lessons.Rings.IdealLattice

@@ -1,0 +1,19 @@
+id: ring.crt.bezout
+kind: statement
+cluster: ring-crt
+status: draft
+title: Bézout identity for two elements
+gist: Elements of a commutative ring are coprime exactly when a linear combination of them is $1$.
+body: |-
+  Let $a,b$ be elements of a commutative ring $R$ with identity. Their principal ideals satisfy $(a)+(b)=R$ if and only if there are $x,y\in R$ with $xa+yb=1$.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.crt.comaximal
+  capability: read
+  reason: Interpret the ideal sum as the definition of coprime elements.
+- atom: ring.factors.associates
+  capability: read
+  reason: Interpret the two principal ideals as sets of multiples.

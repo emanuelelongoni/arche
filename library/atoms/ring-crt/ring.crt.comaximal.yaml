@@ -1,0 +1,27 @@
+id: ring.crt.comaximal
+kind: definition
+cluster: ring-crt
+status: draft
+title: Coprime ideals and coprime elements
+gist: Two ideals are coprime when their sum fills the ring, or equivalently when they split the identity.
+body: |-
+  In a commutative ring $R$ with identity, ideals $I,J$ are **coprime**, or **comaximal**, if $I+J=R$, where $I+J=\{i+j:i\in I,\ j\in J\}$. This is equivalent to
+  $$1=i+j\quad(i\in I,\ j\in J).$$
+  Indeed, membership of $1$ in the sum gives the splitting, and any splitting gives $r=ri+rj$ in the sum for every $r\in R$.
+
+  Elements $a,b$ are **coprime** when their principal ideals are coprime. For instance $1=2\cdot3-5$ gives a splitting with $6\in(3)$ and $-5\in(5)$ in $\mathbb Z$. The integers $3$ and $5$ are therefore coprime.
+source:
+  path: library/evidence/ideal-products.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: read
+  reason: Use closure under multiplication to pass from the splitting to every ring element.
+- atom: ring.factors.associates
+  capability: read
+  reason: Read coprimeness of elements through the corresponding ideals.
+lean:
+  path: lean/Arche/Lessons/Rings/IdealProducts.lean
+  declaration: Arche.Rings.IdealProducts.splitting
+  scope: The ideal sum contains the identity exactly when Submodule.mem_sup supplies the two summands.

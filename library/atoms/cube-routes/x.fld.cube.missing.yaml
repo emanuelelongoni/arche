@@ -2,18 +2,30 @@ id: x.fld.cube.missing
 kind: problem
 cluster: cube-routes
 status: draft
-body: Work inside ℂ with the real a = ∛2 and K = ℚ(a). Let E be the splitting field of X³ − 2
-  over ℚ. Is K = E? If K cannot supply all the roots, find one extra number that generates E
-  over K. Prove that E is the normal closure of K over ℚ.
+body: Work inside $\mathbb C$ with the real $a=\sqrt[3]2$ and $K=\mathbb Q(a)$ [[fld.cube.setup]]. Let
+  $E$ be the splitting field of $X^3-2$ over $\mathbb Q$ [[fld.cube.closure]]. Is $K=E$? If $K$ cannot
+  supply all the roots, find one extra number that generates $E$ over $K$. Prove that $E$ is the normal
+  closure of $K$ over $\mathbb Q$.
 source:
   path: library/sources/F.p147-150.cube.json
   part: missing
 requires:
 - atom: fld.cube.setup
   capability: read
-  reason: Use the cubic, ambient complex numbers and real K.
+  reason: Start with the specified real root when searching for a further generator.
 - atom: fld.cube.closure
   capability: read
-  reason: Specify which fields must be compared.
+  reason: Compare generation by all the roots with the minimality required for normal closure.
 references:
 - arche.cube.missing
+title: Comparing a radical field with its normal closure
+gist: Compare the field of a real cubic radical with the field of all the roots, and identify the normal
+  closure.
+exercises:
+- atom: fld.cube.closure
+  capability: apply
+- atom: fld.cube.unity
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

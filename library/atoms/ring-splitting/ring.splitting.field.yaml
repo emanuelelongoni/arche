@@ -1,0 +1,25 @@
+id: ring.splitting.field
+kind: definition
+cluster: ring-splitting
+status: draft
+title: A splitting field of a family
+gist: A splitting field is an extension in which the whole family splits and no proper intermediate field
+  still splits it.
+body: Let $(p_j)_{j\in J}$ be nonconstant polynomials over a field $F$. A **splitting field** for this
+  family is an extension $S$ of $F$ [[fld.tower.extension]] over which every $p_j$ splits [[ring.splitting.linear]],
+  with no intermediate field $F\subseteq T\subsetneq S$ having the same property. This is minimality under
+  inclusion. For instance, $X^2-1$ splits already over $\mathbb Q$ as $(X-1)(X+1)$, so $\mathbb R$ is
+  too large to be its splitting field over $\mathbb Q$.
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 14
+  last: 14
+references: []
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Test only the subfields of the proposed extension containing the base.
+- atom: ring.splitting.linear
+  capability: read
+  reason: Require complete factorisation of every member in the same field.

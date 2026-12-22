@@ -2,9 +2,11 @@ id: fld.choices.cube-test
 kind: statement
 cluster: root-choices
 status: draft
-body: 'The real a = ∛2 has separable minimal polynomial X³ − 2 over ℚ and [ℚ(a) : ℚ] = 3. There
-  are zero, one and three embeddings fixing ℚ into ℚ, ℝ and ℂ respectively. The cubic splits neither
-  over ℝ nor over ℚ(a), so ℚ(a) is not normal over ℚ.'
+body: The real $a=\sqrt[3]2$ has separable minimal polynomial [[fld.choices.generator]] $X^3-2$ over $\mathbb
+  Q$ and $[\mathbb Q(a):\mathbb Q]=3$ [[fld.tower.degree-notation]]. There are zero, one and three embeddings
+  [[fld.choices.embedding]] of $\mathbb Q(a)$ fixing $\mathbb Q$ into $\mathbb Q,\mathbb R$ and $\mathbb
+  C$ respectively. The cubic splits neither over $\mathbb R$ nor over $\mathbb Q(a)$, so $\mathbb Q(a)$
+  is not normal [[fld.choices.normal]] over $\mathbb Q$.
 source:
   path: library/sources/F.p065-068.choices.json
   part: cube-test
@@ -13,7 +15,16 @@ references:
 requires:
 - atom: fld.choices.normal
   capability: read
-  reason: Test the specific simple extension.
+  reason: Apply the splitting condition to the minimal polynomial of the real radical.
 - atom: fld.tower.degree-notation
   capability: read
-  reason: Read the field degree.
+  reason: Interpret the dimension of the real cubic field over the rationals.
+- atom: fld.choices.generator
+  capability: read
+  reason: Identify the cubic as the monic relation of least degree.
+- atom: fld.choices.embedding
+  capability: read
+  reason: Count maps on the real radical field with specified values on the rationals.
+title: Embedding counts for the real cube root of two
+gist: The real cubic field has no rational embedding, one real embedding and three complex embeddings
+  fixing the rationals, and the cubic fails to split in the real field it generates.

@@ -3,13 +3,13 @@ kind: statement
 cluster: finite-fields
 status: draft
 body: |-
-  Let $n \ge 1$ and let $p$ be an irreducible polynomial over $K(n)$, of degree $d$. Then $d \ge 1$, the polynomial $p$ has a root in $\Omega$, and:
+  Fix a finite field of size $q$ and an algebraic closure $\Omega$. Let $n\ge1$ and write $K(n)$ for the stage of size $q^n$ [[fld.finite.context]]. Let $p$ be an irreducible polynomial [[fld.choices.generator]] over $K(n)$, of degree $d$. Then $d\ge1$, the polynomial $p$ has a root in $\Omega$, and the following hold.
 
-  1. $K(n)(\alpha) = K(dn)$ for every root $\alpha$ of $p$ in $\Omega$.
+  1. $K(n)(\alpha)=K(dn)$ for every root $\alpha$ of $p$ in $\Omega$.
   2. The subfield of $\Omega$ generated over $K(n)$ by all the roots of $p$ is $K(dn)$.
-  3. $p$ splits into linear factors over $K(dn)$.
+  3. $p$ splits into linear factors over $K(dn)$ [[fld.choices.splitting]].
 
-  By 2 and 3, $K(dn)$ is the splitting field of $p$ over $K(n)$ inside $\Omega$.
+  By the generation and splitting assertions, $K(dn)$ is the splitting field of $p$ over $K(n)$ inside $\Omega$.
 source:
   path: library/sources/F.x11.18.json
   part: splits-in-multiple
@@ -26,3 +26,6 @@ requires:
 - atom: fld.choices.splitting
   capability: read
   reason: Say what it means for a polynomial to split over a given field.
+title: Splitting at the product of two finite-field degrees
+gist: Every root of an irreducible of degree $d$ over the stage of degree $n$ generates the stage of degree
+  $dn$, where the polynomial splits.

@@ -1,0 +1,27 @@
+id: ring.splitting.inside
+kind: statement
+cluster: ring-splitting
+status: draft
+title: A splitting field for an arbitrary family
+gist: Every family of nonconstant polynomials over a field has a splitting field, unique inside each fixed
+  algebraic closure.
+body: For a field $F$, let $\mathcal P$ be any family of nonconstant polynomials in $F[X]$, possibly infinite.
+  There exists a splitting field [[ring.splitting.field]] for $\mathcal P$. In any fixed algebraic closure
+  $\overline F$ [[fld.choices.splitting]] there is exactly one, namely $F(R)$ where $R$ is the root set
+  [[ring.splitting.roots]] in $\overline F$.
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 16
+  last: 16
+references: []
+requires:
+- atom: ring.splitting.field
+  capability: read
+  reason: Ask for one minimal field splitting every member simultaneously.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Fix the ambient field used for the uniqueness assertion.
+- atom: ring.splitting.roots
+  capability: read
+  reason: Use the full root set even if infinitely many roots occur.

@@ -1,0 +1,31 @@
+id: ring.splitting.least
+kind: statement
+cluster: ring-splitting
+status: draft
+title: The least field containing all the roots
+gist: Inside a field where a family splits, adjoining all its roots gives the least intermediate field
+  where it splits and hence the unique splitting field there.
+body: Let $F\subseteq E$ be fields [[fld.tower.extension]] and let $\mathcal P$ be a family of nonconstant
+  polynomials over $F$, each splitting over $E$ [[ring.splitting.linear]]. Let $R$ be their root set in
+  $E$ [[ring.splitting.roots]]. Write $F(R)$ for the least intermediate field containing $R$, the intersection
+  of all such fields. Then $F(R)$ is the least intermediate field over which every member splits. It is
+  the only splitting field [[ring.splitting.field]] for $\mathcal P$ inside $E$.
+source:
+  path: library/evidence/splitting-fields.md
+  original: true
+  first: 18
+  last: 18
+references: []
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Interpret least by inclusion among intermediate fields of E.
+- atom: ring.splitting.linear
+  capability: read
+  reason: Require all members to split over the same ambient field.
+- atom: ring.splitting.roots
+  capability: read
+  reason: Pool all the roots before adjoining elements.
+- atom: ring.splitting.field
+  capability: read
+  reason: Compare a least field with an arbitrary minimal splitting field.

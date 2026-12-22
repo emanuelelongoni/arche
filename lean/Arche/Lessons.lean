@@ -381,3 +381,7 @@ import Arche.Lessons.Rings.QuotientRings
 import Arche.Lessons.Rings.IdealLattice
 import Arche.Lessons.Rings.MaximalIdeals
 import Arche.Lessons.Rings.PrincipalExamples
+import Arche.Lessons.Rings.SplittingFamilies
+import Arche.Lessons.Rings.CubicFields
+import Arche.Lessons.Rings.QuarticFields
+import Arche.Lessons.Rings.BinaryCubic

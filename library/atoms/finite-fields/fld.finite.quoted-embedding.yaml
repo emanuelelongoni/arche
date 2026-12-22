@@ -2,7 +2,11 @@ id: fld.finite.quoted-embedding
 kind: statement
 cluster: finite-fields
 status: draft
-body: A finite extension of 𝔽ₚ embeds over 𝔽ₚ into a chosen algebraic closure of 𝔽ₚ.
+body: We quote the following embedding result [[fld.choices.embedding]]. For a positive prime $p$, a finite
+  extension [[fld.tower.extension]] of $\mathbb F_p$ [[ring.forced.reduction]] embeds over $\mathbb F_p$
+  into a chosen algebraic closure of $\mathbb F_p$ [[fld.finite.context]]. Here finite means finite degree
+  [[fld.tower.degree-notation]]. For instance, an embedding of a quadratic extension carries a generator
+  to a root of its defining quadratic in the closure.
 source:
   path: library/sources/F.x11.1.json
   part: closure
@@ -27,3 +31,5 @@ requires:
 annotations:
   quoted:
   - IsAlgClosed.lift applies since finite extensions are algebraic.
+title: Embedding a finite extension in a chosen closure
+gist: Every finite extension of a prime field embeds over that field into its chosen algebraic closure.

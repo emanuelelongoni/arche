@@ -1,0 +1,123 @@
+id: ring.artinian.nilpotent.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: A stable radical power cannot remain nonzero
+gist: A minimal ideal with nonzero product would have a nonzero generator fixed by a nilpotent multiplier.
+body: |-
+  *The idea*
+
+  Stabilisation alone gives an ideal $K$ with $K^2=K$. Even a whole nonzero ring satisfies this, so another feature has to matter. If $K$ consists entirely of nilpotents, a nonzero element cannot be fixed by multiplication by any member of $K$. A minimal choice of ideal will turn the equality of ideals into just such an equation on an element.
+
+  *The argument*
+
+  *Step 1.* For some $s\ge1$, the ideal $K=J^s$ satisfies $K^2=K$ and $K\subseteq J$. Each additional factor is absorbed by the earlier ideal [[ring.split.ideals]], since ideal products consist of finite sums [[ring.crt.sums]]. Thus $J\supseteq J^2\supseteq\cdots$ stabilises by [[ring.chains.conditions]]. Choose $s\ge1$ with $J^{s+i}=J^s$ for every $i\ge0$. Taking $i=s$ gives
+  $$K^2=J^{2s}=J^s=K\subseteq J.$$
+
+  *Step 2.* If $K\ne(0)$ there is a minimal ideal $I$ among those with $IK\ne(0)$. Consider $\mathcal F=\{L\text{ ideal of }R:LK\ne(0)\}$. It contains $K$ since $K^2=K\ne(0)$. By the quoted minimal condition for Artinian rings, some $I\in\mathcal F$ has no strictly smaller member of $\mathcal F$.
+
+  *Step 3.* $I=(a)$ for an element $a\ne0$. Since $IK\ne(0)$, some $a\in I,b\in K$ satisfy $ab\ne0$. Otherwise every generating product, hence every finite sum in [[ring.crt.sums]], would vanish. The principal ideal [[ring.chains.span]] now gives
+  $$(a)\subseteq I,\qquad 0\ne ab\in(a)K.$$
+  Minimality forces $(a)=I$, and the nonzero product excludes $a=0$.
+
+  *Step 4.* There is $\ell\in K$ with $a=a\ell$. The ideal $IK$ lies in $I$ by absorption, and associativity [[ring.crt.sums]] gives
+  $$(IK)K=IK^2=IK\ne(0).$$
+  So $IK$ is also in $\mathcal F$ and minimality gives $I=IK$. In particular $a\in(a)K$. Since elements of $(a)$ are multiples of $a$ by [[ring.ideals.principal]], commutativity lets us write
+  $$a=\sum_j(r_ja)b_j=a\ell,\qquad \ell=\sum_j r_jb_j\in K,$$
+  where $b_j\in K$ and the membership follows by [[ring.split.ideals]].
+
+  *Step 5.* $J^s=(0)$, so $J$ is nilpotent. Since $\ell\in K\subseteq J$, the radical identity [[ring.artinian.radicals]] gives $\ell^m=0$ for some $m\ge1$. Repeated use of $a=a\ell$ gives
+  $$a=a\ell=a\ell^2=\cdots=a\ell^m=0,$$
+  contradicting $a\ne0$. Thus the assumption $K\ne(0)$ fails, which is exactly the required vanishing of an ideal power [[ring.crt.nilpotent]]. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.split.ideals
+  capability: apply
+  reason: Use absorption for the descending powers and for the final sum in K.
+- atom: ring.crt.sums
+  capability: apply
+  reason: Group factors, detect a nonzero generating product and expand the generator in the product ideal.
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Stabilise the positive powers of the radical.
+- atom: ring.chains.span
+  capability: apply
+  reason: Pass from a chosen element of I to a subideal of I.
+- atom: ring.ideals.principal
+  capability: apply
+  reason: Collect a common generator from the terms of a finite sum.
+- atom: ring.artinian.radicals
+  capability: apply
+  reason: Supply nilpotence of the particular multiplier fixing the generator.
+- atom: ring.crt.nilpotent
+  capability: apply
+  reason: Interpret vanishing of the stable power as nilpotence of the radical.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find a stable power
+  output: For some $s\ge1$, the ideal $K=J^s$ satisfies $K^2=K$ and $K\subseteq J$.
+- id: s2
+  title: Choose a minimal ideal
+  output: If $K\ne(0)$ there is a minimal ideal $I$ among those with $IK\ne(0)$.
+  after:
+  - s1
+- id: s3
+  title: Reduce to a generator
+  output: $I=(a)$ for an element $a\ne0$.
+  after:
+  - s2
+- id: s4
+  title: Force a fixed generator
+  output: There is $\ell\in K$ with $a=a\ell$.
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  title: Iterate the fixed equation
+  output: $J^s=(0)$, so $J$ is nilpotent.
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: The ring is Artinian.
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: Multiplication is commutative.
+  used_in:
+  - s4
+  - s5
+- hypothesis: $J$ is the Jacobson radical.
+  used_in:
+  - s5
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianTests.lean
+  declaration: Arche.ArtinianTests.nilpotent
+  scope: Uses stable and IsArtinian.set_has_minimal on the family with nonzero product. Ideal.mul_le detects
+    a nonzero product and Ideal.mem_span_singleton_mul collects its principal factor. Iteration uses the nilradical
+    equality via radicals.
+proves: ring.artinian.nilpotent
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: Pass from the descending powers to an idempotent power.
+  span:
+  - s1
+- atom: tech.choose-an-extremal-object
+  citation: A smaller ideal with nonzero product would contradict minimality.
+  span:
+  - s2
+  - s4
+annotations:
+  quoted:
+  - 'The minimal condition is ring.chains.minimal from #447.'

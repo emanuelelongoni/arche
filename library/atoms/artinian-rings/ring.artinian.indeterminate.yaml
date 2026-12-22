@@ -1,0 +1,62 @@
+id: ring.artinian.indeterminate
+kind: witness
+cluster: artinian-rings
+status: draft
+title: A polynomial nonunit that kills nothing
+gist: Over a field, the indeterminate is a nonzero nonunit without a nonzero annihilator.
+body: |-
+  *The idea*
+
+  Multiplication by $X$ shifts every term up by one exponent. This never loses a coefficient, but it prevents the product from being $1$. Thus the converse of [[ring.artinian.unit]] fails.
+
+  *The argument*
+
+  *Step 1.* For every field $K$, the ring $K[X]$ is a nonzero commutative domain. A field has no zero divisors by [[ring.divisors.field]], so [[ring.content.domain]] applies. In particular $1\ne0$.
+
+  *Step 2.* $X$ is neither invertible nor a zero divisor. By the formal coefficient rule [[ring.content.polynomials]], its coefficient at exponent $1$ is $1$, so $X\ne0$. The units of a polynomial ring over a domain are constant by [[ring.content.units]], whereas $X$ is not constant. Since the ring is a domain [[ring.forced.domain]], $Xq\ne0$ whenever $q\ne0$. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.artinian.unit
+  capability: apply
+  reason: Identify the implication whose converse fails.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Obtain the domain hypothesis for the coefficient field.
+- atom: ring.content.domain
+  capability: apply
+  reason: Transport absence of zero divisors to the polynomial ring.
+- atom: ring.content.units
+  capability: apply
+  reason: Exclude an inverse for the nonconstant polynomial.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Apply the nonzero product condition to X and a nonzero polynomial.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Distinguish the indeterminate from a constant by its degree-one term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the polynomial ring
+  output: For every field $K$, the ring $K[X]$ is a nonzero commutative domain.
+- id: s2
+  title: Test the indeterminate
+  output: $X$ is neither invertible nor a zero divisor.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianTests.lean
+  declaration: Arche.ArtinianTests.indeterminate
+  scope: Every field, including the nonzero polynomial ring condition. Uses Polynomial.not_isUnit_X and the
+    polynomial domain instance.
+refutes: ring.residues.false-unrestricted
+annotations:
+  quoted:
+  - 'The coefficient and degree conventions are ring.poly.degree from #424.'

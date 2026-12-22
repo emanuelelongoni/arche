@@ -1,0 +1,57 @@
+id: ring.artinian.false-nil.witness
+kind: witness
+cluster: artinian-rings
+status: draft
+title: Variables with increasing orders of nilpotence
+gist: A single nil ideal has a nonzero product of every positive length.
+body: |-
+  *The idea*
+
+  If the allowed orders grow without bound, even products repeating one element can escape each proposed ideal exponent.
+
+  *The argument*
+
+  *Step 1.* The variable ideal $I$ in the commutative quotient $R$ is nil. Let $A=\mathbb R[x_1,x_2,\ldots]$ be the polynomial ring [[ring.seq.variables]] in countably many variables. Form the ideal [[ring.chains.span]]
+  $$J=(x_1,x_2^2,x_3^3,\ldots)\quad\text{and the quotient}\quad R=A/J$$
+  as in [[ring.quotient.ring]]. Put $y_i=x_i+J$ and $I=(y_2,y_3,\ldots)\subseteq R$. By [[ring.artinian.variables]], every finite sum of multiples of the $y_i$ has a vanishing power.
+
+  *Step 2.* $I$ is not nilpotent. The same construction in [[ring.artinian.variables]] gives $0\ne y_{n+1}^n\in I^n$ for each $n\ge1$. Thus no exponent can satisfy [[ring.crt.nilpotent]]. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.variables
+  capability: apply
+  reason: Realise an infinite sequence of different candidate orders in one ring.
+- atom: ring.chains.span
+  capability: apply
+  reason: Use one ideal containing all the variable classes of index at least two.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Read the vanishing relations that make the chosen generators nilpotent.
+- atom: ring.artinian.variables
+  capability: apply
+  reason: Use the same ideal for the individual powers and all the surviving products.
+- atom: ring.crt.nilpotent
+  capability: apply
+  reason: Compare the surviving powers with the uniform requirement.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the hypothesis
+  output: The variable ideal $I$ in the commutative quotient $R$ is nil.
+- id: s2
+  title: Defeat an arbitrary bound
+  output: $I$ is not nilpotent.
+  after:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/NilVariables.lean
+  declaration: Arche.NilVariables.exercise
+  scope: Both the elementwise bound and nonvanishing of every positive power in the real polynomial quotient.
+refutes: ring.artinian.false-nil

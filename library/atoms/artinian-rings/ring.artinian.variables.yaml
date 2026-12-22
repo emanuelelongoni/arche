@@ -1,0 +1,34 @@
+id: ring.artinian.variables
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Unbounded nilpotence among truncated variables
+gist: The ideal of the variables is nil, but its $n$th power contains the nonzero $n$th power of the next variable.
+body: |-
+  Let $A=\mathbb R[x_1,x_2,\ldots]$ be the polynomial ring [[ring.seq.variables]] in countably many variables. Form the ideal [[ring.chains.span]]
+  $$J=(x_1,x_2^2,x_3^3,\ldots)\quad\text{and the quotient}\quad R=A/J$$
+  as in [[ring.quotient.ring]]. Put $y_i=x_i+J$ and $I=(y_2,y_3,\ldots)\subseteq R$.
+
+  Then $I$ is nil [[ring.artinian.nil]]. For every $n\ge1$,
+  $$y_{n+1}\in I,\qquad 0\ne y_{n+1}^{\,n}\in I^n.$$
+  Thus $I$ is not nilpotent [[ring.crt.nilpotent]].
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.variables
+  capability: read
+  reason: Use formal polynomials with finitely many variables per expression.
+- atom: ring.chains.span
+  capability: read
+  reason: Read the parenthesised generators as generating an ideal.
+- atom: ring.quotient.ring
+  capability: read
+  reason: Interpret each generator in the quotient by the power relations.
+- atom: ring.artinian.nil
+  capability: read
+  reason: Read the assertion about each individual element.
+- atom: ring.crt.nilpotent
+  capability: read
+  reason: Test all possible positive exponents for the whole ideal.

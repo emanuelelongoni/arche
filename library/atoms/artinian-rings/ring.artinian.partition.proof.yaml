@@ -1,0 +1,92 @@
+id: ring.artinian.partition.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: An inverse from two equal principal ideals
+gist: Stabilisation makes a nonzero element invertible unless it has a nonzero annihilator.
+body: |-
+  *The idea*
+
+  To invert $a$ one would like $1=ar$. The descending chain gives that equation multiplied by a power of $a$. If multiplication by $a$ kills nothing nonzero, the extra factors can all be cancelled.
+
+  *The argument*
+
+  *Step 1.* For some $k\ge1$ and $r\in R$, $a^k(1-ar)=0$. Fix $a\ne0$. The $i$th power of $(a)$ is $(a^i)$ by [[ring.crt.principal-power]]. Every multiple of $a^{i+1}$ is a multiple of $a^i$ by [[ring.ideals.principal]], so [[ring.chains.conditions]] gives
+  $$(a)\supseteq(a^2)\supseteq\cdots,\qquad (a^k)=(a^{k+1}).$$
+  Membership of $a^k$ on the right gives $a^k=a^{k+1}r$. Subtracting and distributing [[ring.divisors.laws]] yields the equation.
+
+  *Step 2.* Each nonzero element is either a unit or a zero divisor, never both. Suppose $a$ has no nonzero annihilator. Then $ay=0$ implies $y=0$. Repeated application gives
+  $$a^k(1-ar)=0\ \Longrightarrow\ a^{k-1}(1-ar)=0\ \Longrightarrow\ \cdots\ \Longrightarrow\ 1-ar=0.$$
+  Thus $ar=ra=1$, so $a$ is a unit [[ring.multiples-and-powers]]. In the other case $a$ is a zero divisor by [[ring.divisors.roman]], hence cannot be a unit by [[ring.artinian.unit]].
+
+  *Step 3.* The three classes partition $R$, and a proper ideal contains only zero and zero divisors. Zero cannot have an inverse since $0r=0\ne1$, and the convention excludes it from the zero divisors. Every ideal contains zero. A unit would generate the whole ring by [[ring.ideals.unit]], so a nonzero member of a proper ideal must belong to the remaining class. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.ideals.principal
+  capability: apply
+  reason: Turn equality of principal ideals into an equation between powers.
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Force equality of consecutive ideals along the powers of a single element.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Convert equality of powers into a vanishing product and exclude an inverse for zero.
+- atom: ring.multiples-and-powers
+  capability: apply
+  reason: Recognise the inverse supplied by cancellation.
+- atom: ring.divisors.roman
+  capability: apply
+  reason: Translate the nonzero annihilator into the stated class.
+- atom: ring.artinian.unit
+  capability: apply
+  reason: Ensure disjointness of the two nonzero classes.
+- atom: ring.ideals.unit
+  capability: apply
+  reason: Rule out the unit class inside a proper ideal.
+- atom: ring.crt.principal-power
+  capability: apply
+  reason: Compare powers of the principal ideal with ideals of powers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find a stationary power
+  output: For some $k\ge1$ and $r\in R$, $a^k(1-ar)=0$.
+- id: s2
+  title: Remove the extra factors
+  output: Each nonzero element is either a unit or a zero divisor, never both.
+  after:
+  - s1
+- id: s3
+  title: Account for zero and proper ideals
+  output: The three classes partition $R$, and a proper ideal contains only zero and zero divisors.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The ring is Artinian.
+  used_in:
+  - s1
+- hypothesis: Multiplication is commutative.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $1\ne0$.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianTests.lean
+  declaration: Arche.ArtinianTests.partition
+  scope: The helper nonunit uses DCC on powers of the principal ideal, Ideal.span_singleton_pow and successive
+    cancellation. Both exclusions, the nonzero dichotomy and the proper ideal clause are explicit.
+proves: ring.artinian.partition
+techniques:
+- atom: tech.iterate-until-the-chain-stabilises
+  citation: Force a stationary principal power.
+  span:
+  - s1

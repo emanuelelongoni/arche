@@ -1,0 +1,22 @@
+id: ring.artinian.field
+kind: statement
+cluster: artinian-rings
+status: draft
+title: An Artinian domain is a field
+gist: The descending chain condition forces every nonzero element of a domain to have an inverse.
+body: If the integral domain $R$ [[ring.forced.domain]] is Artinian [[ring.chains.conditions]], then $R$ is
+  a field [[ring.witt.field]].
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Require commutativity, distinct identities and nonvanishing products.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Impose the chain condition that gives the partition.
+- atom: ring.witt.field
+  capability: read
+  reason: Recognise the conclusion about inverses of all nonzero elements.

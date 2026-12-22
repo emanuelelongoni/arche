@@ -366,9 +366,20 @@
         188
       ],
       "about": "Zero divisors are never units, while a polynomial ring over a field has nonzero nonunits that are not zero divisors.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Zero divisors are never units, while a polynomial ring over a field has nonzero nonunits that are not zero divisors."
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.unit",
+        "ring.artinian.indeterminate",
+        "ring.residues.false-unrestricted"
+      ],
+      "note": "Left and right cancellation for units, with the indeterminate as the polynomial witness to the failed converse. The earlier refuted claim also has an integer witness.",
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.artinian.unit.proof",
+          "ring.artinian.indeterminate"
+        ]
+      }
     },
     {
       "ticket": 450,
@@ -395,17 +406,32 @@
         188,
         189
       ],
-      "about": "In a commutative Artinian ring every nonzero element is a unit or a zero divisor, since the powers of its ideal become constant.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In a commutative Artinian ring every nonzero element is a unit or a zero divisor, since the powers of its ideal become constant.",
+      "about": "In a nonzero commutative Artinian ring every nonzero element is a unit or a zero divisor, by stabilisation of principal powers. Every nonzero member of a proper ideal is a zero divisor.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.partition",
+        "ring.artinian.false-zero-unit",
+        "ring.artinian.false-zero-unit.witness",
+        "ring.artinian.false-proper",
+        "ring.artinian.false-proper.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "A proper ideal contains 0, which is not a zero divisor here; read: all its nonzero elements are zero divisors. The partition needs a nonzero ring, because in the zero ring 0 is a unit."
+        "fault": "false",
+        "where": "claim",
+        "note": "The assertion that a proper ideal contains only zero divisors fails for the zero ideal modulo 2. Zero is excluded by definition. Read it for nonzero members. The displayed union is disjoint only if 1 ≠ 0, as modulo 1 the zero class is a unit.",
+        "corrected": [
+          "ring.artinian.partition",
+          "ring.artinian.false-proper.witness",
+          "ring.artinian.false-zero-unit.witness"
+        ]
       },
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.partition.proof"
+        ]
+      },
+      "note": "The equality of sets survives in the zero ring, but disjointness fails. Zero is treated separately in each proper ideal."
     },
     {
       "ticket": 449,
@@ -416,12 +442,17 @@
         189
       ],
       "about": "An Artinian integral domain is a field.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "An Artinian integral domain is a field.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.field"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.field.proof"
+        ]
+      },
+      "note": "The nonzero dichotomy leaves only the unit case in a domain."
     },
     {
       "ticket": 449,
@@ -432,12 +463,17 @@
         189
       ],
       "about": "In a commutative Artinian ring the prime ideals are the maximal ones.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In a commutative Artinian ring the prime ideals are the maximal ones.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.primes"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.primes.proof"
+        ]
+      },
+      "note": "Lift descending chains along the quotient map before applying the field test."
     },
     {
       "ticket": 449,
@@ -448,12 +484,17 @@
         189
       ],
       "about": "In a commutative Artinian ring the Jacobson radical and the nilradical coincide.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In a commutative Artinian ring the Jacobson radical and the nilradical coincide.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.radicals"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.artinian.radicals.proof"
+        ]
+      },
+      "note": "Intersect the identical prime and maximal ideal families. Empty intersections are the whole ring."
     },
     {
       "ticket": 449,
@@ -463,17 +504,30 @@
         189,
         189
       ],
-      "about": "In a commutative Artinian ring the product of two prime ideals is their intersection.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In a commutative Artinian ring the product of two prime ideals is their intersection.",
+      "about": "In a commutative Artinian ring the product of two distinct prime ideals is their intersection.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.product",
+        "ring.artinian.comaximal",
+        "ring.artinian.false-repeat",
+        "ring.artinian.false-repeat.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "False for equal primes: in Z\\_4 the ideal of 2 has square {0} but meets itself in itself. The two primes must be distinct; then they are distinct maximal ideals, hence coprime."
+        "fault": "false",
+        "where": "claim",
+        "note": "MN = M ∩ N needs distinct primes. For M = N = (2) modulo 4 the product vanishes and the intersection contains the nonzero class of 2.",
+        "corrected": [
+          "ring.artinian.product",
+          "ring.artinian.false-repeat.witness"
+        ]
       },
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.product.proof"
+        ]
+      },
+      "note": "Use coprimeness for the distinct pair. A repeated prime need not equal its square."
     },
     {
       "ticket": 449,
@@ -484,16 +538,26 @@
         189
       ],
       "about": "A commutative Artinian ring has only finitely many maximal ideals.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A commutative Artinian ring has only finitely many maximal ideals.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.finite",
+        "ring.artinian.comaximal"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The proof cites 2.38, an example; the result used is 2.39, on finite products of ideals inside a prime."
+        "fault": "misprint",
+        "where": "proof",
+        "note": "The citation “Theorem 2.38” refers to an example. The finite ideal product test used here is Theorem 2.39(1) on PDF 59.",
+        "corrected": [
+          "ring.artinian.finite.proof"
+        ]
       },
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.finite.proof"
+        ]
+      },
+      "note": "The intersections of an injective sequence of maximal ideals would stabilise. A prime containing a finite product contains a factor."
     },
     {
       "ticket": 449,
@@ -504,15 +568,26 @@
         190
       ],
       "about": "Nilpotent ideals with their index, nil ideals, nilpotent implies nil but not conversely, and the parallel with finite exponent and periodic groups.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.artinian.nil",
+        "ring.artinian.power-implies-nil",
+        "ring.artinian.false-nil",
+        "ring.artinian.false-nil.witness",
+        "ring.crt.nilpotent",
+        "ring.crt.nilpotent-test",
+        "grp.foundations.exponent-and-element-orders",
+        "grp.foundations.false-torsion-group-finite-exponent.witness",
         "grp.foundations.false-torsion-group-finite-exponent",
         "ring.spec.nil"
       ],
-      "gap": "Nilpotent elements and the group-theoretic parallel are held; nil and nilpotent ideals are not.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.power-implies-nil.proof"
+        ]
+      },
+      "note": "The definition of a nilpotent ideal is already present. Add its index and the nil condition. The group analogy concerns the order of quantifiers. Ideal nilpotence also tests mixed products."
     },
     {
       "ticket": 449,
@@ -523,12 +598,17 @@
         190
       ],
       "about": "In a commutative Artinian ring the radical is nilpotent, by a minimal ideal not killed by a stable power.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In a commutative Artinian ring the radical is nilpotent, by a minimal ideal not killed by a stable power.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.nilpotent"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.nilpotent.proof"
+        ]
+      },
+      "note": "The stable power K satisfies K² = K. A minimal ideal I with IK nonzero is principal. A generator fixed by a nilpotent element must vanish."
     },
     {
       "ticket": 449,
@@ -539,12 +619,17 @@
         191
       ],
       "about": "If the s-th power of the radical is zero then the s-th powers of the maximal ideals multiply to zero.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If the s-th power of the radical is zero then the s-th powers of the maximal ideals multiply to zero.",
+      "status": "exact",
+      "atoms": [
+        "ring.artinian.maximal-powers"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.artinian.maximal-powers.proof"
+        ]
+      },
+      "note": "The finite product runs over all maximal ideals without repetitions. The conditional identity includes the empty product in the zero ring."
     },
     {
       "ticket": 450,
@@ -872,16 +957,34 @@
         196
       ],
       "about": "A nil ideal that is not nilpotent, in a quotient of the real polynomials in infinitely many variables.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A nil ideal that is not nilpotent, in a quotient of the real polynomials in infinitely many variables.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.artinian.variables",
+        "ring.artinian.variables",
+        "ring.artinian.false-whole",
+        "ring.artinian.false-whole.witness"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           196,
           196
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.artinian.variables.solution",
+          "ring.artinian.variables.proof"
+        ]
+      },
+      "note": "Use yᵢ for the class of xᵢ. Repeated binomial expansion gives exponent a+b−1 for two terms killed at a and b. This is the multinomial argument grouped two terms at a time. Specialising all but one variable to zero proves the claimed nonmembership.",
+      "print": {
+        "fault": "false",
+        "where": "answer",
+        "note": "The printed a ∈ R does not imply the displayed finite sum. The identity class lies outside the generated ideal. Read a ∈ I. In the expansion the coefficients rᵢ are quotient classes and the terms are (rᵢ(xₖᵢ + J))ʲⁱ. The final nonzero test is xₙ₊₁ⁿ ∉ J before passing to the quotient.",
+        "corrected": [
+          "x.ring.artinian.variables.solution",
+          "ring.artinian.false-whole.witness"
+        ]
       }
     },
     {

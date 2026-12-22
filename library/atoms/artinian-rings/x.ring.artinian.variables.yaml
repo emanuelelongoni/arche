@@ -1,0 +1,45 @@
+id: x.ring.artinian.variables
+kind: problem
+cluster: artinian-rings
+status: draft
+title: Two tests for the ideal of the variables
+gist: Compare individual powers with products in a quotient of a real polynomial ring.
+body: |-
+  Let $A=\mathbb R[x_1,x_2,\ldots]$ be the polynomial ring [[ring.seq.variables]] in countably many variables. Form the ideal [[ring.chains.span]]
+  $$J=(x_1,x_2^2,x_3^3,\ldots)\quad\text{and the quotient}\quad R=A/J$$
+  as in [[ring.quotient.ring]]. Put $y_i=x_i+J$ and $I=(y_2,y_3,\ldots)\subseteq R$. Show that $I$ is nil [[ring.artinian.nil]] but not nilpotent [[ring.crt.nilpotent]]. Consider the expansion of a power of a finite sum [[ring.ideals.linear]] and compare it with an ideal power [[ring.crt.ordered]].
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.variables
+  capability: read
+  reason: Combine an infinite list of indeterminates with finite expressions to be tested.
+- atom: ring.chains.span
+  capability: read
+  reason: Generate the power relations before forming the ideal in the quotient.
+- atom: ring.quotient.ring
+  capability: read
+  reason: Pass to variable classes before comparing the two ideal conditions.
+- atom: ring.artinian.nil
+  capability: read
+  reason: Read the first property as a test on each element of the ideal.
+- atom: ring.crt.nilpotent
+  capability: read
+  reason: Read the second as a claim about all positive powers.
+- atom: ring.ideals.linear
+  capability: read
+  reason: Translate generation into an expression to expand.
+- atom: ring.crt.ordered
+  capability: read
+  reason: Read membership in a product when testing the second property.
+exercises:
+- atom: ring.ideals.linear
+  capability: apply
+- atom: ring.crt.ordered
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- coordination

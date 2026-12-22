@@ -413,3 +413,4 @@ import Arche.Lessons.Products.SectionProofs
 import Arche.Lessons.Products.SemidirectRoutes
 import Arche.Lessons.Cosets.QuotientRoutes
 import Arche.Lessons.Actions.CentralCongruence
+import Arche.Lessons.Actions.PClasses

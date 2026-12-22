@@ -470,3 +470,5 @@ import Arche.Lessons.Rings.PrincipalChains
 import Arche.Lessons.Rings.RankIdeals
 import Arche.Lessons.Rings.ChainExamples
 import Arche.Lessons.Rings.HilbertBasis
+import Arche.Lessons.Rings.ArtinianTests
+import Arche.Lessons.Rings.NilVariables

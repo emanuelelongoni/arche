@@ -1,0 +1,52 @@
+id: ring.artinian.radicals.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Intersect the same ideals twice
+gist: The prime and maximal descriptions give identical intersections.
+body: |-
+  *The idea*
+
+  The two radicals use different tests to select the ideals to intersect. In an Artinian ring a change of test leaves exactly the same ideals.
+
+  *The argument*
+
+  *Step 1.* $J(R)=\operatorname{Nil}(R)$. Since $R$ is commutative and Artinian, [[ring.artinian.primes]] identifies its maximal ideals with its primes. The quoted Jacobson definition and [[ring.spec.radical]] therefore give
+  $$J(R)=\bigcap_{M\text{ maximal}}M=\bigcap_{P\text{ prime}}P=\operatorname{Nil}(R).$$
+  The last equality identifies membership with nilpotence. If $R$ is the zero ring neither family contains an ideal, and both empty intersections are $R$. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.artinian.primes
+  capability: apply
+  reason: Replace the maximal ideals indexing the intersection by all primes.
+- atom: ring.spec.radical
+  capability: apply
+  reason: Identify the resulting intersection with the nilpotent elements.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Identify the indexing families
+  output: $J(R)=\operatorname{Nil}(R)$.
+hypotheses:
+- hypothesis: The ring is Artinian.
+  used_in:
+  - s1
+- hypothesis: Multiplication is commutative.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianTests.lean
+  declaration: Arche.ArtinianTests.radicals
+  scope: Rewrites Ring.jacobson_eq_sInf_isMaximal and nilradical_eq_sInf by primes. The elementwise equivalence
+    follows from mem_nilradical.
+proves: ring.artinian.radicals
+annotations:
+  quoted:
+  - 'The Jacobson radical is the intersection of the maximal ideals, as in ring.jacobson from #445.'

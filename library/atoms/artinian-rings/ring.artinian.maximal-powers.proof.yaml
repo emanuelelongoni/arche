@@ -1,0 +1,76 @@
+id: ring.artinian.maximal-powers.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Group the equal exponents
+gist: The product of all distinct maximal ideals is the radical, and each factor can be raised to the same
+  exponent.
+body: |-
+  *The idea*
+
+  The hypothesis concerns a power of one ideal. To recover that power, rearrange the factors into repeated copies of the product of all maximal ideals. Coprimeness turns each copy into the defining intersection.
+
+  *The argument*
+
+  *Step 1.* $M_1\cdots M_t=J$. Every pair of distinct maximal ideals is coprime by [[ring.artinian.comaximal]]. For $t\ge2$ apply [[ring.crt.intersection]] in the commutative ring. Since the list is exhaustive, the quoted definition of the Jacobson radical gives
+  $$M_1\cdots M_t=\bigcap_{i=1}^{t}M_i=J.$$
+  For $t=1$ the sole factor is also the intersection. For $t=0$ the product is $R$ by [[ring.crt.ordered]], as is the empty intersection.
+
+  *Step 2.* The product of all the $M_i^s$ is zero. Each ideal product consists of sums of products of elements by [[ring.crt.sums]]. Commutativity therefore permits reordering the factors, and grouping the $s$ copies gives
+  $$M_1^s\cdots M_t^s=(M_1\cdots M_t)^s=J^s=(0).$$
+  This uses the specified exponent itself. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.artinian.comaximal
+  capability: apply
+  reason: Supply pairwise coprimeness for the full list.
+- atom: ring.crt.intersection
+  capability: apply
+  reason: Change the product into the defining intersection.
+- atom: ring.crt.ordered
+  capability: apply
+  reason: Evaluate a product indexed by no maximal ideals.
+- atom: ring.crt.sums
+  capability: apply
+  reason: Justify permutation and grouping through finite sums of products.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Compute the product once
+  output: $M_1\cdots M_t=J$.
+- id: s2
+  title: Rearrange the factors
+  output: The product of all the $M_i^s$ is zero.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is Artinian.
+  used_in: []
+  note: Artinianity supplies the finite list and a vanishing power elsewhere. Once both are given the calculation
+    needs neither chain condition.
+- hypothesis: Multiplication is commutative.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The list contains each maximal ideal exactly once.
+  used_in:
+  - s1
+- hypothesis: The positive exponent $s$ satisfies $J^s=(0)$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianTests.lean
+  declaration: Arche.ArtinianTests.maximalPowers
+  scope: For any finite set containing exactly the maximal ideals, applies comaximal, Ideal.prod_eq_iInf_of_pairwise_isCoprime
+    and Finset.prod_pow. The given vanishing suffices even without DCC or positivity of the exponent.
+proves: ring.artinian.maximal-powers
+annotations:
+  quoted:
+  - 'The Jacobson radical is the intersection of the maximal ideals, as in ring.jacobson from #445.'

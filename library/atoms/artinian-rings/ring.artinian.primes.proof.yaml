@@ -1,0 +1,89 @@
+id: ring.artinian.primes.proof
+kind: proof
+cluster: artinian-rings
+status: draft
+title: Pass the descending chain condition to a quotient
+gist: A prime quotient is an Artinian domain and therefore a field.
+body: |-
+  *The idea*
+
+  Passing to $R/P$ turns primality into a statement about products and maximality into a statement about inverses. The missing link between them is the descending chain condition in the quotient.
+
+  *The argument*
+
+  *Step 1.* $R/P$ is Artinian. The projection $\pi:R\to R/P$ is surjective by [[ring.quotient.ring]]. Preimages of ideals are ideals because $\pi$ preserves differences and products. A descending chain $L_i$ therefore gives
+  $$\pi^{-1}L_1\supseteq\pi^{-1}L_2\supseteq\cdots.$$
+  These ideals stabilise by [[ring.chains.conditions]]. Applying $\pi$ recovers every $L_i$ by surjectivity, so the original chain stabilises too.
+
+  *Step 2.* If $P$ is prime then $P$ is maximal. The prime quotient criterion [[ring.spec.quotient-domain]] makes $R/P$ an integral domain. Since this quotient is Artinian, [[ring.artinian.field]] makes it a field. The ambient ring is commutative with identity, so [[ring.maximal.field]] gives maximality of $P$.
+
+  *Step 3.* Every maximal $P$ is prime. If $P$ is maximal, [[ring.maximal.field]] makes $R/P$ a field and [[ring.divisors.field]] makes this field a domain. Reading [[ring.spec.quotient-domain]] from the quotient back to the ideal gives primality of $P$. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Lift a descending sequence to ideals above the kernel.
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Stabilise the lifted chain before projecting it back.
+- atom: ring.artinian.field
+  capability: apply
+  reason: Convert the Artinian domain quotient into a field.
+- atom: ring.maximal.field
+  capability: apply
+  reason: Read maximality in both directions from the field quotient.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Obtain the domain property for the reverse implication.
+- atom: ring.spec.quotient-domain
+  capability: apply
+  reason: Pass from a prime ideal to a domain and back from a domain to a prime ideal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Lift a chain
+  output: $R/P$ is Artinian.
+- id: s2
+  title: Use the domain test
+  output: If $P$ is prime then $P$ is maximal.
+  after:
+  - s1
+- id: s3
+  title: Return from maximality
+  output: Every maximal $P$ is prime.
+hypotheses:
+- hypothesis: The ring is Artinian.
+  used_in:
+  - s1
+- hypothesis: Multiplication is commutative.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The subset $P$ is an ideal.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianTests.lean
+  declaration: Arche.ArtinianTests.primes
+  scope: Uses Function.Surjective.isArtinianRing for the quotient chain condition, the prime quotient domain
+    instance, domainField, Ideal.Quotient.maximal_of_isField and IsMaximal.isPrime.
+proves: ring.artinian.primes
+techniques:
+- atom: tech.work-in-a-quotient
+  citation: Test both ideal properties by killing P.
+  span:
+  - s1
+  - s3
+- atom: tech.lift-from-a-quotient
+  citation: Lift a descending sequence of ideals along the projection and recover it by surjectivity.
+  span:
+  - s1

@@ -1,0 +1,46 @@
+id: ring.artinian.false-proper.witness
+kind: witness
+cluster: artinian-rings
+status: draft
+title: The zero ideal over two residues
+gist: The zero ideal in the field of two elements contains a member excluded by definition.
+body: |-
+  *The idea*
+
+  Every ideal must contain the additive identity. Testing the least ideal isolates exactly the element that the zero-divisor convention excludes.
+
+  *The argument*
+
+  *Step 1.* In $\mathbb Z/2$ the ideal $\{0\}$ is proper and contains a member that is not a zero divisor. The two residue classes $0$ and $1$ differ [[ring.residues.classes]]. This finite commutative ring has only finitely many ideals, so by the quoted finite-ideal criterion a descending sequence eventually stops changing [[ring.chains.conditions]]. The zero ideal omits $1$, but contains $0$, which fails the nonzero requirement in [[ring.divisors.roman]]. $\blacksquare$
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: apply
+  reason: Check Artinianity by finiteness of the set of ideals.
+- atom: ring.divisors.roman
+  capability: apply
+  reason: Reject zero regardless of its annihilators.
+- atom: ring.residues.classes
+  capability: apply
+  reason: Work in the ring of the two integer classes modulo two.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Test the least ideal
+  output: In $\mathbb Z/2$ the ideal $\{0\}$ is proper and contains a member that is not a zero divisor.
+lean:
+  path: lean/Arche/Lessons/Rings/ArtinianTests.lean
+  declaration: Arche.ArtinianTests.properZero
+  scope: ZMod 2 is Artinian by finiteness, has distinct zero and identity and a proper zero ideal containing
+    zero, which fails the nonzero test.
+refutes: ring.artinian.false-proper
+annotations:
+  quoted:
+  - 'A finite ring satisfies DCC by ring.chains.finite from #447.'

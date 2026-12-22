@@ -1,0 +1,32 @@
+id: ring.artinian.partition
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Units and zero divisors in an Artinian ring
+gist: In a nonzero commutative Artinian ring every nonzero nonunit is a zero divisor.
+body: |-
+  Let $R$ be a commutative Artinian ring [[ring.chains.conditions]] with $1\ne0$. Its elements fall into three disjoint classes, $0$, the units [[ring.multiples-and-powers]] and the zero divisors [[ring.divisors.roman]]. Here a zero divisor $a$ is nonzero and satisfies $ab=0$ for some $b\ne0$.
+
+  In particular, each proper ideal [[ring.split.ideals]] consists of $0$ and elements that are zero divisors.
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Use the descending chain condition on the principal powers.
+- atom: ring.multiples-and-powers
+  capability: read
+  reason: Distinguish invertibility from merely being nonzero.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Exclude zero from both the element and its annihilator.
+- atom: ring.split.ideals
+  capability: read
+  reason: Quantify the last assertion over all proper ideals.
+relations:
+- target: ring.residues.dichotomy
+  reason: For a finite ring, injectivity of multiplication gives surjectivity directly. Stabilising principal
+    ideals replaces that counting step.
+  relation: illuminates

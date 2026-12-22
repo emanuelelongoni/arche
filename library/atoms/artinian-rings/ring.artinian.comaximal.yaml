@@ -1,0 +1,22 @@
+id: ring.artinian.comaximal
+kind: statement
+cluster: artinian-rings
+status: draft
+title: Distinct maximal ideals are coprime
+gist: The sum of two different maximal ideals of a commutative ring is the entire ring.
+body: If $M,N$ are distinct maximal ideals [[ring.maximal.definition]] of a commutative ring $R$ with identity
+  [[ring.commutative]], then $M+N=R$, so $M,N$ are coprime [[ring.crt.comaximal]].
+source:
+  path: library/evidence/artinian-radicals.md
+  original: true
+references: []
+requires:
+- atom: ring.maximal.definition
+  capability: read
+  reason: Require that neither ideal has a larger proper extension.
+- atom: ring.commutative
+  capability: read
+  reason: Use the commutative convention for coprime ideals.
+- atom: ring.crt.comaximal
+  capability: read
+  reason: Read the sum condition as coprimeness.

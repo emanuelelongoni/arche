@@ -34,10 +34,10 @@ passage carries the link.
 | [5. Factorisation and Euclidean norms](chapter-5.md) | 81 | 78 | 3 | 0 | 0 | 18 of 18 | 0 of 0 | 38 of 41 | 16 of 18 | 69 of 81 | 0 of 81 | 33 |
 | [6. Polynomials](chapter-6.md) | 149 | 140 | 9 | 0 | 0 | 35 of 35 | 0 of 0 | 52 of 61 | 25 of 34 | 116 of 149 | 1 of 149 | 58 |
 | [7. Chain conditions](chapter-7.md) | 52 | 46 | 6 | 0 | 0 | 12 of 12 | 0 of 0 | 25 of 25 | 10 of 11 | 42 of 52 | 0 of 52 | 17 |
-| [Appendix A. Background](chapter-A.md) | 29 | 23 | 2 | 3 | 1 | 0 of 0 | 0 of 0 | 4 of 7 | 0 of 0 | 11 of 29 | 0 of 29 | 4 |
-| [Appendix B. Ordered sets](chapter-B.md) | 67 | 57 | 4 | 5 | 1 | 18 of 20 | 0 of 0 | 15 of 15 | 0 of 0 | 2 of 67 | 2 of 67 | 17 |
-| [Front and back matter](chapter-F.md) | 7 | 4 | 0 | 3 | 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
-| **Whole book** | 836 | 755 | 68 | 11 | 2 | 215 of 217 | 1 of 1 | 257 of 277 | 159 of 181 | 613 of 836 | 11 of 836 | 273 |
+| [Appendix A. Background](chapter-A.md) | 29 | 26 | 3 | 0 | 0 | 0 of 0 | 0 of 0 | 7 of 7 | 0 of 0 | 12 of 29 | 0 of 29 | 4 |
+| [Appendix B. Ordered sets](chapter-B.md) | 67 | 60 | 7 | 0 | 0 | 17 of 20 | 0 of 0 | 16 of 16 | 0 of 0 | 2 of 67 | 2 of 67 | 17 |
+| [Front and back matter](chapter-F.md) | 7 | 7 | 0 | 0 | 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 0 | 0 of 7 | 0 of 7 | 3 |
+| **Whole book** | 836 | 764 | 72 | 0 | 0 | 214 of 217 | 1 of 1 | 261 of 278 | 159 of 181 | 614 of 836 | 11 of 836 | 273 |
 <!-- /table -->
 
 ## Conventions

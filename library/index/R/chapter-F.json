@@ -44,13 +44,13 @@
         8
       ],
       "about": "Notation for the number systems: the natural numbers contain 0, and the positive integers have their own symbol.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "grp.order.eg-number-orders",
         "grp.order.multiset",
-        "ring.euclid.norm"
-      ],
-      "gap": "The notation for strictly positive integers is absent."
+        "ring.euclid.norm",
+        "ring.sets.number-orders"
+      ]
     },
     {
       "ticket": 425,
@@ -120,20 +120,28 @@
         222
       ],
       "about": "Symbols for covering, disjoint union, Cartesian product, power set, equivalence class, support, the set {1,...,n}, systems of representatives.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "grp.order.covering-and-hasse",
         "grp.order.cartesian-product",
         "grp.order.equivalence-relation",
         "grp.order.multiset",
         "grp.order.transversal",
-        "grp.order.family"
+        "grp.order.family",
+        "ring.sets.set-notation",
+        "ring.sets.number-orders",
+        "grp.order.eg-power-set",
+        "grp.order.disjoint-and-ordinal-sum",
+        "grp.products.support"
       ],
       "print": {
-        "fault": "reported",
-        "note": "The list says that the sign ≺ means \"is covered by\", but Appendix B uses it for \"strictly below\" (for instance along a path of several steps in a Hasse diagram, and for the chain c1 ≺ ... ≺ cn). The two readings differ: 1 ≺ 4 in the divisors of 4 holds strictly but 2 lies between."
+        "fault": "misprint",
+        "note": "The list says that the sign ≺ means \"is covered by\", but Appendix B uses it for \"strictly below\" (for instance along a path of several steps in a Hasse diagram, and for the chain c1 ≺ ... ≺ cn). The two readings differ: 1 ≺ 4 in the divisors of 4 holds strictly but 2 lies between.",
+        "corrected": [
+          "ring.sets.number-orders"
+        ]
       },
-      "gap": "The disjoint union and power set symbols still need definitions."
+      "note": "Read ≺ as strictly below and ⋖ as covered by. For a function into an additive group its support consists of the inputs with nonzero value. SDR means a transversal."
     },
     {
       "ticket": 473,
@@ -144,14 +152,23 @@
         222
       ],
       "about": "Group symbols: index, conjugates, normality, subgroup and normal subgroup lattices, Sylow subgroups, fixed points, cyclic group of order n, smallest exponent, units modulo n.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
         "grp.foundations.subgroup-conventions",
         "grp.foundations.additive-and-multiplicative-notation",
         "grp.order.subgroup-lattice",
-        "grp.abelian.exponent-of-a-group"
+        "grp.abelian.exponent-of-a-group",
+        "grp.cosets.index",
+        "grp.cosets.conjugate",
+        "grp.cosets.conjugate-subset",
+        "grp.cosets.normal-subgroup",
+        "grp.order.normal-subgroup-lattice",
+        "grp.sylow.sylow-subgroup",
+        "grp.actions.fixed-points",
+        "grp.foundations.cyclic-group",
+        "grp.foundations.units-mod-n-form-a-group"
       ],
-      "gap": "The links omit index, conjugates, normality, normal subgroup lattices, Sylow subgroups, fixed points, cyclic groups and modular units."
+      "note": "Read (G : H) as the index, sub(G) and nor(G) as the subgroup and normal subgroup lattices, and sub(G; N) as the interval of subgroups containing N. The symbols for conjugates use the indicated multiplier and its inverse. For a finite group minexpof(G) is the least positive common exponent. For n positive the modular units are exactly the classes prime to n. The symbol list uses ◁ for a proper normal subgroup. The catalogue states properness separately."
     }
   ]
 }

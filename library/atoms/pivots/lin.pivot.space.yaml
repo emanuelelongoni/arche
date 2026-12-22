@@ -2,9 +2,9 @@ id: lin.pivot.space
 kind: definition
 cluster: pivots
 status: draft
-body: Work with matrices R,S of the same size over a field. Say they have the same row space when
-  each row of either is a linear combination of rows of the other. Package the coefficient lists
-  as matrices P,Q with PR = S and QS = R.
+body: Work with matrices R,S of the same size over a field. Say they have the same row space when each row [[lin.pivot.rows]]
+  of either is a linear combination of rows of the other. Package the coefficient lists as matrices P,Q with $PR=S$
+  and $QS=R$ as in [[lin.pivot.product]].
 source:
   path: library/sources/L.p377-380.unique.json
   part: space
@@ -16,4 +16,6 @@ requires:
   reason: Read the entries, rows and distinct row positions over a field.
 - atom: lin.pivot.product
   capability: read
-  reason: Read the coefficients expressing rows by left multiplication.
+  reason: Read each row in the two multiplier matrices as coefficients expressing a row of the other array.
+title: Equality of row spaces
+gist: Two matrices of one shape have the same row space when each can be obtained from the other by taking row combinations.

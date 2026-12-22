@@ -1,0 +1,23 @@
+id: ring.sets.row-equivalence
+kind: statement
+cluster: ordered-sets
+status: draft
+title: Equivalence by invertible left multiplication
+gist: Left multiplication by invertible matrices divides rectangular matrices into row-equivalence classes.
+body: Fix nonnegative integers $m,n$ and a field $K$. For $m$ by $n$ matrices $A,B$ over $K$, write $A\sim B$ if
+  $B=PA$ [[lin.pivot.product]] for an invertible $m$ by $m$ matrix $P$ [[lin.pivot.invertible]]. This is an equivalence
+  relation [[grp.order.equivalence-relation]], called row equivalence.
+requires:
+- atom: lin.pivot.product
+  capability: read
+  reason: Interpret the left multiplier as a change of rows.
+- atom: lin.pivot.invertible
+  capability: read
+  reason: Specify which square multipliers are allowed.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: State the laws required of row equivalence.
+source:
+  path: library/evidence/representatives.md
+  original: true
+references: []

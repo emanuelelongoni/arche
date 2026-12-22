@@ -1,0 +1,80 @@
+id: ring.characteristic.domain.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Factoring a putative characteristic
+gist: Factoring a composite characteristic would produce two nonzero elements whose product vanishes.
+body: |-
+  *The idea*
+
+  Turn a factorisation of a number into a product in $D$ by replacing each factor with that many copies of one. Minimality controls each factor, while the characteristic controls their product.
+
+  *The argument*
+
+  *Step 1.* If $c=\operatorname{char}(D)$ is positive then $c\ge2$. The case $c=0$ already satisfies the conclusion. For $c=1$, the equation $c1_D=0$ would say $1_D=0$, impossible in a nonzero ring.
+
+  *Step 2.* If $c>0$ were composite, there would be $0<a,b<c$ with $(a1_D)(b1_D)=0$. Compositeness gives a factorisation $c=ab$ with $1<a,b<c$. To apply [[ring.product-of-multiples]] here, distribute each of the $a$ ones over the $b$ ones in the second factor. Each pair contributes $1_D1_D=1_D$, so
+  $$(a1_D)(b1_D)=(ab)1_D=c1_D=0.$$
+
+  *Step 3.* Thus every positive characteristic $c$ is prime. By Step 1, any positive characteristic is at least two, so failure of primality would give the product in Step 2. Since $D$ has no zero divisors, the vanishing product would give $a1_D=0$ or $b1_D=0$. Either count would be a positive return smaller than $c$, contradicting the definition of characteristic. $\blacksquare$
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use nontriviality to exclude one and the product law to exclude composites.
+- atom: ring.characteristic
+  capability: apply
+  reason: Compare the annihilating factor with the least positive count.
+- atom: ring.product-of-multiples
+  capability: apply
+  reason: Multiply the two multiples of the identity by multiplying their counts.
+- atom: tech.choose-an-extremal-object
+  capability: apply
+  reason: A vanishing factor would supply a smaller positive annihilator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Exclude one
+  output: If $c=\operatorname{char}(D)$ is positive then $c\ge2$.
+  after: []
+- id: s2
+  title: Test a factorisation
+  output: If $c>0$ were composite, there would be $0<a,b<c$ with $(a1_D)(b1_D)=0$.
+  after: []
+- id: s3
+  title: Use the domain property
+  output: Thus every positive characteristic $c$ is prime.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ring is nonzero.
+  used_in:
+  - s1
+- hypothesis: Multiplication distributes over addition and has an identity.
+  used_in:
+  - s2
+- hypothesis: There are no nonzero zero divisors.
+  used_in:
+  - s3
+- hypothesis: D is commutative.
+  used_in: []
+  note: The proof works in any nonzero ring with identity and no zero divisors.
+lean:
+  path: lean/Arche/Lessons/Rings/Characteristic.lean
+  declaration: Arche.RingCharacteristic.domain
+  scope: In a ring with IsDomain and HasChar R c, c is zero or prime. No commutativity instance is required.
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: A proper factor would improve the minimal positive count.
+  span:
+  - s2
+  - s3
+proves: ring.characteristic.domain

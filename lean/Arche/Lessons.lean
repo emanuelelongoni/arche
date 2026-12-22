@@ -373,4 +373,9 @@ import Arche.Lessons.Cosets.CardinalIndices
 import Arche.Lessons.Rings.Axioms
 import Arche.Lessons.Rings.FormalSeries
 import Arche.Lessons.Rings.FiniteDichotomy
+import Arche.Lessons.Rings.IntegerDivisibility
+import Arche.Lessons.Rings.Subrings
+import Arche.Lessons.Rings.Characteristic
+import Arche.Lessons.Rings.BasicIdeals
+import Arche.Lessons.Rings.QuotientRings
 import Arche.Lessons.Rings.IdealLattice

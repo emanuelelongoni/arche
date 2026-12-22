@@ -1,0 +1,54 @@
+id: x.ring.ideals.gaussian.solution
+kind: solution
+cluster: ring-ideals
+status: draft
+title: Multiply an ordinary integer by the imaginary unit
+gist: The real Gaussian integers form a subring that fails absorption by the imaginary unit.
+body: |-
+  *Answer*
+
+  Take $\mathbb Z$ inside $\mathbb Z[i]$, that is, all Gaussian integers whose imaginary coefficient is zero. This is a unital subring but not an ideal.
+
+  *The argument*
+
+  *Step 1.* The elements $a+0i$ form a unital subring. The subset contains $0$ and $1$, and taking differences leaves the imaginary coefficient at $0-0=0$. This gives the additive subgroup. Multiplication mixes the two coefficients, but every contribution to the imaginary coefficient contains a zero factor, since
+  $$\operatorname{Im}((a+0i)(b+0i))=a\cdot0+0\cdot b=0.$$
+  Thus multiplication also stays inside.
+
+  *Step 2.* The subset fails left absorption. To make the product leave the real axis, use a multiplier with nonzero imaginary coefficient. Multiplying the member $1$ gives
+  $$i\cdot1=i=0+1i\notin\mathbb Z.$$
+  One such product disproves the ideal property. $\blacksquare$
+requires:
+- atom: ring.seq.roman
+  capability: apply
+  reason: Verify zero, $1$, additive closure and internal products by their coefficients.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Apply the left test with the multiplier i and the member $1$.
+source:
+  path: library/evidence/basic-ideals.md
+  original: true
+references: []
+solves: x.ring.ideals.gaussian
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the imaginary coefficient
+  output: The elements $a+0i$ form a unital subring.
+- id: s2
+  title: Choose an ambient factor
+  output: The subset fails left absorption.
+hypotheses:
+- hypothesis: The subset consists of Gaussian integers with zero imaginary coefficient.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/BasicIdeals.lean
+  declaration: Arche.BasicIdeals.gaussian
+  scope: Constructs the subring with zero imaginary coefficient and tests left multiplication of $1$ by the Gaussian
+    integer with coordinates zero and $1$.

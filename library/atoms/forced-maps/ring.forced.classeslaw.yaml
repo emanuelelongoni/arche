@@ -2,8 +2,12 @@ id: ring.forced.classeslaw
 kind: explanation
 cluster: forced-maps
 status: draft
-body: For a two-sided ideal I of R use the quotient laws. The projection π(r) = [r] onto R/I is a surjective
+body: 'For a two-sided ideal I of R use the quotient laws. The projection π(r) = [r] onto R/I is a surjective
   ring map. The names [r] and [s] agree exactly when r − s ∈ I.
+
+
+  The construction in [[ring.quotient.ring]] also gives $\ker\pi=I$. For instance, reducing integers modulo
+  $5$ identifies $12$ with $2$ and sends every multiple of $5$ to zero.'
 source:
   path: library/sources/R.p073-076.maps.json
   part: classeslaw
@@ -15,11 +19,16 @@ requires:
   reason: Both sides are needed for products of classes.
 - atom: ring.forced.map
   capability: read
-  reason: Take the laws of π as given.
+  reason: Interpret preservation of the unit by the projection.
 - atom: cat.quotients.bijection
   capability: read
   reason: Every class has a representative.
+- atom: ring.quotient.ring
+  capability: apply
+  reason: Use the coset operations to read off the projection laws.
 relations:
 - relation: illuminates
   target: ring.residues.quotient
   reason: In a commutative ring the difference test has the same form.
+title: Classes and the projection
+gist: Two representatives have the same image precisely when their difference belongs to the ideal.

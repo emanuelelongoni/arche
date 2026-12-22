@@ -280,7 +280,8 @@
       "atoms": [
         "grp.foundations.invertible-element",
         "grp.foundations.units-of-a-monoid"
-      ]
+      ],
+      "note": "The multiplicative monoid includes zero. Its invertible elements are the units."
     },
     {
       "ticket": 412,
@@ -294,7 +295,8 @@
       "status": "stronger",
       "atoms": [
         "grp.foundations.inverse-in-a-monoid-unique"
-      ]
+      ],
+      "note": "Specialise the monoid uniqueness theorem."
     },
     {
       "ticket": 412,
@@ -308,7 +310,8 @@
       "status": "stronger",
       "atoms": [
         "grp.foundations.invertible-element"
-      ]
+      ],
+      "note": "The equations use the multiplicative identity."
     },
     {
       "ticket": 412,
@@ -322,7 +325,8 @@
       "status": "stronger",
       "atoms": [
         "grp.foundations.inverse-in-a-monoid-unique"
-      ]
+      ],
+      "note": "Compare either inverse with the opposite side of the two-sided inverse."
     },
     {
       "ticket": 412,
@@ -333,9 +337,17 @@
         15
       ],
       "about": "Infinite real matrices with finitely many nonzero entries in each column form a ring with identity, while unrestricted infinite matrices cannot be multiplied.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Infinite real matrices with finitely many nonzero entries in each column form a ring with identity, while unrestricted infinite matrices cannot be multiplied."
+      "status": "exact",
+      "atoms": [
+        "ring.units.columns"
+      ],
+      "note": "The product column acts on a finitely supported vector. Composition proves associativity. The all-ones arrays give a divergent entry.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.units.columns.proof"
+        ]
+      }
     },
     {
       "ticket": 411,
@@ -360,17 +372,17 @@
         15
       ],
       "about": "In that ring the matrix with ones on the superdiagonal has the matrix with ones on the subdiagonal as right inverse, and has no left inverse.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.false-one-sided-inverse-is-two-sided.witness"
+        "ring.units.superdiagonal"
       ],
-      "gap": "We hold the same point for shifts of the natural numbers in a monoid of maps, not for matrices in a ring.",
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.foundations.false-one-sided-inverse-is-two-sided.witness"
+          "ring.units.superdiagonal.proof"
         ]
-      }
+      },
+      "note": "Use E and F for A and B, starting with coordinate 0. The zero first column prevents a left inverse."
     },
     {
       "ticket": 410,
@@ -669,8 +681,12 @@
         "grp.foundations.units-of-a-monoid"
       ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "grp.foundations.units-of-a-monoid.proof-invertibles-are-closed"
+        ]
+      },
+      "note": "The monoid theorem supplies the proof left as an exercise."
     },
     {
       "ticket": 413,
@@ -877,9 +893,19 @@
         21
       ],
       "about": "If ab is a unit, then a has a right inverse and b has a left inverse; in a commutative ring both are units.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If ab is a unit, then a has a right inverse and b has a left inverse; in a commutative ring both are units."
+      "status": "exact",
+      "atoms": [
+        "ring.units.product",
+        "ring.units.commutative"
+      ],
+      "note": "Use v for the inverse of u = ab. The inverses are bv and va.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.units.product.proof",
+          "ring.units.commutative.proof"
+        ]
+      }
     },
     {
       "ticket": 412,
@@ -890,21 +916,25 @@
         21
       ],
       "about": "The left shift after the right shift is the identity, so a product of two nonunits can be a unit.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.false-one-sided-inverse-is-two-sided.witness"
+        "ring.units.false-product.witness"
       ],
-      "gap": "The same shifts are held on the natural numbers, in a monoid and not in a ring.",
       "print": {
-        "fault": "reported",
-        "note": "The ambient structure is the set of all functions from sequences to sequences, which is not a ring (see Example 1.11). Use the ring of additive, or of linear, endomorphisms of the sequence space. Both shifts are linear, and units there are the bijective ones."
+        "fault": "false",
+        "where": "claim",
+        "note": "All self-maps under composition and pointwise addition fail distributivity, as a nonzero constant map applied to zero plus zero shows. Use real linear endomorphisms instead.",
+        "corrected": [
+          "ring.units.false-product.witness"
+        ]
       },
       "proof": {
-        "compare": "different",
+        "compare": "same",
         "atoms": [
-          "grp.foundations.false-one-sided-inverse-is-two-sided.witness"
+          "ring.units.false-product.witness"
         ]
-      }
+      },
+      "note": "L and P denote the left and right shifts on all real sequences indexed from zero."
     },
     {
       "ticket": 412,
@@ -920,8 +950,12 @@
         "grp.foundations.units-of-a-monoid"
       ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "grp.foundations.units-of-a-monoid.proof-invertibles-are-closed"
+        ]
+      },
+      "note": "Closure in the group of units."
     },
     {
       "ticket": 412,
@@ -932,12 +966,17 @@
         21
       ],
       "about": "A product of a unit and a nonunit, in either order, is a nonunit.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A product of a unit and a nonunit, in either order, is a nonunit.",
+      "status": "exact",
+      "atoms": [
+        "ring.units.mixed"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.units.mixed.proof"
+        ]
+      },
+      "note": "Remove the unit factor on its own side."
     },
     {
       "ticket": 412,
@@ -948,12 +987,17 @@
         21
       ],
       "about": "In a commutative ring ab is a unit exactly when a and b are both units.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "In a commutative ring ab is a unit exactly when a and b are both units.",
+      "status": "exact",
+      "atoms": [
+        "ring.units.commutative"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.units.commutative.proof"
+        ]
+      },
+      "note": "Reverse the one-sided equations."
     },
     {
       "ticket": 412,
@@ -964,21 +1008,26 @@
         21
       ],
       "about": "The equivalence fails in some noncommutative ring.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.false-one-sided-inverse-is-two-sided"
+        "ring.units.false-product",
+        "ring.units.false-product.witness"
       ],
-      "gap": "Held for a monoid, not for a ring.",
       "print": {
-        "fault": "reported",
-        "note": "The printed example relies on Example 1.25, whose ambient structure is not a ring. Linear maps of the sequence space repair it."
+        "fault": "false",
+        "where": "claim",
+        "note": "All self-maps under composition and pointwise addition fail distributivity, as a nonzero constant map applied to zero plus zero shows. Use real linear endomorphisms instead.",
+        "corrected": [
+          "ring.units.false-product.witness"
+        ]
       },
       "proof": {
-        "compare": "different",
+        "compare": "not-printed",
         "atoms": [
-          "grp.foundations.false-one-sided-inverse-is-two-sided"
+          "ring.units.false-product.witness"
         ]
-      }
+      },
+      "note": "Use the same corrected shift example."
     },
     {
       "ticket": 412,
@@ -989,13 +1038,18 @@
         22
       ],
       "about": "Sums of units and nonunits can be either: six small computations modulo 7 and modulo 6.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Sums of units and nonunits can be either: six small computations modulo 7 and modulo 6.",
+      "status": "exact",
+      "atoms": [
+        "ring.units.sums"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.units.sums.proof"
+        ]
       },
-      "record": "R.p021-024.divisors"
+      "record": "R.p021-024.divisors",
+      "note": "Both sums modulo 7 and all four sums modulo 6 use the displayed representatives."
     },
     {
       "ticket": 411,
@@ -2393,9 +2447,11 @@
       "about": "The units of a ring form a group.",
       "status": "stronger",
       "atoms": [
+        "x.ring.units.group",
         "grp.foundations.units-of-a-monoid"
       ],
-      "task": "none"
+      "task": "set",
+      "note": "The full exercise specialises the multiplicative monoid theorem."
     },
     {
       "ticket": 421,
@@ -2783,16 +2839,32 @@
         39
       ],
       "about": "For an element with a right inverse: two different right inverses make it a left zero divisor.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For an element with a right inverse: two different right inverses make it a left zero divisor.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "ring.units.left-divisor",
+        "x.ring.units.difference"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           39,
           39
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.units.left-divisor.proof",
+          "x.ring.units.difference.solution"
+        ]
+      },
+      "note": "Subtract the two right inverses.",
+      "print": {
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The difference is nonzero, but the definition also needs a ≠ 0. Otherwise ar = 1 forces the zero ring, contradicting distinctness.",
+        "corrected": [
+          "ring.units.left-divisor.proof",
+          "x.ring.units.difference.solution"
+        ]
       }
     },
     {
@@ -2804,17 +2876,24 @@
         39
       ],
       "about": "For an element with a right inverse: a left zero divisor is not a unit.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For an element with a right inverse: a left zero divisor is not a unit.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "ring.units.left-divisor",
+        "x.ring.units.annihilator"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           39,
           39
         ],
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.units.left-divisor.proof",
+          "x.ring.units.annihilator.solution"
+        ]
+      },
+      "note": "An inverse would recover the nonzero factor."
     },
     {
       "ticket": 412,
@@ -2825,17 +2904,24 @@
         39
       ],
       "about": "For an element with a right inverse: if it is not a unit, the right inverse is not unique.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For an element with a right inverse: if it is not a unit, the right inverse is not unique.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "ring.units.left-divisor",
+        "x.ring.units.second"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           39,
           39
         ],
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.units.left-divisor.proof",
+          "x.ring.units.second.solution"
+        ]
+      },
+      "note": "Use b for the chosen right inverse. The printed correction ba − 1 + b differs from b directly because a is a nonunit, equivalently by contraposition as in print."
     },
     {
       "ticket": 410,
@@ -2945,12 +3031,13 @@
         40
       ],
       "about": "The superdiagonal matrix of Example 1.2 has infinitely many right inverses.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "grp.foundations.false-one-sided-inverse-is-two-sided.witness"
+        "x.ring.units.first-row",
+        "ring.units.superdiagonal"
       ],
-      "gap": "We give two one-sided inverses of a shift in a monoid, not infinitely many in this ring.",
-      "task": "none"
+      "task": "set",
+      "note": "Use E for A and F for B. Classify the entire family before restricting to constant first rows."
     },
     {
       "ticket": 415,

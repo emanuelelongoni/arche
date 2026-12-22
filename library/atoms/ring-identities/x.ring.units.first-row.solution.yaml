@@ -1,0 +1,68 @@
+id: x.ring.units.first-row.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: The free first row
+gist: All right inverses are obtained by changing the first row of the subdiagonal matrix arbitrarily.
+body: |-
+  *Answer*
+
+  Let $F$ have $1$ on the subdiagonal and zeros elsewhere. The solutions are exactly $F+D$ with $D$ zero below row $0$. Even varying just the top left entry gives infinitely many.
+
+  *The argument*
+
+  *Step 1.* The equation $EX=I$ is equivalent to $E(X-F)=0$. We already have $EF=I$ by [[ring.units.superdiagonal]]. Subtracting the same matrix on both sides is reversible, and [[ring.divisors.laws]] gives $EX-EF=E(X-F)$.
+
+  *Step 2.* The difference $D=X-F$ is unrestricted in row $0$ and zero everywhere else. Only column $i+1$ contributes in row $i$ of $E$, so [[ring.units.columns]] gives
+  $$(ED)_{ij}=D_{i+1,j}.$$
+  Thus $ED=0$ exactly under the stated condition. An arbitrary real row adds at most one entry per column, so every such $F+D$ belongs to the ring and solves the original equation.
+
+  *Step 3.* The family is infinite. For each real $t$ choose the entire first row equal to $t$. Distinct parameters give different entries at $(0,0)$ and hence distinct right inverses. $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.units.superdiagonal
+  capability: apply
+  reason: Start with the subdiagonal right inverse.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Factor the difference of the two products.
+- atom: ring.units.columns
+  capability: apply
+  reason: Evaluate ED and check the support condition on the proposed solutions.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Subtract a solution
+  output: The equation $EX=I$ is equivalent to $E(X-F)=0$.
+- id: s2
+  title: Erase a row
+  output: The difference $D=X-F$ is unrestricted in row $0$ and zero everywhere else.
+  after:
+  - s1
+- id: s3
+  title: Distinct choices
+  output: The family is infinite.
+  after:
+  - s2
+hypotheses:
+- hypothesis: The product is column-finite matrix multiplication.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The only nonzero entries of E are the superdiagonal ones.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/ColumnFinite.lean
+  declaration: Arche.ColumnFinite.allInverses
+  scope: drop computes the shifted coordinate. Both equivalences, existence for every row and infinitude by
+    injective constant rows are proved.
+solves: x.ring.units.first-row

@@ -1,0 +1,64 @@
+id: ring.units.false-product.witness
+kind: witness
+cluster: ring-identities
+status: draft
+title: Two noninvertible shifts with identity product
+gist: On real sequences the left shift undoes the right shift, although neither linear map is invertible.
+body: |-
+  *The idea*
+
+  A right shift inserts a zero at the front. That makes its image too small but preserves every original entry. The left shift can therefore recover the input even though on general sequences it loses the first entry.
+
+  *The argument*
+
+  *Step 1.* Linear endomorphisms of $V=\mathbb R^{\mathbb N}$ form a ring under pointwise addition and composition. All self-maps would fail distributivity. For the constant map $c$ with value $e=(1,0,\ldots)$ and the zero map $z$, $c\circ(z+z)$ has value $e$ while $c\circ z+c\circ z$ has value $2e$. Linear maps [[lin.maps.linear]] are closed under sums, negatives and composition by the linearity equations. Their additive group laws are pointwise, composition is associative with identity, and
+  $$A(B+C)x=A(Bx)+A(Cx),\qquad (A+B)Cx=A(Cx)+B(Cx)$$
+  follow from linearity and pointwise addition respectively. Its units are exactly the bijections. An inverse undoes the map on both sides, and for a bijective linear $A$, writing $u=Ax,v=Ay$ gives $A^{-1}(su+v)=sx+y$ for real $s$, so the inverse is linear.
+
+  *Step 2.* The product of the left shift $L$ and the right shift $P$ is the identity. For $x=(x_0,x_1,\ldots)$ take
+  $$Lx=(x_1,x_2,\ldots),\qquad Px=(0,x_0,x_1,\ldots).$$
+  Selecting a coordinate or inserting zero respects sums and scalar multiples in each position. Thus both shifts belong to the ring, and deleting the inserted zero gives $LPx=x$ for every $x$.
+
+  *Step 3.* Neither factor is a unit and multiplication does not commute. Since $Le=L0=0$ the left shift fails injectivity, and since $(Px)_0=0$ the right shift misses $e$. Also $PLe=0\ne e=LPe$. Yet $LP$ is the identity, its own inverse, giving the required unit product of nonunits. $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Test the two shifts and identify the inverse map of a bijective operator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The correct ring
+  output: Linear endomorphisms of $V=\mathbb R^{\mathbb N}$ form a ring under pointwise addition and composition.
+- id: s2
+  title: Undo insertion
+  output: The product of the left shift $L$ and the right shift $P$ is the identity.
+  after:
+  - s1
+- id: s3
+  title: Lost information
+  output: Neither factor is a unit and multiplication does not commute.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/OneSidedUnits.lean
+  declaration: Arche.OneSidedUnits.shifts
+  scope: Uses Module.End.isUnit_iff for the linear bijection criterion and the inherited endomorphism ring.
+    Checks distributivity failure on unrestricted maps, both linearities, the identity product and its unit
+    status, both nonunits and unequal reverse order.
+refutes: ring.units.false-product
+relations:
+- target: grp.foundations.false-one-sided-inverse-is-two-sided.witness
+  reason: Insertion and deletion of a coordinate play the roles of the shifts of natural numbers.
+  relation: illuminates
+- target: ring.units.superdiagonal
+  reason: The matrix shifts act on finitely supported sequences, while these maps act on every real sequence.
+  relation: illuminates

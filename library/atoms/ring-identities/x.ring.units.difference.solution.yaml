@@ -1,0 +1,55 @@
+id: x.ring.units.difference.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: An element killed by the left factor
+gist: Distinct right inverses give a nonzero difference annihilated by their common left factor.
+body: |-
+  *Answer*
+
+  Yes. Both $a$ and $r-s$ are nonzero and $a(r-s)=0$.
+
+  *The argument*
+
+  *Step 1.* The first condition of [[ring.units.left-divisor]] holds with $b=r$. The given $ar=as=1$ and $r\ne s$ give exactly the two required solutions.
+
+  *Step 2.* Thus $a$ is a left zero divisor. The implication to the second condition gives $a\ne0$, since $a=0$ would force $1=0$ and $r=s$. Its witness is $r-s\ne0$, as $a(r-s)=1-1=0$ by [[ring.divisors.laws]]. $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.units.left-divisor
+  capability: apply
+  reason: Use the implication from multiple inverses to a nonzero annihilating factor.
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Check the displayed difference directly.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Apply the criterion
+  output: The first condition of [[ring.units.left-divisor]] holds with $b=r$.
+- id: s2
+  title: Identify the witness
+  output: Thus $a$ is a left zero divisor.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring has an identity and need not be commutative.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The right inverses r and s differ.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/OneSidedUnits.lean
+  declaration: Arche.OneSidedUnits.problemA
+  scope: Applies cycle, opens the pair of inverses and exhibits their nonzero difference.
+solves: x.ring.units.difference

@@ -1,0 +1,61 @@
+id: x.ring.units.group.solution
+kind: solution
+cluster: ring-identities
+status: draft
+title: Restrict the multiplicative monoid
+gist: The group of units of the multiplicative monoid uses the original ring product.
+body: |-
+  *Answer*
+
+  Yes, $R^\times$ is a group with identity $1$ and the original inverses. The point is closure, since associativity already holds on the larger set.
+
+  *The argument*
+
+  *Step 1.* The entire set $R$ is a monoid for multiplication. By [[ring.divisors.ring]] the product is associative and has identity $1$. Thus its invertible elements in [[grp.foundations.invertible-element]] are precisely the specified units.
+
+  *Step 2.* The restricted operation makes $R^\times$ a group. Apply [[grp.foundations.units-of-a-monoid]] to this monoid. The set contains $1$, is closed under products and contains the inverse of each of its members. Consequently all group laws hold inside $R^\times$. For instance the units modulo $6$ are $1,5$ by [[grp.foundations.units-mod-n-form-a-group]], and $5^2=25\equiv1\pmod6$. $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Obtain associativity and the identity.
+- atom: grp.foundations.invertible-element
+  capability: apply
+  reason: Identify ring units with invertibles in the monoid.
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: Restrict multiplication using the monoid theorem.
+- atom: grp.foundations.units-mod-n-form-a-group
+  capability: apply
+  reason: Identify exactly the two units in the example.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The ambient monoid
+  output: The entire set $R$ is a monoid for multiplication.
+- id: s2
+  title: Restriction
+  output: The restricted operation makes $R^\times$ a group.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring has an identity and need not be commutative.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/OneSidedUnits.lean
+  declaration: Arche.OneSidedUnits.groupOfUnits
+  scope: Specialises the group structure on units and checks the restricted product, identity and inverse closure.
+    The illustration uses the modulo 6 statuses in sums.
+solves: x.ring.units.group
+relations:
+- target: grp.foundations.inverse-in-a-monoid-unique
+  reason: The same inverse is recovered regardless of the choice of a left or a right inverse.
+  relation: illuminates

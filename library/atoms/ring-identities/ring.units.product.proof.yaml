@@ -1,0 +1,51 @@
+id: ring.units.product.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Regrouping the inverse equations
+gist: Multiplying the inverse of the product by the other factor gives each required inverse.
+body: |-
+  *The idea*
+
+  The equations for an inverse put $ab$ first in one order and last in the other. Associativity can expose either outside factor without exchanging $a$ and $b$.
+
+  *The argument*
+
+  *Step 1.* A right inverse of $a$ is $bv$ for $v=(ab)^{-1}$. By [[grp.foundations.invertible-element]] we have $(ab)v=v(ab)=1$. Keeping $a$ on the left gives $$a(bv)=(ab)v=1.$$
+
+  *Step 2.* A left inverse of $b$ is $va$. The other equation keeps $b$ at the right end, so $$(va)b=v(ab)=1.$$ This gives both one-sided inverses. $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.invertible-element
+  capability: apply
+  reason: Extract the two equations with the same inverse v.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The first factor
+  output: A right inverse of $a$ is $bv$ for $v=(ab)^{-1}$.
+- id: s2
+  title: The second factor
+  output: A left inverse of $b$ is $va$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring has an identity and need not be commutative.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The product ab is a unit.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/OneSidedUnits.lean
+  declaration: Arche.OneSidedUnits.products
+  scope: Regroups both equations from isUnit_iff_exists without commuting factors.
+proves: ring.units.product

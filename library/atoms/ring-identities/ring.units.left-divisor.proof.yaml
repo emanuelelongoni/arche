@@ -1,0 +1,78 @@
+id: ring.units.left-divisor.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: How the defect of a right inverse gives another
+gist: The difference of two right inverses is killed by left multiplication, and the defect $ba-1$ supplies
+  such a difference for a nonunit.
+body: |-
+  *The idea*
+
+  To keep $ab=1$ unchanged we may add anything killed by $a$ to $b$. The candidate $ba-1$ measures exactly what prevents $b$ from being a left inverse. It vanishes after multiplication by $a$ because $ab$ occurs in the resulting expression.
+
+  *The argument*
+
+  *Step 1.* Two distinct right inverses make $a$ a left zero divisor. Suppose $ar=as=1$ and $r\ne s$. If $a=0$, then $1=0$ and every $y=1y=0y=0$ by [[ring.divisors.laws]], contradicting $r\ne s$. Thus $a\ne0$. By the same subtraction laws,
+  $$r-s\ne0,\qquad a(r-s)=ar-as=1-1=0.$$
+  Both inequalities required by [[ring.divisors.roman]] now hold.
+
+  *Step 2.* A left zero divisor cannot be a unit. Take $x\ne0$ with $ax=0$. A unit would have an inverse $v$ by [[grp.foundations.invertible-element]], so associativity and [[ring.divisors.laws]] would give
+  $$x=(va)x=v(ax)=v0=0,$$
+  a contradiction.
+
+  *Step 3.* If $a$ is a nonunit then $b$ is not its only right inverse. Because $ab=1$, the equation $ba=1$ would make $b$ a two-sided inverse. Thus $ba-1\ne0$ and $c=ba-1+b$ differs from $b$. By distributivity and [[ring.divisors.laws]],
+  $$ac=(ab)a-a+ab=a-a+1=1.$$
+  This supplies a second right inverse.
+
+  *Step 4.* Each of the three conditions implies both others. The implications run from multiple right inverses to a left zero divisor to a nonunit and back to multiple right inverses. Taking two consecutive implications supplies each reverse direction. $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.laws
+  capability: apply
+  reason: Distribute over subtraction and multiply zero in both directions.
+- atom: ring.divisors.roman
+  capability: apply
+  reason: Check both nonzero conditions on the difference and its annihilator.
+- atom: grp.foundations.invertible-element
+  capability: apply
+  reason: Use the two inverse equations separately to exclude a unit and to show the correction is nonzero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Difference
+  output: Two distinct right inverses make $a$ a left zero divisor.
+- id: s2
+  title: Cancellation
+  output: A left zero divisor cannot be a unit.
+- id: s3
+  title: Correction
+  output: If $a$ is a nonunit then $b$ is not its only right inverse.
+- id: s4
+  title: Equivalence
+  output: Each of the three conditions implies both others.
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The ring has an identity and need not be commutative.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: A particular b satisfies ab = 1.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/OneSidedUnits.lean
+  declaration: Arche.OneSidedUnits.cycle
+  scope: Combines leftDivisor (including the trivial-ring check), nonunit and another using the explicit correction
+    b*a−1+b.
+proves: ring.units.left-divisor

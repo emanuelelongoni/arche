@@ -1,0 +1,81 @@
+id: ring.units.columns.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Why columns suffice
+gist: A column of a product is a finite linear combination of columns of the left factor.
+body: |-
+  *The idea*
+
+  A column records where a matrix sends one coordinate vector. Finite columns keep each image in the space of finitely supported vectors. On that space the rule for multiplying matrices comes from composing linear maps, so even associativity can be checked without interchanging infinite sums.
+
+  *The argument*
+
+  *Step 1.* An unrestricted entry sum can diverge. If every entry of both matrices is $1$, the first $n$ terms of each entry sum add up to $n$, which grows without bound.
+
+  *Step 2.* The column-finite matrices correspond bijectively to linear endomorphisms of the real vector space $V$ of finitely supported sequences. Here an endomorphism is a linear map [[lin.maps.linear]] from $V$ to itself. Write $e_j$ for the vector with its sole $1$ at index $j$ and zeros elsewhere, and $A_j$ for column $j$. Since $x\in V$ has a unique finite expansion, the prescription
+  $$T_Ax=\sum_{j\in\operatorname{supp}x} x_j A_j$$
+  is linear by collecting coefficients over the union of any two supports. The output has support in a finite union of finite column supports. Conversely, every linear map $T:V\to V$ gives these columns by $A_j=T e_j$, and linearity then forces $T=T_A$.
+
+  *Step 3.* Matrix multiplication is closed and represents composition. Because $B_j$ has finite support, the image of $e_j$ is
+  $$T_A(T_B e_j)=T_A B_j=\sum_{k\in\operatorname{supp}B_j}B_{kj}A_k.$$
+  This vector lies in $V$ and its $i$th coordinate is exactly the proposed product entry. For example, if $B_0=2e_1-e_4$, then $(AB)_0=2A_1-A_4$ even if the first row of $A$ has infinitely many nonzero entries.
+
+  *Step 4.* The operations give a ring with the stated identity. Adding or negating columns adds or negates their maps and preserves finite support, so the additive abelian group laws hold coordinatewise with the zero matrix. Composition is associative since both bracketings send $x$ to $T_A(T_B(T_C x))$. Linearity on the left and pointwise addition on the right give
+  $$T_A((T_B+T_C)x)=T_A(T_Bx)+T_A(T_Cx),\qquad (T_A+T_B)(T_Cx)=T_A(T_Cx)+T_B(T_Cx).$$
+  The diagonal matrix sends every $e_j$ to itself, so composition on either side leaves the map unchanged. The bijection transfers all the laws of [[ring.divisors.ring]] to the matrices. $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: lin.maps.linear
+  capability: read
+  reason: Specify the maps that preserve finite coordinate expansions.
+- atom: ring.divisors.ring
+  capability: apply
+  reason: Collect both distributive laws and the other axioms after transport.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: The obstruction
+  output: An unrestricted entry sum can diverge.
+- id: s2
+  title: Columns and vectors
+  output: The column-finite matrices correspond bijectively to linear endomorphisms of the real vector space
+    $V$ of finitely supported sequences.
+- id: s3
+  title: The product column
+  output: Matrix multiplication is closed and represents composition.
+  after:
+  - s2
+- id: s4
+  title: Ring laws
+  output: The operations give a ring with the stated identity.
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The entries are real and indices run over the natural numbers.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: Every column has finite support.
+  used_in:
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Rings/ColumnFinite.lean
+  declaration: Arche.ColumnFinite.laws
+  scope: Mat represents matrices by linear endomorphisms. Finsupp.lift and recover give both inverse equations.
+    The finite product column, pointwise addition, negatives, zero, identity, associativity, distributivity
+    and divergence of the constant product series are checked. The additive group is inherited from linear
+    maps.
+proves: ring.units.columns

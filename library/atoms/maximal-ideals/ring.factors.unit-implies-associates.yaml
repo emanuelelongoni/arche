@@ -1,0 +1,19 @@
+id: ring.factors.unit-implies-associates
+kind: statement
+cluster: maximal-ideals
+status: draft
+title: Unit multiples divide each other
+gist: Unit related elements are mutual divisors in every commutative ring with identity.
+body: Let $a,b$ belong to a commutative ring with identity. If $b=ua$ for a unit $u$, then $a\mid b$ and $b\mid
+  a$.
+source:
+  path: library/evidence/radical-units.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.unit-related
+  capability: read
+  reason: Recognise the condition on the multiplier.
+- atom: ring.factors.associates
+  capability: read
+  reason: Read both divisibility assertions.

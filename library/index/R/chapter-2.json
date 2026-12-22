@@ -2061,9 +2061,16 @@
         61
       ],
       "about": "Why 1 - ra is a unit for every r exactly when a lies in every maximal ideal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Why 1 - ra is a unit for every r exactly when a lies in every maximal ideal."
+      "status": "exact",
+      "atoms": [
+        "ring.jacobson.units"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.jacobson.units.proof"
+        ]
+      }
     },
     {
       "ticket": 446,
@@ -2074,11 +2081,15 @@
         61
       ],
       "about": "The Jacobson radical consists of the a for which 1 - ra is a unit for all r.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The Jacobson radical consists of the a for which 1 - ra is a unit for all r.",
+      "status": "exact",
+      "atoms": [
+        "ring.jacobson.units"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.jacobson.units.proof"
+        ]
       }
     },
     {
@@ -2090,11 +2101,18 @@
         61
       ],
       "about": "The nilradical lies in the Jacobson radical; so 1 - ra is a unit for nilpotent a and any r.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The nilradical lies in the Jacobson radical; so 1 - ra is a unit for nilpotent a and any r.",
+      "status": "exact",
+      "atoms": [
+        "ring.nilradical.jacobson",
+        "ring.jacobson.nilpotent",
+        "ring.jacobson.strict"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.nilradical.jacobson.proof",
+          "ring.jacobson.nilpotent.proof"
+        ]
       }
     },
     {
@@ -2106,9 +2124,28 @@
         62
       ],
       "about": "Two proofs that R modulo its Jacobson radical has zero Jacobson radical: by the correspondence of maximal ideals, and by lifting units.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Two proofs that R modulo its Jacobson radical has zero Jacobson radical: by the correspondence of maximal ideals, and by lifting units."
+      "status": "exact",
+      "atoms": [
+        "ring.jacobson.quotient",
+        "ring.jacobson.lift-unit"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.jacobson.quotient.proof-by-lifting",
+          "ring.jacobson.quotient.proof-by-correspondence",
+          "ring.jacobson.lift-unit.proof"
+        ]
+      },
+      "print": {
+        "fault": "misprint",
+        "where": "proof",
+        "note": "With z = y(1 − rx) − 1 the product is 1 + z. Apply the unit criterion to z with multiplier −1 to obtain that sign.",
+        "corrected": [
+          "ring.jacobson.lift-unit.proof",
+          "ring.jacobson.quotient.proof-by-lifting"
+        ]
+      }
     },
     {
       "ticket": 446,
@@ -2119,15 +2156,26 @@
         62
       ],
       "about": "The Jacobson radical of R modulo its Jacobson radical is zero.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The Jacobson radical of R modulo its Jacobson radical is zero.",
+      "status": "exact",
+      "atoms": [
+        "ring.jacobson.quotient",
+        "ring.jacobson.lift-unit"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "Commutativity is omitted from the statement, although the definition and proof assume it."
+        "fault": "incomplete",
+        "note": "Commutativity is omitted from the statement, although the definition and proof assume it.",
+        "where": "claim",
+        "corrected": [
+          "ring.jacobson.quotient"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.jacobson.quotient.proof-by-lifting",
+          "ring.jacobson.quotient.proof-by-correspondence",
+          "ring.jacobson.lift-unit.proof"
+        ]
       }
     },
     {
@@ -2139,18 +2187,31 @@
         63
       ],
       "about": "Mutual divisors against associates (unit multiples); every domain is strongly associate.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.unit-related",
+        "ring.factors.strongly-associate",
+        "ring.factors.unit-implies-associates",
+        "ring.factors.domain-strong",
+        "ring.factors.false-unit-multiple",
+        "ring.factors.false-unit-multiple.witness",
         "ring.factors.associates",
         "ring.factors.prime-is-irreducible.proof"
       ],
-      "gap": "Our atom uses the word associates for mutual divisors, says that the unit factor needs an argument, and gives none as a statement. Strongly associate rings are missing.",
       "print": {
-        "fault": "reported",
-        "note": "From b(1 - st) = 0 in a domain the text gets st = 1 without excluding b = 0. For b = 0 both elements are 0 and the claim is trivial."
+        "fault": "edge-case",
+        "note": "From b(1 - st) = 0 in a domain the text gets st = 1 without excluding b = 0. For b = 0 both elements are 0 and the claim is trivial.",
+        "where": "proof",
+        "corrected": [
+          "ring.factors.domain-strong.proof"
+        ]
       },
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.unit-implies-associates.proof",
+          "ring.factors.domain-strong.proof"
+        ]
       }
     },
     {
@@ -2248,9 +2309,16 @@
         63
       ],
       "about": "If 1 - st lies in the Jacobson radical then s is a unit, so mutual divisors related by s and t are associates.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "If 1 - st lies in the Jacobson radical then s is a unit, so mutual divisors related by s and t are associates."
+      "status": "exact",
+      "atoms": [
+        "ring.jacobson.factor"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.jacobson.factor.proof"
+        ]
+      }
     },
     {
       "ticket": 446,
@@ -2261,11 +2329,15 @@
         63
       ],
       "about": "A commutative ring whose zero divisors all lie in its Jacobson radical is strongly associate.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A commutative ring whose zero divisors all lie in its Jacobson radical is strongly associate.",
+      "status": "exact",
+      "atoms": [
+        "ring.jacobson.strong"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.jacobson.strong.proof"
+        ]
       }
     },
     {

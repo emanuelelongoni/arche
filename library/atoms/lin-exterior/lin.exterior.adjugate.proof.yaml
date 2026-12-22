@@ -1,0 +1,55 @@
+id: lin.exterior.adjugate.proof
+kind: proof
+cluster: lin-exterior
+status: draft
+title: Expanding along a row that occurs twice
+gist: The entries off the diagonal are determinants with two equal rows.
+body: |-
+  *The idea*
+
+  Expanding $\det A$ along row $k$ uses the same smaller determinants as column $k$ of $\operatorname{adj}(A)$. If the entries of another row are used with them, the result is the determinant of a matrix in which this row occurs twice.
+
+  *The argument*
+
+  *Step 1.* We have $\det A=\sum_ja_{kj}\operatorname{adj}(A)_{jk}$ for each $k$. The determinant is linear in row $k$. So it is $\sum_ja_{kj}\det A_{kj}$, where $A_{kj}$ arises from $A$ when row $k$ is replaced by the unit row with $1$ at place $j$. Move this row to the top and column $j$ to the left. This takes $(k-1)+(j-1)$ exchanges of neighbours. The matrix is then block triangular with the blocks $(1)$ and $A$ without row $k$ and column $j$. By [[lin.exterior.block-triangular]] $\det A_{kj}=\operatorname{adj}(A)_{jk}$.
+
+  *Step 2.* We have $A\operatorname{adj}(A)=(\det A)I$. The entry in row $i$ and column $k$ is $\sum_ja_{ij}\operatorname{adj}(A)_{jk}$. For $i=k$ this is $\det A$ by the first step. For $i\ne k$ it is the expansion along row $k$ of the matrix that arises from $A$ when row $k$ is replaced by row $i$. This matrix has two equal rows, so its determinant is $0$.
+
+  *Step 3.* We have $\operatorname{adj}(A)A=(\det A)I$, and entry $i$ of $\operatorname{adj}(A)b$ is the determinant of $A$ with column $i$ replaced by $b$. For the first claim apply the second step to $A^{\mathsf T}$, whose adjugate is the transpose of $\operatorname{adj}(A)$. For the second, row $i$ of $\operatorname{adj}(A)$ does not depend on column $i$ of $A$. So entry $i$ of $\operatorname{adj}(A)b$ is entry $(i,i)$ of $\operatorname{adj}(A')A'$ for the changed matrix $A'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.adjugate
+requires:
+- atom: lin.exterior.block-triangular
+  capability: apply
+  reason: Evaluate a determinant with a unit row.
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Use linearity in one row.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\det A=\sum_ja_{kj}\operatorname{adj}(A)_{jk}$ for each $k$.
+  title: Expansion along a row
+- id: s2
+  output: We have $A\operatorname{adj}(A)=(\det A)I$.
+  title: The first product
+  after:
+  - s1
+- id: s3
+  output: We have $\operatorname{adj}(A)A=(\det A)I$, and entry $i$ of $\operatorname{adj}(A)b$ is the determinant
+    of $A$ with column $i$ replaced by $b$.
+  title: The second product and the column rule
+  after:
+  - s2
+hypotheses:
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s1
+  - s2

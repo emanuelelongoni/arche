@@ -1,0 +1,47 @@
+id: x.lin.exterior.minimum-matrix.solution
+kind: solution
+cluster: lin-exterior
+status: draft
+title: Counting common elements
+gist: The minimum of two numbers counts what two initial segments share.
+body: |-
+  *The answer*
+
+  $\det M=1$, and so $M^{-1}$ has integer entries.
+
+  *The argument*
+
+  *Step 1.* We have $M=LL^{\mathsf T}$, where $L$ has the entry $1$ in row $i$ and column $k$ for $k\le i$ and $0$ otherwise. The entry of $LL^{\mathsf T}$ in row $i$ and column $j$ is the number of $k$ with $k\le i$ and $k\le j$. This is $\min(i,j)$.
+
+  *Step 2.* We have $\det M=1$, and $M^{-1}$ has integer entries. $L$ is triangular with ones on the diagonal, so $\det L=\det L^{\mathsf T}=1$. By [[lin.exterior.multiplicative]] $\det M=1$. For $n\ge1$ [[lin.exterior.adjugate]] gives $M\operatorname{adj}(M)=I$, and the adjugate has integer entries. For $n=0$ there is nothing to show. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+solves: x.lin.exterior.minimum-matrix
+requires:
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Take the determinant of a product of triangular matrices.
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: Obtain an integral inverse from the determinant.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $M=LL^{\mathsf T}$, where $L$ has the entry $1$ in row $i$ and column $k$ for $k\le i$ and $0$
+    otherwise.
+  title: Factor the matrix
+- id: s2
+  output: We have $\det M=1$, and $M^{-1}$ has integer entries.
+  title: The determinant and the inverse
+  after:
+  - s1
+hypotheses:
+- hypothesis: The entries are the minima of row and column number.
+  used_in:
+  - s1

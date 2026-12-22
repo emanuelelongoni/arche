@@ -1,0 +1,57 @@
+id: lin.exterior.odd-alternating.proof-by-pairing-permutations
+kind: proof
+cluster: lin-exterior
+status: draft
+title: Every permutation meets its inverse
+gist: The terms for a permutation and its inverse cancel, and in odd size no remaining permutation is its own inverse.
+body: |-
+  *The idea*
+
+  The product for $\sigma^{-1}$ uses the mirrored entries of the product for $\sigma$. Each of the $n$ entries changes its sign, and $n$ is odd.
+
+  *The argument*
+
+  Write $t_\sigma=\operatorname{sgn}(\sigma)\prod_ja_{\sigma(j)j}$, so that $\det A=\sum_\sigma t_\sigma$.
+
+  *Step 1.* If $\sigma(j)=j$ for some $j$, then $t_\sigma=0$. The product contains $a_{jj}=0$.
+
+  *Step 2.* If $\sigma$ has no fixed point, then $\sigma\ne\sigma^{-1}$. If $\sigma=\sigma^{-1}$, the elements $j$ and $\sigma(j)\ne j$ form pairs. They would divide $n$ elements into pairs, although $n$ is odd.
+
+  *Step 3.* We have $\det A=0$. For every $\sigma$ put $i=\sigma^{-1}(j)$ in the product for $\sigma^{-1}$:
+  $$\prod_ja_{\sigma^{-1}(j)j}=\prod_ia_{i\sigma(i)}=(-1)^n\prod_ia_{\sigma(i)i}.$$
+  The signs of $\sigma$ and $\sigma^{-1}$ agree, so $t_{\sigma^{-1}}=-t_\sigma$. By the first step only permutations without fixed points matter. By the second step they fall into pairs of a permutation and its inverse, and the two terms of a pair cancel. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.odd-alternating
+requires:
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: Use the definition by permutations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\sigma(j)=j$ for some $j$, then $t_\sigma=0$.
+  title: Permutations with a fixed point
+- id: s2
+  output: If $\sigma$ has no fixed point, then $\sigma\ne\sigma^{-1}$.
+  title: A permutation without fixed points is not its own inverse
+- id: s3
+  output: We have $\det A=0$.
+  title: Pairs cancel
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $n$ is odd.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The diagonal entries are $0$.
+  used_in:
+  - s1

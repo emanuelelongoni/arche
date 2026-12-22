@@ -1,0 +1,47 @@
+id: lin.exterior.rank-one-change.proof
+kind: proof
+cluster: lin-exterior
+status: draft
+title: At most one column can use the change
+gist: All added columns are multiples of the same one, so two of them cannot occur together.
+body: |-
+  *The idea*
+
+  Column $j$ of the new matrix is $a_j+v_ju$. Multiply out. A term that takes $u$ from two columns is $0$.
+
+  *The argument*
+
+  *Step 1.* We have $\det(A+uv^{\mathsf T})=\det A+\sum_jv_j\det A^{(j)}$, where $A^{(j)}$ arises from $A$ when column $j$ is replaced by $u$. The determinant is multilinear in the columns $a_j+v_ju$. The terms with $u$ in two or more columns vanish, because the determinant is alternating.
+
+  *Step 2.* We have $\det A^{(j)}=(\operatorname{adj}(A)u)_j$, and the sum is $v^{\mathsf T}\operatorname{adj}(A)u$. This is the last statement of [[lin.exterior.adjugate]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.rank-one-change
+requires:
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Expand an alternating multilinear function.
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: Read a determinant with one column replaced.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\det(A+uv^{\mathsf T})=\det A+\sum_jv_j\det A^{(j)}$, where $A^{(j)}$ arises from $A$ when column
+    $j$ is replaced by $u$.
+  title: Expand the determinant
+- id: s2
+  output: We have $\det A^{(j)}=(\operatorname{adj}(A)u)_j$, and the sum is $v^{\mathsf T}\operatorname{adj}(A)u$.
+  title: Recognise the adjugate
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s1

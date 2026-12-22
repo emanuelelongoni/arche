@@ -1,0 +1,21 @@
+id: lin.exterior.odd-alternating.comparison
+kind: comparison
+cluster: lin-exterior
+status: draft
+title: Letters or pairs
+gist: One proof avoids a division by two through letters, and the other never needs to divide.
+body: |-
+  The proof by the transpose [[lin.exterior.odd-alternating.proof-by-the-transpose]] shows a general method. An identity that holds for letters holds in every commutative ring. For letters one may divide by $2$, even if the ring one has in mind does not allow it.
+
+  The proof by pairing permutations [[lin.exterior.odd-alternating.proof-by-pairing-permutations]] works in the given ring and shows the cancellation itself. For even $n$ the terms of $\sigma$ and $\sigma^{-1}$ are equal. Permutations that consist of pairs then survive on their own, and this leads to the Pfaffian, whose square is the determinant.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.exterior.odd-alternating.proof-by-the-transpose
+- lin.exterior.odd-alternating.proof-by-pairing-permutations
+requires:
+- atom: lin.exterior.odd-alternating
+  capability: read
+  reason: Know the statement that is proved in two ways.

@@ -1,0 +1,21 @@
+id: lin.exterior.cauchy-binet.comparison
+kind: comparison
+cluster: lin-exterior
+status: draft
+title: Collecting terms or comparing coefficients
+gist: One proof sorts the terms of an expansion, and the other finds the whole sum as one coefficient.
+body: |-
+  The proof by expansion [[lin.exterior.cauchy-binet.proof-by-expansion]] is the direct one. It is the proof of the product rule with more columns than places. It shows that the formula is about choosing $m$ of $n$ intermediate coordinates.
+
+  The proof by comparing coefficients [[lin.exterior.cauchy-binet.proof-by-comparing-coefficients]] gives a reason why the sum over $S$ appears at all: it is the sum of the principal minors of $BA$, which is a coefficient of a characteristic polynomial. Other coefficients give more. The sum of the principal minors of size $k$ is the same for $AB$ and $BA$, for every $k$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+compares:
+- lin.exterior.cauchy-binet.proof-by-expansion
+- lin.exterior.cauchy-binet.proof-by-comparing-coefficients
+requires:
+- atom: lin.exterior.cauchy-binet
+  capability: read
+  reason: Know the formula that is proved in two ways.

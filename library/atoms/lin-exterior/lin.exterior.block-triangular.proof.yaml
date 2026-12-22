@@ -1,0 +1,48 @@
+id: lin.exterior.block-triangular.proof
+kind: proof
+cluster: lin-exterior
+status: draft
+title: Using uniqueness twice
+gist: As a function of the first columns the determinant is a multiple of det A, and the factor is found in the
+  same way.
+body: |-
+  *The idea*
+
+  Fix $C$ and $D$. The left side is alternating and multilinear in the columns of $A$, so it is a constant times $\det A$. The constant is the value at $A=I$.
+
+  *The argument*
+
+  *Step 1.* The left side is $\det A$ times its value for $A=I$. It is an alternating multilinear function of the $m$ columns of $A$, because these columns are only extended by zeros. Use [[lin.exterior.characterised]].
+
+  *Step 2.* For $A=I$ the left side is $\det D$ times its value for $A=I$ and $D=I$. It is an alternating multilinear function of the $n$ rows of $D$, since a matrix and its transpose have the same determinant.
+
+  *Step 3.* For $A=I$ and $D=I$ the determinant is $1$. The matrix is upper triangular with ones on the diagonal. In a product that is not $0$ we need $\sigma(j)\le j$ for all $j$, and this forces $\sigma=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.block-triangular
+requires:
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Recognise multiples of a determinant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The left side is $\det A$ times its value for $A=I$.
+  title: Take out det A
+- id: s2
+  output: For $A=I$ the left side is $\det D$ times its value for $A=I$ and $D=I$.
+  title: Take out det D
+- id: s3
+  output: For $A=I$ and $D=I$ the determinant is $1$.
+  title: The factor is one
+hypotheses:
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s1
+  - s2

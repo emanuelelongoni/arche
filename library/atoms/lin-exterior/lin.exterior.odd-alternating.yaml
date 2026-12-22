@@ -1,0 +1,17 @@
+id: lin.exterior.odd-alternating
+kind: statement
+cluster: lin-exterior
+status: draft
+title: Alternating matrices of odd size
+gist: An alternating matrix of odd size always has determinant zero, so an alternating form needs an even number
+  of dimensions.
+body: Let $R$ be a commutative ring and let $A$ be an $n$ by $n$ matrix over $R$ with $n$ odd, $a_{ji}=-a_{ij}$
+  for all $i,j$, and $a_{ii}=0$ for all $i$. Then $\det A=0$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinant over a ring.

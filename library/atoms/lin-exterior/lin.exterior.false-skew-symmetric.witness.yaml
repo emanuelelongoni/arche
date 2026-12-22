@@ -1,0 +1,24 @@
+id: lin.exterior.false-skew-symmetric.witness
+kind: witness
+cluster: lin-exterior
+status: draft
+title: One entry in characteristic two
+gist: When one is its own negative, the diagonal can be anything.
+body: |-
+  Over the field with two elements let $A=(1)$, a matrix of size $1$. Since $-1=1$, we have $A^{\mathsf T}=-A$. But $\det A=1\ne0$.
+
+  *What is true*
+
+  From $A^{\mathsf T}=-A$ it follows that $2a_{ii}=0$. So the diagonal is $0$ if $2$ is not a divisor of zero in the ring, and then the claim holds. In general one has to assume that the diagonal is $0$ [[lin.exterior.odd-alternating]].
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+refutes: lin.exterior.false-skew-symmetric
+requires:
+- atom: lin.exterior.false-skew-symmetric
+  capability: read
+  reason: Test the claim for size one.
+parts:
+- id: what-is-true
+  title: What is true

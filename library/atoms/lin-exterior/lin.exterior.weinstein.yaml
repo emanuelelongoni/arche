@@ -1,0 +1,19 @@
+id: lin.exterior.weinstein
+kind: statement
+cluster: lin-exterior
+status: draft
+title: Exchanging the order inside a determinant
+gist: A large determinant of the form I + AB equals a small one with the factors exchanged.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix and $B$ an $n$ by $m$ matrix over a commutative ring $R$. Then
+  $$\det(I_m+AB)=\det(I_n+BA),$$
+  and in the polynomial ring $R[t]$
+  $$t^n\det(tI_m+AB)=t^m\det(tI_n+BA).$$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinant over a ring.

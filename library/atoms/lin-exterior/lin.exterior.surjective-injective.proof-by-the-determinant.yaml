@@ -1,0 +1,50 @@
+id: lin.exterior.surjective-injective.proof-by-the-determinant
+kind: proof
+cluster: lin-exterior
+status: draft
+title: A right inverse makes the determinant invertible
+gist: Reaching the unit columns gives a right inverse, and the determinant turns it into a two-sided one.
+body: |-
+  *The idea*
+
+  Surjectivity says that $AB=I$ for some $B$. For determinants there is no difference between left and right.
+
+  *The argument*
+
+  *Step 1.* The element $\det A$ is invertible in $R$. Choose $b_j$ with $Ab_j=e_j$ and let $B$ have the columns $b_j$. Then $AB=I$, so $\det A\det B=1$ by [[lin.exterior.multiplicative]].
+
+  *Step 2.* If $Ax=0$, then $x=0$. For $n=0$ this is clear. For $n\ge1$ [[lin.exterior.adjugate]] gives $(\det A)x=\operatorname{adj}(A)Ax=0$. Multiply by the inverse of $\det A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.surjective-injective
+requires:
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Take the determinant of a product.
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: Obtain a left inverse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The element $\det A$ is invertible in $R$.
+  title: The determinant is invertible
+- id: s2
+  output: If $Ax=0$, then $x=0$.
+  title: The map is injective
+  after:
+  - s1
+hypotheses:
+- hypothesis: The map is surjective.
+  used_in:
+  - s1
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s1
+  - s2

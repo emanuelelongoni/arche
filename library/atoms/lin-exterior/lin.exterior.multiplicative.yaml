@@ -1,0 +1,19 @@
+id: lin.exterior.multiplicative
+kind: statement
+cluster: lin-exterior
+status: draft
+title: The determinant of a product
+gist: Volumes are multiplied when one map follows another.
+body: Let $A$ and $B$ be $n$ by $n$ matrices over a commutative ring. Then $\det(AB)=\det A\cdot\det B$.
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+requires:
+- atom: lin.exterior.determinant
+  capability: read
+  reason: Know the determinant over a ring.
+relations:
+- relation: generalises
+  target: grp.linear.determinant-laws
+  reason: The product rule is stated there over fields.

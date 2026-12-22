@@ -1,0 +1,47 @@
+id: lin.exterior.characterised.proof
+kind: proof
+cluster: lin-exterior
+status: draft
+title: Expanding every column
+gist: Only the terms in which every unit column occurs once survive, and sorting them produces the sign.
+body: |-
+  *The idea*
+
+  Write each column as a combination of unit columns and multiply out. If a unit column is used twice, the term is $0$. What remains is one term for each permutation.
+
+  *The argument*
+
+  *Step 1.* We have $f(a_1,\ldots,a_n)=\det(a_1,\ldots,a_n)f(e_1,\ldots,e_n)$. With $a_j=\sum_ia_{ij}e_i$, linearity gives
+  $$f(a_1,\ldots,a_n)=\sum_{\sigma}a_{\sigma(1)1}\cdots a_{\sigma(n)n}\,f(e_{\sigma(1)},\ldots,e_{\sigma(n)}),$$
+  where $\sigma$ runs through all maps from $\{1,\ldots,n\}$ to itself. If $\sigma$ is not injective, two columns are equal and the term is $0$. If $\sigma$ is a permutation, exchanging columns brings them into the order $e_1,\ldots,e_n$. Each exchange changes the sign, so the value is $\operatorname{sgn}(\sigma)f(e_1,\ldots,e_n)$.
+
+  *Step 2.* The determinant is alternating and multilinear, and it is $1$ at the identity matrix. Each product contains exactly one entry from each column, so it is linear in each. Let the columns $j$ and $k$ be equal, with $j\ne k$, and let $\tau$ exchange $j$ and $k$. The products for $\sigma$ and $\sigma\tau$ are equal and have opposite signs. So the terms cancel in pairs. For the identity matrix only $\sigma=1$ gives a product that is not $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.characterised
+requires:
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: Use the definition by permutations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $f(a_1,\ldots,a_n)=\det(a_1,\ldots,a_n)f(e_1,\ldots,e_n)$.
+  title: Every such function is a multiple of the determinant
+- id: s2
+  output: The determinant is alternating and multilinear, and it is $1$ at the identity matrix.
+  title: The determinant is such a function
+hypotheses:
+- hypothesis: $R$ is commutative.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f$ is alternating and multilinear.
+  used_in:
+  - s1

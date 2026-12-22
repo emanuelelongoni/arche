@@ -1,0 +1,62 @@
+id: lin.exterior.cauchy-binet.proof-by-comparing-coefficients
+kind: proof
+cluster: lin-exterior
+status: draft
+title: Principal minors of the product in the other order
+gist: The large product BA has the same characteristic information as the small one, and one coefficient of it is
+  the sum in question.
+body: |-
+  *The idea*
+
+  The matrix $BA$ has size $n$. Its principal submatrix for the set $S$ is $B_SA_S$, a product of square matrices. The sum of these minors is a coefficient of $\det(tI_n+BA)$. This polynomial is $\det(tI_m+AB)$ up to a power of $t$, and there the same coefficient is $\det(AB)$.
+
+  *The argument*
+
+  Let $R$ be the ring.
+
+  *Step 1.* For an $n$ by $n$ matrix $C$ and $0\le m\le n$, the coefficient of $t^{n-m}$ in $\det(tI_n+C)$ is the sum of $\det C_{S,S}$ over all sets $S$ of $m$ elements, where $C_{S,S}$ has the rows and columns with numbers in $S$. Row $i$ of $tI_n+C$ is $te_i$ plus row $i$ of $C$. Expand in all rows. Choose the rows of $C$ for $i\in S$ and $te_i$ for the others. This gives $t^{n-|S|}$ times a determinant with unit rows outside $S$, and expanding along these rows leaves $\det C_{S,S}$.
+
+  *Step 2.* For every set $S$ of $m$ elements $\det(BA)_{S,S}=\det B_S\det A_S$. The entries of $BA$ with row and column in $S$ use only the rows of $B$ and the columns of $A$ with numbers in $S$. So $(BA)_{S,S}=B_SA_S$, and both factors have size $m$. Use [[lin.exterior.multiplicative]].
+
+  *Step 3.* We have $\det(AB)=\sum_S\det A_S\det B_S$. By [[lin.exterior.weinstein]] $t^n\det(tI_m+AB)=t^m\det(tI_n+BA)$. Compare the coefficients of $t^n$. On the left it is the constant term of $\det(tI_m+AB)$, which is $\det(AB)$. On the right it is the coefficient of $t^{n-m}$ in $\det(tI_n+BA)$ if $m\le n$. By the first two steps this is the sum. If $m>n$, the coefficient on the right is $0$, and there is no $S$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.cauchy-binet
+requires:
+- atom: lin.exterior.weinstein
+  capability: apply
+  reason: Compare the determinants for $AB$ and $BA$.
+- atom: lin.exterior.multiplicative
+  capability: apply
+  reason: Take the determinant of a product of square matrices.
+- atom: lin.exterior.characterised
+  capability: apply
+  reason: Expand a determinant in its rows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For an $n$ by $n$ matrix $C$ and $0\le m\le n$, the coefficient of $t^{n-m}$ in $\det(tI_n+C)$ is the
+    sum of $\det C_{S,S}$ over all sets $S$ of $m$ elements, where $C_{S,S}$ has the rows and columns with numbers
+    in $S$.
+  title: A coefficient as a sum of minors
+- id: s2
+  output: For every set $S$ of $m$ elements $\det(BA)_{S,S}=\det B_S\det A_S$.
+  title: Principal minors of BA
+- id: s3
+  output: We have $\det(AB)=\sum_S\det A_S\det B_S$.
+  title: Compare one coefficient
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s1
+  - s2
+  - s3

@@ -1,0 +1,46 @@
+id: x.lin.exterior.lagrange.solution
+kind: solution
+cluster: lin-exterior
+status: draft
+title: A two by two determinant
+gist: The left side is the determinant of a matrix times its transpose.
+body: |-
+  *The answer*
+
+  Both sides are $\det(AA^{\mathsf T})$ for the matrix $A$ with the rows $x$ and $y$. Equality holds for real numbers exactly when the two rows are dependent.
+
+  *The argument*
+
+  *Step 1.* The identity holds, since both sides are $\det(AA^{\mathsf T})$ for $A=\begin{pmatrix}x_1&\cdots&x_n\\y_1&\cdots&y_n\end{pmatrix}$. The matrix $AA^{\mathsf T}$ has the entries $\sum x_i^2$, $\sum x_iy_i$ and $\sum y_i^2$. So its determinant is the left side. By [[lin.exterior.cauchy-binet]] with $B=A^{\mathsf T}$ it is the sum of $(\det A_S)^2$ over all pairs $S=\{i<j\}$, and $\det A_S=x_iy_j-x_jy_i$.
+
+  *Step 2.* For real numbers equality holds if and only if the rows $x$ and $y$ are dependent. A sum of squares is $0$ exactly when $x_iy_j=x_jy_i$ for all $i<j$. If $x=0$, the rows are dependent. If some $x_i\ne0$, then $y_j=(y_i/x_i)x_j$ for all $j$. Conversely, for dependent rows all these differences are $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+solves: x.lin.exterior.lagrange
+requires:
+- atom: lin.exterior.cauchy-binet
+  capability: apply
+  reason: Write the determinant as a sum over pairs of columns.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The identity holds, since both sides are $\det(AA^{\mathsf T})$ for $A=\begin{pmatrix}x_1&\cdots&x_n\\y_1&\cdots&y_n\end{pmatrix}$.
+  title: Recognise a determinant
+- id: s2
+  output: For real numbers equality holds if and only if the rows $x$ and $y$ are dependent.
+  title: The case of equality
+  after:
+  - s1
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s1
+- hypothesis: The numbers are real, in the second part.
+  used_in:
+  - s2

@@ -1,0 +1,54 @@
+id: lin.exterior.multiplicative.proof-by-a-block-matrix
+kind: proof
+cluster: lin-exterior
+status: draft
+title: Two evaluations of one larger matrix
+gist: Column operations move the product into a corner without changing the determinant.
+body: |-
+  *The idea*
+
+  Put $A$ and $B$ on the diagonal of a matrix of size $2n$, with $-I$ in one corner. The block $-I$ makes it possible to clear $B$, and $AB$ appears in the opposite corner.
+
+  *The argument*
+
+  *Step 1.* The matrix $M=\begin{pmatrix}A&0\\-I&B\end{pmatrix}$ has the determinant $\det A\det B$. This is [[lin.exterior.block-triangular]].
+
+  *Step 2.* We have $\det M=\det\begin{pmatrix}A&AB\\-I&0\end{pmatrix}$. To the $j$-th column of the right half add the combination of the columns of the left half with the coefficients $b_{1j},\ldots,b_{nj}$. This adds $Ab_j$ above and $-b_j$ below. Adding a multiple of one column to another does not change the determinant, since the additional term has two equal columns.
+
+  *Step 3.* The matrix in the second step has the determinant $\det(AB)$. Exchange column $j$ of the left half with column $j$ of the right half for $j=1,\ldots,n$. This gives $\begin{pmatrix}AB&A\\0&-I\end{pmatrix}$ and the sign $(-1)^n$. By [[lin.exterior.block-triangular]] its determinant is $\det(AB)\cdot(-1)^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/a-linear-algebra.md
+  original: true
+references: []
+proves: lin.exterior.multiplicative
+requires:
+- atom: lin.exterior.block-triangular
+  capability: apply
+  reason: Evaluate two block matrices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matrix $M=\begin{pmatrix}A&0\\-I&B\end{pmatrix}$ has the determinant $\det A\det B$.
+  title: The first evaluation
+- id: s2
+  output: We have $\det M=\det\begin{pmatrix}A&AB\\-I&0\end{pmatrix}$.
+  title: Move the product into the corner
+- id: s3
+  output: The matrix in the second step has the determinant $\det(AB)$.
+  title: The second evaluation
+  after:
+  - s2
+hypotheses:
+- hypothesis: The ring is commutative.
+  used_in:
+  - s1
+  - s2
+  - s3
+techniques:
+- atom: tech.evaluate-a-product-two-ways
+  citation: One determinant is found before and after column operations.
+  span: whole

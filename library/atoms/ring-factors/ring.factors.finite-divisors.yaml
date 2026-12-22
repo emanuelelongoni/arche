@@ -1,0 +1,27 @@
+id: ring.factors.finite-divisors
+kind: statement
+cluster: ring-factors
+status: draft
+title: Finitely many divisors up to associates
+gist: Each nonzero element of a UFD has finitely many associate classes of divisors.
+body: In a unique factorisation domain [[ring.content.unique]], let $a\ne0$. The divisors of $a$ [[ring.content.criteria]]
+  occupy only finitely many associate classes [[ring.factors.associates]]. The case of a unit gives just one
+  class.
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Require that a fixed nonzero element has determined class counts.
+- atom: ring.content.criteria
+  capability: read
+  reason: Allow units among the divisors.
+- atom: ring.factors.associates
+  capability: read
+  reason: Count a divisor and its unit multiples together.
+relations:
+- target: grp.order.eg-divisors-as-exponent-vectors
+  reason: The positive divisors of twelve illustrate the finite box of choices.
+  relation: illuminates

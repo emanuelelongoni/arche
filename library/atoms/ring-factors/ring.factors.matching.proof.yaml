@@ -1,0 +1,83 @@
+id: ring.factors.matching.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Matching and cancelling a prime
+gist: Each prime factor on one side matches an associate on the other, so both lists run out together.
+body: |-
+  *The idea*
+
+  After matching two factors we may be left with a unit between the remaining products. Comparing products up to that unit keeps the same question at every stage. Primality finds a partner and irreducibility makes the partner an associate.
+
+  *The argument*
+
+  *Step 1.* Whenever the left list is nonempty, its first factor $p$ has an associate $q$ on the right. Start with equal products and allow a unit $u$ on the right, initially $1$. As long as the left is nonempty, $p$ divides the right product. It cannot divide $u$, since a divisor of a unit is a unit. Applying the prime test [[ring.content.criteria]] repeatedly gives $p\mid q$ for a right factor $q$. Write $q=pw$. Irreducibility of $q$ and noninvertibility of $p$ make $w$ a unit. Thus $p,q$ are associates [[ring.factors.associates]].
+
+  *Step 2.* The remainders still agree up to a unit. Move $q$ to the front. With $A,B$ the remaining products we have
+  $$pA=uqB=p(uwB).$$
+  Since $p\ne0$ in the domain [[ring.forced.domain]], cancellation [[ring.divisors.left]] gives $A=(uw)B$. The new multiplier is again a unit.
+
+  *Step 3.* The two lists have equal length and match up to associates. Each cancellation removes one factor on each side, so a list must eventually empty. Its product is $1$. The other product must then be a unit, impossible for a nonempty list of irreducibles by [[ring.factors.decomposition]]. Thus every factor has a partner and the matching proves essential uniqueness. $\blacksquare$
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.content.criteria
+  capability: apply
+  reason: Use primality to locate a divisor and irreducibility to identify the unit cofactor.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Recognise the matching pair from multiplication by a unit.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use absence of zero divisors for the matched factor.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Shorten the product equality without discarding the residual unit.
+- atom: ring.factors.decomposition
+  capability: apply
+  reason: Exclude a nonempty product of irreducibles equal to a unit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Find a partner
+  output: Whenever the left list is nonempty, its first factor $p$ has an associate $q$ on the right.
+- id: s2
+  title: Shorten both lists
+  output: The remainders still agree up to a unit.
+  after:
+  - s1
+- id: s3
+  title: Check the last match
+  output: The two lists have equal length and match up to associates.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s2
+- hypothesis: Every irreducible is prime.
+  used_in:
+  - s1
+- hypothesis: Two irreducible products represent the same nonzero nonunit.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FactorPowers.lean
+  declaration: Arche.FactorPowers.matching
+  scope: Calls prime_factors_unique, whose induction matches a prime, erases its associate and cancels. Includes
+    the explicit equality of lengths.
+proves: ring.factors.matching
+techniques:
+- atom: tech.induct-on-word-length
+  citation: Peel off a matched pair until a product is empty.
+  span:
+  - s1
+  - s3

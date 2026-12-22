@@ -1,0 +1,65 @@
+id: ring.factors.exponent-gcd.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Why no common divisor can be larger
+gist: The smaller exponent is admitted by both elements and bounds every exponent admitted by both.
+body: |-
+  *The idea*
+
+  A common divisor has two upper bounds on each multiplicity. Keeping the smaller bound uses every available copy without exceeding either bound. The only possible concern is a class missing from the original base, where neither number offers even one copy.
+
+  *The argument*
+
+  *Step 1.* The product $d=\prod_i p_i^{\min(e_i,f_i)}$ divides both $a$ and $b$. Each exponent is at most both corresponding exponents. The product is nonzero because irreducibles are nonzero in a domain, so [[ring.factors.exponent-order]] gives both divisibilities, including when $d=1$.
+
+  *Step 2.* Every common divisor $z$ divides $d$, so $d$ is a gcd. Since $z\mid a$ and $a\ne0$, $z\ne0$. Use the same representatives for shared classes. Align the factors of $z$ with those of $a$ by [[ring.factors.common-base]] and include the remaining classes of $b$ by zero padding [[ring.factors.base]]. Any added class has exponent zero in $d$. For each exponent $h_i$ of $z$, [[ring.factors.exponent-order]] gives
+  $$h_i\le e_i,\quad h_i\le f_i\quad\Longrightarrow\quad h_i\le\min(e_i,f_i).$$
+  The same test gives $z\mid d$, completing both gcd requirements. $\blacksquare$
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.exponent-order
+  capability: apply
+  reason: Test the candidate against both entries and a common divisor against the candidate.
+- atom: ring.factors.common-base
+  capability: apply
+  reason: Choose representatives for the additional element and align them with the original base.
+- atom: ring.factors.base
+  capability: apply
+  reason: Pad the original pair by zero exponents when an additional class appears.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check common divisibility
+  output: The product $d=\prod_i p_i^{\min(e_i,f_i)}$ divides both $a$ and $b$.
+- id: s2
+  title: Compare a common divisor
+  output: Every common divisor $z$ divides $d$, so $d$ is a gcd.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The domain has unique factorisation.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Both elements are nonzero.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The two expressions use the stated common base.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FactorPowers.lean
+  declaration: Arche.FactorPowers.lower
+  scope: The product over the union of supports equals the multiset intersection product. Count inequalities
+    give both divisibilities and greatestness.
+proves: ring.factors.exponent-gcd

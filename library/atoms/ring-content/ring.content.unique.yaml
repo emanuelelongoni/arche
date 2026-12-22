@@ -2,8 +2,10 @@ id: ring.content.unique
 kind: definition
 cluster: ring-content
 status: draft
-body: A domain has unique factorisation when every nonzero nonunit factors into irreducibles, uniquely
-  up to reordering and multiplying factors by units.
+body: |-
+  A domain [[ring.forced.domain]] has unique factorisation when every nonzero nonunit factors into irreducibles [[ring.content.criteria]], uniquely up to reordering and multiplying factors by units.
+
+  Equivalently, a **unique factorisation domain** (UFD) is a factorisation domain in which each nonzero nonunit has an essentially unique factorisation [[ring.factors.decomposition]]. This requires existence even if the comparison of two products would otherwise be vacuous.
 source:
   path: library/sources/R.p119-122.factorisations.json
   part: unique
@@ -13,3 +15,12 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Specify what counts as an irreducible factor.
+- atom: ring.forced.domain
+  capability: read
+  reason: Fix the commutative domain underlying the factorisation property.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Separate the existence and comparison requirements for a UFD.
+title: Unique factorisation domains
+gist: A UFD supplies an irreducible factorisation for every nonzero nonunit and determines its factors up to
+  order and associates.

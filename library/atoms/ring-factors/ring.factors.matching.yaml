@@ -1,0 +1,23 @@
+id: ring.factors.matching
+kind: statement
+cluster: ring-factors
+status: draft
+title: Essential uniqueness from primality alone
+gist: If every irreducible is prime, any irreducible factorisation that exists is essentially unique.
+body: Let $R$ be an integral domain [[ring.forced.domain]] in which every irreducible is prime [[ring.content.criteria]].
+  If a nonzero nonunit has an irreducible factorisation [[ring.factors.decomposition]], then that factorisation
+  is essentially unique. No factorisation property for other elements is required.
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Require cancellation for elements already known to factor.
+- atom: ring.content.criteria
+  capability: read
+  reason: Impose the prime test on all irreducibles.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Compare lists without assuming their existence for every element.

@@ -1,0 +1,86 @@
+id: ring.factors.quadratic-descent.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Descent on the quadratic norm
+gist: Factoring into two nonunits decreases the positive norm on both branches. The norm allows distinct lists
+  for the same product.
+body: |-
+  *The idea*
+
+  The norm turns multiplication into multiplication of integers. Removing a nonunit from a nonzero product divides the norm by at least $2$. A smallest failure of existence would therefore split into two successes. Uniqueness has a different obstacle, since the norm forgets which ring elements supplied the factors.
+
+  *The argument*
+
+  *Step 1.* The ring is a domain and every nonzero nonunit has integer norm at least $2$. Conjugating $a+bt$ to $a-bt$ gives the multiplicative norm
+  $$N(a+bt)=(a+bt)(a-bt)=a^2+5b^2.$$
+  It vanishes only at zero, so a product of nonzero elements is nonzero. The ring is commutative with $1\ne0$, giving [[ring.forced.domain]]. Norm $1$ makes the conjugate an inverse, so nonzero nonunits have norm at least $2$.
+
+  *Step 2.* Every nonzero nonunit factors into irreducibles. Otherwise choose a nonzero nonunit $z$ of least norm among those lacking such a product. Since an irreducible would itself supply a product, [[ring.content.criteria]] gives $z=xy$ with both factors nonunits. Neither can be zero. Thus
+  $$N(x)=N(z)/N(y)<N(z),\qquad N(y)=N(z)/N(x)<N(z).$$
+  Both factors have irreducible lists by minimality. Concatenating them gives the missing list for $z$, a contradiction. This proves the existence condition in [[ring.factors.decomposition]].
+
+  *Step 3.* The factorisation domain fails uniqueness at $21$. We have $N(21)=441$, so $21$ is nonzero and cannot have an inverse of integral norm. Since $t^2=-5$,
+  $$(1+2t)(1-2t)=1-4t^2=21=3\cdot7.$$
+  We quote the quadratic factor test that these four elements are pairwise nonassociate irreducibles. Thus $3$ has no partner on the other side, contradicting the comparison required by [[ring.content.unique]]. $\blacksquare$
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use the norm to check the domain property.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Split the least failure into two nonunits.
+- atom: ring.factors.decomposition
+  capability: apply
+  reason: Recognise the conclusion of norm descent as the factorisation property.
+- atom: ring.content.unique
+  capability: apply
+  reason: Test uniqueness on the two explicit products.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Measure nonunits
+  output: The ring is a domain and every nonzero nonunit has integer norm at least $2$.
+- id: s2
+  title: Rule out a least failure
+  output: Every nonzero nonunit factors into irreducibles.
+  after:
+  - s1
+- id: s3
+  title: Compare two products
+  output: The factorisation domain fails uniqueness at $21$.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ring consists of integer pairs with $t^2=-5$.
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FactorPowers.lean
+  declaration: Arche.FactorPowers.quadratic
+  scope: Includes IsDomain, existence by strong norm induction, nonzero nonunit 21 and two unmatched irreducible
+    lists. The explicit four-factor premise is PrincipalTests.factorizations, tested separately with the pending
+    certificate.
+proves: ring.factors.quadratic-descent
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: Choose a failure with smallest norm.
+  span:
+  - s2
+- atom: tech.induct-along-a-well-ordering
+  citation: Apply minimality to both strictly smaller positive norms.
+  span:
+  - s2
+annotations:
+  quoted:
+  - The four factors of 21 in the two displayed products are pairwise nonassociate irreducibles (ring.factors.four-atoms).

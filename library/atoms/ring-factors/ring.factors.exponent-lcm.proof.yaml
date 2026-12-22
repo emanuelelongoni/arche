@@ -1,0 +1,65 @@
+id: ring.factors.exponent-lcm.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Why every common multiple contains the maximum
+gist: A common multiple must supply the larger number of copies in each class. Those copies already suffice.
+body: |-
+  *The idea*
+
+  In forming a common multiple the same copy can serve both inputs. We need enough for the more demanding input at each position. Extra classes in another multiple cannot undo any of these requirements.
+
+  *The argument*
+
+  *Step 1.* Both $a$ and $b$ divide $m=\prod_i p_i^{\max(e_i,f_i)}$. The exponent at each position is at least the exponent from either input. All factors are nonzero in the domain, so [[ring.factors.exponent-order]] makes $m$ a common multiple.
+
+  *Step 2.* The element $m$ divides every common multiple $z$, so it is an lcm. For $z=0$, use $0=m\cdot0$. Otherwise align the factors of $z$ with those of $a$ by [[ring.factors.common-base]], adjoining any further classes of $b$ by zero padding [[ring.factors.base]]. Each new class outside the original base has exponent zero in $m$. If $h_i$ is the exponent in $z$, [[ring.factors.exponent-order]] gives
+  $$e_i\le h_i,\quad f_i\le h_i\quad\Longrightarrow\quad\max(e_i,f_i)\le h_i.$$
+  Applying the comparison again proves $m\mid z$, giving the required leastness. $\blacksquare$
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.exponent-order
+  capability: apply
+  reason: Compare both inputs to the maximum product and this product to any nonzero common multiple.
+- atom: ring.factors.common-base
+  capability: apply
+  reason: Choose representatives for the additional element and align them with the original base.
+- atom: ring.factors.base
+  capability: apply
+  reason: Pad the original pair by zero exponents when an additional class appears.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the proposed multiple
+  output: Both $a$ and $b$ divide $m=\prod_i p_i^{\max(e_i,f_i)}$.
+- id: s2
+  title: Compare all multiples
+  output: The element $m$ divides every common multiple $z$, so it is an lcm.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The domain has unique factorisation.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Both elements are nonzero.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The two expressions use the stated common base.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/FactorPowers.lean
+  declaration: Arche.FactorPowers.upper
+  scope: The product is the multiset union product. Proves both multiple tests and leastness, treating the
+    zero multiple separately.
+proves: ring.factors.exponent-lcm

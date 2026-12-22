@@ -1,0 +1,77 @@
+id: ring.factors.redistribute.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: Cancelling the unchanged product
+gist: The common nonzero product cancels from the equation for the multipliers.
+body: |-
+  *The idea*
+
+  Changing one factor by a unit leaves an extra multiplier in the whole product. Commutativity gathers every such change into a single multiplier. Since the original product is nonzero, keeping it unchanged forces that multiplier to be the identity.
+
+  *The argument*
+
+  *Step 1.* The units relating corresponding factors have product $1$. For associates [[ring.factors.associates]], use the quoted unit description and write $y_i=x_i u_i$. Equality of the products gives
+  $$a=\prod_i y_i=\left(\prod_i x_i\right)\left(\prod_i u_i\right)=a\prod_i u_i.$$
+  The domain condition [[ring.forced.domain]] permits cancellation of $a\ne0$ by [[ring.divisors.left]]. Comparing with $a\cdot1$ gives the assertion.
+
+  *Step 2.* Every allowed redistribution produces an irreducible factorisation of $a$. An inverse for $u_i$ gives mutual divisibility of $x_i$ and $x_iu_i$, so these are associates. By the quoted invariance under unit multiples, each new factor is irreducible. Their product is $a\cdot1=a$.
+
+  *Step 3.* Essential uniqueness makes the description exhaustive. Given another factorisation, [[ring.factors.decomposition]] supplies the ordering that matches associates. In that order the multiplier condition is necessary by cancellation and sufficient by the product calculation. Undoing the ordering changes no product. $\blacksquare$
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.factors.associates
+  capability: apply
+  reason: Translate a unit multiplier back into mutual divisibility.
+- atom: ring.forced.domain
+  capability: apply
+  reason: Rule out nonzero elements killed by the original product.
+- atom: ring.divisors.left
+  capability: apply
+  reason: Cancel the common nonzero product against itself.
+- atom: ring.factors.decomposition
+  capability: apply
+  reason: Match the factors in every alternative list.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Gather the multipliers
+  output: The units relating corresponding factors have product $1$.
+- id: s2
+  title: Reverse the changes
+  output: Every allowed redistribution produces an irreducible factorisation of $a$.
+- id: s3
+  title: Exhaust the possibilities
+  output: Essential uniqueness makes the description exhaustive.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ring is an integral domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The original list is an irreducible factorisation of a nonzero nonunit.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Essential uniqueness is assumed for exhaustiveness.
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FactorPowers.lean
+  declaration: Arche.FactorPowers.redistribute
+  scope: After a matching has indexed the lists by the same finite set, proves both directions, including irreducibility
+    of the new list.
+proves: ring.factors.redistribute
+annotations:
+  quoted:
+  - In a domain the associates of an element are exactly its unit multiples (ring.factors.classes). A unit
+    multiple of an irreducible is irreducible (ring.factors.stable).

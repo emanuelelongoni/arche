@@ -1,0 +1,28 @@
+id: ring.factors.base
+kind: definition
+cluster: ring-factors
+status: draft
+title: A base of pairwise nonassociate irreducibles
+gist: An exponent records the number of copies of one associate class. A zero exponent allows the same base
+  to serve another element.
+body: |-
+  In an integral domain [[ring.forced.domain]], a **base** is a finite list $p_1,\ldots,p_k$ of irreducibles [[ring.content.criteria]], no two associates [[ring.factors.associates]]. A power expression over it has the form
+  $$a=u\prod_{i=1}^k p_i^{e_i},\qquad u\text{ a unit},\quad e_i\in\mathbb N=\{0,1,\ldots\}.$$
+  Its **support** consists of the associate classes with $e_i>0$. We call the expression **reduced** when all displayed exponents are positive. Padding by zero exponents leaves the value unchanged because $p^0=1$. The empty base gives the unit $u$, even though a unit has no nonempty irreducible factorisation [[ring.factors.decomposition]].
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Fix an ambient domain for power expressions.
+- atom: ring.content.criteria
+  capability: read
+  reason: Distinguish the outside unit from the irreducible base elements.
+- atom: ring.factors.associates
+  capability: read
+  reason: Keep at most one representative of an associate class.
+- atom: ring.factors.decomposition
+  capability: read
+  reason: Distinguish the empty base from a nonempty irreducible product.

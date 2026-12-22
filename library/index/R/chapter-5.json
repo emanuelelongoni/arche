@@ -89,14 +89,19 @@
         119
       ],
       "about": "Irreducible factorisation of a nonzero nonunit, essential uniqueness, and spreading units with product 1 over the factors",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.decomposition",
+        "ring.factors.redistribute",
         "ring.content.unique"
       ],
-      "gap": "The definition of uniqueness is there; the description of all factorisations through units is missing.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.factors.redistribute.proof"
+        ]
+      },
+      "note": "Use right unit multipliers yᵢ = xᵢuᵢ instead of left multipliers, by commutativity. Prove the reverse change as well."
     },
     {
       "ticket": 455,
@@ -107,14 +112,33 @@
         120
       ],
       "about": "Collecting associates into powers, base irreducibles, zero exponents, and uniqueness in that form",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Collecting associates into powers, base irreducibles, zero exponents, and uniqueness in that form",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.base",
+        "ring.factors.collect",
+        "ring.factors.false-padding",
+        "ring.factors.false-padding.witness",
+        "ring.factors.signed-powers"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "With zero exponents allowed, as the text decides, the equivalence stated is false: 2 = 2¹ = 2¹·3⁰ have different numbers of base irreducibles. Positive exponents are needed for the uniqueness statement. The list of the factorisations of 120 is also incomplete, since the unit factor −1 gives four more, such as −(−2)³·3·5."
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "Positive exponents are necessary for the base-size comparison. With zeros, 2 = 2¹ = 2¹·3⁰. The signed list for 120 omits all four expressions with outside unit −1. A unit itself has an empty power expression, not a nonempty irreducible product.",
+        "corrected": [
+          "ring.factors.base",
+          "ring.factors.collect",
+          "ring.factors.false-padding",
+          "ring.factors.false-padding.witness",
+          "ring.factors.signed-powers"
+        ]
       },
-      "record": "R.p119-122.factorisations"
+      "record": "R.p119-122.factorisations",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.factors.collect.proof"
+        ]
+      }
     },
     {
       "ticket": 455,
@@ -125,14 +149,19 @@
         120
       ],
       "about": "Factorisation domain and unique factorisation domain",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.decomposition",
         "ring.content.unique"
       ],
-      "gap": "The weaker notion, existence without uniqueness, has no atom.",
       "print": {
-        "fault": "reported",
-        "note": "Uniqueness is required of every element; 0 and units have no irreducible factorisation. It should say every nonzero nonunit."
+        "fault": "incomplete",
+        "where": "claim",
+        "note": "Both existence and uniqueness apply to nonzero nonunits only. Every element would include zero and units.",
+        "corrected": [
+          "ring.factors.decomposition",
+          "ring.content.unique"
+        ]
       }
     },
     {
@@ -144,15 +173,23 @@
         120
       ],
       "about": "Two nonzero elements have factorisations over a common set of base irreducibles",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Two nonzero elements have factorisations over a common set of base irreducibles",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.common-base"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "In the last display of the proof the unit u is dropped from a, and b carries u where it should carry v. In the replacement step the power should be of the irreducible with index j."
+        "fault": "misprint",
+        "where": "proof",
+        "note": "For qⱼ = wⱼpᵢ the exponent on both wⱼ and pᵢ must be fⱼ. The final products retain u for a and the adjusted v for b. The print omits u and writes u instead of v. Include one or two units by allowing empty supports.",
+        "corrected": [
+          "ring.factors.common-base"
+        ]
       },
       "proof": {
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "ring.factors.common-base.proof"
+        ]
       }
     },
     {
@@ -164,9 +201,17 @@
         121
       ],
       "about": "The integers with √−5 have factorisations, but not uniquely",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The integers with √−5 have factorisations, but not uniquely"
+      "status": "exact",
+      "atoms": [
+        "ring.factors.quadratic-descent"
+      ],
+      "note": "Write t for the square root of −5. The norm calculation is included and the four irreducible factors are quoted from the earlier quadratic example.",
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.factors.quadratic-descent.proof"
+        ]
+      }
     },
     {
       "ticket": 455,
@@ -177,12 +222,17 @@
         121
       ],
       "about": "Where irreducible means prime, an irreducible factorisation is essentially unique",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Where irreducible means prime, an irreducible factorisation is essentially unique",
+      "status": "exact",
+      "atoms": [
+        "ring.factors.matching"
+      ],
       "proof": {
-        "compare": "pending"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.factors.matching.proof"
+        ]
+      },
+      "note": "Keep the unit u explicitly between residual products after matching associates. State the local uniqueness conclusion without a global existence assumption."
     },
     {
       "ticket": 455,
@@ -193,14 +243,18 @@
         122
       ],
       "about": "Divisibility is comparison of exponents",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.exponent-order",
         "grp.order.eg-divisors-as-exponent-vectors"
       ],
-      "gap": "For divisors of a positive integer.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.factors.exponent-order.proof"
+        ]
+      },
+      "note": "Use pᵢ in place of xᵢ, fᵢ for the second exponent and gᵢ for the quotient count. Compare after removing fᵢ copies by counting in b = ac rather than writing fractions. Include units."
     },
     {
       "ticket": 455,
@@ -211,14 +265,18 @@
         122
       ],
       "about": "The gcd takes the smaller exponents",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.exponent-gcd",
         "grp.order.eg-divisors-as-exponent-vectors"
       ],
-      "gap": "For positive integers, through the order on exponent vectors, not stated as a formula.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "same",
+        "atoms": [
+          "ring.factors.exponent-gcd.proof"
+        ]
+      },
+      "note": "Write z for the common divisor and hᵢ for its exponents. Align any extra classes by zero padding. Include units."
     },
     {
       "ticket": 455,
@@ -229,14 +287,18 @@
         122
       ],
       "about": "The lcm takes the larger exponents",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.factors.exponent-lcm",
         "grp.order.eg-divisors-as-exponent-vectors"
       ],
-      "gap": "As for the gcd.",
       "proof": {
-        "compare": "not-held"
-      }
+        "compare": "not-printed",
+        "atoms": [
+          "ring.factors.exponent-lcm.proof"
+        ]
+      },
+      "note": "Complete the omitted argument for the maximum product. Include units and the zero common multiple."
     },
     {
       "ticket": 455,
@@ -249,9 +311,10 @@
       "about": "Unique factorisation gives a GCD domain, which gives irreducible equals prime",
       "status": "partial",
       "atoms": [
+        "ring.factors.gcd-existence",
         "ring.content.ufd"
       ],
-      "gap": "Only the composite implication, quoted from the book.",
+      "gap": "The UFD to gcd-domain implication includes zero inputs here. The remaining gcd-domain to IPD implication awaits ring.gcd.primality and the proof ring.content.ufd.proof.",
       "proof": {
         "compare": "not-held"
       }
@@ -267,9 +330,13 @@
       "about": "Unique factorisation, factorisation with gcds, and factorisation with irreducible equal to prime are equivalent",
       "status": "partial",
       "atoms": [
-        "ring.content.ufd"
+        "ring.factors.gcd-existence",
+        "ring.factors.matching",
+        "ring.content.ufd",
+        "ring.factors.decomposition",
+        "ring.content.unique"
       ],
-      "gap": "One implication, quoted without proof.",
+      "gap": "The three-way criterion and its proof await ring.factors.factor-criteria. The gcd-domain to IPD step awaits ring.gcd.primality. Existence is required in both reverse implications.",
       "proof": {
         "compare": "not-held"
       }
@@ -1211,22 +1278,38 @@
         144
       ],
       "about": "Prove the exponent theorem; the answer adds that an element has finitely many divisors up to associates",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "x.ring.factors.exponents",
+        "x.ring.factors.exponents.solution",
+        "ring.factors.exponent-order",
+        "ring.factors.exponent-gcd",
+        "ring.factors.exponent-lcm",
+        "ring.factors.finite-divisors",
         "grp.order.eg-divisors-as-exponent-vectors"
       ],
-      "gap": "For positive integers.",
       "print": {
-        "fault": "reported",
-        "note": "The answer follows parts 1a, 1b, 1c and 2, which the printed Theorem 5.4 does not have. Its part 2, finitely many divisors up to associates, is proved only here. The first display also uses the base elements without the unit factors."
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The answer uses labels 1a–1c and 2 absent from the theorem. Include the extra finite-divisor conclusion for nonzero elements. Retain u and v, write pᵢ for aᵢ and fᵢ for the second exponent. Remove a prime only while both exponents are positive. The obstruction is pᵢ not dividing the residual factor, not a coprimality assertion about the whole first element.",
+        "corrected": [
+          "x.ring.factors.exponents",
+          "ring.factors.exponent-order",
+          "ring.factors.exponent-gcd",
+          "ring.factors.exponent-lcm",
+          "ring.factors.finite-divisors"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           144,
           144
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.factors.exponents.solution"
+        ]
       }
     },
     {
@@ -1309,20 +1392,29 @@
         145
       ],
       "about": "Repeated factoring in a unique factorisation domain stops",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Repeated factoring in a unique factorisation domain stops",
+      "status": "exact",
+      "atoms": [
+        "x.ring.factors.splitting",
+        "x.ring.factors.splitting.solution"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer carries no number."
+        "fault": "incomplete",
+        "where": "answer",
+        "note": "The answer has no number. Start at a nonzero nonunit, since 0 = 0·2 could be repeated forever in the integers and units cannot split into two nonunits. Use a for the initial element and k for the number of splits. Compare k + 1 current factors with n irreducibles.",
+        "corrected": [
+          "x.ring.factors.splitting"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           145,
           145
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.factors.splitting.solution"
+        ]
       }
     },
     {

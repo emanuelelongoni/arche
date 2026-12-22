@@ -1,0 +1,76 @@
+id: ring.factors.exponent-order.proof
+kind: proof
+cluster: ring-factors
+status: draft
+title: The quotient accounts for the excess copies
+gist: A quotient adds its multiplicities to those of the divisor. Conversely the exponent differences construct
+  a quotient.
+body: |-
+  *The idea*
+
+  Each factor in a divisor must survive multiplication by a nonzero quotient. If a class appeared fewer times in the product, collecting the concatenated lists would give two different counts for the same element. In the reverse direction each surplus copy belongs in the quotient, along with a correction for the units.
+
+  *The argument*
+
+  *Step 1.* Each nonzero element has well-defined counts by associate class, zero off its support. Use [[ring.content.unique]] to factor nonunits and [[ring.factors.collect]] to see that the positive counts are independent of the list. A unit has empty support by [[ring.factors.base]], so all its counts vanish. This convention lets us compare products even when a quotient introduces another representative.
+
+  *Step 2.* If $a\mid b$, then $e_i\le f_i$ for each $i$. By [[ring.content.criteria]], $b=ac$ with $c\ne0$ since $b\ne0$. Let $g_i$ count the copies of the class of $p_i$ in $c$. Concatenate the factors of $a,c$ and collect by class. If $e_i>f_i$, removing $f_i$ copies would leave none in the displayed expression for $b$ but at least $e_i-f_i>0$ in this product. Indeed uniqueness gives
+  $$f_i=e_i+g_i,$$
+  which rules out the excess.
+
+  *Step 3.* If $e_i\le f_i$ for every $i$, then $a\mid b$. By the common base convention [[ring.factors.base]] the differences are nonnegative integers, so the element
+  $$c=vu^{-1}\prod_i p_i^{f_i-e_i}$$
+  belongs to the domain. Multiplication gives $ac=v\prod_i p_i^{f_i}=b$. This is precisely divisibility. $\blacksquare$
+source:
+  path: library/evidence/factor-powers.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: apply
+  reason: Obtain irreducible lists of all nonzero nonunit factors.
+- atom: ring.factors.collect
+  capability: apply
+  reason: Count the copies contributed by a product.
+- atom: ring.factors.base
+  capability: apply
+  reason: Assign zero multiplicities to units and absent classes.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Extract a quotient and check the constructed quotient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Account for missing classes
+  output: Each nonzero element has well-defined counts by associate class, zero off its support.
+- id: s2
+  title: Test a proposed divisor
+  output: If $a\mid b$, then $e_i\le f_i$ for each $i$.
+  after:
+  - s1
+- id: s3
+  title: Construct the quotient
+  output: If $e_i\le f_i$ for every $i$, then $a\mid b$.
+hypotheses:
+- hypothesis: The domain has unique factorisation.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Both elements are nonzero.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The expressions use a common base and unit coefficients.
+  used_in:
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/FactorPowers.lean
+  declaration: Arche.FactorPowers.divides
+  scope: Uses normalized representatives for the classes, deriving a contradiction from excess via addition
+    of counts. The converse multiplies the submultiset and transfers divisibility along the two unit associations.
+proves: ring.factors.exponent-order

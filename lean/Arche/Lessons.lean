@@ -439,3 +439,5 @@ import Arche.Lessons.Rings.PolynomialFunctions
 import Arche.Lessons.Rings.MonicGCD
 import Arche.Lessons.Rings.CommonPolynomial
 import Arche.Lessons.Rings.CoefficientDescent
+import Arche.Lessons.Rings.FractionContent
+import Arche.Lessons.Rings.ContentExamples

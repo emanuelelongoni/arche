@@ -2,8 +2,8 @@ id: ring.content.extract
 kind: statement
 cluster: ring-content
 status: draft
-body: In ℤ[X], 6X + 9 = 3(2X + 3). The polynomial in brackets is primitive. The original has content
-  3 and is not primitive.
+body: In $\mathbb Z[X]$, $6X+9=3(2X+3)$. The polynomial in brackets is primitive [[ring.content.gcd]]. The
+  original has content $3$ and is not primitive.
 source:
   path: library/sources/R.p155-158.gauss.json
   part: extract
@@ -12,4 +12,6 @@ references:
 requires:
 - atom: ring.content.gcd
   capability: read
-  reason: Use positive integer content.
+  reason: Use the positive gcd to distinguish the linear polynomial from its primitive factor.
+title: Extracting three from an integer linear polynomial
+gist: The positive content of $6X+9$ is $3$, leaving the primitive factor $2X+3$.

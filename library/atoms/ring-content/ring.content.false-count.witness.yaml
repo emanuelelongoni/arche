@@ -1,0 +1,45 @@
+id: ring.content.false-count.witness
+kind: witness
+cluster: ring-content
+status: draft
+title: An empty list and a redundant prime
+gist: Over the integers, the fraction $1$ admits lists of lengths zero and one if zero powers are permitted.
+body: |-
+  *The idea*
+
+  The empty product and every zeroth power both give the identity. Counting a factor that contributes nothing must therefore change the length without changing the value.
+
+  *The argument*
+
+  *Step 1.* The two expansions represent the same nonzero fraction with different lengths. Use the integers, with their quoted unique factorisation [[ring.content.unique]], and their fraction field $\mathbb Q$ [[ring.forced.arithmetic]]. The integer $2$ is prime since the quotient modulo $2$ is a field [[ring.residues.prime-field]] and so a zero product there has a zero factor. Also $2$ is a nonzero nonunit. Take unit $1$ and bases $\varnothing$ and $\{2\}$. Both have no two associate factors, yet
+  $$1\cdot\prod_{p\in\varnothing} p^0=1=1\cdot2^0$$
+  has lengths $0$ and $1$. $\blacksquare$
+source:
+  path: library/evidence/fraction-content.md
+  original: true
+references: []
+requires:
+- atom: ring.content.unique
+  capability: read
+  reason: Use the quoted unique factorisation of the integers.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Embed the integer identity into its field of fractions.
+- atom: ring.residues.prime-field
+  capability: apply
+  reason: Check the product test modulo two.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Display both bases
+  output: The two expansions represent the same nonzero fraction with different lengths.
+lean:
+  path: lean/Arche/Lessons/Rings/FractionContent.lean
+  declaration: Arche.FractionContent.padding
+  scope: Check both Good bases over the integers, their products in the rational field, and unequal cardinalities.
+    Mathlib supplies primality of two.
+refutes: ring.content.false-count

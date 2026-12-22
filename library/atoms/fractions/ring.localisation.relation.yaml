@@ -1,0 +1,30 @@
+id: ring.localisation.relation
+kind: statement
+cluster: fractions
+status: draft
+title: The relation defining localisation
+gist: Two fraction names agree if a permitted multiplier kills the difference of their cross products.
+body: |-
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a set containing $1$ and closed under multiplication. We call such a set multiplicative and allow $0\in M$. On $R\times M$ the relation
+  $$(a,m)\sim(b,n)\quad\Longleftrightarrow\quad s(an-bm)=0\text{ for some }s\in M$$
+  is an equivalence relation. Write $a/m$ for the class of $(a,m)$ and $M^{-1}R$ for the set of classes. Thus $a/m=b/n$ exactly when the displayed test holds.
+
+  For instance in $\mathbb Z/6\mathbb Z$, take $M=\{1,3\}$. This works since $3^2=3$. Then $2/1=0/1$ because $3\cdot2=0$, although $2$ and $0$ differ in the original ring.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.commutative
+  capability: read
+  reason: Read cross products and the extra scalar in one commutative ring.
+- atom: grp.order.equivalence-relation
+  capability: read
+  reason: Interpret the equivalence classes of numerator and denominator pairs.
+relations:
+- relation: illuminates
+  target: ring.forced.false-pairs-any-ring
+  reason: Compare unmodified cross multiplication with the relation that allows a multiplier.
+- relation: illuminates
+  target: ring.forced.pairs.proof
+  reason: The domain proof cancels a middle denominator that must be retained here.

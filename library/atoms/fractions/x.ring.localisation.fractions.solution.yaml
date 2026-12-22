@@ -1,0 +1,64 @@
+id: x.ring.localisation.fractions.solution
+kind: solution
+cluster: fractions
+status: draft
+title: Identify fractions by their two entries
+gist: Sending each class to the quotient of its embedded entries gives a field isomorphism.
+body: |-
+  *The answer*
+
+  The localisation is the field of fractions via $a/m\mapsto j(a)/j(m)$, where $j$ is the ordinary inclusion. It is the nonzero fractions in the localisation that have inverses. Their numerators can all be used as denominators.
+
+  *The argument*
+
+  *Step 1.* The set is multiplicative and the localisation is a field. Since $R$ is a domain, $1$ belongs to $M$ and products of members remain nonzero. By [[ring.localisation.domain]], the result is a domain with $a/m\ne0$ exactly when $a\ne0$. Then $m/a$ is allowed, and [[ring.localisation.arithmetic]] with [[ring.localisation.identity]] gives $(a/m)(m/a)=am/(am)=1$. This establishes the field property.
+
+  *Step 2.* The two fields are isomorphic by their matching names. Use the ordinary fraction rules quoted in [[ring.forced.arithmetic]]. By [[ring.forced.pairs]] equality of the proposed images is exactly $an=bm$, the localisation test just obtained. Thus the rule is independent of names and injective. Every ordinary fraction supplies a preimage. Sums and products have the same formulas on both sides, so this bijection preserves the operations. On $a/1$ it gives $j(a)$, including $1$ for $a=1$. This is the comparison in [[ring.localisation.fractions]]. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.domain
+  capability: apply
+  reason: Use cross multiplication in the localisation to recognise nonzero classes.
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Multiply reversed entries and compare the operations.
+- atom: ring.localisation.identity
+  capability: apply
+  reason: Identify the product with the identity.
+- atom: ring.forced.pairs
+  capability: apply
+  reason: Test equality in the ordinary field by the same cross products.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Read every element as a quotient and compare the usual arithmetic rules.
+- atom: ring.localisation.fractions
+  capability: recognise
+  reason: Recognise the field identification over the domain.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: field
+  title: Find all inverses
+  output: The set is multiplicative and the localisation is a field.
+- id: identify
+  title: Check the map over the domain
+  output: The two fields are isomorphic by their matching names.
+  after:
+  - field
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationTests.lean
+  declaration: Arche.Rings.LocalisationTests.allDenominators
+  scope: The declaration checks the inverse and the comparison map for any given fraction field, including
+    the image of each fraction.
+solves: x.ring.localisation.fractions
+techniques:
+- atom: tech.check-well-definedness
+  span:
+  - identify
+  citation: Test equal names on both sides of the comparison.

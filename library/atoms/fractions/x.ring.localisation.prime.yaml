@@ -1,0 +1,38 @@
+id: x.ring.localisation.prime
+kind: problem
+cluster: fractions
+status: draft
+title: Denominators outside a prime ideal
+gist: Investigate the ring operations and maximal ideals of fractions restricted by a prime ideal.
+body: |-
+  Let $R$ be an integral domain inside its fraction field $F$, and let $P$ be a prime ideal. Take
+  $$R_P=\{a/d:a,d\in R,\ d\notin P\}\subseteq F.$$
+  Prove it is a subring and has exactly one maximal ideal. Describe that ideal by a test on any allowed fraction, prove the test is independent of the name and exhibit inverses for elements outside the ideal. A maximal ideal is proper and has no strictly larger proper ideal.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: read
+  reason: Read the prime ideal condition.
+- atom: ring.seq.roman
+  capability: read
+  reason: Know which constants and operations the proposed subring must retain.
+- atom: ring.split.ideals
+  capability: read
+  reason: Use the two absorption laws in determining ideals.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Interpret all the fractions inside the given field.
+exercises:
+- atom: ring.spec.prime
+  capability: apply
+- atom: ring.seq.roman
+  capability: apply
+- atom: ring.split.ideals
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

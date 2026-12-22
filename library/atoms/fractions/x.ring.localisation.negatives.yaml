@@ -1,0 +1,28 @@
+id: x.ring.localisation.negatives
+kind: problem
+cluster: fractions
+status: draft
+title: Additive calculations on names
+gist: Find the additive neutral element and the negative with a prescribed denominator.
+body: |-
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a set containing $1$ and closed under multiplication. Use the classes $a/m$ in the localisation $M^{-1}R$ of [[ring.localisation.arithmetic]]. Prove for arbitrary $a\in R$ and $m\in M$ that $0/m$ is the additive identity and $(-a)/m$ is the inverse of $a/m$ under addition.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Read the sum formula and its identity.
+- atom: ring.localisation.relation
+  capability: read
+  reason: Check the classes obtained by adding.
+exercises:
+- atom: ring.localisation.arithmetic
+  capability: apply
+- atom: ring.localisation.relation
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

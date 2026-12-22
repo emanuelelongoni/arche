@@ -1,0 +1,30 @@
+id: x.ring.localisation.arithmetic
+kind: problem
+cluster: fractions
+status: draft
+title: Operations on classes of pairs
+gist: Check whether common-denominator addition and multiplication give a ring on the classes.
+body: |-
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a set containing $1$ and closed under multiplication. Use the classes in [[ring.localisation.relation]]. Prove that the rules
+  $$a/m+b/n=(an+mb)/(mn),\qquad (a/m)(b/n)=ab/(mn)$$
+  are well defined and give a commutative ring. Identify the constants and negatives.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.relation
+  capability: read
+  reason: Determine when two results on names agree.
+- atom: ring.commutative
+  capability: read
+  reason: Know which ring laws must be checked.
+exercises:
+- atom: ring.localisation.relation
+  capability: apply
+- atom: ring.commutative
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

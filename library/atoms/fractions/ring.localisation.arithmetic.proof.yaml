@@ -1,0 +1,94 @@
+id: ring.localisation.arithmetic.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Combining changes of denominator
+gist: The product of two comparison witnesses absorbs every change in the sum and the product.
+body: |-
+  *The idea*
+
+  Cross multiplication turns the question about a sum into two errors, one for each changed name. A multiplier that kills both errors at once will therefore suffice. Multiplying the two original witnesses does this, even if neither witness can be cancelled.
+
+  *The argument*
+
+  *Step 1.* Changing representatives preserves both proposed outputs. By [[ring.localisation.relation]], let $s,t\in M$ kill $u=am'-a'm$ and $v=bn'-b'n$ respectively. Product closure allows $mn,m'n'$ as denominators and $st$ as a witness. Expanding the differences to be tested gives
+  $$(an+mb)m'n'-(a'n'+m'b')mn=nn'u+mm'v,$$
+  $$abm'n'-a'b'mn=bn'u+a'mv.$$
+  Each right side vanishes after multiplication by $st$, since $su=tv=0$. Thus both operations are well defined.
+
+  *Step 2.* Both operations commute and associate. Interchanging $a/m$ and $b/n$ preserves both outputs because $mn=nm$, $ab=ba$ and $an+mb=bm+na$. With $c/p$ as the third class, the two groupings of a sum have common denominator $mnp$. Their numerators agree since
+  $$(an+mb)p+mnc=anp+mbp+mnc=a(np)+m(bp+nc).$$
+  Either grouping of the product gives $abc/(mnp)$.
+
+  *Step 3.* Multiplication distributes over addition. Write $x=a/m,y=b/n,z=c/p$. The two sides of the left distributive law are
+  $$x(y+z)=\frac{a(bp+nc)}{mnp},\qquad xy+xz=\frac{ma(bp+nc)}{m^2np}.$$
+  Their cross products coincide, so $1$ witnesses equality by [[ring.localisation.relation]]. Commutativity gives the right distributive law.
+
+  *Step 4.* The classes form a commutative ring with the specified constants and negatives. Substitution gives $(1/1)(a/m)=a/m$ and $0/1+a/m=a/m$. For additive inverses,
+  $$\frac am+\frac{-a}m=\frac{am-ma}{m^2}=\frac0{m^2}=\frac01,$$
+  where the last equality has witness $1$. Thus each class has a negative and its uniqueness makes the formula independent of the name. The two operations now meet all the laws of [[ring.commutative]], including when $0/1=1/1$. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Test independence using the two multipliers and use witness $1$ for exact cross products.
+- atom: ring.commutative
+  capability: apply
+  reason: Combine the abelian additive group and ring laws into the commutative ring conclusion.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: names
+  title: Compare both operations
+  output: Changing representatives preserves both proposed outputs.
+- id: laws
+  title: Commutativity and associativity
+  output: Both operations commute and associate.
+  after:
+  - names
+- id: distribute
+  title: Remove a repeated factor
+  output: Multiplication distributes over addition.
+  after:
+  - laws
+- id: constants
+  title: Find identities and negatives
+  output: The classes form a commutative ring with the specified constants and negatives.
+  after:
+  - laws
+  - distribute
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - names
+  - laws
+  - distribute
+  - constants
+- hypothesis: The denominator set is closed under products.
+  used_in:
+  - names
+  - laws
+  - distribute
+  - constants
+- hypothesis: $1\in M$.
+  used_in:
+  - distribute
+  - constants
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationClasses.lean
+  declaration: Arche.Rings.LocalisationClasses.arithmetic
+  scope: compatible checks both outputs via the product witness. sum and Localization.mk_mul fix the operations.
+    arithmetic proves both commutativities, both associativities and distributivity on arbitrary representatives,
+    with identity and zeroNeg for the constants.
+proves: ring.localisation.arithmetic
+techniques:
+- atom: tech.check-well-definedness
+  span:
+  - names
+  citation: Keep both changed names and show the same multiplier kills both differences.

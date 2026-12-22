@@ -1,0 +1,52 @@
+id: ring.localisation.units.proof
+kind: proof
+cluster: fractions
+status: draft
+title: A reciprocal supplied by the denominator set
+gist: The two reversed names multiply to the diagonal fraction.
+body: |-
+  *The idea*
+
+  The condition $m\in M$ permits $m$ in the second coordinate. This is precisely what is needed to exchange the entries of $m/1$ and still have a legal name.
+
+  *The argument*
+
+  *Step 1.* Both products of $m/1$ with $1/m$ are the identity. By commutativity and the product rule of [[ring.localisation.arithmetic]],
+  $$(m/1)(1/m)=(1/m)(m/1)=m/m=1.$$
+  The last equality uses [[ring.localisation.identity]], so this proves the unit assertion without dividing in $R$. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Multiply the two names in either order.
+- atom: ring.localisation.identity
+  capability: apply
+  reason: Recognise their product as the identity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: product
+  title: Multiply reversed names
+  output: Both products of $m/1$ with $1/m$ are the identity.
+hypotheses:
+- hypothesis: The ring is commutative with identity.
+  used_in:
+  - product
+- hypothesis: The denominator set contains $1$ and is closed under products.
+  used_in:
+  - product
+- hypothesis: $m\in M$.
+  used_in:
+  - product
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationClasses.lean
+  declaration: Arche.Rings.LocalisationClasses.unit
+  scope: The explicit product is diagonal and IsUnit.of_mul_eq_one packages the inverse in the commutative
+    ring.
+proves: ring.localisation.units

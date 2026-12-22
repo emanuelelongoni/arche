@@ -1,0 +1,80 @@
+id: x.ring.localisation.prime.solution
+kind: solution
+cluster: fractions
+status: draft
+title: Fractions whose numerators lie in the prime
+gist: The local ring has just the maximal ideal of classes with numerator in $P$, and all other elements are
+  invertible.
+body: |-
+  *The answer*
+
+  The set $R_P$ is a unital subring and its unique maximal ideal is $N=\{a/d:a\in P,\ d\notin P\}$. Outside it the inverse of $a/d$ is $d/a$. The key is that moving to a different allowed name cannot move a numerator across the boundary of $P$, because neither denominator belongs to $P$.
+
+  *The argument*
+
+  *Step 1.* The allowed fractions form a subring. Properness gives $1\notin P$, so $0/1,1/1$ belong. By [[ring.spec.prime]] the product of two denominators outside $P$ stays outside. Using the fraction arithmetic quoted in [[ring.forced.arithmetic]],
+  $$a/d-b/e=(ae-db)/(de),\qquad(a/d)(b/e)=ab/(de).$$
+  These are allowed fractions. Subtracting from zero gives negatives and subtracting a negative gives addition, so [[ring.seq.roman]] applies.
+
+  *Step 2.* The numerator test does not depend on the name. For $a/d=b/e$ we have $ae=bd$ by [[ring.forced.pairs]]. Since $d,e\notin P$, [[ring.spec.prime]] gives $a\in P\iff ae\in P\iff bd\in P\iff b\in P$.
+
+  *Step 3.* The set $N$ is a proper ideal. The fraction $0/1$ belongs. If $a,b\in P$, then $ae-db\in P$, giving closure under subtraction. If $a\in P$ and $b$ is arbitrary then $ab\in P$, so multiplication by any allowed fraction preserves $N$ by [[ring.split.ideals]]. The test on $1/1$ shows $1\notin N$.
+
+  *Step 4.* Every element outside $N$ is invertible, so $N$ is the unique maximal ideal. Whenever $a/d\notin N$, $a$ is an allowed denominator and $(a/d)(d/a)=1$. Any ideal containing $a/d$ then contains $1$ and hence every element of $R_P$. Thus every proper ideal lies inside $N$. This proves maximality and uniqueness as in [[ring.localisation.prime]]. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: apply
+  reason: Keep denominators outside the prime and compare numerators in equal fractions.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Compute the two operations and the reciprocal inside the field.
+- atom: ring.seq.roman
+  capability: apply
+  reason: Recognise the subring with the same identity.
+- atom: ring.forced.pairs
+  capability: apply
+  reason: Convert equal names into one equation in the domain.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Check closure and absorption for the proposed ideal.
+- atom: ring.localisation.prime
+  capability: recognise
+  reason: Recognise the unique maximal ideal of the ring at a prime.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: ring
+  title: Check the ambient operations
+  output: The allowed fractions form a subring.
+- id: names
+  title: Compare representatives
+  output: The numerator test does not depend on the name.
+- id: ideal
+  title: Check the ideal
+  output: The set $N$ is a proper ideal.
+  after:
+  - ring
+  - names
+- id: unique
+  title: Rule out competitors
+  output: Every element outside $N$ is invertible, so $N$ is the unique maximal ideal.
+  after:
+  - ideal
+lean:
+  path: lean/Arche/Lessons/Rings/LocalAtPrime.lean
+  declaration: Arche.Rings.LocalAtPrime.localRing
+  scope: The subring of the given field has an ideal tested on every representative. Explicit reciprocals show
+    that it contains every proper ideal.
+solves: x.ring.localisation.prime
+techniques:
+- atom: tech.check-well-definedness
+  span:
+  - names
+  citation: Use cross products to verify the test on any allowed name.

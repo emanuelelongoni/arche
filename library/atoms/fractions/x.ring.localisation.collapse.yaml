@@ -1,0 +1,28 @@
+id: x.ring.localisation.collapse
+kind: problem
+cluster: fractions
+status: draft
+title: Degenerate rings of fractions
+gist: Characterise when the construction yields only one element.
+body: |-
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a set containing $1$ and closed under multiplication. Use the classes $a/m$ in the localisation $M^{-1}R$ of [[ring.localisation.arithmetic]]. Give a necessary and sufficient condition on $M$ for the ring of fractions to be zero. Prove both directions.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Identify zero and the multiplicative identity in this ring.
+- atom: ring.localisation.relation
+  capability: read
+  reason: Extract a denominator witness from equality.
+exercises:
+- atom: ring.localisation.relation
+  capability: apply
+- atom: ring.localisation.arithmetic
+  capability: apply
+cue: unnamed
+difficulty:
+- idea
+- coordination

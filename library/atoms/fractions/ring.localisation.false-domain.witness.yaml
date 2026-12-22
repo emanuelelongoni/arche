@@ -1,0 +1,47 @@
+id: ring.localisation.false-domain.witness
+kind: witness
+cluster: fractions
+status: draft
+title: The constants after allowing zero
+gist: With $M=\{0,1\}$ the integer localisation loses both nontriviality and the ordinary cross-product test.
+body: |-
+  *The idea*
+
+  If the witness itself is zero it can hide unequal cross products, even those distinguishing the two constants. This defeats the proposed equality test and the domain property together.
+
+  *The argument*
+
+  *Step 1.* The integers form a domain with the multiplicative subset $\{0,1\}$. By [[ring.forced.domain]] the integers have no zero divisors and $0\ne1$. Multiplication by $1$ fixes each member of the set, while multiplication by $0$ gives $0$.
+
+  *Step 2.* Both conclusions fail. By [[ring.localisation.collapse]] the target has just one element, so it is not a domain. In particular $0/1=1/1$, yet $0\cdot1\ne1\cdot1$ in $\mathbb Z$. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: apply
+  reason: Use the integers as a domain and the nontriviality clause for the target.
+- atom: ring.localisation.collapse
+  capability: apply
+  reason: Force both constant fractions to agree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: source
+  title: Select denominators
+  output: The integers form a domain with the multiplicative subset $\{0,1\}$.
+- id: failure
+  title: Compare constants
+  output: Both conclusions fail.
+  after:
+  - source
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationTests.lean
+  declaration: Arche.Rings.LocalisationTests.counterexample
+  scope: The integer localisation is subsingleton. The declaration excludes IsDomain and compares the constants
+    with their unequal cross products.
+refutes: ring.localisation.false-domain

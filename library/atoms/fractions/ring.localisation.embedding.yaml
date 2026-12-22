@@ -1,0 +1,25 @@
+id: ring.localisation.embedding
+kind: statement
+cluster: fractions
+status: draft
+title: The kernel of the localisation map
+gist: The natural map kills exactly the elements annihilated by some denominator, so its injectivity has a
+  separate zero-ring case.
+body: |-
+  Let $R$ be a commutative ring with identity and $M\subseteq R$ a set containing $1$ and closed under multiplication. Use the classes $a/m$ in the localisation $M^{-1}R$ of [[ring.localisation.arithmetic]]. The function $\phi:R\to M^{-1}R$ given by $\phi(a)=a/1$ is a unital ring map and
+  $$\ker\phi=\{a\in R:sa=0\text{ for some }s\in M\}.$$
+  It is injective exactly when $R$ is the zero ring or $M$ contains neither $0$ nor any zero divisor. A zero divisor here must itself be nonzero, as in [[ring.divisors.roman]].
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Specify the target and the class with denominator $1$.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Distinguish zero from a nonzero annihilating element.
+- atom: ring.forced.kernel
+  capability: read
+  reason: Read the assertion about the elements sent to zero.

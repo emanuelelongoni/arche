@@ -1,0 +1,64 @@
+id: ring.localisation.relation.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Keep the middle denominator
+gist: A product of the two witnesses and the middle denominator establishes transitivity even when cancellation
+  fails.
+body: |-
+  *The idea*
+
+  For ordinary fractions, combining two equalities introduces the denominator of the middle fraction. That factor might kill a nonzero difference, so cancelling it would be unsafe. The new relation gives it a useful role instead. Since it belongs to $M$, it can be part of the next witness.
+
+  *The argument*
+
+  *Step 1.* The relation is reflexive and symmetric. For $(a,m)$, the difference $am-am$ is zero and $1\in M$ witnesses reflexivity. Reversing two pairs negates the difference, so $s(bm-an)=-s(an-bm)=0$ whenever $s$ witnesses the original comparison.
+
+  *Step 2.* The relation is transitive. Suppose $s(an-bm)=0$ and $t(bp-cn)=0$ with $s,t\in M$. To eliminate the terms in $b$, multiply the first equation by $tp$ and the second by $sm$. Adding gives
+  $$0=tp\,s(an-bm)+sm\,t(bp-cn)=stn(ap-cm).$$
+  The new multiplier $stn$ belongs to $M$ by product closure, so $(a,m)\sim(c,p)$. This uses no cancellation.
+
+  *Step 3.* The same test decides equality of the classes. All three properties hold, so [[grp.order.classes-equal-or-disjoint]] identifies related pairs with pairs in the same class. Thus $a/m=b/n$ if and only if some $s\in M$ kills $an-bm$. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: Pass from the three relation properties to equality of the two fraction classes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: reverse
+  title: Self-comparison and reversal
+  output: The relation is reflexive and symmetric.
+- id: chain
+  title: Eliminate the middle numerator
+  output: The relation is transitive.
+- id: classes
+  title: Identify equal classes
+  output: The same test decides equality of the classes.
+  after:
+  - reverse
+  - chain
+hypotheses:
+- hypothesis: The entries lie in a commutative ring.
+  used_in:
+  - reverse
+  - chain
+- hypothesis: $1\in M$.
+  used_in:
+  - reverse
+- hypothesis: The set is closed under multiplication.
+  used_in:
+  - chain
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationClasses.lean
+  declaration: Arche.Rings.LocalisationClasses.classes
+  scope: The three relation laws are proved directly, using s*t*n for transitivity. Localization.mk_eq_mk_iff
+    and r_iff_exists identify this test with equality in the quotient.
+proves: ring.localisation.relation

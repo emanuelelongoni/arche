@@ -1,0 +1,106 @@
+id: ring.localisation.prime.proof
+kind: proof
+cluster: fractions
+status: draft
+title: Which numerators can be inverted?
+gist: A numerator outside the prime can serve as a denominator, forcing all proper ideals into the numerator
+  ideal.
+body: |-
+  *The idea*
+
+  The denominator restriction tells us when we may exchange the entries. A numerator outside $P$ can go downstairs, so the resulting fraction cannot belong to any proper ideal. To turn this obstruction into a unique maximal ideal, we must show that having numerator in $P$ is a property of the fraction and survives the ideal operations.
+
+  *The argument*
+
+  *Step 1.* The set $R_P$ is a subring of $F$. Since $P$ is proper, $1\notin P$, and $0\in P$ excludes zero as a denominator. By [[ring.spec.prime]], $d,e\notin P$ imply $de\notin P$. The field rules quoted in [[ring.forced.arithmetic]] give
+  $$\frac ad\pm\frac be=\frac{ae\pm db}{de},\qquad \frac ad\frac be=\frac{ab}{de}.$$
+  These belong to $R_P$. The constants $0/1,1/1$ belong as well, so [[ring.seq.roman]] gives a subring.
+
+  *Step 2.* Equal allowed fractions have their numerators in $P$ together. If $a/d=b/e$, [[ring.forced.pairs]] gives $ae=bd$. If $a\in P$, then $ae\in P$, so $bd\in P$ and [[ring.spec.prime]] forces $b\in P$ since $d\notin P$. Conversely $b\in P$ puts $ae$ in $P$ and $e\notin P$ forces $a\in P$. Thus any allowed name can be tested.
+
+  *Step 3.* The numerator condition defines a proper ideal $N$ of $R_P$. It includes $0/1$. For $a,b\in P$ the numerator $ae-db$ belongs to $P$. If only $a\in P$, the product numerator $ab$ is still in $P$ by [[ring.split.ideals]]. These are closure under subtraction and absorption by arbitrary fractions. The numerator test for $1/1$ gives $1/1\notin N$, proving properness.
+
+  *Step 4.* Each fraction outside $N$ is a unit of $R_P$. For such an $a/d$ we have $a\notin P$. Consequently $d/a$ is an allowed fraction and $(a/d)(d/a)=1$.
+
+  *Step 5.* The ideal $N$ is the only maximal ideal. If an ideal $J$ contains $a/d\notin N$, absorption gives $1=(a/d)(d/a)\in J$. Then $x=x\cdot1\in J$ for every $x\in R_P$, so $J=R_P$. Every proper ideal is therefore contained in $N$. Since $N$ itself is proper, it cannot have a larger proper ideal, and any maximal ideal must equal it. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.spec.prime
+  capability: apply
+  reason: Exclude products of outside factors and force numerator membership in the cross-product equation.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Compute sums, differences and products in the given fraction field.
+- atom: ring.seq.roman
+  capability: apply
+  reason: Recognise a subring from its constants and closure laws.
+- atom: ring.forced.pairs
+  capability: apply
+  reason: Pass from equal field elements to equal cross products in the domain.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Use additive closure and absorption both for the numerator ideal and for an ideal containing a unit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: ring
+  title: Control denominators
+  output: The set $R_P$ is a subring of $F$.
+- id: test
+  title: Check the numerator condition
+  output: Equal allowed fractions have their numerators in $P$ together.
+- id: ideal
+  title: Form a proper ideal
+  output: The numerator condition defines a proper ideal $N$ of $R_P$.
+  after:
+  - ring
+  - test
+- id: units
+  title: Invert outside the ideal
+  output: Each fraction outside $N$ is a unit of $R_P$.
+  after:
+  - ring
+  - test
+- id: maximal
+  title: Trap all proper ideals
+  output: The ideal $N$ is the only maximal ideal.
+  after:
+  - ideal
+  - units
+hypotheses:
+- hypothesis: The source is a domain inside its field of fractions.
+  used_in:
+  - ring
+  - test
+  - units
+- hypothesis: The ideal is prime.
+  used_in:
+  - ring
+  - test
+- hypothesis: The ideal is proper.
+  used_in:
+  - ring
+  - ideal
+- hypothesis: Denominators are taken outside the ideal.
+  used_in:
+  - ring
+  - test
+  - ideal
+  - units
+lean:
+  path: lean/Arche/Lessons/Rings/LocalAtPrime.lean
+  declaration: Arche.Rings.LocalAtPrime.localRing
+  scope: fractions and numerators give the subring and ideal. same and test prove independence, invert constructs
+    the reciprocal and greatest forces every proper ideal into numerators.
+proves: ring.localisation.prime
+techniques:
+- atom: tech.check-well-definedness
+  span:
+  - test
+  citation: Compare arbitrary names using primality on the two cross products.

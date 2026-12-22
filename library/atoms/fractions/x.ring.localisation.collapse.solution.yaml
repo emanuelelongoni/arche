@@ -1,0 +1,47 @@
+id: x.ring.localisation.collapse.solution
+kind: solution
+cluster: fractions
+status: draft
+title: A multiplier killing the identity
+gist: The zero ring occurs exactly when the denominator set contains zero.
+body: |-
+  *The answer*
+
+  The criterion is $0\in M$. The decisive comparison is $1/1=0/1$, because its cross-product difference is $1$.
+
+  *The argument*
+
+  *Step 1.* Collapse implies $0\in M$. In the zero ring the constants in [[ring.localisation.arithmetic]] agree. By [[ring.localisation.relation]] some $s\in M$ satisfies $s(1-0)=0$, so $s=0$.
+
+  *Step 2.* Allowing zero suffices for collapse. If $0\in M$ then $0(a\cdot1-0m)=0$ witnesses $a/m=0/1$ for every class. Thus the whole ring is zero, proving the equivalence in [[ring.localisation.collapse]]. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.relation
+  capability: apply
+  reason: Test the constants in one direction and an arbitrary class in the other.
+- atom: ring.localisation.arithmetic
+  capability: apply
+  reason: Read $1/1$ and $0/1$ as the two constants.
+- atom: ring.localisation.collapse
+  capability: recognise
+  reason: Recognise the zero-ring criterion obtained in both directions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: necessary
+  title: Force the multiplier
+  output: Collapse implies $0\in M$.
+- id: sufficient
+  title: Use the same multiplier everywhere
+  output: Allowing zero suffices for collapse.
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationClasses.lean
+  declaration: Arche.Rings.LocalisationClasses.collapse
+  scope: The constant test forces a zero witness, which conversely identifies all classes.
+solves: x.ring.localisation.collapse

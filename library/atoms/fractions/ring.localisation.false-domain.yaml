@@ -1,0 +1,19 @@
+id: ring.localisation.false-domain
+kind: refuted-claim
+cluster: fractions
+status: draft
+title: Localisation at arbitrary denominators in a domain
+gist: A domain need not remain a domain if its denominator set is unrestricted.
+body: |-
+  The following claim is false. For every integral domain $R$ and every subset $M$ containing $1$ and closed under multiplication, $M^{-1}R$ is an integral domain and $a/m=b/n$ exactly when $an=bm$.
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Include the requirement that a domain have distinct constants.
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Interpret the proposed equality of classes.

@@ -1,0 +1,48 @@
+id: x.ring.localisation.relation.solution
+kind: solution
+cluster: fractions
+status: draft
+title: A witness for the outer pair
+gist: Transitivity holds because the middle denominator can join the two original multipliers.
+body: |-
+  *The answer*
+
+  Yes. The same multiplier test characterises $a/m=b/n$. The point is to eliminate the middle numerator while keeping its denominator, since multiplication by this denominator need not be injective.
+
+  *The argument*
+
+  *Step 1.* Each pair is related to itself and the relation reverses. The witness $1$ kills $am-am=0$. If $s$ kills $an-bm$, it also kills its negative $bm-an$.
+
+  *Step 2.* The multiplier $stn$ relates the outer pairs. For consecutive relations with witnesses $s,t$ we have $san=sbm$ and $tbp=tcn$. Hence
+  $$(stn)ap=tp(san)=tp(sbm)=sm(tbp)=sm(tcn)=(stn)cm.$$
+  Closure puts $stn$ in $M$, proving transitivity. With the other two properties this gives the equivalence relation of [[ring.localisation.relation]]. By [[grp.order.classes-equal-or-disjoint]], equal classes are precisely those with $s(an-bm)=0$ for some $s\in M$. $\blacksquare$
+source:
+  path: library/evidence/localisation.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.relation
+  capability: recognise
+  reason: Recognise the localisation relation after establishing its laws.
+- atom: grp.order.classes-equal-or-disjoint
+  capability: apply
+  reason: Read equality of the classes from equivalence of pairs.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: test
+  title: Reflexivity and symmetry
+  output: Each pair is related to itself and the relation reverses.
+- id: join
+  title: Connect the endpoints
+  output: The multiplier $stn$ relates the outer pairs.
+  after:
+  - test
+lean:
+  path: lean/Arche/Lessons/Rings/LocalisationClasses.lean
+  declaration: Arche.Rings.LocalisationClasses.classes
+  scope: The two given equalities are combined without cancellation and the result is related to quotient equality.
+solves: x.ring.localisation.relation

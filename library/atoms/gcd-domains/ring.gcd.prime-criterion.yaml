@@ -6,7 +6,7 @@ title: Testing principality on prime ideals
 gist: A domain in which every prime ideal is principal is a principal ideal domain.
 body: Let $R$ be an integral domain as in [[ring.forced.domain]]. Suppose every prime ideal of $R$ in the sense
   of [[ring.spec.prime]] has a single generator. Then every ideal of $R$ is principal, so $R$ is a principal
-  ideal domain as defined in [[ring.euclid.generator]].
+  ideal domain as defined in [[ring.ideals.pid]].
 source:
   path: library/evidence/principal-families.md
   original: true
@@ -15,7 +15,7 @@ requires:
 - atom: ring.spec.prime
   capability: read
   reason: Recognise the proper ideals subject to the generator hypothesis.
-- atom: ring.euclid.generator
+- atom: ring.ideals.pid
   capability: read
   reason: Read the target as principality of all ideals in the given domain.
 - atom: ring.forced.domain

@@ -2,26 +2,37 @@ id: x.ring.maps.preimages.solution
 kind: solution
 cluster: ring-maps
 status: draft
-title: Testing membership after applying the map
-gist: The preimage of the subring contains $1_R$ and is a subring, and the preimage of the ideal is a two-sided
-  ideal.
+title: Testing the images of products
+gist: Inverse images under a unital ring map preserve subrings with identity and two-sided ideals.
 body: |-
   *Answer*
 
-  The inverse image of $B$ is a unital subring of $R$ and that of $J$ is a two-sided ideal of $R$. Both tests start with an input $x$ and ask where $f(x)$ lies. There is no inverse function to choose.
+  Both inverse images are subsets of $R$. The set $f^{-1}(B)$ is a subring containing $1_R$, and $f^{-1}(J)$ is a two-sided ideal. Membership of $x$ asks where $f(x)$ lies, so no inverse function or surjectivity is required.
 
   *The argument*
 
-  *Step 1.* The preimage of $B$ is a unital subring. Since $B$ contains $1_S$, [[ring.maps.preimage-subring]] applies. In particular $f(1_R)=1_S$ puts the source identity in the preimage.
+  *Step 1.* Both inverse images are additive subgroups of $R$. For either additive subgroup $T=B$ or $T=J$, the inverse image rule [[grp.homs.preimage-of-subgroup]] applies to the additive map underlying $f$ [[ring.forced.map]]. Indeed, $f(0)=0\in T$, and if $f(x),f(y)\in T$ then $f(x-y)=f(x)-f(y)\in T$.
 
-  *Step 2.* The preimage of $J$ is a two-sided ideal. Apply [[ring.maps.preimage-ideal]] because $J$ absorbs every $f(r)$ on either side. This is precisely the test needed for multiplication by $r\in R$ before mapping. $\blacksquare$
+  *Step 2.* $f^{-1}(B)$ contains $1_R$ and is closed under multiplication. Since $B$ contains $1_S$, we have $f(1_R)=1_S\in B$. For $x,y\in f^{-1}(B)$ the subring property [[ring.seq.roman]] gives
+  $$f(xy)=f(x)f(y)\in B.$$
+  Thus $xy$ belongs to the inverse image, completing the subring test.
+
+  *Step 3.* $f^{-1}(J)$ absorbs arbitrary multipliers on both sides. If $x\in f^{-1}(J)$ then $f(x)\in J$. Given $r\in R$, we may use $f(r)$ on either side in the ideal test [[ring.split.ideals]], giving
+  $$f(rx)=f(r)f(x)\in J,\qquad f(xr)=f(x)f(r)\in J.$$
+  Hence $rx$ and $xr$ belong to $f^{-1}(J)$. $\blacksquare$
 requires:
-- atom: ring.maps.preimage-subring
+- atom: grp.homs.preimage-of-subgroup
   capability: apply
-  reason: Apply the subring result to $B$.
-- atom: ring.maps.preimage-ideal
+  reason: Take inverse images for the underlying additive group map.
+- atom: ring.forced.map
   capability: apply
-  reason: Apply the ideal result to $J$.
+  reason: Test products and the identity after applying the map to a prospective preimage.
+- atom: ring.seq.roman
+  capability: read
+  reason: Test subring closure and the ambient identity.
+- atom: ring.split.ideals
+  capability: read
+  reason: Check absorption by all ring elements on both sides.
 source:
   path: library/evidence/map-images.md
   original: true
@@ -33,24 +44,42 @@ parts:
 - id: argument
   title: The argument
 steps:
+- id: additive
+  title: Test additive closure once
+  output: Both inverse images are additive subgroups of $R$.
 - id: s1
-  title: Subring
-  output: The preimage of $B$ is a unital subring.
+  title: Test the subring
+  output: $f^{-1}(B)$ contains $1_R$ and is closed under multiplication.
+  after:
+  - additive
 - id: s2
-  title: Ideal
-  output: The preimage of $J$ is a two-sided ideal.
+  title: Test the ideal
+  output: $f^{-1}(J)$ absorbs arbitrary multipliers on both sides.
+  after:
+  - additive
 hypotheses:
 - hypothesis: $f$ is a unital ring map.
   used_in:
+  - additive
   - s1
   - s2
-- hypothesis: $B$ is a unital subring.
+- hypothesis: $B$ is a subring containing $1_S$.
   used_in:
+  - additive
   - s1
 - hypothesis: $J$ is a two-sided ideal.
   used_in:
+  - additive
   - s2
 lean:
   path: lean/Arche/Lessons/Rings/MapImages.lean
   declaration: Arche.MapImages.preBoth
-  scope: Combine both preimage lemmas for the same map.
+  scope: preBoth joins subPre and idealPre. Each takes an additive subgroup preimage and checks membership
+    of products by map_mul. subPre also uses map_one.
+relations:
+- relation: illuminates
+  target: ring.maps.preimage-subring
+  reason: Testing products and the identity gives the inverse image theorem for subrings.
+- relation: illuminates
+  target: ring.maps.preimage-ideal
+  reason: Testing the image of each product establishes the inverse image theorem for ideals.

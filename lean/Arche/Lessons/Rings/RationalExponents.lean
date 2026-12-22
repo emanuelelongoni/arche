@@ -195,5 +195,42 @@ theorem splitting (f : S) :
   by_contra! h'
   exact h ⟨a,b,h'.1,h'.2,e⟩
 
+/-- A common denominator gives a polynomial gcd with a Bézout identity.
+The identity tests divisors even if they introduce new denominators. -/
+theorem rationalGcd :
+    IsDomain S ∧
+    (∀ f g : S, ∃ d : S, d ∣ f ∧ d ∣ g ∧
+      (∃ a b : S, d = f*a + g*b) ∧ (∀ t : S, t ∣ f → t ∣ g → t ∣ d)) ∧
+    (∀ f : S, Irreducible f ↔ Prime f) ∧
+    (∃ x : S, x ≠ 0 ∧ ¬ IsUnit x ∧
+      ¬ ∃ s : Multiset S, (∀ a ∈ s, Irreducible a) ∧ s.prod = x) ∧
+    (v (1/2) = v (1/6) * v (1/3) ∧ v (1/3) ∣ v (1/2) ∧
+      ∀ t : S, t ∣ v (1/2) → t ∣ v (1/3) → t ∣ v (1/3)) := by
+  classical
+  refine ⟨clearing.2.2.1, ?_, fun f => iff_of_false (noIrreducible f) (noPrime f), ?_, ?_⟩
+  · intro f g
+    obtain ⟨n, _, p, q, rfl, rfl⟩ := clearing.2.1 f g
+    let σ := sub (n:ℚ≥0)⁻¹
+    have e := congrArg σ (EuclideanDomain.gcd_eq_gcd_ab p q)
+    rw [map_add, map_mul, map_mul] at e
+    refine ⟨σ (EuclideanDomain.gcd p q), map_dvd σ (EuclideanDomain.gcd_dvd_left p q),
+      map_dvd σ (EuclideanDomain.gcd_dvd_right p q), ⟨_, _, e⟩, ?_⟩
+    intro t ht hu
+    rw [e]
+    exact dvd_add (dvd_mul_of_dvd_left ht _) (dvd_mul_of_dvd_left hu _)
+  · have hn : ¬ IsUnit (sub 1 X) := nonunit one_ne_zero (by simp)
+    refine ⟨sub 1 X, ?_, hn, ?_⟩
+    · intro h
+      exact X_ne_zero (inj one_ne_zero (h.trans (map_zero (sub 1)).symm))
+    · rintro ⟨s, hs, he⟩
+      have hz : s = 0 := Multiset.eq_zero_of_forall_notMem fun a ha =>
+        noIrreducible a (hs a ha)
+      rw [hz, Multiset.prod_zero] at he
+      exact hn (he ▸ isUnit_one)
+  · have e : v (1/2) = v (1/6) * v (1/3) := by
+      simp only [v, AddMonoidAlgebra.single_mul_single, one_mul]
+      norm_num
+    exact ⟨e, ⟨v (1/6), e.trans (mul_comm _ _)⟩, fun _ _ h => h⟩
+
 end
 end Arche.RationalExponents

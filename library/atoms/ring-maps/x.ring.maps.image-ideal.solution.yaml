@@ -2,20 +2,30 @@ id: x.ring.maps.image-ideal.solution
 kind: solution
 cluster: ring-maps
 status: draft
-title: Using the surjective ideal image theorem
-gist: A lift of the target multiplier lets the ideal image theorem apply on both sides.
+title: Lifting a multiplier through a surjective map
+gist: A surjective ring map sends each two-sided ideal to a two-sided ideal of the target.
 body: |-
   *Answer*
 
-  If $f$ is onto and $I$ is a two-sided ideal of $R$, then $f(I)$ is a two-sided ideal of $S$. For example, to absorb $s\in S$ on the left we need a representative of $sf(x)$ for $x\in I$. Surjectivity supplies $r$ with $f(r)=s$, so $rx\in I$ is such a representative.
+  The image $f(I)$ is a two-sided ideal of $S$. The point of surjectivity is to represent an arbitrary multiplier from $S$. Only the element being multiplied is known in advance to have a representative in $I$.
 
   *The argument*
 
-  *Step 1.* The subset $f(I)$ is a two-sided ideal of $S$. The assumed surjection allows every ambient multiplier to be lifted, so [[ring.maps.image-ideal]] applies to $I$. $\blacksquare$
+  *Step 1.* $f(I)$ is an additive subgroup of $S$. Because $I$ is an additive subgroup and $f$ preserves addition [[ring.forced.map]], its image is an additive subgroup by [[grp.homs.kernel-image-subgroups]]. In particular it contains $f(0)=0$, and the difference of $f(x)$ and $f(y)$ comes from $x-y\in I$.
+
+  *Step 2.* Both absorption laws hold in $S$. Write the chosen element of $f(I)$ as $f(x)$ with $x\in I$. For any $s\in S$, surjectivity gives $r\in R$ with $f(r)=s$. Because $I$ is two-sided [[ring.split.ideals]], $rx,xr\in I$. Multiplicativity now gives
+  $$s f(x)=f(rx)\in f(I),\qquad f(x)s=f(xr)\in f(I).$$
+  This completes the ideal test. $\blacksquare$
 requires:
-- atom: ring.maps.image-ideal
+- atom: ring.forced.map
   capability: apply
-  reason: Use the image theorem for the given $I$.
+  reason: Rewrite multiplication by a lifted element on either side of the image of an ideal element.
+- atom: grp.homs.kernel-image-subgroups
+  capability: apply
+  reason: Apply the subgroup image property to the underlying additive map.
+- atom: ring.split.ideals
+  capability: read
+  reason: Check absorption by all ring elements on both sides.
 source:
   path: library/evidence/map-images.md
   original: true
@@ -27,20 +37,32 @@ parts:
 - id: argument
   title: The argument
 steps:
+- id: additive
+  title: Take the additive image
+  output: $f(I)$ is an additive subgroup of $S$.
 - id: s1
-  title: Apply the image theorem
-  output: The subset $f(I)$ is a two-sided ideal of $S$.
+  title: Lift an arbitrary multiplier
+  output: Both absorption laws hold in $S$.
+  after:
+  - additive
 hypotheses:
-- hypothesis: The map preserves the ring operations and identity.
+- hypothesis: $f$ is a ring map.
+  used_in:
+  - additive
+  - s1
+- hypothesis: $f$ is surjective.
   used_in:
   - s1
-- hypothesis: The source subset is a two-sided ideal.
+- hypothesis: $I$ is a two-sided ideal.
   used_in:
-  - s1
-- hypothesis: Every target multiplier has a lift.
-  used_in:
+  - additive
   - s1
 lean:
   path: lean/Arche/Lessons/Rings/MapImages.lean
   declaration: Arche.MapImages.idealImage
-  scope: The same theorem applied with the stated source subset.
+  scope: idealImage constructs the additive subgroup image and uses surjectivity to lift an arbitrary multiplier
+    before testing both products.
+relations:
+- relation: illuminates
+  target: ring.maps.image-ideal
+  reason: Lifting a multiplier explains the surjectivity hypothesis in the image theorem.

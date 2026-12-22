@@ -6,7 +6,7 @@ title: Bézout identity in a principal ideal domain
 gist: A finite family in a principal ideal domain is relatively prime exactly when it generates the unit ideal,
   or equivalently when a linear combination is $1$.
 body: |-
-  For $a_1,\ldots,a_n$ in a principal ideal domain $R$ as in [[ring.euclid.generator]], with $n\ge1$, use relative primality in the sense of [[ring.gcd.relative]] and the generated ideal of [[ring.chains.span]]. The following are equivalent.
+  For $a_1,\ldots,a_n$ in a principal ideal domain $R$ as in [[ring.ideals.pid]], with $n\ge1$, use relative primality in the sense of [[ring.gcd.relative]] and the generated ideal of [[ring.chains.span]]. The following are equivalent.
 
   (a) Every common divisor of the entries is a unit.
 
@@ -26,7 +26,7 @@ requires:
 - atom: ring.chains.span
   capability: read
   reason: Interpret generation by the entire list.
-- atom: ring.euclid.generator
+- atom: ring.ideals.pid
   capability: read
   reason: Specify why a common generator exists.
 relations:

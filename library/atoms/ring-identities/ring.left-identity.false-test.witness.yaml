@@ -2,11 +2,24 @@ id: ring.left-identity.false-test.witness
 kind: witness
 cluster: ring-identities
 status: draft
+title: The minus sign fails over the integers
+gist: With $b=0$ and $e=1$ the proposed left identity $be-b-e$ sends $1$ to $-1$.
 refutes: ring.left-identity.false-test
 body: |-
-  **Test just one input.** In the integers 1 is a left identity and any
-  left identity u satisfies u = u·1 = 1. Set e = 1 and b = 0. At a = 1,
-  (be − b − e)a = (0·1 − 0 − 1)·1 = −1, different from 1.
+  *The idea*
+
+  Choosing $b=0$ removes both terms involving $b$. The proposed element then becomes $-e$, so it suffices to find a ring in which $-e$ acts differently from $e$.
+
+  *The argument*
+
+  *Step 1.* The integers have a unique left identity. The element $1$ works, and every left identity $u$ satisfies $u=u\cdot1=1$.
+
+  *Step 2.* The proposed element fails at $a=1$. Set $e=1$ and $b=0$. Then $(be-b-e)a=(0\cdot1-0-1)\cdot1=-1\ne1$. $\blacksquare$
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
 steps:
 - id: uniqueness
   output: In the integers 1 fixes everything on the left and any left identity fixes 1.

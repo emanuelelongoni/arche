@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Every $b\in c(h)$ belongs to $c(f)$. Primitivity of $g$ over the base [[ring.content.gauss-ufd]] gives $1\in c(g)$ by the agreement with base gcds [[ring.content.agreement]]. Multiplicativity [[ring.content.multiply]] now gives
+  *Step 1.* Every $b\in c(h)$ belongs to $c(f)$. Primitivity of $g$ over the base [[ring.content.primitive]] gives $1\in c(g)$ by the agreement with base gcds [[ring.content.agreement]]. Multiplicativity [[ring.content.multiply]] now gives
   $$b=1\cdot b\in c(g)c(h)=c(f).$$
 
   *Step 2.* The quotient lies in $R[X]$. Since $f\in R[X]$, the content membership criterion [[ring.content.membership]] gives $c(f)\subseteq R$. Thus $c(h)\subseteq R$, and the reverse implication of the same criterion puts every coefficient of $h$ in $R$. $\blacksquare$
@@ -20,7 +20,7 @@ source:
   original: true
 references: []
 requires:
-- atom: ring.content.gauss-ufd
+- atom: ring.content.primitive
   capability: read
   reason: Interpret primitivity of the divisor through coefficient gcds.
 - atom: ring.content.multiply

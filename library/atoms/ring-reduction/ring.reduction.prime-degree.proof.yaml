@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The kernel is $(r)$ and the quotient is an integral domain. By [[ring.quotient.ring]], $\pi(a)=0$ exactly when $a\in(r)$, that is, $r\mid a$. The class of $1$ survives because a prime is a nonunit. If $\pi(a)\pi(b)=0$, then $r\mid ab$, so by [[ring.content.criteria]] one class is zero.
+  *Step 1.* The kernel is $(r)$ and the quotient is an integral domain. Since $r$ is prime [[ring.content.criteria]], reduction modulo a prime element [[ring.poly.reduction]] gives the domain assertion and identifies the kernel of the quotient map [[ring.quotient.ring]]. Thus $\pi(a)=0$ exactly when $r\mid a$.
 
   *Step 2.* The reduced polynomial still has degree $n$. The kernel calculation gives $\pi(a_n)\ne0$ because $r\nmid a_n$. The image [[ring.content.maps]] is
   $$\bar f=\pi(a_n)X^n+\sum_{i<n}\pi(a_i)X^i,$$
@@ -27,14 +27,17 @@ requires:
   capability: apply
   reason: Read a zero residue as membership in the principal ideal.
 - atom: ring.content.criteria
-  capability: apply
-  reason: Force a zero factor in the quotient and exclude the zero ring.
+  capability: read
+  reason: Read primality with zero and units excluded before invoking reduction.
 - atom: ring.content.maps
   capability: apply
   reason: Identify the reduced leading coefficient.
 - atom: ring.reduction.map-degree
   capability: apply
   reason: Reflect the smaller-degree test after the kernel calculation.
+- atom: ring.poly.reduction
+  capability: apply
+  reason: Supply the quotient domain and identify the kernel at the prime element.
 parts:
 - id: idea
   title: The idea

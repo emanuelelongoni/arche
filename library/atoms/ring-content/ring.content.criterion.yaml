@@ -7,7 +7,7 @@ gist: A nonconstant base polynomial is irreducible precisely when it is primitiv
   the fraction field.
 body: Let $R$ be a unique factorisation domain [[ring.content.unique]] and $K$ its fraction field [[ring.forced.arithmetic]].
   For a nonconstant $f\in R[X]$, irreducibility [[ring.content.criteria]] over $R$ is equivalent to the conjunction
-  of primitivity [[ring.content.gauss-ufd]] over $R$ and irreducibility of its image [[ring.content.maps]]
+  of primitivity [[ring.content.primitive]] over $R$ and irreducibility of its image [[ring.content.maps]]
   over $K$.
 source:
   path: library/evidence/gauss-transfer.md
@@ -23,7 +23,7 @@ requires:
 - atom: ring.content.criteria
   capability: read
   reason: Use the ordinary nonunit condition on both sides.
-- atom: ring.content.gauss-ufd
+- atom: ring.content.primitive
   capability: read
   reason: Impose the coefficient gcd condition on the base polynomial.
 - atom: ring.content.maps

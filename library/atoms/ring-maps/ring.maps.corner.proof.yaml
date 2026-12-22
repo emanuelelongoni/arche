@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The map $t\mapsto D(t)$ identifies the real ring with its image equipped with its own identity. The top left entry recovers $t$, and $D(0)=0$. The surviving entries carry the whole calculation. In particular,
+  *Step 1.* The map $t\mapsto D(t)$ identifies the real ring with its image equipped with its own identity. The top left entry recovers $t$, and $D(0)=0$. In the matrix product, every summand containing an entry outside the top left corner vanishes, leaving
   $$D(s)D(t)=\begin{pmatrix}s&0\\0&0\end{pmatrix}\begin{pmatrix}t&0\\0&0\end{pmatrix}=\begin{pmatrix}st&0\\0&0\end{pmatrix}.$$
   Entrywise subtraction gives $D(s)-D(t)=D(s-t)$ and row multiplication gives $D(s)D(t)=D(st)$. Thus sums and negatives also correspond, and $D(1)$ acts on both sides as identity.
 
@@ -48,7 +48,7 @@ lean:
   path: lean/Arche/Lessons/Rings/Subrings.lean
   declaration: Arche.Subrings.cornerStructure
   scope: After cornerRing checks the entry calculations, cornerStructure transports a ring to the image with
-    inherited addition and multiplication and excludes any shared-identity subring on it.
+    inherited addition and multiplication, exhibits the ring isomorphism from the reals and excludes any shared-identity subring on it.
 proves: ring.maps.corner
 relations:
 - relation: same-idea-as

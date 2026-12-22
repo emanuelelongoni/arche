@@ -404,6 +404,8 @@ import Arche.Lessons.Rings.PrincipalFamilies
 import Arche.Lessons.Rings.DivisorDuality
 import Arche.Lessons.Rings.IncompatibleFactors
 import Arche.Lessons.Rings.EvenLinear
+import Arche.Lessons.Rings.ArtinianCounter
+import Arche.Lessons.Rings.ArithmeticAndOrder
 import Arche.Lessons.Rings.CommonGCD
 import Arche.Lessons.Rings.FactorChains
 import Arche.Lessons.Rings.SquareTower

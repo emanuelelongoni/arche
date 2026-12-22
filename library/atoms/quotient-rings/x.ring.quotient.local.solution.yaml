@@ -3,20 +3,24 @@ kind: solution
 cluster: quotient-rings
 status: draft
 title: Which maximal ideals contain a power?
-gist: Quotienting by a positive power of a maximal ideal gives a local ring in the commutative case. The
-  image of the maximal ideal is its unique maximal ideal.
+gist: The quotient by $M^k$ has unique maximal ideal $M/M^k$ in the commutative case. For two-sided maximal
+  ideals the unit test can fail.
 body: |-
   *Answer*
 
-  For a commutative ring $R$ with identity and maximal ideal $M$, the quotient $R/M^k$ is local with maximal ideal $M/M^k$. For arbitrary rings the unit test can fail. The reason for uniqueness in the commutative case is that a maximal ideal containing $M^k$ is prime by [[ring.spec.maximal]]. It therefore contains every element whose $k$th power lies in $M^k$, including every member of $M$.
+  The commutative quotient is local, with maximal ideal $M/M^k$. To find its competitors, look upstairs. Any maximal ideal containing $M^k$ must contain each element of $M$ because it contains its $k$th power. In the noncommutative case the zero ideal of $M_2(\mathbb F_2)$ is maximal among proper two-sided ideals, yet two nonunits in the quotient sum to $1$.
 
   *The argument*
 
-  *Step 1.* The image of $M$ is maximal. The hypotheses of [[ring.quotient.maximal-power]] hold because the ring is commutative with identity, $M$ is maximal and $k\ge1$. The theorem gives the maximal ideal $M/M^k$.
+  *Step 1.* $M/M^k$ is maximal in $R/M^k$. Since $k\ge1$, every product of $k$ members of $M$ lies in $M$, so $M^k\subseteq M$ by [[ring.crt.sums]]. Under the ideal correspondence [[ring.quotient.ideals]], $M/M^k$ corresponds to $M$. It is proper, and the only ideal strictly above it corresponds to $R$ by maximality [[ring.maximal.definition]].
 
-  *Step 2.* No other maximal ideal occurs. The uniqueness clause of the same theorem shows that the quotient is local.
+  *Step 2.* $M/M^k$ is the unique maximal ideal. Any maximal ideal of the quotient lifts by that same correspondence to a maximal ideal $N$ of $R$ containing $M^k$. Commutativity gives primality of $N$ by [[ring.spec.maximal]]. For every $x\in M$ we have
+  $$x^k\in M^k\subseteq N\quad\Longrightarrow\quad x\in N$$
+  by [[ring.spec.powers]]. Hence $M\subseteq N$, forcing equality since $M$ is maximal and $N$ proper. Passing back to the quotient identifies its only maximal ideal.
 
-  *Step 3.* Two-sided maximality alone does not ensure locality. For $M=0$ in $M_2(\mathbb F_2)$ and $k=1$, the two noninvertible coordinate projections in [[ring.quotient.false-local.witness]] sum to the identity of the quotient. $\blacksquare$
+  *Step 3.* Two-sided maximality does not suffice for the unit test. Take $R=M_2(\mathbb F_2)$, $M=(0)$ and $k=1$ as in [[ring.quotient.false-local.witness]]. A nonzero ideal contains a matrix $A$ with some entry $A_{ij}=1$. Writing $E_{uv}$ for a single $1$ in position $(u,v)$ and zeros elsewhere, two-sided absorption gives
+  $$E_{ui}AE_{jv}=E_{uv}.$$
+  In particular the ideal contains $E_{11}+E_{22}=1$ and equals $R$. Thus $M$ is maximal among proper two-sided ideals. Modulo $M^1=0$ the two nonzero elements $E_{11},E_{22}$ still sum to $1$. Each kills the other by multiplication, so neither can have an inverse. $\blacksquare$
 source:
   path: library/evidence/ring-correspondence.md
   original: true
@@ -24,12 +28,21 @@ source:
   last: 33
 references: []
 requires:
+- atom: ring.crt.sums
+  capability: apply
+  reason: Recognise the sums of products generating the ideal power.
+- atom: ring.quotient.ideals
+  capability: apply
+  reason: Identify maximal ideals by the interval above the power.
+- atom: ring.maximal.definition
+  capability: read
+  reason: Use properness and exclusion of larger proper ideals.
 - atom: ring.spec.maximal
   capability: apply
-  reason: Use primality to recover each element of the original ideal from its power.
-- atom: ring.quotient.maximal-power
+  reason: Apply the prime power test to the maximal ideal above the given ideal power.
+- atom: ring.spec.powers
   capability: apply
-  reason: Identify the sole maximal ideal by applying the power theorem to the given exponent.
+  reason: Recover an arbitrary member of the original ideal from its power.
 - atom: ring.quotient.false-local.witness
   capability: apply
   reason: Test the unrestricted version by two complementary projections.
@@ -40,31 +53,39 @@ parts:
   title: The argument
 steps:
 - id: s1
-  title: Apply the power theorem
-  output: The image of $M$ is maximal.
-  after: []
+  title: Locate a maximal ideal
+  output: $M/M^k$ is maximal in $R/M^k$.
 - id: s2
-  title: Read uniqueness
-  output: No other maximal ideal occurs.
+  title: Exclude all competitors
+  output: $M/M^k$ is the unique maximal ideal.
   after:
   - s1
 - id: s3
-  title: Test an arbitrary ring
-  output: Two-sided maximality alone does not ensure locality.
-  after: []
+  title: Test a matrix quotient
+  output: Two-sided maximality does not suffice for the unit test.
 lean:
   path: lean/Arche/Lessons/Rings/Correspondence.lean
-  declaration: Arche.RingCorrespondence.powerLocal
-  scope: powerLocal uses the interval correspondence to prove the commutative result. matrixFailure supplies
-    the complementary projections for the unrestricted question.
+  declaration: Arche.RingCorrespondence.powerExercise
+  scope: powerLocal uses the interval correspondence and prime power membership. matrixFailure checks the matrix
+    units and the two nonunits in the quotient by zero. The conjunction gives both answers.
 solves: x.ring.quotient.local
 hypotheses:
-- hypothesis: The ring is commutative with identity.
+- hypothesis: $R$ is commutative with identity in the first question.
   used_in:
   - s1
+  - s2
 - hypothesis: $M$ is maximal.
   used_in:
   - s1
+  - s2
 - hypothesis: $k\ge1$.
   used_in:
   - s1
+  - s2
+- hypothesis: The second question uses two-sided ideals in a ring with identity.
+  used_in:
+  - s3
+relations:
+- relation: illuminates
+  target: ring.quotient.maximal-power
+  reason: The maximal ideal correspondence identifies the unique maximal ideal of this quotient.

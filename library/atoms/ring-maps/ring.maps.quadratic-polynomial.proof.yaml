@@ -8,7 +8,7 @@ gist: A rootless quadratic has no proper nonunit factor, so a larger principal i
 body: |-
   *The idea*
 
-  In a principal ideal domain a larger ideal has a generator dividing the original generator. A quadratic with no rational root cannot supply a linear divisor. This leaves only the original ideal and the entire ring as possible ideals containing it.
+  In a principal ideal domain [[ring.ideals.pid]] a larger ideal has a generator dividing the original generator. A quadratic with no rational root cannot supply a linear divisor. This leaves only the original ideal and the entire ring as possible ideals containing it.
 
   *The argument*
 
@@ -41,7 +41,7 @@ requires:
 - atom: ring.factors.associates
   capability: apply
   reason: Reverse containment of principal ideals into divisibility of their generators.
-- atom: ring.euclid.generator
+- atom: ring.ideals.pid
   capability: read
   reason: Read the principal ideal domain condition used for larger ideals.
 - atom: ring.witt.field

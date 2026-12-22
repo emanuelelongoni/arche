@@ -286,6 +286,7 @@ import Arche.Lessons.Fixing
 import Arche.Lessons.FixingByRelation
 import Arche.Lessons.TowerReturn
 import Arche.Lessons.Rings.Centralisers
+import Arche.Lessons.Rings.ComplementUnique
 import Arche.Lessons.Rings.CoprimeLists
 import Arche.Lessons.Rings.Eisenstein
 import Arche.Lessons.Rings.Euclid
@@ -444,6 +445,8 @@ import Arche.Lessons.Rings.ExactQuotients
 import Arche.Lessons.Rings.FunctionExamples
 import Arche.Lessons.Rings.Correspondence
 import Arche.Lessons.Rings.SeveralRemainders
+import Arche.Lessons.Rings.SeveralRemaindersImage
+import Arche.Lessons.Rings.SeveralRemaindersValues
 import Arche.Lessons.Rings.Interpolation
 import Arche.Lessons.Rings.QuadraticDomains
 import Arche.Lessons.Rings.PrincipalTests

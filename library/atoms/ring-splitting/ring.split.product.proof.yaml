@@ -2,11 +2,25 @@ id: ring.split.product.proof
 kind: proof
 cluster: ring-splitting
 status: draft
-body: Write f = 1 − e. Then e + f = 1, ef = fe = e − e² = 0 and f² = (1 − e)f = f. Apply the criterion
-  to get centrality of f and both absorptions. The two identities follow by the outward calculation
-  on e and f. Use the additive coordinates and inverse. For either selector g, (rg)(sg) = r(gs)g
-  = (rs)g² = (rs)g by centrality and idempotence. Thus the coordinates preserve multiplication.
-  At 1 we get (e,f).
+body: |-
+  *The idea*
+
+  The additive splitting $r = re + rf$ is available for any pair of complementary idempotents. Centrality is what makes the two coordinates respect multiplication, because it lets the idempotent between two factors move to the end.
+
+  *The argument*
+
+  *Step 1.* The elements $e$ and $f$ are orthogonal idempotents with sum $1$. By definition $e + f = 1$. Expanding the products with $f = 1 - e$ [[ring.divisors.laws]] gives
+  $$ef = fe = e - e^2 = 0, \qquad f^2 = (1 - e)f = f - ef = f .$$
+
+  *Step 2.* The element $f$ is central, and $Re$ and $Rf$ are two-sided ideals that are rings with identities $e$ and $f$. Centrality of $f$ and both absorptions come from the sufficient direction in [[ring.split.criterion.proof]]. Each ideal is closed under addition, negatives and multiplication, and it inherits the associative and distributive laws from $R$. The calculation of [[ring.split.outward.proof]], applied to $e$ and $f$ as the pieces of $1$, shows that $e$ is an identity on $Re$ and $f$ on $Rf$, from both sides.
+
+  *Step 3.* The map $r \mapsto (re, rf)$ is an isomorphism of additive groups with inverse $(x, y) \mapsto x + y$. This is the calculation of the coordinates and of both inverse laws in [[ring.split.coordinates.proof]].
+
+  *Step 4.* The map preserves multiplication. Let $g$ be $e$ or $f$. Since $g$ is central and $g^2 = g$,
+  $$(rg)(sg) = r(gs)g = (rs)g^2 = (rs)g .$$
+  So each coordinate of $rs$ is the product of the corresponding coordinates of $r$ and $s$.
+
+  *Step 5.* The map sends the identity to the identity. At $r = 1$ its value is $(1e, 1f) = (e, f)$, which is the identity of $Re \times Rf$ by Step 2. $\blacksquare$
 source:
   path: library/sources/R.x2.25.json
   part: product.proof
@@ -28,25 +42,56 @@ requires:
 lean:
   path: lean/Arche/Lessons/Rings/Splitting.lean
   declaration: Arche.RingSplitting.ringProduct
-  scope: complement and criterion, then recover for each factor. factorRing packages the identities.
-    multiply extends coordinates via movement and the image of 1 is explicit.
+  scope: complement and criterion, then recover for each factor. factorRing packages the identities. multiply
+    extends coordinates via movement and the image of 1 is explicit.
 steps:
 - id: pair
-  output: Check the complementary square and both mixed products.
+  title: Check the complement
+  output: e and f are orthogonal idempotents with e + f = 1.
 - id: ideals
-  output: Get both absorptions and the two identities.
+  title: Find the two rings
+  output: f is central, and Re and Rf are two-sided ideals and rings with identities e and f.
   after:
   - pair
 - id: add
-  output: Use the additive equivalence.
+  title: Use the additive coordinates
+  output: The map r ↦ (re, rf) is an additive isomorphism with inverse (x, y) ↦ x + y.
+  after:
+  - pair
+- id: move
+  title: Multiply coordinates
+  output: For g equal to e or f, (rg)(sg) = (rs)g, so the map preserves products.
+  after:
+  - pair
+  - ideals
+- id: unit
+  title: Evaluate at the identity
+  output: The map sends 1 to (e, f), the identity of the product ring.
   after:
   - ideals
-- id: move
-  output: Commute g past the second input and square g.
-  after:
-  - add
-- id: unit
-  output: Compute both projections of 1.
-  after:
-  - move
 proves: ring.split.product
+title: Make the additive coordinates multiplicative
+gist: Move the central idempotent between two factors to the end, where squaring leaves it unchanged.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+hypotheses:
+- hypothesis: R is a ring with identity.
+  used_in:
+  - pair
+  - ideals
+  - add
+  - unit
+- hypothesis: e is idempotent.
+  used_in:
+  - pair
+  - move
+- hypothesis: e is central.
+  used_in:
+  - ideals
+  - move
+- hypothesis: e and f are nonzero.
+  used_in: []
+  note: Not assumed. If one of them is zero, the corresponding factor is the zero ring.

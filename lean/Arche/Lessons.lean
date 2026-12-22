@@ -475,3 +475,11 @@ import Arche.Lessons.Rings.NilVariables
 import Arche.Lessons.Rings.ArtinianDimension
 import Arche.Lessons.Rings.ArtinianProducts
 import Arche.Lessons.Rings.TwelveFactors
+import Arche.Lessons.Rings.ColumnFinite
+import Arche.Lessons.Rings.OneSidedUnits
+import Arche.Lessons.Rings.ZeroSides
+import Arche.Lessons.Rings.ZeroOperators
+import Arche.Lessons.Rings.MixedTriangles
+import Arche.Lessons.Rings.UnitMultiples
+import Arche.Lessons.Rings.IntervalDivisors
+import Arche.Lessons.Rings.RingMapTests

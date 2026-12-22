@@ -1,0 +1,52 @@
+id: ring.units.commutative.proof
+kind: proof
+cluster: ring-identities
+status: draft
+title: Reversing one-sided equations
+gist: Commutativity turns the two one-sided inverses from a product into two-sided inverses.
+body: |-
+  *The idea*
+
+  Knowing $ar=1$ leaves precisely $ra=1$ to check. Commutativity supplies it for free. The reverse implication already holds for the whole multiplicative monoid.
+
+  *The argument*
+
+  *Step 1.* If $ab$ is a unit, so are $a$ and $b$. By [[ring.units.product]] there are $r,l$ with $ar=lb=1$. Since multiplication commutes, $$ra=ar=1,\qquad bl=lb=1.$$ Each factor therefore has an inverse on both sides.
+
+  *Step 2.* Conversely, two units always have unit product. Apply closure in [[grp.foundations.units-of-a-monoid]] to the multiplicative monoid of $R$. This proves the equivalence. $\blacksquare$
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: ring.units.product
+  capability: apply
+  reason: Supply a right and a left inverse before reversing the order.
+- atom: grp.foundations.units-of-a-monoid
+  capability: apply
+  reason: Multiply units for the converse.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Extract the factors
+  output: If $ab$ is a unit, so are $a$ and $b$.
+- id: s2
+  title: Multiply units
+  output: Conversely, two units always have unit product.
+hypotheses:
+- hypothesis: The ring has an identity.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Multiplication commutes.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/Rings/OneSidedUnits.lean
+  declaration: Arche.OneSidedUnits.commutative
+  scope: Uses products, mul_comm and IsUnit.mul.
+proves: ring.units.commutative

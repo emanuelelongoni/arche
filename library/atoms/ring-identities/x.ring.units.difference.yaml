@@ -1,0 +1,25 @@
+id: x.ring.units.difference
+kind: problem
+cluster: ring-identities
+status: draft
+title: A difference of right inverses
+gist: Investigate the effect of distinct right inverses on left multiplication.
+body: Let $a$ in a ring with identity have distinct right inverses $r,s$ [[grp.foundations.invertible-element]].
+  Prove that $a$ is a left zero divisor [[ring.divisors.roman]].
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: Interpret the two right inverse equations.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Specify both nonzero conditions required in the conclusion.
+exercises:
+- atom: ring.units.left-divisor
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,23 @@
+id: ring.maps.false-identity
+kind: refuted-claim
+cluster: ring-maps
+status: draft
+title: Does preservation of both operations suffice?
+gist: Preserving sums and products need not preserve the multiplicative identity.
+body: False claim. For all rings [[ring.divisors.ring]] $R,S$ with $1_R\ne0_R$ and $1_S\ne0_S$, any function
+  $f:R\to S$ preserving sums and products is a ring map [[ring.forced.map]].
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Distinguish the two identities in each ring.
+- atom: ring.forced.map
+  capability: read
+  reason: Check whether the third preservation condition follows from the first two.
+relations:
+- target: ring.maps.corner-map
+  relation: illuminates
+  reason: The same obstruction occurs even for an injective function.

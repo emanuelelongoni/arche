@@ -2,16 +2,24 @@ id: ring.divisors.right
 kind: statement
 cluster: zero-divisors
 status: draft
-body: For every a, there is no nonzero x with xa = 0 iff multiplication x ↦ xa on R is injective.
+body: |-
+  Let $R$ be a ring with identity, possibly noncommutative. For every $a$, there is no nonzero $x$ with $xa=0$ iff multiplication $x\mapsto xa$ on $R$ is injective [[ring.divisors.injective]].
+
+  The forbidden witness is precisely the right predicate of [[ring.divisors.aluffi]]. For $a\ne0$ it also tests absence of a right zero divisor in [[ring.divisors.roman]], where the candidate must itself be nonzero.
 source:
   path: library/sources/A.p142-145.divisors.json
   part: right
 references:
 - A.p142-145.cancellation
 requires:
-- atom: ring.divisors.aluffi
-  capability: read
-  reason: Read the right predicate.
 - atom: ring.divisors.injective
   capability: read
-  reason: Interpret cancellation as equality of inputs with equal outputs.
+  reason: Interpret cancellation with the fixed factor on the right.
+- atom: ring.divisors.aluffi
+  capability: read
+  reason: Identify the witness allowed even for a zero multiplier.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Read the restriction on the candidate for the right test.
+title: A fixed multiplier on the right
+gist: Right multiplication is injective exactly when it kills no nonzero input.

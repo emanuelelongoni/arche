@@ -1,0 +1,24 @@
+id: ring.units.false-product
+kind: refuted-claim
+cluster: ring-identities
+status: draft
+title: Must the factors of a unit be units?
+gist: In a noncommutative ring a product of two nonunits can be a unit.
+body: The following claim is false. In every ring with identity, whenever $ab$ is a unit [[grp.foundations.invertible-element]],
+  both $a$ and $b$ are units. The temptation comes from [[ring.units.commutative]], where reversing an inverse
+  equation is legitimate.
+source:
+  path: library/evidence/one-sided-units.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.invertible-element
+  capability: read
+  reason: State the two-sided property demanded of both factors.
+- atom: ring.units.commutative
+  capability: read
+  reason: Identify the missing commutativity assumption.
+relations:
+- target: grp.foundations.false-one-sided-inverse-is-two-sided
+  reason: The monoid claim asks whether a left inverse already forces invertibility.
+  relation: illuminates

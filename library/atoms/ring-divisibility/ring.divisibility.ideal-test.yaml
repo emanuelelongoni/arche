@@ -1,0 +1,22 @@
+id: ring.divisibility.ideal-test
+kind: statement
+cluster: ring-divisibility
+status: draft
+title: When strict inclusion detects proper divisors
+gist: Strict containment of principal ideals detects proper divisibility for all pairs exactly in strongly associate
+  rings.
+body: |-
+  Let $R$ be a commutative ring with identity. It is strongly associate in the sense of [[ring.factors.strongly-associate]] if and only if for every $a,b\in R$,
+  $$a\text{ properly divides }b\quad\Longleftrightarrow\quad(b)\subsetneq(a),$$
+  where proper divisibility excludes a unit multiplier as in [[ring.divisibility.proper]].
+requires:
+- atom: ring.factors.strongly-associate
+  capability: read
+  reason: Specify the condition that upgrades mutual divisibility to a unit relation.
+- atom: ring.divisibility.proper
+  capability: read
+  reason: Identify which divisors the strict inclusion must detect.
+source:
+  path: library/evidence/unit-multiples.md
+  original: true
+references: []

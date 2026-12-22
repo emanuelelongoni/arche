@@ -1,0 +1,56 @@
+id: x.ring.divisors.axes.solution
+kind: solution
+cluster: zero-divisors
+status: draft
+title: Nonzero factors supported in different coordinates
+gist: No direct product of two integral domains is an integral domain.
+body: |-
+  *The answer*
+
+  No. Each domain supplies a nonzero identity. Putting these identities in different coordinates gives two nonzero pairs whose product has only zero entries.
+
+  *The argument*
+
+  *Step 1.* The pairs $(1,0)$ and $(0,1)$ violate the domain test. By [[ring.forced.domain]] both rings have $1\ne0$, as required by [[ring.divisors.axes]]. Indeed, in [[ring.divisors.pairs]] multiplication gives
+  $$(1,0)(0,1)=(1\cdot0,0\cdot1)=(0,0).$$
+  Both factors differ from zero, so this product rules out an integral domain. Under [[ring.divisors.roman]] this makes $(1,0)$ a left zero divisor and $(0,1)$ a right zero divisor. $\blacksquare$
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.domain
+  capability: read
+  reason: Use the distinct identities and test the resulting product.
+- atom: ring.divisors.axes
+  capability: apply
+  reason: Specialise the nonzero ring obstruction to two domains.
+- atom: ring.divisors.pairs
+  capability: apply
+  reason: Multiply the two chosen pairs.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Recognise the witnesses in the order displayed.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: apply
+  title: Use the nonzero hypotheses
+  output: The pairs $(1,0)$ and $(0,1)$ violate the domain test.
+hypotheses:
+- hypothesis: $R$ and $S$ are integral domains.
+  used_in:
+  - apply
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroSides.lean
+  declaration: Arche.ZeroSides.axes
+  scope: The stronger nonzero ring calculation applies since domains are nontrivial.
+solves: x.ring.divisors.axes
+techniques:
+- atom: tech.work-coordinatewise
+  span:
+  - apply
+  citation: Each coordinate of the product vanishes for a different reason.

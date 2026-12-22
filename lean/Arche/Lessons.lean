@@ -394,3 +394,6 @@ import Arche.Lessons.Rings.ExactQuotients
 import Arche.Lessons.Rings.FunctionExamples
 import Arche.Lessons.Rings.ColumnFinite
 import Arche.Lessons.Rings.OneSidedUnits
+import Arche.Lessons.Rings.ZeroSides
+import Arche.Lessons.Rings.ZeroOperators
+import Arche.Lessons.Rings.MixedTriangles

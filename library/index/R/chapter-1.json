@@ -1100,11 +1100,11 @@
         22
       ],
       "about": "Left, right and general zero divisors; the element 0 is excluded.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.divisors.roman"
-      ],
-      "gap": "The one-sided definitions omit the unqualified term and the set of elements satisfying either test."
+        "ring.divisors.roman",
+        "ring.divisors.regular"
+      ]
     },
     {
       "ticket": 415,
@@ -1115,13 +1115,17 @@
         22
       ],
       "about": "A regular element is nonzero and neither a left nor a right zero divisor; for commutative rings the sides agree.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.divisors.regular",
+        "ring.divisors.commutative-test",
+        "ring.divisors.commutative-test.proof",
+        "ring.divisors.regular-test",
+        "ring.divisors.regular-test.proof",
         "ring.divisors.repair",
         "ring.divisors.left",
         "ring.divisors.right"
-      ],
-      "gap": "The cancellation tests are held. The name, the two-sided statement and the remark on commutative rings are missing."
+      ]
     },
     {
       "ticket": 415,
@@ -1132,12 +1136,19 @@
         22
       ],
       "about": "The right shift is a right zero divisor, killed on the left by a projection, but not a left zero divisor.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The right shift is a right zero divisor, killed on the left by a projection, but not a left zero divisor.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.shift",
+        "ring.divisors.shift.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The set of all functions from sequences to sequences is not a ring (see Example 1.11). The shift and the projection to the first entry are linear, so the example is right in the ring of linear endomorphisms."
+        "where": "claim",
+        "fault": "false",
+        "note": "S^S includes every self-map, as on PDF 17 and 21. The distributivity failure is recorded in ring.seq.composition.witness. Use the ring of linear endomorphisms instead. Projection kills the right shift, and the shifted tail recovers the input.",
+        "corrected": [
+          "ring.divisors.shift",
+          "ring.divisors.shift.proof"
+        ]
       }
     },
     {
@@ -1180,12 +1191,21 @@
         23
       ],
       "about": "For real square matrices, left zero divisor, right zero divisor and singular are the same.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For real square matrices, left zero divisor, right zero divisor and singular are the same.",
+      "status": "exact",
+      "atoms": [
+        "ring.divisors.singular",
+        "ring.divisors.singular.proof",
+        "ring.divisors.false-singular",
+        "ring.divisors.false-singular.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The zero matrix is singular but is not a zero divisor by the definition of the book, which excludes 0. The equivalence holds for nonzero matrices."
+        "where": "claim",
+        "fault": "false",
+        "note": "The zero matrix has determinant zero in every positive size and satisfies neither predicate on PDF 22. Require a nonzero candidate. The repeated-row argument and its column counterpart then give the two implications.",
+        "corrected": [
+          "ring.divisors.singular",
+          "ring.divisors.singular.proof"
+        ]
       }
     },
     {
@@ -1264,13 +1284,15 @@
       "about": "A ring is the zero ring exactly when 0=1.",
       "status": "exact",
       "atoms": [
-        "ring.divisors.collapse"
+        "ring.divisors.collapse",
+        "ring.divisors.collapse.proof"
       ],
       "proof": {
         "compare": "same",
         "atoms": [
-          "ring.divisors.collapse"
-        ]
+          "ring.divisors.collapse.proof"
+        ],
+        "note": "Multiply by the identity and then replace it by zero. For the converse test the identity itself."
       }
     },
     {
@@ -1381,7 +1403,10 @@
       "status": "exact",
       "atoms": [
         "ring.witt.field",
-        "ring.witt.units"
+        "ring.divisors.field-group",
+        "ring.divisors.field-group.proof",
+        "ring.witt.units",
+        "ring.witt.units.proof"
       ]
     },
     {
@@ -1471,17 +1496,25 @@
       "about": "A commutative ring has cancellation of nonzero factors exactly when it is an integral domain.",
       "status": "partial",
       "atoms": [
+        "ring.divisors.regular-test",
+        "ring.divisors.regular-test.proof",
         "ring.divisors.left",
-        "ring.divisors.repair"
+        "ring.divisors.repair",
+        "ring.forced.domain",
+        "ring.divisors.collapse"
       ],
-      "gap": "Cancellation is held one element at a time, not for a whole ring.",
       "print": {
-        "fault": "reported",
-        "note": "The zero ring has cancellation, since the condition is empty, but is not an integral domain. Assume the ring is nonzero."
+        "where": "claim",
+        "fault": "false",
+        "note": "The zero ring has no nonzero multiplier and therefore passes the cancellation test vacuously, yet its identities coincide. Add 1 ≠ 0. Keep a ≠ 0 in the intermediate implications a(x−y)=0 ⇒ x−y=0 and az=0 ⇒ z=0. Without it take a=0, z=1 in the integers.",
+        "corrected": [
+          "ring.divisors.regular-test"
+        ]
       },
       "proof": {
         "compare": "not-held"
-      }
+      },
+      "gap": "The ring-wide theorem, proof and zero-ring witness are in ring.quadratic.cancellation and ring.quadratic.false-trivial (#437). Link these on integration."
     },
     {
       "ticket": 415,
@@ -1492,12 +1525,23 @@
         25
       ],
       "about": "The direct product of two rings with componentwise operations.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
+        "ring.divisors.pairs",
+        "ring.divisors.pairs.proof",
         "grp.products.direct-product-group-laws",
-        "ring.crt.kernel"
+        "ring.crt.kernel",
+        "ring.maps.product"
       ],
-      "gap": "The additive group is held, and products of two quotient rings are used. The product of any two rings is missing."
+      "print": {
+        "where": "claim",
+        "fault": "misprint",
+        "note": "The words specify matching coordinates, but the formulas give (r₁+s₁,r₂+s₂) and (r₁s₁,r₂s₂), mixing rings. Use (r₁+r₂,s₁+s₂) and (r₁r₂,s₁s₂). Even on integer pairs the printed sum of (0,1) and (0,0) gives (1,0), and multiplying (1,0) by (1,1) gives (0,1). Neither expected identity acts correctly.",
+        "corrected": [
+          "ring.divisors.pairs",
+          "ring.divisors.pairs.proof"
+        ]
+      }
     },
     {
       "ticket": 417,
@@ -2869,20 +2913,33 @@
         38
       ],
       "about": "Upper triangular matrices with integer diagonal and a top right entry modulo 2 form a ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Upper triangular matrices with integer diagonal and a top right entry modulo 2 form a ring.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.divisors.mixed",
+        "x.ring.divisors.mixed.solution",
+        "ring.divisors.mixed",
+        "ring.divisors.mixed.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer does not check the distributive laws."
+        "where": "answer",
+        "fault": "incomplete",
+        "note": "On PDF 38 the first term in the upper right entry of (AB)C uses the second corner instead of the third. Read aa′α″ in place of aa′α′, as in A(BC). The answer also omits both distributive laws. They hold because reduction modulo two preserves sums and products.",
+        "corrected": [
+          "ring.divisors.mixed.proof",
+          "x.ring.divisors.mixed.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           38,
           39
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.divisors.mixed.solution"
+        ],
+        "note": "Compare the two triple products entry by entry. Add both missing distributive identities and make reduction of integer entries explicit."
       }
     },
     {
@@ -2894,20 +2951,36 @@
         39
       ],
       "about": "The left, right and two-sided zero divisors of that ring.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "The left, right and two-sided zero divisors of that ring.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.divisors.mixed-sides",
+        "x.ring.divisors.mixed-sides.solution",
+        "ring.divisors.mixed-sides",
+        "ring.divisors.mixed-sides.proof",
+        "ring.divisors.false-mixed",
+        "ring.divisors.false-mixed.witness"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The zero matrix satisfies the printed conditions but is not a zero divisor by the definition of the book. For nonzero matrices the three descriptions are right."
+        "where": "answer",
+        "fault": "false",
+        "note": "The zero triple meets all three arithmetic tests, but PDF 22 excludes zero. Require a nonzero matrix throughout.",
+        "corrected": [
+          "ring.divisors.mixed-sides",
+          "ring.divisors.mixed-sides.proof",
+          "x.ring.divisors.mixed-sides.solution"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           38,
           39
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.divisors.mixed-sides.solution"
+        ],
+        "note": "Use a pure corner for even multipliers and an opposite diagonal entry of 1 in the exceptional odd cases. Rename the fixed right candidate A in the second calculation."
       }
     },
     {
@@ -3135,16 +3208,24 @@
         40
       ],
       "about": "A product of two integral domains is never an integral domain.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "A product of two integral domains is never an integral domain.",
-      "task": "none",
+      "status": "stronger",
+      "atoms": [
+        "x.ring.divisors.axes",
+        "x.ring.divisors.axes.solution",
+        "ring.divisors.axes",
+        "ring.divisors.axes.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           40,
           40
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.divisors.axes.solution"
+        ],
+        "note": "Use the two complementary identity coordinates. The argument only needs both factors to be nonzero rings with identity."
       }
     },
     {

@@ -1,0 +1,50 @@
+id: x.ana.ineq.amgm.01.solution
+kind: solution
+cluster: ana-inequalities
+status: draft
+title: Splitting a term so that the product is constant
+gist: Two halves of the second term cancel the square of the first.
+body: |-
+  *The answer*
+
+  The least value is $3$, attained only at $x=1$.
+
+  *The argument*
+
+  *Step 1.* For every $x>0$ we have $x^2+\frac2x\ge3$. Write the sum as $x^2+\frac1x+\frac1x$. These three positive numbers have product $1$. By [[ana.ineq.amgm]] with $n=3$ their mean is at least $\sqrt[3]1=1$, so their sum is at least $3$.
+
+  *Step 2.* Equality holds exactly for $x=1$. It requires $x^2=\frac1x$, that is $x^3=1$, and the only positive solution is $x=1$. There the value is $1+2=3$. $\blacksquare$
+
+  *Remarks*
+
+  The two terms $x^2$ and $\frac2x$ have the product $2x$, which is not constant. Then the inequality of means gives only the bound $2\sqrt{2x}$, which still depends on $x$. Splitting the second term into two equal parts repairs this.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.ana.ineq.amgm.01
+requires:
+- atom: ana.ineq.amgm
+  capability: apply
+  reason: Bound the sum of three numbers by their product and use the case of equality.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $x>0$ we have $x^2+\frac2x\ge3$.
+  title: Three terms with product one
+- id: s2
+  output: Equality holds exactly for $x=1$.
+  title: Where the bound is reached
+  after:
+  - s1
+hypotheses:
+- hypothesis: $x>0$.
+  used_in:
+  - s1
+  - s2

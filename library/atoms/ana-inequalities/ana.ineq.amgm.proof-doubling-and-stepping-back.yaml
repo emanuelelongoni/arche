@@ -1,0 +1,60 @@
+id: ana.ineq.amgm.proof-doubling-and-stepping-back
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: Doubling, and then stepping back
+gist: The case of two numbers gives every power of two, and a padded list reaches the numbers in between.
+body: |-
+  *The idea*
+
+  Two groups of $m$ numbers can be compared by their two means, so the claim passes from $m$ to $2m$. This reaches the powers of two only. For another $n$ one adds copies of the mean until the length is a power of two. The mean does not notice them.
+
+  *The argument*
+
+  *Step 1.* If the claim holds for lists of length $m$, it holds for lists of length $2m$. Let $S'$ and $S''$ be the means of the first and the second half. The mean of all is $S=(S'+S'')/2$. The claim for the halves and [[ana.ineq.amgm-two]] give
+  $$a_1\cdots a_{2m}\le S'^mS''^m=(S'S'')^m\le\Bigl(\frac{S'+S''}2\Bigr)^{2m}=S^{2m}.$$
+  If equality holds and $S>0$, then $S'S''=S^2>0$, so $S'=S''$. The two products are at most $S'^m$ and $S''^m$ and have the product $S'^mS''^m\ne0$, so both are equal to these bounds. By the claim for $m$ all numbers in the first half are $S'$ and all in the second half are $S''=S'$. If $S=0$, all numbers are $0$.
+
+  *Step 2.* The claim holds for every length $2^k$ with $k\ge0$. For length $1$ both sides are $a_1$. Doubling $k$ times reaches $2^k$.
+
+  *Step 3.* The claim holds for every length $n\ge1$. Choose $k$ with $2^k\ge n$ and extend the list by $2^k-n$ copies of its mean $S$. The sum of the longer list is $nS+(2^k-n)S=2^kS$, so its mean is again $S$. By the second step
+  $$a_1\cdots a_n\,S^{2^k-n}\le S^{2^k}.$$
+  If $S>0$, divide by $S^{2^k-n}$ to get $a_1\cdots a_n\le S^n$. Equality then forces equality for the longer list, so all its entries are equal. If $S=0$, all $a_i$ are $0$ and both sides are $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.amgm
+requires:
+- atom: ana.ineq.amgm-two
+  capability: apply
+  reason: Join two groups of the same size.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the claim holds for lists of length $m$, it holds for lists of length $2m$.
+  title: Doubling
+- id: s2
+  output: The claim holds for every length $2^k$ with $k\ge0$.
+  title: Every power of two
+  after:
+  - s1
+- id: s3
+  output: The claim holds for every length $n\ge1$.
+  title: Stepping back
+  after:
+  - s2
+hypotheses:
+- hypothesis: All $a_i\ge0$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $n\ge1$.
+  used_in:
+  - s2
+  - s3

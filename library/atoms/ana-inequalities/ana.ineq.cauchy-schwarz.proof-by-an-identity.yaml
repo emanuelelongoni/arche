@@ -1,0 +1,55 @@
+id: ana.ineq.cauchy-schwarz.proof-by-an-identity
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: Writing down what is missing
+gist: The difference of the two sides is an explicit sum of squares.
+body: |-
+  *The idea*
+
+  An inequality is explained best by naming the difference of its sides. Here the difference is a sum of squares, one for each pair of positions.
+
+  *The argument*
+
+  *Step 1.* The difference of the two sides is half the sum of the squares $(a_ib_j-a_jb_i)^2$ over all pairs:
+  $$\Bigl(\sum_ia_i^2\Bigr)\Bigl(\sum_jb_j^2\Bigr)-\Bigl(\sum_ia_ib_i\Bigr)^2=\frac12\sum_{i,j}(a_ib_j-a_jb_i)^2.$$
+  Expand the square on the right into $a_i^2b_j^2-2a_ib_ia_jb_j+a_j^2b_i^2$. Summed over all $i$ and $j$, the first and the third term each give $\sum a_i^2\sum b_j^2$, and the middle term gives $-2\bigl(\sum a_ib_i\bigr)^2$.
+
+  *Step 2.* The difference is not negative, and it is $0$ exactly for proportional lists. A sum of squares of real numbers is never negative, and it is $0$ if and only if every $a_ib_j-a_jb_i$ is $0$. $\blacksquare$
+
+  *Remarks*
+
+  The identity in the first step holds for numbers from any commutative ring in which $2$ can be inverted. Only the second step needs the order of the real numbers.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.cauchy-schwarz
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: 'The difference of the two sides is half the sum of the squares $(a_ib_j-a_jb_i)^2$ over all pairs:'
+  title: The identity of Lagrange
+- id: s2
+  output: The difference is not negative, and it is $0$ exactly for proportional lists.
+  title: Read off the inequality and the case of equality
+  after:
+  - s1
+hypotheses:
+- hypothesis: All numbers are real.
+  used_in:
+  - s2
+- hypothesis: The sums are finite.
+  used_in:
+  - s1
+techniques:
+- atom: tech.expand-and-cancel
+  citation: The double sum of squares expands into the two products.
+  span:
+  - s1

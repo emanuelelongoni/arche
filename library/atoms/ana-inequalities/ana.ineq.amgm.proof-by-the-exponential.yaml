@@ -1,0 +1,59 @@
+id: ana.ineq.amgm.proof-by-the-exponential
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: One inequality for the exponential, used n times
+gist: The line through the point (0,1) with slope one stays below the exponential, and the slopes add up to zero.
+body: |-
+  *The idea*
+
+  Measure each number by its quotient with the mean, $a_i/S=1+x_i$. Then the $x_i$ have sum $0$. The bound $1+x\le e^x$ turns the product into the exponential of that sum.
+
+  *The argument*
+
+  *Step 1.* If $S>0$, then $a_1\cdots a_n\le S^n$. Put $x_i=a_i/S-1$. Then $x_1+\cdots+x_n=n-n=0$. By [[ana.ineq.exponential-tangent]], $0\le a_i/S=1+x_i\le e^{x_i}$. All factors are nonnegative, so the inequalities can be multiplied:
+  $$\frac{a_1\cdots a_n}{S^n}\le e^{x_1+\cdots+x_n}=e^0=1.$$
+
+  *Step 2.* If equality holds and $S>0$, then every $a_i$ is $S$. If some $x_i\ne0$, then $1+x_i<e^{x_i}$ for this $i$. The right sides $e^{x_j}$ are all positive, so the product on the left is strictly smaller than $1$. Conversely, if every $a_i$ is $S$, both sides are $S^n$.
+
+  *Step 3.* If $S=0$, then every $a_i$ is $0$ and both sides are $0$. A sum of nonnegative numbers is $0$ only if each of them is. $\blacksquare$
+
+  *Remarks*
+
+  The proof uses no induction and treats all $n$ numbers alike. The same argument with weights $w_i\ge0$ of sum $1$ gives $a_1^{w_1}\cdots a_n^{w_n}\le w_1a_1+\cdots+w_na_n$ for positive $a_i$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.amgm
+requires:
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Bound each quotient by an exponential.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $S>0$, then $a_1\cdots a_n\le S^n$.
+  title: Numbers with a positive mean
+- id: s2
+  output: If equality holds and $S>0$, then every $a_i$ is $S$.
+  title: Equality
+  after:
+  - s1
+- id: s3
+  output: If $S=0$, then every $a_i$ is $0$ and both sides are $0$.
+  title: Mean zero
+hypotheses:
+- hypothesis: All $a_i\ge0$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $n\ge1$.
+  used_in:
+  - s1

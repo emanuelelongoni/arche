@@ -1,0 +1,57 @@
+id: ana.ineq.minkowski.proof-by-holder
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: Taking one factor out of the power
+gist: One factor of the power is split as a sum, and Hölder's inequality bounds both parts.
+body: |-
+  *The idea*
+
+  Write $(a+b)^p=a(a+b)^{p-1}+b(a+b)^{p-1}$. The factor $(a+b)^{p-1}$ appears in both terms and can be cancelled at the end.
+
+  *The argument*
+
+  Let $\alpha,\beta,\sigma$ be the $p$-norms of the lists $a$, $b$ and $a+b$, so that $\sigma^p=\sum(a_i+b_i)^p$.
+
+  *Step 1.* For $p=1$ both sides are equal. The sum of the $a_i+b_i$ is the sum of the two sums.
+
+  *Step 2.* For $p>1$ we have $\sigma^p\le(\alpha+\beta)\sigma^{p-1}$. Let $q=\frac p{p-1}$, so that $\frac1p+\frac1q=1$ and $(p-1)q=p$. By [[ana.ineq.holder]]
+  $$\sum a_i(a_i+b_i)^{p-1}\le\alpha\Bigl(\sum(a_i+b_i)^{(p-1)q}\Bigr)^{1/q}=\alpha\,\sigma^{p/q}=\alpha\,\sigma^{p-1},$$
+  and in the same way $\sum b_i(a_i+b_i)^{p-1}\le\beta\,\sigma^{p-1}$. The sum of the two left sides is $\sigma^p$.
+
+  *Step 3.* It follows that $\sigma\le\alpha+\beta$. If $\sigma=0$ this is clear. If $\sigma>0$, divide by $\sigma^{p-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.minkowski
+requires:
+- atom: ana.ineq.holder
+  capability: apply
+  reason: Bound the two sums that arise.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $p=1$ both sides are equal.
+  title: The case p = 1
+- id: s2
+  output: For $p>1$ we have $\sigma^p\le(\alpha+\beta)\sigma^{p-1}$.
+  title: Split one factor
+- id: s3
+  output: It follows that $\sigma\le\alpha+\beta$.
+  title: Divide
+  after:
+  - s2
+hypotheses:
+- hypothesis: $p\ge1$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The numbers are nonnegative.
+  used_in:
+  - s2
+  - s3

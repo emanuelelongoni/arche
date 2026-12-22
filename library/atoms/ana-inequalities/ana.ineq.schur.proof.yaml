@@ -1,0 +1,44 @@
+id: ana.ineq.schur.proof
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: Ordering the three numbers
+gist: Once the numbers are in order, the only negative term is outweighed by its neighbour.
+body: |-
+  *The idea*
+
+  The expression does not change when the numbers are permuted, so they may be put in order. Then only the middle term is negative, and the first term is large enough to cover it.
+
+  *The argument*
+
+  *Step 1.* We may assume $x\ge y\ge z$. Exchanging two of the letters only exchanges the terms of the sum.
+
+  *Step 2.* The sum is not negative. The first two terms are
+  $$(x-y)\bigl(x^t(x-z)-y^t(y-z)\bigr).$$
+  Here $x-y\ge0$. Since $x^t\ge y^t\ge0$ and $x-z\ge y-z\ge0$, the second factor is also at least $0$. The third term $z^t(z-x)(z-y)=z^t(x-z)(y-z)$ is at least $0$ as well. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.schur
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume $x\ge y\ge z$.
+  title: Assume an order
+- id: s2
+  output: The sum is not negative.
+  title: Group the first two terms
+  after:
+  - s1
+hypotheses:
+- hypothesis: $x,y,z\ge0$.
+  used_in:
+  - s2
+- hypothesis: $t\ge1$.
+  used_in: []
+  note: The argument needs only that $u\mapsto u^t$ is increasing and nonnegative on the nonnegative numbers.

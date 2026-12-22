@@ -1,0 +1,43 @@
+id: ana.ineq.chebyshev-sum.proof-comparing-pairs
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: Comparing all pairs of positions
+gist: For each pair of positions the two differences have the same sign, and summing over the pairs gives everything
+  at once.
+body: |-
+  *The idea*
+
+  Increasing together means that $a_i-a_j$ and $b_i-b_j$ never have opposite signs. Expand the product of these differences and add over all pairs.
+
+  *The argument*
+
+  *Step 1.* For all $i$ and $j$ we have $(a_i-a_j)(b_i-b_j)\ge0$. If $i\ge j$, both factors are at least $0$. If $i<j$, both are at most $0$.
+
+  *Step 2.* The sum over all pairs is $2n\sum a_ib_i-2\bigl(\sum a_i\bigr)\bigl(\sum b_i\bigr)$. Each product is $a_ib_i+a_jb_j-a_ib_j-a_jb_i$. Summed over the $n^2$ pairs, the first two terms each give $n\sum a_ib_i$, and the last two each give the product of the two sums. By the first step the result is at least $0$. Dividing by $2n^2$ proves the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.chebyshev-sum
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all $i$ and $j$ we have $(a_i-a_j)(b_i-b_j)\ge0$.
+  title: Each pair contributes a nonnegative number
+- id: s2
+  output: The sum over all pairs is $2n\sum a_ib_i-2\bigl(\sum a_i\bigr)\bigl(\sum b_i\bigr)$.
+  title: Add up all pairs
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both lists are increasing.
+  used_in:
+  - s1
+- hypothesis: $n\ge1$.
+  used_in:
+  - s2

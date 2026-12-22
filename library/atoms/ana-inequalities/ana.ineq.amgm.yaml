@@ -1,0 +1,20 @@
+id: ana.ineq.amgm
+kind: statement
+cluster: ana-inequalities
+status: draft
+title: The inequality of the arithmetic and geometric means
+gist: Among numbers with a given sum, the product is largest when they are all equal.
+body: |-
+  Let $n\ge1$ and let $a_1,\ldots,a_n\ge0$ be real numbers. Then
+  $$\sqrt[n]{a_1a_2\cdots a_n}\ \le\ \frac{a_1+a_2+\cdots+a_n}n,$$
+  and equality holds if and only if $a_1=a_2=\cdots=a_n$.
+
+  Write $S$ for the mean on the right. Since both sides are nonnegative, the inequality is the same as $a_1a_2\cdots a_n\le S^n$. This form needs no roots.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+relations:
+- relation: equivalent-to
+  target: ana.ineq.amgm-two
+  reason: The case of two numbers already contains the general one, by doubling.

@@ -1,0 +1,40 @@
+id: ana.ineq.exponential-tangent.proof
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: The smallest value of the difference
+gist: The difference falls before zero and rises after it.
+body: |-
+  *The idea*
+
+  Look at the difference of the two sides as a function. It is zero at $0$, and its derivative shows that it cannot be smaller elsewhere.
+
+  *The argument*
+
+  *Step 1.* The function $h(x)=e^x-1-x$ is strictly decreasing for $x\le0$ and strictly increasing for $x\ge0$. Its derivative is $h'(x)=e^x-1$, which is negative for $x<0$ and positive for $x>0$.
+
+  *Step 2.* For every $x\ne0$ we have $h(x)>0$. By the first step $h(x)>h(0)$, and $h(0)=e^0-1-0=0$. So $1+x\le e^x$ for all $x$, with equality only at $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.exponential-tangent
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $h(x)=e^x-1-x$ is strictly decreasing for $x\le0$ and strictly increasing for $x\ge0$.
+  title: The sign of the derivative
+- id: s2
+  output: For every $x\ne0$ we have $h(x)>0$.
+  title: The least value
+  after:
+  - s1
+hypotheses:
+- hypothesis: $x$ is real.
+  used_in:
+  - s1
+  - s2

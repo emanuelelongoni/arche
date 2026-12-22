@@ -1,0 +1,56 @@
+id: ana.ineq.holder.proof
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: Scaling both lists to size one
+gist: For normalised lists the inequality is a sum of Young's inequalities.
+body: |-
+  *The idea*
+
+  Both sides are multiplied by the same factor when a list is scaled. So one may assume that both factors on the right are $1$, and then the right side can be written as $\frac1p+\frac1q$.
+
+  *The argument*
+
+  Put $\alpha=\bigl(\sum a_i^p\bigr)^{1/p}$ and $\beta=\bigl(\sum b_i^q\bigr)^{1/q}$.
+
+  *Step 1.* If $\alpha=0$ or $\beta=0$, both sides are $0$. A sum of nonnegative numbers is $0$ only if all of them are. So one list is zero, and so is every product $a_ib_i$.
+
+  *Step 2.* If $\alpha=\beta=1$, then $\sum a_ib_i\le1$. By [[ana.ineq.young]], $a_ib_i\le\frac1pa_i^p+\frac1qb_i^q$ for each $i$. Summing gives
+  $$\sum a_ib_i\le\frac1p\sum a_i^p+\frac1q\sum b_i^q=\frac1p+\frac1q=1.$$
+
+  *Step 3.* If $\alpha,\beta>0$, then $\sum a_ib_i\le\alpha\beta$. The lists $a_i/\alpha$ and $b_i/\beta$ satisfy the condition of the second step, since $\sum(a_i/\alpha)^p=\alpha^p/\alpha^p=1$ and likewise for $b$. Multiply the result by $\alpha\beta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.holder
+requires:
+- atom: ana.ineq.young
+  capability: apply
+  reason: Bound each product of two entries.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\alpha=0$ or $\beta=0$, both sides are $0$.
+  title: The case of a zero list
+- id: s2
+  output: If $\alpha=\beta=1$, then $\sum a_ib_i\le1$.
+  title: Normalised lists
+- id: s3
+  output: If $\alpha,\beta>0$, then $\sum a_ib_i\le\alpha\beta$.
+  title: Scaling
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\frac1p+\frac1q=1$ and $p,q>1$.
+  used_in:
+  - s2
+- hypothesis: The numbers are nonnegative.
+  used_in:
+  - s1
+  - s2
+  - s3

@@ -1,0 +1,17 @@
+id: ana.ineq.holder
+kind: statement
+cluster: ana-inequalities
+status: draft
+title: Hölder's inequality for finite sums
+gist: The sum of products is bounded by a pair of norms whose exponents have reciprocals with sum one.
+body: |-
+  Let $p,q>1$ be real numbers with $\frac1p+\frac1q=1$, and let $a_1,\ldots,a_n$ and $b_1,\ldots,b_n$ be nonnegative real numbers. Then
+  $$\sum_{i=1}^na_ib_i\le\Bigl(\sum_{i=1}^na_i^p\Bigr)^{1/p}\Bigl(\sum_{i=1}^nb_i^q\Bigr)^{1/q}.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: ana.ineq.cauchy-schwarz
+  reason: For $p=q=2$ it is that inequality, for nonnegative lists.

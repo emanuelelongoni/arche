@@ -8,6 +8,19 @@ Needs: nothing.
 - **legendre** The exponent of p in n! is the sum over i≥1 of ⌊n/p^i⌋, and equals (n-s_p(n))/(p-1). **kummer** The exponent of p in (m+n choose n) is the number of carries.
 - **chebyshev-upper** The product of the primes ≤n is at most 4^n. **bertrand** For n≥1 there is a prime p with n<p≤2n.
 
+**Corrections.** Found by GPT-6.3 Astra when it checked this selection. They replace the text above.
+
+- *infinite (b)*, the proof: The factorial proof is the same Euclidean product-plus-one argument as (a), with a different choice of product. Instead: Treat it as a variant and compare the resulting bounds.
+- *infinite (h)*, the proof: Iterating n↦n(n+1) yields at least one new prime factor at each step, not exactly one. Instead: Start at 2 and claim at least r distinct prime factors after r−1 steps.
+
+**Already in the library.** Open these first. Cite them, and write only what is missing.
+
+- *legendre*: `grp.sylow.sylow-of-sn`, partly: both formulae are held for n≥1, add n=0.
+- *legendre*: `grp.sylow.sylow-of-sn.proof-legendre-and-wreath`, partly: the double count and digit expansion are held for n≥1.
+- *kummer*: `x.grp.sylow.sylow-in-concrete-groups.18.solution`, partly: the full digit-carry proof is held for positive summands, zero summands remain.
+
+**Begin with:** infinite, gaps, no-polynomial.
+
 # T14 | Arithmetic modulo n | nt-modular | nt.modular
 Needs: nothing.
 - **fermat** a^p≡a mod p. *Proofs:* (a) multiplication by a permutes the nonzero classes; (b) induction by the binomial theorem; (c) counting necklaces; (d) Lagrange in the group of units; (e) fixed points of a rotation of p-tuples. **comparison** The five side by side.
@@ -18,6 +31,41 @@ Needs: nothing.
 - **wolstenholme** For a prime p≥5, (2p-1 choose p-1)≡1 mod p³. **lucas** (m choose n) mod p is the product of the binomials of the digits. *Proofs:* (a) (1+X)^p≡1+X^p; (b) a group of order p^k acting on subsets.
 - **chevalley-warning** Over a finite field, a system of polynomials in n variables without constant terms, the sum of whose degrees is <n, has a nonzero common zero. **egz** Among 2n-1 integers there are n whose sum is divisible by n.
 
+**Corrections.** Found by GPT-6.3 Astra when it checked this selection. They replace the text above.
+
+- *which-moduli*: The classification fails if modulus zero is admitted, since ℤ/0 has cyclic unit group. Instead: Require n≥1 and k≥1.
+- *egz*: The collection size 2n−1 is invalid at n=0. Instead: Require n≥1 and select n distinct positions, allowing repeated values.
+- *fermat (a)*, the proof: Multiplication by a does not permute nonzero classes when p divides a. Instead: Separate the zero residue first.
+- *fermat (e)*, the proof: Rotation of p-tuples and counting necklaces in (c) are the same cyclic action and fixed-word count. Instead: Merge the two routes and revise the comparison.
+- *wilson (a)–(d)*, the proof: All four named arguments prove the prime direction only. Instead: Attach the proper-divisor argument for the composite direction to each proof or factor it out.
+
+**Already in the library.** Open these first. Cite them, and write only what is missing.
+
+- *fermat*: `grp.cosets.fermat-euler`, exact.
+- *fermat (a)*: `grp.cosets.fermat-euler.proof-multiply-all-units`, exact.
+- *fermat (c), (e)*: `grp.actions.fermat-congruence-by-rotating-words.proof-rotate-length-p-words`, exact.
+- *fermat (d)*: `grp.cosets.fermat-euler.proof-order-in-the-unit-group`, exact.
+- *euler*: `grp.cosets.fermat-euler`, exact.
+- *false-converse-fermat*: `grp.cosets.false-converse-of-fermat.witness`, exact.
+- *wilson*: `grp.foundations.wilson-primality-criterion`, exact.
+- *wilson (a)*: `grp.foundations.wilson-theorem.proof-pair-residues-with-inverses`, partly: the prime direction is held.
+- *wilson (c)*: `grp.sylow.sylow-of-sp.proof-count-p-cycles`, partly: the prime direction is held.
+- *wilson (d)*: `x.grp.actions.fixed-point-congruence.12.solution`, partly: the prime direction is held.
+- *wilson, converse*: `grp.foundations.wilson-primality-criterion.proof-proper-divisor`, exact.
+- *totient-sum*: `grp.foundations.totient-sum`, exact.
+- *totient-sum (a)*: `grp.foundations.totient-sum.proof-fractions-in-lowest-terms`, exact.
+- *totient-sum (b)*: `grp.foundations.totient-sum.proof-sort-elements-by-order`, exact.
+- *totient-sum (c)*: `grp.foundations.totient-sum.proof-multiplicative-functions`, exact.
+- *primitive-root*: `grp.foundations.primitive-root-mod-p`, exact.
+- *primitive-root (a)*: `grp.foundations.primitive-root-mod-p.proof-root-bound-then-count`, exact.
+- *primitive-root (b)*: `grp.foundations.cyclic-by-counting.proof-assemble-a-generator-from-prime-powers`, partly: the prime-power assembly is held, specialise its root bounds to units modulo p.
+- *primitive-root (c)*: `grp.abelian.finite-subgroup-of-field-cyclic.proof-from-invariant-factors`, exact.
+- *which-moduli*: `grp.homs.cyclic-unit-groups`, exact.
+- *powers-of-two*: `grp.homs.units-mod-power-of-two`, exact.
+- *lucas (b)*: `grp.actions.lucas-congruence.proof-rotate-the-columns`, partly: the zero-low-digit congruence is held, the arbitrary digit product remains.
+
+**Begin with:** korselt, lucas, chevalley-warning.
+
 # T15 | Quadratic residues | nt-reciprocity | nt.reciprocity
 Needs: T14. p, q are distinct odd primes.
 - **half** Half of the nonzero classes mod p are squares. **euler-criterion** (a/p)≡a^((p-1)/2). **minus-one** -1 is a square mod p iff p≡1 mod 4. *Proofs:* (a) Euler's criterion; (b) Wilson: ((p-1)/2)! squared; (c) an involution whose fixed points are counted.
@@ -27,6 +75,22 @@ Needs: T14. p, q are distinct odd primes.
 - **jacobi** Reciprocity for the Jacobi symbol. **false-jacobi-square** (2/15)=1 and 2 is not a square mod 15.
 - **least-nonresidue** The least positive nonresidue mod p is less than 1+√p. **local-global-square** An integer that is a square modulo every prime is a square.
 
+**Corrections.** Found by GPT-6.3 Astra when it checked this selection. They replace the text above.
+
+- *gauss-lemma*: If p divides a, the Legendre symbol is zero and the sign expression is one. Instead: Require p∤a.
+- *zolotarev*: If p divides a, multiplication by a is not a permutation. Instead: Require p∤a.
+
+**Already in the library.** Open these first. Cite them, and write only what is missing.
+
+- *half*: `x.grp.permutations.class-splitting.18.solution`, exact.
+- *euler-criterion*: `x.grp.extensions.transfer.12.solution`, partly: the nonzero case is proved, add the zero residue.
+- *minus-one*: `x.grp.homs.aut-of-cyclic.12.solution`, exact.
+- *minus-one (b)*: `x.grp.foundations.mixed-sheet.19.solution`, exact.
+- *gauss-lemma*: `x.grp.extensions.transfer.12.solution`, exact.
+- *zolotarev*: `x.grp.permutations.class-splitting.18.solution`, exact.
+
+**Begin with:** two, false-jacobi-square, least-nonresidue.
+
 # T16 | Sums of squares | nt-squares | nt.squares
 Needs: T15 for -1 as a square.
 - **two-squares** A prime p≡1 mod 4 is a sum of two squares. *Proofs:* (a) descent; (b) unique factorisation in ℤ[i]; (c) Thue's pigeonhole; (d) Minkowski's theorem on lattice points; (e) Zagier's involution, with Heath-Brown's set. **comparison** The five proofs and what each generalises to.
@@ -35,6 +99,23 @@ Needs: T15 for -1 as a square.
 - **four-squares** Every natural number is a sum of four squares. *Proofs:* (a) descent; (b) Minkowski; (c) Hurwitz quaternions. **false-three** 7 is not a sum of three squares; no n of the form 4^a(8b+7) is.
 - **two-variables-form** A prime p≠2 is x²+2y² iff p≡1,3 mod 8; a prime p≠3 is x²+3y² iff p≡1 mod 3 (p=3 is 0+3·1).
 - **pythagorean** The primitive triples. *Proofs:* (a) factorisation; (b) lines through a point of the circle; (c) Gaussian integers. **fermat-four** x⁴+y⁴=z² has no solution in positive integers.
+
+**Corrections.** Found by GPT-6.3 Astra when it checked this selection. They replace the text above.
+
+- *unique*: A prime congruent to 3 modulo 4 has no representation, so unrestricted existence and uniqueness fails. Instead: Every representable prime has exactly one representation up to signs and order.
+
+**Already in the library.** Open these first. Cite them, and write only what is missing.
+
+- *two-squares*: `ring.gauss.fermat`, exact.
+- *two-squares (b)*: `ring.gauss.fermat.proof`, exact.
+- *brahmagupta (a)*: `ring.residues.gaussian-norm.proof`, exact.
+
+**Hard to certify with the pinned Mathlib.** Do these last, and leave them open if the route cannot be formalised.
+
+- *four-squares (c)*: Hurwitz integers, Euclidean division and the descent to integral quaternion coordinates require substantial new theory.
+- *count*: Counting Gaussian factorisations with prescribed norm, associates and conjugate choices needs dedicated infrastructure.
+
+**Begin with:** brahmagupta, false-three, which.
 
 # T17 | Irrational numbers and approximation | nt-approximation | nt.approx
 Needs: nothing.
@@ -46,6 +127,20 @@ Needs: nothing.
 - **continued-fraction** The convergents of an irrational number satisfy |α-p_n/q_n|<1/(q_nq_(n+1)). **periodic** The expansion is eventually periodic iff α is quadratic. **pell** x²-dy²=1 has a solution with y≠0 for d>0 not a square, and all come from one. *Proofs of existence:* (a) Dirichlet and pigeonhole; (b) continued fractions.
 - **beatty** If 1/α+1/β=1 with α>0 irrational, the sequences ⌊nα⌋ and ⌊nβ⌋, n≥1, partition the positive integers.
 
+**Corrections.** Found by GPT-6.3 Astra when it checked this selection. They replace the text above.
+
+- *beatty*: For 0<α<1 the equation forces β<0, so negative terms occur. Instead: Require α>1 irrational and β=α/(α−1).
+- *pell*: Without a sign convention, all integral norm-one units do not form a cyclic group because −1 has order two. Instead: For nonsquare positive integer d, use powers of the least unit ε>1 for positive solutions and ±εᵏ with k∈ℤ for all integral solutions.
+- *root-two (e)*, the proof: Convergence of positive powers to zero alone does not exclude rationality. Instead: Under √2=p/q show every q(√2−1)ⁿ is a positive integer by expanding it in ℤ+ℤ√2.
+
+**Hard to certify with the pinned Mathlib.** Do these last, and leave them open if the route cannot be formalised.
+
+- *periodic*: The full Lagrange theorem needs a theory of reduced quadratic surds and periodic complete quotients.
+- *pell (b)*: Relating the continued-fraction period to the norm ±1 convergent needs substantial additional theory.
+- *equidistributed*: The exponential-sum proof requires a Weyl criterion or a complete trigonometric approximation argument.
+
+**Begin with:** root-two, root-n, dirichlet.
+
 # T18 | Arithmetic functions | nt-functions | nt.functions
 Needs: nothing.
 - **convolution** Arithmetic functions form a commutative ring under Dirichlet convolution; f is a unit iff f(1)≠0. **mobius** g(n)=Σ_(d|n) f(d) for all n iff f(n)=Σ μ(n/d)g(d). *Proofs:* (a) the ring; (b) exchange of sums; (c) as inversion on a partially ordered set.
@@ -54,6 +149,23 @@ Needs: nothing.
 - **divisor-average** Σ_(n≤x) τ(n)=x log x+O(x). *Then* with (2γ-1)x and error O(√x) by the hyperbola. **squarefree-density** The density of squarefree numbers is the reciprocal of Σ1/n².
 - **mertens-first** Σ_(p≤x)(log p)/p=log x+O(1). **chebyshev-order** There are positive constants with c x/log x ≤π(x)≤C x/log x for x≥2.
 - **irreducible-count** The number of monic irreducible polynomials of degree n≥1 over a field with q elements is (1/n)Σ_(d|n) μ(d)q^(n/d). *Proofs:* (a) factoring X^(q^n)-X; (b) orbits of Frobenius; (c) unique factorisation as an identity of power series.
+
+**Corrections.** Found by GPT-6.3 Astra when it checked this selection. They replace the text above.
+
+- *convolution*: Nonzero f(1) does not suffice for integer-valued functions, for example f(1)=2. Instead: Use field-valued functions on positive integers, or require f(1) to be a unit of the coefficient ring.
+- *mobius (c)*, the proof: General poset inversion does not identify its Möbius function with the arithmetic one automatically. Instead: Prove that the divisor interval [d,n] has Möbius value μ(n/d) independently before applying inversion.
+
+**Already in the library.** Open these first. Cite them, and write only what is missing.
+
+- *totient-product*: `grp.foundations.totient-multiplicative`, exact.
+- *totient-product (a)*: `grp.foundations.totient-multiplicative.proof-residue-pairs`, exact.
+- *totient-product (b)*: `grp.foundations.totient-multiplicative.proof-inclusion-exclusion`, exact.
+
+**Hard to certify with the pinned Mathlib.** Do these last, and leave them open if the route cannot be formalised.
+
+- *irreducible-count (c)*: The formal Euler product indexed by monic irreducibles and its logarithmic derivative require a substantial new development.
+
+**Begin with:** convolution, mobius, multiplicative.
 
 # T19 | p-adic numbers and approximate roots | nt-padic | nt.padic
 Needs: nothing.
@@ -65,3 +177,16 @@ Needs: nothing.
 - **no-order** ℚ_p is not an ordered field and is not isomorphic to ℝ or to ℚ_q for q≠p.
 - **harmonic** For n≥2 the number 1+1/2+…+1/n is not an integer. *Proofs:* (a) the 2-adic absolute value; (b) Bertrand's postulate.
 - **local-global-fails** (x²-2)(x²-17)(x²-34)=0 has a root in ℝ and in every ℚ_p and none in ℚ.
+
+**Corrections.** Found by GPT-6.3 Astra when it checked this selection. They replace the text above.
+
+- *hensel*: Without a∈ℤ_p the statement fails for f(X)=pX−1 at a=1/p. Instead: Require a∈ℤ_p.
+- *product-formula*: Arbitrary representatives of absolute-value equivalence classes need not give product one. Instead: Use the usual real absolute value and the normalisations |p|_p=p⁻¹.
+- *units (b)*, the proof: The limit for an arbitrary a can be zero or have order strictly below p−1. Instead: Take a unit whose residue generates 𝔽_p×, prove convergence and preservation of its residue, then take powers.
+
+**Already in the library.** Open these first. Cite them, and write only what is missing.
+
+- *inverse-limit*: `ring.residues.tower`, partly: the compatible-residue model is held, its identification with the completed ring and compactness remain.
+- *expansion*: `x.ring.residues.digits.solution`, partly: existence and uniqueness for ℤ_p are held, negative places and rationality versus periodicity remain.
+
+**Begin with:** ultrametric, harmonic, local-global-fails.

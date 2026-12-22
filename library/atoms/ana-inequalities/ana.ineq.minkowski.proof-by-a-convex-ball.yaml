@@ -1,0 +1,58 @@
+id: ana.ineq.minkowski.proof-by-a-convex-ball
+kind: proof
+cluster: ana-inequalities
+status: draft
+title: The unit ball is convex
+gist: The triangle inequality for a norm says exactly that its unit ball contains the segment between any two of
+  its points.
+body: |-
+  *The idea*
+
+  Scale both lists to norm $1$. Their sum, divided by $\alpha+\beta$, is a weighted mean of the two scaled lists. So one needs only that a weighted mean of two lists of norm $1$ has norm at most $1$.
+
+  *The argument*
+
+  Let $\alpha$ and $\beta$ be the $p$-norms of the lists $a$ and $b$.
+
+  *Step 1.* If $\alpha=0$, then the list $a$ is zero and both sides are $\beta$. The case $\beta=0$ is the same with the lists exchanged.
+
+  *Step 2.* If $\sum u_i^p=\sum v_i^p=1$ with all $u_i,v_i\ge0$, and if $0\le t\le1$, then $\sum\bigl(tu_i+(1-t)v_i\bigr)^p\le1$. By [[ana.ineq.power-convex]] each term is at most $tu_i^p+(1-t)v_i^p$. The sum of these bounds is $t+(1-t)=1$.
+
+  *Step 3.* If $\alpha,\beta>0$, then $\sum(a_i+b_i)^p\le(\alpha+\beta)^p$. Put $u_i=a_i/\alpha$, $v_i=b_i/\beta$ and $t=\frac\alpha{\alpha+\beta}$. Then
+  $$tu_i+(1-t)v_i=\frac{a_i+b_i}{\alpha+\beta}.$$
+  The second step gives $\sum(a_i+b_i)^p/(\alpha+\beta)^p\le1$. Taking the $p$-th root proves the inequality. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.ineq.minkowski
+requires:
+- atom: ana.ineq.power-convex
+  capability: apply
+  reason: Bound the power of a weighted mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\alpha=0$, then the list $a$ is zero and both sides are $\beta$.
+  title: A zero list
+- id: s2
+  output: If $\sum u_i^p=\sum v_i^p=1$ with all $u_i,v_i\ge0$, and if $0\le t\le1$, then $\sum\bigl(tu_i+(1-t)v_i\bigr)^p\le1$.
+  title: A point between two points of the ball
+- id: s3
+  output: If $\alpha,\beta>0$, then $\sum(a_i+b_i)^p\le(\alpha+\beta)^p$.
+  title: Choose the weights
+  after:
+  - s2
+hypotheses:
+- hypothesis: $p\ge1$.
+  used_in:
+  - s2
+- hypothesis: The numbers are nonnegative.
+  used_in:
+  - s1
+  - s2
+  - s3

@@ -417,3 +417,5 @@ import Arche.Lessons.Actions.PClasses
 import Arche.Lessons.Products.ComplementsByDedekind
 import Arche.Lessons.Products.InternalComplementRoutes
 import Arche.Lessons.Classification.SplitData
+import Arche.Lessons.Actions.CauchyBySubset
+import Arche.Lessons.Sylow.FixedAmongConjugates

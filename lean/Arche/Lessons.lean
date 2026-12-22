@@ -430,3 +430,4 @@ import Arche.Lessons.Rings.DomainChain
 import Arche.Lessons.Rings.GaussianSplitting
 import Arche.Lessons.Rings.GaussianQuotients
 import Arche.Lessons.Rings.GaussianAxes
+import Arche.Lessons.Rings.PolynomialInheritance

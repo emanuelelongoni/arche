@@ -1,0 +1,72 @@
+id: ring.poly.questions
+kind: explanation
+cluster: polynomial-rings
+status: draft
+title: What changes when the coefficients change?
+gist: Polynomial arithmetic connects inheritance of ring properties with factorisation, division, values,
+  roots and the fields where factors split.
+body: |-
+  *From coefficients to factors*
+
+  A polynomial ring [[ring.poly.degree]] can retain one property of its coefficients while losing another. Integral domains remain domains [[ring.content.domain]]. Unique factorisation also passes to the polynomial ring by the quoted inheritance theorem [[ring.content.inheritance]]. The principal ideal property can fail, as $\mathbb Z[X]$ shows [[ring.poly.integer-failure]]. Even Euclidean division can be lost when we pass from $F[X]$ to $F[X,Y]$ over a field $F$ [[ring.poly.field-failure]].
+
+  A factorisation over $S$ requires both factors to have coefficients in $S$. Passing from a domain to its fraction field [[ring.forced.arithmetic]] can make a constant factor invertible. For instance $2$ is a nonunit in $\mathbb Z$ and a unit in $\mathbb Q$. This is why the quoted comparison of irreducibility over these two rings [[ring.content.transfer]] asks for a primitive polynomial.
+
+  *From division to roots*
+
+  Division asks how to reduce the degree of a remainder when the leading coefficient of a divisor may lack an inverse. Division by $X$ always works. Separate the constant term $r$ and write $p=Xq+r$. In contrast, modulo $4$ there is no expression $X=2Xq+r$ with constant $r$. The coefficient of $X$ on the right would be even. Once a polynomial is evaluated, a different issue appears. For example $X^2-X$ has nonzero coefficients over the field of two elements but takes the value $0$ at both $0$ and $1$. When do values determine coefficients?
+
+  For two polynomials over a field, at least one nonzero, how does enlarging the field affect a monic greatest common divisor, meaning a monic common divisor divisible by every other common divisor? We quote the field extension result. The monic greatest common divisor stays the same, since it is a common divisor and its expression as a polynomial combination still holds in the larger field. How does division by $X-a$ detect a root $a$, and when does degree bound the number of roots? Modulo $8$ the four distinct classes $1,3,5,7$ are roots of $X^2-1$, since their squares $1,9,25,49$ all reduce to $1$.
+
+  *Changing fields*
+
+  A splitting field [[fld.choices.splitting]] supplies the roots needed for linear factors. One can ask for a field in which a whole family splits, or for an algebraic closure. Even after all the roots are available, some may occur more than once. Testing whether the formal derivative, obtained by replacing $cX^j$ by $jcX^{j-1}$ for $j>0$ and constants by zero, vanishes at a root addresses this question.
+
+  To exclude a factorisation into two polynomials of smaller degree, Eisenstein’s criterion [[ring.reduction.eisenstein]] uses a prime ideal to test the coefficients, with a stricter condition at the constant term. This still allows a nonunit constant factor. In $\mathbb Z[X]$ the polynomial $2X^2+6$ passes the test at $(3)$ because $3$ does not divide $2$, divides both $0$ and $6$, and $9$ does not divide $6$. Yet $2X^2+6=2(X^2+3)$.
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 24
+  last: 24
+references: []
+requires:
+- atom: ring.poly.degree
+  capability: read
+  reason: Use leading terms both to compare factors and to set a division target.
+- atom: ring.content.domain
+  capability: read
+  reason: Start with the inherited domain property.
+- atom: ring.content.inheritance
+  capability: read
+  reason: Distinguish the quoted inheritance of unique factorisation from that of principality.
+- atom: ring.poly.integer-failure
+  capability: read
+  reason: Identify the integer example where a single generator is lost.
+- atom: ring.poly.field-failure
+  capability: read
+  reason: Ask how a second variable affects Euclidean division.
+- atom: ring.forced.arithmetic
+  capability: read
+  reason: Interpret the larger field in the comparison of factors.
+- atom: ring.content.transfer
+  capability: read
+  reason: Locate the primitive hypothesis in the integer comparison.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Distinguish splitting from simplicity of the roots.
+- atom: ring.reduction.eisenstein
+  capability: read
+  reason: Identify the coefficient test that excludes two lower-degree factors.
+parts:
+- id: factors
+  title: From coefficients to factors
+- id: roots
+  title: From division to roots
+- id: fields
+  title: Changing fields
+annotations:
+  quoted:
+  - Unique factorisation inheritance and the primitive integer comparison are quoted in the linked statements.
+    The questions on roots, derivatives and extension of the coefficient field are an overview.
+  - A monic greatest common divisor over a field has a polynomial combination representation and stays
+    a monic greatest common divisor under extension of the field.

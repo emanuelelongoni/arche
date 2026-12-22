@@ -1,0 +1,29 @@
+id: ring.poly.induced
+kind: statement
+cluster: polynomial-rings
+status: draft
+title: The induced map of polynomial rings
+gist: Applying a unital ring map to every coefficient gives a unital ring map fixing the indeterminate.
+body: Let $\sigma:R\to S$ be a unital ring map [[ring.forced.map]] between rings [[ring.divisors.ring]],
+  with no commutativity assumption. With a central indeterminate [[ring.poly.degree]], there is a unital
+  ring map $\Phi:R[X]\to S[X]$ such that $\Phi(X)=X$ and the coefficient of $X^n$ in $\Phi(p)$ is $\sigma(p_n)$
+  for every polynomial $p$ and every $n\ge0$. This is the induced map [[ring.content.maps]].
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 12
+  last: 12
+references: []
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Specify preservation of sums, products and the identity on the coefficients.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Allow noncommutative rings for both source and target.
+- atom: ring.poly.degree
+  capability: read
+  reason: Use a variable commuting with the coefficients in each polynomial ring.
+- atom: ring.content.maps
+  capability: read
+  reason: Identify the notation for the induced map.

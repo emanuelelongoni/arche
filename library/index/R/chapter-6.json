@@ -132,10 +132,11 @@
         149,
         149
       ],
-      "about": "Letters R, S, T stand for rings and F, G, H for fields, so F[x] silently assumes a field.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Letters R, S, T stand for rings and F, G, H for fields, so F[x] silently assumes a field."
+      "about": "Letters R, S, T stand for rings and F, G, H for fields, so F[x] silently assumes a field. The indeterminate x is written X.",
+      "status": "exact",
+      "atoms": [
+        "ring.poly.letters"
+      ]
     },
     {
       "ticket": 467,
@@ -307,15 +308,15 @@
         150,
         151
       ],
-      "about": "Forward summary of the chapter: inheritance, irreducibility over R and over its fraction field, division, functions, common divisors, roots, splitting fields, multiple roots, Eisenstein.",
-      "status": "partial",
+      "about": "Inheritance, factoring, X versus 2X modulo 4, X²−X as a function, gcds under field extension, the four roots of X²−1 modulo 8, splitting, multiplicity and Eisenstein. Write X for x.",
+      "status": "exact",
       "atoms": [
+        "ring.poly.questions",
         "ring.content.inheritance",
         "ring.content.transfer",
         "ring.reduction.eisenstein",
         "fld.choices.splitting"
       ],
-      "gap": "No atom orders these results for a reader; the parts are the units below.",
       "record": "R.p151-154.polynomials"
     },
     {
@@ -355,13 +356,12 @@
         151,
         152
       ],
-      "about": "Degree, leading coefficient and monic polynomial, with the zero polynomial given degree minus infinity.",
-      "status": "partial",
+      "about": "Degree, leading coefficient and monic. In (6.1), x becomes X and aᵢ becomes pᵢ. Keep n, the test pₙ=1 and deg 0=−∞. Write m for a in −∞ arithmetic.",
+      "status": "exact",
       "atoms": [
-        "ring.content.polynomials",
-        "ring.reduction.eisenstein"
-      ],
-      "gap": "Monic and leading coefficient, and the arithmetic of minus infinity, are not defined over a general ring."
+        "ring.poly.degree",
+        "ring.content.polynomials"
+      ]
     },
     {
       "ticket": 425,
@@ -422,13 +422,17 @@
         152
       ],
       "about": "Over an integral domain the degree of a product is the sum of the degrees, the zero polynomial included.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.content.polynomials"
+        "ring.poly.product-degree",
+        "ring.poly.product-degree.proof"
       ],
-      "gap": "Stated for nonzero factors only and without proof.",
       "proof": {
-        "compare": "not-held"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.poly.product-degree.proof"
+        ],
+        "note": "Write X for x. Keep p,q in the formula. Keeps −∞ for zero and proves the finite case from the leading coefficient of pq."
       }
     },
     {
@@ -440,9 +444,18 @@
         152
       ],
       "about": "Over Z/4 the polynomial 1+2x squares to 1, so degrees need not add and a nonconstant polynomial can be a unit.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Over Z/4 the polynomial 1+2x squares to 1, so degrees need not add and a nonconstant polynomial can be a unit."
+      "status": "exact",
+      "atoms": [
+        "ring.poly.involution",
+        "ring.poly.involution.proof"
+      ],
+      "proof": {
+        "compare": "same",
+        "atoms": [
+          "ring.poly.involution.proof"
+        ],
+        "note": "Write X for x. Same modulus 4, polynomial 1+2X and square 1. Compares 0 with 1+1."
+      }
     },
     {
       "ticket": 424,
@@ -455,10 +468,15 @@
       "about": "Over an integral domain the units of R[x] are the units of R.",
       "status": "exact",
       "atoms": [
-        "ring.content.units"
+        "ring.content.units",
+        "ring.content.units.proof"
       ],
       "proof": {
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "ring.content.units.proof"
+        ],
+        "note": "Write X for x. Use p,q for a unit and inverse. For fg=1 the sum of degrees is zero. Both are constants, and their coefficients multiply to 1."
       }
     },
     {
@@ -472,8 +490,17 @@
       "about": "A ring map applied to the coefficients is a ring map between polynomial rings.",
       "status": "exact",
       "atoms": [
+        "ring.poly.induced",
+        "ring.poly.induced.proof",
         "ring.content.maps"
-      ]
+      ],
+      "proof": {
+        "compare": "not-printed",
+        "atoms": [
+          "ring.poly.induced.proof"
+        ],
+        "note": "Write X for x. Write Φ(p) for σp or p^σ, with coefficient σ(pᵢ) for σ(aᵢ). The two notations for coefficient transport become a single induced map. Finite sums over i+j=k give multiplication."
+      }
     },
     {
       "ticket": 424,
@@ -484,18 +511,17 @@
         152
       ],
       "about": "Reduction modulo a prime element p of an integral domain is a surjective ring map onto an integral domain.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.content.gauss-ufd.proof",
-        "ring.forced.classeslaw"
+        "ring.poly.reduction",
+        "ring.poly.reduction.proof"
       ],
-      "gap": "Proved only inside the proof of Gauss's lemma for a unique factorisation domain.",
-      "print": {
-        "fault": "reported",
-        "note": "The map is called a localization map. Reduction modulo p is a quotient, not a localization, which inverts elements. Use \"reduction modulo p\"."
-      },
       "proof": {
-        "compare": "not-held"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.poly.reduction.proof"
+        ],
+        "note": "Write (p) for ⟨p⟩ and a for α, retaining πₚ. The name on PDF 152 is defined locally. Use reduction for a ↦ a+(p), prove surjectivity and identify the kernel."
       }
     },
     {
@@ -509,10 +535,15 @@
       "about": "If R is an integral domain so is R[x].",
       "status": "exact",
       "atoms": [
-        "ring.content.domain"
+        "ring.content.domain",
+        "ring.seq.leading-product"
       ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.seq.leading-product"
+        ],
+        "note": "Write X for x. The coefficient of degree m+n is the product of the two leading coefficients."
       }
     },
     {
@@ -524,11 +555,17 @@
         152
       ],
       "about": "R[x] need not be a principal ideal domain when R is one.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "R[x] need not be a principal ideal domain when R is one.",
+      "status": "exact",
+      "atoms": [
+        "ring.poly.integer-failure",
+        "ring.poly.integer-failure.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.poly.integer-failure.proof"
+        ],
+        "note": "Write X for x. The integer example uses (X,2) and the coefficient test in exercise 4."
       }
     },
     {
@@ -540,11 +577,17 @@
         152
       ],
       "about": "R[x] need not be a Euclidean domain when R is one.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "R[x] need not be a Euclidean domain when R is one.",
+      "status": "exact",
+      "atoms": [
+        "ring.poly.field-failure",
+        "ring.poly.field-failure.proof"
+      ],
       "proof": {
-        "compare": "pending"
+        "compare": "not-printed",
+        "atoms": [
+          "ring.poly.field-failure.proof"
+        ],
+        "note": "Write X for x. Adjoin Y to F[X] as in exercise 5. The nonprincipal ideal excludes all norms."
       }
     },
     {
@@ -2203,18 +2246,24 @@
         176
       ],
       "about": "If R is an integral domain, so is the polynomial ring in n variables.",
-      "status": "partial",
+      "status": "exact",
       "atoms": [
-        "ring.content.domain"
+        "x.ring.poly.many",
+        "x.ring.poly.many.solution",
+        "ring.poly.many",
+        "ring.poly.many.proof"
       ],
-      "gap": "Held for one variable; the induction is not written.",
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           176,
           176
         ],
-        "compare": "not-held"
+        "compare": "same",
+        "atoms": [
+          "x.ring.poly.many.solution"
+        ],
+        "note": "Write Xᵢ for xᵢ. Group by the last variable for induction. Start with zero variables, the coefficient domain itself."
       }
     },
     {
@@ -2226,20 +2275,36 @@
         176
       ],
       "about": "Z[x] is not a principal ideal domain, because the ideal generated by x and 2 is not principal.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "Z[x] is not a principal ideal domain, because the ideal generated by x and 2 is not principal.",
+      "status": "exact",
+      "atoms": [
+        "x.ring.poly.integer-failure",
+        "x.ring.poly.integer-failure.solution",
+        "ring.poly.integer-failure",
+        "ring.poly.integer-failure.proof",
+        "ring.poly.even-constant",
+        "ring.poly.even-constant.proof"
+      ],
       "print": {
-        "fault": "reported",
-        "note": "The answer describes the ideal as ax+2b with a, b integers. That set is not an ideal (it lacks x²). Take a, b in Z[x]: the polynomials with even constant term."
+        "fault": "false",
+        "note": "The condition a,b∈ℤ in ⟨x,2⟩ = {ax+2b | a,b∈ℤ} is false. The left contains x², the right has degree at most 1. Use a,b∈ℤ[x].",
+        "where": "answer",
+        "corrected": [
+          "x.ring.poly.integer-failure.solution",
+          "ring.poly.integer-failure",
+          "ring.poly.even-constant"
+        ]
       },
-      "task": "none",
+      "task": "set",
       "answer": {
         "pdf": [
           176,
           176
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.poly.integer-failure.solution"
+        ],
+        "note": "Write X for x. Same two generators X and 2. Allow polynomial multipliers. X squared distinguishes the two sets, and evaluation at zero gives the parity test."
       }
     },
     {
@@ -2251,16 +2316,25 @@
         176
       ],
       "about": "F[x] is Euclidean but F[x,y] is not a principal ideal domain, so being Euclidean is not inherited.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "F[x] is Euclidean but F[x,y] is not a principal ideal domain, so being Euclidean is not inherited.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.poly.field-failure",
+        "x.ring.poly.field-failure.solution",
+        "ring.poly.field-failure",
+        "ring.poly.field-failure.proof",
+        "ring.poly.origin"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           176,
           176
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.poly.field-failure.solution"
+        ],
+        "note": "Write X,Y for x,y. Use degree on F[X], then the ideal (X,Y) in F[X][Y] to exclude every norm."
       }
     },
     {
@@ -2272,16 +2346,24 @@
         176
       ],
       "about": "For n > 1 the polynomial ring in n variables over a field is not a principal ideal domain.",
-      "status": "missing",
-      "atoms": [],
-      "gap": "For n > 1 the polynomial ring in n variables over a field is not a principal ideal domain.",
-      "task": "none",
+      "status": "exact",
+      "atoms": [
+        "x.ring.poly.origin",
+        "x.ring.poly.origin.solution",
+        "ring.poly.origin",
+        "ring.poly.origin.proof"
+      ],
+      "task": "set",
       "answer": {
         "pdf": [
           176,
           176
         ],
-        "compare": "pending"
+        "compare": "same",
+        "atoms": [
+          "x.ring.poly.origin.solution"
+        ],
+        "note": "Write S for the ring, I for the ideal S, g for its proposed generator p and Xᵢ for xᵢ. A generator dividing every Xᵢ would have degree zero in every variable. Membership forces that constant to be zero."
       }
     },
     {

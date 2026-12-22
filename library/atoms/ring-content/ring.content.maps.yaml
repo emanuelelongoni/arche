@@ -2,8 +2,10 @@ id: ring.content.maps
 kind: explanation
 cluster: ring-content
 status: draft
-body: Apply a ring map coefficient by coefficient, keeping X fixed. The resulting map on polynomial
-  rings preserves multiplication.
+body: |-
+  Apply a ring map [[ring.forced.map]] coefficient by coefficient, keeping $X$ fixed. The resulting map on polynomial rings [[ring.content.polynomials]] preserves multiplication. For a map $\sigma:R\to S$ we write $\sigma p$ or $p^\sigma$ for the image of $p$.
+
+  For example, reducing the coefficients of $3X^2+2X+5$ modulo $3$ gives $2X+2$. The leading term disappears, although the indeterminate stays fixed. The full ring map property is proved in [[ring.poly.induced]].
 source:
   path: library/sources/R.p151-154.polynomials.json
   part: maps
@@ -16,6 +18,10 @@ requires:
 - atom: ring.content.polynomials
   capability: read
   reason: Distinguish coefficients from the indeterminate.
-annotations:
-  quoted:
-  - Polynomial.map_mul and Polynomial.coeff_map.
+title: Applying a map to polynomial coefficients
+gist: An induced polynomial map changes each coefficient by the given ring map and leaves the indeterminate
+  fixed.
+relations:
+- relation: illuminates
+  target: ring.poly.induced
+  reason: The coefficient identities prove preservation of the ring operations even when the degree drops.

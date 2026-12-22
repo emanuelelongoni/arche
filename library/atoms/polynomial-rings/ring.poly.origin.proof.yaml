@@ -1,0 +1,96 @@
+id: ring.poly.origin.proof
+kind: proof
+cluster: polynomial-rings
+status: draft
+title: Two independent variables cannot share a generator
+gist: A generator would divide each variable. Comparing degrees in one variable at a time makes it constant,
+  while membership forces that constant to be zero.
+body: |-
+  *The idea*
+
+  A generator of the ideal would divide every variable while having no constant term itself. For a fixed variable, choose a different one. Its degree in the fixed variable is zero. A divisor cannot have any greater degree there. Repeating the comparison leaves no variable in the proposed generator.
+
+  *The argument*
+
+  *Step 1.* The ideal consists of exactly the polynomials with zero constant coefficient. Write $I=(X_1,\ldots,X_n)$. Taking the constant term preserves sums and products since only constants can multiply to contribute to the constant term. In the product formula [[ring.poly.degree]] applied in each variable, the exponents adding to zero must both be zero. Its kernel is an ideal [[ring.ideals.kernel]] containing all the variables, hence containing $I$ by [[ring.chains.span]]. Conversely, subtracting the constant from any polynomial leaves an element of $I$. Indeed a constant leaves zero, sums give sums of the differences, and a product with any variable already belongs to $I$ by absorption [[ring.split.ideals]]. These operations build all polynomials. Thus a polynomial with zero constant term belongs to $I$, and evaluation at the origin [[ring.chains.evaluation]] reads exactly that term.
+
+  *Step 2.* A generator would have degree zero in every variable. The field is a domain [[ring.divisors.field]], so the whole ring and each polynomial ring in the other $n-1$ variables are domains by [[ring.poly.many]]. If $I=(X_1,\ldots,X_n)=(g)$, then $g$ divides every variable by [[ring.factors.associates]]. In particular it divides $X_1\ne0$, so $g\ne0$.
+
+  Fix $X_j$. Since $n\ge2$, choose $X_k$ with $k\ne j$. Write $X_k=gb$ and group terms by powers of $X_j$. The coefficients are polynomials in the other variables. Both factors are nonzero, so [[ring.poly.product-degree]] gives
+  $$0=\deg_{X_j}X_k=\deg_{X_j}g+\deg_{X_j}b.$$
+  Neither summand is negative, so $\deg_{X_j}g=0$. This works for every $j$.
+
+  *Step 3.* The ideal has no generator. Every nonconstant monomial has positive exponent in some variable, so $g$ must be constant. But $g\in I$, hence its constant coefficient is zero by the description of $I$ as the kernel of evaluation. This contradicts $g\ne0$. Thus the domain $S$ fails the principal ideal requirement [[ring.euclid.generator]]. $\blacksquare$
+source:
+  path: library/evidence/polynomial-inheritance.md
+  original: true
+  first: 20
+  last: 20
+references: []
+requires:
+- atom: ring.ideals.kernel
+  capability: apply
+  reason: Identify the polynomials killed by taking the constant coefficient as an ideal.
+- atom: ring.chains.span
+  capability: apply
+  reason: Include all variable combinations in the kernel.
+- atom: ring.split.ideals
+  capability: apply
+  reason: Place products ending in a variable in the generated ideal.
+- atom: ring.divisors.field
+  capability: apply
+  reason: Use the coefficient field as a domain.
+- atom: ring.poly.many
+  capability: apply
+  reason: Supply the domain property for the whole ring and for the coefficients after one variable is
+    singled out.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Turn membership of each variable in the proposed principal ideal into divisibility.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Conclude that the domain fails to be a principal ideal domain.
+- atom: ring.chains.evaluation
+  capability: apply
+  reason: Evaluate at zero in every variable to read off the constant coefficient.
+- atom: ring.poly.degree
+  capability: apply
+  reason: Compute the constant term of a product one variable at a time.
+- atom: ring.poly.product-degree
+  capability: apply
+  reason: Compare degrees in one fixed variable of the two factors of another variable.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Evaluation at the origin
+  output: The ideal consists of exactly the polynomials with zero constant coefficient.
+  after: []
+- id: s2
+  title: A proposed generator
+  output: A generator would have degree zero in every variable.
+  after: []
+- id: s3
+  title: The constant coefficient
+  output: The ideal has no generator.
+  after:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/PolynomialInheritance.lean
+  declaration: Arche.PolyInheritance.origin
+  scope: Proves the constant coefficient test by polynomial induction and evaluation by MvPolynomial.eval_zero.
+    Uses many for the domain clause and MvPolynomial.degreeOf_mul_eq (univariate degree after regrouping)
+    for each variable. The empty set of variables forces a constant by vars_eq_empty_iff_eq_C.
+proves: ring.poly.origin
+hypotheses:
+- hypothesis: The coefficients form a field.
+  used_in:
+  - s2
+  note: Only the domain property of the field enters the degree comparison.
+- hypothesis: At least two variables are available.
+  used_in:
+  - s2

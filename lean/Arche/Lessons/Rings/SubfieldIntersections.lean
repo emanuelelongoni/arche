@@ -1,3 +1,4 @@
+import Arche.Lessons.Subfields
 import Arche.Lessons.Foundations.SubgroupMeets
 
 namespace Arche.SubfieldIntersections
@@ -90,5 +91,43 @@ theorem counterexample :
   refine ⟨?_, eight⟩
   intro G _ _ _ p n hp h
   exact cyclicUnions G hp h
+
+theorem sixtyFour (K : Type*) [Field K] [Fintype K] (size : Fintype.card K = 64) :
+    ∃ A B : Subfield K, Nat.card A = 4 ∧ Nat.card B = 8 ∧
+      Nat.card ↥(A ⊓ B) = 2 ∧ ((A : Set K) ∪ (B : Set K)).ncard = 10 ∧
+      A ⊔ B = ⊤ ∧ Nat.card ↥(A ⊔ B) = 64 := by
+  obtain ⟨_, unique, sizes, realize, incl⟩ :=
+    Arche.Subfields.classification K (p := 2) (n := 6) (by decide) size
+  obtain ⟨A, ha, _⟩ := realize 2 (by decide)
+  obtain ⟨B, hb, _⟩ := realize 3 (by decide)
+  have meet : Nat.card ↥(A ⊓ B) = 2 := by
+    obtain ⟨d,hd,h⟩ := sizes (A ⊓ B)
+    have pos := Nat.pos_of_mem_divisors hd
+    have a := (incl _ _ _ _ pos (by decide) h ha).mp inf_le_left
+    have b := (incl _ _ _ _ pos (by decide) h hb).mp inf_le_right
+    have e : d = 1 := Nat.eq_one_of_dvd_one (Nat.dvd_gcd a b)
+    rw [h,e,pow_one]
+  have join : Nat.card ↥(A ⊔ B) = 64 := by
+    obtain ⟨d,hd,h⟩ := sizes (A ⊔ B)
+    have pos := Nat.pos_of_mem_divisors hd
+    have a := (incl _ _ _ _ (by decide) pos ha h).mp le_sup_left
+    have b := (incl _ _ _ _ (by decide) pos hb h).mp le_sup_right
+    have e : d = 6 := Nat.dvd_antisymm (Nat.mem_divisors.mp hd).1
+      (Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 2 3) a b)
+    rw [h,e]
+    decide
+  refine ⟨A,B,ha,hb,meet,?_,?_,join⟩
+  · have eq := Set.ncard_union_add_ncard_inter (A : Set K) (B : Set K)
+    rw [← Nat.card_coe_set_eq (A : Set K), ← Nat.card_coe_set_eq (B : Set K),
+      ← Nat.card_coe_set_eq ((A : Set K) ∩ (B : Set K))] at eq
+    change ((A : Set K) ∪ (B : Set K)).ncard + Nat.card ↥(A ⊓ B) =
+      Nat.card A + Nat.card B at eq
+    rw [meet,ha,hb] at eq
+    omega
+  · apply unique
+    change Nat.card ↥(A ⊔ B) = Nat.card ↥(⊤ : Subfield K)
+    rw [join]
+    change 64 = Nat.card ↥(Set.univ : Set K)
+    rw [Nat.card_coe_set_eq, Set.ncard_univ, Nat.card_eq_fintype_card, size]
 
 end Arche.SubfieldIntersections

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* In a cyclic group of order $p^n$, with $p$ prime and $n\ge1$, the subgroups form a chain. By [[grp.order.subgroups-of-cyclic-as-divisors]], inclusion corresponds to divisibility of the subgroup orders. Those orders are the divisors $1,p,\ldots,p^n$ of $p^n$. If $i\le j$ then $p^j=p^ip^{j-i}$, so every two orders are comparable.
+  *Step 1.* In a cyclic group of order $p^n$, with $p$ prime and $n\ge1$, the subgroups form a chain. This is the finite case of [[grp.order.subgroups-form-a-chain]]. To see the chain directly, use [[grp.order.subgroups-of-cyclic-as-divisors]]. Then inclusion corresponds to divisibility of the subgroup orders. By the prime-power divisor rule in [[grp.sylow.sylow-subgroup]], those orders are the divisors $1,p,\ldots,p^n$ of $p^n$. If $i\le j$ then $p^j=p^ip^{j-i}$, so every two orders are comparable.
 
   *Step 2.* Every nonempty family of these subgroups has a subgroup as its union. Apply [[grp.foundations.union-of-chain]] to the family. It contains a subgroup and hence its union contains the identity. Any two elements of the union lie together in the larger of two subgroups containing them, so their product and inverses stay in the union. For the additive group of integers modulo eight, the subgroup orders are $1,2,4,8$. No nonempty family there supplies the claimed failure. The empty union is a different matter because it lacks the identity. $\blacksquare$
 requires:
@@ -21,6 +21,12 @@ requires:
 - atom: grp.foundations.union-of-chain
   capability: apply
   reason: Pass from comparability to closure of a nonempty union.
+- atom: grp.order.subgroups-form-a-chain
+  capability: read
+  reason: Locate this cyclic case in the classification of groups whose subgroups are comparable.
+- atom: grp.sylow.sylow-subgroup
+  capability: apply
+  reason: List the positive divisors of the group order as powers of the one prime.
 source:
   path: library/evidence/lattice-examples.md
   original: true
@@ -42,6 +48,6 @@ steps:
 lean:
   path: lean/Arche/Lessons/Rings/SubfieldIntersections.lean
   declaration: Arche.SubfieldIntersections.counterexample
-  scope: Prove comparability and closure of every nonempty union for cyclic groups of prime power order, with the
-    cyclic group of order eight as witness.
+  scope: Prove comparability and closure of every nonempty union for cyclic groups of prime power order, with
+    the cyclic group of order eight as witness.
 refutes: ring.sets.unions-fail

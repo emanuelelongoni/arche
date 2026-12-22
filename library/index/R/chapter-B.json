@@ -330,13 +330,7 @@
       "atoms": [
         "grp.order.supremum"
       ],
-      "print": {
-        "fault": "misprint",
-        "note": "Both comparisons of an extremum with a competing bound must allow equality. This applies to the least upper bound and dually to the greatest lower bound.",
-        "corrected": [
-          "grp.order.supremum"
-        ]
-      }
+      "note": "The strict comparison in prose concerns a distinct competing bound. The weak comparison in the display also covers equality."
     },
     {
       "ticket": 474,
@@ -356,7 +350,8 @@
         "atoms": [
           "grp.order.eg-finite-divisor-sets"
         ]
-      }
+      },
+      "note": "In the set {1,2,3,4,9} there is no common upper bound for 2 and 3. Their meet exists and equals 1, the only common divisor in that set."
     },
     {
       "ticket": 474,
@@ -396,7 +391,8 @@
         "grp.foundations.lattice",
         "grp.order.lattice",
         "grp.order.complete-lattice"
-      ]
+      ],
+      "note": "Use the nonempty convention of the appendix and grp.foundations.lattice. The definition in grp.order.lattice also permits the empty lattice."
     },
     {
       "ticket": 474,
@@ -589,7 +585,8 @@
       "status": "exact",
       "atoms": [
         "grp.order.isomorphism-invariants"
-      ]
+      ],
+      "note": "The page describes relabelling for any order property. The catalogue spells this out for particular invariants rather than giving a formal language of all order properties."
     },
     {
       "ticket": 474,
@@ -634,7 +631,7 @@
         "fault": "incomplete",
         "note": "The map must also be a bijection, which the definition leaves out; as printed it is only an order-reversing embedding.",
         "corrected": [
-          "ring.sets.lattice-duality"
+          "grp.order.order-isomorphism"
         ]
       }
     },
@@ -647,19 +644,20 @@
         214
       ],
       "about": "Two order-reversing maps inverse to each other are order anti-isomorphisms.",
-      "status": "stronger",
+      "status": "exact",
       "atoms": [
         "grp.order.order-isomorphism",
         "grp.order.order-preserving-map",
-        "ring.sets.lattice-duality"
+        "ring.sets.inverse-reversals",
+        "ring.sets.inverse-reversals.proof"
       ],
       "proof": {
         "compare": "not-printed",
         "atoms": [
-          "grp.order.order-isomorphism.proof-embedding-is-injective"
+          "ring.sets.inverse-reversals.proof"
         ]
       },
-      "note": "Apply the two-sided monotone inverse criterion to the dual target. The text gives no separate proof."
+      "note": "The book gives no separate proof. Applying the inverse reverses the inequality again and establishes the reverse comparison."
     },
     {
       "ticket": 474,
@@ -727,8 +725,8 @@
         "fault": "misprint",
         "note": "The second display repeats a join on the right. Reversing the order sends a join to a meet.",
         "corrected": [
-          "order.transport.display",
-          "order.transport.flip"
+          "grp.order.isomorphism-invariants",
+          "ring.sets.lattice-duality"
         ]
       }
     },
@@ -838,7 +836,7 @@
       ],
       "print": {
         "fault": "false",
-        "note": "The text says that no substructure family is closed under unions. The subgroups of a cyclic group of prime power order form a chain and are closed under nonempty unions, and so are the subspaces of a line. Say: in general not.",
+        "note": "For unions including the empty union, closure does fail for every group, since the empty set lacks the identity. The universal failure is false for nonempty unions. Subgroups of a cyclic group of prime power order form a chain.",
         "corrected": [
           "ring.sets.unions-fail.witness"
         ]
@@ -1070,7 +1068,8 @@
         "grp.foundations.intersection-closed-family-is-complete-lattice",
         "grp.foundations.eg-subspaces-of-r3",
         "ring.sets.subfields",
-        "ring.sets.subfields.proof"
+        "ring.sets.subfields.proof",
+        "ring.sets.subfield-join"
       ],
       "proof": {
         "compare": "same",

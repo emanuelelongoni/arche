@@ -3,14 +3,15 @@ kind: example
 cluster: ordered-sets
 status: draft
 title: A join that adds one point to a union
-gist: In a nine-member intersection structure on eight points, joining three pairs adds the point 1 to their union.
+gist: In a nine-member intersection structure on eight points, joining three pairs adds the point 1 to their
+  union.
 body: |-
-  Let $X=\{1,2,3,4,5,6,7,8\}$ and $C=\{1,2,3,4,5\}$. In the inclusion order use these nine sets:
+  Let $X=\{1,2,3,4,5,6,7,8\}$ and $C=\{1,2,3,4,5\}$. Order the following nine sets by inclusion.
   $$\{2\},\quad\{2,3\},\quad\{2,4\},\quad\{2,5\},$$
   $$C,\quad C\cup\{7\},\quad C\cup\{8\},\quad C\cup\{7,8\},\quad X.$$
   The last set matters. It alone contains $6$ and it is the intersection of the empty subfamily.
 
-  **Check closure.** Intersecting two different pairs gives $\{2\}$. Intersecting any of the first four sets with a set in the second row leaves the first set unchanged. Among the four sets built from $C$ by adjoining optional points, keep the optional points common to both. Intersection with $X$ changes nothing. This proves binary closure. Every subfamily is finite, so starting at $X$ and intersecting one member at a time gives closure under every intersection [[grp.order.intersection-structure]].
+  **Check closure.** Intersecting a set with itself changes nothing. Intersecting any two distinct sets of the first row gives $\{2\}$. Intersecting any of the first four sets with a set in the second row leaves the first set unchanged. Among the four sets built from $C$ by adjoining optional points, keep the optional points common to both. Intersection with $X$ changes nothing. This proves binary closure. Every subfamily is finite, so starting at $X$ and intersecting one member at a time gives closure under every intersection [[grp.order.intersection-structure]].
 
   **Find the meet and join.** Let $\mathcal F$ consist of the three pairs. Their intersection is $\{2\}$, their meet by [[grp.foundations.intersection-closed-family-is-complete-lattice]]. Their union is $U=\{2,3,4,5\}$, which does not appear on the list. An upper bound must contain all of $U$, so precisely the five sets in the second row qualify. Their intersection is $C$, since each contains $C$ and one equals it. Thus
   $$\bigvee\mathcal F=C=U\cup\{1\}\supsetneq U.$$

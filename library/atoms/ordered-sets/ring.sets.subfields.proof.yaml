@@ -7,13 +7,13 @@ gist: A nonzero element of the intersection has the same inverse in every subfie
 body: |-
   *The idea*
 
-  Addition and multiplication are defined on every pair of field elements. Inversion needs a separate check because zero has no multiplicative inverse. Once this check is made, the construction of the join needs no formula for individual field expressions. It uses only intersections.
+  The intersection argument in [[grp.foundations.closed-under-intersections]] treats operations defined on all inputs, such as addition and multiplication. Inversion needs a separate check because zero has no multiplicative inverse. Once this check is made, the construction of the join needs no formula for individual field expressions. It uses only intersections.
 
   *The argument*
 
-  *Step 1.* The intersection contains $0,1$ and is closed under subtraction and multiplication. For an empty family the intersection is $K$ itself [[grp.order.intersection-structure]]. Otherwise each subfield contains the same $0,1$ by [[fld.tower.extension]]. If $a,b$ lie in every member, so do $a-b$ and $ab$. Subtraction gives negation by taking $a=0$, and hence also addition.
+  *Step 1.* The intersection contains $0,1$ and is closed under subtraction and multiplication. For an empty family the intersection is $K$ itself [[grp.order.intersection-structure]]. For a nonempty family the operations and the elements $0,1$ are shared by all members [[fld.tower.extension]]. Thus if $a,b$ lie in every member, so do $ab$ and $a-b$. Taking $a=0$ gives negation, and subtracting $-b$ gives addition.
 
-  *Step 2.* The intersection is a subfield. For $a\ne0$ in the intersection every member contains an inverse of $a$. It agrees with the ambient inverse, since $ab=1$ implies $b=(a^{-1}a)b=a^{-1}(ab)=a^{-1}$. Thus $a^{-1}$ lies in the intersection. This supplies the remaining field law [[ring.witt.field]].
+  *Step 2.* The intersection is a subfield. For $a\ne0$ in the intersection every member contains an inverse of $a$. It agrees with the ambient inverse, since $ab=1$ implies $b=(a^{-1}a)b=a^{-1}(ab)=a^{-1}$. Thus $a^{-1}$ lies in the intersection. Commutativity and $0\ne1$ are inherited from $K$. With the inverse just obtained, all field laws [[ring.witt.field]] hold on the intersection.
 
   *Step 3.* Every family has the stated meet and join. Apply [[grp.foundations.intersection-closed-family-is-complete-lattice]] to the subsets just shown closed under arbitrary intersection. Their meet is the intersection. The upper bounds are exactly the subfields containing the union, and include $K$. Their intersection still contains the union and is contained in every upper bound, so it is the join. $\blacksquare$
 requires:
@@ -32,6 +32,9 @@ requires:
 - atom: tech.define-the-smallest-such-object
   capability: apply
   reason: Obtain the smallest subfield containing the union by intersecting the upper bounds.
+- atom: grp.foundations.closed-under-intersections
+  capability: read
+  reason: Separate the closure test for total operations from the nonzero condition for inverses.
 source:
   path: library/evidence/lattice-examples.md
   original: true
@@ -71,8 +74,9 @@ hypotheses:
 lean:
   path: lean/Arche/Lessons/Rings/SubfieldIntersections.lean
   declaration: Arche.SubfieldIntersections.subfields
-  scope: Construct the intersection subfield, then use the intersection-family theorem for completeness and the
-    two bound formulas.
+  scope: Construct the intersection subfield. Subfield.inv_mem supplies the ambient inverse directly for a
+    nonzero member. At zero use inv_zero. Apply the intersection-family theorem for completeness and the two
+    bound formulas.
 techniques:
 - atom: tech.define-the-smallest-such-object
   citation: Obtain the smallest subfield containing the union by intersecting the upper bounds.

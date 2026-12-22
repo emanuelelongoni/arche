@@ -5,13 +5,13 @@ status: draft
 title: Isomorphisms and anti-isomorphisms of lattices
 gist: A lattice anti-isomorphism is an order isomorphism to the dual lattice, so it exchanges joins and meets.
 body: |-
-  Let $L,M$ be lattices [[grp.order.lattice]]. An order isomorphism between them is a lattice isomorphism. Indeed it preserves joins and meets by [[grp.order.isomorphism-invariants]]. Conversely a bijection preserving both binary operations as in [[grp.order.sublattice-and-homomorphism]] preserves and reflects order because $x\le y$ is equivalent to $x\vee y=y$ and injectivity reflects equality.
+  Let $L,M$ be lattices [[grp.order.lattice]]. By [[grp.order.sublattice-and-homomorphism]], a bijection between them is a lattice isomorphism exactly when it is an order isomorphism. The equation $x\vee y=y$ encodes the comparison $x\le y$.
 
   A **lattice anti-isomorphism** is a bijection $f:L\to M$ with
   $$x\le y\quad\Longleftrightarrow\quad f(y)\le f(x).$$
-  This is [[grp.order.order-isomorphism]] with the target order reversed. Bijectivity matters. The comparison alone need not put every target point in the image. Two mutually inverse order-reversing maps are anti-isomorphisms because reversing the target makes the two maps order-preserving inverses.
+  This is the order anti-isomorphism of [[grp.order.order-isomorphism]] applied to lattices. The comparison alone need not put every target point in the image. Both extremum identities can fail without surjectivity, as [[order.transport.weak.witness]] shows. Two mutually inverse order-reversing maps do satisfy the full definition by [[ring.sets.inverse-reversals]].
 
-  Upper bounds in the reversed order are lower bounds in the original order. Thus for each existing extremum, including one of an empty family, [[grp.order.isomorphism-invariants]] gives
+  Upper bounds in the reversed order are lower bounds in the original order. Thus for every $S\subseteq L$, even $S=\varnothing$, [[grp.order.isomorphism-invariants]] gives each identity whenever the corresponding join or meet exists in $L$, with $f(S)$ denoting the image of $S$.
   $$f(\bigvee S)=\bigwedge f(S),\qquad f(\bigwedge S)=\bigvee f(S).$$
   For example, complementation on the subsets of $\{a,b\}$ reverses inclusion in both directions and is its own inverse. The join of $\{a\}$ and $\{b\}$ is the whole set. Its complement is empty, the intersection of their complements.
 requires:
@@ -26,7 +26,13 @@ requires:
   reason: Compare the operations definition with the order definition.
 - atom: grp.order.order-isomorphism
   capability: apply
-  reason: Use the two-sided monotone inverse criterion with a dual target.
+  reason: Specialise order isomorphism to a dual target to define the lattice term.
+- atom: order.transport.weak.witness
+  capability: read
+  reason: See how missing target points can spoil both extremum identities.
+- atom: ring.sets.inverse-reversals
+  capability: apply
+  reason: Recognise a pair of mutually inverse reversing maps as anti-isomorphisms.
 source:
   path: library/evidence/lattice-examples.md
   original: true

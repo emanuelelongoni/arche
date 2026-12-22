@@ -9,13 +9,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The image of the join is the least upper bound. In [[grp.order.lattice]] the starting inequalities are $a\le a\vee b$ and $b\le a\vee b$. Send both inequalities into Q to make f(a ∨ b) an upper bound. Any upper bound is f(t) by surjectivity. Reflect both comparisons to get a, b ≤ t, so a ∨ b ≤ t. Send this forward to establish leastness. Explicitly, by [[order.transport.test]],
-  $$f(a)\le f(t),\ f(b)\le f(t)\ \Longrightarrow\ a,b\le t\ \Longrightarrow\ f(a\vee b)\le f(t).$$
-  Thus $f(a\vee b)=f(a)\vee f(b)$.
+  *Step 1.* The image of the join is the least upper bound. In [[grp.order.lattice]] the starting inequalities are $a\le a\vee b$ and $b\le a\vee b$. Send both inequalities into $Q$ to make $f(a\vee b)$ an upper bound. Any upper bound is $f(t)$ by surjectivity. Reflect both comparisons using [[order.transport.test]], take the least upper bound in $P$, and send the resulting inequality forward.
+  $$f(a)\le f(t),\ f(b)\le f(t)\ \Longrightarrow\ a,b\le t\ \Longrightarrow\ a\vee b\le t\ \Longrightarrow\ f(a\vee b)\le f(t).$$
+  Thus $f(a\vee b)$ and $f(a)\vee f(b)$ are each below the other. Antisymmetry [[grp.order.poset]] gives $f(a\vee b)=f(a)\vee f(b)$.
 
-  *Step 2.* The image of the meet is the greatest lower bound. For the meet, send a ∧ b ≤ a, b forward. Write any lower bound as f(s), reflect to get s ≤ a, b, and send s ≤ a ∧ b forward. Antisymmetry identifies the two extrema. The reverse test of [[order.transport.test]] now gives
-  $$f(s)\le f(a),\ f(s)\le f(b)\ \Longrightarrow\ s\le a,b\ \Longrightarrow\ f(s)\le f(a\wedge b).$$
-  Together with $f(a\wedge b)\le f(a),f(b)$ this proves $f(a\wedge b)=f(a)\wedge f(b)$. $\blacksquare$
+  *Step 2.* The image of the meet is the greatest lower bound. Pass to the dual orders of $P$ and $Q$, where joins are the original meets. Reversing both orders preserves the comparison test [[order.transport.test]]. In the original notation, send $a\wedge b\le a,b$ forward to obtain a lower bound. Write any lower bound as $f(s)$ and use
+  $$f(s)\le f(a),\ f(s)\le f(b)\ \Longrightarrow\ s\le a,b\ \Longrightarrow\ s\le a\wedge b\ \Longrightarrow\ f(s)\le f(a\wedge b).$$
+  The image is therefore greatest among lower bounds, so antisymmetry gives $f(a\wedge b)=f(a)\wedge f(b)$. $\blacksquare$
 source:
   path: library/sources/L.xB.9.json
   part: solution
@@ -41,6 +41,9 @@ requires:
 - atom: tech.dualise-the-statement
   capability: apply
   reason: Reverse the bound argument to obtain greatestness for the meet.
+- atom: grp.order.poset
+  capability: apply
+  reason: Identify bounds that each lie below the other and reverse both orders for the meet.
 steps:
 - id: join
   output: The image of the join is the least upper bound.
@@ -53,8 +56,8 @@ lean:
   declaration: Arche.OrderTransport.pair
   scope: Both binary identities by testing arbitrary rivals.
 title: Testing every competing bound
-gist: Surjectivity supplies a preimage for every competing bound, and reflection puts it on the correct side of
-  the original extremum.
+gist: Surjectivity supplies a preimage for every competing bound, and reflection puts it on the correct side
+  of the original extremum.
 parts:
 - id: answer
   title: Answer

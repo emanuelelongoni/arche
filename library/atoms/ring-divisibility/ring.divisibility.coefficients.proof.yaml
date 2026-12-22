@@ -1,0 +1,59 @@
+id: ring.divisibility.coefficients.proof
+kind: proof
+cluster: ring-divisibility
+status: draft
+title: Recovering the Bézout parameter
+gist: Eliminating each input in turn reveals a common parameter for the two shifts.
+body: |-
+  *The idea*
+
+  Let $a$ and $b$ be integers not both zero, $d$ their positive gcd and $au+bv=d$. Subtract this equation from $ax+by=d$ to get
+  $$a(x-u)=-b(y-v).$$
+  We want $x-u=k(b/d)$ and $y-v=-k(a/d)$. Rather than dividing by $a$ or $b$, which might vanish, use the known equation for $d$ to eliminate one input at a time.
+
+  *The argument*
+
+  *Step 1.* Every solution has the stated form. Multiply the original equation by $x$ and subtract $u$ times the new equation. This eliminates $a$. Doing the same with multipliers $y$ and $v$ eliminates $b$:
+  $$d(x-u)=b(vx-uy),\qquad d(y-v)=-a(vx-uy).$$
+  Both differences involve the same integer $k=vx-uy$. Divide by $d$, which is nonzero and divides $a$ and $b$, to obtain the desired expressions.
+
+  *Step 2.* Every integer $k$ gives a solution. Substitute the proposed pair into the linear combination:
+  $$a(u+k(b/d))+b(v-k(a/d))=au+bv+k(ab/d-ba/d)=d.$$
+  For $a=6,b=15,d=3$ start with $(u,v)=(-2,1)$. The complete family is $(-2+5k,1-2k)$. In general the choice $k=rd$ shifts the pair by $(rb,-ra)$, a special case that can miss other solutions. $\blacksquare$
+source:
+  path: library/evidence/integer-divisibility.md
+  original: true
+references: []
+requires:
+- atom: ring.divisibility.quotient
+  capability: apply
+  reason: Cancel the positive gcd without requiring either original input to be nonzero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Recover
+  output: Every solution has the stated form.
+  after: []
+- id: s2
+  title: Verify
+  output: Every integer k gives a solution.
+  after: []
+hypotheses:
+- hypothesis: The integers a and b are not both zero and d is their positive gcd
+  used_in:
+  - s1
+  - s2
+- hypothesis: The original coefficients satisfy au+bv=d
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/IntegerDivisibility.lean
+  declaration: Arche.IntegerDivisibility.coefficients
+  scope: Both directions via k=vx−uy, and the unscaled special case, for any nonzero common divisor represented
+    by the starting pair.
+proves: ring.divisibility.coefficients

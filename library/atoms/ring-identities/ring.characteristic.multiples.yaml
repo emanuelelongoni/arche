@@ -1,0 +1,20 @@
+id: ring.characteristic.multiples
+kind: statement
+cluster: ring-identities
+status: draft
+title: Integer multiples through the identity
+gist: Testing a single element detects when an integer kills an entire ring.
+body: Let $R$ be a ring with identity and let $n$ be an integer. Write $nr$ for repeated addition, with $0r=0$
+  and $(-k)r=-(kr)$ for positive $k$. For every $r\in R$ we have $nr=(n1)r$. Consequently $nr=0$ for all $r\in
+  R$ if and only if $n1=0$.
+source:
+  path: library/evidence/ring-characteristic.md
+  original: true
+references: []
+requires:
+- atom: ring.multiples-and-powers
+  capability: read
+  reason: Interpret integer coefficients as repeated addition and additive inverses.
+- atom: ring.divisors.ring
+  capability: read
+  reason: Distinguish addition of copies from multiplication by the identity.

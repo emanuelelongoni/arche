@@ -59,7 +59,7 @@ body: '*The idea*
 
   $$\pi(a)=[0]\iff a-0\in I\iff a\in I.$$
 
-  This realizes $I$ as a kernel. The converse, that kernels are ideals, is the property in [[ring.forced.kernel]].
+  This realizes $I$ as a kernel. The converse, that kernels are ideals, is the property in [[ring.ideals.kernel]].
   $\blacksquare$'
 source:
   path: library/evidence/quotient-rings.md
@@ -74,9 +74,9 @@ requires:
 - atom: ring.divisors.ring
   capability: apply
   reason: Transfer both distributive laws and both unit laws to classes.
-- atom: ring.forced.kernel
-  capability: read
-  reason: Compare the projection kernel with the general ideal property.
+- atom: ring.ideals.kernel
+  capability: apply
+  reason: Deduce the converse from the two-sided ideal property of every kernel.
 parts:
 - id: idea
   title: The idea

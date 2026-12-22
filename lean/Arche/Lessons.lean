@@ -441,3 +441,5 @@ import Arche.Lessons.Rings.CommonPolynomial
 import Arche.Lessons.Rings.CoefficientDescent
 import Arche.Lessons.Rings.FractionContent
 import Arche.Lessons.Rings.ContentExamples
+import Arche.Lessons.Rings.GaussTransfer
+import Arche.Lessons.Rings.TransferExamples

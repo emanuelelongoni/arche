@@ -1,0 +1,78 @@
+id: ring.content.fraction-degree.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Transporting the two smaller degrees
+gist: Inclusion preserves a smaller-degree split and content shifting brings one back.
+body: |-
+  *The idea*
+
+  Moving into the field makes more constants invertible. This cannot affect a split into smaller degrees, since neither factor is constant. The question is whether denominators could introduce a new such split.
+
+  *The argument*
+
+  *Step 1.* A degreewise factorisation over $R$ remains degreewise over $K$. The coefficient map preserves products [[ring.content.maps]]. Injectivity [[ring.forced.arithmetic]] preserves every nonzero leading coefficient, so both strict degree inequalities in [[ring.content.degreewise]] survive.
+
+  *Step 2.* A degreewise factorisation over $K$ yields one over $R$. A nonconstant polynomial is nonzero. For any proposed split use the quoted existence of a content of the first factor and apply [[ring.content.shift]]. Both new factors have exactly the old degrees, so both remain strictly smaller than the degree of $f$.
+
+  *Step 3.* Irreducibility in the field is equivalent to degreewise irreducibility over the base. The first two implications show that absence of a smaller-degree split is the same in both rings. The field image is still nonconstant by injectivity, so [[ring.content.field-degree]] identifies this absence with irreducibility over $K$. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.maps
+  capability: apply
+  reason: Send the entire product to the larger ring.
+- atom: ring.forced.arithmetic
+  capability: apply
+  reason: Keep nonzero leading coefficients under inclusion.
+- atom: ring.content.degreewise
+  capability: read
+  reason: Compare the two inequalities after embedding.
+- atom: ring.content.shift
+  capability: apply
+  reason: Return two factors without changing either degree.
+- atom: ring.content.field-degree
+  capability: apply
+  reason: Replace degreewise irreducibility by ordinary irreducibility in the field.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Embed a base split
+  output: A degreewise factorisation over $R$ remains degreewise over $K$.
+- id: s2
+  title: Descend a field split
+  output: A degreewise factorisation over $K$ yields one over $R$.
+- id: s3
+  title: Exclude splits
+  output: Irreducibility in the field is equivalent to degreewise irreducibility over the base.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The coefficient ring is a unique factorisation domain.
+  used_in:
+  - s2
+- hypothesis: The polynomial is nonconstant.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The extension is the field of fractions.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.fractionIff
+  scope: Explicit ContentData input from the preceding fraction-content results. Equivalence by lifting a smaller
+    split and shifting one back via shift, with fieldIff for the image.
+proves: ring.content.fraction-degree
+annotations:
+  quoted:
+  - 'Existence of a representative from ring.content.class in #464.'

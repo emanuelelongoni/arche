@@ -1,0 +1,70 @@
+id: ring.content.multiply.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Multiplying primitive parts
+gist: Products of primitive parts remain primitive, and the outside scalars account for every representative.
+body: |-
+  *The idea*
+
+  A content records the scalar removed to leave a primitive polynomial. If the primitive parts multiply without introducing another scalar, the two removed scalars give a content of the product. Any change by a unit can be made in just one factor.
+
+  *The argument*
+
+  *Step 1.* If a factor is zero, both sets equal $\{0\}$. Its content set is $\{0\}$. The other set is nonempty by the quoted content-class theorem, so their product contains zero and nothing else.
+
+  *Step 2.* For nonzero $f,g$, any $a\in c(f)$ and $b\in c(g)$ give $ab\in c(fg)$. By the quoted primitive-part theorem write $f=af_0$ and $g=bg_0$ with primitive $f_0,g_0\in R[X]$. The product $f_0g_0$ is primitive by [[ring.content.gauss-ufd]], so
+  $$fg=(ab)(f_0g_0)$$
+  makes $ab$ a content by the converse primitive-part test.
+
+  *Step 3.* Every content of the product has this form. Choose $a,b$ as before. By the quoted content-class theorem, each $d\in c(fg)$ is $abu$ with $u$ a unit in $R$. Thus $d=a(bu)$ with $bu\in c(g)$. This proves both inclusions, and choosing $a=b=1$ gives the primitive conclusion. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.gauss-ufd
+  capability: apply
+  reason: Keep the product of the two extracted base polynomials primitive.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Treat the zero product
+  output: If a factor is zero, both sets equal $\{0\}$.
+- id: s2
+  title: Multiply representatives
+  output: For nonzero $f,g$, any $a\in c(f)$ and $b\in c(g)$ give $ab\in c(fg)$.
+- id: s3
+  title: Absorb a unit
+  output: Every content of the product has this form.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The coefficient ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: Both polynomials have coefficients in the fraction field.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.gauss
+  scope: Explicit ContentData input from the preceding fraction-content results. Both inclusions, zero cases
+    and primitivity via the inherited gauss_ufd certificate and the content-class and extraction inputs.
+proves: ring.content.multiply
+techniques:
+- atom: tech.double-inclusion
+  citation: Multiply representatives and recover every representative by changing one unit.
+  span:
+  - s2
+  - s3
+annotations:
+  quoted:
+  - 'Content classes and extraction are ring.content.class and ring.content.primitive-part from #464.'

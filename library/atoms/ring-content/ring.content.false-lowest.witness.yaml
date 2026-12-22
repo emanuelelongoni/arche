@@ -1,0 +1,60 @@
+id: ring.content.false-lowest.witness
+kind: witness
+cluster: ring-content
+status: draft
+title: A common integer hidden in a denominator
+gist: The fractions $2X/2$ and $X/1$ have no nonconstant common factors within either pair, yet neither corresponding
+  pair is associate.
+body: |-
+  *The idea*
+
+  A constant denominator rules out a nonconstant common divisor automatically. Multiplying both entries by a nonunit constant can still change their associate classes.
+
+  *The argument*
+
+  *Step 1.* Both pairs qualify and the fractions agree. The integers are a principal ideal domain [[ring.chains.integers]], so they have unique factorisation [[ring.content.unique]] by the quoted principal ideal domain theorem. The nonzero denominators $2,1$ are constants, so their divisors have degree zero by [[ring.content.polynomials]]. By [[ring.forced.pairs]],
+  $$\frac{2X}{2}=\frac X1$$
+  since $(2X)\cdot1=2\cdot X$.
+
+  *Step 2.* Neither the numerators nor the denominators are associates. The constant $2$ does not divide $1$ in the integers. Thus $2X$ cannot divide $X$, since the linear coefficient of every multiple of $2X$ is even. Also $2$ cannot divide the constant $1$ in $\mathbb Z[X]$. Both pairs therefore fail mutual divisibility [[ring.factors.associates]]. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.integers
+  capability: apply
+  reason: Supply the principal ideal property of the integers for the base of the counterexample.
+- atom: ring.content.unique
+  capability: read
+  reason: Use the quoted integer example of a unique factorisation domain.
+- atom: ring.content.polynomials
+  capability: apply
+  reason: Bound the degrees of divisors of the two constant denominators.
+- atom: ring.forced.pairs
+  capability: apply
+  reason: Check equality of the two displayed fractions.
+- atom: ring.factors.associates
+  capability: apply
+  reason: Disprove each association by one missing divisibility.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check the weaker condition
+  output: Both pairs qualify and the fractions agree.
+- id: s2
+  title: Test association
+  output: Neither the numerators nor the denominators are associates.
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.weak
+  scope: Unique factorisation of the integers, nonzero denominators, equality by cross product, all common divisors of degree zero and both failed
+    associations over the integers.
+refutes: ring.content.false-lowest
+annotations:
+  quoted:
+  - 'The principal ideal domain theorem ring.factors.pid-unique in #456 gives unique factorisation from ring.chains.integers.'

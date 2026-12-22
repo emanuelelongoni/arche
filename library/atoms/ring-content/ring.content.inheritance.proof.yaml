@@ -1,0 +1,62 @@
+id: ring.content.inheritance.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Combining factorisation with primality
+gist: Existence supplies finite irreducible lists and primality forces any two such lists to match.
+body: |-
+  *The idea*
+
+  A prime on one list must divide a factor on the other. That factor is irreducible, so it can differ only by a unit. Removing the matched pair reduces the problem to shorter lists.
+
+  *The argument*
+
+  *Step 1.* The polynomial domain has irreducible factorisations for its nonzero nonunits. It is a domain by [[ring.content.domain]]. By [[ring.content.irreducibles]] every nonzero polynomial has an irreducible list up to a unit. For a nonunit the list cannot be empty, since the empty product is $1$.
+
+  *Step 2.* The factorisations are essentially unique, so the polynomial ring has unique factorisation. By [[ring.content.prime-polynomial]] each listed factor is prime. Apply the quoted prime matching theorem in the polynomial domain. Any two lists agree up to reordering and unit factors, which together with existence gives [[ring.content.unique]]. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.domain
+  capability: apply
+  reason: Ensure the polynomial ring has cancellation.
+- atom: ring.content.irreducibles
+  capability: apply
+  reason: Obtain lists before invoking uniqueness.
+- atom: ring.content.prime-polynomial
+  capability: apply
+  reason: Make every irreducible on a list prime.
+- atom: ring.content.unique
+  capability: read
+  reason: Combine existence with essential uniqueness.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Get the lists
+  output: The polynomial domain has irreducible factorisations for its nonzero nonunits.
+- id: s2
+  title: Use prime matching
+  output: The factorisations are essentially unique, so the polynomial ring has unique factorisation.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficient ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.inheritance
+  scope: Explicit ContentData input from the preceding fraction-content results. Assemble factorization and
+    allPrime via UniqueFactorizationMonoid.of_exists_prime_factors, without invoking the inherited base polynomial
+    UFD instance.
+proves: ring.content.inheritance
+annotations:
+  quoted:
+  - 'Prime matching is ring.factors.matching from #455.'

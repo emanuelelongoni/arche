@@ -1,0 +1,88 @@
+id: ring.content.prime-polynomial.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Testing a divisor through content or through the field
+gist: Constant divisors are detected by contents. A nonconstant irreducible stays prime over the field and
+  has primitive descent.
+body: |-
+  *The idea*
+
+  A constant can become invertible over the field, so it must be tested before extending coefficients. A nonconstant irreducible has the opposite advantage. It is primitive, so divisibility established over the field returns to the base.
+
+  *The argument*
+
+  *Step 1.* An irreducible constant $r$ is prime in $R[X]$. It is irreducible in $R$ since a split into base nonunits would remain such a split by [[ring.content.units]]. Hence $r$ is prime in $R$ by [[ring.content.ufd]]. Suppose $r\mid fg$. By the quoted constant divisor and membership tests and [[ring.content.multiply]], $r$ divides every $ab$ with $a\in c(f)$ and $b\in c(g)$ in the base. If $r$ divides every $a$, it divides $f$. Otherwise fix one $a$ not divisible by $r$. Primality forces $r\mid b$ for every $b$, so $r\mid g$.
+
+  *Step 2.* A nonconstant irreducible $p$ is primitive and, over the field, divides a factor of any product it divides. Assume $p\mid fg$. By [[ring.content.criterion]] it is primitive and remains irreducible in $K[X]$ for the fraction field $K$. By the quoted Euclidean theorem over a field, $K[X]$ is Euclidean, hence principal by [[ring.euclid.generator]]. The quoted principal ideal domain theorem gives unique factorisation there, so [[ring.content.ufd]] makes $p$ prime there. Mapping the product and divisibility relation by [[ring.content.maps]] now gives $p\mid f$ or $p\mid g$ over $K$.
+
+  *Step 3.* The divisor is prime over the base in both cases. For the selected factor, say $f=ph$ with $h\in K[X]$, primitivity gives $h\in R[X]$ by [[ring.content.descend]]. The same argument applies if the selected factor is $g$. Thus the product condition holds also for nonconstant $p$. In both cases irreducibility already ensures a nonzero nonunit by [[ring.content.criteria]], completing primality. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.units
+  capability: apply
+  reason: Reflect a constant nonunit split to the base.
+- atom: ring.content.ufd
+  capability: apply
+  reason: Use irreducible implies prime in the base and separately over the field polynomial ring.
+- atom: ring.content.multiply
+  capability: apply
+  reason: Test a constant on all products of content representatives.
+- atom: ring.content.criterion
+  capability: apply
+  reason: Obtain both primitivity and irreducibility in the field.
+- atom: ring.content.maps
+  capability: apply
+  reason: Preserve divisibility of the product after embedding.
+- atom: ring.content.descend
+  capability: apply
+  reason: Descend the quotient for the chosen factor.
+- atom: ring.content.criteria
+  capability: apply
+  reason: Retain nonzero and nonunit conditions in the prime conclusion.
+- atom: ring.euclid.generator
+  capability: apply
+  reason: Pass from the Euclidean polynomial ring over the field to a principal ideal domain.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Check a constant irreducible
+  output: An irreducible constant $r$ is prime in $R[X]$.
+- id: s2
+  title: Pass to the fraction field
+  output: A nonconstant irreducible $p$ is primitive and, over the field, divides a factor of any product it divides.
+- id: s3
+  title: Bring back the quotient
+  output: The divisor is prime over the base in both cases.
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The coefficient ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The polynomial is irreducible.
+  used_in:
+  - s1
+  - s2
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.allPrime
+  scope: Explicit ContentData input from the preceding fraction-content results. Constant case via constantPrime,
+    divides and multiplicativity. Positive degree via criterion, primality over the field polynomial ring and
+    descent. No polynomial UFD instance is used for the base conclusion.
+proves: ring.content.prime-polynomial
+annotations:
+  quoted:
+  - 'Constant divisor and membership are ring.content.division and ring.content.membership from #464. The field
+    case uses ring.euclid.polynomials from #457 and ring.factors.pid-unique from #456.'

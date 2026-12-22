@@ -1,0 +1,33 @@
+id: ring.content.shift-example
+kind: statement
+cluster: ring-content
+status: draft
+title: Moving one half across a product
+gist: Transferring the content $1/2$ turns a rational factorisation of $X^2+4X+3$ into the integer prime factors
+  $X+1$ and $X+3$.
+body: |-
+  Over the rational fraction field [[ring.forced.rationals]], set
+  $$g=(X+1)/2,\qquad h=2(X+3).$$
+  For content over $\mathbb Z$ [[ring.content.multiply]], $1/2\in c(g)$, $2\in c(h)$ and $1\in c(gh)$. The shift [[ring.content.shift]] gives
+  $$2g=X+1,\quad h/2=X+3,\quad gh=X^2+4X+3=(X+1)(X+3).$$
+  All four factors have degree $1$ [[ring.content.polynomials]] and the final two factors are prime [[ring.content.criteria]] in $\mathbb Z[X]$.
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.rationals
+  capability: read
+  reason: Allow halves among the original coefficients.
+- atom: ring.content.multiply
+  capability: read
+  reason: Measure both rational factors over the integers.
+- atom: ring.content.shift
+  capability: read
+  reason: Choose the scalar to move from the first to the second factor.
+- atom: ring.content.polynomials
+  capability: read
+  reason: Compare all four linear degrees.
+- atom: ring.content.criteria
+  capability: read
+  reason: Ask for prime factors in the integer polynomial ring.

@@ -1,0 +1,65 @@
+id: ring.content.descend.proof
+kind: proof
+cluster: ring-content
+status: draft
+title: Reading the quotient through content
+gist: Every content of the quotient already occurs as a content of the dividend.
+body: |-
+  *The idea*
+
+  The divisor has $1$ as a content. Multiplication by this representative copies each content of the quotient into the dividend, so no denominator can remain hidden in the quotient.
+
+  *The argument*
+
+  *Step 1.* Every $b\in c(h)$ belongs to $c(f)$. Primitivity of $g$ over the base [[ring.content.gauss-ufd]] gives $1\in c(g)$ by the quoted agreement with base gcds. Multiplicativity [[ring.content.multiply]] now gives
+  $$b=1\cdot b\in c(g)c(h)=c(f).$$
+
+  *Step 2.* The quotient lies in $R[X]$. Since $f\in R[X]$, the quoted content membership criterion gives $c(f)\subseteq R$. Thus $c(h)\subseteq R$, and the reverse implication of the same criterion puts every coefficient of $h$ in $R$. $\blacksquare$
+source:
+  path: library/evidence/gauss-transfer.md
+  original: true
+references: []
+requires:
+- atom: ring.content.gauss-ufd
+  capability: read
+  reason: Interpret primitivity of the divisor through coefficient gcds.
+- atom: ring.content.multiply
+  capability: apply
+  reason: Carry $1$ times any quotient representative into the dividend.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  title: Carry a representative across
+  output: Every $b\in c(h)$ belongs to $c(f)$.
+- id: s2
+  title: Test all the coefficients
+  output: The quotient lies in $R[X]$.
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coefficient ring is a unique factorisation domain.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The base divisor is primitive.
+  used_in:
+  - s1
+- hypothesis: The stated field factorisation holds.
+  used_in:
+  - s1
+- hypothesis: The dividend has base coefficients.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Rings/GaussTransfer.lean
+  declaration: Arche.GaussTransfer.descent
+  scope: Explicit ContentData input from the preceding fraction-content results. Obtain membership of all quotient
+    contents, then lift its coefficients to an actual base polynomial.
+proves: ring.content.descend
+annotations:
+  quoted:
+  - 'The agreement and membership statements are ring.content.agreement and ring.content.membership from #464.'

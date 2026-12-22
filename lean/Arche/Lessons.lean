@@ -415,3 +415,4 @@ import Arche.Lessons.Cosets.QuotientRoutes
 import Arche.Lessons.Actions.CentralCongruence
 import Arche.Lessons.Actions.PClasses
 import Arche.Lessons.Products.ComplementsByDedekind
+import Arche.Lessons.Products.InternalComplementRoutes

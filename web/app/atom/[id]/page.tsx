@@ -4,10 +4,10 @@ import { notFound } from "next/navigation";
 import { AtomBlock, AtomRows, Lean } from "../../../components/Atom";
 import { Html } from "../../../components/Html";
 import { Header } from "../../../components/Mark";
-import { chapterName, entriesOf } from "../../../lib/chapters";
+import { entriesOf } from "../../../lib/chapters";
 import { shownIn } from "../../../lib/developments";
 import { gathered } from "../../../lib/inquiries";
-import { atomBody, inline, isUntitled, labelHtml, plainTitle } from "../../../lib/render";
+import { bodyUnderTitle, atomBody, inline, isUntitled, labelHtml, plainTitle } from "../../../lib/render";
 import { hasAtom, incoming, kindName, loadAtom } from "../../../lib/repo";
 
 type Props = { params: Promise<{ id: string }> };
@@ -50,7 +50,7 @@ function Folded({ title, ids, open }: { title: string; ids: string[]; open?: boo
       {ids.map((id) => {
         const a = loadAtom(id);
         if (!a) return null;
-        const block = <AtomBlock id={id} kind={a.kind} html={atomBody(a.body)} lean={a.lean} />;
+        const block = <AtomBlock id={id} kind={a.kind} html={bodyUnderTitle(id)} lean={a.lean} />;
         return open ? (
           <div key={id}>{block}</div>
         ) : (
@@ -88,7 +88,7 @@ export default async function AtomPage({ params }: Props) {
           <h1 className="t-h1" dangerouslySetInnerHTML={{ __html: labelHtml(id) }} />
           {a.gist && <p className="page__lead" dangerouslySetInnerHTML={{ __html: inline(a.gist) }} />}
           <p className="draft">
-            {a.status === "draft" ? "A draft, not yet accepted by the owner of the library." : `Status: ${a.status}.`} <code>{id}</code>
+            {a.status === "draft" ? "Draft." : `Status: ${a.status}.`} <code>{id}</code>
           </p>
           {parent && hasAtom(parent) && (
             <p className="assumes">
@@ -96,7 +96,7 @@ export default async function AtomPage({ params }: Props) {
             </p>
           )}
         </header>
-        <Html className="atom__body" html={atomBody(a.body)} />
+        <Html className="atom__body" html={bodyUnderTitle(id)} />
         <Lean lean={a.lean} />
         <Folded title={near.proofs.length > 1 ? "Proofs" : "Proof"} ids={near.proofs} />
         <Folded title="Solution" ids={near.solutions} />
@@ -121,12 +121,12 @@ export default async function AtomPage({ params }: Props) {
         )}
         {plans.length > 0 && (
           <section className="links">
-            <h2>Gathered for</h2>
+            <h2>To be used in</h2>
             <ul className="rows">
               {plans.map((d) => (
                 <li key={d.id}>
                   <Link href={`/read/${d.id}#${id}`} prefetch={false} dangerouslySetInnerHTML={{ __html: inline(d.title) }} />
-                  <span className="tag">not written yet</span>
+                  <span className="tag">to come</span>
                 </li>
               ))}
             </ul>
@@ -134,12 +134,12 @@ export default async function AtomPage({ params }: Props) {
         )}
         {places.length > 0 && (
           <section className="links">
-            <h2>By chapter</h2>
+            <h2>By subject</h2>
             <ul className="rows">
               {places.map(({ shelf, chapter, entry }) => (
                 <li key={entry.id}>
                   <Link href={`/library/${shelf.tree}/${chapter.key}#${entry.id}`} prefetch={false}>
-                    {shelf.title}, {chapterName(chapter).toLowerCase()}: {chapter.title}
+                    {shelf.title}: {chapter.title}
                   </Link>
                   <small dangerouslySetInnerHTML={{ __html: inline(entry.about) }} />
                 </li>

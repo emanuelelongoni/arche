@@ -5,7 +5,7 @@ about:
 capability: state
 form: blanks
 question: |-
-  Complete the statement of part 2, without looking back at it.
+  Complete the counting rule from memory.
 blanks:
   text: |-
     Let $f : X \to Y$ be a map of finite sets, and suppose that every non-empty fibre of $f$ has exactly $m$ elements. Then $|X| = m \cdot$ {{1}}. In particular $m$ divides {{2}}.
@@ -19,7 +19,7 @@ explanation: |-
 
   The other options fail for small maps. Let $X$ have two elements. If $f$ is an injection into a set $Y$ of three elements, then $m = 1$ and $|X| = 2$, while $m \cdot |Y| = 3$. If $f$ is a constant map to a set $Y$ of three elements, then $m = 2$ and $|f(X)| = 1$: here $m \cdot |X| = 4$ is not $|X|$, and $m = 2$ divides neither $|Y| = 3$ nor $|f(X)| = 1$.
 
-  For the map $\pi : G \to G/H$ of this development the distinction between $Y$ and the image disappears, because $\pi$ is onto.
+  For the map $\pi : G \to G/H$ the distinction between $Y$ and the image disappears, because $\pi$ is onto.
 lean:
   path: lean/Arche/Developments/LagrangeEqualCosets/Check05.lean
   declaration: Arche.Developments.LagrangeEqualCosets.Check05.certificate

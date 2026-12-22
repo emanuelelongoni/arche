@@ -16,7 +16,7 @@ export default function Home() {
         {trees.map((t, i) => (
           <section key={t.name} className="listing__tree">
             <h2 className="t-h1">{t.title}</h2>
-            <p className="quiet">{data.trees[i].line}. The texts are drafts, not yet accepted by the owner of the library.</p>
+            <p className="quiet">The texts are drafts.</p>
             {data.trees[i].chapters && (
               <p>
                 <Link href={data.trees[i].chapters.href}>{data.trees[i].chapters.label}</Link>
@@ -37,12 +37,12 @@ export default function Home() {
                       const shows = m.gathered?.shows ?? (m.dev ? developments().get(m.dev)!.shows : []);
                       return (
                         <li key={m.handle} data-role={m.role}>
-                          <MemberLink m={m} bare />
+                          <MemberLink m={m} />
                           {shows.length > 0 && (
                             <>
                               {m.role !== "spine" && <span className="tag">{m.role}</span>}
                               <details>
-                                <summary>{shows.length} atoms</summary>
+                                <summary>What it is built from</summary>
                                 <ul>
                                   {shows.map((a) => (
                                     <li key={a}>

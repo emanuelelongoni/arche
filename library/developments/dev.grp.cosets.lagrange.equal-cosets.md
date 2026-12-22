@@ -5,231 +5,277 @@ status: draft
 commission: the entry "lagrange" in docs/vision/level-2-map.md (level-2 unit "uniform fibres", wave 1, the spine)
 checks: dev.grp.cosets.lagrange.equal-cosets/checks/
 proof_structure: dev.grp.cosets.lagrange.equal-cosets/proof-structure.yaml
-purpose: >-
-  Lagrange's theorem read as a statement about one map, g ↦ gH. Its fibres are the cosets, each
-  fibre is H moved by a translation, and so the order of the group is a product. The reader sees
-  which hypothesis pays for which part, what remains for an infinite group, why a transversal is
-  a choice, and how the tower law is the same count made one level up.
 assumes:
   - {atom: grp.foundations.subgroup, capability: apply}
   - {atom: grp.order.equivalence-and-partition, capability: apply}
-  - {atom: grp.cosets.coset, capability: read}
 ---
 
-If $H$ is a subgroup of a finite group $G$, then $|H|$ divides $|G|$. This is Lagrange's theorem, and it is usually the first theorem about groups that surprises. The order of a subgroup of a group of order $12$ must be one of $1, 2, 3, 4, 6$ and $12$. It is never $5$, whatever the group is and however the subgroup arose.
+Take the multiples of three and slide them along the number line. [Slide them by one, by two, by three][^shifts]: after three steps they are back where they began. However far you slide them, only three sets ever appear. Between them they use up every integer, no two of them overlap, and each is a perfect copy of the first.
 
-A statement that one number divides another says that something comes in equal portions. The equation $|G| = m \cdot |H|$ says that $G$ can be laid out in $m$ rows with $|H|$ elements in each. This development is about the rows: what they are, why no two of them overlap, and why they all have the same length. We shall arrange the argument so that each of these three questions is answered separately, because they are not equally deep and they do not use the same hypotheses. We shall also arrange it so that the answer can be used again. The same count returns several times in the developments that follow this one, each time with a different subgroup in the place of $H$, and Lagrange's theorem is the one case where that subgroup is in plain view.
+The integers are a very orderly group, so perhaps this is no surprise. Let us try somewhere less tidy. In $S_3$, take $H = \lbrace e, (1\,2) \rbrace$ and multiply it on the left by each of the six permutations in turn, [composing from right to left][^compose]:
 
-You are assumed to work comfortably with subgroups, with equivalence relations and partitions, and to have read the definition of a coset. We begin by looking at two cases.
+- $e$ and $(1\,2)$ give $\lbrace e, (1\,2) \rbrace$;
+- $(1\,3)$ and $(1\,2\,3)$ give $\lbrace (1\,3), (1\,2\,3) \rbrace$;
+- $(2\,3)$ and $(1\,3\,2)$ give $\lbrace (2\,3), (1\,3\,2) \rbrace$.
 
-::atom grp.cosets.pair-residues-and-s3
+Six multiplications, and again only three sets. Again they use up the whole group, never overlap, and are all of one size. Something general is going on.
 
-The pieces have a name.
+[^shifts]: ![shifts]
+  The multiples of three, moved by $0$, by $1$ and by $2$. Moved by $3$ they would be the first row again.
 
-::atom grp.cosets.coset
+[^compose]: So $(1\,3)(1\,2)$ means: first swap $1$ and $2$, then swap $1$ and $3$. The result is $(1\,2\,3)$.
+
+:::atom grp.cosets.coset | The sets we are looking at
+Let $H$ be a subgroup of a group $G$, and let $g \in G$. The [left coset][^right] of $H$ by $g$ is
+
+$$gH = \lbrace gh : h \in H \rbrace .$$
+
+It contains $g$ itself, because $H$ contains $e$.
+:::
+
+[^right]: Multiplying on the other side gives the *right cosets* $Hg$. All we do here can be done on the right as well, but the two families need not be the same sets: in $S_3$, with this $H$, they are not.
 
 ::check check-01
 
-In each row the number of cosets times the size of a coset is the order of the group. Three things made that happen: the cosets cover the group, two cosets that meet are equal, and every coset has as many elements as $H$. The plan is to stop treating the cosets as a family of subsets, and to study a single map instead.
+What we have noticed is really two things, and it pays to hold them apart:
 
-## 1. One map
+- the cosets cut the group into pieces: nothing is left over, and no two pieces overlap;
+- the pieces all have the same size.
 
-Write $G/H$ for the set of left cosets of $H$ in $G$. Its elements are subsets of $G$. Sending each element $g$ to the coset $gH$ gives a map
+:::pause
+Before going on, guess: which of the two is the harder one? And which of them needs $H$ to be a subgroup, rather than any old subset?
+:::
 
-$$\pi : G \to G/H, \qquad \pi(g) = gH .$$
+## The sizes are the easy half
 
-It is onto, since every left coset is $gH$ for some $g$. We are treating $G/H$ only as a set. Nothing below requires a group operation on it.
+To show that two sets have the same size without counting them, pair their elements off. Between $H$ and $gH$ there is an obvious way to try: send $h$ to $gh$. And whatever multiplying by $g$ does, [multiplying by $g^{-1}$ undoes][^undo]:
 
-The first thing to ask of any map is when two points have the same image.
+$$g^{-1}(gh) = h, \qquad g\,(g^{-1}x) = x .$$
 
-::atom grp.cosets.coset-equality
+:::atom grp.cosets.cosets-same-size | Every coset is a copy of $H$
+The map $h \mapsto gh$ is a bijection from $H$ to $gH$.
+:::
 
-::atom grp.cosets.coset-equality.proof-absorb-into-h
+[^undo]: ![undo]
+  Each element of $H$ is carried to one element of $gH$, and carried back.
 
-The proof leans on one rule from [[grp.cosets.set-product-laws]]: a subgroup absorbs its own elements, $hH = H$ for $h \in H$. We shall want to know exactly what that rule costs, so here it is in full. The inclusion $hH \subseteq H$ holds because $H$ is closed under products. For the other inclusion, an element $x \in H$ is $h \cdot (h^{-1} x)$, and $h^{-1} x$ lies in $H$ because $H$ contains the inverse of $h$ and is closed under products. So the rule uses closure under products and closure under inverses.
+That answers the question in the title, and in one line, so it is worth asking whether we have been given something for nothing. [What did we use?][^habit] That $g$ has an inverse. About $H$ we used nothing at all: the same line shows that all the translates $gS$ of *any* subset $S$ have the same size.
 
-::check check-02
-
-Now read condition (iii) again with the map in mind. Fix $a \in G$. The fibre of $\pi$ over the point $aH$ of $G/H$ is the set of all $b$ with $\pi(b) = \pi(a)$, that is, with $bH = aH$. By the equivalence of (i) and (iii) this is the set of all $b$ with $b \in aH$. So
-
-$$\pi^{-1}(aH) = aH .$$
-
-The symbol $aH$ is doing two jobs in this equation. On the left it is a point of the set $G/H$. On the right it is a subset of $G$. The proposition says that the fibre over the point is the subset. Every left coset of $H$ is a fibre of $\pi$, and every fibre of $\pi$ is a left coset of $H$.
-
-Two of our three facts now come with no further work, because they hold for the fibres of every map. Each element of the domain lies in exactly one fibre, the one over its image ([[grp.order.kernel-of-a-map]]). For $\pi$ this says that every $g \in G$ lies in the coset $gH$, and that two cosets with an element in common are the same coset.
-
-::atom grp.cosets.coset-partitions
-
-The relation "$a$ and $b$ lie in the same fibre of $\pi$", which the proposition writes as $a^{-1} b \in H$, is therefore an equivalence relation, and its classes are the left cosets. This is the correspondence between equivalence relations and partitions that you know, in the form that is most convenient to use: the partition comes from a map.
-
-## 2. Where the subgroup is spent
-
-It may seem that the partition cost nothing. It cost the proposition, and the proposition used that $H$ is a subgroup. To see the price itemised, here is the proof that does not mention $\pi$. It takes the relation $a^{-1} b \in H$ and checks the three properties of an equivalence relation one at a time.
-
-::atom grp.cosets.coset.proof-equivalence-relation
-
-One condition on $H$ pays for each property, as the idea of the proof says. A good way to be sure of this is to remove one condition and predict what breaks.
-
-::check check-03
-
-The library keeps this case as a false claim with its witness.
-
-::atom grp.cosets.false-translates-of-a-submonoid-partition
-
-::atom grp.cosets.false-translates-of-a-submonoid-partition.witness
-
-Here is the companion case, a set that contains inverses and lacks closure under the operation.
-
-::atom grp.cosets.false-translates-of-any-subset-partition
-
-::atom grp.cosets.false-translates-of-any-subset-partition.witness
-
-In both failures the translates $a + S$ still exist and still cover the group. What has been lost is that they are the fibres of a map: no function on $\mathbb{Z}$ has the sets $a + S$ as its fibres when two of them overlap without being equal. That is the service the subgroup conditions perform. They do not make the translates of $H$ exist, and we are about to see that they do not make them equal in size. They make them the fibres of $\pi$.
-
-## 3. Each fibre is $H$, moved
-
-We have the rows and we know that they do not overlap. Now for the question in the title.
-
-::atom grp.cosets.cosets-same-size
-
-::atom grp.cosets.cosets-same-size.proof-translation-is-a-bijection
-
-Look at what this proof used. It used $g^{-1}$, the inverse in $G$ of an element of $G$. It did not use that $H$ is closed under anything. The same two maps, $x \mapsto gx$ and $x \mapsto g^{-1}x$, show that $gS$ has as many elements as $S$ for every subset $S$ of every group. So the equal size of the cosets is the inexpensive part of Lagrange's theorem, although it is the part the theorem is remembered for. Translation by an element of a group is always a bijection. The subgroup conditions were all spent in section 2.
+[^habit]: When a proof ends, look for the hypothesis it never touched. Either the theorem is more general than it looked, or the real work is somewhere else.
 
 ::check check-04
 
-There is one more thing to see in the bijection $\lambda_g : H \to gH$, $\lambda_g(h) = gh$, and it will matter later. It depends on $g$, and unless $H$ is trivial the coset does not determine $g$: every element of a coset is a representative of it. If $g' = g h_0$ is another representative, with $h_0 \in H$, then
+So equal sizes, alone, do not make a tidy cut. In $\mathbb{Z}/4$ the set $S = \lbrace 0, 1, 2 \rbrace$ has four translates, all with three elements, and [they overlap][^overlap].
 
-$$\lambda_{g'}(h) = g h_0 h = \lambda_g(h_0 h) .$$
+[^overlap]: ![overlap]
+  $S$ is the inner band and $1 + S$ the outer one. They share $1$ and $2$, and yet they are different.
 
-So the two labellings of the one coset by the elements of $H$ differ by a translation inside $H$. The representatives of a coset give exactly $|H|$ labellings of this kind, one for each representative $g$, and they are distinct because $\lambda_g(e) = g$. When $H$ is not trivial, nothing in the coset prefers one of them. The exception is the coset $H$ itself, where $e$ offers itself as the representative. Any other coset of a non-trivial $H$ looks like $H$ from the point of view of each of its elements, but it has no element entitled to be called the identity. The library records this as [[grp.actions.eg-cosets-and-transporters-are-torsors]], in the language of group actions, which this development does not assume. We note it and go on.
+Whatever is special about subgroups must be in the other half: that the pieces do not overlap.
 
-## 4. The count
+## When are two cosets the same?
 
-We now have a map $\pi : G \to G/H$ that is onto, and every fibre of it is in bijection with one set, namely $H$. From this point nothing about groups is needed. What remains is a fact about maps of sets.
+The trouble with cosets is that each has many names. In $S_3$ we found that $(1\,3)H$ and $(1\,2\,3)H$ are the same set. If two cosets can be equal without looking equal, we had better learn to tell.
 
-::atom grp.order.uniform-fibres
+Suppose $aH = bH$. Then $b$, which lies in $bH$, lies in $aH$. So $b = ah$ for some $h$ in $H$. Is that enough? If $b = ah$, then
 
-We shall call this *counting by uniform fibres*. Its proof, [[grp.order.uniform-fibres.proof-pair-each-point-with-its-place]], is bookkeeping: a point of $X$ is known once we know which fibre it lies in and which place it has in that fibre. For the moment we want part 2.
+$$bH = a\,(hH),$$
 
-::check check-05
+and everything depends on what $hH$ is. It is $H$ again:
 
-Apply part 2 to $\pi$. Let $G$ be finite. Then $X = G$, the map is $\pi$, its image is all of $G/H$ because $\pi$ is onto, and every fibre has $m = |H|$ elements by section 3. So
+- products of elements of $H$ stay in $H$, so $hH$ is contained in $H$;
+- each $k \in H$ is $h\,(h^{-1}k)$, and $h^{-1}k$ is in $H$ because $H$ contains inverses, so nothing of $H$ is missed.
 
-$$|G| = |H| \cdot |G/H| .$$
+So $bH = aH$, and the condition is enough.
 
-::atom grp.cosets.lagrange
+:::atom grp.cosets.coset-equality | The criterion for equal cosets
+For $a, b \in G$,
 
-The congruence modulo $H$ in the statement is the relation "same fibre of $\pi$" of section 1.
+$$aH = bH \quad\text{exactly when}\quad b \in aH .$$
 
-::atom grp.cosets.lagrange.proof-cosets-equal-size
+In other words, a coset can be named by any one of its elements, and by nothing else. To test it, compute one product: $b \in aH$ says that $a^{-1}b \in H$.
+:::
 
-The sum over distinct left cosets is the same count. Each coset is one fibre of $\pi$, so the counting principle adds $m$ terms of size $|H|$. For the right cosets one uses the map $g \mapsto Hg$ in the same way, or passes from left to right cosets by inversion ([[grp.cosets.left-right-bijection]]).
+Until now all we had asked of $H$ was that it contain $e$. Here, for the first time, it had to be closed under products and inverses.
+
+::check check-02
+
+## Two ways to see the cut
+
+The cut now follows at once. An element $x$ lies in the coset $xH$, and if it also lies in $aH$, then $aH = xH$ by the criterion. So $x$ lies in exactly one coset.
+
+That is a proof, and a short one. But it does not say where one would get the idea, or what else the idea is good for. There are two natural places to get it from.
+
+### From a map
+
+Send each element to its coset:
+
+$$\pi : G \to G/H, \qquad \pi(g) = gH,$$
+
+where $G/H$ is the set of all left cosets. Now forget groups for a moment. *Any* map cuts the set it starts from into pieces, by [collecting the points that go to the same place][^fibres]. Every point goes somewhere, so none is left out; no point goes to two places, so none is in two pieces. The pieces are called the *fibres* of the map: one for each value that it takes.
+
+[^fibres]: ![fibres]
+  Three fibres of $\pi$, each above the point it is sent to.
+
+So the cutting comes for free, and what remains is to recognise the pieces. The fibre over $aH$ consists of the $g$ with $gH = aH$. By the criterion, those are the elements of $aH$.
+
+### From a relation
+
+Or say that $a \sim b$ when $aH = bH$. This is reflexive, symmetric and transitive for a reason that takes no work at all: equality is. And the classes of an equivalence relation always cut a set into pieces. So the cosets cut $G$ into pieces.
+
+:::pause
+Is that too quick? Look for the place where it uses that $H$ is a subgroup. Then try the same argument on $S = \lbrace 0, 1, 2 \rbrace$ in $\mathbb{Z}/4$, whose translates overlap.
++++
+There is no such place. Say that $a \sim b$ when $a + S = b + S$, and every sentence still holds, except the last, which is false. So the argument has a hole.
+
+The relation is fine, and so are its classes. What nobody has said is that *the classes are the cosets*. The class of $a$ consists of the $b$ with $bH = aH$; that this set is $aH$ is the criterion again. For $S$ it fails: the four translates are all different, so each class is a single point.
+:::
+
+The short proof is a good one once it says what its classes are. And then the two proofs meet: the fibre over $aH$ and the class of $a$ are both the set of $g$ with $gH = aH$, and both need the criterion to become $aH$. Even the free part is the same.
+
+:::atom grp.order.equivalence-and-partition | Relations and partitions are the same thing
+To give an equivalence relation on a set $X$ is to give a partition of $X$. From a relation, take the classes. From a partition, call two points related when they lie in the same piece.
+:::
+
+A map out of $X$ gives both at once: the pieces are its fibres, and two points are related when they [have the same value][^kernel].
+
+[^kernel]: Every partition comes from a map in this way: send each point to the piece it lies in. (Other maps may give the same partition: only which values agree matters, not what they are.) See [[grp.order.kernel-of-a-map]].
+
+::proofs two-proofs
+
+So we have one reason, [told twice][^told]. We are about to count, and for counting the map is the better telling.
+
+[^told]: When two proofs look alike, try to translate one into the other, line by line. Where it can be done, you learn what the proof is really about.
+
+### The relation you will usually meet
+
+Most often the relation is given as: $a \sim b$ when $a^{-1}b \in H$. Now the class of $a$ is visibly $aH$, so there is no hole to fall into. But the three properties are no longer free:
+
+- $a \sim a$ says that $e \in H$;
+- from $a \sim b$ to $b \sim a$ we pass to the inverse, $(a^{-1}b)^{-1} = b^{-1}a$;
+- from $a \sim b$ and $b \sim c$ to $a \sim c$ we take a product, $(a^{-1}b)(b^{-1}c) = a^{-1}c$.
+
+[The work has not gone away; it has moved][^moved]. Each property of the relation now uses one condition for a subgroup, so we can say what breaks when a condition is dropped.
+
+[^moved]: With $aH = bH$, the properties are free and the classes cost something. With $a^{-1}b \in H$, the classes are free and the properties cost something.
+
+::check check-03
+
+The translates of $\lbrace 0, 1, 2, \dots \rbrace$ are [nested, each strictly inside the one before][^nested]. Cosets of a subgroup can never do that.
+
+[^nested]: ![nested]
+  The translates by $0$, $1$ and $2$ of the non-negative integers.
+
+## Counting
+
+Put the two halves together. The map $\pi$ cuts $G$ into fibres, and each fibre has as many elements as $H$.
+
+:::atom grp.order.uniform-fibres | Counting by uniform fibres
+Let $f : X \to Y$ be a map from a finite set, and suppose that every fibre that is not empty has $m$ elements. Then
+
+$$|X| = m \cdot |f(X)| .$$
+:::
+
+For $\pi$ the fibres have $|H|$ elements, and every coset is a value of $\pi$. So we multiply $|H|$ by the number of cosets, which is called the *index* of $H$ in $G$ and written $[G:H]$.
+
+:::atom grp.cosets.lagrange | Lagrange’s theorem
+Let $H$ be a subgroup of a finite group $G$. Then
+
+$$|G| = [G:H] \cdot |H| .$$
+
+In particular, the order of $H$ divides the order of $G$.
+:::
 
 ::check check-06
 
-It is worth setting down what each hypothesis bought.
+This is a strong restriction from very little. A group of order $12$ has no subgroup of order $5$, whatever the group is.
 
-- That $G$ is a group gave the bijection of $H$ with each of its translates (section 3).
-- That $H$ is a subgroup made the translates the fibres of a map, so that they partition $G$ (sections 1 and 2).
-- That $G$ is finite was used once, at the very end, to turn a bijection into an equation between whole numbers.
+[It is tempting to read it backwards](/atom/grp.cosets.false-converse-of-lagrange): $6$ divides $12$, so surely a group of order $12$ has a subgroup of order $6$. Not so.
 
-The last step is a move in its own right, and it is the one that the developments after this one repeat.
+:::atom grp.permutations.a4-no-subgroup-of-order-6 | A divisor without a subgroup
+The group $A_4$, of the even permutations of four things, has order $12$ and no subgroup of order $6$.
+:::
 
-::atom tech.count-by-fibres
+The criterion for equal cosets is enough to see it. Suppose there were such a subgroup, $H$. It would have only two cosets. Let $c$ be any $3$-cycle, and look at $H$, $cH$ and $c^2H$: three names for two cosets, so two of them agree. Compare them by $a^{-1}b \in H$:
 
-In each of the instances listed there, the work lies in recognising the fibres. For Lagrange's theorem that work was light, because the fibre over $H$ is $H$.
+- if $H = cH$, then $c \in H$;
+- if $cH = c^2H$, then $c^{-1}c^2 = c \in H$;
+- if $H = c^2H$, then $c^2 \in H$, and so is $(c^2)^2 = c^4 = c$.
 
-### What the theorem does not say
+So $H$ contains every $3$-cycle. But there are eight of them, and $H$ has room for six elements.
 
-Lagrange's theorem starts from a subgroup and constrains its order. It is tempting to read it backwards.
+Lagrange’s theorem starts from a subgroup and counts. Nothing in it builds a subgroup from a number.
 
-::atom grp.cosets.false-converse-of-lagrange
+::check check-05
 
-::atom grp.cosets.false-converse-of-lagrange.witness
+## When the group is infinite
 
-Notice the method of the witness. It never lists a subgroup. It uses the count to learn that a subgroup of order $6$ would have two cosets, and the criterion for equal cosets to show that three particular cosets would be distinct. The two tools of this development are used as constraints.
+The cosets of $3\mathbb{Z}$ in $\mathbb{Z}$ are three infinite sets, and there is nothing to multiply. But we never needed to count in order to cut, or to pair $H$ with $gH$. What do those two facts say before anyone counts?
 
-## 5. Without finiteness: one choice in each fibre
+They say that an element can be found by two pieces of information: which coset it is in, and where in that coset. To say *where*, choose one element $t$ in each coset, to measure from. A set $T$ of such choices, one from each left coset, is called a [left transversal][^choice].
 
-Suppose now that $G$ is infinite. Sections 1 to 3 never mentioned finiteness. The map $\pi$, its fibres, and the bijection of each fibre with $H$ are all still there. Of the counting principle only part 2 is lost. Part 1 remains: once a bijection $\beta_C : C \to H$ has been chosen for each coset $C$, the map
+[^choice]: Nothing singles out one $T$. For $3\mathbb{Z}$ one can take $\lbrace 0, 1, 2 \rbrace$, or just as well $\lbrace 0, 1, -1 \rbrace$. With infinitely many cosets and no rule for choosing, that some $T$ exists is an instance of the axiom of choice.
 
-$$G \to G/H \times H, \qquad g \mapsto \bigl(gH,\ \beta_{gH}(g)\bigr)$$
+:::atom grp.cosets.transversal-unique-factorisation | Coordinates on a group
+Let $T$ contain exactly one element of each left coset of $H$. Then every $g \in G$ can be written as
 
-is a bijection.
+$$g = th, \qquad t \in T,\ h \in H,$$
 
-Section 3 tells us how such a $\beta_C$ can be chosen. Pick a representative $t$ of $C$ and take the inverse of $\lambda_t$, that is, $\beta_C(x) = t^{-1} x$. So the choice that is needed is one element in each coset, and such a choice has a name.
+in one way only. So $G$ is in bijection with $T \times H$.
+:::
 
-::atom grp.cosets.transversal
+There is one way only because $g$ leaves no choice: $t$ has to be the element of $T$ in the coset $gH$, and then $h$ has to be $t^{-1}g$.
 
-::atom grp.cosets.transversal-unique-factorisation
+With $T = \lbrace 0, 1, 2 \rbrace$ and $H = 3\mathbb{Z}$ this is [division with remainder][^division]. For a finite group, counting both sides gives Lagrange’s theorem.
 
-::atom grp.cosets.transversal.proof-one-representative-per-coset
-
-With a transversal $T$ in hand, $t \mapsto tH$ identifies $T$ with $G/H$, and the bijection of part 1 becomes $g \mapsto (t, h)$, where $g = th$. So $G$ is in bijection with $T \times H$. Seen from the map, a transversal is the image of a function $s : G/H \to G$ with $\pi \circ s$ equal to the identity of $G/H$: a function that picks one point in every fibre. Such a function is called a *section* of $\pi$. Unless $H$ is trivial there are many sections, and the bijection $G \to T \times H$ changes with the one chosen.
+[^division]: ![division]
+  Each integer has a column, its remainder, and a row, a multiple of three: $7 = 1 + 6$.
 
 ::check check-07
 
-The pictures in the next example are worth keeping in mind. In the first of them the cosets are parallel lines, and a line that crosses them all is one example of a transversal.
-
-::atom grp.cosets.eg-geometric-cosets
-
-The size of $G/H$ has a name of its own, and it makes sense whether or not anything is finite.
-
-::atom grp.cosets.index
-
-With this word, what survives for an infinite group is the bijection of $G$ with $G/H \times H$, or in terms of cardinals $|G| = [G:H] \cdot |H|$. What does not survive is the division. For a finite group the two numbers $|G|$ and $|H|$ determine the third. For an infinite group they do not, and the next false claim is the simplest symptom.
-
-::atom grp.cosets.false-proper-subgroup-is-smaller
-
-::atom grp.cosets.false-proper-subgroup-is-smaller.witness
+For a finite group we may also divide, and find $[G:H] = |G| / |H|$. Can the sizes of $G$ and $H$ still tell us the index when both are infinite?
 
 ::check check-08
 
-## 6. The same count, one level up
+They cannot. The subgroups $2\mathbb{Z}$ and $3\mathbb{Z}$ have the same size, and so has $\mathbb{Z}$ itself, but one has index $2$ and the other index $3$.
 
-Let $K \le H \le G$. There are now two coset maps out of $G$, one for $K$ and one for $H$. Since $K \subseteq H$, each coset of $K$ lies inside a single coset of $H$: $gK \subseteq gH$. So there is a map between the two sets of cosets,
+## Cutting the pieces again
 
-$$\rho : G/K \to G/H, \qquad \rho(gK) = gH .$$
+Suppose there is a smaller subgroup inside $H$, say $K \le H \le G$. The cosets of $H$ cut $G$ into pieces, and the cosets of $K$ cut it more finely. How are the two cuts related?
 
-It is well defined: if $gK = g'K$ then $g^{-1} g' \in K \subseteq H$, so $gH = g'H$, by the criterion for equal cosets used twice. It is onto.
+Inside $H$, the cosets of $K$ make $[H:K]$ pieces. Any other coset $gH$ is a copy of $H$, and multiplying by $g$ carries the cut along with it: the piece $hK$ of $H$ goes to the piece $ghK$ of $gH$. So [each large piece is cut into the same number of small ones][^tower].
 
-What are its fibres? The fibre over the point $H$ consists of the cosets $hK$ with $hH = H$, that is, with $h \in H$. It is the set $H/K$ of left cosets of $K$ in $H$. The fibre over a point $gH$ is the set of cosets of $K$ that lie inside $gH$, and these are the cosets $ghK$ with $h \in H$. Translation by $g$,
+[^tower]: ![tower]
+  Three cosets of $H$, each cut into two cosets of $K$: six in all.
 
-$$H/K \to \rho^{-1}(gH), \qquad hK \mapsto ghK,$$
+:::atom grp.cosets.index-multiplicative | The tower law
+If $K \le H \le G$, then
 
-is a bijection, with translation by $g^{-1}$ as its inverse. This is section 3 again, applied to cosets in place of elements.
+$$[G:K] = [G:H]\,[H:K] .$$
 
-So $\rho$ is a map onto $G/H$ whose fibres are all in bijection with one set, $H/K$. The bijection we found for the fibre over $gH$ used the representative $g$. Once a representative has been chosen in every coset of $H$, all at once, part 1 of counting by uniform fibres gives a bijection of $G/K$ with $G/H \times H/K$.
+The group need not be finite. If an index is infinite, the product is the size of a set of pairs.
+:::
 
-::atom grp.cosets.index-multiplicative
-
-::atom grp.cosets.index-multiplicative.proof-refine-the-partition
-
-Compare this proof with part 1 of the counting principle. The principle asks for a bijection $\beta_C$ of each fibre with $H/K$. The proof supplies them all by choosing one element $\sigma(C)$ in each coset $C$ of $H$, which is a transversal, and letting $\beta_C$ be translation by $\sigma(C)^{-1}$. Its map $\Phi$ is the inverse of the bijection the principle produces, and its three verifications are the steps of the principle's proof carried out by hand. Choosing $\sigma$ supplies the family $\beta_C$ used in this application of the principle, which is why the axiom of choice is mentioned at that point of the proof and nowhere else.
-
-Now take $K = \lbrace e \rbrace$. The cosets of $K$ are the one-element sets $\lbrace g \rbrace$. Identifying $\lbrace g \rbrace$ with $g$, the set $G/K$ is $G$, the map $\rho$ is $\pi$, and the tower law reads $|G| = [G:H] \cdot |H|$. That is Lagrange's theorem with the assumption of finiteness removed, and it is statement 3 of the tower law. The theorem of section 4 was the first rung of a ladder.
+With $K = \lbrace e \rbrace$ this gives back $|G| = [G:H] \cdot |H|$.
 
 ::check check-09
 
-## Looking back
+## What to take with you
 
-The question was why the cosets of a subgroup have one size. The answer has two parts of unequal weight. Each coset is $H$ moved by a translation, and translation is a bijection in any group. That is the equality of sizes, and it asks nothing of $H$. The subgroup conditions do something else: they make the translates of $H$ into the fibres of the map $g \mapsto gH$, so that the translates partition $G$. Counting by uniform fibres then gives $|G| = [G:H] \cdot |H|$, as a bijection that depends on a choice in every fibre, and as an equation between whole numbers when $G$ is finite. The tower law is the same count for the map $gK \mapsto gH$.
+- A coset can be named by any of its elements, and by nothing else. This is what a subgroup has and other subsets lack, and it is why cosets do not overlap.
+- That the pieces have the same size is a separate fact, and an easier one: multiplication can be undone.
+- To show that some sets cut a larger one into pieces, look for a map of which they are the fibres. The cutting is then free, and what is left is to recognise the fibres.
+- When a proof seems too short, try it on a case where the conclusion is false. The step that breaks is the step that matters.
 
-In this development the fibres were the cosets of the subgroup we were given, and the fibre over the point $H$ was $H$ itself. In the developments that follow, the fibres have to be found. For the map $g \mapsto g \cdot x$ of a group action they are the cosets of the stabiliser of $x$, and the relation between that count and this one is the subject of [[grp.actions.lagrange-and-orbit-stabiliser-which-proves-which]]. For the multiplication map $H \times K \to HK$ the fibres are in bijection with the intersection $H \cap K$, although they are not in general cosets of a subgroup of $H \times K$. In each case the last step is the count of section 4.
+## Problems
 
-## Work
-
-The problems are in increasing order of demand. The first asks for the criterion for equal cosets and for care about sides. The second asks you to assemble the proof of section 4 from its lines. The third supplies a step of section 6 and the fourth uses the tower law as a tool. The fifth is about transversals in the smallest interesting case. The last is harder, and its method is not announced.
+Some of these are about right cosets, $Hg = \lbrace hg : h \in H \rbrace$. For them the criterion reads: $Ha = Hb$ exactly when $ab^{-1} \in H$. A *right transversal* has one element in each right coset. The last problem is harder than the others.
 
 ::problem x.grp.cosets.cosets.03
 
-::problem x.grp.cosets.lagrange.05
-
-::problem x.grp.cosets.index.14
+::problem x.grp.cosets.cosets.07
 
 ::problem x.grp.cosets.index.02
 
-::problem x.grp.cosets.cosets.07
+::problem x.grp.cosets.index.14
 
 ::problem x.grp.cosets.cosets.19

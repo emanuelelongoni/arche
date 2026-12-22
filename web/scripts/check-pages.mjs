@@ -52,10 +52,10 @@ function early(html) {
 
 const wrong = {
   "KaTeX error": /katex-error/,
-  "directive not resolved": /(?:>|\n)::(?:atom|problem|check)\b/,
-  "something missing": /is not in the library at present|has a form the reader does not know/,
+  "directive not resolved": /(?:>|\n):::?(?:atom|problem|check)\b/,
+  "something missing": /is not in the library at present|Missing (?:note|figure):|has a form the reader does not know/,
   "raw [[": /\[\[[a-z]+\.[a-z]/,
-  "placeholder left": /@@M\d+@@|\{\{\d+\}\}/,
+  "placeholder left": /@@[MN]\d+@@|\]\[\^|\{\{\d+\}\}/,
   undefined: />undefined<|\bNaN\b/,
 };
 const queue = ["/", ...inquiries, ...devs, ...gathered, ...shelved.map((t) => `/library/${t.name}`), ...chapters.keys(), ...atoms];
@@ -80,7 +80,7 @@ await Promise.all(
         const { ids, wrongly } = early(seen);
         shown += ids.length;
         if (!ids.length) bad.push(`${url}: shows no atom`);
-        if (!/is not written yet/.test(seen)) bad.push(`${url}: does not say that it is not written`);
+        if (!/is still to be written/.test(seen)) bad.push(`${url}: does not say that it is not written`);
         for (const w of wrongly) bad.push(`${url}: ${w}`);
       }
       for (const e of chapters.get(url) ?? []) {

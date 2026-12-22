@@ -62,7 +62,7 @@ What an atom hangs on is what it proves, refutes or solves; failing that, a reco
 
 A small key names them when level 0 is reached.
 
-**States.** *Written*: a frond. *Gathered* (in a map and not written, but the atoms it will be built from are in the library): a frond with its real leaves, in the pale green of young foliage, on a dashed midrib as thin as a hair, with the word "gathered" by its question. It unfolds like the others; the stem stays dashed and the edge of its sheet too, and the leaves take the shapes and colours of their kinds, since the atoms are as real as any. *Planned* (in a map, not written): a bud, a closed outline on its stalk with its handle in italic and nothing to open. *Hovered*: the leaf or frond darkens and its branches come forward, others recede a little. *In focus* (keyboard): the same, with a hairline ring in `--canopy`. Optional edges of the maps are dotted.
+**States.** *Written*: a frond. *Gathered* (in a map and not written, but the atoms it will be built from are in the library): a frond with its real leaves, in the pale green of young foliage, on a dashed midrib as thin as a hair, with the words "to come" by its question. It unfolds like the others; the stem stays dashed and the edge of its sheet too, and the leaves take the shapes and colours of their kinds, since the atoms are as real as any. *Planned* (in a map, not written): a bud, a closed outline on its stalk with its handle in italic and nothing to open. *Hovered*: the leaf or frond darkens and its branches come forward, others recede a little. *In focus* (keyboard): the same, with a hairline ring in `--canopy`. Optional edges of the maps are dotted.
 
 **Moving about.** Wheel or pinch zooms to the pointer; dragging pans with a little inertia; a click on a canopy or frond flies to it; a click on a leaf opens its page. The header says where one is, and holds the one button that opens the development or inquiry in view. Escape and the small control at the top step out one level, at the end to the garden. Among the trees the arrow keys also reach the roots, which lie below them. Tab enters the plant; arrow keys go to the nearest neighbour in that direction; Enter goes in, then opens. The view is in the URL (`?in=…&x=…&y=…&z=…`, `?in=<tree>`, or `?at=<development>`), so Back returns to the same place.
 
@@ -73,22 +73,48 @@ A small key names them when level 0 is reached.
 ## Reading
 
 - Newsreader at 19 px on 1.62, measure 34 rem, which is about 68 characters; 18 px on a phone. Headings italic, `--ink`. KaTeX at 1.04 em, set on the server. A wide display scrolls inside its own line and never widens the page; on a wide window it may first use some of the right margin.
-- **Atoms** are set apart as a book sets a theorem: a hairline rule at the left in `--moss`, the kind in small capitals, the title in italic, then the body at the same size as the prose. False claims take the `--miss` rule. No boxes and no shadows round mathematics.
-- **Checks** are the one place where the page asks something, so they are the one place with a pane: `--air-2`, hairline, `--r-lg`. The verdict is a chip, `.chip-ok` or `.chip-miss`, with the explanation under it.
+- **Atoms** are set apart as a book sets a theorem: a hairline rule at the left in `--moss`, the kind in small capitals, the title in italic, then the body at the same size as the prose. False claims take the `--miss` rule. No boxes and no shadows round mathematics. An opening in bold that only repeats the title is left out, and conditions that run along one line are set one under the other.
+- **Exercises** are the one place where the page asks for an answer, so they are the one place with a pane: `--air-2`, hairline, `--r-lg`. The verdict is a chip, `.chip-ok` or `.chip-miss`, with the explanation under it.
 - Solutions are folded.
-- A quiet line under each title says that the text is a draft and not yet accepted. Lean is mentioned only where the data holds a link, always with its scope.
 - The way back to the plant is always at the top left, next to the mark, and lands on the node one came from.
-- The foot of a development says what comes next on the spine and which tangents leave from here.
+- The foot of a lesson says where to go next and which side paths leave from here.
+
+## A lesson
+
+*A prototype, first tried on `dev.grp.cosets.lagrange.equal-cosets`.* A development is called a lesson on its page. The rule behind all of it: the eye never has to leave the sentence it is on, and what helps stands beside that sentence.
+
+**The page begins with the mathematics.** Title, then the first sentence. No purpose, no list of what is assumed, no status, no counts. That the lesson is a draft, and which answers have a Lean certificate, stands at the foot.
+
+**The way through** (`Way.tsx`). A stem stands at the far left, one bud for each part. Buds behind the reader are filled, and where the reader is the bud has opened into a leaf. The words show while the page is at its top, and after that when the pointer or the focus is on the column; between 1000 and 1340 px they lie over the edge of the text on their own ground. Below 1000 px a button, "Contents", opens the same list.
+
+**Notes in the margin.** From 1000 px on, the text has a margin of 228 to 256 px on its right. A note belongs to a phrase, and the phrase is its mark, underlined with dots; there is no raised number, which beside a formula would read as an exponent. Pointing at either one brings out both. The note starts on the line of its phrase and gives way downward to the note before it. Below 1000 px the phrase carries a small plus, and a touch unfolds the note under it. It works without scripts.
+
+What a note is for: a picture of what the sentence says; a habit of mind worth naming; a small proof or a warning that would break the thought if it stood in the text. The text must read whole without its notes.
+
+**Figures in the margin** are SVG files in the lesson's `figures/`, 256 units wide, drawn with classes from `lesson.css` and no colours of their own: `a`, `b`, `c` for three things to tell apart (solid canopy, solid moss, hollow, so that they differ without colour), `wash` for a region, `l` for a line, `h` for a hairline, `i` for a letter that stands for something. A region is a leaf, a set of points is dots, a map runs downward.
+
+**A pause** asks the reader to stop and think, in italic behind an empty bud. What there is to say about it is folded. At most three in a lesson, and only where a guess is worth making.
+
+**An atom beside the text** (`Sheet.tsx`). Any link to an atom opens it in a sheet from the right, over the lesson, with its proofs and examples; the lesson stays where it was. Links inside the sheet stay in the sheet, with a way back. The links are ordinary ones: a new tab, a middle click and a page without scripts reach the atom's own page.
+
+**The map of proofs** (`lib/proofmap.ts`). Where a statement has more than one proof, a picture shows how they hang together. It is read as it grows. Under the ground is what the proofs have in common that is not about this subject, such as "a map, a partition and a relation are one thing"; each proof is a stem that rises from it; they meet again in the statements they share; the conclusion is at the top. It is one body, grown and not drawn: rooms and struts are melted together with fillets, so it has the look of a printed bracket or a bone, thick where much depends on it and open where nothing does, with the printer's layer lines along its edge. Rules:
+
+- a strut is a true dependence, and a heavier one matters more;
+- a shared statement is one room, never two copies;
+- the same words stand in two rooms only to show that two steps are the same;
+- there are two shapes, wide and narrow, from one description, and no label is shrunk to fit.
+
+The description is a YAML file of rooms and struts; the body is computed when the site is built, so the next one costs a dozen lines.
 
 ## Gathered developments
 
-The page has the question, the purpose from the map, and a sentence saying that the development is not written and that these are the atoms it will be built from. Then the atoms in full, set as in a development, each after everything on the page that it needs, a proof as soon after its statement as that allows. The prose that would lead from one to the next is what is missing, and nothing is put in its place. The page has the address the development will have, so links to it stay good when it is written.
+The page has the question, then the atoms the lesson will be built from, in full, set as in a development, each after everything on the page that it needs, a proof as soon after its statement as that allows. The prose that would lead from one to the next is what is missing, and nothing is put in its place. The page has the address the development will have, so links to it stay good when it is written.
 
-What is gathered is read from section 5 of the map: the atoms under "Held", the units under "Promised" through the index of the source, and those under "Missing" that have been written since; with their proofs, witnesses and solutions. The page also says how many the map asks for that do not exist. Nothing of this is copied, so a new atom appears after the next build.
+What is gathered is read from section 5 of the map: the atoms under "Held", the units under "Promised" through the index of the source, and those under "Missing" that have been written since; with their proofs, witnesses and solutions. Nothing of this is copied, so a new atom appears after the next build.
 
-## Chapters
+## By subject
 
-The ring theory atoms that no development uses are most of them, and a plant with two thousand leaves on no branch would say nothing. They are given as a book is: ten chapters, each a page with its entries in order, each entry our description of it and links to our atoms. Exercises are marked, and an entry that a development uses links to it. One line says whose order it is. Nothing of the book's wording is on the pages; the descriptions are those of `library/index/R`. The chapters are reached from the foot of the ring tree, the header beside it, and the list.
+The ring theory atoms that no development uses are most of them, and a plant with two thousand leaves on no branch would say nothing. They are given under ten subjects, each a page with its entries in order, each entry our description of it and links to our atoms. Exercises are marked, and an entry that a development uses links to it. The pages name no book and give no counts. They are reached from the foot of the ring tree, the header beside it, and the list.
 
 ## Tokens
 

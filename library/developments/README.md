@@ -25,13 +25,42 @@ python3 tools/render_development.py library/developments/<id>.md
 
 This writes `<id>.html` beside the source. The page loads its typesetting from a CDN, so it needs a network connection; with `--assets DIR` (holding marked 12.0.2 and KaTeX 0.16.11 files, see the tool's docstring) it inlines them and works offline. The HTML is a build product and is not committed.
 
+## The new form (prototype)
+
+The owner asked on 22 December 2026 for a new way of writing these, to be refined on prototypes. The first is `dev.grp.cosets.lagrange.equal-cosets`; the others keep the old form until the owner says otherwise. How it looks is in [web/DESIGN.md](../../web/DESIGN.md), "A lesson"; read it in the web app, since `tools/render_development.py` does not know these forms.
+
+| In the source | On the page |
+|---|---|
+| `:::atom <id> \| <title>` … `:::` | The atom **in the lesson's own words**. Its kind is a link that opens the atom itself. |
+| `[a phrase][^name]`, and `[^name]: …` below | A note in the margin beside the phrase. A line `![figure]` in it shows `<id>/figures/figure.svg`. |
+| `:::pause` question `+++` answer `:::` | A question to stop at, with the answer folded. The answer may be left out. |
+| `::proofs <name>` | The map of proofs described in `<id>/figures/<name>.yaml` |
+
+**What an adapted atom may do.** Leave out, reorder, rename, and choose the case the lesson needs. It may not say more than its atom proves; if it has to, the library is missing an atom, so ask for it.
+
+**How a lesson goes.** It follows someone thinking, not a theorem being filed.
+
+- Begin with something one can see, and let the question come from it. A definition arrives when it is wanted.
+- At each fork say what the choices are and why this one is taken. Where a wrong turn teaches something, take it, and say what it taught.
+- When a proof ends, ask what it used and what it did not. When one seems too short, try it where the conclusion is false.
+- Say each thing once. What a reader must remember, they meet again in words, not by number: "a coset can be named by any of its elements", never "condition (iii)".
+- Speak of the mathematics. The page never mentions the library, its atoms, the lesson itself, a book or a chapter.
+- End with what to take away, as habits and not as a summary.
+- Aim at half the length of the old form.
+
+**Check the reading, not only the mathematics.**
+
+1. `python3 tools/lint_lessons.py <id>` finds references to things that are far off or not on the page, talk about the library, books, repeated sentences, and lists that run along a line.
+2. Give the page to a fresh reader, an agent that has not seen the source, as screenshots of one screen each, to be read in order and never turned back. It reports what it no longer had in mind, what it read twice, and what stuck.
+3. Look at it at 1440, 1100 and 390 px. Nothing scrolls sideways.
+
 ## Writing a development
 
 These rules differ from the ones for atoms in `AGENTS.md`, and win for this work.
 
 - **Branch and pull request.** Branch from the inquiry's integration branch named in your ticket (for the first inquiry, `origin/claude/inquiry-uniform-fibres`), and open the draft pull request against that branch, not `main`.
 - **Who writes what.** Opus 5.6 writes the development. The check certificates are simple and are written by Sonnet 5.6 subagents in the writer's session, briefed with [docs/agents/lean-check-brief.md](../../docs/agents/lean-check-brief.md); the writer reads each Lean statement against its check and builds the files. Lean beyond a check goes to Codex. GPT-6.3 Astra reviews the mathematics on the pull request, and the writer answers each item there.
-- **Voice.** A good textbook for a mathematically serious adult: patient, exact, motivated. There is a current question and a memory of what came before, and a definition is withheld until it is wanted. The prose is yours; atoms are shown as they stand.
+- **Voice.** A good textbook for a mathematically serious adult: patient, exact, motivated. There is a current question and a memory of what came before, and a definition is withheld until it is wanted. The prose is yours; in the old form atoms are shown as they stand, and in the new form they are told in the lesson's words.
 - **Say no more than the atoms prove.** Every error the first reviews found was in the writer's own prose or a check's explanation: "need not" turned into "does not", a claim about later developments, a qualification dropped. Each sentence of yours that asserts mathematics is either an atom's statement or is argued where it stands.
 - **Checks.** Five to ten, where the mathematics calls for one, each with `about`, a capability from the seven, a `form`, an answer key and an explanation. The question has a determinate answer and the key accepts every correct one. Each has a Lean certificate: the keyed answer is right and each other option is wrong.
 - **Atoms are not yours to edit.** Where an atom needs changing or is missing, open one issue, "Atom requests from <development id>", and work around the gap in prose. Requests are triaged before anything is written ([an example](../../docs/commissions/uniform-fibres-atoms-round-2.md)).

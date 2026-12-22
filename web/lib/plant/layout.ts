@@ -40,8 +40,6 @@ export interface InquiryIn {
 export interface TreeIn {
   name: string;
   title: string;
-  /** What is written and what is gathered, in words. */
-  line: string;
   /** The page of its chapters, if it has them. */
   chapters: { href: string; label: string } | null;
 }
@@ -121,7 +119,6 @@ export interface Stem {
 export interface Tree {
   name: string;
   title: string;
-  line: string;
   chapters: TreeIn["chapters"];
   /** From its crown to a little below its foot. */
   box: Box;

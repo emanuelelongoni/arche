@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { AtomRows } from "../../../../components/Atom";
 import { Header } from "../../../../components/Mark";
 import { titleOf } from "../../../../components/Members";
-import { chapterName, entryName, shelves, type Entry } from "../../../../lib/chapters";
+import { entryName, shelves, type Entry } from "../../../../lib/chapters";
 import { developments } from "../../../../lib/developments";
 import { inquiries, pageOf } from "../../../../lib/inquiries";
 import { inline } from "../../../../lib/render";
@@ -50,14 +50,13 @@ export default async function ChapterPage({ params }: Props) {
             Back to the plant
           </Link>
           <i aria-hidden="true" className="crumbs__last" />
-          <Link href={`/library/${shelf.tree}`}>{shelf.title} by chapter</Link>
+          <Link href={`/library/${shelf.tree}`}>{shelf.title} by subject</Link>
         </nav>
       </Header>
       <main className="page">
         <header className="page__head" style={{ marginBottom: 40 }}>
-          <span className="atom__kind">{chapterName(chapter)}</span>
           <h1 className="t-h1">{chapter.title}</h1>
-          <p className="draft">{shelf.order} All of it is a draft, not yet accepted by the owner of the library.</p>
+          <p className="draft">These texts are drafts.</p>
         </header>
         {chapter.entries.map((e) => {
           const used = members.flatMap(({ m, page, shows }) => {
@@ -75,8 +74,7 @@ export default async function ChapterPage({ params }: Props) {
                     <span key={href}>
                       {i === 0 ? "In " : "; "}
                       <Link href={href} prefetch={false} dangerouslySetInnerHTML={{ __html: titleOf(m) }} />
-                      {m.gathered && " (gathered)"}
-                    </span>
+                                          </span>
                   ))}
                 </p>
               )}

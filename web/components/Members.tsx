@@ -9,19 +9,19 @@ import { Html } from "./Html";
 export const titleOf = (m: Member) => inline((m.dev && developments().get(m.dev)?.title) || m.question);
 
 /** A development as a link, with a word on it if it is not written. */
-export function MemberLink({ m, lead, bare }: { m: Member; lead?: boolean; bare?: boolean }) {
+export function MemberLink({ m, lead }: { m: Member; lead?: boolean }) {
   const page = pageOf(m);
   if (!page)
     return (
       <>
         <span className="quiet" dangerouslySetInnerHTML={{ __html: titleOf(m) }} />
-        <span className="tag">planned, not written</span>
+        <span className="tag">to come</span>
       </>
     );
   return (
     <>
       <Link href={`/read/${page}`} className={lead ? "next" : undefined} prefetch={false} dangerouslySetInnerHTML={{ __html: titleOf(m) }} />
-      {m.gathered && <span className="tag">gathered{!bare && `, ${m.gathered.shows.length} atoms`}</span>}
+      {m.gathered && <span className="tag">to come</span>}
     </>
   );
 }

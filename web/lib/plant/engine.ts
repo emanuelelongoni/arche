@@ -1218,7 +1218,7 @@ export class PlantEngine {
         // A little away from the roots, on a screen where these fall steeply.
         const aside = scene.tall ? 0 : (i === 0 ? -1 : i === scene.trees.length - 1 ? 1 : 0) * clamp((1300 - this.W) * 0.12, 0, 40);
         if (near < 1) {
-          const l = this.label(`tree${i}`, "word--tree", () => `<b>${t.title}</b><span>${t.line}</span>`);
+          const l = this.label(`tree${i}`, "word--tree", () => `<b>${t.title}</b>`);
           // Under its trunk, and whole on the screen; on a phone, where the trunks are near, below the roots as well.
           put(`tree${i}`, l, this.whole(x - l.w / 2 + aside, l.w), y + (scene.tall ? this.deepest * this.view.k + 14 : 40), a2 * (1 - near), true);
         }
@@ -1306,7 +1306,7 @@ export class PlantEngine {
 
 /** Where words stand: on which side, how far out and how far down, in pixels, and how wide they may run. */
 type Slot = { side: 1 | -1; out: number; down: number; width: number };
-const GATHERED = ` <small>gathered</small>`;
+const GATHERED = ` <small>to come</small>`;
 const rankOf = (d: Dev) => (d.dev ? 0 : 3) + (d.role === "spine" ? 0 : 1);
 const kindRank = (kind: string) => ({ statement: 0, definition: 0, technique: 1, comparison: 1, "refuted-claim": 2, example: 2, proof: 3, witness: 4, problem: 5 })[kind] ?? 2;
 

@@ -53,7 +53,7 @@ export function Check({ check }: { check: CheckView }) {
   return (
     <section className="check" id={check.id} aria-labelledby={name} data-verdict={verdict ?? undefined}>
       <span className="atom__kind" id={name}>
-        Check {check.n}
+        Exercise {check.n}
       </span>
       <Html className="check__question" html={check.question} />
       <Html
@@ -84,16 +84,6 @@ export function Check({ check }: { check: CheckView }) {
           </div>
         )}
       </div>
-      {check.about && <p className="check__about" dangerouslySetInnerHTML={{ __html: `About ${check.about}` }} />}
-      {check.lean && (
-        <details className="lean">
-          <summary>Lean certificate</summary>
-          <p>{check.lean.scope}</p>
-          <p>
-            <code>{check.lean.declaration}</code>
-          </p>
-        </details>
-      )}
     </section>
   );
 }

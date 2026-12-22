@@ -390,4 +390,5 @@ import Arche.Lessons.Rings.RadicalUnits
 import Arche.Lessons.Rings.MapImages
 import Arche.Lessons.Rings.IsomorphismFamily
 import Arche.Lessons.Rings.QuadraticEvaluation
+import Arche.Lessons.Rings.ExactQuotients
 import Arche.Lessons.Rings.FunctionExamples

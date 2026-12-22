@@ -1,0 +1,31 @@
+id: ring.maps.identity
+kind: statement
+cluster: ring-maps
+status: draft
+title: The image of a multiplicative identity
+gist: A product-preserving function sends the identity to an idempotent, which must be the identity in a group.
+body: |-
+  For groups $G,H$, let $f:G\to H$ preserve products. Then $f(1_G)=1_H$. For rings [[ring.divisors.ring]] $R,S$, let $g:R\to S$ preserve products, without assuming that it is a ring map [[ring.forced.map]]. Then $g(1_R)$ is idempotent, meaning $g(1_R)^2=g(1_R)$.
+
+  Two extra conditions give more information.
+
+  - If $g$ is surjective, meaning every element of $S$ has a preimage, then $g(1_R)=1_S$.
+  - If $S$ is an integral domain [[ring.forced.domain]], then $g(1_R)$ is $0_S$ or $1_S$. In the first case $g$ is identically zero.
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.divisors.ring
+  capability: read
+  reason: Allow multiplication in the target to lack cancellation.
+- atom: ring.forced.map
+  capability: read
+  reason: Distinguish preserving products from the full definition of a ring map.
+- atom: ring.forced.domain
+  capability: read
+  reason: Exclude a product of two nonzero elements equalling zero in the last case.
+relations:
+- target: ring.maps.false-identity
+  relation: illuminates
+  reason: The zero function shows the limitation of the idempotent conclusion.

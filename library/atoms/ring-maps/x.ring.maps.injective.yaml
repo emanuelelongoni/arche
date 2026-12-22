@@ -1,0 +1,30 @@
+id: x.ring.maps.injective
+kind: problem
+cluster: ring-maps
+status: draft
+title: Testing injectivity with a kernel
+gist: Prove the kernel test for a ring homomorphism in both directions.
+body: Let $f:R\to S$ be a ring map [[ring.forced.map]]. Prove that $f$ is injective [[ring.divisors.injective]]
+  if and only if its kernel [[ring.forced.kernel]] is $\{0_R\}$.
+source:
+  path: library/evidence/ring-map-tests.md
+  original: true
+references: []
+requires:
+- atom: ring.forced.map
+  capability: read
+  reason: Work with additive differences in the source.
+- atom: ring.divisors.injective
+  capability: read
+  reason: Name the condition on equal images.
+- atom: ring.forced.kernel
+  capability: read
+  reason: Know what must be shown about the zero fibre.
+exercises:
+- atom: ring.forced.kernel
+  capability: apply
+- atom: ring.divisors.injective
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

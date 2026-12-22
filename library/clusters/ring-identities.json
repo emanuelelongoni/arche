@@ -1,6 +1,6 @@
 {
   "id": "ring.identities",
-  "scope": "Ring axioms, signed multiplication, one-sided and two-sided identities, characteristic and powers.",
+  "scope": "Ring axioms, signed multiplication, one-sided and two-sided identities, units, one-sided inverses, characteristic and powers.",
   "blueprint": "library/evidence/unique-left-identity.md",
   "anchors": [
     {
@@ -182,16 +182,28 @@
     {
       "id": "ring.characteristic.prime-power",
       "gist": "Repeated application of the pth power map preserves sums in characteristic p."
+    },
+    {
+      "id": "ring.units.columns",
+      "gist": "Real matrices with finite support in each column form a ring, although matrix multiplication can diverge without that restriction."
+    },
+    {
+      "id": "ring.units.commutative",
+      "gist": "A product in a commutative ring is a unit exactly when both factors are units."
+    },
+    {
+      "id": "ring.units.left-divisor",
+      "gist": "For a right-invertible element, having multiple right inverses, being a left zero divisor and failing to be a unit are equivalent."
     }
   ],
   "inventory": {
-    "solution": 14,
-    "proof": 11,
-    "problem": 13,
-    "definition": 4,
-    "witness": 2,
-    "statement": 11,
+    "proof": 18,
+    "statement": 18,
     "example": 5,
-    "refuted-claim": 2
+    "definition": 4,
+    "witness": 3,
+    "refuted-claim": 3,
+    "solution": 19,
+    "problem": 18
   }
 }

@@ -395,3 +395,11 @@ import Arche.Lessons.Rings.FunctionExamples
 import Arche.Lessons.Rings.Correspondence
 import Arche.Lessons.Rings.SeveralRemainders
 import Arche.Lessons.Rings.Interpolation
+import Arche.Lessons.Rings.ColumnFinite
+import Arche.Lessons.Rings.OneSidedUnits
+import Arche.Lessons.Rings.ZeroSides
+import Arche.Lessons.Rings.ZeroOperators
+import Arche.Lessons.Rings.MixedTriangles
+import Arche.Lessons.Rings.UnitMultiples
+import Arche.Lessons.Rings.IntervalDivisors
+import Arche.Lessons.Rings.RingMapTests

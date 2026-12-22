@@ -1,0 +1,45 @@
+id: ring.divisors.false-singular.witness
+kind: witness
+cluster: zero-divisors
+status: draft
+title: A singular matrix excluded on both sides
+gist: The zero matrix is singular in every positive size and is excluded as a candidate on both sides.
+body: |-
+  *The idea*
+
+  The determinant tests invertibility, whereas the two zero divisor tests also ask whether the matrix itself is nonzero.
+
+  *The argument*
+
+  *Step 1.* The zero matrix is singular and satisfies neither predicate. For $n\ge1$ its determinant is a product of $n$ zeros by the triangular formula [[grp.linear.determinant-laws]]. Yet the zero matrix in [[ring.divisors.matrices]] is excluded by [[ring.divisors.roman]] even though it kills every matrix. For the corrected equivalence see [[ring.divisors.singular]]. $\blacksquare$
+source:
+  path: library/evidence/zero-sides.md
+  original: true
+references: []
+requires:
+- atom: grp.linear.determinant-laws
+  capability: apply
+  reason: Compute the determinant using the positive number of diagonal entries.
+- atom: ring.divisors.matrices
+  capability: read
+  reason: Identify the additive zero among real matrices.
+- atom: ring.divisors.roman
+  capability: read
+  reason: Reject zero itself as either kind of divisor.
+- atom: ring.divisors.singular
+  capability: read
+  reason: Compare the theorem restricted to nonzero matrices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: zero
+  title: Test the zero matrix
+  output: The zero matrix is singular and satisfies neither predicate.
+lean:
+  path: lean/Arche/Lessons/Rings/ZeroOperators.lean
+  declaration: Arche.ZeroOperators.zeroMatrix
+  scope: Uses det_zero for a positive size, then the candidate conjuncts.
+refutes: ring.divisors.false-singular

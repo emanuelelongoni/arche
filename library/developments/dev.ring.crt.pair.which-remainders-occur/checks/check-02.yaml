@@ -23,5 +23,9 @@ explanation: |-
 
   If $x_0$ has both properties, then $x - r = (x - x_0) + (x_0 - r)$ lies in $I$ exactly when $x - x_0$ does, and likewise for $s$ and $J$. Both conditions must hold, so $x - x_0$ has to lie in both ideals.
 lean:
-  status: pending
-  reason: "the certificate is not written yet"
+  path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Check02.lean
+  declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Check02.certificate
+  scope: "Proves, for every ring R (any universe, not assumed commutative), all two-sided ideals I, J and all r, s, i, j with i ∈ I, j ∈ J and r - s = i + j, that x0 = r - i has x0 - r ∈ I and x0 - s ∈ J, that x0 - s = j, and that for every x0 with both properties an element x has both if and only if x - x0 ∈ I ⊓ J. Refutes the other options in ℤ with I = (3), J = (5), r = 1, s = 0, i = 6, j = -5: neither r + i nor s - j has both properties; x0 - s for x0 = r - i is neither -j nor i; and, with x0 = r - i, the equivalence fails with I ⊓ J replaced by I + J, by I or by J."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

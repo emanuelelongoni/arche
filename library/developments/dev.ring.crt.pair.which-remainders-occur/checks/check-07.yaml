@@ -22,5 +22,9 @@ explanation: |-
 
   For $(2, 0)$ and $(0, 1)$ the differences are $2$ and $-1$. That these cannot be reached can also be seen directly. All terms of $f(3) - f(0)$ are multiples of $3$, since the constant term cancels.
 lean:
-  status: pending
-  reason: "the certificate is not written yet"
+  path: lean/Arche/Developments/RingCrtPairWhichRemaindersOccur/Check07.lean
+  declaration: Arche.Developments.RingCrtPairWhichRemaindersOccur.Check07.certificate
+  scope: "Proves that there are polynomials f with integer coefficients with (f(0), f(3)) equal to (1, 7), (5, 5) and (-1, 2), and none with (2, 0) or (0, 1)."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

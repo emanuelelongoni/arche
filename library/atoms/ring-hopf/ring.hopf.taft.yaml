@@ -1,0 +1,26 @@
+id: ring.hopf.taft
+kind: statement
+cluster: ring-hopf
+status: draft
+title: Taft's algebras
+gist: For each number n there is a Hopf algebra of dimension n² in which the antipode has the order 2n.
+body: |-
+  (Taft) Let $n\ge2$, and let $k$ be a field with an element $q$ of the order $n$ in $k^\times$. Let $T$ be the algebra over $k$ with two generators $g$ and $x$ and the relations
+  $$g^n=1,\qquad x^n=0,\qquad xg=q\,gx.$$
+
+  (a) The elements $g^ix^j$ with $0\le i,j<n$ form a basis of $T$. So $\dim T=n^2$.
+
+  (b) $T$ is a Hopf algebra with
+  $$\Delta(g)=g\otimes g,\quad\Delta(x)=x\otimes1+g\otimes x,\quad\varepsilon(g)=1,\quad\varepsilon(x)=0,\quad S(g)=g^{-1},\quad S(x)=-g^{-1}x.$$
+
+  (c) $S^2(h)=g^{-1}hg$ for all $h\in T$, and $S$ has the order $2n$.
+
+  It is neither commutative nor cocommutative. For $n=2$ and $q=-1$ this is Sweedler's algebra of dimension $4$, where $-1\ne1$ is needed.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.hopf-algebra
+  capability: read
+  reason: Know which rules have to be checked.

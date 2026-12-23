@@ -1,0 +1,28 @@
+id: ring.hopf.hopf-module
+kind: definition
+cluster: ring-hopf
+status: draft
+title: Modules that are also comodules
+gist: A Hopf module carries a multiplication by the algebra and a splitting by the coalgebra, and the two respect
+  each other.
+body: |-
+  Let $H$ be a Hopf algebra over a field $k$.
+
+  A *right comodule* over $H$ is a vector space $M$ with a linear map $\rho:M\to M\otimes H$ such that
+  $$(\rho\otimes\mathrm{id})\rho=(\mathrm{id}\otimes\Delta)\rho\qquad\text{and}\qquad(\mathrm{id}\otimes\varepsilon)\rho=\mathrm{id}.$$
+  One writes $\rho(m)=\sum m_0\otimes m_1$ with $m_0$ in $M$ and $m_1$ in $H$. By the first rule one can write $\sum m_0\otimes m_1\otimes m_2$ for both sides, and so on. The second rule is $\sum m_0\varepsilon(m_1)=m$.
+
+  A *right Hopf module* over $H$ is a vector space $M$ that is a right module over the algebra $H$ and a right comodule, such that for all $m\in M$ and $h\in H$
+  $$\rho(mh)=\sum m_0h_1\otimes m_1h_2.$$
+
+  The *coinvariants* of $M$ are the elements of the subspace $M^{\mathrm{co}}=\{m\in M:\rho(m)=m\otimes1\}$.
+
+  If $V$ is a vector space, then $V\otimes H$ is a right Hopf module with $(v\otimes a)h=v\otimes ah$ and $\rho(v\otimes a)=\sum(v\otimes a_1)\otimes a_2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.hopf-algebra
+  capability: read
+  reason: Know the structures of a Hopf algebra.

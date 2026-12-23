@@ -1,0 +1,54 @@
+id: ring.hopf.maschke.proof
+kind: proof
+cluster: ring-hopf
+status: draft
+title: An average with the integral
+gist: An integral turns every linear projection into a homomorphism of modules, and a complement of the kernel of
+  the counit is an integral.
+body: |-
+  *The idea*
+
+  For a group one replaces a projection $p$ by $\frac1{|G|}\sum_ggpg^{-1}$. The element $\frac1{|G|}\sum_gg$ is an integral with the counit $1$, and $g^{-1}$ is $S(g)$.
+
+  *The argument*
+
+  *Step 1.* Let $t$ be a left integral. For all $h\in H$
+  $$\sum ht_1\otimes S(t_2)=\sum t_1\otimes S(t_2)h.$$
+  From $\Delta(ht)=\varepsilon(h)\Delta(t)$ we have $\sum h_1t_1\otimes h_2t_2=\varepsilon(h)\sum t_1\otimes t_2$. And $\sum h_1\otimes S(h_2)h_3=h\otimes1$. So
+  $$\sum ht_1\otimes S(t_2)=\sum h_1t_1\otimes S(t_2)S(h_2)h_3=\sum h_1t_1\otimes S(h_2t_2)h_3=\sum t_1\otimes S(t_2)h,$$
+  because $S(h_2t_2)=S(t_2)S(h_2)$ and $\sum\varepsilon(h_1)h_2=h$.
+
+  *Step 2.* If (b) holds, then (a) holds. Let $p:M\to N$ be a linear map with $p(n)=n$ for $n\in N$, and let
+  $$q(m)=\sum t_1p(S(t_2)m).$$
+  The values lie in $N$. By the first step $q(hm)=\sum t_1p(S(t_2)hm)=\sum ht_1p(S(t_2)m)=hq(m)$. For $n\in N$ we have $S(t_2)n\in N$, and so $q(n)=\sum t_1S(t_2)n=\varepsilon(t)n=n$. So $q$ is a homomorphism of modules with $q(n)=n$ on $N$, and $M=N\oplus\ker q$.
+
+  *Step 3.* If (a) holds, then (b) holds. The kernel $N$ of $\varepsilon:H\to k$ is a submodule of the left module $H$. Let $H=N\oplus N'$ with a submodule $N'$. As $\varepsilon(1)=1$, $N\ne H$, so there is $t\in N'$ with $\varepsilon(t)=1$. For $h\in H$ the element $ht-\varepsilon(h)t$ lies in $N'$, and its counit is $\varepsilon(h)-\varepsilon(h)=0$. So it lies in $N\cap N'=0$. The last claim follows from [[ring.hopf.integral]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.hopf.maschke
+requires:
+- atom: ring.hopf.hopf-algebra
+  capability: apply
+  reason: Use the rules for the antipode and the counit.
+- atom: ring.hopf.integral
+  capability: apply
+  reason: Use that the integral is unique up to a factor for a finite dimension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $t$ be a left integral.
+  title: An integral can be moved
+- id: s2
+  output: If (b) holds, then (a) holds.
+  title: Averages of projections
+  after:
+  - s1
+- id: s3
+  output: If (a) holds, then (b) holds.
+  title: An integral from a complement

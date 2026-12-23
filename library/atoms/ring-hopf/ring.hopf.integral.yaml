@@ -1,0 +1,27 @@
+id: ring.hopf.integral
+kind: statement
+cluster: ring-hopf
+status: draft
+title: There is one integral up to a factor
+gist: In a Hopf algebra of finite dimension exactly one line consists of the elements that every element multiplies
+  by its counit.
+body: |-
+  Let $H$ be a Hopf algebra over a field $k$. A *left integral* in $H$ is an element $t$ with $ht=\varepsilon(h)t$ for all $h\in H$. A *right integral* is an element $t$ with $th=\varepsilon(h)t$ for all $h\in H$.
+
+  (Larson and Sweedler) Let the dimension of $H$ be finite.
+
+  (a) The left integrals in $H$ form a space of dimension $1$, and so do the right integrals.
+
+  (b) The antipode $S$ is bijective.
+
+  (c) There is a linear map $\lambda:H\to k$ such that every linear map $H\to k$ has the form $x\mapsto\lambda(xh)$ for exactly one $h\in H$.
+
+  For the group algebra $k[G]$ of a finite group the integrals are the multiples of $\sum_{g\in G}g$. In the algebra of the functions on $G$ they are the multiples of $e_1$. As a function on the dual $k[G]^{*}$, the element $\sum_gg$ takes $f$ to $\sum_gf(g)$. This is the reason for the name.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.hopf-algebra
+  capability: read
+  reason: Know the counit and the antipode.

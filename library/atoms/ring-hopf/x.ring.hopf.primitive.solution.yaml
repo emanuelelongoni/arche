@@ -1,0 +1,42 @@
+id: x.ring.hopf.primitive.solution
+kind: solution
+cluster: ring-hopf
+status: draft
+title: The binomial theorem inside the comultiplication
+gist: A first relation between the powers of a primitive element contradicts a coefficient that is a positive integer.
+body: |-
+  *The answer*
+
+  (a) The powers of a primitive element $x\ne0$ would be independent. (b) Take $k[X]/(X^p)$ with $\Delta(X)=X\otimes1+1\otimes X$.
+
+  *The argument*
+
+  *Step 1.* In characteristic $0$ a Hopf algebra of finite dimension has no primitive element $x\ne0$. Let $x$ be primitive and not $0$. From $x=\varepsilon(x)1+x$ we get $\varepsilon(x)=0$. As the dimension is finite, there is a smallest $n\ge1$ such that $x^n=\sum_{i<n}c_ix^i$ with $c_i\in k$. Then $1,x,\ldots,x^{n-1}$ are independent. If $n=1$, then $x=c_01$, and $c_0=\varepsilon(x)=0$, a contradiction. Let $n\ge2$. The elements $x\otimes1$ and $1\otimes x$ commute. By [[comb.count.binomial-theorem]]
+  $$\Delta(x^m)=\sum_{i=0}^m\binom mix^i\otimes x^{m-i}\qquad\text{for }m\ge0.$$
+  Apply $\Delta$ to $x^n=\sum_{i<n}c_ix^i$ and compare the coefficients of $x\otimes x^{n-1}$, where the elements $x^i\otimes x^j$ with $i,j<n$ are independent. On the right only elements $x^i\otimes x^j$ with $i+j<n$ occur, so the coefficient is $0$. On the left the terms $x^n\otimes1$ and $1\otimes x^n$ are combinations of the $x^i\otimes1$ and $1\otimes x^i$ with $i<n$. As $n\ge2$, $x\otimes x^{n-1}$ is not among these. So the coefficient on the left is $\binom n1=n\ne0$, a contradiction.
+
+  *Step 2.* In characteristic $p$ the algebra $k[X]/(X^p)$ is a Hopf algebra in which $X\ne0$ is primitive. In $H\otimes H$ we have $(X\otimes1+1\otimes X)^p=X^p\otimes1+1\otimes X^p=0$, since $p$ divides $\binom pi$ for $0<i<p$. So $\Delta(X)=X\otimes1+1\otimes X$ defines a homomorphism of algebras, and so do $\varepsilon(X)=0$ and $S(X)=-X$. The rules for a coalgebra and for the antipode compare homomorphisms of algebras, because $H$ is commutative. For $X$ they are clear. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ring.hopf.primitive
+requires:
+- atom: ring.hopf.hopf-algebra
+  capability: apply
+  reason: Compute the comultiplication of a power.
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Expand the power of a sum of two commuting elements.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In characteristic $0$ a Hopf algebra of finite dimension has no primitive element $x\ne0$.
+  title: Powers are independent
+- id: s2
+  output: In characteristic $p$ the algebra $k[X]/(X^p)$ is a Hopf algebra in which $X\ne0$ is primitive.
+  title: Characteristic p

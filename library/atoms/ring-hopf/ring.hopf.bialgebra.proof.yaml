@@ -1,0 +1,49 @@
+id: ring.hopf.bialgebra.proof
+kind: proof
+cluster: ring-hopf
+status: draft
+title: Inverses are unique
+gist: In any ring an element with a left inverse and a right inverse has only one inverse.
+body: |-
+  *The idea*
+
+  The condition for $S$ says that $S$ is the inverse of the identity for the convolution. So $S$ is unique for the same reason for which an inverse in a group is unique.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The convolution is bilinear. For linear maps $f,g,h:C\to A$ both $(f*g)*h$ and $f*(g*h)$ have the value $\sum f(c_1)g(c_2)h(c_3)$ at $c$. Let $e(c)=\varepsilon(c)1$. Then $(e*f)(c)=\sum\varepsilon(c_1)f(c_2)=f\bigl(\sum\varepsilon(c_1)c_2\bigr)=f(c)$, and in the same way $f*e=f$.
+
+  *Step 2.* Part (b) holds. Let $S$ and $T$ be antipodes of the bialgebra $H$. In the algebra of the linear maps $H\to H$ we have $S*\mathrm{id}=e$ and $\mathrm{id}*T=e$. So $S=S*(\mathrm{id}*T)=(S*\mathrm{id})*T=T$.
+
+  *Step 3.* Part (c) holds. In the algebra of the linear maps $H\to K$ the map $f$ has the left inverse $f\circ S_H$ and the right inverse $S_K\circ f$. For
+  $$\sum f(S_H(h_1))f(h_2)=f\Bigl(\sum S_H(h_1)h_2\Bigr)=\varepsilon(h)1,$$
+  $$\sum f(h_1)S_K(f(h_2))=\varepsilon(f(h))1=\varepsilon(h)1.$$
+  In the second line we used that $\sum f(h_1)\otimes f(h_2)=\Delta(f(h))$. A left inverse and a right inverse of the same element are equal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.hopf.bialgebra
+requires:
+- atom: ring.hopf.hopf-algebra
+  capability: apply
+  reason: Read the condition for an antipode as a condition on a product of maps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The convolution
+- id: s2
+  output: Part (b) holds.
+  title: Uniqueness
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Homomorphisms
+  after:
+  - s1

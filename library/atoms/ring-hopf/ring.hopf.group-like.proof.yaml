@@ -1,0 +1,43 @@
+id: ring.hopf.group-like.proof
+kind: proof
+cluster: ring-hopf
+status: draft
+title: A shortest relation is split
+gist: If a group-like element is a combination of independent ones, then the comultiplication shows that it is one
+  of them.
+body: |-
+  *The idea*
+
+  Dedekind's proof that different characters are independent has the same form. One applies a map for which each element is multiplied by itself.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose that there are dependent sets of different group-like elements, and take one with as few elements as possible. A group-like element is not $0$, since $\varepsilon(c)=1$. So the set has at least two elements, and one of them is $g=\sum_{i=1}^n\lambda_ig_i$, where $g_1,\ldots,g_n$ are the others, which are independent. Then
+  $$\sum_{i,j}\lambda_i\lambda_j\,g_i\otimes g_j=g\otimes g=\Delta(g)=\sum_i\lambda_i\,g_i\otimes g_i.$$
+  The elements $g_i\otimes g_j$ of $C\otimes C$ are independent. So $\lambda_i\lambda_j=0$ for $i\ne j$ and $\lambda_i^2=\lambda_i$. So at most one $\lambda_i$ is not $0$, and this one is $1$. As $g\ne0$, we get $g=g_i$ for some $i$, a contradiction.
+
+  *Step 2.* Part (b) holds. The element $1$ is group-like. If $g$ and $h$ are, then $\Delta(gh)=\Delta(g)\Delta(h)=gh\otimes gh$ and $\varepsilon(gh)=1$. For a group-like $g$ the condition for the antipode is $S(g)g=1=gS(g)$. By part (b) of [[ring.hopf.antipode]] $\Delta(S(g))=S(g)\otimes S(g)$ and $\varepsilon(S(g))=1$. The map $k[G(H)]\to H$ respects products, comultiplication and counit on the basis $G(H)$, and it is injective by the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.hopf.group-like
+requires:
+- atom: ring.hopf.coalgebra
+  capability: apply
+  reason: Apply the comultiplication to a combination.
+- atom: ring.hopf.antipode
+  capability: apply
+  reason: See that the antipode of a group-like element is group-like.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Independence
+- id: s2
+  output: Part (b) holds.
+  title: The group

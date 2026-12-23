@@ -1,0 +1,55 @@
+id: x.ring.hopf.two-algebras.solution
+kind: solution
+cluster: ring-hopf
+status: draft
+title: Elements of the group and characters
+gist: In the group algebra they are the elements of the group, and among the functions they are the homomorphisms
+  to the numbers.
+body: |-
+  *The answer*
+
+  (a) In $k[G]$ they are the elements of $G$. In $k^G$ they are the homomorphisms $G\to k^\times$. (b) No.
+
+  *The argument*
+
+  *Step 1.* The group-like elements of $k[G]$ are the elements of $G$. These are group-like, and they form a basis. If there were another one, it would be independent of them by part (a) of [[ring.hopf.group-like]]. This is impossible.
+
+  *Step 2.* The group-like elements of $k^G$ are the homomorphisms $G\to k^\times$. By [[ring.hopf.function-algebras]] the comultiplication of $f\in k^G$ is the function $(u,v)\mapsto f(uv)$, and the counit is $f(1)$. So $f$ is group-like if and only if $f(uv)=f(u)f(v)$ for all $u,v\in G$ and $f(1)=1$. Then $f(u)f(u^{-1})=1$, so all values are in $k^\times$.
+
+  *Step 3.* For a group $G$ of order $3$ the Hopf algebras $\mathbb Q[G]$ and $\mathbb Q^G$ are not isomorphic. An isomorphism takes group-like elements to group-like elements. The first algebra has $3$ of them. A homomorphism $G\to\mathbb Q^\times$ has values with the third power $1$, and $1$ is the only such rational number. So the second algebra has only one. $\blacksquare$
+
+  *Remarks*
+
+  Over $\mathbb C$ there are three homomorphisms $G\to\mathbb C^\times$. They form a basis of $\mathbb C^G$ and a group of order $3$. So $\mathbb C[G]$ and $\mathbb C^G$ are isomorphic as Hopf algebras.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ring.hopf.two-algebras
+requires:
+- atom: ring.hopf.group-like
+  capability: apply
+  reason: Compare a group-like element with the basis of the group algebra.
+- atom: ring.hopf.function-algebras
+  capability: apply
+  reason: Read off when a function is group-like.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The group-like elements of $k[G]$ are the elements of $G$.
+  title: The group algebra
+- id: s2
+  output: The group-like elements of $k^G$ are the homomorphisms $G\to k^\times$.
+  title: The functions
+- id: s3
+  output: For a group $G$ of order $3$ the Hopf algebras $\mathbb Q[G]$ and $\mathbb Q^G$ are not isomorphic.
+  title: Order three
+  after:
+  - s1
+  - s2

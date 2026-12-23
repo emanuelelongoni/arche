@@ -1,0 +1,72 @@
+id: ring.hopf.taft.proof
+kind: proof
+cluster: ring-hopf
+status: draft
+title: Check the relations
+gist: A map from an algebra with generators and relations exists if the images of the generators satisfy the relations.
+body: |-
+  *The idea*
+
+  Everything is determined on $g$ and $x$. The only relation that is not clear at once is $\Delta(x)^n=0$. Here one needs that $q$ has exactly the order $n$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. With $xg=q\,gx$ each product of generators can be written as a power of $q$ times some $g^ix^j$, and $g^n=1$ and $x^n=0$ reduce the exponents. So these $n^2$ elements span $T$. Let $V$ be a vector space with a basis $e_{ij}$, where $i$ is taken modulo $n$ and $0\le j<n$. Let $g$ and $x$ act by
+  $$ge_{ij}=e_{i+1,j},\qquad xe_{ij}=q^ie_{i,j+1}\ (j<n-1),\qquad xe_{i,n-1}=0.$$
+  Then $g^n$ acts as $1$ and $x^n$ as $0$. Both $xg$ and $q\,gx$ take $e_{ij}$ to $q^{i+1}e_{i+1,j+1}$, or to $0$ for $j=n-1$. So $V$ is a module over $T$. As $g^ix^je_{00}=e_{ij}$, the elements $g^ix^j$ are independent.
+
+  *Step 2.* Let $a$ and $b$ be elements of an algebra over $k$ with $ab=q\,ba$. Then $(a+b)^n=a^n+b^n$. We have $(a+b)^m=\sum_{j=0}^mc_{m,j}b^ja^{m-j}$ with numbers $c_{m,j}\in k$, where $c_{m,0}=1$. As $a^{m-j}b=q^{m-j}ba^{m-j}$, multiplication by $a+b$ on the right gives
+  $$c_{m+1,j}=c_{m,j}+q^{m+1-j}c_{m,j-1}\qquad(1\le j\le m+1),$$
+  with $c_{m,m+1}=0$. By induction on $m$ it follows that
+  $$c_{m,j}\prod_{i=1}^j(1-q^i)=\prod_{i=1}^j(1-q^{m+1-i}),$$
+  since the right side $p_{m,j}$ satisfies $p_{m+1,j}=(1-q^{m+1})p_{m,j-1}=p_{m,j}+q^{m+1-j}(1-q^j)p_{m,j-1}$. For $m=n$ and $1\le j<n$ the right side has the factor $1-q^n=0$, and the product on the left is not $0$. So $c_{n,j}=0$. For $j=n$ the recursion gives $c_{n,n}=1$, since $c_{m+1,m+1}=c_{m,m}$.
+
+  *Step 3.* There are homomorphisms of algebras $\Delta:T\to T\otimes T$ and $\varepsilon:T\to k$ with the given values, and $T$ is a bialgebra. For $\varepsilon$ the relations are clear. Let $G=g\otimes g$ and $X=x\otimes1+g\otimes x$. Then $G^n=1$. Further
+  $$XG=xg\otimes g+g^2\otimes xg=q(gx\otimes g+g^2\otimes gx)=q\,GX.$$
+  For $a=x\otimes1$ and $b=g\otimes x$ we have $ab=xg\otimes x=q\,gx\otimes x=q\,ba$, and $a^n=b^n=0$. By the second step $X^n=0$. The rules for a coalgebra compare homomorphisms of algebras, so it is enough to check them for $g$ and $x$. For $g$ they are clear. For $x$ both $(\Delta\otimes\mathrm{id})\Delta$ and $(\mathrm{id}\otimes\Delta)\Delta$ give $x\otimes1\otimes1+g\otimes x\otimes1+g\otimes g\otimes x$, and $\varepsilon(x)1+\varepsilon(g)x=x=x\varepsilon(1)+g\varepsilon(x)$.
+
+  *Step 4.* There is a linear map $S:T\to T$ with $S(ab)=S(b)S(a)$, $S(1)=1$ and the given values, and it is an antipode. Let $g'=g^{-1}$ and $x'=-g^{-1}x$. We need the relations in the reversed order: $g'^n=1$, $x'^n=0$ and $g'x'=q\,x'g'$. From $xg=q\,gx$ we get $xg^{-1}=q^{-1}g^{-1}x$. So $q\,x'g'=-q\,g^{-1}xg^{-1}=-g^{-2}x=g'x'$. And $x'^n$ is a multiple of $g^{-n}x^n=0$. Let $h$ be an element with $\sum S(h_1)h_2=\varepsilon(h)1=\sum h_1S(h_2)$. These elements form a subspace. If $a$ and $b$ belong to it, so does $ab$, because
+  $$\sum S(a_1b_1)a_2b_2=\sum S(b_1)S(a_1)a_2b_2=\varepsilon(a)\sum S(b_1)b_2=\varepsilon(a)\varepsilon(b)1,$$
+  and in the same way for the other side. It contains $g$, and it contains $x$, since $S(x)1+S(g)x=-g^{-1}x+g^{-1}x=0$ and $xS(1)+gS(x)=x-x=0$. So it is $T$.
+
+  *Step 5.* Part (c) holds. Both $S^2$ and $h\mapsto g^{-1}hg$ are homomorphisms of algebras. They agree at $g$, and
+  $$S^2(x)=S(-g^{-1}x)=-S(x)S(g^{-1})=g^{-1}xg=q\,x.$$
+  So $S^{2m}(g)=g$ and $S^{2m}(x)=q^mx$. This is the identity if and only if $n$ divides $m$. An odd power is not the identity: $S^{2m+1}(x)=q^mS(x)=-q^mg^{-1}x$, and by the first step this is not $x$. So the order of $S$ is $2n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.hopf.taft
+requires:
+- atom: ring.hopf.antipode
+  capability: apply
+  reason: Know that the antipode reverses products.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The basis
+- id: s2
+  output: Let $a$ and $b$ be elements of an algebra over $k$ with $ab=q\,ba$.
+  title: A power of a sum
+- id: s3
+  output: There are homomorphisms of algebras $\Delta:T\to T\otimes T$ and $\varepsilon:T\to k$ with the given values,
+    and $T$ is a bialgebra.
+  title: The comultiplication and the counit
+  after:
+  - s2
+- id: s4
+  output: There is a linear map $S:T\to T$ with $S(ab)=S(b)S(a)$, $S(1)=1$ and the given values, and it is an antipode.
+  title: The antipode
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: The order of the antipode
+  after:
+  - s1
+  - s4

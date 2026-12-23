@@ -1,0 +1,57 @@
+id: ring.hopf.hopf-modules.proof
+kind: proof
+cluster: ring-hopf
+status: draft
+title: Divide by the second component
+gist: The antipode removes from an element the part that comes from the algebra, and what is left is coinvariant.
+body: |-
+  *The idea*
+
+  Let $G$ be a group that acts on a set $X$ from the right, and let $\pi:X\to G$ be a map with $\pi(xg)=\pi(x)g$. Then $x=(x\pi(x)^{-1})\pi(x)$, and $x\pi(x)^{-1}$ lies in the set of the points with $\pi=1$. The proof copies this formula.
+
+  *The argument*
+
+  *Step 1.* For all $m\in M$ we have $P(m)\in M^{\mathrm{co}}$. By part (b) of [[ring.hopf.antipode]] and the rule for $\rho(mh)$
+  $$\rho(P(m))=\sum\rho\bigl(m_0S(m_1)\bigr)=\sum m_0S(m_3)\otimes m_1S(m_2)=\sum m_0S(m_2)\otimes\varepsilon(m_1)1=P(m)\otimes1.$$
+
+  *Step 2.* With $\beta(m)=\sum P(m_0)\otimes m_1$ we have $\alpha(\beta(m))=m$. For
+  $$\alpha(\beta(m))=\sum m_0S(m_1)m_2=\sum m_0\varepsilon(m_1)=m.$$
+
+  *Step 3.* We have $\beta(\alpha(n\otimes h))=n\otimes h$ for $n\in M^{\mathrm{co}}$ and $h\in H$. As $\rho(n)=n\otimes1$, $\rho(nh)=\sum nh_1\otimes h_2$. So $P(nh)=\sum nh_1S(h_2)=\varepsilon(h)n$, and
+  $$\beta(nh)=\sum P(nh_1)\otimes h_2=\sum n\otimes\varepsilon(h_1)h_2=n\otimes h.$$
+
+  *Step 4.* The map $\alpha$ respects both structures. We have $\alpha(n\otimes ah)=(na)h$. And $\rho(nh)=\sum nh_1\otimes h_2$ is the image of $\sum(n\otimes h_1)\otimes h_2$ under $\alpha\otimes\mathrm{id}$. Together with the second and the third step this proves the theorem. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.hopf.hopf-modules
+requires:
+- atom: ring.hopf.hopf-module
+  capability: apply
+  reason: Calculate with the rules for both structures.
+- atom: ring.hopf.antipode
+  capability: apply
+  reason: Split the antipode of an element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all $m\in M$ we have $P(m)\in M^{\mathrm{co}}$.
+  title: A projection to the coinvariants
+- id: s2
+  output: With $\beta(m)=\sum P(m_0)\otimes m_1$ we have $\alpha(\beta(m))=m$.
+  title: One composition
+  after:
+  - s1
+- id: s3
+  output: We have $\beta(\alpha(n\otimes h))=n\otimes h$ for $n\in M^{\mathrm{co}}$ and $h\in H$.
+  title: The other composition
+  after:
+  - s1
+- id: s4
+  output: The map $\alpha$ respects both structures.
+  title: Both structures

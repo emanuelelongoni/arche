@@ -1,0 +1,73 @@
+id: ring.hopf.integral.proof
+kind: proof
+cluster: ring-hopf
+status: draft
+title: The dual space is a Hopf module
+gist: The linear functions on the algebra form a Hopf module whose coinvariants are integrals, and a count of dimensions
+  gives one line.
+body: |-
+  *The idea*
+
+  The theorem on Hopf modules says that $\dim M=\dim M^{\mathrm{co}}\cdot\dim H$. So look for a Hopf module with the same dimension as $H$, in which being coinvariant means being an integral.
+
+  *The argument*
+
+  Let $H^*$ be the dual Hopf algebra of [[ring.hopf.function-algebras]].
+
+  *Step 1.* There is exactly one linear map $\rho:H^*\to H^*\otimes H$, $\rho(f)=\sum f_0\otimes f_1$, with $gf=\sum g(f_1)f_0$ for all $g\in H^*$, and $H^*$ is a right comodule with it. Let $(h_i)$ be a basis of $H$ and $(h_i^*)$ the dual basis of $H^*$. The map must be $\rho(f)=\sum_ih_i^*f\otimes h_i$, and this one satisfies the condition, because $g=\sum_ig(h_i)h_i^*$. An element $\sum_iu_i\otimes a_i$ of $H^*\otimes H$ is known if one knows $\sum_ig(a_i)u_i$ for all $g$. For the first rule for a comodule apply $g\otimes g'$ to the last two factors. One side gives $g(g'f)$, and the other one gives $\sum(gg')(f_1)f_0=(gg')f$. For the second rule take $g=\varepsilon$, the unit of $H^*$.
+
+  *Step 2.* With $(f\cdot h)(x)=f(xS(h))$ the space $H^*$ is a right Hopf module over $H$. It is a right module, since $((f\cdot h')\cdot h)(x)=(f\cdot h')(xS(h))=f(xS(h)S(h'))=f(xS(h'h))$. We have to show $\rho(f\cdot h)=\sum f_0\cdot h_1\otimes f_1h_2$. Apply $g\in H^*$ to the last factor and evaluate at $x\in H$. For $y\in H$ and fixed $h$ let $g_h(y)=g(yh)$. The right side becomes
+  $$\sum g(f_1h_2)f_0(xS(h_1))=\sum(g_{h_2}f)(xS(h_1))=\sum g\bigl(x_1S(h_2)h_3\bigr)f\bigl(x_2S(h_1)\bigr)=\sum g(x_1)f(x_2S(h)).$$
+  The second equality splits $xS(h_1)$ with $\Delta(S(h))=\sum S(h_2)\otimes S(h_1)$ and numbers the places anew. The third one uses $\sum S(h_2)h_3=\varepsilon(h_2)1$. The result is $(g(f\cdot h))(x)$, which is the left side.
+
+  *Step 3.* The left integrals in $H^*$ form a space of dimension $1$. We have $\rho(f)=f\otimes1$ if and only if $gf=g(1)f$ for all $g\in H^*$. As $g\mapsto g(1)$ is the counit of $H^*$, the coinvariants are the left integrals in $H^*$. By [[ring.hopf.hopf-modules]] the dimension of $H^*$ is the product of the dimension of this space and the dimension of $H$. And $\dim H^*=\dim H\ge1$.
+
+  *Step 4.* The antipode is bijective. Let $\lambda\ne0$ be a left integral in $H^*$. By [[ring.hopf.hopf-modules]] the map $h\mapsto\lambda\cdot h$ from $H$ to $H^*$ is bijective. If $S(h)=0$, then $\lambda\cdot h=0$, so $h=0$. So $S$ is injective, and the dimension is finite.
+
+  *Step 5.* The theorem holds. Part (b) is the fourth step. For (c) use the same $\lambda$: each linear map $H\to k$ is $x\mapsto\lambda(xS(h'))$ for exactly one $h'$, and $h=S(h')$ runs through $H$. For (a) apply the third step to the Hopf algebra $H^*$, whose dual is $H$ by part (b) of [[ring.hopf.function-algebras]]. So the left integrals in $H$ form a space of dimension $1$. If $t$ is a left integral, then $S(t)S(h)=S(ht)=\varepsilon(h)S(t)=\varepsilon(S(h))S(t)$. As $S$ is bijective, $S(t)$ is a right integral, and in the same way $S$ takes right integrals to left integrals. So $S$ is an injective map in both directions between two spaces of finite dimension. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.hopf.integral
+requires:
+- atom: ring.hopf.hopf-modules
+  capability: apply
+  reason: Write the dual space as a product of its coinvariants with $H$.
+- atom: ring.hopf.function-algebras
+  capability: apply
+  reason: Pass to the dual Hopf algebra and back.
+- atom: ring.hopf.antipode
+  capability: apply
+  reason: Reverse products with the antipode.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is exactly one linear map $\rho:H^*\to H^*\otimes H$, $\rho(f)=\sum f_0\otimes f_1$, with $gf=\sum
+    g(f_1)f_0$ for all $g\in H^*$, and $H^*$ is a right comodule with it.
+  title: A comodule
+- id: s2
+  output: With $(f\cdot h)(x)=f(xS(h))$ the space $H^*$ is a right Hopf module over $H$.
+  title: A Hopf module
+  after:
+  - s1
+- id: s3
+  output: The left integrals in $H^*$ form a space of dimension $1$.
+  title: Integrals in the dual
+  after:
+  - s2
+- id: s4
+  output: The antipode is bijective.
+  title: The antipode is bijective
+  after:
+  - s3
+- id: s5
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s3
+  - s4

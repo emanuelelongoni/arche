@@ -1,0 +1,50 @@
+id: ring.hopf.function-algebras.proof
+kind: proof
+cluster: ring-hopf
+status: draft
+title: Exchange the roles of the two structures
+gist: Each rule for the dual is a rule for the original, evaluated at one, two or three elements.
+body: |-
+  *The idea*
+
+  An element of $H^*\otimes H^*$ is known if one knows its values at all $a\otimes b$. So every rule can be tested by inserting elements of $H$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The product is the convolution of linear maps $H\to k$. By part (a) of [[ring.hopf.bialgebra]] $H^*$ is an algebra with the unit $\varepsilon$. Let $f,g\in H^*$ and $a,b,c\in H$. Both $(\Delta\otimes\mathrm{id})\Delta(f)$ and $(\mathrm{id}\otimes\Delta)\Delta(f)$ have the value $f(abc)$ at $a\otimes b\otimes c$, because $(ab)c=a(bc)$. And $\sum f_1(1)f_2(b)=f(b)$, and in the same way for the other side. So $H^*$ is a coalgebra. The comultiplication respects products, since both $\Delta(fg)$ and $\Delta(f)\Delta(g)$ have at $a\otimes b$ the value
+  $$(fg)(ab)=\sum f(a_1b_1)g(a_2b_2).$$
+  It respects the unit, since $\varepsilon(ab)=\varepsilon(a)\varepsilon(b)$. For the counit $(fg)(1)=f(1)g(1)$ and $\varepsilon(1)=1$. For the antipode
+  $$\Bigl(\sum(f_1\circ S)f_2\Bigr)(h)=\sum f_1(S(h_1))f_2(h_2)=f\Bigl(\sum S(h_1)h_2\Bigr)=f(1)\varepsilon(h),$$
+  and in the same way with $S$ in the second factor.
+
+  *Step 2.* Part (b) holds. For a finite dimension the map $H\to H^{**}$ is an isomorphism of vector spaces. Write $\hat h$ for the image of $h$. Then $(\hat a\hat b)(f)=\sum f_1(a)f_2(b)=f(ab)$, so $\hat a\hat b=\widehat{ab}$. The value of $\Delta(\hat h)$ at $f\otimes g$ is $\hat h(fg)=\sum f(h_1)g(h_2)$, so $\Delta(\hat h)=\sum\hat h_1\otimes\hat h_2$. The unit of $H^{**}$ is $f\mapsto f(1)$, which is $\hat1$, and its counit takes $\hat h$ to $\hat h(\varepsilon)=\varepsilon(h)$. By part (c) of [[ring.hopf.bialgebra]] the map also respects the antipodes.
+
+  *Step 3.* Part (c) holds. A linear map $k[G]\to k$ is given by its values on $G$. As $\Delta(g)=g\otimes g$, $(ff')(g)=f(g)f'(g)$. At $u\otimes v$ with $u,v\in G$ the value of $\Delta(e_g)$ is $e_g(uv)$. This is $1$ if $uv=g$, and $0$ otherwise. The counit is the value at $1\in G$. And $e_g(S(u))=e_g(u^{-1})$ is $1$ exactly for $u=g^{-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.hopf.function-algebras
+requires:
+- atom: ring.hopf.bialgebra
+  capability: apply
+  reason: Use that linear maps from a coalgebra to an algebra form an algebra.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The dual is a Hopf algebra
+- id: s2
+  output: Part (b) holds.
+  title: The double dual
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Functions on a group
+  after:
+  - s1

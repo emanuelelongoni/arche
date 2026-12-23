@@ -1,0 +1,23 @@
+id: ring.hopf.group-like
+kind: statement
+cluster: ring-hopf
+status: draft
+title: Group-like elements
+gist: The elements that behave like the elements of a group are independent, and in a Hopf algebra they form a group.
+body: |-
+  (a) Let $C$ be a coalgebra over a field $k$. Different group-like elements of $C$ are linearly independent.
+
+  (b) Let $H$ be a Hopf algebra over $k$. The set $G(H)$ of its group-like elements is a group under the multiplication of $H$. The inverse of $g$ is $S(g)$.
+
+  So the linear map $k[G(H)]\to H$ that is the identity on $G(H)$ is an injective homomorphism of bialgebras.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.coalgebra
+  capability: read
+  reason: Know when an element is group-like.
+- atom: ring.hopf.hopf-algebra
+  capability: read
+  reason: Know the antipode.

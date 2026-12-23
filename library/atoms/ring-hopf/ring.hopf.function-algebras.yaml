@@ -1,0 +1,28 @@
+id: ring.hopf.function-algebras
+kind: statement
+cluster: ring-hopf
+status: draft
+title: The dual of a Hopf algebra
+gist: For a finite dimension the linear functions on a Hopf algebra form a Hopf algebra again, and the dual of a
+  group algebra consists of functions.
+body: |-
+  Let $H$ be a Hopf algebra of finite dimension over a field $k$, and let $H^*$ be the space of the linear maps $H\to k$. The map $H^*\otimes H^*\to(H\otimes H)^*$ with $(f\otimes g)(a\otimes b)=f(a)g(b)$ is an isomorphism of vector spaces.
+
+  (a) $H^*$ is a Hopf algebra with the product $(fg)(h)=\sum f(h_1)g(h_2)$, the unit $\varepsilon$, the comultiplication determined by
+  $$\sum f_1(a)f_2(b)=f(ab)\qquad(a,b\in H),$$
+  the counit $f\mapsto f(1)$ and the antipode $f\mapsto f\circ S$.
+
+  (b) The map $H\to H^{**}$ that takes $h$ to $f\mapsto f(h)$ is an isomorphism of Hopf algebras.
+
+  (c) Let $G$ be a finite group. Then $k[G]^*$ is the algebra of all functions $G\to k$ with the product of values. Let $e_g$ be the function that is $1$ at $g$ and $0$ elsewhere. Then
+  $$\Delta(e_g)=\sum_{uv=g}e_u\otimes e_v,\qquad\varepsilon(e_g)=\begin{cases}1&g=1\\0&g\ne1,\end{cases}\qquad S(e_g)=e_{g^{-1}}.$$
+
+  If the dimension of $H$ is infinite, the map $H^*\otimes H^*\to(H\otimes H)^*$ is not surjective, and in general one cannot define the comultiplication of $H^*$ in this way.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.hopf-algebra
+  capability: read
+  reason: Know the rules for a Hopf algebra.

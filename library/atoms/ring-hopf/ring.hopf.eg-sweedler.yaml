@@ -1,0 +1,44 @@
+id: ring.hopf.eg-sweedler
+kind: example
+cluster: ring-hopf
+status: draft
+title: The integrals of Sweedler's algebra
+gist: In this algebra of dimension four the left and the right integrals are different, and both have the counit
+  zero.
+body: |-
+  *The algebra*
+
+  Let $k$ be a field in which $2\ne0$, and let $H$ have the basis $1,g,x,gx$ with $g^2=1$, $x^2=0$ and $xg=-gx$. It is the algebra of [[ring.hopf.taft]] for $n=2$.
+
+  *The integrals*
+
+  Let $t=x+gx=(1+g)x$. Then $gt=gx+x=t=\varepsilon(g)t$, and
+  $$xt=x^2+xgx=0-gx^2=0=\varepsilon(x)t.$$
+  As $g$ and $x$ generate $H$, $t$ is a left integral. The left integrals are its multiples.
+
+  Let $t'=x-gx=x(1+g)$. Then $t'g=t'$, and $t'x=x^2-gx^2=0$. So $t'$ is a right integral. It is not a multiple of $t$, because $2\ne0$. The antipode exchanges the two lines: $S(x)=-gx$ and $S(gx)=S(x)S(g)=-gxg=x$, so $S(t)=x-gx=t'$.
+
+  *What it shows*
+
+  We have $\varepsilon(t)=0$. By [[ring.hopf.maschke]] there is a module with a submodule that has no complement. One can see it directly. The left module with the basis $u,v$ and $gu=u$, $gv=-v$, $xu=v$, $xv=0$ has the submodule $kv$. A complement would be spanned by $u+\lambda v$ for some $\lambda\in k$, but $x(u+\lambda v)=v$ does not lie in it.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.taft
+  capability: apply
+  reason: Use the basis and the relations for $n=2$.
+- atom: ring.hopf.maschke
+  capability: apply
+  reason: Decide from an integral whether all modules are semisimple.
+- atom: ring.hopf.integral
+  capability: read
+  reason: Know that the integrals form a line.
+parts:
+- id: the-algebra
+  title: The algebra
+- id: the-integrals
+  title: The integrals
+- id: what-it-shows
+  title: What it shows

@@ -1,0 +1,26 @@
+id: ring.hopf.representations
+kind: statement
+cluster: ring-hopf
+status: draft
+title: Products and duals of modules
+gist: The comultiplication lets a Hopf algebra act on tensor products, and the antipode lets it act on dual spaces.
+body: |-
+  Let $H$ be a Hopf algebra over a field $k$. Let $U$, $V$ and $W$ be left modules over $H$.
+
+  (a) $V\otimes W$ is a left module with $h(v\otimes w)=\sum h_1v\otimes h_2w$, and $k$ is a left module with $h\lambda=\varepsilon(h)\lambda$. The usual isomorphisms $(U\otimes V)\otimes W\cong U\otimes(V\otimes W)$ and $k\otimes V\cong V\cong V\otimes k$ respect the action of $H$.
+
+  (b) The space $V^*$ of the linear maps $V\to k$ is a left module with $(hf)(v)=f(S(h)v)$. The map $V^*\otimes V\to k$, $f\otimes v\mapsto f(v)$, respects the action. If $V$ has a finite dimension, with a basis $(v_i)$ and the dual basis $(v_i^*)$, then the map $k\to V\otimes V^*$, $1\mapsto\sum_iv_i\otimes v_i^*$, respects the action.
+
+  (c) Let $S$ be bijective. Let ${}^*V$ be the space $V^*$ with the action $(hf)(v)=f(S^{-1}(h)v)$. This is a left module, and the map $V\otimes{}^*V\to k$, $v\otimes f\mapsto f(v)$, respects the action.
+
+  (d) Let $V$ have a finite dimension. The usual isomorphism $V\to V^{**}$ respects the action of $H$ if and only if $S^2(h)v=hv$ for all $h\in H$ and $v\in V$.
+
+  For the group algebra this is the usual action on tensor products and on the dual space. There $S^2=\mathrm{id}$, and the two duals are equal.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.hopf.hopf-algebra
+  capability: read
+  reason: Know the comultiplication, the counit and the antipode.

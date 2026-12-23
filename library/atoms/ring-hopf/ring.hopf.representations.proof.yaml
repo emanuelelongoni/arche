@@ -1,0 +1,58 @@
+id: ring.hopf.representations.proof
+kind: proof
+cluster: ring-hopf
+status: draft
+title: Each rule gives one property
+gist: Coassociativity gives the associative law for products of modules, and the two rules for the antipode give
+  the two maps for the dual.
+body: |-
+  *The idea*
+
+  Write down what a map that respects the action has to satisfy. In each case this is one of the rules for a Hopf algebra.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The space $V\otimes W$ is a module over $H\otimes H$, and $\Delta$ is a homomorphism of algebras. So $V\otimes W$ is a module over $H$. For $k$ use that $\varepsilon$ is a homomorphism. On $(u\otimes v)\otimes w$ and on $u\otimes(v\otimes w)$ the element $h$ acts by $\sum h_1u\otimes h_2v\otimes h_3w$. And $h(\lambda\otimes v)=\sum\varepsilon(h_1)\lambda\otimes h_2v$ corresponds to $\lambda hv$. For $V\otimes k$ use $\sum h_1\varepsilon(h_2)=h$.
+
+  *Step 2.* Part (b) holds. As $S(ab)=S(b)S(a)$, $(a(bf))(v)=(bf)(S(a)v)=f(S(b)S(a)v)=((ab)f)(v)$. The first map takes $h(f\otimes v)$ to
+  $$\sum(h_1f)(h_2v)=\sum f(S(h_1)h_2v)=\varepsilon(h)f(v).$$
+  For the second map identify $v\otimes f\in V\otimes V^*$ with the linear map $w\mapsto f(w)v$ of $V$ to itself. This is an isomorphism, and it takes $\sum_iv_i\otimes v_i^*$ to the identity. The element $h$ takes a linear map $A$ to $w\mapsto\sum h_1A(S(h_2)w)$. For $A=\mathrm{id}$ this is $\varepsilon(h)\,\mathrm{id}$.
+
+  *Step 3.* Part (c) holds. The inverse $S^{-1}$ also reverses products, so ${}^*V$ is a module. Apply $S^{-1}$ to $\sum S(h_1)h_2=\varepsilon(h)1$. This gives $\sum S^{-1}(h_2)h_1=\varepsilon(h)1$. So $h(v\otimes f)$ goes to
+  $$\sum(h_2f)(h_1v)=\sum f(S^{-1}(h_2)h_1v)=\varepsilon(h)f(v).$$
+
+  *Step 4.* Part (d) holds. Let $\hat v(f)=f(v)$. Then
+  $$(h\hat v)(f)=\hat v(S(h)f)=(S(h)f)(v)=f(S^2(h)v).$$
+  So $h\hat v$ is the image of $S^2(h)v$, and it is equal to the image of $hv$ if and only if $S^2(h)v=hv$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.hopf.representations
+requires:
+- atom: ring.hopf.hopf-algebra
+  capability: apply
+  reason: Use the rules for the comultiplication and the antipode.
+- atom: ring.hopf.antipode
+  capability: apply
+  reason: Use that the antipode reverses products.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Tensor products
+- id: s2
+  output: Part (b) holds.
+  title: The dual space
+- id: s3
+  output: Part (c) holds.
+  title: The other dual
+- id: s4
+  output: Part (d) holds.
+  title: The double dual
+  after:
+  - s2

@@ -1,0 +1,31 @@
+id: ring.hopf.false-antipode.witness
+kind: witness
+cluster: ring-hopf
+status: draft
+title: Four dimensions are enough
+gist: In Sweedler's algebra the square of the antipode changes the sign of one generator.
+body: |-
+  Take $k=\mathbb Q$, $n=2$ and $q=-1$ in [[ring.hopf.taft]]. The algebra $T$ has the basis $1,g,x,gx$ with
+  $$g^2=1,\qquad x^2=0,\qquad xg=-gx.$$
+  Here $S(x)=-g^{-1}x=-gx$ and
+  $$S^2(x)=S(-gx)=-S(x)S(g)=gx\,g=-x\ne x.$$
+  So $S$ has the order $4$.
+
+  *What is true*
+
+  By part (c) of [[ring.hopf.antipode]] $S^2=\mathrm{id}$ if $H$ is commutative or cocommutative. The orders of antipodes are not bounded: over $\mathbb C$ there is a Hopf algebra for each $n\ge2$ whose antipode has the order $2n$. In characteristic $0$ a theorem of Larson and Radford, quoted here without proof, says that a Hopf algebra of finite dimension is semisimple if and only if $S^2=\mathrm{id}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ring.hopf.false-antipode
+requires:
+- atom: ring.hopf.taft
+  capability: apply
+  reason: Take the case $n=2$.
+- atom: ring.hopf.antipode
+  capability: read
+  reason: Know when the square of the antipode is the identity.
+parts:
+- id: what-is-true
+  title: What is true

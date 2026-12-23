@@ -1,0 +1,56 @@
+id: ring.hopf.antipode.proof
+kind: proof
+cluster: ring-hopf
+status: draft
+title: Two inverses of the same map
+gist: Both sides of each equation are inverses of the same map for the convolution, one on the left and one on the
+  right.
+body: |-
+  *The idea*
+
+  In a group one proves $(ab)^{-1}=b^{-1}a^{-1}$ by multiplying with $ab$. Here one multiplies in the algebra of linear maps.
+
+  *The argument*
+
+  By part (a) of [[ring.hopf.bialgebra]] linear maps from a coalgebra to an algebra form an algebra with the convolution. So if a map $m$ has a left inverse $f$ and a right inverse $g$, then $f=g$. We write $e$ for the unit.
+
+  *Step 1.* Part (a) holds. Consider linear maps $H\otimes H\to H$. Let $m(a\otimes b)=ab$, $f(a\otimes b)=S(ab)$ and $g(a\otimes b)=S(b)S(a)$. Then
+  $$(f*m)(a\otimes b)=\sum S(a_1b_1)a_2b_2=\varepsilon(ab)1,$$
+  because $\sum a_1b_1\otimes a_2b_2=\Delta(ab)$, and
+  $$(m*g)(a\otimes b)=\sum a_1b_1S(b_2)S(a_2)=\varepsilon(b)\sum a_1S(a_2)=\varepsilon(a)\varepsilon(b)1.$$
+  So $f*m=e=m*g$ and $f=g$. For $h=1$ the condition for the antipode is $S(1)1=1$.
+
+  *Step 2.* Part (b) holds. Consider linear maps $H\to H\otimes H$. Let $f(h)=\Delta(S(h))$ and $g(h)=\sum S(h_2)\otimes S(h_1)$. As $\Delta$ is a homomorphism of algebras, $(f*\Delta)(h)=\Delta\bigl(\sum S(h_1)h_2\bigr)=\varepsilon(h)1\otimes1$. And
+  $$(\Delta*g)(h)=\sum h_1S(h_4)\otimes h_2S(h_3)=\sum h_1S(h_3)\otimes\varepsilon(h_2)1=\sum h_1S(h_2)\otimes1=\varepsilon(h)1\otimes1.$$
+  So $f=g$. Finally
+  $$\varepsilon(S(h))=\sum\varepsilon(S(h_1))\varepsilon(h_2)=\varepsilon\Bigl(\sum S(h_1)h_2\Bigr)=\varepsilon(h).$$
+
+  *Step 3.* Part (c) holds. If $H$ is commutative, then $\sum S(h_2)h_1=\sum h_1S(h_2)=\varepsilon(h)1$. If $H$ is cocommutative, then $\sum S(h_2)h_1=\sum S(h_1)h_2=\varepsilon(h)1$. In both cases the first step gives
+  $$(S*S^2)(h)=\sum S(h_1)S(S(h_2))=S\Bigl(\sum S(h_2)h_1\Bigr)=\varepsilon(h)1.$$
+  So $S^2$ is a right inverse of $S$. The identity is a left inverse of $S$. So $S^2=\mathrm{id}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.hopf.antipode
+requires:
+- atom: ring.hopf.bialgebra
+  capability: apply
+  reason: Compare a left inverse and a right inverse for the convolution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Products
+- id: s2
+  output: Part (b) holds.
+  title: The comultiplication
+- id: s3
+  output: Part (c) holds.
+  title: The square of the antipode
+  after:
+  - s1

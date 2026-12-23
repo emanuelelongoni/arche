@@ -56,3 +56,12 @@ steps:
   title: The lower bound
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/QSeries/Growth.lean
+  declaration: Arche.Lessons.QSeries.Growth.growth
+  scope: 'The full limit, with p(n) the number of Mathlib''s partitions of n. The three steps are those of the prose:
+    t ln P(t) tends to c²/4 by the double sum and dominated convergence (the product for P(t) is proved too, by
+    removing one part size after another), the terms with |n-M| ≤ δM give at least P(t)/2 with η = δ²/16, and the
+    largest N with N ≤ (1+δ)M gives the lower bound; here M is chosen so that (1+δ)M = N exactly. The upper bound
+    for p(n) is imported from the certificate of comb.partitions.growth; the remark on Hardy and Ramanujan is not
+    formalised.'

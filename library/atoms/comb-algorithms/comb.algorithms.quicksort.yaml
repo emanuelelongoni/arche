@@ -1,0 +1,32 @@
+id: comb.algorithms.quicksort
+kind: statement
+cluster: comb-algorithms
+status: draft
+title: Quicksort on a random list
+gist: The first number of a list is a bad pivot for some lists and a good one on average.
+body: |-
+  *Quicksort* sorts a list of $n\ge0$ different real numbers. A list of length $0$ or $1$ is left as it is. Otherwise the first number $p$ is compared with every other number. The numbers smaller than $p$ form one list and the larger ones another, both in the order in which they stood. The two lists are sorted by quicksort, and the result is the first sorted list, then $p$, then the second.
+
+  Let $n\ge1$ and put $H_n=1+\frac12+\cdots+\frac1n$.
+
+  (a) If all $n!$ orders of the given numbers are equally likely, the expected number of comparisons is exactly
+  $$2(n+1)H_n-4n.$$
+
+  (b) This is at most $2n\ln n$.
+
+  (c) No list needs more than $\frac{n(n-1)}2$ comparisons, and a list that is already in increasing order needs exactly that many.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.model
+  capability: read
+  reason: Distinguish the expected cost from the cost in the worst case.
+- atom: prob.finite.expectation
+  capability: read
+  reason: Take the average over all orders of the list.
+relations:
+- relation: contrasts-with
+  target: comb.algorithms.selection
+  reason: There the pivot is chosen with care, so that no input is bad.

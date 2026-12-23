@@ -1,0 +1,68 @@
+id: x.comb.algorithms.largest-and-smallest.solution
+kind: solution
+cluster: comb-algorithms
+status: draft
+title: Pairs first, and an opponent who gives little away
+gist: Only a comparison of two numbers that are both new can teach two things.
+body: |-
+  *The answer*
+
+  (a) Compare the numbers in $m$ pairs, then look for the largest among the $m$ larger ones and for the smallest among the $m$ smaller ones. (b) No. Every method needs at least $3m-2$ comparisons in the worst case.
+
+  *The argument*
+
+  *Step 1.* The method in (a) is correct and needs $3m-2$ comparisons. The largest number is the larger one in its pair, and the smallest number is the smaller one in its pair. The pairs cost $m$ comparisons, and each of the two searches among $m$ numbers costs $m-1$. The sum is $m+2(m-1)=3m-2$.
+
+  *Step 2.* In the end every number except the largest must have been the smaller one in some comparison, and every number except the smallest must have been the larger one in some comparison. Suppose that two numbers have never been the smaller one. Either of them could be increased until it is the largest of all, and every answer would stay true. So the largest number is not yet known. For the smallest number the argument is the same. We say that a number gets the mark $-$ when it is the smaller one for the first time, and the mark $+$ when it is the larger one for the first time. In the end at least $2(2m-1)=4m-2$ marks have been given.
+
+  *Step 3.* An opponent can answer in such a way that only a comparison of two numbers without marks gives two marks, and every other comparison gives at most one. The opponent has some different values in mind that agree with all answers so far, and may change them as long as the answers stay true. A number that has only the mark $+$ may be increased, and a number that has only the mark $-$ may be decreased. A number without marks may be changed in any way.
+
+  Suppose that $x$ and $y$ are compared and at least one of them has a mark. If $x$ has only the mark $+$, the opponent makes $x$ larger than $y$. Then $x$ gets no new mark. If $x$ has only the mark $-$, the opponent makes $x$ smaller than $y$, and again $x$ gets no new mark. The same is possible with $y$ in place of $x$. If neither has exactly one mark, one of the two has both marks and can get no new one. So at most one new mark is given.
+
+  *Step 4.* At least $3m-2$ comparisons are needed. Let $u$ be the number of comparisons of two numbers without marks. After such a comparison both numbers have marks, so $u\le m$. If $q$ is the number of all comparisons, the number of marks is at most $2u+(q-u)=q+u\le q+m$. By the second step it is at least $4m-2$. So $q\ge3m-2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.comb.algorithms.largest-and-smallest
+requires:
+- atom: comb.algorithms.model
+  capability: apply
+  reason: Count the comparisons of a method in the worst case.
+- atom: logic.complexity.sorting.proof
+  capability: reconstruct
+  reason: Let an opponent choose the answers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The method in (a) is correct and needs $3m-2$ comparisons.
+  title: Compare in pairs
+- id: s2
+  output: In the end every number except the largest must have been the smaller one in some comparison, and every
+    number except the smallest must have been the larger one in some comparison.
+  title: Say what has to be known in the end
+- id: s3
+  output: An opponent can answer in such a way that only a comparison of two numbers without marks gives two marks,
+    and every other comparison gives at most one.
+  title: The opponent answers
+  after:
+  - s2
+- id: s4
+  output: At least $3m-2$ comparisons are needed.
+  title: Count what is learned
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The number of given numbers is even.
+  used_in:
+  - s1
+  - s4
+- hypothesis: The numbers are different.
+  used_in:
+  - s2
+  - s3

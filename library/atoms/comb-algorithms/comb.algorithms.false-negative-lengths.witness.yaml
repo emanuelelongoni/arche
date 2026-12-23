@@ -1,0 +1,42 @@
+id: comb.algorithms.false-negative-lengths.witness
+kind: witness
+cluster: comb-algorithms
+status: draft
+title: Three vertices and one negative arc
+gist: The better way begins with the longer arc, and the algorithm has decided before it sees the rest.
+body: |-
+  *The graph*
+
+  Take the vertices $s,a,b$ and the arcs
+  $$\ell(s,a)=2,\qquad\ell(s,b)=3,\qquad\ell(b,a)=-2.$$
+  No walk with at least one arc returns to its first vertex, so the condition on returning walks holds.
+
+  *What the algorithm does*
+
+  After the first round $D(s)=0$, $D(a)=2$ and $D(b)=3$. So $a$ is chosen next, with the value $2$. No arc leaves $a$. Then $b$ is chosen. The arc $(b,a)$ is not used, because $a$ is already settled. The algorithm stops with $D(a)=2$.
+
+  *What is true*
+
+  The walk $s,b,a$ has length $3-2=1$, and this is the smallest length of a walk from $s$ to $a$. So the value $2$ is wrong.
+
+  The proof of [[comb.algorithms.dijkstra]] uses that the rest of a walk, after it leaves the settled vertices, has length at least $0$. Here the rest is the arc of length $-2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: comb.algorithms.false-negative-lengths
+requires:
+- atom: comb.algorithms.dijkstra
+  capability: apply
+  reason: Carry out the rounds on three vertices.
+relations:
+- relation: contrasts-with
+  target: comb.algorithms.dijkstra
+  reason: There all lengths are at least $0$, and the settled values are final.
+parts:
+- id: the-graph
+  title: The graph
+- id: what-the-algorithm-does
+  title: What the algorithm does
+- id: what-is-true
+  title: What is true

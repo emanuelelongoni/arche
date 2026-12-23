@@ -1,0 +1,78 @@
+id: comb.algorithms.quicksort.proof
+kind: proof
+cluster: comb-algorithms
+status: draft
+title: Which pairs are compared
+gist: Two numbers meet only if one of them comes first among all numbers between them.
+body: |-
+  *The idea*
+
+  It is hard to follow the lengths of all the lists that occur. It is easy to look at one pair of numbers and to ask whether they are ever compared.
+
+  *The argument*
+
+  *Step 1.* Let $z_1<\cdots<z_n$ be the given numbers and let $i<j$. Then $z_i$ and $z_j$ are compared at most once, and they are compared exactly when the first number of the list among $z_i,z_{i+1},\ldots,z_j$ is $z_i$ or $z_j$. As long as no pivot is one of these numbers, every pivot is smaller than all of them or larger than all of them. So they stay together in one list, in their old order. The first of them to become a pivot is therefore the one that stood first in the given list. If it is $z_i$ or $z_j$, it is now compared with the other one. After that it belongs to no list, and the two are not compared again. If it is some $z_h$ with $i<h<j$, then $z_i$ and $z_j$ go into different lists and never meet.
+
+  *Step 2.* The probability that $z_i$ and $z_j$ are compared is $\frac2{j-i+1}$. In a random order each of the $j-i+1$ numbers $z_i,\ldots,z_j$ is equally likely to stand first among them. Two of these cases lead to a comparison.
+
+  *Step 3.* The expected number of comparisons is $2(n+1)H_n-4n$. By [[prob.finite.expectation]] the expectation of a sum is the sum of the expectations. There are $n+1-d$ pairs with $j-i+1=d$, for $2\le d\le n$. So the expected number is
+  $$\sum_{d=2}^n\frac{2(n+1-d)}d=2(n+1)(H_n-1)-2(n-1)=2(n+1)H_n-4n.$$
+  This is (a).
+
+  *Step 4.* This number is at most $2n\ln n$. For $d\ge2$ we have $\frac1d\le\int_{d-1}^d\frac{dx}x$, so $H_n\le1+\ln n$. Therefore
+  $$2(n+1)H_n-4n\le2n\ln n+2(\ln n+1-n)\le2n\ln n,$$
+  because $\ln n\le n-1$. This is (b).
+
+  *Step 5.* At most $\frac{n(n-1)}2$ comparisons are made, and an increasing list needs all of them. By the first step no pair is compared twice, and there are $\frac{n(n-1)}2$ pairs. In an increasing list $z_i$ stands first among $z_i,\ldots,z_j$, so every pair is compared. This is (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.algorithms.quicksort
+requires:
+- atom: comb.algorithms.quicksort
+  capability: read
+  reason: Follow the pivots through the shorter lists.
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Add the expectations of the pairs, though the pairs influence each other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $z_1<\cdots<z_n$ be the given numbers and let $i<j$.
+  title: Say when two numbers are compared
+- id: s2
+  output: The probability that $z_i$ and $z_j$ are compared is $\frac2{j-i+1}$.
+  title: Find the probability for one pair
+  after:
+  - s1
+- id: s3
+  output: The expected number of comparisons is $2(n+1)H_n-4n$.
+  title: Add over all pairs
+  after:
+  - s2
+- id: s4
+  output: This number is at most $2n\ln n$.
+  title: Bound the sum
+  after:
+  - s3
+- id: s5
+  output: At most $\frac{n(n-1)}2$ comparisons are made, and an increasing list needs all of them.
+  title: Find the worst case
+  after:
+  - s1
+hypotheses:
+- hypothesis: The numbers are different.
+  used_in:
+  - s1
+- hypothesis: All orders are equally likely.
+  used_in:
+  - s2
+- hypothesis: $n\ge1$.
+  used_in:
+  - s3
+  - s4

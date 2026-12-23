@@ -1,0 +1,26 @@
+id: comb.algorithms.forest
+kind: definition
+cluster: comb-algorithms
+status: draft
+title: Classes kept in a forest
+gist: Each class has one representative, and every element knows a way to it.
+body: |-
+  A set $X$ of $n\ge1$ elements is divided into classes. In the beginning every class has one element. Classes are united from time to time, and at any moment one may ask for the class of an element. The following way to do this is called *union–find*.
+
+  Every element $x$ has a *parent* $p(x)\in X$ and a *rank* $r(x)$, an integer at least $0$. An element with $p(x)=x$ is a *root*. In the beginning $p(x)=x$ and $r(x)=0$ for all $x$. Going from $x$ to $p(x)$, then to $p(p(x))$ and so on, one comes to a root, the *root of $x$*. Two elements are in the same class exactly when they have the same root.
+
+  (a) *Find* $x$: go from $x$ to its root $w$. Then put $p(y)=w$ for every element $y$ on the way. The *cost* is the number of steps from an element to its parent that lead from $x$ to $w$. The second part is called *path compression*.
+
+  (b) *Link* two different roots $u$ and $v$ with $r(u)\le r(v)$: put $p(u)=v$. If $r(u)=r(v)$, increase $r(v)$ by $1$. This is called *union by rank*.
+
+  To unite the classes of $x$ and $y$, find $x$, find $y$, and link the two roots if they are different.
+
+  A find changes no class and no rank. A link unites two classes.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.model
+  capability: recognise
+  reason: See which operation is counted here.

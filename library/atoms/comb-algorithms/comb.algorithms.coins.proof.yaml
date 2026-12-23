@@ -1,0 +1,56 @@
+id: comb.algorithms.coins.proof
+kind: proof
+cluster: comb-algorithms
+status: draft
+title: A best payment has no choice
+gist: In a best payment the small coins together are worth less than one larger coin.
+body: |-
+  *The idea*
+
+  Suppose that a payment has so many equal coins that they can be exchanged for one larger coin. Then it is not the best. The payments that are left leave no choice.
+
+  *The argument*
+
+  *Step 1.* In a payment of $A$ with the smallest number of coins, let $m_i$ be the number of coins of value $c_i$. Then $m_i\le\frac{c_{i+1}}{c_i}-1$ for $1\le i<r$. The number $\frac{c_{i+1}}{c_i}$ is an integer and at least $2$. If there were that many coins of value $c_i$, they could be replaced by one coin of value $c_{i+1}$. The amount would be the same, with fewer coins.
+
+  *Step 2.* For $1\le j\le r$ the coins with values $c_1,\ldots,c_{j-1}$ are together worth less than $c_j$. By the first step they are worth at most
+  $$\sum_{i=1}^{j-1}\Bigl(\frac{c_{i+1}}{c_i}-1\Bigr)c_i=\sum_{i=1}^{j-1}(c_{i+1}-c_i)=c_j-c_1<c_j.$$
+
+  *Step 3.* Every payment with the smallest number of coins is the greedy payment. A payment with the smallest number exists, since $A$ coins of value $1$ are one way to pay. List its coins from the largest to the smallest. Let $A'$ be the rest that is to be paid when some of the coins in this list have been taken, and let $c_j$ be the next coin. Then $c_j\le A'$. If $j<r$, all coins that are still to be taken have values among $c_1,\ldots,c_j$, so $A'<c_{j+1}$ by the second step. So $c_j$ is the largest coin that is not larger than the rest, and the greedy rule takes the same coin. This holds at every point of the list. So there is only one payment with the smallest number of coins, and it is the greedy one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.algorithms.coins
+requires:
+- atom: comb.algorithms.coins
+  capability: read
+  reason: Know the values of the coins and the greedy rule.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a payment of $A$ with the smallest number of coins, let $m_i$ be the number of coins of value $c_i$.
+  title: A best payment has few coins of each value
+- id: s2
+  output: For $1\le j\le r$ the coins with values $c_1,\ldots,c_{j-1}$ are together worth less than $c_j$.
+  title: The smaller coins are worth less than the next coin
+  after:
+  - s1
+- id: s3
+  output: Every payment with the smallest number of coins is the greedy payment.
+  title: The payment is the greedy one
+  after:
+  - s2
+hypotheses:
+- hypothesis: Every $c_i$ divides $c_{i+1}$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $c_1=1$.
+  used_in:
+  - s2
+  - s3

@@ -1,0 +1,24 @@
+id: comb.algorithms.coins
+kind: statement
+cluster: comb-algorithms
+status: draft
+title: When greedy change is best
+gist: If every coin is a multiple of the next smaller one, taking the largest coin first never wastes a coin.
+body: |-
+  Let $1=c_1<c_2<\cdots<c_r$ be integers, the values of the coins, and let every $c_i$ divide $c_{i+1}$. There are enough coins of each value.
+
+  An amount $A\ge0$ is to be paid exactly. The *greedy rule* says: as long as something remains to be paid, take the largest coin that is not larger than the rest.
+
+  Then the greedy rule pays $A$ with the smallest possible number of coins. Every other way to pay $A$ needs more coins.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.model
+  capability: recognise
+  reason: See the greedy rule as an algorithm whose result needs a proof.
+relations:
+- relation: same-idea-as
+  target: comb.matroids.greedy
+  reason: There the greedy choice is best for independent sets with weights.

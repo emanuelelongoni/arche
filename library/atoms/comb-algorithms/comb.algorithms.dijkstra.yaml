@@ -1,0 +1,29 @@
+id: comb.algorithms.dijkstra
+kind: statement
+cluster: comb-algorithms
+status: draft
+title: Shortest ways from one vertex
+gist: The nearest vertex that is not yet settled can be settled now.
+body: |-
+  Let a directed graph with $n\ge1$ vertices have lengths $\ell(x,y)\ge0$ on its arcs, and let $s$ be a vertex. *Dijkstra's algorithm* keeps for every vertex $v$ a value $D(v)$ and keeps a set $S$ of settled vertices. In the beginning $D(s)=0$, $D(v)=\infty$ for $v\ne s$, and $S$ is empty. Then it repeats the following.
+
+  (i) Among the vertices outside $S$ choose one, $u$, with the smallest value $D(u)$. If there is none, or if $D(u)=\infty$, stop.
+
+  (ii) Put $u$ into $S$. For every arc $(u,v)$ with $v\notin S$ replace $D(v)$ by the smaller of $D(v)$ and $D(u)+\ell(u,v)$.
+
+  Then the following hold.
+
+  (a) When the algorithm stops, $D(v)=d(s,v)$ for every vertex $v$.
+
+  (b) It makes at most $\frac{n(n-1)}2$ additions and at most $n(n-1)$ comparisons.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.lengths
+  capability: read
+  reason: Know walks, their lengths and the distance.
+- atom: comb.algorithms.model
+  capability: read
+  reason: Count additions and comparisons.

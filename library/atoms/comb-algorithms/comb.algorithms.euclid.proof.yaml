@@ -1,0 +1,64 @@
+id: comb.algorithms.euclid.proof
+kind: proof
+cluster: comb-algorithms
+status: draft
+title: Reading the remainders from the end
+gist: From the last remainder backwards, each remainder is at least the sum of the two after it.
+body: |-
+  *The idea*
+
+  Every quotient is at least $1$. So a remainder that comes earlier is at least the sum of the two that follow it. The Fibonacci numbers grow exactly at this rate.
+
+  *The argument*
+
+  *Step 1.* We have $a\ge F_{N+2}$ and $b\ge F_{N+1}$. Put $r_0=a$ and $r_1=b$, and let the divisions be $r_{i-1}=q_ir_i+r_{i+1}$ for $1\le i\le N$, with $r_0>r_1>\cdots>r_N>r_{N+1}=0$. Each $q_i$ is at least $1$, because $r_{i-1}>r_i$. So $r_{i-1}\ge r_i+r_{i+1}$. We show $r_{N-j}\ge F_{j+2}$ for $0\le j\le N$. For $j=0$ this says $r_N\ge1$. For $j=1$ it says $r_{N-1}\ge2$, which follows from $r_{N-1}>r_N\ge1$. For $j\ge2$ the inequality for $r_{N-j}$ follows from the two before it:
+  $$r_{N-j}\ge r_{N-j+1}+r_{N-j+2}\ge F_{j+1}+F_j=F_{j+2}.$$
+  The cases $j=N$ and $j=N-1$ are (a).
+
+  *Step 2.* The pair $F_{N+2},F_{N+1}$ needs exactly $N$ divisions. For $N=1$ the pair is $2,1$, and one division has remainder $0$. For $N\ge2$ we have $F_{N+2}=1\cdot F_{N+1}+F_N$ with $0<F_N<F_{N+1}$. So the first division leaves the pair $F_{N+1},F_N$, which needs $N-1$ divisions by induction. With (a) this proves (b).
+
+  *Step 3.* For every $c\ge0$ we have $F_{5c+2}\ge10^c$. For $i\ge3$ we have $F_i=F_{i-1}+F_{i-2}\le2F_{i-1}$, so $F_{i+1}=F_i+F_{i-1}\ge\frac32F_i$. Also $F_3=2F_2$. So $F_{i+1}\ge\frac32F_i$ for all $i\ge2$. Using the recursion several times gives
+  $$F_{i+5}=5F_{i+1}+3F_i\ge\tfrac{21}2F_i\ge10F_i\qquad(i\ge2).$$
+  Begin with $F_2=1$ and use this $c$ times.
+
+  *Step 4.* If $b$ has $c$ decimal digits, then $N\le5c$. Suppose that $N\ge5c+1$. By (a) and the third step $b\ge F_{N+1}\ge F_{5c+2}\ge10^c$. But a number with $c$ digits is less than $10^c$. This proves (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.algorithms.euclid
+requires:
+- atom: comb.algorithms.euclid
+  capability: read
+  reason: Know what $N$ counts.
+- atom: comb.count.fibonacci
+  capability: apply
+  reason: Use the recursion of $F_i$ to compare with the remainders.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $a\ge F_{N+2}$ and $b\ge F_{N+1}$.
+  title: Compare the remainders with the Fibonacci numbers
+- id: s2
+  output: The pair $F_{N+2},F_{N+1}$ needs exactly $N$ divisions.
+  title: Fibonacci numbers need all the divisions
+- id: s3
+  output: For every $c\ge0$ we have $F_{5c+2}\ge10^c$.
+  title: Compare with powers of ten
+- id: s4
+  output: If $b$ has $c$ decimal digits, then $N\le5c$.
+  title: Bound the number of divisions by the digits
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $a>b$.
+  used_in:
+  - s1
+- hypothesis: $b\ge1$.
+  used_in:
+  - s1

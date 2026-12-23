@@ -1,0 +1,38 @@
+id: comb.algorithms.false-greedy.witness
+kind: witness
+cluster: comb-algorithms
+status: draft
+title: Six paid with coins of one, three and four
+gist: The large coin leaves a rest that only small coins can pay.
+body: |-
+  *The coins*
+
+  Let the values be $1,3,4$ and let the amount be $6$.
+
+  *Two payments*
+
+  The greedy rule takes $4$. The rest is $2$, and it must be paid with $1+1$. So it needs three coins. But $6=3+3$ needs only two.
+
+  *What is true*
+
+  One coin is not enough for $6$, so two is the smallest number. By [[comb.algorithms.coins]] the greedy rule is best when every value divides the next one. Here $3$ does not divide $4$. That condition is sufficient but not necessary: with the values $1,2,5$ the greedy rule is also best.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: comb.algorithms.false-greedy
+requires:
+- atom: comb.algorithms.coins
+  capability: apply
+  reason: See which condition on the values is missing.
+relations:
+- relation: contrasts-with
+  target: comb.algorithms.coins
+  reason: There every value divides the next one, and the greedy rule is best.
+parts:
+- id: the-coins
+  title: The coins
+- id: two-payments
+  title: Two payments
+- id: what-is-true
+  title: What is true

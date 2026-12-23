@@ -1,0 +1,29 @@
+id: comb.algorithms.euclid
+kind: statement
+cluster: comb-algorithms
+status: draft
+title: The slowest inputs for Euclid's algorithm
+gist: Euclid's algorithm is slowest when every quotient is as small as possible, and this happens for Fibonacci
+  numbers.
+body: |-
+  Let $a>b\ge1$ be integers. Euclid's algorithm divides $a$ by $b$ with remainder, then $b$ by the remainder, and so on, until the remainder is $0$. The last divisor is the greatest common divisor. Let $N$ be the number of divisions. Let $F_0=0$, $F_1=1$ and $F_{i+1}=F_i+F_{i-1}$.
+
+  (a) We have $a\ge F_{N+2}$ and $b\ge F_{N+1}$.
+
+  (b) For every $N\ge1$ the pair $a=F_{N+2}$, $b=F_{N+1}$ needs exactly $N$ divisions. So it is the smallest pair that needs $N$ divisions.
+
+  (c) If $b$ has $c$ decimal digits, then $N\le5c$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.fibonacci
+  capability: read
+  reason: Know the numbers $F_n$ and their recursion.
+- atom: comb.algorithms.model
+  capability: recognise
+  reason: Here the counted operation is division with remainder.
+- atom: ring.euclid.coefficients
+  capability: recognise
+  reason: Know the chain of divisions with remainder.

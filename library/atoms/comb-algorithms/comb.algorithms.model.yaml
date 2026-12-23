@@ -1,0 +1,26 @@
+id: comb.algorithms.model
+kind: definition
+cluster: comb-algorithms
+status: draft
+title: Counting the work of an algorithm
+gist: A fair count names the operations that cost something and lets everything else be free.
+body: |-
+  An *algorithm* is a finite list of rules that says at each moment what to do next, where the next action may depend on what has been found so far. To say how much work it does, we fix which operations are counted.
+
+  (a) In the *comparison model* the input is a list $a_1,\ldots,a_n$ of real numbers. The algorithm learns about the numbers only by *comparisons*: it takes two of them and learns which one is smaller, or that they are equal. Each comparison costs $1$. Moving numbers and remembering answers cost nothing.
+
+  (b) In the *arithmetic model* each addition, subtraction, multiplication or comparison of two elements of the given number system costs $1$. Copying and reading are free.
+
+  The cost in the *worst case* for inputs of size $n$ is the largest cost that occurs among all inputs of size $n$. If the inputs of size $n$ are chosen at random with stated probabilities, the *expected cost* is the average of the costs, weighted with these probabilities.
+
+  An algorithm is *correct* if it stops for every allowed input and its result is the one that was asked for. The cost says nothing about this, so correctness needs a proof of its own.
+
+  A bound from above for the cost comes from one algorithm. A bound from below must hold for all algorithms at once, as in [[logic.complexity.sorting]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.complexity.sorting
+  capability: recognise
+  reason: See the same way of counting in the lower bound for sorting.

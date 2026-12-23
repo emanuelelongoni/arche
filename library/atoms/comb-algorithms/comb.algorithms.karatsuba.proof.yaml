@@ -1,0 +1,77 @@
+id: comb.algorithms.karatsuba.proof
+kind: proof
+cluster: comb-algorithms
+status: draft
+title: The middle coefficient from one product
+gist: The sum of the two mixed products is what remains of $(f_0+f_1)(g_0+g_1)$ when the two pure products are taken
+  away.
+body: |-
+  *The idea*
+
+  Cut both polynomials into a lower and an upper half. The product seems to need four products of halves, but two of them occur only as a sum.
+
+  *The argument*
+
+  *Step 1.* Let $h=2^{k-1}$ with $k\ge1$ and write $f=f_0+f_1X^h$ and $g=g_0+g_1X^h$ with halves of degree less than $h$. Then
+  $$fg=P+(Q-P-T)X^h+TX^{2h},\qquad P=f_0g_0,\quad T=f_1g_1,\quad Q=(f_0+f_1)(g_0+g_1).$$
+  Indeed $Q-P-T=f_0g_1+f_1g_0$, and this is the coefficient of $X^h$ when the product is multiplied out.
+
+  *Step 2.* If the products of polynomials with $h$ coefficients need $\mu$ multiplications and $\alpha$ additions and subtractions, then those with $2h$ coefficients need at most $3\mu$ multiplications and $3\alpha+8h-4$ additions and subtractions. The two sums $f_0+f_1$ and $g_0+g_1$ cost $2h$ additions. The polynomials $P$, $T$ and $Q$ have $2h-1$ coefficients each, so $Q-P-T$ costs $2(2h-1)$ subtractions. The polynomials $P$ and $TX^{2h}$ have no power of $X$ in common, and the power $X^{2h-1}$ occurs in neither of them. The middle term occupies the powers from $X^h$ to $X^{3h-2}$, which are $2h-1$ powers, and one of them is $X^{2h-1}$. So adding it costs $2h-2$ additions. The sum is $2h+4h-2+2h-2=8h-4$.
+
+  *Step 3.* For $n=2^k$ the numbers in (a) are enough. For $k=0$ one multiplication is enough, and $6-8+2=0$. By the second step the number of multiplications is multiplied by $3$ in each round, which gives $3^k$. For the additions and subtractions, induction gives
+  $$3\bigl(6\cdot3^{k-1}-8\cdot2^{k-1}+2\bigr)+4\cdot2^k-4=6\cdot3^k-8\cdot2^k+2.$$
+
+  *Step 4.* For every $n\ge1$ at most $21\,n^{\log_23}$ operations are enough. Choose $k\ge0$ with $n\le2^k<2n$, and add coefficients $0$ until there are $2^k$ of them. By (a) the total number of operations is at most $7\cdot3^k$, since $-8\cdot2^k+2<0$. And
+  $$3^k=(2^k)^{\log_23}<(2n)^{\log_23}=3\,n^{\log_23}.$$
+  Finally $\log_23<1.59$, because $3^{100}<2^{159}$. This gives (b). $\blacksquare$
+
+  *Remarks*
+
+  Whole numbers are multiplied in the same way: a number with decimal digits $a_0,a_1,\ldots$ is the value at $10$ of the polynomial with these coefficients. For $12\cdot34$ the three products are $1\cdot3=3$, $2\cdot4=8$ and $(1+2)(3+4)=21$. The middle coefficient is $21-3-8=10$, and $3\cdot100+10\cdot10+8=408$. Coefficients larger than $9$ must then be carried, and this work is not counted here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.algorithms.karatsuba
+requires:
+- atom: comb.algorithms.karatsuba
+  capability: read
+  reason: Know which operations are counted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $h=2^{k-1}$ with $k\ge1$ and write $f=f_0+f_1X^h$ and $g=g_0+g_1X^h$ with halves of degree less than
+    $h$.
+  title: Write the product with three products
+- id: s2
+  output: If the products of polynomials with $h$ coefficients need $\mu$ multiplications and $\alpha$ additions
+    and subtractions, then those with $2h$ coefficients need at most $3\mu$ multiplications and $3\alpha+8h-4$ additions
+    and subtractions.
+  title: Count one round
+  after:
+  - s1
+- id: s3
+  output: For $n=2^k$ the numbers in (a) are enough.
+  title: Solve the recursion
+  after:
+  - s2
+- id: s4
+  output: For every $n\ge1$ at most $21\,n^{\log_23}$ operations are enough.
+  title: Treat every length
+  after:
+  - s3
+hypotheses:
+- hypothesis: $R$ is commutative.
+  used_in: []
+  note: Not needed. The factors from $f$ always stand on the left, so the identity holds in every ring.
+- hypothesis: The degrees are less than $n$.
+  used_in:
+  - s1
+  - s2
+  - s4

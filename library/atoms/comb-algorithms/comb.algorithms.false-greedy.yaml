@@ -1,0 +1,17 @@
+id: comb.algorithms.false-greedy
+kind: refuted-claim
+cluster: comb-algorithms
+status: draft
+title: Is it always best to take the largest coin?
+gist: A rule that looks best at every single step need not be best in the end.
+body: Let $1=c_1<c_2<\cdots<c_r$ be the values of the coins, with enough coins of each value. Then for every amount
+  the greedy rule, which always takes the largest coin that is not larger than the rest, needs the smallest possible
+  number of coins.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.coins
+  capability: read
+  reason: Know the greedy rule.

@@ -1,0 +1,66 @@
+id: comb.algorithms.dijkstra.proof
+kind: proof
+cluster: comb-algorithms
+status: draft
+title: Where a walk leaves the settled vertices
+gist: Every walk to an unsettled vertex must pass a value that is at least the smallest one.
+body: |-
+  *The idea*
+
+  A value $D(v)$ is always the length of some walk, so it is never too small. It must be shown that it is not too large at the moment when $v$ is chosen.
+
+  *The argument*
+
+  *Step 1.* After each round the following hold: every finite $D(v)$ is the length of a walk from $s$ to $v$, and $D(y)\le D(x)+\ell(x,y)$ for every arc $(x,y)$ with $x\in S$ and $y\notin S$. The first is true in the beginning. If $D(v)$ is replaced by $D(u)+\ell(u,v)$, take the walk to $u$ and add the arc $(u,v)$. For the second, the inequality is made true when $x$ is put into $S$. After that $D(x)$ does not change, because only values outside $S$ are replaced, and $D(y)$ can only become smaller.
+
+  *Step 2.* When a vertex $u$ is chosen with $D(u)<\infty$, then $D(u)=d(s,u)$. We use induction on the rounds. In the first round $u=s$. Then $D(s)=0=d(s,s)$, because no walk has negative length. In a later round $s\in S$ and $u\notin S$. Consider any walk from $s$ to $u$. Let $(x,y)$ be its first arc with $x\in S$ and $y\notin S$. The part up to $x$ has length at least $d(s,x)$, and this is $D(x)$ by induction. The part after $y$ has length at least $0$. So the length of the walk is at least
+  $$D(x)+\ell(x,y)\ge D(y)\ge D(u),$$
+  where the last inequality holds because $u$ was chosen and $y$ was not. So $D(u)\le d(s,u)$. By the first step $D(u)$ is itself the length of a walk, and equality follows.
+
+  *Step 3.* When the algorithm stops, $D(v)=d(s,v)$ for all $v$. In every round one vertex is put into $S$, so there are at most $n$ rounds. For $v\in S$ the value was right when $v$ was chosen, and it has not changed. Let $v\notin S$. Then $D(v)=\infty$ for this and every other vertex outside $S$. If there were a walk from $s$ to $v$, it would have an arc $(x,y)$ with $x\in S$ and $y\notin S$, since $s\in S$. Then $D(y)\le D(x)+\ell(x,y)<\infty$, a contradiction. So $d(s,v)=\infty$. This is (a).
+
+  *Step 4.* At most $\frac{n(n-1)}2$ additions and $n(n-1)$ comparisons are made. Consider the round that begins with $i$ vertices outside $S$. Finding the smallest value needs $i-1$ comparisons. Then at most $i-1$ arcs lead from $u$ to a vertex outside $S$, and each costs one addition and one comparison. The numbers $i$ are different numbers from $1$ to $n$, and $\sum_{i=1}^n(i-1)=\frac{n(n-1)}2$. This gives (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.algorithms.dijkstra
+requires:
+- atom: comb.algorithms.dijkstra
+  capability: read
+  reason: Follow the two rules and the values $D(v)$.
+- atom: comb.algorithms.lengths
+  capability: apply
+  reason: Cut a walk in two and compare lengths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'After each round the following hold: every finite $D(v)$ is the length of a walk from $s$ to $v$, and
+    $D(y)\le D(x)+\ell(x,y)$ for every arc $(x,y)$ with $x\in S$ and $y\notin S$.'
+  title: Collect what is always true
+- id: s2
+  output: When a vertex $u$ is chosen with $D(u)<\infty$, then $D(u)=d(s,u)$.
+  title: A chosen vertex has the right value
+  after:
+  - s1
+- id: s3
+  output: When the algorithm stops, $D(v)=d(s,v)$ for all $v$.
+  title: The other vertices cannot be reached
+  after:
+  - s1
+  - s2
+- id: s4
+  output: At most $\frac{n(n-1)}2$ additions and $n(n-1)$ comparisons are made.
+  title: Count the operations
+hypotheses:
+- hypothesis: All lengths are at least $0$.
+  used_in:
+  - s2
+- hypothesis: The graph has finitely many vertices.
+  used_in:
+  - s3
+  - s4

@@ -1,0 +1,58 @@
+id: x.comb.algorithms.coin-systems.solution
+kind: solution
+cluster: comb-algorithms
+status: draft
+title: Exchanges, and a coin that is missed at thirty
+gist: Three exchanges are enough for the first system, and the second one fails as soon as three tens fit.
+body: |-
+  *The answer*
+
+  (a) Yes. (b) The amount $30$.
+
+  *The argument*
+
+  *Step 1.* In a best payment with the values $1,2,5$ the coins of values $1$ and $2$ are together worth at most $4$. Two coins of value $1$ can be exchanged for one $2$. Three coins of value $2$ can be exchanged for $5+1$, and $1+2+2$ for one $5$. Each exchange saves a coin. So a best payment has at most one $1$ and at most two $2$s, and not all three of them. The largest possible value is $2+2=4$.
+
+  *Step 2.* The greedy payment is the best one for the values $1,2,5$. By the first step a best payment of $A$ has exactly $\lfloor A/5\rfloor$ coins of value $5$, as the greedy payment has. The rest is $0,1,2,3$ or $4$. With at most one $1$ the only payments of these are nothing, $1$, $2$, $2+1$ and $2+2$. These are the greedy ones.
+
+  *Step 3.* With the values $1,10,25$ the greedy rule is best for every amount $A\le29$. For $A\le24$ only the values $1$ and $10$ can be used. Since $1$ divides $10$, the greedy rule is best by [[comb.algorithms.coins]]. For $25\le A\le29$ the greedy payment has $1+(A-25)=A-24\le5$ coins. Without the coin $25$ there are at most two coins of value $10$, and the rest of at least $A-20$ must be paid with ones. This needs at least $2+(A-20)=A-18$ coins, which is more.
+
+  *Step 4.* For $A=30$ the greedy rule needs six coins, and three are enough. It takes $25$ and then five coins of value $1$. But $30=10+10+10$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.comb.algorithms.coin-systems
+requires:
+- atom: comb.algorithms.coins
+  capability: reconstruct
+  reason: Use exchanges to limit the number of small coins.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a best payment with the values $1,2,5$ the coins of values $1$ and $2$ are together worth at most $4$.
+  title: Limit the small coins
+- id: s2
+  output: The greedy payment is the best one for the values $1,2,5$.
+  title: The greedy rule is best for the first system
+  after:
+  - s1
+- id: s3
+  output: With the values $1,10,25$ the greedy rule is best for every amount $A\le29$.
+  title: Below thirty the greedy rule is best for the second system
+- id: s4
+  output: For $A=30$ the greedy rule needs six coins, and three are enough.
+  title: At thirty it is not
+hypotheses:
+- hypothesis: The values are $1,2,5$ in (a).
+  used_in:
+  - s1
+  - s2
+- hypothesis: The values are $1,10,25$ in (b).
+  used_in:
+  - s3
+  - s4

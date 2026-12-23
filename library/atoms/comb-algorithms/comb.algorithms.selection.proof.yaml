@@ -1,0 +1,70 @@
+id: comb.algorithms.selection.proof
+kind: proof
+cluster: comb-algorithms
+status: draft
+title: The median of the medians of five
+gist: A number that is certainly not near either end removes a fixed part of the list.
+body: |-
+  *The idea*
+
+  Compare all numbers with one of them, the *pivot* $p$. Then the rank of $p$ is known, and only the numbers on one side of $p$ are still of interest. This is efficient if both sides are certainly much shorter than the whole list. A good pivot is found by the same algorithm, applied to a much shorter list.
+
+  *The argument*
+
+  *Step 1.* The following algorithm finds the $k$-th smallest number. If $n\le50$, compare every pair of numbers, and read off the answer. If $n>50$, form $m=\lfloor n/5\rfloor$ groups of five numbers, where at most four numbers remain without a group. Find the median of each group by comparing all its pairs. With the same algorithm find the number $p$ of rank $\lceil m/2\rceil$ among the $m$ medians. Compare $p$ with all other numbers. Let $A$ be the set of the numbers smaller than $p$ and $B$ the set of the larger ones.
+
+  If $k\le|A|$, look for the $k$-th smallest number of $A$. If $k=|A|+1$, the answer is $p$. If $k>|A|+1$, look for the number of rank $k-|A|-1$ in $B$. Each time the list is shorter than before, so the algorithm stops, and by induction its answer is right.
+
+  *Step 2.* For $n>50$ both $A$ and $B$ have at most $\frac{7n}{10}+\frac65$ elements. At least $\lceil m/2\rceil\ge\frac m2$ of the medians are at most $p$. In the group of such a median, three numbers are at most the median, and so at most $p$. This gives at least $\frac{3m}2$ numbers that are not in $B$. In the same way $m-\lceil m/2\rceil+1\ge\frac m2$ of the medians are at least $p$, and this gives at least $\frac{3m}2$ numbers that are not in $A$. Since $m\ge\frac{n-4}5$, each of the two sets has at most
+  $$n-\frac{3m}2\le n-\frac{3(n-4)}{10}=\frac{7n}{10}+\frac65$$
+  elements.
+
+  *Step 3.* The algorithm makes at most $40n$ comparisons. Use induction on $n$. For $n\le50$ there are $\frac{n(n-1)}2\le25n$ pairs. Let $n>50$. Five numbers have ten pairs, so the medians of the groups cost $10m\le2n$ comparisons. Comparing $p$ with the other numbers costs less than $n$. By induction, finding $p$ costs at most $40m\le8n$, and the search in $A$ or $B$ costs at most $40\bigl(\frac{7n}{10}+\frac65\bigr)=28n+48$. Together this is at most
+  $$2n+n+8n+28n+48=39n+48\le40n,$$
+  because $n\ge48$. $\blacksquare$
+
+  *Remarks*
+
+  The two shorter lists have together at most $\frac n5+\frac{7n}{10}$ elements, up to a constant. This is less than $n$, and therefore the total cost stays proportional to $n$. With groups of three the same count gives $\frac n3+\frac{2n}3=n$, and the argument no longer works.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.algorithms.selection
+requires:
+- atom: comb.algorithms.selection
+  capability: read
+  reason: Know what has to be found and at what cost.
+- atom: comb.algorithms.model
+  capability: apply
+  reason: Count only comparisons and add them up over the calls.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The following algorithm finds the $k$-th smallest number.
+  title: State the algorithm
+- id: s2
+  output: For $n>50$ both $A$ and $B$ have at most $\frac{7n}{10}+\frac65$ elements.
+  title: The pivot is far from both ends
+  after:
+  - s1
+- id: s3
+  output: The algorithm makes at most $40n$ comparisons.
+  title: Bound the cost
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The numbers are different.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $1\le k\le n$.
+  used_in:
+  - s1

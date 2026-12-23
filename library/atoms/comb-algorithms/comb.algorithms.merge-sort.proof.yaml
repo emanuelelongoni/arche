@@ -1,0 +1,67 @@
+id: comb.algorithms.merge-sort.proof
+kind: proof
+cluster: comb-algorithms
+status: draft
+title: Merging is cheap, and halving ends soon
+gist: Each level of the halving costs fewer than $n$ comparisons, and there are $\lceil\log_2n\rceil$ levels.
+body: |-
+  *The idea*
+
+  The first number of a sorted piece is its smallest. So the smallest number of two sorted pieces is found with a single comparison.
+
+  *The argument*
+
+  *Step 1.* Merging two increasing lists of lengths $p,q\ge1$ gives an increasing list of all their numbers and needs at most $p+q-1$ comparisons. At each moment the smaller of the two first numbers is at most every number that is still in the pieces. So every number is moved after numbers that are at most as large, and the result is increasing. Each comparison moves one number. The last number is moved without a comparison, because the other piece is then empty.
+
+  *Step 2.* Merge sort returns the given numbers in increasing order. This is true for $n=1$. For $n\ge2$ both pieces are shorter than $n$ and not empty. By induction they are sorted correctly, and merging them is correct by the first step. This is (a).
+
+  *Step 3.* For $n\le2^k$ merge sort makes at most $nk$ comparisons. Use induction on $k$. For $k=0$ we have $n=1$ and no comparison is made. Let $k\ge1$ and $n\ge2$. Both pieces have at most $2^{k-1}$ numbers, since $\lceil n/2\rceil\le2^{k-1}$. By induction they need together at most
+  $$\lfloor n/2\rfloor(k-1)+\lceil n/2\rceil(k-1)=n(k-1)$$
+  comparisons. Merging needs at most $n-1$ more, and $n(k-1)+n-1<nk$. For $n=1$ nothing is to be shown. The smallest $k$ with $n\le2^k$ is $\lceil\log_2n\rceil$, and this gives (b).
+
+  *Step 4.* Every method needs more than $w-3n$ comparisons in the worst case. By (b), $w\le n\lceil\log_2n\rceil<n\log_2n+n$. By [[logic.complexity.sorting]] every method needs at least $n\log_2n-n\log_2e$ comparisons. Since $e<4$, we have $\log_2e<2$. So this number is larger than $n\log_2n-2n>w-3n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.algorithms.merge-sort
+requires:
+- atom: comb.algorithms.merge-sort
+  capability: read
+  reason: Follow the rules for cutting and merging.
+- atom: logic.complexity.sorting
+  capability: apply
+  reason: Bound from below what every method needs.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Merging two increasing lists of lengths $p,q\ge1$ gives an increasing list of all their numbers and needs
+    at most $p+q-1$ comparisons.
+  title: Merging is correct and cheap
+- id: s2
+  output: Merge sort returns the given numbers in increasing order.
+  title: The result is sorted
+  after:
+  - s1
+- id: s3
+  output: For $n\le2^k$ merge sort makes at most $nk$ comparisons.
+  title: Add up the comparisons
+  after:
+  - s1
+- id: s4
+  output: Every method needs more than $w-3n$ comparisons in the worst case.
+  title: Compare with the lower bound
+  after:
+  - s3
+hypotheses:
+- hypothesis: The pieces have lengths $\lfloor n/2\rfloor$ and $\lceil n/2\rceil$.
+  used_in:
+  - s2
+  - s3
+- hypothesis: The numbers are different in (c).
+  used_in:
+  - s4

@@ -1,0 +1,42 @@
+id: comb.algorithms.eg-five-towns
+kind: example
+cluster: comb-algorithms
+status: draft
+title: Five towns and six one-way roads
+gist: The value of one town is improved once before it becomes final, and a detour wins.
+body: |-
+  *The roads*
+
+  The vertices are $s,a,b,c,e$. The arcs and their lengths are
+  $$\ell(s,a)=4,\quad\ell(s,b)=1,\quad\ell(b,a)=2,\quad\ell(a,c)=1,\quad\ell(b,c)=5,\quad\ell(c,e)=3.$$
+
+  *The rounds*
+
+  Each line shows the vertex that is chosen and the values after the round.
+  $$\begin{array}{c|ccccc}\text{chosen}&D(s)&D(a)&D(b)&D(c)&D(e)\\\hline s&0&4&1&\infty&\infty\\b&0&3&1&6&\infty\\a&0&3&1&4&\infty\\c&0&3&1&4&7\\e&0&3&1&4&7\end{array}$$
+
+  By [[comb.algorithms.dijkstra]] the last line contains the distances from $s$.
+
+  *What the numbers say*
+
+  The direct road to $a$ has length $4$, but the way over $b$ has length $1+2=3$. The value $D(a)=4$ was only the length of some walk. It was corrected before $a$ was chosen. The shortest way to $e$ is $s,b,a,c,e$ with length $1+2+1+3=7$.
+
+  Each of the six arcs led to an unsettled vertex, so there were $6$ additions. The bound for five vertices is $\frac{5\cdot4}2=10$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.dijkstra
+  capability: apply
+  reason: Carry out the rounds and know that the final values are distances.
+- atom: comb.algorithms.lengths
+  capability: read
+  reason: Read the list of arcs with their lengths.
+parts:
+- id: the-roads
+  title: The roads
+- id: the-rounds
+  title: The rounds
+- id: what-the-numbers-say
+  title: What the numbers say

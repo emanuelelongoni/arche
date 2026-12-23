@@ -1,0 +1,108 @@
+id: comb.algorithms.union-find.proof
+kind: proof
+cluster: comb-algorithms
+status: draft
+title: Charging the steps to finds and to elements
+gist: A step that does not reach a higher group of ranks gives the element a parent of higher rank, and this can
+  happen only a few times.
+body: |-
+  *The idea*
+
+  A single find may be expensive, but then it makes the paths shorter for later finds. We divide the steps into two kinds. The steps of one kind are few in each find. The steps of the other kind are few for each element, over the whole time.
+
+  *The argument*
+
+  *Step 1.* The rank of an element that is not a root never changes again, and it is smaller than the rank of its parent. When an element $x$ gets a new parent by a find, the new parent has at least the rank of the old one, and a larger rank if the old parent was not a root. Only the rank of a root is ever increased, and an element that is no longer a root never becomes one again. When $u$ is linked under $v$, the rank of $v$ is afterwards larger than that of $u$. Later the rank of $v$ can only grow. Along a path from an element to its root the ranks therefore increase at every step. So the root has a larger rank than every other element of the path. A find replaces parents only by this root.
+
+  *Step 2.* For every $r\ge0$ at most $\frac n{2^r}$ elements ever reach the rank $r$. First, a class whose root has rank $r$ has at least $2^r$ elements. This is true in the beginning, and a root gets the rank $r+1$ only when two classes with roots of rank $r$ are united. Now consider for each element $y$ that reaches the rank $r$ the class $K_y$ of $y$ at that moment. It has at least $2^r$ elements. For two different elements $y$ and $y'$ the sets $K_y$ and $K_{y'}$ have no common element. Suppose that $z$ is in both, and that $y$ reached the rank $r$ first. When $y'$ reaches the rank $r$, the root of $z$ is $y'$, so $y$ is no longer the root of $z$. Then $z$ has a root of rank larger than $r$, because the rank of the root of $z$ grows whenever that root is replaced. But $y'$ has rank $r$, a contradiction. So the sets $K_y$ are disjoint, and there are at most $\frac n{2^r}$ of them.
+
+  *Step 3.* Every find costs at most $\log_2n$. If some element has rank $r$, then $1\le\frac n{2^r}$, so $r\le\log_2n$. Along the path the ranks increase at every step, from at least $0$ to at most $\log_2n$. This is (a).
+
+  *Step 4.* Put $L=\log^*n$. Every rank belongs to exactly one of the $L$ groups $G_0=\{0,1\}$ and $G_j=\{t_{j-1}+1,\ldots,t_j\}$ with $1\le j\le L-1$. Since $n\ge2$, we have $L\ge1$. From $n\le t_L=2^{t_{L-1}}$ we get $\log_2n\le t_{L-1}$, and no rank is larger than $\log_2n$.
+
+  *Step 5.* In all finds together, at most $mL$ steps lead to a root or to an element whose rank is in a higher group. In one find a single step leads to the root. The ranks increase along the path, so at most $L-1$ steps lead from one group to a higher one.
+
+  *Step 6.* All other steps together are at most $n+\frac{(L-1)n}2$. Such a step leads from an element $x$ to a parent that is not a root and has its rank in the same group as $x$. The rank of $x$ is then fixed. After the find $x$ has a parent of larger rank. So each time $x$ makes such a step, the rank of its parent is another element of the group, larger than all earlier ones and larger than the rank of $x$.
+
+  If the group is $G_0$, the parent has rank $1$, and this happens at most once for $x$. There are at most $n$ such elements, so this gives at most $n$ steps. If the group is $G_j$ with $j\ge1$, it happens fewer than $t_j$ times for $x$. The elements with rank in $G_j$ have reached the rank $t_{j-1}+1$. By the second step there are at most
+  $$\frac n{2^{t_{j-1}+1}}=\frac n{2t_j}$$
+  of them. So each of the $L-1$ groups $G_j$ with $j\ge1$ gives at most $\frac n2$ steps.
+
+  *Step 7.* All finds together cost at most $(m+n)L$. The two counts give at most
+  $$mL+n+\frac{(L-1)n}2=mL+\frac{(L+1)n}2\le mL+nL,$$
+  because $L\ge1$. This is (b). $\blacksquare$
+
+  *Remarks*
+
+  The bound is not the best one. A finer division of the ranks replaces $\log^*n$ by a function that grows even more slowly, the inverse of Ackermann's function. This is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.algorithms.union-find
+requires:
+- atom: comb.algorithms.union-find
+  capability: read
+  reason: Know the tower $t_j$ and the two bounds.
+- atom: comb.algorithms.forest
+  capability: apply
+  reason: Follow how links and finds change parents and ranks.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The rank of an element that is not a root never changes again, and it is smaller than the rank of its
+    parent.
+  title: Follow the ranks
+- id: s2
+  output: For every $r\ge0$ at most $\frac n{2^r}$ elements ever reach the rank $r$.
+  title: Few elements have a high rank
+  after:
+  - s1
+- id: s3
+  output: Every find costs at most $\log_2n$.
+  title: Bound a single find
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Put $L=\log^*n$.
+  title: Put the ranks into groups
+  after:
+  - s2
+- id: s5
+  output: In all finds together, at most $mL$ steps lead to a root or to an element whose rank is in a higher group.
+  title: Count the steps that are charged to finds
+  after:
+  - s1
+  - s4
+- id: s6
+  output: All other steps together are at most $n+\frac{(L-1)n}2$.
+  title: Count the steps that are charged to elements
+  after:
+  - s1
+  - s2
+  - s4
+- id: s7
+  output: All finds together cost at most $(m+n)L$.
+  title: Add both counts
+  after:
+  - s5
+  - s6
+hypotheses:
+- hypothesis: Roots are linked by rank.
+  used_in:
+  - s1
+  - s2
+- hypothesis: Every find ends with path compression.
+  used_in:
+  - s6
+- hypothesis: $n\ge2$.
+  used_in:
+  - s4
+  - s7

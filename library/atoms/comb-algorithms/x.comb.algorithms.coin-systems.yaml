@@ -1,0 +1,28 @@
+id: x.comb.algorithms.coin-systems
+kind: problem
+cluster: comb-algorithms
+status: draft
+title: Two systems of coins
+gist: One system does not have the divisibility that makes greed safe, and the other has lost a coin.
+body: |-
+  The greedy rule always takes the largest coin that is not larger than the rest.
+
+  (a) The coins have the values $1,2,5$. Does the greedy rule need the smallest possible number of coins for every amount?
+
+  (b) The coins have the values $1,10,25$. What is the smallest amount for which the greedy rule needs more coins than necessary?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algorithms.coins
+  capability: read
+  reason: Know the greedy rule for paying an amount.
+exercises:
+- atom: comb.algorithms.coins
+  capability: reconstruct
+- atom: comb.algorithms.false-greedy.witness
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

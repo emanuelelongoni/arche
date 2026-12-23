@@ -12,13 +12,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $L=K(\alpha)$ have degree $n$, and let $g$ be the minimal polynomial of $\alpha$. Then $\operatorname{Tr}\bigl(\frac{\alpha^i}{g'(\alpha)}\bigr)$ is $0$ for $0\le i\le n-2$ and $1$ for $i=n-1$. Let $\alpha_1,\ldots,\alpha_n$ be the conjugates of $\alpha$. They are different. The polynomial $X^i$ with $i<n$ is determined by its values at them [[ring.interpolation.lagrange]]:
+  *Step 1.* If $L=K(\alpha)$ has degree $n$ and $g$ is the minimal polynomial of $\alpha$, then $\operatorname{Tr}\bigl(\frac{\alpha^i}{g'(\alpha)}\bigr)$ is $0$ for $0\le i\le n-2$ and $1$ for $i=n-1$. Let $\alpha_1,\ldots,\alpha_n$ be the conjugates of $\alpha$. They are different. The polynomial $X^i$ with $i<n$ is determined by its values at them [[ring.interpolation.lagrange]]:
   $$X^i=\sum_{j=1}^n\alpha_j^i\,\frac{g(X)}{(X-\alpha_j)\,g'(\alpha_j)}.$$
   Compare the coefficients of $X^{n-1}$. The fractions $\frac{g(X)}{X-\alpha_j}$ are monic of degree $n-1$. So $\sum_j\frac{\alpha_j^i}{g'(\alpha_j)}$ is $1$ for $i=n-1$ and $0$ for smaller $i$.
 
   *Step 2.* If $\mathcal O_L=\mathcal O_K[\alpha]$, then $\operatorname{Tr}(yx)\in\mathcal O_K$ for all $x\in\mathcal O_L$ if and only if $v_L(y)\ge-v_L(g'(\alpha))$. The powers $1,\alpha,\ldots,\alpha^{n-1}$ are a basis of $\mathcal O_L$ over $\mathcal O_K$. Write $y=\frac1{g'(\alpha)}\sum_{i<n}c_i\alpha^i$ with $c_i\in K$. The condition on $y$ says that the numbers $\operatorname{Tr}(y\alpha^j)=\sum_ic_it_{i+j}$ are in $\mathcal O_K$ for $0\le j<n$, where $t_m=\operatorname{Tr}\bigl(\frac{\alpha^m}{g'(\alpha)}\bigr)$. All $t_m$ are in $\mathcal O_K$, because $\alpha^m$ is a combination of $1,\ldots,\alpha^{n-1}$ with coefficients in $\mathcal O_K$. By the first step the matrix $(t_{i+j})$ has $0$ where $i+j<n-1$ and $1$ where $i+j=n-1$. So its determinant is $\pm1$, and the condition means that all $c_i$ are in $\mathcal O_K$. This says $g'(\alpha)\,y\in\mathcal O_L$. By [[nt.local-fields.monogenic]] there is always such an $\alpha$. So $d$ exists, $d=v_L(g'(\alpha))\ge0$, and (a) holds.
 
-  *Step 3.* If $L/K$ is unramified, then $d(L/K)=0$. In general let $K'$ be the largest unramified extension of $K$ in $L$. Then $d(L/K)=d(L/K')$. For the first assertion let $\mathcal O_L=\mathcal O_K[\alpha]$. The class of $\alpha$ generates $k_L$ over $k_K$, and this extension has degree $[L:K]$. So the class of $g$ is the minimal polynomial of the class of $\alpha$. It has simple roots because $k_K$ is finite [[ring.multiple.finite]], so $g'(\alpha)$ is a unit. For the second assertion let $y\in L$, and let $I$ be the set of all $\operatorname{Tr}_{L/K'}(yx)$ with $x\in\mathcal O_L$. It is a module over $\mathcal O_{K'}$. By transitivity of the trace the condition for $L/K$ says $\operatorname{Tr}_{K'/K}(I)\subseteq\mathcal O_K$. By the first assertion for $K'/K$ this means $I\subseteq\mathcal O_{K'}$, which is the condition for $L/K'$.
+  *Step 3.* If $L/K$ is unramified, then $d(L/K)=0$, and in general $d(L/K)=d(L/K')$, where $K'$ is the largest unramified extension of $K$ in $L$. For the first assertion let $\mathcal O_L=\mathcal O_K[\alpha]$. The class of $\alpha$ generates $k_L$ over $k_K$, and this extension has degree $[L:K]$. So the class of $g$ is the minimal polynomial of the class of $\alpha$. It has simple roots because $k_K$ is finite [[ring.multiple.finite]], so $g'(\alpha)$ is a unit. For the second assertion let $y\in L$, and let $I$ be the set of all $\operatorname{Tr}_{L/K'}(yx)$ with $x\in\mathcal O_L$. It is a module over $\mathcal O_{K'}$. By transitivity of the trace the condition for $L/K$ says $\operatorname{Tr}_{K'/K}(I)\subseteq\mathcal O_K$. By the first assertion for $K'/K$ this means $I\subseteq\mathcal O_{K'}$, which is the condition for $L/K'$.
 
   *Step 4.* We have $d\ge e-1$, with equality if and only if $p$ does not divide $e$. By the third step we may replace $K$ by $K'$ and assume that $L/K$ is totally ramified of degree $e$ [[nt.local-fields.unramified]]. Let $\pi$ be a uniformiser of $L$ with the minimal polynomial $g=X^e+\sum_{i<e}a_iX^i$, an Eisenstein polynomial [[nt.local-fields.totally]]. By the second step
   $$d=v_L(g'(\pi))=v_L\Bigl(e\pi^{e-1}+\sum_{i=1}^{e-1}ia_i\pi^{i-1}\Bigr).$$
@@ -59,7 +59,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $L=K(\alpha)$ have degree $n$, and let $g$ be the minimal polynomial of $\alpha$.
+  output: If $L=K(\alpha)$ has degree $n$ and $g$ is the minimal polynomial of $\alpha$, then $\operatorname{Tr}\bigl(\frac{\alpha^i}{g'(\alpha)}\bigr)$
+    is $0$ for $0\le i\le n-2$ and $1$ for $i=n-1$.
   title: Euler's formula
 - id: s2
   output: If $\mathcal O_L=\mathcal O_K[\alpha]$, then $\operatorname{Tr}(yx)\in\mathcal O_K$ for all $x\in\mathcal
@@ -68,7 +69,8 @@ steps:
   after:
   - s1
 - id: s3
-  output: If $L/K$ is unramified, then $d(L/K)=0$.
+  output: If $L/K$ is unramified, then $d(L/K)=0$, and in general $d(L/K)=d(L/K')$, where $K'$ is the largest unramified
+    extension of $K$ in $L$.
   title: The unramified part
   after:
   - s2
@@ -91,3 +93,12 @@ hypotheses:
 - hypothesis: L/K is Galois, in (c)
   used_in:
   - s5
+lean:
+  path: lean/Arche/Lessons/LocalFields/Different.lean
+  declaration: Arche.Lessons.LocalFields.Different.different
+  scope: For a finite separable extension L/K of local fields there is exactly one integer d ≥ 0 with the property
+    of the trace, and this d satisfies (a), (b) and, if L/K is Galois, (c), where the sum over all i ≥ 0 has only
+    finitely many nonzero terms. The steps are euler (Lagrange interpolation at the conjugates), isDiffExp_generator
+    (the matrix (t_{i+j}) of determinant ±1), isDiffExp_unramified with isDiffExp_tower, exists_bound and ord_derivative_galois,
+    as in the text. The trace is Mathlib's trace of the multiplication, and its description as the sum over the
+    embeddings is taken from Mathlib.

@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* A root of unity $\eta\in L$ of order $p^2$ satisfies $v_L(\eta-1)=1$, and one of order $p$ satisfies $v_L(\eta-1)=p$. The first assertion is the first step for $\eta$ in place of $\zeta$. For the second one the $p-1$ roots of unity $\eta$ of order $p$ are the roots of $1+X+\cdots+X^{p-1}$. So the product of all $1-\eta$ is $p$. They are conjugates of each other, as powers of $\zeta^p$, so all $1-\eta$ have the same value. It is $\frac{v_L(p)}{p-1}=\frac{p(p-1)}{p-1}=p$.
 
-  *Step 3.* We have $G_0=G$. For $1\le i\le p-1$ the group $G_i$ is $\{\sigma_a:a\equiv1\pmod p\}$, and $G_i=1$ for $i\ge p$. The extension is totally ramified, so $G_0=G$. Since $\mathcal O_L=\mathbb Z_p[\pi]$ [[nt.local-fields.totally]], $\sigma_a\in G_i$ if and only if $v_L(\sigma_a(\pi)-\pi)\ge i+1$. We have $\sigma_a(\pi)-\pi=\zeta^a-\zeta=\zeta(\zeta^{a-1}-1)$. If $p\nmid a-1$, then $\zeta^{a-1}$ has order $p^2$, and the value is $1$. If $p\mid a-1$ and $p^2\nmid a-1$, then the order is $p$, and the value is $p$. If $p^2\mid a-1$, then $\sigma_a=1$.
+  *Step 3.* We have $G_0=G$, for $1\le i\le p-1$ the group $G_i$ is $\{\sigma_a:a\equiv1\pmod p\}$ and has $p$ elements, and $G_i=1$ for $i\ge p$. The extension is totally ramified, so $G_0=G$. Since $\mathcal O_L=\mathbb Z_p[\pi]$ [[nt.local-fields.totally]], $\sigma_a\in G_i$ if and only if $v_L(\sigma_a(\pi)-\pi)\ge i+1$. We have $\sigma_a(\pi)-\pi=\zeta^a-\zeta=\zeta(\zeta^{a-1}-1)$. If $p\nmid a-1$, then $\zeta^{a-1}$ has order $p^2$, and the value is $1$. If $p\mid a-1$ and $p^2\nmid a-1$, then the order is $p$, and the value is $p$. If $p^2\mid a-1$, then $\sigma_a=1$. There are $p$ classes $a$ modulo $p^2$ with $a\equiv1\pmod p$.
 
   *Step 4.* We have $d(L/\mathbb Q_p)=p(2p-3)$. By [[nt.local-fields.different]] and the third step
   $$d=\bigl(p(p-1)-1\bigr)+(p-1)(p-1)=2p^2-3p.$$
@@ -55,7 +55,8 @@ steps:
   after:
   - s1
 - id: s3
-  output: We have $G_0=G$.
+  output: We have $G_0=G$, for $1\le i\le p-1$ the group $G_i$ is $\{\sigma_a:a\equiv1\pmod p\}$ and has $p$ elements,
+    and $G_i=1$ for $i\ge p$.
   title: The ramification groups
   after:
   - s1
@@ -71,3 +72,12 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/LocalFields/Cyclotomic.lean
+  declaration: Arche.Lessons.LocalFields.Cyclotomic.cyclotomic
+  scope: 'For every prime p, p = 2 included, and a root of unity ζ of order p² in any extension field of ℚ_p: L
+    = ℚ_p(ζ) is Galois and totally ramified of degree p(p-1), ζ - 1 is a uniformiser, the automorphisms σ_a and
+    the isomorphism of G with the units modulo p², all groups G_i with their orders, and d = p(2p-3) as the only
+    exponent of the different. The four steps follow the text; that Φ(X+1) satisfies Eisenstein''s condition is
+    taken from Mathlib, as the text cites it. That G_i has p elements for 1 ≤ i ≤ p-1, which the text states without
+    proof, is proved as the order of the kernel of the reduction from units modulo p² to units modulo p.'

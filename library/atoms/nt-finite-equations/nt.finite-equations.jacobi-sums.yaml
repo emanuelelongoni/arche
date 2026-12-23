@@ -1,0 +1,21 @@
+id: nt.finite-equations.jacobi-sums
+kind: statement
+cluster: nt-finite-equations
+status: draft
+title: Jacobi sums
+gist: Counting solutions of a linear equation with characters as weights leads to products of Gauss sums.
+body: |-
+  Let $\chi_1,\ldots,\chi_k$ be multiplicative characters of $F$, all different from $\epsilon$, with $k\ge2$. For $b\in F$ let
+  $$J_b(\chi_1,\ldots,\chi_k)=\sum_{t_1+\cdots+t_k=b}\chi_1(t_1)\cdots\chi_k(t_k),\qquad\chi=\chi_1\cdots\chi_k.$$
+
+  (a) If $\chi\ne\epsilon$, then $J_b=\chi(b)\,\dfrac{g(\chi_1)\cdots g(\chi_k)}{g(\chi)}$ for all $b$. So $J_0=0$ and $|J_b|=q^{(k-1)/2}$ for $b\ne0$.
+
+  (b) If $\chi=\epsilon$, then $J_0=\dfrac{q-1}q\,g(\chi_1)\cdots g(\chi_k)$ and $J_b=-\dfrac1q\,g(\chi_1)\cdots g(\chi_k)$ for $b\ne0$. So $|J_b|=q^{(k-2)/2}$ for $b\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.finite-equations.gauss-sums
+  capability: read
+  reason: Know Gauss sums and their absolute value.

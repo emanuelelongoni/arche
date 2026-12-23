@@ -1,0 +1,52 @@
+id: nt.finite-equations.cubic.proof
+kind: proof
+cluster: nt-finite-equations
+status: draft
+title: A Jacobi sum in the ring of the cube roots of unity
+gist: The sum is an element of norm p, and the cube of a Gauss sum determines it modulo three.
+body: |-
+  *The idea*
+
+  Let $\omega=e^{2\pi i/3}$. For $p\equiv1\pmod3$ let $\chi$ be a character with values in $\{1,\omega,\omega^2\}$, $\chi\ne\epsilon$, and $J=J_1(\chi,\chi)=a+b\omega$ with integers $a,b$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. As $3$ does not divide $p-1$, $x\mapsto x^3$ is a bijection. So $N$ is the number of the solutions of $u+v=1$.
+
+  *Step 2.* For $p\equiv1\pmod3$ we have $N=p-2+(2a-b)$ and $4p=(2a-b)^2+3b^2$. By [[nt.finite-equations.diagonal]] $N=p+J_1(\chi,\chi)+J_1(\bar\chi,\bar\chi)+2J_1(\chi,\bar\chi)$. By [[nt.finite-equations.jacobi-sums]] $J_1(\chi,\bar\chi)=-\frac1pg(\chi)g(\bar\chi)=-\chi(-1)=-1$, since $-1=(-1)^3$. The other two are $J$ and $\bar J$, and $J+\bar J=2a-b$. As $\chi^2=\bar\chi\ne\epsilon$, $|J|^2=p$, and $|J|^2=a^2-ab+b^2$.
+
+  *Step 3.* We have $b\equiv0$ and $a\equiv-1\pmod3$. So $A=2a-b$ and $B=\frac b3$ satisfy (b). From $g(\chi)^2=J\,g(\bar\chi)$ and $g(\chi)g(\bar\chi)=p$ we get $g(\chi)^3=pJ$. In the ring of the algebraic integers a cube of a sum is modulo $3$ the sum of the cubes. So $pJ\equiv\sum_{t\ne0}\chi(t)^3\psi(3t)=\sum_{t\ne0}\psi(3t)=-1\pmod3$. As $p\equiv1\pmod3$, $J+1$ is divisible by $3$, so $\frac{a+1}3+\frac b3\omega$ is an algebraic integer. So both quotients are integers.
+
+  *Step 4.* $A$ is determined. Let $4p=A^2+27B^2=C^2+27D^2$. Then $p$ divides $A^2D^2-B^2C^2=4p(D^2-B^2)$, so after a change of the sign of $D$ it divides $AD-BC$. We have $16p^2=(AC+27BD)^2+27(AD-BC)^2$. As $27p^2>16p^2$, $AD=BC$. So $(C,D)$ is a multiple of $(A,B)$, and as both give the same number $4p$, $C=\pm A$. The condition modulo $3$ fixes the sign. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.finite-equations.cubic
+requires:
+- atom: nt.finite-equations.diagonal
+  capability: apply
+  reason: Express the number of solutions by Jacobi sums.
+- atom: nt.finite-equations.jacobi-sums
+  capability: apply
+  reason: Know the size of the sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Primes with remainder two
+- id: s2
+  output: For $p\equiv1\pmod3$ we have $N=p-2+(2a-b)$ and $4p=(2a-b)^2+3b^2$.
+  title: The Jacobi sum
+- id: s3
+  output: We have $b\equiv0$ and $a\equiv-1\pmod3$.
+  title: The remainder modulo three
+  after:
+  - s2
+- id: s4
+  output: $A$ is determined.
+  title: Uniqueness

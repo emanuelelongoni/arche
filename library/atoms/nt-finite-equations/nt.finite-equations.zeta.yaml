@@ -1,0 +1,22 @@
+id: nt.finite-equations.zeta
+kind: statement
+cluster: nt-finite-equations
+status: draft
+title: Weil's observation
+gist: For equations with equal powers the numbers of solutions in all larger fields follow a simple law with numbers
+  of a known size.
+body: |-
+  (Weil) Let $n$ divide $q-1$, let $r\ge1$ and $a_0,\ldots,a_r\in F^\times$. Let $N_s$ be the number of the points $(x_0:\cdots:x_r)$ of the projective space over $F_s$ with $a_0x_0^n+\cdots+a_rx_r^n=0$. There are complex numbers $\alpha_1,\ldots,\alpha_m$ with $|\alpha_i|=q^{(r-1)/2}$ and
+  $$N_s=1+q^s+q^{2s}+\cdots+q^{(r-1)s}+(-1)^{r+1}\sum_{i=1}^m\alpha_i^s\qquad\text{for all }s\ge1.$$
+  So $\exp\Bigl(\sum_{s\ge1}N_s\frac{Y^s}s\Bigr)$ is a rational function of $Y$, namely $\dfrac{\bigl(\prod_i(1-\alpha_iY)\bigr)^{(-1)^r}}{(1-Y)(1-qY)\cdots(1-q^{r-1}Y)}$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.finite-equations.hasse-davenport
+  capability: read
+  reason: Know how Gauss sums change in larger fields.
+- atom: nt.finite-equations.jacobi-sums
+  capability: read
+  reason: Know Jacobi sums.

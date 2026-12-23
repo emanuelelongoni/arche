@@ -1,0 +1,18 @@
+id: nt.finite-equations.stepanov
+kind: statement
+cluster: nt-finite-equations
+status: draft
+title: Solutions of an equation with a square
+gist: The values of a polynomial of odd degree are squares about half of the time, and this can be shown with elementary
+  means.
+body: |-
+  (Stepanov) Let $p$ be an odd prime and $f$ a polynomial over $\mathbb Z/p$ of odd degree $d\ge3$. The number $N$ of the pairs $(x,y)$ modulo $p$ with $y^2=f(x)$ satisfies
+  $$|N-p|\le10\,d\sqrt p.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.finite-equations.diagonal
+  capability: read
+  reason: Know the bound for equations with powers.

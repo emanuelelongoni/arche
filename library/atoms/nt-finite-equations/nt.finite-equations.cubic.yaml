@@ -1,0 +1,21 @@
+id: nt.finite-equations.cubic
+kind: statement
+cluster: nt-finite-equations
+status: draft
+title: Gauss's count for a cubic curve
+gist: The number of solutions of an equation of degree three modulo p is given by writing four times p as a square
+  plus twenty-seven times a square.
+body: |-
+  (Gauss) Let $p\ne3$ be a prime, and let $N$ be the number of the pairs $(x,y)$ modulo $p$ with $x^3+y^3=1$.
+
+  (a) If $p\equiv2\pmod3$, then $N=p$.
+
+  (b) If $p\equiv1\pmod3$, there are integers $A,B$ with $4p=A^2+27B^2$ and $A\equiv1\pmod3$, and $N=p-2+A$ for such an $A$. The number $A$ is determined by these conditions.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.finite-equations.diagonal
+  capability: read
+  reason: Know the count with characters.

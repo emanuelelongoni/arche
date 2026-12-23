@@ -1,0 +1,53 @@
+id: ring.lie.sl2.proof
+kind: proof
+cluster: ring-lie
+status: draft
+title: Up and down the ladder
+gist: The operator e raises eigenvalues by two and f lowers them, and in finite dimension the ladder must have two
+  ends.
+body: |-
+  *The idea*
+
+  If $hv=\mu v$, then $h(ev)=ehv+[h,e]v=(\mu+2)ev$ and $h(fv)=(\mu-2)fv$.
+
+  *The argument*
+
+  *Step 1.* Every representation $V\ne0$ of finite dimension contains $v\ne0$ with $ev=0$ and $hv=\mu v$ for some $\mu$. Over $\mathbb C$ there is an eigenvector $w$ of $h$. The vectors $w,ew,e^2w,\ldots$, as far as they are not $0$, have different eigenvalues. So some $e^jw$ is the last one that is not $0$.
+
+  *Step 2.* For such $v$ the number $\mu$ is an integer $m\ge0$, and $v_k=f^kv$ with $0\le k\le m$ satisfy the formulas for $V_m$. We have $hv_k=(\mu-2k)v_k$. By induction $ev_k=k(\mu-k+1)v_{k-1}$: from $ef=fe+h$ we get
+  $$ev_{k+1}=fev_k+hv_k=\bigl(k(\mu-k+1)+\mu-2k\bigr)v_k=(k+1)(\mu-k)v_k.$$
+  As the eigenvalues are different, only finitely many $v_k$ are not $0$. Let $v_m\ne0$ and $v_{m+1}=0$. Then $0=ev_{m+1}=(m+1)(\mu-m)v_m$, so $\mu=m$.
+
+  *Step 3.* The formulas define an irreducible representation. The rules for $[h,e]$ and $[h,f]$ are clear, and $efv_k-fev_k=\bigl((k+1)(m-k)-k(m-k+1)\bigr)v_k=(m-2k)v_k$. Let $U\ne0$ be an invariant subspace and $0\ne u\in U$. Apply $e$ as often as possible without getting $0$. As $ev_k\ne0$ for $1\le k\le m$, the result is a multiple of $v_0$ different from $0$. So $U$ contains $v_0$ and all $f^kv_0$.
+
+  *Step 4.* If $V$ is irreducible, the span of the $v_k$ in the second step is $V$. So $V\cong V_m$. The dimension $m+1$ determines $m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.lie.sl2
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every representation $V\ne0$ of finite dimension contains $v\ne0$ with $ev=0$ and $hv=\mu v$ for some
+    $\mu$.
+  title: A vector at the top
+- id: s2
+  output: For such $v$ the number $\mu$ is an integer $m\ge0$, and $v_k=f^kv$ with $0\le k\le m$ satisfy the formulas
+    for $V_m$.
+  title: The ladder
+  after:
+  - s1
+- id: s3
+  output: The formulas define an irreducible representation.
+  title: The representations exist
+- id: s4
+  output: If $V$ is irreducible, the span of the $v_k$ in the second step is $V$.
+  title: Irreducible representations
+  after:
+  - s2
+  - s3

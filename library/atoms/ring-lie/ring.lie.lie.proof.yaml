@@ -1,0 +1,60 @@
+id: ring.lie.lie.proof
+kind: proof
+cluster: ring-lie
+status: draft
+title: A trace that must vanish
+gist: The common eigenspace of an ideal is preserved by everything, because a certain trace is zero.
+body: |-
+  *The idea*
+
+  Find a common eigenvector for an ideal $H$ with one dimension less, and then treat one more operator.
+
+  *The argument*
+
+  *Step 1.* If $L\ne0$, it has an ideal $H$ with $\dim H=\dim L-1$. As $L$ is solvable, $[L,L]\ne L$. Every subspace $H\supseteq[L,L]$ is an ideal. Take one of this dimension. It is solvable too.
+
+  *Step 2.* Let $H$ be an ideal of $L$ and $\lambda:H\to K$ linear, and let $W$ be the space of all $v$ with $xv=\lambda(x)v$ for all $x\in H$; then $yW\subseteq W$ for $y\in L$. Let $v\ne0$ be in $W$ and $x\in H$. We have $xyv=yxv+[x,y]v=\lambda(x)yv+\lambda([x,y])v$. So we must show $\lambda([x,y])=0$. Let $U$ be the span of $v,yv,y^2v,\ldots$, and let $n$ be its dimension. The vectors $v,yv,\ldots,y^{n-1}v$ are a basis. For each $x\in H$ and each $m$ the vector $xy^mv-\lambda(x)y^mv$ is a combination of $v,\ldots,y^{m-1}v$. This follows by induction from $xy^mv=yxy^{m-1}v+[x,y]y^{m-1}v$. So $x$ acts on $U$ by a triangular matrix with the diagonal entries $\lambda(x)$, and its trace on $U$ is $n\lambda(x)$. Use this for $[x,y]\in H$. Both $x$ and $y$ map $U$ to itself, so $[x,y]$ has the trace $0$ on $U$. So $n\lambda([x,y])=0$, and $\lambda([x,y])=0$.
+
+  *Step 3.* There is a common eigenvector. Use induction on $\dim L$. By the first step and induction there are $H$ and $\lambda:H\to K$ with $W\ne0$. Let $L=H+Ky$. By the second step $y$ maps $W$ to itself. As $K$ is algebraically closed, $y$ has an eigenvector in $W$.
+
+  *Step 4.* The basis is found as usual: take $v$ as the first vector, and use induction for $V/Kv$, on which the image of $L$ is solvable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.lie.lie
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $L\ne0$, it has an ideal $H$ with $\dim H=\dim L-1$.
+  title: An ideal
+- id: s2
+  output: Let $H$ be an ideal of $L$ and $\lambda:H\to K$ linear, and let $W$ be the space of all $v$ with $xv=\lambda(x)v$
+    for all $x\in H$; then $yW\subseteq W$ for $y\in L$.
+  title: The eigenspace is preserved
+- id: s3
+  output: There is a common eigenvector.
+  title: A common eigenvector
+  after:
+  - s1
+  - s2
+- id: s4
+  output: 'The basis is found as usual: take $v$ as the first vector, and use induction for $V/Kv$, on which the
+    image of $L$ is solvable.'
+  title: Triangular matrices
+  after:
+  - s3
+hypotheses:
+- hypothesis: The characteristic is $0$.
+  used_in:
+  - s2
+- hypothesis: The field is algebraically closed.
+  used_in:
+  - s3
+- hypothesis: $L$ is solvable.
+  used_in:
+  - s1

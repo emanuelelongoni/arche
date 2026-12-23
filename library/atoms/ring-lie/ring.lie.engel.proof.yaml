@@ -1,0 +1,50 @@
+id: ring.lie.engel.proof
+kind: proof
+cluster: ring-lie
+status: draft
+title: A subalgebra and its normaliser
+gist: A largest proper subalgebra is an ideal with one dimension less, and then one more operator has to be treated.
+body: |-
+  *The idea*
+
+  Use induction on the dimension of $L$. The theorem for a smaller Lie algebra is applied not to $V$ but to a quotient of $L$ itself.
+
+  *The argument*
+
+  *Step 1.* Let $L$ be as in (a), $L\ne0$, and let the existence of a common zero $v$ be known for smaller dimensions; then $L$ has an ideal $H$ with $\dim H=\dim L-1$. Let $H\ne L$ be a subalgebra of the largest possible dimension. For $x\in H$ the map $\operatorname{ad}x$ on $\mathfrak{gl}(V)$ is nilpotent: $(\operatorname{ad}x)^m(y)$ is a sum of terms $x^iyx^{m-i}$ with coefficients, and if $x^k=0$, all of them are $0$ for $m\ge2k$. The Lie algebra $H$ acts on the space $L/H\ne0$ by nilpotent maps. So by the assumption there is $y\in L\setminus H$ with $[x,y]\in H$ for all $x\in H$. So $H+Ky$ is a subalgebra larger than $H$. So it is $L$, and $H$ is an ideal.
+
+  *Step 2.* There is a common zero. Use induction on $\dim L$; for $L=0$ it is clear. Let $L=H+Ky$ as in the first step. Let $W$ be the space of all $v$ with $xv=0$ for all $x\in H$. By induction $W\ne0$. For $v\in W$ and $x\in H$ we have $xyv=yxv+[x,y]v=0$. So $y$ maps $W$ to itself. As $y$ is nilpotent, there is $v\ne0$ in $W$ with $yv=0$.
+
+  *Step 3.* There is a basis as claimed in (a). Take $v$ as the first vector. The Lie algebra acts on $V/Kv$ by nilpotent maps. Use induction on $\dim V$.
+
+  *Step 4.* Part (b) holds. The image $\operatorname{ad}L\subseteq\mathfrak{gl}(L)$ satisfies the condition of (a). In a basis as in (a) each product of $n=\dim L$ elements of $\operatorname{ad}L$ is $0$. So $[x_1,[x_2,\ldots,[x_n,y]\ldots]]=0$ for all elements. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.lie.engel
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $L$ be as in (a), $L\ne0$, and let the existence of a common zero $v$ be known for smaller dimensions;
+    then $L$ has an ideal $H$ with $\dim H=\dim L-1$.
+  title: A larger subalgebra
+- id: s2
+  output: There is a common zero.
+  title: A common zero
+  after:
+  - s1
+- id: s3
+  output: There is a basis as claimed in (a).
+  title: Triangular matrices
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Nilpotent Lie algebras
+  after:
+  - s3

@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  For sets with $-C=C$ the claim holds [[geo.lattice.minkowski-compact]]. For every measurable set of area larger than $1$ it is true that some translate of it contains two integer points [[geo.lattice.blichfeldt]].
+  For sets with $-C=C$ the claim holds [[nt.squares.minkowski]]. For every measurable set of area larger than $1$ it is true that some translate of it contains two integer points [[geo.lattice.blichfeldt]].
 source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
@@ -22,3 +22,8 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/LatticePoints/Refuted.lean
+  declaration: Arche.Lessons.LatticePoints.Refuted.rectangle
+  scope: The closed rectangle [0,100] × [1/4,3/4] is convex, has Lebesgue area 50 and excludes every integer pair
+    by its second coordinate. The two cited general results in the commentary are separate from this counterexample.

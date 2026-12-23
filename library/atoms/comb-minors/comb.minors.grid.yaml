@@ -1,0 +1,18 @@
+id: comb.minors.grid
+kind: statement
+cluster: comb-minors
+status: draft
+title: The tree-width of a grid
+gist: A square grid is far from being a tree, because its tree-width grows with its side.
+body: |-
+  For $k\ge2$ let the $k\times k$ grid be the graph with the vertices $(i,j)$, $1\le i,j\le k$, in which $(i,j)$ and $(i',j')$ are neighbours if $|i-i'|+|j-j'|=1$. Its tree-width is $k$.
+
+  For $k=1$ the grid is a single vertex, and its tree-width is $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.tree-width
+  capability: read
+  reason: Know the tree-width.

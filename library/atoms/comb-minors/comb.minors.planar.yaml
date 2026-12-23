@@ -1,0 +1,40 @@
+id: comb.minors.planar
+kind: statement
+cluster: comb-minors
+status: draft
+title: Planar graphs
+gist: A graph is planar if one can order the edges around each vertex so that Euler's formula holds.
+body: |-
+  Let $G$ be a graph. A *dart* of $G$ is a pair $(x,y)$ of neighbours. It leaves the vertex $x$ and goes to $y$. Let $D$ be the set of the darts, and let $\alpha(x,y)=(y,x)$. A *rotation* of $G$ is a permutation $\sigma$ of $D$ such that for each vertex $x$ that has neighbours the darts leaving $x$ form one cycle of $\sigma$. So it orders the edges at each vertex in a circle. As in [[comb.graphs.maps]] the *faces* of the rotation are the cycles of $\varphi=\sigma\alpha$. A face *contains* the vertices that are left by its darts. If one follows it, one walks along these vertices: the dart $\varphi(d)$ leaves the vertex to which $d$ goes.
+
+  *Flat pairs*
+
+  More generally let $\sigma$ and $\alpha$ be permutations of a finite set $D$ such that $\alpha^2=1$ and $\alpha$ has no fixed point. Two darts are in the same *component* if one can be reached from the other by applying $\sigma$ and $\alpha$. Let $V,E,F$ be the numbers of the cycles of $\sigma$, $\alpha$ and $\sigma\alpha$, and let $k$ be the number of components. By [[comb.graphs.genus]], applied to each component,
+  $$V-E+F\le2k,$$
+  and the difference is even. The pair $(\sigma,\alpha)$ is called *flat* if $V-E+F=2k$. This means that every component is a map of genus $0$. For $D=\emptyset$ the pair is flat.
+
+  *The definition*
+
+  The graph $G$ is *planar* if it has a flat rotation. Vertices without neighbours do not matter.
+
+  *Remarks*
+
+  In topology a graph is called planar if it can be drawn in the plane without crossings. A drawing gives a rotation: at each vertex take the edges in the order in which they leave it. That the drawings correspond in this way to the flat rotations is a theorem on curves in the plane. It is quoted here and not used. All proofs with planar graphs in this family use only the counting definition.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.maps
+  capability: read
+  reason: Know maps, their vertices, edges and faces.
+- atom: comb.graphs.genus
+  capability: apply
+  reason: Know that the number V-E+F of a map is at most two.
+parts:
+- id: flat-pairs
+  title: Flat pairs
+- id: the-definition
+  title: The definition
+- id: remarks
+  title: Remarks

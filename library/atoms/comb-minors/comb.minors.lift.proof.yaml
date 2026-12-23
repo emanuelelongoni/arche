@@ -1,0 +1,50 @@
+id: comb.minors.lift.proof
+kind: proof
+cluster: comb-minors
+status: draft
+title: Undo one contraction at a time
+gist: A contracted vertex with three outgoing paths can be opened, because one of its two halves keeps at least
+  two of them.
+body: |-
+  *The idea*
+
+  If all branch sets have one element, the minor is a subgraph. Otherwise contract an edge inside a branch set, find the subdivision in the smaller graph, and open the contracted vertex again.
+
+  *The argument*
+
+  *Step 1.* It is enough to show for every edge $e=xy$ of $G$: if $G/e$ contains a subdivision of $H$ as in (a), so does $G$; and if $G/e$ contains a subdivision of $K_5$ or $K_{3,3}$, then $G$ contains a subdivision of one of these two graphs. Use induction on the number of vertices of $G$. Let $B_h$ be branch sets for the minor. If each has only one element, $H$ is a subgraph of $G$. Otherwise some $B_h$ contains two vertices, and since it is connected, it contains an edge $e=xy$. In $G/e$ replace $x,y$ by $v_e$ in $B_h$. These are again branch sets. So $G/e$ has the same minor. By induction it contains a subdivision as claimed, and then $G$ does.
+
+  *Step 2.* Let $S$ be a subdivision in $G/e$ in which the vertex $v_e$ has at most $3$ neighbours or does not occur. Then $G$ contains a subdivision of the same graph. If $v_e$ does not occur, $S$ is a subgraph of $G$. Let $u_1,\ldots,u_j$ with $j\le3$ be the neighbours of $v_e$ in $S$. Each $u_i$ is a neighbour of $x$ or of $y$ in $G$. Choose one of these two for each $i$. One of the two vertices, say $x$, is chosen for all $i$ except at most one. Replace $v_e$ by $x$. If $y$ was chosen for $u_i$, replace the edge $v_eu_i$ by the path $x,y,u_i$. The vertex $y$ is used only once. If $v_e$ was a branch vertex, $x$ is one now, and if $v_e$ was an inner vertex of a path, $x$ is one. This proves (a), since in a subdivision of $H$ a branch vertex $b_h$ has as many neighbours as $h$, and an inner vertex has two. It also proves the claim for $K_{3,3}$.
+
+  *Step 3.* If $G/e$ contains a subdivision of $K_5$, then $G$ contains a subdivision of $K_5$ or of $K_{3,3}$. By the second step let $v_e$ be a branch vertex. It has four neighbours in the subdivision. Choose $x$ or $y$ for each of them as before. If one of the two is chosen at least three times, the construction of the second step works again and gives a subdivision of $K_5$. Otherwise each is chosen twice. Let $b_1,\ldots,b_4$ be the other branch vertices, where the paths to $b_1,b_2$ begin at $x$ and the paths to $b_3,b_4$ begin at $y$. Take the two groups $\{x,b_3,b_4\}$ and $\{y,b_1,b_2\}$. The vertex $x$ is joined to $y$ by the edge $e$ and to $b_1,b_2$ by the paths that begin at $x$. The vertices $b_3,b_4$ are joined to $y$ by the paths that begin at $y$, and to $b_1$ and $b_2$ by the paths of the subdivision of $K_5$. These nine paths have no common inner vertices, so this is a subdivision of $K_{3,3}$. The paths from $b_1$ to $b_2$ and from $b_3$ to $b_4$ are not used. With the first step this proves (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.minors.lift
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'It is enough to show for every edge $e=xy$ of $G$: if $G/e$ contains a subdivision of $H$ as in (a),
+    so does $G$; and if $G/e$ contains a subdivision of $K_5$ or $K_{3,3}$, then $G$ contains a subdivision of one
+    of these two graphs.'
+  title: Reduction to one edge
+- id: s2
+  output: Let $S$ be a subdivision in $G/e$ in which the vertex $v_e$ has at most $3$ neighbours or does not occur.
+  title: At most three edges at the new vertex
+  after:
+  - s1
+- id: s3
+  output: If $G/e$ contains a subdivision of $K_5$, then $G$ contains a subdivision of $K_5$ or of $K_{3,3}$.
+  title: Two and two
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: every vertex of H has at most 3 neighbours, in part (a)
+  used_in:
+  - s2

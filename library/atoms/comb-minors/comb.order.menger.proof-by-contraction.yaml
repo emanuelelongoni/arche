@@ -1,0 +1,62 @@
+id: comb.order.menger.proof-by-contraction
+kind: proof
+cluster: comb-minors
+status: draft
+title: Contract an edge
+gist: If contracting an edge makes separation easier, the two ends of the edge belong to a small separating set,
+  and this set divides the problem into two smaller ones.
+body: |-
+  *The idea*
+
+  It is easier to prove a statement about two sets of vertices, because it can be used again for parts of the graph.
+
+  *The argument*
+
+  Let $A$ and $B$ be sets of vertices of a graph $G$. An *$A$–$B$ path* is a path that begins in $A$, ends in $B$, and has no inner vertex in $A\cup B$. A vertex in $A\cap B$ is such a path of length $0$. A set $X$ of vertices *separates* $A$ from $B$ if every $A$–$B$ path contains a vertex of $X$. Then $X$ meets every path from a vertex of $A$ to a vertex of $B$, since such a path contains an $A$–$B$ path. The sets $A$ and $B$ themselves separate $A$ from $B$.
+
+  *Step 1.* If every set that separates $A$ from $B$ has at least $k$ elements, there are $k$ pairwise disjoint $A$–$B$ paths; this is proved by induction on the number of edges, and it holds if there are no edges. In this case the only $A$–$B$ paths are the vertices of $A\cap B$. This set separates $A$ from $B$, so it has at least $k$ elements.
+
+  *Step 2.* Let $e=xy$ be an edge, and suppose that $G$ does not have $k$ disjoint $A$–$B$ paths. Then a set $X$ with exactly $k$ elements that contains $x$ and $y$ separates $A$ from $B$. Consider $G/e$ with the sets $A'$ and $B'$ that arise from $A$ and $B$ if $x$ and $y$ are replaced by $v_e$. If $G/e$ had $k$ disjoint $A'$–$B'$ paths, at most one of them would contain $v_e$. One could open $v_e$ to $x$, to $y$, or to the edge $xy$, and would find $k$ disjoint paths from $A$ to $B$ in $G$, and in them $k$ disjoint $A$–$B$ paths. So by induction some set $Y$ with fewer than $k$ elements separates $A'$ from $B'$ in $G/e$. If $v_e$ were not in $Y$, the set $Y$ would separate $A$ from $B$ in $G$, because every path in $G$ becomes a walk in $G/e$. So $v_e\in Y$. Let $X$ consist of $x$, $y$ and the elements of $Y$ except $v_e$. It separates $A$ from $B$ and has at most $k$ elements, so it has exactly $k$.
+
+  *Step 3.* The statement for two sets holds. Suppose that $G$ has an edge $e=xy$ and does not have $k$ disjoint $A$–$B$ paths, and take $X$ from the second step. Let $G-e$ be the graph without the edge $e$. Let $Z$ separate $A$ from $X$ in $G-e$. Then $Z$ separates $A$ from $B$ in $G$: an $A$–$B$ path in $G$ contains a vertex of $X$, and its part up to the first such vertex does not use $e$, because both ends of $e$ are in $X$. So this part contains a vertex of $Z$. Hence $Z$ has at least $k$ elements. By induction there are $k$ disjoint $A$–$X$ paths in $G-e$, and in the same way $k$ disjoint $X$–$B$ paths. As $X$ has $k$ elements, each of them is the end of exactly one path of each kind. A path of the first kind and one of the second kind have no common vertex outside of $X$. Otherwise one could go from $A$ to $B$ and avoid $X$. So one can put them together at the vertices of $X$ and obtains $k$ disjoint paths from $A$ to $B$. This contradicts the assumption.
+
+  *Step 4.* The theorem holds. Let $s,t$ be different vertices without an edge between them. Clearly there are at most as many separate paths as vertices in a separating set. Let $k$ be the least number of vertices that separate $s$ from $t$. Remove $s$ and $t$ from the graph, let $A$ be the set of the neighbours of $s$, and $B$ that of the neighbours of $t$. A set $X$ separates $A$ from $B$ in the remaining graph exactly if it separates $s$ from $t$ in the original one. By the third step there are $k$ disjoint $A$–$B$ paths. Add $s$ and $t$ at their ends. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.order.menger
+requires:
+- atom: comb.minors.minor
+  capability: read
+  reason: Know the contraction of an edge.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If every set that separates $A$ from $B$ has at least $k$ elements, there are $k$ pairwise disjoint $A$–$B$
+    paths; this is proved by induction on the number of edges, and it holds if there are no edges.
+  title: The version for two sets
+- id: s2
+  output: Let $e=xy$ be an edge, and suppose that $G$ does not have $k$ disjoint $A$–$B$ paths.
+  title: The inequality in the induction
+  after:
+  - s1
+- id: s3
+  output: The statement for two sets holds.
+  title: Two halves are put together
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: Two vertices instead of two sets
+  after:
+  - s3
+hypotheses:
+- hypothesis: s and t are different and not joined by an edge
+  used_in:
+  - s4

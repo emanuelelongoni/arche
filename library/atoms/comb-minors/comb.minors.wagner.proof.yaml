@@ -1,0 +1,45 @@
+id: comb.minors.wagner.proof
+kind: proof
+cluster: comb-minors
+status: draft
+title: The same graphs in another disguise
+gist: For these two graphs together, being a minor and having a subdivision come to the same.
+body: |-
+  *The idea*
+
+  A single minor $K_5$ need not give a subdivision of $K_5$, but it gives a subdivision of one of the two graphs.
+
+  *The argument*
+
+  *Step 1.* A graph $G$ has $K_5$ or $K_{3,3}$ as a minor if and only if it contains a subdivision of $K_5$ or $K_{3,3}$. A subdivision gives a minor, as explained in [[comb.minors.minor]]. Conversely a minor $K_{3,3}$ gives a subdivision of $K_{3,3}$ by (a) of [[comb.minors.lift]], because all its vertices have $3$ neighbours, and a minor $K_5$ gives one of the two subdivisions by (b).
+
+  *Step 2.* The theorem holds. By [[comb.minors.kuratowski]] $G$ is planar exactly if it contains neither of the two subdivisions. By the first step this means that it has neither of the two minors. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.minors.wagner
+requires:
+- atom: comb.minors.kuratowski
+  capability: apply
+  reason: Decide planarity by subdivisions.
+- atom: comb.minors.lift
+  capability: apply
+  reason: Obtain a subdivision from a minor.
+- atom: comb.minors.minor
+  capability: apply
+  reason: Obtain a minor from a subdivision.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A graph $G$ has $K_5$ or $K_{3,3}$ as a minor if and only if it contains a subdivision of $K_5$ or $K_{3,3}$.
+  title: Two conditions are equivalent
+- id: s2
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s1

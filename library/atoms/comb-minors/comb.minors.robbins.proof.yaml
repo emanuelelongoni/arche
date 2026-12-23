@@ -1,0 +1,57 @@
+id: comb.minors.robbins.proof
+kind: proof
+cluster: comb-minors
+status: draft
+title: Orient one round trip after another
+gist: Every edge without which the graph stays connected lies on a round trip, and round trips can be oriented one
+  after another.
+body: |-
+  *The idea*
+
+  Begin with one vertex. Leave the part that is already oriented along an edge, return to it, and orient the whole trip in the direction of travel.
+
+  *The argument*
+
+  *Step 1.* A connected graph with a strong orientation has no bridge. Let the edge $uv$ be oriented from $u$ to $v$. There is a walk from $v$ to $u$ in the chosen directions. A shortest one is a path. It does not use the edge $uv$, because in the chosen direction this edge begins at $u$, where the path ends. So $u$ and $v$ remain connected if the edge $uv$ is removed. Every walk that uses the edge can take this way instead. So the graph stays connected.
+
+  *Step 2.* A connected graph $G$ without a bridge has a strong orientation. A single vertex is a subgraph with a strong orientation. Among all nonempty subgraphs of $G$ that have a strong orientation let $H$ be one with the largest number of vertices and edges together. Suppose $H\ne G$. Then there is an edge $vw$ of $G$ that is not in $H$ and has its end $v$ in $H$: if all vertices are in $H$, take any missing edge, and otherwise use that $G$ is connected. As $vw$ is not a bridge, there is a path from $w$ to $v$ in $G$ that does not use the edge $vw$. Follow it from $w$ until it meets $H$ for the first time, at a vertex $u$. If $w$ is in $H$, then $u=w$. The edge $vw$ and this part of the path form a trip from $v$ to $u$ whose edges are not in $H$ and whose inner vertices are different and not in $H$; it is possible that $u=v$. Orient it from $v$ to $u$ and add it to $H$. From each new vertex one can go on to $u$, and from $v$ one can come to each new vertex. In $H$ one can go from any vertex to any other one. So the larger subgraph has a strong orientation, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  If the trips never return to their starting vertex, this is an ear decomposition as in [[comb.minors.ears]]. Two triangles with one common vertex have no bridge and are not $2$-connected. There the second trip begins and ends at the common vertex.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.minors.robbins
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: A connected graph with a strong orientation has no bridge.
+  title: A bridge is an obstacle
+- id: s2
+  output: A connected graph $G$ without a bridge has a strong orientation.
+  title: Round trips
+  after:
+  - s1
+hypotheses:
+- hypothesis: G is connected
+  used_in:
+  - s2
+- hypothesis: G has no bridge, in one direction
+  used_in:
+  - s2
+- hypothesis: G has a strong orientation, in the other direction
+  used_in:
+  - s1
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: A largest subgraph with a strong orientation is considered.
+  span:
+  - s2

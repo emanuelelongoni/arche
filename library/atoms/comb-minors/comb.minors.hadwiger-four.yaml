@@ -1,0 +1,30 @@
+id: comb.minors.hadwiger-four
+kind: statement
+cluster: comb-minors
+status: draft
+title: Three colours without a contracted tetrahedron
+gist: A graph that needs four colours can be contracted to four vertices that are all neighbours of each other.
+body: |-
+  Let $K_4$ be the graph with $4$ vertices in which any two are neighbours. Let $G$ be a graph with at least one vertex of which $K_4$ is not a minor.
+
+  (a) Some vertex of $G$ has at most $2$ neighbours.
+
+  (b) The vertices of $G$ can be coloured with $3$ colours such that neighbours have different colours.
+
+  *Remarks*
+
+  This is the case $4$ of a conjecture of Hadwiger: a graph that cannot be coloured with $m-1$ colours has the complete graph with $m$ vertices as a minor. For $m=5$ it is equivalent to the theorem that every planar graph can be coloured with $4$ colours, and for $m\ge7$ it is not known.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.minor
+  capability: read
+  reason: Know minors.
+- atom: comb.graphs.colouring
+  capability: read
+  reason: Know colourings.
+parts:
+- id: remarks
+  title: Remarks

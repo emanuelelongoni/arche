@@ -1,0 +1,55 @@
+id: comb.minors.brambles.proof
+kind: proof
+cluster: comb-minors
+status: draft
+title: Arrows on a tree
+gist: If every bag misses some set of the family, each node of the tree points to a neighbour, and two neighbours
+  must point to each other.
+body: |-
+  *The idea*
+
+  Suppose that each bag misses a set of the family. This set lies on one side of the node. So each node can point in a direction.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A vertex of $V_{t_1}\cap V_{t_2}$ is in $U_1\cap U_2$. Conversely let $v$ be in $U_1\cap U_2$. The set $\{t:v\in V_t\}$ is connected and has elements in $T_1$ and in $T_2$. So it contains $t_1$ and $t_2$, because every path in $T$ from $T_1$ to $T_2$ passes the edge $t_1t_2$. Now consider a path in $G$ from $U_1$ to $U_2$ that has no vertex in $U_1\cap U_2$. By (1) of the definition each of its vertices is in exactly one of $U_1$ and $U_2$. So there is an edge $uv$ of the path with $u\in U_1$ and $v\in U_2$. Some bag contains both $u$ and $v$. If it belongs to $T_1$, then $v\in U_1$, and if it belongs to $T_2$, then $u\in U_2$. Both are excluded.
+
+  *Step 2.* If $B$ is a connected set of vertices of $G$, the set $T_B$ of all $t$ for which $V_t$ meets $B$ is connected in $T$. For each $v\in B$ the set $T_v=\{t:v\in V_t\}$ is not empty and is connected. If $uv$ is an edge of $G$, the sets $T_u$ and $T_v$ have a common element. So $T_B$, the union of the $T_v$ with $v\in B$, is connected, because $B$ is.
+
+  *Step 3.* Part (b) holds. Suppose that for every node $t$ of $T$ there is $B(t)\in\mathcal B$ that has no common vertex with $V_t$. Then $T_{B(t)}$ is not empty, is connected and does not contain $t$. So it lies in one component of $T$ without $t$. Let $t'$ be the neighbour of $t$ in this component, and assign the edge $tt'$ to $t$. By [[comb.graphs.tree]] the tree has fewer edges than nodes. So one edge $tt'$ is assigned to two nodes, and these are its ends $t$ and $t'$. So $T_{B(t)}$ lies on the side of $t'$, and $T_{B(t')}$ on the side of $t$, if the edge $tt'$ is removed. These two sets of nodes are disjoint. But $B(t)$ and $B(t')$ touch. A common vertex, or both ends of an edge between them, lie in some bag $V_r$, and then $r$ is in both sets of nodes, a contradiction. If $\mathcal B$ is empty, every bag has the property.
+
+  For the last claim let $V_t$ meet all sets in $\mathcal B$. Then $V_t$ has at least $m$ elements, and the width is at least $m-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.minors.brambles
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Compare the number of nodes of a tree with the number of its edges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The two sides
+- id: s2
+  output: If $B$ is a connected set of vertices of $G$, the set $T_B$ of all $t$ for which $V_t$ meets $B$ is connected
+    in $T$.
+  title: Nodes that meet a connected set
+- id: s3
+  output: Part (b) holds.
+  title: One bag meets all
+  after:
+  - s2
+hypotheses:
+- hypothesis: any two sets of the family touch
+  used_in:
+  - s3
+- hypothesis: the sets of the family are connected
+  used_in:
+  - s2

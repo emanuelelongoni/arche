@@ -1,0 +1,58 @@
+id: comb.minors.ears.proof
+kind: proof
+cluster: comb-minors
+status: draft
+title: Leave and come back
+gist: If a part of the graph is already built, one leaves it along an edge and returns without the vertex where
+  one left.
+body: |-
+  *The idea*
+
+  Take a largest subgraph that can be built from a cycle by ears. If something is missing, there is another ear.
+
+  *The argument*
+
+  *Step 1.* A graph with an ear decomposition is $2$-connected. A cycle is $2$-connected, because it becomes a path if a vertex is removed. Let $H$ be $2$-connected, and let $H'$ arise from $H$ by adding an ear $Q$. Then $H'$ is connected and has at least $3$ vertices. Remove a vertex $w$ of $H'$. If $w$ is an inner vertex of $Q$, each of the two remaining parts of $Q$ is joined to an end of $Q$ in $H$, and $H$ is connected. If $w$ is in $H$, the graph without $w$ consists of $H$ without $w$, which is connected, and the rest of $Q$. As $Q$ has two different ends, at least one of them remains, and the rest of $Q$ is joined to it. So $H'$ is $2$-connected.
+
+  *Step 2.* A $2$-connected graph contains a cycle. Otherwise it is a tree with at least $3$ vertices. By [[comb.graphs.tree]] a tree with $n\ge3$ vertices has $n-1$ edges, so the sum of the degrees is $2n-2>n$, and some vertex $w$ has two neighbours $u,u'$. The path $u,w,u'$ is the only path from $u$ to $u'$ in the tree. So the tree without $w$ is not connected, a contradiction.
+
+  *Step 3.* If $G$ is $2$-connected and $C$ is a cycle in $G$, then $G$ has an ear decomposition with $G_0=C$. Among all subgraphs with an ear decomposition that begins with $C$ let $H$ be one with the largest number of edges. If two vertices of $H$ are joined by an edge of $G$ that is not in $H$, this edge is an ear, and $H$ was not largest. So $H$ contains all edges of $G$ between its vertices. Suppose that $H$ does not contain all vertices. As $G$ is connected, there is an edge $vw$ with $v$ in $H$ and $w$ not in $H$. The graph $G$ without $v$ is connected, so it contains a path from $w$ to a vertex of $H$. Follow it until it reaches $H$ for the first time, at a vertex $u\ne v$. The edge $vw$ and this part of the path form an ear with the ends $v$ and $u$. This is a contradiction again. So $H=G$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.minors.ears
+requires:
+- atom: comb.graphs.tree
+  capability: apply
+  reason: Find a first cycle in a graph that is not a tree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A graph with an ear decomposition is $2$-connected.
+  title: Ears keep the property
+- id: s2
+  output: A $2$-connected graph contains a cycle.
+  title: A cycle exists
+- id: s3
+  output: If $G$ is $2$-connected and $C$ is a cycle in $G$, then $G$ has an ear decomposition with $G_0=C$.
+  title: The largest subgraph is everything
+  after:
+  - s2
+hypotheses:
+- hypothesis: G is 2-connected, in one direction
+  used_in:
+  - s2
+  - s3
+- hypothesis: G has an ear decomposition, in the other direction
+  used_in:
+  - s1
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: A largest subgraph with an ear decomposition is considered.
+  span:
+  - s3

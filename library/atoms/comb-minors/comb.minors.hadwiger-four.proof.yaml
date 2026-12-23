@@ -1,0 +1,46 @@
+id: comb.minors.hadwiger-four.proof
+kind: proof
+cluster: comb-minors
+status: draft
+title: Cut along two vertices
+gist: A graph that two vertices cannot cut contracts to the tetrahedron, and otherwise one looks for a vertex with
+  few neighbours in a smaller part.
+body: |-
+  *The idea*
+
+  One proves a little more: the vertex with few neighbours can be found outside of any given edge. This makes the induction possible.
+
+  *The argument*
+
+  *Step 1.* Let $K_4$ not be a minor of $G$, and let $K$ be a set of at most $2$ vertices of $G$, not all vertices, that are neighbours if there are two. Then some vertex of $G$ outside of $K$ has at most $2$ neighbours. Use induction on the number of vertices. If $G$ has at most $3$ vertices, this is clear. Let it have at least $4$. If no set with at most $2$ vertices separated $G$, it would be $3$-connected, and by [[comb.minors.three-connected]] it could be contracted to $K_4$. The sets of vertices of $G$ that are contracted to the four vertices are branch sets, so $K_4$ would be a minor. So let $X$ be a set with at most $2$ vertices that separates $G$, with as few elements as possible. The elements of $K$ outside of $X$ lie in at most one component of $G$ without $X$, because they are neighbours. So there is a component $D$ without elements of $K$, and there is at least one other component $D'$. Let $H$ be the subgraph induced by $D\cup X$; if $X=\{x,y\}$, also add the edge $xy$ if it is missing. In this case both $x$ and $y$ have neighbours in $D'$, since no single vertex separates $G$. So $\{x\}\cup D'$ is connected and contains a neighbour of $y$. If $K_4$ were a minor of $H$, one could replace $x$ by $\{x\}\cup D'$ in its branch set, and $K_4$ would be a minor of $G$. If $x$ is in no branch set, the edge $xy$ is not needed, and nothing has to be changed. So $K_4$ is not a minor of $H$, and $H$ has fewer vertices than $G$. By induction, with $X$ in the place of $K$, some vertex of $D$ has at most $2$ neighbours in $H$. All its neighbours in $G$ are in $D\cup X$. So it has at most $2$ neighbours in $G$, and it is not in $K$.
+
+  *Step 2.* Both parts of the theorem hold. Part (a) is the first step with $K=\emptyset$. For (b) use induction on the number of vertices. Let $v$ have at most $2$ neighbours. The graph without $v$ has no minor $K_4$. If it has a vertex, it can be coloured with $3$ colours by induction, and one of the three colours does not occur at the neighbours of $v$. Give it to $v$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.minors.hadwiger-four
+requires:
+- atom: comb.minors.three-connected
+  capability: apply
+  reason: Contract a graph without small cuts to four vertices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $K_4$ not be a minor of $G$, and let $K$ be a set of at most $2$ vertices of $G$, not all vertices,
+    that are neighbours if there are two.
+  title: A vertex with few neighbours outside of an edge
+- id: s2
+  output: Both parts of the theorem hold.
+  title: Three colours
+  after:
+  - s1
+hypotheses:
+- hypothesis: K_4 is not a minor of G
+  used_in:
+  - s1
+  - s2

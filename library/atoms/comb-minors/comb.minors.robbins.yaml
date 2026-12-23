@@ -1,0 +1,21 @@
+id: comb.minors.robbins
+kind: statement
+cluster: comb-minors
+status: draft
+title: One-way streets
+gist: The streets of a town can be made one-way with every place still reachable from every other one, exactly if
+  no single street holds the town together.
+body: |-
+  An *orientation* of a graph chooses one of the two directions for each edge. It is *strong* if for any two vertices $u,v$ there is a walk from $u$ to $v$ that passes each of its edges in the chosen direction. A *bridge* of a connected graph is an edge whose removal leaves a graph that is not connected.
+
+  (Robbins) A connected graph has a strong orientation if and only if it has no bridge.
+
+  For example, the graph with one vertex has a strong orientation and no bridge, and a tree with at least two vertices has neither property.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know cycles and connected graphs.

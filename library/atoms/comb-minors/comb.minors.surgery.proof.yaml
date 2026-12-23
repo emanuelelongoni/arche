@@ -1,0 +1,64 @@
+id: comb.minors.surgery.proof
+kind: proof
+cluster: comb-minors
+status: draft
+title: Count vertices, faces and components
+gist: Each of the three numbers changes by one, and the inequality for the genus leaves only one possibility.
+body: |-
+  *The idea*
+
+  By [[grp.permutations.transposition-merges-or-splits]] the permutation $(a\,b)\pi$ arises from $\pi$ by joining the cycles of $a$ and $b$, if they are different, and by dividing their common cycle into one with $a$ and one with $b$ otherwise. This happens to $\sigma$ and to $\varphi$ at the same time.
+
+  *The argument*
+
+  As $\sigma'\alpha=(a\,b)\sigma\alpha=(a\,b)\varphi$, the faces are as stated. Let $V',F',k'$ be the new numbers. The number $E$ does not change. By [[comb.graphs.genus]], applied to each component, $V'-E+F'\le2k'$.
+
+  *Step 1.* Part (a) holds. If $a,b$ are in different components, both cycles are joined, and so are the two components. So $V'=V-1$, $F'=F-1$ and $k'=k-1$, and $V'-E+F'=2k-2=2k'$. If they are in the same face and at different vertices, $V'=V-1$ and $F'=F+1$. The components do not change: the cycles of $\sigma'$ are those of $\sigma$ except that two of them, in the same component, have been joined. So $V'-E+F'=2k=2k'$.
+
+  *Step 2.* Part (b) holds. Here $V'=V+1$ and $F'=F+1$, so $2k+2=V'-E+F'\le2k'$ and $k'\ge k+1$. Each component of the new pair that contains neither $a$ nor $b$ is closed under $\sigma$ and $\alpha$, so it is an old component. So only the component of $a$ and $b$ can have been divided, and into at most two parts. Hence $k'=k+1$, the pair is flat, and $a$ and $b$ are in different components.
+
+  *Step 3.* Let $\bar d=\alpha(d)$. If $d$ and $\bar d$ are in different faces, these faces are joined and lose $d$ and $\bar d$; if they are in the same face, it falls into the part strictly between $d$ and $\bar d$ and the part strictly between $\bar d$ and $d$. Let $\sigma_1$ be the new permutation of $D\setminus\{d,\bar d\}$ and $\varphi_1=\sigma_1\alpha$. Let $c$ be a remaining dart. If $\varphi(c)$ is not $d$ or $\bar d$, then $\varphi_1(c)=\varphi(c)$. Let $\varphi(c)=\sigma(\alpha(c))=d$. Then $\varphi_1(c)$ is the next remaining dart after $d$ in the cycle of $\sigma$. This is $\sigma(d)=\varphi(\bar d)$, if this dart is not $\bar d$, and otherwise $\sigma(\bar d)=\varphi(d)$. The cycle also contains the remaining dart $\alpha(c)$, so one of the two is a remaining dart. So after $c$ the face goes on behind $\bar d$ instead of behind $d$. If nothing stands behind $\bar d$, that is, $\varphi(\bar d)=\bar d$, it goes on behind $d$. The same holds with $d$ and $\bar d$ exchanged. Let $P$ and $Q$ be sequences of darts. Two faces $(d,P)$ and $(\bar d,Q)$ become one face $(P,Q)$, and one face $(d,P,\bar d,Q)$ becomes the two faces $(P)$ and $(Q)$, where empty sequences are left out. This is the claim.
+
+  *Step 4.* Part (c) holds. It remains to show that the new pair is flat. Only the component of $d$ matters, so let $k=1$. Let $V_1,F_1$ be the new numbers of vertices and faces, let $k_1$ be the number of components, and note $E_1=E-1$.
+
+  Suppose first that neither $d$ nor $\bar d$ is alone at its vertex, and that they do not form a vertex together. Then $V_1=V$. Removing $d$ and $\bar d$ leaves at most two components, one that contains a dart of the vertex of $d$ and one with a dart of the vertex of $\bar d$. If $d$ and $\bar d$ are in different faces, $F_1=F-1$ and $V_1-E_1+F_1=2$. Then $k_1=1$: if there were two components, the face of $d$ would pass along $d$ from the vertex of $d$, on one side, to the vertex of $\bar d$, on the other side. It returns to $d$ in the end, and it can change the side again only along $\bar d$. So it would contain $\bar d$. So the pair is flat. If $d$ and $\bar d$ are in the same face, neither of the two parts is empty, because $\varphi(d)=\bar d$ would mean $\sigma(\bar d)=\bar d$. So $F_1=F+1$ and $V_1-E_1+F_1=4\le2k_1$. So $k_1=2$, and the pair is flat.
+
+  If one of $d,\bar d$ is alone at its vertex, say $\sigma(\bar d)=\bar d$, then $\varphi(d)=\bar d$, so both are in the same face and one of the two parts is empty. If $\sigma(d)=d$ also, nothing remains, and the empty pair is flat. Otherwise $V_1=V-1$, $F_1=F$ and $k_1=1$, and $V_1-E_1+F_1=2$. If $d$ and $\bar d$ together form one vertex, then $\sigma(d)=\bar d$ and $\sigma(\bar d)=d$, both are alone in their faces, and nothing remains. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.minors.surgery
+requires:
+- atom: grp.permutations.transposition-merges-or-splits
+  capability: apply
+  reason: See how the number of cycles changes.
+- atom: comb.graphs.genus
+  capability: apply
+  reason: Exclude all cases in which the number V-E+F would be too large.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Joining
+- id: s2
+  output: Part (b) holds.
+  title: Dividing a vertex
+- id: s3
+  output: Let $\bar d=\alpha(d)$.
+  title: Faces after an edge is removed
+- id: s4
+  output: Part (c) holds.
+  title: Removing an edge
+  after:
+  - s3
+hypotheses:
+- hypothesis: the pair is flat
+  used_in:
+  - s1
+  - s2
+  - s4

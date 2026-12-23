@@ -1,0 +1,51 @@
+id: comb.minors.three-connected.proof
+kind: proof
+cluster: comb-minors
+status: draft
+title: The smallest piece that can be cut off
+gist: If every contraction does harm, one can cut off smaller and smaller pieces without end.
+body: |-
+  *The idea*
+
+  This is an argument of Thomassen. If $G/e$ is not $3$-connected, the two ends of $e$ and one more vertex separate $G$. Choose such a separation with the smallest possible component.
+
+  *The argument*
+
+  *Step 1.* If $e=xy$ is an edge and $G/e$ is not $3$-connected, there is a vertex $z$ such that $\{x,y,z\}$ separates $G$, and each of $x,y,z$ has a neighbour in every component of $G$ without $x,y,z$. The graph $G/e$ has at least $4$ vertices. So some set $T$ with at most $2$ vertices separates it. If $v_e$ were not in $T$, then $T$ would separate $G$, because opening $v_e$ to the edge $xy$ does not connect different components. So $v_e\in T$, and the graph $G$ without $x$, $y$ and the other element of $T$, if there is one, has at least two components. If there were no other element, $\{x,y\}$ would separate $G$. So there is one, and we call it $z$. If one of $x,y,z$ had no neighbour in some component $C$, the other two would separate $C$ from the rest of $G$. The rest is not empty, because it contains the first vertex. This is impossible.
+
+  *Step 2.* The theorem holds. Suppose that no edge $e$ is as claimed. Among all edges $xy$, all $z$ as in the first step, and all components $C$ of $G$ without $x,y,z$ choose one for which $C$ has the smallest number of vertices. The vertex $z$ has a neighbour $v$ in $C$. Apply the first step to the edge $zv$. There is a vertex $w$ such that $\{z,v,w\}$ separates $G$. As $x$ and $y$ are neighbours, those of them that are different from $w$ lie in one component of $G$ without $z,v,w$. So there is another component $D$, which contains neither $x$ nor $y$. By the first step $v$ has a neighbour $u$ in $D$. As $v$ is in $C$, all its neighbours are in $C$ or in $\{x,y,z\}$. So $u$ is in $C$. The set $D$ is connected and contains none of $x,y,z$, so it lies in one component of $G$ without $x,y,z$, and this is $C$. But $v$ is in $C$ and not in $D$. So $D$ is smaller than $C$, a contradiction.
+
+  The last claim follows by repeating this until $4$ vertices are left. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.minors.three-connected
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $e=xy$ is an edge and $G/e$ is not $3$-connected, there is a vertex $z$ such that $\{x,y,z\}$ separates
+    $G$, and each of $x,y,z$ has a neighbour in every component of $G$ without $x,y,z$.
+  title: What harm means
+- id: s2
+  output: The theorem holds.
+  title: A smaller piece
+  after:
+  - s1
+hypotheses:
+- hypothesis: G is 3-connected
+  used_in:
+  - s1
+  - s2
+- hypothesis: G has at least 5 vertices
+  used_in:
+  - s1
+techniques:
+- atom: tech.choose-an-extremal-object
+  citation: A smallest component is compared with a smaller one.
+  span:
+  - s2

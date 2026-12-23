@@ -1,0 +1,28 @@
+id: x.comb.minors.petersen
+kind: problem
+cluster: comb-minors
+status: draft
+title: The graph of Petersen
+gist: A well-known graph with ten vertices is examined with both kinds of obstacles.
+body: |-
+  Petersen's graph has the vertices $a_i$ and $b_i$, where $i$ runs through the residues modulo $5$. The neighbours of $a_i$ are $a_{i-1}$, $a_{i+1}$ and $b_i$, and the neighbours of $b_i$ are $b_{i-2}$, $b_{i+2}$ and $a_i$.
+
+  (a) Is it planar?
+
+  (b) Does it contain a subdivision of $K_5$, the graph with $5$ vertices in which any two are neighbours?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.wagner
+  capability: apply
+  reason: Decide planarity by a minor.
+exercises:
+- atom: comb.minors.wagner
+  capability: apply
+- atom: comb.minors.minor
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

@@ -1,0 +1,50 @@
+id: comb.minors.chordal.proof
+kind: proof
+cluster: comb-minors
+status: draft
+title: Smallest separating sets are complete
+gist: Two vertices of a smallest separating set can be joined on both sides, and only a chord between them prevents
+  a bare cycle.
+body: |-
+  *The idea*
+
+  This is an argument of Dirac. Separate two vertices that are not neighbours by as few vertices as possible, and look for simplicial vertices on both sides.
+
+  *The argument*
+
+  *Step 1.* Let $a,b$ be vertices of a chordal graph $G$ that are different and not neighbours, and let $X$ be a set that separates $a$ from $b$, contains neither of them, and has as few elements as possible. Then $X$ is complete, and each $x\in X$ has a neighbour in the component $A$ of $a$ and in the component $B$ of $b$ of the graph without $X$. If $x$ had no neighbour in $A$, one could leave $x$ out of $X$, and the component of $a$ would still be $A$. The same holds for $B$. Let $x,y\in X$ be different, and suppose that they are not neighbours. There are paths from $x$ to $y$ whose inner vertices are in $A$. Let $P$ be a shortest one. Let $Q$ be a shortest one whose inner vertices are in $B$. Both have length at least $2$, so together they form a cycle of length at least $4$. No edge leads from $A$ to $B$. An edge between two vertices of $P$ that are not consecutive would give a shorter path, and similarly for $Q$. So the cycle has no chord, a contradiction.
+
+  *Step 2.* A chordal graph $G$ with at least one vertex is complete, or it has two simplicial vertices that are not neighbours. Use induction on the number of vertices. Let $a,b$ be different and not neighbours, and take $X,A,B$ from the first step. The subgraph induced by $A\cup X$ is chordal and does not contain $b$. By induction it is complete, or it has two simplicial vertices that are not neighbours. In the first case let $s$ be any vertex in $A$. In the second case one of the two is not in $X$, because $X$ is complete, and we call it $s$. In both cases $s$ is in $A$ and simplicial in the subgraph. All neighbours of $s$ in $G$ are in $A\cup X$. So $s$ is simplicial in $G$. In the same way there is a simplicial vertex in $B$. No edge joins the two. In a complete graph every vertex is simplicial.
+
+  *Step 3.* The conditions (a), (b) and (c) are equivalent. An induced subgraph of a chordal graph is chordal. So (a) implies (b) by the second step. If (b) holds, let $v_1$ be simplicial in $G$, $v_2$ simplicial in the subgraph induced by the other vertices, and so on. This gives (c). Let (c) hold, and consider a cycle of length at least $4$. Let $v_i$ be the vertex of the cycle with the smallest index. Its two neighbours on the cycle have larger indices, so they are neighbours of each other. As the cycle has at least $4$ vertices, the edge between them is a chord. This gives (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.minors.chordal
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $a,b$ be vertices of a chordal graph $G$ that are different and not neighbours, and let $X$ be a set
+    that separates $a$ from $b$, contains neither of them, and has as few elements as possible.
+  title: Separating sets are complete
+- id: s2
+  output: A chordal graph $G$ with at least one vertex is complete, or it has two simplicial vertices that are not
+    neighbours.
+  title: Two simplicial vertices
+  after:
+  - s1
+- id: s3
+  output: The conditions (a), (b) and (c) are equivalent.
+  title: The three conditions
+  after:
+  - s2
+hypotheses:
+- hypothesis: G is chordal, for the last claim and for (a) implies (b)
+  used_in:
+  - s1
+  - s2

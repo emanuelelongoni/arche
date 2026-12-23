@@ -1,0 +1,20 @@
+id: comb.minors.wagner
+kind: statement
+cluster: comb-minors
+status: draft
+title: The two forbidden minors
+gist: A graph is planar exactly if it cannot be contracted to one of two small graphs.
+body: (Wagner) A graph is planar if and only if neither $K_5$ nor $K_{3,3}$ is a minor of it. Here $K_5$ has $5$
+  vertices and any two are neighbours, and $K_{3,3}$ has two groups of $3$ vertices, and two vertices are neighbours
+  exactly if they are in different groups.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.planar
+  capability: read
+  reason: Know what planar means.
+- atom: comb.minors.minor
+  capability: read
+  reason: Know minors.

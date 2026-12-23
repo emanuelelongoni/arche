@@ -1,0 +1,25 @@
+id: comb.minors.subtrees
+kind: statement
+cluster: comb-minors
+status: draft
+title: Chordal graphs are made of subtrees
+gist: The chordal graphs are exactly the graphs that describe which subtrees of some tree meet.
+body: |-
+  Let $G$ be a graph with at least one vertex. A *subtree* of a tree $T$ is a connected set of vertices of $T$.
+
+  The graph $G$ is chordal if and only if there are a tree $T$ and for each vertex $v$ of $G$ a subtree $T_v$ of $T$, such that two different vertices $u,v$ of $G$ are neighbours exactly if $T_u\cap T_v\ne\emptyset$.
+
+  *Example*
+
+  If $T$ is a path, the subtrees are intervals. So a graph that describes which of finitely many intervals overlap is chordal. The cycle of length $4$ is not chordal. So one cannot find four intervals of which each meets the next one, the last one meets the first one, and no others meet.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.chordal
+  capability: read
+  reason: Know chordal graphs.
+parts:
+- id: example
+  title: Example

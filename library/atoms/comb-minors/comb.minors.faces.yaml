@@ -1,0 +1,28 @@
+id: comb.minors.faces
+kind: statement
+cluster: comb-minors
+status: draft
+title: Faces of planar graphs
+gist: In a planar graph one may draw new edges and vertices inside a face, and in a graph that no vertex cuts every
+  face is bounded by a cycle.
+body: |-
+  (a) Every subgraph of a planar graph is planar.
+
+  (b) If a $2$-connected graph has a flat rotation, the vertices of each face, in the order in which one follows it, form a cycle of the graph.
+
+  (c) Let $G$ have a flat rotation, and let $u\ne u'$ be vertices of one face that are not neighbours. Then $G$ with the new edge $uu'$ has a flat rotation in which this face is replaced by two faces: each follows the new edge once and one of the two parts of the old face between $u$ and $u'$. The other faces stay. If $w$ is a new vertex and $u$ a vertex of a face, then $G$ with $w$ and the edge $uw$ has a flat rotation, in which this face makes a detour from $u$ to $w$ and back.
+
+  (d) Let $v$ be a vertex of a planar graph $G$ such that $G$ without $v$ is connected and has at least $2$ vertices. Then $G$ without $v$ has a flat rotation with a face that contains all neighbours of $v$.
+
+  (e) Let $G=G_1\cup G_2$ with planar graphs $G_1,G_2$. If they have at most one common vertex, or exactly two common vertices $x,y$ and the edge $xy$ belongs to both, then $G$ is planar.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.planar
+  capability: read
+  reason: Know rotations, faces and planar graphs.
+- atom: comb.minors.ears
+  capability: read
+  reason: Know when a graph is 2-connected.

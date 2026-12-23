@@ -1,0 +1,52 @@
+id: comb.minors.grid.proof
+kind: proof
+cluster: comb-minors
+status: draft
+title: Crosses, a row and a column
+gist: Reading the grid line by line gives bags with one more vertex than a row, and crosses together with one row
+  and one column show that smaller bags are not enough.
+body: |-
+  *The idea*
+
+  For the lower bound choose connected sets that touch each other and cannot all be met by $k$ vertices.
+
+  *The argument*
+
+  *Step 1.* The tree-width is at most $k$. Number the vertices line by line: $(i,j)$ has the number $(i-1)k+j$. The ends of an edge have numbers that differ by $1$ or by $k$. Let $T$ be a path with the nodes $1,\ldots,k^2-k$, and let the bag $V_t$ consist of the vertices with the numbers $t,t+1,\ldots,t+k$. Every vertex and every edge is in a bag, and the bags that contain a given vertex are consecutive. Each bag has $k+1$ elements.
+
+  *Step 2.* The following sets are connected, and any two of them touch: for $1\le i,j\le k-1$ the cross $C_{ij}$ of all $(i,l)$ and all $(l,j)$ with $1\le l\le k-1$; the last row $R$ of all $(k,l)$ with $1\le l\le k$; and the rest $S$ of the last column, that is, all $(l,k)$ with $1\le l\le k-1$. A cross consists of a row and a column of the smaller grid with $k-1$ lines, which meet at $(i,j)$. Two crosses $C_{ij}$ and $C_{i'j'}$ have the vertex $(i,j')$ in common. The vertex $(k-1,j)$ of $C_{ij}$ is a neighbour of $(k,j)$ in $R$, and $(i,k-1)$ is a neighbour of $(i,k)$ in $S$. Finally $(k,k)$ in $R$ is a neighbour of $(k-1,k)$ in $S$.
+
+  *Step 3.* The tree-width is at least $k$. Let $X$ be a set of vertices that meets all sets of the second step. Then $X$ has at least $k-1$ elements in the smaller grid. Otherwise one of its $k-1$ rows and one of its $k-1$ columns would contain no element of $X$, and the corresponding cross would not be met. The sets $R$ and $S$ are disjoint from each other and from the smaller grid, and $X$ has an element in each. So $X$ has at least $k+1$ elements. By [[comb.minors.brambles]] the tree-width is at least $k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.minors.grid
+requires:
+- atom: comb.minors.brambles
+  capability: apply
+  reason: Bound the tree-width from below by a family of sets that touch each other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The tree-width is at most $k$.
+  title: The upper bound
+- id: s2
+  output: 'The following sets are connected, and any two of them touch: for $1\le i,j\le k-1$ the cross $C_{ij}$
+    of all $(i,l)$ and all $(l,j)$ with $1\le l\le k-1$; the last row $R$ of all $(k,l)$ with $1\le l\le k$; and
+    the rest $S$ of the last column, that is, all $(l,k)$ with $1\le l\le k-1$.'
+  title: A family of sets that touch each other
+- id: s3
+  output: The tree-width is at least $k$.
+  title: The lower bound
+  after:
+  - s2
+hypotheses:
+- hypothesis: k is at least 2
+  used_in:
+  - s2
+  - s3

@@ -1,0 +1,38 @@
+id: x.comb.minors.chordal-colours.solution
+kind: solution
+cluster: comb-minors
+status: draft
+title: Colour in the reverse order
+gist: If the vertices are coloured in the reverse of a good order, each vertex sees only a complete set of coloured
+  neighbours.
+body: |-
+  *The answer*
+
+  Colour the vertices in the reverse of the order from [[comb.minors.chordal]]. The cycle of length $5$ has $\omega=2$ and needs $3$ colours.
+
+  *The argument*
+
+  *Step 1.* The least number of colours of a chordal graph $G$ is $\omega$. Vertices that are all neighbours of each other need different colours. So at least $\omega$ colours are needed. Let $v_1,\ldots,v_n$ be an order as in (c) of [[comb.minors.chordal]]. Colour $v_n,v_{n-1},\ldots,v_1$ one after another. When $v_i$ is coloured, its coloured neighbours are among $v_{i+1},\ldots,v_n$, and they form a complete set. Together with $v_i$ they are at most $\omega$ vertices. So at most $\omega-1$ colours are excluded, and one of the $\omega$ colours is free.
+
+  *Step 2.* For the cycle of length $5$ we have $\omega=2$, but two colours are not enough. No three vertices are neighbours of each other. With two colours the colours would alternate along the cycle, and after $5$ steps one would return to the first vertex with the other colour. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.comb.minors.chordal-colours
+requires:
+- atom: comb.minors.chordal
+  capability: apply
+  reason: Obtain an order in which the later neighbours are complete.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The least number of colours of a chordal graph $G$ is $\omega$.
+  title: The number of colours
+- id: s2
+  output: For the cycle of length $5$ we have $\omega=2$, but two colours are not enough.
+  title: A graph that is not chordal

@@ -1,0 +1,20 @@
+id: comb.minors.ears
+kind: statement
+cluster: comb-minors
+status: draft
+title: Ears
+gist: Exactly the graphs that no single vertex can cut are built from a cycle by adding one path after another.
+body: |-
+  A graph is *$2$-connected* if it has at least $3$ vertices, is connected, and remains connected if any one vertex is removed.
+
+  Let $H$ be a subgraph of $G$. An *ear* of $H$ in $G$ is a path in $G$ of length at least $1$ whose two ends are different vertices of $H$, while its inner vertices and its edges do not belong to $H$. An *ear decomposition* of $G$ is a chain of subgraphs $G_0,G_1,\ldots,G_r=G$ with $r\ge0$, in which $G_0$ is a cycle and each $G_{i}$ with $i\ge1$ consists of $G_{i-1}$ and an ear of $G_{i-1}$.
+
+  A graph is $2$-connected if and only if it has an ear decomposition. In a $2$-connected graph every cycle can be taken as $G_0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Know cycles, paths and connected graphs.

@@ -1,0 +1,43 @@
+id: x.comb.minors.petersen.solution
+kind: solution
+cluster: comb-minors
+status: draft
+title: Contract the five spokes
+gist: Contracting the five edges between the outer and the inner cycle gives a complete graph.
+body: |-
+  *The answer*
+
+  (a) No. (b) No.
+
+  *The argument*
+
+  *Step 1.* Petersen's graph is not planar. The sets $B_i=\{a_i,b_i\}$ are connected and disjoint. An edge leads from $B_i$ to $B_{i+1}$, because $a_i$ and $a_{i+1}$ are neighbours, and one from $B_i$ to $B_{i+2}$, because $b_i$ and $b_{i+2}$ are neighbours. Two different residues modulo $5$ differ by $\pm1$ or $\pm2$. So $K_5$ is a minor. By [[comb.minors.wagner]] the graph is not planar.
+
+  *Step 2.* Petersen's graph contains no subdivision of $K_5$. A branch vertex of such a subdivision has at least $4$ neighbours, but every vertex of Petersen's graph has $3$. $\blacksquare$
+
+  *Remarks*
+
+  By [[comb.minors.kuratowski]] the graph must contain a subdivision of $K_{3,3}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.comb.minors.petersen
+requires:
+- atom: comb.minors.wagner
+  capability: apply
+  reason: Conclude from a minor that the graph is not planar.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Petersen's graph is not planar.
+  title: A minor
+- id: s2
+  output: Petersen's graph contains no subdivision of $K_5$.
+  title: No subdivision

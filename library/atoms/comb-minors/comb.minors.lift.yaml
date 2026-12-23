@@ -1,0 +1,21 @@
+id: comb.minors.lift
+kind: statement
+cluster: comb-minors
+status: draft
+title: From minors back to subdivisions
+gist: A minor whose vertices have at most three neighbours can always be found as a subdivision, and for the complete
+  graph on five vertices there is only one other possibility.
+body: |-
+  Let $K_5$ be the graph with $5$ vertices in which any two are neighbours, and $K_{3,3}$ the graph with two groups of $3$ vertices in which two vertices are neighbours exactly if they are in different groups. Let $G$ be a graph.
+
+  (a) If $H$ is a minor of $G$ and every vertex of $H$ has at most $3$ neighbours, then $G$ contains a subdivision of $H$.
+
+  (b) If $K_5$ is a minor of $G$, then $G$ contains a subdivision of $K_5$ or of $K_{3,3}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.minor
+  capability: read
+  reason: Know minors, subdivisions and contraction.

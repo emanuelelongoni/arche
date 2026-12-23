@@ -1,0 +1,83 @@
+id: comb.minors.kuratowski.proof
+kind: proof
+cluster: comb-minors
+status: draft
+title: Contract an edge and draw it again
+gist: After the contraction of an edge its two ends must be drawn inside one cycle, and either this is possible
+  or an obstacle appears.
+body: |-
+  *The idea*
+
+  This is an argument of Thomassen, here with rotations instead of drawings. Contract an edge $xy$, find a rotation of the smaller graph by induction, and take the contracted vertex away. Its neighbours lie on one cycle $C$. Try to put $x$ and $y$ inside this cycle.
+
+  *The argument*
+
+  *Step 1.* A planar graph contains no subdivision of $K_5$ or $K_{3,3}$. Suppose it does. By (a) of [[comb.minors.faces]] this subdivision $S$ is a planar graph. If one of its paths has an inner vertex $v$ with the two neighbours $u,u'$, then $S$ without $v$ is connected and has at least $2$ vertices, since $K_5$ and $K_{3,3}$ stay connected if an edge is removed. The vertices $u,u'$ are not neighbours in $S$. By (d) and (c) of [[comb.minors.faces]] $S$ without $v$ but with the edge $uu'$ is planar. It is a subdivision of the same graph with fewer inner vertices. In the end $K_5$ or $K_{3,3}$ itself is planar. This contradicts [[comb.graphs.k5]].
+
+  *Step 2.* Let $G$ contain no subdivision of the two graphs, let every graph with this property and with fewer vertices be planar, and let some set with at most $2$ vertices separate $G$. Then $G$ is planar. Let $X$ be such a set with the smallest possible number of elements, $D$ a component of $G$ without $X$, $G_1$ the subgraph with the vertices $D\cup X$ and all edges of $G$ between them, and $G_2$ the graph $G$ without $D$. Both have fewer vertices than $G$, and $G=G_1\cup G_2$ with the common vertices $X$. If $X$ has at most one element, both are planar by assumption, and so is $G$ by (e) of [[comb.minors.faces]]. Let $X=\{x,y\}$. As no single vertex separates $G$, both $x$ and $y$ have a neighbour in every component of $G$ without $X$. So there is a path from $x$ to $y$ with at least one inner vertex and all inner vertices in $D$, and another one with all inner vertices outside of $D\cup X$. Let $H_i$ be $G_i$ with the edge $xy$, if it is missing. If $H_i$ contained a subdivision of one of the two graphs, one could replace the edge $xy$ in it by a path through the other part, and $G$ would contain one. So $H_1$ and $H_2$ are planar by assumption. By (e) and (a) of [[comb.minors.faces]] $H_1\cup H_2$ and its subgraph $G$ are planar.
+
+  *Step 3.* A graph with at most $4$ vertices in which any two vertices are neighbours is planar. For one vertex this is clear. For two vertices the only rotation has $V=2$, $E=1$ and $F=1$. If a graph has a flat rotation with a face that contains all its vertices, one can add a new vertex and join it to all of them, by (c) of [[comb.minors.faces]]: draw one edge to the new vertex and then one further edge after another; after each edge one of the two new faces contains the new vertex and all vertices that are not yet joined to it, if they are joined in the order of the face. For two vertices the only face contains both. For three vertices each face is a cycle by (b) of [[comb.minors.faces]], so it contains all three. So the graph with four vertices is planar as well.
+
+  *Step 4.* Let $G$ be $3$-connected with at least $5$ vertices and without a subdivision of the two graphs, and let every graph with this property and with fewer vertices be planar. Then there are an edge $xy$ and a flat rotation of $G'=G$ without $x,y$ with a face that is a cycle $C$ and contains all neighbours of $x$ and of $y$ except $x$ and $y$ themselves. By [[comb.minors.three-connected]] there is an edge $e=xy$ such that $G/e$ is $3$-connected. By [[comb.minors.lift]] the graph $G/e$ contains no subdivision of $K_5$ or $K_{3,3}$: they would be minors of $G/e$, and then also of $G$, if $v_e$ is replaced by $x$ and $y$ in its branch set. So $G/e$ is planar. The graph $G'$ is $G/e$ without $v_e$. It has at least $3$ vertices, it is connected, and it stays connected if one more vertex is removed. So it is $2$-connected. By (d) of [[comb.minors.faces]] it has a flat rotation with a face that contains all neighbours of $v_e$, and by (b) this face is a cycle.
+
+  *Step 5.* In the situation of the fourth step $G$ is planar. Each of $x$ and $y$ has at least $3$ neighbours, because otherwise its neighbours would separate it from the rest. So each has at least $2$ neighbours on $C$. Let $x_1,\ldots,x_m$ with $m\ge2$ be the neighbours of $x$ on $C$ in the order of $C$. They divide $C$ into $m$ closed segments from $x_i$ to $x_{i+1}$, where $x_{m+1}=x_1$.
+
+  Suppose first that no segment contains all neighbours of $y$ on $C$. We find a subdivision, which is a contradiction. If $x$ and $y$ have three common neighbours on $C$, these and $x,y$ are the branch vertices of a subdivision of $K_5$: the three are joined in pairs by the parts of $C$, and all other paths are edges. Otherwise we claim that there are four different vertices $a,b,a',b'$ on $C$ in this order such that $a,a'$ are neighbours of $x$ and $b,b'$ are neighbours of $y$. If $y$ has a neighbour $b$ inside of a segment and different from its ends $a=x_i$ and $a'=x_{i+1}$, there is another neighbour $b'$ of $y$ that is not in this segment. If all neighbours of $y$ on $C$ are neighbours of $x$, there are exactly two, $b=x_i$ and $b'=x_l$. As they are not in one segment, there are further neighbours $a$ and $a'$ of $x$ on both sides between them. In both cases $\{x,b,b'\}$ and $\{y,a,a'\}$ are the groups of a subdivision of $K_{3,3}$: the edges $xy$, $xa$, $xa'$, $yb$, $yb'$ and the four parts of $C$ join each vertex of the first group to each of the second.
+
+  So some segment, from $x_i$ to $x_{i+1}$, contains all neighbours of $y$ on $C$. Draw $x$ and its edges to $x_1,\ldots,x_m$ in the face $C$ as in the third step. Then there is a face that consists of the segment from $x_i$ to $x_{i+1}$ and the vertex $x$. It contains all neighbours of $y$. Draw $y$ and its edges in this face. The result is a flat rotation of $G$.
+
+  By induction on the number of vertices this proves the theorem: if no set with at most $2$ vertices separates $G$, either $G$ has at least $5$ vertices and is $3$-connected, or it has at most $4$ vertices and any two are neighbours, since otherwise the other vertices would separate two of them. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.minors.kuratowski
+requires:
+- atom: comb.graphs.k5
+  capability: apply
+  reason: Know that the two small graphs are not planar.
+- atom: comb.minors.faces
+  capability: apply
+  reason: Glue planar graphs, take a vertex away and draw a new one inside a cycle.
+- atom: comb.minors.lift
+  capability: apply
+  reason: Know that a contraction creates no new obstacle.
+- atom: comb.minors.three-connected
+  capability: apply
+  reason: Choose the edge that is contracted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A planar graph contains no subdivision of $K_5$ or $K_{3,3}$.
+  title: The obstacles are not planar
+- id: s2
+  output: Let $G$ contain no subdivision of the two graphs, let every graph with this property and with fewer vertices
+    be planar, and let some set with at most $2$ vertices separate $G$.
+  title: Small cuts
+- id: s3
+  output: A graph with at most $4$ vertices in which any two vertices are neighbours is planar.
+  title: Small graphs
+- id: s4
+  output: Let $G$ be $3$-connected with at least $5$ vertices and without a subdivision of the two graphs, and let
+    every graph with this property and with fewer vertices be planar.
+  title: All neighbours lie on a cycle
+  after:
+  - s3
+- id: s5
+  output: In the situation of the fourth step $G$ is planar.
+  title: An obstacle or a drawing
+  after:
+  - s4
+hypotheses:
+- hypothesis: G contains no subdivision of the two graphs, in one direction
+  used_in:
+  - s2
+  - s4
+  - s5
+- hypothesis: G is planar, in the other direction
+  used_in:
+  - s1

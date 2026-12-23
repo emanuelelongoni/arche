@@ -1,0 +1,68 @@
+id: comb.minors.subtrees.proof
+kind: proof
+cluster: comb-minors
+status: draft
+title: The subtree that begins farthest from the root
+gist: Among subtrees that meet, the one that begins farthest from the root begins inside of all others.
+body: |-
+  *The idea*
+
+  Choose a root in the tree. Each subtree has one vertex that is nearest to the root.
+
+  *The argument*
+
+  Let $r$ be a vertex of $T$, the *root*. For a subtree $S$ let $m(S)$ be its vertex with the smallest distance from $r$. For every $s\in S$ the path from $s$ to $r$ passes $m(S)$, and its part from $s$ to $m(S)$ lies in $S$. To see this, follow the path from $s$ to $m(S)$, which lies in $S$, and then the path from $m(S)$ to $r$. All vertices of the second path except $m(S)$ are nearer to $r$ than $m(S)$, so they are not in $S$. So no vertex occurs twice, and this is the path from $s$ to $r$. In particular every $s\ne m(S)$ in $S$ is farther from $r$, so $m(S)$ is the only vertex of this kind.
+
+  *Step 1.* Let $S$ and $S'$ be subtrees with a common vertex, and let $m(S)$ be at least as far from $r$ as $m(S')$. Then $m(S)\in S'$. Let $s$ be a common vertex. The path from $s$ to $r$ passes $m(S)$ and $m(S')$. As $m(S)$ is not nearer to $r$, it lies on the part from $s$ to $m(S')$, and this part is contained in $S'$.
+
+  *Step 2.* If finitely many subtrees of $T$ meet in pairs, they all have a common vertex. Let $S$ be one of them for which $m(S)$ is as far from $r$ as possible. By the first step $m(S)$ is in each of the others. For an empty family every vertex of $T$ is common.
+
+  *Step 3.* If $G$ is chordal, there are $T$ and $T_v$ as claimed. Use induction on the number of vertices. If $G$ has one vertex, let $T$ have one vertex too. Otherwise let $v$ be a simplicial vertex of $G$. By [[comb.minors.chordal]] it exists. The graph without $v$ is chordal. Let $T$ and $T_u$ with $u\ne v$ belong to it. The neighbours of $v$ are neighbours of each other, so their subtrees meet in pairs. By the second step they have a common vertex $t$. Add to $T$ a new vertex $t'$ and the edge $tt'$. Let $T_v=\{t'\}$, and add $t'$ to $T_u$ for each neighbour $u$ of $v$. These sets are connected. The subtrees of $u$ and $v$ meet exactly if $u$ is a neighbour of $v$. Two subtrees that get the new vertex have met before. So the new tree describes $G$.
+
+  *Step 4.* If $G$ is described by subtrees $T_v$, it is chordal. A description of $G$ gives a description of every induced subgraph. So by (b) of [[comb.minors.chordal]] it is enough to find a simplicial vertex in $G$. Choose $v$ such that $m(T_v)$ is as far from $r$ as possible. By the first step the subtree of every neighbour of $v$ contains $m(T_v)$. So any two neighbours of $v$ have subtrees that meet, and they are neighbours. $\blacksquare$
+
+  *Remarks*
+
+  Let $V_t$ be the set of all $v$ with $t\in T_v$. This is a tree decomposition of $G$ in the sense of [[comb.minors.tree-width]], in which every bag is complete.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.minors.subtrees
+requires:
+- atom: comb.minors.chordal
+  capability: apply
+  reason: Work with simplicial vertices instead of cycles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Let $S$ and $S'$ be subtrees with a common vertex, and let $m(S)$ be at least as far from $r$ as $m(S')$.
+  title: Two subtrees that meet
+- id: s2
+  output: If finitely many subtrees of $T$ meet in pairs, they all have a common vertex.
+  title: Many subtrees that meet in pairs
+  after:
+  - s1
+- id: s3
+  output: If $G$ is chordal, there are $T$ and $T_v$ as claimed.
+  title: From a chordal graph to subtrees
+  after:
+  - s2
+- id: s4
+  output: If $G$ is described by subtrees $T_v$, it is chordal.
+  title: From subtrees to a chordal graph
+  after:
+  - s1
+hypotheses:
+- hypothesis: G is chordal, in one direction
+  used_in:
+  - s3
+- hypothesis: G is described by subtrees, in the other direction
+  used_in:
+  - s4

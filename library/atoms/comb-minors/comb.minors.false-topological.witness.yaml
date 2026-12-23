@@ -1,0 +1,32 @@
+id: comb.minors.false-topological.witness
+kind: witness
+cluster: comb-minors
+status: draft
+title: One vertex divided in two
+gist: Dividing one vertex of the complete graph on five vertices into two vertices of degree three leaves only four
+  vertices of degree four.
+body: |-
+  Let $G$ have the vertices $x,y,1,2,3,4$. Any two of $1,2,3,4$ are neighbours, $x$ is a neighbour of $y,1,2$, and $y$ is a neighbour of $x,3,4$.
+
+  The sets $\{x,y\},\{1\},\{2\},\{3\},\{4\}$ are branch sets for $K_5$: from $\{x,y\}$ edges lead to $1$ and $2$ by $x$ and to $3$ and $4$ by $y$. So $K_5$ is a minor of $G$.
+
+  In a subdivision of $K_5$ each of the five branch vertices has at least $4$ neighbours, one on each of its four paths. In $G$ only $1,2,3,4$ have $4$ neighbours, and $x$ and $y$ have $3$. So $G$ contains no subdivision of $K_5$.
+
+  *What is true*
+
+  By [[comb.minors.lift]] $G$ must contain a subdivision of $K_{3,3}$. Here $K_{3,3}$ is even a subgraph, with the groups $\{x,3,4\}$ and $\{y,1,2\}$. For graphs $H$ in which every vertex has at most $3$ neighbours, a minor $H$ always gives a subdivision of $H$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: comb.minors.false-topological
+requires:
+- atom: comb.minors.false-topological
+  capability: read
+  reason: Test the claim on a graph with six vertices.
+- atom: comb.minors.lift
+  capability: apply
+  reason: Say which subdivision must exist instead.
+parts:
+- id: what-is-true
+  title: What is true

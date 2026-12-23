@@ -1,0 +1,23 @@
+id: comb.minors.surgery
+kind: statement
+cluster: comb-minors
+status: draft
+title: Cutting and gluing flat maps
+gist: Exchanging the successors of two darts joins or divides a vertex and a face at the same time, and this controls
+  whether a map stays flat.
+body: |-
+  Let $(\sigma,\alpha)$ be a flat pair on the finite set $D$ of darts, with $k$ components. Call the cycles of $\sigma$ the vertices, and those of $\varphi=\sigma\alpha$ the faces. For darts $a\ne b$ let $\sigma'=(a\,b)\sigma$, where $\sigma$ is applied first. The faces of $(\sigma',\alpha)$ are the cycles of $(a\,b)\varphi$.
+
+  (a) If $a$ and $b$ are in different components, or if they are in the same face and at different vertices, then $(\sigma',\alpha)$ is flat, and the two vertices are joined to one vertex.
+
+  (b) If $a$ and $b$ are at the same vertex and in the same face, then $(\sigma',\alpha)$ is flat and has $k+1$ components, and $a$ and $b$ are in different ones.
+
+  (c) Let $d\in D$, and remove $d$ and $\alpha(d)$ from $D$ and from the cycles of $\sigma$. The remaining pair is flat. If $d$ and $\alpha(d)$ are in different faces, these two faces become one. If they are in the same face, it is divided into two parts, one of which or both may be empty.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.minors.planar
+  capability: read
+  reason: Know flat pairs of permutations.

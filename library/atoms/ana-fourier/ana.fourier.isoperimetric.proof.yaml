@@ -52,9 +52,18 @@ steps:
   after:
   - s1
 hypotheses:
+- hypothesis: The derivative of $z$ is continuous.
+  used_in:
+  - s1
 - hypothesis: The speed is constant.
   used_in:
   - s1
 - hypothesis: $z$ is periodic.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/FourierSeries/Isoperimetric.lean
+  declaration: Arche.Lessons.FourierSeries.Isoperimetric.isoperimetric
+  scope: For constant speed on AddCircle 1, proves the signed-area inequality and the positive-speed equality case
+    including the radius by mixed Parseval and the nonnegative frequency gap. The geometric interpretation by Green’s
+    theorem is outside the certificate.

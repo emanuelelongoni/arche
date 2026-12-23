@@ -57,10 +57,17 @@ steps:
   - s1
   - s2
 hypotheses:
-- hypothesis: $f$ is periodic.
+- hypothesis: $f$ is continuous and periodic.
   used_in:
+  - s1
   - s2
 - hypothesis: The derivatives are continuous.
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/FourierSeries/Smooth.lean
+  declaration: Arche.Lessons.FourierSeries.Smooth.smooth
+  scope: For continuous maps on AddCircle 1, proves uniform convergence of symmetric sums under absolute summability,
+    the kth derivative formula and decay, and absolute and uniform convergence for C¹ maps. Uses uniqueness, repeated
+    integration by parts on real lifts, and ℓ² Cauchy–Schwarz, with square summability supplied by Parseval.

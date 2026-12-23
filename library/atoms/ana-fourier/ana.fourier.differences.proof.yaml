@@ -53,6 +53,18 @@ hypotheses:
 - hypothesis: $|u_k|\le1$.
   used_in:
   - s1
+- hypothesis: The averages of $u_{k+h}\overline{u_k}$ tend to $0$ for every $h\ge1$.
+  used_in:
+  - s1
+- hypothesis: The sequences of differences are equidistributed.
+  used_in:
+  - s2
 - hypothesis: $\alpha$ is irrational.
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/FourierSeries/Differences.lean
+  declaration: Arche.Lessons.FourierSeries.Differences.vanDerCorput
+  scope: Proves the bounded complex correlation criterion by shifted blocks, Cauchy–Schwarz and diagonal separation,
+    delaying division by the block length. Applies Weyl’s criterion on AddCircle 1 to differences and geometric
+    correlations of the irrational quadratic sequence starting at 1.

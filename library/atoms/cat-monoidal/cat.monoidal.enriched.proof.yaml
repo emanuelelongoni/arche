@@ -1,0 +1,52 @@
+id: cat.monoidal.enriched.proof
+kind: proof
+cluster: cat-monoidal
+status: draft
+title: Read every arrow as an inequality
+gist: In a category with at most one arrow between two objects all equations are true, and only the existence of
+  arrows matters.
+body: |-
+  *The idea*
+
+  An arrow $a\to b$ in $[0,\infty]$ is the statement $a\ge b$. So the unit $0\to X(x,x)$ says $0\ge d(x,x)$, and the composition is the triangle inequality.
+
+  *The argument*
+
+  *Step 1.* The category $\mathcal V$ is monoidal, and part (a) holds. If $a\ge a'$ and $b\ge b'$, then $a+b\ge a'+b'$. So $\otimes$ is defined on arrows. All equations between arrows of $\mathcal V$ hold, because there is at most one arrow from one object to another. Addition in $[0,\infty]$ is associative with the unit $0$. So the data of a $\mathcal V$-category are the numbers $d(x,y)=X(x,y)$ for which $0\ge d(x,x)$ and $d(y,z)+d(x,y)\ge d(x,z)$. The data of a $\mathcal V$-functor are a map $f$ with $d(x,y)\ge d(f(x),f(y))$.
+
+  *Step 2.* Part (b) holds. The conditions in (a) together with the three additional ones are the axioms of a metric space.
+
+  *Step 3.* The set $\widehat X$ with $D$ is a $\mathcal V$-category, and $h_a\in\widehat X$. The least $t$ exists: the set of all $t$ with $\psi(x)\le\varphi(x)+t$ for all $x$ contains $\infty$, and it is closed under infima, because it is defined by inequalities that are not strict. We have $D(\varphi,\varphi)=0$. If $\psi\le\varphi+t$ and $\chi\le\psi+t'$, then $\chi\le\varphi+t+t'$. So $D(\varphi,\chi)\le D(\varphi,\psi)+D(\psi,\chi)$. The condition for $h_a$ is $d(x,a)\le d(x,y)+d(y,a)$.
+
+  *Step 4.* Part (c) holds. As $\varphi\in\widehat X$, $\varphi(x)\le d(x,a)+\varphi(a)=h_a(x)+\varphi(a)$ for all $x$. So $D(h_a,\varphi)\le\varphi(a)$. If $\varphi(x)\le h_a(x)+t$ for all $x$, then $x=a$ gives $\varphi(a)\le0+t$. So $D(h_a,\varphi)\ge\varphi(a)$. For $\varphi=h_b$ the value is $h_b(a)=d(a,b)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.monoidal.enriched
+requires:
+- atom: cat.monoidal.enriched
+  capability: read
+  reason: Know the definitions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The category $\mathcal V$ is monoidal, and part (a) holds.
+  title: Distances
+- id: s2
+  output: Part (b) holds.
+  title: Ordinary metric spaces
+  after:
+  - s1
+- id: s3
+  output: The set $\widehat X$ with $D$ is a $\mathcal V$-category, and $h_a\in\widehat X$.
+  title: The space of functions
+- id: s4
+  output: Part (c) holds.
+  title: Yoneda's lemma
+  after:
+  - s3

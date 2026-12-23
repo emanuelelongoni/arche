@@ -1,0 +1,48 @@
+id: cat.monoidal.false-unique.witness
+kind: witness
+cluster: cat-monoidal
+status: draft
+title: Product and disjoint union
+gist: Sets can be multiplied and added, and both operations are monoidal.
+body: |-
+  *The witness*
+
+  The category of finite sets with the product $X\times Y$ and the unit $\{*\}$, and with the disjoint union $X\sqcup Y$ and the unit $\varnothing$.
+
+  *The argument*
+
+  *Step 1.* Both are monoidal structures. For the product $\alpha((x,y),z)=(x,(y,z))$, $\lambda(*,x)=x$ and $\rho(x,*)=x$. Both sides of the pentagon equation send $(((w,x),y),z)$ to $(w,(x,(y,z)))$, and both sides of the triangle equation send $((x,*),y)$ to $(x,y)$. For the disjoint union $\alpha$ sends each element of $X$, $Y$ or $Z$ to the same element in the other bracketing, and $\lambda$ and $\rho$ are identities on $X$. In both equations each side sends every element to itself.
+
+  *Step 2.* The two products are different. For $X=Y=\{*\}$ the set $X\times Y$ has one element and $X\sqcup Y$ has two. So they are not isomorphic. $\blacksquare$
+
+  *Remarks*
+
+  Even with the same product on objects and arrows there can be different structures. For a group $G$ take the category whose objects are the elements of $G$ and whose arrows are the pairs of an object and a nonzero complex number, as arrows from the object to itself. The isomorphisms $\alpha$ are then given by numbers $\omega(x,y,z)$, and the pentagon equation says that $\omega$ is a cocycle in the sense of group cohomology.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: cat.monoidal.false-unique
+requires:
+- atom: cat.monoidal.false-unique
+  capability: read
+  reason: Know the claim.
+- atom: cat.monoidal.category
+  capability: apply
+  reason: Check the two equations for the disjoint union.
+parts:
+- id: the-witness
+  title: The witness
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Both are monoidal structures.
+  title: Two structures
+- id: s2
+  output: The two products are different.
+  title: Different results
+  after:
+  - s1

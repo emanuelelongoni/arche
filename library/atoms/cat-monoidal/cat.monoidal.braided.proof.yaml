@@ -1,0 +1,44 @@
+id: cat.monoidal.braided.proof
+kind: proof
+cluster: cat-monoidal
+status: draft
+title: Pull a crossing through a string
+gist: The equation is the naturality of the braiding, applied to the braiding itself.
+body: |-
+  *The idea*
+
+  The braiding $c_{-,Z}$ is natural. So an arrow from $X\otimes Y$ can be done before or after the string $Z$ passes. Take for this arrow the exchange of $X$ and $Y$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. As $c_{-,Z}$ is natural, the arrow $c_{X,Y}:X\otimes Y\to Y\otimes X$ gives
+  $$c_{Y\otimes X,Z}\circ(c_{X,Y}\otimes1_Z)=(1_Z\otimes c_{X,Y})\circ c_{X\otimes Y,Z}.$$
+  Insert the first hexagon equation for $Y\otimes X$ on the left side and for $X\otimes Y$ on the right side.
+
+  *Step 2.* Part (b) holds. The first equation is (a) with $X=Y=Z$, multiplied by identities on both sides. If $j\ge i+2$, then $\sigma_i$ and $\sigma_j$ act on different factors, and by the interchange law both compositions are $1\otimes c_{X,X}\otimes1\otimes c_{X,X}\otimes1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.monoidal.braided
+requires:
+- atom: cat.monoidal.braided
+  capability: read
+  reason: Know the hexagon equations.
+- atom: cat.monoidal.category
+  capability: apply
+  reason: Use the interchange law for exchanges that are far apart.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Three factors
+- id: s2
+  output: Part (b) holds.
+  title: Many factors
+  after:
+  - s1

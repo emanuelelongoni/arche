@@ -1,0 +1,26 @@
+id: cat.monoidal.unit-endomorphisms
+kind: statement
+cluster: cat-monoidal
+status: draft
+title: The arrows from the unit to itself commute
+gist: The endomorphisms of the unit of a monoidal category form a commutative monoid.
+body: |-
+  Let $\mathcal C$ be a monoidal category with the unit $1$. For all arrows $s,t:1\to1$
+  $$s\circ t=t\circ s,\qquad s\otimes t=s\circ t,$$
+  where $1\otimes1$ is identified with $1$ by $\lambda_1$.
+
+  So a monoid that is not commutative, seen as a category with one object, does not have the structure of a monoidal category.
+
+  For vector spaces over $k$ the endomorphisms of the unit are the elements of $k$. For sets with the product there is only one, since the unit has one element.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.monoidal.category
+  capability: read
+  reason: Know the unit and the interchange law.
+relations:
+- relation: uses
+  target: top.interchange.laws
+  reason: The composition and the tensor product are two operations that satisfy interchange.

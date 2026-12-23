@@ -1,0 +1,66 @@
+id: cat.monoidal.monoids.proof
+kind: proof
+cluster: cat-monoidal
+status: draft
+title: Every order preserving map is a row of multiplications
+gist: An order preserving map collects neighbours, and each group of neighbours is multiplied together.
+body: |-
+  *The idea*
+
+  An order preserving map $f:\mathbf m\to\mathbf n$ is determined by the numbers of elements that it sends to $0,1,\ldots,n-1$. So it says: multiply the first $k_0$ factors, then the next $k_1$ factors, and so on.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Both sides of each equation for a monoid are maps to $\mathbf1$, and there is only one map from any $\mathbf k$ to $\mathbf1$.
+
+  *Step 2.* Every arrow $f:\mathbf m\to\mathbf n$ of $\Delta_+$ is $\mu_{k_0}\oplus\cdots\oplus\mu_{k_{n-1}}$ for exactly one tuple of integers $k_j\ge0$, namely the numbers $k_j$ of elements of $f^{-1}(j)$. As $f$ preserves the order, $f^{-1}(0),f^{-1}(1),\ldots$ are consecutive intervals of $\mathbf m$. The sum $\mu_{k_0}\oplus\cdots\oplus\mu_{k_{n-1}}$ sends the first $k_0$ elements to $0$, the next $k_1$ to $1$, and so on. For $n=0$ we have $m=0$, and the empty sum is the identity of $\mathbf0$.
+
+  *Step 3.* Let $\mu^{(0)}=\eta$ and $\mu^{(k+1)}=\mu(\mu^{(k)}\otimes1_A):A^{\otimes(k+1)}\to A$; then $\mu^{(1)}=1_A$, $\mu^{(2)}=\mu$, and for all $k_1,\ldots,k_n\ge0$
+  $$\mu^{(n)}\bigl(\mu^{(k_1)}\otimes\cdots\otimes\mu^{(k_n)}\bigr)=\mu^{(k_1+\cdots+k_n)}.$$
+  The first two claims follow from $\mu(\eta\otimes1)=1$. Next we show $\mu(\mu^{(k)}\otimes\mu^{(l)})=\mu^{(k+l)}$ by induction on $l$. For $l=0$ this is $\mu(1\otimes\eta)=1$. For $l+1$ we use that $\mu$ is associative:
+  $$\mu\bigl(\mu^{(k)}\otimes\mu(\mu^{(l)}\otimes1)\bigr)=\mu\bigl(\mu(\mu^{(k)}\otimes\mu^{(l)})\otimes1\bigr)=\mu(\mu^{(k+l)}\otimes1)=\mu^{(k+l+1)}.$$
+  The general equation follows by induction on $n$. For $n=0$ both sides are $\eta$. For $n+1$ the left side is $\mu\bigl(\mu^{(n)}(\mu^{(k_1)}\otimes\cdots\otimes\mu^{(k_n)})\otimes\mu^{(k_{n+1})}\bigr)=\mu(\mu^{(k_1+\cdots+k_n)}\otimes\mu^{(k_{n+1})})$.
+
+  *Step 4.* There is at most one functor $F$ as in (b). We have $F(\mathbf n)=A^{\otimes n}$, because $\mathbf n$ is the sum of $n$ copies of $\mathbf1$. As $\mu_{k+1}=\mu_2\circ(\mu_k\oplus1_{\mathbf1})$, we get $F(\mu_k)=\mu^{(k)}$ by induction. By the second step $F$ is determined on all arrows.
+
+  *Step 5.* Part (b) holds. Define $F(\mathbf n)=A^{\otimes n}$ and $F(\mu_{k_0}\oplus\cdots\oplus\mu_{k_{n-1}})=\mu^{(k_0)}\otimes\cdots\otimes\mu^{(k_{n-1})}$. This preserves sums of arrows. The identity of $\mathbf n$ belongs to $k_j=1$ for all $j$, so it is sent to the identity. Let $f:\mathbf l\to\mathbf m$ and $g:\mathbf m\to\mathbf n$. For $j\in\mathbf n$ let $f_j$ be the restriction of $f$ to the elements that $gf$ sends to $j$, as a map to $g^{-1}(j)$. So $f=f_0\oplus\cdots\oplus f_{n-1}$ and $g=\mu_{k_0}\oplus\cdots\oplus\mu_{k_{n-1}}$, where $k_j$ is the number of elements of $g^{-1}(j)$. By the interchange law it is enough to show $F(\mu_{k_j})F(f_j)=F(\mu_{k_j}f_j)$. This is the equation of the third step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.monoidal.monoids
+requires:
+- atom: cat.monoidal.monoids
+  capability: read
+  reason: Know the category and the claims.
+- atom: cat.monoidal.category
+  capability: apply
+  reason: Use the interchange law.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The monoid
+- id: s2
+  output: Every arrow $f:\mathbf m\to\mathbf n$ of $\Delta_+$ is $\mu_{k_0}\oplus\cdots\oplus\mu_{k_{n-1}}$ for
+    exactly one tuple of integers $k_j\ge0$, namely the numbers $k_j$ of elements of $f^{-1}(j)$.
+  title: Rows of multiplications
+- id: s3
+  output: Let $\mu^{(0)}=\eta$ and $\mu^{(k+1)}=\mu(\mu^{(k)}\otimes1_A):A^{\otimes(k+1)}\to A$; then $\mu^{(1)}=1_A$,
+    $\mu^{(2)}=\mu$, and for all $k_1,\ldots,k_n\ge0$ $\mu^{(n)}\bigl(\mu^{(k_1)}\otimes\cdots\otimes\mu^{(k_n)}\bigr)=\mu^{(k_1+\cdots+k_n)}$.
+  title: Products of many factors
+- id: s4
+  output: There is at most one functor $F$ as in (b).
+  title: Uniqueness
+  after:
+  - s2
+- id: s5
+  output: Part (b) holds.
+  title: Existence
+  after:
+  - s2
+  - s3

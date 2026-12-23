@@ -1,0 +1,27 @@
+id: cat.monoidal.false-unique
+kind: refuted-claim
+cluster: cat-monoidal
+status: draft
+title: Is the tensor product determined by the category?
+gist: It seems that a category has at most one reasonable multiplication of its objects.
+body: |-
+  *The false claim*
+
+  Let $\otimes$ and $\boxtimes$ be the products of two monoidal structures on the same category. Then $X\otimes Y\cong X\boxtimes Y$ for all objects $X,Y$.
+
+  *Why it is tempting*
+
+  Products in a category are determined up to isomorphism by the category, because they have a universal property. The definition of a monoidal category looks similar: many conditions have to be satisfied, and in the usual examples one speaks of the tensor product.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.monoidal.category
+  capability: read
+  reason: Know monoidal categories and their examples.
+parts:
+- id: the-false-claim
+  title: The false claim
+- id: why-it-is-tempting
+  title: Why it is tempting

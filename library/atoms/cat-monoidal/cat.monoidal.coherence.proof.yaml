@@ -1,0 +1,82 @@
+id: cat.monoidal.coherence.proof
+kind: proof
+cluster: cat-monoidal
+status: draft
+title: Let the category act on itself
+gist: Multiplication by an object is a functor, and the composition of functors is strictly associative.
+body: |-
+  *The idea*
+
+  A group is isomorphic to a group of permutations, because it acts on itself. In the same way we replace an object $A$ by the functor $X\mapsto A\otimes X$. To know that a functor comes from an object, we remember how it behaves for products on the right.
+
+  *The argument*
+
+  *Step 1.* Let $\mathcal E$ be the category whose objects are pairs $(F,\gamma)$ of a functor $F:\mathcal C\to\mathcal C$ and natural isomorphisms $\gamma_{X,Y}:F(X)\otimes Y\to F(X\otimes Y)$ with
+  $$\gamma_{X,Y\otimes Z}\circ\alpha_{FX,Y,Z}=F(\alpha_{X,Y,Z})\circ\gamma_{X\otimes Y,Z}\circ(\gamma_{X,Y}\otimes1_Z),$$
+  and whose arrows $(F,\gamma)\to(F',\gamma')$ are the natural transformations $\theta$ with $\theta_{X\otimes Y}\circ\gamma_{X,Y}=\gamma'_{X,Y}\circ(\theta_X\otimes1_Y)$; this is a strict monoidal category with the product $(F,\gamma)\otimes(F',\gamma')=(FF',\,F(\gamma'_{X,Y})\circ\gamma_{F'X,Y})$. The product of $\theta:F\to G$ and $\theta':F'\to G'$ is $\theta_{G'X}\circ F(\theta'_X)$. The unit is the identity functor with $\gamma=1$. The conditions for the product follow by inserting those for the factors. The composition of functors is strictly associative, and for three factors both ways to bracket give $FF'(\gamma''_{X,Y})\circ F(\gamma'_{F''X,Y})\circ\gamma_{F'F''X,Y}$.
+
+  *Step 2.* In $\mathcal C$ we have $\lambda_{X\otimes Y}\circ\alpha_{1,X,Y}=\lambda_X\otimes1_Y$. For any object $A$ the pentagon, the triangle and the naturality of $\alpha$ give
+  $$\begin{aligned}(1_A\otimes\lambda_{X\otimes Y}\alpha_{1,X,Y})\,\alpha_{A,1\otimes X,Y}\,(\alpha_{A,1,X}\otimes1_Y)&=(1_A\otimes\lambda_{X\otimes Y})\,\alpha_{A,1,X\otimes Y}\,\alpha_{A\otimes1,X,Y}\\&=(\rho_A\otimes1_{X\otimes Y})\,\alpha_{A\otimes1,X,Y}=\alpha_{A,X,Y}\,((\rho_A\otimes1_X)\otimes1_Y)\\&=\alpha_{A,X,Y}\,((1_A\otimes\lambda_X)\otimes1_Y)\,(\alpha_{A,1,X}\otimes1_Y)\\&=(1_A\otimes(\lambda_X\otimes1_Y))\,\alpha_{A,1\otimes X,Y}\,(\alpha_{A,1,X}\otimes1_Y).\end{aligned}$$
+  Cancel the isomorphisms on the right. So $1_A\otimes f=1_A\otimes g$ for the two arrows $f,g$ in the claim. For $A=1$ this gives $f=g$, because $\lambda$ is natural and invertible.
+
+  *Step 3.* Let $L(A)=(A\otimes-,\ \alpha_{A,X,Y})$ and $L(f)_X=f\otimes1_X$; this is a monoidal functor $L:\mathcal C\to\mathcal E$ with $(J_{A,B})_X=\alpha_{A,B,X}^{-1}$ and $(J_0)_X=\lambda_X^{-1}$. That $L(A)$ is an object of $\mathcal E$ is the pentagon. That $L(f)$ is an arrow of $\mathcal E$ is the naturality of $\alpha$. That $J_{A,B}$ is an arrow of $\mathcal E$ is the pentagon again, and that $J_0$ is one is the second step. The first equation for a monoidal functor is the pentagon for $A,B,C,X$. The second one says $(\lambda_A\otimes1_X)\,\alpha_{1,A,X}^{-1}\,\lambda_{A\otimes X}^{-1}=1$, and this is the second step. The third one says $(\rho_A\otimes1_X)\,\alpha_{A,1,X}^{-1}\,(1_A\otimes\lambda_X^{-1})=1$, and this is the triangle.
+
+  *Step 4.* For every arrow $\theta:L(A)\to L(B)$ of $\mathcal E$ there is exactly one $f:A\to B$ with $\theta=L(f)$. If $\theta=L(f)$, then $\theta_1=f\otimes1_1$, so $f=\rho_B\,\theta_1\,\rho_A^{-1}$ by the naturality of $\rho$. So let $f$ be this arrow. By the triangle, the naturality of $\theta$ and the condition for arrows of $\mathcal E$
+  $$\theta_X\,(\rho_A\otimes1_X)=\theta_X\,(1_A\otimes\lambda_X)\,\alpha_{A,1,X}=(1_B\otimes\lambda_X)\,\theta_{1\otimes X}\,\alpha_{A,1,X}=(1_B\otimes\lambda_X)\,\alpha_{B,1,X}\,(\theta_1\otimes1_X)=(\rho_B\theta_1)\otimes1_X.$$
+  So $\theta_X=f\otimes1_X$.
+
+  *Step 5.* Part (a) holds. Let $\mathcal D$ be the full subcategory of $\mathcal E$ of all objects that are isomorphic to some $L(A)$. It contains the unit, because $J_0$ is an isomorphism, and with two objects also their product, because the $J_{A,B}$ are isomorphisms. So it is a strict monoidal category. The functor $L:\mathcal C\to\mathcal D$ is full and faithful by the fourth step, and every object of $\mathcal D$ is isomorphic to some $L(A)$. So it is an equivalence [[cat.adjunction.equivalence]].
+
+  *Step 6.* Part (b) holds. Let $F:\mathcal C\to\mathcal D$ be as in (a). For every bracketing $P$ define an isomorphism $J_P:F(X_1)\otimes\cdots\otimes F(X_n)\to F(P)$ in $\mathcal D$: the identity for $P=X_1$, $J_0$ for $P=1$, and $J_{P\otimes P'}=J_{P,P'}\circ(J_P\otimes J_{P'})$. We claim that every formal arrow $f:P\to Q$ satisfies $F(f)\circ J_P=J_Q$. For $\alpha,\lambda,\rho$ these are the three equations for a monoidal functor, since $\alpha,\lambda,\rho$ are identities in $\mathcal D$. The claim remains true for inverses and compositions. For $f\otimes g$ it follows from the naturality of $J_{P,P'}$. So $F(f)=J_QJ_P^{-1}$ is the same for all formal arrows from $P$ to $Q$. As $F$ is faithful, they are equal. There is at least one such arrow, because each bracketing can be brought to the form $X_1\otimes(X_2\otimes(\cdots))$ without additional units. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.monoidal.coherence
+requires:
+- atom: cat.monoidal.coherence
+  capability: read
+  reason: Know the two claims.
+- atom: cat.monoidal.category
+  capability: apply
+  reason: Use the pentagon and the triangle.
+- atom: cat.adjunction.equivalence
+  capability: apply
+  reason: Recognise an equivalence by three properties.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\mathcal E$ be the category whose objects are pairs $(F,\gamma)$ of a functor $F:\mathcal C\to\mathcal
+    C$ and natural isomorphisms $\gamma_{X,Y}:F(X)\otimes Y\to F(X\otimes Y)$ with $\gamma_{X,Y\otimes Z}\circ\alpha_{FX,Y,Z}=F(\alpha_{X,Y,Z})\circ\gamma_{X\otimes
+    Y,Z}\circ(\gamma_{X,Y}\otimes1_Z)$.
+  title: A strict category
+- id: s2
+  output: In $\mathcal C$ we have $\lambda_{X\otimes Y}\circ\alpha_{1,X,Y}=\lambda_X\otimes1_Y$.
+  title: One more triangle
+- id: s3
+  output: Let $L(A)=(A\otimes-,\ \alpha_{A,X,Y})$ and $L(f)_X=f\otimes1_X$; this is a monoidal functor $L:\mathcal
+    C\to\mathcal E$ with $(J_{A,B})_X=\alpha_{A,B,X}^{-1}$ and $(J_0)_X=\lambda_X^{-1}$.
+  title: Multiplication from the left
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For every arrow $\theta:L(A)\to L(B)$ of $\mathcal E$ there is exactly one $f:A\to B$ with $\theta=L(f)$.
+  title: Full and faithful
+  after:
+  - s1
+- id: s5
+  output: Part (a) holds.
+  title: The equivalence
+  after:
+  - s3
+  - s4
+- id: s6
+  output: Part (b) holds.
+  title: All formal arrows
+  after:
+  - s5

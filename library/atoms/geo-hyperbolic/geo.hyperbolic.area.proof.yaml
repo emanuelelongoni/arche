@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The maps do not change the area. The determinant of the real derivative of a holomorphic $g$ is $|g'|^2$. By [[geo.hyperbolic.half-plane]] $|g'(z)|=\frac{\operatorname{Im}g(z)}{\operatorname{Im}z}$. Use [[ana.lebesgue.change-of-variables]]. The reflection $z\mapsto-\overline z$ has a real derivative with the determinant $-1$ and does not change $\operatorname{Im}z$.
+  *Step 1.* The maps do not change the area. The determinant of the real derivative of a holomorphic $g$ is $|g'|^2$. By the formulas in Step 1 of [[geo.hyperbolic.half-plane.proof]] $|g'(z)|=\frac{\operatorname{Im}g(z)}{\operatorname{Im}z}$. Use [[ana.lebesgue.change-of-variables]]. The reflection $z\mapsto-\overline z$ has a real derivative with the determinant $-1$ and does not change $\operatorname{Im}z$.
 
-  *Step 2.* A triangle with an ideal corner and the angles $\alpha,\beta$ at the other two has the area $\pi-\alpha-\beta$. Send the ideal corner to $\infty$, and the side opposite to it to the circle $|z|=1$, by a shift and a scaling. The other sides are vertical half lines, which begin at $e^{i(\pi-\alpha)}$ and $e^{i\beta}$: the angle between the vertical line and the circle at $e^{i\beta}$ is $\beta$, because the line is perpendicular to the real axis and the circle to the radius. Here $\alpha=0$ or $\beta=0$ is allowed. The area is
+  *Step 2.* A triangle with an ideal corner and the angles $\alpha,\beta$ at the other two has the area $\pi-\alpha-\beta$. If the ideal corner is a real number $p$, the map $z\mapsto\frac{-1}{z-p}$ sends it to $\infty$. It has real coefficients and the determinant $1$. So by Step 1 we may assume that the ideal corner is $\infty$. The two sides that end there are then vertical half lines. The opposite side is not vertical, because the corners do not lie on one line, so it lies on a half circle. A shift by a real number and a scaling, which are maps of the same kind and leave $\infty$ fixed, send this half circle to $|z|=1$. The vertical half lines are those which begin at $e^{i(\pi-\alpha)}$ and $e^{i\beta}$: the angle between the vertical line and the circle at $e^{i\beta}$ is $\beta$, because the line is perpendicular to the real axis and the circle to the radius. Here $\alpha=0$ or $\beta=0$ is allowed. The area is
   $$\int_{-\cos\alpha}^{\cos\beta}\int_{\sqrt{1-x^2}}^\infty\frac{dy}{y^2}\,dx=\int_{-\cos\alpha}^{\cos\beta}\frac{dx}{\sqrt{1-x^2}}=\pi-\alpha-\beta.$$
 
   *Step 3.* The theorem holds for all triangles $ABC$ with corners in $\mathbb H$. Extend the side $AB$ beyond $B$ to its ideal end $P$. The point $B$ is on the side $AP$ of the triangle $ACP$. So the segment $BC$ divides this triangle into $ABC$ and $BCP$, which have only points of the line $BC$ in common, and a line has the area $0$. Let $\delta$ be the angle of $BCP$ at $C$. The angle of $BCP$ at $B$ is $\pi-\beta$, because the directions from $B$ to $A$ and to $P$ are opposite. The angle of $ACP$ at $C$ is $\gamma+\delta$, because the direction from $C$ to $B$ is between the directions to $A$ and to $P$. By the second step the area of $ABC$ is
@@ -32,6 +32,9 @@ requires:
 - atom: ana.lebesgue.change-of-variables
   capability: apply
   reason: Show that the area does not change.
+- atom: geo.hyperbolic.half-plane.proof
+  capability: apply
+  reason: Take the formulas for heights and derivatives from the proof.
 parts:
 - id: idea
   title: The idea

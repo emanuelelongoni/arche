@@ -43,6 +43,7 @@ steps:
   title: All binary fractions
   after:
   - s1
+  - s2
 hypotheses:
 - hypothesis: The set is dense and has no ends.
   used_in:
@@ -51,3 +52,8 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/DenseOrders.lean
+  declaration: Arche.Lessons.TruthInStructures.DenseOrders.halving
+  scope: Binary words index successive dyadic midpoints with odd numerators, each labelled by the earliest element
+    in its gap. The stage bound and coverage of all dyadics give both order isomorphisms to the same set of fractions.

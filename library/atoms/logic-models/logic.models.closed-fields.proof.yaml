@@ -7,15 +7,15 @@ gist: An uncountable field has as many algebraically independent elements as ele
 body: |-
   *The idea*
 
-  Let $P$ be the smallest subfield. If $B$ is a largest algebraically independent set over $P$, the field is an algebraic closure of $P(B)$. So only the size of $B$ matters.
+  Let $P$ be the smallest subfield. If $B$ is a maximal algebraically independent set over $P$, the field is an algebraic closure of $P(B)$. So only the size of $B$ matters.
 
   *The argument*
 
-  *Step 1.* Let $K$ be an uncountable algebraically closed field with the smallest subfield $P$. There is a set $B\subseteq K$ that is algebraically independent over $P$ such that $K$ is an algebraic closure of $P(B)$, and each such $B$ has $|B|=|K|$. By [[grp.order.zorn]] there is a largest algebraically independent set $B$. Every element of $K$ is algebraic over $P(B)$, because otherwise one could add it to $B$. The field $P$ is countable. So $P(B)$ has at most $\max(|B|,\aleph_0)$ elements, by [[set.size.square]], and the same holds for the set of the polynomials over $P(B)$ and their roots. So $|K|\le\max(|B|,\aleph_0)$. As $K$ is uncountable, $|B|=|K|$.
+  *Step 1.* Let $K$ be an uncountable algebraically closed field with the smallest subfield $P$. There is a set $B\subseteq K$ that is algebraically independent over $P$ such that $K$ is an algebraic closure of $P(B)$, and each such $B$ has $|B|=|K|$. By [[grp.order.zorn]] there is a maximal algebraically independent set $B$. Every element of $K$ is algebraic over $P(B)$, because otherwise one could add it to $B$. The field $P$ is countable. So $P(B)$ has at most $\max(|B|,\aleph_0)$ elements, by [[set.size.square]], and the same holds for the set of the polynomials over $P(B)$ and their roots. So $|K|\le\max(|B|,\aleph_0)$. As $K$ is uncountable, $|B|=|K|$.
 
   *Step 2.* Part (a) holds. Let $K$ and $K'$ be two such fields. Their smallest subfields are isomorphic to $\mathbb Q$ or to $\mathbb F_p$. Choose $B$ and $B'$ by the first step. They have the same cardinality. A bijection $B\to B'$ gives an isomorphism $P(B)\to P'(B')$. By [[fld.galois.closure]] it extends to the algebraic closures.
 
-  *Step 3.* Part (b) holds. That every polynomial of degree $n$ with leading coefficient $1$ has a root is a sentence for each $n$. The characteristic $p>0$ is the sentence $1+\cdots+1=0$ with $p$ summands, and the characteristic $0$ is the set of the negations of all these. An algebraically closed field is infinite: for finitely many elements $a_i$ the polynomial $1+\prod(X-a_i)$ has a root different from all of them. Use (a) and [[logic.models.vaught]] with an uncountable $\kappa$.
+  *Step 3.* Part (b) holds. That every polynomial of degree $n$ with leading coefficient $1$ has a root is a sentence for each $n\ge1$. The characteristic $p>0$ is the sentence $1+\cdots+1=0$ with $p$ summands, and the characteristic $0$ is the set of the negations of all these. An algebraically closed field is infinite: for finitely many elements $a_i$ the polynomial $1+\prod(X-a_i)$ has a root different from all of them. Use (a) and [[logic.models.vaught]] with an uncountable $\kappa$.
 
   *Step 4.* Part (c) holds. If $\varphi$ is true in $\mathbb C$, it follows from $ACF_0$. By [[logic.models.compactness]] it follows from finitely many of these sentences. They hold in algebraically closed fields of all characteristics except finitely many. If $\varphi$ is false in $\mathbb C$, the same holds for $\neg\varphi$. So $\varphi$ is true for only finitely many $p$. $\blacksquare$
 source:
@@ -35,7 +35,7 @@ requires:
   reason: Use only finitely many conditions on the characteristic.
 - atom: grp.order.zorn
   capability: apply
-  reason: Find a largest algebraically independent set.
+  reason: Find a maximal algebraically independent set.
 - atom: set.size.square
   capability: apply
   reason: Count polynomials and their roots.
@@ -67,3 +67,9 @@ hypotheses:
 - hypothesis: The fields are uncountable.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/ClosedFields.lean
+  declaration: Arche.Lessons.TruthInStructures.ClosedFields.certificate
+  scope: Matches maximal transcendence bases by cardinality and extends the rational function field isomorphism
+    to algebraic closures. Proves completeness in each characteristic by Vaught and both prime-transfer conclusions
+    by compactness, with monic root axioms restricted to positive degrees.

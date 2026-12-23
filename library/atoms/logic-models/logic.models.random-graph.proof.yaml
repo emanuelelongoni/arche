@@ -17,7 +17,7 @@ body: |-
 
   *Step 3.* Part (c) holds. Let $A$ be a countable graph and $B=R$. Extend the empty map to all vertices of $A$ one after another.
 
-  *Step 4.* Part (d) holds. Let $U$ and $W$ be disjoint finite sets with together $k$ elements. A given vertex outside is good for them with the probability $2^{-k}$, and for different vertices these events are independent. The probability that none of $m$ given vertices is good is $(1-2^{-k})^m$. This tends to $0$. So almost surely there is a good vertex. There are only countably many pairs $(U,W)$. So almost surely the property holds for all of them.
+  *Step 4.* Part (d) holds. Let $U$ and $W$ be disjoint finite sets with together $k$ elements. A given vertex outside is good for them with the probability $2^{-k}$, and for different vertices these events are independent. The probability that none of $m$ given vertices is good is $(1-2^{-k})^m$. This tends to $0$. So almost surely there is a good vertex. There are only countably many pairs $(U,W)$. So almost surely the property holds for all of them, and by the second step the graph is isomorphic to $R$.
 
   *Step 5.* A countable graph with the extension property exists. This follows from the fourth step. An explicit example has the vertices $0,1,2,\ldots$, where $i<j$ are joined if $2^i$ occurs in the binary form of $j$. For $U$ and $W$ take $j=2^m+\sum_{u\in U}2^u$ with $m$ larger than all elements of $U\cup W$. $\blacksquare$
 source:
@@ -52,10 +52,20 @@ steps:
 - id: s4
   output: Part (d) holds.
   title: Random graphs
+  after:
+  - s2
 - id: s5
   output: A countable graph with the extension property exists.
   title: Existence
+  after:
+  - s4
 hypotheses:
 - hypothesis: The graphs have the extension property.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/TruthInStructures/RandomGraph.lean
+  declaration: Arche.Lessons.TruthInStructures.RandomGraph.randomGraph
+  scope: Finite partial isomorphisms extend alternately for uniqueness and homogeneity and in one direction for
+    universality. The independent fair finite edge laws give geometric failure probabilities and almost sure isomorphism,
+    and the binary graph supplies an explicit example.

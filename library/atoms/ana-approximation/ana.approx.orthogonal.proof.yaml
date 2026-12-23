@@ -1,0 +1,43 @@
+id: ana.approx.orthogonal.proof
+kind: proof
+cluster: ana-approximation
+status: draft
+title: Change of signs
+gist: A polynomial with too few changes of sign would not be perpendicular to the polynomial that changes its sign
+  at the same points.
+body: |-
+  *The idea*
+
+  A polynomial that is orthogonal to $1$ must change its sign, and the same argument gives many changes.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $\langle f,f\rangle>0$ for $f\ne0$. So $p_n=x^n-\sum_{k<n}\frac{\langle x^n,p_k\rangle}{\langle p_k,p_k\rangle}p_k$ has the property. The difference of two such polynomials has a degree less than $n$ and is orthogonal to itself.
+
+  *Step 2.* Part (b) holds. The polynomial $p_{n+1}-xp_n$ has a degree of at most $n$, so it is a combination of $p_0,\ldots,p_n$. For $k<n-1$ we have $\langle p_{n+1}-xp_n,p_k\rangle=-\langle p_n,xp_k\rangle=0$. So only $p_n$ and $p_{n-1}$ occur. The coefficient of $p_{n-1}$ is $-b_n$ with $b_n\langle p_{n-1},p_{n-1}\rangle=\langle p_n,xp_{n-1}\rangle=\langle p_n,p_n\rangle>0$, since $xp_{n-1}-p_n$ has a degree less than $n$.
+
+  *Step 3.* Part (c) holds. Let $z_1,\ldots,z_r$ be the points of $(a,b)$ at which $p_n$ changes its sign, and $q=\prod(x-z_i)$. Then $p_nq$ does not change its sign in $(a,b)$ and is not $0$, so $\langle p_n,q\rangle\ne0$. So the degree $r$ of $q$ is at least $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.approx.orthogonal
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Existence
+- id: s2
+  output: Part (b) holds.
+  title: The recursion
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The zeros
+  after:
+  - s1

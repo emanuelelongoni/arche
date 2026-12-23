@@ -1,0 +1,59 @@
+id: ana.approx.gauss-quadrature.proof-by-eigenvalues
+kind: proof
+cluster: ana-approximation
+status: draft
+title: Diagonalise multiplication by x
+gist: Multiplication by x, cut off at the degree n, is a symmetric matrix whose eigenvalues are the points and whose
+  eigenvectors give the weights.
+body: |-
+  *The idea*
+
+  Let $V$ be the space of the polynomials of degree less than $n$, let $\Pi$ be the orthogonal projection onto $V$, and let $J:V\to V$, $Jf=\Pi(xf)$. As $\langle Jf,g\rangle=\langle xf,g\rangle=\langle f,xg\rangle=\langle f,Jg\rangle$, this map is self-adjoint. In the basis of the normalised $p_k$ its matrix has entries only on the diagonal and next to it.
+
+  *The argument*
+
+  *Step 1.* The eigenvalues of $J$ are $x_1,\ldots,x_n$, and the eigenvectors for $x_i$ are the multiples of $\frac{p_n}{x-x_i}$. If $f\ne0$ and $Jf=\lambda f$, then $(x-\lambda)f$ is orthogonal to $V$ and has a degree of at most $n$. So it is $c\,p_n$ with $c\ne0$. So $\lambda$ is a zero of $p_n$. The converse holds for the same reason.
+
+  *Step 2.* Let $f_1,\ldots,f_n$ be an orthonormal basis of $V$ with $Jf_i=x_if_i$, by [[lin.spectral.real-spectral]], and let $w_i=\langle1,f_i\rangle^2$. The formula holds for these numbers. For $j\le n-1$ we have $J^j1=x^j$, since the projection does nothing up to this degree. So for $j,l\le n-1$
+  $$\langle1,J^{j+l+1}1\rangle=\langle J^j1,J(J^l1)\rangle=\langle x^j,\Pi(x^{l+1})\rangle=\int_a^bx^{j+l+1}w\,dx.$$
+  The same holds for the power $0$. As $1=\sum\langle1,f_i\rangle f_i$, the left side is $\sum x_i^{j+l+1}w_i$. So the formula holds for the powers $1,x,\ldots,x^{2n-1}$.
+
+  *Step 3.* The weights are positive. The polynomial $f_i$ is $0$ at all $x_j$ with $j\ne i$. The formula for $f_i^2$, which has a degree of at most $2n-2$, gives $1=w_if_i(x_i)^2$.
+
+  *Step 4.* There is no other choice. If $y_i,v_i$ have the property, $\prod(x-y_i)$ is orthogonal to $V$, as the formula shows, so it is $p_n$. The weights are determined by the formula for the $f_i^2$. For $f=p_n^2$ the sum is $0$, but the integral is not. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.approx.gauss-quadrature
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Find an orthonormal basis of eigenvectors.
+- atom: ana.approx.orthogonal
+  capability: apply
+  reason: Compare eigenvectors with the orthogonal polynomial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The eigenvalues of $J$ are $x_1,\ldots,x_n$, and the eigenvectors for $x_i$ are the multiples of $\frac{p_n}{x-x_i}$.
+  title: Eigenvalues
+- id: s2
+  output: Let $f_1,\ldots,f_n$ be an orthonormal basis of $V$ with $Jf_i=x_if_i$, by [[lin.spectral.real-spectral]],
+    and let $w_i=\langle1,f_i\rangle^2$.
+  title: Powers
+  after:
+  - s1
+- id: s3
+  output: The weights are positive.
+  title: Positive weights
+  after:
+  - s1
+  - s2
+- id: s4
+  output: There is no other choice.
+  title: No other choice

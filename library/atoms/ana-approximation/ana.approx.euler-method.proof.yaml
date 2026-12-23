@@ -1,0 +1,38 @@
+id: ana.approx.euler-method.proof
+kind: proof
+cluster: ana-approximation
+status: draft
+title: Old errors grow, new errors are added
+gist: In each step the error so far grows by a factor near one, and a new error of the order h² is added.
+body: |-
+  *The idea*
+
+  Compare the step of the method with the true step that begins at the point $y(t_k)$.
+
+  *The argument*
+
+  *Step 1.* Let $E_k=|y(t_k)-z_k|$. Then $E_{k+1}\le(1+hL)E_k+\frac{h^2M}2$. We have $y(t_{k+1})-y(t_k)-hy'(t_k)=\int_{t_k}^{t_{k+1}}(t_{k+1}-s)y''(s)\,ds$, and this is at most $\frac{h^2M}2$ in absolute value. So
+  $$y(t_{k+1})-z_{k+1}=y(t_k)-z_k+h\bigl(f(t_k,y(t_k))-f(t_k,z_k)\bigr)+r_k,\qquad|r_k|\le\frac{h^2M}2.$$
+
+  *Step 2.* The bound holds. As $E_0=0$, the first step gives
+  $$E_k\le\frac{h^2M}2\sum_{j<k}(1+hL)^j=\frac{hM}{2L}\bigl((1+hL)^k-1\bigr).$$
+  And $(1+hL)^k\le e^{khL}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.approx.euler-method
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $E_k=|y(t_k)-z_k|$.
+  title: One step
+- id: s2
+  output: The bound holds.
+  title: All steps
+  after:
+  - s1

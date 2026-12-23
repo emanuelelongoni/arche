@@ -1,0 +1,44 @@
+id: ana.approx.legendre.proof
+kind: proof
+cluster: ana-approximation
+status: draft
+title: Move all derivatives to the other factor
+gist: The function (x² − 1)^n and its first derivatives vanish at both ends, so partial integration costs nothing.
+body: |-
+  *The idea*
+
+  For $k<n$ the $k$-th derivative of $(x^2-1)^n$ is $0$ at $1$ and at $-1$.
+
+  *The argument*
+
+  *Step 1.* The claims on the values and the integrals hold. The coefficient of $x^n$ in $P_n$ is $k_n=\frac{(2n)!}{2^nn!^2}$. Write $(x^2-1)^n=(x-1)^n(x+1)^n$. At $x=1$ only the term in which $(x-1)^n$ is differentiated $n$ times remains, so $P_n(1)=\frac{n!\,2^n}{2^nn!}=1$. Let $f$ be a polynomial. Partial integration, used $n$ times, gives
+  $$\int_{-1}^1f(x)P_n(x)\,dx=\frac1{2^nn!}\int_{-1}^1f^{(n)}(x)(1-x^2)^n\,dx.$$
+  If the degree of $f$ is less than $n$, this is $0$. For $f=P_n$ we have $f^{(n)}=n!\,k_n$. With $\int_{-1}^1(1-x^2)^ndx=\frac{2^{2n+1}n!^2}{(2n+1)!}$ we get $\frac{(2n)!}{2^{2n}n!^2}\cdot\frac{2^{2n+1}n!^2}{(2n+1)!}=\frac2{2n+1}$.
+
+  *Step 2.* The recursion holds. By [[ana.approx.orthogonal]] $xP_n=\alpha P_{n+1}+\beta P_n+\gamma P_{n-1}$ with some numbers. As $P_n(-x)=(-1)^nP_n(x)$, we have $\beta=0$. The leading coefficients give $\alpha=\frac{k_n}{k_{n+1}}=\frac{n+1}{2n+1}$. For $x=1$ we get $\alpha+\gamma=1$, so $\gamma=\frac n{2n+1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.approx.legendre
+requires:
+- atom: ana.integral.parts
+  capability: apply
+  reason: Integrate by parts n times.
+- atom: ana.approx.orthogonal
+  capability: apply
+  reason: Know that a recursion with three members exists.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claims on the values and the integrals hold.
+  title: The integrals
+- id: s2
+  output: The recursion holds.
+  title: The recursion
+  after:
+  - s1

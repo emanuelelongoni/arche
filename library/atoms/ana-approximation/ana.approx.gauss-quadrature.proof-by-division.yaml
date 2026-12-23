@@ -1,0 +1,50 @@
+id: ana.approx.gauss-quadrature.proof-by-division
+kind: proof
+cluster: ana-approximation
+status: draft
+title: Divide by the orthogonal polynomial
+gist: The quotient does not contribute to the integral, and the remainder is integrated exactly by interpolation.
+body: |-
+  *The idea*
+
+  Let $f=qp_n+r$ with $q$ and $r$ of degree less than $n$. Then $\int qp_nw=0$, and $f(x_i)=r(x_i)$.
+
+  *The argument*
+
+  *Step 1.* The formula holds with $w_i=\int_a^bL_iw$, where $L_i$ is the polynomial of degree $n-1$ with $L_i(x_i)=1$ and $L_i(x_j)=0$ for $j\ne i$. For $f=qp_n+r$ with $q$ and $r$ of degree less than $n$ we have $\int fw=\int rw$. By [[ring.interpolation.lagrange]] $r=\sum r(x_i)L_i=\sum f(x_i)L_i$. Integrate.
+
+  *Step 2.* The weights are positive. The polynomial $L_i^2$ has the degree $2n-2$. So $0<\int L_i^2w=\sum_jw_jL_i(x_j)^2=w_i$.
+
+  *Step 3.* There is no other choice. Let $y_i$ and $v_i$ be such points and numbers, and $\omega=\prod(x-y_i)$. For $g$ of degree less than $n$ the formula gives $\int\omega gw=\sum v_i\omega(y_i)g(y_i)=0$. So $\omega=p_n$ by [[ana.approx.orthogonal]] (a). Then $v_i=w_i$, as one sees for $f=L_i$. For $f=\omega^2$ of degree $2n$ the sum is $0$ and the integral is positive. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.approx.gauss-quadrature
+requires:
+- atom: ring.interpolation.lagrange
+  capability: apply
+  reason: Write the remainder by its values at the nodes.
+- atom: ana.approx.orthogonal
+  capability: apply
+  reason: Use that the polynomial is orthogonal to all of smaller degree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds with $w_i=\int_a^bL_iw$, where $L_i$ is the polynomial of degree $n-1$ with $L_i(x_i)=1$
+    and $L_i(x_j)=0$ for $j\ne i$.
+  title: The formula
+- id: s2
+  output: The weights are positive.
+  title: Positive weights
+  after:
+  - s1
+- id: s3
+  output: There is no other choice.
+  title: No other choice
+  after:
+  - s1

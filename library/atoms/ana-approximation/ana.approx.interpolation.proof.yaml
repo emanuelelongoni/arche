@@ -1,0 +1,33 @@
+id: ana.approx.interpolation.proof
+kind: proof
+cluster: ana-approximation
+status: draft
+title: One more node
+gist: Subtract a multiple of the node polynomial such that the point x becomes a zero too, and use Rolle's theorem
+  again and again.
+body: |-
+  *The idea*
+
+  A function with $n+2$ zeros has a derivative with $n+1$ zeros, and so on.
+
+  *The argument*
+
+  *Step 1.* The formula holds. If $x$ is one of the nodes, both sides are $0$. Otherwise let $\omega(t)=(t-x_0)\cdots(t-x_n)$ and $g(t)=f(t)-p(t)-c\,\omega(t)$, where $c$ is chosen such that $g(x)=0$. Then $g$ has at least $n+2$ zeros. By [[ana.deriv.rolle]] $g'$ has at least $n+1$ zeros, $g''$ at least $n$, and $g^{(n+1)}$ has at least one zero $\xi$. As $p^{(n+1)}=0$ and $\omega^{(n+1)}=(n+1)!$, this says $f^{(n+1)}(\xi)=c\,(n+1)!$. Insert $c$ in $g(x)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.approx.interpolation
+requires:
+- atom: ana.deriv.rolle
+  capability: apply
+  reason: Find a zero of the derivative between two zeros.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds.
+  title: Many zeros

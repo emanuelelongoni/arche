@@ -1,0 +1,19 @@
+id: ana.approx.power-iteration
+kind: statement
+cluster: ana-approximation
+status: draft
+title: Computing an eigenvector by repetition
+gist: If a matrix is applied again and again to a vector, the direction approaches that of the largest eigenvalue.
+body: |-
+  Let $A$ be a complex $n$ by $n$ matrix, and let $\lambda$ be a simple zero of its characteristic polynomial with $|\lambda|>|\mu|$ for all other eigenvalues $\mu$. Let $v$ be an eigenvector for $\lambda$. Then $\mathbb C^n=\mathbb Cv\oplus W$, where $W$ is the image of $A-\lambda I$.
+
+  Let $x\in\mathbb C^n$ with $x\notin W$. Then there is $c\ne0$ with $\lambda^{-k}A^kx\to cv$ for $k\to\infty$. So the lines through $A^kx$ converge to the line through $v$, and with $x_k=A^kx$
+  $$\frac{\langle Ax_k,x_k\rangle}{\langle x_k,x_k\rangle}\to\lambda.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.powers-vanish
+  capability: read
+  reason: Know when the powers of a matrix tend to zero.

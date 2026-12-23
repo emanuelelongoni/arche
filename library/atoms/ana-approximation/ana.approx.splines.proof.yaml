@@ -1,0 +1,48 @@
+id: ana.approx.splines.proof
+kind: proof
+cluster: ana-approximation
+status: draft
+title: The difference is perpendicular
+gist: The second derivative of the spline is perpendicular to the second derivative of every function that vanishes
+  at the nodes.
+body: |-
+  *The idea*
+
+  This is the theorem of Pythagoras for second derivatives.
+
+  *The argument*
+
+  *Step 1.* Let $s$ be a natural cubic spline and $h$ a function with a continuous second derivative and $h(x_i)=0$ for all $i$. Then $\int_a^bs''h''=0$. Partial integration gives $\int_a^bs''h''=[s''h']_a^b-\int_a^bs'''h'$, where $s'''$ is a constant on each piece. The first member is $0$ because $s''(a)=s''(b)=0$. On each piece $\int s'''h'=s'''\cdot(h(x_i)-h(x_{i-1}))=0$.
+
+  *Step 2.* Part (b) and the uniqueness in (a) hold. Let $h=g-s$. By the first step $\int g''^2=\int s''^2+\int h''^2$. If there is equality, $h''=0$, so $h$ is a polynomial of degree at most $1$. It has at least two zeros, so $h=0$. Two splines with the same values are both minimal, so they are equal.
+
+  *Step 3.* The spline in (a) exists. The $N$ polynomials have together $4N$ coefficients. The conditions are $2N$ values at the ends of the pieces, $2(N-1)$ equalities of first and second derivatives at the inner nodes, and two conditions at $a$ and $b$. These are $4N$ linear equations. For $y_0=\cdots=y_N=0$ they have only the solution $0$, by the second step. So they have exactly one solution for all $y_i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.approx.splines
+requires:
+- atom: ana.integral.parts
+  capability: apply
+  reason: Move derivatives from one factor to the other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $s$ be a natural cubic spline and $h$ a function with a continuous second derivative and $h(x_i)=0$
+    for all $i$.
+  title: Perpendicular
+- id: s2
+  output: Part (b) and the uniqueness in (a) hold.
+  title: The smallest bending
+  after:
+  - s1
+- id: s3
+  output: The spline in (a) exists.
+  title: Existence
+  after:
+  - s2

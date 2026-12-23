@@ -1,0 +1,42 @@
+id: ana.approx.chebyshev.proof
+kind: proof
+cluster: ana-approximation
+status: draft
+title: The leading coefficient as a weighted sum
+gist: The leading coefficient is a weighted sum of values with alternating signs, and Chebyshev's polynomial uses
+  these signs best.
+body: |-
+  *The idea*
+
+  The number $\cos n\varphi$ is alternately $1$ and $-1$ for $\varphi=0,\frac\pi n,\frac{2\pi}n,\ldots,\pi$.
+
+  *The argument*
+
+  *Step 1.* The claims about $T_n$ hold. Let $T_0=1$, $T_1=x$ and $T_{n+1}=2xT_n-T_{n-1}$. As $\cos(n+1)\varphi+\cos(n-1)\varphi=2\cos\varphi\cos n\varphi$, induction gives $T_n(\cos\varphi)=\cos n\varphi$ and the leading coefficient. A polynomial is determined by its values on $[-1,1]$.
+
+  *Step 2.* Let $q=2^{1-n}T_n$, and let $p$ have the leading coefficient $1$ and $|p|\le2^{1-n}$ on $[-1,1]$. Then $p=q$. Let $x_k=\cos\frac{k\pi}n$ for $0\le k\le n$, so $q(x_k)=(-1)^k2^{1-n}$. Write a polynomial $r$ of degree $n$ by Lagrange's formula with these $n+1$ nodes. Its leading coefficient is
+  $$\sum_{k=0}^n(-1)^k\lambda_k\,r(x_k),\qquad\lambda_k=\prod_{j\ne k}\frac1{|x_k-x_j|}>0,$$
+  because exactly $k$ of the numbers $x_k-x_j$ are negative. For $r=q$ this gives $1=2^{1-n}\sum\lambda_k$. For $r=p$ it gives $1=\sum\lambda_k(-1)^kp(x_k)\le2^{1-n}\sum\lambda_k=1$. So $(-1)^kp(x_k)=2^{1-n}$ for all $k$. So $p-q$ has $n+1$ zeros and a degree less than $n$, and it is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.approx.chebyshev
+requires:
+- atom: ring.interpolation.lagrange
+  capability: apply
+  reason: Write the leading coefficient by the values at the nodes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claims about $T_n$ hold.
+  title: Chebyshev's polynomials
+- id: s2
+  output: Let $q=2^{1-n}T_n$, and let $p$ have the leading coefficient $1$ and $|p|\le2^{1-n}$ on $[-1,1]$.
+  title: The smallest size
+  after:
+  - s1

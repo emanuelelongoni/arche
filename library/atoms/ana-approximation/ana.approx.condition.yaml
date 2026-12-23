@@ -1,0 +1,24 @@
+id: ana.approx.condition
+kind: statement
+cluster: ana-approximation
+status: draft
+title: How errors in the data are enlarged
+gist: The quotient of the largest and the smallest singular value tells how much a system of equations can enlarge
+  relative errors.
+body: |-
+  Let $A$ be an $m$ by $n$ matrix over $\mathbb R$ or $\mathbb C$ with rank $n\ge1$, with the singular values $\sigma_1\ge\cdots\ge\sigma_n>0$. Its *condition number* is $\kappa(A)=\frac{\sigma_1}{\sigma_n}$.
+
+  (a) Let $m=n$, $Ax=b\ne0$ and $Ay=b+e$. Then $\displaystyle\frac{\|y-x\|}{\|x\|}\le\kappa(A)\,\frac{\|e\|}{\|b\|}$. For each $A$ there are $b\ne0$ and $e\ne0$ with equality.
+
+  (b) Let $A=QR$, where $Q$ is an $m$ by $n$ matrix with $Q^*Q=I$ and $R$ is an $n$ by $n$ matrix. Then $\kappa(R)=\kappa(A)$. But $\kappa(A^*A)=\kappa(A)^2$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.svd.norm
+  capability: read
+  reason: Know the operator norm.
+- atom: lin.svd.existence
+  capability: read
+  reason: Know singular values.

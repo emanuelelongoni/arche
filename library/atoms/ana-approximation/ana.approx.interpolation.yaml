@@ -1,0 +1,18 @@
+id: ana.approx.interpolation
+kind: statement
+cluster: ana-approximation
+status: draft
+title: The error of interpolation
+gist: The error of an interpolating polynomial is a value of a high derivative times the product of the distances
+  from the nodes.
+body: |-
+  Let $x_0,\ldots,x_n$ be different points of $[a,b]$, let $f:[a,b]\to\mathbb R$ be $n+1$ times differentiable, and let $p$ be the polynomial of degree at most $n$ with $p(x_i)=f(x_i)$ for all $i$. For each $x\in[a,b]$ there is $\xi\in[a,b]$ with
+  $$f(x)-p(x)=\frac{f^{(n+1)}(\xi)}{(n+1)!}\,(x-x_0)(x-x_1)\cdots(x-x_n).$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.interpolation.lagrange
+  capability: read
+  reason: Know interpolating polynomials.

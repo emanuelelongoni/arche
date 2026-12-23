@@ -1,0 +1,55 @@
+id: top.dyadic.separator.proof-by-extension
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Separate by extending a function with two values
+gist: A function that is zero on one closed set and one on the other is already continuous on their union, and it
+  only has to be extended.
+body: |-
+  *The idea*
+
+  Tietze's theorem is usually derived from Urysohn's lemma. If it is proved directly, the order can be reversed, and the lemma is the case of a function with two values.
+
+  *The argument*
+
+  Let $A$ and $B$ be disjoint closed subsets of a normal space $X$.
+
+  *Step 1.* The function $f:A\cup B\to[0,1]$ with the value $0$ on $A$ and the value $1$ on $B$ is continuous. It is well defined, because $A$ and $B$ are disjoint. The preimage of every closed subset of $[0,1]$ is $\emptyset$, $A$, $B$ or $A\cup B$, and these sets are closed.
+
+  *Step 2.* There is a continuous $g:X\to[0,1]$ with $g=0$ on $A$ and $g=1$ on $B$. The set $A\cup B$ is closed. By Step 3 of [[top.compact.tietze.proof-by-sublevel-sets]] $f$ has a continuous extension to $X$ with values in $[0,1]$. That step uses only that $X$ is normal, and not the statement that is proved here. If $A$ or $B$ is empty, nothing changes. $\blacksquare$
+
+  *Remarks*
+
+  The proof [[top.dyadic.separator.proof]] builds one family of open sets, indexed by dyadic fractions. The direct proof of the extension theorem uses pairs of rational numbers, because it also has to respect the values that are given on a closed set.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.dyadic.separator
+requires:
+- atom: top.compact.tietze.proof-by-sublevel-sets
+  capability: apply
+  reason: Extend a function with two values without using separating functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The function $f:A\cup B\to[0,1]$ with the value $0$ on $A$ and the value $1$ on $B$ is continuous.
+  title: A function on the union
+- id: s2
+  output: There is a continuous $g:X\to[0,1]$ with $g=0$ on $A$ and $g=1$ on $B$.
+  title: The extension
+  after:
+  - s1
+hypotheses:
+- hypothesis: $A$ and $B$ are closed and disjoint.
+  used_in:
+  - s1
+- hypothesis: $X$ is normal.
+  used_in:
+  - s2

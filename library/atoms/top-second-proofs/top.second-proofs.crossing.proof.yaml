@@ -1,0 +1,68 @@
+id: top.second-proofs.crossing.proof
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Paths that miss each other give a map without fixed points
+gist: From the direction in which one path sees the other one builds a map of a square into its boundary that Brouwer's
+  theorem forbids.
+body: |-
+  *The idea*
+
+  (Maehara) Look at the vector from $h(s)$ to $v(t)$. If it is never $0$, it can be scaled so that its larger coordinate is $\pm1$. This gives a point on the boundary of the square of all $(s,t)$. The conditions at the ends of the paths say that this point is never $(s,t)$, provided that one sign is reversed.
+
+  *The argument*
+
+  Suppose that $h(s)\ne v(t)$ for all $s,t\in[-1,1]$. Write $h=(h_1,h_2)$ and $v=(v_1,v_2)$, and let $Q=[-1,1]^2$.
+
+  *Step 1.* If $h(s)\ne v(t)$ for all $s$ and $t$, then the following map $F:Q\to Q$ is well defined and continuous, and each of its values has a coordinate $1$ or $-1$. Let
+  $$N(s,t)=\max\bigl(|h_1(s)-v_1(t)|,|h_2(s)-v_2(t)|\bigr),\qquad F(s,t)=\Bigl(\frac{v_1(t)-h_1(s)}{N(s,t)},\frac{h_2(s)-v_2(t)}{N(s,t)}\Bigr).$$
+  The number $N(s,t)$ is positive, because $h(s)\ne v(t)$, and it is the larger one of the absolute values of the two numerators.
+
+  *Step 2.* The map $F$ has no fixed point. Let $F(s,t)=(s,t)$. By Step 1 one of the numbers $s,t$ is $1$ or $-1$.
+
+  - If $s=-1$, then $h_1(s)=a\le v_1(t)$. So the first coordinate of $F(s,t)$ is at least $0$ and not $-1$.
+  - If $s=1$, then $h_1(s)=b\ge v_1(t)$. So the first coordinate is at most $0$ and not $1$.
+  - If $t=-1$, then $v_2(t)=c\le h_2(s)$. So the second coordinate is at least $0$ and not $-1$.
+  - If $t=1$, then $v_2(t)=d\ge h_2(s)$. So the second coordinate is at most $0$ and not $1$.
+
+  *Step 3.* There are $s,t\in[-1,1]$ with $h(s)=v(t)$. The square $Q$ is homeomorphic to the closed unit disc. So every continuous map $Q\to Q$ has a fixed point, by [[top.loops.brouwer]]. This contradicts Step 2. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.second-proofs.crossing
+requires:
+- atom: top.second-proofs.crossing
+  capability: read
+  reason: Know which sides the two paths join.
+- atom: top.loops.brouwer
+  capability: apply
+  reason: Find a fixed point of a map from a square to itself.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $h(s)\ne v(t)$ for all $s$ and $t$, then the following map $F:Q\to Q$ is well defined and continuous,
+    and each of its values has a coordinate $1$ or $-1$.
+  title: The map
+- id: s2
+  output: The map $F$ has no fixed point.
+  title: No fixed point
+  after:
+  - s1
+- id: s3
+  output: There are $s,t\in[-1,1]$ with $h(s)=v(t)$.
+  title: The paths meet
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The ends of $h$ lie on the left and on the right side.
+  used_in:
+  - s2
+- hypothesis: The ends of $v$ lie on the lower and on the upper side.
+  used_in:
+  - s2

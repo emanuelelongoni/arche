@@ -1,0 +1,68 @@
+id: top.second-proofs.polygon.proof
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Count the sides over a point
+gist: The parity of the number of sides over a point changes when one crosses a side, and near the polygon there
+  are only two sides to be on.
+body: |-
+  *The idea*
+
+  A vertical ray from a point far away misses the polygon. Each time one crosses a side the number of sides that the ray meets changes by one. So the parity of this number tells the inside from the outside. That there are no more than two parts can be seen close to the polygon: a small disc around one of its points is cut into two pieces only.
+
+  *The argument*
+
+  Choose the coordinates so that no side is vertical. For a side $\sigma$ let $\alpha_\sigma<\beta_\sigma$ be the first coordinates of its ends. For $z=(x,y)\notin P$ let $N(z)$ be the number of sides $\sigma$ with $\alpha_\sigma\le x<\beta_\sigma$ whose point with the first coordinate $x$ lies above $z$.
+
+  *Step 1.* Every $z\in\mathbb R^2\setminus P$ has a neighbourhood in which $N$ has a constant parity. Let $z=(x,y)$. If $x$ is not the first coordinate of a corner, then $N$ itself is constant near $z$. Now let some corners have the first coordinate $x$. A side that contains no such corner contributes the same number near $z$ as at $z$. For a point close to $z$ with a first coordinate at least $x$ we count, of the sides at these corners, those that go to the right from a corner above $z$. For a point with a smaller first coordinate we count those that go to the left from a corner above $z$. Every corner belongs to exactly two sides, and none is vertical. So for each corner above $z$ the two numbers have the sum $2$, and they have the same parity.
+
+  *Step 2.* The set $\mathbb R^2\setminus P$ has at least two components. By Step 1 the parity of $N$ is constant on each component. Let $c$ be a point of a side whose first coordinate is not that of a corner. Slightly above $c$ the number $N$ is smaller by $1$ than slightly below $c$.
+
+  For $c\in P$ let $K(c)$ be the set of the components of $\mathbb R^2\setminus P$ that have $c$ as a boundary point.
+
+  *Step 3.* The set $K(c)$ has at most two elements, and it is the same for all $c\in P$. If $c$ is a corner, let $D_c$ be an open disc around $c$ that meets only the two sides at $c$ and contains no other corner. If $c$ is not a corner, let it meet only the side of $c$ and contain no corner. Then $D_c\cap P$ consists of two radii, which are different because the sides at a corner have only the corner in common. So $D_c\setminus P$ consists of two open sectors. Each sector is connected, so it lies in one component. A component has $c$ as a boundary point exactly if it contains one of the two sectors. So $K(c)$ has at most two elements. Let $c'\in D_c\cap P$. If $c'\ne c$, a small disc around $c'$ is cut by the radius through $c'$ into two halves, one in each sector of $D_c$. So $K(c')=K(c)$. The set $P$ is connected, and $K$ is constant near every point of $P$. So $K$ is constant.
+
+  *Step 4.* The set $\mathbb R^2\setminus P$ has at most two components, and each has the boundary $P$. Let $U$ be a component. It is not the whole plane, so it has a boundary point. This lies in $P$, because the components are open and disjoint. So $U\in K(c)$ for some $c\in P$, and by Step 3 for all $c\in P$. Hence $P$ is the boundary of $U$. As $K(c)$ has at most two elements, there are at most two components.
+
+  *Step 5.* Exactly one of the two components is bounded. By Step 2 and Step 4 there are two components. The points outside a large disc form a connected set, so exactly one component is unbounded. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.second-proofs.polygon
+requires:
+- atom: top.second-proofs.polygon
+  capability: read
+  reason: Know what a simple polygon is.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $z\in\mathbb R^2\setminus P$ has a neighbourhood in which $N$ has a constant parity.
+  title: Parity does not change away from the polygon
+- id: s2
+  output: The set $\mathbb R^2\setminus P$ has at least two components.
+  title: At least two components
+  after:
+  - s1
+- id: s3
+  output: The set $K(c)$ has at most two elements, and it is the same for all $c\in P$.
+  title: The same components along the polygon
+- id: s4
+  output: The set $\mathbb R^2\setminus P$ has at most two components, and each has the boundary $P$.
+  title: At most two components
+  after:
+  - s3
+- id: s5
+  output: Exactly one of the two components is bounded.
+  title: Inside and outside
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: Two sides have at most a common corner in common.
+  used_in:
+  - s3

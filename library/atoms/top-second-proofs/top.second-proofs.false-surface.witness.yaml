@@ -1,0 +1,26 @@
+id: top.second-proofs.false-surface.witness
+kind: witness
+cluster: top-second-proofs
+status: draft
+title: Go around the wire
+gist: From every point beside a circle in space one can move up or down and then pass through the middle.
+body: |-
+  Let $J=\{(x,y,0):x^2+y^2=1\}$. This is a simple closed curve. Its complement is connected.
+
+  The open half spaces $H_+=\{z>0\}$ and $H_-=\{z<0\}$ are convex and do not meet $J$. The segment from $(0,0,1)$ to $(0,0,-1)$ does not meet $J$ either, and it joins $H_+$ to $H_-$. A point $(x,y,0)$ outside $J$ can be joined to the point $(x,y,1)$ of $H_+$ by a vertical segment, which does not meet $J$. So any two points outside $J$ can be joined by a path outside $J$, and $\mathbb R^3\setminus J$ has only one component.
+
+  *What is true*
+
+  In the plane $z=0$ the same circle has an inside and an outside, by [[top.second-proofs.jordan]]. In space this role is taken by surfaces. For example the sphere $x^2+y^2+z^2=1$ divides space into the points with $x^2+y^2+z^2<1$ and those with $x^2+y^2+z^2>1$. On a path from one part to the other the continuous function $x^2+y^2+z^2$ takes the value $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: top.second-proofs.false-surface
+requires:
+- atom: top.second-proofs.false-surface
+  capability: read
+  reason: Test the claim on a round circle.
+parts:
+- id: what-is-true
+  title: What is true

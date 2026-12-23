@@ -1,0 +1,26 @@
+id: top.second-proofs.triangulation
+kind: statement
+cluster: top-second-proofs
+status: draft
+title: Every polygon can be cut into triangles
+gist: Diagonals that stay inside and do not cross divide any simple polygon with n corners into n minus two triangles.
+body: |-
+  Let $P$ be a simple polygon with $n\ge3$ corners and the interior $I$, as in [[top.second-proofs.polygon]]. A *diagonal* of $P$ is a segment between two corners whose other points all lie in $I$.
+
+  (a) If $n\ge4$, then $P$ has a diagonal.
+
+  (b) There are $n-3$ diagonals of $P$, any two of which have at most an end in common, that divide $P\cup I$ into $n-2$ triangles: $P\cup I$ is the union of $n-2$ closed triangles whose corners are corners of $P$, whose sides are sides of $P$ or among these diagonals, and whose interiors are disjoint.
+
+  For a convex polygon one can take all diagonals from one corner. In general this is not possible, since a corner need not see all others.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.second-proofs.polygon
+  capability: read
+  reason: Know simple polygons and their interior.
+relations:
+- relation: illuminates
+  target: geo.plane.pick
+  reason: The remark there on polygons with lattice points as corners needs this statement.

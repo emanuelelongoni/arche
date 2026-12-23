@@ -1,0 +1,72 @@
+id: top.second-proofs.arc.proof
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Pull a region back onto the arc
+gist: If the arc enclosed a region, one could remove the region from a disc by pulling it onto the arc, and so retract
+  the disc to its rim.
+body: |-
+  *The idea*
+
+  A disc can be mapped continuously onto an arc that lies in it, so that every point of the arc stays where it is. If the arc were the whole boundary of a region, one could use this map in the region and leave all the other points fixed. Then the region would have disappeared, and from a disc with a hole one can push everything to the rim.
+
+  *The argument*
+
+  Let $A$ be an arc with the parametrisation $\varphi$. It is compact. The components of the open set $\mathbb R^2\setminus A$ are open.
+
+  *Step 1.* If $\mathbb R^2\setminus A$ is not connected, it has a bounded component $U$, and the boundary of $U$ is contained in $A$. The points outside a large disc that contains $A$ form a connected set. So only one component is unbounded, and any other one is bounded. A boundary point of $U$ outside $A$ would lie in a component $U'$ of $\mathbb R^2\setminus A$. Since $U'$ is open, it would meet $U$, so $U'=U$. But an open set contains none of its boundary points.
+
+  *Step 2.* If $E$ is a closed disc that contains $A$, there is a continuous map $r:E\to A$ with $r(z)=z$ for all $z\in A$. As $[0,1]$ is compact, $\varphi$ is a homeomorphism from $[0,1]$ to $A$. By [[top.compact.tietze]] the function $\varphi^{-1}:A\to[0,1]$ is the restriction of a continuous $g:E\to[-1,1]$. Let $r(z)=\varphi(\max(g(z),0))$.
+
+  *Step 3.* If $U$ is a bounded component of $\mathbb R^2\setminus A$ and $o\in U$, there are a closed disc $E$ with the centre $o$ and a continuous map $q:E\to E\setminus\{o\}$ that fixes all points of the boundary circle of $E$. Let $E$ be so large that $A$ and the closure $\overline U$ lie in its interior, and let $r$ be the map of Step 2. Let
+  $$q(z)=r(z)\text{ for }z\in\overline U,\qquad q(z)=z\text{ for }z\in E\setminus U.$$
+  Both sets are closed. Their common points are boundary points of $U$, so by Step 1 they lie in $A$, and there $r(z)=z$. So $q$ is well defined and continuous. The values $r(z)$ lie in $A$, and $o\notin A$. The point $o$ does not lie in $E\setminus U$. So $q$ does not take the value $o$. The boundary circle of $E$ does not meet $\overline U$.
+
+  *Step 4.* The set $\mathbb R^2\setminus A$ is connected. Otherwise take $U$ from Step 1 and $q$ from Step 3. Let $p$ be the map that sends each $z\in E\setminus\{o\}$ to the point in which the ray from $o$ through $z$ meets the boundary circle. Then $p\circ q$ is a continuous map from $E$ to its boundary circle that fixes all points of this circle. By [[top.loops.no-retraction]], after moving and scaling the disc, there is no such map. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.second-proofs.arc
+requires:
+- atom: top.compact.tietze
+  capability: apply
+  reason: Extend the inverse of the parametrisation from the arc to a disc.
+- atom: top.loops.no-retraction
+  capability: apply
+  reason: Exclude the map from a disc to its boundary circle.
+- atom: top.second-proofs.arc
+  capability: read
+  reason: Know what an arc is.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\mathbb R^2\setminus A$ is not connected, it has a bounded component $U$, and the boundary of $U$
+    is contained in $A$.
+  title: An enclosed region
+- id: s2
+  output: If $E$ is a closed disc that contains $A$, there is a continuous map $r:E\to A$ with $r(z)=z$ for all
+    $z\in A$.
+  title: Pull the disc onto the arc
+- id: s3
+  output: If $U$ is a bounded component of $\mathbb R^2\setminus A$ and $o\in U$, there are a closed disc $E$ with
+    the centre $o$ and a continuous map $q:E\to E\setminus\{o\}$ that fixes all points of the boundary circle of
+    $E$.
+  title: A disc with a hole
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The set $\mathbb R^2\setminus A$ is connected.
+  title: No region is enclosed
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: $\varphi$ is injective, so that the arc is homeomorphic to $[0,1]$.
+  used_in:
+  - s2

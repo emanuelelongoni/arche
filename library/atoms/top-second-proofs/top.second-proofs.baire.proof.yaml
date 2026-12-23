@@ -1,0 +1,78 @@
+id: top.second-proofs.baire.proof
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Nested compact sets
+gist: 'Compactness replaces completeness: closed sets that shrink inside a compact set have a common point.'
+body: |-
+  *The idea*
+
+  Inside a given open set choose a smaller one with a closure in $D_1$, inside this one a smaller one with a closure in $D_2$, and so on. In a complete metric space one lets the diameters go to $0$. Here it is enough that the closures are compact.
+
+  *The argument*
+
+  *Step 1.* If $U\subseteq X$ is open and $x\in U$, there is an open $V$ with $x\in V$ whose closure is compact and contained in $U$. Let $K$ be a compact neighbourhood of $x$, and let $W$ be the intersection of $U$ and the interior of $K$. By [[top.sep.closed]] $K$ is closed. The set $K\setminus W$ is closed in $K$, so it is compact, and it does not contain $x$. By [[top.sep.compact]] there are disjoint open sets $O$ and $O'$ with $x\in O$ and $K\setminus W\subseteq O'$. Let $V=O\cap W$. Then $\overline V\subseteq K$, so $\overline V$ is compact. As $V$ does not meet the open set $O'$, neither does $\overline V$. So $\overline V\subseteq W\subseteq U$.
+
+  *Step 2.* If $U\subseteq X$ is open and not empty, there are nonempty open sets $V_1\supseteq V_2\supseteq\cdots$ with compact closures such that $\overline{V_1}\subseteq U\cap D_1$ and $\overline{V_n}\subseteq V_{n-1}\cap D_n$ for $n\ge2$. Let $V_0=U$. If $V_{n-1}$ has been found, then $V_{n-1}\cap D_n$ is open, and it is not empty because $D_n$ is dense. Apply Step 1 to one of its points.
+
+  *Step 3.* The set $\bigcap_nD_n$ meets every nonempty open set $U$. The sets $\overline{V_1}\supseteq\overline{V_2}\supseteq\cdots$ of Step 2 are nonempty closed subsets of the compact set $\overline{V_1}$. If they had no common point, their complements would cover $\overline{V_1}$. Finitely many would be enough, and the smallest of the corresponding sets would be empty. So there is a common point. It lies in $U$ and in every $D_n$.
+
+  *Step 4.* If $X$ is not empty, it is not the union of closed sets $F_1,F_2,\ldots$ without interior points. The sets $X\setminus F_n$ are open and dense. By Step 3 with $U=X$ they have a common point, and this lies in no $F_n$. $\blacksquare$
+
+  *Remarks*
+
+  Neither version contains the other one. An uncountable discrete space with the trivial distance satisfies both conditions. An infinite-dimensional Hilbert space is complete but not locally compact. A product of uncountably many copies of $[0,1]$ is compact, but it is not metrisable.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.second-proofs.baire
+requires:
+- atom: top.sep.compact
+  capability: apply
+  reason: Separate a point from a compact set by open sets.
+- atom: top.sep.closed
+  capability: apply
+  reason: Know that compact neighbourhoods are closed.
+- atom: top.second-proofs.baire
+  capability: read
+  reason: Know what is assumed of the space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $U\subseteq X$ is open and $x\in U$, there is an open $V$ with $x\in V$ whose closure is compact and
+    contained in $U$.
+  title: Small neighbourhoods
+- id: s2
+  output: If $U\subseteq X$ is open and not empty, there are nonempty open sets $V_1\supseteq V_2\supseteq\cdots$
+    with compact closures such that $\overline{V_1}\subseteq U\cap D_1$ and $\overline{V_n}\subseteq V_{n-1}\cap
+    D_n$ for $n\ge2$.
+  title: A nested sequence
+  after:
+  - s1
+- id: s3
+  output: The set $\bigcap_nD_n$ meets every nonempty open set $U$.
+  title: A common point
+  after:
+  - s2
+- id: s4
+  output: If $X$ is not empty, it is not the union of closed sets $F_1,F_2,\ldots$ without interior points.
+  title: Closed sets without interior points
+  after:
+  - s3
+hypotheses:
+- hypothesis: $X$ is a Hausdorff space.
+  used_in:
+  - s1
+- hypothesis: Every point has a compact neighbourhood.
+  used_in:
+  - s1
+- hypothesis: The sets $D_n$ are open and dense.
+  used_in:
+  - s2

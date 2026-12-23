@@ -1,0 +1,98 @@
+id: top.second-proofs.jordan.proof-by-crossing-paths
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Paths across a rectangle
+gist: Put the curve into a rectangle that it touches at two points; then every path from top to bottom has to cross
+  both halves of the curve.
+body: |-
+  *The idea*
+
+  (Maehara) Let the curve touch the left side of a rectangle at $a$, the right side at $b$, and no other point of its boundary. The points $a$ and $b$ divide the curve into two arcs, and each path in the rectangle from the top to the bottom meets both. Go straight down from the middle of the top. After the last point of the first arc and before the first point of the second one there is a point that cannot be outside.
+
+  *The argument*
+
+  The set $J$ is compact, so the components of $\mathbb R^2\setminus J$ are open, and any two points of a component can be joined by a path in it. Exactly one component is unbounded, because the points outside a large disc form a connected set.
+
+  *Step 1.* One can choose coordinates such that $J$ lies in the rectangle $R=[-1,1]\times[-2,2]$ and meets its boundary exactly in $a=(-1,0)$ and $b=(1,0)$. Let $a,b\in J$ be two points with the largest distance. Choose the coordinates and the scale so that they are the two points above. Every $(x,y)\in J$ has at most the distance $2$ from $a$ and from $b$. So $(|x|+1)^2+y^2\le4$. This gives $|x|\le1$ and $|y|\le\sqrt3<2$, and $|x|=1$ only for $y=0$.
+
+  *Step 2.* If $\mathbb R^2\setminus J$ is not connected, then every component $U$ has the boundary $J$. The boundary of $U$ lies in $J$, because every point outside $J$ lies in some component, which is an open set and either equal to $U$ or disjoint from it. If it is not all of $J$, it is contained in an arc $A\subset J$ with $A\ne J$. Then $U$ is open and closed in the set $\mathbb R^2\setminus A$, which is connected by [[top.second-proofs.arc]]. So $U=\mathbb R^2\setminus A$. This is impossible, since $U$ does not meet $J\setminus A$.
+
+  Let $n=(0,2)$ and $s=(0,-2)$. The points $a$ and $b$ divide $J$ into two arcs. By [[top.second-proofs.crossing]] each of them meets the segment $[n,s]$. Let $l$ be the highest point of $J$ on this segment. Let $J_1$ be the arc that contains $l$, and $J_2$ the other one. They have only $a$ and $b$ in common. Let $m$ be the lowest point of $J_1$ on $[n,s]$. It may be equal to $l$. For points $u,v$ of $J_i\setminus\{a,b\}$ let $J_i(u,v)$ be the part of $J_i$ between them. It contains neither $a$ nor $b$.
+
+  *Step 3.* The segment $[m,s]$ meets $J_2$; if $p$ is the highest and $q$ the lowest point of $J_2$ on it, then the segment between $m$ and $p$ contains, apart from its ends, no point of $J$. Consider the path from $n$ straight down to $l$, then along $J_1(l,m)$ to $m$, and then straight down to $s$. By [[top.second-proofs.crossing]] it meets $J_2$, which joins $a$ to $b$. The first part meets $J$ only in $l$, and the second one lies in $J_1$ and contains neither $a$ nor $b$. So the third part meets $J_2$. A point strictly between $m$ and $p$ is not in $J_1$, since $m$ is the lowest such point, and not in $J_2$, since $p$ is the highest one.
+
+  Let $z$ be the midpoint of $[m,p]$, and let $U$ be the component of $\mathbb R^2\setminus J$ that contains $z$.
+
+  *Step 4.* The component $U$ is bounded. Suppose that it is unbounded. Then there is a path in $U$ from $z$ to a point outside $R$. Let $w$ be its first point on the boundary of $R$, and let $\alpha$ be the part from $z$ to $w$. It lies in $R$ and does not meet $J$, so $w\ne a,b$.
+
+  - If $w$ lies below $a$ and $b$, that is, has a negative second coordinate, go from $w$ to $s$ on the boundary of $R$ without meeting $a$ or $b$. Consider the path from $n$ down to $l$, along $J_1(l,m)$ to $m$, down to $z$, along $\alpha$ to $w$, and on the boundary to $s$. It does not meet $J_2$.
+  - If $w$ has a positive second coordinate, go from $w$ to $n$ on the boundary of $R$ without meeting $a$ or $b$. Consider the path from $s$ up to $z$, along $\alpha$ to $w$, and on the boundary to $n$. It does not meet $J_1$, because all points of $J_1$ on $[n,s]$ lie at $m$ or higher.
+
+  Both contradict [[top.second-proofs.crossing]], since $J_1$ and $J_2$ join the left side to the right side.
+
+  *Step 5.* There is no bounded component $W\ne U$. Suppose that there is one. The points outside $R$ and the points of the boundary of $R$ except $a$ and $b$ lie in the unbounded component. So $W\subseteq R$. Let $\beta$ be the path from $n$ down to $l$, along $J_1(l,m)$ to $m$, down to $p$, along $J_2(p,q)$ to $q$, and down to $s$. It does not meet $W$: the first and the last segment lie, except for $l$ and $q$, in the unbounded component, since they contain no other points of $J$ and begin or end at a point of the boundary of $R$. The points between $m$ and $p$ lie in $U$. The other parts lie in $J$.
+
+  The path $\beta$ contains neither $a$ nor $b$. So there are discs around $a$ and $b$ that do not meet $\beta$. By Step 4 and Step 2 the points $a$ and $b$ are boundary points of $W$. So there are points $a'$ and $b'$ of $W$ in these discs. Consider the path from $a$ straight to $a'$, then in $W$ to $b'$, and then straight to $b$. It lies in $R$, joins the left side to the right side, and does not meet $\beta$. This contradicts [[top.second-proofs.crossing]].
+
+  *Step 6.* The set $\mathbb R^2\setminus J$ has exactly two components, one bounded and one unbounded, and $J$ is the boundary of both. By Step 4 and Step 5 $U$ is the only bounded component. So the set is not connected, and Step 2 describes the boundaries. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.second-proofs.jordan
+requires:
+- atom: top.second-proofs.crossing
+  capability: apply
+  reason: Show that a path from top to bottom meets each half of the curve.
+- atom: top.second-proofs.arc
+  capability: apply
+  reason: Show that both contact points border on every component.
+- atom: top.second-proofs.jordan
+  capability: read
+  reason: Know what is claimed about inside and outside.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: One can choose coordinates such that $J$ lies in the rectangle $R=[-1,1]\times[-2,2]$ and meets its boundary
+    exactly in $a=(-1,0)$ and $b=(1,0)$.
+  title: The rectangle
+- id: s2
+  output: If $\mathbb R^2\setminus J$ is not connected, then every component $U$ has the boundary $J$.
+  title: The boundary of a component
+- id: s3
+  output: The segment $[m,s]$ meets $J_2$; if $p$ is the highest and $q$ the lowest point of $J_2$ on it, then the
+    segment between $m$ and $p$ contains, apart from its ends, no point of $J$.
+  title: A point inside
+  after:
+  - s1
+- id: s4
+  output: The component $U$ is bounded.
+  title: The point cannot escape
+  after:
+  - s1
+  - s3
+- id: s5
+  output: There is no bounded component $W\ne U$.
+  title: No other bounded component
+  after:
+  - s1
+  - s2
+  - s4
+- id: s6
+  output: The set $\mathbb R^2\setminus J$ has exactly two components, one bounded and one unbounded, and $J$ is
+    the boundary of both.
+  title: Inside and outside
+  after:
+  - s2
+  - s4
+  - s5
+hypotheses:
+- hypothesis: $J$ is the image of an injective continuous map from the circle.
+  used_in:
+  - s1
+  - s2

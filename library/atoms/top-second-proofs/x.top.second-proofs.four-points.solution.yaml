@@ -1,0 +1,50 @@
+id: x.top.second-proofs.four-points.solution
+kind: solution
+cluster: top-second-proofs
+status: draft
+title: Turn the disc into a square
+gist: A suitable homeomorphism puts the four points into the corners of a square.
+body: |-
+  *Answer*
+
+  (a) Yes. (b) No, the paths can then be disjoint.
+
+  *The argument*
+
+  Let $Q=[-1,1]^2$.
+
+  *Step 1.* There is a homeomorphism $h:D\to Q$ that sends $a,b,c,d$ in this order to the corners $(-1,-1)$, $(1,-1)$, $(1,1)$, $(-1,1)$. The four points divide the circle into four arcs. Map each arc to the side of the square between the corresponding corners, with constant speed. The corners follow each other around the square in the same order, so together these maps are a homeomorphism $k$ from the circle to the boundary of $Q$. Let $h(tz)=t\,k(z)$ for $0\le t\le1$ and $|z|=1$. Each point of $Q$ except $0$ lies on exactly one ray from $0$, and this ray meets the boundary of $Q$ in one point. So $h$ is bijective. It is continuous, and as $D$ is compact, it is a homeomorphism.
+
+  *Step 2.* In part (a) the paths have a common point. The path $h\circ\gamma$ goes from $(-1,-1)$ to $(1,1)$, so from the left side to the right side of $Q$. The path $h\circ\delta$ goes from $(1,-1)$ to $(-1,1)$, so from the lower side to the upper side. By [[top.second-proofs.crossing]] they have a common point, and $h$ is injective.
+
+  *Step 3.* In part (b) the paths can be disjoint. Let $a=(1,0)$, $b=(0,1)$, $c=(-1,0)$ and $d=(0,-1)$. Let $\gamma$ be the segment from $a$ to $c$. Let $\delta$ go on segments from $(0,1)$ to $(2,1)$, then to $(2,-1)$, and then to $(0,-1)$. A point of $\delta$ with the second coordinate $0$ is $(2,0)$, and this does not lie on $\gamma$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.top.second-proofs.four-points
+requires:
+- atom: top.second-proofs.crossing
+  capability: apply
+  reason: Find a common point after the disc has become a square.
+- atom: x.top.second-proofs.four-points
+  capability: read
+  reason: Know the order of the four points.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a homeomorphism $h:D\to Q$ that sends $a,b,c,d$ in this order to the corners $(-1,-1)$, $(1,-1)$,
+    $(1,1)$, $(-1,1)$.
+  title: Move the points to the corners
+- id: s2
+  output: In part (a) the paths have a common point.
+  title: Inside the disc
+  after:
+  - s1
+- id: s3
+  output: In part (b) the paths can be disjoint.
+  title: Outside the disc

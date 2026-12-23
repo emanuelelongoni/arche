@@ -1,0 +1,77 @@
+id: top.second-proofs.wells.proof
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: The parity of the crossings cannot be changed
+gist: In every drawing with polygonal paths the number of crossings of independent edges is odd, because it is odd
+  in one drawing and changing an edge does not change its parity.
+body: |-
+  *The idea*
+
+  Call two of the nine paths *independent* if they have neither the house nor the well in common. For a given path from $a_i$ to $b_j$ there are four independent ones, and together they form a closed route through the other four points. If the given path is replaced by another one with the same ends, the old and the new path also form a closed route. Two closed routes cross an even number of times. So the parity of the number of all crossings of independent paths is the same for all drawings.
+
+  *The argument*
+
+  Suppose that any two independent paths among the $\gamma_{ij}$ are disjoint.
+
+  *Step 1.* There are points $a_i'$, $b_j'$, $s_1,\ldots,s_6$ and polygonal paths $\alpha_{ij}$ from $a_i'$ to $b_j'$ such that independent paths $\alpha_{ij}$ are disjoint, the points $s_1,\ldots,s_6$ are in this order the corners of a convex hexagon, and all the points $a_i',b_j',s_m$ and the inner corners of the paths $\alpha_{ij}$ are different, and no three of them lie on a line.
+
+  There are finitely many pairs of independent paths, and the paths are compact. So there is $\delta>0$ such that points on independent paths always have a distance greater than $4\delta$. By uniform continuity we can choose on each $\gamma_{ij}$ finitely many points, beginning with $a_i$ and ending with $b_j$, such that the part of the path between two consecutive ones has a diameter less than $\delta$. Replace all chosen points by points at a distance less than $\delta$, with the same new point $a_i'$ for the three paths that begin at $a_i$ and the same $b_j'$ for the three paths that end at $b_j$. Join consecutive new points by segments. Every point of such a segment has a distance less than $2\delta$ from $\gamma_{ij}$, because both ends of the segment have a distance less than $2\delta$ from one and the same chosen point. So independent new paths are disjoint. The new points can be chosen one after another, together with six points near the corners of a regular hexagon. Each time finitely many lines and points have to be avoided. If the $s_m$ are close enough to the corners of the regular hexagon, they are the corners of a convex hexagon.
+
+  In what follows, *corners* are the points named in Step 1. A *drawing* consists of nine polygonal paths $\beta_{ij}$ from $a_i'$ to $b_j'$ whose corners are among them, where consecutive corners are different and independent paths have no corner in common. Let $c(\beta)$ be the number of pairs of a side of $\beta_{ij}$ and a side of $\beta_{kl}$ that meet, summed over all pairs of independent paths.
+
+  *Step 2.* There is a drawing $\beta$ with odd $c(\beta)$ in which $\beta_{ij}$ has only the corners $a_i'$, $b_j'$ and two of the points $s_m$. Write $A_1,B_1,A_2,B_2,A_3,B_3$ for $s_1,\ldots,s_6$, and let $\beta_{ij}$ have the corners $a_i',A_i,B_j,b_j'$. This is a drawing. Count the pairs of sides that meet, for independent paths.
+
+  - *Middle sides.* The segments $[A_i,B_j]$ are the six sides of the hexagon and the three diagonals $[A_1,B_2]$, $[B_1,A_3]$, $[A_2,B_3]$, which join opposite corners. A side meets no segment with which it has no end in common. The three diagonals have different ends, any two of them are independent, and any two of them meet. This gives $3$ pairs.
+  - *First or last sides with middle sides.* If $[a_i',A_i]$ meets $[A_k,B_l]$ with $k\ne i$, this is counted once for each path $\beta_{ij}$ with $j\ne l$, that is, twice. The same holds for $[B_j,b_j']$ and $[A_k,B_l]$ with $l\ne j$.
+  - *First or last sides with each other.* If $[a_i',A_i]$ meets $[a_k',A_k]$ with $i\ne k$, this is counted for all $j\ne l$, that is, $6$ times. The same holds for two last sides. If $[a_i',A_i]$ meets $[B_l,b_l']$, this is counted for the paths $\beta_{ij}$ with $j\ne l$ and $\beta_{kl}$ with $k\ne i$, that is, $2\cdot2=4$ times.
+
+  So $c(\beta)$ is $3$ plus an even number.
+
+  *Step 3.* If two drawings $\beta$ and $\beta'$ differ only in one path, then $c(\beta)\equiv c(\beta')$ modulo $2$. Let the different paths be $\beta_{ij}$ and $\beta'_{ij}$. Follow $\beta_{ij}$ from $a_i'$ to $b_j'$ and then $\beta'_{ij}$ back to $a_i'$. This is a closed polygonal route. Let $\{i,k,k'\}=\{j,l,l'\}=\{1,2,3\}$. The four paths that are independent of the path with the indices $i,j$ join $a_k'$ and $a_{k'}'$ with $b_l'$ and $b_{l'}'$. So they form a closed polygonal route
+  $$a_k'\to b_l'\to a_{k'}'\to b_{l'}'\to a_k'.$$
+  The two routes have no corner in common, because independent paths of a drawing have none, and no three different corners lie on a line. By [[top.second-proofs.even]] the number of pairs of sides that meet is even. This number is the sum of the contributions of the two paths to $c(\beta)$ and $c(\beta')$, and the other contributions are equal.
+
+  *Step 4.* Two independent paths $\gamma_{ij}$ and $\gamma_{kl}$ meet. The paths $\alpha_{ij}$ of Step 1 are a drawing with $c(\alpha)=0$. Start with the drawing $\beta$ of Step 2 and replace $\beta_{ij}$ by $\alpha_{ij}$, one path after the other. In each intermediate stage independent paths have no corner in common. For two paths $\beta_{ij}$ and $\alpha_{kl}$ this holds because the inner corners of $\alpha_{kl}$ are not corners of $\beta_{ij}$, the points $s_m$ are not corners of $\alpha_{kl}$, and the ends are different. So all stages are drawings, and by Step 3 $c(\alpha)\equiv c(\beta)$. But $c(\alpha)=0$ is even and $c(\beta)$ is odd. This contradiction shows that the assumption was false. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.second-proofs.wells
+requires:
+- atom: top.second-proofs.even
+  capability: apply
+  reason: Show that replacing one edge changes the number of crossings by an even number.
+- atom: top.second-proofs.wells
+  capability: read
+  reason: Know which pairs of paths are considered.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are points $a_i'$, $b_j'$, $s_1,\ldots,s_6$ and polygonal paths $\alpha_{ij}$ from $a_i'$ to $b_j'$
+    such that independent paths $\alpha_{ij}$ are disjoint, the points $s_1,\ldots,s_6$ are in this order the corners
+    of a convex hexagon, and all the points $a_i',b_j',s_m$ and the inner corners of the paths $\alpha_{ij}$ are
+    different, and no three of them lie on a line.
+  title: Polygonal paths are enough
+- id: s2
+  output: There is a drawing $\beta$ with odd $c(\beta)$ in which $\beta_{ij}$ has only the corners $a_i'$, $b_j'$
+    and two of the points $s_m$.
+  title: A drawing with an odd number
+  after:
+  - s1
+- id: s3
+  output: If two drawings $\beta$ and $\beta'$ differ only in one path, then $c(\beta)\equiv c(\beta')$ modulo $2$.
+  title: Changing one path
+  after:
+  - s1
+- id: s4
+  output: Two independent paths $\gamma_{ij}$ and $\gamma_{kl}$ meet.
+  title: The contradiction
+  after:
+  - s1
+  - s2
+  - s3

@@ -1,0 +1,61 @@
+id: top.second-proofs.even.proof
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Cut one route into triangles
+gist: A closed route is a sum of triangles, and one goes into a triangle as often as one comes out.
+body: |-
+  *The idea*
+
+  A triangle is convex, so it is clear what its inside is. Each crossing of its boundary leads from the inside to the outside or back. An arbitrary route is cut into triangles that have one corner in common. The cuts are counted twice and do not change the parity.
+
+  *The argument*
+
+  For segments $\sigma$ and $\tau$ let $[\sigma,\tau]$ be $1$ if they meet and $0$ if they do not. All congruences are modulo $2$. Let $C$ be the set of all corners of both routes.
+
+  *Step 1.* Let $x,y,z\in C$ be three different points, and let $u,w\in C$ be different points not among $x,y,z$; then $[uw,xy]+[uw,yz]+[uw,zx]$ is odd if exactly one of the points $u,w$ lies inside the triangle $xyz$, and even otherwise. The points $u$ and $w$ do not lie on the lines through two of the points $x,y,z$, and the line through $u$ and $w$ contains none of $x,y,z$. So the segment $[u,w]$ meets the boundary of the triangle only in inner points of the sides, and each side at most once. The part of $[u,w]$ in the closed triangle is a segment or empty, because the triangle is convex. An end of this part that is not $u$ or $w$ lies on the boundary, and all other points of the part lie inside, since the line through $u$ and $w$ contains no side. If $u$ and $w$ are inside, there are $0$ boundary points. If one of them is inside, there is $1$. If both are outside, there are $0$ or $2$: the part cannot be a single point, because this would have to be a corner of the triangle.
+
+  *Step 2.* Let $x,y,z$ be corners of the first route, not necessarily different, and for equal points $x=y$ let $[\sigma,xy]=0$; then $\sum_j\bigl([\tau_j,xy]+[\tau_j,yz]+[\tau_j,zx]\bigr)\equiv0$, where $\tau_1,\ldots,\tau_l$ are the sides of the second route. If two of the points are equal, say $x=y$, the sum is $\sum_j2[\tau_j,yz]$. Let them be different. By Step 1 the $j$-th summand is odd exactly if one of the ends of $\tau_j$ is inside the triangle and the other one is not. On a closed route $q_1,q_2,\ldots,q_l,q_1$ the change between inside and outside happens an even number of times.
+
+  *Step 3.* The number of pairs of sides that meet is even. Let $S(x,y)=\sum_j[\tau_j,xy]$ for corners $x,y$ of the first route. By Step 2, applied to $p_1,p_i,p_{i+1}$,
+  $$0\equiv\sum_{i=2}^{k-1}\bigl(S(p_1,p_i)+S(p_i,p_{i+1})+S(p_{i+1},p_1)\bigr).$$
+  Each $S(p_1,p_i)$ with $3\le i\le k-1$ appears twice. What remains is $S(p_1,p_2)+S(p_2,p_3)+\cdots+S(p_{k-1},p_k)+S(p_k,p_1)$, and this is the number of pairs of sides that meet. For $k=2$ the route has the two sides $[p_1,p_2]$ and $[p_2,p_1]$, and the number is $2S(p_1,p_2)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.second-proofs.even
+requires:
+- atom: top.second-proofs.even
+  capability: read
+  reason: Know routes with repeated corners and how crossings are counted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $x,y,z\in C$ be three different points, and let $u,w\in C$ be different points not among $x,y,z$;
+    then $[uw,xy]+[uw,yz]+[uw,zx]$ is odd if exactly one of the points $u,w$ lies inside the triangle $xyz$, and
+    even otherwise.
+  title: A segment and a triangle
+- id: s2
+  output: Let $x,y,z$ be corners of the first route, not necessarily different, and for equal points $x=y$ let $[\sigma,xy]=0$;
+    then $\sum_j\bigl([\tau_j,xy]+[\tau_j,yz]+[\tau_j,zx]\bigr)\equiv0$, where $\tau_1,\ldots,\tau_l$ are the sides
+    of the second route.
+  title: A route and a triangle
+  after:
+  - s1
+- id: s3
+  output: The number of pairs of sides that meet is even.
+  title: Two routes
+  after:
+  - s2
+hypotheses:
+- hypothesis: No three different corners lie on a line.
+  used_in:
+  - s1
+- hypothesis: No point is a corner of both routes.
+  used_in:
+  - s1

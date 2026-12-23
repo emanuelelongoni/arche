@@ -1,0 +1,89 @@
+id: top.second-proofs.jordan.proof-by-wells
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Nobody can join three houses to three wells
+gist: A curve that did not divide the plane, and a curve that divided it into three parts, would both give a forbidden
+  drawing of three houses and three wells.
+body: |-
+  *The idea*
+
+  (Thomassen) The proof draws the graph of three houses and three wells twice. In the first drawing six of the nine paths use the curve and a detour outside, and a path through the supposed gap completes it. In the second drawing the houses are points in three different regions, and the wells are points of the curve.
+
+  *The argument*
+
+  The set $J$ is compact, so the components of $\mathbb R^2\setminus J$ are open, and any two points of a component can be joined by a path in it. Exactly one component is unbounded, because the points outside a large disc form a connected set. Two different points of $J$ divide $J$ into two arcs that have only these points in common.
+
+  *Step 1.* The set $\mathbb R^2\setminus J$ is not connected. The curve $J$ does not lie on a line: without one of its points it is still connected, but an interval without an inner point is not. So we may choose coordinates in which the first coordinate takes a smallest value $\alpha$ and a largest value $\beta>\alpha$ on $J$. Let $p_1$ be the highest point of $J$ on the line $x=\alpha$ and $p_2$ the highest one on the line $x=\beta$. Let $P_1$ and $P_2$ be the two arcs of $J$ from $p_1$ to $p_2$. Choose $\xi$ with $\alpha<\xi<\beta$. Both arcs meet the line $x=\xi$. Their sets of points on this line are compact and disjoint. Choose $x_1\in P_1$ and $x_2\in P_2$ on this line with the smallest distance. Then no other point of the segment $[x_1,x_2]$ lies on $J$. Let $y$ be the midpoint of this segment.
+
+  Let $L$ be the path that goes from $p_1$ vertically up to a height greater than that of all points of $J$, then horizontally to the line $x=\beta$, and then down to $p_2$. Apart from its ends it does not meet $J$, and it does not meet $[x_1,x_2]$. Let $w$ be a point on its horizontal part. The point $w$ lies in the unbounded component, since the vertical ray that goes up from $w$ does not meet $J$.
+
+  Suppose that there is a path $M$ from $y$ to $w$ in $\mathbb R^2\setminus J$. Take the houses $p_1,p_2,y$ and the wells $x_1,x_2,w$. Join $p_i$ to $x_j$ by the part of $P_j$ between them, $p_i$ to $w$ by a part of $L$, $y$ to $x_j$ by a segment, and $y$ to $w$ by $M$. Paths with neither a house nor a well in common are disjoint:
+
+  - The part of $P_1$ from $p_i$ to $x_1$ and the part of $P_2$ from $p_k$ to $x_2$ with $i\ne k$ could have only $p_1$ or $p_2$ in common, but each of them contains only one of these points.
+  - The part of $P_j$ from $p_i$ to $x_j$ meets the segment from $y$ to the other point $x_l$ nowhere, because this segment meets $J$ only in $x_l\notin P_j$. It does not meet the part of $L$ that ends at the other point $p_k$, because this part meets $J$ only in $p_k$. It does not meet $M$.
+  - The segments from $y$ to $x_1$ and $x_2$ do not meet $L$.
+
+  This contradicts [[top.second-proofs.wells]]. So $y$ and $w$ lie in different components.
+
+  *Step 2.* Every component $U$ of $\mathbb R^2\setminus J$ has the boundary $J$. A boundary point of $U$ lies in $J$, since otherwise it would lie in a component that is open and meets $U$, which could only be $U$ itself. Suppose that some point of $J$ is not a boundary point of $U$. The boundary is closed, so it is contained in an arc $A\subset J$ whose complement in $J$ is not empty. Then $U$ is open and closed in $\mathbb R^2\setminus A$. By [[top.second-proofs.arc]] this set is connected, so $U=\mathbb R^2\setminus A$. But $U$ contains no point of $J\setminus A$. This is a contradiction.
+
+  *Step 3.* If $U$ is a component of $\mathbb R^2\setminus J$, $u\in U$, and $B\subset J$ is an arc, then there is a path from $u$ to a point of $B$ that lies in $U$ except for its end. Let $c$ be a point of $B$ that is not an end of $B$. It has a positive distance $\rho$ from the closure of $J\setminus B$. By Step 2 there is $z\in U$ with $|z-c|<\frac\rho2$. Go from $z$ towards $c$ on a segment until $J$ is reached for the first time, at a point $q$. Then $|q-c|<\rho$, so $q\in B$, and the points of the segment before $q$ lie in $U$. Join $u$ to $z$ in $U$.
+
+  *Step 4.* The set $\mathbb R^2\setminus J$ has at most two components. Suppose that $U_1,U_2,U_3$ are three different components. Choose $u_i\in U_i$ and three disjoint arcs $B_1,B_2,B_3$ in $J$, and a point $b_j$ on each $B_j$. By Step 3 there is a path from $u_i$ to $b_j$ that first runs in $U_i$ to a point of $B_j$ and then along $B_j$ to $b_j$. It lies in $U_i\cup B_j$. For $i\ne k$ and $j\ne l$ the sets $U_i\cup B_j$ and $U_k\cup B_l$ are disjoint. This contradicts [[top.second-proofs.wells]].
+
+  *Step 5.* The set $\mathbb R^2\setminus J$ has exactly two components, one bounded and one unbounded, and $J$ is the boundary of both. The number of components is two by Step 1 and Step 4, exactly one of them is unbounded, and Step 2 describes the boundaries. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.second-proofs.jordan
+requires:
+- atom: top.second-proofs.wells
+  capability: apply
+  reason: Refute a drawing in which independent paths are disjoint.
+- atom: top.second-proofs.arc
+  capability: apply
+  reason: Show that a part of the curve is not enough to bound a region.
+- atom: top.second-proofs.jordan
+  capability: read
+  reason: Know the three claims about the components.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $\mathbb R^2\setminus J$ is not connected.
+  title: At least two components
+- id: s2
+  output: Every component $U$ of $\mathbb R^2\setminus J$ has the boundary $J$.
+  title: The boundary of a component
+  after:
+  - s1
+- id: s3
+  output: If $U$ is a component of $\mathbb R^2\setminus J$, $u\in U$, and $B\subset J$ is an arc, then there is
+    a path from $u$ to a point of $B$ that lies in $U$ except for its end.
+  title: Points that can be reached
+  after:
+  - s2
+- id: s4
+  output: The set $\mathbb R^2\setminus J$ has at most two components.
+  title: At most two components
+  after:
+  - s3
+- id: s5
+  output: The set $\mathbb R^2\setminus J$ has exactly two components, one bounded and one unbounded, and $J$ is
+    the boundary of both.
+  title: Inside and outside
+  after:
+  - s1
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $J$ is the image of an injective continuous map from the circle.
+  used_in:
+  - s1
+  - s2
+  - s4

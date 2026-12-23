@@ -1,0 +1,79 @@
+id: top.second-proofs.triangulation.proof
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Look into a corner
+gist: At a corner that points outwards either the opposite segment is a diagonal, or the corner sees another corner
+  inside the triangle.
+body: |-
+  *The idea*
+
+  Stand at a corner $b$ whose angle is less than $180^\circ$, and let $a$ and $c$ be the neighbouring corners. If no other corner lies in the triangle $abc$, one can cut it off. Otherwise go to the corner in the triangle that is farthest from the line $ac$. Nothing can stand between $b$ and this corner, because a side that stands there would have to end even closer to $b$.
+
+  *The argument*
+
+  *Step 1.* There is a corner $b$ with the neighbouring corners $a$ and $c$ such that $a,b,c$ do not lie on a line and all points close enough to $b$ in the interior of the triangle $abc$ belong to $I$. Let $b$ be the corner with the smallest first coordinate and, if there are several, the one of these with the smallest second coordinate. Choose a line through $b$ that is vertical or turned slightly from the vertical, so that all other corners lie strictly on its right side. So the sides $[b,a]$ and $[b,c]$ go to the right side, and as they have only $b$ in common, $a,b,c$ do not lie on a line. A small disc around $b$ is cut by the two sides into a sector with an angle less than $180^\circ$, which is the part in the triangle, and a larger one. The larger sector contains points on the left side of the line. These lie in the unbounded component, since $P$ has no points there. By [[top.second-proofs.polygon]] $b$ is a boundary point of both components, and so the two sectors lie in different components. Hence the smaller one lies in $I$.
+
+  Let $n\ge4$, let $\Delta$ be the closed triangle $abc$ for such a corner, and for $x\in\Delta$ let $h(x)$ be the distance from the line through $a$ and $c$.
+
+  *Step 2.* Let $\eta\ge0$ be such that $b$ is the only corner $x$ of $P$ in $\Delta$ with $h(x)>\eta$; then a point $x\in\Delta$ with $h(x)>\eta$ that does not lie on $[b,a]$ or $[b,c]$ is not on $P$. Suppose that $x$ lies on a side $\sigma$. Then $\sigma$ is not one of the two sides at $b$, so $b\notin\sigma$. The set $\Delta_\eta$ of all points of $\Delta$ with $h>\eta$ contains no end of $\sigma$. So $\sigma$ leaves $\Delta_\eta$ in both directions from $x$. It cannot do so through $[b,a]$ or $[b,c]$: a common point of $\sigma$ with these sides can only be $a$ or $c$, and there $h=0$. So in both directions $\sigma$ reaches a point of $\Delta$ with $h\le\eta$. On the part of $\sigma$ between these two points $h$ is an affine function. It is at most $\eta$ at both ends, but greater than $\eta$ at $x$. This is a contradiction.
+
+  *Step 3.* Part (a) holds. Suppose first that $\Delta$ contains corners of $P$ other than $a,b,c$. Let $d$ be one of them for which $h(d)$ is as large as possible. It does not lie on the sides $[b,a]$ and $[b,c]$. Apply Step 2 with $\eta=h(d)$. All points strictly between $b$ and $d$ lie in the interior of $\Delta$ and have $h>h(d)$. So they are not on $P$. They form a connected set, and those near $b$ lie in $I$ by Step 1. So $[b,d]$ is a diagonal.
+
+  Now suppose that $\Delta$ contains no other corners. Then $[a,c]$ is a diagonal. By Step 2 with $\eta=0$ no point in the interior of $\Delta$ lies on $P$. Suppose that a point $x$ strictly between $a$ and $c$ lies on a side $\sigma$. The ends of $\sigma$ are not strictly between $a$ and $c$. If $\sigma$ lies on the line through $a$ and $c$, then it contains $a$ and $c$, so these are its ends, and $P$ has the consecutive corners $a,b,c$ and the side $[c,a]$. Then $n=3$, which is excluded. If $\sigma$ does not lie on this line, then it crosses it at $x$, since $x$ is not an end, and it contains points in the interior of $\Delta$. This is a contradiction. So the interior of $\Delta$ together with the points strictly between $a$ and $c$ is a convex set that does not meet $P$. It contains points of $I$ near $b$, so it lies in $I$.
+
+  *Step 4.* Let $[v,w]$ be a diagonal of $P$, and let $P_1$ and $P_2$ be the two polygons that consist of $[v,w]$ and one of the two parts of $P$ between $v$ and $w$; then $P_1$ and $P_2$ are simple polygons, and $I$ without the points of $[v,w]$ is the disjoint union of their interiors $I_1$ and $I_2$. As the points strictly between $v$ and $w$ do not lie on $P$, both polygons are simple. The corners $v$ and $w$ are not neighbours, since otherwise the diagonal would be a side. Let $B_i$ be the part of $P$ in $P_i$ without $v$ and $w$. Let $E$ be the unbounded component of $\mathbb R^2\setminus P$, and $E_i$ that of $\mathbb R^2\setminus P_i$.
+
+  The set $E$ is connected, unbounded, and does not meet $P_1$ or $P_2$. So $E\subseteq E_1$ and $E\subseteq E_2$. Every point of $B_2$ is a boundary point of $E$ and does not lie on $P_1$. So near it there are points of $E_1$, and as it lies in a component of $\mathbb R^2\setminus P_1$, it lies in $E_1$. So $B_2\subseteq E_1$, and in the same way $B_1\subseteq E_2$. Hence $I_1$ meets neither $B_2$ nor $P_1$ nor $E$, and so $I_1\subseteq I\setminus[v,w]$. The same holds for $I_2$. The set $I_1$ is connected, and it is open and closed in $\mathbb R^2\setminus P_1$. So it is a component of $\mathbb R^2\setminus(P_1\cup P_2)$, and $I_2$ is one too. They are different, since the boundary $P_1$ of $I_1$ contains $B_1$, and the boundary $P_2$ of $I_2$ does not. So they are disjoint.
+
+  Let $W$ be another component of $\mathbb R^2\setminus(P_1\cup P_2)$ that lies in $I$. Around a point strictly between $v$ and $w$ there is a disc that $[v,w]$ cuts into two halves and that does not meet $P$. This point is a boundary point of $I_1$ and of $I_2$. So one half lies in $I_1$ and the other one in $I_2$, and $W$ has no boundary point there. The boundary of $W$ lies in $P_1\cup P_2$, so it lies in $P$. Hence $W$ is open and closed in the connected set $I$, and $W=I$. This is impossible, since $I$ contains points of $[v,w]$.
+
+  *Step 5.* Part (b) holds. Use induction on $n$. For $n=3$ the three corners do not lie on a line, since otherwise two sides would have more than a corner in common. The interior of the triangle is a connected bounded set with the boundary $P$, and it is $I$. Let $n\ge4$, and choose a diagonal $[v,w]$ by (a). In Step 4 let $P_i$ have $n_i$ corners. Then $n_1+n_2=n+2$ and $3\le n_i<n$. By induction $P_i\cup I_i$ is divided into $n_i-2$ triangles by $n_i-3$ diagonals of $P_i$. Their points except the ends lie in $I_i\subseteq I$, so they are diagonals of $P$. Those of $P_1$ and those of $P_2$ have at most ends in common with each other and with $[v,w]$, because $I_1$, $I_2$ and $[v,w]$ are disjoint. Together with $[v,w]$ there are $(n_1-3)+(n_2-3)+1=n-3$ diagonals and $(n_1-2)+(n_2-2)=n-2$ triangles. By Step 4 the union of $P_1\cup I_1$ and $P_2\cup I_2$ is $P\cup I$. The interiors of the triangles are disjoint, since they lie in $I_1$ or in $I_2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.second-proofs.triangulation
+requires:
+- atom: top.second-proofs.polygon
+  capability: apply
+  reason: Use the interior of the whole polygon and of both parts.
+- atom: top.second-proofs.triangulation
+  capability: read
+  reason: Know what a diagonal is and what is to be counted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a corner $b$ with the neighbouring corners $a$ and $c$ such that $a,b,c$ do not lie on a line
+    and all points close enough to $b$ in the interior of the triangle $abc$ belong to $I$.
+  title: A corner that points outwards
+- id: s2
+  output: Let $\eta\ge0$ be such that $b$ is the only corner $x$ of $P$ in $\Delta$ with $h(x)>\eta$; then a point
+    $x\in\Delta$ with $h(x)>\eta$ that does not lie on $[b,a]$ or $[b,c]$ is not on $P$.
+  title: Sides cannot turn back in the triangle
+- id: s3
+  output: Part (a) holds.
+  title: A diagonal
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Let $[v,w]$ be a diagonal of $P$, and let $P_1$ and $P_2$ be the two polygons that consist of $[v,w]$
+    and one of the two parts of $P$ between $v$ and $w$; then $P_1$ and $P_2$ are simple polygons, and $I$ without
+    the points of $[v,w]$ is the disjoint union of their interiors $I_1$ and $I_2$.
+  title: A diagonal divides the interior
+- id: s5
+  output: Part (b) holds.
+  title: The triangles
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $P$ is simple.
+  used_in:
+  - s2
+  - s4

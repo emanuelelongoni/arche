@@ -1,0 +1,21 @@
+id: top.second-proofs.hex
+kind: statement
+cluster: top-second-proofs
+status: draft
+title: The game of Hex cannot end in a draw
+gist: However the cells of the board are divided between the two players, one of them has connected the two sides
+  that belong to that player.
+body: |-
+  Let $n\ge1$. The *board* is the set of *cells* $\{1,\ldots,n\}^2$. Two different cells are *neighbours* if their difference is $\pm(1,0)$, $\pm(0,1)$ or $\pm(1,1)$. So a cell that is not at the border has six neighbours, like a hexagon in a honeycomb.
+
+  Let every cell have one of the colours red and blue. Then at least one of the following is true.
+
+  (a) There is a sequence of red cells in which consecutive cells are neighbours, and which begins at a cell $(1,y)$ and ends at a cell $(n,y')$.
+
+  (b) There is a sequence of blue cells in which consecutive cells are neighbours, and which begins at a cell $(x,1)$ and ends at a cell $(x',n)$.
+
+  A sequence may consist of one cell. In the game of Hex two players colour cells in turn. Red wants to connect the left side with the right side, blue the bottom with the top. So when the board is full, somebody has won.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []

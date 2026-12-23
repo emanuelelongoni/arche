@@ -1,0 +1,71 @@
+id: top.loops.brouwer.proof-by-hex
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Colour the points by the direction of their motion
+gist: If no point of a square stays near its place, then the points that move sideways and those that move up or
+  down divide a Hex board on which nobody wins.
+body: |-
+  *The idea*
+
+  (Gale) Suppose that every point of the square is moved by a fixed amount at least. Colour a point red if it moves far to the left or to the right, and blue if it moves far up or down. A red path across the square begins with points that move to the right and ends with points that move to the left. Somewhere on it two neighbours move in opposite directions. For a continuous map and a fine grid this is impossible.
+
+  *The argument*
+
+  Let $Q=[0,1]^2$ and $\|(x,y)\|=\max(|x|,|y|)$.
+
+  *Step 1.* If every continuous map $Q\to Q$ has a fixed point, then so does every continuous map $f:D\to D$. There is a homeomorphism $h:D\to Q$. Stretch each ray from the centre of the disc linearly until the circle becomes the boundary of a square, and then move and scale this square to $Q$. If $x$ is a fixed point of $hfh^{-1}$, then $h^{-1}(x)$ is a fixed point of $f$.
+
+  *Step 2.* Let $f=(f_1,f_2):Q\to Q$ be continuous without fixed points; then there are $\varepsilon>0$, $n\ge2$ and a colouring of the board $\{1,\ldots,n\}^2$ with the following properties. To the cell $c=(i,j)$ belongs the point $z_c=\bigl(\frac{i-1}{n-1},\frac{j-1}{n-1}\bigr)$. If $c$ is red, then $|f_1(z_c)-(z_c)_1|\ge\varepsilon$. If $c$ is blue, then $|f_2(z_c)-(z_c)_2|\ge\varepsilon$. If $c$ and $c'$ are neighbours, then $\|z_c-z_{c'}\|<\varepsilon$ and $\|f(z_c)-f(z_{c'})\|<\varepsilon$.
+
+  The continuous function $z\mapsto\|f(z)-z\|$ is positive on the compact set $Q$, so it has a smallest value $\varepsilon>0$. By [[top.compact.heine-cantor]] there is $\delta$ with $0<\delta\le\varepsilon$ such that $\|z-z'\|<\delta$ implies $\|f(z)-f(z')\|<\varepsilon$. Choose $n$ with $\frac1{n-1}<\delta$. Neighbouring cells have points at the distance $\frac1{n-1}$. For each cell one of the two inequalities holds, since $\|f(z_c)-z_c\|\ge\varepsilon$. Colour it red if the first one holds, and blue otherwise.
+
+  *Step 3.* On the board of Step 2 there is no red sequence of neighbours from the left side to the right side and no blue one from the bottom to the top. Consider a red sequence from the column $1$ to the column $n$, and let $u(c)=f_1(z_c)-(z_c)_1$. On the left side $(z_c)_1=0$, so $u(c)\ge0$, and hence $u(c)\ge\varepsilon$. On the right side $(z_c)_1=1$, so $u(c)\le0$, and hence $u(c)\le-\varepsilon$. All cells of the sequence have $|u(c)|\ge\varepsilon$. So there are consecutive cells $c,c'$ with $u(c)\ge\varepsilon$ and $u(c')\le-\varepsilon$. But
+  $$|u(c)-u(c')|\le|f_1(z_c)-f_1(z_{c'})|+|(z_c)_1-(z_{c'})_1|<2\varepsilon.$$
+  This is a contradiction. For a blue sequence use the second coordinate in the same way.
+
+  *Step 4.* Every continuous map $f:D\to D$ has a fixed point. By [[top.second-proofs.hex]] every coloured board has one of the two sequences that Step 3 excludes. So a map as in Step 2 does not exist, and every continuous map $Q\to Q$ has a fixed point. Now use Step 1. $\blacksquare$
+
+  *Remarks*
+
+  The proof [[top.loops.brouwer.proof-by-coloured-triangles]] uses three colours and a triangle. Here there are two colours, one for each coordinate of the plane.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.loops.brouwer
+requires:
+- atom: top.second-proofs.hex
+  capability: apply
+  reason: Obtain a path of one colour across a grid in the square.
+- atom: top.compact.heine-cantor
+  capability: apply
+  reason: Compare the motion of two neighbouring grid points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If every continuous map $Q\to Q$ has a fixed point, then so does every continuous map $f:D\to D$.
+  title: From the disc to the square
+- id: s2
+  output: Let $f=(f_1,f_2):Q\to Q$ be continuous without fixed points; then there are $\varepsilon>0$, $n\ge2$ and
+    a colouring of the board $\{1,\ldots,n\}^2$ with the following properties.
+  title: A colouring of a fine board
+- id: s3
+  output: On the board of Step 2 there is no red sequence of neighbours from the left side to the right side and
+    no blue one from the bottom to the top.
+  title: Nobody can win
+  after:
+  - s2
+- id: s4
+  output: Every continuous map $f:D\to D$ has a fixed point.
+  title: A fixed point
+  after:
+  - s1
+  - s2
+  - s3

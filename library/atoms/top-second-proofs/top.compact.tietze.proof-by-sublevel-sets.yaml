@@ -1,0 +1,92 @@
+id: top.compact.tietze.proof-by-sublevel-sets
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Extend the sublevel sets
+gist: A function is determined by the sets on which it is at most r, and in a normal space these sets can be extended
+  from a closed subset, for all rational numbers r at once.
+body: |-
+  *The idea*
+
+  (Mandelkern) A continuous function $g$ gives closed sets $\{g\le r\}$, and for $r<s$ the first one lies in the interior of the second one. Conversely such a family of closed sets gives a continuous function. So we extend the sets $\{f\le r\}\subseteq A$ to closed sets in $X$ with this property. Normality is used once for each pair of rational numbers. The lemma of Urysohn is not used.
+
+  *The argument*
+
+  First let $f:A\to[0,1]$ be continuous. For rational $r$ let $A_r=\{x\in A:f(x)\le r\}$ and $U_r=X\setminus\{x\in A:f(x)\ge r\}$. As $A$ is closed, $A_r$ is closed and $U_r$ is open in $X$. For $r<s$ we have $A_r\subseteq U_s$. Let $T$ be the set of all pairs $(r,s)$ of rational numbers with $0\le r<s<1$. Write $\operatorname{int}$ for the interior.
+
+  *Step 1.* If $X$ is normal and $A$ is closed, there are closed sets $H_{rs}\subseteq X$ for $(r,s)\in T$ with $A_r\subseteq\operatorname{int}H_{rs}$ and $H_{rs}\subseteq U_s$, such that $H_{rs}\subseteq\operatorname{int}H_{tu}$ whenever $r<t$ and $s<u$. The set $T$ is countable. Let $(r_1,s_1),(r_2,s_2),\ldots$ be its elements, and construct $H_n=H_{r_ns_n}$ one after another. Suppose that $H_k$ has been found for all $k<n$. Let $C$ be the union of $A_{r_n}$ and all $H_j$ with $j<n$, $r_j<r_n$ and $s_j<s_n$. Let $O$ be the intersection of $U_{s_n}$ and all $\operatorname{int}H_k$ with $k<n$, $r_n<r_k$ and $s_n<s_k$. The set $C$ is closed and $O$ is open. We have $C\subseteq O$ for the following reasons:
+
+  - $A_{r_n}\subseteq U_{s_n}$, since $r_n<s_n$.
+  - $A_{r_n}\subseteq A_{r_k}\subseteq\operatorname{int}H_k$, since $r_n<r_k$.
+  - $H_j\subseteq U_{s_j}\subseteq U_{s_n}$, since $s_j<s_n$.
+  - $H_j\subseteq\operatorname{int}H_k$, since $r_j<r_n<r_k$ and $s_j<s_n<s_k$.
+
+  By normality, in the form of shrinking in [[top.sep.regions]] and [[top.sep.normal]], there is an open $V$ with $C\subseteq V\subseteq\overline V\subseteq O$. Let $H_n=\overline V$.
+
+  *Step 2.* There are closed sets $H_r\subseteq X$ for rational $r$ with $0\le r<1$ such that $H_r\cap A=A_r$, and $H_r\subseteq\operatorname{int}H_s$ for $r<s$. Let $H_r$ be the intersection of all $H_{rs}$ with $r<s<1$. It is closed. It contains $A_r$. A point of $H_r\cap A$ lies in all $U_s$ with $s>r$, so there $f(x)<s$ for all these $s$, and $f(x)\le r$. Let $r<s$, and choose a rational $t$ with $r<t<s$. Then
+  $$H_r\subseteq H_{rt}\subseteq\operatorname{int}H_{ts}.$$
+  For every rational $u$ with $s<u<1$ we have $H_{ts}\subseteq H_{su}$, since $t<s$ and $s<u$. So $H_{ts}\subseteq H_s$ and $\operatorname{int}H_{ts}\subseteq\operatorname{int}H_s$.
+
+  *Step 3.* The function $g:X\to[0,1]$ with $g(x)=\inf\bigl(\{1\}\cup\{r:x\in H_r\}\bigr)$ is continuous, and $g=f$ on $A$. For $x\in A$ we have $x\in H_r$ exactly if $f(x)\le r$, so $g(x)=f(x)$. Let $0<c\le1$. If $g(x)<c$, there are rational numbers $r<s<c$ with $x\in H_r\subseteq\operatorname{int}H_s$. So $\{g<c\}$ is the union of the open sets $\operatorname{int}H_s$ with $s<c$. Let $0\le c<1$. If $g(x)\le c$ and $c<r<1$, there is $r'<r$ with $x\in H_{r'}\subseteq H_r$. So $\{g\le c\}$ is the intersection of the closed sets $H_r$ with $c<r<1$. Hence $\{g<c\}$ and $\{g>c\}$ are open for every real $c$, and $g$ is continuous.
+
+  *Step 4.* Part (a) holds. If $f:A\to[-1,1]$ is continuous, extend $\frac{1+f}2$ to $g:X\to[0,1]$ by Step 3. Then $2g-1$ extends $f$.
+
+  *Step 5.* Part (b) holds. The map $t\mapsto\frac t{1+|t|}$ is a homeomorphism from $\mathbb R$ to $(-1,1)$. So let $f:A\to(-1,1)$ be continuous; we look for an extension with values in $(-1,1)$. By (a) there is a continuous extension $F:X\to[-1,1]$. The set $B=\{x\in X:|F(x)|=1\}$ is closed and disjoint from $A$. The function on the closed set $A\cup B$ that is $1$ on $A$ and $0$ on $B$ is continuous, because $A$ and $B$ are both closed. By Step 3 it has a continuous extension $u:X\to[0,1]$. Then $uF$ extends $f$, and $|uF|<1$: where $|F|=1$, we have $u=0$. $\blacksquare$
+
+  *Remarks*
+
+  The proof [[top.compact.tietze.proof]] approximates $f$ by a series and needs a separating function for each term. Here there is no series and no limit of functions.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.compact.tietze
+requires:
+- atom: top.sep.regions
+  capability: apply
+  reason: Put a closed set between a closed set and an open set that contains it.
+- atom: top.compact.tietze
+  capability: read
+  reason: Know both parts of the statement.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $X$ is normal and $A$ is closed, there are closed sets $H_{rs}\subseteq X$ for $(r,s)\in T$ with $A_r\subseteq\operatorname{int}H_{rs}$
+    and $H_{rs}\subseteq U_s$, such that $H_{rs}\subseteq\operatorname{int}H_{tu}$ whenever $r<t$ and $s<u$.
+  title: Closed sets between closed and open ones
+- id: s2
+  output: There are closed sets $H_r\subseteq X$ for rational $r$ with $0\le r<1$ such that $H_r\cap A=A_r$, and
+    $H_r\subseteq\operatorname{int}H_s$ for $r<s$.
+  title: One closed set for each number
+  after:
+  - s1
+- id: s3
+  output: The function $g:X\to[0,1]$ with $g(x)=\inf\bigl(\{1\}\cup\{r:x\in H_r\}\bigr)$ is continuous, and $g=f$
+    on $A$.
+  title: The function
+  after:
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: Values between two bounds
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: All real values
+  after:
+  - s4
+hypotheses:
+- hypothesis: $X$ is normal.
+  used_in:
+  - s1
+- hypothesis: $A$ is closed.
+  used_in:
+  - s1
+  - s5

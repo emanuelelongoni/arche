@@ -1,0 +1,29 @@
+id: top.second-proofs.jordan.comparison
+kind: comparison
+cluster: top-second-proofs
+status: draft
+title: Counting crossings or finding a fixed point
+gist: One proof rests on the parity of crossings and the other on Brouwer's theorem, and both need the same fact
+  about arcs.
+body: |-
+  Both proofs have to show two things: that the curve divides the plane, and that it does not divide it into more than two parts.
+
+  In [[top.second-proofs.jordan.proof-by-wells]] both follow from [[top.second-proofs.wells]]. This is a statement on parity, and its proof uses nothing but triangles. Three regions with a common boundary would give a drawing at once, so the second part is very short.
+
+  In [[top.second-proofs.jordan.proof-by-crossing-paths]] both follow from [[top.second-proofs.crossing]], and so from Brouwer's fixed point theorem. The proof shows where a point of the inside can be found: on a line through the middle, between the last point of one half of the curve and the first point of the other half.
+
+  Neither proof is free of the other's tools. That a region cannot have only a part of the curve as its boundary follows in both from [[top.second-proofs.arc]], and this rests on the theorem that a disc cannot be retracted to its rim. For curves made of finitely many segments no such tool is needed [[top.second-proofs.polygon]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- top.second-proofs.jordan.proof-by-wells
+- top.second-proofs.jordan.proof-by-crossing-paths
+requires:
+- atom: top.second-proofs.jordan.proof-by-wells
+  capability: explain
+  reason: Say where the forbidden drawing is used.
+- atom: top.second-proofs.jordan.proof-by-crossing-paths
+  capability: explain
+  reason: Say where the rectangle is used.

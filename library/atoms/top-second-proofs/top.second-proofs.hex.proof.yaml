@@ -1,0 +1,61 @@
+id: top.second-proofs.hex.proof
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Walk along the border between the colours
+gist: Between red and blue there is a path that can end only at a corner of the board, and its two banks are the
+  connections we look for.
+body: |-
+  *The idea*
+
+  Surround the board by a frame: red cells on the left and on the right, blue cells at the bottom and at the top. Enter at one corner and walk so that red is always on one side and blue on the other. The walk cannot stop inside, and it cannot repeat itself. So it leaves at another corner.
+
+  *The argument*
+
+  Extend the board to the points of $\{0,\ldots,n+1\}^2$, with the same rule for neighbours. The points $(0,y)$ and $(n+1,y)$ with $0\le y\le n+1$ are red. The points $(x,0)$ and $(x,n+1)$ with $1\le x\le n$ are blue. Divide each of the $(n+1)^2$ unit squares into two triangles by its diagonal in the direction $(1,1)$. The corners of a triangle are neighbours of each other, and two neighbours are always joined by an edge of a triangle. An edge is *mixed* if its ends have different colours.
+
+  *Step 1.* A triangle with corners of both colours has exactly two mixed edges, and any other triangle has none. In the first case one corner has a colour that the other two do not have. The two edges at this corner are mixed, and the third one is not.
+
+  *Step 2.* On the boundary of the large square there are exactly four mixed edges: $e_1$ from $(0,0)$ to $(1,0)$, $e_2$ from $(n+1,0)$ to $(n,0)$, $e_3$ from $(0,n+1)$ to $(1,n+1)$, and $e_4$ from $(n+1,n+1)$ to $(n,n+1)$. The left and the right side are red, and between their ends the bottom and the top are blue.
+
+  *Step 3.* There is a sequence of mixed edges that begins with $e_1$ and ends with $e_2$, $e_3$ or $e_4$, in which two consecutive edges belong to a common triangle. Consider the graph whose vertices are the mixed edges, where two are joined if they lie in a common triangle. An edge on the boundary lies in one triangle and any other edge in two. Two different edges lie in at most one common triangle. So by Step 1 a mixed edge on the boundary has degree $1$ in this graph, and any other mixed edge has degree $2$. Start at $e_1$ and always go on to the neighbour from which one did not come. No vertex is visited twice, because the first vertex that is visited again would have a third neighbour, or would be $e_1$ with a second neighbour. As there are finitely many vertices, the walk ends. It can end only at a vertex of degree $1$ different from $e_1$.
+
+  *Step 4.* One of the statements (a) and (b) holds. Two consecutive edges of the sequence in Step 3 lie in a common triangle and have one end in common. The other two ends have the same colour, since both differ in colour from the common end, and they are neighbours. So the red ends of the edges in the sequence form a sequence of red points in which consecutive ones are equal or neighbours, and the blue ends do the same in blue. The red sequence begins at $(0,0)$, the blue one at $(1,0)$.
+
+  If the last edge is $e_2$ or $e_4$, the red sequence ends in the column $x=n+1$. Take the part between the last point with $x=0$ and the first point after it with $x=n+1$. The points strictly between these two have $1\le x\le n$ and are red, so $1\le y\le n$, and they are cells of the board. The coordinate $x$ changes by at most $1$ in each step. So there are such points, the first one has $x=1$ and the last one $x=n$. After repetitions are removed this is a sequence as in (a).
+
+  If the last edge is $e_3$, the blue sequence begins in the row $y=0$ and ends in the row $y=n+1$. Take the part between the last point with $y=0$ and the first point after it with $y=n+1$. The points strictly between these are blue, so $1\le x\le n$, and they are cells of the board. The first one has $y=1$ and the last one $y=n$. This is a sequence as in (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.second-proofs.hex
+requires:
+- atom: top.second-proofs.hex
+  capability: read
+  reason: Know the board and its neighbours.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A triangle with corners of both colours has exactly two mixed edges, and any other triangle has none.
+  title: Two edges in each mixed triangle
+- id: s2
+  output: 'On the boundary of the large square there are exactly four mixed edges: $e_1$ from $(0,0)$ to $(1,0)$,
+    $e_2$ from $(n+1,0)$ to $(n,0)$, $e_3$ from $(0,n+1)$ to $(1,n+1)$, and $e_4$ from $(n+1,n+1)$ to $(n,n+1)$.'
+  title: Four mixed edges on the boundary
+- id: s3
+  output: There is a sequence of mixed edges that begins with $e_1$ and ends with $e_2$, $e_3$ or $e_4$, in which
+    two consecutive edges belong to a common triangle.
+  title: The walk
+  after:
+  - s1
+  - s2
+- id: s4
+  output: One of the statements (a) and (b) holds.
+  title: A winning sequence
+  after:
+  - s3

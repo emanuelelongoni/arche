@@ -1,0 +1,50 @@
+id: top.second-proofs.hex-one-winner.proof
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Draw both connections
+gist: Two polygonal paths across the square meet, and edges of a triangulation meet only at cells.
+body: |-
+  *The idea*
+
+  Draw the two sequences as polygonal paths. They must meet, and the only places where they can meet are cells.
+
+  *The argument*
+
+  Suppose that both sequences exist.
+
+  *Step 1.* For $n=1$ the two sequences cannot both exist. Each of them would contain the only cell, which has only one colour.
+
+  *Step 2.* Let $n\ge2$, and let $z,z'$ be neighbours and $w,w'$ be neighbours, with $\{z,z'\}\ne\{w,w'\}$; then the segments $[z,z']$ and $[w,w']$ have at most one point in common, and this is an end of both. All these segments are edges of the triangles that arise if every unit square of $[1,n]^2$ is divided by its diagonal in the direction $(1,1)$. Two different sides of unit squares meet only at ends. A diagonal meets the boundary of its unit square only at its ends, and different diagonals lie in different squares.
+
+  *Step 3.* For $n\ge2$ the two sequences cannot both exist. Join consecutive cells of the red sequence by segments. This gives a path in $[1,n]^2$ from the left side to the right side. In the same way the blue sequence gives a path from the lower side to the upper side. If a sequence has a single cell, its path is constant. By [[top.second-proofs.crossing]] the two paths have a common point $q$. It lies on a segment with red ends, or is a red cell, and it lies on a segment with blue ends, or is a blue cell. A segment with red ends is different from a segment with blue ends. So by Step 2 $q$ is an end of both. If one of the two paths is constant, $q$ is a cell, and a cell on a segment between neighbours is one of its ends. In every case $q$ is a cell that is both red and blue. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.second-proofs.hex-one-winner
+requires:
+- atom: top.second-proofs.crossing
+  capability: apply
+  reason: Show that the two drawn connections have a common point.
+- atom: top.second-proofs.hex-one-winner
+  capability: read
+  reason: Know the claim that both connections are impossible.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n=1$ the two sequences cannot both exist.
+  title: One cell
+- id: s2
+  output: Let $n\ge2$, and let $z,z'$ be neighbours and $w,w'$ be neighbours, with $\{z,z'\}\ne\{w,w'\}$; then the
+    segments $[z,z']$ and $[w,w']$ have at most one point in common, and this is an end of both.
+  title: Edges meet only at their ends
+- id: s3
+  output: For $n\ge2$ the two sequences cannot both exist.
+  title: A cell of both colours
+  after:
+  - s2

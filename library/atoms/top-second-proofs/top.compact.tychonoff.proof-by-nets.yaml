@@ -1,0 +1,72 @@
+id: top.compact.tychonoff.proof-by-nets
+kind: proof
+cluster: top-second-proofs
+status: draft
+title: Extend a cluster point one coordinate at a time
+gist: A net in the product has a cluster point over some of the coordinates, and a largest such partial point is
+  defined everywhere.
+body: |-
+  *The idea*
+
+  (Chernoff) A net need not converge, but in a compact space it comes back again and again to every neighbourhood of some point. In a product we look for such a point first on a small set of coordinates and then enlarge this set. What has already been chosen is never changed.
+
+  *The argument*
+
+  Let $\eta:N\to X$ be a net in a topological space $X$, where $N$ is a nonempty directed set. A point $x$ is a *cluster point* of $\eta$ if for every open $U$ with $x\in U$ and every $n\in N$ there is $m\ge n$ with $\eta(m)\in U$.
+
+  *Step 1.* A topological space $X$ in which every net has a cluster point is compact. Let $\mathcal C$ be an open covering of $X$ without a finite subcovering. The finite subsets $n$ of $\mathcal C$, ordered by inclusion, are a directed set. For each $n$ choose a point $\eta(n)$ outside the union of the sets in $n$. Let $x$ be a cluster point of $\eta$, and let $U\in\mathcal C$ contain $x$. There is a finite set $m\supseteq\{U\}$ with $\eta(m)\in U$. But $\eta(m)$ lies outside all sets in $m$. This is a contradiction.
+
+  Now let $X=\prod_{i\in I}X_i$ with compact spaces $X_i$, and let $\eta:N\to X$ be a net. For $J\subseteq I$ let $X_J=\prod_{i\in J}X_i$, and let $\eta_J$ be the net in $X_J$ that consists of the restrictions $\eta(n)|_J$. Let $\mathcal P$ be the set of all pairs $(J,g)$ with $J\subseteq I$ such that $g\in X_J$ is a cluster point of $\eta_J$. Let $(J,g)\le(J',g')$ if $J\subseteq J'$ and $g'|_J=g$.
+
+  *Step 2.* Every chain in $\mathcal P$ has an upper bound in $\mathcal P$. For the empty chain take $J=\emptyset$. The space $X_\emptyset$ has one point, and this is a cluster point because $N$ is not empty. For a nonempty chain of pairs $(J_c,g_c)$ let $J=\bigcup J_c$, and let $g\in X_J$ be the common extension of the $g_c$. An open set of $X_J$ that contains $g$ contains a set $V$ with $g\in V$ that is given by open conditions on finitely many coordinates. All of these coordinates lie in one $J_c$, because the $J_c$ form a chain. As $g_c$ is a cluster point of $\eta_{J_c}$, for each $n$ there is $m\ge n$ such that $\eta(m)$ satisfies these conditions. So $(J,g)\in\mathcal P$.
+
+  *Step 3.* If $(J,g)\in\mathcal P$ and $k\in I\setminus J$, then there is $x\in X_k$ such that $g$ together with the value $x$ at $k$ is a cluster point of $\eta_{J\cup\{k\}}$. For $n\in N$ and an open $V\subseteq X_J$ with $g\in V$ let
+  $$A(n,V)=\{\eta(m)_k: m\ge n,\ \eta(m)|_J\in V\}\subseteq X_k.$$
+  These sets are not empty. Given finitely many of them, $A(n_1,V_1),\ldots,A(n_r,V_r)$, choose $n$ with $n\ge n_1,\ldots,n_r$. Then $A(n,V_1\cap\cdots\cap V_r)$ is contained in each of them. So the closures of the sets $A(n,V)$ are closed sets any finitely many of which have a common point. By [[top.tube.fip]] there is $x\in X_k$ in all these closures. Let $V\subseteq X_J$ and $W\subseteq X_k$ be open with $g\in V$ and $x\in W$, and let $n\in N$. Then $W$ meets $A(n,V)$. So there is $m\ge n$ with $\eta(m)|_J\in V$ and $\eta(m)_k\in W$. The sets $V\times W$ are a base at the new point, so it is a cluster point.
+
+  *Step 4.* The net $\eta$ has a cluster point in $X$, and so $X$ is compact. By Step 2 and Zorn's lemma $\mathcal P$ has a maximal element $(J,g)$. By Step 3 $J=I$. So $g$ is a cluster point of $\eta$. As $\eta$ was an arbitrary net, Step 1 shows that $X$ is compact. $\blacksquare$
+
+  *Remarks*
+
+  The proofs [[top.compact.tychonoff.proof-by-ultrafilters]] and [[top.compact.tychonoff.proof-by-a-subbase]] first enlarge a family of sets as far as possible and then choose all the coordinates at once. Here Zorn's lemma is applied to the partial points themselves. If $I$ is finite, it is not needed: apply Step 3 once for each coordinate.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.compact.tychonoff
+requires:
+- atom: top.net.directed
+  capability: read
+  reason: Know directed index sets and nets.
+- atom: top.tube.fip
+  capability: apply
+  reason: Find a common point of closed sets in a single factor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: A topological space $X$ in which every net has a cluster point is compact.
+  title: Nets decide compactness
+- id: s2
+  output: Every chain in $\mathcal P$ has an upper bound in $\mathcal P$.
+  title: The empty and the limit case
+- id: s3
+  output: If $(J,g)\in\mathcal P$ and $k\in I\setminus J$, then there is $x\in X_k$ such that $g$ together with
+    the value $x$ at $k$ is a cluster point of $\eta_{J\cup\{k\}}$.
+  title: One more coordinate
+- id: s4
+  output: The net $\eta$ has a cluster point in $X$, and so $X$ is compact.
+  title: A cluster point of the net
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: Every $X_i$ is compact.
+  used_in:
+  - s3

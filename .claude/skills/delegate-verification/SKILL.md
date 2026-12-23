@@ -27,7 +27,7 @@ Copy [brief-template.md](brief-template.md) to a scratch file outside the reposi
 
 Start the subagent with the Agent tool, in the background, with the brief as its prompt or with the path of the brief file. Do not name a model below Opus 5.6.
 
-- At most four subagents at once on one machine, two in a small cloud machine. Each runs one Lean process at a time.
+- On the owner's machine, at most four subagents at once. In a cloud session there is no fixed number: start as many as the machine carries, and run every Lean command through `tools/lean_slot.sh`, which waits for a free core and enough memory. Each subagent runs one Lean process at a time.
 - One family, or half of a large one, for each subagent. Two subagents never write the same file.
 - While it runs, do not edit the files it may write.
 - For a re-check after you have fixed atoms, or to retry one failed step, send the same subagent a message. It keeps its context.

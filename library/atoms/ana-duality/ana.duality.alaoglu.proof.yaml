@@ -35,3 +35,11 @@ steps:
 - id: s2
   output: Part (b) holds.
   title: Subsequences
+lean:
+  path: lean/Arche/Lessons/Duality/Alaoglu.lean
+  declaration: Arche.Lessons.Duality.Alaoglu.alaoglu
+  scope: Both parts, with Mathlib's `WeakDual` as the dual space with the weak-star topology and the operator norm
+    as the norm. Part (a) shows that the ball is the closed set of linear functions in the compact product of the
+    intervals [−‖x‖, ‖x‖]; that a product of compact sets is compact is taken from Mathlib. Part (b) uses the diagonal
+    lemma of the file on Arzelà-Ascoli, applied to the values divided by ‖x‖ + 1, and then the Cauchy argument of
+    the prose.

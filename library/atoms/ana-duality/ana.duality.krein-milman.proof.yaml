@@ -17,7 +17,7 @@ body: |-
 
   *Step 3.* Part (b) holds. For $\varphi\in P$ we have $|\varphi(f)|\le\max|f|$, since $\max|f|\pm f\ge0$. So $P$ is a closed subset of the unit ball of $C(T)^*$, which is compact.
 
-  Let $\varphi$ be an extreme point and $h\in C(T)$ with $0<h<1$ everywhere, and let $s=\varphi(h)$. As $h$ and $1-h$ have a positive minimum, $0<s<1$. The functions $\varphi_1(f)=\frac1s\varphi(hf)$ and $\varphi_2(f)=\frac1{1-s}\varphi((1-h)f)$ belong to $P$, and $\varphi=s\varphi_1+(1-s)\varphi_2$. An extreme point is not a proper combination of two different points either. So $\varphi_1=\varphi$, that is, $\varphi(hf)=\varphi(h)\varphi(f)$. By adding constants and multiplying by numbers this follows for all $h\in C(T)$. If for each $t\in T$ there were $f_t$ with $\varphi(f_t)=0$ and $f_t(t)\ne0$, then a finite sum $g=\sum f_{t_i}^2$ would be positive everywhere by compactness, and $\varphi(g)=0$, against $\varphi(g)\ge\min g>0$. So there is $t$ such that $\varphi(f)=0$ implies $f(t)=0$. Apply this to $f-\varphi(f)$.
+  Let $\varphi$ be an extreme point and $h\in C(T)$ with $0<h<1$ everywhere, and let $s=\varphi(h)$. As $h$ and $1-h$ have a positive minimum, $0<s<1$. The functions $\varphi_1(f)=\frac1s\varphi(hf)$ and $\varphi_2(f)=\frac1{1-s}\varphi((1-h)f)$ belong to $P$, and $\varphi=s\varphi_1+(1-s)\varphi_2$. With $d=\min(s,1-s)$ the functions $\varphi\pm d(\varphi_1-\varphi_2)$ are convex combinations of $\varphi_1$ and $\varphi_2$, so they belong to $P$, and $\varphi$ is their mean. As $\varphi$ is extreme, $\varphi_1=\varphi_2$, and so $\varphi_1=\varphi$, that is, $\varphi(hf)=\varphi(h)\varphi(f)$. By adding constants and multiplying by numbers this follows for all $h\in C(T)$. If for each $t\in T$ there were $f_t$ with $\varphi(f_t)=0$ and $f_t(t)\ne0$, then a finite sum $g=\sum f_{t_i}^2$ would be positive everywhere by compactness, and $\varphi(g)=0$, against $\varphi(g)\ge\min g>0$. So there is $t$ such that $\varphi(f)=0$ implies $f(t)=0$. Apply this to $f-\varphi(f)$.
 
   Conversely let $\varphi_1,\varphi_2\in P$ with $f(t)=\frac12(\varphi_1(f)+\varphi_2(f))$ for all $f$. For $f\ge0$ with $f(t)=0$ both $\varphi_i(f)=0$. For arbitrary $f$ apply this to $|f-f(t)|$. So $\varphi_i(f)=f(t)$. $\blacksquare$
 source:
@@ -49,3 +49,12 @@ steps:
 - id: s3
   output: Part (b) holds.
   title: Positive functions
+lean:
+  path: lean/Arche/Lessons/Duality/KreinMilman.lean
+  declaration: Arche.Lessons.Duality.KreinMilman.krein_milman
+  scope: Both parts. (a) is proved for a topology given by any separating family of seminorms, with minimal faces
+    from Zorn's lemma and the separation theorem of Separation.lean. (b) states that P is compact and convex in
+    the weak-star topology of the dual of C(T), that each linear function as described is continuous and so belongs
+    to P, and that the extreme points are exactly the evaluations; the proof divides φ by a function h with 0 <
+    h < 1 as in the prose. The lemma that an extreme point is no proper combination, which the prose only states,
+    is proved.

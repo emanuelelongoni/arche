@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $x\notin C$. By (c) of [[ana.duality.separation]] there are $f\in X^*$ and $c'$ with $f(x)<c'\le f(y)$ for $y\in C$. The set of all $z$ with $f(z)<c'$ is weakly open, contains $x$ and does not meet $C$.
+  *Step 1.* Part (a) holds. The empty set is closed in both topologies. Let $C$ be nonempty and $x\notin C$. By (c) of [[ana.duality.separation]] there are $f\in X^*$ and $c'$ with $f(x)<c'\le f(y)$ for $y\in C$. The set of all $z$ with $f(z)<c'$ is weakly open, contains $x$ and does not meet $C$.
 
   *Step 2.* Part (b) holds. Let $C$ be the closure in the norm of the set of all convex combinations of the $x_n$. It is convex, so by (a) weakly closed. As $x$ is a weak limit of elements of $C$, $x\in C$. $\blacksquare$
 source:
@@ -38,3 +38,9 @@ steps:
   title: Combinations
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Duality/Mazur.lean
+  declaration: Arche.Lessons.Duality.Mazur.mazur
+  scope: Both parts, with Mathlib's `WeakSpace` as the weak topology. Part (a) separates a point from the set by
+    part (c) of ana.duality.separation; the empty set is treated apart. Part (b) applies (a) to the norm closure
+    of the convex combinations, which are given by finitely supported nonnegative weights with sum 1.

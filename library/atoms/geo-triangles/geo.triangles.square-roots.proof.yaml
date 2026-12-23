@@ -11,13 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $v^2=b$ and $w^2=c$, then for every $z\in\mathbb C$ the number
-  $$f_a(z)=\frac{z+bc\bar z-b-c}{2vw}$$
-  is real, and $|f_a(z)|$ is the distance of $z$ from the line $bc$. Since $\overline{vw}=\frac1{vw}$, we have $f_a(z)=\operatorname{Re}(z\overline{vw})-\frac{b+c}{2vw}$, and $\frac{b+c}{2vw}=\frac12\bigl(\frac vw+\frac wv\bigr)$ is real. Because $|vw|=1$, the function $\operatorname{Re}(z\overline{vw})$ measures lengths in one direction. So $|f_a(z)|$ is the distance of $z$ from the line on which $f_a$ is $0$. By $b\bar b=c\bar c=1$ this line contains $b$ and $c$. In the same way let $f_b$ belong to the line $ca$ with $wu$, and $f_c$ to the line $ab$ with $uv$.
+  *Step 1.* If $v^2=b$ and $w^2=c$, then for every $z\in\mathbb C$ the number $f_a(z)=\frac{z+bc\bar z-b-c}{2vw}$ is real, and $|f_a(z)|$ is the distance of $z$ from the line $bc$. Since $\overline{vw}=\frac1{vw}$, we have $f_a(z)=\operatorname{Re}(z\overline{vw})-\frac{b+c}{2vw}$, and $\frac{b+c}{2vw}=\frac12\bigl(\frac vw+\frac wv\bigr)$ is real. Because $|vw|=1$, the function $\operatorname{Re}(z\overline{vw})$ measures lengths in one direction. So $|f_a(z)|$ is the distance of $z$ from the line on which $f_a$ is $0$. By $b\bar b=c\bar c=1$ this line contains $b$ and $c$. In the same way let $f_b$ belong to the line $ca$ with $wu$, and $f_c$ to the line $ab$ with $uv$.
 
-  *Step 2.* For every choice of the roots with $u^2=a$, $v^2=b$, $w^2=c$ the numbers
-  $$p=-(uv+vw+wu),\qquad q=\frac{(u+v)(v+w)(w+u)}{uvw}$$
-  satisfy $f_a(p)=f_b(p)=f_c(p)=-\frac q2$, $|p|=|u+v+w|$ and $|p|^2=1+q$. We have $\bar p=-\frac{u+v+w}{uvw}$, and this gives $|p|=|u+v+w|$. The identity
+  *Step 2.* For every choice of the roots with $u^2=a$, $v^2=b$, $w^2=c$ the numbers $p=-(uv+vw+wu)$ and $q=\frac{(u+v)(v+w)(w+u)}{uvw}$ satisfy $f_a(p)=f_b(p)=f_c(p)=-\frac q2$, $|p|=|u+v+w|$ and $|p|^2=1+q$. We have $\bar p=-\frac{u+v+w}{uvw}$, and this gives $|p|=|u+v+w|$. The identity
   $$(u+v+w)(uv+vw+wu)=(u+v)(v+w)(w+u)+uvw$$
   gives $p\bar p=q+1$. In particular $q$ is real. Finally
   $$p+bc\bar p-b-c=-(v+w)^2-u(v+w)-\frac{vw(v+w)}u=-\frac{(v+w)(u+v)(u+w)}u.$$
@@ -53,10 +49,12 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: If $v^2=b$ and $w^2=c$, then for every $z\in\mathbb C$ the number $f_a(z)=\frac{z+bc\bar z-b-c}{2vw}$.
+  output: If $v^2=b$ and $w^2=c$, then for every $z\in\mathbb C$ the number $f_a(z)=\frac{z+bc\bar z-b-c}{2vw}$
+    is real, and $|f_a(z)|$ is the distance of $z$ from the line $bc$.
   title: Measure the distance from a side
 - id: s2
-  output: For every choice of the roots with $u^2=a$, $v^2=b$, $w^2=c$ the numbers $p=-(uv+vw+wu),\qquad q=\frac{(u+v)(v+w)(w+u)}{uvw}$.
+  output: For every choice of the roots with $u^2=a$, $v^2=b$, $w^2=c$ the numbers $p=-(uv+vw+wu)$ and $q=\frac{(u+v)(v+w)(w+u)}{uvw}$
+    satisfy $f_a(p)=f_b(p)=f_c(p)=-\frac q2$, $|p|=|u+v+w|$ and $|p|^2=1+q$.
   title: The three distances are equal
   after:
   - s1

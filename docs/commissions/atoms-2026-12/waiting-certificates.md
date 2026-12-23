@@ -2,12 +2,6 @@
 
 Written on 23 December 2026, when this work moved to a cloud session. It covers the families whose certificates were not given to a cloud ticket. Certify them as sections 5 and 6 of [cloud.md](cloud.md) say. An atom is done when it has a `lean:` entry, so check that first. Some of the proofs under "Begun, not finished" are also in a cloud ticket: look for a claim on GitHub before you start one.
 
-## Not started
-
-| Job | Folder in `lean/Arche/Lessons/` | Atoms |
-|---|---|---|
-| W11b | Fibrations | `top.fibrations.low-spheres.proof`, `top.fibrations.pi-n.proof`, `top.fibrations.pi-three.proof`, `top.fibrations.rotation-groups.proof`, `x.top.fibrations.combing.solution`, `x.top.fibrations.complex.solution` |
-
 ## Begun, not finished
 
 The branch `claude/unfinished-certificates` has the files of these attempts as they were left. Some contain only the first steps, and none is a certificate. A second attempt may start from them. TauCeti has material on the trefoil, SU(2) and Specht modules: use `tools/lean_search.py`.

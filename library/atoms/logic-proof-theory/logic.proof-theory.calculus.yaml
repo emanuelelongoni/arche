@@ -6,9 +6,9 @@ title: Proofs without detours
 gist: Every valid formula has a proof in which only parts of the formula occur, so lemmas that are later cancelled
   are never needed.
 body: |-
-  Consider a countable first-order language without equality. Formulas are built from atoms $R(t_1,\ldots,t_k)$ and negated atoms with $\land,\lor,\forall,\exists$. The *negation* $\neg A$ of any formula is formed by exchanging atoms with negated atoms, $\land$ with $\lor$ and $\forall$ with $\exists$. There are infinitely many additional constants, the *parameters*. A *sequent* $\Gamma$ is a finite set of closed formulas, read as their disjunction. $\Gamma,A$ means $\Gamma\cup\{A\}$. The rules are:
+  Consider a countable first-order language without equality. Formulas are built from the signs $\top$ (true) and $\bot$ (false), atoms $R(t_1,\ldots,t_k)$ and negated atoms with $\land,\lor,\forall,\exists$. The *negation* $\neg A$ of any formula is formed by exchanging $\top$ with $\bot$, atoms with negated atoms, $\land$ with $\lor$ and $\forall$ with $\exists$. There are infinitely many additional constants, the *parameters*. A *sequent* $\Gamma$ is a finite set of closed formulas, read as their disjunction. $\Gamma,A$ means $\Gamma\cup\{A\}$. The rules are:
 
-  - $\Gamma,P,\neg P$ is provable for closed atoms $P$.
+  - $\Gamma,\top$ is provable, and $\Gamma,P,\neg P$ is provable for closed atoms $P$.
   - From $\Gamma,A$ and $\Gamma,B$ follows $\Gamma,A\land B$. From $\Gamma,A,B$ follows $\Gamma,A\lor B$.
   - From $\Gamma,A(c)$ follows $\Gamma,\forall x\,A(x)$, if the parameter $c$ does not occur in $\Gamma$ or $A(x)$.
   - From $\Gamma,A(t)$ follows $\Gamma,\exists x\,A(x)$ for each closed term $t$.

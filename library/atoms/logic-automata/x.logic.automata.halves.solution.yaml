@@ -1,0 +1,32 @@
+id: x.logic.automata.halves.solution
+kind: solution
+cluster: logic-automata
+status: draft
+title: Walk forwards and backwards at the same time
+gist: While reading the first half, keep track of all states from which the second half can still reach the goal.
+body: |-
+  *The answer*
+
+  An automaton can remember the state after $u$, and the set of all states from which some word of length $|u|$ leads to an accepting state.
+
+  *The argument*
+
+  *Step 1.* The language $H$ is regular. Let $L$ be accepted by a deterministic automaton with the states $Q$. Let $S_n$ be the set of all $q\in Q$ for which there is a word $v$ of length $n$ with $q\cdot v\in F$. Then $S_0=F$, and $S_{n+1}$ is the set of all $q$ with $q\cdot b\in S_n$ for some letter $b$. So $S_{n+1}$ is determined by $S_n$. Take as states the pairs $(q,S)$ with $q\in Q$ and $S\subseteq Q$, the initial state $(i,F)$, and let a letter $a$ lead from $(q,S)$ to $(q\cdot a,S')$, where $S'$ is formed from $S$ as above. After reading $u$ the state is $(i\cdot u,S_{|u|})$. Let $(q,S)$ be accepting if $q\in S$. This means that there is $v$ with $|v|=|u|$ and $i\cdot uv\in F$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.logic.automata.halves
+requires:
+- atom: logic.automata.automaton
+  capability: apply
+  reason: Describe an automaton by states and letters.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The language $H$ is regular.
+  title: Two pieces of information

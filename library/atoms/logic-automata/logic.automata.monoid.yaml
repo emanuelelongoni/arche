@@ -1,0 +1,18 @@
+id: logic.automata.monoid
+kind: statement
+cluster: logic-automata
+status: draft
+title: Recognition by finite monoids
+gist: A language is regular exactly if membership can be read off from a homomorphism to a finite monoid.
+body: |-
+  A *monoid* is a set with an associative multiplication and a neutral element. The set $\Sigma^*$ is one, with $\varepsilon$ as the neutral element.
+
+  A language $L\subseteq\Sigma^*$ is regular if and only if there are a finite monoid $M$, a homomorphism $h:\Sigma^*\to M$ and a subset $P\subseteq M$ with $L=h^{-1}(P)$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.automaton
+  capability: read
+  reason: Know regular languages.

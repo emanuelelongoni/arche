@@ -1,0 +1,42 @@
+id: logic.automata.subwords.proof
+kind: proof
+cluster: logic-automata
+status: draft
+title: Finitely many forbidden words
+gist: A language that is closed under adding letters is described by its finitely many minimal words.
+body: |-
+  *The idea*
+
+  To check that a word contains a given word after deleting letters, an automaton only has to wait for the letters one after another.
+
+  *The argument*
+
+  *Step 1.* If $L$ is closed under adding letters, it is regular. Each word of $L$ lies above a minimal word of $L$, since lengths cannot decrease for ever. By [[logic.automata.higman]] there are only finitely many minimal words. So $L$ is the union of the finitely many languages $\{v:u\le v\}$ for minimal $u$. For $u=a_1\cdots a_k$ this language is $\Sigma^*\{a_1\}\Sigma^*\cdots\{a_k\}\Sigma^*$. It is regular by [[logic.automata.closure]].
+
+  *Step 2.* If $L$ is closed under deleting letters, it is regular. The complement of $L$ is closed under adding letters. Use the first step and [[logic.automata.closure]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: logic.automata.subwords
+requires:
+- atom: logic.automata.higman
+  capability: apply
+  reason: Know that there are only finitely many minimal words.
+- atom: logic.automata.closure
+  capability: apply
+  reason: Combine regular languages.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $L$ is closed under adding letters, it is regular.
+  title: Adding letters
+- id: s2
+  output: If $L$ is closed under deleting letters, it is regular.
+  title: Deleting letters
+  after:
+  - s1

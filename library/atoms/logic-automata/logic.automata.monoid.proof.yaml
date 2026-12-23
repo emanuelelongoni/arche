@@ -1,0 +1,33 @@
+id: logic.automata.monoid.proof
+kind: proof
+cluster: logic-automata
+status: draft
+title: Each word acts on the states
+gist: The maps that words induce on the states of an automaton form a finite monoid.
+body: |-
+  *The idea*
+
+  A word moves all states at once. There are only finitely many maps from a finite set to itself.
+
+  *The argument*
+
+  *Step 1.* If $L$ is regular, there are $M$, $h$ and $P$. Let $M$ be the set of all maps $Q\to Q$, where $f\cdot g$ means first $f$ and then $g$. Let $h(u)$ be the map $q\mapsto q\cdot u$. This is a homomorphism. Let $P$ be the set of all $f$ with $f(i)\in F$. Then $u\in L$ exactly if $h(u)\in P$.
+
+  *Step 2.* If $M$, $h$ and $P$ exist, then $L$ is regular. Take $M$ as the set of states, the neutral element as initial state, $P$ as the set of accepting states, and $m\cdot a=m\,h(a)$. After reading $u$ the state is $h(u)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: logic.automata.monoid
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $L$ is regular, there are $M$, $h$ and $P$.
+  title: From an automaton to a monoid
+- id: s2
+  output: If $M$, $h$ and $P$ exist, then $L$ is regular.
+  title: From a monoid to an automaton

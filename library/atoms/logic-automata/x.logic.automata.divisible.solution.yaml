@@ -1,0 +1,37 @@
+id: x.logic.automata.divisible.solution
+kind: solution
+cluster: logic-automata
+status: draft
+title: The remainder is the state
+gist: Only the remainder of the number read so far matters, and for an odd divisor all remainders matter.
+body: |-
+  *The answer*
+
+  The states are the remainders modulo $m$.
+
+  *The argument*
+
+  *Step 1.* There is an automaton for $L$ with $m$ states. Reading the letter $a\in\{0,1\}$ changes $[u]$ into $[ua]=2[u]+a$. So the remainder modulo $m$ of the new number depends only on the old remainder and $a$. Take the remainders as states, with $0$ as initial and only accepting state.
+
+  *Step 2.* No automaton for $L$ has fewer states. Each remainder occurs as $[u]$ modulo $m$. Let $[u]$ and $[v]$ have different remainders. Choose $k$ with $2^k\ge m$. There is a word $w$ of length $k$ with $[uw]=2^k[u]+[w]$ divisible by $m$, because $[w]$ can be each of the numbers $0,\ldots,2^k-1$. Then $[vw]-[uw]=2^k([v]-[u])$ is not divisible by $m$, since $m$ is odd. So $w$ is in $u^{-1}L$ and not in $v^{-1}L$. By [[logic.automata.myhill-nerode]] at least $m$ states are needed. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.logic.automata.divisible
+requires:
+- atom: logic.automata.myhill-nerode
+  capability: apply
+  reason: Count the different futures.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an automaton for $L$ with $m$ states.
+  title: An automaton
+- id: s2
+  output: No automaton for $L$ has fewer states.
+  title: Different futures

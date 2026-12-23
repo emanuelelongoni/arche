@@ -1,0 +1,16 @@
+id: logic.automata.false-pumping
+kind: refuted-claim
+cluster: logic-automata
+status: draft
+title: The pumping lemma as a test
+gist: A language in which all long words can be pumped might always be regular.
+body: Let $L$ be a language and $n\ge1$ a number such that every $w\in L$ with $|w|\ge n$ can be written as $w=xyz$
+  with $|xy|\le n$ and $y\ne\varepsilon$ and $xy^kz\in L$ for all $k\ge0$. Then $L$ is regular.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.pumping
+  capability: read
+  reason: Know the pumping lemma.

@@ -1,0 +1,49 @@
+id: logic.automata.higman.proof
+kind: proof
+cluster: logic-automata
+status: draft
+title: A smallest counterexample, word by word
+gist: Choose a bad sequence whose words are as short as possible one after another, and shorten it further.
+body: |-
+  *The idea*
+
+  This is the method of the minimal bad sequence by Nash-Williams. Infinitely many words begin with the same letter. Without it they would give a still smaller counterexample.
+
+  *The argument*
+
+  Call a sequence *bad* if there are no $i<j$ with $w_i\le w_j$.
+
+  *Step 1.* If there is a bad sequence, there is a bad sequence $w_1,w_2,\ldots$ such that for each $n$ no bad sequence begins with $w_1,\ldots,w_{n-1}$ and has a shorter word than $w_n$ at place $n$. Choose the words one after another: if $w_1,\ldots,w_{n-1}$ is the beginning of a bad sequence, choose $w_n$ as short as possible such that $w_1,\ldots,w_n$ is one too. The whole sequence is bad, since each pair $i<j$ occurs in a beginning.
+
+  *Step 2.* There is no bad sequence. Otherwise take the one of the first step. No $w_n$ is empty, because $\varepsilon\le w_{n+1}$. As the alphabet is finite, there are indices $n_1<n_2<\cdots$ for which $w_{n_k}$ begins with the same letter $a$. Let $w_{n_k}=av_k$. The sequence
+  $$w_1,\ldots,w_{n_1-1},v_1,v_2,\ldots$$
+  has a shorter word at place $n_1$. So it is not bad. Since $w_1,w_2,\ldots$ is bad, there are two possibilities. If $w_i\le v_k$ with $i<n_1$, then $w_i\le av_k=w_{n_k}$, a contradiction. If $v_k\le v_l$ with $k<l$, then $w_{n_k}=av_k\le av_l=w_{n_l}$, a contradiction.
+
+  *Step 3.* Every set of words has only finitely many minimal elements. A sequence of infinitely many different minimal elements would be bad. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: logic.automata.higman
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there is a bad sequence, there is a bad sequence $w_1,w_2,\ldots$ such that for each $n$ no bad sequence
+    begins with $w_1,\ldots,w_{n-1}$ and has a shorter word than $w_n$ at place $n$.
+  title: A smallest bad sequence
+- id: s2
+  output: There is no bad sequence.
+  title: Remove the first letters
+  after:
+  - s1
+- id: s3
+  output: Every set of words has only finitely many minimal elements.
+  title: Minimal words
+hypotheses:
+- hypothesis: The alphabet is finite.
+  used_in:
+  - s2

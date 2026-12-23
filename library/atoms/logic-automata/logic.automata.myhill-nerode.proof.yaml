@@ -1,0 +1,41 @@
+id: logic.automata.myhill-nerode.proof
+kind: proof
+cluster: logic-automata
+status: draft
+title: Use the futures as states
+gist: Every automaton maps onto the automaton whose states are the languages that are still to be read.
+body: |-
+  *The idea*
+
+  After $u$ only the set $u^{-1}L$ of the words that complete $u$ matters. If two words lead to the same state, they have the same completions.
+
+  *The argument*
+
+  *Step 1.* In a deterministic automaton for $L$, $i\cdot u=i\cdot v$ implies $u^{-1}L=v^{-1}L$. A word $w$ is in $u^{-1}L$ exactly if $(i\cdot u)\cdot w\in F$. So the number of different $u^{-1}L$ is at most the number of the states.
+
+  *Step 2.* If there are only finitely many languages $u^{-1}L$, they are the states of an automaton for $L$. Let $u^{-1}L\cdot a=(ua)^{-1}L$. This depends only on the language $u^{-1}L$, because $(ua)^{-1}L=\{w:aw\in u^{-1}L\}$. The initial state is $\varepsilon^{-1}L=L$. The accepting states are the languages that contain $\varepsilon$. After reading $u$ the state is $u^{-1}L$, and $\varepsilon\in u^{-1}L$ exactly if $u\in L$. With the first step this proves (a) and (b).
+
+  *Step 3.* Part (c) holds. Let an automaton for $L$ have $n$ states. By the first step the rule $i\cdot u\mapsto u^{-1}L$ is a well-defined map from the states that can be reached onto the $n$ languages. So all $n$ states can be reached, and the map is bijective. It respects the initial state, the letters and the accepting states. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: logic.automata.myhill-nerode
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In a deterministic automaton for $L$, $i\cdot u=i\cdot v$ implies $u^{-1}L=v^{-1}L$.
+  title: Each automaton distinguishes the futures
+- id: s2
+  output: If there are only finitely many languages $u^{-1}L$, they are the states of an automaton for $L$.
+  title: The futures form an automaton
+- id: s3
+  output: Part (c) holds.
+  title: Uniqueness
+  after:
+  - s1
+  - s2

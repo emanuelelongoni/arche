@@ -1,0 +1,16 @@
+id: logic.automata.automaton
+kind: definition
+cluster: logic-automata
+status: draft
+title: Automata and regular languages
+gist: An automaton reads a word letter by letter and remembers only one of finitely many states.
+body: |-
+  Let $\Sigma$ be a finite set, the *alphabet*. A *word* is a finite sequence of letters, and $\varepsilon$ is the empty word. The set of all words is $\Sigma^*$. A *language* is a subset of $\Sigma^*$. We write $uv$ for the word $u$ followed by $v$, and $|u|$ for the length.
+
+  A *deterministic automaton* consists of a finite set $Q$ of *states*, an *initial* state $i\in Q$, a set $F\subseteq Q$ of *accepting* states, and for each state $q$ and letter $a$ a state $q\cdot a$. For a word $u=a_1\cdots a_n$ let $q\cdot u=(\cdots(q\cdot a_1)\cdots)\cdot a_n$. The automaton *accepts* $u$ if $i\cdot u\in F$. A language is *regular* if it is the set of the words that some deterministic automaton accepts.
+
+  In a *nondeterministic automaton* there is a set $I\subseteq Q$ of initial states and a set of *arrows* $p\xrightarrow{a}q$. It accepts $u$ if some path of arrows with the letters of $u$ leads from a state in $I$ to a state in $F$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []

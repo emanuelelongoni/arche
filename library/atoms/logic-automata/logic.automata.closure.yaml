@@ -1,0 +1,24 @@
+id: logic.automata.closure
+kind: statement
+cluster: logic-automata
+status: draft
+title: Operations on regular languages
+gist: Regular languages stay regular under all set operations, under concatenation, repetition and reversal.
+body: |-
+  Let $K$ and $L$ be regular languages over the alphabet $\Sigma$. Then the following languages are regular:
+
+  (a) $\Sigma^*\setminus L$, $K\cap L$ and $K\cup L$;
+
+  (b) $KL=\{uv:u\in K,\ v\in L\}$;
+
+  (c) $L^*$, the set of all words $u_1u_2\cdots u_n$ with $n\ge0$ and $u_i\in L$;
+
+  (d) the set $L^r$ of the words of $L$ read backwards.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.automaton
+  capability: read
+  reason: Know regular languages.

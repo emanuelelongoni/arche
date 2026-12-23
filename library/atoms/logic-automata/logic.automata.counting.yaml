@@ -1,0 +1,18 @@
+id: logic.automata.counting
+kind: statement
+cluster: logic-automata
+status: draft
+title: How many words of each length
+gist: The numbers of words in a regular language satisfy a linear recurrence.
+body: |-
+  Let $L$ be a regular language and $a_n$ the number of the words of length $n$ in $L$. There are polynomials $p,q$ with integer coefficients and $q(0)=1$ such that as power series
+  $$\sum_{n\ge0}a_nX^n=\frac{p(X)}{q(X)}.$$
+  So from some $n$ on $a_n$ is a fixed integer combination of a fixed number of earlier terms.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.automaton
+  capability: read
+  reason: Know deterministic automata.

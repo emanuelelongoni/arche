@@ -1,0 +1,16 @@
+id: logic.automata.eg-equal-numbers
+kind: example
+cluster: logic-automata
+status: draft
+title: As many of one letter as of the other
+gist: An automaton with finitely many states cannot compare two unlimited numbers.
+body: Let $L=\{a^nb^n:n\ge0\}$. For $m\ne n$ the word $b^m$ is in $(a^m)^{-1}L$ but not in $(a^n)^{-1}L$. So the
+  languages $(a^n)^{-1}L$ are all different, and $L$ is not regular.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.automata.myhill-nerode
+  capability: apply
+  reason: Find infinitely many futures.

@@ -1,0 +1,29 @@
+id: logic.automata.false-pumping.witness
+kind: witness
+cluster: logic-automata
+status: draft
+title: A condition that pumping switches off
+gist: The hard condition applies only to words with exactly one letter a at the beginning.
+body: |-
+  Let $L$ be the set of all words $a^ib^jc^k$ with $i,j,k\ge0$ such that $j=k$ if $i=1$. The condition of the claim holds with $n=2$. Let $w=a^ib^jc^k\in L$ have at least two letters. If $i=1$, or if $i\ge3$, let $x=\varepsilon$ and $y=a$. If $i=2$, let $x=\varepsilon$ and $y=aa$. If $i=0$, let $y$ be the first letter. In all cases the new words have again the form $a^{i'}b^{j'}c^{k'}$. We have $i'\ne1$, or $i'=1$ and the rest is unchanged from a word with $i=1$. So they are in $L$.
+
+  But $L$ is not regular. The word $c^m$ is in $(ab^n)^{-1}L$ exactly if $m=n$. So there are infinitely many languages $u^{-1}L$. Use [[logic.automata.myhill-nerode]].
+
+  *What is true*
+
+  The pumping lemma can only show that a language is not regular. The theorem of Myhill and Nerode decides the question in both directions.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: logic.automata.false-pumping
+requires:
+- atom: logic.automata.false-pumping
+  capability: read
+  reason: Test the claim on words of three blocks.
+- atom: logic.automata.myhill-nerode
+  capability: apply
+  reason: Show that the language is not regular.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,44 @@
+id: logic.automata.counting.proof
+kind: proof
+cluster: logic-automata
+status: draft
+title: Powers of a matrix count paths
+gist: Count the paths between states by powers of a matrix, and add all powers as a geometric series.
+body: |-
+  *The idea*
+
+  Every word gives exactly one path from the initial state. Paths are counted by powers of the matrix of the arrows.
+
+  *The argument*
+
+  *Step 1.* Let $A$ be the matrix whose entry at $(p,q)$ is the number of letters $a$ with $p\cdot a=q$; then $a_n$ is the sum of the entries of $A^n$ at $(i,f)$ for all $f\in F$. By induction the entry of $A^n$ at $(p,q)$ is the number of the words $u$ of length $n$ with $p\cdot u=q$.
+
+  *Step 2.* The series has the claimed form. Let $q(X)=\det(I-XA)$. This is a polynomial with integer coefficients and $q(0)=1$. By [[lin.exterior.adjugate]] there is a matrix $C(X)$ with $(I-XA)\,C(X)=q(X)I$. Its entries are polynomials with integer coefficients. Over the power series $\sum A^nX^n$ is the inverse of $I-XA$. So $\sum A^nX^n=\frac{C(X)}{q(X)}$. Add the entries at $(i,f)$ with $f\in F$. Compare coefficients in $q(X)\sum a_nX^n=p(X)$ for the recurrence. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: logic.automata.counting
+requires:
+- atom: lin.exterior.adjugate
+  capability: apply
+  reason: Invert a matrix whose entries are polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $A$ be the matrix whose entry at $(p,q)$ is the number of letters $a$ with $p\cdot a=q$; then $a_n$
+    is the sum of the entries of $A^n$ at $(i,f)$ for all $f\in F$.
+  title: Paths
+- id: s2
+  output: The series has the claimed form.
+  title: The geometric series
+  after:
+  - s1
+hypotheses:
+- hypothesis: The automaton is deterministic.
+  used_in:
+  - s1

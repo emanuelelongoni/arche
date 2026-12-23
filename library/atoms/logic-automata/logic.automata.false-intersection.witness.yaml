@@ -1,0 +1,29 @@
+id: logic.automata.false-intersection.witness
+kind: witness
+cluster: logic-automata
+status: draft
+title: Three equal numbers
+gist: Two grammars can each compare two numbers, but no grammar can compare three.
+body: |-
+  Let $K=\{a^ib^ic^j:i,j\ge0\}$ and $L=\{a^ib^jc^j:i,j\ge0\}$. Both are context-free. For $K$ take the rules $S\to TC$, $T\to aTb$, $T\to\varepsilon$, $C\to cC$, $C\to\varepsilon$, and for $L$ similar ones. We have $K\cap L=\{a^nb^nc^n:n\ge0\}$.
+
+  Suppose that this language is context-free, and let $n$ be the number of the pumping lemma [[logic.automata.context-free-pumping]], where $n\ge1$. Let $w=a^nb^nc^n=uvxyz$. As $|vxy|\le n$, the word $vxy$ does not contain both $a$ and $c$. So $uxz$ has fewer letters than $w$, but still $n$ letters $a$ or $n$ letters $c$. So it is not of the form $a^kb^kc^k$, a contradiction.
+
+  *What is true*
+
+  The intersection of a context-free language with a regular one is context-free.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: logic.automata.false-intersection
+requires:
+- atom: logic.automata.false-intersection
+  capability: read
+  reason: Test the claim on words with three blocks.
+- atom: logic.automata.context-free-pumping
+  capability: apply
+  reason: Show that a language is not context-free.
+parts:
+- id: what-is-true
+  title: What is true

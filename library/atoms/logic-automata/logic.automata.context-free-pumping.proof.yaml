@@ -1,0 +1,46 @@
+id: logic.automata.context-free-pumping.proof
+kind: proof
+cluster: logic-automata
+status: draft
+title: A variable below itself
+gist: A tall derivation tree contains a path on which a variable occurs twice, and the part between can be repeated.
+body: |-
+  *The idea*
+
+  If the variable $X$ occurs again below itself, one can put the larger subtree in the place of the smaller one, or the smaller one in the place of the larger one.
+
+  *The argument*
+
+  Let $m$ be the number of variables, and let $b\ge2$ be at least as large as the number of symbols on the right side of each rule. Let $n=b^{m+1}$.
+
+  *Step 1.* If a subtree gives a word with at least $n$ letters, some path from its root to a leaf contains at least $m+1$ variables. A tree in which every path has at most $m$ variables gives a word with at most $b^m$ letters, because each node has at most $b$ children.
+
+  *Step 2.* Let $w\in L$ with $|w|\ge n$. Take a derivation tree of $w$ with as few nodes as possible, and in it a longest path from the root to a leaf. Among the last $m+1$ variables on it some $X$ occurs twice. Let the upper one give the word $vxy$ and the lower one $x$, and let $w=uvxyz$. Replace the lower subtree by the upper one again and again, or the upper one by the lower one. This gives trees for $uv^kxy^kz$ with $k\ge1$, and with $k=0$.
+
+  *Step 3.* We have $vy\ne\varepsilon$ and $|vxy|\le n$. If $vy=\varepsilon$, replacing the upper subtree by the lower one would give a smaller tree for $w$. The path is a longest one. So below the upper $X$ no path contains more than $m+1$ variables, the upper $X$ included. So $|vxy|\le b^{m+1}=n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: logic.automata.context-free-pumping
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If a subtree gives a word with at least $n$ letters, some path from its root to a leaf contains at least
+    $m+1$ variables.
+  title: Tall trees
+- id: s2
+  output: Let $w\in L$ with $|w|\ge n$.
+  title: Repeat a part
+  after:
+  - s1
+- id: s3
+  output: We have $vy\ne\varepsilon$ and $|vxy|\le n$.
+  title: The two conditions
+  after:
+  - s1
+  - s2

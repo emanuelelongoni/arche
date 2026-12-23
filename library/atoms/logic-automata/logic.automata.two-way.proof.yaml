@@ -1,0 +1,41 @@
+id: logic.automata.two-way.proof
+kind: proof
+cluster: logic-automata
+status: draft
+title: What a beginning does to its visitors
+gist: Whatever happens inside the first part of the word can be summarised by a table with finitely many entries.
+body: |-
+  *The idea*
+
+  Cut the word after $u$. For the rest of the word it matters only in which state the automaton comes out of $u$ if it enters from the right in a given state.
+
+  *The argument*
+
+  For a nonempty word $u$ let $T_u$ be the following table. For each state $q$ it contains the state in which the automaton leaves $u$ at the right end if it begins at the last letter of $u$ in the state $q$, or the entry "never" if it does not leave $u$ at the right end. One more entry says the same for the beginning at the first letter in the initial state.
+
+  *Step 1.* The table $T_{ua}$ is determined by $T_u$ and the letter $a$. Let the automaton be at the letter $a$ in some state. If it moves to the right, it leaves $ua$. If it moves to the left, it comes to the last letter of $u$ in a known state, and $T_u$ says in which state it returns to $a$, or that it does not. So one can follow it. If it comes to $a$ twice in the same state, it never leaves at the right end. If it begins at the first letter of $u$, the additional entry of $T_u$ gives the state in which it first arrives at $a$.
+
+  *Step 2.* The language is regular. With $n$ states there are at most $(n+1)^{n+1}$ tables. If $T_u=T_v$, then by the first step $T_{uw}=T_{vw}$ for all words $w$. Whether a word is accepted can be read off from the additional entry of its table. So $u$ and $v$ have the same futures. So there are only finitely many futures, with one more for the empty word. Use [[logic.automata.myhill-nerode]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: logic.automata.two-way
+requires:
+- atom: logic.automata.myhill-nerode
+  capability: apply
+  reason: Show that only finitely many futures occur.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The table $T_{ua}$ is determined by $T_u$ and the letter $a$.
+  title: The table of a word
+- id: s2
+  output: The language is regular.
+  title: Words with the same table
+  after:
+  - s1

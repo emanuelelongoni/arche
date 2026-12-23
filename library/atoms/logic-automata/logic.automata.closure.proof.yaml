@@ -1,0 +1,49 @@
+id: logic.automata.closure.proof
+kind: proof
+cluster: logic-automata
+status: draft
+title: Run two automata side by side or one after the other
+gist: Pairs of states handle two languages at once, and nondeterministic jumps join one automaton to another.
+body: |-
+  *The idea*
+
+  For each operation build an automaton from the given ones. Guessing helps to find the place where one word ends and the next one begins.
+
+  *The argument*
+
+  Let $L$ and $K$ be accepted by deterministic automata with the state sets $Q$ and $P$. By [[logic.automata.determinise]] we may construct nondeterministic automata.
+
+  *Step 1.* Part (a) holds. For the complement exchange accepting and other states of the deterministic automaton. For $K\cap L$ take the states $P\times Q$ with $(p,q)\cdot a=(p\cdot a,q\cdot a)$, the pair of the initial states, and the pairs of accepting states. The union is the complement of the intersection of the complements.
+
+  *Step 2.* Part (b) holds. Take the disjoint union of $P$ and $Q$ with all arrows of both automata. For each accepting $p\in P$ and each letter $a$ add an arrow from $p$ to $i_Q\cdot a$. The initial state is $i_P$, and also $i_Q$ if $\varepsilon\in K$. Accepting are the accepting states in $Q$, and also those in $P$ if $\varepsilon\in L$. A path from $P$ to $Q$ divides the word into a word of $K$ and a nonempty word of $L$, and the cases with an empty word are included.
+
+  *Step 3.* Part (c) holds. To the automaton of $L$ add for each accepting state $q$ and each letter $a$ an arrow from $q$ to $i\cdot a$. This automaton accepts all products of $n\ge1$ words of $L$, up to $\varepsilon$: an added arrow marks the beginning of the next nonempty word. Add one more state without arrows that is initial and accepting, so that $\varepsilon$ is accepted.
+
+  *Step 4.* Part (d) holds. Reverse all arrows, and exchange the initial state with the set of the accepting states. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: logic.automata.closure
+requires:
+- atom: logic.automata.determinise
+  capability: apply
+  reason: Replace the constructed automata by deterministic ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Set operations
+- id: s2
+  output: Part (b) holds.
+  title: Concatenation
+- id: s3
+  output: Part (c) holds.
+  title: Repetition
+- id: s4
+  output: Part (d) holds.
+  title: Reversal

@@ -1,0 +1,54 @@
+id: geo.plane-curves.bezout.proof
+kind: proof
+cluster: geo-plane-curves
+status: draft
+title: Compute one dimension in two ways
+gist: The sum of all local numbers is the dimension of a ring, and this is also the dimension of the forms of a
+  high degree modulo the two given ones.
+body: |-
+  *The idea*
+
+  Let $S=k[x,y,z]$, and let $S_d$ be the space of the forms of degree $d$, which has the dimension $\binom{d+2}2$. Count forms of degree $d$ modulo multiples of $F$ and $G$.
+
+  *The argument*
+
+  *Step 1.* We may assume that $F$ and $G$ have no common zero on the line $z=0$. The definition of $I_P$ does not depend on coordinates, since $\mathcal O_P$ is the ring of the fractions $\frac UV$ with forms $U,V$ of equal degree and $V(P)\ne0$, and $F(x,y,1)$ is $F$ divided by a power of a linear form that is not $0$ at $P$. There are only finitely many common zeros, by [[geo.plane-curves.local]] (e) for $z=1$, and for the line $z=0$ because $z$ does not divide both forms; if $z$ divides one of them, change coordinates first. As $k$ is infinite, some line contains none of them.
+
+  *Step 2.* For $d\ge m+n$ the space $R_d=S_d/(FS_{d-m}+GS_{d-n})$ has the dimension $mn$. The map $S_{d-m}\oplus S_{d-n}\to S_d$, $(A,B)\mapsto AF+BG$, has the kernel $\{(CG,-CF):C\in S_{d-m-n}\}$, since $F$ and $G$ have no common factor. So
+  $$\dim R_d=\tbinom{d+2}2-\tbinom{d-m+2}2-\tbinom{d-n+2}2+\tbinom{d-m-n+2}2=mn.$$
+
+  *Step 3.* If $zH=AF+BG$ with forms $H,A,B$, then $H$ is a combination of $F$ and $G$ with forms as coefficients. Write $A_0=A(x,y,0)$ and so on. Then $A_0F_0+B_0G_0=0$. The forms $F_0$ and $G_0$ in two variables are not $0$ and have no common factor, as they have no common zero. So $A_0=CG_0$ and $B_0=-CF_0$ with a form $C(x,y)$. The forms $A-CG$ and $B+CF$ are $0$ for $z=0$, so they are $zA'$ and $zB'$. We have $zH=(A-CG)F+(B+CF)G=z(A'F+B'G)$.
+
+  *Step 4.* The theorem holds. Let $f=F(x,y,1)$, $g=G(x,y,1)$ and $A=k[x,y]/(f,g)$. By (e) of [[geo.plane-curves.local]] $\dim A$ is the sum of all $I_P(F,G)$. For $d\ge m+n$ the map $R_d\to A$ with $H\mapsto H(x,y,1)$ is well defined. It is injective: if $H(x,y,1)=af+bg$, then multiplication by a power of $z$ gives $z^rH=A_1F+B_1G$ with forms, and by the third step $H\in FS_{d-m}+GS_{d-n}$. It is surjective for large $d$, because $A$ has a finite basis of classes of polynomials, and a polynomial of degree at most $d$ is $H(x,y,1)$ for some $H\in S_d$. So $\dim A=mn$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.plane-curves.bezout
+requires:
+- atom: geo.plane-curves.local
+  capability: apply
+  reason: Express the sum of the intersection numbers as a dimension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that $F$ and $G$ have no common zero on the line $z=0$.
+  title: Coordinates
+- id: s2
+  output: For $d\ge m+n$ the space $R_d=S_d/(FS_{d-m}+GS_{d-n})$ has the dimension $mn$.
+  title: Forms of high degree
+- id: s3
+  output: If $zH=AF+BG$ with forms $H,A,B$, then $H$ is a combination of $F$ and $G$ with forms as coefficients.
+  title: Multiplication by z
+  after:
+  - s1
+- id: s4
+  output: The theorem holds.
+  title: The comparison
+  after:
+  - s2
+  - s3

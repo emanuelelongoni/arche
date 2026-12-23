@@ -1,0 +1,27 @@
+id: geo.plane-curves.inflection
+kind: statement
+cluster: geo-plane-curves
+status: draft
+title: Nine inflection points
+gist: A smooth cubic has exactly nine points at which the tangent meets it three times, and the line through two
+  of them contains a third one.
+body: |-
+  Let $k$ be algebraically closed of characteristic $0$, and let $F$ be a form of degree three in $x,y,z$ whose partial derivatives have no common zero. A zero $P$ of $F$ is an *inflection point* if the tangent $\ell$ of $F$ at $P$ satisfies $I_P(F,\ell)=3$.
+
+  (a) There are exactly nine inflection points. They are the common zeros of $F$ and of the determinant $H$ of the matrix of the second partial derivatives of $F$.
+
+  (b) If one of them is taken as the zero $O$, they are the elements $P$ of the group of $F$ with $P+P+P=O$, and they form a group isomorphic to $\mathbb Z/3\times\mathbb Z/3$.
+
+  (c) The line through two different inflection points contains exactly one more. The nine points and twelve lines form an affine plane with three points on each line.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane-curves.group
+  capability: read
+  reason: Know the addition of points on a cubic.
+relations:
+- relation: contrasts-with
+  target: geo.plane.sylvester-gallai
+  reason: For real points a finite set that is not on a line has a line through exactly two of them.

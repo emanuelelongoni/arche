@@ -1,0 +1,56 @@
+id: x.geo.plane-curves.singular-points.solution
+kind: solution
+cluster: geo-plane-curves
+status: draft
+title: A curve of degree d−2 through many points
+gist: If there were too many singular points, a curve of lower degree through them and some further points would
+  meet the given curve too often.
+body: |-
+  *The answer*
+
+  Suppose that there are $s+1$ singular points with $s=\frac{(d-1)(d-2)}2$. Choose a curve of degree $d-2$ through these and through $d-3$ other points of the curve.
+
+  *The argument*
+
+  *Step 1.* The claim holds for $d=2$. If $P$ were singular, a line through $P$ and another zero of $F$ would meet $F$ at least $2+1=3$ times. So by [[geo.plane-curves.bezout]] it would be a factor of $F$.
+
+  *Step 2.* Let $d\ge3$. Through any $\frac{(d-2)(d+1)}2$ points there is a form $G\ne0$ of degree $d-2$. Such forms have $\binom d2=\frac{(d-2)(d+1)}2+1$ coefficients. Each point gives one linear equation.
+
+  *Step 3.* There are at most $s$ singular points. We have $(s+1)+(d-3)=\frac{(d-2)(d+1)}2$. So if there were $s+1$ singular points, there would be $G$ of degree $d-2$ that is $0$ at them and at $d-3$ further points of $F$; there are enough of these, as $F$ has infinitely many zeros. $F$ does not divide $G$, so the two forms have no common factor. By (d) of [[geo.plane-curves.local]] each singular point counts at least twice. So by Bézout's theorem
+  $$d(d-2)\ge2(s+1)+(d-3)=(d-1)(d-2)+2+d-3=(d-1)^2=d(d-2)+1,$$
+  a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  The bound is reached for each $d$, by curves that can be parametrised. The difference between $\frac{(d-1)(d-2)}2$ and the number of simple double points is the genus of the curve.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.geo.plane-curves.singular-points
+requires:
+- atom: geo.plane-curves.local
+  capability: apply
+  reason: Count each singular point at least twice.
+- atom: geo.plane-curves.bezout
+  capability: apply
+  reason: Compare with the product of the degrees.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The claim holds for $d=2$.
+  title: Conics
+- id: s2
+  output: Let $d\ge3$.
+  title: A curve through given points
+- id: s3
+  output: There are at most $s$ singular points.
+  title: Too many intersections
+  after:
+  - s2

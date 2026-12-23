@@ -1,0 +1,32 @@
+id: geo.plane-curves.local
+kind: statement
+cluster: geo-plane-curves
+status: draft
+title: Intersection numbers
+gist: How often two curves meet at a point is the dimension of a ring of germs, and a few rules are enough to compute
+  it.
+body: |-
+  Let $k$ be an algebraically closed field and $P\in k^2$. Let $\mathcal O_P$ be the ring of all fractions $\frac uv$ with $u,v\in k[x,y]$ and $v(P)\ne0$. For nonzero $f,g\in k[x,y]$ let
+  $$I_P(f,g)=\dim_k\mathcal O_P/(f,g)\in\{0,1,2,\ldots,\infty\},$$
+  the *intersection number* of $f$ and $g$ at $P$.
+
+  (a) $I_P(f,g)=0$ if and only if $f(P)\ne0$ or $g(P)\ne0$. It is finite if $f$ and $g$ have no common factor of positive degree that is $0$ at $P$.
+
+  (b) $I_P(f,g)=I_P(g,f)$ and $I_P(f,g+af)=I_P(f,g)$ for $a\in k[x,y]$.
+
+  (c) $I_P(f,gh)=I_P(f,g)+I_P(f,h)$.
+
+  (d) $I_P(f,g)=1$ if and only if $f(P)=g(P)=0$ and the gradients of $f$ and $g$ at $P$ are linearly independent. If all partial derivatives of $f$ and $f$ itself are $0$ at $P$, and $g(P)=0$, then $I_P(f,g)\ge2$.
+
+  (e) If $f$ and $g$ have no common factor of positive degree, then $k[x,y]/(f,g)$ has finite dimension, and the natural map to the product of the rings $\mathcal O_P/(f,g)$ over the common zeros $P$ is an isomorphism.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.roots.curves
+  capability: read
+  reason: Know that two curves without a common component have finitely many common points.
+- atom: ring.comm.fractions
+  capability: read
+  reason: Know rings of fractions.

@@ -1,0 +1,58 @@
+id: geo.plane-curves.local.proof
+kind: proof
+cluster: geo-plane-curves
+status: draft
+title: Divide by one factor at a time
+gist: The rules follow from an exact sequence, and a ring of finite dimension is the product of its parts at the
+  single points.
+body: |-
+  *The idea*
+
+  Near $P$ only the factors that are $0$ at $P$ matter, since all others are invertible in $\mathcal O_P$. The number $I_P$ counts the functions on the common part of the curves near $P$.
+
+  *The argument*
+
+  *Step 1.* If $f$ and $g$ have no common factor of positive degree, then $A=k[x,y]/(f,g)$ has finite dimension. As polynomials in $y$ over the field $k(x)$ they have no common factor, by Gauss's lemma. So $uf+vg=1$ with $u,v\in k(x)[y]$. Multiply by a common denominator. This gives a nonzero polynomial $r(x)$ in $(f,g)$. In the same way there is a nonzero $s(y)$ in $(f,g)$. So $A$ is spanned by finitely many monomials.
+
+  *Step 2.* Parts (a), (b) and (e) hold. By [[ring.comm.weak-nullstellensatz]] the maximal ideals of $A$ belong to the common zeros $P$. These are finitely many, and some power of the product of these ideals is $0$, because $A$ has finite dimension. By the Chinese remainder theorem $A$ is the product of the rings $A/\mathfrak m_P^N$ with a large $N$. In such a factor everything outside of $\mathfrak m_P$ is invertible, so it is $\mathcal O_P/(f,g)$. This proves (e). The ideal $(f,g)$ of $\mathcal O_P$ is the whole ring exactly if $f$ or $g$ is invertible in $\mathcal O_P$. For the second claim in (a) omit all factors that are not $0$ at $P$, and use (e). In (b) the ideals are equal.
+
+  *Step 3.* Part (c) holds. If $f$ has a common factor with $gh$ that is $0$ at $P$, both sides are infinite: for such a factor $q$ the ring $\mathcal O_P/(q)$ has infinite dimension. Otherwise consider
+  $$0\to\mathcal O_P/(f,h)\xrightarrow{\ \cdot g\ }\mathcal O_P/(f,gh)\to\mathcal O_P/(f,g)\to0.$$
+  It is clear that the second map is surjective and that its kernel is the image of the first. Let $gu=af+bgh$. Then $g(u-bh)=af$. In the ring $\mathcal O_P$, which has unique factorisation, $f$ and $g$ have no common prime factor, so $f$ divides $u-bh$. So $u\in(f,h)$, and the first map is injective. Add dimensions.
+
+  *Step 4.* Part (d) holds. Let $\mathfrak m$ be the maximal ideal of $\mathcal O_P$. If $f(P)=g(P)=0$, then $I_P(f,g)=1$ means $(f,g)=\mathfrak m$. The space $\mathfrak m/\mathfrak m^2$ has the dimension $2$, with the class of $f$ given by the gradient. By [[ring.comm.nakayama]] $f$ and $g$ generate $\mathfrak m$ exactly if their classes generate $\mathfrak m/\mathfrak m^2$. In the second claim the class of $f$ is $0$, so $f$ and $g$ do not generate $\mathfrak m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.plane-curves.local
+requires:
+- atom: ring.roots.resultant
+  capability: apply
+  reason: Find polynomials in one variable in the ideal.
+- atom: ring.comm.weak-nullstellensatz
+  capability: apply
+  reason: Know the maximal ideals of a polynomial ring.
+- atom: ring.comm.nakayama
+  capability: apply
+  reason: Compare the maximal ideal with two generators.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ and $g$ have no common factor of positive degree, then $A=k[x,y]/(f,g)$ has finite dimension.
+  title: Finite dimension
+- id: s2
+  output: Parts (a), (b) and (e) hold.
+  title: Points
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Products
+- id: s4
+  output: Part (d) holds.
+  title: Multiplicity one

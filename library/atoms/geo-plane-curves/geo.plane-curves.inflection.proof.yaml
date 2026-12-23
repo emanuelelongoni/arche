@@ -1,0 +1,58 @@
+id: geo.plane-curves.inflection.proof
+kind: proof
+cluster: geo-plane-curves
+status: draft
+title: The Hessian determinant
+gist: The determinant of the second derivatives is another cubic form, and it meets the curve exactly in the inflection
+  points and transversally.
+body: |-
+  *The idea*
+
+  At an inflection point the curve is so flat that a quadratic expression in the first and second derivatives vanishes.
+
+  *The argument*
+
+  *Step 1.* Let $f(x,y)=F(x,y,1)$ and $E=f_{xx}f_y^2-2f_{xy}f_xf_y+f_{yy}f_x^2$. Then $H(x,y,1)+4E$ is a multiple of $f$. Euler's formula gives $xF_{x}+yF_y+zF_z=3F$, and $xF_{xx}+yF_{xy}+zF_{xz}=2F_x$ and similar formulas for $y$ and $z$. In the matrix of second derivatives multiply the third row by $z$ and add $x$ times the first and $y$ times the second row. The third row becomes $(2F_x,2F_y,2F_z)$. Do the same with the columns; the last entry becomes $2(xF_x+yF_y+zF_z)=6F$. So
+  $$z^2H=\det\begin{pmatrix}F_{xx}&F_{xy}&2F_x\\F_{xy}&F_{yy}&2F_y\\2F_x&2F_y&6F\end{pmatrix}=6F(F_{xx}F_{yy}-F_{xy}^2)-4\bigl(F_{xx}F_y^2-2F_{xy}F_xF_y+F_{yy}F_x^2\bigr).$$
+
+  *Step 2.* A zero $P$ of $F$ is an inflection point if and only if $H(P)=0$, and then $I_P(F,H)=1$. A linear change of coordinates multiplies $H$ by a constant different from $0$. So let $P=(0,0)$ with the tangent $y=0$. Then $f=y\,u(x,y)+ax^2+cx^3$ with $u(0,0)\ne0$. As $F$ is irreducible, $f(x,0)=ax^2+cx^3\ne0$. So $I_P(f,y)$ is $2$ if $a\ne0$ and $3$ if $a=0$. We have $E(P)=2a\,u(0,0)^2$, which proves the first claim. Let $a=0$, so $c\ne0$. In the ring $\mathcal O_P/(f)$ we have $y=-cx^3u^{-1}$. So modulo $x^2$ in this ring $f_x=yu_x+3cx^2\equiv0$, $f_y=u+yu_y\equiv u$ and $f_{xx}=yu_{xx}+6cx\equiv6cx$, and $E\equiv6cu^2x$. So $E$ is $x$ times an invertible element, and $I_P(f,E)=I_P(f,x)=1$.
+
+  *Step 3.* Part (a) holds. $H$ has the degree three. If $F$ divided $H$, all points would be inflection points and $I_P(F,H)$ would be infinite. This contradicts the second step. So $F$ and $H$ have no common factor, because $F$ is irreducible. By [[geo.plane-curves.bezout]] the sum of the numbers $I_P(F,H)$ is $9$, and each is $1$.
+
+  *Step 4.* Parts (b) and (c) hold. Let $O$ be an inflection point. By (b) of [[geo.plane-curves.group]] $P+P+P=O$ means that the tangent at $P$ meets the curve three times in $P$. The elements with this property form a subgroup, which has nine elements by (a), and all elements except $O$ have the order $3$. So it is $\mathbb Z/3\times\mathbb Z/3$. For two different points $P,Q$ of it $R=-P-Q$ is in it too, and it is different from $P$ and $Q$, since $R=P$ would give $Q=-2P=P$. So the lines correspond to the triples with the sum $O$, which are the lines of the plane over the field with three elements. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.plane-curves.inflection
+requires:
+- atom: geo.plane-curves.bezout
+  capability: apply
+  reason: Count the common zeros of two cubic forms.
+- atom: geo.plane-curves.group
+  capability: apply
+  reason: Translate lines into sums.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f(x,y)=F(x,y,1)$ and $E=f_{xx}f_y^2-2f_{xy}f_xf_y+f_{yy}f_x^2$.
+  title: The Hessian on the curve
+- id: s2
+  output: A zero $P$ of $F$ is an inflection point if and only if $H(P)=0$, and then $I_P(F,H)=1$.
+  title: Local computation
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Nine points
+  after:
+  - s2
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: The group
+  after:
+  - s3

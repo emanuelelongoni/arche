@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $Z$ is closed, unbounded and has measure $0$. It is closed because the paths are continuous. The expected measure is $\int_0^\infty P(B_t=0)\,dt=0$. By [[prob.brownian.reflection]], applied after an integer time $k$ by [[prob.brownian.markov]], the path reaches $0$ again after $k$.
+  *Step 1.* $Z$ is closed, unbounded and has measure $0$. It is closed because the paths are continuous. For the same reason $(t,\omega)\mapsto B_t(\omega)$ is measurable, and by [[ana.measure.fubini]] the expected measure is $\int_0^\infty P(B_t=0)\,dt=0$. By [[prob.brownian.reflection]], applied after an integer time $k$ by [[prob.brownian.markov]], the path reaches $0$ again after $k$.
 
-  *Step 2.* No zero is isolated. For each rational $q\ge0$ let $\tau_q$ be the first zero that is at least $q$. By [[prob.brownian.markov]] $B_{\tau_q+t}$ is a Brownian motion, so by (c) there and continuity it has zeros in each interval $(0,\varepsilon)$. So almost surely no $\tau_q$ is isolated. Let $t\in Z$ be different from all $\tau_q$, so $t>0$. For rational $q<t$ we have $q\le\tau_q<t$. So $t$ is a limit of zeros. A nonempty closed set without isolated points is uncountable. $\blacksquare$
+  *Step 2.* No zero is isolated. For each rational $q\ge0$ let $\tau_q$ be the first zero that is at least $q$. By [[prob.brownian.markov]] $B_{\tau_q+t}$ is a Brownian motion, so by (c) there and continuity it has zeros in each interval $(0,\varepsilon)$. So almost surely no $\tau_q$ is isolated. Let $t\in Z$ be different from all $\tau_q$, so $t>0$. For rational $q<t$ we have $q\le\tau_q<t$. So $t$ is a limit of zeros. A nonempty closed set without isolated points is uncountable, by (b) of [[logic.games.perfect]]. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -27,6 +27,12 @@ requires:
 - atom: ana.measure.fubini
   capability: apply
   reason: Compute the expected length.
+- atom: prob.brownian.reflection
+  capability: apply
+  reason: Know that the path returns to zero.
+- atom: logic.games.perfect
+  capability: apply
+  reason: Know that a perfect set is uncountable.
 parts:
 - id: idea
   title: The idea
@@ -39,3 +45,12 @@ steps:
 - id: s2
   output: No zero is isolated.
   title: No isolated points
+lean:
+  path: lean/Arche/Lessons/Brownian/Zeros.lean
+  declaration: Arche.Lessons.Brownian.Zeros.zeros_of_brownian
+  scope: 'Almost surely Z is closed, unbounded, a Lebesgue null set in ℝ, has no isolated points and is not countable.
+    The steps are those of the prose: Fubini, the new start after an integer time (by the scaling statement (a)
+    for a fixed time in place of the Markov property) with the reflection principle, and the first zeros τ_q after
+    rational times with parts (a) and (c) of the Markov property. That a nonempty closed set without isolated points
+    is uncountable is taken from Mathlib; the null set of outcomes with paths that are not continuous is removed
+    first.'

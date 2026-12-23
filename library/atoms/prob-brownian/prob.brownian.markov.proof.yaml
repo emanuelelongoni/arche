@@ -8,7 +8,7 @@ gist: Replace the stopping time by slightly later times with countably many valu
 body: |-
   *The idea*
 
-  For a fixed time $s$ the motion $B_{s+t}-B_s$ is independent of $\mathcal F_s$, since the increments are independent.
+  For a fixed time $s$ the motion $B_{s+t}-B_s$ is independent of $\mathcal F_s$, since the increments are independent, and it is a Brownian motion by [[prob.brownian.scaling]].
 
   *The argument*
 
@@ -16,16 +16,26 @@ body: |-
   $$E\bigl(1_A\,g(W^{(k)}_{t_1},\ldots,W^{(k)}_{t_m})\bigr)=P(A)\,E\,g(B_{t_1},\ldots,B_{t_m}).$$
   For $s=j2^{-k}$ the event $A\cap\{\tau_k=s\}=A\cap\{\tau<s\}\setminus\{\tau<s-2^{-k}\}$ lies in $\mathcal F_s$. On it $W^{(k)}_t=B_{s+t}-B_s$. So its contribution is $P(A\cap\{\tau_k=s\})\,E\,g(B_{t_1},\ldots,B_{t_m})$. Sum over $j$.
 
-  *Step 2.* Part (a) holds. For $k\to\infty$ we have $\tau_k\to\tau$, and by continuity $W^{(k)}_t\to W_t$. So the equation holds for $W$ instead of $W^{(k)}$. For the whole space as $A$ it says that $W$ is a Brownian motion, and in general that it is independent of $A$.
+  *Step 2.* Part (a) holds. For $k\to\infty$ we have $\tau_k\to\tau$, and by continuity $W^{(k)}_t\to W_t$. By [[ana.measure.dominated]] the equation holds for $W$ instead of $W^{(k)}$. For the whole space as $A$ it says that $W$ is a Brownian motion, and in general that it is independent of $A$.
 
   *Step 3.* Part (b) holds. Let $A\in\bigcap_{t>0}\mathcal F_t$. For $\tau=0$ we have $A\in\mathcal F_\tau$. So by (a) $A$ is independent of all $B_t$, $t\ge0$. As $A$ belongs to the $\sigma$-algebra that these generate, it is independent of itself, and $P(A)=P(A)^2$.
 
-  *Step 4.* Part (c) holds. Let $A$ be the event that $B$ takes positive values in each interval $(0,\frac1m)$. It lies in all $\mathcal F_t$, $t>0$. The event that this happens in $(0,\frac1m)$ has at least the probability $P(B_{1/2m}>0)=\frac12$, and these events decrease to $A$. So $P(A)\ge\frac12$, and $P(A)=1$. For negative values use $-B$. $\blacksquare$
+  *Step 4.* Part (c) holds. Let $A$ be the event that $B$ takes positive values in each interval $(0,\frac1m)$. As the paths are continuous, rational times are enough, and so $A$ lies in all $\mathcal F_t$, $t>0$. The event that this happens in $(0,\frac1m)$ has at least the probability $P(B_{1/2m}>0)=\frac12$, and these events decrease to $A$. By [[ana.measure.continuity]] $P(A)\ge\frac12$, and $P(A)=1$. For negative values use $-B$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 proves: prob.brownian.markov
+requires:
+- atom: prob.brownian.scaling
+  capability: apply
+  reason: Start afresh after a fixed time.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Pass from the rounded times to the stopping time.
+- atom: ana.measure.continuity
+  capability: apply
+  reason: Compute the probability of a decreasing sequence of events.
 parts:
 - id: idea
   title: The idea
@@ -50,3 +60,12 @@ steps:
   title: Positive and negative values
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Brownian/Markov.lean
+  declaration: Arche.Lessons.Brownian.Markov.markov
+  scope: All of (a), (b), (c) for a Brownian motion in ℝⁿ (n independent coordinates, as processes) with all paths
+    continuous, with the σ-algebras F_t and F_τ (of measurable events) and the stopping times {τ < t} ∈ F_t of the
+    text. The steps are those of the prose, with the dyadic times τ_k, a sum over their values, the limit for bounded
+    continuous g, and independence of A from itself (Steps 1 to 3 in Restart.lean, stopping times in StoppingTimes.lean,
+    ℝⁿ in Vector.lean); that B_{s+t} - B_s is independent of F_s is derived from Gaussian vectors with covariance
+    0. Where τ = ∞, an event of probability 0, W is defined with 0 in place of τ.

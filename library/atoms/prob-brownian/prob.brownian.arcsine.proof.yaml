@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  Let $0<t<1$.
+  Let $0<t<1$. For $t=1$ both sides are $1$. The case $t=0$ follows for $t\to0$, since $P(L\le0)\le P(L\le t)$.
 
-  *Step 1.* $P(L\le t)=P\bigl(\sqrt{1-t}\,|Y|\le\sqrt t\,|X|\bigr)$ for independent standard normal $X,Y$. Let $W_s=B_{t+s}-B_t$. Up to events of probability $0$ we have $L\le t$ if and only if there is no zero in $[t,1]$. By symmetry of $W$, which is independent of $B_t$, this has the same probability as $\max_{s\le1-t}W_s<|B_t|$. By [[prob.brownian.reflection]] the maximum has the distribution of $|W_{1-t}|$. Here $B_t$ has the distribution of $\sqrt tX$ and $W_{1-t}$ the one of $\sqrt{1-t}\,Y$.
+  *Step 1.* $P(L\le t)=P\bigl(\sqrt{1-t}\,|Y|\le\sqrt t\,|X|\bigr)$ for independent standard normal $X,Y$. Let $W_s=B_{t+s}-B_t$. Up to events of probability $0$ we have $L\le t$ if and only if there is no zero in $[t,1]$. By symmetry of $W$, which is independent of $B_t$, this has the same probability as $\max_{s\le1-t}W_s<|B_t|$. Equality has the probability $0$. By [[prob.brownian.reflection]] the maximum has the distribution of $|W_{1-t}|$. Here $B_t$ has the distribution of $\sqrt tX$ and $W_{1-t}$ the one of $\sqrt{1-t}\,Y$.
 
   *Step 2.* The probability is $\frac2\pi\arcsin\sqrt t$. The density of $(X,Y)$ is invariant under rotations. So the angle $\theta\in[0,\frac\pi2]$ with $\tan\theta=\frac{|Y|}{|X|}$ is uniformly distributed. The event is $\tan\theta\le\sqrt{\frac t{1-t}}$, that is, $\sin\theta\le\sqrt t$. $\blacksquare$
 source:
@@ -43,3 +43,12 @@ steps:
   title: The angle
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Brownian/Arcsine.lean
+  declaration: Arche.Lessons.Brownian.Arcsine.arcsine
+  scope: For a real Brownian motion almost surely the largest zero L ≤ 1 exists, and P(L ≤ t) = (2/π) arcsin √t
+    for all 0 ≤ t ≤ 1. Step 1 is the prose, by the symmetry of W, its independence of B_t (from the fixed-time lemma
+    in Vector.lean) and the reflection principle, with < in place of ≤ for the two normal variables; Step 2 (Angle.lean)
+    computes the uniform angle in polar coordinates, where the density depends only on the radius. The cases t =
+    0 (as a limit) and t = 1 are proved separately, and the null set of outcomes with paths that are not continuous
+    is removed first.

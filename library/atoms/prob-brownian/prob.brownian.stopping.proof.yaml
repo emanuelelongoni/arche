@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* The claim holds for $\tau$. Let $\tau_k$ be the smallest multiple of $2^{-k}$ larger than $\tau$. Then $\tau_k\le T+1$ and $\{\tau_k=s\}\in\mathcal F_s$. So $E(X_{\tau_k})=E(X_0)$. As $X_{\tau_k}\to X_\tau$ and all these are bounded by the integrable maximum, the limit is $E(X_\tau)$.
 
-  *Step 3.* The examples satisfy the assumptions. For $s\le t$ and $A\in\mathcal F_s$ let $D=B_t-B_s$. It is independent of $A$ and $B_s$. So $E(D1_A)=0$ and $E(B_t^21_A)=E((B_s^2+2B_sD+D^2)1_A)=E(B_s^21_A)+(t-s)P(A)$. By [[prob.brownian.reflection]] $P(\max_{s\le t}|B_s|\ge a)\le2P(|B_t|\ge a)$. So the squares of the maxima are integrable. $\blacksquare$
+  *Step 3.* The examples satisfy the assumptions. For $s\le t$ and $A\in\mathcal F_s$ let $D=B_t-B_s$. It is independent of $\mathcal F_s$, and so of $1_A$ and of $B_s1_A$. So $E(D1_A)=0$ and $E(B_t^21_A)=E((B_s^2+2B_sD+D^2)1_A)=E(B_s^21_A)+(t-s)P(A)$. By [[prob.brownian.reflection]] $P(\max_{s\le t}|B_s|\ge a)\le2P(|B_t|\ge a)$. So the squares of the maxima are integrable. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -46,3 +46,11 @@ steps:
 - id: s3
   output: The examples satisfy the assumptions.
   title: The examples
+lean:
+  path: lean/Arche/Lessons/Brownian/Stopping.lean
+  declaration: Arche.Lessons.Brownian.Stopping.stopping
+  scope: 'The general claim, for a family (X_t) that is adapted to the F_t of any process B, with almost surely
+    continuous paths, and for the text''s stopping times τ ≤ T; and that B_t and B_t² - t satisfy all assumptions
+    for every T, including the integrable maximum. The steps are those of the prose: finitely many values, τ_k and
+    dominated convergence, and the reflection principle for the maximum of |B_s|. The measurability of X_τ up to
+    a null set and of the maxima is proved.'

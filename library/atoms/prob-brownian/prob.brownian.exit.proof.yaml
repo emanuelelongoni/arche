@@ -13,9 +13,9 @@ body: |-
 
   By [[prob.brownian.reflection]] $\tau<\infty$ almost surely.
 
-  *Step 1.* The first formula holds. For $\sigma=\min(\tau,T)$ we have $E(B_\sigma)=0$ and $|B_\sigma|\le\max(a,b)$. For $T\to\infty$ we get $E(B_\tau)=0$. With $x=P(B_\tau=b)$ this is $xb-(1-x)a=0$.
+  *Step 1.* The first formula holds. For $\sigma=\min(\tau,T)$ we have $E(B_\sigma)=0$ and $|B_\sigma|\le\max(a,b)$. For $T\to\infty$ we get $E(B_\tau)=0$ by [[ana.measure.dominated]]. With $x=P(B_\tau=b)$ this is $xb-(1-x)a=0$.
 
-  *Step 2.* The second formula holds. We have $E(\sigma)=E(B_\sigma^2)$. For $T\to\infty$ the left side increases to $E(\tau)$ and the right side tends to $E(B_\tau^2)=\frac a{a+b}b^2+\frac b{a+b}a^2=ab$. $\blacksquare$
+  *Step 2.* The second formula holds. We have $E(\sigma)=E(B_\sigma^2)$. For $T\to\infty$ the left side increases to $E(\tau)$ by [[ana.measure.monotone]], and the right side tends to $E(B_\tau^2)=\frac a{a+b}b^2+\frac b{a+b}a^2=ab$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -28,6 +28,12 @@ requires:
 - atom: prob.brownian.reflection
   capability: apply
   reason: Know that the interval is left.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Take the limit of the mean values of bounded variables.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Take the limit of the mean values of the times.
 parts:
 - id: idea
   title: The idea
@@ -42,3 +48,10 @@ steps:
   title: The time
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Brownian/Exit.lean
+  declaration: Arche.Lessons.Brownian.Exit.exit
+  scope: 'For a real Brownian motion and a, b > 0: the time τ is finite almost surely, P(B_τ = b) = a/(a+b) and
+    E(τ) = ab, by the two martingales stopped at min(τ,n) and n → ∞ (dominated convergence for B_σ and B_σ², monotone
+    convergence for σ), as in the prose. The null set of outcomes with paths that are not continuous is removed
+    first, and that τ is a stopping time and that the path is in [-a,b] up to τ are proved.'

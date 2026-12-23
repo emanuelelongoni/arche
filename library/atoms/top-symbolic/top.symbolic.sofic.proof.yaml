@@ -14,7 +14,7 @@ body: |-
 
   For the empty subshift all three conditions hold, with an empty graph. Let $X$ be nonempty. Then the empty word lies in $L(X)$.
 
-  *Step 1.* Condition (a) implies (b). By [[top.symbolic.edge-shifts]] we may assume that $\varphi:X_M\to X$ is a factor map from an edge shift. By [[top.symbolic.hedlund]] it is given by $\Phi$ on windows of length $2r+1$. Let $G$ be the graph whose edges are the paths $u\in L_{2r+1}(X_M)$ and whose vertices are, for $r\ge1$, the words of length $2r$ that occur at the beginning or at the end of these. The edge $u$ goes from its first $2r$ letters to its last $2r$ letters. For $r=0$ take the graph of $X_M$ itself. The walks in $G$ are the sequences $(x_{[k-r,k+r]})_k$ with $x\in X_M$, because being in $X_M$ is a condition on words of length $2$. With the labels $\ell(u)=\Phi(u)$ the walks give exactly the sequences $\varphi(x)$.
+  *Step 1.* Condition (a) implies (b). By [[top.symbolic.edge-shifts]] we may assume that $\varphi:X_M\to X$ is a factor map from an edge shift. By [[top.symbolic.hedlund]] it is given by $\Phi$ on windows of length $2r+1$. Let $G$ be the graph whose edges are the paths $u\in L_{2r+1}(X_M)$ and whose vertices are, for $r\ge1$, the words of length $2r$ that occur at the beginning or at the end of these. The edge $u$ goes from its first $2r$ letters to its last $2r$ letters. For $r=0$ take the graph of $X_M$ itself, without the edges that occur in no doubly infinite walk. The walks in $G$ are the sequences $(x_{[k-r,k+r]})_k$ with $x\in X_M$, because being in $X_M$ is a condition on words of length $2$. With the labels $\ell(u)=\Phi(u)$ the walks give exactly the sequences $\varphi(x)$.
 
   *Step 2.* Condition (b) implies (a). The map $(e_k)\mapsto(\ell(e_k))$ on the edge shift of the graph is continuous, commutes with the shift and has the image $X$.
 
@@ -59,3 +59,12 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Symbolic/Sofic.lean
+  declaration: Arche.Lessons.Symbolic.Sofic.sofic
+  scope: 'The equivalence of (a), (b) and (c) for every subshift over a finite alphabet, the empty one included.
+    The proof follows the four steps: the graph of overlapping windows of a block code on an edge shift, the labelling
+    as a factor map, the sets of vertices where labelled paths end, and the graph whose vertices are the sets of
+    futures. In Step 1 all words of length 2r are vertices, and for r = 0 edges that lie on no walk get an arbitrary
+    label. In Step 4 the choice of nested infinite sets is replaced by the compactness of the space of sequences
+    of edges.'

@@ -1,0 +1,65 @@
+id: grp.permutation-groups.derangements.proof
+kind: proof
+cluster: grp-permutation-groups
+status: draft
+title: A quadratic polynomial in the number of fixed points
+gist: The polynomial with zeros 1 and n is at most zero for every possible positive number of fixed points, and
+  its sum over the group is known.
+body: |-
+  *The idea*
+
+  Let $a(g)$ be the number of fixed points of $g$. We know the average of $a$ and of $a^2$. The number $(a-1)(a-n)$ is $n$ for $a=0$ and at most $0$ for $1\le a\le n$. So its average bounds $\delta$ from below.
+
+  *The argument*
+
+  *Step 1.* We have $\sum_{g\in G}a(g)=|G|$ and $\sum_{g\in G}a(g)^2=r|G|$. Both are cases of [[grp.actions.orbit-counting]]. The group has one orbit on $X$. It has $r$ orbits on $X\times X$, and $g$ fixes exactly $a(g)^2$ elements of $X\times X$.
+
+  *Step 2.* Parts (a) and (b) hold. By Step 1
+  $$\sum_{g\in G}(a(g)-1)(a(g)-n)=r|G|-(n+1)|G|+n|G|=(r-1)|G|.$$
+  The elements without fixed points contribute $n\delta$ to this sum. Every other element has $1\le a(g)\le n$ and contributes a number that is at most $0$, and it is $0$ exactly if $a(g)\in\{1,n\}$. So $(r-1)|G|\le n\delta$, with equality exactly if $a(g)\in\{0,1,n\}$ for all $g$. As $n\ge2$, we have $r\ge2$, and the second inequality in (a) follows.
+
+  *Step 3.* Part (c) holds. Let $x\in X$. By [[grp.actions.transitive-orbit-stabiliser]] $|G|=n|G_x|$, so (a) says that $\delta\ge(r-1)|G_x|$. The set $X\setminus\{x\}$ is a union of $r-1$ orbits of $G_x$, and each of them has at most $|G_x|$ elements. So $(r-1)|G_x|\ge n-1$, and $\delta\ge n-1$. Suppose that equality holds. Then each orbit of $G_x$ on $X\setminus\{x\}$ has $|G_x|$ elements. So no element of $G_x$ other than $1$ fixes a point besides $x$. This holds for every $x$. Conversely suppose that no element other than $1$ fixes two points. Then every element fixes $0$, $1$ or $n$ points, and $\delta=(r-1)|G_x|$ by (b). For $x\ne y$ only $1$ fixes $x$ and $y$, so all orbits of $G_x$ on $X\setminus\{x\}$ have $|G_x|$ elements. Hence $(r-1)|G_x|=n-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.permutation-groups.derangements
+requires:
+- atom: grp.actions.orbit-counting
+  capability: apply
+  reason: Compute the average number of fixed points on points and on pairs.
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: apply
+  reason: Compute the order of a stabiliser.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_{g\in G}a(g)=|G|$ and $\sum_{g\in G}a(g)^2=r|G|$.
+  title: Two averages
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: Parts (a) and (b)
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Part (c)
+  after:
+  - s2
+hypotheses:
+- hypothesis: G is transitive
+  used_in:
+  - s1
+- hypothesis: X has at least two points
+  used_in:
+  - s2
+  - s3
+techniques:
+- atom: tech.count-orbits-by-averaging
+  citation: The orbits on points and on pairs of points are counted.
+  span:
+  - s1

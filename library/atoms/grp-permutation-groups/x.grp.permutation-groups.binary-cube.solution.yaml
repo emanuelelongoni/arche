@@ -1,0 +1,51 @@
+id: x.grp.permutation-groups.binary-cube.solution
+kind: solution
+cluster: grp-permutation-groups
+status: draft
+title: Four points with the sum zero
+gist: Two different nonzero vectors over the field with two elements are independent, and affine maps preserve the
+  property of four points to have the sum zero.
+body: |-
+  *The answer*
+
+  (b) Only for $m=2$. (c) The translations form a regular normal subgroup, and the group shows that $k=3$ occurs for every $|X|=2^m\ge4$ and $k=4$ for $|X|=4$.
+
+  *The argument*
+
+  *Step 1.* The group $G$ is $3$-transitive. Let $(x,y,z)$ and $(x',y',z')$ be lists of different points. Then $y-x$ and $z-x$ are nonzero and different. Over $\mathbb F_2$ the only multiples of a vector $v$ are $0$ and $v$, so $y-x$ and $z-x$ are linearly independent. The same holds for $y'-x'$ and $z'-x'$. Both pairs can be completed to bases of $V$, so there is an invertible $M$ with $M(y-x)=y'-x'$ and $M(z-x)=z'-x'$. The map $v\mapsto M(v-x)+x'$ is in $G$ and carries the first list to the second.
+
+  *Step 2.* The group $G$ is $4$-transitive if and only if $m=2$. For $v_1,\ldots,v_4\in V$ and $g:v\mapsto Mv+b$ we have $gv_1+\cdots+gv_4=M(v_1+\cdots+v_4)$, because $4b=0$. So $g$ carries four points with the sum $0$ to four points with the sum $0$. Let $x,y,z$ be different points. Then $w=x+y+z$ is different from them, and the four points have the sum $0$. If $m\ge3$, there are at least $8$ points, so there is a point $w'\notin\{x,y,z,w\}$. The sum of $x,y,z,w'$ is not $0$. So no element of $G$ carries $(x,y,z,w)$ to $(x,y,z,w')$. If $m=2$, then $V$ has four points. By Step 1 the first three points of a list can be carried to any three points, and then the fourth point goes to the remaining one. So $G$ is $4$-transitive.
+
+  *Step 3.* The answer to (c) is as stated. The translations $v\mapsto v+b$ form a normal subgroup, which acts regularly. It is an elementary abelian $2$-group, as (a) and (b) of [[grp.permutation-groups.multiply]] demand. Part (c) of this theorem says that $4$-transitivity is possible only for four points. By Step 2 it occurs there. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.grp.permutation-groups.binary-cube
+requires:
+- atom: grp.permutation-groups.multiply
+  capability: apply
+  reason: Compare the result with the bound on the transitivity.
+- atom: grp.permutation-groups.multiply-transitive
+  capability: apply
+  reason: Use the definition for lists of three and four points.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The group $G$ is $3$-transitive.
+  title: Three points
+- id: s2
+  output: The group $G$ is $4$-transitive if and only if $m=2$.
+  title: Four points
+  after:
+  - s1
+- id: s3
+  output: The answer to (c) is as stated.
+  title: The normal subgroup
+  after:
+  - s1
+  - s2

@@ -1,0 +1,89 @@
+id: grp.permutation-groups.burnside-degree.proof
+kind: proof
+cluster: grp-permutation-groups
+status: draft
+title: Permutations as polynomials
+gist: A permutation that respects a set of differences commutes with an averaging operator on polynomials, and this
+  forces its degree to be one.
+body: |-
+  *The idea*
+
+  Number the points by $\mathbb F_p$ so that $G$ contains $x\mapsto x+1$. An orbital is then given by the set $U$ of the differences $y-x$. The operator $f(x)\mapsto\sum_{u\in U}f(x+u)$ on functions commutes with composition by elements of $G$. It also lowers degrees in a precise way. So composition with $\pi\in G$ cannot raise small degrees, and this is possible only if $\pi$ has degree $1$. This argument is due to P. Müller.
+
+  *The argument*
+
+  *Step 1.* We may assume that $X=\mathbb F_p$, that $G$ contains all translations, and that there is a set $U\subseteq\mathbb F_p\setminus\{0\}$ with $1\le|U|\le\frac{p-1}2$ such that $\{\pi(x+u):u\in U\}=\pi(x)+U$ for all $\pi\in G$ and $x\in\mathbb F_p$. The order of $G$ is divisible by $p$, since $G$ is transitive. By [[grp.actions.cauchy]] $G$ has an element $t$ of order $p$. A permutation of $p$ points of order $p$ is a cycle of length $p$. So we can number the points by $\mathbb F_p$ such that $t(x)=x+1$. As $G$ is not $2$-transitive, there are at least two nontrivial orbitals. Let $O$ be one of them. As $O$ is invariant under translations, $(x,y)\in O$ depends only on $y-x$. So $O=\{(x,y):y-x\in U\}$ for a set $U$ of nonzero elements, and $U$ is neither empty nor equal to $\mathbb F_p\setminus\{0\}$. For $\pi\in G$ and $u\in U$ we have $(\pi(x),\pi(x+u))\in O$, so $\pi(x+u)\in\pi(x)+U$. The map $u\mapsto\pi(x+u)$ is injective and $U$ is finite, so its image is all of $\pi(x)+U$. The union of the other nontrivial orbitals belongs in the same way to the set $\mathbb F_p\setminus(U\cup\{0\})$. One of the two sets has at most $\frac{p-1}2$ elements, and we take this one for $U$. In particular $p\ge3$.
+
+  *Step 2.* Let $s_j=\sum_{u\in U}u^j$. There is a least $m\ge1$ with $s_m\ne0$, and $m\le|U|$. Suppose that $s_1,\ldots,s_{|U|}$ are all $0$. Then $\sum_{u\in U}u\,h(u)=0$ for every polynomial $h$ over $\mathbb F_p$ of degree less than $|U|$. Take $u_0\in U$ and the polynomial $h$ of degree $|U|-1$ that is $1$ at $u_0$ and $0$ at the other elements of $U$. We get $u_0=0$, a contradiction.
+
+  *Step 3.* For $0\le k\le p$ let $P_k$ be the space of functions $\mathbb F_p\to\mathbb F_p$ that are given by polynomials of degree less than $k$. Let $f\mapsto f\circ\pi$ be the composition with some $\pi\in G$. It maps $P_m$ to itself. If $m=1$, it also maps $P_2$ to itself. By [[ring.poly.root-bound]] a polynomial of degree less than $p$ is determined by its function. For a function $f$ let $(Tf)(x)=\sum_{u\in U}f(x+u)$. By Step 1
+  $$T(f\circ\pi)(x)=\sum_{u\in U}f(\pi(x+u))=\sum_{u\in U}f(\pi(x)+u)=((Tf)\circ\pi)(x).$$
+  So $T$ commutes with the composition with $\pi$. Let $E=T-|U|$. For $0\le r<p$ the binomial theorem gives
+  $$E(x^r)=\sum_{j=1}^r\binom rjs_jx^{r-j}.$$
+  This is $0$ for $r<m$. For $r\ge m$ it is $\binom rms_mx^{r-m}$ plus terms of lower degree, and $\binom rms_m\ne0$ in $\mathbb F_p$ because $r<p$. So $E$ lowers the degree of a polynomial of degree $r$ with $m\le r<p$ by exactly $m$, and it kills all polynomials of degree less than $m$. The polynomials of degree less than $p$ give all functions, since there are $p^p$ of each. Hence $P_m$ is the kernel of $E$. If $m=1$, then $P_2$ is the kernel of $E^2$, since $2<p$. The composition with $\pi$ commutes with $E$ and so preserves these kernels.
+
+  *Step 4.* Every $\pi\in G$ has the form $\pi(x)=ax+b$ with $a\ne0$. If $m=1$, apply Step 3 to the function $x$ in $P_2$. We get $\pi\in P_2$. Let $m\ge2$. Then $x\in P_m$, so $\pi\in P_m$. Write $\pi$ as a polynomial of degree $d<m$. Suppose that $d\ge2$, and let $j$ be the least number with $jd\ge m$. Since $(m-1)d\ge2(m-1)\ge m$, we have $j\le m-1$. So $x^j\in P_m$, and by Step 3 the function $\pi^j$ is in $P_m$. But the polynomial $\pi(x)^j$ has degree $jd$, and
+  $$m\le jd<m+d\le2m-1\le2|U|-1<p.$$
+  Since a function has only one polynomial of degree less than $p$, this is a contradiction. So $d\le1$ in all cases. As $\pi$ is injective, it is not constant.
+
+  *Step 5.* The group $G$ is as claimed. Let $D$ be the set of all $a$ for which some map $x\mapsto ax+b$ is in $G$. It is a subgroup of $\mathbb F_p^\times$. As $G$ contains all translations, it contains $x\mapsto ax+b$ for all $a\in D$ and $b\in\mathbb F_p$. If $D$ were $\mathbb F_p^\times$, then $G$ would be $2$-transitive: the map $x\mapsto a(x-y)+y'$ with $a=\frac{z'-y'}{z-y}$ sends $y\mapsto y'$ and $z\mapsto z'$. So $D\ne\mathbb F_p^\times$, and $|G|=p|D|$. If $ax+b=x$ has two solutions, then $a=1$ and $b=0$. The map that sends $x\mapsto ax+b$ to $a$ is a homomorphism onto the cyclic group $D$, and its kernel is the group of translations. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.permutation-groups.burnside-degree
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Find an element of order p.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Conclude that a function on the field with p elements has only one polynomial of degree less than p.
+- atom: grp.permutation-groups.orbitals
+  capability: apply
+  reason: Turn an orbital into a set of differences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that $X=\mathbb F_p$, that $G$ contains all translations, and that there is a set $U\subseteq\mathbb
+    F_p\setminus\{0\}$ with $1\le|U|\le\frac{p-1}2$ such that $\{\pi(x+u):u\in U\}=\pi(x)+U$ for all $\pi\in G$
+    and $x\in\mathbb F_p$.
+  title: A set of differences
+- id: s2
+  output: Let $s_j=\sum_{u\in U}u^j$.
+  title: The first power sum that is not zero
+  after:
+  - s1
+- id: s3
+  output: For $0\le k\le p$ let $P_k$ be the space of functions $\mathbb F_p\to\mathbb F_p$ that are given by polynomials
+    of degree less than $k$.
+  title: The averaging operator
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Every $\pi\in G$ has the form $\pi(x)=ax+b$ with $a\ne0$.
+  title: The degree is one
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: The group $G$ is as claimed.
+  title: The group
+  after:
+  - s1
+  - s4
+hypotheses:
+- hypothesis: p is prime
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: G is not 2-transitive
+  used_in:
+  - s1

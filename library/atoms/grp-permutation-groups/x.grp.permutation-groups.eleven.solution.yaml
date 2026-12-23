@@ -1,0 +1,49 @@
+id: x.grp.permutation-groups.eleven.solution
+kind: solution
+cluster: grp-permutation-groups
+status: draft
+title: Affine maps fix at most one point
+gist: If the group is not 2-transitive, it consists of affine maps over the field with eleven elements.
+body: |-
+  *The answer*
+
+  (b) The orders $11$, $22$ and $55$.
+
+  *The argument*
+
+  *Step 1.* If $G$ is $2$-transitive, then $|G|$ is divisible by $11\cdot10=110$. This is the last remark in [[grp.permutation-groups.multiply-transitive]].
+
+  *Step 2.* Part (a) holds. By [[grp.permutation-groups.burnside-degree]] each element other than $1$ of a transitive group of degree $11$ that is not $2$-transitive fixes at most one point. So $G$ is $2$-transitive, and $110$ divides $|G|$. An element other than $1$ fixes two different points $x,y$. If $|G|$ were $110$, the action on pairs of different points would be regular, and only $1$ would fix $x$ and $y$. So $|G|\ge220$.
+
+  *Step 3.* The orders in (b) are $11$, $22$ and $55$. If $|G|<110$, then $G$ is not $2$-transitive by Step 1. So $|G|=11d$ with a divisor $d<10$ of $10$, and $d\in\{1,2,5\}$. Each case occurs: the group $\mathbb F_{11}^\times$ is cyclic of order $10$ and has a subgroup $D$ of order $d$. The maps $x\mapsto ax+b$ with $a\in D$ and $b\in\mathbb F_{11}$ form a transitive group of order $11d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.grp.permutation-groups.eleven
+requires:
+- atom: grp.permutation-groups.burnside-degree
+  capability: apply
+  reason: Separate the 2-transitive groups from the affine ones.
+- atom: grp.permutation-groups.multiply-transitive
+  capability: apply
+  reason: Get the divisibility of the order.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $G$ is $2$-transitive, then $|G|$ is divisible by $11\cdot10=110$.
+  title: The case of a 2-transitive group
+- id: s2
+  output: Part (a) holds.
+  title: Two fixed points
+  after:
+  - s1
+- id: s3
+  output: The orders in (b) are $11$, $22$ and $55$.
+  title: The small orders
+  after:
+  - s1

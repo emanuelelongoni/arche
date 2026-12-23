@@ -1,0 +1,27 @@
+id: grp.permutation-groups.derangements
+kind: statement
+cluster: grp-permutation-groups
+status: draft
+title: How many elements move every point?
+gist: In a transitive group of degree n at least the n-th part of the elements have no fixed point.
+body: |-
+  Let a finite group $G$ act transitively on a set $X$ with $n\ge2$ points. Let $r$ be the rank of the action, and let $\delta$ be the number of elements of $G$ that fix no point of $X$.
+
+  (a) (Cameron and Cohen) $\displaystyle\delta\ge\frac{(r-1)|G|}n\ge\frac{|G|}n$.
+
+  (b) We have $\delta=\frac{(r-1)|G|}n$ if and only if every element of $G$ fixes $0$, $1$ or $n$ points.
+
+  (c) $\delta\ge n-1$. Here equality holds if and only if no element of $G$ other than $1$ fixes two different points.
+
+  By [[grp.actions.derangement-exists]] we know that $\delta\ge1$. The theorem gives a proportion that depends only on the degree. For infinite groups and for sets with one point there may be no such element at all, as [[grp.actions.false-derangement-in-infinite-groups]] shows for infinite groups.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.orbitals
+  capability: read
+  reason: Know the rank of a transitive action.
+- atom: grp.actions.derangement-exists
+  capability: recognise
+  reason: Know that one such element exists.

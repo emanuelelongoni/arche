@@ -1,0 +1,55 @@
+id: grp.permutation-groups.bases.proof
+kind: proof
+cluster: grp-permutation-groups
+status: draft
+title: Values on a base, and an average
+gist: Elements are counted by their values on a base, and the translates of a base meet a support in at least one
+  point on average.
+body: |-
+  *The idea*
+
+  An element is determined by its values on a base. Every translate of a base is a base and must meet the support of each element.
+
+  *The argument*
+
+  *Step 1.* The upper bound in (a) holds. Let $x_1,\ldots,x_b$ be the elements of a base. The map $g\mapsto(gx_1,\ldots,gx_b)$ from $G$ to the lists of $b$ different points is injective. There are $n(n-1)\cdots(n-b+1)$ such lists.
+
+  *Step 2.* The lower bound in (a) holds. Let $G_i$ be the subgroup of the elements that fix $x_1,\ldots,x_i$. Then $G=G_0\ge G_1\ge\cdots\ge G_b=1$. If $G_i=G_{i-1}$ for some $i\ge1$, then every element that fixes the points $x_j$ with $j\ne i$ also fixes $x_i$ and is $1$. So the base would remain a base without $x_i$, and this contradicts the choice of $b$. Hence each index $|G_{i-1}:G_i|$ is at least $2$, and $|G|\ge2^b$.
+
+  *Step 3.* Part (b) holds. Let $g\in G$ with $g\ne1$, and let $S$ be its support. For each $h\in G$ the set $hB$ is a base, so it meets $S$. So the number $M$ of pairs $(h,x)$ with $h\in G$, $x\in B$ and $hx\in S$ is at least $|G|$. On the other hand, for fixed $x\in B$ and $s\in S$ there are exactly $\frac{|G|}n$ elements $h$ with $hx=s$, because $G$ is transitive. So $M=|B|\,|S|\,\frac{|G|}n$. We get $|B|\,|S|\ge n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.permutation-groups.bases
+requires:
+- atom: grp.actions.transitive-orbit-stabiliser
+  capability: apply
+  reason: Count the elements that carry one point to another.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The upper bound in (a) holds.
+  title: The upper bound
+- id: s2
+  output: The lower bound in (a) holds.
+  title: The lower bound
+- id: s3
+  output: Part (b) holds.
+  title: Moved points
+hypotheses:
+- hypothesis: G is transitive, in part (b)
+  used_in:
+  - s3
+- hypothesis: b is the smallest number of elements of a base
+  used_in:
+  - s2
+techniques:
+- atom: tech.count-two-ways
+  citation: Pairs of an element and a base point that it carries into the support are counted.
+  span:
+  - s3

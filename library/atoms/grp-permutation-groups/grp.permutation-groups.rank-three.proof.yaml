@@ -1,0 +1,71 @@
+id: grp.permutation-groups.rank-three.proof
+kind: proof
+cluster: grp-permutation-groups
+status: draft
+title: The group sees only two kinds of pairs
+gist: Numbers of common neighbours are constant on orbitals, and the two extreme values of the last one belong to
+  invariant partitions.
+body: |-
+  *The idea*
+
+  The number of common neighbours of $x$ and $y$ does not change if a group element is applied to both. So it depends only on the orbital of $(x,y)$, and there are only two orbitals of different points.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The map $O\mapsto O^*$ permutes the two nontrivial orbitals. If it fixes one of them, it fixes the other. If $|G|$ is even, then $G$ has an element $t$ of order $2$ by [[grp.actions.cauchy]]. It moves some point $x$, and it exchanges $x$ and $tx$. So the orbital of $(x,tx)$ is self-paired, and then both are. Conversely let $O$ be self-paired. Then some $g\in G$ exchanges two different points. The order of $g$ is even, and so is $|G|$.
+
+  *Step 2.* Part (b) holds. For $g\in G$ the neighbours of $gx$ are the images of the neighbours of $x$. As $G$ is transitive, all points have the same number $k$ of neighbours. The number of common neighbours of $x$ and $y$ is the same for all pairs in one orbital. The joined pairs form the orbital $O$, and the pairs of different points that are not joined form $O'$. Both are not empty, so $k>0$ and $k<v-1$.
+
+  *Step 3.* Part (c) holds. Let $\mu=0$. If $x,y$ are joined and $y,z$ are joined with $x\ne z$, then $y$ is a common neighbour of $x$ and $z$, so $x$ and $z$ are joined. Let $\mu=k$. If $x\ne y$ are not joined, then they have $k$ common neighbours, so they have the same neighbours. If $x$ and $y$ are joined, they do not have the same neighbours, because $y$ is a neighbour of $x$ and not of itself. So "equal or not joined" means "having the same neighbours", which is an equivalence relation.
+
+  *Step 4.* Part (d) holds. The relations in (c) are preserved by $G$. By Step 2 there are different points that are joined and different points that are not joined. So the partition into the classes has a part with at least two points and more than one part. Hence the action is not primitive if $\mu=0$ or $\mu=k$. Conversely suppose that the action is not primitive. By [[grp.permutation-groups.primitive]] the graph of $O$ or the graph of $O'$ is not connected.
+
+  If $\Gamma$ is not connected, take $x$ and $y$ in different components. They are different and not joined, and they have no common neighbour. So $\mu=0$.
+
+  If the graph $\Gamma'$ of $O'$ is not connected, apply the same argument to it. Two points $x$ and $y$ in different components of $\Gamma'$ are joined in $\Gamma$, and no point is joined to both of them in $\Gamma'$. By Step 2 for $O'$ this holds for all pairs in $O$. Now let $x,z$ be different points that are not joined in $\Gamma$, and let $w$ be a neighbour of $x$ in $\Gamma$. Then $w\ne z$. If $w$ and $z$ were not joined in $\Gamma$, then $z$ would be joined to both $x$ and $w$ in $\Gamma'$, although $(x,w)\in O$. So $w$ is a neighbour of $z$ in $\Gamma$. All $k$ neighbours of $x$ are common neighbours of $x$ and $z$, and $\mu=k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.permutation-groups.rank-three
+requires:
+- atom: grp.permutation-groups.primitive
+  capability: apply
+  reason: Find an orbital graph that is not connected.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Find an element of order 2.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Self-paired orbitals
+- id: s2
+  output: Part (b) holds.
+  title: The parameters
+- id: s3
+  output: Part (c) holds.
+  title: The extreme values
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Primitivity
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: G has rank 3
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: O is self-paired, in parts (b) to (d)
+  used_in:
+  - s2
+  - s3
+  - s4

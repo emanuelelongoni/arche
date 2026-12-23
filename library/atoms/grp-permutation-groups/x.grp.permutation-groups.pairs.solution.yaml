@@ -1,0 +1,47 @@
+id: x.grp.permutation-groups.pairs.solution
+kind: solution
+cluster: grp-permutation-groups
+status: draft
+title: Meeting or disjoint
+gist: Two different pairs either share one point or are disjoint, and only for four points the disjoint pairs give
+  a partition.
+body: |-
+  *The answer*
+
+  (b) $k=2(n-2)$, $\lambda=n-2$ and $\mu=4$. (c) The action is primitive for $n\ge5$. For $n=4$ the three partitions of $\{1,2,3,4\}$ into two pairs form an invariant partition of $X$ into three parts.
+
+  *The argument*
+
+  *Step 1.* The rank is $3$ and all orbitals are self-paired. The group is transitive on $X$. Let $(A,B)$ be an ordered pair of different elements of $X$. If $A$ and $B$ meet, then $A=\{a,b\}$ and $B=\{a,c\}$ with different $a,b,c$. A permutation carries $a,b,c$ to any other three different points, so all these $(A,B)$ form one orbital. If $A$ and $B$ are disjoint, then the four points can be carried to any other four different points, and these $(A,B)$ also form one orbital. Both kinds occur because $n\ge4$. Both conditions are symmetric in $A$ and $B$.
+
+  *Step 2.* The parameters are $k=2(n-2)$, $\lambda=n-2$ and $\mu=4$. The neighbours of $\{1,2\}$ are $\{1,j\}$ and $\{2,j\}$ with $j\ge3$. The common neighbours of $\{1,2\}$ and $\{1,3\}$ are $\{2,3\}$ and the $n-3$ sets $\{1,j\}$ with $j\ge4$. The common neighbours of $\{1,2\}$ and $\{3,4\}$ are the four sets with one element in each of them.
+
+  *Step 3.* The action is primitive exactly if $n\ge5$. The orbital of the pairs that meet is self-paired, so [[grp.permutation-groups.rank-three]] applies. By its part (d) the action is primitive exactly if $0<4<2(n-2)$, and this means $n\ge5$. For $n=4$ we have $\mu=k=4$. By part (c) being equal or disjoint is an equivalence relation. Its classes are $\{A,B\}$ with $A\cup B=\{1,2,3,4\}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.grp.permutation-groups.pairs
+requires:
+- atom: grp.permutation-groups.rank-three
+  capability: apply
+  reason: Decide primitivity from the parameters.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rank is $3$ and all orbitals are self-paired.
+  title: The orbitals
+- id: s2
+  output: The parameters are $k=2(n-2)$, $\lambda=n-2$ and $\mu=4$.
+  title: The parameters
+  after:
+  - s1
+- id: s3
+  output: The action is primitive exactly if $n\ge5$.
+  title: Primitivity
+  after:
+  - s2

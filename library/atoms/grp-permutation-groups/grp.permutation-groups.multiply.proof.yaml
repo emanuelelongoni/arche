@@ -1,0 +1,69 @@
+id: grp.permutation-groups.multiply.proof
+kind: proof
+cluster: grp-permutation-groups
+status: draft
+title: The points become elements of the normal subgroup
+gist: A point stabiliser permutes the nonidentity elements of the normal subgroup by automorphisms, and automorphisms
+  cannot separate an element from its inverse or two elements from their product.
+body: |-
+  *The idea*
+
+  Fix a point $x$. The elements of $N$ correspond to the points, and the stabiliser $G_x$ acts on $N$ by automorphisms. An automorphism that fixes $n$ also fixes $n^{-1}$, and one that fixes $n$ and $m$ also fixes $nm$. This limits the transitivity.
+
+  *The argument*
+
+  *Step 1.* The group $G_x$ acts on $N\setminus\{1\}$ by conjugation, and this action is $(k-1)$-transitive. The map $N\to X$, $n\mapsto nx$ is a bijection, because $N$ is regular. For $h\in G_x$ and $n\in N$ we have $hnh^{-1}\in N$ and $(hnh^{-1})x=h(nx)$. So the bijection carries conjugation by $h$ to the action of $h$ on $X$. It sends $1$ to $x$. By [[grp.permutation-groups.multiply-transitive]] $G_x$ is $(k-1)$-transitive on $X\setminus\{x\}$.
+
+  *Step 2.* Part (a) holds. By Step 1 any two elements of $N\setminus\{1\}$ are conjugate under $G_x$, so they have the same order. The group $N$ is finite and has $|X|\ge2$ elements. By [[grp.actions.cauchy]] it has an element of prime order $p$. So all elements of $N\setminus\{1\}$ have order $p$. By Cauchy's theorem again, $|N|$ has no other prime divisor, and $N$ is a $p$-group. Its centre contains an element $z\ne1$ by [[grp.pgroups.centre-nontrivial]]. Conjugation by $h\in G_x$ is an automorphism of $N$ and preserves the centre. By Step 1 all elements of $N\setminus\{1\}$ are in the centre. So $N$ is abelian, and $n^p=1$ for all $n\in N$.
+
+  *Step 3.* Part (b) holds. Let $k\ge3$ and suppose that $p\ne2$. Take $n\in N\setminus\{1\}$. Then $n^{-1}\ne n$. If there were an element $m\in N$ different from $1$, $n$ and $n^{-1}$, then by Step 1 some $h\in G_x$ would satisfy $hnh^{-1}=n$ and $hn^{-1}h^{-1}=m$. But $hn^{-1}h^{-1}=(hnh^{-1})^{-1}=n^{-1}$. So $N=\{1,n,n^{-1}\}$ and $|X|=|N|=3$.
+
+  *Step 4.* Part (c) holds. Let $k\ge4$. Then $|X|\ge4$, and $p=2$ by Step 3. Take different $n,m\in N\setminus\{1\}$. Then $nm$ is different from $1$, $n$ and $m$. If there were an element $l\in N$ different from $1,n,m,nm$, then some $h\in G_x$ would fix $n$ and $m$ and send $nm$ to $l$ under conjugation. But it sends $nm$ to $nm$. So $N=\{1,n,m,nm\}$ and $|X|=4$. As $k\le|X|$, we have $k=4$. A $4$-transitive action on four points induces all $4!=24$ permutations. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.permutation-groups.multiply
+requires:
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Find an element of prime order.
+- atom: grp.pgroups.centre-nontrivial
+  capability: apply
+  reason: Find a nontrivial element in the centre of a finite p-group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The group $G_x$ acts on $N\setminus\{1\}$ by conjugation, and this action is $(k-1)$-transitive.
+  title: Conjugation instead of motion
+- id: s2
+  output: Part (a) holds.
+  title: Two points
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Three points
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Four points
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: N is normal
+  used_in:
+  - s1
+- hypothesis: N acts regularly
+  used_in:
+  - s1
+- hypothesis: X is finite
+  used_in:
+  - s2

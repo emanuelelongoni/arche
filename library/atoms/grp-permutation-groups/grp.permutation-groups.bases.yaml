@@ -1,0 +1,22 @@
+id: grp.permutation-groups.bases
+kind: statement
+cluster: grp-permutation-groups
+status: draft
+title: What a base says about the order
+gist: A small base makes a group small, and in a transitive group it makes every element move many points.
+body: |-
+  Let $G$ be a group of permutations of a finite set $X$ with $n$ elements, and let $b=b(G)$ be its base size.
+
+  (a) $2^b\le|G|\le n(n-1)\cdots(n-b+1)$.
+
+  (b) Let $G$ be transitive on $X$, and let $B$ be a base. Then every element of $G$ other than $1$ moves at least $\dfrac n{|B|}$ points.
+
+  In (b) the set $B$ is empty only if $G=1$, and then nothing is claimed. For $\operatorname{Sym}(X)$ with $n\ge2$ the upper bound in (a) is $n!$, which is the order. In (b) the base has $n-1$ points, and a transposition moves $2\ge\frac n{n-1}$ points.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.permutation-groups.base
+  capability: read
+  reason: Know bases, the base size and supports.

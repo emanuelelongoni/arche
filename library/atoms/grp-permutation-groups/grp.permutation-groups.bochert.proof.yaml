@@ -1,0 +1,71 @@
+id: grp.permutation-groups.bochert.proof
+kind: proof
+cluster: grp-permutation-groups
+status: draft
+title: Two supports with one common point
+gist: If a smallest base had more than half of the points, two elements whose supports meet in one point would have
+  a 3-cycle as commutator.
+body: |-
+  *The idea*
+
+  A set with fewer points than a smallest base is not a base. We use this for the complement of the base and for the base without one point. This gives two elements that hardly interfere with each other.
+
+  *The argument*
+
+  *Step 1.* Let $g$ and $h$ be permutations of $X$ whose supports have exactly one common point $x$. Then $c=ghg^{-1}h^{-1}$ is the $3$-cycle $(x\,gx\,hx)$. The points $gx$ and $hx$ lie in the supports of $g$ and $h$ and are different from $x$. So $gx$ is fixed by $h$, and $hx$ is fixed by $g$, and $x,gx,hx$ are different. We follow the points.
+
+  - The point $h^{-1}x$ is in the support of $h$ and is not $x$, so $g$ fixes it. Hence $cx=ghh^{-1}x=gx$.
+  - $h$ fixes $gx$, so $c(gx)=ghg^{-1}(gx)=ghx=hx$.
+  - $c(hx)=ghg^{-1}x$. The point $g^{-1}x$ is in the support of $g$ and is not $x$, so $h$ fixes it. Hence $c(hx)=gg^{-1}x=x$.
+  - Let $y$ be in the support of $h$ with $y\ne x,hx$. Then $h^{-1}y$ is in the support of $h$ and is not $x$, so $g$ fixes it. Hence $cy=ghh^{-1}y=gy=y$.
+  - Let $y$ be in the support of $g$ with $y\ne x,gx$. Then $h$ fixes $y$. The point $g^{-1}y$ is in the support of $g$ and is not $x$, so $h$ fixes it. Hence $cy=gg^{-1}y=y$.
+  - A point outside both supports is fixed by $c$.
+
+  *Step 2.* We have $b(G)\le\frac n2$. Let $B$ be a base with $b(G)$ elements, and suppose that $|B|>\frac n2$. Then $X\setminus B$ has fewer elements than $B$, so it is not a base. There is $g\in G$ with $g\ne1$ that fixes every point outside $B$. So the support of $g$ is contained in $B$. Take $x$ in this support. The set $B\setminus\{x\}$ is not a base either. So there is $h\in G$ with $h\ne1$ that fixes every point of $B\setminus\{x\}$. As $B$ is a base, $h$ moves $x$. So the supports of $g$ and $h$ have exactly the point $x$ in common. By Step 1 $G$ contains a $3$-cycle, and by (b) of [[grp.permutation-groups.jordan]] it contains $\operatorname{Alt}(X)$. This is a contradiction.
+
+  *Step 3.* The bound for the index holds. The number $b=b(G)$ is at most $\lfloor\frac n2\rfloor$. By (a) of [[grp.permutation-groups.bases]]
+  $$|G|\le n(n-1)\cdots(n-b+1)=\frac{n!}{(n-b)!}\le\frac{n!}{\lceil\frac n2\rceil!},$$
+  since $n-b\ge\lceil\frac n2\rceil$. As $|\operatorname{Sym}(X)|=n!$, the index of $G$ is at least $\lceil\frac n2\rceil!$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.permutation-groups.bochert
+requires:
+- atom: grp.permutation-groups.jordan
+  capability: apply
+  reason: Conclude from a 3-cycle that the group contains the alternating group.
+- atom: grp.permutation-groups.bases
+  capability: apply
+  reason: Turn the bound for the base into a bound for the order.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $g$ and $h$ be permutations of $X$ whose supports have exactly one common point $x$.
+  title: A commutator
+- id: s2
+  output: We have $b(G)\le\frac n2$.
+  title: The size of a base
+  after:
+  - s1
+- id: s3
+  output: The bound for the index holds.
+  title: The index
+  after:
+  - s2
+hypotheses:
+- hypothesis: G is primitive
+  used_in:
+  - s2
+- hypothesis: G does not contain Alt(X)
+  used_in:
+  - s2
+techniques:
+- atom: tech.commutate-to-shrink-support
+  citation: The commutator of two elements with one common moved point moves only three points.
+  span:
+  - s1

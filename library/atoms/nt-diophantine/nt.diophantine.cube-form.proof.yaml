@@ -1,0 +1,49 @@
+id: nt.diophantine.cube-form.proof
+kind: proof
+cluster: nt-diophantine
+status: draft
+title: Choose the right cube root
+gist: Three cube roots differ by a third root of unity, and one of them has the form a + b times the root of minus
+  three.
+body: |-
+  *The idea*
+
+  Factor $p^2+3q^2=(p+q\sqrt{-3})(p-q\sqrt{-3})$ in $\mathbb Z[\omega]$. The only difficulty is that this ring is a little larger than $\mathbb Z[\sqrt{-3}]$.
+
+  *The argument*
+
+  Let $u=p+q\sqrt{-3}$ and $p^2+3q^2=s^3$. The number $s$ is odd.
+
+  *Step 1.* Only units divide both $u$ and $\bar u$. A common divisor divides $2p$ and $2q\sqrt{-3}$. Its norm divides $s^3$, which is odd, and $4p^2$ and $12q^2$. So it divides $p^2$ and $3q^2$, and since $p$ and $q$ are coprime, it divides $3$. If $3\mid s$, then $3\mid p$ and $27\mid p^2+3q^2$, so $9\mid3q^2$ and $3\mid q$, a contradiction. So the norm is $1$.
+
+  *Step 2.* There are integers $a,b$ with $u=(a+b\sqrt{-3})^3$. By [[nt.diophantine.factor]] $u=\varepsilon v^3$ with $v\in\mathbb Z[\omega]$. As $-1$ is a cube, we may take $\varepsilon\in\{1,\omega,\omega^2\}$. Modulo $2$ the ring has the four elements $0,1,\omega,\omega^2$. The norm of $v$ is odd, so $v\equiv\omega^j$ for some $j$. Replace $v$ by $\omega^{-j}v$, which has the same cube. So $v\equiv1$ modulo $2$. As $2\omega=-1+\sqrt{-3}$, this means that $v=a+b\sqrt{-3}$ with integers $a,b$. As $\sqrt{-3}=1+2\omega\equiv1$ modulo $2$, we have $u\equiv p+q\equiv1$, and $v^3\equiv1$. So $\varepsilon\equiv1$ modulo $2$ and $\varepsilon=1$.
+
+  *Step 3.* The formulas hold. Multiply out: $(a+b\sqrt{-3})^3=a^3-9ab^2+(3a^2b-3b^3)\sqrt{-3}$. A common divisor of $a$ and $b$ divides $p$ and $q$. If $a$ and $b$ were both odd, $p$ and $q$ would both be even. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.diophantine.cube-form
+requires:
+- atom: nt.diophantine.factor
+  capability: apply
+  reason: Write one factor as a unit times a cube.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Only units divide both $u$ and $\bar u$.
+  title: Coprime factors
+- id: s2
+  output: There are integers $a,b$ with $u=(a+b\sqrt{-3})^3$.
+  title: The unit
+  after:
+  - s1
+- id: s3
+  output: The formulas hold.
+  title: The formulas
+  after:
+  - s2

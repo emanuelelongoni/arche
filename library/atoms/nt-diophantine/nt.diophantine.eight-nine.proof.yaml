@@ -1,0 +1,38 @@
+id: nt.diophantine.eight-nine.proof
+kind: proof
+cluster: nt-diophantine
+status: draft
+title: Two consecutive numbers whose product is twice a cube
+gist: Factoring gives a cube and twice a cube that differ by one, and this is a sum of two cubes that is twice a
+  cube.
+body: |-
+  *The idea*
+
+  Write $x^3=(y-1)(y+1)$.
+
+  *The argument*
+
+  *Step 1.* If $y$ is even, then $y=0$ and $x=-1$. The factors $y-1$ and $y+1$ are odd and differ by $2$, so they are coprime. So both are cubes. Two cubes with the difference $2$ are $-1$ and $1$, since the differences of consecutive cubes are $1$ from $-1$ to $0$ and from $0$ to $1$, and at least $7$ elsewhere.
+
+  *Step 2.* If $y$ is odd, then $(x,y)$ is $(0,\pm1)$ or $(2,\pm3)$. We may replace $y$ by $-y$, so let $y=2k+1$ with $k\ge0$. Then $x$ is even, $x=2m$, and $k(k+1)=2m^3$. As $k$ and $k+1$ are coprime, one of them is a cube $c^3$ and the other one is $2d^3$. So $c^3+e^3=2d^3$ with $e=1$ or $e=-1$. By [[nt.diophantine.double-cube]] $c=e$ or $c=-e$. So $c^3=\pm1$, and as $k\ge0$, the number that is a cube is $1$. So $k=0$ or $k=1$, which gives $y=1$, $x=0$ and $y=3$, $x=2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.diophantine.eight-nine
+requires:
+- atom: nt.diophantine.double-cube
+  capability: apply
+  reason: Find all solutions of the last equation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $y$ is even, then $y=0$ and $x=-1$.
+  title: Even y
+- id: s2
+  output: If $y$ is odd, then $(x,y)$ is $(0,\pm1)$ or $(2,\pm3)$.
+  title: Odd y

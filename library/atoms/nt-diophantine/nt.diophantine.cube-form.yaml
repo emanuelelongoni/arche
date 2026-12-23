@@ -1,0 +1,19 @@
+id: nt.diophantine.cube-form
+kind: statement
+cluster: nt-diophantine
+status: draft
+title: When p² + 3q² is a cube
+gist: If p and q are coprime and one of them is even, the number p² + 3q² is a cube only for the reason one sees
+  by multiplying out.
+body: |-
+  Let $p,q$ be coprime integers of which exactly one is even, and let $p^2+3q^2$ be the cube of an integer. Then there are integers $a,b$ with
+  $$p=a(a-3b)(a+3b),\qquad q=3b(a-b)(a+b).$$
+  The numbers $a,b$ are coprime, and exactly one of them is even.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.diophantine.factor
+  capability: read
+  reason: Know how coprime factors of a cube look.

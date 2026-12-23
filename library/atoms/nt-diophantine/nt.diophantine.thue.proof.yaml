@@ -1,0 +1,48 @@
+id: nt.diophantine.thue.proof
+kind: proof
+cluster: nt-diophantine
+status: draft
+title: A solution is a very good approximation
+gist: If the form is small at a large point, the quotient is close to one zero and away from the others.
+body: |-
+  *The idea*
+
+  For large $y$ the equation says that $\prod\bigl(\frac xy-\theta_j\bigr)=\frac m{c_ny^n}$ is very small.
+
+  *The argument*
+
+  Let $\theta_1,\ldots,\theta_n$ be the zeros of $F(t,1)$ in $\mathbb C$. They are different, since $F(t,1)$ is irreducible, and $c_n\ne0$. Let $\delta$ be the smallest distance between two of them.
+
+  *Step 1.* If $F(x,y)=m$ and $y\ne0$, there is a zero $\theta$ with $\bigl|\frac xy-\theta\bigr|\le\frac K{|y|^n}$, where $K$ depends only on $F$ and $m$. Let $\theta$ be the zero next to $\frac xy$. For the other zeros $\bigl|\frac xy-\theta_j\bigr|\ge\frac\delta2$. So $\bigl|\frac xy-\theta\bigr|\le\frac{|m|}{|c_n||y|^n}\bigl(\frac2\delta\bigr)^{n-1}$.
+
+  *Step 2.* There are only finitely many solutions. If $\theta$ is not real, the left side in the first step is at least $|\operatorname{Im}\theta|>0$, so $|y|$ is bounded. If $\theta$ is real, the assumption gives $\frac C{|y|^\kappa}\le\frac K{|y|^n}$. As $\kappa<n$, $|y|$ is bounded. For each $y$ there are at most $n$ numbers $x$. $\blacksquare$
+
+  *Remarks*
+
+  Liouville's bound is the case $\kappa=n$, and it just fails to be enough. For the degree $2$ the theorem is false: $x^2-2y^2=1$ has infinitely many solutions.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.diophantine.thue
+requires:
+- atom: nt.approx.liouville
+  capability: read
+  reason: Compare the exponent with the degree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $F(x,y)=m$ and $y\ne0$, there is a zero $\theta$ with $\bigl|\frac xy-\theta\bigr|\le\frac K{|y|^n}$,
+    where $K$ depends only on $F$ and $m$.
+  title: One close zero
+- id: s2
+  output: There are only finitely many solutions.
+  title: Bounded solutions
+  after:
+  - s1

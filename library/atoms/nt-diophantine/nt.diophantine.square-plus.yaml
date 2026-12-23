@@ -1,0 +1,22 @@
+id: nt.diophantine.square-plus
+kind: statement
+cluster: nt-diophantine
+status: draft
+title: Cubes close to a square
+gist: The number after a square is a cube only for zero, and the number after next only for twenty-five.
+body: |-
+  (a) (Lebesgue) The only integers with $y^2+1=x^3$ are $x=1$, $y=0$.
+
+  (b) (Fermat) The only integers with $y^2+2=x^3$ are $x=3$, $y=\pm5$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.diophantine.factor
+  capability: read
+  reason: Know factorisation in quadratic rings.
+relations:
+- relation: contrasts-with
+  target: nt.diophantine.eight-nine
+  reason: There the square comes after the cube, and the proof needs a descent.

@@ -16,9 +16,9 @@ body: |-
 
   *Step 2.* Part (a) holds. Add constants $c_i$ for $i\in I$, and consider $T$ together with the sentences $c_i\ne c_j$ for $i\ne j$ and $\varphi(c_{i_1},\ldots,c_{i_n})\leftrightarrow\varphi(c_{j_1},\ldots,c_{j_n})$ for all formulas and increasing tuples. Finitely many of these sentences contain finitely many formulas and finitely many $c_i$. By the first step they are true in $M$, if these $c_i$ are given values in the subsequence in the right order. Use [[logic.models.compactness]].
 
-  *Step 3.* There are a language $L^*\supseteq L$ and a theory $T^*\supseteq T$ in it with an infinite model such that in each model of $T^*$ every subset that is closed under the functions of $L^*$ is an elementary substructure. For each formula $\varphi(x,y)$ of $L$ add a function symbol $f_\varphi$ and the sentence $\forall x\,(\exists y\,\varphi(x,y)\to\varphi(x,f_\varphi(x)))$. Repeat this for the new language, and so on, and take the union. The model $M$ can be given such functions step by step. In a closed subset every existential formula has a witness if it is true in the whole model. So the claim follows by induction on formulas.
+  *Step 3.* There are a language $L^*\supseteq L$ and a theory $T^*\supseteq T$ in it with an infinite model such that in each model of $T^*$ every subset that is closed under the functions of $L^*$ is an elementary substructure for the formulas of $L$. For each formula $\varphi(x,y)$ of $L$ add a function symbol $f_\varphi$ and the sentence $\forall x\,(\exists y\,\varphi(x,y)\to\varphi(x,f_\varphi(x)))$. The model $M$ can be given such functions. Let $\exists y\,\varphi(x,y)$ be a formula of $L$ that is true in the whole model for some elements $x$ of a closed subset. Then it has the witness $f_\varphi(x)$ in the subset. So the claim follows by induction on the formulas of $L$.
 
-  *Step 4.* Part (b) holds. Apply (a) to $T^*$. Let $N$ be the set of the values of all terms of $L^*$ at elements $a_i$. This is closed under the functions, so it is a model of $T^*$, and the family is indiscernible in $N$. For $\pi$ map the value of $t(a_{i_1},\ldots,a_{i_n})$ with $i_1<\cdots<i_n$ to that of $t(a_{\pi(i_1)},\ldots,a_{\pi(i_n)})$. Whether two terms have the same value, and whether a relation holds for values of terms, is a formula about increasing tuples. So the map is well defined, injective and preserves relations and functions. The inverse of $\pi$ gives the inverse map. $\blacksquare$
+  *Step 4.* Part (b) holds. Apply (a) to $T^*$. Let $N$ be the set of the values of all terms of $L^*$ at elements $a_i$. This is closed under the functions. So for the formulas of $L$ it is an elementary substructure, hence a model of $T$, and the family is indiscernible in $N$. For $\pi$ map the value of $t(a_{i_1},\ldots,a_{i_n})$ with $i_1<\cdots<i_n$ to that of $t(a_{\pi(i_1)},\ldots,a_{\pi(i_n)})$. Whether two terms have the same value, and whether a relation holds for values of terms, is a formula of $L^*$ about increasing tuples in the whole model, and there the family is indiscernible for all formulas of $L^*$. So the map is well defined, injective and preserves relations and functions. The inverse of $\pi$ gives the inverse map. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -48,7 +48,8 @@ steps:
   - s1
 - id: s3
   output: There are a language $L^*\supseteq L$ and a theory $T^*\supseteq T$ in it with an infinite model such
-    that in each model of $T^*$ every subset that is closed under the functions of $L^*$ is an elementary substructure.
+    that in each model of $T^*$ every subset that is closed under the functions of $L^*$ is an elementary substructure
+    for the formulas of $L$.
   title: Functions that choose witnesses
 - id: s4
   output: Part (b) holds.
@@ -56,3 +57,11 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/TypesOfModels/Indiscernibles.lean
+  declaration: Arche.Lessons.TypesOfModels.Indiscernibles.ehrenfeuchtMostowski
+  scope: Parts (a) and (b) for every language, every theory with an infinite model and every totally ordered set
+    I. Step 1 colours sets of n indices with lists of truth values and uses the certified infinite theorem of Ramsey;
+    step 2 is compactness with new constants for I (the certified lemma Realising.compact). In step 3 the closed
+    subsets are elementary substructures for the formulas of L by the test of Tarski and Vaught, which stands for
+    the induction on formulas. Step 4 is the map on the values of terms, with the inverse from the inverse of π.

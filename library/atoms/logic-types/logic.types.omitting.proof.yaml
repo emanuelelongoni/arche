@@ -58,3 +58,13 @@ steps:
   title: The model
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/TypesOfModels/Omitting.lean
+  declaration: Arche.Lessons.TypesOfModels.Omitting.certificate
+  scope: Part (a) for every model of any size, and part (b) for a finite or countable family of sets of formulas,
+    none of them isolated (that they are types is not needed); no omitting types theorem of a library is used. A
+    sentence with constants c_0, c_1, ... is written as a formula in variables indexed by the natural numbers, and
+    a model with values of the constants as an assignment. Step 2 is the lemma `oneMore`, whose formula says that
+    some values of the constants satisfy the sentence and have x as the values of d; `sequence` is step 3 with its
+    three kinds of requirements, met one after the other; the model is the set of the values of the constants, found
+    elementary by the witnesses and Mathlib's Tarski-Vaught test, which stands for the induction on formulas.

@@ -8,7 +8,7 @@ gist: A type that is not isolated would be present in one model and absent in an
 body: |-
   *The idea*
 
-  In $S_n(T)$ a type $p$ is isolated exactly if $\{p\}$ is open: $\{p\}=[\varphi]$.
+  In $S_n(T)$ a type $p$ is isolated exactly if $\{p\}$ is open. Let $\varphi$ isolate $p$. Then $\neg\varphi\notin p$, because $\varphi$ is consistent with $T$ and implies all of $p$. So $\varphi\in p$. Each type in $[\varphi]$ contains all formulas that $\varphi$ implies, so it contains $p$ and is equal to $p$. This gives $\{p\}=[\varphi]$. Conversely, if $\{p\}$ is open, it is $[\varphi]$ for some $\varphi$, and this $\varphi$ isolates $p$.
 
   *The argument*
 
@@ -54,3 +54,13 @@ steps:
 - id: s4
   output: (d) implies (c).
   title: From (d) to (c)
+lean:
+  path: lean/Arche/Lessons/TypesOfModels/RyllNardzewski.lean
+  declaration: Arche.Lessons.TypesOfModels.RyllNardzewski.certificate
+  scope: 'The equivalence of (a), (b), (c), (d) for a complete theory with an infinite model in a countable language.
+    The implications are those of the prose: (a) to (b) by the certified omitting types theorem and Loewenheim-Skolem,
+    (b) to (c) by compactness of the certified space S_n(T) and the equality {p} = [phi] for isolated types, (c)
+    to (a) and (d) by isolating the types over a tuple, so that every model is omega-saturated, and the certified
+    uniqueness, (d) to (c) by finitely many separating formulas and sentences transferred by completeness. Models
+    are taken in one universe, which contains a copy of each countable model; no library theorem on categoricity
+    is used.'

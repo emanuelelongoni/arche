@@ -45,3 +45,15 @@ steps:
 - id: s3
   output: Part (b) holds.
   title: Existence
+lean:
+  path: lean/Arche/Lessons/TypesOfModels/Saturated.lean
+  declaration: Arche.Lessons.TypesOfModels.Saturated.certificate
+  scope: (a) For countable (or finite) nonempty omega-saturated structures and tuples of the same type there is
+    an isomorphism matching the tuples, and elementarily equivalent ones are isomorphic. (b) A complete theory in
+    a countable language with an infinite model has a countable omega-saturated model if and only if S_n(T) is countable
+    for all n >= 1. The one-element extension is the lemma `oneMore`; finite good correspondences are then extended
+    alternately along enumerations. For (b) the types are realised one coordinate at a time; conversely a countable
+    elementary extension solving all finitely solvable sets over finite tuples is built with part (c) on types and
+    Loewenheim-Skolem, choosing one element for each tuple and each type in S_(m+1)(T), and the union of the chain
+    is proved elementary by induction on formulas (in Shared.lean). No saturation or back-and-forth theorem of a
+    library is used.

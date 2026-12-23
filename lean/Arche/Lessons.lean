@@ -645,3 +645,8 @@ import Arche.Lessons.Reciprocity.LocalGlobal
 import Arche.Lessons.Reciprocity.SmallPrimes
 import Arche.Lessons.Reciprocity.TwoHalves
 import Arche.Lessons.Reciprocity.TwoProblems
+import Arche.Lessons.Forms.Alternating
+import Arche.Lessons.Forms.Basics
+import Arche.Lessons.Forms.Definite
+import Arche.Lessons.Forms.Diagonal
+import Arche.Lessons.Forms.Inertia

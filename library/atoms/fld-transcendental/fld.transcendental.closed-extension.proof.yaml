@@ -59,3 +59,12 @@ steps:
   title: It is surjective
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Transcendental/ClosedExtension.lean
+  declaration: Arche.Lessons.Transcendental.ClosedExtension.closed_extension
+  scope: 'Full statement for an isomorphism σ : K → K'' and a bijection β of transcendence bases; the case of empty
+    bases (two algebraic closures of K are isomorphic over K) is algebraic_closures. Follows the four steps: the
+    homomorphism on K(B) through the field of rational functions, Zorn''s lemma on the pairs (E, φ), the extension
+    to E(y) by a root of the transported minimal polynomial, and surjectivity because the image is algebraically
+    closed. Differences: the pairs are Mathlib''s order IntermediateField.Lifts, whose upper bound for a chain is
+    used, and step 1 gives the homomorphism K(B) → M without stating that its image is K''(C).'

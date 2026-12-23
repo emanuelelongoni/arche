@@ -18,7 +18,7 @@ body: |-
   $$D'(f(x))=f^D(x)+f'(x)\,D'(x)\quad\text{for all }f\in M[T],$$
   and $D'$ is determined by $D'(x)$. By the product rule $D'(x^i)=ix^{i-1}D'(x)$. This gives the formula. An element of $M(x)$ is a quotient $\frac ab$ with $a,b\in M[x]$ and $b\ne0$. From $a=b\cdot\frac ab$ we get $D'(\frac ab)=\frac{b\,D'(a)-a\,D'(b)}{b^2}$.
 
-  *Step 2.* Let $u\in L$. A derivation $D'$ on $M(x)$ with $D'(x)=u$ that extends $D$ exists if $g^D(x)+g'(x)u=0$ for all $g\in M[T]$ with $g(x)=0$. Define $D'(f(x))=f^D(x)+f'(x)u$ on $M[x]$. By the condition this does not depend on $f$, only on $f(x)$. As $(fg)^D=f\,g^D+g\,f^D$ and $(fg)'=fg'+gf'$, it is a derivation $M[x]\to L$, and it extends $D$. Now let $D'(\frac ab)=\frac{D'(a)}b-\frac ab\cdot\frac{D'(b)}b$. This does not depend on the way to write the fraction: if $\frac ab=\frac cd$, then $ad=bc$, so $a\,D'(d)+d\,D'(a)=b\,D'(c)+c\,D'(b)$. Divide by $bd$ and use $\frac ab=\frac cd$. We get $\frac{D'(a)}b+\frac cd\cdot\frac{D'(d)}d=\frac{D'(c)}d+\frac ab\cdot\frac{D'(b)}b$, which is the claim. For the sum and the product of two fractions, write them with the same denominator $b$. The sum is clear. For the product
+  *Step 2.* For $u\in L$, a derivation $D'$ on $M(x)$ with $D'(x)=u$ that extends $D$ exists if $g^D(x)+g'(x)u=0$ for all $g\in M[T]$ with $g(x)=0$. Define $D'(f(x))=f^D(x)+f'(x)u$ on $M[x]$. By the condition this does not depend on $f$, only on $f(x)$. As $(fg)^D=f\,g^D+g\,f^D$ and $(fg)'=fg'+gf'$, it is a derivation $M[x]\to L$, and it extends $D$. Now let $D'(\frac ab)=\frac{D'(a)}b-\frac ab\cdot\frac{D'(b)}b$. This does not depend on the way to write the fraction: if $\frac ab=\frac cd$, then $ad=bc$, so $a\,D'(d)+d\,D'(a)=b\,D'(c)+c\,D'(b)$. Divide by $bd$ and use $\frac ab=\frac cd$. We get $\frac{D'(a)}b+\frac cd\cdot\frac{D'(d)}d=\frac{D'(c)}d+\frac ab\cdot\frac{D'(b)}b$, which is the claim. For the sum and the product of two fractions, write them with the same denominator $b$. The sum is clear. For the product
   $$\frac{D'(ac)}{b^2}-\frac{ac}{b^2}\cdot\frac{2b\,D'(b)}{b^2}=\frac ab\Bigl(\frac{D'(c)}b-\frac cb\cdot\frac{D'(b)}b\Bigr)+\frac cb\Bigl(\frac{D'(a)}b-\frac ab\cdot\frac{D'(b)}b\Bigr).$$
 
   *Step 3.* Parts (a), (b) and (c) hold. The uniqueness in (a) and (c) is the first step. If $x$ is transcendental, only $g=0$ has $g(x)=0$. So every $u$ is allowed. Let $x$ be algebraic with the minimal polynomial $f$. Every $g$ with $g(x)=0$ is $g=hf$ with $h\in M[T]$, and as $f(x)=0$,
@@ -47,7 +47,8 @@ steps:
     }f\in M[T]$.
   title: The formula
 - id: s2
-  output: Let $u\in L$.
+  output: For $u\in L$, a derivation $D'$ on $M(x)$ with $D'(x)=u$ that extends $D$ exists if $g^D(x)+g'(x)u=0$
+    for all $g\in M[T]$ with $g(x)=0$.
   title: The condition
   after:
   - s1
@@ -56,3 +57,11 @@ steps:
   title: The three cases
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Transcendental/DerivationExtension.lean
+  declaration: Arche.Lessons.Transcendental.DerivationExtension.derivation_extension
+  scope: 'Parts (a), (b), (c) with existence and uniqueness, for a field M with an embedding in L (a subfield is
+    the special case) and derivations as additive maps with the product rule. Follows the three steps: the formula
+    for D''(f(x)), the construction on fractions from the condition on relations, and the minimal polynomial with
+    f''(x) ≠ 0 or f'' = 0. Difference: for sums and products of fractions the common denominator is the product
+    of the two denominators. The example ℚ(√2) is not formalised.'

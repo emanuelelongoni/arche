@@ -46,3 +46,11 @@ steps:
   title: Irreducible
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Transcendental/FunctionDegree.lean
+  declaration: Arche.Lessons.Transcendental.FunctionDegree.function_degree
+  scope: 'Full statement for every field K and every fraction p/q that is not constant and has no common divisor
+    of positive degree: r is transcendental, and [K(x):K(r)] = max(deg p, deg q) (finite). Follows both steps: the
+    leading coefficient p_n - r q_n, the irreducibility in K[r,T] from the degree one in r, primitivity, and Gauss''s
+    lemma for K[r]. Difference: Gauss''s lemma is used in Mathlib''s form for a primitive polynomial over a normalised
+    GCD domain instead of rescaling a factorisation. Of the examples only [K(x):K(x^3)] = 3 is formalised.'

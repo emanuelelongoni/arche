@@ -61,3 +61,12 @@ steps:
   title: Compare the fields
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Transcendental/Luroth.lean
+  declaration: Arche.Lessons.Transcendental.Luroth.luroth
+  scope: 'Full statement: every field L with K ⊊ L ⊆ K(x) is K(r) for some r not in K; such an r is transcendental.
+    Follows the four steps (a nonconstant coefficient of the minimal polynomial, F divides G, the degrees in x,
+    the constant quotient, comparison of degrees) and does not use Mathlib''s Lüroth theorem. Differences: F is
+    obtained as the primitive part after clearing denominators, which gives the least common denominator as leading
+    coefficient; the calculation modulo h is done with a nonzero 2 by 2 determinant of coefficients of p and q.
+    The examples and the remark on curves are not formalised.'

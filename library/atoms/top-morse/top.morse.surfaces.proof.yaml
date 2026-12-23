@@ -17,7 +17,7 @@ body: |-
 
   *Step 3.* The matching is acyclic. In a closed path the dimensions alternate between two consecutive numbers. A path $\tau_1\to e_1\to\tau_2\to\cdots$ of triangles and edges with pairs $e_i,\tau_{i+1}$: here $\tau_{i+1}$ is the triangle for which $e_i$ leads towards the root, and $e_i$ is also an edge of $\tau_i$. So the distance from the root increases at each step. A path of vertices and edges goes one step towards the root in the second tree each time. So neither is closed.
 
-  *Step 4.* The matching is best possible. Over the field with two elements the sum of all triangles is a cycle, so $b_2\ge1$. As $K$ is connected, $b_0=1$. By [[top.morse.inequalities]] each acyclic matching has $c_0\ge1$, $c_2\ge1$ and $c_1=c_0+c_2-\chi(K)\ge2-\chi(K)$. $\blacksquare$
+  *Step 4.* The matching is best possible. Over the field with two elements the sum of all triangles is a cycle, so $b_2\ge1$. As $K$ is connected, $b_0=1$ by [[top.simplicial.components]]. By [[top.morse.inequalities]] each acyclic matching has $c_0\ge1$, $c_2\ge1$ and $c_1=c_0+c_2-\chi(K)\ge2-\chi(K)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -30,6 +30,9 @@ requires:
 - atom: top.simplicial.collapse
   capability: apply
   reason: Know that a collapse keeps a complex connected.
+- atom: top.simplicial.components
+  capability: apply
+  reason: Know that $b_0=1$ for a connected complex.
 parts:
 - id: idea
   title: The idea
@@ -55,3 +58,15 @@ steps:
   title: No better matching
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Morse/SurfaceMatching.lean
+  declaration: Arche.Lessons.Morse.SurfaceMatching.surfaces
+  scope: 'The whole statement for every finite complex with exactly its hypotheses (connected, of dimension 2, each
+    vertex on an edge, each edge in exactly two triangles, triangles connected through common edges): there is an
+    acyclic matching with c_0 = 1, c_2 = 1 and c_1 = 2 - χ(K), and every acyclic matching has at least as many critical
+    simplices in each dimension. χ(K) is the alternating number of simplices. The steps follow the prose: a tree
+    of triangles, the pairs removed in the order of their distance from the root as collapses, so that the remaining
+    graph is connected, a tree of vertices, the count of the remaining edges, the distances along a path, and the
+    cycle of all triangles over the field with two elements. The trees are trees of shortest ways. SurfaceTrees.lean
+    and SurfaceBounds.lean contain the parts. That a collapse keeps a complex connected is read off from H_0, by
+    top.simplicial.collapse and top.simplicial.components.'

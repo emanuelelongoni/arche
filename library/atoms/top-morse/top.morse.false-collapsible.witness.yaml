@@ -12,13 +12,13 @@ body: |-
 
   *The space $|K|$ is contractible.* Cut $K$ along the edges $12$, $23$, $13$. The $17$ triangles then form a disc whose border passes the vertices $1,2,3,1,2,3,1,3,2$ and returns to $1$. So $|K|$ arises from the circle $C$ with the vertices $1,2,3$ by attaching a disc along the loop $c\cdot c\cdot c^{-1}$, where $c$ runs through $1,2,3,1$ once. This loop is homotopic to $c$.
 
-  If two maps $f,g:S^1\to C$ are homotopic by $H_t$ with $H_0=g$, $H_1=f$, the spaces that arise by attaching a disc $D$ along $f$ and along $g$ are homotopy equivalent. Map the first one to the second one by the identity on $C$, and on $D$ by $rx\mapsto2rx$ for $r\le\frac12$ and $rx\mapsto H_{2r-1}(x)$ for $r\ge\frac12$, where $|x|=1$. Define a map back in the same way with the reversed homotopy. The composition maps $D$ to the smaller disc, followed by the homotopy and the reversed homotopy. Cancelling the homotopies gives a deformation to the identity, and similarly for the other composition.
+  If two maps $f,g:S^1\to C$ are homotopic by $H_t$ with $H_0=g$, $H_1=f$, the spaces that arise by attaching a disc $D$ along $f$ and along $g$ are homotopy equivalent. Map the first one to the second one by the identity on $C$, and on $D$ by $rx\mapsto2rx$ for $r\le\frac12$ and $rx\mapsto H_{2r-1}(x)$ for $r\ge\frac12$, where $|x|=1$. Define a map back in the same way with the reversed homotopy. The composition maps the disc of radius $\frac14$ onto $D$ by $rx\mapsto4rx$, and outside of it runs first through the reversed homotopy and then through the homotopy. Cancelling the homotopies gives a deformation to the identity, and similarly for the other composition.
 
   If the disc is attached along $c$, the space is a disc. So $|K|$ is homotopy equivalent to a disc.
 
   *What is true*
 
-  A complex that collapses to a vertex is contractible. For complexes of dimension $1$ the claim is true, since these are trees. The dunce hat has a matching with $3$ critical simplices, and by the theorem on critical simplices not with one.
+  A complex that collapses to a vertex is contractible. For complexes of dimension $1$ the claim is true. If an edge lies on a closed path, the map of $|K|$ to the circle that runs once around along this edge and is constant elsewhere has no continuous lift to the line. So $|K|$ is not contractible. So a contractible $K$ is a tree, and a tree collapses to a vertex. The dunce hat has a matching with $3$ critical simplices, but none with one: by [[top.morse.inequalities]] this would be a vertex, and by [[top.morse.building]] $K$ would collapse to it.
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -28,6 +28,24 @@ requires:
 - atom: top.morse.false-collapsible
   capability: read
   reason: Test the claim on a complex with 17 triangles.
+- atom: top.morse.inequalities
+  capability: apply
+  reason: Know that there is a critical vertex.
+- atom: top.morse.building
+  capability: apply
+  reason: Collapse to the critical simplices.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Morse/DunceHatWitness.lean
+  declaration: Arche.Lessons.Morse.DunceHatWitness.witness
+  scope: 'For the complex K with the 17 triangles of the text (the vertices are numbered 0 to 7): it has 24 edges,
+    of which 12, 13, 23 (in the numbering of the text) lie in three triangles and all others in two; no simplex
+    lies in exactly one other simplex; K collapses to no smaller complex and not to a vertex; and the space of K,
+    as a subset of ℝ^8, is contractible. The proof follows the text: the 17 triangles are drawn as a disc in a square,
+    so the space of K is the circle with a disc attached along c·c·c⁻¹, this map is homotopic to a homeomorphism
+    c, a disc attached along homotopic maps gives homotopy equivalent spaces by the maps of the text, and along
+    c the space is a disc. Also certified for all finite complexes: a complex that collapses to a vertex has a contractible
+    space, and a complex of dimension at most 1 with a contractible space collapses to a vertex. K has an acyclic
+    matching with 3 critical simplices and none with one.'

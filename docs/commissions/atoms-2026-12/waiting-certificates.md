@@ -12,7 +12,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | T75d | Simplicial | `top.simplicial.false-homology.witness` |
 | T83c | Conformal | `ana.conformal.weierstrass.proof`, `ana.conformal.jensen.proof`, `ana.conformal.runge.proof` |
 | W08b | Surfaces | `top.surfaces.words.proof`, `top.surfaces.van-kampen.proof`, `top.surfaces.classification.proof`, `top.surfaces.coverings.proof`, `top.surfaces.false-characteristic.witness`, `x.top.surfaces.recognise.solution` |
-| W09b | Morse | `top.morse.heights.proof`, `top.morse.surfaces.proof`, `top.morse.false-collapsible.witness`, `x.top.morse.one-vertex.solution`, `x.top.morse.torus.solution` |
 | W10b | Cohomology | `top.cohomology.duality.proof`, `top.cohomology.alexander.proof`, `top.cohomology.circle.proof`, `x.top.cohomology.even.solution` |
 | W11a | Fibrations | `top.fibrations.bundles.proof`, `top.fibrations.sequence.proof`, `top.fibrations.coverings.proof`, `top.fibrations.hopf.proof`, `top.fibrations.linked.proof`, `top.fibrations.false-section.witness` |
 | W11b | Fibrations | `top.fibrations.low-spheres.proof`, `top.fibrations.pi-n.proof`, `top.fibrations.pi-three.proof`, `top.fibrations.rotation-groups.proof`, `x.top.fibrations.combing.solution`, `x.top.fibrations.complex.solution` |

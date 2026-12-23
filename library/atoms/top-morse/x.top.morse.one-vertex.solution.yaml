@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The matching is acyclic. An arrow of a pair goes from $\sigma$ to $\sigma\cup\{v\}$. The next arrow removes a vertex. It is not $v$, since this would go back along the pair. So the next simplex contains $v$, and it has no arrow of a pair that goes up. So a path contains at most one arrow that goes up, and it cannot be closed. The description of the critical simplices follows from the definition.
 
-  *Step 2.* The claims on the two complexes hold. In the full simplex $\sigma\cup\{v\}\in K$ always, so only $\{v\}$ is critical. In the border only the set of all vertices is missing, so $\{v\}$ and $\sigma=\{0,\ldots,n\}\setminus\{v\}$ are critical. By [[top.morse.inequalities]] the homology of the border over a field has $b_i=0$ for $i\ne0,n-1$. For $n\ge2$ we have $b_0=1$, since it is connected, and $b_0+(-1)^{n-1}b_{n-1}=1+(-1)^{n-1}$ gives $b_{n-1}=1$. For $n=1$ the border consists of two points and $b_0=2$. $\blacksquare$
+  *Step 2.* The claims on the two complexes hold. In the full simplex $\sigma\cup\{v\}\in K$ always, so only $\{v\}$ is critical. In the border only the set of all vertices is missing, so $\{v\}$ and $\sigma=\{0,\ldots,n\}\setminus\{v\}$ are critical. By [[top.morse.inequalities]] the homology of the border over a field has $b_i=0$ for $i\ne0,n-1$. For $n\ge2$ we have $b_0=1$, since it is connected ([[top.simplicial.components]]), and $b_0+(-1)^{n-1}b_{n-1}=1+(-1)^{n-1}$ gives $b_{n-1}=1$. For $n=1$ the border consists of two points and $b_0=2$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -23,6 +23,9 @@ requires:
 - atom: top.morse.inequalities
   capability: apply
   reason: Bound the homology by the critical simplices.
+- atom: top.simplicial.components
+  capability: apply
+  reason: Know that $b_0=1$ for a connected complex.
 parts:
 - id: answer
   title: The answer
@@ -37,3 +40,14 @@ steps:
   title: Two complexes
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Morse/OneVertex.lean
+  declaration: Arche.Lessons.Morse.OneVertex.oneVertex
+  scope: 'For every finite simplicial complex and every vertex v: the matching is acyclic and its critical simplices
+    are {v} and the σ with v ∉ σ and σ ∪ {v} ∉ K. For the full simplex and its border on {0,…,n} with n ≥ 1 the
+    critical simplices are listed with their dimensions, and over every field the border has b_0 = b_{n-1} = 1 for
+    n ≥ 2, b_0 = 2 for n = 1, and all other b_i = 0. The steps follow the prose: after an arrow of a pair the next
+    simplex contains v and has no arrow that goes up, b_i = 0 for i ≠ 0, n-1 and the last number come from the certificate
+    of top.morse.inequalities, and b_0 = 1 comes from the connectedness by top.simplicial.components. The homology
+    is the one of the folder Simplicial, not reduced; the known homology of the border in top.simplicial.cone is
+    not used.'

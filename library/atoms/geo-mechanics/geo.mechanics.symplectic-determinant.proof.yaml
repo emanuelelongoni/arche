@@ -37,3 +37,12 @@ steps:
   title: The determinant
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Mechanics/Determinant.lean
+  declaration: Arche.Lessons.Mechanics.Determinant.symplecticDeterminant
+  scope: For every n, a real matrix A of size 2n with ω(Ax, Ay) = ω(x, y) for all x, y has determinant 1. Forms
+    with constant coefficients are elements of the exterior algebra of the space of linear functions on R^2n, and
+    A*η inserts dx_i∘A for dx_i. Step 1 is the identity ω^n = n! dq_1∧dp_1∧...∧dq_n∧dp_n, by expanding the product
+    and counting the n! orders. In step 2 A*ω = ω gives A*ω^n = ω^n, and the determinant rule for alternating functions
+    of 2n arguments gives A*ω^n = det A · ω^n with ω^n ≠ 0. The equation ν(Ax_1, ..., Ax_2n) = det A · ν(x_1, ...,
+    x_2n) is used in this form for A*ν, not evaluated on vectors.

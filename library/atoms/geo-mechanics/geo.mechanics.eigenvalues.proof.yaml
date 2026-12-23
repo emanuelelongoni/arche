@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  Let $E_\lambda$ be the kernel of $(A-\lambda)^{2n}$ in $\mathbb C^{2n}$. Its dimension is $m(\lambda)$, and $\mathbb C^{2n}$ is the direct sum of these spaces. As $\det A\ne0$, no eigenvalue is $0$.
+  Let $E_\lambda$ be the kernel of $(A-\lambda)^{2n}$ in $\mathbb C^{2n}$. Its dimension is $m(\lambda)$, and $\mathbb C^{2n}$ is the direct sum of these spaces, by [[lin.operator.jordan]]. If $Ax=0$, then $\omega(x,y)=\omega(Ax,Ay)=0$ for all $y$, so $x=0$. So no eigenvalue is $0$.
 
   *Step 1.* If $\lambda\mu\ne1$, then $\omega(x,y)=0$ for $x\in E_\lambda$, $y\in E_\mu$. We have $\omega((A-\lambda)x,y)=\omega(x,(A^{-1}-\lambda)y)$. On $E_\mu$ the map $A^{-1}-\lambda$ has only the eigenvalue $\frac1\mu-\lambda\ne0$, so it is a bijection. So each $y\in E_\mu$ is $(A^{-1}-\lambda)^{2n}z$ with $z\in E_\mu$, and $\omega(x,y)=\omega((A-\lambda)^{2n}x,z)=0$.
 
@@ -27,6 +27,9 @@ requires:
 - atom: lin.forms.alternating
   capability: apply
   reason: Know that a nondegenerate alternating form needs an even dimension.
+- atom: lin.operator.jordan
+  capability: read
+  reason: Know the decomposition into the kernels of high powers.
 parts:
 - id: idea
   title: The idea
@@ -46,3 +49,11 @@ steps:
   title: Bounded powers
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Mechanics/Eigenvalues.lean
+  declaration: Arche.Lessons.Mechanics.Eigenvalues.eigenvalues
+  scope: 'For a real symplectic matrix of size 2n and the multiplicity m of a complex number as a root of the characteristic
+    polynomial: m(λ) = m(1/λ) = m(conjugate of λ) for λ ≠ 0, m(1) and m(-1) are even, and if the entries of all
+    powers A^k are bounded, every eigenvalue has absolute value 1. The proof follows the three steps, with the spaces
+    E_λ = ker (A-λ)^(2n), the bijection A^(-1)-λ of E_μ, and the form ω on C^2n. That a nondegenerate alternating
+    form needs an even dimension is cited from the certificate of lin.forms.alternating.'

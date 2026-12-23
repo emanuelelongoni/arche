@@ -2001,6 +2001,7 @@ import Arche.Lessons.Index.W12
 import Arche.Lessons.Index.W06
 import Arche.Lessons.Index.W07
 import Arche.Lessons.Index.W02
+import Arche.Lessons.Index.W04
 import Arche.Lessons.Designs.DifferenceSets
 import Arche.Lessons.Designs.FalseEuler
 import Arche.Lessons.Designs.FalseParameters

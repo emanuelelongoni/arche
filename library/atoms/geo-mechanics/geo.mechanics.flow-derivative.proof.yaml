@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  Let $y(t)=\varphi_t(x)$, and let $K\subset U$ be a compact set that contains all points of distance at most $\rho$ from $\varphi_t(x_0)$, $t\in[0,T]$. We may choose $K$ as a union of balls of radius $\rho$. Let $\Lambda$ be the maximum of $\|Df\|$ on $K$.
+  Let $y(t)=\varphi_t(x)$, and let $K\subset U$ be a compact set that contains all points of distance at most $\rho$ from $\varphi_t(x_0)$, $t\in[0,T]$. We may choose $K$ as a union of balls of radius $\rho$. Let $\Lambda>0$ be a number with $\|Df\|\le\Lambda$ on $K$. The linear equation $M'=Df(\varphi_t(x_0))M$ with $M(0)=1$ has a solution on $[0,T]$. For on the ball around a value $M(s)$ with the radius $|M(s)|$ the right side is at most $2\Lambda|M(s)|$. So by [[ana.contract.picard]] a solution on $[0,s]$ can be continued by the length $\frac1{2\Lambda}$ or up to $T$.
 
-  *Step 1.* If $|h|e^{\Lambda T}<\rho$, the solution $\varphi_t(x_0+h)$ exists on $[0,T]$, and $|\varphi_t(x_0+h)-\varphi_t(x_0)|\le|h|e^{\Lambda t}$. As long as the distance is at most $\rho$, both points lie in one ball in $K$, so $|f(z)-f(y)|\le\Lambda|z-y|$, and Gronwall's inequality gives the bound. So the distance stays smaller than $\rho$. A solution that stays in a compact part of $U$ can be continued.
+  *Step 1.* If $|h|e^{\Lambda T}<\rho$, the solution $\varphi_t(x_0+h)$ exists on $[0,T]$, and $|\varphi_t(x_0+h)-\varphi_t(x_0)|\le|h|e^{\Lambda t}$. As long as the distance is at most $\rho$, both points lie in one ball in $K$, so $|f(z)-f(y)|\le\Lambda|z-y|$, and Gronwall's inequality gives the bound. So the distance stays smaller than $\rho$. A solution that stays in a compact part of $U$ can be continued by [[ana.contract.picard]], each time by at least a fixed length.
 
   *Step 2.* $\varphi_t$ is differentiable at $x_0$ with the derivative $M(t)$. Let $y=\varphi_t(x_0)$, $z=\varphi_t(x_0+h)$ and $d=z-y-Mh$. Then $d'=Df(y)d+r$ with $r=f(z)-f(y)-Df(y)(z-y)$. As $Df$ is uniformly continuous on $K$, for each $\varepsilon>0$ we have $|r|\le\varepsilon|z-y|\le\varepsilon|h|e^{\Lambda T}$ for all small $h$. Since $d(0)=0$, Gronwall's inequality gives $|d(t)|\le T\varepsilon|h|e^{2\Lambda T}$. So $d(t)=o(|h|)$.
 
@@ -27,6 +27,9 @@ requires:
 - atom: ana.contract.gronwall
   capability: apply
   reason: Bound the distance of two solutions.
+- atom: ana.contract.picard
+  capability: apply
+  reason: Continue solutions up to the time T.
 parts:
 - id: idea
   title: The idea
@@ -47,3 +50,14 @@ steps:
   title: Continuity
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Mechanics/FlowDerivative.lean
+  declaration: Arche.Lessons.Mechanics.FlowDerivative.flowDerivative
+  scope: 'For f continuously differentiable on an open set U of a real normed space of finite dimension (so in particular
+    R^m) and T >= 0: if the solution from x_0 exists on [0,T], there is an open set W around x_0 such that all solutions
+    from W exist on [0,T], each φ_t is continuously differentiable on W, and t -> Dφ_t(x) is the only solution of
+    M'' = Df(φ_t(x))M, M(0) = 1 on [0,T]. The flow is defined by the solution on the interval from 0 to t, and FlowMap.lean
+    proves that it is the largest solution. The proof follows the three steps with the inequality of Gronwall and
+    the local theorem of Picard and Lindelöf from Mathlib; step 1 with the continuation of solutions is in Solutions.lean.
+    The existence of M on all of [0,T], which the prose takes as known, is proved in LinearEquation.lean by the
+    iterated integral equation. No theorem of Mathlib on differentiable dependence is used.'

@@ -701,3 +701,14 @@ import Arche.Lessons.SumsOfSquares.ThreeSquares
 import Arche.Lessons.SumsOfSquares.Triples
 import Arche.Lessons.SumsOfSquares.Unique
 import Arche.Lessons.SumsOfSquares.Which
+import Arche.Lessons.Approximation.Beatty
+import Arche.Lessons.Approximation.ContinuedFraction
+import Arche.Lessons.Approximation.Dirichlet
+import Arche.Lessons.Approximation.Equidistribution
+import Arche.Lessons.Approximation.Kronecker
+import Arche.Lessons.Approximation.Liouville
+import Arche.Lessons.Approximation.Pell
+import Arche.Lessons.Approximation.Transcendental
+import Arche.Lessons.RealLine.Bounds
+import Arche.Lessons.RealLine.Sequences
+import Arche.Lessons.RealLine.Subsequences

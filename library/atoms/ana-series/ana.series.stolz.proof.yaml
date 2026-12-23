@@ -43,6 +43,14 @@ hypotheses:
 - hypothesis: The $b_n$ increase strictly.
   used_in:
   - s1
+- hypothesis: The quotient of the increases tends to $L$.
+  used_in:
+  - s1
 - hypothesis: The $b_n$ are not bounded.
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Series/Averages.lean
+  declaration: Arche.Lessons.Series.Averages.stolz
+  scope: Strict increase and unboundedness give divergence to positive infinity. Summing the increment inequalities
+    by induction and dividing by the eventually positive denominator gives the quotient limit.

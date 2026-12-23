@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  Let $a<b$ and $\varepsilon>0$. Let $S$ be the set of all $x\in[a,b]$ with $\|f(y)-f(a)\|\le(M+\varepsilon)(y-a)+\varepsilon$ for all $y\in[a,x]$.
+  Let $a<b$ and $\varepsilon>0$. We have $M\ge0$, because $M\ge\|f'(x)\|$ for some $x$. Let $S$ be the set of all $x\in[a,b]$ with $\|f(y)-f(a)\|\le(M+\varepsilon)(y-a)+\varepsilon$ for all $y\in[a,x]$.
 
   *Step 1.* The number $s=\sup S$ satisfies $a<s\le b$ and $s\in S$. By continuity at $a$, $\|f(y)-f(a)\|\le\varepsilon$ for all $y$ close to $a$, so $s>a$. For $y<s$ the inequality holds, and by continuity it holds for $y=s$.
 
@@ -59,4 +59,11 @@ hypotheses:
   - s2
 - hypothesis: $\|f'(x)\|\le M$ inside.
   used_in:
+  - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Derivatives/MeanValue.lean
+  declaration: Arche.Lessons.Derivatives.MeanValue.bound
+  scope: For any real normed space, the slack lemma takes the supremum of admissible initial segments, passes to
+    the limit by continuity and extends by the derivative estimate. The bound theorem removes the slack and treats
+    equal endpoints separately.

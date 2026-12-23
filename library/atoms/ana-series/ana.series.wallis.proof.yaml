@@ -47,7 +47,8 @@ steps:
   after:
   - s1
   - s2
-hypotheses:
-- hypothesis: The powers of the sine decrease with the exponent.
-  used_in:
-  - s2
+lean:
+  path: lean/Arche/Lessons/Series/Wallis.lean
+  declaration: Arche.Lessons.Series.Wallis.wallis
+  scope: Proves the full product limit by integration by parts, squeezing the ratio of adjacent sine integrals and
+    dividing the even and odd product formulas. The range starts at zero with factor index k+1.

@@ -13,7 +13,7 @@ body: |-
 
   For $n\ge0$ there are $q^n$ monic polynomials of degree $n$ in $F[X]$, since the $n$ lower coefficients are arbitrary. For $m\ge1$ put $s_m=\sum_{d\mid m}d\,N_d$. We have to show $s_n=q^n$.
 
-  *Step 1.* Let $P$ be monic of degree $d\ge1$ and let $j\ge1$. The number of monic polynomials of degree $n$ that $P^j$ divides is $q^{n-jd}$ if $jd\le n$, and $0$ if $jd>n$. The multiples are the products $P^jA$ with $A$ monic of degree $n-jd$, and $A$ is determined by the product.
+  *Step 1.* If $P$ is monic of degree $d\ge1$ and $j\ge1$, the number of monic polynomials of degree $n$ that $P^j$ divides is $q^{n-jd}$ if $jd\le n$, and $0$ if $jd>n$. The multiples are the products $P^jA$ with $A$ monic of degree $n-jd$, and $A$ is determined by the product.
 
   *Step 2.* For every $n\ge1$, $\ n\,q^n=\sum_{m=1}^ns_m\,q^{n-m}$. For a monic polynomial $f$ of degree $n$ and a monic irreducible $P$, let $v_P(f)$ be the exponent of $P$ in the factorisation of $f$ [[ring.content.inheritance]]. The degrees of the factors add up to $n=\sum_Pv_P(f)\deg P$. Add this over all $q^n$ polynomials $f$. The left side becomes $n\,q^n$. The exponent $v_P(f)$ is the number of integers $j\ge1$ for which $P^j$ divides $f$. So by the first step the right side becomes the sum of $\deg P\cdot q^{n-j\deg P}$ over all pairs $(P,j)$ with $j\deg P\le n$. Collect the pairs with $j\deg P=m$. For each divisor $d$ of $m$ there are $N_d$ polynomials $P$ of degree $d$, with $j=\frac md$. They contribute $s_m\,q^{n-m}$.
 
@@ -49,7 +49,8 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $P$ be monic of degree $d\ge1$ and let $j\ge1$.
+  output: If $P$ is monic of degree $d\ge1$ and $j\ge1$, the number of monic polynomials of degree $n$ that $P^j$
+    divides is $q^{n-jd}$ if $jd\le n$, and $0$ if $jd>n$.
   title: Count the multiples of a polynomial
 - id: s2
   output: For every $n\ge1$, $\ n\,q^n=\sum_{m=1}^ns_m\,q^{n-m}$.

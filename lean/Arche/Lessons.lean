@@ -750,3 +750,17 @@ import Arche.Lessons.Series.Dirichlet
 import Arche.Lessons.Series.Harmonic
 import Arche.Lessons.Series.MissingDigit
 import Arche.Lessons.Series.Tests
+import Arche.Lessons.Derivatives.MeanValue
+import Arche.Lessons.Derivatives.Rules
+import Arche.Lessons.Derivatives.Sign
+import Arche.Lessons.Series.Abel
+import Arche.Lessons.Series.Averages
+import Arche.Lessons.Series.Basel
+import Arche.Lessons.Series.Compound
+import Arche.Lessons.Series.Fekete
+import Arche.Lessons.Series.Product
+import Arche.Lessons.Series.Radius
+import Arche.Lessons.Series.Rearrangement
+import Arche.Lessons.Series.Slow
+import Arche.Lessons.Series.Stirling
+import Arche.Lessons.Series.Wallis

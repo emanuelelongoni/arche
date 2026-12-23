@@ -41,6 +41,17 @@ hypotheses:
 - hypothesis: $x$ is not an end of the interval, in part (a).
   used_in:
   - s1
+- hypothesis: $f$ is differentiable at $x$, in part (a).
+  used_in:
+  - s1
 - hypothesis: $f(a)=f(b)$, in part (b).
   used_in:
   - s2
+- hypothesis: $f$ is continuous on $[a,b]$ and differentiable inside, in part (b).
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Derivatives/MeanValue.lean
+  declaration: Arche.Lessons.Derivatives.MeanValue.rolle
+  scope: The extreme theorem takes opposite one-sided slope bounds at a maximum and negates at a minimum. The rolle
+    theorem uses both attained extrema and proves flatness if neither chosen point is interior.

@@ -45,3 +45,16 @@ hypotheses:
 - hypothesis: $I$ is an interval.
   used_in:
   - s1
+- hypothesis: $f$ is continuous on $I$.
+  used_in:
+  - s1
+- hypothesis: $f$ is differentiable at the inner points of $I$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Derivatives/Sign.lean
+  declaration: Arche.Lessons.Derivatives.Sign.sign
+  scope: The cited real mean value theorem gives all three forward implications on an arbitrary interval, and slopeSign
+    passes nonnegative quotients to the limit for the converse. The gap and cube theorems cover the examples in
+    the remarks.

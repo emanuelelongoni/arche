@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  Let $u_n=\frac{n!\,e^n}{n^n\sqrt n}$ and $d_n=\ln u_n$.
+  For $n\ge1$ let $u_n=\frac{n!\,e^n}{n^n\sqrt n}$ and $d_n=\ln u_n$.
 
   *Step 1.* We have $0<d_n-d_{n+1}<\frac1{12}\bigl(\frac1n-\frac1{n+1}\bigr)$. First $d_n-d_{n+1}=\bigl(n+\frac12\bigr)\ln\frac{n+1}n-1$. Put $t=\frac1{2n+1}$. Then $\frac{n+1}n=\frac{1+t}{1-t}$ and $n+\frac12=\frac1{2t}$. From $\ln\frac{1+t}{1-t}=2\bigl(t+\frac{t^3}3+\frac{t^5}5+\cdots\bigr)$ we get
   $$d_n-d_{n+1}=\frac{t^2}3+\frac{t^4}5+\frac{t^6}7+\cdots.$$
@@ -58,3 +58,9 @@ hypotheses:
 - hypothesis: $n\ge1$.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Series/Stirling.lean
+  declaration: Arche.Lessons.Series.Stirling.stirling
+  scope: Proves the normalized factorial limit using the logarithm series for the strict difference bounds and monotone
+    convergence for the positive limit. Identifies the constant by comparing the squared quotient with the product
+    from ana.series.wallis.proof.

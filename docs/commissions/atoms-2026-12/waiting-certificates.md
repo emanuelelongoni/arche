@@ -40,8 +40,6 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | U16b | Probabilistic | `x.comb.probabilistic.progressions.solution`, `x.comb.probabilistic.cycles.solution` |
 | U18b | Species | `comb.species.plethysm.proof`, `comb.species.dissymmetry.proof`, `x.comb.species.alkanes.solution` |
 | W25b | Packing | `geo.packing.positive-polynomials.proof`, `geo.packing.delsarte.proof` |
-| W28a | Invariants | `ring.invariants.molien.proof`, `ring.invariants.chevalley.proof` |
-| W28b | Invariants | `ring.invariants.klein.proof` |
 
 ## Notes for a second attempt
 

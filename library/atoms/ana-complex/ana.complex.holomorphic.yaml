@@ -1,0 +1,29 @@
+id: ana.complex.holomorphic
+kind: definition
+cluster: ana-complex
+status: draft
+title: Holomorphic functions and integrals along paths
+gist: A complex derivative is the same limit as a real one, but the point may be approached from all directions.
+body: |-
+  Let $U\subseteq\mathbb C$ be open. A function $f:U\to\mathbb C$ is *holomorphic* if for every $z\in U$ the limit
+  $$f'(z)=\lim_{h\to0}\frac{f(z+h)-f(z)}h$$
+  exists, where $h$ runs through complex numbers different from $0$. The rules for sums, products, quotients and composites are the same as for real functions, with the same proofs.
+
+  A *path* is a continuous function $\gamma:[a,b]\to\mathbb C$ that is composed of finitely many pieces with continuous derivatives. For a continuous function $f$ on the path let
+  $$\int_\gamma f(z)\,dz=\int_a^bf(\gamma(t))\,\gamma'(t)\,dt.$$
+
+  - If $|f|\le M$ on the path and $\ell=\int_a^b|\gamma'(t)|\,dt$ is its length, then $\bigl|\int_\gamma f(z)\,dz\bigr|\le M\ell$.
+  - If $F$ is holomorphic on an open set that contains the path and $F'=f$ is continuous, then $\int_\gamma f(z)\,dz=F(\gamma(b))-F(\gamma(a))$. For a closed path this is $0$.
+
+  For $r>0$ let $|w-a|=r$ also denote the path $a+re^{it}$ with $0\le t\le2\pi$. The *disc* with the centre $a$ and the radius $r$ consists of all $z$ with $|z-a|<r$. The *closed disc* also contains its boundary circle.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Know the derivative of a real function.
+- atom: ana.integral.fundamental-two
+  capability: read
+  reason: Know how a derivative is integrated.

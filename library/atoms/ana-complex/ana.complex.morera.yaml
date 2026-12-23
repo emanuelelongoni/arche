@@ -1,0 +1,20 @@
+id: ana.complex.morera
+kind: statement
+cluster: ana-complex
+status: draft
+title: Morera's theorem and limits of holomorphic functions
+gist: Vanishing integrals around triangles characterise holomorphic functions, and this condition survives limits.
+body: |-
+  Let $U\subseteq\mathbb C$ be open.
+
+  (a) If $f:U\to\mathbb C$ is continuous and $\int_{\partial\Delta}f(z)\,dz=0$ for every triangle $\Delta\subseteq U$, then $f$ is holomorphic.
+
+  (b) Let $f_1,f_2,\ldots$ be holomorphic functions on $U$ that converge uniformly to $f$ on every closed disc in $U$. Then $f$ is holomorphic, and $f_n'\to f'$ uniformly on every closed disc in $U$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.goursat
+  capability: read
+  reason: Know that these integrals vanish for holomorphic functions.

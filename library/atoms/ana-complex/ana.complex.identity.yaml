@@ -1,0 +1,17 @@
+id: ana.complex.identity
+kind: statement
+cluster: ana-complex
+status: draft
+title: The identity theorem
+gist: A holomorphic function on a connected region is determined by its values on any convergent sequence.
+body: Let $U\subseteq\mathbb C$ be open and connected, which means that $U$ is not the union of two disjoint nonempty
+  open sets. Let $f$ and $g$ be holomorphic on $U$, and let $a\in U$ be the limit of points $z_n\in U$ with $z_n\ne
+  a$ and $f(z_n)=g(z_n)$. Then $f=g$ on $U$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.local-form
+  capability: read
+  reason: Know that zeros are isolated.

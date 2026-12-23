@@ -1,0 +1,60 @@
+id: ana.complex.goursat.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: Smaller and smaller triangles
+gist: If the integral were not zero, some tiny triangle would have too large a share of it.
+body: |-
+  *The idea*
+
+  Cut the triangle into four. One of the parts has at least a quarter of the integral. Repeat this with the part. The triangles shrink to a point, and near this point $f$ is almost linear. Linear functions have antiderivatives, so their integrals vanish.
+
+  *The argument*
+
+  Write $I(\Delta)$ for the integral around a triangle, $\ell$ for its circumference and $d$ for its diameter.
+
+  *Step 1.* If the midpoints of the sides divide $\Delta$ into four triangles $\Delta^1,\ldots,\Delta^4$, then $I(\Delta)=I(\Delta^1)+\cdots+I(\Delta^4)$. Every inner side is used twice, in opposite directions.
+
+  *Step 2.* If $p\notin\Delta$, then $I(\Delta)=0$. By the first step one of the four parts, $\Delta_1$, has $|I(\Delta_1)|\ge\frac14|I(\Delta)|$. Repeat this. We get triangles $\Delta\supseteq\Delta_1\supseteq\Delta_2\supseteq\cdots$ with
+  $$|I(\Delta)|\le4^n|I(\Delta_n)|,$$
+  circumference $2^{-n}\ell$ and diameter $2^{-n}d$. Choose a point in each $\Delta_n$. By [[ana.contract.compact]] a subsequence converges to a point $z_0$, and $z_0$ lies in every $\Delta_n$. Let $\varepsilon>0$. Near $z_0$ we have $f(z)=f(z_0)+f'(z_0)(z-z_0)+\rho(z)$ with $|\rho(z)|\le\varepsilon|z-z_0|$. The first two terms have an antiderivative, so their integral around $\Delta_n$ is $0$. For large $n$ hence $|I(\Delta_n)|\le\varepsilon\,2^{-n}d\,2^{-n}\ell$ and $|I(\Delta)|\le\varepsilon d\ell$. This holds for every $\varepsilon>0$.
+
+  *Step 3.* We have $I(\Delta)=0$ in every case. Let $p\in\Delta$ and $n\ge1$. Divide $\Delta$ by repeated use of the first step into $4^n$ triangles. At most $6$ of them contain $p$, and by the second step only these contribute. If $|f|\le M$ on $\Delta$, then $|I(\Delta)|\le6M2^{-n}\ell$. Let $n\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.goursat
+requires:
+- atom: ana.contract.compact
+  capability: apply
+  reason: Find a point that lies in all nested triangles.
+- atom: ana.complex.holomorphic
+  capability: apply
+  reason: Estimate integrals and use antiderivatives.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the midpoints of the sides divide $\Delta$ into four triangles $\Delta^1,\ldots,\Delta^4$, then $I(\Delta)=I(\Delta^1)+\cdots+I(\Delta^4)$.
+  title: Four triangles from one
+- id: s2
+  output: If $p\notin\Delta$, then $I(\Delta)=0$.
+  title: Triangles without the exceptional point
+  after:
+  - s1
+- id: s3
+  output: We have $I(\Delta)=0$ in every case.
+  title: Triangles with the exceptional point
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is differentiable outside $p$.
+  used_in:
+  - s2
+- hypothesis: $f$ is continuous on $U$.
+  used_in:
+  - s3

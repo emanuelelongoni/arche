@@ -1,0 +1,48 @@
+id: ana.complex.fundamental-algebra.proof-by-descent
+kind: proof
+cluster: ana-complex
+status: draft
+title: Always a way down
+gist: At a point where the polynomial is not zero, some direction makes its absolute value smaller.
+body: |-
+  *The idea*
+
+  Think of $|p(z)|$ as a landscape over the plane. It has a lowest point. At a point of positive height the first nonconstant term of $p$ can be turned in any direction, in particular against the constant term. So there is a way down.
+
+  *The argument*
+
+  *Step 1.* The function $|p|$ has a least value at some $z_0\in\mathbb C$. We have $|p(z)|\to\infty$ as $|z|\to\infty$, because the leading term outweighs the others. So outside some closed disc $|p(z)|>|p(0)|$. On this disc $|p|$ has a least value by [[ana.contract.compact]], and it is at most $|p(0)|$.
+
+  *Step 2.* If $p(z_0)\ne0$, there are points $z$ with $|p(z)|<|p(z_0)|$. Write
+  $$p(z_0+w)=b_0+b_kw^k+w^{k+1}q(w)$$
+  with $b_0=p(z_0)$, $k\ge1$, $b_k\ne0$ and a polynomial $q$. This is possible because $p$ is not constant. Every complex number has a $k$-th root, as its polar form shows. Let $w_0^k=-\frac{b_0}{b_k}$. For $0<t\le1$ and $w=tw_0$
+  $$|p(z_0+tw_0)|\le|b_0-t^kb_0|+t^{k+1}C=|b_0|-t^k(|b_0|-tC)$$
+  with a constant $C$. For small $t$ this is less than $|b_0|$.
+
+  By the two steps the least value is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.fundamental-algebra
+requires:
+- atom: ana.contract.compact
+  capability: apply
+  reason: Find a point where the absolute value is least.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $|p|$ has a least value at some $z_0\in\mathbb C$.
+  title: A least value
+- id: s2
+  output: If $p(z_0)\ne0$, there are points $z$ with $|p(z)|<|p(z_0)|$.
+  title: Down from every value but zero
+hypotheses:
+- hypothesis: $n\ge1$ and $c_n\ne0$.
+  used_in:
+  - s1
+  - s2

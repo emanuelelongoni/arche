@@ -1,0 +1,27 @@
+id: ana.complex.fundamental-algebra.comparison
+kind: comparison
+cluster: ana-complex
+status: draft
+title: What each proof needs from the real numbers
+gist: Four proofs meet the same fact from analysis, geometry, group theory and linear algebra.
+body: |-
+  No proof can be purely algebraic, because the real numbers are defined by a condition on limits or on order. The proofs differ in how much of this they use.
+
+  The proof by Liouville [[ana.complex.fundamental-algebra.proof-by-liouville]] is the shortest, once complex analysis is known. The proof by descent [[ana.complex.fundamental-algebra.proof-by-descent]] is elementary. It needs a least value on a disc and roots of complex numbers.
+
+  The proof by Galois theory [[ana.complex.fundamental-algebra.proof-by-galois-theory]] uses only two facts about $\mathbb R$: polynomials of odd degree have roots, and positive numbers have square roots. So it holds for every ordered field with these two properties.
+
+  The proof by linear algebra [[ana.complex.fundamental-algebra.proof-by-linear-algebra]] is due to Derksen. It uses the same two facts and replaces groups and field extensions by spaces of matrices. The induction on powers of $2$ corresponds to the Sylow subgroup.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.complex.fundamental-algebra.proof-by-liouville
+- ana.complex.fundamental-algebra.proof-by-descent
+- ana.complex.fundamental-algebra.proof-by-galois-theory
+- ana.complex.fundamental-algebra.proof-by-linear-algebra
+requires:
+- atom: ana.complex.fundamental-algebra
+  capability: read
+  reason: Know the statement of the theorem.

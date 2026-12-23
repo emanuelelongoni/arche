@@ -1,0 +1,49 @@
+id: ana.complex.residue.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: Removing the singular parts
+gist: Subtract the singular part at each pole, and only the terms with exponent minus one leave a trace.
+body: |-
+  *The idea*
+
+  After the singular parts are subtracted, a holomorphic function remains, and its integral is $0$. A power $(z-a)^{-k}$ with $k\ge2$ has an antiderivative. So only the terms with $k=1$ contribute.
+
+  *The argument*
+
+  Let $s_j(z)=\sum_{k=1}^{m_j}\frac{c_{j,k}}{(z-a_j)^k}$.
+
+  *Step 1.* The integral of $f-s_1-\cdots-s_n$ over $\gamma$ is $0$. Near $a_j$ this function equals $h_j$ minus the other $s_i$, so it is bounded there. By [[ana.complex.removable]] it extends to a holomorphic function on $U$. Use [[ana.complex.cauchy-formula]].
+
+  *Step 2.* The integral of $s_j$ over $\gamma$ is $2\pi i\,c_{j,1}$. For $k\ge2$ the function $(z-a_j)^{-k}$ is the derivative of $\frac{(z-a_j)^{1-k}}{1-k}$, so its integral over the closed path is $0$. The integral of $\frac1{z-a_j}$ is $2\pi i$ by Cauchy's formula for the constant function $1$. Add everything. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.residue
+requires:
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Integrate the holomorphic rest and the function 1/(z-a).
+- atom: ana.complex.removable
+  capability: apply
+  reason: Fill in the missing points.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The integral of $f-s_1-\cdots-s_n$ over $\gamma$ is $0$.
+  title: The holomorphic rest
+- id: s2
+  output: The integral of $s_j$ over $\gamma$ is $2\pi i\,c_{j,1}$.
+  title: The singular parts
+hypotheses:
+- hypothesis: Each singularity is a pole.
+  used_in:
+  - s1
+- hypothesis: The points lie inside the circle.
+  used_in:
+  - s2

@@ -1,0 +1,50 @@
+id: ana.complex.argument.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: The logarithmic derivative
+gist: At a zero of order m the quotient f'/f has a simple pole with the residue m.
+body: |-
+  *The idea*
+
+  The quotient $\frac{f'}f$ turns products into sums. So a factor $(z-a)^m$ of $f$ gives the summand $\frac m{z-a}$.
+
+  *The argument*
+
+  *Step 1.* There are only finitely many zeros in $K$. Otherwise a sequence of different zeros in $K$ would converge to some $a\in K$ [[ana.contract.compact]]. By [[ana.complex.identity]], used on an open disc in $U$ that contains $K$, $f$ would be $0$ on $K$. But there are no zeros on $\gamma$.
+
+  *Step 2.* The function $\frac{f'}f$ has the residue $m$ at a zero of order $m$. Near the zero $a$ let $f(z)=(z-a)^mg(z)$ with $g(a)\ne0$ [[ana.complex.local-form]]. Then
+  $$\frac{f'(z)}{f(z)}=\frac m{z-a}+\frac{g'(z)}{g(z)},$$
+  and the last term is holomorphic near $a$. At all other points of $K$ the quotient is holomorphic. The open set $U$ without the zeros outside $K$ contains $K$, so [[ana.complex.residue]] applies. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.argument
+requires:
+- atom: ana.complex.residue
+  capability: apply
+  reason: Add the residues.
+- atom: ana.complex.local-form
+  capability: apply
+  reason: Write the function near a zero.
+- atom: ana.contract.compact
+  capability: apply
+  reason: Show that there are only finitely many zeros.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are only finitely many zeros in $K$.
+  title: Finitely many zeros
+- id: s2
+  output: The function $\frac{f'}f$ has the residue $m$ at a zero of order $m$.
+  title: The residues
+hypotheses:
+- hypothesis: $f$ has no zeros on $\gamma$.
+  used_in:
+  - s1
+  - s2

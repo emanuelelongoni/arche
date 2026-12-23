@@ -1,0 +1,43 @@
+id: ana.complex.primitive.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: Integrating from the centre
+gist: Moving the end point changes the integral by the integral over a short segment.
+body: |-
+  *The idea*
+
+  This is the proof of the first part of the fundamental theorem of calculus. The condition on triangles replaces the rule for neighbouring intervals.
+
+  *The argument*
+
+  Let $a$ be the centre and let $F(z)=\int_{[a,z]}f(w)\,dw$ be the integral along the segment.
+
+  *Step 1.* We have $F'(z)=f(z)$ for all $z\in D$. The triangle with the corners $a$, $z$, $z+h$ lies in $D$, so $F(z+h)-F(z)=\int_{[z,z+h]}f(w)\,dw$. The integral of the constant $f(z)$ along this segment is $f(z)h$. Hence
+  $$\Bigl|\frac{F(z+h)-F(z)}h-f(z)\Bigr|\le\max_{w\in[z,z+h]}|f(w)-f(z)|,$$
+  and this tends to $0$ as $h\to0$. The last claim follows from [[ana.complex.holomorphic]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.primitive
+requires:
+- atom: ana.complex.holomorphic
+  capability: apply
+  reason: Estimate an integral along a segment.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $F'(z)=f(z)$ for all $z\in D$.
+  title: The derivative
+hypotheses:
+- hypothesis: Integrals around triangles vanish.
+  used_in:
+  - s1
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1

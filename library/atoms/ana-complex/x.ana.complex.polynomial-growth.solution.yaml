@@ -1,0 +1,36 @@
+id: x.ana.complex.polynomial-growth.solution
+kind: solution
+cluster: ana-complex
+status: draft
+title: High coefficients vanish
+gist: On a large circle the bound for a high coefficient is as small as one likes.
+body: |-
+  *The answer*
+
+  All coefficients $a_k$ with $k>n$ in the power series of $f$ are $0$.
+
+  *The argument*
+
+  *Step 1.* In $f(z)=\sum_{k\ge0}a_kz^k$ we have $a_k=0$ for $k>n$. By [[ana.complex.analytic]] $|a_k|\le\frac{C(1+r)^n}{r^k}$ for every $r>0$. For $r\ge1$ this is at most $C2^nr^{n-k}$, which tends to $0$ as $r\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.ana.complex.polynomial-growth
+requires:
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Bound the coefficients with large circles.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In $f(z)=\sum_{k\ge0}a_kz^k$ we have $a_k=0$ for $k>n$.
+  title: Bound the coefficients
+hypotheses:
+- hypothesis: $|f(z)|\le C(1+|z|)^n$.
+  used_in:
+  - s1

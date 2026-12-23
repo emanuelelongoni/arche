@@ -1,0 +1,79 @@
+id: ana.complex.fundamental-algebra.proof-by-linear-algebra
+kind: proof
+cluster: ana-complex
+status: draft
+title: Eigenvectors in spaces of ever more even dimension
+gist: Every complex matrix has an eigenvector, by induction on how often two divides its size.
+body: |-
+  *The idea*
+
+  A complex operator on $\mathbb C^n$ is studied through its action on spaces of matrices. The Hermitian matrices form a real space of dimension $n^2$, and the antisymmetric matrices a complex space of dimension $\frac{n(n-1)}2$, which has one factor $2$ less than $n$. An eigenvector in such a space gives one for the operator itself.
+
+  *The argument*
+
+  For a field $K$ and a number $d\ge2$ let $P(K,d)$ be the statement: every linear operator on a $K$-vector space whose finite dimension is not divisible by $d$ has an eigenvector.
+
+  *Step 1.* If $P(K,d)$ holds, then any two commuting operators $A$ and $B$ on a space $V$ of finite dimension not divisible by $d$ have a common eigenvector. Use induction on $\dim V$. Let $\lambda$ be an eigenvalue of $A$. If $A=\lambda$, take an eigenvector of $B$. Otherwise let $N$ and $R$ be the kernel and the image of $A-\lambda$. Both are smaller than $V$, and $B$ maps each of them to itself. Since $\dim N+\dim R=\dim V$ [[grp.linear.rank-nullity]], one of the dimensions is not divisible by $d$. By induction $A$ and $B$ have a common eigenvector there.
+
+  *Step 2.* Statement $P(\mathbb R,2)$ holds. The characteristic polynomial has odd degree, so it has a real root [[ana.cont.odd-degree]].
+
+  *Step 3.* Statement $P(\mathbb C,2)$ holds. Let $A$ be a complex $n$ by $n$ matrix with $n$ odd, and let $A^*$ be its conjugate transpose. The Hermitian matrices $B=B^*$ form a real vector space of dimension $n^2$, which is odd. The operators
+  $$L_1(B)=\tfrac12(AB+BA^*),\qquad L_2(B)=\tfrac1{2i}(AB-BA^*)$$
+  map this space to itself and commute. By the first two steps there is $B\ne0$ with $L_1(B)=\lambda B$ and $L_2(B)=\mu B$. Then $AB=L_1(B)+iL_2(B)=(\lambda+i\mu)B$. A nonzero column of $B$ is an eigenvector of $A$.
+
+  *Step 4.* Statement $P(\mathbb C,2^k)$ holds for all $k\ge1$. Use induction on $k$. Let $k\ge2$, and let $A$ be a complex $n$ by $n$ matrix with $n$ not divisible by $2^k$. If $n$ is not divisible by $2^{k-1}$, use the induction hypothesis. Otherwise $n=2^{k-1}m$ with $m$ odd. The antisymmetric matrices $B=-B^{\mathsf T}$ form a complex space of dimension $\frac{n(n-1)}2=2^{k-2}m(n-1)$, which is not divisible by $2^{k-1}$. The operators $B\mapsto AB+BA^{\mathsf T}$ and $B\mapsto ABA^{\mathsf T}$ map this space to itself and commute. By induction and the first step there is $B\ne0$ with $AB+BA^{\mathsf T}=\lambda B$ and $ABA^{\mathsf T}=\mu B$. So $\mu B=A(\lambda B-AB)$, that is, $(A^2-\lambda A+\mu)B=0$. Let $v$ be a nonzero column of $B$. Since complex numbers have square roots, $A^2-\lambda A+\mu=(A-\alpha)(A-\beta)$ with $\alpha,\beta\in\mathbb C$. If $(A-\beta)v=0$, then $v$ is an eigenvector. Otherwise $(A-\beta)v$ is one.
+
+  *Step 5.* Every nonconstant complex polynomial $p$ has a root. We may assume that $p$ is monic, and let $A$ be its companion matrix of size $n\ge1$. Since $n$ is not divisible by $2^k$ for large $k$, $A$ has an eigenvalue $\lambda$ by the fourth step. The characteristic polynomial of $A$ is $p$ [[lin.charpoly.companion]], so $p(\lambda)=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.fundamental-algebra
+requires:
+- atom: lin.charpoly.companion
+  capability: apply
+  reason: Turn a polynomial into a matrix.
+- atom: grp.linear.rank-nullity
+  capability: apply
+  reason: Compare the dimensions of kernel and image.
+- atom: ana.cont.odd-degree
+  capability: apply
+  reason: Find an eigenvalue of a real operator in odd dimension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $P(K,d)$ holds, then any two commuting operators $A$ and $B$ on a space $V$ of finite dimension not
+    divisible by $d$ have a common eigenvector.
+  title: Commuting operators
+- id: s2
+  output: Statement $P(\mathbb R,2)$ holds.
+  title: Real spaces of odd dimension
+  after:
+  - s1
+- id: s3
+  output: Statement $P(\mathbb C,2)$ holds.
+  title: Complex spaces of odd dimension
+  after:
+  - s2
+- id: s4
+  output: Statement $P(\mathbb C,2^k)$ holds for all $k\ge1$.
+  title: All complex spaces
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Every nonconstant complex polynomial $p$ has a root.
+  title: Polynomials
+  after:
+  - s4
+hypotheses:
+- hypothesis: The real numbers have the intermediate value property.
+  used_in:
+  - s2
+- hypothesis: Complex numbers have complex square roots.
+  used_in:
+  - s4

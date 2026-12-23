@@ -1,0 +1,44 @@
+id: ana.complex.fundamental-algebra.proof-by-liouville
+kind: proof
+cluster: ana-complex
+status: draft
+title: The reciprocal would be bounded
+gist: Without a root the reciprocal of the polynomial is a bounded holomorphic function.
+body: |-
+  *The idea*
+
+  A polynomial is large far away from $0$. If it has no root, $\frac1p$ is holomorphic on the whole plane and bounded.
+
+  *The argument*
+
+  *Step 1.* We have $|p(z)|\to\infty$ as $|z|\to\infty$. For $z\ne0$, $p(z)=z^n\bigl(c_n+\frac{c_{n-1}}z+\cdots+\frac{c_0}{z^n}\bigr)$. The bracket tends to $c_n\ne0$.
+
+  *Step 2.* The polynomial $p$ has a root. Otherwise $f=\frac1p$ is holomorphic on $\mathbb C$. By the first step $|f|\le1$ outside some disc. On the closed disc the continuous function $|f|$ is bounded. By [[ana.complex.liouville]] $f$ is constant, and so is $p$. This contradicts the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.fundamental-algebra
+requires:
+- atom: ana.complex.liouville
+  capability: apply
+  reason: Conclude that a bounded function is constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $|p(z)|\to\infty$ as $|z|\to\infty$.
+  title: Growth
+- id: s2
+  output: The polynomial $p$ has a root.
+  title: A root exists
+  after:
+  - s1
+hypotheses:
+- hypothesis: $n\ge1$ and $c_n\ne0$.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,17 @@
+id: ana.complex.primitive
+kind: statement
+cluster: ana-complex
+status: draft
+title: Antiderivatives on a disc
+gist: If integrals around triangles vanish, the integral from the centre defines an antiderivative.
+body: Let $D$ be an open disc and $f:D\to\mathbb C$ continuous, with $\int_{\partial\Delta}f(z)\,dz=0$ for every
+  triangle $\Delta\subseteq D$. There is a holomorphic $F:D\to\mathbb C$ with $F'=f$. In particular $\int_\gamma
+  f(z)\,dz=0$ for every closed path $\gamma$ in $D$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: Know integrals along paths.

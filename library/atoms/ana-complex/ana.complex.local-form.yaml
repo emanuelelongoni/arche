@@ -1,0 +1,18 @@
+id: ana.complex.local-form
+kind: statement
+cluster: ana-complex
+status: draft
+title: Zeros have whole orders
+gist: Near a zero a holomorphic function looks like a power, unless it vanishes completely.
+body: |-
+  Let $f$ be holomorphic on an open set $U$, and let $a\in U$. Either $f$ is $0$ on some disc around $a$, or there are exactly one $m\ge0$ and exactly one holomorphic $g:U\to\mathbb C$ with
+  $$f(z)=(z-a)^mg(z)\quad\text{on }U,\qquad g(a)\ne0.$$
+  The number $m$ is called the *order* of the zero $a$. In the second case $f$ has no zeros near $a$, except possibly $a$ itself.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.analytic
+  capability: read
+  reason: Know that holomorphic functions are power series.

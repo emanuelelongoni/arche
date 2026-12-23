@@ -1,0 +1,20 @@
+id: ana.complex.power-series
+kind: statement
+cluster: ana-complex
+status: draft
+title: Power series are holomorphic
+gist: Inside its disc of convergence a power series may be differentiated term by term.
+body: Let $f(z)=\sum_{k\ge0}a_kz^k$ converge for all $z$ with $|z|<R$, where $0<R\le\infty$. Then $f$ is holomorphic
+  for $|z|<R$, the series $\sum_{k\ge1}ka_kz^{k-1}$ converges there, and it is $f'(z)$. So $f$ has derivatives of
+  all orders, and $a_k=\frac{f^{(k)}(0)}{k!}$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.series.radius
+  capability: read
+  reason: Know the disc of convergence.
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: Know the complex derivative.

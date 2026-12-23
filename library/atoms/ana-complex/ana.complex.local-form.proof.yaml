@@ -1,0 +1,46 @@
+id: ana.complex.local-form.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: The first coefficient that is not zero
+gist: Take the first nonzero term of the power series out as a factor.
+body: |-
+  *The idea*
+
+  Near $a$ the function is $a_m(z-a)^m+a_{m+1}(z-a)^{m+1}+\cdots$ Take out $(z-a)^m$.
+
+  *The argument*
+
+  *Step 1.* If $f$ is not $0$ on any disc around $a$, there are $m$ and $g$ as claimed. By [[ana.complex.analytic]] $f(z)=\sum a_k(z-a)^k$ near $a$, and some $a_k\ne0$. Let $m$ be the least such $k$. Let $g(z)=\sum_{k\ge m}a_k(z-a)^{k-m}$ near $a$, and $g(z)=\frac{f(z)}{(z-a)^m}$ for the other $z\in U$. The two formulas agree where both make sense. By [[ana.complex.power-series]] $g$ is holomorphic near $a$, and $g(a)=a_m\ne0$.
+
+  *Step 2.* The number $m$ and the function $g$ are unique, and $f(z)\ne0$ for $z\ne a$ near $a$. If $(z-a)^mg=(z-a)^nh$ with $m<n$, then $g(z)=(z-a)^{n-m}h(z)$ for $z\ne a$, and by continuity $g(a)=0$. So $m=n$, and $g=h$. Since $g$ is continuous, it has no zero near $a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.local-form
+requires:
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Expand the function around the point.
+- atom: ana.complex.power-series
+  capability: apply
+  reason: Know that the remaining series is holomorphic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f$ is not $0$ on any disc around $a$, there are $m$ and $g$ as claimed.
+  title: The factor
+- id: s2
+  output: The number $m$ and the function $g$ are unique, and $f(z)\ne0$ for $z\ne a$ near $a$.
+  title: Uniqueness and isolated zeros
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is holomorphic.
+  used_in:
+  - s1

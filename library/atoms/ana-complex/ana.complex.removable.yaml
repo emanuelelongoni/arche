@@ -1,0 +1,19 @@
+id: ana.complex.removable
+kind: statement
+cluster: ana-complex
+status: draft
+title: Isolated singularities
+gist: At a missing point a holomorphic function is harmless, or it has a pole, or it comes near every number.
+body: "Let $U\\subseteq\\mathbb C$ be open, $a\\in U$, and let $f$ be holomorphic on $U$ without the point $a$.\
+  \ \n\n(a) If $f$ is bounded near $a$, there is a holomorphic function on $U$ that agrees with $f$ for $z\\ne a$.\n\
+  \n(b) If there is no $k\\ge0$ for which $(z-a)^kf(z)$ is bounded near $a$, then $f$ comes near every number: for\
+  \ all $c\\in\\mathbb C$ and all $\\varepsilon,\\delta>0$ there is $z\\in U$ with $0<|z-a|<\\delta$ and $|f(z)-c|<\\\
+  varepsilon$."
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.local-form
+  capability: read
+  reason: Know the order of a zero.

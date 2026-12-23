@@ -1,0 +1,56 @@
+id: ana.complex.removable.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: Multiply by a square
+gist: Two extra factors z - a make the function differentiable at the missing point.
+body: |-
+  *The idea*
+
+  If $f$ is bounded, $(z-a)^2f(z)$ is so small near $a$ that it has the derivative $0$ there. Its power series begins with the square, and we can divide by it. For part (b), a number $c$ that $f$ avoids makes $\frac1{f-c}$ bounded.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $h(z)=(z-a)^2f(z)$ for $z\ne a$ and $h(a)=0$. Then $\frac{h(z)-h(a)}{z-a}=(z-a)f(z)\to0$, so $h$ is holomorphic on $U$ with $h(a)=h'(a)=0$. By [[ana.complex.analytic]] $h(z)=(z-a)^2\sum_{k\ge0}a_{k+2}(z-a)^k$ near $a$. The sum is holomorphic near $a$ and agrees with $f$ for $z\ne a$.
+
+  *Step 2.* Part (b) holds. Suppose that $|f(z)-c|\ge\varepsilon$ for all $z\in U$ with $0<|z-a|<\delta$. Then $h=\frac1{f-c}$ is bounded there. By the first step it extends to a holomorphic function at $a$. This function is not $0$ for $z\ne a$, so $h(z)=(z-a)^kg(z)$ with $k\ge0$ and $g(a)\ne0$ by [[ana.complex.local-form]]. Hence $(z-a)^kf(z)=c(z-a)^k+\frac1{g(z)}$ is bounded near $a$, against the assumption. $\blacksquare$
+
+  *Remarks*
+
+  Part (b) is the theorem of Casorati and Weierstrass. An example is $e^{1/z}$ at $0$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.removable
+requires:
+- atom: ana.complex.local-form
+  capability: apply
+  reason: Take out factors z - a.
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Expand the modified function around the point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Bounded functions
+- id: s2
+  output: Part (b) holds.
+  title: The other case
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is holomorphic outside $a$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f$ is bounded near $a$, in part (a).
+  used_in:
+  - s1

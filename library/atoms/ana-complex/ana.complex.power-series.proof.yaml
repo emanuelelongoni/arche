@@ -1,0 +1,51 @@
+id: ana.complex.power-series.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: Comparing with a slightly larger disc
+gist: A little room inside the disc of convergence pays for the factors that differentiation brings.
+body: |-
+  *The idea*
+
+  The difference quotient of $z^k$ differs from $kz^{k-1}$ by at most $|h|k^2s^{k-2}$ for points of absolute value at most $s$. The sum of these errors is a multiple of $|h|$.
+
+  *The argument*
+
+  Let $0<s<r<R$.
+
+  *Step 1.* The series $\sum_kk^2|a_k|s^k$ converges. The terms $a_kr^k$ are bounded, say $|a_k|r^k\le C$. So $k^2|a_k|s^k\le Ck^2\bigl(\frac sr\bigr)^k$, and $\sum k^2q^k$ converges for $0\le q<1$ by the ratio test. The series $\sum ka_kz^{k-1}$ converges for $|z|\le s$ by comparison.
+
+  *Step 2.* For $|z|<s$ we have $f'(z)=\sum_{k\ge1}ka_kz^{k-1}$. Let $h\ne0$ with $|z+h|\le s$. Then $\frac{(z+h)^k-z^k}h=\sum_{j=0}^{k-1}(z+h)^jz^{k-1-j}$, and $|(z+h)^j-z^j|\le j|h|s^{j-1}$ by the same formula. So for $k\ge2$
+  $$\Bigl|\frac{(z+h)^k-z^k}h-kz^{k-1}\Bigr|\le\sum_{j=0}^{k-1}j|h|s^{k-2}\le k^2|h|s^{k-2}.$$
+  Multiply by $|a_k|$ and add. The difference quotient of $f$ differs from the series by at most $|h|s^{-2}\sum k^2|a_k|s^k$, which tends to $0$. The last claim follows by repeated differentiation at $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.power-series
+requires:
+- atom: ana.series.radius
+  capability: apply
+  reason: Know that the terms are bounded in a larger disc.
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: Compare with a convergent series of numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The series $\sum_kk^2|a_k|s^k$ converges.
+  title: The new series converge
+- id: s2
+  output: For $|z|<s$ we have $f'(z)=\sum_{k\ge1}ka_kz^{k-1}$.
+  title: The derivative
+  after:
+  - s1
+hypotheses:
+- hypothesis: The series converges for $|z|<R$.
+  used_in:
+  - s1
+  - s2

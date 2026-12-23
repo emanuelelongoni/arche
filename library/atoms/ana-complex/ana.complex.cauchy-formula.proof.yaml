@@ -1,0 +1,69 @@
+id: ana.complex.cauchy-formula.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: A quotient with a harmless point
+gist: The difference quotient at a point is continuous there, so its integral around the circle is zero.
+body: |-
+  *The idea*
+
+  Subtract $f(z)$ in the numerator. The quotient $\frac{f(w)-f(z)}{w-z}$ is a function of $w$ that is continuous also at $w=z$, so its integral is $0$. What remains is $f(z)$ times the integral of $\frac1{w-z}$.
+
+  *The argument*
+
+  The closed disc is compact, so some larger open disc $D$ with the same centre also lies in $U$.
+
+  *Step 1.* The integral of $f$ over the circle is $0$. By [[ana.complex.goursat]] the integrals around all triangles in $D$ vanish. Use [[ana.complex.primitive]].
+
+  *Step 2.* For $|z-a|<r$ we have $\int_{|w-a|=r}\frac{f(w)-f(z)}{w-z}\,dw=0$. Let $g(w)$ be the integrand for $w\ne z$ and $g(z)=f'(z)$. This function is continuous on $D$, and differentiable at every $w\ne z$. Again use [[ana.complex.goursat]] and [[ana.complex.primitive]].
+
+  *Step 3.* For $|z-a|<r$ we have $\int_{|w-a|=r}\frac{dw}{w-z}=2\pi i$. On the circle
+  $$\frac1{w-z}=\frac1{(w-a)-(z-a)}=\sum_{k\ge0}\frac{(z-a)^k}{(w-a)^{k+1}},$$
+  and the series converges uniformly, because $|z-a|<r$. So it may be integrated term by term [[ana.integral.uniform-limit]]. With $w=a+re^{it}$ the integral of $(w-a)^{-k-1}$ is $\int_0^{2\pi}ir^{-k}e^{-ikt}\,dt$. This is $2\pi i$ for $k=0$ and $0$ for $k\ge1$.
+
+  *Step 4.* The formula holds. By the second step the integral of $\frac{f(w)}{w-z}$ equals $f(z)$ times the integral of $\frac1{w-z}$. For $z=a$ insert $w=a+re^{it}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.cauchy-formula
+requires:
+- atom: ana.complex.goursat
+  capability: apply
+  reason: Know that integrals around triangles vanish.
+- atom: ana.complex.primitive
+  capability: apply
+  reason: Pass from triangles to a circle.
+- atom: ana.integral.uniform-limit
+  capability: apply
+  reason: Integrate a geometric series term by term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The integral of $f$ over the circle is $0$.
+  title: The first claim
+- id: s2
+  output: For $|z-a|<r$ we have $\int_{|w-a|=r}\frac{f(w)-f(z)}{w-z}\,dw=0$.
+  title: The difference quotient
+- id: s3
+  output: For $|z-a|<r$ we have $\int_{|w-a|=r}\frac{dw}{w-z}=2\pi i$.
+  title: The integral of the kernel
+- id: s4
+  output: The formula holds.
+  title: The formula
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $f$ is holomorphic on $U$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The closed disc lies in $U$.
+  used_in:
+  - s1
+  - s2

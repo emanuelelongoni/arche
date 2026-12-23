@@ -1,0 +1,18 @@
+id: ana.complex.goursat
+kind: statement
+cluster: ana-complex
+status: draft
+title: The integral over a triangle
+gist: If a function has a complex derivative, its integral around a triangle vanishes, without any assumption on
+  the derivative.
+body: |-
+  Let $U\subseteq\mathbb C$ be open, let $p\in U$, and let $f:U\to\mathbb C$ be continuous, and complex differentiable at every point of $U$ except possibly at $p$. Let $\Delta\subseteq U$ be a closed triangle with its interior, and let $\partial\Delta$ be the path once around it. Then
+  $$\int_{\partial\Delta}f(z)\,dz=0.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.complex.holomorphic
+  capability: read
+  reason: Know integrals along paths.

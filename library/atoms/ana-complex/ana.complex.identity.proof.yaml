@@ -1,0 +1,48 @@
+id: ana.complex.identity.proof
+kind: proof
+cluster: ana-complex
+status: draft
+title: Agreement spreads
+gist: The set where the functions agree nearby is open, and so is the rest.
+body: |-
+  *The idea*
+
+  Consider $h=f-g$. Its zeros accumulate at $a$, so $h$ is $0$ near $a$. The region where $h$ vanishes can have no edge inside $U$.
+
+  *The argument*
+
+  Let $h=f-g$.
+
+  *Step 1.* The function $h$ is $0$ on a disc around $a$. The points $z_n$ are zeros of $h$ different from $a$ and arbitrarily close to it. By [[ana.complex.local-form]] this is possible only in the first case there.
+
+  *Step 2.* We have $h=0$ on $U$. Let $A$ be the set of points of $U$ around which $h$ is $0$ on some disc. It is open. If $z\in U$ is not in $A$, then by [[ana.complex.local-form]] $h$ has no zeros near $z$, except possibly $z$. So no point near $z$ lies in $A$, and the complement of $A$ in $U$ is open too. By the first step $A$ is not empty. Since $U$ is connected, $A=U$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.complex.identity
+requires:
+- atom: ana.complex.local-form
+  capability: apply
+  reason: Conclude from many zeros that the difference vanishes nearby.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $h$ is $0$ on a disc around $a$.
+  title: Agreement near the limit
+- id: s2
+  output: We have $h=0$ on $U$.
+  title: Two open sets
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a$ is a limit of points of agreement.
+  used_in:
+  - s1
+- hypothesis: $U$ is connected.
+  used_in:
+  - s2

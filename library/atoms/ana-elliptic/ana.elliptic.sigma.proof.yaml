@@ -25,6 +25,9 @@ source:
 references: []
 proves: ana.elliptic.sigma
 requires:
+- atom: ana.conformal.weierstrass
+  capability: apply
+  reason: Estimate the factors of the product as in its proof.
 - atom: ana.conformal.products
   capability: apply
   reason: Show that the product converges.
@@ -54,3 +57,13 @@ steps:
   title: The quotient
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Elliptic/Sigma.lean
+  declaration: Arche.Lessons.Elliptic.Sigma.prescribed
+  scope: 'Both directions for families a, b indexed by Fin n with repetitions: there is an elliptic function, holomorphic
+    off the classes of the b_j, whose order at every z is the number of a_i equivalent to z minus the number of
+    b_j equivalent to z, exactly if the difference of the sums is in the lattice. Step 1 is the theorem entire (the
+    product converges, entire, simple zeros exactly in the lattice, by Archē''s certificate for ana.conformal.products),
+    step 2 is quasi, step 3 the quotient. In step 2 the relation is obtained off the lattice and extended by continuity,
+    instead of calling the quotient entire. The bound |1-E₂(x)| ≤ |x|³ and Liouville (d) are cited from TauCeti;
+    its sigma function is not used.'

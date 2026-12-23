@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. By [[ana.elliptic.equation]] the values lie in $E$. Let $(x,y)\in E$. By [[ana.elliptic.liouville]] (c) there is $z$ with $\wp(z)=x$. Then $\wp'(z)=\pm y$. As $\wp'(-z)=-\wp'(z)$, $z$ or $-z$ is sent to $(x,y)$. Let $z,z'$ have the same image. As $\wp$ has the order $2$ and is even, $z'$ is equivalent to $z$ or $-z$. In the second case $\wp'(z)=\wp'(z')=-\wp'(z)$, so $\wp'(z)=0$. The three half periods are zeros of $\wp'$, which has the order $3$. So $z$ is equivalent to a half period, and $-z$ is equivalent to $z$.
+  *Step 1.* Part (a) holds. By [[ana.elliptic.equation]] the values lie in $E$. Let $(x,y)\in E$. By [[ana.elliptic.liouville]] (c) there is $z$ with $\wp(z)=x$. Then $\wp'(z)=\pm y$. As $\wp'(-z)=-\wp'(z)$, $z$ or $-z$ is sent to $(x,y)$. Let $z,z'$ have the same image. Then $z'$ is equivalent to $z$ or $-z$, since $\wp$ has the order $2$ and is even: if $z$ and $-z$ are not equivalent, they are the two points where $\wp$ has the value $x$, and if they are equivalent, then $\wp'(z)=\wp'(-z)=-\wp'(z)$, so $\wp'(z)=0$ and $z$ counts twice. In the second case $\wp'(z)=\wp'(z')=-\wp'(z)$, so $\wp'(z)=0$. The three half periods are zeros of $\wp'$, which has the order $3$. So $z$ is equivalent to a half period, and $-z$ is equivalent to $z$.
 
   *Step 2.* Part (b) holds. If the points lie on a line $y=Ax+B$, then $u,v,w$ are zeros of $\wp'-A\wp-B$, a function whose only pole is $0$ with the order $3$. These are all its zeros, and by [[ana.elliptic.liouville]] (d) their sum is in $\Lambda$. A line $x=c$ contains at most two of the points. Conversely let $u+v+w\in\Lambda$. If $u+v\in\Lambda$, then $w\in\Lambda$, which is excluded. So the points of $u$ and $v$ have different first coordinates and lie on a line $y=Ax+B$. The third zero of $\wp'-A\wp-B$ is equivalent to $-u-v$, so to $w$. $\blacksquare$
 source:
@@ -20,6 +20,9 @@ source:
 references: []
 proves: ana.elliptic.curve
 requires:
+- atom: ana.elliptic.equation
+  capability: apply
+  reason: Know that the values lie on the curve.
 - atom: ana.elliptic.liouville
   capability: apply
   reason: Count and add the zeros of elliptic functions.
@@ -37,3 +40,11 @@ steps:
   title: Lines
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Elliptic/Curve.lean
+  declaration: Arche.Lessons.Elliptic.Curve.curve
+  scope: 'Part (a) as a bijection from the quotient of ℂ by the lattice to the affine cubic with one further point,
+    given by z ↦ (℘ z, ℘'' z) and 0 ↦ O. Part (b) as an equivalence for three pairwise inequivalent parameters,
+    with Mathlib''s Collinear over ℂ in ℂ². The proof counts zeros with orders as the text does: two for ℘-x, the
+    three half periods for ℘'', and three with sum in the lattice for ℘''-A℘-B; these counts are cited from TauCeti
+    (Liouville), the differential equation from Mathlib.'

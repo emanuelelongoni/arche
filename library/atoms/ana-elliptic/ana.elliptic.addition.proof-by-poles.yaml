@@ -14,7 +14,7 @@ body: |-
   Let $v$ be fixed with $2v\notin\Lambda$. The case $2v\in\Lambda$ follows by continuity in $v$. Let $q(u)=\frac{\wp'(u)-\wp'(v)}{\wp(u)-\wp(v)}$ and
   $$F(u)=\wp(u+v)+\wp(u)+\wp(v)-\frac14q(u)^2.$$
 
-  *Step 1.* $F$ is constant. Poles are possible only at points equivalent to $v$, $-v$ and $0$. At $v$ the denominator of $q$ has a simple zero, since $\wp'(v)\ne0$, and the numerator is $0$. So $F$ has no pole there. Near $-v$ let $h=u+v$. The numerator tends to $-2\wp'(v)$, and the denominator is $-\wp'(v)h+\cdots$. So $q=\frac2h+\cdots$ and $\frac{q^2}4=\frac1{h^2}+\frac ch+\cdots$ with some $c$. So $F$ has at most a simple pole at $-v$. Near $0$
+  *Step 1.* $F$ is constant. Poles are possible only at points equivalent to $v$, $-v$ and $0$. At $v$ the denominator of $q$ has a simple zero, since $\wp'(v)\ne0$, and the numerator is $0$. So $F$ has no pole there. Near $-v$ let $h=u+v$. The numerator tends to $-2\wp'(v)$, and the denominator is $-\wp'(v)h+\cdots$. So $q=\frac2h+\cdots$ and $\frac{q^2}4=\frac1{h^2}+\frac ch+\cdots$ with some $c$. So $F$ has at most a simple pole at $-v$. Near $0$ we have $\wp(u)=\frac1{u^2}+O(u^2)$ by [[ana.elliptic.weierstrass]], since the sum of the other terms is an even function with the value $0$ at $0$. So
   $$q(u)=\frac{-\frac2{u^3}-\wp'(v)+O(u)}{\frac1{u^2}-\wp(v)+O(u^2)}=-\frac2u-2\wp(v)u+O(u^2),\qquad\frac{q^2}4=\frac1{u^2}+2\wp(v)+O(u).$$
   So $F$ has no pole at $0$. An elliptic function with at most one simple pole in a parallelogram has none and is constant, by [[ana.elliptic.liouville]].
 
@@ -27,6 +27,9 @@ source:
 references: []
 proves: ana.elliptic.addition
 requires:
+- atom: ana.elliptic.weierstrass
+  capability: apply
+  reason: Know the poles and the expansion at zero.
 - atom: ana.elliptic.liouville
   capability: apply
   reason: Conclude that a function with at most one simple pole is constant.
@@ -44,3 +47,11 @@ steps:
   title: The value at zero
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Elliptic/AdditionPoles.lean
+  declaration: Arche.Lessons.Elliptic.AdditionPoles.addition
+  scope: 'The same statement by the second route: for 2v outside the lattice F has no pole at v and at 0 and at
+    most a simple one at -v, so it is constant (constant), and its limit at 0 is 0 (vanishes); the case of 2v in
+    the lattice follows by continuity in v. Neither the differential equation nor the sum of the zeros is used.
+    That an elliptic function of order at most one is constant, and that ℘ takes each value twice, are cited from
+    TauCeti (Liouville); the coefficient c of the simple pole is not computed, as in the text.'

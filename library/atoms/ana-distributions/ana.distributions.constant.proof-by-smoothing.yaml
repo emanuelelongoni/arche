@@ -7,13 +7,13 @@ gist: The averages of a distribution with derivative zero are constant functions
 body: |-
   *The idea*
 
-  This proves (a) for a smooth function in the usual way and passes to the limit.
+  This proves (a) for a smooth function in the usual way and passes to the limit. Part (b) is taken from Step 3 of [[ana.distributions.constant.proof]].
 
   *The argument*
 
   *Step 1.* Each $T_\varepsilon$ is constant on the interval $J_\varepsilon$. By [[ana.distributions.smoothing]] $T_\varepsilon'=(T')_\varepsilon=0$. Let $c_\varepsilon$ be the constant.
 
-  *Step 2.* The numbers $c_\varepsilon$ converge, and $T(\varphi)=c\int\varphi$ with their limit $c$. Choose $\rho\in\mathcal D(J)$ with $\int\rho=1$. For small $\varepsilon$ we have $c_\varepsilon=\int T_\varepsilon\rho\to T(\rho)$. For each $\varphi\in\mathcal D(J)$ we get $T(\varphi)=\lim c_\varepsilon\int\varphi=T(\rho)\int\varphi$. $\blacksquare$
+  *Step 2.* The numbers $c_\varepsilon$ converge, and $T(\varphi)=c\int\varphi$ with their limit $c$. Choose $\chi\in\mathcal D(J)$ with $\int\chi=1$. For small $\varepsilon$ we have $c_\varepsilon=\int T_\varepsilon\chi\to T(\chi)$. For each $\varphi\in\mathcal D(J)$ we get $T(\varphi)=\lim c_\varepsilon\int\varphi=T(\chi)\int\varphi$. $\blacksquare$
 
   *Remarks*
 
@@ -27,6 +27,10 @@ requires:
 - atom: ana.distributions.smoothing
   capability: apply
   reason: Replace the distribution by smooth functions.
+relations:
+- relation: uses
+  target: ana.distributions.constant.proof
+  reason: Part (b) is proved there.
 parts:
 - id: idea
   title: The idea
@@ -43,3 +47,9 @@ steps:
   title: The limit
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Distributions/ConstantSmoothing.lean
+  declaration: Arche.Lessons.Distributions.ConstantSmoothing.constant_a
+  scope: 'Part (a) only, for every open interval, by the route of the text: T_ε'' = (T'')_ε = 0, so T_ε is a constant
+    c_ε on J_ε, and c_ε → T(χ) gives T(φ) = T(χ)∫φ. Part (b) and the remarks are not formalised here; (b) belongs
+    to the first proof.'

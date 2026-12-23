@@ -17,7 +17,7 @@ body: |-
   $$(-1)^k\int_0^\infty v\varphi^{(k)}dx=\int_0^\infty v^{(k)}\varphi\,dx+\sum_{j=0}^{k-1}(-1)^{k-1-j}\,v^{(j)}(0)\,\varphi^{(k-1-j)}(0).$$
   Here the sum is $0$ for $k<m$, and for $k=m$ it is $v^{(m-1)}(0)\varphi(0)$. Multiply by $a_k$ and add. The integrals on the right add up to $0$, and there remains $a_m\frac1{a_m}\varphi(0)$.
 
-  *Step 3.* Part (c) holds. Let $\omega_n$ be the area of the unit sphere, so $\omega_2=2\pi$ and $\omega_3=4\pi$. Let $M(r)$ be the mean of $\varphi$ on the sphere with the radius $r$ around $0$, and $A(r)=\int_{|x|<r}\Delta\varphi$. By the divergence theorem $A(r)=\omega_nr^{n-1}M'(r)$. The function $E(r)$ satisfies $E'(r)=\frac1{\omega_nr^{n-1}}$ in both cases. So
+  *Step 3.* Part (c) holds. Let $\omega_n$ be the area of the unit sphere, so $\omega_2=2\pi$ and $\omega_3=4\pi$. Let $M(r)$ be the mean of $\varphi$ on the sphere with the radius $r$ around $0$, and $A(r)=\int_{|x|<r}\Delta\varphi$. By the divergence theorem $A(r)=\omega_nr^{n-1}M'(r)$. The function $E(r)$ satisfies $E'(r)=\frac1{\omega_nr^{n-1}}$ in both cases, and $r^{n-1}|E(r)|$ is bounded near $0$, so $E$ is integrable over compact sets. By [[ana.lebesgue.polar]]
   $$\int E\,\Delta\varphi=\int_0^\infty E(r)A'(r)\,dr=-\int_0^\infty E'(r)A(r)\,dr=-\int_0^\infty M'(r)\,dr=M(0)=\varphi(0).$$
   There are no contributions from the ends: $|A(r)|\le Cr^n$ near $0$, so $E(r)A(r)\to0$, and for large $r$ we have $A(r)=0$, since $M'(r)=0$ there. $\blacksquare$
 source:
@@ -29,6 +29,9 @@ requires:
 - atom: ana.forms.divergence
   capability: apply
   reason: Turn an integral of the Laplacian over a ball into one over the sphere.
+- atom: ana.lebesgue.polar
+  capability: apply
+  reason: Integrate over the spheres around the origin.
 parts:
 - id: idea
   title: The idea
@@ -44,3 +47,11 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: The Laplacian
+lean:
+  path: lean/Arche/Lessons/Distributions/Fundamental.lean
+  declaration: Arche.Lessons.Distributions.Fundamental.fundamental
+  scope: All three parts by the steps of the text, with complex coefficients in (a) and (b); the existence of the
+    solution v in (b) is not proved, since the statement supposes it. Part (c) takes A(r) = ω_n r^{n-1}M'(r) from
+    the certificate of the divergence theorem on balls, treats the real and the imaginary part of φ separately,
+    and also proves that log|x| on ℝ² and 1/|x| on ℝ³ are integrable over compact sets, which the text does not
+    mention.

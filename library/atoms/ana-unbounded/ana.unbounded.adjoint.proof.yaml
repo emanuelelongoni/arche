@@ -71,3 +71,11 @@ hypotheses:
 - hypothesis: $A$ is closable in the formula for $A^{**}$.
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Unbounded/Adjoint.lean
+  declaration: Arche.Lessons.Unbounded.Adjoint.adjoint
+  scope: Parts (a), (b), (c) for every densely defined operator in a complex Hilbert space, and the remark that
+    a closed operator satisfies A** = A. The proof turns the graph by J(x,y) = (y,-x) in the Hilbert space H x H
+    and uses that the closure of a subspace is its double orthogonal complement (Mathlib); no theorem of a library
+    on the double adjoint is used. The inner product is linear in the second variable. The mention of the operator
+    E is not part of this theorem; it is certified with ana.unbounded.eg-evaluation.

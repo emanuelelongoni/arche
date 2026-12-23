@@ -84,3 +84,14 @@ steps:
 - id: s6
   output: The eigenvalues and eigenvectors of $P_\theta$ are those in (d).
   title: The eigenvalues
+lean:
+  path: lean/Arche/Lessons/Unbounded/Momentum.lean
+  declaration: Arche.Lessons.Unbounded.Momentum.momentum
+  scope: All parts (a) to (d), on L² of the Lebesgue measure restricted to ℝ, (0,∞) or (0,1); W(I) consists of the
+    classes of continuous functions on the closed interval with the integral formula, and the endpoints are the
+    points of the frontier. The first three steps (in Derivative.lean and Interval.lean) are proved for every open
+    interval; P* = Q by testing with integrals of functions of mean zero, P closed by P** = Q*. The interval [a,b]
+    of step 2 is taken inside the open interval and the constants are then glued. Part (d) contains the self-adjoint
+    extensions P_θ, all eigenvalues, and a Hilbert basis of L²(0,1) made of the given functions; the density of
+    the trigonometric polynomials enters in the form of Parseval's identity from Mathlib. The indices are algebraic
+    dimensions (1 or 0). The inner product is linear in the second variable.

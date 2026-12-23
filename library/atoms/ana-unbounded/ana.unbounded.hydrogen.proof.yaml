@@ -69,3 +69,12 @@ steps:
   title: The lower bound
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Unbounded/Hydrogen.lean
+  declaration: Arche.Lessons.Unbounded.Hydrogen.hydrogen
+  scope: 'For every Z > 0: the operator Cu = -Δu - (Z/|x|)u with domain the Schwartz functions, seen in L²(ℝ³),
+    has values in L², is symmetric and essentially self-adjoint (its closure is self-adjoint), and the closure satisfies
+    the bound -Z²/4. The proof follows the four steps: division by 4π²|ξ|² ± i on the Fourier side, the bound ‖Bu‖
+    ≤ ½‖Au‖ + 2Z²‖u‖ from Hardy''s inequality, Kato-Rellich (b), and passage to the limit. Mathlib''s inner product
+    is linear in the second variable; the sentence of the statement on the unitary group, a citation of Stone''s
+    theorem, is not formalised.'

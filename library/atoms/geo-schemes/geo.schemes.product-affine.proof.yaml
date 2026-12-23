@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Let $R$ be a ring and let $\beta:B\to R$ and $\gamma:C\to R$ be ring maps that agree on $A$; there is exactly one ring map $\delta:B\otimes_AC\to R$ with $\delta(b\otimes1)=\beta(b)$ and $\delta(1\otimes c)=\gamma(c)$. Such a map satisfies $\delta(b\otimes c)=\beta(b)\gamma(c)$, and the elements $b\otimes c$ generate the group $B\otimes_AC$. So there is at most one. The map $(b,c)\mapsto\beta(b)\gamma(c)$ is bilinear over $A$, because $\beta$ and $\gamma$ agree on $A$. So it gives an additive map $\delta$ with $\delta(b\otimes c)=\beta(b)\gamma(c)$. It respects products of elements $b\otimes c$, and so all products, and $\delta(1\otimes1)=1$.
 
-  *Step 2.* The scheme $\operatorname{Spec}(B\otimes_AC)$ is a fibre product. Let $T$ be a scheme. By [[geo.schemes.functor]] morphisms $a:T\to\operatorname{Spec}B$ and $b:T\to\operatorname{Spec}C$ correspond to ring maps $\beta:B\to\Gamma(T)$ and $\gamma:C\to\Gamma(T)$. The composites with the morphisms to $\operatorname{Spec}A$ are equal exactly if $\beta$ and $\gamma$ agree on $A$. Morphisms $c:T\to\operatorname{Spec}(B\otimes_AC)$ correspond to ring maps $\delta$, and the conditions on $c$ say that $\delta(b\otimes1)=\beta(b)$ and $\delta(1\otimes c)=\gamma(c)$ for all $b\in B$, $c\in C$. Apply the first step to $R=\Gamma(T)$. $\blacksquare$
+  *Step 2.* The scheme $\operatorname{Spec}(B\otimes_AC)$ is a fibre product. Let $T$ be a scheme. By [[geo.schemes.functor]] morphisms $u:T\to\operatorname{Spec}B$ and $v:T\to\operatorname{Spec}C$ correspond to ring maps $\beta:B\to\Gamma(T)$ and $\gamma:C\to\Gamma(T)$. The composites with the morphisms to $\operatorname{Spec}A$ are equal exactly if $\beta$ and $\gamma$ agree on $A$. Morphisms $w:T\to\operatorname{Spec}(B\otimes_AC)$ correspond to ring maps $\delta$, and the conditions on $w$ say that $\delta(b\otimes1)=\beta(b)$ and $\delta(1\otimes c)=\gamma(c)$ for all $b\in B$, $c\in C$. Apply the first step to $R=\Gamma(T)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -41,3 +41,11 @@ steps:
   title: Maps to the spectrum
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Schemes/ProductAffine.lean
+  declaration: Arche.Lessons.Schemes.ProductAffine.main
+  scope: Spec(B ⊗_A C) with its two morphisms has the universal property of the fibre product among all schemes,
+    and two fibre products are isomorphic by exactly one isomorphism that commutes with the projections. As in the
+    prose, the ring map from B ⊗_A C is built from a bilinear map and shown to respect products; then morphisms
+    are replaced by ring maps with the certificate of geo.schemes.functor. Mathlib supplies the tensor product as
+    a ring and the linear map of a bilinear map, not its algebra version.

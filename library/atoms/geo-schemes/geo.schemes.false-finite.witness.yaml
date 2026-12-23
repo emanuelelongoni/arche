@@ -28,3 +28,11 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Schemes/FalseFinite.lean
+  declaration: Arche.Lessons.Schemes.FalseFinite.witness
+  scope: 'For every field K the morphism Spec K[x,1/x] -> Spec K[x] is an open immersion, injective with finite
+    fibres, its image is D(x), and D(x) is not closed because the line is irreducible (certificate of geo.schemes.reduced);
+    hence the negation of the claim in every universe. The morphism is not finite, both by the certificate of geo.schemes.finite
+    and directly by the missing common denominator of the powers of 1/x. From Mathlib: K[x,1/x] is the ring of fractions
+    of K[x] for the powers of x, and the spectrum of such a ring is D(x).'

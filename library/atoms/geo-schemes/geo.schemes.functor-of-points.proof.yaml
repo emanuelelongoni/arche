@@ -57,3 +57,11 @@ hypotheses:
 - hypothesis: the maps are bijective, in part (b)
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Schemes/FunctorOfPoints.lean
+  declaration: Arche.Lessons.Schemes.FunctorOfPoints.main_theorem
+  scope: Parts (a), (b) and (c); the rings run through one universe, and Z[t], Z[t,1/t] and Z[x_1,…,x_n]/(f_1,…,f_m)
+    are lifted to it. As in the prose, the morphisms α(j_U) on the affine open sets are glued, α(u) = F∘u is checked
+    on sets D(r) that go to an affine open set, and (b) follows from uniqueness. In (c) the correspondences are
+    given by the explicit maps (values of the variables); their compatibility with ring maps R → R' is not stated.
+    Mathlib supplies the gluing of morphisms and the ring maps from polynomial rings; Yoneda's lemma is not used.

@@ -41,3 +41,12 @@ steps:
   title: Not affine
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Schemes/PuncturedPlane.lean
+  declaration: Arche.Lessons.Schemes.PuncturedPlane.punctured_plane
+  scope: 'For every field K the open set D(x) u D(y) of Spec K[x,y] is the complement of the point (x,y), the restriction
+    from K[x,y] to its ring of sections is an isomorphism, and it is not isomorphic to the spectrum of any ring.
+    The proof follows the prose: a section is a pair of fractions p/x^m and q/y^n with p y^n = q x^m, and the comparison
+    of monomials shows that x^m divides p; then the inclusion would be an isomorphism of affine schemes by the certificate
+    of geo.schemes.functor, but the origin is not in its image. From Mathlib: the sections over D(f) are the ring
+    of fractions, and the sheaf property.'

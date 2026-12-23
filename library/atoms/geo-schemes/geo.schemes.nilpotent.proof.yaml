@@ -49,3 +49,14 @@ hypotheses:
 - hypothesis: the point x is rational over K, in part (b)
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Schemes/Nilpotent.lean
+  declaration: Arche.Lessons.Schemes.Nilpotent.nilpotent
+  scope: 'Part (a) for every local ring R: the map of stalks at the closed point is a bijection from the morphisms
+    F with F(s) = x to the local ring maps from the stalk at x to R. Part (b) for every scheme over a field K and
+    every point x rational over K: a bijection from the morphisms Spec K[e] -> X over K with image x to the K-linear
+    maps m_x/m_x^2 -> K, with the formula f(x) + l(f - f(x)) e for the map of stalks; also that K[e] is local with
+    one prime ideal. The proof follows the prose: F maps into an affine open set, the certificate of geo.schemes.functor
+    turns it into a ring map, and this extends to the local ring; then the product rule. From Mathlib: the stalk
+    of an affine open set is a ring of fractions, the stalk of Spec R at the closed point is R, and factorisation
+    through an open immersion. The equivalence of Mathlib for local rings is not used.'

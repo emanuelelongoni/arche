@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Let $\varphi:A\to B$ be a ring map such that $B$ is a finitely generated $A$-module, and let $J$ be an ideal of $B$ and $I=\varphi^{-1}(J)$; then the image of $V(J)$ in $\operatorname{Spec}A$ is $V(I)$. If $J\subseteq Q$, then $I\subseteq\varphi^{-1}(Q)$. So the image lies in $V(I)$. Conversely let $P\in V(I)$. The ring $A/I$ is a subring of $B/J$, and $B/J$ is a finitely generated module over it. By (c) in [[ring.comm.integral]] $B/J$ is integral over $A/I$. By (d) of [[ring.comm.going-up]] there is a prime ideal of $B/J$ whose intersection with $A/I$ is $P/I$. It is $Q/J$ for a prime ideal $Q$ of $B$, and $\varphi^{-1}(Q)=P$. For $J=0$ and injective $\varphi$ we have $I=0$, and this is (c).
 
-  *Step 2.* If $B$ is a finitely generated $A$-module by $\varphi:A\to B$ and $P$ is a prime ideal of $A$, there are only finitely many prime ideals $Q$ of $B$ with $\varphi^{-1}(Q)=P$. Let $S=\varphi(A\setminus P)$, and let $C=S^{-1}B/PS^{-1}B$. By [[ring.comm.fraction-ideals]] the prime ideals $Q$ in question correspond to prime ideals of $C$: they are those that contain $\varphi(P)$ and do not meet $S$. The ring $C$ is spanned by finitely many elements, say $m$, over the field $k=A_P/PA_P$. Let $Q_1,\ldots,Q_r$ be different prime ideals of $C$. Each $C/Q_i$ is a domain of finite dimension over $k$. Multiplication by an element that is not $0$ is injective, and so it is bijective. Hence $C/Q_i$ is a field, and $Q_i$ is maximal. So $Q_i+Q_j=C$ for $i\ne j$, and by the Chinese remainder theorem $C\to C/Q_1\times\cdots\times C/Q_r$ is surjective. The right side has a dimension of at least $r$. So $r\le m$.
+  *Step 2.* If $B$ is a finitely generated $A$-module by $\varphi:A\to B$ and $P$ is a prime ideal of $A$, there are only finitely many prime ideals $Q$ of $B$ with $\varphi^{-1}(Q)=P$. Let $S=\varphi(A\setminus P)$, and let $C=S^{-1}B/PS^{-1}B$. By [[ring.comm.fraction-ideals]] the prime ideals $Q$ in question correspond to prime ideals of $C$: they are those that contain $\varphi(P)$ and do not meet $S$. The ring $C$ is spanned by finitely many elements, say $m$, over the field $k=A_P/PA_P$. Let $Q_1,\ldots,Q_r$ be different prime ideals of $C$. Each $C/Q_i$ is a domain of finite dimension over $k$. Multiplication by an element that is not $0$ is injective, and so it is bijective. Hence $C/Q_i$ is a field, and $Q_i$ is maximal. So $Q_i+Q_j=C$ for $i\ne j$, and by the Chinese remainder theorem [[ring.crt.family]] $C\to C/Q_1\times\cdots\times C/Q_r$ is surjective. The right side has a dimension of at least $r$. So $r\le m$.
 
   *Step 3.* Parts (a) and (b) hold. Let $U$ be one of the affine open sets in the definition. Then $F(Z)\cap U$ is the image of $Z\cap F^{-1}(U)$, which is closed in $U$ by the first step. Since such sets $U$ cover $X$, the set $F(Z)$ is closed. A point $x$ lies in some $U$, and $F^{-1}(x)\subseteq F^{-1}(U)$ is finite by the second step. $\blacksquare$
 source:
@@ -32,6 +32,9 @@ requires:
 - atom: ring.comm.fraction-ideals
   capability: apply
   reason: Describe the prime ideals over a given one.
+- atom: ring.crt.family
+  capability: apply
+  reason: Map a ring onto a product of residue fields.
 parts:
 - id: idea
   title: The idea
@@ -60,3 +63,12 @@ hypotheses:
 - hypothesis: the map A to B is injective, in part (c)
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Schemes/Finite.lean
+  declaration: Arche.Lessons.Schemes.Finite.finite_morphisms
+  scope: 'Parts (a), (b) and (c) for schemes in one universe, with the definition of a finite morphism from the
+    atom (a cover by affine open sets U with affine inverse image and O(F^-1 U) finitely generated over O(U)), not
+    the definition of Mathlib. The proof follows the three steps: the image of V(J) is V(I) by going-up for A/I
+    in B/J; at most dim C prime ideals in C = S^-1B/PS^-1B by the Chinese remainder theorem; then the affine pieces.
+    From Mathlib: going-up for integral extensions, that finitely generated modules give integral elements, prime
+    ideals of rings of fractions, and the description of F over an affine piece as Spec of the map of sections.'

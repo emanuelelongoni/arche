@@ -49,8 +49,6 @@ steps:
 - id: s3
   output: If $X$ is affine, every ring map $\varphi:A\to\Gamma(X)$ is $F^\sharp$ for some $F$.
   title: Morphisms from affine schemes
-  after:
-  - s2
 - id: s4
   output: For every scheme $X$ and every ring map $\varphi:A\to\Gamma(X)$ there is $F$ with $F^\sharp=\varphi$.
   title: Existence
@@ -63,3 +61,11 @@ steps:
   after:
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/Schemes/Functor.lean
+  declaration: Arche.Lessons.Schemes.Functor.main
+  scope: 'Parts (a), (b), (c) and the three last claims, with affine meaning isomorphic to some Spec A. The five
+    steps of the prose are followed: units and local maps of stalks, uniqueness on points and on the sets D(a),
+    the affine case, gluing over all affine open sets. Mathlib supplies O(D(a)) = A_a, the gluing of morphisms,
+    and the isomorphism of an affine scheme with Spec of its global sections; the adjunction between Γ and Spec
+    is not cited (Mathlib uses it to construct that isomorphism).'

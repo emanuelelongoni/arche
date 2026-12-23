@@ -58,3 +58,15 @@ steps:
   after:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/ProofTheory/Calculus.lean
+  declaration: Arche.Lessons.ProofTheory.Calculus.calculus
+  scope: 'Parts (a), (b) and (c) for every countable language with function symbols and constants and with the parameters
+    indexed by ℕ. Formulas, derivations and the relation "arises from a part by inserting closed terms" are inductive
+    definitions of our own in Sequents.lean (languages and terms are Mathlib''s); sequents are finite sets, structures
+    are nonempty, and validity quantifies over the interpretation of the parameters. Follows the four steps: soundness
+    (proved for structures in every universe), the search tree with a numbering in which each pair (formula, term)
+    occurs infinitely often, the structure of the closed terms with P true exactly if P is not on the infinite branch,
+    and (c) rule by rule. Differences: validity in (a) is about structures in one universe that contains the language,
+    and Kőnig''s lemma is used in the form that a vertex above which not all branches end has a successor of the
+    same kind.'

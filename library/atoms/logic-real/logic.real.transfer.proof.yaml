@@ -42,3 +42,11 @@ steps:
   title: The algorithm
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/RealClosed/Transfer.lean
+  declaration: Arche.Lessons.RealClosed.Transfer.transfer
+  scope: (a) for sentences with constants from R and real closed fields R ⊆ S in any universes, (b) for all real
+    closed fields in the lowest universe and for each single one in any universe, and (c) as a function on sentences
+    that Lean compiles, with a proof that its value is "true" exactly for the sentences true in ℝ; the proof is
+    the one of the prose, with the procedure of Elimination.lean. That the function is an algorithm is seen from
+    its being a compiled program; computability in the sense of Turing machines and running time are not formalised.

@@ -13,7 +13,7 @@ body: |-
 
   *What is true*
 
-  Such a field $R$ satisfies the same sentences as $\mathbb R$. So the property "every element is smaller than some integer" cannot be expressed by a sentence in this language. An ordered field with this property is isomorphic to a subfield of $\mathbb R$.
+  Such a field $R$ satisfies the same sentences as $\mathbb R$, by [[logic.real.transfer]]. So the property "every element is smaller than some integer" cannot be expressed by a sentence in this language. An ordered field with this property is isomorphic to a subfield of $\mathbb R$.
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -26,6 +26,18 @@ requires:
 - atom: logic.models.compactness
   capability: apply
   reason: Satisfy infinitely many conditions at once.
+- atom: logic.real.transfer
+  capability: read
+  reason: Know that all real closed fields satisfy the same sentences.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/RealClosed/FalseArchimedean.lean
+  declaration: Arche.Lessons.RealClosed.FalseArchimedean.falseArchimedean
+  scope: 'A real closed field with an element above all integers, by compactness as in the prose; ℝ(X) has exactly
+    one order in which X is larger than all real numbers, and X is larger than all real numbers and all integers
+    in its real closure. Also what is true: each real closed field satisfies the same sentences as ℝ, no sentence
+    is true in exactly those real closed fields in which every element is smaller than some integer, and an ordered
+    field with this property is isomorphic, as an ordered field, to a subfield of ℝ (the embedding is taken from
+    Mathlib).'

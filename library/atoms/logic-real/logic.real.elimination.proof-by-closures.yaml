@@ -25,6 +25,9 @@ proves: logic.real.elimination
 compares:
 - logic.real.elimination.proof
 requires:
+- atom: logic.real.closed
+  capability: apply
+  reason: Know where polynomials keep their sign, and describe real closed fields by sentences.
 - atom: logic.real.closure
   capability: apply
   reason: Identify the real closures of the same ordered field.
@@ -51,3 +54,11 @@ steps:
   title: One formula
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/RealClosed/EliminationClosures.lean
+  declaration: Arche.Lessons.RealClosed.EliminationClosures.elimination
+  scope: 'The same statement as for the first proof, with a formula that is chosen, not computed, by the three steps
+    of the prose: a solution in a smaller real closed field and equal signs with the uniqueness of the real closure
+    (SmallFields.lean), then compactness twice; Sturm''s chains are not used, and only the reduction to one quantifier
+    and some notation are shared with the first proof. Differences: one ordered field K embedded in R and R'' stands
+    for ℚ(c) ≅ ℚ(c''), and step 3 uses models in one universe, from which a theorem of Mathlib passes to all universes.'

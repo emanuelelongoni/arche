@@ -18,7 +18,7 @@ body: |-
 
   *Step 2.* The bound holds. Let $\tau$ be a random order, independent of $\sigma$ and uniformly distributed. Fix $\sigma$. The $d_i$ columns with $A_{ic}=1$ are the values of $\sigma$ in $d_i$ rows, and $i$ is one of these. $N_i(\sigma,\tau)$ is the number of those among them that do not come before $i$. In a random order the row $i$ has each place among these $d_i$ rows with the same probability. So $N_i(\sigma,\tau)$ takes each of the values $1,\ldots,d_i$ with probability $\frac1{d_i}$, and the mean of its logarithm is $\frac1{d_i}\log_2(d_i!)$. Take the mean over $\tau$ in the first step.
 
-  For the block matrix the number is $(d!)^{n/d}$. $\blacksquare$
+  For the block matrix every such permutation maps each block of $d$ rows onto the $d$ columns of the same block. There are $d!$ ways for each block, so the number is $(d!)^{n/d}$. The bound is a product of $n$ factors $(d!)^{1/d}$ and has the same value. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -42,3 +42,12 @@ steps:
   title: A random order
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Entropy/Permanent.lean
+  declaration: Arche.Lessons.Entropy.Permanent.result
+  scope: 'The bound for every n by n matrix with entries 0 and 1 and the exact number (d!)^(n/d), equal to the bound,
+    for the block matrix with d dividing n. The proof follows both steps: chain rule in an arbitrary order of the
+    rows, conditional entropy at most the mean logarithm of the free places, and the uniform place of a row in a
+    random order, proved by exchanging two rows. The hypothesis d_i >= 1 is not needed: if a row has no ones, its
+    factor is 1 and there is no such permutation. The number of permutations that preserve the blocks is taken from
+    Mathlib''s count for the fibres of a map.'

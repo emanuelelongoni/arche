@@ -35,3 +35,12 @@ steps:
 - id: s2
   output: Every plan needs at least $k$ weighings on average.
   title: The lower bound
+lean:
+  path: lean/Arche/Lessons/Entropy/Coins.lean
+  declaration: Arche.Lessons.Entropy.Coins.solution
+  scope: A plan is a finite decision tree, and the balance compares the sums of the weights of two arbitrary finite
+    groups. One plan, the same for all weights a < b, finds the light coin among 3^k with exactly k weighings of
+    disjoint groups of equal size; every plan that always finds it, for given weights a < b, needs at least k weighings
+    on average, by the count of the extensions of the words and convexity. Of the remark on entropy at the end,
+    the theorem entropies in the same file states that the coin has entropy k log_2 3 and that the result of one
+    weighing has at most log_2 3; the second derivation of the lower bound from this is not formalised.

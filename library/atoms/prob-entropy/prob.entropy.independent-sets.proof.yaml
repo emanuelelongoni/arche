@@ -20,7 +20,7 @@ body: |-
   $$q\log_2\frac{2^d}q+(1-q)\log_2\frac{2^d-1}{1-q}\le\log_2\bigl(2^d+2^d-1\bigr),$$
   since the logarithm is concave. There are $n$ summands, and $H(I)$ is the logarithm of the number of the independent sets.
 
-  A complete bipartite graph with $d$ vertices on each side has $2^d+2^d-1$ independent sets. $\blacksquare$
+  In a complete bipartite graph with $d$ vertices on each side a set is independent exactly if it lies in one side. There are $2^d+2^d-1$ such sets, since only the empty set lies in both sides. An independent set of $\frac nd$ disjoint copies consists of one independent set in each copy, so there are $(2^{d+1}-1)^{n/d}$ of them. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -44,3 +44,10 @@ steps:
   title: One vertex
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Entropy/IndependentSets.lean
+  declaration: Arche.Lessons.Entropy.IndependentSets.result
+  scope: 'The bound for every finite bipartite graph with sides A and B in which each vertex has d >= 1 neighbours,
+    and equality for m disjoint copies of the complete bipartite graph, so n = md; these copies are shown to satisfy
+    the hypotheses. The proof follows both steps: division of the entropy by Shearer''s inequality, then for one
+    vertex the question whether all neighbours are unoccupied and the concavity of the logarithm.'

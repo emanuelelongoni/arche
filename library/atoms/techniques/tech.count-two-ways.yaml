@@ -19,6 +19,7 @@ details:
   - grp.pgroups.counting-subgroups
   - grp.permutations.average-number-of-cycles.proof-choose-the-cycle-first
   - grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k
+  - grp.actions.orbit-stabiliser.proof-count-fibres
   near:
   - tech.partition-and-compare-sizes
   - tech.count-orbits-by-averaging
@@ -67,3 +68,7 @@ relations:
   target: grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k
   reason: 'Step one-length: the pairs (permutation, point in a cycle of length k) are counted point by
     point, giving n!, and permutation by permutation, giving k times the sum of c_k.'
+- relation: catalogue-instance
+  target: grp.actions.orbit-stabiliser.proof-count-fibres
+  reason: Step count counts G once directly and once pile by pile, one pile of |Gₓ| elements for each
+    point of the orbit.

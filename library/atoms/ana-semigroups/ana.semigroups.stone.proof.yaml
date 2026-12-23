@@ -1,0 +1,49 @@
+id: ana.semigroups.stone.proof
+kind: proof
+cluster: ana-semigroups
+status: draft
+title: Both directions of time
+gist: Self-adjointness makes both the operator and its negative generators, and the two semigroups together form
+  a group.
+body: |-
+  *The idea*
+
+  An operator $A$ with $\langle Ax,y\rangle=\langle x,Ay\rangle$ for $x,y\in D(A)$ is called *symmetric*. It is self-adjoint exactly if the two equations $(A\pm i)x=y$ can always be solved.
+
+  *The argument*
+
+  *Step 1.* A symmetric densely defined $A$ is self-adjoint if and only if both maps $A\pm i:D(A)\to H$ are surjective. We have $\|(A\pm i)x\|^2=\|Ax\|^2+\|x\|^2$ for symmetric $A$. Let $A$ be self-adjoint. Then $A$ is closed, since the condition in the definition passes to limits. So the image of $A\pm i$ is closed: if $(A\pm i)x_n$ converges, so do $x_n$ and $Ax_n$. If $y$ is orthogonal to this image, then $\langle Ax,y\rangle=\langle x,\pm iy\rangle$ for all $x\in D(A)$. So $y\in D(A)$ and $Ay=\pm iy$. As $\langle Ay,y\rangle$ is real, $y=0$.
+
+  Conversely let both maps be surjective, and let $\langle Ax,y\rangle=\langle x,z\rangle$ for all $x\in D(A)$. Choose $w\in D(A)$ with $(A-i)w=z-iy$. For all $x\in D(A)$ then $\langle(A+i)x,y\rangle=\langle x,z-iy\rangle=\langle x,(A-i)w\rangle=\langle(A+i)x,w\rangle$. As $A+i$ is surjective, $y=w\in D(A)$, and $z=Aw=Ay$.
+
+  *Step 2.* Part (a) holds. Let $B$ be the generator of $U(t)$, $t\ge0$, and $A=-iB$. The generator of $U(-t)$, $t\ge0$, is $-B$ with the same domain, because $\frac{U(-t)x-x}t=-U(-t)\frac{U(t)x-x}t$. For $x,y\in D(B)$ differentiate $\langle U(t)x,U(t)y\rangle=\langle x,y\rangle$ at $t=0$. This gives $\langle Bx,y\rangle+\langle x,By\rangle=0$. So $A$ is symmetric. By (c) of [[ana.semigroups.semigroup]] $1-B$ and $1+B$ are surjective, and these are $1\mp iA=\mp i(A\pm i)$. Use the first step.
+
+  *Step 3.* Part (b) holds. By the first step $1-iA$ and $1+iA$ are surjective, and $\operatorname{Re}\langle\pm iAx,x\rangle=0$. By [[ana.semigroups.dissipative]] $iA$ and $-iA$ generate contraction semigroups $U_+$ and $U_-$. For $x\in D(A)$ the function $U_+(t)U_-(t)x$ has the derivative $U_+(t)(iA-iA)U_-(t)x=0$. So $U_+(t)U_-(t)=1$, and in the same way $U_-(t)U_+(t)=1$. As both are contractions, they preserve lengths and are unitary. Let $U(t)=U_+(t)$ and $U(-t)=U_-(t)$ for $t\ge0$. The group law follows. Uniqueness is (d) of [[ana.semigroups.semigroup]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.semigroups.stone
+requires:
+- atom: ana.semigroups.dissipative
+  capability: apply
+  reason: Show that both directions of time have a semigroup.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A symmetric densely defined $A$ is self-adjoint if and only if both maps $A\pm i:D(A)\to H$ are surjective.
+  title: Two equations
+- id: s2
+  output: Part (a) holds.
+  title: From the group to the operator
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: From the operator to the group
+  after:
+  - s1

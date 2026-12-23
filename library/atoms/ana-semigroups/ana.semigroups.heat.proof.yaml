@@ -1,0 +1,46 @@
+id: ana.semigroups.heat.proof
+kind: proof
+cluster: ana-semigroups
+status: draft
+title: Sums of Gaussian variables
+gist: The operator takes the mean of a function at a random Gaussian distance, and independent Gaussian distances
+  add up.
+body: |-
+  *The idea*
+
+  $(T(t)f)(x)=E\bigl(f(x+\sqrt{2t}Z)\bigr)$, where the coordinates $Z_1,\ldots,Z_n$ of $Z$ are independent standard Gaussian variables.
+
+  *The argument*
+
+  The formula follows from the substitution $y=x+\sqrt{2t}z$, since $K_t$ is an even function.
+
+  *Step 1.* Part (a) holds. We have $\sup|T(t)f|\le\sup|f|$. If $|f(x)-f(x')|\le\varepsilon$ for $|x-x'|\le\delta$, the same is true for $T(t)f$. So $T(t)f\in X$. Moreover
+  $$|(T(t)f)(x)-f(x)|\le\varepsilon+2\sup|f|\,P\bigl(\sqrt{2t}|Z|>\delta\bigr),$$
+  and the probability tends to $0$ for $t\to0$. For an independent copy $Z'$ of $Z$ the vector $\sqrt{2s}Z+\sqrt{2t}Z'$ has the same distribution as $\sqrt{2(s+t)}Z$, as both are Gaussian with the same covariances. So $T(s)T(t)=T(s+t)$.
+
+  *Step 2.* Part (b) holds. By Taylor's formula
+  $$f(x+h)=f(x)+\sum_ih_i\partial_if(x)+\tfrac12\sum_{i,j}h_ih_j\partial_i\partial_jf(x)+r(x,h),\qquad|r(x,h)|\le|h|^2\omega(|h|),$$
+  where $\omega$ is bounded and $\omega(s)\to0$ for $s\to0$, uniformly in $x$, because the second derivatives are bounded and uniformly continuous. Insert $h=\sqrt{2t}Z$ and take the mean. As $E(Z_i)=0$, $E(Z_iZ_j)=0$ for $i\ne j$ and $E(Z_i^2)=1$, we get $\frac{T(t)f-f}t-\Delta f=\frac1tE(r(x,\sqrt{2t}Z))$, whose absolute value is at most $2E\bigl(|Z|^2\omega(\sqrt{2t}|Z|)\bigr)$. This does not depend on $x$ and tends to $0$ by dominated convergence. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.semigroups.heat
+requires:
+- atom: prob.brownian.gaussian
+  capability: apply
+  reason: Add independent Gaussian vectors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A mean
+- id: s2
+  output: Part (b) holds.
+  title: The generator
+  after:
+  - s1

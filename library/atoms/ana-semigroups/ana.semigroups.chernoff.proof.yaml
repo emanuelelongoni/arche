@@ -1,0 +1,58 @@
+id: ana.semigroups.chernoff.proof
+kind: proof
+cluster: ana-semigroups
+status: draft
+title: Random numbers of steps
+gist: A power is compared with an exponential, which is a power with a random exponent of the Poisson distribution.
+body: |-
+  *The idea*
+
+  $e^{n(C-1)}=e^{-n}\sum_k\frac{n^k}{k!}C^k$ is the mean of $C^N$, where $N$ has the Poisson distribution with mean $n$. As $N$ differs from $n$ only by about $\sqrt n$, this is near $C^n$.
+
+  *The argument*
+
+  Fix $t>0$. Let $C_n=F\bigl(\frac tn\bigr)$ and $A_n=\frac nt(C_n-1)$. This is a bounded operator, and $\|e^{sA_n}\|=\|e^{-sn/t}e^{(sn/t)C_n}\|\le1$ for $s\ge0$. For $x\in D$ $A_nx\to Ax$.
+
+  *Step 1.* If $\|C\|\le1$, then $\|e^{n(C-1)}x-C^nx\|\le\sqrt n\|(C-1)x\|$. We have $\|C^kx-C^nx\|\le|k-n|\|(C-1)x\|$. So the left side is at most $e^{-n}\sum\frac{n^k}{k!}|k-n|\cdot\|(C-1)x\|$. The sum with its factor is the mean of $|N-n|$, which is at most the square root of the variance $n$ of $N$.
+
+  *Step 2.* Let $R=(1-A)^{-1}$ and $R_n=(1-A_n)^{-1}$. Then $R_ny\to Ry$ for all $y\in X$. The inverse $R_n$ exists with $\|R_n\|\le1$, as $A_n$ generates the semigroup $e^{sA_n}$. For $y=x-Ax$ with $x\in D$ we have $R_ny-Ry=R_n\bigl(y-(1-A_n)x\bigr)=R_n(A_nx-Ax)\to0$. These $y$ are dense, and all norms are at most $1$.
+
+  *Step 3.* $e^{tA_n}x\to T(t)x$ for all $x\in X$. The function $s\mapsto e^{(t-s)A_n}R_nT(s)Rx$ has the derivative $e^{(t-s)A_n}\bigl(-A_nR_nT(s)R+R_nT(s)AR\bigr)x$. As $A_nR_n=R_n-1$ and $AR=R-1$, this is $e^{(t-s)A_n}(T(s)R-R_nT(s))x=e^{(t-s)A_n}(R-R_n)T(s)x$. So
+  $$\|R_nT(t)Rx-e^{tA_n}R_nRx\|\le\int_0^t\|(R-R_n)T(s)x\|\,ds\to0,$$
+  because the integrand tends to $0$ for each $s$ and is at most $2\|x\|$. By the second step $R_nT(t)Rx\to RT(t)Rx=T(t)R^2x$ and $\|e^{tA_n}(R_nRx-R^2x)\|\to0$. So $e^{tA_n}z\to T(t)z$ for all $z=R^2x$. These are dense in $X$: the image of $R$ is $D(A)$, which is dense, and $R$ is continuous.
+
+  *Step 4.* The formula holds. For $x\in D$ the first step gives
+  $$\|e^{tA_n}x-C_n^nx\|\le\sqrt n\,\|(C_n-1)x\|=\frac t{\sqrt n}\|A_nx\|\to0.$$
+  By the third step $C_n^nx\to T(t)x$ for $x\in D$. The subspace $D$ is dense: $\{x-Ax:x\in D\}$ is dense, and $R$ maps it onto $D$ and has a dense image. Since all norms are at most $1$, the formula holds for all $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.semigroups.chernoff
+requires:
+- atom: ana.semigroups.semigroup
+  capability: apply
+  reason: Use the inverse of one minus the generator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\|C\|\le1$, then $\|e^{n(C-1)}x-C^nx\|\le\sqrt n\|(C-1)x\|$.
+  title: Powers and exponentials
+- id: s2
+  output: Let $R=(1-A)^{-1}$ and $R_n=(1-A_n)^{-1}$.
+  title: Inverses
+- id: s3
+  output: $e^{tA_n}x\to T(t)x$ for all $x\in X$.
+  title: Exponentials
+  after:
+  - s2
+- id: s4
+  output: The formula holds.
+  title: The formula
+  after:
+  - s1
+  - s3

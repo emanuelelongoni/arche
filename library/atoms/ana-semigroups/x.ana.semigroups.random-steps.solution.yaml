@@ -1,0 +1,44 @@
+id: x.ana.semigroups.random-steps.solution
+kind: solution
+cluster: ana-semigroups
+status: draft
+title: Only two moments count
+gist: The derivative of the step operator at zero depends only on the mean and the variance.
+body: |-
+  *The answer*
+
+  $F\bigl(\frac tn\bigr)^nf(x)=E\bigl(f(x+\sqrt{2t}\,\frac{X_1+\cdots+X_n}{\sqrt n})\bigr)$. Take $t=\frac12$ and $x=0$.
+
+  *The argument*
+
+  Let $T$ be the heat semigroup for $n=1$ on the space $X$ of the bounded uniformly continuous functions, with the generator $A$, and let $D$ be the set of all $f\in X$ with $f',f''\in X$.
+
+  *Step 1.* $\frac{F(t)f-f}t\to f''=Af$ for $f\in D$, and $\{f-f'':f\in D\}=X$. The first claim is shown like (b) of [[ana.semigroups.heat]], since there only $E(Z)=0$ and $E(Z^2)=1$ were used. For $g\in X$ let $f(x)=\frac12\int e^{-|x-y|}g(y)dy$. Differentiating the integrals over $y<x$ and $y>x$ gives $f'(x)=\frac12\int\operatorname{sgn}(y-x)e^{-|x-y|}g(y)dy$ and $f''=f-g$. All three functions are in $X$. So $g=f-f''$ with $f\in D$.
+
+  *Step 2.* The claim holds. $F(t)$ maps $X$ to $X$ and has a norm of at most $1$. As the $X_i$ are independent, applying $F(\frac tn)$ $n$ times gives the formula above. By [[ana.semigroups.chernoff]] it tends to $(T(t)f)(x)$. For $t=\frac12$ and $x=0$ this is $E(f(Z))$ with a standard Gaussian $Z$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.ana.semigroups.random-steps
+requires:
+- atom: ana.semigroups.chernoff
+  capability: apply
+  reason: Pass from one step to many.
+- atom: ana.semigroups.heat
+  capability: apply
+  reason: Identify the limit.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\frac{F(t)f-f}t\to f''=Af$ for $f\in D$, and $\{f-f'':f\in D\}=X$.
+  title: The first order
+- id: s2
+  output: The claim holds.
+  title: Many steps
+  after:
+  - s1

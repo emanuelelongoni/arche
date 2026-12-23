@@ -1,0 +1,23 @@
+id: ana.semigroups.heat
+kind: statement
+cluster: ana-semigroups
+status: draft
+title: The heat semigroup
+gist: Spreading heat for some time and then for some more time is the same as spreading it for the total time.
+body: |-
+  Let $K_t(x)=(4\pi t)^{-n/2}e^{-|x|^2/(4t)}$, and let $X$ be the space of the bounded uniformly continuous functions $f:\mathbb R^n\to\mathbb R$ with the norm $\sup|f|$. Let $T(0)=1$ and $(T(t)f)(x)=\int K_t(x-y)f(y)\,dy$ for $t>0$.
+
+  (a) $T$ is a contraction semigroup on $X$.
+
+  (b) If $f$ and all its partial derivatives of order at most two belong to $X$, then $f$ is in the domain of the generator $A$, and $Af=\Delta f$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.semigroups.semigroup
+  capability: read
+  reason: Know contraction semigroups and their generators.
+- atom: ana.pde.heat-kernel
+  capability: read
+  reason: Know the kernel that solves the heat equation.

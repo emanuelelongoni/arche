@@ -1,0 +1,39 @@
+id: ana.semigroups.products.proof
+kind: proof
+cluster: ana-semigroups
+status: draft
+title: Check the first order
+gist: In both cases the only thing to verify is the derivative of a small step at time zero.
+body: |-
+  *The idea*
+
+  Chernoff's formula reduces both claims to a limit for $t\to0$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $F(0)=1$ and $F(t)=(1-tA)^{-1}=\frac1tR\bigl(\frac1t\bigr)$ for $t>0$, where $R(\lambda)=(\lambda-A)^{-1}$. Then $\|F(t)\|\le1$. For $x\in D(A)$ we have $\frac{F(t)x-x}t=F(t)Ax$. This tends to $Ax$: as $\|F(t)x-x\|\le t\|Ax\|$ for $x\in D(A)$ and $D(A)$ is dense, $F(t)y\to y$ for all $y$. Take $D=D(A)$, where $1-A$ is surjective.
+
+  *Step 2.* Part (b) holds. Let $F(t)=S(t)T(t)$. For $x\in D$
+  $$\frac{F(t)x-x}t=S(t)\Bigl(\frac{T(t)x-x}t-Bx\Bigr)+S(t)Bx+\frac{S(t)x-x}t\to Bx+Ax.$$
+  The set $\{x-Cx:x\in D\}$ is dense, because $1-C$ is surjective and each $x-Cx$ with $x\in D(C)$ is a limit of such elements with $x_n\in D$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.semigroups.products
+requires:
+- atom: ana.semigroups.chernoff
+  capability: apply
+  reason: Conclude from the derivative at zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Implicit steps
+- id: s2
+  output: Part (b) holds.
+  title: Alternating steps

@@ -1,0 +1,18 @@
+id: ana.semigroups.duhamel
+kind: statement
+cluster: ana-semigroups
+status: draft
+title: Evolution with a source
+gist: If something is added at every moment, each contribution evolves for the remaining time, and all of them are
+  summed up.
+body: |-
+  Let $T$ be a contraction semigroup on $X$ with the generator $A$, let $x\in D(A)$, and let $f:[0,\infty)\to X$ be continuously differentiable. Then there is exactly one continuously differentiable $u:[0,\infty)\to X$ with values in $D(A)$, $u(0)=x$ and $u'(t)=Au(t)+f(t)$ for all $t\ge0$, and it is
+  $$u(t)=T(t)x+\int_0^tT(t-s)f(s)\,ds.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.semigroups.semigroup
+  capability: read
+  reason: Know how orbits of a semigroup are differentiated.

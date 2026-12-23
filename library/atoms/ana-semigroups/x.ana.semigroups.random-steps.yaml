@@ -1,0 +1,26 @@
+id: x.ana.semigroups.random-steps
+kind: problem
+cluster: ana-semigroups
+status: draft
+title: Random steps and heat
+gist: Derive the central limit theorem from the product formula for small steps.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent random variables with the same distribution, $E(X_1)=0$ and $E(X_1^2)=1$. Use [[ana.semigroups.chernoff]] with $(F(t)f)(x)=E\bigl(f(x+\sqrt{2t}X_1)\bigr)$ to show that for every bounded uniformly continuous $f:\mathbb R\to\mathbb R$
+  $$E\Bigl(f\Bigl(\frac{X_1+\cdots+X_n}{\sqrt n}\Bigr)\Bigr)\to\frac1{\sqrt{2\pi}}\int f(y)e^{-y^2/2}dy.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.semigroups.heat
+  capability: read
+  reason: Know the heat semigroup and its generator.
+- atom: ana.semigroups.chernoff
+  capability: read
+  reason: Know the formula for many small steps.
+exercises:
+- atom: ana.semigroups.chernoff
+  capability: apply
+cue: named
+difficulty:
+- idea

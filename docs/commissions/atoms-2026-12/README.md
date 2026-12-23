@@ -9,6 +9,7 @@
 | [c-analysis-topology.md](c-analysis-topology.md) | T20 to T32 |
 | [d-combinatorics-logic.md](d-combinatorics-logic.md) | T33 to T43 |
 | [e-algebra-geometry.md](e-algebra-geometry.md) | T44 to T57 |
+| [f-second-selection.md](f-second-selection.md) | T58 to T77, selected on 23 December, being checked |
 
 ## How to read a family
 

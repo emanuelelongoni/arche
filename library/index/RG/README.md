@@ -12,7 +12,7 @@ python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in
 | Chapter | Entries | Exact | Stronger | Partial | Missing | Exercise parts that a problem atom sets | Printed proofs held by the same route | Printed answers held by the same route | Closest match has a linked Lean certificate | Closest match has Lean named only in a comment | Faults in print |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | [1. Introduction](chapter-1.md) | 38 | 35 | 2 | 1 | 0 | 0 of 0 | 9 of 9 | 0 of 0 | 8 of 38 | 12 of 38 | 4 |
-| [2. Groups](chapter-2.md) | 182 | 177 | 4 | 1 | 0 | 31 of 55 | 29 of 33 | 17 of 21 | 13 of 182 | 64 of 182 | 20 |
+| [2. Groups](chapter-2.md) | 182 | 177 | 4 | 1 | 0 | 31 of 55 | 29 of 33 | 17 of 21 | 15 of 182 | 62 of 182 | 20 |
 | [3. Symmetric Groups and Free Groups](chapter-3.md) | 109 | 108 | 0 | 1 | 0 | 33 of 50 | 25 of 25 | 19 of 20 | 6 of 109 | 0 of 109 | 15 |
 | [4. Entr'acte: Applications of Groups in Mathematics](chapter-4.md) | 19 | 19 | 0 | 0 | 0 | 0 of 0 | 3 of 5 | 0 of 0 | 6 of 19 | 0 of 19 | 5 |
 | [5. Subgroups and External Direct Products](chapter-5.md) | 100 | 99 | 0 | 1 | 0 | 30 of 43 | 26 of 26 | 18 of 20 | 13 of 100 | 22 of 100 | 10 |
@@ -26,7 +26,7 @@ python3 tools/source.py grp.cosets.product-fibres   # an atom: see book_index in
 | [13. Sylow Theory](chapter-13.md) | 83 | 81 | 2 | 0 | 0 | 15 of 25 | 37 of 39 | 9 of 13 | 11 of 83 | 1 of 83 | 11 |
 | [Appendix A. Background](chapter-A.md) | 14 | 14 | 0 | 0 | 0 | 0 of 0 | 3 of 3 | 0 of 0 | 3 of 14 | 0 of 14 | 1 |
 | [Appendix B. Partially Ordered Sets and Lattices](chapter-B.md) | 63 | 62 | 0 | 1 | 0 | 18 of 20 | 12 of 12 | 8 of 8 | 1 of 63 | 2 of 63 | 11 |
-| **Whole book** | 1229 | 1189 | 34 | 6 | 0 | 280 of 444 | 334 of 352 | 182 of 217 | 179 of 1229 | 157 of 1229 | 179 |
+| **Whole book** | 1229 | 1189 | 34 | 6 | 0 | 280 of 444 | 334 of 352 | 182 of 217 | 181 of 1229 | 155 of 1229 | 179 |
 <!-- /table -->
 
 Each column counts entries, and the figures after "of" say what they are out of. A theorem with several clauses, or an exercise with several parts, can have several entries. None of these figures counts an independent review or the owner's acceptance.

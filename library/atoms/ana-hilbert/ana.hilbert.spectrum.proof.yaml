@@ -13,11 +13,11 @@ body: |-
 
   Let $R(\lambda)=(T-\lambda)^{-1}$ for $\lambda\notin\sigma(T)$.
 
-  *Step 1.* The spectrum is closed and lies in the disc $|\lambda|\le\|T\|$. By [[ana.contract.perturbation]] the set of the $\lambda$ with an invertible $T-\lambda$ is open, and $R$ is continuous there. For $|\lambda|>\|T\|$ we have $T-\lambda=-\lambda\bigl(1-\frac T\lambda\bigr)$, and $R(\lambda)=-\sum_{n\ge0}\frac{T^n}{\lambda^{n+1}}$. This also holds if only $|\lambda|>\inf_n\|T^n\|^{1/n}$: if $q=\|T^m\|^{1/m}<|\lambda|$, write $n=km+j$ with $0\le j<m$; then $\|T^n\|\le q^{km}\|T\|^j$, and the series converges.
+  *Step 1.* The spectrum is closed and lies in the disc $|\lambda|\le\|T\|$. By [[ana.contract.perturbation]] the set of the $\lambda$ with an invertible $T-\lambda$ is open, and $R$ is continuous there. For $|\lambda|>\|T\|$ we have $T-\lambda=-\lambda\bigl(1-\frac T\lambda\bigr)$, and $R(\lambda)=-\sum_{n\ge0}\frac{T^n}{\lambda^{n+1}}$. This also holds if only $|\lambda|>\inf_{n\ge1}\|T^n\|^{1/n}$: if $q=\|T^m\|^{1/m}<|\lambda|$, write $n=km+j$ with $0\le j<m$; then $\|T^n\|\le q^{km}\|T\|^j$, and the series converges.
 
   *Step 2.* The spectrum is not empty. From $R(\lambda)-R(\mu)=(\lambda-\mu)R(\lambda)R(\mu)$ we see that $\varphi(\lambda)=\langle R(\lambda)x,y\rangle$ has a complex derivative outside the spectrum. If the spectrum were empty, $\varphi$ would be differentiable everywhere, and by the first step $\varphi(\lambda)\to0$ for $|\lambda|\to\infty$. By [[ana.complex.liouville]] $\varphi=0$ for all $x,y$. So $R(\lambda)=0$, which is not invertible, as $H\ne0$.
 
-  *Step 3.* The formula for the radius holds. Let $r$ be the largest $|\lambda|$ in the spectrum. By the first step $r\le\inf\|T^n\|^{1/n}$. Let $s>r$. The function $\varphi$ is differentiable for $|\lambda|>r$, and for large $|\lambda|$ it is $-\sum\langle T^nx,y\rangle\lambda^{-n-1}$. With $\lambda=\frac1w$ this is a power series in $w$, and it converges for all $|w|<\frac1r$ (for all $w$, if $r=0$), since the function can be extended to this disc. So the numbers $\langle T^nx,y\rangle s^{-n}$ are bounded for each $x$ and $y$. By the principle of uniform boundedness, [[ana.fourier.uniform-boundedness]], used twice, the numbers $\|T^n\|s^{-n}$ are bounded by some $c$. So $\|T^n\|^{1/n}\le sc^{1/n}$, and the upper limit is at most $s$ for each $s>r$.
+  *Step 3.* The formula for the radius holds. Let $r$ be the largest $|\lambda|$ in the spectrum. By the first step $r\le\inf\|T^n\|^{1/n}$. Let $s>r$. The function $\varphi$ is differentiable for $|\lambda|>r$, and for large $|\lambda|$ it is $-\sum\langle T^nx,y\rangle\lambda^{-n-1}$. With $\lambda=\frac1w$ this is a power series in $w$ without a constant term. So $w\mapsto\varphi(\frac1w)$, with the value $0$ at $w=0$, is holomorphic for $|w|<\frac1r$ (for all $w$, if $r=0$). By [[ana.complex.analytic]] it is the sum of a power series on this disc. The coefficients are the same, since they are determined by the values near $0$. So the numbers $\langle T^nx,y\rangle s^{-n}$ are bounded for each $x$ and $y$. By the principle of uniform boundedness, [[ana.fourier.uniform-boundedness]], used twice, the numbers $\|T^n\|s^{-n}$ are bounded by some $c$. So $\|T^n\|^{1/n}\le sc^{1/n}$, and the upper limit is at most $s$ for each $s>r$.
 
   *Step 4.* If $T$ is self-adjoint, $\|T\|^2=\sup\langle Tx,Tx\rangle=\sup\langle T^2x,x\rangle\le\|T^2\|$ over $\|x\|=1$. So $\|T^2\|=\|T\|^2$. As $T^2$ is self-adjoint too, $\|T^{2^k}\|=\|T\|^{2^k}$, and the limit is $\|T\|$. $\blacksquare$
 source:
@@ -32,6 +32,9 @@ requires:
 - atom: ana.complex.liouville
   capability: apply
   reason: Exclude an empty spectrum.
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Know that a power series converges on the whole disc.
 - atom: ana.fourier.uniform-boundedness
   capability: apply
   reason: Conclude that bounded values on all functions mean bounded norms.
@@ -58,3 +61,15 @@ steps:
 - id: s4
   output: If $T$ is self-adjoint, $\|T\|^2=\sup\langle Tx,Tx\rangle=\sup\langle T^2x,x\rangle\le\|T^2\|$ over $\|x\|=1$.
   title: Self-adjoint operators
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/HilbertSpaces/Spectrum.lean
+  declaration: Arche.Lessons.HilbertSpaces.Spectrum.spectrum
+  scope: 'For a bounded T on a complex Hilbert space H ≠ 0 the set of all λ for which T − λ has no bounded inverse
+    is compact, not empty and in the disc |λ| ≤ ‖T‖; the maximum r of |λ| on it exists, ‖T^n‖^{1/n} converges to
+    r, and r = ‖T‖ if ⟨Tx,y⟩ = ⟨x,Ty⟩ for all x, y. The proof follows the four steps: openness from ana.contract.perturbation
+    and the series of R(λ) for |λ| > ‖T^m‖^{1/m} with n = km + j; the resolvent identity and Liouville''s theorem
+    for ⟨R(λ)x,y⟩; the power series of φ(1/w) on the disc |w| < 1/q for each q > r, with uniform boundedness used
+    twice; ‖T²‖ = ‖T‖² and the powers T^{2^k}. The theorems of Mathlib on the spectrum and the spectral radius are
+    not used.'

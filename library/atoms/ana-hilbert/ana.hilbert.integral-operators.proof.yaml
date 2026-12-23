@@ -28,6 +28,9 @@ requires:
 - atom: ana.measure.continuous-dense
   capability: apply
   reason: Approximate the kernel by continuous ones.
+- atom: ana.hilbert.compact
+  capability: apply
+  reason: Pass from operators of finite rank to their limits.
 parts:
 - id: idea
   title: The idea
@@ -48,3 +51,13 @@ steps:
   title: Self-adjoint
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/HilbertSpaces/IntegralOperators.lean
+  declaration: Arche.Lessons.HilbertSpaces.IntegralOperators.integralOperators
+  scope: 'For k in L² of the square with real or complex values there is a bounded T on L²([0,1]), a space of classes
+    of functions, with (Tf)(s) = ∫ k(s,t) f(t) dt for almost all s and every representative of k, where the integral
+    exists for almost all s; ‖T‖ ≤ ‖k‖₂; T is compact in the sense of ana.hilbert.compact; and ⟨Tf,g⟩ = ⟨f,Tg⟩ if
+    k(t,s) is the conjugate of k(s,t) almost everywhere. The three steps of the text are followed: Tonelli and Cauchy–Schwarz
+    for almost all s (in KernelOperator.lean), a continuous kernel and a kernel constant on equal small squares
+    whose operator has its image in a space of step functions, and Fubini''s theorem. The density of the continuous
+    functions is Mathlib''s, since the certificate of ana.measure.continuous-dense is for complex values only.'

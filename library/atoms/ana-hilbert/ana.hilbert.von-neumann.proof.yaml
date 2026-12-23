@@ -13,7 +13,7 @@ body: |-
 
   First let $\|T\|<1$. Let $T^*$ be the operator with $\langle Tx,y\rangle=\langle x,T^*y\rangle$.
 
-  *Step 1.* For $|w|=1$ let $K(w)=\sum_{k\ge0}\bar w^kT^k+\sum_{k\ge1}w^kT^{*k}$; then $\langle K(w)x,x\rangle\ge0$ for all $x$. The sums are $(1-\bar wT)^{-1}$ and $(1-wT^*)^{-1}-1$. With $A=1-\bar wT$ and $A^*=1-wT^*$ we have
+  *Step 1.* For $|w|=1$ let $K(w)=\sum_{k\ge0}\bar w^kT^k+\sum_{k\ge1}w^kT^{*k}$; then $\langle K(w)x,x\rangle\ge0$ for all $x$. By the geometric series the sums are $(1-\bar wT)^{-1}$ and $(1-wT^*)^{-1}-1$. With $A=1-\bar wT$ and $A^*=1-wT^*$ we have
   $$K(w)=A^{*-1}\bigl(A^*+A-A^*A\bigr)A^{-1}=A^{*-1}(1-T^*T)A^{-1}.$$
   So $\langle K(w)x,x\rangle=\|u\|^2-\|Tu\|^2\ge0$ with $u=A^{-1}x$.
 
@@ -59,3 +59,11 @@ steps:
   title: Norm one
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/HilbertSpaces/VonNeumann.lean
+  declaration: Arche.Lessons.HilbertSpaces.VonNeumann.vonNeumann
+  scope: 'For every bounded T with ‖T‖ ≤ 1 on a complex Hilbert space (the space 0 included) and every complex polynomial
+    p, the maximum m of |p| on the unit circle exists and ‖p(T)‖ ≤ m. The proof has the four steps of the text:
+    the operator K(w) as the two series with ⟨K(w)x,x⟩ = ‖u‖² − ‖Tu‖² (in PoissonOperator.lean), the mean over the
+    circle integrated term by term, the inequality of Cauchy and Schwarz for the form of K(w) and once more for
+    the integral, and rT with r → 1.'

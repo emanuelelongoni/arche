@@ -1,0 +1,23 @@
+id: grp.lie.derivative
+kind: statement
+cluster: grp-lie
+status: draft
+title: The derivative of the exponential
+gist: If the matrix in the exponent changes, the exponential changes by a series in repeated commutators.
+body: |-
+  For a complex $n$ by $n$ matrix $X$ let $\operatorname{ad}X$ be the linear map $Y\mapsto[X,Y]$ on matrices.
+
+  (a) $e^XYe^{-X}=e^{\operatorname{ad}X}(Y)$ for all $Y$.
+
+  (b) If $X(t)$ is a continuously differentiable curve of matrices, then
+  $$\frac d{dt}e^{X(t)}=e^{X(t)}\sum_{k\ge0}\frac{(-1)^k}{(k+1)!}(\operatorname{ad}X(t))^kX'(t).$$
+
+  (c) The derivative of $\exp$ at $X$ is invertible if and only if no two eigenvalues of $X$ differ by $2\pi ik$ with an integer $k\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.exponential
+  capability: read
+  reason: Know how the exponential solves a linear equation.

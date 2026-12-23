@@ -1,0 +1,21 @@
+id: grp.lie.products
+kind: statement
+cluster: grp-lie
+status: draft
+title: Products of small steps
+gist: Many small steps in two directions add up to a step in the sum of the directions, and small closed rectangles
+  add up to a step in the direction of the commutator.
+body: |-
+  Let $A,B$ be complex $n$ by $n$ matrices, and $[A,B]=AB-BA$. For integers $k\to\infty$
+
+  (a) (Lie) $\bigl(e^{A/k}e^{B/k}\bigr)^k\to e^{A+B}$.
+
+  (b) $\bigl(e^{A/k}e^{B/k}e^{-A/k}e^{-B/k}\bigr)^{k^2}\to e^{[A,B]}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.exponential
+  capability: read
+  reason: Know the exponential of a matrix.

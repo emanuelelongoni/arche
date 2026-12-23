@@ -1,0 +1,25 @@
+id: grp.lie.torus
+kind: statement
+cluster: grp-lie
+status: draft
+title: Diagonal matrices in the unitary group
+gist: Every commuting family of unitary matrices can be made diagonal, and what remains of conjugation on diagonal
+  matrices is the permutation of the entries.
+body: |-
+  Let $T\le U(n)$ be the group of the diagonal unitary matrices.
+
+  (a) Every abelian subgroup of $U(n)$ is contained in $gTg^{-1}$ for some $g\in U(n)$.
+
+  (b) An element of $U(n)$ that commutes with all elements of $T$ lies in $T$. So the groups $gTg^{-1}$ are exactly the maximal abelian subgroups.
+
+  (c) If $N$ is the normaliser of $T$ in $U(n)$, then $N/T\cong S_n$. Two elements of $T$ are conjugate in $U(n)$ if and only if they are conjugate in $N$, that is, if they have the same entries in some order.
+
+  (d) So a continuous function on $U(n)$ that is constant on conjugacy classes is the same as a continuous symmetric function of $n$ complex numbers of modulus $1$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.spectral.normal-commuting
+  capability: read
+  reason: Know that commuting unitary matrices have common eigenvectors.

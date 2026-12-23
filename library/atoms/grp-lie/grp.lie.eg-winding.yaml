@@ -1,0 +1,18 @@
+id: grp.lie.eg-winding
+kind: example
+cluster: grp-lie
+status: draft
+title: A line that winds around a torus
+gist: The exponentials of a line in the Lie algebra may form a subgroup that is not closed.
+body: |-
+  Let $T=\{\operatorname{diag}(e^{ix},e^{iy})\}$ and $\alpha$ irrational. The matrices $X_t=\operatorname{diag}(it,i\alpha t)$ form a line in the Lie algebra of $T$, and all commutators are $0$. The group $L=\{e^{X_t}:t\in\mathbb R\}$ is connected, but it is not closed. It contains the elements $\operatorname{diag}(1,e^{2\pi i\alpha m})$ with $m\in\mathbb Z$. These are infinitely many elements of a compact set, dense in $\{\operatorname{diag}(1,e^{iy})\}$, but $L$ contains only countably many elements with the first entry $1$. So the closure of $L$ is larger. It is $T$.
+
+  So not every subspace that is closed under commutators is the Lie algebra of a closed subgroup. One has to admit groups like $L$, with their own topology.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.haar.closed-subgroups
+  capability: read
+  reason: Know that closed subgroups have Lie algebras.

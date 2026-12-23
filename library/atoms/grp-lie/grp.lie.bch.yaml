@@ -1,0 +1,25 @@
+id: grp.lie.bch
+kind: statement
+cluster: grp-lie
+status: draft
+title: The Baker–Campbell–Hausdorff formula
+gist: The product of two exponentials is the exponential of a series that contains only repeated commutators.
+body: |-
+  Let $A$ be the algebra of formal power series with rational coefficients in two letters $X,Y$ that do not commute. A *Lie polynomial* is a linear combination of $X$, $Y$ and repeated commutators such as $[X,[X,Y]]$. Let
+  $$Z=\ln(e^Xe^Y)=\sum_{k\ge1}\frac{(-1)^{k-1}}k\bigl(e^Xe^Y-1\bigr)^k,$$
+  and let $Z_n$ be the part of $Z$ of degree $n$.
+
+  (a) Every $Z_n$ is a Lie polynomial. The first ones are
+  $$Z_1=X+Y,\qquad Z_2=\tfrac12[X,Y],\qquad Z_3=\tfrac1{12}\bigl([X,[X,Y]]+[Y,[Y,X]]\bigr).$$
+
+  (b) If $X,Y$ are complex $n$ by $n$ matrices with $\|X\|+\|Y\|<\ln2$, then $\sum_nZ_n(X,Y)$ converges absolutely, and its exponential is $e^Xe^Y$.
+
+  So near $1$ the product in a closed group of matrices is determined by the commutators in its Lie algebra.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.exponential
+  capability: read
+  reason: Know that exponentials of commuting matrices multiply simply.

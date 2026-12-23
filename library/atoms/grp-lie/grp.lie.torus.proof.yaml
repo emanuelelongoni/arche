@@ -1,0 +1,53 @@
+id: grp.lie.torus.proof
+kind: proof
+cluster: grp-lie
+status: draft
+title: Common eigenvectors
+gist: Commuting unitary matrices have a common orthonormal basis of eigenvectors, and one diagonal matrix with different
+  entries determines the lines.
+body: |-
+  *The idea*
+
+  Choose $t_0\in T$ with $n$ different entries. Its eigenspaces are the coordinate lines.
+
+  *The argument*
+
+  *Step 1.* Parts (a) and (b) hold. Unitary matrices are normal. So an abelian subgroup has an orthonormal basis of common eigenvectors by [[lin.spectral.normal-commuting]]. The matrix $g$ with these columns is unitary, and $g^{-1}Bg\subseteq T$ for the subgroup $B$. A matrix that commutes with $t_0$ preserves the coordinate lines, so it is diagonal. So $T$ is maximal abelian, and by (a) each maximal abelian subgroup is some $gTg^{-1}$.
+
+  *Step 2.* We have $N/T\cong S_n$. For $g\in N$ the matrix $gt_0g^{-1}$ is diagonal. So $g$ maps the eigenspaces of $t_0$, the coordinate lines, to coordinate lines. This gives a homomorphism $N\to S_n$ with the kernel $T$. Permutation matrices lie in $N$, so it is surjective.
+
+  *Step 3.* Part (c) holds. Conjugate matrices have the same characteristic polynomial, so the same entries on the diagonal up to order. A permutation matrix changes the order.
+
+  *Step 4.* Part (d) holds. By (a) every element of $U(n)$ is conjugate to one in $T$. So a function $f$ that is constant on conjugacy classes is determined by $f|_T$, which is symmetric by (c). Conversely let $h$ be continuous and symmetric. Then $f(g)=h(\text{eigenvalues of }g)$ is well defined. If $g_k\to g$, write $g_k=s_kt_ks_k^{-1}$. By compactness every subsequence has a further one with $s_k\to s$, $t_k\to t$. Then $g=sts^{-1}$ and $f(g_k)=h(t_k)\to h(t)=f(g)$. So $f$ is continuous. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.lie.torus
+requires:
+- atom: lin.spectral.normal-commuting
+  capability: apply
+  reason: Find common eigenvectors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Parts (a) and (b) hold.
+  title: Conjugation into T
+- id: s2
+  output: We have $N/T\cong S_n$.
+  title: The normaliser
+- id: s3
+  output: Part (c) holds.
+  title: Conjugate elements
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: Functions
+  after:
+  - s1
+  - s3

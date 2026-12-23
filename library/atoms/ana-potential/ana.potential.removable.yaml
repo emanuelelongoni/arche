@@ -1,0 +1,21 @@
+id: ana.potential.removable
+kind: statement
+cluster: ana-potential
+status: draft
+title: Isolated singularities of harmonic functions
+gist: A harmonic function that grows more slowly than the fundamental singularity near a point has no singularity
+  there.
+body: |-
+  Let $n\ge2$, let $U\subseteq\mathbb R^n$ be open and $a\in U$. For $x\ne0$ let $E(x)=\ln\frac1{|x|}$ if $n=2$ and $E(x)=|x|^{2-n}$ if $n\ge3$. Let $u$ be harmonic in $U\setminus\{a\}$ with
+  $$\lim_{x\to a}\frac{u(x)}{E(x-a)}=0.$$
+  Then $u$ can be extended to a harmonic function in $U$.
+
+  In particular this holds if $u$ is bounded in $W\setminus\{a\}$ for some neighbourhood $W$ of $a$. The condition cannot be weakened to boundedness of the quotient: $E(x-a)$ itself is harmonic for $x\ne a$ and unbounded near $a$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.harmonic
+  capability: read
+  reason: Know harmonic functions.

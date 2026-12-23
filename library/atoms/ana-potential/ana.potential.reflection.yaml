@@ -1,0 +1,19 @@
+id: ana.potential.reflection
+kind: statement
+cluster: ana-potential
+status: draft
+title: The reflection principle
+gist: A harmonic function that is zero on a plane piece of the border continues to the other side with the opposite
+  sign.
+body: |-
+  (Schwarz) Let $n\ge2$. For $x=(x_1,\ldots,x_n)$ let $sx=(x_1,\ldots,x_{n-1},-x_n)$. Let $U\subseteq\mathbb R^n$ be open with $sU=U$. Let $U^+$, $U^0$ and $U^-$ be the sets of all $x\in U$ with $x_n>0$, $x_n=0$ and $x_n<0$. Let $u:U^+\cup U^0\to\mathbb R$ be continuous, harmonic in $U^+$ and $0$ on $U^0$. Then the function
+  $$\tilde u(x)=\begin{cases}u(x)&x\in U^+\cup U^0\\-u(sx)&x\in U^-\end{cases}$$
+  is harmonic in $U$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.harmonic
+  capability: read
+  reason: Know functions whose Laplace operator is zero.

@@ -1,0 +1,26 @@
+id: prob.deviations.projection
+kind: statement
+cluster: prob-deviations
+status: draft
+title: The nearest distribution
+gist: In a closed convex set one distribution has the least relative entropy to a given one, and it satisfies an
+  inequality like that of Pythagoras.
+body: |-
+  Let $S$ be a finite set and $q$ a distribution on $S$ with $q(a)>0$ for all $a$. For distributions $p,r$ on $S$ let $D(p\,\|\,r)=\sum_{p(a)>0}p(a)\ln\frac{p(a)}{r(a)}$, and let this be $\infty$ if $p(a)>0=r(a)$ for some $a$. Let $\Gamma$ be a nonempty closed convex set of distributions on $S$.
+
+  (a) There is exactly one $p^*\in\Gamma$ with $D(p^*\,\|\,q)=\inf_{p\in\Gamma}D(p\,\|\,q)$.
+
+  (b) For every $p\in\Gamma$ we have $p(a)=0$ for all $a$ with $p^*(a)=0$, and
+  $$D(p\,\|\,q)\ge D(p\,\|\,p^*)+D(p^*\,\|\,q).$$
+
+  (c) Let $u:S\to\mathbb R$, let $\sum_aq(a)u(a)<U<\max u$, and let $\Gamma$ be the set of all distributions $p$ with $\sum_ap(a)u(a)\ge U$. Then there is exactly one $t>0$ such that
+  $$r(a)=\frac{q(a)e^{tu(a)}}{\sum_{b\in S}q(b)e^{tu(b)}}$$
+  satisfies $\sum_ar(a)u(a)=U$, and $p^*=r$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.codes.divergence
+  capability: read
+  reason: Know the relative entropy of two distributions.

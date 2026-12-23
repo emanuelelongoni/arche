@@ -1,0 +1,26 @@
+id: grp.finite-linear.table
+kind: statement
+cluster: grp-finite-linear
+status: draft
+title: The character table of the invertible two by two matrices over a finite field
+gist: The four kinds of conjugacy classes have as counterparts four kinds of irreducible representations.
+body: |-
+  Let $F$ be a finite field with $q\ge2$ elements, $E\supset F$ a field with $q^2$ elements, and $G=GL_2(F)$. The irreducible complex characters of $G$ are the following. Here $\alpha,\beta$ are characters of $F\setminus\{0\}$, and $\theta$ is one of $E\setminus\{0\}$ with $\theta^q\ne\theta$.
+  $$\begin{array}{l|c|c|c|c}&a\cdot1&u_a&d_{a,b}\ (a\ne b)&m_z\ (z\notin F)\\\hline\alpha\circ\det&\alpha(a^2)&\alpha(a^2)&\alpha(ab)&\alpha(z^{q+1})\\\operatorname{St}_\alpha&q\,\alpha(a^2)&0&\alpha(ab)&-\alpha(z^{q+1})\\I(\alpha,\beta),\ \alpha\ne\beta&(q+1)\,\alpha(a)\beta(a)&\alpha(a)\beta(a)&\alpha(a)\beta(b)+\alpha(b)\beta(a)&0\\\pi_\theta&(q-1)\,\theta(a)&-\theta(a)&0&-\theta(z)-\theta(z^q)\end{array}$$
+  The only coincidences are $I(\alpha,\beta)=I(\beta,\alpha)$ and $\pi_\theta=\pi_{\theta^q}$. The four rows stand for $q-1$, $q-1$, $\frac{(q-1)(q-2)}2$ and $\frac{q(q-1)}2$ characters with the degrees $1$, $q$, $q+1$ and $q-1$. Together there are $q^2-1$, as many as conjugacy classes.
+
+  An irreducible representation of $G$ occurs in some $I(\alpha,\beta)$ if and only if it is not cuspidal.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.finite-linear.principal
+  capability: read
+  reason: Know the principal series.
+- atom: grp.finite-linear.steinberg
+  capability: read
+  reason: Know the twists of the Steinberg representation.
+- atom: grp.finite-linear.cuspidal
+  capability: read
+  reason: Know the cuspidal representations.

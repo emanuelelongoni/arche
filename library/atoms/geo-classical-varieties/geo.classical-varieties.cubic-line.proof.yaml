@@ -8,7 +8,7 @@ gist: Move a point along a cuspidal plane section, and the condition that a line
 body: |-
   *The idea*
 
-  This argument is from Reid's introduction to algebraic geometry. At a well chosen point of the surface the tangent plane cuts out a curve with a cusp. This curve has the points $(1,\alpha,\alpha^3)$. Through such a point there is a line on the surface if three equations have a common solution. Eliminate the unknowns. One polynomial in $\alpha$ is left, and only its degree matters.
+  This argument is from Reid's book *Undergraduate Algebraic Geometry*. At a well chosen point of the surface the tangent plane cuts out a curve with a cusp. This curve has the points $(1,\alpha,\alpha^3)$. Through such a point there is a line on the surface if three equations have a common solution. Eliminate the unknowns. One polynomial in $\alpha$ is left, and only its degree matters.
 
   *The argument*
 
@@ -83,8 +83,18 @@ hypotheses:
 - hypothesis: K is algebraically closed
   used_in:
   - s1
+  - s2
   - s4
 - hypothesis: K has characteristic zero
   used_in:
   - s2
-  - s5
+lean:
+  path: lean/Arche/Lessons/ClassicalVarieties/CubicLine.lean
+  declaration: Arche.Lessons.ClassicalVarieties.CubicLine.cubic_line
+  scope: 'Every smooth cubic form in four variables over any algebraically closed field of characteristic 0 is 0
+    on a line. The five steps of the prose, in the files HessianPoint, CubicNormalForm, CubicResultant and CubicLine:
+    a point with singular second derivatives, the form x²z - y³ + t g by explicit changes of the basis, the forms
+    B and C, the determinant of size five with the equation UB + VC = 0, and R(α) = α²⁷ R̃(1/α), so that R has the
+    degree 27 and the leading coefficient 1. Different from the prose: the common zero of F and h in Step 1 comes
+    from Krull''s height theorem and the Nullstellensatz in four variables, not from Bézout''s theorem in the plane
+    x₃ = 0; and the singular matrix is used through a kernel vector, which is taken as the basis vector of y.'

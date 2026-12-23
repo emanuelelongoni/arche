@@ -24,7 +24,7 @@ body: |-
 
   *Remarks*
 
-  The twisted cubic has no singular point, because the vector $(s^3,s^2t,st^2,t^3)$ and its two partial derivatives span a plane at each point. It is not a plane curve.
+  The twisted cubic has no singular point, because the vector $(s^3,s^2t,st^2,t^3)$ and its two partial derivatives span at each point a space of dimension two, which is the tangent line. It is not a plane curve.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -62,6 +62,23 @@ hypotheses:
   used_in:
   - s1
   - s2
+- hypothesis: K is algebraically closed
+  used_in:
+  - s1
+  - s2
+  - s4
 - hypothesis: K has characteristic zero
   used_in:
+  - s1
   - s4
+lean:
+  path: lean/Arche/Lessons/ClassicalVarieties/SingularCubic.lean
+  declaration: Arche.Lessons.ClassicalVarieties.SingularCubic.cubic_parametric
+  scope: 'For every irreducible homogeneous F of degree 3 in K[x,y,z]: the conditions (1), (2), (3) are equivalent;
+    the singular point is unique, and the forms in (3) can then be chosen such that every other zero of F is the
+    image of exactly one point of P¹. For the twisted cubic: ν and its two partial derivatives span a space of dimension
+    2 at each point, which is the sense of "no singular point" in the remark. As in the prose: coordinates with
+    the singular point at [0:0:1], F = z q + c (read off from the symmetric trilinear form of F), no common zero
+    of q and c because F has no linear factor, the map (sq, tq, -c), and s = 1 for (3) ⇒ (2). The cited theorem
+    on smooth curves is proved in the file for degree 3 by its own argument (γ × γ'' = h ∇F(γ) and degrees); there
+    h is obtained from Σ bᵢ ∂ᵢF(γ) = 1 instead of from a fraction without poles.'

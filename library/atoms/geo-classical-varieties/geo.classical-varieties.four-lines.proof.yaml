@@ -63,6 +63,19 @@ hypotheses:
   used_in:
   - s2
   - s3
+- hypothesis: the characteristic is not two
+  used_in:
+  - s2
 - hypothesis: the determinant of G is not zero in (a)
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/ClassicalVarieties/FourLines.lean
+  declaration: Arche.Lessons.ClassicalVarieties.FourLines.four_lines
+  scope: 'Plücker coordinates are the 2 by 2 minors of any basis of the plane. Proved: they exist and are unique
+    up to a factor, every p ≠ 0 with ⟨p,p⟩ = 0 belongs to exactly one line, and two lines meet if and only if ⟨p,p''⟩
+    = 0. For any four lines, which may meet or coincide: (a) det G ≠ 0 gives exactly two lines that meet all four,
+    (b) det G = 0 gives exactly one or infinitely many; the formula for det G in a, b, c; and the example with the
+    stated coordinates, det G = 16 and two transversals. The proof is that of the prose: U = W^⊥ in K⁶, W ∩ U =
+    0, a diagonal basis of U, and in (b) the two cases of dependent and independent p_i. In the dependent case the
+    plane that avoids finitely many points is taken in U itself, not in a subspace of dimension three.'

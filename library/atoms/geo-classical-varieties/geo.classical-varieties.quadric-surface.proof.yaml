@@ -53,3 +53,16 @@ hypotheses:
 - hypothesis: K is algebraically closed
   used_in:
   - s1
+- hypothesis: the characteristic is not two
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/ClassicalVarieties/Quadric.lean
+  declaration: Arche.Lessons.ClassicalVarieties.Quadric.quadric_surface
+  scope: 'For every homogeneous q of degree 2 in K[x₀,…,x₃] whose partial derivatives have no common zero except
+    0: linear coordinates with q = x₀x₃ - x₁x₂ exist, and in every such coordinate system (b) the set of lines on
+    q = 0 is exactly the union of the R and the C, two parameters give one line only if they are proportional, and
+    no R is a C, (c) different lines of one family are disjoint, R ∩ C is one point, and each point of the quadric
+    lies on exactly one line of each family. The proof is that of the prose: sum of squares (certified lin.forms.diagonal),
+    scaling, i² = -1, singular 2 by 2 matrices and the determinant of x + x''. Lines are subspaces of dimension
+    2 of K⁴.'

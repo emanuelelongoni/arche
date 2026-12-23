@@ -1,0 +1,25 @@
+id: nt.transc.values
+kind: statement
+cluster: nt-transcendence
+status: draft
+title: Values of the exponential, logarithm and sine
+gist: The well-known functions send algebraic numbers to transcendental ones, with obvious exceptions, and π is
+  transcendental.
+body: |-
+  (a) If $\alpha\ne0$ is algebraic, then $e^\alpha$, $\sin\alpha$, $\cos\alpha$ and $\tan\alpha$ are transcendental.
+
+  (b) If $\alpha\ne0$ is algebraic and $e^\lambda=\alpha$ with $\lambda\ne0$, then $\lambda$ is transcendental. For example $\ln2$ is.
+
+  (c) (Lindemann) $\pi$ is transcendental. So $\sqrt\pi$ is not algebraic, and no square with the area of a given circle can be constructed with straightedge and compass.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.transc.lindemann-weierstrass
+  capability: read
+  reason: Know the theorem of Lindemann and Weierstrass.
+relations:
+- relation: generalises
+  target: nt.approx.pi
+  reason: There only rational values are excluded.

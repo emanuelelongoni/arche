@@ -1,0 +1,24 @@
+id: nt.transc.false-sum.witness
+kind: witness
+cluster: nt-transcendence
+status: draft
+title: Two numbers that add up to one
+gist: If a number is transcendental, so is its difference from one, and also its reciprocal.
+body: |-
+  The number $\pi$ is transcendental. If $1-\pi$ or $\frac1\pi$ were algebraic, $\pi$ would be algebraic. So these are transcendental too. But $\pi+(1-\pi)=1$ and $\pi\cdot\frac1\pi=1$.
+
+  *What is true*
+
+  If $x$ is transcendental and $y$ is algebraic, then $x+y$ is transcendental, and so is $xy$ for $y\ne0$. It is not known whether $e+\pi$ is irrational.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: nt.transc.false-sum
+requires:
+- atom: nt.transc.false-sum
+  capability: read
+  reason: Test the claim with π.
+parts:
+- id: what-is-true
+  title: What is true

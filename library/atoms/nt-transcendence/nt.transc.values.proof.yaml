@@ -1,0 +1,42 @@
+id: nt.transc.values.proof
+kind: proof
+cluster: nt-transcendence
+status: draft
+title: Write everything with exponentials
+gist: An algebraic value would be a linear relation between exponentials of different algebraic numbers.
+body: |-
+  *The idea*
+
+  The number $1=e^0$ is one of the exponentials.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $e^\alpha=\beta$ with an algebraic $\beta$, then $e^\alpha-\beta e^0=0$, against [[nt.transc.lindemann-weierstrass]] (a). If $\sin\alpha=\beta$, then $e^{i\alpha}-e^{-i\alpha}-2i\beta e^0=0$, with the three different exponents $i\alpha,-i\alpha,0$. For the cosine use $e^{i\alpha}+e^{-i\alpha}-2\beta e^0=0$. If $\tan\alpha=\beta$, then $(1-i\beta)e^{i\alpha}-(1+i\beta)e^{-i\alpha}=0$, and the two coefficients are not both $0$.
+
+  *Step 2.* Parts (b) and (c) hold. If $\lambda$ were algebraic, $e^\lambda$ would be transcendental by (a). As $e^{i\pi}=-1$, the number $i\pi$ is transcendental. So $\pi$ is, because $i$ is algebraic and products of algebraic numbers are algebraic. If $\sqrt\pi$ were algebraic, so would be its square. By [[fld.draw.forward]] constructed lengths are algebraic. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.transc.values
+requires:
+- atom: nt.transc.lindemann-weierstrass
+  capability: apply
+  reason: Exclude linear relations between exponentials.
+- atom: fld.draw.forward
+  capability: apply
+  reason: Know that constructed lengths are algebraic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The exponential and its relatives
+- id: s2
+  output: Parts (b) and (c) hold.
+  title: Logarithms and π
+  after:
+  - s1

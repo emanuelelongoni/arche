@@ -46,3 +46,15 @@ steps:
   title: A diagonal
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Lambda/SystemT.lean
+  declaration: Arche.Lessons.Lambda.SystemT.systemT
+  scope: 'All three parts. Terms have de Bruijn indices, and λ and R_A carry their types. Step 1: good terms, their
+    closure under backward reduction, substitution of good terms by induction on the term, R_A by induction on the
+    number, and uniqueness of the numeral by parallel steps with the two additional rules (SystemTTerms.lean). "Can
+    be carried out by a machine" is proved in Mathlib''s sense of computable: terms are numbered, one complete parallel
+    step and the type of a term are primitive recursive, and the machine repeats complete steps until a numeral
+    appears (SystemTMachine.lean). Step 2: primitive recursive functions of any number of variables with R_N, and
+    the term λm.R s (λx.I) m of the text for Ackermann''s function; that this function is not primitive recursive
+    is taken from logic.diagonal.ackermann. Step 3: the closed terms of type N → N are numbered by a computable
+    function, and f(n)+1 is computable and defined by none of them.'

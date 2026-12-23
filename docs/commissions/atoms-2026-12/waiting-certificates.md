@@ -30,7 +30,6 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | T91b | Haar | `top.haar.circle.proof`, `top.haar.su-two.proof`, `x.top.haar.clebsch-gordan.solution` |
 | T92b | Pde | `ana.pde.perron.proof`, `ana.pde.weyl-lemma.proof`, `ana.pde.heat-kernel.proof` |
 | T92c | Pde | `ana.pde.eigenvalues.proof` |
-| T93c | Approximation | `ana.approx.power-iteration.proof` |
 | T94a | Complexity | `logic.complexity.np-facts.proof`, `logic.complexity.hierarchy.proof`, `logic.complexity.cook-levin.proof`, `logic.complexity.three-sat.proof`, `logic.complexity.graphs.proof`, `logic.complexity.subset-sum.proof`, `logic.complexity.false-search.witness`, `x.logic.complexity.two-sat.solution` |
 | T94b | Complexity | `logic.complexity.savitch.proof`, `logic.complexity.immerman.proof`, `logic.complexity.strassen.proof`, `logic.complexity.polynomials.proof`, `logic.complexity.miller-rabin.proof`, `logic.complexity.oracles.proof` |
 | T96a | Knots | `top.knots.trefoil.proof`, `top.knots.linking.proof`, `top.knots.false-linking.witness`, `top.knots.unknotting.proof` |
@@ -42,11 +41,7 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | U05b | SeveralComplex | `ana.several-complex.dbar.proof`, `ana.several-complex.hartogs.proof`, `ana.several-complex.preparation.proof`, `ana.several-complex.false-domain.witness` |
 | U16b | Probabilistic | `x.comb.probabilistic.progressions.solution`, `x.comb.probabilistic.cycles.solution` |
 | U18b | Species | `comb.species.plethysm.proof`, `comb.species.dissymmetry.proof`, `x.comb.species.alkanes.solution` |
-| W19b | Lambda | `logic.lambda.system-t.proof` |
-| W24a | Designs | `comb.designs.steiner.proof` |
-| W24b | Designs | `x.comb.designs.sum-zero.solution` |
 | W25b | Packing | `geo.packing.positive-polynomials.proof`, `geo.packing.delsarte.proof` |
-| W27a | Ergodic | `ana.ergodic.digits.proof` |
 | W28a | Invariants | `ring.invariants.molien.proof`, `ring.invariants.chevalley.proof` |
 | W28b | Invariants | `ring.invariants.klein.proof` |
 

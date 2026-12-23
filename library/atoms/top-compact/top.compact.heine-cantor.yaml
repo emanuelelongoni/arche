@@ -1,0 +1,20 @@
+id: top.compact.heine-cantor
+kind: statement
+cluster: top-compact
+status: draft
+title: Continuous on a compact space means uniformly continuous
+gist: On a compact space one distance works for all points at once.
+body: Let $X$ be a compact metric space, $Y$ a metric space and $f:X\to Y$ continuous. For every $\varepsilon>0$
+  there is $\delta>0$ such that $d(f(x),f(x'))<\varepsilon$ for all $x,x'\in X$ with $d(x,x')<\delta$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.compact.lebesgue-number
+  capability: read
+  reason: Know the size that belongs to a covering.
+relations:
+- relation: generalises
+  target: ana.cont.uniform
+  reason: There the space is an interval.

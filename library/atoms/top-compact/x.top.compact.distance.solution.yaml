@@ -1,0 +1,37 @@
+id: x.top.compact.distance.solution
+kind: solution
+cluster: top-compact
+status: draft
+title: Almost touching points accumulate
+gist: On a compact set the points that come close have a limit, which would lie in both sets.
+body: |-
+  *The answer*
+
+  In (b) take the $x$-axis and the set of all $(x,y)$ with $xy=1$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Otherwise there are $a_n\in A$ and $b_n\in B$ with $d(a_n,b_n)<\frac1n$ for all $n\ge1$. A subsequence of the $a_n$ tends to some $a\in A$. The corresponding $b_n$ also tend to $a$. As $B$ is closed, $a\in B$, a contradiction.
+
+  *Step 2.* The two sets in (b) are closed and disjoint, and no $\delta>0$ is suitable. The points $(n,0)$ and $(n,\frac1n)$ have the distance $\frac1n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.top.compact.distance
+requires:
+- atom: top.compact.three-forms
+  capability: apply
+  reason: Choose a convergent subsequence.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A compact set and a closed set
+- id: s2
+  output: The two sets in (b) are closed and disjoint, and no $\delta>0$ is suitable.
+  title: Two curves

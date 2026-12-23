@@ -1,0 +1,63 @@
+id: top.compact.metrisation.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Countably many functions as coordinates
+gist: Normality follows from countability, and then countably many functions separate everything.
+body: |-
+  *The idea*
+
+  One continuous function measures one difference between points. If countably many functions see all differences, add up what they see with decreasing weights.
+
+  *The argument*
+
+  Let $\mathcal B$ be the countable family, the basis.
+
+  *Step 1.* $X$ is normal. Let $A$ and $B$ be disjoint closed sets. By regularity the sets $U\in\mathcal B$ with $\overline U\cap B=\varnothing$ cover $A$. Let $U_1,U_2,\ldots$ be a list of them. In the same way let $V_1,V_2,\ldots$ be a list of the sets in $\mathcal B$ whose closure does not meet $A$. They cover $B$. Let
+  $$U'_n=U_n\setminus(\overline{V_1}\cup\cdots\cup\overline{V_n}),\qquad V'_n=V_n\setminus(\overline{U_1}\cup\cdots\cup\overline{U_n}).$$
+  These sets are open. The $U'_n$ still cover $A$, and the $V'_n$ cover $B$. If $m\le n$, then $U'_m\cap V'_n=\varnothing$, because $V'_n$ avoids $U_m$. The same holds for $m\ge n$. So the unions of the $U'_n$ and of the $V'_n$ are disjoint open sets.
+
+  *Step 2.* There are continuous functions $f_1,f_2,\ldots:X\to[0,1]$ such that for every open set $O$ and $x\in O$ some $f_n$ is $1$ at $x$ and $0$ outside $O$. For each pair $U,V\in\mathcal B$ with $\overline U\subseteq V$ let $f_{U,V}$ be a function as in [[top.dyadic.separator]] that is $1$ on $\overline U$ and $0$ outside $V$. There are countably many pairs. Given $x\in O$, choose $V\in\mathcal B$ with $x\in V\subseteq O$. By regularity there is $U\in\mathcal B$ with $x\in U$ and $\overline U\subseteq V$. If the list is finite, repeat functions.
+
+  *Step 3.* The formula $d(x,y)=\sum_n2^{-n}|f_n(x)-f_n(y)|$ defines a metric with the given topology. If $x\ne y$, there is an open set that contains $x$ and not $y$, so some $f_n$ has different values at $x$ and $y$. Symmetry and the triangle inequality are clear. The sum converges uniformly, so $y\mapsto d(x,y)$ is continuous, and balls are open in $X$. Conversely let $O$ be open and $x\in O$. Take $f_n$ from the second step. If $d(x,y)<2^{-n}$, then $f_n(y)>0$, so $y\in O$. So $O$ contains a ball around $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.metrisation
+requires:
+- atom: top.dyadic.separator
+  capability: apply
+  reason: Separate two closed sets by a function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $X$ is normal.
+  title: The space is normal
+- id: s2
+  output: There are continuous functions $f_1,f_2,\ldots:X\to[0,1]$ such that for every open set $O$ and $x\in O$
+    some $f_n$ is $1$ at $x$ and $0$ outside $O$.
+  title: Countably many functions
+  after:
+  - s1
+- id: s3
+  output: The formula $d(x,y)=\sum_n2^{-n}|f_n(x)-f_n(y)|$ defines a metric with the given topology.
+  title: The metric
+  after:
+  - s2
+hypotheses:
+- hypothesis: $X$ is regular.
+  used_in:
+  - s1
+  - s2
+- hypothesis: There is a countable basis.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $X$ is a Hausdorff space.
+  used_in:
+  - s3

@@ -1,0 +1,54 @@
+id: top.compact.cantor.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Find a point by yes and no
+gist: Divide the space into finitely many small closed pieces, divide these again, and let the sequence choose the
+  pieces.
+body: |-
+  *The idea*
+
+  A few questions with the answers yes or no tell in which small region a point lies. More questions tell in which smaller region it lies. Infinitely many answers determine the point.
+
+  *The argument*
+
+  *Step 1.* There are numbers $0=k_0<k_1<k_2<\cdots$ and for each word $w$ of length $k_n$ in $0$ and $1$ a nonempty closed set $X_w\subseteq X$, such that $X_w=X$ for the empty word; $X_w$ has a diameter of at most $2^{-n}$ if $w$ has length $k_n$ with $n\ge1$; and $X_w$ is the union of the sets $X_{wu}$ over all words $u$ of length $k_{n+1}-k_n$. Suppose the sets are found for the length $k_n$. By [[top.compact.three-forms]] $X$ is a union of finitely many closed sets with a diameter of at most $2^{-n-1}$, say $2^m$ sets or fewer with $m\ge1$. For each $w$ consider the intersections of $X_w$ with these sets that are not empty. There are at least one and at most $2^m$ of them. Distribute them among the words $u$ of length $m$, so that each occurs at least once. Let $k_{n+1}=k_n+m$.
+
+  *Step 2.* The map that sends $a$ to the common point $g(a)$ of all $X_{a_1\ldots a_{k_n}}$ is continuous and surjective. The sets are closed, not empty, and each contains the next one. By [[top.tube.fip]] they have a common point, and there is only one, because the diameters tend to $0$. If $a$ and $b$ agree in the first $k_n$ places with $n\ge1$, then $g(a)$ and $g(b)$ lie in the same set, so $d(g(a),g(b))\le2^{-n}$. So $g$ is continuous. For $x\in X$ choose one word after another such that $x\in X_{a_1\ldots a_{k_n}}$ for all $n$. Then $g(a)=x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.cantor
+requires:
+- atom: top.compact.three-forms
+  capability: apply
+  reason: Cover the space by finitely many small sets.
+- atom: top.tube.fip
+  capability: apply
+  reason: Find a common point of nested closed sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are numbers $0=k_0<k_1<k_2<\cdots$ and for each word $w$ of length $k_n$ in $0$ and $1$ a nonempty
+    closed set $X_w\subseteq X$, such that $X_w=X$ for the empty word; $X_w$ has a diameter of at most $2^{-n}$
+    if $w$ has length $k_n$ with $n\ge1$; and $X_w$ is the union of the sets $X_{wu}$ over all words $u$ of length
+    $k_{n+1}-k_n$.
+  title: Pieces of pieces
+- id: s2
+  output: The map that sends $a$ to the common point $g(a)$ of all $X_{a_1\ldots a_{k_n}}$ is continuous and surjective.
+  title: The map
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is compact.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $X$ is not empty.
+  used_in:
+  - s1

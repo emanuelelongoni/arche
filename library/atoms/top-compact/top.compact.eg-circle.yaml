@@ -1,0 +1,20 @@
+id: top.compact.eg-circle
+kind: example
+cluster: top-compact
+status: draft
+title: Winding an interval around a circle
+gist: Without compactness a continuous bijection can tear when it is reversed.
+body: |-
+  The map $f(t)=(\cos2\pi t,\sin2\pi t)$ from $[0,1)$ to the unit circle is a continuous bijection. Its inverse is not continuous. The points $f\bigl(1-\frac1n\bigr)$ tend to $f(0)=(1,0)$, but $1-\frac1n$ does not tend to $0$.
+
+  The target is a Hausdorff space, so by [[top.infinity.bijection]] the interval $[0,1)$ is not compact. This is also clear directly, because the sequence $1-\frac1n$ has no convergent subsequence in $[0,1)$.
+
+  If one takes the closed interval $[0,1]$ and identifies its ends, the space becomes compact. The map from it to the circle is still a continuous bijection, and now it is a homeomorphism.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.infinity.bijection
+  capability: read
+  reason: Know when a continuous bijection is a homeomorphism.

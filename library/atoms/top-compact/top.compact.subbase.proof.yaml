@@ -1,0 +1,43 @@
+id: top.compact.subbase.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: A largest bad covering
+gist: Enlarge a bad covering as far as possible, and look at a point that its simple sets do not cover.
+body: |-
+  *The idea*
+
+  Call a covering by open sets bad if it contains no finite covering. If there is a bad one, there is a largest one. A set that does not belong to it can be used to produce a finite covering.
+
+  *The argument*
+
+  *Step 1.* If there is a bad covering, there is a maximal one, $\mathcal M$. Consider the union of a chain of bad coverings. If it contained a finite covering, these finitely many sets would already lie in one member of the chain. Use [[grp.order.zorn]].
+
+  *Step 2.* A maximal bad covering $\mathcal M$ leads to a contradiction. The sets in $\mathcal M\cap\mathcal S$ do not cover $X$, by the assumption on $\mathcal S$. Let $x$ be a point outside all of them. Some $U\in\mathcal M$ contains $x$, and there are $S_1,\ldots,S_k\in\mathcal S$ with $x\in S_1\cap\cdots\cap S_k\subseteq U$. No $S_j$ belongs to $\mathcal M$. As $\mathcal M$ is maximal, $X$ is the union of $S_j$ and of finitely many sets of $\mathcal M$, for every $j$. Take all these sets of $\mathcal M$ for $j=1,\ldots,k$ together. A point outside all of them lies in every $S_j$, so in $U$. So they form a finite covering together with $U$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.subbase
+requires:
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a maximal bad covering.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there is a bad covering, there is a maximal one, $\mathcal M$.
+  title: A maximal bad covering
+- id: s2
+  output: A maximal bad covering $\mathcal M$ leads to a contradiction.
+  title: A point and its neighbourhood
+  after:
+  - s1
+hypotheses:
+- hypothesis: Coverings by sets of $\mathcal S$ contain finite coverings.
+  used_in:
+  - s2

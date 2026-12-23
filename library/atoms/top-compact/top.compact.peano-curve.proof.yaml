@@ -1,0 +1,59 @@
+id: top.compact.peano-curve.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: From the Cantor set to the square
+gist: The digits of a point of the Cantor set are divided between two coordinates, and the gaps are bridged.
+body: |-
+  *The idea*
+
+  A point of the square is given by two sequences of binary digits. Shuffle them into one sequence. Such sequences are the points of the Cantor set, which lies in the interval.
+
+  *The argument*
+
+  *Step 1.* The map $c(a)=\sum_{n\ge1}2a_n3^{-n}$ is a homeomorphism from $\{0,1\}^{\mathbb N}$ to a closed subset $C$ of $[0,1]$. It is continuous, because sequences that agree in the first $n$ places have values that differ by at most $3^{-n}$. It is injective: if $a$ and $b$ differ first at the place $n$, their values differ by at least $2\cdot3^{-n}-3^{-n}$. By [[top.compact.countable-product]] $\{0,1\}^{\mathbb N}$ is compact. Its image is compact, so it is closed. Use [[top.infinity.bijection]].
+
+  *Step 2.* The map $h(a)=\bigl(\sum_na_{2n-1}2^{-n},\ \sum_na_{2n}2^{-n}\bigr)$ from $\{0,1\}^{\mathbb N}$ to the square is continuous and surjective. Every number in $[0,1]$ has a binary expansion, and the digits of both coordinates can be prescribed independently.
+
+  *Step 3.* There is a continuous surjective map $[0,1]\to[0,1]^2$. The map $h\circ c^{-1}:C\to[0,1]^2$ is continuous and surjective. By [[top.compact.tietze]] each of its two coordinates extends to a continuous function $[0,1]\to\mathbb R$. Replace values below $0$ by $0$ and values above $1$ by $1$. The extension passes through every point of the square, because the original map does. $\blacksquare$
+
+  *Remarks*
+
+  Such a curve cannot be injective. By [[top.infinity.bijection]] it would be a homeomorphism, but the interval becomes disconnected if an inner point is removed, and the square does not.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.peano-curve
+requires:
+- atom: top.infinity.bijection
+  capability: apply
+  reason: Identify the Cantor set with sequences.
+- atom: top.compact.countable-product
+  capability: apply
+  reason: Know that the space of sequences is compact.
+- atom: top.compact.tietze
+  capability: apply
+  reason: Extend the coordinates to the interval.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The map $c(a)=\sum_{n\ge1}2a_n3^{-n}$ is a homeomorphism from $\{0,1\}^{\mathbb N}$ to a closed subset
+    $C$ of $[0,1]$.
+  title: The Cantor set
+- id: s2
+  output: The map $h(a)=\bigl(\sum_na_{2n-1}2^{-n},\ \sum_na_{2n}2^{-n}\bigr)$ from $\{0,1\}^{\mathbb N}$ to the
+    square is continuous and surjective.
+  title: From sequences to the square
+- id: s3
+  output: There is a continuous surjective map $[0,1]\to[0,1]^2$.
+  title: Bridge the gaps
+  after:
+  - s1
+  - s2

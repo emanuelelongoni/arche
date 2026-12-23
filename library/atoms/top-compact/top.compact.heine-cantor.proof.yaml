@@ -1,0 +1,36 @@
+id: top.compact.heine-cantor.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Pull back small balls
+gist: The sets on which the function varies little cover the space, and their Lebesgue number is the distance.
+body: |-
+  *The idea*
+
+  Around each point there is an open set on which $f$ varies by less than $\varepsilon$. The Lebesgue number of this covering is what we need.
+
+  *The argument*
+
+  *Step 1.* The number $\delta$ exists. The sets $f^{-1}(B(y,\frac\varepsilon2))$ with $y\in Y$ are open and cover $X$. Let $\delta$ be as in [[top.compact.lebesgue-number]]. If $d(x,x')<\delta$, then $x$ and $x'$ lie in one of these sets. So $f(x)$ and $f(x')$ both have a distance less than $\frac\varepsilon2$ from some $y$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.heine-cantor
+requires:
+- atom: top.compact.lebesgue-number
+  capability: apply
+  reason: Find one radius for a covering.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $\delta$ exists.
+  title: The covering
+hypotheses:
+- hypothesis: $X$ is compact.
+  used_in:
+  - s1

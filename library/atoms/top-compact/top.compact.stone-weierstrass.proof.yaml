@@ -1,0 +1,76 @@
+id: top.compact.stone-weierstrass.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Glue with maximum and minimum
+gist: Approximate at two points, and then use the maximum and the minimum of finitely many functions.
+body: |-
+  *The idea*
+
+  With sums and products one can prescribe the values at two points. The maximum of functions that are good at different places is good from below everywhere. Then the minimum makes it good from above.
+
+  *The argument*
+
+  Let $\overline A$ be the set of all real functions on $X$ that can be approximated by functions in $A$ as closely as one likes, uniformly on $X$. These functions are continuous, sums and products of functions in $\overline A$ are in $\overline A$, and a function that can be approximated by functions in $\overline A$ is in $\overline A$.
+
+  *Step 1.* If $f,g\in\overline A$, then $\max(f,g)$ and $\min(f,g)$ are in $\overline A$. Since $\max(f,g)=\frac12(f+g+|f-g|)$ and $\min(f,g)=\frac12(f+g-|f-g|)$, it is enough to show $|f|\in\overline A$. Let $|f|\le c$ on $X$. By [[ana.integral.weierstrass]] there are polynomials $p$ that approximate $|t|$ on $[-c,c]$. Then $p(f)$ approximates $|f|$, and $p(f)\in\overline A$.
+
+  *Step 2.* For $x,y\in X$ and a function $f:X\to\mathbb R$ there is $h\in A$ with $h(x)=f(x)$ and $h(y)=f(y)$. For $x=y$ take a constant. Otherwise let $k\in A$ with $k(x)\ne k(y)$. Take $h=f(x)+(f(y)-f(x))\frac{k-k(x)}{k(y)-k(x)}$.
+
+  *Step 3.* Let $f$ be continuous, $\varepsilon>0$ and $x\in X$; then there is $g_x\in\overline A$ with $g_x(x)=f(x)$ and $g_x>f-\varepsilon$ on $X$. For each $y$ let $h_y$ be the function of the second step for $x$ and $y$. The set of all $z$ with $h_y(z)>f(z)-\varepsilon$ is open and contains $y$. Finitely many of these sets cover $X$. Let $g_x$ be the maximum of the corresponding $h_y$.
+
+  *Step 4.* Part (a) holds. The set of all $z$ with $g_x(z)<f(z)+\varepsilon$ is open and contains $x$. Finitely many of these sets cover $X$. The minimum $g$ of the corresponding $g_x$ is in $\overline A$, and $f-\varepsilon<g<f+\varepsilon$. So $f\in\overline A$. If $X$ is empty, there is nothing to show.
+
+  *Step 5.* Part (b) holds. The real functions in $A$ satisfy the conditions of (a). Real constants belong to them. If $f(x)\ne f(y)$ with $f\in A$, then the real part $\frac12(f+\overline f)$ or the imaginary part $\frac1{2i}(f-\overline f)$ has different values at $x$ and $y$. Approximate the real part and the imaginary part of a continuous function separately. $\blacksquare$
+
+  *Remarks*
+
+  In (b) the condition on $\overline f$ is needed. On the unit circle the polynomials in $z$ do not approximate $\overline z$: the integral of $z\,p(z)$ over the circle with respect to the angle is $0$ for every polynomial $p$, but that of $z\overline z$ is $2\pi$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.stone-weierstrass
+requires:
+- atom: ana.integral.weierstrass
+  capability: apply
+  reason: Approximate the absolute value by polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $f,g\in\overline A$, then $\max(f,g)$ and $\min(f,g)$ are in $\overline A$.
+  title: Maximum and minimum
+- id: s2
+  output: For $x,y\in X$ and a function $f:X\to\mathbb R$ there is $h\in A$ with $h(x)=f(x)$ and $h(y)=f(y)$.
+  title: Two points
+- id: s3
+  output: Let $f$ be continuous, $\varepsilon>0$ and $x\in X$; then there is $g_x\in\overline A$ with $g_x(x)=f(x)$
+    and $g_x>f-\varepsilon$ on $X$.
+  title: From below
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: From above
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Complex values
+  after:
+  - s4
+hypotheses:
+- hypothesis: $X$ is compact.
+  used_in:
+  - s3
+  - s4
+- hypothesis: Different points are distinguished by functions in $A$.
+  used_in:
+  - s2

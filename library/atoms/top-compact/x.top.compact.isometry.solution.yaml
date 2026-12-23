@@ -1,0 +1,32 @@
+id: x.top.compact.isometry.solution
+kind: solution
+cluster: top-compact
+status: draft
+title: Follow a point that is missed
+gist: The orbit of a point outside the image consists of points that keep a fixed distance.
+body: |-
+  *The answer*
+
+  For compact $X$ the map is surjective. For $X=[0,\infty)$ the map $f(x)=x+1$ preserves distances and is not surjective.
+
+  *The argument*
+
+  *Step 1.* Every $y\in X$ lies in $f(X)$. The set $f(X)$ is compact, so it is closed. If $y\notin f(X)$, there is $\delta>0$ such that all points of $f(X)$ have a distance of at least $\delta$ from $y$. Consider the sequence $y,f(y),f(f(y)),\ldots$ and write $f^n$ for the $n$-fold repetition of $f$. For $m<n$ we have $d(f^m(y),f^n(y))=d(y,f^{n-m}(y))\ge\delta$. So no subsequence converges, against [[top.compact.three-forms]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.top.compact.isometry
+requires:
+- atom: top.compact.three-forms
+  capability: apply
+  reason: Find a contradiction to compactness.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $y\in X$ lies in $f(X)$.
+  title: A point outside the image

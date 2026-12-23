@@ -1,0 +1,57 @@
+id: top.compact.tietze.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Approximate and correct
+gist: Urysohn's lemma gives a function that reduces the error to two thirds, and the errors are corrected again
+  and again.
+body: |-
+  *The idea*
+
+  First find a function on $X$ that has roughly the right values on $A$: low where $f$ is low and high where $f$ is high. Then do the same with the difference.
+
+  *The argument*
+
+  *Step 1.* Let $c>0$ and let $h:A\to[-c,c]$ be continuous; then there is a continuous $g:X\to[-\frac c3,\frac c3]$ with $|h-g|\le\frac{2c}3$ on $A$. The sets of all $x\in A$ with $h(x)\le-\frac c3$ and with $h(x)\ge\frac c3$ are closed in $X$ and disjoint. By [[top.dyadic.separator]] there is such a $g$ that is $-\frac c3$ on the first set and $\frac c3$ on the second. In all three cases for the value $h(x)$ the inequality holds.
+
+  *Step 2.* Part (a) holds. By the first step find $g_1,g_2,\ldots$ one after another with $|g_n|\le\frac13\bigl(\frac23\bigr)^{n-1}$ on $X$ and $|f-g_1-\cdots-g_n|\le\bigl(\frac23\bigr)^n$ on $A$. The series $F=\sum g_n$ converges uniformly, so $F$ is continuous. On $A$ it is $f$. Since $\sum\frac13\bigl(\frac23\bigr)^{n-1}=1$, we have $|F|\le1$.
+
+  *Step 3.* Part (b) holds. The map $t\mapsto\frac t{1+|t|}$ is a homeomorphism from $\mathbb R$ to $(-1,1)$. So it is enough to extend a function $f:A\to(-1,1)$ to a continuous function $X\to(-1,1)$. By (a) there is an extension $F:X\to[-1,1]$. The set $B$ of all $x$ with $|F(x)|=1$ is closed and does not meet $A$. By [[top.dyadic.separator]] there is a continuous $u:X\to[0,1]$ that is $0$ on $B$ and $1$ on $A$. Then $uF$ is an extension with $|uF|<1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.tietze
+requires:
+- atom: top.dyadic.separator
+  capability: apply
+  reason: Separate two closed sets by a function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $c>0$ and let $h:A\to[-c,c]$ be continuous; then there is a continuous $g:X\to[-\frac c3,\frac c3]$
+    with $|h-g|\le\frac{2c}3$ on $A$.
+  title: One correction
+- id: s2
+  output: Part (a) holds.
+  title: Add all corrections
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Unbounded functions
+  after:
+  - s2
+hypotheses:
+- hypothesis: $X$ is normal.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $A$ is closed.
+  used_in:
+  - s1
+  - s3

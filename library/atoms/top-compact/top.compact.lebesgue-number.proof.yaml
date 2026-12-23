@@ -1,0 +1,36 @@
+id: top.compact.lebesgue-number.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Points with less and less room
+gist: If no size is enough, points with less and less room accumulate somewhere, but there is room at that place.
+body: |-
+  *The idea*
+
+  Argue by contradiction, and look at the place where the bad points accumulate.
+
+  *The argument*
+
+  *Step 1.* Some $\delta$ is suitable. Otherwise there is for every $n\ge1$ a point $x_n$ such that $B(x_n,\frac1n)$ lies in no set of the family. By [[top.compact.three-forms]] a subsequence tends to some $x$. Let $U$ be a set of the family with $x\in U$, and let $B(x,2r)\subseteq U$ with $r>0$. For some $n$ of the subsequence $d(x_n,x)<r$ and $\frac1n<r$. Then $B(x_n,\frac1n)\subseteq B(x,2r)\subseteq U$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.lebesgue-number
+requires:
+- atom: top.compact.three-forms
+  capability: apply
+  reason: Choose a convergent subsequence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Some $\delta$ is suitable.
+  title: A sequence of bad points
+hypotheses:
+- hypothesis: $X$ is compact.
+  used_in:
+  - s1

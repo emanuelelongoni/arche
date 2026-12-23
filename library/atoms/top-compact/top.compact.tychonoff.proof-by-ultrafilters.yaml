@@ -1,0 +1,46 @@
+id: top.compact.tychonoff.proof-by-ultrafilters
+kind: proof
+cluster: top-compact
+status: draft
+title: Converge in each coordinate
+gist: An ultrafilter on the product gives one on each factor, and their limits form a limit.
+body: |-
+  *The idea*
+
+  With ultrafilters the proof is as simple as for sequences and two factors: the coordinates converge, and so the points converge.
+
+  *The argument*
+
+  Let $\mathcal U$ be an ultrafilter on the product $X$.
+
+  *Step 1.* For each $i$ the sets $A\subseteq X_i$ with $p_i^{-1}(A)\in\mathcal U$ form an ultrafilter on $X_i$, which converges to some $x_i$. The four properties carry over, because taking preimages respects intersections, inclusions and complements. Use [[top.compact.ultrafilter]], and choose a limit $x_i$ for each $i$.
+
+  *Step 2.* The ultrafilter $\mathcal U$ converges to $x=(x_i)$, so $X$ is compact. If $U\subseteq X_i$ is open and $x_i\in U$, then $p_i^{-1}(U)\in\mathcal U$. Every open set that contains $x$ contains a finite intersection of such sets, so it belongs to $\mathcal U$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.tychonoff
+requires:
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: Express compactness by ultrafilters.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $i$ the sets $A\subseteq X_i$ with $p_i^{-1}(A)\in\mathcal U$ form an ultrafilter on $X_i$, which
+    converges to some $x_i$.
+  title: Coordinates
+- id: s2
+  output: The ultrafilter $\mathcal U$ converges to $x=(x_i)$, so $X$ is compact.
+  title: The limit
+  after:
+  - s1
+hypotheses:
+- hypothesis: All $X_i$ are compact.
+  used_in:
+  - s1

@@ -1,0 +1,48 @@
+id: top.compact.extension.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Take the limit of the values
+gist: Points that approach x have values that form a Cauchy sequence.
+body: |-
+  *The idea*
+
+  Approach $x$ by points of $D$. Their values must approach $F(x)$.
+
+  *The argument*
+
+  *Step 1.* For $x\in X$ and any sequence $(a_n)$ in $D$ with $a_n\to x$ the values $f(a_n)$ converge, and the limit $F(x)$ depends only on $x$. Such sequences exist, because $D$ is dense. The $a_n$ form a Cauchy sequence. As $f$ is uniformly continuous, the $f(a_n)$ form a Cauchy sequence too, and $Z$ is complete. If $b_n\to x$ as well, then $d(a_n,b_n)\to0$, so $d(f(a_n),f(b_n))\to0$.
+
+  *Step 2.* The map $F$ is the only continuous extension, and it has the stated properties. A continuous extension must have the value $\lim f(a_n)$ at $x$. For $x\in D$ choose $a_n=x$ to see $F(x)=f(x)$. Let $\varepsilon>0$, and let $\delta>0$ be such that $d(f(a),f(b))<\varepsilon$ for $a,b\in D$ with $d(a,b)<\delta$. If $d(x,y)<\delta$, $a_n\to x$ and $b_n\to y$, then $d(a_n,b_n)<\delta$ for large $n$. In the limit $d(F(x),F(y))\le\varepsilon$. If $f$ preserves distances, take the limit in $d(f(a_n),f(b_n))=d(a_n,b_n)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.extension
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $x\in X$ and any sequence $(a_n)$ in $D$ with $a_n\to x$ the values $f(a_n)$ converge, and the limit
+    $F(x)$ depends only on $x$.
+  title: The definition
+- id: s2
+  output: The map $F$ is the only continuous extension, and it has the stated properties.
+  title: The properties
+  after:
+  - s1
+hypotheses:
+- hypothesis: $D$ is dense.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $f$ is uniformly continuous.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $Z$ is complete.
+  used_in:
+  - s1

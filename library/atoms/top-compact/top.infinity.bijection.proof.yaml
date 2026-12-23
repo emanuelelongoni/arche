@@ -1,0 +1,40 @@
+id: top.infinity.bijection.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: Closed sets go to closed sets
+gist: Closed sets are compact, their images are compact, and compact sets are closed in the target.
+body: |-
+  *The idea*
+
+  The inverse map is continuous if the map sends closed sets to closed sets.
+
+  *The argument*
+
+  *Step 1.* A continuous bijection $f:X\to Y$ from a compact space to a Hausdorff space sends closed sets to closed sets, so $f^{-1}$ is continuous. Let $C\subseteq X$ be closed. Then $C$ is compact: add the open set $X\setminus C$ to a covering of $C$. So $f(C)$ is compact, because a covering of $f(C)$ can be pulled back to $C$. By [[top.sep.compact]] every point outside $f(C)$ has an open neighbourhood that does not meet $f(C)$. So $f(C)$ is closed. It is the preimage of $C$ under $f^{-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.infinity.bijection
+requires:
+- atom: top.sep.compact
+  capability: apply
+  reason: Separate a point from a compact set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A continuous bijection $f:X\to Y$ from a compact space to a Hausdorff space sends closed sets to closed
+    sets, so $f^{-1}$ is continuous.
+  title: Images of closed sets
+hypotheses:
+- hypothesis: The domain is compact.
+  used_in:
+  - s1
+- hypothesis: The target is Hausdorff.
+  used_in:
+  - s1

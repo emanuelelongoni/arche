@@ -1,0 +1,43 @@
+id: top.compact.countable-product.proof
+kind: proof
+cluster: top-compact
+status: draft
+title: The diagonal sequence
+gist: Choose subsequences for one coordinate after another, and then walk along the diagonal.
+body: |-
+  *The idea*
+
+  A subsequence can be chosen such that the first coordinate converges, then a subsequence of this one for the second coordinate, and so on. The $k$-th term of the $k$-th subsequence is good for all coordinates.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The properties of a metric carry over from the $d_n$. Consider the ball of radius $\varepsilon$ around $x$, and let $2^{-N}<\frac\varepsilon2$. It contains all $y$ with $d_n(x_n,y_n)<\frac\varepsilon2$ for $n\le N$, because the terms with $n>N$ add up to at most $2^{-N}$. So it contains an open set of the product topology around $x$. Conversely $d(x,y)<2^{-n}\varepsilon$ implies $d_n(x_n,y_n)<\varepsilon$. The claim on sequences follows.
+
+  *Step 2.* Part (b) holds. Let $x^{(1)},x^{(2)},\ldots$ be a sequence in $X$. By [[top.compact.three-forms]] there is a subsequence whose first coordinates converge. It has a subsequence whose second coordinates converge, and so on. Let the $k$-th term of the diagonal sequence be the $k$-th term of the $k$-th subsequence. For every $n$ the diagonal sequence is a subsequence of the $n$-th one from its $n$-th term on. So it converges in all coordinates, and by (a) it converges. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: top.compact.countable-product
+requires:
+- atom: top.compact.three-forms
+  capability: apply
+  reason: Prove compactness by subsequences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The metric
+- id: s2
+  output: Part (b) holds.
+  title: A diagonal sequence
+  after:
+  - s1
+hypotheses:
+- hypothesis: All $X_n$ are compact, in part (b).
+  used_in:
+  - s2

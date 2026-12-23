@@ -1,0 +1,22 @@
+id: top.compact.urysohn-metric
+kind: statement
+cluster: top-compact
+status: draft
+title: Separating closed sets by a formula
+gist: In a metric space distances give a function that is zero on one closed set and one on another.
+body: |-
+  Let $A$ and $B$ be disjoint nonempty closed subsets of a metric space $X$. For a nonempty set $C$ let $d(x,C)=\inf_{c\in C}d(x,c)$. The function
+  $$f(x)=\frac{d(x,A)}{d(x,A)+d(x,B)}$$
+  is defined and continuous on $X$ and has values in $[0,1]$. It is $0$ exactly on $A$ and $1$ exactly on $B$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: top.base.metric
+  capability: read
+  reason: Know metric spaces.
+relations:
+- relation: contrasts-with
+  target: top.dyadic.separator
+  reason: In a normal space the function has to be built step by step.

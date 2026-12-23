@@ -1,0 +1,37 @@
+id: x.ana.ode.damped.solution
+kind: solution
+cluster: ana-ode
+status: draft
+title: The roots of a quadratic polynomial
+gist: The two roots are real, equal or conjugate, and only in the last case the door swings.
+body: |-
+  *The answer*
+
+  For $c=1$ the solution is $(1+t)e^{-t}$. There are infinitely many zeros exactly for $c<1$.
+
+  *The argument*
+
+  *Step 1.* For $c=1$ the polynomial is $(X+1)^2$. The solutions are $(\alpha+\beta t)e^{-t}$. From $y(0)=1$ we get $\alpha=1$, and from $y'(0)=\beta-\alpha=0$ we get $\beta=1$.
+
+  *Step 2.* The roots are $-c\pm\sqrt{c^2-1}$. For $c<1$ let $\omega=\sqrt{1-c^2}$. The real solutions are $e^{-ct}(\alpha\cos\omega t+\beta\sin\omega t)=\gamma e^{-ct}\cos(\omega t-\delta)$, with infinitely many zeros if $\gamma\ne0$. For $c=1$ there is at most one zero. For $c>1$ the solutions are $\alpha e^{\lambda t}+\beta e^{\lambda't}$ with different real numbers $\lambda,\lambda'$. Such a function has at most one zero, because $e^{(\lambda-\lambda')t}$ takes each value at most once. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.ana.ode.damped
+requires:
+- atom: ana.ode.constant-coefficients
+  capability: apply
+  reason: Write down all solutions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $c=1$ the polynomial is $(X+1)^2$.
+  title: Equal roots
+- id: s2
+  output: The roots are $-c\pm\sqrt{c^2-1}$.
+  title: Infinitely many zeros

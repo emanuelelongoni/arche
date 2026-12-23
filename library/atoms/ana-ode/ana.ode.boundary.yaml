@@ -1,0 +1,18 @@
+id: ana.ode.boundary
+kind: statement
+cluster: ana-ode
+status: draft
+title: A loaded string
+gist: The shape of a string under a load is an average of the shapes under loads at single points.
+body: |-
+  For $0\le x,s\le1$ let $G(x,s)=x(1-s)$ if $x\le s$ and $G(x,s)=s(1-x)$ if $s\le x$. Let $f:[0,1]\to\mathbb R$ be continuous. There is exactly one twice differentiable function $u$ on $[0,1]$ with
+  $$-u''=f,\qquad u(0)=u(1)=0,$$
+  namely $u(x)=\int_0^1G(x,s)f(s)\,ds$. If $f\ge0$, then $u\ge0$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.variation
+  capability: read
+  reason: Know how to treat a force from outside.

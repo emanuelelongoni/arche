@@ -1,0 +1,62 @@
+id: ana.hilbert.orthonormal.proof
+kind: proof
+cluster: ana-hilbert
+status: draft
+title: Finite sums first
+gist: For finitely many vectors everything is the theorem of Pythagoras, and completeness allows the limit.
+body: |-
+  *The idea*
+
+  For a finite set $F$ of indices the vector $x-\sum_Fx_ie_i$ is perpendicular to all $e_i$ with $i\in F$.
+
+  *The argument*
+
+  *Step 1.* For finite $F\subseteq I$ we have $\|x\|^2=\|x-\sum_Fx_ie_i\|^2+\sum_F|x_i|^2$. The two parts of $x$ are perpendicular to each other.
+
+  *Step 2.* Part (a) holds. The inequality follows from the first step. So for each $k$ only finitely many $x_i$ have $|x_i|>\frac1k$. Put the $x_i\ne0$ in any order. The partial sums $s_n$ satisfy $\|s_m-s_n\|^2=\sum_{n<i\le m}|x_i|^2$, so they converge to some $s$. We have $\langle x-s,e_i\rangle=0$ for all $i$. So $s$ is the projection.
+
+  *Step 3.* Part (b) holds. Let $M$ be the closure of the span. (1) says $M=H$, and (2) says $M^\perp=0$. These are equivalent, since $H=M\oplus M^\perp$. By the second step $\|x\|^2=\|x-s\|^2+\sum|x_i|^2$. So (3) says that $x=s\in M$ for all $x$.
+
+  *Step 4.* Part (c) holds. Let $d_1,d_2,\ldots$ be a dense sequence. Leave out each vector that is a combination of the earlier ones, and make the rest orthonormal as in [[lin.spectral.orthonormal-basis]]. The spans of the first vectors stay the same. So the span is dense. As $H$ has infinite dimension, the sequence is infinite. The map $x\mapsto(x_i)$ preserves lengths by (3), and so inner products. If $\sum|a_i|^2<\infty$, the sums $\sum_{i\le n}a_ie_i$ converge as in the second step, and the limit has the components $a_i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.hilbert.orthonormal
+requires:
+- atom: ana.measure.projection
+  capability: apply
+  reason: Decompose a vector along a closed subspace.
+- atom: lin.spectral.orthonormal-basis
+  capability: apply
+  reason: Make finitely many vectors orthonormal.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For finite $F\subseteq I$ we have $\|x\|^2=\|x-\sum_Fx_ie_i\|^2+\sum_F|x_i|^2$.
+  title: Finite families
+- id: s2
+  output: Part (a) holds.
+  title: The projection
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Bases
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Countable dense sets
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $H$ is complete.
+  used_in:
+  - s2
+  - s4

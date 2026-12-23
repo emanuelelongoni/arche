@@ -1,0 +1,39 @@
+id: ana.ode.determinant.proof-by-a-differential-equation
+kind: proof
+cluster: ana-ode
+status: draft
+title: How fast does a volume grow?
+gist: The derivative of the determinant at the unit matrix is the trace, and this gives an equation for the volume.
+body: |-
+  *The idea*
+
+  The flow of $x'=Ax$ changes all volumes by the factor $\det\exp(tA)$. The trace says how fast this happens.
+
+  *The argument*
+
+  *Step 1.* We have $\frac d{dh}\det\exp(hA)=\operatorname{tr}A$ at $h=0$. The entries of $\exp(hA)$ are $\delta_{ij}+ha_{ij}$ plus a function whose quotient by $h$ tends to $0$. In the sum over permutations each product except the one of the diagonal contains at least two entries off the diagonal. So $\det\exp(hA)=1+h\sum a_{ii}$ plus a function of the same kind.
+
+  *Step 2.* The function $d(t)=\det\exp(tA)$ is $e^{t\operatorname{tr}A}$. As $\exp((t+h)A)=\exp(tA)\exp(hA)$, $d(t+h)=d(t)d(h)$. So $d'(t)=d(t)\operatorname{tr}A$ by the first step, and $d(0)=1$. The derivative of $d(t)e^{-t\operatorname{tr}A}$ is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.ode.determinant
+requires:
+- atom: ana.ode.exponential
+  capability: apply
+  reason: Use that exponentials of multiples of a matrix multiply.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\frac d{dh}\det\exp(hA)=\operatorname{tr}A$ at $h=0$.
+  title: Near the unit matrix
+- id: s2
+  output: The function $d(t)=\det\exp(tA)$ is $e^{t\operatorname{tr}A}$.
+  title: The equation
+  after:
+  - s1

@@ -1,0 +1,33 @@
+id: ana.ode.variation.proof
+kind: proof
+cluster: ana-ode
+status: draft
+title: Follow the constant
+gist: Write the solution as the exponential times a moving vector, and the vector is found by integration.
+body: |-
+  *The idea*
+
+  Without $g$ the vector $c=\exp(-(t-t_0)A)x(t)$ is constant. With $g$ it moves.
+
+  *The argument*
+
+  *Step 1.* A differentiable function $x$ is a solution exactly if $c(t)=\exp(-(t-t_0)A)x(t)$ satisfies $c(t_0)=x_0$ and $c'(t)=\exp(-(t-t_0)A)g(t)$. We have $c'=\exp(-(t-t_0)A)(x'-Ax)$, and the exponential is invertible. By the fundamental theorem of calculus there is exactly one such $c$, namely $x_0+\int_{t_0}^t\exp(-(s-t_0)A)g(s)\,ds$. Multiply by $\exp((t-t_0)A)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.ode.variation
+requires:
+- atom: ana.ode.exponential
+  capability: apply
+  reason: Differentiate the exponential.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A differentiable function $x$ is a solution exactly if $c(t)=\exp(-(t-t_0)A)x(t)$ satisfies $c(t_0)=x_0$
+    and $c'(t)=\exp(-(t-t_0)A)g(t)$.
+  title: An equation for the constant

@@ -1,0 +1,51 @@
+id: ana.hilbert.weak.proof
+kind: proof
+cluster: ana-hilbert
+status: draft
+title: Choose subsequences for countably many vectors
+gist: A diagonal sequence works for the members of the sequence themselves, and this is enough.
+body: |-
+  *The idea*
+
+  For one fixed $y$ the numbers $\langle x_n,y\rangle$ are bounded, and Bolzano's theorem gives a subsequence.
+
+  *The argument*
+
+  Let $\|x_n\|\le c$ for all $n$.
+
+  *Step 1.* There is a subsequence $(u_k)$ such that $\langle u_k,x_m\rangle$ converges for every $m$. Choose a subsequence for $m=1$, from this one a subsequence for $m=2$, and so on. Let $u_k$ be the $k$-th member of the $k$-th subsequence.
+
+  *Step 2.* The numbers $\langle u_k,y\rangle$ converge for every $y\in H$. This holds for $y$ in the span of the $x_m$. Let $M$ be its closure, $y\in M$ and $\varepsilon>0$. Take $y'$ in the span with $\|y-y'\|<\varepsilon$. Then $|\langle u_k-u_l,y\rangle|\le|\langle u_k-u_l,y'\rangle|+2c\varepsilon$. So we have a Cauchy sequence. For $y\in M^\perp$ all numbers are $0$. By [[ana.measure.projection]] $H=M\oplus M^\perp$.
+
+  *Step 3.* There is $x\in H$ with the limit $\langle x,y\rangle$. The function $y\mapsto\lim\langle y,u_k\rangle$ is linear, and its absolute value is at most $c\|y\|$. By [[ana.measure.riesz]] it is $\langle y,x\rangle$ for some $x$. Take the conjugate numbers. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.hilbert.weak
+requires:
+- atom: ana.measure.riesz
+  capability: apply
+  reason: Represent the limit by a vector.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Treat vectors perpendicular to the sequence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a subsequence $(u_k)$ such that $\langle u_k,x_m\rangle$ converges for every $m$.
+  title: The diagonal sequence
+- id: s2
+  output: The numbers $\langle u_k,y\rangle$ converge for every $y\in H$.
+  title: All vectors
+  after:
+  - s1
+- id: s3
+  output: There is $x\in H$ with the limit $\langle x,y\rangle$.
+  title: The limit
+  after:
+  - s2

@@ -1,0 +1,18 @@
+id: ana.hilbert.spectrum
+kind: statement
+cluster: ana-hilbert
+status: draft
+title: The spectrum is not empty
+gist: Every bounded operator on a complex Hilbert space has a value at which it cannot be inverted.
+body: |-
+  Let $H\ne0$ be a complex Hilbert space and $T$ a bounded operator on $H$. The *spectrum* $\sigma(T)$ is the set of all $\lambda\in\mathbb C$ for which $T-\lambda$ has no bounded inverse. It is compact and not empty, and it lies in the disc $|\lambda|\le\|T\|$. Moreover
+  $$\max_{\lambda\in\sigma(T)}|\lambda|=\lim_{n\to\infty}\|T^n\|^{1/n}.$$
+  If $T$ is self-adjoint, this number is $\|T\|$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.perturbation
+  capability: read
+  reason: Know that invertible operators form an open set.

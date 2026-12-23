@@ -1,0 +1,39 @@
+id: ana.ode.determinant.proof-by-triangular-form
+kind: proof
+cluster: ana-ode
+status: draft
+title: Make the matrix triangular
+gist: For a triangular matrix the exponential has the exponentials of the diagonal entries on its diagonal.
+body: |-
+  *The idea*
+
+  Both sides do not change if one changes the basis.
+
+  *The argument*
+
+  *Step 1.* The formula holds for an upper triangular $A$. If $a_1,\ldots,a_n$ are the diagonal entries, $A^k$ is triangular with the diagonal entries $a_i^k$. So $\exp(A)$ is triangular with the diagonal entries $e^{a_i}$, and its determinant is their product.
+
+  *Step 2.* The formula holds for every $A$. By [[lin.charpoly.triangular]] there is $S$ such that $SAS^{-1}$ is triangular. Now $\exp(SAS^{-1})=S\exp(A)S^{-1}$, and trace and determinant stay the same. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.ode.determinant
+requires:
+- atom: lin.charpoly.triangular
+  capability: apply
+  reason: Find a basis in which the matrix is triangular.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds for an upper triangular $A$.
+  title: Triangular matrices
+- id: s2
+  output: The formula holds for every $A$.
+  title: All matrices
+  after:
+  - s1

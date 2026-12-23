@@ -1,0 +1,24 @@
+id: ana.ode.kepler
+kind: statement
+cluster: ana-ode
+status: draft
+title: Kepler's laws
+gist: From Newton's law of attraction follow the ellipse, the equal areas and the relation between period and size.
+body: |-
+  Let $\mu>0$, and let $x:\mathbb R\to\mathbb R^3\setminus\{0\}$ be twice differentiable with
+  $$x''=-\mu\frac x{|x|^3}.$$
+  Let $L=x\times x'$ and $E=\frac12|x'|^2-\frac\mu{|x|}$. These are constant. Suppose that $L\ne0$ and $E<0$.
+
+  (a) The motion takes place in the plane perpendicular to $L$, and the segment from $0$ to $x$ sweeps out the area $\frac12|L|$ in each unit of time.
+
+  (b) The orbit is an ellipse with a focus at $0$ and the half axis $a=\frac\mu{2|E|}$.
+
+  (c) The motion is periodic, and the smallest period $T$ satisfies $T^2=\frac{4\pi^2}\mu a^3$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.mean-value
+  capability: read
+  reason: Know that a function with derivative zero is constant.

@@ -1,0 +1,24 @@
+id: ana.ode.false-forever.witness
+kind: witness
+cluster: ana-ode
+status: draft
+title: Infinitely large in finite time
+gist: A quantity whose growth is the square of its size becomes infinite after a finite time.
+body: |-
+  Let $f(x)=x^2$ and $x_0=1$. Suppose that $x$ is such a function. Its derivative is not negative, so $x(t)\ge1$ for $t\ge0$. So $y=\frac1x$ is differentiable, and $y'=-\frac{x'}{x^2}=-1$. So $y(t)=1-t$, and $y(1)=0$. But $\frac1x$ is never $0$.
+
+  *What is true*
+
+  On $[0,1)$ there is the solution $x(t)=\frac1{1-t}$. If $|f(x)|\le a+b|x|$ with constants $a,b$, solutions exist for all times. For linear equations this is the case.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: ana.ode.false-forever
+requires:
+- atom: ana.ode.false-forever
+  capability: read
+  reason: Test the claim on a square.
+parts:
+- id: what-is-true
+  title: What is true

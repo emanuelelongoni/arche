@@ -1,0 +1,70 @@
+id: ana.ode.kepler.proof
+kind: proof
+cluster: ana-ode
+status: draft
+title: A vector that points to the nearest point
+gist: Besides the angular momentum one more vector is constant, and it gives the equation of the ellipse at once.
+body: |-
+  *The idea*
+
+  With $r=|x|$ the vector $e=\frac1\mu x'\times L-\frac xr$ does not change in time. The product of $x$ with $e$ is the equation of the orbit.
+
+  *The argument*
+
+  *Step 1.* The quantities $L$, $E$ and $e$ are constant. We have $L'=x'\times x'+x\times x''=0$. From $r^2=x\cdot x$ we get $rr'=x\cdot x'$. So $E'=x'\cdot x''+\frac{\mu r'}{r^2}=-\frac{\mu rr'}{r^3}+\frac{\mu r'}{r^2}=0$. With $u\times(v\times w)=v(u\cdot w)-w(u\cdot v)$
+  $$\frac1\mu x''\times L=-\frac1{r^3}x\times(x\times x')=-\frac1{r^3}\bigl(rr'x-r^2x'\bigr)=\Bigl(\frac xr\Bigr)'.$$
+  So $e'=0$.
+
+  *Step 2.* Part (a) holds. We have $x\cdot L=0$. In polar coordinates $r,\varphi$ of the plane, oriented by $L$, we have $|L|=r^2\varphi'$, and the area swept out has the derivative $\frac12r^2\varphi'$.
+
+  *Step 3.* Part (b) holds. We have $x\cdot(x'\times L)=(x\times x')\cdot L=|L|^2$. So $x\cdot e=\ell-r$ with $\ell=\frac{|L|^2}\mu$. Let $\varepsilon=|e|$. As $x'$ is perpendicular to $L$,
+  $$\varepsilon^2=\frac{|x'|^2|L|^2}{\mu^2}-\frac{2|L|^2}{\mu r}+1=1+\frac{2E|L|^2}{\mu^2}<1.$$
+  The vector $e$ lies in the plane of the motion. So $r=\ell-x\cdot e$ is the equation of an ellipse with a focus at $0$ and the half axes $a=\frac\ell{1-\varepsilon^2}=\frac\mu{2|E|}$ and $b=a\sqrt{1-\varepsilon^2}=\sqrt{a\ell}$; for $\varepsilon=0$ it is a circle. The point $x$ is always on this ellipse, and it reaches every point, since $\varphi'=\frac{|L|}{r^2}$ is larger than a positive constant.
+
+  *Step 4.* Part (c) holds. Let $T$ be the time in which $\varphi$ grows by $2\pi$. As $r$ and then $\varphi'$ depend only on $\varphi$, this time is the same for each beginning. So the motion has the period $T$ and no smaller one. The area of the ellipse is $\pi ab=\frac12|L|T$. So
+  $$T^2=\frac{4\pi^2a^2b^2}{|L|^2}=\frac{4\pi^2a^3\ell}{|L|^2}=\frac{4\pi^2}\mu a^3,$$
+  because $\ell=\frac{|L|^2}\mu$. $\blacksquare$
+
+  *Remarks*
+
+  Where the planet is at a given time follows from the equation in [[x.ana.contract.kepler]].
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.ode.kepler
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The quantities $L$, $E$ and $e$ are constant.
+  title: Constants
+- id: s2
+  output: Part (a) holds.
+  title: Equal areas
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The ellipse
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: The period
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: We have $L\ne0$.
+  used_in:
+  - s2
+  - s4
+- hypothesis: We have $E<0$.
+  used_in:
+  - s3

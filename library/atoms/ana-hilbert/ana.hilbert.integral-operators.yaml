@@ -1,0 +1,18 @@
+id: ana.hilbert.integral-operators
+kind: statement
+cluster: ana-hilbert
+status: draft
+title: Integral operators
+gist: A square integrable kernel gives a compact operator.
+body: |-
+  Let $k\in L^2([0,1]\times[0,1])$. Then
+  $$(Tf)(s)=\int_0^1k(s,t)f(t)\,dt$$
+  defines a compact operator on $L^2([0,1])$ with $\|T\|\le\|k\|_2$. If $k(t,s)=\overline{k(s,t)}$ for almost all $s,t$, it is self-adjoint.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.hilbert.compact
+  capability: read
+  reason: Know compact operators.

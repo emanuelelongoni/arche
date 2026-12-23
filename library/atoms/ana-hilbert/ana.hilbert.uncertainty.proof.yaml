@@ -1,0 +1,40 @@
+id: ana.hilbert.uncertainty.proof
+kind: proof
+cluster: ana-hilbert
+status: draft
+title: Integrate by parts
+gist: The integral of the square is an inner product of the two other functions.
+body: |-
+  *The idea*
+
+  Write $1$ as the derivative of $x$.
+
+  *The argument*
+
+  *Step 1.* We have $\int|f|^2dx=-2\operatorname{Re}\int xf(x)\overline{f'(x)}\,dx$. The function $g(x)=x|f(x)|^2$ has the derivative $|f|^2+2\operatorname{Re}(xf\overline{f'})$. Both terms are integrable. So $g$ has limits for $x\to\infty$ and $x\to-\infty$. If one of them were $c\ne0$, then $|f(x)|^2\ge\frac{|c|}{2|x|}$ for large $|x|$ on this side, and $|f|^2$ would not be integrable. So both limits are $0$, and the integral of $g'$ is $0$.
+
+  *Step 2.* The inequality follows by the inequality of Cauchy and Schwarz for the functions $xf$ and $f'$.
+
+  *Step 3.* For $f(x)=e^{-x^2/2}$ we have $f'=-xf$. So the right side is $2\int x^2|f|^2=-2\int xff'$, and this is $\int|f|^2$ by the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.hilbert.uncertainty
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\int|f|^2dx=-2\operatorname{Re}\int xf(x)\overline{f'(x)}\,dx$.
+  title: The boundary terms
+- id: s2
+  output: The inequality follows by the inequality of Cauchy and Schwarz for the functions $xf$ and $f'$.
+  title: The inequality
+  after:
+  - s1
+- id: s3
+  output: For $f(x)=e^{-x^2/2}$ we have $f'=-xf$.
+  title: Equality

@@ -1,0 +1,48 @@
+id: ana.ode.exponential.proof
+kind: proof
+cluster: ana-ode
+status: draft
+title: Differentiate the product with the inverse
+gist: Any other solution, multiplied by the inverse exponential, has the derivative zero.
+body: |-
+  *The idea*
+
+  Everything follows from the derivative, as for the usual exponential function.
+
+  *The argument*
+
+  *Step 1.* The series converges, and (a) holds. Take a norm of matrices with $\|AB\|\le\|A\|\|B\|$. Then $\bigl\|\frac{(tA)^k}{k!}\bigr\|\le\frac{(|t|\|A\|)^k}{k!}$. Each entry of $\exp(tA)$ is a power series in $t$ that converges everywhere. Such a series can be differentiated term by term: $\sum_{k\ge1}\frac{t^{k-1}A^k}{(k-1)!}=A\exp(tA)$.
+
+  *Step 2.* Part (c) holds. If $AB=BA$, then $B$ commutes with $\exp(tA)$. So $F(t)=\exp(t(A+B))\exp(-tA)\exp(-tB)$ has the derivative $\exp(t(A+B))\bigl((A+B)-A-B\bigr)\exp(-tA)\exp(-tB)=0$. So $F(t)=F(0)=1$. For $B=0$ this says that $\exp(tA)$ has the inverse $\exp(-tA)$. Now multiply $F(1)=1$ by $\exp(B)$ and $\exp(A)$ from the right.
+
+  *Step 3.* Part (b) holds. By (a) the function $x$ is a solution. If $y$ is another one, then $z(t)=\exp(-(t-t_0)A)y(t)$ has the derivative $\exp(-(t-t_0)A)(-Ay+y')=0$. So $z(t)=z(t_0)=x_0$.
+
+  *Step 4.* Part (d) holds, because $(SAS^{-1})^k=SA^kS^{-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.ode.exponential
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The series converges, and (a) holds.
+  title: Convergence and derivative
+- id: s2
+  output: Part (c) holds.
+  title: Sums
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Uniqueness
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (d) holds, because $(SAS^{-1})^k=SA^kS^{-1}$.
+  title: Change of the basis

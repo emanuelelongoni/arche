@@ -1,0 +1,54 @@
+id: ana.hilbert.spectral.proof
+kind: proof
+cluster: ana-hilbert
+status: draft
+title: Where the operator stretches most
+gist: Along a sequence on which the operator is almost largest, its square acts almost like a number.
+body: |-
+  *The idea*
+
+  One wants a vector of length $1$ at which $\|Tx\|$ is largest. Compactness replaces the missing compactness of the unit sphere.
+
+  *The argument*
+
+  *Step 1.* If $T\ne0$, then $\|T\|$ or $-\|T\|$ is an eigenvalue. Let $m=\|T\|$ and $\|x_n\|=1$ with $\|Tx_n\|\to m$. Then
+  $$\|T^2x_n-m^2x_n\|^2=\|T^2x_n\|^2-2m^2\|Tx_n\|^2+m^4\le m^4-m^2\|Tx_n\|^2\to0,$$
+  since $\langle T^2x_n,x_n\rangle=\|Tx_n\|^2$ and $\|T^2x_n\|\le m\|Tx_n\|$. For a subsequence $Tx_n$ converges, so $T^2x_n$ converges too, and so does $m^2x_n$. Let $x$ be the limit of the $x_n$. Then $\|x\|=1$ and $T^2x=m^2x$, that is, $(T-m)(T+m)x=0$. If $(T+m)x=0$, then $-m$ is an eigenvalue. Otherwise $(T+m)x$ is an eigenvector for $m$.
+
+  *Step 2.* All eigenvalues are real, eigenvectors for different eigenvalues are perpendicular, and for each $\varepsilon>0$ the eigenvectors for eigenvalues with $|\lambda|\ge\varepsilon$ span a space of finite dimension. The first two claims are proved as in finite dimension. If the last one were false, there would be an infinite orthonormal sequence of eigenvectors $f_n$ with eigenvalues $\mu_n$, $|\mu_n|\ge\varepsilon$. Then $\|Tf_n-Tf_m\|^2=\mu_n^2+\mu_m^2\ge2\varepsilon^2$, and no subsequence of $(Tf_n)$ would converge.
+
+  *Step 3.* The formula holds. Choose an orthonormal basis in the eigenspace of each eigenvalue different from $0$, and list all these vectors in the order of decreasing $|\lambda|$. This is possible by the second step, and it gives $\lambda_n\to0$ if the list is infinite. Let $M$ be the closure of their span. For $y\in M^\perp$ we have $\langle Ty,e_n\rangle=\lambda_n\langle y,e_n\rangle=0$. So $T$ maps $M^\perp$ to itself. There it is compact and self-adjoint and has no eigenvalue different from $0$. By the first step it is $0$ there. By [[ana.hilbert.orthonormal]] $x=\sum\langle x,e_n\rangle e_n+y$ with $y\in M^\perp$. Apply $T$, which is continuous. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ana.hilbert.spectral
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $T\ne0$, then $\|T\|$ or $-\|T\|$ is an eigenvalue.
+  title: An eigenvector
+- id: s2
+  output: All eigenvalues are real, eigenvectors for different eigenvalues are perpendicular, and for each $\varepsilon>0$
+    the eigenvectors for eigenvalues with $|\lambda|\ge\varepsilon$ span a space of finite dimension.
+  title: Finitely many large eigenvalues
+- id: s3
+  output: The formula holds.
+  title: All eigenvectors together
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $T$ is compact.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $T$ is self-adjoint.
+  used_in:
+  - s1
+  - s2
+  - s3

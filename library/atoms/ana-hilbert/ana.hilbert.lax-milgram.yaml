@@ -1,0 +1,21 @@
+id: ana.hilbert.lax-milgram
+kind: statement
+cluster: ana-hilbert
+status: draft
+title: The theorem of Lax and Milgram
+gist: A form that is positive in a strong sense represents every linear function, even if it is not symmetric.
+body: Let $H$ be a real Hilbert space and $a:H\times H\to\mathbb R$ bilinear, and let $c,C>0$ be such that $|a(x,y)|\le
+  C\|x\|\|y\|$ and $a(x,x)\ge c\|x\|^2$ for all $x,y$. For every continuous linear $f:H\to\mathbb R$ there is exactly
+  one $u\in H$ with $a(u,y)=f(y)$ for all $y\in H$, and $\|u\|\le\frac1c\|f\|$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.riesz
+  capability: read
+  reason: Know the case of the inner product.
+relations:
+- relation: generalises
+  target: ana.measure.riesz
+  reason: The inner product is one such form.

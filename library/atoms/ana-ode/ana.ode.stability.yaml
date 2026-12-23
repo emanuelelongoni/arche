@@ -1,0 +1,24 @@
+id: ana.ode.stability
+kind: statement
+cluster: ana-ode
+status: draft
+title: When everything dies out
+gist: All solutions of a linear system tend to zero exactly if all eigenvalues have negative real parts.
+body: |-
+  Let $A$ be a complex $n\times n$ matrix. The following are equivalent.
+
+  (1) Every eigenvalue of $A$ has a negative real part.
+
+  (2) There are $C,\alpha>0$ with $\|\exp(tA)\|\le Ce^{-\alpha t}$ for all $t\ge0$.
+
+  (3) $x(t)\to0$ for $t\to\infty$ for every solution of $x'=Ax$.
+
+  If they hold and $A$ is real, then $P=\int_0^\infty\exp(tA)^T\exp(tA)\,dt$ is a symmetric matrix with $x^TPx>0$ for $x\ne0$ in $\mathbb R^n$, and $A^TP+PA=-1$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ode.exponential
+  capability: read
+  reason: Know the solutions of a linear system.

@@ -121,7 +121,7 @@ For finite quotients the two ideals are tied together by a count. Suppose that $
 
 $$|R/(I \cap J)| = \frac{|R/I| \cdot |R/J|}{|R/(I + J)|} .$$
 
-For $8$ and $12$ this reads $24 = 8 \cdot 12 / 4$. The more the two remainders have in common, the fewer pairs occur.
+For $8$ and $12$ this reads $24 = 8 \cdot 12 / 4$. Of all $|R/I| \cdot |R/J|$ pairs, the fraction that occurs is $1/|R/(I + J)|$. So if the numbers of remainders modulo $I$ and modulo $J$ are kept fixed, then the more the two remainders have in common, the fewer pairs occur.
 
 ## 4. When nothing obstructs
 
@@ -236,7 +236,7 @@ The kernel of the map is the set of polynomials that are zero at $1$ and at $-1$
 
 $$\mathbb{Z}[x]/(x^2 - 1) \to \mathbb{Z} \times \mathbb{Z}$$
 
-is injective, and it is not onto, since it does not reach $(1, 0)$. Both sides are infinite, and here a count of elements would not have helped.
+is injective, and it is not onto, since it does not reach $(1, 0)$. The two sides nevertheless have the same size. The set $\mathbb{Z} \times \mathbb{Z}$ is countably infinite, and the injective map makes the left side countable too. The left side is also infinite, because the classes of the integers $n$ are sent to the pairs $(n, n)$, which are all different. So both sides are countably infinite. This is the failure announced in section 5: an injective map between infinite sets of the same size need not be onto, and here a count of elements would not have helped.
 
 Now allow rational coefficients. In $\mathbb{Q}[x]$ the number $2$ has an inverse, so the equation $2 = (x + 1) - (x - 1)$ can be divided by $2$:
 

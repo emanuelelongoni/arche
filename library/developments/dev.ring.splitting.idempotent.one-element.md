@@ -115,7 +115,7 @@ An element $z$ of both $Re$ and $Rf$ can be written $z = ae$ and $z = bf$. Then 
 
 ::atom ring.split.coordinates
 
-We want more: the two coordinates should multiply separately. Take the first coordinates of $r$ and $s$. Their product is $(re)(se) = r\,(es)\,e$, while the first coordinate of $rs$ is $rse$. For the two to agree, the idempotent that stands between $r$ and $s$ has to pass $s$. This is where we ask $e$ to be central.
+We want more: the two coordinates should multiply separately. Take the first coordinates of $r$ and $s$. Their product is $(re)(se) = r\,(es)\,e$, while the first coordinate of $rs$ is $rse$. The two agree if the idempotent that stands between $r$ and $s$ can be moved past $s$, for then $r\,(es)\,e = r\,(se)\,e = rse$. This is where we ask $e$ to be central. For the first coordinate alone less can be enough: taking $r = 1$ shows that it multiplies separately exactly when $ese = se$ for every $s$. But we want both coordinates to multiply separately, and section 5 will show that this happens only if $e$ is central.
 
 ::atom ring.split.product
 
@@ -127,7 +127,7 @@ We have now passed in both directions, and the two proofs use different things. 
 
 ### The answer
 
-Going there and back returns to the starting point. Begin with a central idempotent $e$ and form $R = Re \oplus Rf$ with $f = 1 - e$. The part of $1$ that lies in $Re$ is $e$, because $1 = e + f$ is a decomposition of the required kind and there is only one. Begin instead with two-sided ideals $R = I \oplus J$. The part $e$ of $1$ that lies in $I$ satisfies $I = Re$ and $J = R(1 - e)$. So **the ways of writing $R = I \oplus J$ with two-sided ideals $I$ and $J$, taken in this order, correspond one to one to the central idempotents of $R$.** The idempotents $0$ and $1$ correspond to the two ways in which one summand is $\lbrace 0 \rbrace$. Every other central idempotent gives two nonzero ideals.
+Going there and back returns to the starting point. Begin with a central idempotent $e$ and form $R = Re \oplus Rf$ with $f = 1 - e$. The part of $1$ that lies in $Re$ is $e$, because $1 = e + f$ is a decomposition of the required kind and there is only one. Begin instead with two-sided ideals $R = I \oplus J$. The part $e$ of $1$ that lies in $I$ satisfies $I = Re$ and $J = R(1 - e)$. So **the ways of writing $R = I \oplus J$ with two-sided ideals $I$ and $J$, taken in this order, correspond one to one to the central idempotents of $R$.** If $R$ is not the zero ring, the idempotents $0$ and $1$ correspond to the two ways in which one summand is $\lbrace 0 \rbrace$. In the zero ring $0 = 1$, and these two ways are the same one, with both summands $\lbrace 0 \rbrace$. Every other central idempotent gives two nonzero ideals.
 
 It follows that **a ring is isomorphic to a product of two nonzero rings if and only if it has a central idempotent other than $0$ and $1$.** If $e$ is such an idempotent, then $R$ is isomorphic to $Re \times R(1 - e)$. The identities $e$ and $1 - e$ of the two factors are not $0$, so neither factor is the zero ring. Conversely, let $\varphi : R \to A \times B$ be an isomorphism, with $A$ and $B$ nonzero, and let $e$ be the element with $\varphi(e) = (1, 0)$. Since $\varphi$ preserves products and is injective, the equations $(1, 0)^2 = (1, 0)$ and $(1, 0)\varphi(r) = \varphi(r)(1, 0)$ give $e^2 = e$ and $er = re$. And $(1, 0)$ is neither $(0, 0)$ nor $(1, 1)$, because $1 \neq 0$ in $A$ and in $B$. So $e$ is neither $0$ nor $1$.
 

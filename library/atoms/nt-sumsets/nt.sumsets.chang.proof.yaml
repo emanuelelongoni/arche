@@ -1,0 +1,63 @@
+id: nt.sumsets.chang.proof
+kind: proof
+cluster: nt-sumsets
+status: draft
+title: Dissociated characters behave like independent variables
+gist: The mean of an exponential of a sum of dissociated characters is a product, while large coefficients make
+  the sum large on the set.
+body: |-
+  *The idea*
+
+  Sums of dissociated characters have exponential moments like sums of independent bounded random variables. So they are rarely large. If the characters have large coefficients, their sum is large on average on $A$. So $A$ must be small.
+
+  *The argument*
+
+  For (a) choose numbers $\gamma_j\in\mathbb C$ with $|\gamma_j|=1$ such that $\gamma_j\sum_{x\in A}\chi_j(x)=|\hat1_A(\chi_j)|$. This is possible, since $\sum_{x\in A}\chi_j(x)$ is the complex conjugate of $\hat1_A(\chi_j)$. Let $u_j(x)=\operatorname{Re}\bigl(\gamma_j\chi_j(x)\bigr)\in[-1,1]$ and $f=u_1+\cdots+u_d$.
+
+  *Step 1.* For $t\ge0$ the mean of $e^{tf(x)}$ over all $x\in G$ is at most $e^{t^2d/2}$. The exponential function is convex, so $e^{tu}\le\cosh t+u\sinh t$ for $-1\le u\le1$. So $e^{tf}\le\prod_j(\cosh t+u_j\sinh t)$. Write $u_j=\frac12(\gamma_j\chi_j+\overline{\gamma_j}\chi_j^{-1})$ and expand the product. Each term is a number times a character $\chi_1^{\varepsilon_1}\cdots\chi_d^{\varepsilon_d}$ with $\varepsilon_j\in\{-1,0,1\}$. The mean of a character different from $1$ is $0$. As the $\chi_j$ are dissociated, only the term with all $\varepsilon_j=0$ is left, and it is $(\cosh t)^d$. Finally $\cosh t=\sum\frac{t^{2k}}{(2k)!}\le\sum\frac{t^{2k}}{2^kk!}=e^{t^2/2}$.
+
+  *Step 2.* The mean of $f$ over $A$ is at least $\varrho d$. It is $\frac1{|A|}\sum_j\operatorname{Re}\bigl(\gamma_j\sum_{x\in A}\chi_j(x)\bigr)=\frac1{|A|}\sum_j|\hat1_A(\chi_j)|$.
+
+  *Step 3.* Part (a) holds. The exponential function is convex, so the exponential of a mean is at most the mean of the exponentials. With the first two steps, for $t=\varrho$,
+  $$e^{\varrho^2d}\le\frac1{|A|}\sum_{x\in A}e^{\varrho f(x)}\le\frac1\alpha\cdot\frac1{|G|}\sum_{x\in G}e^{\varrho f(x)}\le\frac1\alpha\,e^{\varrho^2d/2}.$$
+  So $\frac{\varrho^2d}2\le\ln\frac1\alpha$.
+
+  *Step 4.* Part (b) holds. Let $\chi_1,\ldots,\chi_d\in\Lambda$ be dissociated with the largest possible $d$; by (a) there is a largest one, and $d=0$ is allowed. Let $\chi\in\Lambda$. If $\chi$ is one of the $\chi_j$, it has the claimed form. Otherwise $\chi_1,\ldots,\chi_d,\chi$ are not dissociated. So $\chi^\varepsilon\chi_1^{\varepsilon_1}\cdots\chi_d^{\varepsilon_d}=1$, where not all exponents are $0$. Then $\varepsilon\ne0$, and $\chi$ or $\chi^{-1}$ is the inverse of a product of the claimed form. Such inverses have the claimed form too. $\blacksquare$
+
+  *Remarks*
+
+  The sum of squares of the coefficients gives only $|\Lambda|\le\frac1{\varrho^2\alpha}$. For small $\alpha$ the logarithm is much better.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.sumsets.chang
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $t\ge0$ the mean of $e^{tf(x)}$ over all $x\in G$ is at most $e^{t^2d/2}$.
+  title: The mean over the group
+- id: s2
+  output: The mean of $f$ over $A$ is at least $\varrho d$.
+  title: The mean over the set
+- id: s3
+  output: Part (a) holds.
+  title: The bound for d
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: A maximal system
+  after:
+  - s3
+hypotheses:
+- hypothesis: The characters are dissociated
+  used_in:
+  - s1

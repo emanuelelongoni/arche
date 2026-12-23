@@ -1,0 +1,31 @@
+id: nt.sumsets.false-energy.witness
+kind: witness
+cluster: nt-sumsets
+status: draft
+title: An interval and powers of two
+gist: One half of the set has many coincidences and the other half has many sums.
+body: |-
+  Let $m\ge1$, $I=\{1,\ldots,m\}$, $P=\{2^{m+1},2^{m+2},\ldots,2^{2m}\}$ and $A=I\cup P$. As $2^{m+1}>m$, we have $|A|=2m$.
+
+  *Large energy.* Let $r(s)$ be the number of pairs in $I^2$ with the sum $s$. There are $2m-1$ possible sums, so by the inequality of Cauchy and Schwarz
+  $$E(A)\ge E(I)=\sum_sr(s)^2\ge\frac{(m^2)^2}{2m-1}\ge\frac{m^3}2=\frac{|A|^3}{16}.$$
+
+  *Many sums.* The sums $2^i+2^j$ with $m<i\le j\le2m$ are different, because the binary digits determine $i$ and $j$. So $|A+A|\ge\frac{m(m+1)}2=\frac{m+1}4\,|A|$.
+
+  For $c=\frac1{16}$ no number $C$ is large enough for all $m$.
+
+  *What is true*
+
+  A part of $A$ has few sums [[nt.sumsets.balog-szemeredi-gowers]]. In the example it is $I$. In the other direction few sums imply a large energy: the same inequality gives $E(A)\ge\frac{|A|^4}{|A+A|}$ for every finite nonempty set $A$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: nt.sumsets.false-energy
+requires:
+- atom: nt.sumsets.balog-szemeredi-gowers
+  capability: contrast
+  reason: See that a part of the set has few sums.
+parts:
+- id: what-is-true
+  title: What is true

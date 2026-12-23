@@ -1,0 +1,25 @@
+id: nt.sumsets.kneser
+kind: statement
+cluster: nt-sumsets
+status: draft
+title: Small sums have periods
+gist: A sum of two finite sets can be smaller than expected only if it is a union of cosets of a subgroup.
+body: |-
+  Let $G$ be an abelian group, written additively, and let $A,B\subseteq G$ be finite and not empty. Let $A+B=\{a+b:a\in A,b\in B\}$. The *group of periods* of a set $C\subseteq G$ is $H(C)=\{x\in G:x+C=C\}$. It is a subgroup, and $C$ is a union of cosets of it.
+
+  (Kneser) Let $H=H(A+B)$. Then
+  $$|A+B|\ge|A+H|+|B+H|-|H|.$$
+
+  So $|A+B|\ge|A|+|B|-1$ if $A+B$ has no period except $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.finfourier.cauchy-davenport
+  capability: recognise
+  reason: Compare with the case of a prime modulus, where no proper subgroups exist.
+relations:
+- relation: generalises
+  target: ana.finfourier.cauchy-davenport
+  reason: For a prime modulus the group of periods is 0 or everything.

@@ -1,0 +1,19 @@
+id: nt.sumsets.eg-far-point
+kind: example
+cluster: nt-sumsets
+status: draft
+title: One element far away
+gist: An interval with one distant element has just one sum more than the theorem allows, and it lies in no short
+  progression.
+body: |-
+  Let $k\ge3$ and $M\ge2k$, and let $A=\{0,1,\ldots,k-2\}\cup\{M\}$. Then $|A|=k$. The sums are the numbers $0,\ldots,2k-4$, the numbers $M,\ldots,M+k-2$, and $2M$. These three groups are disjoint, since $2k-4<M$ and $M+k-2<2M$. So
+  $$|A+A|=(2k-3)+(k-1)+1=3k-3=3|A|-3.$$
+  A progression that contains $A$ contains $0$ and $1$, so its difference is $1$, and it has at least $M+1$ members. As $M$ is arbitrary, no bound for the length of the progression in terms of $|A|$ is possible. So the number $3|A|-4$ in [[nt.sumsets.freiman-small]] cannot be replaced by $3|A|-3$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.sumsets.freiman-small
+  capability: recognise
+  reason: See that the bound in the hypothesis cannot be relaxed.

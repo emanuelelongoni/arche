@@ -1,0 +1,64 @@
+id: nt.sumsets.kneser.proof
+kind: proof
+cluster: nt-sumsets
+status: draft
+title: Move elements from one set to the other
+gist: Moving elements makes the second set small without a new sum, and a lemma about unions joins the pieces.
+body: |-
+  *The idea*
+
+  For one sum $a_0+b_0$ one can replace $A$ and $B$ by other sets with the same total number of elements, such that no new sums arise and $B$ becomes smaller. At the end one finds a part of $A+B$ that contains $a_0+b_0$ and satisfies the inequality. A lemma shows that the inequality survives when such parts are joined.
+
+  *The argument*
+
+  *Step 1.* Let $C_1,C_2\subseteq G$ be finite and not empty, $C=C_1\cup C_2$, and $H_i=H(C_i)$. Then $|C|+|H(C)|\ge|C_i|+|H_i|$ for $i=1$ or $i=2$. If $C_1\subseteq C_2$ or $C_2\subseteq C_1$, then $C$ is one of the two sets, and the claim is clear. Otherwise let $N=H_1\cap H_2$. It is contained in $H(C)$. As $|C|-|C_2|=|C_1\setminus C_2|$, it is enough to show
+  $$|C_1\setminus C_2|\ge|H_2|-|N|\qquad\text{or}\qquad|C_2\setminus C_1|\ge|H_1|-|N|.\tag{1}$$
+  We may assume $|H_1|\ge|H_2|$. Let $m_1=\frac{|H_1|}{|N|}$ and $m_2=\frac{|H_2|}{|N|}$, so $m_1\ge m_2$. Choose $x\in C_1\setminus C_2$, and let $D=x+H_1+H_2$. This coset of $H_1+H_2$ consists of $m_2$ cosets of $H_1$, which we call rows, and of $m_1$ cosets of $H_2$, which we call columns. Each row meets each column in a coset of $N$. The set $C_1\cap D$ consists of $u$ rows, and $C_2\cap D$ consists of $v$ columns. As $x\in C_1$ and $x\notin C_2$, we have $u\ge1$ and $v\le m_1-1$. Counting the common cosets of $N$ gives
+  $$|C_1\setminus C_2|\ge u(m_1-v)|N|,\qquad|C_2\setminus C_1|\ge v(m_2-u)|N|.$$
+  If $u=m_2$, the first number is at least $m_2|N|=|H_2|$. If $v=0$, it is at least $m_1|N|\ge|H_2|$. In both cases (1) holds. Now let $u\le m_2-1$ and $v\ge1$, and suppose that (1) is false. With $p=m_1-v\ge1$ and $q=m_2-u\ge1$ this means $up\le u+q-2$ and $vq\le v+p-2$. So $p-1\le u(p-1)\le q-2$ and $q-1\le v(q-1)\le p-2$. This is a contradiction.
+
+  *Step 2.* For all $a_0\in A$ and $b_0\in B$ there is a set $C\subseteq A+B$ with $a_0+b_0\in C$ and $|C|+|H(C)|\ge|A|+|B|$. We use induction on $|B|$, for all $A$ at once. Suppose first that $a+b-b_0\in A$ for all $a\in A$ and $b\in B$. This holds in particular for $|B|=1$. Then $b-b_0$ maps $A$ into $A$, and onto $A$ because $A$ is finite. So all $b-b_0$ are in $H(A)$, and $|H(A)|\ge|B|$. Take $C=A+B$. It is $A+b_0$, so $|C|=|A|$ and $H(C)=H(A)$. Now suppose that $a_1+b_1-b_0\notin A$ for some $a_1\in A$ and $b_1\in B$. Let $e=a_1-b_0$ and
+  $$A'=A\cup(B+e),\qquad B'=B\cap(A-e).$$
+  Then $a_0\in A'$, and $b_0\in B'$ because $b_0+e=a_1\in A$. As $b_1+e\notin A$, we have $|B'|<|B|$. The elements of $B$ that are not in $B'$ are those with $b+e\notin A$, so $|A'|+|B'|=|A|+|B|$. Finally $A'+B'\subseteq A+B$: for $b\in B$ and $b'\in B'$ we have $(b+e)+b'=(b'+e)+b\in A+B$. By induction there is $C\subseteq A'+B'$ with the two properties.
+
+  *Step 3.* We have $|A+B|+|H(A+B)|\ge|A|+|B|$. By the second step $A+B$ is a union of finitely many sets $C$ with $|C|+|H(C)|\ge|A|+|B|$. By the first step the union of two sets with this property has it too. Join the sets one after the other.
+
+  *Step 4.* The theorem holds. Let $H=H(A+B)$. Apply the third step to $A+H$ and $B+H$. The sum of these sets is $A+B+H=A+B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.sumsets.kneser
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $C_1,C_2\subseteq G$ be finite and not empty, $C=C_1\cup C_2$, and $H_i=H(C_i)$.
+  title: Two sets with periods
+- id: s2
+  output: For all $a_0\in A$ and $b_0\in B$ there is a set $C\subseteq A+B$ with $a_0+b_0\in C$ and $|C|+|H(C)|\ge|A|+|B|$.
+  title: A large subset around each sum
+- id: s3
+  output: We have $|A+B|+|H(A+B)|\ge|A|+|B|$.
+  title: The weak inequality
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: The full inequality
+  after:
+  - s3
+hypotheses:
+- hypothesis: $A$ and $B$ are finite and not empty
+  used_in:
+  - s2
+  - s3
+  note: So the groups of periods are finite too.
+- hypothesis: $G$ is abelian
+  used_in:
+  - s1
+  - s2

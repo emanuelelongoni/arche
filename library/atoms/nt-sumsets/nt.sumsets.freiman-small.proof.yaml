@@ -1,0 +1,78 @@
+id: nt.sumsets.freiman-small.proof
+kind: proof
+cluster: nt-sumsets
+status: draft
+title: Reduce modulo the largest element
+gist: After a shift the smallest element is 0 and the largest is m, and counting sums modulo m gives one more sum
+  for each element.
+body: |-
+  *The idea*
+
+  Let $0$ be the smallest and $m$ the largest element of $A$. Modulo $m$ these two elements become equal. For each $a\in A$ the sums $a$ and $a+m$ have the same residue. So $A+A$ has at least $|A|$ elements more than its set of residues. The residues are counted by the theorem of Kneser.
+
+  *The argument*
+
+  We write $2A$ for $A+A$.
+
+  *Step 1.* We may assume that the smallest element of $A$ is $0$, that its elements have no common divisor larger than $1$, and that $|A|\ge3$. The hypothesis fails for $|A|=1$ and $|A|=2$, where $|2A|$ is $1$ and $3$. Shifting $A$ and dividing by the greatest common divisor changes neither $|A|$ nor $|2A|$, and progressions remain progressions. Let $m$ be the largest element of $A$. We shall show
+  $$|2A|\ge3|A|-3\qquad\text{or}\qquad|2A|\ge|A|+m.\tag{1}$$
+
+  *Step 2.* Let $B\subseteq\mathbb Z/m$ be the set of the residues of the elements of $A$. Then $|B|=|A|-1$ and $|2A|\ge|2B|+|A|$. Only $0$ and $m$ have the same residue. The set of the residues of $2A$ is $2B$. For each $a\in A$ with $0<a<m$ the residue of $a$ belongs to the two elements $a=0+a$ and $m+a$ of $2A$. The residue $0$ belongs to the three elements $0,m,2m$. So $2A$ has at least $(|A|-2)+2$ elements more than $2B$.
+
+  *Step 3.* Let $H$ be the group of periods of $2B$. If $H=0$ or $H=\mathbb Z/m$, then (1) holds. If $H=0$, then $|2B|\ge2|B|-1=2|A|-3$ by [[nt.sumsets.kneser]], and the second step gives $|2A|\ge3|A|-3$. If $H=\mathbb Z/m$, then $|2B|=m$, and $|2A|\ge m+|A|$.
+
+  *Step 4.* If $H$ is a proper subgroup different from $0$, then (1) holds. Let $h=|H|$, and let $B$ meet exactly $k$ cosets of $H$. One of them is $H$ itself, since $0\in B$. As $\gcd(A)=1$, the set $B$ generates $\mathbb Z/m$, so $k\ge2$. Let $b_0$ be the number of elements of $B$ in $H$, and $b_1,\ldots,b_{k-1}$ the numbers in the other cosets. Let $\eta=\sum(h-b_i)$, so $|B|=kh-\eta$. By [[nt.sumsets.kneser]] $|2B|\ge(2k-1)h$. If $\eta\ge h$, then $|B|\le(k-1)h$, so $|2B|\ge2|B|$, and (1) follows from the second step as in the third one. Let now $\eta\le h-1$. We count the elements of $2A$ by the cosets of $H$ in which their residues lie. The elements of $A$ with residues in the $i$-th coset form a set $A_i$, with $|A_i|=b_i$ for $i\ne0$ and $|A_0|=b_0+1$. Two finite nonempty sets $S,T$ of integers have at least $|S|+|T|-1$ sums, since for $S=\{s_1<\cdots<s_p\}$ and $T=\{t_1<\cdots<t_q\}$ we have $s_1+t_1<\cdots<s_1+t_q<s_2+t_q<\cdots<s_p+t_q$. So $|A_0+A_0|\ge2b_0+1$, and $|A_0+A_i|\ge b_0+b_i$ for $i\ne0$. These $k$ sums lie in different cosets. The set $2B$ meets at least $2k-1$ cosets. So we can choose $k-1$ further ones, and for each of them a pair $i,j$ with $i,j\ne0$ such that $A_i+A_j$ lies there and has at least $b_i+b_j-1$ elements. Adding up all these bounds, each $b_i$ is replaced by $h-(h-b_i)$. The number $h-b_0$ occurs $k+1$ times. The number $h-b_i$ with $i\ne0$ occurs once in the first group. In the second group it occurs at most $k$ times, because the pair $(i,i)$ occurs at most once. Therefore
+  $$|2A|\ge(2k-1)\cdot2h-(k+1)\eta+1-(k-1).$$
+  As $3|A|-3=3|B|=3kh-3\eta$, we get
+  $$|2A|-(3|A|-3)\ge(k-2)h-(k-2)\eta-(k-2)=(k-2)(h-1-\eta)\ge0.$$
+
+  *Step 5.* The theorem holds. By the hypothesis the first case of (1) is impossible. So $m\le|2A|-|A|$, and $A\subseteq\{0,1,\ldots,m\}$ is contained in a progression with $|2A|-|A|+1$ members. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.sumsets.freiman-small
+requires:
+- atom: nt.sumsets.kneser
+  capability: apply
+  reason: Bound the number of sums modulo m.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that the smallest element of $A$ is $0$, that its elements have no common divisor larger
+    than $1$, and that $|A|\ge3$.
+  title: The set in normal form
+- id: s2
+  output: Let $B\subseteq\mathbb Z/m$ be the set of the residues of the elements of $A$.
+  title: Sums and residues
+- id: s3
+  output: Let $H$ be the group of periods of $2B$.
+  title: The residues have no period, or all periods
+  after:
+  - s2
+- id: s4
+  output: If $H$ is a proper subgroup different from $0$, then (1) holds.
+  title: A proper group of periods
+  after:
+  - s2
+- id: s5
+  output: The theorem holds.
+  title: The end of the proof
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $|A+A|\le3|A|-4$
+  used_in:
+  - s1
+  - s5
+- hypothesis: The elements are integers
+  used_in:
+  - s2
+  - s4
+  note: Finite sets of integers have at least as many sums as the lemma in the fourth step says.

@@ -1,0 +1,68 @@
+id: nt.sumsets.progressions.proof
+kind: proof
+cluster: nt-sumsets
+status: draft
+title: Model, Bohr set, progression
+gist: A dense model of the set in a cyclic group of prime order has a progression in its fourfold sums, and this
+  progression can be carried back.
+body: |-
+  *The idea*
+
+  A set of integers has no density, but a large part of $A$ is a copy of a dense set $T$ of residues modulo a prime. There the Fourier transform finds a long progression in $2T-2T$. The copy respects sums with eight members. This is enough to recognise progressions in $2A-2A$.
+
+  *The argument*
+
+  *Step 1.* There are a prime $p\ge|A|$, a set $A'\subseteq A$ and a map $\varphi:A'\to\mathbb Z/p$ with the property in [[nt.sumsets.model]] for $s=8$, and $T=\varphi(A')$ has at least $\frac p{16K^{16}}$ elements. By [[comb.incidence.plunnecke]] $M=|8A-8A|\le K^{16}|A|$. By [[nt.primes.bertrand]] there is a prime $p$ with $M\le p\le2M$; for $M=1$ take $p=2$. We have $|A|\le M\le p$. By [[nt.sumsets.model]] there are $A'$ and $\varphi$ with $|T|=|A'|\ge\frac{|A|}8\ge\frac M{8K^{16}}\ge\frac p{16K^{16}}$.
+
+  *Step 2.* There are $q_0\ne0$ in $\mathbb Z/p$ and $l\ge0$ with $2l+1\ge\frac14(|A|^\beta-1)$ such that the elements $jq_0$ with $|j|\le l$ are different and lie in $2T-2T$. Let $\alpha=\frac{|T|}p\ge\frac1{16K^{16}}$. By [[nt.sumsets.bogolyubov]] $2T-2T$ contains a Bohr set $B(\Gamma,\frac14)$ with $1\le k=|\Gamma|\le\frac1{\alpha^2}\le256K^{32}$. By [[nt.sumsets.bohr]] it contains such elements with $2l+1\ge\frac14(p^{1/k}-1)$. As $\frac1k\ge\beta$ and $p\ge|A|\ge1$, we have $p^{1/k}\ge|A|^\beta$.
+
+  *Step 3.* The set $2A'-2A'$ contains a progression as claimed. For $l=0$ take $q=1$, since $0\in2A'-2A'$. Let $l\ge1$. For $|j|\le l$ choose $a_j,b_j,c_j,d_j\in A'$ with $\varphi(a_j)+\varphi(b_j)-\varphi(c_j)-\varphi(d_j)=jq_0$, and let $z_j=a_j+b_j-c_j-d_j\in2A'-2A'$. For $j=0$ choose four equal elements, so $z_0=0$. For $-l<j<l$ we have $(j+1)q_0+(j-1)q_0=2jq_0$. If one brings the members with a minus sign to the other side, this is an equality of two sums of eight values of $\varphi$: the values at $a_{j\pm1},b_{j\pm1}$ and twice at $c_j$ and $d_j$ on the left, and the values at $c_{j\pm1},d_{j\pm1}$ and twice at $a_j$ and $b_j$ on the right. So the same equality holds for the integers, which means $z_{j+1}+z_{j-1}=2z_j$. Therefore $z_j=jz_1$ for all $|j|\le l$. If $z_1$ were $0$, then $a_1+b_1=c_1+d_1$, and after adding six times the same element of $A'$ on both sides the property of $\varphi$ gives $q_0=0$, a contradiction. Take $q=|z_1|$. $\blacksquare$
+
+  *Remarks*
+
+  This is the first half of a proof of Freiman's theorem. The full theorem says that $A$ itself is contained in a sum of a bounded number of progressions whose size is at most a constant times $|A|$, with constants that depend only on $K$. It is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.sumsets.progressions
+requires:
+- atom: comb.incidence.plunnecke
+  capability: apply
+  reason: Bound the number of sums and differences with sixteen members.
+- atom: nt.primes.bertrand
+  capability: apply
+  reason: Choose a prime modulus of the right size.
+- atom: nt.sumsets.model
+  capability: apply
+  reason: Copy a large part of the set into a cyclic group, respecting sums with eight members.
+- atom: nt.sumsets.bogolyubov
+  capability: apply
+  reason: Find a Bohr set in the sums and differences of the copy.
+- atom: nt.sumsets.bohr
+  capability: apply
+  reason: Find a progression in the Bohr set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are a prime $p\ge|A|$, a set $A'\subseteq A$ and a map $\varphi:A'\to\mathbb Z/p$ with the property
+    in [[nt.sumsets.model]] for $s=8$, and $T=\varphi(A')$ has at least $\frac p{16K^{16}}$ elements.
+  title: A dense model
+- id: s2
+  output: There are $q_0\ne0$ in $\mathbb Z/p$ and $l\ge0$ with $2l+1\ge\frac14(|A|^\beta-1)$ such that the elements
+    $jq_0$ with $|j|\le l$ are different and lie in $2T-2T$.
+  title: A progression in the model
+  after:
+  - s1
+- id: s3
+  output: The set $2A'-2A'$ contains a progression as claimed.
+  title: The way back
+  after:
+  - s1
+  - s2

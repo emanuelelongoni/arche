@@ -32,13 +32,6 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | T96a | Knots | `top.knots.trefoil.proof`, `top.knots.linking.proof`, `top.knots.false-linking.witness`, `top.knots.unknotting.proof` |
 | T96b | Knots | `top.knots.bracket.proof`, `top.knots.jones.proof`, `top.knots.two-trefoils.proof`, `top.knots.trefoil.proof-by-polynomial`, `top.knots.alternating.proof`, `x.top.knots.hopf.solution` |
 
-## Notes for a second attempt
-
-- `x.comb.probabilistic.cycles.solution`: use `Arche.Lessons.FiniteChance.LocalLemma.localLemma` with the uniform law, and `independentCount` in `Probabilistic/Shared.lean` for its independence hypothesis. Choose from the fibres of the partition of `ZMod (11 n)`. Two parts have at most 22 vertices, so at most 42 other edges meet them.
-- `x.comb.probabilistic.progressions.solution`: the same lemma with d + 1 = 2kN. With q = k-1 the number M of progressions satisfies N(N-q)/(2q) ≤ M ≤ N(N-q)/(2q) + q/8.
-- `comb.species.plethysm.proof`: `Species/Operations.lean` proves the sum, product and substitution formulas for structures with weights in any commutative ℚ-algebra (`series_add`, `series_mul`, `series_lists`, `series_comp`). Take the pairs (σ, a) with F[σ]a = a, weighted by the product of p over the lengths of the cycles of σ.
-- `comb.species.dissymmetry.proof`: define the centre by removing all vertices with fewer than two neighbours at once, while at least three vertices remain. A vertex off the centre has exactly one neighbour that is closer to it (`IsTree.dist_ne_of_adj`).
-
 ## Copied lemmas to merge
 
 In these folders the same auxiliary lemmas are proved word for word in several files. `python3 tools/lean_repeats.py <files>` lists them. Move each into one place (see "Share lemmas, do not copy them" in [lean-libraries.md](../../agents/lean-libraries.md)), without changing a theorem that an atom cites:

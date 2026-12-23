@@ -12,9 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The numbers are right. An $n$-simplex is a string of $n$ elements of the group. A string is of the form $s_iy$ exactly if it contains $1$. So only $(g,g,\ldots,g)$ is not degenerate.
+  *Step 1.* The numbers are right. An $n$-simplex is a string of $n$ elements of the group. The map $s_i$ inserts $1$ at the place $i+1$ of a string. So a string is degenerate, that is, of the form $s_iy$ for some $i$ and $y$, exactly if it contains $1$. So only $(g,g,\ldots,g)$ is not degenerate.
 
-  *Step 2.* The subset is the projective plane. We quote without proof that every point of a realisation comes from exactly one simplex that is not degenerate and exactly one point of $|\Delta^n|$ with positive coordinates, and that the images of the simplices of dimension at most $2$ carry the quotient topology of the simplices that are not degenerate, glued along their borders. Every point of the realisation of the simplices of dimension at most $2$ lies in the image of a simplex that is not degenerate: one point, one edge $g$, which is a loop $e$, and one triangle $(g,g)$. The edges of the triangle are $x_{01}=g$, $x_{12}=g$ and $x_{02}=g^2=1$, which is degenerate. So the side $02$ is shrunk to the point. This gives a disc whose border is glued to $e$ by running through it twice, that is the projective plane. $\blacksquare$
+  *Step 2.* The subset is the projective plane. The realisation is the quotient of simplices defined in [[cat.simplicial.realisation]]. We quote without proof that every point of a realisation comes from exactly one simplex that is not degenerate and exactly one point of $|\Delta^n|$ with positive coordinates, and that the images of the simplices of dimension at most $2$ carry the quotient topology of the simplices that are not degenerate, glued along their borders. Every point of the realisation of the simplices of dimension at most $2$ lies in the image of a simplex that is not degenerate: one point, one edge $g$, which is a loop $e$, and one triangle $(g,g)$. The edges of the triangle are $x_{01}=g$, $x_{12}=g$ and $x_{02}=g^2=1$, which is degenerate. So the side $02$ is shrunk to the point. This gives a disc whose border is glued to $e$ by running through it twice, that is the projective plane. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -24,6 +24,9 @@ requires:
 - atom: cat.simplicial.nerve
   capability: apply
   reason: Describe simplices as strings.
+- atom: cat.simplicial.realisation
+  capability: read
+  reason: Know the realisation as a quotient of simplices.
 parts:
 - id: answer
   title: The answer

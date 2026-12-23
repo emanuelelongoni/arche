@@ -1,0 +1,42 @@
+id: cat.adjunction.limits.proof-by-arrows
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Count the arrows into the limit
+gist: Cones over the image are the same as cones over the diagram with another vertex, and these are arrows into
+  the limit.
+body: |-
+  *The idea*
+
+  A limit is known if one knows the arrows into it. An adjunction describes the arrows into $GL$ as arrows into $L$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For every object $A$ of $\mathcal C$ we have bijections
+  $$\mathcal C(A,GL)\cong\mathcal D(FA,L)\cong\{\text{cones over }D\text{ with vertex }FA\}\cong\{\text{cones over }GD\text{ with vertex }A\}.$$
+  The second one is [[cat.limits.arrows-into]]. The third one applies the bijection $\varphi$ of the adjunction to every leg. Because $\varphi$ is natural in $B$, the equations $D_ec_k=c_l$ of a cone become $G(D_e)\varphi(c_k)=\varphi(c_l)$. An arrow $u=\varphi(h)$ is sent to the legs $\varphi(\lambda_jh)=G(\lambda_j)\varphi(h)=G(\lambda_j)u$. So by [[cat.limits.arrows-into]] $(GL,G\lambda_j)$ is a limit.
+
+  *Step 2.* Part (b) holds. In the opposite categories $F$ becomes a right adjoint, and colimits become limits. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.limits
+requires:
+- atom: cat.limits.arrows-into
+  capability: apply
+  reason: Recognise a limit by the arrows into it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A chain of bijections
+- id: s2
+  output: Part (b) holds.
+  title: Colimits
+  after:
+  - s1

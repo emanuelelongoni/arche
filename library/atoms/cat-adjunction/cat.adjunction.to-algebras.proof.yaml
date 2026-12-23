@@ -1,0 +1,37 @@
+id: cat.adjunction.to-algebras.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: The counit is the evaluation
+gist: The structure on GB is forced, because the counit must become an arrow of algebras.
+body: |-
+  *The idea*
+
+  An object $GB$ knows how to evaluate expressions in its elements, because $\varepsilon_B:FGB\to B$ does this in $\mathcal D$.
+
+  *The argument*
+
+  *Step 1.* The formula defines a functor with both properties. The pair $(GB,G(\varepsilon_B))$ is an algebra: $G(\varepsilon_B)\eta_{GB}=1$, and from $\varepsilon_BFG(\varepsilon_B)=\varepsilon_B\varepsilon_{FGB}$ the second law follows by applying $G$. For $h:B\to B'$ the arrow $G(h)$ respects the structures, because $\varepsilon$ is natural. For $B=FA$ the structure is $G(\varepsilon_{FA})=\mu_A$.
+
+  *Step 2.* The functor is unique. Let $KB=(GB,k_B)$ and $K(h)=G(h)$, with $k_{FA}=\mu_A$. The arrow $\varepsilon_B:FGB\to B$ gives the arrow of algebras $G(\varepsilon_B):(TGB,\mu_{GB})\to(GB,k_B)$. So $G(\varepsilon_B)\mu_{GB}=k_B\,T(G(\varepsilon_B))$. Compose with $T(\eta_{GB})$ from the right. On the left $\mu_{GB}T(\eta_{GB})=1$ remains, and on the right $T(G(\varepsilon_B)\eta_{GB})=1$. So $G(\varepsilon_B)=k_B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.to-algebras
+requires:
+- atom: cat.adjunction.four-forms
+  capability: apply
+  reason: Use the identities for units and counits.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula defines a functor with both properties.
+  title: Existence
+- id: s2
+  output: The functor is unique.
+  title: Uniqueness

@@ -1,0 +1,26 @@
+id: cat.adjunction.false-filtered.witness
+kind: witness
+cluster: cat-adjunction
+status: draft
+title: Bounded sequences
+gist: A sequence of natural numbers need not have a common bound for all its terms.
+body: |-
+  Let $\mathcal I$ be the ordered set $0\le1\le2\le\cdots$, which is filtered. Let $X_j(i)=\{0,1,\ldots,i\}$ for all $j\in J=\mathbb N$, with the inclusions as maps. The colimit of increasing sets is their union, so $\operatorname{colim}_iX_j(i)=\mathbb N$. The right side is the set of all sequences of natural numbers.
+
+  On the left $\prod_jX_j(i)$ is the set of the sequences with all terms $\le i$. The union over $i$ is the set of the bounded sequences. The sequence $0,1,2,\ldots$ is missing. So the map is not surjective.
+
+  *What is true*
+
+  The claim holds for finite sets $J$ [[cat.adjunction.filtered]]. For infinite $J$ it holds if every family of $|J|$ objects of $\mathcal I$ has a common later object and the same is true for equations between arrows.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: cat.adjunction.false-filtered
+requires:
+- atom: cat.adjunction.false-filtered
+  capability: read
+  reason: Test the claim on growing finite sets.
+parts:
+- id: what-is-true
+  title: What is true

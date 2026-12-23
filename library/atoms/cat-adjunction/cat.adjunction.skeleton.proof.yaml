@@ -1,0 +1,37 @@
+id: cat.adjunction.skeleton.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Test the three properties
+gist: The inclusion of a full subcategory is full and faithful, and it reaches every class.
+body: |-
+  *The idea*
+
+  Nothing happens on arrows. Only objects are omitted that are isomorphic to one that is kept.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Choose one object from every isomorphism class, and let $\mathcal S$ be the full subcategory of these. It is skeletal. The inclusion is full and faithful by definition, and it is essentially surjective by the choice. Use [[cat.adjunction.equivalence]].
+
+  *Step 2.* Part (b) holds. Let $F:\mathcal S\to\mathcal T$ be an equivalence between skeletal categories. Every object of $\mathcal T$ is isomorphic to some $FA$, and so equal to it. If $FA=FA'$, the identity is $F(f)$ for some $f:A\to A'$ and also $F(g)$ for some $g:A'\to A$, because $F$ is full. As $F$ is faithful, $f$ and $g$ are inverse to each other. So $A\cong A'$, and $A=A'$. For the last claim combine this with part (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.skeleton
+requires:
+- atom: cat.adjunction.equivalence
+  capability: apply
+  reason: Recognise the inclusion as an equivalence.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The inclusion
+- id: s2
+  output: Part (b) holds.
+  title: Bijective on objects

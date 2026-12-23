@@ -1,0 +1,24 @@
+id: cat.adjunction.limits
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: Right adjoints preserve limits
+gist: A functor that has a left adjoint sends every limit that exists to a limit, and left adjoints do the same
+  for colimits.
+body: |-
+  Let $F\dashv G$ with $G:\mathcal D\to\mathcal C$.
+
+  (a) If $(L,\lambda_j)$ is a limit of a diagram $D$ in $\mathcal D$, then $(GL,G\lambda_j)$ is a limit of the diagram $GD$ in $\mathcal C$.
+
+  (b) If $(M,\mu_j)$ is a colimit of a diagram $E$ in $\mathcal C$, then $(FM,F\mu_j)$ is a colimit of the diagram $FE$ in $\mathcal D$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.limits.limit
+  capability: read
+  reason: Know limits.
+- atom: cat.adjunction.four-forms
+  capability: read
+  reason: Know adjunctions.

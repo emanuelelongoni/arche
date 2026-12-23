@@ -1,0 +1,22 @@
+id: cat.adjunction.unique.comparison
+kind: comparison
+cluster: cat-adjunction
+status: draft
+title: Without or with a formula
+gist: One proof knows that there is an isomorphism before it sees it, and the other gives it at once and has to
+  check it.
+body: |-
+  The proof with the lemma of Yoneda [[cat.adjunction.unique.proof-by-yoneda]] needs no idea. It applies to everything that is described by the arrows into it or out of it: products, tensor products, free groups.
+
+  The proof with units [[cat.adjunction.unique.proof-by-units]] uses only equations between functors and natural transformations. So it is also valid where there are no sets of arrows, in every 2-category.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- cat.adjunction.unique.proof-by-yoneda
+- cat.adjunction.unique.proof-by-units
+requires:
+- atom: cat.adjunction.unique
+  capability: read
+  reason: Know that adjoints are unique.

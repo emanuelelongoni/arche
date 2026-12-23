@@ -1,0 +1,33 @@
+id: cat.adjunction.eg-words
+kind: example
+cluster: cat-adjunction
+status: draft
+title: Words and monoids
+gist: The algebras for the monad of finite words are the monoids.
+body: |-
+  *The monad*
+
+  For a set $A$ let $TA$ be the set of all finite words $[a_1,\ldots,a_n]$ with letters in $A$, with the empty word $[\,]$. Let $\eta_A(a)=[a]$, and let $\mu_A$ turn a word of words into one word by omitting the inner brackets. For example $\mu([\,[a,b],[\,],[c]])=[a,b,c]$. It is the monad of the adjunction between sets and monoids.
+
+  *From an algebra to a monoid*
+
+  Let $a:TA\to A$ be an algebra. Define $xy=a([x,y])$ and $1=a([\,])$. The law $a\,T(a)=a\mu$, applied to $[\,[x,y],[z]]$, gives $a([a[x,y],a[z]])=a([x,y,z])$. As $a[z]=z$, this is $(xy)z=a([x,y,z])$. With $[\,[x],[y,z]]$ one gets $x(yz)=a([x,y,z])$. So the product is associative. With $[\,[\,],[x]]$ one gets $1x=a([x])=x$, and in the same way $x1=x$.
+
+  *And back*
+
+  In a monoid let $a([x_1,\ldots,x_n])=x_1\cdots x_n$. This is an algebra. The two constructions are inverse to each other: by induction on $n$ the map $a$ is determined by its values on words of length $0$ and $2$. An arrow of algebras is a homomorphism of monoids.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.monad
+  capability: read
+  reason: Know monads and algebras.
+parts:
+- id: the-monad
+  title: The monad
+- id: from-an-algebra-to-a-monoid
+  title: From an algebra to a monoid
+- id: and-back
+  title: And back

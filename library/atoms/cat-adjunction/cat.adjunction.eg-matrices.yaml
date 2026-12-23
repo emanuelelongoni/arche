@@ -1,0 +1,33 @@
+id: cat.adjunction.eg-matrices
+kind: example
+cluster: cat-adjunction
+status: draft
+title: Matrices instead of linear maps
+gist: The category of vector spaces of finite dimension is equivalent to a category whose objects are numbers.
+body: |-
+  *A small category*
+
+  Let $K$ be a field. Let $\mathcal M$ be the category with the objects $0,1,2,\ldots$, in which an arrow $n\to m$ is an $m\times n$ matrix over $K$. The composition is the product of matrices.
+
+  *The functor*
+
+  Let $F$ send $n$ to $K^n$ and a matrix $A$ to the map $x\mapsto Ax$. Every linear map $K^n\to K^m$ is given by exactly one matrix, so $F$ is full and faithful. Every vector space of finite dimension $n$ is isomorphic to $K^n$, so $F$ is essentially surjective. By [[cat.adjunction.equivalence]] $F$ is an equivalence from $\mathcal M$ to the category of vector spaces of finite dimension.
+
+  *What the inverse needs*
+
+  A functor in the other direction needs a basis for every vector space. There is no preferred choice. Different choices give different, but isomorphic functors.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.equivalence
+  capability: apply
+  reason: Recognise an equivalence.
+parts:
+- id: a-small-category
+  title: A small category
+- id: the-functor
+  title: The functor
+- id: what-the-inverse-needs
+  title: What the inverse needs

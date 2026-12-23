@@ -1,0 +1,44 @@
+id: cat.adjunction.initial.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Make all endomorphisms equal
+gist: The product reaches every object, and the part on which all its endomorphisms agree does so in only one way.
+body: |-
+  *The idea*
+
+  A single object $W$ with arrows to all others is easy to find. There may be too many arrows. The excess comes from the endomorphisms of $W$.
+
+  *The argument*
+
+  *Step 1.* There is an object $W$ with an arrow to every object, and an arrow $e:I\to W$ that is a limit of all arrows $W\to W$ together: $ae=e$ for every $a:W\to W$, and $e$ is a monomorphism. Let $W$ be the product of all $S_i$. By a projection and an arrow $S_i\to X$ it has an arrow to every $X$. The arrows $W\to W$ form a set, and so there is a limit of the diagram with two objects $W$ and $W$ and all these arrows between them. The identity is one of them, so its leg $e$ satisfies $ae=e$ for all $a$. An arrow into the limit is determined by its composition with $e$.
+
+  *Step 2.* The object $I$ is initial. It has an arrow to every object, through $W$. Let $f,g:I\to X$ be two arrows, and let $k:J\to I$ be their equaliser. There is an arrow $t:W\to J$. The arrow $ekt$ goes from $W$ to $W$. So $(ekt)e=e$, and as $e$ is a monomorphism, $kte=1_I$. So $f=fkte=gkte=g$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.initial
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'There is an object $W$ with an arrow to every object, and an arrow $e:I\to W$ that is a limit of all
+    arrows $W\to W$ together: $ae=e$ for every $a:W\to W$, and $e$ is a monomorphism.'
+  title: An object that reaches everything
+- id: s2
+  output: The object $I$ is initial.
+  title: Uniqueness
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\mathcal E$ has all small limits.
+  used_in:
+  - s1
+  - s2
+- hypothesis: The $S_i$ form a set.
+  used_in:
+  - s1

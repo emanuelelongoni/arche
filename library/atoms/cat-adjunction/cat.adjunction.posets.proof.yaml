@@ -1,0 +1,43 @@
+id: cat.adjunction.posets.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Take the infimum of all candidates
+gist: The value of the adjoint must be the smallest element with a certain property, and the infimum has this property.
+body: |-
+  *The idea*
+
+  If $f$ exists, then $f(x)\le y$ exactly for the $y$ with $x\le g(y)$. So $f(x)$ is the smallest of these.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The sets of arrows have at most one element. So a bijection between them says that one is nonempty exactly if the other is. All conditions of naturality are equations between arrows with the same ends, so they hold.
+
+  *Step 2.* Part (b) holds. If $f$ exists, $g$ preserves infima by [[grp.order.galois-adjoints-preserve-bounds]]. Conversely let $g$ preserve infima, and define $f$ by the formula. If $x\le g(y)$, then $y$ belongs to the set, so $f(x)\le y$. Let $f(x)\le y$. The element $g(f(x))$ is the infimum of all $g(y')$ with $x\le g(y')$. So $x\le g(f(x))\le g(y)$. If $x\le x'$, the set for $x'$ is contained in the set for $x$, so $f(x)\le f(x')$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.posets
+requires:
+- atom: grp.order.galois-adjoints-preserve-bounds
+  capability: apply
+  reason: Obtain one direction.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Adjunctions of ordered sets
+- id: s2
+  output: Part (b) holds.
+  title: The formula
+  after:
+  - s1
+hypotheses:
+- hypothesis: All infima exist in $Q$.
+  used_in:
+  - s2

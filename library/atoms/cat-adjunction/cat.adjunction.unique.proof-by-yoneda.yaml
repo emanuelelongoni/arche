@@ -1,0 +1,42 @@
+id: cat.adjunction.unique.proof-by-yoneda
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Both represent the same functor
+gist: The arrows out of both objects are the same, and so the objects are the same.
+body: |-
+  *The idea*
+
+  For a fixed $A$ both $FA$ and $F'A$ represent the functor $B\mapsto\mathcal C(A,GB)$.
+
+  *The argument*
+
+  *Step 1.* For every $A$ there is exactly one arrow $\alpha_A:FA\to F'A$ with $G(\alpha_A)\eta_A=\eta_A'$, and it is an isomorphism. The bijections
+  $$\mathcal D(F'A,B)\cong\mathcal C(A,GB)\cong\mathcal D(FA,B)$$
+  are natural in $B$. By [[cat.yoneda.restricted]] their composition is $k\mapsto k\alpha_A$ for exactly one $\alpha_A$. The inverse is given by an arrow $\beta_A:F'A\to FA$ in the same way, and by uniqueness $\beta_A\alpha_A=1$ and $\alpha_A\beta_A=1$. For $k=1$ we see that $G(\alpha_A)\eta_A=\eta'_A$. As $\eta_A$ is universal, this equation determines $\alpha_A$.
+
+  *Step 2.* $\alpha$ is natural. Let $f:A\to A'$. Both $\alpha_{A'}F(f)$ and $F'(f)\alpha_A$ become $\eta'_{A'}f$ after applying $G$ and composing with $\eta_A$. So they are equal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.unique
+requires:
+- atom: cat.yoneda.restricted
+  capability: apply
+  reason: Turn a transformation of arrow sets into an arrow.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $A$ there is exactly one arrow $\alpha_A:FA\to F'A$ with $G(\alpha_A)\eta_A=\eta_A'$, and it
+    is an isomorphism.
+  title: One object
+- id: s2
+  output: $\alpha$ is natural.
+  title: All objects
+  after:
+  - s1

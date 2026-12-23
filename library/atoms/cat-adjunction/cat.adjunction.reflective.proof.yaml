@@ -1,0 +1,46 @@
+id: cat.adjunction.reflective.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Applying G is composing with the counit
+gist: Behind the bijection of the adjunction, the action of G on arrows becomes composition with one fixed arrow.
+body: |-
+  *The idea*
+
+  The map $h\mapsto G(h)$ from $\mathcal D(B,B')$ to $\mathcal C(GB,GB')$ can be followed by the bijection to $\mathcal D(FGB,B')$. So one stays in $\mathcal D$.
+
+  *The argument*
+
+  *Step 1.* The composition $\mathcal D(B,B')\to\mathcal C(GB,GB')\cong\mathcal D(FGB,B')$ is $h\mapsto h\varepsilon_B$. The bijection sends $f$ to $\varepsilon_{B'}F(f)$. For $f=G(h)$ this is $\varepsilon_{B'}FG(h)=h\varepsilon_B$.
+
+  *Step 2.* The claim on $G$ holds. $G$ is full and faithful exactly if for all $B$ and $B'$ the map $h\mapsto h\varepsilon_B$ is bijective. If $\varepsilon_B$ is an isomorphism, this is clear. Conversely, if it is bijective for all $B'$, it is a natural isomorphism from $\mathcal D(B,-)$ to $\mathcal D(FGB,-)$. By [[cat.yoneda.restricted]] its inverse is also a composition with some arrow $B\to FGB$, and this arrow is the inverse of $\varepsilon_B$.
+
+  *Step 3.* The claim on $F$ holds. Pass to the opposite categories. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.reflective
+requires:
+- atom: cat.yoneda.restricted
+  capability: apply
+  reason: Recognise an isomorphism by its effect on arrows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The composition $\mathcal D(B,B')\to\mathcal C(GB,GB')\cong\mathcal D(FGB,B')$ is $h\mapsto h\varepsilon_B$.
+  title: Translate the action of G
+- id: s2
+  output: The claim on $G$ holds.
+  title: Isomorphisms
+  after:
+  - s1
+- id: s3
+  output: The claim on $F$ holds.
+  title: The other functor
+  after:
+  - s2

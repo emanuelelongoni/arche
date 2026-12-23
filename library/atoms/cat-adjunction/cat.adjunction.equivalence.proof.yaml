@@ -1,0 +1,46 @@
+id: cat.adjunction.equivalence.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Choose a preimage for every object
+gist: The chosen isomorphisms are universal arrows, and so they form an adjunction.
+body: |-
+  *The idea*
+
+  If $F$ is bijective on arrows, an isomorphism $FX\to B$ is automatically a universal arrow from $F$ to $B$.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b). Let $\eta:1\Rightarrow GF$ and $\theta:FG\Rightarrow1$ be isomorphisms. For $f:A\to A'$ we have $GF(f)=\eta_{A'}f\eta_A^{-1}$. So $F$ is faithful, and for the same reason $G$ is faithful. Let $h:FA\to FA'$, and let $f=\eta_{A'}^{-1}G(h)\eta_A$. Then $GF(f)=G(h)$, so $F(f)=h$. So $F$ is full. Every $B$ is isomorphic to $FGB$ by $\theta_B$.
+
+  *Step 2.* (b) implies (c). For every object $B$ of $\mathcal D$ choose an object $GB$ and an isomorphism $\varepsilon_B:FGB\to B$. For each $h:FA\to B$ there is exactly one $f:A\to GB$ with $h=\varepsilon_BF(f)$, namely the one with $F(f)=\varepsilon_B^{-1}h$. So the $\varepsilon_B$ are universal arrows, with all arrows reversed. By [[cat.adjunction.four-forms]] $G$ becomes a functor and a right adjoint of $F$ with the counit $\varepsilon$. As $\varepsilon_{FA}F(\eta_A)=1$, $F(\eta_A)$ is an isomorphism. Its inverse is $F(g)$ for some $g$, and as $F$ is faithful, $g$ is the inverse of $\eta_A$.
+
+  *Step 3.* (c) implies (a). The unit and the counit are the required isomorphisms. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.equivalence
+requires:
+- atom: cat.adjunction.four-forms
+  capability: apply
+  reason: Build an adjoint from universal arrows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: Invertible functors are bijective on arrows
+- id: s2
+  output: (b) implies (c).
+  title: Construction of an adjoint
+- id: s3
+  output: (c) implies (a).
+  title: The remaining implication
+hypotheses:
+- hypothesis: One can choose an object for every object of $\mathcal D$.
+  used_in:
+  - s2

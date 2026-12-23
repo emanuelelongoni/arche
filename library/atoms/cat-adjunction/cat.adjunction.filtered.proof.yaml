@@ -1,0 +1,61 @@
+id: cat.adjunction.filtered.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Go far enough
+gist: Finitely many equations that hold somewhere hold together at one place far enough along.
+body: |-
+  *The idea*
+
+  An equation between elements of a filtered colimit is true if it becomes true at some later index. Finitely many equations become true at a common later index.
+
+  *The argument*
+
+  *Step 1.* For a functor $Y:\mathcal I\to\mathbf{Set}$ every element of the colimit is the class $[i,y]$ of some $y\in Y(i)$, and $[i,y]=[i',y']$ if and only if there are arrows $u:i\to k$ and $u':i'\to k$ with $Y(u)y=Y(u')y'$. The relation on the right is transitive: from $u:i\to k$, $u':i'\to k$ and $v':i'\to l$, $v'':i''\to l$ one gets arrows $k\to m$ and $l\to m$, and after another arrow both ways from $i'$ to $m$ agree. So it is an equivalence relation, and the set of its classes has the universal property of the colimit.
+
+  *Step 2.* Let $y_1,y_1'\in Y_1(i),\ldots,y_n,y_n'\in Y_n(i)$ be pairs of elements for functors $Y_1,\ldots,Y_n$ on $\mathcal I$ with $[i,y_r]=[i,y_r']$ for all $r$; then there is one arrow $w:i\to k$ with $Y_r(w)y_r=Y_r(w)y_r'$ for all $r$. For each $r$ there are two arrows from $i$ with $Y_r(u_r)y_r=Y_r(u'_r)y_r'$. By the properties of a filtered category one can continue all these finitely many arrows to a common object $k$ such that all compositions $i\to k$ become equal.
+
+  *Step 3.* The natural map is injective. Two elements of the left side can be represented at the same $i$ by families $(x_j)$ and $(x_j')$ in $\lim_jX(i,j)$. If they have the same image, then $[i,x_j]=[i,x_j']$ for all $j$. By the second step there is $w:i\to k$ that makes all pairs equal at once. So the families represent the same element.
+
+  *Step 4.* The natural map is surjective. Let $(z_j)$ be an element of the right side. There are finitely many $j$, so all $z_j=[i,x_j]$ with the same $i$. For every arrow $e:j\to l$ of $\mathcal J$ the elements $X(i,e)x_j$ and $x_l$ of $X(i,l)$ have the same class $z_l$. By the second step there is $w:i\to k$ after which all these finitely many equations hold. So the images of the $x_j$ in $X(k,j)$ form an element of $\lim_jX(k,j)$, and its class is mapped to $(z_j)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.filtered
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For a functor $Y:\mathcal I\to\mathbf{Set}$ every element of the colimit is the class $[i,y]$ of some
+    $y\in Y(i)$, and $[i,y]=[i',y']$ if and only if there are arrows $u:i\to k$ and $u':i'\to k$ with $Y(u)y=Y(u')y'$.
+  title: Equality in a filtered colimit
+- id: s2
+  output: Let $y_1,y_1'\in Y_1(i),\ldots,y_n,y_n'\in Y_n(i)$ be pairs of elements for functors $Y_1,\ldots,Y_n$
+    on $\mathcal I$ with $[i,y_r]=[i,y_r']$ for all $r$; then there is one arrow $w:i\to k$ with $Y_r(w)y_r=Y_r(w)y_r'$
+    for all $r$.
+  title: Finitely many conditions
+  after:
+  - s1
+- id: s3
+  output: The natural map is injective.
+  title: Injectivity
+  after:
+  - s2
+- id: s4
+  output: The natural map is surjective.
+  title: Surjectivity
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\mathcal I$ is filtered.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\mathcal J$ has finitely many arrows.
+  used_in:
+  - s3
+  - s4

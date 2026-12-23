@@ -1,0 +1,24 @@
+id: cat.adjunction.kan
+kind: statement
+cluster: cat-adjunction
+status: draft
+title: Kan extensions by a formula
+gist: The best extension of a functor along another one is computed at each object by a colimit.
+body: |-
+  Let $K:\mathcal A\to\mathcal B$ and $F:\mathcal A\to\mathcal E$ be functors, where $\mathcal A$ is small, the arrows between two objects of $\mathcal B$ form a set, and $\mathcal E$ has all small colimits. For an object $b$ of $\mathcal B$ let $K/b$ be the category of pairs $(a,f)$ with $f:Ka\to b$. An arrow $(a,f)\to(a',f')$ is an arrow $u:a\to a'$ with $f'K(u)=f$. Let
+  $$L(b)=\operatorname{colim}_{(a,f)\in K/b}F(a).$$
+
+  (a) $L$ is a functor $\mathcal B\to\mathcal E$, and for every functor $H:\mathcal B\to\mathcal E$ there is a natural bijection between the natural transformations $L\Rightarrow H$ and the natural transformations $F\Rightarrow HK$. One calls $L$ the *left Kan extension* of $F$ along $K$.
+
+  (b) If $K$ is full and faithful, then $LK\cong F$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.limits.colimit
+  capability: read
+  reason: Know colimits.
+- atom: cat.adjunction.four-forms
+  capability: read
+  reason: Know universal arrows.

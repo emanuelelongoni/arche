@@ -1,0 +1,27 @@
+id: cat.adjunction.false-limits.witness
+kind: witness
+cluster: cat-adjunction
+status: draft
+title: Free abelian groups
+gist: The free abelian group on one point times one point has rank one, but the product of two such groups has rank
+  two.
+body: |-
+  Let $F$ send a set $S$ to the free abelian group $\mathbb Z^{(S)}$ with the basis $S$. It is left adjoint to the functor that sends an abelian group to its set of elements, because a map from $S$ to a group extends to exactly one homomorphism.
+
+  Let $S=\{*\}$. Then $S\times S$ has one element, so $F(S\times S)\cong\mathbb Z$. But $F(S)\times F(S)\cong\mathbb Z^2$. These groups are not isomorphic. So $F$ does not send the product $S\times S$ to a product.
+
+  *What is true*
+
+  Left adjoints preserve colimits [[cat.adjunction.limits]]. In the example $F$ sends the disjoint union of two sets to the direct sum of the groups.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: cat.adjunction.false-limits
+requires:
+- atom: cat.adjunction.false-limits
+  capability: read
+  reason: Test the claim on free abelian groups.
+parts:
+- id: what-is-true
+  title: What is true

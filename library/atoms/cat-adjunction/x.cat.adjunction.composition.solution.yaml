@@ -1,0 +1,35 @@
+id: x.cat.adjunction.composition.solution
+kind: solution
+cluster: cat-adjunction
+status: draft
+title: Monomials first
+gist: The free commutative monoid on a set consists of the monomials, and the monoid ring adds the coefficients.
+body: |-
+  *The answer*
+
+  The polynomial ring is the monoid ring of the free commutative monoid on $S$, that is, of the monoid of monomials.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The bijections $\mathcal E(F'FA,E)\cong\mathcal D(FA,G'E)\cong\mathcal C(A,GG'E)$ are natural in $A$ and $E$, and so is their composition.
+
+  *Step 2.* Part (b) holds. The functor from commutative rings to commutative monoids that keeps only the multiplication has a left adjoint: it sends a commutative monoid $M$ to the monoid ring $\mathbb Z[M]$, the free abelian group with the basis $M$ and the product of $M$. A homomorphism of monoids from $M$ to the multiplicative monoid of a ring $R$ extends to exactly one homomorphism of rings $\mathbb Z[M]\to R$. The free commutative monoid on $S$ consists of the monomials $\prod X_s^{k_s}$ with almost all $k_s=0$. By part (a) $\mathbb Z[M]$ for this $M$ is the free commutative ring on $S$. Its elements are the integer combinations of monomials, so the polynomials. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.cat.adjunction.composition
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The composition
+- id: s2
+  output: Part (b) holds.
+  title: Polynomial rings
+  after:
+  - s1

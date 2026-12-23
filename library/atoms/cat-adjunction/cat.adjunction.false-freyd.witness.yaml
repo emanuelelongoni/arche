@@ -1,0 +1,26 @@
+id: cat.adjunction.false-freyd.witness
+kind: witness
+cluster: cat-adjunction
+status: draft
+title: There is no largest ordinal number
+gist: The ordinal numbers in reverse order have all small limits, but no initial object.
+body: |-
+  Let $\mathcal D$ be the ordered class of all ordinal numbers in reverse order: there is one arrow $\alpha\to\beta$ if $\alpha\ge\beta$. A limit of a small diagram is the largest object with arrows to all of its members. Here this is the smallest ordinal number that is $\ge$ all members, and it exists for every set of ordinal numbers.
+
+  Let $\mathcal C$ be the category with one object and one arrow. The functor $G:\mathcal D\to\mathcal C$ preserves all limits. A left adjoint would send the only object of $\mathcal C$ to an object $X$ with exactly one arrow to every object of $\mathcal D$. So $X$ would be an ordinal number that is $\ge$ all others. But $X+1>X$.
+
+  *What is true*
+
+  One also needs a set of arrows that covers all others [[cat.adjunction.freyd]]. If the objects of $\mathcal D$ form a set, this is automatic. In that case, however, $\mathcal D$ is an ordered set up to equivalence, and one is back at the formula with the infimum [[cat.adjunction.posets]].
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: cat.adjunction.false-freyd
+requires:
+- atom: cat.adjunction.false-freyd
+  capability: read
+  reason: Test the claim on a large ordered class.
+parts:
+- id: what-is-true
+  title: What is true

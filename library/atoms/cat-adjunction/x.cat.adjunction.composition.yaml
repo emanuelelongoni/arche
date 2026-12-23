@@ -1,0 +1,24 @@
+id: x.cat.adjunction.composition
+kind: problem
+cluster: cat-adjunction
+status: draft
+title: Two adjunctions in a row
+gist: Compose adjoint functors and use this for polynomial rings.
+body: |-
+  (a) Let $F\dashv G$ with $G:\mathcal D\to\mathcal C$ and $F'\dashv G'$ with $G':\mathcal E\to\mathcal D$. Show that $F'F\dashv GG'$.
+
+  (b) The functor from commutative rings to sets that sends a ring to its set of elements can be written as a composition through commutative monoids. Which description of the polynomial ring $\mathbb Z[X_s:s\in S]$ does this give?
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: cat.adjoint.hom
+  capability: read
+  reason: Know adjunctions as bijections of arrows.
+exercises:
+- atom: cat.adjoint.hom
+  capability: apply
+cue: unnamed
+difficulty:
+- notation

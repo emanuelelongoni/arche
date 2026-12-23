@@ -1,0 +1,47 @@
+id: cat.adjunction.kleisli.proof
+kind: proof
+cluster: cat-adjunction
+status: draft
+title: Translate into free algebras
+gist: The arrows from A to TB are the arrows between the free algebras, and the composition is the usual one.
+body: |-
+  *The idea*
+
+  One need not check the associative law directly. One transports it from the category of algebras.
+
+  *The argument*
+
+  *Step 1.* The map $f\mapsto\hat f=\mu_BT(f)$ is a bijection from $\mathcal C(A,TB)$ to the set of arrows of algebras $(TA,\mu_A)\to(TB,\mu_B)$. This is the adjunction of [[cat.adjunction.monad]] for the algebra $(TB,\mu_B)$. The inverse map is $h\mapsto h\eta_A$.
+
+  *Step 2.* We have $\hat g\hat f=\widehat{g\bullet f}$ and $\hat\eta_A=1$. By the first step it is enough to compose with $\eta_A$: $\hat g\hat f\eta_A=\hat gf=\mu_CT(g)f=g\bullet f$. And $\hat\eta_A=\mu_AT(\eta_A)=1$.
+
+  *Step 3.* $\mathcal C_T$ is a category, and the functor is full and faithful. The associative law and the laws for identities hold for the arrows $\hat f$, and $f\mapsto\hat f$ is injective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: cat.adjunction.kleisli
+requires:
+- atom: cat.adjunction.monad
+  capability: apply
+  reason: Know the arrows out of a free algebra.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $f\mapsto\hat f=\mu_BT(f)$ is a bijection from $\mathcal C(A,TB)$ to the set of arrows of algebras
+    $(TA,\mu_A)\to(TB,\mu_B)$.
+  title: A bijection
+- id: s2
+  output: We have $\hat g\hat f=\widehat{g\bullet f}$ and $\hat\eta_A=1$.
+  title: Composition
+  after:
+  - s1
+- id: s3
+  output: $\mathcal C_T$ is a category, and the functor is full and faithful.
+  title: The laws of a category
+  after:
+  - s2

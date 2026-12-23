@@ -1,0 +1,32 @@
+id: x.cat.adjunction.underlying-group.solution
+kind: solution
+cluster: cat-adjunction
+status: draft
+title: Look at the smallest group
+gist: The trivial group is initial among groups, but a set with one element is not initial among sets.
+body: |-
+  *The answer*
+
+  No.
+
+  *The argument*
+
+  *Step 1.* The functor $U$ has no right adjoint. If it had one, $U$ would be a left adjoint, and by [[cat.adjunction.limits]] it would preserve colimits. The colimit of the empty diagram is an initial object. The trivial group is initial in the category of groups. Its set of elements has one element. But the initial object in the category of sets is the empty set, since there are two maps from a set with one element to a set with two elements. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.cat.adjunction.underlying-group
+requires:
+- atom: cat.adjunction.limits
+  capability: apply
+  reason: Conclude that an initial object would be preserved.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The functor $U$ has no right adjoint.
+  title: The initial object

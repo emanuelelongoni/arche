@@ -63,3 +63,12 @@ steps:
   title: The sum
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Additive/BrunLimits.lean
+  declaration: Arche.Lessons.Additive.BrunLimits.certificate
+  scope: 'Both parts of the theorem: the bound for the number of twin primes up to every real x ≥ 16, and the convergence
+    of the sum of their reciprocals. The four steps of the prose are followed: the even truncation, with squarefree
+    products indexed by sets of primes (Brun.lean); the residue count by the Chinese remainder theorem, the error
+    (2y)^r and the exponential tail (BrunSieve.lean); the choice of r and of y = x^(1/(K ln ln x)) with the certified
+    Mertens estimates; and the dyadic sum. The factorial bound comes from Stirling in Mathlib, and the dyadic series
+    is compared with the sum of k^(-3/2).'

@@ -29,6 +29,9 @@ source:
 references: []
 proves: nt.additive.increment
 requires:
+- atom: ana.finfourier.three-terms
+  capability: reconstruct
+  reason: Carry the formula with characters over to three different functions.
 - atom: ana.finfourier.transform
   capability: apply
   reason: Use the inversion formula and the sum of the squares.
@@ -60,3 +63,12 @@ steps:
   title: A denser piece
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Additive/Increment.lean
+  declaration: Arche.Lessons.Additive.Increment.increment
+  scope: 'The full statement for every real δ with 0 < δ ≤ 1 and every A with at least δN elements, with N₀ depending
+    only on δ. The four steps are those of the prose: the count by waves modulo 2N+1 with the sum of the squares
+    and the Cauchy–Schwarz inequality, and the expansion into eight members (IncrementFourier.lean); the slow wave
+    from Dirichlet''s approximation and the division of the residue classes (IncrementPartition.lean); the denser
+    piece. A function on ℤ/(2N+1) that is 0 outside {1,…,N} is given by its values there, and the bound N²/2 for
+    the full count is computed from an alternating sum.'

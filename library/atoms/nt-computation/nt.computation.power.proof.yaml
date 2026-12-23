@@ -1,0 +1,57 @@
+id: nt.computation.power.proof
+kind: proof
+cluster: nt-computation
+status: draft
+title: Read the digits from the left
+gist: Squaring and multiplying by a does to the exponent what one more digit does to a binary number.
+body: |-
+  *The idea*
+
+  If one more digit $b$ is written behind a binary number $N$, the new number is $2N+b$. The same change is made in an exponent by one squaring and, if $b=1$, one multiplication by $a$.
+
+  *The argument*
+
+  *Step 1.* After the digits $b_k,\ldots,b_i$ have been used, $z=a^{N_i}$, where $N_i$ is the number with the binary digits $b_k\ldots b_i$. At the start only $b_k=1$ has been used, and $z=a=a^{N_k}$ because $N_k=1$. Let $z=a^{N_{i+1}}$ for some $i<k$. The next squaring gives $a^{2N_{i+1}}$, and the multiplication by $a$, made only if $b_i=1$, gives $a^{2N_{i+1}+b_i}$. Here $2N_{i+1}+b_i=N_i$. At the end $i=0$ and $N_0=n$.
+
+  *Step 2.* The procedure uses at most $2k\le2\log_2n$ multiplications. For each of the $k$ digits after the first there is one squaring and at most one more multiplication. Since $2^k\le n$, we have $k\le\log_2n$.
+
+  *Step 3.* Every element found with at most $j$ multiplications is $a^m$ for some $m$ with $1\le m\le2^j$. For $j=0$ the only element is $a=a^1$. The factors of the $j$-th product were found with at most $j-1$ multiplications, so they are $a^m$ and $a^{m'}$ with $m,m'\le2^{j-1}$, and the product is $a^{m+m'}$ with $m+m'\le2^j$. Now let $a^n$ be found with $j$ multiplications. Then $a^n=a^m$ with $m\le2^j$. By the assumption on the powers $m=n$, so $n\le2^j$ and $j\ge\log_2n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.computation.power
+requires:
+- atom: nt.computation.power
+  capability: read
+  reason: Follow the procedure whose value is computed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: After the digits $b_k,\ldots,b_i$ have been used, $z=a^{N_i}$, where $N_i$ is the number with the binary
+    digits $b_k\ldots b_i$.
+  title: The exponent after each digit ;
+- id: s2
+  output: The procedure uses at most $2k\le2\log_2n$ multiplications.
+  title: The number of multiplications
+  after:
+  - s1
+- id: s3
+  output: Every element found with at most $j$ multiplications is $a^m$ for some $m$ with $1\le m\le2^j$.
+  title: The lower bound ;
+hypotheses:
+- hypothesis: the multiplication is associative
+  used_in:
+  - s1
+  - s3
+- hypothesis: b_k = 1
+  used_in:
+  - s1
+  - s2
+- hypothesis: the powers of a up to n are different from each other and from all later powers
+  used_in:
+  - s3

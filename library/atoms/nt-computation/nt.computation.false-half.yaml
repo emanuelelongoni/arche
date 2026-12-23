@@ -1,0 +1,16 @@
+id: nt.computation.false-half
+kind: 'false'
+cluster: nt-computation
+status: draft
+title: Two congruences instead of all
+gist: Is it enough to test the exponent (n−1)/2 in a certificate of primality?
+body: Let $n\ge3$ be an odd integer. If there is an integer $a$ with $a^{n-1}\equiv1\pmod n$ and $a^{(n-1)/2}\not\equiv1\pmod
+  n$, then $n$ is prime.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.computation.pratt
+  capability: read
+  reason: Compare with the test that uses all prime divisors of $n-1$.

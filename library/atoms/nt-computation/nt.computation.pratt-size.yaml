@@ -1,0 +1,23 @@
+id: nt.computation.pratt-size
+kind: statement
+cluster: nt-computation
+status: draft
+title: Certificates of primality are short
+gist: The primes that must be certified on the way down to 2 are fewer than twice the number of binary digits.
+body: |-
+  To check that $p$ is prime with the test of [[nt.computation.pratt]], one must know the prime divisors of $p-1$, and one must also know that these are prime. So one certifies them in the same way, and so on, until only the prime $2$ is left. The *certificate tree* $T(p)$ of a prime $p$ is defined as follows. The tree $T(2)$ has one vertex, marked $2$. For $p>2$ write $p-1=q_1q_2\cdots q_k$ with primes $q_i$, repeated according to multiplicity. Then $T(p)$ has a root marked $p$, and under it the trees $T(q_1),\ldots,T(q_k)$.
+
+  Let $N(p)$ be the number of vertices of $T(p)$. Then for every prime $p$
+  $$N(p)\le2\log_2p-1.$$
+
+  If each vertex also carries a number $a$ for the test, the tree is a proof that $p$ is prime. It contains at most $2(2\log_2p-1)$ numbers, and none is larger than $p$.
+
+  For $p=31$ we have $30=2\cdot3\cdot5$. The trees $T(2)$, $T(3)$ and $T(5)$ have $1$, $2$ and $3$ vertices, since $5-1=2\cdot2$. So $N(31)=7$, and $2\log_231-1=8.9\ldots$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.computation.pratt
+  capability: read
+  reason: Know why a certificate for a prime needs the prime divisors of the number before it.

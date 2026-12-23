@@ -1,0 +1,50 @@
+id: nt.computation.giant-steps.proof
+kind: proof
+cluster: nt-computation
+status: draft
+title: Divide the exponent by m
+gist: An exponent below m squared has a quotient and a remainder that are both below m.
+body: |-
+  *The idea*
+
+  Every exponent below $m^2$ is a number with two digits in base $m$. The first list contains all possible last digits, and the second list tries all possible first digits.
+
+  *The argument*
+
+  *Step 1.* If $h=g^x$ for some integer $x$, then $hg^{-im}=g^j$ for some $i$ and $j$ with $0\le i<m$ and $0\le j<m$. Since $g$ has order $n$, we may replace $x$ by its remainder modulo $n$ [[grp.foundations.distinct-powers]]. So let $0\le x<n\le m^2$. Division by $m$ gives $x=im+j$ with $0\le j<m$ [[ring.euclid.integer-division]]. From $im\le x<m^2$ we get $i<m$, and $i\ge0$ since $x\ge0$. Then $hg^{-im}=g^{x-im}=g^j$.
+
+  *Step 2.* If $hg^{-im}=g^j$ for integers $i$ and $j$, then $h=g^{im+j}$. Multiply by $g^{im}$ on the right. Powers of $g$ commute, so the right side becomes $g^{j+im}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.computation.giant-steps
+requires:
+- atom: nt.computation.giant-steps
+  capability: read
+  reason: Know the two lists.
+- atom: grp.foundations.distinct-powers
+  capability: apply
+  reason: Replace an exponent by its remainder modulo $n$.
+- atom: ring.euclid.integer-division
+  capability: apply
+  reason: Write the exponent as $im+j$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $h=g^x$ for some integer $x$, then $hg^{-im}=g^j$ for some $i$ and $j$ with $0\le i<m$ and $0\le j<m$.
+  title: A common element exists ;
+- id: s2
+  output: If $hg^{-im}=g^j$ for integers $i$ and $j$, then $h=g^{im+j}$.
+  title: A common element gives an exponent ;
+hypotheses:
+- hypothesis: g has finite order n
+  used_in:
+  - s1
+- hypothesis: m² ≥ n
+  used_in:
+  - s1

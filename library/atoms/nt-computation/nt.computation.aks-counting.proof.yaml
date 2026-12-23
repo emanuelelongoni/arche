@@ -1,0 +1,84 @@
+id: nt.computation.aks-counting.proof
+kind: proof
+cluster: nt-computation
+status: draft
+title: Count the roots of two polynomials
+gist: A polynomial of small degree with many roots is zero, and an equation of small degree has few solutions.
+body: |-
+  *The idea*
+
+  Two different products of linear factors might have the same value at $\zeta$. But then good exponents make them agree at many other points too, more than their degree allows. So there are many values. On the other hand, two exponents that are congruent modulo $r$ act in the same way on all these values, and this is an equation with few solutions.
+
+  *The argument*
+
+  *Step 1.* Every $m\in H$ is good for every $f_T$ with $T\subseteq A$. It is good for each factor $X+a$, and by part (b) of [[nt.computation.aks-exponents]] it is good for products. For $T=\varnothing$ the condition says $1=1$.
+
+  *Step 2.* The elements $\zeta^m$ with $m\in H$ are exactly $t$ different elements of $K$. Since $\zeta$ has order $r$, two powers of $\zeta$ are equal exactly when their exponents are congruent modulo $r$ [[grp.foundations.distinct-powers]].
+
+  *Step 3.* If $T$ and $U$ are different subsets of $A$, then $f_T(\zeta)\ne f_U(\zeta)$. Suppose that the values are equal. For $m\in H$ the first step gives
+  $$f_T(\zeta^m)=f_T(\zeta)^m=f_U(\zeta)^m=f_U(\zeta^m).$$
+  So $f_T-f_U$ has $t$ different roots, and its degree is at most $s<t$. By [[ring.poly.root-bound]] it is the zero polynomial. But $f_T$ and $f_U$ have different sets of roots, $\{-a:a\in T\}$ and $\{-a:a\in U\}$, so they are different polynomials.
+
+  *Step 4.* For every $T\subseteq A$ we have $f_T(\zeta)\ne0$. If $f_T(\zeta)=0$, then $f_T(\zeta^m)=f_T(\zeta)^m=0$ for all $m\in H$. So $f_T$ has $t$ different roots. This is impossible, since $f_T\ne0$ has degree at most $s<t$.
+
+  *Step 5.* If $m_1>m_2$ are in $H$ and $m_1\equiv m_2\pmod r$, then $2^s<m_1$. Let $y=f_T(\zeta)$ for some $T\subseteq A$. Then
+  $$y^{m_1}=f_T(\zeta^{m_1})=f_T(\zeta^{m_2})=y^{m_2},$$
+  because $\zeta^{m_1}=\zeta^{m_2}$. So $y$ is a root of $Y^{m_1}-Y^{m_2}$. The element $0$ is a root of this polynomial as well, because $m_2\ge1$. By the third and the fourth step these are $2^s+1$ different roots. The polynomial is not zero and has degree $m_1$. Therefore $2^s+1\le m_1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.computation.aks-counting
+requires:
+- atom: nt.computation.aks-counting
+  capability: read
+  reason: Know the products whose values are counted.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Bound the number of roots by the degree, once in $X$ and once in $Y$.
+- atom: nt.computation.aks-exponents
+  capability: apply
+  reason: Pass from linear factors to their products with part (b).
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $m\in H$ is good for every $f_T$ with $T\subseteq A$.
+  title: Every m in H is good for every product ;
+- id: s2
+  output: The elements $\zeta^m$ with $m\in H$ are exactly $t$ different elements of $K$.
+  title: The powers of the root of unity ;
+- id: s3
+  output: If $T$ and $U$ are different subsets of $A$, then $f_T(\zeta)\ne f_U(\zeta)$.
+  title: The values are different
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For every $T\subseteq A$ we have $f_T(\zeta)\ne0$.
+  title: The values are not zero
+  after:
+  - s1
+  - s2
+- id: s5
+  output: If $m_1>m_2$ are in $H$ and $m_1\equiv m_2\pmod r$, then $2^s<m_1$.
+  title: The equation that all values solve
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: every m in H is good for X+a with a in A
+  used_in:
+  - s1
+- hypothesis: ζ has order exactly r
+  used_in:
+  - s2
+  - s5
+- hypothesis: s < t
+  used_in:
+  - s3
+  - s4

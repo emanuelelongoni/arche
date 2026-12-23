@@ -1,0 +1,22 @@
+id: nt.computation.power
+kind: statement
+cluster: nt-computation
+status: draft
+title: Powers by repeated squaring
+gist: The binary digits of the exponent tell when to square and when to multiply.
+body: |-
+  Let $a$ be an element of a set with an associative multiplication, and let $n\ge1$ be an integer. Write $n$ in binary as $n=b_k2^k+\cdots+b_12+b_0$ with digits $b_i\in\{0,1\}$ and $b_k=1$. So $k=\lfloor\log_2n\rfloor$.
+
+  (a) Start with $z=a$. For $i=k-1,k-2,\ldots,0$, in this order, replace $z$ by $z^2$, and then, if $b_i=1$, replace $z$ by $za$. At the end $z=a^n$. This takes $k$ squarings and at most $k$ other multiplications, so at most $2\log_2n$ multiplications in all.
+
+  (b) Suppose that one starts with $a$ alone and that each multiplication combines two elements already found. An element found with at most $j$ multiplications is a power $a^m$ with $1\le m\le2^j$. So if the powers $a,a^2,\ldots,a^n$ are different from each other and from all later powers, then at least $\log_2n$ multiplications are needed for $a^n$.
+
+  For $n=13=1101_2$ the values of $z$ are $a$, then $a^2\cdot a=a^3$, then $a^6$, then $a^{12}\cdot a=a^{13}$. These are five multiplications.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.commutative
+  capability: recognise
+  reason: See the residues modulo an integer as one place where such products are computed.

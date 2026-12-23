@@ -1,0 +1,128 @@
+id: nt.computation.aks.proof
+kind: proof
+cluster: nt-computation
+status: draft
+title: Too many products for an equation of small degree
+gist: If n had two different prime factors, two of its generalised powers would collide, and an equation would have
+  more roots than its degree.
+body: |-
+  *The idea*
+
+  Let $p$ be a prime factor of $n$. By condition (ii) the exponent $n$ behaves for the polynomials $X+a$ as the exponent $p$ does in characteristic $p$. Then so do $\frac np$ and all products of powers of $p$ and $\frac np$. If $n$ is not a power of $p$, there are many such products, and two small ones are congruent modulo $r$. This gives an equation of small degree with too many roots.
+
+  *The argument*
+
+  *Step 1.* If $n$ is prime, then (i) and (ii) hold. A prime is not $m^k$ with $m,k\ge2$, since $m$ would be a divisor with $1<m<n$. By [[nt.computation.aks-identity]] the polynomials in (ii) are even equal in $(\mathbb Z/n)[X]$.
+
+  From now on assume (i) and (ii), and let $p$ be a prime divisor of $n$.
+
+  *Step 2.* There is a field $K$ of characteristic $p$ with an element $\zeta$ of order exactly $r$. By hypothesis $p>r$, so $p$ does not divide $r$. Let $K$ be an extension of $\mathbb F_p$ in which $X^r-1$ splits [[ring.splitting.one]]. The derivative $rX^{r-1}$ has only the root $0$, which is not a root of $X^r-1$. So the two polynomials are relatively prime, and all roots are simple [[ring.multiple.coprime]] [[ring.multiple.split-test]]. The $r$ roots form a subgroup of the nonzero elements of $K$, and a finite subgroup is cyclic [[grp.abelian.finite-subgroup-of-field-cyclic]]. A generator has order $r$.
+
+  *Step 3.* Put $q=\frac np$ and $H=\{q^ip^j:i,j\ge0\}$. Every $m\in H$ is good for $X+a$ for all integers $a$ with $1\le a\le\ell$. We use the parts of [[nt.computation.aks-exponents]]. By (ii) and part (e) the number $n=pq$ is good. By part (d) $q$ is good, and by part (c) $p$ is good. By part (a) all products are good. The exponent $1$ is always good.
+
+  *Step 4.* Let $t$ be the number of classes modulo $r$ that contain an element of $H$. Then $e^2<t<r$. The powers $n^i=q^ip^i$ lie in $H$. Since $n$ has order greater than $e^2$ modulo $r$, they give more than $e^2$ classes. Every element of $H$ is coprime to $r$, because $n$ is. Since $r\ge2$, the class of $0$ does not occur, and so $t\le r-1$.
+
+  *Step 5.* Put $u=\lfloor\sqrt t\rfloor$ and $s=eu$. Then $s<t$, $s\le\ell$, and the classes of $1,\ldots,s$ in $\mathbb F_p$ are different. Since $t>e^2$, we have $u\ge e$. If $u=e$, then $s=e^2<t$. If $u>e$, then $s<u^2\le t$. From $t<r$ we get $u\le\lfloor\sqrt r\rfloor$ and $s\le\ell$. Finally $s<t<r<p$, so no two of the numbers $1,\ldots,s$ are congruent modulo $p$.
+
+  *Step 6.* The number $n$ is a power of $p$. Suppose not. Then $q$ has a prime factor $w\ne p$. The numbers $q^ip^j$ with $i,j\ge0$ are different for different pairs $(i,j)$: the exponent of $w$ determines $i$, and then the exponent of $p$ determines $j$. There are $(u+1)^2>t$ pairs with $0\le i,j\le u$. So two of these numbers, $m_1>m_2$, are congruent modulo $r$. Apply [[nt.computation.aks-counting]] to $H$ and to the set $A$ of the classes of $1,\ldots,s$. It gives $2^s<m_1$. But
+  $$m_1\le q^up^u=n^u\le2^{eu}=2^s.$$
+  This is a contradiction.
+
+  *Step 7.* The number $n$ is prime. By the last step $n=p^k$ with $k\ge1$, and (i) excludes $k\ge2$. $\blacksquare$
+
+  *Remarks*
+
+  The argument does not find a divisor when the test fails. It shows only that a composite number with (i) must fail one of the congruences in (ii).
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.computation.aks
+requires:
+- atom: nt.computation.aks
+  capability: read
+  reason: Know the two conditions.
+- atom: nt.computation.aks-identity
+  capability: apply
+  reason: Obtain the congruences when $n$ is prime.
+- atom: nt.computation.aks-exponents
+  capability: apply
+  reason: Show that $p$ and $n/p$ and all their products are good exponents.
+- atom: nt.computation.aks-counting
+  capability: apply
+  reason: Bound $2^s$ by an exponent that occurs twice modulo $r$.
+- atom: ring.splitting.one
+  capability: apply
+  reason: Find a field in which $X^r-1$ splits.
+- atom: ring.multiple.coprime
+  capability: apply
+  reason: See that $X^r-1$ has no multiple roots when $p$ does not divide $r$.
+- atom: ring.multiple.split-test
+  capability: apply
+  reason: Count $r$ different roots of $X^r-1$.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Find a root of unity of order exactly $r$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $n$ is prime, then (i) and (ii) hold.
+  title: A prime satisfies both conditions ;
+- id: s2
+  output: There is a field $K$ of characteristic $p$ with an element $\zeta$ of order exactly $r$.
+  title: A root of unity of order r ;
+- id: s3
+  output: Put $q=\frac np$ and $H=\{q^ip^j:i,j\ge0\}$.
+  title: Many good exponents
+  after:
+  - s2
+- id: s4
+  output: Let $t$ be the number of classes modulo $r$ that contain an element of $H$.
+  title: The number of classes
+  after:
+  - s3
+- id: s5
+  output: Put $u=\lfloor\sqrt t\rfloor$ and $s=eu$.
+  title: The number of linear factors
+  after:
+  - s4
+- id: s6
+  output: The number $n$ is a power of $p$.
+  title: n is a power of p
+  after:
+  - s3
+  - s4
+  - s5
+- id: s7
+  output: The number $n$ is prime.
+  title: n is prime
+  after:
+  - s6
+hypotheses:
+- hypothesis: n ≤ 2^e
+  used_in:
+  - s6
+- hypothesis: gcd(n,r) = 1
+  used_in:
+  - s4
+- hypothesis: the order of n modulo r is greater than e²
+  used_in:
+  - s4
+  - s5
+- hypothesis: n has no prime divisor ≤ r
+  used_in:
+  - s2
+  - s4
+  - s6
+- hypothesis: condition (i)
+  used_in:
+  - s7
+- hypothesis: condition (ii)
+  used_in:
+  - s3

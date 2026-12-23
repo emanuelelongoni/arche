@@ -1,0 +1,24 @@
+id: nt.computation.false-half.witness
+kind: witness
+cluster: nt-computation
+status: draft
+title: The number 4 modulo 15
+gist: The order of a can miss other prime factors of n−1.
+body: |-
+  Take $n=15$ and $a=4$. Then $4^2=16\equiv1\pmod{15}$. So $4^{14}=(4^2)^7\equiv1$, and $4^7=(4^2)^3\cdot4\equiv4\not\equiv1$. Both conditions hold, but $15=3\cdot5$ is not prime.
+
+  *What fails*
+
+  The two congruences show only that the order of $4$ divides $14$ and does not divide $7$. The order is $2$. The test of [[nt.computation.pratt]] also asks for the exponent $\frac{14}7=2$, and there $4$ fails.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: nt.computation.false-half
+requires:
+- atom: nt.computation.false-half
+  capability: read
+  reason: Know the claim that is tested.
+parts:
+- id: what-fails
+  title: What fails

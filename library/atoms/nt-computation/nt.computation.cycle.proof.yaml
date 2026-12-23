@@ -1,0 +1,63 @@
+id: nt.computation.cycle.proof
+kind: proof
+cluster: nt-computation
+status: draft
+title: Reduce every index to the first round
+gist: Every index beyond the start of the cycle can be lowered by the length of the cycle until it lies in the first
+  round.
+body: |-
+  *The idea*
+
+  The path first runs through $\lambda$ points that never return and then goes round a cycle of $c$ points. Two times show the same point exactly when both are in the cycle and differ by whole rounds.
+
+  *The argument*
+
+  *Step 1.* For $i\ge\lambda$ we have $x_{i+c}=x_i$. For $i=\lambda$ this is $x_R=x_\lambda$. If it holds for $i$, apply $f$ to both sides to get it for $i+1$.
+
+  *Step 2.* For $0\le i<j$ we have $x_i=x_j$ if and only if $i\ge\lambda$ and $c$ divides $j-i$. If the two conditions hold, the first step, used $\frac{j-i}c$ times, gives $x_i=x_j$. Conversely let $x_i=x_j$. For an index $k\ge\lambda$ let $\rho(k)=\lambda+k'$, where $k'$ is the remainder of $k-\lambda$ after division by $c$. For $k<\lambda$ let $\rho(k)=k$. Then $0\le\rho(k)<R$, and $x_{\rho(k)}=x_k$ by the first step. Since $x_0,\ldots,x_{R-1}$ are different, $\rho(i)=\rho(j)$. If $i<\lambda$, then $\rho(j)=i<\lambda$, so $j=\rho(j)=i$, which is false. So $i\ge\lambda$, hence $j\ge\lambda$, and $i-\lambda$ and $j-\lambda$ have the same remainder after division by $c$.
+
+  *Step 3.* For $i\ge1$ we have $x_i=x_{2i}$ if and only if $i\ge\lambda$ and $c$ divides $i$. This is the second step for the pair $i<2i$, whose difference is $i$. So the least such $i$ is the least positive multiple of $c$ that is at least $\lambda$.
+
+  *Step 4.* The least positive multiple of $c$ that is at least $\lambda$ is at most $R$. If $\lambda=0$, it is $c=R$. If $\lambda\ge1$, one of the $c$ consecutive integers $\lambda,\lambda+1,\ldots,\lambda+c-1=R-1$ is a multiple of $c$, and it is positive. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.computation.cycle
+requires:
+- atom: nt.computation.cycle
+  capability: read
+  reason: Know the numbers that describe the path.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $i\ge\lambda$ we have $x_{i+c}=x_i$.
+  title: The sequence is periodic from λ on ;
+- id: s2
+  output: For $0\le i<j$ we have $x_i=x_j$ if and only if $i\ge\lambda$ and $c$ divides $j-i$.
+  title: Equal elements
+  after:
+  - s1
+- id: s3
+  output: For $i\ge1$ we have $x_i=x_{2i}$ if and only if $i\ge\lambda$ and $c$ divides $i$.
+  title: The first meeting
+  after:
+  - s2
+- id: s4
+  output: The least positive multiple of $c$ that is at least $\lambda$ is at most $R$.
+  title: The meeting is early
+  after:
+  - s3
+hypotheses:
+- hypothesis: x_0, …, x_{R−1} are different
+  used_in:
+  - s2
+- hypothesis: x_R = x_λ with 0 ≤ λ < R
+  used_in:
+  - s1
+  - s3
+  - s4

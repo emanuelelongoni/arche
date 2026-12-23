@@ -1,0 +1,71 @@
+id: nt.computation.rsa.proof
+kind: proof
+cluster: nt-computation
+status: draft
+title: One prime at a time
+gist: Fermat's theorem gives the congruence for each of the two primes, and the zero class needs no theorem.
+body: |-
+  *The idea*
+
+  A congruence modulo $pq$ is the same as one congruence modulo $p$ and one modulo $q$. For each prime there are two cases: either the prime divides $m$, or Fermat's theorem applies.
+
+  *The argument*
+
+  *Step 1.* If $cd\equiv1\pmod{p-1}$, then $m^{cd}\equiv m\pmod p$ for every integer $m$. If $p$ divides $m$, both sides are $0$ modulo $p$, because $cd\ge1$. Otherwise write $cd=1+(p-1)h$ with an integer $h\ge0$. By [[grp.cosets.fermat-euler]] $m^{p-1}\equiv1$, so $m^{cd}=m\,(m^{p-1})^h\equiv m$. The same argument holds for $q$.
+
+  *Step 2.* Under the hypotheses of (a), $m^{cd}\equiv m\pmod{pq}$ for every integer $m$. The numbers $m^{cd}$ and $m$ agree modulo $p$ and modulo $q$. Since $p$ and $q$ are coprime, they agree modulo $pq$ [[grp.products.crt]].
+
+  *Step 3.* If $\gcd\bigl(c,(p-1)(q-1)\bigr)=1$, then some $d\ge1$ satisfies $cd\equiv1$ modulo $p-1$ and modulo $q-1$. There are integers $d$ and $k$ with $cd+k(p-1)(q-1)=1$ [[ring.crt.bezout]]. Adding a multiple of $(p-1)(q-1)$ to $d$ makes $d\ge1$ and does not change $cd$ modulo $p-1$ and modulo $q-1$.
+
+  *Step 4.* If $cd\equiv1$ modulo $p-1$ and modulo $q-1$ for some $d$, then $\gcd\bigl(c,(p-1)(q-1)\bigr)=1$. A prime that divides $c$ and $(p-1)(q-1)$ divides $p-1$ or $q-1$. In both cases it divides $cd-1$ and $cd$, so it divides $1$, which is impossible. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.computation.rsa
+requires:
+- atom: nt.computation.rsa
+  capability: read
+  reason: Know which exponents belong together.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Remove multiples of $p-1$ from the exponent.
+- atom: grp.products.crt
+  capability: apply
+  reason: Join the congruences modulo $p$ and modulo $q$.
+- atom: ring.crt.bezout
+  capability: apply
+  reason: Find an inverse of $c$ modulo $(p-1)(q-1)$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $cd\equiv1\pmod{p-1}$, then $m^{cd}\equiv m\pmod p$ for every integer $m$.
+  title: The congruence modulo one prime ;
+- id: s2
+  output: Under the hypotheses of (a), $m^{cd}\equiv m\pmod{pq}$ for every integer $m$.
+  title: The congruence modulo N
+  after:
+  - s1
+- id: s3
+  output: If $\gcd\bigl(c,(p-1)(q-1)\bigr)=1$, then some $d\ge1$ satisfies $cd\equiv1$ modulo $p-1$ and modulo $q-1$.
+  title: The exponent d exists if c is coprime to (p−1)(q−1) ;
+- id: s4
+  output: If $cd\equiv1$ modulo $p-1$ and modulo $q-1$ for some $d$, then $\gcd\bigl(c,(p-1)(q-1)\bigr)=1$.
+  title: The converse ;
+hypotheses:
+- hypothesis: p and q are primes
+  used_in:
+  - s1
+- hypothesis: p ≠ q
+  used_in:
+  - s2
+- hypothesis: cd ≡ 1 modulo p−1 and modulo q−1, in (a)
+  used_in:
+  - s1
+- hypothesis: gcd(c,(p−1)(q−1)) = 1, in one direction of (b)
+  used_in:
+  - s3

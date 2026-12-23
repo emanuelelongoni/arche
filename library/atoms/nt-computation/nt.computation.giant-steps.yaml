@@ -1,0 +1,25 @@
+id: nt.computation.giant-steps
+kind: statement
+cluster: nt-computation
+status: draft
+title: Small steps and giant steps
+gist: Two short lists of group elements have a common entry exactly when a given element is a power of another.
+body: |-
+  Let $G$ be a group, let $g\in G$ have finite order $n$, and let $h\in G$. Let $m\ge1$ be an integer with $m^2\ge n$. Form the two lists
+  $$g^0,g^1,\ldots,g^{m-1}\qquad\text{and}\qquad h,\ hg^{-m},\ hg^{-2m},\ \ldots,\ hg^{-(m-1)m}.$$
+
+  (a) If $h$ is a power of $g$, the lists have a common element.
+
+  (b) If $hg^{-im}=g^j$ for some integers $i$ and $j$, then $h=g^{im+j}$.
+
+  So the lists have a common element if and only if $h$ is a power of $g$, and a common element gives an exponent. With $m=\lceil\sqrt n\,\rceil$ the lists have about $2\sqrt n$ entries together, while a list of all powers of $g$ has $n$ entries. This is the method of Shanks.
+
+  Let $g=2$ in the group of units modulo $29$, where $n=28$, and let $h=17$ and $m=6$. The first list is $1,2,4,8,16,3$. The inverse of $2^6\equiv6$ is $5$, so the second list begins $17,27,19,8$. The entry $8=2^3$ occurs at $i=3$, and $17\equiv2^{3\cdot6+3}=2^{21}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Know the order of the element whose powers are searched.

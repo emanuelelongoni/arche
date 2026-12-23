@@ -1,0 +1,28 @@
+id: nt.computation.aks
+kind: statement
+cluster: nt-computation
+status: draft
+title: A test that proves primality with few congruences
+gist: A few congruences between short polynomials decide with certainty whether a number is prime.
+body: |-
+  Let $n\ge2$ and $e\ge1$ be integers with $n\le2^e$. Let $r\ge2$ be an integer with $\gcd(n,r)=1$ such that the order of $n$ modulo $r$ is greater than $e^2$. Suppose that $n$ has no prime divisor $\le r$, and put $\ell=e\lfloor\sqrt r\rfloor$. Then $n$ is prime if and only if both conditions hold:
+
+  (i) $n$ is not of the form $m^k$ with integers $m\ge2$ and $k\ge2$;
+
+  (ii) for every integer $a$ with $1\le a\le\ell$, the polynomials $(X+a)^n$ and $X^n+a$ leave the same remainder in $(\mathbb Z/n)[X]$ after division by $X^r-1$.
+
+  A number $r$ with the required order and with $r\le e^5+5$ exists by [[nt.computation.aks-modulus]]. If $n$ has a prime divisor $\le r$, a search among the numbers up to $r$ finds it and decides whether $n$ is prime. Otherwise one checks (i) and (ii). In (ii) all polynomials can be replaced by their remainders, which have at most $r$ coefficients, and each $n$-th power needs at most $2\log_2n$ multiplications by [[nt.computation.power]]. So the number of operations with residues modulo $n$ is bounded by a fixed power of $e$. The test is due to Agrawal, Kayal and Saxena.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.computation.aks-identity
+  capability: read
+  reason: Recognise the congruences as a shortened form of the identity that characterises primes.
+- atom: nt.computation.aks-modulus
+  capability: apply
+  reason: Know that a suitable $r$ exists and is small.
+- atom: nt.computation.power
+  capability: apply
+  reason: Compute the powers of polynomials in the test with few multiplications.

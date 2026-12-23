@@ -1,0 +1,26 @@
+id: nt.computation.false-square-modulus.witness
+kind: witness
+cluster: nt-computation
+status: draft
+title: The message 3 modulo 9
+gist: A residue whose square is zero cannot be recovered from a higher power.
+body: |-
+  Take $N=9$. The units modulo $9$ are $1,2,4,5,7,8$, so $\varphi(9)=6$. Let $c=d=5$. Then $cd=25\equiv1\pmod6$, and the hypothesis holds.
+
+  For $m=3$ we have $3^2\equiv0\pmod9$. So $m^c=3^5\equiv0$, and $(m^c)^d\equiv0\not\equiv3\pmod9$.
+
+  *What fails*
+
+  For a unit $m$ the claim is true, since $m^6\equiv1$. The residue $3$ is not a unit, and $9$ is divisible by the square of a prime. If $N$ is a product of different primes, the residues that are not units cause no harm: modulo each prime such a residue is $0$ or a unit.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: nt.computation.false-square-modulus
+requires:
+- atom: nt.computation.false-square-modulus
+  capability: read
+  reason: Know the claim that is tested.
+parts:
+- id: what-fails
+  title: What fails

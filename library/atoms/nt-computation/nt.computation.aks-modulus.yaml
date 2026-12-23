@@ -1,0 +1,23 @@
+id: nt.computation.aks-modulus
+kind: statement
+cluster: nt-computation
+status: draft
+title: A small modulus in which n has large order
+gist: Among a few numbers whose count depends only on the digits of n, one makes the powers of n run through many
+  classes.
+body: |-
+  Let $n\ge2$ and $e\ge1$ be integers with $n\le2^e$. Then there is an integer $r$ with
+  $$2\le r\le e^5+5,\qquad\gcd(n,r)=1,$$
+  such that the order of $n$ modulo $r$ is greater than $e^2$. This means that $n^i\not\equiv1\pmod r$ for all $i$ with $1\le i\le e^2$.
+
+  One can take for $e$ the number of binary digits of $n$. So the search for $r$ ends after a number of trials that is bounded by a power of the number of digits.
+
+  For $n=2$ and $e=1$ the least such number is $r=3$, since $2\not\equiv1\pmod3$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.foundations.order-of-element
+  capability: read
+  reason: Know the order of the class of $n$ in the group of units modulo $r$.

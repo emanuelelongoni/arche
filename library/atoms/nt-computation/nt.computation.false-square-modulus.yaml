@@ -1,0 +1,16 @@
+id: nt.computation.false-square-modulus
+kind: 'false'
+cluster: nt-computation
+status: draft
+title: Decryption for every modulus
+gist: Do exponents that are inverse modulo the number of units undo each other for all residues?
+body: Let $N\ge2$, and let $\varphi(N)$ be the number of units modulo $N$. If $c,d\ge1$ are integers with $cd\equiv1\pmod{\varphi(N)}$,
+  then $(m^c)^d\equiv m\pmod N$ for every integer $m$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.computation.rsa
+  capability: read
+  reason: Compare with the case of two different primes, where the claim is true.

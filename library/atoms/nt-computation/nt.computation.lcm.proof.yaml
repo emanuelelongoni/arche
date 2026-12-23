@@ -1,0 +1,61 @@
+id: nt.computation.lcm.proof
+kind: proof
+cluster: nt-computation
+status: draft
+title: A small integral with a small denominator
+gist: A positive fraction with denominator dividing d is at least 1/d, and an integral shows how small it is.
+body: |-
+  *The idea*
+
+  A positive number of the form $\frac cd$ with an integer $c$ is at least $\frac1d$. So a very small positive fraction must have a large denominator. The integral of a polynomial with integer coefficients over $[0,1]$ is a fraction whose denominator we can control, and the polynomial can be chosen to be small on the whole interval.
+
+  *The argument*
+
+  For an integer $m\ge0$ put $I=\int_0^1x^m(1-x)^m\,dx$ and $d=d_{2m+1}$.
+
+  *Step 1.* The number $dI$ is an integer. Expand $(1-x)^m$ by the binomial theorem and integrate each term:
+  $$I=\sum_{i=0}^m(-1)^i\binom mi\frac1{m+i+1}.$$
+  Every denominator $m+i+1$ lies between $1$ and $2m+1$, so it divides $d$.
+
+  *Step 2.* We have $0<I\le4^{-m}$. The polynomial $x(1-x)=\frac14-(x-\frac12)^2$ is at most $\frac14$ and is positive for $0<x<1$. So the integrand is positive inside the interval and at most $4^{-m}$.
+
+  *Step 3.* If $B=2m+1$ is odd, then $d_B\ge4^m=2^{B-1}$. The integer $dI$ is positive, so $dI\ge1$, and $d\ge\frac1I\ge4^m$.
+
+  *Step 4.* If $B$ is even, then $d_B\ge2^{B-2}$. The number $d_B$ is a multiple of $d_{B-1}$, and $B-1$ is odd. So $d_B\ge d_{B-1}\ge2^{B-2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.computation.lcm
+requires:
+- atom: nt.computation.lcm
+  capability: read
+  reason: Know which number is bounded from below.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $dI$ is an integer.
+  title: The integral is a fraction with denominator d ;
+- id: s2
+  output: We have $0<I\le4^{-m}$.
+  title: The integral is small ;
+- id: s3
+  output: If $B=2m+1$ is odd, then $d_B\ge4^m=2^{B-1}$.
+  title: The bound for odd B
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $B$ is even, then $d_B\ge2^{B-2}$.
+  title: The bound for even B
+  after:
+  - s3
+hypotheses:
+- hypothesis: B is an integer with B ≥ 1
+  used_in:
+  - s3
+  - s4

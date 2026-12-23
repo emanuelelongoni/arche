@@ -1,0 +1,69 @@
+id: nt.computation.aks-modulus.proof
+kind: proof
+cluster: nt-computation
+status: draft
+title: One product cannot be divisible by all small numbers
+gist: If every small modulus failed, one explicit number would have more divisors than its size allows.
+body: |-
+  *The idea*
+
+  A modulus $r$ is unsuitable if it has a common factor with $n$ or if it divides one of the numbers $n-1,n^2-1,\ldots,n^{e^2}-1$. If all $r$ up to a bound were unsuitable, all of them would divide one number, built from $n$ and these differences. But a number that is divisible by all of $1,\ldots,B$ is at least $2^{B-2}$.
+
+  *The argument*
+
+  Put $B=e^5+5$, and let $L=e^2$. Let $k=3$ if $e=1$, let $k=6$ if $e=2$, and let $k=5e$ if $e\ge3$. Then $B\le2^k$: for $e=1$ and $e=2$ this says $6\le8$ and $37\le64$, and for $e\ge3$ it follows from $2^{5e}\ge(e+1)^5\ge e^5+5$. Put
+  $$Q=\prod_{i=1}^L(n^i-1).$$
+
+  *Step 1.* If no $r$ with $2\le r\le B$ is suitable, then every integer $v$ with $1\le v\le B$ divides $n^kQ$. Write $v=uw$, where $u$ contains the prime factors of $v$ that divide $n$, with their multiplicities, and $\gcd(w,n)=1$. If a prime power $\ell^j$ divides $u$, then $2^j\le\ell^j\le B\le2^k$, so $j\le k$. Therefore $u$ divides $n^k$. If $w=1$, then $w$ divides $Q$. If $w\ge2$, then $w$ is not suitable although it is coprime to $n$. So $n^i\equiv1\pmod w$ for some $i\le L$, and $w$ divides $n^i-1$ and $Q$. Hence $uw$ divides $n^kQ$.
+
+  *Step 2.* We have $0<n^kQ<2^{e(k+L(L+1)/2)}$. All factors are positive because $n\ge2$. Each factor of $Q$ is less than $n^i$, so $n^kQ<n^{k+1+2+\cdots+L}$. Now use $n\le2^e$.
+
+  *Step 3.* The exponents satisfy $e\bigl(k+\frac{L(L+1)}2\bigr)\le B-2$. The left side is $ek+\frac{e^5+e^3}2$, and the right side is $e^5+3$. For $e=1$ this says $3+1\le4$. For $e=2$ it says $12+20\le35$. For $e\ge3$ we have $e^2\le\frac{e^5}{27}$ and $e^3\le\frac{e^5}9$, so
+  $$5e^2+\frac{e^5+e^3}2\le\Bigl(\frac5{27}+\frac12+\frac1{18}\Bigr)e^5<e^5.$$
+
+  *Step 4.* There is a suitable $r$ with $2\le r\le B$. Otherwise all of $1,\ldots,B$ divide the positive number $n^kQ$, and so does their least common multiple. By [[nt.computation.lcm]] this gives $n^kQ\ge2^{B-2}$. But the other steps give $n^kQ<2^{B-2}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.computation.aks-modulus
+requires:
+- atom: nt.computation.aks-modulus
+  capability: read
+  reason: Know what a suitable modulus is.
+- atom: nt.computation.lcm
+  capability: apply
+  reason: Bound from below a number that all integers up to $e^5+5$ divide.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If no $r$ with $2\le r\le B$ is suitable, then every integer $v$ with $1\le v\le B$ divides $n^kQ$.
+  title: Every small number divides one product ;
+- id: s2
+  output: We have $0<n^kQ<2^{e(k+L(L+1)/2)}$.
+  title: The product is small ;
+- id: s3
+  output: The exponents satisfy $e\bigl(k+\frac{L(L+1)}2\bigr)\le B-2$.
+  title: The exponents compared ;
+- id: s4
+  output: There is a suitable $r$ with $2\le r\le B$.
+  title: A suitable modulus exists
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: n ≥ 2
+  used_in:
+  - s1
+  - s2
+- hypothesis: n ≤ 2^e
+  used_in:
+  - s2
+- hypothesis: e ≥ 1
+  used_in:
+  - s3

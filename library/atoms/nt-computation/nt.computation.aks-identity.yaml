@@ -1,0 +1,24 @@
+id: nt.computation.aks-identity
+kind: statement
+cluster: nt-computation
+status: draft
+title: A polynomial identity that only primes satisfy
+gist: The binomial expansion of one power tells primes from composite numbers.
+body: |-
+  Let $n\ge2$ be an integer.
+
+  (a) If $n$ is prime, then $(X+a)^n=X^n+a$ in $(\mathbb Z/n)[X]$ for every integer $a$.
+
+  (b) If $n$ is composite and $a$ is an integer with $\gcd(a,n)=1$, then $(X+a)^n\ne X^n+a$ in $(\mathbb Z/n)[X]$.
+
+  So one $a$ that is coprime to $n$, for example $a=1$, decides whether $n$ is prime. But the polynomial $(X+a)^n$ has $n+1$ coefficients, and to compute them all takes longer than to try all possible divisors of $n$.
+
+  For $n=4$ and $a=1$ the left side is $X^4+4X^3+6X^2+4X+1=X^4+2X^2+1$ modulo $4$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.poly.quotients
+  capability: recognise
+  reason: Read an identity whose coefficients are residues modulo $n$.

@@ -1,0 +1,68 @@
+id: nt.computation.aks-identity.proof
+kind: proof
+cluster: nt-computation
+status: draft
+title: One binomial coefficient that is not divisible
+gist: If q is a prime factor of a composite n, the coefficient of X^q contains one factor q too few.
+body: |-
+  *The idea*
+
+  For a prime $n$ all binomial coefficients $\binom ni$ with $0<i<n$ are divisible by $n$. For a composite $n$ this fails, and it fails at a place that is easy to name: at a prime factor $q$ of $n$.
+
+  *The argument*
+
+  *Step 1.* If $n$ is prime, then $(X+a)^n=X^n+a$ in $(\mathbb Z/n)[X]$ for every integer $a$. The coefficient of $X^{n-i}$ in $(X+a)^n$ is $\binom nia^i$. For $0<i<n$ it is divisible by $n$ [[ring.characteristic.middle]]. The constant coefficient is $a^n\equiv a$ modulo $n$ [[grp.cosets.fermat-euler]].
+
+  *Step 2.* If $q$ is a prime factor of $n$ and $q^k$ is the largest power of $q$ that divides $n$, then $q^k$ does not divide $\binom nq$. We have
+  $$\binom nq=\frac nq\binom{n-1}{q-1}\qquad\text{and}\qquad(q-1)!\,\binom{n-1}{q-1}=(n-1)(n-2)\cdots(n-q+1).$$
+  None of the factors $n-i$ with $1\le i\le q-1$ is divisible by $q$, because $q$ divides $n$ and does not divide $i$. So $q$ does not divide $\binom{n-1}{q-1}$. The largest power of $q$ that divides $\frac nq$ is $q^{k-1}$, and the same holds for $\binom nq$.
+
+  *Step 3.* If $n$ is composite and $\gcd(a,n)=1$, then the coefficients of $X^q$ in $(X+a)^n$ and in $X^n+a$ are different modulo $n$, for every prime factor $q$ of $n$. There is a prime factor $q$ [[nt.primes.prime-divisor]], and $0<q<n$ because $n$ is composite. So the coefficient of $X^q$ in $X^n+a$ is $0$. In $(X+a)^n$ it is $\binom nqa^{n-q}$. Since $q$ does not divide $a$, the last step shows that $q^k$ does not divide this number. So $n$ does not divide it. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.computation.aks-identity
+requires:
+- atom: nt.computation.aks-identity
+  capability: read
+  reason: Know which two polynomials are compared.
+- atom: ring.characteristic.middle
+  capability: apply
+  reason: Remove the middle coefficients when $n$ is prime.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Replace $a^n$ by $a$ when $n$ is prime.
+- atom: nt.primes.prime-divisor
+  capability: apply
+  reason: Choose a prime factor of the composite number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $n$ is prime, then $(X+a)^n=X^n+a$ in $(\mathbb Z/n)[X]$ for every integer $a$.
+  title: The prime case ;
+- id: s2
+  output: If $q$ is a prime factor of $n$ and $q^k$ is the largest power of $q$ that divides $n$, then $q^k$ does
+    not divide $\binom nq$.
+  title: The coefficient of X^q ;
+- id: s3
+  output: If $n$ is composite and $\gcd(a,n)=1$, then the coefficients of $X^q$ in $(X+a)^n$ and in $X^n+a$ are
+    different modulo $n$, for every prime factor $q$ of $n$.
+  title: The composite case
+  after:
+  - s2
+hypotheses:
+- hypothesis: n is prime, in (a)
+  used_in:
+  - s1
+- hypothesis: n is composite, in (b)
+  used_in:
+  - s2
+  - s3
+- hypothesis: gcd(a,n) = 1, in (b)
+  used_in:
+  - s3

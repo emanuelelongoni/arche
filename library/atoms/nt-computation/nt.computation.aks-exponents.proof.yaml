@@ -1,0 +1,83 @@
+id: nt.computation.aks-exponents.proof
+kind: proof
+cluster: nt-computation
+status: draft
+title: Raising to the p-th power is additive and injective
+gist: Four of the parts are one-line computations with roots of unity, and the fifth inserts such a root into a
+  congruence.
+body: |-
+  *The idea*
+
+  If $\eta$ is in $\mu$, then every power $\eta^m$ is in $\mu$ too. So the condition for one exponent may be used at the point $\eta^m$ that another exponent has produced.
+
+  *The argument*
+
+  *Step 1.* If $m$ and $m'$ are good for $f$, then $mm'$ is good for $f$. Let $\eta\in\mu$. Then $\eta^m\in\mu$, and
+  $$f(\eta)^{mm'}=f(\eta^m)^{m'}=f(\eta^{mm'}).$$
+
+  *Step 2.* If $m$ is good for $f$ and $g$, then $m$ is good for $fg$. For $\eta\in\mu$ we have $(fg)(\eta)^m=f(\eta)^mg(\eta)^m=f(\eta^m)g(\eta^m)=(fg)(\eta^m)$.
+
+  *Step 3.* For every $f=\sum c_iX^i$ with $c_i\in\mathbb F_p$ and every $\eta\in K$ we have $f(\eta)^p=f(\eta^p)$. The $p$-th power of a sum is the sum of the $p$-th powers [[ring.characteristic.additive-power]], and $c_i^p=c_i$ [[grp.cosets.fermat-euler]]. So $f(\eta)^p=\sum c_i\eta^{ip}$.
+
+  *Step 4.* If $pm$ is good for $f$, then $m$ is good for $f$. Let $\eta\in\mu$. By the third step, used at the point $\eta^m$,
+  $$\bigl(f(\eta)^m\bigr)^p=f(\eta^{pm})=f(\eta^m)^p.$$
+  So the difference $\delta=f(\eta)^m-f(\eta^m)$ satisfies $\delta^p=0$, because the $p$-th power respects differences. In a field this gives $\delta=0$.
+
+  *Step 5.* If $p$ divides $n$ and $(X+a)^n-X^n-a$ is a multiple of $X^r-1$ in $(\mathbb Z/n)[X]$, then $n$ is good for $X+a$. Since $p$ divides $n$, the coefficients can be reduced modulo $p$. So $(X+a)^n-X^n-a=(X^r-1)h$ for some $h\in\mathbb F_p[X]$. Insert $\eta\in\mu$. The right side is $0$, and therefore $(\eta+a)^n=\eta^n+a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.computation.aks-exponents
+requires:
+- atom: nt.computation.aks-exponents
+  capability: read
+  reason: Know what a good exponent is.
+- atom: ring.characteristic.additive-power
+  capability: apply
+  reason: Move the $p$-th power into a sum in $K$.
+- atom: grp.cosets.fermat-euler
+  capability: apply
+  reason: Know that the $p$-th power fixes the coefficients in $\mathbb F_p$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $m$ and $m'$ are good for $f$, then $mm'$ is good for $f$.
+  title: Products of exponents ;
+- id: s2
+  output: If $m$ is good for $f$ and $g$, then $m$ is good for $fg$.
+  title: Products of polynomials ;
+- id: s3
+  output: For every $f=\sum c_iX^i$ with $c_i\in\mathbb F_p$ and every $\eta\in K$ we have $f(\eta)^p=f(\eta^p)$.
+  title: The characteristic is good ;
+- id: s4
+  output: If $pm$ is good for $f$, then $m$ is good for $f$.
+  title: Division by the characteristic
+  after:
+  - s3
+- id: s5
+  output: If $p$ divides $n$ and $(X+a)^n-X^n-a$ is a multiple of $X^r-1$ in $(\mathbb Z/n)[X]$, then $n$ is good
+    for $X+a$.
+  title: A congruence of polynomials gives a good exponent ;
+hypotheses:
+- hypothesis: η^r = 1 for the elements of μ
+  used_in:
+  - s1
+  - s4
+  - s5
+- hypothesis: K has characteristic p
+  used_in:
+  - s3
+  - s4
+  - s5
+- hypothesis: f has coefficients in the prime field
+  used_in:
+  - s3
+  - s4
+- hypothesis: p divides n, in (e)
+  used_in:
+  - s5

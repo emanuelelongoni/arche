@@ -1,0 +1,69 @@
+id: nt.computation.collision.proof
+kind: proof
+cluster: nt-computation
+status: draft
+title: Each new value avoids the old ones
+gist: Count the maps with a long path of different values, and compare the sum of the probabilities with a bell
+  curve.
+body: |-
+  *The idea*
+
+  As long as the points $x_0,x_1,\ldots$ are different, each application of $f$ asks for a value that has not been fixed before. So the next point is a new random element of $S$. This is the situation of the birthday problem.
+
+  *The argument*
+
+  *Step 1.* For every map $f$ the elements $x_0,\ldots,x_{R-1}$ are different and $x_R$ is one of them. Since $S$ is finite, some value is repeated. Let $j$ be the least index such that $x_j$ is one of $x_0,\ldots,x_{j-1}$, say $x_j=x_i$ with $i<j$. Then $x_0,\ldots,x_{j-1}$ are different. All later elements repeat $x_i,\ldots,x_{j-1}$ in order, because each element determines the next. So exactly $j$ different elements occur, and $j=R$.
+
+  *Step 2.* For $k\ge0$ we have $P(R>k)=\prod_{i=1}^k(1-\frac in)$. By the first step $R>k$ means that $x_0,\ldots,x_k$ are different. If $k\ge n$, this is impossible, and the product contains the factor $0$. Let $k<n$. There are $(n-1)(n-2)\cdots(n-k)$ possible lists $x_1,\ldots,x_k$ of different elements that are also different from $x_0$. Each list fixes the values of $f$ at the $k$ different points $x_0,\ldots,x_{k-1}$ and leaves the other $n-k$ values free. So there are $(n-1)\cdots(n-k)\,n^{n-k}$ maps with $R>k$. Divide by $n^n$.
+
+  *Step 3.* The expectation is $E(R)=\sum_{k=0}^{n-1}P(R>k)$. The number $R$ equals the number of integers $k\ge0$ with $k<R$, and $R\le n$. Take expectations on both sides.
+
+  *Step 4.* We have $E(R)\le1+\sqrt{\pi n/2}$. The term for $k=0$ is $1$. For $1\le k\le n-1$ the inequality $1-x\le e^{-x}$ gives
+  $$P(R>k)\le e^{-(1+2+\cdots+k)/n}=e^{-k(k+1)/2n}\le e^{-k^2/2n}\le\int_{k-1}^ke^{-x^2/2n}\,dx,$$
+  since the function $e^{-x^2/2n}$ decreases for $x\ge0$. The sum over all $k\ge1$ is at most $\int_0^\infty e^{-x^2/2n}\,dx$. With $x=\sqrt{2n}\,y$ this is $\sqrt{2n}\cdot\frac{\sqrt\pi}2=\sqrt{\frac{\pi n}2}$ by [[ana.integral.gaussian]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.computation.collision
+requires:
+- atom: nt.computation.collision
+  capability: read
+  reason: Know the random number that is studied.
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: Evaluate the integral that bounds the sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every map $f$ the elements $x_0,\ldots,x_{R-1}$ are different and $x_R$ is one of them.
+  title: The first return ;
+- id: s2
+  output: For $k\ge0$ we have $P(R>k)=\prod_{i=1}^k(1-\frac in)$.
+  title: The probability of a long path
+  after:
+  - s1
+- id: s3
+  output: The expectation is $E(R)=\sum_{k=0}^{n-1}P(R>k)$.
+  title: The expectation as a sum
+  after:
+  - s2
+- id: s4
+  output: We have $E(R)\le1+\sqrt{\pi n/2}$.
+  title: The bound
+  after:
+  - s3
+hypotheses:
+- hypothesis: S is finite with n elements
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: f is chosen uniformly among all maps
+  used_in:
+  - s2
+  - s3

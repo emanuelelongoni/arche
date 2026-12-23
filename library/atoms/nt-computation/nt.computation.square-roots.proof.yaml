@@ -1,0 +1,73 @@
+id: nt.computation.square-roots.proof
+kind: proof
+cluster: nt-computation
+status: draft
+title: The error loses a factor two in every round
+gist: The square of the guess is a times an error, and each correction halves the order of the error.
+body: |-
+  *The idea*
+
+  The first guess $R$ has the square $at$. If the error $t$ is $1$, we are done. The error has an order that is a power of two. The nonresidue gives an element $c$ of the largest possible order $2^s$, and a suitable power of $c^2$ cancels the highest part of the error.
+
+  *The argument*
+
+  *Step 1.* At the start and after every round $R^2=at$. At the start $R^2=a^{m+1}=a\cdot a^m$. A round multiplies the left side by $b^2$ and $t$ by $b^2$.
+
+  *Step 2.* At the start $t^{2^{s-1}}=1$. We have $t^{2^{s-1}}=a^{2^{s-1}m}=a^{(p-1)/2}$, and this is $1$ because $a$ is a nonzero square [[nt.reciprocity.euler-criterion]].
+
+  *Step 3.* If $t\ne1$, if $i\ge1$ is the least integer with $t^{2^i}=1$, and if $i\le s-1$, then the new error satisfies $(tb^2)^{2^{i-1}}=1$. The element $y=t^{2^{i-1}}$ has $y^2=1$ and $y\ne1$: for $i=1$ because $t\ne1$, and for $i>1$ because $i$ is least. In a field this gives $y=-1$. On the other side
+  $$(b^2)^{2^{i-1}}=b^{2^i}=c^{2^{s-1}}=z^{(p-1)/2}=-1$$
+  by [[nt.reciprocity.euler-criterion]], since $z$ is not a square. The product of the two is $1$.
+
+  *Step 4.* In every round $i\le s-1$, there are at most $s-1$ rounds, and at the end $R^2=a$. By the second step the least $i$ of the first round is at most $s-1$. By the third step the least $i$ of the next round, if there is one, is at most $i-1$. So the numbers $i$ decrease strictly from round to round, and all lie between $1$ and $s-1$. When no round is left, $t=1$, and the first step gives $R^2=a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.computation.square-roots
+requires:
+- atom: nt.computation.square-roots
+  capability: read
+  reason: Follow the procedure.
+- atom: nt.reciprocity.euler-criterion
+  capability: apply
+  reason: Know the sign of $a^{(p-1)/2}$ and of $z^{(p-1)/2}$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: At the start and after every round $R^2=at$.
+  title: The error in the square ;
+- id: s2
+  output: At the start $t^{2^{s-1}}=1$.
+  title: The order of the error at the start ;
+- id: s3
+  output: If $t\ne1$, if $i\ge1$ is the least integer with $t^{2^i}=1$, and if $i\le s-1$, then the new error satisfies
+    $(tb^2)^{2^{i-1}}=1$.
+  title: One round
+  after:
+  - s2
+- id: s4
+  output: In every round $i\le s-1$, there are at most $s-1$ rounds, and at the end $R^2=a$.
+  title: The procedure ends with a square root
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: p is an odd prime
+  used_in:
+  - s2
+  - s3
+- hypothesis: z is not a square modulo p
+  used_in:
+  - s3
+- hypothesis: a is a square modulo p and not divisible by p
+  used_in:
+  - s2
+- hypothesis: m is odd
+  used_in:
+  - s1

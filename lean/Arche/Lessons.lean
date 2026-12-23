@@ -716,3 +716,9 @@ import Arche.Lessons.RealLine.Compact
 import Arche.Lessons.RealLine.Forms
 import Arche.Lessons.RealLine.Uncountable
 import Arche.Lessons.RealLine.Unique
+import Arche.Lessons.ArithmeticFunctions.ChebyshevOrder
+import Arche.Lessons.ArithmeticFunctions.Convolution
+import Arche.Lessons.ArithmeticFunctions.DivisorLattice
+import Arche.Lessons.ArithmeticFunctions.Mertens
+import Arche.Lessons.ArithmeticFunctions.MoebiusSum
+import Arche.Lessons.ArithmeticFunctions.PosetInversion

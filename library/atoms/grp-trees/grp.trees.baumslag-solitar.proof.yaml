@@ -1,0 +1,37 @@
+id: grp.trees.baumslag-solitar.proof
+kind: proof
+cluster: grp-trees
+status: draft
+title: A commutator that disappears
+gist: The square of the generator is enough to generate everything, and one commutator is lost.
+body: |-
+  *The idea*
+
+  In $G$ the element $tat^{-1}$ is something like a power of $a$ with the exponent $\frac32$. It does not commute with $a$, but its square does.
+
+  *The argument*
+
+  *Step 1.* $f$ exists and is surjective. The relation is respected, because $ta^4t^{-1}=(ta^2t^{-1})^2=a^6$. The image contains $t$ and $a^2$, so also $ta^2t^{-1}=a^3$ and $a=a^3a^{-2}$.
+
+  *Step 2.* The element $w=tat^{-1}\cdot a\cdot ta^{-1}t^{-1}\cdot a^{-1}$ is not $e$, but $f(w)=e$. The group $G$ is the HNN extension of the infinite cyclic group $\langle a\rangle$ for the isomorphism $\langle a^2\rangle\to\langle a^3\rangle$ with $a^2\mapsto a^3$. The word $w$ contains $tat^{-1}$, $t^{-1}at$ and $ta^{-1}t^{-1}$. None of these is a pinch, because $a$ and $a^{-1}$ lie neither in $\langle a^2\rangle$ nor in $\langle a^3\rangle$. By [[grp.trees.britton]] $w\ne e$. And $f(w)=ta^2t^{-1}\cdot a^2\cdot ta^{-2}t^{-1}\cdot a^{-2}=a^3a^2a^{-3}a^{-2}=e$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.trees.baumslag-solitar
+requires:
+- atom: grp.trees.britton
+  capability: apply
+  reason: Show that an element is not trivial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $f$ exists and is surjective.
+  title: The homomorphism is surjective
+- id: s2
+  output: The element $w=tat^{-1}\cdot a\cdot ta^{-1}t^{-1}\cdot a^{-1}$ is not $e$, but $f(w)=e$.
+  title: An element of the kernel

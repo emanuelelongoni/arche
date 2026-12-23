@@ -1,0 +1,24 @@
+id: grp.trees.false-embeds.witness
+kind: witness
+cluster: grp-trees
+status: draft
+title: Two and three
+gist: An element that has order two on one side and order three on the other must disappear.
+body: |-
+  Let $A=\mathbb Z$, $G=\mathbb Z/2$ and $H=\mathbb Z/3$, with the maps that send $1$ to the generators $g$ and $h$. In $G*_AH$ we have $g=h$. So this element satisfies $g^2=e$ and $g^3=e$, and therefore $g=e$. The amalgam is the trivial group, although neither $G$ nor $H$ is trivial.
+
+  *What is true*
+
+  If both homomorphisms from $A$ are injective, then $G$ and $H$ are subgroups of the amalgam [[grp.trees.amalgam-normal-form]]. It does not help if only $\alpha$ is injective. If $H$ is trivial, the amalgam is the quotient of $G$ by the smallest normal subgroup that contains $A$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: grp.trees.false-embeds
+requires:
+- atom: grp.trees.false-embeds
+  capability: read
+  reason: Test the claim with homomorphisms that are not injective.
+parts:
+- id: what-is-true
+  title: What is true

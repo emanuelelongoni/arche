@@ -1,0 +1,41 @@
+id: x.grp.trees.torsion-free.solution
+kind: solution
+cluster: grp-trees
+status: draft
+title: Shorten the word on a circle
+gist: A conjugate with the fewest new letters has no pinch, not even when it is repeated.
+body: |-
+  *The answer*
+
+  Choose a conjugate that can be written with as few letters $t^{\pm1}$ as possible. If there are none, the element is conjugate to one of $G$. Otherwise all its powers are different from $e$.
+
+  *The argument*
+
+  Let $w\ne e$ have finite order, and let $n$ be the smallest number of letters $t^{\pm1}$ in a word for a conjugate of $w$.
+
+  *Step 1.* We have $n\ge1$, and some conjugate is $v=t^{\varepsilon_1}g_1\cdots t^{\varepsilon_n}g_n$. If $n=0$, a conjugate of $w$ would be an element of $G$ of finite order different from $e$. For $n\ge1$ a first factor $g_0$ can be moved to the end by conjugation.
+
+  *Step 2.* No power $v^k$ with $k\ge1$ is $e$, which is a contradiction. By [[grp.trees.britton]] it is enough that the word for $v^k$ has no pinch. A pinch would be inside $v$, or it would consist of $t^{\varepsilon_n}g_nt^{\varepsilon_1}$ at the place where two copies of $v$ meet. In the first case replace it, and $v$ is written with $n-2$ letters. In the second case $n\ge2$, since $\varepsilon_1=-\varepsilon_n$. Conjugate $v$ such that the word begins with $t^{\varepsilon_n}g_n$, and then replace the pinch. Again $n-2$ letters are enough. Both contradict the choice of $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.grp.trees.torsion-free
+requires:
+- atom: grp.trees.britton
+  capability: apply
+  reason: Show that the powers are not trivial.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $n\ge1$, and some conjugate is $v=t^{\varepsilon_1}g_1\cdots t^{\varepsilon_n}g_n$.
+  title: A shortest conjugate
+- id: s2
+  output: No power $v^k$ with $k\ge1$ is $e$, which is a contradiction.
+  title: Its powers
+  after:
+  - s1

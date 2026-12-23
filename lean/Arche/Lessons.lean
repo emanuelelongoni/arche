@@ -2129,3 +2129,15 @@ import Arche.Lessons.Fractals.Projections
 import Arche.Lessons.Fractals.Rules
 import Arche.Lessons.Fractals.SelfSimilar
 import Arche.Lessons.Fractals.Triangle
+import Arche.Lessons.Asymptotics.Divergent
+import Arche.Lessons.Asymptotics.FalseDerivative
+import Arche.Lessons.Asymptotics.Involutions
+import Arche.Lessons.Asymptotics.Laplace
+import Arche.Lessons.Asymptotics.LargePowers
+import Arche.Lessons.Asymptotics.NormalTail
+import Arche.Lessons.Asymptotics.Watson
+import Arche.Lessons.Inequalities.FalseSquare
+import Arche.Lessons.Inequalities.HoffmanWielandt
+import Arche.Lessons.Inequalities.NumericalRange
+import Arche.Lessons.Inequalities.RootMonotone
+import Arche.Lessons.Inequalities.Trace

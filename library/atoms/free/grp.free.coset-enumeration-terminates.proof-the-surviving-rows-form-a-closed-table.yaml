@@ -169,3 +169,20 @@ source:
   first: 757
   last: 757
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Free/CosetEnumerationTerminates.lean
+  declaration: Arche.Lessons.Free.CosetEnumerationTerminates.terminates
+  scope: 'All six steps, in order. Step 1: (M1) and (M2) are Step.row, Step.one, Step.entry and Step.walk of the
+    imported file, (M3) is absentStep and Run.deleted (the counter of used row numbers never drops, so a deleted
+    number is never added again), and Run.stays, Run.fixed, base and Run.persist give that a permanent row is fixed
+    by all later survivor maps and that walks between permanent rows persist. Step 2 is Run.decreases and settles:
+    (F1) supplies an entry, its values never increase, the least value attained is chosen by Nat.find, after which
+    the entry is constant and its value permanent; limit and settled define the table at infinity on the type P
+    of permanent rows, eventualWalk, walkUnique and limitWalk give both directions of the agreement of its walks
+    with those of all late tables, and limitRule is rule (T). Step 3 is Scanned.loop (with joinWalk and sameSurvivor)
+    for the three outcomes and limitClosed, which uses (F2). Step 4 is Run.reachable with tablesAreSound of the
+    imported file, then reaches and limitSound. Step 5 is permanentCount, which applies soundClosed to P before
+    P is known to be finite and then uses the index hypothesis. Step 6 is uniform (one time for all permanent rows
+    and letters, using Finite X), realised, closesOfWalk and reachesLimit, and terminates contradicts Run.unclosed.
+    The two lemmas the prose quotes are the declarations tablesAreSound and soundClosed, used where the prose uses
+    them. No step is omitted.'

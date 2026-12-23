@@ -117,3 +117,15 @@ source:
   first: 489
   last: 489
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/SplitTorus.lean
+  declaration: Arche.Lessons.Linear.SplitTorus.splitTorus
+  scope: 'For g in GL₂(F) over any field, a ≠ b, and non-zero vectors v, w with g v = a v and g w = b w, by the
+    steps of the atom in order. Step 1 is basis: v is not a multiple of w by applying g, then the two coefficients
+    of a linear relation vanish, so the matrix with columns v, w is a unit. Step 2 is byColumns and diagonalise
+    (g P = P d by columns). Step 3, the core step, is diagonalCentraliser, which uses the entry comparison ConjugacyInGL2.commuteWithDistinctDiagonal
+    and memDiag. Step 4 is transport, which applies the repository certificate Arche.Lessons.Cosets.Statements.CentraliserOfConjugate.centraliserOfConjugate
+    of the quoted grp.cosets.centraliser-of-conjugate. Step 5 is eigenvectors, both directions by column comparison.
+    Step 6 is diagPair and productAndOrder: the isomorphism with Fˣ × Fˣ through the diagonal entries and conjugation
+    by P, and the order (q − 1)² over a finite field. The final declaration splitTorus assembles them. No step is
+    left out and no quoted result was reproved.'

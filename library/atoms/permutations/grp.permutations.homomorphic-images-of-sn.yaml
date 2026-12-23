@@ -64,3 +64,14 @@ relations:
   target: grp.permutations.s4-and-a4-quotients-by-klein-four
   reason: In degree four the normal subgroup V is a fourth possible kernel, and it gives the images S_4/V
     of order 6 and A_4/V of order 3 that the theorem excludes from degree five on.
+lean:
+  path: lean/Arche/Lessons/Permutations/HomomorphicImages.lean
+  declaration: Arche.Lessons.Permutations.HomomorphicImages.homomorphicImagesFromFive
+  scope: For n at least 5, permutations of Fin n and a codomain group in any universe. Part 1 gives injectivity
+    or triviality for maps from A_n. Part 2 gives the three mutually exclusive cases for maps from S_n and, in the
+    case of kernel A_n, that the image t of the transposition is not the identity, that t * t = 1, the values on
+    even and on odd permutations, and range cardinality two, counted from those two values. The transposition (1
+    2) of the prose is the swap of 0 and 1 in Fin n. Part 3 gives existence and uniqueness of the homomorphism with
+    kernel A_n for each t with t * t = 1 other than the identity. The inclusion and identity examples, the images
+    up to isomorphism, and the correspondence that includes t = 1 are in the declaration kernelIsNormalSubgroup
+    of the same file, which follows the written proof step by step.

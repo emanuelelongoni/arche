@@ -169,3 +169,19 @@ scope_review: reconciled
 annotations:
   uses_note:
   - A non-zero polynomial of degree $d$ over a field has at most $d$ roots in that field.
+lean:
+  path: lean/Arche/Lessons/Linear/ElementOrdersInGL2.lean
+  declaration: Arche.Lessons.Linear.ElementOrdersInGL2.elementOrders
+  scope: 'For a finite field F with q elements and characteristic p and g in GL₂(F), by the steps of the atom in
+    order; eigenvalues are units of F and χ_g = (x − a)(x − b) is read as tr g = a + b, det g = ab. Step 1 is scalarOrders
+    and coprime (Mathlib''s orderOf_dvd_natCard for the quoted grp.foundations.order-divides-group-order). Step
+    2 is scalar. Step 3 is distinct: g and the diagonal matrix are not scalar and have the same trace and determinant,
+    so they are conjugate by TwoByTwoNormalForm.conjugate (part 1 of the quoted grp.zoo.two-by-two-normal-form,
+    proved in that file through the companion matrix), Mathlib''s MulEquiv.orderOf_eq stands for the quoted grp.foundations.order-of-conjugate,
+    and the order of the diagonal matrix is read from its powers. Step 4 is squareZero, from NonsplitTorus.traceDet.
+    Step 5, the core step, is repeated, which uses ConjugacyInGL2.squareZeroPower (the induction g^k = a^k I + k
+    a^(k−1) N) and squareZeroPowerEqOne (multiplying by N to separate the two coefficients), then coprimality for
+    the order p|a|. Step 6 is rootless: g lies in the centraliser of order q² − 1 from NonsplitTorus, and exhaust
+    (Mathlib''s Polynomial.card_roots'' for the quoted root bound) shows that a root of X^(q−1) − 1 in the field
+    K is scalar. Step 7 is the case split in the final declaration elementOrders, whose structure Orders holds the
+    four cases and the bound. No step is left out.'

@@ -153,3 +153,19 @@ source:
   first: 489
   last: 489
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/NonsplitTorus.lean
+  declaration: Arche.Lessons.Linear.NonsplitTorus.nonsplitTorus
+  scope: 'For a 2 by 2 matrix g over any field with t² − (tr g) t + det g ≠ 0 for all t, by the steps of the atom
+    in order. Step 1 is invertibleNotScalar (the roots 0 and a are exhibited) with pairInjective, coordinates and
+    dimension. Step 2 is product (the displayed product formula, from g² = s g − δ I), the subalgebra K and comm.
+    Step 3, the core step, is determinantForm: the cases β = 0 and β ≠ 0 with the factorisation β² χ_g(−α/β). Step
+    4 is inverseInK, inverseFormula and fieldK (K is a field). Step 5 is centraliser, unitCriterion and unitsEquiv
+    (the units of K are the centraliser of g in GL₂). Step 6 is cyclic: |K| = q², the centraliser has q² − 1 elements
+    and is cyclic, by Mathlib''s cyclicity of the units of a finite field for the quoted grp.abelian.finite-subgroup-of-field-cyclic.
+    Step 7 is fixed, vectorCount and regular: trivial stabilisers by the k − I argument, then Mathlib''s MulAction.orbitProdStabilizerEquivGroup
+    for the quoted orbit count and the count q² − 1 of non-zero vectors. Step 8 is rootRange, rootCount and existence:
+    exactly q(q + 1)/2 monic quadratics have a root, fewer than q². The final declaration nonsplitTorus assembles
+    parts 1 to 3 (structure Torus) and part 4. Quoted results proved in the file by other means: the trace-determinant
+    identity (traceDet) and parts 2 and 3 of grp.zoo.two-by-two-normal-form (normalForm, by comparing entries, and
+    detPair). No step is left out.'

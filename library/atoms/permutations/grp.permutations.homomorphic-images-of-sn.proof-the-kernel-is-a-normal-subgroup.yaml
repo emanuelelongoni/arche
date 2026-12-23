@@ -141,3 +141,20 @@ source:
   first: 579
   last: 579
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Permutations/HomomorphicImages.lean
+  declaration: Arche.Lessons.Permutations.HomomorphicImages.kernelIsNormalSubgroup
+  scope: 'Proves parts 1 to 3 and the paragraph on images for n at least 5, permutations of Fin n and any codomain
+    group, by the steps of the atom in order; the transposition (1 2) is the swap of 0 and 1. Step 1 is alternatingFromFive,
+    from the repository''s certificates AlternatingSimple.simpleFromFive and homFromSimpleByKernel for the two quoted
+    results. Step 2, the core step, is symmetricFromFive: the kernel is normal (kernelNormalByConjugation), hence
+    trivial, A_n or everything by SymmetricNormal.normalSubgroupsFromFive; the three are different by the witnesses
+    of the prose, a 3-cycle and a transposition; and the translation into injective, kernel A_n, trivial uses homInjectiveIffTrivialKernelByCollision.
+    Step 3 is parityRange: t ≠ 1, t * t = 1, the value 1 on even permutations, the value t on odd ones through the
+    factorisation σ = τ(τσ), the range equal to {1, t} and of cardinality 2 by counting these two values; no quotient
+    and no index of the kernel is used. Step 4 is involutionHom, the sign followed by −1 ↦ t, with uniqueness from
+    the parity formula, and the injectivity of the inclusion and of the identity. Step 5 is imageCases (an injective
+    homomorphism gives an isomorphism onto its range, by the repository''s embeddingOntoImage; the trivial one has
+    range of order 1) and the last block of kernelIsNormalSubgroup: for each t with t * t = 1 there is exactly one
+    homomorphism that is not injective and sends the transposition to t, the trivial one for t = 1. No step is left
+    out. The remarks on quotients and on small degrees are outside the declaration.'

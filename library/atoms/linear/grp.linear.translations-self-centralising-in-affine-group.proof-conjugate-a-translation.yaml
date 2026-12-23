@@ -103,3 +103,12 @@ source:
   first: 554
   last: 554
 scope_review: reconciled
+lean:
+  path: lean/Arche/Lessons/Linear/AffineTranslations.lean
+  declaration: Arche.Lessons.Linear.AffineTranslations.conjugateATranslation
+  scope: All three steps are formalised on the same route. Step 1 is the block conjugation, which gets f t_c = t_h(c)
+    f from additivity of the linear part (AffineEquiv.map_vadd) and then the conjugate, normality and the commuting
+    criterion. Step 2 is the next block, which tests an element against every translation, concludes that its linear
+    part fixes every vector and so is the identity, and uses the description of translations by their linear part.
+    Step 3 first places a central element among the translations, then tests it against each element of H, and under
+    the extra hypotheses moves each non-zero vector to a different one.

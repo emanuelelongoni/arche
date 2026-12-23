@@ -55,3 +55,12 @@ relations:
   target: grp.series.subnormal-times-normal
   reason: For a finite group it removes the hypothesis that one of the two subgroups is normal, at the
     cost of the bound on the defect.
+lean:
+  path: lean/Arche/Lessons/Series/JoinOfSubnormals.lean
+  declaration: Arche.Lessons.Series.JoinOfSubnormals.join
+  scope: The theorem as stated, for finite groups. G is a type with a group structure and Finite G, H and K are
+    subgroups of G, and the only further hypotheses are H.IsSubnormal and K.IsSubnormal. The conclusion is (H ⊔
+    K).IsSubnormal, where H ⊔ K is the smallest subgroup containing H and K. Subgroup.IsSubnormal is Mathlib's inductive
+    predicate, which Subgroup.isSubnormal_iff identifies with the existence of a finite chain of normal steps. The
+    consequence about the lattice, the D_4 example, and the remarks on groups with a composition series and on infinite
+    groups are not part of the declaration.

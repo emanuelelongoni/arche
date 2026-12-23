@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. By [[ring.noncomm.simple-algebra]] $A\cong M_n(D)$ with a division algebra $D$, and its centre is that of $A$. The simple module $S=D^n$ is unique up to isomorphism, and its endomorphisms form $D^{op}$. So $A$ determines $D$. As $M_r(M_n(D))=M_{rn}(D)$, similar algebras have the same $D$.
+  *Step 1.* Part (a) holds. By [[ring.noncomm.simple-algebra]] $A\cong M_n(D)$ with a division algebra $D$, and its centre is that of $A$. The simple module $S=D^n$ is unique up to isomorphism, and its endomorphisms form $D^{op}$. So $A$ determines $D$. As $M_r(M_n(D))=M_{rn}(D)$, similar algebras have the same $D$. Conversely, algebras with the same $D$ are similar: if $A\cong M_m(D)$ and $B\cong M_n(D)$, then $M_n(A)\cong M_{mn}(D)\cong M_m(B)$. So two algebras are similar exactly if they have the same $D$, and similarity is an equivalence relation.
 
   *Step 2.* The product is well defined, associative and commutative with the identity $[K]$. We have $M_r(A)\cong M_r(K)\otimes A$, and so $M_r(A)\otimes M_s(B)\cong M_{rs}(A\otimes B)$. The tensor product is central simple by [[ring.noncomm.central-tensor]].
 
@@ -25,6 +25,9 @@ requires:
 - atom: ring.noncomm.simple-algebra
   capability: apply
   reason: Compare division algebras.
+- atom: ring.noncomm.central-tensor
+  capability: apply
+  reason: See that tensor products are again central simple.
 parts:
 - id: idea
   title: The idea
@@ -40,3 +43,12 @@ steps:
 - id: s3
   output: $A\otimes A^{op}\cong M_m(K)$ with $m=\dim_KA$.
   title: Inverses
+lean:
+  path: lean/Arche/Lessons/SimpleAlgebras/Brauer.lean
+  declaration: Arche.Lessons.SimpleAlgebras.Brauer.brauer
+  scope: 'Similarity is an equivalence relation, each class has exactly one division algebra up to isomorphism,
+    and [A][B] = [A⊗B] defines an abelian group with the identity [K] and the inverse [Aᵒᵖ]; the algebras are taken
+    in the universe of K, and only the structure `CSA` is Mathlib''s; the classes `Br K` and the group are built
+    in the file. Step 1 (the simple module Dⁿ, its endomorphisms Dᵒᵖ, uniqueness of D) is in DivisionPart.lean,
+    and transitivity, which the prose does not mention, is derived from it. Step 3 is `sandwich` and `sandwichMatrix`:
+    a⊗a'' acts by x ↦ axa'', and A⊗Aᵒᵖ ≅ M_m(K) with m = dim A.'

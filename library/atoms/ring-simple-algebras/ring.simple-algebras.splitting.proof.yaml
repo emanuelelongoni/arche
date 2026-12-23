@@ -12,13 +12,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $n=\dim_KL$. By [[ring.noncomm.maximal-subfield]] $\dim_KD=n^2$, so $D$ has the dimension $n$ over $L$. The algebra $D\otimes L$ acts on it by $(d\otimes l)x=dxl$, and this is linear over $L$. As $D\otimes L$ is simple, the homomorphism $D\otimes L\to M_n(L)$ is injective. Both sides have the dimension $n^2$ over $L$.
+  *Step 1.* Part (a) holds. Let $n=\dim_KL$. By [[ring.noncomm.maximal-subfield]] $\dim_KD=n^2$, so $D$ has the dimension $n$ over $L$. The algebra $D\otimes L$ acts on it by $(d\otimes l)x=dxl$, and this is linear over $L$. As $D\otimes L$ is simple by [[ring.noncomm.central-tensor]], the homomorphism $D\otimes L\to M_n(L)$ is injective. Both sides have the dimension $n^2$ over $L$.
 
   *Step 2.* If $D\ne K$, some element of $D\setminus K$ is separable over $K$. In characteristic $0$ this is clear. In characteristic $p$ suppose the contrary. Then each $v\in D$ satisfies $v^q\in K$ for some power $q$ of $p$: some such power is separable. So there is $a\in D\setminus K$ with $a^p\in K$. Let $\partial(x)=ax-xa$. Then $\partial\ne0$ and $\partial^p(x)=a^px-xa^p=0$. So there is $u$ with $w=\partial(u)\ne0$ and $\partial(w)=0$. Let $v=uw^{-1}a$. As $w$ commutes with $a$, $av-va=ww^{-1}a=a$, so $ava^{-1}=v+1$. Let $v^q\in K$. Then $v^q=av^qa^{-1}=(v+1)^q=v^q+1$, a contradiction.
 
   *Step 3.* Part (b) holds. Let $L$ be a largest commutative subfield of $D$ that is separable over $K$, and let $C$ be its centraliser. By [[ring.simple-algebras.centraliser]] the centre of $C$ is $L$. If $C\ne L$, the division algebra $C$ contains an element outside $L$ that is separable over $L$, by the second step. It generates with $L$ a larger separable field. So $C=L$, and $L$ is a maximal commutative subfield.
 
-  *Step 4.* Part (c) holds. Let $A\cong M_r(D)$, and let $L$ be as in (b), contained in a finite Galois extension $L'$. Then $A\otimes L'\cong M_r(D\otimes L\otimes_LL')\cong M_n(L')$ for some $n$. The dimension does not change by an extension of the field, so $\dim_KA=n^2$. $\blacksquare$
+  *Step 4.* Part (c) holds. By [[ring.simple-algebras.brauer]] $A\cong M_r(D)$ with a division algebra $D$ with the centre $K$. Let $L$ be as in (b), contained in a finite Galois extension $L'$. Then $A\otimes L'\cong M_r(D\otimes L\otimes_LL')\cong M_n(L')$ for some $n$. The dimension does not change by an extension of the field, so $\dim_KA=n^2$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -28,6 +28,15 @@ requires:
 - atom: ring.simple-algebras.centraliser
   capability: apply
   reason: Know the centre of a centraliser.
+- atom: ring.noncomm.maximal-subfield
+  capability: apply
+  reason: Compare the dimensions of a division algebra and of a maximal subfield.
+- atom: ring.noncomm.central-tensor
+  capability: apply
+  reason: See that the algebra stays simple over a larger field.
+- atom: ring.simple-algebras.brauer
+  capability: apply
+  reason: Pass from a simple algebra to its division algebra.
 parts:
 - id: idea
   title: The idea
@@ -51,3 +60,12 @@ steps:
   after:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/SimpleAlgebras/Splitting.lean
+  declaration: Arche.Lessons.SimpleAlgebras.Splitting.splitting
+  scope: All three parts over every field, with the scalars on the left (L⊗A in place of A⊗L) and a subfield given
+    by a homomorphism L → D whose image lies in no larger commutative subfield. The four steps are those of the
+    prose; step 2, the separable element outside K found with ∂(x) = ax−xa and v = uw⁻¹a, is proved in Separable.lean
+    and not taken from Mathlib's theorem of Jacobson and Noether. In step 4 the isomorphism is not built from the
+    chain of tensor products but as the extension of A → M_r(M_n(L')), which is bijective because A⊗L' is simple
+    and the dimensions agree.

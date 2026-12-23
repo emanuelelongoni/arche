@@ -24,3 +24,9 @@ steps:
 - id: s2
   output: If $N$ is a matching with $|N|>|M|$, then there is an augmenting path for $M$.
   title: Finding a path
+lean:
+  path: lean/Arche/Lessons/GeneralMatchings/Berge.lean
+  declaration: Arche.Lessons.GeneralMatchings.Berge.berge
+  scope: The full equivalence. Step 1 exchanges the edges of the augmenting path and proves that the result is a
+    matching with one edge more; step 2 applies the exchange theorem to a component in which N has more edges. The
+    edges in a component are counted by the vertices that they cover, two for each edge.

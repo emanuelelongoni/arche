@@ -1,0 +1,59 @@
+id: nt.quadratic.formulas.proof
+kind: proof
+cluster: nt-quadratic
+status: draft
+title: Three cases for each kind of prime
+gist: The solutions of the equation form a group in one argument, and this reduces everything to units and to one
+  factor p.
+body: |-
+  *The idea*
+
+  If $b$ is not a square, then $(a,b)_v=1$ means $a=z^2-by^2$ with $z,y\in\mathbb Q_v$. These numbers form a group, by the rule
+  $$(z^2-by^2)(t^2-bs^2)=(zt+bys)^2-b(zs+yt)^2.$$
+
+  *The argument*
+
+  *Step 1.* If $(a',b)_v=1$, then $(aa',b)_v=(a,b)_v$. Moreover $(a,b)_v=(a,-ab)_v$. If $b$ is a square, all symbols are $1$. Otherwise a solution of $z^2=ax^2+by^2$ has $x\ne0$, and the first claim is the group property. The second claim follows from $(a,-a)_v=1$ with the first one in the other argument.
+
+  *Step 2.* Part (a) holds. We may assume $\alpha,\beta\in\{0,1\}$. For $\alpha=\beta=0$ the equation $z^2=ux^2+wy^2$ has a solution modulo $p$ that is not zero, by [[nt.modular.chevalley-warning]]. One coordinate is not $0$ modulo $p$. Keep the others, and solve for this one by [[nt.padic.squares]]. So the symbol is $1$. For $\alpha=1$, $\beta=0$ we have $(pu,w)_p=(p,w)_p$ by the first step. If $w$ is a square, the symbol is $1$. If $z^2=px^2+wy^2$ has a solution, multiply it such that $x,y,z$ are in $\mathbb Z_p$ and not all divisible by $p$. If $p$ divided $y$, it would divide $z$, then $p^2\mid px^2$, and $p$ would divide $x$. So $y$ is a unit, and $w$ is a square modulo $p$. For $\alpha=\beta=1$ we get $(pu,pw)_p=(pu,-p^2uw)_p=(pu,-uw)_p=\bigl(\frac{-uw}p\bigr)$, and $\bigl(\frac{-1}p\bigr)=(-1)^{\frac{p-1}2}$.
+
+  *Step 3.* Part (b) holds. Let $\alpha=\beta=0$. If $u\equiv1\pmod8$, $u$ is a square. If $u\equiv5\pmod8$, then $u+4w\equiv1\pmod8$ is a square, and $(1,2)$ gives a solution. If $u\equiv w\equiv3\pmod4$, a solution in $\mathbb Z_2$ with a unit among $x,y,z$ would satisfy $x^2+y^2+z^2\equiv0\pmod4$, and then all three are even. So $(u,w)_2=(-1)^{\varepsilon(u)\varepsilon(w)}$. Next, $(2,w)_2=1$ exactly if $w\equiv\pm1\pmod8$: for $w\equiv1$ it is a square, for $w\equiv-1$ the number $2+w$ is a square, and a solution of $z^2=2x^2+wy^2$ without common factor has odd $y$ and $z$, so $w\equiv1-2x^2\equiv\pm1\pmod8$. By the first step $(2u,w)_2=(2,w)_2(u,w)_2$ if one of the two factors is $1$. If both are $-1$, then $w\equiv3\pmod8$ and $u\equiv3$ or $7\pmod8$. As only the classes modulo squares matter, $6+3=3^2$ and $14-5=3^2$ show that $(2u,w)_2=1$. Finally $(2u,2w)_2=(2u,-uw)_2$. The formula follows, because $\varepsilon(-uw)\equiv1+\varepsilon(u)+\varepsilon(w)$ and $\omega(-uw)\equiv\omega(u)+\omega(w)$ modulo $2$.
+
+  *Step 4.* Part (c) holds. The formulas are multiplicative, because $\bigl(\frac{uu'}p\bigr)=\bigl(\frac up\bigr)\bigl(\frac{u'}p\bigr)$ and $\varepsilon$ and $\omega$ are additive modulo $2$. For $v=\infty$ it is clear. For the last claim let first $p$ be odd. If $\alpha$ is odd, let $b$ be a unit that is not a square. If $\alpha$ is even, $u$ is not a square, and $b=p$ is suitable. For $p=2$ take $b=5$ if $\alpha$ is odd. If $\alpha$ is even, take $b=2$ if $\omega(u)=1$, and $b=-1$ otherwise, since then $u\equiv7\pmod8$. For $v=\infty$ take $b=-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.quadratic.formulas
+requires:
+- atom: nt.padic.squares
+  capability: apply
+  reason: Lift solutions modulo a prime or modulo eight.
+- atom: nt.modular.chevalley-warning
+  capability: apply
+  reason: Solve a quadratic equation in three variables modulo a prime.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $(a',b)_v=1$, then $(aa',b)_v=(a,b)_v$.
+  title: Norms
+- id: s2
+  output: Part (a) holds.
+  title: Odd primes
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The prime two
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Multiplicativity
+  after:
+  - s2
+  - s3

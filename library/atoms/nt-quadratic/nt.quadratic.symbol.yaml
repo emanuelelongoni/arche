@@ -1,0 +1,22 @@
+id: nt.quadratic.symbol
+kind: definition
+cluster: nt-quadratic
+status: draft
+title: The Hilbert symbol
+gist: A sign tells whether a quadratic equation in three variables has a solution over the real or the p-adic numbers.
+body: |-
+  A *place* is a prime number or the symbol $\infty$. Let $\mathbb Q_\infty=\mathbb R$. For a place $v$ and $a,b\in\mathbb Q_v$ different from $0$ let
+  $$(a,b)_v=1\quad\text{if }z^2=ax^2+by^2\text{ for some }(x,y,z)\ne(0,0,0)\text{ in }\mathbb Q_v^3,$$
+  and $(a,b)_v=-1$ otherwise.
+
+  The symbol does not change if $a$ or $b$ is multiplied by a nonzero square. We have $(a,b)_v=(b,a)_v$ and $(a,-a)_v=1$, because $0=a\cdot1^2-a\cdot1^2$. For $v=\infty$ the symbol is $-1$ exactly if $a<0$ and $b<0$.
+
+  We write $a\sim b$ if $\frac ab$ is a square in the field in question.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.numbers
+  capability: read
+  reason: Know the p-adic numbers.

@@ -2108,3 +2108,14 @@ import Arche.Lessons.Tauberian.Oscillating
 import Arche.Lessons.Tauberian.Product
 import Arche.Lessons.Tauberian.Tauber
 import Arche.Lessons.Tauberian.Toeplitz
+import Arche.Lessons.Degree.BrouwerByDegree
+import Arche.Lessons.Degree.Coercive
+import Arche.Lessons.Degree.CompactMaps
+import Arche.Lessons.Degree.Degree
+import Arche.Lessons.Degree.Essential
+import Arche.Lessons.Degree.FalseInfinite
+import Arche.Lessons.Degree.HairyBallDegree
+import Arche.Lessons.Degree.HairyBallVolume
+import Arche.Lessons.Degree.IntegralEquation
+import Arche.Lessons.Degree.Invariance
+import Arche.Lessons.Degree.Kakutani

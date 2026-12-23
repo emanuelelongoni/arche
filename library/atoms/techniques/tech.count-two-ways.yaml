@@ -17,6 +17,8 @@ details:
   - grp.cosets.product-formula
   - grp.sylow.existence
   - grp.pgroups.counting-subgroups
+  - grp.permutations.average-number-of-cycles.proof-choose-the-cycle-first
+  - grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k
   near:
   - tech.partition-and-compare-sizes
   - tech.count-orbits-by-averaging
@@ -57,3 +59,11 @@ relations:
 - relation: confusable-with
   target: tech.partition-and-compare-sizes
   reason: The technique catalogue identifies these moves as easily confused.
+- relation: catalogue-instance
+  target: grp.permutations.average-number-of-cycles.proof-choose-the-cycle-first
+  reason: 'Step one-length: the pairs (permutation, one of its cycles of length k) are counted permutation
+    by permutation, giving the sum of c_k, and cycle by cycle, giving n!/k.'
+- relation: catalogue-instance
+  target: grp.permutations.average-number-of-cycles.proof-count-the-points-in-cycles-of-length-k
+  reason: 'Step one-length: the pairs (permutation, point in a cycle of length k) are counted point by
+    point, giving n!, and permutation by permutation, giving k times the sum of c_k.'

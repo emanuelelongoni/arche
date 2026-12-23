@@ -32,9 +32,10 @@ details:
   - grp.homs.simple-group
   - grp.permutations.normal-subgroups-of-sn
   - grp.sylow.simple-of-order-60
-  - grp.permutations.aut-of-sn
   - grp.linear.exceptional-isomorphisms
   - grp.homs.homs-from-simple.proof-the-kernel-is-normal
+  - grp.permutations.index-n-subgroup-is-s-n-minus-1.proof-the-coset-action-is-faithful
+  - grp.permutations.homomorphic-images-of-sn.proof-the-kernel-is-a-normal-subgroup
   near:
   - tech.compare-the-order-with-n-factorial
   - tech.show-normal-as-a-kernel
@@ -80,6 +81,15 @@ relations:
 - relation: catalogue-instance
   target: grp.homs.homs-from-simple.proof-the-kernel-is-normal
   reason: The proof runs the method on the two normal subgroups of a simple group.
+- relation: catalogue-instance
+  target: grp.permutations.index-n-subgroup-is-s-n-minus-1.proof-the-coset-action-is-faithful
+  reason: 'Step kernel: the action of S_n on the n cosets of a subgroup of index n has a kernel that is
+    a normal subgroup of S_n of order dividing (n-1)!, and the list of normal subgroups of S_n leaves
+    only the trivial one.'
+- relation: catalogue-instance
+  target: grp.permutations.homomorphic-images-of-sn.proof-the-kernel-is-a-normal-subgroup
+  reason: 'Steps out-of-an and kernels: the kernel of a homomorphism out of A_n or S_n, n at least 5,
+    is a normal subgroup, so it is one of two or three known subgroups, and each gives one kind of homomorphism.'
 title: List the possible kernels
 gist: The normal subgroups of the domain are the only candidates for a kernel, so a short list of them
   is a short list of the shapes a homomorphism can take.

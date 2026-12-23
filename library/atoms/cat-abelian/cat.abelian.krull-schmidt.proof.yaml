@@ -63,4 +63,13 @@ steps:
   output: Part (c) holds.
   title: The decomposition is unique
   after:
+  - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/AbelianCategories/KrullSchmidt.lean
+  declaration: Arche.Lessons.AbelianCategories.KrullSchmidt.krull_schmidt
+  scope: Parts (a), (b), (c) in the five steps of the prose, with generalised elements for Fitting's lemma. Direct
+    sums are biproducts over Fin r and Fin s, and the uniqueness gives r = s and a bijection of the indices with
+    isomorphic summands. That the kernels and images of the powers become constant is derived from the strict growth
+    of the length of subobjects, which is bounded by the length of X, and not from part (c) of the Jordan-Hölder
+    atom directly.

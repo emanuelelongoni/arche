@@ -62,3 +62,12 @@ steps:
   title: Chains are bounded
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/AbelianCategories/JordanHoelder.lean
+  declaration: Arche.Lessons.AbelianCategories.JordanHoelder.jordan_hoelder
+  scope: Parts (a), (b), (c). A composition series of length n is a chain of subobjects indexed by 0, ..., n from
+    0 to X with simple cokernels; the factors of two series agree up to isomorphism and a bijection of the indices,
+    and the length function is the length of every series. The proof cuts a series along a short exact sequence
+    by the snake lemma (Mathlib's), splits off the last factor by induction on the length, joins series through
+    inverse images, and bounds chains by additivity. Inside the proof the factors are kept as a multiset of isomorphism
+    classes, with both translations proved. Mathlib's Jordan-Hölder theorem for lattices is not used.

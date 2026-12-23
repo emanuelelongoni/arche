@@ -1,0 +1,58 @@
+id: prob.mixing.top-to-random.proof
+kind: proof
+cluster: prob-mixing
+status: draft
+title: Follow one card upwards
+gist: The number of cards up to a marked one grows on average by the factor one plus one over n in each step, and
+  so it cannot reach the top early.
+body: |-
+  *The idea*
+
+  Mark the card $M$ that is the $j$-th from below at the beginning. As long as it is not at the top, no card at or below it has been taken.
+
+  *The argument*
+
+  Let $N_t$ be the number of the cards at or below the place of $M$ after $t$ steps, $M$ included, as long as $M$ has not been at the top. If $M$ is at the top after $t$ steps for the first time, then $N_t=n$, and we let $N_s=n$ for all $s\ge t$. We have $N_0=j$.
+
+  *Step 1.* If $N_k<n$, then the order after $k$ steps is in $B_j$. Before each of the $k$ steps $M$ was not at the top, so the card that was taken was above $M$. The $j$ cards that were lowest at the beginning are $M$ and the cards below it at that time. By induction, before each step they are at or below the place of $M$, and none of them has been taken. So their order among themselves has not changed.
+
+  *Step 2.* The expectation is $E(N_t)\le j\bigl(1+\frac1n\bigr)^t$. Let $N_t=m<n$. The card that is taken from the top is above $M$. It comes to a place below $M$ exactly if it is put at one of the $m$ lowest places of the deck: below the lowest card, or directly above one of the $m-1$ cards below $M$. So $N_{t+1}=m+1$ with the probability $\frac mn$, and otherwise $N_{t+1}=m$. The conditional expectation of $N_{t+1}$ is $m+\frac mn=m\bigl(1+\frac1n\bigr)$. If $N_t=n$, then $N_{t+1}=n\le n\bigl(1+\frac1n\bigr)$. So $E(N_{t+1})\le\bigl(1+\frac1n\bigr)E(N_t)$.
+
+  *Step 3.* If $k\le n\log n-cn$, then the probability of $N_k=n$ is at most $j\,e^{-c}$. As $1+\frac1n\le e^{1/n}$, the second step gives $E(N_k)\le j\,e^{k/n}\le j\,e^{\log n-c}=jn\,e^{-c}$. By Markov's inequality [[prob.finite.markov-chebyshev]] (a) $P(N_k\ge n)\le\frac{E(N_k)}n\le j\,e^{-c}$.
+
+  *Step 4.* The claims hold. By the first and third step the order is in $B_j$ with a probability of at least $1-j\,e^{-c}$. Among all orders each of the $j!$ orders of the $j$ marked cards among themselves occurs equally often. So $B_j$ has the part $\frac1{j!}$. The distance is at least the difference of the probabilities of $B_j$, by the definition in [[prob.mixing.distance]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.mixing.top-to-random
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Bound the chance that a number with a small mean is large.
+- atom: prob.mixing.distance
+  capability: apply
+  reason: Compare the probabilities of one event.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $N_k<n$, then the order after $k$ steps is in $B_j$.
+  title: The order at the bottom
+- id: s2
+  output: The expectation is $E(N_t)\le j\bigl(1+\frac1n\bigr)^t$.
+  title: The mean height
+- id: s3
+  output: If $k\le n\log n-cn$, then the probability of $N_k=n$ is at most $j\,e^{-c}$.
+  title: Too early
+  after:
+  - s2
+- id: s4
+  output: The claims hold.
+  title: The distance
+  after:
+  - s1
+  - s3

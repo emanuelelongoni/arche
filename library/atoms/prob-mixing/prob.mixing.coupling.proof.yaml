@@ -1,0 +1,45 @@
+id: prob.mixing.coupling.proof
+kind: proof
+cluster: prob-mixing
+status: draft
+title: The pair is a joint distribution
+gist: After any number of steps the pair of walkers is one of the joint distributions over which the distance is
+  a minimum.
+body: |-
+  *The idea*
+
+  The distance of two distributions is the least chance that two variables with these distributions differ. A coupling produces such variables. It may not be the best pair, but it gives a bound.
+
+  *The argument*
+
+  *Step 1.* For each $t$ the distribution of $(X_t,Y_t)$ is a joint distribution of $P^t_x$ and $P^t_y$. We use induction on $t$. For $t=0$ both walkers are at their starting points. Let the claim hold for $t$. Then
+  $$P(X_{t+1}=x')=\sum_{u,v}P(X_t=u,Y_t=v)\sum_{y'}W_{(u,v),(x',y')}=\sum_uP(X_t=u)\,p_{ux'}=(P^{t+1})_{xx'},$$
+  and in the same way for $Y_{t+1}$.
+
+  *Step 2.* Parts (a) and (b) hold. Part (a) is [[prob.mixing.distance]] (c), used for the joint distribution of the first step. If walkers who have met stay together, then $X_t\ne Y_t$ has the same probability as $T>t$: if $X_t\ne Y_t$, they have not met before $t$, except on sequences of the weight $0$, and if $T>t$, then $X_t\ne Y_t$. The last claim follows from $d(t)\le\bar d(t)$ in [[prob.mixing.time]] (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.mixing.coupling
+requires:
+- atom: prob.mixing.distance
+  capability: apply
+  reason: Compare the distance with the probability that two variables differ.
+- atom: prob.mixing.time
+  capability: apply
+  reason: Pass from two starting states to the stationary distribution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $t$ the distribution of $(X_t,Y_t)$ is a joint distribution of $P^t_x$ and $P^t_y$.
+  title: The marginals
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: The two bounds
+  after:
+  - s1

@@ -1,0 +1,30 @@
+id: prob.mixing.distance
+kind: statement
+cluster: prob-mixing
+status: draft
+title: The distance of two distributions
+gist: The greatest difference in the probability of an event is also half a sum of absolute values and the least
+  chance that two coupled variables differ.
+body: |-
+  Let $\mu$ and $\nu$ be distributions on a finite nonempty set $S$. For $A\subseteq S$ let $\mu(A)=\sum_{x\in A}\mu_x$. The *total variation distance* is
+  $$\|\mu-\nu\|=\max_{A\subseteq S}|\mu(A)-\nu(A)|.$$
+  A *joint distribution* of $\mu$ and $\nu$ is a table of numbers $w(x,y)\ge0$ on $S\times S$ with $\sum_yw(x,y)=\mu_x$ for all $x$ and $\sum_xw(x,y)=\nu_y$ for all $y$. It is the distribution of a pair $(X,Y)$ of random variables, where $X$ has the distribution $\mu$ and $Y$ has the distribution $\nu$.
+
+  (a) $\|\mu-\nu\|=\frac12\sum_x|\mu_x-\nu_x|$.
+
+  (b) $\|\mu-\nu\|=\sum_x\max(\mu_x-\nu_x,0)=1-\sum_x\min(\mu_x,\nu_x)$.
+
+  (c) $\|\mu-\nu\|$ is the least value of $\sum_{x\ne y}w(x,y)$ over all joint distributions $w$ of $\mu$ and $\nu$. In other words, it is the least possible probability of $X\ne Y$, and this value is attained.
+
+  The distance lies between $0$ and $1$. It is $0$ exactly if $\mu=\nu$, and $1$ exactly if no $x$ has $\mu_x>0$ and $\nu_x>0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.markov
+  capability: read
+  reason: Know distributions on a finite set of states.
+- atom: prob.finite.space
+  capability: read
+  reason: Know events and random variables on a finite set.

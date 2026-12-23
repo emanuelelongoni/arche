@@ -1,0 +1,55 @@
+id: prob.mixing.false-forward.witness
+kind: witness
+cluster: prob-mixing
+status: draft
+title: A meeting that happens only at one place
+gist: If walkers can meet only in one state, they are always found there at the moment of the meeting.
+body: |-
+  *The witness*
+
+  Let $S=\{1,2\}$. Let $a$ be the constant map with the value $1$, and $b$ the map that exchanges $1$ and $2$. Let $\varphi$ be $a$ or $b$, each with probability $\frac12$.
+
+  *The argument*
+
+  *Step 1.* The matrix is $P=\begin{pmatrix}\frac12&\frac12\\1&0\end{pmatrix}$, and its only stationary distribution is $\pi=(\frac23,\frac13)$. From $1$ the map $a$ leads to $1$ and $b$ leads to $2$. From $2$ both lead to $1$. The equation $\pi P=\pi$ says $\pi_2=\frac12\pi_1$.
+
+  *Step 2.* The composition $\varphi_L\circ\cdots\circ\varphi_1$ has the value $1$ with probability $1$. As $b$ is a bijection, $\varphi_k\circ\cdots\circ\varphi_1$ is not constant as long as only $b$ has occurred. So $L$ is the first $k$ with $\varphi_k=a$. It is finite with probability $1$. Then the last map that acts is $a$, and the value is $1$. The claim predicts the value $2$ with the probability $\frac13$.
+
+  *Step 3.* The value of $\varphi_1\circ\cdots\circ\varphi_K$ at the first $K$ for which this map is constant has the distribution $\pi$. Here too $K$ is the first $k$ with $\varphi_k=a$, and the map is $b^{K-1}\circ a$. Its value is $1$ if $K$ is odd and $2$ if $K$ is even. The probability that $K$ is odd is $\frac12+\frac18+\frac1{32}+\cdots=\frac23$. $\blacksquare$
+
+  *Remarks*
+
+  At a fixed time the two compositions have the same distribution. But the first moment of agreement is a random time, and it depends on the maps. In the forward order a further map changes the value. In the other order it does not.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.mixing.false-forward
+requires:
+- atom: prob.mixing.false-forward
+  capability: read
+  reason: Know the claim.
+- atom: prob.mixing.from-the-past
+  capability: read
+  reason: Compare with the composition in the other order.
+parts:
+- id: the-witness
+  title: The witness
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The matrix is $P=\begin{pmatrix}\frac12&\frac12\\1&0\end{pmatrix}$, and its only stationary distribution
+    is $\pi=(\frac23,\frac13)$.
+  title: The stationary distribution
+- id: s2
+  output: The composition $\varphi_L\circ\cdots\circ\varphi_1$ has the value $1$ with probability $1$.
+  title: The forward value
+- id: s3
+  output: The value of $\varphi_1\circ\cdots\circ\varphi_K$ at the first $K$ for which this map is constant has
+    the distribution $\pi$.
+  title: The value from the past
+  after:
+  - s1

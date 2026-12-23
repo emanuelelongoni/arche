@@ -1,0 +1,48 @@
+id: prob.mixing.false-periodic.witness
+kind: witness
+cluster: prob-mixing
+status: draft
+title: Walk around a cycle
+gist: A chain that moves round a cycle without chance is always at one known place.
+body: |-
+  *The witness*
+
+  Let $n\ge2$ and let $S$ be the set of the integers modulo $n$. From $x$ the chain goes to $x+1$ with probability $1$. For $n=2$ this is the chain that exchanges two states, as in [[lin.positive.false-convergence.witness]].
+
+  *The argument*
+
+  *Step 1.* The chain is irreducible, and its only stationary distribution is uniform. From $x$ one reaches $y$ after as many steps as the residue $y-x$ says. The equation $\pi P=\pi$ says $\pi_{x-1}=\pi_x$ for all $x$.
+
+  *Step 2.* We have $d(t)=1-\frac1n$ for all $t\ge0$. After $t$ steps the chain that began at $x$ is at $x+t$. By [[prob.mixing.distance]] (b) the distance is $1$ minus the sum of the smaller values, and this sum is $\frac1n$. $\blacksquare$
+
+  *Remarks*
+
+  The chain returns to its start only after multiples of $n$ steps. If the possible times of return have no common divisor greater than $1$, an irreducible chain converges [[prob.chains.aperiodic]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.mixing.false-periodic
+requires:
+- atom: prob.mixing.distance
+  capability: apply
+  reason: Compute the distance of a single state from the uniform distribution.
+- atom: prob.chains.aperiodic
+  capability: read
+  reason: Know the condition that is missing.
+parts:
+- id: the-witness
+  title: The witness
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The chain is irreducible, and its only stationary distribution is uniform.
+  title: The chain
+- id: s2
+  output: We have $d(t)=1-\frac1n$ for all $t\ge0$.
+  title: The distance
+  after:
+  - s1

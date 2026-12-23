@@ -1,0 +1,55 @@
+id: prob.mixing.time.proof
+kind: proof
+cluster: prob-mixing
+status: draft
+title: Rescale the difference
+gist: The difference of two distributions is a multiple of a difference of two other distributions, and the factor
+  is their distance.
+body: |-
+  *The idea*
+
+  Two distributions at the distance $\delta$ share the mass $1-\delta$. Only the rest, of mass $\delta$, still has something to forget.
+
+  *The argument*
+
+  By [[prob.mixing.distance]] (a) the distance is half of a norm. So it satisfies the triangle inequality, and the distance of two averages with the same weights is at most the average of the distances.
+
+  *Step 1.* Part (a) holds, and for all distributions $\mu,\nu$ we have $\|\mu P^t-\nu P^t\|\le\bar d(t)$. The row $\mu P^t$ is $\sum_{x,y}\mu_x\nu_yP^t_x$, and $\nu P^t$ is $\sum_{x,y}\mu_x\nu_yP^t_y$. So their distance is at most $\sum_{x,y}\mu_x\nu_y\|P^t_x-P^t_y\|\le\bar d(t)$. For $\mu$ concentrated at $x$ and $\nu=\pi=\pi P^t$ this is $\|P^t_x-\pi\|\le\bar d(t)$. The other inequality in (a) is the triangle inequality for $P^t_x,\pi,P^t_y$.
+
+  *Step 2.* Part (b) holds. Let $\mu=P^s_x$, $\nu=P^s_y$ and $\delta=\|\mu-\nu\|$. If $\delta=0$, then $P^{s+t}_x=\mu P^t=\nu P^t=P^{s+t}_y$. If $\delta>0$, let $\mu'_z=\frac1\delta\max(\mu_z-\nu_z,0)$ and $\nu'_z=\frac1\delta\max(\nu_z-\mu_z,0)$. By [[prob.mixing.distance]] (b) these are distributions, and $\mu-\nu=\delta(\mu'-\nu')$. So
+  $$\|P^{s+t}_x-P^{s+t}_y\|=\tfrac12\|(\mu-\nu)P^t\|_1=\delta\,\|\mu'P^t-\nu'P^t\|\le\delta\,\bar d(t)\le\bar d(s)\,\bar d(t)$$
+  by the first step. Here $\|z\|_1=\sum_z|z_z|$ is the sum of the absolute values. Finally $P^{t+1}_x-\pi=(P^t_x-\pi)P$, and $\|zP\|_1\le\|z\|_1$ by [[lin.positive.markov]]. So $d(t+1)\le d(t)$.
+
+  *Step 3.* Part (c) holds. If $d(t)\le\frac14$, then $\bar d(t)\le\frac12$ by (a). By (b) $\bar d(kt)\le2^{-k}$ for $k\ge1$, and $d(kt)\le\bar d(kt)$. For $k=0$ use $d(0)\le1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.mixing.time
+requires:
+- atom: prob.mixing.distance
+  capability: apply
+  reason: Write the distance as half a sum and as the mass of the positive part.
+- atom: lin.positive.markov
+  capability: apply
+  reason: Know that a stochastic matrix does not increase the sum of absolute values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds, and for all distributions $\mu,\nu$ we have $\|\mu P^t-\nu P^t\|\le\bar d(t)$.
+  title: Averages
+- id: s2
+  output: Part (b) holds.
+  title: Products
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Halving
+  after:
+  - s1
+  - s2

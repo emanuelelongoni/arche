@@ -1,0 +1,70 @@
+id: prob.mixing.conductance.proof
+kind: proof
+cluster: prob-mixing
+status: draft
+title: Cut an eigenfunction at all levels
+gist: A set tests the eigenvalue, and the sets on which an eigenfunction exceeds a level test the conductance.
+body: |-
+  *The idea*
+
+  A function with two values is a set. For a general function consider the sets on which its square exceeds a level.
+
+  *The argument*
+
+  Let $\langle f,g\rangle=\sum_x\pi_xf(x)g(x)$, $q_{xy}=\pi_xp_{xy}=q_{yx}$, and
+  $$\mathcal E(f)=\frac12\sum_{x,y}q_{xy}\bigl(f(x)-f(y)\bigr)^2.$$
+
+  *Step 1.* We have $\mathcal E(f)=\langle f,f-Pf\rangle$ for all $f$, and $\gamma\langle f,f\rangle\le\mathcal E(f)$ if $\langle f,1\rangle=0$. Expand the square. As $\sum_yq_{xy}=\pi_x$ and $\sum_xq_{xy}=\pi_y$, the squares give $\langle f,f\rangle$, and the products give $-\sum_{x,y}\pi_xp_{xy}f(x)f(y)=-\langle f,Pf\rangle$. If $\langle f,1\rangle=0$, then $f=\sum_{j\ge2}c_jf_j$ with the orthonormal eigenfunctions of [[prob.chains.reversible]], and $\langle f,f-Pf\rangle=\sum_{j\ge2}(1-\lambda_j)c_j^2\ge\gamma\sum_{j\ge2}c_j^2$.
+
+  *Step 2.* We have $\gamma\le2\Phi$. Let $A\ne\varnothing$ with $\pi(A)\le\frac12$, and let $f$ be $1-\pi(A)$ on $A$ and $-\pi(A)$ outside. Then $\langle f,1\rangle=0$, $\mathcal E(f)=Q(A)$, since both orders of a pair count, and $\langle f,f\rangle=\pi(A)(1-\pi(A))\ge\frac{\pi(A)}2$. By the first step $\gamma\frac{\pi(A)}2\le Q(A)$.
+
+  *Step 3.* There is a function $g\ge0$, $g\ne0$, such that the set of all $x$ with $g(x)>0$ has at most the weight $\frac12$ and $\mathcal E(g)\le\gamma\langle g,g\rangle$. Let $f=f_2$, so $Pf=\lambda_2f$, $f\ne0$ and $\langle f,1\rangle=0$. So $f$ has positive and negative values. One of the sets $\{f>0\}$ and $\{f<0\}$ has at most the weight $\frac12$. Replace $f$ by $-f$ if necessary, so that it is the first. Let $g=\max(f,0)$. As $g\ge f$, $Pg\ge Pf$. So at each $x$ with $f(x)>0$ we have $g(x)-(Pg)(x)\le f(x)-(Pf)(x)=\gamma f(x)=\gamma g(x)$. Multiply by $\pi_xg(x)$ and add. The other $x$ contribute nothing. Use the first step.
+
+  *Step 4.* For this $g$ we have $\frac12\sum_{x,y}q_{xy}|g(x)^2-g(y)^2|\ge\Phi\langle g,g\rangle$. For $s\ge0$ let $A_s$ be the set of all $x$ with $g(x)^2>s$. A pair $(x,y)$ has $x\in A_s$ and $y\notin A_s$ exactly if $g(y)^2\le s<g(x)^2$. So the left side is $\int_0^\infty Q(A_s)\,ds$. If $A_s\ne\varnothing$, then $\pi(A_s)\le\frac12$ and $Q(A_s)\ge\Phi\pi(A_s)$. This is true for the empty set too. And $\int_0^\infty\pi(A_s)\,ds=\sum_x\pi_xg(x)^2$.
+
+  *Step 5.* We have $\Phi^2\le2\gamma$. By the inequality of Cauchy and Schwarz the left side in the fourth step is at most
+  $$\Bigl(\frac12\sum_{x,y}q_{xy}(g(x)-g(y))^2\Bigr)^{1/2}\Bigl(\frac12\sum_{x,y}q_{xy}(g(x)+g(y))^2\Bigr)^{1/2}.$$
+  The first sum is $\mathcal E(g)\le\gamma\langle g,g\rangle$. As $(a+b)^2\le2a^2+2b^2$, the second is at most $\sum_{x,y}q_{xy}(g(x)^2+g(y)^2)=2\langle g,g\rangle$. So $\Phi\langle g,g\rangle\le\sqrt{2\gamma}\,\langle g,g\rangle$, and $\langle g,g\rangle>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.mixing.conductance
+requires:
+- atom: prob.chains.reversible
+  capability: apply
+  reason: Expand a function in eigenfunctions.
+relations:
+- relation: same-idea-as
+  target: comb.spectra.cheeger.proof
+  reason: It is the same argument with weights in the place of edges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\mathcal E(f)=\langle f,f-Pf\rangle$ for all $f$, and $\gamma\langle f,f\rangle\le\mathcal E(f)$
+    if $\langle f,1\rangle=0$.
+  title: The energy
+- id: s2
+  output: We have $\gamma\le2\Phi$.
+  title: A set as a test function
+  after:
+  - s1
+- id: s3
+  output: There is a function $g\ge0$, $g\ne0$, such that the set of all $x$ with $g(x)>0$ has at most the weight
+    $\frac12$ and $\mathcal E(g)\le\gamma\langle g,g\rangle$.
+  title: The positive part of an eigenfunction
+  after:
+  - s1
+- id: s4
+  output: For this $g$ we have $\frac12\sum_{x,y}q_{xy}|g(x)^2-g(y)^2|\ge\Phi\langle g,g\rangle$.
+  title: All levels
+- id: s5
+  output: We have $\Phi^2\le2\gamma$.
+  title: Cauchy and Schwarz
+  after:
+  - s3
+  - s4

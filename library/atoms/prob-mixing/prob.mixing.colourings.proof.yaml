@@ -1,0 +1,57 @@
+id: prob.mixing.colourings.proof
+kind: proof
+cluster: prob-mixing
+status: draft
+title: Exchange two colours at the neighbours
+gist: When two colourings differ at one vertex, a clever choice of colours at its neighbours makes only one colour
+  dangerous instead of two.
+body: |-
+  *The idea*
+
+  Two colourings that differ at one vertex $v$ become equal if $v$ is chosen with a suitable colour. They can become more different only if a neighbour of $v$ is chosen.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Colour the vertices one after the other. Each vertex has at most $\Delta$ neighbours that already have a colour, and $q>\Delta$, so there is a colour that none of them has. This gives a proper colouring. A step from a proper colouring leads to a proper colouring. If $x\ne y$ are proper colourings that differ at exactly one vertex $v$, then the step from $x$ to $y$ has the probability $\frac1{nq}$: it happens for the vertex $v$ and the colour $y(v)$, which no neighbour of $v$ has in $x$, because these have the same colours in $y$. This is symmetric in $x$ and $y$. If $x$ and $y$ differ at more vertices, both probabilities are $0$. So $\pi_xp_{xy}=\pi_yp_{yx}$ for proper $x,y$. If $x$ is proper and $y$ is not, then $p_{xy}=0$ and $\pi_y=0$. If both are not proper, $\pi_x=\pi_y=0$. Use [[lin.positive.detailed-balance]].
+
+  *Step 2.* If $x$ and $y$ differ at exactly one vertex $v$, there is a joint distribution of $p_x$ and $p_y$ for which the mean number of vertices with different colours is at most $1-\frac{q-2\Delta}{nq}$. Choose a vertex $u$ and a colour $c$ uniformly for $x$. For $y$ take the same vertex $u$. If $u$ is not a neighbour of $v$, take the same colour $c$. If $u$ is a neighbour of $v$, take the colour $c'$ that arises from $c$ if $x(v)$ and $y(v)$ are exchanged. The pair $(u,c')$ is uniform too. So this is a joint distribution of $p_x$ and $p_y$.
+
+  Let $u=v$. The neighbours of $v$ have the same colours in $x$ and $y$, and there are at most $\Delta$ of these colours. For all other colours $c$, at least $q-\Delta$, both colourings get the colour $c$ at $v$ and become equal. For the rest nothing changes.
+
+  Let $u$ be a neighbour of $v$. If $c=x(v)$, then $c'=y(v)$. The vertex $v$ has the colour $c$ in $x$ and $c'$ in $y$, so nothing changes. If $c$ is neither $x(v)$ nor $y(v)$, then $c'=c$, and the colour is allowed in $x$ exactly if it is allowed in $y$. So $x$ and $y$ still differ only at $v$. If $c=y(v)$, they may differ at $v$ and $u$ after the step, and nowhere else.
+
+  If $u$ is another vertex, the same happens in $x$ and $y$. So the mean number is at most
+  $$1-\frac1n\cdot\frac{q-\Delta}q+\frac\Delta n\cdot\frac1q=1-\frac{q-2\Delta}{nq}.$$
+
+  *Step 3.* Part (b) holds. Let $G$ be the graph on $S$ in which two colourings are joined if they differ at exactly one vertex. It is connected, and $\rho(x,y)$ is the number of vertices at which $x$ and $y$ differ, since the colours can be changed one after the other. This path may leave the proper colourings, and so the chain is defined on all colourings. The largest distance is at most $n$. Let $r=1-\frac{q-2\Delta}{nq}\ge0$. By the second step and [[prob.mixing.path-coupling]] (c) $d(t)\le r^tn$. Finally $1-s\le e^{-s}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.mixing.colourings
+requires:
+- atom: prob.mixing.path-coupling
+  capability: apply
+  reason: Reduce to colourings that differ at one vertex.
+- atom: lin.positive.detailed-balance
+  capability: apply
+  reason: Show that the uniform distribution is stationary.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The stationary distribution
+- id: s2
+  output: If $x$ and $y$ differ at exactly one vertex $v$, there is a joint distribution of $p_x$ and $p_y$ for
+    which the mean number of vertices with different colours is at most $1-\frac{q-2\Delta}{nq}$.
+  title: Two colourings that differ at one vertex
+- id: s3
+  output: Part (b) holds.
+  title: The bound
+  after:
+  - s1
+  - s2

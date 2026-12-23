@@ -1,0 +1,62 @@
+id: prob.mixing.path-coupling.proof
+kind: proof
+cluster: prob-mixing
+status: draft
+title: Glue the joint distributions along a path
+gist: Joint distributions that agree on the middle state can be composed, and the mean distances add up.
+body: |-
+  *The idea*
+
+  This is a proof of Bubley and Dyer. Walk from $x$ to $y$ along a shortest path of $G$. Each state on the path determines the next one through the given joint distribution.
+
+  *The argument*
+
+  For a table $w\ge0$ on $S\times S$ let $C(w)=\sum_{u,v}w(u,v)\rho(u,v)$.
+
+  *Step 1.* If $w_1$ is a joint distribution of $\alpha$ and $\beta$, and $w_2$ one of $\beta$ and $\gamma$, then there is a joint distribution $w$ of $\alpha$ and $\gamma$ with $C(w)\le C(w_1)+C(w_2)$. For the triples $(u,z,v)$ let
+  $$w_3(u,z,v)=\frac{w_1(u,z)\,w_2(z,v)}{\beta_z}\quad\text{if }\beta_z>0,$$
+  and $w_3(u,z,v)=0$ if $\beta_z=0$. In the second case $w_1(u,z)=0$ and $w_2(z,v)=0$ for all $u$ and $v$. So the sum of $w_3$ over $v$ is $w_1(u,z)$, and the sum over $u$ is $w_2(z,v)$. Let $w(u,v)=\sum_zw_3(u,z,v)$. This is a joint distribution of $\alpha$ and $\gamma$. As $\rho(u,v)\le\rho(u,z)+\rho(z,v)$, the inequality follows.
+
+  *Step 2.* Part (a) holds. If $x=y$, let $w(u,u)$ be the entry of $p_x$ at $u$, and $w(u,v)=0$ for $u\ne v$. Then $C(w)=0$. Otherwise take a path $x=x_0,x_1,\ldots,x_k=y$ in $G$ with $k=\rho(x,y)$. By the first step, used $k-1$ times, there is a joint distribution of $p_{x_0}$ and $p_{x_k}$ with $C\le kr$.
+
+  *Step 3.* If $w$ is a joint distribution of $\mu$ and $\nu$, then there is a joint distribution $w^+$ of $\mu P$ and $\nu P$ with $C(w^+)\le r\,C(w)$. Let $w_{xy}$ be the joint distribution of $p_x$ and $p_y$ from (a), and $w^+=\sum_{x,y}w(x,y)\,w_{xy}$. The sums of $w^+$ over the second variable are $\sum_{x,y}w(x,y)p_x=\sum_x\mu_xp_x=\mu P$, and those over the first variable are $\nu P$. And $C(w^+)=\sum_{x,y}w(x,y)C(w_{xy})\le\sum_{x,y}w(x,y)\,r\rho(x,y)$.
+
+  *Step 4.* Parts (b) and (c) hold. Begin with the joint distribution that is $1$ at $(x,y)$, and use the third step $t$ times. We get a joint distribution $w$ of $P^t_x$ and $P^t_y$ with $C(w)\le r^t\rho(x,y)$. As $\rho(u,v)\ge1$ for $u\ne v$, $\sum_{u\ne v}w(u,v)\le C(w)$. Now (b) follows from [[prob.mixing.distance]] (c), and (c) from (b) and [[prob.mixing.time]] (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.mixing.path-coupling
+requires:
+- atom: prob.mixing.distance
+  capability: apply
+  reason: Bound the distance by the chance that two variables differ.
+- atom: prob.mixing.time
+  capability: apply
+  reason: Replace one of the two starting states by the stationary distribution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $w_1$ is a joint distribution of $\alpha$ and $\beta$, and $w_2$ one of $\beta$ and $\gamma$, then
+    there is a joint distribution $w$ of $\alpha$ and $\gamma$ with $C(w)\le C(w_1)+C(w_2)$.
+  title: Gluing
+- id: s2
+  output: Part (a) holds.
+  title: All pairs
+  after:
+  - s1
+- id: s3
+  output: If $w$ is a joint distribution of $\mu$ and $\nu$, then there is a joint distribution $w^+$ of $\mu P$
+    and $\nu P$ with $C(w^+)\le r\,C(w)$.
+  title: One step of the chain
+  after:
+  - s2
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: The bounds
+  after:
+  - s3

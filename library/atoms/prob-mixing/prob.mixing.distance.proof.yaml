@@ -1,0 +1,48 @@
+id: prob.mixing.distance.proof
+kind: proof
+cluster: prob-mixing
+status: draft
+title: Leave the common part where it is
+gist: The set where one distribution is larger is the best event, and the mass that both have in common need not
+  be moved.
+body: |-
+  *The idea*
+
+  Draw both distributions as columns over $S$. They have a common part $\min(\mu_x,\nu_x)$. What $\mu$ has more at some states, $\nu$ has more at other states.
+
+  *The argument*
+
+  Let $m_x=\min(\mu_x,\nu_x)$, $a_x=\mu_x-m_x$ and $b_x=\nu_x-m_x$. For each $x$ one of the numbers $a_x$ and $b_x$ is $0$, and $|\mu_x-\nu_x|=a_x+b_x$. Let $\delta=\sum_xa_x=1-\sum_xm_x$. Then also $\delta=\sum_xb_x$.
+
+  *Step 1.* Parts (a) and (b) hold: $\|\mu-\nu\|=\delta$. For every $A$ we have $\mu(A)-\nu(A)=\sum_{x\in A}a_x-\sum_{x\in A}b_x$. This number lies between $-\delta$ and $\delta$. For $A=\{x:\mu_x>\nu_x\}$ it is $\delta$. And $\frac12\sum_x|\mu_x-\nu_x|=\frac12(\delta+\delta)=\delta$.
+
+  *Step 2.* For every joint distribution $w$ we have $\sum_{x\ne y}w(x,y)\ge\delta$. For every $x$ the number $w(x,x)$ is at most $\mu_x$ and at most $\nu_x$. So $\sum_xw(x,x)\le\sum_xm_x=1-\delta$. The sum of all $w(x,y)$ is $1$.
+
+  *Step 3.* There is a joint distribution with $\sum_{x\ne y}w(x,y)=\delta$. If $\delta=0$, then $\mu=\nu$. Let $w(x,x)=\mu_x$, and all other values $0$. If $\delta>0$, let $w(x,x)=m_x+\frac{a_xb_x}\delta=m_x$ and $w(x,y)=\frac{a_xb_y}\delta$ for $x\ne y$. The sum over $y$ is $m_x+a_x\cdot\frac1\delta\sum_yb_y=m_x+a_x=\mu_x$, and in the same way the sum over $x$ is $\nu_y$. The sum over the diagonal is $1-\delta$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.mixing.distance
+requires:
+- atom: prob.mixing.distance
+  capability: read
+  reason: Know the three descriptions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'Parts (a) and (b) hold: $\|\mu-\nu\|=\delta$.'
+  title: The best event
+- id: s2
+  output: For every joint distribution $w$ we have $\sum_{x\ne y}w(x,y)\ge\delta$.
+  title: A lower bound for every joint distribution
+- id: s3
+  output: There is a joint distribution with $\sum_{x\ne y}w(x,y)=\delta$.
+  title: A joint distribution that attains it
+  after:
+  - s1
+  - s2

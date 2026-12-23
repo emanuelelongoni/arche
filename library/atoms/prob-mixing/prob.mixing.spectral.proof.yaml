@@ -1,0 +1,51 @@
+id: prob.mixing.spectral.proof
+kind: proof
+cluster: prob-mixing
+status: draft
+title: Test the chain with an eigenfunction
+gist: A function that the chain multiplies by a number shows how far the chain still is from equilibrium.
+body: |-
+  *The idea*
+
+  For the upper bound all eigenfunctions are needed. For the lower bound one is enough.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $t\ge1$. By [[prob.chains.reversible]] (c) $|(P^t)_{xy}-\pi_y|\le\lambda^t\sqrt{\pi_y/\pi_x}$. We have $\sqrt{\pi_y}=\frac{\pi_y}{\sqrt{\pi_y}}\le\frac{\pi_y}{\sqrt{\pi_{\min}}}$ and $\frac1{\sqrt{\pi_x}}\le\frac1{\sqrt{\pi_{\min}}}$. So by [[prob.mixing.distance]] (a)
+  $$\|P^t_x-\pi\|\le\frac12\sum_y\lambda^t\,\frac{\pi_y}{\pi_{\min}}=\frac{\lambda^t}{2\pi_{\min}}\le\frac{e^{-t(1-\lambda)}}{2\pi_{\min}},$$
+  since $\lambda\le e^{-(1-\lambda)}$. If $t(1-\lambda)\ge\log\frac1{\varepsilon\pi_{\min}}$, the right side is at most $\frac\varepsilon2$. The number $t=0$ does not satisfy the assumption, because $\varepsilon\pi_{\min}<1$.
+
+  *Step 2.* We have $\lambda^t\le2d(t)$ for all $t\ge0$. Let $|\lambda_j|=\lambda$ with $j\ge2$, and let $f=f_j$ be the eigenfunction. As it is orthogonal to $f_1=1$, $\sum_y\pi_yf(y)=0$. So
+  $$\lambda_j^tf(x)=\sum_y(P^t)_{xy}f(y)=\sum_y\bigl((P^t)_{xy}-\pi_y\bigr)f(y).$$
+  Let $M$ be the maximum of $|f|$, and choose $x$ with $|f(x)|=M>0$. The absolute value of the right side is at most $M\sum_y|(P^t)_{xy}-\pi_y|\le2d(t)M$. Divide by $M$.
+
+  *Step 3.* Part (b) holds. If $\lambda=0$, then $t_{\mathrm{rel}}-1=0$. Let $\lambda>0$ and $d(t)\le\varepsilon$. By the second step $\lambda^t\le2\varepsilon$, that is, $t\log\frac1\lambda\ge\log\frac1{2\varepsilon}>0$. And $\log\frac1\lambda\le\frac1\lambda-1=\frac{1-\lambda}\lambda=\frac1{t_{\mathrm{rel}}-1}$, because $t_{\mathrm{rel}}-1=\frac\lambda{1-\lambda}$. So $t\ge(t_{\mathrm{rel}}-1)\log\frac1{2\varepsilon}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.mixing.spectral
+requires:
+- atom: prob.chains.reversible
+  capability: apply
+  reason: Bound the entries of the powers and find an eigenfunction.
+- atom: prob.mixing.distance
+  capability: apply
+  reason: Compute the distance as half a sum of absolute values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The upper bound
+- id: s2
+  output: We have $\lambda^t\le2d(t)$ for all $t\ge0$.
+  title: The distance is at least half the power ;
+- id: s3
+  output: Part (b) holds.
+  title: The lower bound
+  after:
+  - s2

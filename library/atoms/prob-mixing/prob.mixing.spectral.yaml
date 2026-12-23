@@ -1,0 +1,32 @@
+id: prob.mixing.spectral
+kind: statement
+cluster: prob-mixing
+status: draft
+title: Relaxation time and mixing time
+gist: For a reversible chain the second eigenvalue in absolute value determines the mixing time up to the logarithm
+  of the smallest weight.
+body: |-
+  Let $P$ be a stochastic matrix on a set $S$ with $n\ge2$ elements, and let $\pi$ be a distribution with $\pi_x>0$ and $\pi_xp_{xy}=\pi_yp_{yx}$ for all $x,y$. Let $1=\lambda_1,\lambda_2,\ldots,\lambda_n$ be the eigenvalues as in [[prob.chains.reversible]], and let $\lambda=\max_{j\ge2}|\lambda_j|$. Suppose that $\lambda<1$. The number
+  $$t_{\mathrm{rel}}=\frac1{1-\lambda}$$
+  is called the *relaxation time*. Let $\pi_{\min}$ be the smallest $\pi_x$, and $0<\varepsilon<\frac12$.
+
+  (a) If $t\ge t_{\mathrm{rel}}\log\frac1{\varepsilon\pi_{\min}}$, then $d(t)\le\varepsilon$.
+
+  (b) If $d(t)\le\varepsilon$, then $t\ge(t_{\mathrm{rel}}-1)\log\frac1{2\varepsilon}$.
+
+  The absolute values are necessary. The chain that exchanges two states has the eigenvalues $1$ and $-1$. The difference $1-\lambda_2=2$ is large, but the chain does not converge.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.reversible
+  capability: read
+  reason: Know the eigenvalues of a reversible chain.
+- atom: prob.mixing.time
+  capability: read
+  reason: Know the distance to the stationary distribution.
+relations:
+- relation: illuminates
+  target: prob.chains.reversible
+  reason: It turns the bound for single entries into bounds in both directions.

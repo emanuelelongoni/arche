@@ -1,0 +1,44 @@
+id: prob.mixing.hastings.proof
+kind: proof
+cluster: prob-mixing
+status: draft
+title: The smaller of the two flows
+gist: Between two states the corrected chain lets through the smaller one of the two proposed flows.
+body: |-
+  *The idea*
+
+  In equilibrium the proposals carry the mass $\pi_xq_{xy}$ from $x$ to $y$ and $\pi_yq_{yx}$ back. Reject so much of the larger flow that both are equal.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds, and $\pi_xp_{xy}=\min(\pi_xq_{xy},\pi_yq_{yx})$ for $x\ne y$. If $q_{xy}>0$, multiply the definition by $\pi_x$. If $q_{xy}=0$, then $q_{yx}=0$, and both sides are $0$. The right side does not change if $x$ and $y$ are exchanged. As $0\le p_{xy}\le q_{xy}$ for $x\ne y$, $p_{xx}\ge1-\sum_{y\ne x}q_{xy}=q_{xx}\ge0$. The rows have the sum $1$. So $P$ is stochastic. Use [[lin.positive.detailed-balance]].
+
+  *Step 2.* Part (b) holds. For $x\ne y$ we have $p_{xy}>0$ exactly if $q_{xy}>0$, because then $q_{yx}>0$ too. So the same states can be reached.
+
+  *Step 3.* Part (c) holds. Let $x\ne y$. Then $\pi_xp'_{xy}\le\pi_xq_{xy}$, and $\pi_xp'_{xy}=\pi_yp'_{yx}\le\pi_yq_{yx}$. So $\pi_xp'_{xy}\le\min(\pi_xq_{xy},\pi_yq_{yx})=\pi_xp_{xy}$ by the first step. Divide by $\pi_x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.mixing.hastings
+requires:
+- atom: lin.positive.detailed-balance
+  capability: apply
+  reason: Conclude that the distribution is stationary.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds, and $\pi_xp_{xy}=\min(\pi_xq_{xy},\pi_yq_{yx})$ for $x\ne y$.
+  title: Balance
+- id: s2
+  output: Part (b) holds.
+  title: The same moves
+- id: s3
+  output: Part (c) holds.
+  title: The largest choice
+  after:
+  - s1

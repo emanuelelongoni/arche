@@ -1,0 +1,59 @@
+id: prob.mixing.from-the-past.proof
+kind: proof
+cluster: prob-mixing
+status: draft
+title: A chain that has been running for ever
+gist: Feed the maps with a stationary state from the distant past; the result is stationary, and after agreement
+  the input does not matter.
+body: |-
+  *The idea*
+
+  This is the method of Propp and Wilson. Think of $\varphi_k$ as the random step at the time $-k$. Then $\Phi_k(x)$ is the state at the time $0$ of a chain that was at $x$ at the time $-k$. If this state does not depend on $x$, it is the state of a chain that began in the infinite past.
+
+  *The argument*
+
+  *Step 1.* If $\Phi_k$ is constant, then $\Phi_l$ is constant with the same value for all $l\ge k$. We have $\Phi_l=\Phi_k\circ(\varphi_{k+1}\circ\cdots\circ\varphi_l)$. A constant map after any map is constant with the same value.
+
+  *Step 2.* Part (a) holds. Divide $\varphi_1,\ldots,\varphi_{jm}$ into $j$ blocks of $m$ maps. The composition of each block has the same distribution as $\Phi_m$, and these $j$ compositions are independent. If one of them is constant, then $\Phi_{jm}$ is constant, because a composition of maps with a constant factor is constant. So by the first step $K>jm$ implies that no block has a constant composition. This has the probability $(1-\delta)^j$.
+
+  *Step 3.* If $X$ has the distribution $\pi$ and is independent of $\varphi_1,\ldots,\varphi_k$, then $\Phi_k(X)$ has the distribution $\pi$. The state $\varphi_k(X)$ is $y$ with the probability $\sum_x\pi_xp_{xy}=\pi_y$, and it is independent of $\varphi_1,\ldots,\varphi_{k-1}$. Repeat this with $\varphi_{k-1}$, and so on.
+
+  *Step 4.* Part (b) holds. If $K\le k$, then $\Phi_k(X)=Y$ by the first step. So by the third step
+  $$\pi_y=P(\Phi_k(X)=y)=P(K\le k,\,Y=y)+P(K>k,\,\Phi_k(X)=y).$$
+  The last probability lies between $0$ and $P(K>k)$. By (a) it tends to $0$ as $k\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.mixing.from-the-past
+requires:
+- atom: lin.positive.markov
+  capability: apply
+  reason: Use that one step preserves the stationary distribution.
+- atom: prob.finite.space
+  capability: apply
+  reason: Multiply the probabilities of independent choices.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\Phi_k$ is constant, then $\Phi_l$ is constant with the same value for all $l\ge k$.
+  title: Constant stays constant
+- id: s2
+  output: Part (a) holds.
+  title: The time is finite
+  after:
+  - s1
+- id: s3
+  output: If $X$ has the distribution $\pi$ and is independent of $\varphi_1,\ldots,\varphi_k$, then $\Phi_k(X)$
+    has the distribution $\pi$.
+  title: A stationary input
+- id: s4
+  output: Part (b) holds.
+  title: Comparison
+  after:
+  - s1
+  - s3

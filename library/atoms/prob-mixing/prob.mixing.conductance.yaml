@@ -1,0 +1,25 @@
+id: prob.mixing.conductance
+kind: statement
+cluster: prob-mixing
+status: draft
+title: Cheeger's inequality for chains
+gist: The gap below the largest eigenvalue is small exactly if some part of the states is hard to leave.
+body: |-
+  Let $P$ be a stochastic matrix on a set $S$ with $n\ge2$ elements, and let $\pi$ be a distribution with $\pi_x>0$ and $\pi_xp_{xy}=\pi_yp_{yx}$ for all $x,y$. Let $1=\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_n$ be the eigenvalues of $P$ in decreasing order, and $\gamma=1-\lambda_2$. For $A\subseteq S$ let
+  $$\pi(A)=\sum_{x\in A}\pi_x,\qquad Q(A)=\sum_{x\in A,\,y\notin A}\pi_xp_{xy}.$$
+  So $Q(A)$ is the probability that a chain in equilibrium is in $A$ and leaves $A$ in the next step. The *conductance* is
+  $$\Phi=\min\Bigl\{\frac{Q(A)}{\pi(A)}:A\ne\varnothing,\ \pi(A)\le\tfrac12\Bigr\}.$$
+  Then
+  $$\frac{\Phi^2}2\le\gamma\le2\Phi.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.reversible
+  capability: read
+  reason: Know the eigenvalues and the inner product of a reversible chain.
+relations:
+- relation: generalises
+  target: comb.spectra.cheeger
+  reason: The walk on a regular graph is the case with equal weights.

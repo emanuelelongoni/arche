@@ -1,0 +1,28 @@
+id: prob.mixing.from-the-past
+kind: statement
+cluster: prob-mixing
+status: draft
+title: Exact samples from the past
+gist: If random maps are composed so that new ones act first, the common value at the first moment of agreement
+  has exactly the stationary distribution.
+body: |-
+  Let $P=(p_{xy})$ be a stochastic matrix on a finite nonempty set $S$ with a stationary distribution $\pi$. Let $\varphi$ be a random map $S\to S$, that is, let each map $f:S\to S$ have a probability, such that $\varphi(x)=y$ has the probability $p_{xy}$ for all $x,y$. Let $\varphi_1,\varphi_2,\ldots$ be independent random maps with this distribution, and
+  $$\Phi_k=\varphi_1\circ\varphi_2\circ\cdots\circ\varphi_k.$$
+  In $\Phi_k$ the map $\varphi_k$ acts first and $\varphi_1$ last. Let $K$ be the least $k\ge1$ for which $\Phi_k$ is constant, and let $Y$ be the value of $\Phi_K$. Suppose that for some $m\ge1$ the map $\Phi_m$ is constant with a probability $\delta>0$.
+
+  (a) $P(K>jm)\le(1-\delta)^j$ for all $j\ge0$. So $K$ is finite with probability $1$.
+
+  (b) For all $k\ge1$ and $y\in S$ we have $|P(K\le k,\,Y=y)-\pi_y|\le P(K>k)$. So $Y$ has exactly the distribution $\pi$.
+
+  One can compute $Y$ without knowing $\pi$ and without knowing how fast the chain converges. The assumption is about the random map and not only about $P$. For example, if $S$ has two elements and $\varphi$ is the identity or the exchange, each with probability $\frac12$, then all $p_{xy}=\frac12$, but no $\Phi_k$ is constant.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know independent random choices.
+- atom: lin.positive.markov
+  capability: read
+  reason: Know stationary distributions.

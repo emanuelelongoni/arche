@@ -1,0 +1,47 @@
+id: x.prob.mixing.lazy.solution
+kind: solution
+cluster: prob-mixing
+status: draft
+title: Take half of the identity away
+gist: Twice the matrix minus the identity is again a stochastic matrix, so its eigenvalues are at least minus one.
+body: |-
+  *The answer*
+
+  (a) The eigenvalues of $2P-I$ are at least $-1$, so those of $P$ are at least $0$.
+
+  (b) The relaxation time is at most $\frac2{\Phi^2}$.
+
+  *The argument*
+
+  *Step 1.* All eigenvalues of $P$ are at least $0$. The matrix $R=2P-I$ has the entries $2p_{xy}\ge0$ for $x\ne y$ and $2p_{xx}-1\ge0$. Its rows have the sum $2-1=1$. So it is stochastic. It satisfies $\pi_xr_{xy}=\pi_yr_{yx}$. By [[prob.chains.reversible]] (a) its eigenvalues are at least $-1$. If $Pf=\lambda f$, then $Rf=(2\lambda-1)f$. So $2\lambda-1\ge-1$.
+
+  *Step 2.* If $t\ge\frac2{\Phi^2}\log\frac1{\varepsilon\pi_{\min}}$, then $d(t)\le\varepsilon$. By the first step the largest $|\lambda_j|$ with $j\ge2$ is the second eigenvalue $\lambda_2$ itself. By [[prob.mixing.conductance]] $1-\lambda_2\ge\frac{\Phi^2}2>0$. So $t_{\mathrm{rel}}=\frac1{1-\lambda_2}\le\frac2{\Phi^2}$. As $\log\frac1{\varepsilon\pi_{\min}}>0$, the claim follows from [[prob.mixing.spectral]] (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.prob.mixing.lazy
+requires:
+- atom: prob.chains.reversible
+  capability: apply
+  reason: Bound the eigenvalues of a reversible stochastic matrix.
+- atom: prob.mixing.spectral
+  capability: apply
+  reason: Bound the distance by the relaxation time.
+- atom: prob.mixing.conductance
+  capability: apply
+  reason: Bound the gap from below.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: All eigenvalues of $P$ are at least $0$.
+  title: No negative eigenvalues
+- id: s2
+  output: If $t\ge\frac2{\Phi^2}\log\frac1{\varepsilon\pi_{\min}}$, then $d(t)\le\varepsilon$.
+  title: The bound
+  after:
+  - s1

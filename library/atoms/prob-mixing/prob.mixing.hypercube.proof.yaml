@@ -1,0 +1,73 @@
+id: prob.mixing.hypercube.proof
+kind: proof
+cluster: prob-mixing
+status: draft
+title: Waves for the upper bound, a sum for the lower bound
+gist: The signs on subsets of the coordinates are eigenfunctions, and the number of ones shows when the walk still
+  remembers its start.
+body: |-
+  *The idea*
+
+  For each set $A$ of coordinates let $\chi_A(x)=\prod_{i\in A}(-1)^{x_i}$. One step of the walk multiplies $\chi_A$ by a number. The sets with one element decay most slowly, and their sum counts the ones.
+
+  *The argument*
+
+  Let the walk start at $x=0$, and let $X_t$ be its place after $t$ steps. Let $\varphi_A(t)=E(\chi_A(X_t))$.
+
+  *Step 1.* We have $\varphi_A(t)=\bigl(1-\frac{|A|}n\bigr)^t$. If the chosen coordinate is not in $A$, then $\chi_A$ does not change. If it is in $A$, the new value of $\chi_A$ is $1$ or $-1$ with probability $\frac12$ each, given the past. So its conditional expectation is $0$. So each step multiplies the expectation by $1-\frac{|A|}n$, and $\varphi_A(0)=\chi_A(0)=1$.
+
+  *Step 2.* Part (a) holds. For $x\ne0$ we have $\sum_A\chi_A(x)=\prod_i(1+(-1)^{x_i})=0$, and for $x=0$ the sum is $2^n$. As $\chi_A(x)\chi_A(y)=\chi_A(x-y)$ with coordinates modulo $2$, the probability of $X_t=x$ is $2^{-n}\sum_A\varphi_A(t)\chi_A(x)$. The set $A=\varnothing$ gives the summand $2^{-n}=\pi_x$. So by [[prob.mixing.distance]] (a) and the inequality of Cauchy and Schwarz
+  $$4d(t)^2=\Bigl(2^{-n}\sum_x\Bigl|\sum_{A\ne\varnothing}\varphi_A(t)\chi_A(x)\Bigr|\Bigr)^2\le2^{-n}\sum_x\Bigl(\sum_{A\ne\varnothing}\varphi_A(t)\chi_A(x)\Bigr)^2=\sum_{A\ne\varnothing}\varphi_A(t)^2.$$
+  The last equation holds because $\sum_x\chi_A(x)\chi_{A'}(x)$ is $2^n$ for $A=A'$ and $0$ otherwise. Use $1-s\le e^{-s}$. The sum is at most
+  $$\sum_{j=1}^n\binom nje^{-2tj/n}=\bigl(1+e^{-2t/n}\bigr)^n-1\le\exp\bigl(n\,e^{-2t/n}\bigr)-1.$$
+  For $t\ge\frac12n\log n+cn$ we have $n\,e^{-2t/n}\le e^{-2c}$.
+
+  *Step 3.* Let $F(x)=\sum_{i=1}^n(-1)^{x_i}$ and $m=n\bigl(1-\frac1n\bigr)^t$; then $F$ has the expectation $0$ and the variance $n$ under $\pi$, and $F(X_t)$ has the expectation $m$ and a variance of at most $n$. The function $F$ is the sum of the $\chi_{\{i\}}$. So $E(F(X_t))=m$ by the first step. In $F^2$ the squares give $n$, and the products of different factors are $\chi_{\{i,j\}}$. So
+  $$E\bigl(F(X_t)^2\bigr)=n+n(n-1)\Bigl(1-\frac2n\Bigr)^t\le n+n^2\Bigl(1-\frac1n\Bigr)^{2t}=n+m^2$$
+  for $n\ge2$, because $0\le1-\frac2n\le\bigl(1-\frac1n\bigr)^2$. For $n=1$ there are no products. Under $\pi$ all $\chi_A$ with $A\ne\varnothing$ have the expectation $0$. So $F$ has the expectation $0$ and $F^2$ has the expectation $n$.
+
+  *Step 4.* If $m>0$, then $d(t)\ge1-\frac{8n}{m^2}$. Let $B$ be the set of all $x$ with $F(x)\ge\frac m2$. By Chebyshev's inequality [[prob.finite.markov-chebyshev]] (b) $\pi(B)\le\frac n{(m/2)^2}=\frac{4n}{m^2}$. If $X_t\notin B$, then $F(X_t)$ differs from its expectation by more than $\frac m2$. This has a probability of at most $\frac{4n}{m^2}$. So the probabilities of $B$ differ by at least $1-\frac{8n}{m^2}$.
+
+  *Step 5.* Part (b) holds. For $0\le s\le\frac12$ we have $1-s\ge e^{-s-s^2}$: the function $\log(1-s)+s+s^2$ is $0$ at $0$, and its derivative $\frac{s(1-2s)}{1-s}$ is not negative. With $s=\frac1n$ we get $m^2\ge n^2e^{-2t/n}e^{-2t/n^2}$. For $t\le\frac12n\log n-cn$ the first power is at least $\frac{e^{2c}}n$. The second is at least $e^{-(\log n)/n}\ge e^{-1/e}$, since $\frac{\log n}n\le\frac1e$. So $m^2\ge n\,e^{2c}e^{-1/e}$, and $\frac{8n}{m^2}\le8\,e^{1/e}e^{-2c}\le12\,e^{-2c}$. Use the fourth step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.mixing.hypercube
+requires:
+- atom: prob.mixing.distance
+  capability: apply
+  reason: Compute the distance as a sum, and bound it by one event.
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Show that a statistic is near its expectation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\varphi_A(t)=\bigl(1-\frac{|A|}n\bigr)^t$.
+  title: Eigenfunctions
+- id: s2
+  output: Part (a) holds.
+  title: The upper bound
+  after:
+  - s1
+- id: s3
+  output: Let $F(x)=\sum_{i=1}^n(-1)^{x_i}$ and $m=n\bigl(1-\frac1n\bigr)^t$; then $F$ has the expectation $0$ and
+    the variance $n$ under $\pi$, and $F(X_t)$ has the expectation $m$ and a variance of at most $n$.
+  title: Expectation and variance
+  after:
+  - s1
+- id: s4
+  output: If $m>0$, then $d(t)\ge1-\frac{8n}{m^2}$.
+  title: One event
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: The lower bound
+  after:
+  - s4

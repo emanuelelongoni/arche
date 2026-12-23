@@ -1,0 +1,34 @@
+id: prob.mixing.hastings
+kind: statement
+cluster: prob-mixing
+status: draft
+title: The rule of Metropolis and Hastings
+gist: Any way to propose moves can be corrected by rejections so that a given distribution becomes stationary, and
+  this correction rejects as little as possible.
+body: |-
+  Let $S$ be a finite nonempty set, $\pi$ a distribution with $\pi_x>0$ for all $x$, and $Q=(q_{xy})$ a stochastic matrix such that $q_{xy}>0$ if and only if $q_{yx}>0$. For $x\ne y$ let
+  $$p_{xy}=q_{xy}\min\Bigl(1,\frac{\pi_y\,q_{yx}}{\pi_x\,q_{xy}}\Bigr)\ \text{ if }q_{xy}>0,\qquad p_{xy}=0\ \text{ if }q_{xy}=0,$$
+  and $p_{xx}=1-\sum_{y\ne x}p_{xy}$.
+
+  (a) $P$ is a stochastic matrix, $\pi_xp_{xy}=\pi_yp_{yx}$ for all $x,y$, and $\pi$ is stationary.
+
+  (b) If $Q$ is irreducible, so is $P$.
+
+  (c) Let $P'$ be a stochastic matrix with $p'_{xy}\le q_{xy}$ for $x\ne y$ and $\pi_xp'_{xy}=\pi_yp'_{yx}$ for all $x,y$. Then $p'_{xy}\le p_{xy}$ for all $x\ne y$.
+
+  Only the quotients $\frac{\pi_y}{\pi_x}$ are needed to run the chain. So $\pi$ may be given by weights whose sum is unknown.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.markov
+  capability: read
+  reason: Know stochastic matrices and stationary distributions.
+- atom: prob.chains.chain
+  capability: read
+  reason: Know irreducible chains.
+relations:
+- relation: generalises
+  target: prob.chains.metropolis
+  reason: There the proposals are symmetric.

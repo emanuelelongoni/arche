@@ -1,0 +1,29 @@
+id: prob.mixing.top-to-random
+kind: statement
+cluster: prob-mixing
+status: draft
+title: Fewer than n log n steps do not shuffle a deck
+gist: Some cards at the bottom keep their order until one of them has come to the top, and this takes about n log
+  n steps.
+body: |-
+  A deck has $n\ge1$ cards. In each step the top card is taken and put back at one of the $n$ places, each with probability $\frac1n$, independently of the past. Let $1\le j\le n$, and let $B_j$ be the set of all orders of the deck in which the $j$ cards that were lowest at the beginning have the same order among themselves as at the beginning. Let $c\ge0$ and $0\le k\le n\log n-cn$. Then the order after $k$ steps is in $B_j$ with a probability of at least
+  $$1-j\,e^{-c}.$$
+  Exactly the part $\frac1{j!}$ of all orders is in $B_j$. So the distance of the distribution after $k$ steps from the uniform distribution is at least
+  $$1-j\,e^{-c}-\frac1{j!}.$$
+
+  For example, $j=8$ and $c=6$ give more than $0.98$. By [[prob.chains.shuffle]] the distance is at most $e^{-c}$ after $n\log n+cn$ steps. So for large $n$ it falls from almost $1$ to almost $0$ in a time that is short compared with $n\log n$. This is called a *cutoff*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.shuffle
+  capability: read
+  reason: Know the shuffle and the bound in the other direction.
+- atom: prob.mixing.distance
+  capability: read
+  reason: Know that an event bounds the distance from below.
+relations:
+- relation: illuminates
+  target: prob.chains.shuffle
+  reason: Together the two bounds show that $n\log n$ steps are needed and enough.

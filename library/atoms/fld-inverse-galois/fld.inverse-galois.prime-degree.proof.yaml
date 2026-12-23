@@ -9,7 +9,7 @@ body: |-
 
   Let $G$ be the Galois group of $f$, as a group of permutations of the roots.
 
-  *Step 1.* The group $G$ is a transitive group of permutations of $p$ roots, and (a) holds if and only if $G$ is solvable. In characteristic $0$ an irreducible polynomial is separable, so it has $p$ different roots. Apply [[fld.inverse-galois.discriminant]] (a) and [[fld.galois.radicals]].
+  *Step 1.* The group $G$ is a transitive group of permutations of $p$ roots, and (a) holds if and only if $G$ is solvable. We may divide $f$ by its leading coefficient. In characteristic $0$ an irreducible polynomial is separable, so it has $p$ different roots. Apply [[fld.inverse-galois.discriminant]] (a) and [[fld.galois.radicals]].
 
   *Step 2.* For two roots $\alpha\ne\beta$ we have $L=K(\alpha,\beta)$ if and only if only the identity in $G$ fixes both $\alpha$ and $\beta$. The elements that fix both roots form the group $\operatorname{Aut}(L/K(\alpha,\beta))$. By [[fld.galois.correspondence]] this group has $[L:K(\alpha,\beta)]$ elements.
 
@@ -64,3 +64,13 @@ hypotheses:
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/InverseGalois/PrimeDegree.lean
+  declaration: Arche.Lessons.InverseGalois.PrimeDegree.primeDegree
+  scope: 'The full equivalence of (a), (b) and (c), for an irreducible polynomial of prime degree over any field
+    of characteristic 0 and any splitting field; the leading coefficient need not be 1. Solvable by radicals means,
+    as in the certificate of fld.galois.radicals, that a finite tower of radical steps inside an algebraic closure
+    contains the splitting field, and that certificate gives the equivalence with the solvability of the group.
+    The three steps are followed: transitivity from the discriminant atom, the common stabiliser of two roots from
+    the certified Galois correspondence, and the certified theorem on transitive groups of prime degree applied
+    to the set of the roots. The remarks on p = 2, 3 and 5 are not formalised.'

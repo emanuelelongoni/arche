@@ -16,7 +16,7 @@ body: |-
 
   *What is true*
 
-  By [[fld.inverse-galois.discriminant]] (b) the group is contained in $A_n$ if and only if $D$ is a square. In the example it consists of the identity and the three products of two disjoint transpositions. For $n=3$ the group is transitive, so its order is divisible by $3$, and a square discriminant does give $A_3$.
+  By [[fld.inverse-galois.discriminant]] (b) the group is contained in $A_n$ if and only if $D$ is a square. In the example it has four elements and is contained in $A_4$. It is transitive, so only the identity has a fixed point. So it consists of the identity and the three products of two disjoint transpositions. For $n=3$ the group is transitive, so its order is divisible by $3$, and a square discriminant does give $A_3$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -34,3 +34,12 @@ parts:
   title: The example
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/InverseGalois/FalseDiscriminant.lean
+  declaration: Arche.Lessons.InverseGalois.FalseDiscriminant.witness
+  scope: 'The example x^4 + 1 with the roots ζ, ζ^3, ζ^5, ζ^7 in the subfield ℚ(ζ) of the complex numbers, ζ = e^{2πi/8}:
+    irreducible by Eisenstein''s criterion for f(x+1), discriminant 16^2 as the product of the values of f′ at the
+    roots, degree 4, a group with 4 elements that consists of the identity and the three products of two disjoint
+    transpositions, and 12 elements in A_4. The negation of the claim is the theorem refuted in the same file, and
+    the remark that a square discriminant does give A_3 for n = 3 is the theorem degree_three, for every field of
+    characteristic different from 2.'

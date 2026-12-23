@@ -29,6 +29,9 @@ requires:
 - atom: fld.galois.equivalent
   capability: apply
   reason: Know that a Galois extension contains all roots of a minimal polynomial.
+- atom: fld.galois.eg-cubics
+  capability: read
+  reason: Know a cubic with three real roots, for the remark.
 parts:
 - id: argument
   title: The argument
@@ -54,6 +57,11 @@ hypotheses:
 - hypothesis: All fields are contained in $\mathbb R$
   used_in:
   - s1
+  - s2
+  - s3
+- hypothesis: Each field is generated over the one before by a root of one of its elements
+  used_in:
+  - s2
   - s3
 - hypothesis: $f$ is irreducible over $K$
   used_in:
@@ -63,3 +71,14 @@ hypotheses:
   used_in:
   - s2
   note: This makes the square root of the discriminant real.
+lean:
+  path: lean/Arche/Lessons/InverseGalois/Casus.lean
+  declaration: Arche.Lessons.InverseGalois.Casus.casus
+  scope: 'The full statement: K is a subfield of ℝ, f an irreducible cubic over K with three real roots (counted
+    with multiplicity; the proof shows that they are different), and F 0 = K, …, F m a chain of subfields of ℝ,
+    each generated over the one before by a number with some power, of arbitrary exponent n ≥ 1, in it; then f has
+    no root in F m. The three steps are followed: x^q − c is irreducible by the absolute value of its roots and
+    Bézout (real_root); the root δ of the discriminant is adjoined to every field and each exponent is split into
+    primes (better_chain); and at the first radical that would produce a root q = 3, the extension is Galois by
+    the certificate of fld.galois.cubic, and it would contain a cube root that is not real. The smallest index of
+    the text appears as an induction along the chain. The remarks are not formalised.'

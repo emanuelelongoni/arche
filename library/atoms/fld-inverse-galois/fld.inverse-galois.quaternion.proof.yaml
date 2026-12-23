@@ -10,11 +10,9 @@ body: |-
 
   Let $K=\mathbb Q(\sqrt2,\sqrt3)$. By [[x.fld.galois.square-roots]] $[K:\mathbb Q]=4$, and the group of $K/\mathbb Q$ consists of the four choices of signs for $\sqrt2$ and $\sqrt3$. Let $\sigma$ change the sign of $\sqrt2$ only, and let $\tau$ change the sign of $\sqrt3$ only. Both change the sign of $\sqrt6$, and $\sigma\tau$ does not.
 
-  *Step 1.* The elements
+  *Step 1.* We have $\sigma(a)=u^2a$, $\tau(a)=v^2a$, $\sigma\tau(a)=w^2a$ and $u\,\sigma(u)=v\,\tau(v)=w\,\sigma\tau(w)=-1$ for the elements
   $$u=\frac{(2-\sqrt2)(3-\sqrt6)}{\sqrt6},\qquad v=\frac{3-\sqrt6}{\sqrt3},\qquad w=\frac{2-\sqrt2}{\sqrt2}$$
-  of $K$ satisfy $\sigma(a)=u^2a$, $\tau(a)=v^2a$, $\sigma\tau(a)=w^2a$ and
-  $$u\,\sigma(u)=v\,\tau(v)=w\,\sigma\tau(w)=-1.$$
-  We use $(2+\sqrt2)(2-\sqrt2)=2$ and $(3+\sqrt6)(3-\sqrt6)=3$. So $u^2a=\frac{2\cdot3}6(2-\sqrt2)(3-\sqrt6)=\sigma(a)$. In the same way $v^2a=(2+\sqrt2)(3-\sqrt6)=\tau(a)$ and $w^2a=(2-\sqrt2)(3+\sqrt6)=\sigma\tau(a)$. Moreover $u\,\sigma(u)=\frac{2\cdot3}{-6}$, $v\,\tau(v)=\frac3{-3}$ and $w\,\sigma\tau(w)=\frac2{-2}$.
+  of $K$. We use $(2+\sqrt2)(2-\sqrt2)=2$ and $(3+\sqrt6)(3-\sqrt6)=3$. So $u^2a=\frac{2\cdot3}6(2-\sqrt2)(3-\sqrt6)=\sigma(a)$. In the same way $v^2a=(2+\sqrt2)(3-\sqrt6)=\tau(a)$ and $w^2a=(2-\sqrt2)(3+\sqrt6)=\sigma\tau(a)$. Moreover $u\,\sigma(u)=\frac{2\cdot3}{-6}$, $v\,\tau(v)=\frac3{-3}$ and $w\,\sigma\tau(w)=\frac2{-2}$.
 
   *Step 2.* The number $\theta$ is not in $K$, and $[L:\mathbb Q]=8$. Suppose that $\theta\in K$. Then $\sigma(\theta)^2=\sigma(a)=(u\theta)^2$. So $\sigma(\theta)=\pm u\theta$, and $\sigma(\sigma(\theta))=u\,\sigma(u)\,\theta=-\theta$ for both signs. But $\sigma\sigma$ is the identity on $K$, and $\theta\ne0$, a contradiction. So $[L:K]=2$.
 
@@ -46,7 +44,8 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: The elements $u=\frac{(2-\sqrt2)(3-\sqrt6)}{\sqrt6},\qquad v=\frac{3-\sqrt6}{\sqrt3},\qquad w=\frac{2-\sqrt2}{\sqrt2}$.
+  output: We have $\sigma(a)=u^2a$, $\tau(a)=v^2a$, $\sigma\tau(a)=w^2a$ and $u\,\sigma(u)=v\,\tau(v)=w\,\sigma\tau(w)=-1$
+    for the elements $u=\frac{(2-\sqrt2)(3-\sqrt6)}{\sqrt6},\qquad v=\frac{3-\sqrt6}{\sqrt3},\qquad w=\frac{2-\sqrt2}{\sqrt2}$.
   title: Three factors
 - id: s2
   output: The number $\theta$ is not in $K$, and $[L:\mathbb Q]=8$.
@@ -64,3 +63,12 @@ steps:
   title: The group
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/InverseGalois/Quaternion.lean
+  declaration: Arche.Lessons.InverseGalois.Quaternion.quaternion
+  scope: 'The full statement: L = ℚ(√2, √3, √((2+√2)(3+√6))) inside ℝ has degree 8, is Galois, and its group is
+    isomorphic to Mathlib''s QuaternionGroup 2. The four steps are followed over K = ℚ(√2, √3), whose degree and
+    signs come from the certificate of x.fld.galois.square-roots: the factors u, v, w with products −1, no square
+    root of a in K, exactly two extensions of each automorphism of K (theorem two) and Galois by the count of automorphisms,
+    and the relations I² = J² = (IJ)² = ε, from which the eight products are matched with the quaternion units.
+    The remarks are not formalised.'

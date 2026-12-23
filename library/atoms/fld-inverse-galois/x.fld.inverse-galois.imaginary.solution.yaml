@@ -11,7 +11,7 @@ body: |-
 
   (b) If $i\in L$, then $\mathbb Q(i)$ is a field of degree $2$ over $\mathbb Q$ in $L$. By (a) it is $M$ and contained in $\mathbb R$, a contradiction.
 
-  The field $\mathbb Q(i,\sqrt2)$ is the splitting field of $(x^2+1)(x^2-2)$. Its degree is $4$, because $i$ is not in the real field $\mathbb Q(\sqrt2)$. Its group has four elements and is not cyclic, by (a). $\blacksquare$
+  The field $\mathbb Q(i,\sqrt2)$ is the splitting field of $(x^2+1)(x^2-2)$. Its degree is $4$, because $i$ is not in the real field $\mathbb Q(\sqrt2)$. Its group has four elements. By the first statement of (b) it is not cyclic. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -21,3 +21,12 @@ requires:
 - atom: fld.galois.correspondence
   capability: apply
   reason: Find the field that belongs to the subgroup of order two.
+lean:
+  path: lean/Arche/Lessons/InverseGalois/Imaginary.lean
+  declaration: Arche.Lessons.InverseGalois.Imaginary.imaginary
+  scope: Both parts for fields between ℚ and ℂ. (a) A Galois extension L of ℚ with cyclic group of order 4 contains
+    exactly one field of degree 2, and all its elements have imaginary part 0; the proof uses the certified Galois
+    correspondence, the only subgroup of index 2 in a cyclic group of order 4, and complex conjugation, which permutes
+    the roots of a defining polynomial and so restricts to an element of the group with square 1. (b) i is in no
+    such L; ℚ(i, √2) is a splitting field of (x²+1)(x²−2), Galois of degree 4 over ℚ, contains i, and its group
+    of order 4 is not cyclic.

@@ -42,4 +42,20 @@ steps:
 hypotheses:
 - hypothesis: $u=0$ on $U^0$.
   used_in:
+  - s1
   - s2
+- hypothesis: $sU=U$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $u$ is continuous on $U^+\cup U^0$ and harmonic in $U^+$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Potential/Reflection.lean
+  declaration: Arche.Lessons.Potential.Reflection.reflection
+  scope: 'The whole statement for every n ≥ 2, with s as the change of sign of the last coordinate. The proof follows
+    the two steps: continuity and the two open sides, then Dirichlet''s problem in a ball around a point of the
+    plane, whose solution is odd by uniqueness, and the comparison on the upper half of the ball by the maximum
+    principle in the form of its uniqueness assertion.'

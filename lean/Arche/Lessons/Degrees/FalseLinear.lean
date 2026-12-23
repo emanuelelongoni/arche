@@ -1,6 +1,6 @@
 import Arche.Lessons.Degrees.Chains
 import Arche.Lessons.Degrees.Incomparable
-import TauCeti.Computability.FriedbergMuchnik.Basic
+import Arche.Lessons.Degrees.FriedbergMuchnik
 
 /-! # Two sets built against each other (logic.degrees.false-linear.witness) -/
 
@@ -17,13 +17,11 @@ theorem not_claim : ¬ Claim := by
   obtain ⟨A, B, -, ⟨hA, hB⟩, -⟩ := incomparable
   exact fun h => (h A B).elim hA hB
 
-/-- By the theorem of Friedberg and Muchnik (logic.degrees.friedberg-muchnik, here cited from TauCeti)
-there are even two listable sets with this property. -/
+/-- By the theorem of Friedberg and Muchnik (logic.degrees.friedberg-muchnik) there are even two
+listable sets with this property. -/
 theorem listable_pair :
-    ∃ A B : Set ℕ, (Listable A ∅ ∧ Listable B ∅) ∧ ¬ A ≤ₜ B ∧ ¬ B ≤ₜ A := by
-  obtain ⟨A, B, hA, hB, h, h'⟩ := TauCeti.friedberg_muchnik
-  exact ⟨A, B, ⟨listable_empty_iff.2 hA, listable_empty_iff.2 hB⟩,
-    fun k => h (red_iff_turingReducible.1 k), fun k => h' (red_iff_turingReducible.1 k)⟩
+    ∃ A B : Set ℕ, (Listable A ∅ ∧ Listable B ∅) ∧ ¬ A ≤ₜ B ∧ ¬ B ≤ₜ A :=
+  FriedbergMuchnik.friedbergMuchnik
 
 /-! ### What is true -/
 

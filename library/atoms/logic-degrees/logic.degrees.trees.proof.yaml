@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Let $T$ be an infinite decidable tree and $e\in\mathbb N$. The set $U$ of the $\sigma\in T$ for which $\varphi_e^\sigma(e)$ is not defined is a decidable tree. If $U$ is infinite, then $\varphi_e^P(e)$ is not defined for every path $P$ of $U$. If $U$ is finite, then $\varphi_e^P(e)$ is defined for every path $P$ of $T$. All this follows from [[logic.degrees.oracle]] (a). Whether $U$ is finite can be decided with $\varnothing'$: it is finite if there is a length for which $U$ has no sequence, and this is a question on a listable set.
 
-  *Step 3.* Part (b) holds. Let $T_0=T$. Given $T_e$, let $U$ be as in the second step, and let $T_{e+1}=U$ if $U$ is infinite and $T_{e+1}=T_e$ otherwise. The $T_e$ are infinite and decreasing. For each length there is a sequence of this length that lies in all $T_e$, since there are only finitely many of one length. So the intersection of all $T_e$ is an infinite tree, and it has a path $P$. By the second step $e\in P'$ if and only if in the step $e$ the tree $U$ was finite. With $\varnothing'$ one can carry out all steps one after the other, since programs for the trees $T_e$ are computed. So $P'\le_T\varnothing'$. $\blacksquare$
+  *Step 3.* Part (b) holds. Let $T_0=T$. Given $T_e$, let $U$ be as in the second step, and let $T_{e+1}=U$ if $U$ is infinite and $T_{e+1}=T_e$ otherwise. The $T_e$ are infinite and decreasing. For each length there is a sequence of this length that lies in all $T_e$, since there are only finitely many of one length. So the intersection of all $T_e$ is an infinite tree, and by [[comb.ramsey.konig]] it has a path $P$. By the second step $e\in P'$ if and only if in the step $e$ the tree $U$ was finite. With $\varnothing'$ one can carry out all steps one after the other, since programs for the trees $T_e$ are computed. So $P'\le_T\varnothing'$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -26,9 +26,15 @@ requires:
 - atom: logic.diagonal.inseparable
   capability: apply
   reason: Exclude decidable separating sets.
+- atom: logic.degrees.oracle
+  capability: apply
+  reason: Know that a computation uses only a finite part of the oracle.
 - atom: logic.degrees.jump
   capability: apply
   reason: Decide with the halting problem whether a tree is finite.
+- atom: comb.ramsey.konig
+  capability: apply
+  reason: Find a path in an infinite tree.
 parts:
 - id: idea
   title: The idea
@@ -46,3 +52,13 @@ steps:
   title: A path with a simple jump
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Degrees/Trees.lean
+  declaration: Arche.Lessons.Degrees.Trees.trees
+  scope: Parts (a) and (b), and the statement that every infinite tree has a path, which follows from the certified
+    general theorem of Kőnig (comb.ramsey.konig). Trees are sets of finite sequences of truth values, paths are
+    functions from ℕ to the truth values. In (a) the tree is the one of the prose, for programs without an oracle,
+    and the certified logic.diagonal.inseparable excludes a computable path. In (b) the program for the tree T_e
+    is the finite list of the i < e for which the tree U was infinite; this list and the answers of ∅' to "is U
+    finite?" are proved computable from ∅'. The step bound is the one of the bounded evaluation in Mathlib and TauCeti,
+    not a count of machine steps.

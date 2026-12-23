@@ -48,3 +48,13 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Degrees/Hierarchy.lean
+  declaration: Arche.Lessons.Degrees.Hierarchy.hierarchy
+  scope: 'All three parts for every n ≥ 0 and every B ⊆ ℕ. Σ_n is defined as in the atom, by a prefix of n alternating
+    quantifiers over ℕ in front of a relation R(x, y₁, …, y_n); R is a decidable relation between a number and a
+    finite sequence, which is used at the length n. Π_n means that the complement is Σ_n. The induction is the one
+    of the prose: a Π_n set of coded pairs is computable from ∅^(n) by the jump, then a search; conversely the condition
+    with a finite table σ. The rules for quantifiers that the prose uses in Step 2 (finite conjunctions by coding
+    one y for each i, unused variables, joining two quantifiers ∃) are proved in Shared2.lean. TauCeti''s folder
+    on the hierarchy is not used.'

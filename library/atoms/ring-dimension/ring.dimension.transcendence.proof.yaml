@@ -25,6 +25,9 @@ requires:
 - atom: ring.comm.normalisation
   capability: apply
   reason: Find the polynomial ring.
+- atom: ring.comm.dimension
+  capability: apply
+  reason: Know the dimension of a polynomial ring and of an integral extension.
 - atom: ring.dimension.going-down
   capability: apply
   reason: Compare heights in both rings.
@@ -47,3 +50,11 @@ steps:
   title: All heights
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Dimension/Transcendence.lean
+  declaration: Arche.Lessons.Dimension.Transcendence.dimension_transcendence
+  scope: There is a largest number d of algebraically independent elements, dim A = d, and ht P + dim A/P = dim
+    A for all prime ideals P. The proof uses our certificates of the normalisation lemma, of the dimension of polynomial
+    rings and integral extensions, and of going down, and follows the three steps of the prose, with an induction
+    on the height that divides by the first nonzero prime ideal of a longest chain. That transcendence bases have
+    the same number of elements is taken from Mathlib.

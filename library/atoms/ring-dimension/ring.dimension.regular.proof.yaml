@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $R$ is regular and $x\in\mathfrak m\setminus\mathfrak m^2$, then $R/(x)$ is regular of dimension $d-1$. The maximal ideal of $R/(x)$ has $d-1$ generators, so its dimension is at most $d-1$. If it is minimal over $e=\dim R/(x)$ elements, then $\mathfrak m$ is minimal over $e+1$ elements. So $e+1\ge d$.
+  *Step 1.* If $R$ is regular and $x\in\mathfrak m\setminus\mathfrak m^2$, then $R/(x)$ is regular of dimension $d-1$. The maximal ideal of $R/(x)$ has $d-1$ generators, so the dimension is at most $d-1$ by [[ring.dimension.height]] (a). By (b) there the maximal ideal of $R/(x)$ is minimal over $e=\dim R/(x)$ elements. Then $\mathfrak m$ is minimal over $e+1$ elements. So $e+1\ge d$.
 
   *Step 2.* If $d\ge1$, there is $x\in\mathfrak m\setminus\mathfrak m^2$ that lies in no minimal prime ideal of $R$. We have $\mathfrak m\ne\mathfrak m^2$, since otherwise $\mathfrak m=0$. Let $x_0\in\mathfrak m\setminus\mathfrak m^2$. Let $P_1,\ldots,P_j$ be the minimal prime ideals that contain $x_0$, and $P_{j+1},\ldots,P_k$ the others. The product $\mathfrak m^2P_{j+1}\cdots P_k$ is contained in none of $P_1,\ldots,P_j$. So by [[ring.comm.avoidance]] it contains some $z$ outside all of them. The element $x=x_0+z$ lies in no $P_i$ and not in $\mathfrak m^2$.
 
@@ -25,6 +25,9 @@ source:
 references: []
 proves: ring.dimension.regular
 requires:
+- atom: ring.dimension.height
+  capability: apply
+  reason: Compare the dimension with the number of equations for the maximal ideal.
 - atom: ring.comm.nakayama
   capability: apply
   reason: Conclude that an ideal is zero.
@@ -55,3 +58,11 @@ steps:
   after:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Dimension/Regular.lean
+  declaration: Arche.Lessons.Dimension.Regular.regular
+  scope: 'Both parts, for Noetherian rings with one maximal ideal, with regularity defined as in the atom (d = dim
+    R generators); the theorem isRegular_iff shows that this is Mathlib''s definition. In (b) i runs from 0 to d.
+    The four steps are those of the prose and use our height theorem, prime avoidance and Nakayama''s lemma. That
+    x outside the square of the maximal ideal belongs to a system of d generators is proved by exchange: it is a
+    combination of the generators in which one coefficient is a unit.'

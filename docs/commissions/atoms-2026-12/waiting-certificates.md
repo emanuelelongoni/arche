@@ -11,7 +11,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | T72c | HilbertSpaces | `ana.hilbert.integral-operators.proof`, `ana.hilbert.spectrum.proof`, `ana.hilbert.von-neumann.proof` |
 | T75d | Simplicial | `top.simplicial.false-homology.witness` |
 | T83c | Conformal | `ana.conformal.weierstrass.proof`, `ana.conformal.jensen.proof`, `ana.conformal.runge.proof` |
-| U20b | Degrees | `logic.degrees.hierarchy.proof`, `logic.degrees.friedberg-muchnik.proof`, `logic.degrees.trees.proof`, `logic.degrees.randomness.proof`, `x.logic.degrees.total.solution` |
 | U21b | Nonstandard | `ana.contract.peano.proof-by-infinitesimal-steps`, `logic.nonstandard.loeb.proof`, `x.logic.nonstandard.ramsey.solution` |
 | U23a | Processes | `prob.processes.increments.proof-by-memory`, `prob.processes.increments.proof-by-uniform-points`, `prob.processes.thinning.proof`, `prob.processes.false-inspection.witness`, `x.prob.processes.collector.solution`, `prob.processes.renewal.proof`, `prob.processes.critical-branching.proof` |
 | U23b | Processes | `prob.processes.markov.proof`, `prob.processes.queue.proof`, `prob.processes.girsanov.proof`, `x.prob.processes.ruin.solution`, `prob.processes.ito.proof`, `prob.processes.ito-formula.proof` |
@@ -34,11 +33,9 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | W10b | Cohomology | `top.cohomology.duality.proof`, `top.cohomology.alexander.proof`, `top.cohomology.circle.proof`, `x.top.cohomology.even.solution` |
 | W11a | Fibrations | `top.fibrations.bundles.proof`, `top.fibrations.sequence.proof`, `top.fibrations.coverings.proof`, `top.fibrations.hopf.proof`, `top.fibrations.linked.proof`, `top.fibrations.false-section.witness` |
 | W11b | Fibrations | `top.fibrations.low-spheres.proof`, `top.fibrations.pi-n.proof`, `top.fibrations.pi-three.proof`, `top.fibrations.rotation-groups.proof`, `x.top.fibrations.combing.solution`, `x.top.fibrations.complex.solution` |
-| W12a | Dimension | `ring.dimension.height.proof`, `ring.dimension.polynomials.proof`, `ring.dimension.going-down.proof`, `ring.dimension.transcendence.proof`, `ring.dimension.regular.proof` |
 | W12b | Dimension | `ring.dimension.hilbert.proof`, `ring.dimension.false-finite.witness`, `x.ring.dimension.cubic.solution`, `x.ring.dimension.plane-curve.solution` |
 | W14b | SimpleAlgebras | `ring.simple-algebras.crossed.proof`, `ring.simple-algebras.cyclic.proof`, `ring.simple-algebras.exponent.proof`, `x.ring.simple-algebras.dimension-four.solution`, `x.ring.simple-algebras.bilinear.solution` |
 | W18b | PadicAnalysis | `nt.padic-analysis.extension.proof`, `nt.padic-analysis.skolem.proof`, `nt.padic-analysis.von-staudt.proof`, `nt.padic-analysis.gamma.proof`, `nt.padic-analysis.not-complete.proof`, `x.nt.padic-analysis.factorials.solution`, `x.nt.padic-analysis.powers.solution` |
-| W20a | RealClosed | `logic.real.orders.proof`, `logic.real.odd-degree.proof`, `logic.real.adjoin-i.proof`, `logic.real.adjoin-i.proof-by-symmetric-functions`, `logic.real.closed.proof`, `logic.real.sturm.proof`, `logic.real.closure.proof` |
 | W20b | RealClosed | `logic.real.elimination.proof`, `logic.real.elimination.proof-by-closures`, `logic.real.transfer.proof`, `logic.real.seventeen.proof`, `logic.real.positivstellensatz.proof`, `logic.real.false-archimedean.witness` |
 | W20c | RealClosed | `logic.real.semialgebraic.proof`, `logic.real.growth.proof`, `logic.real.false-integers.witness`, `x.logic.real.positive-root.solution`, `x.logic.real.motzkin.solution`, `x.logic.real.orders-of-functions.solution` |
 | W21b | Games | `logic.games.analytic-size.proof`, `logic.games.measurable.proof`, `logic.games.banach-mazur.proof`, `logic.games.kuratowski-ulam.proof`, `logic.games.false-projection.witness`, `x.logic.games.uncountable.solution`, `x.logic.games.rationals.solution` |

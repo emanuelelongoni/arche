@@ -1,0 +1,17 @@
+id: prob.finite.coupons
+kind: statement
+cluster: prob-finite
+status: draft
+title: Collecting coupons
+gist: To collect n different pictures one needs on average n(1 + 1/2 + … + 1/n) packets.
+body: |-
+  Let $n\ge1$. Pictures of $n$ kinds are drawn one after another, each time uniformly and independently. Let $P_t$ be the probability that after $t$ draws at least one kind is still missing. Let $T$ be the number of draws until the collection is complete. Its expectation is $\sum_{t\ge0}P(T>t)=\sum_{t\ge0}P_t$, and
+  $$\sum_{t=0}^\infty P_t=n\Bigl(1+\frac12+\frac13+\cdots+\frac1n\Bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know uniform choices.

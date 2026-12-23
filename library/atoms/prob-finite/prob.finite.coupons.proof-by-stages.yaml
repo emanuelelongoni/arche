@@ -1,0 +1,43 @@
+id: prob.finite.coupons.proof-by-stages
+kind: proof
+cluster: prob-finite
+status: draft
+title: How long does each stage last?
+gist: With k kinds in the collection, the next new one takes n/(n − k) draws on average.
+body: |-
+  *The idea*
+
+  Divide the time into stages by the number of kinds that have been found. The more kinds are found, the longer one waits for a new one.
+
+  *The argument*
+
+  *Step 1.* Let $a_k(t)$ be the probability of having exactly $k$ kinds after $t$ draws; for $1\le k\le n$ we have $a_k(t+1)=\frac kna_k(t)+\frac{n-k+1}na_{k-1}(t)$. After the next draw there are $k$ kinds if there were $k$ before and an old kind was drawn, or $k-1$ before and a new kind.
+
+  *Step 2.* For $0\le k<n$ the sum $A_k$ of $a_k(t)$ over all $t\ge0$ is $\frac n{n-k}$. The sums are finite, because a given kind is missing after $t$ draws with probability $(1-\frac1n)^t$, so $P_t\le n(1-\frac1n)^t$. We have $A_0=1$. For $k\ge1$ we have $a_k(0)=0$, so adding the recursion over $t$ gives $A_k=\frac knA_k+\frac{n-k+1}nA_{k-1}$, that is, $(n-k)A_k=(n-k+1)A_{k-1}$. So $(n-k)A_k=n$ for all $k<n$. Finally
+  $$\sum_tP_t=A_0+\cdots+A_{n-1}=\frac nn+\frac n{n-1}+\cdots+\frac n1.$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.coupons
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $a_k(t)$ be the probability of having exactly $k$ kinds after $t$ draws; for $1\le k\le n$ we have
+    $a_k(t+1)=\frac kna_k(t)+\frac{n-k+1}na_{k-1}(t)$.
+  title: A recursion
+- id: s2
+  output: For $0\le k<n$ the sum $A_k$ of $a_k(t)$ over all $t\ge0$ is $\frac n{n-k}$.
+  title: Sum over time
+  after:
+  - s1
+hypotheses:
+- hypothesis: All kinds are equally likely at each draw.
+  used_in:
+  - s1

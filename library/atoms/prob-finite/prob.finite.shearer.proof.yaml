@@ -1,0 +1,45 @@
+id: prob.finite.shearer.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: Reveal the coordinates one by one
+gist: Each coordinate is less uncertain if more of the previous ones are known.
+body: |-
+  *The idea*
+
+  The entropy of $X$ is a sum of contributions of the coordinates, given the previous ones. In $X_S$ fewer previous coordinates are known, so the contributions are at least as large. Each coordinate is counted at least $k$ times. For the second part choose a random element of $A$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $h_i=H(X_i\mid X_1,\ldots,X_{i-1})\ge0$. By the definition of the conditional entropy $H(X)=h_1+\cdots+h_n$. For $S=\{i_1<\cdots<i_r\}$ we get in the same way
+  $$H(X_S)=\sum_jH(X_{i_j}\mid X_{i_1},\ldots,X_{i_{j-1}})\ge\sum_{i\in S}h_i,$$
+  by part (c) of [[prob.finite.entropy]]. Add this over $S_1,\ldots,S_m$. Every $h_i$ occurs at least $k$ times.
+
+  *Step 2.* Part (b) holds. If $A$ is empty, this is clear. Otherwise choose $X\in A$ uniformly. Then $H(X)=\log_2|A|$. Let $S_i$ be the set of all indices except $i$. Every index lies in $n-1$ of these sets. The variable $X_{S_i}$ has values in $A_i$, so $H(X_{S_i})\le\log_2|A_i|$ by [[prob.finite.entropy]]. By (a) $(n-1)\log_2|A|\le\sum_i\log_2|A_i|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.shearer
+requires:
+- atom: prob.finite.entropy
+  capability: apply
+  reason: Split the entropy into conditional parts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Shearer's inequality
+- id: s2
+  output: Part (b) holds.
+  title: Projections
+  after:
+  - s1
+hypotheses:
+- hypothesis: Every index lies in at least $k$ of the sets.
+  used_in:
+  - s1

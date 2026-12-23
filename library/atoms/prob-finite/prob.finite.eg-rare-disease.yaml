@@ -1,0 +1,22 @@
+id: prob.finite.eg-rare-disease
+kind: example
+cluster: prob-finite
+status: draft
+title: A good test for a rare disease
+gist: Most people with a positive result can be healthy, although the test is rarely wrong.
+body: |-
+  A disease affects one person in a thousand. A test recognises it in $99\%$ of the cases, and it gives a false alarm for $2\%$ of the healthy people. Somebody is tested positive.
+
+  Let $B$ be the event of being ill and $A$ the event of a positive test. By [[prob.finite.bayes]]
+  $$P(B\mid A)=\frac{0.99\cdot0.001}{0.99\cdot0.001+0.02\cdot0.999}=\frac{0.00099}{0.02097}\approx0.047.$$
+  So the person is ill with a probability of less than $5\%$.
+
+  Numbers make this plausible. Among $100\,000$ people there are $100$ ill ones, of whom $99$ are tested positive. Among the $99\,900$ healthy ones there are $1998$ false alarms. The test was useful all the same: the probability of being ill rose from $0.1\%$ to almost $5\%$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.bayes
+  capability: read
+  reason: Know how to reverse a conditional probability.

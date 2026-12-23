@@ -1,0 +1,23 @@
+id: x.prob.finite.airplane
+kind: problem
+cluster: prob-finite
+status: draft
+title: The last seat in the airplane
+gist: One confused passenger starts a chain of wrong seats.
+body: An airplane has $n\ge2$ seats, and $n$ passengers have tickets for them. The first passenger has lost the
+  ticket and takes a seat uniformly at random. Each later passenger takes the own seat if it is free, and otherwise
+  a free seat uniformly at random. With which probability does the last passenger get the own seat?
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know uniform choices.
+exercises:
+- atom: prob.finite.space
+  capability: reconstruct
+cue: unnamed
+difficulty:
+- idea

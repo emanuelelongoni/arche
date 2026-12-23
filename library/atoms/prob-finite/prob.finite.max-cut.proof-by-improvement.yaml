@@ -1,0 +1,35 @@
+id: prob.finite.max-cut.proof-by-improvement
+kind: proof
+cluster: prob-finite
+status: draft
+title: Move whoever can be moved with profit
+gist: As long as some vertex has more neighbours on its own side, move it to the other side.
+body: |-
+  *The idea*
+
+  Begin with any division. If a vertex has more neighbours in its own set than in the other one, move it.
+
+  *The argument*
+
+  *Step 1.* The process ends. Moving such a vertex increases the number of separated edges by at least $1$, and this number is at most $m$.
+
+  *Step 2.* At the end at least $\frac m2$ edges are separated. For every vertex $v$ at least half of its $d(v)$ edges are separated. Add this over all vertices. Each edge is counted twice on both sides, so the number of separated edges is at least $\frac12m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.max-cut
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The process ends.
+  title: The process ends
+- id: s2
+  output: At the end at least $\frac m2$ edges are separated.
+  title: The final division
+  after:
+  - s1

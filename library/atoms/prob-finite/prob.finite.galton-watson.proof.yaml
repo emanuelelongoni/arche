@@ -1,0 +1,51 @@
+id: prob.finite.galton-watson.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: Repeat the generating function
+gist: The family dies out if the families of all children do, and this is a fixed point equation.
+body: |-
+  *The idea*
+
+  Every child begins a family of the same kind. The whole family is gone after $t+1$ generations if all families of the children are gone after $t$. The rest is the study of one convex curve and the diagonal.
+
+  *The argument*
+
+  *Step 1.* We have $q_{t+1}=f(q_t)$. If the founder has $k$ children, nobody is in generation $t+1$ exactly if each child's family has nobody in its generation $t$. By independence this has the probability $q_t^k$. Take the sum over $k$ with the weights $p_k$.
+
+  *Step 2.* Part (a) holds. On $[0,1]$ the function $f$ is increasing with $f(1)=1$. Since $q_0=0\le q_1$, it follows step by step that $q_t\le q_{t+1}\le1$. The limit $q$ satisfies $f(q)=q$, because $f$ is continuous. If $s\in[0,1]$ is any solution of $f(s)=s$, then $q_0\le s$, and $q_t\le s$ implies $q_{t+1}=f(q_t)\le f(s)=s$. So $q\le s$.
+
+  *Step 3.* Part (b) holds. For $0\le s<1$
+  $$\frac{1-f(s)}{1-s}=\sum_{k\ge1}p_k(1+s+\cdots+s^{k-1})=:g(s).$$
+  The function $g$ does not decrease, and $g(1)=\mu$ if we use the formula for $s=1$. A number $s<1$ satisfies $f(s)=s$ exactly if $g(s)=1$. If $\mu>1$, then $g(s)>1$ for $s$ close to $1$, and $g(0)=1-p_0\le1$. So $g(s)=1$ for some $s<1$, and $q<1$. Now let $\mu\le1$. If $p_k>0$ for some $k\ge2$, then $g$ increases strictly, so $g(s)<\mu\le1$ for $s<1$. Otherwise $g(s)=p_1<1$. In both cases there is no solution $s<1$, and $q=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.galton-watson
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $q_{t+1}=f(q_t)$.
+  title: The recursion
+- id: s2
+  output: Part (a) holds.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The mean decides
+  after:
+  - s2
+hypotheses:
+- hypothesis: The numbers of children are independent.
+  used_in:
+  - s1
+- hypothesis: $p_1\ne1$.
+  used_in:
+  - s3

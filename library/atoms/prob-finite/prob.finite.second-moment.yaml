@@ -1,0 +1,18 @@
+id: prob.finite.second-moment
+kind: statement
+cluster: prob-finite
+status: draft
+title: The second moment method
+gist: If a count has a large mean and a small variance, it is rarely zero.
+body: |-
+  Let $X$ be a random variable with values in $\{0,1,2,\ldots\}$ on a finite probability space, with $E(X)>0$. Then
+  $$P(X=0)\le\frac{\operatorname{Var}(X)}{E(X)^2},\qquad P(X\ge1)\ge\frac{E(X)^2}{E(X^2)}.$$
+  On the other side, $P(X\ge1)\le E(X)$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: read
+  reason: Know how the variance bounds deviations.

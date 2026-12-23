@@ -1,0 +1,21 @@
+id: prob.finite.coupons.comparison
+kind: comparison
+cluster: prob-finite
+status: draft
+title: Stages or missing kinds
+gist: One proof explains the harmonic sum, and the other gives the whole distribution.
+body: |-
+  The proof by stages [[prob.finite.coupons.proof-by-stages]] shows where each term comes from. The last missing picture alone takes $n$ draws on average.
+
+  The proof by inclusion and exclusion [[prob.finite.coupons.proof-by-inclusion-exclusion]] gives the exact probability of being complete after $t$ draws. The harmonic sum then appears through an identity for binomial coefficients, which is itself worth knowing.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+compares:
+- prob.finite.coupons.proof-by-stages
+- prob.finite.coupons.proof-by-inclusion-exclusion
+requires:
+- atom: prob.finite.coupons
+  capability: read
+  reason: Know the average number of draws.

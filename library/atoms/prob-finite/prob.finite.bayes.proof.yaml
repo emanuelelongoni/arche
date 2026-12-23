@@ -1,0 +1,32 @@
+id: prob.finite.bayes.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: The same intersection read twice
+gist: An intersection can be computed from either of its two events.
+body: |-
+  *The idea*
+
+  The probability of $A\cap B_i$ is $P(A\mid B_i)P(B_i)$ and also $P(B_i\mid A)P(A)$.
+
+  *The argument*
+
+  *Step 1.* Both formulas hold. The event $A$ is the disjoint union of the $A\cap B_j$, and $P(A\cap B_j)=P(A\mid B_j)P(B_j)$. This gives the first formula. For the second one divide $P(A\cap B_i)$ by $P(A)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.bayes
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Both formulas hold.
+  title: Both formulas
+hypotheses:
+- hypothesis: The $B_j$ are disjoint and cover everything.
+  used_in:
+  - s1

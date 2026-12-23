@@ -1,0 +1,54 @@
+id: prob.finite.entropy.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: The logarithm is concave
+gist: Comparing two lists of probabilities always gives an inequality in the same direction.
+body: |-
+  *The idea*
+
+  All inequalities follow from one: if one measures uncertainty with wrong probabilities, the result is too large.
+
+  *The argument*
+
+  *Step 1.* Let $p_i>0$ with $\sum p_i=1$ and $q_i\ge0$ with $\sum q_i\le1$; then $\sum p_i\log_2\frac{q_i}{p_i}\le0$, where a term with $q_i=0$ counts as $-\infty$; equality holds only if $q_i=p_i$ for all $i$. By [[ana.ineq.jensen]] for the concave function $\log_2$ the sum is at most $\log_2\sum q_i\le0$. In the case of equality all quotients $\frac{q_i}{p_i}$ are equal, and their common value is $\sum q_i=1$.
+
+  *Step 2.* Part (a) holds. All terms of $H(X)$ are at least $0$. For the upper bound let $p_i$ be the probabilities of the values and $q_i=\frac1n$. The first step says $H(X)-\log_2n\le0$, with equality only for $p_i=\frac1n$.
+
+  *Step 3.* Part (b) holds. We have $P(X=x,Y=y)\le P(Y=y)$. So $H(X,Y)$, a sum over pairs of $P(x,y)\log_2\frac1{P(x,y)}$, is at least the sum of $P(x,y)\log_2\frac1{P(y)}$, which is $H(Y)$. For the other inequality compare the probabilities $P(x,y)$ of the pairs with $q_{x,y}=P(x)P(y)$ in the first step. This gives $H(X,Y)-H(X)-H(Y)\le0$, with equality only if $P(x,y)=P(x)P(y)$ for all pairs. In this case the variables are independent.
+
+  *Step 4.* Part (c) holds. For each $y$ with $P(Y=y)>0$ use the conditional probabilities given $Y=y$. Let $H_y$ denote entropies with these weights. Then $H(X\mid Y)=\sum_yP(y)H_y(X)$, since $\log_2\frac1{P(x,y)}=\log_2\frac1{P(y)}+\log_2\frac{P(y)}{P(x,y)}$. In the same way $H(X\mid Y,Z)=\sum_yP(y)H_y(X\mid Z)$. By the third step $H_y(X\mid Z)\le H_y(X)$ for every $y$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.entropy
+requires:
+- atom: ana.ineq.jensen
+  capability: apply
+  reason: Compare a mean of logarithms with the logarithm of a mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $p_i>0$ with $\sum p_i=1$ and $q_i\ge0$ with $\sum q_i\le1$; then $\sum p_i\log_2\frac{q_i}{p_i}\le0$,
+    where a term with $q_i=0$ counts as $-\infty$; equality holds only if $q_i=p_i$ for all $i$.
+  title: The basic inequality
+- id: s2
+  output: Part (a) holds.
+  title: The number of values
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Two variables
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Three variables
+  after:
+  - s3

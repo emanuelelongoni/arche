@@ -1,0 +1,40 @@
+id: x.prob.finite.three-doors.solution
+kind: solution
+cluster: prob-finite
+status: draft
+title: What the host knew
+gist: The opened door carries information only because the host avoids the prize.
+body: |-
+  *The answer*
+
+  (a) $\frac23$, so changing the choice doubles the chance. (b) $\frac12$.
+
+  *The argument*
+
+  Let $B_i$ be the event that the prize is behind door $i$, and $A$ the event that the host opens door $3$ and it is empty.
+
+  *Step 1.* In (a) the probability is $\frac23$. We have $P(A\mid B_1)=\frac12$, $P(A\mid B_2)=1$ and $P(A\mid B_3)=0$. By [[prob.finite.bayes]]
+  $$P(B_2\mid A)=\frac{1\cdot\frac13}{\frac12\cdot\frac13+1\cdot\frac13+0}=\frac23.$$
+
+  *Step 2.* In (b) the probability is $\frac12$. Now $P(A\mid B_1)=\frac12$, $P(A\mid B_2)=\frac12$ and $P(A\mid B_3)=0$. So the first two doors are equally likely. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.prob.finite.three-doors
+requires:
+- atom: prob.finite.bayes
+  capability: apply
+  reason: Weigh the three possible places.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In (a) the probability is $\frac23$.
+  title: The host who knows
+- id: s2
+  output: In (b) the probability is $\frac12$.
+  title: The host who guesses

@@ -1,0 +1,37 @@
+id: prob.finite.no-return.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: Reflect and telescope
+gist: Paths that stay positive are counted by differences, and almost everything cancels.
+body: |-
+  *The idea*
+
+  Count the paths that stay positive by their end points. By reflection each number is a difference of two numbers of free paths. The differences telescope.
+
+  *The argument*
+
+  Let $n\ge1$, and let $N_m(x)$ be the number of paths with $m$ steps from $0$ to $x$. The first probability is $N_{2n}(0)/4^n$, and $N_{2n}(0)=\binom{2n}n$.
+
+  *Step 1.* For $b>0$ the number of paths with $2n-1$ steps from $1$ to $b$ that do not meet $0$ is $N_{2n-1}(b-1)-N_{2n-1}(b+1)$. All paths from $1$ to $b$ are $N_{2n-1}(b-1)$ in number. Take a path that meets $0$, and reflect the part before the first visit to $0$. This gives a bijection to all paths from $-1$ to $b$, and there are $N_{2n-1}(b+1)$ of these.
+
+  *Step 2.* The number of paths with $2n$ steps that do not return to $0$ is $\binom{2n}n$. By symmetry it is twice the number of those that stay positive. These begin with a step to $1$. By the first step their number is the sum of $N_{2n-1}(b-1)-N_{2n-1}(b+1)$ over $b=2,4,\ldots,2n$. The sum telescopes to $N_{2n-1}(1)=\binom{2n-1}n$. And $2\binom{2n-1}n=\binom{2n}n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.no-return
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $b>0$ the number of paths with $2n-1$ steps from $1$ to $b$ that do not meet $0$ is $N_{2n-1}(b-1)-N_{2n-1}(b+1)$.
+  title: Paths that avoid zero
+- id: s2
+  output: The number of paths with $2n$ steps that do not return to $0$ is $\binom{2n}n$.
+  title: The number of all such paths
+  after:
+  - s1

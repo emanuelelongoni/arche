@@ -1,0 +1,46 @@
+id: prob.finite.ruin.proof-by-linear-equations
+kind: proof
+cluster: prob-finite
+status: draft
+title: Look one round ahead
+gist: The first round leads to the same problem with one coin more or less, which gives a linear equation.
+body: |-
+  *The idea*
+
+  Regard $h$ and $m$ as functions of the initial number of coins. The first round connects neighbouring values.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. In any $N$ rounds in a row the game ends with probability at least $p^N$, because $N$ wins in a row end it. So the probability that the game lasts longer than $kN$ rounds is at most $(1-p^N)^k$. These numbers tend to $0$ and have a finite sum.
+
+  *Step 2.* For $0<x<N$ we have $h(x)=p\,h(x+1)+q\,h(x-1)$ and $m(x)=1+p\,m(x+1)+q\,m(x-1)$, and $h(0)=0$, $h(N)=1$, $m(0)=m(N)=0$. Distinguish the two results of the first round. After it, the game goes on as a new game with $x+1$ or $x-1$ coins.
+
+  *Step 3.* Parts (b) and (c) hold. The equation for $h$ says $h(x+1)-h(x)=r(h(x)-h(x-1))$. So $h(x)=h(1)(1+r+\cdots+r^{x-1})$, and $h(N)=1$ determines $h(1)$. This gives $\frac xN$ for $r=1$ and $\frac{1-r^x}{1-r^N}$ otherwise. The same argument shows that a solution of the equation for $h$ with the values $0$ at $0$ and $N$ is $0$ everywhere. So the equations for $m$ have at most one solution. The given functions solve them: for $p=\frac12$ we have $\frac12(x+1)(N-x-1)+\frac12(x-1)(N-x+1)=x(N-x)-1$. For $p\ne\frac12$ the function $\frac{Nh(x)-x}{p-q}$ satisfies the equation, because $h$ satisfies its own and $p(x+1)+q(x-1)=x+p-q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.ruin
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The game ends
+- id: s2
+  output: For $0<x<N$ we have $h(x)=p\,h(x+1)+q\,h(x-1)$ and $m(x)=1+p\,m(x+1)+q\,m(x-1)$, and $h(0)=0$, $h(N)=1$,
+    $m(0)=m(N)=0$.
+  title: Equations
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: Their solutions
+  after:
+  - s2
+hypotheses:
+- hypothesis: The rounds are independent.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,22 @@
+id: prob.finite.martingale
+kind: definition
+cluster: prob-finite
+status: draft
+title: Fair games and stopping rules
+gist: In a fair game the expected next fortune, given the past, is the present fortune.
+body: |-
+  Let $X_1,\ldots,X_n$ be random variables on a finite probability space. A *martingale* with respect to them is a sequence of random variables $M_0,\ldots,M_n$ with real values such that $M_t$ is a function of $X_1,\ldots,X_t$ and
+  $$\sum_{\omega\in A}M_{t+1}(\omega)P(\omega)=\sum_{\omega\in A}M_t(\omega)P(\omega)$$
+  for every $0\le t<n$ and every event $A$ of the form $X_1=x_1,\ldots,X_t=x_t$. In words, given the first $t$ observations, the expectation of $M_{t+1}$ is $M_t$. In particular $M_0$ is a constant.
+
+  A *stopping time* is a random variable $\tau$ with values in $\{0,1,\ldots,n\}$ such that the event $\tau\le t$ is determined by $X_1,\ldots,X_t$, for every $t$. So the decision to stop uses only the past.
+
+  If $X_1,\ldots,X_n$ are independent with expectation $0$, then $M_t=X_1+\cdots+X_t$ is a martingale.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know random variables and conditional probability.

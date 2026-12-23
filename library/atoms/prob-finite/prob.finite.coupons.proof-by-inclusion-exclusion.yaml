@@ -1,0 +1,45 @@
+id: prob.finite.coupons.proof-by-inclusion-exclusion
+kind: proof
+cluster: prob-finite
+status: draft
+title: Which kinds are missing?
+gist: Inclusion and exclusion over the missing kinds gives geometric series.
+body: |-
+  *The idea*
+
+  The probability that $j$ given kinds are missing is simple. Combine these, and sum over the time. An alternating sum remains, which turns out to be a harmonic sum.
+
+  *The argument*
+
+  *Step 1.* We have $\displaystyle P_t=\sum_{j=1}^n(-1)^{j+1}\binom nj\Bigl(1-\frac jn\Bigr)^t$. A given set of $j$ kinds is missing after $t$ draws with the probability $(1-\frac jn)^t$. Use [[comb.count.inclusion-exclusion]].
+
+  *Step 2.* The sum over $t$ is $n(1+\frac12+\cdots+\frac1n)$. Each geometric series has the sum $\frac nj$, so
+  $$\sum_tP_t=n\sum_{j=1}^n\frac{(-1)^{j+1}}j\binom nj.$$
+  Here $\sum_{j\ge1}(-1)^{j+1}\binom njx^{j-1}=\frac{1-(1-x)^n}x$. Integrate from $0$ to $1$ and substitute $y=1-x$. The integrand becomes $\frac{1-y^n}{1-y}=1+y+\cdots+y^{n-1}$, with the integral $1+\frac12+\cdots+\frac1n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.coupons
+requires:
+- atom: comb.count.inclusion-exclusion
+  capability: apply
+  reason: Compute the probability that some kind is missing.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\displaystyle P_t=\sum_{j=1}^n(-1)^{j+1}\binom nj\Bigl(1-\frac jn\Bigr)^t$.
+  title: The probability of an incomplete collection
+- id: s2
+  output: The sum over $t$ is $n(1+\frac12+\cdots+\frac1n)$.
+  title: Sum over time
+  after:
+  - s1
+hypotheses:
+- hypothesis: The draws are independent and uniform.
+  used_in:
+  - s1

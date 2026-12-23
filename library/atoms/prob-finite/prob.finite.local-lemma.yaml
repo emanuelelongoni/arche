@@ -1,0 +1,18 @@
+id: prob.finite.local-lemma
+kind: statement
+cluster: prob-finite
+status: draft
+title: The local lemma of Lovász
+gist: Many bad events can all be avoided if each is unlikely and depends on only a few others.
+body: |-
+  Let $A_1,\ldots,A_n$ be events in a finite probability space, and let $p\in[0,1]$ and $d\ge0$ with $P(A_i)\le p$ for all $i$. Suppose that for each $i$ there is a set $D_i$ of at most $d$ indices different from $i$ such that $A_i$ is independent of every event formed from the $A_j$ with $j\notin D_i\cup\{i\}$. If
+  $$e\,p\,(d+1)\le1,$$
+  then with positive probability none of the events $A_1,\ldots,A_n$ happens.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know independence and conditional probability.

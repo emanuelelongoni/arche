@@ -1,0 +1,49 @@
+id: prob.finite.azuma.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: One round after another
+gist: Given the past, each step has mean zero and is bounded, so the exponential moment grows by a known factor.
+body: |-
+  *The idea*
+
+  The proof for independent variables multiplies expectations. Here one does the same step by step, each time under the condition of the past.
+
+  *The argument*
+
+  *Step 1.* For $s\in\mathbb R$ and $1\le t\le n$ we have $E(e^{s(M_t-M_0)})\le e^{s^2c_t^2/2}E(e^{s(M_{t-1}-M_0)})$. Consider an event $A$ of the form $X_1=x_1,\ldots,X_{t-1}=x_{t-1}$ with $P(A)>0$. On $A$ the variable $M_{t-1}-M_0$ is constant. With the conditional weights $\frac{P(\omega)}{P(A)}$ on $A$, the variable $D=M_t-M_{t-1}$ has the expectation $0$ and values in $[-c_t,c_t]$. By part (a) of [[prob.finite.hoeffding]] the expectation of $e^{sD}$ on $A$ is at most $e^{s^2(2c_t)^2/8}$. Multiply by $P(A)$ and the constant, and add over all $A$.
+
+  *Step 2.* The inequality holds. Using the first step $n$ times we get $E(e^{s(M_n-M_0)})\le e^{s^2c/2}$. By part (a) of [[prob.finite.markov-chebyshev]] $P(M_n-M_0\ge r)\le e^{-sr+s^2c/2}$ for $s>0$. Take $s=\frac rc$ if $r>0$. For $r=0$ the claim is clear. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.azuma
+requires:
+- atom: prob.finite.hoeffding
+  capability: apply
+  reason: Bound the exponential of a bounded variable with mean zero.
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Bound the probability of a large value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $s\in\mathbb R$ and $1\le t\le n$ we have $E(e^{s(M_t-M_0)})\le e^{s^2c_t^2/2}E(e^{s(M_{t-1}-M_0)})$.
+  title: One step
+- id: s2
+  output: The inequality holds.
+  title: The bound
+  after:
+  - s1
+hypotheses:
+- hypothesis: The steps are bounded by $c_t$.
+  used_in:
+  - s1
+- hypothesis: $M$ is a martingale.
+  used_in:
+  - s1

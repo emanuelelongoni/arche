@@ -1,0 +1,20 @@
+id: prob.finite.fixed-points
+kind: statement
+cluster: prob-finite
+status: draft
+title: Fixed points of a random permutation
+gist: However many letters are put into envelopes at random, on average exactly one is right.
+body: Let $n\ge1$, and let a permutation of $\{1,\ldots,n\}$ be chosen uniformly at random. The number of its fixed
+  points has the expectation $1$. For $n\ge2$ its variance is $1$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.expectation
+  capability: read
+  reason: Know that expectations can be added.
+relations:
+- relation: illuminates
+  target: grp.actions.eg-symmetric-group-moments
+  reason: There the same numbers count orbits of a group action.

@@ -1,0 +1,50 @@
+id: prob.finite.second-moment.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: Chebyshev and Cauchy–Schwarz
+gist: Being zero means being far from the mean, and the mean lives only where the variable is positive.
+body: |-
+  *The idea*
+
+  If $X=0$, then $X$ differs from its mean by $E(X)$.
+
+  *The argument*
+
+  *Step 1.* The first inequality holds. The event $X=0$ is contained in the event $|X-E(X)|\ge E(X)$. Use part (b) of [[prob.finite.markov-chebyshev]].
+
+  *Step 2.* The second inequality holds. Let $Y=1$ if $X\ge1$ and $Y=0$ otherwise. Then $X=XY$ and $Y^2=Y$. By [[ana.ineq.cauchy-schwarz]] for the numbers $X(\omega)\sqrt{P(\omega)}$ and $Y(\omega)\sqrt{P(\omega)}$ we get $E(X)^2\le E(X^2)E(Y)$, and $E(Y)=P(X\ge1)$.
+
+  *Step 3.* The upper bound holds. This is part (a) of [[prob.finite.markov-chebyshev]] with $a=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.second-moment
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Bound the probability of a deviation.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Separate the variable from the event.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first inequality holds.
+  title: The first bound
+- id: s2
+  output: The second inequality holds.
+  title: The second bound
+- id: s3
+  output: The upper bound holds.
+  title: The upper bound
+hypotheses:
+- hypothesis: $E(X)>0$.
+  used_in:
+  - s1
+  - s2

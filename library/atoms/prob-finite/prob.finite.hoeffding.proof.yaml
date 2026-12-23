@@ -1,0 +1,60 @@
+id: prob.finite.hoeffding.proof
+kind: proof
+cluster: prob-finite
+status: draft
+title: Markov's inequality for an exponential
+gist: Exponentials turn the sum into a product, and the best exponent is chosen at the end.
+body: |-
+  *The idea*
+
+  Markov's inequality for $S$ itself is weak. Apply it to $e^{sS}$, which punishes large values much more. The expectation of $e^{sS}$ is a product. Then choose $s$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\varphi(s)=\log E(e^{sX})$. Then $\varphi(0)=0$ and $\varphi'(s)=\frac{E(Xe^{sX})}{E(e^{sX})}$, so $\varphi'(0)=E(X)=0$. The second derivative is
+  $$\varphi''(s)=\frac{E(X^2e^{sX})}{E(e^{sX})}-\Bigl(\frac{E(Xe^{sX})}{E(e^{sX})}\Bigr)^2.$$
+  This is the variance of $X$ if the weights $P(\omega)$ are replaced by $\frac{P(\omega)e^{sX(\omega)}}{E(e^{sX})}$. The variance of a variable with values in $[a,b]$ is at most its mean square distance from $\frac{a+b}2$, so at most $\frac{(b-a)^2}4$. By Taylor's formula $\varphi(s)\le\frac{s^2}2\cdot\frac{(b-a)^2}4$.
+
+  *Step 2.* Part (b) holds. Let $Z_i=X_i-E(X_i)$. Its values lie in an interval of length $b_i-a_i$. Let $s>0$. By [[prob.finite.markov-chebyshev]] for $e^{s(S-E(S))}$, and because the variables $e^{sZ_i}$ are independent,
+  $$P(S-E(S)\ge t)\le e^{-st}\prod_iE(e^{sZ_i})\le e^{-st+s^2c/8}.$$
+  For $t>0$ choose $s=\frac{4t}c$. The exponent becomes $-\frac{2t^2}c$. For $t=0$ the claim is clear.
+
+  *Step 3.* Part (c) holds. Here $E(X_i)=0$ and $b_i-a_i=2$, so $c=4n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: prob.finite.hoeffding
+requires:
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Multiply expectations of independent variables.
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Bound the probability of a large value.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: One bounded variable
+- id: s2
+  output: Part (b) holds.
+  title: The sum
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Signs
+  after:
+  - s2
+hypotheses:
+- hypothesis: $E(X)=0$.
+  used_in:
+  - s1
+- hypothesis: The $X_i$ are independent.
+  used_in:
+  - s2

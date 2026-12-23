@@ -1,0 +1,24 @@
+id: prob.finite.markov-chebyshev
+kind: statement
+cluster: prob-finite
+status: draft
+title: The inequalities of Markov and Chebyshev
+gist: A variable is rarely much larger than its mean, and rarely farther from it than a few standard deviations.
+body: |-
+  Let $X$ be a random variable with real values on a finite probability space.
+
+  (a) If $X\ge0$ and $a>0$, then $P(X\ge a)\le\dfrac{E(X)}a$.
+
+  (b) For $a>0$ we have $P(|X-E(X)|\ge a)\le\dfrac{\operatorname{Var}(X)}{a^2}$.
+
+  (c) If $X_1,\ldots,X_n$ are independent with the same expectation $\mu$ and variances at most $\sigma^2$, then for every $\varepsilon>0$
+  $$P\Bigl(\Bigl|\frac{X_1+\cdots+X_n}n-\mu\Bigr|\ge\varepsilon\Bigr)\le\frac{\sigma^2}{n\varepsilon^2}.$$
+  So for large $n$ the mean of the observations is close to $\mu$ with high probability. This is the *weak law of large numbers*.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Know expectation and variance.

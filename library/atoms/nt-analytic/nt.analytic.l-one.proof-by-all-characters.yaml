@@ -45,3 +45,13 @@ steps:
   title: A zero is impossible
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/AnalyticPrimes/LOneAll.lean
+  declaration: Arche.Lessons.AnalyticPrimes.LOneAll.lOne
+  scope: For every nonprincipal character modulo q the ordered partial sums of χ(n)/n converge to a nonzero limit;
+    the example 1 - 1/3 + 1/5 - ... follows with the character modulo 4. As in the prose the values of the characters
+    at p are the f-th roots of unity, each m/f times, which gives the local factor (1 - X^f)^(-m/f), nonnegative
+    coefficients and the lower bound at m-th powers (LocalFactors.lean); a zero would cancel the only pole, and
+    Landau's lemma would give convergence at 1/m, where the series diverges. The local factors are compared as formal
+    power series, and the global coefficients are put together by multiplicativity of the iterated Dirichlet convolution
+    instead of an infinite product over p.

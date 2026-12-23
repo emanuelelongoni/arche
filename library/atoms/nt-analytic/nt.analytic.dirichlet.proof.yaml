@@ -14,7 +14,7 @@ body: |-
 
   For $1<s\le2$ let $P(s,\chi)=\sum_p\frac{\chi(p)}{p^s}$.
 
-  *Step 1.* We have $P(s,\chi_0)=\ln\frac1{s-1}+O(1)$, and $P(s,\chi)=O(1)$ for $\chi\ne\chi_0$. Let $\ell(s,\chi)=\sum_p\sum_{k\ge1}\frac{\chi(p)^k}{kp^{ks}}$. By [[nt.analytic.characters]] (a) $e^{\ell(s,\chi)}=L(s,\chi)$. The members with $k\ge2$ have a sum of at most $\sum_p\frac1{p(p-1)}\le1$ in absolute value. So $|\ell(s,\chi)-P(s,\chi)|\le1$. For $\chi_0$ the number $\ell(s,\chi_0)$ is real, so it is $\ln L(s,\chi_0)$, and $(s-1)L(s,\chi_0)$ has a positive limit for $s\to1$. For $\chi\ne\chi_0$ the function $L(s,\chi)$ is continuous on the interval $[1,2]$ and has no zeros there by [[nt.analytic.l-one]] and (a). So $L=e^h$ with a continuous $h$ on $[1,2]$. On $(1,2]$ the function $\ell-h$ is continuous with values in $2\pi i\mathbb Z$, so it is constant. So $\ell(s,\chi)$ is bounded.
+  *Step 1.* We have $P(s,\chi_0)=\ln\frac1{s-1}+O(1)$, and $P(s,\chi)=O(1)$ for $\chi\ne\chi_0$. Let $\ell(s,\chi)=\sum_p\sum_{k\ge1}\frac{\chi(p)^k}{kp^{ks}}$. By [[nt.analytic.characters]] (a) $e^{\ell(s,\chi)}=L(s,\chi)$. The members with $k\ge2$ have a sum of at most $\sum_p\frac1{p(p-1)}\le1$ in absolute value. So $|\ell(s,\chi)-P(s,\chi)|\le1$. For $\chi_0$ the number $\ell(s,\chi_0)$ is real, so it is $\ln L(s,\chi_0)$. The function $(s-1)L(s,\chi_0)$ is continuous and positive on $(1,2]$ and has a positive limit for $s\to1$, so its logarithm is bounded on $(1,2]$. For $\chi\ne\chi_0$ the function $L(s,\chi)$ is continuous on the interval $[1,2]$ and has no zeros there by [[nt.analytic.l-one]] and (a). So $L=e^h$ with a continuous $h$ on $[1,2]$. The series for $\ell(s,\chi)$ converges uniformly for $s\ge b$, for each $b>1$, so $\ell$ is continuous on $(1,2]$. There the function $\ell-h$ is continuous with values in $2\pi i\mathbb Z$, so it is constant. So $\ell(s,\chi)$ is bounded.
 
   *Step 2.* The theorem holds. We have $\sum_{p\equiv a}\frac1{p^s}=\frac1m\sum_\chi\overline{\chi(a)}P(s,\chi)$. By the first step this is $\frac1m\ln\frac1{s-1}+O(1)$. If there were only finitely many such primes, the left side would be bounded for $s\to1$. $\blacksquare$
 source:
@@ -46,3 +46,12 @@ steps:
   title: One residue
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/AnalyticPrimes/Dirichlet.lean
+  declaration: Arche.Lessons.AnalyticPrimes.Dirichlet.dirichlet
+  scope: 'For q ≥ 1 and an integer a coprime to q: the sum of p^(-s) over the primes p ≡ a mod q converges for s
+    > 1, differs from ln(1/(s-1))/φ(q) by at most a constant for all 1 < s ≤ 2, and there are infinitely many such
+    primes. As in the prose: the exponential of the logarithmic prime sum is L(s,χ), higher prime powers contribute
+    at most 1, for a nonprincipal character the sum differs from a continuous logarithm on [1,2] by a constant multiple
+    of 2πi, for the principal one it is real and the pole gives the main term, and orthogonality picks out the residue.
+    L(1,χ) ≠ 0 is taken from the certificate of nt.analytic.l-one.proof-by-all-characters.'

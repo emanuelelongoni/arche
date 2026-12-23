@@ -1,4 +1,5 @@
 import Mathlib
+import Arche.Lessons.AnalyticPrimes.Dirichlet
 
 namespace Arche.Lessons.AnalyticPrimes.LonelyPrimes
 
@@ -52,5 +53,16 @@ theorem progression (k : ℕ) (hk : 1 ≤ k) :
     rw [Nat.sub_self] at D
     exact composite (prime (j,false)) (Nat.modEq_zero_iff_dvd.mp D)
       (by have := U false; omega)
+
+/-- x.nt.analytic.lonely-primes.solution. The preceding progression contains infinitely many
+primes, and all large ones are lonely. For j ≥ p the difference p - j is zero here, not prime. -/
+theorem lonely (k : ℕ) (hk : 1 ≤ k) :
+    {p : ℕ | p.Prime ∧ ∀ j ∈ Finset.Icc 1 k, ¬ (p+j).Prime ∧ ¬ (p-j).Prime}.Infinite := by
+  obtain ⟨Q, a, B, hQ, ha, H⟩ := progression k hk
+  have : NeZero Q := ⟨hQ.ne'⟩
+  have inf := (Dirichlet.dirichlet Q a (Nat.isCoprime_iff_coprime.mpr ha)).2
+  refine (inf.sdiff (Set.finite_Iic B)).mono ?_
+  rintro p ⟨⟨hp, hpa⟩, hB⟩
+  exact ⟨hp, H p (not_le.mp hB) (Int.natCast_modEq_iff.mp hpa)⟩
 
 end Arche.Lessons.AnalyticPrimes.LonelyPrimes

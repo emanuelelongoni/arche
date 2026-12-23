@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The sets $\{p\}\times\mathbb P^1$ and $\{p'\}\times\mathbb P^1$ with $p\ne p'$ are closed, infinite and disjoint.
 
-  *Step 2.* Two infinite closed sets in $\mathbb P^2$ have a common point. We show first that an infinite closed set $Z$ contains $\{f=0\}$ for a form $f$ of positive degree. Let $Z$ be given by forms $f_1,\ldots,f_r$, and let $f$ be their greatest common divisor, a form. If all $f_i$ are $0$, there is nothing to show. The forms $\frac{f_i}f$ have no common factor, so they have only finitely many common zeros: in each of the three copies of $K^2$ two polynomials without a common factor have finitely many common zeros, since a combination of them is a nonzero polynomial in one variable, for each of the two variables. So $f$ is not constant. Now let $f,g$ be forms of positive degree. If they had no common zero in $\mathbb P^2$, the radical of $(f,g)$ would be $(x_0,x_1,x_2)$ by [[geo.varieties.projective-null]]. But this prime ideal has the height $3$, and by [[ring.dimension.height]] a prime ideal that is minimal over an ideal with two generators has at most the height $2$.
+  *Step 2.* Two infinite closed sets in $\mathbb P^2$ have a common point. We show first that an infinite closed set $Z$ contains $\{f=0\}$ for a form $f$ of positive degree. Let $Z$ be given by forms $f_1,\ldots,f_r$, and let $f$ be their greatest common divisor, a form. If all $f_i$ are $0$, there is nothing to show. The forms $\frac{f_i}f$ have no common factor of positive degree. We show that they have only finitely many common zeros. It is enough to look at the points with $x_0\ne0$, since the other two copies of $K^2$ are treated in the same way. Let $h_i(X,Y)$ be the polynomial $\frac{f_i}f$ at $(1,X,Y)$. A common factor of the $h_i$ of positive degree, made homogeneous with $x_0$, would be a common factor of the forms. So the $h_i$ have no common factor in $K[X,Y]$, and by [[ring.content.gauss-ufd]] none of positive degree in $K(X)[Y]$. This is a principal ideal domain, so $1$ is a combination of the $h_i$ with coefficients in $K(X)[Y]$. Multiply by a common denominator: a combination with coefficients in $K[X,Y]$ is a nonzero polynomial in $X$ alone. So $X$ takes only finitely many values at the common zeros, and in the same way $Y$ does. As $Z$ is infinite, $f$ is not constant. Now let $f,g$ be forms of positive degree. If they had no common zero in $\mathbb P^2$, the radical of $(f,g)$ would be $(x_0,x_1,x_2)$ by [[geo.varieties.projective-null]]. But this prime ideal has the height $3$, and by [[ring.dimension.height]] a prime ideal that is minimal over an ideal with two generators has at most the height $2$.
 
   *Step 3.* A bijection as in the problem would carry disjoint infinite closed sets to disjoint infinite closed sets. This contradicts the first two steps. $\blacksquare$
 source:
@@ -28,6 +28,9 @@ requires:
 - atom: ring.dimension.height
   capability: apply
   reason: Bound the height of an ideal with two generators.
+- atom: ring.content.gauss-ufd
+  capability: apply
+  reason: Pass from common factors over the field of rational functions in X to common factors in two variables.
 parts:
 - id: answer
   title: The answer

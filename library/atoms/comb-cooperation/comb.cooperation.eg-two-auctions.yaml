@@ -7,11 +7,11 @@ gist: With two bidders and uniform values both auctions bring one third on avera
 body: |-
   Two bidders have independent numbers $T_1,T_2$, uniform on $[0,1]$.
 
-  *The second price.* Both bid their numbers. The higher one wins and pays the lower one. The seller receives $E\min(T_1,T_2)=\int_0^1P(\min(T_1,T_2)>s)\,ds=\int_0^1(1-s)^2ds=\frac13$.
+  *The second price.* Both bid their numbers, which is best for each of them [[comb.cooperation.eg-second-price]]. The higher one wins and pays the lower one. The seller receives $E\min(T_1,T_2)=\int_0^1P(\min(T_1,T_2)>s)\,ds=\int_0^1(1-s)^2ds=\frac13$.
 
   *The first price.* The winner pays the own bid. If the second bidder bids $\frac{T_2}2$, it is best for the first one to bid half of the own number $t$. A bid $\beta\in[0,\frac12]$ wins with probability $2\beta$. The expected utility is $(t-\beta)\,2\beta=\frac{t^2}2-2\bigl(\beta-\frac t2\bigr)^2$, and this is largest for $\beta=\frac t2$. A bid $\beta>\frac12$ always wins and gives $t-\beta<t-\frac12$, less than the bid $\frac12$. So halving is an equilibrium. The seller receives $\frac12E\max(T_1,T_2)=\frac12\bigl(1-\int_0^1s^2ds\bigr)=\frac13$.
 
-  In both auctions the bidder with the higher number wins, so $Q(t)=t$, and a bidder with the number $0$ has the utility $0$. Then [[comb.cooperation.revenue]] says that a bidder with the number $t$ expects to pay $t^2-\int_0^ts\,ds=\frac{t^2}2$. This agrees with $t\cdot\frac t2$ for the first price and with $\int_0^ts\,ds$ for the second price.
+  For the comparison let the bidders report their numbers, and let the mechanism halve them for the first price. So honest reports are an equilibrium in both auctions. The bidder with the higher number wins, so $Q(t)=t$, and a bidder with the number $0$ has the utility $0$. Then [[comb.cooperation.revenue]] says that a bidder with the number $t$ expects to pay $t^2-\int_0^ts\,ds=\frac{t^2}2$. This agrees with $t\cdot\frac t2$ for the first price and with $\int_0^ts\,ds$ for the second price.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -23,3 +23,11 @@ requires:
 - atom: comb.cooperation.eg-second-price
   capability: read
   reason: Know the auction with the second price.
+lean:
+  path: lean/Arche/Lessons/Cooperation/TwoAuctions.lean
+  declaration: Arche.Lessons.Cooperation.TwoAuctions.two_auctions
+  scope: 'All claims, for two independent uniform numbers on any probability space: the tail probability and expectation
+    of the minimum, the formula for the first-price utility, halving as the strictly best answer to halving among
+    all bids β ≥ 0, both revenues 1/3, and Q(t) = t with utility 0 at 0. The payment t²/2 is obtained from the theorem
+    in Revenue.lean and also computed directly for both auctions. Equal numbers are given to the first bidder; incentive
+    compatibility, which the prose takes as known, is checked by computation.'

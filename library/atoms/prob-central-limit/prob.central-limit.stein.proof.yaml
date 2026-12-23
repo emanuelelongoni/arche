@@ -1,0 +1,71 @@
+id: prob.central-limit.stein.proof
+kind: proof
+cluster: prob-central-limit
+status: draft
+title: Integrate from the side where little mass lies
+gist: The equation is linear of first order, so its solution is an integral, and the tails of the normal density
+  bound it.
+body: |-
+  *The idea*
+
+  The equation says $\bigl(f(x)e^{-x^2/2}\bigr)'=(h(x)-E(h(Z)))e^{-x^2/2}$. So $f$ is found by integration. One may integrate from the left or from the right, because the right side has the integral $0$ over $\mathbb R$.
+
+  *The argument*
+
+  Let $k(x)=h(x)-E(h(Z))$, so $|k|\le c$ and $\int_{-\infty}^\infty k(t)e^{-t^2/2}dt=0$.
+
+  *Step 1.* Part (a) holds with
+  $$f(x)=e^{x^2/2}\int_{-\infty}^xk(t)e^{-t^2/2}dt=-e^{x^2/2}\int_x^\infty k(t)e^{-t^2/2}dt.$$
+  Both formulas agree because the whole integral is $0$. As $k$ is continuous, $f$ has a continuous derivative, and the product rule gives the equation. It is bounded by the second step, whose proof uses only the formula. If $f_1$ is another bounded solution, then $\bigl((f-f_1)(x)e^{-x^2/2}\bigr)'=0$, so $f-f_1=ae^{x^2/2}$ with a constant $a$. As $f-f_1$ is bounded, $a=0$.
+
+  *Step 2.* Part (b) holds. For $x\ge0$ use the second formula and put $t=x+s$:
+  $$|f(x)|\le c\,e^{x^2/2}\int_x^\infty e^{-t^2/2}dt=c\int_0^\infty e^{-xs-s^2/2}ds.$$
+  The last integral is at most $\int_0^\infty e^{-s^2/2}ds=\sqrt{\pi/2}<2$, and for $x>0$ at most $\int_0^\infty e^{-xs}ds=\frac1x$. So $|f(x)|\le2c$ and $|xf(x)|\le c$. For $x\le0$ use the first formula in the same way. The equation gives $|f'(x)|\le|xf(x)|+|k(x)|\le2c$.
+
+  *Step 3.* Part (c) holds. By the equation
+  $$f'(x+y)-f'(x)=yf(x+y)+x\bigl(f(x+y)-f(x)\bigr)+h(x+y)-h(x).$$
+  By the second step the three terms are at most $2c|y|$, $|x|\cdot2c|y|$ and $L|y|$.
+
+  *Step 4.* Part (d) holds. Let $f$ be as in (d). The function $f(x)e^{-x^2/2}$ has the derivative $(f'(x)-xf(x))e^{-x^2/2}$ and tends to $0$ for $x\to\pm\infty$. So $\int(f'(x)-xf(x))e^{-x^2/2}dx=0$, that is, $E(f'(Z)-Zf(Z))=0$. Conversely let $W$ satisfy the condition. For each bounded continuous $h$ the solution $f$ from (a) is allowed by (b). So $0=E(f'(W)-Wf(W))=E(h(W))-E(h(Z))$. By [[prob.limits.weak]], used for the constant sequence $W,W,\ldots$, the variables $W$ and $Z$ have the same distribution function. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.central-limit.stein
+requires:
+- atom: prob.limits.weak
+  capability: apply
+  reason: Conclude that two laws agree when the means of all bounded continuous functions agree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds with $f(x)=e^{x^2/2}\int_{-\infty}^xk(t)e^{-t^2/2}dt=-e^{x^2/2}\int_x^\infty k(t)e^{-t^2/2}dt$.
+  title: The solution ;
+- id: s2
+  output: Part (b) holds.
+  title: The bounds
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Small changes
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: The normal law is recognised
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: h is bounded and continuous
+  used_in:
+  - s1
+  - s2
+- hypothesis: h satisfies a Lipschitz condition in (c)
+  used_in:
+  - s3

@@ -1,0 +1,25 @@
+id: prob.central-limit.lindeberg
+kind: statement
+cluster: prob-central-limit
+status: draft
+title: Lindeberg's theorem
+gist: Many small independent summands with different laws still add up to an almost normal sum, if no single one
+  can contribute much.
+body: |-
+  For every $n\ge1$ let $X_{n,1},\ldots,X_{n,m_n}$ be independent real random variables with $E(X_{n,i})=0$ and $\sigma_{n,i}^2=E(X_{n,i}^2)<\infty$, and let $\sum_i\sigma_{n,i}^2=1$. Suppose that for every $\varepsilon>0$
+  $$L_n(\varepsilon)=\sum_iE\bigl(X_{n,i}^2\,1_{|X_{n,i}|>\varepsilon}\bigr)\to0\qquad(n\to\infty).$$
+  Then $X_{n,1}+\cdots+X_{n,m_n}$ converges in distribution to a normal random variable with mean $0$ and variance $1$.
+
+  Variables with different $n$ need not be independent, and may live on different probability spaces. The condition on $L_n$ is called *Lindeberg's condition*.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.weak
+  capability: read
+  reason: Know what convergence in distribution means.
+relations:
+- relation: generalises
+  target: prob.limits.clt
+  reason: There all summands have the same distribution.

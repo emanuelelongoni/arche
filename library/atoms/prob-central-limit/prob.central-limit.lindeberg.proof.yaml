@@ -1,0 +1,74 @@
+id: prob.central-limit.lindeberg.proof
+kind: proof
+cluster: prob-central-limit
+status: draft
+title: The small jumps and the rare ones
+gist: Each summand is exchanged for a normal one, and Lindeberg's condition controls exactly the error of all exchanges
+  together.
+body: |-
+  *The idea*
+
+  The theorem is true for normal summands, because their sum is normal. So exchange the summands one after another for normal ones with the same variance. An exchange changes a smooth mean only by third order terms where the summand is small, and Lindeberg's condition says that the part where it is large hardly matters.
+
+  *The argument*
+
+  Fix $n$ and write $X_i,\sigma_i,m$ for $X_{n,i},\sigma_{n,i},m_n$. On a larger probability space let $\zeta_1,\ldots,\zeta_m$ be normal with mean $0$ and variance $1$, independent of each other and of the $X_i$, and let $Z_i=\sigma_i\zeta_i$. Then $Z_1+\cdots+Z_m$ is normal with mean $0$ and variance $\sum\sigma_i^2=1$. Let $g:\mathbb R\to\mathbb R$ be bounded with three bounded continuous derivatives, and let $c\ge1$ be a bound for $|g''|$ and $|g'''|$.
+
+  *Step 1.* For every $\varepsilon>0$ we have $\max_i\sigma_i^2\le\varepsilon^2+L_n(\varepsilon)$. Indeed $E(X_i^2)\le\varepsilon^2+E(X_i^21_{|X_i|>\varepsilon})$.
+
+  *Step 2.* If $U$ is independent of the pair $(X_i,Z_i)$, then for every $\varepsilon>0$
+  $$|E\,g(U+X_i)-E\,g(U+Z_i)|\le c\Bigl(\varepsilon\sigma_i^2+E\bigl(X_i^21_{|X_i|>\varepsilon}\bigr)+\sigma_i^3E(|\zeta_1|^3)\Bigr).$$
+  By Taylor's formula $g(u+h)=g(u)+g'(u)h+\frac12g''(u)h^2+r(u,h)$ with $|r(u,h)|\le c\min(h^2,|h|^3)$. Put $u=U$ and $h=X_i$ and take means. As $U$ and $X_i$ are independent, the linear term has the mean $0$, and the quadratic one has the mean $\frac12\sigma_i^2E(g''(U))$. With $h=Z_i$ we get the same two numbers. So only the two rests remain. For the first one use $\min(h^2,|h|^3)\le\varepsilon h^2+h^21_{|h|>\varepsilon}$. For the second one use $|h|^3$ and $E(|Z_i|^3)=\sigma_i^3E(|\zeta_1|^3)$.
+
+  *Step 3.* The theorem holds. Let $W_k=X_1+\cdots+X_k+Z_{k+1}+\cdots+Z_m$. Then $W_k$ and $W_{k-1}$ are $U+X_k$ and $U+Z_k$, where $U$ is the sum of the other summands. Add the bounds of the second step for $k=1,\ldots,m$. As $\sum\sigma_i^2=1$ and $\sum\sigma_i^3\le\max_i\sigma_i$,
+  $$|E\,g(W_m)-E\,g(W_0)|\le c\Bigl(\varepsilon+L_n(\varepsilon)+E(|\zeta_1|^3)\sqrt{\varepsilon^2+L_n(\varepsilon)}\Bigr),$$
+  where the first step was used for the last term. Let $n\to\infty$. The upper limit of the left side is at most $c\,\varepsilon\,(1+E(|\zeta_1|^3))$, for every $\varepsilon>0$, so it is $0$. Here $W_m$ is the sum in the theorem and $W_0$ is normal with mean $0$ and variance $1$. Use [[prob.limits.weak]] (3). $\blacksquare$
+
+  *Remarks*
+
+  If all $X_{n,i}=\frac{X_i-\mu}{s\sqrt n}$ come from one sequence of independent variables with the same distribution, mean $\mu$ and variance $s^2>0$, then $L_n(\varepsilon)=\frac1{s^2}E\bigl((X_1-\mu)^21_{|X_1-\mu|>\varepsilon s\sqrt n}\bigr)\to0$. So [[prob.limits.clt]] is a special case.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.central-limit.lindeberg
+requires:
+- atom: prob.limits.weak
+  capability: apply
+  reason: Test the convergence with smooth functions only.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $\varepsilon>0$ we have $\max_i\sigma_i^2\le\varepsilon^2+L_n(\varepsilon)$.
+  title: No summand dominates ;
+- id: s2
+  output: If $U$ is independent of the pair $(X_i,Z_i)$, then for every $\varepsilon>0$ $|E\,g(U+X_i)-E\,g(U+Z_i)|\le
+    c\Bigl(\varepsilon\sigma_i^2+E\bigl(X_i^21_{|X_i|>\varepsilon}\bigr)+\sigma_i^3E(|\zeta_1|^3)\Bigr)$.
+  title: One exchange ;
+- id: s3
+  output: The theorem holds.
+  title: All exchanges
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: the summands of one row are independent
+  used_in:
+  - s2
+  - s3
+- hypothesis: the means are zero
+  used_in:
+  - s2
+- hypothesis: the variances of a row add up to one
+  used_in:
+  - s3
+- hypothesis: Lindeberg's condition
+  used_in:
+  - s1
+  - s3

@@ -1,0 +1,81 @@
+id: prob.limits.clt.proof-by-stein
+kind: proof
+cluster: prob-central-limit
+status: draft
+title: The sum almost satisfies Stein's equation
+gist: Leave one summand out, and independence turns the sum times a function into almost the derivative of the function.
+body: |-
+  *The idea*
+
+  This is a proof by Stein. A variable $W$ is normal if $E(f'(W)-Wf(W))=0$ for all suitable $f$. For a normalised sum this number can be computed without knowing the law of the sum, and it is small.
+
+  *The argument*
+
+  Replace $X_i$ by $\frac{X_i-m}s$. So let $m=0$ and $s=1$, and let $S=S_n=\frac{X_1+\cdots+X_n}{\sqrt n}$. Let $g$ be bounded with a bounded continuous derivative. Let $c$ and $L$ be numbers with $|g-E(g(Z))|\le c$ and $|g'|\le L$, where $Z$ is normal with mean $0$ and variance $1$.
+
+  *Step 1.* There is a function $f$ with a continuous derivative, $|f|\le2c$, $|f'|\le2c$ and
+  $$E(g(S))-E(g(Z))=E\bigl(f'(S)-Sf(S)\bigr),\qquad|f'(x+y)-f'(x)|\le|y|(2c+2c|x|+L)\ \text{ for all }x,y.$$
+  This is [[prob.central-limit.stein]] for $h=g$, with $S$ in place of $x$ in the equation.
+
+  *Step 2.* With $Y=\frac{X_1}{\sqrt n}$ and $V=S-Y$ we have $E(Sf(S))=E\Bigl(X_1^2\int_0^1f'(V+\theta Y)\,d\theta\Bigr)$. All products $X_if(S)$ have the same mean, because the $X_i$ have the same distribution and are independent. So $E(Sf(S))=\sqrt n\,E(X_1f(S))$. As $V$ and $X_1$ are independent and $E(X_1)=0$, we have $E(X_1f(V))=0$. So $E(Sf(S))=\sqrt n\,E\bigl(X_1(f(V+Y)-f(V))\bigr)$, and $f(V+Y)-f(V)=Y\int_0^1f'(V+\theta Y)d\theta$.
+
+  *Step 3.* We have $|E(f'(S)-Sf(S))|\le E\Bigl((1+X_1^2)\min\Bigl(4c,\frac{(4c+L)|X_1|}{\sqrt n}\Bigr)\Bigr)$. As $E(X_1^2)=1$ and $V$ is independent of $X_1$, $E(f'(V))=E(X_1^2f'(V))$. So the second step gives
+  $$E(f'(S)-Sf(S))=E\bigl(f'(V+Y)-f'(V)\bigr)-E\Bigl(X_1^2\int_0^1\bigl(f'(V+\theta Y)-f'(V)\bigr)d\theta\Bigr).$$
+  Each difference of values of $f'$ is at most $4c$, and at most $|Y|(2c+2c|V|+L)$. Take the mean over $V$ first, for a fixed value of $X_1$. As $E(|V|)\le\sqrt{E(V^2)}\le1$, the mean of such a difference is at most $\min\bigl(4c,|Y|(4c+L)\bigr)$. Now take the mean over $X_1$.
+
+  *Step 4.* The theorem holds. The function in the mean of the third step tends to $0$ for $n\to\infty$ and is at most $4c(1+X_1^2)$, which has a finite mean. By [[ana.measure.dominated]] the mean tends to $0$. So $E(g(S_n))\to E(g(Z))$ by the first step. Use [[prob.limits.weak]] (3). $\blacksquare$
+
+  *Remarks*
+
+  No normal variables are put in place of the summands. The normal law enters only through the equation. If $E(|X_1|^3)<\infty$, the third step gives an error of the order $\frac1{\sqrt n}$ for functions $g$ with a bounded derivative.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.limits.clt
+requires:
+- atom: prob.central-limit.stein
+  capability: apply
+  reason: Turn the difference of two means into one expression in the sum alone.
+- atom: prob.limits.weak
+  capability: apply
+  reason: Reduce convergence in distribution to means of smooth bounded functions.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Let the error for one summand tend to zero when only the variance is finite.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a function $f$ with a continuous derivative, $|f|\le2c$, $|f'|\le2c$ and $E(g(S))-E(g(Z))=E\bigl(f'(S)-Sf(S)\bigr),\qquad|f'(x+y)-f'(x)|\le|y|(2c+2c|x|+L)\
+    \text{ for all }x,y$.
+  title: What has to be small ;
+- id: s2
+  output: With $Y=\frac{X_1}{\sqrt n}$ and $V=S-Y$ we have $E(Sf(S))=E\Bigl(X_1^2\int_0^1f'(V+\theta Y)\,d\theta\Bigr)$.
+  title: Leave one out ;
+- id: s3
+  output: We have $|E(f'(S)-Sf(S))|\le E\Bigl((1+X_1^2)\min\Bigl(4c,\frac{(4c+L)|X_1|}{\sqrt n}\Bigr)\Bigr)$.
+  title: The error
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: The limit
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: the summands are independent with the same distribution
+  used_in:
+  - s2
+  - s3
+- hypothesis: the mean is m and the variance is positive and finite
+  used_in:
+  - s2
+  - s3
+  - s4

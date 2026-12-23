@@ -1,0 +1,60 @@
+id: x.prob.central-limit.cycles.solution
+kind: solution
+cluster: prob-central-limit
+status: draft
+title: Build the permutation one number at a time
+gist: The number n either opens a new cycle or is inserted into an old one, and this gives independent summands.
+body: |-
+  *The answer*
+
+  (a) Both distributions satisfy the same recursion in $n$. (b) The mean and the variance of $J_1+\cdots+J_n$ are $\ln n$ up to bounded errors, and Lindeberg's condition holds because the summands are bounded and the variance tends to $\infty$.
+
+  *The argument*
+
+  Let $K_n=J_1+\cdots+J_n$.
+
+  *Step 1.* Part (a) holds. From a permutation of $\{1,\ldots,n-1\}$ one gets a permutation of $\{1,\ldots,n\}$ in $n$ ways: let $n$ be a fixed point, or insert $n$ into a cycle directly after one of the $n-1$ numbers. Each permutation of $\{1,\ldots,n\}$ arises exactly once, because one gets the old one back by taking $n$ out of its cycle. The first way adds a cycle, and the others do not. So for $n\ge2$ and all $j$
+  $$P(C_n=j)=\frac1nP(C_{n-1}=j-1)+\Bigl(1-\frac1n\Bigr)P(C_{n-1}=j).$$
+  The variable $K_n=K_{n-1}+J_n$ satisfies the same equation, since $J_n$ is independent of $K_{n-1}$. And $C_1=K_1=1$.
+
+  *Step 2.* We have $0\le E(K_n)-\ln n\le1$, and the variance $v_n$ of $K_n$ satisfies $|v_n-\ln n|\le2$. The mean is $\sum_{k\le n}\frac1k$, which lies between $\ln n$ and $1+\ln n$. The variance is $\sum_{k\le n}\bigl(\frac1k-\frac1{k^2}\bigr)$, and $0\le\sum_{k\le n}\frac1{k^2}\le2$.
+
+  *Step 3.* The variable $\frac{K_n-E(K_n)}{\sqrt{v_n}}$ converges in distribution to a normal variable with mean $0$ and variance $1$. For $n\ge2$ we have $v_n>0$. Let $X_{n,k}=\frac{J_k-1/k}{\sqrt{v_n}}$ for $k\le n$. These variables are independent with mean $0$, and their variances have the sum $1$. As $|X_{n,k}|\le\frac1{\sqrt{v_n}}$ and $v_n\to\infty$, all the events $|X_{n,k}|>\varepsilon$ are empty for large $n$. So $L_n(\varepsilon)=0$ for large $n$. Use [[prob.central-limit.lindeberg]].
+
+  *Step 4.* Part (b) holds. Let $F_n$ be the distribution function of the variable in the third step and $\Phi$ the one of the limit. Then for $n\ge2$
+  $$P\Bigl(\frac{K_n-\ln n}{\sqrt{\ln n}}\le x\Bigr)=F_n(x_n),\qquad x_n=\frac{x\sqrt{\ln n}+\ln n-E(K_n)}{\sqrt{v_n}}.$$
+  By the second step $x_n\to x$. For $\eta>0$ and large $n$ we get $F_n(x-\eta)\le F_n(x_n)\le F_n(x+\eta)$. The two outer numbers tend to $\Phi(x-\eta)$ and $\Phi(x+\eta)$. As $\Phi$ is continuous, $F_n(x_n)\to\Phi(x)$. By the first step $C_n$ has the distribution of $K_n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.prob.central-limit.cycles
+requires:
+- atom: prob.central-limit.lindeberg
+  capability: apply
+  reason: Find the limit law of a sum of bounded summands whose variances have a divergent sum.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The recursion ;
+- id: s2
+  output: We have $0\le E(K_n)-\ln n\le1$, and the variance $v_n$ of $K_n$ satisfies $|v_n-\ln n|\le2$.
+  title: Mean and variance ;
+- id: s3
+  output: The variable $\frac{K_n-E(K_n)}{\sqrt{v_n}}$ converges in distribution to a normal variable with mean
+    $0$ and variance $1$.
+  title: Lindeberg's condition
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The other normalisation
+  after:
+  - s1
+  - s2
+  - s3

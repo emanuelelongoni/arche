@@ -1,0 +1,26 @@
+id: x.prob.central-limit.cauchy
+kind: problem
+cluster: prob-central-limit
+status: draft
+title: An average that does not calm down
+gist: Study averages of independent variables with the stable law of exponent one.
+body: |-
+  Let $X_1,X_2,\ldots$ be independent random variables with the characteristic function $E(e^{itX_i})=e^{-|t|}$. Their law is called the *Cauchy distribution*.
+
+  (a) Which distribution has the average $\frac{X_1+\cdots+X_n}n$?
+
+  (b) Show that $E(|X_1|)=\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.central-limit.stable
+  capability: read
+  reason: Know that this law exists.
+exercises:
+- atom: prob.central-limit.stable
+  capability: apply
+cue: hinted
+difficulty:
+- idea

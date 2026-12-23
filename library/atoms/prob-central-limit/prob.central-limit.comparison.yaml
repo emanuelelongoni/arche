@@ -1,0 +1,32 @@
+id: prob.central-limit.comparison
+kind: comparison
+cluster: prob-central-limit
+status: draft
+title: Five ways to the normal law
+gist: Each proof finds a different property of the normal distribution that the sum has in the limit.
+body: |-
+  Every proof of [[prob.limits.clt]] needs a property that singles out the normal law. The proofs differ in the property they choose.
+
+  [[prob.limits.clt.proof-by-characteristic-functions]] uses that independent sums become products. The function $e^{-t^2/2}$ comes out of a power. The proof is short, but it depends on Lévy's theorem and on complex numbers.
+
+  [[prob.limits.clt.proof-by-moments]] uses that the normal moments count pairings. It shows why only pairs of equal factors survive. It needs a cut-off, because a finite variance says nothing about higher moments. The method works where one can count but where nothing is a product, for example for the eigenvalues of random matrices.
+
+  [[prob.limits.clt.proof-by-replacement]] uses that a sum of independent normal variables is normal. The limit exists because it does not depend on the law of the summands. The proof also works for functions of many variables that are not sums.
+
+  [[prob.limits.clt.proof-by-stein]] uses a differential equation. It speaks only about the sum itself and never about a second variable. It gives an error at once, and it can be adapted to summands that depend on each other a little.
+
+  [[prob.limits.clt.proof-by-interpolation]] uses a path from the normal variable to the sum. Its error is the same as in Stein's proof, because both take one summand out. But it solves no equation, and it needs an additional normal variable.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- prob.limits.clt.proof-by-characteristic-functions
+- prob.limits.clt.proof-by-moments
+- prob.limits.clt.proof-by-replacement
+- prob.limits.clt.proof-by-stein
+- prob.limits.clt.proof-by-interpolation
+requires:
+- atom: prob.limits.clt
+  capability: read
+  reason: Know the theorem that the five proofs share.

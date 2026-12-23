@@ -1,0 +1,82 @@
+id: prob.central-limit.berry-esseen.proof
+kind: proof
+cluster: prob-central-limit
+status: draft
+title: Use the bound for one summand less
+gist: Stein's equation bounds the error by the chance that the sum falls into a short interval, and induction bounds
+  this chance.
+body: |-
+  *The idea*
+
+  A step function is not continuous, so replace the step by a steep slope of the width $\varepsilon$. Then Stein's equation applies, but the slope enters with the factor $\frac1\varepsilon$. This factor is multiplied by the probability that the sum of $n-1$ variables lies in an interval of the length $\varepsilon$. If the theorem is known for $n-1$, this probability is of the order $\varepsilon$ plus $\frac1{\sqrt n}$. So $\varepsilon$ may be chosen of the order $\frac1{\sqrt n}$. This argument is due to Bolthausen.
+
+  *The argument*
+
+  Replace $X_i$ by $\frac{X_i-m}s$. So let $m=0$ and $s=1$. Then $\beta=E(|X_1|^3)$, and $1=E(X_1^2)\le\beta^{2/3}$ gives $\beta\ge1$. Also $E(|X_1|)\le1$. Let $\delta_n=\sup_x|P(S_n\le x)-\Phi(x)|\le1$, and let $Z$ be normal with mean $0$ and variance $1$. For real $z$ and $\varepsilon>0$ let $h_z$ be the function with the value $1$ on $(-\infty,z]$ and $0$ on $[z+\varepsilon,\infty)$ that is linear between. For $n\ge2$ let $Y=\frac{X_1}{\sqrt n}$ and $V=S_n-Y$.
+
+  *Step 1.* For every $\varepsilon>0$ we have $\delta_n\le\frac\varepsilon2+\sup_z|E(h_z(S_n))-E(h_z(Z))|$. We have $P(S_n\le z)\le E(h_z(S_n))$ and $E(h_z(Z))\le\Phi(z+\varepsilon)\le\Phi(z)+\frac\varepsilon{\sqrt{2\pi}}$, since the density of $Z$ is at most $\frac1{\sqrt{2\pi}}<\frac12$. In the same way $P(S_n\le z)\ge E(h_{z-\varepsilon}(S_n))$ and $E(h_{z-\varepsilon}(Z))\ge\Phi(z-\varepsilon)\ge\Phi(z)-\frac\varepsilon{\sqrt{2\pi}}$.
+
+  *Step 2.* If $n\ge2$ and $P(u\le V\le u+\varepsilon)\le q$ for all $u$, then $|E(h_z(S_n))-E(h_z(Z))|\le\frac{2\beta}{\sqrt n}\bigl(4+\frac q\varepsilon\bigr)$ for all $z$. Let $f$ be the solution for $h=h_z$ in [[prob.central-limit.stein]]. As $0\le h_z\le1$, one may take $c=1$, so $|f|\le2$ and $|f'|\le2$. The equation gives for all $x,y$
+  $$f'(x+y)-f'(x)=yf(x+y)+x\bigl(f(x+y)-f(x)\bigr)+h_z(x+y)-h_z(x),$$
+  $$|h_z(x+y)-h_z(x)|\le\frac{|y|}\varepsilon\int_0^11_{[z,z+\varepsilon]}(x+\theta y)\,d\theta.$$
+  Let $y$ be fixed, put $x=V$ and take the mean. As $E(|V|)\le1$ and $P(z\le V+\theta y\le z+\varepsilon)\le q$, we get $E|f'(V+y)-f'(V)|\le|y|\bigl(4+\frac q\varepsilon\bigr)$. Now $X_1$ and $V$ are independent. As $E(X_1)=0$ and by symmetry, $E(S_nf(S_n))=\sqrt n\,E\bigl(X_1(f(V+Y)-f(V))\bigr)=E\bigl(X_1^2\int_0^1f'(V+\theta Y)d\theta\bigr)$. As $E(X_1^2)=1$, we also have $E(X_1^2f'(V))=E(f'(V))$. So
+  $$E(h_z(S_n))-E(h_z(Z))=E(f'(S_n)-S_nf(S_n))=E\bigl(f'(V+Y)-f'(V)\bigr)-E\Bigl(X_1^2\int_0^1\bigl(f'(V+\theta Y)-f'(V)\bigr)d\theta\Bigr).$$
+  Take the mean over $V$ first. The two terms are at most $\frac{E(|X_1|)}{\sqrt n}\bigl(4+\frac q\varepsilon\bigr)$ and $\frac{E(|X_1|^3)}{\sqrt n}\bigl(4+\frac q\varepsilon\bigr)$, and $E(|X_1|)\le1\le\beta$.
+
+  *Step 3.* For $n\ge2$ we have $P(u\le V\le u+\varepsilon)\le2\delta_{n-1}+\varepsilon$ for all $u$ and all $\varepsilon>0$. The variable $V$ has the distribution of $\sqrt{\frac{n-1}n}\,S_{n-1}$. So the event says that a variable with the distribution of $S_{n-1}$ lies in a closed interval $[a,b]$ of the length $\sqrt{\frac n{n-1}}\,\varepsilon\le\sqrt2\,\varepsilon$. We have $P(S_{n-1}\le b)\le\Phi(b)+\delta_{n-1}$ and $P(S_{n-1}<a)=\lim_{t\uparrow a}P(S_{n-1}\le t)\ge\Phi(a)-\delta_{n-1}$. So the probability is at most $2\delta_{n-1}+\frac{\sqrt2\,\varepsilon}{\sqrt{2\pi}}\le2\delta_{n-1}+\varepsilon$.
+
+  *Step 4.* For $n\ge2$ we have $\delta_n\le\frac{14\beta}{\sqrt n}+\frac12\delta_{n-1}$. Put $q=2\delta_{n-1}+\varepsilon$ in the second step and use the first one:
+  $$\delta_n\le\frac\varepsilon2+\frac{2\beta}{\sqrt n}\Bigl(5+\frac{2\delta_{n-1}}\varepsilon\Bigr).$$
+  With $\varepsilon=\frac{8\beta}{\sqrt n}$ this is $\frac{4\beta}{\sqrt n}+\frac{10\beta}{\sqrt n}+\frac12\delta_{n-1}$.
+
+  *Step 5.* We have $\delta_n\le\frac{48\beta}{\sqrt n}$ for all $n\ge1$. For $n=1$ this is clear, because $\delta_1\le1\le\beta$. Let $n\ge2$ and let the bound hold for $n-1$. As $\sqrt{\frac n{n-1}}\le\sqrt2$, the fourth step gives $\delta_n\le\frac\beta{\sqrt n}\bigl(14+\frac{48}{\sqrt2}\bigr)$, and $14+\frac{48}{\sqrt2}<14+34=48$.
+
+  *Step 6.* For fair signs and even $n$ the error is at least $\frac1{4\sqrt n}$ for some $x$. A jump of the height $\eta$ of the distribution function at $0$ gives an error of at least $\frac\eta2$ at $0$ or directly to the left of $0$, because $\Phi$ is continuous. Here $\eta=P(S_n=0)=\binom n{n/2}2^{-n}$. Let $n=2k$ and $w_k=\binom{2k}k4^{-k}$. Then $w_1=\frac12$ and $\frac{w_{k+1}}{w_k}=\frac{2k+1}{2k+2}$. As $\bigl(\frac{2k+1}{2k+2}\bigr)^2\ge\frac k{k+1}$, the numbers $kw_k^2$ do not decrease. So $w_k\ge\frac1{2\sqrt k}\ge\frac1{2\sqrt n}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.central-limit.berry-esseen
+requires:
+- atom: prob.central-limit.stein
+  capability: apply
+  reason: Express the error for a smoothed step with a bounded solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\varepsilon>0$ we have $\delta_n\le\frac\varepsilon2+\sup_z|E(h_z(S_n))-E(h_z(Z))|$.
+  title: From steps to slopes ;
+- id: s2
+  output: If $n\ge2$ and $P(u\le V\le u+\varepsilon)\le q$ for all $u$, then $|E(h_z(S_n))-E(h_z(Z))|\le\frac{2\beta}{\sqrt
+    n}\bigl(4+\frac q\varepsilon\bigr)$ for all $z$.
+  title: One summand left out ;
+- id: s3
+  output: For $n\ge2$ we have $P(u\le V\le u+\varepsilon)\le2\delta_{n-1}+\varepsilon$ for all $u$ and all $\varepsilon>0$.
+  title: A short interval ;
+- id: s4
+  output: For $n\ge2$ we have $\delta_n\le\frac{14\beta}{\sqrt n}+\frac12\delta_{n-1}$.
+  title: The recursion
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: We have $\delta_n\le\frac{48\beta}{\sqrt n}$ for all $n\ge1$.
+  title: The bound
+  after:
+  - s4
+- id: s6
+  output: For fair signs and even $n$ the error is at least $\frac1{4\sqrt n}$ for some $x$.
+  title: The order is right ;
+hypotheses:
+- hypothesis: the summands are independent with the same distribution
+  used_in:
+  - s2
+  - s3
+- hypothesis: the third absolute moment is finite
+  used_in:
+  - s4

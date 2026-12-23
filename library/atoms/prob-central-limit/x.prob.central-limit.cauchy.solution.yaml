@@ -1,0 +1,47 @@
+id: x.prob.central-limit.cauchy.solution
+kind: solution
+cluster: prob-central-limit
+status: draft
+title: The average is as random as one value
+gist: The average has the law of a single variable, and the corner of the characteristic function at zero forbids
+  a mean.
+body: |-
+  *The answer*
+
+  (a) The average has the same distribution as $X_1$, for every $n$. (b) A finite mean would make the characteristic function differentiable at $0$, but $e^{-|t|}$ has a corner there.
+
+  *The argument*
+
+  *Step 1.* The average $\frac{X_1+\cdots+X_n}n$ has the distribution of $X_1$. This is [[prob.central-limit.stable]] (c) with $\alpha=1$ and $\gamma=1$.
+
+  *Step 2.* We have $E(|X_1|)=\infty$. Suppose that $E(|X_1|)<\infty$. For $t\ne0$ the function $\frac{e^{itX_1}-1}t$ is at most $|X_1|$ in absolute value, and for $t\to0$ it tends to $iX_1$. By [[ana.measure.dominated]] $\frac{e^{-|t|}-1}t\to iE(X_1)$ for $t\to0$. But this quotient tends to $-1$ for $t\to0$, $t>0$, and to $1$ for $t\to0$, $t<0$. This is a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  So the averages of these variables do not come closer to any number when $n$ grows. The laws of large numbers and the central limit theorem do not apply, because there is no mean.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.prob.central-limit.cauchy
+requires:
+- atom: prob.central-limit.stable
+  capability: apply
+  reason: Find the law of the normalised sum.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Differentiate the characteristic function of a variable with a finite mean.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The average $\frac{X_1+\cdots+X_n}n$ has the distribution of $X_1$.
+  title: The law of the average ;
+- id: s2
+  output: We have $E(|X_1|)=\infty$.
+  title: No mean ;

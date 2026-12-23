@@ -1,0 +1,82 @@
+id: prob.central-limit.stable.proof
+kind: proof
+cluster: prob-central-limit
+status: draft
+title: An additive function in disguise
+gist: The logarithm of the characteristic function turns the rule for sums into an equation that only powers satisfy.
+body: |-
+  *The idea*
+
+  Let $\varphi(t)=E(e^{itX})$. The rule for sums says $\varphi(at)\varphi(bt)=\varphi(ct)$. For $\psi=-\ln\varphi$ this is $\psi(at)+\psi(bt)=\psi(ct)$. So a multiple of $\psi$ is a dilation of $\psi$, and this forces $\psi$ to be a power.
+
+  *The argument*
+
+  As $X$ is symmetric, $\varphi(t)=E(\cos tX)$ is real and even. By [[prob.limits.levy]] it is continuous, $\varphi(0)=1$, $|\varphi|\le1$, and $\varphi(at)\varphi(bt)=\varphi(ct)$ for all $t$.
+
+  *Step 1.* If $X$ is stable, then $\varphi(t)>0$ for all $t$, and $\psi=-\ln\varphi$ satisfies $\psi(t)>0$ for $t\ne0$. Let $c$ belong to $a=b=1$, so $\varphi(t)^2=\varphi(ct)$. Suppose that $c\le1$. If $c<1$, then $|\varphi(t)|^{2^n}=|\varphi(c^nt)|\to1$ for $n\to\infty$, so $|\varphi(t)|=1$ for all $t$. If $c=1$, then $\varphi(t)\in\{0,1\}$ for all $t$. In both cases $\varphi=1$ by continuity, so $X=0$ almost surely by [[prob.limits.levy]] (b), which is excluded. So $c>1$. Then $\varphi(t)=\varphi(c^{-n}t)^{2^n}$, and this is positive for large $n$, since $\varphi(c^{-n}t)\to1$. Suppose that $\psi(t_0)=0$ for some $t_0>0$. Then $\psi(c^{-n}t_0)=2^{-n}\psi(t_0)=0$, so $E\bigl(1-\cos(c^{-n}t_0X)\bigr)=0$ for all $n$. So almost surely $X$ is an integer multiple of $\frac{2\pi c^n}{t_0}$ for every $n$. These numbers tend to $\infty$, so $X=0$ almost surely, a contradiction.
+
+  *Step 2.* If $X$ is stable, there is for each rational $q>0$ exactly one $d(q)>0$ with $q\psi(t)=\psi(d(q)t)$ for all $t$. It satisfies $d(qq')=d(q)d(q')$, and $d(q)<1$ for $q<1$. For each integer $n\ge1$ there is $c_n>0$ with $n\psi(t)=\psi(c_nt)$, by induction: $(n+1)\psi(t)=\psi(c_nt)+\psi(t)=\psi(ct)$, where $c$ belongs to $a=c_n$ and $b=1$. So $\frac1n\psi(t)=\psi\bigl(\frac t{c_n}\bigr)$, and $\frac mn\psi(t)=\psi\bigl(\frac{c_m}{c_n}t\bigr)$. If there were two such numbers $d<d'$ for one $q$, then $\psi(t)=\psi(rt)$ for all $t$ with $r=\frac d{d'}<1$. So $\psi(t)=\psi(r^nt)\to\psi(0)=0$, against the first step. The product rule follows, because $d(q)d(q')$ has the property that defines $d(qq')$. Let $q<1$ and suppose that $d=d(q)\ge1$. Then $\psi(1)=q^n\psi(d^{-n})\le q^n\max_{[0,1]}\psi\to0$, against the first step.
+
+  *Step 3.* If $X$ is stable, there are $\alpha>0$ and $\gamma>0$ with $\psi(t)=\gamma|t|^\alpha$ for all $t$. By the second step $d(q)>1$ for $q>1$. Define $\alpha>0$ by $d(2)=2^{1/\alpha}$. Let $q>0$ be rational and $n\ge1$. There is an integer $j$ with $2^j\le q^n<2^{j+1}$. So $d(2)^j\le d(q)^n\le d(2)^{j+1}$. So both $\log_2q$ and $\alpha\log_2d(q)$ lie in $\bigl[\frac jn,\frac{j+1}n\bigr]$. As $n$ is arbitrary, $d(q)=q^{1/\alpha}$. So $\psi(q^{1/\alpha})=q\psi(1)$ for all rational $q>0$. As $\psi$ is continuous, $\psi(t)=\psi(1)t^\alpha$ for all $t>0$. Let $\gamma=\psi(1)$. The function $\psi$ is even.
+
+  *Step 4.* Part (a) holds. We have $\gamma(a^\alpha+b^\alpha)|t|^\alpha=\gamma c^\alpha|t|^\alpha$, so $c^\alpha=a^\alpha+b^\alpha$. Suppose that $\alpha>2$. Then $\frac{2(1-\varphi(t))}{t^2}\to0$ for $t\to0$. But $\frac{2(1-\cos tX)}{t^2}\to X^2$, and these functions are not negative. So for each $B>0$ the mean of $\min(X^2,B)$ is, by [[ana.measure.dominated]], the limit of the means of $\min\bigl(\frac{2(1-\cos tX)}{t^2},B\bigr)$, which is $0$. So $X=0$ almost surely, a contradiction.
+
+  *Step 5.* Part (b) holds. For $\alpha=2$ take a normal variable with mean $0$ and variance $2\gamma$. Let $0<\alpha<2$. The integral $C=\int_{-\infty}^\infty(1-\cos x)|x|^{-1-\alpha}dx$ is positive and finite, because $1-\cos x\le\min(2,x^2)$. For $\delta>0$ let $M_\delta=\int_{|x|\ge\delta}|x|^{-1-\alpha}dx<\infty$. Let $Q_1,Q_2,\ldots$ be independent with the density $\frac1{M_\delta}|x|^{-1-\alpha}$ on $|x|\ge\delta$, let $N$ be independent of them with the Poisson distribution with the parameter $M_\delta$, and let $R_\delta=Q_1+\cdots+Q_N$. With $\chi(t)=E(e^{itQ_1})$ we get
+  $$E(e^{itR_\delta})=\sum_{n\ge0}e^{-M_\delta}\frac{M_\delta^n}{n!}\chi(t)^n=e^{-M_\delta(1-\chi(t))}=\exp\Bigl(-\int_{|x|\ge\delta}(1-\cos tx)|x|^{-1-\alpha}dx\Bigr).$$
+  For $\delta\to0$ the integral tends to the integral over $\mathbb R$, and this is $C|t|^\alpha$, as the substitution $y=|t|x$ shows. The limit $e^{-C|t|^\alpha}$ is continuous at $0$. By [[prob.limits.levy]] (c), used for $\delta=1,\frac12,\frac13,\ldots$, it is the characteristic function of a random variable $R$. Then $X=(\gamma/C)^{1/\alpha}R$ has the characteristic function $e^{-\gamma|t|^\alpha}$. It is real and even, so $X$ and $-X$ have the same distribution. With $c=(a^\alpha+b^\alpha)^{1/\alpha}$ the variables $aX+bX'$ and $cX$ have the same characteristic function, so $X$ is stable. It is not almost surely $0$, because its characteristic function is not $1$.
+
+  *Step 6.* Part (c) holds. The characteristic function of the sum in (c) is $\bigl(e^{-\gamma|n^{-1/\alpha}t|^\alpha}\bigr)^n=e^{-\gamma|t|^\alpha}$. Use [[prob.limits.levy]] (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.central-limit.stable
+requires:
+- atom: prob.limits.levy
+  capability: apply
+  reason: Translate laws into characteristic functions and find a law as a limit.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Compute limits of integrals over the line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $X$ is stable, then $\varphi(t)>0$ for all $t$, and $\psi=-\ln\varphi$ satisfies $\psi(t)>0$ for $t\ne0$.
+  title: The logarithm exists ;
+- id: s2
+  output: If $X$ is stable, there is for each rational $q>0$ exactly one $d(q)>0$ with $q\psi(t)=\psi(d(q)t)$ for
+    all $t$.
+  title: Multiples become dilations
+  after:
+  - s1
+- id: s3
+  output: If $X$ is stable, there are $\alpha>0$ and $\gamma>0$ with $\psi(t)=\gamma|t|^\alpha$ for all $t$.
+  title: The dilations are powers
+  after:
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: The exponent is at most two
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: The laws exist ;
+- id: s6
+  output: Part (c) holds.
+  title: Sums
+  after:
+  - s5
+hypotheses:
+- hypothesis: X is symmetric
+  used_in:
+  - s1
+- hypothesis: X is not almost surely zero
+  used_in:
+  - s1
+  - s2
+  - s4

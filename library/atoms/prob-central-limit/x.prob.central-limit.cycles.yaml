@@ -1,0 +1,26 @@
+id: x.prob.central-limit.cycles
+kind: problem
+cluster: prob-central-limit
+status: draft
+title: How many cycles a random permutation has
+gist: Find the limit law of the number of cycles of a permutation that is chosen at random.
+body: |-
+  Let $C_n$ be the number of cycles of a permutation of $\{1,\ldots,n\}$ that is chosen at random, all $n!$ permutations with the same probability. Fixed points count as cycles.
+
+  (a) Let $J_1,J_2,\ldots$ be independent with $P(J_k=1)=\frac1k$ and $P(J_k=0)=1-\frac1k$. Show that $C_n$ has the same distribution as $J_1+\cdots+J_n$.
+
+  (b) Show that $\frac{C_n-\ln n}{\sqrt{\ln n}}$ converges in distribution to a normal variable with mean $0$ and variance $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.central-limit.lindeberg
+  capability: read
+  reason: Have a limit theorem for summands with different laws.
+exercises:
+- atom: prob.central-limit.lindeberg
+  capability: apply
+cue: named
+difficulty:
+- idea

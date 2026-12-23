@@ -1,0 +1,44 @@
+id: prob.central-limit.false-variance.witness
+kind: witness
+cluster: prob-central-limit
+status: draft
+title: A law on the border of finite variance
+gist: The density with a cubic decay has an infinite variance, and the right normalisation is larger than the square
+  root by a logarithm.
+body: |-
+  Let the $X_i$ have the density $|x|^{-3}$ for $|x|\ge1$ and $0$ for $|x|<1$. The integral of the density is $1$, $E(|X_1|)=2\int_1^\infty x^{-2}dx=2$, and $E(X_1)=0$ by symmetry. But $E(X_1^2)=2\int_1^\infty\frac{dx}x=\infty$. Let $S_n=X_1+\cdots+X_n$ and let $\varphi$ be the characteristic function of $X_1$. It is real and even.
+
+  *The characteristic function near zero*
+
+  For $0<t<1$ we have
+  $$\bigl|1-\varphi(t)-t^2\ln\tfrac1t\bigr|\le3t^2.$$
+  Indeed $1-\varphi(t)=2\int_1^\infty(1-\cos tx)x^{-3}dx$. On $[1,\frac1t]$ replace $1-\cos tx$ by $\frac{t^2x^2}2$. This gives $t^2\int_1^{1/t}\frac{dx}x=t^2\ln\frac1t$. As $\bigl|1-\cos y-\frac{y^2}2\bigr|\le\frac{y^4}{24}$, the error is at most $\frac{t^4}{12}\int_1^{1/t}x\,dx\le t^2$. The integral over $[\frac1t,\infty)$ lies between $0$ and $4\int_{1/t}^\infty x^{-3}dx=2t^2$.
+
+  *The square root is too small*
+
+  Fix $t\ne0$. For large $n$ we have $n\bigl(1-\varphi(\frac t{\sqrt n})\bigr)\ge t^2\bigl(\frac12\ln n-\ln|t|-3\bigr)\to\infty$. As $0<\varphi(\frac t{\sqrt n})\le e^{-(1-\varphi(t/\sqrt n))}$ for large $n$, the characteristic function $\varphi(\frac t{\sqrt n})^n$ of $\frac{S_n}{\sqrt n}$ tends to $0$. For $t=0$ it is $1$. If $\frac{S_n}{\sqrt n}$ converged in distribution to some $Y$, then by [[prob.limits.weak]], used for the cosine and the sine, the characteristic function of $Y$ would be $1$ at $0$ and $0$ everywhere else. But a characteristic function is continuous. So there is no limit.
+
+  *What is true*
+
+  An infinite variance does not exclude a normal limit. Let $b_n=\sqrt{n\ln n}$ for $n\ge2$. For fixed $t\ne0$
+  $$n\Bigl(1-\varphi\Bigl(\frac t{b_n}\Bigr)\Bigr)=\frac{t^2}{\ln n}\Bigl(\frac12\ln n+\frac12\ln\ln n-\ln|t|+\varrho_n\Bigr)\to\frac{t^2}2,\qquad|\varrho_n|\le3.$$
+  So $\varphi(\frac t{b_n})^n\to e^{-t^2/2}$, and by [[prob.limits.levy]] $\frac{S_n}{\sqrt{n\ln n}}$ converges in distribution to a normal variable with mean $0$ and variance $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: prob.central-limit.false-variance
+requires:
+- atom: prob.limits.levy
+  capability: apply
+  reason: Decide convergence with characteristic functions.
+- atom: prob.limits.weak
+  capability: apply
+  reason: Know that convergence in distribution gives convergence of characteristic functions.
+parts:
+- id: the-characteristic-function-near-zero
+  title: The characteristic function near zero
+- id: the-square-root-is-too-small
+  title: The square root is too small
+- id: what-is-true
+  title: What is true

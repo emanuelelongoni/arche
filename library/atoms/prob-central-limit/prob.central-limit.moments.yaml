@@ -1,0 +1,25 @@
+id: prob.central-limit.moments
+kind: statement
+cluster: prob-central-limit
+status: draft
+title: Moments that tend to normal moments
+gist: If every power of a sequence of random variables has the mean it should have in the limit, the limit law is
+  normal.
+body: |-
+  Let $Z$ be a normal random variable with mean $0$ and variance $1$.
+
+  (a) $E(Z^0)=1$, $E(Z)=0$ and $E(Z^{k+1})=k\,E(Z^{k-1})$ for $k\ge1$. So $E(Z^k)=0$ for odd $k$, and $E(Z^{2j})=\frac{(2j)!}{2^jj!}$.
+
+  (b) Let $X_1,X_2,\ldots$ be real random variables with $E(|X_n|^k)<\infty$ for all $n$ and $k$. If $E(X_n^k)\to E(Z^k)$ for $n\to\infty$ and every integer $k\ge1$, then $X_n$ converges in distribution to $Z$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.weak
+  capability: read
+  reason: Know what convergence in distribution means.
+relations:
+- relation: contrasts-with
+  target: prob.limits.false-moments
+  reason: For some other laws the moments do not determine the distribution.

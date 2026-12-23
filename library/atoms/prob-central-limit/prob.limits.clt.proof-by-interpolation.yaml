@@ -1,0 +1,87 @@
+id: prob.limits.clt.proof-by-interpolation
+kind: proof
+cluster: prob-central-limit
+status: draft
+title: Turn the sum slowly into a normal variable
+gist: Rotate from the normal variable to the sum, and the speed of every smooth mean on the way is almost zero.
+body: |-
+  *The idea*
+
+  Let $Z$ be normal and independent of the sum $S$. The variable $\sqrt\tau\,S+\sqrt{1-\tau}\,Z$ is $Z$ for $\tau=0$ and $S$ for $\tau=1$, and it always has the variance $1$. Compute the derivative of a smooth mean along this path. The normal variable and the sum pull in opposite directions, and each of the two pulls is half the mean of a second derivative.
+
+  *The argument*
+
+  Replace $X_i$ by $\frac{X_i-m}s$. So let $m=0$ and $s=1$, and let $S=S_n=\frac{X_1+\cdots+X_n}{\sqrt n}$. We may enlarge the probability space such that there is a normal $Z$ with mean $0$ and variance $1$ that is independent of the $X_i$. Let $g$ be bounded with three bounded continuous derivatives, and let $c$ be a bound for $|g'|$, $|g''|$ and $|g'''|$. For $0\le\tau\le1$ let
+  $$U_\tau=\sqrt\tau\,S+\sqrt{1-\tau}\,Z,\qquad\varphi(\tau)=E(g(U_\tau)).$$
+
+  *Step 1.* The function $\varphi$ is continuous on $[0,1]$, and for $0<\tau<1$
+  $$\varphi'(\tau)=\frac12E\Bigl(g'(U_\tau)\frac S{\sqrt\tau}\Bigr)-\frac12E\Bigl(g'(U_\tau)\frac Z{\sqrt{1-\tau}}\Bigr).$$
+  Continuity follows from [[ana.measure.dominated]], since $g$ is bounded and continuous. For $\tau$ in an interval $[\eta,1-\eta]$ with $\eta>0$ the derivative of $g(U_\tau)$ in $\tau$ is at most $\frac c{2\sqrt\eta}(|S|+|Z|)$ in absolute value. This has a finite mean, so one may differentiate under the mean.
+
+  *Step 2.* For $0<\tau<1$ we have $E\Bigl(g'(U_\tau)\frac Z{\sqrt{1-\tau}}\Bigr)=E(g''(U_\tau))$. If $k$ is bounded with a bounded continuous derivative, then $k(x)e^{-x^2/2}$ tends to $0$ for $x\to\pm\infty$, and integration of its derivative gives $E(Zk(Z))=E(k'(Z))$. For each fixed value $v$ of $S$ use this for $k(x)=g'(\sqrt\tau\,v+\sqrt{1-\tau}\,x)$, where $k'(x)=\sqrt{1-\tau}\,g''(\sqrt\tau\,v+\sqrt{1-\tau}\,x)$. Then take the mean over $S$, which is independent of $Z$.
+
+  *Step 3.* With $Y=\sqrt{\frac\tau n}\,X_1$ and $V=U_\tau-Y$ we have for $0<\tau<1$ that $E\Bigl(g'(U_\tau)\frac S{\sqrt\tau}\Bigr)=E\Bigl(X_1^2\int_0^1g''(V+\theta Y)\,d\theta\Bigr)$. By symmetry $E(g'(U_\tau)S)=\sqrt n\,E(g'(U_\tau)X_1)$. As $V$ and $X_1$ are independent and $E(X_1)=0$, we have $E(g'(V)X_1)=0$. Subtract this and use $g'(V+Y)-g'(V)=Y\int_0^1g''(V+\theta Y)d\theta$. The factors are $\frac1{\sqrt\tau}\cdot\sqrt n\cdot\sqrt{\frac\tau n}=1$.
+
+  *Step 4.* For $0<\tau<1$ we have $|\varphi'(\tau)|\le r_n$ with $r_n=\frac c2E\Bigl((1+X_1^2)\min\Bigl(2,\frac{|X_1|}{\sqrt n}\Bigr)\Bigr)$. As $E(X_1^2)=1$ and $V$ is independent of $X_1$, we have $E(X_1^2g''(V))=E(g''(V))$. So by the first three steps
+  $$2\varphi'(\tau)=E\Bigl(X_1^2\int_0^1\bigl(g''(V+\theta Y)-g''(V)\bigr)d\theta\Bigr)-E\bigl(g''(V+Y)-g''(V)\bigr).$$
+  Each difference is at most $c\min(2,|Y|)$, and $|Y|\le\frac{|X_1|}{\sqrt n}$.
+
+  *Step 5.* The theorem holds. By the mean value theorem $|E(g(S_n))-E(g(Z))|=|\varphi(1)-\varphi(0)|\le r_n$. The function in the mean $r_n$ tends to $0$ and is at most $2(1+X_1^2)$. By [[ana.measure.dominated]] $r_n\to0$. Use [[prob.limits.weak]] (3). $\blacksquare$
+
+  *Remarks*
+
+  All summands change at the same time, so there is no order in which they are exchanged. The proof uses the normal law only through the identity $E(Zk(Z))=E(k'(Z))$. For vectors the same path compares two normal laws with different covariances.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.limits.clt
+requires:
+- atom: prob.limits.weak
+  capability: apply
+  reason: Test the convergence with smooth functions only.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Differentiate under the mean, and let the speed tend to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The function $\varphi$ is continuous on $[0,1]$, and for $0<\tau<1$ $\varphi'(\tau)=\frac12E\Bigl(g'(U_\tau)\frac
+    S{\sqrt\tau}\Bigr)-\frac12E\Bigl(g'(U_\tau)\frac Z{\sqrt{1-\tau}}\Bigr)$.
+  title: The speed ;
+- id: s2
+  output: For $0<\tau<1$ we have $E\Bigl(g'(U_\tau)\frac Z{\sqrt{1-\tau}}\Bigr)=E(g''(U_\tau))$.
+  title: The part of the normal variable ;
+- id: s3
+  output: With $Y=\sqrt{\frac\tau n}\,X_1$ and $V=U_\tau-Y$ we have for $0<\tau<1$ that $E\Bigl(g'(U_\tau)\frac
+    S{\sqrt\tau}\Bigr)=E\Bigl(X_1^2\int_0^1g''(V+\theta Y)\,d\theta\Bigr)$.
+  title: The part of the sum ;
+- id: s4
+  output: For $0<\tau<1$ we have $|\varphi'(\tau)|\le r_n$ with $r_n=\frac c2E\Bigl((1+X_1^2)\min\Bigl(2,\frac{|X_1|}{\sqrt
+    n}\Bigr)\Bigr)$.
+  title: The speed is small
+  after:
+  - s1
+  - s2
+  - s3
+- id: s5
+  output: The theorem holds.
+  title: The limit
+  after:
+  - s4
+hypotheses:
+- hypothesis: the summands are independent with the same distribution
+  used_in:
+  - s3
+  - s4
+- hypothesis: the mean is m and the variance is positive and finite
+  used_in:
+  - s1
+  - s3
+  - s4

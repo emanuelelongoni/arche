@@ -1,0 +1,25 @@
+id: prob.central-limit.stable
+kind: statement
+cluster: prob-central-limit
+status: draft
+title: Symmetric stable laws
+gist: Laws that keep their shape under addition of independent copies form a family with one exponent between zero
+  and two.
+body: |-
+  Let $X$ be a real random variable that is not almost surely $0$ and is symmetric, that is, $X$ and $-X$ have the same distribution. Let $X'$ be independent of $X$ with the same distribution. Call $X$ *stable* if for all $a,b>0$ there is $c>0$ such that $aX+bX'$ and $cX$ have the same distribution.
+
+  (a) If $X$ is stable, there are numbers $0<\alpha\le2$ and $\gamma>0$ with
+  $$E(e^{itX})=e^{-\gamma|t|^\alpha}\qquad(t\in\mathbb R).$$
+  Then $c^\alpha=a^\alpha+b^\alpha$ in the definition.
+
+  (b) For all $0<\alpha\le2$ and $\gamma>0$ there is a symmetric random variable with this characteristic function. It is stable.
+
+  (c) If $X_1,X_2,\ldots$ are independent with the distribution in (b), then $n^{-1/\alpha}(X_1+\cdots+X_n)$ has this distribution for every $n\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.levy
+  capability: read
+  reason: Know the characteristic function of a random variable.

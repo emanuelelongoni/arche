@@ -1,0 +1,87 @@
+id: prob.limits.clt.proof-by-moments
+kind: proof
+cluster: prob-central-limit
+status: draft
+title: The recursion of the pairings
+gist: After cutting off large values, the moments of the sum satisfy in the limit the recursion that counts pairings.
+body: |-
+  *The idea*
+
+  Take the power $T^{k+1}$ of a sum $T$ of $n$ small independent variables with mean $0$ and write one factor as a sum. By symmetry one summand $\xi$ is enough. It must meet itself a second time, or the mean is $0$. There are $k$ places where this can happen, and to meet a third time costs too much. This gives $E(T^{k+1})\approx k\,E(T^{k-1})$, the recursion of the normal moments. The higher moments of the $X_i$ need not exist, so the large values are cut off first.
+
+  *The argument*
+
+  Replace $X_i$ by $\frac{X_i-m}s$. So let $m=0$ and $s=1$, and let $a(\varepsilon,n)=E\bigl(X_1^21_{|X_1|>\varepsilon\sqrt n}\bigr)$.
+
+  *Step 1.* There are numbers $\varepsilon_n>0$ with $\varepsilon_n\to0$ and $\varepsilon_n^{-2}a(\varepsilon_n,n)\to0$ for $n\to\infty$. For each fixed $\varepsilon$ we have $a(\varepsilon,n)\to0$ by [[ana.measure.dominated]], because $X_1^2$ has a finite mean. So there are $1<N_1<N_2<\cdots$ with $a(\frac1j,n)\le j^{-3}$ for all $n\ge N_j$. Let $\varepsilon_n=\frac1j$ for $N_j\le n<N_{j+1}$, and $\varepsilon_n=1$ for $n<N_1$. Then $\varepsilon_n^{-2}a(\varepsilon_n,n)\le\frac1j$ for $N_j\le n<N_{j+1}$.
+
+  From now on write $a_n=a(\varepsilon_n,n)$. Let $Y_{n,i}=X_i$ if $|X_i|\le\varepsilon_n\sqrt n$, and $Y_{n,i}=0$ otherwise. Let $\xi_{n,i}=\frac{Y_{n,i}-E(Y_{n,i})}{\sqrt n}$ and $T_n=\xi_{n,1}+\cdots+\xi_{n,n}$.
+
+  *Step 2.* For every $\delta>0$ we have $P(|S_n-T_n|>\delta)\to0$. As $E(X_1)=0$, $|E(Y_{n,1})|=|E(X_11_{|X_1|>\varepsilon_n\sqrt n})|\le\frac{a_n}{\varepsilon_n\sqrt n}$. If $X_i=Y_{n,i}$ for all $i\le n$, then $|S_n-T_n|=\sqrt n\,|E(Y_{n,1})|\le\frac{a_n}{\varepsilon_n}$, and this tends to $0$. The other case has at most the probability $nP(|X_1|>\varepsilon_n\sqrt n)\le\frac{a_n}{\varepsilon_n^2}\to0$.
+
+  *Step 3.* The variables $\xi_{n,i}$ satisfy $E(\xi_{n,i})=0$, $|\xi_{n,i}|\le2\varepsilon_n$, $nE(\xi_{n,i}^2)\to1$, and $nE(|\xi_{n,i}|^r)\le(2\varepsilon_n)^{r-2}$ for all $r\ge2$. The first two claims are clear. We have $nE(\xi_{n,i}^2)=E(Y_{n,i}^2)-E(Y_{n,i})^2=1-a_n-E(Y_{n,i})^2$. This is at most $1$ and tends to $1$. The last claim follows with $|\xi|^r\le(2\varepsilon_n)^{r-2}\xi^2$.
+
+  *Step 4.* For every $k\ge0$ we have $E(T_n^k)\to E(Z^k)$, where $Z$ is normal with mean $0$ and variance $1$. Let $\xi=\xi_{n,n}$ and $T_n'=T_n-\xi$, which are independent. We show by induction on $k$ that both $E(T_n^k)$ and $E(T_n'^k)$ tend to $\mu_k=E(Z^k)$. This is clear for $k=0$, and for $k=1$ all these means are $0$. Let $k\ge1$ and let the claim hold for the numbers up to $k$. By symmetry and independence
+  $$E(T_n^{k+1})=nE(\xi T_n^k)=\sum_{r=0}^k\binom kr\,nE(\xi^{r+1})\,E(T_n'^{k-r}).$$
+  The term with $r=0$ is $0$. The term with $r=1$ tends to $k\mu_{k-1}$. In the terms with $r\ge2$ the factor $nE(\xi^{r+1})$ is at most $(2\varepsilon_n)^{r-1}$ in absolute value, and the last factor converges, so these terms tend to $0$. By [[prob.central-limit.moments]] (a) $k\mu_{k-1}=\mu_{k+1}$. So $E(T_n^{k+1})\to\mu_{k+1}$. Finally
+  $$E(T_n^{k+1})-E(T_n'^{k+1})=\sum_{r=1}^{k+1}\binom{k+1}rE(\xi^r)E(T_n'^{k+1-r})\to0,$$
+  because $|E(\xi^r)|\le(2\varepsilon_n)^r$ and the other factors converge.
+
+  *Step 5.* The theorem holds. By the fourth step and [[prob.central-limit.moments]] (b) $T_n$ converges in distribution to $Z$. Let $g$ be bounded with a bounded derivative, $|g|\le c$ and $|g'|\le c$. For $\delta>0$ we have $|E(g(S_n))-E(g(T_n))|\le c\delta+2cP(|S_n-T_n|>\delta)$. By the second step the upper limit is at most $c\delta$ for every $\delta>0$. So $E(g(S_n))\to E(g(Z))$. Use [[prob.limits.weak]] (3). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.limits.clt
+requires:
+- atom: prob.central-limit.moments
+  capability: apply
+  reason: Conclude convergence in distribution from the limits of all moments.
+- atom: prob.limits.weak
+  capability: apply
+  reason: Pass from the cut variables back to the given ones.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Show that the cut-off part of the variance tends to zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are numbers $\varepsilon_n>0$ with $\varepsilon_n\to0$ and $\varepsilon_n^{-2}a(\varepsilon_n,n)\to0$
+    for $n\to\infty$.
+  title: Where to cut ;
+- id: s2
+  output: For every $\delta>0$ we have $P(|S_n-T_n|>\delta)\to0$.
+  title: Nothing is lost
+  after:
+  - s1
+- id: s3
+  output: The variables $\xi_{n,i}$ satisfy $E(\xi_{n,i})=0$, $|\xi_{n,i}|\le2\varepsilon_n$, $nE(\xi_{n,i}^2)\to1$,
+    and $nE(|\xi_{n,i}|^r)\le(2\varepsilon_n)^{r-2}$ for all $r\ge2$.
+  title: The cut summands
+  after:
+  - s1
+- id: s4
+  output: For every $k\ge0$ we have $E(T_n^k)\to E(Z^k)$, where $Z$ is normal with mean $0$ and variance $1$.
+  title: The moments converge
+  after:
+  - s3
+- id: s5
+  output: The theorem holds.
+  title: The limit
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: the summands are independent with the same distribution
+  used_in:
+  - s2
+  - s4
+- hypothesis: the mean is m and the variance is positive and finite
+  used_in:
+  - s1
+  - s2
+  - s3

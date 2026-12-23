@@ -1,0 +1,64 @@
+id: prob.central-limit.moments.proof
+kind: proof
+cluster: prob-central-limit
+status: draft
+title: Taylor's formula for the rotating number
+gist: Finitely many moments fix the characteristic function up to an error that is tiny for the normal moments.
+body: |-
+  *The idea*
+
+  The number $\frac{(2j)!}{2^jj!}$ counts the ways to divide $2j$ people into pairs. It is much smaller than $(2j)!$. So the Taylor series of the characteristic function has small rests, and the first moments are enough.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The function $x^ke^{-x^2/2}$ tends to $0$ for $x\to\pm\infty$ and has the derivative $(kx^{k-1}-x^{k+1})e^{-x^2/2}$. Integrate this over $\mathbb R$ to get $E(Z^{k+1})=kE(Z^{k-1})$ for $k\ge1$, and for $k=0$ to get $E(Z)=0$. So the odd moments are $0$, and $E(Z^{2j})=(2j-1)(2j-3)\cdots3\cdot1=\frac{(2j)!}{2^jj!}$.
+
+  *Step 2.* For every random variable $X$ with finite moments, all real $t$ and all $j\ge1$
+  $$\Bigl|E(e^{itX})-\sum_{k<2j}\frac{(it)^k}{k!}E(X^k)\Bigr|\le\frac{t^{2j}}{(2j)!}E(X^{2j}).$$
+  For real $x$ Taylor's formula gives $\bigl|e^{ix}-\sum_{k<2j}\frac{(ix)^k}{k!}\bigr|\le\frac{x^{2j}}{(2j)!}$. Put $x=tX$ and take the mean.
+
+  *Step 3.* For every real $t$ we have $E(e^{itX_n})\to E(e^{itZ})$. Fix $t$ and $j$, and use the second step for $X_n$ and for $Z$. The two sums over $k<2j$ approach each other for $n\to\infty$. So the upper limit of $|E(e^{itX_n})-E(e^{itZ})|$ is at most
+  $$\frac{2t^{2j}}{(2j)!}E(Z^{2j})=\frac2{j!}\Bigl(\frac{t^2}2\Bigr)^j.$$
+  This holds for every $j$, and for $j\to\infty$ the right side tends to $0$.
+
+  *Step 4.* Part (b) holds. The characteristic function of $Z$ is continuous. By [[prob.limits.levy]] (c) $X_n$ converges in distribution to a variable with this characteristic function, and by (b) there it has the distribution of $Z$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.central-limit.moments
+requires:
+- atom: prob.limits.levy
+  capability: apply
+  reason: Pass from characteristic functions to distributions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The normal moments ;
+- id: s2
+  output: For every random variable $X$ with finite moments, all real $t$ and all $j\ge1$ $\Bigl|E(e^{itX})-\sum_{k<2j}\frac{(it)^k}{k!}E(X^k)\Bigr|\le\frac{t^{2j}}{(2j)!}E(X^{2j})$.
+  title: An error from moments ;
+- id: s3
+  output: For every real $t$ we have $E(e^{itX_n})\to E(e^{itZ})$.
+  title: The characteristic functions converge
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Conclusion
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: all moments of the variables are finite
+  used_in:
+  - s2
+- hypothesis: the moments converge to the normal ones
+  used_in:
+  - s3

@@ -1,0 +1,82 @@
+id: prob.central-limit.poisson.proof
+kind: proof
+cluster: prob-central-limit
+status: draft
+title: Stein's equation for whole numbers
+gist: The Poisson law satisfies a difference equation, and its solutions have small differences.
+body: |-
+  *The idea*
+
+  This is a proof by Chen. If $\Pi$ is a Poisson variable with the parameter $\lambda$, then $E(\lambda g(\Pi+1)-\Pi g(\Pi))=0$ for bounded $g$. For the sum $W$ the same number can be computed by leaving out one summand. It contains only differences $g(j+1)-g(j)$, so everything depends on a good bound for these.
+
+  *The argument*
+
+  Let $\pi(j)=e^{-\lambda}\frac{\lambda^j}{j!}$ and $\pi(A)=\sum_{j\in A}\pi(j)$, and let $F(j)=\pi(0)+\cdots+\pi(j)$, $F(-1)=0$.
+
+  *Step 1.* For each set $A$ of integers $\ge0$ there is a function $g_A$ on $\{1,2,\ldots\}$ with
+  $$\lambda g_A(j+1)-jg_A(j)=1_A(j)-\pi(A)\quad(j\ge0),\qquad\lambda \pi(j)\,g_A(j+1)=\sum_{i=0}^j\pi(i)\bigl(1_A(i)-\pi(A)\bigr).$$
+  For $j=0$ the member $jg_A(j)$ is read as $0$. Define $g_A$ by the second formula. As $j\pi(j)=\lambda \pi(j-1)$, the difference of this formula for $j$ and for $j-1$ is $\pi(j)$ times the first formula.
+
+  *Step 2.* For a set $\{k\}$ with one element, $g_k=g_{\{k\}}$ satisfies $g_k(j+1)\le g_k(j)$ for all $j\ge1$ with $j\ne k$. By the second formula of the first step
+  $$g_k(j+1)=-\pi(k)\frac{F(j)}{\lambda \pi(j)}\ \ (j<k),\qquad g_k(j+1)=\pi(k)\frac{1-F(j)}{\lambda \pi(j)}\ \ (j\ge k).$$
+  Now $\frac{F(j)}{\pi(j)}=\sum_{r=0}^j\frac{j(j-1)\cdots(j-r+1)}{\lambda^r}$ increases with $j$, and $\frac{1-F(j)}{\pi(j)}=\sum_{r\ge1}\frac{\lambda^r}{(j+1)\cdots(j+r)}$ decreases. So $g_k$ decreases on $\{1,\ldots,k\}$ and on $\{k+1,k+2,\ldots\}$.
+
+  *Step 3.* For every $A$ and every $j\ge1$ we have $|g_A(j+1)-g_A(j)|\le\frac{1-e^{-\lambda}}\lambda$. For $A=\{j\}$ the second step gives
+  $$g_j(j+1)-g_j(j)=\frac1\lambda\Bigl(1-F(j)+\frac{\pi(j)}{\pi(j-1)}F(j-1)\Bigr)=\frac1\lambda\Bigl(\sum_{i>j}\pi(i)+\sum_{i=0}^{j-1}\frac\lambda j\pi(i)\Bigr).$$
+  For $i\le j-1$ we have $\frac\lambda j\pi(i)=\frac{i+1}j\pi(i+1)\le \pi(i+1)$. So the difference is at most $\frac1\lambda\sum_{i\ge1}\pi(i)=\frac{1-e^{-\lambda}}\lambda$. By the second formula of the first step $g_A(j)=\sum_{k\in A}g_k(j)$ for every $A$. In the sum for $g_A(j+1)-g_A(j)$ only the member with $k=j$ can be positive. So $g_A(j+1)-g_A(j)\le\frac{1-e^{-\lambda}}\lambda$. For the complement $A'$ of $A$ we have $g_A+g_{A'}=0$, because the right side of the equation is $0$ for the set of all integers $\ge0$. This gives the bound from below.
+
+  *Step 4.* With $W_i=W-X_i$, every function $g$ on $\{1,2,\ldots\}$ satisfies $E(\lambda g(W+1)-Wg(W))=\sum_ip_i^2E\bigl(g(W_i+2)-g(W_i+1)\bigr)$. As $X_i$ has the values $0$ and $1$, $X_ig(W)=X_ig(W_i+1)$. As $X_i$ and $W_i$ are independent, $E(X_ig(W))=p_iE(g(W_i+1))$. So the left side is $\sum_ip_iE\bigl(g(W+1)-g(W_i+1)\bigr)$. The difference is $0$ if $X_i=0$, and it is $g(W_i+2)-g(W_i+1)$ if $X_i=1$. Use the independence again.
+
+  *Step 5.* The theorem holds. Put $W$ in place of $j$ in the equation for $g_A$ and take the mean: $P(W\in A)-\pi(A)=E(\lambda g_A(W+1)-Wg_A(W))$. By the third and the fourth step this is at most $\frac{1-e^{-\lambda}}\lambda\sum p_i^2$ in absolute value. Finally $1-e^{-\lambda}\le\min(1,\lambda)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.central-limit.poisson
+requires:
+- atom: prob.limits.poisson
+  capability: read
+  reason: Use the formula for the Poisson probabilities.
+relations:
+- relation: contrasts-with
+  target: prob.limits.poisson.proof-by-coupling
+  reason: There both variables live on one space, and the bound has no factor that improves for large parameters.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each set $A$ of integers $\ge0$ there is a function $g_A$ on $\{1,2,\ldots\}$ with $\lambda g_A(j+1)-jg_A(j)=1_A(j)-\pi(A)\quad(j\ge0),\qquad\lambda
+    \pi(j)\,g_A(j+1)=\sum_{i=0}^j\pi(i)\bigl(1_A(i)-\pi(A)\bigr)$.
+  title: The equation ;
+- id: s2
+  output: For a set $\{k\}$ with one element, $g_k=g_{\{k\}}$ satisfies $g_k(j+1)\le g_k(j)$ for all $j\ge1$ with
+    $j\ne k$.
+  title: The solution for one point
+  after:
+  - s1
+- id: s3
+  output: For every $A$ and every $j\ge1$ we have $|g_A(j+1)-g_A(j)|\le\frac{1-e^{-\lambda}}\lambda$.
+  title: Small differences
+  after:
+  - s2
+- id: s4
+  output: With $W_i=W-X_i$, every function $g$ on $\{1,2,\ldots\}$ satisfies $E(\lambda g(W+1)-Wg(W))=\sum_ip_i^2E\bigl(g(W_i+2)-g(W_i+1)\bigr)$.
+  title: Leave one out ;
+- id: s5
+  output: The theorem holds.
+  title: The bound
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: the variables are independent
+  used_in:
+  - s4
+- hypothesis: the parameter is positive
+  used_in:
+  - s1
+  - s3

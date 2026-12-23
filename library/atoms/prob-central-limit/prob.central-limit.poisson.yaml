@@ -1,0 +1,24 @@
+id: prob.central-limit.poisson
+kind: statement
+cluster: prob-central-limit
+status: draft
+title: A Poisson approximation with an error for all sets
+gist: A sum of independent rare events is close to a Poisson variable, and the error does not grow when the number
+  of events grows.
+body: |-
+  Let $X_1,\ldots,X_m$ be independent random variables with the values $0$ and $1$, $P(X_i=1)=p_i$. Let $W=X_1+\cdots+X_m$ and $\lambda=p_1+\cdots+p_m$, and let $\Pi$ have the Poisson distribution with the parameter $\lambda$. Suppose that $\lambda>0$. Then for every set $A$ of integers $\ge0$
+  $$|P(W\in A)-P(\Pi\in A)|\le\frac{1-e^{-\lambda}}\lambda\sum_{i=1}^mp_i^2\le\min\Bigl(1,\frac1\lambda\Bigr)\sum_{i=1}^mp_i^2.$$
+
+  For $\lambda=0$ both variables are $0$. If all $p_i=p$, the bound is at most $p$, for every number $m$ of trials.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.limits.poisson
+  capability: read
+  reason: Know the Poisson distribution and the limit of rare events.
+relations:
+- relation: illuminates
+  target: prob.limits.poisson
+  reason: It bounds the error for one sum and for every set.

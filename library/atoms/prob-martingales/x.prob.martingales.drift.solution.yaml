@@ -39,10 +39,16 @@ steps:
 - id: s2
   output: $E(\tau)=\frac a{p-q}$.
   title: The time
-  after:
-  - s1
 - id: s3
   output: The probability of ever reaching $-b$ is $\varrho^b$ with $\varrho=\frac qp<1$.
   title: The depth
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Martingales/Drift.lean
+  declaration: Arche.Lessons.Martingales.Drift.drift
+  scope: 'Both parts for a walk with independent steps on any probability space; the steps take the values +1 and
+    -1 at every point, with P(+1)=p, 1/2<p<1. The mean of τ is a value in [0,∞], so its finiteness is part of (a).
+    The three steps of the text: blocks of a+b upward steps give E(σ)<∞; the times min(τ,n) bound E(τ), and the
+    certified theorem on stopping (Stopping.lean), condition (b), gives the value; condition (a) of the same theorem
+    for (q/p)^{S_n} gives 1=P(S_σ=-b)ϱ^{-b}+P(S_σ=a)ϱ^a, and a→∞.'

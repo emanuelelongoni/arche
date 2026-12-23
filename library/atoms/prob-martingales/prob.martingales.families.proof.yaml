@@ -51,3 +51,13 @@ steps:
   title: Exponential growth
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Martingales/Families.lean
+  declaration: Arche.Lessons.Martingales.Families.families
+  scope: 'Parts (a) to (d). The process is Z_0=1, Z_{n+1}=ξ(n,0)+…+ξ(n,Z_n-1) for a table ξ of independent variables
+    on any probability space with P(ξ(n,i)=k)=p_k and p_1≠1; nothing about q, the generating function or the later
+    families is assumed, and μ is a value in [0,∞]. The steps are those of the text. That the descendants of the
+    children are independent copies of the process is proved for the law of the whole sequence of sizes (FamiliesLaw.lean:
+    a family with k+l founders has the law of the sum of two independent ones) and used for q_{n+1}=f(q_n) and for
+    P(W=0)=f(P(W=0)); part (b) bounds the number of returns by (1-a_k)^j; part (d) applies the certified theorem
+    on square-bounded martingales (Square.lean).'

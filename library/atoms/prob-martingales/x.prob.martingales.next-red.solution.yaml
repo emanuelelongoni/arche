@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $M_n$ be the proportion of red cards among the $52-n$ cards that remain after $n$ cards, $0\le n\le51$. This is a martingale. If $r$ of $m\ge2$ remaining cards are red, the next one is red with probability $\frac rm$. So the mean of the next proportion is $\frac rm\cdot\frac{r-1}{m-1}+\frac{m-r}m\cdot\frac r{m-1}=\frac rm$.
+  *Step 1.* The proportion $M_n$ of red cards among the $52-n$ cards that remain after $n$ cards, $0\le n\le51$, is a martingale. If $r$ of $m\ge2$ remaining cards are red, the next one is red with probability $\frac rm$. So the mean of the next proportion is $\frac rm\cdot\frac{r-1}{m-1}+\frac{m-r}m\cdot\frac r{m-1}=\frac rm$.
 
   *Step 2.* Each strategy wins with probability $\frac12$. Let $\tau\le51$ be the number of the cards seen when you say "now". Given these cards, you win with the probability $M_\tau$. So the probability is $E(M_\tau)=M_0=\frac12$. $\blacksquare$
 
@@ -36,10 +36,20 @@ parts:
   title: Remarks
 steps:
 - id: s1
-  output: Let $M_n$ be the proportion of red cards among the $52-n$ cards that remain after $n$ cards, $0\le n\le51$.
+  output: The proportion $M_n$ of red cards among the $52-n$ cards that remain after $n$ cards, $0\le n\le51$, is
+    a martingale.
   title: The proportion
 - id: s2
   output: Each strategy wins with probability $\frac12$.
   title: Every strategy
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Martingales/NextRed.lean
+  declaration: Arche.Lessons.Martingales.NextRed.half
+  scope: The shuffled pack is a uniformly distributed permutation of 52 numbered cards of which 26 are red, the
+    information after n cards is the σ-algebra of the first n cards, and a strategy is any stopping time τ≤51 (τ=51
+    if "now" is never said); every one wins with probability 1/2. That the next card is red with probability r/m
+    given the cards seen is proved by exchanging two unseen places; then the proportion is shown to be a martingale
+    and is stopped at τ, using the certified stopping lemma for bounded times. The remark about the last card is
+    not formalised separately.

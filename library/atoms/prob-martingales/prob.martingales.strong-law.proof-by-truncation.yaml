@@ -14,10 +14,10 @@ body: |-
 
   Write $X_i$ as a difference of its positive and negative part. So let $X_i\ge0$ and $m=E(X_1)$.
 
-  *Step 1.* Let $Y_i=X_i$ if $X_i\le i$ and $Y_i=0$ otherwise, and $T_n=Y_1+\cdots+Y_n$. Then $\frac{S_n-T_n}n\to0$ almost surely, $\frac{E(T_n)}n\to m$, and $\sum_i\frac{E(Y_i^2)}{i^2}<\infty$. We have $\sum_iP(X_i\ne Y_i)=\sum_iP(X_1>i)\le E(X_1)$. By the lemma of Borel and Cantelli almost surely $X_i\ne Y_i$ only for finitely many $i$. The second claim holds since $E(Y_i)\to m$. For $x\ge1$ we have $\sum_{i\ge x}\frac1{i^2}\le\frac2x$. So
+  *Step 1.* If $Y_i=X_i$ for $X_i\le i$ and $Y_i=0$ otherwise, and $T_n=Y_1+\cdots+Y_n$, then $\frac{S_n-T_n}n\to0$ almost surely, $\frac{E(T_n)}n\to m$, and $\sum_i\frac{E(Y_i^2)}{i^2}<\infty$. We have $\sum_iP(X_i\ne Y_i)=\sum_iP(X_1>i)\le E(X_1)$. By the lemma of Borel and Cantelli almost surely $X_i\ne Y_i$ only for finitely many $i$. The second claim holds since $E(Y_i)\to m$. For $x\ge1$ we have $\sum_{i\ge x}\frac1{i^2}\le\frac2x$. So
   $$\sum_i\frac{E(Y_i^2)}{i^2}=E\Bigl(X_1^2\sum_{i\ge1,\,i\ge X_1}\frac1{i^2}\Bigr)\le E\Bigl(\frac{2X_1^2}{\max(X_1,1)}\Bigr)\le2m.$$
 
-  *Step 2.* Let $\alpha>1$, and let $k_n$ be the greatest integer with $k_n\le\alpha^n$. Then $\frac{S_{k_n}}{k_n}\to m$ almost surely. For $r>0$ Chebyshev's inequality gives
+  *Step 2.* If $\alpha>1$ and $k_n$ is the greatest integer with $k_n\le\alpha^n$, then $\frac{S_{k_n}}{k_n}\to m$ almost surely. For $r>0$ Chebyshev's inequality gives
   $$\sum_nP\bigl(|T_{k_n}-E(T_{k_n})|>rk_n\bigr)\le\frac1{r^2}\sum_n\frac1{k_n^2}\sum_{i\le k_n}E(Y_i^2)=\frac1{r^2}\sum_iE(Y_i^2)\sum_{n:\,k_n\ge i}\frac1{k_n^2}.$$
   Since $k_n\ge\frac{\alpha^n}2$, the inner sum is at most $\sum_{\alpha^n\ge i}\frac4{\alpha^{2n}}\le\frac4{(1-\alpha^{-2})i^2}$. So by the first step the whole sum is finite. By the lemma of Borel and Cantelli $\frac{T_{k_n}-E(T_{k_n})}{k_n}\to0$ almost surely. Use the first step.
 
@@ -31,6 +31,9 @@ requires:
 - atom: prob.finite.markov-chebyshev
   capability: apply
   reason: Bound the deviations by variances.
+- atom: ana.measure.borel-cantelli
+  capability: apply
+  reason: Conclude from finite sums of probabilities that only finitely many exceptions occur.
 parts:
 - id: idea
   title: The idea
@@ -38,10 +41,12 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $Y_i=X_i$ if $X_i\le i$ and $Y_i=0$ otherwise, and $T_n=Y_1+\cdots+Y_n$.
+  output: If $Y_i=X_i$ for $X_i\le i$ and $Y_i=0$ otherwise, and $T_n=Y_1+\cdots+Y_n$, then $\frac{S_n-T_n}n\to0$
+    almost surely, $\frac{E(T_n)}n\to m$, and $\sum_i\frac{E(Y_i^2)}{i^2}<\infty$.
   title: Cut off large values
 - id: s2
-  output: Let $\alpha>1$, and let $k_n$ be the greatest integer with $k_n\le\alpha^n$.
+  output: If $\alpha>1$ and $k_n$ is the greatest integer with $k_n\le\alpha^n$, then $\frac{S_{k_n}}{k_n}\to m$
+    almost surely.
   title: A sparse sequence
   after:
   - s1
@@ -50,3 +55,11 @@ steps:
   title: All times
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Martingales/StrongLawTruncation.lean
+  declaration: Arche.Lessons.Martingales.StrongLawTruncation.strongLaw
+  scope: 'The strong law for independent, identically distributed, integrable real variables on any probability
+    space, by Etemadi''s three steps: cut-off at i with the estimates ∑P(X>i)≤E(X), E(T_n)/n→m and ∑E(Y_i²)/i²≤2m,
+    Chebyshev and Borel–Cantelli along k_n=⌊αⁿ⌋, and the squeeze between m/α and αm for α=1+1/j; the reduction to
+    X≥0 is by positive and negative parts. The declaration `pairwise` proves it for variables independent only in
+    pairs, as the text remarks. Nothing from Mathlib''s file on the strong law is used.'

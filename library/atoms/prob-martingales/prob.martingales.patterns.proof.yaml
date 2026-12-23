@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Consider the following game. Before the $n$-th draw a new gambler comes with the amount $1$ and bets it on $w_1$. If a gambler has won $j<l$ times in a row, they bet the whole amount on $w_{j+1}$ in the next draw. If someone bets $x$ on the letter $a$, they get $\frac x{p(a)}$ if $a$ is drawn, and otherwise $0$. Whoever has lost, or has completed the word, stops playing. Each bet is fair. So $M_n=G_n-n$ is a martingale, where $G_n$ is the total amount that all gamblers have after the $n$-th draw. At most $l$ gamblers play at the same time. So the steps of $M$ are bounded until the time $T$.
+  *Step 1.* In the game described here, $M_n=G_n-n$ is a martingale with bounded steps, where $G_n$ is the total amount that all gamblers have after the $n$-th draw. Before the $n$-th draw a new gambler comes with the amount $1$ and bets it on $w_1$. If a gambler has won $j<l$ times in a row, they bet the whole amount on $w_{j+1}$ in the next draw. If someone bets $x$ on the letter $a$, they get $\frac x{p(a)}$ if $a$ is drawn, and otherwise $0$. Whoever has lost, or has completed the word, stops playing. Each bet is fair. So $M$ is a martingale. At most $l$ gamblers play at the same time, and none of them ever has more than $\frac1{p(w_1)\cdots p(w_l)}$. So the steps of $M$ are bounded, also after the time $T$.
 
   *Step 2.* $E(T)<\infty$. In each block of $l$ draws the word appears with the probability $\varrho=p(w_1)\cdots p(w_l)>0$, independently for disjoint blocks. So $P(T>jl)\le(1-\varrho)^j$.
 
@@ -33,7 +33,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Consider the following game.
+  output: In the game described here, $M_n=G_n-n$ is a martingale with bounded steps, where $G_n$ is the total amount
+    that all gamblers have after the $n$-th draw.
   title: The game
 - id: s2
   output: $E(T)<\infty$.
@@ -44,3 +45,11 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Martingales/Patterns.lean
+  declaration: Arche.Lessons.Martingales.Patterns.waiting
+  scope: 'The formula for a word of length l≥1 over a finite alphabet and independent draws on any probability space,
+    with E(T) as a value in [0,∞]. The gamblers of the text are formalised one by one: what each has after n draws,
+    the martingale "income minus payments" with bounded steps, E(T)<∞ by disjoint blocks, and the income at the
+    time T, which is the sum over the overlaps because the earlier gamblers have lost. The certified theorem on
+    stopping (Stopping.lean), condition (b), is applied.'

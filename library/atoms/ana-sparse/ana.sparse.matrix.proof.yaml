@@ -57,3 +57,10 @@ hypotheses:
 - hypothesis: The columns of $V$ are orthonormal.
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Sparse/RangeFinder.lean
+  declaration: Arche.Lessons.Sparse.RangeFinder.range_of_products
+  scope: 'Everything: (a), (b) for every singular value decomposition as in lin.svd.existence, and the remark that
+    PA has rank at most ℓ. P is the matrix of the orthogonal projection onto the span of the columns of AΩ. The
+    proof compares column by column with A - AΩX, takes X = RVᵀ and Pythagoras for each row, and computes the rest
+    in the basis v; Mathlib supplies only the nearest-point property of the projection.'

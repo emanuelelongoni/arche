@@ -65,3 +65,12 @@ hypotheses:
 - hypothesis: $(2s-1)\mu(A)<1$.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Sparse/Greedy.lean
+  declaration: Arche.Lessons.Sparse.Greedy.greedy
+  scope: A run is a sequence of sets S_k and residuals r_k that satisfies the two rules, with an arbitrary choice
+    among the largest products and a nearest point of the span. Every run has at most s rounds, its residual is
+    zero exactly after round s, and then S_s is the support; a run that has not stopped can go on, and a run that
+    stops exists; the columns on the support are independent and the coefficients are unique. The four steps are
+    those of the text. The residual is shown to be perpendicular to the chosen columns directly from the definition
+    of the nearest point, where the text cites least squares. The case s = 0 is included.

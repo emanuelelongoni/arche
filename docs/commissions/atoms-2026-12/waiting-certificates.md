@@ -66,7 +66,6 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | U05b | SeveralComplex | `ana.several-complex.dbar.proof`, `ana.several-complex.hartogs.proof`, `ana.several-complex.preparation.proof`, `ana.several-complex.false-domain.witness` |
 | U16b | Probabilistic | `x.comb.probabilistic.progressions.solution`, `x.comb.probabilistic.cycles.solution` |
 | U18b | Species | `comb.species.plethysm.proof`, `comb.species.dissymmetry.proof`, `x.comb.species.alkanes.solution` |
-| W03b | Variations | `ana.variations.brachistochrone.proof`, `ana.variations.chain.proof`, `ana.variations.jacobi.proof`, `ana.variations.direct.proof` |
 | W19b | Lambda | `logic.lambda.system-t.proof` |
 | W24a | Designs | `comb.designs.steiner.proof` |
 | W24b | Designs | `x.comb.designs.sum-zero.solution` |

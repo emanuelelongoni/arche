@@ -11,11 +11,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $J(x_k)$ tend to the infimum $m$ of $J$ on $H$. After the choice of a subsequence $x_k'$ converges weakly in $L^2$ to some $v$, and $x_k$ converges uniformly to $x(t)=p+\int_a^tv\,ds$, with $x\in H$. The norms $\|x_k'\|_2$ are bounded, so by [[ana.hilbert.weak]] there is a weak limit $v$ of a subsequence. The scalar products with the indicator functions of $[a,t]$ show that $x_k(t)\to x(t)$ for each $t$. As $|x_k(t)-x_k(s)|\le\sqrt{|t-s|}\,\|x_k'\|_2$, the convergence is uniform.
+  *Step 1.* Let $J(x_k)$ tend to the infimum $m$ of $J$ on $H$. After the choice of a subsequence $x_k'$ converges weakly in $L^2$ to some $v$, and $x_k$ converges uniformly to $x(t)=p+\int_a^tv\,ds$, with $x\in H$. The norms $\|x_k'\|_2$ are bounded, so by [[ana.hilbert.weak]] there is a weak limit $v$ of a subsequence. The scalar products with the indicator functions of $[a,t]$ show that $x_k(t)\to x(t)$ for each $t$. As $|x_k(t)-x_k(s)|\le\sqrt{|t-s|}\,\|x_k'\|_2$ with bounded norms, convergence at the points of a fine finite partition of $[a,b]$ makes $|x_k-x|$ small everywhere. So the convergence is uniform.
 
-  *Step 2.* $J(x)=m$. We have $\|v\|_2^2=\lim\langle x_k',v\rangle\le\|v\|_2\liminf\|x_k'\|_2$. And $\int V(t,x_k)\to\int V(t,x)$ by uniform convergence, since the values stay in a compact set. So $J(x)\le\lim J(x_k)=m$.
+  *Step 2.* $J(x)=m$. We have $\|v\|_2^2=\lim\langle x_k',v\rangle\le\|v\|_2\liminf\|x_k'\|_2$. On a compact set $V$ is uniformly continuous, so $V(t,x_k(t))\to V(t,x(t))$ uniformly, and $\int V(t,x_k)\to\int V(t,x)$ by [[ana.integral.uniform-limit]]. So $J(x)\le\lim J(x_k)=m$.
 
-  *Step 3.* A minimum solves the equation. For a test function $\eta$ the derivative of $J(x+s\eta)$ at $s=0$ is $\int(\langle x',\eta'\rangle+\langle V_x,\eta\rangle)dt=0$. With $P(t)=\int_a^tV_x(s,x(s))ds$ we get $\int\langle x'-P,\eta'\rangle=0$ for all $\eta$. The proof of [[ana.variations.lemma]] works for square integrable functions, if $\eta$ is the integral of $x'-P-c$. So $x'=P+c$ almost everywhere. So $x$ is continuously differentiable, and as $P'=V_x$, twice. $\blacksquare$
+  *Step 3.* A minimum solves the equation. Let $\eta(t)=\int_a^tw\,ds$ with $w\in L^2([a,b],\mathbb R^n)$ and $\eta(b)=0$. Then $x+s\eta\in H$ for all real $s$, and the derivative of $J(x+s\eta)$ at $s=0$ is $\int(\langle x',w\rangle+\langle V_x,\eta\rangle)dt=0$. Let $P(t)=\int_a^tV_x(s,x(s))ds$. The product $\langle P,\eta\rangle$ is absolutely continuous and is $0$ at both ends, so the integral of its derivative $\langle V_x,\eta\rangle+\langle P,w\rangle$ is $0$ by [[ana.lebesgue.absolutely-continuous]]. We get $\int\langle x'-P,w\rangle=0$ for all these $w$. As in the proof of [[ana.variations.lemma]] let $c$ be the mean value of $x'-P$ and $w=x'-P-c$. Then $\int|w|^2=\int\langle x'-P,w\rangle-\langle c,\int w\rangle=0$. So $x'=P+c$ almost everywhere. So $x$ is continuously differentiable, and as $P'=V_x$, twice. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -28,6 +28,12 @@ requires:
 - atom: ana.variations.lemma
   capability: apply
   reason: Show that the minimum solves the equation.
+- atom: ana.lebesgue.absolutely-continuous
+  capability: apply
+  reason: Differentiate integrals of square integrable functions almost everywhere.
+- atom: ana.integral.uniform-limit
+  capability: apply
+  reason: Pass to the limit in the integral of the potential.
 parts:
 - id: idea
   title: The idea
@@ -47,3 +53,15 @@ steps:
   title: The equation
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Variations/Direct.lean
+  declaration: Arche.Lessons.Variations.Direct.direct
+  scope: 'For a < b, V continuous on [a,b] × E and bounded below, E a real inner product space of finite dimension
+    (so in particular R^n): J has a minimum on H, where x'' is the derivative, which exists almost everywhere; and
+    each minimum is twice continuously differentiable on [a,b] with x'''' = V_x(t,x), x(a) = p, x(b) = q. The continuous
+    partial derivatives of V are taken in the form of a gradient V_x(t,x) that is continuous on [a,b] × E; that
+    continuous partial derivatives give such a gradient is the classical theorem and is not formalised. The proof
+    follows the three steps; the weakly convergent subsequence comes from the certificate of ana.hilbert.weak, and
+    the uniform convergence from the bound √|t-s| ‖x''‖. In step 3 the variations are from the start the integrals
+    η of square integrable functions with η(b) = 0, where the prose first says test function, and the integration
+    by parts is proved for them. The space H and the limits are in DirectSpace.lean.'

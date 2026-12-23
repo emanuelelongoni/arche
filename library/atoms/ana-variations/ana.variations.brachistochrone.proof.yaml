@@ -12,13 +12,13 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There are exactly one $r$ and $\theta_b$. The function $q(\theta)=\frac{\theta-\sin\theta}{1-\cos\theta}$ increases on $(0,2\pi)$ from $0$ to $\infty$. The numerator of its derivative is $2-2\cos\theta-\theta\sin\theta=4\sin\frac\theta2\bigl(\sin\frac\theta2-\frac\theta2\cos\frac\theta2\bigr)>0$. So $q(\theta_b)=\frac bB$ has one solution, and $r=\frac B{1-\cos\theta_b}$.
+  *Step 1.* There are exactly one $r$ and $\theta_b$. The function $q(\theta)=\frac{\theta-\sin\theta}{1-\cos\theta}$ increases on $(0,2\pi)$ from $0$ to $\infty$. For $\theta\to0$ the numerator is about $\frac{\theta^3}6$ and the denominator about $\frac{\theta^2}2$, and for $\theta\to2\pi$ they tend to $2\pi$ and $0$. The numerator of its derivative is $2-2\cos\theta-\theta\sin\theta=4\sin\frac\theta2\bigl(\sin\frac\theta2-\frac\theta2\cos\frac\theta2\bigr)>0$. So $q(\theta_b)=\frac bB$ has one solution, and $r=\frac B{1-\cos\theta_b}$.
 
   *Step 2.* The function $L(z,v)=\sqrt{z^{-2}+4v^2}$ is strictly convex for $z>0$ in the following sense: it is convex, and on a segment on which $z$ is not constant it is strictly convex. It is the length of the vector $(\frac1z,2v)$. The length is a convex function and it increases strictly with the first coordinate, if this is positive. And $\frac1z$ is strictly convex.
 
   *Step 3.* For the cycloid $z_0=\sqrt y$ satisfies $\frac d{dx}L_v=L_z$ for $0<x\le b$, and $L_v=2\cos\frac\theta2$. We have $\sqrt y=\sqrt{2r}\sin\frac\theta2$ and $y'=\cot\frac\theta2$. So $1+y'^2=\frac{2r}y$ and $L=\frac{\sqrt{2r}}y$. With $z_0'=\frac{y'}{2\sqrt y}$ we get $L_v=\frac{4z_0'}L=\frac{2y'\sqrt y}{\sqrt{2r}}=2\cos\frac\theta2$. As $\frac{dx}{d\theta}=y$, its derivative in $x$ is $-\frac{\sin(\theta/2)}y=-\frac1{2r\sin(\theta/2)}$. And $L_z=-\frac1{z_0^3L}=-\frac1{\sqrt y\sqrt{2r}}$ is the same number.
 
-  *Step 4.* The theorem holds. Let $y=z^2$ be another admissible function. As in the proof of [[ana.variations.convex]] $L(z,z')\ge L(z_0,z_0')+\frac d{dx}\bigl(L_v\cdot(z-z_0)\bigr)$ for $0<x\le b$. Integrate from $\varepsilon$ to $b$. The product is $0$ at $b$. At $\varepsilon$ it tends to $0$ for $\varepsilon\to0$, because $|L_v|\le2$ and $z(0)=z_0(0)=0$. So $T(y)\ge T(z_0^2)$. If there is equality, then $z=z_0$ everywhere by the second step. The time of the cycloid is $\frac1{\sqrt{2g}}\int_0^{\theta_b}\sqrt{2r}\,d\theta$. $\blacksquare$
+  *Step 4.* The theorem holds. Let $y=z^2$ be another admissible function. By the second step the graph of $L$ on the half plane $z>0$ lies above its tangent planes, strictly where $z\ne z_0$. So as in the proof of [[ana.variations.convex]] $L(z,z')\ge L(z_0,z_0')+\frac d{dx}\bigl(L_v\cdot(z-z_0)\bigr)$ for $0<x\le b$. Integrate from $\varepsilon$ to $b$. The product is $0$ at $b$. At $\varepsilon$ it tends to $0$ for $\varepsilon\to0$, because $|L_v|\le2$ and $z(0)=z_0(0)=0$. So $T(y)\ge T(z_0^2)$. The difference of the two sides of the inequality is continuous and at least $0$. If $z\ne z_0$ at some point, it is positive there, and for small $\varepsilon$ its integral is at least a positive number that does not depend on $\varepsilon$. So $T(y)>T(z_0^2)$ for $z\ne z_0$. The time of the cycloid is $\frac1{\sqrt{2g}}\int_0^{\theta_b}\sqrt{2r}\,d\theta$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -52,3 +52,12 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Variations/Brachistochrone.lean
+  declaration: Arche.Lessons.Variations.Brachistochrone.brachistochrone
+  scope: 'For g, b, B > 0: exactly one pair r > 0, θ_b in (0,2π) gives a cycloid that ends in (b,B); this arc is
+    the graph over [0,b] of an admissible function y₀, its time is θ_b √(r/g), and T(y₀) < T(y) for every admissible
+    y that differs from y₀ somewhere on [0,b]. The time T(y) is an integral with values in [0,∞], so an admissible
+    y of infinite time is included. The proof follows the four steps: the function q, the strict convexity of L(z,v)
+    = √(z⁻²+4v²) where z varies, the equation d/dx L_v = L_z for the cycloid, and the comparison of the integrals
+    from ε to b with ε → 0. Steps 1 and 2 are in BrachistochroneCurve.lean.'

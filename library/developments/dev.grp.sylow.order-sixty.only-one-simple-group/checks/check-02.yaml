@@ -1,0 +1,18 @@
+id: dev.grp.sylow.order-sixty.only-one-simple-group.check-02
+development: dev.grp.sylow.order-sixty.only-one-simple-group
+about:
+  atom: grp.sylow.simple-of-order-60
+capability: explain
+form: order
+question: |-
+  Put the steps of the proof in order, for the case that $G$ has fifteen Sylow $2$-subgroups.
+order:
+  items:
+  - 'The elements that commute with $z$ form a subgroup of index $5$.'
+  - 'Fifteen elements are left when those of order $1$, $3$ and $5$ are counted.'
+  - '$G$ acts on five cosets, and only $e$ leaves them all in place.'
+  - 'Two different Sylow $2$-subgroups share an element $z \ne e$.'
+  - '$G$ is a subgroup of $A_5$ with as many elements as $A_5$.'
+  answer: [2, 0, 3, 1, 4]
+explanation: |-
+  The count of the elements that are left makes two Sylow $2$-subgroups overlap. What they share commutes with both, and so with a subgroup too large to be one of them. That subgroup has index $5$. Then $G$ acts on its five cosets, nothing is lost because $G$ is simple, and all the permutations are even because $G$ has no subgroup of index $2$.

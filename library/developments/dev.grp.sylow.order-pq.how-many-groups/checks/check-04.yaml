@@ -1,0 +1,19 @@
+id: dev.grp.sylow.order-pq.how-many-groups.check-04
+development: dev.grp.sylow.order-pq.how-many-groups
+about:
+  atom: grp.classification.cyclic-orders
+capability: apply
+form: choice
+question: |-
+  For which of these numbers is there only one group with that many elements?
+choice:
+  multiple: true
+  options:
+  - '$45 = 3^2 \cdot 5$'
+  - '$51 = 3 \cdot 17$'
+  - '$105 = 3 \cdot 5 \cdot 7$'
+  - '$255 = 3 \cdot 5 \cdot 17$'
+  - '$561 = 3 \cdot 11 \cdot 17$'
+  answer: [1, 3, 4]
+explanation: |-
+  In $45$ a prime is repeated: $C_3 \times C_{15}$ is a second group. In $105$ the prime $3$ divides $7 - 1$, so the group of order $21$ multiplied by $C_5$ is a second one. In the others no prime is repeated, and none divides another one less $1$: compare $3$ with $16$; then $3$ with $4$ and $16$, and $5$ with $16$; then $3$ with $10$ and $16$, and $11$ with $16$.

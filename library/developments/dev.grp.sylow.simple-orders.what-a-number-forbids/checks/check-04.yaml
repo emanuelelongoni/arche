@@ -1,0 +1,22 @@
+id: dev.grp.sylow.simple-orders.what-a-number-forbids.check-04
+development: dev.grp.sylow.simple-orders.what-a-number-forbids
+about:
+  atom: grp.sylow.no-simple-below-60
+capability: explain
+form: match
+question: |-
+  Each of these orders is excluded for a different reason. Match them.
+match:
+  left:
+  - '$30$'
+  - '$36$'
+  - '$40$'
+  - '$56$'
+  right:
+  - 'only one Sylow 5-subgroup is allowed'
+  - 'the group would have more elements than there are permutations of its Sylow 3-subgroups'
+  - 'two primes would need more elements than there are'
+  - 'one prime leaves room for a single Sylow subgroup of the other'
+  answer: [2, 1, 0, 3]
+explanation: |-
+  $40 = 8 \cdot 5$, and no divisor of $8$ except $1$ is $1$ modulo $5$. For $36$ there would be four Sylow $3$-subgroups, and $S_4$ has only $24$ elements. For $30$ the elements of order $5$ and $3$ would be $24 + 20$. For $56$ the elements of order $7$ would be $48$, and eight are left.

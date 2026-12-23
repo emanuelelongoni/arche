@@ -1,0 +1,19 @@
+id: dev.grp.sylow.flags.what-each-one-belongs-to.check-02
+development: dev.grp.sylow.flags.what-each-one-belongs-to
+about:
+  atom: grp.sylow.counting
+capability: apply
+form: table
+question: |-
+  Find what the Sylow subgroups belong to, and count. For $S_4$ and the prime $3$, ask what a subgroup of order $3$ leaves in its place. The group $GL_2(\mathbb{F}_5)$ has $24 \cdot 20 = 480$ elements.
+table:
+  columns: ['Number of Sylow subgroups', 'Order of the normaliser of one']
+  rows:
+  - label: '$S_4$, $p = 3$'
+    answers: [4, 6]
+  - label: '$GL_2(\mathbb{F}_5)$, $p = 5$'
+    answers: [6, 80]
+explanation: |-
+  A subgroup of order $3$ in $S_4$ consists of $e$ and two $3$-cycles on the same three points, so it belongs to the point it fixes. There are four points. The normaliser is the group of the permutations that fix the point, of order $24/4 = 6$.
+
+  In the plane over $\mathbb{F}_5$ a Sylow $5$-subgroup belongs to a line through $0$. There are $24$ vectors other than $0$, and each line holds $4$ of them, so there are six lines. The matrices that keep a line form a group of order $480/6 = 80$.

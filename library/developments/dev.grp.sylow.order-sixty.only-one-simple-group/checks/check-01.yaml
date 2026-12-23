@@ -1,0 +1,17 @@
+id: dev.grp.sylow.order-sixty.only-one-simple-group.check-01
+development: dev.grp.sylow.order-sixty.only-one-simple-group
+about:
+  atom: grp.sylow.order-60-sylow-numbers
+capability: apply
+form: table
+question: |-
+  Let $G$ be a simple group with $60$ elements. The normaliser of a Sylow subgroup has an index that you know. Find its order.
+table:
+  columns: ['Number of Sylow subgroups', 'Order of the normaliser of one']
+  rows:
+  - label: '$p = 5$'
+    answers: [6, 10]
+  - label: '$p = 3$'
+    answers: [10, 6]
+explanation: |-
+  The number of Sylow subgroups is the index of the normaliser of one, so the orders are $60/6 = 10$ and $60/10 = 6$. In the icosahedron one sees them: ten rotations carry the axis through two opposite corners to itself. Four of them and the identity turn about it, and five half turns exchange its ends.

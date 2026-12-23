@@ -13,16 +13,16 @@ body: |-
 
   *Step 1.* If $\log_{10}m=p/q$ with integers $p\ge0$ and $q\ge1$, then $m^q=10^p=2^p5^p$. This is the definition of the logarithm. Since $m\ge1$, the logarithm is not negative.
 
-  *Step 2.* In this case $m$ is a power of $10$. A prime that divides $m$ divides $2^p5^p$, so it is $2$ or $5$. Hence $m=2^s5^t$, and $2^{sq}5^{tq}=2^p5^p$. The number of factors $2$ and the number of factors $5$ on both sides agree, so $sq=p=tq$ and $s=t$. Thus $m=10^s$. Conversely $\log_{10}10^s=s$. The number $2$ is not a power of $10$. $\blacksquare$
+  *Step 2.* In this case $m$ is a power of $10$. By [[ring.factors.pid-unique]] both sides have the same prime factors, so only $2$ and $5$ divide $m$. Hence $m=2^s5^t$, and $2^{sq}5^{tq}=2^p5^p$. The number of factors $2$ and the number of factors $5$ on both sides agree, so $sq=p=tq$ and $s=t$. Thus $m=10^s$. Conversely $\log_{10}10^s=s$. The number $2$ is not a power of $10$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
 references: []
 solves: x.nt.approx.logarithm
 requires:
-- atom: nt.primes.prime-divisor
+- atom: ring.factors.pid-unique
   capability: apply
-  reason: Use that a prime which divides a power divides the base.
+  reason: Compare the prime factorisations of both sides.
 parts:
 - id: answer
   title: The answer

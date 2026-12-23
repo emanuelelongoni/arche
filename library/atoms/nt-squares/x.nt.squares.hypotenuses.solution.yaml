@@ -48,7 +48,10 @@ steps:
   output: If $c$ has no prime factor that is $1$ modulo $4$, then $c^2=x^2+y^2$ has no solution with $x,y\ge1$.
   title: Such a prime factor is necessary
 hypotheses:
-- hypothesis: $x\ge1$ and $y\ge1$.
+- hypothesis: $x\ge1$ and $y\ge1$ are given with $c^2=x^2+y^2$.
+  used_in:
+  - s2
+- hypothesis: $c\ge1$.
   used_in:
   - s1
   - s2

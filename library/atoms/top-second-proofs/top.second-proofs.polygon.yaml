@@ -1,0 +1,19 @@
+id: top.second-proofs.polygon
+kind: statement
+cluster: top-second-proofs
+status: draft
+title: Inside and outside of a polygon
+gist: For a closed curve made of finitely many segments the theorem of Jordan can be proved by counting how often
+  a ray meets the curve.
+body: |-
+  Let $n\ge3$, and let $v_1,\ldots,v_n$ be different points of the plane, with $v_{n+1}=v_1$. The *sides* are the segments $[v_i,v_{i+1}]$ for $1\le i\le n$. Suppose that two different sides have a common point only if they are consecutive, where the last side and the first one are consecutive too, and that consecutive sides have only their common corner in common. The union $P$ of the sides is called a *simple polygon* with the *corners* $v_1,\ldots,v_n$. Three consecutive corners may lie on a line.
+
+  Then $\mathbb R^2\setminus P$ has exactly two components, one bounded and one unbounded, and $P$ is the boundary of each of them. The bounded one is the *interior* of $P$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+relations:
+- relation: specialises
+  target: top.second-proofs.jordan
+  reason: A polygon is a simple closed curve, and here the claim is proved without tools from topology.

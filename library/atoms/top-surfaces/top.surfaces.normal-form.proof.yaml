@@ -1,0 +1,57 @@
+id: top.surfaces.normal-form.proof
+kind: proof
+cluster: top-surfaces
+status: draft
+title: Collect the corners, then the letters
+gist: First make all corners one point, then move equal letters together, and then find crossing pairs.
+body: |-
+  *The idea*
+
+  Consider how the corners of the polygon are glued. If all are glued to one point, there are no letters that stand alone.
+
+  *The argument*
+
+  *Step 1.* $W\sim aa^{-1}$, or $W\sim W'$ for a word $W'$ in which all corners are glued to one point. Suppose that the length is larger than $2$. Remove neighbours $xx^{-1}$ by (a) of [[top.surfaces.moves]], as long as the length is larger than $2$. If then there are corners of different classes, let $P$ be one of the classes. Going around the polygon there are consecutive sides $x,y$ such that the corner between them is in $P$ and the start of $x$ is not. Then $y\ne x^{-1}$, and $y\ne x$, since the start of $y$ is in $P$. Cut off the triangle with the sides $x,y$ by a diagonal $c$, and glue it at the other side with the letter of $y$. In the remaining word $y$ is replaced by $x^{-1}c$. The number of the corners in $P$ becomes smaller by one, since the new corner lies at the start of $x$. The length stays the same. Repeat this with the same class $P$, and remove neighbours $xx^{-1}$ whenever they occur; this creates no new corners in $P$. If $P$ has only one corner, both sides at this corner are glued to each other, and they are removed. So the number of classes decreases until there is one, or the length is $2$. The words of length $2$ are $aa^{-1}$ and $aa$, and in $aa$ all corners are glued to one point.
+
+  *Step 2.* We may assume in addition that letters that occur twice with the same exponent stand next to each other. Use (b) of [[top.surfaces.moves]] to replace $aXaY$ by $ccX^{-1}Y$. Pairs that already stand together stay together. All corners are still glued to one point: let $V$ be the number of the classes of corners and $E$ the number of letters. By [[top.surfaces.classification]] $V-E+1$ depends only on the space, and $E$ does not change. So $V$ stays $1$. The same holds for the moves (c), (d) and (e).
+
+  *Step 3.* We may assume in addition that all other letters occur in blocks $aba^{-1}b^{-1}$. Let $a$ occur in the form $aXa^{-1}Y$ outside of such blocks. Then some letter $b$ occurs once in $X$ and once in $Y$. Otherwise the corners in and at the ends of $X$ would only be glued to each other, and the start and the end of the side $a$ would belong to different classes. By the second step $b$ occurs with different exponents. So (d) of [[top.surfaces.moves]] makes a block of $a$ and $b$. All other blocks lie completely in one of the words $X,Y,Z,T$ there, and they are not cut. Repeat this.
+
+  *Step 4.* The surface is in the list. If there are only blocks of one kind, this is clear. If there are blocks of both kinds, there is somewhere a block $cc$ followed by a block $aba^{-1}b^{-1}$, after a rotation. By (e) of [[top.surfaces.moves]] they can be replaced by three blocks of the first kind. The rest of the word is inverted, and its blocks remain blocks of the same kind. So all blocks of the second kind can be removed. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.surfaces.normal-form
+requires:
+- atom: top.surfaces.moves
+  capability: apply
+  reason: Change the word step by step.
+- atom: top.surfaces.classification
+  capability: apply
+  reason: Know that the number of corner classes is preserved.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $W\sim aa^{-1}$, or $W\sim W'$ for a word $W'$ in which all corners are glued to one point.
+  title: One point
+- id: s2
+  output: We may assume in addition that letters that occur twice with the same exponent stand next to each other.
+  title: Crosscaps
+  after:
+  - s1
+- id: s3
+  output: We may assume in addition that all other letters occur in blocks $aba^{-1}b^{-1}$.
+  title: Handles
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The surface is in the list.
+  title: Only one kind
+  after:
+  - s3

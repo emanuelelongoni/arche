@@ -1,0 +1,48 @@
+id: top.surfaces.coverings.proof
+kind: proof
+cluster: top-surfaces
+status: draft
+title: Lift the triangles
+gist: Each simplex has as many copies as there are sheets, and orientations give a covering with two sheets.
+body: |-
+  *The idea*
+
+  A simplex is simply connected. So over each simplex a covering consists of separate copies.
+
+  *The argument*
+
+  A complex is orientable if the triangles can be oriented such that neighbours induce opposite orientations on their common edge. For a polygon with a word this means that each letter occurs with both exponents, if one orients the triangles inside the polygon in the same sense.
+
+  *Step 1.* Part (a) holds. Over each simplex of $K$ there are $d$ copies of it in $E$, and each copy contains exactly one copy of each of its faces. Two copies may have the same vertices. So pass to the barycentric subdivision: the chains $\sigma_0\subset\cdots\subset\sigma_k$ of copies form a simplicial complex $L$ with $|L|$ homeomorphic to $E$. It has $d$ times as many simplices in each dimension as the subdivision of $K$, and near each vertex it looks like this subdivision. So $\chi(E)=d\,\chi(X)$. An orientation of the triangles can be lifted.
+
+  *Step 2.* Part (b) holds. If $S_g$ covers $S_h$, then $2-2g=d(2-2h)$. Conversely there is a surjective homomorphism from $\pi_1(S_h)$ to $\mathbb Z/d$, since the commutator quotient is $\mathbb Z^{2h}$ with $h\ge1$. Its kernel has the index $d$ and belongs to a connected covering with $d$ sheets. By (a) it is an orientable closed surface with $\chi=d(2-2h)$. By the classification it is $S_g$ with $g-1=d(h-1)$.
+
+  *Step 3.* Part (c) holds. Let $N_k=|K|$. Take two copies of each triangle, one for each orientation, and glue two copies along a common edge if their orientations induce opposite directions on it. This gives a covering with two sheets, because the orientations can be transported along the triangles around a vertex and return unchanged. It is connected, since otherwise each of the two parts would give an orientation of $K$. It is orientable by construction, and $\chi=2(2-k)=2-2(k-1)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.surfaces.coverings
+requires:
+- atom: top.coverings.classification
+  capability: apply
+  reason: Find a covering for a subgroup.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Triangulations of coverings
+- id: s2
+  output: Part (b) holds.
+  title: Handles
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Orientations
+  after:
+  - s1

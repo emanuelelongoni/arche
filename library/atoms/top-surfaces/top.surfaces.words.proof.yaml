@@ -1,0 +1,34 @@
+id: top.surfaces.words.proof
+kind: proof
+cluster: top-surfaces
+status: draft
+title: Sectors around a corner
+gist: Around each corner the sectors of the polygon close up to a disc, and conversely the triangles can be glued
+  to a polygon one after the other.
+body: |-
+  *The idea*
+
+  At a corner of the polygon there is a sector. Each of its two sides is glued to exactly one other sector.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The space is a quotient of a disc by a closed relation, so it is compact, connected and Hausdorff. A point inside the disc has a small disc around it. A point inside a side lies on two sides, and two half discs form a disc. Now take a corner. Start with its sector, cross one of its sides to the glued side, enter the sector there, and go on. As each side end is glued to exactly one other one, one returns to the first sector after finitely many steps, having entered all sectors at this point. So these sectors are arranged in a cycle and form a disc.
+
+  *Step 2.* Part (b) holds. From each triangle of $K$ one can reach every other one through common edges, because the triangles at a vertex form a cycle and $K$ is connected. Start with one triangle. As long as triangles are missing, some missing triangle has a common edge with one of those already used. Attach it to the polygon along one side that belongs to this edge. The result is again a disc whose border is divided into sides. At the end the disc contains all triangles once. Each edge of $K$ lies in two triangles. So it was used for attaching, or it occurs as two sides of the polygon. There are such sides, because the border of the disc is not empty. Gluing them gives $|K|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.surfaces.words
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Points of a glued polygon
+- id: s2
+  output: Part (b) holds.
+  title: From triangles to a polygon

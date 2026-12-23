@@ -1,0 +1,50 @@
+id: top.surfaces.symmetries.proof
+kind: proof
+cluster: top-surfaces
+status: draft
+title: The quotient map
+gist: Divide the map by its symmetries, compare the Euler characteristics, and look for the smallest possible value.
+body: |-
+  *The idea*
+
+  A symmetry that fixes a dart fixes all darts, because every dart can be reached by $\sigma$ and $\alpha$. So $G$ acts freely on $D$.
+
+  *The argument*
+
+  Let $\varphi=\sigma\alpha$. So the numbers of the cycles of $\sigma,\alpha,\varphi$ are $V,E,F$, and $|D|=2E$.
+
+  *Step 1.* The permutations $\sigma,\alpha,\varphi$ induce permutations $\sigma',\alpha',\varphi'=\sigma'\alpha'$ of the set $D'$ of the orbits of $G$. Over each cycle $c$ of one of them of length $l$ there are $\frac{|G|}{m_c}$ cycles of length $lm_c$, for an integer $m_c\ge1$. The group $G$ permutes the cycles over $c$ transitively, so they have the same length, a multiple of $l$. Together they contain $l|G|$ darts.
+
+  *Step 2.* We have $2g-2=|G|\,M$ with $M=2g'-2+\sum_c\bigl(1-\frac1{m_c}\bigr)$ for some integer $g'\ge0$, where the sum is over all cycles of $\sigma',\alpha',\varphi'$. We have $2-2g=V-E+F=V+E+F-|D|=|G|\bigl(\sum_c\frac1{m_c}-|D'|\bigr)$. By [[comb.graphs.genus]] the number of all these cycles is $|D'|+2-2g'$.
+
+  *Step 3.* If $M>0$, then $M\ge\frac1{42}$. For $g'\ge2$ we have $M\ge2$. For $g'=1$ some $m_c\ge2$, so $M\ge\frac12$. Let $g'=0$ and let $r$ be the number of the $c$ with $m_c\ge2$. For $r\ge5$ we have $M\ge\frac52-2$. For $r\le2$ we have $M<0$. For $r=4$ not all $m_c$ are $2$, so $M\ge\frac32+\frac23-2=\frac16$. For $r=3$ and the numbers $m\le m'\le m''$ we have $M=1-\frac1m-\frac1{m'}-\frac1{m''}$. If $m\ge3$, the smallest positive value is $\frac1{12}$, for $(3,3,4)$. If $m=2$, then $m'\ge3$. For $m'=3$ we need $m''\ge7$ and get at least $\frac1{42}$. For $m'=4$ we need $m''\ge5$ and get at least $\frac1{20}$. For $m'\ge5$ we get at least $\frac1{10}$. So $|G|=\frac{2g-2}M\le84(g-1)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.surfaces.symmetries
+requires:
+- atom: comb.graphs.genus
+  capability: apply
+  reason: Compute the number of cycles of the quotient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The permutations $\sigma,\alpha,\varphi$ induce permutations $\sigma',\alpha',\varphi'=\sigma'\alpha'$
+    of the set $D'$ of the orbits of $G$.
+  title: The quotient
+- id: s2
+  output: We have $2g-2=|G|\,M$ with $M=2g'-2+\sum_c\bigl(1-\frac1{m_c}\bigr)$ for some integer $g'\ge0$, where
+    the sum is over all cycles of $\sigma',\alpha',\varphi'$.
+  title: A formula
+  after:
+  - s1
+- id: s3
+  output: If $M>0$, then $M\ge\frac1{42}$.
+  title: The smallest value
+  after:
+  - s2

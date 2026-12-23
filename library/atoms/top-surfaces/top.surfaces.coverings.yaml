@@ -1,0 +1,24 @@
+id: top.surfaces.coverings
+kind: statement
+cluster: top-surfaces
+status: draft
+title: Which surfaces cover which
+gist: In a covering the Euler characteristic is multiplied by the number of sheets, and this is nearly the only
+  condition.
+body: |-
+  (a) Let $X$ be a closed surface homeomorphic to some $|K|$ as in (b) of [[top.surfaces.words]], and let $E\to X$ be a connected covering with $d$ sheets, $d$ finite. Then $E$ is a closed surface of the same kind and $\chi(E)=d\,\chi(X)$. If $X$ is orientable, so is $E$.
+
+  (b) For $h\ge1$ and $d\ge1$ the surface $S_g$ is a covering of $S_h$ with $d$ sheets if and only if $g-1=d(h-1)$.
+
+  (c) For $k\ge1$ the surface $S_{k-1}$ is a covering of $N_k$ with two sheets.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.surfaces.classification
+  capability: read
+  reason: Know the list of surfaces and their invariants.
+- atom: top.coverings.classification
+  capability: read
+  reason: Know coverings and subgroups of the fundamental group.

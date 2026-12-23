@@ -1,0 +1,44 @@
+id: x.top.surfaces.recognise.solution
+kind: solution
+cluster: top-surfaces
+status: draft
+title: Count the classes of corners
+gist: Follow the gluing around the corners to find the number of points.
+body: |-
+  *The answer*
+
+  $S_2$, $S_1$ and $N_1$.
+
+  *The argument*
+
+  Write $x_-$ and $x_+$ for the start and the end of the letter $x$ in its own direction. Two sides that follow each other give an equation between such points.
+
+  *Step 1.* The first word gives $S_2$. The corners give $a_+=b_-$, $b_+=c_-$, $c_+=d_-$, $d_+=a_+$, $a_-=b_+$, $b_-=c_+$, $c_-=d_+$, $d_-=a_-$. So $a_+=b_-=c_+=d_-=a_-=b_+=c_-=d_+$. There is one class, and $\chi=1-4+1=-2$. All letters occur with both exponents.
+
+  *Step 2.* The second word gives $S_1$. The corners give $a_+=b_-$, $b_+=c_-$, $c_+=a_+$, $a_-=b_+$, $b_-=c_+$, $c_-=a_-$. So the classes are $\{a_+,b_-,c_+\}$ and $\{a_-,b_+,c_-\}$, and $\chi=2-3+1=0$. All letters occur with both exponents. So the hexagon with opposite sides glued is a torus.
+
+  *Step 3.* The third word gives $N_1$. The corners give $a_+=b_-$, $b_+=c_-$, $c_+=a_-$. So there are three classes, and $\chi=3-3+1=1$. The letters occur with equal exponents. So it is the projective plane. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.top.surfaces.recognise
+requires:
+- atom: top.surfaces.classification
+  capability: apply
+  reason: Conclude from characteristic and orientability.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first word gives $S_2$.
+  title: Eight sides
+- id: s2
+  output: The second word gives $S_1$.
+  title: Six sides with both exponents
+- id: s3
+  output: The third word gives $N_1$.
+  title: Six sides with equal exponents

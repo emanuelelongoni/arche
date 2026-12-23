@@ -36,6 +36,9 @@ requires:
 - atom: ring.comm.avoidance
   capability: apply
   reason: Choose an element outside finitely many prime ideals.
+- atom: ring.comm.nakayama
+  capability: apply
+  reason: Lift generators of the maximal ideal modulo its square.
 steps:
 - id: s1
   output: If $R$ is regular and $d=\dim R$, then $\operatorname{pd}k=d$ and $\operatorname{pd}M\le d$ for all finitely
@@ -57,3 +60,10 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Depth/Serre.lean
+  declaration: Arche.Lessons.Depth.Serre.serre
+  scope: The equivalence of the three conditions, pd k = dim R and pd M ≤ dim R, along the four steps, with the
+    Koszul complex as an explicit minimal resolution and the residue field as a direct summand of m/xm. That regular
+    local rings are domains is taken from TauCeti, as the text cites it. The exactness of the Koszul complex is
+    taken from the certificate of ring.depth.koszul (the depth is d, so only degree 0 has homology) instead of mod.homological.koszul.

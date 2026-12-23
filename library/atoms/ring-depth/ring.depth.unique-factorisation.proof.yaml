@@ -27,6 +27,12 @@ requires:
 - atom: ring.depth.minimal
   capability: apply
   reason: Finitely generated projective modules are free.
+- atom: ring.dimension.regular
+  capability: apply
+  reason: A generator of the maximal ideal generates a prime ideal.
+- atom: mod.homological.dimension
+  capability: apply
+  reason: Recognise a projective kernel.
 - atom: ring.comm.principal-ideal
   capability: apply
   reason: Find a prime ideal of height one that contains an element.
@@ -39,3 +45,10 @@ steps:
   title: Factorisation
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Depth/UniqueFactorisation.lean
+  declaration: Arche.Lessons.Depth.UniqueFactorisation.uniqueFactorisation
+  scope: Every prime ideal of height one is principal, by the formula of Auslander and Buchsbaum as in Step 1; then
+    existence of factorisations by a largest ideal without one, irreducible elements are prime by Krull's principal
+    ideal theorem, and uniqueness up to order and units by cancelling. The conclusion is given in words of multisets
+    of irreducible elements and also as Mathlib's UniqueFactorizationMonoid.

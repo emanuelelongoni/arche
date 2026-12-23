@@ -25,9 +25,6 @@ source:
 references: []
 proves: ring.depth.hilbert-burch
 requires:
-- atom: ring.depth.associated
-  capability: apply
-  reason: An ideal of zero divisors kills an element.
 - atom: ring.depth.minimal
   capability: apply
   reason: Take a minimal resolution of R/I.
@@ -49,11 +46,11 @@ steps:
   title: The factor
   after:
   - s1
-  - s3
 - id: s5
   output: Part (b) holds.
   title: The factor is a unit
   after:
+  - s1
   - s3
   - s4
 - id: s6
@@ -61,3 +58,11 @@ steps:
   title: Local rings
   after:
   - s5
+lean:
+  path: lean/Arche/Lessons/Depth/HilbertBurch.lean
+  declaration: Arche.Lessons.Depth.HilbertBurch.hilbertBurch
+  scope: 'Parts (a), (b) and (c) along the six steps: cofactors of the bordered matrix, McCoy''s argument with a
+    largest minor not killed by s, the factor c, its regularity and invertibility, and in the local case the comparison
+    of ranks after inverting a regular element of I. Parts (a) and (b) are proved for every commutative ring, without
+    the Noetherian hypothesis; Cramer''s rule is read off from one column of the adjugate matrix, and in (c) the
+    resolution of R/I is the map from R followed by a minimal resolution of I.'

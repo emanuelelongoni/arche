@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. In the coordinates for the basis $e_j$ the equations are $q_j''=-\omega_j^2q_j$, and their solutions are $A_j\cos(\omega_jt+\alpha_j)$. The energy is $\sum\frac12\omega_j^2A_j^2$. In the plane of $q_j$ and $p_j$ the point runs on an ellipse with the half axes $A_j$ and $\omega_jA_j$ and the area $\pi\omega_jA_j^2$.
+  *Step 1.* Part (a) holds. In the coordinates for the basis $e_j$ the equations are $q_j''=-\omega_j^2q_j$, and their solutions are $A_j\cos(\omega_jt+\alpha_j)$. The energy is $\sum\frac12\omega_j^2A_j^2$. In the plane of $q_j$ and $p_j$ the point runs on an ellipse with the half axes $A_j$ and $\omega_jA_j$ and the area $\pi\omega_jA_j^2$. The angles $\theta_j$ with $j\in J$, taken modulo $2\pi$, describe the torus in (b) continuously and without repetition. So the orbit is dense in it if and only if it is dense in the angles.
 
   *Step 2.* If $\sum_{j\in J}k_j\omega_j=0$ with integers $k_j$ that are not all $0$, the orbit is not dense. The function $e^{i\sum k_j\theta_j}$ on the torus is continuous and not constant, but it is constant on the orbit.
 
@@ -43,3 +43,14 @@ steps:
 - id: s3
   output: If there is no such relation, the orbit is dense.
   title: No relation
+lean:
+  path: lean/Arche/Lessons/Mechanics/OscillatorOrbits.lean
+  declaration: Arche.Lessons.Mechanics.OscillatorOrbits.oscillators
+  scope: 'The full statement for a symmetric positive definite matrix K and all orthonormal eigenvectors e_j with
+    eigenvalues ω_j^2; that they exist is Mathlib''s spectral theorem. Part (a) is in Oscillators.lean: Hamilton''s
+    equations are q'' = p, p'' = -Kq, the motions are exactly the given ones, and with the energy also the ellipse
+    that each component runs through and the Lebesgue measure 2πI_j of the region inside it (0 if A_j = 0). Part
+    (b) is in OscillatorTorus.lean, for the torus of the angles with A_j > 0 and the orbit for all real times. It
+    follows the text: a wave that is constant on the orbit in one direction, and in the other the averages over
+    time of the waves, the certificate of top.compact.stone-weierstrass, and a function that vanishes outside of
+    the missed open set. No theorem of Kronecker or on equidistribution is used.'

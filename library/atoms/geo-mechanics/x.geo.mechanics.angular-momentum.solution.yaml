@@ -14,7 +14,7 @@ body: |-
   *Step 1.* We have $\{L_1,L_2\}=L_3$. With $L_1=q_2p_3-q_3p_2$ and $L_2=q_3p_1-q_1p_3$ only the index $3$ occurs with a position in one factor and a momentum in the other. It gives
   $$\frac{\partial L_1}{\partial q_3}\frac{\partial L_2}{\partial p_3}-\frac{\partial L_1}{\partial p_3}\frac{\partial L_2}{\partial q_3}=(-p_2)(-q_1)-q_2p_1=q_1p_2-q_2p_1.$$
 
-  *Step 2.* The force is parallel to $q$. By (c) of [[geo.mechanics.poisson]] $L_3$ is constant along all motions. Let $H=\frac{|p|^2}{2m}+V(q)$. Then $0=\frac d{dt}(q\times p)=\frac pm\times p+q\times(-\nabla V)=-q\times\nabla V$. This holds at every point $q$, since every point is the start of a motion. So for $q\ne0$ the force $-\nabla V$ is a multiple of $q$. $\blacksquare$
+  *Step 2.* The force is parallel to $q$. By (c) of [[geo.mechanics.poisson]] $L_3$ is constant along all motions. Let $H=\frac{|p|^2}{2m}+V(q)$. Then $0=\frac d{dt}(q\times p)=\frac pm\times p+q\times(-\nabla V)=-q\times\nabla V$. This holds at every point $q$, since by [[ana.contract.picard]] every point is the start of a motion. So for $q\ne0$ the force $-\nabla V$ is a multiple of $q$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -24,6 +24,9 @@ requires:
 - atom: geo.mechanics.poisson
   capability: apply
   reason: Conclude that the bracket is conserved.
+- atom: ana.contract.picard
+  capability: apply
+  reason: Start a motion at each point.
 parts:
 - id: answer
   title: The answer
@@ -38,3 +41,11 @@ steps:
   title: The force
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Mechanics/AngularMomentum.lean
+  declaration: Arche.Lessons.Mechanics.AngularMomentum.solution
+  scope: '{L_1,L_2} = L_3 on all of R^6 by the computation of the partial derivatives. For H = |p|^2/(2m) + V(q)
+    with V twice continuously differentiable on an open set W of positions: if L_1 and L_2 are constant along all
+    motions in W, then so is L_3 by part (c) of geo.mechanics.poisson, q × ∇V(q) = 0 for every q in W, and for q
+    ≠ 0 the force -∇V(q) is a multiple of q. The derivative of q × p along a motion is computed as the bracket with
+    H, by part (a) there.'

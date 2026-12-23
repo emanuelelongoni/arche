@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. By the chain rule $\frac d{dt}f=\sum\bigl(\frac{\partial f}{\partial q_j}q_j'+\frac{\partial f}{\partial p_j}p_j'\bigr)=\{f,H\}$. Through each point of $U$ there is a solution.
+  *Step 1.* Part (a) holds. By the chain rule $\frac d{dt}f=\sum\bigl(\frac{\partial f}{\partial q_j}q_j'+\frac{\partial f}{\partial p_j}p_j'\bigr)=\{f,H\}$. Through each point of $U$ there is a solution, by [[ana.contract.picard]].
 
   *Step 2.* Part (b) holds. If all brackets are written out, each term contains a second derivative of exactly one of the three functions. By symmetry it is enough to see that the terms with second derivatives of $h$ cancel. They occur only in $\{f,\{g,h\}\}+\{g,\{h,f\}\}=D_fD_gh-D_gD_fh$. Let $D_f=\sum a_i\partial_i$ and $D_g=\sum b_k\partial_k$, where $\partial_i$ are the $2n$ partial derivatives. The terms with second derivatives of $h$ are $\sum a_ib_k\partial_i\partial_kh-\sum b_ka_i\partial_k\partial_ih=0$.
 
@@ -21,6 +21,10 @@ source:
   original: true
 references: []
 proves: geo.mechanics.poisson
+requires:
+- atom: ana.contract.picard
+  capability: apply
+  reason: Find a solution through each point.
 parts:
 - id: idea
   title: The idea
@@ -39,3 +43,12 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Mechanics/Poisson.lean
+  declaration: Arche.Lessons.Mechanics.Poisson.poisson
+  scope: Parts (a), (b), (c) on an open subset of R^2n, with H twice continuously differentiable; a solution lives
+    on an interval of any kind. In (a) both directions are proved, and the direction from constant to {f,H} = 0
+    uses a local solution through each point, which Global.lean derives from the local theorem of Picard and Lindelöf.
+    In (b) each double bracket is written as a term with second derivatives of one function minus a term with those
+    of the other, and the six terms cancel in pairs by the symmetry of the second derivative; the text does this
+    for one function and appeals to symmetry. Part (c) follows from (a) and (b) as in the text.

@@ -20,7 +20,9 @@ body: |-
 
   *Step 3.* There is no bad pair $(i,q)$ with an odd $q$. Suppose there is one. Let $i\le k<i+q$. If $k$ is even, then $t_k\ne t_{k+1}$ by Step 1. If $k$ is odd, then $k+q$ is even, and $t_k=t_{k+q}\ne t_{k+q+1}=t_{k+1}$. So the letters $t_i,t_{i+1},\ldots,t_{i+q}$ alternate. As $q$ is odd, $t_{i+q}\ne t_i$. This contradicts $t_{i+q}=t_i$.
 
-  *Step 4.* Parts (b) and (c) hold. If there were a bad pair, take one with the smallest $q$. By Step 2 $q$ is odd, which contradicts Step 3. If $www$ occurs at the place $i$ and $q\ge1$ is the length of $w$, then $t_{k+q}=t_k$ for $i\le k<i+2q$, and as $i+q<i+2q$ the pair $(i,q)$ is bad. If $t_{k+q}=t_k$ for all $k\ge k_0$, then $(k_0,q)$ is bad. $\blacksquare$
+  *Step 4.* Parts (b) and (c) hold. If there were a bad pair, take one with the smallest $q$. By Step 2 $q$ is odd, which contradicts Step 3. If $www$ occurs at the place $i$ and $q\ge1$ is the length of $w$, then $t_{k+q}=t_k$ for $i\le k<i+2q$, and as $i+q<i+2q$ the pair $(i,q)$ is bad. If $t_{k+q}=t_k$ for all $k\ge k_0$, then $(k_0,q)$ is bad.
+
+  *Step 5.* Part (d) holds. The map $\sigma$ is continuous and carries the set of all $\sigma^i(t)$ into itself. So $\sigma(X)\subseteq X$, and all $\sigma^k(x)$ with $x\in X$ lie in $X$. Let $x,y\in X$ and $n\ge0$. We look for $k\ge0$ such that $\sigma^k(x)$ and $y$ have the same first $n$ letters. As $y$ is a limit of sequences $\sigma^i(t)$, the word $w=y_0\cdots y_{n-1}$ occurs in $t$. By (a) there is $n_0$ such that $w$ occurs in every word of length $n_0$ of $t$. As $x$ is a limit of sequences $\sigma^i(t)$ too, the word $x_0\cdots x_{n_0-1}$ occurs in $t$. So $w$ occurs in it, at some place $k$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -55,6 +57,11 @@ steps:
   after:
   - s2
   - s3
+- id: s5
+  output: Part (d) holds.
+  title: Dense orbits
+  after:
+  - s1
 lean:
   path: lean/Arche/Lessons/Symbolic/ThueMorse.lean
   declaration: Arche.Lessons.Symbolic.ThueMorse.thue_morse

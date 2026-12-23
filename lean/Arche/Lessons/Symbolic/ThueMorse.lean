@@ -111,10 +111,58 @@ lemma not_bad (q : ℕ) (hq : 1 ≤ q) (i : ℕ) : ¬ Bad i q := by
       exact ih q' (by omega) (by omega) i' h'
     · exact odd_not_bad ⟨q', rfl⟩ h
 
+/-- In the product topology a sequence `y` is a limit of shifts of `x` exactly if each beginning
+of `y` occurs in `x`. -/
+lemma mem_closure_shifts {x y : ℕ → Fin 2} :
+    y ∈ closure (Set.range fun k i => x (i + k)) ↔ ∀ n, ∃ k, word x k n = word y 0 n := by
+  simp only [word_eq_iff, Nat.cast_id, zero_add]
+  rw [mem_closure_iff]
+  constructor
+  · intro h n
+    obtain ⟨_, hz, k, rfl⟩ := h ((Set.Iio n).pi fun i => {y i})
+      (isOpen_set_pi (Set.finite_Iio n) fun _ _ => isOpen_discrete _) fun _ _ => rfl
+    exact ⟨k, fun i hi => by rw [add_comm]; exact hz i hi⟩
+  · intro h o ho hy
+    obtain ⟨I, u, hu, sub⟩ := isOpen_pi_iff.mp ho y hy
+    obtain ⟨k, hk⟩ := h (I.sup id + 1)
+    refine ⟨_, sub fun i hi => ?_, k, rfl⟩
+    have e := hk i (Nat.lt_succ_of_le (Finset.le_sup (f := id) hi))
+    rw [add_comm] at e
+    simpa only [e] using (hu i hi).2
+
+/-- The shifts of a limit of shifts of `t` are again limits of shifts of `t`. -/
+lemma shift_mem {x : ℕ → Fin 2} (hx : x ∈ closure (Set.range fun k i => t (i + k))) (k : ℕ) :
+    (fun i => x (i + k)) ∈ closure (Set.range fun k i => t (i + k)) := by
+  refine mem_closure_shifts.mpr fun n => ?_
+  obtain ⟨j, hj⟩ := mem_closure_shifts.mp hx (k + n)
+  refine ⟨j + k, word_eq_iff.mpr fun i hi => ?_⟩
+  have := word_eq_iff.mp hj (k + i) (by omega)
+  simpa [add_assoc, add_comm, add_left_comm] using this
+
+/-- Step 5: the shifts of each `x` in the closure `X` of the shifts of `t` are dense in `X`. -/
+lemma dense_shifts (ret : ∀ w, Occurs w t → Returns w t) {x : ℕ → Fin 2}
+    (hx : x ∈ closure (Set.range fun k i => t (i + k))) :
+    closure (Set.range fun k i => t (i + k)) ⊆ closure (Set.range fun k i => x (i + k)) := by
+  intro y hy
+  refine mem_closure_shifts.mpr fun n => ?_
+  obtain ⟨j, hj⟩ := mem_closure_shifts.mp hy n
+  obtain ⟨n₀, hn₀⟩ := ret (word y 0 n) ⟨j, by rwa [length_word]⟩
+  obtain ⟨l, hl⟩ := mem_closure_shifts.mp hx n₀
+  obtain ⟨a, b, hab⟩ := hl ▸ hn₀ l
+  have len := congrArg List.length hab
+  simp only [List.length_append, length_word] at len
+  refine ⟨a.length, ?_⟩
+  rw [← len, word_add, word_add] at hab
+  obtain ⟨h, -⟩ := List.append_inj hab (by simp)
+  obtain ⟨-, h⟩ := List.append_inj h (by simp)
+  simpa using h.symm
+
 /-- `top.symbolic.thue-morse.proof`: the definition through the number of ones and the first
 sixteen letters; (a) `ζ(t) = t`, both letters have the frequency `1/2`, uniformly, and each word
 that occurs in `t` occurs in every sufficiently long word of `t`; (b) no pair `(i,q)` is bad, and
-no word `www` with `w` not empty occurs in `t`; (c) `t` is not periodic from any place on. -/
+no word `www` with `w` not empty occurs in `t`; (c) `t` is not periodic from any place on;
+(d) for the closure `X` of the set of all shifts `σ^k(t)` in the product topology and every `x` in
+`X`, the shifts `σ^k(x)` lie in `X` and are dense in `X`. -/
 theorem thue_morse :
     ((∀ n, (t n : ℕ) = (Nat.digits 2 n).count 1 % 2) ∧
       word t 0 16 = [0,1,1,0, 1,0,0,1, 1,0,0,1, 0,1,1,0]) ∧
@@ -122,10 +170,14 @@ theorem thue_morse :
       ∀ w, Occurs w t → ∃ n₀, ∀ n ≥ n₀, ∀ k, w <:+: word t k n) ∧
     ((¬ ∃ i q, 1 ≤ q ∧ ∀ k, i ≤ k → k ≤ i + q → t (k + q) = t k) ∧
       ∀ w, w ≠ [] → ¬ Occurs (w ++ w ++ w) t) ∧
-    ¬ ∃ q ≥ 1, ∃ k₀, ∀ k ≥ k₀, t (k + q) = t k := by
+    (¬ ∃ q ≥ 1, ∃ k₀, ∀ k ≥ k₀, t (k + q) = t k) ∧
+    let X : Set (ℕ → Fin 2) := closure (Set.range fun k => fun i => t (i + k))
+    ∀ x ∈ X, (∀ k, (fun i => x (i + k)) ∈ X) ∧
+      X ⊆ closure (Set.range fun k => fun i => x (i + k)) := by
   have sub := Substitution.substitution ζ zeta_ne primitive
   refine ⟨⟨fun n => by rw [← sum_eq_count]; rfl, ?_⟩, ⟨⟨rfl, rfl, fixed⟩, fun a => ?_, fun w hw => ?_⟩,
-    ⟨?_, fun w hw => ?_⟩, ?_⟩
+    ⟨?_, fun w hw => ?_⟩, ?_,
+    fun x hx => ⟨shift_mem hx, dense_shifts (sub.2.2 1 le_rfl t fixed) hx⟩⟩
   · simp [word, List.range_succ, t]
   · exact sub.2.1.2 _ half 1 le_rfl t fixed a
   · exact (sub.2.2 1 le_rfl t fixed w hw).eventually

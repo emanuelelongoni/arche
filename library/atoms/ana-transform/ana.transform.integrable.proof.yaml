@@ -1,0 +1,38 @@
+id: ana.transform.integrable.proof
+kind: proof
+cluster: ana-transform
+status: draft
+title: Approximate by Schwartz functions
+gist: The first claims hold for Schwartz functions and survive uniform limits, and the last one follows from smooth
+  means.
+body: |-
+  *The idea*
+
+  We have $|\hat f-\hat g|\le\|f-g\|_1$ everywhere.
+
+  *The argument*
+
+  *Step 1.* The first claim holds. Functions in $L^1\cap L^2$ are dense in $L^1$, and by the second step of the proof of [[ana.transform.plancherel]] so are Schwartz functions. For $f_n\in\mathcal S$ with $\|f-f_n\|_1\to0$ the functions $\hat f_n\in\mathcal S$ tend uniformly to $\hat f$.
+
+  *Step 2.* If $\hat f=0$, then $f=0$ almost everywhere. For $g\in\mathcal S$ let $h\in\mathcal S$ with $\hat h=g$. By [[ana.transform.rules]] (d) $\int fg=\int f\hat h=\int\hat fh=0$. For bounded $u\in L^1\cap L^2$ choose $g_n\in\mathcal S$ with $|g_n|\le\sup|u|$ and $g_n\to u$ almost everywhere: the means with $\varphi_n$ of approximations of $u$ have this property after the choice of a subsequence. So $\int fu=0$ by dominated convergence. Take $u=\frac{\overline f}{|f|}$ on the set where $f\ne0$ and $|x|\le R$, and $0$ elsewhere. Then $\int_{-R}^R|f|=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.transform.integrable
+requires:
+- atom: ana.transform.plancherel
+  capability: apply
+  reason: Approximate integrable functions by Schwartz functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first claim holds.
+  title: Continuity and decay
+- id: s2
+  output: If $\hat f=0$, then $f=0$ almost everywhere.
+  title: The function is determined

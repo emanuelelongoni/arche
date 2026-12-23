@@ -1,0 +1,53 @@
+id: ana.transform.rules.proof
+kind: proof
+cluster: ana-transform
+status: draft
+title: Integration by parts and exchange of integrals
+gist: The first rule is integration by parts, the last one is Fubini's theorem, and the Gaussian function solves
+  an equation that the transform preserves.
+body: |-
+  *The idea*
+
+  The Gaussian function is up to a factor the only solution of $\gamma'=-2\pi x\gamma$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Integration by parts gives $\int f'(x)e^{-2\pi ix\xi}dx=2\pi i\xi\hat f(\xi)$, since $f$ tends to $0$. The derivative of $e^{-2\pi ix\xi}$ in $\xi$ is $-2\pi ix\,e^{-2\pi ix\xi}$, and $xf(x)$ is integrable. So [[ana.measure.dominated]] permits differentiation under the integral. So $\xi^k\hat f^{(m)}(\xi)$ is up to a constant the transform of $\bigl(x^mf\bigr)^{(k)}$, which is in $\mathcal S$. So it is bounded.
+
+  *Step 2.* Part (b) holds. Substitute $x+a$ and $\frac x\varepsilon$ for $x$ in the integral.
+
+  *Step 3.* Part (c) holds. From $\gamma'=-2\pi x\gamma$ we get by the first step $2\pi i\xi\hat\gamma=-i\hat\gamma'$, that is, $\hat\gamma'=-2\pi\xi\hat\gamma$. So $\hat\gamma e^{\pi\xi^2}$ is constant. At $\xi=0$ it is $\int\gamma=1$.
+
+  *Step 4.* Part (d) holds. The function $f(x)g(y)$ is integrable on $\mathbb R^2$. Both sides of the first equation are $\iint f(y)g(x)e^{-2\pi ixy}dx\,dy$, by [[ana.measure.fubini]]. After the substitution $x\mapsto x-y$ we see that $f(x-y)g(y)$ is integrable on $\mathbb R^2$. So $f*g$ is integrable, and its transform is $\iint f(x-y)e^{-2\pi i(x-y)\xi}g(y)e^{-2\pi iy\xi}dx\,dy$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.transform.rules
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the order of two integrals.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Differentiate under the integral sign.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Derivatives
+- id: s2
+  output: Part (b) holds.
+  title: Translations and scales
+- id: s3
+  output: Part (c) holds.
+  title: The Gaussian function
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: Products

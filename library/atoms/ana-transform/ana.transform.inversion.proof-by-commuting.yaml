@@ -1,0 +1,56 @@
+id: ana.transform.inversion.proof-by-commuting
+kind: proof
+cluster: ana-transform
+status: draft
+title: What commutes with x and d/dx is a number
+gist: Going to the transform and back commutes with multiplication by the variable and with differentiation, and
+  only multiples of the identity do that.
+body: |-
+  *The idea*
+
+  Let $(Sf)(x)=\int\hat f(\xi)e^{2\pi ix\xi}d\xi$. This is a linear map $\mathcal S\to\mathcal S$, and we want $S=1$.
+
+  *The argument*
+
+  *Step 1.* For $f\in\mathcal S$ we have $S(xf)=xSf$ and $S(f')=(Sf)'$. By [[ana.transform.rules]] differentiation becomes multiplication by $2\pi i\xi$, and the integral with $e^{2\pi ix\xi}$ turns this into differentiation again. In the same way for the multiplication by $x$, by integration by parts.
+
+  *Step 2.* There is a function $c$ with $Sf=cf$ for all $f\in\mathcal S$. Let $f(a)=0$. Then $f(x)=(x-a)g(x)$ with $g\in\mathcal S$: for $x$ near $a$ we have $g(x)=\int_0^1f'(a+t(x-a))dt$, and away from $a$ one divides by $x-a$. So $(Sf)(a)=((x-a)Sg)(a)=0$ by the first step. For general $f$ and $\gamma(x)=e^{-\pi x^2}$ the function $f-\frac{f(a)}{\gamma(a)}\gamma$ is $0$ at $a$. So $(Sf)(a)=c(a)f(a)$ with $c(a)=\frac{(S\gamma)(a)}{\gamma(a)}$.
+
+  *Step 3.* We have $c=1$. By (c) of [[ana.transform.rules]] $\hat\gamma=\gamma$, and as $\gamma$ is even, $S\gamma=\gamma$. So $c=1$ everywhere. $\blacksquare$
+
+  *Remarks*
+
+  Without the last computation one sees from $S(f')=(Sf)'$ that $c'f=0$ for all $f$. So $c$ is a constant for any map that commutes with both operations. In quantum mechanics this says that position and momentum together act irreducibly.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.transform.inversion
+compares:
+- ana.transform.inversion.proof
+requires:
+- atom: ana.transform.rules
+  capability: apply
+  reason: Exchange the transform with both operations.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $f\in\mathcal S$ we have $S(xf)=xSf$ and $S(f')=(Sf)'$.
+  title: Both operations
+- id: s2
+  output: There is a function $c$ with $Sf=cf$ for all $f\in\mathcal S$.
+  title: A factor at each point
+  after:
+  - s1
+- id: s3
+  output: We have $c=1$.
+  title: The factor is constant
+  after:
+  - s1
+  - s2

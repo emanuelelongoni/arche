@@ -1,0 +1,36 @@
+id: ana.transform.sampling.proof
+kind: proof
+cluster: ana-transform
+status: draft
+title: The values are Fourier coefficients
+gist: On an interval of length one the transform has a Fourier series, and its coefficients are the values at the
+  integers.
+body: |-
+  *The idea*
+
+  Continue $g$ from the interval with the period $1$.
+
+  *The argument*
+
+  *Step 1.* The claims hold. Regarded with the period $1$, $g$ has the Fourier coefficients $\int g(\xi)e^{-2\pi in\xi}d\xi=f(-n)$. By [[ana.fourier.parseval]] $\sum|f(n)|^2=\int|g|^2$, and $g_N(\xi)=\sum_{|n|\le N}f(n)e^{-2\pi in\xi}$ tends to $g$ in $L^2$ of the interval. By [[ana.transform.plancherel]] $\int|g|^2=\int|f|^2$. And $\int_{-1/2}^{1/2}g_N(\xi)e^{2\pi ix\xi}d\xi=\sum_{|n|\le N}f(n)s(x-n)$, since $\int_{-1/2}^{1/2}e^{2\pi i(x-n)\xi}d\xi=s(x-n)$. The difference from $f(x)$ is at most $\int_{-1/2}^{1/2}|g-g_N|\le\|g-g_N\|_2$ for every $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.transform.sampling
+requires:
+- atom: ana.fourier.parseval
+  capability: apply
+  reason: Develop the transform in a Fourier series.
+- atom: ana.transform.plancherel
+  capability: apply
+  reason: Compare the mean squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claims hold.
+  title: The series

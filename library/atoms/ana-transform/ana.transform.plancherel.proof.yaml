@@ -1,0 +1,49 @@
+id: ana.transform.plancherel.proof
+kind: proof
+cluster: ana-transform
+status: draft
+title: Use the inversion formula inside the integral
+gist: The equation holds for a dense set of functions, and a map that preserves distances can be extended from a
+  dense set.
+body: |-
+  *The idea*
+
+  The transform of $\overline{\hat g}$ is $\overline g$, by the inversion formula.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $h=\overline{\hat g}$. Then $\hat h(x)=\overline{\int\hat g(\xi)e^{2\pi ix\xi}d\xi}=\overline{g(x)}$. By [[ana.transform.rules]] (d) $\int\hat fh=\int f\hat h$.
+
+  *Step 2.* For $f\in L^1\cap L^2$ there are $f_n\in\mathcal S$ with $\|f-f_n\|_1\to0$ and $\|f-f_n\|_2\to0$. By cutting off we may assume that $f$ is $0$ outside an interval. By [[ana.measure.continuous-dense]] we may assume that $f$ is continuous too, with the value $0$ outside a somewhat larger interval. Let $f_n=f*\varphi_n$, where $\varphi_n\ge0$ is smooth, has the integral $1$ and is $0$ for $|x|\ge\frac1n$. Then $f_n$ is smooth, is $0$ outside a fixed interval, and tends uniformly to $f$.
+
+  *Step 3.* Part (b) holds. By the second step $\mathcal S$ is dense in $L^2$, since $L^1\cap L^2$ is. By (a) the transform preserves the norm on $\mathcal S$. So it sends Cauchy sequences to such sequences, and it has exactly one continuous extension $F$, with $\|Ff\|_2=\|f\|_2$. The image is closed and contains $\hat{\mathcal S}=\mathcal S$, so it is $L^2$. For $f\in L^1\cap L^2$ choose $f_n$ as in the second step. Then $\hat f_n\to\hat f$ uniformly and $\hat f_n\to Ff$ in $L^2$. So $\hat f=Ff$ almost everywhere. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.transform.plancherel
+requires:
+- atom: ana.transform.inversion
+  capability: apply
+  reason: Write one factor as an integral over waves.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Approximate square integrable functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Schwartz functions
+- id: s2
+  output: For $f\in L^1\cap L^2$ there are $f_n\in\mathcal S$ with $\|f-f_n\|_1\to0$ and $\|f-f_n\|_2\to0$.
+  title: Density
+- id: s3
+  output: Part (b) holds.
+  title: The extension
+  after:
+  - s1
+  - s2

@@ -1,0 +1,21 @@
+id: ana.transform.poisson
+kind: statement
+cluster: ana-transform
+status: draft
+title: Poisson's summation formula
+gist: The sum of a function over all integers is equal to the sum of its transform over all integers.
+body: |-
+  For $f\in\mathcal S$ and $x\in\mathbb R$
+  $$\sum_{n\in\mathbb Z}f(x+n)=\sum_{k\in\mathbb Z}\hat f(k)e^{2\pi ikx},\qquad\text{in particular}\qquad\sum_{n\in\mathbb Z}f(n)=\sum_{k\in\mathbb Z}\hat f(k).$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.schwartz
+  capability: read
+  reason: Know the transform of a Schwartz function.
+relations:
+- relation: generalises
+  target: ana.gamma.theta
+  reason: That is the case of the Gaussian function.

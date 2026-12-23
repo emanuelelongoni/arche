@@ -37,8 +37,6 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | T97a | Symmetric | `grp.symmetric.classification.proof`, `grp.symmetric.branching.proof`, `grp.symmetric.jucys-murphy.proof` |
 | T97b | Symmetric | `grp.symmetric.frobenius.proof`, `grp.symmetric.murnaghan-nakayama.proof`, `x.grp.symmetric.long-cycle.solution`, `x.grp.symmetric.s-four.solution` |
 | U03b | Asymptotics | `ana.asymptotics.stationary-phase.proof`, `ana.asymptotics.airy.proof`, `x.ana.asymptotics.bessel.solution` |
-| U05a | SeveralComplex | `ana.several-complex.cauchy.proof`, `ana.several-complex.cartan.proof`, `x.ana.several-complex.convergence.solution` |
-| U05b | SeveralComplex | `ana.several-complex.dbar.proof`, `ana.several-complex.hartogs.proof`, `ana.several-complex.preparation.proof`, `ana.several-complex.false-domain.witness` |
 | U16b | Probabilistic | `x.comb.probabilistic.progressions.solution`, `x.comb.probabilistic.cycles.solution` |
 | U18b | Species | `comb.species.plethysm.proof`, `comb.species.dissymmetry.proof`, `x.comb.species.alkanes.solution` |
 | W25b | Packing | `geo.packing.positive-polynomials.proof`, `geo.packing.delsarte.proof` |

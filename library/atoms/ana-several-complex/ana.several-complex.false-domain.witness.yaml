@@ -26,3 +26,12 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/SeveralComplex/FalseDomain.lean
+  declaration: Arche.Lessons.SeveralComplex.FalseDomain.witness
+  scope: The shell 1 < |z| < 2 in ℂ² (Euclidean absolute value) is open and connected, every holomorphic function
+    on it is the restriction of one on the ball |z| < 2, by ana.several-complex.hartogs as certified in Hartogs.lean,
+    and so the claim, stated for all n and all open connected sets, is false. Of "What is true" the case of convex
+    Ω in every dimension is proved with the series of the text, and the function is unbounded near every border
+    point (norm and distance are those of the maximum norm). The remark that the claim holds for n = 1, which the
+    text does not prove, is not formalised.

@@ -1,0 +1,25 @@
+id: geo.conics.confocal
+kind: statement
+cluster: geo-conics
+status: draft
+title: Ivory's equal diagonals
+gist: Ellipses and hyperbolas with common foci cut the plane into curved rectangles whose diagonals are equal.
+body: |-
+  Let $c>0$. For real $u$ and $v$ let
+  $$P(u,v)=(c\cosh u\cos v,\ c\sinh u\sin v).$$
+  For fixed $u>0$ these points form the ellipse with the half axes $c\cosh u$ and $c\sinh u$. For fixed $v$ that is not a multiple of $\frac\pi2$ they lie on the hyperbola $\frac{x^2}{c^2\cos^2v}-\frac{y^2}{c^2\sin^2v}=1$. All these curves have the foci $(\pm c,0)$. They are called *confocal*.
+
+  (a) For all $u,v$ the vectors $\frac{\partial P}{\partial u}$ and $\frac{\partial P}{\partial v}$ are orthogonal. So the ellipses and the hyperbolas meet at right angles.
+
+  (b) For all $u,u',v,v'$
+  $$|P(u,v)-P(u',v')|=|P(u,v')-P(u',v)|.$$
+
+  The four points in (b) are the corners of a curved rectangle between two ellipses and two hyperbolas. So its two diagonals have the same length. This is a theorem of Ivory.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.focal
+  capability: apply
+  reason: See that the two families of curves have the foci $(\pm c,0)$.

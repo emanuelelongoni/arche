@@ -1,0 +1,29 @@
+id: geo.conics.dandelin
+kind: statement
+cluster: geo-conics
+status: draft
+title: A sphere that touches a cone and a plane
+gist: The distance of a point of the section from the point where the sphere touches the plane can be read off on
+  the cone.
+body: |-
+  Let $n\in\mathbb R^3$ be a unit vector and $0<\alpha<\frac\pi2$. The *cone* with the axis $\mathbb Rn$ and the half angle $\alpha$ is
+  $$C=\{X\in\mathbb R^3:\langle X,n\rangle^2=\cos^2\!\alpha\,|X|^2\}.$$
+  Let $m$ be a unit vector, $\delta>0$, and let $E$ be the plane $\langle X,m\rangle=\delta$, which does not contain the apex $0$ of the cone. Put $\kappa=\langle m,n\rangle$. Let $s\ne0$ be a real number with $|s\kappa-\delta|=|s|\sin\alpha$, and let $\Sigma$ be the sphere with the centre $sn$ and the radius $|s|\sin\alpha$.
+
+  (a) $\Sigma$ and $E$ have exactly one common point, $F=sn+(\delta-s\kappa)m$.
+
+  (b) $\Sigma$ and $C$ have in common exactly the points $X\in C$ with $\langle X,n\rangle=s\cos^2\!\alpha$. They form a circle.
+
+  (c) For every $X\in E$
+  $$|X-F|^2-\Bigl(\frac{\langle X,n\rangle}{\cos\alpha}-s\cos\alpha\Bigr)^2=|X|^2-\frac{\langle X,n\rangle^2}{\cos^2\!\alpha}.$$
+  So a point $X$ of $E$ lies on $C$ if and only if $|X-F|=\bigl|\frac{\langle X,n\rangle}{\cos\alpha}-s\cos\alpha\bigr|$.
+
+  For $X\in C$ the right side in the last equation is the distance from $X$, along the line $\mathbb RX$ of the cone, to the circle in (b). So (c) says that two tangents from $X$ to the sphere have the same length: the one in $E$ and the one on the cone.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.diagonal
+  capability: recognise
+  reason: See the cone as the zero set of a quadratic form.

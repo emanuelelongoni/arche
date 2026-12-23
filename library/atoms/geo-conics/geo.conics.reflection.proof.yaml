@@ -1,0 +1,77 @@
+id: geo.conics.reflection.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: The shortest way from focus to line to focus
+gist: P is the only point of the tangent with the least sum of distances, and a mirror image shows where the least
+  sum is attained.
+body: |-
+  *The idea*
+
+  Light takes the shortest way. To find the shortest way from $F_1$ to $\ell$ and then to $F_2$, replace $F_1$ by its mirror image. Then the shortest way is a straight segment.
+
+  *The argument*
+
+  For $X=(x,y)$ let $q(X)=\frac{x^2}{a^2}+\frac{y^2}{b^2}$ and $\sigma(X)=|X-F_1|+|X-F_2|$.
+
+  *Step 1.* Every point $X\ne P$ of $\ell$ has $q(X)>1$. Put $V=X-P=(v,w)$. Since $X$ and $P$ are on $\ell$, $\frac{x_0v}{a^2}+\frac{y_0w}{b^2}=0$. So $q(P+V)=q(P)+q(V)=1+q(V)>1$.
+
+  *Step 2.* Every point $X$ with $q(X)>1$ has $\sigma(X)>2a$. Let $t=q(X)^{-1/2}$. Then $0<t<1$ and $q(tX)=1$, so $\sigma(tX)=2a$ by [[geo.conics.focal]]. The function $\sigma$ is convex by the triangle inequality, and $\sigma(0)=2c$. So
+  $$2a=\sigma(tX)\le(1-t)\,2c+t\,\sigma(X).$$
+  Since $c<a$, this gives $t\sigma(X)>2ta$. With the first step this proves (a).
+
+  *Step 3.* Both foci lie strictly on the same side of $\ell$. We have $q(F_i)=\frac{c^2}{a^2}<1$. By the inequality of Cauchy and Schwarz $\frac{x_0x}{a^2}+\frac{y_0y}{b^2}\le\sqrt{q(P)q(X)}$. For $X=F_i$ the right side is less than $1$.
+
+  *Step 4.* The point $P$ lies on the segment from $F_2$ to $F_1'$, and $|F_2-F_1'|=2a$. By the third step $F_1'$ and $F_2$ lie on different sides of $\ell$. So the segment between them meets $\ell$ in a point $X_0$. Points of $\ell$ have the same distance from $F_1$ and $F_1'$. Therefore
+  $$\sigma(X_0)=|X_0-F_1'|+|X_0-F_2|=|F_1'-F_2|\le|P-F_1'|+|P-F_2|=\sigma(P)=2a.$$
+  By (a) this forces $X_0=P$. Then all terms are equal to $2a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.reflection
+requires:
+- atom: geo.conics.reflection
+  capability: read
+  reason: Know the tangent and the mirror image.
+- atom: geo.conics.focal
+  capability: apply
+  reason: Pass between the equation of the ellipse and the sum of distances.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every point $X\ne P$ of $\ell$ has $q(X)>1$.
+  title: The tangent lies outside ;
+- id: s2
+  output: Every point $X$ with $q(X)>1$ has $\sigma(X)>2a$.
+  title: Outside points have a larger sum ;
+- id: s3
+  output: Both foci lie strictly on the same side of $\ell$.
+  title: The foci are on one side ;
+- id: s4
+  output: The point $P$ lies on the segment from $F_2$ to $F_1'$, and $|F_2-F_1'|=2a$.
+  title: The mirror image
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: P is on the ellipse
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: ℓ is the tangent at P
+  used_in:
+  - s1
+  - s3
+  - s4
+- hypothesis: a ≥ b > 0
+  used_in:
+  - s1
+  - s2
+  - s3

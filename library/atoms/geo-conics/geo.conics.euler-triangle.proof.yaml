@@ -1,0 +1,79 @@
+id: geo.conics.euler-triangle.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: Points of a circle as complex numbers of modulus one
+gist: The two tangent chords from a point are the roots of a quadratic equation, and the sum and product of the
+  roots decide about the third side.
+body: |-
+  *The idea*
+
+  A chord of the unit circle with the ends $z$ and $w$ is described by $z+w$ and $zw$. If $B$ and $B'$ are the two solutions of a quadratic equation, we know their sum and product without solving it.
+
+  *The argument*
+
+  Scale and move the plane so that $S$ is the unit circle in $\mathbb C$, and the centre of $D$ is the real number $d\ge0$. Then $R=1$ and $d+r<1$, and the condition reads $1-d^2=2r$.
+
+  *Step 1.* If $z\ne w$ have modulus $1$, then the line through $z$ and $w$ is tangent to $D$ if and only if
+  $$(d+d\,zw-z-w)^2=4r^2zw.$$
+  Choose $\zeta$ with $\zeta^2=zw$. For $u\in\mathbb C$ the number $g(u)=\bar\zeta\,(u+zw\,\bar u-z-w)=\bar\zeta u+\zeta\bar u-\bar\zeta(z+w)$ is real, since $\bar\zeta(z+w)=\bar\zeta z+\overline{\bar\zeta z}$. It is $0$ for $u=z$ and $u=w$. Its first two terms are $2\operatorname{Re}(\bar\zeta u)$, so $|g(u)|$ is twice the distance from $u$ to the line. The line is tangent to $D$ exactly when $|g(d)|=2r$, that is $g(d)^2=4r^2$. Multiply by $\zeta^2=zw$.
+
+  *Step 2.* Let $z$ be the point $P$. The points $B$ and $B'$ are the two different solutions $w$ of the quadratic equation $\bigl((d-z)+(dz-1)w\bigr)^2=4r^2zw$. This is the condition of the first step. The coefficient $(dz-1)^2$ is not $0$, since $|dz|<1$. The point $P$ is outside $D$, so there are two tangents. Each of them meets $S$ in a second point different from $z$, because the tangent of $S$ at $z$ does not meet $D$. So the two solutions are $B$ and $B'$. Comparing coefficients gives
+  $$BB'=\frac{(d-z)^2}{(dz-1)^2},\qquad B+B'=\frac{4r^2z-2(d-z)(dz-1)}{(dz-1)^2}.$$
+
+  *Step 3.* Put $x=2d\operatorname{Re}z$. The line $BB'$ is tangent to $D$ if and only if
+  $$\bigl((1-d^2)(2-x)-4r^2\bigr)^2=\bigl(2r(1+d^2-x)\bigr)^2.$$
+  By the first step the condition is $(d+d\,BB'-B-B')^2=4r^2BB'$. Multiply by $(dz-1)^4$. On the left the number inside the square becomes
+  $$d(dz-1)^2+d(d-z)^2-4r^2z+2(d-z)(dz-1)=(1-d^2)(2z-dz^2-d)-4r^2z.$$
+  Since $z\bar z=1$, we have $d z^2+d=zx$. So this is $z\bigl((1-d^2)(2-x)-4r^2\bigr)$. On the right we get the square of
+  $$2r(d-z)(dz-1)=2r\bigl((1+d^2)z-dz^2-d\bigr)=2rz(1+d^2-x).$$
+  Divide both sides by $z^2$.
+
+  *Step 4.* The equation of the third step holds if and only if $1-d^2=2r$. A direct computation gives
+  $$(1-d^2)(2-x)-4r^2-2r(1+d^2-x)=(1-d^2-2r)(2-x+2r),$$
+  $$(1-d^2)(2-x)-4r^2+2r(1+d^2-x)=(1-d^2+2r)(2-x-2r).$$
+  The equation says that one of the two products is $0$. Now $|x|\le2d$, so $2-x\pm2r\ge2(1-d-r)>0$, and $1-d^2+2r>0$. So only the factor $1-d^2-2r$ can be $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.euler-triangle
+requires:
+- atom: geo.conics.euler-triangle
+  capability: read
+  reason: Know the two circles and the three chords.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $z\ne w$ have modulus $1$, then the line through $z$ and $w$ is tangent to $D$ if and only if $(d+d\,zw-z-w)^2=4r^2zw$.
+  title: The condition for a tangent chord ;
+- id: s2
+  output: Let $z$ be the point $P$.
+  title: The two tangents from P
+  after:
+  - s1
+- id: s3
+  output: Put $x=2d\operatorname{Re}z$.
+  title: The third side in terms of P
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The equation of the third step holds if and only if $1-d^2=2r$.
+  title: The condition does not depend on P
+  after:
+  - s3
+hypotheses:
+- hypothesis: d + r < R
+  used_in:
+  - s2
+  - s3
+  - s4
+- hypothesis: r > 0
+  used_in:
+  - s2
+  - s4

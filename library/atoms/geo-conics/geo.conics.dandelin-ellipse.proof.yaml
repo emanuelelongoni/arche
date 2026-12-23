@@ -1,0 +1,89 @@
+id: geo.conics.dandelin-ellipse.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: The two circles on the cone have a constant distance
+gist: A point of the section lies between the two circles in which the spheres touch the cone.
+body: |-
+  *The idea*
+
+  On every line of the cone the two touching circles cut off a segment of the same length, $(s_2-s_1)\cos\alpha$. A point of the section lies on such a segment, and its distances from the two ends are its distances from $F_1$ and $F_2$.
+
+  *The argument*
+
+  Write $h=\langle X,n\rangle$.
+
+  *Step 1.* We have $0<s_1<s_2$, and both spheres touch $C$ and $E$. The denominators satisfy $\kappa+\sin\alpha>\kappa-\sin\alpha>0$. Also $s_1\kappa-\delta=-s_1\sin\alpha$ and $s_2\kappa-\delta=s_2\sin\alpha$. So the hypothesis of [[geo.conics.dandelin]] holds for $s_1$ and $s_2$.
+
+  *Step 2.* If $X\in E\cap C$, then $s_1\cos\alpha\le\frac h{\cos\alpha}\le s_2\cos\alpha$. Put $\lambda=\sqrt{1-\kappa^2}$, so that $\lambda<\cos\alpha$. Write $X=hn+X'$ and $m=\kappa n+m'$ with $X'$ and $m'$ orthogonal to $n$. Then $|X'|=|h|\tan\alpha$ because $X\in C$, and $|m'|=\lambda$. So $\delta=\langle X,m\rangle=h\kappa+\langle X',m'\rangle$ gives
+  $$|\delta-h\kappa|\le|h|\,\lambda\tan\alpha.$$
+  From $\kappa\cos\alpha>\sin\alpha\cos\alpha>\lambda\sin\alpha$ we get $\kappa>\lambda\tan\alpha$. If $h\le0$, then $\delta\le h\kappa+|h|\lambda\tan\alpha\le0$, which is false. So $h>0$, and
+  $$\frac\delta{\kappa+\lambda\tan\alpha}\le h\le\frac\delta{\kappa-\lambda\tan\alpha}.$$
+  It remains to compare these bounds with $s_1\cos^2\!\alpha$ and $s_2\cos^2\!\alpha$. The two inequalities that we need are
+  $$\cos^2\!\alpha\,(\kappa+\lambda\tan\alpha)\le\kappa+\sin\alpha\qquad\text{and}\qquad\kappa-\sin\alpha\le\cos^2\!\alpha\,(\kappa-\lambda\tan\alpha).$$
+  Both follow from $\kappa\sin\alpha+\lambda\cos\alpha\le1$, which is the inequality of Cauchy and Schwarz for two unit vectors in the plane. The second one says $\sin\alpha\,(\kappa\sin\alpha+\lambda\cos\alpha)\le\sin\alpha$. In the first one the left side is at most $\kappa+\lambda\sin\alpha\cos\alpha\le\kappa+\sin\alpha$.
+
+  *Step 3.* If $X\in E\cap C$, then $|X-F_1|+|X-F_2|=(s_2-s_1)\cos\alpha$. By part (c) of [[geo.conics.dandelin]] $|X-F_i|=\bigl|\frac h{\cos\alpha}-s_i\cos\alpha\bigr|$. The second step gives the signs: $|X-F_1|=\frac h{\cos\alpha}-s_1\cos\alpha$ and $|X-F_2|=s_2\cos\alpha-\frac h{\cos\alpha}$. Add.
+
+  *Step 4.* If $X\in E$ and $|X-F_1|+|X-F_2|=(s_2-s_1)\cos\alpha$, then $X\in C$. Put $u_i=\frac h{\cos\alpha}-s_i\cos\alpha$. By [[geo.conics.dandelin]] the difference $|X-F_i|^2-u_i^2$ is the same number for $i=1$ and $i=2$. Hence
+  $$|X-F_1|^2-|X-F_2|^2=u_1^2-u_2^2=(u_1-u_2)(u_1+u_2)=(s_2-s_1)\cos\alpha\,(u_1+u_2).$$
+  Divide by $|X-F_1|+|X-F_2|=(s_2-s_1)\cos\alpha>0$. This gives $|X-F_1|-|X-F_2|=u_1+u_2$. Together with $|X-F_1|+|X-F_2|=u_1-u_2$ it follows that $|X-F_1|=u_1$. By part (c) of [[geo.conics.dandelin]] $X\in C$.
+
+  *Step 5.* We have $|F_1-F_2|=(s_2-s_1)\sqrt{1-\kappa^2}<(s_2-s_1)\cos\alpha$. From $F_i=s_in+(\delta-s_i\kappa)m$ we get $F_2-F_1=(s_2-s_1)(n-\kappa m)$, and $|n-\kappa m|^2=1-\kappa^2$. Since $\kappa>\sin\alpha$, this is less than $\cos^2\!\alpha$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.dandelin-ellipse
+requires:
+- atom: geo.conics.dandelin-ellipse
+  capability: read
+  reason: Know the two spheres.
+- atom: geo.conics.dandelin
+  capability: apply
+  reason: Replace each distance $|X-F_i|$ by a length on the cone.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $0<s_1<s_2$, and both spheres touch $C$ and $E$.
+  title: The spheres touch ;
+- id: s2
+  output: If $X\in E\cap C$, then $s_1\cos\alpha\le\frac h{\cos\alpha}\le s_2\cos\alpha$.
+  title: The points of the section lie between the circles ;
+- id: s3
+  output: If $X\in E\cap C$, then $|X-F_1|+|X-F_2|=(s_2-s_1)\cos\alpha$.
+  title: The sum is constant
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $X\in E$ and $|X-F_1|+|X-F_2|=(s_2-s_1)\cos\alpha$, then $X\in C$.
+  title: The converse
+  after:
+  - s1
+- id: s5
+  output: We have $|F_1-F_2|=(s_2-s_1)\sqrt{1-\kappa^2}<(s_2-s_1)\cos\alpha$.
+  title: The distance of the foci
+  after:
+  - s1
+hypotheses:
+- hypothesis: κ > sin α
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: δ > 0
+  used_in:
+  - s1
+  - s2
+- hypothesis: 0 < α < π/2
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5

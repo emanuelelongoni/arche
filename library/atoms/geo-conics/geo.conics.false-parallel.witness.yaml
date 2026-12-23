@@ -1,0 +1,40 @@
+id: geo.conics.false-parallel.witness
+kind: witness
+cluster: geo-conics
+status: draft
+title: Eight points around the ellipse with half axes 2 and 1
+gist: The four extreme points allow only one conic with the right symmetry, and a fifth point is not on it.
+body: |-
+  Let $a=2$, $b=1$ and $w=1$. So the ellipse is $\frac{x^2}4+y^2=1$. Let $\Gamma$ be the set of all points outside it with the distance $1$ from it.
+
+  *Eight points of the curve*
+
+  If the ellipse lies in a half plane $\langle X,\nu\rangle\le h$ with a unit vector $\nu$, and if $M$ is a point of the ellipse with $\langle M,\nu\rangle=h$, then $M+\nu$ has the distance $1$ from the ellipse, because it has the distance $1$ from the half plane. Use this for the following $M$ and $\nu$.
+
+  (a) $M=(2,0)$, $\nu=(1,0)$. This gives $(3,0)\in\Gamma$, and by symmetry $(-3,0)\in\Gamma$.
+
+  (b) $M=(0,1)$, $\nu=(0,1)$. This gives $(0,2)\in\Gamma$ and $(0,-2)\in\Gamma$.
+
+  (c) $M=\frac1{\sqrt5}(4,1)$, $\nu=\frac1{\sqrt2}(1,1)$. On the ellipse $(x+y)^2\le(4+1)\bigl(\frac{x^2}4+y^2\bigr)=5$, and at $M$ we have $x+y=\sqrt5$. So $(\xi,\eta)\in\Gamma$ for
+  $$\xi=\frac4{\sqrt5}+\frac1{\sqrt2},\qquad\eta=\frac1{\sqrt5}+\frac1{\sqrt2},$$
+  and by symmetry $(\xi,-\eta)\in\Gamma$.
+
+  *No conic contains them*
+
+  Let $f=\alpha x^2+\beta y^2+\gamma xy+\delta x+\varepsilon y+\varphi$ be a polynomial that is $0$ on $\Gamma$. The points in (a) give $\delta=0$ and $9\alpha=-\varphi$. The points in (b) give $\varepsilon=0$ and $4\beta=-\varphi$. The two points in (c) differ only in the sign of $\eta$, and $\xi\eta\ne0$, so $\gamma=0$. Hence $f=-\varphi\bigl(\frac{x^2}9+\frac{y^2}4-1\bigr)$. But
+  $$\frac{\xi^2}9+\frac{\eta^2}4=\frac19\Bigl(\frac{37}{10}+\frac8{\sqrt{10}}\Bigr)+\frac14\Bigl(\frac7{10}+\frac2{\sqrt{10}}\Bigr)=\frac{211}{360}+\frac{25}{18\sqrt{10}}>1.$$
+  So $\varphi=0$ and $f=0$. An ellipse is the zero set of a polynomial of degree two. So $\Gamma$ is not an ellipse, and it is not contained in one.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.conics.false-parallel
+requires:
+- atom: geo.conics.false-parallel
+  capability: read
+  reason: Know the claim that is tested.
+parts:
+- id: eight-points-of-the-curve
+  title: Eight points of the curve
+- id: no-conic-contains-them
+  title: No conic contains them

@@ -1,0 +1,68 @@
+id: geo.conics.dandelin.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: Two tangents to one sphere
+gist: Pythagoras in the plane of the section and one square of a binomial on the cone give the same number.
+body: |-
+  *The idea*
+
+  A tangent from $X$ to a sphere with the centre $Z$ and the radius $\rho$ has the length $\sqrt{|X-Z|^2-\rho^2}$, whatever its direction. Here one tangent lies in the plane and one on the cone.
+
+  *The argument*
+
+  Write $h=\langle X,n\rangle$ for a point $X$.
+
+  *Step 1.* The sphere $\Sigma$ and the plane $E$ have exactly the common point $F=sn+(\delta-s\kappa)m$, and $|X-sn|^2=|X-F|^2+s^2\sin^2\!\alpha$ for every $X\in E$. We have $\langle F,m\rangle=s\kappa+\delta-s\kappa=\delta$, so $F\in E$. For $X\in E$ the vector $X-F$ is orthogonal to $m$ and so to $F-sn$. Therefore $|X-sn|^2=|X-F|^2+(\delta-s\kappa)^2$, and $(\delta-s\kappa)^2=s^2\sin^2\!\alpha$ by hypothesis. So $X\in E$ is on $\Sigma$ exactly when $X=F$.
+
+  *Step 2.* A point $X\in C$ is on $\Sigma$ if and only if $h=s\cos^2\!\alpha$, and these points form a circle. For $X\in C$ we have $|X|^2=\frac{h^2}{\cos^2\!\alpha}$. So
+  $$|X-sn|^2-s^2\sin^2\!\alpha=|X|^2-2sh+s^2\cos^2\!\alpha=\Bigl(\frac h{\cos\alpha}-s\cos\alpha\Bigr)^2.$$
+  This is $0$ exactly when $h=s\cos^2\!\alpha$. In the plane $h=s\cos^2\!\alpha$ the equation of $C$ says $|X-hn|^2=|X|^2-h^2=h^2\tan^2\!\alpha$, which is a circle with a positive radius, since $s\ne0$.
+
+  *Step 3.* For every $X\in E$ the equation of (c) holds. By the first step
+  $$|X-F|^2=|X-sn|^2-s^2\sin^2\!\alpha=|X|^2-2sh+s^2\cos^2\!\alpha.$$
+  Subtract $\bigl(\frac h{\cos\alpha}-s\cos\alpha\bigr)^2=\frac{h^2}{\cos^2\!\alpha}-2sh+s^2\cos^2\!\alpha$. What remains is $|X|^2-\frac{h^2}{\cos^2\!\alpha}$. This is $0$ exactly for the points of $C$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.dandelin
+requires:
+- atom: geo.conics.dandelin
+  capability: read
+  reason: Know the cone, the plane and the sphere.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sphere $\Sigma$ and the plane $E$ have exactly the common point $F=sn+(\delta-s\kappa)m$, and $|X-sn|^2=|X-F|^2+s^2\sin^2\!\alpha$
+    for every $X\in E$.
+  title: The common point with the plane ;
+- id: s2
+  output: A point $X\in C$ is on $\Sigma$ if and only if $h=s\cos^2\!\alpha$, and these points form a circle.
+  title: The common circle with the cone ;
+- id: s3
+  output: For every $X\in E$ the equation of (c) holds.
+  title: The two tangents
+  after:
+  - s1
+hypotheses:
+- hypothesis: n and m are unit vectors
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: '|sκ − δ| = |s| sin α'
+  used_in:
+  - s1
+  - s3
+- hypothesis: 0 < α < π/2
+  used_in:
+  - s2
+  - s3
+- hypothesis: s ≠ 0
+  used_in:
+  - s2

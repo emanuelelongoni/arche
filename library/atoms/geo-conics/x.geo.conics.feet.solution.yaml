@@ -1,0 +1,56 @@
+id: x.geo.conics.feet.solution
+kind: solution
+cluster: geo-conics
+status: draft
+title: Halve the triangle
+gist: The foot is the midpoint between the focus and its mirror image, and the centre is the midpoint between the
+  foci.
+body: |-
+  *Answer*
+
+  (a) $|N(P)|=a$ for every $P$. (b) The product of the distances is $b^2$ for every tangent.
+
+  *The argument*
+
+  Let $F_2=(-c,0)$, and let $F_1'$ be the mirror image of $F_1$ in the tangent at $P=(x_0,y_0)$.
+
+  *Step 1.* The point $N(P)$ has the distance $a$ from $0$. It is the midpoint of $F_1$ and $F_1'$, and $0$ is the midpoint of $F_1$ and $F_2$. So $N(P)=\frac12(F_1+F_1')=\frac12(F_1'-F_2)$, because $F_1=-F_2$. By [[geo.conics.reflection]] $|F_1'-F_2|=2a$.
+
+  *Step 2.* The product of the distances of the foci from the tangent at $P$ is $b^2$. The tangent is $\frac{x_0x}{a^2}+\frac{y_0y}{b^2}=1$. Put $k=\frac{x_0^2}{a^4}+\frac{y_0^2}{b^4}$. The distances are $\frac1{\sqrt k}\bigl|\frac{\pm cx_0}{a^2}-1\bigr|$, and $|cx_0|<a^2$. So
+  $$h_1h_2=\frac1k\Bigl(1-\frac{c^2x_0^2}{a^4}\Bigr).$$
+  With $\frac{y_0^2}{b^2}=1-\frac{x_0^2}{a^2}$ we get
+  $$b^2k=\frac{b^2x_0^2}{a^4}+1-\frac{x_0^2}{a^2}=1-\frac{(a^2-b^2)x_0^2}{a^4}=1-\frac{c^2x_0^2}{a^4}.$$
+  So $h_1h_2=b^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.conics.feet
+requires:
+- atom: geo.conics.reflection
+  capability: apply
+  reason: Know the distance from the other focus to the mirror image.
+- atom: geo.conics.focal
+  capability: apply
+  reason: Use the coordinates of the foci.
+parts:
+- id: answer
+  title: Answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The point $N(P)$ has the distance $a$ from $0$.
+  title: The foot is on the circle ;
+- id: s2
+  output: The product of the distances of the foci from the tangent at $P$ is $b^2$.
+  title: The product of the distances ;
+hypotheses:
+- hypothesis: P is on the ellipse
+  used_in:
+  - s1
+  - s2
+- hypothesis: a ≥ b > 0 and c² = a² − b²
+  used_in:
+  - s1
+  - s2

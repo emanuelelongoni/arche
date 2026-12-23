@@ -1,0 +1,47 @@
+id: geo.conics.reflection-parabola.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: Compare a point with the directrix
+gist: Equal distances from F and G give a linear equation, and it is the equation of the tangent.
+body: |-
+  *The idea*
+
+  A point of the parabola is as far from $F$ as from the directrix, and its nearest point there is $G$. So $P$ lies on the line of all points equally far from $F$ and $G$. The computation shows that this line is the tangent.
+
+  *The argument*
+
+  *Step 1.* A point $X=(x,y)$ has $|X-F|=|X-G|$ if and only if $y_0y=2f(x+x_0)$. The equation $(x-f)^2+y^2=(x+f)^2+(y-y_0)^2$ says $2y_0y=4fx+y_0^2$. Since $y_0^2=4fx_0$, this is $y_0y=2f(x+x_0)$. The points $F$ and $G$ are different because $f\ne-f$. So this line is the perpendicular bisector of $F$ and $G$, and the reflection in it exchanges the two points.
+
+  *Step 2.* If $X\ne P$ is on $\ell$, then the distance from $X$ to the directrix is less than $|X-F|$. By the first step $|X-F|=|X-G|$. The nearest point of the directrix to $X=(x,y)$ is $(-f,y)$. If $y=y_0$, then the equation of $\ell$ gives $x=\frac{y_0^2}{2f}-x_0=x_0$, so $X=P$. Therefore $y\ne y_0$, and $|X-G|>|x+f|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.reflection-parabola
+requires:
+- atom: geo.conics.reflection-parabola
+  capability: read
+  reason: Know the points $F$ and $G$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A point $X=(x,y)$ has $|X-F|=|X-G|$ if and only if $y_0y=2f(x+x_0)$.
+  title: The line of equal distances ;
+- id: s2
+  output: If $X\ne P$ is on $\ell$, then the distance from $X$ to the directrix is less than $|X-F|$.
+  title: Other points of the tangent
+  after:
+  - s1
+hypotheses:
+- hypothesis: P is on the parabola
+  used_in:
+  - s1
+- hypothesis: f > 0
+  used_in:
+  - s1
+  - s2

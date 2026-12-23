@@ -1,0 +1,73 @@
+id: geo.conics.brianchon.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: The tangents are the points of another conic
+gist: The coefficients of the tangents satisfy a quadratic equation, so Pascal's theorem can be used in the dual
+  plane.
+body: |-
+  *The idea*
+
+  A line of the plane has three coefficients, so it is a point of another projective plane, the dual plane. A point of the first plane is then the line of all lines through it. If the tangents of a conic form a conic in the dual plane, every theorem on points of a conic becomes a theorem on tangents.
+
+  *The argument*
+
+  *Step 1.* In suitable coordinates $Q=\lambda(y^2-xz)$ with $\lambda\ne0$, and the tangent at the point $(s^2:st:t^2)$ has the coefficients $(t^2,-2st,s^2)$. The coordinates exist by [[geo.conics.normal-form]]. A linear change of coordinates changes tangents into tangents and keeps the statement. The partial derivatives of $y^2-xz$ are $-z$, $2y$ and $-x$. At $(s^2,st,t^2)$ they are $-t^2,2st,-s^2$, which are not all $0$. Multiply by $-1$.
+
+  *Step 2.* The six tangents are six different points of the dual plane on the conic $B=0$, where $B=v^2-4uw$ for a line with the coefficients $(u,v,w)$. This $B$ is not a product of two linear forms, and at every nonzero solution some partial derivative of $B$ is not $0$. The vector $(t^2,-2st,s^2)$ satisfies $B=0$, and it determines $(s:t)$ because $1+1\ne0$. The change of variables $u=x'$, $v=2y'$, $w=z'$ turns $B$ into $4(y'^2-x'z')$. If this were a product of linear forms, all points of some line would lie on $y'^2=x'z'$. A line has at least three points, but [[geo.conics.normal-form]] allows at most two. The partial derivatives of $B$ are $-4w,2v,-4u$.
+
+  *Step 3.* The three lines of the statement pass through one point. Apply [[geo.projective.pascal]] in the dual plane to the points $\ell_1,\ldots,\ell_6$ of $B=0$. In the dual plane the line through $\ell_i$ and $\ell_j$ consists of all lines through the point $\ell_i\cap\ell_j$ [[geo.projective.plane-over-field]]. By [[geo.conics.normal-form]] no three of the six points are on one dual line, so $\ell_1\cap\ell_2$ and $\ell_4\cap\ell_5$ are different points. The common point of the dual lines $\ell_1\ell_2$ and $\ell_4\ell_5$ is the line through $\ell_1\cap\ell_2$ and $\ell_4\cap\ell_5$. The same holds for the other two pairs. Pascal's theorem says that these three points of the dual plane are on one dual line. This means that the three lines pass through one point. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.brianchon
+requires:
+- atom: geo.conics.brianchon
+  capability: read
+  reason: Know the six tangents and the three lines.
+- atom: geo.conics.normal-form
+  capability: apply
+  reason: Compute the tangents in good coordinates.
+- atom: geo.projective.pascal
+  capability: apply
+  reason: Use it for the six coefficient vectors.
+- atom: geo.projective.plane-over-field
+  capability: apply
+  reason: Exchange points and lines of the plane by their coordinates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In suitable coordinates $Q=\lambda(y^2-xz)$ with $\lambda\ne0$, and the tangent at the point $(s^2:st:t^2)$
+    has the coefficients $(t^2,-2st,s^2)$.
+  title: The tangents in good coordinates ;
+- id: s2
+  output: The six tangents are six different points of the dual plane on the conic $B=0$, where $B=v^2-4uw$ for
+    a line with the coefficients $(u,v,w)$.
+  title: The tangents lie on a conic of the dual plane
+  after:
+  - s1
+- id: s3
+  output: The three lines of the statement pass through one point.
+  title: Pascal's theorem for the tangents
+  after:
+  - s2
+hypotheses:
+- hypothesis: 1 + 1 ≠ 0 in K
+  used_in:
+  - s1
+  - s2
+- hypothesis: Q is not a product of two linear forms and has a smooth point
+  used_in:
+  - s1
+- hypothesis: the six points are different
+  used_in:
+  - s2
+  - s3
+- hypothesis: K is infinite
+  used_in:
+  - s3

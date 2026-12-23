@@ -1,0 +1,77 @@
+id: geo.conics.dandelin-parabola.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: Heights measured in two directions
+gist: The height above the plane of the circle, divided by one cosine, is both a length on the cone and a distance
+  in the section.
+body: |-
+  *The idea*
+
+  The length on the cone from $X$ to the circle is the difference in height divided by $\cos\alpha$, since the lines of the cone have the angle $\alpha$ with the axis. The plane $E$ is just as steep. So the distance in $E$ from $X$ to the line $\ell$ is the same quotient.
+
+  *The argument*
+
+  Write $h=\langle X,n\rangle$.
+
+  *Step 1.* The number $s$ is positive, and the sphere touches $C$ and $E$. We have $s\sin\alpha-\delta=-\frac\delta2=-s\sin\alpha$. So the hypothesis of [[geo.conics.dandelin]] holds.
+
+  *Step 2.* The planes $h=s\cos^2\!\alpha$ and $E$ meet in a line $\ell$, and the distance from a point $X\in E$ to $\ell$ is $\frac{|h-s\cos^2\!\alpha|}{\cos\alpha}$. The vector $w=n-\sin\alpha\,m$ is orthogonal to $m$, so it is a direction of $E$, and $|w|^2=1-\sin^2\!\alpha=\cos^2\!\alpha$. For a direction $v$ of $E$ we have $\langle v,n\rangle=\langle v,w\rangle$. So on $E$ the function $h$ changes only in the direction of $w$, and it changes by $\cos\alpha$ for each unit of length in this direction. The points of $E$ with a given value of $h$ form a line orthogonal to $w$, and the distance of two such lines is the difference of the values divided by $\cos\alpha$.
+
+  *Step 3.* The point $F$ is not on $\ell$. We have $F=sn+(\delta-s\sin\alpha)m=sn+s\sin\alpha\,m$, so $\langle F,n\rangle=s+s\sin^2\!\alpha$. This is greater than $s\cos^2\!\alpha$.
+
+  *Step 4.* A point $X\in E$ lies on $C$ if and only if $|X-F|$ is its distance from $\ell$. By part (c) of [[geo.conics.dandelin]] $X\in C$ is equivalent to
+  $$|X-F|=\Bigl|\frac h{\cos\alpha}-s\cos\alpha\Bigr|=\frac{|h-s\cos^2\!\alpha|}{\cos\alpha},$$
+  and by the second step the right side is the distance from $X$ to $\ell$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.dandelin-parabola
+requires:
+- atom: geo.conics.dandelin-parabola
+  capability: read
+  reason: Know the sphere and the line.
+- atom: geo.conics.dandelin
+  capability: apply
+  reason: Express membership in the cone by the distance from $F$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $s$ is positive, and the sphere touches $C$ and $E$.
+  title: The sphere touches ;
+- id: s2
+  output: The planes $h=s\cos^2\!\alpha$ and $E$ meet in a line $\ell$, and the distance from a point $X\in E$ to
+    $\ell$ is $\frac{|h-s\cos^2\!\alpha|}{\cos\alpha}$.
+  title: Distances from the line ;
+- id: s3
+  output: The point $F$ is not on $\ell$.
+  title: The focus is not on the line
+  after:
+  - s1
+- id: s4
+  output: A point $X\in E$ lies on $C$ if and only if $|X-F|$ is its distance from $\ell$.
+  title: The section
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: ⟨m,n⟩ = sin α
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: δ > 0
+  used_in:
+  - s1
+  - s3
+- hypothesis: 0 < α < π/2
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

@@ -1,0 +1,71 @@
+id: geo.conics.focal.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: The difference of the squares is linear
+gist: The squares of the two distances differ by a multiple of x, and this makes each distance a linear function
+  of x.
+body: |-
+  *The idea*
+
+  Let $d_1=|P-(c,0)|$ and $d_2=|P-(-c,0)|$. Then $d_1^2=(x-c)^2+y^2$ and $d_2^2=(x+c)^2+y^2$, and
+  $$d_2^2-d_1^2=4cx.$$
+  If the sum of $d_1$ and $d_2$ is known, this equation gives their difference, and the other way round. So square roots disappear.
+
+  *The argument*
+
+  *Step 1.* If $P$ is on the ellipse of (a), then $d_1+d_2=2a$. Put $y^2=b^2-\frac{b^2x^2}{a^2}$ and $b^2=a^2-c^2$ into $d_1^2$. This gives
+  $$d_1^2=x^2-2cx+c^2+(a^2-c^2)\Bigl(1-\frac{x^2}{a^2}\Bigr)=\Bigl(a-\frac{cx}a\Bigr)^2.$$
+  In the same way $d_2^2=(a+\frac{cx}a)^2$. Since $|x|\le a$ and $c<a$, both brackets are positive. So $d_1=a-\frac{cx}a$ and $d_2=a+\frac{cx}a$.
+
+  *Step 2.* If $a\ge b>0$ and $d_1+d_2=2a$, then $P$ is on the ellipse. Divide $d_2^2-d_1^2=4cx$ by $d_1+d_2=2a$ to get $d_2-d_1=\frac{2cx}a$. So $d_1=a-\frac{cx}a$. The square of this equation is
+  $$x^2-2cx+c^2+y^2=a^2-2cx+\frac{c^2x^2}{a^2},$$
+  that is $\frac{a^2-c^2}{a^2}x^2+y^2=a^2-c^2$. Divide by $b^2=a^2-c^2$.
+
+  *Step 3.* If $P$ is on the hyperbola of (b), then $|d_1-d_2|=2a$. Put $y^2=\frac{b^2x^2}{a^2}-b^2$ and $b^2=c^2-a^2$ into the squares. This gives $d_1=|\frac{cx}a-a|$ and $d_2=|\frac{cx}a+a|$. Since $|x|\ge a$ and $c>a$, we have $|\frac{cx}a|>a$. So both expressions in the bars have the sign of $x$, and $d_2-d_1$ is $2a$ for $x>0$ and $-2a$ for $x<0$.
+
+  *Step 4.* If $a,b>0$ and $|d_1-d_2|=2a$, then $P$ is on the hyperbola. Let $d_2-d_1=2\varepsilon a$ with $\varepsilon=\pm1$. Then $d_2+d_1=\frac{4cx}{2\varepsilon a}=\frac{2\varepsilon cx}a$, so $d_1=\varepsilon(\frac{cx}a-a)$. The square is $x^2-2cx+c^2+y^2=\frac{c^2x^2}{a^2}-2cx+a^2$, that is $\frac{c^2-a^2}{a^2}x^2-y^2=c^2-a^2$. Divide by $b^2=c^2-a^2$.
+
+  *Step 5.* For $f>0$ a point $P$ has equal distances from $(f,0)$ and from the line $x=-f$ if and only if $y^2=4fx$. The distances are not negative, so they are equal exactly when their squares are equal: $(x-f)^2+y^2=(x+f)^2$. This is $y^2=4fx$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.focal
+requires:
+- atom: geo.conics.focal
+  capability: read
+  reason: Know the equations and the conditions on distances.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $P$ is on the ellipse of (a), then $d_1+d_2=2a$.
+  title: The ellipse has the constant sum ;
+- id: s2
+  output: If $a\ge b>0$ and $d_1+d_2=2a$, then $P$ is on the ellipse.
+  title: The constant sum gives the ellipse ;
+- id: s3
+  output: If $P$ is on the hyperbola of (b), then $|d_1-d_2|=2a$.
+  title: The hyperbola has the constant difference ;
+- id: s4
+  output: If $a,b>0$ and $|d_1-d_2|=2a$, then $P$ is on the hyperbola.
+  title: The constant difference gives the hyperbola ;
+- id: s5
+  output: For $f>0$ a point $P$ has equal distances from $(f,0)$ and from the line $x=-f$ if and only if $y^2=4fx$.
+  title: The parabola ;
+hypotheses:
+- hypothesis: a ≥ b > 0 and c² = a² − b², in (a)
+  used_in:
+  - s1
+  - s2
+- hypothesis: a, b > 0 and c² = a² + b², in (b)
+  used_in:
+  - s3
+  - s4
+- hypothesis: f > 0, in (c)
+  used_in:
+  - s5

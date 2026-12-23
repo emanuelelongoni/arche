@@ -1,0 +1,23 @@
+id: geo.conics.graves
+kind: statement
+cluster: geo-conics
+status: draft
+title: A string around an ellipse
+gist: A closed string that is pulled tight around an ellipse draws an ellipse with the same foci.
+body: |-
+  Let $a>b>0$ and $\lambda>0$. Let $D$ be the ellipse with the half axes $a$ and $b$, and let $S$ be the ellipse with the half axes $\sqrt{a^2+\lambda}$ and $\sqrt{b^2+\lambda}$, both with the centre $0$ and the same axes. So $S$ surrounds $D$, and both have the same foci. For $P\in S$ let $M_1$ and $M_2$ be the points where the two tangents from $P$ touch $D$. The points $M_1$ and $M_2$ divide $D$ into two arcs. Let $W(P)$ be the length of the arc that is not in the triangle $PM_1M_2$. Then the number
+  $$|P-M_1|+|P-M_2|+W(P)$$
+  is the same for all $P\in S$.
+
+  It is the length of a closed string that goes round $D$ and is pulled tight at $P$. If $b$ tends to $0$, the inner ellipse becomes the segment between the foci, and the string gives the usual way to draw an ellipse with two pins. The theorem is due to Graves.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.conics.focal
+  capability: read
+  reason: Know the half axes and the foci.
+- atom: geo.conics.confocal
+  capability: recognise
+  reason: Know what confocal ellipses are.

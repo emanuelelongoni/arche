@@ -1,0 +1,58 @@
+id: geo.conics.normal-form.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: Use the tangent as a coordinate line
+gist: With the point at (1:0:0) and its tangent z = 0, only one term is left to remove.
+body: |-
+  *The idea*
+
+  Choose coordinates in which $p=(1:0:0)$ and the linear part of $Q$ at $p$ is the coordinate $z$. Then $Q$ has few terms, and a change of $x$ removes all but two.
+
+  *The argument*
+
+  *Step 1.* In suitable coordinates $Q=\lambda(y^2-xz)$ with $\lambda\ne0$. Let $p=(1:0:0)$. Since $Q(1,0,0)=0$, there is no term $x^2$, and $Q=x\,m(y,z)+g(y,z)$ with a linear form $m$ and a quadratic form $g$. At $p$ the partial derivatives are $0$ and the two coefficients of $m$, so $m\ne0$. Change $y$ and $z$ so that $m=z$. Now $Q=xz+\lambda y^2+\beta yz+\gamma z^2$. If $\lambda=0$, then $z$ divides $Q$, against the hypothesis. So $\lambda\ne0$, and
+  $$Q=\lambda\Bigl(y^2-x'z\Bigr)\qquad\text{with}\qquad x'=-\frac{x+\beta y+\gamma z}\lambda.$$
+  The map $(x,y,z)\mapsto(x',y,z)$ is invertible.
+
+  *Step 2.* The map $(s:t)\mapsto(s^2:st:t^2)$ is a bijection from $P^1(K)$ to the points with $y^2=xz$. The coordinates $s^2,st,t^2$ are not all $0$ and satisfy the equation. Conversely let $y^2=xz$. If $z\ne0$, scale so that $z=1$. Then the point is $(y^2:y:1)$, the image of $(y:1)$ and of no other parameter. If $z=0$, then $y=0$ and the point is $(1:0:0)$, the image of $(1:0)$ only.
+
+  *Step 3.* The line through the points of two different parameters is $tt'x-(st'+s't)y+ss'z=0$, and it contains no third point of the conic. At the point $(\sigma^2:\sigma\tau:\tau^2)$ the left side is
+  $$tt'\sigma^2-(st'+s't)\sigma\tau+ss'\tau^2=(t\sigma-s\tau)(t'\sigma-s'\tau).$$
+  It is $0$ exactly when $(\sigma:\tau)$ is $(s:t)$ or $(s':t')$. The coefficients are not all $0$, because otherwise the product would be $0$ for a third parameter, and $P^1(K)$ has at least three points. So this is the equation of the line. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.normal-form
+requires:
+- atom: geo.conics.normal-form
+  capability: read
+  reason: Know the equation that is wanted.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: In suitable coordinates $Q=\lambda(y^2-xz)$ with $\lambda\ne0$.
+  title: The change of coordinates ;
+- id: s2
+  output: The map $(s:t)\mapsto(s^2:st:t^2)$ is a bijection from $P^1(K)$ to the points with $y^2=xz$.
+  title: The parametrisation
+  after:
+  - s1
+- id: s3
+  output: The line through the points of two different parameters is $tt'x-(st'+s't)y+ss'z=0$, and it contains no
+    third point of the conic.
+  title: The lines
+  after:
+  - s2
+hypotheses:
+- hypothesis: Q is not a product of two linear forms
+  used_in:
+  - s1
+- hypothesis: Q(p) = 0 and some partial derivative is not 0 at p
+  used_in:
+  - s1

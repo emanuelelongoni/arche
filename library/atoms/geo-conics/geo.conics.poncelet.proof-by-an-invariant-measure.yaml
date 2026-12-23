@@ -1,0 +1,69 @@
+id: geo.conics.poncelet.proof-by-an-invariant-measure
+kind: proof
+cluster: geo-conics
+status: draft
+title: The tangent map is a rotation in disguise
+gist: Measured with the invariant density, every step of the path has the same length.
+body: |-
+  *The idea*
+
+  A rotation of a circle has the property of the theorem: if one point returns after $n$ steps, all points do. We find a coordinate on $S$ in which $T$ is a rotation. An invariant measure gives such a coordinate: use the measure of the arc from a fixed point.
+
+  *The argument*
+
+  *Step 1.* It is enough to prove the statement when $S$ is the unit circle. Some affine bijection of the plane sends $S$ to the unit circle, and we can choose it with positive determinant, if necessary after a reflection. It sends $D$ to an ellipse inside the unit circle, tangents to tangents, and the left side of a directed line to the left side. So it changes $T$ into the map of the same kind for the new pair.
+
+  *Step 2.* There are an increasing bijection $\tau:\mathbb R\to\mathbb R$ and a number $\rho$ such that $\tau(\theta+2\pi)=\tau(\theta)+1$ and $\tau(\Phi(\theta))=\tau(\theta)+\rho$ for all $\theta$, where $\Phi$ is the map of [[geo.conics.tangent-map]] with $T(e(\theta))=e(\Phi(\theta))$. Let $g$, $G$ and $\gamma$ be as there. The function $g$ is positive, continuous and has the period $2\pi$. Let $L=\int_0^{2\pi}g(t)\,dt>0$ and $\tau=\frac GL$. Then $\tau$ has a positive derivative, and $\tau(\theta+2\pi)=\tau(\theta)+1$. So $\tau$ is an increasing bijection. Put $\rho=\frac\gamma L$.
+
+  *Step 3.* For every $\theta$ we have $T^n(e(\theta))=e(\theta)$ if and only if $n\rho$ is an integer. The left side says that $\Phi^n(\theta)=\theta+2\pi k$ for some integer $k$. Since $\tau$ is injective, this is equivalent to $\tau(\theta)+n\rho=\tau(\theta)+k$. The condition that $n\rho$ is an integer does not contain $\theta$. If it holds for one point, it holds for all. $\blacksquare$
+
+  *Remarks*
+
+  The number $\rho$ modulo $1$ is the rotation number of $T$. The proof shows that for irrational $\rho$ no polygon closes.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.poncelet
+requires:
+- atom: geo.conics.poncelet
+  capability: read
+  reason: Know the map $T$.
+- atom: geo.conics.tangent-map
+  capability: apply
+  reason: Take the coordinate $G$ in which $T$ adds a constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: It is enough to prove the statement when $S$ is the unit circle.
+  title: Reduction to the unit circle ;
+- id: s2
+  output: There are an increasing bijection $\tau:\mathbb R\to\mathbb R$ and a number $\rho$ such that $\tau(\theta+2\pi)=\tau(\theta)+1$
+    and $\tau(\Phi(\theta))=\tau(\theta)+\rho$ for all $\theta$, where $\Phi$ is the map of [[geo.conics.tangent-map]]
+    with $T(e(\theta))=e(\Phi(\theta))$.
+  title: A coordinate in which T is a rotation
+  after:
+  - s1
+- id: s3
+  output: For every $\theta$ we have $T^n(e(\theta))=e(\theta)$ if and only if $n\rho$ is an integer.
+  title: The closing condition
+  after:
+  - s2
+hypotheses:
+- hypothesis: D lies in the interior of S
+  used_in:
+  - s1
+  - s2
+- hypothesis: S and D are ellipses
+  used_in:
+  - s1
+  - s2
+- hypothesis: T^n(P₀) = P₀ for one point
+  used_in:
+  - s3

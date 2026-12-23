@@ -1,0 +1,30 @@
+id: geo.conics.quadrics
+kind: statement
+cluster: geo-conics
+status: draft
+title: The normal forms of a quadratic equation
+gist: After an affine change of coordinates every real quadratic polynomial has one of three simple shapes.
+body: |-
+  Let $n\ge1$ and let $f:\mathbb R^n\to\mathbb R$ be a polynomial function of degree two. For integers $p,q\ge0$ with $1\le p+q\le n$ put
+  $$I_{p,q}(y)=y_1^2+\cdots+y_p^2-y_{p+1}^2-\cdots-y_{p+q}^2.$$
+
+  (a) There are an affine bijection $\varphi$ of $\mathbb R^n$ and a real number $k\ne0$ such that $k\,f(\varphi(y))$ is one of the following functions:
+
+  1. $I_{p,q}(y)$ with $p\ge q$;
+  2. $I_{p,q}(y)-1$;
+  3. $I_{p,q}(y)-y_{p+q+1}$ with $p\ge q$ and $p+q<n$.
+
+  (b) The type and the pair $(p,q)$ are determined by $f$.
+
+  So the set $f=0$, a *quadric*, is the image of one of these standard sets. For $n=3$ and $p+q\ge2$ type 2 contains the ellipsoid $(3,0)$, the hyperboloid of one sheet $(2,1)$, the hyperboloid of two sheets $(1,2)$, and cylinders over the ellipse and the hyperbola. Type 3 contains the elliptic paraboloid $(2,0)$ and the hyperbolic paraboloid $(1,1)$. The set is empty for type 2 with $p=0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.quadratic
+  capability: read
+  reason: Know the quadratic part of the polynomial.
+- atom: lin.forms.inertia
+  capability: recognise
+  reason: See why the numbers of plus and minus signs are determined.

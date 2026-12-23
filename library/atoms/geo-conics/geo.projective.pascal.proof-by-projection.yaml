@@ -1,0 +1,95 @@
+id: geo.projective.pascal.proof-by-projection
+kind: proof
+cluster: geo-conics
+status: draft
+title: Project from two points of the conic
+gist: The lines from two points of a conic to its other points are matched by a linear map, and such a map between
+  two lines is a projection.
+body: |-
+  *The idea*
+
+  Look at the conic from the point $p_1$ and from the point $p_3$. Each point $r$ of the conic is seen from $p_1$ along a line and from $p_3$ along another line. This matches the lines through $p_1$ with the lines through $p_3$, and the matching is linear. Cut the lines through $p_1$ with $p_4p_5$ and those through $p_3$ with $p_5p_6$. The result is a linear matching of the points of two lines which fixes their common point $p_5$. Such a matching is a projection from a centre, and the centre is the third intersection.
+
+  *The argument*
+
+  Points and lines are written as vectors in $K^3$, up to a factor. Let $X$ be the common point of $p_1p_2$ and $p_4p_5$, let $Y$ be that of $p_2p_3$ and $p_5p_6$, and let $Z$ be that of $p_3p_4$ and $p_6p_1$. By [[geo.conics.normal-form]] no three of the six points are on one line.
+
+  *Step 1.* For each point $r$ of the conic there is an injective linear map $L_r:K^2\to K^3$ such that $L_r(\sigma,\tau)$ is the coefficient vector of the line through $r$ and the point with the parameter $(\sigma:\tau)$, for every parameter except that of $r$. In the coordinates of [[geo.conics.normal-form]] let $r$ have the parameter $(s:t)$. Then
+  $$L_r(\sigma,\tau)=\bigl(t\tau,\ -(s\tau+t\sigma),\ s\sigma\bigr).$$
+  It is linear in $(\sigma,\tau)$. If the value is $0$, then $(t\sigma'-s\tau')(\tau\sigma'-\sigma\tau')=0$ for all $(\sigma',\tau')$, and this forces $(\sigma,\tau)=0$. The image of $L_r$ has dimension two. So it consists of all coefficient vectors of lines through $r$.
+
+  *Step 2.* Let $W\subseteq K^3$ be the plane of vectors that belong to the line $p_4p_5$, and let $W'$ be the plane that belongs to $p_5p_6$. There is a linear bijection $g:W\to W'$ with the following property. If $(\sigma,\tau)\ne0$, then $g$ sends the common point of the lines $L_{p_1}(\sigma,\tau)$ and $p_4p_5$ to the common point of the lines $L_{p_3}(\sigma,\tau)$ and $p_5p_6$. Let $e$ and $e'$ be coefficient vectors of $p_4p_5$ and $p_5p_6$. The common points are $L_{p_1}(\sigma,\tau)\times e$ and $L_{p_3}(\sigma,\tau)\times e'$ [[geo.projective.plane-over-field]]. They are linear in $(\sigma,\tau)$, and they are not $0$, since $p_1$ is not on $p_4p_5$ and $p_3$ is not on $p_5p_6$. So both are linear bijections, $K^2\to W$ and $K^2\to W'$. Let $g$ be the second one after the inverse of the first.
+
+  *Step 3.* Up to factors $g$ sends $X$ to $Y$, $p_5$ to $p_5$, $p_4$ to a point $H$ of the line $p_3p_4$, and a point $J$ of the line $p_6p_1$ to $p_6$. Use the parameters of $p_2,p_5,p_4,p_6$. For $p_2$ the lines are $p_1p_2$ and $p_3p_2$, which gives $X\mapsto Y$. For $p_5$ they are $p_1p_5$ and $p_3p_5$, and both common points are $p_5$. For $p_4$ they are $p_1p_4$ and $p_3p_4$. The first meets $p_4p_5$ in $p_4$, and the second meets $p_5p_6$ in a point $H$. For $p_6$ they are $p_1p_6$ and $p_3p_6$. The first meets $p_4p_5$ in a point $J$, and the second meets $p_5p_6$ in $p_6$.
+
+  *Step 4.* There is a point $O$ of $P^2(K)$ such that $v$, $g(v)$ and $O$ are on one line for every $v\in W$ that is not a multiple of $p_5$, and in this case $v$ and $g(v)$ are different points. Multiply $g$ by a constant so that $g(p_5)=p_5$ as vectors. The planes $W$ and $W'$ are different, and $W\cap W'=Kp_5$. Choose $w\in W$ that is not a multiple of $p_5$, and put $O=w-g(w)$. This is not $0$, because $g(w)=w$ would lie in $W\cap W'$. For $v=\mu w+\nu p_5$ with $\mu\ne0$ we get $v-g(v)=\mu O$. So the three vectors are linearly dependent. If $g(v)$ were a multiple of $v$, then $v$ would be in $W\cap W'$.
+
+  *Step 5.* We have $O=Z$, and $X,Y,Z$ lie on one line. None of the points $p_4$, $J$ and $X$ is $p_5$, since $p_5$ is not on the lines $p_6p_1$ and $p_1p_2$. By the third and fourth step $O$ is on the line through $p_4$ and $H$, which is $p_3p_4$, and on the line through $J$ and $p_6$, which is $p_6p_1$. These two lines are different, so $O=Z$. The fourth step for $v=X$ says that $X$, $Y$ and $O$ are on one line. $\blacksquare$
+
+  *Remarks*
+
+  The proof uses no polynomials of degree three. It shows more than the theorem: the point $Z$ is the centre of a projection from the line $p_4p_5$ to the line $p_5p_6$, and this projection sends $X$ to $Y$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.projective.pascal
+requires:
+- atom: geo.projective.pascal
+  capability: read
+  reason: Know the six points and the three intersections.
+- atom: geo.conics.normal-form
+  capability: apply
+  reason: Write the line through two points of the conic with coefficients that are linear in each parameter.
+- atom: geo.projective.plane-over-field
+  capability: apply
+  reason: Compute common points of lines by the product of the coefficient vectors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each point $r$ of the conic there is an injective linear map $L_r:K^2\to K^3$ such that $L_r(\sigma,\tau)$
+    is the coefficient vector of the line through $r$ and the point with the parameter $(\sigma:\tau)$, for every
+    parameter except that of $r$.
+  title: Lines from a point of the conic ;
+- id: s2
+  output: Let $W\subseteq K^3$ be the plane of vectors that belong to the line $p_4p_5$, and let $W'$ be the plane
+    that belongs to $p_5p_6$.
+  title: A linear map between two lines
+  after:
+  - s1
+- id: s3
+  output: Up to factors $g$ sends $X$ to $Y$, $p_5$ to $p_5$, $p_4$ to a point $H$ of the line $p_3p_4$, and a point
+    $J$ of the line $p_6p_1$ to $p_6$.
+  title: The four matched pairs
+  after:
+  - s2
+- id: s4
+  output: There is a point $O$ of $P^2(K)$ such that $v$, $g(v)$ and $O$ are on one line for every $v\in W$ that
+    is not a multiple of $p_5$, and in this case $v$ and $g(v)$ are different points.
+  title: The map is a projection
+  after:
+  - s2
+- id: s5
+  output: We have $O=Z$, and $X,Y,Z$ lie on one line.
+  title: The three points are on one line
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: Q is not a product of two linear forms and is smooth at p₁
+  used_in:
+  - s1
+- hypothesis: the six points are different
+  used_in:
+  - s2
+  - s3
+  - s5
+- hypothesis: K is infinite
+  used_in: []
+  note: Not used. The argument works over every field for which the conic has six points.

@@ -1,0 +1,93 @@
+id: geo.conics.dandelin-hyperbola.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: One sphere in each half of the cone
+gist: From a point of the section both circles lie in the same direction along the line of the cone.
+body: |-
+  *The idea*
+
+  The two touching circles cut off a segment of the length $(s_1-s_2)\cos\alpha$ on every line of the cone, and this segment contains the apex. A point of the section lies outside this segment. So the length of the segment is the difference of the distances from its ends.
+
+  *The argument*
+
+  Write $h=\langle X,n\rangle$ and $u_i=\frac h{\cos\alpha}-s_i\cos\alpha$.
+
+  *Step 1.* We have $s_2<0<s_1$, and both spheres touch $C$ and $E$. The equations $s_1\kappa-\delta=-s_1\sin\alpha$ and $s_2\kappa-\delta=s_2\sin\alpha$ hold. So the hypothesis of [[geo.conics.dandelin]] is satisfied for $s_1$ and $s_2$.
+
+  *Step 2.* If $X\in E\cap C$, then $h\ge s_1\cos^2\!\alpha$ or $h\le s_2\cos^2\!\alpha$. Put $\lambda=\sqrt{1-\kappa^2}$. Write $X=hn+X'$ and $m=\kappa n+m'$ with $X'$ and $m'$ orthogonal to $n$. Then $|X'|=|h|\tan\alpha$ and $|m'|=\lambda$, so
+  $$\delta=h\kappa+\langle X',m'\rangle\le h\kappa+|h|\lambda\tan\alpha.$$
+  Since $\delta>0$, we have $h\ne0$. By the inequality of Cauchy and Schwarz $\kappa\sin\alpha+\lambda\cos\alpha\le1$.
+
+  Let $h>0$. Then $\delta\le h(\kappa+\lambda\tan\alpha)$, and
+  $$\cos^2\!\alpha\,(\kappa+\lambda\tan\alpha)\le\kappa+\lambda\sin\alpha\cos\alpha\le\kappa+\sin\alpha.$$
+  So $\delta\cos^2\!\alpha\le h(\kappa+\sin\alpha)$, which is $h\ge s_1\cos^2\!\alpha$.
+
+  Let $h<0$. Then $\delta\le|h|(\lambda\tan\alpha-\kappa)$, and
+  $$\cos^2\!\alpha\,(\lambda\tan\alpha-\kappa)=\sin\alpha\,(\lambda\cos\alpha+\kappa\sin\alpha)-\kappa\le\sin\alpha-\kappa.$$
+  So $\delta\cos^2\!\alpha\le|h|(\sin\alpha-\kappa)$, which is $|h|\ge|s_2|\cos^2\!\alpha$.
+
+  *Step 3.* If $X\in E\cap C$, then $\bigl||X-F_1|-|X-F_2|\bigr|=(s_1-s_2)\cos\alpha$. By part (c) of [[geo.conics.dandelin]] $|X-F_i|=|u_i|$. Since $u_1<u_2$, the second step says that $0\le u_1<u_2$ or $u_1<u_2\le0$. In both cases the difference of $|u_1|$ and $|u_2|$ is $\pm(u_2-u_1)$, and $u_2-u_1=(s_1-s_2)\cos\alpha$.
+
+  *Step 4.* If $X\in E$ and $\bigl||X-F_1|-|X-F_2|\bigr|=(s_1-s_2)\cos\alpha$, then $X\in C$. Let $|X-F_2|-|X-F_1|=\varepsilon(u_2-u_1)$ with $\varepsilon=\pm1$. By [[geo.conics.dandelin]] the difference $|X-F_i|^2-u_i^2$ does not depend on $i$. So
+  $$|X-F_2|^2-|X-F_1|^2=u_2^2-u_1^2=(u_2-u_1)(u_2+u_1).$$
+  Divide by $\varepsilon(u_2-u_1)\ne0$ to get $|X-F_2|+|X-F_1|=\varepsilon(u_2+u_1)$. Hence $|X-F_1|=\varepsilon u_1$, and $X\in C$ by part (c) of [[geo.conics.dandelin]].
+
+  *Step 5.* We have $|F_1-F_2|=(s_1-s_2)\sqrt{1-\kappa^2}>(s_1-s_2)\cos\alpha$. From $F_i=s_in+(\delta-s_i\kappa)m$ we get $F_1-F_2=(s_1-s_2)(n-\kappa m)$, and $|n-\kappa m|^2=1-\kappa^2$. Since $0\le\kappa<\sin\alpha$, this is greater than $\cos^2\!\alpha$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.dandelin-hyperbola
+requires:
+- atom: geo.conics.dandelin-hyperbola
+  capability: read
+  reason: Know the two spheres.
+- atom: geo.conics.dandelin
+  capability: apply
+  reason: Replace each distance $|X-F_i|$ by a length on the cone, also for a negative $s_i$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $s_2<0<s_1$, and both spheres touch $C$ and $E$.
+  title: The spheres touch ;
+- id: s2
+  output: If $X\in E\cap C$, then $h\ge s_1\cos^2\!\alpha$ or $h\le s_2\cos^2\!\alpha$.
+  title: The points of the section lie outside the circles ;
+- id: s3
+  output: If $X\in E\cap C$, then $\bigl||X-F_1|-|X-F_2|\bigr|=(s_1-s_2)\cos\alpha$.
+  title: The difference is constant
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If $X\in E$ and $\bigl||X-F_1|-|X-F_2|\bigr|=(s_1-s_2)\cos\alpha$, then $X\in C$.
+  title: The converse
+  after:
+  - s1
+- id: s5
+  output: We have $|F_1-F_2|=(s_1-s_2)\sqrt{1-\kappa^2}>(s_1-s_2)\cos\alpha$.
+  title: The distance of the foci
+  after:
+  - s1
+hypotheses:
+- hypothesis: 0 ≤ κ < sin α
+  used_in:
+  - s1
+  - s2
+  - s5
+- hypothesis: δ > 0
+  used_in:
+  - s1
+  - s2
+- hypothesis: 0 < α < π/2
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+  - s5

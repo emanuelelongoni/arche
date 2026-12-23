@@ -1,0 +1,24 @@
+id: geo.conics.focal
+kind: statement
+cluster: geo-conics
+status: draft
+title: Conics by distances
+gist: The equations of the ellipse, the hyperbola and the parabola say something about distances to fixed points.
+body: |-
+  (a) Let $a\ge b>0$ and $c=\sqrt{a^2-b^2}$. The *ellipse* with the half axes $a$ and $b$ is the set of all $P=(x,y)\in\mathbb R^2$ with $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$. It is equal to the set of all $P$ with
+  $$|P-(c,0)|+|P-(-c,0)|=2a.$$
+
+  (b) Let $a,b>0$ and $c=\sqrt{a^2+b^2}$. The *hyperbola* $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$ is the set of all $P$ with
+  $$\Bigl||P-(c,0)|-|P-(-c,0)|\Bigr|=2a.$$
+
+  (c) Let $f>0$. The *parabola* $y^2=4fx$ is the set of all $P$ whose distance from the point $(f,0)$ is equal to their distance from the line $x=-f$.
+
+  The points $(\pm c,0)$ and $(f,0)$ are called *foci*, and the line in (c) is called the *directrix*. For $a=b$ the ellipse is a circle and both foci are its centre.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.plane.pythagoras
+  capability: apply
+  reason: Write distances in the plane with squares of coordinates.

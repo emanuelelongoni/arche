@@ -1,0 +1,82 @@
+id: geo.conics.tangent-map.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: A quadratic function with a double zero
+gist: Turn the chord a little about its point of contact and compare how far its two ends move.
+body: |-
+  *The idea*
+
+  Let a chord touch $D$ at $M$, and let its ends be $P$ and $P'$. If the chord turns a little, it turns about $M$. The chord has equal angles with the circle at both ends. So the ends move by amounts that are proportional to $|PM|$ and $|P'M|$. On the line of the chord $q$ is a quadratic function with a double zero at $M$. So $\sqrt q$ is also proportional to $|PM|$ and $|P'M|$ at the ends.
+
+  *The argument*
+
+  We write $e,e',H$ for the values at $\psi$, and $H'$ for the derivative.
+
+  *Step 1.* The function $H$ is twice continuously differentiable, the point $M=He+H'e'$ lies in $D$, and $H^2+H'^2<1$. The substitution $X=\mu+A^{-1/2}Y$ turns $D$ into the unit disc. So
+  $$H=\langle\mu,e\rangle+\rho,\qquad\rho=\sqrt{\langle A^{-1}e,e\rangle}>0,$$
+  and the maximum is attained at $M_0=\mu+\frac1\rho A^{-1}e$, for which $q(M_0)=0$. The derivative of $e$ is $e'$, so $H'=\langle\mu,e'\rangle+\frac1\rho\langle A^{-1}e,e'\rangle=\langle M_0,e'\rangle$. Also $\langle M_0,e\rangle=H$. So $M_0=He+H'e'=M$. Since $M\in D$, we have $|M|^2=H^2+H'^2<1$.
+
+  *Step 2.* The maps $\alpha$ and $\beta$ have the properties of (a). Put $w=\sqrt{1-H^2}>0$. Then
+  $$\alpha'=1+\frac{H'}w=\frac{w+H'}w,\qquad\beta'=1-\frac{H'}w=\frac{w-H'}w,$$
+  and both are positive because $|H'|<w$. Since $H$ has the period $2\pi$, $\alpha$ and $\beta$ increase by $2\pi$ when $\psi$ does. So they are not bounded and are bijective. With $\arccos H=a$ we have $\cos a=H$ and $\sin a=w$, so
+  $$e(\alpha)=He-we',\qquad e(\beta)=He+we'.$$
+  The chord lies on the line $\langle X,e\rangle=H$, which contains $M\in D$, and $D$ lies in $\langle X,e\rangle\le H$. The direction of the chord is $e'$, and the left side of this direction is the side of $-e$.
+
+  *Step 3.* For all real $x$ we have $q(He+xe')=k(x-H')^2$ with $k=\langle Ae',e'\rangle>0$. As a function of $x$ the left side is a quadratic polynomial with the leading coefficient $k$. It is $0$ at $x=H'$. It is never negative: if $q(X)<0$ for some $X$ on the line, then $q<0$ near $X$, and $D$ would contain points with $\langle X,e\rangle>H$. A quadratic polynomial that is not negative and has a zero has a double zero there.
+
+  *Step 4.* For all $\psi$ we have $g(\alpha)\alpha'=g(\beta)\beta'$. By the second and the third step
+  $$g(\alpha)=\frac1{\sqrt k\,|-w-H'|}=\frac1{\sqrt k\,(w+H')},\qquad g(\beta)=\frac1{\sqrt k\,(w-H')}.$$
+  Multiply by the derivatives. Both products are $\frac1{\sqrt k\,w}$. The function $g$ is positive and continuous since $q>0$ on the unit circle.
+
+  *Step 5.* There is a constant $\gamma$ with $G(\Phi(\theta))=G(\theta)+\gamma$ for all $\theta$. The function $G(\beta(\psi))-G(\alpha(\psi))$ has the derivative $g(\beta)\beta'-g(\alpha)\alpha'=0$. So it is a constant $\gamma$. Put $\psi=\alpha^{-1}(\theta)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.tangent-map
+requires:
+- atom: geo.conics.tangent-map
+  capability: read
+  reason: Know the maps and the density.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $H$ is twice continuously differentiable, the point $M=He+H'e'$ lies in $D$, and $H^2+H'^2<1$.
+  title: The support function ;
+- id: s2
+  output: The maps $\alpha$ and $\beta$ have the properties of (a).
+  title: The maps α and β
+  after:
+  - s1
+- id: s3
+  output: For all real $x$ we have $q(He+xe')=k(x-H')^2$ with $k=\langle Ae',e'\rangle>0$.
+  title: The function q on a tangent
+  after:
+  - s1
+- id: s4
+  output: For all $\psi$ we have $g(\alpha)\alpha'=g(\beta)\beta'$.
+  title: The two densities agree
+  after:
+  - s2
+  - s3
+- id: s5
+  output: There is a constant $\gamma$ with $G(\Phi(\theta))=G(\theta)+\gamma$ for all $\theta$.
+  title: The constant
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: A is positive definite
+  used_in:
+  - s1
+  - s3
+- hypothesis: D lies in the open unit disc
+  used_in:
+  - s1
+  - s2
+  - s4

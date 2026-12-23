@@ -1,0 +1,66 @@
+id: geo.conics.quadrics.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: Diagonal form and completed squares
+gist: The linear terms are absorbed by the squares as far as possible, and what cannot be absorbed becomes one new
+  coordinate.
+body: |-
+  *The idea*
+
+  A square and a linear term in the same variable are together a square in a shifted variable, up to a constant. Linear terms in other variables remain, and they form one linear function, which may be used as a coordinate.
+
+  *The argument*
+
+  *Step 1.* After a linear change of coordinates $f=\sum_{i=1}^r\varepsilon_iy_i^2+\sum_{i=1}^nb_iy_i+c$ with $r\ge1$, $\varepsilon_i=\pm1$ and real $b_i,c$. The quadratic part of $f$ is a quadratic form that is not $0$. By [[lin.forms.diagonal]] it is a sum $\sum a_iy_i^2$ in suitable coordinates. Order the coordinates so that $a_i\ne0$ exactly for $i\le r$, and replace $y_i$ by $\frac{y_i}{\sqrt{|a_i|}}$ for these $i$.
+
+  *Step 2.* After a translation $f=\sum_{i=1}^r\varepsilon_iy_i^2+\sum_{i>r}b_iy_i+c'$ with a real number $c'$. For $i\le r$
+  $$\varepsilon_iy_i^2+b_iy_i=\varepsilon_i\Bigl(y_i+\frac{\varepsilon_ib_i}2\Bigr)^2-\frac{\varepsilon_ib_i^2}4.$$
+  Use $y_i+\frac{\varepsilon_ib_i}2$ as the new coordinate, and put the constants into $c'$.
+
+  *Step 3.* A suitable multiple of $f$ has one of the three shapes in suitable coordinates. Suppose first that some $b_i$ with $i>r$ is not $0$. Then $-\sum_{i>r}b_iy_i-c'$ can be used as the coordinate $y_{r+1}$, together with $y_1,\ldots,y_r$ and all but one of the others. This gives type 3. Now let all $b_i$ with $i>r$ be $0$. If $c'=0$, we have type 1. If $c'\ne0$, multiply $f$ by $-\frac1{c'}$ and replace $y_i$ by $\sqrt{|c'|}\,y_i$ for $i\le r$. This gives type 2. In each case order the first $r$ coordinates so that the plus signs come first. In types 1 and 3 we may multiply by $-1$, and in type 3 also replace $y_{r+1}$ by $-y_{r+1}$. So we can reach $p\ge q$.
+
+  *Step 4.* The type and $(p,q)$ are determined by $f$. An affine bijection $\varphi$ and a factor $k\ne0$ do not change whether the gradient has a zero, and at such a critical point the value is multiplied by $k$. Type 3 has no critical point, because the derivative with respect to $y_{p+q+1}$ is $-1$. In types 1 and 2 the critical points are the points with $y_1=\cdots=y_{p+q}=0$, and the values there are $0$ and $-1$. So the type is determined. The quadratic part of $f\circ\varphi$ is the quadratic part of $f$ in new linear coordinates. Let it have $p_0$ positive and $q_0$ negative coefficients in a diagonal form of $f$. By [[lin.forms.inertia]] these numbers do not depend on the coordinates. The factor $k$ keeps or exchanges them according to its sign. In types 1 and 3 the condition $p\ge q$ decides which is $p$. In type 2 the sign of $k$ is determined, since $k$ times the critical value of $f$ is $-1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.quadrics
+requires:
+- atom: geo.conics.quadrics
+  capability: read
+  reason: Know the three types.
+- atom: lin.forms.diagonal
+  capability: apply
+  reason: Remove the mixed terms of the quadratic part.
+- atom: lin.forms.inertia
+  capability: apply
+  reason: Show that the numbers of signs do not depend on the coordinates.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: After a linear change of coordinates $f=\sum_{i=1}^r\varepsilon_iy_i^2+\sum_{i=1}^nb_iy_i+c$ with $r\ge1$,
+    $\varepsilon_i=\pm1$ and real $b_i,c$.
+  title: The quadratic part ;
+- id: s2
+  output: After a translation $f=\sum_{i=1}^r\varepsilon_iy_i^2+\sum_{i>r}b_iy_i+c'$ with a real number $c'$.
+  title: The linear part
+  after:
+  - s1
+- id: s3
+  output: A suitable multiple of $f$ has one of the three shapes in suitable coordinates.
+  title: The three types
+  after:
+  - s2
+- id: s4
+  output: The type and $(p,q)$ are determined by $f$.
+  title: The type and the signs are determined ;
+hypotheses:
+- hypothesis: f has degree two
+  used_in:
+  - s1
+  - s4

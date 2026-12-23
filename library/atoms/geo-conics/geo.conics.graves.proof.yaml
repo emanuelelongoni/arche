@@ -1,0 +1,79 @@
+id: geo.conics.graves.proof
+kind: proof
+cluster: geo-conics
+status: draft
+title: Move the corner of the string
+gist: The length of the string changes only through the motion of its corner, and the corner moves at right angles
+  to the bisector of the two free parts.
+body: |-
+  *The idea*
+
+  Describe the string by the directions $\psi_1$ and $\psi_2$ of the normals at $M_1$ and $M_2$. When $P$ moves, the points $M_1$ and $M_2$ move too. But these motions do not change the length: what a free part gains, the curved part loses. Only the motion of $P$ itself counts, and its effect is $0$ if $P$ moves at right angles to the bisector of the angle at $P$.
+
+  *The argument*
+
+  Let $e(\psi)=(\cos\psi,\sin\psi)$, $e'(\psi)=(-\sin\psi,\cos\psi)$ and $H(\psi)=\sqrt{a^2\cos^2\psi+b^2\sin^2\psi}$.
+
+  *Step 1.* The point $M(\psi)=H(\psi)e(\psi)+H'(\psi)e'(\psi)$ runs once round $D$ for $0\le\psi\le2\pi$. The tangent of $D$ at $M(\psi)$ is the line $\langle X,e(\psi)\rangle=H(\psi)$, and the arc length has the derivative $H(\psi)+H''(\psi)>0$. A computation gives $M(\psi)=\frac1{H(\psi)}(a^2\cos\psi,b^2\sin\psi)$. This point is on $D$, and the tangent there, $\frac{\cos\psi}Hx+\frac{\sin\psi}Hy=1$, is the stated line. Every point of $D$ occurs for exactly one $\psi$ modulo $2\pi$. Since $e''=-e$, we have $M'(\psi)=(H+H'')e'$, and $H+H''=\frac{a^2b^2}{H^3}$ is positive.
+
+  *Step 2.* Let $P$ be outside $D$. There are directions $\psi_1<\psi_2<\psi_1+\pi$ with $\langle P,e(\psi_i)\rangle=H(\psi_i)$ and $\langle P,e(\psi)\rangle>H(\psi)$ for $\psi_1<\psi<\psi_2$, and the string has the length
+  $$\Lambda=\langle P,e'(\psi_1)-e'(\psi_2)\rangle+\int_{\psi_2}^{\psi_1+2\pi}H(\psi)\,d\psi.$$
+  The quadratic form $\langle P,V\rangle^2-a^2v^2-b^2w^2$ in $V=(v,w)$ is positive for some $V$, because $P$ is outside $D$, and negative for $V\ne0$ orthogonal to $P$. So it is positive exactly in the directions between two lines, and $\langle P,V\rangle\ne0$ there. The half of this region with $\langle P,V\rangle>0$ consists of the directions between $\psi_1$ and $\psi_2$. The function $\langle P,e(\psi)\rangle-H(\psi)$ is $0$ at $\psi_1$ and $\psi_2$ and positive between them. So its derivative $\langle P,e'(\psi)\rangle-H'(\psi)$ is $\ge0$ at $\psi_1$ and $\le0$ at $\psi_2$. The point $P$ is $H(\psi_i)e(\psi_i)+\langle P,e'(\psi_i)\rangle e'(\psi_i)$. Compare with $M_i=M(\psi_i)$:
+  $$|P-M_1|=\langle P,e'(\psi_1)\rangle-H'(\psi_1),\qquad|P-M_2|=H'(\psi_2)-\langle P,e'(\psi_2)\rangle.$$
+  The arc between $\psi_1$ and $\psi_2$ is in the triangle $PM_1M_2$. The other arc has the length
+  $$\int_{\psi_2}^{\psi_1+2\pi}(H+H'')\,d\psi=\int_{\psi_2}^{\psi_1+2\pi}H\,d\psi+H'(\psi_1)-H'(\psi_2).$$
+  In the sum of the three lengths the values of $H'$ cancel.
+
+  *Step 3.* If $P=(x,y)$ is on $S$, then $N=\bigl(\frac x{a^2+\lambda},\frac y{b^2+\lambda}\bigr)$, a normal vector of $S$ at $P$, is a positive multiple of $e(m)$ with $m=\frac{\psi_1+\psi_2}2$. For $V=(v,w)$ let $B(V)=\langle P,V\rangle^2-a^2v^2-b^2w^2$. This quadratic form belongs to the symmetric matrix $PP^{\mathsf T}-\operatorname{diag}(a^2,b^2)$. Since $\langle P,N\rangle=1$, the matrix sends $N$ to
+  $$P-\Bigl(\frac{a^2x}{a^2+\lambda},\frac{b^2y}{b^2+\lambda}\Bigr)=\lambda N.$$
+  So $N$ is an eigenvector, and $B(N)=\lambda|N|^2>0$. The form $B$ is $0$ at $e(\psi_1)$ and $e(\psi_2)$. So $B(e(\psi))=k\sin(\psi-\psi_1)\sin(\psi-\psi_2)$ for a constant $k$, which is
+  $$\tfrac k2\bigl(\cos(\psi_2-\psi_1)-\cos(2\psi-2m)\bigr).$$
+  Since $B(e(m))=\langle P,e(m)\rangle^2-H(m)^2>0$, the constant $k$ is negative. The eigenvectors of $B$ have the directions in which this function is largest or smallest. These are $m$ and $m+\frac\pi2$, up to multiples of $\pi$. At $m+\frac\pi2$ the value is $\frac k2(\cos(\psi_2-\psi_1)+1)<0$. So $N$ is a multiple of $e(m)$. The factor is positive, because $\langle P,N\rangle=1$ and $\langle P,e(m)\rangle>H(m)$ are both positive.
+
+  *Step 4.* The number $\Lambda$ is the same for all $P\in S$. Let $P=P(t)=(\sqrt{a^2+\lambda}\cos t,\sqrt{b^2+\lambda}\sin t)$. The directions $\psi_1$ and $\psi_2$ are differentiable functions of $t$ by the implicit function theorem, since $\langle P,e'(\psi_i)\rangle-H'(\psi_i)=\pm|P-M_i|\ne0$. Differentiate the formula of the second step. The derivative of $\Lambda$ with respect to $\psi_1$ is $-\langle P,e(\psi_1)\rangle+H(\psi_1)=0$, where the second term comes from the upper limit of the integral and from the period of $H$. The derivative with respect to $\psi_2$ is $\langle P,e(\psi_2)\rangle-H(\psi_2)=0$. So only the motion of $P$ remains:
+  $$\frac{d\Lambda}{dt}=\Bigl\langle\frac{dP}{dt},\,e'(\psi_1)-e'(\psi_2)\Bigr\rangle=2\sin\frac{\psi_2-\psi_1}2\,\Bigl\langle\frac{dP}{dt},e(m)\Bigr\rangle.$$
+  The vector $\frac{dP}{dt}$ is tangent to $S$, so it is orthogonal to $N$ and by the third step to $e(m)$. The derivative is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.conics.graves
+requires:
+- atom: geo.conics.graves
+  capability: read
+  reason: Know the three parts of the string.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The point $M(\psi)=H(\psi)e(\psi)+H'(\psi)e'(\psi)$ runs once round $D$ for $0\le\psi\le2\pi$.
+  title: The inner ellipse by its normals ;
+- id: s2
+  output: Let $P$ be outside $D$.
+  title: The length of the string
+  after:
+  - s1
+- id: s3
+  output: If $P=(x,y)$ is on $S$, then $N=\bigl(\frac x{a^2+\lambda},\frac y{b^2+\lambda}\bigr)$, a normal vector
+    of $S$ at $P$, is a positive multiple of $e(m)$ with $m=\frac{\psi_1+\psi_2}2$.
+  title: The normal of S bisects
+  after:
+  - s1
+- id: s4
+  output: The number $\Lambda$ is the same for all $P\in S$.
+  title: The length does not change
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: a > b > 0
+  used_in:
+  - s1
+  - s3
+- hypothesis: S has the half axes with a² + λ and b² + λ, λ > 0
+  used_in:
+  - s3
+  - s4

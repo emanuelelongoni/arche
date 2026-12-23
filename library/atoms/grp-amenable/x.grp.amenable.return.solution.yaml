@@ -40,3 +40,11 @@ steps:
 - id: s2
   output: $\lim p_{2n}^{1/2n}=\frac{\sqrt3}2$.
   title: The lower bound
+lean:
+  path: lean/Arche/Lessons/Amenable/Return.lean
+  declaration: Arche.Lessons.Amenable.Return.return_probability
+  scope: 'For the free group with basis x, y: the bound for the probability of return after n steps for all n, the
+    limit sqrt(3)/2 of the roots, the norm of the average, and by the certified criterion of Kesten that the group
+    is not amenable. Step 1 applies the average to the function 3^{-|g|/2}. Step 2 counts for each Dyck word the
+    walks that follow it (at least three choices for each step away, one for each step back); the number of Dyck
+    words is Mathlib''s theorem on the Catalan numbers.'

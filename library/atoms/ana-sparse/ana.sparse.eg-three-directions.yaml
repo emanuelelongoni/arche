@@ -1,0 +1,50 @@
+id: ana.sparse.eg-three-directions
+kind: example
+cluster: ana-sparse
+status: draft
+title: Three directions in the plane
+gist: Three unit vectors with equal angles show all the conditions for recovery at work on one small matrix.
+body: |-
+  Let $A$ have the columns $a_1=(1,0)$, $a_2=\bigl(-\frac12,\frac{\sqrt3}2\bigr)$ and $a_3=\bigl(-\frac12,-\frac{\sqrt3}2\bigr)$. So $m=2$ and $n=3$, and there are two measurements for three unknowns.
+
+  *The coherence*
+
+  The products of two different columns are all $-\frac12$, so $\mu(A)=\frac12$. This is the least value possible, since $\sqrt{\frac{3-2}{2\cdot2}}=\frac12$. Both conditions for equality hold: the products have the same absolute value, and $AA^{\mathsf T}=\frac32I$.
+
+  *Vectors with one nonzero entry*
+
+  The kernel of $A$ consists of the multiples of $(1,1,1)$. For $v=(t,t,t)$ with $t\ne0$ we have $|t|<|t|+|t|$. So every vector with at most one nonzero entry is recovered by the smallest sum of absolute values. The greedy method finds it too. For $x=(5,0,0)$ the measurements are $y=5a_1$, the products with the columns are $5,-\frac52,-\frac52$, and the first column is chosen.
+
+  *Vectors with two nonzero entries*
+
+  These are not recovered in general. The vectors $(1,1,0)$ and $(0,0,-1)$ have the same measurements, and the second one has the smaller sum.
+
+  *The restricted isometry constant*
+
+  For a vector with the support $\{i,j\}$ we have $|Ax|^2=x_i^2+x_j^2-x_ix_j$. This lies between $\frac12|x|^2$ and $\frac32|x|^2$, and both bounds are reached. So $\delta_2(A)=\frac12>\sqrt2-1$. The condition $\delta_{2s}<\sqrt2-1$ fails for $s=1$, although all $1$-sparse vectors are recovered. It is sufficient, but not necessary.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sparse.null-space
+  capability: apply
+  reason: Decide from the kernel which vectors are recovered.
+- atom: ana.sparse.welch
+  capability: apply
+  reason: Compare the coherence with the least possible one.
+- atom: ana.sparse.greedy
+  capability: apply
+  reason: Follow the method on one vector.
+- atom: ana.sparse.restricted-isometry
+  capability: apply
+  reason: Compute a constant and see that the condition is not necessary.
+parts:
+- id: the-coherence
+  title: The coherence
+- id: vectors-with-one-nonzero-entry
+  title: Vectors with one nonzero entry
+- id: vectors-with-two-nonzero-entries
+  title: Vectors with two nonzero entries
+- id: the-restricted-isometry-constant
+  title: The restricted isometry constant

@@ -1,0 +1,24 @@
+id: ana.sparse.false-certificate.witness
+kind: witness
+cluster: ana-sparse
+status: draft
+title: Two equal columns
+gist: If two columns in the support are equal, a part of one entry can be moved to the other at no cost.
+body: |-
+  Let $A=\begin{pmatrix}1&1&0\end{pmatrix}$ and $x=(1,1,0)$. The support is $S=\{1,2\}$. For $w=1$ the products with the columns are $1,1,0$. So they are the signs of $x_1$ and $x_2$ on $S$, and $|0|<1$ outside. But $z=(2,0,0)$ has $Az=2=Ax$ and $\|z\|_1=2=\|x\|_1$.
+
+  *What is true*
+
+  The certificate proves that $2$ is the smallest sum. It also forces every other solution with this sum to be $0$ outside $S$. To exclude those as well, the columns in $S$ must be independent.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.sparse.false-certificate
+requires:
+- atom: ana.sparse.duality
+  capability: apply
+  reason: Compare with the condition on the columns in the support.
+parts:
+- id: what-is-true
+  title: What is true

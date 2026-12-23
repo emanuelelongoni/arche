@@ -1,0 +1,26 @@
+id: ana.sparse.false-zero.witness
+kind: witness
+cluster: ana-sparse
+status: draft
+title: Twice a vector has as many entries
+gist: Doubling a vector does not change its support.
+body: |-
+  Let $x=(1,0,\ldots,0)$. Then $\|2x\|_0=1$, but a norm would give $2\|x\|_0=2$.
+
+  *What is true*
+
+  Two of the three conditions for a norm hold. We have $\|x\|_0=0$ only for $x=0$, and $\|x+y\|_0\le\|x\|_0+\|y\|_0$, because the support of $x+y$ is contained in the union of the supports.
+
+  For $n\ge2$ the set of the $x$ with $\|x\|_0\le1$ is not convex: it contains $(1,0,\ldots,0)$ and $(0,1,0,\ldots,0)$, but not the point halfway between them. The unit ball of a norm is convex. The sum $\|x\|_1$ is a norm, and this is why it can take the place of $\|x\|_0$ in a problem that one wants to solve.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.sparse.false-zero
+requires:
+- atom: ana.sparse.false-zero
+  capability: read
+  reason: Test the claim on one vector.
+parts:
+- id: what-is-true
+  title: What is true

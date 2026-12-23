@@ -1,0 +1,23 @@
+id: ana.sparse.matrix-mean
+kind: statement
+cluster: ana-sparse
+status: draft
+title: A random range is almost the best one
+gist: With a Gaussian matrix and two columns more than needed, the mean error is close to what the singular values
+  allow.
+body: |-
+  Let $A$ be a real $m$ by $n$ matrix with the singular values $\sigma_1\ge\cdots\ge\sigma_p$, where $p=\min(m,n)$. Let $1\le k\le p$ and $q\ge2$, and let $\Omega$ be an $n$ by $k+q$ matrix whose entries are independent standard Gaussian variables. Let $P$ be the matrix of the orthogonal projection of $\mathbb R^m$ onto the space spanned by the columns of $A\Omega$. Then
+  $$E\bigl(\|A-PA\|_F^2\bigr)\le\Bigl(1+\frac k{q-1}\Bigr)\sum_{i>k}\sigma_i^2.$$
+
+  Here $\|M\|_F^2$ is the sum of the squares of the entries of $M$. For $q=k+1$ the factor is $2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sparse.matrix
+  capability: read
+  reason: Know the projection onto the range and the norm.
+- atom: prob.concentration.chi-square
+  capability: read
+  reason: Know Gaussian vectors and their squared length.

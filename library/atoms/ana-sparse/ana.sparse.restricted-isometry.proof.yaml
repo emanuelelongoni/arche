@@ -1,0 +1,68 @@
+id: ana.sparse.restricted-isometry.proof
+kind: proof
+cluster: ana-sparse
+status: draft
+title: Cut the kernel vector into blocks
+gist: Sort the entries of a kernel vector by size and cut them into blocks, and then each block is controlled by
+  the one before it.
+body: |-
+  *The idea*
+
+  Let $Ah=0$. The matrix almost keeps the length of the large part of $h$, and this part must be cancelled by the images of the small parts. The images of parts with disjoint supports are almost perpendicular, so they cannot cancel much.
+
+  *The argument*
+
+  Let $\delta=\delta_{2s}(A)$. Let $h\ne0$ with $Ah=0$, and let $S$ be a set of at most $s$ indices. Sort the indices outside $S$ such that $|h_i|$ does not increase, and cut this list into blocks $T_1,T_2,\ldots,T_q$ with $s$ elements each, except that the last one may have fewer. Put $T=S\cup T_1$, with $T_1=\emptyset$ if there is no index outside $S$.
+
+  *Step 1.* If $u$ and $v$ have disjoint supports with at most $2s$ elements together, then $|\langle Au,Av\rangle|\le\delta|u||v|$. We may assume $|u|=|v|=1$. Then $u+v$ and $u-v$ are $2s$-sparse, and $|u\pm v|^2=2$. So
+  $$4\langle Au,Av\rangle=|A(u+v)|^2-|A(u-v)|^2\le2(1+\delta)-2(1-\delta)=4\delta.$$
+  Replace $v$ by $-v$ for the other sign.
+
+  *Step 2.* We have $\sum_{j\ge2}|h_{T_j}|\le\frac1{\sqrt s}\|h_{S^c}\|_1$. Let $j\ge2$. Each entry of $h$ in $T_j$ is at most as large as each of the $s$ entries in $T_{j-1}$, and so at most as large as their mean $\frac1s\|h_{T_{j-1}}\|_1$. There are at most $s$ entries in $T_j$. So $|h_{T_j}|\le\sqrt s\cdot\frac1s\|h_{T_{j-1}}\|_1$. Add these inequalities.
+
+  *Step 3.* We have $|h_T|\le\frac\rho{\sqrt s}\|h_{S^c}\|_1$ with $\rho=\frac{\sqrt2\,\delta}{1-\delta}$. The vector $h_T$ is $2s$-sparse, and $Ah_T=-\sum_{j\ge2}Ah_{T_j}$ because $Ah=0$. So by Step 1, used for $h_S$ and $h_{T_j}$ and for $h_{T_1}$ and $h_{T_j}$,
+  $$(1-\delta)|h_T|^2\le|Ah_T|^2=-\sum_{j\ge2}\langle Ah_T,Ah_{T_j}\rangle\le\delta\bigl(|h_S|+|h_{T_1}|\bigr)\sum_{j\ge2}|h_{T_j}|.$$
+  Now $|h_S|+|h_{T_1}|\le\sqrt2\,|h_T|$, since $|h_S|^2+|h_{T_1}|^2=|h_T|^2$. Insert Step 2 and divide by $(1-\delta)|h_T|$. If $h_T=0$, there is nothing to prove.
+
+  *Step 4.* We have $\|h_S\|_1<\|h_{S^c}\|_1$, and so every $s$-sparse vector is recovered. By the inequality of Cauchy and Schwarz $\|h_S\|_1\le\sqrt s\,|h_S|\le\sqrt s\,|h_T|\le\rho\|h_{S^c}\|_1$. The hypothesis says $(1+\sqrt2)\delta<1$, which is $\rho<1$. If $h_{S^c}=0$, then also $h_S=0$ and $h=0$, which is excluded. So $\|h_{S^c}\|_1>0$, and the strict inequality follows. This is the condition in [[ana.sparse.null-space]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.sparse.restricted-isometry
+requires:
+- atom: ana.sparse.null-space
+  capability: apply
+  reason: It is enough to bound a kernel vector on few places.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Pass between the length of a block and its sum of absolute values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $u$ and $v$ have disjoint supports with at most $2s$ elements together, then $|\langle Au,Av\rangle|\le\delta|u||v|$.
+  title: Disjoint supports are almost perpendicular
+- id: s2
+  output: We have $\sum_{j\ge2}|h_{T_j}|\le\frac1{\sqrt s}\|h_{S^c}\|_1$.
+  title: The later blocks are small
+- id: s3
+  output: We have $|h_T|\le\frac\rho{\sqrt s}\|h_{S^c}\|_1$ with $\rho=\frac{\sqrt2\,\delta}{1-\delta}$.
+  title: The first two blocks
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $\|h_S\|_1<\|h_{S^c}\|_1$, and so every $s$-sparse vector is recovered.
+  title: Conclusion
+  after:
+  - s3
+hypotheses:
+- hypothesis: $\delta_{2s}(A)<\sqrt2-1$.
+  used_in:
+  - s1
+  - s3
+  - s4

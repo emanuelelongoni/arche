@@ -1,0 +1,85 @@
+id: ana.sparse.random.proof
+kind: proof
+cluster: ana-sparse
+status: draft
+title: A net on each small subspace
+gist: The lengths of finitely many vectors on each coordinate subspace control the whole subspace, and there are
+  not too many subspaces.
+body: |-
+  *The idea*
+
+  For one vector a large distortion of the length has an exponentially small probability. A net of $9^s$ directions is enough for all vectors with a given support, and there are at most $\bigl(\frac{en}s\bigr)^s$ supports. The number $m$ is chosen so large that the small probability wins.
+
+  *The argument*
+
+  *Step 1.* For every unit vector $x\in\mathbb R^n$ the probability of $\bigl||Ax|^2-1\bigr|\ge\frac\delta2$ is at most $2e^{-m\delta^2/48}$. The coordinates of $Gx$ are independent, and each is a sum $\sum_jG_{ij}x_j$, which is standard Gaussian because $\sum_jx_j^2=1$. So $m|Ax|^2=|Gx|^2$ is distributed like $Q$ in [[prob.concentration.chi-square]], with $k=m$. Take $\varepsilon=\frac\delta2$ there.
+
+  *Step 2.* Let $S$ be a set of $s$ indices, let $E$ be the space of the vectors that are $0$ outside $S$, and let $N$ be a set of unit vectors in $E$ such that every unit vector in $E$ has a distance of at most $\frac14$ from $N$; then
+  $$\max_{u\in E,|u|=1}\bigl||Au|^2-1\bigr|\le2\max_{x\in N}\bigl||Ax|^2-1\bigr|.$$
+  On $E$ there is a self-adjoint operator $B$ with $\langle Bu,u\rangle=|Au|^2-|u|^2$. Let $M$ be the maximum on the left, reached at $u$. By [[lin.spectral.real-spectral]] $M$ is the largest absolute value of an eigenvalue of $B$, and so $|Bv|\le M|v|$ for all $v\in E$. Choose $x\in N$ with $|u-x|\le\frac14$. Then $\langle Bu,u\rangle-\langle Bx,x\rangle=\langle B(u-x),u\rangle+\langle Bx,u-x\rangle$ has an absolute value of at most $\frac M2$. So $|\langle Bx,x\rangle|\ge\frac M2$.
+
+  *Step 3.* For a fixed set $S$ of $s$ indices the probability that $\bigl||Au|^2-|u|^2\bigr|>\delta|u|^2$ for some $u$ with support in $S$ is at most $2\cdot9^se^{-m\delta^2/48}$. By part (a) of [[prob.concentration.random-matrix]] there is a set $N$ as in Step 2 with at most $9^s$ elements. If the event happens, then by Step 2 there is $x\in N$ with $\bigl||Ax|^2-1\bigr|>\frac\delta2$. Add the probabilities of Step 1.
+
+  *Step 4.* Part (a) holds. There are $\binom ns\le\frac{n^s}{s!}\le\bigl(\frac{en}s\bigr)^s$ sets $S$, since $e^s\ge\frac{s^s}{s!}$. Each $s$-sparse vector is $0$ outside one of them. So the probability of $\delta_s(A)>\delta$ is at most
+  $$2\Bigl(\frac{9en}s\Bigr)^se^{-m\delta^2/48}\le\eta,$$
+  by the assumption on $m$.
+
+  *Step 5.* Part (b) holds. Use (a) with $2s$ in place of $s$ and with $\delta=\frac25$. Then $\frac{48}{\delta^2}=300$. So $\delta_{2s}(A)\le\frac25$ with a probability of at least $1-\eta$. As $\frac25<\sqrt2-1$, [[ana.sparse.restricted-isometry]] shows that every $s$-sparse vector is recovered. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.sparse.random
+requires:
+- atom: prob.concentration.chi-square
+  capability: apply
+  reason: Bound the probability that the length of one vector is distorted.
+- atom: prob.concentration.random-matrix
+  capability: apply
+  reason: Choose a finite set of unit vectors that comes near to every unit vector.
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: The largest value of a quadratic form on the sphere is the norm of its matrix.
+- atom: ana.sparse.restricted-isometry
+  capability: apply
+  reason: Turn a bound for the constant into recovery.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every unit vector $x\in\mathbb R^n$ the probability of $\bigl||Ax|^2-1\bigr|\ge\frac\delta2$ is at
+    most $2e^{-m\delta^2/48}$.
+  title: One vector
+- id: s2
+  output: Let $S$ be a set of $s$ indices, let $E$ be the space of the vectors that are $0$ outside $S$, and let
+    $N$ be a set of unit vectors in $E$ such that every unit vector in $E$ has a distance of at most $\frac14$ from
+    $N$; then $\max_{u\in E,|u|=1}\bigl||Au|^2-1\bigr|\le2\max_{x\in N}\bigl||Ax|^2-1\bigr|$.
+  title: A net decides
+- id: s3
+  output: For a fixed set $S$ of $s$ indices the probability that $\bigl||Au|^2-|u|^2\bigr|>\delta|u|^2$ for some
+    $u$ with support in $S$ is at most $2\cdot9^se^{-m\delta^2/48}$.
+  title: One support
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: All supports
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Recovery
+  after:
+  - s4
+hypotheses:
+- hypothesis: The entries are independent and standard Gaussian.
+  used_in:
+  - s1
+- hypothesis: $\delta<1$.
+  used_in:
+  - s1
+  note: The bound for one vector is used with $\frac\delta2<1$.

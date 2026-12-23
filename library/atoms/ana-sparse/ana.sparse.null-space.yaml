@@ -1,0 +1,23 @@
+id: ana.sparse.null-space
+kind: statement
+cluster: ana-sparse
+status: draft
+title: Recovery and the kernel
+gist: The smallest sum of absolute values finds every sparse vector exactly when no kernel vector is concentrated
+  on few places.
+body: |-
+  Let $A$ be a real $m$ by $n$ matrix and $s\ge0$ an integer. The following are equivalent.
+
+  (a) For every $s$-sparse $x\in\mathbb R^n$ and every $z\ne x$ with $Az=Ax$ we have $\|z\|_1>\|x\|_1$.
+
+  (b) For every $v\ne0$ with $Av=0$ and every set $S$ of at most $s$ indices we have $\|v_S\|_1<\|v_{S^c}\|_1$.
+
+  Condition (b) is called the *null space property* of order $s$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sparse.setting
+  capability: read
+  reason: Know what it means that a vector is recovered.

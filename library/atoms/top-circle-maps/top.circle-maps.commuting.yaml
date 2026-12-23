@@ -1,0 +1,26 @@
+id: top.circle-maps.commuting
+kind: statement
+cluster: top-circle-maps
+status: draft
+title: Circle maps that commute
+gist: For commuting maps the rotation numbers add, and a map that commutes with an irrational one is turned into
+  a rotation by the same change of variable.
+body: |-
+  Let $F$ and $G$ be lifts of homeomorphisms $f$ and $g$ of the circle with $f\circ g=g\circ f$.
+
+  (a) $F\circ G=G\circ F$.
+
+  (b) $\rho(F\circ G)=\rho(F)+\rho(G)$.
+
+  (c) Let $\rho(F)$ be irrational, and let $h$ be the function in [[top.circle-maps.semiconjugacy]] (a) for $F$. Then $h(G(x))=h(x)+\rho(G)$ for all $x$. So if $f$ is conjugate to a rotation, the same homeomorphism of the circle turns $g$ into a rotation.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.circle-maps.continuity
+  capability: read
+  reason: Know lifts and rotation numbers.
+- atom: top.circle-maps.semiconjugacy
+  capability: read
+  reason: Know the change of variable for an irrational rotation number.

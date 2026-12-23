@@ -1,0 +1,61 @@
+id: top.circle-maps.commuting.proof
+kind: proof
+cluster: top-circle-maps
+status: draft
+title: The change of variable is unique
+gist: If the change of variable for the first map is combined with the second map, it solves the same equations,
+  so it differs only by a constant.
+body: |-
+  *The idea*
+
+  The function $h\circ G$ satisfies the same equations as $h$, because $G$ commutes with $F$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Both $F\circ G$ and $G\circ F$ are lifts of $f\circ g$. So $F\circ G=G\circ F+m$ with an integer $m$. Put $F^{-1}(x)$ in place of $x$ to get $F\circ G\circ F^{-1}=G+m$. By [[top.circle-maps.continuity]] (e) with $h=F$ the left side has the rotation number $\rho(G)$. The right side has $\rho(G)+m$. So $m=0$.
+
+  *Step 2.* Part (b) holds. By (a) we have $(F\circ G)^n(0)=F^n(y)$ with $y=G^n(0)$. The function $F^n(x)-x$ has period $1$, and its values differ by at most $1$, because $F^n$ is increasing. So
+  $$|(F\circ G)^n(0)-F^n(0)-G^n(0)|=|(F^n(y)-y)-F^n(0)|\le1.$$
+  Divide by $n$ and let $n\to\infty$.
+
+  *Step 3.* Part (c) holds. Let $\alpha=\rho(F)$ and $k=h\circ G$. Then $k$ is nondecreasing with $k(x+1)=k(x)+1$, and
+  $$k(F(x))=h(G(F(x)))=h(F(G(x)))=h(G(x))+\alpha=k(x)+\alpha.$$
+  By [[top.circle-maps.semiconjugacy]] (b) there is a constant $c$ with $h(G(x))=h(x)+c$ for all $x$. By [[top.circle-maps.continuity]] (e), applied to $G$ and the translation by $c$, we get $c=\rho(G)$. If $f$ is conjugate to a rotation, $h$ is a homeomorphism of $\mathbb R$ and gives a homeomorphism of the circle. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.circle-maps.commuting
+requires:
+- atom: top.circle-maps.continuity
+  capability: apply
+  reason: Know that a change of variable keeps the rotation number.
+- atom: top.circle-maps.semiconjugacy
+  capability: apply
+  reason: Use that the change of variable is unique up to a constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The lifts commute
+- id: s2
+  output: Part (b) holds.
+  title: The sum
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The common change of variable
+  after:
+  - s1
+hypotheses:
+- hypothesis: the two maps commute
+  used_in:
+  - s1
+- hypothesis: the rotation number of F is irrational
+  used_in:
+  - s3

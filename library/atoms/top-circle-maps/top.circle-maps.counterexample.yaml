@@ -1,0 +1,23 @@
+id: top.circle-maps.counterexample
+kind: statement
+cluster: top-circle-maps
+status: draft
+title: Denjoy's counterexample
+gist: For every irrational number there is a circle map with a continuous positive derivative and this rotation
+  number that has no dense orbit.
+body: |-
+  (Denjoy) Let $\alpha$ be irrational. There is a lift $F$ with a continuous derivative $F'>0$ and $\rho(F)=\alpha$ such that no orbit of the homeomorphism $f$ of the circle is dense. So $f$ is not conjugate to a rotation.
+
+  By [[top.circle-maps.denjoy]] the derivative of such a map cannot have bounded variation.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.circle-maps.semiconjugacy
+  capability: read
+  reason: Know that a dense orbit is the same as conjugacy to a rotation.
+relations:
+- relation: contrasts-with
+  target: top.circle-maps.denjoy
+  reason: With bounded variation of the derivative this cannot happen.

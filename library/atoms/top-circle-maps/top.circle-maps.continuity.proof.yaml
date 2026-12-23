@@ -1,0 +1,63 @@
+id: top.circle-maps.continuity.proof
+kind: proof
+cluster: top-circle-maps
+status: draft
+title: Compare an iterate with a translation
+gist: If an iterate moves one point by at least an integer, then all its powers move this point by at least the
+  multiples of this integer.
+body: |-
+  *The idea*
+
+  An inequality $F^q(x)\ge x+p$ at one point can be repeated, because $F^q$ is increasing and commutes with the translation by $p$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose that $F^q(x)\ge x+p$ for one $x$. By induction $F^{nq}(x)\ge x+np$ for all $n\ge1$. Divide by $nq$ to get $\rho(F)\ge\frac pq$. In the same way $F^q(x)\le x+p$ for one $x$ gives $\rho(F)\le\frac pq$. So $\rho(F)>\frac pq$ implies $F^q(x)>x+p$ for all $x$. Conversely suppose this inequality for all $x$. The function $F^q(x)-x-p$ is continuous with period $1$, so it has a least value $\delta>0$. Then $F^{nq}(x)\ge x+n(p+\delta)$ and $\rho(F)\ge\frac{p+\delta}q$. The second claim is proved in the same way.
+
+  *Step 2.* Parts (b) and (c) hold. If $F\le G$, then $F^n(x)\le G^n(x)$ for all $n$ by induction, and (b) follows. Let $F<G$ everywhere and let $\alpha=\rho(F)$ be irrational. The function $G-F$ has a least value $\delta>0$. By [[nt.approx.kronecker]] there are integers $q\ge1$ and $p$ with $-\delta<q\alpha-p<0$. The lift $F^q-p$ has the rotation number $q\alpha-p$. If $F^q(x)-p\le x-\delta$ for all $x$, this number would be at most $-\delta$. So there is an $x$ with $F^q(x)>x+p-\delta$. Then
+  $$G^q(x)\ge G(F^{q-1}(x))\ge F^q(x)+\delta>x+p.$$
+  By the first step $\rho(G)\ge\frac pq>\alpha$.
+
+  *Step 3.* Part (d) holds. Choose fractions with $\rho(F)-\varepsilon<\frac pq<\rho(F)<\frac rs<\rho(F)+\varepsilon$. By (a) the continuous periodic functions $F^q(x)-x-p$ and $x+r-F^s(x)$ are positive, so they have a positive lower bound. For every $n$ the maximum of $|G^n-F^n|$ is as small as we want if $\max|G-F|$ is small enough. This follows by induction from
+  $$|G^{n+1}(x)-F^{n+1}(x)|\le|G(G^n(x))-F(G^n(x))|+|F(G^n(x))-F(F^n(x))|,$$
+  since $F$ is uniformly continuous. So for small $\delta$ the same two functions for $G$ are positive too, and (a) gives $\frac pq<\rho(G)<\frac rs$.
+
+  *Step 4.* Part (e) holds. We have $h(F^n(x))=G^n(h(x))$ for all $n$. The function $h(x)-x$ has period $1$, and on $[0,1]$ it lies between $h(0)-1$ and $h(0)+1$. So it is bounded, and $\frac{F^n(x)-x}n$ and $\frac{G^n(h(x))-h(x)}n$ have the same limit. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.circle-maps.continuity
+requires:
+- atom: top.dynamics.rotation-number
+  capability: apply
+  reason: Compute the rotation number along one orbit.
+- atom: nt.approx.kronecker
+  capability: apply
+  reason: Find a multiple of an irrational number just below an integer.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Fractions
+- id: s2
+  output: Parts (b) and (c) hold.
+  title: Comparison of two maps
+  after:
+  - s1
+- id: s3
+  output: Part (d) holds.
+  title: Continuity
+  after:
+  - s1
+- id: s4
+  output: Part (e) holds.
+  title: Change of variable
+hypotheses:
+- hypothesis: the first rotation number is irrational
+  used_in:
+  - s2

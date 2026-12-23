@@ -1,0 +1,69 @@
+id: top.circle-maps.degree.proof
+kind: proof
+cluster: top-circle-maps
+status: draft
+title: Iterate and divide
+gist: The iterates divided by powers of the degree converge uniformly, and expansion does not allow the limit to
+  be constant on an interval.
+body: |-
+  *The idea*
+
+  The numbers $F(x)$ and $dx$ differ by a bounded amount. This error is divided by $d^n$ in the $n$-th iterate.
+
+  *The argument*
+
+  *Step 1.* The limit $h$ exists, is continuous, and satisfies both equations. The function $F(x)-dx$ is continuous with period $1$. So $|F(x)-dx|\le C$ for a constant $C$. Let $h_n(x)=\frac{F^n(x)}{d^n}$. Then
+  $$|h_{n+1}(x)-h_n(x)|=\frac{|F(F^n(x))-dF^n(x)|}{|d|^{n+1}}\le\frac C{|d|^{n+1}}.$$
+  So the $h_n$ converge uniformly, and $h$ is continuous by [[ana.contract.sup-norm]]. As $F(x+m)=F(x)+dm$ for integers $m$, we have $F^n(x+1)=F^n(x)+d^n$, so $h(x+1)=h(x)+1$. From $h_n(F(x))=d\,h_{n+1}(x)$ we get $h(F(x))=d\,h(x)$.
+
+  *Step 2.* There is only one solution. Let $k$ be another one. Then $u=k-h$ is continuous with period $1$, so it is bounded, and $u(F(x))=d\,u(x)$. Hence $|u(x)|=|d|^{-n}|u(F^n(x))|\to0$.
+
+  *Step 3.* Part (b) holds. By the assumption $F$ is injective, and it is continuous, so it is strictly monotone. As $F(1)-F(0)=d$, it increases for $d>0$ and decreases for $d<0$. So each $h_n$ is increasing, and $h$ is nondecreasing. Suppose that $h(x)=h(y)$ with $x<y$. Then $h(F^n(x))=d^nh(x)=h(F^n(y))$ for all $n$. But $|F^n(x)-F^n(y)|\ge\lambda^n|x-y|>1$ for large $n$. Since $h$ is nondecreasing with $h(t+1)=h(t)+1$, the two values differ by at least $1$, a contradiction. So $h$ is a homeomorphism of $\mathbb R$ and gives a homeomorphism $\varphi$ of the circle with $\varphi(f(x))=d\,\varphi(x)$.
+
+  *Step 4.* Part (c) holds. By (b) we can count the fixed points of $x\mapsto d^nx$. The equation $(d^n-1)x=0$ in $\mathbb R/\mathbb Z$ has the solutions $\frac j{|d^n-1|}$ with $0\le j<|d^n-1|$.
+
+  *Step 5.* The last claim holds. The function $|F'|$ is continuous with period $1$, so it has a least value $\lambda>1$. The mean value theorem gives the inequality. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.circle-maps.degree
+requires:
+- atom: ana.contract.sup-norm
+  capability: apply
+  reason: Know that a uniform limit of continuous functions is continuous.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The limit $h$ exists, is continuous, and satisfies both equations.
+  title: The limit
+- id: s2
+  output: There is only one solution.
+  title: Only one solution
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The limit is strictly increasing
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Fixed points
+  after:
+  - s3
+- id: s5
+  output: The last claim holds.
+  title: Derivatives greater than one
+hypotheses:
+- hypothesis: the degree is not 0, 1 or -1
+  used_in:
+  - s1
+  - s2
+- hypothesis: the map is expanding
+  used_in:
+  - s3

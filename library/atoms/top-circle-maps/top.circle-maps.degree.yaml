@@ -1,0 +1,32 @@
+id: top.circle-maps.degree
+kind: statement
+cluster: top-circle-maps
+status: draft
+title: Expanding circle maps
+gist: An expanding circle map is determined up to a change of variable by the number of times it wraps the circle
+  around itself.
+body: |-
+  Let $d$ be an integer with $|d|\ge2$, and let $F:\mathbb R\to\mathbb R$ be continuous with $F(x+1)=F(x)+d$ for all $x$. It gives a continuous map $f$ of the circle $\mathbb R/\mathbb Z$ to itself.
+
+  (a) There is exactly one continuous function $h:\mathbb R\to\mathbb R$ with $h(x+1)=h(x)+1$ and $h(F(x))=d\,h(x)$ for all $x$. It is $h(x)=\lim_{n\to\infty}\frac{F^n(x)}{d^n}$. So $x\mapsto dx$ is a factor of $f$.
+
+  (b) Suppose that there is $\lambda>1$ with $|F(x)-F(y)|\ge\lambda|x-y|$ for all $x,y\in\mathbb R$. Then $h$ is strictly increasing. So $f$ is conjugate to the map $x\mapsto dx$ of $\mathbb R/\mathbb Z$, which is $z\mapsto z^d$ on the unit circle.
+
+  (c) Under the assumption in (b), $f^n$ has exactly $|d^n-1|$ fixed points for every $n\ge1$.
+
+  The assumption in (b) holds if $F$ has a continuous derivative with $|F'(x)|>1$ for all $x$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.system
+  capability: read
+  reason: Know factors and conjugate systems.
+relations:
+- relation: generalises
+  target: top.dynamics.doubling
+  reason: There the map is multiplication by two.
+- relation: contrasts-with
+  target: top.circle-maps.semiconjugacy
+  reason: There the map wraps the circle once.

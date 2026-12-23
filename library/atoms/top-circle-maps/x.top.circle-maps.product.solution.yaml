@@ -1,0 +1,39 @@
+id: x.top.circle-maps.product.solution
+kind: solution
+cluster: top-circle-maps
+status: draft
+title: Two maps that never move to the left
+gist: Each map has fixed points, but no point is fixed by both, so the composition moves every point to the right.
+body: |-
+  *The answer*
+
+  $F(x)=x+\frac14\sin^2\pi x$ and $G(x)=x+\frac14\cos^2\pi x$.
+
+  *The argument*
+
+  *Step 1.* Both functions are lifts with the rotation number $0$. The derivatives are $1\pm\frac\pi4\sin2\pi x>0$, and $\sin^2\pi x$ and $\cos^2\pi x$ have period $1$. As $F(0)=0$ and $G(\frac12)=\frac12$, the orbits of these points are constant.
+
+  *Step 2.* We have $\rho(F\circ G)>0$. For every $x$ we know $F(x)\ge x$ and $G(x)\ge x$. If $x\notin\frac12+\mathbb Z$, then $F(G(x))\ge G(x)>x$. If $x\in\frac12+\mathbb Z$, then $G(x)=x$ and $F(x)=x+\frac14>x$. So $F(G(x))>x$ for all $x$, and [[top.circle-maps.continuity]] (a) with $q=1$ and $p=0$ gives the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.top.circle-maps.product
+requires:
+- atom: top.circle-maps.continuity
+  capability: apply
+  reason: Compare the composition with the identity.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Both functions are lifts with the rotation number $0$.
+  title: Two lifts
+- id: s2
+  output: We have $\rho(F\circ G)>0$.
+  title: The composition
+  after:
+  - s1

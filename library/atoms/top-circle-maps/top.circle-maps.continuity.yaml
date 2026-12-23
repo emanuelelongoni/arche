@@ -1,0 +1,33 @@
+id: top.circle-maps.continuity
+kind: statement
+cluster: top-circle-maps
+status: draft
+title: The rotation number is monotone and continuous
+gist: Comparing an iterate with a translation bounds the rotation number by a fraction, and this makes it a continuous
+  and monotone function of the map.
+body: |-
+  In this family a *lift* is a continuous strictly increasing function $F:\mathbb R\to\mathbb R$ with $F(x+1)=F(x)+1$ for all $x$. It gives a homeomorphism $f$ of the circle $\mathbb R/\mathbb Z$ that keeps the orientation, and $F$ is determined by $f$ up to an integer. The number $\rho(F)=\lim\frac{F^n(x)-x}n$ exists by [[top.dynamics.rotation-number]] and does not depend on $x$. The inverse $F^{-1}$ is a lift too. We write $F^{-n}$ for its iterates.
+
+  Let $F$ and $G$ be lifts.
+
+  (a) Let $q\ge1$ and $p$ be integers. Then $\rho(F)>\frac pq$ if and only if $F^q(x)>x+p$ for all $x$, and $\rho(F)<\frac pq$ if and only if $F^q(x)<x+p$ for all $x$.
+
+  (b) If $F(x)\le G(x)$ for all $x$, then $\rho(F)\le\rho(G)$.
+
+  (c) If $F(x)<G(x)$ for all $x$, and $\rho(F)$ is irrational, then $\rho(F)<\rho(G)$.
+
+  (d) For every $\varepsilon>0$ there is $\delta>0$ such that $|\rho(G)-\rho(F)|<\varepsilon$ for every lift $G$ with $|G(x)-F(x)|<\delta$ for all $x$.
+
+  (e) If a nondecreasing function $h:\mathbb R\to\mathbb R$ satisfies $h(x+1)=h(x)+1$ and $h(F(x))=G(h(x))$ for all $x$, then $\rho(F)=\rho(G)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.rotation-number
+  capability: read
+  reason: Know that the rotation number exists, and when it is rational.
+relations:
+- relation: uses
+  target: top.dynamics.rotation-number
+  reason: The number is defined there.

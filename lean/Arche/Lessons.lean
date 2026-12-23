@@ -775,3 +775,14 @@ import Arche.Lessons.Derivatives.Taylor
 import Arche.Lessons.RiemannIntegral.GaussianParameter
 import Arche.Lessons.RiemannIntegral.GaussianPolar
 import Arche.Lessons.RiemannIntegral.GaussianWallis
+import Arche.Lessons.RiemannIntegral.AbsoluteValue
+import Arche.Lessons.RiemannIntegral.Averages
+import Arche.Lessons.RiemannIntegral.Bernstein
+import Arche.Lessons.RiemannIntegral.Classes
+import Arche.Lessons.RiemannIntegral.Fundamental
+import Arche.Lessons.RiemannIntegral.Limits
+import Arche.Lessons.RiemannIntegral.Moments
+import Arche.Lessons.RiemannIntegral.Order
+import Arche.Lessons.RiemannIntegral.Parts
+import Arche.Lessons.RiemannIntegral.Rules
+import Arche.Lessons.RiemannIntegral.Tests

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $k\ge1$ we have $f(k+1)\le\int_k^{k+1}f(x)\,dx\le f(k)$. The function is integrable by [[ana.integral.continuous]]. Integrate $f(k+1)\le f(x)\le f(k)$ over an interval of length $1$.
+  *Step 1.* For $k\ge1$ we have $f(k+1)\le\int_k^{k+1}f(x)\,dx\le f(k)$. The function $-f$ is increasing, so it is integrable by [[ana.integral.continuous]], and so is $f$. Integrate $f(k+1)\le f(x)\le f(k)$ over an interval of length $1$.
 
   *Step 2.* The sequence $d_n$ decreases and is at least $0$, so it converges. By the first step $d_{n+1}-d_n=f(n+1)-\int_n^{n+1}f\le0$. Adding the right inequality for $k=1,\ldots,n-1$ gives $\int_1^nf\le f(1)+\cdots+f(n-1)$, so $d_n\ge f(n)\ge0$. Use [[ana.line.monotone]].
 
@@ -55,3 +55,9 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/RiemannIntegral/Tests.lean
+  declaration: Arche.Lessons.RiemannIntegral.Tests.test
+  scope: Darboux bounds on unit intervals yield decreasing nonnegative differences, convergence and the equivalence
+    with bounded integrals, indexing from n+1. The companion harmonicLimit gives convergence for the reciprocal
+    function without the decimal approximation.

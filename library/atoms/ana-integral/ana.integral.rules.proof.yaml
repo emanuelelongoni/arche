@@ -45,8 +45,16 @@ steps:
   output: Part (c) holds.
   title: Cutting the interval
 hypotheses:
-- hypothesis: $f$ and $g$ are integrable.
+- hypothesis: $f$ and $g$ are integrable, in parts (a) and (b).
   used_in:
   - s1
   - s2
+- hypothesis: $f$ is bounded and $a<d<b$, in part (c).
+  used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/RiemannIntegral/Rules.lean
+  declaration: Arche.Lessons.RiemannIntegral.Rules.rules
+  scope: Common refinements give addition, and signed bounds give scalar multiplication, reversing the bounds directly
+    for every negative scalar. Lower-sum comparison, oscillation contraction and cutting and joining partitions
+    prove the inequalities and both directions of interval additivity.

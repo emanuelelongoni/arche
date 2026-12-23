@@ -404,8 +404,8 @@ theorem core {S : (α → E) → β → ℝ≥0∞} {r : ℝ≥0∞} {A B : ℝ�
               (div_nonneg (by positivity) (by linarith)) (div_nonneg (by positivity) (by linarith))]
           simp [power, hr']
 
-/-- ana.sobolev.marcinkiewicz.proof, part (a). The constant is `const A B p r`. -/
-theorem marcinkiewicz {T : (α → E) → β → F} {r : ℝ≥0∞} {A B : ℝ≥0}
+/-- Part (a). The constant is `const A B p r`. -/
+theorem interpolation {T : (α → E) → β → F} {r : ℝ≥0∞} {A B : ℝ≥0}
     (hm : ∀ f, InSum μ r f → AEStronglyMeasurable (T f) ν)
     (hsub : ∀ f g, InSum μ r f → InSum μ r g → ∀ᵐ x ∂ν, ‖T (f + g) x‖ ≤ ‖T f x‖ + ‖T g x‖)
     (hA : ∀ f, MemLp f 1 μ → ∀ t : ℝ, 0 < t →
@@ -484,7 +484,7 @@ lemma maximal_le {f : V → E} (hf : AEStronglyMeasurable f μ) (x : V) :
 /-- The constant for the maximal function in the dimension `n`. -/
 def maxConst (n : ℕ) (p : ℝ) : ℝ≥0∞ := const (3 ^ n) 1 p ∞
 
-/-- ana.sobolev.marcinkiewicz.proof, part (b). The constant depends on the dimension and on `p`. -/
+/-- Part (b), for every finite-dimensional real normed space. The constant depends on the dimension and on `p`. -/
 theorem maximal_bound {p : ℝ} (hp : 1 < p) :
     maxConst (Module.finrank ℝ V) p < ∞ ∧ ∀ f : V → E, MemLp f (.ofReal p) μ →
       eLpNorm (maximal μ f) (.ofReal p) μ ≤
@@ -514,5 +514,42 @@ theorem maximal_bound {p : ℝ} (hp : 1 < p) :
     ENNReal.toReal_ofReal hp0.le]
   exact h
 end
+
+/-! ### Both parts -/
+
+universe u₁ u₂ u₃ u₄ u₅
+
+/-- ana.sobolev.marcinkiewicz.proof. (a) For `1 < p < r ≤ ∞` there is a constant that depends only on
+`A, B, p, r` with `‖Tf‖_p ≤ C‖f‖_p`, for all σ-finite measures and all sublinear maps `T` on
+`L¹ + L^r` with the two weak bounds. (b) There is a constant that depends only on `n` and `p` with
+`‖Mf‖_p ≤ C‖f‖_p` on `ℝⁿ`, for `1 < p < ∞`. -/
+theorem marcinkiewicz :
+    (∀ (A B : ℝ≥0) (p : ℝ) (r : ℝ≥0∞), 1 < p → ENNReal.ofReal p < r → ∃ C : ℝ≥0,
+      ∀ (α : Type u₁) (β : Type u₂) [MeasurableSpace α] [MeasurableSpace β]
+        (μ : Measure α) (ν : Measure β) [SigmaFinite μ] [SigmaFinite ν]
+        (E : Type u₃) (F : Type u₄) [NormedAddCommGroup E] [NormedAddCommGroup F]
+        (T : (α → E) → β → F),
+        (∀ f, InSum μ r f → AEStronglyMeasurable (T f) ν) →
+        (∀ f g, InSum μ r f → InSum μ r g → ∀ᵐ x ∂ν, ‖T (f + g) x‖ ≤ ‖T f x‖ + ‖T g x‖) →
+        (∀ f, MemLp f 1 μ → ∀ t : ℝ, 0 < t →
+          ν {x | t < ‖T f x‖} ≤ ENNReal.ofReal (A / t) * eLpNorm f 1 μ) →
+        (r ≠ ∞ → ∀ f, MemLp f r μ → ∀ t : ℝ, 0 < t →
+          ν {x | t < ‖T f x‖} ≤ (ENNReal.ofReal (B / t) * eLpNorm f r μ) ^ r.toReal) →
+        (r = ∞ → ∀ f, MemLp f ∞ μ → eLpNorm (T f) ∞ ν ≤ B * eLpNorm f ∞ μ) →
+        ∀ f : α → E, MemLp f (.ofReal p) μ →
+          eLpNorm (T f) (.ofReal p) ν ≤ C * eLpNorm f (.ofReal p) μ) ∧
+    (∀ (n : ℕ) (p : ℝ), 1 < p → ∃ C : ℝ≥0, ∀ (E : Type u₅) [NormedAddCommGroup E]
+      (f : EuclideanSpace ℝ (Fin n) → E), MemLp f (.ofReal p) volume →
+        eLpNorm (maximal volume f) (.ofReal p) volume ≤ C * eLpNorm f (.ofReal p) volume) := by
+  refine ⟨fun A B p r hp hr => ⟨(const A B p r).toNNReal, ?_⟩,
+    fun n p hp => ⟨(maxConst n p).toNNReal, fun E _ f hf => ?_⟩⟩
+  · intro α β _ _ μ ν _ _ E F _ _ T hm hsub hA hB hB' f hf
+    obtain ⟨fin, h⟩ := interpolation hm hsub hA hB hB' hp hr
+    rw [ENNReal.coe_toNNReal fin.ne]
+    exact h f hf
+  · obtain ⟨fin, h⟩ := maximal_bound (volume : Measure (EuclideanSpace ℝ (Fin n))) (E := E) hp
+    rw [finrank_euclideanSpace_fin] at fin h
+    rw [ENNReal.coe_toNNReal fin.ne]
+    exact h f hf
 
 end Arche.Lessons.SobolevSpaces.Marcinkiewicz

@@ -12,15 +12,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $k_{\varepsilon,R}(y)=\frac1{\pi y}$ for $\varepsilon<|y|<R$ and $0$ elsewhere. Its Fourier transform is bounded by a constant that does not depend on $\varepsilon,R$, and it tends to $-i\operatorname{sgn}\xi$ for $\varepsilon\to0$, $R\to\infty$, $\xi\ne0$. As $k_{\varepsilon,R}$ is odd, its transform is $-\frac{2i}\pi\int_\varepsilon^R\frac{\sin(2\pi\xi y)}ydy=-\frac{2i}\pi\operatorname{sgn}(\xi)\bigl(s(2\pi|\xi|R)-s(2\pi|\xi|\varepsilon)\bigr)$ with $s(r)=\int_0^r\frac{\sin y}y\,dy$. From $\frac1y=\int_0^\infty e^{-yu}du$ we get
+  *Step 1.* For $0<\varepsilon<R$ let $k_{\varepsilon,R}(y)$ be $\frac1{\pi y}$ for $\varepsilon<|y|<R$ and $0$ elsewhere; then the Fourier transform of $k_{\varepsilon,R}$ is bounded by a constant that does not depend on $\varepsilon,R$, and it tends to $-i\operatorname{sgn}\xi$ for $\varepsilon\to0$, $R\to\infty$, $\xi\ne0$. As $k_{\varepsilon,R}$ is odd, its transform is $-\frac{2i}\pi\int_\varepsilon^R\frac{\sin(2\pi\xi y)}ydy=-\frac{2i}\pi\operatorname{sgn}(\xi)\bigl(s(2\pi|\xi|R)-s(2\pi|\xi|\varepsilon)\bigr)$ with $s(r)=\int_0^r\frac{\sin y}y\,dy$. From $\frac1y=\int_0^\infty e^{-yu}du$ we get
   $$s(r)=\int_0^\infty\frac{1-e^{-ru}(\cos r+u\sin r)}{1+u^2}\,du=\frac\pi2-\int_0^\infty e^{-ru}\frac{\cos r+u\sin r}{1+u^2}\,du.$$
   The last integral is at most $\frac1r$ in absolute value. So $s(r)\to\frac\pi2$ for $r\to\infty$. As $|s(r)|\le r$ for small $r$, $s$ is bounded, and $s(r)\to0$ for $r\to0$.
 
   *Step 2.* Part (a) holds. Let $f\in\mathcal D(\mathbb R)$. The convolution of $k_{\varepsilon,R}$ with $f$ has the Fourier transform $\hat k_{\varepsilon,R}\hat f$, which by the first step and dominated convergence tends in $L^2$ to $-i\operatorname{sgn}(\xi)\hat f$. So by [[ana.transform.plancherel]] the convolutions converge in $L^2$. For each $x$ they converge to $Hf(x)$, since $f$ is $0$ outside of a bounded set and the limit for $\varepsilon\to0$ exists. So this is the limit in $L^2$. The other claims follow, since $|{-i\operatorname{sgn}\xi}|=1$ and $(-i\operatorname{sgn}\xi)^2=-1$ for $\xi\ne0$, and $\mathcal D(\mathbb R)$ is dense in $L^2$.
 
-  *Step 3.* Let $f\in L^1\cap L^2$, $t>0$, and let $f=g+\sum b_j$ be the decomposition of [[ana.sobolev.calderon-zygmund]] for $n=1$. Then $\lambda(|Hg|>\frac t2)\le\frac8t\|f\|_1$. We have $\|Hg\|_2^2=\|g\|_2^2\le2t\|g\|_1\le2t\|f\|_1$, and $\lambda(|Hg|>\frac t2)\le\frac4{t^2}\|Hg\|_2^2$.
+  *Step 3.* If $f\in L^1\cap L^2$, $t>0$, and $f=g+\sum b_j$ is the decomposition of [[ana.sobolev.calderon-zygmund]] for $n=1$, then $\lambda(|Hg|>\frac t2)\le\frac8t\|f\|_1$. We have $\|Hg\|_2^2=\|g\|_2^2\le2t\|g\|_1\le2t\|f\|_1$, and $\lambda(|Hg|>\frac t2)\le\frac4{t^2}\|Hg\|_2^2$.
 
-  *Step 4.* Let $2Q_j$ be the interval with the same centre $c_j$ as $Q_j$ and twice the length $l_j$. Then $\int_{\mathbb R\setminus2Q_j}|Hb_j|\le\frac2\pi\|b_j\|_1$. For almost all $x\notin2Q_j$ we have $Hb_j(x)=\frac1\pi\int\frac{b_j(y)}{x-y}dy$; for test functions near $Q_j$ this is the definition, and one passes to the limit in $L^2$. As $\int b_j=0$, one may subtract $\frac1{x-c_j}$ from the kernel. For $y\in Q_j$ and $|x-c_j|\ge l_j$ we have $|y-c_j|\le\frac{l_j}2$ and $|x-y|\ge\frac12|x-c_j|$. So
+  *Step 4.* If $2Q_j$ is the interval with the same centre $c_j$ as $Q_j$ and twice its length $l_j$, then $\int_{\mathbb R\setminus2Q_j}|Hb_j|\le\frac2\pi\|b_j\|_1$. For almost all $x\notin2Q_j$ we have $Hb_j(x)=\frac1\pi\int\frac{b_j(y)}{x-y}dy$; for test functions near $Q_j$ this is the definition, and one passes to the limit in $L^2$. As $\int b_j=0$, one may subtract $\frac1{x-c_j}$ from the kernel. For $y\in Q_j$ and $|x-c_j|\ge l_j$ we have $|y-c_j|\le\frac{l_j}2$ and $|x-y|\ge\frac12|x-c_j|$. So
   $$\int_{\mathbb R\setminus2Q_j}\Bigl|\frac1{x-y}-\frac1{x-c_j}\Bigr|dx\le\int_{|x-c_j|\ge l_j}\frac{l_j}{|x-c_j|^2}\,dx=2.$$
 
   *Step 5.* Part (b) holds. The sum $b=\sum b_j$ converges in $L^2$, as the $Q_j$ are disjoint and $b=f-g\in L^2$. So $Hb=\sum Hb_j$ in $L^2$, and $|Hb|\le\sum|Hb_j|$ almost everywhere. Let $D$ be the union of the $2Q_j$. Then $\lambda(D)\le\frac2t\|f\|_1$, and outside of $D$ the fourth step gives $\int|Hb|\le\frac2\pi\sum\|b_j\|_1\le\frac4\pi\|f\|_1$. So $\lambda(|Hb|>\frac t2)\le\bigl(2+\frac8\pi\bigr)\frac1t\|f\|_1$. With the third step the total is at most $\bigl(8+2+\frac8\pi\bigr)\frac1t\|f\|_1$, and $\frac8\pi<3$.
@@ -48,7 +48,9 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $k_{\varepsilon,R}(y)=\frac1{\pi y}$ for $\varepsilon<|y|<R$ and $0$ elsewhere.
+  output: For $0<\varepsilon<R$ let $k_{\varepsilon,R}(y)$ be $\frac1{\pi y}$ for $\varepsilon<|y|<R$ and $0$ elsewhere;
+    then the Fourier transform of $k_{\varepsilon,R}$ is bounded by a constant that does not depend on $\varepsilon,R$,
+    and it tends to $-i\operatorname{sgn}\xi$ for $\varepsilon\to0$, $R\to\infty$, $\xi\ne0$.
   title: The truncated kernel
 - id: s2
   output: Part (a) holds.
@@ -56,13 +58,14 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $f\in L^1\cap L^2$, $t>0$, and let $f=g+\sum b_j$ be the decomposition of [[ana.sobolev.calderon-zygmund]]
-    for $n=1$.
+  output: If $f\in L^1\cap L^2$, $t>0$, and $f=g+\sum b_j$ is the decomposition of [[ana.sobolev.calderon-zygmund]]
+    for $n=1$, then $\lambda(|Hg|>\frac t2)\le\frac8t\|f\|_1$.
   title: The good part
   after:
   - s2
 - id: s4
-  output: Let $2Q_j$ be the interval with the same centre $c_j$ as $Q_j$ and twice the length $l_j$.
+  output: If $2Q_j$ is the interval with the same centre $c_j$ as $Q_j$ and twice its length $l_j$, then $\int_{\mathbb
+    R\setminus2Q_j}|Hb_j|\le\frac2\pi\|b_j\|_1$.
   title: The bad part
   after:
   - s2
@@ -77,3 +80,14 @@ steps:
   title: Other exponents
   after:
   - s5
+lean:
+  path: lean/Arche/Lessons/SobolevSpaces/HilbertTransform.lean
+  declaration: Arche.Lessons.SobolevSpaces.HilbertTransform.hilbert_transform
+  scope: 'For complex test functions on R: the limit in the definition exists at every point; (a) Hf is square integrable
+    with transform -i sgn(ξ) times that of f, and H has a unique continuous linear extension to L^2, which is isometric
+    with H² = -1; (b) the weak bound with the constant 13 for all f in L^1 ∩ L^2; (c) the bound for every 1 < p
+    < ∞. The six steps are those of the prose, in the files HilbertTransformKernel (the truncated kernel and the
+    integral of sin y / y), HilbertTransformL2, HilbertTransformWeak (the certified Calderón-Zygmund decomposition
+    carried to the line, one bad piece, their sum) and HilbertTransform (extension to L^1 by the weak bound, the
+    certified Marcinkiewicz theorem with r = 2, duality for p > 2). In (c) duality is tested with simple functions,
+    not test functions, and the form used is the skew symmetry of the isometry H with H² = -1.'

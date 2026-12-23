@@ -42,3 +42,12 @@ steps:
   title: The two parts
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/SobolevSpaces/CalderonZygmund.lean
+  declaration: Arche.Lessons.SobolevSpaces.CalderonZygmund.decomposition
+  scope: 'For n ≥ 1, a complex f in L^1(R^n) and t > 0: countably many disjoint half-open cubes, g and b_j with
+    f - g = sum b_j at every point, and all of (a), (b), (c) with the constants of the statement (norms as integrals
+    with values in [0,∞]). The route is that of the prose: grids of side L/2^k, a cube is chosen if its mean is
+    the first greater than t, the mean before gives the factor 2^n, and Lebesgue differentiation (Mathlib''s, along
+    balls around x that contain the cube) bounds f outside; then g is the mean on each cube. The case n = 0, which
+    the statement does not mean, is excluded.'

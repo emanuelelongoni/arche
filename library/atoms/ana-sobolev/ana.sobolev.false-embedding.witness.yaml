@@ -30,3 +30,12 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/SobolevSpaces/FalseEmbedding.lean
+  declaration: Arche.Lessons.SobolevSpaces.FalseEmbedding.witness
+  scope: 'For every n ≥ 2: ln ln(1/|x|), extended by 0, lies in W^{1,n}(R^n) with the pointwise gradient as its
+    weak gradient, the integral of the n-th power of the gradient is σ/(n-1), and the function is not essentially
+    bounded. As in the prose, the truncated functions min(f,k) satisfy a Lipschitz condition, integration by parts
+    gives their weak gradient, and dominated convergence gives the limit. Integration by parts for Lipschitz functions
+    is taken from Mathlib and not redone line by line. The theorem refuted in the same file states that the claim
+    is false in every dimension n ≥ 2. The remarks under "What is true" are not formalised.'

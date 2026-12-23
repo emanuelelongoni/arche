@@ -244,7 +244,7 @@ lemma T_weak {f : ℝ → ℂ} (hf : MemLp f 1 volume) {t : ℝ} (ht : 0 < t) :
 /-- Step 6: Marcinkiewicz's theorem for `1 < p < 2`, for functions that are square integrable. -/
 lemma lower {p : ℝ} (hp : 1 < p) (hp' : p < 2) : ∃ C : ℝ≥0, ∀ f : ℝ → ℂ, MemLp f 2 volume →
     MemLp f (.ofReal p) volume → eLpNorm (HT f) (.ofReal p) volume ≤ C * eLpNorm f (.ofReal p) volume := by
-  obtain ⟨fin, h⟩ := Marcinkiewicz.marcinkiewicz (μ := (volume : Measure ℝ)) (ν := (volume : Measure ℝ))
+  obtain ⟨fin, h⟩ := Marcinkiewicz.interpolation (μ := (volume : Measure ℝ)) (ν := (volume : Measure ℝ))
     (T := T) (r := 2) (A := 13) (B := 1)
     (fun f hf => by
       obtain ⟨g, h, hg, hh, e⟩ := hf

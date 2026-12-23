@@ -1,0 +1,57 @@
+id: nt.elliptic.reduction.proof
+kind: proof
+cluster: nt-elliptic
+status: draft
+title: New coordinates at infinity
+gist: In the coordinates x/y and 1/y the point at infinity becomes the origin, and addition of points is almost
+  addition of the first coordinate.
+body: |-
+  *The idea*
+
+  Let $t=\frac xy$ and $w=\frac1y$. The equation becomes $w=t^3+atw^2+bw^3$, and $O$ becomes $(0,0)$. Three points on a line have almost the sum $t_1+t_2+t_3=0$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $v(x)<0$, the member $x^3$ has the smallest exponent on the right side, so $2v(y)=3v(x)$. For such a point $v(t)=s$ and $v(w)=3s$. For $O$ let $t=w=0$.
+
+  *Step 2.* Let $P_1,P_2\in E_r$ and $P_1+P_2+P_3=O$. Then $P_3\in E_r$ and $v(t_1+t_2+t_3)\ge5r$. Suppose first that $t_1\ne t_2$. Subtract the equations for both points:
+  $$w_1-w_2=(t_1^3-t_2^3)+a(t_1-t_2)w_1^2+at_2(w_1^2-w_2^2)+b(w_1^3-w_2^3).$$
+  So the slope $\lambda=\frac{w_1-w_2}{t_1-t_2}$ satisfies
+  $$\lambda\bigl(1-at_2(w_1+w_2)-b(w_1^2+w_1w_2+w_2^2)\bigr)=t_1^2+t_1t_2+t_2^2+aw_1^2.$$
+  The factor of $\lambda$ has the exponent $0$, so $v(\lambda)\ge2r$. The same formula shows that $t_1=t_2$ implies $w_1=w_2$. If $P_1=P_2$, the tangent has the slope given by this formula with $t_1=t_2$, $w_1=w_2$. Let $w=\lambda t+\mu$ be the line. Then $v(\mu)=v(w_1-\lambda t_1)\ge3r$. Insert the line in the equation of the curve:
+  $$(1+a\lambda^2+b\lambda^3)\,t^3+(2a\lambda\mu+3b\lambda^2\mu)\,t^2+\cdots=0.$$
+  Its three roots are $t_1,t_2,t_3$, so $t_1+t_2+t_3=-\frac{2a\lambda\mu+3b\lambda^2\mu}{1+a\lambda^2+b\lambda^3}$ has an exponent of at least $5r$. So $v(t_3)\ge r$ and $v(w_3)=v(\lambda t_3+\mu)\ge3r$. If $P_3\ne O$, then $v(y_3)\le-3r$, so $v(x_3)<0$, and $P_3\in E_r$ by the first step.
+
+  *Step 3.* Part (b) holds. The point $-P$ has the coordinates $-t$, $-w$. So $E_r$ is closed under $P\mapsto-P$, and by the second step under addition. Moreover $t(P+Q)\equiv t(P)+t(Q)$ modulo $p^{5r}$ for $P,Q\in E_r$.
+
+  *Step 4.* Part (c) holds. If there were a point of finite order in $E_1$ different from $O$, some multiple $P$ of it would have a prime order $l$. Let $r=v(t(P))$. By the third step $0=t(lP)\equiv l\,t(P)$ modulo $p^{5r}$. But $v(l\,t(P))\le1+r<5r$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.elliptic.reduction
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The denominators
+- id: s2
+  output: Let $P_1,P_2\in E_r$ and $P_1+P_2+P_3=O$.
+  title: Lines near the origin
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Subgroups
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Finite order
+  after:
+  - s2
+  - s3

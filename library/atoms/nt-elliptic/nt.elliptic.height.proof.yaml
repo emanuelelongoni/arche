@@ -1,0 +1,55 @@
+id: nt.elliptic.height.proof
+kind: proof
+cluster: nt-elliptic
+status: draft
+title: Little cancellation
+gist: Doubling is a quotient of two forms of degree four without a common zero, so numerator and denominator have
+  only bounded common factors.
+body: |-
+  *The idea*
+
+  A polynomial of degree four multiplies the number of digits by four, unless the fraction can be simplified a lot.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. There are finitely many fractions $\frac me$, and at most two $y$ for each.
+
+  *Step 2.* Part (b) holds. It is enough to treat all $P$ except finitely many, so let $P=(x,y)\ne O,\pm P_0$ and $P_0=(x_0,y_0)$. Then the first coordinate of $P+P_0$ is
+  $$\Bigl(\frac{y-y_0}{x-x_0}\Bigr)^2-x-x_0=\frac{x_0x^2+(x_0^2+a)x+ax_0+2b-2y_0y}{(x-x_0)^2}.$$
+  By [[nt.elliptic.reduction]] (a) $x=\frac m{d^2}$ and $y=\frac n{d^3}$ with $e=d^2$. Let $H=\max(|m|,d^2)$. Then $n^2=m^3+amd^4+bd^6\le(1+|a|+|b|)H^3$. Multiply numerator and denominator by $d^4$ and by a fixed integer that removes the denominators of $x_0$ and $y_0$. The members are constants times $m^2$, $md^2$, $d^4$ and $nd$, and each is at most a constant times $H^2$.
+
+  *Step 3.* Let $F(m,e)=m^4-2am^2e^2-8bme^3+a^2e^4$ and $G(m,e)=4e(m^3+ame^2+be^3)$. There is an integer $R\ge1$, and there are forms $u_1,v_1,u_2,v_2$ of degree $3$ with integer coefficients with $u_1F+v_1G=Rm^7$ and $u_2F+v_2G=Re^7$. The forms $F$ and $G$ have no common zero except $(0,0)$, also over $\mathbb C$: if $e=0$ and $F=0$, then $m=0$. If $e\ne0$, let $x=\frac me$. Then $f(x)=0$ and $F=e^4(f'(x)^2-8xf(x))=e^4f'(x)^2\ne0$. So $F$ and $G$ are coprime. The map $(u,v)\mapsto uF+vG$ from the pairs of forms of degree $3$, a space of dimension $8$, to the forms of degree $7$, also of dimension $8$, is injective: if $uF=-vG$, then $G$ divides $u$, so $u=0$. So it is surjective over $\mathbb Q$. Multiply by a common denominator.
+
+  *Step 4.* Part (c) holds. We may leave out the finitely many $P$ with $2P=O$. By [[nt.elliptic.two-torsion]] the first coordinate of $2P$ is $\frac{F(m,e)}{G(m,e)}$. With $H=\max(|m|,e)$ both numbers are at most $CH^4$. So $h(2P)\le4h(P)+\ln C$. A common divisor of $F(m,e)$ and $G(m,e)$ divides $Rm^7$ and $Re^7$, so it divides $R$. And $RH^7\le C'H^3\max(|F|,|G|)$ by the third step. So $h(2P)\ge\ln\frac{\max(|F|,|G|)}R\ge4\ln H-\ln C'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.elliptic.height
+requires:
+- atom: nt.elliptic.two-torsion
+  capability: apply
+  reason: Write the double of a point.
+- atom: nt.elliptic.reduction
+  capability: apply
+  reason: Know the form of the denominators.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Finitely many points
+- id: s2
+  output: Part (b) holds.
+  title: Adding a fixed point
+- id: s3
+  output: Let $F(m,e)=m^4-2am^2e^2-8bme^3+a^2e^4$ and $G(m,e)=4e(m^3+ame^2+be^3)$.
+  title: Two forms without common zeros
+- id: s4
+  output: Part (c) holds.
+  title: Doubling
+  after:
+  - s3

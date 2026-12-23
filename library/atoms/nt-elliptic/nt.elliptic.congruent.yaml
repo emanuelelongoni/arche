@@ -1,0 +1,24 @@
+id: nt.elliptic.congruent
+kind: statement
+cluster: nt-elliptic
+status: draft
+title: The areas of rational right triangles
+gist: A number is the area of a right triangle with rational sides exactly if a certain elliptic curve has a point
+  off the axis.
+body: |-
+  Let $n\ge1$ be an integer.
+
+  (a) There are positive rational numbers $A,B,C$ with $A^2+B^2=C^2$ and $\frac{AB}2=n$ if and only if there are rational $x,y$ with $y\ne0$ and $y^2=x^3-n^2x$.
+
+  (b) (Fermat) For $n=1$ there are no such numbers. More generally the area of a right triangle with integer sides is never a square.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.elliptic.curve
+  capability: read
+  reason: Know rational points on a cubic curve.
+- atom: nt.squares.pythagorean
+  capability: read
+  reason: Know Pythagorean triples.

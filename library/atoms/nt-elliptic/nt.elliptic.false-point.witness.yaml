@@ -1,0 +1,26 @@
+id: nt.elliptic.false-point.witness
+kind: witness
+cluster: nt-elliptic
+status: draft
+title: Powers of two
+gist: In a certain equation the three members contain the prime two with exponents that are different modulo three.
+body: |-
+  Let $G=X^3+2Y^3+4Z^3$. The partial derivatives are $3X^2$, $6Y^2$, $12Z^2$, and they have only the common zero $(0,0,0)$.
+
+  Let $X,Y,Z$ be rational, not all $0$, with $G=0$. The exponents of $2$ in $X^3$, $2Y^3$, $4Z^3$ are congruent to $0$, $1$, $2$ modulo $3$, as far as these numbers are not $0$. So they are different. The sum of numbers with different exponents has the smallest of these exponents, so it is not $0$. This is a contradiction.
+
+  *What is true*
+
+  A smooth cubic curve with one rational point can be transformed into the form $y^2=x^3+ax+b$. For curves without rational points no method is known that is proved to decide in all cases whether there is a point.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: nt.elliptic.false-point
+requires:
+- atom: nt.elliptic.false-point
+  capability: read
+  reason: Test the claim on a sum of three multiples of cubes.
+parts:
+- id: what-is-true
+  title: What is true

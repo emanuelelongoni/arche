@@ -1,0 +1,32 @@
+id: nt.elliptic.count.proof
+kind: proof
+cluster: nt-elliptic
+status: draft
+title: Pair x with −x
+gist: Minus one is not a square, so exactly one of the values at x and at −x is a square.
+body: |-
+  *The idea*
+
+  The polynomial $f(x)=x^3-cx$ satisfies $f(-x)=-f(x)$.
+
+  *The argument*
+
+  *Step 1.* There are $p$ points in $\mathbb F_p^2$. For $x=0$ there is one point. Divide the other $x$ into the $\frac{p-1}2$ pairs $\{x,-x\}$. Each pair belongs to exactly two points: if $f(x)=0$, there is one point for $x$ and one for $-x$. If $f(x)\ne0$, exactly one of $f(x)$ and $-f(x)$ is a square, since $-1$ is not a square, and this one gives two points. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.elliptic.count
+requires:
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Know that −1 is not a square.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $p$ points in $\mathbb F_p^2$.
+  title: Pairs

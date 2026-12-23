@@ -1,0 +1,45 @@
+id: nt.elliptic.singular.proof
+kind: proof
+cluster: nt-elliptic
+status: draft
+title: Parametrise by lines through the singular point
+gist: Each line through the singular point meets the curve in one further point, and in this parameter the condition
+  for a line is simple.
+body: |-
+  *The idea*
+
+  A line that does not contain $(0,0)$ has the form $\alpha x+\beta y=1$. Insert the parametrisation and look at the coefficients of the cubic equation.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $t=\frac xy\ne0$ the point is $(t^{-2},t^{-3})$. So the map is bijective. The points on $\alpha x+\beta y=1$ are given by $t^3-\alpha t-\beta=0$, where the root $t=0$ stands for $O$ and occurs exactly for the vertical lines $\beta=0$. The sum of the three roots is $0$, since there is no member with $t^2$. Conversely three numbers with the sum $0$ are the roots of such an equation.
+
+  *Step 2.* Part (b) holds. Let $u=\frac{y-sx}{y+sx}$. Then $\frac yx=s\frac{1+u}{1-u}$, and $x=\bigl(\frac yx\bigr)^2-c$ gives
+  $$x=\frac{4s^2u}{(1-u)^2},\qquad y=\frac{4s^3u(1+u)}{(1-u)^3}.$$
+  So the points different from $O$ correspond to the $u\in K$ with $u\ne0,1$. The points on $\alpha x+\beta y=1$ are given by
+  $$(1-u)^3-4s^2\alpha\,u(1-u)-4s^3\beta\,u(1+u)=0.$$
+  The coefficients of $u^3$ and of $1$ are $-1$ and $1$. So the product of the three roots is $1$. The root $u=1$ occurs exactly for $\beta=0$ and stands for $O$. Conversely, let three numbers have the product $1$. The polynomial $-(u-u_1)(u-u_2)(u-u_3)-(1-u)^3$ has the form $\kappa u+\kappa'u^2$, and $u(1-u)$ and $u(1+u)$ span all such polynomials, as $2\ne0$.
+
+  *Step 3.* Part (c) holds. By the second step $C$ is a subset of $K(\sqrt c)^\times$. For $x,y\in K$ the conjugate of $u$ is $\frac{y+sx}{y-sx}=u^{-1}$. Conversely let $u\overline u=1$ and $u\ne1$. The formulas for $x$ and $y$ do not change if $u$ is replaced by $u^{-1}$ and $s$ by $-s$. So $x,y\in K$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.elliptic.singular
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The cusp
+- id: s2
+  output: Part (b) holds.
+  title: The node
+- id: s3
+  output: Part (c) holds.
+  title: No square root
+  after:
+  - s2

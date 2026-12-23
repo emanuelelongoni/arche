@@ -7,7 +7,7 @@ gist: The larger sieve combines the primes, and a rough bound for the sum of the
 body: |-
   *The answer*
 
-  The larger sieve with all primes up to $y$ gives the bound. A single prime $p\le y$ says only that $A$ lies in $\sqrt p$ classes, and each class contains about $\frac Np$ numbers up to $N$. This gives $|A|\le\sqrt p\bigl(\frac Np+1\bigr)$, which is almost $N$.
+  The larger sieve with all primes up to $y$ gives the bound. A single prime $p\le y$ says only that $A$ lies in $\sqrt p$ classes, and each class contains about $\frac Np$ numbers up to $N$. This gives $|A|\le\sqrt p\bigl(\frac Np+1\bigr)$, which is at least $\frac N{\sqrt y}=\frac N{48\ln N}$ and so far larger than a multiple of $\ln N$.
 
   *The argument*
 
@@ -42,3 +42,9 @@ steps:
   title: The bound
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/SieveMethods/FewClasses.lean
+  declaration: Arche.Lessons.SieveMethods.FewClasses.solution
+  scope: The bound C ln N for all N ≥ 2, from the certified larger sieve and Archē's certificate of Chebyshev's
+    bounds, with the same two estimates for the sum of the logarithms. For one prime p the bound √p(N/p+1) is proved,
+    and a set in at most √p classes with ⌊√p⌋⌊N/p⌋ elements shows that one prime gives no more.

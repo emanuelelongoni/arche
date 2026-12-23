@@ -39,10 +39,10 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds.
-  title: The normal moments ;
+  title: The normal moments
 - id: s2
   output: For every random variable $X$ with finite moments, all real $t$ and all $j\ge1$ $\Bigl|E(e^{itX})-\sum_{k<2j}\frac{(it)^k}{k!}E(X^k)\Bigr|\le\frac{t^{2j}}{(2j)!}E(X^{2j})$.
-  title: An error from moments ;
+  title: An error from moments
 - id: s3
   output: For every real $t$ we have $E(e^{itX_n})\to E(e^{itZ})$.
   title: The characteristic functions converge
@@ -62,3 +62,13 @@ hypotheses:
 - hypothesis: the moments converge to the normal ones
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/CentralLimit/Moments.lean
+  declaration: Arche.Lessons.CentralLimit.Moments.moments
+  scope: 'Both parts, for the law N(0,1) and random variables X_n that may live on different probability spaces,
+    with all absolute moments finite: E(Z^0)=1, E(Z)=0, the recursion, the odd moments 0 and E(Z^{2j})=(2j)!/(2^j
+    j!); then convergence of all moments k ≥ 1 gives convergence of the distribution functions. As in the prose:
+    the derivative of x^k times the density has the integral 0, the Taylor error |x|^m/m! of e^{ix}, the upper limit
+    (2/j!)(t²/2)^j for the characteristic functions, and the certified theorem of Lévy (c) and (b). The vanishing
+    of x^k times the density at infinity is used through the lemma that an integrable derivative of an integrable
+    function has the integral 0.'

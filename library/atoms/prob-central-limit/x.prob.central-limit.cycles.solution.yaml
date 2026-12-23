@@ -41,10 +41,10 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds.
-  title: The recursion ;
+  title: The recursion
 - id: s2
   output: We have $0\le E(K_n)-\ln n\le1$, and the variance $v_n$ of $K_n$ satisfies $|v_n-\ln n|\le2$.
-  title: Mean and variance ;
+  title: Mean and variance
 - id: s3
   output: The variable $\frac{K_n-E(K_n)}{\sqrt{v_n}}$ converges in distribution to a normal variable with mean
     $0$ and variance $1$.
@@ -58,3 +58,14 @@ steps:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/CentralLimit/Cycles.lean
+  declaration: Arche.Lessons.CentralLimit.Cycles.solution
+  scope: 'C_n is the number of classes of the relation "on one cycle" for a uniformly random element of Perm (Fin
+    n), so fixed points count (cycles_eq shows that this is the size of the cycle type plus the number of fixed
+    points). (a) C_n and J_1+…+J_n have the same law for every n and all independent J_k with values 0 and 1 on
+    any probability space; (b) (C_n - ln n)/√(ln n) converges in distribution to the standard Gaussian law. As in
+    the prose: the recursion by inserting a new number, mean and variance ln n up to bounded errors, the certified
+    theorem of Lindeberg for the centred summands, and F_n(x_n) → Φ(x) for the other normalisation. The new number
+    is 0 instead of n and is inserted directly before a number instead of after it; the recursion is stated for
+    sets of values and starts at n = 0.'

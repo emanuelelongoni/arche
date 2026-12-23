@@ -50,7 +50,7 @@ steps:
 - id: s1
   output: For each set $A$ of integers $\ge0$ there is a function $g_A$ on $\{1,2,\ldots\}$ with $\lambda g_A(j+1)-jg_A(j)=1_A(j)-\pi(A)\quad(j\ge0),\qquad\lambda
     \pi(j)\,g_A(j+1)=\sum_{i=0}^j\pi(i)\bigl(1_A(i)-\pi(A)\bigr)$.
-  title: The equation ;
+  title: The equation
 - id: s2
   output: For a set $\{k\}$ with one element, $g_k=g_{\{k\}}$ satisfies $g_k(j+1)\le g_k(j)$ for all $j\ge1$ with
     $j\ne k$.
@@ -64,7 +64,7 @@ steps:
   - s2
 - id: s4
   output: With $W_i=W-X_i$, every function $g$ on $\{1,2,\ldots\}$ satisfies $E(\lambda g(W+1)-Wg(W))=\sum_ip_i^2E\bigl(g(W_i+2)-g(W_i+1)\bigr)$.
-  title: Leave one out ;
+  title: Leave one out
 - id: s5
   output: The theorem holds.
   title: The bound
@@ -76,7 +76,19 @@ hypotheses:
 - hypothesis: the variables are independent
   used_in:
   - s4
+- hypothesis: the variables have only the values zero and one
+  used_in:
+  - s4
 - hypothesis: the parameter is positive
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/CentralLimit/PoissonStein.lean
+  declaration: Arche.Lessons.CentralLimit.PoissonStein.poisson
+  scope: 'For a finite family of independent variables with values in {0,1} and λ > 0: both inequalities, for every
+    set A of natural numbers, with Mathlib''s Poisson measure; also the two remarks of the statement (the bound
+    is at most p if all p_i = p, and for λ = 0 the sum is 0 almost surely and the Poisson law is the point mass
+    at 0). As in the prose: g_A by the formula with partial sums, the solution for one point with F(j)/π(j) and
+    (1-F(j))/π(j) as sums of monotone members, the one positive difference, g_A as a sum over the points of A, the
+    complement for the bound from below, and one summand left out by independence.'

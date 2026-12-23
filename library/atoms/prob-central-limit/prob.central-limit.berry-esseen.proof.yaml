@@ -49,14 +49,14 @@ parts:
 steps:
 - id: s1
   output: For every $\varepsilon>0$ we have $\delta_n\le\frac\varepsilon2+\sup_z|E(h_z(S_n))-E(h_z(Z))|$.
-  title: From steps to slopes ;
+  title: From steps to slopes
 - id: s2
   output: If $n\ge2$ and $P(u\le V\le u+\varepsilon)\le q$ for all $u$, then $|E(h_z(S_n))-E(h_z(Z))|\le\frac{2\beta}{\sqrt
     n}\bigl(4+\frac q\varepsilon\bigr)$ for all $z$.
-  title: One summand left out ;
+  title: One summand left out
 - id: s3
   output: For $n\ge2$ we have $P(u\le V\le u+\varepsilon)\le2\delta_{n-1}+\varepsilon$ for all $u$ and all $\varepsilon>0$.
-  title: A short interval ;
+  title: A short interval
 - id: s4
   output: For $n\ge2$ we have $\delta_n\le\frac{14\beta}{\sqrt n}+\frac12\delta_{n-1}$.
   title: The recursion
@@ -71,12 +71,26 @@ steps:
   - s4
 - id: s6
   output: For fair signs and even $n$ the error is at least $\frac1{4\sqrt n}$ for some $x$.
-  title: The order is right ;
+  title: The order is right
 hypotheses:
 - hypothesis: the summands are independent with the same distribution
   used_in:
   - s2
   - s3
+- hypothesis: the mean is m and the variance is positive and finite
+  used_in:
+  - s2
+  - s3
 - hypothesis: the third absolute moment is finite
   used_in:
+  - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/CentralLimit/BerryEsseen.lean
+  declaration: Arche.Lessons.CentralLimit.BerryEsseen.berryEsseen
+  scope: 'The bound 48β/√n for every mean m and s > 0, every n ≥ 1 and every real x, with β = E|X-m|³/s³ finite;
+    and for fair signs and even n > 0 the jump at 0 of height C(n,n/2)/2^n, its lower bound 1/(2√n), and a point
+    x where the error is at least 1/(4√n). All six steps of the prose: from steps to slopes, one summand left out
+    in Stein''s equation, the short interval, the recursion 14β/√n + d/2, induction, and the jump. The summand left
+    out is the last one instead of X_1, the recursion is run with any bound d for the error of n-1 summands instead
+    of the supremum, and β ≥ 1 comes from 3x² ≤ 1 + 2|x|³ instead of the inequality between moments.'

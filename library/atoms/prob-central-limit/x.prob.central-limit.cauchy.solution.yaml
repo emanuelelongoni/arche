@@ -41,7 +41,14 @@ parts:
 steps:
 - id: s1
   output: The average $\frac{X_1+\cdots+X_n}n$ has the distribution of $X_1$.
-  title: The law of the average ;
+  title: The law of the average
 - id: s2
   output: We have $E(|X_1|)=\infty$.
-  title: No mean ;
+  title: No mean
+lean:
+  path: lean/Arche/Lessons/CentralLimit/Cauchy.lean
+  declaration: Arche.Lessons.CentralLimit.Cauchy.cauchy
+  scope: 'Both parts for any independent variables with the characteristic function e^{-|t|} on any probability
+    space: the average of the first n has the law of the first variable for every n ≥ 1, and the integral of |X_1|
+    is ∞. As in the prose: part (c) of the certified theorem on stable laws with α = γ = 1, then dominated convergence
+    for (e^{itX}-1)/t along t = 1/(n+1) and t = -1/(n+1), which gives the two values -1 and 1 for one limit.'

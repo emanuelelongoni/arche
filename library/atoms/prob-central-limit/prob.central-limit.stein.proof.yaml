@@ -44,7 +44,7 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds with $f(x)=e^{x^2/2}\int_{-\infty}^xk(t)e^{-t^2/2}dt=-e^{x^2/2}\int_x^\infty k(t)e^{-t^2/2}dt$.
-  title: The solution ;
+  title: The solution
 - id: s2
   output: Part (b) holds.
   title: The bounds
@@ -69,3 +69,13 @@ hypotheses:
 - hypothesis: h satisfies a Lipschitz condition in (c)
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/CentralLimit/Stein.lean
+  declaration: Arche.Lessons.CentralLimit.Stein.stein
+  scope: 'All four parts, for h continuous and any c with |h - E h(Z)| ≤ c (h is then bounded, so this is not assumed
+    twice); in (d) W is any real random variable on any probability space, "normal" means that its law is the standard
+    Gaussian law, and the test functions are all C¹ functions f with f, f'' and x f(x) bounded. As in the prose:
+    the solution as an integral from the left or from the right, the product rule, uniqueness from the bounded multiple
+    of exp(x²/2), the bounds by the substitution t = x + s for x ≥ 0 and by reflection for x ≤ 0, the three terms
+    of (c) with the mean value theorem, and for (d) the integral of a derivative and the theorem on convergence
+    of distributions for the constant sequence.'

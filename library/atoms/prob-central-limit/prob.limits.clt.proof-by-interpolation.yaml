@@ -54,14 +54,14 @@ steps:
 - id: s1
   output: The function $\varphi$ is continuous on $[0,1]$, and for $0<\tau<1$ $\varphi'(\tau)=\frac12E\Bigl(g'(U_\tau)\frac
     S{\sqrt\tau}\Bigr)-\frac12E\Bigl(g'(U_\tau)\frac Z{\sqrt{1-\tau}}\Bigr)$.
-  title: The speed ;
+  title: The speed
 - id: s2
   output: For $0<\tau<1$ we have $E\Bigl(g'(U_\tau)\frac Z{\sqrt{1-\tau}}\Bigr)=E(g''(U_\tau))$.
-  title: The part of the normal variable ;
+  title: The part of the normal variable
 - id: s3
   output: With $Y=\sqrt{\frac\tau n}\,X_1$ and $V=U_\tau-Y$ we have for $0<\tau<1$ that $E\Bigl(g'(U_\tau)\frac
     S{\sqrt\tau}\Bigr)=E\Bigl(X_1^2\int_0^1g''(V+\theta Y)\,d\theta\Bigr)$.
-  title: The part of the sum ;
+  title: The part of the sum
 - id: s4
   output: For $0<\tau<1$ we have $|\varphi'(\tau)|\le r_n$ with $r_n=\frac c2E\Bigl((1+X_1^2)\min\Bigl(2,\frac{|X_1|}{\sqrt
     n}\Bigr)\Bigr)$.
@@ -85,3 +85,14 @@ hypotheses:
   - s1
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/CentralLimit/CltInterpolation.lean
+  declaration: Arche.Lessons.CentralLimit.CltInterpolation.clt
+  scope: 'The central limit theorem in the same form as the other certified proofs: independent real variables with
+    one law, mean m and variance s² with s > 0; convergence of the distribution functions to that of N(0,1), and
+    P(a < S_n ≤ b) tends to the integral of the density for all a < b. As in the prose: Z lives on a second factor
+    of a product space, φ(τ) is continuous on [0,1] and differentiable for 0 < τ < 1 under the mean, integration
+    by parts for each fixed value of S, the formula with X_1² and the integral of g'''' between V and V+Y, the bound
+    r_n with the constant c/2 and min(2,|X_1|/√n), the mean value theorem, and r_n → 0 by dominated convergence.
+    Steps 3 and 4 are done for each fixed value of Z and then integrated over it. The reduction to m = 0, s = 1
+    and the symmetry of the summands are in Standardise.lean.'

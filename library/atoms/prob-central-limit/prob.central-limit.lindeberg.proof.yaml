@@ -36,6 +36,10 @@ requires:
 - atom: prob.limits.weak
   capability: apply
   reason: Test the convergence with smooth functions only.
+relations:
+- relation: illuminates
+  target: prob.limits.clt
+  reason: The remark derives that theorem as a special case.
 parts:
 - id: idea
   title: The idea
@@ -46,11 +50,11 @@ parts:
 steps:
 - id: s1
   output: For every $\varepsilon>0$ we have $\max_i\sigma_i^2\le\varepsilon^2+L_n(\varepsilon)$.
-  title: No summand dominates ;
+  title: No summand dominates
 - id: s2
   output: If $U$ is independent of the pair $(X_i,Z_i)$, then for every $\varepsilon>0$ $|E\,g(U+X_i)-E\,g(U+Z_i)|\le
     c\Bigl(\varepsilon\sigma_i^2+E\bigl(X_i^21_{|X_i|>\varepsilon}\bigr)+\sigma_i^3E(|\zeta_1|^3)\Bigr)$.
-  title: One exchange ;
+  title: One exchange
 - id: s3
   output: The theorem holds.
   title: All exchanges
@@ -70,5 +74,13 @@ hypotheses:
   - s3
 - hypothesis: Lindeberg's condition
   used_in:
-  - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/CentralLimit/Lindeberg.lean
+  declaration: Arche.Lessons.CentralLimit.Lindeberg.lindeberg
+  scope: 'The theorem for rows of any length, each row on its own probability space, with variances adding up to
+    1 and Lindeberg''s condition for every ε > 0; the conclusion is convergence of the distribution functions to
+    the one of the standard Gaussian law. As in the prose: max σ_i² ≤ ε² + L_n(ε), one exchange by Taylor''s formula
+    with min(h²,|h|³), the exchanges added up along the row, and smooth tests. The larger probability space is a
+    new one that carries independent pairs (copy of X_i, standard normal ζ_i), and the bound is carried back because
+    the sums have the same law. The remark that the central limit theorem is a special case is not formalised.'

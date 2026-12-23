@@ -46,7 +46,7 @@ parts:
 steps:
 - id: s1
   output: If $X$ is stable, then $\varphi(t)>0$ for all $t$, and $\psi=-\ln\varphi$ satisfies $\psi(t)>0$ for $t\ne0$.
-  title: The logarithm exists ;
+  title: The logarithm exists
 - id: s2
   output: If $X$ is stable, there is for each rational $q>0$ exactly one $d(q)>0$ with $q\psi(t)=\psi(d(q)t)$ for
     all $t$.
@@ -65,18 +65,34 @@ steps:
   - s3
 - id: s5
   output: Part (b) holds.
-  title: The laws exist ;
+  title: The laws exist
 - id: s6
   output: Part (c) holds.
   title: Sums
   after:
   - s5
 hypotheses:
+- hypothesis: X is stable in part (a)
+  used_in:
+  - s1
+  - s2
 - hypothesis: X is symmetric
   used_in:
   - s1
+  - s3
 - hypothesis: X is not almost surely zero
   used_in:
   - s1
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/CentralLimit/Stable.lean
+  declaration: Arche.Lessons.CentralLimit.Stable.stable
+  scope: 'All three parts for random variables on arbitrary probability spaces. (a) X is symmetric and not almost
+    surely 0, X'' is an independent copy, and for all a, b > 0 there is c > 0 with aX+bX'' and cX equal in law;
+    then the characteristic function is e^{-γ|t|^α} with 0 < α ≤ 2, γ > 0, and c^α = a^α+b^α for every such c. (b)
+    A law with this characteristic function exists for all 0 < α ≤ 2, γ > 0, and every variable with it is symmetric,
+    not almost surely 0 and stable. (c) As stated, for n ≥ 1. The steps are those of the prose: c > 1 and positivity,
+    the lattice argument, d(q) with existence, uniqueness and product rule, the powers 2^j ≤ q^n < 2^{j+1}, and
+    the means of min(X²,B), here only for B = 1. The laws in (b) are limits of the compound Poisson laws of the
+    prose, for δ = 1/(n+1), in StableLaws.lean and PowerTail.lean, by the certified theorem of Lévy (c).'

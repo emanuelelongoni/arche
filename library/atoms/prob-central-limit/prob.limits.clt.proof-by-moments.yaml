@@ -52,7 +52,7 @@ steps:
 - id: s1
   output: There are numbers $\varepsilon_n>0$ with $\varepsilon_n\to0$ and $\varepsilon_n^{-2}a(\varepsilon_n,n)\to0$
     for $n\to\infty$.
-  title: Where to cut ;
+  title: Where to cut
 - id: s2
   output: For every $\delta>0$ we have $P(|S_n-T_n|>\delta)\to0$.
   title: Nothing is lost
@@ -85,3 +85,13 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/CentralLimit/CltMoments.lean
+  declaration: Arche.Lessons.CentralLimit.CltMoments.clt
+  scope: 'The central limit theorem in the form of the other certified proofs: independent real variables with one
+    law, mean m and variance s² with s > 0, nothing on higher moments; the distribution functions converge to that
+    of N(0,1) and P(a < S_n ≤ b) tends to the integral of the density for all a < b. As in the prose: the levels
+    ε_n by the diagonal choice of N_j with a(1/j,n) ≤ 1/j³, the cut and centred summands, P(|S_n-T_n| > δ) → 0,
+    the four bounds for the ξ, the induction on k for the moments of T_n and T_n'' together with the binomial formula
+    and the symmetry of the summands, then the certified theorem on moments and smooth tests. The reduction to m
+    = 0, s = 1 and the symmetry are in Standardise.lean; ε_n is numbered 1/(J+1) from J = 0.'

@@ -54,10 +54,10 @@ steps:
 - id: s1
   output: There is a function $f$ with a continuous derivative, $|f|\le2c$, $|f'|\le2c$ and $E(g(S))-E(g(Z))=E\bigl(f'(S)-Sf(S)\bigr),\qquad|f'(x+y)-f'(x)|\le|y|(2c+2c|x|+L)\
     \text{ for all }x,y$.
-  title: What has to be small ;
+  title: What has to be small
 - id: s2
   output: With $Y=\frac{X_1}{\sqrt n}$ and $V=S-Y$ we have $E(Sf(S))=E\Bigl(X_1^2\int_0^1f'(V+\theta Y)\,d\theta\Bigr)$.
-  title: Leave one out ;
+  title: Leave one out
 - id: s3
   output: We have $|E(f'(S)-Sf(S))|\le E\Bigl((1+X_1^2)\min\Bigl(4c,\frac{(4c+L)|X_1|}{\sqrt n}\Bigr)\Bigr)$.
   title: The error
@@ -79,3 +79,13 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/CentralLimit/CltStein.lean
+  declaration: Arche.Lessons.CentralLimit.CltStein.clt
+  scope: 'The central limit theorem in the form of the other certified proofs: convergence of the distribution functions
+    of S_n to the one of the standard Gaussian law, and of P(a < S_n ≤ b) to the integral of the density. As in
+    the prose: standardise, take the solution f of Stein''s equation, leave one summand out to get E(S f(S)) = E(X²
+    ∫₀¹ f''(V+θY)dθ), take the mean over V first and use E|V| ≤ 1, let the error tend to 0 by dominated convergence,
+    and test with smooth functions only. The summand left out is the last one instead of X_1; the identity and the
+    general form of the third step are Std.identity and Std.error in Shared.lean, and the reduction to mean 0, variance
+    1 and smooth tests is Standardise.reduce.'

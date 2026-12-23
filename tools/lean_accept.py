@@ -49,7 +49,7 @@ def lean(*args: str) -> subprocess.CompletedProcess:
     return subprocess.run(args, cwd=LEAN, capture_output=True, text=True)
 
 
-def problems(certificates: list[list[str]]) -> list[str]:
+def problems(certificates: list[list[str]], named: frozenset[str] = frozenset()) -> list[str]:
     bad = [f"{a} occurs {n} times" for a, n in Counter(r[0] for r in certificates).items() if n > 1]
     for atom, *_ in certificates:
         if not list((ROOT / "library/atoms").glob(f"*/{atom}.yaml")):
@@ -78,7 +78,7 @@ def problems(certificates: list[list[str]]) -> list[str]:
     answers = len(re.findall(r"depends on axioms|does not depend on any axioms", out))
     if r.returncode or answers != len(certificates):
         return [f"{answers} of {len(certificates)} declarations found", out[-2000:]]
-    return [f"axiom {a}" for a in sorted(used - ALLOWED)]
+    return [f"axiom {a}" for a in sorted(used - ALLOWED - named)]
 
 
 def attach(paths: list[Path], certificates: list[list[str]], ticket: str) -> None:
@@ -99,11 +99,13 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("lists", type=Path, nargs="+")
     ap.add_argument("--attach", metavar="TICKET")
+    ap.add_argument("--axiom", action="append", default=[], metavar="NAME",
+                    help="a foundational axiom that the atom itself names; see docs/agents/lean-libraries.md")
     args = ap.parse_args()
     certificates = rows(args.lists)
     if not certificates:
         raise SystemExit("the lists are empty")
-    bad = problems(certificates)
+    bad = problems(certificates, frozenset(args.axiom))
     if bad:
         print("REJECTED", *bad, sep="\n")
         return 1

@@ -30,7 +30,7 @@ The heading gives the number, the title, the cluster (the folder under `library/
 6. **Add what teaches.** One example with numbers where the statement is abstract, and one problem with its solution where a reader can try the idea. Do not pad.
 7. **The validators pass, and GPT-6.3 Astra reviews** the family on the pull request in a session that the writer did not brief.
 
-A family may be split over several pull requests. Items that cannot be certified with the pinned Mathlib are left on the ticket, with a line saying what is missing. They are not certified by a weaker statement.
+A family may be split over several pull requests. Items that cannot be certified with the pinned Mathlib, TauCeti and Hex are left on the ticket, with a line saying what is missing. They are not certified by a weaker statement.
 
 ## How to write one
 

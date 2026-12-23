@@ -84,16 +84,17 @@ A proof that cannot be finished stays without certificate. Do not attach a part 
 
 ## 6. The brief for a Lean subagent
 
-> You certify proofs in Lean 4 with the pinned Mathlib. Another writer wrote the atoms named at the end. Work in the current checkout. Read `library/CONTRACT.md` for the form of an atom.
+> You certify proofs in Lean 4 with the pinned Mathlib, TauCeti and Hex. Another writer wrote the atoms named at the end. Work in the current checkout. Read `library/CONTRACT.md` for the form of an atom.
 >
 > **Read the mathematics first.** Open every atom named. Check hypotheses, conclusions, edge cases and each step. Do not edit the atoms; report defects.
 >
 > **Then certify every proof, witness, solution and example named.**
-> - One file for each connected group, about 100 to 300 lines, in the folder named at the end. `import Mathlib`, or narrower imports if they are enough. The namespace is the path of the file: `Arche.Lessons.<Folder>.<File>`. A doc comment on each main theorem names the atom ID it certifies.
+> - One file for each connected group, about 100 to 300 lines, in the folder named at the end. Prefer narrow imports, such as `Mathlib.GroupTheory.Sylow` with `Mathlib.Tactic`, to `import Mathlib`: they halve the memory. The namespace is the path of the file: `Arche.Lessons.<Folder>.<File>`. A doc comment on each main theorem names the atom ID it certifies.
 > - The same route. The Lean proof follows the steps of the prose: one lemma or `have` for each step, in the same order, with the same construction. Do not close the goal with Mathlib's own version of the theorem or with a stronger theorem that contains it. Mathlib may be used for what the prose cites or takes as known. Two atoms that prove one statement need two different Lean proofs.
 > - The same statement. The hypotheses and the conclusion of the prose, every part, no extra assumption. Never put an unproved input of the proof into the hypotheses. If a part is not formalised, say which.
 > - No `sorry`, `admit`, new `axiom`, `native_decide`, and no `maxHeartbeats` above 800000.
 > - Compile with `cd lean && lake env lean Arche/Lessons/<path>.lean`, one Lean process at a time. Do not run `lake update` or a full `lake build`. Search Mathlib with `grep -rn` in `lean/.lake/packages/mathlib/Mathlib`.
+> - If Mathlib lacks a definition or a lemma, look in TauCeti and Hex. `docs/agents/lean-libraries.md` says what they hold, what they may be used for, and how to compile a single module with `python3 tools/lean_library.py <module>`. A file that imports Hex is compiled with `lake lean <file>`, not `lake env lean <file>`. If the lemma is already proved in another file under `lean/Arche/Lessons`, import that file, unless it is the statement to be certified. They are used like Mathlib: for what the prose cites or takes as known, never for the statement itself.
 > - Run `#print axioms` on each main theorem once, and remove the command afterwards.
 >
 > **Write the list** at the path named at the end, one line for each certified atom:

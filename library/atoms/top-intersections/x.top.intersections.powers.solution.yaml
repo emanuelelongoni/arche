@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The field $z^k$ has the index $k$ at $0$, and $\bar z^k$ has the index $-k$. On the circle $re^{it}$ the values are $r^ke^{ikt}$ and $r^ke^{-ikt}$.
 
-  *Step 2.* Part (b) holds. The field $\bar z^2$ has in $R$ the only zero $0$, and its index is $-2$. By [[top.intersections.rotation-sum]] the rotation along the border of $R$ is $-2$. This is also the rotation of $v$ along the border. So $v$ has a zero. In the second case the zeros of $v$ are isolated, because the derivative is invertible, so they are finitely many. By (b) of [[top.intersections.index]] each has the index $1$ or $-1$, and by [[top.intersections.rotation-sum]] the sum is $-2$. So there are at least two. $\blacksquare$
+  *Step 2.* Part (b) holds. The field $\bar z^2$ has in $R$ the only zero $0$, and its index is $-2$. By [[top.intersections.rotation-sum]] the rotation along the border of $R$ is $-2$. This is also the rotation of $v$ along the border. So $v$ has a zero. In the second case the zeros of $v$ are isolated, because the derivative is invertible. They form a closed subset of the compact set $R$, so they are finitely many. By (b) of [[top.intersections.index]] each has the index $1$ or $-1$, and by [[top.intersections.rotation-sum]] the sum is $-2$. So there are at least two. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -40,3 +40,9 @@ steps:
   title: At least two zeros
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/VectorFields/Powers.lean
+  declaration: Arche.Lessons.VectorFields.Powers.powers
+  scope: Part (a) for all k ≥ 1 and part (b) for every continuous field on the square, both claims. As in the prose
+    the rotation -2 comes from the formula for the border of a rectangle, and in the second case each zero contributes
+    1 or -1; that the zeros are finitely many is proved from the compactness of the square.

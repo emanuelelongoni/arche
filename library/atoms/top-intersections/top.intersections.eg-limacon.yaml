@@ -22,7 +22,7 @@ body: |-
 
   *The formula*
 
-  At $t=0$ we have $\gamma(0)=3$ and $\gamma'(0)=3i$. The whole curve lies in $|z|\le3$, so on the left of the vertical tangent at $3$. By [[top.intersections.self-intersection]] the rotation index is $1+1=2$, as computed. A circle has the rotation index $1$. So by [[top.intersections.whitney-graustein]] the curve cannot be deformed into a circle without corners or stops.
+  At $t=0$ we have $\gamma(0)=3$ and $\gamma'(0)=3i$. The whole curve lies in $|z|\le3$, so on the left of the vertical tangent at $3$. By [[top.intersections.self-intersection]] the rotation index is $1+1=2$, as computed. A circle that is run through once has the rotation index $1$ or $-1$. So by [[top.intersections.whitney-graustein]] the curve cannot be deformed into such a circle without corners or stops.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -44,3 +44,11 @@ parts:
   title: The double point
 - id: the-formula
   title: The formula
+lean:
+  path: lean/Arche/Lessons/VectorFields/Limacon.lean
+  declaration: Arche.Lessons.VectorFields.Limacon.limacon_example
+  scope: 'All computations of the example: the derivative and its length, the rotation index 2 from the two factors,
+    the only double point with its two tangents and the determinant 3√3/2, the position in the disc of radius 3
+    and on the left of the tangent at 3, and the formula 2 = 1 + 1 as a case of the theorem on double points. The
+    last claim is stated for the curve with the period 1 and every circle, run through once in either direction:
+    there is no regular homotopy.'

@@ -50,3 +50,11 @@ steps:
 - id: s3
   output: For $p=\cos\varphi+j\sin\varphi$ with $0<\varphi<\frac\pi2$ and $p'=j$ the linking number is $1$.
   title: One pair
+lean:
+  path: lean/Arche/Lessons/VectorFields/HopfFibres.lean
+  declaration: Arche.Lessons.VectorFields.HopfFibres.hopfInvariant
+  scope: 'For all unit quaternions p, p'', q with h(p) ≠ h(p'') and h(q) different from both: the fibres avoid q,
+    the projected curves are smooth, closed and disjoint, and their linking number is 1. As in the prose: reduction
+    to q = 1, the parameter w of a fibre, a path of affine maps between pairs in ℂ, and the two circles w = cot
+    φ > 0 and w'' = 0 with their one crossing with the first curve above. The fibres of the Hopf map are taken from
+    the certificate of geo.quaternions.hopf. The remark on the Hopf invariant is not formalised.'

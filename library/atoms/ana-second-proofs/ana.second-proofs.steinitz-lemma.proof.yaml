@@ -1,0 +1,59 @@
+id: ana.second-proofs.steinitz-lemma.proof
+kind: proof
+cluster: ana-second-proofs
+status: draft
+title: Move along a linear relation
+gist: Among the solutions of a few linear equations in a cube there is one with few fractional coordinates.
+body: |-
+  *The idea*
+
+  (Grinberg and Sevastyanov) Replace whole numbers by numbers between $0$ and $1$, for which linear algebra is available. Then come back: a system of $m$ linear equations has a solution in which all but $m$ coordinates are $0$ or $1$.
+
+  *The argument*
+
+  Call a number *fractional* if it lies strictly between $0$ and $1$.
+
+  *Step 1.* Let $u_1,\ldots,u_n\in\mathbb R^m$ and $t\in[0,1]^n$. There is $t'\in[0,1]^n$ with $\sum t'_iu_i=\sum t_iu_i$ that has at most $m$ fractional coordinates. Among all $t'\in[0,1]^n$ with this sum take one with the smallest number of fractional coordinates, and let $F$ be the set of their indices. Suppose that $F$ has more than $m$ elements. Then the vectors $u_i$ with $i\in F$ are not independent: there are numbers $r_i$, not all $0$, with $\sum_{i\in F}r_iu_i=0$. Change $t'_i$ to $t'_i+sr_i$ for $i\in F$, and let $s$ grow from $0$ until for the first time one of these coordinates is $0$ or $1$. The sum has not changed, all coordinates are in $[0,1]$, and there are fewer fractional ones, a contradiction.
+
+  *Step 2.* Part (a) holds. Apply the first step with $m=d$, $u_i=v_i$ and $t=\lambda$. Let $\mu_i=t'_i$ if this is $0$ or $1$, and $\mu_i=0$ if $t'_i$ is fractional. The two sums differ by at most $d$ terms $t'_iv_i$, each of a norm of at most $1$.
+
+  *Step 3.* Let $n\ge d$ and $\sum v_i=0$. There are sets $\{1,\ldots,n\}=A_n\supset A_{n-1}\supset\cdots\supset A_d$, where $A_k$ has $k$ elements, and for each $k$ numbers $\lambda_i\in[0,1]$ for $i\in A_k$ with
+  $$\sum_{i\in A_k}\lambda_i=k-d,\qquad\sum_{i\in A_k}\lambda_iv_i=0.$$
+  For $k=n$ take $\lambda_i=\frac{n-d}n$. Suppose that $A_k$ has been found and $k>d$. The numbers $\frac{k-1-d}{k-d}\lambda_i$ lie in $[0,1]$, have the sum $k-1-d$, and give the vector $0$. By the first step for the vectors $(v_i,1)\in\mathbb R^{d+1}$ there are numbers $\lambda'_i\in[0,1]$ for $i\in A_k$ with the same two sums, of which at most $d+1$ are fractional. If none of them were $0$, at least $k-(d+1)$ of them would be $1$. If exactly $k-(d+1)$ are $1$, the others are fractional and positive, and the sum is greater than $k-1-d$. If more of them are $1$, the sum is at least $k-d$. Both are false. So $\lambda'_i=0$ for some $i$. Remove this $i$ from $A_k$ to get $A_{k-1}$.
+
+  *Step 4.* Part (b) holds. If $n\le d$, every order has the property, since a sum of $k$ of the vectors has a norm of at most $k\le d$. Let $n>d$. Begin with the vectors that belong to $A_d$, in any order, and then take for $k=d+1,\ldots,n$ the vector whose index is in $A_k$ but not in $A_{k-1}$. For $k\le d$ the partial sum has a norm of at most $k\le d$. For $k\ge d$ the partial sum is
+  $$\sum_{i\in A_k}v_i=\sum_{i\in A_k}(1-\lambda_i)v_i,$$
+  with the numbers $\lambda_i$ that belong to $A_k$. Its norm is at most $\sum_{i\in A_k}(1-\lambda_i)=k-(k-d)=d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.second-proofs.steinitz-lemma
+requires:
+- atom: lin.coords.basis
+  capability: apply
+  reason: Use that more than $m$ vectors in $\mathbb R^m$ are not independent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $u_1,\ldots,u_n\in\mathbb R^m$ and $t\in[0,1]^n$.
+  title: Few fractional coordinates
+- id: s2
+  output: Part (a) holds.
+  title: Rounding
+  after:
+  - s1
+- id: s3
+  output: Let $n\ge d$ and $\sum v_i=0$.
+  title: A chain of sets
+  after:
+  - s1
+- id: s4
+  output: Part (b) holds.
+  title: The order
+  after:
+  - s3

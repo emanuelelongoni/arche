@@ -1,0 +1,67 @@
+id: ana.series.stirling.proof-by-trapezoids
+kind: proof
+cluster: ana-second-proofs
+status: draft
+title: The slivers under the logarithm
+gist: The logarithm of n! is a sum of trapezoids under the curve of ln, and the slivers they leave out have a finite
+  total area.
+body: |-
+  *The idea*
+
+  Draw the curve $y=\ln x$ and the chords between the points with whole abscissas. The area under the chords is $\ln n!$ up to half of the last term. The curve lies above the chords, and it lies below its tangents. So the area between the curve and the chords can be bounded without any series.
+
+  *The argument*
+
+  For $k\ge1$ let $\varepsilon_k=\int_k^{k+1}\ln x\,dx-\frac{\ln k+\ln(k+1)}2$.
+
+  *Step 1.* We have $0\le\varepsilon_k\le\frac1{8k(k+1)}$. The function $\ln$ is concave. So its curve lies above the chord over $[k,k+1]$, and the area under the chord is $\frac{\ln k+\ln(k+1)}2$. The curve lies below the tangent at $m=k+\frac12$, and the area under the tangent over $[k,k+1]$ is $\ln m$, as $m$ is the middle of the interval. So
+  $$\varepsilon_k\le\ln m-\frac{\ln k+\ln(k+1)}2=\frac12\ln\frac{(k+\frac12)^2}{k(k+1)}=\frac12\ln\Bigl(1+\frac1{4k(k+1)}\Bigr)\le\frac1{8k(k+1)}.$$
+
+  *Step 2.* The numbers $u_n=\frac{n!\,e^n}{n^n\sqrt n}$ converge to a number $c>0$, and $c\le u_n\le c\,e^{1/(8n)}$ for all $n\ge1$. The trapezoids over $[1,n]$ have the total area $\ln n!-\frac12\ln n$. As $\int_1^n\ln x\,dx=n\ln n-n+1$, this gives
+  $$\ln u_n=\ln n!+n-n\ln n-\tfrac12\ln n=1-\sum_{k=1}^{n-1}\varepsilon_k.$$
+  By the first step the sums $\sum_{k<n}\varepsilon_k$ increase, and they are at most $\frac18\sum_k\bigl(\frac1k-\frac1{k+1}\bigr)\le\frac18$. So they converge to a number $E$ by [[ana.line.monotone]], and $u_n\to c=e^{1-E}$. The missing part is $0\le\sum_{k\ge n}\varepsilon_k\le\frac18\sum_{k\ge n}\bigl(\frac1k-\frac1{k+1}\bigr)=\frac1{8n}$.
+
+  *Step 3.* We have $c=\sqrt{2\pi}$, which is the claim. The quotient $\frac{u_n^2}{u_{2n}}=\frac{4^n(n!)^2}{(2n)!}\sqrt{\frac2n}$ tends to $\frac{c^2}c=c$. By [[ana.series.wallis]]
+  $$\prod_{k=1}^n\frac{(2k)^2}{(2k-1)(2k+1)}=\Bigl(\frac{4^n(n!)^2}{(2n)!}\Bigr)^2\frac1{2n+1}=\frac{u_n^4}{u_{2n}^2}\cdot\frac n{2(2n+1)}$$
+  tends to $\frac\pi2$, and the right side tends to $\frac{c^2}4$. So $c^2=2\pi$. $\blacksquare$
+
+  *Remarks*
+
+  The second step gives an estimate for every $n$: $\sqrt{2\pi n}\,(\frac ne)^n\le n!\le\sqrt{2\pi n}\,(\frac ne)^ne^{1/(8n)}$. For $n=10$ the quotient of the two bounds is less than $1.013$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.series.stirling
+requires:
+- atom: ana.integral.mean-value
+  capability: read
+  reason: Compare an integral with bounds of the function.
+- atom: ana.line.monotone
+  capability: apply
+  reason: See that the total area of the slivers converges.
+- atom: ana.series.wallis
+  capability: apply
+  reason: Find the constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $0\le\varepsilon_k\le\frac1{8k(k+1)}$.
+  title: One sliver
+- id: s2
+  output: The numbers $u_n=\frac{n!\,e^n}{n^n\sqrt n}$ converge to a number $c>0$, and $c\le u_n\le c\,e^{1/(8n)}$
+    for all $n\ge1$.
+  title: All slivers together
+  after:
+  - s1
+- id: s3
+  output: We have $c=\sqrt{2\pi}$, which is the claim.
+  title: The constant
+  after:
+  - s2

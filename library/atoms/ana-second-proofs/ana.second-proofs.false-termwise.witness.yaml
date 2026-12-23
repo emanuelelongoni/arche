@@ -1,0 +1,48 @@
+id: ana.second-proofs.false-termwise.witness
+kind: witness
+cluster: ana-second-proofs
+status: draft
+title: A wave that becomes flat but keeps its slope
+gist: The functions x/(1+n²x²) tend uniformly to zero, and all of them have the slope one at zero.
+body: |-
+  *The series*
+
+  Let $g_0=0$ and $g_n(x)=\frac x{1+n^2x^2}$ for $n\ge1$, and let $f_n=g_n-g_{n-1}$. The sum of the first $n$ terms of the series is $g_n$. From $1+n^2x^2\ge2n|x|$ we get $|g_n(x)|\le\frac1{2n}$. So $\sum f_n$ converges uniformly to $f=0$, and $f'=0$.
+
+  *The derivatives*
+
+  We have $g_n'(x)=\frac{1-n^2x^2}{(1+n^2x^2)^2}$. The sum of the first $n$ derivatives is $g_n'(x)$. For $x\ne0$ it tends to $0$. For $x=0$ it is $1$ for all $n$. So $\sum f_n'(x)$ converges for every $x$, but $\sum f_n'(0)=1\ne0=f'(0)$.
+
+  *It can be worse*
+
+  With $h_n(x)=\frac{\sin nx}n$ in the place of $g_n$ the series still converges uniformly to $0$. The partial sums of the derivatives at $x=\pi$ are $\cos n\pi=(-1)^n$, so there the series of the derivatives does not converge.
+
+  *What is true*
+
+  Let all $f_n'$ be continuous, let $\sum f_n$ converge at every point, and let $\sum f_n'$ converge *uniformly* on every bounded interval, to a function $g$. Then $g$ is continuous, and by [[ana.integral.uniform-limit]] and [[ana.integral.fundamental-two]]
+  $$\sum_{n}\bigl(f_n(x)-f_n(0)\bigr)=\sum_n\int_0^xf_n'(t)\,dt=\int_0^xg(t)\,dt.$$
+  So the sum $f$ satisfies $f(x)=f(0)+\int_0^xg$, and $f'=g$ by [[ana.integral.fundamental-one]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.second-proofs.false-termwise
+requires:
+- atom: ana.integral.uniform-limit
+  capability: apply
+  reason: Exchange a uniform limit and an integral.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: Recover a function from its derivative.
+- atom: ana.integral.fundamental-one
+  capability: apply
+  reason: Differentiate an integral.
+parts:
+- id: the-series
+  title: The series
+- id: the-derivatives
+  title: The derivatives
+- id: it-can-be-worse
+  title: It can be worse
+- id: what-is-true
+  title: What is true

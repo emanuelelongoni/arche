@@ -1,0 +1,56 @@
+id: ana.second-proofs.rearrangement.proof
+kind: proof
+cluster: ana-second-proofs
+status: draft
+title: Add when below, subtract when above
+gist: The positive terms alone have an infinite sum and so do the negative ones, so one can steer the partial sums.
+body: |-
+  *The idea*
+
+  There is an unlimited supply of positive terms and an unlimited supply of negative terms. Add positive terms until the sum is too large, then negative ones until it is too small, and so on. The terms tend to $0$, so the errors do too.
+
+  *The argument*
+
+  Call the indices $n$ with $a_n\ge0$ *positive* and the others *negative*.
+
+  *Step 1.* The sum of the $a_n$ over the positive $n$ is infinite, and the sum of the $|a_n|$ over the negative $n$ is infinite. If both were finite, $\sum|a_n|$ would converge. If exactly one were finite, the partial sums of $\sum a_n$ would not be bounded. In particular there are infinitely many indices of both kinds.
+
+  *Step 2.* The following rule defines a bijection $\sigma$. Let $s_0=0$ and $s_n=a_{\sigma(1)}+\cdots+a_{\sigma(n)}$. If $s_{n-1}\le S$, let $\sigma(n)$ be the smallest positive index not yet used. If $s_{n-1}>S$, let $\sigma(n)$ be the smallest negative index not yet used. No index is used twice. Suppose that from some $n$ on only positive indices are used. Then $s_n\le S$ for all these $n$, but by the first step the sums grow without bound. In the same way it is impossible that from some $n$ on only negative indices are used. So both kinds are used infinitely often, each in its order, and every index occurs.
+
+  *Step 3.* We have $s_n\to S$. Let $\varepsilon>0$. As $a_n\to0$, there is $m$ such that $|a_{\sigma(n)}|\le\varepsilon$ for all $n\ge m$. By the second step there is $n_0\ge m$ with $s_{n_0-1}\le S<s_{n_0}$. Then $|s_{n_0}-S|\le|a_{\sigma(n_0)}|\le\varepsilon$. If $|s_{n-1}-S|\le\varepsilon$ with $n>n_0$, then $|s_n-S|\le\varepsilon$: the new term has a size of at most $\varepsilon$ and leads towards $S$ or from one side of $S$ to the other. So $|s_n-S|\le\varepsilon$ for all $n\ge n_0$. This proves (a).
+
+  *Step 4.* Part (b) holds. For $k=1,2,3,\ldots$ do the following in turn. Take positive indices in their order, at least one, until the partial sum is greater than $k$. Then take the next negative index. By the first step this is always possible, and every index is used once. Let $|a_n|\le M$ for all $n$. From the end of round $k$ on all partial sums are greater than $k-M$: at the end of a round $l\ge k$ the sum is greater than $l-M$, and inside a round it does not decrease until the last term. So the partial sums tend to $\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.second-proofs.rearrangement
+requires:
+- atom: ana.series.sum
+  capability: apply
+  reason: Use that the terms of a convergent series tend to $0$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sum of the $a_n$ over the positive $n$ is infinite, and the sum of the $|a_n|$ over the negative $n$
+    is infinite.
+  title: Two infinite supplies
+- id: s2
+  output: The following rule defines a bijection $\sigma$.
+  title: The rule for a finite sum
+  after:
+  - s1
+- id: s3
+  output: We have $s_n\to S$.
+  title: The partial sums converge
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The rule for an infinite sum
+  after:
+  - s1

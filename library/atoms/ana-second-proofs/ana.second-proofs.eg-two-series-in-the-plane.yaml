@@ -1,0 +1,41 @@
+id: ana.second-proofs.eg-two-series-in-the-plane
+kind: example
+cluster: ana-second-proofs
+status: draft
+title: A line of sums and a plane of sums
+gist: Two alternating series in the plane differ only in one exponent, but one can reach a line of sums and the
+  other every point.
+body: |-
+  *The first series*
+
+  Let $x_n=(-1)^{n+1}\bigl(\frac1n,\frac1{n^2}\bigr)$ for $n\ge1$. Both coordinates converge by [[ana.series.dirichlet-test]]. For $y=(p,q)$ we have $|x_n\cdot y|=\bigl|\frac pn+\frac q{n^2}\bigr|$. If $p=0$, the sum of these numbers is finite. If $p\ne0$, they are at least $\frac{|p|}{2n}$ for large $n$, and their sum is infinite. So $\Gamma=\{(0,q)\}$ and $\Gamma^\perp=\{(p,0)\}$. The sums of the rearrangements are the points of a horizontal line. The second coordinate of all these points is
+  $$1-\frac14+\frac19-\frac1{16}+\cdots=\sum_n\frac1{n^2}-2\sum_n\frac1{(2n)^2}=\frac{\pi^2}6-\frac12\cdot\frac{\pi^2}6=\frac{\pi^2}{12}.$$
+
+  *The second series*
+
+  Let $x_n=(-1)^{n+1}\bigl(\frac1n,\frac1{\sqrt n}\bigr)$. It converges for the same reason. Now $|x_n\cdot y|=\bigl|\frac pn+\frac q{\sqrt n}\bigr|$. If $q\ne0$, this is at least $\frac{|q|}{2\sqrt n}$ for large $n$. If $q=0$ and $p\ne0$, it is $\frac{|p|}n$. Both have an infinite sum. So $\Gamma=\{0\}$, and every point of the plane is the sum of a rearrangement.
+
+  *What it shows*
+
+  One order of the terms has to serve both coordinates. For the second series the two coordinates can be prescribed independently of each other, although in each term one coordinate determines the other.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.second-proofs.levy-steinitz
+  capability: apply
+  reason: Find the set of all sums from the space $\Gamma$.
+- atom: ana.series.dirichlet-test
+  capability: apply
+  reason: See that both series converge.
+- atom: ana.series.basel
+  capability: apply
+  reason: Compute the second coordinate of the sum.
+parts:
+- id: the-first-series
+  title: The first series
+- id: the-second-series
+  title: The second series
+- id: what-it-shows
+  title: What it shows

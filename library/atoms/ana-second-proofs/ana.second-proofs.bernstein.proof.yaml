@@ -1,0 +1,52 @@
+id: ana.second-proofs.bernstein.proof
+kind: proof
+cluster: ana-second-proofs
+status: draft
+title: The remainder grows faster than a power
+gist: The remainder at a point is a small fraction of the remainder at a point further to the right, which is at
+  most the value of the function.
+body: |-
+  *The idea*
+
+  All terms of the Taylor polynomial at $c$ are nonnegative to the right of $c$. So the remainder there lies between $0$ and $f$. Compare the remainders at two points $x<y$.
+
+  *The argument*
+
+  For $x\in(a,b)$ and $n\ge0$ let $R_n(x)=f(x)-\sum_{k=0}^n\frac{f^{(k)}(c)}{k!}(x-c)^k$. By [[ana.integral.taylor]] $R_n(x)=\int_c^x\frac{(x-t)^n}{n!}f^{(n+1)}(t)\,dt$. Each $f^{(n)}$ is increasing in the weak sense, since its derivative is nonnegative.
+
+  *Step 1.* For $c<x<b$ we have $R_n(x)\to0$. Let $x<y<b$. Substitute $t=c+u(x-c)$:
+  $$\frac{R_n(x)}{(x-c)^{n+1}}=\int_0^1\frac{(1-u)^n}{n!}f^{(n+1)}\bigl(c+u(x-c)\bigr)\,du.$$
+  As $f^{(n+1)}$ increases, the right side does not become smaller if $x$ is replaced by $y$. All terms of the Taylor polynomial at $y$ are nonnegative, so $R_n(y)\le f(y)$. Therefore
+  $$0\le R_n(x)\le\Bigl(\frac{x-c}{y-c}\Bigr)^{n+1}R_n(y)\le\Bigl(\frac{x-c}{y-c}\Bigr)^{n+1}f(y)\to0.$$
+
+  *Step 2.* For $c<y<b$ and $n\ge0$ we have $0\le\frac{f^{(n)}(c)}{n!}\le\frac{f(y)}{(y-c)^n}$. In $f(y)=\sum_{k=0}^n\frac{f^{(k)}(c)}{k!}(y-c)^k+R_n(y)$ no term is negative. So the term with $k=n$ is at most $f(y)$.
+
+  *Step 3.* For $a<x<c$ with $c-x<b-c$ we have $R_n(x)\to0$. For $x\le t\le c$ we have $0\le f^{(n+1)}(t)\le f^{(n+1)}(c)$. So
+  $$|R_n(x)|=\int_x^c\frac{(t-x)^n}{n!}f^{(n+1)}(t)\,dt\le\frac{f^{(n+1)}(c)}{(n+1)!}(c-x)^{n+1}.$$
+  Choose $y$ with $c+(c-x)<y<b$. By the second step this is at most $\bigl(\frac{c-x}{y-c}\bigr)^{n+1}f(y)$, which tends to $0$. For $x=c$ there is nothing to prove. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.second-proofs.bernstein
+requires:
+- atom: ana.integral.taylor
+  capability: apply
+  reason: Write the remainder as an integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $c<x<b$ we have $R_n(x)\to0$.
+  title: To the right of the centre
+- id: s2
+  output: For $c<y<b$ and $n\ge0$ we have $0\le\frac{f^{(n)}(c)}{n!}\le\frac{f(y)}{(y-c)^n}$.
+  title: The size of the coefficients
+- id: s3
+  output: For $a<x<c$ with $c-x<b-c$ we have $R_n(x)\to0$.
+  title: To the left of the centre
+  after:
+  - s2

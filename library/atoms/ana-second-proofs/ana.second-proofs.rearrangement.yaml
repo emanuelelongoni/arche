@@ -1,0 +1,26 @@
+id: ana.second-proofs.rearrangement
+kind: statement
+cluster: ana-second-proofs
+status: draft
+title: A series with every sum
+gist: If a real series converges only because its terms cancel, then its terms can be ordered to give any sum.
+body: |-
+  (Riemann) Let $a_1,a_2,\ldots$ be real numbers such that $\sum a_n$ converges and $\sum|a_n|$ diverges.
+
+  (a) For every real number $S$ there is a bijection $\sigma$ of $\{1,2,3,\ldots\}$ to itself with $\sum_na_{\sigma(n)}=S$.
+
+  (b) There is a bijection $\sigma$ such that the partial sums of $\sum_na_{\sigma(n)}$ tend to $\infty$.
+
+  If one applies (b) to the numbers $-a_n$, one gets partial sums that tend to $-\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.series.sum
+  capability: read
+  reason: Know convergence and absolute convergence.
+relations:
+- relation: contrasts-with
+  target: ana.series.rearrangement
+  reason: For an absolutely convergent series the order does not matter.

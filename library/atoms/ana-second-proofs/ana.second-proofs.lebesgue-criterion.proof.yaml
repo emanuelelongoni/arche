@@ -1,0 +1,57 @@
+id: ana.second-proofs.lebesgue-criterion.proof
+kind: proof
+cluster: ana-second-proofs
+status: draft
+title: Few bad pieces
+gist: The difference of an upper and a lower sum is small exactly when the pieces with a large jump have a small
+  total length.
+body: |-
+  *The idea*
+
+  In $U(f,P)-L(f,P)$ each piece contributes its length times the difference of the bounds of $f$. A piece with a large difference must be short. Pieces with a small difference may be long.
+
+  *The argument*
+
+  Let $D$ be the set of the points where $f$ is not continuous. Let $\omega(x)$ be the oscillation of $f$ at $x$ and $D_\varepsilon=\{x:\omega(x)\ge\varepsilon\}$. By part (a) of [[ana.second-proofs.oscillation]] $D$ is the union of the sets $D_{1/k}$ for $k=1,2,3,\ldots$
+
+  *Step 1.* The union of null sets $N_1,N_2,\ldots$ is a null set, and a subset of a null set is a null set. For $\eta>0$ cover $N_k$ by countably many open intervals with a total length of at most $\frac\eta{2^k}$. All these intervals together are countably many, cover the union, and have a total length of at most $\eta$. The second claim is clear.
+
+  *Step 2.* If $f$ is integrable, then $D$ is a null set. By the first step it is enough to show that $D_\varepsilon$ is a null set for each $\varepsilon>0$. Let $\eta>0$. There is a partition $P$ with $U(f,P)-L(f,P)<\frac{\varepsilon\eta}2$. Let $x\in D_\varepsilon$ be different from the points of $P$. Then $x$ lies inside a piece $[x_{i-1},x_i]$, a small interval around $x$ lies in this piece, and so $M_i-m_i\ge\omega(x)\ge\varepsilon$. Let $\ell$ be the total length of the pieces with $M_i-m_i\ge\varepsilon$. Then $\varepsilon\ell\le U(f,P)-L(f,P)$ and $\ell<\frac\eta2$. The open pieces of this kind cover $D_\varepsilon$ up to the finitely many points of $P$. Cover these by finitely many open intervals with a total length of at most $\frac\eta2$.
+
+  *Step 3.* If $D$ is a null set, then $f$ is integrable. Let $|f|\le M$ with $M>0$, and let $\varepsilon>0$. The set $D_\varepsilon\subseteq D$ is covered by open intervals $J_1,J_2,\ldots$ with a total length of at most $\varepsilon$. By part (b) of [[ana.second-proofs.oscillation]] the set $D_\varepsilon$ is closed. So the $J_n$ and the open set $\mathbb R\setminus D_\varepsilon$ cover $[a,b]$, and by [[ana.line.heine-borel]] finitely many of the $J_n$ cover $D_\varepsilon$. The ends of these finitely many intervals that lie in $(a,b)$, together with $a$ and $b$, form a partition $P_0$ of $[a,b]$. The interior of a piece of $P_0$ contains no end of a chosen $J_n$. So it lies inside one of the chosen $J_n$, or it meets none of them. Pieces inside the same $J_n$ do not overlap, so together they are at most as long as $J_n$. So the pieces of the first kind have a total length of at most $\varepsilon$.
+
+  Let $[c,d]$ be a piece of the second kind. Its interior contains no point of $D_\varepsilon$. An end $c$ or $d$ could lie in $D_\varepsilon$ only if some chosen $J_n$ contained it, and this open interval would then also meet the interior of the piece. So $\omega<\varepsilon$ on $[c,d]$, and by part (c) of [[ana.second-proofs.oscillation]] we can divide it further into pieces with $M_i-m_i\le\varepsilon$. For the partition $P$ that arises
+  $$U(f,P)-L(f,P)\le2M\cdot\varepsilon+\varepsilon(b-a).$$
+  As $\varepsilon$ was arbitrary, $f$ is integrable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.second-proofs.lebesgue-criterion
+requires:
+- atom: ana.second-proofs.oscillation
+  capability: apply
+  reason: Separate the points with a large jump from the others.
+- atom: ana.line.heine-borel
+  capability: apply
+  reason: Cover the closed set of bad points by finitely many intervals.
+- atom: ana.integral.riemann
+  capability: apply
+  reason: Test integrability by the difference of an upper and a lower sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The union of null sets $N_1,N_2,\ldots$ is a null set, and a subset of a null set is a null set.
+  title: A union of null sets
+- id: s2
+  output: If $f$ is integrable, then $D$ is a null set.
+  title: An integrable function has few bad points
+  after:
+  - s1
+- id: s3
+  output: If $D$ is a null set, then $f$ is integrable.
+  title: Few bad points make a function integrable

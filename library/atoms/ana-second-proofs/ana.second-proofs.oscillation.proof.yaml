@@ -1,0 +1,42 @@
+id: ana.second-proofs.oscillation.proof
+kind: proof
+cluster: ana-second-proofs
+status: draft
+title: Three short arguments with small intervals
+gist: Everything follows by looking at one small interval around a point, and once by covering a compact interval.
+body: |-
+  *The idea*
+
+  A small oscillation at a point is a statement about a whole neighbourhood of this point. So it also says something about the points nearby.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $f$ be continuous at $x$ and $\varepsilon>0$. There is $\delta>0$ with $|f(y)-f(x)|\le\frac\varepsilon2$ for $|y-x|<\delta$. So $\omega(x,\delta)\le\varepsilon$, and $\omega(x)\le\varepsilon$ for every $\varepsilon$. Conversely let $\omega(x)=0$ and $\varepsilon>0$. There is $\delta$ with $\omega(x,\delta)<\varepsilon$. With $z=x$ this gives $|f(y)-f(x)|<\varepsilon$ for $|y-x|<\delta$.
+
+  *Step 2.* Part (b) holds. Let $x\in[a,b]$ with $\omega(x)<\varepsilon$. There is $\delta$ with $\omega(x,\delta)<\varepsilon$. For $x'\in[a,b]$ with $|x'-x|<\frac\delta2$ all points at a distance less than $\frac\delta2$ from $x'$ have a distance less than $\delta$ from $x$. So $\omega(x')\le\omega\bigl(x',\frac\delta2\bigr)\le\omega(x,\delta)<\varepsilon$. So near $x$ there are no points of $D_\varepsilon$.
+
+  *Step 3.* Part (c) holds. For each $x\in[c,d]$ choose $\delta_x>0$ with $\omega(x,\delta_x)<\varepsilon$. By [[ana.line.heine-borel]] finitely many of the intervals $\bigl(x-\frac{\delta_x}2,x+\frac{\delta_x}2\bigr)$ cover $[c,d]$. Let $\delta$ be the smallest $\delta_x$ among them. Divide $[c,d]$ into intervals of a length less than $\frac\delta2$. The left end of such an interval has a distance less than $\frac{\delta_x}2$ from one of the chosen $x$. So the interval lies within $\delta_x$ of this $x$, and two values of $f$ on it differ by at most $\omega(x,\delta_x)<\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.second-proofs.oscillation
+requires:
+- atom: ana.line.heine-borel
+  capability: apply
+  reason: Cover the interval by finitely many small ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Oscillation zero
+- id: s2
+  output: Part (b) holds.
+  title: A closed set
+- id: s3
+  output: Part (c) holds.
+  title: A finite division

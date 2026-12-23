@@ -1,0 +1,23 @@
+id: ana.second-proofs.bernstein
+kind: statement
+cluster: ana-second-proofs
+status: draft
+title: Nonnegative derivatives force a power series
+gist: A smooth function none of whose derivatives is ever negative is the sum of its Taylor series.
+body: |-
+  (Bernstein) Let $a<b$ be real numbers and let $f:(a,b)\to\mathbb R$ have derivatives of all orders with $f^{(n)}(x)\ge0$ for all $n\ge0$ and all $x\in(a,b)$. Let $c\in(a,b)$. Then
+  $$f(x)=\sum_{n=0}^\infty\frac{f^{(n)}(c)}{n!}(x-c)^n\qquad\text{for all }x\in(a,b)\text{ with }|x-c|<b-c.$$
+
+  In particular $f$ is analytic on $(a,b)$. The theorem says nothing about the end $b$. The function $1-\sqrt{1-x}$ on $(0,1)$ satisfies the hypothesis, but its derivative is not bounded near $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Know the higher derivatives.
+relations:
+- relation: contrasts-with
+  target: ana.deriv.false-taylor
+  reason: Without a condition on the signs a smooth function need not be the sum of its Taylor series.

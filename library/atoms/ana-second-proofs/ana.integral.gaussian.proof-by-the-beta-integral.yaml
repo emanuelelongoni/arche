@@ -1,0 +1,50 @@
+id: ana.integral.gaussian.proof-by-the-beta-integral
+kind: proof
+cluster: ana-second-proofs
+status: draft
+title: A power that cancels
+gist: The Beta integral with both exponents one half has the value π, and it is the square of the wanted integral.
+body: |-
+  *The idea*
+
+  A product of two values of the Gamma function is a Beta integral. With both arguments $\frac12$ this integral belongs to a half circle.
+
+  *The argument*
+
+  *Step 1.* We have $\Gamma\bigl(\frac12\bigr)^2=\pi$. By [[ana.gamma.beta]] with $x=y=\frac12$ and by $\Gamma(1)=1$
+  $$\Gamma\bigl(\tfrac12\bigr)^2=\int_0^1\frac{dt}{\sqrt{t(1-t)}}.$$
+  Put $t=\sin^2\varphi$ with $0<\varphi<\frac\pi2$. Then $dt=2\sin\varphi\cos\varphi\,d\varphi$ and $\sqrt{t(1-t)}=\sin\varphi\cos\varphi$. So the integral is $\int_0^{\pi/2}2\,d\varphi=\pi$.
+
+  *Step 2.* The integral of $e^{-x^2}$ over $\mathbb R$ is $\Gamma\bigl(\frac12\bigr)=\sqrt\pi$. With $t=x^2$ we get $\Gamma\bigl(\frac12\bigr)=\int_0^\infty t^{-1/2}e^{-t}\,dt=2\int_0^\infty e^{-x^2}\,dx$, and $e^{-x^2}$ is even. The first step and $\Gamma\bigl(\frac12\bigr)>0$ give the value. $\blacksquare$
+
+  *Remarks*
+
+  The number $\pi$ enters as the length of a half circle with radius $1$: for $s=2t-1$ the integral is $\int_{-1}^1\frac{ds}{\sqrt{1-s^2}}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.integral.gaussian
+requires:
+- atom: ana.gamma.beta
+  capability: apply
+  reason: Write the square of $\Gamma(\frac12)$ as an integral over $[0,1]$.
+- atom: ana.gamma.integral
+  capability: apply
+  reason: Use $\Gamma(1)=1$ and the integral for $\Gamma(\frac12)$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\Gamma\bigl(\frac12\bigr)^2=\pi$.
+  title: The integral over the unit interval
+- id: s2
+  output: The integral of $e^{-x^2}$ over $\mathbb R$ is $\Gamma\bigl(\frac12\bigr)=\sqrt\pi$.
+  title: The bell curve
+  after:
+  - s1

@@ -1,0 +1,25 @@
+id: ana.second-proofs.steinitz-lemma
+kind: statement
+cluster: ana-second-proofs
+status: draft
+title: Short vectors in a good order
+gist: Finitely many vectors with sum zero can be added in an order in which no partial sum is long, however many
+  vectors there are.
+body: |-
+  Let $d\ge1$, let $\|\cdot\|$ be a norm on $\mathbb R^d$, and let $v_1,\ldots,v_n$ be vectors with $\|v_i\|\le1$.
+
+  (a) Let $0\le\lambda_i\le1$ for all $i$. There are numbers $\mu_i\in\{0,1\}$ with
+  $$\Bigl\|\sum_i\lambda_iv_i-\sum_i\mu_iv_i\Bigr\|\le d.$$
+
+  (b) (Steinitz) If $v_1+\cdots+v_n=0$, the vectors can be put in an order $w_1,\ldots,w_n$ with
+  $$\|w_1+\cdots+w_k\|\le d\qquad\text{for all }k\le n.$$
+
+  The bound $d$ depends neither on $n$ nor on the vectors.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.coords.basis
+  capability: read
+  reason: Know linear independence.

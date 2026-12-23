@@ -1,0 +1,27 @@
+id: ana.series.stirling.comparison
+kind: comparison
+cluster: ana-second-proofs
+status: draft
+title: Where the root of two pi comes from
+gist: Two proofs find the shape first and the constant from Wallis's product, and one finds both at once from the
+  normal distribution.
+body: |-
+  The proof [[ana.series.stirling.proof]] writes the change of the logarithm from $n$ to $n+1$ as a power series. It gives the sharp first correction $\frac1{12n}$.
+
+  The proof [[ana.series.stirling.proof-by-trapezoids]] uses only that the logarithm is concave. One sees an area and why it is finite. The price is the weaker bound $\frac1{8n}$. Both proofs show only that the quotient has some limit, and both take the constant from Wallis's product.
+
+  The proof [[ana.series.stirling.proof-by-poisson-variables]] finds the shape and the constant together. The factor $\sqrt n$ is the spread of a sum of $n$ variables, and $\sqrt{2\pi}$ belongs to the normal distribution. It needs the central limit theorem and gives no estimate for a single $n$.
+
+  Laplace's method in [[ana.gamma.stirling]] is close to the last proof. It also finds a bell curve, in the integral for the Gamma function, and it works for real numbers $x$ in the place of $n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- ana.series.stirling.proof
+- ana.series.stirling.proof-by-trapezoids
+- ana.series.stirling.proof-by-poisson-variables
+requires:
+- atom: ana.series.stirling
+  capability: read
+  reason: Know the formula whose proofs are compared.

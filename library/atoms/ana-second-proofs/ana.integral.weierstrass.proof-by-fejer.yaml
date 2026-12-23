@@ -1,0 +1,52 @@
+id: ana.integral.weierstrass.proof-by-fejer
+kind: proof
+cluster: ana-second-proofs
+status: draft
+title: Walk around a circle
+gist: Turn the function on an interval into an even periodic function, approximate it by cosines, and read the cosines
+  as polynomials.
+body: |-
+  *The idea*
+
+  When a point walks around a circle, its shadow on a diameter runs through an interval and back. So a function on the interval becomes an even periodic function.
+
+  *The argument*
+
+  *Step 1.* Let $f:[0,1]\to\mathbb R$ be continuous; then $g(t)=f\bigl(\frac{1+\cos2\pi t}2\bigr)$ is a continuous function on $\mathbb R$ with the period $1$ and with $g(-t)=g(t)$. The cosine has these properties, and $\frac{1+\cos2\pi t}2$ lies in $[0,1]$.
+
+  *Step 2.* For $\varepsilon>0$ there are a number $N$ and real numbers $c_0,\ldots,c_N$ with $\bigl|g(t)-\sum_{n=0}^Nc_n\cos2\pi nt\bigr|\le\varepsilon$ for all $t$. By [[ana.fourier.fejer]] there is a sum $\sigma(t)=\sum_{|n|\le N}b_ne^{2\pi int}$ with $|g-\sigma|\le\varepsilon$ everywhere. Let $\tau(t)$ be the real part of $\frac{\sigma(t)+\sigma(-t)}2$. As $g$ is real and even, $|g-\tau|\le\varepsilon$. And $\tau(t)=\sum_{|n|\le N}\operatorname{Re}(b_n)\cos2\pi nt$, because $\frac{e^{2\pi int}+e^{-2\pi int}}2=\cos2\pi nt$. Collect the terms with $n$ and $-n$.
+
+  *Step 3.* The polynomial $p(x)=\sum_{n=0}^Nc_nT_n(2x-1)$ satisfies $|f(x)-p(x)|\le\varepsilon$ for all $x\in[0,1]$. Here $T_n$ is the polynomial with $T_n(\cos\varphi)=\cos n\varphi$ from [[ana.approx.chebyshev]]. For $x\in[0,1]$ choose $t$ with $\cos2\pi t=2x-1$. Then $g(t)=f(x)$ and $p(x)=\sum c_n\cos2\pi nt$. Use the second step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.integral.weierstrass
+requires:
+- atom: ana.fourier.fejer
+  capability: apply
+  reason: Approximate a periodic function uniformly by its averaged Fourier sums.
+- atom: ana.approx.chebyshev
+  capability: apply
+  reason: Write $\cos n\varphi$ as a polynomial in $\cos\varphi$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f:[0,1]\to\mathbb R$ be continuous; then $g(t)=f\bigl(\frac{1+\cos2\pi t}2\bigr)$ is a continuous
+    function on $\mathbb R$ with the period $1$ and with $g(-t)=g(t)$.
+  title: A periodic function
+- id: s2
+  output: For $\varepsilon>0$ there are a number $N$ and real numbers $c_0,\ldots,c_N$ with $\bigl|g(t)-\sum_{n=0}^Nc_n\cos2\pi
+    nt\bigr|\le\varepsilon$ for all $t$.
+  title: Only cosines
+  after:
+  - s1
+- id: s3
+  output: The polynomial $p(x)=\sum_{n=0}^Nc_nT_n(2x-1)$ satisfies $|f(x)-p(x)|\le\varepsilon$ for all $x\in[0,1]$.
+  title: Back to the interval
+  after:
+  - s2

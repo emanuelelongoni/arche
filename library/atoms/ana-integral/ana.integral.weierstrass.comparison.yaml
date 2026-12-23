@@ -2,12 +2,16 @@ id: ana.integral.weierstrass.comparison
 kind: comparison
 cluster: ana-integral
 status: draft
-title: Averages or corners
-gist: One proof gives a formula for the polynomials, and the other reduces everything to a single function.
+title: Averages, corners or a circle
+gist: Two proofs average the function with a weight, one reduces everything to a single function, and one goes around a circle.
 body: |-
   The proof by coin tosses [[ana.integral.weierstrass.proof-by-coin-tosses]] is due to Bernstein. Its polynomials are explicit and keep many properties of $f$: they are increasing if $f$ is increasing, and convex if $f$ is convex. Drawing programs use them for curves. They converge slowly, with an error of the order of $\frac1n$ even for a parabola.
 
   The proof by absolute values [[ana.integral.weierstrass.proof-by-absolute-values]] is due to Lebesgue. It prepares a wide generalisation by Stone. On a compact space a set of functions that is closed under sums and products, contains the constants and separates points comes close to every continuous function. The decisive step there is also the passage from $g$ to $|g|$.
+
+  The proof by an average [[ana.integral.weierstrass.proof-by-convolution]] is due to Landau. Like the coin tosses it averages $f$ near each point, but with an integral in the place of a sum. The same argument works with every weight that is concentrated near $0$, for example with a bell curve.
+
+  The proof on a circle [[ana.integral.weierstrass.proof-by-fejer]] takes the approximation from Fourier series. It shows that polynomials on an interval are trigonometric polynomials with cosines only. The averaging is hidden in Fejér's theorem.
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
@@ -15,6 +19,8 @@ references: []
 compares:
 - ana.integral.weierstrass.proof-by-coin-tosses
 - ana.integral.weierstrass.proof-by-absolute-values
+- ana.integral.weierstrass.proof-by-convolution
+- ana.integral.weierstrass.proof-by-fejer
 requires:
 - atom: ana.integral.weierstrass
   capability: read

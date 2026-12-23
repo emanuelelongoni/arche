@@ -1,0 +1,27 @@
+id: ana.second-proofs.nowhere
+kind: statement
+cluster: ana-second-proofs
+status: draft
+title: Most continuous functions have no derivative anywhere
+gist: The functions with a derivative at even one point form a thin set among all continuous functions.
+body: |-
+  Let $C$ be the set of all continuous functions $[0,1]\to\mathbb R$ with the distance $\|f-g\|=\max|f(x)-g(x)|$.
+
+  (a) There are closed subsets $F_1,F_2,\ldots$ of $C$, none of which contains a ball of positive radius, such that every $f\in C$ that is differentiable at one point of $[0,1]$ or at more lies in some $F_n$.
+
+  (b) For every $f\in C$ and $\varepsilon>0$ there is $g\in C$ with $\|f-g\|\le\varepsilon$ that is not differentiable at any point of $[0,1]$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.sup-norm
+  capability: read
+  reason: Know the distance of two continuous functions.
+- atom: ana.deriv.derivative
+  capability: read
+  reason: Know the derivative at a point, also at an end of the interval.
+relations:
+- relation: generalises
+  target: ana.deriv.nowhere
+  reason: There one such function is written down.

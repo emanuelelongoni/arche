@@ -1,0 +1,43 @@
+id: x.ana.second-proofs.composition.solution
+kind: solution
+cluster: ana-second-proofs
+status: draft
+title: The outer function decides
+gist: Continuity of the outer function keeps the set of discontinuities small, and one jump of it can destroy this.
+body: |-
+  *The answer*
+
+  (a) Yes. (b) No: there is a counterexample in which $g$ has only one discontinuity.
+
+  *The argument*
+
+  *Step 1.* If $g$ is continuous, then $g\circ f$ is integrable. As $g$ is continuous on $[0,1]$, it is bounded, and so is $g\circ f$. If $f$ is continuous at $x$, so is $g\circ f$. So every discontinuity of $g\circ f$ is one of $f$. These form a null set by [[ana.second-proofs.lebesgue-criterion]], and every subset of a null set is a null set. By the same theorem $g\circ f$ is integrable.
+
+  *Step 2.* There are integrable $f$ and $g$ for which $g\circ f$ is not integrable. Let $f$ be the function of [[ana.integral.eg-popcorn]]: $f(x)=\frac1q$ for a reduced fraction $x=\frac pq$ in $[0,1]$, and $f(x)=0$ for irrational $x$. Let $g(0)=0$ and $g(u)=1$ for $0<u\le1$. The only discontinuity of $g$ is $0$, so $g$ is integrable. But $g(f(x))$ is $1$ for rational $x$ and $0$ for irrational $x$. Each piece of a partition contains numbers of both kinds, so all lower sums are $0$ and all upper sums are $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.second-proofs.composition
+requires:
+- atom: ana.second-proofs.lebesgue-criterion
+  capability: apply
+  reason: Look only at the set of the discontinuities.
+- atom: ana.integral.eg-popcorn
+  capability: apply
+  reason: Take an integrable function that is $0$ exactly at the irrational numbers.
+- atom: ana.integral.false-bounded
+  capability: apply
+  reason: Recognise the composition as the function that is not integrable.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $g$ is continuous, then $g\circ f$ is integrable.
+  title: A continuous outer function
+- id: s2
+  output: There are integrable $f$ and $g$ for which $g\circ f$ is not integrable.
+  title: An outer function with one jump

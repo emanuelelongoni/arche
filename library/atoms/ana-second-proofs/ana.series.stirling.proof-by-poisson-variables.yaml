@@ -1,0 +1,67 @@
+id: ana.series.stirling.proof-by-poisson-variables
+kind: proof
+cluster: ana-second-proofs
+status: draft
+title: The mean deviation of a Poisson variable
+gist: For a Poisson variable with mean n the mean shortfall is Stirling's quotient, and the central limit theorem
+  gives its limit.
+body: |-
+  *The idea*
+
+  Let $N$ have the Poisson distribution with the mean $n$. The mean of the positive part of $n-N$ can be computed exactly, and it contains $n!$. It can also be found approximately, since $N$ is a sum of $n$ independent variables. Comparing the two gives $n!$.
+
+  *The argument*
+
+  Let $X_1,X_2,\ldots$ be independent with $P(X_i=k)=\frac{e^{-1}}{k!}$ for $k\ge0$. Then $E(X_i)=1$ and $E(X_i(X_i-1))=1$, so $E((X_i-1)^2)=1$. Let $N_n=X_1+\cdots+X_n$ and $S_n=\frac{N_n-n}{\sqrt n}$. For a real number $x$ let $x^-=\max(-x,0)$.
+
+  *Step 1.* For $n\ge1$ and $k\ge0$ we have $P(N_n=k)=e^{-n}\frac{n^k}{k!}$. This is clear for $n=1$. If it holds for $n$, then by independence and the binomial theorem
+  $$P(N_{n+1}=k)=\sum_{j=0}^ke^{-n}\frac{n^j}{j!}\cdot\frac{e^{-1}}{(k-j)!}=\frac{e^{-(n+1)}}{k!}\sum_{j=0}^k\binom kjn^j=e^{-(n+1)}\frac{(n+1)^k}{k!}.$$
+
+  *Step 2.* For $n\ge1$ we have $E(S_n^-)=\frac{n^n\sqrt n}{n!\,e^n}$. Only the values $k\le n$ contribute to $E((N_n-n)^-)$, so by the first step
+  $$E\bigl((N_n-n)^-\bigr)=e^{-n}\sum_{k=0}^n(n-k)\frac{n^k}{k!}=e^{-n}\Bigl(n+\sum_{k=1}^n\Bigl(\frac{n^{k+1}}{k!}-\frac{n^k}{(k-1)!}\Bigr)\Bigr)=e^{-n}\frac{n^{n+1}}{n!}.$$
+  In the last sum each term cancels against a part of the next one. Divide by $\sqrt n$.
+
+  *Step 3.* For $n\to\infty$ we have $E(S_n^-)\to\frac1{\sqrt{2\pi}}$. Let $Z$ have the density $\frac1{\sqrt{2\pi}}e^{-x^2/2}$. By [[prob.limits.clt]] $S_n$ converges in distribution to $Z$. For $R>0$ the function $g_R(x)=\min(x^-,R)$ is bounded and continuous, so $E(g_R(S_n))\to E(g_R(Z))$ by [[prob.limits.weak]]. We have $0\le x^--g_R(x)\le\frac{x^2}R$ for all $x$: the difference is $0$ unless $x^->R$, and then $x^-\le\frac{x^2}R$. As $E(S_n^2)=1=E(Z^2)$, the numbers $E(S_n^-)$ and $E(Z^-)$ differ from $E(g_R(S_n))$ and $E(g_R(Z))$ by at most $\frac1R$. So $\limsup|E(S_n^-)-E(Z^-)|\le\frac2R$ for every $R$, and the limit is
+  $$E(Z^-)=\frac1{\sqrt{2\pi}}\int_0^\infty xe^{-x^2/2}\,dx=\frac1{\sqrt{2\pi}}.$$
+
+  *Step 4.* Stirling's formula holds. By the second and the third step $\frac{n^n\sqrt n}{n!\,e^n}\to\frac1{\sqrt{2\pi}}$. Take reciprocals and divide by $\sqrt{2\pi}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.series.stirling
+requires:
+- atom: prob.limits.clt
+  capability: apply
+  reason: Find the limit distribution of the sum of $n$ Poisson variables.
+- atom: prob.limits.weak
+  capability: apply
+  reason: Pass from distributions to the mean of a bounded continuous function.
+- atom: prob.limits.poisson
+  capability: read
+  reason: Know the Poisson distribution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge1$ and $k\ge0$ we have $P(N_n=k)=e^{-n}\frac{n^k}{k!}$.
+  title: The sum is a Poisson variable
+- id: s2
+  output: For $n\ge1$ we have $E(S_n^-)=\frac{n^n\sqrt n}{n!\,e^n}$.
+  title: A sum that telescopes
+  after:
+  - s1
+- id: s3
+  output: For $n\to\infty$ we have $E(S_n^-)\to\frac1{\sqrt{2\pi}}$.
+  title: The limit of the mean
+  after:
+  - s1
+- id: s4
+  output: Stirling's formula holds.
+  title: Stirling's formula
+  after:
+  - s2
+  - s3

@@ -1,0 +1,57 @@
+id: ana.integral.weierstrass.proof-by-convolution
+kind: proof
+cluster: ana-second-proofs
+status: draft
+title: An average with the weight (1 − t²)ⁿ
+gist: Average the function with a polynomial weight that is concentrated near zero, and the average is a polynomial.
+body: |-
+  *The idea*
+
+  (Landau) Replace $f(x)$ by an average of the values $f(x+t)$, where small $t$ have the most weight. If the weight is a polynomial, so is the average. The weight $(1-t^2)^n$ on $[-1,1]$ is concentrated near $0$ for large $n$.
+
+  *The argument*
+
+  *Step 1.* It is enough to treat continuous $f:[0,1]\to\mathbb R$ with $f(0)=f(1)=0$. From a general $f$ subtract the polynomial $f(0)+(f(1)-f(0))x$. An approximation of the difference gives one of $f$. Put $f(x)=0$ outside $[0,1]$. Then $f$ is continuous on $\mathbb R$.
+
+  *Step 2.* Let $Q_n(t)=c_n(1-t^2)^n$ with $\int_{-1}^1Q_n=1$; then $c_n<\sqrt n$ for $n\ge1$, and $Q_n(t)\le\sqrt n(1-\delta^2)^n$ for $0<\delta\le|t|\le1$. We have $(1-t^2)^n\ge1-nt^2$ on $[0,1]$, since both sides are $1$ at $t=0$ and the derivative $-2nt(1-t^2)^{n-1}$ of the left side is at least $-2nt$. So
+  $$\frac1{c_n}=2\int_0^1(1-t^2)^n\,dt\ge2\int_0^{1/\sqrt n}(1-nt^2)\,dt=\frac4{3\sqrt n}>\frac1{\sqrt n}.$$
+
+  *Step 3.* For $0\le x\le1$ let $p_n(x)=\int_{-1}^1f(x+t)Q_n(t)\,dt$; then $p_n$ is a polynomial. As $f$ is $0$ outside $[0,1]$, only $t$ with $-x\le t\le1-x$ contribute, and $p_n(x)=\int_0^1f(s)Q_n(s-x)\,ds$. Expand $Q_n(s-x)$ in powers of $x$. The coefficients are polynomials in $s$. So $p_n(x)$ is a sum of powers $x^j$ with $0\le j\le2n$, multiplied by the integrals of $f$ with these coefficients.
+
+  *Step 4.* For every $\varepsilon>0$ we have $|p_n(x)-f(x)|\le\varepsilon$ for all $x\in[0,1]$, if $n$ is large. Let $|f|\le M$. By [[ana.cont.uniform]] there is $\delta$ with $0<\delta<1$ and $|f(x+t)-f(x)|\le\frac\varepsilon2$ for $|t|\le\delta$ and all $x$. As $Q_n\ge0$ has the integral $1$,
+  $$|p_n(x)-f(x)|\le\int_{-1}^1|f(x+t)-f(x)|Q_n(t)\,dt\le\frac\varepsilon2+4M\sqrt n(1-\delta^2)^n.$$
+  The last term tends to $0$, because $0<1-\delta^2<1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.integral.weierstrass
+requires:
+- atom: ana.cont.uniform
+  capability: apply
+  reason: Choose one distance for the whole line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: It is enough to treat continuous $f:[0,1]\to\mathbb R$ with $f(0)=f(1)=0$.
+  title: Reduction to functions that vanish at the ends
+- id: s2
+  output: Let $Q_n(t)=c_n(1-t^2)^n$ with $\int_{-1}^1Q_n=1$; then $c_n<\sqrt n$ for $n\ge1$, and $Q_n(t)\le\sqrt
+    n(1-\delta^2)^n$ for $0<\delta\le|t|\le1$.
+  title: The weight
+- id: s3
+  output: For $0\le x\le1$ let $p_n(x)=\int_{-1}^1f(x+t)Q_n(t)\,dt$; then $p_n$ is a polynomial.
+  title: The averages are polynomials
+  after:
+  - s1
+  - s2
+- id: s4
+  output: For every $\varepsilon>0$ we have $|p_n(x)-f(x)|\le\varepsilon$ for all $x\in[0,1]$, if $n$ is large.
+  title: The averages come close to the function
+  after:
+  - s2
+  - s3

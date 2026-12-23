@@ -1,0 +1,71 @@
+id: ana.second-proofs.nowhere.proof
+kind: proof
+cluster: ana-second-proofs
+status: draft
+title: Baire's theorem for the space of functions
+gist: A derivative at a point bounds all difference quotients there, and a small steep zigzag destroys every such
+  bound.
+body: |-
+  *The idea*
+
+  (Banach) One does not construct a function without derivatives. One shows that the functions with a derivative somewhere are too few to fill the space.
+
+  *The argument*
+
+  For $n\ge1$ let $F_n$ be the set of all $f\in C$ for which there is $x\in[0,1]$ with $|f(y)-f(x)|\le n|y-x|$ for all $y\in[0,1]$.
+
+  *Step 1.* If $f\in C$ is differentiable at $x\in[0,1]$, then $f\in F_n$ for some $n$. There is $\delta>0$ such that $\frac{|f(y)-f(x)|}{|y-x|}\le|f'(x)|+1$ for $0<|y-x|<\delta$. For $|y-x|\ge\delta$ the quotient is at most $\frac{2\|f\|}\delta$, where $\|f\|=\max|f|$. Take $n$ larger than both numbers.
+
+  *Step 2.* The set $F_n$ is closed. Let $f_1,f_2,\ldots$ be in $F_n$ with $\|f_k-f\|\to0$, and let $x_k$ be a point that belongs to $f_k$. By [[ana.line.bolzano-weierstrass]] a subsequence of the $x_k$ converges to some $x\in[0,1]$; we may assume that this is the whole sequence. For each $y$
+  $$|f(y)-f(x)|\le|f(y)-f_k(y)|+|f_k(y)-f_k(x_k)|+|f_k(x_k)-f(x_k)|+|f(x_k)-f(x)|\le2\|f-f_k\|+n|y-x_k|+|f(x_k)-f(x)|.$$
+  The right side tends to $n|y-x|$, since $f$ is continuous. So $f\in F_n$.
+
+  *Step 3.* The set $F_n$ contains no ball of positive radius. Let $f\in C$ and $\varepsilon>0$. By [[ana.integral.weierstrass]] there is a polynomial $p$ with $\|f-p\|\le\frac\varepsilon2$. By the mean value theorem there is a number $L$ with $|p(x)-p(y)|\le L|x-y|$ on $[0,1]$. Let $s(u)$ be the distance from $u$ to the nearest integer. For an integer $K\ge1$ let $g(x)=p(x)+\varepsilon s(Kx)$. As $0\le s\le\frac12$, $\|f-g\|\le\varepsilon$. The interval $[0,1]$ is divided into $2K$ pieces of the length $\frac1{2K}$ on which $\varepsilon s(Kx)$ is linear with the slope $\varepsilon K$ or $-\varepsilon K$. For $x\in[0,1]$ choose $y\ne x$ in a piece that contains $x$. Then
+  $$|g(y)-g(x)|\ge(\varepsilon K-L)|y-x|.$$
+  If $\varepsilon K>L+n$, this is greater than $n|y-x|$ for every $x$. So $g\notin F_n$, and every ball around $f$ contains such a $g$.
+
+  *Step 4.* The theorem holds. Part (a) is what the first three steps say. For (b) let $f\in C$ and $\varepsilon>0$, and let $B$ be the set of all $g\in C$ with $\|f-g\|\le\varepsilon$. By [[ana.contract.sup-norm]] $C$ is complete, and so is its closed subset $B$. Suppose that $B$ is covered by the sets $F_n\cap B$. By [[ana.fourier.baire]] one of them contains all $h\in B$ with $\|h-g\|<r$, for some $g\in B$ and $0<r\le\varepsilon$. The function $g'=g+\frac r{2\varepsilon}(f-g)$ satisfies $\|g'-g\|\le\frac r2$ and $\|g'-f\|\le\varepsilon-\frac r2$. So every $h\in C$ with $\|h-g'\|<\frac r2$ lies in $B$ and has $\|h-g\|<r$. So $F_n$ contains a ball, against the third step. So some $g\in B$ lies in no $F_n$, and by the first step it is differentiable nowhere. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.second-proofs.nowhere
+requires:
+- atom: ana.fourier.baire
+  capability: apply
+  reason: Conclude that countably many thin closed sets do not cover a complete space.
+- atom: ana.contract.sup-norm
+  capability: apply
+  reason: Know that the space of continuous functions is complete.
+- atom: ana.integral.weierstrass
+  capability: apply
+  reason: Come close to a function by one with bounded slopes.
+- atom: ana.line.bolzano-weierstrass
+  capability: apply
+  reason: Find a limit of the points where the slopes are bounded.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $f\in C$ is differentiable at $x\in[0,1]$, then $f\in F_n$ for some $n$.
+  title: The sets
+- id: s2
+  output: The set $F_n$ is closed.
+  title: They are closed
+  after:
+  - s1
+- id: s3
+  output: The set $F_n$ contains no ball of positive radius.
+  title: They contain no ball
+  after:
+  - s1
+- id: s4
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s1
+  - s2
+  - s3

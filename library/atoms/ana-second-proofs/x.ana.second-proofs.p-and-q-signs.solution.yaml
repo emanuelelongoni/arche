@@ -1,0 +1,56 @@
+id: x.ana.second-proofs.p-and-q-signs.solution
+kind: solution
+cluster: ana-second-proofs
+status: draft
+title: Compare with the harmonic numbers
+gist: Whole rounds of the series can be written with harmonic numbers, and their logarithms leave the quotient of
+  p and q.
+body: |-
+  *The answer*
+
+  The sum is $\ln2+\frac12\ln\frac pq$. It is $0$ exactly for $q=4p$.
+
+  *The argument*
+
+  Let $H_n=1+\frac12+\cdots+\frac1n$.
+
+  *Step 1.* After $r$ rounds the partial sum tends to $\ln2+\frac12\ln\frac pq$ for $r\to\infty$. The terms used are $1,\frac13,\ldots,\frac1{2rp-1}$ and $-\frac12,-\frac14,\ldots,-\frac1{2rq}$. The sum of the first kind is $H_{2rp}-\frac12H_{rp}$, and the sum of the second kind is $-\frac12H_{rq}$. By [[ana.gamma.eg-euler-constant]] $H_n=\ln n+\gamma+\rho_n$ with a constant $\gamma$ and $\rho_n\to0$. So the partial sum is
+  $$\ln(2rp)-\tfrac12\ln(rp)-\tfrac12\ln(rq)+\gamma-\tfrac12\gamma-\tfrac12\gamma+\rho_{2rp}-\tfrac12\rho_{rp}-\tfrac12\rho_{rq}\to\ln2+\tfrac12\ln\tfrac pq.$$
+
+  *Step 2.* The rearranged series converges to $\ln2+\frac12\ln\frac pq$. A partial sum that ends inside round $r+1$ differs from the one after $r$ rounds by at most $p+q$ terms. Each of them has a size of at most $\frac1{2r}$, so the difference tends to $0$.
+
+  *Step 3.* The sum is $0$ if and only if $q=4p$. The equation $\ln2+\frac12\ln\frac pq=0$ means $4\cdot\frac pq=1$. $\blacksquare$
+
+  *Remarks*
+
+  For $p=q$ the sum stays $\ln2$. For $p=2$ and $q=1$ it is $\frac32\ln2$. For $p=1$ and $q=4$ the series begins $1-\frac12-\frac14-\frac16-\frac18+\frac13-\cdots$ and has the sum $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.second-proofs.p-and-q-signs
+requires:
+- atom: ana.gamma.eg-euler-constant
+  capability: apply
+  reason: Use that the harmonic numbers minus the logarithm converge.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: After $r$ rounds the partial sum tends to $\ln2+\frac12\ln\frac pq$ for $r\to\infty$.
+  title: Whole rounds
+- id: s2
+  output: The rearranged series converges to $\ln2+\frac12\ln\frac pq$.
+  title: All partial sums
+  after:
+  - s1
+- id: s3
+  output: The sum is $0$ if and only if $q=4p$.
+  title: The value zero
+  after:
+  - s2

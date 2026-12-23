@@ -1,0 +1,69 @@
+id: ana.second-proofs.levy-steinitz.proof
+kind: proof
+cluster: ana-second-proofs
+status: draft
+title: Reach the sum on finite sets, then order each step
+gist: Finite sets of late terms have sums close to every allowed vector, and Steinitz's lemma controls the partial
+  sums on the way.
+body: |-
+  *The idea*
+
+  In the directions of $\Gamma$ the series converges absolutely, so nothing can change there. In the other directions there is an unlimited supply of terms. First choose finite sets of terms that reach the wanted sum better and better. Then order the terms between two such sets.
+
+  *The argument*
+
+  The sum of two elements of $\Gamma$ and the multiples of an element are in $\Gamma$, by the triangle inequality. So $\Gamma$ is a subspace. Let $|\cdot|$ be the length in $\mathbb R^d$.
+
+  *Step 1.* If $\sum x_{\sigma(n)}$ converges with the sum $S'$, then $S'-S\in\Gamma^\perp$. For $y\in\Gamma$ the series $\sum x_n\cdot y$ converges absolutely. By [[ana.series.rearrangement]] it has the same sum in every order, so $S'\cdot y=S\cdot y$.
+
+  *Step 2.* Let $w\in\Gamma^\perp$ and $m\ge1$. Then $w$ lies in the closure of the set $H_m$ of all finite sums $\sum_{i\ge m}\lambda_ix_i$ with $0\le\lambda_i\le1$. The set $H_m$ is convex and contains $0$, and its closure is convex too. Suppose that $w$ is not in the closure. By [[geo.convex.separation]] there are $y\in\mathbb R^d$ and a number $c$ with $h\cdot y<c<w\cdot y$ for all $h\in H_m$. As $0\in H_m$, $c>0$. Take $\lambda_i=1$ for those $i$ in a finite set with $x_i\cdot y>0$ and $\lambda_i=0$ for the others. This shows that the sum of all positive numbers among the $x_i\cdot y$ with $i\ge m$ is at most $c$. The series $\sum x_i\cdot y$ converges, so the sum of the negative ones is finite too. So $y\in\Gamma$ and $w\cdot y=0<c$, a contradiction.
+
+  *Step 3.* Let $w\in\Gamma^\perp$, $m\ge1$ and $\varepsilon>0$. There is a finite set $I$ of indices $i\ge m$ with $\bigl|\sum_{i\in I}x_i-w\bigr|\le\varepsilon$. As $x_i\to0$, there is $m'\ge m$ with $|x_i|\le\frac\varepsilon{2d}$ for $i\ge m'$. By the second step a finite sum $\sum_{i\ge m'}\lambda_ix_i$ has a distance of at most $\frac\varepsilon2$ from $w$. By part (a) of [[ana.second-proofs.steinitz-lemma]], applied to the vectors $\frac{2d}\varepsilon x_i$, the coefficients can be replaced by $0$ and $1$ such that the sum changes by at most $d\cdot\frac\varepsilon{2d}=\frac\varepsilon2$.
+
+  *Step 4.* Let $w\in\Gamma^\perp$ and $S'=S+w$. There are finite sets $\varnothing=A_0\subset A_1\subset A_2\subset\cdots$ of indices with $\{1,\ldots,k\}\subseteq A_k$ such that the vectors $r_k=\sum_{i\in A_k}x_i-S'$ satisfy $|r_k|\le\frac1k$ for $k\ge1$. Let $A_{k-1}$ be given. Choose $M\ge k$ so large that $A_{k-1}\subseteq\{1,\ldots,M\}$ and $|x_1+\cdots+x_M-S|\le\frac1{2k}$. By the third step there is a finite set $I$ of indices greater than $M$ with $\bigl|\sum_{i\in I}x_i-w\bigr|\le\frac1{2k}$. Let $A_k=\{1,\ldots,M\}\cup I$. If this is equal to $A_{k-1}$, the inclusion is an equality, which does no harm.
+
+  *Step 5.* The vector $S'$ is the sum of a rearrangement. Write first the indices of $A_1$, then those of $A_2\setminus A_1$, then those of $A_3\setminus A_2$, and so on, each block in an order that is still to be chosen. Every index occurs exactly once. Let $k\ge1$, let $B=A_{k+1}\setminus A_k$ have $n\ge1$ elements, and let $\delta=\sum_{i\in B}x_i=r_{k+1}-r_k$. So $|\delta|\le\frac2k$. The indices in $B$ are greater than $k$. With $\eta_k=\max_{i>k}|x_i|$ the vectors $x_i-\frac\delta n$ for $i\in B$ have a length of at most $\eta_k+\frac2k$, and their sum is $0$. By part (b) of [[ana.second-proofs.steinitz-lemma]], multiplied by this number, there is an order in which all partial sums of these vectors have a length of at most $d\bigl(\eta_k+\frac2k\bigr)$. The partial sums of the $x_i$ in this order differ from them by a multiple $\frac jn\delta$ with $0\le j\le n$. So within this block all partial sums of the rearranged series have a distance of at most
+  $$|r_k|+d\Bigl(\eta_k+\frac2k\Bigr)+\frac2k\le\frac3k+d\Bigl(\eta_k+\frac2k\Bigr)$$
+  from $S'$. This tends to $0$ for $k\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.second-proofs.levy-steinitz
+requires:
+- atom: ana.second-proofs.steinitz-lemma
+  capability: apply
+  reason: Round a sum with coefficients in $[0,1]$, and order finitely many vectors.
+- atom: geo.convex.separation
+  capability: apply
+  reason: Separate a vector from a closed convex set.
+- atom: ana.series.rearrangement
+  capability: apply
+  reason: See that sums in the directions of $\Gamma$ do not change.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\sum x_{\sigma(n)}$ converges with the sum $S'$, then $S'-S\in\Gamma^\perp$.
+  title: No other sums
+- id: s2
+  output: Let $w\in\Gamma^\perp$ and $m\ge1$.
+  title: Sums with coefficients
+- id: s3
+  output: Let $w\in\Gamma^\perp$, $m\ge1$ and $\varepsilon>0$.
+  title: Sums over finite sets
+  after:
+  - s2
+- id: s4
+  output: Let $w\in\Gamma^\perp$ and $S'=S+w$.
+  title: Sets with good sums
+  after:
+  - s3
+- id: s5
+  output: The vector $S'$ is the sum of a rearrangement.
+  title: A good order
+  after:
+  - s4

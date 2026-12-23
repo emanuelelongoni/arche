@@ -292,6 +292,17 @@ import Arche.Developments.ActionsCosetActionEveryTransitiveAction.Check07
 import Arche.Developments.ActionsCosetActionEveryTransitiveAction.Check08
 import Arche.Developments.ActionsCosetActionEveryTransitiveAction.Check09
 import Arche.Developments.ActionsCosetActionEveryTransitiveAction.Check10
+import Arche.Developments.LinearSystems.Check01
+import Arche.Developments.LinearSystems.Check02
+import Arche.Developments.LinearSystems.Check03
+import Arche.Developments.LinearSystems.Check04
+import Arche.Developments.LinearSystems.Check05
+import Arche.Developments.LinearSystems.Check06
+import Arche.Developments.LinearSystems.Check07
+import Arche.Developments.LinearSystems.Check08
+import Arche.Developments.LinearSystems.Claim1
+import Arche.Developments.LinearSystems.Claim2
+import Arche.Developments.LinearSystems.Claim3
 import Arche.Developments.RingQuotientKillWhatElseIsZero.Check01
 import Arche.Developments.RingQuotientKillWhatElseIsZero.Check02
 import Arche.Developments.RingQuotientKillWhatElseIsZero.Check03
@@ -307,7 +318,6 @@ import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check04
 import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check05
 import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check06
 import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check07
-import Arche.Developments.RingCrtPairWhichRemaindersOccur.Check08
 import Arche.Developments.RingSplittingIdempotentOneElement.Check01
 import Arche.Developments.RingSplittingIdempotentOneElement.Check02
 import Arche.Developments.RingSplittingIdempotentOneElement.Check03

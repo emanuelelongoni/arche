@@ -1,0 +1,30 @@
+id: dev.lin.systems.how-many-solutions.check-08
+development: dev.lin.systems.how-many-solutions
+about:
+  atom: lin.systems.pivots-count-rank
+capability: explain
+form: choice
+question: |-
+  Let $A$ be a matrix with $n$ rows and $n$ columns over a field. Select every statement from which it follows that $Av = b$ has exactly one solution for every $b$.
+choice:
+  multiple: true
+  options:
+  - "The system $Av = 0$ has only the solution $0$."
+  - "The system $Av = b$ has a solution for every $b$."
+  - "There is a right side $b$ for which $Av = b$ has exactly one solution."
+  - "There is a right side $b \\neq 0$ for which $Av = b$ has a solution."
+  answer: [0, 1, 2]
+explanation: |-
+  The first statement says $\dim N = 0$, so $r = n$, and the image is everything. The second says that the image is everything, so $r = n$ and $\dim N = 0$. The third says that $N$ has only one element, which is the first statement again.
+
+  The fourth is not enough. The equations $x + y = 1$ and $x + y = 1$ have a right side that is not $0$, and they have the two solutions $(1, 0)$ and $(0, 1)$.
+lean:
+  path: lean/Arche/Developments/LinearSystems/Check08.lean
+  declaration: Arche.Developments.LinearSystems.Check08.certificate
+  scope: >-
+    For every field, every n and every n by n matrix, each of options 1, 2 and 3 implies exactly one solution
+    for every right side. Option 4 does not: over every field the equations x + y = 1, x + y = 1 have a nonzero
+    right side and two solutions.
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: an Opus 5.6 subagent in the writer's session, read against the check by the writer

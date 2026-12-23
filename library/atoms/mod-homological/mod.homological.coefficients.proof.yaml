@@ -1,0 +1,40 @@
+id: mod.homological.coefficients.proof
+kind: proof
+cluster: mod-homological
+status: draft
+title: Cycles and boundaries are free
+gist: Split each module into cycles and a copy of the boundaries, and compute the homology from these two.
+body: |-
+  *The idea*
+
+  Submodules of free modules over a principal ideal domain are free. So the modules $Z_n$ of cycles and $B_n$ of boundaries are free.
+
+  *The argument*
+
+  *Step 1.* There is an exact sequence $B_n\otimes N\to Z_n\otimes N\to H_n(C\otimes N)\to B_{n-1}\otimes N\to Z_{n-1}\otimes N$, where the first and the last map come from the inclusions. The sequences $0\to Z_n\to C_n\xrightarrow{\partial}B_{n-1}\to0$ split, since $B_{n-1}$ is free. So they remain exact after $-\otimes N$. They form a short exact sequence of complexes, in which $Z$ and $B$ have the boundary map $0$. In its long exact sequence the connecting map $B_n\otimes N\to Z_n\otimes N$ sends $\partial c\otimes y$ to $\partial c\otimes y$.
+
+  *Step 2.* The theorem holds. The cokernel of $B_n\otimes N\to Z_n\otimes N$ is $H_n(C)\otimes N$, since tensor products preserve cokernels. The sequence $0\to B_{n-1}\to Z_{n-1}\to H_{n-1}(C)\to0$ is a free resolution of $H_{n-1}(C)$. So the kernel of $B_{n-1}\otimes N\to Z_{n-1}\otimes N$ is $\operatorname{Tor}_1(H_{n-1}(C),N)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: mod.homological.coefficients
+requires:
+- atom: mod.exact.long
+  capability: apply
+  reason: Compare the complexes of cycles, chains and boundaries.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an exact sequence $B_n\otimes N\to Z_n\otimes N\to H_n(C\otimes N)\to B_{n-1}\otimes N\to Z_{n-1}\otimes
+    N$, where the first and the last map come from the inclusions.
+  title: Three complexes
+- id: s2
+  output: The theorem holds.
+  title: The two ends
+  after:
+  - s1

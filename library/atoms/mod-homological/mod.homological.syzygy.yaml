@@ -1,0 +1,18 @@
+id: mod.homological.syzygy
+kind: statement
+cluster: mod-homological
+status: draft
+title: Hilbert's syzygy theorem
+gist: Relations between relations between generators end after as many steps as there are variables.
+body: |-
+  Let $k$ be a field and $S=k[x_1,\ldots,x_n]$. Let $M$ be a *graded* $S$-module: $M=\bigoplus_{d\ge0}M_d$ as a vector space with $x_iM_d\subseteq M_{d+1}$. Let $M$ have finitely many generators. Then there is an exact sequence
+  $$0\to F_n\to F_{n-1}\to\cdots\to F_1\to F_0\to M\to0$$
+  in which each $F_i$ is a free $S$-module with a finite basis of homogeneous elements, and all maps preserve degrees.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.homological.resolution
+  capability: read
+  reason: Know resolutions and their length.

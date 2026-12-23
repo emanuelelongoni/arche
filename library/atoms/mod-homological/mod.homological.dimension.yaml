@@ -1,0 +1,24 @@
+id: mod.homological.dimension
+kind: statement
+cluster: mod-homological
+status: draft
+title: Projective dimension
+gist: The length of the shortest projective resolution can be read off from any resolution, and from Ext.
+body: |-
+  Let $M$ be a module and $n\ge0$. The following are equivalent:
+
+  (a) $M$ has a projective resolution of length $n$ (that is, with $P_i=0$ for $i>n$).
+
+  (b) $\operatorname{Ext}^{n+1}(M,N)=0$ for all modules $N$.
+
+  (c) If $0\to K\to P_{n-1}\to\cdots\to P_0\to M\to0$ is exact with projective modules $P_i$, then $K$ is projective. For $n=0$ this means that $M$ is projective.
+
+  The least such $n$ is the *projective dimension* $\operatorname{pd}M$; it is $\infty$ if there is none. For an exact sequence $0\to M'\to M\to M''\to0$ we have $\operatorname{pd}M''\le\max(\operatorname{pd}M,\operatorname{pd}M'+1)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.homological.long
+  capability: read
+  reason: Know the long exact sequences.

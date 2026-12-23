@@ -1,0 +1,26 @@
+id: mod.homological.resolution
+kind: definition
+cluster: mod-homological
+status: draft
+title: Projective resolutions, Tor and Ext
+gist: A module is replaced by a sequence of projective modules, and what tensor products and homomorphisms then
+  lose is measured.
+body: |-
+  Let $R$ be a commutative ring. A *projective resolution* of a module $M$ is an exact sequence
+  $$\cdots\to P_2\to P_1\to P_0\to M\to0$$
+  with projective modules $P_i$. We write $P_\bullet$ for the complex $\cdots\to P_1\to P_0$ without $M$. Its homology is $M$ in the degree $0$ and $0$ elsewhere. Each module has such a resolution: map a free module onto $M$, then a free module onto the kernel, and so on. The resolution has the *length* $n$ if $P_i=0$ for $i>n$.
+
+  Let $N$ be a module. For $n\ge0$ let
+  $$\operatorname{Tor}_n(M,N)=H_n(P_\bullet\otimes N),\qquad\operatorname{Ext}^n(M,N)=H^n\bigl(\operatorname{Hom}(P_\bullet,N)\bigr).$$
+  Here $H^n$ is the kernel of $\operatorname{Hom}(P_n,N)\to\operatorname{Hom}(P_{n+1},N)$ modulo the image of $\operatorname{Hom}(P_{n-1},N)$. As tensor products preserve cokernels, $\operatorname{Tor}_0(M,N)\cong M\otimes N$, and also $\operatorname{Ext}^0(M,N)\cong\operatorname{Hom}(M,N)$. Up to isomorphism these modules do not depend on the resolution.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.projective
+  capability: read
+  reason: Know projective modules.
+- atom: mod.exact.long
+  capability: read
+  reason: Know complexes and their homology.

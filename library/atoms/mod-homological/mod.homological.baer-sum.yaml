@@ -1,0 +1,18 @@
+id: mod.homological.baer-sum
+kind: statement
+cluster: mod-homological
+status: draft
+title: Adding extensions
+gist: Two extensions can be added directly, and this agrees with the addition of the maps that describe them.
+body: |-
+  Let $0\to A\to E\xrightarrow{p}C\to0$ and $0\to A\to E'\xrightarrow{p'}C\to0$ be extensions. Let
+  $$E+E'=\{(e,e')\in E\oplus E':p(e)=p'(e')\}\big/\{(a,-a):a\in A\}.$$
+  With $a\mapsto[(a,0)]=[(0,a)]$ and $[(e,e')]\mapsto p(e)$ this is an extension of $C$ by $A$. Under the bijection of [[mod.exact.extensions]] between classes of extensions and $\operatorname{Ext}(C,A)$, which is $\operatorname{Ext}^1(C,A)$ by the long sequence, it corresponds to the sum of the two classes. In particular the classes of extensions form a commutative group whose zero is the split extension.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.extensions
+  capability: read
+  reason: Know how extensions are described by maps.

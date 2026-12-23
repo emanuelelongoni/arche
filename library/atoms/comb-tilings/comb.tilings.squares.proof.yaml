@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $V\subset\mathbb R$ be a vector space over $\mathbb Q$ that contains all coordinates of the corners in the division, and let $f:V\to\mathbb Q$ be linear over $\mathbb Q$. For a rectangle with the sides $c,d\in V$ let $F=f(c)f(d)$. Then $F$ of the whole rectangle is the sum of the values of the parts. Extend all sides of the parts to lines through the whole rectangle. This divides it, and each part, into a grid. For a grid with the column widths $c_i$ and the row heights $d_j$ we have $f\bigl(\sum c_i\bigr)f\bigl(\sum d_j\bigr)=\sum_{i,j}f(c_i)f(d_j)$. So both sides of the claim are the sum over all small rectangles.
+  *Step 1.* If $V\subset\mathbb R$ is a vector space over $\mathbb Q$ that contains all coordinates of the corners in the division, if $f:V\to\mathbb Q$ is linear over $\mathbb Q$, and if a rectangle with the sides $c,d\in V$ gets the value $F=f(c)f(d)$, then the value of the whole rectangle is the sum of the values of the parts. Extend all sides of the parts to lines through the whole rectangle. This divides it, and each part, into a grid. For a grid with the column widths $c_i$ and the row heights $d_j$ we have $f\bigl(\sum c_i\bigr)f\bigl(\sum d_j\bigr)=\sum_{i,j}f(c_i)f(d_j)$. So both sides of the claim are the sum over all small rectangles.
 
   *Step 2.* The theorem holds. If $\frac ab$ is irrational, $a$ and $b$ are linearly independent over $\mathbb Q$. The space $V$ spanned by the finitely many coordinates has a basis that contains $a$ and $b$, and there is $f$ with $f(a)=1$ and $f(b)=-1$. Then $F=-1$ for the whole rectangle. But for a square with the side $c$ we have $F=f(c)^2\ge0$, a contradiction. Conversely, if $\frac ab=\frac pq$ with positive integers, $pq$ squares with the side $\frac ap=\frac bq$ fill the rectangle. $\blacksquare$
 source:
@@ -31,8 +31,7 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $V\subset\mathbb R$ be a vector space over $\mathbb Q$ that contains all coordinates of the corners
-    in the division, and let $f:V\to\mathbb Q$ be linear over $\mathbb Q$.
+  output: 'If $V\subset\mathbb R$ is a vector space over $\mathbb Q$ that contains all coordinates of the corners in the division, if $f:V\to\mathbb Q$ is linear over $\mathbb Q$, and if a rectangle with the sides $c,d\in V$ gets the value $F=f(c)f(d)$, then the value of the whole rectangle is the sum of the values of the parts.'
   title: A new area
 - id: s2
   output: The theorem holds.

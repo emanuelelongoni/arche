@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  For regions without holes the claim holds by [[comb.tilings.flips]]. If there are holes, the height function of a tiling can grow when one goes once around a hole. This growth does not change in a flip. For the two tilings of the ring it is different.
+  For regions without holes the claim holds by [[comb.tilings.flips]]. If there is a hole, fix a path along sides of squares of $R$ from the outer border to the border of the hole, and add the changes of the height along it, with the rule of [[comb.tilings.heights]]. A flip changes only the four sides at one corner $v$, and this corner is not on the border. If the path passes through $v$, the changes on the way to $v$ and away from $v$ cancel. So the sum along the path does not change in a flip. For the two tilings of the ring it is different: a path of two sides from an outer corner of the board to the hole contains one side between two squares, and exactly one of the two tilings covers it.
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -19,6 +19,9 @@ requires:
 - atom: comb.tilings.false-flips
   capability: read
   reason: Test the claim on a region with a hole.
+- atom: comb.tilings.heights
+  capability: read
+  reason: Add up the changes of the height along a path to the hole.
 parts:
 - id: what-is-true
   title: What is true

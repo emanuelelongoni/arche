@@ -15,7 +15,11 @@ body: |-
 
   *Step 1.* $\det A=\prod_{j,k}\bigl(2\cos\frac{\pi j}{n+1}+2i\cos\frac{\pi k}{m+1}\bigr)$. For $1\le j\le n$ and $1\le k\le m$ let $f_{jk}(x,y)=\sin\frac{\pi jx}{n+1}\sin\frac{\pi ky}{m+1}$ at the square in the column $x$ and the row $y$. This is $0$ for $x=0$, $x=n+1$, $y=0$ and $y=m+1$. So the formula $\sin(\alpha+\beta)+\sin(\alpha-\beta)=2\cos\beta\sin\alpha$ gives $Af_{jk}=\bigl(2\cos\frac{\pi j}{n+1}+2i\cos\frac{\pi k}{m+1}\bigr)f_{jk}$ at all squares, also at the border. The $n$ vectors $\bigl(\sin\frac{\pi jx}{n+1}\bigr)_x$ are eigenvectors of the matrix of a row for different eigenvalues, so they form a basis, and similarly for the columns. So the $f_{jk}$ form a basis.
 
-  *Step 2.* The formula holds. If $mn$ is odd, there is no tiling, and the factor for $j=\frac{n+1}2$, $k=\frac{m+1}2$ is $0$. Let $mn$ be even. Then there are equally many black and white squares. With the black squares first, $A=\begin{pmatrix}0&K\\K^T&0\end{pmatrix}$. So $|\det A|=|\det K|^2$, and the number of tilings is $|\det A|^{1/2}$. The absolute value of each factor in the first step is $\bigl(4\cos^2\frac{\pi j}{n+1}+4\cos^2\frac{\pi k}{m+1}\bigr)^{1/2}$. $\blacksquare$
+  *Step 2.* The formula holds. If $mn$ is odd, there is no tiling, and the factor for $j=\frac{n+1}2$, $k=\frac{m+1}2$ is $0$. Let $mn$ be even. Then there are equally many black and white squares. The rectangle has no holes: its corners are joined along sides, and a closed path in it goes only around squares of it. So [[comb.tilings.determinant]] applies. With the black squares first, $A=\begin{pmatrix}0&K\\K^T&0\end{pmatrix}$. So $|\det A|=|\det K|^2$, and the number of tilings is $|\det A|^{1/2}$. The absolute value of each factor in the first step is $\bigl(4\cos^2\frac{\pi j}{n+1}+4\cos^2\frac{\pi k}{m+1}\bigr)^{1/2}$.
+
+  *Step 3.* For $m=n=8$ the number is $12\,988\,816$. Let $a_j=4\cos^2\frac{\pi j}9$. Since $a_{9-j}=a_j$, each factor $(a_j+a_k)^{1/4}$ with $1\le j,k\le4$ occurs four times. So the number is
+  $$\prod_{j=1}^4\prod_{k=1}^4(a_j+a_k)=16\,a_1a_2a_3a_4\prod_{1\le j<k\le4}(a_j+a_k)^2.$$
+  Here $a_3=1$. For $x=4\cos^2\theta$ the formula $\cos3\theta=4\cos^3\theta-3\cos\theta$ gives $4\cos^2 3\theta=x(x-3)^2$. For $\theta=\frac{\pi j}9$ with $j=1,2,4$ the left side is $1$. So the three different numbers $a_1,a_2,a_4$ are the zeros of $g(x)=x(x-3)^2-1=x^3-6x^2+9x-1$. Their product is $1$ and their sum is $6$. Therefore $(1+a_1)(1+a_2)(1+a_4)=-g(-1)=17$ and $(a_1+a_2)(a_2+a_4)(a_4+a_1)=g(6)=53$. The number is $16\cdot(17\cdot53)^2=16\cdot901^2=12\,988\,816$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -39,3 +43,8 @@ steps:
   title: The number
   after:
   - s1
+- id: s3
+  output: For $m=n=8$ the number is $12\,988\,816$.
+  title: The chessboard
+  after:
+  - s2

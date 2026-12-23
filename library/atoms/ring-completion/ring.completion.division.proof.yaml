@@ -58,3 +58,13 @@ hypotheses:
 - hypothesis: $R$ is complete with respect to $\mathfrak m$.
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Completion/Division.lean
+  declaration: Arche.Lessons.Completion.Division.existsUnique_division
+  scope: 'For a local ring that is complete for its maximal ideal (Mathlib''s IsAdicComplete, translated into conditions
+    (a) and (b) of the definition in the helper Limits.lean) and a series f of order n modulo the maximal ideal,
+    every series g has exactly one pair (q, r) with g = qf + r and deg r < n; for n = 0 this is shown to mean r
+    = 0, and the order is shown to exist and to be unique if not all coefficients are in the ideal. The proof follows
+    the two steps: the map tau, the equation z + phi(z) = tau(g) for z = qU, its solution by the alternating series
+    that converges in every coefficient, and uniqueness from w = -phi(w). Mathlib''s Weierstrass division is not
+    used.'

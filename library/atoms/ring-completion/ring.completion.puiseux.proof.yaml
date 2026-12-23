@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* For a polynomial $f=Y^n+c_1Y^{n-1}+\cdots+c_n$ over $L$ with $n\ge2$, $c_1=0$ and not all $c_i=0$ there are a rational number $\rho$ and an integer $m\ge1$ such that $F(Y)=t^{-n\rho}f(t^\rho Y)$ has all its coefficients in $k[\![t^{1/m}]\!]$, and the reduction $\bar F\in k[Y]$ modulo $t^{1/m}$ has at least two different roots. Let $\rho$ be the smallest of the numbers $\frac{v(c_i)}i$ with $c_i\ne0$. Choose $m$ such that all $c_i$ are in $L_m$ and $m\rho$ is an integer. We have
   $$F(Y)=Y^n+\sum_{i=2}^nc_it^{-i\rho}Y^{n-i},\qquad v(c_it^{-i\rho})=v(c_i)-i\rho\ge0,$$
-  with equality for at least one $i$. So the coefficients are in $k[\![t^{1/m}]\!]$, and $\bar F\ne Y^n$. If $\bar F$ had only one root $c$, then $\bar F=(Y-c)^n$. The coefficient of $Y^{n-1}$ would be $-nc$, and it is $0$. Since the characteristic is $0$, this gives $c=0$ and $\bar F=Y^n$, a contradiction.
+  with equality for at least one $i$. So the coefficients are in $k[\![t^{1/m}]\!]$, and $\bar F\ne Y^n$. Since $k$ is algebraically closed, $\bar F$ is a product of factors $Y-c$. If it had only one root $c$, then $\bar F=(Y-c)^n$. The coefficient of $Y^{n-1}$ would be $-nc$, and it is $0$. Since the characteristic is $0$, this gives $c=0$ and $\bar F=Y^n$, a contradiction.
 
   *Step 2.* Every monic polynomial over $L$ of degree $n\ge2$ is a product of two monic polynomials over $L$ of smaller positive degree. Replacing $Y$ by $Y-\frac{c_1}n$ makes the coefficient of $Y^{n-1}$ equal to $0$, and this does not change whether the polynomial splits. If now all $c_i$ are $0$, the polynomial is $Y^n$. Otherwise take $F$ from the first step. Since $k$ is algebraically closed and $\bar F$ has at least two different roots, $\bar F=g_0h_0$, where $g_0$ contains all factors $Y-c$ for one root $c$ and $h_0$ the others. These are coprime. The ring $k[\![t^{1/m}]\!]$ is complete with respect to the ideal of $t^{1/m}$. By [[ring.completion.hensel]] $F$ is a product of two monic polynomials of the same degrees as $g_0$ and $h_0$. Undoing the substitution splits $f$.
 
@@ -75,4 +75,15 @@ hypotheses:
   - s2
 - hypothesis: $k$ is algebraically closed.
   used_in:
+  - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Completion/Puiseux.lean
+  declaration: Arche.Lessons.Completion.Puiseux.puiseux
+  scope: 'Parts (a) and (b), and that L is an algebraic closure of k((t)), for k algebraically closed of characteristic
+    0. The model (PuiseuxSeries.lean): L_m is the image of Mathlib''s field of Laurent series in the Hahn series
+    with rational exponents under t -> t^(1/m), shown to be the series whose exponents have the denominator m, with
+    L_m in L_m'' if m divides m''; L is the union. The proof follows the four steps: the substitution with the smallest
+    v(c_i)/i, two different roots of the reduction, the splitting by the certified Hensel theorem over k[[t^(1/m)]],
+    the descent to a linear factor, and the sorting of the exponents modulo m. The remark on characteristic p is
+    not formalised; the atom does not prove it.'

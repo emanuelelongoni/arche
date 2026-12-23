@@ -61,3 +61,13 @@ hypotheses:
 - hypothesis: $K$ is a coefficient field.
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Completion/Cohen.lean
+  declaration: Arche.Lessons.Completion.Cohen.cohen
+  scope: 'For a complete local ring R, a coefficient field K and generators b_1, ..., b_s of the maximal ideal there
+    is a ring homomorphism from K[[X_1, ..., X_s]] to R that is the identity on K and sends X_i to b_i; it is the
+    only one among all ring homomorphisms, without a condition of continuity; it is surjective, and R is isomorphic
+    to a quotient of the ring of power series. The proof follows the two steps: the sum of the values of the homogeneous
+    parts, comparison modulo the powers of the maximal ideal, and the expansion of an element degree by degree.
+    The hypotheses that R is Noetherian and that the residue field has characteristic 0 are left out, because the
+    generators and K are given, as the atom notes; so the Lean statement is slightly more general.'

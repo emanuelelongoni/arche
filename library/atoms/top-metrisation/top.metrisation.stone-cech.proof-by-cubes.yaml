@@ -1,0 +1,57 @@
+id: top.metrisation.stone-cech.proof-by-cubes
+kind: proof
+cluster: top-metrisation
+status: draft
+title: The closure in a cube
+gist: Map the space into the cube of all its functions and take the closure, and then every map extends coordinate
+  by coordinate.
+body: |-
+  *The idea*
+
+  For a map into an interval the extension is a coordinate of the cube. A general compact Hausdorff space is itself a subset of a cube, so a map into it is a list of maps into intervals.
+
+  *The argument*
+
+  For a space $Y$ let $C(Y)$ be the set of all continuous functions $Y\to[0,1]$, and $e_Y:Y\to[0,1]^{C(Y)}$ the map with $e_Y(y)=(g(y))_{g\in C(Y)}$.
+
+  *Step 1.* The closure $\beta X$ of $e_X(X)$ in $[0,1]^{C(X)}$ is a compact Hausdorff space, and $e=e_X:X\to\beta X$ is an embedding with a dense image. The cube is compact by [[top.compact.tychonoff]] and it is Hausdorff. So a closed subset has these properties too. The map $e_X$ is an embedding by [[top.metrisation.completely-regular]].
+
+  *Step 2.* Part (a) holds. Define $F:[0,1]^{C(X)}\to[0,1]^{C(K)}$ by $F(t)_g=t_{g\circ f}$ for $g\in C(K)$. Each coordinate of $F$ is a coordinate of $t$, so $F$ is continuous. For $x\in X$ the coordinate of $F(e(x))$ with the index $g$ is $g(f(x))$. So $F\circ e=e_K\circ f$. The set $e_K(K)$ is compact, hence closed. So $F^{-1}(e_K(K))$ is closed and contains $e(X)$, and therefore $\beta X$. Since $K$ is completely regular, $e_K$ is a homeomorphism from $K$ to $e_K(K)$. Put $\bar f=e_K^{-1}\circ F$ on $\beta X$. Then $\bar f\circ e=f$. Two continuous maps into a Hausdorff space that agree on a dense set are equal. So there is only one $\bar f$. For a bounded function $X\to\mathbb R$ take for $K$ a closed interval that contains its values.
+
+  *Step 3.* Part (b) holds. By (a) for $\beta X$ and for $Z$ there are continuous maps $h:\beta X\to Z$ and $k:Z\to\beta X$ with $h\circ e=e'$ and $k\circ e'=e$. Then $k\circ h\circ e=e$, and the identity of $\beta X$ has the same property. By uniqueness $k\circ h$ is the identity. In the same way $h\circ k$ is the identity. So $h$ is a homeomorphism, and it is the only continuous map with $h\circ e=e'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.metrisation.stone-cech
+requires:
+- atom: top.metrisation.completely-regular
+  capability: apply
+  reason: Embed the space, and also the target, in cubes.
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: The closure in the cube is compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The closure $\beta X$ of $e_X(X)$ in $[0,1]^{C(X)}$ is a compact Hausdorff space, and $e=e_X:X\to\beta
+    X$ is an embedding with a dense image.
+  title: The space
+- id: s2
+  output: Part (a) holds.
+  title: Extension
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Uniqueness
+  after:
+  - s2
+hypotheses:
+- hypothesis: $X$ is completely regular.
+  used_in:
+  - s1

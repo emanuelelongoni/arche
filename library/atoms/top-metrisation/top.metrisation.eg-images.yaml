@@ -1,0 +1,37 @@
+id: top.metrisation.eg-images
+kind: example
+cluster: top-metrisation
+status: draft
+title: A cube of infinite dimension and a sine curve
+gist: An interval can be mapped onto a cube with infinitely many dimensions, but not onto one simple-looking compact
+  set in the plane.
+body: |-
+  *The cube $[0,1]^{\mathbb N}$*
+
+  Let $Q$ be the space of all sequences $(x_1,x_2,\ldots)$ with $x_n\in[0,1]$, with the product topology. It is a compact metric space. Every neighbourhood of a point contains a set of all sequences with $x_n\in J_n$, where the $J_n$ are intervals that are open in $[0,1]$ and only finitely many are different from $[0,1]$. Two points $x,y$ of such a set are joined in it by the path $t\mapsto(1-t)x+ty$. So $Q$ is connected and locally connected, and there is a continuous surjective map $[0,1]\to Q$.
+
+  *The sine curve*
+
+  Let $K$ be the set of the points $\bigl(x,\sin\frac1x\bigr)$ with $0<x\le1$, together with the points $(0,y)$ with $-1\le y\le1$. It is compact and connected. It is not locally connected: let $U$ be the set of the points of $K$ whose distance from $(0,0)$ is less than $\frac12$, and let $W\subseteq U$ be a neighbourhood of $(0,0)$ in $K$. The points $\bigl(\frac1{k\pi},0\bigr)$ converge to $(0,0)$, so one of them is in $W$. Choose $x_1$ with $0<x_1<\frac1{k\pi}$ and $\sin\frac1{x_1}=1$. No point of $U$ has the first coordinate $x_1$. So the points of $W$ with a first coordinate less than $x_1$ and those with a first coordinate greater than $x_1$ are two nonempty open parts of $W$, and $W$ is not connected. Hence $K$ is not a continuous image of $[0,1]$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.metrisation.hahn-mazurkiewicz
+  capability: apply
+  reason: Decide which spaces are images of the interval.
+- atom: top.compact.countable-product
+  capability: apply
+  reason: Give the infinite product a metric and see that it is compact.
+- atom: top.trace.curve
+  capability: read
+  reason: Know the closure of the sine curve.
+- atom: top.trace.whole
+  capability: apply
+  reason: The closure of the sine curve is connected.
+parts:
+- id: the-cube-0-1-mathbb-n
+  title: The cube $[0,1]^{\mathbb N}$
+- id: the-sine-curve
+  title: The sine curve

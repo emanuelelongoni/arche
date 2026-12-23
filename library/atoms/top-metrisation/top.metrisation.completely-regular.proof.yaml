@@ -1,0 +1,65 @@
+id: top.metrisation.completely-regular.proof
+kind: proof
+cluster: top-metrisation
+status: draft
+title: Use all functions as coordinates
+gist: A point is recorded by the values of all continuous functions, and these values also determine its neighbourhoods.
+body: |-
+  *The idea*
+
+  If there are enough functions, the list of all their values determines a point and its neighbourhoods. So the space can be found again in the product of the intervals.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $X$ is normal and its points are closed, apply [[top.dyadic.separator]] to $A$ and $\{x\}$. Let $X$ be compact and Hausdorff, and let $A$, $B$ be disjoint closed sets. Both are compact. By [[top.sep.compact]] each $x\in A$ has an open neighbourhood $U_x$ that is disjoint from an open $V_x\supseteq B$. Finitely many $U_x$ cover $A$. Their union and the intersection of the corresponding $V_x$ are disjoint open neighbourhoods. So $X$ is normal. In a metric space use the function in [[top.compact.urysohn-metric]] for nonempty $A$ and $\{x\}$, and the constant $1$ for $A=\varnothing$.
+
+  *Step 2.* Part (b) holds. Let $Y\subseteq X$ be a subspace, $A$ closed in $Y$ and $x\in Y\setminus A$. Then $A=Y\cap A'$ with $A'$ closed in $X$, and $x\notin A'$. Restrict a function for $x$ and $A'$ to $Y$. Now let $X=\prod_iX_i$, $A\subseteq X$ closed and $x\notin A$. There are finitely many indices $i_1,\ldots,i_r$ and open sets $U_k\subseteq X_{i_k}$ with $x_{i_k}\in U_k$ such that no point $y$ of $A$ satisfies $y_{i_k}\in U_k$ for all $k$. Choose $f_k:X_{i_k}\to[0,1]$ with $f_k(x_{i_k})=1$ and $f_k=0$ outside $U_k$. The function $y\mapsto\min_kf_k(y_{i_k})$ is as required; for $r=0$ the set $A$ is empty, and we take the constant $1$. Points are closed in a subspace and in a product if they are closed in the given spaces.
+
+  *Step 3.* If $X$ is completely regular, then the map $e$ is an embedding. It is continuous, because each coordinate is. If $x\ne x'$, there is $f\in I$ with $f(x)=1$ and $f(x')=0$, since $\{x'\}$ is closed. So $e$ is injective. Let $U\subseteq X$ be open and $x\in U$. Choose $f\in I$ with $f(x)=1$ and $f=0$ outside $U$. The points of the cube whose coordinate with the index $f$ is positive form an open set $W$ with $e(x)\in W$, and $e^{-1}(W)\subseteq U$. So $U$ is the inverse image of an open subset of the cube.
+
+  *Step 4.* The three conditions in (c) are equivalent. The first implies the second by Step 3. The cube is compact by [[top.compact.tychonoff]], and it is Hausdorff. So the second implies the third. The third implies the first by Steps 1 and 2. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.metrisation.completely-regular
+requires:
+- atom: top.dyadic.separator
+  capability: apply
+  reason: Separate a point from a closed set by a function.
+- atom: top.sep.compact
+  capability: apply
+  reason: Separate points from compact sets in order to show that compact Hausdorff spaces are normal.
+- atom: top.compact.urysohn-metric
+  capability: apply
+  reason: Separate closed sets in a metric space by a formula.
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: The cube is compact, whatever its dimension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Normal spaces
+- id: s2
+  output: Part (b) holds.
+  title: Subspaces and products
+- id: s3
+  output: If $X$ is completely regular, then the map $e$ is an embedding.
+  title: The cube
+- id: s4
+  output: The three conditions in (c) are equivalent.
+  title: The equivalence
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: Points of $X$ are closed.
+  used_in:
+  - s1
+  - s3

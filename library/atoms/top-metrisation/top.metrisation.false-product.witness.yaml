@@ -1,0 +1,42 @@
+id: top.metrisation.false-product.witness
+kind: witness
+cluster: top-metrisation
+status: draft
+title: The square of a line with one-sided neighbourhoods
+gist: On the line with half-open intervals as open sets closed sets can be separated, but on its square rational
+  and irrational points of a diagonal cannot.
+body: |-
+  Let $S$ be the set $\mathbb R$ with the topology whose basis consists of the intervals $[a,b)$ with $a<b$. Every usual open set is open in $S$, so points are closed and $S$ is a Hausdorff space.
+
+  *S is normal*
+
+  Let $A$ and $B$ be disjoint closed subsets of $S$. For each $a\in A$ choose $a'>a$ such that $[a,a')$ does not meet $B$, and for each $b\in B$ choose $b'>b$ such that $[b,b')$ does not meet $A$. Let $U$ be the union of the $[a,a')$ and $V$ the union of the $[b,b')$. They are open and contain $A$ and $B$. If $[a,a')$ and $[b,b')$ had a common point and $a<b$, then $b\in[a,a')$, which is excluded. The case $b<a$ is the same, and $a\ne b$. So $U$ and $V$ are disjoint.
+
+  *The product is not normal*
+
+  In $S\times S$ let $D=\{(x,-x):x\in\mathbb R\}$. The set $D$ is closed. For each $x$ the open set $[x,x+1)\times[-x,-x+1)$ meets $D$ only in $(x,-x)$. So every subset of $D$ is closed in $S\times S$. Let $A$ be the set of the points $(x,-x)$ with rational $x$ and $B$ the set of those with irrational $x$. Suppose that $U\supseteq A$ and $V\supseteq B$ are disjoint open sets. For $n\ge1$ let $E_n$ be the set of the irrational $x$ with $\bigl[x,x+\frac1n\bigr)\times\bigl[-x,-x+\frac1n\bigr)\subseteq V$. Every irrational number is in some $E_n$. So $\mathbb R$ is the union of the closures $\overline{E_n}$ in the usual topology and of countably many sets $\{q\}$ with $q\in\mathbb Q$. By [[ana.fourier.baire]] some $\overline{E_n}$ contains an interval. Let $r$ be a rational number inside this interval, and choose $m$ with $\bigl[r,r+\frac1m\bigr)\times\bigl[-r,-r+\frac1m\bigr)\subseteq U$. There is $x\in E_n$ with $|x-r|<\min\bigl(\frac1m,\frac1n\bigr)$. The point
+  $$\bigl(\max(x,r),\ \max(-x,-r)\bigr)$$
+  lies in both products of intervals, so in $U\cap V$. This is a contradiction.
+
+  *What is true*
+
+  The space $S\times S$ is completely regular, because $S$ is and products keep this property. The product of a compact Hausdorff space with a compact Hausdorff space is normal, since it is compact again.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: top.metrisation.false-product
+requires:
+- atom: ana.fourier.baire
+  capability: apply
+  reason: Find an interval in which points with neighbourhoods of a fixed size are dense.
+- atom: top.metrisation.completely-regular
+  capability: apply
+  reason: See which separation property the square still has.
+parts:
+- id: s-is-normal
+  title: S is normal
+- id: the-product-is-not-normal
+  title: The product is not normal
+- id: what-is-true
+  title: What is true

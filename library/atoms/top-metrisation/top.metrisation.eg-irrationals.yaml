@@ -1,0 +1,32 @@
+id: top.metrisation.eg-irrationals
+kind: example
+cluster: top-metrisation
+status: draft
+title: Irrational and rational numbers
+gist: The irrational numbers have a complete metric that gives the usual topology, and the rational numbers have
+  none.
+body: |-
+  *The irrational numbers*
+
+  Let $Y=\mathbb R\setminus\mathbb Q$. This is the intersection of the countably many open sets $\mathbb R\setminus\{q\}$ with $q\in\mathbb Q$. So $Y$ is a Polish space, although it is not complete in the usual distance. If $q_1,q_2,\ldots$ is a list of the rational numbers, a complete metric is
+  $$d'(x,y)=|x-y|+\sum_n2^{-n}\min\Bigl(1,\Bigl|\frac1{|x-q_n|}-\frac1{|y-q_n|}\Bigr|\Bigr).$$
+
+  *The rational numbers*
+
+  No complete metric gives $\mathbb Q$ its usual topology. Otherwise $\mathbb Q=\bigcap_nG_n$ with open sets $G_n\subseteq\mathbb R$. Then $\mathbb R$ is the union of the closed sets $\mathbb R\setminus G_n$ and the closed sets $\{q\}$ with $q\in\mathbb Q$. These are countably many. The first ones contain no rational number and the others only one, so none of them contains an interval. This contradicts Baire's theorem [[ana.fourier.baire]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.metrisation.polish
+  capability: apply
+  reason: Decide the question by looking for countably many open sets.
+- atom: ana.fourier.baire
+  capability: apply
+  reason: The line is not a union of countably many closed sets without interior points.
+parts:
+- id: the-irrational-numbers
+  title: The irrational numbers
+- id: the-rational-numbers
+  title: The rational numbers

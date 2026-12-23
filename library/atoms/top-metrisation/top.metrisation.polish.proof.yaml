@@ -1,0 +1,66 @@
+id: top.metrisation.polish.proof
+kind: proof
+cluster: top-metrisation
+status: draft
+title: Push the missing points to infinity
+gist: One direction adds the inverse distances to the boundary to the metric, and the other looks where the two
+  metrics agree about what is small.
+body: |-
+  *The idea*
+
+  The interval $(0,1)$ is not complete, since a sequence can run to $0$. If one adds the difference of the values of $\frac1x$ to the distance, such a sequence is no longer a Cauchy sequence. For the converse, a point $x$ of the closure belongs to $Y$ if the points of $Y$ near $x$ are close to each other in the complete metric of $Y$.
+
+  *The argument*
+
+  Let $d$ be a complete metric for $X$. For $\varnothing\ne A\subseteq X$ let $d(x,A)=\inf_{a\in A}d(x,a)$. This is a continuous function of $x$.
+
+  *Step 1.* If $Y=\bigcap_nG_n$ with open $G_n$, then the following metric defines the topology of $Y$:
+  $$d'(x,y)=d(x,y)+\sum_n2^{-n}\min\bigl(1,|h_n(x)-h_n(y)|\bigr),\qquad h_n(x)=\frac1{d(x,X\setminus G_n)},$$
+  where we put $h_n=0$ if $G_n=X$. The set $X\setminus G_n$ is closed, so $d(x,X\setminus G_n)>0$ for $x\in Y$, and $h_n$ is continuous on $Y$. It is clear that $d'$ is a metric. As $d\le d'$, a sequence that converges for $d'$ converges for $d$. If $x_k\to x$ in $Y$ for $d$, then $h_n(x_k)\to h_n(x)$ for all $n$, and so $d'(x_k,x)\to0$, since the sum converges uniformly.
+
+  *Step 2.* Condition (b) implies (a). Let $(x_k)$ be a Cauchy sequence for the metric $d'$ of Step 1. It is one for $d$, so it has a limit $x\in X$. For each $n$ with $G_n\ne X$ the numbers $h_n(x_k)$, $k=1,2,\ldots$, form a Cauchy sequence, so they are bounded. So the numbers $d(x_k,X\setminus G_n)$ have a positive lower bound, and $d(x,X\setminus G_n)>0$. Hence $x\in G_n$ for all $n$, which means $x\in Y$, and $x_k\to x$ for $d'$ by Step 1. So $d'$ is complete. Moreover $X$ has a countable basis by [[top.base.construct]]. The intersections of its sets with $Y$ are a countable basis of $Y$. Choose a point in each of them that is not empty. These points are dense in $Y$.
+
+  *Step 3.* Let $e$ be a complete metric for the topology of $Y$, and let $G_n$ be the union of all open $O\subseteq X$ such that $e(y,y')\le\frac1n$ for all $y,y'\in O\cap Y$; then $G_n$ is open, and $Y\subseteq G_n$. Let $y\in Y$. The ball for $e$ around $y$ with radius $\frac1{2n}$ is open in $Y$, so it is $O\cap Y$ with an open $O\subseteq X$. Two points of this ball have a distance of at most $\frac1n$. So $y\in O\subseteq G_n$.
+
+  *Step 4.* Condition (a) implies (b). If $Y=\varnothing$, take $G_n=\varnothing$. Otherwise let $G_n$ be as in Step 3 and $H_n=\bigl\{x\in X:d(x,Y)<\frac1n\bigr\}$. These sets are open and contain $Y$. We show that $Y=\bigcap_n(G_n\cap H_n)$. Let $x$ be in this intersection. Then $d(x,Y)=0$. For each $n$ choose an open $O_n$ as in Step 3 with $x\in O_n$. The set $O_1\cap\cdots\cap O_n$ is a neighbourhood of $x$, so it contains some $y_n\in Y$ with $d(x,y_n)<\frac1n$. For $k,l\ge n$ both $y_k$ and $y_l$ lie in $O_n\cap Y$, so $e(y_k,y_l)\le\frac1n$. So $(y_n)$ is a Cauchy sequence for $e$, and it has a limit $y\in Y$. As $e$ defines the topology of $Y$, $y_n\to y$ also in $X$. But $y_n\to x$ in $X$. So $x=y\in Y$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.metrisation.polish
+requires:
+- atom: top.base.construct
+  capability: apply
+  reason: A subspace of a separable metric space has a countable basis, and so a countable dense subset.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'If $Y=\bigcap_nG_n$ with open $G_n$, then the following metric defines the topology of $Y$: $d''(x,y)=d(x,y)+\sum_n2^{-n}\min\bigl(1,|h_n(x)-h_n(y)|\bigr),\qquad
+    h_n(x)=\frac1{d(x,X\setminus G_n)}$.'
+  title: A new metric on an intersection of open sets
+- id: s2
+  output: Condition (b) implies (a).
+  title: The new metric is complete
+  after:
+  - s1
+- id: s3
+  output: Let $e$ be a complete metric for the topology of $Y$, and let $G_n$ be the union of all open $O\subseteq
+    X$ such that $e(y,y')\le\frac1n$ for all $y,y'\in O\cap Y$; then $G_n$ is open, and $Y\subseteq G_n$.
+  title: The set where the complete metric is small
+- id: s4
+  output: Condition (a) implies (b).
+  title: This set is the given one
+  after:
+  - s3
+hypotheses:
+- hypothesis: $X$ is complete in some metric.
+  used_in:
+  - s2
+- hypothesis: $X$ has a countable dense subset.
+  used_in:
+  - s2
+  note: It is needed only for the countable dense subset of $Y$.

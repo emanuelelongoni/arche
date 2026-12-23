@@ -1,0 +1,67 @@
+id: top.metrisation.ultrafilters.proof
+kind: proof
+cluster: top-metrisation
+status: draft
+title: Extend a map by taking limits
+gist: An ultrafilter on the set is carried to an ultrafilter on the target, and in a compact Hausdorff space this
+  has exactly one limit.
+body: |-
+  *The idea*
+
+  An ultrafilter on $X$ is a way to choose, for every division of $X$ into two parts, one of the parts. A map $f$ carries these choices to $K$, and there they single out one point.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $\widehat A\cap\widehat B=\widehat{A\cap B}$ and $\widehat X=\beta X$. So these sets are a basis of a topology. The complement of $\widehat A$ is $\widehat{X\setminus A}$, so $\widehat A$ is closed too. If $\mathcal U\ne\mathcal V$, there is $A\in\mathcal U$ with $A\notin\mathcal V$, and $\widehat A$ and $\widehat{X\setminus A}$ separate the two points. For compactness it is enough to consider a covering by sets $\widehat{A_i}$. Suppose that no finite part of it covers $\beta X$. Then finitely many of the sets $X\setminus A_i$ always have a common point: if $X=A_{i_1}\cup\cdots\cup A_{i_r}$, then every ultrafilter contains one of these sets, and the finitely many $\widehat{A_{i_k}}$ would cover $\beta X$. In particular $X\ne\varnothing$. By [[top.compact.ultrafilter]] some ultrafilter contains all $X\setminus A_i$. It lies in no $\widehat{A_i}$, a contradiction.
+
+  *Step 2.* Part (b) holds. For $x\ne x'$ the set $\{x\}$ belongs to $e(x)$ and not to $e(x')$. A nonempty basic set $\widehat A$ has $A\ne\varnothing$, and it contains $e(x)$ for $x\in A$. So the image is dense. An ultrafilter that contains $\{x\}$ contains exactly the sets with the element $x$. So $\{e(x)\}=\widehat{\{x\}}$ is open.
+
+  *Step 3.* For $\mathcal U\in\beta X$ there is exactly one $y\in K$ such that $f^{-1}(V)\in\mathcal U$ for every open $V$ with $y\in V$. The sets $B\subseteq K$ with $f^{-1}(B)\in\mathcal U$ form an ultrafilter on $K$. By [[top.compact.ultrafilter]] it converges to some $y$, which is the assertion. If it also converged to $y'\ne y$, then disjoint open sets around $y$ and $y'$ would both belong to it, and so would the empty set.
+
+  *Step 4.* Part (c) holds. Let $\bar f(\mathcal U)$ be the point $y$ of Step 3. For $\mathcal U=e(x)$ this is $f(x)$, because $f(x)\in V$ implies $x\in f^{-1}(V)$. We show that $\bar f$ is continuous at $\mathcal U$. Let $V$ be open with $y=\bar f(\mathcal U)\in V$. By [[top.sep.compact]], applied to $y$ and the compact set $K\setminus V$, there is an open $W$ with $y\in W$ and $\overline W\subseteq V$. Let $A=f^{-1}(W)$. Then $\mathcal U\in\widehat A$. Let $\mathcal U'\in\widehat A$. Every open $V'$ around $\bar f(\mathcal U')$ has $f^{-1}(V')\in\mathcal U'$, so $f^{-1}(V'\cap W)\in\mathcal U'$, and $V'\cap W\ne\varnothing$. So $\bar f(\mathcal U')\in\overline W\subseteq V$. Two continuous extensions agree on the dense set $e(X)$, so they are equal. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.metrisation.ultrafilters
+requires:
+- atom: top.compact.ultrafilter
+  capability: apply
+  reason: Find ultrafilters that contain given sets, and limits in a compact space.
+- atom: top.sep.compact
+  capability: apply
+  reason: Find a smaller neighbourhood whose closure lies in a given one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The topology
+- id: s2
+  output: Part (b) holds.
+  title: The points of the set
+  after:
+  - s1
+- id: s3
+  output: For $\mathcal U\in\beta X$ there is exactly one $y\in K$ such that $f^{-1}(V)\in\mathcal U$ for every
+    open $V$ with $y\in V$.
+  title: The limit
+- id: s4
+  output: Part (c) holds.
+  title: The extension
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $K$ is compact.
+  used_in:
+  - s3
+  - s4
+- hypothesis: $K$ is a Hausdorff space.
+  used_in:
+  - s3
+  - s4

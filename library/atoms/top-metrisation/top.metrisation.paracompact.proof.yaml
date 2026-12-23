@@ -1,0 +1,58 @@
+id: top.metrisation.paracompact.proof
+kind: proof
+cluster: top-metrisation
+status: draft
+title: The first set that contains a point
+gist: Order the sets of the covering, give each point to the first set that contains it, and work with smaller and
+  smaller balls.
+body: |-
+  *The idea*
+
+  Order the index set such that every nonempty subset has a first element. A point $x$ is given to the first $C_\alpha$ that contains it. A small ball around $x$ is still in $C_\alpha$. For balls of a fixed size, those given to different sets stay apart from each other. This proof is due to M. E. Rudin.
+
+  *The argument*
+
+  Choose a well-ordering of $I$. We define $D_{\alpha,n}$ for all $\alpha$ by induction on $n$. Let $D_{\alpha,n}$ be the union of the balls $B(x,2^{-n})$ for all $x\in X$ with the following three properties.
+
+  (1) $\alpha$ is the least index with $x\in C_\alpha$.
+
+  (2) $x\notin D_{\beta,j}$ for all $j<n$ and all $\beta\in I$.
+
+  (3) $B(x,3\cdot2^{-n})\subseteq C_\alpha$.
+
+  *Step 1.* The sets $D_{\alpha,n}$ are open, $D_{\alpha,n}\subseteq C_\alpha$, and they cover $X$. The first two assertions are clear from the definition and from (3). Let $x\in X$, let $\alpha$ be the least index with $x\in C_\alpha$, and choose $n$ so large that (3) holds. If (2) holds, then $x\in D_{\alpha,n}$. If (2) does not hold, then $x$ is in some $D_{\beta,j}$.
+
+  *Step 2.* Part (b) holds. Let $\alpha<\beta$, $p\in B(x,2^{-n})$ and $q\in B(y,2^{-n})$, where $x$ satisfies the three conditions for $\alpha$ and $y$ satisfies them for $\beta$. By (3) $B(x,3\cdot2^{-n})\subseteq C_\alpha$. By (1) $y\notin C_\alpha$. So $d(x,y)\ge3\cdot2^{-n}$, and $d(p,q)>2^{-n}$.
+
+  *Step 3.* Part (a) holds. Let $x\in X$. By Step 1 there are $\beta$, $j$ and $k\ge1$ with $B(x,2^{-k})\subseteq D_{\beta,j}$. We show that the ball $B=B(x,2^{-j-k})$ meets no $D_{\alpha,n}$ with $n\ge j+k$, and for each $n<j+k$ at most one. Let $n\ge j+k$, and let $B(y,2^{-n})$ be one of the balls whose union is $D_{\alpha,n}$. As $n>j$, (2) says $y\notin D_{\beta,j}$. So $d(x,y)\ge2^{-k}$. But $2^{-j-k}+2^{-n}\le2^{-k-1}+2^{-k-1}=2^{-k}$. So this ball does not meet $B$. Now let $n<j+k$. Two points of $B$ have a distance less than $2\cdot2^{-j-k}\le2^{-n}$. By Step 2 they cannot belong to $D_{\alpha,n}$ and $D_{\alpha',n}$ with $\alpha\ne\alpha'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.metrisation.paracompact
+requires:
+- atom: top.weights.finite
+  capability: apply
+  reason: Count the pairs of indices whose sets meet a given ball.
+- atom: grp.order.well-ordering-theorem
+  capability: apply
+  reason: Choose a well-ordering of the index set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sets $D_{\alpha,n}$ are open, $D_{\alpha,n}\subseteq C_\alpha$, and they cover $X$.
+  title: The sets cover the space
+- id: s2
+  output: Part (b) holds.
+  title: Distances
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Local finiteness
+  after:
+  - s2

@@ -1,0 +1,48 @@
+id: x.top.metrisation.no-limits.solution
+kind: solution
+cluster: top-metrisation
+status: draft
+title: A function that alternates along the sequence
+gist: A function with two values may be chosen freely on the numbers, and its extension cannot follow a convergent
+  sequence.
+body: |-
+  *The answer*
+
+  No sequence of this kind converges, so $\beta\mathbb N$ is a compact space in which some sequences have no convergent subsequence.
+
+  *The argument*
+
+  *Step 1.* If $n_1,n_2,\ldots$ are different natural numbers, then $e(n_1),e(n_2),\ldots$ does not converge in $\beta\mathbb N$. Let $f:\mathbb N\to\{0,1\}$ with $f(n_k)=1$ for even $k$ and $f(n)=0$ for all other $n$. This is possible because the $n_k$ are different. The discrete space $\{0,1\}$ is a compact Hausdorff space. By [[top.metrisation.ultrafilters]] there is a continuous $\bar f:\beta\mathbb N\to\{0,1\}$ with $\bar f(e(n))=f(n)$. If the sequence converged to $\mathcal U$, the numbers $\bar f(e(n_k))$ would converge to $\bar f(\mathcal U)$. But they are $0,1,0,1,\ldots$
+
+  *Step 2.* The space $\beta\mathbb N$ is compact, and its topology does not come from a metric. It is compact by [[top.metrisation.ultrafilters]]. If its topology came from a metric, then by [[top.compact.three-forms]] the sequence $e(1),e(2),\ldots$ would have a convergent subsequence. This is excluded by Step 1. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.top.metrisation.no-limits
+requires:
+- atom: top.metrisation.ultrafilters
+  capability: apply
+  reason: Extend a function with the values 0 and 1 to the whole space.
+- atom: top.compact.three-forms
+  capability: apply
+  reason: In a compact metric space every sequence has a convergent subsequence.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $n_1,n_2,\ldots$ are different natural numbers, then $e(n_1),e(n_2),\ldots$ does not converge in $\beta\mathbb
+    N$.
+  title: No convergence
+- id: s2
+  output: The space $\beta\mathbb N$ is compact, and its topology does not come from a metric.
+  title: No metric
+  after:
+  - s1
+hypotheses:
+- hypothesis: The $n_k$ are different.
+  used_in:
+  - s1

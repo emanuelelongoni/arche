@@ -80,3 +80,11 @@ hypotheses:
 - hypothesis: $\hat f(S)=0$ for $|S|>d$ in part (c)
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/YesNoFunctions/Bonami.lean
+  declaration: Arche.Lessons.YesNoFunctions.Bonami.bonami
+  scope: All of (a) to (d), with (c) for every real d ≥ 0. As in the text, (b) is proved by induction on n from
+    the expansion f = g + x_n h, with the Cauchy–Schwarz inequality for the mixed term; (c) applies (b) to the function
+    with coefficients 3^(|S|/2) f̂(S); (d) uses the symmetry of T and Hölder's inequality with the exponents 4/3
+    and 4, both inequalities taken from Mathlib for sums and divided by powers of 2^n. The example in the remarks
+    is not formalised.

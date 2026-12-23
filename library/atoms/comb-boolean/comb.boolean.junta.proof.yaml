@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  Let $I=I(f)$. If $I=0$, then $n=0$ or $\operatorname{Var}(f)=0$ by [[comb.boolean.influence]] (b). So $f$ is constant, and one takes $J=\varnothing$ and $g=f$. Let $I>0$. Let
+  Let $I=I(f)$. If $n=0$, then $f$ is constant. If $n\ge1$ and $I=0$, then $\operatorname{Var}(f)=0$ by [[comb.boolean.influence]] (b), and $f$ is constant again. In both cases one takes $J=\varnothing$ and $g=f$. Let $I>0$. Let
   $$d=\frac{2I}\varepsilon,\qquad\tau=\frac{9^{-d}}{d^2},\qquad J=\{i:\operatorname{Inf}_i(f)\ge\tau\}.$$
 
   *Step 1.* We have $|J|\le e^{5d}=e^{10I/\varepsilon}$. The sum of the influences is $I$, so $|J|\tau\le I$. As $\varepsilon\le1$, we have $I=\frac{\varepsilon d}2\le d$. So $|J|\le d^3\,9^d$. By [[ana.ineq.exponential-tangent]] $\frac{2d}3\le e^{2d/3-1}$. Since $e>\frac32$, we get $d\le\frac3{2e}e^{2d/3}\le e^{2d/3}$ and $d^3\le e^{2d}$. Moreover $9<e^3$. So $|J|\le e^{2d}e^{3d}$.
@@ -81,3 +81,11 @@ hypotheses:
   used_in:
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/YesNoFunctions/Junta.lean
+  declaration: Arche.Lessons.YesNoFunctions.Junta.friedgut
+  scope: The full statement with the bound e^(10 I(f)/ε), for every n ≥ 0 and 0 < ε ≤ 1. As in the text, J consists
+    of the coordinates with influence at least τ = 9^(−d)/d² for d = 2I(f)/ε, the squares of the coefficients at
+    large sets and at small sets outside J are bounded by ε/2 each, and g is the sign of the part of the expansion
+    inside J. For I(f) = 0 the function is shown to be constant from Var(f) ≤ I(f), without a separate case n =
+    0.

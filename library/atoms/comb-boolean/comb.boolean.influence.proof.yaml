@@ -62,6 +62,7 @@ hypotheses:
 - hypothesis: $n\ge1$
   used_in:
   - s3
+  - s4
 - hypothesis: $f$ is a yes-no function in part (c)
   used_in:
   - s3
@@ -69,3 +70,10 @@ hypotheses:
 - hypothesis: $A$ is not empty
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/YesNoFunctions/Influence.lean
+  declaration: Arche.Lessons.YesNoFunctions.Influence.influence
+  scope: All of (a), (b) and (c) for n ≥ 1. Steps 1 and 2 are the lemmas of InfluenceCoefficients.lean; step 3 counts
+    the points where a coordinate decides and pairs them; step 4 uses n|A| = 2e + b with the certified edge bound,
+    and k|A| border pairs in the case of equality. A border pair is counted as the ordered pair (x, y) with x in
+    A and y outside A. The comparison of (b) and (c) in the remarks is not formalised.

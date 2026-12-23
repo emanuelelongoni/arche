@@ -4,6 +4,7 @@ title: Why do all the cosets of a subgroup have the same size?
 status: draft
 commission: the entry "lagrange" in docs/vision/level-2-map.md (level-2 unit "uniform fibres", wave 1, the spine)
 checks: dev.grp.cosets.lagrange.equal-cosets/checks/
+mathematics: dev.grp.cosets.lagrange.equal-cosets/mathematics.yaml
 proof_structure: dev.grp.cosets.lagrange.equal-cosets/proof-structure.yaml
 assumes:
   - {atom: grp.foundations.subgroup, capability: apply}

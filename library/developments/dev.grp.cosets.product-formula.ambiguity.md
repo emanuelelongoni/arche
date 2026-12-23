@@ -4,6 +4,7 @@ title: How many ways can an element of HK be written?
 status: draft
 trial: stage 1 gluing trial, iteration 2; see docs/vision/gluing-trial.md
 checks: dev.grp.cosets.product-formula.ambiguity/checks/
+mathematics: dev.grp.cosets.product-formula.ambiguity/mathematics.yaml
 proof_structure: dev.grp.cosets.product-formula.ambiguity/proof-structure.yaml
 purpose: >-
   For a reader who has met the product formula and one proof of it, and wants command of it:

@@ -1,0 +1,89 @@
+# The mathematics that the reading states in its own prose and that no atom holds, with its certificates (R16).
+- id: m1
+  place: 'The first question to think about'
+  claim: >-
+    In Z/12, among the nine sums of two elements of {0, 1, 2}, the elements 0, 1, 2, 3, 4 occur once, twice,
+    three times, twice and once, and no others occur. If H and K are subgroups of a finite group, every element
+    of HK is hk for exactly |H ∩ K| pairs (h, k) in H x K.
+  lean:
+    path: lean/Arche/Developments/ProductFormulaAmbiguity/Claim1.lean
+    declaration: Arche.Developments.ProductFormulaAmbiguity.Claim1.certificate
+    scope: >-
+      Counts the nine pairs in Z/12 by their sum, for every element of Z/12. For subgroups H and K of any finite
+      group, proves that each y in HK is hk for exactly |H ∩ K| pairs in H × K.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m2
+  place: 'The count'
+  claim: >-
+    Let H and K be subgroups of a group of order 60, with 20 and 30 elements. Then H ∩ K has at least 10
+    elements.
+  lean:
+    path: lean/Arche/Developments/ProductFormulaAmbiguity/Claim2.lean
+    declaration: Arche.Developments.ProductFormulaAmbiguity.Claim2.certificate
+    scope: >-
+      The whole claim, for every group of order 60 and every two subgroups with 20 and 30 elements.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m3
+  place: 'The count, note on HK'
+  claim: >-
+    In S_3 the subgroups {e, (1 2)} and {e, (1 3)} have a product set with four elements. It is not a subgroup,
+    since 4 does not divide 6.
+  lean:
+    path: lean/Arche/Developments/ProductFormulaAmbiguity/Claim3.lean
+    declaration: Arche.Developments.ProductFormulaAmbiguity.Claim3.certificate
+    scope: >-
+      Proves that both sets are subgroups of S_3, that their product set has four elements, that S_3 has six and 4
+      does not divide 6, and that no subgroup has this product set as its set of elements.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m4
+  place: 'What the set looks like'
+  claim: >-
+    In the integers let H = 6Z and K = 15Z. Then H + K = 3Z and H ∩ K = 30Z. All four sets are infinite. The set
+    3Z is the union of exactly five cosets of 15Z, and 6Z is the union of exactly five cosets of 30Z.
+  lean:
+    path: lean/Arche/Developments/ProductFormulaAmbiguity/Claim4.lean
+    declaration: Arche.Developments.ProductFormulaAmbiguity.Claim4.certificate
+    scope: >-
+      Proves the sum and the intersection, and that all four sets are infinite. Proves that 3Z is the union of a set
+      of five cosets of 15Z, and that no other set of cosets of 15Z has this union; and the same for 6Z and 30Z.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m5
+  place: 'Why it had to be even, with the question to think about'
+  claim: >-
+    Let H and K be subgroups of a group G. The rule that (h, k) sends g to hgk is an action of H x K on G, with
+    pairs multiplied coordinate by coordinate, exactly when K is abelian. The rule that (h, k) sends g to h g
+    k^(-1) is always an action.
+  lean:
+    path: lean/Arche/Developments/ProductFormulaAmbiguity/Claim5.lean
+    declaration: Arche.Developments.ProductFormulaAmbiguity.Claim5.certificate
+    scope: >-
+      For any two subgroups of any group, proves that (h, k) · g = hgk is an action of the group H × K exactly when
+      any two elements of K commute, and that (h, k) · g = hgk^(-1) always is one.
+    status: certified
+    axioms: [propext, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer
+- id: m6
+  place: 'Something in the middle'
+  claim: >-
+    Let H and K be subgroups of a group G, let g be in G, h, h' in H and k, k' in K. Then hgk = h'gk' exactly
+    when h' = hx and k' = g^(-1) x^(-1) g k for some x in H ∩ gKg^(-1). So each element of HgK is hgk for as
+    many pairs (h, k) as H ∩ gKg^(-1) has elements. If H and K are finite, |HgK| |H ∩ gKg^(-1)| = |H| |K|. For
+    the action in which (h, k) sends g to h g k^(-1), the set HgK is the orbit of g.
+  lean:
+    path: lean/Arche/Developments/ProductFormulaAmbiguity/Claim6.lean
+    declaration: Arche.Developments.ProductFormulaAmbiguity.Claim6.certificate
+    scope: >-
+      For any two subgroups of any group and every g, proves when hgk = h'gk', and that the pairs that give an element
+      of HgK are in bijection with H ∩ gKg^(-1), also for infinite subgroups. For finite H and K proves that HgK is
+      finite and the equation between the sizes. Proves that HgK is the orbit of g.
+    status: certified
+    axioms: [propext, Classical.choice, Quot.sound]
+    written_by: an Opus 5.6 subagent in the writer's session, read against the claim by the writer

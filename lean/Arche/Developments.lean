@@ -7,6 +7,13 @@ import Arche.Developments.LagrangeEqualCosets.Check06
 import Arche.Developments.LagrangeEqualCosets.Check07
 import Arche.Developments.LagrangeEqualCosets.Check08
 import Arche.Developments.LagrangeEqualCosets.Check09
+import Arche.Developments.LagrangeEqualCosets.Claim1
+import Arche.Developments.LagrangeEqualCosets.Claim2
+import Arche.Developments.LagrangeEqualCosets.Claim3
+import Arche.Developments.LagrangeEqualCosets.Claim4
+import Arche.Developments.LagrangeEqualCosets.Claim5
+import Arche.Developments.LagrangeEqualCosets.Claim6
+import Arche.Developments.LagrangeEqualCosets.Claim7
 import Arche.Developments.ProductFormulaAmbiguity.Check01
 import Arche.Developments.ProductFormulaAmbiguity.Check02
 import Arche.Developments.ProductFormulaAmbiguity.Check03
@@ -14,6 +21,12 @@ import Arche.Developments.ProductFormulaAmbiguity.Check04
 import Arche.Developments.ProductFormulaAmbiguity.Check05
 import Arche.Developments.ProductFormulaAmbiguity.Check06
 import Arche.Developments.ProductFormulaAmbiguity.Check07
+import Arche.Developments.ProductFormulaAmbiguity.Claim1
+import Arche.Developments.ProductFormulaAmbiguity.Claim2
+import Arche.Developments.ProductFormulaAmbiguity.Claim3
+import Arche.Developments.ProductFormulaAmbiguity.Claim4
+import Arche.Developments.ProductFormulaAmbiguity.Claim5
+import Arche.Developments.ProductFormulaAmbiguity.Claim6
 import Arche.Developments.OrbitMapFibres.Check01
 import Arche.Developments.OrbitMapFibres.Check02
 import Arche.Developments.OrbitMapFibres.Check03

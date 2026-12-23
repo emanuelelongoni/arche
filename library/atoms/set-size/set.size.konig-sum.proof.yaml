@@ -1,0 +1,49 @@
+id: set.size.konig-sum.proof
+kind: proof
+cluster: set-size
+status: draft
+title: A diagonal through all coordinates
+gist: Each term is too small to reach all values of its own coordinate, so choose a missed value everywhere.
+body: |-
+  *The idea*
+
+  This is Cantor's diagonal argument. The part $X_i$ of the sum cannot reach every value of the $i$-th coordinate. Take a missed value in each coordinate.
+
+  *The argument*
+
+  *Step 1.* There is an injective map from the sum to the product. We may assume $X_i\subseteq Y_i$. Since the sizes differ, we can choose $z_i\in Y_i\setminus X_i$. Send $x\in X_i$ to the element with the coordinate $x$ at $i$ and $z_j$ at all other places $j$. The place $i$ is the only one where the coordinate is not $z_j$. So $i$ and $x$ can be recovered.
+
+  *Step 2.* There is no surjective map $F$ from the sum to the product. For each $i$ the map $X_i\to Y_i$ that sends $x$ to the $i$-th coordinate of $F(x)$ is not surjective, because $|X_i|<|Y_i|$. Choose $y_i\in Y_i$ outside its image. The element $(y_i)_{i\in I}$ of the product is not $F(x)$ for any $x\in X_i$ and any $i$. So the sizes are different.
+
+  *Step 3.* If $\mathbb R=X_0\cup X_1\cup\cdots$, then some $X_n$ has the size of $\mathbb R$. Otherwise $|X_n|<|\mathbb R|$ for all $n$, and by the first two steps $|\mathbb R|\le|\bigsqcup X_n|<|\mathbb R^{\mathbb N}|$. But $|\mathbb R^{\mathbb N}|=|\mathbb R|$ by [[set.size.continuum]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.konig-sum
+requires:
+- atom: set.size.continuum
+  capability: apply
+  reason: Compare the line with sequences of real numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an injective map from the sum to the product.
+  title: An injective map
+- id: s2
+  output: There is no surjective map $F$ from the sum to the product.
+  title: No surjective map
+- id: s3
+  output: If $\mathbb R=X_0\cup X_1\cup\cdots$, then some $X_n$ has the size of $\mathbb R$.
+  title: The line
+  after:
+  - s2
+hypotheses:
+- hypothesis: $|X_i|<|Y_i|$ for every $i$.
+  used_in:
+  - s1
+  - s2

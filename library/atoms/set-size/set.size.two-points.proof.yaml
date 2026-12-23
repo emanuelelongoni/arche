@@ -1,0 +1,60 @@
+id: set.size.two-points.proof
+kind: proof
+cluster: set-size
+status: draft
+title: One line at a time, in a long order
+gist: Before each line only a few points have been chosen, and they cannot block the whole line.
+body: |-
+  *The idea*
+
+  Arrange all lines in a well-ordering in which each line has fewer than $|\mathbb R|$ predecessors. Go through them and add points to a line that does not have two yet. Avoid all places where a third point on some line would arise. Few places are forbidden.
+
+  *The argument*
+
+  *Step 1.* There is a well-ordering of the set of all lines in which each line has fewer than $|\mathbb R|$ predecessors. There are $|\mathbb R|$ lines, since each is given by three real numbers and there are at least that many [[set.size.continuum]]. Take any well-ordering of the lines. If some line has $|\mathbb R|$ predecessors, take the first such line, and use a bijection between the set of its predecessors and the set of all lines.
+
+  *Step 2.* There are sets $S_\ell$ of at most two points on $\ell$, one for each line $\ell$, such that the union $P_\ell$ of all $S_k$ with $k\le\ell$ contains no three points on a line and exactly two points of $\ell$. Suppose that $S_k$ is constructed for all $k<\ell$, and let $P$ be the union of these sets. Three points of $P$ already lie in some $P_k$ with $k<\ell$, so no three are on a line. The set $P$ has fewer than $|\mathbb R|$ points. If two of them lie on $\ell$, let $S_\ell=\varnothing$. Otherwise consider the lines through two points of $P$. By [[set.size.square]] there are fewer than $|\mathbb R|$, since $P$ is finite or $|P\times P|=|P|$. Each meets $\ell$ in at most one point. So there is a point of $\ell$ on none of them and outside $P$. Add it. If there is still only one point on $\ell$, repeat this for the enlarged set.
+
+  *Step 3.* The union $S$ of all $S_\ell$ meets every line in exactly two points. It contains two points of each line $\ell$ by construction. Three points of $S$ lie in one $P_\ell$, so they are not on a line. $\blacksquare$
+
+  *Remarks*
+
+  Nobody can draw this set. The well-ordering comes from the axiom of choice. It is an open question whether such a set can be described by the usual operations of analysis.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.two-points
+requires:
+- atom: set.size.square
+  capability: apply
+  reason: Bound the number of lines through pairs of chosen points.
+- atom: set.size.continuum
+  capability: apply
+  reason: Know the number of points and lines.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a well-ordering of the set of all lines in which each line has fewer than $|\mathbb R|$ predecessors.
+  title: An order of the lines
+- id: s2
+  output: There are sets $S_\ell$ of at most two points on $\ell$, one for each line $\ell$, such that the union
+    $P_\ell$ of all $S_k$ with $k\le\ell$ contains no three points on a line and exactly two points of $\ell$.
+  title: The construction
+  after:
+  - s1
+- id: s3
+  output: The union $S$ of all $S_\ell$ meets every line in exactly two points.
+  title: Every line contains two points
+  after:
+  - s2
+hypotheses:
+- hypothesis: Every line has as many points as $\mathbb R$.
+  used_in:
+  - s2

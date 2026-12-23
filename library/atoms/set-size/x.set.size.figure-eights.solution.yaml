@@ -1,0 +1,42 @@
+id: x.set.size.figure-eights.solution
+kind: solution
+cluster: set-size
+status: draft
+title: Two rational points for each eight
+gist: Mark a rational point inside each loop, and two eights cannot have the same marks.
+body: |-
+  *The answer*
+
+  The set $\mathcal E$ is countable. For circles the answer is no.
+
+  *The argument*
+
+  *Step 1.* Choose for every $E\in\mathcal E$ a point with rational coordinates inside each of its two circles; two different members of $\mathcal E$ have different pairs of points. Suppose that $E$ and $E'$ have the same pair $p,q$, where $p$ lies in the discs of the circles $K\subseteq E$ and $K'\subseteq E'$, and $q$ lies in the discs of the other circles $L\subseteq E$ and $L'\subseteq E'$. The circles $K$ and $K'$ have no common point, but their discs have the common point $p$. So one of the discs lies in the interior of the other, say the disc of $K'$ in that of $K$. The figure $E'$ is connected and does not meet $K$. So all of $E'$ lies inside $K$, and with it $L'$ and its disc. But then $q$ lies inside $K$ and inside $L$, although these two discs have no common interior point. In the other case exchange $E$ and $E'$. So $\mathcal E$ has at most as many members as there are pairs of rational points.
+
+  *Step 2.* There are uncountably many disjoint circles. Take all circles around $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+solves: x.set.size.figure-eights
+requires:
+- atom: set.size.countable-union
+  capability: apply
+  reason: Know that there are countably many pairs of rational points.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Choose for every $E\in\mathcal E$ a point with rational coordinates inside each of its two circles; two
+    different members of $\mathcal E$ have different pairs of points.
+  title: Different eights have different marks
+- id: s2
+  output: There are uncountably many disjoint circles.
+  title: Circles
+hypotheses:
+- hypothesis: No two figures of eight have a common point.
+  used_in:
+  - s1

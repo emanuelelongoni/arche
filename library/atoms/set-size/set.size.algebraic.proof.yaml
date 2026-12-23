@@ -1,0 +1,58 @@
+id: set.size.algebraic.proof
+kind: proof
+cluster: set-size
+status: draft
+title: Count polynomials, then roots
+gist: List the polynomials, attach their finitely many roots, and avoid any list of real numbers.
+body: |-
+  *The idea*
+
+  Each polynomial is a finite list of integers and has finitely many roots.
+
+  *The argument*
+
+  *Step 1.* The algebraic numbers form a countable set. A polynomial with integer coefficients is given by a finite sequence of integers, so there are countably many by [[set.size.countable-union]]. The set of algebraic numbers is the union of their finite sets of roots.
+
+  *Step 2.* The set $\mathbb R$ is uncountable. Let $x_0,x_1,\ldots$ be any sequence of real numbers. Choose a closed interval $I_0$ of positive length that does not contain $x_0$. Divide it into three equal closed parts. The number $x_1$ does not lie in all of them, so choose a part $I_1$ without $x_1$, and so on. By [[ana.line.nested]] there is a number in all $I_n$. It differs from every $x_n$.
+
+  *Step 3.* The real numbers that are not algebraic form an uncountable set. Otherwise $\mathbb R$ would be the union of two countable sets. $\blacksquare$
+
+  *Remarks*
+
+  This proof of Cantor shows that transcendental numbers exist before a single one has been named. To prove it for a given number such as $e$ or $\pi$ is much harder.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.algebraic
+requires:
+- atom: set.size.countable-union
+  capability: apply
+  reason: Count polynomials and unite their sets of roots.
+- atom: ana.line.nested
+  capability: apply
+  reason: Find a number outside a given list.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The algebraic numbers form a countable set.
+  title: Algebraic numbers
+- id: s2
+  output: The set $\mathbb R$ is uncountable.
+  title: Real numbers
+- id: s3
+  output: The real numbers that are not algebraic form an uncountable set.
+  title: The difference
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: A nonzero polynomial has finitely many roots.
+  used_in:
+  - s1

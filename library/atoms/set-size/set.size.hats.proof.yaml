@@ -1,0 +1,42 @@
+id: set.size.hats.proof
+kind: proof
+cluster: set-size
+status: draft
+title: Agreeing on a representative
+gist: Everybody sees the same class of sequences, and all follow the representative they agreed on.
+body: |-
+  *The idea*
+
+  Call two sequences similar if they differ in only finitely many places. Each person sees all colours but one, and so knows the class of the actual sequence. Before the game a representative of each class was chosen.
+
+  *The argument*
+
+  *Step 1.* There are functions $G_n$ as claimed. Call $x,y\in C^{\mathbb N}$ similar if $x_n\ne y_n$ for only finitely many $n$. This is an equivalence relation. Choose a representative $r(K)$ in every class $K$. For $x\in C^{\mathbb N}$ let $G_n(x)$ be the $n$-th term of the representative of the class of $x$. Changing $x_n$ does not change the class. So $G_n(x)$ does not depend on $x_n$. The representative is similar to $x$, so $G_n(x)=x_n$ for all but finitely many $n$. $\blacksquare$
+
+  *Remarks*
+
+  If the colours are chosen at random, each single person is right with probability $\frac1{|C|}$ by any reasonable measure. Yet almost everybody is right. The strategy cannot be measured by probabilities, just like the set in [[set.size.vitali]].
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.hats
+requires:
+- atom: grp.order.choice-formulations
+  capability: apply
+  reason: Choose a representative in every class.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are functions $G_n$ as claimed.
+  title: The strategy
+hypotheses:
+- hypothesis: The axiom of choice holds.
+  used_in:
+  - s1

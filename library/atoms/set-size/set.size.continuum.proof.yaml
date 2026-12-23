@@ -1,0 +1,63 @@
+id: set.size.continuum.proof
+kind: proof
+cluster: set-size
+status: draft
+title: Encoding everything as sets of numbers
+gist: Injective maps in both directions are easy to find, and subsets of a countable set can encode a great deal.
+body: |-
+  *The idea*
+
+  If $M$ is countably infinite, $\mathcal P(M)$ has the size of $\mathcal P(\mathbb N)$. So a countable amount of yes-or-no information can always be stored in one subset of $\mathbb N$.
+
+  *The argument*
+
+  *Step 1.* We have $|\mathbb R|=|\mathcal P(\mathbb N)|$. Send $x\in\mathbb R$ to the set of all rational $q<x$. This is injective by [[ana.line.dense]], and $\mathbb Q$ is countably infinite. Conversely send $A\subseteq\mathbb N$ to $\sum_{n\in A}10^{-n}$. This is injective: if $n$ is the least number at which $A$ and $B$ differ, the sums differ by at least $10^{-n}-\sum_{k>n}10^{-k}>0$. Use [[set.size.schroeder-bernstein]].
+
+  *Step 2.* The sets $\mathbb N^{\mathbb N}$, $\mathbb R^n$ and $\mathbb R^{\mathbb N}$ have this size too. A sequence of subsets $A_0,A_1,\ldots$ of $\mathbb N$ corresponds to the subset of all $(m,k)$ with $k\in A_m$ of $\mathbb N\times\mathbb N$. So $\mathcal P(\mathbb N)^{\mathbb N}$ has the size of $\mathcal P(\mathbb N\times\mathbb N)$ and of $\mathcal P(\mathbb N)$. This gives $|\mathbb R^{\mathbb N}|=|\mathbb R|$. The set $\mathbb R^n$ contains a copy of $\mathbb R$ and has a copy in $\mathbb R^{\mathbb N}$. So does $\mathbb N^{\mathbb N}$, which contains the sequences of zeros and ones, that is, a copy of $\mathcal P(\mathbb N)$.
+
+  *Step 3.* We have $|C(\mathbb R)|=|\mathbb R|$. The constant functions are a copy of $\mathbb R$. A continuous function is determined by its values at the rational numbers, because every real number is a limit of rational ones. So there is an injective map $C(\mathbb R)\to\mathbb R^{\mathbb Q}$, and this has the size of $\mathbb R^{\mathbb N}$.
+
+  *Step 4.* There are more functions $\mathbb R\to\mathbb R$ than real numbers. The functions with the values $0$ and $1$ correspond to the subsets of $\mathbb R$. There is no surjective map $\mathbb R\to\mathcal P(\mathbb R)$ by [[cat.transpose.cantor]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: set.size.continuum
+requires:
+- atom: set.size.schroeder-bernstein
+  capability: apply
+  reason: Combine injective maps in both directions.
+- atom: ana.line.dense
+  capability: apply
+  reason: Determine a real number by the fractions below it.
+- atom: cat.transpose.cantor
+  capability: apply
+  reason: Know that a set has more subsets than elements.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $|\mathbb R|=|\mathcal P(\mathbb N)|$.
+  title: The line and the subsets of the natural numbers
+- id: s2
+  output: The sets $\mathbb N^{\mathbb N}$, $\mathbb R^n$ and $\mathbb R^{\mathbb N}$ have this size too.
+  title: Sequences of numbers and of sets
+  after:
+  - s1
+- id: s3
+  output: We have $|C(\mathbb R)|=|\mathbb R|$.
+  title: Continuous functions
+  after:
+  - s2
+- id: s4
+  output: There are more functions $\mathbb R\to\mathbb R$ than real numbers.
+  title: All functions
+  after:
+  - s1
+hypotheses:
+- hypothesis: Continuous functions are determined by their values at fractions.
+  used_in:
+  - s3

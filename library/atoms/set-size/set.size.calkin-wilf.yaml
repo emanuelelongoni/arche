@@ -1,0 +1,21 @@
+id: set.size.calkin-wilf
+kind: statement
+cluster: set-size
+status: draft
+title: A tree that contains every fraction once
+gist: Two simple rules produce every positive fraction exactly once, already reduced.
+body: Begin with the fraction $\frac11$. Let every fraction $\frac ab$ have two children, the left one $\frac a{a+b}$
+  and the right one $\frac{a+b}b$. The tree that arises contains every positive rational number exactly once, written
+  with coprime numerator and denominator.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: set.size.countable-union
+  capability: read
+  reason: Know that the fractions can be listed.
+relations:
+- relation: illuminates
+  target: set.size.countable-union
+  reason: It lists the positive fractions without repetitions.

@@ -19,7 +19,7 @@ line, an empty line, and the body. The parts of a field are separated by " ; ".
   compares: <proof> <proof> ...
   proves: / refutes: / solves:         inferred from the ID when left out
 
-The output of a step is the first sentence after its number. Parts are the lines of the body that
+The output of a step is the first sentence after its number, with the formula displayed in it. Parts are the lines of the body that
 hold a title alone in italics. A cluster that does not exist needs --scope "<one sentence>".
 """
 from __future__ import annotations
@@ -60,6 +60,18 @@ def first_sentence(text: str) -> str:
         elif c == "." and not in_math and (i + 1 == len(text) or text[i + 1] == " "):
             return text[:i + 1]
     return text
+
+
+def output_of(body: str, step: re.Match) -> str:
+    """The first sentence of a step, with the displayed formula if the sentence runs into one."""
+    sentence = first_sentence(step.group(2))
+    if sentence.endswith((".", "?")):
+        return sentence
+    display = re.match(r"\s*\$\$(.+?)\$\$", body[step.end():], re.S)
+    if not display:
+        return sentence
+    formula = " ".join(display.group(1).split()).removesuffix(r"\qquad").strip().rstrip(".,;")
+    return f"{sentence} ${formula}$."
 
 
 def slug(title: str) -> str:
@@ -123,15 +135,15 @@ def parse(chunk: str, cluster: str, source: str) -> dict:
     parts = [{"id": slug(t), "title": t} for t in PART.findall(atom["body"])]
     if parts:
         atom["parts"] = parts
-    found = STEP.findall(atom["body"])
-    if [int(n) for n, _ in found] != list(range(1, len(found) + 1)):
+    found = list(STEP.finditer(atom["body"]))
+    if [int(m.group(1)) for m in found] != list(range(1, len(found) + 1)):
         raise SystemExit(f"{ident}: steps are not numbered 1, 2, 3, …")
     if titles and len(titles) != len(found):
         raise SystemExit(f"{ident}: {len(titles)} step lines for {len(found)} steps in the body")
     if found:
         atom["steps"] = []
-        for i, (n, text) in enumerate(found):
-            step = {"id": f"s{n}", "output": first_sentence(text)}
+        for i, m in enumerate(found):
+            step = {"id": f"s{m.group(1)}", "output": output_of(atom["body"], m)}
             if titles:
                 step["title"] = titles[i][0]
                 if titles[i][1]:

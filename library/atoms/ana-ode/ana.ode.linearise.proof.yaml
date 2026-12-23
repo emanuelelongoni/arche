@@ -11,11 +11,11 @@ body: |-
 
   *The argument*
 
-  Let $P$ be as in [[ana.ode.stability]], and $V(x)=x^TPx$. There are $c_1,c_2>0$ with $c_1|x|^2\le V(x)\le c_2|x|^2$, the smallest and the largest value of $V$ on the unit sphere.
+  For $n=0$ there is nothing to prove. Let $n\ge1$, let $P$ be as in [[ana.ode.stability]], and $V(x)=x^TPx$. There are $c_1,c_2>0$ with $c_1|x|^2\le V(x)\le c_2|x|^2$, the smallest and the largest value of $V$ on the unit sphere.
 
-  *Step 1.* There is $\varepsilon>0$ such that along each solution $\frac d{dt}V(x(t))\le-\frac12|x(t)|^2$ as long as $|x(t)|\le\varepsilon$. Write $f(x)=Ax+r(x)$. We have $\frac{|r(x)|}{|x|}\to0$ for $x\to0$. So $\frac d{dt}V=x^T(A^TP+PA)x+2x^TPr(x)\le-|x|^2+2\|P\||x||r(x)|$. For small $|x|$ the last term is at most $\frac12|x|^2$.
+  *Step 1.* There is $\varepsilon>0$ such that along each solution $\frac d{dt}V(x(t))\le-\frac12|x(t)|^2$ as long as $|x(t)|\le\varepsilon$. Write $f(x)=Ax+r(x)$. We have $\frac{|r(x)|}{|x|}\to0$ for $x\to0$. So $\frac d{dt}V=x^T(A^TP+PA)x+2x^TPr(x)\le-|x|^2+2\|P\||x||r(x)|$. For small $|x|$ the last term is at most $\frac12|x|^2$. Take $\varepsilon$ also so small that the closed ball with the centre $0$ and the radius $2\varepsilon$ lies in $U$.
 
-  *Step 2.* If $c_2|x(0)|^2<c_1\varepsilon^2$, then $|x(t)|<\varepsilon$ for all $t\ge0$, and the solution exists for all $t\ge0$. As long as $|x|\le\varepsilon$, $V$ does not increase. So $c_1|x(t)|^2\le V(x(t))\le V(x(0))<c_1\varepsilon^2$. So the solution never reaches the sphere of radius $\varepsilon$. By [[ana.contract.picard]] there is $h>0$ such that one can continue a solution from each point with $|x|\le\varepsilon$ for the time $h$, if $\varepsilon$ is small enough. So it never ends.
+  *Step 2.* If $c_2|x(0)|^2<c_1\varepsilon^2$, then $|x(t)|<\varepsilon$ for all $t\ge0$, and the solution exists for all $t\ge0$. As long as $|x|\le\varepsilon$, $V$ does not increase. So $c_1|x(t)|^2\le V(x(t))\le V(x(0))<c_1\varepsilon^2$. So the solution never reaches the sphere of radius $\varepsilon$. By [[ana.contract.picard]] there is $h>0$ such that one can continue a solution from each point with $|x|\le\varepsilon$ for the time $h$. So it never ends.
 
   *Step 3.* The inequality holds. We have $\frac d{dt}V\le-\frac12|x|^2\le-\frac1{2c_2}V$. So $V(x(t))e^{t/(2c_2)}$ does not increase, and $c_1|x(t)|^2\le c_2e^{-t/(2c_2)}|x(0)|^2$. $\blacksquare$
 source:
@@ -51,3 +51,14 @@ steps:
   title: The speed
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/LinearOde/Linearise.lean
+  declaration: Arche.Lessons.LinearOde.Linearise.linearise
+  scope: 'The whole statement for an open U ∋ 0 of ℝⁿ with the Euclidean norm (n = 0 allowed), where A is the matrix
+    of the partial derivatives of f at 0 and its eigenvalues are those of the complex matrix. "Exists for all t
+    ≥ 0" means: a solution on [0, ∞) with values in U starts at each point with |q| ≤ δ, and each solution on an
+    interval J ∋ 0 with |y(0)| ≤ δ agrees on J ∩ [0, ∞) with a solution on [0, ∞); the inequality holds for all
+    solutions on all such J. The steps are those of the text with V(x) = xᵀPx (Lyapunov.lean): c₁ and c₂ from the
+    unit sphere, the estimate of the remainder r, the first time on the sphere of radius ε, continuation by a fixed
+    time h from the certificate of ana.contract.picard, and V(x(t))e^{t/(2c₂)}. The certificate also uses that solutions
+    with the same start agree.'

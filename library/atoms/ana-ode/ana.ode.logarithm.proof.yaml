@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. Let $M=D+N$ with a diagonalisable $D$, a nilpotent $N$ and $DN=ND$. The eigenvalues of $D$ are those of $M$, so $D$ is invertible. Then $M=D(1+R)$ with $R=D^{-1}N$, which is nilpotent and commutes with $D$. Let $q$ be a polynomial such that $q(\lambda)$ is a logarithm of $\lambda$ for each eigenvalue $\lambda$ of $D$. Then $\exp(q(D))=D$. Let $R'=R-\frac{R^2}2+\frac{R^3}3-\cdots$, a finite sum. The identity $\exp(\ln(1+z))=1+z$ between power series gives $\exp(R')=1+R$. The matrices $q(D)$ and $R'$ commute. So $B=q(D)+R'$ has the required property.
+  *Step 1.* Part (a) holds. Let $M=D+N$ with a diagonalisable $D$, a nilpotent $N$ and $DN=ND$. Each eigenvalue $\lambda$ of $D$ is an eigenvalue of $M$: $N$ maps the eigenspace of $D$ for $\lambda$ to itself and is nilpotent, so $Nv=0$ for some $v\ne0$ in it, and $Mv=\lambda v$. As $M$ is invertible, $\lambda\ne0$, and $D$ is invertible. Then $M=D(1+R)$ with $R=D^{-1}N$, which is nilpotent and commutes with $D$. Let $q$ be a polynomial such that $q(\lambda)$ is a logarithm of $\lambda$ for each eigenvalue $\lambda$ of $D$. Then $\exp(q(D))=D$ by (d) of [[ana.ode.exponential]]. Let $R'=R-\frac{R^2}2+\frac{R^3}3-\cdots$, a finite sum. The identity $\exp(\ln(1+z))=1+z$ between power series gives $\exp(R')=1+R$. The matrices $q(D)$ and $R'$ commute. By (c) there $B=q(D)+R'$ has the required property.
 
-  *Step 2.* Part (b) holds. The function $X$ exists for all $t$, because the equation is linear, and it is unique by [[ana.contract.gronwall]]. Its values are invertible: if $X(t_1)v=0$, then $X(t)v$ is a solution that is $0$ at $t_1$, so $v=X(0)v=0$. The functions $X(t+T)$ and $X(t)X(T)$ satisfy the same equation and agree for $t=0$. So they are equal. Choose $B$ with $\exp(TB)=X(T)$ by (a), and let $Q(t)=X(t)\exp(-tB)$. Then $Q(t+T)=X(t)X(T)\exp(-TB)\exp(-tB)=Q(t)$. $\blacksquare$
+  *Step 2.* Part (b) holds. The function $X$ exists for all $t$: let $X_0=1$ and $X_{k+1}(t)=1+\int_0^tA(s)X_k(s)\,ds$. If $\|A(s)\|\le K$ for $|s|\le b$, then $\|X_{k+1}(t)-X_k(t)\|\le\frac{(K|t|)^{k+1}}{(k+1)!}$ for $|t|\le b$ by induction. So the $X_k$ converge uniformly on $[-b,b]$, and the limit $X$ satisfies $X(t)=1+\int_0^tA(s)X(s)\,ds$. It is unique by [[ana.contract.gronwall]]. Its values are invertible: if $X(t_1)v=0$, then $X(t)v$ is a solution that is $0$ at $t_1$, so $v=X(0)v=0$. The functions $X(t+T)$ and $X(t)X(T)$ satisfy the same equation and agree for $t=0$. So they are equal. Choose $B$ with $\exp(TB)=X(T)$ by (a), and let $Q(t)=X(t)\exp(-tB)$. Then $Q(t+T)=X(t)X(T)\exp(-TB)\exp(-tB)=Q(t)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
@@ -23,6 +23,9 @@ requires:
 - atom: lin.operator.jordan-chevalley
   capability: apply
   reason: Split the matrix into two parts that commute.
+- atom: ana.ode.exponential
+  capability: apply
+  reason: Know the rules for the exponential of a matrix.
 - atom: ana.contract.gronwall
   capability: apply
   reason: Know that a linear system has only one solution.
@@ -40,3 +43,13 @@ steps:
   title: One period
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/LinearOde/Floquet.lean
+  declaration: Arche.Lessons.LinearOde.Floquet.logarithm
+  scope: 'Both parts for complex n×n matrices (n = 0 allowed). (a), in MatrixLogarithm.lean, follows the text: M
+    = D(1+R), a polynomial q that interpolates the logarithm at the eigenvalues, exp(q(D)) = D, and the finite sum
+    R'' = R − R²/2 + ⋯ with exp(R'') = 1 + R. The identity exp(ln(1+z)) = 1+z of formal power series is Mathlib''s;
+    its use for a nilpotent matrix is proved. (b): X exists on the whole line (Picard iteration for the linear equation
+    on [0, n], continued to both sides) and is unique by Grönwall''s inequality, in the form of the certificate
+    of ana.contract.dependence; its values are invertible, X(t+T) = X(t)X(T), and Q(t) = X(t)exp(−tB) has the period
+    T, for all real t. A(t) is continuous, and that Q is continuous is, as in the text, not stated.'

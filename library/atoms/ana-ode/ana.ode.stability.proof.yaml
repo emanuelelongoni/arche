@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* (1) implies (2). By [[lin.operator.jordan-chevalley]] $A=D+N$ with a diagonalisable $D$, a nilpotent $N$ and $DN=ND$. In a basis of eigenvectors $\exp(tD)$ is diagonal with the entries $e^{\lambda_it}$. Let $\alpha>0$ be such that all real parts are less than $-2\alpha$. Then $\|\exp(tD)\|\le C_1e^{-2\alpha t}$. As $\|\exp(tN)\|$ is at most a polynomial in $t$, $e^{-\alpha t}\|\exp(tN)\|$ is bounded for $t\ge0$.
+  *Step 1.* (1) implies (2). By [[lin.operator.jordan-chevalley]] $A=D+N$ with a diagonalisable $D$, a nilpotent $N$ and $DN=ND$. In a basis of eigenvectors $\exp(tD)$ is diagonal with the entries $e^{\lambda_it}$. Each $\lambda_i$ is an eigenvalue of $A$: $N$ maps the eigenspace of $D$ for $\lambda_i$ to itself and is nilpotent, so $Nv=0$ for some $v\ne0$ in it, and $Av=\lambda_iv$. Let $\alpha>0$ be such that all real parts are less than $-2\alpha$. Then $\|\exp(tD)\|\le C_1e^{-2\alpha t}$. As $\|\exp(tN)\|$ is at most a polynomial in $t$, $e^{-\alpha t}\|\exp(tN)\|$ is bounded for $t\ge0$.
 
-  *Step 2.* (2) implies (3), and (3) implies (1). The first is clear. If $Av=\lambda v$ with $v\ne0$, then $e^{\lambda t}v$ is a solution, and it tends to $0$ only if $\operatorname{Re}\lambda<0$.
+  *Step 2.* (2) implies (3), and (3) implies (1). By [[ana.ode.exponential]] each solution is $x(t)=\exp(tA)x(0)$, so (2) implies (3). If $Av=\lambda v$ with $v\ne0$, then $e^{\lambda t}v$ is a solution, and it tends to $0$ only if $\operatorname{Re}\lambda<0$.
 
   *Step 3.* The matrix $P$ has the properties. The integral converges by (2). It is symmetric, and $x^TPx=\int_0^\infty|\exp(tA)x|^2dt>0$ for $x\ne0$. We have
   $$A^TP+PA=\int_0^\infty\frac d{dt}\bigl(\exp(tA)^T\exp(tA)\bigr)dt=0-1=-1.$$
@@ -27,6 +27,9 @@ requires:
 - atom: lin.operator.jordan-chevalley
   capability: apply
   reason: Split the matrix into two parts that commute.
+- atom: ana.ode.exponential
+  capability: apply
+  reason: Know the rules for the exponential of a matrix.
 parts:
 - id: idea
   title: The idea
@@ -44,3 +47,13 @@ steps:
   title: The matrix P
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/LinearOde/Stability.lean
+  declaration: Arche.Lessons.LinearOde.Stability.stability
+  scope: 'For every complex n×n matrix (n = 0 allowed) the three conditions are equivalent, and for a real matrix
+    that satisfies them the integral P converges and is symmetric and positive definite with AᵀP + PA = −1. Same
+    route: Jordan–Chevalley splitting A = D + N, exp(tA) = exp(tD)exp(tN), a diagonal bound e^{−2αt} and the finite
+    series for exp(tN); the solution e^{μt}v for (3) ⇒ (1); the integral of the derivative of exp(tA)ᵀexp(tA) for
+    the matrix P. That the eigenvalues of D are eigenvalues of A, which the text uses silently, is proved in SplitExponential.lean.
+    The norm of a matrix is the operator norm for the maximum norm, and the solutions in (3) are defined on the
+    whole line.'

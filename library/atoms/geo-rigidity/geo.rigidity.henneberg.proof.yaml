@@ -74,3 +74,15 @@ steps:
   - s2
   - s3
   - s5
+hypotheses:
+- hypothesis: The graph has at least two vertices
+  used_in:
+  - s6
+lean:
+  path: lean/Arche/Lessons/Rigidity/Henneberg.lean
+  declaration: Arche.Lessons.Rigidity.Henneberg.henneberg
+  scope: 'The full equivalence for graphs on a finite set with at least two vertices. The graphs that arise are
+    an inductive family closed under isomorphism, in which each move adds one new vertex to the vertex set. All
+    six steps are followed: the moves keep the counts (Counts.lean of the same folder), a vertex of degree 2 or
+    3 exists, removal in degree 2, unions of tight sets, the three blocked pairs in degree 3 with the count of their
+    union, and induction on the number of vertices.'

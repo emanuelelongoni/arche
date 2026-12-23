@@ -94,3 +94,20 @@ steps:
   - s1
   - s2
   - s6
+hypotheses:
+- hypothesis: $n\ge2$
+  used_in:
+  - s1
+  - s2
+  - s7
+lean:
+  path: lean/Arche/Lessons/Rigidity/Laman.lean
+  declaration: Arche.Lessons.Rigidity.Laman.laman
+  scope: 'The equivalence of (a), (b) and (c) for graphs on a finite set V with at least two vertices; the polynomial
+    in (c) is an integer polynomial in the variables indexed by V × {0,1}, and points of the plane are functions
+    Fin 2 → ℝ with the dot product. All seven steps are followed (steps 1 to 6 in Placement.lean of the same folder):
+    rank and rigidity by Maxwell''s count, the counts for independent rods, general positions by a product of polynomials
+    that are not 0, the balance of forces at the new joint in the two moves, induction along the certified construction
+    of Henneberg, and a determinant with integer coefficients from the certified theorem on minors. The remark on
+    coordinates that are algebraically independent over ℚ is the theorem generic in the same file; the remarks after
+    the proof are not formalised.'

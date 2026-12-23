@@ -12,21 +12,21 @@ body: |-
 
   *The argument*
 
-  Let $\omega$ be a stress, and let $V$, $E$, $F$ be the numbers of vertices, edges and facets of $P$. For a facet $f$ and a vertex $v$ of $f$ exactly two edges of $f$ meet in $v$. Suppose that each edge has been given a sign $+$ or $-$. We say that there is a *change* at $(v,f)$ if these two edges have different signs. We give each edge $e$ with $\omega_e>0$ the sign $+$ and each edge with $\omega_e<0$ the sign $-$. The edges with $\omega_e=0$ get any signs.
+  Let $\omega$ be a stress, and let $V$, $E$, $F$ be the numbers of vertices, edges and facets of $P$. A facet is a convex polygon, and by [[geo.polytopes.faces]] its sides are edges of $P$ and its corners are vertices of $P$. So for a facet $f$ and a vertex $v$ of $f$ exactly two edges of $f$ meet in $v$. Suppose that each edge has been given a sign $+$ or $-$. We say that there is a *change* at $(v,f)$ if these two edges have different signs. We give each edge $e$ with $\omega_e>0$ the sign $+$ and each edge with $\omega_e<0$ the sign $-$. The edges with $\omega_e=0$ get any signs.
 
-  *Step 1.* If $\omega$ is not $0$ on all edges at a vertex $v$, there are at least four facets $f$ at $v$ with a change at $(v,f)$, however the signs of the edges with $\omega_e=0$ are chosen. Choose a plane $H$ that separates $v$ from all other vertices of $P$. It meets $P$ in a convex polygon $Q$. The corners of $Q$ are the points $r_e$ in which the edges $e$ at $v$ meet $H$, and its sides are the intersections of $H$ with the facets at $v$. So the changes at $v$ are the sides of $Q$ whose two ends have different signs. If one goes round $Q$, the sign is the same at the end as at the beginning. So the number of changes is even.
+  *Step 1.* If $\omega$ is not $0$ on all edges at a vertex $v$, there are at least four facets $f$ at $v$ with a change at $(v,f)$, however the signs of the edges with $\omega_e=0$ are chosen. Choose a plane $H$ that separates $v$ from all other vertices of $P$. It meets $P$ in a convex polygon $Q$. A face of $P$ that does not contain $v$ is the convex hull of other vertices, so it does not meet $H$. A face of dimension $k\ge1$ that contains $v$ has points on both sides of $H$, so it meets $H$ in a set of dimension $k-1$. By [[geo.polytopes.faces]] (c) each point of $Q$ lies in the inner part of exactly one face of $P$. So the corners of $Q$ are the points $r_e$ in which the edges $e$ at $v$ meet $H$, and its sides are the intersections of $H$ with the facets at $v$. As each corner of $Q$ lies on two sides, each edge of $P$ belongs to exactly two facets. The signs of the edges are signs of the corners of $Q$. So the changes at $v$ are the sides of $Q$ whose two ends have different signs. If one goes round $Q$, the sign is the same at the end as at the beginning. So the number of changes is even.
 
-  Suppose that it is $0$ or $2$. Then the corners with the sign $+$ follow each other without interruption, and so do those with the sign $-$. So there is a line in $H$ that has all corners with $+$ strictly on one side and all corners with $-$ strictly on the other side. If only one sign occurs, take a line in $H$ that does not meet $Q$. The plane through $v$ and this line gives a linear function $h$ with $h(r_e-v)>0$ for all $e$ with the sign $+$ and $h(r_e-v)<0$ for all $e$ with the sign $-$, or the other way round.
+  Suppose that it is $0$ or $2$. Then the corners with the sign $+$ follow each other without interruption, and so do those with the sign $-$. If both signs occur, there are exactly two sides of $Q$ with a change. The line through an inner point of the first and an inner point of the second contains no corner and separates the two groups of corners. So it has all corners with $+$ strictly on one side and all corners with $-$ strictly on the other side. If only one sign occurs, take a line in $H$ that does not meet $Q$. The plane through $v$ and this line gives a linear function $h$ with $h(r_e-v)>0$ for all $e$ with the sign $+$ and $h(r_e-v)<0$ for all $e$ with the sign $-$, or the other way round.
 
   Let $q_e$ be the other end of the edge $e$. Then $q_e-v=c_e(r_e-v)$ with $c_e>0$. The balance at $v$ gives $\sum_e\omega_ec_e\,h(r_e-v)=0$. All terms of this sum are at least $0$, or all are at most $0$. So all of them are $0$. As $h(r_e-v)\ne0$, all $\omega_e$ at $v$ are $0$, a contradiction.
 
-  *Step 2.* There is no stress of the framework of a polytope for which each vertex lies on an edge $e$ with $\omega_e\ne0$. By the first step the number $N$ of all changes would be at least $4V$. Let a facet have $l$ sides. The number of changes at this facet is even, since one goes round a polygon, and it is at most $l$. So it is at most $2l-4$: for $l=3$ it is at most $2$, and for $l\ge4$ we have $l\le2l-4$. The sum of the numbers $l$ over all facets is $2E$, because each edge belongs to two facets. So $N\le4E-4F$. By [[geo.polytopes.euler]] $4E-4F=4V-8$. So $4V\le4V-8$, a contradiction.
+  *Step 2.* There is no stress of the framework of a polytope for which each vertex lies on an edge $e$ with $\omega_e\ne0$. By the first step the number $N$ of all changes would be at least $4V$. Let a facet have $l$ sides. The number of changes at this facet is even, since one goes round a polygon, and it is at most $l$. So it is at most $2l-4$: for $l=3$ it is at most $2$, and for $l\ge4$ we have $l\le2l-4$. The sum of the numbers $l$ over all facets is $2E$, because each edge belongs to two facets, as we saw in the first step. So $N\le4E-4F$. By [[geo.polytopes.euler]] $4E-4F=4V-8$. So $4V\le4V-8$, a contradiction.
 
   *Step 3.* Every stress $\omega$ of the framework of $P$ is $0$. Suppose not, and let $W$ be the set of all vertices of $P$ that lie on an edge $e$ with $\omega_e\ne0$. Let $P'$ be the convex hull of $W$. We show that $\omega$ is a stress for $P'$, and that the second step applies.
 
   The elements of $W$ are vertices of $P$, so they are the vertices of $P'$. Let $e$ be an edge of $P$ between two elements of $W$. There is a linear function whose largest value on $P$ is taken exactly on $e$. The same is true for $P'$. So $e$ is an edge of $P'$. All edges with $\omega_e\ne0$ are of this kind. Give the other edges of $P'$ the number $0$. This is a stress for $P'$, and each vertex of $P'$ lies on an edge with a number different from $0$.
 
-  It remains to see that $P'$ is not contained in a plane. Let $v\in W$. In the first step give each edge $e$ at $v$ with $\omega_e=0$ the sign of the last edge before it, in the order around $v$, whose number is not $0$. Then changes occur only at edges with $\omega_e\ne0$. So there are at least four such edges. The points $r_e$ on three of them are corners of the convex polygon $Q$, so they are not on a line. Together with $v$, which is not in the plane $H$, they are not in one plane. So $v$ and the other ends of these three edges are not in one plane, and they belong to $W$.
+  It remains to see that $P'$ is not contained in a plane. Let $v\in W$. There are at least four edges $e$ at $v$ with $\omega_e\ne0$. For if there were at most three, one of the two signs would occur at most once among them. Give all edges at $v$ with $\omega_e=0$ the other sign. Then at most one corner of $Q$ has the first sign, and there are at most two changes at $v$, against the first step. The points $r_e$ on three of these edges are corners of the convex polygon $Q$, so they are not on a line. Together with $v$, which is not in the plane $H$, they are not in one plane. So $v$ and the other ends of these three edges are not in one plane, and they belong to $W$.
 
   *Step 4.* If all facets of $P$ are triangles, the framework is infinitesimally rigid. Each facet has three edges, and each edge belongs to two facets. So $3F=2E$. With $V-E+F=2$ this gives $E=3V-6$. The vertices are not in one plane. By [[geo.rigidity.maxwell]] (c) the space of the infinitesimal motions modulo the trivial ones has the dimension $3V-6-E+\dim S$, where $S$ is the space of the stresses. By the third step this is $0$. $\blacksquare$
 
@@ -82,12 +82,25 @@ hypotheses:
 - hypothesis: $P$ is convex
   used_in:
   - s1
+  - s2
   - s3
+  - s4
 - hypothesis: $P$ is not contained in a plane
   used_in:
   - s1
   - s2
+  - s3
   - s4
 - hypothesis: All facets are triangles in part (b)
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/Rigidity/Convex.lean
+  declaration: Arche.Lessons.Rigidity.Convex.convex
+  scope: 'Both parts, for the convex hull of a finite set in ℝ^3 that is not in a plane, with extreme points as
+    vertices, the exposed faces of dimension 1 and 2 as edges and facets, and triangles as facets with exactly three
+    vertices; the proof follows the four steps of the text (files ConvexPolygon to ConvexStress), and the facts
+    on faces and Euler''s formula are proved for dimension 3, not assumed. It differs in two places: the changes
+    around a polygon are counted without a cyclic order, from the facts that each corner lies on two sides, each
+    side has two corners and the polygon is connected; and Euler''s formula comes from a sweep that counts each
+    edge and facet at its highest vertex, not from the proofs in the cited atoms. The remarks are not formalised.'

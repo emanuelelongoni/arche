@@ -64,3 +64,20 @@ steps:
   - s1
   - s2
   - s3
+hypotheses:
+- hypothesis: The two sets are polygonal
+  used_in:
+  - s4
+- hypothesis: The two sets are not empty
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Rigidity/BolyaiGerwien.lean
+  declaration: Arche.Lessons.Rigidity.BolyaiGerwien.bolyaiGerwien
+  scope: 'Both directions, for nonempty polygonal sets in EuclideanSpace ℝ (Fin 2) with Lebesgue measure as the
+    area; pieces, polygonal sets and equidecomposability are defined as in geo.rigidity.dissection (Dissection.lean,
+    which also has Step 1 with the common refinement and the limit argument). Steps 2 and 3 (Rectangles.lean, Triangles.lean)
+    use the three pieces, half-turns and translations of the text, and Step 4 stacks the rectangles of width 1.
+    One difference in Step 4: a piece is not divided by the diagonals from one corner, but by placing it in a large
+    triangle, dividing this into triangles by all boundary lines of the piece, and keeping those that lie in the
+    piece; so the description of a piece by its corners is not used.'

@@ -68,4 +68,27 @@ hypotheses:
 - hypothesis: $p_n=(D,0)$ with $D>0$
   used_in:
   - s1
+  - s2
   - s3
+- hypothesis: The lengths $l_i$ are positive
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $|\theta'_{i+1}-\theta'_i|\le\theta_{i+1}-\theta_i$ in both parts
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The new angles are not negative and one of them is smaller, in part (b)
+  used_in:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Rigidity/Arm.lean
+  declaration: Arche.Lessons.Rigidity.Arm.arm
+  scope: 'All of (a) and (b), for every n ≥ 1 and chains in EuclideanSpace ℝ (Fin 2); the new chain may start at
+    any point. The three steps are followed: the largest index k with θ_k ≤ 0 and the common point of two intervals
+    give the rotation, the cosines are compared term by term, and in the case of equality the directions agree up
+    to sign, which is excluded at the last segment and, after reflection and reversal of the order, at the first
+    one. The remark of the statement that a convex polygon with a side on the axis satisfies the hypotheses is not
+    formalised.'

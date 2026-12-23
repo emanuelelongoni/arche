@@ -30,3 +30,12 @@ requires:
 - atom: comb.graphs.tree
   capability: apply
   reason: Know the smallest number of edges of a connected graph.
+lean:
+  path: lean/Arche/Lessons/Rigidity/Grid.lean
+  declaration: Arche.Lessons.Rigidity.Grid.grids
+  scope: Both parts, for all m, n ≥ 1 and every choice of squares and directions. The rods are all pairs of joints
+    at the distance 1 and the chosen diagonals; points of the plane are functions Fin 2 → ℝ with the dot product.
+    As in the text, a motion has the form (f(j), g(i)), each diagonal says φ_j = γ_i, a motion is trivial exactly
+    if all these numbers are equal, and a component of H that turns alone gives a motion that is not trivial. The
+    minimum m + n − 1 counts the braced squares, each of which carries one diagonal; the bound for the edges of
+    a connected graph is taken from Mathlib, and the first row and the first column attain it.

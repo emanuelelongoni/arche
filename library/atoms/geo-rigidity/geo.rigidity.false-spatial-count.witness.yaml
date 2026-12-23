@@ -27,7 +27,7 @@ body: |-
 
   *What is true*
 
-  A framework in space that is infinitesimally rigid, and whose joints do not all lie in a plane, has at least $3n-6$ rods. This is [[geo.rigidity.maxwell]] (c). In the plane the count for all parts is sufficient, by [[geo.rigidity.laman]]. For most positions of the joints the motion in the example is easy to see: one of the two parts turns about the line through $p(a)$ and $p(b)$. No condition of this simple kind that is necessary and sufficient in space is known.
+  A framework in space that is infinitesimally rigid, and whose joints do not all lie in a plane, has at least $3n-6$ rods. This is [[geo.rigidity.maxwell]] (c). In the plane the count for all parts is sufficient, by [[geo.rigidity.laman]]. For most positions of the joints the motion in the example is easy to see: one of the two parts turns about the line through $p(a)$ and $p(b)$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -46,3 +46,13 @@ parts:
   title: The example
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Rigidity/Bananas.lean
+  declaration: Arche.Lessons.Rigidity.Bananas.witness
+  scope: 'The graph of the two bananas has 18 = 3·8 − 6 edges, satisfies the counts for all sets of at least three
+    vertices, and is not infinitesimally rigid at any p : V → ℝ³; the refutation of the claim for all graphs is
+    the theorem refuted in the same file. As in the text, the edges in W are counted by e(s+t) + C(s,2) + C(t,2),
+    and a stress that is not 0 comes from six dependent vectors if p(a) = p(b) and otherwise from the products λ_v
+    λ_w of the two halves, combined so that the pair ab gets 0; Maxwell''s count (a) finishes. The last part of
+    the text is formalised only in its first claim, the bound 3n − 6 for rigid frameworks that do not lie in a plane
+    (theorem spaceCount); the remarks on the plane, on the turning motion and on the state of knowledge are not.'

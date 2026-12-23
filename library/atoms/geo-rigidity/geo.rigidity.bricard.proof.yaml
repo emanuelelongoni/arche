@@ -58,3 +58,20 @@ steps:
 - id: s4
   output: The six corners are different, and the edges $AB'$ and $A'B$ cross at an inner point of both.
   title: The crossing
+hypotheses:
+- hypothesis: $1<t<2$
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Rigidity/Bricard.lean
+  declaration: Arche.Lessons.Rigidity.Bricard.bricard
+  scope: 'All of (a), (b) and (c), for points of EuclideanSpace ℝ (Fin 3), with the edges as the unordered pairs
+    of corners from different pairs: there are twelve, exactly AB and A''B'' have the length 2 and all others the
+    length 3, and the eight faces are of the two kinds, four each. The four steps are followed: the plane quadrilateral
+    with the map that changes two signs, the common value 9/t² for A and B, |AA''| = r + s with its monotonicity
+    and both limits, and the point X with the weights b/(a+b) and a/(a+b). It is also proved that X is the only
+    common point of the two edges. The existence of a flexible polyhedron without self-crossing and the other quoted
+    results of the remarks are not formalised.'

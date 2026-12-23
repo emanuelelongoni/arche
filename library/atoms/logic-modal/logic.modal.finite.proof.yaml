@@ -1,0 +1,65 @@
+id: logic.modal.finite.proof
+kind: proof
+cluster: logic-modal
+status: draft
+title: Types as states
+gist: The types of the parts of the formula form a finite model, and only the relation has to be chosen for each
+  logic.
+body: |-
+  *The idea*
+
+  Let $\Phi$ be the set of the parts of $A$. A state of the model is a type for $\Phi$, and at a type exactly those formulas of $\Phi$ are true that belong to it.
+
+  *The argument*
+
+  *Step 1.* Every theorem of $\mathrm K$ is valid in all frames, and every theorem of $\mathrm{S4}$ is valid in all reflexive and transitive frames. The set of the formulas that are valid in a given frame is a normal logic: it contains the tautologies and the axiom on the box, and it is closed under both rules. In a reflexive and transitive frame it contains all formulas $\Box B\to B$ and $\Box B\to\Box\Box B$ by [[logic.modal.correspondence]].
+
+  *Step 2.* Let $W$ be the set of the types for $L=\mathrm K$, let $\Delta R\Theta$ if $B\in\Theta$ for all $\Box B\in\Delta$, and let $V(p)$ be the set of all types that contain $p$; then for $B\in\Phi$ we have $\Delta\Vdash B$ if and only if $B\in\Delta$. Use induction on $B$. For variables this is the definition, and for $\bot$ and implications it is part (b) of [[logic.modal.types]]. If $\Box B\in\Delta$ and $\Delta R\Theta$, then $B\in\Theta$, and $\Theta\Vdash B$. Let $\Box B\in\Phi\setminus\Delta$. Let $C$ be the conjunction of all $E$ with $\Box E\in\Delta$. Then $\chi_\Delta\to\Box C\in L$, and $\chi_\Delta\to\Box B\notin L$ by (b) there. By (c) and (d) there is a type $\Theta$ that contains all these $E$ and not $B$. So $\Delta R\Theta$, and $\Theta\Vdash B$ is false. So $\Delta\Vdash\Box B$ is false.
+
+  *Step 3.* Let $W$ be the set of the types for $L=\mathrm{S4}$, let $\Delta R\Theta$ if $\Box B\in\Theta$ for all $\Box B\in\Delta$, and let $V(p)$ be as in Step 2; then $R$ is reflexive and transitive, and for $B\in\Phi$ we have $\Delta\Vdash B$ if and only if $B\in\Delta$. The first claim is clear. For the second one only the box is new. If $\Box B\in\Delta$ and $\Delta R\Theta$, then $\Box B\in\Theta$, and as $\Box B\to B\in L$, we get $B\in\Theta$ by (b). Let $\Box B\in\Phi\setminus\Delta$. Now let $C$ be the conjunction of all formulas $\Box E\in\Delta$. As $\Box E\to\Box\Box E\in L$, we have $\chi_\Delta\to\Box C\in L$. As before there is a type $\Theta$ that contains all these $\Box E$ and not $B$.
+
+  *Step 4.* The theorem holds. By Step 1 the first condition implies the second one in (a) and in (b), and the second one implies the third. If $A\notin L$, then $\neg A$ is consistent. By (a) and (d) of [[logic.modal.types]] there is a type that does not contain $A$. So $W$ is not empty, it has at most $2^n$ elements, and $A$ is false at this type. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.modal.finite
+requires:
+- atom: logic.modal.types
+  capability: apply
+  reason: Find the types that must be seen.
+- atom: logic.modal.correspondence
+  capability: apply
+  reason: See that the axioms of S4 are valid in reflexive and transitive frames.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every theorem of $\mathrm K$ is valid in all frames, and every theorem of $\mathrm{S4}$ is valid in all
+    reflexive and transitive frames.
+  title: Theorems are valid
+- id: s2
+  output: Let $W$ be the set of the types for $L=\mathrm K$, let $\Delta R\Theta$ if $B\in\Theta$ for all $\Box
+    B\in\Delta$, and let $V(p)$ be the set of all types that contain $p$; then for $B\in\Phi$ we have $\Delta\Vdash
+    B$ if and only if $B\in\Delta$.
+  title: The model for K
+- id: s3
+  output: Let $W$ be the set of the types for $L=\mathrm{S4}$, let $\Delta R\Theta$ if $\Box B\in\Theta$ for all
+    $\Box B\in\Delta$, and let $V(p)$ be as in Step 2; then $R$ is reflexive and transitive, and for $B\in\Phi$
+    we have $\Delta\Vdash B$ if and only if $B\in\Delta$.
+  title: The model for S4
+- id: s4
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The relation is reflexive and transitive for S4.
+  used_in:
+  - s1
+  - s3

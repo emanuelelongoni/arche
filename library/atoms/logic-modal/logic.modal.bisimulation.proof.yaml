@@ -1,0 +1,38 @@
+id: logic.modal.bisimulation.proof
+kind: proof
+cluster: logic-modal
+status: draft
+title: Collect one separating formula for each candidate
+gist: If no state imitates a step, finitely many formulas separate the candidates, and their conjunction gives a
+  contradiction.
+body: |-
+  *The idea*
+
+  For the converse, one shows that the relation "the same formulas are true" is itself a bisimulation.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We show by induction on $A$: if $wZw'$, then $w\Vdash A$ if and only if $w'\Vdash A$. For variables this is the first condition, and for $\bot$ and implications it is clear. Let $w\Vdash\Box A$ and $w'R'v'$. By the third condition there is $v$ with $wRv$ and $vZv'$. So $v\Vdash A$, and $v'\Vdash A$ by induction. So $w'\Vdash\Box A$. The other direction uses the second condition in the same way.
+
+  *Step 2.* Part (b) holds. Let $wZw'$ mean that the same formulas are true at $w$ and at $w'$. The first condition holds. For the second one let $wRv$, and suppose that no $v'$ with $w'R'v'$ satisfies $vZv'$. Let $v'_1,\ldots,v'_m$ be the states that $w'$ sees. For each $i$ there is a formula that is true at one of $v$ and $v'_i$ and not at the other. This formula or its negation is a formula $A_i$ that is true at $v$ and not at $v'_i$. So $w\Vdash\Diamond(A_1\land\cdots\land A_m)$, where the conjunction is $\top$ for $m=0$. But this formula is false at $w'$, a contradiction. The third condition follows by exchanging the two models. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.modal.bisimulation
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Bisimilar states agree
+- id: s2
+  output: Part (b) holds.
+  title: Agreement is a bisimulation
+hypotheses:
+- hypothesis: Every state sees only finitely many states.
+  used_in:
+  - s2

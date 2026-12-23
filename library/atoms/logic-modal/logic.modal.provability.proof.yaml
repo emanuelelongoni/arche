@@ -1,0 +1,74 @@
+id: logic.modal.provability.proof
+kind: proof
+cluster: logic-modal
+status: draft
+title: Each step decides one more box
+gist: Let a type see another one only if one more formula with a box becomes true, and then unfold the finite frame
+  into a tree.
+body: |-
+  *The idea*
+
+  Löb's formula says: if $\Box B$ is false, there is a state that is seen, in which $B$ is false but $\Box B$ is already true. So along a walk more and more boxes become true.
+
+  *The argument*
+
+  *Step 1.* Every theorem of $\mathrm{GL}$ is valid in all finite transitive frames in which no state sees itself. In a finite frame an infinite sequence $w_0Rw_1R\ldots$ would contain a state twice, and this state would see itself by transitivity. So all formulas $\Box(\Box B\to B)\to\Box B$ are valid by [[logic.modal.correspondence]]. The formulas that are valid in a given frame form a normal logic.
+
+  *Step 2.* We have $\Box B\to\Box\Box B\in\mathrm{GL}$ for every formula $B$. Let $D=B\land\Box B$. As $\Box D\to\Box B\in\mathrm{GL}$, the formula $B\to(\Box D\to D)$ is in $\mathrm{GL}$. So $\Box B\to\Box(\Box D\to D)$ and hence $\Box B\to\Box D$ are in $\mathrm{GL}$. Finally $\Box D\to\Box\Box B\in\mathrm{GL}$.
+
+  *Step 3.* Let $\Phi$ be the set of the parts of $A$ and $W$ the set of the types for $L=\mathrm{GL}$, let $\Delta R\Theta$ if $\Box E\in\Theta$ and $E\in\Theta$ for all $\Box E\in\Delta$ and there is a formula $\Box E\in\Theta\setminus\Delta$, and let $V(p)$ be the set of the types that contain $p$; then $R$ is transitive, no state sees itself, and for $B\in\Phi$ we have $\Delta\Vdash B$ if and only if $B\in\Delta$. The first two claims are clear from the definition. For the third one use induction on $B$, where again only the box needs an argument, by (b) of [[logic.modal.types]]. If $\Box B\in\Delta$ and $\Delta R\Theta$, then $B\in\Theta$. Let $\Box B\in\Phi\setminus\Delta$. Let $C$ be the conjunction of all formulas $\Box E\land E$ with $\Box E\in\Delta$. By Step 2 $\chi_\Delta\to\Box C\in L$. Let $D=(\Box B\to B)$. If $\chi_\Delta\to\Box D$ were in $L$, then by Löb's formula $\chi_\Delta\to\Box B$ would be in $L$, against (b) there. So by (c) there is a type $\Theta$ for which $\chi_\Theta\land C\land\neg D$ is consistent. By (d) it contains all $\Box E$ and $E$ with $\Box E\in\Delta$ and also $\Box B$, but not $B$. As $\Box B\in\Theta\setminus\Delta$, we have $\Delta R\Theta$. So $\Delta\Vdash\Box B$ is false.
+
+  *Step 4.* Let $w$ be a state of a model on a finite transitive frame $(W,R)$ in which no state sees itself; then there is a model on a finite tree at whose root the same formulas are true as at $w$. Let $T$ be the set of all sequences $(w_0,w_1,\ldots,w_m)$ with $m\ge0$, $w_0=w$ and $w_iRw_{i+1}$ for $i<m$. By transitivity $w_iRw_j$ for $i<j$, so the members of such a sequence are different, and $T$ is finite. Let $s<s'$ mean that $s$ is a proper initial part of $s'$. This is a finite tree with the root $(w)$, since two initial parts of the same sequence are comparable. Let $p$ be true at $s$ if it is true at the last member of $s$. The relation between $s$ and its last member is a bisimulation: if $s<s'$, then the last member of $s$ sees that of $s'$ by transitivity. If the last member of $s$ sees $v$, then $s$ followed by $v$ is in $T$. Use [[logic.modal.bisimulation]].
+
+  *Step 5.* The theorem holds. By Step 1 (a) implies (b), and clearly (b) implies (c). If $A\notin\mathrm{GL}$, then $\neg A$ is consistent, and by (a) and (d) of [[logic.modal.types]] there is a type that does not contain $A$. By Step 3 $A$ is false there, in a frame with at most $2^n$ states. So (c) implies (a). Trees are frames as in (b), so (b) implies (d). If (b) is false, then $A$ is false at some state of such a frame, and by Step 4 $A$ is false at the root of a tree. So (d) implies (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.modal.provability
+requires:
+- atom: logic.modal.types
+  capability: apply
+  reason: Find a type in which one more box is true.
+- atom: logic.modal.correspondence
+  capability: apply
+  reason: See that Löb's formula is valid without infinite sequences.
+- atom: logic.modal.bisimulation
+  capability: apply
+  reason: Compare a frame with its tree of walks.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every theorem of $\mathrm{GL}$ is valid in all finite transitive frames in which no state sees itself.
+  title: Theorems are valid
+- id: s2
+  output: We have $\Box B\to\Box\Box B\in\mathrm{GL}$ for every formula $B$.
+  title: Boxes are kept
+- id: s3
+  output: Let $\Phi$ be the set of the parts of $A$ and $W$ the set of the types for $L=\mathrm{GL}$, let $\Delta
+    R\Theta$ if $\Box E\in\Theta$ and $E\in\Theta$ for all $\Box E\in\Delta$ and there is a formula $\Box E\in\Theta\setminus\Delta$,
+    and let $V(p)$ be the set of the types that contain $p$; then $R$ is transitive, no state sees itself, and for
+    $B\in\Phi$ we have $\Delta\Vdash B$ if and only if $B\in\Delta$.
+  title: The finite model
+  after:
+  - s2
+- id: s4
+  output: Let $w$ be a state of a model on a finite transitive frame $(W,R)$ in which no state sees itself; then
+    there is a model on a finite tree at whose root the same formulas are true as at $w$.
+  title: The tree of walks
+- id: s5
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: The frame is finite, transitive, and no state sees itself.
+  used_in:
+  - s1
+  - s4

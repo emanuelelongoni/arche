@@ -1,0 +1,24 @@
+id: logic.modal.translation
+kind: statement
+cluster: logic-modal
+status: draft
+title: Gödel's translation
+gist: Intuitionistic logic becomes a part of S4 if one puts a box in front of variables and implications.
+body: |-
+  To each propositional formula $A$, built from variables and $\bot$ with $\land$, $\lor$ and $\to$, assign a modal formula $A^\Box$ by $p^\Box=\Box p$, $\bot^\Box=\bot$, $(A\land B)^\Box=A^\Box\land B^\Box$, $(A\lor B)^\Box=A^\Box\lor B^\Box$ and
+  $$(A\to B)^\Box=\Box(A^\Box\to B^\Box).$$
+
+  (Gödel, McKinsey, Tarski) $A$ can be deduced intuitionistically if and only if $A^\Box\in\mathrm{S4}$.
+
+  If one reads $\Box$ as "it can be proved that", the formula $A^\Box$ expresses what $A$ claims in intuitionistic logic.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.modal.logics
+  capability: read
+  reason: Know S4 and the abbreviations for conjunction and disjunction.
+- atom: logic.lambda.kripke
+  capability: read
+  reason: Know intuitionistic deduction for propositions.

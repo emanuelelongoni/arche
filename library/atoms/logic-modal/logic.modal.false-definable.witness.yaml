@@ -1,0 +1,29 @@
+id: logic.modal.false-definable.witness
+kind: witness
+cluster: logic-modal
+status: draft
+title: No state sees itself
+gist: Two states that see each other cannot be told from one state that sees itself.
+body: |-
+  Take the property that no state sees itself. Suppose that a set $\Sigma$ of formulas describes it.
+
+  Let $F$ be the frame with two states $0$ and $1$, where $0$ sees $1$, $1$ sees $0$, and there are no other pairs. It has the property. So all formulas of $\Sigma$ are valid in $F$. Let $G$ be the frame with a single state $*$ that sees itself. Let $V$ be any valuation on $G$. Define a valuation $V'$ on $F$ by $V'(p)=\{0,1\}$ if $*\in V(p)$ and $V'(p)=\varnothing$ otherwise. Then $\{(0,*),(1,*)\}$ is a bisimulation. By [[logic.modal.bisimulation]] the same formulas are true at $0$ and at $*$. So all formulas of $\Sigma$ are true at $*$. As $V$ was arbitrary, they are valid in $G$. But $G$ does not have the property. This is a contradiction.
+
+  *What is true*
+
+  Some properties are described by formulas, such as those in [[logic.modal.correspondence]]. The property with an infinite sequence in part (d) there cannot even be expressed by first-order formulas in the relation, which we do not prove.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: logic.modal.false-definable
+requires:
+- atom: logic.modal.bisimulation
+  capability: apply
+  reason: Compare the formulas that are true in two models.
+- atom: logic.modal.correspondence
+  capability: read
+  reason: Know properties that are described by formulas.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,41 @@
+id: x.logic.modal.euclidean.solution
+kind: solution
+cluster: logic-modal
+status: draft
+title: Two states seen from the same place
+gist: Make the variable true at one state only, and read off what the formula says.
+body: |-
+  *The answer*
+
+  (a) Whenever $wRu$ and $wRv$, then $uRv$.
+
+  (b) Exactly in those in which $R$ is an equivalence relation.
+
+  *The argument*
+
+  *Step 1.* The formula $\Diamond p\to\Box\Diamond p$ is valid in $(W,R)$ if and only if $wRu$ and $wRv$ imply $uRv$. Suppose that $R$ has this property and $w\Vdash\Diamond p$. Then there is $v$ with $wRv$ and $v\Vdash p$. For each $u$ with $wRu$ we have $uRv$, so $u\Vdash\Diamond p$. Conversely let the formula be valid, $wRu$ and $wRv$. Let $V(p)=\{v\}$. Then $w\Vdash\Diamond p$, and so $u\Vdash\Diamond p$. So $u$ sees $v$.
+
+  *Step 2.* Both formulas are valid if and only if $R$ is an equivalence relation. By [[logic.modal.correspondence]] the first one says that $R$ is reflexive. Let $R$ be reflexive with the property of Step 1. If $wRu$, then with $wRw$ we get $uRw$. So $R$ is symmetric. If $wRu$ and $uRv$, then $uRw$ and $uRv$, and so $wRv$. So $R$ is transitive. Conversely an equivalence relation is reflexive, and $wRu$ and $wRv$ imply $uRw$ and $wRv$, so $uRv$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.logic.modal.euclidean
+requires:
+- atom: logic.modal.correspondence
+  capability: apply
+  reason: Use the formula for reflexive relations.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula $\Diamond p\to\Box\Diamond p$ is valid in $(W,R)$ if and only if $wRu$ and $wRv$ imply $uRv$.
+  title: The property
+- id: s2
+  output: Both formulas are valid if and only if $R$ is an equivalence relation.
+  title: Together with reflexivity
+  after:
+  - s1

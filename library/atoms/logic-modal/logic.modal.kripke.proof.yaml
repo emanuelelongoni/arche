@@ -1,0 +1,71 @@
+id: logic.modal.kripke.proof
+kind: proof
+cluster: logic-modal
+status: draft
+title: The largest consistent sets as states
+gist: Take all largest consistent sets of formulas as states and let one see another if it contains everything that
+  the first one puts under a box.
+body: |-
+  *The idea*
+
+  One model serves for all formulas that are not theorems. Its states are the largest consistent sets, and it is built such that a formula is true at a state exactly if it belongs to it.
+
+  *The argument*
+
+  *Step 1.* Every theorem of $\mathrm K$ is valid in all frames. The set of all formulas that are true in a given model contains the tautologies, since truth at a state respects $\bot$ and $\to$. It contains the axiom: if $A\to B$ and $A$ are true at all states that $w$ sees, so is $B$. And it is closed under both rules. So it is a normal logic and contains $\mathrm K$.
+
+  *Step 2.* Call $\Gamma$ consistent if $\Gamma\nvdash_{\mathrm K}\bot$; then every consistent set is contained in a consistent set $\Delta$ that contains $B$ or $\neg B$ for each formula $B$. There are countably many formulas $B_1,B_2,\ldots$ Let $\Delta_0=\Gamma$. If $\Delta_{n-1}$ is consistent, one of the sets $\Delta_{n-1}\cup\{B_n\}$ and $\Delta_{n-1}\cup\{\neg B_n\}$ is consistent, because from $\Delta_{n-1}\vdash_{\mathrm K}B_n\to\bot$ and $\Delta_{n-1}\vdash_{\mathrm K}\neg B_n\to\bot$ follows $\Delta_{n-1}\vdash_{\mathrm K}\bot$. Let $\Delta_n$ be a consistent one of them. The union $\Delta$ of all $\Delta_n$ is consistent, as only finitely many formulas are used at a time.
+
+  We call such a $\Delta$ a *full* set. If $\Delta\vdash_{\mathrm K}B$, then $B\in\Delta$, because otherwise $\neg B\in\Delta$ and $\Delta$ is not consistent. So $\bot\notin\Delta$, and $B\to C\in\Delta$ exactly if $B\notin\Delta$ or $C\in\Delta$.
+
+  *Step 3.* If $\Delta$ is full and $\Box A\notin\Delta$, there is a full set $\Theta$ with $A\notin\Theta$ that contains all $B$ with $\Box B\in\Delta$. The set $\{B:\Box B\in\Delta\}\cup\{\neg A\}$ is consistent. Otherwise there are $\Box B_1,\ldots,\Box B_m\in\Delta$ with $B_1\land\cdots\land B_m\to A\in\mathrm K$. Then $\Box B_1\land\cdots\land\Box B_m\to\Box A\in\mathrm K$, and $\Box A\in\Delta$. Use Step 2.
+
+  *Step 4.* Let $W$ be the set of all full sets, $\Delta R\Theta$ if $B\in\Theta$ for all $\Box B\in\Delta$, and $V(p)=\{\Delta:p\in\Delta\}$; then $\Delta\Vdash A$ exactly if $A\in\Delta$, for every formula $A$. Use induction on $A$. For variables, $\bot$ and implications this follows from the definition and Step 2. If $\Box A\in\Delta$ and $\Delta R\Theta$, then $A\in\Theta$ and so $\Theta\Vdash A$. If $\Box A\notin\Delta$, take $\Theta$ from Step 3. Then $\Delta R\Theta$ and not $\Theta\Vdash A$.
+
+  *Step 5.* The theorem holds. If $\Gamma\vdash_{\mathrm K}A$ and all formulas of $\Gamma$ are true at $w$, then $A$ is true at $w$ by Step 1. If $\Gamma\nvdash_{\mathrm K}A$, then $\Gamma\cup\{\neg A\}$ is consistent and contained in a full set $\Delta$. By Step 4 all formulas of $\Gamma$ are true at $\Delta$, and $A$ is not. For $\Gamma=\varnothing$ we get the last sentence. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.modal.kripke
+requires:
+- atom: logic.modal.logics
+  capability: apply
+  reason: Work with the rules of a normal logic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every theorem of $\mathrm K$ is valid in all frames.
+  title: Theorems are valid
+- id: s2
+  output: Call $\Gamma$ consistent if $\Gamma\nvdash_{\mathrm K}\bot$; then every consistent set is contained in
+    a consistent set $\Delta$ that contains $B$ or $\neg B$ for each formula $B$.
+  title: Largest consistent sets
+- id: s3
+  output: If $\Delta$ is full and $\Box A\notin\Delta$, there is a full set $\Theta$ with $A\notin\Theta$ that contains
+    all $B$ with $\Box B\in\Delta$.
+  title: States that are seen
+  after:
+  - s2
+- id: s4
+  output: Let $W$ be the set of all full sets, $\Delta R\Theta$ if $B\in\Theta$ for all $\Box B\in\Delta$, and $V(p)=\{\Delta:p\in\Delta\}$;
+    then $\Delta\Vdash A$ exactly if $A\in\Delta$, for every formula $A$.
+  title: Truth is membership
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s1
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $\Gamma\vdash_{\mathrm K}A$ uses only finitely many formulas of $\Gamma$.
+  used_in:
+  - s2

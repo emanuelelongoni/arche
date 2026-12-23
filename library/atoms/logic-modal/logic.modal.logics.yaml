@@ -1,0 +1,34 @@
+id: logic.modal.logics
+kind: definition
+cluster: logic-modal
+status: draft
+title: Normal modal logics
+gist: A normal logic contains the tautologies and one axiom on the box, and it allows to put a box in front of its
+  theorems.
+body: |-
+  A *tautology* is here a modal formula that gets the value true for every assignment of truth values to the variables and to the formulas of the form $\Box A$, where $\bot$ is false and $\to$ is computed as usual. For example, $\Box p\lor\neg\Box p$ is a tautology.
+
+  A *normal logic* is a set $L$ of modal formulas that contains all tautologies and all formulas
+  $$\Box(A\to B)\to(\Box A\to\Box B)$$
+  and is closed under two rules: if $A$ and $A\to B$ are in $L$, so is $B$; and if $A$ is in $L$, so is $\Box A$. Let
+
+  - $\mathrm K$ be the smallest normal logic,
+  - $\mathrm{S4}$ be the smallest normal logic that contains all formulas $\Box A\to A$ and $\Box A\to\Box\Box A$,
+  - $\mathrm{GL}$ be the smallest normal logic that contains all formulas $\Box(\Box A\to A)\to\Box A$.
+
+  These exist, because an intersection of normal logics is a normal logic. The members of $L$ are its *theorems*.
+
+  *Three rules*
+
+  Let $L$ be a normal logic. If $A_1,\ldots,A_m\in L$ and $A_1\to(A_2\to\cdots(A_m\to B))$ is a tautology, then $B\in L$; we say that $B$ is a *tautological consequence* of the $A_i$. If $A\to B\in L$, then $\Box A\to\Box B\in L$, by the second rule and the axiom. And $\Box A\land\Box B\to\Box(A\land B)\in L$, because $A\to(B\to A\land B)$ is a tautology, so that $\Box A\to\Box(B\to A\land B)$ and hence $\Box A\to(\Box B\to\Box(A\land B))$ are in $L$. An empty conjunction is $\top$, and $\Box\top\in L$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.modal.frames
+  capability: read
+  reason: Know modal formulas.
+parts:
+- id: three-rules
+  title: Three rules

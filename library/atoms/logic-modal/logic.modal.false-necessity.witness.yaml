@@ -1,0 +1,24 @@
+id: logic.modal.false-necessity.witness
+kind: witness
+cluster: logic-modal
+status: draft
+title: Two states
+gist: The rule speaks about theorems, which are true at all states, and the formula speaks about one state.
+body: |-
+  Let $W=\{0,1\}$, let $0$ see $1$ and let there be no other pairs. Let $V(p)=\{0\}$. Then $0\Vdash p$, and $0\Vdash\Box p$ fails, because $1\Vdash p$ fails. So $p\to\Box p$ is not valid in this frame. By [[logic.modal.kripke]] it is not in $\mathrm K$.
+
+  *What is true*
+
+  If $A\in L$, then $\Box A\in L$. For a model this says: if $A$ is true at all states, so is $\Box A$. The formula $A\to\Box A$ would say this for each state separately.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: logic.modal.false-necessity
+requires:
+- atom: logic.modal.kripke
+  capability: apply
+  reason: Show that a formula is not a theorem.
+parts:
+- id: what-is-true
+  title: What is true

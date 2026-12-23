@@ -1,0 +1,34 @@
+id: logic.modal.fixed-points
+kind: statement
+cluster: logic-modal
+status: draft
+title: Sentences that speak about themselves
+gist: In the logic of provability every equation for a formula that occurs only under boxes has a solution without
+  self-reference, and only one.
+body: |-
+  Let $A(p)$ be a modal formula in which every occurrence of the variable $p$ lies inside a part of the form $\Box B$. Other variables may occur. For a formula $F$ let $A(F)$ be the result of replacing $p$ by $F$ everywhere.
+
+  (de Jongh, Sambin) There is a formula $F$ that contains only variables of $A(p)$ and does not contain $p$ such that
+  $$F\leftrightarrow A(F)\in\mathrm{GL}.$$
+  It is unique up to equivalence: if $G$ is any formula with $G\leftrightarrow A(G)\in\mathrm{GL}$, then $F\leftrightarrow G\in\mathrm{GL}$. More precisely, with $\boxdot B=B\land\Box B$ and a variable $q$ that does not occur in $A(p)$ we have
+  $$\boxdot(p\leftrightarrow A(p))\land\boxdot(q\leftrightarrow A(q))\to(p\leftrightarrow q)\in\mathrm{GL}.$$
+
+  *A formula for $F$*
+
+  Write $A(p)=D(\Box B_1(p),\ldots,\Box B_n(p))$, where $D(q_1,\ldots,q_n)$ does not contain $p$. For $n=0$ let $F=D$. For $n\ge1$ and $1\le i\le n$ let $A_i(p)$ be the formula that arises from $D(\Box B_1(p),\ldots,\Box B_n(p))$ if $\top$ is put in place of $\Box B_i(p)$. It has only $n-1$ formulas with boxes in this description. Let $F_i$ be the formula found for $A_i(p)$. Then one can take
+  $$F=D(\Box B_1(F_1),\ldots,\Box B_n(F_n)).$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.modal.provability
+  capability: read
+  reason: Know the logic GL and its finite frames.
+relations:
+- relation: same-idea-as
+  target: logic.lambda.fixed-point
+  reason: There every term has a fixed point, and here the fixed point is unique and explicit.
+parts:
+- id: a-formula-for-f
+  title: A formula for $F$

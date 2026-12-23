@@ -1,0 +1,62 @@
+id: logic.modal.fixed-points.proof
+kind: proof
+cluster: logic-modal
+status: draft
+title: From the top of the frame downwards
+gist: On a finite frame the equation determines the truth values step by step, beginning with the states that see
+  nothing.
+body: |-
+  *The idea*
+
+  If $p$ occurs only under boxes, the truth value of $A(p)$ at $w$ depends only on the truth values of $p$ at the states that $w$ sees.
+
+  *The argument*
+
+  Let $(W,R)$ be a finite transitive frame in which no state sees itself, with sets $V(q)$ for the variables $q\ne p$. A set $U\subseteq W$ can be used as the set of states at which $p$ is true. We write $w\Vdash A(U)$ if $A(p)$ is true at $w$ for $V(p)=U$. If $U$ is the set of the states at which a formula $F$ is true, then $w\Vdash A(U)$ is the same as $w\Vdash A(F)$. For $w\in W$ let $W_w$ consist of $w$ and all states that $w$ sees. For $v\in W_w$ all states that $v$ sees are in $W_w$. So truth at the states of $W_w$ depends only on the part of the valuation in $W_w$. A set $U$ *solves* $A$ *on* $W_w$ if for all $v\in W_w$ we have $v\in U$ if and only if $v\Vdash A(U)$.
+
+  *Step 1.* If $U$ and $U'$ solve $A$ on $W_w$, then $U\cap W_w=U'\cap W_w$, and there is a set $P\subseteq W$ that solves $A$ on all of $W$. Suppose that $U$ and $U'$ differ at some state in $W_w$. Among these states there is a state $v$ such that they agree at all states that $v$ sees, because $W$ is finite and there are no closed walks. Every occurrence of $p$ in $A(p)$ is under a box. So the truth of $A(p)$ at $v$ depends only on the truth of $p$ at the states that $v$ sees. So $v\Vdash A(U)$ if and only if $v\Vdash A(U')$, and $v\in U$ if and only if $v\in U'$. This is a contradiction. For the existence decide whether $v\in P$ in such an order that all states that $v$ sees come before $v$: put $v$ into $P$ if $A(p)$ is true at $v$ for the choices made so far.
+
+  *Step 2.* The formula $F$ given in the statement is true exactly at the states of $P$. We use induction on $n$. For $n=0$ the formula $A(p)=D$ does not contain $p$, and $P$ is the set of the states where $D$ is true. Let $n\ge1$ and $1\le i\le n$. By induction the set $P_i$ of the states at which $F_i$ is true solves $A_i$ on $W$. We show for all $w\in W$ that $w\Vdash\Box B_i(P)$ if and only if $w\Vdash\Box B_i(P_i)$.
+
+  First note: if $\Box B_i(P)$ is true at all states of a set $W_v$, then $A(P)$ and $A_i(P)$ have the same truth value at each of them, so $P$ solves $A_i$ on $W_v$, and $P\cap W_v=P_i\cap W_v$ by Step 1.
+
+  Let $w\Vdash\Box B_i(P)$, and let $wRv$. By transitivity $\Box B_i(P)$ is true at all states of $W_v$. So $P$ and $P_i$ agree on $W_v$. As $v\Vdash B_i(P)$, we get $v\Vdash B_i(P_i)$. So $w\Vdash\Box B_i(P_i)$. Now suppose that $w\Vdash\Box B_i(P)$ is false. Among the states $v$ with $wRv$ at which $B_i(P)$ is false take one that sees no other state of this kind. All states that $v$ sees are seen by $w$. So $v\Vdash\Box B_i(P)$, and $\Box B_i(P)$ is true on $W_v$. Again $P$ and $P_i$ agree on $W_v$, so $B_i(P_i)$ is false at $v$, and $w\Vdash\Box B_i(P_i)$ is false.
+
+  So at every $w\in W$ the formula $F=D(\Box B_1(F_1),\ldots,\Box B_n(F_n))$ has the same truth value as $D(\Box B_1(P),\ldots,\Box B_n(P))$, which is $A(P)$. As $P$ solves $A$, this is the truth value of $w\in P$.
+
+  *Step 3.* The theorem holds. By construction $F$ contains only variables of $A(p)$ and not $p$. By Step 2 $F\leftrightarrow A(F)$ is valid in all finite transitive frames in which no state sees itself. So it is in $\mathrm{GL}$ by [[logic.modal.provability]]. If $\boxdot(p\leftrightarrow A(p))$ and $\boxdot(q\leftrightarrow A(q))$ are true at $w$, then $V(p)$ and $V(q)$ solve $A$ on $W_w$, and they agree at $w$ by Step 1. So the last formula of the theorem is valid in all these frames too. If $G\leftrightarrow A(G)\in\mathrm{GL}$, then the set of the states at which $G$ is true solves $A$ on $W$. By Step 1 it is $P$, and so $F\leftrightarrow G$ is valid in all these frames. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.modal.fixed-points
+requires:
+- atom: logic.modal.provability
+  capability: apply
+  reason: Prove a theorem of GL by checking finite frames.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $U$ and $U'$ solve $A$ on $W_w$, then $U\cap W_w=U'\cap W_w$, and there is a set $P\subseteq W$ that
+    solves $A$ on all of $W$.
+  title: Only one solution
+- id: s2
+  output: The formula $F$ given in the statement is true exactly at the states of $P$.
+  title: The formula solves the equation
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: Every occurrence of $p$ in $A(p)$ is under a box.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,25 @@
+id: logic.modal.finite
+kind: statement
+cluster: logic-modal
+status: draft
+title: Finite models decide K and S4
+gist: A formula that is not a theorem is false in a model whose size is bounded by the number of its parts.
+body: |-
+  Let $A$ be a modal formula and $n$ the number of its different parts, $A$ included.
+
+  (a) The following are equivalent: $A\in\mathrm K$; $A$ is valid in all frames; $A$ is valid in all frames with at most $2^n$ states.
+
+  (b) The following are equivalent: $A\in\mathrm{S4}$; $A$ is valid in all reflexive and transitive frames; $A$ is valid in all reflexive and transitive frames with at most $2^n$ states.
+
+  So it can be decided whether $A\in\mathrm K$ and whether $A\in\mathrm{S4}$: up to the names of the states there are finitely many such frames, on each of them there are finitely many valuations of the variables in $A$, and truth in a finite model can be computed.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.modal.logics
+  capability: read
+  reason: Know the logics K and S4.
+- atom: logic.modal.correspondence
+  capability: read
+  reason: Know why reflexive and transitive frames belong to S4.

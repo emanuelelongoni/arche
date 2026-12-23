@@ -1,0 +1,24 @@
+id: logic.modal.kripke
+kind: statement
+cluster: logic-modal
+status: draft
+title: What is true in all frames
+gist: The smallest normal logic proves exactly the formulas that are valid in all frames.
+body: |-
+  For a set $\Gamma$ of modal formulas and a formula $A$ we write $\Gamma\vdash_{\mathrm K}A$ if there are $m\ge0$ and $B_1,\ldots,B_m\in\Gamma$ with $B_1\land\cdots\land B_m\to A\in\mathrm K$.
+
+  (Kripke) We have $\Gamma\vdash_{\mathrm K}A$ if and only if in every model $A$ is true at each state at which all formulas of $\Gamma$ are true.
+
+  In particular $A\in\mathrm K$ if and only if $A$ is valid in all frames.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.modal.logics
+  capability: read
+  reason: Know the logic K.
+relations:
+- relation: same-idea-as
+  target: logic.models.completeness
+  reason: There a largest consistent set is a valuation, and here it is a state.

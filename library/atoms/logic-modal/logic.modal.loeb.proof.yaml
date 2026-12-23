@@ -1,0 +1,60 @@
+id: logic.modal.loeb.proof
+kind: proof
+cluster: logic-modal
+status: draft
+title: A sentence about its own proof
+gist: Take the sentence that says that A is true if this very sentence can be proved.
+body: |-
+  *The idea*
+
+  The sentence $G$ with $G\leftrightarrow(\Box G\to A)$ is a formal version of "if this sentence can be proved, then $A$".
+
+  *The argument*
+
+  We use without mention that $T$ is closed under tautological consequences. By (1) and (2) $\vdash B\to C$ implies $\vdash\Box B\to\Box C$.
+
+  *Step 1.* If $\vdash G\leftrightarrow(\Box G\to A)$, then $\vdash\Box G\to\Box A$. From $\vdash G\to(\Box G\to A)$ follows $\vdash\Box G\to\Box(\Box G\to A)$, and by (2) $\vdash\Box G\to(\Box\Box G\to\Box A)$. By (3) $\vdash\Box G\to\Box\Box G$. So $\vdash\Box G\to\Box A$.
+
+  *Step 2.* Part (a) holds. Let $\vdash\Box A\to A$, and take $G$ for $A$. By Step 1 $\vdash\Box G\to A$. So $\vdash G$. By (1) $\vdash\Box G$, and so $\vdash A$.
+
+  *Step 3.* Part (b) holds. Let $B=(\Box A\to A)$ and $H=(\Box B\to\Box A)$. By (a) it is enough to show $\vdash\Box H\to H$. By (2) $\vdash\Box H\to(\Box\Box B\to\Box\Box A)$ and $\vdash\Box B\to(\Box\Box A\to\Box A)$. By (3) $\vdash\Box B\to\Box\Box B$. So $\Box H$ and $\Box B$ together imply $\Box\Box B$, then $\Box\Box A$, and then $\Box A$. This is $\vdash\Box H\to(\Box B\to\Box A)$.
+
+  *Step 4.* Part (c) holds. The sentence $\neg\Box\bot$ is $\Box\bot\to\bot$. If it is a theorem, then so is $\bot$ by (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.modal.loeb
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\vdash G\leftrightarrow(\Box G\to A)$, then $\vdash\Box G\to\Box A$.
+  title: The diagonal sentence
+- id: s2
+  output: Part (a) holds.
+  title: Löb's theorem
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The formal version
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Consistency
+  after:
+  - s2
+hypotheses:
+- hypothesis: Diagonal sentences exist.
+  used_in:
+  - s1
+- hypothesis: Conditions (1), (2) and (3) hold.
+  used_in:
+  - s1
+  - s2
+  - s3

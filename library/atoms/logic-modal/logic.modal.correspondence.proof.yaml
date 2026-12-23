@@ -1,0 +1,54 @@
+id: logic.modal.correspondence.proof
+kind: proof
+cluster: logic-modal
+status: draft
+title: Choose the smallest or the largest valuation
+gist: If the relation lacks the property, make the variable true exactly where the assumption needs it.
+body: |-
+  *The idea*
+
+  One direction is a direct check. For the other one a valuation is chosen that makes the left side of the implication true and nothing more.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $R$ is reflexive and $w\Vdash\Box p$, then $w\Vdash p$, as $wRw$. If the formula is valid, let $w\in W$ and $V(p)=\{v:wRv\}$. Then $w\Vdash\Box p$, so $w\in V(p)$, that is, $wRw$.
+
+  *Step 2.* Part (b) holds. If $R$ is transitive, $w\Vdash\Box p$ and $wRuRv$, then $wRv$ and $v\Vdash p$. If the formula is valid, let $w\in W$ and again $V(p)=\{v:wRv\}$. Then $w\Vdash\Box\Box p$. So $wRuRv$ implies $v\in V(p)$, that is, $wRv$.
+
+  *Step 3.* Part (c) holds. If $R$ is symmetric, $w\Vdash p$ and $wRv$, then $vRw$ and so $v\Vdash\Diamond p$. If the formula is valid and $wRv$, let $V(p)=\{w\}$. Then $v\Vdash\Diamond p$, so $v$ sees $w$.
+
+  *Step 4.* Part (d) holds. First let $R$ be transitive without infinite sequences $w_0Rw_1R\ldots$ Suppose that $w\Vdash\Box(\Box p\to p)$ and not $w\Vdash\Box p$. Then there is $w_1$ with $wRw_1$ and not $w_1\Vdash p$. If $wRw_i$ and not $w_i\Vdash p$, then $w_i\Vdash\Box p\to p$, so $w_i\Vdash\Box p$ fails. So there is $w_{i+1}$ with $w_iRw_{i+1}$ and not $w_{i+1}\Vdash p$, and $wRw_{i+1}$ by transitivity. So we get an infinite sequence, a contradiction.
+
+  Now let the formula be valid. Suppose that $wRuRv$ and not $wRv$. Let $V(p)=W\setminus\{u,v\}$. Let $wRx$. Then $x\ne v$. If $x\ne u$, then $x\Vdash p$. If $x=u$, then $x\Vdash\Box p$ fails, since $uRv$. So $x\Vdash\Box p\to p$ in both cases, and $w\Vdash\Box(\Box p\to p)$. But $w\Vdash\Box p$ fails because of $wRu$. This is a contradiction, and $R$ is transitive. Suppose that $w_0Rw_1R\ldots$ is an infinite sequence. Let $V(p)=W\setminus\{w_0,w_1,\ldots\}$. At each $w_i$ the formula $\Box p$ is false because of $w_{i+1}$, and at all other states $p$ is true. So $\Box p\to p$ is true at all states, and $w_0\Vdash\Box(\Box p\to p)$. But $w_0\Vdash\Box p$ fails because of $w_1$, a contradiction.
+
+  *Step 5.* The last sentence holds. The truth of a formula with $A$ in place of $p$ is the truth of the formula itself for the valuation with $V(p)=\{w:w\Vdash A\}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.modal.correspondence
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Reflexive
+- id: s2
+  output: Part (b) holds.
+  title: Transitive
+- id: s3
+  output: Part (c) holds.
+  title: Symmetric
+- id: s4
+  output: Part (d) holds.
+  title: Löb's formula
+- id: s5
+  output: The last sentence holds.
+  title: Other formulas
+hypotheses:
+- hypothesis: $R$ has no infinite ascending sequence.
+  used_in:
+  - s4

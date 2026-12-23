@@ -1,0 +1,56 @@
+id: logic.modal.translation.proof
+kind: proof
+cluster: logic-modal
+status: draft
+title: The same models in two readings
+gist: An intuitionistic model is a model for S4, and a model for S4 becomes an intuitionistic one if states that
+  see each other are identified.
+body: |-
+  *The idea*
+
+  Both logics are described by finite models. So it is enough to translate the models.
+
+  *The argument*
+
+  *Step 1.* Let $(W,\le,V)$ be a Kripke model in the sense of [[logic.lambda.kripke]]; then $A$ is known at $w$ if and only if $w\Vdash A^\Box$ in the modal model with the relation $\le$ and the same $V$. Use induction on $A$. For a variable, $w\in V(p)$ implies $v\in V(p)$ for all $v\ge w$, and so $w\Vdash\Box p$; the converse holds as $w\le w$. The cases $\bot$, $\land$ and $\lor$ are clear. $A\to B$ is known at $w$ if for all $v\ge w$, whenever $A$ is known at $v$, so is $B$. By induction this says $w\Vdash\Box(A^\Box\to B^\Box)$.
+
+  *Step 2.* Let $(W,R,V)$ be a finite reflexive and transitive model; then there are a finite Kripke model $\overline W$ and a surjective map $w\mapsto\overline w$ from $W$ to it such that $A$ is known at $\overline w$ if and only if $w\Vdash A^\Box$. Let $w\sim v$ mean $wRv$ and $vRw$. This is an equivalence relation. Let $\overline W$ be the set of the classes. The relation $\overline w\le\overline v$, defined by $wRv$, does not depend on the choice of $w$ and $v$ in their classes, and it is a partial order. Let $\overline w\in\overline V(p)$ if $w\Vdash\Box p$. This does not depend on the choice of $w$, and $\overline w\in\overline V(p)$ and $\overline w\le\overline v$ imply $\overline v\in\overline V(p)$, because $R$ is transitive. Now use induction on $A$. For variables the claim is the definition. For $A\to B$ use that all states above $\overline w$ are of the form $\overline v$ with $wRv$.
+
+  *Step 3.* The theorem holds. If $A$ cannot be deduced, then by [[logic.lambda.kripke]] there is a finite Kripke model with a state at which $A$ is not known. By Step 1 $A^\Box$ is false at this state of a finite reflexive and transitive model. So $A^\Box\notin\mathrm{S4}$ by [[logic.modal.finite]]. If $A^\Box\notin\mathrm{S4}$, then by the same theorem $A^\Box$ is false at a state $w$ of a finite reflexive and transitive model. By Step 2 $A$ is not known at $\overline w$, and so $A$ cannot be deduced. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.modal.translation
+requires:
+- atom: logic.lambda.kripke
+  capability: apply
+  reason: Pass between deductions and finite Kripke models.
+- atom: logic.modal.finite
+  capability: apply
+  reason: Pass between S4 and its finite models.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $(W,\le,V)$ be a Kripke model in the sense of [[logic.lambda.kripke]]; then $A$ is known at $w$ if
+    and only if $w\Vdash A^\Box$ in the modal model with the relation $\le$ and the same $V$.
+  title: From orders to S4
+- id: s2
+  output: Let $(W,R,V)$ be a finite reflexive and transitive model; then there are a finite Kripke model $\overline
+    W$ and a surjective map $w\mapsto\overline w$ from $W$ to it such that $A$ is known at $\overline w$ if and
+    only if $w\Vdash A^\Box$.
+  title: From S4 to orders
+- id: s3
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The relation is reflexive and transitive.
+  used_in:
+  - s2

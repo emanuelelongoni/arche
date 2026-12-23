@@ -1,0 +1,39 @@
+id: logic.modal.false-equivalence.witness
+kind: witness
+cluster: logic-modal
+status: draft
+title: Long walks and an endless walk
+gist: A formula looks only as many steps ahead as it has nested boxes, so it cannot tell an endless walk from a
+  very long one.
+body: |-
+  Let $W=\{r\}\cup\{0,1,2,\ldots\}$. The state $r$ sees all numbers, $n+1$ sees only $n$, and $0$ sees nothing. Let $W'=W\cup\{\infty\}$ with the same relation on $W$, where in addition $r$ and $\infty$ see $\infty$, and $\infty$ sees nothing else. In both models all variables are false at all states. We compare $r$ in $W$ with $r$ in $W'$.
+
+  *The same formulas are true*
+
+  The states that a number sees are the same in both models. So at a number the same formulas are true in $W$ and in $W'$. Let $d(A)$ be the largest number of nested boxes in $A$. By induction on $A$ we show that $A$ has the same truth value at all $n\in\{0,1,2,\ldots\}\cup\{\infty\}$ with $n\ge d(A)$. Only the case $\Box B$ needs an argument. For $n\ge d(\Box B)=d(B)+1$ the state $n$ sees exactly one state, namely $n-1$, or $\infty$ for $n=\infty$. This is at least $d(B)$, and so the truth value of $B$ there does not depend on $n$.
+
+  Now $r\Vdash\Box B$ holds in $W$ if $B$ is true at all numbers, and in $W'$ if $B$ is true at all numbers and at $\infty$. Both are the same, as $B$ has the same value at $\infty$ as at the number $d(B)$. Every formula is built from variables, $\bot$ and formulas $\Box B$ with $\to$. So the same formulas are true at $r$ in both models.
+
+  *The states are not bisimilar*
+
+  Suppose that $rZr$ for a bisimulation $Z$. As $r$ sees $\infty$ in $W'$, there is a number $n$ with $nZ\infty$. Take the smallest one. As $\infty$ sees $\infty$, the state $n$ sees some $m$ with $mZ\infty$. But then $m=n-1$ is a smaller number, a contradiction.
+
+  *What is true*
+
+  If every state sees only finitely many states, the claim is true by [[logic.modal.bisimulation]]. Here $r$ sees infinitely many.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: logic.modal.false-equivalence
+requires:
+- atom: logic.modal.bisimulation
+  capability: explain
+  reason: See which condition is violated.
+parts:
+- id: the-same-formulas-are-true
+  title: The same formulas are true
+- id: the-states-are-not-bisimilar
+  title: The states are not bisimilar
+- id: what-is-true
+  title: What is true

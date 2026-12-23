@@ -1,0 +1,42 @@
+id: logic.modal.loeb
+kind: statement
+cluster: logic-modal
+status: draft
+title: Löb's theorem
+gist: If a theory proves that a sentence is true whenever it is provable, then it proves the sentence.
+body: |-
+  Let a set of *sentences* be given that contains $\bot$ and with $A,B$ also $A\to B$, and let $\neg A$, $A\land B$ and $A\leftrightarrow B$ be abbreviations as usual. Let $T$ be a set of sentences, the *theorems*. We write $\vdash A$ for $A\in T$. Suppose that $T$ contains all tautologies in $\bot$ and $\to$ and that $\vdash A$ and $\vdash A\to B$ imply $\vdash B$. To each sentence $A$ let a sentence $\Box A$ be assigned with the following properties for all $A,B$ (*conditions of Hilbert, Bernays and Löb*):
+
+  (1) If $\vdash A$, then $\vdash\Box A$.
+
+  (2) $\vdash\Box(A\to B)\to(\Box A\to\Box B)$.
+
+  (3) $\vdash\Box A\to\Box\Box A$.
+
+  Suppose moreover (*diagonal sentences*): for every sentence $A$ there is a sentence $G$ with $\vdash G\leftrightarrow(\Box G\to A)$. Then:
+
+  (a) (Löb) If $\vdash\Box A\to A$, then $\vdash A$.
+
+  (b) $\vdash\Box(\Box A\to A)\to\Box A$ for every sentence $A$.
+
+  (c) (Gödel) If $\bot$ is not a theorem, then neither is $\neg\Box\bot$.
+
+  *Where the assumptions hold*
+
+  Let $T$ be the set of the sentences that can be proved in Peano arithmetic, or from a computable list of axioms that contains those of Peano arithmetic. Let $\Box A$ be the usual arithmetical sentence that says that $A$ can be proved from these axioms. Then all assumptions are satisfied. This is quoted here and not proved. In this case (c) says that a theory of this kind without contradiction does not prove its own consistency.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.modal.frames
+  capability: read
+  reason: Know the notation with the box.
+relations:
+- relation: contrasts-with
+  target: logic.diagonal.incompleteness
+  reason: There a true sentence without a proof comes from the halting problem, here the consistency itself has
+    no proof.
+parts:
+- id: where-the-assumptions-hold
+  title: Where the assumptions hold

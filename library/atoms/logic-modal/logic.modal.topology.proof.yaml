@@ -1,0 +1,51 @@
+id: logic.modal.topology.proof
+kind: proof
+cluster: logic-modal
+status: draft
+title: Open sets of a preorder
+gist: A reflexive and transitive relation is the same as a topology in which every point has a smallest neighbourhood.
+body: |-
+  *The idea*
+
+  In a frame let the sets be open that contain with a state all states that it sees.
+
+  *The argument*
+
+  *Step 1.* Every theorem of $\mathrm{S4}$ holds in every nonempty topological space $X$. Let the sets $[p]$ be given. We show that the set of all formulas $A$ with $[A]=X$ is a normal logic with the axioms of $\mathrm{S4}$. It contains the tautologies, because for each $x\in X$ the condition $x\in[A]$ respects $\bot$ and $\to$. We have $[A\to B]=X$ exactly if $[A]\subseteq[B]$. So it is closed under the first rule, and under the second one, as the interior of $X$ is $X$. For sets $S,T$ let $S^\circ$ be the interior. The set $((X\setminus S)\cup T)^\circ\cap S^\circ$ is open and contained in $T$, so in $T^\circ$. This is the axiom on the box. Moreover $S^\circ\subseteq S$ and $S^\circ\subseteq(S^\circ)^\circ$.
+
+  *Step 2.* Let $(W,R,V)$ be a reflexive and transitive model; then the sets $S\subseteq W$ for which $w\in S$ and $wRv$ imply $v\in S$ are the open sets of a topology on $W$, and with $[p]=V(p)$ we have $[A]=\{w:w\Vdash A\}$ for all $A$. Unions and intersections of such sets are such sets. Let $S\subseteq W$. The set $S'=\{w:v\in S\text{ for all }v\text{ with }wRv\}$ is contained in $S$, as $R$ is reflexive, and it is open, as $R$ is transitive. Every open set in $S$ is contained in $S'$. So $S'$ is the interior of $S$. The claim follows by induction on $A$.
+
+  *Step 3.* The theorem holds. By Step 1 the first condition implies the second one, and the second one implies the third. If $A\notin\mathrm{S4}$, then by [[logic.modal.finite]] $A$ is false at a state of a finite reflexive and transitive model. By Step 2 $A$ does not hold in the finite space $W$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.modal.topology
+requires:
+- atom: logic.modal.finite
+  capability: apply
+  reason: Find a finite reflexive and transitive model.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every theorem of $\mathrm{S4}$ holds in every nonempty topological space $X$.
+  title: Theorems hold in spaces
+- id: s2
+  output: Let $(W,R,V)$ be a reflexive and transitive model; then the sets $S\subseteq W$ for which $w\in S$ and
+    $wRv$ imply $v\in S$ are the open sets of a topology on $W$, and with $[p]=V(p)$ we have $[A]=\{w:w\Vdash A\}$
+    for all $A$.
+  title: From frames to spaces
+- id: s3
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The relation is reflexive and transitive.
+  used_in:
+  - s2

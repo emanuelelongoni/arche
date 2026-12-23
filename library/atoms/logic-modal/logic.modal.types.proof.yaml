@@ -1,0 +1,53 @@
+id: logic.modal.types.proof
+kind: proof
+cluster: logic-modal
+status: draft
+title: One of the cases must occur
+gist: The conjunctions for all subsets exhaust all cases, so a consistent formula is consistent with one of them.
+body: |-
+  *The idea*
+
+  For each assignment of truth values exactly one of the formulas $\chi_\Delta$ is true.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For each assignment of truth values the formula $\chi_\Delta$ is true for the set $\Delta$ of all true formulas in $\Phi$. So the disjunction of all $\chi_\Delta$ with $\Delta\subseteq\Phi$ is a tautology. Suppose that $\neg(\chi_\Delta\land B)\in L$ for all types $\Delta$. For the sets $\Delta\subseteq\Phi$ that are no types this holds as well, because $\neg\chi_\Delta\in L$. So $\neg B$ is a tautological consequence of formulas in $L$, and $B$ is not consistent.
+
+  *Step 2.* Part (b) holds. If $A\in\Delta$, then $\chi_\Delta\to A$ is a tautology. If $A\in\Phi\setminus\Delta$, then $\chi_\Delta\to\neg A$ is a tautology. If then $\chi_\Delta\to A$ were in $L$, so would be $\neg\chi_\Delta$. If $\bot\in\Delta$, then $\neg\chi_\Delta$ is a tautology, which is impossible for a type. If $A\to B$ and $A$ are in $\Delta$, then $\chi_\Delta\to B$ is a tautology, and so $B\in\Delta$. If $A\to B\in\Phi\setminus\Delta$, then $\chi_\Delta\to A$ and $\chi_\Delta\to\neg B$ are tautologies, and so $A\in\Delta$ and $B\notin\Delta$.
+
+  *Step 3.* Part (c) holds. If $C\land\neg D$ were not consistent, then $C\to D\in L$, and so $\Box C\to\Box D\in L$ and $\chi_\Delta\to\Box D\in L$, a contradiction. Use (a) for the formula $C\land\neg D$.
+
+  *Step 4.* Part (d) holds. If $A\in\Phi\setminus\Theta$ and $C\to A\in L$, then $\chi_\Theta\to\neg A$ is a tautology, and so $\neg(\chi_\Theta\land C)\in L$. If $A\in\Theta$ and $C\to\neg A\in L$, then $\chi_\Theta\to A$ is a tautology, with the same consequence. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.modal.types
+requires:
+- atom: logic.modal.logics
+  capability: apply
+  reason: Use tautological consequences and the rules for the box.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: All cases
+- id: s2
+  output: Part (b) holds.
+  title: Types and implications
+- id: s3
+  output: Part (c) holds.
+  title: What must be seen
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: What follows
+hypotheses:
+- hypothesis: $\Phi$ is finite.
+  used_in:
+  - s1

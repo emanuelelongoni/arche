@@ -1,0 +1,54 @@
+id: x.logic.modal.sentences.solution
+kind: solution
+cluster: logic-modal
+status: draft
+title: Put the true in place of the box
+gist: With a single box the formula of the fixed point theorem needs only one replacement.
+body: |-
+  *The answer*
+
+  Up to equivalence in $\mathrm{GL}$ the only solutions are
+
+  (a) $\neg\Box\bot$, (b) $\top$, (c) $\Box\bot$, (d) $\Box q\to q$.
+
+  So the first sentence says that there is no contradiction, the second one is a theorem, the third one says that there is a contradiction, and the fourth one is an instance of Löb's formula.
+
+  *The argument*
+
+  *Step 1.* If $A(p)=D(\Box B(p))$ and $D(q_1)$ does not contain $p$, then $F=D(\Box B(D(\top)))$ is the solution, up to equivalence. This is the formula in [[logic.modal.fixed-points]] for $n=1$. There $A_1=D(\top)$ does not contain $p$, and so $F_1=D(\top)$.
+
+  *Step 2.* The four formulas in the answer are the solutions.
+
+  (a) $D(q_1)=\neg q_1$ and $B(p)=p$. So $F_1=\neg\top$, which is equivalent to $\bot$, and $F$ is equivalent to $\neg\Box\bot$.
+
+  (b) $D(q_1)=q_1$ and $B(p)=p$. So $F_1=\top$, and $F=\Box\top$ is a theorem, so it is equivalent to $\top$.
+
+  (c) $D(q_1)=q_1$ and $B(p)=\neg p$. So $F_1=\top$, and $F=\Box\neg\top$ is equivalent to $\Box\bot$.
+
+  (d) $D(q_1)=(q_1\to q)$ and $B(p)=p$. So $F_1=(\top\to q)$ is equivalent to $q$, and $F$ is equivalent to $\Box q\to q$.
+
+  Here we used that $B\leftrightarrow C\in\mathrm{GL}$ implies $\Box B\leftrightarrow\Box C\in\mathrm{GL}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.logic.modal.sentences
+requires:
+- atom: logic.modal.fixed-points
+  capability: apply
+  reason: Compute a fixed point from the formula in the theorem.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A(p)=D(\Box B(p))$ and $D(q_1)$ does not contain $p$, then $F=D(\Box B(D(\top)))$ is the solution,
+    up to equivalence.
+  title: One box
+- id: s2
+  output: The four formulas in the answer are the solutions.
+  title: The four equations
+  after:
+  - s1

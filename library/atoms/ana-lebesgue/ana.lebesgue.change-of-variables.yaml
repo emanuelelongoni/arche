@@ -1,0 +1,22 @@
+id: ana.lebesgue.change-of-variables
+kind: statement
+cluster: ana-lebesgue
+status: draft
+title: Change of variables
+gist: Under a smooth change of coordinates small volumes are multiplied by the determinant of the derivative.
+body: |-
+  Let $U,V\subseteq\mathbb R^n$ be open, and let $\varphi:U\to V$ be bijective such that $\varphi$ and $\varphi^{-1}$ have continuous partial derivatives. Let $D\varphi(x)$ be the matrix of the partial derivatives at $x$. For every Borel function $g:V\to[0,\infty]$
+  $$\int_Vg(y)\,dy=\int_Ug(\varphi(x))\,|\det D\varphi(x)|\,dx.$$
+  The same formula holds for integrable $g:V\to\mathbb C$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.linear
+  capability: read
+  reason: Know the case of linear maps.
+relations:
+- relation: generalises
+  target: ana.lebesgue.linear
+  reason: For a linear map the derivative is constant.

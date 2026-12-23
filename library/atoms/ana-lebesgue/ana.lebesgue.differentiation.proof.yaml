@@ -1,0 +1,46 @@
+id: ana.lebesgue.differentiation.proof
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: Continuous functions and a small error
+gist: For continuous functions the claim is clear, and the maximal inequality controls the error of an approximation.
+body: |-
+  *The idea*
+
+  Pointwise limits do not follow from approximation in the mean. The maximal function gives a bound for all radii at once, and so for the limit.
+
+  *The argument*
+
+  Let $Lf(x)$ be the upper limit of $\frac1{\lambda(B(x,r))}\int_{B(x,r)}|f(y)-f(x)|dy$ for $r\to0$.
+
+  *Step 1.* Let $R,\varepsilon>0$. There is a function $h$ with $\int|h|<\varepsilon$ and $Lf(x)\le Mh(x)+|h(x)|$ for all $|x|<R$. By [[ana.measure.continuous-dense]] for the Lebesgue measure on the ball $|x|<R$ there is a bounded continuous $g$ with $\int_{|x|<R}|f-g|<\varepsilon$. Let $h=f-g$ for $|x|<R$ and $h=0$ elsewhere. For small $r$ we have $|f(y)-f(x)|\le|g(y)-g(x)|+|h(y)|+|h(x)|$ on $B(x,r)$. The averages of the first member tend to $0$.
+
+  *Step 2.* We have $Lf(x)=0$ for almost all $x$. Let $t>0$. By the first step and [[ana.lebesgue.maximal]] the set of all $x$ with $|x|<R$ and $Lf(x)>2t$ is contained in a set of measure at most
+  $$\lambda(\{Mh>t\})+\lambda(\{|h|>t\})\le\frac{(3^n+1)\varepsilon}t.$$
+  This holds for all $\varepsilon>0$, so the measure is $0$. Take $t=\frac1m$ and $R=m$ for $m=1,2,\ldots$ The claim on $E$ is the case $f=1_E$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.differentiation
+requires:
+- atom: ana.lebesgue.maximal
+  capability: apply
+  reason: Bound the set where the error has large averages.
+- atom: ana.measure.continuous-dense
+  capability: apply
+  reason: Approximate by a continuous function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $R,\varepsilon>0$.
+  title: Approximation
+- id: s2
+  output: We have $Lf(x)=0$ for almost all $x$.
+  title: The exceptional set
+  after:
+  - s1

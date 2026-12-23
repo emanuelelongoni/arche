@@ -1,0 +1,18 @@
+id: ana.lebesgue.isoperimetric
+kind: statement
+cluster: ana-lebesgue
+status: draft
+title: Balls have the smallest surface
+gist: Among all compact bodies of the same volume a ball grows most slowly when it is thickened.
+body: |-
+  Let $B$ be the closed unit ball in $\mathbb R^n$, $n\ge1$. For a nonempty compact $A\subseteq\mathbb R^n$ let $A_r=A+rB$ be the set of all points at a distance of at most $r$ from $A$, and let
+  $$P(A)=\liminf_{r\to0}\frac{\lambda(A_r)-\lambda(A)}r.$$
+  For a body with a smooth surface this is the area of the surface. Let $A^*$ be a closed ball with $\lambda(A^*)=\lambda(A)$. Then $\lambda(A_r)\ge\lambda(A^*_r)$ for all $r>0$, and $P(A)\ge P(A^*)=n\lambda(B)^{1/n}\lambda(A)^{1-1/n}$ if $\lambda(A)>0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.brunn-minkowski
+  capability: read
+  reason: Know the Brunn–Minkowski inequality.

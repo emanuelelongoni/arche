@@ -1,0 +1,24 @@
+id: ana.lebesgue.linear.comparison
+kind: comparison
+cluster: ana-lebesgue
+status: draft
+title: Algebra or geometry
+gist: One proof uses that the determinant is multiplicative, and the other one sees the determinant as a product
+  of stretching factors.
+body: |-
+  Both proofs begin with the uniqueness of the Lebesgue measure: there is one factor for all sets.
+
+  The proof [[ana.lebesgue.linear.proof-by-elementary-matrices]] follows the row operations that also compute the determinant. It needs no inner product.
+
+  The proof [[ana.lebesgue.linear.proof-by-the-ball]] shows what the determinant means. The map takes the unit ball to an ellipsoid with half axes $s_1,\ldots,s_n$, and the factor is their product. It also shows that rotations preserve volumes without any computation.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+compares:
+- ana.lebesgue.linear.proof-by-elementary-matrices
+- ana.lebesgue.linear.proof-by-the-ball
+requires:
+- atom: ana.lebesgue.linear
+  capability: read
+  reason: Know how linear maps change volumes.

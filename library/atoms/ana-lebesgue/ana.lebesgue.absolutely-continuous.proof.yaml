@@ -1,0 +1,57 @@
+id: ana.lebesgue.absolutely-continuous.proof
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: Growth as a measure
+gist: The growth of an increasing function is a measure, and absolute continuity gives it a density.
+body: |-
+  *The idea*
+
+  A density exists as soon as sets of measure $0$ have no growth.
+
+  *The argument*
+
+  *Step 1.* (2) implies (1). We have $\sum|f(y_k)-f(x_k)|\le\int_B|g|$ for the union $B$ of the intervals. Use [[ana.measure.small-sets]].
+
+  *Step 2.* (1) implies (2) if $f$ is increasing. For $f(a)<t\le f(b)$ let $s(t)$ be the smallest $x$ with $f(x)\ge t$. It exists, because $f$ is continuous. For a Borel set $B\subseteq[a,b]$ let $\nu(B)=\lambda(\{t:s(t)\in B\})$. This is a finite measure. As $s(t)\le x$ exactly if $t\le f(x)$, $\nu([a,x])=f(x)-f(a)$. Let $\lambda(B)=0$, $\varepsilon>0$, and $\delta$ as in (1). There is an open set $O\supseteq B$ with $\lambda(O)<\delta$. It is a union of disjoint intervals, and any finitely many of them have a total growth of at most $\varepsilon$. So $\nu(B)\le\nu(O)\le\varepsilon$. So $\nu(B)=0$. By [[ana.measure.radon-nikodym]] there is $g\ge0$ with $\nu(B)=\int_Bg$. Take $B=[a,x]$.
+
+  *Step 3.* (1) implies (2) in general. Let $V(x)$ be the least upper bound of the sums $\sum|f(x_i)-f(x_{i-1})|$ over all $a=x_0<\cdots<x_m=x$, with $V(a)=0$. It is finite: with $\delta$ for $\varepsilon=1$, divide $[a,b]$ into finitely many intervals shorter than $\delta$, on each of which the sums are at most $1$. The functions $V$ and $V-f$ are increasing, since $V(y)-V(x)\ge|f(y)-f(x)|$ for $x<y$. And $V$ is absolutely continuous with the same $\delta$, because on each $(x_k,y_k)$ the growth of $V$ is the least upper bound of such sums over divisions. So $V-f$ is absolutely continuous too. Use the second step for both.
+
+  *Step 4.* We have $f'=g$ almost everywhere. Let $g=0$ outside $[a,b]$. For $h>0$
+  $$\Bigl|\frac{f(x+h)-f(x)}h-g(x)\Bigr|\le\frac1h\int_x^{x+h}|g(t)-g(x)|\,dt\le2\cdot\frac1{2h}\int_{x-h}^{x+h}|g(t)-g(x)|\,dt,$$
+  and the same holds for the left side. Use [[ana.lebesgue.differentiation]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.absolutely-continuous
+requires:
+- atom: ana.measure.small-sets
+  capability: apply
+  reason: Show that integrals over small sets are small.
+- atom: ana.measure.radon-nikodym
+  capability: apply
+  reason: Find the density of the growth.
+- atom: ana.lebesgue.differentiation
+  capability: apply
+  reason: Compute the derivative of the integral.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (2) implies (1).
+  title: From integrals to small growth
+- id: s2
+  output: (1) implies (2) if $f$ is increasing.
+  title: Increasing functions
+- id: s3
+  output: (1) implies (2) in general.
+  title: The general case
+  after:
+  - s2
+- id: s4
+  output: We have $f'=g$ almost everywhere.
+  title: The derivative

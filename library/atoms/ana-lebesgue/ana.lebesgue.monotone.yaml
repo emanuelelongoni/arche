@@ -1,0 +1,18 @@
+id: ana.lebesgue.monotone
+kind: statement
+cluster: ana-lebesgue
+status: draft
+title: Increasing functions have a derivative
+gist: A continuous increasing function is differentiable at almost every point.
+body: |-
+  Let $f:[a,b]\to\mathbb R$ be continuous and increasing, that is, $f(x)\le f(y)$ for $x\le y$. At almost every $x\in(a,b)$ the derivative $f'(x)$ exists and is finite. Moreover
+  $$\int_a^bf'(x)\,dx\le f(b)-f(a).$$
+  The theorem is true without the continuity too.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.rising-sun
+  capability: read
+  reason: Know the rising sun lemma.

@@ -1,0 +1,32 @@
+id: x.ana.lebesgue.everywhere-present.solution
+kind: solution
+cluster: ana-lebesgue
+status: draft
+title: Look at a point outside
+gist: Near almost every point outside the set the set would fill a smaller and smaller part.
+body: |-
+  *The answer*
+
+  Use the last sentence of [[ana.lebesgue.differentiation]] for points $x\notin E$.
+
+  *The argument*
+
+  *Step 1.* The complement has the measure $0$. By [[ana.lebesgue.differentiation]] for almost every $x\notin E$ the quotient $\frac{\lambda(E\cap(x-r,x+r))}{2r}$ tends to $0$. By assumption it is always at least $c>0$. So there is no such $x$, and the complement has the measure $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.ana.lebesgue.everywhere-present
+requires:
+- atom: ana.lebesgue.differentiation
+  capability: apply
+  reason: Find a point outside with density zero.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The complement has the measure $0$.
+  title: The contradiction

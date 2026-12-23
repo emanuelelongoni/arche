@@ -1,0 +1,19 @@
+id: ana.lebesgue.maximal
+kind: statement
+cluster: ana-lebesgue
+status: draft
+title: The maximal inequality of Hardy and Littlewood
+gist: The largest average of a function around a point can be large only on a small set.
+body: |-
+  Let $f:\mathbb R^n\to\mathbb C$ be integrable, let $B(x,r)$ be the open ball with the centre $x$ and the radius $r$, and
+  $$Mf(x)=\sup_{r>0}\frac1{\lambda(B(x,r))}\int_{B(x,r)}|f|\,d\lambda.$$
+  For every $t>0$ the set $\{Mf>t\}$ is open, and
+  $$\lambda(\{x:Mf(x)>t\})\le\frac{3^n}t\int|f|\,d\lambda.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.existence
+  capability: read
+  reason: Know the Lebesgue measure on space.

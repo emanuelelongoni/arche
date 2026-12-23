@@ -1,0 +1,45 @@
+id: ana.lebesgue.caratheodory.proof
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: Cut every test set
+gist: Cutting a test set by one measurable set after another gives additivity for finitely many sets, and then a
+  limit.
+body: |-
+  *The idea*
+
+  Only $\ge$ has to be checked in the condition, because $\le$ holds for every outer measure.
+
+  *The argument*
+
+  *Step 1.* If $A$ and $B$ are measurable, so are $X\setminus A$ and $A\cup B$. The first claim is clear. Cut $T$ by $A$, and then $T\setminus A$ by $B$:
+  $$\mu^*(T)=\mu^*(T\cap A)+\mu^*((T\setminus A)\cap B)+\mu^*(T\setminus(A\cup B))\ge\mu^*(T\cap(A\cup B))+\mu^*(T\setminus(A\cup B)).$$
+
+  *Step 2.* Let $A_1,A_2,\ldots$ be measurable and disjoint, and $A=\bigcup A_n$. Then $\mu^*(T)=\sum_n\mu^*(T\cap A_n)+\mu^*(T\setminus A)$ for every $T$. Let $B_n=A_1\cup\cdots\cup A_n$. If one cuts $T\cap B_n$ by $A_n$, one gets by induction $\mu^*(T\cap B_n)=\sum_{k\le n}\mu^*(T\cap A_k)$. As $B_n$ is measurable, $\mu^*(T)\ge\sum_{k\le n}\mu^*(T\cap A_k)+\mu^*(T\setminus A)$. Let $n\to\infty$. The other inequality holds for every outer measure.
+
+  *Step 3.* The theorem holds. In the second step $\sum\mu^*(T\cap A_n)\ge\mu^*(T\cap A)$, so $A$ is measurable. With $T=A$ the step gives $\mu^*(A)=\sum\mu^*(A_n)$. A union of arbitrary measurable $A_n$ is the union of the disjoint measurable sets $A_n\setminus(A_1\cup\cdots\cup A_{n-1})$. If $\mu^*(A)=0$, then $\mu^*(T\cap A)+\mu^*(T\setminus A)\le0+\mu^*(T)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.caratheodory
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A$ and $B$ are measurable, so are $X\setminus A$ and $A\cup B$.
+  title: Two sets
+- id: s2
+  output: Let $A_1,A_2,\ldots$ be measurable and disjoint, and $A=\bigcup A_n$.
+  title: Disjoint sequences
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s1
+  - s2

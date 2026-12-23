@@ -1,0 +1,52 @@
+id: ana.lebesgue.linear.proof-by-the-ball
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: Rotations preserve the ball
+gist: Every invertible map is a stretching along axes between two rotations, and rotations do not change the unit
+  ball.
+body: |-
+  *The idea*
+
+  One needs only one set of positive finite measure for which the factor can be seen. For orthogonal maps this is the ball, and for diagonal maps the cube.
+
+  *The argument*
+
+  *Step 1.* For each invertible $A$ there is $c(A)$ with $\lambda(AE)=c(A)\lambda(E)$ for all $E$, by [[ana.lebesgue.unique]], and $c(AB)=c(A)c(B)$.
+
+  *Step 2.* For an orthogonal $U$ we have $c(U)=1$. The unit ball $B$ has $UB=B$ and $0<\lambda(B)<\infty$.
+
+  *Step 3.* We have $c(A)=|\det A|$. By [[lin.svd.existence]] $A=UDV$ with orthogonal $U,V$ and a diagonal $D$ with positive entries $s_1,\ldots,s_n$. The image of the unit cube under $D$ is a box with the volume $s_1\cdots s_n$. So $c(A)=s_1\cdots s_n$. As $\det U,\det V=\pm1$, this is $|\det A|$. If $A$ is not invertible, the same decomposition has some $s_i=0$. Then $A\mathbb R^n$ lies in the image of a hyperplane $x_i=0$ under $U$. This hyperplane is covered by countably many boxes of volume $0$, and $c(U)=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.linear
+requires:
+- atom: ana.lebesgue.unique
+  capability: apply
+  reason: Find the common factor of all sets.
+- atom: lin.svd.existence
+  capability: apply
+  reason: Write the map with two orthogonal maps and a diagonal one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each invertible $A$ there is $c(A)$ with $\lambda(AE)=c(A)\lambda(E)$ for all $E$, by [[ana.lebesgue.unique]],
+    and $c(AB)=c(A)c(B)$.
+  title: One factor
+- id: s2
+  output: For an orthogonal $U$ we have $c(U)=1$.
+  title: Orthogonal maps
+  after:
+  - s1
+- id: s3
+  output: We have $c(A)=|\det A|$.
+  title: The general case
+  after:
+  - s1
+  - s2

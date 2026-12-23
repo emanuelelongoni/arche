@@ -1,0 +1,40 @@
+id: x.ana.lebesgue.low-dimension.solution
+kind: solution
+cluster: ana-lebesgue
+status: draft
+title: Add unused variables
+gist: In more variables the domain is a set of measure zero, and smooth maps keep such sets small.
+body: |-
+  *The answer*
+
+  Let $F(x,t)=f(x)$ for $x\in U$ and $t\in\mathbb R^{m-n}$. Then $f(U)=F(U\times\{0\})$.
+
+  *The argument*
+
+  *Step 1.* Let $W\subseteq\mathbb R^m$ be open, let $F:W\to\mathbb R^m$ have continuous partial derivatives, and let $N\subseteq W$ have the outer measure $0$. Then $\lambda^*(F(N))=0$. It is enough to show this for the part of $N$ in a closed cube $K\subseteq W$, since $W$ is a countable union of such cubes. On $K$ the partial derivatives are bounded. So by the mean value theorem there is $L$ with $|F(x)-F(y)|_\infty\le L|x-y|_\infty$ for $x,y\in K$. Let $\varepsilon>0$. Cover $N\cap K$ by boxes with a total volume of at most $\varepsilon$. Each box may be covered by cubes with at most twice its volume plus as little as one likes. So there are cubes with sides $s_i$ and $\sum s_i^m\le3\varepsilon$. The image of the part of $N\cap K$ in the $i$-th cube lies in a cube with the side $2Ls_i$. So $\lambda^*(F(N\cap K))\le(2L)^m\cdot3\varepsilon$.
+
+  *Step 2.* The image of $f$ has the measure $0$. The set $U\times\{0\}$ lies in a hyperplane, which is covered by countably many boxes of volume $0$. The function $F$ has continuous partial derivatives on $U\times\mathbb R^{m-n}$. As $U$ is a countable union of compact sets, $f(U)$ is a Borel set. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.ana.lebesgue.low-dimension
+requires:
+- atom: ana.lebesgue.existence
+  capability: apply
+  reason: Cover a set of measure zero by small cubes.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $W\subseteq\mathbb R^m$ be open, let $F:W\to\mathbb R^m$ have continuous partial derivatives, and
+    let $N\subseteq W$ have the outer measure $0$.
+  title: Sets of measure zero
+- id: s2
+  output: The image of $f$ has the measure $0$.
+  title: The image
+  after:
+  - s1

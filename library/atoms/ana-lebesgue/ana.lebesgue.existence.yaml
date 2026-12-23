@@ -1,0 +1,22 @@
+id: ana.lebesgue.existence
+kind: statement
+cluster: ana-lebesgue
+status: draft
+title: Lebesgue measure
+gist: There is a measure on the Borel sets of space that gives each box its volume.
+body: |-
+  A *box* in $\mathbb R^n$ is a product $Q=I_1\times\cdots\times I_n$ of bounded intervals. Its volume $v(Q)$ is the product of the lengths. For $A\subseteq\mathbb R^n$ let $\lambda^*(A)$ be the greatest lower bound of the sums $\sum_kv(Q_k)$ over all sequences of boxes with $A\subseteq\bigcup Q_k$.
+
+  (a) $\lambda^*$ is an outer measure with $\lambda^*(Q)=v(Q)$ for every box.
+
+  (b) Every Borel set is measurable for $\lambda^*$. So $\lambda^*$ gives a measure $\lambda$ on the Borel sets, the *Lebesgue measure*. It does not change under translations.
+
+  (c) If $A$ is measurable for $\lambda^*$, there is a Borel set $B\supseteq A$ with $\lambda^*(B\setminus A)=0$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.caratheodory
+  capability: read
+  reason: Know outer measures.

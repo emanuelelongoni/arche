@@ -1,0 +1,58 @@
+id: ana.lebesgue.change-of-variables.proof
+kind: proof
+cluster: ana-lebesgue
+status: draft
+title: One inequality, used twice
+gist: Small cubes show that the left side is not larger, and the inverse map gives the opposite inequality.
+body: |-
+  *The idea*
+
+  This is a proof by Schwartz. On a small cube $\varphi$ is almost linear. An upper bound for the volume of the image is easy, a lower bound is not. The inverse map makes the lower bound unnecessary.
+
+  *The argument*
+
+  Let $J=|\det D\varphi|$, and for a matrix $M=(m_{ij})$ let $\|M\|=\max_i\sum_j|m_{ij}|$. So $|Mx|_\infty\le\|M\||x|_\infty$ with $|x|_\infty=\max|x_i|$.
+
+  *Step 1.* For each closed cube $Q\subseteq U$ we have $\lambda(\varphi(Q))\le\int_QJ$. Let $\varepsilon>0$. The functions $D\varphi$ and $(D\varphi)^{-1}$ are uniformly continuous on $Q$. So one can divide $Q$ into equal closed cubes $Q_j$ with centres $a_j$ such that $\|A_j^{-1}D\varphi(x)\|\le1+\varepsilon$ and $|\det A_j|\le(1+\varepsilon)J(x)$ for $x\in Q_j$, where $A_j=D\varphi(a_j)$. By the mean value theorem, used for each coordinate along segments from $a_j$, the map $A_j^{-1}\varphi$ sends $Q_j$ into a cube whose side is $1+\varepsilon$ times as long. So by [[ana.lebesgue.linear]]
+  $$\lambda(\varphi(Q_j))=|\det A_j|\,\lambda(A_j^{-1}\varphi(Q_j))\le|\det A_j|(1+\varepsilon)^n\lambda(Q_j)\le(1+\varepsilon)^{n+1}\int_{Q_j}J.$$
+  Add over $j$ and let $\varepsilon\to0$.
+
+  *Step 2.* For each Borel set $E\subseteq U$ we have $\lambda(\varphi(E))\le\int_EJ$. An open set $O\subseteq U$ is a disjoint union of countably many cubes of the form $a+[0,s)^n$ whose closures lie in $U$. The border of a cube has measure $0$. So the claim holds for $O$ by the first step. As $U$ is a countable union of such cubes, we may assume that $E$ lies in an open cube $W$ whose closure lies in $U$. The measure $O\mapsto\int_OJ$ is finite on $W$. By [[ana.measure.regular]] (a) there are open sets $O$ with $E\subseteq O\subseteq W$ and $\int_OJ\le\int_EJ+\varepsilon$.
+
+  *Step 3.* The formula holds. By the second step with $E=\varphi^{-1}(F)$ we have $\int_Vg\le\int_U(g\circ\varphi)J$ for $g=1_F$, so for sums of multiples of such functions, and by [[ana.measure.monotone]] for all Borel functions $g\ge0$. Use this for $\varphi^{-1}$ and the function $(g\circ\varphi)J$ on $U$:
+  $$\int_U(g\circ\varphi)J\le\int_Vg(y)\,J(\varphi^{-1}(y))\,|\det D\varphi^{-1}(y)|\,dy=\int_Vg,$$
+  since the two matrices are inverse to each other by the chain rule. For complex $g$ divide into real and imaginary, positive and negative parts. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.lebesgue.change-of-variables
+requires:
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: Compare the map with a linear map on a small cube.
+- atom: ana.measure.regular
+  capability: apply
+  reason: Pass from open sets to Borel sets.
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Pass from sets to functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each closed cube $Q\subseteq U$ we have $\lambda(\varphi(Q))\le\int_QJ$.
+  title: Cubes
+- id: s2
+  output: For each Borel set $E\subseteq U$ we have $\lambda(\varphi(E))\le\int_EJ$.
+  title: Borel sets
+  after:
+  - s1
+- id: s3
+  output: The formula holds.
+  title: Functions
+  after:
+  - s2

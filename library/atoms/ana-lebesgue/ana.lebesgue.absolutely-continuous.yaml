@@ -1,0 +1,22 @@
+id: ana.lebesgue.absolutely-continuous
+kind: statement
+cluster: ana-lebesgue
+status: draft
+title: The fundamental theorem for the Lebesgue integral
+gist: The functions that are integrals of their derivatives are exactly those that grow little on small sets.
+body: |-
+  Let $f:[a,b]\to\mathbb R$. The following are equivalent.
+
+  (1) $f$ is *absolutely continuous*: for every $\varepsilon>0$ there is $\delta>0$ such that $\sum_k|f(y_k)-f(x_k)|\le\varepsilon$ for all finite sets of disjoint intervals $(x_k,y_k)\subseteq[a,b]$ with $\sum_k(y_k-x_k)\le\delta$.
+
+  (2) There is an integrable $g:[a,b]\to\mathbb R$ with $f(x)=f(a)+\int_a^xg(t)\,dt$ for all $x$.
+
+  In this case $f'(x)$ exists and is $g(x)$ for almost every $x$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.differentiation
+  capability: read
+  reason: Know derivatives of integrals.

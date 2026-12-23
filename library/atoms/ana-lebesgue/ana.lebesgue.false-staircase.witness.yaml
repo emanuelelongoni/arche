@@ -1,0 +1,29 @@
+id: ana.lebesgue.false-staircase.witness
+kind: witness
+cluster: ana-lebesgue
+status: draft
+title: The devil's staircase
+gist: A function grows from zero to one, but only on the Cantor set, which has measure zero.
+body: |-
+  Let $C$ be the set of all $x=\sum a_k3^{-k}$ with $a_k\in\{0,2\}$, and let $\varphi(x)=\sum\frac{a_k}22^{-k}$ for such $x$. If $x<x'$ are in $C$ and $k$ is the first place where the digits differ, then $a_k=0$ and $a_k'=2$, and $\varphi(x)\le\varphi(x')$. By binary expansions $\varphi(C)=[0,1]$.
+
+  For $x\in[0,1]$ let $f(x)$ be the largest value $\varphi(c)$ with $c\in C$ and $c\le x$. This function is increasing, and all numbers in $[0,1]$ are values. So it has no jumps, and it is continuous. We have $f(0)=0$ and $f(1)=1$. On each interval without points of $C$ it is constant. So $f'(x)=0$ for all $x\notin C$. By [[ana.measure.cantor-set]] this is almost everywhere. So $\int_0^1f'=0$.
+
+  *What is true*
+
+  In general $\int_0^1f'\le f(1)-f(0)$. Equality holds for absolutely continuous functions.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: ana.lebesgue.false-staircase
+requires:
+- atom: ana.lebesgue.false-staircase
+  capability: read
+  reason: Test the claim with a function that grows only on the Cantor set.
+- atom: ana.measure.cantor-set
+  capability: apply
+  reason: Know that the Cantor set has measure zero.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,50 @@
+id: geo.packing.positive-polynomials.proof
+kind: proof
+cluster: geo-packing
+status: draft
+title: A kernel that rotations preserve
+gist: The sum of squares of an orthonormal basis of functions on the sphere depends only on the scalar product.
+body: |-
+  *The idea*
+
+  A sum $\sum_{i,j}K(x_i,x_j)$ is nonnegative if $K(x,y)=\sum_me_m(x)e_m(y)$.
+
+  *The argument*
+
+  Let $W_k$ be the space of the functions on $S$ that are given by polynomials of degree at most $k$ in the coordinates, with the scalar product $\int_Sfg$. Let $H_k$ be the space of the functions in $W_k$ that are perpendicular to $W_{k-1}$, with an orthonormal basis $e_1,\ldots,e_d$, and let $K(x,y)=\sum_me_m(x)e_m(y)$.
+
+  *Step 1.* The function $K$ does not depend on the basis, and $K(gx,gy)=K(x,y)$ for each orthogonal map $g$. The function $K(x,\cdot)$ is the only one in $H_k$ whose scalar product with each $f\in H_k$ is $f(x)$. A map $g$ preserves $W_k$, $W_{k-1}$ and the scalar product, so it preserves $H_k$ and this property.
+
+  *Step 2.* We have $K(x,y)=c\,P_k(\langle x,y\rangle)$ with $c>0$. Fix $x$. By the first step $K(x,y)$ does not change if $y$ is rotated around the axis through $x$ or reflected at a plane that contains it. With $t=\langle x,y\rangle$ and $y=tx+\sqrt{1-t^2}\,z$, where $z\perp x$ is a unit vector, $K(x,y)$ does not depend on $z$. Replace $z$ by $-z$ and take the mean: only even powers of $\sqrt{1-t^2}$ remain. So $K(x,y)=q(t)$ with a polynomial $q$ of degree at most $k$. For each polynomial $p$ of degree less than $k$ the function $p(\langle x,y\rangle)$ is in $W_{k-1}$. So
+  $$0=\int_Sq(\langle x,y\rangle)p(\langle x,y\rangle)\,dy=c'\int_{-1}^1q(t)p(t)(1-t^2)^{\frac{n-3}2}dt.$$
+  So $q=cP_k$. The space $H_k$ is not $0$, because $P_k(\langle x,y\rangle)$ as a function of $y$ belongs to it: by the same argument it is perpendicular to all functions in $W_{k-1}$, as their means over the rotations around $x$ are polynomials of $t$ of degree less than $k$. So $\int_SK(x,x)dx=d>0$, and $c=K(x,x)>0$.
+
+  *Step 3.* The inequality holds. We have $c\sum_{i,j}P_k(\langle x_i,x_j\rangle)=\sum_m\bigl(\sum_ie_m(x_i)\bigr)^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.packing.positive-polynomials
+requires:
+- atom: ana.approx.orthogonal
+  capability: apply
+  reason: Recognise a polynomial by its orthogonality.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $K$ does not depend on the basis, and $K(gx,gy)=K(x,y)$ for each orthogonal map $g$.
+  title: The kernel
+- id: s2
+  output: We have $K(x,y)=c\,P_k(\langle x,y\rangle)$ with $c>0$.
+  title: It is a polynomial of the scalar product
+  after:
+  - s1
+- id: s3
+  output: The inequality holds.
+  title: The sum
+  after:
+  - s2

@@ -1,0 +1,20 @@
+id: geo.packing.density
+kind: definition
+cluster: geo-packing
+status: draft
+title: Packings and their density
+gist: Place equal balls without overlap and ask which part of the space they fill.
+body: |-
+  A *packing* of unit balls in $\mathbb R^n$ is given by a set $P\subset\mathbb R^n$ of centres such that any two different points of $P$ have at least the distance $2$. So the balls of radius $1$ around the points of $P$ have no common inner points. For $R>0$ let $P_R$ be the set of the points of $P$ with $|p|\le R$. The *upper density* of the packing is
+  $$\delta(P)=\limsup_{R\to\infty}\frac{|P_R|}{R^n}.$$
+  This is the limit of the share of the ball of radius $R$ that is filled, because the balls around the points of $P_R$ fill together the volume $|P_R|V_n$ inside the ball of radius $R+1$. Here $V_n$ is the volume of the unit ball.
+
+  A packing is a *lattice packing* if $P$ is a lattice $\Lambda$. If its covolume is $D$, the density is $\frac{V_n}D$. By a change of scale any lattice whose shortest vectors have the length $a$ gives a lattice packing with the density $\frac{V_n(a/2)^n}D$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.linear
+  capability: read
+  reason: Know volumes in several dimensions.

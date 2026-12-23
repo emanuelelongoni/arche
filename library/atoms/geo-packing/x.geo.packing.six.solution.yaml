@@ -1,0 +1,39 @@
+id: x.geo.packing.six.solution
+kind: solution
+cluster: geo-packing
+status: draft
+title: Angles of sixty degrees
+gist: The directions to two touching coins form an angle of at least sixty degrees, and in the plane such angles
+  can simply be added.
+body: |-
+  *The answer*
+
+  At most six discs can touch a given one.
+
+  *The argument*
+
+  *Step 1.* At most six discs can touch. The centres of two of them have the distance $2$ from the centre of the given disc and at least the distance $2$ from each other. So they are seen under an angle of at least $60^\circ$. The angles between neighbouring directions have the sum $360^\circ$. With six discs around a coin in a hexagon the number is attained.
+
+  *Step 2.* In space the same argument gives only that caps of the angular radius $30^\circ$ around the directions are disjoint. Such a cap has the share $\frac{1-\cos30^\circ}2=0.0669\ldots$ of the sphere, so there are at most $14$. The twelve vectors $(\pm1,\pm1,0)$, $(\pm1,0,\pm1)$, $(0,\pm1,\pm1)$ show that $12$ is possible. The caps leave gaps, and to decide whether a thirteenth ball fits one has to study how the caps can lie. The answer is no, but this was proved only in 1953. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.geo.packing.six
+requires:
+- atom: geo.packing.gauss
+  capability: read
+  reason: Find twelve balls around one.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: At most six discs can touch.
+  title: In the plane
+- id: s2
+  output: In space the same argument gives only that caps of the angular radius $30^\circ$ around the directions
+    are disjoint.
+  title: In space

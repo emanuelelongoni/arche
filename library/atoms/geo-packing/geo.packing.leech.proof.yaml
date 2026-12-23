@@ -1,0 +1,60 @@
+id: geo.packing.leech.proof
+kind: proof
+cluster: geo-packing
+status: draft
+title: Compute modulo sixteen
+gist: The weights of the code make all scalar products divisible, and the condition on the sum excludes the short
+  vectors.
+body: |-
+  *The idea*
+
+  Write $x=m(1,\ldots,1)+2c+4z$ with $m\in\{0,1\}$, a word $c\in G$ with the entries $0$ and $1$, and $z\in\mathbb Z^{24}$. As $\operatorname{wt}(c)$ is divisible by $4$, the condition on the sum says that $\sum z_i+m$ is even.
+
+  *The argument*
+
+  *Step 1.* $L$ is a subgroup of $\mathbb Z^{24}$. The word $1=(1,\ldots,1)$ lies in $G$. Let $x,x'\in L$. If $m=m'=1$, then $x+x'$ belongs to $0$, and the places with odd $\frac{x_i+x_i'}2$ form the word $1+c+c'\in G$. In the other cases they form $c+c'$. The sum of the entries is divisible by $8$ after subtraction of $4(m+m')$, and $4\cdot2$ is divisible by $8$. For $-x$ with $m=1$ the word is $1+c$, and $-4$ and $4$ have the same remainder.
+
+  *Step 2.* For $x,y\in L$ the number $\langle x,x\rangle$ is divisible by $16$ and $\langle x,y\rangle$ by $8$. For $m=0$ the square of the length is $4\operatorname{wt}(c)+16\sum(c_iz_i+z_i^2)$, which is divisible by $16$. For $m=1$ we have $(1+2c_i+4z_i)^2=1+8c_i+8z_i+16(c_iz_i+z_i^2)$. So the sum has modulo $16$ the same remainder as $24+8\operatorname{wt}(c)+8\sum z_i$, and this is divisible by $16$, because $\sum z_i$ is odd. The second claim follows from $2\langle x,y\rangle=|x+y|^2-|x|^2-|y|^2$.
+
+  *Step 3.* The covolume of $\Lambda$ is $1$. The vectors $4z$ with even $\sum z_i$ form a lattice with the covolume $2\cdot4^{24}$. It has the index $|G|=2^{12}$ in the part of $L$ with $m=0$, because each $c\in G$ occurs. This part has the index $2$ in $L$, because $(-3,1,\ldots,1)\in L$. So $L$ has the covolume $2^{49-13}=8^{12}$. The factor $\frac1{\sqrt8}$ divides it by $8^{12}$.
+
+  *Step 4.* We have $|x|^2\ge32$ for $x\ne0$ in $L$. For $m=1$ all entries are odd, so $|x|^2\ge24$, and it is divisible by $16$. For $m=0$ and $c\ne0$ at least $8$ entries have at least the absolute value $2$. For $m=0$ and $c=0$ we have $|x|^2=16|z|^2$, and $|z|^2\ge2$, because $\sum z_i$ is even and $z\ne0$. $\blacksquare$
+
+  *Remarks*
+
+  The balls of radius $1$ around the points of $\Lambda$ form a packing with the density $V_{24}=\frac{\pi^{12}}{12!}$. In 2016 Viazovska showed that $E_8$ gives the densest packing in dimension $8$, and soon after with four others that $\Lambda$ gives the densest one in dimension $24$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.packing.leech
+requires:
+- atom: comb.designs.golay
+  capability: apply
+  reason: Use that the weights are divisible by four and at least eight.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: $L$ is a subgroup of $\mathbb Z^{24}$.
+  title: A group
+- id: s2
+  output: For $x,y\in L$ the number $\langle x,x\rangle$ is divisible by $16$ and $\langle x,y\rangle$ by $8$.
+  title: Scalar products
+  after:
+  - s1
+- id: s3
+  output: The covolume of $\Lambda$ is $1$.
+  title: The covolume
+  after:
+  - s1
+- id: s4
+  output: We have $|x|^2\ge32$ for $x\ne0$ in $L$.
+  title: No short vectors
+  after:
+  - s2

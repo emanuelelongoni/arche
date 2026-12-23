@@ -1,0 +1,50 @@
+id: geo.packing.delsarte.proof
+kind: proof
+cluster: geo-packing
+status: draft
+title: One sum computed in two ways
+gist: The sum of the polynomial over all pairs is large because of the constant part and small because only the
+  diagonal contributes.
+body: |-
+  *The idea*
+
+  Consider $\sum_{i,j}f(\langle x_i,x_j\rangle)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By [[geo.packing.positive-polynomials]] and $P_0=1$ the sum is at least $c_0N^2$. The members with $i\ne j$ are at most $0$, and those with $i=j$ are $f(1)$. So the sum is at most $Nf(1)$.
+
+  *Step 2.* Part (b) holds. The centres of touching balls lie on a sphere of radius $2$. Two of them have at least the distance $2$, so the angle between their directions is at least $60^\circ$, and the scalar product of the unit vectors is at most $\frac12$. Take
+  $$f(t)=(t+1)\bigl(t+\tfrac12\bigr)^2t^2\bigl(t-\tfrac12\bigr).$$
+  It is at most $0$ for $-1\le t\le\frac12$. For $n=8$ one computes
+  $$f=\tfrac3{320}P_0+\tfrac3{40}P_1+\tfrac{15}{64}P_2+\tfrac{39}{80}P_3+\tfrac{399}{640}P_4+\tfrac9{16}P_5+\tfrac{33}{128}P_6.$$
+  And $f(1)=2\cdot\frac94\cdot\frac12=\frac94$. So $N\le\frac94\cdot\frac{320}3=240$. The $240$ shortest vectors of $E_8$ in [[nt.modforms.e8]] have $|x|^2=2$, and the scalar product of two different ones is an integer less than $2$, so at most $1$. So the angle between them is at least $60^\circ$. $\blacksquare$
+
+  *Remarks*
+
+  The zeros of $f$ are exactly the scalar products $-1,-\frac12,0,\frac12$ that occur between shortest vectors of $E_8$. In this way one finds $f$. The same method gives the exact number $196560$ in dimension $24$. In dimension $3$ it gives only $13$, while the true number is $12$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.packing.delsarte
+requires:
+- atom: geo.packing.positive-polynomials
+  capability: apply
+  reason: Bound the sum from below.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The bound
+- id: s2
+  output: Part (b) holds.
+  title: A polynomial for dimension eight
+  after:
+  - s1

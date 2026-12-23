@@ -1,0 +1,27 @@
+id: geo.packing.false-lattice.witness
+kind: witness
+cluster: geo-packing
+status: draft
+title: Put the third layer above the first
+gist: Each layer of balls can be placed into the hollows of the previous one in two ways, and only one choice repeated
+  forever gives a lattice.
+body: |-
+  Let $A$ be the plane lattice with the basis $(2,0)$, $(1,\sqrt3)$, let $d=\bigl(1,\frac1{\sqrt3}\bigr)$ and $\eta=\sqrt{\frac83}$. The points of $A$ have at least the distance $\frac2{\sqrt3}$ from $d$. Let the layer at the height $k\eta$ be $A$ for even $k$ and $A+d$ for odd $k$. In a layer all distances are at least $2$. Between neighbouring layers the square of the distance is at least $\frac43+\frac83=4$. Layers that are further apart have at least the distance $2\eta>2$. So this is a packing. Each point has its share $2\sqrt3\cdot\eta=\sqrt{32}$ of the volume. So the density is $\frac{4\pi}{3\sqrt{32}}=\frac\pi{\sqrt{18}}$.
+
+  This is no lattice: it contains $q=(d,\eta)$, but not $2q=(2d,2\eta)$, because $2d=\bigl(2,\frac2{\sqrt3}\bigr)\notin A$.
+
+  *What is true*
+
+  If the $k$-th layer is moved by $kd$, one gets the lattice packing of Gauss. In each step there are two choices for the next layer, so there are infinitely many different packings with this density. Crystals of metals use both ways.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: geo.packing.false-lattice
+requires:
+- atom: geo.packing.false-lattice
+  capability: read
+  reason: Test the claim on another way of piling oranges.
+parts:
+- id: what-is-true
+  title: What is true

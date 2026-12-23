@@ -1,0 +1,44 @@
+id: geo.packing.blichfeldt.proof
+kind: proof
+cluster: geo-packing
+status: draft
+title: Balls with a soft border
+gist: Points that are far from each other cannot all be near one point, and an identity for sums of squares says
+  how far they must be on average.
+body: |-
+  *The idea*
+
+  Let $\varphi(y)=\max\bigl(0,1-\frac{|y|^2}2\bigr)$. This cloud reaches to the distance $\sqrt2$.
+
+  *The argument*
+
+  *Step 1.* If $x_1,\ldots,x_m$ have pairwise at least the distance $2$, then $\sum_i|x-x_i|^2\ge2(m-1)$ for every $x$. Let $y_i=x-x_i$. We have $m\sum|y_i|^2=\bigl|\sum y_i\bigr|^2+\sum_{i<j}|y_i-y_j|^2$. The last sum is at least $4\binom m2=2m(m-1)$.
+
+  *Step 2.* For a packing $P$ we have $\sum_{p\in P}\varphi(x-p)\le1$ at each $x$. Let $x_1,\ldots,x_m$ be the points of $P$ with a distance less than $\sqrt2$ from $x$. The sum is $m-\frac12\sum|x-x_i|^2\le m-(m-1)$.
+
+  *Step 3.* The bound holds. In spherical shells one computes $\int\varphi=nV_n\int_0^{\sqrt2}\bigl(1-\frac{r^2}2\bigr)r^{n-1}dr=V_n2^{n/2}\frac2{n+2}$. Integrate the second step over the ball of radius $R+2$. The clouds of the points of $P_R$ lie in it. So $|P_R|\cdot V_n2^{n/2}\frac2{n+2}\le V_n(R+2)^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.packing.blichfeldt
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x_1,\ldots,x_m$ have pairwise at least the distance $2$, then $\sum_i|x-x_i|^2\ge2(m-1)$ for every
+    $x$.
+  title: Distances from a point
+- id: s2
+  output: For a packing $P$ we have $\sum_{p\in P}\varphi(x-p)\le1$ at each $x$.
+  title: Clouds
+  after:
+  - s1
+- id: s3
+  output: The bound holds.
+  title: The density
+  after:
+  - s2

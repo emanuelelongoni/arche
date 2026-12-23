@@ -1,0 +1,43 @@
+id: geo.packing.hexagonal.proof
+kind: proof
+cluster: geo-packing
+status: draft
+title: Cut six caps from a slightly larger disc
+gist: Around each centre there is a region of its own that contains at least a regular hexagon's worth of area.
+body: |-
+  *The idea*
+
+  Let $\rho=\frac2{\sqrt3}$. This is the distance from the centre to the corners of an equilateral triangle with the side $2$. Give each point of the plane that is nearer than $\rho$ to some centre to its nearest centre.
+
+  *The argument*
+
+  *Step 1.* Let $p$ be a centre and $|x-p|\le\rho$. There is at most one centre $q$ with $|x-q|<|x-p|$. Suppose that there are two, $q$ and $q'$. Two of the three directions from $x$ to $p$, $q$ and $q'$ form an angle of at most $120^\circ$. Let $a,b$ be the distances from $x$ to these two centres. They are at most $\rho$, and one of them is less than $\rho$. By the cosine theorem the square of the distance of the two centres is at most $a^2+b^2+ab<3\rho^2=4$. This is a contradiction. If $x$ is one of the points, use $\rho<2$.
+
+  *Step 2.* For a centre $p$ let $Z_p$ be the set of all $x$ with $|x-p|\le\rho$ and $|x-p|\le|x-q|$ for all centres $q$. The area of $Z_p$ is at least $\sqrt{12}$. The disc of radius $\rho$ around $p$ has the area $\pi\rho^2$. A centre $q$ takes away the points nearer to $q$ than to $p$. They form a cap that is cut off by a line with at least the distance $1$ from $p$. By the first step the caps for different $q$ have no common points. Let $\omega$ be the angle under which the arc of a cap is seen from $p$. As $\frac1\rho=\cos30^\circ$, $\omega\le60^\circ=\frac\pi3$. The area of the cap is $\frac{\rho^2}2(\omega-\sin\omega)$. The quotient $\frac{\omega-\sin\omega}\omega$ increases for $0<\omega\le\frac\pi3$. The arcs have no common points, so the sum of the angles is at most $2\pi$. So all caps together have at most the area of six caps with $\omega=\frac\pi3$. What remains has at least the area of a regular hexagon in a circle of radius $\rho$, which is $6\cdot\frac{\sqrt3}4\rho^2=2\sqrt3$.
+
+  *Step 3.* The theorem holds. The sets $Z_p$ for $p\in P_R$ lie in the disc of radius $R+2$, and two of them have in common only points on a line. So $|P_R|\sqrt{12}\le\pi(R+2)^2$. The given lattice has shortest vectors of length $2$ and the covolume $2\sqrt3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.packing.hexagonal
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $p$ be a centre and $|x-p|\le\rho$.
+  title: Few centres near a point
+- id: s2
+  output: For a centre $p$ let $Z_p$ be the set of all $x$ with $|x-p|\le\rho$ and $|x-p|\le|x-q|$ for all centres
+    $q$.
+  title: The own region
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The density
+  after:
+  - s2

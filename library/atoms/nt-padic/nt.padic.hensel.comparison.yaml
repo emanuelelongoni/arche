@@ -1,0 +1,26 @@
+id: nt.padic.hensel.comparison
+kind: comparison
+cluster: nt-padic
+status: draft
+title: Three ways to improve a root
+gist: One digit at a time, the same number of digits each time, or twice as many digits each time.
+body: |-
+  The proof with digits [[nt.padic.simple-root.proof-one-digit-at-a-time]] uses only congruences. It shows that all solutions modulo $p^n$ come from the root. But it needs a simple root modulo $p$.
+
+  The proof by contraction [[nt.padic.hensel.proof-by-contraction]] uses the slope at the starting point throughout. The error shrinks by the same factor in every step. The argument is the one used for differential equations and implicit functions.
+
+  The proof by Newton's method [[nt.padic.hensel.proof-by-newtons-method]] computes a new slope each time. The number of correct digits doubles.
+
+  Over the real numbers Newton's method can run away or jump back and forth, and one has to begin close enough to the root. What "close enough" means depends on the second derivative. Here the coefficients lie in $\mathbb Z_p$, so all such quantities are at most $1$, and one inequality at the starting point decides.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.padic.hensel.proof-by-newtons-method
+- nt.padic.hensel.proof-by-contraction
+- nt.padic.simple-root.proof-one-digit-at-a-time
+requires:
+- atom: nt.padic.hensel
+  capability: read
+  reason: Know when an approximate root leads to a true one.

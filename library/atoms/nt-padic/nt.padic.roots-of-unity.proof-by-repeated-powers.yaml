@@ -1,0 +1,47 @@
+id: nt.padic.roots-of-unity.proof-by-repeated-powers
+kind: proof
+cluster: nt-padic
+status: draft
+title: Taking p-th powers again and again
+gist: The powers with exponents 1, p, p², … settle down, and the limit no longer changes.
+body: |-
+  *The idea*
+
+  Take the $p$-th power of an integer $a$ repeatedly. The remainder modulo $p$ stays, by Fermat's theorem. Then the remainder modulo $p^2$ stays, and so on. The limit is equal to its own $p$-th power.
+
+  *The argument*
+
+  *Step 1.* If $x,y\in\mathbb Z_p$ and $x\equiv y\pmod{p^k}$ with $k\ge1$, then $x^p\equiv y^p\pmod{p^{k+1}}$. Let $x=y+p^kz$. In the expansion of $(y+p^kz)^p$ the second term is $p\,y^{p-1}p^kz$, and all further ones are divisible by $p^{2k}$. Both are divisible by $p^{k+1}$.
+
+  *Step 2.* For $a\in\{1,\ldots,p-1\}$ the sequence $a,a^p,a^{p^2},\ldots$ converges to some $\omega\in\mathbb Z_p$ with $\omega\equiv a\pmod p$ and $\omega^{p-1}=1$. Fermat's theorem gives $a^p\equiv a\pmod p$. By the first step, used $n$ times, $a^{p^{n+1}}\equiv a^{p^n}\pmod{p^{n+1}}$. So the sequence has a limit $\omega$, and all its terms are congruent to $a$ modulo $p$. The sequence of $p$-th powers is the same sequence without its first term. So $\omega^p=\omega$. Since $\omega\not\equiv0\pmod p$, we may divide by $\omega$.
+
+  *Step 3.* The claims hold. The $p-1$ limits are different, because their remainders are. The equation has at most $p-1$ solutions in the field $\mathbb Q_p$, so there are no others, and each class contains one. The solutions form a finite group, which is cyclic by [[grp.abelian.finite-subgroup-of-field-cyclic]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.roots-of-unity
+requires:
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Know that a finite group of numbers in a field is cyclic.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x,y\in\mathbb Z_p$ and $x\equiv y\pmod{p^k}$ with $k\ge1$, then $x^p\equiv y^p\pmod{p^{k+1}}$.
+  title: Powers improve congruences
+- id: s2
+  output: For $a\in\{1,\ldots,p-1\}$ the sequence $a,a^p,a^{p^2},\ldots$ converges to some $\omega\in\mathbb Z_p$
+    with $\omega\equiv a\pmod p$ and $\omega^{p-1}=1$.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: The claims hold.
+  title: All roots
+  after:
+  - s2

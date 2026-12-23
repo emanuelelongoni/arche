@@ -1,0 +1,47 @@
+id: nt.padic.simple-root.proof-one-digit-at-a-time
+kind: proof
+cluster: nt-padic
+status: draft
+title: One digit at a time
+gist: The next digit of the root solves a linear equation modulo p.
+body: |-
+  *The idea*
+
+  Suppose the root is known modulo $p^n$. Changing it by $tp^n$ changes the value of $f$ by $tp^nf'(a)$ modulo $p^{n+1}$. So one linear equation for $t$ modulo $p$ remains.
+
+  *The argument*
+
+  *Step 1.* If $c\in\mathbb Z$ satisfies $c\equiv a\pmod p$ and $f(c)\equiv0\pmod{p^n}$ with $n\ge1$, there is exactly one $t\in\{0,\ldots,p-1\}$ with $f(c+tp^n)\equiv0\pmod{p^{n+1}}$. By expanding the powers of $c+tp^n$ we get $f(c+tp^n)\equiv f(c)+tp^nf'(c)\pmod{p^{2n}}$, and $2n\ge n+1$. Write $f(c)=p^nu$ with $u\in\mathbb Z_p$. The condition is $u+tf'(c)\equiv0\pmod p$. Since $f'(c)\equiv f'(a)\not\equiv0$, it has exactly one solution $t$ modulo $p$.
+
+  *Step 2.* The claims hold. Begin with the class $a_1$ of $a$. By the first step each class $a_n$ has exactly one continuation $a_{n+1}$. Conversely a solution modulo $p^{n+1}$ with the remainder $a$ modulo $p$ is also one modulo $p^n$, so it continues $a_n$. By [[nt.padic.inverse-limit]] there is exactly one $b\in\mathbb Z_p$ with $b\equiv a_n\pmod{p^n}$ for all $n$. Then $f(b)\equiv0\pmod{p^n}$ for all $n$, so $f(b)=0$. Every root with the remainder $a$ modulo $p$ has the remainders $a_n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.simple-root
+requires:
+- atom: nt.padic.inverse-limit
+  capability: apply
+  reason: Assemble compatible remainders to one number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $c\in\mathbb Z$ satisfies $c\equiv a\pmod p$ and $f(c)\equiv0\pmod{p^n}$ with $n\ge1$, there is exactly
+    one $t\in\{0,\ldots,p-1\}$ with $f(c+tp^n)\equiv0\pmod{p^{n+1}}$.
+  title: The next digit
+- id: s2
+  output: The claims hold.
+  title: The root
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f'(a)\not\equiv0\pmod p$.
+  used_in:
+  - s1
+- hypothesis: $f(a)\equiv0\pmod p$.
+  used_in:
+  - s1

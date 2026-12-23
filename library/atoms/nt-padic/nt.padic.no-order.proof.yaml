@@ -1,0 +1,44 @@
+id: nt.padic.no-order.proof
+kind: proof
+cluster: nt-padic
+status: draft
+title: Squares and higher roots as fingerprints
+gist: A negative integer is a square, and the number p has many roots everywhere except at its own prime.
+body: |-
+  *The idea*
+
+  A field isomorphism respects all statements about sums, products and roots, and it does not move rational numbers. So look for rational numbers that have roots in one field and none in the other.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For odd $p$ the number $1-p$ is a square by [[nt.padic.squares]], since it is $1$ modulo $p$. So $0=(1-p)+(p-1)\cdot1^2$ is a sum of $p$ squares that are not $0$. For $p=2$ the number $-7\equiv1\pmod8$ is a square, and $0=-7+7\cdot1^2$. In an ordered field a square different from $0$ is positive, and a sum of positive elements is not $0$. The field $\mathbb R$ and its subfields are ordered.
+
+  *Step 2.* Part (b) holds. Let $r$ be a prime with $r>q$, and let $x=p^{q-1}$. In $\mathbb Q_q$ the number $x$ has an $r$-th root: by Fermat's theorem $x\equiv1\pmod q$, so $1$ is a root of $X^r-x$ modulo $q$, and the derivative there is $r\not\equiv0\pmod q$. Use [[nt.padic.simple-root]]. In $\mathbb Q_p$ the number $x$ has no $r$-th root: if $y^r=x$, then $|y|_p^r=p^{-(q-1)}$, so $r$ divides $q-1$, but $0<q-1<r$. An isomorphism $\mathbb Q_q\to\mathbb Q_p$ would send $x$ to $x$ and an $r$-th root of $x$ to another one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.no-order
+requires:
+- atom: nt.padic.squares
+  capability: apply
+  reason: Show that a negative integer is a square.
+- atom: nt.padic.simple-root
+  capability: apply
+  reason: Extract roots of numbers near one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A sum of squares
+- id: s2
+  output: Part (b) holds.
+  title: Roots in one field but not in the other
+hypotheses:
+- hypothesis: $q\ne p$.
+  used_in:
+  - s2

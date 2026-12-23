@@ -1,0 +1,49 @@
+id: nt.padic.ultrametric.proof
+kind: proof
+cluster: nt-padic
+status: draft
+title: The larger one wins
+gist: A sum cannot be smaller than its largest term unless another term is equally large.
+body: |-
+  *The idea*
+
+  A sum is at most as large as its largest term. This also holds for a sum of a thousand terms. So small errors never accumulate.
+
+  *The argument*
+
+  Note that $|-1|=1$, since its square is $|1|=1$. So $|-x|=|x|$.
+
+  *Step 1.* Part (a) holds. Let $|x|>|y|$. Then $|x+y|\le|x|$. On the other hand $x=(x+y)-y$ gives $|x|\le\max(|x+y|,|y|)$. Since $|y|<|x|$, the maximum is $|x+y|$. For a triangle with corners $a,b,c$ apply this to $a-b$ and $b-c$, whose sum is $a-c$.
+
+  *Step 2.* Part (b) holds. If $|x-a|\le r$, then $|x-b|\le\max(|x-a|,|a-b|)\le r$. The converse is the same with $a$ and $b$ exchanged. If two balls have a common point $b$, take $b$ as the centre of both. Then the one with the larger radius contains the other.
+
+  *Step 3.* Part (c) holds. If the partial sums $s_n$ converge, then $x_n=s_n-s_{n-1}\to0$. Conversely let $x_n\to0$, and let $\varepsilon>0$. There is an $N$ with $|x_n|<\varepsilon$ for $n\ge N$. For $m>n\ge N$ we get $|s_m-s_n|\le\max(|x_{n+1}|,\ldots,|x_m|)<\varepsilon$. So the $s_n$ form a Cauchy sequence, and it converges. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.ultrametric
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Triangles
+- id: s2
+  output: Part (b) holds.
+  title: Balls
+- id: s3
+  output: Part (c) holds.
+  title: Series
+hypotheses:
+- hypothesis: The absolute value is nonarchimedean.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $K$ is complete.
+  used_in:
+  - s3

@@ -1,0 +1,49 @@
+id: nt.padic.inverse-limit.proof
+kind: proof
+cluster: nt-padic
+status: draft
+title: Integers come close to everything
+gist: A p-adic integer is approached by whole numbers, and only finitely many remainders are possible at each stage.
+body: |-
+  *The idea*
+
+  Every $p$-adic integer is close to a fraction, and a fraction without $p$ in the denominator is close to a whole number. Compactness follows as for intervals of real numbers. Instead of halving, divide into $p$ classes again and again.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Choose a rational $q$ with $|x-q|_p\le p^{-n}$. Then $|q|_p\le1$, so $q=\frac ab$ with integers $a,b$ and $p\nmid b$. There is an integer $c$ with $bc\equiv1\pmod{p^n}$. Then $|q-ac|_p=|a(1-bc)|_p\le p^{-n}$. Let $r_n$ be the remainder of $ac$ modulo $p^n$. Then $|x-r_n|_p\le p^{-n}$. Two such integers $r_n$ and $r_n'$ satisfy $|r_n-r_n'|_p\le p^{-n}$, so they differ by a multiple of $p^n$ and are equal. Finally $|r_{n+1}-r_n|_p\le\max(|r_{n+1}-x|_p,|x-r_n|_p)\le p^{-n}$.
+
+  *Step 2.* Part (b) holds. For $m\ge n$ we have $|r_m-r_n|_p\le p^{-n}$. So the $r_n$ form a Cauchy sequence. Let $x$ be its limit. Then $|x-r_n|_p\le p^{-n}$, and $|x|_p\le1$. If $y$ has the same property, then $|x-y|_p\le p^{-n}$ for all $n$, so $x=y$. Congruences may be added and multiplied, so the bijection respects sums and products.
+
+  *Step 3.* Part (c) holds. Let $x_1,x_2,\ldots\in\mathbb Z_p$. There are only $p$ remainders modulo $p$, so infinitely many terms have the same remainder $s_1$. Among these, infinitely many have the same remainder $s_2$ modulo $p^2$, and so on. Choose indices $k_1<k_2<\cdots$ such that $x_{k_n}$ has the remainder $s_n$ modulo $p^n$. The $s_n$ are compatible. By the second step there is an $x\in\mathbb Z_p$ with $x\equiv s_n\pmod{p^n}$ for all $n$, and $|x_{k_n}-x|_p\le p^{-n}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.inverse-limit
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The remainders of a number
+- id: s2
+  output: Part (b) holds.
+  title: From remainders to a number
+- id: s3
+  output: Part (c) holds.
+  title: Compactness
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $\mathbb Q_p$ is complete.
+  used_in:
+  - s2
+- hypothesis: The absolute value is nonarchimedean.
+  used_in:
+  - s1
+  - s2

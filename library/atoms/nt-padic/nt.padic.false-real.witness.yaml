@@ -1,0 +1,24 @@
+id: nt.padic.false-real.witness
+kind: witness
+cluster: nt-padic
+status: draft
+title: The harmonic series
+gist: Small steps add up over the real numbers.
+body: |-
+  The terms of $1+\frac12+\frac13+\cdots$ tend to $0$, but the series diverges by [[ana.series.harmonic]].
+
+  *What is true*
+
+  If a real series converges, its terms tend to $0$. For the converse the usual absolute value lacks the strong triangle inequality: $|1+1|=2$ is larger than $\max(|1|,|1|)=1$. The terms after the $n$-th one are all small, but many of them together are not: $\frac1{n+1}+\cdots+\frac1{2n}\ge\frac12$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.padic.false-real
+requires:
+- atom: ana.series.harmonic
+  capability: apply
+  reason: Know that the harmonic sums grow beyond every bound.
+parts:
+- id: what-is-true
+  title: What is true

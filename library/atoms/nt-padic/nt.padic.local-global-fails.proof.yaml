@@ -1,0 +1,59 @@
+id: nt.padic.local-global-fails.proof
+kind: proof
+cluster: nt-padic
+status: draft
+title: Two nonresidues make a residue
+gist: Of the numbers 2, 17 and their product 34, one is always a square.
+body: |-
+  *The idea*
+
+  Modulo an odd prime other than $17$, if neither $2$ nor $17$ is a square, then their product is one. The primes $2$ and $17$ have to be checked by hand. The numbers were chosen such that they work.
+
+  *The argument*
+
+  *Step 1.* There is no rational solution. None of $2$, $17$ and $34$ is the square of a rational number, since in each of them some prime occurs exactly once.
+
+  *Step 2.* There is a solution in $\mathbb R$ and in each $\mathbb Q_p$. In $\mathbb R$ take $\sqrt2$. For $p=2$ we have $17\equiv1\pmod8$, so $17$ is a square by [[nt.padic.squares]]. For $p=17$ we have $6^2=36\equiv2$, so $2$ is a square. For every other prime $p$ the three numbers are units. If $2$ and $17$ are nonresidues modulo $p$, then $34$ is a residue by [[nt.reciprocity.half]]. So one of the three is a residue and a square in $\mathbb Z_p$.
+
+  *Step 3.* There is a solution modulo every $m\ge1$. The solutions in $\mathbb Q_p$ lie in $\mathbb Z_p$, because their squares do. By [[nt.padic.inverse-limit]] they give integers that solve the equation modulo any given power of $p$. Combine these for the prime powers in $m$ by [[grp.products.crt-congruences]]. $\blacksquare$
+
+  *Remarks*
+
+  For quadratic forms the situation is better. By a theorem of Hasse and Minkowski, a quadratic form with rational coefficients has a nontrivial rational zero if it has one in $\mathbb R$ and in every $\mathbb Q_p$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.local-global-fails
+requires:
+- atom: nt.padic.squares
+  capability: apply
+  reason: Decide whether 2, 17 and 34 are squares.
+- atom: nt.reciprocity.half
+  capability: apply
+  reason: Know that a product of two nonresidues is a residue.
+- atom: nt.padic.inverse-limit
+  capability: apply
+  reason: Replace a p-adic root by an integer.
+- atom: grp.products.crt-congruences
+  capability: apply
+  reason: Combine solutions modulo different prime powers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is no rational solution.
+  title: No rational solution
+- id: s2
+  output: There is a solution in $\mathbb R$ and in each $\mathbb Q_p$.
+  title: Local solutions
+- id: s3
+  output: There is a solution modulo every $m\ge1$.
+  title: Solutions modulo every integer
+  after:
+  - s2

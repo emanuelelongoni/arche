@@ -1,0 +1,52 @@
+id: nt.padic.ostrowski.proof
+kind: proof
+cluster: nt-padic
+status: draft
+title: Are the whole numbers bounded?
+gist: If all integers have size at most one, a prime decides everything; otherwise writing numbers in different
+  bases does.
+body: |-
+  *The idea*
+
+  Look at the values of the integers. If they are all at most $1$, some prime has a value less than $1$, and only one can. If some integer has a value greater than $1$, compare any two integers by writing powers of one in the base of the other.
+
+  *The argument*
+
+  Let $|\cdot|$ be an absolute value on $\mathbb Q$. We have $|1|=|-1|=1$, and so $|n|\le n$ for all integers $n\ge1$.
+
+  *Step 1.* If $|n|\le1$ for all integers $n$, the absolute value is nonarchimedean. For $m\ge1$ the binomial theorem gives
+  $$|x+y|^m\le\sum_{k=0}^m\Bigl|\binom mk\Bigr||x|^k|y|^{m-k}\le(m+1)\max(|x|,|y|)^m.$$
+  Take the $m$-th root and let $m\to\infty$. The factor $(m+1)^{1/m}$ tends to $1$.
+
+  *Step 2.* In this case $|x|=|x|_p^s$ for all $x$, with some prime $p$ and some $s>0$. If $|q|=1$ held for all primes $q$, the absolute value would be trivial, because every positive rational number is a product of powers of primes. So $|p|<1$ for some prime $p$. Suppose that $|q|<1$ for another prime $q$. There are integers $u,v$ with $up+vq=1$, and then $1\le\max(|up|,|vq|)<1$, a contradiction. So $|q|=1$ for all other primes, and $|x|=|p|^{v_p(x)}$ for $x\ne0$. This is $|x|_p^s$ with $s=-\log|p|/\log p$. The prime is determined by $|p|<1$.
+
+  *Step 3.* If $|n|>1$ for some integer $n$, there is an $s>0$ with $|x|=|x|_\infty^s$ for all $x$, where $|\cdot|_\infty$ is the usual absolute value. We may take $n\ge2$. Let $a,b\ge2$ be integers and $k\ge1$. Write $b^k=c_0+c_1a+\cdots+c_ma^m$ with digits $0\le c_i<a$ and $c_m\ne0$. Then $a^m\le b^k$, so $m\le k\frac{\log b}{\log a}$, and $|c_i|\le a$. Hence
+  $$|b|^k\le(m+1)\,a\,\max(1,|a|)^m\le\Bigl(k\tfrac{\log b}{\log a}+1\Bigr)a\,\max(1,|a|)^{k\log b/\log a}.$$
+  Take the $k$-th root and let $k\to\infty$. We get $|b|\le\max(1,|a|)^{\log b/\log a}$. With $b=n$ this shows $|a|>1$ for every integer $a\ge2$. So $|b|^{1/\log b}\le|a|^{1/\log a}$ for all $a,b\ge2$. By symmetry both sides are equal. Their common value is $e^s$ with $s>0$, so $|a|=a^s$ for all integers $a\ge1$. Since the absolute value respects products and quotients, the claim follows for all rational numbers. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.ostrowski
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $|n|\le1$ for all integers $n$, the absolute value is nonarchimedean.
+  title: Bounded integers give the strong inequality
+- id: s2
+  output: In this case $|x|=|x|_p^s$ for all $x$, with some prime $p$ and some $s>0$.
+  title: One prime
+  after:
+  - s1
+- id: s3
+  output: If $|n|>1$ for some integer $n$, there is an $s>0$ with $|x|=|x|_\infty^s$ for all $x$, where $|\cdot|_\infty$
+    is the usual absolute value.
+  title: Unbounded integers
+hypotheses:
+- hypothesis: The absolute value is not trivial.
+  used_in:
+  - s2

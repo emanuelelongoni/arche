@@ -1,0 +1,26 @@
+id: x.nt.padic.exponential
+kind: problem
+cluster: nt-padic
+status: draft
+title: Where the exponential series converges
+gist: Factorials in the denominator help over the real numbers and hurt over the p-adic ones.
+body: |-
+  Let $p$ be a prime. For $n\ge0$ let $s(n)$ be the sum of the digits of $n$ in base $p$.
+
+  (a) Show that $n!$ is divisible by $p$ exactly $\dfrac{n-s(n)}{p-1}$ times.
+
+  (b) For which $x\in\mathbb Q_p$ does the series $\displaystyle\sum_{n=0}^\infty\frac{x^n}{n!}$ converge?
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.ultrametric
+  capability: read
+  reason: Know when a p-adic series converges.
+exercises:
+- atom: nt.padic.ultrametric
+  capability: apply
+cue: named
+difficulty:
+- idea

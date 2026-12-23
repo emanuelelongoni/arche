@@ -1,0 +1,26 @@
+id: nt.padic.false-any-root.witness
+kind: witness
+cluster: nt-padic
+status: draft
+title: The square root of p
+gist: A number with an odd power of p cannot be a square.
+body: |-
+  Let $f=X^2-p$. Modulo $p$ this is $X^2$, and $0$ is a root. If $b^2=p$ held for some $b\in\mathbb Z_p$, then $|b|_p^2=\frac1p$. But $|b|_p$ is a power of $p$ with a whole exponent, so $|b|_p^2$ has an even exponent.
+
+  Already modulo $p^2$ there is no root: if $p$ divides $b^2$, then $p^2$ divides $b^2$.
+
+  *What is true*
+
+  A root modulo $p$ at which the derivative is not $0$ modulo $p$ lifts, by [[nt.padic.simple-root]]. Here $f'(0)=0$. If there are roots modulo all powers of $p$, there is also one in $\mathbb Z_p$ [[nt.padic.equations-modulo-powers]].
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+refutes: nt.padic.false-any-root
+requires:
+- atom: nt.padic.false-any-root
+  capability: read
+  reason: Test the claim on a double root.
+parts:
+- id: what-is-true
+  title: What is true

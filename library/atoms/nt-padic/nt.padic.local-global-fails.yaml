@@ -1,0 +1,18 @@
+id: nt.padic.local-global-fails
+kind: statement
+cluster: nt-padic
+status: draft
+title: Solvable everywhere locally, but not in the fractions
+gist: An equation has a root in the real and in all p-adic numbers, and still no rational root.
+body: |-
+  The equation
+  $$(x^2-2)(x^2-17)(x^2-34)=0$$
+  has a solution in $\mathbb R$ and in $\mathbb Q_p$ for every prime $p$, but none in $\mathbb Q$. So it has a solution modulo every integer $m\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.squares
+  capability: read
+  reason: Know which p-adic numbers are squares.

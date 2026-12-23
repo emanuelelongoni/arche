@@ -1,0 +1,21 @@
+id: nt.padic.roots-of-unity.comparison
+kind: comparison
+cluster: nt-padic
+status: draft
+title: Solving an equation or taking a limit
+gist: One proof corrects digits until an equation holds, and the other repeats one operation until nothing changes.
+body: |-
+  The proof by lifting [[nt.padic.roots-of-unity.proof-by-lifting]] is short once Hensel's lemma is known. It works for every polynomial with simple roots.
+
+  The proof by repeated powers [[nt.padic.roots-of-unity.proof-by-repeated-powers]] gives a formula, $\omega(a)=\lim a^{p^n}$. The formula shows at once that $\omega(ab)=\omega(a)\omega(b)$. So the remainders modulo $p$ are represented in a way that respects multiplication. For $p=5$ the sequence of $2$ begins with $2$, $32\equiv7\pmod{25}$ and $7^5\equiv57\pmod{125}$. Indeed $57^2=3249\equiv-1\pmod{125}$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+compares:
+- nt.padic.roots-of-unity.proof-by-lifting
+- nt.padic.roots-of-unity.proof-by-repeated-powers
+requires:
+- atom: nt.padic.roots-of-unity
+  capability: read
+  reason: Know the roots of unity in the p-adic integers.

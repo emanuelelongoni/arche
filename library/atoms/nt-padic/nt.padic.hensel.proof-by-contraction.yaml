@@ -1,0 +1,60 @@
+id: nt.padic.hensel.proof-by-contraction
+kind: proof
+cluster: nt-padic
+status: draft
+title: A map that brings numbers closer
+gist: Keep the slope at the starting point, and the correction becomes a contraction.
+body: |-
+  *The idea*
+
+  A root of $f$ is a fixed point of $T(x)=x-f(x)/f'(a)$. Close to $a$ the function $f$ behaves like a linear map with the slope $f'(a)$, so $T$ almost removes the difference of two points.
+
+  *The argument*
+
+  We write $|\cdot|$ for $|\cdot|_p$. Let $\delta=|f'(a)|>0$ and $\varepsilon=|f(a)|/\delta^2<1$. Let $B$ be the set of all $x\in\mathbb Q_p$ with $|x-a|\le\varepsilon\delta$. It lies in $\mathbb Z_p$.
+
+  *Step 1.* The map $T(x)=x-f(x)/f'(a)$ sends $B$ to $B$, and $|T(x)-T(y)|\le\varepsilon|x-y|$ for $x,y\in B$. There is a polynomial $g$ in two variables with coefficients in $\mathbb Z_p$ such that $f(x)-f(y)=(x-y)g(x,y)$; for $X^k$ it is $x^{k-1}+x^{k-2}y+\cdots+y^{k-1}$. We have $g(a,a)=f'(a)$. For $x,y\in B$ the value $g(x,y)$ differs from $g(a,a)$ by at most $\varepsilon\delta$. So
+  $$|T(x)-T(y)|=|x-y|\left|\frac{f'(a)-g(x,y)}{f'(a)}\right|\le\varepsilon|x-y|.$$
+  Further $|T(a)-a|=\varepsilon\delta$, and hence $|T(x)-a|\le\max(|T(x)-T(a)|,|T(a)-a|)\le\varepsilon\delta$.
+
+  *Step 2.* There is exactly one root of $f$ in $B$. The set $B$ is closed in the complete space $\mathbb Q_p$, so it is complete. By [[ana.contract.banach]] $T$ has exactly one fixed point in $B$, and $T(b)=b$ means $f(b)=0$.
+
+  *Step 3.* Every root $b\in\mathbb Z_p$ with $|b-a|<\delta$ satisfies $|b-a|=\varepsilon\delta$, so it lies in $B$. We have $0=f(b)=f(a)+(b-a)f'(a)+(b-a)^2c$ with $c\in\mathbb Z_p$. If $b\ne a$, the last term is smaller than the second one. Since the sum is $0$, the first two terms have the same size [[nt.padic.ultrametric]]. So $|f(a)|=|b-a|\delta$. If $b=a$, then $f(a)=0$ and $\varepsilon=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.hensel
+requires:
+- atom: ana.contract.banach
+  capability: apply
+  reason: Find a fixed point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $T(x)=x-f(x)/f'(a)$ sends $B$ to $B$, and $|T(x)-T(y)|\le\varepsilon|x-y|$ for $x,y\in B$.
+  title: The map contracts
+- id: s2
+  output: There is exactly one root of $f$ in $B$.
+  title: The root
+  after:
+  - s1
+- id: s3
+  output: Every root $b\in\mathbb Z_p$ with $|b-a|<\delta$ satisfies $|b-a|=\varepsilon\delta$, so it lies in $B$.
+  title: Only one root
+  after:
+  - s2
+hypotheses:
+- hypothesis: $|f(a)|_p<|f'(a)|_p^2$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $a\in\mathbb Z_p$ and $f\in\mathbb Z_p[X]$.
+  used_in:
+  - s1
+  - s3

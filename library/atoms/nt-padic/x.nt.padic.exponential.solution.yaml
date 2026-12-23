@@ -1,0 +1,47 @@
+id: x.nt.padic.exponential.solution
+kind: solution
+cluster: nt-padic
+status: draft
+title: Digits count the factors
+gist: The factorial of n is divisible by p about n/(p − 1) times.
+body: |-
+  *The answer*
+
+  The series converges exactly for $|x|_p<p^{-1/(p-1)}$.
+
+  *The argument*
+
+  *Step 1.* The number of factors $p$ in $n!$ is $\frac{n-s(n)}{p-1}$. Among $1,\ldots,n$ there are $\lfloor\frac n{p^i}\rfloor$ multiples of $p^i$, so the number is the sum of $\lfloor\frac n{p^i}\rfloor$ over $i\ge1$. Let $n=a_0+a_1p+\cdots+a_kp^k$ with digits $a_j$. Then $\lfloor\frac n{p^i}\rfloor$ is the sum of $a_jp^{j-i}$ over $j\ge i$. The digit $a_j$ contributes $a_j(p^{j-1}+\cdots+p+1)=a_j\frac{p^j-1}{p-1}$ in all. Add these over $j$.
+
+  *Step 2.* The series converges if and only if $|x|_p<p^{-1/(p-1)}$. Let $c=|x|_p\,p^{1/(p-1)}$. By the first step
+  $$\left|\frac{x^n}{n!}\right|_p=|x|_p^n\,p^{(n-s(n))/(p-1)}=c^n\,p^{-s(n)/(p-1)}.$$
+  If $c<1$, this tends to $0$, and the series converges by [[nt.padic.ultrametric]]. If $c\ge1$, the terms with $n=p^k$ have at least the size $p^{-1/(p-1)}$, because $s(p^k)=1$. So the terms do not tend to $0$, and the series diverges. $\blacksquare$
+
+  *Remarks*
+
+  Over the real numbers the series converges everywhere. Here even $\sum\frac1{n!}$ diverges, and there is no $p$-adic number $e$ of this kind. For odd $p$ the condition means $p\mid x$, for $p=2$ it means $4\mid x$.
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.padic.exponential
+requires:
+- atom: nt.padic.ultrametric
+  capability: apply
+  reason: Test whether the terms tend to zero.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The number of factors $p$ in $n!$ is $\frac{n-s(n)}{p-1}$.
+  title: Factors of a factorial
+- id: s2
+  output: The series converges if and only if $|x|_p<p^{-1/(p-1)}$.
+  title: Convergence
+  after:
+  - s1

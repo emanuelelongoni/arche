@@ -1,0 +1,54 @@
+id: nt.padic.hensel.proof-by-newtons-method
+kind: proof
+cluster: nt-padic
+status: draft
+title: Newton's method doubles the number of digits
+gist: Follow the tangent to its zero, and the error is squared in every step.
+body: |-
+  *The idea*
+
+  Replace $a$ by the zero of the tangent, $a-f(a)/f'(a)$. The value of $f$ becomes much smaller, and the size of the derivative does not change.
+
+  *The argument*
+
+  We write $|\cdot|$ for $|\cdot|_p$. For $x,h\in\mathbb Z_p$, expanding powers of $x+h$ gives
+  $$f(x+h)=f(x)+hf'(x)+h^2c,\qquad f'(x+h)=f'(x)+hd\qquad\text{with }c,d\in\mathbb Z_p.$$
+  Let $\delta=|f'(a)|$ and $\varepsilon=|f(a)|/\delta^2<1$. Then $\delta>0$.
+
+  *Step 1.* Let $x\in\mathbb Z_p$ with $|f'(x)|=\delta$ and $|f(x)|\le\eta\delta^2$ for some $\eta<1$, and let $h=-f(x)/f'(x)$; then $|h|\le\eta\delta$, $|f'(x+h)|=\delta$ and $|f(x+h)|\le\eta^2\delta^2$. The first claim is clear, and $x+h\in\mathbb Z_p$. As $|hd|<\delta$, the derivative keeps its value [[nt.padic.ultrametric]]. The first two terms of $f(x+h)$ cancel, so $|f(x+h)|\le|h|^2$.
+
+  *Step 2.* There is a root $b$ with $|b-a|=|f(a)|/\delta$. Let $a_0=a$ and $a_{n+1}=a_n-f(a_n)/f'(a_n)$. By the first step $|f(a_n)|\le\varepsilon^{2^n}\delta^2$ and $|a_{n+1}-a_n|\le\varepsilon^{2^n}\delta$. So the $a_n$ form a Cauchy sequence. Its limit $b$ satisfies $f(b)=\lim f(a_n)=0$. If $f(a)=0$, then $b=a$. Otherwise $|a_1-a_0|=\varepsilon\delta$, and all later steps are smaller. So $|b-a|=\varepsilon\delta<\delta$.
+
+  *Step 3.* There is only one root in $\mathbb Z_p$ whose distance from $a$ is less than $\delta$. Let $b$ and $b+k$ be two. Then $|k|<\delta$, and $|f'(b)|=\delta$ because $|b-a|<\delta$. From $0=f(b+k)=kf'(b)+k^2c$ with $c\in\mathbb Z_p$ and $k\ne0$ it follows that $|f'(b)|=|kc|\le|k|<\delta$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+proves: nt.padic.hensel
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $x\in\mathbb Z_p$ with $|f'(x)|=\delta$ and $|f(x)|\le\eta\delta^2$ for some $\eta<1$, and let $h=-f(x)/f'(x)$;
+    then $|h|\le\eta\delta$, $|f'(x+h)|=\delta$ and $|f(x+h)|\le\eta^2\delta^2$.
+  title: One step
+- id: s2
+  output: There is a root $b$ with $|b-a|=|f(a)|/\delta$.
+  title: Convergence
+  after:
+  - s1
+- id: s3
+  output: There is only one root in $\mathbb Z_p$ whose distance from $a$ is less than $\delta$.
+  title: Only one root
+hypotheses:
+- hypothesis: $|f(a)|_p<|f'(a)|_p^2$.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $a\in\mathbb Z_p$ and $f\in\mathbb Z_p[X]$.
+  used_in:
+  - s1
+  - s3

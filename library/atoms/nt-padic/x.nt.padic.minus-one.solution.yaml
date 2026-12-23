@@ -1,0 +1,43 @@
+id: x.nt.padic.minus-one.solution
+kind: solution
+cluster: nt-padic
+status: draft
+title: Three digits of the imaginary unit
+gist: Solve one linear equation modulo five for each digit.
+body: |-
+  *The answer*
+
+  $i=2+1\cdot5+2\cdot25+\cdots$. A square root of $-1$ exists in $\mathbb Q_p$ exactly for $p\equiv1\pmod4$.
+
+  *The argument*
+
+  *Step 1.* There is exactly one $i\in\mathbb Z_5$ with $i^2=-1$ and $i\equiv2\pmod5$, and $i\equiv57\pmod{125}$. For $f=X^2+1$ we have $f(2)=5$ and $f'(2)=4\not\equiv0\pmod5$. So [[nt.padic.simple-root]] gives the root. For the second digit $(2+5t)^2+1=5+20t+25t^2$ has to be divisible by $25$. So $1+4t\equiv0\pmod5$, and $t=1$. For the third digit $(7+25t)^2+1\equiv50+350t\pmod{125}$, so $2+14t\equiv0\pmod5$, and $t=2$. This gives $7+50=57$. Indeed $57^2+1=3250=26\cdot125$.
+
+  *Step 2.* The field $\mathbb Q_p$ contains a square root of $-1$ if and only if $p\equiv1\pmod4$. For odd $p$, by [[nt.padic.squares]], it does if and only if $-1$ is a square modulo $p$. This is the case for $p\equiv1\pmod4$ only [[nt.reciprocity.minus-one]]. For $p=2$ we have $-1\equiv7\pmod8$, so $-1$ is not a square. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/b-number-theory.md
+  original: true
+references: []
+solves: x.nt.padic.minus-one
+requires:
+- atom: nt.padic.simple-root
+  capability: apply
+  reason: Lift the root 2 modulo 5.
+- atom: nt.padic.squares
+  capability: apply
+  reason: Decide for which primes minus one is a square.
+- atom: nt.reciprocity.minus-one
+  capability: apply
+  reason: Know when minus one is a residue.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is exactly one $i\in\mathbb Z_5$ with $i^2=-1$ and $i\equiv2\pmod5$, and $i\equiv57\pmod{125}$.
+  title: The digits
+- id: s2
+  output: The field $\mathbb Q_p$ contains a square root of $-1$ if and only if $p\equiv1\pmod4$.
+  title: All primes

@@ -37,3 +37,10 @@ steps:
   title: The limits from both sides
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Distributions/Sokhotski.lean
+  declaration: Arche.Lessons.Distributions.Sokhotski.principal_value
+  scope: 'Both parts by the steps of the text: part (a) is in PrincipalValue.lean, with the odd part (φ(x)-φ(-x))/x
+    ≤ 2‖φ‖₁, the bound 2R‖φ‖₁, partial integration with log|x| for |x| > ε and x·pv 1/x = 1; part (b) splits 1/(x±iε)
+    into real and imaginary part, uses dominated convergence with the factor x²/(x²+ε²) ≤ 1 and the substitution
+    x = εt. The limits are taken over all real ε > 0, and the functions 1/(x±iε) are shown to be distributions.'

@@ -1999,6 +1999,7 @@ import Arche.Lessons.Index.U21
 import Arche.Lessons.Index.W20
 import Arche.Lessons.Index.W12
 import Arche.Lessons.Index.W07
+import Arche.Lessons.Index.W02
 import Arche.Lessons.Designs.DifferenceSets
 import Arche.Lessons.Designs.FalseEuler
 import Arche.Lessons.Designs.FalseParameters

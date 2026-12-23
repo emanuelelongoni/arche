@@ -23,10 +23,7 @@ source:
   original: true
 references: []
 proves: ana.distributions.rules
-requires:
-- atom: ana.variations.lemma
-  capability: apply
-  reason: Treat continuous functions first.
+requires: []
 parts:
 - id: idea
   title: The idea
@@ -45,3 +42,14 @@ steps:
 - id: s4
   output: Part (d) holds.
   title: Uniqueness
+lean:
+  path: lean/Arche/Lessons/Distributions/Rules.lean
+  declaration: Arche.Lessons.Distributions.Rules.rules
+  scope: 'All four parts for an open set U of ℝⁿ, or of any normed space with a basis of n directions and a translation-invariant
+    measure; a distribution is, as in the text, a linear map on the smooth functions with compact support in U with
+    an estimate by ‖φ‖_N = max over |α| ≤ N of sup |∂^α φ| on each 𝒟_K. The steps are those of the text: division
+    by T(φ_j) in (a); in (b) the two estimates for ∂_i φ and aφ (they are in TestFunctions.lean, where the derivative
+    and the product are defined) and partial integration in one direction for fφ extended by 0; in (d) the averages
+    with ρ_ε, which converge in the mean because continuous functions with compact support are dense. "Continuous
+    partial derivatives" is read as continuously differentiable (ContDiffOn ℝ 1), and "smooth" as differentiable
+    of all orders.'

@@ -13,9 +13,11 @@ body: |-
 
   *Step 1.* The upper bound holds. The probability is the sum of $P(p_X=p)\le e^{-nD(p\|q)}\le e^{-nD(\Gamma)}$ over the at most $(n+1)^s$ elements $p\in\Gamma\cap\mathcal P_n$.
 
-  *Step 2.* The lower bound holds. Let $p\in\Gamma^\circ$. The distributions in $\mathcal P_n$ are exactly those with values in the multiples of $\frac1n$. So there are $p_n\in\mathcal P_n$ with $p_n\to p$. For large $n$ $p_n\in\Gamma$. As all $q(a)>0$, $D(\cdot\,\|\,q)$ is continuous. So
+  *Step 2.* The lower bound holds. If $\Gamma^\circ$ is empty, the right side is $-\infty$. Otherwise let $p\in\Gamma^\circ$. The distributions in $\mathcal P_n$ are exactly those with values in the multiples of $\frac1n$. Fix $c\in S$. For $a\ne c$ let $p_n(a)$ be the greatest multiple of $\frac1n$ that is at most $p(a)$, and let $p_n(c)=1-\sum_{a\ne c}p_n(a)$. Then $p_n\in\mathcal P_n$, and no value differs from that of $p$ by more than $\frac sn$. So $p_n\to p$, and $p_n\in\Gamma$ for large $n$. As all $q(a)>0$, $D(\cdot\,\|\,q)$ is continuous. So
   $$\frac1n\ln P(p_X\in\Gamma)\ge\frac1n\ln P(p_X=p_n)\ge-\frac{s\ln(n+1)}n-D(p_n\,\|\,q)\to-D(p\,\|\,q).$$
-  This holds for each $p\in\Gamma^\circ$. $\blacksquare$
+  This holds for each $p\in\Gamma^\circ$.
+
+  *Step 3.* If $D(\Gamma^\circ)=D(\Gamma)$, then $\frac1n\ln P(p_X\in\Gamma)\to-D(\Gamma)$. Here $\ln0=-\infty$. By the first step $\frac1n\ln P(p_X\in\Gamma)\le\frac{s\ln(n+1)}n-D(\Gamma)$, so the upper limit is at most $-D(\Gamma)$. By the second step the lower limit is at least $-D(\Gamma^\circ)=-D(\Gamma)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -37,3 +39,9 @@ steps:
 - id: s2
   output: The lower bound holds.
   title: Below
+- id: s3
+  output: If $D(\Gamma^\circ)=D(\Gamma)$, then $\frac1n\ln P(p_X\in\Gamma)\to-D(\Gamma)$.
+  title: Both bounds together
+  after:
+  - s1
+  - s2

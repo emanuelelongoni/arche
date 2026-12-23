@@ -1,0 +1,44 @@
+id: ana.orthogonal.christoffel.proof
+kind: proof
+cluster: ana-orthogonal
+status: draft
+title: A sum that collapses
+gist: The recurrence, used at two points, makes each product a difference of two consecutive terms.
+body: |-
+  *The idea*
+
+  Multiply the recurrence at $x$ by $p_n(y)$, exchange $x$ and $y$, and subtract. The numbers $a_n$ drop out.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $D_n=p_{n+1}(x)p_n(y)-p_n(x)p_{n+1}(y)$. The recurrence gives $D_n=(x-y)p_n(x)p_n(y)+b_nD_{n-1}$ for $n\ge1$, and $D_0=x-y$. Divide by $h_n=b_nh_{n-1}$. Then $\frac{D_n}{h_n}-\frac{D_{n-1}}{h_{n-1}}=(x-y)\frac{p_n(x)p_n(y)}{h_n}$. Add. For the second formula write $D_n=(p_{n+1}(x)-p_{n+1}(y))p_n(y)-(p_n(x)-p_n(y))p_{n+1}(y)$, divide by $x-y$ and let $x\to y$.
+
+  *Step 2.* Part (b) holds. It is enough to take $f=p_k$ with $k\le n$. Only one term of the sum remains, and it is $\frac{h_kp_k(y)}{h_k}$.
+
+  *Step 3.* Part (c) holds. By the second step and the Cauchy–Schwarz inequality $1=f(y)^2\le\int f^2\,d\mu\cdot\int K_n(x,y)^2\,d\mu(x)$, and the last integral is $K_n(y,y)$, again by the second step with $f=K_n(\cdot,y)$. This number is positive, as $p_0=1$. For $f=\frac{K_n(\cdot,y)}{K_n(y,y)}$ there is equality. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.orthogonal.christoffel
+requires:
+- atom: ana.orthogonal.recurrence
+  capability: apply
+  reason: Express the next polynomial by the two before.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The collapsing sum
+- id: s2
+  output: Part (b) holds.
+  title: Evaluation
+- id: s3
+  output: Part (c) holds.
+  title: The smallest integral
+  after:
+  - s2

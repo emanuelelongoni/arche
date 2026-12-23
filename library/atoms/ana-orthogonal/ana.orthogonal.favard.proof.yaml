@@ -1,0 +1,61 @@
+id: ana.orthogonal.favard.proof
+kind: proof
+cluster: ana-orthogonal
+status: draft
+title: Finite matrices and a limit
+gist: The recurrence is multiplication by a symmetric matrix with three diagonals, and the eigenvectors of its finite
+  pieces give measures that converge.
+body: |-
+  *The idea*
+
+  If $x$ is multiplication by the variable, then in the basis of the normalised polynomials it is a matrix with three diagonals. Read this backwards.
+
+  *The argument*
+
+  Let $h_n=b_1\cdots b_n$ and $P_n=\frac{p_n}{\sqrt{h_n}}$. Then $xP_n=\sqrt{b_{n+1}}P_{n+1}+a_nP_n+\sqrt{b_n}P_{n-1}$, with $P_{-1}=0$. Let $J_N$ be the symmetric $N$ by $N$ matrix with the diagonal $a_0,\ldots,a_{N-1}$ and the entries $\sqrt{b_1},\ldots,\sqrt{b_{N-1}}$ beside it, and $e_0,\ldots,e_{N-1}$ the standard basis.
+
+  *Step 1.* There is a measure $\mu_N$ with $\mu_N(\mathbb R)=1$ on the set of the eigenvalues of $J_N$ with $\int f\,d\mu_N=\langle f(J_N)e_0,e_0\rangle$ for all polynomials $f$, and $\int P_mP_n\,d\mu_N=\delta_{mn}$ for $m,n<N$. Let $v_j$ be an orthonormal basis with $J_Nv_j=x_jv_j$. Give the point $x_j$ the weight $\langle e_0,v_j\rangle^2$, and add the weights of equal points. By the recurrence $J_Ne_n=\sqrt{b_{n+1}}e_{n+1}+a_ne_n+\sqrt{b_n}e_{n-1}$ for $n<N-1$. So $P_n(J_N)e_0=e_n$ for $n<N$ by induction. As $J_N$ is symmetric, $\int P_mP_n\,d\mu_N=\langle P_m(J_N)e_0,P_n(J_N)e_0\rangle=\langle e_m,e_n\rangle$.
+
+  *Step 2.* For each $k$ the moment $\int x^k\,d\mu_N$ is the same number $m_k$ for all $N$ with $2N-2\ge k$. Every polynomial of a degree of at most $2N-2$ is a combination of products $P_mP_n$ with $m,n<N$. The integrals of these do not depend on $N$.
+
+  *Step 3.* Part (a) holds. As $\mu_N(|x|>c)\le\frac{m_2}{c^2}$ for $N\ge2$, the sequence is tight. By [[prob.limits.helly]] a subsequence converges to a measure $\mu$ with $\mu(\mathbb R)=1$. Its moments are the $m_k$: let $g_c(x)=x^k$ for $|x|\le c$, continued with constant values. Then $\int g_c\,d\mu_N\to\int g_c\,d\mu$ along the subsequence. And $\int|x^k-g_c|\,d\mu_N\le\int_{|x|>c}2|x|^k\,d\mu_N\le\frac{2m_{2k}}{c^k}$ for large $N$. The same bound holds for $\mu$: bound $x^{2k}$ by continuous functions that are constant far out, and use monotone convergence. Let $c\to\infty$. So $\int P_mP_n\,d\mu=\delta_{mn}$.
+
+  *Step 4.* Part (b) holds. For a vector $v$ the three diagonals of $J_N$ give $|J_Nv|\le(A+2B)|v|$. So all eigenvalues, and with them all $\mu_N$, lie in $[-A-2B,A+2B]$. For a closed interval this remains true for the limit. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.orthogonal.favard
+requires:
+- atom: lin.spectral.real-spectral
+  capability: apply
+  reason: Diagonalise symmetric matrices.
+- atom: prob.limits.helly
+  capability: apply
+  reason: Choose a convergent subsequence of measures.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a measure $\mu_N$ with $\mu_N(\mathbb R)=1$ on the set of the eigenvalues of $J_N$ with $\int
+    f\,d\mu_N=\langle f(J_N)e_0,e_0\rangle$ for all polynomials $f$, and $\int P_mP_n\,d\mu_N=\delta_{mn}$ for $m,n<N$.
+  title: A measure for a finite matrix
+- id: s2
+  output: For each $k$ the moment $\int x^k\,d\mu_N$ is the same number $m_k$ for all $N$ with $2N-2\ge k$.
+  title: Stable moments
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: The limit
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Bounded coefficients
+  after:
+  - s1
+  - s3

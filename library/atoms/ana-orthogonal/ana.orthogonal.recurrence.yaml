@@ -1,0 +1,29 @@
+id: ana.orthogonal.recurrence
+kind: statement
+cluster: ana-orthogonal
+status: draft
+title: Orthogonal polynomials for a measure
+gist: The orthogonal polynomials of any measure with infinitely many points satisfy a recurrence, and the zeros
+  of neighbouring ones alternate.
+body: |-
+  Let $\mu$ be a measure on $\mathbb R$ for which all moments $\int|x|^k\,d\mu$ are finite and that is not concentrated on a finite set. Let $\langle f,g\rangle=\int fg\,d\mu$ for real polynomials. Let $p_n$ be the polynomial of degree $n$ with the leading coefficient $1$ that is orthogonal to all polynomials of smaller degree, and $h_n=\langle p_n,p_n\rangle$.
+
+  (a) There are real $a_n$ and positive $b_n$ with $p_0=1$, $p_1=x-a_0$ and
+  $$p_{n+1}=(x-a_n)p_n-b_np_{n-1}\qquad(n\ge1),$$
+  and $b_n=\frac{h_n}{h_{n-1}}$.
+
+  (b) $p_n$ has $n$ different real zeros. Between two neighbouring zeros of $p_{n+1}$ there is exactly one zero of $p_n$, and no zero is common to both.
+
+  Part (b) holds for every sequence of polynomials with a recurrence as in (a), whether or not it comes from a measure.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.approx.orthogonal
+  capability: read
+  reason: Know the case of a continuous weight.
+relations:
+- relation: generalises
+  target: ana.approx.orthogonal
+  reason: The weight may be any measure, and the zeros of two neighbours are compared.

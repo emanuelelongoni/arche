@@ -1,0 +1,48 @@
+id: ana.orthogonal.recurrence.proof-by-kernel
+kind: proof
+cluster: ana-orthogonal
+status: draft
+title: A quotient that only increases
+gist: The formula of Christoffel and Darboux says that the quotient of two neighbouring polynomials has a positive
+  derivative.
+body: |-
+  *The idea*
+
+  This is a second proof of part (b) for polynomials that belong to a measure. The derivative of $\frac{p_{n+1}}{p_n}$ has the numerator $h_nK_n(x,x)>0$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Expand $xp_n$ in the basis $p_0,\ldots,p_{n+1}$. The coefficient of $p_k$ is $\frac{\langle p_n,xp_k\rangle}{h_k}$. It is $0$ for $k<n-1$ and $\frac{h_n}{h_{n-1}}$ for $k=n-1$. The formulas in [[ana.orthogonal.christoffel]] need only this.
+
+  *Step 2.* All zeros of $p_n$ are real and different. Let $q$ be the product of the factors $x-z$ for the real zeros $z$ of odd multiplicity. Then $p_nq$ does not change its sign, so $\langle p_n,q\rangle\ne0$. So $q$ has at least the degree $n$, and $q=p_n$.
+
+  *Step 3.* Between two neighbouring zeros $y<y'$ of $p_{n+1}$ there is exactly one zero of $p_n$. By [[ana.orthogonal.christoffel]] $p_{n+1}'(x)p_n(x)-p_n'(x)p_{n+1}(x)=h_nK_n(x,x)>0$ for all real $x$. At $y$ and $y'$ this says that $p_{n+1}'p_n>0$. The derivatives $p_{n+1}'(y)$ and $p_{n+1}'(y')$ have opposite signs, as the zeros are simple and neighbours. So $p_n(y)$ and $p_n(y')$ have opposite signs, and $p_n$ has a zero between them. This gives one zero of $p_n$ in each of the $n$ gaps, and there are no more. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.orthogonal.recurrence
+requires:
+- atom: ana.orthogonal.christoffel
+  capability: apply
+  reason: Know the sign of a combination of derivatives.
+- atom: ana.approx.orthogonal
+  capability: read
+  reason: Know the argument that all zeros are real.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The recurrence
+- id: s2
+  output: All zeros of $p_n$ are real and different.
+  title: All zeros are real
+- id: s3
+  output: Between two neighbouring zeros $y<y'$ of $p_{n+1}$ there is exactly one zero of $p_n$.
+  title: The zeros alternate
+  after:
+  - s2

@@ -1,0 +1,48 @@
+id: ana.orthogonal.hamburger.proof
+kind: proof
+cluster: ana-orthogonal
+status: draft
+title: Build the polynomials first and the measure afterwards
+gist: Positive forms allow orthogonalisation without a measure, and Favard's theorem supplies the measure.
+body: |-
+  *The idea*
+
+  Define $L(x^k)=m_k$ and extend $L$ linearly to polynomials. Condition (2) says that $L(f^2)\ge0$ for all $f$.
+
+  *The argument*
+
+  *Step 1.* (1) implies (2). The sum is $\int\bigl(\sum c_ix^i\bigr)^2d\mu$. If it is $0$, then $\mu$ is concentrated on the zeros of the polynomial, or all $c_i$ are $0$. So if $\mu$ has infinitely many points, the sums are positive.
+
+  *Step 2.* If $L(f^2)>0$ for all polynomials $f\ne0$, there is a measure as in (1), and it is not concentrated on finitely many points. By scaling let $m_0=1$. With $\langle f,g\rangle=L(fg)$ define $p_n$ by orthogonalisation. The proof of the recurrence in [[ana.orthogonal.recurrence]] uses only that $\langle xf,g\rangle=\langle f,xg\rangle$ and that the form is positive. So there are $a_n$ and $b_n>0$, and by [[ana.orthogonal.favard]] there is $\mu$ with $\int p_mp_n\,d\mu=L(p_mp_n)$ for all $m,n$. With $m=0$ we get $\int f\,d\mu=L(f)$ for all polynomials $f$. If $\mu$ were concentrated on a finite set, some $f\ne0$ would have $L(f^2)=0$.
+
+  *Step 3.* (2) implies (1). Let $g_k$ be the moments of the measure with the density $\frac1{\sqrt{2\pi}}e^{-x^2/2}$. For $\varepsilon>0$ the numbers $m_k+\varepsilon g_k$ are positive definite as in the second step. So they are the moments of a measure $\mu_\varepsilon$. If $m_0=0$, then $m_k^2\le m_0m_{2k}=0$ by (2) for polynomials $c_0+c_kx^k$, and $\mu=0$ is a solution. If $m_0>0$, divide by the total mass. The second moments are bounded for $\varepsilon\le1$, so by [[prob.limits.helly]] a sequence $\mu_{\varepsilon_j}$ with $\varepsilon_j\to0$ converges. The moments of order $2k$ are bounded for each $k$, so the moments of order $k$ converge to those of the limit, as in the proof of [[ana.orthogonal.favard]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.orthogonal.hamburger
+requires:
+- atom: ana.orthogonal.favard
+  capability: apply
+  reason: Obtain a measure from the recurrence.
+- atom: prob.limits.helly
+  capability: apply
+  reason: Pass to a limit in the degenerate case.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (1) implies (2).
+  title: Necessity
+- id: s2
+  output: If $L(f^2)>0$ for all polynomials $f\ne0$, there is a measure as in (1), and it is not concentrated on
+    finitely many points.
+  title: Positive definite forms
+- id: s3
+  output: (2) implies (1).
+  title: The general case
+  after:
+  - s2

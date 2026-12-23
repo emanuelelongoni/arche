@@ -1,0 +1,28 @@
+id: x.ana.orthogonal.semicircle
+kind: problem
+cluster: ana-orthogonal
+status: draft
+title: The simplest recurrence
+gist: Find the zeros and the measure for the recurrence with constant coefficients.
+body: |-
+  Let $p_0=1$, $p_1=x$ and $p_{n+1}=xp_n-p_{n-1}$.
+
+  (a) Show that $p_n(2\cos\theta)=\frac{\sin((n+1)\theta)}{\sin\theta}$, and find the zeros of $p_n$.
+
+  (b) Find a density on $[-2,2]$ for which the $p_n$ are orthogonal with $\int p_n^2\,d\mu=1$.
+
+  (c) Show that $\int x^{2k}\,d\mu$ is the number of sequences of $2k$ steps $\pm1$ that begin and end at $0$ and never become negative.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.orthogonal.recurrence
+  capability: read
+  reason: Know which properties the measure must have.
+exercises:
+- atom: ana.orthogonal.favard
+  capability: recognise
+cue: unnamed
+difficulty:
+- coordination

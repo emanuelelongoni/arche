@@ -1,0 +1,27 @@
+id: ana.orthogonal.favard
+kind: statement
+cluster: ana-orthogonal
+status: draft
+title: Favard's theorem
+gist: Every recurrence with positive coefficients belongs to a measure.
+body: |-
+  Let $a_0,a_1,\ldots$ be real and $b_1,b_2,\ldots$ positive numbers. Let $p_0=1$, $p_1=x-a_0$ and $p_{n+1}=(x-a_n)p_n-b_np_{n-1}$.
+
+  (a) There is a measure $\mu$ on $\mathbb R$ with $\mu(\mathbb R)=1$ and finite moments such that $\int p_mp_n\,d\mu=0$ for $m\ne n$ and $\int p_n^2\,d\mu=b_1b_2\cdots b_n$.
+
+  (b) If $|a_n|\le A$ and $\sqrt{b_n}\le B$ for all $n$, there is such a measure with $\mu([-A-2B,A+2B])=1$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.orthogonal.recurrence
+  capability: read
+  reason: Know the recurrence of a measure.
+- atom: prob.limits.weak
+  capability: read
+  reason: Know convergence in distribution.
+relations:
+- relation: contrasts-with
+  target: ana.orthogonal.recurrence
+  reason: This is the converse.

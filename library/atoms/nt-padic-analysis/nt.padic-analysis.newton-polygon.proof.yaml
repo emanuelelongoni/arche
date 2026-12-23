@@ -19,7 +19,7 @@ body: |-
 
   *Remarks*
 
-  For example $X^n-p$ has the polygon from $(0,1)$ to $(n,0)$, so all roots have the value $\frac1n$. If a polynomial over $\mathbb Q_p$ has a polygon with only one slope $-\frac an$ and $a$ has no common factor with $n$, it is irreducible. This contains the criterion of Eisenstein.
+  Let $v(p)=1$. For example $X^n-p$ has the polygon from $(0,1)$ to $(n,0)$, so all roots have the value $\frac1n$. If a polynomial over $\mathbb Q_p$ has a polygon with only one slope $-\frac an$ and $a$ has no common factor with $n$, it is irreducible. This contains the criterion of Eisenstein.
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -41,3 +41,12 @@ steps:
   title: The polygon
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/PadicAnalysis/NewtonRemarks.lean
+  declaration: Arche.Lessons.PadicAnalysis.NewtonRemarks.newtonPolygon
+  scope: 'The theorem for every field with a nonarchimedean absolute value (proved in NewtonShape.lean and NewtonPolygon.lean,
+    with the leading coefficient kept as a shift): the largest convex function exists and is linear between consecutive
+    integers, and for each λ there are integers u ≤ w such that w-u roots have the value λ and a segment has the
+    slope -λ exactly when it lies in [u,w]. The remarks are included (X^n-p, irreducibility for one slope -a/n with
+    the roots in the algebraic closure of ℚ_p, and Eisenstein over ℚ_p), with v(x) = -ln|x|, so that their unit
+    v(p) = 1 appears as ln p.'

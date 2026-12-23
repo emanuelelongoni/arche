@@ -26,3 +26,13 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Polytopes/FalseGraph.lean
+  declaration: Arche.Lessons.Polytopes.FalseGraph.falseGraph
+  scope: 'The hull of 0, e_1, ..., e_5 in dimension 5 and the cyclic polytope with d = 4 and n = 6 have dimensions
+    5 and 4 and six vertices each, any two vertices are joined by an edge in both, and their graphs of vertices
+    and edges are isomorphic, so the claim is false. Same route: subsets of the vertices of a simplex span faces,
+    and the second polytope comes from the certificate of geo.polytopes.cyclic. Of the part "What is true" the certificate
+    contains that the simplex is simple and that the cyclic polytope has 5 edges at each vertex and is not simple;
+    the theorem for simple polytopes is geo.polytopes.kalai, and Whitney''s theorem for dimension 3 is quoted there
+    and not formalised.'

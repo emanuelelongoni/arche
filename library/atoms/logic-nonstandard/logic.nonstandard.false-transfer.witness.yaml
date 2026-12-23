@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  The transfer principle speaks about formulas in which the quantifiers run over numbers. The statement on bounded sets has a quantifier over all sets of numbers. Its transferred form speaks only about internal sets, and for these it is true by [[logic.nonstandard.internal]] (a). So $E$ is not internal, and neither is $\mathbb N$ or the set of all finite numbers.
+  The transfer principle speaks about formulas in which the quantifiers run over numbers. The statement on bounded sets has a quantifier over all sets of numbers. Its transferred form speaks only about internal sets, and for these it is true by [[logic.nonstandard.internal]] (a). So $E$ is not internal. Neither is $\mathbb N$, by part (b) there, nor the set of all finite numbers. The latter is bounded above by $\omega$ and has no least upper bound $s$: if $s$ is finite, then $s+1$ is finite and larger, and if $s$ is infinite, then $s-1$ is a smaller upper bound.
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -22,3 +22,9 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Nonstandard/FalseTransfer.lean
+  declaration: Arche.Lessons.Nonstandard.FalseTransfer.witness
+  scope: 'The set of the infinitesimals is nonempty, bounded by 1 and has no least upper bound, by 2s and s/2 as
+    in the text. From the section "What is true": internal sets have least upper bounds, and the infinitesimals,
+    ℕ and the finite numbers are not internal; the remark on the transferred form of the statement is not formalised.'

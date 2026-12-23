@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* For a direction $O$ of all edges without circles let $w(O)=\sum_v2^{i(v)}$, where $i(v)$ is the number of the edges that arrive at $v$. The least value of $w$ is the number of the nonempty faces of $P$. It is attained exactly if each face has exactly one sink. At a vertex each choice of arriving edges belongs to one face with this sink. So $w(O)$ counts the pairs of a face and a sink of it. A direction by a linear function has only one sink in each face. Call the directions with the least value *good*. They can be found from the graph alone.
 
-  *Step 2.* A set $S$ of vertices is the vertex set of a face of dimension $k$ if and only if each vertex of $S$ is joined with exactly $k$ others in $S$, $S$ is connected, and there is a good direction in which no edge arrives at $S$ from outside. Let $F$ be a face. Choose a linear function that is least exactly on $F$, and change it a little such that its values at the vertices are different. Its direction is good, and no edge arrives at $F$ from outside. The other properties are clear. Conversely let $S$ have the properties, with a good direction. As there is no circle, some vertex $v\in S$ is a sink of $S$. The $k$ edges at $v$ inside $S$ arrive, and they belong to a face $F$ of dimension $k$ with the sink $v$. As the direction is good, $v$ is the only sink of $F$. So from each vertex of $F$ a directed path in $F$ leads to $v$. As no edge arrives at $S$ from outside, all these vertices lie in $S$. Each vertex of $F$ has $k$ neighbours in $F$, and these are all its neighbours in $S$. As $S$ is connected, $S$ is the vertex set of $F$. The condition uses only the graph. $\blacksquare$
+  *Step 2.* A set $S$ of vertices is the vertex set of a face of dimension $k$ if and only if each vertex of $S$ is joined with exactly $k$ others in $S$, $S$ is nonempty and connected, and there is a good direction in which no edge arrives at $S$ from outside. Let $F$ be a face. Choose a linear function that is least exactly on $F$, and change it a little such that its values at the vertices are different. Its direction is good, and no edge arrives at $F$ from outside. The other properties are clear. Conversely let $S$ have the properties, with a good direction. As there is no circle, some vertex $v\in S$ is a sink of $S$. The $k$ edges at $v$ inside $S$ arrive, and they belong to a face $F$ of dimension $k$ with the sink $v$. As the direction is good, $v$ is the only sink of $F$. So from each vertex of $F$ a directed path in $F$ leads to $v$. As no edge arrives at $S$ from outside, all these vertices lie in $S$. Each vertex of $F$ has $k$ neighbours in $F$, and these are all its neighbours in $S$. As $S$ is connected, $S$ is the vertex set of $F$. The condition uses only the graph. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -41,8 +41,18 @@ steps:
   title: Good directions
 - id: s2
   output: A set $S$ of vertices is the vertex set of a face of dimension $k$ if and only if each vertex of $S$ is
-    joined with exactly $k$ others in $S$, $S$ is connected, and there is a good direction in which no edge arrives
-    at $S$ from outside.
+    joined with exactly $k$ others in $S$, $S$ is nonempty and connected, and there is a good direction in which
+    no edge arrives at $S$ from outside.
   title: Faces from good directions
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Polytopes/Kalai.lean
+  declaration: Arche.Lessons.Polytopes.Kalai.kalai
+  scope: 'For two simple polytopes in possibly different finite-dimensional spaces and a bijection between their
+    vertices that preserves the edges in both directions: a set of vertices is the vertex set of a face of dimension
+    k if and only if its image is one. Same route: directions of the edges without circles, the weight w(O) as the
+    number of pairs of a face and a sink (file KalaiDirections.lean), the least weight for exactly one sink in each
+    face, attained by linear functions, and then the condition of Step 2, proved in both directions and carried
+    along by the bijection. The equality of the dimensions of the two polytopes is not assumed. "Simple" has the
+    meaning of the certificate of geo.polytopes.dehn-sommerville.'

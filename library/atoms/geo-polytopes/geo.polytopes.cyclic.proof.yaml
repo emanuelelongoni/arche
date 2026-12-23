@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Part (a) holds. A polynomial $q\ne0$ of degree at most $d$ has at most $d$ zeros. So a hyperplane contains at most $d$ of the points. A face except $C$ lies in a hyperplane, and its vertices are at most $d$ points, no $j+2$ of them in an affine subspace of dimension $j$: otherwise one could add other points $p_i$ to get $d+1$ points in a hyperplane.
 
-  *Step 2.* Part (b) holds. For a set $S$ of at most $\frac d2$ indices let $q(t)=-\prod_{i\in S}(t-t_i)^2$. The degree is at most $d$, $q(t_i)=0$ for $i\in S$ and $q(t_i)<0$ otherwise. So the affine function is largest on $C$ exactly on the hull of the $p_i$ with $i\in S$.
+  *Step 2.* Part (b) holds. For a nonempty set $S$ of at most $\frac d2$ indices let $q(t)=-\prod_{i\in S}(t-t_i)^2$. The degree is at most $d$, $q(t_i)=0$ for $i\in S$ and $q(t_i)<0$ otherwise. So the affine function is largest on $C$ exactly on the hull of the $p_i$ with $i\in S$.
 
   *Step 3.* Part (c) holds. Up to a factor there is only one $q\ne0$ that is $0$ at the $d$ places of $S$, namely $q(t)=\prod_{i\in S}(t-t_i)$. The points of $S$ span a facet exactly if $q$ has the same sign at all other $t_j$. The sign changes at each $t_i$ with $i\in S$. So between $t_j$ and $t_k$ outside there must be an even number of them. $\blacksquare$
 source:
@@ -38,3 +38,13 @@ steps:
   title: Facets
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Polytopes/Cyclic.lean
+  declaration: Arche.Lessons.Polytopes.Cyclic.cyclicPolytope
+  scope: 'For d ≥ 2, n > d and t strictly increasing: (a) no d + 1 of the points lie in a hyperplane, dim C = d,
+    and each face except C is the hull of at most d affinely independent points; (b) the hull of a nonempty set
+    of at most d/2 points is a face, the vertices are exactly the n different points, and for d ≥ 4 any two are
+    joined by an edge; (c) Gale''s condition for each set of d points, with a facet as a face of dimension d - 1.
+    Same route: linear functions and polynomials of degree at most d are translated into each other, then the number
+    of zeros, the polynomial -∏(t - t_i)², and the signs of ∏(t - t_i), which is the only polynomial with these
+    zeros up to a factor. The empty set is excluded in (b), because a face is nonempty by definition.'

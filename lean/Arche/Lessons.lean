@@ -1994,6 +1994,8 @@ import Arche.Lessons.Index.W16
 import Arche.Lessons.Index.W23
 import Arche.Lessons.Index.U20
 import Arche.Lessons.Index.W14
+import Arche.Lessons.Index.W18
+import Arche.Lessons.Index.U21
 import Arche.Lessons.Designs.DifferenceSets
 import Arche.Lessons.Designs.FalseEuler
 import Arche.Lessons.Designs.FalseParameters

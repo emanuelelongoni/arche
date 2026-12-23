@@ -40,3 +40,12 @@ steps:
   title: Approximation in steps
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/PadicAnalysis/Mahler.lean
+  declaration: Arche.Lessons.PadicAnalysis.Mahler.mahler
+  scope: Existence, uniqueness, the formula for a_n and the equality of the two maxima, which are attained; the
+    binomial coefficient is the quotient x(x-1)…(x-n+1)/n!, and that it lies in ℤ_p is the lemma `Shared.binom_norm`.
+    As in this proof the coefficients are determined by Δ, the functions to 𝔽_p are written in the basis of the
+    p^k binomial functions, and the error is corrected step by step, where the coefficients are collected with the
+    theorem on double series. Mathlib's theorem of Mahler is not used; the equality of the maxima and a_n = (Δ^n
+    f)(0) are lemmas in Shared.lean that both proofs use.

@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Part (a) holds. Let $A=[A_n]$ be a nonempty subset of ${}^*\mathbb N$. For almost all $n$, that is for a set of $n$ in $\mathcal U$, $A_n\cap\mathbb N\ne\varnothing$. Let $a_n$ be its smallest element. Then $[a_n]\in A$, and it is the smallest element. In the same way take the least upper bound of $A_n$ for almost all $n$. If $A$ has the upper bound $[b_n]$, then $b_n$ is an upper bound of $A_n$ for almost all $n$: otherwise choose $a_n\in A_n$ with $a_n>b_n$ for almost all $n$.
 
-  *Step 2.* Part (b) holds. Let $A$ contain all standard $n\ge m$. If all infinite numbers are missing in $A$, then ${}^*\mathbb N\setminus A$ is internal and its elements $\ge m$ are exactly the infinite numbers. By the first step there is a smallest infinite number $N$. But $N-1$ is infinite too. If $\mathbb N$ were internal, it would contain an infinite number.
+  *Step 2.* Part (b) holds. An element of ${}^*\mathbb N$ that is not infinite is a standard number, since a sequence with finitely many values is constant for almost all $n$. Let $A$ contain all standard $n\ge m$. If all infinite numbers are missing in $A$, then ${}^*\mathbb N\setminus A$ is internal and its elements $\ge m$ are exactly the infinite numbers. By the first step there is a smallest infinite number $N$. But $N-1$ is infinite too. If $\mathbb N$ were internal, it would contain an infinite number.
 
   *Step 3.* Part (c) holds. Let $A^k=[A^k_n]$. Replacing $A^k_n$ by $A^1_n\cap\cdots\cap A^k_n$ does not change $A^k$, so let these sets decrease with $k$. Changing the sets for indices outside a set in $\mathcal U$ we may assume that $A^1_n\ne\varnothing$ for all $n$. Let $k(n)$ be the largest $k\le n$ with $A^k_n\ne\varnothing$, and choose $a_n\in A^{k(n)}_n$. For fixed $k$ the set of the $n\ge k$ with $A^k_n\ne\varnothing$ is in $\mathcal U$, and for these $n$ we have $k(n)\ge k$ and $a_n\in A^k_n$. So $[a_n]\in A^k$ for all $k$. $\blacksquare$
 source:
@@ -39,3 +39,9 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: Saturation
+lean:
+  path: lean/Arche/Lessons/Nonstandard/Internal.lean
+  declaration: Arche.Lessons.Nonstandard.Internal.internal_sets
+  scope: 'All three parts by the steps of the text: bounds in almost every coordinate, overspill by the smallest
+    infinite number N and N-1, saturation by the largest k ≤ n with a nonempty set. That a finite element of *ℕ
+    is a natural number, which the text uses silently, is proved in Shared.lean.'

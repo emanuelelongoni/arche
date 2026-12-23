@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* We have $f_k=2^{d-k}\binom dk$. By [[geo.polytopes.faces]] a face is given by equalities among $x_i\ge0$ and $x_i\le1$. So some coordinates are fixed at $0$ or $1$, and the others are free. The dimension is the number of the free ones.
 
-  *Step 2.* We have $h_i=\binom di$. Take the linear function $\sum c_ix_i$ with $c_i=2^i$. It has different values at the vertices, and an edge goes up if a coordinate changes from $0$ to $1$. So at a vertex as many edges arrive as it has coordinates $1$.
+  *Step 2.* We have $h_i=\binom di$. The cube is simple: at a vertex there is one edge for each coordinate, and each choice of $k$ coordinates that may vary gives one face of dimension $k$. Take the linear function $\sum c_ix_i$ with $c_i=2^i$. It has different values at the vertices, and an edge goes up if a coordinate changes from $0$ to $1$. So at a vertex as many edges arrive as it has coordinates $1$.
 
   *Step 3.* Euler's formula and the symmetry hold. We have $\sum_k(-1)^k2^{d-k}\binom dk=(2-1)^d=1$ and $\binom di=\binom d{d-i}$. Also $\sum_i\binom ik\binom di=\binom dk2^{d-k}$, as the theorem says. $\blacksquare$
 source:
@@ -43,3 +43,13 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Polytopes/CubeNumbers.lean
+  declaration: Arche.Lessons.Polytopes.CubeNumbers.cubeFaces
+  scope: 'For every d ≥ 0: f_k = 2^(d-k)·C(d,k) for all k, the cube is simple, ∑ 2^i x_i has different values at
+    the vertices and gives h_i = C(d,i), hence so does every linear function with different values at the vertices,
+    and the three checks: alternating sum 1, symmetry, and part (a) of geo.polytopes.dehn-sommerville. Same route:
+    a face is a set of free coordinates and a set of coordinates fixed at 1 (file Cube.lean, by the description
+    of faces by equalities), arriving edges are the coordinates 1, and the checks are computations with binomial
+    numbers, not applications of the theorems. That the cube is simple is proved in addition, because the text uses
+    it without saying it.'

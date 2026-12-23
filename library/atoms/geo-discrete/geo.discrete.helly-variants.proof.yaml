@@ -1,0 +1,46 @@
+id: geo.discrete.helly-variants.proof
+kind: proof
+cluster: geo-discrete
+status: draft
+title: The lowest common point
+gist: The first common point of a family in a fixed order is already determined by only as many sets as the dimension.
+body: |-
+  *The idea*
+
+  Order the points of $\mathbb R^d$ like words in a dictionary: $x<y$ if $x_i<y_i$ at the first place where they differ. Each nonempty compact set $K$ has a least point $m(K)$. The set of all $x<w$ is convex.
+
+  *The argument*
+
+  *Step 1.* Let $K_1,\ldots,K_{d+1}$ be compact convex sets with the nonempty intersection $K$. There is $i$ with $m\bigl(\bigcap_{j\ne i}K_j\bigr)=m(K)$. Let $w=m(K)$ and $H=\{x:x<w\}$. The $d+2$ convex sets $H,K_1,\ldots,K_{d+1}$ have no common point. By Helly's theorem some $d+1$ of them have none. The set $H$ is among them, as $K\ne\emptyset$. So there is $i$ such that $\bigcap_{j\ne i}K_j$ contains no point $x<w$. It contains $w$.
+
+  *Step 2.* Part (a) holds. Consider all choices of one set from each of $d$ of the $d+1$ families, and the least point of the intersection. Take a choice for which this point is the greatest, say $v=m(K_1\cap\cdots\cap K_d)$ with $K_i\in\mathcal F_i$. Let $L\in\mathcal F_{d+1}$. If $v\notin L$, then $w=m(K_1\cap\cdots\cap K_d\cap L)>v$. By the first step $w$ is the least point for some $d$ of these $d+1$ sets, and they are not $K_1,\ldots,K_d$. This contradicts the choice of $v$. So $v$ lies in all sets of $\mathcal F_{d+1}$.
+
+  *Step 3.* Part (b) holds. For each of the choices of $d+1$ sets with a common point the first step gives $d$ of them with the same least point. There are $\binom nd$ choices of $d$ sets. So some choice of $d$ sets, with the least common point $v$, is obtained from at least $\alpha\binom n{d+1}\big/\binom nd=\alpha\frac{n-d}{d+1}$ choices of $d+1$ sets. Each of these has one more set, and it contains $v$. So $v$ lies in at least $d+\alpha\frac{n-d}{d+1}\ge\frac\alpha{d+1}n$ sets. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.discrete.helly-variants
+requires:
+- atom: geo.convex.helly
+  capability: apply
+  reason: Find few sets that determine the lowest common point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $K_1,\ldots,K_{d+1}$ be compact convex sets with the nonempty intersection $K$.
+  title: Few sets are enough
+- id: s2
+  output: Part (a) holds.
+  title: Coloured families
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Many choices
+  after:
+  - s1

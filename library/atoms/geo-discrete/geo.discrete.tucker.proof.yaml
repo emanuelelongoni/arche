@@ -1,0 +1,47 @@
+id: geo.discrete.tucker.proof
+kind: proof
+cluster: geo-discrete
+status: draft
+title: Count the simplices with alternating signs
+gist: The number of simplices whose labels alternate in sign is odd, by a count in one half of the sphere.
+body: |-
+  *The idea*
+
+  (Ky Fan) One proves more. Call a simplex *alternating* if its labels have different absolute values and, ordered by these, alternate in sign. Call it *positive* if the label with the smallest absolute value is positive, otherwise *negative*. The map $v\mapsto-v$ exchanges positive and negative alternating simplices.
+
+  *The argument*
+
+  Assume that no edge has opposite labels at its ends.
+
+  *Step 1.* A simplex $\sigma$ with $n$ vertices, $n\ge2$, has exactly one positive alternating side with $n-1$ vertices if it is alternating, and otherwise none or two. Let first $\sigma$ be alternating. If one leaves out a label in the middle, two neighbouring labels have the same sign. If $\sigma$ is positive, one has to leave out the last label, and if it is negative, the first one.
+
+  Now let $\sigma$ not be alternating, and let $\tau$ be a positive alternating side and $l$ the label of the remaining vertex. If $l$ occurs in $\tau$, one can leave out either of the two vertices with this label. As $-l$ does not occur, the other case is that $|l|$ is new. Put $l$ at its place in the order. If it is between two labels of $\tau$, it has the same sign as exactly one of these two, and one can leave out either $l$ or this one. If it is the first or the last one, then it has the same sign as its neighbour, as $\sigma$ is not alternating, and again one can leave out either of the two. In all cases no other side is alternating.
+
+  *Step 2.* The number of the positive alternating simplices with $n$ vertices in $K$ is odd. Use induction on $n$. For $n=1$ there are two points with the labels $l$ and $-l$. Let $n\ge2$, and let $K^+$ be the part of $K$ with $x_n\ge0$ and $K^0$ the part with $x_n=0$. The latter is a division of the same kind for $n-1$. Count the pairs $\tau\subset\sigma$ where $\sigma$ is a simplex of $K^+$ with $n$ vertices and $\tau$ a positive alternating side with $n-1$ vertices. By the first step the number is congruent modulo $2$ to the number $a$ of all alternating $\sigma$ in $K^+$. On the other hand each $\tau$ in $K^0$ lies in one simplex $\sigma$ of $K^+$, and each other one in two. So the number is congruent to the number of the positive alternating simplices of $K^0$ with $n-1$ vertices, which is odd. So $a$ is odd. The positive alternating simplices of $K$ are those in $K^+$, and the images under $v\mapsto-v$ of the negative ones in $K^+$. So their number is $a$.
+
+  *Step 3.* The lemma holds. By the second step there is an alternating simplex with $n$ vertices. Its labels have $n$ different absolute values. So $m\ge n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.discrete.tucker
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: A simplex $\sigma$ with $n$ vertices, $n\ge2$, has exactly one positive alternating side with $n-1$ vertices
+    if it is alternating, and otherwise none or two.
+  title: Sides of one simplex
+- id: s2
+  output: The number of the positive alternating simplices with $n$ vertices in $K$ is odd.
+  title: An odd number
+  after:
+  - s1
+- id: s3
+  output: The lemma holds.
+  title: The lemma
+  after:
+  - s2

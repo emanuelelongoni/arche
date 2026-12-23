@@ -1,0 +1,47 @@
+id: geo.discrete.kneser.proof-on-the-sphere
+kind: proof
+cluster: geo-discrete
+status: draft
+title: Points on a sphere
+gist: The elements are placed on a sphere in general position, and each open hemisphere collects the colours of
+  the sets that it contains.
+body: |-
+  *The idea*
+
+  (Greene) Two opposite open hemispheres are disjoint. So the sets that they contain are disjoint.
+
+  *The argument*
+
+  *Step 1.* $n-2k+2$ colours are enough. Give a set $A$ the colour $\min(A)$ if this is at most $n-2k+1$, and otherwise the last colour. Sets with the same colour $i\le n-2k+1$ have the element $i$ in common. The sets with the last colour lie in a set with $2k-1$ elements, so any two of them meet.
+
+  *Step 2.* Let $d=n-2k+1\ge1$. There are points $p_1,\ldots,p_n\in S^d$ such that each hyperplane through $0$ contains at most $d$ of them. Take the vectors $(1,t,t^2,\ldots,t^d)$ for $n$ different values $t$, and divide them by their lengths. A hyperplane gives a polynomial equation of degree at most $d$ for $t$.
+
+  *Step 3.* $d$ colours are not enough. Suppose that there is such a colouring with the colours $1,\ldots,d$. For $x\in S^d$ let $H(x)=\{y\in S^d:\langle x,y\rangle>0\}$. Let $U_i$ be the set of all $x$ such that $H(x)$ contains all $p_a$ with $a\in A$ for some $A$ of colour $i$. This set is open. If $U_i=S^d$ for some $i$, any two opposite points lie in $U_i$. Otherwise let $f_i(x)$ be the distance from $x$ to $S^d\setminus U_i$. By [[geo.discrete.borsuk-ulam]] there is $x$ with $f_i(x)=f_i(-x)$ for all $i$.
+
+  If one of these numbers is positive, both $x$ and $-x$ lie in $U_i$. Then $H(x)$ and $H(-x)$ contain the points of two sets of the same colour, and these are disjoint, a contradiction. If all numbers are $0$, neither $x$ nor $-x$ lies in any $U_i$. So $H(x)$ and $H(-x)$ contain at most $k-1$ of the points each. The other points, at least $n-2k+2=d+1$ of them, lie in the hyperplane orthogonal to $x$, against the second step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.discrete.kneser
+requires:
+- atom: geo.discrete.borsuk-ulam
+  capability: apply
+  reason: Find two opposite hemispheres of the same kind.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $n-2k+2$ colours are enough.
+  title: A colouring
+- id: s2
+  output: Let $d=n-2k+1\ge1$.
+  title: Hemispheres
+- id: s3
+  output: $d$ colours are not enough.
+  title: Fewer colours are not enough
+  after:
+  - s2

@@ -1,0 +1,37 @@
+id: geo.discrete.no-right-angles.proof
+kind: proof
+cluster: geo-discrete
+status: draft
+title: Polynomials modulo a prime
+gist: For each vector there is a polynomial of small degree that vanishes at all other vectors of the family but
+  not at this one.
+body: |-
+  *The idea*
+
+  In $V$ only orthogonal vectors have an inner product divisible by $p$, apart from equal ones.
+
+  *The argument*
+
+  *Step 1.* For different $x,y\in V$ the number $\langle x,y\rangle$ is divisible by $4$, and it is divisible by $p$ only if it is $0$. The number of the places where $x$ and $y$ differ is even, since both have an even number of entries $-1$. If it is $2m$, $\langle x,y\rangle=n-4m$. If this is divisible by $p$, it is divisible by $4p=n$. As $x\ne y$ and $x_1=y_1$, it lies strictly between $-n$ and $n$. So it is $0$.
+
+  *Step 2.* The bound holds. For $a\in Q$ let $F_a(x)=\prod_{i=1}^{p-1}(\langle a,x\rangle-i)$ as a function $V\to\mathbb F_p$. As $\langle a,a\rangle=4p$, $F_a(a)=(p-1)!\ne0$. For $b\in Q$, $b\ne a$, the number $\langle a,b\rangle$ is not divisible by $p$, by the first step, so $F_a(b)=0$. So the functions $F_a$ with $a\in Q$ are linearly independent. Since $x_1=1$ and $x_i^2=1$, each $F_a$ is a combination of the products of at most $p-1$ different ones of the variables $x_2,\ldots,x_n$. There are $\sum_{i=0}^{p-1}\binom{n-1}i$ such products. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.discrete.no-right-angles
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For different $x,y\in V$ the number $\langle x,y\rangle$ is divisible by $4$, and it is divisible by $p$
+    only if it is $0$.
+  title: Inner products
+- id: s2
+  output: The bound holds.
+  title: Independent polynomials
+  after:
+  - s1

@@ -1,0 +1,63 @@
+id: geo.discrete.john.proof
+kind: proof
+cluster: geo-discrete
+status: draft
+title: A point far away leaves room
+gist: If the body had a point too far out, the ball could be stretched towards it and squeezed in the other directions
+  with a gain of volume.
+body: |-
+  *The idea*
+
+  After an affine map the largest ellipsoid is the unit ball $B$. If $x\in K$, then $K$ contains the hull of $B$ and $x$, which looks like an ice-cream cone.
+
+  *The argument*
+
+  A compact convex set $C$ is determined by $h_C(u)=\max_{y\in C}\langle y,u\rangle$ for $|u|=1$, and $C\subseteq C'$ means $h_C\le h_{C'}$. Every ellipsoid has the form $c+AB$ with a positive symmetric matrix $A$, and its volume is proportional to $\det A$.
+
+  *Step 1.* There is an ellipsoid of the greatest volume in $K$. The pairs $(c,A)$ with a symmetric matrix $A$ without negative eigenvalues and $c+AB\subseteq K$ form a compact set. On it $\det A$ has a maximum, which is positive, as $K$ contains a small ball.
+
+  *Step 2.* There is only one. Let $c+AB$ and $c'+A'B$ be two of them. Then $\frac{c+c'}2+\frac{A+A'}2B\subseteq K$. Choose an invertible $S$ such that $SAS^T=1$ and $SA'S^T$ is diagonal with the entries $\lambda_i$. Then $\prod\lambda_i=1$, and $\prod\frac{1+\lambda_i}2\ge\prod\sqrt{\lambda_i}=1$ with equality only if all $\lambda_i=1$. So $A=A'$. If $c\ne c'$, we may assume by an affine map that the two are $w+B$ and $-w+B$ with $w\ne0$. Their hull $C$ has $h_C(u)=1+|\langle w,u\rangle|$. The ellipsoid $E'$ with the centre $0$, the half-axis $1+|w|$ in the direction of $w$ and the others $1$ satisfies $h_{E'}(u)^2=1+(2|w|+|w|^2)s^2\le(1+|w|s)^2$ with $s=\frac{|\langle w,u\rangle|}{|w|}\le1$. So it lies in $K$ and is larger, a contradiction.
+
+  *Step 3.* If $B\subseteq K$ and $K$ contains a point $x$ with $|x|=s>d$, then $B$ is not the largest ellipsoid. Let $x=se_1$, $q=\frac1s$, and let $C$ be the hull of $B$ and $x$. With $u_1=\langle u,e_1\rangle$ we have $h_C(u)=\max(1,su_1)$. For small $t>0$ consider the ellipsoid with the centre $te_1$, the half-axis $a=1+t$ in the direction $e_1$ and the others $b$, where $b^2=1-\frac{2tq}{1-q}$. It lies in $C$ if
+  $$tu_1+\sqrt{a^2u_1^2+b^2(1-u_1^2)}\le\max(1,su_1).$$
+  Let $D(v)=(1-tv)^2-a^2v^2-b^2(1-v^2)$. This is a polynomial of degree $2$ with $D(-1)=0$ and $D(q)=0$, by the choice of $b$, and the coefficient $b^2-1-2t$ of $v^2$ is negative. So $D\ge0$ on $[-1,q]$, and the claim holds for $u_1\le q$. For $v=u_1\ge q$ we need $(s-t)^2v^2\ge a^2v^2+b^2(1-v^2)$, that is, $(s-t)^2-a^2+b^2\ge\frac{b^2}{v^2}$. For $v=q$ this is an equality, as $D(q)=0$, and the right side decreases. The volume is proportional to $ab^{d-1}$. The derivative of $\log(a^2b^{2d-2})$ at $t=0$ is $2-(d-1)\frac{2q}{1-q}$, which is positive because $dq<1$. So for small $t$ the ellipsoid is larger than $B$.
+
+  *Step 4.* If $B\subseteq K=-K$ and $K$ contains $x$ with $|x|=s>\sqrt d$, then $B$ is not the largest ellipsoid. Here the hull $C$ of $B$, $x$ and $-x$ has $h_C(u)=\max(1,s|u_1|)$. Take the centre $0$ and the half-axes $a,b$ with $a^2=1+t$ and $b^2=1-\frac{tq^2}{1-q^2}$, $q=\frac1s$. Then $a^2v^2+b^2(1-v^2)$ is $1$ for $v=q$. For $0\le v\le q$ it is at most $1$, as it increases with $v$. For $v\ge q$ we have $a^2-b^2+\frac{b^2}{v^2}\le s^2$, as this is an equality for $v=q$. The derivative of $\log(a^2b^{2d-2})$ at $t=0$ is $1-(d-1)\frac{q^2}{1-q^2}>0$, because $dq^2<1$.
+
+  *Step 5.* Parts (b) and (c) hold. An affine map multiplies all volumes by the same factor. So for (b) we may assume that $c=0$ and $E=B$, and use the third step. If $K=-K$, the largest ellipsoid is symmetric too, because there is only one. So $c=0$, and a linear map sends $E$ to $B$. Use the fourth step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.discrete.john
+requires:
+- atom: geo.convex.separation
+  capability: apply
+  reason: Compare convex sets by their supporting half-spaces.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an ellipsoid of the greatest volume in $K$.
+  title: There is a largest one
+- id: s2
+  output: There is only one.
+  title: There is only one
+  after:
+  - s1
+- id: s3
+  output: If $B\subseteq K$ and $K$ contains a point $x$ with $|x|=s>d$, then $B$ is not the largest ellipsoid.
+  title: A far point
+- id: s4
+  output: If $B\subseteq K=-K$ and $K$ contains $x$ with $|x|=s>\sqrt d$, then $B$ is not the largest ellipsoid.
+  title: Two opposite far points
+- id: s5
+  output: Parts (b) and (c) hold.
+  title: The theorem
+  after:
+  - s2
+  - s3
+  - s4

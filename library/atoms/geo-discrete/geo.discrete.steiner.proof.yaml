@@ -1,0 +1,44 @@
+id: geo.discrete.steiner.proof
+kind: proof
+cluster: geo-discrete
+status: draft
+title: Sort the points by the face that is nearest
+gist: The points near a polytope are divided according to the face that contains the nearest point, and each part
+  is a product.
+body: |-
+  *The idea*
+
+  Around a convex polygon there are a rectangle on each side and a sector at each vertex. The sectors together form a full disc.
+
+  *The argument*
+
+  For $x\in\mathbb R^d$ let $p(x)$ be the point of $K$ nearest to $x$.
+
+  *Step 1.* The formula holds for the convex hull $K$ of finitely many points. Each point of $K$ lies in the relative interior of exactly one face $F$ of $K$, where $K$ itself is a face too. Let $N_F$ be the set of all $u$ with $\langle u,y\rangle\le\langle u,z\rangle$ for all $y\in K$ and $z\in F$. This is a cone in the space orthogonal to $F$, which has the dimension $d-\dim F$. The points $x$ with $p(x)$ in the relative interior of $F$ and a distance at most $\varepsilon$ are exactly the points $z+u$ with $z$ in the relative interior of $F$, $u\in N_F$ and $|u|\le\varepsilon$, and $z$ and $u$ are determined by $x$. So they form a product with the volume $\lambda_j(F)\lambda_{d-j}(N_F\cap B)\varepsilon^{d-j}$, where $j=\dim F$ and $\lambda_j$ is the volume in dimension $j$. Add these volumes for all faces.
+
+  For $j=d$ only $F=K$ occurs if $K$ has interior points, and otherwise $\lambda(K)=0$. For $j=0$ the cones $N_F$ of the vertices together cover $\mathbb R^d$, and they overlap only in sets of volume $0$. So $V_0=\lambda(B)$. For a polygon and $j=1$ each cone $N_F$ is a half-line, which meets $B$ in a segment of length $1$.
+
+  *Step 2.* The formula holds for all $K$. For $m\ge1$ let $K_m$ be the convex hull of finitely many points of $K+\frac1mB$ with $K\subseteq K_m\subseteq K+\frac1mB$. For instance cover $K$ by finitely many small cubes that meet $K$ and take their vertices. For each $\varepsilon\ge0$ we have $\lambda(K+\varepsilon B)\le\lambda(K_m+\varepsilon B)\le\lambda(K+(\varepsilon+\frac1m)B)$. The right side tends to $\lambda(K+\varepsilon B)$, since the intersection of the closed sets $K+(\varepsilon+\frac1m)B$ is $K+\varepsilon B$. So the polynomials for $K_m$ converge for each $\varepsilon\ge0$. Their degree is at most $d$, so their coefficients are fixed linear combinations of the values at $\varepsilon=0,1,\ldots,d$. So the coefficients converge, and the limit is a polynomial with the same properties. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: geo.discrete.steiner
+requires:
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Compute the volume of a product.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds for the convex hull $K$ of finitely many points.
+  title: Polytopes
+- id: s2
+  output: The formula holds for all $K$.
+  title: All convex bodies
+  after:
+  - s1

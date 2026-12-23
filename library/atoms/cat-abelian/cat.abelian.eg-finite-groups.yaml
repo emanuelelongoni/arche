@@ -1,0 +1,29 @@
+id: cat.abelian.eg-finite-groups
+kind: example
+cluster: cat-abelian
+status: draft
+title: Finite abelian groups have no injectives
+gist: The finite abelian groups form an abelian category in which only the zero group is injective.
+body: |-
+  Let $\mathcal A$ be the category of finite abelian groups and their homomorphisms. Direct sums, subgroups and quotients of finite abelian groups are finite. So kernels and cokernels are those of abelian groups, monomorphisms are the injective and epimorphisms the surjective homomorphisms, and $\mathcal A$ is abelian.
+
+  Let $I$ be a finite abelian group with $I\ne0$, let $a\in I$ have the order $m>1$, and let $N$ be the order of $I$. The homomorphism $i:\mathbb Z/m\to\mathbb Z/mN$ with $i(1)=N$ is injective. Let $f:\mathbb Z/m\to I$ be the homomorphism with $f(1)=a$. If $gi=f$ for some $g:\mathbb Z/mN\to I$, then
+  $$a=g(N)=N\,g(1)=0,$$
+  a contradiction. So $I$ is not injective.
+
+  So only $0$ is injective, and no group except $0$ has a monomorphism into an injective object of $\mathcal A$. Extensions still exist: $0\to\mathbb Z/2\to\mathbb Z/4\to\mathbb Z/2\to0$ is exact in $\mathcal A$ and does not split.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.injectives
+  capability: apply
+  reason: Test an object for injectivity.
+- atom: cat.abelian.exactness
+  capability: recognise
+  reason: Check the definition of an abelian category.
+relations:
+- relation: contrasts-with
+  target: mod.exact.enough-injectives
+  reason: All abelian groups together have enough injectives, but these are infinite.

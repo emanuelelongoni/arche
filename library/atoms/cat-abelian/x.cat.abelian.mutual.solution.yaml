@@ -1,0 +1,29 @@
+id: x.cat.abelian.mutual.solution
+kind: solution
+cluster: cat-abelian
+status: draft
+title: Compare the lengths
+gist: The length can only grow along a monomorphism, and it grows unless the monomorphism is an isomorphism.
+body: |-
+  *The answer*
+
+  (a) The condition for the chain with the two terms $0$ and $X$ says that $X$ has finite length. By [[cat.abelian.jordan-hoelder]] the subobject $Y$ of $X$ has finite length too, and
+  $$\ell(Y)=\ell(X)+\ell(\operatorname{coker}f),\qquad\ell(X)=\ell(Y)+\ell(\operatorname{coker}g).$$
+  So both cokernels have the length $0$, which means that they are $0$. So $f$ and $g$ are monomorphisms and epimorphisms, and they are isomorphisms by [[cat.abelian.exactness]].
+
+  (b) Let $X$ be the direct sum of the groups $M_n=\mathbb Z/4$ for $n=0,1,2,\ldots$, and let $Y=\mathbb Z/2\oplus X$. The inclusion $X\to Y$ is injective. The homomorphism $Y\to X$ that sends $1\in\mathbb Z/2$ to $2\in M_0$ and $M_n$ identically to $M_{n+1}$ is injective. In $X$ each element $x$ with $2x=0$ is $2x'$ for some $x'$, because this holds in $\mathbb Z/4$. In $Y$ the element $(1,0)$ satisfies $2(1,0)=0$, but it is not in $2Y$. So $X$ and $Y$ are not isomorphic.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.cat.abelian.mutual
+requires:
+- atom: cat.abelian.jordan-hoelder
+  capability: apply
+  reason: Add lengths in short exact sequences.
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: Recognise an isomorphism by its cokernel.
+parts:
+- id: answer
+  title: The answer

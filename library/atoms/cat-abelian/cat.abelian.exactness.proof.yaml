@@ -1,0 +1,60 @@
+id: cat.abelian.exactness.proof
+kind: proof
+cluster: cat-abelian
+status: draft
+title: The smallest subobject through which a morphism factors
+gist: The kernel of the cokernel is taken as the image, and a smaller subobject would have a cokernel that kills
+  the morphism.
+body: |-
+  *The idea*
+
+  The image must be a kernel, because every monomorphism is one. The only candidate is the kernel of the cokernel.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. We have $fx=fy$ if and only if $f(x-y)=0$. So $f$ is a monomorphism if and only if $ft=0$ implies $t=0$, which says that the kernel is $0$. The statement on epimorphisms is the same in the opposite category. Let $f:X\to Y$ be both. It is a kernel of its cokernel, which is $0$. As $0\cdot1_Y=0$, there is $s$ with $fs=1_Y$. Then $fsf=f$, and $sf=1_X$ because $f$ is a monomorphism.
+
+  *Step 2.* Each morphism $f$ is $f=me$, where $m$ is a kernel of a cokernel $c$ of $f$ and $e$ is an epimorphism. As $cf=0$, there is $e$ with $f=me$. Let $te=0$, and let $n$ be a kernel of $t$, so $e=ne'$ for some $e'$. The monomorphism $mn$ is a kernel of its cokernel $d$. From $f=mne'$ we get $df=0$, so $d=d'c$ for some $d'$ and $dm=d'cm=0$. So $m=mns$ for some $s$. As $m$ is a monomorphism, $ns=1$ and $t=tns=0$. So $e$ is an epimorphism by the first step.
+
+  *Step 3.* If $f=me=m'e'$ with epimorphisms $e,e'$ and monomorphisms $m,m'$, there is exactly one isomorphism $u$ with $ue=e'$ and $m'u=m$, and $e$ is a cokernel of the kernel of $f$. As $m$ and $m'$ are monomorphisms, $ft=0$, $et=0$ and $e't=0$ say the same. So $f$, $e$ and $e'$ have the same kernel. The epimorphisms $e$ and $e'$ are both cokernels of it. So there is exactly one $u$ with $ue=e'$, and it is an isomorphism. From $m'ue=m'e'=me$ we get $m'u=m$. With the second step this proves (b).
+
+  *Step 4.* Part (c) holds. Let $f=me$ as in the second step, and let $k$ be a kernel of $g$ and $c$ a cokernel of $f$. As $e$ is an epimorphism, $gf=0$ says that $gm=0$, which means that $m$ factors through $k$. As $m$ is a kernel of $c$, the equation $ck=0$ says that $k$ factors through $m$. In the opposite category $c$ becomes a kernel of $f$ and $k$ a cokernel of $g$, so the two equations are exchanged with themselves. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.abelian.exactness
+requires:
+- atom: cat.biproduct.additive
+  capability: apply
+  reason: Add and subtract morphisms.
+- atom: cat.subobjects.subobject
+  capability: apply
+  reason: Compare two monomorphisms into one object.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Kernels and cancellation
+- id: s2
+  output: Each morphism $f$ is $f=me$, where $m$ is a kernel of a cokernel $c$ of $f$ and $e$ is an epimorphism.
+  title: The factorisation
+  after:
+  - s1
+- id: s3
+  output: If $f=me=m'e'$ with epimorphisms $e,e'$ and monomorphisms $m,m'$, there is exactly one isomorphism $u$
+    with $ue=e'$ and $m'u=m$, and $e$ is a cokernel of the kernel of $f$.
+  title: The factorisation is unique
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Exact sequences
+  after:
+  - s2
+  - s3

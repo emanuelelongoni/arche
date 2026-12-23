@@ -1,0 +1,29 @@
+id: cat.abelian.snake
+kind: statement
+cluster: cat-abelian
+status: draft
+title: The snake lemma in an abelian category
+gist: A morphism between two short sequences gives an exact sequence from its three kernels to its three cokernels,
+  also where objects have no points.
+body: |-
+  Let the diagram
+  $$\begin{array}{ccccccccc}&&A&\xrightarrow{f}&B&\xrightarrow{g}&C&\to&0\\&&\downarrow{\scriptstyle\alpha}&&\downarrow{\scriptstyle\beta}&&\downarrow{\scriptstyle\gamma}&&\\0&\to&A'&\xrightarrow{f'}&B'&\xrightarrow{g'}&C'&&\end{array}$$
+  in an abelian category commute and have exact rows. Let $k:\ker\gamma\to C$ be the kernel of $\gamma$ and $q:A'\to\operatorname{coker}\alpha$ the cokernel of $\alpha$.
+
+  (a) There is exactly one morphism $\delta:\ker\gamma\to\operatorname{coker}\alpha$ with the following property: if $x:T\to B$, $c:T\to\ker\gamma$ and $a':T\to A'$ satisfy $gx=kc$ and $\beta x=f'a'$, then $\delta c=qa'$.
+
+  (b) With the morphisms given by $f,g,f',g'$ the sequence
+  $$\ker\alpha\to\ker\beta\to\ker\gamma\xrightarrow{\ \delta\ }\operatorname{coker}\alpha\to\operatorname{coker}\beta\to\operatorname{coker}\gamma$$
+  is exact. If $f$ is a monomorphism, so is the first morphism. If $g'$ is an epimorphism, so is the last one.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.exactness
+  capability: state
+  reason: Know kernels, cokernels and exact sequences.
+relations:
+- relation: generalises
+  target: mod.exact.snake
+  reason: The held theorem is the case of modules.

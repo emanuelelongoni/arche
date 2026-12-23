@@ -1,0 +1,56 @@
+id: cat.abelian.quotients.proof
+kind: proof
+cluster: cat-abelian
+status: draft
+title: Six kernels and cokernels of a composition
+gist: The kernels and cokernels of two morphisms and their composition form one exact sequence, and a Serre subcategory
+  can be read off from its terms.
+body: |-
+  *The idea*
+
+  A Serre subcategory contains the middle term of an exact sequence $X'\to X\to X''$ if it contains the two outer terms. So long exact sequences are all that is needed.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The morphisms are the inclusion, the restriction of $f$, the composition $\ker g\to Y\to\operatorname{coker}f$, the morphism induced by $g$, and the projection. All compositions of two neighbours are $0$. We use [[cat.abelian.elements]], and each time we pass to refinements. The first morphism is a monomorphism, and the last one is an epimorphism. If $x$ belongs to $\ker gf$ and $fx=0$, then $x$ belongs to $\ker f$. If $y$ belongs to $\ker g$ and is $0$ in $\operatorname{coker}f$, then $y=fx$ after a refinement, and $gfx=0$. Let $z$ be a generalised element of $\operatorname{coker}f$ that is $0$ in $\operatorname{coker}gf$. After a refinement it comes from $y$ in $Y$ with $gy=gfx$ for some $x$. Then $y-fx$ belongs to $\ker g$ and also represents $z$. Finally let $w$ in $\operatorname{coker}gf$ be $0$ in $\operatorname{coker}g$. After a refinement it comes from $gy$ with $y$ in $Y$, so it is the image of the class of $y$.
+
+  *Step 2.* If two of $f$, $g$ and $gf$ are $\mathcal S$-isomorphisms, so is the third. Let $X'\to X\to X''$ be exact with $X'$ and $X''$ in $\mathcal S$. The kernel of $X\to X''$ is a quotient of $X'$, and the image is a subobject of $X''$. So both belong to $\mathcal S$, and $X$ does. In the sequence of the first step the terms that belong to one of the three morphisms are always next to terms of the other two, or to $0$. So they belong to $\mathcal S$ if the others do.
+
+  *Step 3.* Pullbacks and pushouts of $\mathcal S$-isomorphisms are $\mathcal S$-isomorphisms. Let $P$ with $x:P\to X$ and $f':P\to Y'$ be a pullback of an $\mathcal S$-isomorphism $f:X\to Y$ and a morphism $v:Y'\to Y$. The generalised elements of $P$ that $f'$ kills are the pairs $(t,0)$ with $ft=0$. So $\ker f'\cong\ker f$. The morphism $v$ induces a morphism $\operatorname{coker}f'\to\operatorname{coker}f$. It is a monomorphism: if $y$ in $Y'$ is such that $vy$ is $0$ in $\operatorname{coker}f$, then after a refinement $vy=ft$ for some $t$. The pair $(t,y)$ belongs to $P$, so $y=f'(t,y)$ is $0$ in $\operatorname{coker}f'$. So $\operatorname{coker}f'$ is a subobject of an object of $\mathcal S$. The conditions on $\mathcal S$ are the same in the opposite category, so the statement on pushouts follows from [[cat.pushouts.dual]].
+
+  *Step 4.* Part (c) holds. If $0\to X'\to X\to X''\to0$ is exact, so is $0\to F(X')\to F(X)\to F(X'')\to0$. The middle term is $0$ if and only if the other two are. So $\mathcal S_F$ is a Serre subcategory. Let $f:X\to Y$ have the image $J$. The sequences $0\to\ker f\to X\to J\to0$ and $0\to J\to Y\to\operatorname{coker}f\to0$ are exact, and so are their images under $F$. So $F(f)$ is the epimorphism $F(X)\to F(J)$ followed by the monomorphism $F(J)\to F(Y)$, its kernel is $F(\ker f)$, and its cokernel is $F(\operatorname{coker}f)$. It is an isomorphism if and only if both are $0$, which says that $\ker f$ and $\operatorname{coker}f$ belong to $\mathcal S_F$. If $\mathcal S\subseteq\mathcal S_F$, every $\mathcal S$-isomorphism is an $\mathcal S_F$-isomorphism. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.abelian.quotients
+requires:
+- atom: cat.abelian.elements
+  capability: apply
+  reason: Check exactness on generalised elements.
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: Factor morphisms through images and use the opposite category.
+- atom: cat.pushouts.dual
+  capability: apply
+  reason: Pass from pullbacks to pushouts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The sequence of a composition
+- id: s2
+  output: If two of $f$, $g$ and $gf$ are $\mathcal S$-isomorphisms, so is the third.
+  title: Two out of three
+  after:
+  - s1
+- id: s3
+  output: Pullbacks and pushouts of $\mathcal S$-isomorphisms are $\mathcal S$-isomorphisms.
+  title: Pullbacks and pushouts
+- id: s4
+  output: Part (c) holds.
+  title: Exact functors

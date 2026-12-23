@@ -1,0 +1,46 @@
+id: cat.abelian.injectives.proof
+kind: proof
+cluster: cat-abelian
+status: draft
+title: A pushout solves the extension problem
+gist: To extend a morphism from a subobject, glue the target to the larger object and use that the target splits
+  off.
+body: |-
+  *The idea*
+
+  A retraction exists for every monomorphism out of $I$. So we make the morphism that is to be extended part of such a monomorphism.
+
+  *The argument*
+
+  *Step 1.* Conditions 1 and 2 are equivalent. Let $0\to A\xrightarrow{i}B\xrightarrow{p}C\to0$ be exact. Then $p$ is a cokernel of $i$. So $u\mapsto up$ is injective, and its image is the set of all $v:B\to I$ with $vi=0$. This holds for every $I$. So the sequence in 2 is exact if and only if every $A\to I$ is $gi$ for some $g$. Every monomorphism $i$ occurs in such a sequence, with its cokernel $p$.
+
+  *Step 2.* Conditions 1 and 3 are equivalent. If $I$ is injective, extend $1_I$ along $j$. Conversely, let 3 hold, and let $i:A\to B$ be a monomorphism and $f:A\to I$. Let $X$ with $j:I\to X$ and $h:B\to X$ be a pushout of $f$ and $i$, so $jf=hi$. By [[cat.abelian.elements]] $j$ is a monomorphism, and there is $r$ with $rj=1_I$. Then $g=rh$ satisfies $gi=rhi=rjf=f$.
+
+  *Step 3.* Part (b) holds. Let $i:A\to B$ be a monomorphism. Given $f:A\to J$, there is $g:B\to I$ with $gi=sf$, and $rgi=rsf=f$. For a product extend each component of $A\to\prod_kI_k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.abelian.injectives
+requires:
+- atom: cat.abelian.elements
+  capability: apply
+  reason: Use that the pushout of a monomorphism is a monomorphism.
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: Use that an epimorphism is a cokernel of its kernel.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Conditions 1 and 2 are equivalent.
+  title: Extension and the Hom sequence
+- id: s2
+  output: Conditions 1 and 3 are equivalent.
+  title: Extension and retractions
+- id: s3
+  output: Part (b) holds.
+  title: Summands and products

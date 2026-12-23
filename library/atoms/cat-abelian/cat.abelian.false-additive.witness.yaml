@@ -1,0 +1,25 @@
+id: cat.abelian.false-additive.witness
+kind: witness
+cluster: cat-abelian
+status: draft
+title: Groups without torsion
+gist: Among the abelian groups without torsion, multiplication by 2 on the integers is a monomorphism and an epimorphism,
+  but no isomorphism.
+body: |-
+  Let $\mathcal T$ be the category of the abelian groups in which only $0$ has a finite order, with all homomorphisms. Sums of two such groups are such groups, so $\mathcal T$ is additive.
+
+  Let $f:A\to B$ be a homomorphism in $\mathcal T$. The subgroup $\{a\in A:f(a)=0\}$ belongs to $\mathcal T$ and is a kernel of $f$. Let $B_0$ be the set of all $b\in B$ with $nb\in f(A)$ for some $n\ge1$. This is a subgroup that contains $f(A)$, and $B/B_0$ belongs to $\mathcal T$. Let $t:B\to T$ be a homomorphism in $\mathcal T$ with $tf=0$. If $nb\in f(A)$ with $n\ge1$, then $n\,t(b)=0$, so $t(b)=0$. So $t$ factors through $B/B_0$ in exactly one way, and $B\to B/B_0$ is a cokernel of $f$ in $\mathcal T$.
+
+  Now let $f:\mathbb Z\to\mathbb Z$ be the multiplication by $2$. It is injective, so it is a monomorphism. If $tf=0$ for $t:\mathbb Z\to T$ in $\mathcal T$, then $2t(1)=0$, so $t=0$. So $f$ is an epimorphism in $\mathcal T$. It is not an isomorphism, because $1$ is not in its image. In an abelian category this is impossible by [[cat.abelian.exactness]]. So $\mathcal T$ is not abelian. The monomorphism $f$ is not a kernel of its cokernel, which is $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: cat.abelian.false-additive
+requires:
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: Use that a monomorphism that is an epimorphism is an isomorphism in an abelian category.
+- atom: cat.biproduct.additive
+  capability: apply
+  reason: Check that a category is additive.

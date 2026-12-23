@@ -1,0 +1,51 @@
+id: cat.abelian.five.proof
+kind: proof
+cluster: cat-abelian
+status: draft
+title: One chase and its dual
+gist: The statement on monomorphisms is chased with generalised elements, and the statement on epimorphisms is the
+  same one in the opposite category.
+body: |-
+  *The idea*
+
+  An abelian category has no asymmetry between left and right. So only half of the chase has to be done.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $x:T\to A_3$ satisfy $\varphi_3x=0$. Then $\varphi_4a_3x=b_3\varphi_3x=0$, so $a_3x=0$. By [[cat.abelian.elements]] there are an epimorphism $p$ and $y$ with $xp=a_2y$. Now $b_2\varphi_2y=\varphi_3a_2y=0$. So there are an epimorphism $p'$ and $z$ with $\varphi_2yp'=b_1z$. As $\varphi_1$ is an epimorphism, there are an epimorphism $p''$ and $w$ with $zp''=\varphi_1w$. So $\varphi_2yp'p''=b_1\varphi_1w=\varphi_2a_1w$, and $yp'p''=a_1w$. Hence $xpp'p''=a_2a_1w=0$. As $pp'p''$ is an epimorphism, $x=0$.
+
+  *Step 2.* Part (b) holds. In the opposite category the rows are exact sequences from the fifth to the first place, by [[cat.abelian.exactness]], and the vertical morphisms go from the $B_i$ to the $A_i$. There $\varphi_5$ is an epimorphism and $\varphi_4$ and $\varphi_2$ are monomorphisms. By the first step $\varphi_3$ is a monomorphism in the opposite category, so it is an epimorphism in the given one.
+
+  *Step 3.* Part (c) holds. By the first two steps $\varphi_3$ is a monomorphism and an epimorphism, so it is an isomorphism by [[cat.abelian.exactness]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: cat.abelian.five
+requires:
+- atom: cat.abelian.elements
+  capability: apply
+  reason: Lift generalised elements after a refinement.
+- atom: cat.abelian.exactness
+  capability: apply
+  reason: Pass to the opposite category, which is abelian and has the same exact sequences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The middle is a monomorphism
+- id: s2
+  output: Part (b) holds.
+  title: The middle is an epimorphism
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The middle is an isomorphism
+  after:
+  - s1
+  - s2

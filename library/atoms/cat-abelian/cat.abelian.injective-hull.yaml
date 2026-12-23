@@ -1,0 +1,35 @@
+id: cat.abelian.injective-hull
+kind: statement
+cluster: cat-abelian
+status: draft
+title: Injective hulls
+gist: Among the injective objects that contain X there is a smallest one, and it is unique up to an isomorphism.
+body: |-
+  Let $\mathcal A$ be an abelian category with the following properties. The subobjects of each object form a set, up to equivalence. Every set of subobjects of an object $E$ has a least upper bound, its *sum*. If $(Y_i)$ is a nonempty family of subobjects of $E$ in which any two members are contained in a third one, then
+  $$S\cap\sum_iY_i=\sum_i(S\cap Y_i)$$
+  for every subobject $S$ of $E$.
+
+  A monomorphism $u:X\to Y$ is *essential* if every subobject $S\ne0$ of $Y$ has an intersection with $u(X)$ that is not $0$. An *injective hull* of $X$ is an essential monomorphism $X\to H$ into an injective object $H$.
+
+  (a) If $X$ has a monomorphism into an injective object $E$, then $X$ has an injective hull $X\to H$, and $H$ can be chosen as a direct summand of $E$.
+
+  (b) If $u:X\to H$ and $u':X\to H'$ are injective hulls, there is an isomorphism $\varphi:H\to H'$ with $\varphi u=u'$.
+
+  (c) If $u:X\to H$ is an injective hull and $v:X\to E$ a monomorphism into an injective object, there is a monomorphism $\varphi:H\to E$ with $\varphi u=v$.
+
+  The three properties hold in every *Grothendieck category*, which is an abelian category with all sums, exact filtered colimits and a generator. A theorem of Grothendieck says that each of these categories has enough injectives. Neither fact is proved here. A generator without the other conditions is not enough. For modules the embedding is [[mod.exact.enough-injectives]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.abelian.injectives
+  capability: state
+  reason: Know injective objects.
+- atom: cat.subobjects.subobject
+  capability: apply
+  reason: Compare subobjects.
+relations:
+- relation: illuminates
+  target: mod.exact.enough-injectives
+  reason: For modules the held theorem gives the embedding into an injective object.

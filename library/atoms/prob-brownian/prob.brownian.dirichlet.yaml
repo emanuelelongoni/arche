@@ -6,10 +6,10 @@ title: Brownian motion solves the Dirichlet problem
 gist: The value of a harmonic function at a point is the expected value at the place where a random path from this
   point leaves the region.
 body: |-
-  (Kakutani) Let $U\subset\mathbb R^n$ be open and bounded, let $u$ be continuous on $\overline U$ and harmonic in $U$, and let $x\in U$. Let $\tau$ be the first time at which $x+B_t$ is not in $U$. Then $\tau<\infty$ almost surely, and
+  (Kakutani) Let $n\ge1$, let $U\subset\mathbb R^n$ be open and bounded, let $u$ be continuous on $\overline U$ and harmonic in $U$, and let $x\in U$. Let $\tau$ be the first time at which $x+B_t$ is not in $U$. Then $\tau<\infty$ almost surely, and
   $$u(x)=E\,u(x+B_\tau).$$
 
-  If $U$ is a ball, there is such a $u$ for every continuous function on the border. So for the unit ball the density of the point where the path leaves it is the Poisson kernel $P(x,\theta)$ of [[ana.pde.poisson-ball]].
+  If $U$ is a ball, there is such a $u$ for every continuous function on the border. So for the unit ball the point where the path leaves it has a density with respect to the surface measure, and this is the Poisson kernel $P(x,\theta)$ of [[ana.pde.poisson-ball]]. For $n=1$ the same formula holds.
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true

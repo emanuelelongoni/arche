@@ -8,7 +8,7 @@ gist: A harmonic function that depends only on the distance gives the probabilit
 body: |-
   *The idea*
 
-  Let $g(s)=-\ln s$ for $n=2$ and $g(s)=s^{2-n}$ for $n\ge3$. Then $g(|x|)$ is harmonic for $x\ne0$.
+  Let $g(s)=-\ln s$ for $n=2$ and $g(s)=s^{2-n}$ for $n\ge3$. Then $g(|x|)$ is harmonic for $x\ne0$. For its gradient is a constant multiple of $\frac x{|x|^n}$, and $\sum_i\frac\partial{\partial x_i}\frac{x_i}{|x|^n}=\frac n{|x|^n}-\frac{n|x|^2}{|x|^{n+2}}=0$.
 
   *The argument*
 
@@ -20,7 +20,7 @@ body: |-
 
   *Step 3.* Part (b) holds. First let $y$ be different from the start; by translation let $y=0$ and let the path start at $x\ne0$. For fixed $R$ and $r\to0$ we have $g(r)\to\infty$, and the probability tends to $0$. So almost surely $0$ is not hit before the sphere of radius $R$ is reached. As $R$ is arbitrary and the path is bounded on bounded intervals, $0$ is never hit. If $y$ is the start, consider the path from a time $\varepsilon>0$ on. Almost surely $B_\varepsilon\ne y$. Let $\varepsilon\to0$.
 
-  *Step 4.* Part (c) holds. Let $n\ge3$. For $R\to\infty$ the probability tends to $\bigl(\frac r{|x|}\bigr)^{n-2}$. Let $\tau_k$ be the first time with $|B|=4^k$. The probability that $|B|$ takes the value $2^k$ after $\tau_k$ is $2^{-k(n-2)}$. The sum over $k$ is finite. So almost surely for all large $k$ we have $|B_t|>2^k$ for all $t\ge\tau_k$. $\blacksquare$
+  *Step 4.* Part (c) holds. Let $n\ge3$. For $R\to\infty$ the probability tends to $\bigl(\frac r{|x|}\bigr)^{n-2}$. For $k\ge1$ let $\tau_k$ be the first time with $|B|=4^k$. By [[prob.brownian.markov]] the probability that $|B|$ takes the value $2^k$ after $\tau_k$ is $2^{-k(n-2)}$. The sum over $k$ is finite. So almost surely for all large $k$ we have $|B_t|>2^k$ for all $t\ge\tau_k$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -33,6 +33,9 @@ requires:
 - atom: ana.measure.borel-cantelli
   capability: apply
   reason: Exclude infinitely many returns.
+- atom: prob.brownian.markov
+  capability: apply
+  reason: Start the path afresh.
 parts:
 - id: idea
   title: The idea
@@ -57,3 +60,10 @@ steps:
   title: Space
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Brownian/Recurrence.lean
+  declaration: Arche.Lessons.Brownian.Recurrence.recurrence
+  scope: All of (a) for n = 2, (b) for every n ≥ 2 and every y, the start included, and (c) for n ≥ 3; in (a) there
+    is one event of probability 1 for all nonempty open V at once. The steps are those of the prose, with the exact
+    probabilities for a ring and for hitting a small ball in space; the discs in (a) have centres in a countable
+    dense set and radii 1/(m+1), and the null set of outcomes with paths that are not continuous is removed first.

@@ -12,13 +12,15 @@ body: |-
 
   *The argument*
 
-  As the first coordinate leaves each bounded interval, $\tau<\infty$ almost surely.
+  By [[prob.brownian.reflection]] the first coordinate leaves each bounded interval almost surely. So $\tau<\infty$ almost surely.
 
-  *Step 1.* Let $\sigma$ be the first time with $|B_\sigma|=r$. Then $\frac1rB_\sigma$ is uniformly distributed on the unit sphere. For orthogonal $O$ the process $OB$ is a Brownian motion with the same $\sigma$. So the distribution of $B_\sigma$ is invariant under all rotations, and there is only one such probability measure on the sphere.
+  *Step 1.* Let $\sigma$ be the first time with $|B_\sigma|=r$. Then $\frac1rB_\sigma$ is uniformly distributed on the unit sphere. For orthogonal $O$ the process $OB$ is a Brownian motion with the same $\sigma$. So the distribution of $\frac1rB_\sigma$ is invariant under all orthogonal maps. There is only one such probability measure on the unit sphere $S$. For let $\mu$ and $\nu$ be two, let $f$ be continuous on $S$, $\varepsilon>0$ and $k(\theta,\eta)=\max(0,\varepsilon-|\theta-\eta|)$. As orthogonal maps carry each point of $S$ to each other one, $\int k(\theta,\eta)\,d\nu(\eta)$ does not depend on $\theta$, and $\int k(\theta,\eta)\,d\mu(\theta)$ does not depend on $\eta$. By [[ana.measure.fubini]] both are the same number $c$. It is positive, because finitely many balls of radius $\frac\varepsilon2$ cover $S$ and one of them has a positive measure. So $c\int f\,d\mu$ and $c\int f\,d\nu$ are the integrals of $f(\theta)k(\theta,\eta)$ and $f(\eta)k(\theta,\eta)$ over $S\times S$. They differ by at most $c$ times the supremum of $|f(\theta)-f(\eta)|$ for $|\theta-\eta|\le\varepsilon$. Let $\varepsilon\to0$.
 
-  *Step 2.* Let $S_0=x$ and $\sigma_0=0$. If $S_k=x+B_{\sigma_k}$ is defined, let $r_k$ be half of its distance from the complement of $U$, and let $\sigma_{k+1}$ be the first time after $\sigma_k$ at which the path has the distance $r_k$ from $S_k$. Then $E\,u(S_k)=u(x)$ for all $k$. By [[prob.brownian.markov]] and the first step, given the path up to $\sigma_k$, the point $S_{k+1}$ is uniformly distributed on the sphere with the centre $S_k$ and the radius $r_k$. By the mean value property the mean of $u(S_{k+1})$ under this condition is $u(S_k)$.
+  *Step 2.* Let $S_0=x$ and $\sigma_0=0$. If $S_k=x+B_{\sigma_k}$ is defined, let $r_k$ be half of its distance from the complement of $U$, and let $\sigma_{k+1}$ be the first time after $\sigma_k$ at which the path has the distance $r_k$ from $S_k$. Then $E\,u(S_k)=u(x)$ for all $k$. First, $\sigma_{k+1}$ is a stopping time. Let $\varrho(y)$ be half of the distance of $x+y$ from the complement of $U$. Then $\sigma_{k+1}$ is the first time at which the continuous process $(B_t,B_{\min(\sigma_k,t)})$, whose value at $t$ is known at the time $t$, is in the closed set of the $(a,b)$ with $|a-b|\ge\varrho(b)$. The point $S_k$ and the radius $r_k$ are determined by the path up to $\sigma_k$, and the motion after $\sigma_k$ is independent of it. So under this condition they can be regarded as fixed. By [[prob.brownian.markov]] and the first step, given the path up to $\sigma_k$, the point $S_{k+1}$ is uniformly distributed on the sphere with the centre $S_k$ and the radius $r_k$. By the mean value property the mean of $u(S_{k+1})$ under this condition is $u(S_k)$.
 
-  *Step 3.* We have $S_k\to x+B_\tau$ almost surely. The $\sigma_k$ increase and are at most $\tau$, so they converge to some $\sigma\le\tau$, and $S_k\to x+B_\sigma$. As $|S_{k+1}-S_k|=r_k$, $r_k\to0$. So $x+B_\sigma\notin U$, and $\sigma=\tau$. As $u$ is bounded and continuous on $\overline U$, $E\,u(S_k)\to E\,u(x+B_\tau)$. $\blacksquare$
+  *Step 3.* We have $S_k\to x+B_\tau$ almost surely. The $\sigma_k$ increase and are at most $\tau$, so they converge to some $\sigma\le\tau$, and $S_k\to x+B_\sigma$. As $|S_{k+1}-S_k|=r_k$, $r_k\to0$. So $x+B_\sigma\notin U$, and $\sigma=\tau$. As $u$ is bounded and continuous on $\overline U$, $E\,u(S_k)\to E\,u(x+B_\tau)$ by [[ana.measure.dominated]].
+
+  *Step 4.* The claims on balls hold. For the unit ball there is such a $u$ by [[ana.pde.poisson-ball]], and for the ball with the centre $a$ and the radius $r$ take $u\bigl(\frac{y-a}r\bigr)$. For $n=1$ the kernel is $P(x,\pm1)=\frac{1\pm x}2$, and $u$ is the linear function with the given values at $\pm1$. Let $g$ be continuous on $S$ and $u$ the solution for the unit ball. Then $E\,g(x+B_\tau)=u(x)$ is the integral of $P(x,\theta)g(\theta)$ over $S$ for the surface measure. A finite measure on $S$ is determined by the integrals of the continuous functions, so $P(x,\theta)$ is the density. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -31,6 +33,18 @@ requires:
 - atom: ana.pde.mean-value
   capability: apply
   reason: Replace mean values over spheres by the value in the centre.
+- atom: prob.brownian.reflection
+  capability: apply
+  reason: Know that a Brownian motion leaves each interval.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Compare two invariant measures.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Pass to the limit under the mean.
+- atom: ana.pde.poisson-ball
+  capability: apply
+  reason: Solve the problem in a ball.
 parts:
 - id: idea
   title: The idea
@@ -50,3 +64,17 @@ steps:
   title: The limit
   after:
   - s2
+- id: s4
+  output: The claims on balls hold.
+  title: Balls
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Brownian/Dirichlet.lean
+  declaration: Arche.Lessons.Brownian.Dirichlet.dirichlet
+  scope: 'For n ≥ 1, all of the statement: τ is finite almost surely, u(x + B_τ) is integrable with the mean u(x),
+    every continuous function on the border of any ball has such a u, and for the unit ball the exit point has the
+    density P(x, θ), with its factor 1/(n v_n), with respect to the surface measure σ. The steps are those of the
+    prose, with proofs of what it takes as known: the invariance of Brownian motion under rotations, the uniqueness
+    of the invariant probability measure on the sphere, that each σ_k is a stopping time, and that the mean of u(S_{k+1})
+    given F_{σ_k} is u(S_k); the null set of outcomes with paths that are not continuous is removed first.'

@@ -11,7 +11,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | T72c | HilbertSpaces | `ana.hilbert.integral-operators.proof`, `ana.hilbert.spectrum.proof`, `ana.hilbert.von-neumann.proof` |
 | T75d | Simplicial | `top.simplicial.false-homology.witness` |
 | T83c | Conformal | `ana.conformal.weierstrass.proof`, `ana.conformal.jensen.proof`, `ana.conformal.runge.proof` |
-| W05c | Brownian | `prob.brownian.dirichlet.proof`, `prob.brownian.recurrence.proof` |
 | W08b | Surfaces | `top.surfaces.words.proof`, `top.surfaces.van-kampen.proof`, `top.surfaces.classification.proof`, `top.surfaces.coverings.proof`, `top.surfaces.false-characteristic.witness`, `x.top.surfaces.recognise.solution` |
 | W09b | Morse | `top.morse.heights.proof`, `top.morse.surfaces.proof`, `top.morse.false-collapsible.witness`, `x.top.morse.one-vertex.solution`, `x.top.morse.torus.solution` |
 | W10b | Cohomology | `top.cohomology.duality.proof`, `top.cohomology.alexander.proof`, `top.cohomology.circle.proof`, `x.top.cohomology.even.solution` |

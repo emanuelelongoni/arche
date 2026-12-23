@@ -1,4 +1,9 @@
 import Mathlib
+import Arche.Lessons.Coverings.FigureEightSpace
+import Arche.Lessons.Coverings.Classification
+import Arche.Lessons.Coverings.FibreAction
+import Arche.Lessons.Coverings.Deck
+import Arche.Lessons.Coverings.Sheets
 
 namespace Arche.Lessons.Coverings.FigureEight
 open Set Filter Topology
@@ -291,6 +296,240 @@ theorem count : (∀ i j : S, (i,j) ∈ pairs) ∧ reps.Nodup ∧ reps.all moves
     (symReps.all fun q => (full.filter fun p => allS.any fun r => iso r p q).length == 6) = true ∧
     rotReps.length = 4 ∧ symReps.length = 3 ∧ reps.length = 7 ∧
     (reps.filter normal).length = 4 := by decide +kernel
+
+/-! ### From coverings to pairs -/
+
+section Coverings
+open FundamentalGroup
+open Classification (Fiber induced)
+open FigureEightSpace (X point loop)
+universe u
+variable {E : Type*} [TopologicalSpace E] {D : Type*} [TopologicalSpace D]
+
+/-- A path connected covering of the figure eight with three sheets. -/
+structure ThreeSheeted (p : E → X) : Prop where
+  conn : PathConnectedSpace E
+  cov : IsCoveringMap p
+  three : ∀ x, Nat.card (p ⁻¹' {x}) = 3
+
+/-- An isomorphism of coverings: a homeomorphism over X. -/
+def Isomorphic (p : E → X) (r : D → X) := ∃ Φ : E ≃ₜ D, r ∘ Φ = p
+
+/-- The deck transformations are transitive on every fibre. -/
+def IsNormal (p : E → X) :=
+  ∀ a b : E, p a = p b → ∃ Φ : E ≃ₜ E, p ∘ Φ = p ∧ Φ a = b
+
+-- The cited freeness, with the two edges as basis.
+def ψ : FundamentalGroup X point ≃* F := FigureEightSpace.free.choose
+lemma ψloop (b : Bool) : ψ (fromPath (.mk (loop b))) = FreeGroup.of b :=
+  FigureEightSpace.free.choose_spec b
+
+/-- The names 0,1,2 of the sheets turn the action of the loops into the pair P. -/
+def Named {p : E → X} (hp : IsCoveringMap p) (P : Pair) (n : Fiber p point ≃ Fin 3) : Prop :=
+  ∀ w z, n (hp.monodromyPerm point w z) = actions P (ψ w) (n z)
+
+lemma named_iff {p : E → X} (hp : IsCoveringMap p) (P : Pair) (n : Fiber p point ≃ Fin 3)
+    (h : Named hp P n) (b : Bool) (z) :
+    n (hp.monodromyPerm point (fromPath (.mk (loop b))) z) = act (if b then P.2 else P.1) (n z) := by
+  rw [h,ψloop,gen]
+
+/-- x.top.coverings.figure-eight.solution step 1. An action of the free group is a pair. -/
+lemma exists_pair {p : E → X} (h : ThreeSheeted p) : ∃ P n, Named h.cov P n ∧ Transitive P := by
+  have := h.conn
+  let n : Fiber p point ≃ Fin 3 := Nat.equivFinOfCardPos (by rw [h.three]; decide) |>.trans
+    (finCongr (h.three point))
+  obtain ⟨P,hP⟩ := actions.surjective ((n.permCongrHom.toMonoidHom.comp
+    (h.cov.monodromyPerm point)).comp ψ.symm.toMonoidHom)
+  have named : Named h.cov P n := by
+    intro w z
+    rw [hP]
+    change _ = n (h.cov.monodromyPerm point (ψ.symm (ψ w)) (n.symm (n z)))
+    rw [ψ.symm_apply_apply,n.symm_apply_apply]
+  refine ⟨P,n,named,fun x y => ?_⟩
+  obtain ⟨g,hg⟩ := Classification.transit h.cov (n.symm x) (n.symm y)
+  exact ⟨ψ g,by rw [← n.apply_symm_apply x,← named,hg,n.apply_symm_apply]⟩
+
+lemma named_stab {p : E → X} (hp : IsCoveringMap p) {P : Pair} {n : Fiber p point ≃ Fin 3}
+    (h : Named hp P n) (e : Fiber p point) (g) : g ∈ induced hp e ↔ ψ g ∈ stab P (n e) := by
+  rw [Classification.fixed]
+  change _ ↔ actions P (ψ g) (n e) = n e
+  rw [← h,n.injective.eq_iff]
+
+/-- x.top.coverings.figure-eight.solution step 1. Coverings are isomorphic exactly if
+their pairs differ by a renaming, by the classification up to conjugacy. -/
+theorem sameClass {p : E → X} {r : D → X} (hp : ThreeSheeted p) (hr : ThreeSheeted r)
+    {P Q : Pair} {n : Fiber p point ≃ Fin 3} {m : Fiber r point ≃ Fin 3}
+    (hn : Named hp.cov P n) (hm : Named hr.cov Q m) (tP : Transitive P) (tQ : Transitive Q) :
+    Isomorphic p r ↔ ∃ s, iso s P Q = true := by
+  have := hp.conn
+  have := hr.conn
+  let e := n.symm 0
+  let d := m.symm 0
+  have conj : (∃ Φ : E ≃ₜ D, r ∘ Φ = p) ↔ _ :=
+    (Classification.classification FigureEightSpace.semi point).2 hp.cov hr.cov e d
+  rw [Isomorphic,conj,matching P Q tP tQ (n e)]
+  have moved (g : FundamentalGroup X point) (k) :
+      g⁻¹ * k * g ∈ induced hr.cov d ↔ ψ k ∈ stab Q (actions Q (ψ g) (m d)) := by
+    rw [← Classification.changePoint,named_stab hr.cov hm,hm]
+  constructor
+  · rintro ⟨g,hg⟩
+    refine ⟨actions Q (ψ g) (m d),SetLike.ext fun w => ?_⟩
+    obtain ⟨k,rfl⟩ := ψ.surjective w
+    rw [← named_stab hp.cov hn,hg,moved]
+  · rintro ⟨y,hy⟩
+    obtain ⟨w,rfl⟩ := tQ (m d) y
+    obtain ⟨g,rfl⟩ := ψ.surjective w
+    exact ⟨g,fun k => by rw [moved,← hy,named_stab hp.cov hn]⟩
+
+lemma inducedIndex {Z : Type*} [TopologicalSpace Z] {x : Z} {p : E → Z} [PathConnectedSpace E]
+    (hp : IsCoveringMap p) (e : Fiber p x) : (induced hp e).index = Nat.card (Fiber p x) := by
+  obtain ⟨e,he⟩ := e
+  change p e = x at he
+  subst x
+  rw [(FibreAction.cosets hp e).2]
+  congr 1
+  ext g
+  simp only [MonoidHom.mem_range,mapOfEq_apply,Path.Homotopic.Quotient.cast_rfl_rfl]
+  rfl
+
+/-- x.top.coverings.figure-eight.solution step 1. Every transitive pair comes from a covering. -/
+theorem build (P : Pair) (tP : Transitive P) :
+    ∃ (E : Type) (_ : TopologicalSpace E) (p : E → X) (h : ThreeSheeted p) (n : _),
+      Named h.cov P n := by
+  let K := (stab P 0).comap ψ.toMonoidHom
+  obtain ⟨E,_,pc,p,hp,e,he,_⟩ :=
+    Classification.realize K FigureEightSpace.semi
+  have three (x : X) : Nat.card (p ⁻¹' {x}) = 3 := by
+    obtain ⟨t⟩ := Sheets.sheets hp x point
+    rw [Nat.card_congr t]
+    refine (inducedIndex hp e).symm.trans ?_
+    rw [he,Subgroup.index_comap_of_surjective _ ψ.surjective,index P tP]
+  have h : ThreeSheeted p := ⟨pc,hp,three⟩
+  obtain ⟨Q,n,hn,tQ⟩ := exists_pair h
+  have eq : stab Q (n e) = stab P 0 := by
+    ext w
+    obtain ⟨g,rfl⟩ := ψ.surjective w
+    rw [← named_stab hp hn,he]
+    rfl
+  obtain ⟨s,hs⟩ := (matching Q P tQ tP (n e)).mpr ⟨0,eq⟩
+  refine ⟨E,_,p,h,n.trans (labels s),fun w z => ?_⟩
+  change labels s (n _) = _
+  rw [hn]
+  exact (relabel s Q P).mp hs _ _
+
+/-- x.top.coverings.figure-eight.solution step 2. Deck transformations are the renamings
+that commute with both permutations. -/
+theorem normalTest {p : E → X} (h : ThreeSheeted p) {P : Pair} {n : Fiber p point ≃ Fin 3}
+    (hn : Named h.cov P n) : IsNormal p ↔ normal P = true := by
+  have := h.conn
+  rw [deckTest]
+  constructor
+  · intro all x y
+    obtain ⟨Φ,over_,hΦ⟩ := all (n.symm x).val (n.symm y).val
+      ((n.symm x).property.trans (n.symm y).property.symm)
+    let d : _root_.deck p := ⟨Φ,over_⟩
+    have inv₁ (z : Fiber p point) : Deck.move d⁻¹ (Deck.move d z) = z :=
+      Subtype.ext (inv_smul_smul d z.val)
+    have inv₂ (z : Fiber p point) : Deck.move d (Deck.move d⁻¹ z) = z :=
+      Subtype.ext (smul_inv_smul d z.val)
+    let m : Equiv.Perm (Fiber p point) := ⟨Deck.move d,Deck.move d⁻¹,inv₁,inv₂⟩
+    refine ⟨(n.symm.trans m).trans n,fun w z => ?_,?_⟩
+    · obtain ⟨g,rfl⟩ := ψ.surjective w
+      obtain ⟨z,rfl⟩ := n.surjective z
+      change n (Deck.move d (n.symm _)) = actions P (ψ g) (n (Deck.move d (n.symm (n z))))
+      rw [← hn,n.symm_apply_apply,n.symm_apply_apply,← hn]
+      exact congrArg n (Deck.commute h.cov z (.op g) d).symm
+    · change n (Deck.move d (n.symm x)) = y
+      rw [← n.eq_symm_apply]
+      exact Subtype.ext hΦ
+  · intro all a b hab
+    -- Carry both points along one path to the fibre over the vertex.
+    let e : Fiber p point := n.symm 0
+    let α := PathConnectedSpace.somePath a e.val
+    let γ := α.map h.cov.continuous
+    let β := h.cov.liftPath γ.toContinuousMap b (γ.source.trans hab)
+    have hβ : p ∘ β = γ := h.cov.liftPath_lifts _ _ _
+    let c : Fiber p point := ⟨β 1,(congrFun hβ 1).trans (γ.target.trans e.property)⟩
+    obtain ⟨r,comm,hr⟩ := all (n e) (n c)
+    obtain ⟨d,hd⟩ := Deck.realize h.cov e c fun g => by
+      have fix (z : Fiber p point) : Deck.go h.cov z g = z ↔
+          actions P (ψ g.unop) (n z) = n z := by
+        rw [← hn,n.injective.eq_iff]
+        rfl
+      rw [fix,fix,← hr,← comm,r.injective.eq_iff]
+    refine ⟨d.val,d.property,?_⟩
+    have eq := h.cov.eq_of_comp_eq (d.val.continuous.comp α.continuous) β.continuous
+      (by
+        rw [← Function.comp_assoc,show p ∘ d.val = p from d.property,hβ]
+        rfl) 1 ((congrArg d.val α.target).trans (congrArg Subtype.val hd))
+    have z := congrFun eq 0
+    change d.val (α 0) = β 0 at z
+    rw [α.source] at z
+    exact z.trans (h.cov.liftPath_zero ..)
+
+/-! ### The seven coverings -/
+
+def rep (k : Fin 7) : Pair := reps.get (k.cast count.2.2.2.2.2.2.2.2.1.symm)
+
+lemma repTransitive (k : Fin 7) : Transitive (rep k) :=
+  (connected _).mpr (List.all_eq_true.mp count.2.2.1 _ (List.get_mem ..))
+
+lemma hit (P : Pair) (hP : Transitive P) : ∃ q, hits P = [q] := by
+  have h := List.all_eq_true.mp count.2.2.2.1 P
+    (List.mem_filter.mpr ⟨count.1 P.1 P.2,(connected P).mp hP⟩)
+  exact List.length_eq_one_iff.mp (beq_iff_eq.mp h)
+
+lemma mem_hits (P : Pair) (k : Fin 7) : rep k ∈ hits P ↔ ∃ s, iso s P (rep k) = true := by
+  simp only [hits,List.mem_filter,List.any_eq_true]
+  exact ⟨fun ⟨_,s,_,h⟩ => ⟨s,h⟩,fun ⟨s,h⟩ => ⟨List.get_mem ..,s,allNames s,h⟩⟩
+
+lemma everyPair (P : Pair) (hP : Transitive P) : ∃ k, ∃ s, iso s P (rep k) = true := by
+  obtain ⟨q,hq⟩ := hit P hP
+  have m : q ∈ hits P := by simp [hq]
+  obtain ⟨i,hi⟩ := List.mem_iff_get.mp (List.mem_filter.mp m).1
+  let k : Fin 7 := i.cast count.2.2.2.2.2.2.2.2.1
+  have e : rep k = q := hi
+  exact ⟨k,(mem_hits P k).mp (e ▸ m)⟩
+
+lemma separate (i j : Fin 7) (h : ∃ s, iso s (rep i) (rep j) = true) : i = j := by
+  obtain ⟨q,hq⟩ := hit (rep i) (repTransitive i)
+  have self : ∃ s, iso s (rep i) (rep i) = true :=
+    ⟨0,(onLetters ..).mpr fun b x => by
+      have id_ : ∀ x, labels 0 x = x := by
+        intro x
+        change act 0 x = x
+        revert x
+        decide
+      rw [id_,id_]⟩
+  have a := (mem_hits _ i).mpr self
+  have b := (mem_hits _ j).mpr h
+  rw [hq,List.mem_singleton] at a b
+  exact Fin.cast_injective _ (count.2.1.injective_get (a.trans b.symm))
+
+lemma fourNormal : Nat.card {k : Fin 7 // normal (rep k) = true} = 4 := by
+  rw [Nat.card_eq_fintype_card]
+  decide +kernel
+
+/-- x.top.coverings.figure-eight.solution. The figure eight has exactly seven path connected
+coverings with three sheets up to isomorphism, and exactly four of them are normal. The seven
+total spaces lie in `Type`, and the covering to be recognised may lie in any universe. -/
+theorem answer : ∃ (E : Fin 7 → Type) (_ : ∀ k, TopologicalSpace (E k)) (p : ∀ k, E k → X),
+    (∀ k, ThreeSheeted (p k)) ∧
+    (∀ i j, Isomorphic (p i) (p j) → i = j) ∧
+    (∀ (D : Type u) [TopologicalSpace D] (r : D → X), ThreeSheeted r →
+      ∃ k, Isomorphic r (p k)) ∧
+    Nat.card {k // IsNormal (p k)} = 4 := by
+  choose E top p h n hn using fun k => build (rep k) (repTransitive k)
+  refine ⟨E,top,p,h,fun i j hij => ?_,fun D _ r hr => ?_,?_⟩
+  · exact separate i j ((sameClass (h i) (h j) (hn i) (hn j)
+      (repTransitive i) (repTransitive j)).mp hij)
+  · obtain ⟨P,m,hm,tP⟩ := exists_pair hr
+    obtain ⟨k,hk⟩ := everyPair P tP
+    exact ⟨k,(sameClass hr (h k) hm (hn k) tP (repTransitive k)).mpr hk⟩
+  · rw [← fourNormal]
+    exact Nat.card_congr (Equiv.subtypeEquivRight fun k => normalTest (h k) (hn k))
+
+end Coverings
 
 end
 end Arche.Lessons.Coverings.FigureEight

@@ -32,3 +32,14 @@ parts:
   title: An amalgam
 - id: the-finite-subgroups
   title: The finite subgroups
+lean:
+  path: lean/Arche/Lessons/Trees/Sl2z.lean
+  declaration: Arche.Lessons.Trees.Sl2z.integerMatrices
+  scope: 'The whole example, without hypotheses. P is the pushout of the subgroups ⟨S⟩ and ⟨U⟩ of SL₂(ℤ) along {I,-I}.
+    As in the prose, the common subgroup is normal, the quotient has the universal property of the free product
+    of cyclic groups of orders 2 and 3 (tested on groups in Type), the free product theorem for SL₂(ℤ)/{±I} bounds
+    the kernel of P → SL₂(ℤ), and -I in the image gives surjectivity. The cited theorem on PSL₂(ℤ) is proved in
+    the file by ping-pong on the signs of the first column, with Mathlib''s generators S and T. Finite subgroups
+    come from the fixed vertex on the tree of the amalgam (byTree, tree, fixed), carried over by the isomorphism:
+    each lies in a conjugate of ⟨S⟩ or ⟨U⟩, is cyclic, and has order 1, 2, 3, 4 or 6, and these are the orders of
+    ⟨I⟩, ⟨-I⟩, ⟨U²⟩, ⟨S⟩ and ⟨U⟩.'

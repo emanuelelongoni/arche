@@ -31,7 +31,9 @@ body: |-
 
   *Step 5.* Part (c) holds. Both $S^2$ and $h\mapsto g^{-1}hg$ are homomorphisms of algebras. They agree at $g$, and
   $$S^2(x)=S(-g^{-1}x)=-S(x)S(g^{-1})=g^{-1}xg=q\,x.$$
-  So $S^{2m}(g)=g$ and $S^{2m}(x)=q^mx$. This is the identity if and only if $n$ divides $m$. An odd power is not the identity: $S^{2m+1}(x)=q^mS(x)=-q^mg^{-1}x$, and by the first step this is not $x$. So the order of $S$ is $2n$. $\blacksquare$
+  So $S^{2m}(g)=g$ and $S^{2m}(x)=q^mx$. This is the identity if and only if $n$ divides $m$. An odd power is not the identity: $S^{2m+1}(x)=q^mS(x)=-q^mg^{-1}x$, and by the first step this is not $x$. So the order of $S$ is $2n$.
+
+  *Step 6.* $T$ is neither commutative nor cocommutative. We have $xg=q\,gx\ne gx$, because $q\ne1$ and $gx\ne0$ by the first step. The elements $1,g,x$ are independent, so $\Delta(x)=x\otimes1+g\otimes x$ is different from $1\otimes x+x\otimes g$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -70,3 +72,16 @@ steps:
   after:
   - s1
   - s4
+- id: s6
+  output: $T$ is neither commutative nor cocommutative.
+  title: Neither commutative nor cocommutative
+  after:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/HopfAlgebras/Taft.lean
+  declaration: Arche.Lessons.HopfAlgebras.Taft.taft
+  scope: All parts, for every field k with an element q of order n ≥ 2, and T is neither commutative nor cocommutative.
+    T is the quotient of the free algebra by the three relations. Steps 1 and 2 (the module with the basis e_ij,
+    the numbers c_{m,j} and their product formula) are in TaftAlgebra.lean; the Hopf algebra is constructed on T
+    and its values on g and x are stated. The two last properties are proved with the coordinates of the basis.

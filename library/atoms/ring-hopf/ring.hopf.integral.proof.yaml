@@ -24,7 +24,9 @@ body: |-
 
   *Step 4.* The antipode is bijective. Let $\lambda\ne0$ be a left integral in $H^*$. By [[ring.hopf.hopf-modules]] the map $h\mapsto\lambda\cdot h$ from $H$ to $H^*$ is bijective. If $S(h)=0$, then $\lambda\cdot h=0$, so $h=0$. So $S$ is injective, and the dimension is finite.
 
-  *Step 5.* The theorem holds. Part (b) is the fourth step. For (c) use the same $\lambda$: each linear map $H\to k$ is $x\mapsto\lambda(xS(h'))$ for exactly one $h'$, and $h=S(h')$ runs through $H$. For (a) apply the third step to the Hopf algebra $H^*$, whose dual is $H$ by part (b) of [[ring.hopf.function-algebras]]. So the left integrals in $H$ form a space of dimension $1$. If $t$ is a left integral, then $S(t)S(h)=S(ht)=\varepsilon(h)S(t)=\varepsilon(S(h))S(t)$. As $S$ is bijective, $S(t)$ is a right integral, and in the same way $S$ takes right integrals to left integrals. So $S$ is an injective map in both directions between two spaces of finite dimension. $\blacksquare$
+  *Step 5.* The theorem holds. Part (b) is the fourth step. For (c) use the same $\lambda$: each linear map $H\to k$ is $x\mapsto\lambda(xS(h'))$ for exactly one $h'$, and $h=S(h')$ runs through $H$. For (a) apply the third step to the Hopf algebra $H^*$, whose dual is $H$ by part (b) of [[ring.hopf.function-algebras]]. So the left integrals in $H$ form a space of dimension $1$. If $t$ is a left integral, then $S(t)S(h)=S(ht)=\varepsilon(h)S(t)=\varepsilon(S(h))S(t)$. As $S$ is bijective, $S(t)$ is a right integral, and in the same way $S$ takes right integrals to left integrals. So $S$ is an injective map in both directions between two spaces of finite dimension.
+
+  *Step 6.* The integrals for a finite group $G$ are the stated ones. Let $s=\sum_{g\in G}g$ in $k[G]$. Then $hs=s=sh$ for $h\in G$, and $\varepsilon(h)=1$. For a function $f$ on $G$ we have $fe_1=f(1)e_1=e_1f$, and $f(1)$ is the counit of $f$. So $s$ and $e_1$ are left and right integrals, and they are not $0$. By part (a) all the others are multiples. The value of $s$ at $f\in k[G]^*$ is $f(s)=\sum_gf(g)$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -71,3 +73,16 @@ steps:
   after:
   - s3
   - s4
+- id: s6
+  output: The integrals for a finite group $G$ are the stated ones.
+  title: The examples from a finite group
+  after:
+  - s5
+lean:
+  path: lean/Arche/Lessons/HopfAlgebras/Integral.lean
+  declaration: Arche.Lessons.HopfAlgebras.Integral.larson_sweedler
+  scope: 'For a Hopf algebra of finite dimension over a field: the left integrals and the right integrals have dimension
+    1, the antipode is bijective, and there is λ such that each linear map H → k is x ↦ λ(xh) for exactly one h.
+    The proof is that of the prose: the comodule H* and its uniqueness, the Hopf module H* with (f·h)(x) = f(xS(h)),
+    its coinvariants as the left integrals of H*, the count of dimensions, and the passage to H through H**. The
+    integrals of k[G] and of k[G]* for a finite group G, are included.'

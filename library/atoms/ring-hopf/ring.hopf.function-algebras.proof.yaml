@@ -19,7 +19,9 @@ body: |-
 
   *Step 2.* Part (b) holds. For a finite dimension the map $H\to H^{**}$ is an isomorphism of vector spaces. Write $\hat h$ for the image of $h$. Then $(\hat a\hat b)(f)=\sum f_1(a)f_2(b)=f(ab)$, so $\hat a\hat b=\widehat{ab}$. The value of $\Delta(\hat h)$ at $f\otimes g$ is $\hat h(fg)=\sum f(h_1)g(h_2)$, so $\Delta(\hat h)=\sum\hat h_1\otimes\hat h_2$. The unit of $H^{**}$ is $f\mapsto f(1)$, which is $\hat1$, and its counit takes $\hat h$ to $\hat h(\varepsilon)=\varepsilon(h)$. By part (c) of [[ring.hopf.bialgebra]] the map also respects the antipodes.
 
-  *Step 3.* Part (c) holds. A linear map $k[G]\to k$ is given by its values on $G$. As $\Delta(g)=g\otimes g$, $(ff')(g)=f(g)f'(g)$. At $u\otimes v$ with $u,v\in G$ the value of $\Delta(e_g)$ is $e_g(uv)$. This is $1$ if $uv=g$, and $0$ otherwise. The counit is the value at $1\in G$. And $e_g(S(u))=e_g(u^{-1})$ is $1$ exactly for $u=g^{-1}$. $\blacksquare$
+  *Step 3.* Part (c) holds. A linear map $k[G]\to k$ is given by its values on $G$. As $\Delta(g)=g\otimes g$, $(ff')(g)=f(g)f'(g)$. At $u\otimes v$ with $u,v\in G$ the value of $\Delta(e_g)$ is $e_g(uv)$. This is $1$ if $uv=g$, and $0$ otherwise. The counit is the value at $1\in G$. And $e_g(S(u))=e_g(u^{-1})$ is $1$ exactly for $u=g^{-1}$.
+
+  *Step 4.* If the dimension of $H$ is infinite, the map $H^*\otimes H^*\to(H\otimes H)^*$ is not surjective. An element $\sum_{i=1}^mf_i\otimes g_i$ gives the bilinear form $\beta(a,b)=\sum_if_i(a)g_i(b)$. For every $a$ the linear map $\beta(a,\cdot)$ lies in the span of $g_1,\dots,g_m$. Let $(b_i)$ be a basis of $H$, and let $\beta$ be the bilinear form with $\beta(b_i,b_j)=1$ for $i=j$ and $0$ otherwise. The maps $\beta(b_i,\cdot)$ are independent, and there are infinitely many of them. So this form does not come from $H^*\otimes H^*$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -48,3 +50,19 @@ steps:
   title: Functions on a group
   after:
   - s1
+- id: s4
+  output: If the dimension of $H$ is infinite, the map $H^*\otimes H^*\to(H\otimes H)^*$ is not surjective.
+  title: The case of infinite dimension ;
+lean:
+  path: lean/Arche/Lessons/HopfAlgebras/Dual.lean
+  declaration: Arche.Lessons.HopfAlgebras.Dual.function_algebras
+  scope: 'For a Hopf algebra H of finite dimension over a field: the map H*⊗H* → (H⊗H)* is bijective, H* is a Hopf
+    algebra (Mathlib''s class) with the product, unit, comultiplication, counit and antipode of the statement, and
+    the comultiplication is the only element with these values. Part (b) is the isomorphism of bialgebras H → H**
+    given by h ↦ (f ↦ f(h)), with the antipodes. Part (c) is the isomorphism of k[G]* with the functions on a finite
+    group G and the three formulas for e_g. As in the prose every rule is tested on values at a⊗b or a⊗b⊗c; that
+    the convolution is an algebra is taken from Mathlib, as the prose cites it. In (b) the antipodes are compared
+    directly by values instead of by the cited theorem. The last remark of the statement is formalised as far as
+    it is exact: in infinite dimension H*⊗H* → (H⊗H)* is not surjective, for every vector space, by the argument
+    with finite rank of the prose. The words "in general one cannot define the comultiplication in this way" are
+    not formalised.'

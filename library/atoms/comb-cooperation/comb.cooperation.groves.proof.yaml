@@ -1,0 +1,64 @@
+id: comb.cooperation.groves.proof
+kind: proof
+cluster: comb-cooperation
+status: draft
+title: The aims of one and of all coincide
+gist: With these payments the utility of a person is the total worth of the outcome, up to a number that the person
+  cannot change.
+body: |-
+  *The idea*
+
+  The rule maximises the sum of the reports. If person $i$ also wants to maximise the own worth plus the reports of the others, then $i$ and the rule have the same aim. The payment is made so that this is the case.
+
+  *The argument*
+
+  *Step 1.* For the reports $b$ the utility of person $i$ is $v_i(g(b))+\sum_{j\ne i}b_j(g(b))-h_i(b)$. This is the definition of the utility with the payment inserted.
+
+  *Step 2.* Part (a) holds. Fix the reports of the others. Let $x$ be the outcome if $i$ reports $v_i$, and $x'$ the outcome for another report $b_i$. The number $h_i$ is the same in both cases. The rule chooses $x$ as a point where $v_i+\sum_{j\ne i}b_j$ is largest. So
+  $$v_i(x)+\sum_{j\ne i}b_j(x)\ge v_i(x')+\sum_{j\ne i}b_j(x'),$$
+  and by the first step the utility for the report $v_i$ is at least the other one.
+
+  *Step 3.* Part (b) holds. The payment is the largest value of $\sum_{j\ne i}b_j$ minus one of its values, so it is at least $0$. Let $i$ report $v_i\ge0$, and let $z$ be a point where $\sum_{j\ne i}b_j$ is largest. By the first step and the choice of $g(b)$ the utility of $i$ is
+  $$\max_{x\in X}\Bigl(v_i(x)+\sum_{j\ne i}b_j(x)\Bigr)-\sum_{j\ne i}b_j(z)\ge v_i(z)\ge0.\qquad\blacksquare$$
+
+  *Remarks*
+
+  Clarke's payment is the amount by which the others would be better off, by their own reports, if $i$ had no influence. The payments of all persons together do not go to the persons. In general they cannot be returned without destroying part (a).
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.cooperation.groves
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For the reports $b$ the utility of person $i$ is $v_i(g(b))+\sum_{j\ne i}b_j(g(b))-h_i(b)$.
+  title: The utility of one person
+- id: s2
+  output: Part (a) holds.
+  title: Honesty is best
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Clarke's payments
+  after:
+  - s1
+hypotheses:
+- hypothesis: The outcome maximises the sum of the reports
+  used_in:
+  - s2
+  - s3
+- hypothesis: $h_i(b)$ does not depend on $b_i$
+  used_in:
+  - s2
+- hypothesis: $v_i\ge0$ on $X$
+  used_in:
+  - s3
+  note: It is needed only for the last claim of part (b).

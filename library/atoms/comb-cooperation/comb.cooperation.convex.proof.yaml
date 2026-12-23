@@ -1,0 +1,49 @@
+id: comb.cooperation.convex.proof
+kind: proof
+cluster: comb-cooperation
+status: draft
+title: Arriving later is worth more
+gist: Let a group arrive alone in the same order; each member then adds at most as much as in the full order.
+body: |-
+  *The idea*
+
+  A player who joins a group adds at least as much as the player would add to a part of this group. So in the full order each member of $S$ is paid at least what the member would be paid if only $S$ arrived.
+
+  *The argument*
+
+  *Step 1.* For each order the vector $x$ is in the core. The sum of all $x_i$ telescopes to $v(N)-v(\varnothing)=v(N)$. Let $S\subseteq N$ have the elements $i_1,\ldots,i_r$ in the given order, and let $S_j=\{i_1,\ldots,i_j\}$. The players $i_1,\ldots,i_{j-1}$ arrive before $i_j$, so
+  $$S_j\cup P_{i_j}=P_{i_j}\cup\{i_j\},\qquad S_j\cap P_{i_j}=S_{j-1}.$$
+  Convexity for $S_j$ and $P_{i_j}$ says $v(P_{i_j}\cup\{i_j\})-v(P_{i_j})\ge v(S_j)-v(S_{j-1})$. The left side is $x_{i_j}$. Add over $j$. This gives $x(S)\ge v(S)-v(\varnothing)=v(S)$.
+
+  *Step 2.* The Shapley value is in the core. It is the mean of the vectors $x$ over all orders [[comb.choices.shapley]]. The conditions $x(N)=v(N)$ and $x(S)\ge v(S)$ are linear in $x$, so they hold for a mean of vectors that satisfy them. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.cooperation.convex
+requires:
+- atom: comb.choices.shapley
+  capability: apply
+  reason: Write the Shapley value as the mean over all orders.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each order the vector $x$ is in the core.
+  title: Payments in the order of arrival
+- id: s2
+  output: The Shapley value is in the core.
+  title: The mean over all orders
+  after:
+  - s1
+hypotheses:
+- hypothesis: $v(S\cup T)+v(S\cap T)\ge v(S)+v(T)$ for all $S,T$
+  used_in:
+  - s1
+- hypothesis: $N$ is finite and not empty
+  used_in:
+  - s1
+  - s2

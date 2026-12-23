@@ -1,0 +1,44 @@
+id: comb.cooperation.core.proof
+kind: proof
+cluster: comb-cooperation
+status: draft
+title: Weights as an obstacle
+gist: If the inequalities of the core have no solution, the combination that shows it is a balanced family.
+body: |-
+  *The idea*
+
+  Think of $w_S$ as the part of the time that group $S$ works together. In a balanced family every player is busy all the time. If the groups together gained more than $v(N)$ in this way, no division of $v(N)$ could satisfy them all. Duality says that this is the only obstacle.
+
+  *The argument*
+
+  *Step 1.* If $x$ is in the core and $w$ is balanced, then $\sum_Sw_Sv(S)\le v(N)$. We exchange two sums:
+  $$\sum_Sw_Sv(S)\le\sum_Sw_Sx(S)=\sum_ix_i\sum_{S\ni i}w_S=x(N)=v(N).$$
+
+  *Step 2.* If the core is empty, there is a balanced family $w$ with $\sum_Sw_Sv(S)>v(N)$. The core is the set of solutions of the inequalities $-x(S)\le-v(S)$ for all nonempty $S$, and $x(N)\le v(N)$. For the first ones contain $x(N)\ge v(N)$. As there is no solution, [[geo.convex.infeasible]] gives numbers $y_S\ge0$ for the nonempty $S$ and $y_0\ge0$ such that
+  $$y_0-\sum_{S\ni i}y_S=0\ \text{ for each }i,\qquad y_0v(N)-\sum_Sy_Sv(S)<0.$$
+  If $y_0$ were $0$, all $y_S$ would be $0$, because every nonempty $S$ contains a player. Then the second line would say $0<0$. So $y_0>0$. The numbers $w_S=\frac{y_S}{y_0}$ form a balanced family, and $\sum_Sw_Sv(S)>v(N)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.cooperation.core
+requires:
+- atom: geo.convex.infeasible
+  capability: apply
+  reason: Get multipliers from a system of inequalities without a solution.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x$ is in the core and $w$ is balanced, then $\sum_Sw_Sv(S)\le v(N)$.
+  title: The condition is necessary
+- id: s2
+  output: If the core is empty, there is a balanced family $w$ with $\sum_Sw_Sv(S)>v(N)$.
+  title: The condition is sufficient
+hypotheses:
+- hypothesis: $N$ is finite and not empty
+  used_in:
+  - s2

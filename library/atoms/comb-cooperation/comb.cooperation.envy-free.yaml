@@ -1,0 +1,19 @@
+id: comb.cooperation.envy-free
+kind: statement
+cluster: comb-cooperation
+status: draft
+title: Three persons without envy
+gist: A cake can be divided among three persons so that nobody would rather have the share of another one.
+body: |-
+  Let $\mu_1,\mu_2,\mu_3$ be measures on the Borel sets of $[0,1]$ with $\mu_i([0,1])=1$ and $\mu_i(\{t\})=0$ for each point $t$. Then $[0,1]$ can be divided into disjoint Borel sets $A_1,A_2,A_3$ with the union $[0,1]$ such that
+  $$\mu_i(A_i)\ge\mu_i(A_j)\qquad\text{for all }i,j\in\{1,2,3\}.$$
+
+  In particular $\mu_i(A_i)\ge\frac13$ for each $i$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.cooperation.proportional
+  capability: state
+  reason: Compare with the weaker demand that everybody gets a third.

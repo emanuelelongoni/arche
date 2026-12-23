@@ -1,0 +1,50 @@
+id: comb.cooperation.jury.proof
+kind: proof
+cluster: comb-cooperation
+status: draft
+title: Two more jurors
+gist: Two additional jurors matter only if the others are divided by one vote, and then they help more often than
+  they harm.
+body: |-
+  *The idea*
+
+  Let $2m+1$ jurors vote, and then two more. The two change the majority only if they agree with each other and if the first group was divided by one vote. The case in which they rescue a wrong majority is more probable than the opposite one.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $S$ be the number of correct decisions among the first $2m+1$ jurors. The majority of all $2m+3$ jurors is correct, but not that of the first $2m+1$, exactly if $S=m$ and both new jurors are correct. For then $m+2$ of $2m+3$ are correct, and with $S<m$ or with fewer than two new correct decisions there are at most $m+1$. In the same way the first majority is correct and the new one is not exactly if $S=m+1$ and both new jurors are wrong. So
+  $$P_{m+1}-P_m=\binom{2m+1}mp^mq^{m+1}\cdot p^2-\binom{2m+1}{m+1}p^{m+1}q^m\cdot q^2.$$
+  The two binomial coefficients are equal. Take out $(pq)^{m+1}$. This leaves the factor $p-q$, which is positive because $p>\frac12$. For $p<1$ also $pq>0$. For $m=0$ there is one juror, and $P_0=p$.
+
+  *Step 2.* Part (b) holds. Let $n=2m+1$, and let $S$ be the number of correct decisions among $n$ jurors. It is a sum of $n$ independent variables with the values $1$ and $0$, so $E(S)=np$ and $\operatorname{Var}(S)=npq\le\frac n4$. If the majority is wrong, then $S\le\frac n2$, so $|S-np|\ge n\bigl(p-\frac12\bigr)$. By [[prob.finite.markov-chebyshev]]
+  $$1-P_m\le\frac{n/4}{n^2(p-\frac12)^2}=\frac1{4n(p-\frac12)^2}\to0.\qquad\blacksquare$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.cooperation.jury
+requires:
+- atom: prob.finite.markov-chebyshev
+  capability: apply
+  reason: Bound the probability that the number of correct decisions is far from its mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Two more jurors
+- id: s2
+  output: Part (b) holds.
+  title: Many jurors
+hypotheses:
+- hypothesis: $p>\frac12$
+  used_in:
+  - s1
+  - s2
+- hypothesis: The decisions are independent
+  used_in:
+  - s1
+  - s2

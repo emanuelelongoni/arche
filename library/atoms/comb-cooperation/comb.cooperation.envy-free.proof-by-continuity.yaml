@@ -1,0 +1,51 @@
+id: comb.cooperation.envy-free.proof-by-continuity
+kind: proof
+cluster: comb-cooperation
+status: draft
+title: Look at all divisions at once
+gist: The theorem on persons who prefer pieces gives a division into three intervals, because the worth of an interval
+  is continuous.
+body: |-
+  *The idea*
+
+  Consider all divisions of $[0,1]$ into three intervals. In each one a person likes the pieces best that are worth most. A theorem that rests on Sperner's lemma says that for some division the three persons like different pieces best.
+
+  *The argument*
+
+  For $x=(x_0,x_1,x_2)$ with $x_i\ge0$ and $x_0+x_1+x_2=1$ cut $[0,1]$ from left to right into closed intervals $J_0,J_1,J_2$ of the lengths $x_0,x_1,x_2$. Say that person $j$ likes piece $i$ best if $\mu_j(J_i)$ is the largest of the three numbers $\mu_j(J_0),\mu_j(J_1),\mu_j(J_2)$.
+
+  *Step 1.* Each person likes at least one piece best, nobody likes a piece of length $0$ best, and if person $j$ likes piece $i$ best for divisions that converge to $x$, then also for $x$. The first claim is clear. The intervals cover $[0,1]$, so at least one of them is worth $\frac13$ or more. An interval of length $0$ is a point and is worth $0$. For the last claim let $F_j(t)=\mu_j([0,t])$. This function is continuous, because single points have the measure $0$. The numbers $\mu_j(J_i)$ are the differences $F_j(x_0)-F_j(0)$, $F_j(x_0+x_1)-F_j(x_0)$ and $F_j(1)-F_j(x_0+x_1)$. So they depend continuously on $x$, and an inequality between them that holds for all members of a sequence holds for the limit.
+
+  *Step 2.* The theorem holds, and the sets $A_i$ can be chosen as intervals. By [[top.simplicial.fair-division]] there are a division $x$ and a bijection between persons and pieces such that each person likes their piece best. Give each of the at most two cutting points to one of its neighbours only. This changes no measure, and the shares become disjoint. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.cooperation.envy-free
+requires:
+- atom: top.simplicial.fair-division
+  capability: apply
+  reason: Find a division where the persons like different pieces best.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each person likes at least one piece best, nobody likes a piece of length $0$ best, and if person $j$
+    likes piece $i$ best for divisions that converge to $x$, then also for $x$.
+  title: The preferences satisfy the two conditions
+- id: s2
+  output: The theorem holds, and the sets $A_i$ can be chosen as intervals.
+  title: The division
+  after:
+  - s1
+hypotheses:
+- hypothesis: $\mu_i(\{t\})=0$ for each point $t$
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\mu_i([0,1])=1$
+  used_in:
+  - s1

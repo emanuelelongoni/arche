@@ -1,0 +1,24 @@
+id: comb.cooperation.false-core.witness
+kind: witness
+cluster: comb-cooperation
+status: draft
+title: Three players and a majority
+gist: Any two of three players can take everything, so whatever division is proposed, two of them do better alone.
+body: |-
+  Let $N=\{1,2,3\}$, $v(S)=1$ if $S$ has at least two elements, and $v(S)=0$ otherwise. Of two disjoint sets at most one has two or more elements, and then the union has as many or more. So $v(S\cup T)\ge v(S)+v(T)$ for disjoint $S$ and $T$.
+
+  Suppose that $x$ is in the core. Then $x_1+x_2\ge1$, $x_1+x_3\ge1$ and $x_2+x_3\ge1$. The sum of the three inequalities is $2(x_1+x_2+x_3)\ge3$. But $x_1+x_2+x_3=v(N)=1$, a contradiction.
+
+  The balanced family behind this has $w_S=\frac12$ for the three sets with two elements and $w_S=0$ for the others. It gives $\frac32>1$. The game is not convex: for $S=\{1,2\}$ and $T=\{2,3\}$ we have $v(S\cup T)+v(S\cap T)=1$ and $v(S)+v(T)=2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: comb.cooperation.false-core
+requires:
+- atom: comb.cooperation.core
+  capability: apply
+  reason: Test the inequalities of the core, and find the balanced family behind the obstacle.
+- atom: comb.cooperation.convex
+  capability: recognise
+  reason: Compare with the stronger condition that is sufficient.

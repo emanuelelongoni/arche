@@ -1,0 +1,39 @@
+id: x.comb.cooperation.followers.solution
+kind: solution
+cluster: comb-cooperation
+status: draft
+title: Three votes from one head
+gist: The leader and the two followers are a majority, so the jury is exactly as good as the leader.
+body: |-
+  *The answer*
+
+  (a) The probability is $\frac{2133}{3125}=0.68256$ for five independent jurors and $\frac{81}{125}=0.648$ for three. (b) It is $\frac35$. (c) The decisions of all five are not independent.
+
+  *The argument*
+
+  *Step 1.* For independent jurors with $p=\frac35$ the majority is right with the probability $\frac{81}{125}$ if there are three, and $\frac{2133}{3125}$ if there are five. We use part (a) of [[comb.cooperation.jury]] with $pq=\frac6{25}$ and $p-q=\frac15$. From $P_0=\frac35$ we get
+  $$P_1=\frac35+\binom10\cdot\frac6{25}\cdot\frac15=\frac{81}{125},\qquad P_2=\frac{81}{125}+\binom31\Bigl(\frac6{25}\Bigr)^2\frac15=\frac{2025+108}{3125}=\frac{2133}{3125}.$$
+
+  *Step 2.* With the two followers the majority is right with the probability $\frac35$. The jurors $1$, $2$ and $3$ always agree, and they are three of five. So the majority is right exactly if juror $1$ is right. The theorem on juries does not apply, because the decisions of the jurors $1$ and $2$ are not independent: both are right with the probability $\frac35$, not $\frac9{25}$. More jurors help only if they bring opinions of their own. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.comb.cooperation.followers
+requires:
+- atom: comb.cooperation.jury
+  capability: apply
+  reason: Compute the probabilities for three and five jurors step by step.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For independent jurors with $p=\frac35$ the majority is right with the probability $\frac{81}{125}$ if
+    there are three, and $\frac{2133}{3125}$ if there are five.
+  title: Independent jurors
+- id: s2
+  output: With the two followers the majority is right with the probability $\frac35$.
+  title: Two followers

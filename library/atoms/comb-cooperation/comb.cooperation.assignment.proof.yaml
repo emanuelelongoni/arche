@@ -1,0 +1,76 @@
+id: comb.cooperation.assignment.proof
+kind: proof
+cluster: comb-cooperation
+status: draft
+title: Fractional partners do not gain more
+gist: Duality produces the prices for assignments in fractions, and Birkhoff's theorem shows that fractions gain
+  nothing.
+body: |-
+  *The idea*
+
+  The core is described by one inequality for each player and one for each pair. The dual problem is to choose an assignment in which a player may divide the time between several partners. Such a fractional assignment is a mixture of ordinary ones.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds, and if $x_k\ge0$ for all $k$ and $x_i+x_j\ge a_{ij}$ for all pairs, then $a(M)\le x(S)$ for each assignment $M$ in a set $S\subseteq N$. For the second claim add the inequalities for the pairs in $M$. The members of these pairs are different elements of $S$, and the other $x_k$ are at least $0$. So under the three conditions $v(S)\le x(S)$ for all $S$, and $x$ is in the core. Conversely let $x$ be in the core. A single player has no partner, so $x_k\ge v(\{k\})=0$. And $x_i+x_j\ge v(\{i,j\})=a_{ij}$, since $a_{ij}\ge0$.
+
+  *Step 2.* If $y_{ij}\ge0$ for $i\in A$, $j\in B$, $r_i=\sum_jy_{ij}\le1$ and $s_j=\sum_iy_{ij}\le1$, then $\sum a_{ij}y_{ij}\le v(N)$. Consider the square matrix of size $|A|+|B|$
+  $$\begin{pmatrix}Y&R\\ C&Y^{\mathsf T}\end{pmatrix},$$
+  where $Y=(y_{ij})$, $R$ is the diagonal matrix with the entries $1-r_i$ and $C$ the diagonal matrix with the entries $1-s_j$. Its entries are at least $0$, and all rows and columns have the sum $1$. By [[geo.convex.birkhoff]] it is a convex combination $\sum_kt_kQ_k$ of permutation matrices. The entries $1$ of $Q_k$ in the block of $Y$ belong to pairs of which no two have a common member, so they form an assignment $M_k$. Hence $\sum a_{ij}y_{ij}=\sum_kt_ka(M_k)\le v(N)$.
+
+  *Step 3.* Part (b) holds. We use [[geo.convex.duality]] for the problem to maximise $\sum a_{ij}y_{ij}$ under the conditions of the second step. The choice $y=0$ is allowed, and by the second step the sum is bounded by $v(N)$. The dual problem is to minimise $\sum_{k\in N}x_k$ for $x_k\ge0$ with $x_i+x_j\ge a_{ij}$ for all pairs. So there is such an $x$ with $x(N)\le v(N)$. By the first step $x(N)\ge v(N)$, and $x$ is in the core.
+
+  *Step 4.* Part (c) holds. By part (a) and since the pairs of $M$ have different members,
+  $$v(N)=a(M)\le\sum_{(i,j)\in M}(x_i+x_j)\le x(N)=v(N).$$
+  So both inequalities are equalities. In the first one each term is an equality. In the second one the sum of the $x_k\ge0$ over the players without a partner is $0$, so each of them is $0$. $\blacksquare$
+
+  *Remarks*
+
+  For a seller $i$ who owns one house and a buyer $j$, the number $x_i$ determines a price. Part (c) says that partners divide exactly the gain of their trade, and that nobody pays anything to third persons.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.cooperation.assignment
+requires:
+- atom: geo.convex.duality
+  capability: apply
+  reason: Obtain the shares of the players from the best fractional assignment.
+- atom: geo.convex.birkhoff
+  capability: apply
+  reason: Write a fractional assignment as a mixture of whole ones.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds, and if $x_k\ge0$ for all $k$ and $x_i+x_j\ge a_{ij}$ for all pairs, then $a(M)\le x(S)$
+    for each assignment $M$ in a set $S\subseteq N$.
+  title: Pairs are enough
+- id: s2
+  output: If $y_{ij}\ge0$ for $i\in A$, $j\in B$, $r_i=\sum_jy_{ij}\le1$ and $s_j=\sum_iy_{ij}\le1$, then $\sum
+    a_{ij}y_{ij}\le v(N)$.
+  title: Fractions gain nothing
+- id: s3
+  output: Part (b) holds.
+  title: The core is not empty
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Partners share exactly their gain
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a_{ij}\ge0$
+  used_in:
+  - s1
+- hypothesis: $A$ and $B$ are finite, and $N\ne\varnothing$
+  used_in:
+  - s2
+  - s3

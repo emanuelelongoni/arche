@@ -1,0 +1,22 @@
+id: comb.cooperation.eg-second-price
+kind: example
+cluster: comb-cooperation
+status: draft
+title: The highest bid wins, the second one is paid
+gist: For one object Clarke's payments are the rule of the second price, checked with three bidders.
+body: |-
+  One object is given to one of $n\ge2$ bidders. The outcome $j$ means that bidder $j$ gets it. It is worth $w_i\ge0$ to bidder $i$, so $v_i(i)=w_i$ and $v_i(j)=0$ for $j\ne i$. Bidder $i$ reports a number $b_i\ge0$ in place of $w_i$.
+
+  The sum of the reports at the outcome $j$ is $b_j$. So the rule in [[comb.cooperation.groves]] gives the object to a bidder $k$ with the highest bid. Clarke's payment for $k$ is $\max_{j\ne k}b_j-0$, the highest of the other bids. For a bidder $i\ne k$ it is $b_k-b_k=0$. This is an auction with sealed bids in which the winner pays the second highest bid. Honest bidding is best for each bidder, whatever the others do.
+
+  Let the object be worth $5$, $8$ and $6$ to three bidders. If all are honest, the second one gets it, pays $6$ and has the utility $2$. If this bidder bids $7$ instead, nothing changes, and with a bid of $5$ the object goes to the third one. If the third bidder bids $9$, this bidder wins and pays $8$ for something that is worth $6$ to them.
+
+  If the winner had to pay the own bid, honesty would not be best. The second bidder would pay $8$ and have the utility $0$, but with the bid $7$ the utility is $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.cooperation.groves
+  capability: apply
+  reason: Insert an auction of one object into the general rule.

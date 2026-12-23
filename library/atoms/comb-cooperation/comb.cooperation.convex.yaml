@@ -1,0 +1,28 @@
+id: comb.cooperation.convex
+kind: statement
+cluster: comb-cooperation
+status: draft
+title: Games in which large groups attract
+gist: If joining a larger group is always at least as valuable, paying the players in the order of their arrival
+  satisfies everybody.
+body: |-
+  Let $N$ be a finite nonempty set and $v$ a game on $N$. It is *convex* if
+  $$v(S\cup T)+v(S\cap T)\ge v(S)+v(T)\qquad\text{for all }S,T\subseteq N.$$
+  For an order of the players let $P_i$ be the set of the players before $i$, and let $x_i=v(P_i\cup\{i\})-v(P_i)$. So each player gets what the arrival of this player adds.
+
+  If $v$ is convex, then
+
+  (a) for each order of the players the vector $x$ is in the core of $v$,
+
+  (b) the Shapley value of $v$ is in the core of $v$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.cooperation.core
+  capability: state
+  reason: Know the core, whose elements are constructed here.
+- atom: comb.choices.shapley
+  capability: state
+  reason: Know the value given by a random order of arrival.

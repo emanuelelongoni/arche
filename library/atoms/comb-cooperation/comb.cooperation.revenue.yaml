@@ -1,0 +1,26 @@
+id: comb.cooperation.revenue
+kind: statement
+cluster: comb-cooperation
+status: draft
+title: The same sales bring the same revenue
+gist: In an auction where honesty is an equilibrium, who gets the object decides what is paid, up to one constant
+  for each bidder.
+body: |-
+  Let $a<b$ and $n\ge1$. The object is worth $T_i$ to bidder $i$, where $T_1,\ldots,T_n$ are independent random variables with values in $[a,b]$. Each bidder knows only the own number and the laws of the others. A *direct mechanism* consists of bounded measurable functions $q_i,p_i:[a,b]^n\to\mathbb R$ with $0\le q_i\le1$. If the reports are $t=(t_1,\ldots,t_n)$, bidder $i$ gets the object with probability $q_i(t)$ and pays $p_i(t)$.
+
+  For $s\in[a,b]$ let $Q_i(s)$ and $M_i(s)$ be the expectations of $q_i$ and $p_i$ if bidder $i$ reports $s$ and the others report their true numbers $T_j$. Let $U_i(s)=sQ_i(s)-M_i(s)$. The mechanism is *incentive compatible* if for all $i$ and all $s,t\in[a,b]$
+  $$U_i(t)\ge t\,Q_i(s)-M_i(s).$$
+  So nobody expects to gain by a false report if the others are honest.
+
+  (a) If the mechanism is incentive compatible, each $Q_i$ is nondecreasing, and for all $t\in[a,b]$
+  $$M_i(t)=t\,Q_i(t)-U_i(a)-\int_a^tQ_i(s)\,ds.$$
+
+  (b) Let two incentive compatible mechanisms for the same $T_1,\ldots,T_n$ have the same functions $q_i$ and the same numbers $U_i(a)$. Then each bidder has the same expected payment $E\,p_i(T_1,\ldots,T_n)$ in both, and so the seller has the same expected revenue.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.space
+  capability: read
+  reason: Use expectations as integrals, and independent random variables.

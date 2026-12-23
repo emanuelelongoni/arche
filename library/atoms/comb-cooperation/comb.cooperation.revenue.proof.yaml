@@ -1,0 +1,62 @@
+id: comb.cooperation.revenue.proof
+kind: proof
+cluster: comb-cooperation
+status: draft
+title: The slope of the utility
+gist: Comparing two neighbouring reports shows that the utility grows with the slope Q, so it is an integral.
+body: |-
+  *The idea*
+
+  A bidder with the number $t$ can pretend to have the number $s$. The utility is then the one of a bidder with the number $s$, plus $(t-s)Q_i(s)$, because the object is worth $t-s$ more. If this never pays, the utility grows at least with the slope $Q_i(s)$, and by the same argument in the other direction at most with the slope $Q_i(t)$.
+
+  *The argument*
+
+  Fix $i$ and write $Q,M,U$ for $Q_i,M_i,U_i$.
+
+  *Step 1.* For $a\le s\le t\le b$ we have $(t-s)Q(s)\le U(t)-U(s)\le(t-s)Q(t)$, and $Q$ is nondecreasing. The condition says $U(t)\ge tQ(s)-M(s)=U(s)+(t-s)Q(s)$. This is the first inequality. Exchange $s$ and $t$: $U(s)\ge U(t)+(s-t)Q(t)$. This is the second one. For $s<t$ divide by $t-s$ to get $Q(s)\le Q(t)$.
+
+  *Step 2.* For $t\in[a,b]$ we have $U(t)=U(a)+\int_a^tQ(s)\,ds$, and so part (a) holds. Divide $[a,t]$ into $m$ equal parts by $a=s_0\le s_1\le\cdots\le s_m=t$, and let $h=\frac{t-a}m$. Add the inequalities of the first step for the neighbouring points:
+  $$h\sum_{k=1}^mQ(s_{k-1})\le U(t)-U(a)\le h\sum_{k=1}^mQ(s_k).$$
+  As $Q$ is nondecreasing, the integral $\int_a^tQ$ exists and lies between the same two sums. Their difference is $h\,(Q(t)-Q(a))\le\frac{t-a}m$. Let $m\to\infty$. Insert $M(t)=tQ(t)-U(t)$.
+
+  *Step 3.* Part (b) holds. The functions $Q_i$ are determined by the $q_i$ and the laws of the $T_j$. So by the second step the two mechanisms have the same functions $M_i$. As $T_i$ is independent of the other $T_j$, Fubini's theorem gives $E\,p_i(T_1,\ldots,T_n)=E\,M_i(T_i)$. So the expected payments agree, and so do their sums over $i$. $\blacksquare$
+
+  *Remarks*
+
+  Independence is used only in the third step and in the fact that the expectations $Q_i(s)$ do not depend on the own number.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.cooperation.revenue
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $a\le s\le t\le b$ we have $(t-s)Q(s)\le U(t)-U(s)\le(t-s)Q(t)$, and $Q$ is nondecreasing.
+  title: Two reports
+- id: s2
+  output: For $t\in[a,b]$ we have $U(t)=U(a)+\int_a^tQ(s)\,ds$, and so part (a) holds.
+  title: The utility is an integral
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The expected payments
+  after:
+  - s2
+hypotheses:
+- hypothesis: The mechanism is incentive compatible
+  used_in:
+  - s1
+- hypothesis: $T_1,\ldots,T_n$ are independent
+  used_in:
+  - s3
+- hypothesis: The functions $q_i$ and the numbers $U_i(a)$ agree
+  used_in:
+  - s3

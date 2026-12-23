@@ -1,0 +1,62 @@
+id: comb.cooperation.envy-free.proof-by-trimming
+kind: proof
+cluster: comb-cooperation
+status: draft
+title: Trim one piece, and divide the trimmings later
+gist: One person cuts, the second one trims, the third one chooses first, and the trimmings are divided by a second
+  round.
+body: |-
+  *The idea*
+
+  For two persons one cuts and the other one chooses. For three persons let the first one cut three equal pieces. The second one makes the two best pieces equal by trimming the best one. Then the third one can choose first, and nobody envies anybody. Only the trimmings are left. The first person will not envy the owner of the trimmed piece, even if this person receives all the trimmings. This gives the freedom that is needed in the second round.
+
+  *The argument*
+
+  *Step 1.* For each $i$, each Borel set $S\subseteq[0,1]$ and each number $c$ with $0\le c\le\mu_i(S)$ there is a Borel set $S'\subseteq S$ with $\mu_i(S')=c$; in particular $S$ can be divided into three Borel sets of equal worth for person $i$. The function $t\mapsto\mu_i(S\cap[0,t])$ is continuous, because $\mu_i(S\cap(s,t])\to0$ if $s$ and $t$ approach each other at a point. It is $0$ for $t=0$ and $\mu_i(S)$ for $t=1$. So it takes the value $c$. For the second claim take away a set of the worth $\frac13\mu_i(S)$ twice.
+
+  *Step 2.* There are disjoint Borel sets $P_1,P_2,P_3$ and a set $R$ with $P_1\cup P_2\cup P_3\cup R=[0,1]$, $R$ disjoint from the $P_i$, such that $\mu_i(P_i)\ge\mu_i(P_j)$ for all $i,j$, and for one person $h\in\{2,3\}$ also $\mu_1(P_h\cup R)=\frac13=\mu_1(P_1)$. By the first step person $1$ can divide $[0,1]$ into $X,Y,Z$ with $\mu_1(X)=\mu_1(Y)=\mu_1(Z)=\frac13$. Name them such that $\mu_2(X)\ge\mu_2(Y)\ge\mu_2(Z)$. Choose $X'\subseteq X$ with $\mu_2(X')=\mu_2(Y)$, and let $R=X\setminus X'$. Now person $3$ chooses one of $X',Y,Z$ that is worth most to them. Person $2$ takes $X'$ if it is still there, and otherwise $Y$, which then is still there. Person $1$ takes the last piece. Person $3$ chose first and has no envy. For person $2$ the pieces $X'$ and $Y$ are both worth most. The set $X'$ is always taken by $2$ or $3$. So person $1$ has $Y$ or $Z$ with the worth $\frac13$, while the other pieces are worth at most $\frac13$ to them. Let $h$ be the person who has $X'$. Then $P_h\cup R=X$.
+
+  *Step 3.* The theorem holds. Let $k$ be the one of the persons $2$ and $3$ that is not $h$. By the first step person $k$ can divide $R$ into three parts of equal worth for $k$. Let $h$ choose one of them first, then person $1$, each a part that is worth most to them among those that are left, and let $k$ take the last part. Let $R_i$ be the part of person $i$, and $A_i=P_i\cup R_i$. Person $h$ chose first in the second round and has no envy in either round. For person $k$ all parts of $R$ are worth the same, so there is no envy either. Person $1$ does not envy $k$, since $1$ chose before $k$ in the second round. And person $1$ does not envy $h$, because
+  $$\mu_1(A_h)\le\mu_1(P_h\cup R)=\tfrac13=\mu_1(P_1)\le\mu_1(A_1).\qquad\blacksquare$$
+
+  *Remarks*
+
+  The procedure was found by Selfridge and by Conway. It needs at most five cuts. A share can consist of several pieces.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.cooperation.envy-free
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For each $i$, each Borel set $S\subseteq[0,1]$ and each number $c$ with $0\le c\le\mu_i(S)$ there is a
+    Borel set $S'\subseteq S$ with $\mu_i(S')=c$; in particular $S$ can be divided into three Borel sets of equal
+    worth for person $i$.
+  title: Pieces of a given worth
+- id: s2
+  output: There are disjoint Borel sets $P_1,P_2,P_3$ and a set $R$ with $P_1\cup P_2\cup P_3\cup R=[0,1]$, $R$
+    disjoint from the $P_i$, such that $\mu_i(P_i)\ge\mu_i(P_j)$ for all $i,j$, and for one person $h\in\{2,3\}$
+    also $\mu_1(P_h\cup R)=\frac13=\mu_1(P_1)$.
+  title: The cake without the trimmings
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The trimmings
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $\mu_i(\{t\})=0$ for each point $t$
+  used_in:
+  - s1
+- hypothesis: $\mu_i([0,1])=1$
+  used_in:
+  - s2

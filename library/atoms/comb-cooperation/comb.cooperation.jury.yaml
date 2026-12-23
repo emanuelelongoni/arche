@@ -1,0 +1,25 @@
+id: comb.cooperation.jury
+kind: statement
+cluster: comb-cooperation
+status: draft
+title: Many jurors know more than one
+gist: If independent jurors are each right with a probability above one half, a majority is right more often, and
+  almost surely in the end.
+body: |-
+  Let $\frac12<p\le1$ and $q=1-p$. There are $2m+1$ jurors, $m\ge0$. Each decides correctly with the probability $p$, and their decisions are independent. Let $P_m$ be the probability that more than half of them decide correctly.
+
+  (Condorcet)
+
+  (a) For all $m\ge0$
+  $$P_{m+1}-P_m=\binom{2m+1}m(pq)^{m+1}(p-q).$$
+  So $P_0=p$, and $P_0<P_1<P_2<\cdots$ if $p<1$.
+
+  (b) $P_m\to1$ for $m\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.finite.space
+  capability: read
+  reason: Use independent events and their probabilities.

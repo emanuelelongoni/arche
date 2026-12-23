@@ -1,0 +1,24 @@
+id: comb.cooperation.envy-free.comparison
+kind: comparison
+cluster: comb-cooperation
+status: draft
+title: A procedure or a division that merely exists
+gist: Trimming gives instructions for three persons and scattered shares, while continuity gives intervals for any
+  number but no instructions.
+body: |-
+  The proof by trimming [[comb.cooperation.envy-free.proof-by-trimming]] is a list of instructions. Three persons can carry it out at a table with a knife. Each of them only cuts pieces of equal worth or chooses the best one. The price is that the shares can consist of several pieces, and that the trick is made for three persons.
+
+  The proof by continuity [[comb.cooperation.envy-free.proof-by-continuity]] gives intervals. It works without change for any number of persons, since [[top.simplicial.fair-division]] does. But it does not tell how to find the division. It finds divisions that are nearly free of envy and passes to a limit.
+
+  Both use that a single point is worth nothing. The first proof needs this to cut pieces of a given worth, the second one to make the worth of an interval continuous.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- comb.cooperation.envy-free.proof-by-trimming
+- comb.cooperation.envy-free.proof-by-continuity
+requires:
+- atom: comb.cooperation.envy-free
+  capability: state
+  reason: Know the theorem that both arguments prove.

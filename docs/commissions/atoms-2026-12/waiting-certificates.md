@@ -25,7 +25,6 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | T87b | AnalyticPrimes | `nt.analytic.theta-integral.proof`, `nt.analytic.prime-number-theorem.proof`, `nt.analytic.false-density.witness`, `x.nt.analytic.first-digits.solution` |
 | T87c | AnalyticPrimes | `nt.analytic.l-one.proof-by-all-characters`, `nt.analytic.l-one.proof-by-counting-divisors`, `nt.analytic.dirichlet.proof`, `x.nt.analytic.lonely-primes.solution` |
 | T88b | Additive | `nt.additive.increment.proof`, `nt.additive.roth.proof`, `nt.additive.brun.proof` |
-| T91b | Haar | `top.haar.circle.proof`, `top.haar.su-two.proof`, `x.top.haar.clebsch-gordan.solution` |
 | T92b | Pde | `ana.pde.perron.proof`, `ana.pde.weyl-lemma.proof`, `ana.pde.heat-kernel.proof` |
 | T92c | Pde | `ana.pde.eigenvalues.proof` |
 | T94a | Complexity | `logic.complexity.np-facts.proof`, `logic.complexity.hierarchy.proof`, `logic.complexity.cook-levin.proof`, `logic.complexity.three-sat.proof`, `logic.complexity.graphs.proof`, `logic.complexity.subset-sum.proof`, `logic.complexity.false-search.witness`, `x.logic.complexity.two-sat.solution` |
@@ -34,7 +33,6 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | T96b | Knots | `top.knots.bracket.proof`, `top.knots.jones.proof`, `top.knots.two-trefoils.proof`, `top.knots.trefoil.proof-by-polynomial`, `top.knots.alternating.proof`, `x.top.knots.hopf.solution` |
 | T97a | Symmetric | `grp.symmetric.classification.proof`, `grp.symmetric.branching.proof`, `grp.symmetric.jucys-murphy.proof` |
 | T97b | Symmetric | `grp.symmetric.frobenius.proof`, `grp.symmetric.murnaghan-nakayama.proof`, `x.grp.symmetric.long-cycle.solution`, `x.grp.symmetric.s-four.solution` |
-| U03b | Asymptotics | `ana.asymptotics.stationary-phase.proof`, `ana.asymptotics.airy.proof`, `x.ana.asymptotics.bessel.solution` |
 | U16b | Probabilistic | `x.comb.probabilistic.progressions.solution`, `x.comb.probabilistic.cycles.solution` |
 | U18b | Species | `comb.species.plethysm.proof`, `comb.species.dissymmetry.proof`, `x.comb.species.alkanes.solution` |
 

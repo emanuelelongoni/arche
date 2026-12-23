@@ -1,0 +1,26 @@
+id: comb.paths.barriers
+kind: statement
+cluster: comb-paths
+status: draft
+title: Paths between walls
+gist: Paths that avoid one or two walls are counted by adding and subtracting free paths to the mirror images of
+  the end point.
+body: |-
+  For integers $n\ge0$ and $d$ let $N(n,d)$ be the number of sequences of $n$ steps $+1$ or $-1$ with the sum $d$. So $N(n,d)=\binom n{(n+d)/2}$ if $n+d$ is even and $|d|\le n$, and $0$ otherwise. Let $h\ge2$. Consider paths of $n$ steps on the integers from $a$ to $b$.
+
+  (a) For $a,b>0$ the number of the paths that never touch $0$ is $N(n,b-a)-N(n,a+b)$.
+
+  (b) For $0<a,b<h$ the number of the paths that touch neither $0$ nor $h$ is
+  $$\sum_{k\in\mathbb Z}\bigl(N(n,b-a+2kh)-N(n,-b-a+2kh)\bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.pascal
+  capability: read
+  reason: Know binomial coefficients.
+relations:
+- relation: generalises
+  target: comb.count.catalan
+  reason: That is the case of paths from zero to zero with one wall.

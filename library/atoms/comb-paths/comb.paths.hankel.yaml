@@ -1,0 +1,19 @@
+id: comb.paths.hankel
+kind: statement
+cluster: comb-paths
+status: draft
+title: Determinants of Catalan numbers
+gist: The square arrays formed from consecutive Catalan numbers have the determinant one.
+body: |-
+  Let $C_n=\frac1{n+1}\binom{2n}n$. For every $n\ge1$
+  $$\det(C_{i+j})_{0\le i,j<n}=1\qquad\text{and}\qquad\det(C_{i+j+1})_{0\le i,j<n}=1.$$
+  For instance
+  $$\det\begin{pmatrix}1&1&2\\1&2&5\\2&5&14\end{pmatrix}=\det\begin{pmatrix}1&2&5\\2&5&14\\5&14&42\end{pmatrix}=1.$$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.catalan
+  capability: read
+  reason: Know what the Catalan numbers count.

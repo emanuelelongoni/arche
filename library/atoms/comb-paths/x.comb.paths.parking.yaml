@@ -1,0 +1,23 @@
+id: x.comb.paths.parking
+kind: problem
+cluster: comb-paths
+status: draft
+title: Parking cars
+gist: Count the lists of wishes for which all cars find a place in a street.
+body: A street has $n\ge1$ parking places in a row, numbered $1,\ldots,n$. Cars $1,\ldots,n$ arrive one after the
+  other. Car $i$ drives to its favourite place $w_i$ and takes it if it is free, and otherwise the next free place
+  after it. If there is none, it leaves. For how many of the $n^n$ lists $(w_1,\ldots,w_n)$ do all cars find a place?
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.paths.cycle
+  capability: read
+  reason: Know the idea of counting rotations.
+exercises:
+- atom: comb.paths.cycle
+  capability: recognise
+cue: unnamed
+difficulty:
+- idea

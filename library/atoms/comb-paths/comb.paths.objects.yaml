@@ -1,0 +1,25 @@
+id: comb.paths.objects
+kind: statement
+cluster: comb-paths
+status: draft
+title: Four families counted by the Catalan numbers
+gist: Balanced brackets, binary trees, triangulations and noncrossing partitions split in the same way into two
+  smaller objects of the same kind.
+body: |-
+  Let $n\ge0$ and $C_n=\frac1{n+1}\binom{2n}n$. Each of the following numbers is $C_n$.
+
+  (a) The number of *binary trees* with $n$ nodes. The empty tree is a binary tree; every other one consists of a root, a left binary tree and a right binary tree.
+
+  (b) The number of ways to divide a convex polygon with $n+2$ vertices into triangles by diagonals that do not cross. For $n=0$ the polygon is a segment, and the number is $1$.
+
+  (c) The number of *noncrossing partitions* of $\{1,\ldots,n\}$: partitions into blocks such that there are no $a<b<c<d$ with $a,c$ in one block and $b,d$ in another one.
+
+  All these numbers satisfy $C_{n+1}=\sum_{i=0}^nC_iC_{n-i}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.catalan
+  capability: read
+  reason: Know the number of balanced sequences of brackets.

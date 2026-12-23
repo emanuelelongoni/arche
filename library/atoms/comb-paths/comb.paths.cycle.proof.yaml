@@ -1,0 +1,50 @@
+id: comb.paths.cycle.proof
+kind: proof
+cluster: comb-paths
+status: draft
+title: Last visits
+gist: On the periodic path of partial sums the good places are the last visits to a level, and each level is visited
+  for the last time once.
+body: |-
+  *The idea*
+
+  Continue the sequence with the period $m$, and let $S_j=x_1+\cdots+x_j$ for $j\ge0$. Then $S_{j+m}=S_j+s$.
+
+  *The argument*
+
+  *Step 1.* $j$ is good if and only if $S_i>S_j$ for all $i>j$. For $j<i\le j+m$ this is the definition. For larger $i$ use $S_{i+m}=S_i+s>S_i$.
+
+  *Step 2.* Part (a) holds. Extend the definition of good to all $j\ge0$ by the first step. The path tends to infinity, and it never goes up by more than one. So every integer $l\ge S_0=0$ is visited, and there is a last visit $j$. After it all values are greater than $l$, since the path cannot go below $l$ and return without visiting $l$. So $j$ is good. Conversely a good $j$ is the last visit to $S_j$. So for each large $l$ there is exactly one good $j$ with $S_j=l$. If $j$ is good, so is $j+m$, and its level is higher by $s$. So each interval of $m$ consecutive indices contains exactly $s$ good ones.
+
+  *Step 3.* Part (b) holds. Let $M$ be the least of $S_0,\ldots,S_{m-1}$ and $j$ the last index below $m$ with $S_j=M$. For $j<i<m$ we have $S_i>M$, and for $i\ge m$ $S_i\ge M+1$. So $j$ is good. If $j<j'<m$ were both good, then $S_{j'}\ge S_j+1$ and $S_{j+m}\ge S_{j'}+1$. So $S_j+1=S_{j+m}\ge S_j+2$, a contradiction.
+
+  *Step 4.* Part (c) holds. All sequences in question have $m$ entries that are at most $1$ and the sum $s$. Count the pairs of such a sequence and a good $j$. By (a) there are $s$ times as many as sequences. On the other hand the pair is determined by $j$ and the rotated sequence, which has only positive partial sums. So $m$ times the number we look for is $s\frac{m!}{m_0!m_1!\cdots}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.paths.cycle
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $j$ is good if and only if $S_i>S_j$ for all $i>j$.
+  title: Good places
+- id: s2
+  output: Part (a) holds.
+  title: Steps at most one
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Total sum one
+  after:
+  - s1
+- id: s4
+  output: Part (c) holds.
+  title: Counting
+  after:
+  - s2

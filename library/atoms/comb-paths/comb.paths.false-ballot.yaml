@@ -1,0 +1,16 @@
+id: comb.paths.false-ballot
+kind: refuted-claim
+cluster: comb-paths
+status: draft
+title: Never behind
+gist: The ballot formula gives the probability of always being ahead, and one may think that ties make no difference.
+body: In an election candidate $A$ gets $a$ votes and $B$ gets $b$ votes, with $a\ge b\ge0$ and $a+b>0$. All orders
+  of counting are equally likely. The probability that $A$ is never behind $B$ during the counting is $\frac{a-b}{a+b}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.ballot
+  capability: read
+  reason: Know the formula for strict leadership.

@@ -1,0 +1,19 @@
+id: comb.paths.hankel.comparison
+kind: comparison
+cluster: comb-paths
+status: draft
+title: A factorisation or a single family
+gist: One proof writes the matrix as a square, the other one gives the determinant a meaning.
+body: |-
+  Both proofs look at the height of a path at one fixed place.
+
+  [[comb.paths.hankel.proof-by-cutting]] gives more than the determinant. As the matrix is $BB^{\mathsf T}$ with an invertible real matrix $B$, it is positive definite. The entries of $B$ are ballot numbers. This route finds the decomposition of the matrix into triangular factors.
+
+  [[comb.paths.hankel.proof-by-disjoint-paths]] explains the number $1$: it is the number of families of nested mountains. The method also gives other determinants. For $(C_{i+j+2})$ one starts and ends further outside. Then the paths have a little freedom, and one finds the determinant $n+1$ by counting the possible families.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+compares:
+- comb.paths.hankel.proof-by-cutting
+- comb.paths.hankel.proof-by-disjoint-paths

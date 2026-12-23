@@ -1,0 +1,30 @@
+id: comb.paths.false-ballot.witness
+kind: witness
+cluster: comb-paths
+status: draft
+title: One vote each
+gist: With one vote for each candidate the formula gives zero, but in half of the cases the first candidate is never
+  behind.
+body: |-
+  Let $a=b=1$. The two orders are $AB$ and $BA$. In the first one $A$ is never behind. So the probability is $\frac12$. The formula of the claim gives $0$.
+
+  *What is true*
+
+  The probability is $\frac{a-b+1}{a+1}$. The counting is a path of $a+b$ steps from $0$ to $a-b$ that does not reach $-1$. Shift by $1$ and use [[comb.paths.barriers]] (a): the number is
+  $$\binom{a+b}a-\binom{a+b}{a+1}=\binom{a+b}a\Bigl(1-\frac b{a+1}\Bigr).$$
+  The number $\frac{a-b}{a+b}$ is the probability that $A$ is strictly ahead after every vote. The two are related: $A$ is strictly ahead all the time exactly if the first vote is for $A$ and $A$ is never behind in the counting of the others. So the strict probability is $\frac a{a+b}\cdot\frac{(a-1)-b+1}a=\frac{a-b}{a+b}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: comb.paths.false-ballot
+requires:
+- atom: comb.paths.false-ballot
+  capability: read
+  reason: Test the claim on the smallest tie.
+- atom: comb.paths.barriers
+  capability: apply
+  reason: Count the paths that never go below zero.
+parts:
+- id: what-is-true
+  title: What is true

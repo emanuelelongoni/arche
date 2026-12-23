@@ -48,3 +48,11 @@ steps:
   title: The bell curve
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/SecondProofs/GaussianBeta.lean
+  declaration: Arche.Lessons.SecondProofs.GaussianBeta.gaussian
+  scope: The function exp(-x^2) is integrable over the line, its integral is sqrt(pi), and the integrals over [-R,R]
+    tend to sqrt(pi). As in the prose the square of Gamma(1/2) is the Beta integral with both arguments 1/2 (Mathlib's
+    relation of Beta and Gamma), this is pi by the substitution t = sin^2, and t = x^2 gives the integral of the
+    bell curve. Mathlib's Gaussian integral and its value of Gamma(1/2) are not used; the remark on the half circle
+    is not formalised.

@@ -55,3 +55,11 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/SecondProofs/Landau.lean
+  declaration: Arche.Lessons.SecondProofs.Landau.weierstrass
+  scope: 'Every continuous real function on [0,1] is uniformly within ε of a real polynomial, and by the substitution
+    of the statement the same holds on every [a,b] with a<b. The four steps of the prose are followed: subtraction
+    of a linear polynomial and extension by 0, the estimate c_n<√n, the averages as polynomials of degree at most
+    2n through the coefficients of Q_n(s-x) in powers of x, and the bound ε/2+4M√n(1-δ²)^n. The inequality (1-t²)^n
+    ≥ 1-nt² is taken from Mathlib (Bernoulli) and not derived by differentiation.'

@@ -19,7 +19,7 @@ body: |-
 
   *Step 4.* The map $y\mapsto\psi(\cdot\,y)$ is a homeomorphism from $\mathbb A$ to the dual group. It is an isomorphism of groups. So we compare neighbourhoods of $0$ and of the trivial character. For $R>0$ and integers $n_p\ge0$, almost all equal to $0$, let
   $$C=[-R,R]\times\prod_pp^{-n_p}\mathbb Z_p.$$
-  This is compact, and every compact subset of $\mathbb A$ is contained in a set of this form. Let $\varepsilon>0$. If $y_p\in p^{n_p}\mathbb Z_p$ for all $p$ and $|y_\infty|$ is small enough, then $|\psi(xy)-1|=|e^{-2\pi ix_\infty y_\infty}-1|<\varepsilon$ for all $x\in C$. So the map is continuous. Conversely, let $|\psi(xy)-1|<1$ for all $x\in C$. For each $p$ the character $x\mapsto\psi_p(xy_p)$ maps the group $p^{-n_p}\mathbb Z_p$ to a subgroup of $\{z:|z-1|<1\}$. So it is trivial there, and $y_p\in p^{n_p}\mathbb Z_p$. If $|y_\infty|\ge\frac1{6R}$, there is $x_\infty\in[-R,R]$ with $x_\infty y_\infty=\frac16$, and $|e^{-2\pi i/6}-1|=1$, a contradiction. So $|y_\infty|<\frac1{6R}$. These $y$ form an arbitrarily small neighbourhood of $0$. So the inverse map is continuous.
+  It is a product of compact sets, almost all equal to $\mathbb Z_p$, so it is compact. Every compact subset of $\mathbb A$ is contained in a set of this form: it is covered by the open sets of all $x$ with $x_p\in\mathbb Z_p$ for $p\notin T$, where $T$ is a finite set of primes. These sets increase with $T$, so one of them contains it, and its components at $\infty$ and at the primes in $T$ are bounded. Let $\varepsilon>0$. If $y_p\in p^{n_p}\mathbb Z_p$ for all $p$ and $|y_\infty|$ is small enough, then $|\psi(xy)-1|=|e^{-2\pi ix_\infty y_\infty}-1|<\varepsilon$ for all $x\in C$. So the map is continuous. Conversely, let $|\psi(xy)-1|<1$ for all $x\in C$. For each $p$ the character $x\mapsto\psi_p(xy_p)$ maps the group $p^{-n_p}\mathbb Z_p$ to a subgroup of $\{z:|z-1|<1\}$. So it is trivial there, and $y_p\in p^{n_p}\mathbb Z_p$. If $|y_\infty|\ge\frac1{6R}$, there is $x_\infty\in[-R,R]$ with $x_\infty y_\infty=\frac16$, and $|e^{-2\pi i/6}-1|=1$, a contradiction. So $|y_\infty|<\frac1{6R}$. These $y$ form an arbitrarily small neighbourhood of $0$. So the inverse map is continuous.
 
   *Step 5.* The character $x\mapsto\psi(xy)$ is trivial on $\mathbb Q$ if and only if $y\in\mathbb Q$. If $y\in\mathbb Q$, this follows from the first step. Conversely, let $\psi(qy)=1$ for all $q\in\mathbb Q$. By [[nt.adeles.rationals]] $y=s+w$ with $s\in\mathbb Q$, $w_\infty\in[0,1)$ and $w_p\in\mathbb Z_p$ for all $p$. Then $\psi(qw)=1$ for all $q\in\mathbb Q$ too. For $q=1$ this says $e^{-2\pi iw_\infty}=1$, and so $w_\infty=0$. Let $p$ be a prime, $k\ge1$ and $q=p^{-k}$. For primes $\ell\ne p$ we have $p^{-k}w_\ell\in\mathbb Z_\ell$. So $1=\psi(p^{-k}w)=\psi_p(p^{-k}w_p)$, and $w_p\in p^k\mathbb Z_p$. This holds for all $k$, so $w_p=0$. So $w=0$ and $y=s$. $\blacksquare$
 
@@ -81,3 +81,14 @@ hypotheses:
   used_in:
   - s1
   - s5
+lean:
+  path: lean/Arche/Lessons/Adeles/Characters.lean
+  declaration: Arche.Lessons.Adeles.Characters.characters
+  scope: 'All three parts for the adele ring of ℚ of RationalAdeles.lean (ℝ times the restricted product of the
+    ℚ_[p]); the dual group is Mathlib''s PontryaginDual of the additive group with the compact-open topology, and
+    (b) gives an isomorphism of topological groups. The five steps are followed: ψ on the open subgroup ℝ × ∏ ℤ_p
+    and the sum of principal parts for ψ(q) = 1; the characters of ℝ by the integral over [0,δ] and the differential
+    equation (RealCharacters.lean); triviality on a group G_T, the characters at the single places through the certificate
+    of nt.adeles.local-characters.proof, and the finite product; the compact sets C = [-R,R] × ∏ p^(-n_p) ℤ_p, shown
+    to contain every compact set, for both directions of the topology; and for (c) the splitting y = s + w of the
+    certificate of nt.adeles.rationals.proof with q = 1 and q = p^(-k).'

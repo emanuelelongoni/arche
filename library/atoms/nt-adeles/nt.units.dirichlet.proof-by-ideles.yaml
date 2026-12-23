@@ -37,3 +37,17 @@ steps:
     with $r=r_1+r_2-1$ such that every unit is $\zeta\varepsilon_1^{k_1}\cdots\varepsilon_r^{k_r}$ in exactly one
     way.
   title: The rank
+hypotheses:
+- hypothesis: $K$ is a number field
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Adeles/DirichletByIdeles.lean
+  declaration: Arche.Lessons.Adeles.DirichletByIdeles.dirichlet
+  scope: 'The full statement: an integer u is a unit exactly if N(u) = ±1, the roots of unity in K form a finite
+    cyclic group, and there are r₁ + r₂ - 1 units with unique exponents, where r₁ counts the real homomorphisms
+    to ℂ and 2r₂ the others. Both steps are followed: |N(u)| is the number of residues modulo uO, which is 1 exactly
+    if uO = O; and for the set S of the infinite places the S-units are the units of O, by the test of integrality
+    at the finite places, so the certificate of nt.adeles.finiteness.proof applies. The test of integrality and
+    the norm of a principal ideal are Mathlib''s; Mathlib''s own unit theorem is not used.'

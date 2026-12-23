@@ -58,10 +58,20 @@ steps:
   title: The topology
   after:
   - s1
-  - s2
+  - s3
   - s4
 hypotheses:
 - hypothesis: The characters are continuous
   used_in:
   - s2
   note: Without this there are many more homomorphisms.
+lean:
+  path: lean/Arche/Lessons/Adeles/LocalCharacters.lean
+  declaration: Arche.Lessons.Adeles.LocalCharacters.localCharacters
+  scope: 'All three parts for Mathlib''s ℚ_[p]; the dual group is Mathlib''s PontryaginDual of the additive group,
+    with the compact-open topology, whose neighbourhoods of the trivial character are proved to be those of the
+    text (nhds_one), and (c) is an isomorphism of topological groups. The five steps are followed: the circle has
+    no small subgroups by doubling the angle; the principal part comes from the certified expansion and ψ_p has
+    the open kernel ℤ_p; a character is trivial on a ball; the values at p^(-n) give compatible remainders r_n and,
+    by the certified inverse limit, a p-adic integer; uniqueness by x = 1/(p(y-y'')); comparison of neighbourhoods
+    in both directions.'

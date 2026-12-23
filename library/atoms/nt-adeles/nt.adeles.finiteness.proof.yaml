@@ -66,8 +66,28 @@ steps:
   - s3
   - s4
 hypotheses:
+- hypothesis: $K$ is a number field
+  used_in:
+  - s1
+  - s2
+  - s3
 - hypothesis: $S$ is finite and contains the infinite places
   used_in:
   - s2
   - s3
   - s4
+  - s5
+lean:
+  path: lean/Arche/Lessons/Adeles/Finiteness.lean
+  declaration: Arche.Lessons.Adeles.Finiteness.finiteness
+  scope: 'Both parts for Mathlib''s adele ring of a number field: (a) the group of fractional ideals modulo the
+    principal ones is finite; (b) the roots of unity form a finite cyclic group, and the S-units have r = |S| -
+    1 generators with unique exponents, where S is given as all infinite places and a finite set T of finite places.
+    The compact set E is the one of the certificate of nt.adeles.ideles.proof, and no input is assumed. Step 1 (ClassNumber.lean)
+    uses the ideal of an idele, its surjectivity on J^1 and finitely many cosets of the open subgroup; steps 2 to
+    5 (SUnits.lean) choose one x for each coset that meets K^* J_S, bound the logarithms on a compact set, find
+    finitely many S-units in a bounded set by the certificate of nt.adeles.adeles.proof, show that a linear map
+    vanishing on L(S-units) is bounded on L(J_S) and so zero on H, and take the basis from the certificate of geo.lattice.discrete.proof.
+    The cosets are those of the open group of ideles with |a_v| = 1 outside S in J, which on J^1 are the cosets
+    of J_S. Two facts come from libraries: a finite group of numbers is cyclic (Mathlib), and the exponent of P
+    in xO is minus the logarithm of the valuation of x (TauCeti).'

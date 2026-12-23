@@ -1,0 +1,34 @@
+id: logic.forcing.truth
+kind: statement
+cluster: logic-forcing
+status: draft
+title: Conditions decide formulas
+gist: For formulas of propositional logic one can define when a condition forces a formula, and a generic filter
+  makes exactly the forced formulas true.
+body: |-
+  (Cohen) Let $P$ be a nonempty partially ordered set. For each propositional variable $A$ let $\|A\|\subseteq P$ be a set that contains with $p$ all $q\le p$. Define $p\Vdash\varphi$, read "$p$ *forces* $\varphi$", by
+
+  - $p\Vdash A$ if for every $q\le p$ there is $r\le q$ with $r\in\|A\|$,
+  - $p\Vdash\neg\varphi$ if there is no $q\le p$ with $q\Vdash\varphi$,
+  - $p\Vdash\varphi\wedge\psi$ if $p\Vdash\varphi$ and $p\Vdash\psi$.
+
+  The other connectives are abbreviations, $\varphi\vee\psi$ for $\neg(\neg\varphi\wedge\neg\psi)$ and $\varphi\to\psi$ for $\neg(\varphi\wedge\neg\psi)$.
+
+  (a) If $p\Vdash\varphi$ and $q\le p$, then $q\Vdash\varphi$. If for every $q\le p$ there is $r\le q$ with $r\Vdash\varphi$, then $p\Vdash\varphi$.
+
+  (b) For every $\varphi$ the set of the conditions that force $\varphi$ or $\neg\varphi$ is dense, and no condition forces both.
+
+  (c) Let $G$ be a filter that meets the dense sets in (b) for all formulas and the sets $\{p:p\in\|A\|\text{ or }p\Vdash\neg A\}$. Give the variable $A$ the value *true* if $G\cap\|A\|\ne\emptyset$. Then $\varphi$ is true if and only if some $p\in G$ forces $\varphi$.
+
+  (d) If $\varphi$ is a tautology, then every condition forces $\varphi$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.order
+  capability: read
+  reason: Know conditions and dense sets.
+- atom: logic.forcing.dense
+  capability: read
+  reason: Know that countably many dense sets can be met.

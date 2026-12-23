@@ -1,0 +1,42 @@
+id: logic.forcing.ccc.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: A common root and equal values on it
+gist: Make the domains meet in one fixed set, and then choose functions that agree there.
+body: |-
+  *The idea*
+
+  Two finite functions can disagree only where both are defined.
+
+  *The argument*
+
+  Let $A\subseteq\operatorname{Fn}(I,J)$ be uncountable.
+
+  *Step 1.* There are an uncountable $B\subseteq A$ and a finite set $R\subseteq I$ such that the domains of any two different elements of $B$ meet exactly in $R$. For a finite $s\subseteq I$ there are only countably many functions $s\to J$. So uncountably many sets occur as domains of elements of $A$. Choose one element for each of them and apply [[set.size.delta-system]] to these domains.
+
+  *Step 2.* Uncountably many elements of $B$ are pairwise compatible. There are only countably many functions $R\to J$. So uncountably many elements of $B$ have the same restriction to $R$. Any two of them agree on the intersection $R$ of their domains, so their union is a condition. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.forcing.ccc
+requires:
+- atom: set.size.delta-system
+  capability: apply
+  reason: Find domains with a common root.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are an uncountable $B\subseteq A$ and a finite set $R\subseteq I$ such that the domains of any two
+    different elements of $B$ meet exactly in $R$.
+  title: Domains
+- id: s2
+  output: Uncountably many elements of $B$ are pairwise compatible.
+  title: Values
+  after:
+  - s1

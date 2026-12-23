@@ -1,0 +1,27 @@
+id: logic.forcing.false-generic.witness
+kind: witness
+cluster: logic-forcing
+status: draft
+title: The complement of the filter is dense
+gist: In the order of finite functions the conditions outside a given filter form a dense set.
+body: |-
+  Let $P=\operatorname{Fn}(\mathbb N,\{0,1\})$, and let $G$ be any filter. The set $D=P\setminus G$ is dense. For let $p\in P$ and $n\notin\operatorname{dom}p$. The two extensions of $p$ by the values $0$ and $1$ at $n$ are not compatible, so at most one of them is in $G$. The other one is in $D$ and below $p$. So $G$ does not meet the dense set $D$.
+
+  *What is true*
+
+  The same argument works whenever each condition has two incompatible conditions below it. If some condition $p$ has no two incompatible conditions below it, then the set of all conditions that are compatible with $p$ is a filter that meets every dense set. In general one can only meet a limited family of dense sets: countably many always, and up to $\kappa$ many under $\mathrm{MA}_\kappa$ in orders with the countable chain condition. In set theory one takes all dense sets that belong to a given countable model.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: logic.forcing.false-generic
+requires:
+- atom: logic.forcing.false-generic
+  capability: read
+  reason: Test the claim on finite functions.
+- atom: logic.forcing.cohen
+  capability: read
+  reason: Compare with the sets that avoid one function.
+parts:
+- id: what-is-true
+  title: What is true

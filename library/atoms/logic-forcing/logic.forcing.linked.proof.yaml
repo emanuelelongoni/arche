@@ -1,0 +1,43 @@
+id: logic.forcing.linked.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: A filter that meets the family again and again
+gist: Below a suitable level the family is met densely by its own tails, and a generic filter picks uncountably
+  many members.
+body: |-
+  *The idea*
+
+  All members that lie above an element of one filter are pairwise compatible. So we want a filter that has uncountably many members of the family above its elements.
+
+  *The argument*
+
+  *Step 1.* For $\alpha<\omega_1$ let $W_\alpha$ be the set of all $q\in P$ with $q\le p_\beta$ for some $\beta\ge\alpha$. There is $\alpha_0$ such that for all $\beta>\alpha_0$ every $q\in W_{\alpha_0}$ is compatible with an element of $W_\beta$. Suppose not. Then for each $\alpha$ there are $\beta>\alpha$ and $q\in W_\alpha$ that is compatible with no element of $W_\beta$. As the sets $W_\beta$ decrease, one finds by recursion $\alpha_\xi$ and $q_\xi\in W_{\alpha_\xi}$ for $\xi<\omega_1$, such that $q_\xi$ is compatible with no element of $W_{\alpha_{\xi+1}}$, and the $\alpha_\xi$ increase; at limits take the supremum. For $\xi<\eta$ we have $q_\eta\in W_{\alpha_{\xi+1}}$. So the $q_\xi$ are an uncountable antichain, a contradiction.
+
+  *Step 2.* Part (a) holds. Let $W=W_{\alpha_0}$ with the order of $P$. If two elements of $W$ are compatible in $P$, they are compatible in $W$, as $W$ contains with $q$ all smaller elements. So $W$ satisfies the ccc. For $\beta>\alpha_0$ the set $W_\beta$ is dense in $W$: by the first step $q\in W$ is compatible with some $q'\in W_\beta$, and a common smaller element is in $W_\beta$. By $\mathrm{MA}_{\aleph_1}$ there is a filter $G$ in $W$ that meets all $W_\beta$. So for each $\beta>\alpha_0$ there are $q\in G$ and $\gamma\ge\beta$ with $q\le p_\gamma$. So the set $A$ of all $\gamma$ for which $p_\gamma$ is above an element of $G$ is uncountable. Any two elements of $G$ are compatible, so the $p_\gamma$ with $\gamma\in A$ are pairwise compatible.
+
+  *Step 3.* Part (b) holds. Let $(p_\alpha,q_\alpha)$, $\alpha<\omega_1$, be conditions in $P\times Q$. By (a) there is an uncountable $A$ such that the $p_\alpha$, $\alpha\in A$, are pairwise compatible. By (a) for $Q$ there are $\alpha\ne\beta$ in $A$ for which also $q_\alpha$ and $q_\beta$ are compatible. So there is no uncountable antichain. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.forcing.linked
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $\alpha<\omega_1$ let $W_\alpha$ be the set of all $q\in P$ with $q\le p_\beta$ for some $\beta\ge\alpha$.
+  title: A good level
+- id: s2
+  output: Part (a) holds.
+  title: The filter
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Products
+  after:
+  - s2

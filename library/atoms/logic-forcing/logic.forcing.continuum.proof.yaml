@@ -1,0 +1,37 @@
+id: logic.forcing.continuum.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: Wishes that contradict what exists
+gist: A filter that meets too many dense sets would produce a function that cannot exist.
+body: |-
+  *The idea*
+
+  The dense sets describe an object. If the object is impossible, there is no filter.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $P=\operatorname{Fn}(\mathbb N,\{0,1\})$, which satisfies the ccc by [[logic.forcing.ccc]]. Suppose that $\kappa\ge2^{\aleph_0}$. The family of the sets $D_f$ of [[logic.forcing.cohen]] for all $f$, with the sets $\{p:n\in\operatorname{dom}p\}$, has $2^{\aleph_0}$ elements. A filter that meets all of them would give a function $g:\mathbb N\to\{0,1\}$ with $g\ne f$ for all $f$, also for $f=g$.
+
+  *Step 2.* Part (b) holds. For $\alpha<\omega_1$ let $E_\alpha$ be the set of the $p$ that take the value $\alpha$. It is dense, since $\alpha$ can be written at a new place. A filter that meets all $E_\alpha$ would give a function from a subset of $\mathbb N$ onto $\omega_1$, but $\omega_1$ is uncountable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.forcing.continuum
+requires:
+- atom: logic.forcing.ccc
+  capability: apply
+  reason: Check the chain condition for finite functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: All functions avoided
+- id: s2
+  output: Part (b) holds.
+  title: A map onto too large a set

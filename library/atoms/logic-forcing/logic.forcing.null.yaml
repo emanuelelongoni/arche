@@ -1,0 +1,25 @@
+id: logic.forcing.null
+kind: statement
+cluster: logic-forcing
+status: draft
+title: More than countably many null sets
+gist: Under Martin's axiom a union of fewer than continuum many sets of length zero has length zero.
+body: |-
+  Let $\kappa$ be a cardinal number for which $\mathrm{MA}_\kappa$ holds. Let $N_\alpha\subseteq\mathbb R$, $\alpha<\kappa$, be sets of measure $0$. Then $\bigcup_{\alpha<\kappa}N_\alpha$ has the measure $0$.
+
+  So under $\mathrm{MA}_{\aleph_1}$ every set of real numbers with $\aleph_1$ elements has the measure $0$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.martin
+  capability: read
+  reason: Know the axiom that is assumed.
+- atom: ana.measure.regular
+  capability: read
+  reason: Know that sets of measure zero lie in small open sets.
+relations:
+- relation: contrasts-with
+  target: logic.forcing.baire
+  reason: The same number of small sets is negligible in the sense of measure and in that of category.

@@ -1,0 +1,55 @@
+id: logic.forcing.almost-disjoint.proof
+kind: proof
+cluster: logic-forcing
+status: draft
+title: A finite part and finitely many promises
+gist: A condition contains a finite part of the set and a finite list of sets that will not be met again.
+body: |-
+  *The idea*
+
+  One would like to put numbers into $X$ and to promise that some $a\in\mathcal B$ gets no more elements. A condition contains both.
+
+  *The argument*
+
+  Let $P$ be the set of all pairs $(s,F)$ with finite sets $s\subseteq\mathbb N$ and $F\subseteq\mathcal B$. Let $(s',F')\le(s,F)$ if $s\subseteq s'$, $F\subseteq F'$ and $s'\cap a\subseteq s$ for all $a\in F$.
+
+  *Step 1.* This is a partial order with the ccc. Transitivity is checked directly. Two conditions $(s,F)$ and $(s,F')$ with the same first part are compatible, since $(s,F\cup F')$ is below both. There are only countably many finite $s$.
+
+  *Step 2.* The sets $D_a=\{(s,F):a\in F\}$ for $a\in\mathcal B$ and $E_{a,n}=\{(s,F):|s\cap a|\ge n\}$ for $a\in\mathcal A\setminus\mathcal B$, $n\in\mathbb N$, are dense. One may add $a$ to $F$. For the second claim let $(s,F)$ be given. The set $a\setminus\bigcup F$ is infinite, because $a$ meets each of the finitely many elements of $F$ in a finite set. Add $n$ elements of it to $s$.
+
+  *Step 3.* Part (a) holds. There are at most $\kappa$ of these dense sets. Let $G$ be a filter that meets all of them, and $X=\bigcup\{s:(s,F)\in G\}$. For $a\in\mathcal A\setminus\mathcal B$ the set $X\cap a$ has at least $n$ elements for every $n$. Let $a\in\mathcal B$ and $(s,F)\in G$ with $a\in F$. For $(s',F')\in G$ there is a common $(s'',F'')\in G$ below both. So $s'\cap a\subseteq s''\cap a\subseteq s$. So $X\cap a\subseteq s$ is finite.
+
+  *Step 4.* Part (b) holds. By (a) of the theorem on the continuum $\kappa<2^{\aleph_0}$. By [[set.size.almost-disjoint]] there is an almost disjoint family with $2^{\aleph_0}$ elements; take $\kappa$ of them as $\mathcal A$. By (a) different $\mathcal B\subseteq\mathcal A$ have different sets $X$. So $2^\kappa\le2^{\aleph_0}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: logic.forcing.almost-disjoint
+requires:
+- atom: set.size.almost-disjoint
+  capability: apply
+  reason: Find an almost disjoint family of the required size.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: This is a partial order with the ccc.
+  title: The order
+- id: s2
+  output: The sets $D_a=\{(s,F):a\in F\}$ for $a\in\mathcal B$ and $E_{a,n}=\{(s,F):|s\cap a|\ge n\}$ for $a\in\mathcal
+    A\setminus\mathcal B$, $n\in\mathbb N$, are dense.
+  title: Dense sets
+- id: s3
+  output: Part (a) holds.
+  title: The set
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Counting
+  after:
+  - s3

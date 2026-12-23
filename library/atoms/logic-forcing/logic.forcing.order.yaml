@@ -1,0 +1,25 @@
+id: logic.forcing.order
+kind: definition
+cluster: logic-forcing
+status: draft
+title: Conditions, dense sets and filters
+gist: A partial order is read as a set of pieces of information, where smaller elements know more.
+body: |-
+  Let $P$ be a nonempty partially ordered set, or more generally a set with a reflexive and transitive relation $\le$. Its elements are called *conditions*, and $q\le p$ is read as "$q$ contains the information of $p$ and perhaps more".
+
+  - $p$ and $q$ are *compatible* if there is $r$ with $r\le p$ and $r\le q$. An *antichain* is a set of conditions of which no two are compatible.
+  - $P$ satisfies the *countable chain condition* (ccc) if every antichain is countable.
+  - $D\subseteq P$ is *dense* if for every $p\in P$ there is $q\in D$ with $q\le p$.
+  - A *filter* is a nonempty $G\subseteq P$ such that $p\in G$, $p\le q$ imply $q\in G$, and for $p,q\in G$ there is $r\in G$ with $r\le p,q$.
+
+  If $\mathcal D$ is a family of dense sets, a filter that meets every $D\in\mathcal D$ is called *$\mathcal D$-generic*.
+
+  The main example: for sets $I$ and $J$ let $\operatorname{Fn}(I,J)$ be the set of all functions $p:s\to J$ with finite $s\subseteq I$, where $q\le p$ means that $q$ extends $p$. Two conditions are compatible if they agree where both are defined. If $G$ is a filter, then $\bigcup G$ is a function on a subset of $I$. If $J\ne\emptyset$ and $G$ meets the dense sets $\{p:i\in\operatorname{dom}p\}$ for all $i\in I$, it is defined on all of $I$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: set.size.same-size
+  capability: read
+  reason: Know countable and uncountable sets.

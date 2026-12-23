@@ -1,0 +1,24 @@
+id: logic.forcing.almost-disjoint
+kind: statement
+cluster: logic-forcing
+status: draft
+title: Coding a set by a set of numbers
+gist: Under Martin's axiom any part of a small almost disjoint family can be singled out by one set of natural numbers.
+body: |-
+  (Solovay) Let $\kappa$ be a cardinal number for which $\mathrm{MA}_\kappa$ holds. Let $\mathcal A$ be a set of at most $\kappa$ infinite subsets of $\mathbb N$ such that $a\cap b$ is finite for all $a\ne b$ in $\mathcal A$.
+
+  (a) For every $\mathcal B\subseteq\mathcal A$ there is $X\subseteq\mathbb N$ such that for all $a\in\mathcal A$
+  $$X\cap a\text{ is finite}\iff a\in\mathcal B.$$
+
+  (b) So $2^\kappa=2^{\aleph_0}$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.forcing.martin
+  capability: read
+  reason: Know Martin's axiom for a cardinal number.
+- atom: set.size.almost-disjoint
+  capability: read
+  reason: Know large families of almost disjoint sets.

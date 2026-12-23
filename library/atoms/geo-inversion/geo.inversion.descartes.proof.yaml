@@ -36,8 +36,17 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: The exchange
+  after:
+  - s1
 - id: s4
   output: Part (d) holds.
   title: Integers
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/CircleInversion/Descartes.lean
+  declaration: Arche.Lessons.CircleInversion.Descartes.descartes
+  scope: Parts (a) to (d) from four oriented circles whose circles touch and whose interiors are disjoint as sets,
+    by the inverse of the 4 by 4 table of inner products. Part (c) is proved for the exchange of any of the four
+    circles and includes that exactly one generalised circle passes through the three touching points and that the
+    inversion in it gives the new circle; (d) is an induction over sequences of exchanges.

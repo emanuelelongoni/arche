@@ -9,7 +9,7 @@ body: |-
   $$g=k\Bigl(\operatorname{Re}(\bar wa)-\frac m2\Bigr).$$
   The bracket is up to its sign the distance of $a$ from the line $K_1$. So $|g|$ is this distance divided by the radius of $K_2$. The line has two, one or no common points with the circle if this quotient is less than, equal to or greater than $1$.
 
-  *Step 2.* Let $u=(k,w,m)\ne0$ and $z\in\hat{\mathbb C}$ satisfy $\langle u,p(z)\rangle=0$. Then $\langle u,u\rangle\ge0$, and equality holds only if $u$ is a multiple of $p(z)$. If $z\in\mathbb C$, then $m=2\operatorname{Re}(\bar wz)-k|z|^2$ and $\langle u,u\rangle=|w|^2-km=|w-kz|^2$. If this is $0$, then $w=kz$ and $m=k|z|^2$. If $z=\infty$, then $k=0$ and $\langle u,u\rangle=|w|^2$, and if this is $0$, then $u=(0,0,m)$. Moreover every $u\ne0$ with $\langle u,u\rangle=0$ is a multiple of some $p(z)$. For $k\ne0$ take $z=w/k$, and for $k=0$ we have $w=0$ and take $z=\infty$.
+  *Step 2.* If $u=(k,w,m)\ne0$ and $\langle u,p(z)\rangle=0$ for some $z\in\hat{\mathbb C}$, then $\langle u,u\rangle\ge0$, and equality holds only if $u$ is a multiple of $p(z)$. If $z\in\mathbb C$, then $m=2\operatorname{Re}(\bar wz)-k|z|^2$ and $\langle u,u\rangle=|w|^2-km=|w-kz|^2$. If this is $0$, then $w=kz$ and $m=k|z|^2$. If $z=\infty$, then $k=0$ and $\langle u,u\rangle=|w|^2$, and if this is $0$, then $u=(0,0,m)$. Moreover every $u\ne0$ with $\langle u,u\rangle=0$ is a multiple of some $p(z)$. For $k\ne0$ take $z=w/k$, and for $k=0$ we have $w=0$ and take $z=\infty$.
 
   *Step 3.* Part (c) holds. The vectors $v_1$ and $v_2$ are linearly independent, because oriented circles that are multiples of each other differ only by a sign and $K_1\ne K_2$. Since $z$ is not on both circles, the vectors $u\in P$ with $\langle u,p(z)\rangle=0$ form a line $\mathbb Ru_0$. By Step 2 there are two cases. If $\langle u_0,u_0\rangle>0$, then the line contains exactly two oriented circles $\pm u$, and $K_u$ is the only member of the pencil through $z$. Here $p(z)\notin P$, because $p(z)$ would be a multiple of $u_0$. If $\langle u_0,u_0\rangle=0$, then $z$ is on no member and $p(z)\in P$.
 
@@ -32,7 +32,8 @@ steps:
   output: Part (a) holds.
   title: Counting common points
 - id: s2
-  output: Let $u=(k,w,m)\ne0$ and $z\in\hat{\mathbb C}$ satisfy $\langle u,p(z)\rangle=0$.
+  output: If $u=(k,w,m)\ne0$ and $\langle u,p(z)\rangle=0$ for some $z\in\hat{\mathbb C}$, then $\langle u,u\rangle\ge0$,
+    and equality holds only if $u$ is a multiple of $p(z)$.
   title: Orthogonal vectors
 - id: s3
   output: Part (c) holds.
@@ -46,3 +47,10 @@ steps:
   after:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/CircleInversion/Coaxal.lean
+  declaration: Arche.Lessons.CircleInversion.Coaxal.coaxal
+  scope: Independence of |g| from the orientations, and (a), (b), (c) with the exact numbers of common points and
+    of limiting points, for arbitrary different generalised circles. The four steps are those of the prose; the
+    points common to a line and a circle are given by explicit coordinates. That K_1 is not contained in K_2 is
+    proved from the equations and not from the uniqueness of the circle through three points.

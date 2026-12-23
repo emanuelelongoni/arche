@@ -13,3 +13,16 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.centraliser
+  capability: read
+  reason: The centraliser of every element is asked for.
+- atom: grp.cosets.conjugate
+  capability: read
+  reason: The conjugacy class of every element is asked for.
+- atom: grp.zoo.a4
+  capability: read
+  reason: The problem is set in A_4.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The answer lists centralisers and classes of A_4 as products of disjoint cycles.

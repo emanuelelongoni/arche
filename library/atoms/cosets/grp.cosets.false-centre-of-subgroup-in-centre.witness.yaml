@@ -12,3 +12,13 @@ source:
   last: 460
 refutes: grp.cosets.false-centre-of-subgroup-in-centre
 references: []
+requires:
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Compare (1 2 3), central in A_3, with (1 2), which does not commute with it.
+- atom: grp.cosets.eg-centres-of-small-groups
+  capability: apply
+  reason: Gives the centre of S_3 as trivial.
+- atom: grp.zoo.smallest-nonabelian-group
+  capability: apply
+  reason: In a smaller group every subgroup lies in the centre, so S_3 is a smallest witness.

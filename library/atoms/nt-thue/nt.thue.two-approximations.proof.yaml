@@ -75,3 +75,10 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Thue/TwoApproximations.lean
+  declaration: Arche.Lessons.Thue.TwoApproximations.two_approximations
+  scope: 'The full statement: a number Q and a function R with q_2 < R(q_1) for all good q_1, q_2 with q_1 ≥ Q.
+    It follows the four steps, with k chosen by q_1^k ≤ q_2 < q_1^(k+1), the auxiliary polynomial from Auxiliary.lean
+    and the derivative from Nonvanishing.lean. The constants are explicit, C_1 = 16^d C (|α|+1)^(2d) and R(q) =
+    q^(k_0+1) with the k_0 of the prose. The remark that everything can be computed is not formalised.'

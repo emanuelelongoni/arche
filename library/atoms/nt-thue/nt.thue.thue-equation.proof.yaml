@@ -41,3 +41,11 @@ steps:
 - id: s2
   output: For $m\ne0$ there are only finitely many solutions.
   title: Other values
+lean:
+  path: lean/Arche/Lessons/Thue/ThueEquation.lean
+  declaration: Arche.Lessons.Thue.ThueEquation.thue_equation
+  scope: For every form of degree n ≥ 3 with integer coefficients that is irreducible as a polynomial in two variables
+    over the rational numbers, and every integer m, there are finitely many solutions, and only (0,0) for m = 0.
+    The equivalence with "F(t,1) is irreducible and c_n ≠ 0" and the reduction nt.diophantine.thue are proved in
+    Reduction.lean along the lines of its atom; Thue's theorem is that of ThueTheorem.lean. The examples x² - 2y²
+    = 1 and x³ - xy² = 0 with infinitely many solutions are separate theorems.

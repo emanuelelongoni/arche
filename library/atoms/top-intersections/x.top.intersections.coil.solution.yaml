@@ -1,0 +1,41 @@
+id: x.top.intersections.coil.solution
+kind: solution
+cluster: top-intersections
+status: draft
+title: Crossings above the circle
+gist: The coil passes over the circle once in each of its windings, always with the same sign.
+body: |-
+  *The answer*
+
+  (a) $\operatorname{lk}(\gamma_n,\delta)=-n$.
+
+  *The argument*
+
+  The curves are disjoint: a point of $\gamma_n$ with the distance $2$ from the third axis has $\cos ns=0$, so its third coordinate is $\pm1$.
+
+  *Step 1.* We have $\operatorname{lk}(\gamma_n,\delta)=-n$. The projections of $\gamma_n(s)$ and $\delta(t)$ agree if and only if $\cos ns=0$ and $t=s$ up to multiples of $2\pi$. There $\sin ns=\pm1$. With the vectors $\rho=(\cos s,\sin s)$ and $\tau=(-\sin s,\cos s)$ the projected tangent vectors are $-n\sin(ns)\rho+2\tau$ and $2\tau$, with the determinant $-2n\sin ns\ne0$. The coil lies above the circle if $\sin ns=1$. This happens for $ns\in\frac\pi2+2\pi\mathbb Z$, that is, for $n$ values of $s$ in a period, and each of these crossings has the sign $-1$. By (c) of [[top.intersections.linking]] the linking number is $-n$.
+
+  *Step 2.* Part (b) holds. By (b) of [[top.intersections.linking]] the linking number with $\delta$ would not change, but $-n\ne-n'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.top.intersections.coil
+requires:
+- atom: top.intersections.linking
+  capability: apply
+  reason: Count the crossings where the coil lies above the circle.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\operatorname{lk}(\gamma_n,\delta)=-n$.
+  title: The crossings
+- id: s2
+  output: Part (b) holds.
+  title: The deformation
+  after:
+  - s1

@@ -1,0 +1,46 @@
+id: top.intersections.rotation-sum.proof
+kind: proof
+cluster: top-intersections
+status: draft
+title: Proof by a division into small rectangles
+gist: The contributions of common sides cancel, and a rectangle without zeros contributes nothing.
+body: |-
+  *The idea*
+
+  Divide the rectangle such that each part contains at most one zero.
+
+  *The argument*
+
+  *Step 1.* If $g$ has no zeros in $R$, the rotation along the border is $0$. Let $c_1$ be the border as a closed path and $m$ the centre of $R$. The paths $g(m+u(c_1-m))$ with $0\le u\le1$ avoid $0$. By (d) of [[top.intersections.rotation]] they have the same rotation, and for $u=0$ the path is constant.
+
+  *Step 2.* If $g$ has exactly one zero $z$ in $R$, the rotation along the border is the rotation along each small circle around $z$. Write the border as $c(t)=z+r(t)e^{it}$ with a continuous $r>0$ of period $2\pi$. This is possible, because $R$ is convex and $z$ is an inner point. The paths $g\bigl(z+((1-u)r(t)+u\rho)e^{it}\bigr)$ avoid $0$, since the disc of radius $\rho$ is contained in $R$ and $R$ is convex. So they have the same rotation.
+
+  *Step 3.* The formula holds. Divide $R$ by finitely many lines parallel to the sides that contain no zero, such that each part contains at most one zero. This is possible, because two different zeros differ in a coordinate, and between two different values of this coordinate there is one that belongs to no zero. Add the rotations along the borders of the parts, all counterclockwise. Each piece of a dividing line occurs twice with opposite directions. So the sum is the rotation along the border of $R$. By the first two steps it is also the sum over the zeros, where the radius may be taken smaller than $\rho$. The rotation around $z_j$ is the same for all radii up to $\rho$, because the circles can be deformed into each other. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.intersections.rotation-sum
+requires:
+- atom: top.intersections.rotation
+  capability: apply
+  reason: Add rotations and deform closed paths.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $g$ has no zeros in $R$, the rotation along the border is $0$.
+  title: Without zeros
+- id: s2
+  output: If $g$ has exactly one zero $z$ in $R$, the rotation along the border is the rotation along each small
+    circle around $z$.
+  title: One zero
+- id: s3
+  output: The formula holds.
+  title: The sum
+  after:
+  - s1
+  - s2

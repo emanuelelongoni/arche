@@ -1,0 +1,46 @@
+id: top.intersections.eg-limacon
+kind: example
+cluster: top-intersections
+status: draft
+title: A curve with a small loop inside
+gist: Whitney's formula is checked for a curve with one double point, whose tangent turns twice.
+body: |-
+  *The curve*
+
+  Let $\gamma(t)=(1+2\cos t)e^{it}$ with the period $2\pi$. Then
+  $$\gamma'(t)=e^{it}\bigl(-2\sin t+i(1+2\cos t)\bigr),\qquad|\gamma'(t)|^2=5+4\cos t>0.$$
+
+  *The turns of the tangent*
+
+  The second factor of $\gamma'$ is $i+2ie^{it}$, because $ie^{it}=-\sin t+i\cos t$. It runs once counterclockwise through the circle with the centre $i$ and the radius $2$. As $0$ lies inside of this circle, the rotation of this factor is $1$. The factor $e^{it}$ has the rotation $1$ too. So the rotation index is $2$.
+
+  *The double point*
+
+  If $\gamma(s)=\gamma(t)$ with $0\le s<t<2\pi$, then either both factors $1+2\cos s$ and $1+2\cos t$ are $0$, or the directions $e^{is}$ and $e^{it}$ are opposite, so $t=s+\pi$ and $1+2\cos s=-(1-2\cos s)$, which is impossible. So $s=\frac{2\pi}3$ and $t=\frac{4\pi}3$, and the double point is $0$. There
+  $$\gamma'(s)=-\sqrt3\,e^{2\pi i/3}=\tfrac{\sqrt3}2-\tfrac32i,\qquad\gamma'(t)=\sqrt3\,e^{4\pi i/3}=-\tfrac{\sqrt3}2-\tfrac32i.$$
+  So $\det(\gamma'(t),\gamma'(s))=\frac{3\sqrt3}4+\frac{3\sqrt3}4=\frac{3\sqrt3}2>0$, and the sign is $+1$.
+
+  *The formula*
+
+  At $t=0$ we have $\gamma(0)=3$ and $\gamma'(0)=3i$. The whole curve lies in $|z|\le3$, so on the left of the vertical tangent at $3$. By [[top.intersections.self-intersection]] the rotation index is $1+1=2$, as computed. A circle has the rotation index $1$. So by [[top.intersections.whitney-graustein]] the curve cannot be deformed into a circle without corners or stops.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.self-intersection
+  capability: read
+  reason: Know the formula for the rotation index.
+relations:
+- relation: illuminates
+  target: top.intersections.whitney-graustein
+  reason: The curve and a circle have different rotation indices.
+parts:
+- id: the-curve
+  title: The curve
+- id: the-turns-of-the-tangent
+  title: The turns of the tangent
+- id: the-double-point
+  title: The double point
+- id: the-formula
+  title: The formula

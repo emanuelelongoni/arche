@@ -1,0 +1,56 @@
+id: top.intersections.mod-two.proof
+kind: proof
+cluster: top-intersections
+status: draft
+title: Proof by spreading out the lattice points
+gist: A mass concentrated near the lattice points and the constant mass have the same integral.
+body: |-
+  *The idea*
+
+  Let $P(s,t)=\gamma(s)-\delta(t)$. We count how often $P$ hits a lattice point. The average over all points of the torus is easy to compute.
+
+  *The argument*
+
+  Let $J=\det(\partial_sP,\partial_tP)=-\det(\gamma'(s),\delta'(t))$.
+
+  *Step 1.* Let $\rho:\mathbb R\to[0,\infty)$ be continuously differentiable with the period $1$ and $\int_0^1\rho=1$, and let $\rho_2(x,y)=\rho(x)\rho(y)$. Then
+  $$\int_0^1\!\!\int_0^1\rho_2(P)\,J\,ds\,dt=-\det(m,n).$$
+  Let $h(x)=\int_0^x(\rho-1)$. It has the period $1$. Let $W(x,y)=(h(x)\rho(y),h(y))$. Then $W$ has the periods $1$ in $x$ and $y$, and $\frac{\partial W_1}{\partial x}+\frac{\partial W_2}{\partial y}=\rho_2-1$. Write $P=(P_1,P_2)$. As $\partial_sP$ depends only on $s$ and $\partial_tP$ only on $t$, one computes
+  $$(\rho_2(P)-1)J=\partial_s\bigl(W_1(P)\partial_tP_2-W_2(P)\partial_tP_1\bigr)-\partial_t\bigl(W_1(P)\partial_sP_2-W_2(P)\partial_sP_1\bigr).$$
+  The functions in brackets have the period $1$ in $s$ and in $t$, because $P(s+1,t)=P(s,t)+m$ and $P(s,t+1)=P(s,t)-n$. So the integral of the right side over the square is $0$. Finally $\iint J=-\det\bigl(\int_0^1\gamma',\int_0^1\delta'\bigr)=-\det(m,n)$.
+
+  *Step 2.* Parts (a) and (b) hold. At a meeting $J\ne0$. By [[ana.contract.inverse-function]] the meetings are isolated, and they form a closed set with the period $1$ in both directions, so there are finitely many in a period. A shift of the parameters changes nothing, so let none have $s=0$ or $t=0$. Choose disjoint neighbourhoods $U$ of them in the open square that $P$ maps bijectively to discs with the radius $\eta<\frac12$ around lattice points, with $J\ne0$ on $U$. In the rest of the square $P$ has a positive distance $\eta'$ from $\mathbb Z^2$. Choose $\rho$ such that $\rho(x)=0$ if $x$ has a distance of more than $\frac12\min(\eta,\eta')$ from $\mathbb Z$. Then $\rho_2(P)=0$ outside the $U$, and by [[ana.lebesgue.change-of-variables]] the integral over $U$ is the sign of $J$ times $\int\rho_2=1$. So the sum of the signs of $J$ is $-\det(m,n)$. This is (a). A sum of $k$ numbers $\pm1$ has the parity of $k$, which gives (b).
+
+  *Step 3.* Part (c) holds. Multiply both curves by a small positive number, which changes neither the meetings nor the signs. So let $|\gamma(s)-\delta(t)|<1$ for all $s,t$. Then $\gamma(s)-\delta(t)\in\mathbb Z^2$ only for $\gamma(s)=\delta(t)$. Use the second step with $m=n=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.intersections.mod-two
+requires:
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Invert the difference of the curves near a meeting.
+- atom: ana.lebesgue.change-of-variables
+  capability: apply
+  reason: Compute the integral near a meeting.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\rho:\mathbb R\to[0,\infty)$ be continuously differentiable with the period $1$ and $\int_0^1\rho=1$,
+    and let $\rho_2(x,y)=\rho(x)\rho(y)$.
+  title: The two masses
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The plane
+  after:
+  - s2

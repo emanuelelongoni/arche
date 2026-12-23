@@ -1,0 +1,52 @@
+id: top.intersections.hopf-invariant.proof
+kind: proof
+cluster: top-intersections
+status: draft
+title: Proof by moving two fibres to a simple position
+gist: Pairs of different fibres can be moved into each other, and for one pair the crossings are counted.
+body: |-
+  *The idea*
+
+  The fibres that do not contain the centre of the projection correspond to the points of $\mathbb C$. A pair of different points of $\mathbb C$ can be moved to every other pair.
+
+  *The argument*
+
+  By [[geo.quaternions.hopf]] the fibre through $p$ is $\{pe^{is}\}$. As $q^{-1}pe^{is}$ runs through the fibre of $q^{-1}p$, we may replace $p,p',q$ by $q^{-1}p,q^{-1}p',1$. So let $q=1$. The condition says that the fibres of $p$, $p'$ and $1$ are different. So $1$ does not lie on the first two, and the curves are defined, smooth and disjoint.
+
+  *Step 1.* Each $p\in S^3$ outside the fibre of $1$ is $p=\frac{(w+j)e^{i\tau}}{\sqrt{1+|w|^2}}$ with exactly one $w\in\mathbb C$, and $p,p'$ lie in the same fibre if and only if $w=w'$. Write $p=z_1+jz_2$ with $z_1,z_2\in\mathbb C$. The fibre of $1$ is $z_2=0$. For $z_2\ne0$ put $w=\frac{z_1}{z_2}$ and $e^{i\tau}=\frac{z_2}{|z_2|}$. The factor $e^{is}$ on the right multiplies $z_1$ and $z_2$, so it does not change $w$.
+
+  *Step 2.* The number $\operatorname{lk}(\gamma,\delta)$ is the same for all pairs of different fibres. The factor $e^{i\tau}$ only shifts the parameter. Let $w\ne w'$ and $w_1\ne w_1'$ be two pairs in $\mathbb C$. There are $\alpha\ne0$ and $\beta$ in $\mathbb C$ with $w_1=\alpha w+\beta$ and $w_1'=\alpha w'+\beta$. Choose a path $\alpha_u$ from $1$ to $\alpha$ in $\mathbb C\setminus\{0\}$, and let $\beta_u=u\beta$. The pairs $\alpha_uw+\beta_u$, $\alpha_uw'+\beta_u$ consist of different points. So the curves belonging to them are disjoint, and they and their derivatives depend continuously on $u$. Use (b) of [[top.intersections.linking]].
+
+  *Step 3.* For $p=\cos\varphi+j\sin\varphi$ with $0<\varphi<\frac\pi2$ and $p'=j$ the linking number is $1$. Here $w=\cot\varphi$ and $w'=0$. As $ji=-k$, we have $\delta(t)=(0,\cos t,-\sin t)$ and
+  $$\gamma(s)=\frac{(\cos\varphi\sin s,\ \sin\varphi\cos s,\ -\sin\varphi\sin s)}{1-\cos\varphi\cos s}.$$
+  Project to the first two coordinates. If $\gamma(s)$ and $\delta(t)$ have the same projection, then $\sin s=0$. For $s=0$ the second coordinate of $\gamma$ is $\frac{\sin\varphi}{1-\cos\varphi}=\cot\frac\varphi2>1$, which is no value of $\cos t$. For $s=\pi$ it is $-\frac{\sin\varphi}{1+\cos\varphi}=-\tan\frac\varphi2$, so $\cos t=-\tan\frac\varphi2\in(-1,0)$. This gives two crossings, with $\sin t>0$ and $\sin t<0$. At $s=\pi$ the projection of $\gamma'$ is $\bigl(-\frac{\cos\varphi}{1+\cos\varphi},0\bigr)$, and that of $\delta'$ is $(0,-\sin t)$. The determinant is $\frac{\cos\varphi\sin t}{1+\cos\varphi}\ne0$. The third coordinates are $0$ for $\gamma$ and $-\sin t$ for $\delta$. So $\gamma$ is above $\delta$ exactly for the crossing with $\sin t>0$. There the determinant is positive, and the sign is $+1$. By (c) of [[top.intersections.linking]] the linking number is $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.intersections.hopf-invariant
+requires:
+- atom: geo.quaternions.hopf
+  capability: apply
+  reason: Describe the fibres as circles.
+- atom: top.intersections.linking
+  capability: apply
+  reason: Deform the curves and count crossings.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each $p\in S^3$ outside the fibre of $1$ is $p=\frac{(w+j)e^{i\tau}}{\sqrt{1+|w|^2}}$ with exactly one
+    $w\in\mathbb C$, and $p,p'$ lie in the same fibre if and only if $w=w'$.
+  title: Coordinates for the fibres
+- id: s2
+  output: The number $\operatorname{lk}(\gamma,\delta)$ is the same for all pairs of different fibres.
+  title: Moving a pair
+  after:
+  - s1
+- id: s3
+  output: For $p=\cos\varphi+j\sin\varphi$ with $0<\varphi<\frac\pi2$ and $p'=j$ the linking number is $1$.
+  title: One pair

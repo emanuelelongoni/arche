@@ -1,0 +1,42 @@
+id: x.top.intersections.powers.solution
+kind: solution
+cluster: top-intersections
+status: draft
+title: The rotation on the border
+gist: The rotation along the border is minus two, and a simple zero contributes only one or minus one.
+body: |-
+  *The answer*
+
+  (a) The indices are $k$ and $-k$.
+
+  *The argument*
+
+  *Step 1.* The field $z^k$ has the index $k$ at $0$, and $\bar z^k$ has the index $-k$. On the circle $re^{it}$ the values are $r^ke^{ikt}$ and $r^ke^{-ikt}$.
+
+  *Step 2.* Part (b) holds. The field $\bar z^2$ has in $R$ the only zero $0$, and its index is $-2$. By [[top.intersections.rotation-sum]] the rotation along the border of $R$ is $-2$. This is also the rotation of $v$ along the border. So $v$ has a zero. In the second case the zeros of $v$ are isolated, because the derivative is invertible, so they are finitely many. By (b) of [[top.intersections.index]] each has the index $1$ or $-1$, and by [[top.intersections.rotation-sum]] the sum is $-2$. So there are at least two. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.top.intersections.powers
+requires:
+- atom: top.intersections.index
+  capability: apply
+  reason: Compute the rotation around a zero.
+- atom: top.intersections.rotation-sum
+  capability: apply
+  reason: Compare the border with the zeros.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The field $z^k$ has the index $k$ at $0$, and $\bar z^k$ has the index $-k$.
+  title: The powers
+- id: s2
+  output: Part (b) holds.
+  title: At least two zeros
+  after:
+  - s1

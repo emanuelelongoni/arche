@@ -1,0 +1,37 @@
+id: top.intersections.hopf-invariant
+kind: statement
+cluster: top-intersections
+status: draft
+title: The fibres of the Hopf map are linked once
+gist: Any two fibres of the Hopf map have the linking number one.
+body: |-
+  Let $S^3$ be the set of the quaternions of length $1$ and $h(q)=qi\bar q$ the Hopf map to the sphere $S^2$ of the pure quaternions of length $1$. The *stereographic projection* from $1$ is
+  $$\sigma:S^3\setminus\{1\}\to\mathbb R^3,\qquad\sigma(x_0+x_1i+x_2j+x_3k)=\frac{(x_1,x_2,x_3)}{1-x_0}.$$
+  For $q\in S^3$ let $\sigma_q(x)=\sigma(q^{-1}x)$, the projection from the point $q$.
+
+  Let $p,p'\in S^3$ with $h(p)\ne h(p')$, and let $q\in S^3$ be a point with $h(q)\ne h(p)$ and $h(q)\ne h(p')$. Then
+  $$\gamma(s)=\sigma_q(pe^{is}),\qquad\delta(t)=\sigma_q(p'e^{it})$$
+  are disjoint smooth closed curves in $\mathbb R^3$, and
+  $$\operatorname{lk}(\gamma,\delta)=1.$$
+
+  *Remark*
+
+  For a smooth map $S^3\to S^2$ and two values at which the derivative has the full rank, the linking number of the two inverse images is called the *Hopf invariant*. It depends only on the homotopy class of the map. This is not shown here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.quaternions.hopf
+  capability: read
+  reason: Know the Hopf map and its fibres.
+- atom: top.intersections.linking
+  capability: read
+  reason: Know the linking number of two closed curves in space.
+relations:
+- relation: illuminates
+  target: top.fibrations.linked
+  reason: There the linking is expressed by the fundamental group of the complement.
+parts:
+- id: remark
+  title: Remark

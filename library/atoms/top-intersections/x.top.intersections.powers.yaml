@@ -1,0 +1,27 @@
+id: x.top.intersections.powers
+kind: problem
+cluster: top-intersections
+status: draft
+title: Fields with a zero of higher order
+gist: The powers of a complex variable and of its conjugate have every integer as an index.
+body: |-
+  (a) Let $k\ge1$. Find the index at $0$ of the fields $z\mapsto z^k$ and $z\mapsto\bar z^k$ on $\mathbb C$.
+
+  (b) Let $R=\{x+iy:|x|\le1,|y|\le1\}$, and let $v:R\to\mathbb C$ be continuous with $v(z)=\bar z^2$ on the border of $R$. Show that $v$ has a zero. Suppose that $v$ has at each zero a derivative with a determinant different from $0$. Show that $v$ has at least two zeros.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.index
+  capability: read
+  reason: Know the index of an isolated zero.
+- atom: top.intersections.rotation-sum
+  capability: read
+  reason: Know the sum over the zeros in a rectangle.
+exercises:
+- atom: top.intersections.rotation-sum
+  capability: apply
+cue: named
+difficulty:
+- notation

@@ -1,0 +1,28 @@
+id: x.top.intersections.coil
+kind: problem
+cluster: top-intersections
+status: draft
+title: A coil around a circle
+gist: The linking number of a coil and the circle inside it is found by counting crossings.
+body: |-
+  Let $n\ge1$ be an integer, and let
+  $$\gamma_n(s)=\bigl((2+\cos ns)\cos s,\ (2+\cos ns)\sin s,\ \sin ns\bigr),\qquad\delta(t)=(2\cos t,2\sin t,0)$$
+  with the period $2\pi$.
+
+  (a) Compute $\operatorname{lk}(\gamma_n,\delta)$.
+
+  (b) Let $n\ne n'$. Show that $\gamma_n$ cannot be deformed into $\gamma_{n'}$ in the complement of the circle $\delta$. Here a deformation is a family of closed curves that are twice continuously differentiable and that are, together with their derivatives, continuous in all variables.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.intersections.linking
+  capability: read
+  reason: Know the linking number and the signs of crossings.
+exercises:
+- atom: top.intersections.linking
+  capability: apply
+cue: named
+difficulty:
+- notation

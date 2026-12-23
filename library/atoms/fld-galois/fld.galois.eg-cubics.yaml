@@ -11,7 +11,7 @@ body: |-
 
   *A full one*
 
-  Let $f=x^3-2$. Its discriminant is $-27\cdot4=-108$. This is not a square in $\mathbb Q$. So the group is $S_3$. Over the field $\mathbb Q(\sqrt{-3})$ the discriminant is a square, because $-108=(6\sqrt{-3})^2$. There the group is cyclic of order $3$.
+  Let $f=x^3-2$. It has no rational root, so it is irreducible over $\mathbb Q$. Its discriminant is $-27\cdot4=-108$. This is not a square in $\mathbb Q$. So the group is $S_3$. Over the field $\mathbb Q(\sqrt{-3})$ the discriminant is a square, because $-108=(6\sqrt{-3})^2$. The polynomial is still irreducible over this field: a root has degree $3$ over $\mathbb Q$, and so it does not lie in a field of degree $2$. There the group is cyclic of order $3$.
 source:
   path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
   original: true
@@ -25,3 +25,9 @@ parts:
   title: A cyclic one
 - id: a-full-one
   title: A full one
+lean:
+  path: lean/Arche/Lessons/Galois/Cubics.lean
+  declaration: Arche.Lessons.Galois.Cubics.examples
+  scope: The discriminant criterion gives the groups of both rational cubics and of X³ − 2 after adjoining a square
+    root of −3, with irreducibility checked by degree. Companion results prove generation by one root, the polynomial
+    root transformation, the doubling identity and the exhaustive cosine list.

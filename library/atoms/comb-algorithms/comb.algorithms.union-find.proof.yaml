@@ -106,3 +106,14 @@ hypotheses:
   used_in:
   - s4
   - s7
+lean:
+  path: lean/Arche/Lessons/Algorithms/UnionFind.lean
+  declaration: Arche.Lessons.Algorithms.UnionFind.union_find
+  scope: 'All of (a), (b) and the consequence for n ≤ 2^65536 (log* n ≤ 5, average at most 10 if m ≥ n). A state
+    is a parent and a rank for each of n ≥ 2 elements; find with path compression and link by rank are those of
+    comb.algorithms.forest, in any finite sequence from the initial state in which each link joins two different
+    roots u, v with r(u) ≤ r(v). Counted is, for each find, the number of parent steps to the root. It is also shown
+    that a find changes no root and no rank and that a link unites exactly two classes. As in the prose: ranks rise
+    along paths, disjoint sets of 2^r elements for the elements that reach rank r, the groups of ranks by the tower,
+    and the charging of steps to finds and to elements, kept as invariants of the sequence. The remark on Ackermann''s
+    function is not formalised.'

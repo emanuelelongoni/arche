@@ -76,3 +76,13 @@ hypotheses:
   used_in:
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Algorithms/Quicksort.lean
+  declaration: Arche.Lessons.Algorithms.Quicksort.quicksort_cost
+  scope: 'All of (a), (b), (c) and that the result is sorted. Quicksort is the stated deterministic comparison program;
+    every comparison is counted in the run that gives the result. For n ≥ 1 the average of this count over all n!
+    orders of any n different real numbers is exactly 2(n+1)H_n-4n, this is at most 2n ln n, no list needs more
+    than n(n-1)/2 comparisons, and an increasing list needs exactly that many. As in the prose: from the list of
+    questions of the run, two numbers are compared once if one of them stands first among the numbers between them
+    and otherwise never; the probability 2/(j-i+1) comes from exchanging two numbers; the sum over pairs by distance;
+    H_n ≤ 1+ln n by the integral. The expectation is written as the average over all permutations.'

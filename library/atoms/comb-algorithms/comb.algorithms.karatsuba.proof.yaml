@@ -75,3 +75,14 @@ hypotheses:
   - s1
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/Algorithms/Karatsuba.lean
+  declaration: Arche.Lessons.Algorithms.Karatsuba.karatsuba_count
+  scope: 'Both parts, for every commutative ring. The method is a program on lists of coefficients in which each
+    multiplication, addition and subtraction of coefficients passes through a counter; its result is proved to be
+    the list of the 2n-1 coefficients of the product. (a) For n=2^k it uses exactly 3^k multiplications and 6*3^k-8*2^k+2
+    additions and subtractions, from the recursion of step 2, where the coefficient of X^(2h-1) is only copied.
+    (b) For every n at least 1 zeros are added up to the next power of 2, and at most 21 n^(log_2 3) operations
+    are made; log_2 3 < 1.59 is proved from 3^100 < 2^159. Not formalised: the remark on whole numbers with the
+    example 12 times 34, the remark that commutativity is not needed, and the n^2 multiplications of the direct
+    method.'

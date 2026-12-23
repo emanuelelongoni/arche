@@ -65,3 +65,12 @@ hypotheses:
 - hypothesis: The numbers are different in (c).
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/Algorithms/MergeSort.lean
+  declaration: Arche.Lessons.Algorithms.MergeSort.merge_sort
+  scope: 'All of (a), (b), (c). Merge sort is a comparison program (Comparisons.lean): it names positions of the
+    input, learns about the real numbers there only from the answers less, equal, greater, and the count comes from
+    the same run as the result; counted is every comparison made. As in the prose: correctness and the p+q-1 comparisons
+    of merging, induction for (a), induction on k for n ≤ 2^k, and the certified bound of logic.complexity.sorting,
+    transferred to every comparison program that sorts n different numbers, for (c). The largest cost w for n different
+    numbers is shown to exist.'

@@ -68,3 +68,12 @@ hypotheses:
 - hypothesis: $1\le k\le n$.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Algorithms/Selection.lean
+  declaration: Arche.Lessons.Algorithms.Selection.selection
+  scope: 'For every n and 1 ≤ k ≤ n a comparison program that for every input of n different real numbers returns
+    the position of the k-th smallest (exactly k-1 numbers are smaller) after at most 40n comparisons, and the case
+    of the median, k = ⌈n/2⌉. The program is that of the prose: all pairs for n ≤ 50, medians of groups of five,
+    the pivot found by the same program, the two sides; all its comparisons are counted, in the same run. As in
+    the prose: 2|A| and 2|B| are at most 2n-3m, then induction. The recursion carries a bound n for its depth, which
+    is shown to suffice. The remark that sorting needs about n log n comparisons is not formalised here.'

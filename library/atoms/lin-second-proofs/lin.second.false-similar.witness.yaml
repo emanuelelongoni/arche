@@ -1,0 +1,24 @@
+id: lin.second.false-similar.witness
+kind: witness
+cluster: lin-second-proofs
+status: draft
+title: Two blocks or three
+gist: Two nilpotent matrices of size four with square zero have different ranks.
+body: |-
+  Let $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$, and let $A$ and $B$ be the $4\times4$ matrices with the diagonal blocks $N,N$ and $N,0,0$. Both have the characteristic polynomial $x^4$. Both are different from $0$ and have the square $0$. So both have the minimal polynomial $x^2$. But $A$ has the rank $2$ and $B$ the rank $1$. Similar matrices have the same rank.
+
+  *What is true*
+
+  For $n\le3$ the claim is true. For an eigenvalue $\lambda$ the characteristic polynomial gives the total size of its Jordan blocks and the minimal polynomial the size of the largest one. If the total size is at most $3$, this determines all sizes. In general one needs the ranks of all powers $(A-\lambda)^k$. Over any field the complete list of the invariant factors decides, of which the minimal polynomial is the last and the characteristic polynomial the product.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: lin.second.false-similar
+requires:
+- atom: lin.second.false-similar
+  capability: read
+  reason: Test the claim on nilpotent matrices.
+parts:
+- id: what-is-true
+  title: What is true

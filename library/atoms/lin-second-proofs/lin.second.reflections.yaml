@@ -1,0 +1,22 @@
+id: lin.second.reflections
+kind: statement
+cluster: lin-second-proofs
+status: draft
+title: At most n reflections
+gist: Every isometry of a nondegenerate quadratic space is a product of at most as many reflections as the dimension.
+body: |-
+  (Cartan, Dieudonné) Let $q$ be a nondegenerate quadratic form on a space $V$ of finite dimension $n$ over a field $K$ with $1+1\ne0$. Every isometry of $V$ is a product of at most $n$ reflections, where the identity is the product of none.
+
+  The number $n$ is best possible: $-1$ is not a product of fewer than $n$ reflections.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.reflections-generate
+  capability: read
+  reason: Know that reflections generate the group of isometries.
+relations:
+- relation: generalises
+  target: lin.forms.reflections-generate
+  reason: The bound there is twice as large.

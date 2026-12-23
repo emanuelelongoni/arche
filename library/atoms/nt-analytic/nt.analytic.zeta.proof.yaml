@@ -1,0 +1,49 @@
+id: nt.analytic.zeta.proof
+kind: proof
+cluster: nt-analytic
+status: draft
+title: Every integer has one factorisation
+gist: Multiply out the geometric series of the first primes, and each integer made of these primes appears once.
+body: |-
+  *The idea*
+
+  The formula $\frac1{1-p^{-s}}=1+p^{-s}+p^{-2s}+\cdots$ turns the product into a sum over all products of prime powers.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $\operatorname{Re}s\ge\sigma>1$ we have $|n^{-s}|\le n^{-\sigma}$, and $\sum n^{-\sigma}$ converges. So the convergence is uniform there. Use [[ana.complex.morera]].
+
+  *Step 2.* Part (b) holds. Let $\sigma=\operatorname{Re}s$. Finitely many absolutely convergent series may be multiplied out. So $\prod_{p\le N}\frac1{1-p^{-s}}$ is the sum of $n^{-s}$ over all $n$ whose prime factors are at most $N$. All $n\le N$ are among them. So the product differs from $\zeta(s)$ by at most $\sum_{n>N}n^{-\sigma}\to0$. For the last claim, $\prod_{p\le N}|1-p^{-s}|\le\prod_{p\le N}(1+p^{-\sigma})\le\zeta(\sigma)$. So the products have an absolute value of at least $\frac1{\zeta(\sigma)}>0$, and so has the limit.
+
+  *Step 3.* Part (c) holds. The products converge uniformly for $\operatorname{Re}s\ge\sigma>1$. So by [[ana.complex.morera]] the derivatives converge too, and
+  $$-\frac{\zeta'(s)}{\zeta(s)}=\sum_p\frac{\ln p\;p^{-s}}{1-p^{-s}}=\sum_p\sum_{k\ge1}\frac{\ln p}{p^{ks}}.\qquad$$
+  This double series converges absolutely, and it is the sum in (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.analytic.zeta
+requires:
+- atom: ana.complex.morera
+  capability: apply
+  reason: Show that the series and its derivative may be computed term by term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Convergence
+- id: s2
+  output: Part (b) holds.
+  title: The product
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The logarithmic derivative
+  after:
+  - s1
+  - s2

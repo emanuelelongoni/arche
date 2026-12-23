@@ -1,0 +1,41 @@
+id: nt.analytic.line-one.proof
+kind: proof
+cluster: nt-analytic
+status: draft
+title: Three, four and one
+gist: A zero at 1+it would force a second pole at 1+2it, because of an inequality for the cosine.
+body: |-
+  *The idea*
+
+  A zero at $1+it$ means that $p^{it}$ is near $-1$ for most primes. Then $p^{2it}$ is near $1$, and $\zeta$ would have a pole at $1+2it$.
+
+  *The argument*
+
+  *Step 1.* For $\sigma>1$ and real $t$ we have $|\zeta(\sigma)^3\zeta(\sigma+it)^4\zeta(\sigma+2it)|\ge1$. For $|z|<1$ we have $-\ln|1-z|=\operatorname{Re}\sum_{k\ge1}\frac{z^k}k$. So by [[nt.analytic.zeta]] (b)
+  $$\ln|\zeta(\sigma+it)|=\sum_p\sum_{k\ge1}\frac{\cos(kt\ln p)}{k\,p^{k\sigma}}.$$
+  So the logarithm of the left side is $\sum_p\sum_k\frac{3+4\cos\theta+\cos2\theta}{k\,p^{k\sigma}}$ with $\theta=kt\ln p$. And $3+4\cos\theta+\cos2\theta=2(1+\cos\theta)^2\ge0$.
+
+  *Step 2.* Suppose $\zeta(1+it)=0$ with $t\ne0$. Let $\sigma\to1$. Then $(\sigma-1)\zeta(\sigma)\to1$, $\frac{\zeta(\sigma+it)}{\sigma-1}$ has a finite limit, and $\zeta(\sigma+2it)$ is bounded. So the product in the first step is $\sigma-1$ times a bounded function and tends to $0$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.analytic.line-one
+requires:
+- atom: nt.analytic.zeta
+  capability: apply
+  reason: Write the logarithm as a sum over primes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $\sigma>1$ and real $t$ we have $|\zeta(\sigma)^3\zeta(\sigma+it)^4\zeta(\sigma+2it)|\ge1$.
+  title: An inequality
+- id: s2
+  output: Suppose $\zeta(1+it)=0$ with $t\ne0$.
+  title: A zero is impossible
+  after:
+  - s1

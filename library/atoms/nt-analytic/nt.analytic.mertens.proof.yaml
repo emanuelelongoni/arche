@@ -1,0 +1,49 @@
+id: nt.analytic.mertens.proof
+kind: proof
+cluster: nt-analytic
+status: draft
+title: Summation by parts
+gist: Divide the known sum with logarithms by ln x and write the difference as an integral.
+body: |-
+  *The idea*
+
+  For $u\ge2$ we have $\frac1{\ln p}=\frac1{\ln x}+\int_p^x\frac{du}{u\ln^2u}$.
+
+  *The argument*
+
+  Let $A(x)=\sum_{p\le x}\frac{\ln p}p=\ln x+r(x)$ with $|r(x)|\le4$ by [[nt.functions.mertens-first]].
+
+  *Step 1.* Part (a) holds. By the formula in the idea
+  $$\sum_{p\le x}\frac1p=\frac{A(x)}{\ln x}+\int_2^x\frac{A(u)}{u\ln^2u}du=1+\frac{r(x)}{\ln x}+\int_2^x\frac{du}{u\ln u}+\int_2^x\frac{r(u)}{u\ln^2u}du.$$
+  The first integral is $\ln\ln x-\ln\ln2$. The second one converges for $x\to\infty$, and the rest from $x$ on is at most $4\int_x^\infty\frac{du}{u\ln^2u}=\frac4{\ln x}$. So the claim holds with $C=8$.
+
+  *Step 2.* Part (b) holds. We have $-\ln\bigl(1-\frac1p\bigr)=\frac1p+q_p$ with $0<q_p=\sum_{k\ge2}\frac1{kp^k}\le\frac1{2p(p-1)}$, so $\sum q_p$ converges. So by (a) the logarithm of the expression in (b) converges. $\blacksquare$
+
+  *Remarks*
+
+  The limit in (b) is $e^{-\gamma}$ with Euler's constant $\gamma$. This is a theorem of Mertens. It is not proved here.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.analytic.mertens
+requires:
+- atom: nt.functions.mertens-first
+  capability: apply
+  reason: Know the sum of ln p / p up to a bounded error.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The sum
+- id: s2
+  output: Part (b) holds.
+  title: The product
+  after:
+  - s1

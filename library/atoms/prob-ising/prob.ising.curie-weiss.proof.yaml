@@ -1,0 +1,79 @@
+id: prob.ising.curie-weiss.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: Count the configurations with a given mean
+gist: The number of configurations grows exponentially with the entropy, and the largest exponent wins.
+body: |-
+  *The idea*
+
+  The weight depends only on the mean $m$ of the spins. There are about $e^{ns(m)}$ configurations with this mean, each with the weight $e^{n(\beta m^2/2+hm)}$. So the value $m$ has the total weight $e^{n\varphi(m)}$, up to a factor that hardly matters.
+
+  *The argument*
+
+  *Step 1.* Let $0\le k\le n$ and $m=\frac{2k}n-1$; the number $\binom nk$ of the configurations with $M_n=m$ satisfies $\frac1{n+1}e^{ns(m)}\le\binom nk\le e^{ns(m)}$. Let $p=\frac kn=\frac{1+m}2$, and let $b_j=\binom njp^j(1-p)^{n-j}$ for $0\le j\le n$, with $0^0=1$. These numbers have the sum $1$, and $b_k=\binom nke^{-ns(m)}$. So the upper bound holds. We show that $b_k$ is the largest of the $n+1$ numbers. Then $b_k\ge\frac1{n+1}$. For $k=0$ and $k=n$ we have $b_k=1$. Let $0<k<n$. For $0\le j<n$
+  $$\frac{b_{j+1}}{b_j}=\frac{(n-j)k}{(j+1)(n-k)},$$
+  and this is at least $1$ exactly if $(j+1)n\le k(n+1)$, that is $j+1\le k+\frac kn$. As $0<\frac kn<1$, this holds exactly for $j+1\le k$. So the numbers grow up to $b_k$ and then fall.
+
+  *Step 2.* The numbers $\frac1n\log Z_n$ tend to the largest value $\Phi$ of $\varphi$ on $[-1,1]$. The function $\varphi$ is continuous on $[-1,1]$, so by [[ana.cont.extreme]] it has a largest value. Let $\Phi_n$ be its largest value at the points $\frac{2k}n-1$ with $0\le k\le n$. By the first step
+  $$\frac1{n+1}e^{n\Phi_n}\le Z_n\le(n+1)e^{n\Phi},$$
+  since $Z_n$ is a sum of $n+1$ terms $\binom nke^{n(\beta m^2/2+hm)}$. Each point of $[-1,1]$ has a distance of at most $\frac2n$ from one of these points, and $\varphi$ is continuous. So $\Phi_n\to\Phi$. As $\frac1n\log(n+1)\to0$, the claim follows.
+
+  *Step 3.* Let $C\subseteq[-1,1]$, and let $c<\Phi$ be a number with $\varphi(m)\le c$ for all $m\in C$; then the probability of $M_n\in C$ tends to $0$. By the first step it is at most $(n+1)e^{nc}/Z_n\le(n+1)^2e^{-n(\Phi_n-c)}$. As $\Phi_n\to\Phi>c$, this tends to $0$.
+
+  *Step 4.* For $h=0$ and $\beta\le1$ the function $\varphi$ is strictly decreasing on $[0,1]$; for $h=0$ and $\beta>1$ there is exactly one $m^*\in(0,1)$ with $m^*=\tanh(\beta m^*)$, and $\varphi$ is strictly increasing on $[0,m^*]$ and strictly decreasing on $[m^*,1]$. For $0\le m<1$
+  $$\varphi'(m)=\beta m-\frac12\log\frac{1+m}{1-m},\qquad\varphi''(m)=\beta-\frac1{1-m^2},$$
+  and $\frac12\log\frac{1+m}{1-m}=u$ means $m=\tanh u$. So $\varphi'(m)=0$ exactly if $m=\tanh(\beta m)$. We have $\varphi'(0)=0$. If $\beta\le1$, then $\varphi''(m)<0$ for $0<m<1$, so $\varphi'(m)<0$ there, and $\varphi$ decreases. Let $\beta>1$ and $r=\sqrt{1-1/\beta}$. On $[0,r]$ the function $\varphi'$ is strictly increasing, so it is positive on $(0,r]$. On $[r,1)$ it is strictly decreasing, and it tends to $-\infty$ for $m\to1$. So it has exactly one zero $m^*$ in $(0,1)$, it is positive before and negative after it. As $\varphi$ is continuous on $[0,1]$, the claim follows.
+
+  *Step 5.* For $h=0$ and $\beta\le1$ the mean $M_n$ tends to $0$ in probability, and for $h=0$ and $\beta>1$ its absolute value tends to $m^*$ in probability, with both signs equally likely. For $h=0$ we have $\varphi(-m)=\varphi(m)$. In (b) the fourth step says that $\varphi(m)\le\varphi(\varepsilon)<\varphi(0)=\Phi$ for $\varepsilon\le|m|\le1$, if $\varepsilon\le1$. Use the third step. For $\varepsilon>1$ the event is empty. In (c) let $C$ be the set of the $m$ with $\bigl||m|-m^*\bigr|\ge\varepsilon$. On $C$ the values of $\varphi$ are at most the larger one of $\varphi(m^*-\varepsilon)$ and $\varphi(m^*+\varepsilon)$, where a point outside $[0,1]$ is left out. Both are less than $\varphi(m^*)=\Phi$. If both are left out, $C$ is empty. Again use the third step. The two events at the end are disjoint for $\varepsilon<m^*$, they have the same probability, since $\sigma$ and $-\sigma$ have the same weight, and together they are the event $\bigl||M_n|-m^*\bigr|\le\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.curie-weiss
+requires:
+- atom: ana.cont.extreme
+  capability: apply
+  reason: A continuous function on a closed interval has a largest value.
+- atom: prob.ising.model
+  capability: apply
+  reason: Group the configurations by their mean spin.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $0\le k\le n$ and $m=\frac{2k}n-1$; the number $\binom nk$ of the configurations with $M_n=m$ satisfies
+    $\frac1{n+1}e^{ns(m)}\le\binom nk\le e^{ns(m)}$.
+  title: The number of configurations
+- id: s2
+  output: The numbers $\frac1n\log Z_n$ tend to the largest value $\Phi$ of $\varphi$ on $[-1,1]$.
+  title: The partition function
+  after:
+  - s1
+- id: s3
+  output: Let $C\subseteq[-1,1]$, and let $c<\Phi$ be a number with $\varphi(m)\le c$ for all $m\in C$; then the
+    probability of $M_n\in C$ tends to $0$.
+  title: Unlikely values
+  after:
+  - s2
+- id: s4
+  output: For $h=0$ and $\beta\le1$ the function $\varphi$ is strictly decreasing on $[0,1]$; for $h=0$ and $\beta>1$
+    there is exactly one $m^*\in(0,1)$ with $m^*=\tanh(\beta m^*)$, and $\varphi$ is strictly increasing on $[0,m^*]$
+    and strictly decreasing on $[m^*,1]$.
+  title: Where the largest value lies
+- id: s5
+  output: For $h=0$ and $\beta\le1$ the mean $M_n$ tends to $0$ in probability, and for $h=0$ and $\beta>1$ its
+    absolute value tends to $m^*$ in probability, with both signs equally likely.
+  title: The two cases
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $h=0$
+  used_in:
+  - s4
+  - s5
+  note: A field chooses one of the two signs.

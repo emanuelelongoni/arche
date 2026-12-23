@@ -1,0 +1,63 @@
+id: prob.ising.uniqueness.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: Everything lies between minus and plus
+gist: Boundary spins act like fields, so plus gives the largest averages, and if plus and minus agree at one spin
+  they agree everywhere.
+body: |-
+  *The idea*
+
+  Compare any Gibbs measure with the two extreme ones. A single spin has the same average under plus and minus if $m(\beta)=0$. The order between the measures then forces equality for all local functions.
+
+  *The argument*
+
+  *Step 1.* For each Gibbs measure $\mu$ and each increasing local $f$ we have $\mu^-(f)\le\mu(f)\le\mu^+(f)$. Let $f$ depend on the spins in $A$, and let $A\subseteq\Lambda_n$. Let $\eta\in\Omega$. The fields of the boundary condition $\eta$ are at most those of the plus condition and at least those of the minus condition. By part (c) of [[prob.ising.fkg]]
+  $$\langle f\rangle^-_{\Lambda_n,\beta}\le\langle f\rangle^\eta_{\Lambda_n,\beta}\le\langle f\rangle^+_{\Lambda_n,\beta}.$$
+  Integrate over $\eta$ with respect to $\mu$. By the condition for Gibbs measures the middle becomes $\mu(f)$. For $n\to\infty$ the two sides tend to $\mu^-(f)$ and $\mu^+(f)$.
+
+  *Step 2.* If $m(\beta)=0$, then $\mu^+$ is the only Gibbs measure. For $x\in\mathbb Z^d$ let $u_x=\frac{1+\sigma_x}2\in\{0,1\}$, and for finite $A$ let $u_A=\prod_{x\in A}u_x$, with $u_\varnothing=1$. These functions are increasing. The function $g=\sum_{x\in A}u_x-u_A$ is increasing too: if one $u_x$ with $x\in A$ changes from $0$ to $1$, the sum grows by $1$ and $u_A$ by at most $1$. By (a) $\mu^-(g)\le\mu^+(g)$, so
+  $$0\le\mu^+(u_A)-\mu^-(u_A)\le\sum_{x\in A}\bigl(\mu^+(u_x)-\mu^-(u_x)\bigr)=\sum_{x\in A}\mu^+(\sigma_x).$$
+  The last equation holds because $\mu^-(\sigma_x)=-\mu^+(\sigma_x)$. By invariance under translations $\mu^+(\sigma_x)=\mu^+(\sigma_0)=m(\beta)=0$. So $\mu^-(u_A)=\mu^+(u_A)$ for all finite $A$. If $\mu$ is any Gibbs measure, (a) gives $\mu(u_A)=\mu^+(u_A)$. The indicator of a cylinder is a product of factors $u_x$ and $1-u_x$, so it is a linear combination of functions $u_A$. So $\mu$ and $\mu^+$ agree on all cylinders. By [[prob.ising.consistent]] they are equal.
+
+  *Step 3.* If $m(\beta)\ne0$, there are at least two Gibbs measures. Then $\mu^+(\sigma_0)=m(\beta)>0$ and $\mu^-(\sigma_0)=-m(\beta)<0$, so $\mu^+\ne\mu^-$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.uniqueness
+requires:
+- atom: prob.ising.fkg
+  capability: apply
+  reason: Larger boundary spins mean larger fields, and these raise the averages of increasing functions.
+- atom: prob.ising.gibbs-existence
+  capability: apply
+  reason: The two extreme measures are limits for growing boxes and do not change under translations.
+- atom: prob.ising.consistent
+  capability: apply
+  reason: A measure is determined by its values on cylinders.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each Gibbs measure $\mu$ and each increasing local $f$ we have $\mu^-(f)\le\mu(f)\le\mu^+(f)$.
+  title: Between minus and plus
+- id: s2
+  output: If $m(\beta)=0$, then $\mu^+$ is the only Gibbs measure.
+  title: Zero magnetisation
+  after:
+  - s1
+- id: s3
+  output: If $m(\beta)\ne0$, there are at least two Gibbs measures.
+  title: Positive magnetisation
+hypotheses:
+- hypothesis: $\mu$ is a Gibbs measure
+  used_in:
+  - s1
+- hypothesis: The couplings are at least $0$
+  used_in:
+  - s1
+  note: So larger spins outside pull the spins inside upwards.

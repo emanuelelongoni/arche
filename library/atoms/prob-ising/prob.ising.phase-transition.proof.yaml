@@ -1,0 +1,62 @@
+id: prob.ising.phase-transition.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: Monotone in the box and in the temperature
+gist: Fixing more spins at plus can only help, so the limits exist, and the two extreme temperatures are known.
+body: |-
+  *The idea*
+
+  Plus boundary conditions on the small box arise from the large box by requiring that all spins between the two boxes are $1$. This requirement is positively correlated with $\sigma^A$.
+
+  *The argument*
+
+  *Step 1.* The average $\langle\sigma^A\rangle^+_{\Lambda,\beta}$ does not increase when $\Lambda$ grows, and it does not decrease when $\beta\ge0$ grows. In the model on $\Lambda'$ with plus boundary conditions let $e(\sigma)=\prod_{y\in\Lambda'\setminus\Lambda}\frac{1+\sigma_y}2$. This is $1$ if all spins in $\Lambda'\setminus\Lambda$ are $1$, and $0$ otherwise. For the configurations with $e(\sigma)=1$ the weight is a constant factor times the weight of the restriction to $\Lambda$ with plus boundary conditions. So $\langle\sigma^A\rangle^+_{\Lambda,\beta}=\langle\sigma^Ae\rangle/\langle e\rangle$, with averages for $\Lambda'$ on the right side. If one multiplies out, $e$ is a sum of products $\sigma^B$ with positive coefficients. All couplings and fields are at least $0$. By part (b) of [[prob.ising.griffiths]] $\langle\sigma^A\sigma^B\rangle\ge\langle\sigma^A\rangle\langle\sigma^B\rangle$, so $\langle\sigma^Ae\rangle\ge\langle\sigma^A\rangle\langle e\rangle$. This is the first claim. If $\beta$ is replaced by $\beta'\ge\beta$, no coupling and no field becomes smaller. So part (c) of [[prob.ising.griffiths]] gives the second claim.
+
+  *Step 2.* The limit $m(\beta)$ exists, lies between $0$ and $1$, does not decrease with $\beta$, and is $0$ if $2d\tanh\beta<1$. By the first step the numbers $\langle\sigma_0\rangle^+_{\Lambda_n,\beta}$ do not increase with $n$. By part (a) of [[prob.ising.griffiths]] they are at least $0$, and they are at most $1$. So the limit exists. A limit of functions of $\beta$ that do not decrease does not decrease. Let $\theta=2d\tanh\beta<1$. Every point that can be reached from $0$ by at most $n$ steps lies in $\Lambda_n$. So [[prob.ising.high-temperature]] gives $\langle\sigma_0\rangle^+_{\Lambda_n,\beta}\le\theta^{n+1}\to0$.
+
+  *Step 3.* For $d=2$ the number $\beta_c=\sup\{\beta\ge0:m(\beta)=0\}$ has the properties in (c). For $0<\beta\le\frac14$ we have $4\tanh\beta<4\beta\le1$, so $m(\beta)=0$. For $\beta\ge1$ we have $m(\beta)\ge\frac9{10}$ by [[prob.ising.peierls]]. So the set contains $\frac14$, and all its members are less than $1$. So $\frac14\le\beta_c\le1$. If $\beta<\beta_c$, there is $\beta'>\beta$ in the set, and $0\le m(\beta)\le m(\beta')=0$. If $\beta>\beta_c$, then $\beta$ is not in the set, and $m(\beta)>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.phase-transition
+requires:
+- atom: prob.ising.griffiths
+  capability: apply
+  reason: Compare boxes and temperatures for nonnegative interactions.
+- atom: prob.ising.high-temperature
+  capability: apply
+  reason: The magnetisation vanishes for small inverse temperatures.
+- atom: prob.ising.peierls
+  capability: apply
+  reason: The magnetisation is positive for large inverse temperatures.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The average $\langle\sigma^A\rangle^+_{\Lambda,\beta}$ does not increase when $\Lambda$ grows, and it
+    does not decrease when $\beta\ge0$ grows.
+  title: Monotonicity
+- id: s2
+  output: The limit $m(\beta)$ exists, lies between $0$ and $1$, does not decrease with $\beta$, and is $0$ if $2d\tanh\beta<1$.
+  title: The limit
+  after:
+  - s1
+- id: s3
+  output: For $d=2$ the number $\beta_c=\sup\{\beta\ge0:m(\beta)=0\}$ has the properties in (c).
+  title: The critical value
+  after:
+  - s2
+hypotheses:
+- hypothesis: The boundary spins are $1$
+  used_in:
+  - s1
+  note: So all fields are at least $0$.
+- hypothesis: $d=2$
+  used_in:
+  - s3
+  note: In dimension one there is no transition.

@@ -1,0 +1,53 @@
+id: prob.ising.contraction.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: The product of the two roots
+gist: On the diagonal one gets a quadratic polynomial, and the product of its roots has absolute value at least
+  one.
+body: |-
+  *The idea*
+
+  Put $z=w$. For (b) multiply the given polynomial by $1+az+aw+zw$ in two new variables, and contract the variables in pairs.
+
+  *The argument*
+
+  *Step 1.* If $A+Bz+Cw+Dzw$ has no zero with $|z|,|w|<1$, then $|A|\ge|D|$ and $A\ne0$, and so $A+Dz\ne0$ for $|z|<1$. With $z=w=0$ we get $A\ne0$. If $D=0$, all is clear. Let $D\ne0$. For $z=w$ the polynomial is $A+(B+C)z+Dz^2$. It has two complex roots, and both have absolute value at least $1$. Their product is $A/D$. So $|A|\ge|D|$. For $|z|<1$ we get $|Dz|<|D|\le|A|$.
+
+  *Step 2.* For $-1\le a\le1$ we have $1+az+aw+zw\ne0$ if $|z|<1$ and $|w|<1$. The sum is $(1+aw)+(a+w)z$. We have
+  $$|1+aw|^2-|a+w|^2=(1-a^2)(1-|w|^2)\ge0.$$
+  Also $|aw|<1$, so $1+aw\ne0$. So $|(a+w)z|\le|1+aw|\,|z|<|1+aw|$.
+
+  *Step 3.* If $A+Bz+Cw+Dzw$ has no zero with $|z|,|w|<1$ and $-1\le a\le1$, then $A+aBz+aCw+Dzw$ has none either. Consider the product
+  $$(A+Bz_1+Cw_1+Dz_1w_1)(1+az_2+aw_2+z_2w_2).$$
+  It is not $0$ if all four variables have absolute value less than $1$. For fixed $w_1,w_2$ it is $\bigl((A+Cw_1)+(B+Dw_1)z_1\bigr)\bigl((1+aw_2)+(a+w_2)z_2\bigr)$. By the first step, applied to $z_1,z_2$,
+  $$(A+Cw_1)(1+aw_2)+(B+Dw_1)(a+w_2)z\ne0\qquad\text{for }|z|<1.$$
+  Now fix $z$ and regard this as a polynomial in $w_1$ and $w_2$. Its term without variables is $A+aBz$, and the coefficient of $w_1w_2$ is $aC+Dz$. By the first step again, $(A+aBz)+(aC+Dz)w\ne0$ for $|w|<1$. This is the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.contraction
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A+Bz+Cw+Dzw$ has no zero with $|z|,|w|<1$, then $|A|\ge|D|$ and $A\ne0$, and so $A+Dz\ne0$ for $|z|<1$.
+  title: Drop the mixed terms
+- id: s2
+  output: For $-1\le a\le1$ we have $1+az+aw+zw\ne0$ if $|z|<1$ and $|w|<1$.
+  title: A special polynomial
+- id: s3
+  output: If $A+Bz+Cw+Dzw$ has no zero with $|z|,|w|<1$ and $-1\le a\le1$, then $A+aBz+aCw+Dzw$ has none either.
+  title: Multiply and contract twice
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $-1\le a\le1$
+  used_in:
+  - s2
+  note: For $a>1$ the special polynomial has zeros in the discs.

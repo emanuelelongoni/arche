@@ -1,0 +1,63 @@
+id: prob.ising.fkg.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: Apply the inequality for four functions
+gist: Two of the functions carry the factors f and g, and the third one carries both.
+body: |-
+  *The idea*
+
+  A configuration is the same as the set of the points with the spin $1$. Then $\vee$ is the union and $\wedge$ the intersection.
+
+  *The argument*
+
+  *Step 1.* If $\mu\ge0$ satisfies the condition for $\vee$ and $\wedge$, the inequality in (a) holds for all increasing $f$ and $g$. If one adds a constant to $f$, both sides change by the same number, namely this constant times $\sum g\mu\sum\mu$. The same holds for $g$. So we may assume $f\ge0$ and $g\ge0$. Then
+  $$f(\sigma)\mu(\sigma)\,g(\tau)\mu(\tau)\le(fg\mu)(\sigma\vee\tau)\,\mu(\sigma\wedge\tau),$$
+  because $f(\sigma)\le f(\sigma\vee\tau)$ and $g(\tau)\le g(\sigma\vee\tau)$. By [[prob.ising.four-functions]] with the functions $f\mu$, $g\mu$, $fg\mu$ and $\mu$ the claim follows.
+
+  *Step 2.* If $J_{xy}\ge0$ for all pairs, then $w(\sigma)w(\tau)\le w(\sigma\vee\tau)w(\sigma\wedge\tau)$. For each point the larger and the smaller one of $\sigma_x,\tau_x$ have the sum $\sigma_x+\tau_x$. So the fields contribute the same to both sides. For a pair $x,y$ we claim
+  $$(\sigma\vee\tau)_x(\sigma\vee\tau)_y+(\sigma\wedge\tau)_x(\sigma\wedge\tau)_y\ge\sigma_x\sigma_y+\tau_x\tau_y.$$
+  If one of $\sigma,\tau$ is at least as large as the other one at both points, there is equality. Otherwise, after exchanging the names, $\sigma_x>\tau_x$ and $\sigma_y<\tau_y$. The left side minus the right side is then $\sigma_x\tau_y+\tau_x\sigma_y-\sigma_x\sigma_y-\tau_x\tau_y=(\sigma_x-\tau_x)(\tau_y-\sigma_y)>0$. Multiply by $J_{xy}$, add, and take the exponential. So the condition in (a) holds, and division by $Z^2$ gives (b).
+
+  *Step 3.* If $h'_x\ge h_x$ for all $x$, then $\langle f\rangle$ does not decrease for increasing $f$. Let $g(\sigma)=\exp\bigl(\sum_x(h'_x-h_x)\sigma_x\bigr)$. This function is increasing, and the new weight is $gw$. So the new average is $\langle fg\rangle/\langle g\rangle$, and by (b) it is at least $\langle f\rangle$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.fkg
+requires:
+- atom: prob.ising.four-functions
+  capability: apply
+  reason: Pass from pairs of configurations to the sums.
+- atom: prob.ising.model
+  capability: apply
+  reason: Compare the exponents of four weights.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\mu\ge0$ satisfies the condition for $\vee$ and $\wedge$, the inequality in (a) holds for all increasing
+    $f$ and $g$.
+  title: Increasing functions
+- id: s2
+  output: If $J_{xy}\ge0$ for all pairs, then $w(\sigma)w(\tau)\le w(\sigma\vee\tau)w(\sigma\wedge\tau)$.
+  title: The weights of the Ising model
+  after:
+  - s1
+- id: s3
+  output: If $h'_x\ge h_x$ for all $x$, then $\langle f\rangle$ does not decrease for increasing $f$.
+  title: Larger fields
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\mu$ satisfies the lattice condition
+  used_in:
+  - s1
+- hypothesis: $J_{xy}\ge0$
+  used_in:
+  - s2
+  - s3
+  note: The fields may have any sign.

@@ -1,0 +1,57 @@
+id: prob.ising.lee-yang.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: Add one coupling at a time
+gist: Without couplings the polynomial is a product of factors 1 + z, and each new coupling is a contraction that
+  keeps the discs free of zeros.
+body: |-
+  *The idea*
+
+  The theorem is easier for many variables than for one. With separate variables the couplings can be put in one after the other.
+
+  *The argument*
+
+  *Step 1.* If $|z_x|<1$ for all $x$, then $P(z)\ne0$. Begin with all couplings $0$. Then $P(z)=\prod_x(1+z_x)\ne0$. Now suppose that the claim holds for some couplings with $J_{xy}=0$ for a certain pair, and let $J_{xy}>0$ be added. Fix all variables except $z_x$ and $z_y$, with absolute values less than $1$. The old polynomial has the form $A+Bz_x+Cz_y+Dz_xz_y$. The sets $S$ that contain exactly one of the points $x,y$ belong to $B$ and $C$. Their terms get the factor $a=e^{-2J_{xy}}$, and the others do not change. So the new polynomial is $A+aBz_x+aCz_y+Dz_xz_y$ with $0<a<1$. By [[prob.ising.contraction]] it is not $0$ for $|z_x|,|z_y|<1$. After finitely many pairs all couplings have their values.
+
+  *Step 2.* If $p(z)=0$, then $|z|=1$. Let $n=|V|\ge1$. By the first step $|z|\ge1$, so $z\ne0$. A set $S$ and its complement have the same product of the numbers $e^{-2J_{xy}}$. So $p(z)=z^np(1/z)$ for $z\ne0$. So $p(1/z)=0$, and again by the first step $|1/z|\ge1$.
+
+  *Step 3.* We have $Z(h)=\exp\bigl(\sum J_{xy}+h|V|\bigr)p(e^{-2h})$ for every complex $h$, and $Z(h)=0$ implies $\operatorname{Re}h=0$. Let $S$ be the set of the points with $\sigma_x=-1$. Then $\sum J_{xy}\sigma_x\sigma_y$ is $\sum J_{xy}$ minus twice the sum of the $J_{xy}$ over the pairs with exactly one point in $S$, and $\sum_x\sigma_x=n-2|S|$. This gives the formula. An exponential is never $0$. So $Z(h)=0$ implies $p(e^{-2h})=0$, and by the second step $|e^{-2h}|=e^{-2\operatorname{Re}h}=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.lee-yang
+requires:
+- atom: prob.ising.contraction
+  capability: apply
+  reason: A new coupling multiplies the two mixed coefficients by a number between 0 and 1.
+- atom: prob.ising.model
+  capability: apply
+  reason: Write the weight of a configuration by its set of minus spins.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $|z_x|<1$ for all $x$, then $P(z)\ne0$.
+  title: No zeros in the discs
+- id: s2
+  output: If $p(z)=0$, then $|z|=1$.
+  title: Zeros on the circle
+  after:
+  - s1
+- id: s3
+  output: We have $Z(h)=\exp\bigl(\sum J_{xy}+h|V|\bigr)p(e^{-2h})$ for every complex $h$, and $Z(h)=0$ implies
+    $\operatorname{Re}h=0$.
+  title: The partition function
+  after:
+  - s2
+hypotheses:
+- hypothesis: $J_{xy}\ge0$
+  used_in:
+  - s1
+  note: For negative couplings the factor is larger than $1$. For two points with $e^{-2J}=a>1$ the polynomial $1+2az+z^2$
+    has a zero with $|z|<1$.

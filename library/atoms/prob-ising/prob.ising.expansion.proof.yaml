@@ -1,0 +1,46 @@
+id: prob.ising.expansion.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: Multiply out and average the signs
+gist: Each factor is linear in the product of two spins, and most terms vanish when one sums over all signs.
+body: |-
+  *The idea*
+
+  The product $\sigma_x\sigma_y$ takes only the values $1$ and $-1$. So every function of it is linear.
+
+  *The argument*
+
+  *Step 1.* For every configuration $w(\sigma)=\prod\cosh J_{xy}\,\sum_Ft^F\sigma^{\partial F}$, where the product runs over all pairs and the sum over all sets of pairs. For $\varepsilon=\pm1$ we have $e^{J\varepsilon}=\cosh J+\varepsilon\sinh J=\cosh J\,(1+\varepsilon\tanh J)$. So $w(\sigma)$ is the product of the numbers $\cosh J_{xy}(1+t_{xy}\sigma_x\sigma_y)$. Multiply out the brackets. The choice of the second term for the pairs in $F$ gives $t^F$ times the product of $\sigma_x\sigma_y$ over $F$. In this product $\sigma_x$ occurs as often as $x$ lies in pairs of $F$, and $\sigma_x^2=1$. So it is $\sigma^{\partial F}$.
+
+  *Step 2.* We have $\sum_\sigma\sigma^Aw(\sigma)=2^{|V|}\prod\cosh J_{xy}\sum_{\partial F=A}t^F$ for every $A\subseteq V$, and the average $\langle\sigma^A\rangle$ is the quotient of the sums for $A$ and for $\varnothing$. For $B\subseteq V$ the sum of $\sigma^A\sigma^B$ over all configurations is the product over $x\in V$ of $2$, if $x$ lies in both or in none of the sets, and of $1+(-1)=0$ otherwise. So it is $2^{|V|}$ if $A=B$ and $0$ if not. Multiply the formula of the first step by $\sigma^A$ and add over all $\sigma$. Only the sets $F$ with $\partial F=A$ remain. This is the first formula. For $A=\varnothing$ the left side is $Z>0$, and the hyperbolic cosines are positive. So the sum over $\partial F=\varnothing$ is positive, and division gives the second formula. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.expansion
+requires:
+- atom: prob.ising.model
+  capability: apply
+  reason: Write the weight as a product over the pairs.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every configuration $w(\sigma)=\prod\cosh J_{xy}\,\sum_Ft^F\sigma^{\partial F}$, where the product
+    runs over all pairs and the sum over all sets of pairs.
+  title: One factor for each pair
+- id: s2
+  output: We have $\sum_\sigma\sigma^Aw(\sigma)=2^{|V|}\prod\cosh J_{xy}\sum_{\partial F=A}t^F$ for every $A\subseteq
+    V$, and the average $\langle\sigma^A\rangle$ is the quotient of the sums for $A$ and for $\varnothing$.
+  title: The sum over the configurations
+  after:
+  - s1
+hypotheses:
+- hypothesis: There are no fields
+  used_in:
+  - s1
+  note: A field can be replaced by a coupling to one additional spin.

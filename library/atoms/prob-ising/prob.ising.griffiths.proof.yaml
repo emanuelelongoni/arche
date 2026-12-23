@@ -1,0 +1,59 @@
+id: prob.ising.griffiths.proof
+kind: proof
+cluster: prob-ising
+status: draft
+title: Expand, and compare two copies
+gist: Two independent copies of the model, compared spin by spin, form a model of the same kind.
+body: |-
+  *The idea*
+
+  The power series of the exponential function has positive coefficients. For the second inequality one takes two copies $\sigma,\tau$ and writes $\tau=\sigma\rho$. For fixed $\rho$ the first inequality can be used again.
+
+  *The argument*
+
+  *Step 1.* If $J_C\ge0$ for all $C$, then $\sum_\sigma\sigma^Aw(\sigma)\ge0$ for every $A\subseteq V$. Expand the exponential into its series and multiply out. The weight becomes a convergent sum of products $\sigma^{C_1}\cdots\sigma^{C_m}$ with coefficients at least $0$. Such a product, multiplied by $\sigma^A$, is $\sigma^B$ for some $B$, since $\sigma_x^2=1$. The sum of $\sigma^B$ over all configurations is $2^{|V|}$ for $B=\varnothing$ and $0$ otherwise. So all terms are at least $0$. Division by $Z>0$ gives (a).
+
+  *Step 2.* We have $\langle\sigma^A\sigma^B\rangle\ge\langle\sigma^A\rangle\langle\sigma^B\rangle$. Multiplied by $Z^2$, the difference of the two sides is
+  $$\sum_{\sigma,\tau}\sigma^A(\sigma^B-\tau^B)w(\sigma)w(\tau).$$
+  Let $\rho_x=\sigma_x\tau_x$. For fixed $\sigma$ the configuration $\rho$ runs through all configurations when $\tau$ does, and $\tau^C=\sigma^C\rho^C$. So the sum is
+  $$\sum_\rho(1-\rho^B)\sum_\sigma\sigma^A\sigma^B\exp\Bigl(\sum_CJ_C(1+\rho^C)\sigma^C\Bigr).$$
+  Here $1-\rho^B\ge0$. The numbers $J_C(1+\rho^C)$ are at least $0$, so for each $\rho$ the inner sum is at least $0$ by the first step.
+
+  *Step 3.* If $J'_C\ge J_C$ for all $C$, then $\langle\sigma^A\rangle_{J'}\ge\langle\sigma^A\rangle_J$. For $0\le s\le1$ consider the interaction $J+s(J'-J)$. All its numbers are at least $0$. The derivative of $\langle\sigma^A\rangle$ by $s$ is
+  $$\sum_C(J'_C-J_C)\bigl(\langle\sigma^A\sigma^C\rangle-\langle\sigma^A\rangle\langle\sigma^C\rangle\bigr),$$
+  by the rule for a quotient. By the second step it is at least $0$. So the average does not decrease from $s=0$ to $s=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: prob.ising.griffiths
+requires:
+- atom: prob.ising.model
+  capability: apply
+  reason: Write averages as finite sums of weights.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $J_C\ge0$ for all $C$, then $\sum_\sigma\sigma^Aw(\sigma)\ge0$ for every $A\subseteq V$.
+  title: The first inequality
+- id: s2
+  output: We have $\langle\sigma^A\sigma^B\rangle\ge\langle\sigma^A\rangle\langle\sigma^B\rangle$.
+  title: The second inequality
+  after:
+  - s1
+- id: s3
+  output: If $J'_C\ge J_C$ for all $C$, then $\langle\sigma^A\rangle_{J'}\ge\langle\sigma^A\rangle_J$.
+  title: Larger interactions
+  after:
+  - s2
+hypotheses:
+- hypothesis: $J_C\ge0$ for all $C$
+  used_in:
+  - s1
+  - s2
+  - s3
+  note: For three spins with negative couplings both inequalities fail.

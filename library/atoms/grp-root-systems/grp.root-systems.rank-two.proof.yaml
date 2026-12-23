@@ -1,0 +1,56 @@
+id: grp.root-systems.rank-two.proof
+kind: proof
+cluster: grp-root-systems
+status: draft
+title: Two simple roots and an obtuse angle
+gist: Two simple roots enclose at least a right angle, and the table of angles leaves four possibilities.
+body: |-
+  *The idea*
+
+  A root system of rank $2$ is determined by a Cartan matrix with two rows. The diagonal entries are $2$. So only two integers are left.
+
+  *The argument*
+
+  *Step 1.* Let $\Phi$ have the rank $2$ and the simple roots $\alpha,\beta$ with $|\alpha|\le|\beta|$; then $(n(\alpha,\beta),n(\beta,\alpha))$ is $(0,0)$, $(-1,-1)$, $(-1,-2)$ or $(-1,-3)$. There are two simple roots, and $(\alpha,\beta)\le0$, by [[grp.root-systems.simple]]. Use the table in [[grp.root-systems.angles]].
+
+  *Step 2.* The four sets are root systems, and their simple roots can be chosen such that these four pairs occur in this order. All four sets are finite, generate the plane and contain with a vector only its opposite as a further multiple. For $A_1\times A_1$ and $B_2$ the reflections for $\pm e_i$ change one sign, and those for $\pm e_1\pm e_2$ exchange the coordinates, possibly with a change of both signs. So they preserve the sets. The numbers $n(x,e_i)=2x_i$ and $n(x,\pm e_1\pm e_2)=\pm x_1\pm x_2$ are integers. For $A_2$ and $G_2$ the reflection for $e_i-e_j$ exchanges two coordinates. The one for $\gamma=2e_i-e_j-e_k$ is, on the plane, the exchange of the coordinates $j$ and $k$ followed by $x\mapsto-x$, since it sends $\gamma$ to $-\gamma$ and fixes $e_j-e_k$. Both preserve the sets. For integers $x_1,x_2,x_3$ with the sum $0$ the numbers $n(x,e_i-e_j)=x_i-x_j$ and $n(x,\gamma)=\frac{2\cdot3x_i}6=x_i$ are integers. The pairs of simple roots are $e_1,e_2$; then $e_1-e_2,\ e_2-e_3$; then $e_2,\ e_1-e_2$; then $e_1-e_2,\ -2e_1+e_2+e_3$. In each case choose $v$ in the plane with $(v,\alpha)=(v,\beta)=1$. Then $(v,\delta)$ is an integer different from $0$ for all roots $\delta$: the positive values are $1,1$, then $1,1,2$, then $1,1,2,3$, then $1,1,2,3,4,5$. A positive root with the value $1$ is not a sum of two positive roots. So $\alpha$ and $\beta$ are simple. The two integers are computed directly.
+
+  *Step 3.* The theorem holds. By the first step $\Phi$ has the same Cartan matrix as one of the four systems. By [[grp.root-systems.cartan-matrix]] it is isomorphic to it. Isomorphic systems have the same number of roots, and these numbers are $4,6,8,12$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.root-systems.rank-two
+requires:
+- atom: grp.root-systems.rank-two
+  capability: read
+  reason: Know the four systems.
+- atom: grp.root-systems.angles
+  capability: apply
+  reason: List the possible pairs of integers.
+- atom: grp.root-systems.simple
+  capability: apply
+  reason: Find two simple roots with an obtuse or a right angle.
+- atom: grp.root-systems.cartan-matrix
+  capability: apply
+  reason: Recognise a system from two integers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\Phi$ have the rank $2$ and the simple roots $\alpha,\beta$ with $|\alpha|\le|\beta|$; then $(n(\alpha,\beta),n(\beta,\alpha))$
+    is $(0,0)$, $(-1,-1)$, $(-1,-2)$ or $(-1,-3)$.
+  title: Four Cartan matrices
+- id: s2
+  output: The four sets are root systems, and their simple roots can be chosen such that these four pairs occur
+    in this order.
+  title: The four systems exist
+- id: s3
+  output: The theorem holds.
+  title: The four systems are all
+  after:
+  - s1
+  - s2

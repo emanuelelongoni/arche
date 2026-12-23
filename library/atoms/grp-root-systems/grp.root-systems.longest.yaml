@@ -1,0 +1,30 @@
+id: grp.root-systems.longest
+kind: statement
+cluster: grp-root-systems
+status: draft
+title: The longest element and the symmetry of the diagram
+gist: One element of the Weyl group exchanges positive and negative roots, and with a change of sign it permutes
+  the simple roots.
+body: |-
+  Let $\Phi$ be a root system with the Weyl group $W$, positive roots $\Phi^+$ and simple roots $\Delta$.
+
+  (a) There is exactly one $w_0\in W$ that sends all positive roots to negative roots. We have $w_0^2=e$.
+
+  (b) The map $\sigma(\alpha)=-w_0\alpha$ is a permutation of $\Delta$ with $n(\sigma\alpha,\sigma\beta)=n(\alpha,\beta)$ for all $\alpha,\beta\in\Delta$, and $\sigma^2=\mathrm{id}$.
+
+  (c) The map $-\mathrm{id}$ belongs to $W$ if and only if $\sigma$ is the identity.
+
+  The number of simple reflections that are needed for $w_0$ is $|\Phi^+|$, the greatest one in $W$. This is proved in [[grp.reflections.longest]] for finite reflection groups.
+
+  For the system $A_2$ with the simple roots $\alpha,\beta$ we have $w_0=s_\alpha s_\beta s_\alpha$, and $w_0\alpha=-\beta$. So $\sigma$ exchanges $\alpha$ and $\beta$, and $-\mathrm{id}$ is not in $W$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.root-systems.weyl-group
+  capability: read
+  reason: Know the Weyl group and its chambers.
+- atom: grp.reflections.longest
+  capability: read
+  reason: Know why this element is called the longest one.

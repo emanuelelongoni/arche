@@ -1,0 +1,53 @@
+id: x.grp.root-systems.signed.solution
+kind: solution
+cluster: grp-root-systems
+status: draft
+title: One long cycle with one sign
+gist: The product of the simple reflections moves each unit vector to the next one and changes one sign.
+body: |-
+  *The answer*
+
+  (a) $W$ consists of all permutations of the coordinates combined with changes of signs, and $|W|=2^rr!$. (b) $w_0=-\mathrm{id}$, and $\sigma$ is the identity. (c) $c$ has the order $2r$, and $|\Phi|=2r^2=r\cdot2r$.
+
+  *The argument*
+
+  *Step 1.* The group $W$ is the set of all linear maps $e_i\mapsto\varepsilon_ie_{\pi(i)}$ with a permutation $\pi$ and signs $\varepsilon_i=\pm1$. The reflections for $e_i-e_j$, $e_i+e_j$ and $e_i$ are of this form: they exchange $e_i$ and $e_j$, or exchange them with a change of both signs, or change one sign. On the other side the exchanges generate all permutations, and with the changes of one sign one gets all changes of signs. There are $r!$ permutations and $2^r$ choices of signs.
+
+  *Step 2.* We have $w_0=-\mathrm{id}$, and $\sigma$ is the identity. By the first step $-\mathrm{id}\in W$. It sends every root to its opposite. So it is $w_0$, and $\sigma$ is the identity, by [[grp.root-systems.longest]].
+
+  *Step 3.* The element $c$ sends $e_i$ to $e_{i+1}$ for $i<r$ and $e_r$ to $-e_1$, and it has the order $2r$. Let $s_i$ be the exchange of $e_i$ and $e_{i+1}$ for $i<r$, and $s_r$ the change of the sign of $e_r$. In $c=s_1\cdots s_r$ the last factor acts first. For $i<r$ the vector $e_i$ is fixed by $s_r,\ldots,s_{i+1}$, then $s_i$ sends it to $e_{i+1}$, and this is fixed by $s_{i-1},\ldots,s_1$. The vector $e_r$ becomes $-e_r$, and then $s_{r-1},\ldots,s_1$ send it to $-e_1$. So $c^r=-\mathrm{id}$, and $c^k$ with $0<k<r$ sends $e_1$ to $e_{k+1}$. So $c^k\ne\pm\mathrm{id}$ for these $k$, and the order is $2r$. There are $2r$ roots $\pm e_i$ and $4\cdot\frac{r(r-1)}2$ roots $\pm e_i\pm e_j$. The sum is $2r^2=rh$ with $h=2r$, in agreement with [[grp.root-systems.coxeter-number]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.grp.root-systems.signed
+requires:
+- atom: x.grp.root-systems.signed
+  capability: read
+  reason: Know the questions.
+- atom: grp.root-systems.longest
+  capability: apply
+  reason: Recognise the longest element.
+- atom: grp.root-systems.coxeter-number
+  capability: apply
+  reason: Compare the order with the number of roots.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The group $W$ is the set of all linear maps $e_i\mapsto\varepsilon_ie_{\pi(i)}$ with a permutation $\pi$
+    and signs $\varepsilon_i=\pm1$.
+  title: The group
+- id: s2
+  output: We have $w_0=-\mathrm{id}$, and $\sigma$ is the identity.
+  title: The longest element
+  after:
+  - s1
+- id: s3
+  output: The element $c$ sends $e_i$ to $e_{i+1}$ for $i<r$ and $e_r$ to $-e_1$, and it has the order $2r$.
+  title: The Coxeter element
+  after:
+  - s1

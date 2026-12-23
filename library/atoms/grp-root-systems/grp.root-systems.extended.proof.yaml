@@ -1,0 +1,50 @@
+id: grp.root-systems.extended.proof
+kind: proof
+cluster: grp-root-systems
+status: draft
+title: A part with the same property is everything
+gist: The quadratic form is a sum of squares that vanishes only at one vector, so no proper part of the graph can
+  have such a vector.
+body: |-
+  *The idea*
+
+  Every graph that is not in the list of Dynkin contains one of the extended graphs. If it is larger than this part, the quadratic form is negative somewhere. But the numbers $d_i$ show that it is never negative.
+
+  *The argument*
+
+  For $x\in\mathbb R^V$, where $V$ is the set of vertices, let $q(x)=\sum_ix_i^2-\sum_{\{i,j\}}m_{ij}x_ix_j$.
+
+  *Step 1.* We have $q(x)\ge0$ for all $x$, and $q(x)=0$ only if $x$ is a multiple of $d$. Because of $2d_i=\sum_jm_{ij}d_j$ we have
+  $$q(x)=\frac12\sum_{\{i,j\}}m_{ij}d_id_j\Bigl(\frac{x_i}{d_i}-\frac{x_j}{d_j}\Bigr)^2:$$
+  on the right side $x_i^2$ has the coefficient $\frac12\sum_jm_{ij}\frac{d_j}{d_i}=1$. If the sum is $0$, then $\frac{x_i}{d_i}$ has the same value at any two vertices that are joined, so at all vertices.
+
+  *Step 2.* One of the graphs of the list is contained in $\Gamma$, that is, it arises by omitting vertices and edges. If $\Gamma$ has a closed path or two vertices with several edges between them, it contains some $\widetilde A_n$. Otherwise $\Gamma$ is a tree. If a vertex has at least four neighbours, $\Gamma$ contains $\widetilde D_4$. If two vertices have at least three neighbours, $\Gamma$ contains $\widetilde D_n$ with $n\ge5$, where the path is the one between them. If no vertex has three neighbours, $\Gamma$ is a path with $k\ge2$ vertices. Let $i$ be an end of the path and $j$ its neighbour. From $2d_i=d_j$ it follows, vertex by vertex, that $d$ has the values $d_i,2d_i,3d_i,\ldots$ along the path, and at the last vertex $2kd_i=(k-1)d_i$, a contradiction. In the last case $\Gamma$ consists of three paths with $p\le q\le r$ vertices, $p\ge2$, with a common end. If $p\ge3$, it contains $\widetilde E_6$. If $p=2$ and $q\ge4$, it contains $\widetilde E_7$. If $p=2$, $q=3$ and $r\ge6$, it contains $\widetilde E_8$. The remaining cases are $q=2$, and $q=3$ with $r\le5$. Along a path with $p$ vertices, which begins at its free end with the value $t$, the values of $d$ are $t,2t,\ldots,pt$. So with the value $z$ at the common vertex its neighbours have the values $\frac{p-1}pz$, $\frac{q-1}qz$ and $\frac{r-1}rz$. Their sum is $2z$, so $\frac1p+\frac1q+\frac1r=1$. But in the remaining cases this sum is greater than $1$.
+
+  *Step 3.* The theorem holds. A direct check shows that the vectors $\delta$ satisfy $2\delta_i=\sum_jm_{ij}\delta_j$ on the graphs of the list. Let $\Gamma'$ be a graph of the list that is contained in $\Gamma$, with the form $q'$ and the vector $\delta$. Extend $\delta$ by $0$ to the other vertices of $\Gamma$. As $\Gamma$ has at least the edges of $\Gamma'$, we have $q(\delta)\le q'(\delta)$. And $2q'(\delta)=\sum_i\delta_i\bigl(2\delta_i-\sum_jm'_{ij}\delta_j\bigr)=0$. By the first step $q(\delta)=0$, and $\delta$ is a multiple of $d$. So no value of $\delta$ is $0$, and $\Gamma$ has no other vertices. If $\Gamma$ had an additional edge, we would have $q(\delta)<q'(\delta)=0$. So $\Gamma=\Gamma'$. The graphs that remain after removing a vertex with $\delta_i=1$ are read off from the list. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.root-systems.extended
+requires:
+- atom: grp.root-systems.extended
+  capability: read
+  reason: Know the list.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $q(x)\ge0$ for all $x$, and $q(x)=0$ only if $x$ is a multiple of $d$.
+  title: A sum of squares
+- id: s2
+  output: One of the graphs of the list is contained in $\Gamma$, that is, it arises by omitting vertices and edges.
+  title: One of the graphs is a part
+- id: s3
+  output: The theorem holds.
+  title: The part is the whole graph
+  after:
+  - s1
+  - s2

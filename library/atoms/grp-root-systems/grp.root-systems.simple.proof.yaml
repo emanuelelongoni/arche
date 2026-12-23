@@ -1,0 +1,56 @@
+id: grp.root-systems.simple.proof
+kind: proof
+cluster: grp-root-systems
+status: draft
+title: Take a root apart and look at the angles
+gist: A positive root that cannot be divided is simple, and two simple roots cannot enclose an acute angle.
+body: |-
+  *The idea*
+
+  The number $(v,\beta)$ measures how large a positive root is. If a root is divided into two positive roots, both are smaller.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Suppose that some positive root is not a sum of simple roots, and let $\beta$ be one with the smallest $(v,\beta)$. It is not simple, so $\beta=\beta'+\beta''$ with positive roots. As $(v,\beta')$ and $(v,\beta'')$ are smaller than $(v,\beta)$, both are sums of simple roots, and so is $\beta$. This is a contradiction.
+
+  *Step 2.* Part (b) holds. Let $\alpha\ne\beta$ be simple. As both are positive, $\beta\ne-\alpha$. If $(\alpha,\beta)>0$, then $\alpha-\beta$ is a root by [[grp.root-systems.angles]]. If it is positive, $\alpha=(\alpha-\beta)+\beta$ is not simple. If it is negative, $\beta=(\beta-\alpha)+\alpha$ is not simple. So $(\alpha,\beta)\le0$. A linear relation between simple roots can be written as $u=\sum_{\gamma\in P}a_\gamma\gamma=\sum_{\delta\in Q}b_\delta\delta$ with disjoint sets $P,Q\subseteq\Delta$ and coefficients at least $0$. Then $(u,u)=\sum a_\gamma b_\delta(\gamma,\delta)\le0$, so $u=0$. From $0=(v,u)=\sum a_\gamma(v,\gamma)$ it follows that all $a_\gamma$ are $0$, and in the same way all $b_\delta$. So $\Delta$ is independent. By (a) it generates all roots, and these generate $E$. A negative root is $-\beta$ with a positive root $\beta$.
+
+  *Step 3.* Part (c) holds. Write $\beta=\sum_{\alpha\in\Delta}c_\alpha\alpha$ with integers $c_\alpha\ge0$. As $0<(\beta,\beta)=\sum c_\alpha(\beta,\alpha)$, there is $\alpha\in\Delta$ with $(\beta,\alpha)>0$. By [[grp.root-systems.angles]] $\beta-\alpha$ is a root, because $\beta\ne\pm\alpha$. Some coordinate $c_\gamma$ with $\gamma\ne\alpha$ is positive, since otherwise $\beta$ would be a multiple of $\alpha$, so equal to $\alpha$. This coordinate is the same for $\beta-\alpha$. So $\beta-\alpha$ is positive by (b). Repeat this with $\beta-\alpha$. The sum of the coordinates becomes smaller each time, so the process ends with a simple root. Read it backwards.
+
+  *Step 4.* Part (d) holds. Let $\beta\ne\alpha$ be a positive root. As in the third step it has a positive coordinate at some $\gamma\ne\alpha$. The root $s_\alpha\beta=\beta-n(\beta,\alpha)\alpha$ has the same coordinate there. So it is positive. It is not $\alpha$, since $s_\alpha\alpha=-\alpha$ and $\beta\ne-\alpha$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.root-systems.simple
+requires:
+- atom: grp.root-systems.simple
+  capability: read
+  reason: Know the definition of simple roots.
+- atom: grp.root-systems.angles
+  capability: apply
+  reason: Subtract roots that enclose an acute angle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Sums of simple roots
+- id: s2
+  output: Part (b) holds.
+  title: A basis
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: One root at a time
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: The simple reflections
+  after:
+  - s2

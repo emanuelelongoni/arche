@@ -1,0 +1,32 @@
+id: x.grp.root-systems.signed
+kind: problem
+cluster: grp-root-systems
+status: draft
+title: The root system of signed permutations
+body: |-
+  Let $r\ge2$, and let $\Phi$ be the set of all vectors $\pm e_i$ and $\pm e_i\pm e_j$ with $i<j$ in $\mathbb R^r$. This is the root system $B_r$ with the simple roots $e_1-e_2,\ldots,e_{r-1}-e_r,e_r$.
+
+  (a) Describe the Weyl group $W$ and find $|W|$.
+
+  (b) Which element is $w_0$, and what is the permutation $\sigma$ of the simple roots?
+
+  (c) Compute the product $c$ of the simple reflections in the given order, and find its order directly. Compare the result with the theorem on the number of roots.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.root-systems.coxeter-number
+  capability: read
+  reason: Know the Coxeter number.
+- atom: grp.root-systems.longest
+  capability: read
+  reason: Know the longest element.
+exercises:
+- atom: grp.root-systems.coxeter-number
+  capability: apply
+- atom: grp.root-systems.longest
+  capability: apply
+cue: hinted
+difficulty:
+- length

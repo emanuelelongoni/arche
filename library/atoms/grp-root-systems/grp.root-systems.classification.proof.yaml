@@ -1,0 +1,112 @@
+id: grp.root-systems.classification.proof
+kind: proof
+cluster: grp-root-systems
+status: draft
+title: Orthogonal neighbours and shrunken paths
+gist: The neighbours of a vertex are orthogonal, so there is room for at most three edges, and this remains true
+  after a path is shrunk to a point.
+body: |-
+  *The idea*
+
+  Replace the simple roots by unit vectors $u_i=\frac{\alpha_i}{|\alpha_i|}$. They are independent, and if $i$ and $j$ are joined by $m_{ij}$ edges, then $(u_i,u_j)=-\frac12\sqrt{m_{ij}}$. So the diagram, without the arrows, says which angles occur. Independent vectors with obtuse angles do not have much room.
+
+  *The argument*
+
+  In the first five steps let $\Phi$ be irreducible. Then the diagram is connected, by the remark in [[grp.root-systems.cartan-matrix.proof]].
+
+  *Step 1.* The diagram has no closed path. Suppose that $k\ge3$ different vertices form a closed path. Let $u$ be the sum of their unit vectors. Then $(u,u)\le k-\sum\sqrt{m_{ij}}\le0$, where the sum runs over the $k$ pairs of neighbours on the path. As the vectors are independent, $u\ne0$. This is a contradiction.
+
+  *Step 2.* At each vertex $i$ the number of edges $\sum_jm_{ij}$ is at most $3$. By the first step two neighbours $j,j'$ of $i$ are not joined. So their unit vectors are orthogonal. As $u_i$ is not a combination of them, $\sum_j(u_i,u_j)^2<(u_i,u_i)=1$. This says $\frac14\sum_jm_{ij}<1$.
+
+  *Step 3.* If a set of vertices forms a path with single edges, replace its vertices by one vertex, which is joined to every other vertex by as many edges as the path was in total; then the second step holds for the new diagram too. Let $u$ be the sum of the unit vectors $u_1,\ldots,u_k$ of the path. Then $(u,u)=k-(k-1)=1$. A vertex outside the path is joined to at most one vertex of the path, by the first step. So its product with $u$ is $0$ or the product with one $u_i$. The vector $u$ and the other unit vectors are independent, and the new diagram has no closed path. So the argument of the second step applies. It follows that only the following cases are possible. If there is a triple edge, there is no other edge, and the diagram is $G_2$. If there is a double edge, there is only one, and no vertex has three neighbours: otherwise there would be a path with single edges, possibly of only one vertex, between two double edges, or between a double edge and a vertex with three neighbours, and after shrinking it a vertex would have at least four edges. In the same way there are not two vertices with three neighbours. So the diagram is a path with at most one double edge, or it has single edges only.
+
+  *Step 4.* If there is a double edge, the diagram is $B_r$, $C_r$ or $F_4$. Let the double edge divide the path into parts with $p$ and $q$ vertices, $p,q\ge1$. Let $u_1,\ldots,u_p$ be the unit vectors of the first part and $u'_1,\ldots,u'_q$ those of the second part, numbered such that $u_p$ and $u'_q$ belong to the double edge. Let $x=\sum iu_i$ and $y=\sum ju'_j$. Then
+  $$(x,x)=\sum_{i=1}^pi^2-\sum_{i=1}^{p-1}i(i+1)=p^2-\frac{p(p-1)}2=\frac{p(p+1)}2,\qquad(y,y)=\frac{q(q+1)}2,$$
+  and $(x,y)=-\frac{pq}{\sqrt2}$. As $x$ and $y$ are independent, $(x,y)^2<(x,x)(y,y)$. So $2pq<(p+1)(q+1)$, that is, $(p-1)(q-1)<2$. So $p=1$ or $q=1$ or $p=q=2$. Roots that are joined by a single edge have the same length. So all roots of one part have one length, and the arrow shows which part has the shorter ones. If $p=q=2$, both directions give the same diagram $F_4$. If one part has only one vertex, this is the last vertex of $B_r$ if its root is shorter, and of $C_r$ if it is longer. For $r=2$ both are the same diagram.
+
+  *Step 5.* If all edges are single, the diagram is $A_r$, $D_r$, $E_6$, $E_7$ or $E_8$. For real $x\ne0$ we have $0<\bigl|\sum x_iu_i\bigr|^2=\sum x_i^2-\sum x_ix_j$, where the second sum runs over the edges. So [[ring.quivers.dynkin]] applies.
+
+  *Step 6.* Let $\Phi$ be a root system in $E$, let $\alpha_1,\ldots,\alpha_r\in\Phi$ be a basis of $E$, and let $v\in E$ be such that $(v,\alpha_i)=1$ for all $i$ and $(v,\beta)$ is an integer different from $0$ for all $\beta\in\Phi$; then $\alpha_1,\ldots,\alpha_r$ are the simple roots for the choice of $v$. If $\alpha_i$ were the sum of two positive roots, $(v,\alpha_i)$ would be at least $2$. So the $\alpha_i$ are simple. There are exactly $r$ simple roots by [[grp.root-systems.simple]].
+
+  *Step 7.* The diagrams $A_r$, $B_r$, $C_r$ and $D_r$ occur. Take the following sets.
+
+  - $A_r$: all $e_i-e_j$ with $i\ne j$ in the space of all $x\in\mathbb R^{r+1}$ with $\sum x_i=0$. The simple roots are $e_i-e_{i+1}$ for $1\le i\le r$, and $v$ is the vector in this space with $v_i-v_{i+1}=1$.
+  - $B_r$: all $\pm e_i$ and all $\pm e_i\pm e_j$ with $i<j$ in $\mathbb R^r$. The simple roots are $e_i-e_{i+1}$ for $i<r$ and $e_r$, and $v=(r,r-1,\ldots,1)$.
+  - $C_r$: all $\pm2e_i$ and all $\pm e_i\pm e_j$ with $i<j$. The simple roots are $e_i-e_{i+1}$ for $i<r$ and $2e_r$, and $v=(r-\frac12,\ldots,\frac32,\frac12)$.
+  - $D_r$: all $\pm e_i\pm e_j$ with $i<j$. The simple roots are $e_i-e_{i+1}$ for $i<r$ and $e_{r-1}+e_r$, and $v=(r-1,\ldots,1,0)$.
+
+  The reflection for $e_i-e_j$ exchanges two coordinates, the one for $e_i+e_j$ exchanges them and changes both signs, and the one for $e_i$ or $2e_i$ changes one sign. So all four sets are preserved. The numbers $n(x,\alpha)$ are $x_i\mp x_j$, $2x_i$ and $x_i$ for these three kinds, so they are integers. The conditions on $v$ are clear, because the coordinates of $v$ are different and, for the last three, at least $0$ and at most one of them is $0$. Now read off the diagrams.
+
+  *Step 8.* The diagrams $E_8$, $E_7$, $E_6$, $F_4$ and $G_2$ occur. The system $G_2$ is in [[grp.root-systems.rank-two]].
+
+  For $E_8$ let $L$ be the set of all $x\in\mathbb R^8$ for which the sum of the coordinates is an even integer and the coordinates are all integers or all in $\frac12+\mathbb Z$. This is a group. For $x,y\in L$ the product $(x,y)$ is an integer: if both have coordinates in $\frac12+\mathbb Z$, write $x=h+x'$ and $y=h+y'$, where $h$ has all coordinates $\frac12$ and $x',y'$ are integral with an even sum of the coordinates, and use $(h,h)=2$. The case with one such vector is similar. Let $\Phi$ be the set of all $\alpha\in L$ with $(\alpha,\alpha)=2$. These are the $\pm e_i\pm e_j$ with $i<j$ and the vectors $\frac12(\pm1,\ldots,\pm1)$ with an even number of minus signs. For $\alpha,x\in\Phi$ we have $n(x,\alpha)=(x,\alpha)\in\mathbb Z$, and $s_\alpha x=x-(x,\alpha)\alpha$ lies in $L$ and has the same length as $x$. So $\Phi$ is a root system. Let
+  $$\alpha_1=\tfrac12(1,-1,-1,-1,-1,-1,-1,1),\quad\alpha_2=e_1+e_2,\quad\alpha_i=e_{i-1}-e_{i-2}\ (3\le i\le8),$$
+  and $v=(0,1,2,3,4,5,6,23)$. Then $(v,\alpha_i)=1$ for all $i$. The products of $v$ with $\pm e_i\pm e_j$ are integers different from $0$. The products with the other roots are integers, because the sum of the coordinates of $v$ is $44$, and they are not $0$, because $0+1+\cdots+6=21<23$. The $\alpha_i$ form a path $1,3,4,5,6,7,8$, and $2$ is joined to $4$ only. This is $E_8$, with paths of $2$, $3$ and $5$ vertices from the vertex $4$.
+
+  For $E_7$ and $E_6$ let $U$ be the space generated by $\alpha_1,\ldots,\alpha_7$, or by $\alpha_1,\ldots,\alpha_6$. Then $\Phi\cap U$ is a root system in $U$, as all conditions are inherited. Replace $v$ by its orthogonal projection to $U$. The products with elements of $U$ do not change. So $\alpha_1,\ldots,\alpha_7$, or $\alpha_1,\ldots,\alpha_6$, are the simple roots.
+
+  For $F_4$ let $\Phi$ consist of the $8$ vectors $\pm e_i$, the $24$ vectors $\pm e_i\pm e_j$ with $i<j$ and the $16$ vectors $\frac12(\pm1,\pm1,\pm1,\pm1)$ in $\mathbb R^4$. These are all vectors of the squared length $1$ or $2$ in the group $M$ of all $x$ whose coordinates are all integers or all in $\frac12+\mathbb Z$. For $x\in M$ and $\alpha\in\Phi$ the number $n(x,\alpha)$ is an integer: it is $2(x,\alpha)$ if $(\alpha,\alpha)=1$, and products of elements of $M$ are in $\frac12\mathbb Z$. It is $\pm x_i\pm x_j$ if $\alpha=\pm e_i\pm e_j$. So $s_\alpha x\in M$ has the same length as $x$, and $\Phi$ is a root system. The simple roots are
+  $$e_2-e_3,\quad e_3-e_4,\quad e_4,\quad\tfrac12(e_1-e_2-e_3-e_4),$$
+  with $v=(8,3,2,1)$. Its products with roots are integers, because $8+3+2+1$ is even, and they are not $0$, because $3+2+1<8$. The diagram is $F_4$.
+
+  All these diagrams are connected, so the systems are irreducible. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.root-systems.classification
+requires:
+- atom: grp.root-systems.classification
+  capability: read
+  reason: Know the list.
+- atom: ring.quivers.dynkin
+  capability: apply
+  reason: Find the diagrams with single edges only.
+- atom: grp.root-systems.simple
+  capability: apply
+  reason: Know that simple roots are independent and never enclose an acute angle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The diagram has no closed path.
+  title: No closed paths
+- id: s2
+  output: At each vertex $i$ the number of edges $\sum_jm_{ij}$ is at most $3$.
+  title: At most three edges at a vertex
+  after:
+  - s1
+- id: s3
+  output: If a set of vertices forms a path with single edges, replace its vertices by one vertex, which is joined
+    to every other vertex by as many edges as the path was in total; then the second step holds for the new diagram
+    too.
+  title: Shrink a path
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If there is a double edge, the diagram is $B_r$, $C_r$ or $F_4$.
+  title: Diagrams with a double edge
+  after:
+  - s3
+- id: s5
+  output: If all edges are single, the diagram is $A_r$, $D_r$, $E_6$, $E_7$ or $E_8$.
+  title: Diagrams with single edges
+- id: s6
+  output: Let $\Phi$ be a root system in $E$, let $\alpha_1,\ldots,\alpha_r\in\Phi$ be a basis of $E$, and let $v\in
+    E$ be such that $(v,\alpha_i)=1$ for all $i$ and $(v,\beta)$ is an integer different from $0$ for all $\beta\in\Phi$;
+    then $\alpha_1,\ldots,\alpha_r$ are the simple roots for the choice of $v$.
+  title: A test for simple roots
+- id: s7
+  output: The diagrams $A_r$, $B_r$, $C_r$ and $D_r$ occur.
+  title: The series
+  after:
+  - s6
+- id: s8
+  output: The diagrams $E_8$, $E_7$, $E_6$, $F_4$ and $G_2$ occur.
+  title: The single systems
+  after:
+  - s6

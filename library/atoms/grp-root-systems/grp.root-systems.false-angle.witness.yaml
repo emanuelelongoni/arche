@@ -1,0 +1,38 @@
+id: grp.root-systems.false-angle.witness
+kind: witness
+cluster: grp-root-systems
+status: draft
+title: The angle of a regular pentagon
+gist: Four times the square of the cosine must be an integer.
+body: |-
+  *The witness*
+
+  The angle $\theta=72^\circ$.
+
+  *The argument*
+
+  *Step 1.* No root system contains two roots with the angle $72^\circ$. By [[grp.root-systems.angles]] the possible angles between roots that are not on one line are $30^\circ$, $45^\circ$, $60^\circ$, $90^\circ$, $120^\circ$, $135^\circ$ and $150^\circ$. In fact $4\cos^2\theta$ would have to be an integer. As $60^\circ<72^\circ<90^\circ$, we have $0<4\cos^272^\circ<1$. $\blacksquare$
+
+  *Remarks*
+
+  The ten unit vectors that point to the corners of a regular polygon with ten corners are closed under their reflections, and they contain vectors with the angle $72^\circ$. They are the roots of a finite reflection group, but not a root system in the sense used here.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: grp.root-systems.false-angle
+requires:
+- atom: grp.root-systems.angles
+  capability: apply
+  reason: Compute the product of the two integers.
+parts:
+- id: the-witness
+  title: The witness
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: No root system contains two roots with the angle $72^\circ$.
+  title: The angle of 72 degrees

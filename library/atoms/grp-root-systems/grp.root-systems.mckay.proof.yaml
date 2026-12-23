@@ -1,0 +1,59 @@
+id: grp.root-systems.mckay.proof
+kind: proof
+cluster: grp-root-systems
+status: draft
+title: Compare the degrees
+gist: The degrees are positive integers in which twice each number is the sum of its neighbours.
+body: |-
+  *The idea*
+
+  The equation $\chi\chi_i=\sum_jm_{ij}\chi_j$, evaluated at $e$, says $2d_i=\sum_jm_{ij}d_j$.
+
+  *The argument*
+
+  We use the following facts about the characters of a finite group. With $\langle\varphi,\psi\rangle=\frac1{|G|}\sum_g\varphi(g)\overline{\psi(g)}$ the irreducible characters are orthonormal. The multiplicity of $\chi_j$ in a character $\varphi$ is $\langle\varphi,\chi_j\rangle$. And $\sum d_i^2=|G|$.
+
+  *Step 1.* We have $m_{ij}=m_{ji}$. An element of $SU(2)$ has the eigenvalues $\zeta,\bar\zeta$ with $|\zeta|=1$. So $\chi$ has real values, and $\langle\chi\chi_i,\chi_j\rangle=\langle\chi_i,\chi\chi_j\rangle$. The multiplicity is an integer, so this is $\langle\chi\chi_j,\chi_i\rangle$.
+
+  *Step 2.* We have $m_{ii}=0$. First let $-e\in G$. This element commutes with all others, so it acts on an irreducible representation as a number $\varepsilon_i$, and $\varepsilon_i^2=1$. On $\mathbb C^2$ it acts as $-1$. So $\chi\chi_i(-g)=-\varepsilon_i\,\chi\chi_i(g)$ and $\chi_i(-g)=\varepsilon_i\chi_i(g)$. Replace $g$ by $-g$ in the sum for $\langle\chi\chi_i,\chi_i\rangle$. The sum changes its sign, so it is $0$. Now let $-e\notin G$. An element of order $2$ in $SU(2)$ has the eigenvalues $\zeta=\bar\zeta=-1$, so it is $-e$. So $|G|$ is odd. By [[grp.chars.degree-divides]] the representation on $\mathbb C^2$ is not irreducible. So $\mathbb C^2$ is the orthogonal sum of two lines that are preserved by $G$, and in a suitable basis every $g\in G$ is diagonal with entries $\psi(g)$ and $\overline{\psi(g)}$. So $G$ is abelian, all $d_i=1$, and $\chi\chi_i=\psi\chi_i+\bar\psi\chi_i$. As $G$ has more than one element, $\psi$ is not trivial. So neither summand is $\chi_i$.
+
+  *Step 3.* The graph is connected. Let $K$ be the set of the vertices that are connected with $0$. By the first step $\chi\chi_i$ for $i\in K$ contains only characters $\chi_j$ with $j\in K$. So all powers $\chi^k$, $k\ge0$, are combinations of $\chi_i$ with $i\in K$. Suppose that $j\notin K$. Then $\sum_gp(\chi(g))\,\overline{\chi_j(g)}=0$ for every polynomial $p$. If $\chi(g)=2$, then $\zeta+\bar\zeta=2$, so $\zeta=1$ and $g=e$. Choose $p$ with $p(2)=1$ and $p(z)=0$ for all other values $z$ of $\chi$. Then the sum is $\overline{\chi_j(e)}=d_j\ne0$. This is a contradiction.
+
+  *Step 4.* Part (b) holds. As $G$ has more than one element, it has at least two irreducible characters. Evaluate $\chi\chi_i=\sum_jm_{ij}\chi_j$ at $e$: $2d_i=\sum_jm_{ij}d_j$. By [[grp.root-systems.extended]] the graph is in the list and $d=c\delta$ with a number $c$. Some $\delta_k$ is $1$, so $c=d_k$ is an integer and $c\ge1$. As $1=d_0=c\delta_0$, we have $c=1$ and $\delta_0=1$. So the vertex $0$ is one of those whose removal leaves $A_n$, $D_n$ or $E_n$. The sums of the squares are $n+1$; $4+4(n-3)$; $3(1+4)+9$; $2(1+4+9)+4+16$; and $1+4+9+16+25+4+16+9+36$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.root-systems.mckay
+requires:
+- atom: grp.root-systems.mckay
+  capability: read
+  reason: Know the graph.
+- atom: grp.root-systems.extended
+  capability: apply
+  reason: Recognise the graph from the degrees.
+- atom: grp.chars.degree-divides
+  capability: apply
+  reason: Show that a group of odd order has no irreducible character of degree two.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $m_{ij}=m_{ji}$.
+  title: Symmetric multiplicities
+- id: s2
+  output: We have $m_{ii}=0$.
+  title: No edge from a vertex to itself
+- id: s3
+  output: The graph is connected.
+  title: The graph is connected
+- id: s4
+  output: Part (b) holds.
+  title: The degrees
+  after:
+  - s1
+  - s2
+  - s3

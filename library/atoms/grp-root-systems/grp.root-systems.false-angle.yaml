@@ -1,0 +1,32 @@
+id: grp.root-systems.false-angle
+kind: refuted-claim
+cluster: grp-root-systems
+status: draft
+title: Two roots at any angle
+gist: It seems that a root system with two roots at a given angle can always be constructed by reflecting again
+  and again.
+body: |-
+  *The false claim*
+
+  For every angle $\theta$ with $0<\theta<180^\circ$ there is a root system that contains two roots with the angle $\theta$.
+
+  *Why it is tempting*
+
+  Two vectors with the angle $\theta$ generate a set that is closed under reflections: reflect them in all possible ways. If $\theta$ is a rational multiple of $180^\circ$, this set is even finite. It is easy to forget the condition on the integers $n(\beta,\alpha)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.root-systems.system
+  capability: read
+  reason: Know the conditions for a root system.
+relations:
+- relation: contrasts-with
+  target: grp.reflections.false-finite
+  reason: There an angle fails because the reflections never end. Here an angle can fail although they end.
+parts:
+- id: the-false-claim
+  title: The false claim
+- id: why-it-is-tempting
+  title: Why it is tempting

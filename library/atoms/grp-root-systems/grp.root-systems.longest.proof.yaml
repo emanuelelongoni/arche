@@ -1,0 +1,53 @@
+id: grp.root-systems.longest.proof
+kind: proof
+cluster: grp-root-systems
+status: draft
+title: Move the opposite chamber back
+gist: The opposite of a chamber is a chamber, so exactly one element moves one to the other.
+body: |-
+  *The idea*
+
+  If $x$ is in the chamber $C$, then $-x$ is regular too. So some $w$ moves $-x$ to $C$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Fix $x\in C$. For $w\in W$ we have $w(-x)\in C$ exactly if $(w(-x),\alpha)=-(x,w^{-1}\alpha)>0$ for all $\alpha\in\Delta$. This says that $w^{-1}$ sends all simple roots to negative ones, so all positive roots. By [[grp.root-systems.weyl-group]] (c) there is exactly one such $w$. So there is exactly one $w_0$. A map that sends all positive roots to negative ones induces a bijection from $\Phi^+$ to the finite set $-\Phi^+$ with the same number of elements. So its inverse sends negative roots to positive ones, and therefore positive roots to negative ones. So $w_0^{-1}=w_0$.
+
+  *Step 2.* Part (b) holds. The linear map $-w_0$ permutes the positive roots. So it maps sums of two positive roots to such sums, and by the definition of $\Delta$ it permutes the simple roots. It preserves the inner product, so it preserves the numbers $n$. Its square is $w_0^2=e$.
+
+  *Step 3.* Part (c) holds. If $\sigma$ is the identity, then $w_0\alpha=-\alpha$ for all $\alpha$ in the basis $\Delta$ of $E$. So $-\mathrm{id}=w_0\in W$. If $-\mathrm{id}\in W$, it sends all positive roots to negative ones, so it is $w_0$, and $\sigma$ is the identity. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.root-systems.longest
+requires:
+- atom: grp.root-systems.longest
+  capability: read
+  reason: Know the three claims.
+- atom: grp.root-systems.weyl-group
+  capability: apply
+  reason: Find the one element that moves a chamber to another one.
+- atom: grp.root-systems.simple
+  capability: apply
+  reason: Recognise the simple roots as the positive roots that are not sums.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The element
+- id: s2
+  output: Part (b) holds.
+  title: The permutation
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Minus the identity
+  after:
+  - s1
+  - s2

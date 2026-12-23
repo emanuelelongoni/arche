@@ -1,0 +1,20 @@
+id: prob.graphs.isolated
+kind: statement
+cluster: prob-graphs
+status: draft
+title: Isolated points
+gist: Just when the last isolated points disappear their number follows the law of rare events.
+body: |-
+  Let $c$ be a real number and $p=\frac{\ln n+c}n$. Let $X_n$ be the number of the vertices of $G(n,p)$ on which no edge lies. For each $j\ge0$
+  $$P(X_n=j)\to e^{-\lambda}\frac{\lambda^j}{j!}\qquad\text{with }\lambda=e^{-c}.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.graphs.model
+  capability: read
+  reason: Know random graphs.
+- atom: prob.limits.poisson
+  capability: read
+  reason: Know the Poisson distribution.

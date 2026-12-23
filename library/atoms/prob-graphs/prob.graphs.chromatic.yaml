@@ -1,0 +1,21 @@
+id: prob.graphs.chromatic
+kind: statement
+cluster: prob-graphs
+status: draft
+title: The number of colours is nearly determined
+gist: Without knowing the expected number of colours one can show that the actual number rarely differs from it
+  by much.
+body: |-
+  (Shamir and Spencer) Let $\chi$ be the chromatic number of $G(n,p)$ with $n\ge2$ and any $p$. For each $r\ge0$
+  $$P\bigl(|\chi-E(\chi)|\ge r\sqrt{n-1}\bigr)\le2e^{-r^2/2}.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.graphs.model
+  capability: read
+  reason: Know how random graphs are defined.
+- atom: prob.finite.azuma
+  capability: read
+  reason: Know the inequality for martingales with bounded steps.

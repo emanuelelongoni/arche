@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The sets $S\subseteq E$ that contain a broken circuit contribute $0$ to $\sum(-1)^{|S|}q^{c(S)}$. For such $S$ let $e$ be the largest edge for which there is a cycle $K\cup\{e\}$ with the largest edge $e\notin K$ and $K\subseteq S$. Let $S'$ be $S$ with $e$ added or removed. The ends of $e$ are joined by $K\subseteq S'$. So $c(S')=c(S)$, and the two terms cancel. It remains to show that the same edge $e$ belongs to $S'$. Suppose that a cycle $K'\cup\{f\}$ with the largest edge $f>e$ satisfies $K'\subseteq S'$. By the choice of $e$, $K'\not\subseteq S$, so $e\in K'$. Replace $e$ in $K'$ by the path $K$. All edges of $K$ are smaller than $e$. So the ends of $f$ are joined by edges of $S$ that are smaller than $f$. A path among them gives with $f$ a cycle with the largest edge $f$, a contradiction to the choice of $e$ for $S$.
+  *Step 1.* The sets $S\subseteq E$ that contain a broken circuit contribute $0$ to $\sum(-1)^{|S|}q^{c(S)}$. For such $S$ let $e$ be the largest edge for which there is a cycle $K\cup\{e\}$ with the largest edge $e\notin K$ and $K\subseteq S$. Let $S'$ be $S$ with $e$ added or removed. The ends of $e$ are joined by $K\subseteq S'$. So $c(S')=c(S)$, and the two terms cancel. It remains to show that the same rule chooses the edge $e$ for $S'$ too. Suppose that a cycle $K'\cup\{f\}$ with the largest edge $f>e$ satisfies $K'\subseteq S'$. By the choice of $e$, $K'\not\subseteq S$, so $e\in K'$. Replace $e$ in $K'$ by the path $K$. All edges of $K$ are smaller than $e$. So the ends of $f$ are joined by edges of $S$ that are smaller than $f$. A path among them gives with $f$ a cycle with the largest edge $f$, a contradiction to the choice of $e$ for $S$.
 
   *Step 2.* For the other sets $c(S)=n-|S|$, and the formula follows. A set without a broken circuit contains no cycle. So each component is a tree. Use [[comb.chromatic.expansions]] (b). $\blacksquare$
 source:
@@ -37,3 +37,9 @@ steps:
   title: The remaining sets
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Colourings/BrokenCircuits.lean
+  declaration: Arche.Lessons.Colourings.BrokenCircuits.broken
+  scope: Starting with the cited edge-subset expansion, toggling the largest eligible edge cancels terms and the
+    survivors are grouped by size after counting component mergers. Broken-circuit containment is expressed by connectivity
+    of an edge’s ends through smaller selected edges, without a separate conversion to simple cycle objects.

@@ -35,3 +35,14 @@ hypotheses:
 - hypothesis: The number of voters is odd.
   used_in:
   - s1
+  - s2
+- hypothesis: The preferences are single-peaked.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Voting/Median.lean
+  declaration: Arche.Lessons.Voting.Median.median
+  scope: Uses the two half-count inequalities characterising the middle order statistic, including ties, to prove
+    strict majority and rule out a profitable unilateral change by splitting on the true peak. Works on any linear
+    order and uses only the single-peaked comparisons needed for the conclusion.

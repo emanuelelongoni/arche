@@ -6,9 +6,9 @@ title: Majorities that run in a circle
 gist: Three voters can prefer the first to the second, the second to the third and the third to the first, each
   time by a majority.
 body: Let the three voters have the preferences $x>y>z$, $y>z>x$ and $z>x>y$. Two of three prefer $x$ to $y$, two
-  prefer $y$ to $z$, and two prefer $z$ to $x$. So the majority does not define an order. It is a rule that satisfies
-  unanimity and independence, but its results are not always orders. For two alternatives and an odd number of voters
-  this problem does not arise.
+  prefer $y$ to $z$, and two prefer $z$ to $x$. So the comparison by majorities does not define an order. It satisfies
+  the conditions of unanimity and independence, but it is no voting rule in our sense, because a voting rule must
+  always give an order. For two alternatives and an odd number of voters this problem does not arise.
 source:
   path: docs/commissions/atoms-2026-12/f-second-selection.md
   original: true
@@ -17,3 +17,8 @@ requires:
 - atom: comb.choices.voting
   capability: read
   reason: Know preferences and profiles.
+lean:
+  path: lean/Arche/Lessons/Voting/Cycle.lean
+  declaration: Arche.Lessons.Voting.Cycle.cycle
+  scope: Computes all three two-to-one margins and derives a contradiction to transitivity and asymmetry. Proves
+    unanimity and independence of pairwise majority and strict totality on two alternatives for odd electorates.

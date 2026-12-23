@@ -39,3 +39,11 @@ steps:
   title: Pivotal edges
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Percolation/Bridge.lean
+  declaration: Arche.Lessons.Percolation.Bridge.bridge
+  scope: The formula for f(p) for every p in [0,1], f(1/2) = 1/2, and the mean value 13/8 of the number of all pivotal
+    edges at p = 1/2. The crossing is that of prob.percolation.crossing for n = 1, defined with paths in the square
+    grid (Rectangle.lean). As in the prose the crossing is described by the state of the middle edge, one edge on
+    each side or one horizontal line, the probabilities come from the independence of the edges, and the mean value
+    is f'(1/2) by the certified formula of Russo; that only the five edges without the two sides matter is proved.

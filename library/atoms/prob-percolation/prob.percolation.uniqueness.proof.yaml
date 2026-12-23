@@ -14,7 +14,7 @@ body: |-
 
   Let $0<p<1$, because the other cases are clear. Let $N\in\{0,1,2,\ldots,\infty\}$ be the number of infinite clusters.
 
-  *Step 1.* Each event $A$ that is invariant under all translations of $\mathbb Z^d$ has the probability $0$ or $1$. So $N$ is almost surely constant. For $\varepsilon>0$ there is an event $B$ that depends on finitely many edges with $P(A\triangle B)\le\varepsilon$. For a large translation $t$ the events $B$ and $tB$ depend on different edges, so $P(B\cap tB)=P(B)^2$. As $tA=A$, $|P(A)-P(B\cap tB)|\le2\varepsilon$. So $|P(A)-P(A)^2|\le4\varepsilon$ for each $\varepsilon$.
+  *Step 1.* Each event $A$ that is invariant under all translations of $\mathbb Z^d$ has the probability $0$ or $1$. So $N$ is almost surely constant. For $\varepsilon>0$ there is an event $B$ that depends on finitely many edges with $P(A\triangle B)\le\varepsilon$. For the events $A$ with this property for every $\varepsilon$ form a $\sigma$-algebra that contains the events that depend on finitely many edges. For a large translation $t$ the events $B$ and $tB$ depend on different edges, so $P(B\cap tB)=P(B)^2$. As $tA=A$, $|P(A)-P(B\cap tB)|\le2\varepsilon$. So $|P(A)-P(A)^2|\le4\varepsilon$ for each $\varepsilon$.
 
   *Step 2.* $N$ cannot be a finite number $k\ge2$. If $N=k$ almost surely, there is a box $S$ that meets all infinite clusters with positive probability. If all edges in $S$ are opened then, there is exactly one infinite cluster. The states of the finitely many edges in $S$ are independent of the others. So $N=1$ would have a positive probability.
 
@@ -61,3 +61,17 @@ steps:
   after:
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Percolation/Uniqueness.lean
+  declaration: Arche.Lessons.Percolation.Uniqueness.uniqueness
+  scope: 'For every d ≥ 1 and every p in [0,1] the set of the infinite clusters of ℤ^d has almost surely at most
+    one element. The five steps are those of the prose: the zero-one law for translation-invariant events by approximation
+    with events on finitely many edges (Invariant.lean), so that the number N of the infinite clusters is almost
+    surely constant (N is expressed by the events N ≥ k, that k vertices lie in different infinite clusters, for
+    every k); N is not a finite k ≥ 2, by opening the edges of a box (Number.lean); so N is infinite and boxes are
+    junctions with a positive probability; disjoint junctions in a box number at most its border points (TreeLeaves.lean,
+    Junctions.lean); the volume grows faster than the border. Step 4 replaces the contraction and the tree by an
+    equivalent count: each junction splits the border points of its cluster into at least three classes, for two
+    junctions some class of the one and some class of the other cover all these points, and removing one border
+    point after the other, as leaves of the tree, costs at most one junction each, which gives |∂Λ| ≥ m + 2 in each
+    connected part. The connected parts are taken in the open graph on ℤ^d instead of the one inside Λ.'

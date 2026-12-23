@@ -12,15 +12,15 @@ body: |-
 
   *The argument*
 
-  Suppose that there is an infinite cluster with positive probability. Then there is one almost surely.
+  Suppose that there is an infinite cluster with positive probability. Then there is one almost surely, by [[prob.percolation.critical]].
 
   Let $S$ be the square of the vertices $(x,y)$ with $|x|,|y|\le n$, and $S^*$ the square of the dual vertices with $|x|,|y|\le n+\frac12$, for some $n\ge1$. Call the edges between $S$ and its complement *exits*. Each exit leads to the left, up, to the right or down. The border of $S^*$ is a cycle, and its edges cross exactly the exits. Its *upper part* consists of the points $(x,n+\frac12)$ with $x\ne n+\frac12$, its *lower part* of the points $(x,-n-\frac12)$ with $x\ne-n-\frac12$. Turning gives a left and a right part, and each point of the border belongs to exactly one part.
 
-  *Step 1.* For large $n$ the probability that an infinite open path leaves $S$ by an exit to the left and never returns to $S$ is larger than $\frac78$. The same holds for the other three directions. It also holds for infinite paths of closed dual edges that start in a given one of the four parts of the border of $S^*$ and use no dual edge between points of $S^*$. The probability that an infinite cluster meets $S$ tends to $1$ for $n\to\infty$. In this case there is an infinite open path without repeated vertices that starts in $S$. After its last visit to $S$ it is a path of the first kind for one of the four directions. These four events are increasing and have the same probability by symmetry. If their union has the probability $u$, each has at least the probability $1-(1-u)^{1/4}$ by [[prob.percolation.harris]]. For the dual paths the argument is the same.
+  *Step 1.* For large $n$ the probability that an infinite open path leaves $S$ by an exit to the left and never returns to $S$ is larger than $\frac78$. The same holds for the other three directions. It also holds for infinite paths of closed dual edges that start in a given one of the four parts of the border of $S^*$ and use no dual edge between points of $S^*$. The probability that an infinite cluster meets $S$ tends to $1$ for $n\to\infty$. In this case there is an infinite open path without repeated vertices that starts in $S$, by [[comb.ramsey.konig]], applied to the tree of the open paths of the smallest length from a vertex of $S$. After its last visit to $S$ it is a path of the first kind for one of the four directions. These four events are increasing and have the same probability by symmetry. If their union has the probability $u$, each has at least the probability $1-(1-u)^{1/4}$ by [[prob.percolation.harris]]. For the dual paths the argument is the same.
 
   *Step 2.* There are an exit $l$ to the left and an exit $r$ to the right such that the following event $D$ has a positive probability. Infinite open paths outside of $S$ start at the outer ends of $l$ and $r$, and infinite closed dual paths that use no dual edge between points of $S^*$ start in the upper and in the lower part of the border of $S^*$. By the first step, for large $n$, each of the four conditions fails with a probability less than $\frac18$, if $l$ and $r$ may depend on the configuration. So all four hold with a probability larger than $\frac12$. There are finitely many pairs $(l,r)$.
 
-  *Step 3.* This contradicts the uniqueness. The event $D$ does not depend on the exits and on the edges between points of $S$. So with positive probability $D$ holds, $l$ and $r$ are open, and all other exits and all edges between points of $S$ are closed. Join the starting points of the two dual paths inside of $S^*$: go along the upper part of the border to a point with $|x|<n$, then straight down, and then along the lower part. This crosses only closed edges, no edge of the left and the right side of $S$, no exit to the left or right, and the row $y=0$ of $S$ exactly once. Together with the two infinite paths this is a walk that is infinite in both directions. Let $Q$ be the set of the dual edges that it uses an odd number of times. Each dual vertex lies on an even number of edges of $Q$. Let $h$ be the function for $Q$ in (a) of [[prob.percolation.contours]]. It is constant on each cluster, because all edges that $Q$ crosses are closed. It is constant on the left side of $S$ together with the outer end of $l$, and on the right side with the outer end of $r$. Along the row $y=0$ of $S$ it changes once. So the infinite clusters that contain $l$ and $r$ are different. $\blacksquare$
+  *Step 3.* This contradicts the uniqueness. The event $D$ does not depend on the exits and on the edges between points of $S$. So with positive probability $D$ holds, $l$ and $r$ are open, and all other exits and all edges between points of $S$ are closed. Join the starting points of the two dual paths inside of $S^*$: go along the upper part of the border to a point with $|x|<n$, then straight down, and then along the lower part. This crosses only closed edges, no edge of the left and the right side of $S$, no exit to the left or right, and the row $y=0$ of $S$ exactly once. Together with the two infinite paths, which we may take without repeated vertices, this is a walk that is infinite in both directions and uses each edge finitely often. Let $Q$ be the set of the dual edges that it uses an odd number of times. Each dual vertex lies on an even number of edges of $Q$. Let $h$ be the function for $Q$ in (a) of [[prob.percolation.contours]]. It is constant on each cluster, because all edges that $Q$ crosses are closed. It is constant on the left side of $S$ together with the outer end of $l$, and on the right side with the outer end of $r$. Along the row $y=0$ of $S$ it changes once. So the infinite clusters that contain $l$ and $r$ are different. $\blacksquare$
 
   *Remarks*
 
@@ -31,6 +31,12 @@ source:
 references: []
 proves: prob.percolation.no-infinite
 requires:
+- atom: prob.percolation.critical
+  capability: apply
+  reason: Pass from a positive probability to probability one.
+- atom: comb.ramsey.konig
+  capability: apply
+  reason: Find an infinite path in an infinite cluster.
 - atom: prob.percolation.uniqueness
   capability: apply
   reason: Exclude two infinite clusters.
@@ -63,3 +69,15 @@ steps:
   title: Two infinite clusters
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Percolation/NoInfinite.lean
+  declaration: Arche.Lessons.Percolation.NoInfinite.noInfinite
+  scope: 'Both claims for the square grid: for p = 1/2 almost surely all clusters are finite, and p_c ≥ 1/2 for
+    the critical value of Shared.lean. The steps are those of the prose: arms in the four directions and dual arms
+    from the four parts of the border of S* have a probability larger than 7/8 by turning and Harris''s inequality
+    (Arms.lean); all four conditions of D hold together with a probability larger than 1/2, and there are countably
+    many pairs (l, r); then the edges at S are changed, the closed dual paths are joined inside of S*, and the function
+    h of the contours for the dual edges that are used an odd number of times separates the outer ends of l and
+    r (Separation.lean). That an infinite path starts at a vertex is expressed by an infinite connected part outside
+    of the square, and König''s lemma gives the path itself without repeated vertices (Rays.lean). Uniqueness is
+    the certified theorem for ℤ^d, carried over by an isomorphism from d = 2 to the square grid.'

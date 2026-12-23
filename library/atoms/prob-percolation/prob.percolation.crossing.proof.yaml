@@ -17,7 +17,7 @@ body: |-
 
   *Step 2.* There are not both paths. Let $Q$ be a dual path in $R^*$ from the bottom to the top that visits each vertex at most once and only its ends lie in the lowest and the highest row. For a vertex $v$ of $R$ let $h(v)$ be the parity of the number of edges of $Q$ that cross the row of $v$ to the left of $v$. For two neighbours $v,w$ in a column the sum of the degrees in $Q$ of the vertices of $R^*$ between the two rows and to the left of $vw$ is even. It counts edges inside this strip twice, and the others are the crossings of both rows on the left and a crossing of $vw$. So $h$ changes along an edge of $R$ if and only if $Q$ crosses it. On the left side $h=0$. On the right side $h$ is the same number in all rows, and in the lowest row it is $1$, since $Q$ has one end there. So each path in $R$ from left to right crosses $Q$, and it cannot be open if $Q$ is closed.
 
-  *Step 3.* Part (b) holds. Turning by a right angle maps $R^*$ to a translate of $R$, and the bottom and the top become the left and the right side. For $p=\frac12$ dual edges are closed with the probability $\frac12$, independently. So both events in (a) have the same probability, and their sum is $1$. $\blacksquare$
+  *Step 3.* Part (b) holds. The dual edges that are ignored do not change whether there is a dual path from the bottom to the top. Turning by a right angle maps $R^*$ to a translate of $R$, up to the edges on the left and the right side of $R$, which are of no use for an open path between these sides either, and the bottom and the top become the left and the right side. For $p=\frac12$ dual edges are closed with the probability $\frac12$, independently. So both events in (a) have the same probability, and their sum is $1$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -41,3 +41,15 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Percolation/Crossing.lean
+  declaration: Arche.Lessons.Percolation.Crossing.crossing
+  scope: 'Both parts for every n ≥ 0 and configurations on the whole square grid. (a) is proved in both readings:
+    with all dual edges between vertices of R*, also those in the lowest and highest row, and with only the dual
+    edges that cross edges of R, as in the prose. (a), in Parity.lean, follows the prose: the border of the part
+    C that is reached from the left has even degrees inside R* and an odd number of ends below, and the sum of the
+    degrees in one connected part is even (the connected part is taken in the graph of all closed dual edges of
+    R*); conversely the parity h of the crossings to the left changes only along edges crossed by Q, is 0 on the
+    left and 1 on the right. Q may be any dual walk from the bottom to the top, since only the parity of its degrees
+    is used. (b) uses turning by a right angle as an isomorphism from the dual grid to the grid that maps R* to
+    R, and that the closed dual edges at p = 1/2 have the law of the open edges.'

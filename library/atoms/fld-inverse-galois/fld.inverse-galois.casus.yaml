@@ -1,0 +1,22 @@
+id: fld.inverse-galois.casus
+kind: statement
+cluster: fld-inverse-galois
+status: draft
+title: The casus irreducibilis
+gist: If an irreducible cubic has three real roots, they cannot be expressed by real radicals.
+body: |-
+  Let $K$ be a subfield of $\mathbb R$, and let $f$ be an irreducible polynomial of degree $3$ over $K$ with three real roots. Let
+  $$K=K_0\subseteq K_1\subseteq\cdots\subseteq K_m\subseteq\mathbb R$$
+  be fields with $K_i=K_{i-1}(a_i)$ and $a_i^{n_i}\in K_{i-1}$ for some integers $n_i\ge1$. Then no root of $f$ lies in $K_m$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.cubic
+  capability: state
+  reason: Know the discriminant of a cubic and its group.
+relations:
+- relation: contrasts-with
+  target: fld.galois.radicals
+  reason: With complex radicals every cubic can be solved.

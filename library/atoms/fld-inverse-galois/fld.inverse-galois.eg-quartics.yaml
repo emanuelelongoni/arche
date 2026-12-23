@@ -1,0 +1,33 @@
+id: fld.inverse-galois.eg-quartics
+kind: example
+cluster: fld-inverse-galois
+status: draft
+title: Five quartics over the rational numbers
+gist: Each of the five possible groups of an irreducible quartic occurs for a polynomial with small coefficients.
+body: |-
+  In each case $f$ is irreducible over $\mathbb Q$, $r$ is its cubic resolvent, and $m$ is the degree of the splitting field $M$ of $r$.
+
+  *The full group.* Let $f=x^4+x+1$. It is irreducible modulo $2$, since it has no root there and is not $(x^2+x+1)^2=x^4+x^2+1$. Here $r=y^3-4y-1$. The numbers $1$ and $-1$ are not roots, so $r$ is irreducible. Its discriminant is $4\cdot64-27=229$, which is not a square. So $m=6$ and $G=S_4$.
+
+  *The alternating group.* Let $f=x^4+8x+12$. Here $r=y^3-48y-64$. Modulo $5$ this is $y^3+2y+1$ with the values $1,4,3,4,3$ at $0,1,2,3,4$. So $r$ is irreducible. Its discriminant is $4\cdot48^3-27\cdot64^2=331776=576^2$. So $m=3$. The polynomial $f$ has no real root, because its smallest value is taken at $x=-\sqrt[3]2$ and is $12-6\sqrt[3]2>0$. If it were a product of two polynomials of degree $2$, the degree of its splitting field would be a power of $2$. But this field contains $M$, whose degree is $3$. So $f$ is irreducible, and $G=A_4$.
+
+  *Products of two transpositions.* Let $f=x^4+1$. Here $r=y^3-4y=y(y-2)(y+2)$. So $m=1$, and $G$ has the four elements in the theorem.
+
+  *The dihedral group.* Let $f=x^4-2$. It is irreducible by the criterion of Eisenstein. Here $r=y^3+8y=y(y^2+8)$. So $m=2$ and $M=\mathbb Q(\sqrt{-2})$. The splitting field of $f$ contains the real number $\sqrt[4]2$ of degree $4$ and the number $i$. So its degree is at least $8$, and $G$ is dihedral with $8$ elements.
+
+  *The cyclic group.* Let $f=x^4+x^3+x^2+x+1$. Its roots are the four powers $\ne1$ of $e^{2\pi i/5}$. Here $r=y^3-y^2-3y+2=(y-2)(y^2+y-1)$. So $m=2$ and $M=\mathbb Q(\sqrt5)$. The splitting field of $f$ has the degree $4$. So $G$ is cyclic with $4$ elements.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.inverse-galois.resolvent
+  capability: apply
+  reason: Compute the resolvent and the degree of its splitting field.
+- atom: fld.galois.cubic
+  capability: apply
+  reason: Decide between the degrees three and six by a discriminant.
+relations:
+- relation: illuminates
+  target: fld.inverse-galois.resolvent
+  reason: All cases of the theorem occur.

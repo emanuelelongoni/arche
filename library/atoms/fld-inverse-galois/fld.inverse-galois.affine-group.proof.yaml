@@ -1,0 +1,68 @@
+id: fld.inverse-galois.affine-group.proof
+kind: proof
+cluster: fld-inverse-galois
+status: draft
+title: A normal subgroup with p elements
+gist: A solvable group contains a normal cyclic group that moves the points in a circle, and counting fixed points
+  finds the same subgroup.
+body: |-
+  *The argument*
+
+  *Step 1.* If $G$ is solvable, a numbering as in (b) exists. As $G$ is transitive and $p\ge2$, $G\ne1$. Let $A$ be the last group different from $1$ in the derived series of $G$. It is abelian and normal in $G$. By [[grp.actions.normal-subgroup-orbits-equal-size]] all orbits of $A$ have the same size. This size divides $p$, and it is not $1$, since $A\ne1$. So $A$ is transitive. By [[grp.actions.abelian-faithful-transitive-is-regular]] $|A|=p$. Let $c$ generate $A$. Choose $x_0\in X$ and let $x_i=c^i(x_0)$ for $i\in\mathbb F_p$. This is a numbering of $X$. Let $g\in G$. As $A$ is normal, $gcg^{-1}=c^a$ with $a\ne0$ in $\mathbb F_p$. Let $g(x_0)=x_b$. Then
+  $$g(x_i)=gc^i(x_0)=c^{ai}g(x_0)=c^{ai}(x_b)=x_{ai+b}.$$
+
+  *Step 2.* If there is a numbering as in (b), only the identity in $G$ fixes two different elements. Let $ax+b=x$ and $ay+b=y$ with $x\ne y$. Then $a(x-y)=x-y$, so $a=1$ and $b=0$.
+
+  *Step 3.* If only the identity in $G$ fixes two different elements, then $G$ has exactly $p-1$ elements without fixed points, and together with the identity they form a normal subgroup $P$. Let $m$ be the order of the subgroup of all elements that fix a given element of $X$. As $G$ is transitive, $m$ does not depend on this element, and $|G|=pm$. Each $g\ne1$ with a fixed point has exactly one. So there are $p(m-1)$ of them, and
+  $$pm-1-p(m-1)=p-1$$
+  elements have no fixed point. By [[grp.actions.cauchy]] $G$ contains an element $c$ of order $p$. Its cycles have the length $1$ or $p$, so it is a cycle of length $p$. The elements $c,c^2,\ldots,c^{p-1}$ have no fixed point. So they are all such elements, and $P=\langle c\rangle$. A conjugate of an element without fixed points has none, so $P$ is normal.
+
+  *Step 4.* If only the identity in $G$ fixes two different elements, then $G$ is solvable. Let $H$ be the subgroup of all elements that fix $x_0\in X$, and let $P=\langle c\rangle$ be as in the third step. An element $h\in H$ that commutes with $c$ is $1$, because $h(c^i(x_0))=c^i(h(x_0))=c^i(x_0)$ for all $i$. So the map that sends $h\in H$ to the automorphism $z\mapsto hzh^{-1}$ of $P$ is injective. The automorphisms of a cyclic group form an abelian group. So $H$ is abelian. As $H\cap P=1$ and $|H|\,|P|=mp=|G|$, we have $G=HP$, and $G/P$ is isomorphic to $H$. So $P$ and $G/P$ are abelian, and $G$ is solvable by [[grp.solvable.closure-properties]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.inverse-galois.affine-group
+requires:
+- atom: grp.solvable.closure-properties
+  capability: apply
+  reason: Put a solvable group together from a normal subgroup and a quotient.
+- atom: grp.actions.normal-subgroup-orbits-equal-size
+  capability: apply
+  reason: Show that a normal subgroup is transitive.
+- atom: grp.actions.abelian-faithful-transitive-is-regular
+  capability: apply
+  reason: Show that this normal subgroup has p elements.
+- atom: grp.actions.cauchy
+  capability: apply
+  reason: Find an element of order p.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $G$ is solvable, a numbering as in (b) exists.
+  title: From solvable to the numbering
+- id: s2
+  output: If there is a numbering as in (b), only the identity in $G$ fixes two different elements.
+  title: From the numbering to fixed points
+- id: s3
+  output: If only the identity in $G$ fixes two different elements, then $G$ has exactly $p-1$ elements without
+    fixed points, and together with the identity they form a normal subgroup $P$.
+  title: Elements without fixed points
+- id: s4
+  output: If only the identity in $G$ fixes two different elements, then $G$ is solvable.
+  title: From fixed points to solvable
+  after:
+  - s3
+hypotheses:
+- hypothesis: $|X|=p$ is a prime
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
+- hypothesis: $G$ is transitive
+  used_in:
+  - s1
+  - s3

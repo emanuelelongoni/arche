@@ -12,7 +12,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $x$ be a vertex with the greatest degree $\Delta$, $A$ the set of its neighbours and $B$ the set of the other vertices. The number $b$ of the edges within $B$ is at most $\frac{n^2}4-m$. There are no edges within $A$, as they would give a triangle. So each edge has one or two ends in $B$, and the sum of the degrees of the vertices in $B$ is $m+b$. It is at most $|B|\Delta=(n-\Delta)\Delta\le\frac{n^2}4$. After the removal of the $b$ edges every edge joins $A$ and $B$. $\blacksquare$
+  For $n=0$ there is nothing to remove, so let $n\ge1$.
+
+  *Step 1.* In a graph without triangles with $n\ge1$ vertices and $m$ edges, let $x$ be a vertex with the greatest degree $\Delta$, $A$ the set of its neighbours and $B$ the set of the other vertices; then the number $b$ of the edges within $B$ is at most $\frac{n^2}4-m$, and there are no edges within $A$. An edge within $A$ would give a triangle together with $x$. So each edge has one or two ends in $B$, and the sum of the degrees of the vertices in $B$ is $m+b$. It is at most $|B|\Delta=(n-\Delta)\Delta\le\frac{n^2}4$. After the removal of the $b$ edges every edge joins $A$ and $B$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -25,6 +27,14 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $x$ be a vertex with the greatest degree $\Delta$, $A$ the set of its neighbours and $B$ the set of
-    the other vertices.
+  output: In a graph without triangles with $n\ge1$ vertices and $m$ edges, let $x$ be a vertex with the greatest
+    degree $\Delta$, $A$ the set of its neighbours and $B$ the set of the other vertices; then the number $b$ of
+    the edges within $B$ is at most $\frac{n^2}4-m$, and there are no edges within $A$.
   title: Count the degrees
+lean:
+  path: lean/Arche/Lessons/Extremal/Stability.lean
+  declaration: Arche.Lessons.Extremal.Stability.stability
+  scope: For a finite graph without triangles there is a set D of its edges with |D| ≤ n²/4 − m whose removal leaves
+    a bipartite graph. As in the prose, A is the neighbourhood of a vertex of the greatest degree, D consists of
+    the edges with both ends outside A, and the degrees outside A sum to m + |D|. The graph without vertices, which
+    the prose does not mention, is treated separately.

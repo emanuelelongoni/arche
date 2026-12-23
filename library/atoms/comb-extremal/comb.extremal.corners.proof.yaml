@@ -13,7 +13,7 @@ body: |-
 
   Suppose that $A$ contains no such three points.
 
-  *Step 1.* Let the vertices of $G$ be the vertical lines $X=x$ and the horizontal lines $Y=y$ with $1\le x,y\le N$ and the lines $X+Y=z$ with $2\le z\le2N$. Join two lines of different kinds if their point of intersection belongs to $A$. Then every triangle of $G$ consists of the three lines through one point of $A$. A triangle of lines $x,y,z$ means that $(x,y)$, $(z-y,y)$ and $(x,z-x)$ belong to $A$. With $h=z-x-y$ these are $(x,y)$, $(x+h,y)$ and $(x,y+h)$. By assumption $h=0$.
+  *Step 1.* Let $G$ be the graph whose vertices are the vertical lines $X=x$ and the horizontal lines $Y=y$ with $1\le x,y\le N$ and the lines $X+Y=z$ with $2\le z\le2N$, where two lines of different kinds are joined if their point of intersection belongs to $A$; then every triangle of $G$ consists of the three lines through one point of $A$. A triangle of lines $x,y,z$ means that $(x,y)$, $(z-y,y)$ and $(x,z-x)$ belong to $A$. With $h=z-x-y$ these are $(x,y)$, $(x+h,y)$ and $(x,y+h)$. By assumption $h=0$.
 
   *Step 2.* This is impossible for large $N$. The graph has $n=4N-1$ vertices and $|A|\le N^2$ triangles. Let $\varepsilon=\frac\delta{32}$, and let $\delta'$ be the number that belongs to $\varepsilon$ in [[comb.extremal.removal]]. For large $N$ we have $N^2\le\delta'n^3$. So one can remove at most $\varepsilon n^2<16\varepsilon N^2=\frac\delta2N^2$ edges such that no triangle is left. But the $|A|\ge\delta N^2$ triangles have no edges in common, since two lines of different kinds determine the point. So at least $\delta N^2$ edges must be removed, a contradiction. $\blacksquare$
 source:
@@ -32,11 +32,19 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let the vertices of $G$ be the vertical lines $X=x$ and the horizontal lines $Y=y$ with $1\le x,y\le N$
-    and the lines $X+Y=z$ with $2\le z\le2N$.
+  output: Let $G$ be the graph whose vertices are the vertical lines $X=x$ and the horizontal lines $Y=y$ with $1\le
+    x,y\le N$ and the lines $X+Y=z$ with $2\le z\le2N$, where two lines of different kinds are joined if their point
+    of intersection belongs to $A$; then every triangle of $G$ consists of the three lines through one point of
+    $A$.
   title: The graph
 - id: s2
   output: This is impossible for large $N$.
   title: Too few triangles
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Extremal/Corners.lean
+  declaration: Arche.Lessons.Extremal.Corners.corners
+  scope: For each delta > 0 and N >= N_0 every subset of {1,...,N}^2 with at least delta N^2 points contains (x,y),
+    (x+h,y), (x,y+h) with an integer h different from 0. The graph on the 4N-1 lines is the one of the prose, and
+    the removal lemma of this folder is applied with eps = delta/32. Mathlib's corners theorem is not used.

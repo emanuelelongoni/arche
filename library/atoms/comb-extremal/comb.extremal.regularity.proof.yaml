@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* If $\mathcal Q$ is finer than $\mathcal P$, then $q(\mathcal Q)-q(\mathcal P)=\sum_{i,j}\frac{|V_i||V_j|}{n^2}v_{ij}$, where $v_{ij}\ge0$ is the variance of the following random variable $Z$. Choose $(x,y)\in V_i\times V_j$ at random, and let $Z$ be the density of the pair of parts of $\mathcal Q$ in which $x$ and $y$ lie. The mean of $Z$ is $d(V_i,V_j)$, and the mean of $Z^2$ is the contribution of the parts inside $V_i\times V_j$ to $q(\mathcal Q)$, divided by $\frac{|V_i||V_j|}{n^2}$.
+  *Step 1.* If $\mathcal Q$ is finer than $\mathcal P$, then $q(\mathcal Q)-q(\mathcal P)=\sum_{i,j}\frac{|V_i||V_j|}{n^2}v_{ij}$, where $v_{ij}\ge0$ is the variance of the density of the pair of parts of $\mathcal Q$ in which $x$ and $y$ lie, for $(x,y)$ chosen at random in $V_i\times V_j$. Let $Z$ be this density. The mean of $Z$ is $d(V_i,V_j)$, and the mean of $Z^2$ is the contribution of the parts inside $V_i\times V_j$ to $q(\mathcal Q)$, divided by $\frac{|V_i||V_j|}{n^2}$.
 
   *Step 2.* If $\mathcal P$ with $k$ parts does not have the property in the theorem, there is a finer $\mathcal Q$ with at most $k4^k$ parts and $q(\mathcal Q)>q(\mathcal P)+\varepsilon^5$. For each pair $(i,j)$ that is not regular choose $X\subseteq V_i$ and $Y\subseteq V_j$ with $|X|\ge\varepsilon|V_i|$, $|Y|\ge\varepsilon|V_j|$ and $|d(X,Y)-d(V_i,V_j)|>\varepsilon$. Each $V_i$ is cut by at most $2k$ such sets. They divide it into at most $2^{2k}$ parts. Let $\mathcal Q$ consist of all these parts. For an irregular pair the mean of $Z$ over $X\times Y$ is $d(X,Y)$, as $X$ and $Y$ are unions of parts. So the variance is at least $\frac{|X||Y|}{|V_i||V_j|}\bigl(d(X,Y)-d(V_i,V_j)\bigr)^2>\varepsilon^4$. By assumption the irregular pairs have a total weight of more than $\varepsilon$. So the sum in the first step is more than $\varepsilon^5$.
 
@@ -30,7 +30,8 @@ parts:
 steps:
 - id: s1
   output: If $\mathcal Q$ is finer than $\mathcal P$, then $q(\mathcal Q)-q(\mathcal P)=\sum_{i,j}\frac{|V_i||V_j|}{n^2}v_{ij}$,
-    where $v_{ij}\ge0$ is the variance of the following random variable $Z$.
+    where $v_{ij}\ge0$ is the variance of the density of the pair of parts of $\mathcal Q$ in which $x$ and $y$
+    lie, for $(x,y)$ chosen at random in $V_i\times V_j$.
   title: Finer divisions
 - id: s2
   output: If $\mathcal P$ with $k$ parts does not have the property in the theorem, there is a finer $\mathcal Q$
@@ -43,3 +44,11 @@ steps:
   title: The end of the process
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Extremal/Regularity.lean
+  declaration: Arche.Lessons.Extremal.Regularity.regularity
+  scope: Szemerédi's regularity lemma with closed inequalities, parts of arbitrary sizes, pairs (i,i) included and
+    the weight of the irregular pairs at most eps n^2; M depends only on eps and is the explicit number of the prose,
+    k -> k 4^k applied floor(eps^-5) times to 1. The separate lemmas are the energy as a sum of variances (step_one),
+    the refinement and the gain of more than eps^5 (exists_refinement, variance_of_irregular, step_two) and the
+    end of the process (step_three). Mathlib's regularity lemma is not used.

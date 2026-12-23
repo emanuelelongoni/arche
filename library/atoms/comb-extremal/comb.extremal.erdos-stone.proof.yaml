@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  We may assume that $\varepsilon<\frac1r$, since otherwise there is no such graph.
+  We may assume that $\varepsilon<\frac1r$, since otherwise no graph with $n\ge1$ vertices has so many edges.
 
   *Step 1.* It is enough to show (a) for graphs in which each degree is at least $\bigl(1-\frac1r+\frac\varepsilon2\bigr)n$. Let $c=1-\frac1r+\frac\varepsilon2$. As long as there is a vertex whose degree is less than $c$ times the present number of vertices, remove it. If $k$ vertices are left, fewer than $\sum_{j=k+1}^ncj\le c\frac{n^2+n}2$ edges have been removed. So at least $\frac\varepsilon4n^2-\frac n2$ edges are left, and this is at most $\frac{k^2}2$. So $k^2\ge\frac\varepsilon2n^2-n$. For large $n$ the process stops with a graph that has a large number of vertices, all of large degree.
 
@@ -45,3 +45,12 @@ steps:
   title: Forbidden subgraphs
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Extremal/ErdosStone.lean
+  declaration: Arche.Lessons.Extremal.ErdosStone.bothParts
+  scope: 'Part (a) for all r, t ≥ 1 and ε > 0, and the limit in part (b) for each finite graph H with an edge and
+    Mathlib''s extremal number (only its definition and basic lemmas). The three steps are followed: removal of
+    vertices of small degree, induction on the number of groups with the count of the pairs that are not joined
+    and the pigeonhole principle, and the comparison with the graph of r almost equal groups. Degrees are taken
+    within a finite set of vertices instead of an induced graph. Mathlib''s theorem of Erdős, Stone and Simonovits
+    is not used.'

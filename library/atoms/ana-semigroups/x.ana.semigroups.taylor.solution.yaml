@@ -45,3 +45,11 @@ steps:
   title: The random point
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/OperatorSemigroups/Taylor.lean
+  declaration: Arche.Lessons.OperatorSemigroups.Taylor.taylor
+  scope: 'Full statement: for f bounded and uniformly continuous on ℝ and t ≥ 0 the series converges for all h >
+    0 and x, equals e^{-t/h} Σ (t/h)^k/k! f(x+kh), and tends to f(x+t) uniformly in x as h → 0 from the right. Follows
+    the two steps: the shift operator with exp((t/h)(S_h - 1)) = e^{-t/h} exp((t/h) S_h), then Chebyshev''s estimate
+    ε + 2 sup|f| ht/δ². The shift acts on the bounded continuous functions, not on all bounded functions, and Chebyshev''s
+    inequality is proved inside the sum from the variance of the Poisson weights.'

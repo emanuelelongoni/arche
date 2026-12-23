@@ -1,0 +1,51 @@
+id: nt.padic-analysis.mahler.proof-by-differences
+kind: proof
+cluster: nt-padic-analysis
+status: draft
+title: Differences become small
+gist: If a shift by a power of p changes the function only a little, a recursion shows that high differences are
+  small.
+body: |-
+  *The idea*
+
+  (Bojanić) One can show directly that the numbers $a_n=(\Delta^nf)(0)$ tend to $0$. Shifting by $m$ is $(1+\Delta)^m=\sum_j\binom mj\Delta^j$.
+
+  *The argument*
+
+  Multiply $f$ by a power of $p$ and assume that $|f|\le1$. Then $|a_n|\le1$ for all $n$.
+
+  *Step 1.* Let $s\ge1$ and let $p^t$ be such that $|f(x+p^t)-f(x)|\le p^{-s}$ for all $x$. Then for all $n\ge0$
+  $$|a_{n+p^t}|\le\max\Bigl(\tfrac1p\max_{0<j<p^t}|a_{n+j}|,\ p^{-s}\Bigr).$$
+  Such a $t$ exists, since $f$ is uniformly continuous on the compact set $\mathbb Z_p$. We have
+  $$\sum_{j=1}^{p^t}\binom{p^t}ja_{n+j}=(\Delta^nf)(p^t)-(\Delta^nf)(0)=\sum_{k=0}^n(-1)^{n-k}\binom nk\bigl(f(k+p^t)-f(k)\bigr).$$
+  The right side has a size at most $p^{-s}$. On the left side the member with $j=p^t$ is $a_{n+p^t}$, and the other binomial coefficients are divisible by $p$.
+
+  *Step 2.* We have $a_n\to0$. As $|a_n|\le1$, the first step gives $|a_n|\le p^{-1}$ for $n\ge p^t$. Then it gives $|a_n|\le p^{-2}$ for $n\ge2p^t$, and so on up to $|a_n|\le p^{-s}$ for $n\ge sp^t$. Here $s$ is arbitrary.
+
+  *Step 3.* The function is the sum of its series. As $a_n\to0$, $g(x)=\sum a_n\binom xn$ converges uniformly, so $g$ is continuous. For an integer $m\ge0$ we have $g(m)=\sum_n\binom mn(\Delta^nf)(0)=f(m)$. The integers $m\ge0$ are dense in $\mathbb Z_p$, so $g=f$. The formula for the coefficients and the equation for the maxima follow as for finite sums. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.padic-analysis.mahler
+compares:
+- nt.padic-analysis.mahler.proof
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $s\ge1$ and let $p^t$ be such that $|f(x+p^t)-f(x)|\le p^{-s}$ for all $x$.
+  title: A recursion
+- id: s2
+  output: We have $a_n\to0$.
+  title: The differences tend to zero
+  after:
+  - s1
+- id: s3
+  output: The function is the sum of its series.
+  title: The series
+  after:
+  - s2

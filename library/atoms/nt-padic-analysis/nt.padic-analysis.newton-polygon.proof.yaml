@@ -1,0 +1,43 @@
+id: nt.padic-analysis.newton-polygon.proof
+kind: proof
+cluster: nt-padic-analysis
+status: draft
+title: The symmetric functions of the roots
+gist: Order the roots by size, and see at which places a coefficient has exactly one largest term.
+body: |-
+  *The idea*
+
+  Up to the factor $a_n$ the coefficients are sums of products of roots. If one product is larger than all others, it gives the size of the coefficient.
+
+  *The argument*
+
+  Let $a_n=1$, since a factor only shifts the polygon. Let $\alpha_1,\ldots,\alpha_n$ be the roots with $v(\alpha_1)\le\cdots\le v(\alpha_n)$, and let $s_k=v(\alpha_1)+\cdots+v(\alpha_k)$.
+
+  *Step 1.* We have $v(a_{n-k})\ge s_k$ for all $k$, with equality for $k=0$, $k=n$ and for each $k$ with $v(\alpha_k)<v(\alpha_{k+1})$. Up to the sign $a_{n-k}$ is the sum of all products of $k$ different roots. Each product has the value at least $s_k$. If $v(\alpha_k)<v(\alpha_{k+1})$, only the product $\alpha_1\cdots\alpha_k$ has this value.
+
+  *Step 2.* The function $\psi$ with $\psi(n-k)=s_k$ that is linear between consecutive integers is the Newton polygon. Its slope between $n-k$ and $n-k+1$ is $-v(\alpha_k)$. These slopes increase from left to right, so $\psi$ is convex, and $\psi(i)\le v(a_i)$. At the ends and at all places where the slope changes there is equality. A convex function that is at most $v(a_i)$ at these places is at most $\psi$ between them. So $\psi=\varphi$. The slope $-\lambda$ occurs on as many unit intervals as there are roots with the value $\lambda$. $\blacksquare$
+
+  *Remarks*
+
+  For example $X^n-p$ has the polygon from $(0,1)$ to $(n,0)$, so all roots have the value $\frac1n$. If a polynomial over $\mathbb Q_p$ has a polygon with only one slope $-\frac an$ and $a$ has no common factor with $n$, it is irreducible. This contains the criterion of Eisenstein.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.padic-analysis.newton-polygon
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $v(a_{n-k})\ge s_k$ for all $k$, with equality for $k=0$, $k=n$ and for each $k$ with $v(\alpha_k)<v(\alpha_{k+1})$.
+  title: The coefficients
+- id: s2
+  output: The function $\psi$ with $\psi(n-k)=s_k$ that is linear between consecutive integers is the Newton polygon.
+  title: The polygon
+  after:
+  - s1

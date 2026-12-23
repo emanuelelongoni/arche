@@ -1,0 +1,42 @@
+id: nt.padic-analysis.mahler.proof
+kind: proof
+cluster: nt-padic-analysis
+status: draft
+title: Functions modulo p
+gist: Modulo p a continuous function depends only on finitely many digits, and there the binomial coefficients form
+  a basis.
+body: |-
+  *The idea*
+
+  Reduce the claim to functions with values in the finite field $\mathbb F_p=\mathbb Z/p$ and then correct the error again and again.
+
+  *The argument*
+
+  *Step 1.* The coefficients are determined. Let $\Delta f(x)=f(x+1)-f(x)$. As $\Delta\binom xn=\binom x{n-1}$, a representation gives $a_n=(\Delta^nf)(0)$, and this is the formula. The series may be treated term by term.
+
+  *Step 2.* Each continuous $g:\mathbb Z_p\to\mathbb F_p$ is a finite sum $\sum c_n\binom xn$ modulo $p$ with $c_n\in\mathbb F_p$. As $\mathbb Z_p$ is compact, $g$ depends only on $x$ modulo $p^k$ for some $k$. The functions $x\mapsto\binom xn$ modulo $p$ with $n<p^k$ have the period $p^k$ too: in $\binom{x+p^k}n=\sum_j\binom{p^k}j\binom x{n-j}$ all $\binom{p^k}j$ with $0<j<p^k$ are divisible by $p$. The functions $\mathbb Z/p^k\to\mathbb F_p$ form a space of dimension $p^k$. The $p^k$ binomial functions are linearly independent, since $\binom nn=1$ and $\binom xn=0$ for integers $0\le x<n$. So they are a basis.
+
+  *Step 3.* The representation exists. As $f$ is bounded, multiply it by a power of $p$ and assume that $f$ has values in $\mathbb Z_p$. By the second step there is a finite sum $s_0(x)=\sum c_n\binom xn$ with integers $c_n$ such that $f-s_0=pf_1$ with a continuous $f_1:\mathbb Z_p\to\mathbb Z_p$. Repeat this with $f_1$ and so on. Then $f=s_0+ps_1+p^2s_2+\cdots$. The coefficients of $\binom xn$ in $p^is_i$ are divisible by $p^i$, and only finitely many are not $0$ for each $i$. So one can collect them, and $a_n\to0$. The equation for the maxima holds: $|f(x)|\le\max|a_n|$ and $|a_n|\le\max|f(k)|$ by the two formulas. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.padic-analysis.mahler
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The coefficients are determined.
+  title: Uniqueness
+- id: s2
+  output: Each continuous $g:\mathbb Z_p\to\mathbb F_p$ is a finite sum $\sum c_n\binom xn$ modulo $p$ with $c_n\in\mathbb
+    F_p$.
+  title: Functions with values modulo a prime
+- id: s3
+  output: The representation exists.
+  title: Approximation in steps
+  after:
+  - s2

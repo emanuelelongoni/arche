@@ -1,0 +1,29 @@
+id: nt.padic-analysis.false-derivative.witness
+kind: witness
+cluster: nt-padic-analysis
+status: draft
+title: Spread the digits
+gist: Doubling the place of every digit squares all distances.
+body: |-
+  For $x=a_0+a_1p+a_2p^2+\cdots$ with digits $0\le a_i<p$ let
+  $$f(x)=a_0+a_1p^2+a_2p^4+\cdots.$$
+  If the first different digits of $x$ and $y$ are at the place $n$, then $|x-y|=p^{-n}$ and $|f(x)-f(y)|=p^{-2n}$. So $|f(x)-f(y)|=|x-y|^2$. So $f$ has the derivative $0$ everywhere, and it is injective. It is constant on no neighbourhood.
+
+  *What is true*
+
+  If $f$ is given by a power series and has the derivative $0$, it is constant, because $na_n=0$ implies $a_n=0$. The mean value theorem has no analogue for differentiable functions here, because there is no point between two others.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: nt.padic-analysis.false-derivative
+requires:
+- atom: nt.padic-analysis.false-derivative
+  capability: read
+  reason: Test the claim on a function given by digits.
+- atom: nt.padic.expansion
+  capability: apply
+  reason: Write a p-adic integer by its digits.
+parts:
+- id: what-is-true
+  title: What is true

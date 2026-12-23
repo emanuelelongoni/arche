@@ -1,0 +1,38 @@
+id: nt.padic-analysis.strassmann.proof
+kind: proof
+cluster: nt-padic-analysis
+status: draft
+title: Divide by a linear factor
+gist: Dividing by x minus a zero moves the place of the last largest coefficient down by one.
+body: |-
+  *The idea*
+
+  Use induction on $N$, as for polynomials.
+
+  *The argument*
+
+  *Step 1.* For $N=0$ there is no zero. All terms $a_nx^n$ with $n\ge1$ are smaller than $a_0$. As they tend to $0$, their sum is smaller too.
+
+  *Step 2.* If $N\ge1$ and $f(\alpha)=0$ with $|\alpha|\le1$, then $f(x)=(x-\alpha)g(x)$ for a series $g$ of the same kind that belongs to $N-1$. So $f$ has at most $N$ zeros. We have
+  $$f(x)=f(x)-f(\alpha)=\sum_{n\ge1}a_n(x^n-\alpha^n)=(x-\alpha)\sum_{n\ge1}\sum_{j=0}^{n-1}a_nx^j\alpha^{n-1-j}.$$
+  By [[nt.padic-analysis.sums]] the double sum is $g(x)=\sum_jb_jx^j$ with $b_j=\sum_{n>j}a_n\alpha^{n-1-j}$. Then $|b_j|\le\max_{n>j}|a_n|$, so $b_j\to0$. We have $|b_{N-1}|=|a_N|$, because the term for $n=N$ is larger than all later ones, and $|b_j|<|a_N|$ for $j\ge N$. So $g$ belongs to $N-1$. A zero of $f$ is $\alpha$ or a zero of $g$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: nt.padic-analysis.strassmann
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $N=0$ there is no zero.
+  title: No zeros
+- id: s2
+  output: If $N\ge1$ and $f(\alpha)=0$ with $|\alpha|\le1$, then $f(x)=(x-\alpha)g(x)$ for a series $g$ of the same
+    kind that belongs to $N-1$.
+  title: Division
+  after:
+  - s1

@@ -1,0 +1,25 @@
+id: nt.padic-analysis.gamma
+kind: statement
+cluster: nt-padic-analysis
+status: draft
+title: A gamma function for p-adic numbers
+gist: If one leaves out the multiples of p, the factorials with a suitable sign extend to a continuous function.
+body: |-
+  (Morita) Let $p$ be an odd prime. There is exactly one continuous function $\Gamma_p:\mathbb Z_p\to\mathbb Z_p$ with
+  $$\Gamma_p(n)=(-1)^n\prod_{0<j<n,\ p\nmid j}j\qquad\text{for all integers }n\ge2.$$
+
+  (a) $\Gamma_p(x+1)=-x\,\Gamma_p(x)$ if $x$ is a unit, and $\Gamma_p(x+1)=-\Gamma_p(x)$ otherwise. Moreover $\Gamma_p(0)=1$.
+
+  (b) $\Gamma_p(x)\Gamma_p(1-x)=(-1)^{r}$, where $1\le r\le p$ and $r\equiv x\pmod p$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.numbers
+  capability: read
+  reason: Know the field of p-adic numbers.
+relations:
+- relation: contrasts-with
+  target: ana.gamma.bernoulli
+  reason: The usual factorials tend to zero and have no useful continuous extension.

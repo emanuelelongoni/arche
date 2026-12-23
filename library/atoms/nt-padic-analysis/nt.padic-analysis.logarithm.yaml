@@ -1,0 +1,25 @@
+id: nt.padic-analysis.logarithm
+kind: statement
+cluster: nt-padic-analysis
+status: draft
+title: The p-adic logarithm
+gist: The usual series gives a logarithm near one, and it vanishes exactly at the roots of unity there.
+body: |-
+  Let $K$ be a field that contains $\mathbb Q_p$ and is complete for an absolute value that extends the one of $\mathbb Q_p$. Let $\rho=p^{-1/(p-1)}$.
+
+  (a) For $|x|<1$ the series $\log(1+x)=\sum_{n\ge1}(-1)^{n-1}\frac{x^n}n$ converges, and $\log(uv)=\log u+\log v$ for $|u-1|<1$, $|v-1|<1$.
+
+  (b) For $|x|<\rho$ the series $\exp(x)=\sum\frac{x^n}{n!}$ converges, $|\exp(x)-1|=|x|=|\log(1+x)|$, $\log(\exp(x))=x$ and $\exp(\log(1+x))=1+x$.
+
+  (c) For $|u-1|<1$ we have $\log u=0$ if and only if $u^{p^k}=1$ for some $k\ge0$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.padic-analysis.sums
+  capability: read
+  reason: Know how to rearrange double series.
+- atom: x.nt.padic.exponential
+  capability: read
+  reason: Know where the exponential series converges.

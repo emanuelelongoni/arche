@@ -1,0 +1,27 @@
+id: nt.padic-analysis.sums
+kind: statement
+cluster: nt-padic-analysis
+status: draft
+title: Order does not matter
+gist: A convergent series of p-adic numbers may be summed in any order, and double series may be summed by rows
+  or by columns.
+body: |-
+  Let $K$ be a field that is complete for a nonarchimedean absolute value.
+
+  (a) If $x_n\to0$ in $K$ and $\pi$ is a bijection of $\{0,1,2,\ldots\}$, then $\sum x_{\pi(n)}=\sum x_n$.
+
+  (b) Let $x_{m,n}\in K$ be given for $m,n\ge0$ such that for each $\varepsilon>0$ only finitely many satisfy $|x_{m,n}|>\varepsilon$. Then
+  $$\sum_m\Bigl(\sum_nx_{m,n}\Bigr)=\sum_n\Bigl(\sum_mx_{m,n}\Bigr),$$
+  and all these series converge.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.padic.ultrametric
+  capability: read
+  reason: Know when a series converges.
+relations:
+- relation: contrasts-with
+  target: ana.series.rearrangement
+  reason: For real series one needs absolute convergence.

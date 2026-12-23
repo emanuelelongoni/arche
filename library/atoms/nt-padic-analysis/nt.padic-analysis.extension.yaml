@@ -1,0 +1,21 @@
+id: nt.padic-analysis.extension
+kind: statement
+cluster: nt-padic-analysis
+status: draft
+title: Absolute values in finite extensions
+gist: The p-adic absolute value extends in exactly one way to each finite extension, by taking a root of the norm.
+body: |-
+  Let $L$ be an extension of $\mathbb Q_p$ of finite degree $n$, and let $N(x)$ be the determinant of the multiplication by $x$ on $L$. There is exactly one absolute value on $L$ that extends $|\cdot|_p$, namely
+  $$|x|=\sqrt[n]{|N(x)|_p}.$$
+  Its ring $\{x:|x|\le1\}$ is the integral closure of $\mathbb Z_p$ in $L$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.valuations.extension
+  capability: read
+  reason: Know prime ideals in finite extensions.
+- atom: nt.padic.numbers
+  capability: read
+  reason: Know the p-adic numbers.

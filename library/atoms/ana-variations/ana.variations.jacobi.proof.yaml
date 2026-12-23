@@ -1,0 +1,43 @@
+id: ana.variations.jacobi.proof
+kind: proof
+cluster: ana-variations
+status: draft
+title: Complete the square
+gist: A solution without zeros turns the integrand into a square, and a solution with a zero can be cut off there.
+body: |-
+  *The idea*
+
+  If $w$ is a solution without zeros, then $P\eta'^2+R\eta^2=P\bigl(\eta'-\frac{w'}w\eta\bigr)^2+\frac d{dt}\bigl(\frac{Pw'}w\eta^2\bigr)$.
+
+  *The argument*
+
+  *Step 1.* If there is no conjugate point, $Q(\eta)>0$ for $\eta\ne0$. Let $w$ be the solution with $w(a)=\varepsilon>0$, $w'(a)=1$. For small $\varepsilon$ it is close to $u$ together with its derivative, by [[ana.contract.gronwall]]. As $u'>0$ near $a$ and $u>0$ on the rest of $[a,b]$, $w>0$ on $[a,b]$ for small $\varepsilon$. The formula above follows from $(Pw')'=Rw$. So $Q(\eta)=\int P\bigl(\eta'-\frac{w'}w\eta\bigr)^2dt\ge0$. If this is $0$, then $\eta'=\frac{w'}w\eta$, so $\frac\eta w$ is constant, and it is $0$ at $a$.
+
+  *Step 2.* If $c\in(a,b]$ is a conjugate point, $Q(\eta)\le0$ for some $\eta\ne0$. Let $\eta=u$ on $[a,c]$ and $0$ on $[c,b]$. Integration by parts gives $Q(\eta)=\int_a^c(Pu'^2+Ru^2)dt=\bigl[Pu'u\bigr]_a^c=0$. $\blacksquare$
+
+  *Remarks*
+
+  If $c<b$, there is even an $\eta$ with $Q(\eta)<0$. Otherwise the function $\eta$ of the second step would be a minimum of $Q$, and by the argument of du Bois-Reymond $P\eta'$ would be continuous at $c$. But $u'(c)\ne0$. On a sphere the geodesics from a pole meet again at the other pole. So an arc of a great circle that is longer than a half circle is not a shortest curve, not even among neighbouring curves.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.variations.jacobi
+requires:
+- atom: ana.contract.gronwall
+  capability: apply
+  reason: Compare solutions with neighbouring starting values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If there is no conjugate point, $Q(\eta)>0$ for $\eta\ne0$.
+  title: No conjugate point
+- id: s2
+  output: If $c\in(a,b]$ is a conjugate point, $Q(\eta)\le0$ for some $\eta\ne0$.
+  title: A conjugate point

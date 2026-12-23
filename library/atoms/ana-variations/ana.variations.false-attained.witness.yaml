@@ -1,0 +1,29 @@
+id: ana.variations.false-attained.witness
+kind: witness
+cluster: ana-variations
+status: draft
+title: Hurry where it costs nothing
+gist: If the cost of speed is zero at one moment, one would like to make the whole way at this moment.
+body: |-
+  Let $L(t,v)=t^2v^2$. For $0<\varepsilon<1$ let $x_\varepsilon(t)=\frac{\arctan(t/\varepsilon)}{\arctan(1/\varepsilon)}$. Then $x_\varepsilon(\pm1)=\pm1$ and
+  $$\int_{-1}^1t^2x_\varepsilon'^2dt\le\int_{-1}^1(t^2+\varepsilon^2)x_\varepsilon'^2dt=\frac1{\arctan(1/\varepsilon)^2}\int_{-1}^1\frac{\varepsilon^2}{t^2+\varepsilon^2}dt=\frac{2\varepsilon}{\arctan(1/\varepsilon)}.$$
+  This tends to $0$ for $\varepsilon\to0$. But if the integral is $0$ for some $x$, then $x'=0$ for $t\ne0$, so $x$ is constant, and the ends are not reached.
+
+  *What is true*
+
+  A minimum exists if the integrand grows at least like $c|v|^2$ with $c>0$ at all times, as in the direct method. Riemann used the existence of a minimum in the theory of functions without this care, and the example is Weierstrass's objection.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: ana.variations.false-attained
+requires:
+- atom: ana.variations.false-attained
+  capability: read
+  reason: Test the claim on an integrand of Weierstrass.
+- atom: ana.variations.direct
+  capability: read
+  reason: Compare the condition that makes a minimum exist.
+parts:
+- id: what-is-true
+  title: What is true

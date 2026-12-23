@@ -1,0 +1,41 @@
+id: ana.variations.euler-lagrange.proof
+kind: proof
+cluster: ana-variations
+status: draft
+title: The first derivative is zero
+gist: Change the curve by a small multiple of a test function, differentiate, and move all derivatives to the test
+  function.
+body: |-
+  *The idea*
+
+  One must not differentiate $L_v$ before one knows that this is possible. So integrate the other member instead.
+
+  *The argument*
+
+  *Step 1.* For each permitted $\eta$ we have $\int_a^b\bigl(\langle L_x,\eta\rangle+\langle L_v,\eta'\rangle\bigr)dt=0$, where the derivatives are taken at $(t,x(t),x'(t))$. The function $s\mapsto J(x+s\eta)$ has a minimum at $s=0$, and its derivative there may be computed under the integral, as all functions are continuous.
+
+  *Step 2.* The equation holds. Let $P(t)=\int_a^tL_x\,ds$. Integration by parts gives $\int\langle L_x,\eta\rangle=-\int\langle P,\eta'\rangle$. So $\int\langle L_v-P,\eta'\rangle=0$ for all $\eta$. By [[ana.variations.lemma]], used for each coordinate, $L_v-P$ is constant. As $P$ is continuously differentiable with $P'=L_x$, so is $L_v$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.variations.euler-lagrange
+requires:
+- atom: ana.variations.lemma
+  capability: apply
+  reason: Conclude that a function is constant.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each permitted $\eta$ we have $\int_a^b\bigl(\langle L_x,\eta\rangle+\langle L_v,\eta'\rangle\bigr)dt=0$,
+    where the derivatives are taken at $(t,x(t),x'(t))$.
+  title: The first variation
+- id: s2
+  output: The equation holds.
+  title: The equation
+  after:
+  - s1

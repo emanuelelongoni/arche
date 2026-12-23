@@ -1,0 +1,47 @@
+id: ana.variations.chain.proof
+kind: proof
+cluster: ana-variations
+status: draft
+title: Decide for each link separately
+gist: With two multipliers for the ends each link of the chain can choose its direction alone, and the best direction
+  is known.
+body: |-
+  *The idea*
+
+  Integration by parts gives $\int_0^\ell y\,ds=\ell h-\int_0^\ell s\,y'(s)\,ds$. So one has to make $\int s\,y'ds$ large, where $\int x'=b$ and $\int y'=h$ are given.
+
+  *The argument*
+
+  *Step 1.* Let $\lambda>0$ and $\mu$ be real. If a curve with the right ends satisfies $(x',y')=\frac{(\lambda,s+\mu)}{\sqrt{\lambda^2+(s+\mu)^2}}$ for all $s$, then its energy is less than that of all other curves. For every permitted curve
+  $$\int_0^\ell s\,y'\,ds+\lambda b+\mu h=\int_0^\ell\bigl(\lambda x'+(s+\mu)y'\bigr)ds\le\int_0^\ell\sqrt{\lambda^2+(s+\mu)^2}\,ds$$
+  by the inequality of Cauchy and Schwarz, with equality only for the direction given above at every $s$.
+
+  *Step 2.* The curve is the graph of a hyperbolic cosine. Let $s+\mu=\lambda\sinh w$. Then $ds=\lambda\cosh w\,dw$, $x'=\frac1{\cosh w}$ and $y'=\tanh w$. So $dx=\lambda\,dw$ and $dy=\lambda\sinh w\,dw$, that is, $w=\frac{x-x_0}\lambda$ and $y=\lambda\cosh w+y_0$.
+
+  *Step 3.* The constants can be chosen, and $\lambda$ is as claimed. Let $w$ run from $c-d$ to $c+d$ with $d=\frac b{2\lambda}$. The conditions for the length and the height are
+  $$\ell=\lambda(\sinh(c+d)-\sinh(c-d))=2\lambda\sinh d\cosh c,\qquad h=2\lambda\sinh d\sinh c.$$
+  So $\ell^2-h^2=(2\lambda\sinh d)^2$ and $\tanh c=\frac h\ell$. The function $\lambda\mapsto2\lambda\sinh\frac b{2\lambda}$ decreases from $\infty$ to $b$, and $\sqrt{\ell^2-h^2}>b$. So there is exactly one solution $\lambda$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.variations.chain
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\lambda>0$ and $\mu$ be real.
+  title: Multipliers
+- id: s2
+  output: The curve is the graph of a hyperbolic cosine.
+  title: The curve
+  after:
+  - s1
+- id: s3
+  output: The constants can be chosen, and $\lambda$ is as claimed.
+  title: The constants
+  after:
+  - s2

@@ -1,0 +1,34 @@
+id: ana.variations.convex.proof
+kind: proof
+cluster: ana-variations
+status: draft
+title: The tangent plane is below the graph
+gist: The first order terms are a derivative, and its integral is zero because the ends agree.
+body: |-
+  *The idea*
+
+  For a convex function the first derivative decides about a minimum.
+
+  *The argument*
+
+  *Step 1.* The claims hold. At each time
+  $$L(t,y,y')\ge L(t,x,x')+\langle L_x,y-x\rangle+\langle L_v,y'-x'\rangle=L(t,x,x')+\frac d{dt}\langle L_v,y-x\rangle.$$
+  Here the derivatives of $L$ are taken along $x$. The integral of the last member is $0$, because $y-x$ is $0$ at the ends. If $J(y)=J(x)$, there is equality at every time. For a strictly convex function this means $y=x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.variations.convex
+requires:
+- atom: ana.optimisation.bounds
+  capability: apply
+  reason: Compare a convex function with its tangent plane.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claims hold.
+  title: Comparison

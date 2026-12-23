@@ -1,0 +1,39 @@
+id: x.ana.variations.light.solution
+kind: solution
+cluster: ana-variations
+status: draft
+title: The law of refraction in many thin layers
+gist: The integrand does not contain x, so there is a conserved quantity, and it is the law of refraction.
+body: |-
+  *The answer*
+
+  The law follows from the conservation of energy, with $x$ in the place of the time. The paths are bent upwards.
+
+  *The argument*
+
+  *Step 1.* The number $n(y)\cos\alpha$ is constant. For $L(y,v)=n(y)\sqrt{1+v^2}$ we have $vL_v-L=n(y)\bigl(\frac{v^2}{\sqrt{1+v^2}}-\sqrt{1+v^2}\bigr)=-\frac{n(y)}{\sqrt{1+v^2}}$. This is $-n(y)\cos\alpha$, as $v=\tan\alpha$.
+
+  *Step 2.* The paths are bent upwards. Let $c=n(y)\cos\alpha$. Then $1+y'^2=\frac{n(y)^2}{c^2}$. By [[ana.variations.euler-lagrange]] $L_v=cy'$ is differentiable with the derivative $n'(y)\sqrt{1+y'^2}$. So $y''>0$. So light from the sky reaches the eye from below, and the road seems to be wet. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ana.variations.light
+requires:
+- atom: ana.variations.energy
+  capability: apply
+  reason: Compute the conserved quantity.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $n(y)\cos\alpha$ is constant.
+  title: The law
+- id: s2
+  output: The paths are bent upwards.
+  title: The bending
+  after:
+  - s1

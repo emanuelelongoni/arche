@@ -1,0 +1,18 @@
+id: ana.variations.chain
+kind: statement
+cluster: ana-variations
+status: draft
+title: The hanging chain
+gist: A chain that hangs between two points takes the form of the graph of the hyperbolic cosine.
+body: |-
+  A chain of the length $\ell$ hangs between $(0,0)$ and $(b,h)$, where $b>0$ and $b^2+h^2<\ell^2$. It is described by a continuously differentiable curve $(x(s),y(s))$, $0\le s\le\ell$, with $x'^2+y'^2=1$. Its potential energy is proportional to $\int_0^\ell y(s)\,ds$.
+
+  Among all these curves exactly one has the least energy. It is an arc of the curve $y=\lambda\cosh\frac{x-x_0}\lambda+y_0$, where $\lambda>0$ is the solution of $2\lambda\sinh\frac b{2\lambda}=\sqrt{\ell^2-h^2}$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.parts
+  capability: read
+  reason: Know integrals of elementary functions.

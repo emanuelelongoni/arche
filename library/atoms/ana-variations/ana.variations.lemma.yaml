@@ -1,0 +1,20 @@
+id: ana.variations.lemma
+kind: statement
+cluster: ana-variations
+status: draft
+title: Two lemmas on integrals with all test functions
+gist: If the integral of a function against the derivative of every test function is zero, the function is constant.
+body: |-
+  Let $h:[a,b]\to\mathbb R$ be continuous. A *test function* is a continuously differentiable $\eta:[a,b]\to\mathbb R$ with $\eta(a)=\eta(b)=0$.
+
+  (a) If $\int_a^bh\,\eta\,dt=0$ for all test functions $\eta$, then $h=0$.
+
+  (b) (du Bois-Reymond) If $\int_a^bh\,\eta'\,dt=0$ for all test functions $\eta$, then $h$ is constant.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.fundamental-two
+  capability: read
+  reason: Know the fundamental theorem of calculus.

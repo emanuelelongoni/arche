@@ -1,0 +1,33 @@
+id: dev.ring.splitting.idempotent.one-element.check-06
+development: dev.ring.splitting.idempotent.one-element
+about:
+  atom: ring.split.coordinates
+capability: explain
+form: choice
+question: |-
+  Let $e$ be an idempotent of a ring $R$, and let $f = 1 - e$. Nothing is said about whether $e$ is central. Which of these statements hold for all such $R$ and $e$, and for all $r, s \in R$? Choose every one that does.
+choice:
+  multiple: true
+  options:
+  - '$r = re + rf$.'
+  - 'If $r \in Re$ and $r \in Rf$, then $r = 0$.'
+  - 'If $r \in Re$, then $sr \in Re$.'
+  - 'If $r \in Re$, then $rs \in Re$.'
+  - '$(re)(se) = (rs)e$.'
+  - 'If $se = 0$, then $(rs)e = 0$.'
+  answer: [0, 1, 2, 5]
+explanation: |-
+  The first three say that $R$ is the direct sum of $Re$ and $Rf$ and that $Re$ is a left ideal. They hold for every idempotent. The last holds because $(rs)e = r(se)$.
+
+  The fourth and the fifth can fail. In $M_2(\mathbb{Z})$ let $e = P = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, $\; Q = 1 - P$ and $N = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix}$.
+
+  For the fourth, let $r = P$ and let $s$ be the matrix with a single $1$ in the upper right corner. Then $r \in RP$, and $rs = s$ has a nonzero second column, so it is not in $RP$.
+
+  For the fifth, let $r = Q$ and $s = N$. Then $re = QP = 0$, so the left side is $0$, and $(rs)e = QNP = NP = N \neq 0$.
+lean:
+  path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Check06.lean
+  declaration: Arche.Developments.RingSplittingIdempotentOneElement.Check06.certificate
+  scope: "Proves, for every ring R (any universe, not assumed commutative), every idempotent e and all r, s, with Re = {a*e : a in R}: r = r*e + r*(1-e); if r is in Re and in R(1-e) then r = 0; if r is in Re then s*r is in Re; if s*e = 0 then (r*s)*e = 0. Proves that 'r in Re implies r*s in Re' and '(r*e)*(s*e) = (r*s)*e' both fail for the idempotent E11 of the 2 × 2 integer matrices."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

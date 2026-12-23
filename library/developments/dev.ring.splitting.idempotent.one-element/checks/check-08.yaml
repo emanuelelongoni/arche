@@ -1,0 +1,33 @@
+id: dev.ring.splitting.idempotent.one-element.check-08
+development: dev.ring.splitting.idempotent.one-element
+about:
+  atom: ring.crt.values-at-one-and-minus-one
+capability: apply
+form: choice
+question: |-
+  Which of these polynomials have a class in $\mathbb{Q}[x]/(x^2 - 1)$ that is idempotent? Choose every one.
+choice:
+  multiple: true
+  options:
+  - '$\tfrac12(1 + x)$'
+  - '$x$'
+  - '$1 + x$'
+  - '$\tfrac12(1 - x^3)$'
+  - '$\tfrac12(x + x^2)$'
+  - '$\tfrac12 x$'
+  answer: [0, 3, 4]
+explanation: |-
+  The class of $f$ corresponds to the pair $(f(1), f(-1))$. A pair of rational numbers is idempotent exactly when each of the two is $0$ or $1$.
+
+  Here are the pairs.
+  $$\begin{array}{c|c} \tfrac12(1 + x) & (1, 0) \\[4pt] x & (1, -1) \\[4pt] 1 + x & (2, 0) \\[4pt] \tfrac12(1 - x^3) & (0, 1) \\[4pt] \tfrac12(x + x^2) & (1, 0) \\[4pt] \tfrac12 x & (\tfrac12, -\tfrac12) \end{array}$$
+  So the first, the fourth and the fifth are idempotent.
+
+  The first and the fifth have the same pair, so they have the same class. Their difference is $\tfrac12(x + x^2) - \tfrac12(1 + x) = \tfrac12(x^2 - 1)$. The fourth is the partner: its class is that of $\tfrac12(1 - x)$, because $x^3 = x$ in this ring.
+lean:
+  path: lean/Arche/Developments/RingSplittingIdempotentOneElement/Check08.lean
+  declaration: Arche.Developments.RingSplittingIdempotentOneElement.Check08.certificate
+  scope: "Proves in the quotient ring ℚ[x]/(x² - 1) that the classes of ½(1 + x), ½(1 - x³) and ½(x + x²) are equal to their squares and that the classes of x, 1 + x and ½x are not."
+  status: certified
+  axioms: [propext, Classical.choice, Quot.sound]
+  written_by: "Sonnet 5.6"

@@ -1,0 +1,59 @@
+id: fld.transcendental.complex-automorphisms.proof
+kind: proof
+cluster: fld-transcendental
+status: draft
+title: Exchange pairs of basis elements
+gist: Every set of pairs of basis elements can be exchanged, and each such exchange extends to the whole field.
+body: |-
+  *The idea*
+
+  The elements of a transcendence basis of $\mathbb C$ over $\mathbb Q$ can be permuted in any way, and each permutation comes from an automorphism.
+
+  *The argument*
+
+  *Step 1.* We have $|\operatorname{Aut}(\mathbb C)|\le|\mathcal P(\mathbb C)|$. An automorphism is determined by its graph, a subset of $\mathbb C\times\mathbb C$. By [[set.size.square]] $|\mathbb C\times\mathbb C|=|\mathbb C|$.
+
+  *Step 2.* We have $|\mathcal P(\mathbb C)|\le|\operatorname{Aut}(\mathbb C)|$. Let $B$ be a transcendence basis of $\mathbb C/\mathbb Q$. The field $\mathbb C$ is uncountable. By [[fld.transcendental.steinitz]] (a) $|B|=|\mathbb C|$. By [[set.size.square]] (b) there is a bijection $h:B\times\{0,1\}\to B$. For a subset $A\subseteq B$ let $\pi_A$ be the permutation of $B$ that exchanges $h(b,0)$ and $h(b,1)$ for each $b\in A$ and fixes all other elements. Different subsets give different permutations. By [[fld.transcendental.closed-extension]], with $K=K'=\mathbb Q$, there is an automorphism $\tau_A$ of $\mathbb C$ that is $\pi_A$ on $B$. Different subsets give different automorphisms, because they differ on $B$. So $|\mathcal P(B)|\le|\operatorname{Aut}(\mathbb C)|$, and $|\mathcal P(B)|=|\mathcal P(\mathbb C)|$.
+
+  *Step 3.* Part (a) holds. This follows from the first two steps and [[set.size.schroeder-bernstein]].
+
+  *Step 4.* Part (b) holds. Let $\tau$ be a continuous automorphism. It fixes $1$, so it fixes all rational numbers. As $\mathbb Q$ is dense in $\mathbb R$, it fixes all real numbers. From $\tau(i)^2=\tau(-1)=-1$ we get $\tau(i)=i$ or $\tau(i)=-i$. So $\tau(a+bi)=a+bi$ for all $a,b\in\mathbb R$, or $\tau(a+bi)=a-bi$ for all $a,b\in\mathbb R$. Both maps are continuous automorphisms. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.transcendental.complex-automorphisms
+requires:
+- atom: fld.transcendental.closed-extension
+  capability: apply
+  reason: Extend a permutation of a transcendence basis to $\mathbb C$.
+- atom: fld.transcendental.steinitz
+  capability: apply
+  reason: Know that a transcendence basis of $\mathbb C$ has the size of $\mathbb C$.
+- atom: set.size.square
+  capability: apply
+  reason: Split the basis into pairs and count maps by their graphs.
+- atom: set.size.schroeder-bernstein
+  capability: apply
+  reason: Combine the two bounds for the number of automorphisms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $|\operatorname{Aut}(\mathbb C)|\le|\mathcal P(\mathbb C)|$.
+  title: Not more
+- id: s2
+  output: We have $|\mathcal P(\mathbb C)|\le|\operatorname{Aut}(\mathbb C)|$.
+  title: Not fewer
+- id: s3
+  output: Part (a) holds.
+  title: The number
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Continuous automorphisms

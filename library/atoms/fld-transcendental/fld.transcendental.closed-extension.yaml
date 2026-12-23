@@ -1,0 +1,21 @@
+id: fld.transcendental.closed-extension
+kind: statement
+cluster: fld-transcendental
+status: draft
+title: A bijection of bases extends to closed fields
+gist: Two algebraically closed fields are isomorphic as soon as their transcendence bases can be matched.
+body: |-
+  Let $L/K$ and $M/K'$ be extensions of fields, and let $L$ and $M$ be algebraically closed. Let $B$ be a transcendence basis of $L/K$ and $C$ a transcendence basis of $M/K'$. Let $\sigma:K\to K'$ be an isomorphism and $\beta:B\to C$ a bijection. Then there is an isomorphism $\tau:L\to M$ with $\tau(a)=\sigma(a)$ for $a\in K$ and $\tau(b)=\beta(b)$ for $b\in B$.
+
+  If $B$ and $C$ are empty, this says that two algebraic closures of a field $K$ are isomorphic over $K$. The isomorphism $\tau$ is in general not unique, and the proof does not construct one: it uses the axiom of choice.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.transcendental.system
+  capability: read
+  reason: Know transcendence bases of a field extension.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Know algebraically closed fields and algebraic closures.

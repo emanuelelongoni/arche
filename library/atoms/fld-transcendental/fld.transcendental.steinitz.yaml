@@ -1,0 +1,30 @@
+id: fld.transcendental.steinitz
+kind: statement
+cluster: fld-transcendental
+status: draft
+title: Steinitz's classification of large closed fields
+gist: An uncountable algebraically closed field is determined by its characteristic and its size.
+body: |-
+  The *prime field* $F$ of a field $L$ is its smallest subfield. It is isomorphic to $\mathbb Q$ if $L$ has characteristic $0$, and to $\mathbb F_p$ if $L$ has characteristic $p$.
+
+  (a) Let $L$ be an uncountable field, $F$ its prime field, and $B$ a transcendence basis of $L/F$. Then $|B|=|L|$.
+
+  (b) Two uncountable algebraically closed fields with the same characteristic and the same size are isomorphic.
+
+  (c) For countable fields this is false: there are two countable algebraically closed subfields of $\mathbb C$ that are not isomorphic.
+
+  So every algebraically closed field of characteristic $0$ with the size of $\mathbb R$ is isomorphic to $\mathbb C$. An example is an algebraic closure of the field $\mathbb Q_p$ of $p$-adic numbers.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.transcendental.basis
+  capability: read
+  reason: Know transcendence bases and that they exist.
+- atom: fld.choices.splitting
+  capability: read
+  reason: Know when a field is algebraically closed.
+- atom: set.size.same-size
+  capability: read
+  reason: Know uncountable sets and sets of the same size.

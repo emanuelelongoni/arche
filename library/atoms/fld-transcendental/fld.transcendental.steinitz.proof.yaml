@@ -1,0 +1,66 @@
+id: fld.transcendental.steinitz.proof
+kind: proof
+cluster: fld-transcendental
+status: draft
+title: Count the field by its basis
+gist: Over a countable prime field, polynomials and their roots do not raise the size of an infinite basis.
+body: |-
+  *The idea*
+
+  Such a field is given by its characteristic and the size of a transcendence basis. If the field is uncountable, the basis has the size of the field.
+
+  *The argument*
+
+  *Step 1.* Let $F$ be a countable field, $L/F$ an extension, $S\subseteq L$, and let $L$ be algebraic over $F(S)$; then $|L|\le|S|$ if $S$ is infinite, and $L$ is countable if $S$ is finite. Let $X=F\sqcup S\sqcup\mathbb N$. This is an infinite set. The set of all finite sequences in $X$ has the size of $X$: by [[set.size.square]] (a) there are $|X^k|=|X|$ sequences of each length $k\ge1$, and by (b) there are $|X\times\mathbb N|=|X|$ in total. Every polynomial over $F$ in finitely many elements of $S$ can be written as a finite sequence of coefficients, elements of $S$ and exponents. Every element of $F(S)$ is a quotient of two such polynomials. Every nonzero polynomial over $F(S)$ is a finite sequence of elements of $F(S)$, and it has only finitely many roots in $L$, which we can number. So there is an injective map from $L$ to a set of the size of $X$. If $S$ is infinite, then $|X|=|S|$ by [[set.size.square]] (b), since $F$ and $\mathbb N$ are countable. If $S$ is finite, $X$ is countable.
+
+  *Step 2.* Part (a) holds. The prime field $F$ is countable. As $L$ is uncountable, $B$ is infinite by the first step, and $|L|\le|B|$. As $B\subseteq L$, also $|B|\le|L|$. Use [[set.size.schroeder-bernstein]].
+
+  *Step 3.* Part (b) holds. Let $L$ and $M$ be the two fields, $F$ and $F'$ their prime fields, and $B$ and $C$ transcendence bases over these. They exist by [[fld.transcendental.basis]]. As the characteristics are equal, there is an isomorphism $\sigma:F\to F'$. By the second step $|B|=|L|=|M|=|C|$, so there is a bijection $\beta:B\to C$. By [[fld.transcendental.closed-extension]] $L$ and $M$ are isomorphic.
+
+  *Step 4.* Part (c) holds. By [[set.size.algebraic]] there is a number $t\in\mathbb C$ that is transcendental over $\mathbb Q$. Let $L_0$ be the set of all complex numbers that are algebraic over $\mathbb Q$, and $L_1$ the set of those that are algebraic over $\mathbb Q(t)$. They are fields. They are algebraically closed: a polynomial of positive degree over $L_i$ has a root in $\mathbb C$, and this root is algebraic over $L_i$, so it lies in $L_i$. By the first step they are countable. The extension $L_0/\mathbb Q$ has the transcendence basis $\varnothing$, and $L_1/\mathbb Q$ has the basis $\{t\}$. An isomorphism $L_0\to L_1$ is the identity on $\mathbb Q$, so it would map $\varnothing$ to a transcendence basis of $L_1/\mathbb Q$. This contradicts [[fld.transcendental.basis]] (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.transcendental.steinitz
+requires:
+- atom: fld.transcendental.closed-extension
+  capability: apply
+  reason: Turn a bijection of bases into an isomorphism of fields.
+- atom: fld.transcendental.basis
+  capability: apply
+  reason: Take bases and compare their sizes in part (c).
+- atom: set.size.square
+  capability: apply
+  reason: Count finite sequences in an infinite set.
+- atom: set.size.algebraic
+  capability: apply
+  reason: Find a transcendental number.
+- atom: set.size.schroeder-bernstein
+  capability: apply
+  reason: Get a bijection from two injective maps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $F$ be a countable field, $L/F$ an extension, $S\subseteq L$, and let $L$ be algebraic over $F(S)$;
+    then $|L|\le|S|$ if $S$ is infinite, and $L$ is countable if $S$ is finite.
+  title: Counting
+- id: s2
+  output: Part (a) holds.
+  title: The size of a basis
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The classification
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Countable fields
+  after:
+  - s1

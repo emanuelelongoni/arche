@@ -1,0 +1,66 @@
+id: fld.transcendental.derivations.proof
+kind: proof
+cluster: fld-transcendental
+status: draft
+title: Choose generators on which derivations are free
+gist: Generators whose derivatives can be prescribed freely span a field over which no derivation is left, and such
+  an extension is finite and separable.
+body: |-
+  *The idea*
+
+  A derivation in $\operatorname{Der}_K(L)$ is determined by its values on the generators. The rules for extending a derivation by one element say how free these values are.
+
+  *The argument*
+
+  *Step 1.* Let $E\subseteq L$ be a field and $L=E(c_1,\ldots,c_k)$, where each $c_i$ is separable over $E(c_1,\ldots,c_{i-1})$; then every element of $L$ is separable over $E$. Let $N$ be an algebraically closed field that contains $L$. If $c$ is algebraic over a field $E'$ and $\sigma:E'\to N$ is an embedding, the extensions of $\sigma$ to $E'(c)$ correspond to the roots in $N$ of the minimal polynomial of $c$, transported by $\sigma$. Their number is at most $[E'(c):E']$, with equality exactly if $c$ is separable over $E'$. So the inclusion $E\subseteq N$ has exactly $[L:E]$ extensions to $L$. Let $y\in L$. The inclusion has at most $[E(y):E]$ extensions to $E(y)$, and each of these has at most $[L:E(y)]$ extensions to $L$. As the product is reached, the first number is $[E(y):E]$. So $y$ is separable over $E$.
+
+  *Step 2.* Let $E$ be a field with $K\subseteq E\subseteq L$ such that $0$ is the only derivation $L\to L$ that is $0$ on $E$; then $L$ is finite over $E$ and all its elements are separable over $E$. Let $E_i=E(a_1,\ldots,a_i)$. If each $a_i$ is separable over $E_{i-1}$, use the first step. Otherwise let $i$ be the largest index for which $a_i$ is not separable over $E_{i-1}$, that is, transcendental or algebraic and not separable. By [[fld.transcendental.derivation-extension]] (a) or (c) there is a derivation $E_i\to L$ that is $0$ on $E_{i-1}$ and has the value $1$ on $a_i$. By part (b) it can be extended to $E_{i+1}$, then to $E_{i+2}$, and so on up to $L$. It is $0$ on $E$ and not $0$. This contradicts the assumption.
+
+  *Step 3.* If $B$ is a transcendence basis such that all elements of $L$ are separable over $K(B)$, then $\dim_L\operatorname{Der}_K(L)=|B|$. The set $B=\{b_1,\ldots,b_t\}$ is finite, because $t\le m$ by [[fld.transcendental.basis]] (a), used for $T=\{a_1,\ldots,a_m\}$, and (b). Let $u_1,\ldots,u_t\in L$. By [[fld.transcendental.derivation-extension]] (a), used $t$ times, there is exactly one derivation $K(B)\to L$ that is $0$ on $K$ and has the values $u_j$ on $b_j$. By (b), used for $a_1,\ldots,a_m$ one after the other, it has exactly one extension to $L$. So $D\mapsto(D(b_1),\ldots,D(b_t))$ is an isomorphism from $\operatorname{Der}_K(L)$ to $L^t$.
+
+  *Step 4.* Parts (a) and (b) hold. The linear map $\operatorname{Der}_K(L)\to L^m$, $D\mapsto(D(a_1),\ldots,D(a_m))$, is injective, since the rules for sums, products and quotients determine $D$ from these values. So $\delta=\dim_L\operatorname{Der}_K(L)\le m$. The image has the dimension $\delta$, so there are $\delta$ coordinates that together map it isomorphically to $L^\delta$. Let them be the first ones. Then a derivation in $\operatorname{Der}_K(L)$ that is $0$ on $a_1,\ldots,a_\delta$ is $0$. By the second step, with $E=K(a_1,\ldots,a_\delta)$, all elements of $L$ are algebraic and separable over $E$. By [[fld.transcendental.basis]] some subset of $\{a_1,\ldots,a_\delta\}$ is a transcendence basis of $L/K$. So $\operatorname{trdeg}(L/K)\le\delta$. If equality holds, the subset has $\delta$ elements, so it is all of $\{a_1,\ldots,a_\delta\}$, and $L/K$ is separably generated. The converse is the third step.
+
+  *Step 5.* Part (c) holds. The derivations $D:L\to L$ that are $0$ on $K$ correspond to the linear maps $\varphi:\Omega_{L/K}\to L$ by $D=\varphi\circ d$. So $\operatorname{Der}_K(L)$ is isomorphic to the dual space of $\Omega_{L/K}$. Its dimension is finite by (a). A vector space with a dual space of finite dimension has the same dimension as its dual space. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.transcendental.derivations
+requires:
+- atom: fld.transcendental.derivation-extension
+  capability: apply
+  reason: Extend derivations through a chain of generators.
+- atom: fld.transcendental.basis
+  capability: apply
+  reason: Compare the number of chosen generators with the transcendence degree.
+- atom: fld.galois.group
+  capability: apply
+  reason: Decide which elements are separable from the number of roots.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $E\subseteq L$ be a field and $L=E(c_1,\ldots,c_k)$, where each $c_i$ is separable over $E(c_1,\ldots,c_{i-1})$;
+    then every element of $L$ is separable over $E$.
+  title: Chains of separable elements
+- id: s2
+  output: Let $E$ be a field with $K\subseteq E\subseteq L$ such that $0$ is the only derivation $L\to L$ that is
+    $0$ on $E$; then $L$ is finite over $E$ and all its elements are separable over $E$.
+  title: No derivations
+- id: s3
+  output: If $B$ is a transcendence basis such that all elements of $L$ are separable over $K(B)$, then $\dim_L\operatorname{Der}_K(L)=|B|$.
+  title: A separating basis
+  after:
+  - s1
+- id: s4
+  output: Parts (a) and (b) hold.
+  title: Free generators
+  after:
+  - s1
+  - s2
+- id: s5
+  output: Part (c) holds.
+  title: Differentials

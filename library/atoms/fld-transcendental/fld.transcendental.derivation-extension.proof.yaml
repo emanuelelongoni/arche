@@ -1,0 +1,58 @@
+id: fld.transcendental.derivation-extension.proof
+kind: proof
+cluster: fld-transcendental
+status: draft
+title: Differentiate the relations
+gist: A value for the new element is allowed exactly if every polynomial relation of the element stays true after
+  differentiation.
+body: |-
+  *The idea*
+
+  The value on $f(x)$ is forced by the value on $x$. The only question is whether two ways to write the same element give the same value.
+
+  *The argument*
+
+  For $f=\sum_ia_iT^i\in M[T]$ let $f^D=\sum_iD(a_i)T^i\in L[T]$ and $f'=\sum_iia_iT^{i-1}$.
+
+  *Step 1.* If $D'$ is a derivation on $M(x)$ that extends $D$, then
+  $$D'(f(x))=f^D(x)+f'(x)\,D'(x)\quad\text{for all }f\in M[T],$$
+  and $D'$ is determined by $D'(x)$. By the product rule $D'(x^i)=ix^{i-1}D'(x)$. This gives the formula. An element of $M(x)$ is a quotient $\frac ab$ with $a,b\in M[x]$ and $b\ne0$. From $a=b\cdot\frac ab$ we get $D'(\frac ab)=\frac{b\,D'(a)-a\,D'(b)}{b^2}$.
+
+  *Step 2.* Let $u\in L$. A derivation $D'$ on $M(x)$ with $D'(x)=u$ that extends $D$ exists if $g^D(x)+g'(x)u=0$ for all $g\in M[T]$ with $g(x)=0$. Define $D'(f(x))=f^D(x)+f'(x)u$ on $M[x]$. By the condition this does not depend on $f$, only on $f(x)$. As $(fg)^D=f\,g^D+g\,f^D$ and $(fg)'=fg'+gf'$, it is a derivation $M[x]\to L$, and it extends $D$. Now let $D'(\frac ab)=\frac{D'(a)}b-\frac ab\cdot\frac{D'(b)}b$. This does not depend on the way to write the fraction: if $\frac ab=\frac cd$, then $ad=bc$, so $a\,D'(d)+d\,D'(a)=b\,D'(c)+c\,D'(b)$. Divide by $bd$ and use $\frac ab=\frac cd$. We get $\frac{D'(a)}b+\frac cd\cdot\frac{D'(d)}d=\frac{D'(c)}d+\frac ab\cdot\frac{D'(b)}b$, which is the claim. For the sum and the product of two fractions, write them with the same denominator $b$. The sum is clear. For the product
+  $$\frac{D'(ac)}{b^2}-\frac{ac}{b^2}\cdot\frac{2b\,D'(b)}{b^2}=\frac ab\Bigl(\frac{D'(c)}b-\frac cb\cdot\frac{D'(b)}b\Bigr)+\frac cb\Bigl(\frac{D'(a)}b-\frac ab\cdot\frac{D'(b)}b\Bigr).$$
+
+  *Step 3.* Parts (a), (b) and (c) hold. The uniqueness in (a) and (c) is the first step. If $x$ is transcendental, only $g=0$ has $g(x)=0$. So every $u$ is allowed. Let $x$ be algebraic with the minimal polynomial $f$. Every $g$ with $g(x)=0$ is $g=hf$ with $h\in M[T]$, and as $f(x)=0$,
+  $$g^D(x)+g'(x)u=h(x)\bigl(f^D(x)+f'(x)u\bigr).$$
+  So exactly those $u$ are allowed for which $f^D(x)+f'(x)u=0$, since by the first step this is necessary too. If $x$ is separable, it is a simple root of $f$. So $f'(x)\ne0$, and there is exactly one such $u$. If $x$ is not separable, $f$ has a multiple root $y$ in some extension. The irreducible polynomial $f$ is up to a factor the minimal polynomial of $y$, and $f'(y)=0$. So $f$ divides $f'$, which has a smaller degree. So $f'=0$. For $D=0$ also $f^D=0$, and every $u$ is allowed. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.transcendental.derivation-extension
+requires:
+- atom: fld.transcendental.derivation-extension
+  capability: read
+  reason: Know the rules for a derivation.
+- atom: fld.galois.group
+  capability: apply
+  reason: Use that a separable minimal polynomial has no multiple root.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $D'$ is a derivation on $M(x)$ that extends $D$, then $D'(f(x))=f^D(x)+f'(x)\,D'(x)\quad\text{for all
+    }f\in M[T]$.
+  title: The formula
+- id: s2
+  output: Let $u\in L$.
+  title: The condition
+  after:
+  - s1
+- id: s3
+  output: Parts (a), (b) and (c) hold.
+  title: The three cases
+  after:
+  - s2

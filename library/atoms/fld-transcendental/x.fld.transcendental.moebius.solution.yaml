@@ -1,0 +1,48 @@
+id: x.fld.transcendental.moebius.solution
+kind: solution
+cluster: fld-transcendental
+status: draft
+title: Functions of degree one
+gist: The image of x must generate the whole field, and this happens exactly for fractions of degree one.
+body: |-
+  *The answer*
+
+  They are the maps with $x\mapsto\frac{ax+b}{cx+d}$, where $a,b,c,d\in K$ and $ad-bc\ne0$. Two choices of $(a,b,c,d)$ give the same automorphism exactly if one is a multiple of the other by a factor in $K$ that is not $0$.
+
+  *The argument*
+
+  *Step 1.* For every $r\in K(x)\setminus K$ there is exactly one homomorphism of fields $\sigma_r:K(x)\to K(x)$ that is the identity on $K$ and maps $x$ to $r$, and every automorphism that is the identity on $K$ is one of them. By [[fld.transcendental.function-degree]] $r$ is transcendental over $K$. So $g(r)\ne0$ for every nonzero polynomial $g$, and $\frac{f(x)}{g(x)}\mapsto\frac{f(r)}{g(r)}$ is well defined. An automorphism $\sigma$ that is the identity on $K$ has $\sigma(x)\notin K$, because it is injective. So $\sigma=\sigma_r$ with $r=\sigma(x)$.
+
+  *Step 2.* The map $\sigma_r$ is an automorphism exactly if $r=\frac{ax+b}{cx+d}$ with $ad-bc\ne0$. The image of $\sigma_r$ is $K(r)$. So $\sigma_r$ is surjective exactly if $[K(x):K(r)]=1$, that is, if $r=\frac pq$ in lowest terms with $\max(\deg p,\deg q)=1$. Let $p=ax+b$ and $q=cx+d$. We have to show: $ad-bc\ne0$ exactly if $p$ and $q$ have no common divisor of positive degree, $q\ne0$, and $a$ and $c$ are not both $0$. Let $ad-bc=0$ and $(a,c)\ne(0,0)$. Then $cp-aq=cb-ad=0$. If $c\ne0$, then $p=\frac acq$, and $q$ is a common divisor of degree $1$. If $c=0$, then $a\ne0$, and $aq=0$ gives $q=0$. If $ad-bc\ne0$, then $(a,c)\ne(0,0)$ and $q\ne0$. A common divisor divides $cp-aq=bc-ad$, which is a constant and not $0$. So it is constant.
+
+  *Step 3.* The formulas with $(a,b,c,d)$ and $(a',b',c',d')$ give the same automorphism exactly if $(a',b',c',d')=\lambda(a,b,c,d)$ with $\lambda\in K$, $\lambda\ne0$. The automorphisms are equal exactly if the fractions are equal. Both are in lowest terms. From $\frac{p'}{q'}=\frac pq$ we get $p'q=pq'$, so $q$ divides $q'$ and $q'$ divides $q$. So $q'=\lambda q$ with a constant $\lambda\ne0$, and then $p'=\lambda p$. The other direction is clear. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.fld.transcendental.moebius
+requires:
+- atom: fld.transcendental.function-degree
+  capability: apply
+  reason: Decide which functions generate the whole field.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $r\in K(x)\setminus K$ there is exactly one homomorphism of fields $\sigma_r:K(x)\to K(x)$ that
+    is the identity on $K$ and maps $x$ to $r$, and every automorphism that is the identity on $K$ is one of them.
+  title: One function decides
+- id: s2
+  output: The map $\sigma_r$ is an automorphism exactly if $r=\frac{ax+b}{cx+d}$ with $ad-bc\ne0$.
+  title: Degree one
+  after:
+  - s1
+- id: s3
+  output: The formulas with $(a,b,c,d)$ and $(a',b',c',d')$ give the same automorphism exactly if $(a',b',c',d')=\lambda(a,b,c,d)$
+    with $\lambda\in K$, $\lambda\ne0$.
+  title: When two formulas agree
+  after:
+  - s2

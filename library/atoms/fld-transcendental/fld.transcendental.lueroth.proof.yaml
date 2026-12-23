@@ -1,0 +1,63 @@
+id: fld.transcendental.lueroth.proof
+kind: proof
+cluster: fld-transcendental
+status: draft
+title: One coefficient of the minimal polynomial generates the field
+gist: Count the degree of one polynomial in two variables in both of its variables.
+body: |-
+  *The idea*
+
+  The minimal polynomial $f$ of $x$ over $L$ has coefficients in $L$. We take one of them that is not in $K$, call it $r$, and show that $x$ has the same degree over $K(r)$ as over $L$.
+
+  *The argument*
+
+  *Step 1.* The element $x$ is algebraic over $L$, and its minimal polynomial $f(T)$ over $L$ has a coefficient $r\notin K$. Take any $u\in L\setminus K$. By [[fld.transcendental.function-degree]] $x$ is algebraic over $K(u)\subseteq L$. If all coefficients of $f$ were in $K$, then $x$ would be algebraic over $K$, which is false.
+
+  Let $n=[K(x):L]$, the degree of $f$. Let $r=\frac{p(x)}{q(x)}$ in lowest terms and $m=\max(\deg p,\deg q)$. Let $c(x)$ be a least common denominator of the coefficients of $f$, and $F(x,T)=c(x)f(T)\in K[x][T]$. This polynomial is primitive over $K[x]$: if an irreducible $d(x)$ divided all its coefficients, it would divide the leading coefficient $c(x)$, and $\frac{c(x)}{d(x)}$ would be a smaller common denominator. Let
+  $$G(x,T)=q(x)p(T)-p(x)q(T)=q(x)\bigl(p(T)-r\,q(T)\bigr).$$
+
+  *Step 2.* The polynomial $F$ divides $G$ in $K[x][T]$, and both have the degree $m$ in $x$. The polynomial $p(T)-r\,q(T)$ has its coefficients in $L$ and the root $x$. So $f$ divides it in $L[T]$, and $F$ divides $G$ in $K(x)[T]$. As $F$ is primitive, $F$ divides $G$ in $K[x][T]$ by [[ring.content.descend]]. The coefficient of $x^m$ in $G$ is $q_mp(T)-p_mq(T)$, where $p_m,q_m\in K$ are the coefficients of $x^m$ in $p$ and $q$. No power of $x$ in $G$ is larger. So the degree of $G$ in $x$ is at most $m$. On the other side $c$ and $c\,r$ are coefficients of $F$. From $c\,r\,q=c\,p$ it follows that $q$ divides $c$, because $p$ and $q$ have no common divisor. So $c=eq$ and $c\,r=ep$ with a polynomial $e\ne0$, and one of them has at least the degree $m$. As $G\ne0$, because $r\notin K$, the degree of $F$ is at most that of $G$. So both are $m$.
+
+  *Step 3.* We have $G=hF$ with a constant $h\in K$. By the second step $G=hF$ with $h\in K[x][T]$ of the degree $0$ in $x$, that is, $h\in K[T]$. Suppose that $h$ is not constant. Calculate modulo $h$, that is, with coefficients in $R=K[T]/(h)$. Then $q(x)\bar p-p(x)\bar q=0$ in $R[x]$ for the residue classes $\bar p,\bar q\in R$ of $p(T)$ and $q(T)$. The polynomials $p(x)$ and $q(x)$ are linearly independent over $K$, because $r\notin K$. So $\bar p=\bar q=0$: linearly independent vectors over $K$ stay independent when the scalars are extended from $K$ to $R$. So $h$ divides $p(T)$ and $q(T)$, and this contradicts the choice of $p$ and $q$.
+
+  *Step 4.* We have $L=K(r)$. By the third step $F$ and $G$ have the same degree in $T$. For $F$ it is $n$. The polynomial $G$ changes only its sign if $x$ and $T$ are exchanged, so its degree in $T$ is its degree in $x$, which is $m$. So $m=n$. By [[fld.transcendental.function-degree]] $[K(x):K(r)]=m=n=[K(x):L]$. As $K(r)\subseteq L$, the degree of $L$ over $K(r)$ is $1$ by [[fld.tower.degree]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.transcendental.lueroth
+requires:
+- atom: fld.transcendental.function-degree
+  capability: apply
+  reason: Compute the degree of $K(x)$ over $K(r)$ for the chosen coefficient $r$.
+- atom: ring.content.descend
+  capability: apply
+  reason: Divide in $K[x][T]$ and not only in $K(x)[T]$.
+- atom: fld.tower.degree
+  capability: apply
+  reason: Compare the degrees of $K(x)$ over $K(r)$ and over $L$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The element $x$ is algebraic over $L$, and its minimal polynomial $f(T)$ over $L$ has a coefficient $r\notin
+    K$.
+  title: Choose a coefficient
+- id: s2
+  output: The polynomial $F$ divides $G$ in $K[x][T]$, and both have the degree $m$ in $x$.
+  title: Compare the degrees in $x$
+  after:
+  - s1
+- id: s3
+  output: We have $G=hF$ with a constant $h\in K$.
+  title: The quotient is constant
+  after:
+  - s2
+- id: s4
+  output: We have $L=K(r)$.
+  title: Compare the fields
+  after:
+  - s3

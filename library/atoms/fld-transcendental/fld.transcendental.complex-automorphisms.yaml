@@ -1,0 +1,24 @@
+id: fld.transcendental.complex-automorphisms
+kind: statement
+cluster: fld-transcendental
+status: draft
+title: The complex numbers have very many automorphisms
+gist: There are as many field automorphisms of the complex numbers as there are subsets of the plane, but only two
+  are continuous.
+body: |-
+  (a) The set $\operatorname{Aut}(\mathbb C)$ of all automorphisms of the field $\mathbb C$ has the same size as the set $\mathcal P(\mathbb C)$ of all subsets of $\mathbb C$. This size is written $2^{2^{\aleph_0}}$.
+
+  (b) Only two automorphisms of $\mathbb C$ are continuous: the identity and $z\mapsto\overline z$.
+
+  For comparison, the identity is the only automorphism of the field $\mathbb R$: an automorphism maps squares to squares, so it keeps the order, and it fixes the rational numbers.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.transcendental.basis
+  capability: read
+  reason: Know what a transcendence basis of $\mathbb C$ over $\mathbb Q$ is.
+- atom: set.size.continuum
+  capability: read
+  reason: Know the size of the set of real numbers.

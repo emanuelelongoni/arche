@@ -1,0 +1,30 @@
+id: fld.transcendental.system
+kind: definition
+cluster: fld-transcendental
+status: draft
+title: Independent systems and transcendence bases
+gist: Elements are independent if no polynomial relation holds between them, and a basis is a system over which
+  everything else is algebraic.
+body: |-
+  Let $L/K$ be an extension of fields and let $S\subseteq L$ be a set, finite or infinite.
+
+  $S$ is *algebraically independent* over $K$ if $f(s_1,\ldots,s_n)\ne0$ for all $n\ge1$, all distinct $s_1,\ldots,s_n\in S$ and all nonzero polynomials $f$ in $n$ variables over $K$. The empty set is independent. A set with one element $s$ is independent exactly if $s$ is transcendental over $K$. If $S$ is independent, then $K(S)$ is isomorphic to the field of rational functions over $K$ with one variable for each element of $S$.
+
+  $S$ is a *transcendence basis* of $L/K$ if $S$ is independent over $K$ and every element of $L$ is algebraic over $K(S)$.
+
+  The extension $L/K$ is algebraic exactly if the empty set is a transcendence basis. For the field $K(x)$ of rational functions in one variable, $\{x\}$ is a transcendence basis, and so is $\{x^2\}$, because $x$ is a root of $T^2-x^2$. So a transcendence basis does not have to generate the field.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.tower.extension
+  capability: read
+  reason: Know what $K(S)$ means for a set $S$.
+- atom: fld.indets.algebraic
+  capability: read
+  reason: Know when an element is algebraic over a field.
+relations:
+- relation: generalises
+  target: fld.indets.basis-test
+  reason: It allows infinite sets in place of finite lists.

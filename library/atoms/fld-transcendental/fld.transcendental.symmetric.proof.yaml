@@ -1,0 +1,67 @@
+id: fld.transcendental.symmetric.proof
+kind: proof
+cluster: fld-transcendental
+status: draft
+title: A splitting field cannot be larger
+gist: The group gives n factorial as the degree over the fixed field, and the polynomial with the variables as roots
+  gives it as an upper bound.
+body: |-
+  *The idea*
+
+  The symmetric functions lie in the fixed field. The degrees leave no room between them.
+
+  *The argument*
+
+  Let $F=K(s_1,\ldots,s_n)$.
+
+  *Step 1.* We have $[M:F]\le n!$. The variables are the roots of
+  $$f(T)=\prod_{i=1}^n(T-x_i)=T^n-s_1T^{n-1}+\cdots+(-1)^ns_n\in F[T].$$
+  Let $F_i=F(x_1,\ldots,x_i)$. The element $x_{i+1}$ is a root of $\frac{f(T)}{(T-x_1)\cdots(T-x_i)}$. This polynomial has the degree $n-i$ and coefficients in $F_i$, since the division by polynomials with the leading coefficient $1$ stays in $F_i[T]$. So $[F_{i+1}:F_i]\le n-i$. As $F_n=M$, $[M:F]\le n(n-1)\cdots1$ by [[fld.tower.degree]].
+
+  *Step 2.* Parts (a) and (b) hold. Different permutations give different automorphisms of $M$, because the variables are distinct. So $S_n$ is a group of $n!$ automorphisms of $M$. Let $M^{S_n}$ be its fixed field. By [[fld.galois.artin]] $[M:M^{S_n}]=n!$ and $\operatorname{Aut}(M/M^{S_n})=S_n$. In particular $M/M^{S_n}$ is Galois. The field $F$ is contained in $M^{S_n}$, and $[M:F]\le n!$. So $F=M^{S_n}$.
+
+  *Step 3.* Part (c) holds. The set $\{x_1,\ldots,x_n\}$ is a transcendence basis of $M/K$ with $n$ elements. By the first step $M$ is algebraic over $K(s_1,\ldots,s_n)$. By [[fld.transcendental.basis]] (a) a subset of $\{s_1,\ldots,s_n\}$ is a transcendence basis, and by (b) it has $n$ elements. So $s_1,\ldots,s_n$ are distinct, and they are all in this basis.
+
+  *Step 4.* Part (d) holds. Let $H$ be a group with $n\ge1$ elements. By [[grp.permutations.cayley]] we may assume $H\subseteq S_n$. Then $H$ is a group of automorphisms of $M=K(x_1,\ldots,x_n)$ for, say, $K=\mathbb Q$. By [[fld.galois.artin]] $M$ is a Galois extension of $M^H$ with the group $H$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.transcendental.symmetric
+requires:
+- atom: fld.galois.artin
+  capability: apply
+  reason: Compute the degree over a fixed field.
+- atom: fld.transcendental.basis
+  capability: apply
+  reason: Conclude that $n$ elements over which all is algebraic are independent.
+- atom: fld.tower.degree
+  capability: apply
+  reason: Multiply the degrees of the steps that adjoin one root.
+- atom: grp.permutations.cayley
+  capability: apply
+  reason: Find any finite group inside a symmetric group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $[M:F]\le n!$.
+  title: An upper bound for the degree
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: The fixed field
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Independence
+  after:
+  - s1
+- id: s4
+  output: Part (d) holds.
+  title: All finite groups
+  after:
+  - s2

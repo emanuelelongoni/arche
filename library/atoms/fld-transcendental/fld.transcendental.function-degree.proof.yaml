@@ -1,0 +1,48 @@
+id: fld.transcendental.function-degree.proof
+kind: proof
+cluster: fld-transcendental
+status: draft
+title: A polynomial that is linear in the other variable
+gist: The equation of x over the smaller field has degree one in r, and so it cannot be factored.
+body: |-
+  *The idea*
+
+  Clear the denominator in $r=\frac{p(x)}{q(x)}$. The result is an equation for $x$ that contains $r$ only to the first power.
+
+  *The argument*
+
+  Let $n=\max(\deg p,\deg q)$. As $r\notin K$, $n\ge1$.
+
+  *Step 1.* The element $x$ is a root of the polynomial $F(T)=p(T)-r\,q(T)$ over $K(r)$, which has the degree $n$, and $r$ is transcendental over $K$. The coefficient of $T^n$ in $F$ is $p_n-rq_n$, where $p_n,q_n\in K$ are the coefficients of $T^n$ in $p$ and $q$, and not both are $0$. It is not $0$, because $r\notin K$. And $F(x)=p(x)-r\,q(x)=0$. So $x$ is algebraic over $K(r)$. If $r$ were algebraic over $K$, then $x$ would be algebraic over $K$, which is false.
+
+  *Step 2.* The polynomial $F$ is irreducible over $K(r)$. As $r$ is transcendental over $K$, we can treat $r$ as a variable and $F$ as an element of $K[r][T]=K[T][r]$. In the variable $r$ it has the degree $1$: it is $p(T)-q(T)\,r$. Suppose that it is a product of two factors in $K[r,T]$. One of them does not contain $r$, so it is a polynomial in $T$ that divides $p(T)$ and $q(T)$. So it is constant. This shows that $F$ is irreducible in $K[r,T]$. In particular $F$ is primitive as a polynomial in $T$ over $K[r]$: if $d\in K[r]$ divides all its coefficients, then $F=dH$, where $H$ contains $T$ because $n\ge1$, and so $d$ is constant. If $F$ were a product of two polynomials of positive degree in $T$ over $K(r)$, multiply the first by an element of $K(r)$ that makes it primitive over $K[r]$. By [[ring.content.descend]], which rests on [[ring.content.gauss-ufd]], the other factor then has coefficients in $K[r]$. So $F$ would be a product of two nonconstant factors in $K[r,T]$, which is impossible. So the degree of $x$ over $K(r)$ is $n$. As $K(x)=K(r)(x)$, this is the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.transcendental.function-degree
+requires:
+- atom: fld.transcendental.function-degree
+  capability: read
+  reason: Know the claim and its notation.
+- atom: ring.content.gauss-ufd
+  capability: apply
+  reason: Carry irreducibility from polynomials in two variables to the field of fractions.
+- atom: ring.content.descend
+  capability: apply
+  reason: Clear the denominators of a factorisation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The element $x$ is a root of the polynomial $F(T)=p(T)-r\,q(T)$ over $K(r)$, which has the degree $n$,
+    and $r$ is transcendental over $K$.
+  title: An equation for $x$
+- id: s2
+  output: The polynomial $F$ is irreducible over $K(r)$.
+  title: Irreducible
+  after:
+  - s1

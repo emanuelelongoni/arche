@@ -1,0 +1,22 @@
+id: fld.transcendental.degree
+kind: statement
+cluster: fld-transcendental
+status: draft
+title: Transcendence degrees add in towers
+gist: A basis of the lower step and a basis of the upper step together are a basis of the whole extension.
+body: |-
+  Let $K\subseteq L\subseteq M$ be fields. Let $B$ be a transcendence basis of $L/K$ and $C$ a transcendence basis of $M/L$. Then $B\cap C=\varnothing$, and $B\cup C$ is a transcendence basis of $M/K$. So
+  $$\operatorname{trdeg}(M/K)=\operatorname{trdeg}(M/L)+\operatorname{trdeg}(L/K).$$
+  If one of the degrees is infinite, the sum is the size of a disjoint union.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.transcendental.basis
+  capability: read
+  reason: Know that the transcendence degree is well defined.
+relations:
+- relation: contrasts-with
+  target: fld.tower.degree
+  reason: There bases are multiplied, and here they are united.

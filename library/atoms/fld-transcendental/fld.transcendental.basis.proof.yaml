@@ -1,0 +1,70 @@
+id: fld.transcendental.basis.proof
+kind: proof
+cluster: fld-transcendental
+status: draft
+title: Enlarge, then exchange
+gist: A largest independent set is a basis, and the elements of one basis can replace those of another one at a
+  time.
+body: |-
+  *The idea*
+
+  This is the proof for bases of vector spaces, with "algebraic over $K(S)$" in the place of "linear combination of $S$".
+
+  *The argument*
+
+  If $E\subseteq F\subseteq L$ are fields, $F$ is algebraic over $E$ and $a\in L$ is algebraic over $F$, then $a$ is algebraic over $E$. Also, if all elements of a set $T$ are algebraic over $E$, then $E(T)$ is algebraic over $E$. We use both facts often.
+
+  *Step 1.* If $S$ is independent over $K$ and $a\in L$ is transcendental over $K(S)$, then $S\cup\{a\}$ is independent over $K$. Suppose that $f(s_1,\ldots,s_n,a)=0$ with a polynomial $f$ over $K$ and distinct $s_i\in S$. Order $f$ by powers of the last variable, $f=\sum_jf_jX^j$ with polynomials $f_j$ in $n$ variables. As $a$ is transcendental over $K(S)$, all coefficients $f_j(s_1,\ldots,s_n)$ are $0$. As $S$ is independent, all $f_j$ are $0$. So $f=0$.
+
+  *Step 2.* Part (a) holds. Consider the independent sets $B$ with $S\subseteq B\subseteq T$, ordered by inclusion. The set $S$ is one of them. The union of a nonempty chain of such sets is independent, because a relation contains only finitely many elements, and these lie in one set of the chain. By Zorn's lemma [[grp.order.zorn]] there is a maximal one, $B$. By the first step every $t\in T$ is algebraic over $K(B)$: this is clear for $t\in B$, and otherwise $B\cup\{t\}$ would be a larger independent set. So $K(T)$ is algebraic over $K(B)$, and $L$ is algebraic over $K(T)$. So $L$ is algebraic over $K(B)$.
+
+  *Step 3.* If $L$ is algebraic over $K(C)$ for a set $C$ with $n$ elements, then every independent set $D$ has at most $n$ elements. Let $d_1,\ldots,d_m\in D$ be distinct. We show by induction on $k\le m$ that there is a set $C_k$ with at most $n$ elements which contains $d_1,\ldots,d_k$ and over which $L$ is algebraic, that is, $L$ is algebraic over $K(C_k)$. This gives $m\le n$. Let $C_0=C$. Let $C_k$ be found and $k<m$. If $d_{k+1}\in C_k$, let $C_{k+1}=C_k$. Otherwise, $d_{k+1}$ is algebraic over $K(C_k)$. It is transcendental over $K(d_1,\ldots,d_k)$, because $D$ is independent. Remove the elements of $C_k$ other than $d_1,\ldots,d_k$ one after the other. At some point $d_{k+1}$ is algebraic over $K(C')$ and transcendental over $K(C'\setminus\{c\})$, where $\{d_1,\ldots,d_k\}\subseteq C'\subseteq C_k$ and $c\in C'$ is not one of $d_1,\ldots,d_k$. By [[fld.indets.exchange]] $c$ is algebraic over $K\bigl((C'\setminus\{c\})\cup\{d_{k+1}\}\bigr)$. Let $C_{k+1}=(C_k\setminus\{c\})\cup\{d_{k+1}\}$. Then $c$ is algebraic over $K(C_{k+1})$, and so $L$ is.
+
+  *Step 4.* Part (b) holds. Let $B$ and $C$ be transcendence bases. If one of them is finite, the third step, used twice, shows that both are finite and have the same number of elements. Let both be infinite. Every $b\in B$ is algebraic over $K(C_b)$ for a finite set $C_b\subseteq C$, because the coefficients of an equation for $b$ contain only finitely many elements of $C$. Let $C'=\bigcup_bC_b$. Then $L$ is algebraic over $K(B)$, and $K(B)$ is algebraic over $K(C')$. If there were $c\in C\setminus C'$, it would be algebraic over $K(C')$, against the independence of $C$. So $C=C'$. This is a union of finite sets, one for each element of $B$. So $|C|\le|B\times\mathbb N|=|B|$ by [[set.size.square]]. In the same way $|B|\le|C|$. Now $|B|=|C|$ by [[set.size.schroeder-bernstein]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.transcendental.basis
+requires:
+- atom: fld.indets.exchange
+  capability: apply
+  reason: Put a new element in the place of an old one.
+- atom: fld.transcendental.system
+  capability: apply
+  reason: Test a set for independence.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a largest independent set.
+- atom: set.size.square
+  capability: apply
+  reason: Bound the size of a union of finite sets.
+- atom: set.size.schroeder-bernstein
+  capability: apply
+  reason: Conclude equal size from two inequalities.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $S$ is independent over $K$ and $a\in L$ is transcendental over $K(S)$, then $S\cup\{a\}$ is independent
+    over $K$.
+  title: Add one element
+- id: s2
+  output: Part (a) holds.
+  title: A largest independent set
+  after:
+  - s1
+- id: s3
+  output: If $L$ is algebraic over $K(C)$ for a set $C$ with $n$ elements, then every independent set $D$ has at
+    most $n$ elements.
+  title: Exchange finitely many elements
+  after:
+  - s1
+- id: s4
+  output: Part (b) holds.
+  title: Bases of any size
+  after:
+  - s3

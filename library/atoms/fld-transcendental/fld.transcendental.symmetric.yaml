@@ -1,0 +1,30 @@
+id: fld.transcendental.symmetric
+kind: statement
+cluster: fld-transcendental
+status: draft
+title: Rational functions over the symmetric functions
+gist: The general polynomial of degree n has all permutations of its roots as its Galois group.
+body: |-
+  Let $K$ be a field, $n\ge1$, and let $M=K(x_1,\ldots,x_n)$ be the field of rational functions in $n$ variables. Let $s_1,\ldots,s_n$ be the elementary symmetric polynomials in $x_1,\ldots,x_n$. The group $S_n$ acts on $M$ by permuting the variables.
+
+  (a) The field of all symmetric rational functions, those that every permutation fixes, is $K(s_1,\ldots,s_n)$.
+
+  (b) $M/K(s_1,\ldots,s_n)$ is a Galois extension of the degree $n!$ with the group $S_n$.
+
+  (c) $s_1,\ldots,s_n$ are algebraically independent over $K$.
+
+  (d) Every finite group is the Galois group of some finite Galois extension of fields.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.galois.group
+  capability: read
+  reason: Know Galois extensions and their groups.
+- atom: fld.transcendental.system
+  capability: read
+  reason: Know what independence of the symmetric functions means.
+- atom: fld.symm.elementary
+  capability: read
+  reason: Know the elementary symmetric polynomials.

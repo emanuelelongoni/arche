@@ -43,3 +43,18 @@ steps:
   title: The equivalence
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Complexity/CookLevin.lean
+  declaration: Arche.Lessons.Complexity.CookLevin.sat_complete
+  scope: 'The full statement: SAT is NP-complete, where SAT is the set of codes of the finite lists of clauses that
+    can be made true (TauCeti''s binary code), and P, NP and reductions are TauCeti''s classes for Mathlib''s finite
+    stack machines (FinTM2); Models.inP_iff proves that P is the same for the tape machines of the atom logic.complexity.machine,
+    and the proof uses it. The route is that of the prose: exists_mono gives for R a machine with one tape that
+    contains x, the mark and w at the beginning, with a polynomial bound for its steps (all tapes are written on
+    one tape, and each step is simulated by a run over the tape and back); then the table with rows 0..N and columns
+    -N..N, the window lemma, the clauses of the four kinds, the equivalence with x in L (table_iff, sat_iff_table),
+    the bound c(N+1)(2N+1) for the number of clauses (size_formula), and an actual machine that writes the clauses
+    in polynomial time (poly_formula). Differences: the simulation starts from the word that codes the pair (x,w),
+    the heads are not marked on the one tape since the two halves of each tape are stored as stacks that begin at
+    its head, N is q(n+m)+n+m+1, and the number of a variable is read from a word that contains i, j and a in unary.
+    That SAT is in NP uses TauCeti''s verifier for certificates.'

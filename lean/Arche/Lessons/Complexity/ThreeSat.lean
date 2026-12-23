@@ -1,4 +1,5 @@
 import Arche.Lessons.Complexity.NpFacts
+import Arche.Lessons.Complexity.CookLevin
 import TauCeti.Computability.SAT.ThreeSAT
 
 /-!
@@ -307,6 +308,6 @@ theorem inNP (k : ℕ) : InNP (kSatLang k) := by
 
 /-- logic.complexity.three-sat.proof. 3-SAT is NP-complete. -/
 theorem threeSat_complete : NPComplete (kSatLang 3) :=
-  NpFacts.complete_of_reducible satLang_npComplete (inNP 3) reduction
+  NpFacts.complete_of_reducible CookLevin.sat_complete (inNP 3) reduction
 
 end Arche.Lessons.Complexity.ThreeSat

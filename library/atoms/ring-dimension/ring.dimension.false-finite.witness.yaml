@@ -16,7 +16,7 @@ body: |-
 
   *What is true*
 
-  A Noetherian ring with only finitely many maximal ideals has finite dimension, because each prime ideal has a finite height.
+  A Noetherian ring with only finitely many maximal ideals has finite dimension, because each prime ideal has a finite height by [[ring.dimension.height]].
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -32,6 +32,19 @@ requires:
 - atom: ring.comm.fraction-ideals
   capability: apply
   reason: Know the prime ideals of a ring of fractions.
+- atom: ring.dimension.height
+  capability: read
+  reason: Know that prime ideals of Noetherian rings have finite height.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Dimension/FalseFinite.lean
+  declaration: Arche.Lessons.Dimension.FalseFinite.false_finite
+  scope: 'For every field K the ring R is Noetherian, its maximal ideals are exactly the U⁻¹P_i, the one that belongs
+    to the group with i variables has the height i, and the dimension is infinite; so the claim is refuted. The
+    paragraph on what is true is proved as a general theorem. The steps are those of the prose and use our prime
+    avoidance, our theorem on ideals of rings of fractions and our height theorem. That R localised at U⁻¹P_i is
+    a localisation of the polynomial ring over the rational functions in the other variables is used in this form:
+    each of its elements is, up to a unit, the image of such a polynomial. The ring and its maximal ideals are in
+    NagataRing.lean.'

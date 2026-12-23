@@ -7,7 +7,7 @@ gist: In a tree a single closed edge separates a branch from the rest for ever.
 body: |-
   Let $G$ be the tree in which each vertex has $d\ge2$ children, and let $\frac1d<p<1$. By [[prob.percolation.tree]] the root has an infinite cluster with a probability $\theta>0$.
 
-  For a vertex $v$ in generation $k\ge1$ let $A_v$ be the event that the edge from $v$ to its parent is closed and $v$ has an infinite cluster in the tree of its descendants. Then $P(A_v)=(1-p)\theta>0$. For the $d^k$ vertices of generation $k$ these events are independent, and the clusters are different. For each $m$ the probability that at least $m$ of them occur tends to $1$ for $k\to\infty$. So almost surely there are infinitely many infinite clusters.
+  For a vertex $v$ in generation $k\ge1$ let $A_v$ be the event that the edge from $v$ to its parent is closed and $v$ has an infinite cluster in the tree of its descendants. Then $P(A_v)=(1-p)\theta>0$. For the $d^k$ vertices of generation $k$ these events are independent, and the clusters are different. For each $m$ the probability that at least $m$ of them occur tends to $1$ for $k\to\infty$. To see this, let $k>m$ and sort the vertices of generation $k$ by their ancestors in generation $m$. This gives $d^m\ge m$ groups with $d^{k-m}$ vertices. The probability that in some group no $A_v$ occurs is at most $d^m\bigl(1-(1-p)\theta\bigr)^{d^{k-m}}\to0$. So almost surely there are infinitely many infinite clusters.
 
   *What is true*
 
@@ -27,3 +27,11 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Percolation/FalseMany.lean
+  declaration: Arche.Lessons.Percolation.FalseMany.witness
+  scope: For every d ≥ 2 the tree of prob.percolation.tree.proof is infinite and connected with finite degrees,
+    and for each p with 1/d < p < 1 it has almost surely infinitely many infinite clusters; so the claim is false.
+    As in the text P(A_v) = (1-p)θ, the events of one generation are independent, the d^m groups of vertices with
+    the same ancestor in generation m show that at least m of the events occur with a probability that tends to
+    1, and different A_v give different clusters. The part "What is true" is a remark and is not formalised.

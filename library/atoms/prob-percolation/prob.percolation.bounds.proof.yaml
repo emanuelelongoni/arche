@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* We have $p_c\ge\frac13$. If the cluster of $0$ is infinite, then for each $n$ there is an open path of length $n$ from $0$ that visits no point twice. The expected number of these is at most $4\cdot3^{n-1}p^n$. For $p<\frac13$ this tends to $0$. So $\theta_0(p)=0$.
+  *Step 1.* We have $p_c\ge\frac13$. If the cluster of $0$ is infinite, then for each $n$ there is an open path of length $n$ from $0$ that visits no point twice. The expected number of these is at most $4\cdot3^{n-1}p^n$. For $p<\frac13$ this tends to $0$. So $\theta_0(p)=0$, and $p\le p_c$ by [[prob.percolation.critical]].
 
   *Step 2.* We have $p_c\le\frac23$. Let $p>\frac23$ and $\rho=3(1-p)<1$. Choose $N$ with $\sum_{n\ge N}n\rho^n<1$. Let $S$ be the square of the points with coordinates between $-N$ and $N$. A cycle in the dual grid that surrounds all points of $S$ has a length $n\ge N$. It crosses the positive horizontal axis at an edge from $(k,0)$ to $(k+1,0)$ with $k<n$, because it also surrounds $0$, so that it cannot stay to the right of it. Starting there one has at most three choices at each further step. So there are at most $n3^{n-1}$ such cycles of length $n$, and the probability that some cycle around $S$ crosses only closed edges is at most $\sum_{n\ge N}n3^{n-1}(1-p)^n<1$. Let $A$ be the event that there is no such cycle. It depends only on edges that are not inside $S$. So with positive probability $A$ holds and all edges inside $S$ are open. Then the cluster that contains $S$ is infinite, by (b) of [[prob.percolation.contours]]. $\blacksquare$
 source:
@@ -23,6 +23,9 @@ requires:
 - atom: prob.percolation.contours
   capability: apply
   reason: Surround a finite cluster by a closed contour.
+- atom: prob.percolation.critical
+  capability: apply
+  reason: Pass from the cluster of one point to the critical value.
 parts:
 - id: idea
   title: The idea
@@ -35,3 +38,12 @@ steps:
 - id: s2
   output: We have $p_c\le\frac23$.
   title: Contours
+lean:
+  path: lean/Arche/Lessons/Percolation/Bounds.lean
+  declaration: Arche.Lessons.Percolation.Bounds.bounds
+  scope: Both inequalities for the critical value of Shared.lean and the grid of prob.percolation.contours.proof.
+    Step 1 bounds θ_0(p) by 4·3^(n-1)·p^n, with the paths as words of directions that do not turn back at once.
+    Step 2 shows that a cycle around the square passes a dual edge over the positive axis at some k with N ≤ k <
+    n, counts at most n·3^(n-1) cycles of length n (ContourCount.lean), sums over n > N, and uses that the event
+    without closed cycles is independent of the edges inside the square; an infinite cluster then follows from (b)
+    of the contours. The length n > N is derived from k < n and k ≥ N.

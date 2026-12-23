@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* The inequality holds if $f$ and $g$ depend on finitely many edges $e_1,\ldots,e_n$. Use induction on $n$. For $n=1$ let $X$ and $Y$ be independent copies of the state of the edge. Then $(f(X)-f(Y))(g(X)-g(Y))\ge0$, and the mean value of the left side is $2E(fg)-2E(f)E(g)$. For $n\ge2$ let $f_1$ and $g_1$ be the mean values of $f$ and $g$ over the states of $e_1,\ldots,e_{n-1}$, as functions of the state of $e_n$. They do not decrease. By induction the mean value of $fg$ over $e_1,\ldots,e_{n-1}$ is at least $f_1g_1$. So $E(fg)\ge E(f_1g_1)\ge E(f_1)E(g_1)$.
 
-  *Step 2.* The inequality holds for all $f$ and $g$. Let $f_n$ and $g_n$ be the mean values of $f$ and $g$ over the states of all edges after the $n$-th one. They depend on $n$ edges and do not decrease when edges are opened. By [[prob.limits.martingale]] $E|f_n-f|\to0$ and $E|g_n-g|\to0$: the $f_n$ are a bounded martingale, and its limit is $f$, because both have the same mean value over each event that depends on finitely many edges. As all functions are bounded, $E(f_ng_n)\to E(fg)$.
+  *Step 2.* The inequality holds for all $f$ and $g$. Let $f_n$ and $g_n$ be the mean values of $f$ and $g$ over the states of all edges after the $n$-th one. They depend on $n$ edges and do not decrease when edges are opened. By [[prob.limits.martingale]] $E|f_n-f|\to0$ and $E|g_n-g|\to0$: the $f_n$ are a bounded martingale, and its limit is $f$, because both have the same mean value over each event that depends on finitely many edges, and by [[ana.measure.generator]] these mean values determine a function up to a set of measure $0$. As all functions are bounded, $E(f_ng_n)\to E(fg)$.
 
   *Step 3.* The last claim holds. The complements $A_i'$ are decreasing events. Applying the inequality to $-1_{A_i'}$ gives $P(A_1'\cap\cdots\cap A_k')\ge(1-a)^k$ by induction, since intersections of decreasing events are decreasing. The left side is $1-u$. $\blacksquare$
 source:
@@ -26,6 +26,9 @@ requires:
 - atom: prob.limits.martingale
   capability: apply
   reason: Approximate an event by finitely many edges.
+- atom: ana.measure.generator
+  capability: apply
+  reason: Compare two functions by their mean values over events of finitely many edges.
 parts:
 - id: idea
   title: The idea
@@ -45,3 +48,13 @@ steps:
   title: The same probability
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Percolation/Harris.lean
+  declaration: Arche.Lessons.Percolation.Harris.harris
+  scope: 'Both claims for countably many independent edges and measurable increasing events; harris_mean is the
+    inequality for bounded measurable functions that do not decrease. The steps are those of the prose: induction
+    on the number of edges (starting from no edge instead of one) with two independent copies of one edge, then
+    the mean values f_n over all edges after the n-th one, then decreasing events. That f_n is the conditional mean
+    value of f is proved, and the convergence of this martingale to f is Lévy''s upward theorem from Mathlib; the
+    limit of E(f_n g_n) is taken with convergence almost everywhere and dominated convergence instead of convergence
+    in the mean.'

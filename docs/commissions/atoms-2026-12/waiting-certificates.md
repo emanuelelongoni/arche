@@ -19,7 +19,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | W05a | Brownian | `prob.brownian.gaussian.proof`, `prob.brownian.construction.proof`, `prob.brownian.scaling.proof`, `prob.brownian.rough.proof`, `prob.brownian.quadratic.proof`, `prob.brownian.false-root.witness`, `x.prob.brownian.area.solution` |
 | W05b | Brownian | `prob.brownian.markov.proof`, `prob.brownian.reflection.proof`, `prob.brownian.zeros.proof`, `prob.brownian.arcsine.proof`, `prob.brownian.stopping.proof`, `prob.brownian.exit.proof`, `x.prob.brownian.hitting.solution` |
 | W05c | Brownian | `prob.brownian.dirichlet.proof`, `prob.brownian.recurrence.proof` |
-| W06a | Percolation | `prob.percolation.critical.proof`, `prob.percolation.harris.proof`, `prob.percolation.contours.proof`, `prob.percolation.bounds.proof`, `prob.percolation.tree.proof`, `prob.percolation.russo.proof`, `prob.percolation.false-many.witness` |
 | W06b | Percolation | `prob.percolation.uniqueness.proof`, `prob.percolation.crossing.proof`, `prob.percolation.no-infinite.proof`, `x.prob.percolation.ladder.solution`, `x.prob.percolation.bridge.solution` |
 | W07b | RandomGraphs | `prob.graphs.giant.proof`, `prob.graphs.clique.proof`, `prob.graphs.false-expectation.witness`, `x.prob.graphs.diameter.solution`, `x.prob.graphs.cycles.solution` |
 | W08a | Surfaces | `top.surfaces.moves.proof`, `top.surfaces.normal-form.proof`, `top.surfaces.few-vertices.proof`, `top.surfaces.symmetries.proof`, `x.top.surfaces.recognise.solution`, `x.top.surfaces.klein-map.solution` |
@@ -30,7 +29,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | W10b | Cohomology | `top.cohomology.duality.proof`, `top.cohomology.alexander.proof`, `top.cohomology.circle.proof`, `x.top.cohomology.even.solution` |
 | W11a | Fibrations | `top.fibrations.bundles.proof`, `top.fibrations.sequence.proof`, `top.fibrations.coverings.proof`, `top.fibrations.hopf.proof`, `top.fibrations.linked.proof`, `top.fibrations.false-section.witness` |
 | W11b | Fibrations | `top.fibrations.low-spheres.proof`, `top.fibrations.pi-n.proof`, `top.fibrations.pi-three.proof`, `top.fibrations.rotation-groups.proof`, `x.top.fibrations.combing.solution`, `x.top.fibrations.complex.solution` |
-| W12b | Dimension | `ring.dimension.hilbert.proof`, `ring.dimension.false-finite.witness`, `x.ring.dimension.cubic.solution`, `x.ring.dimension.plane-curve.solution` |
 | W20b | RealClosed | `logic.real.elimination.proof`, `logic.real.elimination.proof-by-closures`, `logic.real.transfer.proof`, `logic.real.seventeen.proof`, `logic.real.positivstellensatz.proof`, `logic.real.false-archimedean.witness` |
 | W21b | Games | `logic.games.analytic-size.proof`, `logic.games.measurable.proof`, `logic.games.banach-mazur.proof`, `logic.games.kuratowski-ulam.proof`, `logic.games.false-projection.witness`, `x.logic.games.uncountable.solution`, `x.logic.games.rationals.solution` |
 

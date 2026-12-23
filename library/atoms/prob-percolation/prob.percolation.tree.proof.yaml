@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $d\ge2$. The root has an infinite cluster with positive probability if and only if $dp>1$. The generations of the cluster of the root are a random population in which each member has $k$ children with the probability $\binom dkp^k(1-p)^{d-k}$. For $0<p<1$ the probability $p_1$ is not $1$. By [[prob.finite.galton-watson]] the population dies out almost surely if and only if $dp\le1$. As the vertices have finitely many children, an infinite cluster has members in each generation.
+  *Step 1.* Let $d\ge2$. The root has an infinite cluster with positive probability if and only if $dp>1$. The generations of the cluster of the root are a random population in which each member has $k$ children with the probability $\binom dkp^k(1-p)^{d-k}$. For $0<p<1$ the probability $p_1$ is not $1$. By [[prob.finite.galton-watson]] the population dies out almost surely if and only if $dp\le1$. As the vertices have finitely many children, an infinite cluster has members in each generation. By [[prob.percolation.critical]] there is almost surely an infinite cluster for $dp>1$, and almost surely none for $dp\le1$. So $p_c=\frac1d$.
 
   *Step 2.* Let $d=1$. Then $G$ is a half line, and the root has an infinite cluster only if all edges are open. For $p<1$ this has the probability $0$. So $p_c=1$. $\blacksquare$
 source:
@@ -20,6 +20,9 @@ source:
 references: []
 proves: prob.percolation.tree
 requires:
+- atom: prob.percolation.critical
+  capability: apply
+  reason: Go from the cluster of the root to all clusters.
 - atom: prob.finite.galton-watson
   capability: apply
   reason: Decide when the population survives.
@@ -35,3 +38,12 @@ steps:
 - id: s2
   output: Let $d=1$.
   title: The line
+lean:
+  path: lean/Arche/Lessons/Percolation/Tree.lean
+  declaration: Arche.Lessons.Percolation.Tree.critical_tree
+  scope: 'For d ≥ 1 and the tree whose vertices are the finite lists of numbers below d (Population.lean): p_c =
+    1/d for the critical value of Shared.lean, and for d ≥ 2 almost surely no infinite cluster at p = 1/d. As in
+    the prose the cluster of the root is a population with a binomial number of children: the independence of the
+    branches gives the recursion for the probability that a generation is empty, and the Galton-Watson theorem of
+    the library decides whether this probability tends to 1. For d = 1 the first t edges are open with the probability
+    p^t. The step from the root to all vertices uses prob.percolation.critical.'

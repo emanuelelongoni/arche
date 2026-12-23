@@ -59,3 +59,11 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: Vector spaces
+lean:
+  path: lean/Arche/Lessons/Monoidal/Duals.lean
+  declaration: Arche.Lessons.Monoidal.Duals.duals
+  scope: All three parts, in the order of the prose. Mathlib's ExactPairing X Y has coev from 1 to X ⊗ Y and ev
+    from Y ⊗ X to 1 with the same two triangle identities, so it says that Y is a left dual of X in the sense of
+    the atom (Mathlib calls it a right dual). Parts (a) and (b) hold in any monoidal category, with brackets and
+    units inserted; part (c) is for vector spaces over any field in the same universe as the field, with the dual
+    basis in one direction and a finite expression of coev(1) in the other.

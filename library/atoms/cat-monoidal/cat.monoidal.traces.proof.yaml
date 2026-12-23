@@ -23,7 +23,7 @@ body: |-
   *Step 3.* Part (a) holds. Let $(X',\mathrm{ev}',\mathrm{coev}')$ be another left dual and $\varphi:X^*\to X'$ the isomorphism in [[cat.monoidal.duals]] (a). So $\mathrm{coev}'=(1\otimes\varphi)\,\mathrm{coev}_X$ and $\mathrm{ev}'\,(\varphi\otimes1)=\mathrm{ev}_X$. As $c$ is natural,
   $$\mathrm{ev}'\,c_{X,X'}\,(f\otimes1)(1\otimes\varphi)\,\mathrm{coev}_X=\mathrm{ev}'\,(\varphi\otimes1)\,c_{X,X^*}\,(f\otimes1)\,\mathrm{coev}_X=\operatorname{tr}(f).$$
 
-  *Step 4.* Part (c) holds. Take the basis and the left dual from the fourth step of the proof for vector spaces: $\mathrm{coev}(1)=\sum e_i\otimes e_i^*$. The exchange is $v\otimes w\mapsto w\otimes v$. So $\operatorname{tr}(f)$ sends $1$ to $\sum_ie_i^*(f(e_i))$. $\blacksquare$
+  *Step 4.* Part (c) holds. By (a) we can choose the left dual. Let $e_1,\ldots,e_n$ be a basis, $e_i^*$ the coordinate functions, and take the space of linear maps to $k$ with $\mathrm{ev}(\xi\otimes v)=\xi(v)$ and $\mathrm{coev}(1)=\sum e_i\otimes e_i^*$. This is a left dual, as in [[cat.monoidal.duals]] (c). The exchange is $v\otimes w\mapsto w\otimes v$. So $\operatorname{tr}(f)$ sends $1$ to $\sum_ie_i^*(f(e_i))$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -61,3 +61,12 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: Matrices
+  after:
+  - s3
+lean:
+  path: lean/Arche/Lessons/Monoidal/Traces.lean
+  declaration: Arche.Lessons.Monoidal.Traces.traces
+  scope: All parts, by the steps of the prose with the transposed arrow. Parts (a) and (b) hold in any symmetric
+    monoidal category for all choices of left duals (Mathlib's ExactPairing X X', the orientation of the atom).
+    Part (c) is proved for every left dual and every basis, with the diagonal entries of Mathlib's matrix of f;
+    the dimension of a vector space is n · 1.

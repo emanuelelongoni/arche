@@ -62,7 +62,18 @@ steps:
   output: The arrows $\gamma$ and $\delta$ are unique, and the formulas hold.
   title: Uniqueness
   after:
+  - s1
+  - s2
   - s3
 - id: s5
   output: The statements about vector spaces hold.
   title: Vector spaces
+lean:
+  path: lean/Arche/Lessons/Monoidal/Frobenius.lean
+  declaration: Arche.Lessons.Monoidal.Frobenius.frobenius
+  scope: The equivalence of (1) and (2), the uniqueness of γ and δ and the formulas in any monoidal category, for
+    Mathlib's monoid objects, with the arrow κ computed in two ways as in the prose. For an algebra over a field,
+    taken as a ring with a map from k and turned into a monoid object, (1) is equivalent to finite dimension and
+    nondegeneracy, with the inverse of the matrix ε(e_i e_j). The examples are k[x]/(x^n) for n ≥ 1 and k[x,y]/(x²,
+    xy, y²). That each monoid object in vector spaces comes from such an algebra is not formalised, and neither
+    is the remark on surfaces.

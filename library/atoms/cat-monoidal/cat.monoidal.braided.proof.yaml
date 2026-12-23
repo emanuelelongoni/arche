@@ -42,3 +42,13 @@ steps:
   title: Many factors
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Monoidal/Braided.lean
+  declaration: Arche.Lessons.Monoidal.Braided.braided
+  scope: 'Both parts for Mathlib''s braided categories, whose hexagon equations are those of the atom: hexagon_reverse
+    is the one for c on X ⊗ Y, Z and hexagon_forward the one for c on X, Y ⊗ Z. Part (a) is the naturality of c
+    in the first variable, applied to c, with the first hexagon equation inserted twice; Mathlib''s Yang–Baxter
+    theorem is not used. The power has n factors, bracketed from the right with a last factor 1, and the exchanges
+    are numbered from 0; the theorem sigma_eq shows that they are 1 ⊗ c ⊗ 1 up to brackets. The actions of the braid
+    group and, for a symmetric braiding, of the symmetric group are included; the presentation of the symmetric
+    group is taken from TauCeti.'

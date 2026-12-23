@@ -80,3 +80,13 @@ steps:
   title: All formal arrows
   after:
   - s5
+lean:
+  path: lean/Arche/Lessons/Monoidal/Coherence.lean
+  declaration: Arche.Lessons.Monoidal.Coherence.coherence
+  scope: '(a) and (b) in full, including the existence of a formal arrow between any two bracketings of the same
+    list of objects. Follows the six steps: the strict category of pairs (F, γ), the extra triangle by hand from
+    pentagon, triangle and naturality, the monoidal functor L, full and faithful, the full subcategory of objects
+    isomorphic to some L(A) (steps 1 to 5 are in Action.lean), then the arrows J_P by induction on the bracketing;
+    no coherence tactic is used. Bracketings and formal arrows are inductive types with an evaluation in the category,
+    and the strict category uses the definition of strictness in Strict.lean. Difference: the normal form is X_1
+    ⊗ (⋯ ⊗ (X_n ⊗ 1)), with one unit at the end. The informal rule that brackets may be left out later is not formalised.'

@@ -1,0 +1,26 @@
+id: x.geo.schemes.nilpotent-elements
+kind: problem
+cluster: geo-schemes
+status: draft
+title: Is there a scheme of nilpotent elements?
+gist: The rule that assigns to a ring its nilpotent elements is tested against the points of schemes.
+body: For a ring $R$ let $N(R)$ be the set of its nilpotent elements. A ring map $R\to R'$ gives a map $N(R)\to
+  N(R')$. Is there a scheme $X$ with bijections $X(R)\to N(R)$ for all rings $R$ that commute with these maps? Compare
+  the rings $K[t]/(t^n)$ with the ring $K[\![t]\!]$ of formal power series over a field $K$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.schemes.functor-of-points
+  capability: read
+  reason: Know the points of a scheme with values in a ring.
+exercises:
+- atom: geo.schemes.functor-of-points
+  capability: recognise
+- atom: geo.schemes.nilpotent
+  capability: apply
+cue: hinted
+difficulty:
+- idea
+- length

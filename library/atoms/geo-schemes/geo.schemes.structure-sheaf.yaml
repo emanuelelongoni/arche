@@ -1,0 +1,25 @@
+id: geo.schemes.structure-sheaf
+kind: statement
+cluster: geo-schemes
+status: draft
+title: Where a function is invertible
+gist: On a scheme with a finite affine cover, a section over the set where a function is invertible becomes a global
+  section after multiplication by a power of this function.
+body: |-
+  Let $X$ be a scheme and $f\in\Gamma(X)$. Let $X_f$ be the set of all $x\in X$ for which $f_x$ is a unit in $\mathcal O_{X,x}$.
+
+  (a) If $U\subseteq X$ is an affine open set with $\mathcal O(U)=A$, then $U\cap X_f=D(f|_U)$, where $U$ is identified with $\operatorname{Spec}A$. So $X_f$ is open. The restriction $f|_{X_f}$ is a unit in $\mathcal O(X_f)$.
+
+  (b) Suppose that $X$ is a union of finitely many affine open sets $U_1,\ldots,U_m$. If $s\in\Gamma(X)$ is $0$ on $X_f$, then $f^ns=0$ for some $n\ge0$.
+
+  (c) Suppose in addition that each $U_i\cap U_j$ is a union of finitely many affine open sets. For every $t\in\mathcal O(X_f)$ there are $n\ge0$ and $s\in\Gamma(X)$ with $s|_{X_f}=f^nt$.
+
+  So in the situation of (c) the map $\Gamma(X)_f\to\mathcal O(X_f)$, $\frac s{f^n}\mapsto s|_{X_f}\cdot(f|_{X_f})^{-n}$, is an isomorphism of rings. For $X=\operatorname{Spec}A$ this is the equation $\mathcal O(D(f))=A_f$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.schemes.scheme
+  capability: read
+  reason: Know schemes and their sheaf of rings.

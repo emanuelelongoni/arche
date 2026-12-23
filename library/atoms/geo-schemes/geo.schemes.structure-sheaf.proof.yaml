@@ -1,0 +1,55 @@
+id: geo.schemes.structure-sheaf.proof
+kind: proof
+cluster: geo-schemes
+status: draft
+title: Clear denominators on each piece
+gist: On each affine piece a denominator can be cleared, and finitely many exponents have a maximum.
+body: |-
+  *The idea*
+
+  On $\operatorname{Spec}A$ a section over $D(f)$ is a fraction $\frac a{f^n}$. On $X$ there are finitely many such fractions. After multiplication by a further power of $f$ their numerators agree on the intersections.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Identify $U$ with $\operatorname{Spec}A$, and let $x$ correspond to the prime ideal $P$. The image of $f|_U$ in $A_P$ is a unit exactly if $f|_U\notin P$. So $U\cap X_f=D(f|_U)$. Since the affine open sets cover $X$, the set $X_f$ is open. On $D(f|_U)$ the section $f$ has an inverse, because $\mathcal O(D(f|_U))=A_{f|_U}$. Inverses are unique, so the inverses over all $U\cap X_f$ agree on the intersections and can be glued.
+
+  *Step 2.* Part (b) holds. By (a) and [[top.sheaves.spec]] $\mathcal O(U_i\cap X_f)$ is the ring of fractions $\mathcal O(U_i)_f$. The section $s|_{U_i}$ is $0$ in it, so $f^{n_i}s|_{U_i}=0$ for some $n_i\ge0$. Let $n$ be the greatest of the finitely many $n_i$. Then $f^ns$ is $0$ on each $U_i$, and so it is $0$.
+
+  *Step 3.* Part (c) and the last claim hold. Again $t|_{U_i\cap X_f}$ is a fraction in $\mathcal O(U_i)_f$. So there are $n\ge0$, the same for all $i$, and $s_i\in\mathcal O(U_i)$ with $s_i=f^nt$ on $U_i\cap X_f$. On $U_i\cap U_j$ the section $s_i-s_j$ is $0$ at all points where $f$ is invertible. By (b) for the scheme $U_i\cap U_j$ there is $k\ge0$, the same for all $i,j$, with $f^k(s_i-s_j)=0$ on $U_i\cap U_j$. So the sections $f^ks_i$ can be glued to $s\in\Gamma(X)$, and $s=f^{k+n}t$ on $X_f$. This is (c). The map in the last claim is defined, because $f$ is a unit on $X_f$. It is surjective by (c). If $s$ is $0$ on $X_f$, then $\frac s{f^n}=0$ in $\Gamma(X)_f$ by (b). So it is injective. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.schemes.structure-sheaf
+requires:
+- atom: top.sheaves.spec
+  capability: apply
+  reason: Compute sections over a basic open set of an affine scheme.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The set on an affine piece
+- id: s2
+  output: Part (b) holds.
+  title: Sections that vanish
+  after:
+  - s1
+- id: s3
+  output: Part (c) and the last claim hold.
+  title: Sections that extend
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: X has a finite affine cover, in parts (b) and (c)
+  used_in:
+  - s2
+  - s3
+- hypothesis: the intersections have finite affine covers, in part (c)
+  used_in:
+  - s3

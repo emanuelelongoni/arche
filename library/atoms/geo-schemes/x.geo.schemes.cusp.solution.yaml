@@ -1,0 +1,45 @@
+id: x.geo.schemes.cusp.solution
+kind: solution
+cluster: geo-schemes
+status: draft
+title: One linear equation, which can be trivial
+gist: The equation for the direction has coefficients that vanish only at the cusp.
+body: |-
+  *The answer*
+
+  The dimension is $2$ for $t=0$ and $1$ for $t\ne0$, for every field $K$.
+
+  *The argument*
+
+  *Step 1.* The tangent vectors of $C$ at $P_t$ correspond to the pairs $(\alpha,\beta)\in K^2$ with $2t^3\beta=3t^4\alpha$, and this correspondence is linear. By (b) of [[geo.schemes.nilpotent]] tangent vectors are morphisms $\operatorname{Spec}K[\varepsilon]\to C$ over $K$ with the image $P_t$. They are given by the values of $x$ and $y$ in $K[\varepsilon]$, which must be $t^2+\alpha\varepsilon$ and $t^3+\beta\varepsilon$ and must satisfy the equation of $C$. Since $\varepsilon^2=0$,
+  $$(t^3+\beta\varepsilon)^2-(t^2+\alpha\varepsilon)^3=\bigl(2t^3\beta-3t^4\alpha\bigr)\varepsilon.$$
+  By the formula in (b) of the theorem $\alpha$ and $\beta$ are the values of the linear map $\ell$ at the classes of $x-t^2$ and $y-t^3$. So they depend linearly on $\ell$.
+
+  *Step 2.* The dimension is $2$ for $t=0$ and $1$ for $t\ne0$. For $t=0$ the equation is $0=0$. Let $t\ne0$. The elements $2$ and $3$ of $K$ are not both $0$, because $3-2=1$. So $2t^3$ and $3t^4$ are not both $0$, and the solutions of the linear equation form a space of dimension $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.schemes.cusp
+requires:
+- atom: geo.schemes.nilpotent
+  capability: apply
+  reason: Identify tangent vectors with solutions in dual numbers.
+- atom: geo.schemes.functor-of-points
+  capability: apply
+  reason: Write morphisms as solutions of an equation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The tangent vectors of $C$ at $P_t$ correspond to the pairs $(\alpha,\beta)\in K^2$ with $2t^3\beta=3t^4\alpha$,
+    and this correspondence is linear.
+  title: The equation for a direction
+- id: s2
+  output: The dimension is $2$ for $t=0$ and $1$ for $t\ne0$.
+  title: The dimension
+  after:
+  - s1

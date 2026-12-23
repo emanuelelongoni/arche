@@ -1,0 +1,43 @@
+id: x.geo.schemes.punctured-plane.solution
+kind: solution
+cluster: geo-schemes
+status: draft
+title: No function has a pole at one point only
+gist: Every function on the plane without the origin is a polynomial, so an affine scheme with these functions would
+  contain the origin.
+body: |-
+  *The answer*
+
+  No.
+
+  *The argument*
+
+  *Step 1.* The restriction $K[x,y]\to\Gamma(X)$ is an isomorphism. A section over $X$ consists of a section over $D(x)$ and a section over $D(y)$ that agree on $D(x)\cap D(y)=D(xy)$. These are fractions $\frac p{x^m}$ and $\frac q{y^n}$ with polynomials $p,q$ that are equal in the field of fractions of $K[x,y]$. So $py^n=qx^m$. Compare the coefficients: every monomial in $qx^m$ is divisible by $x^m$, so every monomial in $py^n$ is, and hence every monomial in $p$. So $\frac p{x^m}$ is a polynomial, and it is equal to $\frac q{y^n}$. Conversely a polynomial is determined by its restriction to $D(x)$, because $K[x,y]$ is a domain.
+
+  *Step 2.* The scheme $X$ is not affine. Let $j:X\to\operatorname{Spec}K[x,y]$ be the inclusion. By the first step its map of global sections is an isomorphism. If $X$ were affine, $j$ would be an isomorphism by [[geo.schemes.functor]], because morphisms of affine schemes correspond to ring maps. But the point $(x,y)$ is not in the image of $j$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.schemes.punctured-plane
+requires:
+- atom: geo.schemes.functor
+  capability: apply
+  reason: Show that the inclusion would be an isomorphism.
+- atom: top.sheaves.spec
+  capability: apply
+  reason: Compute the sections over the two basic open sets.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The restriction $K[x,y]\to\Gamma(X)$ is an isomorphism.
+  title: The global functions
+- id: s2
+  output: The scheme $X$ is not affine.
+  title: Not affine
+  after:
+  - s1

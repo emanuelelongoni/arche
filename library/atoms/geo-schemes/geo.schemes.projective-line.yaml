@@ -1,0 +1,23 @@
+id: geo.schemes.projective-line
+kind: statement
+cluster: geo-schemes
+status: draft
+title: The projective line
+gist: Two affine lines, glued by taking reciprocals, give a scheme that has no functions except constants and is
+  not affine.
+body: |-
+  Let $A$ be a ring. The open subset $D(x)$ of $U=\operatorname{Spec}A[x]$ is $\operatorname{Spec}A[x,x^{-1}]$, and the open subset $D(y)$ of $V=\operatorname{Spec}A[y]$ is $\operatorname{Spec}A[y,y^{-1}]$. The isomorphism $D(x)\to D(y)$ that belongs to the ring map $y\mapsto x^{-1}$ glues $U$ and $V$ to a scheme $\mathbb P^1_A$ over $A$, the *projective line*.
+
+  (a) The map $A\to\Gamma(\mathbb P^1_A)$ is an isomorphism.
+
+  (b) $\mathbb P^1_A$ is affine if and only if $A=0$.
+
+  (c) Let $K$ be a field. The morphisms $\operatorname{Spec}K\to\mathbb P^1_K$ over $K$ correspond to the lines through $0$ in $K^2$. The line spanned by $(a,1)$ belongs to the morphism to $U$ with $x\mapsto a$, and the line spanned by $(1,b)$ to the morphism to $V$ with $y\mapsto b$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.schemes.gluing
+  capability: read
+  reason: Know how two schemes are glued.

@@ -1,0 +1,59 @@
+id: geo.schemes.functor-of-points.proof
+kind: proof
+cluster: geo-schemes
+status: draft
+title: Evaluate at the inclusions of affine pieces
+gist: The inclusion of an affine open set is itself a point with values in a ring, and its image tells how to map
+  this piece.
+body: |-
+  *The idea*
+
+  This is Yoneda's lemma, but with only affine test objects. They are enough, because every scheme is covered by affine ones.
+
+  *The argument*
+
+  *Step 1.* There is a morphism $F:X\to Y$ with $F\circ j_U=\alpha(j_U)$ for every affine open set $U\subseteq X$, where $j_U:U\to X$ is the inclusion; and it is the only candidate. Here $U$ is identified with $\operatorname{Spec}\mathcal O(U)$, and $j_U$ is a point of $X$ with values in $\mathcal O(U)$. The affine open sets cover $X$, so there is at most one such $F$. If $W\subseteq U$ is another affine open set, the inclusion $W\to U$ belongs to the ring map $\mathcal O(U)\to\mathcal O(W)$ by [[geo.schemes.functor]]. So $\alpha(j_U)|_W=\alpha(j_W)$. Hence $\alpha(j_U)$ and $\alpha(j_{U'})$ agree on every affine open $W\subseteq U\cap U'$, and these sets cover $U\cap U'$. So the morphisms $\alpha(j_U)$ can be glued.
+
+  *Step 2.* Part (a) holds. Let $u:\operatorname{Spec}R\to X$ be a morphism. Every point of $\operatorname{Spec}R$ has a neighbourhood $D(r)$ with $u(D(r))\subseteq U$ for some affine open $U\subseteq X$. Let $v:D(r)\to U$ be the restriction of $u$. Then $u|_{D(r)}=j_U\circ v$, and $v$ belongs to a ring map $\mathcal O(U)\to R_r$. Using the condition on $\alpha$ twice,
+  $$\alpha(u)|_{D(r)}=\alpha(u|_{D(r)})=\alpha(j_U\circ v)=\alpha(j_U)\circ v=F\circ j_U\circ v=(F\circ u)|_{D(r)}.$$
+  The sets $D(r)$ cover $\operatorname{Spec}R$, so $\alpha(u)=F\circ u$.
+
+  *Step 3.* Parts (b) and (c) hold. If all $\alpha_R$ are bijective, the inverse maps also commute with ring maps. By (a) they are given by a morphism $G:Y\to X$. The composites $GF$ and $FG$ induce the identity on all $X(R)$ and $Y(R)$. By the uniqueness in (a) they are the identities. Part (c) follows from [[geo.schemes.functor]]. A ring map from $\mathbb Z[x_1,\ldots,x_n]/(f_1,\ldots,f_m)$ to $R$ is given by the values of the $x_i$, which may be any solution. A ring map from $\mathbb Z[t,t^{-1}]$ is given by the value of $t$, which may be any unit. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.schemes.functor-of-points
+requires:
+- atom: geo.schemes.functor
+  capability: apply
+  reason: Write morphisms of affine schemes as ring maps.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a morphism $F:X\to Y$ with $F\circ j_U=\alpha(j_U)$ for every affine open set $U\subseteq X$,
+    where $j_U:U\to X$ is the inclusion; and it is the only candidate.
+  title: The morphism on the pieces
+- id: s2
+  output: Part (a) holds.
+  title: It gives all maps
+  after:
+  - s1
+- id: s3
+  output: Parts (b) and (c) hold.
+  title: Isomorphisms and examples
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: the maps commute with ring maps
+  used_in:
+  - s1
+  - s2
+- hypothesis: the maps are bijective, in part (b)
+  used_in:
+  - s3

@@ -1,0 +1,18 @@
+id: geo.schemes.fibre-product
+kind: statement
+cluster: geo-schemes
+status: draft
+title: Fibre products exist
+gist: Any two schemes over a common base have a fibre product, and it is covered by the spectra of tensor products.
+body: |-
+  For all morphisms of schemes $p:X\to S$ and $q:Y\to S$ there is a fibre product $X\times_SY$.
+
+  If $U\subseteq X$, $V\subseteq Y$ and $W\subseteq S$ are open sets with $p(U)\subseteq W$ and $q(V)\subseteq W$, the open subset $\pi_X^{-1}(U)\cap\pi_Y^{-1}(V)$ of $X\times_SY$ is a fibre product of $U$ and $V$ over $W$. So $X\times_SY$ is covered by open sets of the form $\operatorname{Spec}(B\otimes_AC)$, where $\operatorname{Spec}A$, $\operatorname{Spec}B$, $\operatorname{Spec}C$ are affine open sets in $S$, $X$, $Y$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.schemes.product-affine
+  capability: read
+  reason: Know fibre products and the affine case.

@@ -1,0 +1,22 @@
+id: geo.schemes.functor-of-points
+kind: statement
+cluster: geo-schemes
+status: draft
+title: A scheme is known by its points in rings
+gist: If one knows the solutions of a scheme in every ring, and how they change under ring maps, one knows the scheme.
+body: |-
+  For a scheme $X$ and a ring $R$ let $X(R)$ be the set of all morphisms $\operatorname{Spec}R\to X$. They are called the *points of $X$ with values in $R$*. A ring map $R\to R'$ gives a morphism $\operatorname{Spec}R'\to\operatorname{Spec}R$ and so a map $X(R)\to X(R')$.
+
+  (a) Let $X$ and $Y$ be schemes, and for every ring $R$ let $\alpha_R:X(R)\to Y(R)$ be a map, such that these maps commute with the maps $X(R)\to X(R')$ and $Y(R)\to Y(R')$ for all ring maps $R\to R'$. There is exactly one morphism $F:X\to Y$ with $\alpha_R(u)=F\circ u$ for all $R$ and all $u\in X(R)$.
+
+  (b) If all $\alpha_R$ are bijective, $F$ is an isomorphism.
+
+  (c) For a ring $A$ the set $(\operatorname{Spec}A)(R)$ corresponds to the set of all ring maps $A\to R$. For $A=\mathbb Z[t]$ this is the set $R$, by the value of $t$. For $A=\mathbb Z[t,t^{-1}]$ it is the set of units of $R$. For $A=\mathbb Z[x_1,\ldots,x_n]/(f_1,\ldots,f_m)$ it is the set of all solutions of $f_1=\cdots=f_m=0$ in $R^n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.schemes.functor
+  capability: read
+  reason: Know morphisms between affine schemes.

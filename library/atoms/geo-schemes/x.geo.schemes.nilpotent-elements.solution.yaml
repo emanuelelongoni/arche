@@ -1,0 +1,41 @@
+id: x.geo.schemes.nilpotent-elements.solution
+kind: solution
+cluster: geo-schemes
+status: draft
+title: A compatible sequence without a limit
+gist: The variable is nilpotent in every truncated ring, but the power series that it defines is not nilpotent.
+body: |-
+  *The answer*
+
+  No.
+
+  *The argument*
+
+  Suppose that there is such a scheme $X$. Let $R_n=K[t]/(t^n)$ for $n\ge1$ and $R=K[\![t]\!]$. These are local rings, and $R_1=K$.
+
+  *Step 1.* There is $u\in X(R)$ whose image in $X(R_n)$ corresponds to the class of $t$ in $N(R_n)$, for every $n\ge1$. Let $u_n\in X(R_n)$ correspond to the class of $t$. The map $R_{n+1}\to R_n$ sends the class of $t$ to the class of $t$. So $u_n$ is the composite of $\operatorname{Spec}R_n\to\operatorname{Spec}R_{n+1}$ and $u_{n+1}$. The first of these morphisms sends the closed point to the closed point. Hence all $u_n$ send the closed point to the same $x\in X$. By (a) of [[geo.schemes.nilpotent]] $u_n$ belongs to a local ring map $\psi_n:\mathcal O_{X,x}\to R_n$, and $\psi_n$ is the composite of $\psi_{n+1}$ and $R_{n+1}\to R_n$. A power series is the same as a compatible sequence of elements of the rings $R_n$. So there is one ring map $\psi:\mathcal O_{X,x}\to R$ that gives all $\psi_n$. It is local, because a power series is a nonunit exactly if its image in $R_1=K$ is $0$, and $\psi_1$ is local. By the same theorem $\psi$ belongs to a morphism $u:\operatorname{Spec}R\to X$, and its image in $X(R_n)$ is $u_n$.
+
+  *Step 2.* There is no such scheme. The point $u$ corresponds to an element $z\in N(R)$. Its image in $R_2$ is the class of $t$, which is not $0$. But $K[\![t]\!]$ has no zero divisors, so $z$ is nilpotent only if $z=0$. This is a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.geo.schemes.nilpotent-elements
+requires:
+- atom: geo.schemes.nilpotent
+  capability: apply
+  reason: Describe morphisms from the spectrum of a local ring.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $u\in X(R)$ whose image in $X(R_n)$ corresponds to the class of $t$ in $N(R_n)$, for every $n\ge1$.
+  title: One local ring map for all orders
+- id: s2
+  output: There is no such scheme.
+  title: A contradiction
+  after:
+  - s1

@@ -1,0 +1,25 @@
+id: geo.schemes.functor
+kind: statement
+cluster: geo-schemes
+status: draft
+title: Maps to an affine scheme
+gist: A morphism from any scheme to the spectrum of a ring is the same as a ring map from this ring to the global
+  functions.
+body: |-
+  Let $X$ be a scheme and $A$ a ring. For a morphism $F:X\to\operatorname{Spec}A$ let $F^\sharp:A\to\Gamma(X)$ be its map of global sections.
+
+  (a) The map $F\mapsto F^\sharp$ is a bijection from the set of all morphisms $X\to\operatorname{Spec}A$ to the set of all ring maps $A\to\Gamma(X)$.
+
+  (b) If $\varphi=F^\sharp$, then $F^{-1}(D(a))=X_{\varphi(a)}$ for all $a\in A$, where $X_{\varphi(a)}$ is the set of all $x$ for which $\varphi(a)_x$ is a unit.
+
+  (c) The bijection is natural: $(F\circ G)^\sharp=G^\sharp\circ F^\sharp$ for a morphism $G:Y\to X$ of schemes, and $(\operatorname{Spec}\psi\circ F)^\sharp=F^\sharp\circ\psi$ for a ring map $\psi:B\to A$.
+
+  In particular morphisms $\operatorname{Spec}B\to\operatorname{Spec}A$ correspond to ring maps $A\to B$. For every scheme $X$ there is one morphism $X\to\operatorname{Spec}\Gamma(X)$ that corresponds to the identity, and $X$ is affine if and only if this is an isomorphism.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.schemes.scheme
+  capability: read
+  reason: Know morphisms of schemes.

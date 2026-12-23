@@ -1,0 +1,54 @@
+id: geo.schemes.fibre-product.proof
+kind: proof
+cluster: geo-schemes
+status: draft
+title: Glue the products of the pieces
+gist: Since a fibre product is unique, the products of small pieces fit together without any choice.
+body: |-
+  *The idea*
+
+  The defining property determines the fibre product and all isomorphisms between two versions of it. So the conditions for gluing hold automatically.
+
+  *The argument*
+
+  *Step 1.* If $P$ is a fibre product of $X$ and $Y$ over $S$, and $U,V,W$ are as in the theorem, then $P'=\pi_X^{-1}(U)\cap\pi_Y^{-1}(V)$ is a fibre product of $U$ and $V$ over $W$. Morphisms $a:T\to U$ and $b:T\to V$ that agree in $W$ also agree in $S$. The morphism $c:T\to P$ that belongs to them has its image in $P'$, and it is the only one.
+
+  *Step 2.* If $X$ is the union of open sets $X_i$ and a fibre product $P_i$ of $X_i$ and $Y$ over $S$ exists for every $i$, then a fibre product of $X$ and $Y$ over $S$ exists. Let $P_{ij}\subseteq P_i$ be the inverse image of $X_i\cap X_j$. By the first step $P_{ij}$ and $P_{ji}$ are both fibre products of $X_i\cap X_j$ and $Y$. So there is exactly one isomorphism $\theta_{ij}:P_{ij}\to P_{ji}$ that commutes with the morphisms to $X$ and $Y$. The inverse image of $X_i\cap X_j\cap X_k$ in $P_i$ is $P_{ij}\cap P_{ik}$, and $\theta_{ij}$ maps it to $P_{ji}\cap P_{jk}$. The equation $\theta_{jk}\theta_{ij}=\theta_{ik}$ holds there, since both sides commute with the morphisms to $X$ and $Y$. By [[geo.schemes.gluing]] the $P_i$ are glued to a scheme $P$, and the morphisms to $X$ and to $Y$ are glued to $\pi_X$ and $\pi_Y$. The set $\pi_X^{-1}(X_i)$ is $P_i$, because its intersection with each $P_j$ is $P_{ji}$.
+
+  Let $a:T\to X$ and $b:T\to Y$ agree in $S$, and let $T_i=a^{-1}(X_i)$. A morphism $c:T\to P$ with $\pi_Xc=a$ and $\pi_Yc=b$ maps $T_i$ to $\pi_X^{-1}(X_i)=P_i$. So $c|_{T_i}$ must be the one morphism $c_i:T_i\to P_i$ that belongs to $a|_{T_i}$ and $b|_{T_i}$. Hence there is at most one $c$. The morphisms $c_i$ and $c_j$ agree on $T_i\cap T_j$, because both give morphisms to $P_{ij}$ that belong to the same pair. So they can be glued to $c$.
+
+  *Step 3.* The theorem holds. The claim on $U,V,W$ is the first step. First let $S$ and $Y$ be affine. Cover $X$ by affine open sets. By [[geo.schemes.product-affine]] and the second step $X\times_SY$ exists. Now let only $S$ be affine. Cover $Y$ by affine open sets, and use the second step with the roles of $X$ and $Y$ exchanged. Finally let $S$ be arbitrary. Cover it by affine open sets $S_k$, and let $X_k$ and $Y_k$ be the inverse images of $S_k$. A fibre product of $X_k$ and $Y_k$ over $S_k$ exists. It is also a fibre product of $X_k$ and $Y$ over $S$: if $a:T\to X_k$ and $b:T\to Y$ agree in $S$, the image of $b$ lies in $Y_k$. By the second step $X\times_SY$ exists. For the last claim choose affine open sets $\operatorname{Spec}A\subseteq S$, and affine open sets $\operatorname{Spec}B$ and $\operatorname{Spec}C$ in their inverse images in $X$ and $Y$. The products of these sets cover $X\times_SY$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: geo.schemes.fibre-product
+requires:
+- atom: geo.schemes.gluing
+  capability: apply
+  reason: Glue the products of the pieces.
+- atom: geo.schemes.product-affine
+  capability: apply
+  reason: Begin with affine schemes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $P$ is a fibre product of $X$ and $Y$ over $S$, and $U,V,W$ are as in the theorem, then $P'=\pi_X^{-1}(U)\cap\pi_Y^{-1}(V)$
+    is a fibre product of $U$ and $V$ over $W$.
+  title: Open subsets
+- id: s2
+  output: If $X$ is the union of open sets $X_i$ and a fibre product $P_i$ of $X_i$ and $Y$ over $S$ exists for
+    every $i$, then a fibre product of $X$ and $Y$ over $S$ exists.
+  title: A cover of one factor
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The general case
+  after:
+  - s1
+  - s2

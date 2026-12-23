@@ -1,0 +1,27 @@
+id: geo.schemes.false-stalks.witness
+kind: witness
+cluster: geo-schemes
+status: draft
+title: Two separate points
+gist: The stalks do not notice whether a scheme consists of several separate parts.
+body: |-
+  Let $K$ be a field and $X=\operatorname{Spec}(K\times K)$. A prime ideal contains $(1,0)(0,1)=0$, so it contains $(1,0)$ or $(0,1)$. The ideals $K\times0$ and $0\times K$ are maximal. So $X$ has these two points. The stalk at each of them is $K$, because one of the two factors becomes $0$ if $(1,0)$ or $(0,1)$ is made invertible. So all stalks are domains. But $\Gamma(X)=K\times K$ has the zero divisor $(1,0)$, and $X$ is not integral.
+
+  *What is true*
+
+  If all stalks are domains, $X$ is reduced by (a) of [[geo.schemes.reduced]]. If $X$ is irreducible too, it is integral by (b).
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: geo.schemes.false-stalks
+requires:
+- atom: geo.schemes.false-stalks
+  capability: read
+  reason: Test the claim on a scheme with two points.
+- atom: geo.schemes.reduced
+  capability: read
+  reason: Compare with the conditions of the theorem.
+parts:
+- id: what-is-true
+  title: What is true

@@ -24,6 +24,8 @@ body: |-
   *Remarks*
 
   The proof of (c) also shows: $\Phi$ is irreducible exactly if any two simple roots are connected by a chain of simple roots in which neighbours are not orthogonal. For the other direction let $\Phi=\Phi_1\cup\Phi_2$ with orthogonal nonempty parts. If all simple roots were in $\Phi_1$, they would not generate the roots in $\Phi_2$. So both parts contain simple roots, and no chain leads from one part to the other.
+
+  In the example after the statement $\varphi$ sends $e_1$ to $e_1$ and $e_2$ to $2e_2$. So it keeps the length of one vector and doubles the length of the other, and no number $c$ exists.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -58,3 +60,10 @@ steps:
 - id: s4
   output: Part (c) holds.
   title: The scale
+lean:
+  path: lean/Arche/Lessons/RootSystems/CartanMatrix.lean
+  declaration: Arche.Lessons.RootSystems.CartanMatrix.cartan_matrix
+  scope: Parts (a), (b), (c) and the remark that a system is irreducible exactly if any two simple roots are connected
+    by a chain of neighbours that are not orthogonal. The simple reflections are transported by φ, then the Weyl
+    group and the roots, as in the prose. The example after the statement, which shows that (c) fails without irreducibility,
+    is not formalised.

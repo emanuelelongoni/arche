@@ -27,6 +27,10 @@ body: |-
   *Step 5.* The hyperplanes $\beta^\perp$ with $\beta\in\Phi$ that contain $\nu$ are the $|I|$ hyperplanes $\alpha_i^\perp$ with $i\in I$, and those that contain $\lambda$ are the $|J|$ hyperplanes $\alpha_j^\perp$ with $j\in J$. Let $\beta=\sum c_i\alpha_i$ be a positive root with $(\beta,\nu)=0$. As $(\alpha_j,\nu)>0$ for $j\in J$, and $(\alpha_i,\nu)=0$ for $i\in I$, we have $c_j=0$ for $j\in J$. Suppose that $\beta$ is not simple. By [[grp.root-systems.simple]] (c) a partial sum $\alpha_i+\alpha_k$ of two simple roots is a root, with $i,k\in I$. Here $i\ne k$, since $2\alpha_i$ is not a root. Then $s_i(\alpha_i+\alpha_k)=\alpha_k-\alpha_i$ is a root with coordinates of both signs. This is impossible. The proof for $\lambda$ is the same.
 
   *Step 6.* Part (b) holds. If $r=1$, then $\Phi=\{\alpha,-\alpha\}$ and $h=2$. Let $r\ge2$. Count the pairs of a hyperplane $\beta^\perp$ with $\beta\in\Phi$ and an element $g\in D$ for which the hyperplane contains $g\nu$, together with those pairs for which it contains $g\lambda$. As $g$ permutes the hyperplanes, the fifth step gives $2h(|I|+|J|)=2hr$. On the other side, a hyperplane $\beta^\perp$ does not contain a point of any $gS$, because these points are regular. So it intersects $P$ in a line that consists of $0$ and two rays between neighbouring sectors. Each ray is a side of exactly two sectors $gS$, and for each of these it contains exactly one of $g\nu$ and $g\lambda$. So each hyperplane is counted four times. There are $\frac12|\Phi|$ hyperplanes. So $2|\Phi|=2hr$. $\blacksquare$
+
+  *Remarks*
+
+  For $A_r$ the simple reflections exchange neighbouring coordinates, and their product in the natural order is a cycle of all $r+1$ coordinates. For $A_1\times A_2$ the product consists of a reflection, which has the order $2$, and a rotation of the order $3$ in an orthogonal plane. So the order is $6$, and there are $2+6$ roots.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -53,6 +57,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: Part (a) holds.
@@ -81,3 +87,13 @@ steps:
   after:
   - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/RootSystems/CoxeterNumber.lean
+  declaration: Arche.Lessons.RootSystems.CoxeterNumber.coxeter_number
+  scope: 'Part (a) for every two choices of the positive roots and every two orders (conjugate in W, equal orders;
+    proved without irreducibility), and |Φ| = r·h for every irreducible system, choice and order. The steps are
+    those of the prose: moves of factors (Orders.lean), a positive eigenvector (Perron.lean), the plane with two
+    reflections, the sectors, the roots orthogonal to a side, the count. Two arrangements differ: that some root
+    is joined to at most one other comes from counting edges (Forest.lean), and the sectors are handled with an
+    angle as coordinate (Sectors.lean), so that pairs of a root and one of the 2h rays are counted, each ray once
+    instead of twice. The examples A_r and A₁×A₂ after the statement are not formalised.'

@@ -16,6 +16,10 @@ body: |-
   *Step 2.* Part (b) holds. The linear map $-w_0$ permutes the positive roots. So it maps sums of two positive roots to such sums, and by the definition of $\Delta$ it permutes the simple roots. It preserves the inner product, so it preserves the numbers $n$. Its square is $w_0^2=e$.
 
   *Step 3.* Part (c) holds. If $\sigma$ is the identity, then $w_0\alpha=-\alpha$ for all $\alpha$ in the basis $\Delta$ of $E$. So $-\mathrm{id}=w_0\in W$. If $-\mathrm{id}\in W$, it sends all positive roots to negative ones, so it is $w_0$, and $\sigma$ is the identity. $\blacksquare$
+
+  *Remarks*
+
+  For $A_2$ we have $s_\alpha\beta=s_\beta\alpha=\alpha+\beta$. So $s_\alpha s_\beta s_\alpha(\alpha)=-s_\alpha(\alpha+\beta)=-\beta$, and $s_\alpha s_\beta s_\alpha(\beta)=s_\alpha s_\beta(\alpha+\beta)=s_\alpha(\alpha)=-\alpha$. So this element sends all positive roots to negative ones, and it is $w_0$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -36,6 +40,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: Part (a) holds.
@@ -51,3 +57,10 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/RootSystems/LongestElement.lean
+  declaration: Arche.Lessons.RootSystems.LongestElement.longest
+  scope: 'Parts (a), (b), (c): the unique element that makes all positive roots negative, its square, the permutation
+    σ of the simple roots with its invariance and σ² = id, and the criterion for −id. It moves −x back to the chamber
+    C as in the prose. The sentence on the number of simple reflections, which the atom cites from grp.reflections.longest,
+    and the example A₂ are not formalised.'

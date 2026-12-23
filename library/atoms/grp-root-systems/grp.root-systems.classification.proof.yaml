@@ -116,3 +116,15 @@ steps:
   title: The single systems
   after:
   - s6
+lean:
+  path: lean/Arche/Lessons/RootSystems/Classification.lean
+  declaration: Arche.Lessons.RootSystems.Classification.classification
+  scope: 'Part (a) for every nonzero irreducible system and every choice of positive roots, part (b) for all diagrams
+    of the list, and that the diagram determines the system up to isomorphism. Steps 1 to 4 and 6 to 8 follow the
+    prose with the same sets, simple roots and vectors v (scaled to integer coordinates; for A_r the vector v is
+    not moved into the hyperplane first, and each system is taken in the span of its simple roots); the sets of
+    roots are given by squared length and a lattice condition, and for the series the reflections are handled by
+    that condition, not one by one. Step 5 does not cite ring.quivers.dynkin: it proves that a connected graph with
+    single edges contains an extended diagram or is A, D or E, and this also replaces the shrinking argument against
+    two vertices with three neighbours. The parts are in ClassificationGraph, ClassificationDiagram, ClassificationModels
+    and ClassificationSeries.'

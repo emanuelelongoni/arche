@@ -16,6 +16,10 @@ body: |-
   *Step 2.* The four sets are root systems, and their simple roots can be chosen such that these four pairs occur in this order. All four sets are finite, generate the plane and contain with a vector only its opposite as a further multiple. For $A_1\times A_1$ and $B_2$ the reflections for $\pm e_i$ change one sign, and those for $\pm e_1\pm e_2$ exchange the coordinates, possibly with a change of both signs. So they preserve the sets. The numbers $n(x,e_i)=2x_i$ and $n(x,\pm e_1\pm e_2)=\pm x_1\pm x_2$ are integers. For $A_2$ and $G_2$ the reflection for $e_i-e_j$ exchanges two coordinates. The one for $\gamma=2e_i-e_j-e_k$ is, on the plane, the exchange of the coordinates $j$ and $k$ followed by $x\mapsto-x$, since it sends $\gamma$ to $-\gamma$ and fixes $e_j-e_k$. Both preserve the sets. For integers $x_1,x_2,x_3$ with the sum $0$ the numbers $n(x,e_i-e_j)=x_i-x_j$ and $n(x,\gamma)=\frac{2\cdot3x_i}6=x_i$ are integers. The pairs of simple roots are $e_1,e_2$; then $e_1-e_2,\ e_2-e_3$; then $e_2,\ e_1-e_2$; then $e_1-e_2,\ -2e_1+e_2+e_3$. In each case choose $v$ in the plane with $(v,\alpha)=(v,\beta)=1$. Then $(v,\delta)$ is an integer different from $0$ for all roots $\delta$: the positive values are $1,1$, then $1,1,2$, then $1,1,2,3$, then $1,1,2,3,4,5$. A positive root with the value $1$ is not a sum of two positive roots. So $\alpha$ and $\beta$ are simple. The two integers are computed directly.
 
   *Step 3.* The theorem holds. By the first step $\Phi$ has the same Cartan matrix as one of the four systems. By [[grp.root-systems.cartan-matrix]] it is isomorphic to it. Isomorphic systems have the same number of roots, and these numbers are $4,6,8,12$. $\blacksquare$
+
+  *Remarks*
+
+  The reflections of a regular polygon with $2m$ corners and the centre $0$ preserve the set of its corners, seen as unit vectors, because the reflection for a corner is a symmetry of the polygon. So this set has the first and the third property of a root system. The numbers $n(\beta,\alpha)=2\cos\frac{\pi j}m$ are integers only for $m=2$ and $m=3$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -39,6 +43,8 @@ parts:
   title: The idea
 - id: argument
   title: The argument
+- id: remarks
+  title: Remarks
 steps:
 - id: s1
   output: Let $\Phi$ have the rank $2$ and the simple roots $\alpha,\beta$ with $|\alpha|\le|\beta|$; then $(n(\alpha,\beta),n(\beta,\alpha))$
@@ -54,3 +60,11 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/RootSystems/RankTwo.lean
+  declaration: Arche.Lessons.RootSystems.RankTwo.rank_two
+  scope: The four explicit sets are root systems in planes of dimension 2 with 4, 6, 8 and 12 roots, and every root
+    system of rank 2 is isomorphic to exactly one of them, through the four Cartan matrices. That the sets are closed
+    under reflections and crystallographic is checked by a finite computation with integer coordinates in the kernel,
+    where the prose describes the reflections as permutations and changes of sign. The remarks after the statement,
+    on the angles between neighbouring roots and on regular polygons, are not formalised.

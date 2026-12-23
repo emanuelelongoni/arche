@@ -19,7 +19,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | W05b | Brownian | `prob.brownian.markov.proof`, `prob.brownian.reflection.proof`, `prob.brownian.zeros.proof`, `prob.brownian.arcsine.proof`, `prob.brownian.stopping.proof`, `prob.brownian.exit.proof`, `x.prob.brownian.hitting.solution` |
 | W05c | Brownian | `prob.brownian.dirichlet.proof`, `prob.brownian.recurrence.proof` |
 | W06b | Percolation | `prob.percolation.uniqueness.proof`, `prob.percolation.crossing.proof`, `prob.percolation.no-infinite.proof`, `x.prob.percolation.ladder.solution`, `x.prob.percolation.bridge.solution` |
-| W07b | RandomGraphs | `prob.graphs.giant.proof`, `prob.graphs.clique.proof`, `prob.graphs.false-expectation.witness`, `x.prob.graphs.diameter.solution`, `x.prob.graphs.cycles.solution` |
 | W08a | Surfaces | `top.surfaces.moves.proof`, `top.surfaces.normal-form.proof`, `top.surfaces.few-vertices.proof`, `top.surfaces.symmetries.proof`, `x.top.surfaces.recognise.solution`, `x.top.surfaces.klein-map.solution` |
 | W08b | Surfaces | `top.surfaces.words.proof`, `top.surfaces.van-kampen.proof`, `top.surfaces.classification.proof`, `top.surfaces.coverings.proof`, `top.surfaces.false-characteristic.witness` |
 | W09a | Morse | `top.morse.sard.proof`, `top.morse.generic.proof`, `top.morse.lemma.proof`, `top.morse.forman.proof`, `top.morse.building.proof`, `top.morse.inequalities.proof` |

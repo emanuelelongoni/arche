@@ -18,11 +18,11 @@ body: |-
 
   *Step 2.* Let $c>1$, and explore the whole graph: if no vertex is active, choose an unfound vertex as a new active one. Then there are independent random variables $T_1,\ldots,T_n$ with $P(T_w>t)=(1-p)^t$ such that after $t$ steps every vertex $w$ with $T_w\le t$ has been found. For an unfound $w$ let $T_w$ be the first step in which the examined pair with $w$ is an edge. After $w$ was found in another way continue with additional independent trials. Let $N_t$ be the number of the $w$ with $T_w\le t$. After $t$ steps $t$ vertices are finished. So if $N_t>t$, there is an active vertex.
 
-  *Step 3.* For $0<\eta<\frac\beta2$ there is with high probability a component with at least $(\beta-2\eta)n$ vertices. Let $g(x)=1-e^{-cx}-x$. We have $g(0)=0$, $g'(0)=c-1>0$, $g''<0$ and $g(1)<0$. So there is exactly one zero $\beta$ between $0$ and $1$, and $g>0$ on $(0,\beta)$. Let $\delta>0$ be the least value of $g$ on $[\eta,\beta-\eta]$. The variable $N_{\lfloor xn\rfloor}$ is a sum of $n$ independent variables with the values $0$ and $1$. Its expectation divided by $n$ tends to $1-e^{-cx}$, and its variance is at most $n$. By Chebyshev's inequality $|\frac1nN_{\lfloor xn\rfloor}-(1-e^{-cx})|\le\frac\delta4$ with high probability for all $x$ of a finite set. As $N_t$ and $1-e^{-cx}$ increase with $t$ and $x$, a sufficiently fine finite set gives the bound $\frac\delta2$ for all $x\in[\eta,\beta-\eta]$ at the same time. So $N_t>t$ for all $t$ with $\eta n\le t\le(\beta-\eta)n$. During this time there is always an active vertex, so only one component is explored. In each step one of its vertices is finished.
+  *Step 3.* For $0<\eta<\frac\beta2$ there is with high probability a component with at least $(\beta-2\eta)n$ vertices. Let $g(x)=1-e^{-cx}-x$. We have $g(0)=0$, $g'(0)=c-1>0$, $g''<0$ and $g(1)<0$. So there is exactly one zero $\beta$ between $0$ and $1$, and $g>0$ on $(0,\beta)$. Let $\delta>0$ be the least value of $g$ on $[\frac\eta2,\beta-\frac\eta2]$. The variable $N_{\lfloor xn\rfloor}$ is a sum of $n$ independent variables with the values $0$ and $1$. Its expectation divided by $n$ tends to $1-e^{-cx}$, and its variance is at most $n$. By Chebyshev's inequality $|\frac1nN_{\lfloor xn\rfloor}-(1-e^{-cx})|\le\frac\delta4$ with high probability for all $x$ of a finite set. As $N_t$ and $1-e^{-cx}$ increase with $t$ and $x$, a sufficiently fine finite set gives the bound $\frac\delta2$ for all $x\in[\frac\eta2,\beta-\frac\eta2]$ at the same time. So for large $n$ we have $N_t>t$ for all $t$ with $\frac\eta2n\le t\le(\beta-\frac\eta2)n$. During this time there is always an active vertex, so only one component is explored. In each step one of its vertices is finished, and there are at least $(\beta-\eta)n-1\ge(\beta-2\eta)n$ steps.
 
-  *Step 4.* For each $\eta>0$ there is a number $k$ such that the expected number of the vertices in components with at least $k$ vertices is at most $(\beta+\eta)n$ for all large $n$. For a fixed $k$ consider the first $k$ steps of the exploration from one vertex. In each step the number of new vertices is the number of successes in $n-m$ trials with the probability $\frac cn$, where $m$ is the number of the found vertices. For $m$ fixed and $n\to\infty$ its distribution tends to the Poisson distribution with the parameter $c$. So the probability that the component has at least $k$ vertices tends to the probability $\rho_k$ that a family, in which the numbers of children are independent with this distribution, has at least $k$ members. For $k\to\infty$ the numbers $\rho_k$ tend to the probability that the family is infinite. By [[prob.finite.galton-watson]] the probability of dying out is the least $s\ge0$ with $s=e^{c(s-1)}$. This is $s=1-\beta$.
+  *Step 4.* For each $\eta>0$ there is a number $k$ such that the expected number of the vertices in components with at least $k$ vertices is at most $(\beta+\eta)n$ for all large $n$. For a fixed $k$ consider the first $k$ steps of the exploration from one vertex. In each step the number of new vertices is the number of successes in $n-m$ trials with the probability $\frac cn$, where $m$ is the number of the found vertices. For $m$ fixed and $n\to\infty$ its distribution tends to the Poisson distribution with the parameter $c$, by [[prob.limits.poisson]]. So the probability that the component has at least $k$ vertices tends to the probability $\rho_k$ that a family, in which the numbers of children are independent with this distribution, has at least $k$ members. For $k\to\infty$ the numbers $\rho_k$ tend to the probability that the family is infinite. By part (a) of [[prob.finite.galton-watson]], whose proof is the same for infinitely many possible numbers of children, the probability of dying out is the least $s\ge0$ with $s=e^{c(s-1)}$. This is $s=1-\beta$.
 
-  *Step 5.* Part (b) holds. Let $Y$ be the number of vertices in components with at least $k$ vertices. By the third step $Y\ge L_1\ge(\beta-2\eta)n$ with a probability $1-\theta_n$, $\theta_n\to0$. So $Z=\max(Y-(\beta-2\eta)n,0)$ has the expectation at most $E(Y)-(\beta-2\eta)n+\theta_nn\le(3\eta+\theta_n)n$. By Markov's inequality $P(Z\ge\sqrt\eta\,n)\le\frac{3\eta+\theta_n}{\sqrt\eta}$. If this does not happen, $L_1\le Y\le(\beta+\sqrt\eta)n$. Moreover $L_2<k$ or $L_2\le Y-L_1\le(\sqrt\eta+2\eta)n$. As $\eta$ can be as small as one likes, (b) follows. $\blacksquare$
+  *Step 5.* Part (b) holds. Let $Y$ be the number of vertices in components with at least $k$ vertices. By the third step, for large $n$, $Y\ge L_1\ge(\beta-2\eta)n$ with a probability $1-\theta_n$, $\theta_n\to0$. So $Z=\max(Y-(\beta-2\eta)n,0)$ has the expectation at most $E(Y)-(\beta-2\eta)n+\theta_nn\le(3\eta+\theta_n)n$. By Markov's inequality $P(Z\ge\sqrt\eta\,n)\le\frac{3\eta+\theta_n}{\sqrt\eta}$. If this does not happen, $L_1\le Y\le(\beta+\sqrt\eta)n$. Moreover $L_2<k$ or $L_2\le Y-L_1\le(\sqrt\eta+2\eta)n$. As $\eta$ can be as small as one likes, (b) follows. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -32,6 +32,9 @@ requires:
 - atom: prob.finite.galton-watson
   capability: apply
   reason: Find the probability that a family survives.
+- atom: prob.limits.poisson
+  capability: apply
+  reason: Find the limit of the numbers of new vertices.
 - atom: prob.finite.markov-chebyshev
   capability: apply
   reason: Bound deviations of the counts.
@@ -63,3 +66,15 @@ steps:
   after:
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/RandomGraphs/Giant.lean
+  declaration: Arche.Lessons.RandomGraphs.Giant.giant
+  scope: 'The whole statement, with L_1 and L_2 as the first two entries of the ordered list of the component sizes
+    (0 if there is only one component); K=2/α depends on c, and β exists and is unique. The proof is the exploration
+    of the prose: it is proved that the exploration of G(n,p) has the same law as the exploration with an independent
+    trial for each step t and each vertex w, and T_w is the first success with w; Markov''s inequality for t^B gives
+    (a), Chebyshev''s inequality at a finite set of times gives the large component, and Step 4 passes to Poisson
+    numbers of children for fixed k and then to k→∞. The certified Galton-Watson theorem has only finitely many
+    possible numbers of children, so its part (a) is proved again for the Poisson distribution by the same argument;
+    the large component is found with η/2 in place of η at the ends of the time interval, because the prose is one
+    vertex short.'

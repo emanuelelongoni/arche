@@ -14,7 +14,7 @@ body: |-
 
   Let $L=\log_2n$, and let $o(1)$ be numbers that tend to $0$ for $n\to\infty$.
 
-  *Step 1.* We have $k(n)=(2+o(1))L$ and $f(k(n)+2)\to0$. From $\bigl(\frac nk\bigr)^k\le\binom nk\le n^k$ one gets $\log_2f(k)=k\bigl(L-\frac k2+O(\log_2L)\bigr)$ for $1\le k\le3L$. So for each $\varepsilon>0$ and large $n$ this is larger than $L$ at $k=\lfloor(2-\varepsilon)L\rfloor$, and it is smaller than $-L$ for $(2+\varepsilon)L\le k\le3L$. For larger $k$ the quotient $\frac{f(k+1)}{f(k)}$ is less than $1$. So $k(n)$ is as claimed. For $k=k(n)+1$ the quotient is at most $n^{-1+o(1)}$, and $f(k(n)+1)<\ln n$. So $f(k(n)+2)\to0$.
+  *Step 1.* We have $k(n)=(2+o(1))L$ and $f(k(n)+2)\to0$. Let $0<\varepsilon<1$. From $\binom nk\ge\bigl(\frac nk\bigr)^k$ one gets $\log_2f(k)\ge k\bigl(L-\log_2k-\frac{k-1}2\bigr)$. For large $n$ this is larger than $L$ at $k=\lfloor(2-\varepsilon)L\rfloor$. From $\binom nk\le n^k$ one gets $\log_2f(k)\le k\bigl(L-\frac{k-1}2\bigr)$. For large $n$ this is smaller than $-L$ for all $k\ge(2+\varepsilon)L$. So $k(n)$ is as claimed. For $k=k(n)+1$ the quotient is at most $n^{-1+o(1)}$, and $f(k(n)+1)<\ln n$. So $f(k(n)+2)\to0$.
 
   *Step 2.* Let $k=k(n)$, and let $X$ be the number of the sets of $k$ vertices that are all joined. Then $\frac{\operatorname{Var}(X)}{E(X)^2}\le\sum_{i=2}^kg(i)$ with $g(i)=\binom ki\binom{n-k}{k-i}\binom nk^{-1}2^{\binom i2}$, and the sum over $2\le i\le\frac32L$ tends to $0$. Two sets with $i\le1$ common vertices give independent events. For $i$ common vertices the probability that both are complete is $2^{-2\binom k2+\binom i2}$. This gives the bound. A random set of $k$ vertices contains $i$ given vertices with a probability at most $\bigl(\frac kn\bigr)^i$. So $g(i)\le\binom ki\bigl(\frac kn\bigr)^i2^{\binom i2}\le\bigl(\frac{k^2}n2^{(i-1)/2}\bigr)^i$. For $i\le\frac32L$ the number in brackets is at most $k^2n^{-1/4}\to0$. So the sum is at most a geometric series that tends to $0$.
 
@@ -58,3 +58,12 @@ steps:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/RandomGraphs/Clique.lean
+  declaration: Arche.Lessons.RandomGraphs.Clique.two_sizes
+  scope: 'The whole statement: f(k) is the expected number of sets of k joined vertices, the largest k≤n with f(k)≥ln
+    n exists for n≥3, and for this k(n) both limits hold; ω is the clique number of Mathlib. The steps are those
+    of the prose with explicit inequalities for large n in place of o(1): the two bounds for the binomial coefficient,
+    the quotient f(k+1)/f(k), the bound of the variance by the sum of g(i), and the two ranges of i with the brackets
+    k²n^(-1/4) and 2k n^(-1/2). The upper bound for f(k) is used for all k≥(2+ε)L at once, so the monotonicity for
+    k>3L is not needed.'

@@ -37,3 +37,10 @@ steps:
   title: Vertices on cycles
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/RandomGraphs/Cycles.lean
+  declaration: Arche.Lessons.RandomGraphs.Cycles.few_cycles
+  scope: Both bounds for all n (for n=0 the graph is empty). A cycle is a closed walk that is a cycle in the sense
+    of Mathlib, and a vertex counts if it lies on such a walk. As in the text the cycles with k vertices are counted
+    by sequences of k different vertices, where each cycle comes from at least 2k sequences (first vertex and direction);
+    this gives the constant 1/(2k), and the two series are summed over k≥3.

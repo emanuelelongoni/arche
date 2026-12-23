@@ -1,0 +1,46 @@
+id: x.grp.modular-representations.infinite-type.solution
+kind: solution
+cluster: grp-modular-representations
+status: draft
+title: A module for each ratio
+gist: The ratio of two nilpotent maps cannot be changed by a change of basis.
+body: |-
+  *The answer*
+
+  For $\lambda\in K$ let $M_\lambda=K^2$, where $a$ acts as $1+N$ and $b$ as $1+\lambda N$ with $N=\begin{pmatrix}0&1\\0&0\end{pmatrix}$.
+
+  *The argument*
+
+  *Step 1.* Each $M_\lambda$ is a $K[G]$-module. As $N^2=0$, we have $(1+\lambda N)^p=1+p\lambda N=1$ and $(1+N)^p=1$, and the two matrices commute.
+
+  *Step 2.* Each $M_\lambda$ is indecomposable. A vector that is fixed by $a$ lies in $\ker N$, which has the dimension $1$. If $M_\lambda=X\oplus Y$ with nonzero submodules, both contain a fixed vector different from $0$ by [[grp.modular-representations.p-groups]] (a). Then the fixed vectors would span a space of dimension $2$.
+
+  *Step 3.* If $M_\lambda\cong M_\mu$, then $\lambda=\mu$. Let $T$ be the matrix of an isomorphism. Since it commutes with the actions of $a$, $TN=NT$. For $b$ we get $T\lambda N=\mu NT=\mu TN$. As $T$ is invertible and $N\ne0$, $\lambda=\mu$. The field $K$ is infinite, so there are infinitely many modules. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.grp.modular-representations.infinite-type
+requires:
+- atom: grp.modular-representations.p-groups
+  capability: apply
+  reason: Find a fixed vector in every summand.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Each $M_\lambda$ is a $K[G]$-module.
+  title: The modules
+- id: s2
+  output: Each $M_\lambda$ is indecomposable.
+  title: They are indecomposable
+  after:
+  - s1
+- id: s3
+  output: If $M_\lambda\cong M_\mu$, then $\lambda=\mu$.
+  title: They are different
+  after:
+  - s1

@@ -1,0 +1,72 @@
+id: grp.modular-representations.projective.proof
+kind: proof
+cluster: grp-modular-representations
+status: draft
+title: Lift the matrix units
+gist: Idempotents of the semisimple quotient lift to the algebra, and a projective module is determined by its quotient
+  by the radical.
+body: |-
+  *The idea*
+
+  The radical is nilpotent, so $M=N+JM$ implies $M=N$. Nothing about generators is lost when one divides by $J$.
+
+  *The argument*
+
+  By [[ring.noncomm.radical-algebra]] $J^r=0$ for some $r$, and $A/J$ is semisimple. If $M=N+JM$ for a submodule $N$, then $M=N+J^rM=N$.
+
+  *Step 1.* For each $i$ there is a projective module $P_i$ with $P_i/JP_i\cong S_i$. By [[ring.noncomm.wedderburn]] $A/J$ is a product of matrix rings over $K$. Let $\bar e$ be the matrix unit $E_{11}$ in the $i$-th factor. Then $(A/J)\bar e\cong S_i$. Let $x\in A$ represent $\bar e$. The element $y=x-x^2$ is in $J$, so $y^r=0$. In the commutative ring $K[x]$ we have
+  $$1=(x+(1-x))^{2r}=e+f,$$
+  where $e$ is the sum of the terms with a factor $x^r$ and $f$ is the sum of the others, which have a factor $(1-x)^r$. So $ef=0$ and $e^2=e$. Modulo $J$ every mixed term $x^a(1-x)^b$ with $a,b\ge1$ is $0$, so $e\equiv x^{2r}\equiv x$. So $e$ is an idempotent over $\bar e$. Let $P_i=Ae$. As $A=Ae\oplus A(1-e)$, it is projective. Also $JP_i=Je=J\cap Ae$, so $P_i/JP_i\cong(A/J)\bar e\cong S_i$.
+
+  *Step 2.* If $P$ and $Q$ are projective and $P/JP\cong Q/JQ$, then $P\cong Q$. As $P$ is a direct summand of some $A^n$, the map $P\to P/JP\cong Q/JQ$ lifts to a linear map $\varphi:P\to Q$. We have $Q=\varphi(P)+JQ$, so $\varphi$ is surjective. As $Q$ is projective, $P=Q'\oplus C$ with $Q'\cong Q$ and $C=\ker\varphi$. The dimensions of $P/JP$ and $Q/JQ$ are equal, so $C/JC=0$ and $C=0$.
+
+  *Step 3.* The rest of (a) and part (b) hold. The uniqueness of $P_i$ is the second step. If $P_i=X\oplus Y$, then $S_i\cong X/JX\oplus Y/JY$. So one of the two summands is $0$, say $X/JX=0$, and then $X=JX=0$. Now let $P$ be any projective module. Then $P/JP$ is a module over the semisimple ring $A/J$, so it is isomorphic to $S_1^{m_1}\oplus\cdots\oplus S_k^{m_k}$. The module $P_1^{m_1}\oplus\cdots\oplus P_k^{m_k}$ has the same quotient, and the second step applies. The numbers $m_i$ are determined, because $\dim\operatorname{Hom}_A(P/JP,S_i)=m_i$ by [[ring.noncomm.schur]]. For $P=A$ the ring $A/J=\prod_iM_{n_i}(K)$ is the direct sum of $n_i$ copies of each $S_i=K^{n_i}$.
+
+  *Step 4.* Part (c) holds. Every linear map $P_i\to S_j$ is $0$ on $JP_i$. So $\operatorname{Hom}_A(P_i,S_j)\cong\operatorname{Hom}_A(S_i,S_j)$, which has the dimension $1$ for $i=j$ and $0$ otherwise. As $P_i$ is projective, linear maps from $P_i$ to a quotient lift. So $\dim\operatorname{Hom}_A(P_i,M)=\dim\operatorname{Hom}_A(P_i,N)+\dim\operatorname{Hom}_A(P_i,M/N)$ for every submodule $N$. Add over the quotients $M_j/M_{j-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.modular-representations.projective
+requires:
+- atom: ring.noncomm.wedderburn
+  capability: apply
+  reason: Find idempotents in the semisimple quotient.
+- atom: ring.noncomm.radical-algebra
+  capability: apply
+  reason: Know that the radical is nilpotent.
+- atom: ring.noncomm.schur
+  capability: apply
+  reason: Compute the maps between simple modules.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $i$ there is a projective module $P_i$ with $P_i/JP_i\cong S_i$.
+  title: Existence
+- id: s2
+  output: If $P$ and $Q$ are projective and $P/JP\cong Q/JQ$, then $P\cong Q$.
+  title: The top determines a projective module
+- id: s3
+  output: The rest of (a) and part (b) hold.
+  title: All projective modules
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Maps count factors
+  after:
+  - s1
+hypotheses:
+- hypothesis: A has finite dimension
+  used_in:
+  - s1
+  - s2
+- hypothesis: K is algebraically closed
+  used_in:
+  - s1
+  - s4

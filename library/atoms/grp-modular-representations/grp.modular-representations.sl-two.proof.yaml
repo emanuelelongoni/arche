@@ -1,0 +1,55 @@
+id: grp.modular-representations.sl-two.proof
+kind: proof
+cluster: grp-modular-representations
+status: draft
+title: Move the highest power
+gist: Every submodule contains the power of the first variable, and its images span all forms.
+body: |-
+  *The idea*
+
+  The matrices with the entries $1$ on the diagonal and one more entry form two subgroups of order $p$. Fixed vectors of the first are found, and the second moves them everywhere. Then the number of the modules is compared with the number of classes.
+
+  *The argument*
+
+  *Step 1.* For $0\le r\le p-1$ the module $V_r$ is simple. The elements with $a=d=1$, $c=0$ act by $f(X,Y)\mapsto f(X,Y+bX)$, and those with $a=d=1$, $b=0$ by $f(X,Y)\mapsto f(X+cY,Y)$. Let $U\ne0$ be a submodule. By [[grp.modular-representations.p-groups]] (a) $U$ contains a form $f\ne0$ with $f(X,Y+bX)=f(X,Y)$ for all $b\in\mathbb F_p$. The polynomial $f(1,Y)-f(1,0)$ has a degree less than $p$ and is $0$ at all $b\in\mathbb F_p$. So it is $0$, and $f$ is a multiple of $X^r$. So $U$ contains $(X+cY)^r=\sum_j\binom rjc^jX^{r-j}Y^j$ for all $c\in\mathbb F_p$. For $r+1$ different values $c$ the matrix of the $c^j$ is invertible by Vandermonde's formula. So $U$ contains all $\binom rjX^{r-j}Y^j$. As $r<p$, no $\binom rj$ is $0$ in $K$. So $U=V_r$.
+
+  *Step 2.* There are exactly $p$ conjugacy classes of $p$-regular elements in $G$. Let $g\in G$ be $p$-regular. Its order $m$ is not divisible by $p$, so $x^m-1$ has no double zeros and $g$ is diagonalisable over $K$. Its eigenvalues are $\lambda$ and $\lambda^{-1}$, and $t=\lambda+\lambda^{-1}$ is the trace. If $\lambda=\lambda^{-1}$, then $\lambda=\pm1$, $g=\pm1$ and $t=\pm2$. Otherwise $t\ne\pm2$. We show that each $t\in\mathbb F_p$ is the trace of exactly one class of $p$-regular elements. For $t=\pm2$ this is $\{\pm1\}$ with the same sign. Let $t\ne\pm2$. Every $g$ with the determinant $1$ and the trace $t$ has two different eigenvalues, so it is diagonalisable over a finite field, and its order is not divisible by $p$. One such matrix is $g_t=\begin{pmatrix}0&-1\\1&t\end{pmatrix}$. As $g$ is not a multiple of $1$, there is a vector $v\in\mathbb F_p^2$ such that $v,gv$ is a basis. In this basis $g$ has the matrix $g_t$. So $g=hg_th^{-1}$ with $h\in GL_2(\mathbb F_p)$. To get the determinant $1$, multiply $h$ on the right by a matrix $u+wg_t$, which commutes with $g_t$. Its determinant is $u^2+tuw+w^2$. This takes every value in $\mathbb F_p^\times$. If the eigenvalues $\lambda,\lambda^{-1}$ are in $\mathbb F_p$, it is $(u+w\lambda)(u+w\lambda^{-1})$, and the two factors are arbitrary. Otherwise it is the norm $z^{p+1}$ of $z=u+w\lambda$ in the field with $p^2$ elements, and $z\mapsto z^{p+1}$ maps the cyclic group of order $p^2-1$ onto its subgroup of order $p-1$.
+
+  *Step 3.* The theorem holds. The modules $V_0,\ldots,V_{p-1}$ have different dimensions, so no two are isomorphic. By [[grp.modular-representations.simple]] and the second step there are exactly $p$ simple modules. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.modular-representations.sl-two
+requires:
+- atom: grp.modular-representations.simple
+  capability: apply
+  reason: Count the simple modules.
+- atom: grp.modular-representations.p-groups
+  capability: apply
+  reason: Find a fixed vector of a subgroup of order p.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0\le r\le p-1$ the module $V_r$ is simple.
+  title: The modules are simple
+- id: s2
+  output: There are exactly $p$ conjugacy classes of $p$-regular elements in $G$.
+  title: Classes of p-regular elements
+- id: s3
+  output: The theorem holds.
+  title: These are all
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: the degree is less than p
+  used_in:
+  - s1
+- hypothesis: K is algebraically closed of characteristic p
+  used_in:
+  - s3

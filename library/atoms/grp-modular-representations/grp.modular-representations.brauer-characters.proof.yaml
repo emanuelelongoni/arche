@@ -1,0 +1,73 @@
+id: grp.modular-representations.brauer-characters.proof
+kind: proof
+cluster: grp-modular-representations
+status: draft
+title: Reduce a relation modulo p
+gist: A linear relation between the characters can be scaled so that it does not vanish in characteristic p, and
+  there the traces are independent.
+body: |-
+  *The idea*
+
+  The residue of $\varphi_M(g)$ is the trace of $g$. Traces of different simple modules are linearly independent over $K$, and this can be lifted to $O$.
+
+  *The argument*
+
+  *Step 1.* The element $[\lambda]$ exists, is unique, and is multiplicative. The derivative of $x^m-1$ is $mx^{m-1}$, and it is not $0$ at $\lambda$, because $p$ does not divide $m$. As $O$ is complete, Hensel's lemma gives exactly one zero of $x^m-1$ in $O$ with the residue $\lambda$. For another exponent $m'$ take a common multiple. The element $[\lambda][\mu]$ is a root of unity of an order prime to $p$ with the residue $\lambda\mu$.
+
+  *Step 2.* Part (a) holds, and the residue of $\varphi_M(g)$ is $\operatorname{tr}(g|M)$. Conjugate elements have the same eigenvalues. The eigenvalues of $g$ on $M$ are those on $N$ together with those on $M/N$. If $g$ is $p$-regular, $g^m=1$ on $M$ with $m$ prime to $p$, so $g$ is diagonalisable on $M$ and on $M'$. The products of the eigenvalues are the eigenvalues on $M\otimes M'$. The claim on the residue is clear.
+
+  *Step 3.* If $\sum_ia_i\operatorname{tr}(g|S_i)=0$ for all $p$-regular $g\in G$, with $a_i\in K$, then all $a_i$ are $0$. Let $g\in G$ be arbitrary, and $g=us=su$ with $s$ $p$-regular and $u^{p^n}=1$. As $(g-s)^{p^n}=0$, the trace of $g-s$ is $0$ on every module. So the relation holds for all $g\in G$, and by linearity for all elements of $K[G]$. By [[ring.noncomm.wedderburn]] for the semisimple quotient of $K[G]$ there is an element that acts on $S_i$ as the matrix unit $E_{11}$ and on all $S_j$ with $j\ne i$ as $0$. So $a_i=0$.
+
+  *Step 4.* Part (b) holds. The functions $\varphi_{S_i}$ have values in the field $L$ of fractions of $O$. Suppose that $\sum_ic_i\varphi_{S_i}=0$ with $c_i\in L$, not all $0$. Multiply by a power of a generator of the maximal ideal of $O$, so that all $c_i\in O$ and not all residues $a_i$ of the $c_i$ are $0$. Take residues. This contradicts the third step. So the functions are linearly independent over $L$. A system of linear equations with coefficients in $L$ that has only the solution $0$ in $L$ has only the solution $0$ in $F$. So they are independent over $F$. By [[grp.modular-representations.simple]] their number $k$ is the number of the $p$-regular classes, which is the dimension of the space.
+
+  *Step 5.* Part (c) holds. By (a) $\varphi_M=\sum_im_i\varphi_{S_i}$, where $m_i$ is the number of times that $S_i$ occurs. By (b) $\varphi_M$ determines the $m_i$ as elements of $F$. As $F$ has the characteristic $0$, it determines them as integers. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.modular-representations.brauer-characters
+requires:
+- atom: grp.modular-representations.simple
+  capability: apply
+  reason: Compare the number of functions with the number of classes.
+- atom: ring.noncomm.wedderburn
+  capability: apply
+  reason: Find an element that acts on one simple module only.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The element $[\lambda]$ exists, is unique, and is multiplicative.
+  title: Roots of unity
+- id: s2
+  output: Part (a) holds, and the residue of $\varphi_M(g)$ is $\operatorname{tr}(g|M)$.
+  title: First properties
+  after:
+  - s1
+- id: s3
+  output: If $\sum_ia_i\operatorname{tr}(g|S_i)=0$ for all $p$-regular $g\in G$, with $a_i\in K$, then all $a_i$
+    are $0$.
+  title: Traces of simple modules
+- id: s4
+  output: Part (b) holds.
+  title: Independence
+  after:
+  - s2
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: Composition factors
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: K is algebraically closed
+  used_in:
+  - s3
+  - s4
+- hypothesis: O is complete
+  used_in:
+  - s1

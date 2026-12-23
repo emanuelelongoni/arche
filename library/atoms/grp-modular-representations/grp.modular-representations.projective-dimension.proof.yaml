@@ -1,0 +1,46 @@
+id: grp.modular-representations.projective-dimension.proof
+kind: proof
+cluster: grp-modular-representations
+status: draft
+title: Restrict to a Sylow subgroup
+gist: Over a Sylow subgroup a projective module becomes free.
+body: |-
+  *The idea*
+
+  Divisibility by $p^a$ can be seen on a subgroup of order $p^a$.
+
+  *The argument*
+
+  *Step 1.* If $H$ is a subgroup of $G$, every projective $K[G]$-module is projective as a $K[H]$-module. The group $G$ is a union of cosets $Hg$, and the elements of one coset span a free $K[H]$-module with one generator. So $K[G]$ is a free $K[H]$-module. A direct summand of $K[G]^n$ is then a direct summand of a free $K[H]$-module.
+
+  *Step 2.* The theorem holds. By [[grp.sylow.existence]] there is a subgroup $H$ of order $p^a$. By the first step $P$ is projective over $K[H]$, and by [[grp.modular-representations.p-groups]] (d) it is free. So $\dim_KP$ is a multiple of $\dim_KK[H]=p^a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.modular-representations.projective-dimension
+requires:
+- atom: grp.modular-representations.p-groups
+  capability: apply
+  reason: Conclude that a projective module over a p-group is free.
+- atom: grp.sylow.existence
+  capability: apply
+  reason: Choose a subgroup of order the full power of p.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $H$ is a subgroup of $G$, every projective $K[G]$-module is projective as a $K[H]$-module.
+  title: The restriction is projective
+- id: s2
+  output: The theorem holds.
+  title: The dimension
+  after:
+  - s1
+hypotheses:
+- hypothesis: K has characteristic p
+  used_in:
+  - s2

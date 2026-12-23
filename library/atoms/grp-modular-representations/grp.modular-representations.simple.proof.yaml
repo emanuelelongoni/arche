@@ -1,0 +1,68 @@
+id: grp.modular-representations.simple.proof
+kind: proof
+cluster: grp-modular-representations
+status: draft
+title: Powers of p are additive up to commutators
+gist: Divide the group algebra by everything that becomes a sum of commutators after a high power of p, and compute
+  the dimension of the quotient in two ways.
+body: |-
+  *The idea*
+
+  Over the complex numbers one computes the center of the group algebra. In characteristic $p$ one uses a quotient instead, because the map $x\mapsto x^p$ is additive modulo sums of commutators.
+
+  *The argument*
+
+  For a $K$-algebra $A$ of finite dimension let $[A,A]$ be the subspace spanned by all $ab-ba$, and let $S(A)$ be the set of all $x\in A$ with $x^{p^n}\in[A,A]$ for some $n\ge0$.
+
+  *Step 1.* We have $(a+b)^p-a^p-b^p\in[A,A]$ for all $a,b\in A$, and $x^p\in[A,A]$ for all $x\in[A,A]$. So $S(A)$ is a subspace, and if $x^{p^n}\in[A,A]$, this holds for all greater $n$ too. Expand $(a+b)^p$ into words of length $p$ in $a$ and $b$. A word $uv$ and the word $vu$ differ by a commutator. The rotations of a word that is not $a^p$ or $b^p$ are $p$ different words, so their sum is $p$ times one of them modulo $[A,A]$, which is $0$. The first claim gives $(ab-ba)^p\equiv(ab)^p-(ba)^p=a\cdot b(ab)^{p-1}-b(ab)^{p-1}\cdot a$. This is a commutator. Sums and multiples follow from the first claim again.
+
+  *Step 2.* The dimension of $A/S(A)$ is the number of simple $A$-modules. Let $J$ be the radical of $A$. By [[ring.noncomm.radical-algebra]] it is nilpotent, and $A/J$ is semisimple. By [[ring.noncomm.wedderburn]] $A/J\cong M_{n_1}(K)\times\cdots\times M_{n_k}(K)$, where $k$ is the number of simple $A/J$-modules. These are the simple $A$-modules, since $J$ acts as $0$ on them. The division rings are $K$, because they have finite dimension over the algebraically closed field $K$. In $M_n(K)$ the space $[M_n(K),M_n(K)]$ consists of all matrices of trace $0$, since it contains the matrix units $E_{ij}$ and the $E_{ii}-E_{jj}$ with $i\ne j$. For $c=\operatorname{tr}x$ we have $x\equiv cE_{11}$, so $x^{p^n}\equiv c^{p^n}E_{11}$ modulo commutators by the first step. So $S(M_n(K))$ is the set of the matrices of trace $0$ too, and the quotient has the dimension $1$. Finally $x\in S(A)$ exactly if the image of $x$ in $A/J$ lies in $S(A/J)$. For if $x^{p^n}=c+j$ with $c\in[A,A]$ and $j\in J$, then $x^{p^{n+r}}\equiv c^{p^r}+j^{p^r}$, and for large $r$ this is in $[A,A]$. So $\dim A/S(A)=k$.
+
+  *Step 3.* Let $A=K[G]$. The classes of the $p$-regular elements span $A/S(A)$, and conjugate elements have the same class. We have $hgh^{-1}-g=(hg)h^{-1}-h^{-1}(hg)$. Every $g\in G$ is $g=us=su$, where $s$ is $p$-regular and the order of $u$ is a power $p^n$, because the order of $g$ is a product of a power of $p$ and a number prime to $p$. As $g$ and $s$ commute, $(g-s)^{p^n}=g^{p^n}-s^{p^n}=0$. So $g-s\in S(A)$.
+
+  *Step 4.* Let $g_1,\ldots,g_r$ represent the conjugacy classes of $p$-regular elements. If $x=\sum_ia_ig_i\in S(A)$, all $a_i$ are $0$. Choose $n$ such that $x^{p^n}\in[A,A]$ and $g_i^{p^n}=g_i$ for all $i$. This is possible, because $p$ is invertible modulo the order of each $g_i$, and arbitrarily large $n$ have the second property. By the first step $\sum_ia_i^{p^n}g_i\in[A,A]$. In every element of $[A,A]$ the coefficients of the elements of one conjugacy class have the sum $0$, because $gh$ and $hg$ are conjugate. So $a_i^{p^n}=0$. By the third step $\dim A/S(A)=r$, and by the second step $r=k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.modular-representations.simple
+requires:
+- atom: ring.noncomm.wedderburn
+  capability: apply
+  reason: Write the algebra modulo its radical as a product of matrix rings.
+- atom: ring.noncomm.radical-algebra
+  capability: apply
+  reason: Know that the radical is nilpotent.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $(a+b)^p-a^p-b^p\in[A,A]$ for all $a,b\in A$, and $x^p\in[A,A]$ for all $x\in[A,A]$.
+  title: Powers and commutators
+- id: s2
+  output: The dimension of $A/S(A)$ is the number of simple $A$-modules.
+  title: The dimension by simple modules
+  after:
+  - s1
+- id: s3
+  output: Let $A=K[G]$.
+  title: Every group element is equivalent to a p-regular one
+  after:
+  - s1
+- id: s4
+  output: Let $g_1,\ldots,g_r$ represent the conjugacy classes of $p$-regular elements.
+  title: Classes of p-regular elements are independent
+  after:
+  - s1
+hypotheses:
+- hypothesis: K is algebraically closed
+  used_in:
+  - s2
+- hypothesis: K has characteristic p
+  used_in:
+  - s1
+  - s3
+  - s4

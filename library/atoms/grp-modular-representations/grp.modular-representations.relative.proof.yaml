@@ -1,0 +1,62 @@
+id: grp.modular-representations.relative.proof
+kind: proof
+cluster: grp-modular-representations
+status: draft
+title: The trace of a projection to one coset
+gist: Averaging makes a map linear over the whole group, and an induced module has a projection whose trace is the
+  identity.
+body: |-
+  *The idea*
+
+  A map that is linear over $H$ can be moved by the cosets of $H$, and the sum is linear over $G$. Condition (1) says that the identity arises in this way.
+
+  *The argument*
+
+  *Step 1.* The map $\operatorname{Tr}(\theta)$ does not depend on the $g_i$ and is $k[G]$-linear, and $\operatorname{Tr}(\alpha\theta\beta)=\alpha\operatorname{Tr}(\theta)\beta$ for $k[G]$-linear maps $\alpha,\beta$. For $h\in H$ we have $g_ih\theta h^{-1}g_i^{-1}=g_i\theta g_i^{-1}$. For $g\in G$ the elements $gg_i$ also represent the cosets, so $g\operatorname{Tr}(\theta)g^{-1}=\operatorname{Tr}(\theta)$. The last claim is clear, since $\alpha$ and $\beta$ commute with the $g_i$. The same definition and the same facts are used for $k[H]$-linear maps between two different $k[G]$-modules.
+
+  *Step 2.* (1) implies (2). Let $\operatorname{Tr}(\theta)=1$ and $\pi\sigma=1$. The map $\sigma'=\operatorname{Tr}(\sigma\theta)$ is $k[G]$-linear, and $\pi\sigma'=\operatorname{Tr}(\pi\sigma\theta)=\operatorname{Tr}(\theta)=1$.
+
+  *Step 3.* (2) implies (3), and (3) implies (4). The map $\pi:k[G]\otimes_{k[H]}M\to M$ with $g\otimes m\mapsto gm$ is $k[G]$-linear and surjective. The map $m\mapsto1\otimes m$ is $k[H]$-linear, and its composition with $\pi$ is $1$. By (2) there is a $k[G]$-linear $\sigma'$ with $\pi\sigma'=1$, and $k[G]\otimes_{k[H]}M=\sigma'(M)\oplus\ker\pi$. For (4) take $N=M$.
+
+  *Step 4.* (4) implies (1). Let $Y=k[G]\otimes_{k[H]}N$. It is the direct sum of the subspaces $g_i\otimes N$. Let $\theta_0:Y\to Y$ be the projection to $1\otimes N$ that is $0$ on the other summands. It is $k[H]$-linear, because $H$ permutes the other cosets. The map $g_i\theta_0g_i^{-1}$ is the projection to $g_i\otimes N$. So $\operatorname{Tr}(\theta_0)=1$. Let $\iota:M\to Y$ and $\pi:Y\to M$ be $k[G]$-linear with $\pi\iota=1$. By the first step $\operatorname{Tr}(\pi\theta_0\iota)=\pi\iota=1$.
+
+  *Step 5.* If $n=[G:H]$ is invertible in $k$, then (1) holds for every $M$. Take $\theta=\frac1n$. The index of a Sylow $p$-subgroup is not divisible by $p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.modular-representations.relative
+requires:
+- atom: ring.noncomm.maschke.proof
+  capability: read
+  reason: Compare the way in which a map is averaged.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\operatorname{Tr}(\theta)$ does not depend on the $g_i$ and is $k[G]$-linear, and $\operatorname{Tr}(\alpha\theta\beta)=\alpha\operatorname{Tr}(\theta)\beta$
+    for $k[G]$-linear maps $\alpha,\beta$.
+  title: The trace
+- id: s2
+  output: (1) implies (2).
+  title: From the equation to splitting
+  after:
+  - s1
+- id: s3
+  output: (2) implies (3), and (3) implies (4).
+  title: From splitting to induced modules
+- id: s4
+  output: (4) implies (1).
+  title: From induced modules to the equation
+  after:
+  - s1
+- id: s5
+  output: If $n=[G:H]$ is invertible in $k$, then (1) holds for every $M$.
+  title: Invertible index
+hypotheses:
+- hypothesis: the index is invertible in the last claim
+  used_in:
+  - s5

@@ -1,0 +1,52 @@
+id: x.grp.modular-representations.s-three.solution
+kind: solution
+cluster: grp-modular-representations
+status: draft
+title: Compare values at two classes
+gist: There are two classes of elements of order not divisible by three, and the character of degree two is on them
+  the sum of the other two.
+body: |-
+  *The answer*
+
+  The simple modules are $K$ with the trivial action and $K$ with the action by the sign. For the characters $1,\operatorname{sgn},\chi$ with $\chi(1)=2$ and for these modules in this order
+  $$D=\begin{pmatrix}1&0\\0&1\\1&1\end{pmatrix},\qquad C=\begin{pmatrix}2&1\\1&2\end{pmatrix}.$$
+  Both projective covers have the dimension $3$.
+
+  *The argument*
+
+  *Step 1.* There are exactly two simple modules, the trivial one and the sign. The $3$-regular elements of $S_3$ are $1$ and the three transpositions, which form two classes. By [[grp.modular-representations.simple]] there are two simple modules. The trivial module and the sign have the dimension $1$, and they are different, because $1\ne-1$ in $K$.
+
+  *Step 2.* The matrix $D$ is as given. The Brauer characters $\varphi_1,\varphi_2$ of the two modules have at $1$ and at a transposition the values $1,1$ and $1,-1$. The character $\chi$ has the values $2$ and $0$ there. So $\chi=\varphi_1+\varphi_2$ on the $3$-regular elements. The other two characters are $\varphi_1$ and $\varphi_2$ there. Use [[grp.modular-representations.decomposition]] (a).
+
+  *Step 3.* The matrix $C$ and the dimensions are as given. By [[grp.modular-representations.decomposition]] (c) $C=D^{\mathsf T}D$. The dimension of the projective cover of the $j$-th module is the sum of the $j$-th column of $C$, because both simple modules have the dimension $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.grp.modular-representations.s-three
+requires:
+- atom: grp.modular-representations.simple
+  capability: apply
+  reason: Count the simple modules.
+- atom: grp.modular-representations.decomposition
+  capability: apply
+  reason: Read off the decomposition matrix and multiply.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are exactly two simple modules, the trivial one and the sign.
+  title: Simple modules
+- id: s2
+  output: The matrix $D$ is as given.
+  title: The decomposition matrix
+  after:
+  - s1
+- id: s3
+  output: The matrix $C$ and the dimensions are as given.
+  title: The Cartan matrix
+  after:
+  - s2

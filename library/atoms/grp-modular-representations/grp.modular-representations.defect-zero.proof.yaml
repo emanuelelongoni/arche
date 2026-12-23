@@ -1,0 +1,65 @@
+id: grp.modular-representations.defect-zero.proof
+kind: proof
+cluster: grp-modular-representations
+status: draft
+title: The average of every map is a unit times its trace
+gist: Schur's lemma computes the average of an endomorphism, and because the factor is a unit the formula survives
+  modulo p.
+body: |-
+  *The idea*
+
+  For an endomorphism $f$ the sum of all $gfg^{-1}$ is a number. If this number is a unit in $O$ for some $f$ on $L$, then the same sum shows two things modulo $\mathfrak m$: submodules cannot exist, and the module splits off from a free one.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $v_1,\ldots,v_n$ be a basis of $V$, and let $L$ be the set of all combinations of the vectors $gv_i$ with coefficients in $O$. Then $gL=L$. Let $w_1,\ldots,w_d$ be generators of $L$ with the smallest possible $d$. If $\sum c_iw_i=0$ and not all $c_i$ are $0$, divide by a $c_j$ for which all $\frac{c_i}{c_j}$ are in $O$. Such a $j$ exists in a valuation ring. Then $w_j$ is a combination of the others, a contradiction. So the $w_i$ are linearly independent over $F$. They span $V$, so they form a basis.
+
+  *Step 2.* There is a unit $c$ of $O$ such that $\sum_{g\in G}gfg^{-1}=c\operatorname{tr}(f)$ for every $O$-linear map $f:L\to L$, and the same holds with the residue $\bar c\ne0$ for every $K$-linear map of $L/\mathfrak mL$ to itself. The sum commutes with $G$. By [[ring.noncomm.schur]] it is a number $\gamma\in F$, and by taking traces $n\gamma=|G|\operatorname{tr}(f)$. So the formula holds with $c=\frac{|G|}n$. For the map $f$ that sends the first basis vector of $L$ to itself and the others to $0$ the sum is $c$. It maps $L$ to $L$, so $c\in O$. Let $n=p^an'$. Then $cn'=m$. As $p$ does not divide $m$, $m$ is a unit in $O$, and so $c$ is a unit. Every $K$-linear map of $L/\mathfrak mL$ comes from an $O$-linear map of $L$, because $L$ has a basis. So the formula holds for these maps too.
+
+  *Step 3.* The module $\bar L=L/\mathfrak mL$ is simple. Let $U\ne0$ be a submodule, and let $u\ne0$ be in $U$. Let $f:\bar L\to\bar L$ be a projection onto the line $Ku$. Then $\operatorname{tr}(f)=1$, and the sum of the $gfg^{-1}$ is $\bar c$. The image of each $gfg^{-1}$ is in $U$. So $\bar c\,\bar L\subseteq U$, and $U=\bar L$.
+
+  *Step 4.* The module $\bar L$ is projective. Let $f$ be a map with the trace $\bar c^{-1}$. Then $\sum_ggfg^{-1}=1$. This is condition (1) of [[grp.modular-representations.relative]] for the subgroup $H=1$. So $\bar L$ is isomorphic to a direct summand of $K[G]\otimes_K\bar L$, which is a free $K[G]$-module. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.modular-representations.defect-zero
+requires:
+- atom: grp.modular-representations.relative
+  capability: apply
+  reason: Recognise a projective module by a trace.
+- atom: ring.noncomm.schur
+  capability: apply
+  reason: Compute a map that commutes with the group.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: A stable lattice
+- id: s2
+  output: There is a unit $c$ of $O$ such that $\sum_{g\in G}gfg^{-1}=c\operatorname{tr}(f)$ for every $O$-linear
+    map $f:L\to L$, and the same holds with the residue $\bar c\ne0$ for every $K$-linear map of $L/\mathfrak mL$
+    to itself.
+  title: The average of a map
+- id: s3
+  output: The module $\bar L=L/\mathfrak mL$ is simple.
+  title: The reduction is simple
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The module $\bar L$ is projective.
+  title: The reduction is projective
+  after:
+  - s2
+hypotheses:
+- hypothesis: the full power of p divides the dimension
+  used_in:
+  - s2
+- hypothesis: F is algebraically closed
+  used_in:
+  - s2

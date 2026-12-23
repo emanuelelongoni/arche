@@ -1,0 +1,33 @@
+id: top.morse.false-collapsible.witness
+kind: witness
+cluster: top-morse
+status: draft
+title: The dunce hat
+gist: Glue the three sides of a triangle to one circle, one of them in the opposite direction, and no free edge
+  remains.
+body: |-
+  Let $K$ have the vertices $1,\ldots,8$ and the triangles
+  $$124,125,128,136,137,138,145,167,234,235,237,267,268,346,358,458,468$$
+  with all their edges and vertices. There are $24$ edges. The edges $12$, $13$ and $23$ lie in three triangles each, and all others in two. So there is no simplex that is contained in exactly one other simplex, and $K$ does not collapse to a smaller complex.
+
+  *The space $|K|$ is contractible.* Cut $K$ along the edges $12$, $23$, $13$. The $17$ triangles then form a disc whose border passes the vertices $1,2,3,1,2,3,1,3,2$ and returns to $1$. So $|K|$ arises from the circle $C$ with the vertices $1,2,3$ by attaching a disc along the loop $c\cdot c\cdot c^{-1}$, where $c$ runs through $1,2,3,1$ once. This loop is homotopic to $c$.
+
+  If two maps $f,g:S^1\to C$ are homotopic by $H_t$ with $H_0=g$, $H_1=f$, the spaces that arise by attaching a disc $D$ along $f$ and along $g$ are homotopy equivalent. Map the first one to the second one by the identity on $C$, and on $D$ by $rx\mapsto2rx$ for $r\le\frac12$ and $rx\mapsto H_{2r-1}(x)$ for $r\ge\frac12$, where $|x|=1$. Define a map back in the same way with the reversed homotopy. The composition maps $D$ to the smaller disc, followed by the homotopy and the reversed homotopy. Cancelling the homotopies gives a deformation to the identity, and similarly for the other composition.
+
+  If the disc is attached along $c$, the space is a disc. So $|K|$ is homotopy equivalent to a disc.
+
+  *What is true*
+
+  A complex that collapses to a vertex is contractible. For complexes of dimension $1$ the claim is true, since these are trees. The dunce hat has a matching with $3$ critical simplices, and by the theorem on critical simplices not with one.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: top.morse.false-collapsible
+requires:
+- atom: top.morse.false-collapsible
+  capability: read
+  reason: Test the claim on a complex with 17 triangles.
+parts:
+- id: what-is-true
+  title: What is true

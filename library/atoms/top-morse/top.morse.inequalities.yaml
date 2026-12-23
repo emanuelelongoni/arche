@@ -1,0 +1,21 @@
+id: top.morse.inequalities
+kind: statement
+cluster: top-morse
+status: draft
+title: Morse's inequalities
+gist: A complex has at least as many critical simplices in each dimension as its homology requires.
+body: |-
+  Let $K$ be a finite simplicial complex with an acyclic matching, let $c_n$ be the number of the critical simplices of dimension $n$, and let $b_n=\dim H_n(K)$ over a field. For each $n\ge0$
+  $$c_n-c_{n-1}+\cdots+(-1)^nc_0\ \ge\ b_n-b_{n-1}+\cdots+(-1)^nb_0.$$
+  So $c_n\ge b_n$ for all $n$, and $\sum(-1)^nc_n=\sum(-1)^nb_n=\chi(K)$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.morse.matching
+  capability: read
+  reason: Know critical simplices.
+- atom: top.simplicial.boundary
+  capability: read
+  reason: Know homology.

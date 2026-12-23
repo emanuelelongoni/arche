@@ -1,0 +1,21 @@
+id: logic.lower-bounds.protocol
+kind: definition
+cluster: logic-lower-bounds
+status: draft
+title: Two people who share the input
+gist: A protocol is a binary tree in which each question is answered by one of two people who know different parts
+  of the input.
+body: |-
+  Alice knows $x\in X$ and Bob knows $y\in Y$, where $X$ and $Y$ are finite sets. They exchange bits.
+
+  A *protocol* on $X\times Y$ is a finite tree in which every inner node has two children, one for the bit $0$ and one for the bit $1$. Every inner node belongs to Alice or to Bob. A node of Alice carries a function $X\to\{0,1\}$, and a node of Bob carries a function $Y\to\{0,1\}$. Every leaf carries an element of a set $Z$, its *label*. An input $(x,y)$ determines a path from the root to a leaf: at a node of Alice one goes to the child given by the value at $x$, and at a node of Bob to the child given by the value at $y$.
+
+  The *cost* of the protocol is the largest number of inner nodes on a path from the root to a leaf. This is the number of bits sent in the worst case.
+
+  The protocol *computes* $f:X\times Y\to Z$ if every input $(x,y)$ reaches a leaf with the label $f(x,y)$. More generally let $R\subseteq X\times Y\times Z$. The protocol *solves* $R$ if for every input $(x,y)$ the label $z$ of its leaf satisfies $(x,y,z)\in R$.
+
+  The computations that Alice and Bob make on their own cost nothing. If a function has a high cost, the reason is only that the input is divided.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []

@@ -1,0 +1,48 @@
+id: logic.lower-bounds.decision.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Read one certificate after the other
+gist: Every certificate for the value 1 meets every certificate for the value 0, so each round of questions uses
+  up a part of the unknown one.
+body: |-
+  *The idea*
+
+  Suppose that one reads the places of a possible proof for the value $1$. If the value is in fact $0$, then at least one of these places belongs to the proof for the value $0$. After a few rounds this proof has been read completely.
+
+  *The argument*
+
+  *Step 1.* We have $s(f)\le C(f)$. Let $S$ be a certificate at $x$. If $i\notin S$, changing $x_i$ does not change the places in $S$, so the value stays the same. So all sensitive places at $x$ lie in $S$.
+
+  *Step 2.* We have $C(f)\le D(f)$. Take a tree for $f$ of the depth $D(f)$. For an input $x$ let $S$ be the set of the numbers at the nodes on its path. Every $y$ that agrees with $x$ on $S$ follows the same path and has the same value. So $S$ is a certificate with at most $D(f)$ elements.
+
+  *Step 3.* We have $\deg f\le D(f)$. For each leaf with the bit $1$ take the product over the nodes on the path to it, with the factor $x_i$ if the path goes on with $x_i=1$, and $1-x_i$ if it goes on with $x_i=0$. The product is $1$ for the inputs that reach the leaf and $0$ for the others. So the sum of these products is $f$ on $\{0,1\}^n$, and it has a degree of at most $D(f)$. Replace powers $x_i^k$ with $k\ge2$ by $x_i$. This does not change the values and does not raise the degree.
+
+  *Step 4.* We have $D(f)\le C(f)^2$. Let $C=C(f)$. Ask in rounds. At the beginning of a round look at the inputs that agree with all answers so far. If $f$ has the same value at all of them, stop with this value. Otherwise choose such an input $z$ with $f(z)=1$ and a certificate of $f$ at $z$ with at most $C$ elements, and ask for all its places. We show that after at most $C$ rounds the procedure stops. Suppose that after $C$ rounds two inputs $y$ and $z'$ agree with all answers and that $f(y)=0$ and $f(z')=1$. Let $T$ be a certificate at $y$ with at most $C$ elements. In each round the chosen certificate $S$ at $z$ contains a place $i\in T$ with $z_i\ne y_i$. Otherwise there is an input that agrees with $z$ on $S$ and with $y$ on $T$, and its value would be both $1$ and $0$. As $z$ agrees with all answers from earlier rounds, and so does $y$, the place $i$ has not been asked for before. So each round asks for at least one new place in $T$. After $C$ rounds all places in $T$ have been asked for. So $z'$ agrees with $y$ on $T$, and $f(z')=0$, a contradiction. The number of questions is at most $C\cdot C$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.lower-bounds.decision
+requires:
+- atom: logic.lower-bounds.query
+  capability: apply
+  reason: Use certificates for both values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $s(f)\le C(f)$.
+  title: Sensitive places lie in every certificate
+- id: s2
+  output: We have $C(f)\le D(f)$.
+  title: A path is a certificate
+- id: s3
+  output: We have $\deg f\le D(f)$.
+  title: A tree gives a polynomial
+- id: s4
+  output: We have $D(f)\le C(f)^2$.
+  title: Short certificates give a tree

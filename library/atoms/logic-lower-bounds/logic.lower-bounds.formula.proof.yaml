@@ -1,0 +1,55 @@
+id: logic.lower-bounds.formula.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: The bound adds up over the parts of a formula
+gist: Each part of a formula has to separate its share of the pairs, and the Cauchy–Schwarz inequality adds the
+  shares.
+body: |-
+  *The idea*
+
+  A literal can separate only one kind of neighbours. Follow how the pairs in $H$ are distributed among the literals of the formula.
+
+  *The argument*
+
+  For sets $A,B\subseteq\{0,1\}^n$ let $h(A,B)$ be the number of the pairs in $A\times B$ that differ in exactly one place.
+
+  *Step 1.* Let a formula $\varphi$ of the size $\ell$ have the value $1$ on $A$ and the value $0$ on $B$, where $A$ and $B$ may be empty. Then $h(A,B)^2\le\ell\,|A|\,|B|$. Let $\varphi$ be a literal with the variable $x_i$. If $a\in A$ and $b\in B$ differ in exactly one place, this is the place $i$. So each $a$ belongs to at most one pair, and so does each $b$. Therefore $h(A,B)\le\min(|A|,|B|)$, and the claim holds with $\ell=1$. Let $\varphi=(\varphi_1\wedge\varphi_2)$, where $\varphi_1$ and $\varphi_2$ have the sizes $\ell_1$ and $\ell_2$. Both have the value $1$ on $A$. Let $B_1$ be the set of the $b\in B$ with $\varphi_1(b)=0$, and let $B_2$ be the rest of $B$, on which $\varphi_2$ is $0$. By induction and by [[ana.ineq.cauchy-schwarz]]
+  $$h(A,B)=h(A,B_1)+h(A,B_2)\le\sqrt{|A|}\bigl(\sqrt{\ell_1|B_1|}+\sqrt{\ell_2|B_2|}\bigr)\le\sqrt{|A|}\sqrt{\ell_1+\ell_2}\sqrt{|B_1|+|B_2|}.$$
+  For $(\varphi_1\vee\varphi_2)$ divide $A$ instead of $B$. This proves the theorem.
+
+  *Step 2.* Every formula for the parity of $n$ bits has a size of at least $n^2$. Let $A$ be the set of all inputs with an odd number of ones and $B$ the set of all others. Both have $2^{n-1}$ elements. Each $a\in A$ has $n$ neighbours, and all of them are in $B$. So $h(A,B)=n2^{n-1}$, and the bound is $n^2$.
+
+  *Step 3.* For $n=2^m$ there is a formula of the size $n^2$ for the parity. For $n=1$ take $x_1$. Let $\varphi$ and $\psi$ be formulas for the parities of the first and of the second half of $2n$ variables, each of the size $n^2$. Their negations are given by formulas of the same size. So
+  $$(\varphi\wedge\neg\psi)\vee(\neg\varphi\wedge\psi)$$
+  gives a formula for the parity of all $2n$ variables with the size $4n^2=(2n)^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.lower-bounds.formula
+requires:
+- atom: logic.lower-bounds.de-morgan
+  capability: apply
+  reason: Argue by induction on the way a formula is built.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Add the bounds for the two parts.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let a formula $\varphi$ of the size $\ell$ have the value $1$ on $A$ and the value $0$ on $B$, where $A$
+    and $B$ may be empty.
+  title: The inequality for all formulas
+- id: s2
+  output: Every formula for the parity of $n$ bits has a size of at least $n^2$.
+  title: The parity
+  after:
+  - s1
+- id: s3
+  output: For $n=2^m$ there is a formula of the size $n^2$ for the parity.
+  title: A short formula for the parity

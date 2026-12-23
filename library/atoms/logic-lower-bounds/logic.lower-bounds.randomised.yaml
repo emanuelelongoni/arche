@@ -1,0 +1,22 @@
+id: logic.lower-bounds.randomised
+kind: definition
+cluster: logic-lower-bounds
+status: draft
+title: Protocols with coins
+gist: The next message may depend on random bits, which are common to both people or known to only one of them.
+body: |-
+  Let $f:X\times Y\to Z$.
+
+  A *protocol with public coins* consists of a finite probability space $\Omega$ and a protocol $\Pi_\omega$ on $X\times Y$ for every $\omega\in\Omega$. Alice and Bob both see $\omega$.
+
+  A *protocol with private coins* consists of two finite probability spaces $\Omega_A$ and $\Omega_B$ and a protocol on $(X\times\Omega_A)\times(Y\times\Omega_B)$. Alice knows $x$ and $\alpha\in\Omega_A$, and Bob knows $y$ and $\beta\in\Omega_B$. Here $\alpha$ and $\beta$ are independent. If one fixes $(\alpha,\beta)$, one gets a protocol on $X\times Y$. So every protocol with private coins gives one with public coins.
+
+  The *cost* is the largest cost of the protocols that occur. The *error* at the input $(x,y)$ is the probability that the label of the leaf reached is not $f(x,y)$. The protocol has an error of at most $\varepsilon$ if this holds at *every* input. The probability refers to the coins and not to the input.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.protocol
+  capability: apply
+  reason: Take a protocol for every outcome of the coins.

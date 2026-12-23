@@ -1,0 +1,44 @@
+id: logic.lower-bounds.disjointness.proof-by-fooling-sets
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Pairs that must not share a leaf
+gist: There are as many inputs with the value 1 that must be kept apart as there are subsets.
+body: |-
+  *The idea*
+
+  Find many inputs with the value $1$ such that exchanging partners gives the value $0$.
+
+  *The argument*
+
+  *Step 1.* For both functions there is a protocol with the cost $n+1$. Alice sends her input with $n$ bits. Then Bob knows both inputs and sends the value.
+
+  *Step 2.* In every protocol for one of the two functions at least $2^n$ leaves have the label $1$. For disjointness let $S$ be the set of the pairs $(x,\bar x)$, where $\bar x$ is the complement of $x$. All of them have the value $1$. If $x\cap\bar x'$ and $x'\cap\bar x$ are both empty, then $x\subseteq x'$ and $x'\subseteq x$, so $x=x'$. For equality let $S$ be the set of the pairs $(x,x)$. For $x\ne x'$ the value at $(x,x')$ is $0$. In both cases $|S|=2^n$, and part (b) of [[logic.lower-bounds.fooling]] with $z=1$ gives the claim.
+
+  *Step 3.* The cost $c$ of such a protocol is at least $n+1$. As $n\ge1$, both functions also take the value $0$, so there is a leaf with the label $0$. By part (a) of [[logic.lower-bounds.fooling]] $2^c\ge2^n+1$. So $c>n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.lower-bounds.disjointness
+requires:
+- atom: logic.lower-bounds.fooling
+  capability: apply
+  reason: Count the leaves with the label $1$ by a fooling set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For both functions there is a protocol with the cost $n+1$.
+  title: A protocol
+- id: s2
+  output: In every protocol for one of the two functions at least $2^n$ leaves have the label $1$.
+  title: Fooling sets
+- id: s3
+  output: The cost $c$ of such a protocol is at least $n+1$.
+  title: The bound
+  after:
+  - s2

@@ -1,0 +1,54 @@
+id: logic.lower-bounds.cube.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Put signs on the edges
+gist: With suitable signs the matrix of the cube has only two eigenvalues, and each belongs to half of the space.
+body: |-
+  *The idea*
+
+  A vector that is $0$ outside $H$ and is multiplied by $\sqrt n$ by a matrix with the entries $0$, $1$ and $-1$ shows that some row has many entries in $H$. For this one needs a matrix for the cube with a large eigenspace.
+
+  *The argument*
+
+  Let $N=2^n$. Rows and columns of the following matrices belong to the elements of $\{0,1\}^n$.
+
+  *Step 1.* There is a real symmetric $N$ by $N$ matrix $A_n$ with $A_n^2=nI$ and with the trace $0$, whose entry at $(u,v)$ is $1$ or $-1$ if $u$ and $v$ are neighbours, and $0$ otherwise. Let $A_0=(0)$ and
+  $$A_{n+1}=\begin{pmatrix}A_n&I\\I&-A_n\end{pmatrix},$$
+  where the first block belongs to the last place $0$ and the second one to the last place $1$. The entries and the trace are as claimed. And
+  $$A_{n+1}^2=\begin{pmatrix}A_n^2+I&A_n-A_n\\A_n-A_n&I+A_n^2\end{pmatrix}=(n+1)I.$$
+
+  *Step 2.* The space $V=\{v\in\mathbb R^N:A_nv=\sqrt n\,v\}$ has the dimension $2^{n-1}$. Let $W=\{v:A_nv=-\sqrt n\,v\}$. Each $v$ is the sum of $\frac12\bigl(v+\frac1{\sqrt n}A_nv\bigr)\in V$ and $\frac12\bigl(v-\frac1{\sqrt n}A_nv\bigr)\in W$, and $V\cap W=0$. In a basis made of bases of $V$ and $W$ the trace of $A_n$ is $\sqrt n(\dim V-\dim W)$. As it is $0$, both dimensions are $\frac N2$.
+
+  *Step 3.* Some element of $H$ has at least $\sqrt n$ neighbours in $H$. The vectors that are $0$ outside $H$ form a space of the dimension $|H|>\frac N2$. By [[lin.dimension.grassmann]] it contains a vector $v\ne0$ of $V$. Choose $u$ such that $|v_u|$ is as large as possible. Then $v_u\ne0$ and $u\in H$. The row $u$ of $A_nv=\sqrt n\,v$ gives
+  $$\sqrt n\,|v_u|=\Bigl|\sum_wA_n(u,w)v_w\Bigr|\le\sum_{w\in H\text{ neighbour of }u}|v_w|\le|v_u|\cdot k,$$
+  where $k$ is the number of the neighbours of $u$ in $H$. So $k\ge\sqrt n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.lower-bounds.cube
+requires:
+- atom: lin.dimension.grassmann
+  capability: apply
+  reason: Find a common vector of two subspaces whose dimensions add up to more than the whole.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a real symmetric $N$ by $N$ matrix $A_n$ with $A_n^2=nI$ and with the trace $0$, whose entry
+    at $(u,v)$ is $1$ or $-1$ if $u$ and $v$ are neighbours, and $0$ otherwise.
+  title: A matrix with signs
+- id: s2
+  output: The space $V=\{v\in\mathbb R^N:A_nv=\sqrt n\,v\}$ has the dimension $2^{n-1}$.
+  title: A large eigenspace
+  after:
+  - s1
+- id: s3
+  output: Some element of $H$ has at least $\sqrt n$ neighbours in $H$.
+  title: An eigenvector on the chosen corners
+  after:
+  - s2

@@ -1,0 +1,25 @@
+id: logic.lower-bounds.fooling
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: Every leaf is a rectangle
+gist: A protocol divides the table of a function into few rectangles, and two methods show that many are needed.
+body: |-
+  Let a protocol with the cost $c$ compute $f:X\times Y\to Z$.
+
+  (a) It has at most $2^c$ leaves. The set of the inputs that reach a given leaf has the form $A\times B$ with $A\subseteq X$ and $B\subseteq Y$.
+
+  (b) (Fooling sets) Let $z\in Z$, and let $S\subseteq X\times Y$ be a set with $f(x,y)=z$ for all $(x,y)\in S$. Suppose that for any two different elements $(x,y)$ and $(x',y')$ of $S$ at least one of the values $f(x,y')$ and $f(x',y)$ is different from $z$. Then at least $|S|$ leaves have the label $z$.
+
+  (c) (Rank) Let $Z=\{0,1\}$, let $K$ be a field, and let $M_f$ be the matrix over $K$ with rows for $x\in X$, columns for $y\in Y$ and the entries $f(x,y)$. Then at least $\operatorname{rank}M_f$ leaves have the label $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.protocol
+  capability: read
+  reason: Know the tree, its leaves and its cost.
+- atom: lin.rank.sum
+  capability: read
+  reason: Know the rank of a matrix.

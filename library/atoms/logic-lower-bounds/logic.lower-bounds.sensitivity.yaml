@@ -1,0 +1,24 @@
+id: logic.lower-bounds.sensitivity
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: A function of high degree is sensitive
+gist: If a function of bits has a high degree, then at some input many single changes alter its value.
+body: |-
+  (Huang) Let $n\ge1$ and $f:\{0,1\}^n\to\{0,1\}$. Then
+  $$\deg f\le s(f)^2.$$
+
+  Before 2019 it was an open question whether the sensitivity can be much smaller than the other measures. By a theorem of Nisan and Szegedy, quoted here without proof, $D(f)$ is at most a fixed power of $\deg f$, up to a constant factor. So by Huang's theorem $D(f)$, $C(f)$, $\deg f$ and $s(f)$ all bound each other in this way.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.query
+  capability: read
+  reason: Know the degree and the sensitivity.
+relations:
+- relation: illuminates
+  target: logic.lower-bounds.decision
+  reason: There the sensitivity is a lower bound for the other measures, and here its square is an upper bound for
+    the degree.

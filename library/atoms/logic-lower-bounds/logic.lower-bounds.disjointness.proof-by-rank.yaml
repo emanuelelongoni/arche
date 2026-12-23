@@ -1,0 +1,47 @@
+id: logic.lower-bounds.disjointness.proof-by-rank
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Tables with full rank
+gist: The tables of both functions are invertible matrices, so one needs as many leaves as there are rows.
+body: |-
+  *The idea*
+
+  Write the table of the function as a matrix over $\mathbb Q$ and look for its rank. For disjointness the table is built from four copies of a smaller one.
+
+  *The argument*
+
+  *Step 1.* For both functions there is a protocol with the cost $n+1$: Alice sends $x$, and Bob answers with the value.
+
+  *Step 2.* The matrix $M_f$ of both functions over $\mathbb Q$ has the rank $2^n$. For equality it is the identity matrix. For disjointness call it $D_n$, with rows and columns for the subsets of $\{1,\ldots,n\}$, and let $D_0=(1)$. Put first the subsets that do not contain $n$ and then those that contain $n$. Two sets that both contain $n$ are not disjoint. In all other cases $n$ plays no role. So for $n\ge1$
+  $$D_n=\begin{pmatrix}D_{n-1}&D_{n-1}\\D_{n-1}&0\end{pmatrix}.$$
+  Suppose that $D_{n-1}$ is invertible. If $D_n\binom uv=0$, then $D_{n-1}u=0$ by the second row, so $u=0$. Then $D_{n-1}v=0$ by the first row, so $v=0$. So $D_n$ is invertible.
+
+  *Step 3.* The cost $c$ of a protocol for one of the two functions is at least $n+1$. By part (c) of [[logic.lower-bounds.fooling]] at least $2^n$ leaves have the label $1$. As the value $0$ occurs, there is one more leaf. So $2^c>2^n$ by part (a). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.lower-bounds.disjointness
+requires:
+- atom: logic.lower-bounds.fooling
+  capability: apply
+  reason: Count the leaves with the label $1$ by the rank of the table.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'For both functions there is a protocol with the cost $n+1$: Alice sends $x$, and Bob answers with the
+    value.'
+  title: A protocol
+- id: s2
+  output: The matrix $M_f$ of both functions over $\mathbb Q$ has the rank $2^n$.
+  title: The rank of the tables
+- id: s3
+  output: The cost $c$ of a protocol for one of the two functions is at least $n+1$.
+  title: The bound
+  after:
+  - s2

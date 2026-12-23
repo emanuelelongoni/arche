@@ -1,0 +1,58 @@
+id: logic.lower-bounds.monotone.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: The same tree read in two ways
+gist: A disjunction corresponds to a message of Alice, and a conjunction to a message of Bob.
+body: |-
+  *The idea*
+
+  If a disjunction is true at $x$ and false at $y$, then one of its parts is true at $x$, and Alice knows which one. This part is false at $y$. So Alice and Bob can go down to a literal.
+
+  *The argument*
+
+  Call $(x,y,i)$ *good* if $x_i\ne y_i$ in the case of (a), and if $x_i=1$ and $y_i=0$ in the case of (b). In the case of (b) all formulas are monotone, and the only literals allowed are the $x_i$.
+
+  *Step 1.* For all $x$ and $y$ with $f(x)=1$ and $f(y)=0$ there is a good $i$, so there are protocols as in the theorem. In (a) this holds as $x\ne y$. In (b) otherwise $x_i\le y_i$ for all $i$, and $f(x)\le f(y)$. For a protocol let Alice send $x$ and Bob send $y$. Then every leaf belongs to one pair or to none, and it gets a good label for the pair.
+
+  *Step 2.* Let $\varphi$ be a formula of the depth $c$. There is a protocol with a cost of at most $c$ that finds a good $i$ for all $x$ and $y$ with $\varphi(x)=1$ and $\varphi(y)=0$. If $\varphi$ is a literal with the variable $x_i$, no message is needed, and $i$ is good. Let $\varphi=(\varphi_1\vee\varphi_2)$. Alice sends a bit that names $j\in\{1,2\}$ with $\varphi_j(x)=1$. As $\varphi_j(y)=0$, they go on with the protocol for $\varphi_j$. Let $\varphi=(\varphi_1\wedge\varphi_2)$. Bob names $j$ with $\varphi_j(y)=0$, and $\varphi_j(x)=1$. In both cases the cost is at most $1$ more than the larger cost for $\varphi_1$ and $\varphi_2$.
+
+  *Step 3.* Let $A,B\subseteq\{0,1\}^n$ be nonempty, and let a protocol of the cost $c$ find a good $i$ for all $x\in A$ and $y\in B$. There is a formula $\varphi$ of a depth of at most $c$ with $\varphi=1$ on $A$ and $\varphi=0$ on $B$. Let the protocol be a leaf with the label $i$. Then $(x,y,i)$ is good for all $x\in A$ and $y\in B$. In (b) take $\varphi=x_i$. In (a) choose $y\in B$. All $x\in A$ have $x_i=1-y_i$, so $x_i$ has the same value for all $x\in A$, and $y_i$ has the other value for all $y\in B$. Take $\varphi=x_i$ or $\varphi=\neg x_i$. Now let the root belong to Alice. Her bit divides $A$ into $A_0$ and $A_1$. If one of them is empty, use the other one, which is $A$, and the protocol below the corresponding child. If not, there are formulas $\varphi_0$ and $\varphi_1$ for $A_0,B$ and for $A_1,B$ by induction, and $(\varphi_0\vee\varphi_1)$ is $1$ on $A$ and $0$ on $B$. If the root belongs to Bob, divide $B$ in the same way and take $(\varphi_0\wedge\varphi_1)$.
+
+  *Step 4.* The theorem holds. The second step for a formula for $f$ gives a protocol whose cost is not greater than the depth. The third step with $A=f^{-1}(1)$ and $B=f^{-1}(0)$ turns a protocol into a formula for $f$ whose depth is not greater than the cost. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.lower-bounds.monotone
+requires:
+- atom: logic.lower-bounds.de-morgan
+  capability: apply
+  reason: Build a formula from its parts.
+- atom: logic.lower-bounds.protocol
+  capability: apply
+  reason: Follow a protocol from its root to a leaf.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all $x$ and $y$ with $f(x)=1$ and $f(y)=0$ there is a good $i$, so there are protocols as in the theorem.
+  title: The protocols exist
+- id: s2
+  output: Let $\varphi$ be a formula of the depth $c$.
+  title: From a formula to a protocol
+- id: s3
+  output: Let $A,B\subseteq\{0,1\}^n$ be nonempty, and let a protocol of the cost $c$ find a good $i$ for all $x\in
+    A$ and $y\in B$.
+  title: From a protocol to a formula
+  after:
+  - s1
+- id: s4
+  output: The theorem holds.
+  title: The theorem
+  after:
+  - s2
+  - s3

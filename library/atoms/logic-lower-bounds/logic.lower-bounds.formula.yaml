@@ -1,0 +1,19 @@
+id: logic.lower-bounds.formula
+kind: statement
+cluster: logic-lower-bounds
+status: draft
+title: Neighbours that must be told apart
+gist: If many pairs of neighbouring inputs have different values, then every formula for the function is long.
+body: |-
+  (Khrapchenko) Let $f:\{0,1\}^n\to\{0,1\}$, and let $A$ and $B$ be nonempty sets of inputs with $f=1$ on $A$ and $f=0$ on $B$. Let $H$ be the set of the pairs $(a,b)\in A\times B$ that differ in exactly one place. Every formula for $f$ has a size of at least
+  $$\frac{|H|^2}{|A|\,|B|}.$$
+
+  In particular every formula for the parity of $n\ge1$ bits has a size of at least $n^2$. If $n$ is a power of $2$, there is a formula of the size $n^2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.de-morgan
+  capability: read
+  reason: Know how the size of a formula is counted.

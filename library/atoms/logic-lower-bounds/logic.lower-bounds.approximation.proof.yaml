@@ -1,0 +1,42 @@
+id: logic.lower-bounds.approximation.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Test random sums
+gist: To see whether some bit in a long list is 1, add up random parts of the list in the field with three elements.
+body: |-
+  *The idea*
+
+  The exact polynomial for the disjunction of $m$ bits has the degree $m$. If a few errors are allowed, a small degree is enough. If some of the bits are $1$, then the sum of a random part of them is often not $0$, and in $F$ the square of every element except $0$ is $1$.
+
+  *The argument*
+
+  *Step 1.* Let $P_1,\ldots,P_m$ be polynomials over $F$ of degree at most $D$, and let $E\subseteq\{0,1\}^n$ be a set on which all $P_j$ take only the values $0$ and $1$. There are subsets $T_1,\ldots,T_t$ of $\{1,\ldots,m\}$ such that the polynomial
+  $$Q=1-\prod_{i=1}^t\Bigl(1-\Bigl(\sum_{j\in T_i}P_j\Bigr)^2\Bigr)$$
+  has a degree of at most $2tD$ and is equal to $\bigvee_jP_j(x)$ for all $x\in E$ up to at most $2^{n-t}$. The degree is clear. Choose the $T_i$ independently and at random, each subset with the same probability. Let $x\in E$. If all $P_j(x)$ are $0$, then $Q(x)=0$, which is right. Let $P_l(x)=1$ for some $l$. Pair each subset $T$ that does not contain $l$ with $T\cup\{l\}$. The two sums $\sum_{j\in T}P_j(x)$ differ by $1$, so at most one of them is $0$. So the sum for $T_i$ is $0$ with a probability of at most $\frac12$. If it is not $0$ for some $i$, its square is $1$, and $Q(x)=1$, which is right. So $Q(x)$ is wrong with a probability of at most $2^{-t}$. The expected number of the $x\in E$ with a wrong value is at most $2^{-t}|E|\le2^{n-t}$. So for some choice of the sets there are at most so many.
+
+  *Step 2.* The theorem holds. For each entry $u$ of the circuit we find a polynomial $P_u$ of degree at most $(2t)^k$, where $k$ is the depth of $u$. For a variable or a constant take $u$ itself. The degree is at most $1=(2t)^0$. For $\neg u$ take $1-P_u$. For a disjunction $\bigvee U$ of the depth $k$ take a polynomial $Q$ as in the first step for the polynomials $P_u$ with $u\in U$, with $D=(2t)^{k-1}$ and with the set $E$ of all $x$ at which all these $P_u$ have the value of $u$. For a conjunction use $\bigwedge U=\neg\bigvee_{u\in U}\neg u$, with the polynomials $1-P_u$. If $U$ is empty, $Q=0$ is right. For each gate there are at most $2^{n-t}$ inputs at which all polynomials for the elements of $U$ are right and the new one is wrong. So up to at most $s\cdot2^{n-t}$ inputs all polynomials have the right values, also the one for the last entry. Its degree is at most $(2t)^d$, because $2t\ge1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.lower-bounds.approximation
+requires:
+- atom: logic.lower-bounds.wide-circuit
+  capability: apply
+  reason: Go through the entries of the circuit in their order.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $P_1,\ldots,P_m$ be polynomials over $F$ of degree at most $D$, and let $E\subseteq\{0,1\}^n$ be a
+    set on which all $P_j$ take only the values $0$ and $1$.
+  title: One disjunction
+- id: s2
+  output: The theorem holds.
+  title: All entries
+  after:
+  - s1

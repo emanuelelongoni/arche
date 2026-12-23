@@ -1,0 +1,47 @@
+id: logic.lower-bounds.shannon.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Count the circuits
+gist: A circuit is described by a few choices for each gate, which gives an upper bound for the number of circuits.
+body: |-
+  *The idea*
+
+  A table with $2^n$ entries contains $2^n$ bits of information. A gate contains only about $2n$ bits.
+
+  *The argument*
+
+  *Step 1.* For $s\ge1$ at most $\bigl(16(n+s)^2\bigr)^s$ functions are computed by circuits with at most $s$ gates. For each gate there are $16$ functions $\beta$ and at most $n+s$ choices for each of $u$ and $v$. So this number bounds the number of the circuits with exactly $s$ gates. A function that is computed with fewer gates is also computed with exactly $s$ gates: put gates in front that are not used.
+
+  *Step 2.* Part (a) holds. Let $n\ge5$ and let $s$ be the greatest integer with $s\le\frac{2^n}{4n}=\frac{2^{n-2}}n$. As $2^5>4\cdot5$ and $2^n$ grows faster than $4n$, $s\ge1$. We have $n+s\le2^{n-2}$. For this it is enough that $n\le2^{n-2}\bigl(1-\frac1n\bigr)$. This holds for $n=5$, since $5\le6.4$, and if $n$ grows by $1$, the right side at least doubles. So the bound of the first step is at most
+  $$\bigl(2^4\cdot2^{2(n-2)}\bigr)^s=2^{2ns}\le2^{2^{n-1}}.$$
+
+  *Step 3.* Part (b) holds. For $n=1$ one gate is enough, and $2^2-3=1$. Let $n\ge2$ and $f:\{0,1\}^n\to\{0,1\}$. For $b\in\{0,1\}$ let $f_b(x_1,\ldots,x_{n-1})=f(x_1,\ldots,x_{n-1},b)$. By induction there are circuits for $f_0$ and $f_1$ with at most $2^n-3$ gates each. Write one after the other and add the three gates
+  $$h_1=x_n\wedge f_1,\qquad h_0=\neg x_n\wedge f_0,\qquad h_1\vee h_0.$$
+  The last one computes $f$. The number of gates is at most $2(2^n-3)+3=2^{n+1}-3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.lower-bounds.shannon
+requires:
+- atom: logic.lower-bounds.circuit
+  capability: apply
+  reason: Count the choices for one gate.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $s\ge1$ at most $\bigl(16(n+s)^2\bigr)^s$ functions are computed by circuits with at most $s$ gates.
+  title: The number of circuits
+- id: s2
+  output: Part (a) holds.
+  title: Few functions have small circuits
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: A circuit for every function

@@ -1,0 +1,24 @@
+id: logic.lower-bounds.wide-circuit
+kind: definition
+cluster: logic-lower-bounds
+status: draft
+title: Wide circuits with few layers
+gist: Here a gate may combine any number of bits, and one counts how many layers of such gates lie behind one another.
+body: |-
+  Let $n\ge1$. A *wide circuit* for the variables $x_1,\ldots,x_n$ is a finite nonempty list whose entries are of the following kinds:
+
+  - a variable $x_i$ or a constant $0$ or $1$,
+  - the negation $\neg u$ of an earlier entry $u$,
+  - a *gate*: the conjunction $\bigwedge U$ or the disjunction $\bigvee U$ of a finite set $U$ of earlier entries.
+
+  For an input in $\{0,1\}^n$ each entry has a value, where $\bigwedge\varnothing=1$ and $\bigvee\varnothing=0$. The circuit *computes* the function given by the last entry.
+
+  The *size* is the number of the gates. The *depth* of a variable or a constant is $0$, the depth of $\neg u$ is that of $u$, and the depth of a gate is $1$ more than the largest depth of an element of $U$, or $1$ if $U=\varnothing$. The depth of the circuit is the largest depth of its entries. Negations are not counted.
+
+  Let $f_n:\{0,1\}^n\to\{0,1\}$ be given for every $n\ge1$. One says that these functions belong to $AC^0$ if there are a number $d$ and a polynomial $q$ such that every $f_n$ is computed by a wide circuit with a depth of at most $d$ and a size of at most $q(n)$.
+
+  Every function has a wide circuit of depth $2$: take the disjunction over all inputs with the value $1$. This needs up to $2^n+1$ gates. So the question is what can be done with few layers *and* few gates.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []

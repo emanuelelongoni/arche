@@ -1,0 +1,54 @@
+id: logic.lower-bounds.sensitivity.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Compare with the parity
+gist: A function with the full degree agrees with the parity more often or less often than in half of the cases.
+body: |-
+  *The idea*
+
+  (Gotsman and Linial) Mark the inputs at which $f$ is equal to the parity. Two marked neighbours have different parities, so $f$ has different values at them.
+
+  *The argument*
+
+  Let $d=\deg f$. For $d=0$ there is nothing to prove. Let $d\ge1$, and let $\sum_Sc_S\prod_{i\in S}x_i$ be the polynomial of $f$. Choose $R$ with $|R|=d$ and $c_R\ne0$. For $T\subseteq R$ let $g(T)$ be the value of $f$ at the input with ones exactly at the places in $T$.
+
+  *Step 1.* We have $\sum_{T\subseteq R}(-1)^{|T|}g(T)\ne0$. The value $g(T)$ is the sum of the $c_S$ with $S\subseteq T$. In $\sum_{T\subseteq R}(-1)^{|T|}g(T)$ the number $c_S$ with $S\subseteq R$ has the factor $\sum_{S\subseteq T\subseteq R}(-1)^{|T|}$. This is $0$ for $S\ne R$, since adding and removing a fixed element of $R$ outside $S$ pairs the sets $T$. For $S=R$ it is $(-1)^d$. So the sum is $(-1)^dc_R$.
+
+  *Step 2.* Let $H$ be the set of the $T\subseteq R$ for which $g(T)$ is equal to the parity of $|T|$, and let $H'$ be the set of the other subsets of $R$. One of the two has more than $2^{d-1}$ elements. The number $(-1)^{|T|}(1-2g(T))$ is $1$ for $T\in H$ and $-1$ for $T\in H'$. So
+  $$|H|-|H'|=\sum_{T\subseteq R}(-1)^{|T|}-2\sum_{T\subseteq R}(-1)^{|T|}g(T).$$
+  The first sum is $0$ as $d\ge1$, and the second is not $0$ by the first step. So $|H|\ne|H'|$, and together they have $2^d$ elements.
+
+  *Step 3.* We have $s(f)\ge\sqrt d$. By [[logic.lower-bounds.cube]] for the cube of the subsets of $R$ the larger one of $H$ and $H'$ contains a set $T$ that has at least $\sqrt d$ neighbours in it. The parities of $|T|$ and of the size of a neighbour are different. Both sets are in $H$, or both are in $H'$. So $g$ has different values at them. So at the input that belongs to $T$ at least $\sqrt d$ places are sensitive for $f$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.lower-bounds.sensitivity
+requires:
+- atom: logic.lower-bounds.cube
+  capability: apply
+  reason: Find an input with many neighbours in a set that is larger than half of the cube.
+- atom: logic.lower-bounds.query
+  capability: apply
+  reason: Use the coefficients of the polynomial of a function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_{T\subseteq R}(-1)^{|T|}g(T)\ne0$.
+  title: A part of the cube with the full degree
+- id: s2
+  output: Let $H$ be the set of the $T\subseteq R$ for which $g(T)$ is equal to the parity of $|T|$, and let $H'$
+    be the set of the other subsets of $R$.
+  title: An unbalanced set
+  after:
+  - s1
+- id: s3
+  output: We have $s(f)\ge\sqrt d$.
+  title: Many sensitive places
+  after:
+  - s2

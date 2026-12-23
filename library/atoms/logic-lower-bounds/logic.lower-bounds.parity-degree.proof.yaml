@@ -1,0 +1,59 @@
+id: logic.lower-bounds.parity-degree.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: One polynomial would lower all degrees
+gist: Where the full product of the variables has a low degree, every long product can be replaced by a short one.
+body: |-
+  *The idea*
+
+  Write the bits as signs. Then the parity becomes the product of all variables. If this product has a low degree on $G$, then so does every product. So there are few functions on $G$, and $G$ is small.
+
+  *The argument*
+
+  For $x\in\{0,1\}^n$ let $y_i=1-2x_i\in F$. So $y_i=1$ for $x_i=0$ and $y_i=-1$ for $x_i=1$. For $S\subseteq\{1,\ldots,n\}$ let $y_S=\prod_{i\in S}y_i$.
+
+  *Step 1.* Every function $h:G\to F$ is a combination, with coefficients in $F$, of the functions $y_S$ with $|S|\le\frac n2+D$. First, every function on $\{0,1\}^n$ is a combination of the $y_S$ for all $S$: the function that is $1$ at the point with the signs $\varepsilon_1,\ldots,\varepsilon_n$ and $0$ elsewhere is $\prod_i\frac{1+\varepsilon_iy_i}2$, and one can divide by $2=-1$ in $F$. Let $|S|>\frac n2$, and let $S'$ be the complement of $S$. As $y_i^2=1$, we have $y_S=y_{\{1,\ldots,n\}}\cdot y_{S'}$. The parity of $x$ is $1$ if and only if $y_{\{1,\ldots,n\}}=-1$. So on $G$
+  $$y_S=(1-2P(x))\cdot y_{S'}.$$
+  Here $x_i=\frac{1-y_i}2$, so the right side is a polynomial in the $y_i$ of degree at most $D+n-|S|<\frac n2+D$. With $y_i^2=1$ it becomes a combination of functions $y_T$ with $|T|\le\frac n2+D$.
+
+  *Step 2.* The first inequality holds. Let $N$ be the number of the sets $S$ with $|S|\le\frac n2+D$. There are $3^N$ combinations of the corresponding $y_S$. By the first step there are at least as many of them as functions $G\to F$. So $3^{|G|}\le3^N$, and $N=\sum_{i\le\frac n2+D}\binom ni$.
+
+  *Step 3.* We have $\binom n{\lfloor n/2\rfloor}\le\frac{2^n}{\sqrt n}$ for $n\ge1$, and no $\binom ni$ is greater than $\binom n{\lfloor n/2\rfloor}$. The second claim follows from $\binom n{i+1}=\binom ni\frac{n-i}{i+1}$. For the first let $a_m=4^{-m}\binom{2m}m$. Then $a_{m+1}=a_m\frac{2m+1}{2m+2}$, and
+  $$\frac{(2m+3)a_{m+1}^2}{(2m+1)a_m^2}=\frac{(2m+1)(2m+3)}{(2m+2)^2}<1.$$
+  As $1\cdot a_0^2=1$, we get $(2m+1)a_m^2\le1$ for all $m\ge0$. This proves the claim for $n=2m$. For $n=2m+1$ we have $\binom{2m+1}m=\frac12\binom{2m+2}{m+1}\le\frac12\cdot\frac{2^{2m+2}}{\sqrt{2m+3}}\le\frac{2^n}{\sqrt n}$.
+
+  *Step 4.* The second inequality holds. By symmetry the sum of the $\binom ni$ with $i<\frac n2$ is equal to the sum of those with $i>\frac n2$, and all together have the sum $2^n$. So the sum over $i\le\frac n2$ is at most $2^{n-1}+\frac12\binom n{\lfloor n/2\rfloor}$. There are $D$ integers $i$ with $\frac n2<i\le\frac n2+D$. By the third step they contribute at most $D\cdot\frac{2^n}{\sqrt n}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.lower-bounds.parity-degree
+requires:
+- atom: comb.count.binomial-theorem
+  capability: apply
+  reason: Add all binomial coefficients to $2^n$ and use their symmetry.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every function $h:G\to F$ is a combination, with coefficients in $F$, of the functions $y_S$ with $|S|\le\frac
+    n2+D$.
+  title: Products of signs
+- id: s2
+  output: The first inequality holds.
+  title: Too few polynomials
+  after:
+  - s1
+- id: s3
+  output: We have $\binom n{\lfloor n/2\rfloor}\le\frac{2^n}{\sqrt n}$ for $n\ge1$, and no $\binom ni$ is greater
+    than $\binom n{\lfloor n/2\rfloor}$.
+  title: The middle binomial coefficient
+- id: s4
+  output: The second inequality holds.
+  title: The second bound
+  after:
+  - s3

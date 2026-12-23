@@ -1,0 +1,24 @@
+id: logic.lower-bounds.disjointness.comparison
+kind: comparison
+cluster: logic-lower-bounds
+status: draft
+title: Choose inputs or compute a rank
+gist: A fooling set has to be guessed, while a rank can be computed, and both can be far from the truth for other
+  functions.
+body: |-
+  The proof [[logic.lower-bounds.disjointness.proof-by-fooling-sets]] exhibits $2^n$ inputs that need different leaves. One sees directly why sending less is not enough. One has to find these inputs.
+
+  The proof [[logic.lower-bounds.disjointness.proof-by-rank]] uses all inputs at once. The rank of a table can be computed without an idea, and here the block form gives it by induction. The matrix has to be taken over a field that suits it. For equality both proofs use the diagonal of the table.
+
+  Both methods bound the number of leaves with one label. It is a famous open problem whether the logarithm of the rank over $\mathbb R$ also bounds the cost from above, up to a power.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- logic.lower-bounds.disjointness.proof-by-fooling-sets
+- logic.lower-bounds.disjointness.proof-by-rank
+requires:
+- atom: logic.lower-bounds.disjointness
+  capability: read
+  reason: Know the two functions.

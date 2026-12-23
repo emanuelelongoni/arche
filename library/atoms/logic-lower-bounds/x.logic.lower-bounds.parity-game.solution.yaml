@@ -1,0 +1,45 @@
+id: x.logic.lower-bounds.parity-game.solution
+kind: solution
+cluster: logic-lower-bounds
+status: draft
+title: Compare the parities of the halves
+gist: Two bits are enough to halve the block in which a difference must lie, and a formula with a smaller depth
+  would be too short.
+body: |-
+  *The answer*
+
+  Both numbers are $2m=2\log_2n$.
+
+  *The argument*
+
+  *Step 1.* There is a protocol with the cost $2m$. Alice and Bob keep a block of consecutive places in which the number of ones of $x$ and the number of ones of $y$ have different parities. At the beginning the block consists of all $n$ places. If the block has more than one place, Alice sends the parity of $x$ on its first half, and Bob sends the parity of $y$ on its first half. If the two bits are different, they go on with the first half. Otherwise the parities on the second half are different, and they go on with it. After $m$ rounds with two bits each the block has one place $i$, and $x_i\ne y_i$.
+
+  *Step 2.* Every protocol for this task has a cost of at least $2m$, and the least depth of a formula for the parity is $2m$. By part (a) of [[logic.lower-bounds.monotone]] for the parity the least cost and the least depth are the same number $c$. By the first step $c\le2m$. A formula of the depth $c$ has at most $2^c$ literals. By [[logic.lower-bounds.formula]] a formula for the parity has at least $n^2=2^{2m}$. So $c\ge2m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.logic.lower-bounds.parity-game
+requires:
+- atom: logic.lower-bounds.monotone
+  capability: apply
+  reason: Turn the protocol into a formula and back.
+- atom: logic.lower-bounds.formula
+  capability: apply
+  reason: Use that a formula for the parity contains at least $n^2$ literals.
+- atom: logic.lower-bounds.de-morgan
+  capability: apply
+  reason: Bound the size of a formula by its depth.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a protocol with the cost $2m$.
+  title: A protocol
+- id: s2
+  output: Every protocol for this task has a cost of at least $2m$, and the least depth of a formula for the parity
+    is $2m$.
+  title: No protocol is better

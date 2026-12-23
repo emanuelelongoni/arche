@@ -1,0 +1,54 @@
+id: logic.lower-bounds.parity-polynomials.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Close to a polynomial and far from it
+gist: The circuit is close to a polynomial of low degree, the parity is far from all of them, and the two bounds
+  are compared.
+body: |-
+  *The idea*
+
+  Choose the accuracy of the polynomial as high as possible, as long as its degree stays small compared with $\sqrt n$.
+
+  *The argument*
+
+  Let the circuit have the size $s$ and a depth of at most $d$, and let it compute the parity.
+
+  *Step 1.* For every integer $t\ge1$ with $(2t)^d\le\frac{\sqrt n}8$ we have $s\ge2^{t-2}$. Let $D=(2t)^d$. By [[logic.lower-bounds.approximation]] there is a polynomial $P$ of degree at most $D$ that is equal to the parity at $2^n-s\cdot2^{n-t}$ inputs or more. By [[logic.lower-bounds.parity-degree]]
+  $$1-s\cdot2^{-t}\le\frac12+\frac{D+\frac12}{\sqrt n}\le\frac12+\frac18+\frac1{2\sqrt n}\le\frac34,$$
+  because $\sqrt n\ge4$. So $s\cdot2^{-t}\ge\frac14$.
+
+  *Step 2.* The bound of the theorem holds. Let $r=\frac12\bigl(\frac{\sqrt n}8\bigr)^{1/d}$, and let $t$ be the greatest integer with $t\le r$. If $t\ge1$, then $(2t)^d\le\frac{\sqrt n}8$. By the first step $s\ge2^{t-2}>2^{r-3}$. If $t=0$, then $2^{r-3}<\frac14$. A circuit without gates computes a constant, a variable or the negation of a variable, and none of these is the parity of $n\ge2$ bits. So $s\ge1$.
+
+  *Step 3.* For fixed $d$ and every $k$ the bound is greater than $n^k$ for all large $n$. Its logarithm to the base $2$ is $c\,n^{\frac1{2d}}-3$ with a number $c>0$ that depends only on $d$. This grows faster than $k\log_2n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.lower-bounds.parity-polynomials
+requires:
+- atom: logic.lower-bounds.approximation
+  capability: apply
+  reason: Replace the circuit by a polynomial of low degree.
+- atom: logic.lower-bounds.parity-degree
+  capability: apply
+  reason: Bound the number of inputs at which this polynomial is the parity.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every integer $t\ge1$ with $(2t)^d\le\frac{\sqrt n}8$ we have $s\ge2^{t-2}$.
+  title: A bound with a free number
+- id: s2
+  output: The bound of the theorem holds.
+  title: The choice of the number
+  after:
+  - s1
+- id: s3
+  output: For fixed $d$ and every $k$ the bound is greater than $n^k$ for all large $n$.
+  title: Faster than every power
+  after:
+  - s2

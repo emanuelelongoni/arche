@@ -1,0 +1,23 @@
+id: x.logic.lower-bounds.parity-game
+kind: problem
+cluster: logic-lower-bounds
+status: draft
+title: Find a difference between an odd and an even word
+gist: The exact depth of the best formula for the parity follows from a short conversation and a bound for the size.
+body: Let $n=2^m$ with $m\ge0$. Alice has a word $x\in\{0,1\}^n$ with an odd number of ones, and Bob has a word
+  $y\in\{0,1\}^n$ with an even number of ones. They want to agree on a place $i$ with $x_i\ne y_i$. What is the
+  least cost of a protocol for this? What is the least depth of a formula for the parity of $n$ bits?
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.monotone
+  capability: read
+  reason: Know the translation between formulas and protocols.
+exercises:
+- atom: logic.lower-bounds.monotone
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

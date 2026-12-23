@@ -1,0 +1,44 @@
+id: logic.lower-bounds.eg-two-pairs
+kind: example
+cluster: logic-lower-bounds
+status: draft
+title: Two pairs of bits
+gist: For a small function with four variables all measures can be computed, and two inequalities become equalities.
+body: |-
+  *The function*
+
+  Let $f(x)=(x_1\wedge x_2)\vee(x_3\wedge x_4)$. As a polynomial
+  $$f=x_1x_2+x_3x_4-x_1x_2x_3x_4.$$
+
+  *The four measures*
+
+  The degree is $4$. So $D(f)\ge4$ by part (b) of [[logic.lower-bounds.decision]]. One can read all four bits, so $D(f)=4$.
+
+  If $f(x)=1$, one of the two pairs consists of ones, and its two places form a certificate. If $f(x)=0$, each pair contains a zero, and the places of two such zeros form a certificate. So $C(f)\le2$.
+
+  At $x=(1,1,0,0)$ the first two places are sensitive, so $s(f)\ge2$. With $s(f)\le C(f)$ we get $s(f)=C(f)=2$.
+
+  *What it shows*
+
+  Here $D(f)=C(f)^2$ and $\deg f=s(f)^2$. So neither of these two bounds can be improved in general. Every value has a proof with two bits, but to find the value one has to read all four in the worst case.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.lower-bounds.query
+  capability: apply
+  reason: Compute the four measures of a given function.
+- atom: logic.lower-bounds.decision
+  capability: apply
+  reason: Bound the depth from below by the degree.
+- atom: logic.lower-bounds.sensitivity
+  capability: read
+  reason: Compare the degree with the square of the sensitivity.
+parts:
+- id: the-function
+  title: The function
+- id: the-four-measures
+  title: The four measures
+- id: what-it-shows
+  title: What it shows

@@ -1,0 +1,49 @@
+id: logic.lower-bounds.fooling.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Exchange the partners
+gist: If two inputs reach the same leaf, then so do the two inputs with exchanged partners.
+body: |-
+  *The idea*
+
+  At each node only one of the two people decides. So the conditions for reaching a leaf separate into conditions on $x$ and conditions on $y$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By induction on $c$ a binary tree in which every path has at most $c$ inner nodes has at most $2^c$ leaves. An input $(x,y)$ reaches a leaf if and only if at each node of Alice on the path to this leaf the function has the right value at $x$, and at each node of Bob on this path the function has the right value at $y$. The first is a condition on $x$ alone and defines a set $A$. The second defines a set $B$.
+
+  *Step 2.* Part (b) holds. Every element of $S$ reaches a leaf with the label $z$. Suppose that two different elements $(x,y)$ and $(x',y')$ reach the same leaf. By the first step $(x,y')$ and $(x',y)$ reach this leaf too. So $f(x,y')=f(x',y)=z$, against the hypothesis. So different elements of $S$ reach different leaves.
+
+  *Step 3.* Part (c) holds. Let $A_1\times B_1,\ldots,A_m\times B_m$ be the sets of inputs that belong to the $m$ leaves with the label $1$. Each input reaches exactly one leaf. So $M_f=E_1+\cdots+E_m$, where $E_i$ has the entry $1$ on $A_i\times B_i$ and $0$ elsewhere. The matrix $E_i$ is a column vector times a row vector, so its rank is at most $1$. By [[lin.rank.sum]] $\operatorname{rank}M_f\le m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.lower-bounds.fooling
+requires:
+- atom: logic.lower-bounds.protocol
+  capability: apply
+  reason: Follow an input through the tree.
+- atom: lin.rank.sum
+  capability: apply
+  reason: Bound the rank of a sum by the sum of the ranks.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Rectangles
+- id: s2
+  output: Part (b) holds.
+  title: Fooling sets
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Rank
+  after:
+  - s1

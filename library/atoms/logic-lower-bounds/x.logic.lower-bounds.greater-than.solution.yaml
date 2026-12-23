@@ -1,0 +1,48 @@
+id: x.logic.lower-bounds.greater-than.solution
+kind: solution
+cluster: logic-lower-bounds
+status: draft
+title: Search for the first difference
+gist: Equal pairs form a fooling set, and a binary search with random tests finds the digit that decides.
+body: |-
+  *The answer*
+
+  (a) The set of the pairs $(x,x)$ shows that $n+1$ bits are needed. (b) Halve the block of digits $m$ times, and test each time whether the first halves are equal.
+
+  *The argument*
+
+  *Step 1.* The least cost of a protocol without coins is $n+1$. Alice can send $x$ with $n$ bits, and Bob sends the answer. Let $S$ be the set of the $2^n$ pairs $(x,x)$. All of them have the value $1$. For $x\ne x'$ one of the inequalities $x\ge x'$ and $x'\ge x$ is false. By part (b) of [[logic.lower-bounds.fooling]] at least $2^n$ leaves have the label $1$. The value at $(0,1)$ is $0$, so there are more than $2^n$ leaves. By part (a) the cost is greater than $n$.
+
+  *Step 2.* For $n=2^m$ there is a protocol as in (b). Write $x$ and $y$ with $n$ binary digits, the digit of the highest value first. Alice and Bob keep a block of consecutive digits, at the beginning all $n$. In each of $m$ rounds they test with the protocol in part (a) of [[logic.lower-bounds.equality]], with new coins and $k+1$ bits, whether the first halves of their blocks are equal. If the answer is that they are equal, they go on with the second half, and otherwise with the first half. After $m$ rounds the block has one digit. Alice sends her digit $a$. Bob, whose digit is $b$, sends $1$ if $a\ge b$, and $0$ otherwise. The cost is $m(k+1)+2$.
+
+  Suppose that all tests give the right answer. If $x\ne y$, the first digit at which $x$ and $y$ differ stays in the block. So at the end $a$ and $b$ are these digits, and $x\ge y$ if and only if $a\ge b$. If $x=y$, then $a=b$, and the answer $1$ is right. In each round the test is wrong with a probability of at most $2^{-k}$, whatever happened before. So some test is wrong with a probability of at most $m2^{-k}$. $\blacksquare$
+
+  *Remarks*
+
+  For $n=1024$ and $k=10$ the cost is $112$ bits, with an error of less than $\frac1{100}$. Without coins one needs $1025$ bits.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.logic.lower-bounds.greater-than
+requires:
+- atom: logic.lower-bounds.fooling
+  capability: apply
+  reason: Use the pairs of equal numbers as a fooling set.
+- atom: logic.lower-bounds.equality
+  capability: apply
+  reason: Test whether two blocks of digits are equal.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The least cost of a protocol without coins is $n+1$.
+  title: Without coins
+- id: s2
+  output: For $n=2^m$ there is a protocol as in (b).
+  title: With public coins

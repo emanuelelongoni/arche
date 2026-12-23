@@ -1,0 +1,21 @@
+id: logic.lower-bounds.query
+kind: definition
+cluster: logic-lower-bounds
+status: draft
+title: Four measures for a function of bits
+gist: One can ask how many bits must be read, how many bits prove a value, how many bits can change it, and which
+  degree it has.
+body: |-
+  Let $n\ge1$ and $f:\{0,1\}^n\to\{0,1\}$.
+
+  A *decision tree* is a finite tree in which every inner node carries a number $i\in\{1,\ldots,n\}$ and has two children, for $x_i=0$ and for $x_i=1$. Every leaf carries a bit. An input $x$ follows a path from the root to a leaf. The tree computes $f$ if the leaf of every $x$ carries $f(x)$. The *depth* is the largest number of inner nodes on a path. Let $D(f)$ be the least depth of a decision tree for $f$.
+
+  A *certificate* of $f$ at $x$ is a set $S\subseteq\{1,\ldots,n\}$ such that $f(y)=f(x)$ for all $y$ with $y_i=x_i$ for all $i\in S$. Let $C(f)$ be the least number such that $f$ has at every $x$ a certificate with at most $C(f)$ elements.
+
+  A place $i$ is *sensitive* for $f$ at $x$ if the value of $f$ changes when $x_i$ is changed. The *sensitivity* $s(f)$ is the largest number of sensitive places at an input $x$.
+
+  The *degree* $\deg f$ is the degree of the polynomial $\sum_Sc_S\prod_{i\in S}x_i$ with real coefficients that is equal to $f$ on $\{0,1\}^n$, where $S$ runs through the subsets of $\{1,\ldots,n\}$. The degree of the polynomial $0$ is taken to be $0$. There is such a polynomial: add the products $\prod_{a_i=1}x_i\prod_{a_i=0}(1-x_i)$ over all $a$ with $f(a)=1$. There is only one: otherwise a difference $\sum_Sc_S\prod_{i\in S}x_i$ with some $c_S\ne0$ would be $0$ on $\{0,1\}^n$. Take $S$ with $c_S\ne0$ and with as few elements as possible. At the input with ones exactly at the places in $S$ the difference has the value $c_S$, a contradiction.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []

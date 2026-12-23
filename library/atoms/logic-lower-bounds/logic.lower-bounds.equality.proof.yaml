@@ -1,0 +1,44 @@
+id: logic.lower-bounds.equality.proof
+kind: proof
+cluster: logic-lower-bounds
+status: draft
+title: Compare a random fingerprint
+gist: Two different words have different parities on half of all sets of places, and two different polynomials differ
+  at almost all points.
+body: |-
+  *The idea*
+
+  Instead of the word one sends a short number that is computed from it with random choices. Different words rarely give the same number.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The public coins choose $k$ subsets $T_1,\ldots,T_k$ of $\{1,\ldots,n\}$, independently and each with the probability $2^{-n}$. Alice sends the $k$ bits $\sum_{i\in T_j}x_i\bmod2$. Bob compares them with the bits $\sum_{i\in T_j}y_i\bmod2$ and sends $1$ if all agree, and $0$ otherwise. If $x=y$, the answer is right. Let $x_l\ne y_l$ for some $l$. Pair each subset $T$ that does not contain $l$ with $T\cup\{l\}$. The number $\sum_{i\in T}(x_i-y_i)$ is even for exactly one set of each pair. So the bits agree for one random set with the probability $\frac12$, and for all $k$ sets with the probability $2^{-k}$.
+
+  *Step 2.* Part (b) holds. By [[nt.primes.bertrand]] there is a prime $p$ with $3n<p\le6n$. Let $F$ be the field with $p$ elements, and let $k=\lceil\log_2(6n)\rceil$. As $2^k\ge p$, an element of $F$ can be written with $k$ bits. Alice chooses $r\in F$ at random, each element with the probability $\frac1p$. She sends $r$ and $\sum_{i=1}^nx_ir^{i-1}$. Bob computes $\sum_{i=1}^ny_ir^{i-1}$ and sends $1$ if this is the same element, and $0$ otherwise. The cost is $2k+1$, and only Alice uses coins. If $x=y$, the answer is right. If $x\ne y$, then $\sum_i(x_i-y_i)t^{i-1}$ is a polynomial over $F$ that is not $0$, since $1\ne0$ and $-1\ne0$ in $F$. Its degree is at most $n-1$. By [[ring.poly.root-bound]] it has at most $n-1$ zeros. So the error is at most $\frac{n-1}p<\frac13$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: logic.lower-bounds.equality
+requires:
+- atom: logic.lower-bounds.randomised
+  capability: apply
+  reason: Check who knows which random choice.
+- atom: nt.primes.bertrand
+  capability: apply
+  reason: Find a prime number of the right size.
+- atom: ring.poly.root-bound
+  capability: apply
+  reason: Bound the number of points at which two polynomials agree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Parities on random sets
+- id: s2
+  output: Part (b) holds.
+  title: Values of polynomials

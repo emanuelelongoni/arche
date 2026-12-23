@@ -1,0 +1,54 @@
+id: geo.lattice.reduced-basis.proof
+kind: proof
+cluster: geo-lattice
+status: draft
+title: Take the shortest vectors
+gist: The two shortest independent vectors generate the lattice, because a missing point would lead to a shorter
+  vector.
+body: |-
+  *The idea*
+
+  If $w$ is too inclined towards $v$, one can subtract a multiple of $v$ and make it shorter.
+
+  *The argument*
+
+  By [[geo.lattice.discrete]] every disc contains only finitely many points of $L$. Let $v\ne0$ be a shortest vector in $L$ and $w$ a shortest one that is not a multiple of $v$.
+
+  *Step 1.* $v,w$ is a basis of $L$. Let $x\in L$. After subtracting an integer combination of $v$ and $w$ we have $x=sv+tw$ with $|s|,|t|\le\frac12$. If $t=0$, then $|x|\le\frac12|v|$, so $x=0$. If $t\ne0$, then $x$ is not a multiple of $v$, and as $v$ and $w$ are not parallel, $|x|<|s||v|+|t||w|$ if $s\ne0$, and $|x|\le\frac12|w|$ if $s=0$. In both cases $|x|<|w|$, against the choice of $w$. So $x=0$.
+
+  *Step 2.* We have $|v|\le|w|$ and $|\langle v,w\rangle|\le\frac12|v|^2$. The first is clear. From $|w\pm v|^2\ge|w|^2$ we get $\pm2\langle v,w\rangle+|v|^2\ge0$.
+
+  *Step 3.* For every basis as in (a) $v$ is a shortest vector. For integers $k,l$, not both $0$,
+  $$|kv+lw|^2\ge k^2|v|^2-|kl||v|^2+l^2|w|^2\ge(k^2-|kl|+l^2)|v|^2\ge|v|^2,$$
+  because $k^2-|kl|+l^2$ is a positive integer.
+
+  *Step 4.* The bound and the case of equality hold. We have $D^2=\det(v,w)^2=|v|^2|w|^2-\langle v,w\rangle^2\ge|v|^4-\frac14|v|^4=\frac34|v|^4$. Equality holds exactly if $|w|=|v|$ and $|\langle v,w\rangle|=\frac12|v|^2$. Then the angle between $v$ and $w$ or between $v$ and $-w$ is $60^\circ$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.lattice.reduced-basis
+requires:
+- atom: geo.lattice.discrete
+  capability: apply
+  reason: Know that shortest vectors exist.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $v,w$ is a basis of $L$.
+  title: A basis
+- id: s2
+  output: We have $|v|\le|w|$ and $|\langle v,w\rangle|\le\frac12|v|^2$.
+  title: The angle
+  after:
+  - s1
+- id: s3
+  output: For every basis as in (a) $v$ is a shortest vector.
+  title: The shortest vector
+- id: s4
+  output: The bound and the case of equality hold.
+  title: The bound

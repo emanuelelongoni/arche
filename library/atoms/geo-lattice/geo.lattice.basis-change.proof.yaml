@@ -1,0 +1,33 @@
+id: geo.lattice.basis-change.proof
+kind: proof
+cluster: geo-lattice
+status: draft
+title: Express each basis by the other
+gist: The two matrices of coefficients are inverse to each other, and so are their determinants.
+body: |-
+  *The idea*
+
+  Each vector of one basis is an integer combination of the other basis, in both directions.
+
+  *The argument*
+
+  *Step 1.* If both are bases of $L$, then $W=VU$ with $\det U=\pm1$. As $w_j\in L$, there is an integer matrix $U$ with $W=VU$. In the same way $V=WU'$ with an integer matrix $U'$. So $V=VUU'$, and $UU'=1$, because $V$ is invertible. The integers $\det U$ and $\det U'$ have the product $1$.
+
+  *Step 2.* If $W=VU$ with an integer matrix $U$ and $\det U=\pm1$, then the $w_j$ are a basis of $L$. All $w_j$ are in $L$. The inverse of $U$ is $\pm$ its adjugate, so it is an integer matrix, and $V=WU^{-1}$ shows that all $v_j$ are integer combinations of the $w_j$. Finally $|\det W|=|\det V|$. The linear map $V$ sends the unit cube to the box, so the volume of the box is $|\det V|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.lattice.basis-change
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If both are bases of $L$, then $W=VU$ with $\det U=\pm1$.
+  title: Two bases of one lattice
+- id: s2
+  output: If $W=VU$ with an integer matrix $U$ and $\det U=\pm1$, then the $w_j$ are a basis of $L$.
+  title: The converse

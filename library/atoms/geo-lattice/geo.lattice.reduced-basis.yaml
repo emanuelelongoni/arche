@@ -1,0 +1,23 @@
+id: geo.lattice.reduced-basis
+kind: statement
+cluster: geo-lattice
+status: draft
+title: Reduced bases in the plane
+gist: A plane lattice has a basis of a shortest vector and a second one that makes an angle between sixty and a
+  hundred and twenty degrees with it.
+body: |-
+  Let $L$ be a lattice in the plane with the covolume $D$.
+
+  (a) $L$ has a basis $v,w$ with $|v|\le|w|$ and $|\langle v,w\rangle|\le\frac12|v|^2$.
+
+  (b) For every such basis $v$ is a shortest vector of $L$ different from $0$, and
+  $$|v|^2\le\frac{2D}{\sqrt3}.$$
+  Equality holds exactly if $|v|=|w|$ and $|\langle v,w\rangle|=\frac12|v|^2$, so if $L$ is the lattice of the vertices of a tiling by equilateral triangles.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.basis-change
+  capability: read
+  reason: Know bases of lattices.

@@ -1,0 +1,43 @@
+id: x.geo.lattice.primes.solution
+kind: solution
+cluster: geo-lattice
+status: draft
+title: A lattice of multiples of p
+gist: A congruence defines a lattice on which the expression is divisible by p, and a shortest vector has the value
+  p.
+body: |-
+  *The answer*
+
+  A shortest vector of a suitable lattice of covolume $\frac{\sqrt3}2p$ gives the representation.
+
+  *The argument*
+
+  *Step 1.* There is an integer $k$ such that $x^2+xy+y^2$ is divisible by $p$ whenever $x\equiv ky\pmod p$. By [[grp.abelian.finite-subgroup-of-field-cyclic]] the group of units modulo $p$ is cyclic. Its order $p-1$ is divisible by $3$. So there is $k$ with $k^3\equiv1$ and $k\not\equiv1$. Then $(k-1)(k^2+k+1)\equiv0$, and so $k^2+k+1\equiv0\pmod p$. For $x\equiv ky$ the expression is congruent to $(k^2+k+1)y^2\equiv0$.
+
+  *Step 2.* There are integers $x,y$ with $x^2+xy+y^2=p$. Let $\rho=\frac12+\frac{\sqrt3}2i$. Then $|x+y\rho|^2=x^2+xy+y^2$. The points $x+y\rho$ with $x\equiv ky\pmod p$ form the lattice with the basis $p$ and $k+\rho$. Its covolume is $D=\frac{\sqrt3}2p$. By [[geo.lattice.reduced-basis]] it contains a vector $x+y\rho\ne0$ with $x^2+xy+y^2\le\frac{2D}{\sqrt3}=p$. This number is positive and divisible by $p$. So it is $p$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.geo.lattice.primes
+requires:
+- atom: geo.lattice.reduced-basis
+  capability: apply
+  reason: Find a short vector.
+- atom: grp.abelian.finite-subgroup-of-field-cyclic
+  capability: apply
+  reason: Find an element of order three modulo p.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is an integer $k$ such that $x^2+xy+y^2$ is divisible by $p$ whenever $x\equiv ky\pmod p$.
+  title: The lattice
+- id: s2
+  output: There are integers $x,y$ with $x^2+xy+y^2=p$.
+  title: A short vector
+  after:
+  - s1

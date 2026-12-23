@@ -1,0 +1,21 @@
+id: geo.lattice.visible
+kind: statement
+cluster: geo-lattice
+status: draft
+title: Points that can be seen from the origin
+gist: About sixty-one of a hundred integer points in a large disc are not hidden behind others.
+body: |-
+  A point $(x,y)\ne0$ of $\mathbb Z^2$ is *visible* if there is no other integer point on the open segment from $0$ to it, that is, if $\gcd(x,y)=1$. Let $V(r)$ be the number of visible points with $x^2+y^2\le r^2$, and $Z=\sum_{n\ge1}\frac1{n^2}$. For $r\ge1$
+  $$\Big|V(r)-\frac{\pi r^2}Z\Big|\le8r\,(2+\ln r).$$
+  So the share of visible points among all integer points in the disc tends to $\frac1Z=\frac6{\pi^2}$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: geo.lattice.gauss-circle
+  capability: read
+  reason: Know the number of integer points in a disc.
+- atom: nt.functions.mobius
+  capability: read
+  reason: Know the function of Möbius.

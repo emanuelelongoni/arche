@@ -1,0 +1,39 @@
+id: geo.lattice.linear-forms.proof
+kind: proof
+cluster: geo-lattice
+status: draft
+title: A box and a lattice
+gist: The values of the forms are the points of a lattice, and the bounds describe a box.
+body: |-
+  *The idea*
+
+  Consider the vector of all values $Ax$ instead of $x$.
+
+  *The argument*
+
+  *Step 1.* There is $x\in\mathbb Z^n$ with $x\ne0$ and $|(Ax)_i|\le c_i$ for all $i$. The set $L=\{Ax:x\in\mathbb Z^n\}$ is a lattice with the covolume $|\det A|$. The box $C$ of all $y$ with $|y_i|\le c_i$ is compact, convex and symmetric. Its volume is $2^nc_1\cdots c_n\ge2^n|\det A|$. By [[geo.lattice.minkowski-compact]] it contains some $Ax\ne0$, and then $x\ne0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.lattice.linear-forms
+requires:
+- atom: geo.lattice.minkowski-compact
+  capability: apply
+  reason: Find a lattice point in the box.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $x\in\mathbb Z^n$ with $x\ne0$ and $|(Ax)_i|\le c_i$ for all $i$.
+  title: The box contains a lattice point
+hypotheses:
+- hypothesis: $\det A\ne0$.
+  used_in:
+  - s1
+- hypothesis: $c_1\cdots c_n\ge|\det A|$.
+  used_in:
+  - s1

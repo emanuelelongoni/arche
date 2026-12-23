@@ -1,0 +1,37 @@
+id: geo.lattice.half-plane.proof-by-the-highest-point
+kind: proof
+cluster: geo-lattice
+status: draft
+title: Go as high as possible
+gist: Among all images of a point one has the largest imaginary part, and after a translation it lies in the region.
+body: |-
+  *The idea*
+
+  Translations $z\mapsto z+k$ do not change the height. The map $z\mapsto-\frac1z$ raises every point inside the unit circle.
+
+  *The argument*
+
+  The formula for the imaginary part follows from $\frac{az+b}{cz+d}=\frac{(az+b)(c\bar z+d)}{|cz+d|^2}$: the imaginary part of the numerator is $(ad-bc)\operatorname{Im}z$.
+
+  *Step 1.* Among all $\gamma z$ with $\gamma\in SL_2(\mathbb Z)$ there is one with the largest imaginary part. By the formula one has to make $|cz+d|$ small. We have $|cz+d|\ge|c|\operatorname{Im}z$, and for given $c$ there are only finitely many integers $d$ with $|cz+d|\le1$. So only finitely many pairs $(c,d)$ satisfy $|cz+d|\le1$, and $(0,1)$ is one of them. So there is a smallest value of $|cz+d|$.
+
+  *Step 2.* There is $\gamma$ with $\gamma z\in\mathcal F$. Let $z'$ be an image with the largest imaginary part. A translation by an integer, which belongs to a matrix $\begin{pmatrix}1&k\\0&1\end{pmatrix}$, gives $|\operatorname{Re}z'|\le\frac12$ and does not change the imaginary part. The matrix $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ sends $z'$ to $-\frac1{z'}$ with the imaginary part $\frac{\operatorname{Im}z'}{|z'|^2}$. This is not larger than $\operatorname{Im}z'$. So $|z'|\ge1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.lattice.half-plane
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Among all $\gamma z$ with $\gamma\in SL_2(\mathbb Z)$ there is one with the largest imaginary part.
+  title: A highest image
+- id: s2
+  output: There is $\gamma$ with $\gamma z\in\mathcal F$.
+  title: It can be moved into the region
+  after:
+  - s1

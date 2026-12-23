@@ -1,0 +1,21 @@
+id: geo.lattice.half-plane.comparison
+kind: comparison
+cluster: geo-lattice
+status: draft
+title: Height or shortness
+gist: To raise the point as high as possible and to find a shortest vector are the same problem.
+body: |-
+  In the proof by the highest point [[geo.lattice.half-plane.proof-by-the-highest-point]] one makes $|cz+d|$ as small as possible. The numbers $cz+d$ are the vectors of the lattice $\mathbb Zz+\mathbb Z$. So one looks for a shortest vector without saying so.
+
+  The proof by reduced bases [[geo.lattice.half-plane.proof-by-reduced-bases]] gives the region a meaning: its points are the shapes of plane lattices. The corner $\frac12+\frac{\sqrt3}2i$ is the lattice of equilateral triangles, and $i$ is the lattice of squares.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- geo.lattice.half-plane.proof-by-the-highest-point
+- geo.lattice.half-plane.proof-by-reduced-bases
+requires:
+- atom: geo.lattice.half-plane
+  capability: read
+  reason: Know the region in the upper half-plane.

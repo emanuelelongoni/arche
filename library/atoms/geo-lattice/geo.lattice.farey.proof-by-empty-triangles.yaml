@@ -1,0 +1,52 @@
+id: geo.lattice.farey.proof-by-empty-triangles
+kind: proof
+cluster: geo-lattice
+status: draft
+title: Fractions as points
+gist: Two neighbours and the origin form a triangle without further integer points, and such a triangle has area
+  one half.
+body: |-
+  *The idea*
+
+  Draw the fraction $\frac ab$ as the point $(b,a)$. Its value is the slope of the line from the origin. A fraction between two others is a point in the angle between two rays.
+
+  *The argument*
+
+  Let $u=(b,a)$ and $v=(d,c)$, and let $T$ be the triangle with the vertices $0,u,v$.
+
+  *Step 1.* The only integer points in $T$ are its vertices. Let $(y,x)\ne0$ be an integer point in $T$. Its first coordinate satisfies $0<y\le\max(b,d)\le N$, and its slope satisfies $\frac ab\le\frac xy\le\frac cd$. As the fractions are neighbours, $\frac xy$ is $\frac ab$ or $\frac cd$. So the point lies on the side from $0$ to $u$ or on that from $0$ to $v$. As $a$ and $b$ are coprime, the only integer points on the first side are $0$ and $u$, and in the same way for $v$.
+
+  *Step 2.* We have $bc-ad=1$. By [[geo.plane.pick]] with no interior point and three boundary points the area of $T$ is $0+\frac32-1=\frac12$. It is also $\frac12(bc-ad)$.
+
+  *Step 3.* We have $b+d>N$. The fraction $\frac{a+c}{b+d}$ is the slope of $u+v$, so it lies strictly between the neighbours. So its denominator in lowest terms is larger than $N$, and $b+d$ is at least as large. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.lattice.farey
+requires:
+- atom: geo.plane.pick
+  capability: apply
+  reason: Compute the area of an empty triangle.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The only integer points in $T$ are its vertices.
+  title: The triangle is empty
+- id: s2
+  output: We have $bc-ad=1$.
+  title: Its area
+  after:
+  - s1
+- id: s3
+  output: We have $b+d>N$.
+  title: The sum of the denominators
+hypotheses:
+- hypothesis: $\frac ab$ and $\frac cd$ are neighbours in $F_N$.
+  used_in:
+  - s1
+  - s3

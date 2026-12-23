@@ -1,0 +1,42 @@
+id: geo.lattice.half-plane-unique.proof
+kind: proof
+cluster: geo-lattice
+status: draft
+title: Only translations keep the height
+gist: Inside the region every other denominator is larger than one, so such a matrix lowers the point.
+body: |-
+  *The idea*
+
+  One of the two points is at least as high as the other. So one of the two matrices $\gamma$ and $\gamma^{-1}$ does not lower the point.
+
+  *The argument*
+
+  *Step 1.* The lower left entry $c$ of $\gamma$ is $0$. We may assume $\operatorname{Im}\gamma z\ge\operatorname{Im}z$. Otherwise consider $\gamma^{-1}$ and the point $\gamma z$, since $\gamma^{-1}$ has the lower left entry $-c$. So $|cz+d|\le1$. If $c\ne0$, then
+  $$|cz+d|^2=c^2|z|^2+2cd\operatorname{Re}z+d^2>c^2-|cd|+d^2\ge1,$$
+  a contradiction. Here $c^2-|cd|+d^2$ is a positive integer, because $c\ne0$.
+
+  *Step 2.* The claim holds. From $c=0$ we get $ad=1$, so $a=d=\pm1$, and $\gamma z=z\pm b$. Both points have a real part between $-\frac12$ and $\frac12$. So $|b|<1$ and $b=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.lattice.half-plane-unique
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The lower left entry $c$ of $\gamma$ is $0$.
+  title: The lower left entry is zero
+- id: s2
+  output: The claim holds.
+  title: Translations
+  after:
+  - s1
+hypotheses:
+- hypothesis: Both points lie in the interior of $\mathcal F$.
+  used_in:
+  - s1
+  - s2

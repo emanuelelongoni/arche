@@ -1,0 +1,24 @@
+id: geo.lattice.false-symmetric.witness
+kind: witness
+cluster: geo-lattice
+status: draft
+title: Between two rows
+gist: A thin strip between two rows of integer points can be as long as one likes.
+body: |-
+  The rectangle of all $(x,y)$ with $0\le x\le100$ and $\frac14\le y\le\frac34$ is convex and has the area $50$. It contains no point with integer coordinates, because $y$ is not an integer.
+
+  *What is true*
+
+  For sets with $-C=C$ the claim holds [[geo.lattice.minkowski-compact]]. For every measurable set of area larger than $1$ it is true that some translate of it contains two integer points [[geo.lattice.blichfeldt]].
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: geo.lattice.false-symmetric
+requires:
+- atom: geo.lattice.false-symmetric
+  capability: read
+  reason: Test the claim on a strip.
+parts:
+- id: what-is-true
+  title: What is true

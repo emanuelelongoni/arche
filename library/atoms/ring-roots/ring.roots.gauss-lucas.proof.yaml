@@ -1,0 +1,30 @@
+id: ring.roots.gauss-lucas.proof
+kind: proof
+cluster: ring-roots
+status: draft
+title: The equilibrium of forces
+gist: At a zero of the derivative the pulls away from all roots cancel, so the point is a weighted mean of the roots.
+body: |-
+  *The idea*
+
+  The quotient $\frac{f'}f$ is the sum of the terms $\frac1{z-\alpha_i}$. Each of them points, after conjugation, from $\alpha_i$ to $z$.
+
+  *The argument*
+
+  *Step 1.* The number $z$ is a mean of the roots. If $z=\alpha_i$ for some $i$, let $t_i=1$ and the others $0$. Otherwise the product rule gives
+  $$0=\frac{f'(z)}{f(z)}=\sum_i\frac1{z-\alpha_i}=\sum_i\frac{\overline z-\overline{\alpha_i}}{|z-\alpha_i|^2}.$$
+  Let $s_i=\frac1{|z-\alpha_i|^2}>0$ and conjugate: $\sum s_iz=\sum s_i\alpha_i$. Let $t_i=\frac{s_i}{\sum_js_j}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.roots.gauss-lucas
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $z$ is a mean of the roots.
+  title: A weighted mean

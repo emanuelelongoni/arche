@@ -1,0 +1,45 @@
+id: ring.roots.resultant.proof
+kind: proof
+cluster: ring-roots
+status: draft
+title: Divide by the first polynomial
+gist: In a basis adapted to division with remainder by f, the big determinant becomes a small one.
+body: |-
+  *The idea*
+
+  Modulo $f$ the products $uf$ disappear. What remains is the multiplication by $g$ on the remainders.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The two spaces have the same dimension $m+n$. So the determinant is $0$ exactly if $\Phi$ is not injective. If $f=hf_1$ and $g=hg_1$ with $\deg h\ge1$, then $g_1f-f_1g=0$, and $(g_1,-f_1)\ne0$ lies in $P_n\times P_m$. Conversely let $f$ and $g$ have no common factor of positive degree, and let $uf=-vg$ with $(u,v)\in P_n\times P_m$. Then $f$ divides $vg$, so it divides $v$. As $\deg v<m$, we have $v=0$, and so $u=0$.
+
+  *Step 2.* Part (b) holds. In $P_{m+n}$ the polynomials $X^{n-1}f,\ldots,Xf,f,X^{m-1},\ldots,X,1$ form a basis. Its matrix with respect to the usual basis is triangular with $n$ diagonal entries $a_m$ and $m$ entries $1$, so its determinant is $a_m^n$. In the new basis $\Phi$ sends the pair $(X^k,0)$ to the basis element $X^kf$. It sends $(0,v)$ to $vg=qf+r$, where $r$ is the remainder, which is $\mu_g(v)$. So the matrix of $\Phi$ with respect to the new basis is made of four blocks: the unit matrix, a zero block below it, and on the diagonal the matrix of $\mu_g$. Its determinant is $\det\mu_g$.
+
+  *Step 3.* Part (c) holds. In $K[X]/(f)$ take the basis of the polynomials $h_k=\prod_{i\le k}(X-\alpha_i)$ for $0\le k<m$. We have $Xh_k=\alpha_{k+1}h_k+h_{k+1}$, where $h_m=0$ modulo $f$. So the matrix of the multiplication by $X$ is triangular with the diagonal $\alpha_1,\ldots,\alpha_m$. The matrix of $\mu_g$ is $g$ of this matrix, so it is triangular with the diagonal $g(\alpha_1),\ldots,g(\alpha_m)$. Use (b), and insert $g(\alpha_i)=b_n\prod_j(\alpha_i-\beta_j)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.roots.resultant
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Common factors
+- id: s2
+  output: Part (b) holds.
+  title: Division with remainder
+- id: s3
+  output: Part (c) holds.
+  title: The roots
+  after:
+  - s2
+hypotheses:
+- hypothesis: The leading coefficients are not zero.
+  used_in:
+  - s1
+  - s2

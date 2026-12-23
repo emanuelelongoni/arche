@@ -1,0 +1,45 @@
+id: ring.roots.sum-squares.proof
+kind: proof
+cluster: ring-roots
+status: draft
+title: Take one root from each conjugate pair
+gist: Over the complex numbers the polynomial is a product of some polynomial with its conjugate.
+body: |-
+  *The idea*
+
+  For a complex number $|u+iv|^2=u^2+v^2$. So one looks for a complex polynomial $g$ with $f(x)=|g(x)|^2$.
+
+  *The argument*
+
+  For a complex polynomial $g$ let $\overline g$ be the polynomial with the conjugate coefficients.
+
+  *Step 1.* There is a complex polynomial $g$ with $f=g\overline g$. Let $f\ne0$. By [[ana.complex.fundamental-algebra]] $f$ is a product of its leading coefficient $a$ and linear factors. If $\alpha$ is a root that is not real, $\overline\alpha$ is a root of the same multiplicity, because $f$ has real coefficients. A real root $\alpha$ has an even multiplicity, because otherwise $f$ would change its sign at $\alpha$. So the roots can be divided into pairs $\alpha,\overline\alpha$. For large $x$ one sees $a>0$. Let $g$ be the product of $\sqrt a$ and the factors $X-\alpha$ with one $\alpha$ from each pair.
+
+  *Step 2.* The polynomial $f$ is a sum of two squares. Write $g=u+iv$ with real polynomials $u$ and $v$. Then $g\overline g=(u+iv)(u-iv)=u^2+v^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.roots.sum-squares
+requires:
+- atom: ana.complex.fundamental-algebra
+  capability: apply
+  reason: Factor over the complex numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a complex polynomial $g$ with $f=g\overline g$.
+  title: The roots come in pairs
+- id: s2
+  output: The polynomial $f$ is a sum of two squares.
+  title: Two squares
+  after:
+  - s1
+hypotheses:
+- hypothesis: The polynomial has no negative values.
+  used_in:
+  - s1

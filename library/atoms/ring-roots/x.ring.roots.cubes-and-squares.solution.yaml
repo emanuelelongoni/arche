@@ -1,0 +1,44 @@
+id: x.ring.roots.cubes-and-squares.solution
+kind: solution
+cluster: ring-roots
+status: draft
+title: Three polynomials with few roots
+gist: A cube and a square have few different roots, so their difference must have many.
+body: |-
+  *The answer*
+
+  Use the theorem of Mason and Stothers for $g^2+(f^3-g^2)=f^3$.
+
+  *The argument*
+
+  Let $h=f^3-g^2$, $\deg f=r\ge1$ and $\deg g=s$.
+
+  *Step 1.* If $3r\ne2s$, the claim holds. Then $\deg h=\max(3r,2s)\ge3r\ge\frac r2+1$. This also covers constant $g$, and for $g=0$ one has $h=f^3$.
+
+  *Step 2.* If $3r=2s$, the claim holds. No two of $f^3,g^2,h$ have a common root, because it would be one of $f$ and $g$. They are not $0$ and not all constant. The number of different roots of their product is at most $r+s+\deg h$. By [[ring.roots.mason-stothers]] $3r\le r+s+\deg h-1$. With $s=\frac32r$ this gives $\deg h\ge\frac r2+1$.
+
+  *Step 3.* The example gives equality. We have $(X^2+2)^3=X^6+6X^4+12X^2+8$ and $(X^3+3X)^2=X^6+6X^4+9X^2$. The difference is $3X^2+8$, of degree $2=\frac22+1$. At the roots of $X^2+2$ we have $X^3+3X=X\ne0$. So there is no common root. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.ring.roots.cubes-and-squares
+requires:
+- atom: ring.roots.mason-stothers
+  capability: apply
+  reason: Use the theorem for the cube, the square and their difference.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $3r\ne2s$, the claim holds.
+  title: Different degrees
+- id: s2
+  output: If $3r=2s$, the claim holds.
+  title: Equal degrees
+- id: s3
+  output: The example gives equality.
+  title: The example

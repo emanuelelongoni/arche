@@ -1,0 +1,38 @@
+id: ring.roots.fermat.proof
+kind: proof
+cluster: ring-roots
+status: draft
+title: Powers have few different roots
+gist: The n-th power of a polynomial has a large degree but no new roots.
+body: |-
+  *The idea*
+
+  In $a=f^n$ every root has at least the multiplicity $n$. This contradicts the need for many different roots.
+
+  *The argument*
+
+  *Step 1.* The polynomials are constant. Otherwise use [[ring.roots.mason-stothers]] for $a=f^n$, $b=g^n$ and $c=h^n$. The number $N$ of the different roots of $fgh$ is at most $\deg f+\deg g+\deg h$. So
+  $$n\deg f\le\deg f+\deg g+\deg h-1,$$
+  and the same with $g$ and $h$ on the left. Add the three inequalities: $n(\deg f+\deg g+\deg h)\le3(\deg f+\deg g+\deg h)-3$. This is impossible for $n\ge3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.roots.fermat
+requires:
+- atom: ring.roots.mason-stothers
+  capability: apply
+  reason: Compare the degrees with the number of roots.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomials are constant.
+  title: Add three inequalities
+hypotheses:
+- hypothesis: The exponent is at least $3$.
+  used_in:
+  - s1

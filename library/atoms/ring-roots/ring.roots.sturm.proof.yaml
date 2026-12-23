@@ -1,0 +1,55 @@
+id: ring.roots.sturm.proof
+kind: proof
+cluster: ring-roots
+status: draft
+title: Watch the signs while x moves
+gist: Only a root of f itself changes the number of sign changes, and each such root lowers it by one.
+body: |-
+  *The idea*
+
+  Let $x$ run from $a$ to $b$. The signs can change only at zeros of the $f_i$. One checks what happens there.
+
+  *The argument*
+
+  *Step 1.* Two neighbours $f_{i-1}$ and $f_i$ have no common zero, and the division ends with a constant $f_r\ne0$. A common zero of $f_{i-1}$ and $f_i$ would be one of all members of the list, so of $f$ and $f'$. Since $f$ has no multiple root, the greatest common divisor of $f$ and $f'$ is a constant, and this is the last member up to a factor.
+
+  *Step 2.* If $f_i(c)=0$ for some $i\ge1$ and $f(c)\ne0$, then $V$ has the same value at $c$ and at all points near $c$. By the first step $i<r$, and $f_{i-1}(c)=-f_{i+1}(c)\ne0$. So near $c$ the members $f_{i-1}$ and $f_{i+1}$ have opposite signs. Whatever the sign of $f_i$ is, or if it is zero, there is exactly one change from $f_{i-1}$ to $f_{i+1}$. This holds for all such $i$ at the same time, since no two neighbours vanish at $c$. The other members keep their signs near $c$.
+
+  *Step 3.* If $f(c)=0$, then for $x<c<y$ near $c$ we have $V(x)=V(y)+1$. As $f'(c)\ne0$, the sign of $f'$ is constant near $c$. If $f'(c)>0$, then $f$ is negative before $c$ and positive after it. If $f'(c)<0$, it is the other way round. So before $c$ there is a change from $f_0$ to $f_1$, and after $c$ there is none. For the changes from $f_1$ on argue as in the second step.
+
+  *Step 4.* The theorem holds. Between $a$ and $b$ there are only finitely many zeros of the $f_i$. Between two neighbouring ones $V$ is constant. By the second and third step $V$ falls by exactly one at each zero of $f$ and does not change at the others, also if one of them is $a$ or $b$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.roots.sturm
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two neighbours $f_{i-1}$ and $f_i$ have no common zero, and the division ends with a constant $f_r\ne0$.
+  title: The list has no common zeros
+- id: s2
+  output: If $f_i(c)=0$ for some $i\ge1$ and $f(c)\ne0$, then $V$ has the same value at $c$ and at all points near
+    $c$.
+  title: Zeros inside the list
+  after:
+  - s1
+- id: s3
+  output: If $f(c)=0$, then for $x<c<y$ near $c$ we have $V(x)=V(y)+1$.
+  title: Zeros of f
+  after:
+  - s1
+- id: s4
+  output: The theorem holds.
+  title: Count
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: The polynomial has no multiple roots.
+  used_in:
+  - s1

@@ -1,0 +1,20 @@
+id: ring.roots.curves
+kind: statement
+cluster: ring-roots
+status: draft
+title: Common points of two plane curves
+gist: Two curves of degrees m and n without a common part meet in at most mn points.
+body: Let $K$ be a field, and let $f,g\in K[x,y]$ be polynomials of degrees $m,n\ge1$ without a common factor of
+  positive degree. Then $f$ and $g$ have at most $mn$ common zeros in $K^2$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.roots.resultant
+  capability: read
+  reason: Know the resultant.
+relations:
+- relation: generalises
+  target: geo.projective.line-and-curve
+  reason: There one of the two curves is a line.

@@ -1,0 +1,42 @@
+id: x.ring.roots.sum-of-roots.solution
+kind: solution
+cluster: ring-roots
+status: draft
+title: Eliminate the first number
+gist: The number α is a common root of two polynomials, so their resultant vanishes.
+body: |-
+  *The answer*
+
+  Take the resultant of $f(Y)$ and $g(X-Y)$ with respect to $Y$, up to the sign.
+
+  *The argument*
+
+  *Step 1.* Let $f=\prod_{i=1}^m(Y-\alpha_i)$ and $g=\prod_{j=1}^n(Y-\beta_j)$ over a larger field; then the resultant with respect to $Y$ is $\prod_{i,j}(X-\alpha_i-\beta_j)$. By [[ring.roots.resultant]] (c), used over the field $K(X)$ and an extension of it, the resultant is $\prod_ig(X-\alpha_i)$. This is the product above. It has the leading coefficient $1$ and the root $\alpha+\beta$. By its definition as a determinant it has coefficients in $K$.
+
+  *Step 2.* For $\sqrt2+\sqrt3$ one gets $X^4-10X^2+1$. Let $f=Y^2-2$ and $g=Y^2-3$. The product is
+  $$\bigl((X-\sqrt2)^2-3\bigr)\bigl((X+\sqrt2)^2-3\bigr)=(X^2-1)^2-8X^2=X^4-10X^2+1.$$
+  This proves the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.ring.roots.sum-of-roots
+requires:
+- atom: ring.roots.resultant
+  capability: apply
+  reason: Compute the resultant from the roots.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f=\prod_{i=1}^m(Y-\alpha_i)$ and $g=\prod_{j=1}^n(Y-\beta_j)$ over a larger field; then the resultant
+    with respect to $Y$ is $\prod_{i,j}(X-\alpha_i-\beta_j)$.
+  title: The general polynomial
+- id: s2
+  output: For $\sqrt2+\sqrt3$ one gets $X^4-10X^2+1$.
+  title: The example
+  after:
+  - s1

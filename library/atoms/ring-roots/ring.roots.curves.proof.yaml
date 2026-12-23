@@ -1,0 +1,66 @@
+id: ring.roots.curves.proof
+kind: proof
+cluster: ring-roots
+status: draft
+title: Project the points to a line
+gist: Choose a direction in which no two common points lie behind each other, and eliminate one variable.
+body: |-
+  *The idea*
+
+  Regard $f$ and $g$ as polynomials in $y$ whose coefficients depend on $x$. The resultant is a polynomial in $x$ that vanishes at the first coordinate of each common zero.
+
+  *The argument*
+
+  We may enlarge $K$ to an infinite field in which $f$ and $g$ still have no common factor, for example to the field of fractions $K(t)$: a common factor in $K(t)[x,y]$ would by [[ring.content.gauss-ufd]] give one in $K[t][x,y]$, and it cannot contain $t$, since it divides $f$.
+
+  *Step 1.* There are only finitely many common zeros. By [[ring.content.gauss-ufd]] $f$ and $g$ have no common factor of positive degree in $y$ over the field $K(x)$. So there are $u,v\in K(x)[y]$ with $uf+vg=1$. Multiply by a common denominator: some polynomial in $x$ alone, not $0$, vanishes at all common zeros. So only finitely many values of $x$ occur. The same holds for $y$.
+
+  *Step 2.* After a linear change of coordinates the common zeros have different first coordinates, and $y^m$ in $f$ and $y^n$ in $g$ have constant coefficients different from $0$. Replace $x$ by $x+cy$ with $c\in K$. The coefficient of $y^m$ in $f(x+cy,y)$ is $f_m(c,1)$, where $f_m\ne0$ is the part of degree $m$ of $f$. This is a polynomial in $c$ that is not $0$. The same holds for $g$. A common zero $(p,q)$ becomes $(p-cq,q)$. Two different ones have the same first coordinate for at most one $c$. So only finitely many $c$ are bad, and $K$ is infinite.
+
+  *Step 3.* Let $R(x)$ be the resultant of $f$ and $g$ as polynomials in $y$ over $K(x)$; then $R$ is a polynomial of degree at most $mn$. The coefficient of $y^i$ in $f$ has degree at most $m-i$. In the matrix of the resultant the column for $y^kf$ with $0\le k<n$ has in the row of $y^j$ an entry of degree at most $m+k-j$. The column for $y^kg$ with $0\le k<m$ has there an entry of degree at most $n+k-j$. So each product in the determinant has a degree of at most
+  $$\sum_{k<n}(m+k)+\sum_{k<m}(n+k)-\sum_{j<m+n}j=2mn+\tfrac{n(n-1)}2+\tfrac{m(m-1)}2-\tfrac{(m+n)(m+n-1)}2=mn.$$
+
+  *Step 4.* There are at most $mn$ common zeros. As $f$ and $g$ have no common factor over $K(x)$, by [[ring.roots.resultant]] $R\ne0$. For a common zero $(p,q)$ the polynomials $f(p,y)$ and $g(p,y)$ still have the degrees $m$ and $n$, and they have the common factor $y-q$. So their resultant $R(p)$ is $0$. The numbers $p$ are different for different common zeros. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: ring.roots.curves
+requires:
+- atom: ring.roots.resultant
+  capability: apply
+  reason: Eliminate one variable by a determinant.
+- atom: ring.content.gauss-ufd
+  capability: apply
+  reason: Pass from polynomials to fractions and back.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are only finitely many common zeros.
+  title: Finitely many common zeros
+- id: s2
+  output: After a linear change of coordinates the common zeros have different first coordinates, and $y^m$ in $f$
+    and $y^n$ in $g$ have constant coefficients different from $0$.
+  title: A good direction
+  after:
+  - s1
+- id: s3
+  output: Let $R(x)$ be the resultant of $f$ and $g$ as polynomials in $y$ over $K(x)$; then $R$ is a polynomial
+    of degree at most $mn$.
+  title: The degree of the resultant
+- id: s4
+  output: There are at most $mn$ common zeros.
+  title: The bound
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: There is no common factor of positive degree.
+  used_in:
+  - s1
+  - s4

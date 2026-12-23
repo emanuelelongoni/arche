@@ -1,0 +1,20 @@
+id: comb.boolean.linearity
+kind: statement
+cluster: comb-boolean
+status: draft
+title: The linearity test of Blum, Luby and Rubinfeld
+gist: Three values of a function, at two random points and at their sum, show whether it is close to a linear function.
+body: |-
+  Let $n\ge0$, and let $\mathbb F_2$ be the field with two elements. Let $g:\mathbb F_2^n\to\mathbb F_2$ be any function. Choose $x$ and $y$ in $\mathbb F_2^n$ uniformly and independently. The test *accepts* $g$ if $g(x)+g(y)=g(x+y)$. The *distance* between $g$ and a function $\ell$ is the probability that $g(x)\ne\ell(x)$.
+
+  (a) If the test accepts $g$ with probability $1-\varepsilon$, then there is a linear map $\ell:\mathbb F_2^n\to\mathbb F_2$ whose distance from $g$ is at most $\varepsilon$.
+
+  (b) If there is a linear map $\ell:\mathbb F_2^n\to\mathbb F_2$ whose distance from $g$ is $\delta$, then the test accepts $g$ with probability at least $1-3\delta$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.boolean.characters
+  capability: read
+  reason: Know mean values over a cube.

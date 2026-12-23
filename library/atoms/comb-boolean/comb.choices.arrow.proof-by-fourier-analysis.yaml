@@ -1,0 +1,92 @@
+id: comb.choices.arrow.proof-by-fourier-analysis
+kind: proof
+cluster: comb-boolean
+status: draft
+title: Vote at random and compute a correlation
+gist: For random preferences the chance of a cycle can be written with Walsh coefficients, and it vanishes only
+  if one coordinate decides.
+body: |-
+  *The idea*
+
+  By independence the result for two alternatives is a yes-no function of $n$ signs. For three alternatives there are three such results, and they never form a cycle. If the voters choose their preferences at random, this gives an equation for the Walsh coefficients. It forces the function to be a single coordinate.
+
+  *The argument*
+
+  Let the voters be $1,\ldots,n$. For two different alternatives $x,y$ and a profile let $v_i=1$ if $x>_iy$, and $v_i=-1$ if $y>_ix$. Call $v=(v_1,\ldots,v_n)$ the vote on $(x,y)$. All points of $\{-1,1\}^n$ occur as votes.
+
+  *Step 1.* There is a function $f:\{-1,1\}^n\to\{-1,1\}$ such that for all different alternatives $x,y$ and all profiles $x\succ y$ holds if and only if $f(v)=1$ for the vote $v$ on $(x,y)$; moreover $f(-v)=-f(v)$ for all $v$, and $f(1,\ldots,1)=1$. By independence there is such a function $f_{xy}$ for each pair. We show that they are all equal. Let $x,y,z$ be different and $f_{xy}(v)=1$. Let the voters with $v_i=1$ have $x>y>z$ and the others $y>z>x$. All further alternatives come after these three. Then $x\succ y$, and $y\succ z$ by unanimity, so $x\succ z$. The vote on $(x,z)$ is $v$ again. So $f_{xz}(v)=1$. Now let the voters with $v_i=1$ have $z>x>y$ and the others $y>z>x$. Then $z\succ x\succ y$, and the vote on $(z,y)$ is $v$. So $f_{zy}(v)=1$. Hence $f_{xy}\le f_{xz}$ and $f_{xy}\le f_{zy}$. Using these rules in turn we get
+  $$f_{xy}\le f_{xz}\le f_{yz}\le f_{yx}\le f_{zx}\le f_{zy}\le f_{xy}.$$
+  So the six functions that belong to three alternatives are equal. Let $(x,y)$ and $(u,w)$ be any two pairs of different alternatives. If $w\ne x$, then $f_{xy}=f_{xw}=f_{uw}$, since $x,y,w$ belong to a set of three alternatives, and so do $x,w,u$. If $w=x$, then $x,y,u$ belong to such a set, and $f_{xy}=f_{ux}$. Let $f$ be the common function. The vote on $(y,x)$ is $-v$, and exactly one of $x\succ y$ and $y\succ x$ holds. So $f(-v)=-f(v)$. By unanimity $f(1,\ldots,1)=1$.
+
+  *Step 2.* The function $f$ in the first step satisfies
+  $$\sum_S\Bigl(-\frac13\Bigr)^{|S|}\hat f(S)^2=-\frac13.$$
+  Let $a,b,c$ be three alternatives. Each voter chooses one of the six orders of $a,b,c$ with probability $\frac16$, independently of the others. All further alternatives come after these three, in a fixed order. Let $p,q,r$ be the votes on $(a,b)$, $(b,c)$ and $(c,a)$. For the six orders the signs $(p_i,q_i,r_i)$ are the six triples in $\{-1,1\}^3$ that are not constant. For $a>b>c$ and $a>c>b$ we get $(1,1,-1)$ and $(1,-1,-1)$, for $b>a>c$ and $b>c>a$ we get $(-1,1,-1)$ and $(-1,1,1)$, and for $c>a>b$ and $c>b>a$ we get $(1,-1,1)$ and $(-1,-1,1)$. So $E(p_i)=E(q_i)=0$. In two of the six triples $p_i=q_i$, so $E(p_iq_i)=\frac{2-4}6=-\frac13$. The voters are independent. So $E(\chi_S(p)\chi_T(q))$ is $(-\frac13)^{|S|}$ if $S=T$, and $0$ otherwise. By [[comb.boolean.expansion]] (a)
+  $$E\bigl(f(p)f(q)\bigr)=\sum_S\Bigl(-\frac13\Bigr)^{|S|}\hat f(S)^2.$$
+  For $f(q)f(r)$ and $f(r)f(p)$ the mean is the same. The common preference is a total order. So $(f(p),f(q),f(r))$ is one of the six triples too, and for each of them $f(p)f(q)+f(q)f(r)+f(r)f(p)=-1$. Take the mean and divide by $3$.
+
+  *Step 3.* There is a voter $d$ with $f(v)=v_d$ for all $v$. As $f(-v)=-f(v)$, we have $\hat f(\varnothing)=E(f)=0$. For $|S|\ge1$ we have $(-\frac13)^{|S|}\ge-\frac13$, with equality only for $|S|=1$. The sum of all $\hat f(S)^2$ is $1$ by [[comb.boolean.expansion]] (b). So the equation in the second step says that $\hat f(S)=0$ for $|S|\ge2$. So $f(v)=a_1v_1+\cdots+a_nv_n$ with real numbers $a_i$ and $a_1^2+\cdots+a_n^2=1$. If the sign of $v_i$ is changed, $f(v)$ changes by $2a_i$ or $-2a_i$. The values are $1$ and $-1$, so $a_i\in\{-1,0,1\}$. So exactly one $a_d$ is not $0$. As $f(1,\ldots,1)=1$, we have $a_d=1$.
+
+  *Step 4.* The voter $d$ is a dictator. Let $x>_dy$. Then the vote $v$ on $(x,y)$ has $v_d=1$. So $f(v)=1$ and $x\succ y$. $\blacksquare$
+
+  *Remarks*
+
+  The first step is close to the proof [[comb.choices.arrow.proof-by-decisive-sets]]. It is needed because the theorem does not assume that the alternatives are treated alike. The rest is due to Kalai. The second step gives more than the theorem. If each pair of three alternatives is decided by the same function $f$ with $f(-v)=-f(v)$, the result is free of cycles with probability $\frac34-\frac34\sum_S(-\frac13)^{|S|}\hat f(S)^2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.choices.arrow
+requires:
+- atom: comb.choices.voting
+  capability: apply
+  reason: Use unanimity, independence and the total order of the result.
+- atom: comb.boolean.expansion
+  capability: apply
+  reason: Expand the rule for two alternatives and use the sum of squares.
+relations:
+- relation: contrasts-with
+  target: comb.choices.arrow.proof-by-decisive-sets
+  reason: There groups of voters are intersected, here a mean value is computed.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is a function $f:\{-1,1\}^n\to\{-1,1\}$ such that for all different alternatives $x,y$ and all profiles
+    $x\succ y$ holds if and only if $f(v)=1$ for the vote $v$ on $(x,y)$; moreover $f(-v)=-f(v)$ for all $v$, and
+    $f(1,\ldots,1)=1$.
+  title: One function for all pairs
+- id: s2
+  output: The function $f$ in the first step satisfies $\sum_S\Bigl(-\frac13\Bigr)^{|S|}\hat f(S)^2=-\frac13$.
+  title: The mean over random preferences
+  after:
+  - s1
+- id: s3
+  output: There is a voter $d$ with $f(v)=v_d$ for all $v$.
+  title: Only single coordinates
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The voter $d$ is a dictator.
+  title: The dictator
+  after:
+  - s1
+  - s3
+hypotheses:
+- hypothesis: There are at least three alternatives.
+  used_in:
+  - s1
+  - s2
+- hypothesis: There are finitely many voters.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: The rule satisfies unanimity and independence.
+  used_in:
+  - s1

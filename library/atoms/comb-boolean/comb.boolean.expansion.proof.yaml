@@ -1,0 +1,55 @@
+id: comb.boolean.expansion.proof
+kind: proof
+cluster: comb-boolean
+status: draft
+title: Multiply out the indicator of a point
+gist: The function that is one at a single point is a product of simple factors, and products of distinct sign functions
+  have mean zero.
+body: |-
+  *The idea*
+
+  A sign that is chosen at random has the mean $0$. So two different functions $\chi_S$ are orthogonal. There are as many of them as there are points, so they should form a basis. The function that is $1$ at one point only can be written down with them.
+
+  *The argument*
+
+  *Step 1.* We have $E(\chi_S\chi_T)=1$ if $S=T$, and $E(\chi_S\chi_T)=0$ if $S\ne T$. As $x_i^2=1$, the product $\chi_S\chi_T$ is $\chi_U$, where $U$ contains the elements that belong to exactly one of $S$ and $T$. If $S=T$, this is the constant $1$. If $S\ne T$, choose $i\in U$. Changing the sign of $x_i$ divides the cube into pairs of points, and $\chi_U$ has opposite values at the two points of a pair. So its mean is $0$.
+
+  *Step 2.* Every function $f$ on the cube is a sum $\sum_Sc_S\chi_S$ with real numbers $c_S$. For a point $a$ the product $\prod_{i=1}^n\frac{1+a_ix_i}2$ is $1$ if $x=a$, and $0$ otherwise. Multiplied out it is $2^{-n}\sum_S\chi_S(a)\chi_S(x)$. Multiply it by $f(a)$ and add over all $a$.
+
+  *Step 3.* If $f=\sum_Sc_S\chi_S$ and $g=\sum_Sd_S\chi_S$, then $E(fg)=\sum_Sc_Sd_S$. Multiply out and use the first step. For $g=\chi_T$ this says $\hat f(T)=c_T$. Together with the second step this proves (a) and the first formula in (b). The second formula is the case $g=f$, and the third one follows because $\hat f(\varnothing)=E(f)$. For a yes-no function $E(f^2)=1$.
+
+  *Step 4.* The functions $\chi_S$ are different, and they are all homomorphisms $\{-1,1\}^n\to\{-1,1\}$. By the first step they are different, since $E(\chi_S\chi_T)$ is not $1$ for $S\ne T$. Clearly $\chi_S(xy)=\chi_S(x)\chi_S(y)$. Let $h$ be any homomorphism to $\{-1,1\}$. Let $e_i$ be the point with $-1$ at the place $i$ and $1$ elsewhere, and let $S$ be the set of all $i$ with $h(e_i)=-1$. Each point $x$ is the product of the $e_i$ with $x_i=-1$. So $h(x)=(-1)^k$, where $k$ is the number of $i\in S$ with $x_i=-1$. This is $\chi_S(x)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.boolean.expansion
+requires:
+- atom: comb.boolean.characters
+  capability: apply
+  reason: Use the definition of the coefficients as mean values.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $E(\chi_S\chi_T)=1$ if $S=T$, and $E(\chi_S\chi_T)=0$ if $S\ne T$.
+  title: Mean values
+- id: s2
+  output: Every function $f$ on the cube is a sum $\sum_Sc_S\chi_S$ with real numbers $c_S$.
+  title: Existence
+  after:
+  - s1
+- id: s3
+  output: If $f=\sum_Sc_S\chi_S$ and $g=\sum_Sd_S\chi_S$, then $E(fg)=\sum_Sc_Sd_S$.
+  title: Uniqueness and squares
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The functions $\chi_S$ are different, and they are all homomorphisms $\{-1,1\}^n\to\{-1,1\}$.
+  title: Homomorphisms
+  after:
+  - s1

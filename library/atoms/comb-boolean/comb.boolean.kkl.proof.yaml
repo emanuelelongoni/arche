@@ -1,0 +1,86 @@
+id: comb.boolean.kkl.proof
+kind: proof
+cluster: comb-boolean
+status: draft
+title: Either the total influence is large or one influence is
+gist: If the total influence is small, most coefficients belong to small sets, and then not all influences can be
+  small.
+body: |-
+  *The idea*
+
+  The largest influence is at least $\frac{I(f)}n$. This is enough if $I(f)$ is at least a multiple of $\ln n\cdot\operatorname{Var}(f)$. Otherwise the sets $S$ with large coefficients have on average fewer than a multiple of $\ln n$ elements. For small sets the influence with the exponent $\frac32$ is available, and it shows that some influence is even larger than $\frac1{\sqrt n}$.
+
+  *The argument*
+
+  Let $V=\operatorname{Var}(f)$, and let $M$ be the largest of the influences. If $V=0$, the claim holds since influences are not negative. Let $V>0$ and $K=\frac{I(f)}V$. By [[comb.boolean.influence]] (b) $K\ge1$.
+
+  *Step 1.* We have $3^{-K}V\le\sum_{S\ne\varnothing}3^{-|S|}\hat f(S)^2$. By [[comb.boolean.expansion]] the numbers $\frac{\hat f(S)^2}V$ for $S\ne\varnothing$ have the sum $1$. With these weights the mean of $|S|$ is $K$, by [[comb.boolean.influence]] (a). The function $t\mapsto3^{-t}$ is convex. Apply [[ana.ineq.jensen]].
+
+  *Step 2.* We have $\sum_{S\ne\varnothing}3^{-|S|}\hat f(S)^2\le\sqrt M\,I(f)$. Each set $S\ne\varnothing$ contains an element. So the sum is at most
+  $$\sum_{i=1}^n\sum_{S\ni i}3^{-|S|}\hat f(S)^2\le\sum_{i=1}^n\operatorname{Inf}_i(f)^{3/2}\le\sqrt M\sum_{i=1}^n\operatorname{Inf}_i(f).$$
+  The first inequality is [[comb.boolean.small-influences]].
+
+  *Step 3.* We have $M\ge81^{-K}$. By the first two steps $3^{-K}V\le\sqrt M\,KV$, so $\sqrt M\ge\frac{3^{-K}}K$. By [[ana.ineq.exponential-tangent]] $K<e^K<3^K$. So $\sqrt M\ge9^{-K}$.
+
+  *Step 4.* We have $M\ge\frac{\ln n}{9n}V$. The largest influence is at least the mean of all influences, so $M\ge\frac{I(f)}n=\frac{KV}n$. If $K\ge\frac19\ln n$, this proves the claim. Let $K<\frac19\ln n$. As $e^9>2.7^9>81^2$, we have $\ln81<\frac92$. So by the third step
+  $$M\ge e^{-K\ln81}\ge e^{-\frac12\ln n}=\frac1{\sqrt n}.$$
+  By [[ana.ineq.exponential-tangent]] $\ln\sqrt n\le\sqrt n$, so $\ln n\le2\sqrt n$. Since $f$ is a yes-no function, $V\le E(f^2)=1$. So
+  $$\frac{\ln n}{9n}V\le\frac{2\sqrt n}{9n}<\frac1{\sqrt n}\le M.\ \blacksquare$$
+
+  *Remarks*
+
+  The constant $\frac19$ is not the best one. The order $\frac{\ln n}n$ cannot be improved. Ben-Or and Linial found functions with mean value close to $0$ all of whose influences are at most a constant times $\frac{\ln n}n$. We quote this without proof.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.boolean.kkl
+requires:
+- atom: comb.boolean.influence
+  capability: apply
+  reason: Express the variance and the influences by coefficients.
+- atom: comb.boolean.expansion
+  capability: apply
+  reason: Express the variance by coefficients.
+- atom: comb.boolean.small-influences
+  capability: apply
+  reason: Bound the weight of small sets by a power of the influences.
+- atom: ana.ineq.jensen
+  capability: apply
+  reason: Compare the mean of a convex function with its value at the mean size of a set.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Compare a number with an exponential and with a logarithm.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $3^{-K}V\le\sum_{S\ne\varnothing}3^{-|S|}\hat f(S)^2$.
+  title: Small sets carry weight
+- id: s2
+  output: We have $\sum_{S\ne\varnothing}3^{-|S|}\hat f(S)^2\le\sqrt M\,I(f)$.
+  title: The weight is bounded by the largest influence
+- id: s3
+  output: We have $M\ge81^{-K}$.
+  title: The largest influence
+  after:
+  - s1
+  - s2
+- id: s4
+  output: We have $M\ge\frac{\ln n}{9n}V$.
+  title: Two cases
+  after:
+  - s3
+hypotheses:
+- hypothesis: $f$ has values in $\{-1,1\}$
+  used_in:
+  - s2
+  - s4
+- hypothesis: $n\ge1$
+  used_in:
+  - s4

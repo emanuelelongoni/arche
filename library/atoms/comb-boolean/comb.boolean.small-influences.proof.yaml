@@ -1,0 +1,58 @@
+id: comb.boolean.small-influences.proof
+kind: proof
+cluster: comb-boolean
+status: draft
+title: Smooth the difference function
+gist: The difference of a yes-no function with its neighbour has only three values, so all its moments are equal.
+body: |-
+  *The argument*
+
+  Let $T=T_{1/\sqrt3}$ be the noise operator.
+
+  *Step 1.* We have $E((T(D_if))^2)=\sum_{S\ni i}3^{-|S|}\hat f(S)^2$. By [[comb.boolean.influence]] (a) the coefficient of $D_if$ at $S$ is $\hat f(S)$ if $i\in S$, and $0$ otherwise. By [[comb.boolean.noise]] (a) the operator $T$ multiplies it by $3^{-|S|/2}$. The mean square is the sum of the squares of the coefficients.
+
+  *Step 2.* For a yes-no function $f$ we have $\sum_{S\ni i}3^{-|S|}\hat f(S)^2\le\operatorname{Inf}_i(f)^{3/2}$. The values of $D_if$ are $-1$, $0$ and $1$. So $|D_if|^{4/3}=(D_if)^2$, and the mean of this function is $\operatorname{Inf}_i(f)$. Apply [[comb.boolean.bonami]] (d) to $D_if$.
+
+  *Step 3.* For $d\ge0$ the sum of $\hat f(S)^2$ over all $S$ with $i\in S$ and $|S|\le d$ is at most $3^d\operatorname{Inf}_i(f)^{3/2}$. For these sets $1\le3^d\cdot3^{-|S|}$. $\blacksquare$
+
+  *Remarks*
+
+  The sum over all $S\ni i$ of $\hat f(S)^2$ is $\operatorname{Inf}_i(f)$. If this number is small, its power with the exponent $\frac32$ is much smaller. So most of the influence comes from large sets $S$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.boolean.small-influences
+requires:
+- atom: comb.boolean.influence
+  capability: apply
+  reason: Know the coefficients of the difference function.
+- atom: comb.boolean.noise
+  capability: apply
+  reason: Know the coefficients after smoothing.
+- atom: comb.boolean.bonami
+  capability: apply
+  reason: Bound the second moment after smoothing by the moment with exponent four thirds.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $E((T(D_if))^2)=\sum_{S\ni i}3^{-|S|}\hat f(S)^2$.
+  title: The smoothed difference
+- id: s2
+  output: For a yes-no function $f$ we have $\sum_{S\ni i}3^{-|S|}\hat f(S)^2\le\operatorname{Inf}_i(f)^{3/2}$.
+  title: Few values
+  after:
+  - s1
+- id: s3
+  output: For $d\ge0$ the sum of $\hat f(S)^2$ over all $S$ with $i\in S$ and $|S|\le d$ is at most $3^d\operatorname{Inf}_i(f)^{3/2}$.
+  title: Low degree
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ has values in $\{-1,1\}$
+  used_in:
+  - s2

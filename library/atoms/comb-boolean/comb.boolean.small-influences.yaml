@@ -1,0 +1,23 @@
+id: comb.boolean.small-influences
+kind: statement
+cluster: comb-boolean
+status: draft
+title: A coordinate of small influence has little weight in low degree
+gist: The part of an influence that comes from small sets is bounded by a power of the influence that is larger
+  than one.
+body: |-
+  Let $f:\{-1,1\}^n\to\{-1,1\}$ and $1\le i\le n$. Then
+  $$\sum_{S\ni i}3^{-|S|}\hat f(S)^2\le\operatorname{Inf}_i(f)^{3/2}.$$
+  So for every real number $d\ge0$
+  $$\sum_{S\ni i,\ |S|\le d}\hat f(S)^2\le3^d\operatorname{Inf}_i(f)^{3/2}.$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.boolean.influences
+  capability: read
+  reason: Know the influence of a coordinate.
+- atom: comb.boolean.characters
+  capability: read
+  reason: Know the coefficients of a function on the cube.

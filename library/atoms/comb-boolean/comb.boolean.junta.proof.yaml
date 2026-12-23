@@ -1,0 +1,83 @@
+id: comb.boolean.junta.proof
+kind: proof
+cluster: comb-boolean
+status: draft
+title: Keep the coordinates with large influence
+gist: The coefficients at large sets are small because of the total influence, and those at small sets with an unimportant
+  coordinate by Bonami's inequality.
+body: |-
+  *The idea*
+
+  Let $J$ contain the coordinates whose influence is not very small. There cannot be many of them. Cut off all terms of the expansion that contain another coordinate. What remains depends only on the coordinates in $J$. Its sign is the function $g$.
+
+  *The argument*
+
+  Let $I=I(f)$. If $I=0$, then $n=0$ or $\operatorname{Var}(f)=0$ by [[comb.boolean.influence]] (b). So $f$ is constant, and one takes $J=\varnothing$ and $g=f$. Let $I>0$. Let
+  $$d=\frac{2I}\varepsilon,\qquad\tau=\frac{9^{-d}}{d^2},\qquad J=\{i:\operatorname{Inf}_i(f)\ge\tau\}.$$
+
+  *Step 1.* We have $|J|\le e^{5d}=e^{10I/\varepsilon}$. The sum of the influences is $I$, so $|J|\tau\le I$. As $\varepsilon\le1$, we have $I=\frac{\varepsilon d}2\le d$. So $|J|\le d^3\,9^d$. By [[ana.ineq.exponential-tangent]] $\frac{2d}3\le e^{2d/3-1}$. Since $e>\frac32$, we get $d\le\frac3{2e}e^{2d/3}\le e^{2d/3}$ and $d^3\le e^{2d}$. Moreover $9<e^3$. So $|J|\le e^{2d}e^{3d}$.
+
+  *Step 2.* The sum of $\hat f(S)^2$ over all $S$ with $|S|>d$ is at most $\frac\varepsilon2$. By [[comb.boolean.influence]] (a) $I\ge\sum_{|S|>d}|S|\hat f(S)^2\ge d\sum_{|S|>d}\hat f(S)^2$, and $\frac Id=\frac\varepsilon2$.
+
+  *Step 3.* The sum of $\hat f(S)^2$ over all $S$ with $|S|\le d$ and $S\not\subseteq J$ is at most $\frac\varepsilon2$. Each of these sets contains some $i\notin J$. By [[comb.boolean.small-influences]] the sum is at most
+  $$\sum_{i\notin J}3^d\operatorname{Inf}_i(f)^{3/2}\le3^d\sqrt\tau\sum_{i\notin J}\operatorname{Inf}_i(f)\le3^d\sqrt\tau\,I=\frac Id=\frac\varepsilon2.$$
+
+  *Step 4.* Let $h=\sum_{S\subseteq J}\hat f(S)\chi_S$, and let $g(x)=1$ if $h(x)\ge0$ and $g(x)=-1$ otherwise; then $P(f(x)\ne g(x))\le\varepsilon$. The value $h(x)$, and so $g(x)$, depends only on the coordinates in $J$. If $f(x)\ne g(x)$, then $|f(x)-h(x)|\ge1$, since $f(x)$ is $1$ or $-1$ and $h(x)$ does not have the same sign. So by [[comb.boolean.expansion]] (b)
+  $$P\bigl(f(x)\ne g(x)\bigr)\le E\bigl((f-h)^2\bigr)=\sum_{S\not\subseteq J}\hat f(S)^2.$$
+  By the second and the third step this is at most $\varepsilon$. $\blacksquare$
+
+  *Remarks*
+
+  The number of variables $n$ does not occur in the bound. A function that depends on few coordinates only is called a *junta*, after the word for a small group that rules a country.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.boolean.junta
+requires:
+- atom: comb.boolean.expansion
+  capability: apply
+  reason: Compute the mean square of the part that is cut off.
+- atom: comb.boolean.influence
+  capability: apply
+  reason: Bound the weight of large sets by the total influence.
+- atom: comb.boolean.small-influences
+  capability: apply
+  reason: Bound the weight of small sets that contain a coordinate of small influence.
+- atom: ana.ineq.exponential-tangent
+  capability: apply
+  reason: Bound a power by an exponential.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $|J|\le e^{5d}=e^{10I/\varepsilon}$.
+  title: The number of coordinates kept
+- id: s2
+  output: The sum of $\hat f(S)^2$ over all $S$ with $|S|>d$ is at most $\frac\varepsilon2$.
+  title: Large sets
+- id: s3
+  output: The sum of $\hat f(S)^2$ over all $S$ with $|S|\le d$ and $S\not\subseteq J$ is at most $\frac\varepsilon2$.
+  title: Small sets
+- id: s4
+  output: Let $h=\sum_{S\subseteq J}\hat f(S)\chi_S$, and let $g(x)=1$ if $h(x)\ge0$ and $g(x)=-1$ otherwise; then
+    $P(f(x)\ne g(x))\le\varepsilon$.
+  title: Rounding
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $0<\varepsilon\le1$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $f$ has values in $\{-1,1\}$
+  used_in:
+  - s3
+  - s4

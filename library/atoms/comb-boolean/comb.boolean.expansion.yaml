@@ -1,0 +1,25 @@
+id: comb.boolean.expansion
+kind: statement
+cluster: comb-boolean
+status: draft
+title: The Walsh expansion
+gist: Every function on the cube is a polynomial in which no variable is squared, and the squares of its coefficients
+  add up to its mean square.
+body: |-
+  Let $f,g:\{-1,1\}^n\to\mathbb R$.
+
+  (a) We have $f=\sum_S\hat f(S)\chi_S$, where $S$ runs through the subsets of $\{1,\ldots,n\}$. If $f=\sum_Sc_S\chi_S$ with real numbers $c_S$, then $c_S=\hat f(S)$ for all $S$.
+
+  (b) $E(fg)=\sum_S\hat f(S)\hat g(S)$. In particular
+  $$E(f^2)=\sum_S\hat f(S)^2,\qquad\operatorname{Var}(f)=\sum_{S\ne\varnothing}\hat f(S)^2.$$
+  For a yes-no function the sum of all $\hat f(S)^2$ is $1$.
+
+  (c) The functions $\chi_S$ are different, and they are all homomorphisms from the group $\{-1,1\}^n$ to $\{-1,1\}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.boolean.characters
+  capability: read
+  reason: Know the functions that belong to subsets, and the coefficients.

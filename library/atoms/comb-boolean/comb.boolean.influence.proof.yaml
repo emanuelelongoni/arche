@@ -1,0 +1,71 @@
+id: comb.boolean.influence.proof
+kind: proof
+cluster: comb-boolean
+status: draft
+title: Compare coefficients, then count edges twice
+gist: Taking the difference with a neighbour keeps the terms with that variable and removes the others.
+body: |-
+  *The argument*
+
+  *Step 1.* The coefficient of $D_if$ at $S$ is $\hat f(S)$ if $i\in S$, and $0$ otherwise. We have $\chi_S(x^{(i)})=-\chi_S(x)$ if $i\in S$, and $\chi_S(x^{(i)})=\chi_S(x)$ otherwise. So $D_i\chi_S$ is $\chi_S$ in the first case and $0$ in the second. Apply $D_i$ to the expansion in [[comb.boolean.expansion]] (a). By part (b) of the same theorem $\operatorname{Inf}_i(f)=\sum_{S\ni i}\hat f(S)^2$. In the sum over $i$ the set $S$ occurs $|S|$ times.
+
+  *Step 2.* We have $\operatorname{Var}(f)\le I(f)$, with equality if and only if $\hat f(S)=0$ for all $S$ with $|S|\ge2$. By [[comb.boolean.expansion]] and the first step the difference is
+  $$I(f)-\operatorname{Var}(f)=\sum_{S\ne\varnothing}(|S|-1)\hat f(S)^2.$$
+  All terms are at least $0$. The factor $|S|-1$ is positive exactly for $|S|\ge2$.
+
+  *Step 3.* For a yes-no function $f$ the number $b$ of the pairs $\{x,y\}$ with $x\in A$ and $y\notin A$ that differ at exactly one place is $2^{n-1}I(f)$. There are $2^n\operatorname{Inf}_i(f)$ points $x$ with $f(x)\ne f(x^{(i)})$. They form $2^{n-1}\operatorname{Inf}_i(f)$ pairs $\{x,x^{(i)}\}$. Add over $i$.
+
+  *Step 4.* If $A\ne\varnothing$, then $I(f)\ge2\alpha\log_2\frac1\alpha$, with equality if $A$ is given by the values at $k$ places. Let $e$ be the number of the pairs of elements of $A$ that differ at exactly one place. Each element of $A$ has $n$ neighbours in the cube. Counting them gives $n|A|=2e+b$. By [[prob.entropy.cube]] $2e\le|A|\log_2|A|$. So
+  $$b\ge|A|\,(n-\log_2|A|)=2^n\alpha\log_2\frac1\alpha.$$
+  Divide by $2^{n-1}$ and use the third step. If $A$ is given by the values at $k$ places, then $\alpha=2^{-k}$. Each element of $A$ has exactly $k$ neighbours outside $A$. So $b=k|A|=2^n\alpha\log_2\frac1\alpha$. $\blacksquare$
+
+  *Remarks*
+
+  For $\alpha=\frac12$ the parts (b) and (c) both give $I(f)\ge1$. For a small set $A$ part (c) is stronger. There $\operatorname{Var}(f)=4\alpha(1-\alpha)$ is about $4\alpha$, and the bound in (c) has the additional factor $\frac12\log_2\frac1\alpha$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.boolean.influence
+requires:
+- atom: comb.boolean.expansion
+  capability: apply
+  reason: Turn mean squares into sums of squares of coefficients.
+- atom: prob.entropy.cube
+  capability: apply
+  reason: Bound the number of edges inside the set.
+parts:
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The coefficient of $D_if$ at $S$ is $\hat f(S)$ if $i\in S$, and $0$ otherwise.
+  title: The coefficients
+- id: s2
+  output: We have $\operatorname{Var}(f)\le I(f)$, with equality if and only if $\hat f(S)=0$ for all $S$ with $|S|\ge2$.
+  title: The variance
+  after:
+  - s1
+- id: s3
+  output: For a yes-no function $f$ the number $b$ of the pairs $\{x,y\}$ with $x\in A$ and $y\notin A$ that differ
+    at exactly one place is $2^{n-1}I(f)$.
+  title: The border
+- id: s4
+  output: If $A\ne\varnothing$, then $I(f)\ge2\alpha\log_2\frac1\alpha$, with equality if $A$ is given by the values
+    at $k$ places.
+  title: The bound
+  after:
+  - s3
+hypotheses:
+- hypothesis: $n\ge1$
+  used_in:
+  - s3
+- hypothesis: $f$ is a yes-no function in part (c)
+  used_in:
+  - s3
+  - s4
+- hypothesis: $A$ is not empty
+  used_in:
+  - s4

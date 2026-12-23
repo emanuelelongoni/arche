@@ -1,0 +1,29 @@
+id: x.comb.boolean.few-coordinates.solution
+kind: solution
+cluster: comb-boolean
+status: draft
+title: No influence is very small
+gist: A function of low degree cannot vanish almost everywhere, so a coordinate that matters at all has a considerable
+  influence.
+body: |-
+  (a) We use induction on $n$. For $n=0$ there is one point, $p$ is not $0$ there, and $2^{-k}\le1$. Let $n\ge1$. By [[comb.boolean.expansion]] $p=g+x_nh$ with functions $g,h$ of the first $n-1$ variables. The coefficients of $g$ are $0$ at the sets with more than $k$ elements, and those of $h$ at the sets with more than $k-1$ elements. For $x_n=1$ the function $p$ becomes $g+h$, and for $x_n=-1$ it becomes $g-h$.
+
+  If both are different from $0$, then by the assumption for $n-1$ each of them is not $0$ at $2^{n-1-k}$ points at least. The sum is $2^{n-k}$.
+
+  If one of them is $0$, then $g=h$ or $g=-h$, and the other one is $2h$ or $-2h$. As $p\ne0$, we have $h\ne0$, and so $k\ge1$. By the assumption for $n-1$ and $k-1$ the function $h$ is not $0$ at $2^{(n-1)-(k-1)}=2^{n-k}$ points at least.
+
+  (b) Let $f$ depend on $i$, which means $D_if\ne0$. By [[comb.boolean.influence]] (a) $D_if=\sum_{S\ni i}\hat f(S)\chi_S=x_ip$ with $p=\sum_{S\ni i}\hat f(S)\chi_{S\setminus\{i\}}$. The function $p$ is not $0$, and its coefficients are $0$ at the sets with more than $d-1$ elements. By (a) $D_if$ is not $0$ at $2^{n-d+1}$ points at least. The values of $D_if$ are $-1,0,1$. So $\operatorname{Inf}_i(f)\ge2^{1-d}$. On the other hand $I(f)=\sum_S|S|\hat f(S)^2\le d\sum_S\hat f(S)^2=d$. So there are at most $d\,2^{d-1}$ such coordinates.
+
+  (c) These are the functions $f(x)=x_i$ and $f(x)=-x_i$ with $1\le i\le n$. They have the degree $1$. Conversely, a function of degree $1$ depends on at most one coordinate, by (b). It is not constant, so it depends on exactly one, say $x_i$. A function of the sign $x_i$ with values in $\{-1,1\}$ that is not constant is $x_i$ or $-x_i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.comb.boolean.few-coordinates
+requires:
+- atom: comb.boolean.influence
+  capability: apply
+  reason: Bound the total influence by the degree.
+- atom: comb.boolean.expansion
+  capability: apply
+  reason: Write a function with its last variable separated.

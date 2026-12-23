@@ -1,0 +1,23 @@
+id: comb.boolean.influences
+kind: definition
+cluster: comb-boolean
+status: draft
+title: Influence of a coordinate
+gist: How often a change of one sign changes the answer is a measure of the power of that sign.
+body: |-
+  Let $f:\{-1,1\}^n\to\mathbb R$ and $1\le i\le n$. For a point $x$ let $x^{(i)}$ be the point that differs from $x$ exactly at the place $i$. Let
+  $$D_if(x)=\frac{f(x)-f(x^{(i)})}2.$$
+  The *influence* of the coordinate $i$ on $f$ and the *total influence* of $f$ are
+  $$\operatorname{Inf}_i(f)=E\bigl((D_if)^2\bigr),\qquad I(f)=\sum_{i=1}^n\operatorname{Inf}_i(f).$$
+
+  If $f$ is a yes-no function, $D_if$ has values in $\{-1,0,1\}$. Then $\operatorname{Inf}_i(f)$ is the probability that $f(x)\ne f(x^{(i)})$ for a uniformly chosen point $x$.
+
+  One says that $f$ *depends on* the coordinate $i$ if $D_if\ne0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.boolean.characters
+  capability: read
+  reason: Know the mean of a function on the cube.

@@ -1,0 +1,33 @@
+id: comb.boolean.eg-majority-of-three
+kind: example
+cluster: comb-boolean
+status: draft
+title: The majority of three votes
+gist: For three voters all coefficients, influences and the effect of errors can be written down.
+body: |-
+  Let $f(x_1,x_2,x_3)$ be $1$ if at least two of the three signs are $1$, and $-1$ otherwise. Then
+  $$f=\tfrac12x_1+\tfrac12x_2+\tfrac12x_3-\tfrac12x_1x_2x_3.$$
+  To check this it is enough to look at the number of signs that are $1$, since both sides do not change if the variables are permuted. For three such signs the right side is $\frac32-\frac12=1$, and for two of them it is $\frac12+\frac12=1$. If all three signs are changed, both sides change their sign.
+
+  The squares of the four coefficients are $\frac14$ each, with the sum $1$.
+
+  The first vote changes the result if and only if the other two votes are different. This has the probability $\frac12$. The formula gives the same: two of the sets with nonzero coefficient contain $1$, so $\operatorname{Inf}_1(f)=\frac14+\frac14=\frac12$. The total influence is $\frac32$.
+
+  Suppose now that each vote is counted wrongly with probability $\delta$, independently of the others. With $\rho=1-2\delta$ we get by [[comb.boolean.noise]]
+  $$P(\text{the result changes})=\tfrac12\bigl(1-\tfrac34\rho-\tfrac14\rho^3\bigr).$$
+  For $\delta=0.1$ we have $\rho=0.8$, and the probability is $\frac12(1-0.6-0.128)=0.136$. If a single voter decided, the result would change with probability $0.1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.boolean.influence
+  capability: apply
+  reason: Read off the influences from the coefficients.
+- atom: comb.boolean.noise
+  capability: apply
+  reason: Read off the effect of random errors.
+relations:
+- relation: example-of
+  target: comb.boolean.influences
+  reason: A change of one vote matters exactly if the other two disagree.

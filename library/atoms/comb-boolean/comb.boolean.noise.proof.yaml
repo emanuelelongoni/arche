@@ -1,0 +1,51 @@
+id: comb.boolean.noise.proof
+kind: proof
+cluster: comb-boolean
+status: draft
+title: Apply the errors to one character
+gist: A product of independent signs has as its mean the product of their means.
+body: |-
+  *The argument*
+
+  *Step 1.* We have $T_\rho f=\sum_S\rho^{|S|}\hat f(S)\chi_S$. The operator $T_\rho$ is linear, so by [[comb.boolean.expansion]] it is enough to look at $f=\chi_S$. Here $\chi_S(xw)=\chi_S(x)\chi_S(w)$. As $E(w_i)=\frac{1+\rho}2-\frac{1-\rho}2=\rho$ and the coordinates are independent, $E(\chi_S(w))=\rho^{|S|}$ by [[prob.finite.expectation]]. So $T_\rho\chi_S=\rho^{|S|}\chi_S$.
+
+  *Step 2.* We have $T_\rho T_\sigma=T_{\rho\sigma}$, and $E(f\cdot T_\rho g)=E(T_\rho f\cdot g)$. By the first step the coefficient at $S$ of $T_\rho T_\sigma f$ and of $T_{\rho\sigma}f$ is $\rho^{|S|}\sigma^{|S|}\hat f(S)$. By [[comb.boolean.expansion]] (b) both mean values are $\sum_S\rho^{|S|}\hat f(S)\hat g(S)$.
+
+  *Step 3.* The stability is $E(f\cdot T_\rho f)=\sum_S\rho^{|S|}\hat f(S)^2$, and for a yes-no function $P(f(x)\ne f(xw))=\frac12(1-\operatorname{Stab}_\rho(f))$. As $x$ and $w$ are independent, one may take the mean over $w$ first, for fixed $x$. This gives $E_x(f(x)\,T_\rho f(x))$. The sum is the case $g=f$ of the formula in the second step. For a yes-no function $f(x)f(xw)$ is $1$ if the two values agree, and $-1$ otherwise. So its mean is $1-2P(f(x)\ne f(xw))$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.boolean.noise
+requires:
+- atom: comb.boolean.expansion
+  capability: apply
+  reason: Reduce the claims to single characters and to sums over coefficients.
+- atom: prob.finite.expectation
+  capability: apply
+  reason: Multiply the means of independent signs.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $T_\rho f=\sum_S\rho^{|S|}\hat f(S)\chi_S$.
+  title: The coefficients
+- id: s2
+  output: We have $T_\rho T_\sigma=T_{\rho\sigma}$, and $E(f\cdot T_\rho g)=E(T_\rho f\cdot g)$.
+  title: Composition and symmetry
+  after:
+  - s1
+- id: s3
+  output: The stability is $E(f\cdot T_\rho f)=\sum_S\rho^{|S|}\hat f(S)^2$, and for a yes-no function $P(f(x)\ne
+    f(xw))=\frac12(1-\operatorname{Stab}_\rho(f))$.
+  title: Stability
+  after:
+  - s1
+hypotheses:
+- hypothesis: The coordinates of $w$ are independent
+  used_in:
+  - s1
+- hypothesis: $x$ is uniform and independent of $w$
+  used_in:
+  - s3

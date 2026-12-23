@@ -1,0 +1,42 @@
+id: comb.boolean.false-majority.witness
+kind: witness
+cluster: comb-boolean
+status: draft
+title: The majority of many votes
+gist: In a vote with many voters a single vote decides only if all the others are exactly balanced, and this is
+  rare.
+body: |-
+  *The example*
+
+  Let $n=2m+1$ be odd, and let $f(x)=1$ if $x_1+\cdots+x_n>0$ and $f(x)=-1$ otherwise. The sum is odd, so it is never $0$, and $f(-x)=-f(x)$. So $E(f)=0$.
+
+  A change of the sign $x_i$ changes $f(x)$ if and only if the sum of the other $2m$ signs is $0$. So all influences are equal to
+  $$a_m=\binom{2m}m4^{-m}.$$
+
+  We show that $a_m\le\frac1{\sqrt{2m+1}}$. We have $a_0=1$ and $a_m=\frac{2m-1}{2m}a_{m-1}$ for $m\ge1$. So
+  $$(2m+1)a_m^2=\frac{(2m+1)(2m-1)}{(2m)^2}\,(2m-1)a_{m-1}^2\le(2m-1)a_{m-1}^2.$$
+  By induction $(2m+1)a_m^2\le1$.
+
+  Let $c>0$ be given. For odd $n$ with $n>\frac1{c^2}$ all influences of $f$ are at most $\frac1{\sqrt n}<c$. So no number $c$ has the property in the claim.
+
+  *What is true*
+
+  By [[comb.boolean.kkl]] a function with $E(f)=0$ has a coordinate of influence at least $\frac{\ln n}{9n}$. For the majority the influences are much larger than this bound.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: comb.boolean.false-majority
+requires:
+- atom: comb.boolean.influences
+  capability: apply
+  reason: Compute the probability that one sign decides.
+relations:
+- relation: contrasts-with
+  target: comb.boolean.kkl
+  reason: A lower bound that decreases with the number of coordinates is true.
+parts:
+- id: the-example
+  title: The example
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,82 @@
+id: comb.boolean.bonami.proof
+kind: proof
+cluster: comb-boolean
+status: draft
+title: One variable at a time
+gist: The fourth power is multiplied out in the last variable, and the mixed term is bounded by the Cauchy–Schwarz
+  inequality.
+body: |-
+  *The idea*
+
+  For one variable the claim (b) is the inequality (a) between two real numbers. A function of $n$ variables has the form $g+x_nh$ with functions $g$ and $h$ of the other variables. One multiplies out as for numbers. Only the term with $g^2h^2$ needs a new argument.
+
+  *The argument*
+
+  *Step 1.* For all real $a,b$ the mean of $(a+\frac b{\sqrt3})^4$ and $(a-\frac b{\sqrt3})^4$ is $a^4+2a^2b^2+\frac19b^4$, and this is at most $(a^2+b^2)^2$. The terms with odd powers of $b$ cancel. The term with $b^2$ is $6a^2\cdot\frac{b^2}3$.
+
+  *Step 2.* For all $n\ge0$ and all $f:\{-1,1\}^n\to\mathbb R$ we have $E((Tf)^4)\le E(f^2)^2$. For $n=0$ the function is a constant $c$, and both sides are $c^4$. Let $n\ge1$, and suppose that the claim holds for $n-1$. In the expansion of $f$ collect the terms without $x_n$ and those with $x_n$. This gives $f=g+x_nh$ with functions $g,h$ of $x_1,\ldots,x_{n-1}$. By [[comb.boolean.noise]] (a) $Tf=Tg+\frac{x_n}{\sqrt3}Th$, where $T$ on the right side is the operator for $n-1$ variables. Take the mean over $x_n$ first, with the formula in the first step for $a=Tg$ and $b=Th$:
+  $$E\bigl((Tf)^4\bigr)=E\bigl((Tg)^4\bigr)+2E\bigl((Tg)^2(Th)^2\bigr)+\tfrac19E\bigl((Th)^4\bigr).$$
+  Let $A=E(g^2)$ and $B=E(h^2)$. By the assumption the first term is at most $A^2$, and $E((Th)^4)\le B^2$. By [[ana.ineq.cauchy-schwarz]]
+  $$E\bigl((Tg)^2(Th)^2\bigr)\le E\bigl((Tg)^4\bigr)^{1/2}E\bigl((Th)^4\bigr)^{1/2}\le AB.$$
+  So $E((Tf)^4)\le A^2+2AB+B^2=(A+B)^2$. By [[comb.boolean.expansion]] (b) $E(f^2)=A+B$.
+
+  *Step 3.* If $\hat f(S)=0$ for all $S$ with $|S|>d$, then $E(f^4)\le9^dE(f^2)^2$. Let $u=\sum_S3^{|S|/2}\hat f(S)\chi_S$. Then $Tu=f$, and
+  $$E(u^2)=\sum_S3^{|S|}\hat f(S)^2\le3^dE(f^2).$$
+  By the second step $E(f^4)=E((Tu)^4)\le E(u^2)^2\le9^dE(f^2)^2$.
+
+  *Step 4.* We have $E((Tf)^2)\le E(|f|^{4/3})^{3/2}$. Let $q=E((Tf)^2)$. If $q=0$, nothing is to be shown. Let $q>0$. By the symmetry in [[comb.boolean.noise]] (b), by [[ana.ineq.holder]] with the exponents $\frac43$ and $4$, and by the second step for the function $Tf$,
+  $$q=E\bigl(f\cdot T(Tf)\bigr)\le E\bigl(|f|^{4/3}\bigr)^{3/4}E\bigl((T(Tf))^4\bigr)^{1/4}\le E\bigl(|f|^{4/3}\bigr)^{3/4}q^{1/2}.$$
+  Divide by $q^{1/2}$ and take squares. $\blacksquare$
+
+  *Remarks*
+
+  The inequality of Hölder is about sums. For mean values one multiplies both sides by $2^{-n}=2^{-3n/4}\cdot2^{-n/4}$.
+
+  Without the operator $T$ no bound of the form (b) holds with a constant that is the same for all $n$. The function that is $1$ at one point and $0$ elsewhere has $E(f^4)=2^{-n}$ and $E(f^2)^2=4^{-n}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.boolean.bonami
+requires:
+- atom: comb.boolean.expansion
+  capability: apply
+  reason: Compute the mean square of a sum with one more variable.
+- atom: comb.boolean.noise
+  capability: apply
+  reason: Use the coefficients of the smoothed function, and the symmetry of the operator.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Bound the mean of a product of two squares.
+- atom: ana.ineq.holder
+  capability: apply
+  reason: Pass from the fourth power to the exponent four thirds.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For all real $a,b$ the mean of $(a+\frac b{\sqrt3})^4$ and $(a-\frac b{\sqrt3})^4$ is $a^4+2a^2b^2+\frac19b^4$,
+    and this is at most $(a^2+b^2)^2$.
+  title: Two points
+- id: s2
+  output: For all $n\ge0$ and all $f:\{-1,1\}^n\to\mathbb R$ we have $E((Tf)^4)\le E(f^2)^2$.
+  title: Induction on the number of variables
+- id: s3
+  output: If $\hat f(S)=0$ for all $S$ with $|S|>d$, then $E(f^4)\le9^dE(f^2)^2$.
+  title: Low degree
+  after:
+  - s2
+- id: s4
+  output: We have $E((Tf)^2)\le E(|f|^{4/3})^{3/2}$.
+  title: The dual form
+  after:
+  - s2
+hypotheses:
+- hypothesis: $\hat f(S)=0$ for $|S|>d$ in part (c)
+  used_in:
+  - s3

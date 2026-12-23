@@ -1,0 +1,29 @@
+id: x.comb.boolean.monotone
+kind: problem
+cluster: comb-boolean
+status: draft
+title: Influence in a vote without spite
+gist: Influences and coefficients of functions that do not decrease if a sign is raised.
+body: |-
+  Let $n\ge1$ and $f:\{-1,1\}^n\to\{-1,1\}$. We call $f$ *monotone* if $f(x)\le f(y)$ whenever $x_i\le y_i$ for all $i$.
+
+  (a) Show that $\operatorname{Inf}_i(f)=\hat f(\{i\})$ for all $i$ if $f$ is monotone.
+
+  (b) Show that $I(f)\le\sqrt n$ if $f$ is monotone.
+
+  (c) Let $n$ be odd, and let $g(x)=1$ if $x_1+\cdots+x_n>0$ and $g(x)=-1$ otherwise. Show that $I(f)\le I(g)$ for all monotone $f$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.boolean.influence
+  capability: apply
+  reason: Express influences by coefficients.
+exercises:
+- atom: comb.boolean.influence
+  capability: apply
+cue: named
+difficulty:
+- '2'
+- '2'

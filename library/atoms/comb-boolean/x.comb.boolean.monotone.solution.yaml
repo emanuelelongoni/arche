@@ -1,0 +1,31 @@
+id: x.comb.boolean.monotone.solution
+kind: solution
+cluster: comb-boolean
+status: draft
+title: The sum of the first coefficients
+gist: For a monotone function the total influence is the mean of the product of its value with the sum of all signs.
+body: |-
+  (a) By [[comb.boolean.influence]] (a) the functions $f$ and $D_if$ have the same coefficient at $\{i\}$. So $\hat f(\{i\})=E(x_iD_if(x))$. Let $y$ and $z$ be the points that agree with $x$ at all places except $i$, where $y_i=1$ and $z_i=-1$. In both cases $x_i=1$ and $x_i=-1$ we have $x_iD_if(x)=\frac{f(y)-f(z)}2$. As $f$ is monotone, this number is $0$ or $1$. So it is equal to its square $(D_if(x))^2$, and the mean is $\operatorname{Inf}_i(f)$.
+
+  (b) By (a) and [[ana.ineq.cauchy-schwarz]]
+  $$I(f)=\sum_{i=1}^n\hat f(\{i\})\le\sqrt n\Bigl(\sum_{i=1}^n\hat f(\{i\})^2\Bigr)^{1/2}\le\sqrt n,$$
+  since the squares of all coefficients have the sum $1$ by [[comb.boolean.expansion]] (b).
+
+  (c) By (a)
+  $$I(f)=\sum_{i=1}^nE\bigl(x_if(x)\bigr)=E\bigl((x_1+\cdots+x_n)f(x)\bigr)\le E\bigl(|x_1+\cdots+x_n|\bigr).$$
+  The function $g$ is monotone, and $(x_1+\cdots+x_n)g(x)=|x_1+\cdots+x_n|$ for all $x$. So for $g$ equality holds. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.comb.boolean.monotone
+requires:
+- atom: comb.boolean.influence
+  capability: apply
+  reason: Know the coefficients of the difference function.
+- atom: comb.boolean.expansion
+  capability: apply
+  reason: Use that the squares of the coefficients have the sum one.
+- atom: ana.ineq.cauchy-schwarz
+  capability: apply
+  reason: Bound a sum of n numbers by their squares.

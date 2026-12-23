@@ -1,0 +1,70 @@
+id: comb.boolean.linearity.proof
+kind: proof
+cluster: comb-boolean
+status: draft
+title: A sum of cubes and a sum of squares
+gist: The probability of acceptance is given by the cubes of the coefficients, and their squares have the sum one.
+body: |-
+  *The idea*
+
+  Written with signs, the test asks whether $f(x)f(y)=f(xy)$. The mean of the product of these three values is a sum of cubes of coefficients. If it is close to $1$, one coefficient must be close to $1$, and the function is close to the character that belongs to it.
+
+  *The argument*
+
+  Replace the element $0$ of $\mathbb F_2$ by the sign $1$ and the element $1$ by the sign $-1$. Then $\mathbb F_2^n$ becomes the group $\{-1,1\}^n$, sums become products, and $g$ becomes a yes-no function $f$. The test accepts if $f(x)f(y)=f(xy)$.
+
+  *Step 1.* The linear maps $\mathbb F_2^n\to\mathbb F_2$ become the functions $\chi_S$, and the distance between $g$ and the linear map that belongs to $S$ is $\frac{1-\hat f(S)}2$. A map between vector spaces over $\mathbb F_2$ is linear if and only if it is a homomorphism of groups. So the first claim is [[comb.boolean.expansion]] (c). The product $f(x)\chi_S(x)$ is $1$ if the two signs agree, and $-1$ otherwise. So its mean $\hat f(S)$ is $1-2P(f(x)\ne\chi_S(x))$.
+
+  *Step 2.* The test accepts with probability $\frac12+\frac12\sum_S\hat f(S)^3$. The number $f(x)f(y)f(xy)$ is $1$ if the test accepts, and $-1$ otherwise. So the probability is $\frac12+\frac12E(f(x)f(y)f(xy))$. Expand the three factors. As $\chi_U(xy)=\chi_U(x)\chi_U(y)$, and as $x$ and $y$ are independent,
+  $$E\bigl(f(x)f(y)f(xy)\bigr)=\sum_{S,T,U}\hat f(S)\hat f(T)\hat f(U)\,E(\chi_S\chi_U)\,E(\chi_T\chi_U).$$
+  Only the terms with $S=U=T$ are not $0$.
+
+  *Step 3.* If the test accepts with probability $1-\varepsilon$, some linear map has a distance of at most $\varepsilon$ from $g$. By the second step $\sum_S\hat f(S)^3=1-2\varepsilon$. Let $m$ be the largest of the numbers $\hat f(S)$. Since $\sum_S\hat f(S)^2=1$,
+  $$1-2\varepsilon=\sum_S\hat f(S)^3\le m\sum_S\hat f(S)^2=m.$$
+  For a set $S$ with $\hat f(S)=m$ the distance in the first step is $\frac{1-m}2\le\varepsilon$.
+
+  *Step 4.* If a linear map $\ell$ has the distance $\delta$ from $g$, the test accepts with probability at least $1-3\delta$. Each of the points $x$, $y$ and $x+y$ is uniformly distributed. So with probability at least $1-3\delta$ the functions $g$ and $\ell$ agree at all three points. In this case $g(x)+g(y)=\ell(x)+\ell(y)=\ell(x+y)=g(x+y)$. $\blacksquare$
+
+  *Remarks*
+
+  The test looks at three values only, whatever $n$ is. It does not find the linear map. If $\varepsilon<\frac14$, there is only one such map. For two different linear maps differ at exactly half of all points, and so they cannot both have a distance less than $\frac14$ from $g$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.boolean.linearity
+requires:
+- atom: comb.boolean.expansion
+  capability: apply
+  reason: Expand the function, use the sum of squares and the list of homomorphisms.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The linear maps $\mathbb F_2^n\to\mathbb F_2$ become the functions $\chi_S$, and the distance between
+    $g$ and the linear map that belongs to $S$ is $\frac{1-\hat f(S)}2$.
+  title: Linear maps and coefficients
+- id: s2
+  output: The test accepts with probability $\frac12+\frac12\sum_S\hat f(S)^3$.
+  title: The probability of acceptance
+- id: s3
+  output: If the test accepts with probability $1-\varepsilon$, some linear map has a distance of at most $\varepsilon$
+    from $g$.
+  title: A large coefficient
+  after:
+  - s1
+  - s2
+- id: s4
+  output: If a linear map $\ell$ has the distance $\delta$ from $g$, the test accepts with probability at least
+    $1-3\delta$.
+  title: The converse
+hypotheses:
+- hypothesis: $x$ and $y$ are uniform and independent
+  used_in:
+  - s2
+  - s4

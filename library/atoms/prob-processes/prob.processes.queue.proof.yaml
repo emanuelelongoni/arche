@@ -13,7 +13,7 @@ body: |-
 
   Let $P$ be the infinite stochastic matrix of $Y$, and write distributions as rows.
 
-  *Step 1.* $\pi$ is stationary for $X$ exactly if $\pi P=\pi$. If $X_0$ has the distribution $\pi$, then $X_t$ has the distribution $\sum_ne^{-at}\frac{(at)^n}{n!}\pi P^n$ with $a=\lambda+\mu$. If $\pi P=\pi$, this is $\pi$. Conversely, let it be $\pi$ for all $t$. Subtract $\pi$ and divide by $t$. The terms with $n\ge2$ have a total mass of at most $\frac{(at)^2}2$. So for $t\to0$ we get $a(\pi P-\pi)=0$.
+  *Step 1.* $\pi$ is stationary for $X$ exactly if $\pi P=\pi$. For every distribution $\pi$ there is such a process with $X_0$ distributed by $\pi$: choose $Y_0$, independent tosses of a coin for the steps of $Y$, and an independent Poisson process. If $X_0$ has the distribution $\pi$, then $X_t$ has the distribution $\sum_ne^{-at}\frac{(at)^n}{n!}\pi P^n$ with $a=\lambda+\mu$. If $\pi P=\pi$, this is $\pi$. Conversely, let it be $\pi$ for all $t$. Subtract $\pi$ and divide by $t$. The terms with $n\ge2$ have a total mass of at most $\frac{(at)^2}2$. So for $t\to0$ we get $a(\pi P-\pi)=0$.
 
   *Step 2.* $\pi P=\pi$ holds exactly if $\lambda\pi_k=\mu\pi_{k+1}$ for all $k\ge0$. The equations $\pi P=\pi$ say that $a\pi_0=\mu\pi_0+\mu\pi_1$ and $a\pi_k=\lambda\pi_{k-1}+\mu\pi_{k+1}$ for $k\ge1$. The first one is $\lambda\pi_0=\mu\pi_1$. The others say that $\lambda\pi_k-\mu\pi_{k+1}=\lambda\pi_{k-1}-\mu\pi_k$. Use induction.
 
@@ -48,3 +48,13 @@ steps:
   title: The distribution
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Processes/Queue.lean
+  declaration: Arche.Lessons.Processes.Queue.queue
+  scope: 'Both parts for all rates λ, μ > 0. A distribution π is stationary if in every model (a chain Y with the
+    given transition probabilities and an independent Poisson process N with the rate λ + μ, on any probability
+    space) X_t = Y_{N_t} has the distribution π for all t, provided that X_0 has it; that such a model exists for
+    every π, which the uniqueness and part (b) need and the text does not mention, is proved by independent tosses
+    of a coin (QueueModel.lean). As in the text: the Poisson mean of π P^n for the infinite matrix, the bound (at)²/2
+    for the terms with n ≥ 2 and t → 0, the balance λπ_k = μπ_{k+1} by induction, and the geometric series, with
+    the mean ρ/(1-ρ). The numbers in the remark are not formalised.'

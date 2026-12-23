@@ -13,9 +13,9 @@ body: |-
 
   *Step 1.* Let $g_\delta$ be the density of the normal distribution with the mean $0$ and the variance $\delta$. Then $e^{\theta x-\theta^2\delta/2}g_\delta(x)=g_\delta(x-\theta\delta)$, because $\theta x-\frac{\theta^2\delta}2-\frac{x^2}{2\delta}=-\frac{(x-\theta\delta)^2}{2\delta}$.
 
-  *Step 2.* $Q$ is a probability and $W$ is a Brownian motion for $Q$. Let $0=t_0<\cdots<t_m=T$, $\delta_j=t_j-t_{j-1}$ and $\Delta_j=B_{t_j}-B_{t_{j-1}}$. Then $e^{\theta B_T-\theta^2T/2}=\prod_je^{\theta\Delta_j-\theta^2\delta_j/2}$. For $P$ the vector $(\Delta_j)$ has the density $\prod g_{\delta_j}(x_j)$. So for $Q$ it has the density $\prod g_{\delta_j}(x_j-\theta\delta_j)$ by the first step. Its integral is $1$. So the increments $\Delta_j-\theta\delta_j$ of $W$ are independent for $Q$ and normally distributed with the mean $0$ and the variance $\delta_j$. The paths of $W$ are continuous where those of $B$ are, and $Q(A)=0$ if $P(A)=0$.
+  *Step 2.* $Q$ is a probability and $W$ is a Brownian motion for $Q$. A partition that ends before $T$ can be extended by the point $T$. So let $0=t_0<\cdots<t_m=T$, $\delta_j=t_j-t_{j-1}$ and $\Delta_j=B_{t_j}-B_{t_{j-1}}$. Then $e^{\theta B_T-\theta^2T/2}=\prod_je^{\theta\Delta_j-\theta^2\delta_j/2}$. For $P$ the vector $(\Delta_j)$ has the density $\prod g_{\delta_j}(x_j)$. So for $Q$ it has the density $\prod g_{\delta_j}(x_j-\theta\delta_j)$ by the first step. Its integral is $1$. So the increments $\Delta_j-\theta\delta_j$ of $W$ are independent for $Q$ and normally distributed with the mean $0$ and the variance $\delta_j$. The paths of $W$ are continuous where those of $B$ are, and $Q(A)=0$ if $P(A)=0$.
 
-  *Step 3.* The statement on the infinite interval holds. By [[prob.brownian.scaling]] $\frac{B_t}t\to0$ almost surely. The set of the paths with $\frac{x(t)}t\to0$ has the probability $1$ for Brownian motion and $0$ for Brownian motion with the drift $\theta\ne0$. So the second distribution has no density with respect to the first. $\blacksquare$
+  *Step 3.* The statement on the infinite interval holds. By [[prob.brownian.scaling]] $\frac{B_t}t\to0$ almost surely. The set of the paths with $\frac{x(n)}n\to0$ for the integers $n\to\infty$ depends on countably many times only, so it is an event. It has the probability $1$ for Brownian motion and $0$ for Brownian motion with the drift $\theta\ne0$. So the second distribution has no density with respect to the first. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -42,3 +42,13 @@ steps:
 - id: s3
   output: The statement on the infinite interval holds.
   title: The infinite interval
+lean:
+  path: lean/Arche/Lessons/Processes/Girsanov.lean
+  declaration: Arche.Lessons.Processes.Girsanov.girsanov
+  scope: 'The whole statement. Brownian motion on [0,T] is the library''s definition with all times at most T, both
+    for B and for W_t = B_t - θt with respect to Q; as in the text, the square is completed in one normal density,
+    and the factor is a product over the increments of a partition that ends in T (other partitions are extended
+    by T). For the infinite interval: almost surely B_t/t → 0 and (W_t+θt)/t → θ, there is an event about paths
+    with the probability 1 for B and 0 for W_t+θt, and neither distribution on the paths has a density with respect
+    to the other. This event uses only the integers t, because the set of all functions x on [0,∞) with x(t)/t →
+    0 does not belong to the product σ-algebra on the paths.'

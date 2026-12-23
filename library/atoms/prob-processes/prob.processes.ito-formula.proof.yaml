@@ -18,9 +18,9 @@ body: |-
 
   *Step 2.* The first sum tends to $\int_0^Tf'(B_t)dB_t$ in $L^2$. The process $f'(B_t)$ is bounded and has continuous paths. The sum is the integral of the simple process with the values $f'(b_i)$ on $(t_i,t_{i+1}]$, and these processes converge to $f'(B_t)$ in $L^2$. Use the isometry in [[prob.processes.ito]].
 
-  *Step 3.* In $L^2$ the sum $\sum_if''(b_i)\bigl(\Delta_i^2-\frac Tn\bigr)$ tends to $0$. The variable $\Delta_i^2-\frac Tn$ is independent of $\mathcal F_{t_i}$ and has the mean $0$ and the variance $\frac{2T^2}{n^2}$. So the terms are orthogonal, and the mean of the square of the sum is at most $\sup|f''|^2\cdot n\cdot\frac{2T^2}{n^2}$.
+  *Step 3.* In $L^2$ the sum $\sum_if''(b_i)\bigl(\Delta_i^2-\frac Tn\bigr)$ tends to $0$. The variable $\Delta_i^2-\frac Tn$ is independent of $\mathcal F_{t_i}$ and has the mean $0$. Its variance is $\frac{2T^2}{n^2}$, because $E(\Delta_i^4)=3\frac{T^2}{n^2}$ for a normal distribution with the variance $\frac Tn$. So the terms are orthogonal, and the mean of the square of the sum is at most $\sup|f''|^2\cdot n\cdot\frac{2T^2}{n^2}$.
 
-  *Step 4.* $R_n$ tends to $0$ in probability. On $[0,T]$ each path is bounded and uniformly continuous, and $f''$ is uniformly continuous on bounded intervals. So $\omega_n\to0$ for each path. The sums $\sum_i\Delta_i^2$ have the mean $T$. For $\varepsilon,K>0$ the probability of $\omega_n\sum\Delta_i^2>\varepsilon$ is at most $P(\omega_n>\frac\varepsilon K)+\frac TK$. Let $n\to\infty$ and then $K\to\infty$.
+  *Step 4.* $R_n$ tends to $0$ in probability. On $[0,T]$ each path is bounded and uniformly continuous, and $f''$ is uniformly continuous on bounded intervals. So $\omega_n\to0$ for each path. The largest value of $|f''(a+sd)-f''(a)|$ over $0\le s\le1$ is a continuous function of $(a,d)$, so $\omega_n$ is a random variable. The sums $\sum_i\Delta_i^2$ have the mean $T$. For $\varepsilon,K>0$ the probability of $\omega_n\sum\Delta_i^2>\varepsilon$ is at most $P(\omega_n>\frac\varepsilon K)+\frac TK$. Let $n\to\infty$ and then $K\to\infty$.
 
   *Step 5.* The formula holds. The sums $\sum_if''(b_i)\frac Tn$ tend to $\int_0^Tf''(B_t)dt$ for each path, since the integrand is continuous. So the right side in the first step tends in probability to the right side of the formula. The left side does not depend on $n$. $\blacksquare$
 source:
@@ -64,3 +64,14 @@ steps:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Processes/ItoFormula.lean
+  declaration: Arche.Lessons.Processes.ItoFormula.ito_formula
+  scope: 'The whole statement: for a Brownian motion with continuous paths, f twice continuously differentiable
+    with bounded f'' and f'''', and T > 0, the process f''(B_t) is in the closure of the simple processes and the
+    formula holds almost surely, with the integral constructed for prob.processes.ito (the only linear map with
+    the two properties there). The five steps of the text (the first and the third in ItoSquares.lean), with n+1
+    in place of n intervals: Taylor''s formula with the bound by ω_n and the sum of the squares, the first sum in
+    L² by the isometry, the orthogonal terms with the variance 2T²/n², the remainder in probability with the bound
+    P(ω_n ≥ ε/K) + T/K, and the Riemann sums for each path. That ω_n is a random variable, which the text does not
+    mention, is proved from the continuity of the largest value over a compact interval.'

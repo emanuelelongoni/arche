@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* Part (b) holds. Let $H^n_t=H_{iT/n}$ for $\frac{iT}n<t\le\frac{(i+1)T}n$. These processes are simple. As the paths are continuous, $H^n_t\to H_t$ for all $t\in(0,T]$. As $H$ is bounded, the convergence also holds in $L^2([0,T]\times\Omega)$.
 
-  *Step 4.* Part (c) holds. For simple $H$ we may assume that $s$ and $t$ are points of the partition. Then $M_t-M_s$ is a sum of terms $\xi_i\Delta_i$ with $t_i\ge s$, and $E(\xi_i\Delta_i\mid\mathcal F_{t_i})=0$. The paths of $M_t=\sum_i\xi_i(B_{\min(t,t_{i+1})}-B_{\min(t,t_i)})$ are continuous. In general choose simple $H^n\to H$ with $\|H^n-H^{n+1}\|\le4^{-n}$. The conditional mean is continuous on $L^2$, so the equation for conditional means carries over. For the martingales $M^n$ of $H^n$, [[prob.martingales.doob]] on finite sets of times, and then the continuity of the paths, give
+  *Step 4.* Part (c) holds. For simple $H$ the process $H1_{[0,t]}$ is simple, and multiplication by $1_{[0,t]}$ does not increase the norm in $L^2([0,T]\times\Omega)$. So $H1_{[0,t]}\in\mathcal H$ for every $H\in\mathcal H$, and $M_t$ is defined. For simple $H$ we may assume that $s$ and $t$ are points of the partition. Then $M_t-M_s$ is a sum of terms $\xi_i\Delta_i$ with $t_i\ge s$, and $E(\xi_i\Delta_i\mid\mathcal F_{t_i})=0$. The paths of $M_t=\sum_i\xi_i(B_{\min(t,t_{i+1})}-B_{\min(t,t_i)})$ are continuous. In general choose simple $H^n\to H$ with $\|H^n-H^{n+1}\|\le4^{-n}$. The conditional mean is continuous on $L^2$, so the equation for conditional means carries over. For the martingales $M^n$ of $H^n$, [[prob.martingales.doob]] on finite sets of times, and then the continuity of the paths, give
   $$E\Bigl(\sup_{t\le T}|M^n_t-M^{n+1}_t|^2\Bigr)\le4\cdot16^{-n}.$$
   So the sum of the numbers $\sup_t|M^n_t-M^{n+1}_t|$ has a finite mean. Almost surely the paths of $M^n$ converge uniformly, and the limit is continuous. For each $t$ it is almost surely $M_t$. On the exceptional set take the path $0$. $\blacksquare$
 source:
@@ -53,3 +53,14 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Processes/Ito.lean
+  declaration: Arche.Lessons.Processes.Ito.ito
+  scope: 'All three parts, for a Brownian motion with continuous paths, σ-algebras that contain the events of probability
+    0, and the closure of the simple processes in L²([0,T]×Ω): the linear extension with the isometry exists, is
+    unique among all linear maps and has mean 0; bounded adapted processes with continuous paths are in the closure;
+    E(M_t|F_s)=M_s and there is a version with all paths continuous. The steps are those of the text, in the files
+    SimpleIntegral, ItoExtension, ItoProcesses and ItoPaths; added are the fact that H·1_[0,t] is again in the closure,
+    and the L² inequality of Doob (prob.martingales.doob), which is taken from the library TauCeti for finite sets
+    of times. The almost sure convergence uses that the sum of 4^n sup|M^n-M^(n+1)|² has a finite mean, instead
+    of the sum of the suprema.'

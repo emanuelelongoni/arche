@@ -1,0 +1,55 @@
+id: ana.interpolation.schur-test.proof
+kind: proof
+cluster: ana-interpolation
+status: draft
+title: Share the kernel between two factors
+gist: The kernel is split into two powers, a weight is inserted, and Hölder's inequality is used in one variable.
+body: |-
+  *The idea*
+
+  Write $K=K^{1/p'}K^{1/p}$ and give one factor to a weight and the other factor to $f$.
+
+  *The argument*
+
+  *Step 1.* For almost all $x$
+  $$\Bigl(\int K(x,y)|f(y)|\,d\nu(y)\Bigr)^p\le A^{p/p'}u(x)^p\int K(x,y)\,\frac{|f(y)|^p}{w(y)^p}\,d\nu(y).$$
+  Write $K|f|=\bigl(K^{1/p'}w\bigr)\cdot\bigl(K^{1/p}\frac{|f|}w\bigr)$. By Hölder's inequality the left side is at most
+  $$\Bigl(\int Kw^{p'}\,d\nu\Bigr)^{p/p'}\int K\,\frac{|f|^p}{w^p}\,d\nu,$$
+  and the first condition bounds the first factor by $A^{p/p'}u(x)^p$.
+
+  *Step 2.* The theorem holds. Integrate Step 1 over $x$. By [[ana.measure.fubini]] and the second condition
+  $$\int\Bigl(\int K|f|\,d\nu\Bigr)^pd\mu\le A^{p/p'}\int\frac{|f(y)|^p}{w(y)^p}\Bigl(\int K(x,y)u(x)^p\,d\mu(x)\Bigr)d\nu(y)\le A^{p/p'}B\,\|f\|_p^p.$$
+  So the inner integral on the left is finite for almost all $x$, and the $p$-th root gives the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.interpolation.schur-test
+requires:
+- atom: ana.ineq.holder
+  capability: recognise
+  reason: Know Hölder's inequality, which holds in the same form for integrals.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Exchange the order of integration.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For almost all $x$ $\Bigl(\int K(x,y)|f(y)|\,d\nu(y)\Bigr)^p\le A^{p/p'}u(x)^p\int K(x,y)\,\frac{|f(y)|^p}{w(y)^p}\,d\nu(y)$.
+  title: One value of the operator
+- id: s2
+  output: The theorem holds.
+  title: The norm
+  after:
+  - s1
+hypotheses:
+- hypothesis: the first condition on the weights
+  used_in:
+  - s1
+- hypothesis: the second condition on the weights
+  used_in:
+  - s2

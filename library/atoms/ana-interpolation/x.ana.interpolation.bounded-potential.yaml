@@ -1,0 +1,28 @@
+id: x.ana.interpolation.bounded-potential
+kind: problem
+cluster: ana-interpolation
+status: draft
+title: When is a potential bounded?
+gist: At the other end of the range of exponents the size of level sets decides whether a potential is bounded.
+body: |-
+  Let $0<\alpha<n$ and $p=\frac n\alpha$, and let $I_\alpha$ be as in [[ana.interpolation.hardy-littlewood-sobolev]].
+
+  (a) Show that there is $C$ with $|(I_\alpha f)(x)|\le C\|f\|_{p,1}$ for all $f\in L^{p,1}(\mathbb R^n)$ and all $x$.
+
+  (b) Show that for some $f\in L^p(\mathbb R^n)$ with $f\ge0$ the function $I_\alpha f$ is not bounded, even if a set of measure $0$ is left out.
+
+  For (b) consider $\dfrac{|x|^{-\alpha}}{\ln\frac1{|x|}}$ near $0$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.interpolation.weak-spaces
+  capability: apply
+  reason: Compute the size of a power of the distance in a weak space.
+exercises:
+- atom: ana.interpolation.lorentz
+  capability: apply
+cue: hinted
+difficulty:
+- idea

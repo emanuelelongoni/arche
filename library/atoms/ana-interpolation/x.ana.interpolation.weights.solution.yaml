@@ -1,0 +1,46 @@
+id: x.ana.interpolation.weights.solution
+kind: solution
+cluster: ana-interpolation
+status: draft
+title: Conjugate with a complex power of the quotient
+gist: The change of the weight is moved into the operator, so that only one space is left.
+body: |-
+  *The argument*
+
+  Let $m(x)=\frac{w_1(x)}{w_0(x)}>0$, and for a complex number $z$ let $m^z$ be the vector with the entries $m(x)^z=e^{z\ln m(x)}$.
+
+  *Step 1.* The matrices $T_zf=m^{z/2}\,T(m^{-z/2}f)$, where products of vectors are taken entry by entry, satisfy the conditions of [[ana.interpolation.stein]] on analyticity and growth. Here $X=Y=\{1,\ldots,n\}$, and both measures give the point $x$ the weight $w_0(x)$. The entries of $T_z$ are $m(x)^{z/2}T(x,y)m(y)^{-z/2}$. They are holomorphic in $z$ and bounded for $0\le\operatorname{Re}z\le1$. The integrals in the theorem are finite linear combinations of these entries.
+
+  *Step 2.* For all $f$ and all real $y$ we have $\|T_{iy}f\|_{w_0}\le M_0\|f\|_{w_0}$ and $\|T_{1+iy}f\|_{w_0}\le M_1\|f\|_{w_0}$. The numbers $m(x)^{iy/2}$ have the absolute value $1$. So $\|T_{iy}f\|_{w_0}=\|T(m^{-iy/2}f)\|_{w_0}\le M_0\|f\|_{w_0}$. For the other edge note that $\|m^{1/2}g\|_{w_0}=\|g\|_{w_1}$ for all $g$. So
+  $$\|T_{1+iy}f\|_{w_0}=\|T(m^{-(1+iy)/2}f)\|_{w_1}\le M_1\|m^{-1/2}f\|_{w_1}=M_1\|f\|_{w_0}.$$
+
+  *Step 3.* The claim holds. By [[ana.interpolation.stein]] with $p_0=p_1=q_0=q_1=2$ and $a=0$ we have $\|T_\theta f\|_{w_0}\le M_0^{1-\theta}M_1^\theta\|f\|_{w_0}$ for all $f$. Put $f=m^{\theta/2}g$. Since $w_0m^\theta=w_\theta$, we have $\|m^{\theta/2}g\|_{w_0}=\|g\|_{w_\theta}$ and $\|T_\theta f\|_{w_0}=\|m^{\theta/2}Tg\|_{w_0}=\|Tg\|_{w_\theta}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.interpolation.weights
+requires:
+- atom: ana.interpolation.stein
+  capability: apply
+  reason: Interpolate the family of matrices.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matrices $T_zf=m^{z/2}\,T(m^{-z/2}f)$, where products of vectors are taken entry by entry, satisfy
+    the conditions of [[ana.interpolation.stein]] on analyticity and growth.
+  title: The family
+- id: s2
+  output: For all $f$ and all real $y$ we have $\|T_{iy}f\|_{w_0}\le M_0\|f\|_{w_0}$ and $\|T_{1+iy}f\|_{w_0}\le
+    M_1\|f\|_{w_0}$.
+  title: The two edges
+  after:
+  - s1
+- id: s3
+  output: The claim holds.
+  title: The result
+  after:
+  - s1
+  - s2

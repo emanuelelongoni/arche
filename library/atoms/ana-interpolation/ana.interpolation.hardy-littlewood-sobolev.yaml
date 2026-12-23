@@ -1,0 +1,32 @@
+id: ana.interpolation.hardy-littlewood-sobolev
+kind: statement
+cluster: ana-interpolation
+status: draft
+title: Potentials improve the exponent
+gist: Averaging a function with a power of the distance as weight maps one space of functions into another with
+  a larger exponent that is fixed by the power.
+body: |-
+  (Hardy, Littlewood, Sobolev) Let $n\ge1$ and $0<\alpha<n$. For a measurable function $f$ on $\mathbb R^n$ let
+  $$(I_\alpha f)(x)=\int\frac{f(y)}{|x-y|^{n-\alpha}}\,dy.$$
+
+  (a) Let $1<p<\frac n\alpha$ and $\frac1q=\frac1p-\frac\alpha n$. There is a constant $C$ that depends only on $n$, $\alpha$ and $p$ such that for every $f\in L^p(\mathbb R^n)$ the integral converges absolutely for almost all $x$, and
+  $$\|I_\alpha f\|_q\le C\|f\|_p.$$
+
+  (b) For $p=1$ let $q=\frac n{n-\alpha}$. There is a constant $C$ that depends only on $n$ and $\alpha$ such that for every $f\in L^1(\mathbb R^n)$ the integral converges absolutely for almost all $x$, and
+  $$\lambda(\{x:|(I_\alpha f)(x)|>t\})\le\Bigl(\frac{C\|f\|_1}t\Bigr)^q\qquad\text{for all }t>0.$$
+
+  The kernel $|x|^{\alpha-n}$ belongs to the weak space $L^{n/(n-\alpha),\infty}(\mathbb R^n)$ but to no $L^s(\mathbb R^n)$. So (a) is what [[ana.interpolation.young]] would say if a function of the weak space were allowed there.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the norms of functions on the space.
+- atom: ana.interpolation.weak-spaces
+  capability: read
+  reason: Know what a weak bound says.
+- atom: ana.sobolev.sobolev
+  capability: recognise
+  reason: Compare with the inequality for a function and its derivatives.

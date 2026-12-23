@@ -1,0 +1,61 @@
+id: ana.interpolation.young.proof
+kind: proof
+cluster: ana-interpolation
+status: draft
+title: Three factors in Hölder's inequality
+gist: The integrand is written as a product of three factors, of which one contains both functions and the others
+  only one.
+body: |-
+  *The idea*
+
+  The product $|f(y)|^p|g(x-y)|^q$ is easy to integrate over $x$ and $y$. So we let this product appear with the exponent $\frac1r$, and we estimate the remaining powers of $|f|$ and $|g|$ separately.
+
+  *The argument*
+
+  *Step 1.* The theorem holds for $r=\infty$. In this case $\frac1p+\frac1q=1$. Hölder's inequality gives $\int|f(y)||g(x-y)|\,dy\le\|f\|_p\|g\|_q$ for every $x$, since $y\mapsto g(x-y)$ has the same norm as $g$.
+
+  *Step 2.* Let $r<\infty$. For every $x$
+  $$\Bigl(\int|f(y)||g(x-y)|\,dy\Bigr)^r\le\|f\|_p^{r-p}\,\|g\|_q^{r-q}\int|f(y)|^p|g(x-y)|^q\,dy.$$
+  We have $p,q<\infty$, since otherwise $1+\frac1r\le1$. From $q\ge1$ we get $\frac1p\ge\frac1r$, so $p\le r$, and in the same way $q\le r$. The numbers
+  $$\frac1r,\qquad\frac1p-\frac1r=\frac{r-p}{pr},\qquad\frac1q-\frac1r=\frac{r-q}{qr}$$
+  are not negative, and their sum is $1$. We write
+  $$|f(y)||g(x-y)|=\bigl(|f(y)|^p|g(x-y)|^q\bigr)^{1/r}\cdot|f(y)|^{1-p/r}\cdot|g(x-y)|^{1-q/r}$$
+  and use Hölder's inequality with the exponents $r$, $\frac{pr}{r-p}$ and $\frac{qr}{r-q}$. If $p=r$, the second factor is $1$ and is left out. If $q=r$, the third one is left out. The norm of the second factor is $\|f\|_p^{(r-p)/r}$, and that of the third one is $\|g\|_q^{(r-q)/r}$. The $r$-th power is the claim.
+
+  *Step 3.* The theorem holds for $r<\infty$. We integrate the inequality of Step 2 over $x$. By [[ana.measure.fubini]]
+  $$\iint|f(y)|^p|g(x-y)|^q\,dy\,dx=\|f\|_p^p\,\|g\|_q^q.$$
+  So the integral over $x$ of the left side is at most $\|f\|_p^r\|g\|_q^r$. In particular $\int|f(y)||g(x-y)|\,dy$ is finite for almost all $x$. Since $|(f*g)(x)|$ is at most this integral, the inequality follows. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.interpolation.young
+requires:
+- atom: ana.ineq.holder
+  capability: recognise
+  reason: Know Hölder's inequality, which holds in the same form for integrals.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate the first factor over both variables.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The theorem holds for $r=\infty$.
+  title: The case of a bounded result
+- id: s2
+  output: Let $r<\infty$.
+  title: Three factors
+- id: s3
+  output: The theorem holds for $r<\infty$.
+  title: The integral over x
+  after:
+  - s2
+hypotheses:
+- hypothesis: the equation for the exponents
+  used_in:
+  - s1
+  - s2

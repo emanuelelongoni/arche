@@ -1,0 +1,25 @@
+id: ana.interpolation.grothendieck
+kind: statement
+cluster: ana-interpolation
+status: draft
+title: Grothendieck's inequality
+gist: If a matrix gives at most one for all choices of signs, then it gives at most a fixed constant for all choices
+  of unit vectors in any dimension.
+body: |-
+  (Grothendieck, with the constant of Krivine) Let $(a_{ij})$ be a real $m\times n$ matrix with
+  $$\Bigl|\sum_{i=1}^m\sum_{j=1}^na_{ij}s_it_j\Bigr|\le1\qquad\text{for all }s_i,t_j\in\{1,-1\}.$$
+  Then for every real inner product space $H$ and all vectors $x_1,\ldots,x_m,y_1,\ldots,y_n\in H$ of length at most $1$
+  $$\Bigl|\sum_{i=1}^m\sum_{j=1}^na_{ij}\langle x_i,y_j\rangle\Bigr|\le\frac\pi{2\ln(1+\sqrt2)}.$$
+
+  The constant is about $1.7822$. It does not depend on $m$, $n$ or $H$. The smallest possible constant for all matrices is not known. By [[ana.interpolation.false-constant-one]] it is at least $\sqrt2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.hilbert
+  capability: read
+  reason: Know inner products and unit vectors.
+- atom: ana.interpolation.gaussian-signs
+  capability: recognise
+  reason: Know how to turn vectors into signs.

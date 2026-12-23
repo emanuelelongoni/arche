@@ -1,0 +1,33 @@
+id: ana.interpolation.false-potential-endpoint.witness
+kind: witness
+cluster: ana-interpolation
+status: draft
+title: The potential of an interval
+gist: The potential of the unit interval decays like one over the square root of the distance, and the square of
+  this is not integrable.
+body: |-
+  Let $n=1$ and $\alpha=\frac12$, so $q=2$. Let $f=1_{[0,1]}$. Then $\|f\|_1=1$. For $x>1$ and $0\le y\le1$ we have $0\le x-y\le x$, so
+  $$(I_{1/2}f)(x)=\int_0^1\frac{dy}{\sqrt{x-y}}\ge\frac1{\sqrt x}.$$
+  Hence $\int|I_{1/2}f|^2\ge\int_1^\infty\frac{dx}x=\infty$.
+
+  *What is true*
+
+  The function $I_{1/2}f$ is in the weak space $L^{2,\infty}(\mathbb R)$, as (b) of [[ana.interpolation.hardy-littlewood-sobolev]] says for all integrable functions. The Hilbert transform is also not bounded on $L^1$, see [[ana.sobolev.false-l1]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.interpolation.false-potential-endpoint
+requires:
+- atom: ana.interpolation.false-potential-endpoint
+  capability: read
+  reason: Test the claim on the line.
+- atom: ana.interpolation.hardy-littlewood-sobolev
+  capability: recognise
+  reason: Compare with the weak bound.
+- atom: ana.sobolev.false-l1
+  capability: recognise
+  reason: See another operator that is not bounded on integrable functions.
+parts:
+- id: what-is-true
+  title: What is true

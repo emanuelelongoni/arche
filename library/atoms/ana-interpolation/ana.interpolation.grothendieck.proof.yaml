@@ -1,0 +1,63 @@
+id: ana.interpolation.grothendieck.proof
+kind: proof
+cluster: ana-interpolation
+status: draft
+title: Bend the vectors before taking signs
+gist: Random signs turn an inner product into an arcsine, so the vectors are first replaced by others whose inner
+  products are sines.
+body: |-
+  *The idea*
+
+  (Krivine) With $s_i=\operatorname{sgn}\langle g,x_i\rangle$ and $t_j=\operatorname{sgn}\langle g,y_j\rangle$ the average of $s_it_j$ is $\frac2\pi\arcsin\langle x_i,y_j\rangle$ and not a multiple of $\langle x_i,y_j\rangle$. So we use other unit vectors $u_i,v_j$ with $\langle u_i,v_j\rangle=\sin(c\langle x_i,y_j\rangle)$.
+
+  *The argument*
+
+  Let $c=\ln(1+\sqrt2)$. Then $\sinh c=\frac12\bigl((1+\sqrt2)-(\sqrt2-1)\bigr)=1$, and $0<c<\frac\pi2$.
+
+  *Step 1.* We may assume that all $x_i$ and $y_j$ are unit vectors in some $\mathbb R^N$. The vectors span a subspace of finite dimension, which has an orthonormal basis. So let them be in $\mathbb R^{N'}$. Replace $x_i$ by $(x_i,\sqrt{1-|x_i|^2},0)$ and $y_j$ by $(y_j,0,\sqrt{1-|y_j|^2})$ in $\mathbb R^{N'+2}$. These are unit vectors with the same inner products $\langle x_i,y_j\rangle$.
+
+  *Step 2.* There are $N_1\ge1$ and unit vectors $u_i,v_j\in\mathbb R^{N_1}$ with $\langle u_i,v_j\rangle=\sin(c\langle x_i,y_j\rangle)$ for all $i,j$. For $x\in\mathbb R^N$ and $k\ge1$ let $x^{(k)}$ be the vector with the $N^k$ coordinates $x_{l_1}x_{l_2}\cdots x_{l_k}$, where $1\le l_1,\ldots,l_k\le N$. Then $\langle x^{(k)},y^{(k)}\rangle=\langle x,y\rangle^k$, by multiplying out the power of the sum. In the Hilbert space of square-summable sequences let
+  $$u(x)=\Bigl(\sqrt{\tfrac{c^{2k+1}}{(2k+1)!}}\;x^{(2k+1)}\Bigr)_{k\ge0},\qquad v(y)=\Bigl((-1)^k\sqrt{\tfrac{c^{2k+1}}{(2k+1)!}}\;y^{(2k+1)}\Bigr)_{k\ge0},$$
+  where the coordinates of all blocks are written one after the other. For unit vectors $x$ and $y$
+  $$|u(x)|^2=|v(y)|^2=\sum_{k\ge0}\frac{c^{2k+1}}{(2k+1)!}=\sinh c=1,\qquad\langle u(x),v(y)\rangle=\sum_{k\ge0}(-1)^k\frac{(c\langle x,y\rangle)^{2k+1}}{(2k+1)!}=\sin(c\langle x,y\rangle).$$
+  Let $u_i=u(x_i)$ and $v_j=v(y_j)$. They span a space of finite dimension, which we identify with some $\mathbb R^{N_1}$ by an orthonormal basis.
+
+  *Step 3.* The theorem holds. For $g\in\mathbb R^{N_1}$ let $s_i=\operatorname{sgn}\langle g,u_i\rangle$ and $t_j=\operatorname{sgn}\langle g,v_j\rangle$. By assumption $\bigl|\sum a_{ij}s_it_j\bigr|\le1$ for each $g$. We integrate over $g$ with the measure $\gamma$ of [[ana.interpolation.gaussian-signs]]. The average of $s_it_j$ is $\frac2\pi\arcsin(\sin(c\langle x_i,y_j\rangle))=\frac{2c}\pi\langle x_i,y_j\rangle$, because $|c\langle x_i,y_j\rangle|\le c<\frac\pi2$. So
+  $$\frac{2c}\pi\,\Bigl|\sum_{i,j}a_{ij}\langle x_i,y_j\rangle\Bigr|\le1.\qquad\blacksquare$$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.interpolation.grothendieck
+requires:
+- atom: ana.interpolation.gaussian-signs
+  capability: apply
+  reason: Compute the average product of random signs.
+- atom: ana.measure.hilbert
+  capability: apply
+  reason: Work with square-summable sequences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that all $x_i$ and $y_j$ are unit vectors in some $\mathbb R^N$.
+  title: Unit vectors in finite dimension
+- id: s2
+  output: There are $N_1\ge1$ and unit vectors $u_i,v_j\in\mathbb R^{N_1}$ with $\langle u_i,v_j\rangle=\sin(c\langle
+    x_i,y_j\rangle)$ for all $i,j$.
+  title: New vectors
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: Signs
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: the bound for all signs
+  used_in:
+  - s3

@@ -1,0 +1,30 @@
+id: ana.interpolation.stein
+kind: statement
+cluster: ana-interpolation
+status: draft
+title: Interpolation with a family of operators
+gist: If operators depend analytically on a parameter in a strip and are bounded on its two edges, then the operators
+  inside are bounded between intermediate spaces.
+body: |-
+  (Stein) Let $\mu,\nu$ be $\sigma$-finite measures on $X$ and $Y$. Call a complex function on $X$ *simple* if it has finitely many values and is $0$ outside of a set of finite measure. Let $S=\{z\in\mathbb C:0\le\operatorname{Re}z\le1\}$. For every $z\in S$ let $T_z$ be a linear map from the simple functions on $X$ to the measurable functions on $Y$. Suppose that for all $A\subseteq X$ and $B\subseteq Y$ of finite measure the following holds: $T_z1_A$ is integrable over $B$ for each $z\in S$, and the function
+  $$z\mapsto\int_BT_z1_A\,d\nu$$
+  is continuous on $S$, holomorphic in the interior of $S$, and at most $c_1e^{c_1|\operatorname{Im}z|}$ in absolute value, for some $c_1$ that may depend on $A$ and $B$.
+
+  Let $1\le p_0,p_1,q_0,q_1\le\infty$, $M_0,M_1>0$ and $a\ge0$. Suppose that for all simple $f$ and all real $y$
+  $$\|T_{iy}f\|_{q_0}\le M_0e^{a|y|}\|f\|_{p_0},\qquad\|T_{1+iy}f\|_{q_1}\le M_1e^{a|y|}\|f\|_{p_1}.$$
+
+  Let $0<\theta<1$ and $\frac1p=\frac{1-\theta}{p_0}+\frac\theta{p_1}$, $\frac1q=\frac{1-\theta}{q_0}+\frac\theta{q_1}$. Then for all simple $f$
+  $$\|T_\theta f\|_q\le e^{a\sqrt{\theta(1-\theta)}}\,M_0^{1-\theta}M_1^\theta\,\|f\|_p.$$
+
+  If $T_z=T$ does not depend on $z$ and $a=0$, this is [[ana.sobolev.riesz-thorin]]. Then the condition on the integrals holds, because $T1_A$ is in $L^{q_0}(\nu)$ and so is integrable over $B$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sobolev.riesz-thorin
+  capability: read
+  reason: Know the theorem for one operator.
+- atom: ana.conformal.three-lines
+  capability: read
+  reason: Know the bound for analytic functions in a strip.

@@ -1,0 +1,89 @@
+id: ana.interpolation.lorentz.proof
+kind: proof
+cluster: ana-interpolation
+status: draft
+title: A functional is known on sets
+gist: On sets of finite measure the functional is a measure with a density, and the density is tested with functions
+  of absolute value one.
+body: |-
+  *The idea*
+
+  The number $\Lambda(1_E)$ is a countably additive function of $E$, and it is small if $\mu(E)$ is small. So it has a density $g$. The condition $|\Lambda f|\le K\|f\|_{p,1}$ for functions $f$ with $|f|=1_E$ is exactly the condition for $g$ to be in the weak space.
+
+  *The argument*
+
+  Let $X$ be the union of the increasing sets $X_1\subseteq X_2\subseteq\cdots$ of finite measure.
+
+  *Step 1.* Part (a) holds. Since $|f(x)|=\int_0^\infty1_{\{|f|>t\}}(x)\,dt$, [[ana.measure.fubini]] gives
+  $$\int|f||g|\,d\mu=\int_0^\infty\Bigl(\int_{\{|f|>t\}}|g|\,d\mu\Bigr)dt\le|||g|||_{p',\infty}\int_0^\infty d_f(t)^{1/p}\,dt.$$
+  Here $d_f(t)$ is finite for every $t>0$, because $d_f$ is decreasing and $\|f\|_{p,1}<\infty$.
+
+  *Step 2.* There is a measurable $g$ on $X$ that is integrable on each $X_n$ and satisfies $\Lambda(1_E)=\int_Eg\,d\mu$ for all measurable $E$ that are contained in some $X_n$. For $E\subseteq X_n$ let $\nu(E)=\operatorname{Re}\Lambda(1_E)$. This function is additive, and $|\nu(E)|\le K\mu(E)^{1/p}$, since $\|1_E\|_{p,1}=\mu(E)^{1/p}$. Let $\nu^+(E)=\sup\{\nu(F):F\subseteq E\}$. Then $0\le\nu^+(E)\le K\mu(E)^{1/p}$ and $\nu\le\nu^+$. The function $\nu^+$ is additive: a subset of a disjoint union $E_1\cup E_2$ is a union of a subset of $E_1$ and a subset of $E_2$, and these can be chosen independently. If $E$ is a disjoint union of $E_1,E_2,\ldots$, then the measure of $E\setminus(E_1\cup\cdots\cup E_m)$ tends to $0$, and so does its value under $\nu^+$. So $\nu^+$ is a finite measure on $X_n$, and in the same way $\nu^+-\nu$ is one. Both are $0$ on null sets. By [[ana.measure.radon-nikodym]] both have integrable densities, and so has $\nu$. The imaginary part is treated in the same way. Densities on $X_n$ and $X_{n+1}$ agree almost everywhere on $X_n$, so they form one function $g$.
+
+  *Step 3.* If $f$ is bounded and $0$ outside $X_n$, then $\Lambda f=\int fg\,d\mu$. For functions with finitely many values this is Step 2 and linearity. In general let $\varepsilon>0$, and choose $h$ with finitely many values that is $0$ outside $X_n$ and satisfies $|f-h|\le\varepsilon$. Then $\|f-h\|_{p,1}\le\varepsilon\,\mu(X_n)^{1/p}$. So $|\Lambda f-\Lambda h|\le K\varepsilon\,\mu(X_n)^{1/p}$, and $|\int fg-\int hg|\le\varepsilon\int_{X_n}|g|$. Let $\varepsilon\to0$.
+
+  *Step 4.* We have $|||g|||_{p',\infty}\le K$. Let $0<\mu(E)<\infty$ and $E_n=E\cap X_n$. Let $f$ be $\frac{\overline g}{|g|}$ where $g\ne0$ on $E_n$, and $0$ elsewhere. Then $|f|\le1_{E_n}$, so $\|f\|_{p,1}\le\mu(E)^{1/p}$. By Step 3 $\int_{E_n}|g|=\Lambda f\le K\mu(E)^{1/p}$. For $n\to\infty$ we get $\int_E|g|\le K\mu(E)^{1/p}$. By (b) of [[ana.interpolation.weak-inclusions]] $g\in L^{p',\infty}(\mu)$.
+
+  *Step 5.* Part (b) holds. Let $f\in L^{p,1}(\mu)$, and let $f_n$ be $f$ where $x\in X_n$ and $|f(x)|\le n$, and $0$ elsewhere. For each $t>0$ the sets $\{|f-f_n|>t\}$ decrease, their intersection is empty, and they are contained in $\{|f|>t\}$, which has finite measure. So $d_{f-f_n}(t)\to0$. As $d_{f-f_n}(t)^{1/p}\le d_f(t)^{1/p}$, [[ana.measure.dominated]] gives $\|f-f_n\|_{p,1}\to0$. So $\Lambda f_n\to\Lambda f$, and by (a) $\int f_ng\to\int fg$. Step 3 gives $\Lambda f=\int fg$.
+
+  By (a) the functional has the bound $|||g|||_{p',\infty}$, and by Step 4 no smaller bound is possible. If $g_1$ is another function with the same property, then the functional of $g-g_1$ is $0$, and Step 4 with $K=0$ gives $\int_E|g-g_1|=0$ for all $E$ of finite measure. So $g=g_1$ almost everywhere. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.interpolation.lorentz
+requires:
+- atom: ana.interpolation.weak-inclusions
+  capability: apply
+  reason: Recognise membership in the weak space by testing on sets.
+- atom: ana.measure.radon-nikodym
+  capability: apply
+  reason: Find the density of a measure.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Integrate over the level sets of a function.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Show that truncated functions converge.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The inequality
+- id: s2
+  output: There is a measurable $g$ on $X$ that is integrable on each $X_n$ and satisfies $\Lambda(1_E)=\int_Eg\,d\mu$
+    for all measurable $E$ that are contained in some $X_n$.
+  title: A density
+- id: s3
+  output: If $f$ is bounded and $0$ outside $X_n$, then $\Lambda f=\int fg\,d\mu$.
+  title: Bounded functions on a set of finite measure
+  after:
+  - s2
+- id: s4
+  output: We have $|||g|||_{p',\infty}\le K$.
+  title: The density is in the weak space
+  after:
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: All functions
+  after:
+  - s1
+  - s3
+  - s4
+hypotheses:
+- hypothesis: the measure is sigma-finite
+  used_in:
+  - s1
+  - s2
+  - s4
+  - s5
+- hypothesis: the functional is bounded
+  used_in:
+  - s2
+  - s3
+  - s5

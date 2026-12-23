@@ -1,0 +1,77 @@
+id: ana.interpolation.stein.proof
+kind: proof
+cluster: ana-interpolation
+status: draft
+title: The operator moves together with the functions
+gist: The functions and the operator depend on the same complex parameter, and a Gaussian factor removes the growth.
+body: |-
+  *The idea*
+
+  In the proof of the theorem of Riesz and Thorin one considers $\int T(f_z)h_z$. It does no harm if $T$ also depends on $z$, as long as the result is holomorphic. The factor $e^{\varepsilon z^2}$ decays so fast in the imaginary direction that the growth of the bounds does not matter.
+
+  *The argument*
+
+  For an exponent $s$ let $s'$ be the dual exponent, $\frac1s+\frac1{s'}=1$. Let $f$ and $h$ be simple functions on $X$ and $Y$ with $\|f\|_p=\|h\|_{q'}=1$.
+
+  *Step 1.* There are simple functions $f_z$ and $h_z$ for $z\in S$ with $f_\theta=f$ and $h_\theta=h$, such that $F(z)=\int(T_zf_z)h_z\,d\nu$ is continuous on $S$, holomorphic inside, and $|F(z)|\le c_2e^{c_2|\operatorname{Im}z|}$ for some $c_2$. Take $f_z$ and $h_z$ as in Step 2 of [[ana.sobolev.riesz-thorin.proof]]. They have the form
+  $$f_z=\sum_ka_k^{\,l(z)}u_k1_{A_k},\qquad h_z=\sum_jb_j^{\,m(z)}v_j1_{B_j}$$
+  with finitely many disjoint sets, $a_k,b_j>0$, $|u_k|=|v_j|=1$ and polynomials $l,m$ of degree at most one with real coefficients. So
+  $$F(z)=\sum_{k,j}a_k^{\,l(z)}b_j^{\,m(z)}u_kv_j\int_{B_j}T_z1_{A_k}\,d\nu.$$
+  The factors $a_k^{\,l(z)}$ and $b_j^{\,m(z)}$ are holomorphic and bounded on $S$. The integrals have the required properties by assumption.
+
+  *Step 2.* For real $y$ we have $|F(iy)|\le M_0e^{a|y|}$ and $|F(1+iy)|\le M_1e^{a|y|}$. By Step 3 of [[ana.sobolev.riesz-thorin.proof]] $\|f_{iy}\|_{p_0}=\|h_{iy}\|_{q_0'}=1$ and $\|f_{1+iy}\|_{p_1}=\|h_{1+iy}\|_{q_1'}=1$. Hölder's inequality and the assumption on $T_{iy}$ and $T_{1+iy}$ give the bounds.
+
+  *Step 3.* We have $|F(\theta)|\le e^{a\sqrt{\theta(1-\theta)}}M_0^{1-\theta}M_1^\theta$. Let $\varepsilon>0$ and $G(z)=e^{\varepsilon(z^2-\theta^2)}F(z)$. For $z=x+iy$ in $S$ we have $\operatorname{Re}z^2=x^2-y^2\le1-y^2$. So $G$ is bounded on $S$. As $a|y|-\varepsilon y^2\le\frac{a^2}{4\varepsilon}$,
+  $$|G(iy)|\le M_0\,e^{\frac{a^2}{4\varepsilon}-\varepsilon\theta^2},\qquad|G(1+iy)|\le M_1\,e^{\frac{a^2}{4\varepsilon}+\varepsilon-\varepsilon\theta^2}.$$
+  By [[ana.conformal.three-lines]]
+  $$|F(\theta)|=|G(\theta)|\le M_0^{1-\theta}M_1^\theta\,e^{\frac{a^2}{4\varepsilon}+\varepsilon\theta-\varepsilon\theta^2}.$$
+  If $a>0$, take $\varepsilon=\frac a{2\sqrt{\theta(1-\theta)}}$. Then the exponent is $a\sqrt{\theta(1-\theta)}$. If $a=0$, let $\varepsilon\to0$.
+
+  *Step 4.* The theorem holds. By Step 3 and linearity $\bigl|\int(T_\theta f)h\,d\nu\bigr|\le K$ for $K=e^{a\sqrt{\theta(1-\theta)}}M_0^{1-\theta}M_1^\theta$, every simple $f$ with $\|f\|_p=1$ and every simple $h$ with $\|h\|_{q'}\le1$. The argument in Step 1 of [[ana.sobolev.riesz-thorin.proof]] gives $\|T_\theta f\|_q\le K$. It needs only that $T_\theta f$ is integrable over sets of finite measure, and this holds by assumption. The case of general $f$ follows by multiplication with a constant. If $\|f\|_p=0$, then $f=0$ almost everywhere, and the bounds on the edges give $\int_BT_zf\,d\nu=0$ on both edges for all $B$ of finite measure. By the argument of Step 3 with arbitrarily small $M_0,M_1$ this also holds for $z=\theta$, and $T_\theta f=0$ almost everywhere. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.interpolation.stein
+requires:
+- atom: ana.sobolev.riesz-thorin.proof
+  capability: apply
+  reason: Use the families of functions and the duality of the first two steps.
+- atom: ana.conformal.three-lines
+  capability: apply
+  reason: Bound a holomorphic function inside a strip.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are simple functions $f_z$ and $h_z$ for $z\in S$ with $f_\theta=f$ and $h_\theta=h$, such that
+    $F(z)=\int(T_zf_z)h_z\,d\nu$ is continuous on $S$, holomorphic inside, and $|F(z)|\le c_2e^{c_2|\operatorname{Im}z|}$
+    for some $c_2$.
+  title: A function in the strip
+- id: s2
+  output: For real $y$ we have $|F(iy)|\le M_0e^{a|y|}$ and $|F(1+iy)|\le M_1e^{a|y|}$.
+  title: The two edges
+  after:
+  - s1
+- id: s3
+  output: We have $|F(\theta)|\le e^{a\sqrt{\theta(1-\theta)}}M_0^{1-\theta}M_1^\theta$.
+  title: The growth
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: The bound
+  after:
+  - s3
+hypotheses:
+- hypothesis: the integrals are holomorphic in z and grow at most exponentially
+  used_in:
+  - s1
+  - s3
+- hypothesis: the bounds on the two edges
+  used_in:
+  - s2

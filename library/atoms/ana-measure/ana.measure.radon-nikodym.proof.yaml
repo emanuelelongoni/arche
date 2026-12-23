@@ -60,7 +60,15 @@ steps:
 hypotheses:
 - hypothesis: Sets with $\mu(A)=0$ have $\nu(A)=0$.
   used_in:
+  - s2
   - s3
 - hypothesis: The measures are finite.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/RadonNikodym.lean
+  declaration: Arche.Lessons.MeasureTheory.RadonNikodym.density
+  scope: For finite measures, Cauchy–Schwarz and Riesz on the sum measure give a representative which indicator
+    tests and absolute continuity put in [0,1) after null-set modification. Geometric tests and monotone convergence
+    give the nonnegative real density u/(1−u), and integrating the difference on both strict comparison sets proves
+    almost-everywhere uniqueness.

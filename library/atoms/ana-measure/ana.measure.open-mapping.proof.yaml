@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* There is $c>0$ such that for every $y\in Y$ there is $x\in X$ with $\|x\|\le c\|y\|$ and $\|y-Tx\|\le\frac12\|y\|$. Let $F_n$ be the closure of $\{Tx:\|x\|\le n\}$. As $T$ is surjective, $Y=\bigcup F_n$. By [[ana.fourier.baire]] some $F_n$ contains a ball with the centre $y_0$ and a radius $2r>0$. Let $\|z\|\le r$. Then $y_0+z$ and $y_0$ are in $F_n$, so they are limits of $Tx_k$ and $Tx_k'$ with $\|x_k\|,\|x_k'\|\le n$. So $z$ is the limit of $T(x_k-x_k')$, and $\|x_k-x_k'\|\le2n$. For $y\ne0$ use this for $z=\frac r{\|y\|}y$ with an error of at most $\frac r2$, and multiply by $\frac{\|y\|}r$. So $c=\frac{2n}r$ has the property.
+  *Step 1.* There is $c>0$ such that for every $y\in Y$ there is $x\in X$ with $\|x\|\le c\|y\|$ and $\|y-Tx\|\le\frac12\|y\|$. For $n=1,2,\ldots$ let $F_n$ be the closure of $\{Tx:\|x\|\le n\}$. As $T$ is surjective, $Y=\bigcup F_n$. By [[ana.fourier.baire]] some $F_n$ contains a ball with the centre $y_0$ and a radius $2r>0$. Let $\|z\|\le r$. Then $y_0+z$ and $y_0$ are in $F_n$, so they are limits of $Tx_k$ and $Tx_k'$ with $\|x_k\|,\|x_k'\|\le n$. So $z$ is the limit of $T(x_k-x_k')$, and $\|x_k-x_k'\|\le2n$. For $y\ne0$ use this for $z=\frac r{\|y\|}y$ with an error of at most $\frac r2$, and multiply by $\frac{\|y\|}r$. So $c=\frac{2n}r$ has the property.
 
   *Step 2.* Every $y\in Y$ is $Tx$ with $\|x\|\le2c\|y\|$. Choose $x_1$ for $y$ by the first step, then $x_2$ for $y-Tx_1$, then $x_3$ for $y-Tx_1-Tx_2$, and so on. The errors are at most $2^{-k}\|y\|$, and $\|x_{k+1}\|\le c\,2^{-k}\|y\|$. As $X$ is complete, $x=x_1+x_2+\cdots$ converges with $\|x\|\le2c\|y\|$. As $T$ is continuous, $Tx=y$.
 
@@ -55,3 +55,9 @@ hypotheses:
 - hypothesis: $X$ is complete.
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/OpenMapping.lean
+  declaration: Arche.Lessons.MeasureTheory.OpenMapping.openMapping
+  scope: Baire applied to the closures of images of closed balls of radii n+1 gives half-error solutions by subtraction
+    and scaling. Summing successive corrections yields the controlled preimage, openness and continuity of the inverse
+    in the bijective case.

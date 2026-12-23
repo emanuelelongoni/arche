@@ -13,7 +13,7 @@ body: |-
 
   For $E\subseteq X\times Y$ let $E_x=\{y:(x,y)\in E\}$ and $E^y=\{x:(x,y)\in E\}$.
 
-  *Step 1.* Let $\mu$ and $\nu$ be finite. For every measurable $E$ the function $x\mapsto\nu(E_x)$ is measurable and $\int\nu(E_x)\,d\mu(x)=\int\mu(E^y)\,d\nu(y)$. Let $\mathcal D$ be the set of all $E$ for which all sets $E_x$ and $E^y$ and both functions are measurable and the equation holds. It contains the rectangles, where both sides are $\mu(A)\nu(B)$. The rectangles are closed under intersections. $\mathcal D$ is closed under differences $E\setminus F$ with $F\subseteq E$, because all values are finite, and under increasing unions by [[ana.measure.monotone]]. By [[ana.measure.generator]] $\mathcal D$ contains all measurable sets.
+  *Step 1.* If $\mu$ and $\nu$ are finite, then for every measurable $E$ the function $x\mapsto\nu(E_x)$ is measurable and $\int\nu(E_x)\,d\mu(x)=\int\mu(E^y)\,d\nu(y)$. Let $\mathcal D$ be the set of all $E$ for which all sets $E_x$ and $E^y$ and both functions are measurable and the equation holds. It contains the rectangles, where both sides are $\mu(A)\nu(B)$. The rectangles are closed under intersections. $\mathcal D$ is closed under differences $E\setminus F$ with $F\subseteq E$, because all values are finite, and under increasing unions by [[ana.measure.monotone]]. By [[ana.measure.generator]] $\mathcal D$ contains all measurable sets.
 
   *Step 2.* Part (a) holds, and the equation of the first step holds for all $\sigma$-finite measures. Let $X=\bigcup X_n$ and $Y=\bigcup Y_n$ with increasing sets of finite measure. The first step holds for the measures $\mu(\,\cdot\cap X_n)$ and $\nu(\,\cdot\cap Y_n)$. Let $n$ grow and use [[ana.measure.monotone]]. The common value defines $(\mu\times\nu)(E)$. By monotone convergence it is countably additive. If two measures have the values $\mu(A)\nu(B)$ on rectangles, they agree on the measurable subsets of $X_n\times Y_n$ by [[ana.measure.generator]], and so everywhere.
 
@@ -39,7 +39,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $\mu$ and $\nu$ be finite.
+  output: If $\mu$ and $\nu$ are finite, then for every measurable $E$ the function $x\mapsto\nu(E_x)$ is measurable
+    and $\int\nu(E_x)\,d\mu(x)=\int\mu(E^y)\,d\nu(y)$.
   title: Sets, finite measures
 - id: s2
   output: Part (a) holds, and the equation of the first step holds for all $\sigma$-finite measures.
@@ -64,3 +65,10 @@ hypotheses:
 - hypothesis: $f$ is integrable.
   used_in:
   - s4
+lean:
+  path: lean/Arche/Lessons/MeasureTheory/Fubini.lean
+  declaration: Arche.Lessons.MeasureTheory.Fubini.allParts
+  scope: The generator argument checks section measurability and agreement separately on finite rectangles, then
+    exhausts the spaces, with the section integral represented by measure bind and countable additivity proved separately.
+    Indicator sums and monotone limits give Tonelli, then positive and negative parts of both complex coordinates
+    give Fubini with almost-everywhere integrable sections.

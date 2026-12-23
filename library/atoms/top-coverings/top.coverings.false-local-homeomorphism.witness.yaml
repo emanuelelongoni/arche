@@ -9,7 +9,7 @@ body: |-
 
   *What is true*
 
-  If moreover $E$ is compact and $X$ is a Hausdorff space, such a map is a covering. In the example a path on the circle that begins at $-1$ and goes around clockwise cannot be lifted with the start $\frac12$: the lift would have to leave the interval at $0$.
+  If moreover $E$ is compact and $E$ and $X$ are Hausdorff spaces, such a map is a covering. In the example a path on the circle that begins at $-1$ and goes around clockwise cannot be lifted with the start $\frac12$: the lift would have to leave the interval at $0$.
 source:
   path: docs/commissions/atoms-2026-12/c-analysis-topology.md
   original: true
@@ -25,3 +25,9 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Coverings/FalseLocal.lean
+  declaration: Arche.Lessons.Coverings.FalseLocal.witness
+  scope: The restricted exponential is a surjective local homeomorphism with fibres {1} and {1/2, 3/2} over 1 and
+    −1, ruling out a covering by connectedness. The short-arc and clockwise obstruction lemmas are included, but
+    the false compactness remark is excluded.

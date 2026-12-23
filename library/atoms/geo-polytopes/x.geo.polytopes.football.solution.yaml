@@ -1,0 +1,34 @@
+id: x.geo.polytopes.football.solution
+kind: solution
+cluster: geo-polytopes
+status: draft
+title: Count edges twice
+gist: Express the numbers of edges and vertices by the numbers of faces, and the hexagons cancel.
+body: |-
+  *The answer*
+
+  There are always exactly $12$ pentagons. So hexagons alone are impossible.
+
+  *The argument*
+
+  *Step 1.* There are $12$ pentagons. Let there be $p$ pentagons and $h$ hexagons. Each edge lies on two faces and each vertex on three. So $E=\frac{5p+6h}2$ and $V=\frac{5p+6h}3$. By [[geo.polytopes.euler]]
+  $$2=V-E+F=(5p+6h)\Bigl(\frac13-\frac12\Bigr)+p+h=\frac p6.$$
+  So $p=12$. The dodecahedron has $h=0$, and a football has $h=20$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.geo.polytopes.football
+requires:
+- atom: geo.polytopes.euler
+  capability: apply
+  reason: Insert the three numbers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $12$ pentagons.
+  title: The count

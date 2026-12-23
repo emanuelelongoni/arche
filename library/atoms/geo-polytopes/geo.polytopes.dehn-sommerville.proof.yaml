@@ -1,0 +1,45 @@
+id: geo.polytopes.dehn-sommerville.proof
+kind: proof
+cluster: geo-polytopes
+status: draft
+title: Count each face at its highest vertex
+gist: Every face has one highest vertex, and turning the direction upside down exchanges arriving and leaving edges.
+body: |-
+  *The idea*
+
+  A face of dimension $k$ has $k$ edges at each of its vertices. At its highest vertex all of them arrive.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Each face has exactly one highest vertex. If at a vertex $v$ exactly $i$ edges arrive, a choice of $k$ of them belongs to one face $F$ of dimension $k$. No edge of $F$ goes up from $v$, so $v$ is the highest vertex of $F$ by [[geo.polytopes.faces]]. So $v$ is the highest vertex of exactly $\binom ik$ faces of dimension $k$. The equations determine $h_d,h_{d-1},\ldots,h_0$ one after another from the numbers $f_k$.
+
+  *Step 2.* Part (b) holds. Replace the linear function by its negative. Then a vertex with $i$ arriving edges gets $d-i$ arriving edges. By (a) the numbers $h_i$ stay the same. $\blacksquare$
+
+  *Remarks*
+
+  The equation $h_0=h_d=1$ is Euler's formula for simple polytopes, because $\sum(-1)^kf_k=\sum_ih_i\sum_k(-1)^k\binom ik=h_0$. For $d=3$ one gets $h=(1,h_1,h_1,1)$, so the number of the vertices $2+2h_1$ determines all numbers.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.polytopes.dehn-sommerville
+requires:
+- atom: geo.polytopes.faces
+  capability: apply
+  reason: Know that from a vertex that is not the highest an edge goes up.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Highest vertices
+- id: s2
+  output: Part (b) holds.
+  title: The other direction
+  after:
+  - s1

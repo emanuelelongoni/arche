@@ -1,0 +1,24 @@
+id: geo.polytopes.faces
+kind: statement
+cluster: geo-polytopes
+status: draft
+title: Faces
+gist: The faces of a polytope are the places where linear functions become largest, and faces of faces are faces.
+body: |-
+  Let $P$ be a polytope with the vertices $v_1,\ldots,v_k$, given by the inequalities $\langle a_i,x\rangle\le b_i$, $i=1,\ldots,m$. A *face* of $P$ is $P$ itself or a nonempty set of the form $\{x\in P:\langle c,x\rangle=\max_{y\in P}\langle c,y\rangle\}$. The *dimension* of a face is that of the smallest affine subspace that contains it. Faces of dimension $1$ are called *edges*, and those of dimension $\dim P-1$ *facets*. The points of a face that lie in no smaller face form its *inner part*.
+
+  (a) The faces are exactly the nonempty sets $P_I=\{x\in P:\langle a_i,x\rangle=b_i\text{ for }i\in I\}$ with $I\subseteq\{1,\ldots,m\}$. So there are finitely many, a nonempty intersection of faces is a face, and faces of a face are faces.
+
+  (b) A face is a polytope whose vertices are the vertices of $P$ in it. The vertices of $P$ are the faces of dimension $0$.
+
+  (c) Each point of $P$ lies in the inner part of exactly one face.
+
+  (d) Let $v$ be a vertex at which $\langle c,\cdot\rangle$ is not largest on $P$. Then there is an edge from $v$ to a vertex with a larger value.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.polytopes.two-descriptions
+  capability: read
+  reason: Know the two descriptions of a polytope.

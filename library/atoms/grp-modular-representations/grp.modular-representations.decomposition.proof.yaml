@@ -73,3 +73,17 @@ hypotheses:
 - hypothesis: O is complete
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/ModularRepresentations/Decomposition.lean
+  declaration: Arche.Lessons.ModularRepresentations.Decomposition.decomposition
+  scope: O, res and K as in the certificate for projective-characters, F algebraically closed with an injective
+    map from O; S_j and V_i are complete lists of the simple modules over K[G] and F[G], P_j projective covers of
+    the S_j, and P̂_j any finitely generated projective O[G]-modules that reduce to them (lists, covers and lifts
+    are proved to exist in Projective.lean and ProjectiveCharactersLift.lean). F ⊗_O L is the honest F[G]-module,
+    and d_ij = dim Hom(V_i, F ⊗ P̂_j), which is proved to be the exponent of V_i in the decomposition. (a) the equation
+    at the p-regular elements and the uniqueness of D among all matrices over F; (b) for every lattice L with F
+    ⊗ L ≅ V_i, every module M that is identified with L/𝔪L and every chain of submodules of M with simple quotients,
+    S_j occurs d_ij times (that such M exists for every L is proved in DecompositionTraces.lean, chains in BrauerCharactersBasic.lean);
+    (c) C = DᵀD for the matrix c_jl = dim Hom(P_j, P_l), C is symmetric, and det C ≠ 0 over ℤ. The four steps are
+    those of the prose, with the pairing over the p-regular elements. The orthogonality relations are used in Mathlib's
+    form 1/|G| Σ χ_V(g⁻¹)χ_W(g) = dim Hom(V, W), and Maschke's theorem is Mathlib's.

@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* We have $(a+b)^p-a^p-b^p\in[A,A]$ for all $a,b\in A$, and $x^p\in[A,A]$ for all $x\in[A,A]$. So $S(A)$ is a subspace, and if $x^{p^n}\in[A,A]$, this holds for all greater $n$ too. Expand $(a+b)^p$ into words of length $p$ in $a$ and $b$. A word $uv$ and the word $vu$ differ by a commutator. The rotations of a word that is not $a^p$ or $b^p$ are $p$ different words, so their sum is $p$ times one of them modulo $[A,A]$, which is $0$. The first claim gives $(ab-ba)^p\equiv(ab)^p-(ba)^p=a\cdot b(ab)^{p-1}-b(ab)^{p-1}\cdot a$. This is a commutator. Sums and multiples follow from the first claim again.
 
-  *Step 2.* The dimension of $A/S(A)$ is the number of simple $A$-modules. Let $J$ be the radical of $A$. By [[ring.noncomm.radical-algebra]] it is nilpotent, and $A/J$ is semisimple. By [[ring.noncomm.wedderburn]] $A/J\cong M_{n_1}(K)\times\cdots\times M_{n_k}(K)$, where $k$ is the number of simple $A/J$-modules. These are the simple $A$-modules, since $J$ acts as $0$ on them. The division rings are $K$, because they have finite dimension over the algebraically closed field $K$. In $M_n(K)$ the space $[M_n(K),M_n(K)]$ consists of all matrices of trace $0$, since it contains the matrix units $E_{ij}$ and the $E_{ii}-E_{jj}$ with $i\ne j$. For $c=\operatorname{tr}x$ we have $x\equiv cE_{11}$, so $x^{p^n}\equiv c^{p^n}E_{11}$ modulo commutators by the first step. So $S(M_n(K))$ is the set of the matrices of trace $0$ too, and the quotient has the dimension $1$. Finally $x\in S(A)$ exactly if the image of $x$ in $A/J$ lies in $S(A/J)$. For if $x^{p^n}=c+j$ with $c\in[A,A]$ and $j\in J$, then $x^{p^{n+r}}\equiv c^{p^r}+j^{p^r}$, and for large $r$ this is in $[A,A]$. So $\dim A/S(A)=k$.
+  *Step 2.* The dimension of $A/S(A)$ is the number of simple $A$-modules. Let $J$ be the radical of $A$. By [[ring.noncomm.radical-algebra]] it is nilpotent, and $A/J$ is semisimple. By [[ring.noncomm.wedderburn]] $A/J\cong M_{n_1}(K)\times\cdots\times M_{n_k}(K)$, where $k$ is the number of simple $A/J$-modules. These are the simple $A$-modules, since $J$ acts as $0$ on them. The division rings are $K$, because they have finite dimension over the algebraically closed field $K$. In $M_n(K)$ the space $[M_n(K),M_n(K)]$ consists of all matrices of trace $0$, since it contains the matrix units $E_{ij}$ and the $E_{ii}-E_{jj}$ with $i\ne j$. For $c=\operatorname{tr}x$ we have $x\equiv cE_{11}$, so $x^{p^n}\equiv c^{p^n}E_{11}$ modulo commutators by the first step. So $S(M_n(K))$ is the set of the matrices of trace $0$ too, and the quotient has the dimension $1$. In a product of rings commutators and powers are formed in each factor, so $\dim(A/J)/S(A/J)=k$. Finally $x\in S(A)$ exactly if the image of $x$ in $A/J$ lies in $S(A/J)$. For if $x^{p^n}=c+j$ with $c\in[A,A]$ and $j\in J$, then $x^{p^{n+r}}\equiv c^{p^r}+j^{p^r}$, and for large $r$ this is in $[A,A]$. So $\dim A/S(A)=k$.
 
   *Step 3.* Let $A=K[G]$. The classes of the $p$-regular elements span $A/S(A)$, and conjugate elements have the same class. We have $hgh^{-1}-g=(hg)h^{-1}-h^{-1}(hg)$. Every $g\in G$ is $g=us=su$, where $s$ is $p$-regular and the order of $u$ is a power $p^n$, because the order of $g$ is a product of a power of $p$ and a number prime to $p$. As $g$ and $s$ commute, $(g-s)^{p^n}=g^{p^n}-s^{p^n}=0$. So $g-s\in S(A)$.
 
@@ -66,3 +66,14 @@ hypotheses:
   - s1
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/ModularRepresentations/Simple.lean
+  declaration: Arche.Lessons.ModularRepresentations.Simple.brauer
+  scope: 'For K algebraically closed of characteristic p and G finite: there is a complete list of the simple K[G]-modules
+    without repetition whose length is the number of conjugacy classes of elements of order not divisible by p,
+    and every such list has this length. "Up to isomorphism" is expressed by complete lists (Shared.IsSimpleList:
+    simple, pairwise not isomorphic, every simple module isomorphic to a member). The proof is that of the prose:
+    words of length p and their rotations modulo [A,A], the subspace S(A), dim A/S(A) computed for every algebra
+    of finite dimension through the nilpotent radical, matrix rings and traces, then g - s ∈ S(A), and the independence
+    of the p-regular classes by the class sums of coefficients. The structure of A/J is Mathlib''s theorem for semisimple
+    algebras over an algebraically closed field; its simple modules come from the certificate of ring.noncomm.wedderburn.'

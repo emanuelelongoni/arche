@@ -67,3 +67,15 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/ModularRepresentations/FiniteType.lean
+  declaration: Arche.Lessons.ModularRepresentations.FiniteType.finiteType
+  scope: 'For every field K of characteristic p and every finite group G whose Sylow p-subgroups are cyclic: there
+    is a finite list of indecomposable K[G]-modules such that every indecomposable module of finite dimension is
+    isomorphic to a member, and its dimension is at most |G|. As in the prose: K[x]/(x^q) ≅ K[P], the sum of modules
+    K[x]/(x^j) by Mathlib''s theorem on torsion modules over a principal ideal domain, the certified criterion of
+    Higman, induction of finite direct sums, Fitting''s lemma (Mathlib) and the summand of one term, and a decomposition
+    of each X_j into indecomposable submodules. Direct sums are handled through the components of the inclusion
+    and the projection; j = 0 is allowed, which adds only the module 0; for the dimension of X_j only the bound
+    by [G:P] j is proved. The remark that there are infinitely many modules if the Sylow subgroups are not cyclic
+    is not proved in the atom and is not formalised.'

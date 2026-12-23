@@ -70,3 +70,18 @@ hypotheses:
   used_in:
   - s1
   - s4
+lean:
+  path: lean/Arche/Lessons/ModularRepresentations/Projective.lean
+  declaration: Arche.Lessons.ModularRepresentations.Projective.projective
+  scope: 'All parts for every algebra A of finite dimension over an algebraically closed field K: (a) for each S_i
+    a projective cover, which is Ae with an idempotent e, its uniqueness, and that it is indecomposable; (b) every
+    projective module of finite dimension is the direct sum of the P_i^(m_i) with exactly one family m, and m_i
+    = dim S_i for A itself; (c) for every chain 0 = M_0 ⊂ ... ⊂ M_l = M with simple quotients the number of quotients
+    isomorphic to S_i is dim Hom(P_i, M); the Cartan matrix is defined by dim Hom(P_i, P_j), equals the number of
+    factors, and is the identity if A is semisimple. The simple modules are a complete list without repetition (IsSimpleList
+    in Shared.lean, any finite index set), and it is proved that such a list exists; "projective" is Mathlib''s
+    notion, and projective_iff proves that for finitely generated modules it means a direct summand of some A^n.
+    As in the prose: matrix units of A/J, lifting of an idempotent, Ae/Je as the column module, M = N + JM implies
+    M = N, the lifted map between two projective modules with the same top, and additivity of dim Hom(P_i, -). The
+    lifting of the idempotent is Mathlib''s lemma instead of the binomial formula of the prose, and C = JC is read
+    off from the isomorphism P/JP = Q/JQ instead of a comparison of dimensions.'

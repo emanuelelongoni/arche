@@ -63,3 +63,15 @@ hypotheses:
 - hypothesis: F is algebraically closed
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/ModularRepresentations/DefectZero.lean
+  declaration: Arche.Lessons.ModularRepresentations.DefectZero.defectZero
+  scope: 'F algebraically closed of characteristic 0, O any valuation subring (not assumed discrete) with a residue
+    field of characteristic p, |G| = p^a m with p not dividing m, V irreducible with p^a dividing dim V: (a) there
+    is an F-basis of V whose O-span L satisfies gL = L for all g; (b) for every such basis the honest representation
+    of G on L/𝔪L over O/𝔪 is irreducible and its K[G]-module is projective (Mathlib''s notion). The steps are those
+    of the prose: a smallest set of generators is independent, Σ g f g⁻¹ = (|G|/n) tr f by Schur''s lemma and traces,
+    the matrix unit shows that c = |G|/n lies in O, c is a unit, the formula passes to L/𝔪L by lifting matrices,
+    the projection onto a line gives simplicity, and a map of trace c̄⁻¹ gives projectivity. The one implication
+    of Higman''s criterion that is used (for the trivial subgroup, with the free module K[G] ⊗_K L/𝔪L) is proved
+    in the file.'

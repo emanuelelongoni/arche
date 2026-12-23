@@ -49,3 +49,14 @@ steps:
   title: The beginning
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Pde/HeatSolution.lean
+  declaration: Arche.Lessons.Pde.HeatSolution.heatKernel
+  scope: 'The full statement for every n and every bounded continuous f on R^n (coordinates Fin n → R, |x|² the
+    sum of squares): u is smooth of all orders jointly in (x,t) for t > 0, its time derivative is the sum of its
+    own second partial derivatives, |u| ≤ sup |f|, u(·,t) → f uniformly on every bounded set as t → 0+, and u >
+    0 if f ≥ 0 and f ≠ 0. As in the prose: product formula and direct differentiation for the kernel (HeatKernel.lean);
+    every derivative is a polynomial in x and 1/t times the kernel, is dominated by a Gaussian for |x| ≤ R and a
+    ≤ t ≤ b, and one differentiates under the integral by induction on the order (HeatSmooth.lean, where the power
+    (1+|y|)^m is absorbed in the Gaussian and R bounds the maximum norm); then y = x - √t z and uniform continuity
+    on a ball.'

@@ -42,3 +42,15 @@ steps:
 - id: s3
   output: Part (b) holds.
   title: Counting
+lean:
+  path: lean/Arche/Lessons/Pde/Spectrum.lean
+  declaration: Arche.Lessons.Pde.Spectrum.eigenvalues
+  scope: 'Both parts, for real λ and real u. A solution has first and second partial derivatives in the open box
+    given by functions continuous on the closed box, -Δu = λu in the open box and u = 0 on the border; only the
+    values on the closed box count. (a) λ is an eigenvalue iff λ = λ_k with all k_i ≥ 1, and the solutions for λ
+    are exactly the finite linear combinations of the e_k with λ_k = λ; (b) N(λ) is finite and N(λ)/λ^(n/2) tends
+    to v_n/(2π)^n · L_1⋯L_n, with v_n the volume of the unit ball. As in the prose: the odd extension and uniqueness
+    of Fourier coefficients (imported from FourierSeries/Unique.lean) for n = 1 and induction with Fubini (Sines.lean);
+    two integrations by parts in each variable, orthogonality and ∫e_k² = ∏L_i/2; unit cubes between two parts of
+    ellipsoids (Eigenvalues.lean). The only addition is a continuous extension of the remainder from the closed
+    box to R^n.'

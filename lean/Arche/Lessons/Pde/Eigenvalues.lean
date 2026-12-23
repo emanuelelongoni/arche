@@ -183,7 +183,7 @@ lemma vol (hl : ∀ i, 0 < L i) {r : ℝ} (hr : 0 < r) :
     volume.real (region L r) = coeff L * r^n := by
   let d := fun (s : Fin n → Bool) i => (if s i then 1 else -1 : ℝ) * (L i*r/π)
   let M := fun s => Matrix.diagonal (d s)
-  let S := fun s => (M s).toLin' ⁻¹' region L r
+  let S := fun s => (M s).mulVecLin ⁻¹' region L r
   have meas : MeasurableSet (region L r) := by
     have eq : region L r = (⋂ i, {x : Point n | 0 < x i}) ∩ {x | radius L x ≤ r} := by
       ext; simp [region]
@@ -207,13 +207,13 @@ lemma vol (hl : ∀ i, 0 < L i) {r : ℝ} (hr : 0 < r) :
     positivity
   have sm (s) : volume (S s) = ENNReal.ofReal K⁻¹ * volume (region L r) := by
     have hn : (M s).det ≠ 0 := abs_pos.mp ((det s).symm ▸ kp : 0 < |(M s).det|)
-    rw [show S s = (M s).toLin' ⁻¹' region L r from rfl,
-        ← Measure.map_apply (M s).toLin'.continuous_of_finiteDimensional.measurable meas,
+    rw [show S s = (M s).mulVecLin ⁻¹' region L r from rfl,
+        ← Measure.map_apply (M s).mulVecLin.continuous_of_finiteDimensional.measurable meas,
         Real.map_matrix_volume_pi_eq_smul_volume_pi hn,smul_apply,abs_inv,det]
     rfl
   have mem (s x) : x ∈ S s ↔ (∀ i, if s i then 0 < x i else x i < 0) ∧ x ∈ ball n := by
-    change ((∀ i, 0 < (M s).toLin' x i) ∧ radius L ((M s).toLin' x) ≤ r) ↔ _
-    simp only [M,Matrix.toLin'_apply,Matrix.mulVec_diagonal]
+    change ((∀ i, 0 < (M s).mulVecLin x i) ∧ radius L ((M s).mulVecLin x) ≤ r) ↔ _
+    simp only [M,Matrix.mulVecLin_apply,Matrix.mulVec_diagonal]
     apply and_congr
     · apply forall_congr'
       intro i
@@ -253,7 +253,7 @@ lemma vol (hl : ∀ i, 0 < L i) {r : ℝ} (hr : 0 < r) :
     · assumption
     · exact lt_of_le_of_ne (by linarith) (hx i)
   have V := measureReal_iUnion_fintype (μ := volume) dis
-    (fun s => meas.preimage (M s).toLin'.continuous_of_finiteDimensional.measurable)
+    (fun s => meas.preimage (M s).mulVecLin.continuous_of_finiteDimensional.measurable)
     (fun s => by rw [sm]; exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top (finiteRegion L hl r))
   simp only [measureReal_def, measure_congr ae, sm, ENNReal.toReal_mul,
     ENNReal.toReal_ofReal (inv_nonneg.mpr kp.le), sum_const,card_univ,
@@ -307,7 +307,7 @@ theorem weyl (hl : ∀ i, 0 < L i) :
     (bounds.mono fun _ h => h.1) (bounds.mono fun _ h => h.2)
 
 /-- ana.pde.eigenvalues.proof, explicit eigenfunctions from (a) and all of (b).
-The converse classification of arbitrary solutions is outside this certificate. -/
+The converse classification of arbitrary solutions, and the whole theorem, are in Spectrum.lean. -/
 theorem modesAndCount (hl : ∀ i, 0 < L i) :
     (∀ m : Fin n → ℕ, (∀ i, 1 ≤ m i) →
       ContDiff ℝ 2 (mode L m) ∧

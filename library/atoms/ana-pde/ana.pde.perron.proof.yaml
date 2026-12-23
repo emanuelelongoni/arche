@@ -70,3 +70,12 @@ steps:
 - id: s5
   output: Part (b) holds.
   title: Balls outside
+lean:
+  path: lean/Arche/Lessons/Pde/Perron.lean
+  declaration: Arche.Lessons.Pde.Perron.perron
+  scope: 'Both parts for n ≥ 2 and U open, bounded and not empty, with one definition of barrier, that of the atom:
+    continuous on the closure, 0 at b, positive elsewhere, and at least its average over each small sphere around
+    a point of U. Functions are defined on all of ℝ^n and only their values on the closure (for g, on the border)
+    are used. The five steps are those of the prose (steps 1 and 2 are in PerronLift.lean), with three small changes:
+    in step 3 the point x_0 is the centre of the ball, the constant function in 𝒮 is a lower bound of g instead
+    of min g, and the barrier in (b) is a positive constant times the function of the prose.'

@@ -1,0 +1,42 @@
+id: geo.plane.desargues.proof-through-space
+kind: proof
+cluster: geo-plane
+status: draft
+title: Lift the figure into space
+gist: The plane figure is the shadow of a triangle in space, and in space the line is the intersection of two planes.
+body: |-
+  *The idea*
+
+  Two planes in space meet in a line. If the triangles lay in different planes, the points $P,Q,R$ would be in both planes, and nothing would have to be proved. So one looks for a triangle in space that is related to both.
+
+  *The argument*
+
+  Consider $K^2$ as the plane $\Pi$ in $K^3$, with $O=0$, and write $A'=aA$, $B'=bB$, $C'=cC$. Choose a vector $S\notin\Pi$ and a number $\sigma\in K$ different from $0,1,a,b,c$, and let $S'=\sigma S$. If $K$ is too small for this, replace it by a larger field. The points and lines of the figure and the claim make sense there too.
+
+  *Step 1.* The lines $SA$ and $S'A'$ have a common point $A_1$ outside $\Pi$, and in the same way there are $B_1$ and $C_1$; these three points do not lie on one line. All points are in the plane spanned by $S$ and $A$. The directions $S-A$ and $\sigma S-aA$ are not parallel, because $\sigma\ne a$. So the lines meet in one point. It is not in $\Pi$, because the first line meets $\Pi$ only in $A$ and the second only in $A'\ne A$. If $A_1,B_1,C_1$ were on a line, this line and $S$ would lie in a plane, and $A,B,C$ would lie in the intersection of this plane with $\Pi$, so on a line.
+
+  *Step 2.* The points $P,Q,R$ lie in the plane $\Pi_1$ through $A_1,B_1,C_1$ and in $\Pi$. The plane through $S,A,B$ contains $A_1$ and $B_1$, and so does the plane through $S',A',B'$. These planes are different, since a plane that contains $S$ and $S'$ contains $O$, and then $O,A,B$ would lie on one line. So they meet exactly in the line $A_1B_1$. The point $P$ lies on $AB$ and on $A'B'$, so in both planes. So $P$ is on $A_1B_1\subseteq\Pi_1$. The same holds for $Q$ and $R$. As $\Pi_1\ne\Pi$, the points $P,Q,R$ lie on the line in which the two planes meet. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.desargues
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The lines $SA$ and $S'A'$ have a common point $A_1$ outside $\Pi$, and in the same way there are $B_1$
+    and $C_1$; these three points do not lie on one line.
+  title: A triangle in space
+- id: s2
+  output: The points $P,Q,R$ lie in the plane $\Pi_1$ through $A_1,B_1,C_1$ and in $\Pi$.
+  title: The intersection of two planes
+  after:
+  - s1
+hypotheses:
+- hypothesis: The two triangles are in perspective from $O$.
+  used_in:
+  - s1

@@ -1,0 +1,33 @@
+id: geo.plane.varignon.proof
+kind: proof
+cluster: geo-plane
+status: draft
+title: Subtract and compare diagonals
+gist: The sides come from a subtraction, and the area from the diagonals of the new figure.
+body: |-
+  *The idea*
+
+  The segment between the midpoints of two sides of a triangle is parallel to the third side and half as long. Use this for the two triangles on both sides of a diagonal.
+
+  *The argument*
+
+  *Step 1.* The four midpoints form a parallelogram. We have $m_2-m_1=\frac{c-a}2$ and $m_3-m_4=\frac{c-a}2$. In the same way $m_3-m_2=m_4-m_1=\frac{d-b}2$.
+
+  *Step 2.* The claim on the area holds. Let $p=c-a$ and $q=d-b$. The diagonals of the new figure are $m_3-m_1=(m_3-m_2)+(m_2-m_1)=\frac{p+q}2$ and $m_4-m_2=(m_4-m_1)-(m_2-m_1)=\frac{q-p}2$. So its signed area is $\frac12\cdot\frac14\det(p+q,q-p)=\frac18\cdot2\det(p,q)=\frac14\det(p,q)$. This is half of $\frac12\det(p,q)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.varignon
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The four midpoints form a parallelogram.
+  title: The sides
+- id: s2
+  output: The claim on the area holds.
+  title: The area

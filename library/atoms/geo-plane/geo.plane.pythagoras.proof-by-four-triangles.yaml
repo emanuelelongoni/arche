@@ -1,0 +1,36 @@
+id: geo.plane.pythagoras.proof-by-four-triangles
+kind: proof
+cluster: geo-plane
+status: draft
+title: Four triangles in a large square
+gist: Four copies of the triangle leave a tilted square free inside a square with the side a plus b.
+body: |-
+  *The idea*
+
+  Place four copies of the triangle in the corners of a square with the side $a+b$.
+
+  *The argument*
+
+  *Step 1.* The square with the corners $(0,0)$, $(a+b,0)$, $(a+b,a+b)$, $(0,a+b)$ consists of four copies of the triangle and a square with the side $c$. Let $P=(a,0)$, $Q=(a+b,a)$, $R=(b,a+b)$ and $S=(0,b)$, one point on each side. Each corner of the large square with the two neighbouring points forms a triangle with a right angle and the sides $a$ and $b$ at it. So it is congruent to the given one. The sides of $PQRS$ are the vectors $(b,a)$, $(-a,b)$, $(-b,-a)$ and $(a,-b)$. They have the length $c$, as the longest sides of the four triangles, and each arises from the one before by a quarter turn. So $PQRS$ is a square with the side $c$. The lines through its sides cut off exactly the four corners of the large square.
+
+  *Step 2.* We have $a^2+b^2=c^2$. The areas give $(a+b)^2=4\cdot\frac{ab}2+c^2$. So $a^2+2ab+b^2=2ab+c^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.pythagoras
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The square with the corners $(0,0)$, $(a+b,0)$, $(a+b,a+b)$, $(0,a+b)$ consists of four copies of the
+    triangle and a square with the side $c$.
+  title: The figure
+- id: s2
+  output: We have $a^2+b^2=c^2$.
+  title: Areas
+  after:
+  - s1

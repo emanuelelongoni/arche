@@ -1,0 +1,39 @@
+id: geo.plane.napoleon.proof-by-rotations
+kind: proof
+cluster: geo-plane
+status: draft
+title: Three turns bring everything back
+gist: Three rotations through a third of a full turn about the centres fix a vertex, so together they do nothing.
+body: |-
+  *The idea*
+
+  A rotation through $120^\circ$ about the centre of an equilateral triangle moves each vertex to the next one. One can go around the triangle $abc$ in this way.
+
+  *The argument*
+
+  Let $\rho_u(z)=u+\omega(z-u)$ be the rotation about $u$ through $120^\circ$ counterclockwise.
+
+  *Step 1.* We have $\rho_{r_b}\rho_{r_c}\rho_{r_a}=1$. The vertices $(c,b,\cdot)$ are in counterclockwise order, so $\rho_{r_a}$ sends $c$ to $b$. In the same way $\rho_{r_c}$ sends $b$ to $a$, and $\rho_{r_b}$ sends $a$ to $c$. So the composition fixes $c$. It has the form $z\mapsto\omega^3z+t=z+t$, a translation. A translation with a fixed point is the identity.
+
+  *Step 2.* The centres satisfy $r_a+\omega r_b+\omega^2r_c=0$. For all $u,v,w$ we have
+  $$\rho_w\rho_v\rho_u(z)=(1-\omega)w+\omega\Big((1-\omega)v+\omega\big((1-\omega)u+\omega z\big)\Big)=z+(1-\omega)(w+\omega v+\omega^2u).$$
+  With $u=r_a$, $v=r_c$ and $w=r_b$ the first step gives $r_b+\omega r_c+\omega^2r_a=0$. Multiply by $\omega$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.napoleon
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\rho_{r_b}\rho_{r_c}\rho_{r_a}=1$.
+  title: The composition is the identity
+- id: s2
+  output: The centres satisfy $r_a+\omega r_b+\omega^2r_c=0$.
+  title: What this says about the centres
+  after:
+  - s1

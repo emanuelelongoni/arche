@@ -1,0 +1,16 @@
+id: geo.plane.varignon
+kind: statement
+cluster: geo-plane
+status: draft
+title: The midpoints of a quadrilateral
+gist: The midpoints of the four sides form a parallelogram with half the area.
+body: |-
+  Let $a,b,c,d$ be points of the plane and
+  $$m_1=\frac{a+b}2,\quad m_2=\frac{b+c}2,\quad m_3=\frac{c+d}2,\quad m_4=\frac{d+a}2.$$
+  Then $m_2-m_1=m_3-m_4=\frac{c-a}2$. So $m_1m_2m_3m_4$ is a parallelogram, which may degenerate, with sides parallel to the diagonals of the quadrilateral.
+
+  The *signed area* of a quadrilateral $abcd$ is $\frac12\det(c-a,d-b)$. The signed area of $m_1m_2m_3m_4$ is half of that of $abcd$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []

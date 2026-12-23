@@ -1,0 +1,42 @@
+id: x.geo.plane.squared-polygons.solution
+kind: solution
+cluster: geo-plane
+status: draft
+title: Make the polygon smaller
+gist: Turning each side by a quarter turn gives a smaller polygon with integer vertices, which cannot go on for
+  ever.
+body: |-
+  *The answer*
+
+  Only for $n=4$.
+
+  *The argument*
+
+  A square with integer vertices is easy to find.
+
+  *Step 1.* For $n=3$ and $n=6$ there is none. The case $n=3$ is [[geo.plane.lattice-triangle]]. In a regular hexagon every second vertex gives an equilateral triangle.
+
+  *Step 2.* For $n=5$ and $n\ge7$ there is none. Suppose there is one, and take one with the smallest side length $s$, which exists because $s^2$ is a positive integer. Let $z_1,\ldots,z_n$ be the vertices as complex numbers with the centre $m$, in counterclockwise order, so $z_{k+1}-m=\zeta(z_k-m)$ with $\zeta=e^{2\pi i/n}$. Let $z_k'=z_k+i(z_{k+1}-z_k)$. This is $z_k$ plus the side turned by a quarter turn to the inside, so it is a point with integer coordinates. We have $z_k'-m=(1+i(\zeta-1))(z_k-m)$. So the $z_k'$ form a regular $n$-gon with the centre $m$, and its side length is $\lambda s$ with $\lambda=|1+i(\zeta-1)|$. With $\varphi=\frac{2\pi}n$ we get
+  $$\lambda^2=(1-\sin\varphi)^2+(1-\cos\varphi)^2=3-2(\sin\varphi+\cos\varphi).$$
+  This is smaller than $1$ exactly if $\sin\varphi+\cos\varphi>1$, so for $0<\varphi<\frac\pi2$, that is, $n>4$. It is $0$ only if $\sin\varphi=\cos\varphi=1$, which is impossible. So there is a smaller polygon, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.geo.plane.squared-polygons
+requires:
+- atom: geo.plane.lattice-triangle
+  capability: apply
+  reason: Exclude the triangle and the hexagon.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n=3$ and $n=6$ there is none.
+  title: Three and six
+- id: s2
+  output: For $n=5$ and $n\ge7$ there is none.
+  title: Five and more than six

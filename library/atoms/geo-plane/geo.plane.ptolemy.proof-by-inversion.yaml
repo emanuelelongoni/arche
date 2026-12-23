@@ -1,0 +1,47 @@
+id: geo.plane.ptolemy.proof-by-inversion
+kind: proof
+cluster: geo-plane
+status: draft
+title: Turn the circle into a line
+gist: An inversion with its centre at one point changes the claim into the triangle inequality for the three others.
+body: |-
+  *The idea*
+
+  Let $a=0$. The inversion $z\mapsto z'=\frac1{\bar z}$ sends circles through $0$ to lines. On a line the triangle inequality becomes an equality for points in the right order.
+
+  *The argument*
+
+  Move the points such that $a=0$.
+
+  *Step 1.* Part (a) holds. For $z,w\ne0$ we have $|z'-w'|=\frac{|z-w|}{|z|\,|w|}$. The triangle inequality $|b'-d'|\le|b'-c'|+|c'-d'|$ becomes
+  $$\frac{|b-d|}{|b|\,|d|}\le\frac{|b-c|}{|b|\,|c|}+\frac{|c-d|}{|c|\,|d|}.$$
+  Multiply by $|b|\,|c|\,|d|$ and remember that $|b|=|a-b|$ and so on.
+
+  *Step 2.* Part (b) holds. Equality in the triangle inequality means that $\frac{b'-c'}{c'-d'}$ is a positive real number. The conjugate of this number is
+  $$\frac{\frac1b-\frac1c}{\frac1c-\frac1d}=\frac{(c-b)\,d}{b\,(d-c)}=\frac{(b-c)(a-d)}{(a-b)(c-d)}=\frac1q.$$
+
+  *Step 3.* Part (c) holds. Let the points lie on a circle with the centre $m\ne0$ through $a=0$. Its points $z\ne0$ satisfy $|z|^2=2\operatorname{Re}(z\bar m)$. Divide by $|z|^2$: the points $z'$ satisfy $1=2\operatorname{Re}(z'\bar m)$, the equation of a line. The inversion is a continuous bijection from the circle without $0$ to this line, so it preserves the order of points up to a reversal. The points $b,c,d$ follow each other on the circle without $a$. So $c'$ lies between $b'$ and $d'$, and there is equality. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.ptolemy
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Distances after the inversion
+- id: s2
+  output: Part (b) holds.
+  title: Equality
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Points on a circle
+  after:
+  - s2

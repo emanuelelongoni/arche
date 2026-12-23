@@ -1,0 +1,47 @@
+id: geo.plane.euler-line.proof
+kind: proof
+cluster: geo-plane
+status: draft
+title: Two ways to shrink the circle
+gist: Shrinking the circumcircle from the centroid or from the orthocentre gives the same smaller circle.
+body: |-
+  *The idea*
+
+  The map $x\mapsto g-\frac12(x-g)$ sends every vertex to the midpoint of the opposite side. The map $x\mapsto h+\frac12(x-h)$ sends every vertex to the midpoint between it and $h$. Both send the circumcircle to a circle of radius $\frac R2$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The median from $a$ contains $a$ and $\frac{b+c}2$, so also $\frac13a+\frac23\cdot\frac{b+c}2=g$. For the altitude from $a$ we have to see that $h-a$ is perpendicular to $b-c$: $\langle b+c,b-c\rangle=|b|^2-|c|^2=0$. For the other vertices exchange the letters. Two different medians, or altitudes, have only one common point, because they have different directions.
+
+  *Step 2.* The midpoints in (b) are on the circle. The midpoint of the side $bc$ satisfies $\left|\frac{b+c}2-\frac h2\right|=\left|-\frac a2\right|=\frac R2$. For the midpoint between $h$ and $a$ we have $\left|\frac{h+a}2-\frac h2\right|=\left|\frac a2\right|=\frac R2$.
+
+  *Step 3.* The feet of the altitudes are on the circle. Let $m=\frac{b+c}2$ and $m'=\frac{h+a}2$. By the second step they are the ends of a diameter, since $\frac{m+m'}2=\frac h2$. Let $f$ be the foot of the altitude from $a$. The vector $f-m$ is parallel to the side $bc$. The points $f$ and $m'$ lie on the altitude, so $f-m'$ is perpendicular to the side. So $\langle f-m,f-m'\rangle=0$. With $m=\frac h2+v$ and $m'=\frac h2-v$ this says $\left|f-\frac h2\right|^2-|v|^2=0$. So $f$ is on the circle. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.euler-line
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The two centres
+- id: s2
+  output: The midpoints in (b) are on the circle.
+  title: Six points on the circle
+  after:
+  - s1
+- id: s3
+  output: The feet of the altitudes are on the circle.
+  title: The feet of the altitudes
+  after:
+  - s2
+hypotheses:
+- hypothesis: The origin has the same distance $R$ from $a$, $b$ and $c$.
+  used_in:
+  - s1
+  - s2

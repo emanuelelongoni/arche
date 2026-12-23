@@ -1,0 +1,48 @@
+id: geo.plane.pythagoras.proof-by-shearing
+kind: proof
+cluster: geo-plane
+status: draft
+title: Shear, turn and shear again
+gist: The square on a short side can be moved into a rectangle inside the large square without changing its area.
+body: |-
+  *The idea*
+
+  This is Euclid's proof. The altitude, prolonged, cuts the square on the long side into two rectangles. Each has the area of the square on the short side next to it. To see this one moves one side of a parallelogram along its own line, which changes neither the base nor the height.
+
+  *The argument*
+
+  Let the right angle be at $C$, with $|CA|=b$ and $|CB|=a$, and let $H$ be the foot of the altitude on $AB$. Write $p$ for the vector from $C$ to $A$ and $q$ for the vector from $C$ to $B$, and let $J$ be the quarter turn. So $w=p-q$ is the vector from $B$ to $A$.
+
+  *Step 1.* The square on $CA$ has the same area as the parallelogram with the sides $w$ and $Jp$. The square is spanned by $p$ and $Jp$. Because of the right angle $q$ is a multiple of $Jp$. So the parallelograms spanned by $p$ and $Jp$ and by $p-q$ and $Jp$ have the same base $Jp$ and the same height.
+
+  *Step 2.* This area is equal to that of the rectangle with the sides $c$ and $|AH|$. A quarter turn sends the vectors $w$ and $Jp$ to $Jw$ and $-p$. So the parallelogram is congruent to the one spanned by $Jw$ and $p$. The vector from $H$ to $A$ differs from $p$ by the vector from $C$ to $H$, which is a multiple of $Jw$. So the parallelogram has the same area as the rectangle spanned by $Jw$ and the vector from $H$ to $A$. As $|Jw|=c$, its sides are $c$ and $|AH|$.
+
+  *Step 3.* We have $a^2+b^2=c^2$. By the first two steps $b^2=c\,|AH|$, and in the same way $a^2=c\,|HB|$. The point $H$ lies between $A$ and $B$. So $a^2+b^2=c\,(|AH|+|HB|)=c^2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.pythagoras
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The square on $CA$ has the same area as the parallelogram with the sides $w$ and $Jp$.
+  title: From the square to a parallelogram
+- id: s2
+  output: This area is equal to that of the rectangle with the sides $c$ and $|AH|$.
+  title: From the parallelogram to a rectangle
+  after:
+  - s1
+- id: s3
+  output: We have $a^2+b^2=c^2$.
+  title: The two rectangles
+  after:
+  - s2
+hypotheses:
+- hypothesis: There is a right angle.
+  used_in:
+  - s1

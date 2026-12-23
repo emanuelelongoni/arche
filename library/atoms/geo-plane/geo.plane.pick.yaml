@@ -1,0 +1,17 @@
+id: geo.plane.pick
+kind: statement
+cluster: geo-plane
+status: draft
+title: Pick's theorem for triangles
+gist: The area of a triangle with integer vertices can be found by counting points.
+body: |-
+  A *lattice point* is a point of $\mathbb Z^2$. Let $T$ be a triangle whose vertices are lattice points and do not lie on one line. Let $I$ be the number of lattice points in the interior of $T$ and $B$ the number of lattice points on its boundary. Then the area of $T$ is
+  $$I+\frac B2-1.$$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.abelian.index-is-determinant
+  capability: read
+  reason: Know that a determinant counts classes of lattice points.

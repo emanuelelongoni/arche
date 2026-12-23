@@ -1,0 +1,44 @@
+id: geo.plane.menelaus.proof-by-homotheties
+kind: proof
+cluster: geo-plane
+status: draft
+title: Three changes of scale
+gist: Stretching from D, E and F leads from B around the triangle back to B, and the factors must cancel.
+body: |-
+  *The idea*
+
+  A homothety with the centre $D$ sends $B$ to $C$, one with the centre $E$ sends $C$ to $A$, and one with the centre $F$ sends $A$ to $B$. If the centres lie on one line, the composition maps this line to itself.
+
+  *The argument*
+
+  Let $h_D$ be the map $P\mapsto D+d(P-D)$ with $h_D(B)=C$. From $C-D=(1-x)(C-B)$ and $B-D=-x(C-B)$ we get $d=-\frac{1-x}x$. In the same way let $h_E(C)=A$ and $h_F(A)=B$, with the factors $e=-\frac{1-y}y$ and $f=-\frac{1-z}z$. None of the factors is $1$. The condition of the theorem is $def=1$.
+
+  *Step 1.* The composition $h=h_Fh_Eh_D$ fixes $B$ and has the factor $def$. This is clear from the construction. So if $def=1$, then $h$ is a translation with a fixed point, so $h=1$.
+
+  *Step 2.* If $D,E,F$ lie on a line $\ell$, then $def=1$. Each of the three maps sends $\ell$ to itself, and so does $h$. Let $P$ be a point of $\ell$. The vector $h(P)-B=def\,(P-B)$ shows that $h(P)$ lies on the line through $B$ and $P$, which meets $\ell$ only in $P$. Here $B$ is not on $\ell$: otherwise $\ell$ would contain $B$ and $D$, so also $C$, and $B$ and $F$, so also $A$. So $h(P)=P$, and $def=1$.
+
+  *Step 3.* If $def=1$, then $D,E,F$ lie on one line. By the first step $h_F^{-1}=h_Eh_D$. The right side maps every line through $D$ and $E$ to itself. The left side has the factor $f^{-1}\ne1$ and the only fixed point $F$. Let $P\ne F$ be a point of such a line $\ell$. The point $h_F^{-1}(P)\ne P$ is on $\ell$ and on the line through $F$ and $P$. So $F$ is on $\ell$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.menelaus
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The composition $h=h_Fh_Eh_D$ fixes $B$ and has the factor $def$.
+  title: The composition fixes B
+- id: s2
+  output: If $D,E,F$ lie on a line $\ell$, then $def=1$.
+  title: Points on one line
+  after:
+  - s1
+- id: s3
+  output: If $def=1$, then $D,E,F$ lie on one line.
+  title: The converse
+  after:
+  - s1

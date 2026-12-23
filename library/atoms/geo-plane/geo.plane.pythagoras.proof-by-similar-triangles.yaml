@@ -1,0 +1,40 @@
+id: geo.plane.pythagoras.proof-by-similar-triangles
+kind: proof
+cluster: geo-plane
+status: draft
+title: The triangle consists of two smaller copies
+gist: The altitude divides the triangle into two triangles of the same shape, and their areas add up.
+body: |-
+  *The idea*
+
+  One may replace the squares on the sides by any other figures of the same shape as each other. The best choice is the triangle itself.
+
+  *The argument*
+
+  *Step 1.* The altitude from the right angle divides the triangle into two triangles that are similar to it, with the longest sides $a$ and $b$. Let $C$ be the vertex with the right angle, $A$ and $B$ the others, and $H$ the foot of the altitude. It lies between $A$ and $B$, because the angles at $A$ and $B$ are acute. The triangle $HBC$ has a right angle at $H$ and the same angle at $B$ as the whole triangle. So it is similar to it, and its longest side is $BC$ with the length $a$. In the same way $HCA$ has the longest side $CA$ with the length $b$.
+
+  *Step 2.* We have $a^2+b^2=c^2$. Let $F$ be the area of the whole triangle, with the longest side $c$. The smaller triangles are reduced copies with the factors $\frac ac$ and $\frac bc$. So $F=\frac{a^2}{c^2}F+\frac{b^2}{c^2}F$. Divide by $F$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.plane.pythagoras
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The altitude from the right angle divides the triangle into two triangles that are similar to it, with
+    the longest sides $a$ and $b$.
+  title: Two smaller triangles
+- id: s2
+  output: We have $a^2+b^2=c^2$.
+  title: Areas
+  after:
+  - s1
+hypotheses:
+- hypothesis: There is a right angle.
+  used_in:
+  - s1

@@ -1,0 +1,21 @@
+id: geo.plane.menelaus.comparison
+kind: comparison
+cluster: geo-plane
+status: draft
+title: A determinant or a walk around the triangle
+gist: The determinant decides both directions at once, and the homotheties explain the product.
+body: |-
+  The proof by coordinates [[geo.plane.menelaus.proof-by-coordinates]] makes no distinction between the two directions. The same coordinates prove the theorem of Ceva, with another determinant.
+
+  The proof by homotheties [[geo.plane.menelaus.proof-by-homotheties]] shows why a product of ratios appears: factors are multiplied if one composes maps. It works without change for polygons with more than three sides, in one direction: if a line meets all sides, the product of all factors is $1$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- geo.plane.menelaus.proof-by-coordinates
+- geo.plane.menelaus.proof-by-homotheties
+requires:
+- atom: geo.plane.menelaus
+  capability: read
+  reason: Know the theorem of Menelaus.

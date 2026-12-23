@@ -74,6 +74,7 @@ steps:
 hypotheses:
 - hypothesis: $X$ is connected.
   used_in:
+  - s1
   - s3
   - s4
 - hypothesis: $X$ is compact and metrizable.
@@ -84,3 +85,12 @@ hypotheses:
 - hypothesis: Exactly two points are not cut points.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Recognition/Interval.lean
+  declaration: Arche.Lessons.Recognition.Interval.interval
+  scope: 'Every continuum in which the set of points that are not cut points has exactly two elements is homeomorphic
+    to the subspace [0,1] of ℝ; also the remarks that a continuum with more than one point has at least two such
+    points and that [0,1] has exactly two. The proof follows the five steps: the two connected sides of each cut
+    from the non-cut theorem of this folder, the total order p < q if p is on the first side of q, an element of
+    every dense set between two points, least upper bounds from connectedness, and the theorem of this folder on
+    the order of the line, applied to the space without its two ends. Cut points are as in NonCut.lean.'

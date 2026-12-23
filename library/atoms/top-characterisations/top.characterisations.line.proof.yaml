@@ -53,6 +53,7 @@ hypotheses:
 - hypothesis: $X$ has no ends.
   used_in:
   - s1
+  - s2
 - hypothesis: $X$ is complete.
   used_in:
   - s3
@@ -61,3 +62,11 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Recognition/Line.lean
+  declaration: Arche.Lessons.Recognition.Line.line
+  scope: 'Every nonempty linear order without ends, in which every nonempty subset with an upper bound has a least
+    upper bound and which has a countable subset between any two points, has a bijection f to ℝ with x < y if and
+    only if f(x) < f(y). The proof follows the three steps: D is isomorphic to ℚ (Cantor''s theorem on countable
+    dense orders, cited by the prose, is taken from Mathlib), f(x) is the supremum of the values at the elements
+    of D below x, and surjectivity comes from the least upper bound of the elements with value less than r.'

@@ -17,7 +17,7 @@ body: |-
 
   *From Y to X*
 
-  Let $g(x)=\frac x2$ for $0<x\le1$, $g(x)=\frac{x-2}2$ for $3<x<4$, and $g(x)=x-3$ for $x\geq5$. The first two parts map $(0,1]$ to $(0,\frac12]$ and $(3,4)$ to $(\frac12,1)$, so together they fill $(0,1)$. The last part maps $5$ to $2$, $(6,7)$ to $(3,4)$, and so on. So $g$ is a bijection from $Y$ to $X$. It is continuous, because the parts are defined on open subsets of $Y$.
+  Let $g(x)=\frac x2$ for $0<x\le1$, $g(x)=\frac{x-2}2$ for $3<x<4$, and $g(x)=x-3$ for $x\geq5$. The first two parts map $(0,1]$ to $(0,\frac12]$ and $(3,4)$ to $(\frac12,1)$, so together they fill $(0,1)$. The formula $x-3$ maps $5$ to $2$, $(6,7)$ to $(3,4)$, and so on. So $g$ is a bijection from $Y$ to $X$. It is continuous, because the parts are defined on open subsets of $Y$.
 
   *They are not homeomorphic*
 
@@ -40,3 +40,11 @@ parts:
   title: From Y to X
 - id: they-are-not-homeomorphic
   title: They are not homeomorphic
+lean:
+  path: lean/Arche/Lessons/Recognition/FalseBijection.lean
+  declaration: Arche.Lessons.Recognition.FalseBijection.falseBijection
+  scope: 'For the two subspaces X and Y of ℝ of the witness: the two maps f and g with the formulas of the prose
+    are continuous bijections, X and Y are not homeomorphic, and so the claim for all pairs of metrizable spaces
+    is false (in every universe, by copies of X and Y). The proof follows the prose: 2 is isolated in X, g is given
+    by three formulas on open parts of Y, the largest connected subsets of X are open intervals (3n, 3n+1) and single
+    points, and (0,1] stays connected without the point 1.'

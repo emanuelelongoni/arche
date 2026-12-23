@@ -19,3 +19,12 @@ requires:
 - atom: ana.quantum.state
   capability: read
   reason: Compute states and probabilities in small cases.
+lean:
+  path: lean/Arche/Lessons/Examples/Qubit.lean
+  declaration: Arche.Lessons.Examples.Qubit.qubit
+  scope: 'One qubit: the self-adjoint 2×2 matrices of trace 1 are exactly ½(1+xX+yY+zZ) with real x, y, z, which
+    are unique; the determinant; ρ is a state (positive semidefinite of trace 1) exactly on the ball and pure (vv*
+    with a unit vector v) exactly on the sphere, by the sum and the product of the two eigenvalues. Two qubits,
+    in the tensor product of two copies of ℂ²: Φ is a unit vector, the operators Eᵢ⊗Eⱼ form a measurement, the probabilities
+    tr(ΦΦ*(Eᵢ⊗Eⱼ)) are ½ for 00 and 11 and 0 otherwise, and Φ is no v⊗w, by the products of the coordinates as in
+    the text.'

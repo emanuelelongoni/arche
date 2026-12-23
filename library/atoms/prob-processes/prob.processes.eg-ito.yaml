@@ -19,3 +19,14 @@ requires:
 - atom: prob.processes.ito
   capability: read
   reason: Compute an integral from its definition.
+lean:
+  path: lean/Arche/Lessons/Examples/Ito.lean
+  declaration: Arche.Lessons.Examples.Ito.ito
+  scope: 'For any Brownian motion in Mathlib''s sense with measurable B_t (its existence is not proved), with the
+    σ-algebras F_t, the simple processes, their closure 𝓗 in L²([0,T]×Ω) and the integral defined as in the atom
+    on the Itô integral: I = ∫H dB means that simple processes converge to H and their integrals to I in L². The
+    isometry for simple processes over different partitions is proved, and with it that each H in 𝓗 has exactly
+    one integral, with E(I²) = E∫H². Then as in the text: the estimates for B_t − B_{tᵢ} and for the values cut
+    off at ±n, B ∈ 𝓗, the convergence of the sums, the mean T and the variance 2T²/n of the sum of squares, ∫B dB
+    = ½B_T² − ½T with mean 0, and the limit ½B_T² + ½T for the right ends. That the integral is linear in H is not
+    stated.'

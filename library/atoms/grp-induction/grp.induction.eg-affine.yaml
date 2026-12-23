@@ -9,7 +9,7 @@ body: |-
 
   Let $\theta\ne1$ be a character of $N$ of degree $1$. The characters $\theta_a(\tau_b)=\theta(\tau_{ab})$ for $a\in F^\times$ are different: if $\theta(\tau_{ab})=\theta(\tau_{a'b})$ for all $b$, then $\theta$ is trivial on all $\tau_{(a-a')b}$, so $a=a'$. So they are all $q-1$ nontrivial characters of $N$. The stabiliser of $\theta$ is $N$.
 
-  An irreducible representation $V$ of $G$ therefore has one of two forms. If $N$ acts trivially, $V$ is a representation of $G/N\cong F^\times$, so it has the degree $1$, and there are $q-1$ of them. Otherwise $\operatorname{Res}V$ contains $\theta$, and $V\cong\operatorname{Ind}_N^GV_\theta$, where $V_\theta$ is irreducible for $N$, so it has the degree $1$. So there is exactly one more irreducible representation, and its degree is $q-1$. This agrees with $(q-1)\cdot1^2+(q-1)^2=q(q-1)=|G|$.
+  An irreducible representation $V$ of $G$ therefore has one of two forms. If $N$ acts trivially, $V$ is a representation of $G/N\cong F^\times$, so it has the degree $1$, and there are $q-1$ of them. Otherwise $\operatorname{Res}V$ contains $\theta$, and $V\cong\operatorname{Ind}_N^GV_\theta$, where $V_\theta$ is irreducible for $N$, so it has the degree $1$. So there is at most one more irreducible representation, and its degree is $q-1$. There is one: $N$ acts nontrivially on $\operatorname{Ind}_N^GV_\theta$, so it does so on an irreducible part. This part has the degree $q-1$, so it is all of $\operatorname{Ind}_N^GV_\theta$. This agrees with $(q-1)\cdot1^2+(q-1)^2=q(q-1)=|G|$.
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -18,3 +18,14 @@ requires:
 - atom: grp.induction.clifford
   capability: read
   reason: Use orbits of characters of a normal subgroup.
+lean:
+  path: lean/Arche/Lessons/Examples/Affine.lean
+  declaration: Arche.Lessons.Examples.Affine.affine
+  scope: 'The whole example for a finite field F with q>2 elements, G being the group of the maps x↦ax+b inside
+    the permutations of F and N its translations: the conjugation formula, G/N≅F^×, the θ_a different and equal
+    to all q-1 nontrivial characters of N, the stabiliser of θ equal to N, and the complete list of irreducible
+    complex representations up to isomorphism, namely q-1 of degree 1 that come from F^× and exactly one more, Ind_N^G
+    θ, of degree q-1, with the sum of squares q(q-1)=|G|. It follows the prose: N acts trivially or Res V contains
+    θ, and then the certified theorem of Clifford (part (b)) with stabiliser N gives V≅Ind V_θ with V_θ of degree
+    1. Added: the prose leaves open why Ind θ is itself irreducible; here an irreducible part on which N acts nontrivially
+    is shown to have the full degree. Induction is Mathlib''s coind.'

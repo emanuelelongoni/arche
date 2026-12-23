@@ -1,0 +1,45 @@
+id: top.knots.unknotting.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: One condition more
+gist: The colourings in which both strands at the crossing have the same colour are the same before and after the
+  exchange.
+body: |-
+  *The idea*
+
+  Describe the exchange by a common subspace of both spaces of colourings.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Choose a point on the outer border of the knot diagram that is no crossing, and run through the knot from there. Change the crossings such that each one is passed first above and then below. The diagram that arises belongs to the trivial knot. If it has a crossing, choose the crossing whose first passage is as late as possible. The part of the way between its two passages is a loop. This loop does not cross itself, and it does not cross what comes later. It lies below everything that comes earlier and above everything that comes later. So it can be drawn together, between the earlier and the later parts, to a small loop by moves II and III, and move I removes it. The chosen point does not get in the way, because it is not inside the loop. This decreases the number of crossings. Go on until there is no crossing.
+
+  *Step 2.* Part (b) holds. Let $D'$ arise from $D$ by an exchange at one crossing. Let $W$ be the space of the colourings of $D$ for which the upper colour $x$ is equal to the colour $y$ of one of the lower arcs. Then the other lower arc has the colour $2x-y=x$ too. So all four ends have the same colour, and the condition at the crossing holds for $D'$ too. So $W$ is also the corresponding space for $D'$. It is given by one linear equation in each of the two spaces. So $|\dim C_p(D)-\dim C_p(D')|\le1$. The trivial knot has the dimension $1$.
+
+  *Step 3.* Part (c) holds. Let $K$ be the knot that arises from $k$ trefoils if they are cut open and joined in a row to one closed curve. Let a trefoil be cut at one point, so that one arc becomes two arcs with the colours $x$ and $x'$, and let $y,z$ be the colours of the other two. Then $x$ takes part in one of the conditions of the crossings and $x'$ in another one, so $x+y+z=0=x'+y+z$ in $\mathbb F_3$. So both ends have the same colour $x=x'$, and $y$ can be chosen freely. So the colourings of $K$ consist of one common colour and one free choice in each trefoil, and $\dim C_3(K)=k+1$. By (b) $u(K)\ge k$. Conversely one exchange in a trefoil makes two neighbouring crossings removable by move II and the last one by move I. So $u(K)\le k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.unknotting
+requires:
+- atom: top.knots.colouring
+  capability: apply
+  reason: Compare dimensions of spaces of colourings.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Finiteness
+- id: s2
+  output: Part (b) holds.
+  title: The bound
+- id: s3
+  output: Part (c) holds.
+  title: Many trefoils
+  after:
+  - s2

@@ -1,0 +1,32 @@
+id: top.knots.false-linking.witness
+kind: witness
+cluster: top-knots
+status: draft
+title: The Whitehead link
+gist: A circle and a loop with a twist have the linking number zero, but colourings show that they cannot be separated.
+body: |-
+  The *Whitehead link* has a diagram with five crossings $1,\ldots,5$. The first component passes them in the order $1,4,5,3$, above at $1$ and $5$ and below at $4$ and $3$. The second component passes $3,1,2,5,4,2$, above at $3$, $2$, $4$ and below at $1$, $5$, $2$. The strands cross such that $1$ and $5$ have opposite signs, and so do $3$ and $4$. So the linking number is $0$.
+
+  There are five arcs, and each one is above at exactly one crossing: $a$ at $1$ and $b$ at $5$ on the first component, and $c$ at $3$, $d$ at $2$ and $e$ at $4$ on the second one. The conditions are
+  $$2a=c+d,\quad2d=c+e,\quad2c=a+b,\quad2e=a+b,\quad2b=d+e$$
+  at the crossings $1,2,3,4,5$.
+  Modulo $3$ we get $c=e$ from the third and fourth one, then $d=c$, $a=c$ and $b=c$. So there are only $3$ colourings with three colours. But a split diagram with two parts has at least $9$, because each part can have its own constant colour. By [[top.knots.colouring]] the Whitehead link is not split.
+
+  *What is true*
+
+  If a link is split, the linking number of components on different sides is $0$. The converse fails, as we see.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: top.knots.false-linking
+requires:
+- atom: top.knots.false-linking
+  capability: read
+  reason: Test the claim on the Whitehead link.
+- atom: top.knots.colouring
+  capability: apply
+  reason: Count the colourings of a separated link.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,22 @@
+id: top.knots.unknotting
+kind: statement
+cluster: top-knots
+status: draft
+title: How many crossings must be changed?
+gist: Each exchange of an upper and a lower strand changes the number of colourings at most by the factor p.
+body: |-
+  Let the *unknotting number* $u(K)$ of a knot be the smallest number $k$ for which there is a diagram of $K$ that becomes a diagram of the trivial knot if the upper and the lower strand are exchanged at $k$ of its crossings.
+
+  (a) The number $u(K)$ is finite.
+
+  (b) For a prime $p\ge3$ the space $C_p(K)$ of $p$-colourings over the field $\mathbb F_p$ satisfies $u(K)\ge\dim C_p(K)-1$.
+
+  (c) For each $k\ge1$ there is a knot with $u(K)=k$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.knots.colouring
+  capability: read
+  reason: Know colourings.

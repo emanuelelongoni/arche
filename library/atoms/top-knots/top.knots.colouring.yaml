@@ -1,0 +1,19 @@
+id: top.knots.colouring
+kind: statement
+cluster: top-knots
+status: draft
+title: Colourings of diagrams
+gist: Colour the arcs with numbers so that at each crossing the upper number is the mean of the two lower ones,
+  and count the colourings.
+body: |-
+  Let $n\ge2$. An *$n$-colouring* of a diagram $D$ gives each arc an element of $\mathbb Z/n$ such that at each crossing
+  $$2x=y+z,$$
+  where $x$ belongs to the upper arc and $y,z$ to the two lower ones. The colourings form a group $C_n(D)$. Equivalent diagrams have the same number of $n$-colourings. The circle without crossings has $n$ of them, the *constant* ones.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: top.knots.diagram
+  capability: read
+  reason: Know diagrams and Reidemeister's moves.

@@ -1,0 +1,37 @@
+id: top.knots.trefoil.proof-by-polynomial
+kind: proof
+cluster: top-knots
+status: draft
+title: A polynomial that is not one
+gist: The normalised bracket of the trefoil differs from that of the circle.
+body: |-
+  *The idea*
+
+  The polynomial of a circle is $1$.
+
+  *The argument*
+
+  *Step 1.* The polynomials are different. By [[top.knots.two-trefoils]] that of a trefoil is $A^{-4}+A^{-12}-A^{-16}$, or the same with $A^{-1}$ instead of $A$. This is not $1$. By [[top.knots.jones]] equivalent diagrams have the same polynomial. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.trefoil
+compares:
+- top.knots.trefoil.proof
+requires:
+- atom: top.knots.jones
+  capability: apply
+  reason: Compare the polynomials.
+- atom: top.knots.two-trefoils
+  capability: apply
+  reason: Know the polynomial of the trefoil.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomials are different.
+  title: The value

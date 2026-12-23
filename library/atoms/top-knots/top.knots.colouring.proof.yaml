@@ -1,0 +1,38 @@
+id: top.knots.colouring.proof
+kind: proof
+cluster: top-knots
+status: draft
+title: Colours extend in one way
+gist: After each move the colours outside the small disc determine the colours inside, and the condition on the
+  outer colours does not change.
+body: |-
+  *The idea*
+
+  A strand with the colour $y$ that passes below a strand with the colour $x$ leaves with the colour $2x-y$.
+
+  *The argument*
+
+  Outside the small disc of a move nothing changes. So it is enough to show that the same colours of the ends are possible before and after a move, and that they determine the colours inside.
+
+  *Step 1.* This holds for the moves I and II. In a small loop the upper arc is one of the two lower arcs, so $2x=x+z$ and $z=x$. Both ends have the same colour, as without the loop. In move II, if the lower strand enters with the colour $y$, it has the colour $2x-y$ between the crossings and leaves with $2x-(2x-y)=y$.
+
+  *Step 2.* This holds for the move III. Let the upper strand have the colour $x$, the middle one $y$ and the lowest one $z$ on one side. Moving any of the three across the crossing of the other two gives the same two pictures. The middle strand becomes $2x-y$ behind the upper one. The lowest strand passes in one picture first below $x$ and then below the part $2x-y$, and in the other one first below $y$ and then below $x$. It leaves with
+  $$2(2x-y)-(2x-z)=2x-2y+z,\qquad2x-(2y-z)=2x-2y+z.$$
+  These are equal. If the parts are run through in another order, exchange the names of $y$ and $2x-y$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: top.knots.colouring
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: This holds for the moves I and II.
+  title: The first two moves
+- id: s2
+  output: This holds for the move III.
+  title: The third move

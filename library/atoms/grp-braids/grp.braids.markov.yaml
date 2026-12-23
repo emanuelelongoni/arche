@@ -1,0 +1,32 @@
+id: grp.braids.markov
+kind: statement
+cluster: grp-braids
+status: draft
+title: Markov's theorem
+gist: Two braids close to the same link exactly if they are connected by conjugation and by adding or removing a
+  strand with one crossing.
+body: |-
+  For $\beta\in B_n$ let $\hat\beta$ be the oriented link that arises if the right end of each strand is joined to the left end in the same position by curves without crossings. Consider the following operations on pairs $(n,\beta)$ with $\beta\in B_n$.
+
+  (M1) Replace $\beta$ by $\gamma\beta\gamma^{-1}$ with $\gamma\in B_n$.
+
+  (M2) Replace $(n,\beta)$ by $(n+1,\beta\sigma_n)$ or by $(n+1,\beta\sigma_n^{-1})$, or do the reverse.
+
+  The links $\hat\beta$ and $\hat\beta'$ are equivalent if and only if the pair of $\beta$ can be transformed into the pair of $\beta'$ by finitely many operations (M1) and (M2).
+
+  It is easy to see that these operations do not change the link. In (M1) the braid $\gamma$ can be moved around the axis until it cancels $\gamma^{-1}$, and in (M2) a loop with one crossing is removed. The other direction is the theorem of Markov. It is quoted here and not proved, and no proof in this family depends on it. It explains why the rules for $P_\beta$ in [[grp.braids.burau]] and for $J(\beta)$ in [[grp.braids.jones]] give invariants of links.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: grp.braids.alexander-theorem
+  capability: read
+  reason: Know closed braids.
+relations:
+- relation: illuminates
+  target: grp.braids.burau
+  reason: It turns the rules for the determinant into an invariant of links.
+- relation: illuminates
+  target: grp.braids.jones
+  reason: It explains why the rules for the trace are the right ones to check.

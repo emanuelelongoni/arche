@@ -1,0 +1,50 @@
+id: grp.braids.burau.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: The adjoint matrix has rank one
+gist: The matrix has a fixed column and a fixed row, so all its cofactors are multiples of one element.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. The block has the determinant $-t$ and the inverse $\begin{pmatrix}1-t^{-1}&t^{-1}\\1&0\end{pmatrix}$. For $|i-j|\ge2$ the matrices commute. For $n=3$ both products in the braid relation are
+  $$\begin{pmatrix}0&0&1\\0&t&1-t\\t^2&t-t^2&1-t\end{pmatrix}.$$
+  In each block the rows have the sum $1$, so $B(\sigma_i)\mathbf1=\mathbf1$. The row $v=(t^{n-1},\ldots,t,1)$ satisfies $vB(\sigma_i)=v$, because $(t,1)\begin{pmatrix}0&1\\t&1-t\end{pmatrix}=(t,1)$.
+
+  *Step 2.* For $N=1-B(\beta)$ there is $c\in\Lambda$ with $\operatorname{adj}N=c\,\mathbf1v$. Here $\operatorname{adj}N$ is the matrix whose entry in row $j$ and column $i$ is $(-1)^{i+j}$ times the determinant of $N$ without row $i$ and column $j$. By the first step $N\mathbf1=0$ and $vN=0$. So $\det N=0$, and $N\operatorname{adj}N=(\operatorname{adj}N)N=0$. If the rank of $N$ over the field $\mathbb Q(t)$ is less than $n-1$, then $\operatorname{adj}N=0$. Otherwise the columns of $\operatorname{adj}N$ are multiples of $\mathbf1$, and the rows are multiples of $v$. So $\operatorname{adj}N=c\,\mathbf1v$ with $c\in\mathbb Q(t)$. The last column is $c\mathbf1$, so $c\in\Lambda$.
+
+  *Step 3.* Part (b) holds with $P_\beta=c$. Let $\bar N=1-\bar B(\beta)$. In a basis of $\Lambda^n$ that begins with $\mathbf1$, the matrix of $N$ has a first column of zeros and the block $\bar N$. So $\det(X+N)=X\det(X+\bar N)$ for a variable $X$. The coefficient of $X$ on the left is the sum of the determinants that arise from $N$ if a row and the column with the same number are removed. This is the trace of $\operatorname{adj}N$, which is $c(1+t+\cdots+t^{n-1})$. On the right it is $\det\bar N$. As $\Lambda$ has no zero divisors, $c$ is determined. The second claim in (b) is the second step.
+
+  *Step 4.* Part (c) holds. The determinant of $1-\bar B(\beta)$ does not change if $\beta$ is replaced by a conjugate. Let $\beta\in B_n$, let $B(\beta)=(m_{ij})$, and let $N'=1-B(\beta\sigma_n)$ with $n+1$ rows. Multiplication by $B(\sigma_n)$ from the right changes only the last two columns. For $i\le n$ the row $i$ of $B(\beta\sigma_n)$ is $(m_{i1},\ldots,m_{i,n-1},0,m_{in})$, and the last row is $(0,\ldots,0,t,1-t)$. Remove row $n$ and column $n+1$ from $N'$. In the remaining matrix the last row is $(0,\ldots,0,-t)$, and the rest of the first $n-1$ rows is $N$ without row and column $n$. By the second step for $\beta$ the determinant is $-tP_\beta$. By the second step for $\beta\sigma_n$ it is $(-1)^{2n+1}$ times $P_{\beta\sigma_n}$ times the entry $n$ of the row $(t^n,\ldots,t,1)$, which is $t$. So $P_{\beta\sigma_n}=P_\beta$. For $\sigma_n^{-1}$ the row $i\le n$ of $B(\beta\sigma_n^{-1})$ is $(m_{i1},\ldots,m_{i,n-1},(1-t^{-1})m_{in},t^{-1}m_{in})$, and the last row is $(0,\ldots,0,1,0)$. The same determinant is now $-P_\beta$. So $tP_{\beta\sigma_n^{-1}}=P_\beta$. The last claim follows, because $e$ changes by $1$ or $-1$, and $n$ by $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.burau
+requires:
+- atom: grp.braids.braid-group
+  capability: apply
+  reason: Check the relations for the matrices.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The representation
+- id: s2
+  output: For $N=1-B(\beta)$ there is $c\in\Lambda$ with $\operatorname{adj}N=c\,\mathbf1v$.
+  title: The cofactors
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds with $P_\beta=c$.
+  title: The determinant of the reduced matrix
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Conjugation and one more strand
+  after:
+  - s2
+  - s3

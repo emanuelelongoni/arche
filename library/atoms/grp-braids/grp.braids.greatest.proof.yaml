@@ -1,0 +1,25 @@
+id: grp.braids.greatest.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: A highest branching point
+gist: Two different maximal elements would have a highest common lower bound, and the condition produces a higher
+  one.
+body: |-
+  *The argument*
+
+  *Step 1.* The set $A$ has only one maximal element. Suppose that there are different maximal elements. The least element of $A$ is a common lower bound for each pair of them. Among all common lower bounds of pairs of different maximal elements let $u$ be a maximal one, and let it belong to the pair $y,z$. As $y$ and $z$ are different and maximal, $u\ne y$ and $u\ne z$. Since $A$ is finite, there are $c\le y$ and $d\le z$ that cover $u$. By the condition $c$ and $d$ have a common upper bound in $A$, and it lies below a maximal element $m$. If $m\ne y$, then $c$ is a common lower bound of the different maximal elements $y$ and $m$. If $m=y$, then $d$ is a common lower bound of $y$ and $z$. Since $c>u$ and $d>u$, both cases contradict the choice of $u$.
+
+  In a finite set every element lies below a maximal one. So the only maximal element is the greatest element. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.greatest
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The set $A$ has only one maximal element.
+  title: Only one maximal element

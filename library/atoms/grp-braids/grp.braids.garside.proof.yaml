@@ -1,0 +1,80 @@
+id: grp.braids.garside.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: Induction on the length and on the number of moves
+gist: Two words for one positive braid are connected by moves, and the least upper bounds of permutations combine
+  the information of two shorter chains.
+body: |-
+  *The idea*
+
+  Everything follows from a statement about the first letters: if $\sigma_ia=\sigma_jb$, then both sides begin with the least common multiple of $\sigma_i$ and $\sigma_j$. Two words for the same braid are connected by a chain of moves. A chain is cut at an intermediate word with the first letter $\sigma_k$, and the results for the two shorter chains are combined. This leads to three generators at once, and there one uses that permutations have least upper bounds.
+
+  *The argument*
+
+  Consider for $N\ge0$ the following statements about elements $x\in B_n^+$ of the length $N$.
+
+  - $C(N)$: if $x=\sigma_ia=\sigma_ib$, then $a=b$.
+  - $L(N)$: if $x=\sigma_ia=\sigma_jb$ with $i\ne j$, then there is $c$ with $a=r(s_i\Delta_{ij})c$ and $b=r(s_j\Delta_{ij})c$. In particular $x=r(\Delta_{ij})c$.
+
+  *Step 1.* If $C(N')$ and $L(N')$ hold for all $N'\le N$, then for each $d$ of a length at most $N$ the set $A=\{w\in S_n:r(w)\mid d\}$ has a greatest element for $\preceq$. With an element, $A$ contains its prefixes, and $1\in A$. Two elements of $A$ that cover $u$ have the form $us_i,us_j$. So $d=r(u)\sigma_ia=r(u)\sigma_jb$. By $C$, applied to the letters of $r(u)$ one after the other, $\sigma_ia=\sigma_jb$. By $L$ this is $r(\Delta_{ij})c$. By part (b) of [[grp.braids.simple]] $r(u)r(\Delta_{ij})=r(u\Delta_{ij})$, so $u\Delta_{ij}\in A$. This is a common upper bound. Use [[grp.braids.greatest]].
+
+  *Step 2.* The statements $C(N)$ and $L(N)$ hold for all $N$. We use induction on $N$. For $N=0$ there is nothing to show. Let $N\ge1$, and let $\sigma_ia$ and $\sigma_jb$ be words of the length $N$ that are connected by a chain of $k$ moves. We show by induction on $k$ that $a=b$ in $B_n^+$ if $i=j$, and that $c$ exists as in $L(N)$ if $i\ne j$. For $k=0$ the words are equal. Let $k=1$. If the move does not touch the first letter, then $i=j$ and $a=b$. If it does, then it replaces $\Delta_{ij}$ in one form by the other form at the beginning, and $c$ is the rest of the word. Let $k\ge2$, and let $\sigma_md$ be a word in the middle of the chain. If $m=i$, then $a=d$ by induction, and the claim follows from the result for $\sigma_md$ and $\sigma_jb$. The case $m=j$ is similar. Let $m\ne i$ and $m\ne j$. By induction there are $c_1,c_2$ with
+  $$a=r(s_i\Delta_{im})c_1,\quad d=r(s_m\Delta_{im})c_1=r(s_m\Delta_{jm})c_2,\quad b=r(s_j\Delta_{jm})c_2.$$
+  The length of $d$ is $N-1$. By the first step and part (c) of [[grp.braids.simple]] $d=r(s_mz)e$ with $z=\Delta_{im}\vee\Delta_{jm}$ and some $e$. Write $z=\Delta_{im}y_1=\Delta_{jm}y_2$, with lengths that add up. Then $d=r(s_m\Delta_{im})r(y_1)e$. By $C$ for lengths below $N$ we get $c_1=r(y_1)e$, and in the same way $c_2=r(y_2)e$. Hence $a=r(s_iz)e$ and $b=r(s_jz)e$. If $i=j$, then $a=b$. If $i\ne j$, then $s_i,s_j\preceq z$, so $\Delta_{ij}\preceq z$ by part (b) of [[grp.braids.simple]]. Write $z=\Delta_{ij}y$. Then $c=r(y)e$ has the required property.
+
+  *Step 3.* Parts (a) and (b) hold. Part (b) is $L$. By $C$ one can cancel letters on the left one after the other. Reading words backwards respects the relations, so one can also cancel on the right.
+
+  *Step 4.* Part (c) holds. We have $w_0s_{n-i}=s_iw_0$. Let $v=s_iw_0$. Then $w_0=s_iv=vs_{n-i}$ with lengths that add up, so $\Delta=\sigma_ir(v)=r(v)\sigma_{n-i}$. Hence $\sigma_i\Delta=\sigma_ir(v)\sigma_{n-i}=\Delta\sigma_{n-i}$. In particular each $\sigma_i$ divides $\Delta$. Let $x=\sigma_ix'$ have the length $k$. By induction $\Delta^{k-1}=x'y$. So $xy=\sigma_i\Delta^{k-1}=\Delta^{k-1}\sigma_{i'}$ with $i'=i$ or $i'=n-i$, and this divides $\Delta^k$. For larger exponents the claim follows.
+
+  *Step 5.* Part (d) holds. By the fourth step $\Delta^2$ commutes with all elements of $B_n^+$. Let $G$ be the set of pairs $(k,x)$ with $k\ge0$ and $x\in B_n^+$, where $(k,x)$ and $(l,y)$ are identified if $\Delta^{2l}x=\Delta^{2k}y$. By (a) this is an equivalence relation, and $(k,x)(l,y)=(k+l,xy)$ makes $G$ a monoid. The map $x\mapsto(0,x)$ is injective by (a). Each $\sigma_i$ has an inverse in $G$, because $\sigma_iy=\Delta^2$ for some $y$, and $y\sigma_i=\Delta^2$ as well by cancellation in $\sigma_iy\sigma_i=\Delta^2\sigma_i=\sigma_i\Delta^2$. So $G$ is a group in which Artin's relations hold. There is a homomorphism $B_n\to G$ with $\sigma_i\mapsto(0,\sigma_i)$. As $B_n^+\to G$ is injective, so is $B_n^+\to B_n$. In $B_n$ we have $\sigma_i^{-1}=\Delta^{-2}y$ with the same $y$. Since $\Delta^2$ commutes with everything, each element has the form $\Delta^{-2k}x$.
+
+  *Step 6.* Part (e) holds. If $a\le b$ and $b\le a$, then $a^{-1}b$ and its inverse are positive. Their exponent sums are not negative and add up to $0$, so $a^{-1}b=1$. The other properties of a partial order and the invariance are clear. Let $a,b\in B_n$. After multiplication by a power of $\Delta^2$ we may assume $a,b\in B_n^+$. Let $A$ be the set of common divisors of $a$ and $b$ in $B_n^+$. It is finite, because lengths are bounded, and contains $1$. Two elements of $A$ that cover $u$ have the form $u\sigma_i,u\sigma_j$. By (a) and (b) $u\,r(\Delta_{ij})$ divides $a$ and $b$. So by [[grp.braids.greatest]] $A$ has a greatest element $g$. It is the greatest lower bound in $B_n$: if $h\le a$ and $h\le b$, let $h=\Delta^{-2k}x$ with $x\in B_n^+$, and compare $x$ with $\Delta^{2k}a$ and $\Delta^{2k}b$. The greatest common divisor of these two is $\Delta^{2k}g'$ with some $g'\in B_n^+$, since $\Delta^{2k}$ divides both. By cancellation $g'$ divides $a$ and $b$, so $g'\le g$ and $h\le g$. For the least upper bound let $m\in B_n^+$ be a common multiple of $a$ and $b$. It exists by (c). Let $A'$ be the set of all $u\in B_n^+$ that divide every common multiple of $a$ and $b$ in $B_n^+$. It is finite, contains $1$, $a$ and $b$, and it satisfies the condition of [[grp.braids.greatest]] for the same reason. Its greatest element is the least upper bound of $a$ and $b$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.garside
+requires:
+- atom: grp.braids.simple
+  capability: apply
+  reason: Combine prefixes of permutations.
+- atom: grp.braids.greatest
+  capability: apply
+  reason: Find greatest elements among common divisors.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $C(N')$ and $L(N')$ hold for all $N'\le N$, then for each $d$ of a length at most $N$ the set $A=\{w\in
+    S_n:r(w)\mid d\}$ has a greatest element for $\preceq$.
+  title: Permutation braids that divide a braid
+- id: s2
+  output: The statements $C(N)$ and $L(N)$ hold for all $N$.
+  title: Cancellation and two divisors
+  after:
+  - s1
+- id: s3
+  output: Parts (a) and (b) hold.
+  title: Cancellation in general
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: The half twist
+- id: s5
+  output: Part (d) holds.
+  title: The braid group
+  after:
+  - s3
+  - s4
+- id: s6
+  output: Part (e) holds.
+  title: The order
+  after:
+  - s2
+  - s3
+  - s5

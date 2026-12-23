@@ -1,0 +1,29 @@
+id: grp.braids.torsion-free.proof
+kind: proof
+cluster: grp-braids
+status: draft
+title: The least upper bound of all powers
+gist: The powers of an element of finite order have a least upper bound, and multiplication by the element fixes
+  it.
+body: |-
+  *The argument*
+
+  *Step 1.* There is $u\in B_n$ with $bu=u$. By part (e) of [[grp.braids.garside]] any two elements of $B_n$ have a least upper bound, so any finite number of elements has one. Let $u$ be the least upper bound of $1,b,b^2,\ldots,b^{m-1}$. The map $x\mapsto bx$ is a bijection of $B_n$ that respects the order in both directions. So $bu$ is the least upper bound of $b,b^2,\ldots,b^m$. As $b^m=1$, these are the same elements. Hence $bu=u$.
+
+  Multiply by $u^{-1}$ from the right. This gives $b=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.braids.torsion-free
+requires:
+- atom: grp.braids.garside
+  capability: apply
+  reason: Use an order with least upper bounds that is invariant under multiplication from the left.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $u\in B_n$ with $bu=u$.
+  title: A fixed element

@@ -13,9 +13,9 @@ body: |-
 
   *Step 1.* The formula holds if there are no zeros. On a slightly larger disc $f=e^g$ with a holomorphic $g$, by [[ana.conformal.star]]. By [[ana.complex.cauchy-formula]] $g(0)$ is the mean of $g$ on the circle. Take real parts.
 
-  *Step 2.* Part (a) holds. Let $F(z)=f(z)\prod_k\frac{R^2-\bar a_kz}{R(z-a_k)}$. It has no zeros on a slightly larger disc, since $R^2-\bar a_kz=0$ only for $|z|=\frac{R^2}{|a_k|}>R$. For $|z|=R$ we have $|R^2-\bar a_kz|=|z||\bar z-\bar a_k|=R|z-a_k|$, so $|F|=|f|$. And $|F(0)|=|f(0)|\prod\frac R{|a_k|}$. Use the first step for $F$.
+  *Step 2.* Part (a) holds. Let $F(z)=f(z)\prod_k\frac{R^2-\bar a_kz}{R(z-a_k)}$. There are only finitely many zeros in the closed disc by [[ana.complex.identity]], since $f(0)\ne0$. By [[ana.complex.local-form]] $f(z)=h(z)\prod_k(z-a_k)$ with a holomorphic $h$ that has no zeros for $|z|\le R$. So $F$ extends holomorphically to the points $a_k$. It has no zeros on a slightly larger disc, since $R^2-\bar a_kz=0$ only for $|z|=\frac{R^2}{|a_k|}>R$. For $|z|=R$ we have $|R^2-\bar a_kz|=|z||\bar z-\bar a_k|=R|z-a_k|$, so $|F|=|f|$. And $|F(0)|=|f(0)|\prod\frac R{|a_k|}$. Use the first step for $F$.
 
-  *Step 3.* Part (b) holds. Let $n(r)$ be the number in question. Choose $R$ with $2r\le R\le3r+1$ such that no zero has the absolute value $R$. Each zero with $|a_k|\le r$ contributes at least $\ln2$ in (a). So
+  *Step 3.* Part (b) holds. Let $n(r)$ be the number in question. Choose $R>0$ with $2r\le R\le3r+1$ such that no zero has the absolute value $R$. This is possible, since only finitely many zeros have $|z|\le3r+1$. Each zero with $|a_k|\le r$ contributes at least $\ln2$ in (a). So
   $$n(r)\ln2\le\ln C+cR^\rho-\ln|f(0)|\le\ln C+c(3r+1)^\rho-\ln|f(0)|.\qquad$$
   The right side is at most a constant times $1+r^\rho$. $\blacksquare$
 source:
@@ -30,6 +30,12 @@ requires:
 - atom: ana.complex.cauchy-formula
   capability: apply
   reason: Take the mean over the circle.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Know that a disc contains only finitely many zeros.
+- atom: ana.complex.local-form
+  capability: apply
+  reason: Divide out the zeros.
 parts:
 - id: idea
   title: The idea
@@ -49,3 +55,13 @@ steps:
   title: The number of zeros
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Conformal/ZeroCount.lean
+  declaration: Arche.Lessons.Conformal.ZeroCount.jensen
+  scope: 'Both parts. The zeros are a finite family (multiset) in which each zero occurs as often as its order (analyticOrderAt)
+    says; such a family is proved to exist in the open disc in (a) and in the closed disc |z| ≤ r in (b), and the
+    formula and the bound hold for it. In (a) f is holomorphic on any open set that contains the closed disc, and
+    R > 0; in (b) the constant is chosen before r, for all r ≥ 0. Steps 1 and 2 are the file Jensen: the logarithm
+    on a slightly larger disc by ana.conformal.star, its mean by ana.complex.cauchy-formula, and the factors (R²
+    - ā z)/(R(z - a)); F is written with the quotient of f by ∏(z - a_k), whose holomorphic extension to the a_k
+    the text does not mention. Step 3 has the radius with 2r ≤ R ≤ 3r+1 and the contribution ln 2 of each zero.'

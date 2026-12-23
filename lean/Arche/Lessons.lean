@@ -2255,4 +2255,10 @@ import Arche.Lessons.Index.W08
 import Arche.Lessons.Index.W09
 import Arche.Lessons.Index.W03
 import Arche.Lessons.Index.W10
+import Arche.Lessons.Index.W11
+import Arche.Lessons.Index.T70
+import Arche.Lessons.Index.T71
+import Arche.Lessons.Index.T72
+import Arche.Lessons.Index.T75
+import Arche.Lessons.Index.T83
 import Arche.Lessons.Index.W21

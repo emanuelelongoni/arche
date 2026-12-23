@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* For $n\ge0$ let $E_n(z)=(1-z)e^{z+z^2/2+\cdots+z^n/n}$. For $|z|\le1$ we have $|1-E_n(z)|\le|z|^{n+1}$. The derivative of $1-E_n$ is $z^ne^{z+\cdots+z^n/n}$. All coefficients of its power series are real and not negative, and the first $n$ of them are $0$. So $1-E_n(z)=z^{n+1}\sum_kc_kz^k$ with $c_k\ge0$ and $\sum c_k=1-E_n(1)=1$.
+  *Step 1.* For $n\ge0$ let $E_n(z)=(1-z)e^{z+z^2/2+\cdots+z^n/n}$. For $|z|\le1$ we have $|1-E_n(z)|\le|z|^{n+1}$. The derivative of $1-E_n$ is $z^ne^{z+\cdots+z^n/n}$. The power series of $e^{z+\cdots+z^n/n}$ is the product of the series of the $e^{z^k/k}$, so all its coefficients are real and not negative. The same holds for the derivative, and the first $n$ coefficients of the derivative are $0$. So $1-E_n(z)=z^{n+1}\sum_kc_kz^k$ with $c_k\ge0$ and $\sum c_k=1-E_n(1)=1$.
 
   *Step 2.* The function $F(z)=z^m\prod_nE_n\bigl(\frac z{a_n}\bigr)$ has the required property, where $m$ is the number of the $a_n$ that are $0$, and the product is over the others. Let $|z|\le R$. For all large $n$ we have $|a_n|\ge2R$, so $\bigl|1-E_n\bigl(\frac z{a_n}\bigr)\bigr|\le2^{-n-1}$. Use [[ana.conformal.products]]. The factor for $a_n$ has only the zero $a_n$, and it has the order $1$. $\blacksquare$
 source:
@@ -38,3 +38,13 @@ steps:
   title: The product
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Conformal/Weierstrass.lean
+  declaration: Arche.Lessons.Conformal.Weierstrass.weierstrass
+  scope: 'The whole statement, in two parts: a finite sequence a_0, …, a_{N-1} (N = 0 allowed) and an infinite sequence
+    with |a_n| → ∞; numbers may be repeated and may be 0. The entire function F vanishes exactly at the a_n, and
+    at every point z of the plane its order (analyticOrderAt) is the cardinality of {n | a_n = z}, which is proved
+    to be finite. Step 1 is the file WeierstrassFactors: the derivative of 1 - E_n, the coefficients that are real
+    and not negative, 1 - E_n(z) = z^{n+1} ∑ c_k z^k with c_k ≥ 0 and ∑ c_k = 1, and the bound. Step 2 is the product
+    z^m ∏ E_n(z/a_n) with the bound 2^{-n-1} and the certificate of ana.conformal.products. Indices start at 0 instead
+    of 1.'

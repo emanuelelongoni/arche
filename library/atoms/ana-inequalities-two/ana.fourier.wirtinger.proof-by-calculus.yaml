@@ -15,7 +15,7 @@ body: |-
 
   *Step 1.* There is a real $z$ with $u(z)=u(z+\frac12)$. The function $d(x)=u(x)-u(x+\frac12)$ is continuous, and $d(x+\frac12)=-d(x)$ by periodicity. So $0$ lies between $d(0)$ and $d(\frac12)$. Use [[ana.cont.intermediate]].
 
-  *Step 2.* Let $b=u(z)$, $w=u-b$ and $\kappa(x)=\cot k(x-z)$. For $J=(z,z+\frac12)$ and for $J=(z+\frac12,z+1)$ we have
+  *Step 2.* If $b=u(z)$, $w=u-b$ and $\kappa(x)=\cot k(x-z)$, then for $J=(z,z+\frac12)$ and for $J=(z+\frac12,z+1)$
   $$\int_J\bigl(w'^2-k^2w^2\bigr)dx=\int_J\bigl(w'-kw\kappa\bigr)^2dx.$$
   On $J$ we have $\kappa'=-k(1+\kappa^2)$, and so
   $$\bigl(w'-kw\kappa\bigr)^2=w'^2-k^2w^2-k\bigl(w^2\kappa\bigr)'.$$
@@ -49,9 +49,11 @@ parts:
 steps:
 - id: s1
   output: There is a real $z$ with $u(z)=u(z+\frac12)$.
-  title: Two equal values at half a period ;
+  title: Two equal values at half a period
 - id: s2
-  output: Let $b=u(z)$, $w=u-b$ and $\kappa(x)=\cot k(x-z)$.
+  output: |-
+    If $b=u(z)$, $w=u-b$ and $\kappa(x)=\cot k(x-z)$, then for $J=(z,z+\frac12)$ and for $J=(z+\frac12,z+1)$
+    $$\int_J\bigl(w'^2-k^2w^2\bigr)dx=\int_J\bigl(w'-kw\kappa\bigr)^2dx.$$
   title: The square
   after:
   - s1

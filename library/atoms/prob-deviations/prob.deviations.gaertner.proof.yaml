@@ -52,7 +52,7 @@ steps:
 - id: s1
   output: The function $\Lambda$ is convex with $\Lambda(0)=0$, the function $I$ is convex with values in $[0,\infty]$,
     its sets $\{I\le c\}$ are compact, and with $m=\Lambda'(0)$ we have $I(x)=0$ only for $x=m$.
-  title: The limit function and the rate ;
+  title: The limit function and the rate
 - id: s2
   output: The condition (U) of the principle holds.
   title: The upper bound
@@ -89,3 +89,12 @@ hypotheses:
   - s3
   - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/LargeDeviations/Gaertner.lean
+  declaration: Arche.Lessons.LargeDeviations.Gaertner.gaertner
+  scope: 'The whole theorem for variables Z_n on arbitrary probability spaces that may change with n (the value
+    for n = 0 plays no role): the large deviation principle, the good rate function, and I(x) = 0 only for x = Λ''(0).
+    The proof follows Steps 1 to 5: convexity in the limit, the upper bound by Chernoff''s inequality, concentration
+    at Λ''(0), the changed laws exp(ntz − nΛ_n(t)) for those n for which Λ_n(t) is finite, and the interval of slopes
+    by Darboux''s theorem with the approach to an end point. Part (c) of the theorem on the Legendre transform is
+    used from its certified file.'

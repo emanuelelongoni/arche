@@ -41,11 +41,11 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds.
-  title: The upper bound ;
+  title: The upper bound
 - id: s2
   output: If $\Gamma$ has an interior point, then the infimum of $D(\cdot\,\|\,q)$ over the interior $\Gamma^\circ$
     is $D(\Gamma)$.
-  title: The interior ;
+  title: The interior
 - id: s3
   output: Part (b) holds.
   title: The limit
@@ -66,3 +66,11 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/LargeDeviations/SanovConvex.lean
+  declaration: Arche.Lessons.LargeDeviations.SanovConvex.sanov
+  scope: 'Parts (a) and (b) for independent observations X₀, X₁, … with the law q on a probability space; the number
+    d = D(Γ) is the least value of the relative entropy on Γ, and the interior is taken in the simplex. The proof
+    follows the three steps: the product H of the quotients p*/q with expectation 1 (computed as a sum over all
+    sequences of length n), the points between p* and an interior point without zeros, and the limit. The lower
+    bound of Sanov''s theorem for a set with an interior point is proved in Types.lean by the method of types.'

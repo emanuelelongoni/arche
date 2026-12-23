@@ -51,7 +51,7 @@ parts:
 steps:
 - id: s1
   output: There is a real number $C\ge0$ with $f(t)\ge-C(1+|t|)$ for all $t$.
-  title: A lower bound ;
+  title: A lower bound
 - id: s2
   output: For every real $s$ and every real $a<f(s)$ there is a real $x$ with $f(t)\ge a+x(t-s)$ for all $t$.
   title: Lines under the graph
@@ -70,7 +70,7 @@ steps:
   - s3
 - id: s5
   output: Part (c) holds.
-  title: Points with a tangent ;
+  title: Points with a tangent
 hypotheses:
 - hypothesis: $f$ is not $\infty$ everywhere.
   used_in:
@@ -85,3 +85,10 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/LargeDeviations/Legendre.lean
+  declaration: Arche.Lessons.LargeDeviations.Legendre.legendre
+  scope: 'All three parts for functions ℝ → [−∞, ∞] that never take the value −∞, are not ∞ everywhere, are convex
+    and have closed sublevel sets; in (c) the derivative is that of the finite values near t₀. The proof follows
+    Steps 1 to 5: the bound −C(1+|t|) by compactness and convexity, a slope between L and R, the transform as a
+    supremum of affine functions, the double transform, and the difference quotients at a tangent point.'

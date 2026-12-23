@@ -67,7 +67,7 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds.
-  title: Chernoff's bound for the mean ;
+  title: Chernoff's bound for the mean
 - id: s2
   output: The condition (U) of the principle holds, and $I$ is a good rate function.
   title: Closed sets
@@ -76,7 +76,7 @@ steps:
 - id: s3
   output: If for every real random variable $Y$ and every $\delta>0$ the mean $N_n$ of $n$ independent variables
     with the law of $Y$ satisfies $\liminf_{n\to\infty}\frac1n\ln P(|N_n|<\delta)\ge\inf_{t\in\mathbb R}\ln E(e^{tY}),\qquad(*)$.
-  title: Reduction to a neighbourhood of zero ;
+  title: Reduction to a neighbourhood of zero
 - id: s4
   output: The inequality $(*)$ holds if $Y$ is bounded, $P(Y>0)>0$ and $P(Y<0)>0$.
   title: Bounded variables with values on both sides
@@ -119,3 +119,12 @@ hypotheses:
   - s2
   - s7
   - s8
+lean:
+  path: lean/Arche/Lessons/LargeDeviations/Cramer.lean
+  declaration: Arche.Lessons.LargeDeviations.Cramer.cramer
+  scope: 'The whole theorem: (a), (b) with the good rate function, and (c) with I(x) < ∞, for independent variables
+    X_0, X_1, … with the law of X (indices from 0); X may be constant, bounded, one-sided or without exponential
+    moments for large |t|. The proof follows Steps 1 to 8, with the inequality (*) proved for product measures:
+    the changed law and Chebyshev''s inequality for bounded variables, conditioning on |Y| ≤ k and the nested compact
+    sets T_k, and dominated convergence for one-sided variables. The smallest value of ln E(exp(tY)) is found by
+    lower semicontinuity on a compact sublevel set instead of by continuity.'

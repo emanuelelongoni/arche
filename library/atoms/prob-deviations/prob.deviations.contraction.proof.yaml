@@ -39,7 +39,7 @@ parts:
 steps:
 - id: s1
   output: If $J(y)<\infty$, there is $x$ with $f(x)=y$ and $I(x)=J(y)$.
-  title: The infimum is attained ;
+  title: The infimum is attained
 - id: s2
   output: The function $J$ is a good rate function.
   title: The new rate function is good
@@ -63,3 +63,11 @@ hypotheses:
 - hypothesis: The measures $\mu_n$ satisfy the principle with $I$.
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/LargeDeviations/Contraction.lean
+  declaration: Arche.Lessons.LargeDeviations.Contraction.contraction
+  scope: 'The whole statement for a continuous map of metric spaces: J is a good rate function, the image measures
+    are probability measures with the large deviation principle for J, and a finite infimum is attained. The proof
+    follows the three steps: a common point of decreasing compact sets, the sublevel sets of J as images of those
+    of I, and the equality of the infima over a set and its preimage. The remark after the proof (a rate function
+    that is not good) is not formalised.'

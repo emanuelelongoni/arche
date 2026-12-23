@@ -42,7 +42,7 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds.
-  title: Existence and uniqueness ;
+  title: Existence and uniqueness
 - id: s2
   output: For every $p\in\Gamma$ we have $p(a)=0$ whenever $p^*(a)=0$, and with $A=\{a:p^*(a)>0\}$ $\sum_{a\in A}p(a)\ln\frac{p^*(a)}{q(a)}\ge
     D(p^*\,\|\,q)$.
@@ -65,6 +65,7 @@ hypotheses:
   - s1
   - s2
   - s3
+  - s4
 - hypothesis: $\Gamma$ is closed.
   used_in:
   - s1
@@ -72,3 +73,12 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/LargeDeviations/Projection.lean
+  declaration: Arche.Lessons.LargeDeviations.Projection.projection
+  scope: 'Parts (a), (b) and (c) for a finite set S and a distribution q without zeros; Γ is a subset of the standard
+    simplex, relative entropy has values in [-∞, ∞] with the value ∞ as in the atom, and U < max u is written as
+    U < u(a) for some a. The proof follows the four steps: strict convexity and compactness, the limits of the difference
+    quotients at the minimum point by point, the inequality, and the exponential weights with the variance as derivative
+    of the mean, the limit max u and the intermediate value theorem. The nonnegativity of relative entropy is the
+    certified theorem.'

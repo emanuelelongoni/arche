@@ -40,7 +40,7 @@ parts:
 steps:
 - id: s1
   output: The rate function of $X_1$ is $I(x)=x-1-\ln x$ for $x>0$.
-  title: The rate function ;
+  title: The rate function
 - id: s2
   output: The limits are $-I(1+u)$ and $-I(1-u)$.
   title: The limits
@@ -51,3 +51,12 @@ steps:
   title: The comparison
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/LargeDeviations/Waiting.lean
+  declaration: Arche.Lessons.LargeDeviations.Waiting.waiting
+  scope: 'All three answers for independent variables with the density exp(−x) on x > 0, with the mean 1, the variance
+    1 and the rate function x − 1 − ln x for x > 0. The proof follows Steps 1 to 3: the exponential moments and
+    the zero of the decreasing derivative, part (c) of Cramér''s theorem for X_i and for −X_i, and the two increasing
+    functions g and h; the limit of the scaled logarithm of the quotient of the two probabilities is included. The
+    sentence that the normal law gives too small or too large probabilities is formalised as the comparison of the
+    rates with u²/2.'

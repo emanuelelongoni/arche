@@ -44,10 +44,10 @@ parts:
 steps:
 - id: s1
   output: The lower limit of $\frac1n\ln\int e^{nF}d\mu_n$ is at least $\Sigma$.
-  title: The lower bound ;
+  title: The lower bound
 - id: s2
   output: The upper limit of $\frac1n\ln\int e^{nF}d\mu_n$ is at most $\Sigma$.
-  title: The upper bound ;
+  title: The upper bound
 - id: s3
   output: The limit exists, it is $\Sigma$, and $-M\le\Sigma\le M$.
   title: The limit
@@ -68,3 +68,11 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/LargeDeviations/Varadhan.lean
+  declaration: Arche.Lessons.LargeDeviations.Varadhan.varadhan
+  scope: 'For a metric space with its Borel sets, probability measures with the large deviation principle, and a
+    bounded continuous F, the supremum of F - I in [-∞, ∞] is a real number and is the limit of (1/n) ln ∫ exp(nF)
+    dμ_n; the rate function is not assumed to be good. The proof follows the three steps: the open sets {F > F(x)
+    - ε}, the N closed level sets with the largest of finitely many growth rates, and the bounds -M and M. The remark
+    after the proof is not formalised.'

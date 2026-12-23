@@ -50,7 +50,7 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds, and $E|X|<\infty$.
-  title: The logarithm of the moments ;
+  title: The logarithm of the moments
 - id: s2
   output: Part (b) holds.
   title: The rate function
@@ -72,3 +72,11 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/LargeDeviations/RateFunction.lean
+  declaration: Arche.Lessons.LargeDeviations.RateFunction.rateFunction
+  scope: 'The integrability of X and all of (a) to (d), for a real random variable on any probability space; Λ is
+    the logarithm of a Lebesgue integral with values in [0, ∞], so it is ∞ where the moment is infinite. The proof
+    follows Steps 1 to 4: convexity of the exponential function, Fatou''s lemma, dominated convergence with the
+    majorant of the text, the tangent at 0, the reduction to one sign of t, and Chernoff''s bound. The certified
+    theorem on the Legendre transform is used.'

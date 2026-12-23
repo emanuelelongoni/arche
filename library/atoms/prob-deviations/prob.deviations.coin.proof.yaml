@@ -50,10 +50,10 @@ parts:
 steps:
 - id: s1
   output: Part (a) holds.
-  title: The supremum ;
+  title: The supremum
 - id: s2
   output: Part (b) holds.
-  title: The comparison with a square ;
+  title: The comparison with a square
 - id: s3
   output: Part (c) holds.
   title: The limits
@@ -65,3 +65,11 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/LargeDeviations/Coin.lean
+  declaration: Arche.Lessons.LargeDeviations.Coin.coin
+  scope: 'All three parts, including the values I(0) and I(1), the value ∞ outside [0, 1] and both limits up to
+    the ends a = 1 and b = 0. The proof follows Steps 1 to 3: the zero of the decreasing derivative, the limits
+    of the exponent at the two ends, Taylor''s formula (certified theorem) with D'''' ≥ 4 and the continuity of
+    D, part (c) of Cramér''s theorem, the probability pⁿ for a = 1, and the exchange of the two sides. That the
+    probability is 0 for a > 1 (remark after the proof) is the lemma above_one.'

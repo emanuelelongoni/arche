@@ -11,9 +11,9 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Over $\mathbb Q$ we have $b_0=1$, $b_2=1$, and $b_1$ is even. The surface is connected, so $b_0=1$. In a cycle of degree $2$ the coefficients of two oriented triangles with a common edge are equal, if their orientations cancel there. Any two triangles can be joined by a chain of neighbours, since the triangles at each vertex form a cycle and $K$ is connected. So all cycles are multiples of the sum of all triangles, and $b_2=1$. By [[top.cohomology.duality]] $b_1$ is even. So $\chi(K)=2-b_1$ is even and at most $2$.
+  *Step 1.* Over $\mathbb Q$ we have $b_0=1$, $b_2=1$, and $b_1$ is even. The surface is connected, so $b_0=1$ by [[top.simplicial.components]]. In a cycle of degree $2$ the coefficients of two oriented triangles with a common edge are equal, if their orientations cancel there. Any two triangles can be joined by a chain of neighbours, since the triangles at each vertex form a cycle and $K$ is connected. The sum $[K]$ of all oriented triangles is a cycle, since each edge lies in exactly two triangles and these cancel there. It is not $0$, and there are no simplices of dimension $3$. So all cycles are multiples of $[K]$, and $b_2=1$. By [[top.cohomology.duality]] $\dim H^1(K;\mathbb Q)$ is even, and by [[top.cohomology.universal]] it is $b_1$. So $\chi(K)=2-b_1$ is even and at most $2$.
 
-  *Step 2.* The projective plane has no such orientation. It has $6$ vertices, $15$ edges and $10$ triangles, so $\chi=1$. $\blacksquare$
+  *Step 2.* The projective plane has no such orientation. The complex of [[top.simplicial.projective-plane]] is connected, and the neighbours of each vertex form a cycle of length $5$. It has $6$ vertices, $15$ edges and $10$ triangles, so $\chi=1$, which is odd. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -23,6 +23,15 @@ requires:
 - atom: top.cohomology.duality
   capability: apply
   reason: Know that the middle dimension is even.
+- atom: top.cohomology.universal
+  capability: apply
+  reason: Know that homology and cohomology have the same dimension.
+- atom: top.simplicial.components
+  capability: apply
+  reason: Compute $b_0$ from the number of components.
+- atom: top.simplicial.projective-plane
+  capability: apply
+  reason: Know a complex for the projective plane.
 - atom: top.simplicial.euler
   capability: apply
   reason: Compute the Euler characteristic from homology.
@@ -40,3 +49,10 @@ steps:
   title: The projective plane
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/SimplicialCohomology/Even.lean
+  declaration: Arche.Lessons.SimplicialCohomology.Even.even
+  scope: Both steps as in the prose, for every connected finite complex in which the neighbours of each vertex form
+    a cycle, with triangles oriented such that two different triangles never run along a common edge in the same
+    direction; that these orientations give the cycle [K] is proved in Orientations.lean. For the complex of top.simplicial.projective-plane
+    the hypotheses on the vertices, connectedness and the numbers 6, 15 and 10 are computed, so it has no such orientation.

@@ -12,6 +12,8 @@ body: |-
 
   *The argument*
 
+  Each edge lies in exactly two triangles, since the neighbours of each of its ends form a cycle. If $R$ has the characteristic $2$, let all $\varepsilon_t=1$. Then the coefficient of each edge in $\partial\sum_tt$ is $\pm1\pm1=0$, so $\sum_tt$ is a cycle, as the theorem says.
+
   Order the vertices of $K$ and orient all simplices by this order. For $e\subset t$ let $[t:e]=\pm1$ be the coefficient of $e$ in $\partial t$. For a cochain $a$ of degree $1$ let
   $$\Theta(a)=\sum_t\sum_{e\subset t}\varepsilon_t[t:e]\,a(e)\,[e,t]\in C_1(K').$$
 
@@ -21,13 +23,16 @@ body: |-
 
   *Step 3.* For cocycles $a$ and $b$ we have $(a\cup b)[K]=(\lambda^*b)(\Theta(a))$, where $\lambda:K'\to K$ sends a simplex to its last vertex. Let $t$ have the vertices $v_0<v_1<v_2$. Then $\lambda(t)=v_2$. For $e=\{v_0,v_2\}$ and $e=\{v_1,v_2\}$ also $\lambda(e)=v_2$, and $(\lambda^*b)[e,t]=0$. For $e=\{v_0,v_1\}$ we have $[t:e]=1$ and $(\lambda^*b)[e,t]=b[v_1,v_2]$. So $t$ contributes $\varepsilon_ta[v_0,v_1]b[v_1,v_2]$.
 
-  *Step 4.* The theorem holds. By the second step $\Theta$ induces a surjective linear map $H^1(K)\to H_1(K')$; it is well defined on classes, because $(\lambda^*b)(\Theta(\delta g))=(\delta g\cup b)[K]=0$ for all cocycles $b$, and by [[top.cohomology.subdivision]] and [[top.cohomology.universal]] these $\lambda^*b$ give all linear functions on $H_1(K')$. Both spaces have the same dimension. So $\Theta$ is bijective on classes. If $x\ne0$ is the class of $a$, then the class of $\Theta(a)$ is not $0$, and some $\lambda^*b$ is not $0$ on it. If the characteristic is not $2$, the form is alternating, because $\langle y,x\rangle=-\langle x,y\rangle$. So the dimension is even. $\blacksquare$
+  *Step 4.* The theorem holds. By the second step $\Theta$ induces a surjective linear map $H^1(K)\to H_1(K')$; it is well defined on classes, because $(\lambda^*b)(\Theta(\delta g))=(\delta g\cup b)[K]=0$ for all cocycles $b$, and by [[top.cohomology.subdivision]] and [[top.cohomology.universal]] these $\lambda^*b$ give all linear functions on $H_1(K')$. Both spaces have the same dimension. So $\Theta$ is bijective on classes. If $x\ne0$ is the class of $a$, then the class of $\Theta(a)$ is not $0$, and some $\lambda^*b$ is not $0$ on it. If the characteristic is not $2$, the form is alternating, because $\langle y,x\rangle=-\langle x,y\rangle$ by [[top.cohomology.cup]]. So the dimension is even. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
 references: []
 proves: top.cohomology.duality
 requires:
+- atom: top.cohomology.cup
+  capability: apply
+  reason: Use the formula for the product and its sign when the factors are exchanged.
 - atom: top.cohomology.subdivision
   capability: apply
   reason: Compare the complex with its subdivision.
@@ -61,3 +66,10 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/SimplicialCohomology/Duality.lean
+  declaration: Arche.Lessons.SimplicialCohomology.Duality.duality
+  scope: The whole statement by the four steps of the prose (Step 1 in DualEdges.lean, Step 2 in DualCycles.lean),
+    for every field and every finite complex in which the neighbours of each vertex form a cycle; that K is connected
+    is not needed and not assumed. The sentence on the characteristic 2, that the sum of all triangles is then a
+    cycle, is part of the theorem.

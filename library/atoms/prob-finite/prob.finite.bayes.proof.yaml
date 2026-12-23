@@ -30,3 +30,11 @@ hypotheses:
 - hypothesis: The $B_j$ are disjoint and cover everything.
   used_in:
   - s1
+- hypothesis: $P(A)>0$ and $P(B_j)>0$ for all $j$.
+  used_in:
+  - s1
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Bayes.lean
+  declaration: Arche.Lessons.FiniteChance.Bayes.bayes
+  scope: Sums the intersections over a partition expressed by unique membership, then divides by the positive event
+    mass to give every posterior.

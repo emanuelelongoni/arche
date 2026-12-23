@@ -15,7 +15,7 @@ body: |-
 
   *What is true*
 
-  The total rate is a weighted mean of the two rates [[prob.finite.bayes]]. The weights are the shares of small and large stones among the patients of each treatment. Doctors gave $A$ mostly to the difficult cases. If the shares are equal for both treatments, for instance because they are assigned by chance, the claim holds.
+  The total rate is a weighted mean of the two rates [[prob.finite.bayes]]. The weights are the shares of small and large stones among the patients of each treatment. Doctors gave $A$ mostly to the difficult cases. If the shares are equal for both treatments, the claim holds. If the treatments are assigned by chance, the shares are equal on average, and for many patients nearly equal.
 source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
@@ -28,3 +28,8 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Paradoxes.lean
+  declaration: Arche.Lessons.FiniteChance.Paradoxes.reversal
+  scope: Checks both subgroup inequalities, pooled counts, reversal and treatment-specific weighted averages with
+    exact fractions. The companion equalShares proves preservation under common weights.

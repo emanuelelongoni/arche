@@ -17,7 +17,7 @@ body: |-
 
   *Remarks*
 
-  The bound $\tau\le n$ is needed. A player who doubles the stake after each loss and stops after the first win always ends with a gain of $1$, but the time until then has no bound.
+  The bound $\tau\le n$ is needed. A player who doubles the stake after each loss and stops after the first win ends with a gain of $1$ with probability $1$, but the time until then has no bound.
 source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
@@ -46,3 +46,9 @@ hypotheses:
 - hypothesis: $M$ is a martingale.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/FiniteChance/Martingale.lean
+  declaration: Arche.Lessons.FiniteChance.Martingale.stopping
+  scope: The stopped expectation equals the initial expectation for every bounded stopping time. Histories label
+    the observation cells, and the proof sums zero gains on played cells then telescopes without needing adaptedness
+    separately.

@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  Let $n\ge1$, and let $N_m(x)$ be the number of paths with $m$ steps from $0$ to $x$. The first probability is $N_{2n}(0)/4^n$, and $N_{2n}(0)=\binom{2n}n$.
+  For $n=0$ both probabilities are $1$. Let $n\ge1$, and let $N_m(x)$ be the number of paths with $m$ steps from $0$ to $x$. The first probability is $N_{2n}(0)/4^n$, and $N_{2n}(0)=\binom{2n}n$.
 
   *Step 1.* For $b>0$ the number of paths with $2n-1$ steps from $1$ to $b$ that do not meet $0$ is $N_{2n-1}(b-1)-N_{2n-1}(b+1)$. All paths from $1$ to $b$ are $N_{2n-1}(b-1)$ in number. Take a path that meets $0$, and reflect the part before the first visit to $0$. This gives a bijection to all paths from $-1$ to $b$, and there are $N_{2n-1}(b+1)$ of these.
 
@@ -35,3 +35,8 @@ steps:
   title: The number of all such paths
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/FiniteChance/NoReturn.lean
+  declaration: Arche.Lessons.FiniteChance.NoReturn.probabilities
+  scope: Both probabilities are uniform path counts divided by four to the n, with the empty walk included. A first-hit
+    reflection equivalence, symmetry and telescoping over positive even endpoints give the central binomial count.

@@ -1,0 +1,54 @@
+id: top.fibrations.rotation-groups.proof
+kind: proof
+cluster: top-fibrations
+status: draft
+title: The first column
+gist: A rotation is given by its first column and a rotation of the space at right angles to it, and this gives
+  an induction.
+body: |-
+  *The idea*
+
+  The map $A\mapsto Ae_1$ sends $\mathrm{SO}(n)$ to the sphere $S^{n-1}$.
+
+  *The argument*
+
+  *Step 1.* For $n\ge2$ the maps $\mathrm{SO}(n)\to S^{n-1}$ and $\mathrm{SU}(n)\to S^{2n-1}$, $A\mapsto Ae_1$, are locally trivial with the fibres $\mathrm{SO}(n-1)$ and $\mathrm{SU}(n-1)$. Let $x_0=A_0e_1$. For $x$ near $x_0$ the Gram–Schmidt process for $x,A_0e_2,\ldots,A_0e_n$ gives a matrix with orthonormal columns that depends continuously on $x$. Its determinant has the absolute value $1$, and dividing the last column by it gives $s(x)$ in the group with $s(x)e_1=x$. In the real case the determinant is $1$ near $x_0$. So $(x,B)\mapsto s(x)B$ is a homeomorphism from $U\times\{B:Be_1=e_1\}$ to the inverse image of $U$. The matrices with $Be_1=e_1$ are those of the smaller group.
+
+  *Step 2.* Parts (a) and (c) hold. $\mathrm{SO}(1)$ is a point and $\mathrm{SO}(2)$ a circle. By [[geo.quaternions.rotation]] $S^3\to\mathrm{SO}(3)$ is a covering with two sheets. So $\pi_1(\mathrm{SO}(3))$ has two elements, since $S^3$ is simply connected, and $\pi_2(\mathrm{SO}(3))\cong\pi_2(S^3)=0$. The full turn about an axis lifts to the path $\cos\frac\theta2+\sin\frac\theta2\,n$, $0\le\theta\le2\pi$, from $1$ to $-1$. So it is not trivial. For $n\ge4$ consider $\pi_{k+1}(S^{n-1})\to\pi_k(\mathrm{SO}(n-1))\to\pi_k(\mathrm{SO}(n))\to\pi_k(S^{n-1})$. For $k=1$ both ends are trivial, since $n-1\ge3$, and the map between the groups of rotations sends the full turn to the full turn. For $k=2$ the right end is trivial and the group on its left is trivial by induction. So the third term is trivial.
+
+  *Step 3.* Part (b) holds. $\mathrm{SU}(1)$ is a point. For $n\ge2$ and $k=1,2$ the group $\pi_k(S^{2n-1})$ is trivial, since $2n-1\ge3$. So $\pi_k(\mathrm{SU}(n-1))\to\pi_k(\mathrm{SU}(n))$ is surjective, and induction applies. The map $(z,A)\mapsto\operatorname{diag}(z,1,\ldots,1)A$ is a homeomorphism from $S^1\times\mathrm{SU}(n)$ to $\mathrm U(n)$, and the determinant of the image is $z$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: top.fibrations.rotation-groups
+requires:
+- atom: top.fibrations.sequence
+  capability: apply
+  reason: Compare the groups for two consecutive dimensions.
+- atom: top.fibrations.low-spheres
+  capability: apply
+  reason: Know which groups of the spheres vanish.
+- atom: top.fibrations.coverings
+  capability: apply
+  reason: Compare rotations with quaternions of length one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n\ge2$ the maps $\mathrm{SO}(n)\to S^{n-1}$ and $\mathrm{SU}(n)\to S^{2n-1}$, $A\mapsto Ae_1$, are
+    locally trivial with the fibres $\mathrm{SO}(n-1)$ and $\mathrm{SU}(n-1)$.
+  title: The bundles
+- id: s2
+  output: Parts (a) and (c) hold.
+  title: Rotations
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Unitary matrices
+  after:
+  - s1

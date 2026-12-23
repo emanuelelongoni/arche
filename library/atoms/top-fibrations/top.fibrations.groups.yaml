@@ -1,0 +1,22 @@
+id: top.fibrations.groups
+kind: definition
+cluster: top-fibrations
+status: draft
+title: Homotopy groups by cubes
+gist: Maps of a cube that send its border to one point form a group, and for dimension at least two it is commutative.
+body: |-
+  Let $X$ be a space, $x\in X$ and $I=[0,1]$. For $n\ge1$ let $\pi_n(X,x)$ be the set of the classes of continuous maps $f:I^n\to X$ with $f(\partial I^n)=\{x\}$. Two of them are in the same class if they are connected by a homotopy $H:I^n\times I\to X$ with $H(\partial I^n\times I)=\{x\}$. The product $f\cdot g$ is
+  $$(f\cdot g)(t_1,\ldots,t_n)=\begin{cases}f(2t_1,t_2,\ldots,t_n),&t_1\le\frac12,\\g(2t_1-1,t_2,\ldots,t_n),&t_1\ge\frac12.\end{cases}$$
+  This gives a group. The class of the constant map is $1$, and the inverse of $f$ is $f(1-t_1,t_2,\ldots,t_n)$. For $n=1$ it is the fundamental group. For $n\ge2$ it is commutative.
+
+  Let $\pi_0(X,x)$ be the set of the path components of $X$, with the component of $x$ as a marked element. It is only a set.
+
+  A continuous map $p:X\to Y$ gives maps $p_*:\pi_n(X,x)\to\pi_n(Y,p(x))$, $p_*[f]=[p\circ f]$. They are homomorphisms for $n\ge1$. Homotopic maps, with the point $x$ held fixed, give the same $p_*$. If $X$ can be contracted to $x$ with $x$ held fixed, all $\pi_n(X,x)$ are trivial.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.interchange.higher
+  capability: read
+  reason: Know why the group law is commutative from dimension two on.

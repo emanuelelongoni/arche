@@ -1,0 +1,18 @@
+id: top.fibrations.sequence
+kind: statement
+cluster: top-fibrations
+status: draft
+title: The long exact sequence of a bundle
+gist: The homotopy groups of the fibre, the total space and the base are linked in one exact sequence.
+body: |-
+  Let $p:E\to B$ be locally trivial, $e\in E$, $b=p(e)$ and $F=p^{-1}(b)$, with the inclusion $i:F\to E$. For $n\ge1$ there is a map $\partial:\pi_n(B,b)\to\pi_{n-1}(F,e)$ such that the sequence
+  $$\cdots\to\pi_n(F,e)\xrightarrow{i_*}\pi_n(E,e)\xrightarrow{p_*}\pi_n(B,b)\xrightarrow{\partial}\pi_{n-1}(F,e)\to\cdots\to\pi_1(B,b)\xrightarrow{\partial}\pi_0(F,e)\xrightarrow{i_*}\pi_0(E,e)$$
+  is exact. This means that at each place the elements that go to the trivial element are those that come from the left. For $n\ge2$ the map $\partial$ is a homomorphism.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: top.fibrations.bundles
+  capability: read
+  reason: Know locally trivial maps and the lifting of cubes.

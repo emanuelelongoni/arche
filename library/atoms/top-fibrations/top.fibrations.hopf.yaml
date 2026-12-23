@@ -1,0 +1,24 @@
+id: top.fibrations.hopf
+kind: statement
+cluster: top-fibrations
+status: draft
+title: The Hopf map is a bundle and cannot be contracted
+gist: The three-sphere is made of circles over the two-sphere, locally as a product, and the projection is not homotopic
+  to a constant map.
+body: |-
+  Let $h:S^3\to S^2$, $h(q)=qi\bar q$, be the Hopf map on the quaternions of length $1$. Let $S^1=\{\cos t+i\sin t\}$.
+
+  (a) $h$ is locally trivial with the fibre $S^1$.
+
+  (b) $h$ is not homotopic to a constant map, although it induces the zero map on homology in all positive degrees.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.quaternions.hopf
+  capability: read
+  reason: Know the Hopf map and its fibres.
+- atom: top.fibrations.bundles
+  capability: read
+  reason: Know locally trivial maps.

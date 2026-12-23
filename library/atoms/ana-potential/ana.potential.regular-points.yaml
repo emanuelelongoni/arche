@@ -18,7 +18,7 @@ body: |-
 
   *A criterion, without proof*
 
-  Wiener's criterion describes the regular points by the size of the complement of $U$ near $b$. For $n=2$ let $A_j$ be the set of the $x\notin U$ with $2^{-j-1}\le|x-b|\le2^{-j}$. Then $b$ is regular if and only if $\sum_j\frac j{\ln(1/\operatorname{cap}A_j)}=\infty$, where the sum is over all $j\ge1$ with $\operatorname{cap}A_j>0$. It is quoted here only.
+  Wiener's criterion describes the regular points by the size of the complement of $U$ near $b$, measured by the logarithmic capacity of [[ana.potential.capacity]]. For $n=2$ let $A_j$ be the set of the $x\notin U$ with $2^{-j-1}\le|x-b|\le2^{-j}$. Then $b$ is regular if and only if $\sum_j\frac j{\ln(1/\operatorname{cap}A_j)}=\infty$, where the sum is over all $j\ge1$ for which $A_j$ is not empty and $\operatorname{cap}A_j>0$. It is quoted here only.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -27,6 +27,10 @@ requires:
 - atom: ana.potential.regular
   capability: read
   reason: Know Perron's solution, regular points and barriers.
+relations:
+- relation: uses
+  target: ana.potential.capacity
+  reason: The quoted criterion of Wiener measures the complement near the point by its capacity.
 parts:
 - id: a-criterion-without-proof
   title: A criterion, without proof

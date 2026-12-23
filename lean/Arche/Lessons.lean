@@ -1579,3 +1579,9 @@ import Arche.Lessons.LinearOde.Damped
 import Arche.Lessons.LinearOde.Kepler
 import Arche.Lessons.LinearOde.Sturm
 import Arche.Lessons.LinearOde.Zeros
+import Arche.Lessons.GammaFunction.Cotangent
+import Arche.Lessons.GammaFunction.GaussianReflection
+import Arche.Lessons.GammaFunction.Quartic
+import Arche.Lessons.GammaFunction.Raabe
+import Arche.Lessons.GammaFunction.Reflection
+import Arche.Lessons.GammaFunction.Sine

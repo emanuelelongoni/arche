@@ -2119,3 +2119,13 @@ import Arche.Lessons.Degree.HairyBallVolume
 import Arche.Lessons.Degree.IntegralEquation
 import Arche.Lessons.Degree.Invariance
 import Arche.Lessons.Degree.Kakutani
+import Arche.Lessons.Fractals.Box
+import Arche.Lessons.Fractals.Cantor
+import Arche.Lessons.Fractals.Connected
+import Arche.Lessons.Fractals.FalseProduct
+import Arche.Lessons.Fractals.Frostman
+import Arche.Lessons.Fractals.Mass
+import Arche.Lessons.Fractals.Projections
+import Arche.Lessons.Fractals.Rules
+import Arche.Lessons.Fractals.SelfSimilar
+import Arche.Lessons.Fractals.Triangle

@@ -1,0 +1,55 @@
+id: ana.univalent.starlike.proof
+kind: proof
+cluster: ana-univalent
+status: draft
+title: Shrink the image towards zero
+gist: The map that belongs to a shrinking of the image does not increase absolute values, and its derivative gives
+  a function with positive real part.
+body: |-
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $0<t\le1$ let $\omega_t(z)=f^{-1}(tf(z))$. This is defined by the assumption on $f(D)$, and it is a holomorphic map from $D$ to $D$ with $\omega_t(0)=0$. By [[ana.complex.schwarz]] $|\omega_t(z)|^2\le|z|^2$, with equality for $t=1$. So the derivative of $|\omega_t(z)|^2$ with respect to $t$ at $t=1$ is not negative. By [[ana.conformal.injective]] it is $2\operatorname{Re}\bigl(\bar z\frac{f(z)}{f'(z)}\bigr)$. For $z\ne0$ divide by $2|z|^2$. This gives $\operatorname{Re}\frac{f(z)}{zf'(z)}\ge0$, and then $\operatorname{Re}p(z)\ge0$ for $p(z)=\frac{zf'(z)}{f(z)}$, which has no zeros. The function $p$ is holomorphic on $D$ with $p(0)=1$. If $\operatorname{Re}p(z_0)=0$, then $p$ is not constant, and by [[ana.complex.open-mapping]] it has values with a negative real part, a contradiction.
+
+  *Step 2.* If $p(z)=1+\sum_{n\ge1}p_nz^n$ is holomorphic on $D$ with $\operatorname{Re}p>0$, then $|p_n|\le2$ for all $n\ge1$. For $0<r<1$ the integral of $p(re^{it})e^{int}$ over $[0,2\pi]$ is $0$. So by [[ana.complex.analytic]]
+  $$p_nr^n=\frac1{2\pi}\int_0^{2\pi}\bigl(p(re^{it})+\overline{p(re^{it})}\bigr)e^{-int}dt=\frac1\pi\int_0^{2\pi}\operatorname{Re}p(re^{it})\,e^{-int}dt.$$
+  Hence $|p_n|r^n\le\frac1\pi\int_0^{2\pi}\operatorname{Re}p(re^{it})dt=2\operatorname{Re}p(0)=2$. Let $r\to1$.
+
+  *Step 3.* Part (b) holds. Let $a_1=1$. Compare the coefficients of $z^n$ in $zf'=pf$. This gives $(n-1)a_n=\sum_{m=1}^{n-1}p_{n-m}a_m$. If $|a_m|\le m$ for all $m<n$, then
+  $$|a_n|\le\frac2{n-1}\sum_{m=1}^{n-1}m=n.$$
+
+  $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.univalent.starlike
+requires:
+- atom: ana.complex.schwarz
+  capability: apply
+  reason: Know that a self-map of the disc that fixes zero does not increase absolute values.
+- atom: ana.conformal.injective
+  capability: apply
+  reason: Differentiate the inverse function.
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: Exclude the value zero for the real part.
+- atom: ana.complex.analytic
+  capability: apply
+  reason: Write coefficients as integrals.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The real part is positive
+- id: s2
+  output: If $p(z)=1+\sum_{n\ge1}p_nz^n$ is holomorphic on $D$ with $\operatorname{Re}p>0$, then $|p_n|\le2$ for
+    all $n\ge1$.
+  title: Coefficients of functions with positive real part
+- id: s3
+  output: Part (b) holds.
+  title: The coefficients of the function
+  after:
+  - s1
+  - s2

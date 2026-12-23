@@ -1,0 +1,47 @@
+id: ana.univalent.operations.proof
+kind: proof
+cluster: ana-univalent
+status: draft
+title: Check injectivity and the first coefficients
+gist: Each construction composes injective maps, except the square root, where the symmetry of the function saves
+  injectivity.
+body: |-
+  *The argument*
+
+  *Step 1.* Parts (a) and (b) hold. The functions are injective because $z\mapsto cz$ and $z\mapsto rz$ are injective maps of $D$ to itself. The coefficients are read off from the series.
+
+  *Step 2.* Part (c) holds. By [[ana.complex.disc-automorphisms]] $\varphi(z)=\frac{z+a}{1+\bar az}$ is a bijection of $D$, and $f'(a)\ne0$. So $F$ is injective, and $F(0)=0$. We have $\varphi'(0)=1-|a|^2$ and $\varphi''(0)=-2\bar a(1-|a|^2)$. Hence $F'(0)=1$ and
+  $$F''(0)=\frac{f''(a)(1-|a|^2)^2-2\bar a(1-|a|^2)f'(a)}{(1-|a|^2)f'(a)}=(1-|a|^2)\frac{f''(a)}{f'(a)}-2\bar a.$$
+  The second coefficient is half of this.
+
+  *Step 3.* Part (d) holds. As $f(0)=0$, we have $w\ne0$. The denominator has no zeros, and $u\mapsto\frac{wu}{w-u}$ is injective for $u\ne w$. For small $z$ we have $\frac f{1-f/w}=f+\frac{f^2}w+\cdots=z+\bigl(a_2+\frac1w\bigr)z^2+\cdots$.
+
+  *Step 4.* Part (e) holds. The function $h(z)=\frac{f(z)}z$ with $h(0)=1$ is holomorphic on $D$. It has no zeros, because $f$ is injective and $f(0)=0$. By [[ana.conformal.star]] there is a holomorphic $q$ on $D$ with $q^2=h$. Choose the sign so that $q(0)=1$. Let $g(z)=zq(z^2)$. Then $g(z)^2=z^2h(z^2)=f(z^2)$, $g(-z)=-g(z)$, $g(0)=0$ and $g'(0)=1$. Suppose $g(z)=g(w)$. Then $f(z^2)=f(w^2)$, so $w=\pm z$. If $w=-z$, then $g(z)=g(-z)=-g(z)$, so $g(z)=0$. Then $f(z^2)=0$, so $z=0=w$. Hence $g$ is injective. From $h(z)=1+a_2z+\cdots$ we get $q(z)=1+\frac{a_2}2z+\cdots$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.univalent.operations
+requires:
+- atom: ana.complex.disc-automorphisms
+  capability: apply
+  reason: Know that the maps used in (c) are bijections of the disc.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Take a holomorphic square root of a function without zeros.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Parts (a) and (b) hold.
+  title: Rotation and scaling
+- id: s2
+  output: Part (c) holds.
+  title: Moving a point to the centre
+- id: s3
+  output: Part (d) holds.
+  title: An omitted value
+- id: s4
+  output: Part (e) holds.
+  title: The square root

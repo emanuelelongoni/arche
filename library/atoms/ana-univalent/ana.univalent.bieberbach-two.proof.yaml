@@ -1,0 +1,44 @@
+id: ana.univalent.bieberbach-two.proof
+kind: proof
+cluster: ana-univalent
+status: draft
+title: The reciprocal of the odd square root
+gist: The square root of f(z²) is odd, and its reciprocal satisfies the area theorem with half of the second coefficient.
+body: |-
+  *The idea*
+
+  The area theorem needs a function with a pole. The reciprocal of $f$ has $-a_2$ as its constant term, which the area theorem does not see. After the substitution $z^2$ the coefficient moves to a place where it is seen.
+
+  *The argument*
+
+  *Step 1.* We have $|a_2|\le2$. By part (e) of [[ana.univalent.operations]] there is an odd $g\in S$ with $g(z)^2=f(z^2)$ and $g(z)=z+\frac{a_2}2z^3+\cdots$. The function $\frac1g$ is injective and holomorphic on $D\setminus\{0\}$, and
+  $$\frac1{g(z)}=\frac1z-\frac{a_2}2z+\cdots.$$
+  By [[ana.univalent.area]] $\bigl|\frac{a_2}2\bigr|\le1$.
+
+  *Step 2.* Equality holds exactly for the functions in the theorem. These functions have $a_2=2c$. Conversely, let $|a_2|=2$ and $c=\frac{a_2}2$. By [[ana.univalent.area]] $\frac1{g(z)}=\frac1z-cz$. So $g(z)=\frac z{1-cz^2}$ and $f(z^2)=\frac{z^2}{(1-cz^2)^2}$. Every point of $D$ is a square $z^2$ with $z\in D$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.univalent.bieberbach-two
+requires:
+- atom: ana.univalent.operations
+  capability: apply
+  reason: Take the odd square root of $f(z^2)$.
+- atom: ana.univalent.area
+  capability: apply
+  reason: Bound the coefficient of $z$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $|a_2|\le2$.
+  title: The bound
+- id: s2
+  output: Equality holds exactly for the functions in the theorem.
+  title: Equality
+  after:
+  - s1

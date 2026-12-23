@@ -1,0 +1,97 @@
+id: ana.univalent.approximation.proof
+kind: proof
+cluster: ana-univalent
+status: draft
+title: Factor the function into maps of degree two
+gist: Each square root step of Koebe writes the function as a simple map of degree two after a larger injective
+  map, and small steps add up to an integral.
+body: |-
+  *The idea*
+
+  In the proof of the Riemann mapping theorem by Koebe one enlarges an image inside the disc again and again by square roots, until it is almost the whole disc. Read backwards, this writes $f$ as a composition of explicit maps of degree two. If every single step is small, the coefficients of $f$ are sums that approximate Loewner's integrals.
+
+  *The argument*
+
+  By part (b) of [[ana.univalent.operations]] $\frac1rf(rz)$ has the coefficients $ra_2$ and $r^2a_3$. So it is enough to consider bounded $f$. Let $|f|<R$ with $R>1$. In this proof $h$ stands for an injective holomorphic map $D\to D$ with $h(0)=0$. We write
+  $$h(z)=\varrho u\,(z+Az^2+Bz^3+\cdots),\qquad\varrho=|h'(0)|,\ |u|=1.$$
+  We have $\varrho\le1$ by [[ana.complex.schwarz]].
+
+  *Step 1.* If $p\in D$ is not a value of $h$, there are $h_1:D\to D$, injective and holomorphic with $h_1(0)=0$, and a number $b$ with $|b|=\frac{2\sqrt{|p|}}{1+|p|}$ such that
+  $$h=q\circ h_1,\qquad q(w)=w\,\frac{b-w}{1-\bar bw}.$$
+  For $a\in D$ let $m_a(w)=\frac{a-w}{1-\bar aw}$. By [[ana.complex.disc-automorphisms]] this is a bijection of $D$. It exchanges $0$ and $a$, and $m_a\circ m_a$ is the identity. The function $m_p\circ h$ has no zeros. By [[ana.conformal.star]] it has a holomorphic square root $s:D\to D$, which is injective. Let $\beta=s(0)$, so $\beta^2=p$. As $h(0)=0\ne p$, we have $\beta\ne0$. Let $h_1=m_\beta\circ s$. Then $h=q\circ h_1$ with $q(w)=m_p\bigl(m_\beta(w)^2\bigr)$. Since $p=\beta^2$, numerator and denominator are differences of squares:
+  $$q(w)=\frac{\beta^2(1-\bar\beta w)^2-(\beta-w)^2}{(1-\bar\beta w)^2-\bar\beta^2(\beta-w)^2}=\frac{w(1-|\beta|^2)\bigl(2\beta-(1+|\beta|^2)w\bigr)}{(1-|\beta|^2)\bigl(1+|\beta|^2-2\bar\beta w\bigr)}=w\,\frac{b-w}{1-\bar bw}\quad\text{with}\quad b=\frac{2\beta}{1+|\beta|^2}.$$
+
+  *Step 2.* If in the first step $\varrho,u,A,B$ belong to $h_1$ and $\varrho',u',A',B'$ to $h$, and if $\kappa=\frac{u|b|}b$, then $\varrho'=|b|\varrho$ and
+  $$A'=A-\kappa\,\frac{1+|b|}{|b|}(\varrho-\varrho'),\qquad B'-A'^2=B-A^2-\frac{\kappa^2}{|b|^2}(\varrho^2-\varrho'^2).$$
+  With $e=\bar b-\frac1b=-\frac{1-|b|^2}b$ we have $q(w)=b\,(w+ew^2+e\bar bw^3+\cdots)$. Substitute $w=h_1(z)$ and divide by $b\varrho u$. This gives $A'=A+e\varrho u$ and $B'=B+2e\varrho uA+e\bar b\varrho^2u^2$. So $B'-A'^2=B-A^2+e(\bar b-e)\varrho^2u^2$, and $\bar b-e=\frac1b$. Now $e\varrho u=-\kappa\frac{1-|b|^2}{|b|}\varrho$ and $\frac eb\varrho^2u^2=-\kappa^2\frac{1-|b|^2}{|b|^2}\varrho^2$. Use $\varrho'=|b|\varrho$.
+
+  *Step 3.* If $h(D)$ contains the circle $|w|=r$ with $0<r<1$, then it contains the disc $|w|<r$. Suppose that $h$ omits $w_0$ with $|w_0|<r$. By [[ana.conformal.star]] $h-w_0$ has a holomorphic square root on $D$. By [[ana.conformal.injective]] the composition $\sigma$ with $h^{-1}$ is holomorphic near the circle, and $\sigma(w)^2=w-w_0$. So $2\frac{\sigma'}\sigma=\frac1{w-w_0}$. By [[ana.complex.cauchy-formula]] the integral of $\frac{\sigma'}\sigma$ over the circle is $\frac12\cdot2\pi i=\pi i$. But the exponential of this integral is $1$, since $\sigma$ returns to its first value. This is a contradiction, because $e^{\pi i}=-1$.
+
+  *Step 4.* For $0<\eta<1$ and $h_0=\frac fR$ there are $N\ge0$ and maps $h_1,\ldots,h_N$ such that each $h_n$ is obtained from $h_{n-1}$ as in the first step with $|p_n|\ge1-\eta$, and such that $|h_N'(0)|>1-\eta$. Construct the maps one after another. If $h_{n-1}$ omits no value $p$ with $1-\eta\le|p|<1$, then by the third step $h_{n-1}(D)=D$, and $|h_{n-1}'(0)|=1$ by [[ana.complex.schwarz]] for the inverse function. Then stop. Otherwise let $p_n$ be such an omitted value with the smallest absolute value. It exists, because the set of omitted values is closed in $D$. Let $\varrho_n=|h_n'(0)|$. By the second step $\frac{\varrho_{n-1}}{\varrho_n}=|b_n|$. Suppose that the construction does not end. The numbers $\varrho_n$ increase and are at most $1$. So $|b_n|\to1$, and hence $|p_n|\to1$. Let $1-\eta<r<1$. For large $n$ we have $|p_n|>r$. Then $h_{n-1}(D)$ contains the circle $|w|=r$, and by the third step the disc $|w|<r$. By [[ana.complex.schwarz]] for the map $w\mapsto h_{n-1}^{-1}(rw)$ we get $\varrho_{n-1}\ge r$. So $\varrho_n\to1$.
+
+  *Step 5.* The theorem holds for bounded $f$. Apply the fourth step with a small $\eta$, and let $A_n,B_n,\varrho_n,\kappa_n,b_n$ be the numbers that belong to the steps. For $n=0$ they are $A_0=a_2$, $B_0=a_3$ and $\varrho_0=\frac1R$. Adding the equations of the second step gives
+  $$a_2=A_N-\sum_{n=1}^N\kappa_n\frac{1+|b_n|}{|b_n|}(\varrho_n-\varrho_{n-1}),\qquad a_3-a_2^2=B_N-A_N^2-\sum_{n=1}^N\frac{\kappa_n^2}{|b_n|^2}(\varrho_n^2-\varrho_{n-1}^2).$$
+  Let $\kappa(\varrho)=\kappa_n$ for $\varrho_{n-1}<\varrho\le\varrho_n$, and $\kappa=1$ at $\varrho_0$ and on $(\varrho_N,1]$. If all $|b_n|$ were $1$ in the fractions, the sums would be $2\int_{\varrho_0}^{\varrho_N}\kappa\,d\varrho$ and $2\int_{\varrho_0}^{\varrho_N}\kappa^2\varrho\,d\varrho$. Let $b_*=\frac{2\sqrt{1-\eta}}{2-\eta}$. Then $|b_n|\ge b_*$, because $\frac{2\sqrt x}{1+x}$ increases for $0<x<1$. So the errors are at most $\frac1{b_*}-1$ and $\frac1{b_*^2}-1$. The integrals from $\varrho_N$ to $1$ contribute at most $2\eta$ each. Finally the function $\frac{h_N(z)}z$ is bounded by $1$ and has the coefficients $\varrho_Nu_N(1,A_N,B_N,\ldots)$. The mean of its squared absolute value over circles shows $\varrho_N^2(1+|A_N|^2+|B_N|^2)\le1$. So $A_N$ and $B_N$ are small as well. For $\eta\to0$ all errors tend to $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.univalent.approximation
+requires:
+- atom: ana.univalent.operations
+  capability: apply
+  reason: Reduce to bounded functions.
+- atom: ana.conformal.star
+  capability: apply
+  reason: Take square roots of functions without zeros on the disc.
+- atom: ana.complex.disc-automorphisms
+  capability: apply
+  reason: Use the automorphism that exchanges zero and a given point.
+- atom: ana.complex.schwarz
+  capability: apply
+  reason: Bound derivatives at the centre.
+- atom: ana.conformal.injective
+  capability: apply
+  reason: Use inverse functions.
+- atom: ana.complex.cauchy-formula
+  capability: apply
+  reason: Evaluate integrals over circles.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $p\in D$ is not a value of $h$, there are $h_1:D\to D$, injective and holomorphic with $h_1(0)=0$,
+    and a number $b$ with $|b|=\frac{2\sqrt{|p|}}{1+|p|}$ such that $h=q\circ h_1,\qquad q(w)=w\,\frac{b-w}{1-\bar
+    bw}$.
+  title: One step
+- id: s2
+  output: If in the first step $\varrho,u,A,B$ belong to $h_1$ and $\varrho',u',A',B'$ to $h$, and if $\kappa=\frac{u|b|}b$,
+    then $\varrho'=|b|\varrho$ and $A'=A-\kappa\,\frac{1+|b|}{|b|}(\varrho-\varrho'),\qquad B'-A'^2=B-A^2-\frac{\kappa^2}{|b|^2}(\varrho^2-\varrho'^2)$.
+  title: The change of the coefficients
+  after:
+  - s1
+- id: s3
+  output: If $h(D)$ contains the circle $|w|=r$ with $0<r<1$, then it contains the disc $|w|<r$.
+  title: A circle in the image fills its disc
+- id: s4
+  output: For $0<\eta<1$ and $h_0=\frac fR$ there are $N\ge0$ and maps $h_1,\ldots,h_N$ such that each $h_n$ is
+    obtained from $h_{n-1}$ as in the first step with $|p_n|\ge1-\eta$, and such that $|h_N'(0)|>1-\eta$.
+  title: Many small steps
+  after:
+  - s1
+  - s3
+- id: s5
+  output: The theorem holds for bounded $f$.
+  title: The integrals
+  after:
+  - s2
+  - s4
+hypotheses:
+- hypothesis: $f$ is injective.
+  used_in:
+  - s1
+  - s3
+  - s4

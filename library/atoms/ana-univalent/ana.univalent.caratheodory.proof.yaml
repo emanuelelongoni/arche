@@ -1,0 +1,73 @@
+id: ana.univalent.caratheodory.proof
+kind: proof
+cluster: ana-univalent
+status: draft
+title: Compactness from both sides
+gist: Zeros of nearby functions show that the image is not too large, and limits of the inverse functions show that
+  it is not too small.
+body: |-
+  *The argument*
+
+  *Step 1.* The kernel $U$ is a domain, and every compact subset of $U$ is contained in $U_n$ for all large $n$. The disc $|w|<\varrho$ is one of the domains $V$. A union of domains that all contain $0$ is a domain. A compact subset $C$ of the union is contained in a union of finitely many $V_1,\ldots,V_m$. It is a union of compact sets $C_i\subseteq V_i$, because every point of $C$ is the centre of a closed disc in some $V_i$, and finitely many such discs cover $C$. Each $C_i$ is contained in $U_n$ for all large $n$.
+
+  *Step 2.* In the situation of (a) $f$ is injective, and every compact subset $C$ of $f(D)$ is contained in $U_n$ for all large $n$. By part (b) of [[ana.conformal.hurwitz]] $f$ is injective. The set $f^{-1}(C)$ is compact. Choose $r<1$ such that it lies in $|z|<r$. Then $|f(z)-w|$ has a positive smallest value $m$ for $|z|=r$ and $w\in C$. If $|f_n-f|<m$ on $|z|=r$, then by [[ana.complex.rouche]] $f_n-w$ has a zero with $|z|<r$ for each $w\in C$, because $f-w$ has one. So $C\subseteq f_n(D)=U_n$.
+
+  *Step 3.* In the situation of (a) the domain $f(D)$ is the kernel of every subsequence. Let $V$ be a domain with $0\in V$, and let $N'$ be an infinite set of indices. Suppose that every compact subset of $V$ is contained in $U_n$ for all large $n\in N'$. By the second step it is enough to show $V\subseteq f(D)$. Let $w\in V$. There is a domain $W$ with $0,w\in W$ whose closure is a compact subset of $V$: a union of finitely many small discs along a path from $0$ to $w$. For large $n\in N'$ the inverse functions $g_n=f_n^{-1}$ are defined and holomorphic on $W$ by [[ana.conformal.injective]], and $|g_n|<1$. By [[ana.conformal.montel]] a subsequence converges to a holomorphic $g$ on $W$, uniformly on closed discs. We have $g(0)=0$ and $|g|\le1$. As $g_n'(0)=\frac1{f_n'(0)}\to\frac1{f'(0)}\ne0$, $g$ is not constant, and $|g|<1$ by part (b) of [[ana.complex.open-mapping]]. So the points $g_n(w)$ stay in a closed disc in $D$, and $w=f_n(g_n(w))\to f(g(w))$. Hence $w=f(g(w))\in f(D)$. This proves (a).
+
+  *Step 4.* In the situation of (b) there is $B$ with $\varrho\le f_n'(0)\le B$ for all $n$. The map $w\mapsto f_n^{-1}(\varrho w)$ from $D$ to $D$ has at $0$ the derivative $\frac\varrho{f_n'(0)}$. By [[ana.complex.schwarz]] this is at most $1$. Suppose that $f_n'(0)$ is not bounded. Then $f_n'(0)\to\infty$ for a subsequence. By [[ana.univalent.koebe]] $U_n$ contains the disc $|w|<\frac14f_n'(0)$. So this subsequence has the kernel $\mathbb C$, against $U\ne\mathbb C$.
+
+  *Step 5.* Part (b) holds. By the fourth step and [[ana.univalent.distortion]] $|f_n(z)|\le\frac{B|z|}{(1-|z|)^2}$. By [[ana.conformal.montel]] every subsequence of $f_1,f_2,\ldots$ has a subsequence that converges to some $f$, uniformly on closed discs in $D$. As $f'(0)\ge\varrho$, $f$ is not constant. By (a) $f:D\to U$ is bijective, and $f(0)=0$ and $f'(0)>0$. There is only one such function: if $f_*$ is another one, apply [[ana.complex.schwarz]] to $f_*^{-1}\circ f$ and to its inverse. Both derivatives at $0$ are positive and at most $1$, so both are $1$, and the map is $z\mapsto z$. So all convergent subsequences have the same limit $f$. Therefore the whole sequence converges to $f$, uniformly on every closed disc. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.univalent.caratheodory
+requires:
+- atom: ana.complex.rouche
+  capability: apply
+  reason: Show that values of the limit are values of the functions $f_n$.
+- atom: ana.conformal.hurwitz
+  capability: apply
+  reason: Show that the limit is injective.
+- atom: ana.conformal.montel
+  capability: apply
+  reason: Select convergent subsequences of functions and of inverse functions.
+- atom: ana.conformal.injective
+  capability: apply
+  reason: Know that inverse functions are holomorphic.
+- atom: ana.complex.schwarz
+  capability: apply
+  reason: Compare derivatives at the centre, and prove uniqueness.
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: Know that a limit of maps to the disc has values in the open disc.
+- atom: ana.univalent.koebe
+  capability: apply
+  reason: Bound the derivatives at the centre.
+- atom: ana.univalent.distortion
+  capability: apply
+  reason: Bound the functions $f_n$ on smaller discs.
+parts:
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The kernel $U$ is a domain, and every compact subset of $U$ is contained in $U_n$ for all large $n$.
+  title: The kernel is a domain with the defining property
+- id: s2
+  output: In the situation of (a) $f$ is injective, and every compact subset $C$ of $f(D)$ is contained in $U_n$
+    for all large $n$.
+  title: Compact sets in the image
+- id: s3
+  output: In the situation of (a) the domain $f(D)$ is the kernel of every subsequence.
+  title: The image is the largest domain
+- id: s4
+  output: In the situation of (b) there is $B$ with $\varrho\le f_n'(0)\le B$ for all $n$.
+  title: Bounds for the functions
+- id: s5
+  output: Part (b) holds.
+  title: Convergence
+  after:
+  - s2
+  - s3
+  - s4

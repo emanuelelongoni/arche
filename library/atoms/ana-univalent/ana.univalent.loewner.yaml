@@ -1,0 +1,22 @@
+id: ana.univalent.loewner
+kind: statement
+cluster: ana-univalent
+status: draft
+title: The third coefficient
+gist: The third coefficient of a normalised injective function has at most the absolute value three.
+body: |-
+  Let $f\in S$, $f(z)=z+a_2z^2+a_3z^3+\cdots$. Then
+  $$|a_3|\le3\qquad\text{and}\qquad|a_3-a_2^2|\le1.$$
+  For the Koebe function there is equality in both.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.univalent.approximation
+  capability: read
+  reason: Know the formulas for the first coefficients.
+relations:
+- relation: contrasts-with
+  target: ana.univalent.littlewood
+  reason: There all coefficients are bounded, but not with the best constant.

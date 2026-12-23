@@ -27,6 +27,9 @@ requires:
 - atom: lin.rank.sum
   capability: apply
   reason: Bound the rank of a sum of m matrices of rank at most one.
+- atom: comb.algebraic.graham-pollak
+  capability: state
+  reason: Know the pieces A and B from which part (c) builds a tournament.
 parts:
 - id: answer
   title: The answer
@@ -44,3 +47,11 @@ steps:
   title: Splitting a complete graph
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/CombSecondProofs/Tournament.lean
+  declaration: Arche.Lessons.CombSecondProofs.Tournament.tournament
+  scope: 'All three parts: (a) the kernel and the rank for every tournament with n ≥ 1 players, (b) the two tournaments
+    of the prose with the ranks 2 and 3, (c) the bound of Graham and Pollak. As in the prose: the quadratic form
+    of M + Mᵀ, a kernel of dimension at most 1, and a sum of m matrices of rank at most 1. That the kernel has dimension
+    at most 1 is read off from the coordinate sum being injective on it; the rank 2 in (b) comes from (a) and a
+    factorisation through two rows, the rank 3 from the determinant 1.'

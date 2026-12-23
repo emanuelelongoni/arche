@@ -40,6 +40,10 @@ requires:
 - atom: geo.convex.duality
   capability: apply
   reason: Obtain equal optimal values for fractional edges and fractional covers.
+relations:
+- relation: contrasts-with
+  target: comb.second-proofs.false-half-edges
+  reason: Without two sides the step from fractions to whole edges fails, already for a triangle.
 parts:
 - id: idea
   title: The idea
@@ -77,3 +81,11 @@ hypotheses:
   used_in:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/CombSecondProofs/KonigLinear.lean
+  declaration: Arche.Lessons.CombSecondProofs.KonigLinear.byLinearProgramming
+  scope: 'The full statement, in the same form as for the proof by flows. The steps are those of the prose: the
+    certified file for geo.convex.duality, the average of |C_t| over the thresholds t, and a solution with the fewest
+    split edges and points that are not full, with the count 2|T| ≤ 2|F| and the dependent equation in the case
+    of equality. The average is taken over 0 < t ≤ 1, and no change of sign is needed, since numbers z ≠ 0 with
+    the sum 0 have a negative member.'

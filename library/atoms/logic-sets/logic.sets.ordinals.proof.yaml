@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Part (a) holds. Let $x\in\alpha$. Then $x\subseteq\alpha$, so $x$ is well-ordered by $\in$. If $z\in y\in x$, then $y,z\in\alpha$, and $z\in x$ because $\in$ is an order on $\alpha$. So $y\subseteq x$.
 
-  *Step 2.* Part (b) holds. Let $\gamma=\alpha\cap\beta$. If $\gamma\ne\alpha$, let $x$ be the smallest element of $\alpha\setminus\gamma$. The elements of $x$ lie in $\alpha$ and are smaller than $x$, so $x\subseteq\gamma$. Conversely let $y\in\gamma$. Then $y\ne x$, and $x\in y$ would give $x\in\gamma$, since $y\subseteq\alpha\cap\beta$. So $y\in x$. This shows $\gamma=x\in\alpha$. In the same way $\gamma=\beta$ or $\gamma\in\beta$. If $\gamma\in\alpha$ and $\gamma\in\beta$, then $\gamma\in\gamma$. This is impossible, as $\in$ is a strict order on $\alpha$. So $\gamma=\alpha$ or $\gamma=\beta$, and one of the three cases holds. Two of them together would give $\alpha\in\alpha$, which is impossible for the same reason. Now let $S$ be a nonempty set of ordinals and $\alpha\in S$. If $\alpha\cap S=\emptyset$, then $\alpha$ is the smallest element. Otherwise it is the smallest element of $\alpha\cap S$.
+  *Step 2.* Part (b) holds. Let $\gamma=\alpha\cap\beta$. If $\gamma\ne\alpha$, let $x$ be the smallest element of $\alpha\setminus\gamma$. The elements of $x$ lie in $\alpha$ and are smaller than $x$, so $x\subseteq\gamma$. Conversely let $y\in\gamma$. Then $y\ne x$, and $x\in y$ would give $x\in\gamma$, since $y\subseteq\alpha\cap\beta$. So $y\in x$. This shows $\gamma=x\in\alpha$. In the same way $\gamma=\beta$ or $\gamma\in\beta$. If $\gamma\in\alpha$ and $\gamma\in\beta$, then $\gamma\in\gamma$. This is impossible, as $\in$ is a strict order on $\alpha$. So $\gamma=\alpha$ or $\gamma=\beta$, and one of the three cases holds. Two of them together would give $\alpha\in\alpha$, which is impossible for the same reason. Now let $S$ be a nonempty set of ordinals and $\alpha\in S$. If $\alpha\cap S=\emptyset$, then $\alpha$ is the smallest element. Otherwise the smallest element of $\alpha\cap S$, which exists because $\in$ is a well-order on $\alpha$, is the smallest element of $S$.
 
   *Step 3.* If a set $U$ of ordinals contains with each element all elements of that element, then $U$ is an ordinal, by (b). The union of a set $S$ of ordinals has this property. So it is an ordinal. It contains or equals each $\alpha\in S$, and every upper bound of $S$ contains it. This is (c).
 
@@ -50,3 +50,9 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/OrdinalSets/Ordinals.lean
+  declaration: Arche.Lessons.OrdinalSets.Ordinals.ordinals
+  scope: Proves hereditary ordinalhood, exclusive comparison by intersection, least elements, union suprema and
+    the unique predecessor collapse of a well-order in ZFSet. When the intersection with the chosen ordinal is nonempty,
+    its minimum serves as the minimum of the family.

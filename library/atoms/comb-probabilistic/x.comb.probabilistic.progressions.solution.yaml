@@ -43,3 +43,12 @@ steps:
 - id: s3
   output: The simple count works only for much smaller $N$.
   title: The comparison
+lean:
+  path: lean/Arche/Lessons/Probabilistic/Progressions.lean
+  declaration: Arche.Lessons.Probabilistic.Progressions.solution
+  scope: 'For k ≥ 3 and 1 ≤ N ≤ 2^(k-2)/(ek) a colouring of 1,…,N in which no progression with k terms and difference
+    d ≥ 1 has one colour. Same route: at most k(N-1)/(k-1) progressions pass through a number, fewer than 2kN meet
+    a given one, and the local lemma of prob.finite.local-lemma is used with d+1 = 2kN. In step 3 "about" is made
+    exact: with q = k-1 the number M of progressions lies between N(N-q)/(2q) and N(N-q)/(2q)+q/8, the mean number
+    of progressions of one colour is M/2^q, it is less than 1 only if N < √(2q)·2^(q/2)+q, and it is less than 1
+    if N ≤ √(2q)·2^(q/2); the quotient of this bound and 2^(k-2)/(ek) tends to 0.'

@@ -31,8 +31,6 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | T94b | Complexity | `logic.complexity.savitch.proof`, `logic.complexity.immerman.proof`, `logic.complexity.strassen.proof`, `logic.complexity.polynomials.proof`, `logic.complexity.miller-rabin.proof`, `logic.complexity.oracles.proof` |
 | T96a | Knots | `top.knots.trefoil.proof`, `top.knots.linking.proof`, `top.knots.false-linking.witness`, `top.knots.unknotting.proof` |
 | T96b | Knots | `top.knots.bracket.proof`, `top.knots.jones.proof`, `top.knots.two-trefoils.proof`, `top.knots.trefoil.proof-by-polynomial`, `top.knots.alternating.proof`, `x.top.knots.hopf.solution` |
-| U16b | Probabilistic | `x.comb.probabilistic.progressions.solution`, `x.comb.probabilistic.cycles.solution` |
-| U18b | Species | `comb.species.plethysm.proof`, `comb.species.dissymmetry.proof`, `x.comb.species.alkanes.solution` |
 
 ## Notes for a second attempt
 

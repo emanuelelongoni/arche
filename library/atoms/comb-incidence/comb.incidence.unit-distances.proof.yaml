@@ -1,0 +1,47 @@
+id: comb.incidence.unit-distances.proof
+kind: proof
+cluster: comb-incidence
+status: draft
+title: Two circles meet twice
+gist: Two points have at most two common neighbours at distance one.
+body: |-
+  *The idea*
+
+  The points at the distance $1$ from $p$ lie on a circle. Two different circles of the same radius have at most two common points.
+
+  *The argument*
+
+  Let $d_p$ be the number of the points at the distance $1$ from $p$. So $\sum d_p=2u$.
+
+  *Step 1.* We have $\sum_pd_p(d_p-1)\le2n^2$. The left side counts triples $(p,q,r)$ with $q\ne r$ and $|p-q|=|p-r|=1$. For each pair $(q,r)$ there are at most two such $p$.
+
+  *Step 2.* The bound holds. With $x=2u$ and [[ana.ineq.holder]] $x^2\le n\sum d_p^2\le n(2n^2+x)$. If $x>n$, then $(x-n)^2\le x(x-n)\le2n^3$. So $x\le n+\sqrt2\,n^{3/2}$. $\blacksquare$
+
+  *Remarks*
+
+  It is a proof about graphs without a certain subgraph. In $\mathbb R^4$ it fails, since two circles in perpendicular planes with the centre $0$ and the radius $\frac1{\sqrt2}$ have only distances $1$ between them.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.incidence.unit-distances
+requires:
+- atom: ana.ineq.holder
+  capability: apply
+  reason: Compare a sum with the sum of the squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\sum_pd_p(d_p-1)\le2n^2$.
+  title: Common neighbours
+- id: s2
+  output: The bound holds.
+  title: The bound
+  after:
+  - s1

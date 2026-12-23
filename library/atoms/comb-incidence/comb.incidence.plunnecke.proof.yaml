@@ -1,0 +1,50 @@
+id: comb.incidence.plunnecke.proof
+kind: proof
+cluster: comb-incidence
+status: draft
+title: The subset with the smallest growth
+gist: For the subset that grows least, adding any third set keeps the factor of growth.
+body: |-
+  *The idea*
+
+  This is a proof of Petridis. Among all nonempty subsets of $A$ take one, $X$, for which $\frac{|X+B|}{|X|}$ is smallest.
+
+  *The argument*
+
+  Let $K'=\frac{|X+B|}{|X|}\le K$. So $|Y+B|\ge K'|Y|$ for every $Y\subseteq X$.
+
+  *Step 1.* We have $|X+B+C|\le K'|X+C|$ for every finite nonempty set $C$. Use induction on $|C|$. For one element there is equality. Let the claim hold for $C$, and let $c\notin C$ and $C'=C\cup\{c\}$. Let $Y$ be the set of all $x\in X$ with $x+B+c\subseteq X+B+C$. Then $X+B+C'$ is the union of $X+B+C$ and $(X+B+c)\setminus(Y+B+c)$. So
+  $$|X+B+C'|\le K'|X+C|+|X+B|-|Y+B|\le K'\bigl(|X+C|+|X|-|Y|\bigr).$$
+  Let $W$ be the set of all $x\in X$ with $x+c\in X+C$. Then $W\subseteq Y$, and $|X+C'|=|X+C|+|X|-|W|\ge|X+C|+|X|-|Y|$.
+
+  *Step 2.* We have $|X+mB|\le K^m|X|$ for $m\ge0$. Use the first step for $C=(m-1)B$ and induction.
+
+  *Step 3.* The claim holds. By [[comb.incidence.ruzsa]] (a) for the sets $-X$, $mB$ and $nB$ we get $|X||mB-nB|\le|X+mB||X+nB|\le K^{m+n}|X|^2$. Divide by $|X|$, and use $|X|\le|A|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.incidence.plunnecke
+requires:
+- atom: comb.incidence.ruzsa
+  capability: apply
+  reason: Pass from sums to differences.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $|X+B+C|\le K'|X+C|$ for every finite nonempty set $C$.
+  title: Petridis' lemma
+- id: s2
+  output: We have $|X+mB|\le K^m|X|$ for $m\ge0$.
+  title: Many summands
+  after:
+  - s1
+- id: s3
+  output: The claim holds.
+  title: Differences
+  after:
+  - s2

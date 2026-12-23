@@ -1,0 +1,39 @@
+id: comb.incidence.ruzsa.proof
+kind: proof
+cluster: comb-incidence
+status: draft
+title: An injective map and a maximal family
+gist: Write each difference through a third set, and choose as many disjoint translates as possible.
+body: |-
+  *The idea*
+
+  We have $b-c=(a-c)-(a-b)$ for every $a\in A$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For each $d\in B-C$ choose $b_d\in B$ and $c_d\in C$ with $d=b_d-c_d$. The map $(a,d)\mapsto(a-b_d,a-c_d)$ from $A\times(B-C)$ to $(A-B)\times(A-C)$ is injective: the difference of the two members is $d$, up to the sign; $d$ determines $b_d$, and then $a$ is known.
+
+  *Step 2.* Part (b) holds. Let $X\subseteq B$ be as large as possible such that the sets $x+A$ with $x\in X$ are disjoint. They lie in $A+B$, so $|X||A|\le K|A|$. For $b\in B$ the set $b+A$ meets some $x+A$. So $b\in x+A-A$. $\blacksquare$
+
+  *Remarks*
+
+  Part (a) says that $\ln\frac{|A-B|}{\sqrt{|A||B|}}$ satisfies the triangle inequality.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.incidence.ruzsa
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The triangle inequality
+- id: s2
+  output: Part (b) holds.
+  title: The cover

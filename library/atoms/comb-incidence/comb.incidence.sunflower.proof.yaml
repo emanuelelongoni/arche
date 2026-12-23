@@ -1,0 +1,37 @@
+id: comb.incidence.sunflower.proof
+kind: proof
+cluster: comb-incidence
+status: draft
+title: A popular element
+gist: If there are not enough disjoint sets, some element lies in many of the sets, and one removes it.
+body: |-
+  *The idea*
+
+  Disjoint sets form a sunflower with an empty core.
+
+  *The argument*
+
+  Use induction on $k$. For $k=1$ the sets are disjoint, and there are at least $r$ of them. Let $k\ge2$, and let $\mathcal F$ be a family as in the statement.
+
+  *Step 1.* We may assume that no $r$ sets in $\mathcal F$ are disjoint in pairs. Take a largest family of sets in $\mathcal F$ that are disjoint in pairs. Its union $U$ has at most $(r-1)k$ elements. Every set in $\mathcal F$ meets $U$.
+
+  *Step 2.* There is a sunflower. Some $u\in U$ lies in at least $\frac{|\mathcal F|}{(r-1)k}>(k-1)!\,(r-1)^{k-1}$ of the sets. Remove $u$ from these sets. By induction the remaining sets with $k-1$ elements contain a sunflower with $r$ petals. Add $u$ to its members and to its core. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.incidence.sunflower
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We may assume that no $r$ sets in $\mathcal F$ are disjoint in pairs.
+  title: Disjoint sets
+- id: s2
+  output: There is a sunflower.
+  title: A popular element
+  after:
+  - s1

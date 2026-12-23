@@ -1,0 +1,40 @@
+id: comb.incidence.nikodym.proof
+kind: proof
+cluster: comb-incidence
+status: draft
+title: The missing point follows
+gist: A polynomial of small degree that vanishes on a line without one point vanishes at this point too.
+body: |-
+  *The idea*
+
+  Here one needs only polynomials of degree at most $q-2$, and the conclusion is even simpler than for Kakeya sets.
+
+  *The argument*
+
+  *Step 1.* If $|E|<\binom{q+n-2}n$, there is a polynomial $f\ne0$ in $n$ variables of degree at most $q-2$ that vanishes on $E$. The space of these polynomials has the dimension $\binom{q-2+n}n$, and there are $|E|$ linear conditions.
+
+  *Step 2.* This is impossible. Let $x\in F^n$ and $\ell$ a line as in the assumption. The restriction of $f$ to $\ell$ is a polynomial in one variable of degree at most $q-2$ with at least $q-1$ zeros. So it is $0$, and $f(x)=0$. So $f$ has $q^n$ zeros. By [[comb.algebraic.few-zeros]] it has at most $(q-2)q^{n-1}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: comb.incidence.nikodym
+requires:
+- atom: comb.algebraic.few-zeros
+  capability: apply
+  reason: Conclude that a polynomial of small degree is zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $|E|<\binom{q+n-2}n$, there is a polynomial $f\ne0$ in $n$ variables of degree at most $q-2$ that vanishes
+    on $E$.
+  title: A polynomial
+- id: s2
+  output: This is impossible.
+  title: It vanishes everywhere
+  after:
+  - s1

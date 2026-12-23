@@ -1,0 +1,21 @@
+id: comb.incidence.three-petals
+kind: statement
+cluster: comb-incidence
+status: draft
+title: Families without three petals
+gist: A family of subsets of a set with n elements that has no sunflower with three petals is exponentially smaller
+  than the family of all subsets.
+body: |-
+  Let $\mathcal F$ be a family of subsets of $\{1,\ldots,n\}$ without a sunflower with $3$ petals. Then
+  $$|\mathcal F|\le3(n+1)\sum_{k\le n/3}\binom nk\le3(n+1)\cdot(1.89)^n.$$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.incidence.sunflower
+  capability: read
+  reason: Know sunflowers.
+- atom: comb.algebraic.cap-set
+  capability: read
+  reason: Know the similar bound for cap sets.

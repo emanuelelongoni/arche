@@ -1,0 +1,24 @@
+id: comb.incidence.false-torsion.witness
+kind: witness
+cluster: comb-incidence
+status: draft
+title: A piece of the integers
+gist: An arithmetic progression has few sums but generates an infinite group.
+body: |-
+  Let $A=\{1,\ldots,n\}\subseteq\mathbb Z$. Then $A+A=\{2,\ldots,2n\}$ has $2n-1<2|A|$ elements. But every subgroup of $\mathbb Z$ that contains $1$ is $\mathbb Z$, which is infinite.
+
+  *What is true*
+
+  Besides subgroups there are progressions. The theorem of Freiman says that in $\mathbb Z$ a set with $|A+A|\le K|A|$ lies in a progression in several directions whose number of directions and whose relative size are bounded in terms of $K$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: comb.incidence.false-torsion
+requires:
+- atom: comb.incidence.false-torsion
+  capability: read
+  reason: Test the claim on the integers.
+parts:
+- id: what-is-true
+  title: What is true

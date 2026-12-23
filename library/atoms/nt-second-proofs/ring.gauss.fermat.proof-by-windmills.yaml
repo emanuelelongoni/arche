@@ -1,0 +1,84 @@
+id: ring.gauss.fermat.proof-by-windmills
+kind: proof
+cluster: nt-second-proofs
+status: draft
+title: One symmetry on the set of windmills
+gist: A symmetry with a single fixed point shows that a finite set has an odd number of elements, and so a second
+  symmetry has a fixed point too.
+body: |-
+  *The idea*
+
+  (Zagier, with a picture by Spivak) A triple of positive integers with $x^2+4yz=p$ is drawn as a windmill. It has a square of side $x$ in the middle and four equal rectangles with the sides $y$ and $z$ around it. The first rectangle has a corner at a corner of the square, and its side $y$ lies along the side of the square or continues it. The other three come from it by quarter turns. The whole figure has the area $p$. In general the same figure can be cut into a square and four rectangles in one other way. This exchange of the two ways is a symmetry on the set of all triples. It has only one fixed point, so the number of triples is odd. The exchange of $y$ and $z$ is a second symmetry. As the number is odd, it has a fixed point too, and there $p=x^2+(2y)^2$.
+
+  The proof below uses only the formulas for the first symmetry, and it checks them. The picture shows where they come from.
+
+  *The argument*
+
+  Let $S$ be the set of all triples $(x,y,z)$ of positive integers with $x^2+4yz=p$. It is finite, since $x$, $y$ and $z$ are smaller than $p$.
+
+  *Step 1.* If $p=a^2+b^2$ with integers $a$ and $b$, then $p\equiv1\pmod4$. A square is $0$ or $1$ modulo $4$. So a sum of two squares is $0$, $1$ or $2$ modulo $4$, and $p$ is odd.
+
+  *Step 2.* The following map $g$ sends $S$ to $S$, and $g(g(s))=s$ for all $s\in S$:
+  $$g(x,y,z)=\begin{cases}(x+2z,\ z,\ y-x-z)&\text{if }x<y-z,\\(2y-x,\ y,\ x-y+z)&\text{if }y-z<x<2y,\\(x-2y,\ x-y+z,\ y)&\text{if }x>2y.\end{cases}$$
+  The cases $x=y-z$ and $x=2y$ do not occur. In the first one $p=(y-z)^2+4yz=(y+z)^2$, but a prime is not a square. In the second one $p=4y^2+4yz$ is even. In each case the conditions show that the three new numbers are positive. The new triple satisfies the equation, because
+  $$(x+2z)^2+4z(y-x-z)=x^2+4yz,\qquad(2y-x)^2+4y(x-y+z)=x^2+4yz,$$
+  and the third case has the same terms as the second one.
+
+  Let $(x',y',z')$ be the new triple. In the first case $x'=x+2z>2z=2y'$. So the third case applies to it and gives $(x'-2y',\,x'-y'+z',\,y')=(x,y,z)$. In the third case $y'-z'=x-2y+z>x-2y=x'$. So the first case applies and gives $(x'+2z',\,z',\,y'-x'-z')=(x,y,z)$. In the second case $x'=2y-x<2y=2y'$ and $y'-z'=2y-x-z<x'$. So the second case applies again and gives $(2y'-x',\,y',\,x'-y'+z')=(x,y,z)$.
+
+  *Step 3.* If $p\equiv1\pmod4$, then $\bigl(1,1,\frac{p-1}4\bigr)$ is the only fixed point of $g$, and $S$ has an odd number of elements. In the first case $x'>x$, and in the third case $x'<x$. So a fixed point belongs to the second case, and $x=2y-x$ gives $x=y$. Then $p=x^2+4xz=x(x+4z)$. As $p$ is a prime and $x<x+4z$, we have $x=1$ and $z=\frac{p-1}4$. This is a positive integer, since $p\equiv1\pmod4$. The triple $\bigl(1,1,\frac{p-1}4\bigr)$ lies in $S$. The second case applies to it, and $g$ fixes it. The other elements of $S$ form pairs $\{s,g(s)\}$.
+
+  *Step 4.* If $p\equiv1\pmod4$, then $p$ is a sum of two squares. The map $f(x,y,z)=(x,z,y)$ sends $S$ to $S$ and is its own inverse. If it had no fixed point, $S$ would consist of pairs $\{s,f(s)\}$ and would have an even number of elements. By the third step this is not so. So there is $(x,y,z)\in S$ with $y=z$, and $p=x^2+4y^2=x^2+(2y)^2$. $\blacksquare$
+
+  *Remarks*
+
+  The proof [[ring.gauss.fermat.proof-three-involutions]] uses the same equation with a sign: there one of the numbers may be negative, and three symmetries without cases are applied to different sets. Here the numbers are positive, and one symmetry takes over the work of the first two. The argument shows only that a solution exists. If the two symmetries $f$ and $g$ are applied alternately, one finds it: see [[nt.second-proofs.eg-windmill-walk]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.gauss.fermat
+requires:
+- atom: ring.gauss.fermat
+  capability: read
+  reason: Know both directions of the claim.
+relations:
+- relation: contrasts-with
+  target: ring.gauss.fermat.proof-three-involutions
+  reason: There three simple symmetries are used, here one of them is enough but it has three cases.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $p=a^2+b^2$ with integers $a$ and $b$, then $p\equiv1\pmod4$.
+  title: The remainder modulo four
+- id: s2
+  output: 'The following map $g$ sends $S$ to $S$, and $g(g(s))=s$ for all $s\in S$: $g(x,y,z)=\begin{cases}(x+2z,\
+    z,\ y-x-z)&\text{if }x<y-z,\\(2y-x,\ y,\ x-y+z)&\text{if }y-z<x<2y,\\(x-2y,\ x-y+z,\ y)&\text{if }x>2y.\end{cases}$.'
+  title: A symmetry
+- id: s3
+  output: If $p\equiv1\pmod4$, then $\bigl(1,1,\frac{p-1}4\bigr)$ is the only fixed point of $g$, and $S$ has an
+    odd number of elements.
+  title: Its only fixed point
+  after:
+  - s2
+- id: s4
+  output: If $p\equiv1\pmod4$, then $p$ is a sum of two squares.
+  title: The second symmetry
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $p$ is an odd prime
+  used_in:
+  - s2
+  - s3
+- hypothesis: $p\equiv1\pmod4$
+  used_in:
+  - s3
+  - s4

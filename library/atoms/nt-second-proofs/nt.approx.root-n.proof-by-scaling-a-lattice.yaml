@@ -1,0 +1,59 @@
+id: nt.approx.root-n.proof-by-scaling-a-lattice
+kind: proof
+cluster: nt-second-proofs
+status: draft
+title: Stretch a row of equally spaced points
+gist: If the root is a fraction, it stretches a row of equally spaced points into itself, and such a stretching
+  factor is whole.
+body: |-
+  *The idea*
+
+  Consider all numbers $a+b\sqrt n$ with integers $a$ and $b$. If $\sqrt n$ is a fraction, they are equally spaced points on the line. Multiplication by $\sqrt n$ stretches the line and maps these points to points of the same kind. A stretching that maps equally spaced points to such points must have a whole factor.
+
+  *The argument*
+
+  Let $L=\{a+b\sqrt n:a,b\in\mathbb Z\}$.
+
+  *Step 1.* If $\sqrt n$ is rational, there is a number $d>0$ with $L=\{kd:k\in\mathbb Z\}$. Let $\sqrt n=\frac pq$ with integers $p$ and $q\ge1$. Then all elements of $L$ are multiples of $\frac1q$. The number $1$ is a positive element of $L$, so there is a least positive element $d$. Sums and differences of elements of $L$ belong to $L$, so all multiples $kd$ do. Let $x\in L$, and let $k$ be the integer with $kd\le x<(k+1)d$. Then $x-kd$ is an element of $L$ with $0\le x-kd<d$. As $d$ is the least positive element, $x=kd$.
+
+  *Step 2.* If $\sqrt n$ is rational, it is an integer. For integers $a$ and $b$ we have $\sqrt n\,(a+b\sqrt n)=bn+a\sqrt n$. So multiplication by $\sqrt n$ maps $L$ into $L$. In particular $\sqrt n\,d\in L$. By the first step $\sqrt n\,d=kd$ with an integer $k$, and so $\sqrt n=k$. $\blacksquare$
+
+  *Remarks*
+
+  The only property of $\sqrt n$ that is used is that its square is a sum of integer multiples of $1$ and $\sqrt n$, here $n\cdot1+0\cdot\sqrt n$. In the same way one proves the following. If a rational number $\alpha$ satisfies $\alpha^m=c_{m-1}\alpha^{m-1}+\cdots+c_1\alpha+c_0$ with integers $c_i$, then $\alpha$ is an integer. One takes for $L$ all sums $a_0+a_1\alpha+\cdots+a_{m-1}\alpha^{m-1}$ with integers $a_i$. No fact about prime numbers is needed.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.approx.root-n
+requires:
+- atom: nt.approx.root-n
+  capability: read
+  reason: Know what is claimed for every integer, not only for two.
+relations:
+- relation: contrasts-with
+  target: nt.approx.root-n.proof-by-descent
+  reason: There a multiple is made smaller, here a set of numbers is stretched into itself.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $\sqrt n$ is rational, there is a number $d>0$ with $L=\{kd:k\in\mathbb Z\}$.
+  title: Equally spaced points
+- id: s2
+  output: If $\sqrt n$ is rational, it is an integer.
+  title: The stretching factor
+  after:
+  - s1
+hypotheses:
+- hypothesis: $n\ge0$ is an integer
+  used_in:
+  - s2
+- hypothesis: $\sqrt n$ is rational
+  used_in:
+  - s1

@@ -1,0 +1,61 @@
+id: nt.second-proofs.two-involutions.proof
+kind: proof
+cluster: nt-second-proofs
+status: draft
+title: The walk cannot meet itself
+gist: Each point has only two neighbours, one for each symmetry, so the first repetition can only be a standstill.
+body: |-
+  *The idea*
+
+  Join $s$ to $f(s)$ and to $g(s)$ for every $s\in S$. Then every point has at most two neighbours. A walk that never turns back can only return to its first point, and this point has only one neighbour, because $g$ fixes it.
+
+  *The argument*
+
+  For $l\ge0$ let $h_l=f$ if $l$ is even and $h_l=g$ if $l$ is odd. So $s_{l+1}=h_l(s_l)$, and also $s_l=h_l(s_{l+1})$. Put $s_{-1}=s_0$ and $h_{-1}=g$. As $g(s_0)=s_0$, the equation $s_{l}=h_{l}(s_{l+1})$ holds for $l=-1$ too.
+
+  *Step 1.* If $j\ge1$ and $s_{l+1}\ne s_l$ for all $l$ with $0\le l<j$, then $s_0,\ldots,s_j$ are different. We use induction on $j$. For $j=1$ this is the assumption. Let $j\ge2$, and let $s_0,\ldots,s_{j-1}$ be different. Suppose that $s_j=s_i$ with $0\le i<j$. By assumption $i\ne j-1$, so $i\le j-2$. We have $s_{j-1}=h_{j-1}(s_j)=h_{j-1}(s_i)$.
+
+  If $j-1$ and $i$ are both even or both odd, then $h_{j-1}=h_i$, and $s_{j-1}=s_{i+1}$. As $i\le j-2$ and $j-1-i$ is even, $i+1<j-1$. If one of $j-1$ and $i$ is even and the other one odd, then $h_{j-1}=h_{i-1}$, and $s_{j-1}=s_{i-1}$. Here $i-1<j-1$, and $s_{i-1}$ is $s_0$ if $i=0$. In this last case $j-1>0$. So in both cases two of the points $s_0,\ldots,s_{j-1}$ are equal, a contradiction.
+
+  *Step 2.* There is a least $m\ge0$ with $s_{m+1}=s_m$, and $s_0,\ldots,s_m$ are different. If there were no such $m$, all points $s_0,s_1,\ldots$ would be different by the first step, but $S$ is finite. For the least $m$ apply the first step to $j=m$, if $m\ge1$.
+
+  *Step 3.* For this $m$ the point $s_m$ is a fixed point of $f$ if $m$ is even, and a fixed point of $g$ different from $s_0$ if $m$ is odd. We have $h_m(s_m)=s_{m+1}=s_m$. If $m$ is odd, then $m\ne0$, so $s_m\ne s_0$ by the second step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.second-proofs.two-involutions
+requires:
+- atom: nt.second-proofs.two-involutions
+  capability: read
+  reason: Know the order in which the two symmetries are applied.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $j\ge1$ and $s_{l+1}\ne s_l$ for all $l$ with $0\le l<j$, then $s_0,\ldots,s_j$ are different.
+  title: No return without a standstill
+- id: s2
+  output: There is a least $m\ge0$ with $s_{m+1}=s_m$, and $s_0,\ldots,s_m$ are different.
+  title: The walk ends
+  after:
+  - s1
+- id: s3
+  output: For this $m$ the point $s_m$ is a fixed point of $f$ if $m$ is even, and a fixed point of $g$ different
+    from $s_0$ if $m$ is odd.
+  title: Where it ends
+  after:
+  - s2
+hypotheses:
+- hypothesis: $S$ is finite
+  used_in:
+  - s2
+- hypothesis: $f(f(s))=s$ and $g(g(s))=s$ for all $s$
+  used_in:
+  - s1
+- hypothesis: $g(s_0)=s_0$
+  used_in:
+  - s1

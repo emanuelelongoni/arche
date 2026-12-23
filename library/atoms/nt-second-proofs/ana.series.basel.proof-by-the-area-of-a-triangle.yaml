@@ -1,0 +1,70 @@
+id: ana.series.basel.proof-by-the-area-of-a-triangle
+kind: proof
+cluster: nt-second-proofs
+status: draft
+title: The area of a triangle
+gist: The sum over the odd numbers is a double integral, and a substitution turns it into the area of a right triangle.
+body: |-
+  *The idea*
+
+  (Beukers, Calabi, Kolk) The series $\sum\frac1{(2n+1)^2}$ is the integral of $\frac1{1-x^2y^2}$ over a square. The substitution $x=\frac{\sin u}{\cos v}$, $y=\frac{\sin v}{\cos u}$ has exactly the determinant $1-x^2y^2$. So the integral is an area, and the region is a triangle.
+
+  *The argument*
+
+  Let $Q=\{(x,y):0<x<1,\ 0<y<1\}$ and $\Delta=\{(u,v):u>0,\ v>0,\ u+v<\frac\pi2\}$.
+
+  *Step 1.* We have $\sum_{n=0}^\infty\frac1{(2n+1)^2}=\int_Q\frac{dx\,dy}{1-x^2y^2}$. On $Q$ the function is the sum of the geometric series $\sum_{n\ge0}x^{2n}y^{2n}$, whose members are positive. By [[ana.measure.monotone]], applied to the partial sums, the integral is the sum of the integrals of the members. By [[ana.measure.fubini]] $\int_Qx^{2n}y^{2n}\,dx\,dy=\int_0^1x^{2n}dx\cdot\int_0^1y^{2n}dy=\frac1{(2n+1)^2}$.
+
+  *Step 2.* The map $\Phi(u,v)=\bigl(\frac{\sin u}{\cos v},\frac{\sin v}{\cos u}\bigr)$ is a bijection from $\Delta$ to $Q$, and $\Phi$ and $\Phi^{-1}$ have continuous partial derivatives. Let $(u,v)\in\Delta$. Then $0<u<\frac\pi2-v<\frac\pi2$, so $0<\sin u<\sin(\frac\pi2-v)=\cos v$. In the same way $0<\sin v<\cos u$. So $\Phi(u,v)\in Q$.
+
+  Let $(x,y)\in Q$. If $\Phi(u,v)=(x,y)$, then $\sin^2u=x^2(1-\sin^2v)$ and $\sin^2v=y^2(1-\sin^2u)$. These are two linear equations for $\sin^2u$ and $\sin^2v$, and they have the only solution
+  $$\sin^2u=\frac{x^2(1-y^2)}{1-x^2y^2},\qquad\sin^2v=\frac{y^2(1-x^2)}{1-x^2y^2}.$$
+  As $u$ and $v$ lie between $0$ and $\frac\pi2$, they are determined by $(x,y)$. Conversely the two fractions are positive, and they are less than $1$, because $1-\frac{x^2(1-y^2)}{1-x^2y^2}=\frac{1-x^2}{1-x^2y^2}>0$ and similarly for the other one. So there are $u,v\in(0,\frac\pi2)$ with these values, namely $u=\arcsin\sqrt{\frac{x^2(1-y^2)}{1-x^2y^2}}$ and similarly $v$. They satisfy the two equations, so $\sin u=x\cos v$ and $\sin v=y\cos u$. As $x<1$, we have $\sin u<\cos v=\sin(\frac\pi2-v)$ and so $u<\frac\pi2-v$. So $(u,v)\in\Delta$. The formulas for $u$ and $v$ show that $\Phi^{-1}$ has continuous partial derivatives, since the numbers under the roots lie strictly between $0$ and $1$.
+
+  *Step 3.* We have $\int_Q\frac{dx\,dy}{1-x^2y^2}=\frac{\pi^2}8$. The determinant of the partial derivatives of $\Phi$ is
+  $$\frac{\cos u}{\cos v}\cdot\frac{\cos v}{\cos u}-\frac{\sin u\sin v}{\cos^2v}\cdot\frac{\sin u\sin v}{\cos^2u}=1-x^2y^2>0,\qquad(x,y)=\Phi(u,v).$$
+  By [[ana.lebesgue.change-of-variables]] the integral is $\int_\Delta\frac{1-x^2y^2}{1-x^2y^2}\,du\,dv$, which is the area of $\Delta$. This is a right triangle whose two short sides have the length $\frac\pi2$. Its area is $\frac12\cdot\frac{\pi^2}4$.
+
+  *Step 4.* The sum $S$ of all $\frac1{n^2}$ is $\frac{\pi^2}6$. The series converges, and so do its even and odd parts by [[ana.series.comparison-test]]. The even members are $\frac1{(2k)^2}=\frac14\cdot\frac1{k^2}$, so $S=\frac S4+\frac{\pi^2}8$ by the first and the third step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.series.basel
+requires:
+- atom: ana.measure.monotone
+  capability: apply
+  reason: Integrate a series of positive functions member by member.
+- atom: ana.measure.fubini
+  capability: apply
+  reason: Compute an integral over a square by two integrals in one variable.
+- atom: ana.lebesgue.change-of-variables
+  capability: apply
+  reason: Turn the integral into an area.
+- atom: ana.series.comparison-test
+  capability: apply
+  reason: Know that the series and its even part converge.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\sum_{n=0}^\infty\frac1{(2n+1)^2}=\int_Q\frac{dx\,dy}{1-x^2y^2}$.
+  title: The sum as an integral
+- id: s2
+  output: The map $\Phi(u,v)=\bigl(\frac{\sin u}{\cos v},\frac{\sin v}{\cos u}\bigr)$ is a bijection from $\Delta$
+    to $Q$, and $\Phi$ and $\Phi^{-1}$ have continuous partial derivatives.
+  title: A map from a triangle to the square
+- id: s3
+  output: We have $\int_Q\frac{dx\,dy}{1-x^2y^2}=\frac{\pi^2}8$.
+  title: The area
+  after:
+  - s2
+- id: s4
+  output: The sum $S$ of all $\frac1{n^2}$ is $\frac{\pi^2}6$.
+  title: All numbers
+  after:
+  - s1
+  - s3

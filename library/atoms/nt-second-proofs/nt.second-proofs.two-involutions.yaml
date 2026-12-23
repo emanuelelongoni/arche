@@ -1,0 +1,23 @@
+id: nt.second-proofs.two-involutions
+kind: statement
+cluster: nt-second-proofs
+status: draft
+title: A walk between two symmetries
+gist: Alternating two symmetries of a finite set leads from a fixed point of one of them to a second fixed point.
+body: |-
+  Let $S$ be a finite set, and let $f,g:S\to S$ be maps with $f(f(s))=s$ and $g(g(s))=s$ for all $s\in S$. Let $s_0\in S$ with $g(s_0)=s_0$. Apply $f$ and $g$ alternately, beginning with $f$:
+  $$s_1=f(s_0),\quad s_2=g(s_1),\quad s_3=f(s_2),\quad\ldots$$
+
+  (a) There is a least $m\ge0$ with $s_{m+1}=s_m$. The points $s_0,\ldots,s_m$ are different.
+
+  (b) If $m$ is even, $s_m$ is a fixed point of $f$. If $m$ is odd, $s_m$ is a fixed point of $g$ different from $s_0$.
+
+  So if $s_0$ is the only fixed point of $g$, the walk ends at a fixed point of $f$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.graphs.graph
+  capability: read
+  reason: Picture the two symmetries as edges between points.

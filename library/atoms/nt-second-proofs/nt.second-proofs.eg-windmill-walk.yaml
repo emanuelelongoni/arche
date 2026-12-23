@@ -1,0 +1,38 @@
+id: nt.second-proofs.eg-windmill-walk
+kind: example
+cluster: nt-second-proofs
+status: draft
+title: Walking to a sum of two squares
+gist: Two symmetries applied in turn lead from a triple that is known at once to the two squares.
+body: |-
+  Let $p\equiv1\pmod4$ be a prime, and let $S$ be the set of all triples of positive integers with $x^2+4yz=p$. The proof [[ring.gauss.fermat.proof-by-windmills]] has two symmetries of $S$. One is the exchange $f(x,y,z)=(x,z,y)$. The other one, $g$, has the only fixed point $\bigl(1,1,\frac{p-1}4\bigr)$. By [[nt.second-proofs.two-involutions]] the walk that begins at this point and applies $f$ and $g$ alternately ends at a fixed point of $f$. This is a triple with $y=z$, and $p=x^2+(2y)^2$.
+
+  *The prime 37*
+
+  The walk is
+  $$(1,1,9)\overset f\to(1,9,1)\overset g\to(3,1,7)\overset f\to(3,7,1)\overset g\to(5,1,3)\overset f\to(5,3,1)\overset g\to(1,3,3).$$
+  At $(1,9,1)$ and $(3,7,1)$ the first case of $g$ applies, since $1<9-1$ and $3<7-1$. At $(5,3,1)$ the second case applies, since $3-1<5<6$. The last triple is fixed by $f$. So $37=1^2+6^2$.
+
+  *The number of steps*
+
+  The walk visits each triple at most once, so it is no longer than the number of triples. This number grows with $p$. As a method of computation the walk is much slower than the descent in [[ring.gauss.fermat.proof-descent-on-the-multiple]]. Its interest is that it needs no square root of $-1$ and no search.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.second-proofs.two-involutions
+  capability: apply
+  reason: Know that the walk ends at a fixed point of the other symmetry.
+- atom: ring.gauss.fermat.proof-by-windmills
+  capability: apply
+  reason: Use the two symmetries on the triples of a prime.
+relations:
+- relation: illuminates
+  target: nt.second-proofs.two-involutions
+  reason: The set is the set of the windmills of the prime 37.
+parts:
+- id: the-prime-37
+  title: The prime 37
+- id: the-number-of-steps
+  title: The number of steps

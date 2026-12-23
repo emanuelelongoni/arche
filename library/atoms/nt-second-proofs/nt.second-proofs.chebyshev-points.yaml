@@ -1,0 +1,21 @@
+id: nt.second-proofs.chebyshev-points
+kind: statement
+cluster: nt-second-proofs
+status: draft
+title: Fixed points of the Chebyshev polynomials
+gist: The polynomial that turns the cosine of an angle into the cosine of its multiple has as many fixed points
+  as its degree.
+body: |-
+  For $N\ge1$ let $T_N$ be the polynomial with $T_N(\cos\varphi)=\cos N\varphi$ for all real $\varphi$, as in [[ana.approx.chebyshev]].
+
+  (a) $T_M(T_N(x))=T_{MN}(x)$ for all $M,N\ge1$ and all real $x$.
+
+  (b) For $N\ge2$ there are exactly $N$ real numbers $x$ with $T_N(x)=x$. All of them lie in $[-1,1]$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.approx.chebyshev
+  capability: state
+  reason: Know the polynomials and their defining property.

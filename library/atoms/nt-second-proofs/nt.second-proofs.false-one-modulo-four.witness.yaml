@@ -1,0 +1,36 @@
+id: nt.second-proofs.false-one-modulo-four.witness
+kind: witness
+cluster: nt-second-proofs
+status: draft
+title: Twenty-one
+gist: The number is composite, and its second factorisation gives the walk between two symmetries another place
+  to end.
+body: |-
+  Let $n=21$. Then $n=4\cdot5+1$. If $21=x^2+y^2$, one of the squares is at most $10$, so it is $0$, $1$, $4$ or $9$. The other one would be $21$, $20$, $17$ or $12$, and none of these is a square.
+
+  *Where the proof for primes fails*
+
+  Consider the triples of positive integers with $x^2+4yz=21$. As $21$ is not a square and is odd, the map $g$ in [[ring.gauss.fermat.proof-by-windmills]] is still a symmetry on this set. Its fixed points are the triples with $x=y$, and for them $21=x(x+4z)$. A prime has one such factorisation, but $21=1\cdot21=3\cdot7$ has two. So there are two fixed points, $(1,1,5)$ and $(3,3,1)$. The set has the four elements $(1,1,5)$, $(1,5,1)$, $(3,1,3)$, $(3,3,1)$, an even number, and the exchange $f$ of $y$ and $z$ has no fixed point. The walk of [[nt.second-proofs.two-involutions]] is
+  $$(1,1,5)\overset f\to(1,5,1)\overset g\to(3,1,3)\overset f\to(3,3,1).$$
+  It ends at the second fixed point of $g$.
+
+  *What is true*
+
+  By [[nt.squares.which]] an integer $n\ge1$ is a sum of two squares if and only if every prime that is $3$ modulo $4$ divides it to an even power. In $21=3\cdot7$ both primes are $3$ modulo $4$, and both powers are $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: nt.second-proofs.false-one-modulo-four
+requires:
+- atom: nt.second-proofs.two-involutions
+  capability: apply
+  reason: See at which kind of fixed point the walk ends.
+- atom: ring.gauss.fermat.proof-by-windmills
+  capability: read
+  reason: Know the two symmetries and see which step needs a prime.
+parts:
+- id: where-the-proof-for-primes-fails
+  title: Where the proof for primes fails
+- id: what-is-true
+  title: What is true

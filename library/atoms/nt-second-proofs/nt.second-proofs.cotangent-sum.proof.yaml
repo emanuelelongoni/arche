@@ -1,0 +1,60 @@
+id: nt.second-proofs.cotangent-sum.proof
+kind: proof
+cluster: nt-second-proofs
+status: draft
+title: The squares are the roots of one polynomial
+gist: The formula for the sine of a multiple angle is a polynomial in the square of the cotangent, and its two highest
+  coefficients give the sum.
+body: |-
+  *The idea*
+
+  All the angles have the property that a fixed odd multiple of them has the sine $0$. The sine of this multiple is a polynomial in $\cot^2x$, up to a factor that is not $0$. So the numbers in the sum are the roots of a known polynomial. The sum of the roots can be read off from the coefficients.
+
+  *The argument*
+
+  Let $N=2m+1$.
+
+  *Step 1.* For $0<x<\frac\pi2$ we have $\frac{\sin Nx}{\sin^Nx}=P(\cot^2x)$ with
+  $$P(t)=\sum_{j=0}^m(-1)^j\binom N{2j+1}t^{m-j}.$$
+  The number $\sin Nx$ is the imaginary part of $(\cos x+i\sin x)^N$. By the binomial theorem this is $\sum_{j=0}^m(-1)^j\binom N{2j+1}\cos^{N-2j-1}x\,\sin^{2j+1}x$. Divide by $\sin^Nx$, which is not $0$, and use $N-2j-1=2(m-j)$.
+
+  *Step 2.* The polynomial $P$ has the degree $m$, and its roots are the $m$ different numbers $t_k=\cot^2\frac{k\pi}N$ with $1\le k\le m$. The coefficient of $t^m$ is $N\ne0$. For $1\le k\le m$ the angle $\frac{k\pi}N$ lies between $0$ and $\frac\pi2$, and $\sin\bigl(N\cdot\frac{k\pi}N\bigr)=0$. So $P(t_k)=0$ by the first step. The cotangent is positive and strictly decreasing between $0$ and $\frac\pi2$, so the $t_k$ are different. A polynomial of degree $m$ has no more than $m$ roots.
+
+  *Step 3.* Both formulas hold. By the second step $P(t)=N\prod_{k=1}^m(t-t_k)$. The coefficient of $t^{m-1}$ is $-N\sum_kt_k$ on the right and $-\binom N3$ on the left. So
+  $$\sum_{k=1}^mt_k=\frac1N\binom N3=\frac{(N-1)(N-2)}6=\frac{2m(2m-1)}6.$$
+  As $\frac1{\sin^2x}=1+\cot^2x$, the second sum is $m+\frac{m(2m-1)}3=\frac{2m(m+1)}3$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.second-proofs.cotangent-sum
+requires:
+- atom: nt.second-proofs.cotangent-sum
+  capability: read
+  reason: Know which angles occur in the sum.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0<x<\frac\pi2$ we have $\frac{\sin Nx}{\sin^Nx}=P(\cot^2x)$ with $P(t)=\sum_{j=0}^m(-1)^j\binom N{2j+1}t^{m-j}$.
+  title: A polynomial in the square of the cotangent
+- id: s2
+  output: The polynomial $P$ has the degree $m$, and its roots are the $m$ different numbers $t_k=\cot^2\frac{k\pi}N$
+    with $1\le k\le m$.
+  title: Its roots
+  after:
+  - s1
+- id: s3
+  output: Both formulas hold.
+  title: The sums
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $m\ge1$
+  used_in:
+  - s2
+  - s3

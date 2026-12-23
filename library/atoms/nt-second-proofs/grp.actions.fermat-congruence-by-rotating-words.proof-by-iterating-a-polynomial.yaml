@@ -1,0 +1,67 @@
+id: grp.actions.fermat-congruence-by-rotating-words.proof-by-iterating-a-polynomial
+kind: proof
+cluster: nt-second-proofs
+status: draft
+title: Count the periodic points of a polynomial
+gist: A polynomial of degree a, applied p times, has a power of a as its number of fixed points, and those that
+  are not fixed at once come in cycles.
+body: |-
+  *The idea*
+
+  Let $f$ be a map from a set to itself. The points that return after $p$ steps are the fixed points of $f$ and the points on cycles of length $p$. If $f$ has $a$ fixed points and its $p$-th iterate has $a^p$ of them, then $a^p-a$ is the number of points on cycles of length $p$. The Chebyshev polynomial of degree $a$ is such a map on the real line.
+
+  *The argument*
+
+  *Step 1.* For every integer $a\ge2$ the polynomial $f=T_a$ has exactly $a$ real fixed points, and its $p$-th iterate $f^p$ has exactly $a^p$. By [[nt.second-proofs.chebyshev-points]] (a) $f^p=T_{a^p}$. Apply part (b) of the same theorem to $N=a$ and to $N=a^p$.
+
+  *Step 2.* For every map $f$ of a set to itself, the points that are fixed by $f^p$ but not by $f$ can be divided into sets of $p$ points. Let $x$ be such a point. The points $x,f(x),\ldots,f^{p-1}(x)$ are different. For if $f^i(x)=f^j(x)$ with $0\le i<j<p$, apply $f^{p-i}$. This gives $x=f^{m}(x)$ with $m=j-i$ and $1\le m<p$. As $p$ is a prime, there are integers $u,v\ge0$ with $um=vp+1$. So $x=f^{um}(x)=f^{vp+1}(x)=f(x)$, a contradiction. These $p$ points form the cycle of $x$. All of them are fixed by $f^p$, and none is fixed by $f$, because $f$ permutes the cycle without a fixed point. Two cycles with a common point are equal.
+
+  *Step 3.* For every integer $a$ we have $a^p\equiv a$ modulo $p$. For $a\ge2$ the number $a^p-a$ is by the first two steps $p$ times the number of cycles of length $p$. For any integer $a$ choose $a'\ge2$ with $a'\equiv a$ modulo $p$. Then $a^p\equiv a'^p\equiv a'\equiv a$. $\blacksquare$
+
+  *Remarks*
+
+  The proof by words [[grp.actions.fermat-congruence-by-rotating-words.proof-rotate-length-p-words]] also divides a set into cycles of length $p$. It knows the size $a^p$ of the set by a count of choices. Here the size is the degree of a polynomial all of whose zeros are real. Any map with $a^m$ points of period $m$ for $m=1$ and $m=p$ would do.
+
+  For $a=2$ the map is $x\mapsto2x^2-1$. For $p=3$ it has $\frac{8-2}3=2$ cycles of length $3$. They are found in [[x.nt.second-proofs.three-cycles]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: grp.actions.fermat-congruence-by-rotating-words
+requires:
+- atom: nt.second-proofs.chebyshev-points
+  capability: apply
+  reason: Count the fixed points of a polynomial and of its iterate.
+relations:
+- relation: contrasts-with
+  target: grp.actions.fermat-congruence-by-rotating-words.proof-rotate-length-p-words
+  reason: There words are counted, here the zeros of a polynomial.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every integer $a\ge2$ the polynomial $f=T_a$ has exactly $a$ real fixed points, and its $p$-th iterate
+    $f^p$ has exactly $a^p$.
+  title: Two numbers of fixed points
+- id: s2
+  output: For every map $f$ of a set to itself, the points that are fixed by $f^p$ but not by $f$ can be divided
+    into sets of $p$ points.
+  title: Cycles of length p
+- id: s3
+  output: For every integer $a$ we have $a^p\equiv a$ modulo $p$.
+  title: All integers
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $p$ is a prime
+  used_in:
+  - s2
+- hypothesis: $a$ is an integer
+  used_in:
+  - s3

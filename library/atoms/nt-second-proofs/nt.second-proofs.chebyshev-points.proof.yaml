@@ -1,0 +1,62 @@
+id: nt.second-proofs.chebyshev-points.proof
+kind: proof
+cluster: nt-second-proofs
+status: draft
+title: The graph crosses the diagonal in every strip
+gist: The graph runs up and down between the two extreme values, once in each of as many strips as the degree says.
+body: |-
+  *The idea*
+
+  Between $-1$ and $1$ the graph of $T_N$ goes from the top of the square $[-1,1]^2$ to the bottom or back, $N$ times in all. Each time it meets the diagonal. A polynomial of degree $N$ cannot meet it more often.
+
+  *The argument*
+
+  *Step 1.* We have $T_M(T_N(x))=T_{MN}(x)$ for all $M,N\ge1$ and all real $x$. For $x=\cos\varphi$ both sides are $\cos MN\varphi$. So the two polynomials agree at all points of $[-1,1]$. These are infinitely many, so the polynomials are equal.
+
+  Now let $N\ge2$, and let $x_k=\cos\frac{k\pi}N$ for $k=0,1,\ldots,N$. Then $1=x_0>x_1>\cdots>x_N=-1$, and $T_N(x_k)=\cos k\pi=(-1)^k$.
+
+  *Step 2.* For $0\le k<N$ there is $y_k\in[x_{k+1},x_k]$ with $T_N(y_k)=y_k$. The function $T_N(x)-x$ is at least $0$ where $T_N(x)=1$ and $-1\le x\le1$, and at most $0$ where $T_N(x)=-1$ and $-1\le x\le1$. At one of the two ends of the interval we have the first case, and at the other one the second case. By [[ana.cont.intermediate]] the function has a zero in the interval.
+
+  *Step 3.* The numbers $y_0,\ldots,y_{N-1}$ are different. Two different intervals $[x_{k+1},x_k]$ have at most one point in common, and this is a point $x_k$ with $0<k<N$. There $-1<x_k<1$, but $T_N(x_k)=\pm1$. So $x_k$ is not a fixed point.
+
+  *Step 4.* For $N\ge2$ the numbers $y_0,\ldots,y_{N-1}$ are all real numbers $x$ with $T_N(x)=x$. The polynomial $T_N(x)-x$ has the degree $N$, because $N\ge2$. So it has at most $N$ zeros, and $N$ of them are known. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.second-proofs.chebyshev-points
+requires:
+- atom: ana.approx.chebyshev
+  capability: apply
+  reason: Use that the polynomial is unique and has the degree N.
+- atom: ana.cont.intermediate
+  capability: apply
+  reason: Find a fixed point in each strip.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $T_M(T_N(x))=T_{MN}(x)$ for all $M,N\ge1$ and all real $x$.
+  title: Composition
+- id: s2
+  output: For $0\le k<N$ there is $y_k\in[x_{k+1},x_k]$ with $T_N(y_k)=y_k$.
+  title: One fixed point in each strip
+- id: s3
+  output: The numbers $y_0,\ldots,y_{N-1}$ are different.
+  title: The strips give different points
+  after:
+  - s2
+- id: s4
+  output: For $N\ge2$ the numbers $y_0,\ldots,y_{N-1}$ are all real numbers $x$ with $T_N(x)=x$.
+  title: The number
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $N\ge2$
+  used_in:
+  - s3
+  - s4

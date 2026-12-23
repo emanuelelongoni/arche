@@ -1,0 +1,19 @@
+id: nt.second-proofs.cotangent-sum
+kind: statement
+cluster: nt-second-proofs
+status: draft
+title: A finite sum of squares of cotangents
+gist: The squares of the cotangents at equally spaced angles have a sum that is a simple rational number.
+body: |-
+  For every integer $m\ge1$
+  $$\sum_{k=1}^m\cot^2\frac{k\pi}{2m+1}=\frac{m(2m-1)}3\qquad\text{and}\qquad\sum_{k=1}^m\frac1{\sin^2\frac{k\pi}{2m+1}}=\frac{2m(m+1)}3.$$
+
+  For $m=1$ the angle is $\frac\pi3$, and the sums are $\frac13$ and $\frac43$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.cont.continuous
+  capability: read
+  reason: Know the functions sine, cosine and cotangent on the real line.

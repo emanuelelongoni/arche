@@ -1,0 +1,47 @@
+id: ana.series.basel.proof-by-cotangents
+kind: proof
+cluster: nt-second-proofs
+status: draft
+title: Compare with a finite sum of cotangents
+gist: Each partial sum lies between two numbers that come from the roots of one polynomial.
+body: |-
+  *The idea*
+
+  (Cauchy) For $0<x<\frac\pi2$ the number $\frac1{x^2}$ lies between $\cot^2x$ and $\frac1{\sin^2x}=1+\cot^2x$. The sums of the two bounds over the angles $\frac{k\pi}{2m+1}$ are known exactly, and for large $m$ they differ little in proportion.
+
+  *The argument*
+
+  *Step 1.* For every $m\ge1$
+  $$\frac{\pi^2}{(2m+1)^2}\cdot\frac{m(2m-1)}3<\sum_{k=1}^m\frac1{k^2}<\frac{\pi^2}{(2m+1)^2}\cdot\frac{2m(m+1)}3.$$
+  For $0<x<\frac\pi2$ we have $\sin x<x<\tan x$, so $\cot^2x<\frac1{x^2}<\frac1{\sin^2x}$. Let $x=\frac{k\pi}{2m+1}$ for $k=1,\ldots,m$ and add the inequalities. The sums on the two sides are those in [[nt.second-proofs.cotangent-sum]], and the sum in the middle is $\frac{(2m+1)^2}{\pi^2}\sum_{k=1}^m\frac1{k^2}$.
+
+  *Step 2.* We have $\sum_{k=1}^\infty\frac1{k^2}=\frac{\pi^2}6$. For $m\to\infty$ the quotients $\frac{m(2m-1)}{3(2m+1)^2}$ and $\frac{2m(m+1)}{3(2m+1)^2}$ both tend to $\frac{2}{3\cdot4}=\frac16$. So the partial sums tend to $\frac{\pi^2}6$. $\blacksquare$
+
+  *Remarks*
+
+  The convergence of the series is not assumed. It is part of the result. The inequalities also show how fast the partial sums converge: the two bounds differ by $\frac{\pi^2m}{(2m+1)^2}$, which is less than $\frac{\pi^2}{4m}$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.series.basel
+requires:
+- atom: nt.second-proofs.cotangent-sum
+  capability: apply
+  reason: Know the two sums between which the partial sum lies.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For every $m\ge1$ $\frac{\pi^2}{(2m+1)^2}\cdot\frac{m(2m-1)}3<\sum_{k=1}^m\frac1{k^2}<\frac{\pi^2}{(2m+1)^2}\cdot\frac{2m(m+1)}3$.
+  title: A partial sum between two bounds
+- id: s2
+  output: We have $\sum_{k=1}^\infty\frac1{k^2}=\frac{\pi^2}6$.
+  title: The limit
+  after:
+  - s1

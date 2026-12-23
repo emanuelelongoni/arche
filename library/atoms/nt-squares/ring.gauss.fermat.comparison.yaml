@@ -6,7 +6,7 @@ title: Five proofs of the theorem on two squares
 gist: Four proofs start from a square root of minus one and one does without it, and each reaches further in its
   own direction.
 body: |-
-  Four of the five proofs begin with an integer $a$ for which $p$ divides $a^2+1$. They differ in how they pass from the multiple $a^2+1$ to $p$ itself.
+  Four of the six proofs begin with an integer $a$ for which $p$ divides $a^2+1$. They differ in how they pass from the multiple $a^2+1$ to $p$ itself.
 
   *Factorisation.* In [[ring.gauss.fermat.proof]] the number $a^2+1=(a+i)(a-i)$ is factorised in $\mathbb Z[i]$, and $p$ cannot be a prime there. The proof explains the theorem best: $p=x^2+y^2$ means $p=(x+yi)(x-yi)$. It needs division with remainder in $\mathbb Z[i]$. The same proof works for $x^2+2y^2$. For $x^2+5y^2$ the division fails, and so does the analogous statement [[nt.squares.false-root-gives-form]].
 
@@ -17,6 +17,8 @@ body: |-
   *Volume.* In [[ring.gauss.fermat.proof-lattice-in-a-disc]] the pigeonhole principle is applied to areas. The disc fits the sum of two squares better than the square of side $2\sqrt p$ that the count of pairs uses. In the plane this makes no difference. In four dimensions it decides: a ball gives a sum of four squares that is less than $2p$, and a cube only one that is less than $4p$ [[nt.squares.four-squares.proof-lattice-in-a-ball]].
 
   *Symmetry.* The proof [[ring.gauss.fermat.proof-three-involutions]] needs no square root of $-1$ and no congruence beyond the remainder modulo $4$. It is a statement about parities. Take any integer $n\equiv1\pmod4$ with $n\ge5$ that is not a square. The fixed points in its fourth step then belong to the factorisations $n=y(4x+y)$, and their number is half the number of divisors of $n$. If this half is odd, $n$ is a sum of two squares. For $n=45$, with the six divisors $1,3,5,9,15,45$, the half is $3$, and indeed $45=6^2+3^2$.
+
+  *One symmetry.* The proof [[ring.gauss.fermat.proof-by-windmills]] is of the same kind. It works with positive integers only, and a single symmetry shows that their number is odd. The price is a formula with three cases, which a picture explains. The two symmetries of this proof, applied in turn, lead to the two squares [[nt.second-proofs.eg-windmill-walk]].
 source:
   path: docs/commissions/atoms-2026-12/b-number-theory.md
   original: true
@@ -27,7 +29,12 @@ compares:
 - ring.gauss.fermat.proof-small-pair
 - ring.gauss.fermat.proof-lattice-in-a-disc
 - ring.gauss.fermat.proof-three-involutions
+- ring.gauss.fermat.proof-by-windmills
 requires:
 - atom: ring.gauss.fermat
   capability: read
   reason: Know which primes are sums of two squares.
+relations:
+- relation: illuminates
+  target: nt.second-proofs.eg-windmill-walk
+  reason: The example turns the two symmetries of one of the proofs into a walk to the two squares.

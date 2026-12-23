@@ -1,0 +1,73 @@
+id: nt.second-proofs.gauss-congruence.proof
+kind: proof
+cluster: nt-second-proofs
+status: draft
+title: Points whose first return takes n steps
+gist: The sum counts the points of a certain real map that return for the first time after n steps, and these lie
+  on cycles of length n.
+body: |-
+  *The idea*
+
+  The number of points that return after $n$ steps is a power. The number of points that return after $n$ steps for the first time is a sum of powers with signs. The latter points lie on cycles of length $n$.
+
+  *The argument*
+
+  Let first $a\ge2$, and let $f=T_a$ be the polynomial in [[nt.second-proofs.chebyshev-points]], as a map from $\mathbb R$ to $\mathbb R$. For $d\ge1$ let $A_d$ be the set of all $x$ with $f^d(x)=x$ and $f^i(x)\ne x$ for $1\le i<d$.
+
+  *Step 1.* For $n\ge1$ there are exactly $a^n$ points $x$ with $f^n(x)=x$, and the set of these points is the disjoint union of the sets $A_d$ with $d\mid n$. By [[nt.second-proofs.chebyshev-points]] $f^n=T_{a^n}$ has $a^n$ fixed points. Let $x$ be one of them, and let $d$ be the least positive integer with $f^d(x)=x$. Write $n=kd+r$ with $0\le r<d$. Then $x=f^n(x)=f^r(f^{kd}(x))=f^r(x)$, so $r=0$ by the choice of $d$. So $x\in A_d$ and $d\mid n$. Conversely, if $d\mid n$ and $x\in A_d$, then $f^n(x)=x$. The sets $A_d$ are disjoint, since $d$ is determined by $x$.
+
+  *Step 2.* For $n\ge1$ the set $A_n$ has exactly $\sum_{d\mid n}\mu(\frac nd)a^d$ elements. By the first step $a^n=\sum_{d\mid n}|A_d|$ for all $n\ge1$. Apply [[nt.functions.mobius]].
+
+  *Step 3.* For $n\ge1$ the number of elements of $A_n$ is divisible by $n$. Let $x\in A_n$. The points $x,f(x),\ldots,f^{n-1}(x)$ are different: if $f^i(x)=f^j(x)$ with $0\le i<j<n$, then applying $f^{n-i}$ gives $x=f^{j-i}(x)$, against $x\in A_n$. They belong to $A_n$ too. For $y=f^i(x)$ we have $f^n(y)=y$. If $f^m(y)=y$ with $1\le m<n$, applying $f^{n-i}$ would give $f^m(x)=x$. So $A_n$ is divided into cycles with $n$ points each.
+
+  *Step 4.* For every integer $a$ the sum $\sum_{d\mid n}\mu(\frac nd)a^d$ is divisible by $n$. For $a\ge2$ this is what the second and the third step say. The remainder of the sum modulo $n$ depends only on the remainder of $a$, and every integer is congruent to some $a'\ge2$ modulo $n$. $\blacksquare$
+
+  *Remarks*
+
+  If $a=q$ is a power of a prime, the quotient of the sum by $n$ is also the number of irreducible polynomials of degree $n$ over the field with $q$ elements, by [[nt.functions.irreducible-count]]. So this field has as many irreducible polynomials of degree $n$ with leading coefficient $1$ as the map $T_q$ on the real line has cycles of length $n$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: nt.second-proofs.gauss-congruence
+requires:
+- atom: nt.second-proofs.chebyshev-points
+  capability: apply
+  reason: Count the points that return after a given number of steps.
+- atom: nt.functions.mobius
+  capability: apply
+  reason: Solve for the number of points with a given first return.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $n\ge1$ there are exactly $a^n$ points $x$ with $f^n(x)=x$, and the set of these points is the disjoint
+    union of the sets $A_d$ with $d\mid n$.
+  title: Returning after d steps
+- id: s2
+  output: For $n\ge1$ the set $A_n$ has exactly $\sum_{d\mid n}\mu(\frac nd)a^d$ elements.
+  title: First return after n steps
+  after:
+  - s1
+- id: s3
+  output: For $n\ge1$ the number of elements of $A_n$ is divisible by $n$.
+  title: Cycles of length n
+- id: s4
+  output: For every integer $a$ the sum $\sum_{d\mid n}\mu(\frac nd)a^d$ is divisible by $n$.
+  title: All integers
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $n\ge1$ is an integer
+  used_in:
+  - s2
+  - s3
+- hypothesis: $a$ is an integer
+  used_in:
+  - s4

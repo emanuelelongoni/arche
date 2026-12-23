@@ -1,0 +1,44 @@
+id: x.nt.second-proofs.three-cycles.solution
+kind: solution
+cluster: nt-second-proofs
+status: draft
+title: Angles that return up to the sign
+gist: Doubling an angle three times must give the same cosine, which leaves the sevenths and the ninths of a full
+  turn.
+body: |-
+  *The answer*
+
+  There are exactly two cycles of length three,
+  $$\Bigl\{\cos\frac{2\pi}7,\ \cos\frac{4\pi}7,\ \cos\frac{6\pi}7\Bigr\}\qquad\text{and}\qquad\Bigl\{\cos\frac{2\pi}9,\ \cos\frac{4\pi}9,\ \cos\frac{8\pi}9\Bigr\}.$$
+
+  *The argument*
+
+  As $\cos2\varphi=2\cos^2\varphi-1$, the map $f$ is the Chebyshev polynomial $T_2$.
+
+  *Step 1.* The real numbers $x$ with $f(f(f(x)))=x$ are the eight numbers $\cos\frac{2\pi k}7$ with $0\le k\le3$ and $\cos\frac{2\pi k}9$ with $1\le k\le4$. By [[nt.second-proofs.chebyshev-points]] the third iterate is $T_8$, and it has exactly eight real fixed points. For $\varphi=\frac{2\pi k}7$ we have $8\varphi=\varphi+2\pi k$, and for $\varphi=\frac{2\pi k}9$ we have $8\varphi=-\varphi+2\pi k$. In both cases $\cos8\varphi=\cos\varphi$. So the eight numbers are fixed by $T_8$. They are different, because the angles $\frac{2\pi k}7$ for $0\le k\le3$ and $\frac{2\pi k}9$ for $1\le k\le4$ are eight different numbers in $[0,\pi]$, where the cosine is injective.
+
+  *Step 2.* The two sets in the answer are cycles of length three, and there are no others. Doubling gives $\frac{2\pi}7\to\frac{4\pi}7\to\frac{8\pi}7\to\frac{16\pi}7$. The cosine of $\frac{8\pi}7$ is that of $\frac{6\pi}7$, and the cosine of $\frac{16\pi}7$ is that of $\frac{2\pi}7$. In the same way $\frac{2\pi}9\to\frac{4\pi}9\to\frac{8\pi}9\to\frac{16\pi}9$, and the cosine of $\frac{16\pi}9$ is that of $\frac{2\pi}9$. The remaining two of the eight numbers are $\cos0=1$ and $\cos\frac{6\pi}9=-\frac12$. Both are fixed by $f$, so they are on no cycle of length three. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.nt.second-proofs.three-cycles
+requires:
+- atom: nt.second-proofs.chebyshev-points
+  capability: apply
+  reason: Know that all returning points are in the interval from −1 to 1 and that there are eight.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The real numbers $x$ with $f(f(f(x)))=x$ are the eight numbers $\cos\frac{2\pi k}7$ with $0\le k\le3$
+    and $\cos\frac{2\pi k}9$ with $1\le k\le4$.
+  title: The points that return after three steps
+- id: s2
+  output: The two sets in the answer are cycles of length three, and there are no others.
+  title: The two cycles
+  after:
+  - s1

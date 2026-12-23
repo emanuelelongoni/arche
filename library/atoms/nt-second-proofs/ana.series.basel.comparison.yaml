@@ -1,0 +1,29 @@
+id: ana.series.basel.comparison
+kind: comparison
+cluster: nt-second-proofs
+status: draft
+title: Three proofs of the sum of the reciprocal squares
+gist: 'The three proofs differ in where the circle comes in: by halving angles, by the roots of a polynomial, or
+  by an area.'
+body: |-
+  All three proofs replace $\frac1{k^2}$ by an expression in sines for which an exact formula exists.
+
+  *Halving angles.* The proof [[ana.series.basel.proof]] writes the number $1$ as a sum of $2^n$ terms $\frac1{\sin^2}$, by one identity that is applied again and again. It needs nothing but the formula for the sine of a double angle. It treats the odd numbers first.
+
+  *A polynomial.* The proof [[ana.series.basel.proof-by-cotangents]] knows the sum of $m$ squares of cotangents for every $m$, because these squares are the roots of a polynomial whose coefficients are binomial numbers. It treats all numbers at once, and it shows how close each partial sum is to the limit. It can be carried further. The sum of the squares of the roots, which the first three coefficients determine, gives the sum of all $\frac1{k^4}$ in the same way.
+
+  *An area.* In the proof [[ana.series.basel.proof-by-the-area-of-a-triangle]] there is no approximation of $\frac1{k^2}$. The sum over the odd numbers is an integral, and the integral is an area. It explains the number $\frac{\pi^2}8$: it is half the square of the right angle $\frac\pi2$. The proof uses the theorem on the change of variables in the plane, which is the deepest tool in the three proofs.
+
+  For all even exponents at once there are two more proofs, by Fourier series and by the partial fractions of the cotangent. They are compared in [[ana.gamma.zeta-even.comparison]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- ana.series.basel.proof
+- ana.series.basel.proof-by-cotangents
+- ana.series.basel.proof-by-the-area-of-a-triangle
+requires:
+- atom: ana.series.basel
+  capability: read
+  reason: Know the sum whose proofs are compared.

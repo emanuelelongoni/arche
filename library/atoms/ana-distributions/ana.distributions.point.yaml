@@ -1,0 +1,17 @@
+id: ana.distributions.point
+kind: statement
+cluster: ana-distributions
+status: draft
+title: Distributions at one point
+gist: A distribution that lives only at the origin is a finite combination of derivatives of the delta distribution.
+body: |-
+  Let $T$ be a distribution on $\mathbb R^n$ whose support is contained in $\{0\}$. Then there are $N$ and unique numbers $c_\alpha$ with
+  $$T=\sum_{|\alpha|\le N}c_\alpha\,\partial^\alpha\delta.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.distributions.distribution
+  capability: read
+  reason: Know the support and the order of a distribution.

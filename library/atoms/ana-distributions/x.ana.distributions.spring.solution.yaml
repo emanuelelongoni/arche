@@ -1,0 +1,40 @@
+id: x.ana.distributions.spring.solution
+kind: solution
+cluster: ana-distributions
+status: draft
+title: Add up small blows
+gist: The motion is a sum of free vibrations that begin at different times.
+body: |-
+  *The answer*
+
+  $E(x)=\frac{\sin\omega x}\omega$ for $x>0$ and $E(x)=0$ for $x\le0$, and $u(x)=\frac1\omega\int_{-\infty}^x\sin(\omega(x-t))f(t)\,dt$. The other ones are $E+a\cos\omega x+b\sin\omega x$.
+
+  *The argument*
+
+  *Step 1.* $E$ and $u$ are as claimed. The function $v(x)=\frac{\sin\omega x}\omega$ satisfies $v''+\omega^2v=0$, $v(0)=0$, $v'(0)=1$. So (b) of [[ana.distributions.fundamental]] gives $E$, and (a) gives $u(x)=\int_0^\infty\frac{\sin\omega y}\omega f(x-y)\,dy$. Substitute $t=x-y$. If $f(t)=0$ for $t\le a$, then $u(x)=0$ for $x\le a$.
+
+  *Step 2.* A distribution $S$ with $S''+\omega^2S=0$ is $a\cos\omega x+b\sin\omega x$. Let $R=e^{i\omega x}S$. From $S''+\omega^2S=(\partial-i\omega)(\partial+i\omega)S$ and $e^{i\omega x}(\partial+i\omega)S=R'$ we get, with $Q=(\partial+i\omega)S$, that $(e^{-i\omega x}Q)'=e^{-i\omega x}(\partial-i\omega)Q=0$. So $Q=c\,e^{i\omega x}$ by [[ana.distributions.constant]], and $R'=c\,e^{2i\omega x}$. The function $\frac c{2i\omega}e^{2i\omega x}$ has the same derivative, so $R$ differs from it by a constant $c'$. So $S=\frac c{2i\omega}e^{i\omega x}+c'e^{-i\omega x}$. The difference of two fundamental solutions is such an $S$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ana.distributions.spring
+requires:
+- atom: ana.distributions.fundamental
+  capability: apply
+  reason: Take the solution with the initial speed one.
+- atom: ana.distributions.constant
+  capability: apply
+  reason: Show that distributions without a force are ordinary solutions.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $E$ and $u$ are as claimed.
+  title: The impulse
+- id: s2
+  output: A distribution $S$ with $S''+\omega^2S=0$ is $a\cos\omega x+b\sin\omega x$.
+  title: Other fundamental solutions

@@ -1,0 +1,46 @@
+id: ana.distributions.fundamental.proof
+kind: proof
+cluster: ana-distributions
+status: draft
+title: Integrate by parts and collect the value at zero
+gist: Away from the origin the function solves the equation, and the impulse comes from the border at the origin.
+body: |-
+  *The idea*
+
+  $P(\partial)E=\delta$ means $\int E\cdot P(-\partial)\varphi=\varphi(0)$ for all test functions.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The function $u$ can be differentiated under the integral, since $f$ is a test function. So $(P(\partial)u)(x)=\int E(y)\,(P(\partial)f)(x-y)\,dy$. With $\varphi(y)=f(x-y)$ we have $(P(-\partial)\varphi)(y)=(P(\partial)f)(x-y)$. So the integral is $\varphi(0)=f(x)$.
+
+  *Step 2.* Part (b) holds. For $k\ge1$ repeated partial integration gives
+  $$(-1)^k\int_0^\infty v\varphi^{(k)}dx=\int_0^\infty v^{(k)}\varphi\,dx+\sum_{j=0}^{k-1}(-1)^{k-1-j}\,v^{(j)}(0)\,\varphi^{(k-1-j)}(0).$$
+  Here the sum is $0$ for $k<m$, and for $k=m$ it is $v^{(m-1)}(0)\varphi(0)$. Multiply by $a_k$ and add. The integrals on the right add up to $0$, and there remains $a_m\frac1{a_m}\varphi(0)$.
+
+  *Step 3.* Part (c) holds. Let $\omega_n$ be the area of the unit sphere, so $\omega_2=2\pi$ and $\omega_3=4\pi$. Let $M(r)$ be the mean of $\varphi$ on the sphere with the radius $r$ around $0$, and $A(r)=\int_{|x|<r}\Delta\varphi$. By the divergence theorem $A(r)=\omega_nr^{n-1}M'(r)$. The function $E(r)$ satisfies $E'(r)=\frac1{\omega_nr^{n-1}}$ in both cases. So
+  $$\int E\,\Delta\varphi=\int_0^\infty E(r)A'(r)\,dr=-\int_0^\infty E'(r)A(r)\,dr=-\int_0^\infty M'(r)\,dr=M(0)=\varphi(0).$$
+  There are no contributions from the ends: $|A(r)|\le Cr^n$ near $0$, so $E(r)A(r)\to0$, and for large $r$ we have $A(r)=0$, since $M'(r)=0$ there. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.distributions.fundamental
+requires:
+- atom: ana.forms.divergence
+  capability: apply
+  reason: Turn an integral of the Laplacian over a ball into one over the sphere.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Averages of the fundamental solution
+- id: s2
+  output: Part (b) holds.
+  title: Ordinary operators
+- id: s3
+  output: Part (c) holds.
+  title: The Laplacian

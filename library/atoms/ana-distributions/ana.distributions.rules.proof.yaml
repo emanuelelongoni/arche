@@ -1,0 +1,47 @@
+id: ana.distributions.rules.proof
+kind: proof
+cluster: ana-distributions
+status: draft
+title: Move everything to the test function
+gist: Each rule for distributions is a rule for smooth functions read under the integral sign.
+body: |-
+  *The idea*
+
+  The definitions are made such that partial integration is true without exception.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The estimate implies the convergence. If there is no estimate on $\mathcal D_K$, there are $\varphi_j\in\mathcal D_K$ with $|T(\varphi_j)|>j\|\varphi_j\|_j$. Divide $\varphi_j$ by $T(\varphi_j)$. Then $T(\varphi_j)=1$ and $\|\varphi_j\|_N\le\|\varphi_j\|_j<\frac1j$ for $j\ge N$. So $T(\varphi_j)$ does not converge to $0$.
+
+  *Step 2.* Part (b) holds. The estimates follow from $\|\partial_i\varphi\|_N\le\|\varphi\|_{N+1}$ and $\|a\varphi\|_N\le C'\|\varphi\|_N$ on $\mathcal D_K$, where $C'$ depends on $a$, $K$ and $N$. Partial integration in the variable $x_i$ gives $-\int f\partial_i\varphi=\int(\partial_if)\varphi$, as $\varphi$ is $0$ outside of a compact set. The order of derivatives can be exchanged for $\varphi$. Finally $-T(a\,\partial_i\varphi)=-T(\partial_i(a\varphi))+T((\partial_ia)\varphi)$.
+
+  *Step 3.* Part (c) holds, because $\partial_i\varphi$ and $a\varphi$ are test functions.
+
+  *Step 4.* Part (d) holds. Let $h=f-g$, so $\int h\varphi=0$ for all test functions. Let $\rho\ge0$ be a test function on $\mathbb R^n$ with the integral $1$ that is $0$ for $|x|\ge1$, and $\rho_\varepsilon(x)=\varepsilon^{-n}\rho(x/\varepsilon)$. For $x$ in a compact set and small $\varepsilon$ we get $\int h(y)\rho_\varepsilon(x-y)\,dy=0$. These averages converge to $h$ in the mean on each compact set: this is clear for continuous functions, and these are dense for the integral of the absolute value. So $h=0$ almost everywhere. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.distributions.rules
+requires:
+- atom: ana.variations.lemma
+  capability: apply
+  reason: Treat continuous functions first.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Continuity
+- id: s2
+  output: Part (b) holds.
+  title: Derivatives and products
+- id: s3
+  output: Part (c) holds, because $\partial_i\varphi$ and $a\varphi$ are test functions.
+  title: Limits
+- id: s4
+  output: Part (d) holds.
+  title: Uniqueness

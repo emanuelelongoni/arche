@@ -1,0 +1,27 @@
+id: ana.distributions.false-pointwise.witness
+kind: witness
+cluster: ana-distributions
+status: draft
+title: A wandering peak and fast waves
+gist: A narrow peak converges to a delta distribution, and fast oscillations converge to zero without converging
+  at any point.
+body: |-
+  Let $f_j$ be $0$ outside of $(0,\frac2j)$ and $f_j(x)=j-j^2\,|x-\frac1j|$ inside. This is a peak of the height $j$ over an interval of the length $\frac2j$, so its integral is $1$. At each point $f_j(x)\to0$, since $f_j(x)=0$ for $x\le0$ and for $\frac2j\le x$. But $\int f_j\varphi$ lies between the smallest and the largest value of a real $\varphi$ on $[0,\frac2j]$. So $f_j\to\delta$, which is not $0$.
+
+  Let $g_j(x)=\cos(jx)$. By partial integration $\bigl|\int g_j\varphi\bigr|=\frac1j\bigl|\int\sin(jx)\varphi'(x)\,dx\bigr|\le\frac1j\int|\varphi'|\to0$. So $g_j\to0$ as distributions. But at no point $g_j(x)\to0$: this would imply $\cos(2jx)=2\cos^2(jx)-1\to-1$.
+
+  *What is true*
+
+  If $f_j\to f$ at each point and all $|f_j|$ are bounded by one function that is integrable over compact sets, then $f_j\to f$ as distributions, by the theorem on dominated convergence.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: ana.distributions.false-pointwise
+requires:
+- atom: ana.distributions.false-pointwise
+  capability: read
+  reason: Test both directions of the claim.
+parts:
+- id: what-is-true
+  title: What is true

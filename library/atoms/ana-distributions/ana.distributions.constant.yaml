@@ -1,0 +1,20 @@
+id: ana.distributions.constant
+kind: statement
+cluster: ana-distributions
+status: draft
+title: Derivative zero means constant
+gist: On an interval every distribution has a primitive, and two primitives differ by a constant.
+body: |-
+  Let $J\subseteq\mathbb R$ be an open interval.
+
+  (a) If $T$ is a distribution on $J$ with $T'=0$, there is a constant $c$ with $T(\varphi)=c\int_J\varphi$.
+
+  (b) For each distribution $S$ on $J$ there is a distribution $T$ with $T'=S$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.distributions.distribution
+  capability: read
+  reason: Know the derivative of a distribution.

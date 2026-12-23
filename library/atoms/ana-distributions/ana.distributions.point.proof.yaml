@@ -1,0 +1,38 @@
+id: ana.distributions.point.proof
+kind: proof
+cluster: ana-distributions
+status: draft
+title: Cut off near the point
+gist: A test function with many vanishing derivatives at the origin can be changed near the origin at almost no
+  cost.
+body: |-
+  *The idea*
+
+  If $T$ has the order $N$ near $0$, it can only see the derivatives of a test function at $0$ up to the order $N$.
+
+  *The argument*
+
+  Let $K$ be the ball with the radius $2$, and $|T(\varphi)|\le C\|\varphi\|_N$ for $\varphi\in\mathcal D_K$. Let $\chi$ be a test function with $\chi=1$ for $|x|\le1$ and $\chi=0$ for $|x|\ge2$.
+
+  *Step 1.* If $\partial^\alpha\varphi(0)=0$ for all $|\alpha|\le N$, then $T(\varphi)=0$. For $0<\varepsilon\le1$ let $\varphi_\varepsilon(x)=\varphi(x)\chi(x/\varepsilon)$. The function $\varphi-\varphi_\varepsilon$ is $0$ near $0$. So $T(\varphi)=T(\varphi_\varepsilon)$. By Taylor's formula $|\partial^\beta\varphi(x)|\le C_1|x|^{N+1-|\beta|}$ for $|\beta|\le N$ and $|x|\le2$. The derivatives of $\chi(x/\varepsilon)$ of order $k$ are at most $C_2\varepsilon^{-k}$. By the product rule $|\partial^\alpha\varphi_\varepsilon|\le C_3\sum_{\beta\le\alpha}\varepsilon^{N+1-|\beta|}\varepsilon^{-|\alpha-\beta|}\le C_4\,\varepsilon^{N+1-|\alpha|}\le C_4\,\varepsilon$ for $|\alpha|\le N$. So $|T(\varphi)|\le CC_4\,\varepsilon$ for all $\varepsilon$.
+
+  *Step 2.* The representation holds with $c_\alpha=(-1)^{|\alpha|}\,T\bigl(\frac{x^\alpha}{\alpha!}\chi\bigr)$. For a test function $\varphi$ let $\psi=\varphi-\sum_{|\alpha|\le N}\partial^\alpha\varphi(0)\frac{x^\alpha}{\alpha!}\chi$. Its derivatives at $0$ up to the order $N$ are $0$. So $T(\varphi)=\sum\partial^\alpha\varphi(0)\,T\bigl(\frac{x^\alpha}{\alpha!}\chi\bigr)$, and $\partial^\alpha\varphi(0)=(-1)^{|\alpha|}(\partial^\alpha\delta)(\varphi)$. The numbers are unique, as inserting $\frac{x^\alpha}{\alpha!}\chi$ shows. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.distributions.point
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\partial^\alpha\varphi(0)=0$ for all $|\alpha|\le N$, then $T(\varphi)=0$.
+  title: Vanishing derivatives
+- id: s2
+  output: The representation holds with $c_\alpha=(-1)^{|\alpha|}\,T\bigl(\frac{x^\alpha}{\alpha!}\chi\bigr)$.
+  title: Taylor's formula
+  after:
+  - s1

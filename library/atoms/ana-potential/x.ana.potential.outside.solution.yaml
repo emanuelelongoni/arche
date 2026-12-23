@@ -1,0 +1,43 @@
+id: x.ana.potential.outside.solution
+kind: solution
+cluster: ana-potential
+status: draft
+title: Bring infinity to the origin
+gist: After the inversion the question is whether a harmonic function has a removable singularity at the origin.
+body: |-
+  *The answer*
+
+  The limit is the value at $0$ of the harmonic extension of Kelvin's transform of $u$.
+
+  *The argument*
+
+  *Step 1.* The function $w(x)=|x|^{2-n}u(x^*)$ with $x^*=\frac x{|x|^2}$ is harmonic for $0<|x|<1$ and can be extended to a harmonic function in $B(0,1)$. It is harmonic by [[ana.potential.kelvin]]. For $x\to0$ we have $|x^*|\to\infty$, and so $w(x)/|x|^{2-n}=u(x^*)\to0$. Use [[ana.potential.removable]].
+
+  *Step 2.* We have $\lim_{|x|\to\infty}|x|^{n-2}u(x)=w(0)$. For $|x|>1$ part (a) of [[ana.potential.kelvin]] gives $u(x)=|x|^{2-n}w(x^*)$. So $|x|^{n-2}u(x)=w(x^*)$, and $x^*\to0$ for $|x|\to\infty$. The extended $w$ is continuous at $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.potential.outside
+requires:
+- atom: ana.potential.kelvin
+  capability: apply
+  reason: Transform the function by the inversion.
+- atom: ana.potential.removable
+  capability: apply
+  reason: Remove the singularity at the origin.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $w(x)=|x|^{2-n}u(x^*)$ with $x^*=\frac x{|x|^2}$ is harmonic for $0<|x|<1$ and can be extended
+    to a harmonic function in $B(0,1)$.
+  title: The transform
+- id: s2
+  output: We have $\lim_{|x|\to\infty}|x|^{n-2}u(x)=w(0)$.
+  title: The limit
+  after:
+  - s1

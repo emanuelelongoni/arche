@@ -1,0 +1,64 @@
+id: ana.potential.conjugate.proof
+kind: proof
+cluster: ana-potential
+status: draft
+title: The derivative is known first
+gist: The partial derivatives of the harmonic function already form a holomorphic function, and it remains to find
+  a primitive.
+body: |-
+  *The idea*
+
+  If $f$ exists, then $f'=\frac{\partial u}{\partial x}-i\frac{\partial u}{\partial y}$ by the equations of Cauchy and Riemann. The right side makes sense without $f$.
+
+  *The argument*
+
+  Let $g=\frac{\partial u}{\partial x}-i\frac{\partial u}{\partial y}$.
+
+  *Step 1.* The function $g$ is holomorphic in $U$, and a holomorphic function $f$ in $U$ satisfies $f'=g$ if and only if $\operatorname{Re}f-u$ is constant. The real and the imaginary part of $g$ have continuous partial derivatives. The equations of Cauchy and Riemann for $g$ are $\frac{\partial^2u}{\partial x^2}=-\frac{\partial^2u}{\partial y^2}$ and $\frac{\partial^2u}{\partial y\,\partial x}=\frac{\partial^2u}{\partial x\,\partial y}$. The first one holds because $u$ is harmonic, and the second one because the second derivatives are continuous. For a holomorphic $f$ we have $f'=\frac{\partial\operatorname{Re}f}{\partial x}-i\frac{\partial\operatorname{Re}f}{\partial y}$ by [[ana.complex.cauchy-riemann]]. So $f'=g$ says that all partial derivatives of $\operatorname{Re}f-u$ are $0$, and $U$ is connected.
+
+  *Step 2.* Conditions (a) and (b) are equivalent. For a closed path $\gamma$
+  $$\int_\gamma g\,dz=\int_\gamma\left(\frac{\partial u}{\partial x}\,dx+\frac{\partial u}{\partial y}\,dy\right)+i\int_\gamma\left(-\frac{\partial u}{\partial y}\,dx+\frac{\partial u}{\partial x}\,dy\right).$$
+  The first integral is the difference of the values of $u$ at the end and at the beginning, so it is $0$. If (a) holds, then $g=f'$ by Step 1, and $\int_\gamma g\,dz=0$. This is (b). If (b) holds, then all integrals of $g$ over closed paths are $0$. So $f(z)=u(z_0)+\int_{z_0}^zg\,d\zeta$, over any path in $U$ from a fixed $z_0$ to $z$, is well defined, and $f'=g$. By Step 1 $\operatorname{Re}f-u$ is constant, and it is $0$ at $z_0$.
+
+  *Step 3.* If $f_1$ and $f_2$ both have the real part $u$, then $f_1-f_2=ic$ with a real constant $c$. By Step 1 $f_1'=f_2'$. So $f_1-f_2$ is constant, with the real part $0$.
+
+  *Step 4.* If $U$ is simply connected, then (b) holds. By Cauchy's theorem the integral of the holomorphic function $g$ over every closed path in $U$ is $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.potential.conjugate
+requires:
+- atom: ana.complex.cauchy-riemann
+  capability: apply
+  reason: Pass between holomorphic functions and partial derivatives.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $g$ is holomorphic in $U$, and a holomorphic function $f$ in $U$ satisfies $f'=g$ if and
+    only if $\operatorname{Re}f-u$ is constant.
+  title: A holomorphic function
+- id: s2
+  output: Conditions (a) and (b) are equivalent.
+  title: The integrals
+  after:
+  - s1
+- id: s3
+  output: If $f_1$ and $f_2$ both have the real part $u$, then $f_1-f_2=ic$ with a real constant $c$.
+  title: Uniqueness
+  after:
+  - s1
+- id: s4
+  output: If $U$ is simply connected, then (b) holds.
+  title: Simply connected sets
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $u$ is harmonic.
+  used_in:
+  - s1

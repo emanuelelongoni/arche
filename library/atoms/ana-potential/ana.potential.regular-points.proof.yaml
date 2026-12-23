@@ -1,0 +1,78 @@
+id: ana.potential.regular-points.proof
+kind: proof
+cluster: ana-potential
+status: draft
+title: The solution for the distance
+gist: The generalised solution for the distance from the point is itself a barrier if the point is regular.
+body: |-
+  *The idea*
+
+  Perron's method works for every bounded open set. Only the behaviour at the border needs a barrier. For the converse, take the border values $|c-b|$. Their solution is positive in $U$ and tends to $0$ at $b$ if $b$ is regular.
+
+  *The argument*
+
+  *Step 1.* Every $v\in\mathcal S_g$ satisfies $v\le\max g$; the maximum of two functions in $\mathcal S_g$ is in $\mathcal S_g$; and if $B$ is an open ball with $\overline B\subset U$ and $v_B$ is equal to $v$ in $U\setminus B$ and in $B$ to the harmonic function with the values of $v$ on $\partial B$, then $v\le v_B$ and $v_B\in\mathcal S_g$. The first assertion is part (b) of [[ana.potential.maximum]], and the second one is clear. The function $v_B$ exists by [[ana.pde.poisson-ball]] and is continuous. By part (c) of [[ana.potential.maximum]] $v\le v_B$. For $x\in\partial B$ and small $r$ the average of $v_B$ over $B(x,r)$ is at least that of $v$, and so at least $v(x)=v_B(x)$. At the other points $v_B$ is harmonic or equal to $v$ nearby. Near $\partial U$ nothing has changed.
+
+  *Step 2.* Part (a) holds. The constant $\min g$ is in $\mathcal S_g$. With Step 1 this gives the two bounds. Let $B$ be an open ball with $\overline B\subset U$ and $x_0\in B$. Choose $v_k\in\mathcal S_g$ with $v_k(x_0)\to H_g(x_0)$. Replace $v_k$ by $\max(v_1,\ldots,v_k)$ and then by $(\cdot)_B$. The new functions are in $\mathcal S_g$, they increase with $k$ and are harmonic in $B$. By [[ana.potential.convergence]] they have a harmonic limit $h$ in $B$, with $h\le H_g$ and $h(x_0)=H_g(x_0)$. Suppose that $h(x_1)<H_g(x_1)$ for some $x_1\in B$. Choose $v_k'\in\mathcal S_g$ with $v_k'(x_1)\to H_g(x_1)$, and do the same with $\max(v_1,v_1',\ldots,v_k,v_k')$. The limit $h'$ is harmonic in $B$ with $h\le h'\le H_g$ and $h'(x_1)=H_g(x_1)$. The harmonic function $h'-h\ge0$ is $0$ at $x_0$. So by [[ana.pde.harnack]] it is $0$ in $B$. This contradicts $h(x_1)<h'(x_1)$. So $H_g=h$ in $B$.
+
+  *Step 3.* If there is a barrier $w$ at $b$, then $b$ is regular. Let $g$ be continuous on $\partial U$ and $\varepsilon>0$. Choose $\delta>0$ with $|g(c)-g(b)|\le\varepsilon$ for all $c\in\partial U$ with $|c-b|\le\delta$. Let $m>0$ be a real number with $w(x)\ge m$ for all $x\in U$ with $|x-b|\ge\frac\delta2$, and let $\kappa\ge0$ be so large that $\kappa m\ge2\max|g|$. The function $v_0=g(b)-\varepsilon-\kappa w$ is in $\mathcal S_g$: it is continuous and subharmonic. For $|c-b|\le\delta$ we have $v_0\le g(b)-\varepsilon\le g(c)$. For $|c-b|>\delta$ we have near $c$ the estimate $v_0\le g(b)-2\max|g|\le g(c)$. So $H_g\ge g(b)-\varepsilon-\kappa w$. Now let $v\in\mathcal S_g$. In the same way $\limsup_{x\to c}(v-\kappa w)(x)\le g(b)+\varepsilon$ for all $c\in\partial U$. By part (b) of [[ana.potential.maximum]] $v\le g(b)+\varepsilon+\kappa w$ in $U$, and so the same holds for $H_g$. Together $|H_g(x)-g(b)|\le\varepsilon+\kappa w(x)$, and $w(x)\to0$ for $x\to b$.
+
+  *Step 4.* If $b$ is regular, then $w=H_g$ with $g(c)=|c-b|$ is a barrier at $b$. The function $|x-b|$ is continuous and subharmonic in $\mathbb R^n$, because by the triangle inequality its average over a ball around $x$ is at least the distance of $b$ from the centre $x$. So its restriction to $U$ is in $\mathcal S_g$, and $w(x)\ge|x-b|>0$ in $U$. This gives the condition on the infima. By Step 2 $w$ is harmonic. As $b$ is regular, $w(x)\to g(b)=0$ for $x\to b$.
+
+  *Step 5.* Parts (b), (c) and (d) hold. Part (b) is Steps 3 and 4. For (c) let $w$ be a barrier for $U$ at $b$. Its restriction to $U'$ is one for $U'$. Conversely, let $w'$ be a barrier for $U'$ at $b$. Let $m>0$ be a real number with $w'(x)\ge m$ for all $x\in U'$ with $|x-b|\ge\frac\varrho2$. Let $w=\min(w',m)$ in $U'$ and $w=m$ in $U\setminus U'$. For $x\in U$ with $|x-b|\ge\frac\varrho2$ we have $w(x)=m$. So $w$ is continuous, and it is superharmonic: near each point it is the minimum of two superharmonic functions, or constant. The other conditions carry over from $w'$. Now use (b) for $U$ and for $U'$. Part (d) follows from (a), because a function that is harmonic in $U$ and tends to $g(b)$ at each border point $b$, for a continuous $g$, is continuous on $\overline U$ with the values $g$ on $\partial U$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.potential.regular-points
+requires:
+- atom: ana.potential.maximum
+  capability: apply
+  reason: Bound subharmonic functions by their behaviour at the border.
+- atom: ana.potential.convergence
+  capability: apply
+  reason: Take limits of increasing sequences of harmonic functions.
+- atom: ana.pde.poisson-ball
+  capability: apply
+  reason: Replace a function in a ball by a harmonic one.
+- atom: ana.pde.harnack
+  capability: apply
+  reason: Conclude that a nonnegative harmonic function with a zero is zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every $v\in\mathcal S_g$ satisfies $v\le\max g$; the maximum of two functions in $\mathcal S_g$ is in
+    $\mathcal S_g$; and if $B$ is an open ball with $\overline B\subset U$ and $v_B$ is equal to $v$ in $U\setminus
+    B$ and in $B$ to the harmonic function with the values of $v$ on $\partial B$, then $v\le v_B$ and $v_B\in\mathcal
+    S_g$.
+  title: Bounds and replacement
+- id: s2
+  output: Part (a) holds.
+  title: The solution is harmonic
+  after:
+  - s1
+- id: s3
+  output: If there is a barrier $w$ at $b$, then $b$ is regular.
+  title: A barrier makes the point regular
+  after:
+  - s1
+- id: s4
+  output: If $b$ is regular, then $w=H_g$ with $g(c)=|c-b|$ is a barrier at $b$.
+  title: A regular point has a barrier
+  after:
+  - s2
+- id: s5
+  output: Parts (b), (c) and (d) hold.
+  title: Only the neighbourhood matters
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $U$ is bounded.
+  used_in:
+  - s1
+  - s3

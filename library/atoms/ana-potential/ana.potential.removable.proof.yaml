@@ -1,0 +1,57 @@
+id: ana.potential.removable.proof
+kind: proof
+cluster: ana-potential
+status: draft
+title: Compare with a function without singularity
+gist: The solution of Dirichlet's problem in a ball agrees with the function, because the difference is smaller
+  than every multiple of the fundamental singularity.
+body: |-
+  *The idea*
+
+  This is the argument that shows that a single point cannot carry a temperature of its own.
+
+  *The argument*
+
+  After a translation let $a=0$. The function $E$ is harmonic for $x\ne0$, and $E(x)\to\infty$ for $x\to0$.
+
+  *Step 1.* Let $0<R<1$ with $\overline{B(0,R)}\subseteq U$; then there is a continuous function $w$ on $\overline{B(0,R)}$ that is harmonic in $B(0,R)$ and equal to $u$ for $|x|=R$. Apply [[ana.pde.poisson-ball]] to $g(\theta)=u(R\theta)$, and take $w(x)=\tilde w(x/R)$ for the solution $\tilde w$ in the unit ball.
+
+  *Step 2.* For $0<|x|\le R$ we have $u(x)=w(x)$. Let $d=u-w$ and $\varepsilon>0$, and let $E_R$ be the value of $E$ for $|x|=R$. The function $w$ is bounded, so $d(x)/E(x)\to0$ for $x\to0$. The function $f=d-\varepsilon(E-E_R)$ is harmonic for $0<|x|<R$ and equal to $0$ for $|x|=R$. As $f(x)/E(x)\to-\varepsilon$ for $x\to0$, there is $\delta_0>0$ with $f(x)\le0$ for $0<|x|\le\delta_0$. By [[ana.pde.maximum]] on the shell $\delta_0<|x|<R$ we have $f\le0$ there too. So $d(x)\le\varepsilon(E(x)-E_R)$ for $0<|x|\le R$ and all $\varepsilon>0$. Hence $d\le0$. The same argument for $-u$ and $-w$ gives $d\ge0$. So $w$ extends $u$ to the point $0$, and the extension is harmonic in $U$.
+
+  *Step 3.* If $u$ is bounded near $a$, the condition holds, and $E(x-a)$ has no harmonic extension. The first assertion follows from $E(x)\to\infty$, and so does the second one, since a harmonic function is bounded near each point. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.potential.removable
+requires:
+- atom: ana.pde.poisson-ball
+  capability: apply
+  reason: Find a harmonic function in the ball with given values on the sphere.
+- atom: ana.pde.maximum
+  capability: apply
+  reason: Compare two harmonic functions on a shell.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $0<R<1$ with $\overline{B(0,R)}\subseteq U$; then there is a continuous function $w$ on $\overline{B(0,R)}$
+    that is harmonic in $B(0,R)$ and equal to $u$ for $|x|=R$.
+  title: The harmonic function in the ball
+- id: s2
+  output: For $0<|x|\le R$ we have $u(x)=w(x)$.
+  title: The difference is zero
+  after:
+  - s1
+- id: s3
+  output: If $u$ is bounded near $a$, the condition holds, and $E(x-a)$ has no harmonic extension.
+  title: The special cases
+  after:
+  - s2
+hypotheses:
+- hypothesis: $u(x)/E(x-a)\to0$ for $x\to a$.
+  used_in:
+  - s2

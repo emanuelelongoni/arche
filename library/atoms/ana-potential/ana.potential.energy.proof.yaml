@@ -1,0 +1,64 @@
+id: ana.potential.energy.proof
+kind: proof
+cluster: ana-potential
+status: draft
+title: The logarithm as a mixture of Gaussian functions
+gist: Gaussian kernels are positive definite, because they are convolutions of Gaussian functions with themselves,
+  and the logarithm is an integral of such kernels.
+body: |-
+  *The idea*
+
+  For a kernel of the form $\int g(x-z)g(y-z)\,dz$ the energy of $\mu-\nu$ is an integral of a square.
+
+  *The argument*
+
+  Let $R>0$ be at least the largest distance of two points of $K$.
+
+  *Step 1.* For $0\le r\le R$ we have $\ln\frac Rr=\int_0^\infty\frac{e^{-tr^2}-e^{-tR^2}}{2t}\,dt$, where both sides are $\infty$ for $r=0$. The integrand is $\frac12\int_{r^2}^{R^2}e^{-ts}\,ds\ge0$. Exchange the two integrals and use $\int_0^\infty e^{-ts}\,dt=\frac1s$. The result is $\frac12\int_{r^2}^{R^2}\frac{ds}s$.
+
+  *Step 2.* For $t>0$ let $G_t(\mu,\nu)=\iint e^{-t|x-y|^2}\,d\mu(x)\,d\nu(y)$ and $g_\mu(z)=\int e^{-2t|x-z|^2}\,d\mu(x)$ for $z\in\mathbb R^2$; then $G_t(\mu,\mu)+G_t(\nu,\nu)-2G_t(\mu,\nu)=\frac{4t}\pi\int_{\mathbb R^2}\bigl(g_\mu-g_\nu\bigr)^2\,d\lambda$. With the midpoint $m$ of $x$ and $y$ we have $2|x-z|^2+2|y-z|^2=4|z-m|^2+|x-y|^2$. So
+  $$\int_{\mathbb R^2}e^{-2t|x-z|^2}e^{-2t|y-z|^2}\,d\lambda(z)=e^{-t|x-y|^2}\int_{\mathbb R^2}e^{-4t|z|^2}\,d\lambda(z)=\frac\pi{4t}\,e^{-t|x-y|^2}.$$
+  Integrate over $x$ and $y$ to get $G_t(\mu,\nu)=\frac{4t}\pi\int g_\mu g_\nu\,d\lambda$, and the same for the other pairs.
+
+  *Step 3.* The number $I(\mu,\nu)$ is finite, and $2I(\mu,\nu)\le I(\mu)+I(\nu)$. Let $J(\mu,\nu)=\iint\ln\frac R{|x-y|}\,d\mu\,d\nu=\ln R+I(\mu,\nu)$. The integrand is not negative. By Step 1 and the exchange of the integrals
+  $$J(\mu,\nu)=\int_0^\infty\frac{G_t(\mu,\nu)-e^{-tR^2}}{2t}\,dt,$$
+  with an integrand that is at least $0$. By Step 2 twice this integrand is at most the sum of the integrands for $(\mu,\mu)$ and $(\nu,\nu)$. So $2J(\mu,\nu)\le J(\mu,\mu)+J(\nu,\nu)<\infty$. Subtract $2\ln R$.
+
+  *Step 4.* Equality holds only for $\mu=\nu$. By Steps 2 and 3
+  $$I(\mu)+I(\nu)-2I(\mu,\nu)=\int_0^\infty\frac2\pi\int_{\mathbb R^2}\bigl(g_\mu-g_\nu\bigr)^2\,d\lambda\,dt,$$
+  where $g_\mu$ and $g_\nu$ depend on $t$. If this is $0$, then for almost all $t$ the continuous functions $g_\mu$ and $g_\nu$ are equal. So this holds for a sequence $t_k\to\infty$. For a continuous function $f$ on $\mathbb R^2$ that is $0$ outside a bounded set, the functions $x\mapsto\frac{2t}\pi\int f(z)e^{-2t|x-z|^2}\,d\lambda(z)$ converge uniformly to $f$ for $t\to\infty$. Integrate over $\mu$ and over $\nu$, exchange the integrals, and use $g_\mu=g_\nu$ for $t=t_k$. This gives $\int f\,d\mu=\int f\,d\nu$ for all such $f$. So $\mu=\nu$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.potential.energy
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $0\le r\le R$ we have $\ln\frac Rr=\int_0^\infty\frac{e^{-tr^2}-e^{-tR^2}}{2t}\,dt$, where both sides
+    are $\infty$ for $r=0$.
+  title: The logarithm as an integral
+- id: s2
+  output: For $t>0$ let $G_t(\mu,\nu)=\iint e^{-t|x-y|^2}\,d\mu(x)\,d\nu(y)$ and $g_\mu(z)=\int e^{-2t|x-z|^2}\,d\mu(x)$
+    for $z\in\mathbb R^2$; then $G_t(\mu,\mu)+G_t(\nu,\nu)-2G_t(\mu,\nu)=\frac{4t}\pi\int_{\mathbb R^2}\bigl(g_\mu-g_\nu\bigr)^2\,d\lambda$.
+  title: Gaussian kernels
+- id: s3
+  output: The number $I(\mu,\nu)$ is finite, and $2I(\mu,\nu)\le I(\mu)+I(\nu)$.
+  title: The inequality
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Equality holds only for $\mu=\nu$.
+  title: Equality
+  after:
+  - s3
+hypotheses:
+- hypothesis: $I(\mu)$ and $I(\nu)$ are finite.
+  used_in:
+  - s3
+  - s4

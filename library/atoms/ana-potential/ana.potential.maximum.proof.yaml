@@ -1,0 +1,71 @@
+id: ana.potential.maximum.proof
+kind: proof
+cluster: ana-potential
+status: draft
+title: The set where the largest value is taken
+gist: Semicontinuity makes the set of the maximum points closed, and the averages make it open.
+body: |-
+  *The idea*
+
+  If the average of a function over a ball is at least its largest value, the function is equal to this value almost everywhere in the ball. Upper semicontinuity removes the word "almost".
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $m$ be the largest value. If $m=-\infty$, there is nothing to prove. The set $A=\{x\in U:v(x)\ge m\}$ is closed in $U$, because $v$ is upper semicontinuous, and it is not empty. It is open: let $x\in A$ and $0<r<r_x$. Then $m-v\ge0$ has an integral over $B(x,r)$ that is at most $0$. So $v=m$ almost everywhere in $B(x,r)$. If $v(y)<m$ for some $y$ in this ball, then $v<c$ near $y$ for some $c<m$, which is impossible. So $B(x,r)\subseteq A$. As $U$ is connected, $A=U$.
+
+  *Step 2.* Part (b) holds. Suppose that $s=\sup_Uv>M$. Choose $x_k\in U$ with $v(x_k)\to s$. A subsequence converges to a point $c\in\overline U$. By the hypothesis $c\notin\partial U$. So $c\in U$. By upper semicontinuity $s$ is finite and $v(c)\ge s$. So $v$ has its largest value at $c$, and by Step 1 $v=s$ in the connected component $W$ of $U$ that contains $c$. As $W$ is bounded and not empty, it has a border point, and this point lies in $\partial U$. This contradicts the hypothesis there.
+
+  *Step 3.* Part (c) holds. In $B$ the function $v-h$ is subharmonic, because $h$ is equal to its averages. For $c\in\partial B$ we have $v(c)-h(c)\le0$, and $v-h$ is upper semicontinuous on $\overline B$. So $v-h\le\varepsilon$ near $c$ for each $\varepsilon>0$. Apply Step 2 with $M=0$.
+
+  *Step 4.* Part (d) holds. On the compact sphere $\partial B(x,r)$ there are continuous real functions $g_1\ge g_2\ge\cdots$ with the limit $v$. If $v$ is not $-\infty$ everywhere on the sphere, take $g_k(y)=\sup_z\bigl(v(z)-k|y-z|\bigr)$ over all $z$ in the sphere, and otherwise $g_k=-k$. Let $h_k$ be the continuous function on the closed ball that is harmonic inside and equal to $g_k$ on the sphere, by [[ana.pde.poisson-ball]]. By Step 3 and [[ana.pde.mean-value]] $v(x)\le h_k(x)=m_{g_k}(x,r)$. For $k\to\infty$ the right side tends to $m_v(x,r)$ by monotone convergence. This holds for all smaller radii too. So
+  $$M_v(x,r)=\frac n{r^n}\int_0^rt^{n-1}m_v(x,t)\,dt\ge v(x).$$
+
+  *Step 5.* Part (e) holds. For a closed ball $\overline{B(x,r)}\subseteq U$ we have
+  $$\frac{d}{dr}m_f(x,r)=\frac1{nv_nr^{n-1}}\int_{B(x,r)}\Delta f\,d\lambda.$$
+  To see this, differentiate under the integral and use the divergence theorem, as in the proof of [[ana.pde.mean-value]]. If $\Delta f\ge0$, then $m_f(x,r)$ increases with $r$. Its limit for $r\to0$ is $f(x)$. So $f(x)\le m_f(x,r)$, and the formula at the end of Step 4 gives $f(x)\le M_f(x,r)$. If $\Delta f(x)<0$ for some $x$, then $\Delta f<0$ in a ball around $x$. For all small $r$ then $m_f(x,r)<f(x)$ and so $M_f(x,r)<f(x)$, and $f$ is not subharmonic. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.potential.maximum
+requires:
+- atom: ana.pde.poisson-ball
+  capability: apply
+  reason: Find harmonic functions with given continuous values on a sphere.
+- atom: ana.pde.mean-value
+  capability: apply
+  reason: Use the averages of harmonic functions and the change of averages with the radius.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The largest value
+- id: s2
+  output: Part (b) holds.
+  title: Bounds at the border
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Comparison in a ball
+  after:
+  - s2
+- id: s4
+  output: Part (d) holds.
+  title: All balls
+  after:
+  - s3
+- id: s5
+  output: Part (e) holds.
+  title: Functions with second derivatives
+hypotheses:
+- hypothesis: $v$ is upper semicontinuous.
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4

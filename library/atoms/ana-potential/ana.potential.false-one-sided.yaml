@@ -1,0 +1,21 @@
+id: ana.potential.false-one-sided
+kind: refuted-claim
+cluster: ana-potential
+status: draft
+title: Bounded on one side
+gist: For harmonic functions on the whole space a bound on one side is as good as two, so perhaps this is true near
+  a single point as well.
+body: Let $U\subseteq\mathbb R^2$ be open, $a\in U$, and let $u$ be harmonic and bounded from below in $U\setminus\{a\}$.
+  Then $u$ can be extended to a harmonic function in $U$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.potential.removable
+  capability: read
+  reason: Know the condition for a removable singularity.
+relations:
+- relation: contrasts-with
+  target: ana.pde.liouville
+  reason: There a bound from below on the whole space is enough.

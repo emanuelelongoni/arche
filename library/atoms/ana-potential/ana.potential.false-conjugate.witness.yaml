@@ -1,0 +1,24 @@
+id: ana.potential.false-conjugate.witness
+kind: witness
+cluster: ana-potential
+status: draft
+title: The logarithm of the absolute value
+gist: The imaginary part would have to be the angle, and the angle grows by a full turn around the origin.
+body: |-
+  Let $U=\mathbb C\setminus\{0\}$ and $u(z)=\ln|z|$. This function is harmonic. Suppose that $f$ is holomorphic in $U$ with $\operatorname{Re}f=u$. Then $f'=\frac{\partial u}{\partial x}-i\frac{\partial u}{\partial y}=\frac{x-iy}{x^2+y^2}=\frac1z$. So the integral of $\frac1z$ over the unit circle is the difference of two equal values of $f$, which is $0$. But it is $2\pi i$.
+
+  *What is true*
+
+  By [[ana.potential.conjugate]] only the periods matter. The period of $u$ on the unit circle is $2\pi$. In the set of all $z$ that are not real numbers $\le0$, which is simply connected, $u$ is the real part of the principal value of the logarithm.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ana.potential.false-conjugate
+requires:
+- atom: ana.potential.conjugate
+  capability: explain
+  reason: Compute the period of the function around the origin.
+parts:
+- id: what-is-true
+  title: What is true

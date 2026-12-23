@@ -1,0 +1,27 @@
+id: ana.potential.capacity
+kind: statement
+cluster: ana-potential
+status: draft
+title: Capacity and equilibrium measure
+gist: A charge on a compact set that moves freely has exactly one state of least energy, if any state has finite
+  energy.
+body: |-
+  Let $K\subset\mathbb R^2$ be compact and not empty. Let $V(K)$ be the infimum of the energies $I(\mu)$ of all Borel probability measures $\mu$ on $K$. The number
+  $$\operatorname{cap}K=e^{-V(K)}$$
+  is called the *logarithmic capacity* of $K$, with $e^{-\infty}=0$.
+
+  (a) If $\operatorname{cap}K>0$, there is exactly one probability measure $\mu$ on $K$ with $I(\mu)=V(K)$. It is called the *equilibrium measure* of $K$.
+
+  (b) If $K\subseteq L$ with $L$ compact, then $\operatorname{cap}K\le\operatorname{cap}L$. For $r>0$ and $a\in\mathbb R^2$ we have $\operatorname{cap}(a+rK)=r\operatorname{cap}K$.
+
+  (c) If $K$ is countable, then $\operatorname{cap}K=0$.
+
+  For $\operatorname{cap}K=0$ all probability measures on $K$ have infinite energy, and there is no equilibrium measure in this sense.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.potential.energy
+  capability: read
+  reason: Know the logarithmic energy.

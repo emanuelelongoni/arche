@@ -1,0 +1,51 @@
+id: ana.potential.convergence.proof
+kind: proof
+cluster: ana-potential
+status: draft
+title: The growth at one point controls all others
+gist: Harnack's inequality for the differences carries boundedness and growth from one point to a compact set.
+body: |-
+  *The idea*
+
+  The differences $h_l-h_k$ with $l\ge k$ are harmonic and not negative. So their values at two points of a compact set differ at most by a constant factor.
+
+  *The argument*
+
+  Fix $x_0\in U$. Let $K\subseteq U$ be compact and $C>0$ a constant as in part (b) of [[ana.pde.harnack]] for the compact set $K\cup\{x_0\}$.
+
+  *Step 1.* If the sequence $(h_k(x_0))$ is bounded, then (b) holds. For $l\ge k$ and $x\in K$ we have $0\le h_l(x)-h_k(x)\le C\,(h_l(x_0)-h_k(x_0))$. The right side is as small as one likes for large $k$, because an increasing bounded sequence converges. So $(h_k)$ converges uniformly on $K$. The limit $h$ is continuous. For a closed ball $\overline{B(x,r)}\subseteq U$ the averages of the $h_k$ converge to the average of $h$, by the uniform convergence on this ball. So $h(x)$ is the average of $h$. By [[ana.pde.mean-value]] $h$ is harmonic.
+
+  *Step 2.* If the sequence $(h_k(x_0))$ is not bounded, then (a) holds. For $x\in K$ we have $h_k(x)-h_1(x)\ge\frac1C\,(h_k(x_0)-h_1(x_0))$, and the right side tends to $\infty$. The continuous function $h_1$ is bounded on $K$. So $h_k\to\infty$ uniformly on $K$. Every point $x\in U$ lies in a compact set, $\{x\}$. The cases (a) and (b) exclude each other. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.potential.convergence
+requires:
+- atom: ana.pde.harnack
+  capability: apply
+  reason: Compare the values of a nonnegative harmonic function on a compact set.
+- atom: ana.pde.mean-value
+  capability: apply
+  reason: Recognise a harmonic function by its averages.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the sequence $(h_k(x_0))$ is bounded, then (b) holds.
+  title: Bounded at one point
+- id: s2
+  output: If the sequence $(h_k(x_0))$ is not bounded, then (a) holds.
+  title: Not bounded at one point
+hypotheses:
+- hypothesis: The sequence is increasing.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $U$ is connected.
+  used_in:
+  - s1
+  - s2

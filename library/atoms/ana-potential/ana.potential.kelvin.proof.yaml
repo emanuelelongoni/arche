@@ -1,0 +1,56 @@
+id: ana.potential.kelvin.proof
+kind: proof
+cluster: ana-potential
+status: draft
+title: The inversion preserves angles
+gist: The derivative of the inversion is a reflection with a factor, and the terms of first order cancel because
+  of the power of the distance.
+body: |-
+  *The idea*
+
+  Calculate the Laplace operator of a composition and of a product. The matrix of the first derivatives of $x\mapsto x^*$ is a multiple of an orthogonal matrix. So the second derivatives of $u$ appear only as $\Delta u$. Terms with first derivatives of $u$ remain. The factor $|x|^{2-n}$ is chosen such that they cancel.
+
+  *The argument*
+
+  Let $\varphi(x)=x^*$, with the coordinates $\varphi_j(x)=x_j|x|^{-2}$. We use $\partial_j|x|^s=s\,x_j|x|^{s-2}$ and $\Delta|x|^s=s(s+n-2)|x|^{s-2}$ for real $s$ and $x\ne0$.
+
+  *Step 1.* Part (a) holds. We have $|x^*|=\frac1{|x|}$ and $(x^*)^*=\frac{x^*}{|x^*|^2}=x$. So $\mathcal K(\mathcal Ku)(x)=|x|^{2-n}|x^*|^{2-n}u(x)=u(x)$.
+
+  *Step 2.* We have $\nabla\varphi_j\cdot\nabla\varphi_k=|x|^{-4}$ for $j=k$ and $0$ for $j\ne k$, and $\Delta\varphi_j=-2(n-2)\,x_j|x|^{-4}$. The derivative $\partial_i\varphi_j=|x|^{-2}\left(\delta_{ij}-2\frac{x_ix_j}{|x|^2}\right)$ is $|x|^{-2}$ times an entry of the matrix $S$ of the reflection in the plane perpendicular to $x$, which satisfies $S^{\mathsf T}S=1$. Moreover
+  $$\Delta(x_j|x|^{-2})=x_j\Delta|x|^{-2}+2\partial_j|x|^{-2}=-2(n-4)x_j|x|^{-4}-4x_j|x|^{-4}.$$
+
+  *Step 3.* For $v=u\circ\varphi$ we have $\Delta v(x)=|x|^{-4}(\Delta u)(x^*)-2(n-2)|x|^{-4}\,x\cdot(\nabla u)(x^*)$. By the chain rule
+  $$\Delta v=\sum_{j,k}(\partial_j\partial_ku)(x^*)\,\nabla\varphi_j\cdot\nabla\varphi_k+\sum_j(\partial_ju)(x^*)\,\Delta\varphi_j.$$
+  Insert Step 2.
+
+  *Step 4.* Part (b) holds. Let $g(x)=|x|^{2-n}$. Then $\Delta g=0$ and $\nabla g=(2-n)|x|^{-n}x$. So $\Delta(gv)=g\,\Delta v+2\nabla g\cdot\nabla v$. The reflection $S$ carries $x$ to $-x$. So $x\cdot\nabla v=\sum_{i,j}x_i\,\partial_i\varphi_j\,(\partial_ju)(x^*)=-|x|^{-2}\,x\cdot(\nabla u)(x^*)$, and
+  $$2\nabla g\cdot\nabla v=2(n-2)|x|^{-n-2}\,x\cdot(\nabla u)(x^*).$$
+  By Step 3 $g\,\Delta v=|x|^{-2-n}(\Delta u)(x^*)-2(n-2)|x|^{-n-2}\,x\cdot(\nabla u)(x^*)$. The sum is $|x|^{-2-n}(\Delta u)(x^*)$. If $u$ is harmonic, then so is $\mathcal Ku$, and by (a) also the converse holds. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.potential.kelvin
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The square of the transform
+- id: s2
+  output: We have $\nabla\varphi_j\cdot\nabla\varphi_k=|x|^{-4}$ for $j=k$ and $0$ for $j\ne k$, and $\Delta\varphi_j=-2(n-2)\,x_j|x|^{-4}$.
+  title: The derivative of the inversion
+- id: s3
+  output: For $v=u\circ\varphi$ we have $\Delta v(x)=|x|^{-4}(\Delta u)(x^*)-2(n-2)|x|^{-4}\,x\cdot(\nabla u)(x^*)$.
+  title: The function after the inversion
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The factor
+  after:
+  - s2
+  - s3

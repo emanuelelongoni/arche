@@ -1,0 +1,26 @@
+id: ana.potential.conjugate
+kind: statement
+cluster: ana-potential
+status: draft
+title: Harmonic conjugates
+gist: A harmonic function in the plane is the real part of a holomorphic function exactly if certain integrals over
+  closed paths vanish.
+body: |-
+  Let $U\subseteq\mathbb C$ be open and connected and $u:U\to\mathbb R$ harmonic. The following are equivalent.
+
+  (a) There is a holomorphic function $f:U\to\mathbb C$ with $\operatorname{Re}f=u$.
+
+  (b) For every closed, piecewise continuously differentiable path $\gamma$ in $U$ we have
+  $$\int_\gamma\left(-\frac{\partial u}{\partial y}\,dx+\frac{\partial u}{\partial x}\,dy\right)=0.$$
+
+  If (a) holds, $f$ is unique up to the addition of a constant $ic$ with $c\in\mathbb R$. If $U$ is simply connected, (a) and (b) hold for every harmonic function $u$.
+
+  The function $\operatorname{Im}f$ is called a *harmonic conjugate* of $u$. The integrals in (b) are the *periods* of $u$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.harmonic
+  capability: read
+  reason: Know the Laplace operator and harmonic functions.

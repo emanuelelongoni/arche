@@ -1,0 +1,31 @@
+id: ana.potential.maximum
+kind: statement
+cluster: ana-potential
+status: draft
+title: The maximum principle for subharmonic functions
+gist: Subharmonic functions lie below the harmonic functions with the same values on the border, and this is where
+  their name comes from.
+body: |-
+  Let $n\ge2$, let $U\subseteq\mathbb R^n$ be open and $v$ subharmonic in $U$.
+
+  (a) If $U$ is connected and $v$ takes its largest value at a point of $U$, then $v$ is constant.
+
+  (b) Let $U$ be bounded and $M\in\mathbb R$. Suppose that for each $c\in\partial U$ and each $\varepsilon>0$ we have $v\le M+\varepsilon$ in $U\cap W$ for some neighbourhood $W$ of $c$. Then $v\le M$ in $U$.
+
+  (c) Let $B$ be an open ball with $\overline B\subseteq U$, and let $h$ be continuous on $\overline B$ and harmonic in $B$. If $v\le h$ on $\partial B$, then $v\le h$ in $B$.
+
+  (d) For all closed balls $\overline{B(x,r)}\subseteq U$ we have $v(x)\le m_v(x,r)$ and $v(x)\le M_v(x,r)$.
+
+  (e) A function $f:U\to\mathbb R$ with continuous partial derivatives up to the second order is subharmonic if and only if $\Delta f\ge0$ in $U$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.potential.subharmonic
+  capability: read
+  reason: Know the definition with small balls.
+relations:
+- relation: generalises
+  target: ana.pde.maximum
+  reason: There the function is harmonic and continuous up to the border.

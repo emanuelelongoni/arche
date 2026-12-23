@@ -1,0 +1,45 @@
+id: ana.potential.reflection.proof
+kind: proof
+cluster: ana-potential
+status: draft
+title: An odd solution in a ball
+gist: Around a point of the plane solve Dirichlet's problem with the continued values, and see that the solution
+  is odd.
+body: |-
+  *The idea*
+
+  It is not clear that $\tilde u$ has derivatives at the points of $U^0$. So one does not differentiate it there. One compares it with a function that is known to be harmonic.
+
+  *The argument*
+
+  *Step 1.* The function $\tilde u$ is continuous in $U$ and harmonic in $U^+$ and in $U^-$. The two formulas agree on $U^0$, since $u=0$ there, and $U^+\cup U^0$ and $U^-\cup U^0$ are closed in $U$. For $x\in U^-$ the second derivatives of $-u(sx)$ are those of $-u$ at $sx$, because the sign of $x_n$ appears twice.
+
+  *Step 2.* The function $\tilde u$ is harmonic in a neighbourhood of each $b\in U^0$. Let $B$ be an open ball with the centre $b$ and $\overline B\subseteq U$. By [[ana.pde.poisson-ball]], after a translation and a scaling, there is exactly one continuous $w$ on $\overline B$ that is harmonic in $B$ and equal to $\tilde u$ on $\partial B$. As $sB=B$ and $\tilde u(sx)=-\tilde u(x)$, the function $-w(sx)$ has the same properties. So $w(sx)=-w(x)$, and $w(x)=0$ for $x\in\overline B$ with $x_n=0$. Let $B^+$ be the set of the $x\in B$ with $x_n>0$. The function $\tilde u-w$ is continuous on $\overline{B^+}$ and harmonic in $B^+$. On the border of $B^+$ it is $0$: on $\partial B$ by the choice of $w$, and for $x_n=0$ because both functions are $0$. By [[ana.pde.maximum]] for $\tilde u-w$ and $w-\tilde u$ we have $\tilde u=w$ on $B^+$. As both functions are odd under $s$, they agree on $B$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.potential.reflection
+requires:
+- atom: ana.pde.poisson-ball
+  capability: apply
+  reason: Solve Dirichlet's problem in a ball, with uniqueness.
+- atom: ana.pde.maximum
+  capability: apply
+  reason: Compare two functions on a half-ball.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\tilde u$ is continuous in $U$ and harmonic in $U^+$ and in $U^-$.
+  title: Away from the plane
+- id: s2
+  output: The function $\tilde u$ is harmonic in a neighbourhood of each $b\in U^0$.
+  title: Around a point of the plane
+hypotheses:
+- hypothesis: $u=0$ on $U^0$.
+  used_in:
+  - s2

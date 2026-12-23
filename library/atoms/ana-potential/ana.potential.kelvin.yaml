@@ -1,0 +1,24 @@
+id: ana.potential.kelvin
+kind: statement
+cluster: ana-potential
+status: draft
+title: Kelvin's transform
+gist: Inversion in the unit sphere carries harmonic functions to harmonic functions, if one multiplies by a power
+  of the distance.
+body: |-
+  Let $n\ge2$. For $x\in\mathbb R^n$, $x\ne0$, let $x^*=\frac x{|x|^2}$. Then $(x^*)^*=x$. Let $U\subseteq\mathbb R^n\setminus\{0\}$ be open and $U^*=\{x^*:x\in U\}$. For $u:U\to\mathbb R$ let
+  $$(\mathcal Ku)(x)=|x|^{2-n}u(x^*)\qquad(x\in U^*).$$
+
+  (a) $\mathcal K(\mathcal Ku)=u$.
+
+  (b) If $u$ has continuous partial derivatives up to the second order, then so has $\mathcal Ku$, and
+  $$\Delta(\mathcal Ku)(x)=|x|^{-2-n}\,(\Delta u)(x^*)\qquad(x\in U^*).$$
+  So $u$ is harmonic if and only if $\mathcal Ku$ is.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.harmonic
+  capability: read
+  reason: Know harmonic functions.

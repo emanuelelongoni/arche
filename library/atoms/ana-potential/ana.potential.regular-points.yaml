@@ -1,0 +1,32 @@
+id: ana.potential.regular-points
+kind: statement
+cluster: ana-potential
+status: draft
+title: Regular points and barriers
+gist: A border point is regular exactly if there is a barrier, and so regularity depends only on the set near the
+  point.
+body: |-
+  Let $n\ge2$, and let $U\subset\mathbb R^n$ be open, bounded and not empty.
+
+  (a) For every continuous $g:\partial U\to\mathbb R$ the function $H_g$ is harmonic in $U$, and $\min g\le H_g\le\max g$.
+
+  (b) A point $b\in\partial U$ is regular if and only if there is a barrier for $U$ at $b$.
+
+  (c) Let $\varrho>0$ and $U'=U\cap B(b,\varrho)$. Then $b$ is regular for $U$ if and only if it is regular for $U'$.
+
+  (d) If all points of $\partial U$ are regular, then $H_g$ and $g$ together are a continuous function on $\overline U$, and Dirichlet's problem is solvable for every continuous $g$.
+
+  *A criterion, without proof*
+
+  Wiener's criterion describes the regular points by the size of the complement of $U$ near $b$. For $n=2$ let $A_j$ be the set of the $x\notin U$ with $2^{-j-1}\le|x-b|\le2^{-j}$. Then $b$ is regular if and only if $\sum_j\frac j{\ln(1/\operatorname{cap}A_j)}=\infty$, where the sum is over all $j\ge1$ with $\operatorname{cap}A_j>0$. It is quoted here only.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.potential.regular
+  capability: read
+  reason: Know Perron's solution, regular points and barriers.
+parts:
+- id: a-criterion-without-proof
+  title: A criterion, without proof

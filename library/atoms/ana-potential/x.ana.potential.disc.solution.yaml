@@ -1,0 +1,55 @@
+id: x.ana.potential.disc.solution
+kind: solution
+cluster: ana-potential
+status: draft
+title: A constant potential
+gist: The potential of the uniform charge on the circle is constant in the disc, and the energy inequality does
+  the rest.
+body: |-
+  *The answer*
+
+  Both capacities are $r$, and the charge of least energy on the disc sits on its border.
+
+  *The argument*
+
+  We identify $\mathbb R^2$ with $\mathbb C$. The integral in (a) is $-\frac1{2\pi}\int_0^{2\pi}\ln|z-re^{i\varphi}|\,d\varphi$ for $x=z$.
+
+  *Step 1.* Part (a) holds for $|z|<r$. We have $|z-re^{i\varphi}|=|r-\overline ze^{i\varphi}|$. The function $w\mapsto\ln|r-\overline zw|$ is harmonic for $|w|<\frac r{|z|}$, and for all $w$ if $z=0$, because it is locally the real part of a holomorphic function. By [[ana.pde.mean-value]] its average over the circle $|w|=1$ is its value at $0$, which is $\ln r$.
+
+  *Step 2.* Part (a) holds for $|z|=r$. By a rotation and a scaling it is enough to show $\int_0^{2\pi}\ln|1-e^{i\varphi}|\,d\varphi=0$. For $0<s<1$ the integral of $\ln|1-se^{i\varphi}|$ is $0$ by Step 1 with $r=1$. We have $|1-e^{i\varphi}|\le|1-se^{i\varphi}|+(1-s)\le2|1-se^{i\varphi}|\le4$. So the absolute value of $\ln|1-se^{i\varphi}|$ is at most $\ln2+|\ln|1-e^{i\varphi}||$. This function is integrable, because $|1-e^{i\varphi}|=2|\sin\frac\varphi2|$ is at least $\frac2\pi$ times the distance of $\varphi$ from the set $\{0,2\pi\}$. Let $s\to1$ and use dominated convergence.
+
+  *Step 3.* Part (b) holds. By (a) $I(\sigma)=\ln\frac1r$, and $I(\mu,\sigma)=\ln\frac1r$ for every probability measure $\mu$ on $D$. If $I(\mu)$ is finite, then [[ana.potential.energy]] gives $2\ln\frac1r\le I(\mu)+\ln\frac1r$, with equality only for $\mu=\sigma$. So $I(\mu)\ge\ln\frac1r=I(\sigma)$, with equality only for $\mu=\sigma$. Hence $V(D)=\ln\frac1r$. As $\sigma$ is a measure on $C\subseteq D$, the same holds for $C$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.ana.potential.disc
+requires:
+- atom: ana.potential.energy
+  capability: apply
+  reason: Compare an arbitrary measure with the uniform one.
+- atom: ana.potential.capacity
+  capability: read
+  reason: Know capacity and equilibrium measure.
+- atom: ana.pde.mean-value
+  capability: apply
+  reason: Compute the average of a harmonic function over a circle.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds for $|z|<r$.
+  title: Inside the disc
+- id: s2
+  output: Part (a) holds for $|z|=r$.
+  title: On the circle
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The least energy
+  after:
+  - s2

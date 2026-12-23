@@ -1,0 +1,72 @@
+id: ana.potential.smoothing.proof
+kind: proof
+cluster: ana-potential
+status: draft
+title: Smooth twice
+gist: For smooth functions the averages grow with the radius, and the order of two smoothings can be exchanged.
+body: |-
+  *The idea*
+
+  A function $\varphi_\varepsilon$ of the given form is a mixture of constant densities on balls with the centre $0$. So the smoothed function is a mixture of averages over balls.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $W$ be the set of all $x\in U$ such that $v$ is integrable over some ball around $x$. It is open. If $v(y)>-\infty$ and $\overline{B(y,r)}\subseteq U$, then $-\infty<v(y)\le M_v(y,r)$ by part (d) of [[ana.potential.maximum]], and as $v$ is bounded from above on this ball, it is integrable over it. Now let $x\in U$, $x\notin W$, and $\overline{B(x,3r)}\subseteq U$. For $|y-x|<r$ the ball $B(y,2r)$ contains a ball around $x$, and so $v(y)=-\infty$. Hence $v=-\infty$ in $B(x,r)$, and no point of this ball lies in $W$. So $U\setminus W$ is open as well. As $U$ is connected and there is a point $y$ with $v(y)>-\infty$, which lies in $W$, we have $W=U$. A compact set is covered by finitely many of the balls.
+
+  *Step 2.* Part (b) holds. By Step 1 one can differentiate under the integral. For $\overline{B(x,r)}\subseteq U_\varepsilon$ the exchange of the integrals and part (d) of [[ana.potential.maximum]] give
+  $$M_{v_\varepsilon}(x,r)=\int\varphi_\varepsilon(z)\,M_v(x-z,r)\,d\lambda(z)\ge\int\varphi_\varepsilon(z)\,v(x-z)\,d\lambda(z)=v_\varepsilon(x).$$
+
+  *Step 3.* For $x\in U_\varepsilon$ we have $v(x)\le v_\varepsilon(x)$. For $s>0$ the set $\{\varphi_\varepsilon>s\}$ is empty or a ball with the centre $0$ and a radius $\varrho(s)\le\varepsilon$, up to a set of measure zero. As $\varphi_\varepsilon(z)$ is the length of the set of all $s>0$ with $\varphi_\varepsilon(z)>s$,
+  $$v_\varepsilon(x)=\int_0^\infty v_n\varrho(s)^n\,M_v(x,\varrho(s))\,ds\ge v(x)\int_0^\infty v_n\varrho(s)^n\,ds=v(x),$$
+  where the $s$ with an empty set are left out.
+
+  *Step 4.* For $0<\delta<\varepsilon$ and $x\in U_\varepsilon$ we have $v_\delta(x)\le v_\varepsilon(x)$. First let $w$ be subharmonic with continuous partial derivatives of all orders in a neighbourhood of $\overline{B(x,\varepsilon)}$. In polar coordinates $w_\varepsilon(x)=nv_n\int_0^1\varphi(te_1)\,t^{n-1}\,m_w(x,\varepsilon t)\,dt$. By part (e) of [[ana.potential.maximum]] $\Delta w\ge0$, and so $m_w(x,r)$ increases with $r$, as shown in the proof there. So $w_\delta(x)\le w_\varepsilon(x)$. Now take $w=v_\eta$ with a small $\eta>0$. By the exchange of the integrals $(v_\eta)_\varepsilon=(v_\varepsilon)_\eta$ at $x$, and the same for $\delta$. So $(v_\delta)_\eta(x)\le(v_\varepsilon)_\eta(x)$. For $\eta\to0$ the two sides tend to $v_\delta(x)$ and $v_\varepsilon(x)$, because these functions are continuous.
+
+  *Step 5.* We have $v_\varepsilon(x)\to v(x)$ for $\varepsilon\to0$. Let $c>v(x)$ be a real number. Then $v<c$ in a ball around $x$, and so $v_\varepsilon(x)\le c$ for all small $\varepsilon$. Together with Step 3 this gives the limit, also for $v(x)=-\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.potential.smoothing
+requires:
+- atom: ana.potential.maximum
+  capability: apply
+  reason: Use the averages over all balls and the criterion with the Laplace operator.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Integrability
+- id: s2
+  output: Part (b) holds.
+  title: Smooth and subharmonic
+  after:
+  - s1
+- id: s3
+  output: For $x\in U_\varepsilon$ we have $v(x)\le v_\varepsilon(x)$.
+  title: Larger than the function
+  after:
+  - s1
+- id: s4
+  output: For $0<\delta<\varepsilon$ and $x\in U_\varepsilon$ we have $v_\delta(x)\le v_\varepsilon(x)$.
+  title: Monotone in the parameter
+  after:
+  - s2
+- id: s5
+  output: We have $v_\varepsilon(x)\to v(x)$ for $\varepsilon\to0$.
+  title: The limit
+  after:
+  - s3
+  - s4
+hypotheses:
+- hypothesis: $v$ is not $-\infty$ everywhere, and $U$ is connected.
+  used_in:
+  - s1
+- hypothesis: $\varphi$ depends only on $|x|$ and does not increase.
+  used_in:
+  - s3
+  - s4

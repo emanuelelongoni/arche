@@ -1,0 +1,27 @@
+id: ana.potential.convergence
+kind: statement
+cluster: ana-potential
+status: draft
+title: Increasing sequences of harmonic functions
+gist: An increasing sequence of harmonic functions converges everywhere to a harmonic function, or it grows beyond
+  all bounds everywhere.
+body: |-
+  (Harnack) Let $n\ge2$, let $U\subseteq\mathbb R^n$ be open and connected, and let $h_1\le h_2\le h_3\le\cdots$ be harmonic functions in $U$. Then exactly one of the following holds.
+
+  (a) $h_k(x)\to\infty$ for every $x\in U$, and the convergence is uniform on every compact $K\subseteq U$: for each number $M$ there is $k_0$ with $h_k\ge M$ on $K$ for all $k\ge k_0$.
+
+  (b) The limit $h(x)=\lim h_k(x)$ is finite for every $x\in U$, the convergence is uniform on every compact subset of $U$, and $h$ is harmonic in $U$.
+
+  So a single point decides: if $(h_k(x_0))$ is bounded for one $x_0\in U$, then (b) holds.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.pde.harnack
+  capability: read
+  reason: Know how the values of a positive harmonic function control each other.
+relations:
+- relation: generalises
+  target: ana.pde.perron
+  reason: The proof there uses the case of a bounded sequence in a ball.

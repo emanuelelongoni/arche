@@ -1,0 +1,26 @@
+id: ana.potential.smoothing
+kind: statement
+cluster: ana-potential
+status: draft
+title: Smoothing subharmonic functions
+gist: Every subharmonic function is a decreasing limit of smooth subharmonic functions.
+body: |-
+  Let $n\ge2$. Let $\varphi:\mathbb R^n\to[0,\infty)$ have continuous partial derivatives of all orders, $\varphi(x)=0$ for $|x|\ge1$, and $\int\varphi\,d\lambda=1$. Let $\varphi(x)$ depend only on $|x|$ and not increase with $|x|$. For $\varepsilon>0$ let $\varphi_\varepsilon(x)=\varepsilon^{-n}\varphi(x/\varepsilon)$.
+
+  Let $U\subseteq\mathbb R^n$ be open and connected, and let $v$ be subharmonic in $U$ and not $-\infty$ everywhere.
+
+  (a) $v$ is integrable over every compact subset of $U$. In particular $v>-\infty$ almost everywhere.
+
+  (b) Let $U_\varepsilon$ be the set of the $x$ with $\overline{B(x,\varepsilon)}\subseteq U$. The function
+  $$v_\varepsilon(x)=\int_{B(x,\varepsilon)}v(y)\,\varphi_\varepsilon(x-y)\,d\lambda(y)$$
+  has continuous partial derivatives of all orders in $U_\varepsilon$, and it is subharmonic there.
+
+  (c) For each $x\in U$ the values $v_\varepsilon(x)$ decrease to $v(x)$ for $\varepsilon\to0$: we have $v(x)\le v_\delta(x)\le v_\varepsilon(x)$ for $0<\delta<\varepsilon$ and $x\in U_\varepsilon$, and $v_\varepsilon(x)\to v(x)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.potential.subharmonic
+  capability: read
+  reason: Know subharmonic functions.

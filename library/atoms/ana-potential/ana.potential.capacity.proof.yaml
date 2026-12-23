@@ -1,0 +1,68 @@
+id: ana.potential.capacity.proof
+kind: proof
+cluster: ana-potential
+status: draft
+title: A limit of better and better distributions
+gist: The probability measures on a compact set are compact, the energy can only drop in the limit, and the strict
+  inequality gives uniqueness.
+body: |-
+  *The idea*
+
+  This is the direct method. A sequence with energies tending to the infimum has a subsequence that converges, and the limit is a minimum.
+
+  *The argument*
+
+  A sequence of probability measures $\mu_k$ on $K$ converges weakly to $\mu$ if $\int f\,d\mu_k\to\int f\,d\mu$ for all continuous $f:K\to\mathbb R$. We use without proof that every sequence of probability measures on a compact metric space has a subsequence that converges weakly to a probability measure.
+
+  *Step 1.* If $\mu_k\to\mu$ weakly, then $I(\mu)\le\liminf I(\mu_k)$. The product measures $\mu_k\times\mu_k$ converge weakly to $\mu\times\mu$ on $K\times K$: for functions $f(x)g(y)$ this is clear, and by [[top.compact.stone-weierstrass]] every continuous function on $K\times K$ is a uniform limit of sums of such functions. For $M>0$ let $k_M(x,y)=\min\bigl(M,\ln\frac1{|x-y|}\bigr)$. This function is continuous on $K\times K$. So
+  $$\iint k_M\,d\mu\,d\mu=\lim_{k\to\infty}\iint k_M\,d\mu_k\,d\mu_k\le\liminf_{k\to\infty}I(\mu_k).$$
+  For $M\to\infty$ the left side increases to $I(\mu)$ by monotone convergence.
+
+  *Step 2.* There is $\mu$ with $I(\mu)=V(K)$. The number $V(K)$ is finite, because $\operatorname{cap}K>0$ and the energies are bounded from below. Choose $\mu_k$ with $I(\mu_k)\to V(K)$, and a subsequence that converges weakly to a probability measure $\mu$. By Step 1 $I(\mu)\le V(K)$.
+
+  *Step 3.* There is only one such measure. Let $I(\mu)=I(\nu)=V(K)$ and $\mu\ne\nu$. The measure $\frac12(\mu+\nu)$ has the energy
+  $$\frac14\bigl(I(\mu)+I(\nu)+2I(\mu,\nu)\bigr)<\frac12\bigl(I(\mu)+I(\nu)\bigr)=V(K)$$
+  by [[ana.potential.energy]]. This contradicts the definition of $V(K)$.
+
+  *Step 4.* Parts (b) and (c) hold. A measure on $K\subseteq L$ is one on $L$, so $V(L)\le V(K)$. The map $x\mapsto a+rx$ carries the measures on $K$ to those on $a+rK$, and the energy changes by the summand $\ln\frac1r$. So $V(a+rK)=V(K)-\ln r$. If $K$ is countable and $\mu$ a probability measure on $K$, there is a point $x$ with $\mu(\{x\})>0$. Then $\{(x,x)\}$ has positive measure under $\mu\times\mu$, and $I(\mu)=\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ana.potential.capacity
+requires:
+- atom: ana.potential.energy
+  capability: apply
+  reason: Compare the energy of a mean of two measures with the energies of both.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Approximate a continuous function of two variables by sums of products.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\mu_k\to\mu$ weakly, then $I(\mu)\le\liminf I(\mu_k)$.
+  title: The energy in the limit
+- id: s2
+  output: There is $\mu$ with $I(\mu)=V(K)$.
+  title: Existence
+  after:
+  - s1
+- id: s3
+  output: There is only one such measure.
+  title: Uniqueness
+- id: s4
+  output: Parts (b) and (c) hold.
+  title: Simple properties
+hypotheses:
+- hypothesis: $K$ is compact.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\operatorname{cap}K>0$.
+  used_in:
+  - s2
+  - s3

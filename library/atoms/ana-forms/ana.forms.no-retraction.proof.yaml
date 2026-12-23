@@ -1,0 +1,52 @@
+id: ana.forms.no-retraction.proof
+kind: proof
+cluster: ana-forms
+status: draft
+title: The volume of the image does not change
+gist: Move each point in a straight line to its image, and see that the signed volume of the image stays constant.
+body: |-
+  *The idea*
+
+  Let $r_t(x)=(1-t)x+tr(x)$ and $P(t)=\int_{\overline B}\det Dr_t(x)\,dx$. For $t=0$ this is the volume of the ball.
+
+  *The argument*
+
+  *Step 1.* If $\eta$ is a smooth form of degree $n-1$ on a neighbourhood of $\overline B$ whose coefficients are $0$ on $S$, then $\int_{\overline B}d\eta=0$. The coefficient of $d\eta$ is a sum of members $\pm\frac{\partial g}{\partial x_i}$, where $g=0$ on $S$. Integrate first over $x_i$. The line in this direction meets $\overline B$ in an interval whose ends are on $S$.
+
+  *Step 2.* $P$ is constant. Let $r_t^1,\ldots,r_t^n$ be the coordinates of $r_t$, and $h=r-\mathrm{id}$, so $\frac\partial{\partial t}r_t^i=h^i$. We have $\det Dr_t\,dx_1\wedge\cdots\wedge dx_n=dr_t^1\wedge\cdots\wedge dr_t^n$. The derivative in $t$ is
+  $$\sum_idr_t^1\wedge\cdots\wedge dh^i\wedge\cdots\wedge dr_t^n=d\Bigl(\sum_i(-1)^{i-1}h^i\,dr_t^1\wedge\cdots\widehat{dr_t^i}\cdots\wedge dr_t^n\Bigr)$$
+  by [[ana.forms.derivative]]. On $S$ all $h^i$ are $0$. So by the first step $P'(t)=0$.
+
+  *Step 3.* There is no such $r$. As $|r(x)|^2=1$ on $\overline B$, differentiation gives $Dr(x)^{\mathsf T}r(x)=0$ inside the ball. As $r(x)\ne0$, $\det Dr(x)=0$. So $P(1)=0$. But $P(0)$ is the volume of the ball. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.forms.no-retraction
+requires:
+- atom: ana.forms.derivative
+  capability: apply
+  reason: Write the change of the volume as a derivative of a form.
+- atom: ana.integral.fundamental-two
+  capability: apply
+  reason: Integrate a derivative of a function that vanishes on the border.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\eta$ is a smooth form of degree $n-1$ on a neighbourhood of $\overline B$ whose coefficients are
+    $0$ on $S$, then $\int_{\overline B}d\eta=0$.
+  title: Functions that vanish on the border
+- id: s2
+  output: $P$ is constant.
+  title: The volume is constant
+  after:
+  - s1
+- id: s3
+  output: There is no such $r$.
+  title: The contradiction
+  after:
+  - s2

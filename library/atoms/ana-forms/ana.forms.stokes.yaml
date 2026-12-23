@@ -1,0 +1,26 @@
+id: ana.forms.stokes
+kind: statement
+cluster: ana-forms
+status: draft
+title: Stokes' theorem for cubes
+gist: The integral of a derivative over a cube is the integral of the form over the faces of the cube with suitable
+  signs.
+body: |-
+  A *cube of degree $k\ge1$* in $U$ is a smooth map $c$ from an open neighbourhood of $[0,1]^k$ to $U$. For a form $\omega$ of degree $k$ let $c^*\omega=g\,dt_1\wedge\cdots\wedge dt_k$ and $\int_c\omega=\int_{[0,1]^k}g\,dt$. For $k=0$ a cube is a point, and the integral is the value there. The *faces* of $c$ are
+  $$c_i^0(t_1,\ldots,t_{k-1})=c(t_1,\ldots,t_{i-1},0,t_i,\ldots,t_{k-1}),\qquad c_i^1=c(\ldots,1,\ldots)$$
+  for $1\le i\le k$. Put $\int_{\partial c}\omega=\sum_{i=1}^k(-1)^{i+1}\bigl(\int_{c_i^1}\omega-\int_{c_i^0}\omega\bigr)$.
+
+  For every form $\omega$ of degree $k-1$ on $U$
+  $$\int_cd\omega=\int_{\partial c}\omega.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.derivative
+  capability: read
+  reason: Know the derivative of forms.
+relations:
+- relation: generalises
+  target: ana.integral.fundamental-two
+  reason: For k = 1 it is the fundamental theorem of calculus.

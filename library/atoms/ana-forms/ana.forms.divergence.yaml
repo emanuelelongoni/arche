@@ -1,0 +1,17 @@
+id: ana.forms.divergence
+kind: statement
+cluster: ana-forms
+status: draft
+title: The divergence theorem for a ball
+gist: What flows out through the surface of a ball is the sum of all that is produced inside.
+body: |-
+  Let $n\ge1$, let $F=(F_1,\ldots,F_n)$ be a vector field with continuous first partial derivatives on a neighbourhood of the closed ball $\overline{B(a,R)}\subseteq\mathbb R^n$, and let $\operatorname{div}F=\sum\frac{\partial F_i}{\partial x_i}$. With the measure $\sigma$ of [[ana.lebesgue.polar]] on the unit sphere $S$
+  $$\int_{B(a,R)}\operatorname{div}F(x)\,dx=R^{n-1}\int_S\langle F(a+R\theta),\theta\rangle\,d\sigma(\theta).$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.lebesgue.polar
+  capability: read
+  reason: Know the measure on the unit sphere.

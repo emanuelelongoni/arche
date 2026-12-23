@@ -1,0 +1,42 @@
+id: ana.forms.winding.proof
+kind: proof
+cluster: ana-forms
+status: draft
+title: The derivative of the angle
+gist: Locally the form is the derivative of the angle, and a form without an integral around the circle has a primitive.
+body: |-
+  *The idea*
+
+  In polar coordinates $x=r\cos2\pi\theta$, $y=r\sin2\pi\theta$ one computes $\alpha=d\theta$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\gamma(t)=r(t)(\cos2\pi\theta(t),\sin2\pi\theta(t))$ with a continuous $\theta$, by [[top.loops.path-lifting]]. On each smooth piece $\theta$ is smooth, and $\gamma^*\alpha=\theta'(t)\,dt$. So $\int_\gamma\alpha=\theta(1)-\theta(0)$. As $\alpha$ is locally the derivative of a function, it is closed.
+
+  *Step 2.* Part (b) holds. Let $c=\int_{\gamma_1}\omega$ and $\eta=\omega-c\alpha$. By (a) $\int_{\gamma_1}\eta=0$. Let $\Phi(\varrho,\theta)=e^\varrho(\cos2\pi\theta,\sin2\pi\theta)$, a map $\mathbb R^2\to U$. By [[ana.forms.poincare]] $\Phi^*\eta=dg$ with a smooth function $g$ on $\mathbb R^2$. The function $g(\varrho,\theta+1)-g(\varrho,\theta)$ has the derivative $0$, because $\Phi^*\eta$ does not change under $\theta\mapsto\theta+1$. So it is constant, and for $\varrho=0$ it is $\int_{\gamma_1}\eta=0$. So $g=f\circ\Phi$ with a function $f$ on $U$. As $\Phi$ has smooth local inverse maps, $f$ is smooth and $df=\eta$. The number $c$ is unique, since $\int_{\gamma_1}df=0$ and $\int_{\gamma_1}\alpha=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.forms.winding
+requires:
+- atom: top.loops.path-lifting
+  capability: apply
+  reason: Choose the angle along the loop continuously.
+- atom: ana.forms.homotopy
+  capability: apply
+  reason: Compare integrals over different loops.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The integral of the angular form
+- id: s2
+  output: Part (b) holds.
+  title: A primitive
+  after:
+  - s1

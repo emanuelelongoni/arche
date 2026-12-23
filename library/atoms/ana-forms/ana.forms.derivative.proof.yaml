@@ -1,0 +1,43 @@
+id: ana.forms.derivative.proof
+kind: proof
+cluster: ana-forms
+status: draft
+title: Second derivatives can be exchanged
+gist: In the second derivative each pair of indices occurs twice with opposite signs.
+body: |-
+  *The idea*
+
+  It is enough to check forms $f\,dx_I$ with one member.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $\omega=f\,dx_I$ and $\eta=g\,dx_J$. Then $d(fg)=g\,df+f\,dg$, and $dg\wedge dx_I=(-1)^kdx_I\wedge dg$.
+
+  *Step 2.* Part (b) holds. For a function $d(df)=\sum_{i,j}\frac{\partial^2f}{\partial x_j\partial x_i}dx_j\wedge dx_i=0$, because the members $(i,j)$ and $(j,i)$ cancel. As $d(dx_I)=0$, we get $d(d(f\,dx_I))=d(df\wedge dx_I)=d(df)\wedge dx_I-df\wedge d(dx_I)=0$.
+
+  *Step 3.* Part (c) holds. For functions this is the chain rule: $d(f\circ\varphi)=\sum\bigl(\frac{\partial f}{\partial x_i}\circ\varphi\bigr)d\varphi_i$. For $\omega=f\,dx_{i_1}\wedge\cdots\wedge dx_{i_k}$ the form $\varphi^*\omega=(f\circ\varphi)\,d\varphi_{i_1}\wedge\cdots\wedge d\varphi_{i_k}$ has the derivative $d(f\circ\varphi)\wedge d\varphi_{i_1}\wedge\cdots\wedge d\varphi_{i_k}$ by (a) and (b). This is $\varphi^*(d\omega)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: ana.forms.derivative
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Products
+- id: s2
+  output: Part (b) holds.
+  title: Twice
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Other coordinates
+  after:
+  - s1
+  - s2

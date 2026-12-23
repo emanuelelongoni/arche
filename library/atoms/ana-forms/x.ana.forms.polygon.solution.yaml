@@ -1,0 +1,39 @@
+id: x.ana.forms.polygon.solution
+kind: solution
+cluster: ana-forms
+status: draft
+title: Integrate around each triangle
+gist: The derivative of the form is the area form, and the integral over a side is half a determinant.
+body: |-
+  *The answer*
+
+  The integral of $\beta=\frac12(x\,dy-y\,dx)$ along the border is the area. A walker who records the coordinates can add up $\frac12(x\,\Delta y-y\,\Delta x)$.
+
+  *The argument*
+
+  *Step 1.* The integral of $\beta$ around a triangle $p,q,r$ in counterclockwise order is its area. We have $d\beta=dx\wedge dy$. Let $c(s,t)=p+s(q-p)+st(r-q)$ on $[0,1]^2$. Its determinant is $s\det(q-p,r-q)\ge0$, and $\int_cd\beta=\frac12\det(q-p,r-q)$ is the area. By [[ana.forms.stokes]] this is the integral over the sides $s=1$, which is $qr$, $t=0$, which is $pq$, and $t=1$ in the opposite direction, which is $rp$. For $s=0$ the map is constant.
+
+  *Step 2.* The formula holds. Divide the polygon into the triangles $p_1p_ip_{i+1}$ for $1<i<N$. The integrals over inner sides cancel. On the segment from $p$ to $q$ we have $\int\beta=\frac12\int_0^1\det(p+t(q-p),q-p)\,dt=\frac12\det(p,q)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.ana.forms.polygon
+requires:
+- atom: ana.forms.stokes
+  capability: apply
+  reason: Turn the area into an integral over the border.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The integral of $\beta$ around a triangle $p,q,r$ in counterclockwise order is its area.
+  title: One triangle
+- id: s2
+  output: The formula holds.
+  title: The polygon
+  after:
+  - s1

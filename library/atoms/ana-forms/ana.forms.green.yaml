@@ -1,0 +1,17 @@
+id: ana.forms.green
+kind: statement
+cluster: ana-forms
+status: draft
+title: Green's theorem for a disc
+gist: An integral around a circle can be computed as an integral over the disc.
+body: |-
+  Let $\overline B$ be the closed disc with the centre $a$ and the radius $R>0$ in $\mathbb R^2$, let $P$ and $Q$ be smooth functions on an open set that contains $\overline B$, and let $\gamma(s)=a+R(\cos s,\sin s)$ for $0\le s\le2\pi$. Then
+  $$\int_\gamma P\,dx+Q\,dy=\int_{\overline B}\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)dx\,dy.$$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.stokes
+  capability: read
+  reason: Know Stokes' theorem for cubes.

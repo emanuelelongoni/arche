@@ -1,0 +1,26 @@
+id: x.ana.forms.point-charge
+kind: problem
+cluster: ana-forms
+status: draft
+title: The field of a point charge
+gist: Show that the field of a point charge has no sources outside the charge but is not the rotation of another
+  field.
+body: Let $F(x)=\frac x{|x|^3}$ on $U=\mathbb R^3\setminus\{0\}$. Show that $\operatorname{div}F=0$, and that there
+  is no smooth field $A$ on $U$ with $F=\operatorname{rot}A$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.vector-fields
+  capability: read
+  reason: Know when a field is a rotation.
+- atom: ana.forms.divergence
+  capability: read
+  reason: Know the divergence theorem.
+exercises:
+- atom: ana.forms.stokes
+  capability: select
+cue: unnamed
+difficulty:
+- idea

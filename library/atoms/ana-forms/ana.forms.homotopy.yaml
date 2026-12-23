@@ -1,0 +1,22 @@
+id: ana.forms.homotopy
+kind: statement
+cluster: ana-forms
+status: draft
+title: Closed forms and moving loops
+gist: The integral of a closed form along a loop does not change while the loop moves.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open and $\omega$ a closed form of degree $1$ on $U$. Let $\Gamma$ be a smooth map from a neighbourhood of $[0,1]^2$ to $U$ with $\Gamma(s,0)=\Gamma(s,1)$ for all $s$, and let $\gamma_s(t)=\Gamma(s,t)$. Then $\int_{\gamma_0}\omega=\int_{\gamma_1}\omega$.
+
+  In particular let $f$ be holomorphic on an open $U\subseteq\mathbb C$, with a smooth real and imaginary part. Then $\int_{\gamma_0}f(z)\,dz=\int_{\gamma_1}f(z)\,dz$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.forms.stokes
+  capability: read
+  reason: Know Stokes' theorem.
+relations:
+- relation: generalises
+  target: ana.complex.goursat
+  reason: For a holomorphic function f the form f(z)dz is closed.

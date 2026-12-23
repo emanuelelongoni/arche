@@ -1,0 +1,44 @@
+id: x.ana.forms.point-charge.solution
+kind: solution
+cluster: ana-forms
+status: draft
+title: The flow through a sphere
+gist: The flow of a rotation through a closed sphere is zero, but the flow of the given field is 4π.
+body: |-
+  *The answer*
+
+  Compute the integral of $\omega_F^2$ over the unit sphere in two ways.
+
+  *The argument*
+
+  *Step 1.* We have $\operatorname{div}F=\frac3{|x|^3}-\sum_ix_i\cdot\frac{3x_i}{|x|^5}=0$.
+
+  *Step 2.* Let $c(s,t)=(\sin\pi s\cos2\pi t,\ \sin\pi s\sin2\pi t,\ \cos\pi s)$ on $[0,1]^2$. Then $\int_cd\eta=0$ for each form $\eta$ of degree $1$ on $U$. By [[ana.forms.stokes]] the integral is a sum over four sides. For $s=0$ and $s=1$ the map is constant. The sides $t=0$ and $t=1$ are equal and have opposite signs.
+
+  *Step 3.* There is no $A$ with $F=\operatorname{rot}A$. Otherwise $\omega_F^2=d\omega_A^1$ and $\int_c\omega_F^2=0$. But $\omega_F^2(v,w)=\langle F,v\times w\rangle$. The vector $\frac{\partial c}{\partial s}\times\frac{\partial c}{\partial t}$ is $2\pi^2\sin(\pi s)\,c$, and $F(c)=c$. So $\int_c\omega_F^2=\int_0^1\int_0^12\pi^2\sin\pi s\,ds\,dt=4\pi$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.ana.forms.point-charge
+requires:
+- atom: ana.forms.stokes
+  capability: apply
+  reason: Compute the flow of a rotation through a sphere.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\operatorname{div}F=\frac3{|x|^3}-\sum_ix_i\cdot\frac{3x_i}{|x|^5}=0$.
+  title: The divergence
+- id: s2
+  output: Let $c(s,t)=(\sin\pi s\cos2\pi t,\ \sin\pi s\sin2\pi t,\ \cos\pi s)$ on $[0,1]^2$.
+  title: The flow of a rotation
+- id: s3
+  output: There is no $A$ with $F=\operatorname{rot}A$.
+  title: The flow of F
+  after:
+  - s2

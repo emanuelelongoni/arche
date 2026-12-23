@@ -12,13 +12,15 @@ body: |-
 
   *The argument*
 
-  *Step 1.* The internal subsets of $\Omega$ form an algebra on which $P$ is finitely additive, with $P(\Omega)=1$. Unions, intersections and complements can be formed in each coordinate, and so can the numbers of elements. $\operatorname{st}$ is additive.
+  *Step 1.* The internal subsets of $\Omega$ form an algebra on which $P$ is finitely additive, with $P(\Omega)=1$. The number $|A|$ does not depend on the choice of the $A_n$: if $A=[A_n]=[B_n]$, then $\{n:A_n=B_n\}\in\mathcal U$, since otherwise a choice of points $a_n$ in the differences would give a point $[a]$ that is in $A$ by one description and not by the other. In the same way $\{n:A_n\subseteq\Omega_n\}\in\mathcal U$, so that these $A_n$ are finite. Unions, intersections and complements can be formed in each coordinate, and so can the numbers of elements. $\operatorname{st}$ is additive.
 
-  *Step 2.* Part (a) holds. Let an internal $A$ be the disjoint union of internal sets $A^1,A^2,\ldots$. The internal sets $A\setminus(A^1\cup\cdots\cup A^k)$ decrease, and their intersection is empty. By [[logic.nonstandard.internal]] (c) one of them is empty. So from some $k$ on all $A^k$ are empty, and $P(A)=\sum P(A^k)$ is a finite sum. By [[ana.lebesgue.caratheodory]] $P$ extends to a measure.
+  *Step 2.* Part (a) holds. Let an internal $A$ be the disjoint union of internal sets $A^1,A^2,\ldots$. The internal sets $A\setminus(A^1\cup\cdots\cup A^k)$ decrease, and their intersection is empty. By [[logic.nonstandard.internal]] (c) one of them is empty. So from some $k$ on all $A^k$ are empty, and $P(A)=\sum P(A^k)$ is a finite sum.
+
+  For $T\subseteq\Omega$ let $P^*(T)$ be the infimum of the sums $\sum_kP(A^k)$ over all sequences of internal sets with $T\subseteq A^1\cup A^2\cup\cdots$. This is an outer measure. For an internal $A$ we have $P^*(A)=P(A)$: if internal $A^k$ cover $A$, then $A$ is the disjoint union of the internal sets $B^k=(A\cap A^k)\setminus(A^1\cup\cdots\cup A^{k-1})$, so $P(A)=\sum P(B^k)\le\sum P(A^k)$. And $A$ is measurable for $P^*$: if internal $A^k$ cover $T$, then $\sum P(A^k)=\sum P(A^k\cap A)+\sum P(A^k\setminus A)\ge P^*(T\cap A)+P^*(T\setminus A)$. By [[ana.lebesgue.caratheodory]] $P^*$ is a measure on a $\sigma$-algebra that contains the internal sets.
 
   *Step 3.* Part (b) holds. For real $0\le a\le b\le1$
   $$\pi^{-1}([a,b])=\bigcap_{m\ge1}\Bigl\{k\in\Omega:a-\frac1m\le\frac kH\le b+\frac1m\Bigr\}.$$
-  The sets on the right are internal, and $P$ of them is the length of $[a-\frac1m,b+\frac1m]\cap[0,1]$, since the number of the integers $k$ with $\alpha H\le k\le\beta H$ differs from $(\beta-\alpha)H$ by at most $1$. So $P(\pi^{-1}([a,b]))=b-a$. The Borel sets $B$ for which $\pi^{-1}(B)$ is in the $\sigma$-algebra form a $\sigma$-algebra that contains the intervals, so they are all Borel sets. And $B\mapsto P(\pi^{-1}(B))$ is a measure that agrees with the length on intervals, so it is Lebesgue measure. $\blacksquare$
+  The sets on the right are internal, and $P$ of them is the length of $[a-\frac1m,b+\frac1m]\cap[0,1]$, since the number of the integers $k$ with $\alpha H\le k\le\beta H$ differs from $(\beta-\alpha)H$ by at most $1$. So $P(\pi^{-1}([a,b]))=b-a$. The Borel sets $B$ for which $\pi^{-1}(B)$ is in the $\sigma$-algebra form a $\sigma$-algebra that contains the intervals, so they are all Borel sets. And $B\mapsto P(\pi^{-1}(B))$ is a finite measure that agrees with the length on the closed intervals in $[0,1]$. These and $\varnothing$ are closed under intersections, so by [[ana.measure.generator]] (b) it is Lebesgue measure. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -31,9 +33,9 @@ requires:
 - atom: ana.lebesgue.caratheodory
   capability: apply
   reason: Extend from an algebra to a σ-algebra.
-- atom: ana.lebesgue.unique
-  capability: read
-  reason: Know that intervals determine Lebesgue measure.
+- atom: ana.measure.generator
+  capability: apply
+  reason: Conclude that the values on intervals determine a finite measure.
 parts:
 - id: idea
   title: The idea
@@ -53,3 +55,11 @@ steps:
   title: Intervals
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Nonstandard/Loeb.lean
+  declaration: Arche.Lessons.Nonstandard.Loeb.loeb
+  scope: Both parts for every infinite H in *ℕ and every ultrafilter on ℕ that contains no finite set. The
+    number of elements is shown not to depend on the representatives (LoebCount.lean). Countable additivity on
+    the algebra comes from saturation, and the extension uses the outer measure of the countable covers by
+    internal sets, both as in Step 2 (LoebExtension.lean). Part (b) is proved by Step 3 for every measure on the
+    σ-algebra that extends P. That intervals determine a finite Borel measure is taken from Mathlib.

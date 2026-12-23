@@ -53,3 +53,13 @@ steps:
   title: The equation
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Nonstandard/Peano.lean
+  declaration: Arche.Lessons.Nonstandard.Peano.peano
+  scope: The theorem in ℝᵈ with the Euclidean norm, on the whole interval [a, a + min(c, r/M)], with one-sided derivatives
+    at its ends. The polygon is the extension of (n, k) ↦ uⁿ(tₖ) at an infinite n = ν; its two formulas in *ℝ, the
+    standard part x with |x(t) - x(s)| ≤ M|t - s| and its independence of tₖ ≈ t (HyperPolygon.lean), the largest
+    of the internally finitely many differences and the internal Riemann sum follow the steps of the text, for every
+    infinite ν (theorem `limit_motion`). The convergence of the Riemann sums, which the text takes as known, is
+    proved in Polygons.lean; the passage from the integral equation to the derivative is the lemma `equation` of
+    Contractions/Picard.lean.

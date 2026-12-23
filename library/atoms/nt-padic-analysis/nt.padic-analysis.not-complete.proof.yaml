@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* Each $A_n$ is closed in $\Omega$. Let $\alpha_k\in A_n$ and $\alpha_k\to\alpha$. Each $\alpha_k$ is a zero of a polynomial $f_k$ of degree at most $n$ over $\mathbb Z_p$ in which some coefficient is a unit. As $\mathbb Z_p$ is compact, a subsequence of the $f_k$ converges to a polynomial $f$. Some coefficient of $f$ is a unit, so $f\ne0$. As $f_k(\alpha_k)\to f(\alpha)$, we have $f(\alpha)=0$ and $\alpha\in A_n$.
 
-  *Step 2.* No $A_n$ contains a ball. Let $\alpha\in\Omega$ have the degree $d$ over $\mathbb Q_p$. For $m\ge1$ let $\beta\in\Omega$ with $\beta^m=p$. As $|\beta|=p^{-1/m}$, the powers $1,\beta,\ldots,\beta^{m-1}$ have different sizes modulo integral powers of $p$, so they are linearly independent over $\mathbb Q_p$, and $\beta$ has the degree $m$. The element $\alpha+p^k\beta$ is as near to $\alpha$ as one likes. As $\beta\in\mathbb Q_p(\alpha,\alpha+p^k\beta)$, the degree of $\alpha+p^k\beta$ is at least $\frac md$. For large $m$ this is larger than $n$. So if $\Omega$ were complete, Baire's theorem would give a contradiction. $\blacksquare$
+  *Step 2.* No $A_n$ contains a ball. Let $\alpha\in\Omega$ have the degree $d$ over $\mathbb Q_p$. For $m\ge1$ let $\beta\in\Omega$ with $\beta^m=p$. As $|\beta|=p^{-1/m}$, the powers $1,\beta,\ldots,\beta^{m-1}$ have different sizes modulo integral powers of $p$, so they are linearly independent over $\mathbb Q_p$, and $\beta$ has the degree $m$. The element $\alpha+p^k\beta$ is as near to $\alpha$ as one likes. As $\beta\in\mathbb Q_p(\alpha,\alpha+p^k\beta)$, the degree of $\alpha+p^k\beta$ is at least $\frac md$. For large $m$ this is larger than $n$. So if $\Omega$ were complete, [[ana.fourier.baire]] would give a contradiction. $\blacksquare$
 
   *Remarks*
 
@@ -25,6 +25,9 @@ source:
 references: []
 proves: nt.padic-analysis.not-complete
 requires:
+- atom: ana.fourier.baire
+  capability: apply
+  reason: Conclude that some closed set in a countable union contains a ball.
 - atom: nt.padic-analysis.extension
   capability: apply
   reason: Know that sizes of algebraic elements are roots of powers of p.
@@ -42,3 +45,11 @@ steps:
 - id: s2
   output: No $A_n$ contains a ball.
   title: No ball inside
+lean:
+  path: lean/Arche/Lessons/PadicAnalysis/NotComplete.lean
+  declaration: Arche.Lessons.PadicAnalysis.NotComplete.notComplete
+  scope: 'For every algebraic closure Ω of ℚ_p with any absolute value that extends the one of ℚ_p (Mathlib''s PadicAlgCl
+    p is an instance): Ω is not complete. As in the prose, the elements of degree at most n form a closed set by
+    compactness of ℤ_p, every ball contains α + p^k β with β^m = p of a larger degree, since the powers of β have
+    different sizes modulo integral powers of p, and Baire''s theorem gives the contradiction. The remark that the
+    completion ℂ_p is algebraically closed is not formalised.'

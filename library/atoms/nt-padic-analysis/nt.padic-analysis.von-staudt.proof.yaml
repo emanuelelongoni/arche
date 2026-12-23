@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* Part (b) holds. Let $k\ge1$. Writing $j=i+p^kl$ with $0\le i<p^k$ and $0\le l<p$ we get $S_n(p^{k+1})\equiv pS_n(p^k)+np^kS_{n-1}(p^k)\frac{p(p-1)}2\pmod{p^{2k}}$. For odd $p$ the second member is divisible by $p^{k+1}$, and for $p=2$ it is, because $n$ is even. So $\frac{S_n(p^{k+1})}{p^{k+1}}-\frac{S_n(p^k)}{p^k}\in\mathbb Z_p$, and in the limit $B_n-\frac{S_n(p)}p\in\mathbb Z_p$. Now $S_n(p)=\sum_{j=1}^{p-1}j^n$ is $-1$ modulo $p$ if $p-1$ divides $n$, and $0$ otherwise, since the nonzero remainders form a cyclic group. So $B_n+\frac1p$ or $B_n$ is in $\mathbb Z_p$. The sum in (b) lies in $\mathbb Z_p$ for all $p$, so it is an integer.
 
-  *Step 3.* Let $p$ be odd, $c$ an integer that is not divisible by $p$, and $m=p^k$. For $0<j<m$ let $jc=q_jm+r_j$ with $0\le r_j<m$. Let $S^*$ be the sum of the $j^n$ over the $j$ with $0<j<m$, $p\nmid j$. Then
+  *Step 3.* Let $p$ be odd, $c$ an integer that is not divisible by $p$, and $m=p^k$ with $k\ge1$. For $0<j<m$ let $jc=q_jm+r_j$ with $0\le r_j<m$. Let $S^*$ be the sum of the $j^n$ over the $j$ with $0<j<m$, $p\nmid j$. Then
   $$(c^n-1)\frac{S^*}{nm}\equiv\sum_{0<j<m,\ p\nmid j}q_j(jc)^{n-1}\pmod{p^k\mathbb Z_p}.$$
   The $r_j$ run through the same numbers as the $j$. We have $r_j^n=(jc-q_jm)^n=(jc)^n-nq_jm(jc)^{n-1}+\sum_{i\ge2}\binom ni(jc)^{n-i}(-q_jm)^i$. For $i\ge2$ the number $\binom nim^i=n\binom{n-1}{i-1}\frac{m^i}i$ is in $nm^2\mathbb Z_p$, because $\frac{m^{i-2}}i\in\mathbb Z_p$ for $p\ge3$. Sum over $j$ and divide by $nm$.
 
@@ -47,7 +47,9 @@ steps:
   after:
   - s1
 - id: s3
-  output: Let $p$ be odd, $c$ an integer that is not divisible by $p$, and $m=p^k$.
+  output: Let $p$ be odd, $c$ an integer that is not divisible by $p$, and $m=p^k$ with $k\ge1$. With $jc=q_jm+r_j$,
+    $0\le r_j<m$, and the sum $S^*$ of the $j^n$ over the $j$ with $0<j<m$, $p\nmid j$, we have $(c^n-1)\frac{S^*}{nm}\equiv\sum
+    q_j(jc)^{n-1}\pmod{p^k\mathbb Z_p}$, where the sum is over the same $j$.
   title: Multiplication by a number
   after:
   - s1
@@ -56,3 +58,13 @@ steps:
   title: Kummer's congruences
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/PadicAnalysis/VonStaudt.lean
+  declaration: Arche.Lessons.PadicAnalysis.VonStaudt.vonStaudt
+  scope: 'Parts (a), (b) and (c) for a prime p and even n ≥ 2, with Mathlib''s Bernoulli numbers (B_1 = -1/2). In
+    (b) the sum runs over the finite set of all primes q for which q-1 divides n; in (c) the difference of the two
+    sides is p^a times an element of ℤ_p. The four steps of the prose are followed: the formula for sums of powers
+    (taken from Mathlib) gives the limit, S_n(p^(k+1)) is expanded modulo p^(2k), and Kummer''s congruences come
+    from the multiplication by a primitive root c modulo p and the numbers q_j (here c is a natural number). (a)
+    and (b) are proved in BernoulliSums.lean; that S_n(p) is -1 or 0 modulo p uses Mathlib''s sum of the powers
+    of the units of a finite field, but no ready theorem of von Staudt and Clausen or of Kummer is used.'

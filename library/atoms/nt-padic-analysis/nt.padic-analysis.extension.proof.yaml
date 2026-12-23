@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* $S$ has exactly one nonzero prime ideal $Q$. Each nonzero prime ideal of $S$ contains $p$, since it lies above the only nonzero prime ideal of $\mathbb Z_p$. Suppose that there are at least two. By the Chinese remainder theorem $S/pS$ contains an idempotent different from $0$ and $1$. Let $e_1\in S$ be in its class, so $e_1^2-e_1\in pS$. Let $e_{k+1}=3e_k^2-2e_k^3$. Then $e_{k+1}-e_k=(e_k^2-e_k)(1-2e_k)$ and $e_{k+1}^2-e_{k+1}=(e_k^2-e_k)^2(4e_k^2-4e_k-3)$. So $e_k^2-e_k\in p^kS$ and $e_{k+1}-e_k\in p^kS$. As $S$ is a free $\mathbb Z_p$-module with a finite basis, the $e_k$ converge to some $e\in S$ with $e^2=e$ and $e\equiv e_1$ modulo $pS$. So $e\ne0,1$. This is impossible in a domain.
+  *Step 1.* $S$ has exactly one nonzero prime ideal $Q$. Each nonzero prime ideal of $S$ contains $p$, since it lies above the only nonzero prime ideal of $\mathbb Z_p$. There is one: $\frac1p$ is not integral over $\mathbb Z_p$, so $pS\ne S$, and a maximal ideal that contains $pS$ is not zero. Suppose that there are at least two. By the Chinese remainder theorem $S/pS$ contains an idempotent different from $0$ and $1$. Let $e_1\in S$ be in its class, so $e_1^2-e_1\in pS$. Let $e_{k+1}=3e_k^2-2e_k^3$. Then $e_{k+1}-e_k=(e_k^2-e_k)(1-2e_k)$ and $e_{k+1}^2-e_{k+1}=(e_k^2-e_k)^2(4e_k^2-4e_k-3)$. So $e_k^2-e_k\in p^kS$ and $e_{k+1}-e_k\in p^kS$. As $S$ is a free $\mathbb Z_p$-module with a finite basis, the $e_k$ converge to some $e\in S$ with $e^2=e$ and $e\equiv e_1$ modulo $pS$. So $e\ne0,1$. This is impossible in a domain.
 
   *Step 2.* The absolute value can be extended. For $x\ne0$ in $L$ let $w(x)$ be the exponent of $Q$ in the factorisation of the fractional ideal $xS$, and let $c=w(p)$. Then $|x|=p^{-w(x)/c}$ is an absolute value, and it extends $|\cdot|_p$. Its ring consists of the $x$ with $xS\subseteq S$, so it is $S$.
 
@@ -52,3 +52,13 @@ steps:
   title: The formula
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/PadicAnalysis/Extension.lean
+  declaration: Arche.Lessons.PadicAnalysis.Extension.extension
+  scope: 'For every extension L of ℚ_p of finite degree n: an absolute value on L that extends the one of ℚ_p exists,
+    every absolute value that extends it (also an archimedean one a priori) is equal to it, it is the n-th root
+    of |det| of the multiplication by x, and its unit ball is the set of the elements integral over ℤ_p. The route
+    is that of the prose, by lifting an idempotent (ExtensionPrime.lean), the exponent of the only prime ideal Q
+    (ExtensionValue.lean) and the conjugates in a normal extension; that S is a finitely generated Dedekind domain
+    comes from the certificate of ring.valuations.extension, and that the exponent of Q gives an absolute value
+    from Mathlib''s adic valuation, but Mathlib''s spectral norm and its theorems on unique extensions are not used.'

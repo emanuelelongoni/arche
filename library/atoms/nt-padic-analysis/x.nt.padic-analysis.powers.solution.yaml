@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The function exists, is unique, and satisfies $a^{x+y}=a^xa^y$. As $(a-1)^n\to0$, the series converges uniformly, so it is continuous. For integers $x\ge0$ it is the binomial formula. As these integers are dense in $\mathbb Z_p$, there is no other continuous function, and the equation $a^{x+y}=a^xa^y$ holds for all $x$ and $y$.
 
-  *Step 2.* For odd $p$ and $a\ne1$ we have $a^x=1$ only for $x=0$. For integers $x\ge0$ we have $\log(a^x)=x\log a$, and by continuity for all $x$. By (b) of [[nt.padic-analysis.logarithm]] $\log a\ne0$, because $|a-1|\le\frac1p<p^{-1/(p-1)}$ for $p\ge3$. So $a^x=1$ gives $x=0$. For $p=2$ and $a=-1$ we have $\log a=0$, and $a^x=1$ for all even $x$ by continuity. $\blacksquare$
+  *Step 2.* For odd $p$ and $a\ne1$ we have $a^x=1$ only for $x=0$. For integers $x\ge0$ we have $\log(a^x)=x\log a$. The logarithm is continuous on $1+p\mathbb Z_p$: by (a) and (b) of [[nt.padic-analysis.logarithm]] $|\log u-\log v|=|\log\frac uv|=|\frac uv-1|=|u-v|$, because $|\frac uv-1|\le\frac1p<p^{-1/(p-1)}$ for $p\ge3$. So the equation holds for all $x\in\mathbb Z_p$. In the same way $|\log a|=|a-1|\ne0$. So $a^x=1$ gives $x=0$. For $p=2$ and $a=-1$ we have $\log a=0$, and $a^x=1$ for all even $x$ by continuity. So $a^{x+1}=-a^x=-1$ for even $x$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/h-fourth-selection.md
   original: true
@@ -37,3 +37,11 @@ steps:
   title: Values equal to one
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/PadicAnalysis/Powers.lean
+  declaration: Arche.Lessons.PadicAnalysis.Powers.powers
+  scope: 'For a in 1 + pℤ_p: existence and uniqueness of the continuous function a^x from ℤ_p to ℤ_p, its binomial
+    series, a^(x+y) = a^x a^y, and for odd p and a ≠ 1 that a^x = 1 holds only for x = 0; for p = 2 and a = -1 that
+    log a = 0 and that the function is 1 on the even and -1 on the odd numbers. The route is that of the prose,
+    with log(a^x) = x log a; the continuity of the logarithm on 1 + pℤ_p, which the prose uses without saying so,
+    is proved from |log u - log v| = |u - v|.'

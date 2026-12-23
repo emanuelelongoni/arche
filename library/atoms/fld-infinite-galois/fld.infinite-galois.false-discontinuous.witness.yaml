@@ -1,0 +1,33 @@
+id: fld.infinite-galois.false-discontinuous.witness
+kind: witness
+cluster: fld-infinite-galois
+status: draft
+title: A sign that no finite layer can see
+gist: A homomorphism to plus and minus one with a dense kernel satisfies the law, but it does not come from an element.
+body: |-
+  Let $L$ be the field generated over $\mathbb Q$ by the square roots of all primes, and let $G=\operatorname{Gal}(L/\mathbb Q)$. By [[fld.infinite-galois.false-index.witness]] there is a subgroup $N$ of index $2$ in $G$ that is dense in $G$. Let $c(\sigma)=1$ for $\sigma\in N$ and $c(\sigma)=-1$ otherwise.
+
+  *The law holds*
+
+  The map $c$ is a homomorphism from $G$ to $\{1,-1\}$. Since $\sigma(\pm1)=\pm1$, we have $c(\sigma\tau)=c(\sigma)\,c(\tau)=c(\sigma)\,\sigma(c(\tau))$.
+
+  *It does not come from an element*
+
+  Suppose that $c(\sigma)=\frac b{\sigma(b)}$ for all $\sigma$, with some $b\ne0$ in $L$. Then $c$ is $1$ on the open subgroup $U=\operatorname{Gal}(L/\mathbb Q(b))$, so $U\subseteq N$. Since $N$ is dense, every coset $\sigma U$ meets $N$. From $U\subseteq N$ we get $\sigma\in N$ for all $\sigma\in G$. This contradicts $N\ne G$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: fld.infinite-galois.false-discontinuous
+requires:
+- atom: fld.infinite-galois.false-discontinuous
+  capability: read
+  reason: Know the claim that is tested.
+- atom: fld.infinite-galois.false-index.witness
+  capability: apply
+  reason: Take the subgroup of index two that is dense.
+parts:
+- id: the-law-holds
+  title: The law holds
+- id: it-does-not-come-from-an-element
+  title: It does not come from an element

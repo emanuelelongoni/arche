@@ -1,0 +1,70 @@
+id: fld.infinite-galois.profinite-groups.proof
+kind: proof
+cluster: fld-infinite-galois
+status: draft
+title: From a small set to a small normal subgroup
+gist: Inside an open and closed neighbourhood of a compact group there is room for a subgroup.
+body: |-
+  *The idea*
+
+  The difficult step is to find subgroups. Let $V$ be open and closed. By compactness one small neighbourhood $W$ of the identity moves no point of $V$ out of $V$. Then products of elements of $W$ also stay in $V$, and they form a subgroup.
+
+  *The argument*
+
+  *Step 1.* If $G$ is compact and $V$ is an open and closed set with $1\in V$, then $V$ contains an open subgroup $H$ of $G$. For every $v\in V$ the product $v\cdot1$ is in the open set $V$. So by continuity there are open sets $A_v\ni v$ and $W_v\ni1$ with $A_vW_v\subseteq V$. The set $V$ is closed in a compact space, so it is compact and is covered by finitely many $A_{v_1},\ldots,A_{v_k}$. Let $W$ be the intersection of $W_{v_1},\ldots,W_{v_k}$, and replace $W$ by $W\cap W^{-1}$. Then $VW\subseteq V$ and $1\in W=W^{-1}$. Let $H$ be the set of all finite products of elements of $W$. It is a subgroup, and it is open because $hW\subseteq H$ for $h\in H$. From $1\in V$ and $VW\subseteq V$ we get $H\subseteq V$.
+
+  *Step 2.* If $G$ is compact, then every open subgroup $H$ contains an open normal subgroup, and open subgroups have finite index. The cosets of $H$ are open, disjoint and cover $G$, so there are finitely many: $g_1H,\ldots,g_kH$. The intersection $N$ of all $gHg^{-1}$ with $g\in G$ is the intersection of the finitely many open groups $g_iHg_i^{-1}$. So $N$ is an open normal subgroup. With the first step (a) implies (b).
+
+  *Step 3.* If (b) holds, then (c) holds. By the second step $G/N$ is finite for $N\in\mathcal N$. The map $\iota:g\mapsto(gN)_N$ is a homomorphism into the limit, and it is continuous because each $gN$ is open. If $g\ne1$, then by the Hausdorff property and (b) some $N\in\mathcal N$ does not contain $g$, so $\iota$ is injective. Let $(g_NN)_N$ be an element of the limit. The sets $g_NN$ are closed. Finitely many of them, for $N_1,\ldots,N_k$, have a common point: for $N'=N_1\cap\cdots\cap N_k$ the element $g_{N'}$ is in all $g_{N_i}N_i$. Since $G$ is compact, all $g_NN$ have a common point $g$, and $\iota(g)=(g_NN)_N$. So $\iota$ is bijective. A closed subset of $G$ is compact, so its image is compact and hence closed in the limit, which is Hausdorff. Therefore $\iota^{-1}$ is continuous.
+
+  *Step 4.* If (c) holds, then (d) holds. The limit is closed in the product, since each condition $g_{N'}N=g_NN$ concerns two coordinates of discrete groups.
+
+  *Step 5.* If (d) holds, then (a) holds. A product of finite groups is compact [[top.compact.tychonoff]], and so is a closed subgroup. In the product every neighbourhood of the identity contains a set given by the conditions $x_i=1$ for finitely many indices $i$. This set is open and closed. Its intersection with the subgroup is open and closed in the subgroup. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.infinite-galois.profinite-groups
+requires:
+- atom: fld.infinite-galois.profinite-groups
+  capability: read
+  reason: Know the four conditions.
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: See that a product of finite groups is compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $G$ is compact and $V$ is an open and closed set with $1\in V$, then $V$ contains an open subgroup
+    $H$ of $G$.
+  title: A subgroup inside an open and closed set
+- id: s2
+  output: If $G$ is compact, then every open subgroup $H$ contains an open normal subgroup, and open subgroups have
+    finite index.
+  title: A normal subgroup
+  after:
+  - s1
+- id: s3
+  output: If (b) holds, then (c) holds.
+  title: The limit
+  after:
+  - s2
+- id: s4
+  output: If (c) holds, then (d) holds.
+  title: The limit is a closed subgroup of a product
+- id: s5
+  output: If (d) holds, then (a) holds.
+  title: Closed subgroups of products
+hypotheses:
+- hypothesis: G is Hausdorff
+  used_in:
+  - s3
+- hypothesis: G is compact, in (a) and (b)
+  used_in:
+  - s1
+  - s2
+  - s3

@@ -1,0 +1,27 @@
+id: fld.infinite-galois.hilbert-ninety
+kind: statement
+cluster: fld-infinite-galois
+status: draft
+title: Hilbert's theorem 90 for infinite extensions and for sums
+gist: A continuous family of weights that fits together under the group comes from one element.
+body: |-
+  Let $L/K$ be a Galois extension with the group $G$, of finite or infinite degree. Give $L$ the discrete topology. So a map $c:G\to L$ is continuous if every $\sigma\in G$ has a neighbourhood on which $c$ is constant.
+
+  (a) Let $c:G\to L\setminus\{0\}$ be continuous with $c(\sigma\tau)=c(\sigma)\,\sigma(c(\tau))$ for all $\sigma,\tau\in G$. Then there is $b\in L$, $b\ne0$, with $c(\sigma)=\dfrac b{\sigma(b)}$ for all $\sigma\in G$.
+
+  (b) Let $a:G\to L$ be continuous with $a(\sigma\tau)=a(\sigma)+\sigma(a(\tau))$ for all $\sigma,\tau\in G$. Then there is $b\in L$ with $a(\sigma)=b-\sigma(b)$ for all $\sigma\in G$.
+
+  (c) Let $L/K$ be finite and $G$ cyclic with the generator $\sigma$. Let $x\in L$ have the trace $\sum_{\tau\in G}\tau(x)=0$. Then there is $b\in L$ with $x=b-\sigma(b)$.
+
+  Conversely every $b$ defines a continuous map by these formulas, because $\sigma(b)$ depends only on the restriction of $\sigma$ to $K(b)$. For a finite extension the topology of $G$ is discrete, and every map is continuous.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.infinite-galois.group
+  capability: read
+  reason: Know the topology on the group.
+- atom: fld.galois.theorem-90
+  capability: recognise
+  reason: Compare with the multiplicative form for finite extensions.

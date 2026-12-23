@@ -1,0 +1,31 @@
+id: fld.infinite-galois.krull
+kind: statement
+cluster: fld-infinite-galois
+status: draft
+title: The Galois correspondence for infinite extensions
+gist: Intermediate fields correspond to closed subgroups, and fields of finite degree to open ones.
+body: |-
+  Let $L/K$ be a Galois extension, of finite or infinite degree, with the group $G=\operatorname{Gal}(L/K)$ in the Krull topology.
+
+  (a) $G$ is a Hausdorff topological group.
+
+  (b) For every intermediate field $M$ the subgroup $\operatorname{Gal}(L/M)$ is closed in $G$, and its fixed field is $M$.
+
+  (c) For every subgroup $H$ of $G$ the group $\operatorname{Gal}(L/L^H)$ is the closure of $H$.
+
+  So $M\mapsto\operatorname{Gal}(L/M)$ and $H\mapsto L^H$ are inverse bijections between the intermediate fields and the closed subgroups of $G$. They reverse inclusions.
+
+  (d) $[M:K]$ is finite if and only if $\operatorname{Gal}(L/M)$ is open. In this case the index of $\operatorname{Gal}(L/M)$ in $G$ is $[M:K]$.
+
+  (e) $M/K$ is Galois if and only if $\operatorname{Gal}(L/M)$ is a normal subgroup. In this case $G/\operatorname{Gal}(L/M)\cong\operatorname{Gal}(M/K)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: fld.infinite-galois.group
+  capability: read
+  reason: Know the Krull topology.
+- atom: fld.galois.correspondence
+  capability: recognise
+  reason: Compare with the correspondence for finite extensions, where every subgroup occurs.

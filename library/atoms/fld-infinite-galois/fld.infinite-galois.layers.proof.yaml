@@ -1,0 +1,74 @@
+id: fld.infinite-galois.layers.proof
+kind: proof
+cluster: fld-infinite-galois
+status: draft
+title: Adjoin all roots, and extend as far as possible
+gist: A maximal extension of a homomorphism is defined everywhere, because minimal polynomials split in the large
+  field.
+body: |-
+  *The idea*
+
+  A homomorphism can be extended to one more element $\alpha$ if the image of the minimal polynomial of $\alpha$ has a root in $L$. This is always so, since all conjugates of $\alpha$ are in $L$. So nothing stops the extension before all of $L$ is reached.
+
+  *The argument*
+
+  *Step 1.* Every finite subset of $L$ is contained in an intermediate field $E$ for which $E/K$ is finite and Galois. Let $f_1,\ldots,f_k$ be the different minimal polynomials over $K$ of the given elements. They split over $L$ and have simple roots, and two different ones have no common root. Let $E$ be generated over $K$ by all their roots. It is a splitting field of the separable polynomial $f_1\cdots f_k$, so $E/K$ is finite and Galois [[fld.galois.equivalent]]. For the empty set take $E=K$.
+
+  *Step 2.* For every homomorphism $\tau:M\to L$ that fixes $K$ there is a homomorphism $L\to L$ that extends $\tau$. Order the pairs $(M',\tau')$, where $M\subseteq M'\subseteq L$ and $\tau':M'\to L$ extends $\tau$, by extension. The union of a chain is again such a pair. So by [[grp.order.zorn]] there is a maximal pair $(M',\tau')$. Suppose that $\alpha\in L$ is not in $M'$. Let $f$ and $g$ be the minimal polynomials of $\alpha$ over $K$ and over $M'$. Then $g$ divides $f$. Apply $\tau'$ to the coefficients: $\tau'(g)$ divides $\tau'(f)=f$, and $f$ splits over $L$. So $\tau'(g)$ has a root $\beta\in L$. Then $\alpha\mapsto\beta$ defines a homomorphism $M'(\alpha)=M'[X]/(g)\to L$ that extends $\tau'$. This contradicts the maximality. So $M'=L$.
+
+  *Step 3.* Every homomorphism $\sigma:L\to L$ that fixes $K$ is bijective. It is injective, since $L$ is a field. For $\alpha\in L$ let $f$ be the minimal polynomial over $K$. Then $\sigma$ maps the finite set of roots of $f$ in $L$ injectively into itself. So it permutes these roots, and $\alpha$ is in the image. With the second step this proves (b).
+
+  *Step 4.* If $M/K$ is Galois, then $\sigma(M)=M$ for all $\sigma\in\operatorname{Gal}(L/K)$, and restriction to $M$ is a surjective homomorphism with the kernel $\operatorname{Gal}(L/M)$. For $\alpha\in M$ all roots of the minimal polynomial of $\alpha$ are in $M$, and $\sigma$ permutes them. So $\sigma(M)=M$. Hence the restriction is defined, and it is a homomorphism with the stated kernel. By (b) every element of $\operatorname{Gal}(M/K)$, seen as a homomorphism $M\to L$, is a restriction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.infinite-galois.layers
+requires:
+- atom: fld.infinite-galois.layers
+  capability: read
+  reason: Know the three assertions.
+- atom: fld.galois.equivalent
+  capability: apply
+  reason: See that the splitting field of a separable polynomial is Galois.
+- atom: grp.order.zorn
+  capability: apply
+  reason: Find a maximal extension of the homomorphism.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every finite subset of $L$ is contained in an intermediate field $E$ for which $E/K$ is finite and Galois.
+  title: A finite Galois field around a finite set
+- id: s2
+  output: For every homomorphism $\tau:M\to L$ that fixes $K$ there is a homomorphism $L\to L$ that extends $\tau$.
+  title: A maximal extension is defined on L
+- id: s3
+  output: Every homomorphism $\sigma:L\to L$ that fixes $K$ is bijective.
+  title: An injective map of L into itself is onto
+  after:
+  - s2
+- id: s4
+  output: If $M/K$ is Galois, then $\sigma(M)=M$ for all $\sigma\in\operatorname{Gal}(L/K)$, and restriction to
+    $M$ is a surjective homomorphism with the kernel $\operatorname{Gal}(L/M)$.
+  title: Restriction to a Galois subextension
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: every element of L is separable over K
+  used_in:
+  - s1
+- hypothesis: minimal polynomials over K split over L
+  used_in:
+  - s1
+  - s2
+  - s4
+- hypothesis: every element of L is algebraic over K
+  used_in:
+  - s1
+  - s2
+  - s3

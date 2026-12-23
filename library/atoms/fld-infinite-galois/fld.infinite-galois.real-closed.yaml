@@ -1,0 +1,26 @@
+id: fld.infinite-galois.real-closed
+kind: statement
+cluster: fld-infinite-galois
+status: draft
+title: Fields that are almost algebraically closed
+gist: If an algebraically closed field is a finite proper extension of a subfield, then the subfield behaves like
+  the real numbers.
+body: |-
+  Let $C$ be an algebraically closed field, and let $R\subsetneq C$ be a subfield with $[C:R]$ finite. Then the following hold.
+
+  (a) $R$ has characteristic $0$, $-1$ is not a square in $R$, and $C=R(i)$ with $i^2=-1$. In particular $[C:R]=2$.
+
+  (b) For every $a\ne0$ in $R$ exactly one of $a$ and $-a$ is a square in $R$. The relation $x\le y$, defined by "$y-x$ is a square in $R$", is an order of the field $R$, and it is the only one.
+
+  So $R$ is real closed. For $C=\mathbb C$ the field $R$ need not be $\mathbb R$, but it is always real closed. The theorem is due to Artin and Schreier.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.real.closed
+  capability: recognise
+  reason: See the conclusion as the definition of a real closed field.
+- atom: logic.real.orders
+  capability: read
+  reason: Know what an order of a field is.

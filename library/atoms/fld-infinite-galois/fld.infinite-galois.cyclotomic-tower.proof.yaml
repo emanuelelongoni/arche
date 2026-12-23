@@ -1,0 +1,66 @@
+id: fld.infinite-galois.cyclotomic-tower.proof
+kind: proof
+cluster: fld-infinite-galois
+status: draft
+title: Read the exponent on each layer
+gist: On each layer an automorphism is an exponent modulo a power of p, and these exponents fit together.
+body: |-
+  *The idea*
+
+  An automorphism sends a root of unity of order $p^n$ to another one, so it raises it to a power. The exponent matters only modulo $p^n$. When $n$ grows, more digits of the exponent become visible.
+
+  *The argument*
+
+  For $n\ge0$ let $\zeta_n=e^{2\pi i/p^n}$. Then $\zeta_{n+1}^p=\zeta_n$, and $Q_n=\mathbb Q(\zeta_n)$.
+
+  *Step 1.* The extension $Q_\infty/\mathbb Q$ is Galois, and for every $\sigma$ in its group there is exactly one $\chi(\sigma)\in\mathbb Z_p$ with $\sigma(\zeta)=\zeta^{\chi(\sigma)}$ for all $\zeta$ of $p$-power order. It is a unit, and $\chi$ is a homomorphism. Each $Q_n/\mathbb Q$ is Galois by [[fld.galois.cyclotomic]], and $Q_\infty$ is their union. So all minimal polynomials split over $Q_\infty$. For each $n$ there is a unique $r_n$ with $0\le r_n<p^n$ and $\sigma(\zeta_n)=\zeta_n^{r_n}$. Raise $\sigma(\zeta_{n+1})=\zeta_{n+1}^{r_{n+1}}$ to the power $p$. This gives $\sigma(\zeta_n)=\zeta_n^{r_{n+1}}$, so $r_{n+1}\equiv r_n\pmod{p^n}$. By [[nt.padic.inverse-limit]] there is exactly one $\chi(\sigma)\in\mathbb Z_p$ with $\chi(\sigma)\equiv r_n\pmod{p^n}$ for all $n$. Every $\zeta$ with $\zeta^{p^n}=1$ is a power of $\zeta_n$, so $\sigma(\zeta)=\zeta^{\chi(\sigma)}$. From $\sigma\tau(\zeta)=\sigma(\zeta^{\chi(\tau)})=\zeta^{\chi(\sigma)\chi(\tau)}$ and the uniqueness we get $\chi(\sigma\tau)=\chi(\sigma)\chi(\tau)$. Since $\chi(1)=1$, the number $\chi(\sigma)$ has the inverse $\chi(\sigma^{-1})$.
+
+  *Step 2.* The map $\chi$ is bijective onto $\mathbb Z_p^\times$. If $\chi(\sigma)=1$, then $\sigma$ fixes all $\zeta_n$, so $\sigma=1$. Let $u\in\mathbb Z_p^\times$, and let $r_n$ be an integer with $r_n\equiv u\pmod{p^n}$. Since $u$ is a unit, $p$ does not divide $r_n$ for $n\ge1$. By [[fld.galois.cyclotomic]] there is $\sigma_n\in\operatorname{Gal}(Q_n/\mathbb Q)$ with $\sigma_n(\zeta_n)=\zeta_n^{r_n}$. The restriction of $\sigma_{n+1}$ to $Q_n$ sends $\zeta_n=\zeta_{n+1}^p$ to $\zeta_n^{r_{n+1}}=\zeta_n^{r_n}$, so it is $\sigma_n$. The $\sigma_n$ together define an automorphism $\sigma$ of the union $Q_\infty$, and $\chi(\sigma)=u$.
+
+  *Step 3.* For $n\ge1$ the group $\operatorname{Gal}(Q_\infty/Q_n)$ is $\chi^{-1}(1+p^n\mathbb Z_p)$, and $\chi$ is a homeomorphism. An automorphism fixes $Q_n$ exactly when it fixes $\zeta_n$, that is when $\chi(\sigma)\equiv1\pmod{p^n}$. Every element of $Q_\infty$ is in some $Q_n$. So the sets $\sigma\operatorname{Gal}(Q_\infty/Q_n)$ are a basis at $\sigma$ in the Krull topology. Their images are the sets $\chi(\sigma)(1+p^n\mathbb Z_p)=\chi(\sigma)+p^n\mathbb Z_p$, because $\chi(\sigma)$ is a unit. For $n\ge1$ these are a basis at $\chi(\sigma)$ in $\mathbb Z_p^\times$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.infinite-galois.cyclotomic-tower
+requires:
+- atom: fld.infinite-galois.cyclotomic-tower
+  capability: read
+  reason: Know the character.
+- atom: fld.galois.cyclotomic
+  capability: apply
+  reason: Know that every unit modulo $p^n$ occurs as an exponent.
+- atom: nt.padic.inverse-limit
+  capability: apply
+  reason: Join compatible residues to one $p$-adic integer.
+- atom: fld.infinite-galois.profinite
+  capability: apply
+  reason: Join compatible automorphisms to one, and compare the topologies.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The extension $Q_\infty/\mathbb Q$ is Galois, and for every $\sigma$ in its group there is exactly one
+    $\chi(\sigma)\in\mathbb Z_p$ with $\sigma(\zeta)=\zeta^{\chi(\sigma)}$ for all $\zeta$ of $p$-power order.
+  title: The exponent of an automorphism
+- id: s2
+  output: The map $\chi$ is bijective onto $\mathbb Z_p^\times$.
+  title: The character is bijective
+  after:
+  - s1
+- id: s3
+  output: For $n\ge1$ the group $\operatorname{Gal}(Q_\infty/Q_n)$ is $\chi^{-1}(1+p^n\mathbb Z_p)$, and $\chi$
+    is a homeomorphism.
+  title: The topology and the subgroups
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: p is prime
+  used_in:
+  - s1
+  - s2
+  - s3

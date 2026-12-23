@@ -1,0 +1,68 @@
+id: fld.infinite-galois.profinite.proof
+kind: proof
+cluster: fld-infinite-galois
+status: draft
+title: Glue the automorphisms of the layers
+gist: A compatible family defines one automorphism of the union, and compactness comes from a product of finite
+  sets.
+body: |-
+  *The idea*
+
+  The field $L$ is the union of its finite Galois layers, and any two layers lie in a third one. So to give a map on $L$ is to give maps on the layers that agree where they overlap.
+
+  *The argument*
+
+  *Step 1.* The map $\sigma\mapsto(\sigma|_E)_E$ is an isomorphism of $G$ onto the limit. The restrictions of $\sigma$ are compatible, and restriction respects products. If all restrictions are the identity, then $\sigma$ is the identity, because by [[fld.infinite-galois.layers]] every element lies in some $E\in\mathcal E$. Let $(\sigma_E)$ be a compatible family. For $\alpha\in L$ choose $E\in\mathcal E$ with $\alpha\in E$ and put $\sigma(\alpha)=\sigma_E(\alpha)$. This does not depend on $E$: two layers $E$ and $E'$ lie in a third one $E''$, and $\sigma_E(\alpha)=\sigma_{E''}(\alpha)=\sigma_{E'}(\alpha)$. In the same way two elements lie in one layer, so $\sigma$ respects sums and products. The family $(\sigma_E^{-1})$ gives the inverse of $\sigma$. So $\sigma\in G$.
+
+  *Step 2.* The map of the first step is a homeomorphism. A basis at $\sigma$ in $G$ is given by the sets of all $\tau$ with $\tau|_E=\sigma|_E$ for one $E\in\mathcal E$. A basis at $(\sigma_E)$ in the limit is given by the conditions $\tau_{E_i}=\sigma_{E_i}$ for finitely many $E_1,\ldots,E_k\in\mathcal E$. Such a set contains the set given by one condition for a layer $E\supseteq E_1,\ldots,E_k$. So the two topologies agree.
+
+  *Step 3.* $G$ is compact, and the sets $\sigma\operatorname{Gal}(L/E)$ with $E\in\mathcal E$ are open and closed. The product of the finite groups is compact [[top.compact.tychonoff]]. The limit is closed in it: each condition $\sigma_{E'}|_E=\sigma_E$ concerns two coordinates and defines a closed set, and the limit is the intersection of these sets. A closed subset of a compact space is compact. The sets $\sigma\operatorname{Gal}(L/E)$ are open, and the complement of one of them is a union of others. By definition they form a basis at $\sigma$.
+
+  *Step 4.* A subgroup $U$ of $G$ is open if and only if it is closed and has finite index. If $U$ is open, then its cosets are open and disjoint and cover the compact space $G$. So there are finitely many, and $U$, the complement of the union of the others, is closed. If $U$ is closed with finite index, then the union of the other cosets is a finite union of closed sets. So its complement $U$ is open. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.infinite-galois.profinite
+requires:
+- atom: fld.infinite-galois.profinite
+  capability: read
+  reason: Know the limit and its topology.
+- atom: fld.infinite-galois.layers
+  capability: apply
+  reason: Put any finite set of elements into one finite Galois layer.
+- atom: top.compact.tychonoff
+  capability: apply
+  reason: See that the product of the finite groups is compact.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\sigma\mapsto(\sigma|_E)_E$ is an isomorphism of $G$ onto the limit.
+  title: The map is bijective
+- id: s2
+  output: The map of the first step is a homeomorphism.
+  title: The map is a homeomorphism
+  after:
+  - s1
+- id: s3
+  output: $G$ is compact, and the sets $\sigma\operatorname{Gal}(L/E)$ with $E\in\mathcal E$ are open and closed.
+  title: Compactness
+  after:
+  - s2
+- id: s4
+  output: A subgroup $U$ of $G$ is open if and only if it is closed and has finite index.
+  title: Open and closed subgroups
+  after:
+  - s3
+hypotheses:
+- hypothesis: L/K is Galois
+  used_in:
+  - s1
+  - s2
+- hypothesis: the groups of the layers are finite
+  used_in:
+  - s3

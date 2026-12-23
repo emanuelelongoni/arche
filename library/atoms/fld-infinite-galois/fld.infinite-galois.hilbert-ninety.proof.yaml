@@ -1,0 +1,81 @@
+id: fld.infinite-galois.hilbert-ninety.proof
+kind: proof
+cluster: fld-infinite-galois
+status: draft
+title: Descend to a finite layer
+gist: A continuous family with this law takes its values in a finite layer and depends only on the restriction to
+  it.
+body: |-
+  *The idea*
+
+  A continuous map on $G$ is constant near the identity. The law for $c(\sigma\tau)$ then makes it constant on all cosets of an open subgroup. So $c$ is really a map on the group of a finite layer, where the theorem is known.
+
+  *The argument*
+
+  *Step 1.* If $L/K$ is finite and $a(\sigma\tau)=a(\sigma)+\sigma(a(\tau))$ for all $\sigma,\tau$, then there is $b\in L$ with $a(\sigma)=b-\sigma(b)$ for all $\sigma$. By [[fld.galois.independence]] the sum $\sum_\tau\tau$ is not the zero map. So there is $z\in L$ with $t=\sum_\tau\tau(z)\ne0$. The element $t$ is fixed by $G$, so $t\in K$, and $y=\frac zt$ has $\sum_\tau\tau(y)=1$. Put $b=\sum_\tau a(\tau)\,\tau(y)$. Then
+  $$\sigma(b)=\sum_\tau\sigma(a(\tau))\,\sigma\tau(y)=\sum_\tau\bigl(a(\sigma\tau)-a(\sigma)\bigr)\sigma\tau(y)=b-a(\sigma).$$
+
+  *Step 2.* For a map $c$ as in (a) there is an intermediate field $E$, finite and Galois over $K$, such that $c$ has values in $E$ and $c(\sigma)$ depends only on the restriction of $\sigma$ to $E$. The same holds for a map $a$ as in (b). From $c(1)=c(1)\,c(1)$ we get $c(1)=1$. Since $c$ is continuous, it is $1$ on $U=\operatorname{Gal}(L/E)$ for some $E$ of finite degree. By [[fld.infinite-galois.layers]] we may enlarge $E$ and assume that $E/K$ is Galois. Then $U$ is normal. For $\sigma\in G$ and $\tau\in U$
+  $$c(\sigma\tau)=c(\sigma)\,\sigma(1)=c(\sigma).$$
+  So $c$ is constant on $\sigma U$. Also $\tau\sigma=\sigma(\sigma^{-1}\tau\sigma)\in\sigma U$. Hence $c(\sigma)=c(\tau\sigma)=c(\tau)\,\tau(c(\sigma))=\tau(c(\sigma))$. So $c(\sigma)$ is fixed by all $\tau\in U$, and the fixed field of $U$ is $E$ [[fld.infinite-galois.krull]]. For $a$ the argument is the same, with $a(1)=0$.
+
+  *Step 3.* The assertions (a) and (b) hold. By the second step $c$ defines a map $\bar c:\operatorname{Gal}(E/K)\to E\setminus\{0\}$ with the same law, since every element of $\operatorname{Gal}(E/K)$ is a restriction [[fld.infinite-galois.layers]]. By [[fld.galois.theorem-90]] there is $b\in E$, $b\ne0$, with $\bar c(\rho)=\frac b{\rho(b)}$ for all $\rho$. So $c(\sigma)=\frac b{\sigma(b)}$ for all $\sigma\in G$. For $a$ use the first step instead.
+
+  *Step 4.* The assertion (c) holds. Let $n$ be the order of $\sigma$. For $i\ge0$ put $a(\sigma^i)=x+\sigma(x)+\cdots+\sigma^{i-1}(x)$. This depends only on $\sigma^i$, because the sum of $n$ consecutive terms is the trace $0$. And $a(\sigma^{i+j})=a(\sigma^i)+\sigma^i(a(\sigma^j))$. By the first step there is $b$ with $x=a(\sigma)=b-\sigma(b)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: fld.infinite-galois.hilbert-ninety
+requires:
+- atom: fld.infinite-galois.hilbert-ninety
+  capability: read
+  reason: Know the laws for $c$ and $a$.
+- atom: fld.galois.theorem-90
+  capability: apply
+  reason: Solve the multiplicative problem on a finite layer.
+- atom: fld.galois.independence
+  capability: apply
+  reason: Find an element with trace $1$.
+- atom: fld.infinite-galois.layers
+  capability: apply
+  reason: Restrict to a finite Galois layer.
+- atom: fld.infinite-galois.krull
+  capability: apply
+  reason: Know that the fixed field of $\operatorname{Gal}(L/E)$ is $E$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $L/K$ is finite and $a(\sigma\tau)=a(\sigma)+\sigma(a(\tau))$ for all $\sigma,\tau$, then there is
+    $b\in L$ with $a(\sigma)=b-\sigma(b)$ for all $\sigma$.
+  title: The additive form for a finite extension
+- id: s2
+  output: For a map $c$ as in (a) there is an intermediate field $E$, finite and Galois over $K$, such that $c$
+    has values in $E$ and $c(\sigma)$ depends only on the restriction of $\sigma$ to $E$.
+  title: Descent to a finite layer
+- id: s3
+  output: The assertions (a) and (b) hold.
+  title: Both forms in general
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The assertion (c) holds.
+  title: The cyclic form
+  after:
+  - s1
+hypotheses:
+- hypothesis: c and a are continuous
+  used_in:
+  - s2
+- hypothesis: the law for c(στ) and a(στ)
+  used_in:
+  - s1
+  - s2
+- hypothesis: G is cyclic and the trace of x is 0, in (c)
+  used_in:
+  - s4

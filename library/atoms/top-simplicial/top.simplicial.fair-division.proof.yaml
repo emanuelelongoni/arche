@@ -1,0 +1,51 @@
+id: top.simplicial.fair-division.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Ask a different person at each corner
+gist: In a subdivided simplex the corners can be given to persons such that each small simplex contains all persons.
+body: |-
+  *The idea*
+
+  This is a proof by Simmons. The divisions form a simplex. Label each corner of a small simplex by the piece that its owner likes best.
+
+  *The argument*
+
+  *Step 1.* The vertices of the $r$-th barycentric subdivision with $r\ge1$ can be given to the persons $0,\ldots,n$ such that the $n+1$ vertices of each small simplex of dimension $n$ belong to different persons. Give $b_\sigma$ to the person $\dim\sigma$. The vertices of a small simplex are the centres of a chain with the dimensions $0,\ldots,n$.
+
+  *Step 2.* There is a small simplex whose vertices $x^{(0)},\ldots,x^{(n)}$, where $x^{(j)}$ belongs to the person $j$, have different labels $\pi(j)$, such that person $j$ likes the piece $\pi(j)$ best for the division $x^{(j)}$. Label each vertex by a piece that its owner likes best. By (1) this piece has a positive length. So the condition of [[top.simplicial.sperner]] is satisfied.
+
+  *Step 3.* Do this for all $r$. For infinitely many $r$ the bijection $\pi$ is the same, and for a subsequence the vertices converge to one division $x$, since the small simplices have diameters that tend to $0$. By (2) each person $j$ likes the piece $\pi(j)$ best for $x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.fair-division
+requires:
+- atom: top.simplicial.sperner
+  capability: apply
+  reason: Find a small simplex with all labels.
+- atom: top.simplicial.brouwer.proof
+  capability: apply
+  reason: Know that repeated subdivision makes all simplices small.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The vertices of the $r$-th barycentric subdivision with $r\ge1$ can be given to the persons $0,\ldots,n$
+    such that the $n+1$ vertices of each small simplex of dimension $n$ belong to different persons.
+  title: Owners
+- id: s2
+  output: There is a small simplex whose vertices $x^{(0)},\ldots,x^{(n)}$, where $x^{(j)}$ belongs to the person
+    $j$, have different labels $\pi(j)$, such that person $j$ likes the piece $\pi(j)$ best for the division $x^{(j)}$.
+  title: Labels
+  after:
+  - s1
+- id: s3
+  output: Do this for all $r$.
+  title: The limit
+  after:
+  - s2

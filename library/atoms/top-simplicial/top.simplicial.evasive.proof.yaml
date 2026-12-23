@@ -1,0 +1,45 @@
+id: top.simplicial.evasive.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Collapse the link first
+gist: Each collapse of the link gives a collapse of the simplices that contain the vertex.
+body: |-
+  *The idea*
+
+  The simplices that contain $v$ are $\{v\}$ and $\sigma\cup\{v\}$ with $\sigma\in\operatorname{lk}(v)$.
+
+  *The argument*
+
+  *Step 1.* If $\operatorname{lk}(v)$ is collapsible, $K$ collapses to $\operatorname{del}(v)$. Let a step in the collapse of the link remove $\sigma\subset\tau$. Then remove $\sigma\cup\{v\}$ and $\tau\cup\{v\}$ from $K$. This is allowed, because the simplices that contain $\sigma\cup\{v\}$ correspond to those of the link that contain $\sigma$. At the end the link is a single vertex $w$. Then $\{v,w\}$ is the only simplex larger than $\{v\}$ that contains $v$. Remove $\{v\}$ and $\{v,w\}$.
+
+  *Step 2.* Use induction on the number of vertices. For a nonevasive $K$ with more than one vertex choose $v$ as in the definition. By induction $\operatorname{lk}(v)$ and $\operatorname{del}(v)$ are collapsible. So $K$ collapses to $\operatorname{del}(v)$, and this to a vertex. $\blacksquare$
+
+  *Remarks*
+
+  The name comes from a game. Someone thinks of a set $A\subseteq V$, and we want to find out whether $A$ is a simplex or empty by questions "is $v$ in $A$?". For a nonevasive complex we can always avoid at least one question: ask for the vertex $v$ of the definition. The answer no leads to $\operatorname{del}(v)$, and yes leads to $\operatorname{lk}(v)$. For a single vertex no question is needed.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.evasive
+requires:
+- atom: top.simplicial.collapse
+  capability: apply
+  reason: Collapse step by step.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $\operatorname{lk}(v)$ is collapsible, $K$ collapses to $\operatorname{del}(v)$.
+  title: Remove one vertex
+- id: s2
+  output: Use induction on the number of vertices.
+  title: Induction
+  after:
+  - s1

@@ -1,0 +1,51 @@
+id: top.simplicial.brouwer.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Which coordinate does not grow?
+gist: Label each point by a coordinate that the map does not increase, and a small simplex with all labels is almost
+  fixed.
+body: |-
+  *The idea*
+
+  The coordinates of a point of the simplex have the sum $1$, and so do those of its image. So not all coordinates can grow. If no coordinate grows, none of them changes.
+
+  *The argument*
+
+  *Step 1.* If all simplices of a complex in $\mathbb R^n$ have a diameter of at most $\delta$, those of the barycentric subdivision have a diameter of at most $\frac n{n+1}\delta$. The diameter is the largest distance of two vertices. Let $\sigma\subset\tau$ have $s<t\le n+1$ vertices. Then $b_\tau-b_\sigma=\frac{t-s}t(b'-b_\sigma)$, where $b'$ is the centre of the vertices in $\tau$ but not in $\sigma$. As $b'$ and $b_\sigma$ are means of vertices, $|b'-b_\sigma|\le\delta$, and $\frac{t-s}t\le\frac{t-1}t\le\frac n{n+1}$.
+
+  *Step 2.* The theorem holds if $C$ is the simplex of all $x=(x_0,\ldots,x_n)$ with $x_i\ge0$ and $\sum x_i=1$. For $x\in C$ there is $i$ with $x_i>0$ and $f(x)_i\le x_i$, since otherwise $1\ge\sum_{x_i>0}f(x)_i>\sum_{x_i>0}x_i=1$. Take such an $i$ as the label of $x$. It is a vertex of the smallest face containing $x$. By [[top.simplicial.sperner]] the $r$-th subdivision has a simplex with vertices $x^{(0)},\ldots,x^{(n)}$ such that $f(x^{(i)})_i\le x^{(i)}_i$. For a subsequence of the numbers $r$ these vertices converge, by the first step all to the same point $x$. By continuity $f(x)_i\le x_i$ for all $i$. As both sums are $1$, $f(x)=x$.
+
+  *Step 3.* The theorem holds for every $C$. Let $\Delta\supseteq C$ be a simplex of dimension $n$ in $\mathbb R^n$. For $y\in\Delta$ let $p(y)$ be the point of $C$ nearest to $y$, by [[ana.measure.projection]] (a). The map $p$ is continuous: if $y_k\to y$ and $p(y_k)\to c$ for a subsequence, then $|y-c|\le|y-c'|$ for all $c'\in C$, so $c=p(y)$, and $C$ is compact. The simplex is mapped to the one in the second step by a bijection that is affine in both directions. So $f\circ p:\Delta\to C\subseteq\Delta$ has a fixed point $x$. Then $x\in C$, $p(x)=x$ and $f(x)=x$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.brouwer
+requires:
+- atom: top.simplicial.sperner
+  capability: apply
+  reason: Find small simplices with all labels.
+- atom: ana.measure.projection
+  capability: apply
+  reason: Map a large simplex to the convex set.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If all simplices of a complex in $\mathbb R^n$ have a diameter of at most $\delta$, those of the barycentric
+    subdivision have a diameter of at most $\frac n{n+1}\delta$.
+  title: Subdivisions become small
+- id: s2
+  output: The theorem holds if $C$ is the simplex of all $x=(x_0,\ldots,x_n)$ with $x_i\ge0$ and $\sum x_i=1$.
+  title: The case of a simplex
+  after:
+  - s1
+- id: s3
+  output: The theorem holds for every $C$.
+  title: Convex sets
+  after:
+  - s2

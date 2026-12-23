@@ -1,0 +1,43 @@
+id: x.top.simplicial.skeleton.solution
+kind: solution
+cluster: top-simplicial
+status: draft
+title: Cut off a full simplex
+gist: Below the top degree nothing changes, and in the top degree the cycles are counted by an alternating sum.
+body: |-
+  *The answer*
+
+  Only $\widetilde H_k(K)$ is not always $0$. It is free of rank $\binom{n-1}{k+1}$.
+
+  *The argument*
+
+  Let $\Delta$ be the complex of all nonempty subsets of $\{1,\ldots,n\}$. By [[top.simplicial.cone]] its reduced complex is exact.
+
+  *Step 1.* We have $\widetilde H_j(K)=0$ for $j<k$, because $K$ and $\Delta$ have the same chains up to the degree $k$. There are no chains of degree greater than $k$ in $K$.
+
+  *Step 2.* The module $\widetilde H_k(K)$ is the kernel $Z_k$ of $\partial$ on $C_k(\Delta)$, and it is free of rank $\binom{n-1}{k+1}$. Consider the sets that contain $1$. The elements $\partial[1,v_0,\ldots,v_k]$ with $1<v_0<\cdots<v_k$ lie in $Z_k$. In each of them $[v_0,\ldots,v_k]$ is the only simplex without $1$. So they are independent. If $z\in Z_k$, subtract a combination of them such that all simplices of the difference $z'$ contain $1$. Write $z'=\sum c_\tau[1,\tau]$. In $\partial z'$ the simplices without $1$ give $\sum c_\tau[\tau]=0$. So $z'=0$. There are $\binom{n-1}{k+1}$ such elements. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+solves: x.top.simplicial.skeleton
+requires:
+- atom: top.simplicial.cone
+  capability: apply
+  reason: Know that the full simplex has no reduced homology.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\widetilde H_j(K)=0$ for $j<k$, because $K$ and $\Delta$ have the same chains up to the degree
+    $k$.
+  title: Low degrees
+- id: s2
+  output: The module $\widetilde H_k(K)$ is the kernel $Z_k$ of $\partial$ on $C_k(\Delta)$, and it is free of rank
+    $\binom{n-1}{k+1}$.
+  title: The top degree
+  after:
+  - s1

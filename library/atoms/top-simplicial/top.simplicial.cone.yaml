@@ -1,0 +1,18 @@
+id: top.simplicial.cone
+kind: statement
+cluster: top-simplicial
+status: draft
+title: Cones have no holes
+gist: If every simplex can be joined with one fixed vertex, the reduced homology vanishes.
+body: |-
+  Let $K$ be a simplicial complex with a vertex $a$ such that $\sigma\cup\{a\}\in K$ for every $\sigma\in K$. Such a complex is called a *cone* with the *apex* $a$. Then $\widetilde H_n(K)=0$ for all $n$. So $H_0(K)\cong R$ and $H_n(K)=0$ for $n\ge1$.
+
+  Let $V$ have $m+1\ge2$ elements, and let $\partial\Delta^m$ be the set of all nonempty subsets of $V$ except $V$. Then $\widetilde H_{m-1}(\partial\Delta^m)\cong R$, and the other reduced homology modules are $0$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.complex
+  capability: read
+  reason: Know reduced homology.

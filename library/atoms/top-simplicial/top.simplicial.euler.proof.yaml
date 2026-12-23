@@ -1,0 +1,38 @@
+id: top.simplicial.euler.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Traces add along subspaces
+gist: Cycles, boundaries and homology divide the trace, and the boundaries cancel in the alternating sum.
+body: |-
+  *The idea*
+
+  The first formula is the second one for the identity, up to the characteristic of the field. The argument is the same, with dimensions in place of traces.
+
+  *The argument*
+
+  Let $Z_n$ be the kernel of $\partial$ in $C_n$ and $B_n=\partial C_{n+1}$. The map $\varphi_*$ commutes with $\partial$, so it maps these spaces to themselves.
+
+  *Step 1.* With $t(W)$ for the trace of $\varphi_*$ on $W$ we have $t(C_n)=t(B_n)+t(H_n)+t(B_{n-1})$. If a linear map preserves a subspace $U\subseteq W$, its trace on $W$ is the sum of the traces on $U$ and on $W/U$, as one sees in a basis of $W$ that contains one of $U$. Further $Z_n/B_n=H_n$, and $C_n/Z_n\cong B_{n-1}$ by $\partial$.
+
+  *Step 2.* In the alternating sum over $n$ the numbers $t(B_n)$ cancel, because each one appears for $n$ and for $n+1$. The same argument with dimensions gives the first formula. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.euler
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $t(W)$ for the trace of $\varphi_*$ on $W$ we have $t(C_n)=t(B_n)+t(H_n)+t(B_{n-1})$.
+  title: One degree
+- id: s2
+  output: In the alternating sum over $n$ the numbers $t(B_n)$ cancel, because each one appears for $n$ and for
+    $n+1$.
+  title: The alternating sum
+  after:
+  - s1

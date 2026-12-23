@@ -1,0 +1,18 @@
+id: top.simplicial.lefschetz
+kind: statement
+cluster: top-simplicial
+status: draft
+title: Lefschetz' fixed point theorem for simplicial maps
+gist: If an alternating sum of traces is not zero, the map has a fixed point.
+body: |-
+  Let $\varphi:K\to K$ be a simplicial map, and let $|\varphi|:|K|\to|K|$ be the map with $|\varphi|(x)(w)=\sum_{\varphi(v)=w}x(v)$. Let
+  $$L(\varphi)=\sum_{n\ge0}(-1)^n\operatorname{tr}\bigl(\varphi_*:H_n(K;\mathbb Q)\to H_n(K;\mathbb Q)\bigr).$$
+  If $L(\varphi)\ne0$, there is a simplex $\sigma$ with $\varphi(\sigma)=\sigma$, and $|\varphi|$ has a fixed point.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.euler
+  capability: read
+  reason: Know the trace formula.

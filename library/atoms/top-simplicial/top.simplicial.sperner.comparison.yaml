@@ -1,0 +1,21 @@
+id: top.simplicial.sperner.comparison
+kind: comparison
+cluster: top-simplicial
+status: draft
+title: Doors or degrees
+gist: One proof counts modulo two, and the other one counts with signs and finds exactly one.
+body: |-
+  The proof [[top.simplicial.sperner.proof-by-counting-doors]] needs no algebra. It also gives a way to find a room with all labels: enter through a door on the boundary, and go on through the other door of each room. One arrives at such a room or leaves again, and since the number of doors on the boundary is odd, one of the walks ends inside.
+
+  The proof [[top.simplicial.sperner.proof-by-chains]] explains the lemma: the labels describe a map of the simplex to itself that preserves all faces, and such a map covers the simplex once. It gives more, namely that the rooms with all labels in the right orientation are one more than those in the wrong one.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+compares:
+- top.simplicial.sperner.proof-by-counting-doors
+- top.simplicial.sperner.proof-by-chains
+requires:
+- atom: top.simplicial.sperner
+  capability: read
+  reason: Know Sperner's lemma.

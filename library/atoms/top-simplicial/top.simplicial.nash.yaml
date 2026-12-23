@@ -1,0 +1,19 @@
+id: top.simplicial.nash
+kind: statement
+cluster: top-simplicial
+status: draft
+title: Nash's theorem
+gist: In every game with finitely many players and moves there are mixed strategies from which nobody wants to depart
+  alone.
+body: |-
+  Let there be $m\ge1$ players. Player $i$ has a nonempty finite set $S_i$ of moves and a payoff function $u_i:S_1\times\cdots\times S_m\to\mathbb R$. A *mixed strategy* of player $i$ is a function $p_i:S_i\to[0,1]$ with the sum $1$. For $p=(p_1,\ldots,p_m)$ let $u_i(p)=\sum_su_i(s)p_1(s_1)\cdots p_m(s_m)$ be the mean payoff.
+
+  There is $p$ such that for each player $i$ and each mixed strategy $q_i$ the payoff $u_i$ does not become larger if $p_i$ is replaced by $q_i$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: top.simplicial.brouwer
+  capability: read
+  reason: Know the fixed point theorem.

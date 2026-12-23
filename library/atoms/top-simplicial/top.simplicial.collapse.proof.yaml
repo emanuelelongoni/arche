@@ -1,0 +1,32 @@
+id: top.simplicial.collapse.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Two simplices cancel
+gist: The quotient of the chains has only two generators, and the boundary maps one to the other.
+body: |-
+  *The idea*
+
+  What is removed is a pair in which $\sigma$ is a part of the boundary of $\tau$.
+
+  *The argument*
+
+  *Step 1.* The quotient complex $C(K)/C(K')$ has the homology $0$. The set $K'$ is a complex, because no simplex of $K'$ contains $\sigma$ or $\tau$; the vertices of $\tau$ remain, except possibly $\sigma$ itself. The quotient is free with the basis $\sigma,\tau$, and the boundary of $\tau$ in it is $\pm\sigma$. So the map $R\tau\to R\sigma$ is an isomorphism. The long exact sequence of [[mod.exact.long]] gives the claim. The reduced complexes have the same quotient. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.collapse
+requires:
+- atom: mod.exact.long
+  capability: apply
+  reason: Compare the homology of a subcomplex and of the whole complex.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The quotient complex $C(K)/C(K')$ has the homology $0$.
+  title: The quotient

@@ -1,0 +1,50 @@
+id: top.simplicial.sperner.proof-by-chains
+kind: proof
+cluster: top-simplicial
+status: draft
+title: The labels as a map
+gist: A labelling is a simplicial map back to the simplex, and as a map of chains it can only be the identity.
+body: |-
+  *The idea*
+
+  Subdivide the simplex $\Delta$ and send each small simplex back by its labels. The composite preserves every face. By induction on the dimension it cannot be anything but the identity.
+
+  *The argument*
+
+  Use integers as coefficients.
+
+  *Step 1.* For each complex $M$ with the subdivision $M'$ there are linear maps $\operatorname{Sd}:C_k(M)\to C_k(M')$ that commute with $\partial$, such that $\operatorname{Sd}[\sigma]$ contains each small simplex of dimension $k$ inside $\sigma$ with the coefficient $\pm1$ and no other simplices. Let $\operatorname{Sd}[v]=[b_v]$, and for $k\ge1$ let $\operatorname{Sd}[\sigma]=b_\sigma\cdot\operatorname{Sd}(\partial[\sigma])$, where $b\cdot[v_0,\ldots,v_k]=[b,v_0,\ldots,v_k]$. By induction, and with $\partial(b\cdot c)=c-b\cdot\partial c$, where for chains of degree $0$ the last member is $b$ times the sum of the coefficients, we have $\partial\operatorname{Sd}[\sigma]=\operatorname{Sd}(\partial[\sigma])-b_\sigma\cdot\operatorname{Sd}(\partial\partial[\sigma])=\operatorname{Sd}(\partial[\sigma])$. For $k=1$ the sum of the coefficients of $\partial[\sigma]$ is $0$.
+
+  *Step 2.* Let $S:C_k(\Delta)\to C_k(K)$ be the composite of $r$ such maps. The labels give a simplicial map $\lambda:K\to\Delta$, and $\lambda_*S$ is the identity. For a face $\tau$ of $\Delta$ all vertices in $\tau$ have labels in $\tau$. So $\lambda_*S[\tau]=c_\tau[\tau]$ with an integer $c_\tau$. For a vertex $c_\tau=1$. For larger dimensions use induction and [[top.simplicial.boundary]]: $c_\tau\partial[\tau]=\partial\lambda_*S[\tau]=\lambda_*S\partial[\tau]=\partial[\tau]$. As $\partial[\tau]\ne0$, $c_\tau=1$.
+
+  *Step 3.* The number is odd. In $S[\Delta]$ each room has the coefficient $1$ or $-1$. A room with all labels goes to $\pm[\Delta]$, and all others go to $0$. So the number of the rooms with all labels, counted with signs, is $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.sperner
+requires:
+- atom: top.simplicial.boundary
+  capability: apply
+  reason: Use that simplicial maps commute with the boundary.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each complex $M$ with the subdivision $M'$ there are linear maps $\operatorname{Sd}:C_k(M)\to C_k(M')$
+    that commute with $\partial$, such that $\operatorname{Sd}[\sigma]$ contains each small simplex of dimension
+    $k$ inside $\sigma$ with the coefficient $\pm1$ and no other simplices.
+  title: Subdivision of chains
+- id: s2
+  output: Let $S:C_k(\Delta)\to C_k(K)$ be the composite of $r$ such maps.
+  title: The composite is the identity
+  after:
+  - s1
+- id: s3
+  output: The number is odd.
+  title: Counting
+  after:
+  - s2

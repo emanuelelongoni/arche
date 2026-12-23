@@ -1,0 +1,28 @@
+id: top.simplicial.components.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Add the coefficients in each part
+gist: Two vertices are equal in homology exactly if there is a path between them.
+body: |-
+  *The idea*
+
+  An edge $[v,w]$ has the boundary $[w]-[v]$.
+
+  *The argument*
+
+  *Step 1.* Let $S$ be the set of the classes. The linear map $C_0(K)\to R^S$ that sends $[v]$ to its class is surjective, and its kernel is $\partial C_1(K)$. The boundary of an edge goes to $0$. If $v$ and $w$ are connected, $[w]-[v]$ is a sum of boundaries of edges. Choose a vertex $v_s$ in each class $s$. Every chain $c=\sum c_v[v]$ is, up to boundaries, equal to $\sum_s\bigl(\sum_{v\in s}c_v\bigr)[v_s]$. If $c$ goes to $0$, all these sums are $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.components
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $S$ be the set of the classes.
+  title: The map to the classes

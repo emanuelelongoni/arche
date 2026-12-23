@@ -1,0 +1,29 @@
+id: top.simplicial.false-homology.witness
+kind: witness
+cluster: top-simplicial
+status: draft
+title: Where are the two loops?
+gist: Two loops can lie in two parts or in one part next to a point.
+body: |-
+  Let $K$ consist of the edges and vertices of two disjoint triangles. Let $L$ consist of the edges and vertices of two triangles with exactly one common vertex, and of one more vertex without edges. Both have two components, so $H_0\cong\mathbb Z^2$. Both have $H_1\cong\mathbb Z^2$, because the cycles are the combinations of the two triangles. There are no simplices of dimension $2$.
+
+  A homotopy equivalence $|K|\to|L|$ would give a bijection between the components such that corresponding components are homotopy equivalent. One component of $|L|$ is a point. Each component of $|K|$ is a circle, whose homology in degree $1$ is not $0$, and it is not homotopy equivalent to a point.
+
+  *What is true*
+
+  A homotopy equivalence gives isomorphisms of all homology groups. The other direction needs more than groups. Here it is enough to know which classes belong to which component.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+refutes: top.simplicial.false-homology
+requires:
+- atom: top.simplicial.false-homology
+  capability: read
+  reason: Test the claim on two graphs.
+- atom: top.simplicial.components
+  capability: apply
+  reason: Count the parts of a complex.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,49 @@
+id: top.simplicial.nerve.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: A double complex
+gist: Chains in all intersections form a table that can be read by rows or by columns.
+body: |-
+  *The idea*
+
+  Put the chains of degree $q$ in the intersections of $p+1$ subcomplexes at the place $(p,q)$. One edge of the table is $K$, and the other one is $N$.
+
+  *The argument*
+
+  *Step 1.* Let $E_{p,q}$ be modules, only finitely many of them different from $0$, with commuting maps $\delta:E_{p,q}\to E_{p-1,q}$ and $\partial:E_{p,q}\to E_{p,q-1}$, $\delta\delta=0$, $\partial\partial=0$. Let $\operatorname{Tot}_n=\bigoplus_{p+q=n}E_{p,q}$ with $d=\delta+(-1)^p\partial$. If all rows ($q$ fixed) are exact, or all columns ($p$ fixed), then $\operatorname{Tot}$ is exact. Let the rows be exact, $dz=0$ and $z\ne0$. Take the largest $q$ with $z_{p,q}\ne0$. The component of $dz$ at $(p-1,q)$ is $\delta z_{p,q}$, since $z_{p-1,q+1}=0$. So $z_{p,q}=\delta y$ with $y\in E_{p+1,q}$. In $z-dy$ the component at $(p,q)$ is $0$, and only the one at $(p+1,q-1)$ has changed besides. After finitely many steps we reach $0$. For columns exchange the roles.
+
+  *Step 2.* For $p,q\ge0$ let $D_{p,q}$ be the direct sum of all $C_q(K_I)$ with $|I|=p+1$. Let $D_{-1,q}=C_q(K)$ and $D_{p,-1}=C_p(N)$. Then the rows with $q\ge0$ and $p\ge-1$ and the columns with $p\ge0$ and $q\ge-1$ are exact. Here $\partial$ is the boundary in each $K_I$, with $\partial[v]=1$ at the end, and $\delta$ leaves out one index of $I$ with the sign as in a boundary. The columns are the reduced complexes of the $K_I\ne\emptyset$, which are exact by assumption. The row $q$ is a direct sum over the simplices $\sigma$ of dimension $q$. For $\sigma$ let $J$ be the set of all $i$ with $\sigma\in K_i$. It is not empty, and the part of the row for $\sigma$ is the reduced complex of all nonempty subsets of $J$. By [[top.simplicial.cone]] it is exact.
+
+  *Step 3.* The claim holds. Let $\operatorname{Tot}$ be the total complex of the part with $p,q\ge0$. If one adds the column $p=-1$, the total complex becomes exact by the first step. The added part $C(K)$ is a subcomplex, up to signs, and the quotient is $\operatorname{Tot}$. So by [[mod.exact.long]] $H_n(\operatorname{Tot})\cong H_n(K)$. If one adds the row $q=-1$ instead, one gets $H_n(\operatorname{Tot})\cong H_n(N)$ in the same way. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.nerve
+requires:
+- atom: top.simplicial.cone
+  capability: apply
+  reason: Know that the rows of the table are exact.
+- atom: mod.exact.long
+  capability: apply
+  reason: Compare the table with one of its edges.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $E_{p,q}$ be modules, only finitely many of them different from $0$, with commuting maps $\delta:E_{p,q}\to
+    E_{p-1,q}$ and $\partial:E_{p,q}\to E_{p,q-1}$, $\delta\delta=0$, $\partial\partial=0$.
+  title: Exact tables
+- id: s2
+  output: For $p,q\ge0$ let $D_{p,q}$ be the direct sum of all $C_q(K_I)$ with $|I|=p+1$.
+  title: The table of the cover
+- id: s3
+  output: The claim holds.
+  title: Read by rows and by columns
+  after:
+  - s1
+  - s2

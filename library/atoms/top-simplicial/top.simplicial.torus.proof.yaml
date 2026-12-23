@@ -1,0 +1,51 @@
+id: top.simplicial.torus.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Eliminate edges
+gist: Modulo boundaries every edge is a combination of the seven short ones and one more element.
+body: |-
+  *The idea*
+
+  First compute $C_1/\partial C_2$, and then the kernel of $\partial$ on it.
+
+  *The argument*
+
+  Let $x_i=[i,i+1]$, $y_i=[i,i+2]$, $z_i=[i,i+3]$. Up to signs these are all $21$ pairs of vertices.
+
+  *Step 1.* The group $C_1/\partial C_2$ is free with the basis $x_0,\ldots,x_6,u$, where $u=y_i-x_i-x_{i+1}$ for every $i$. The two kinds of triangles give the relations $z_i=x_i+y_{i+1}$ and $z_i=y_i+x_{i+2}$. The first one eliminates $z_i$. Then $y_{i+1}-y_i=x_{i+2}-x_i$ remains. It says that $y_i-x_i-x_{i+1}$ does not depend on $i$. So the $y_i$ can be expressed by $u$ and the $x_i$, and no relation remains.
+
+  *Step 2.* We have $H_1(T)\cong\mathbb Z^2$. It is the kernel of $\partial$ on $C_1/\partial C_2$. We have $\partial x_i=[i+1]-[i]$ and $\partial u=0$. So $\sum c_ix_i+cu$ is in the kernel exactly if all $c_i$ are equal. A basis is $u$, $x_0+\cdots+x_6$.
+
+  *Step 3.* The other groups are as claimed. All vertices are connected by the $x_i$, so $H_0(T)\cong\mathbb Z$. The rank of $\partial C_2$ is $21-8=13$. So the kernel of $\partial$ on $C_2\cong\mathbb Z^{14}$ has rank $1$, and it is free as a subgroup of a free group. $\blacksquare$
+
+  *Remarks*
+
+  In $T$ any two vertices are joined by an edge. Each edge lies in exactly two triangles.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.torus
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The group $C_1/\partial C_2$ is free with the basis $x_0,\ldots,x_6,u$, where $u=y_i-x_i-x_{i+1}$ for
+    every $i$.
+  title: Edges modulo boundaries
+- id: s2
+  output: We have $H_1(T)\cong\mathbb Z^2$.
+  title: Degree one
+  after:
+  - s1
+- id: s3
+  output: The other groups are as claimed.
+  title: The other degrees
+  after:
+  - s1

@@ -1,0 +1,35 @@
+id: top.simplicial.cone.proof
+kind: proof
+cluster: top-simplicial
+status: draft
+title: Join with the apex
+gist: Joining with the apex is an operation whose boundary gives back the chain.
+body: |-
+  *The idea*
+
+  The boundary of the cone over $c$ consists of $c$ and the cone over $\partial c$.
+
+  *The argument*
+
+  *Step 1.* On the reduced complex of a cone there are linear maps $h:C_n\to C_{n+1}$ with $\partial h+h\partial=1$. Let $h[v_0,\ldots,v_n]=[a,v_0,\ldots,v_n]$ if $a$ is not among the vertices, and $0$ otherwise. For $n=-1$ let $h(1)=[a]$. In the first case $\partial h[v_0,\ldots,v_n]=[v_0,\ldots,v_n]-h\partial[v_0,\ldots,v_n]$. In the second case we may let $v_0=a$. In $h\partial[a,v_1,\ldots,v_n]$ only the member without $a$ is not sent to $0$, and it gives $[a,v_1,\ldots,v_n]$. So if $\partial c=0$, then $c=\partial h(c)$, and the reduced homology is $0$.
+
+  *Step 2.* The claim for $\partial\Delta^m$ holds. The set $\Delta^m$ of all nonempty subsets of $V$ is a cone. The two complexes have the same chains in the degrees below $m$. So the reduced homology of $\partial\Delta^m$ is $0$ in the degrees below $m-1$. In degree $m-1$ it is the kernel of $\partial:C_{m-1}(\Delta^m)\to C_{m-2}(\Delta^m)$. By the first step this is the image of $C_m(\Delta^m)\cong R$, and $\partial$ is injective on $C_m(\Delta^m)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: top.simplicial.cone
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: On the reduced complex of a cone there are linear maps $h:C_n\to C_{n+1}$ with $\partial h+h\partial=1$.
+  title: A contraction
+- id: s2
+  output: The claim for $\partial\Delta^m$ holds.
+  title: The boundary of a simplex
+  after:
+  - s1

@@ -1,0 +1,49 @@
+id: ring.comm.countable-dimension.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: Too many simple fractions
+gist: The fractions with different poles are linearly independent, and there is one for each element of the field.
+body: |-
+  *The idea*
+
+  An element $t$ outside $K$ behaves like a variable. Then all $\frac1{t-a}$ are in $L$.
+
+  *The argument*
+
+  *Step 1.* If there is $t\in L$ that is not in $K$, the elements $\frac1{t-a}$ with $a\in K$ are linearly independent over $K$. As $K$ is algebraically closed, a nonconstant polynomial over $K$ is a constant times a product of factors $X-a$, and $t-a\ne0$. So $p(t)\ne0$ for every nonzero polynomial $p$. Let $\sum_ic_i\frac1{t-a_i}=0$ with different $a_1,\ldots,a_n$. Multiply by all $t-a_j$. So $\sum_ic_i\prod_{j\ne i}(X-a_j)$ has the value $0$ at $t$, and it is the zero polynomial. Its value at $a_i$ is $c_i\prod_{j\ne i}(a_i-a_j)$. So $c_i=0$.
+
+  *Step 2.* $L=K$. Otherwise there would be an uncountable linearly independent set in $L$. But each of its elements is a combination of finitely many of the countably many elements that span $L$. So one finite subset of these, of size $n$, would serve for infinitely many elements of the independent set, which is impossible for more than $n$. $\blacksquare$
+
+  *Remarks*
+
+  A ring that is generated over $K$ by finitely many elements is spanned by the countably many monomials in them. So for uncountable algebraically closed fields this gives the weak Nullstellensatz [[ring.comm.weak-nullstellensatz]] in a few lines. The method even works for countably many variables.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.countable-dimension
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If there is $t\in L$ that is not in $K$, the elements $\frac1{t-a}$ with $a\in K$ are linearly independent
+    over $K$.
+  title: Independent fractions
+- id: s2
+  output: $L=K$.
+  title: The conclusion
+  after:
+  - s1
+hypotheses:
+- hypothesis: $K$ is algebraically closed.
+  used_in:
+  - s1
+- hypothesis: $K$ is uncountable.
+  used_in:
+  - s2

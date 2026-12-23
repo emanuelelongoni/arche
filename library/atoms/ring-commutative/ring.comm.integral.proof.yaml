@@ -1,0 +1,38 @@
+id: ring.comm.integral.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: Multiplication is an endomorphism
+gist: On a finitely generated module multiplication by b satisfies a monic equation, and this can be applied to
+  one.
+body: |-
+  *The idea*
+
+  To find an equation for $b$, one need not know anything about $b$. It is enough that $b$ acts on a finitely generated module that contains $1$.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b). By the equation $b^n$ is a combination of $1,b,\ldots,b^{n-1}$ with coefficients in $A$. By induction this holds for all higher powers. So these $n$ elements generate $A[b]$. For (c) take $C=A[b]$.
+
+  *Step 2.* (c) implies (a). Multiplication by $b$ is an $A$-linear map $\varphi:C\to C$. By [[ring.comm.determinant-trick]], with the ideal $I=A$, it satisfies a monic equation with coefficients in $A$. We may take $n\ge1$ generators. Apply the equation to $1\in C$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.integral
+requires:
+- atom: ring.comm.determinant-trick
+  capability: apply
+  reason: Find an equation for the multiplication.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: From an equation to generators
+- id: s2
+  output: (c) implies (a).
+  title: From a module to an equation

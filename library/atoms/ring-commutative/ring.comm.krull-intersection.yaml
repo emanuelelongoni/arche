@@ -1,0 +1,22 @@
+id: ring.comm.krull-intersection
+kind: statement
+cluster: ring-commutative
+status: draft
+title: Krull's intersection theorem
+gist: In a Noetherian domain nothing but zero lies in all powers of a proper ideal.
+body: |-
+  Let $R$ be a commutative Noetherian ring, $I$ an ideal, $M$ a finitely generated $R$-module and $N=\bigcap_{n\ge1}I^nM$.
+
+  (a) There is $a\in I$ with $(1-a)N=0$.
+
+  (b) If $I$ is contained in every maximal ideal, then $N=0$.
+
+  (c) If $R$ is a domain and $I\ne R$, then $\bigcap_{n\ge1}I^n=0$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.artin-rees
+  capability: read
+  reason: Know how powers of an ideal cut a submodule.

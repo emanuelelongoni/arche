@@ -1,0 +1,39 @@
+id: x.ring.comm.hyperbola.solution
+kind: solution
+cluster: ring-commutative
+status: draft
+title: The sum of both coordinates
+gist: Both coordinates are the roots of one quadratic equation whose coefficients are their sum and their product.
+body: |-
+  *The answer*
+
+  One can take $u=x+y$.
+
+  *The argument*
+
+  The ring $A$ is the ring $K[x,x^{-1}]$ inside the field of rational functions $K(x)$.
+
+  *Step 1.* $A$ is not integral over $K[x]$. By [[ring.comm.ufd-closed]] $K[x]$ is integrally closed. The element $y=\frac1x$ is not in $K[x]$, so it is not integral.
+
+  *Step 2.* $A$ is integral over $K[u]$ with $u=x+y$, and $u$ is algebraically independent. Because of $xy=1$ both $x$ and $y$ are roots of $X^2-uX+1$. So they are integral over $K[u]$, and so is $A$. If $u$ satisfied a nontrivial polynomial equation over $K$, then $K[u]$ would have finite dimension over $K$, and so would $A$. But the powers of $x$ are linearly independent. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.ring.comm.hyperbola
+requires:
+- atom: ring.comm.ufd-closed
+  capability: apply
+  reason: Show that the inverse of the variable is not integral.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $A$ is not integral over $K[x]$.
+  title: The first coordinate is not enough
+- id: s2
+  output: $A$ is integral over $K[u]$ with $u=x+y$, and $u$ is algebraically independent.
+  title: The sum

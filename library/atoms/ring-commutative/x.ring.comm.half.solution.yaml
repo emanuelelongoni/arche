@@ -1,0 +1,40 @@
+id: x.ring.comm.half.solution
+kind: solution
+cluster: ring-commutative
+status: draft
+title: Multiply by the conjugate
+gist: If a number is integral, so is its product with its conjugate, and this product is rational.
+body: |-
+  *The answer*
+
+  Only the first one.
+
+  *The argument*
+
+  *Step 1.* The number $x=\frac{1+\sqrt5}2$ is integral over $\mathbb Z$. It satisfies $x^2-x-1=0$.
+
+  *Step 2.* The number $z=\frac{1+\sqrt3}2$ is not integral over $\mathbb Z$. Suppose it is a root of a monic polynomial $f$ with integer coefficients. The map $a+b\sqrt3\mapsto a-b\sqrt3$ with $a,b\in\mathbb Q$ respects sums and products. So $z'=\frac{1-\sqrt3}2$ is a root of $f$ too. By [[ring.comm.integral-closure]] $zz'=\frac{1-3}4=-\frac12$ is integral over $\mathbb Z$. By [[ring.comm.ufd-closed]] it would be an integer, a contradiction. It is not enough to observe that $z^2-z-\frac12=0$ has a coefficient that is not an integer, because $z$ could be a root of another monic polynomial. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+solves: x.ring.comm.half
+requires:
+- atom: ring.comm.integral-closure
+  capability: apply
+  reason: Multiply two integral numbers.
+- atom: ring.comm.ufd-closed
+  capability: apply
+  reason: Test a rational number.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The number $x=\frac{1+\sqrt5}2$ is integral over $\mathbb Z$.
+  title: The first number
+- id: s2
+  output: The number $z=\frac{1+\sqrt3}2$ is not integral over $\mathbb Z$.
+  title: The second number

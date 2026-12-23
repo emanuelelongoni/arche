@@ -1,0 +1,50 @@
+id: ring.comm.dimension.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: Lift chains and cut down by one equation
+gist: Integral extensions keep the length of chains, and one equation lowers the number of variables.
+body: |-
+  *The idea*
+
+  A chain of prime ideals in $K[X_1,\ldots,X_n]$ begins with $0$. The second member contains a polynomial $f\ne0$. Modulo $f$ only $n-1$ variables are free.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $Q_0\subsetneq\cdots\subsetneq Q_m$ be a chain in $B$. The ideals $Q_i\cap A$ form a chain in $A$. They are different by part (c) of [[ring.comm.going-up]]. Conversely let $P_0\subsetneq\cdots\subsetneq P_m$ be a chain in $A$. By part (d) there is $Q_0$ with $Q_0\cap A=P_0$, then $Q_1\supseteq Q_0$ with $Q_1\cap A=P_1$, and so on.
+
+  *Step 2.* Part (b) holds. The ideals $(X_1,\ldots,X_i)$ for $i=0,\ldots,n$ form a chain of prime ideals, since the quotients are polynomial rings. So the dimension is at least $n$. For the other direction use induction on $n$. For $n=0$ the ring is a field. Let $P_0\subsetneq\cdots\subsetneq P_m$ be a chain with $m\ge1$. We may assume $P_0=0$, since otherwise the chain could be made longer. Take $0\ne f\in P_1$, and let $A=K[X_1,\ldots,X_n]/(f)$. The $P_i/(f)$ with $i\ge1$ form a chain of length $m-1$ in $A$. The classes of the variables are not algebraically independent. So by [[ring.comm.normalisation]] $A$ is integral over a polynomial ring in $d\le n-1$ variables. By the first step and induction $m-1\le\dim A=d\le n-1$.
+
+  *Step 3.* Part (c) holds. By the first two steps $\dim A=\dim K[y_1,\ldots,y_d]=d$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.dimension
+requires:
+- atom: ring.comm.going-up
+  capability: apply
+  reason: Move chains of prime ideals between the rings.
+- atom: ring.comm.normalisation
+  capability: apply
+  reason: Write a quotient as an integral extension with fewer variables.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Integral extensions
+- id: s2
+  output: Part (b) holds.
+  title: Polynomial rings
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The number of variables
+  after:
+  - s1
+  - s2

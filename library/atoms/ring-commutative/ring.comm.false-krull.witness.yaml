@@ -1,0 +1,24 @@
+id: ring.comm.false-krull.witness
+kind: witness
+cluster: ring-commutative
+status: draft
+title: Polynomials with fractional exponents
+gist: If every power of x has a square root, the ideal of all positive powers is equal to its square.
+body: |-
+  Let $K$ be a field and $R$ the ring of all finite sums $\sum c_qx^q$ with $c_q\in K$ and rational exponents $q\ge0$. Each such sum is a polynomial in $x^{1/m}$ for some $m$. So $R$ has no zero divisors. Let $I$ be the ideal of all sums with $c_0=0$. Then $I\ne R$. For $q>0$ we have $x^q=x^{q/2}\cdot x^{q/2}\in I^2$. So $I^2=I$, and $\bigcap I^n=I\ne0$.
+
+  *What is true*
+
+  The claim holds if $R$ is Noetherian [[ring.comm.krull-intersection]]. In the ring of all smooth functions near $0$ on the real line, which is not a domain, the function $e^{-1/x^2}$ lies in all powers of the ideal of functions that vanish at $0$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: ring.comm.false-krull
+requires:
+- atom: ring.comm.false-krull
+  capability: read
+  reason: Test the claim on a ring that is not Noetherian.
+parts:
+- id: what-is-true
+  title: What is true

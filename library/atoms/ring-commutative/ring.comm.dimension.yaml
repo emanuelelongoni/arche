@@ -1,0 +1,25 @@
+id: ring.comm.dimension
+kind: statement
+cluster: ring-commutative
+status: draft
+title: The dimension of a ring
+gist: Chains of prime ideals measure dimension, and polynomials in n variables have dimension n.
+body: |-
+  The *dimension* $\dim R$ of a commutative ring $R\ne0$ is the largest $m$ for which there is a chain $P_0\subsetneq P_1\subsetneq\cdots\subsetneq P_m$ of prime ideals of $R$, or $\infty$ if there are arbitrarily long chains. The *height* of a prime ideal $P$ is the largest length $m$ of such a chain with $P_m=P$.
+
+  (a) If $B\supseteq A$ is integral over $A$, then $\dim B=\dim A$.
+
+  (b) For a field $K$ we have $\dim K[X_1,\ldots,X_n]=n$.
+
+  (c) If a commutative ring $A\ne0$ is integral over $K[y_1,\ldots,y_d]$ with algebraically independent $y_1,\ldots,y_d$ over the field $K\subseteq A$, then $d=\dim A$. So the number $d$ in the normalisation lemma is determined.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.going-up
+  capability: read
+  reason: Know prime ideals in integral extensions.
+- atom: ring.comm.normalisation
+  capability: read
+  reason: Know the normalisation lemma.

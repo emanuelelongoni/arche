@@ -1,0 +1,71 @@
+id: ring.comm.dedekind.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: Factor at every prime and compare
+gist: At each prime ideal the ring is a discrete valuation ring, and an ideal is known from its exponents there.
+body: |-
+  *The idea*
+
+  At a single prime ideal $P$ every nonzero ideal is a power of $P$. The exponents at all $P$ together determine the ideal.
+
+  *The argument*
+
+  *Step 1.* For every prime ideal $P\ne0$ the ideals of $R_P$ different from $0$ are the different powers $(PR_P)^n$ with $n\ge0$. By [[ring.comm.fraction-ideals]] $R_P$ is Noetherian, and $PR_P$ is its only prime ideal different from $0$. It is integrally closed: if $x$ is integral over $R_P$, let $s\notin P$ be a common denominator of the coefficients. Then $sx$ is integral over $R$, so $sx\in R$ and $x\in R_P$. Use [[ring.comm.valuation]].
+
+  *Step 2.* An ideal $I\ne0$ is contained in only finitely many prime ideals. We show that $I$ contains a product of prime ideals different from $0$. If this is false for some ideal, there is a maximal one, $I$, for which it is false, since $R$ is Noetherian. It is not prime and not $R$. So there are $a,b\notin I$ with $ab\in I$. The larger ideals $I+(a)$ and $I+(b)$ contain such products, and the product of these two is contained in $I$, a contradiction. Now if $P\supseteq I\supseteq P_1\cdots P_k$, then $P\supseteq P_i$ for some $i$, and $P=P_i$, because $P_i$ is maximal.
+
+  *Step 3.* Every ideal $I\ne0$ is a product of prime ideals. For a prime ideal $P\ne0$ let $v_P$ be the number with $IR_P=(PR_P)^{v_P}$. It is $0$ if $I\not\subseteq P$, so for all but finitely many $P$. Let $J=\prod_PP^{v_P}$. For a prime ideal $P'\ne P$ different from $0$ we have $P'R_P=R_P$, because $P'\not\subseteq P$. So $JR_P=(PR_P)^{v_P}=IR_P$ for all maximal ideals $P$. By [[ring.comm.local-zero]] $I=J$. If $R$ is a field, only $I=R$ is possible.
+
+  *Step 4.* The factors are unique. If $I$ is a product in which $P$ occurs exactly $e_P$ times, then $IR_P=(PR_P)^{e_P}$. So $e_P=v_P$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.dedekind
+requires:
+- atom: ring.comm.valuation
+  capability: apply
+  reason: Describe ideals at one prime.
+- atom: ring.comm.local-zero
+  capability: apply
+  reason: Compare two ideals at all primes.
+- atom: ring.comm.fraction-ideals
+  capability: apply
+  reason: Know the prime ideals of a ring of fractions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every prime ideal $P\ne0$ the ideals of $R_P$ different from $0$ are the different powers $(PR_P)^n$
+    with $n\ge0$.
+  title: One prime ideal
+- id: s2
+  output: An ideal $I\ne0$ is contained in only finitely many prime ideals.
+  title: Finitely many prime ideals
+- id: s3
+  output: Every ideal $I\ne0$ is a product of prime ideals.
+  title: Existence
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The factors are unique.
+  title: Uniqueness
+  after:
+  - s1
+hypotheses:
+- hypothesis: $R$ is Noetherian.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $R$ is integrally closed.
+  used_in:
+  - s1
+- hypothesis: Every nonzero prime ideal is maximal.
+  used_in:
+  - s1
+  - s2

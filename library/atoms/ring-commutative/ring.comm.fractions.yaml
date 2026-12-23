@@ -1,0 +1,26 @@
+id: ring.comm.fractions
+kind: definition
+cluster: ring-commutative
+status: draft
+title: Modules of fractions
+gist: Dividing the elements of a module by the elements of a multiplicative set gives a module over the ring of
+  fractions.
+body: |-
+  Let $R$ be a commutative ring with $1$, $S\subseteq R$ a set that contains $1$ and all products of its elements, and $M$ an $R$-module. The *module of fractions* $S^{-1}M$ consists of the classes $\frac xs$ of pairs with $x\in M$ and $s\in S$, where
+  $$\frac xs=\frac yt\quad\Longleftrightarrow\quad u(tx-sy)=0\ \text{ for some }u\in S.$$
+  With $\frac xs+\frac yt=\frac{tx+sy}{st}$ and $\frac as\cdot\frac xt=\frac{ax}{st}$ it is a module over the ring $S^{-1}R$. For $x\in M$ we have $\frac x1=0$ exactly if $ux=0$ for some $u\in S$.
+
+  A linear map $f:M\to N$ gives the linear map $S^{-1}f:S^{-1}M\to S^{-1}N$ with $\frac xs\mapsto\frac{f(x)}s$.
+
+  If $P$ is a prime ideal, then $S=R\setminus P$ is such a set. One writes $M_P$, $R_P$ and $f_P$ in this case.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.localisation.relation
+  capability: read
+  reason: Know the relation for fractions of ring elements.
+- atom: ring.localisation.arithmetic
+  capability: read
+  reason: Know the ring of fractions.

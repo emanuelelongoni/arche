@@ -1,0 +1,35 @@
+id: ring.comm.avoidance.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: A product plus one more element
+gist: From elements that avoid all prime ideals but one, one can build an element that avoids all.
+body: |-
+  *The idea*
+
+  A sum of an element in $P$ and an element outside $P$ is outside $P$.
+
+  *The argument*
+
+  *Step 1.* If $I$ is contained in none of the $P_i$, there is an element of $I$ outside all of them. We use induction on $n$. The case $n=1$ is clear. Let $n\ge2$. For every $i$ there is by induction $x_i\in I$ that lies in no $P_j$ with $j\ne i$. If some $x_i$ is not in $P_i$, it is the required element. Otherwise $x_i\in P_i$ for all $i$. Let $y=x_1x_2\cdots x_{n-1}+x_n$. For $i<n$ the product lies in $P_i$ and $x_n$ does not, so $y\notin P_i$. As $P_n$ is prime, the product is not in $P_n$, but $x_n$ is. So $y\notin P_n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.avoidance
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $I$ is contained in none of the $P_i$, there is an element of $I$ outside all of them.
+  title: Induction
+hypotheses:
+- hypothesis: The ideals $P_i$ are prime.
+  used_in:
+  - s1
+- hypothesis: There are finitely many of them.
+  used_in:
+  - s1

@@ -1,0 +1,70 @@
+id: ring.comm.principal-ideal.proof
+kind: proof
+cluster: ring-commutative
+status: draft
+title: Powers of a smaller prime ideal
+gist: Modulo the element all descending chains stop, and Nakayama's lemma then removes the element.
+body: |-
+  *The idea*
+
+  Let $Q\subsetneq P$ be another prime ideal. We want to show that nothing fits below $Q$. The element $a$ is not in $Q$. Modulo $a$ the ring is so small that the powers of $Q$ cannot decrease for ever.
+
+  *The argument*
+
+  *Step 1.* It is enough to show the following: if $R$ is a Noetherian domain with exactly one maximal ideal $P$, and $P$ is the only prime ideal that contains $a$, then every prime ideal $Q\ne P$ is $0$. Suppose $Q'\subsetneq Q\subsetneq P$ is a chain in the given ring. Replace $R$ by $(R/Q')_P$. By [[ring.comm.fraction-ideals]] this ring has the required properties, and $Q$ would give a prime ideal in it that is neither $0$ nor maximal.
+
+  *Step 2.* In $R/(a)$ every descending sequence of ideals becomes constant. The only prime ideal of $R/(a)$ is $\mathfrak p=P/(a)$. By [[ring.spec.radical]] all its elements are nilpotent. As it is finitely generated, $\mathfrak p^k=0$ for some $k$. Each $\mathfrak p^i/\mathfrak p^{i+1}$ is a vector space of finite dimension over the field $R/P$. A descending sequence of ideals gives descending sequences of subspaces in these finitely many quotients, and these become constant. If two ideals $J\subseteq J'$ have the same subspaces in all quotients, they are equal.
+
+  *Step 3.* For $n\ge1$ let $Q^{(n)}$ be the ideal of all $r\in R$ with $sr\in Q^n$ for some $s\notin Q$; then $Q^{(n)}=Q^{(n+1)}$ for some $n$. By the second step there is $n$ with $Q^{(n)}+(a)=Q^{(n+1)}+(a)$. Let $q\in Q^{(n)}$. Then $q=q'+ra$ with $q'\in Q^{(n+1)}$. So $ra\in Q^{(n)}$, and as $a\notin Q$, also $r\in Q^{(n)}$. So $Q^{(n)}=Q^{(n+1)}+aQ^{(n)}$. As $a\in P$, [[ring.comm.nakayama]] gives $Q^{(n)}=Q^{(n+1)}$.
+
+  *Step 4.* $Q=0$. In the ring $R_Q$ with the maximal ideal $\mathfrak q=QR_Q$ the third step says $\mathfrak q^n=\mathfrak q^{n+1}$. By [[ring.comm.nakayama]] $\mathfrak q^n=0$. As $R$ is a domain, $R_Q$ is a domain, so $\mathfrak q=0$ and $Q=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: ring.comm.principal-ideal
+requires:
+- atom: ring.comm.fraction-ideals
+  capability: apply
+  reason: Reduce to a ring with one maximal ideal.
+- atom: ring.comm.nakayama
+  capability: apply
+  reason: Conclude that two powers are equal and that a power is zero.
+- atom: ring.spec.radical
+  capability: apply
+  reason: See that the maximal ideal is nilpotent modulo the element.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'It is enough to show the following: if $R$ is a Noetherian domain with exactly one maximal ideal $P$,
+    and $P$ is the only prime ideal that contains $a$, then every prime ideal $Q\ne P$ is $0$.'
+  title: Reduction
+- id: s2
+  output: In $R/(a)$ every descending sequence of ideals becomes constant.
+  title: Descending chains modulo the element
+  after:
+  - s1
+- id: s3
+  output: For $n\ge1$ let $Q^{(n)}$ be the ideal of all $r\in R$ with $sr\in Q^n$ for some $s\notin Q$; then $Q^{(n)}=Q^{(n+1)}$
+    for some $n$.
+  title: Two powers are equal
+  after:
+  - s2
+- id: s4
+  output: $Q=0$.
+  title: The smaller prime ideal is zero
+  after:
+  - s3
+hypotheses:
+- hypothesis: $R$ is Noetherian.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $P$ is minimal among the prime ideals that contain $a$.
+  used_in:
+  - s1

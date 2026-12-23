@@ -1,0 +1,21 @@
+id: ring.comm.dedekind
+kind: statement
+cluster: ring-commutative
+status: draft
+title: Unique factorisation of ideals
+gist: Three conditions make sure that every nonzero ideal is a product of prime ideals in one way.
+body: |-
+  A *Dedekind domain* is a Noetherian integrally closed domain in which every prime ideal different from $0$ is maximal.
+
+  In a Dedekind domain $R$ every ideal $I\ne0$ is a product of prime ideals different from $0$, and the factors are unique up to their order. Here $R$ itself is the product without factors.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.valuation
+  capability: read
+  reason: Know discrete valuation rings.
+- atom: ring.comm.fraction-ideals
+  capability: read
+  reason: Know ideals of fractions.

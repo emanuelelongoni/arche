@@ -1,0 +1,22 @@
+id: ring.comm.integral
+kind: statement
+cluster: ring-commutative
+status: draft
+title: Integral elements
+gist: An element satisfies a monic equation exactly if it lies in a finitely generated piece of the larger ring.
+body: |-
+  Let $A\subseteq B$ be commutative rings with the same $1$. For $b\in B$ the following are equivalent. In this case $b$ is called *integral* over $A$.
+
+  (a) There are $n\ge1$ and $a_1,\ldots,a_n\in A$ with $b^n+a_1b^{n-1}+\cdots+a_n=0$.
+
+  (b) The ring $A[b]$ is a finitely generated $A$-module.
+
+  (c) There is a ring $C$ with $A[b]\subseteq C\subseteq B$ that is a finitely generated $A$-module.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.determinant-trick
+  capability: read
+  reason: Know that an endomorphism satisfies a monic equation.

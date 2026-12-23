@@ -19,7 +19,7 @@ body: |-
   $$2\int_0^\xi(\xi-\eta)|V(\eta)|d\eta=2\int_0^\xi W(\zeta)d\zeta\le(\beta+\varepsilon)\xi^2+2c\,\xi.$$
   By part (a) of [[nt.elementary-primes.remainder]] $|V(\xi)|\le\beta+\varepsilon+\frac{2c}\xi+\frac{K(1+\xi)}{\xi^2}$.
 
-  *Step 2.* If $V$ takes positive and negative values in an interval $[a,b]$ with $a>0$, there is $\xi_0\in[a,b]$ with $|V(\xi_0)|\le\frac1{\xi_0}$. The function $V$ is continuous from the right and has limits from the left. It is continuous except at the points $\ln n$ with $\Lambda(n)>0$, where it jumps up by $\frac{\Lambda(n)}n\le\frac{\ln n}n$. Let $s<t$ be points of $[a,b]$ at which $V$ has different signs. If $V(s)>0>V(t)$, let $\xi_0$ be the infimum of the $\xi\in[s,t]$ with $V(\xi)<0$. Then $V(\xi_0)\le0$, and the limit from the left is at least $0$. As jumps only go up, $V(\xi_0)=0$. If $V(s)<0<V(t)$, let $\xi_0$ be the infimum of the $\xi\in[s,t]$ with $V(\xi)>0$. Then $V(\xi_0)\ge0$, and the limit from the left is at most $0$. So $0\le V(\xi_0)\le\xi_0e^{-\xi_0}\le\frac1{\xi_0}$.
+  *Step 2.* If $V$ takes positive and negative values in an interval $[a,b]$ with $a>0$, there is $\xi_0\in[a,b]$ with $|V(\xi_0)|\le\frac1{\xi_0}$. The function $V$ is continuous from the right and has limits from the left. It is continuous except at the points $\ln n$ with $\Lambda(n)>0$, where it jumps up by $\frac{\Lambda(n)}n\le\frac{\ln n}n$. Let $s<t$ be points of $[a,b]$ at which $V$ has different signs. If $V(s)>0>V(t)$, let $\xi_0$ be the infimum of the $\xi\in[s,t]$ with $V(\xi)<0$. Then $V(\xi_0)\le0$, and the limit from the left is at least $0$. As jumps only go up, $V(\xi_0)=0$. If $V(s)<0<V(t)$, let $\xi_0$ be the infimum of the $\xi\in[s,t]$ with $V(\xi)>0$. Then $V(\xi_0)\ge0$, and the limit from the left is at most $0$. So $0\le V(\xi_0)\le\xi_0e^{-\xi_0}\le\frac1{\xi_0}$, because $\xi_0^2\le e^{\xi_0}$.
 
   *Step 3.* If $\alpha>0$ and $\delta=\frac{3\alpha^2+4K}{2\alpha}$, then $\delta>\alpha$, and for every $\varepsilon>0$
   $$\int_\zeta^{\zeta+\delta}|V(\eta)|d\eta\le\alpha\delta-\frac{\alpha^2}2+\varepsilon$$
@@ -27,7 +27,7 @@ body: |-
   $$\alpha\delta-\frac{\alpha^2}2=\alpha^2+2K\ge\alpha^2+K.$$
   In both cases the claim follows if $\varepsilon'$ is small and $\zeta$ is large.
 
-  *Step 4.* We have $\alpha=0$, and both limits of the theorem hold. Suppose $\alpha>0$. Divide the interval $[0,\xi]$ into windows of length $\delta$ and a shorter rest. By the third step $\beta\le\alpha-\frac{\alpha^2}{2\delta}+\frac\varepsilon\delta$ for every $\varepsilon>0$. So $\beta<\alpha$, against the first step. Hence $\alpha=0$, that is, $\frac{\psi(x)}x\to1$. By [[nt.elementary-primes.equivalents]] this gives the two limits for $\pi$ and $\vartheta$. $\blacksquare$
+  *Step 4.* We have $\alpha=0$, and both limits of the theorem hold. Suppose $\alpha>0$. Let $\varepsilon>0$, and let $\zeta_0$ be so large that the third step holds for all $\zeta\ge\zeta_0$. Divide the interval $[\zeta_0,\xi]$ into windows of length $\delta$ and a shorter rest. The integrals over $[0,\zeta_0]$ and over the rest are bounded. By the third step $\beta\le\alpha-\frac{\alpha^2}{2\delta}+\frac\varepsilon\delta$. This holds for every $\varepsilon>0$. So $\beta<\alpha$, against the first step. Hence $\alpha=0$, that is, $\frac{\psi(x)}x\to1$. By [[nt.elementary-primes.equivalents]] this gives the two limits for $\pi$ and $\vartheta$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -71,3 +71,11 @@ steps:
   after:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/ElementaryPrimes/PrimeNumberTheorem.lean
+  declaration: Arche.Lessons.ElementaryPrimes.PrimeNumberTheorem.primeNumberTheorem
+  scope: Both limits over real x. The proof follows the four steps of the prose with the upper limits α and β, from
+    the certified remainder bounds, and no result on the zeta function and no Tauberian theorem is used. The order
+    of integration in step 1 is exchanged by a right derivative, step 2 uses one-sided inequalities for ψ instead
+    of left limits, and the windows of step 4 begin at a large number. The passage from ψ to π and ϑ is imported
+    from the certificate of nt.elementary-primes.equivalents.proof.

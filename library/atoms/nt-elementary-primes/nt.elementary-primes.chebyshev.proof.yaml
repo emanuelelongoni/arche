@@ -22,7 +22,7 @@ body: |-
 
   *Remarks*
 
-  The proof of [[nt.functions.chebyshev-order]] uses a large binomial coefficient and the exponents of the primes in it. Here no prime is looked at until the last step. Other polynomials with integer coefficients give better constants than $\ln2$.
+  The proof of [[nt.functions.chebyshev-order]] uses a large binomial coefficient and the exponents of the primes in it. Here the lower bound for $L_n$ is found without looking at any prime. Other polynomials with integer coefficients give better constants than $\ln2$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -56,3 +56,10 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/ElementaryPrimes/Chebyshev.lean
+  declaration: Arche.Lessons.ElementaryPrimes.Chebyshev.chebyshev
+  scope: 'All three parts for every integer n ≥ 1, with the better bound for odd n in (b) and n ≥ 2 in (c); L_n
+    is the least common multiple of the set {1,…,n}, and ψ is Mathlib''s. The proof follows the prose: the exponent
+    of p in L_n, then the integral of x^k(1-x)^k over [0,1], whose product with L_{2k+1} is a positive integer and
+    which is at most 4^{-k}, then logarithms. The bound L_n ≤ n^{π(n)} appears in logarithmic form.'

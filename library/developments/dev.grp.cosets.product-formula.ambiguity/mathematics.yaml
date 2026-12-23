@@ -45,7 +45,8 @@
   place: 'What the set looks like'
   claim: >-
     In the integers let H = 6Z and K = 15Z. Then H + K = 3Z and H ∩ K = 30Z. All four sets are infinite. The set
-    3Z is the union of exactly five cosets of 15Z, and 6Z is the union of exactly five cosets of 30Z.
+    3Z is the union of five different cosets of 15Z and of no other set of cosets of 15Z, and the same holds for 6Z
+    and five cosets of 30Z.
   lean:
     path: lean/Arche/Developments/ProductFormulaAmbiguity/Claim4.lean
     declaration: Arche.Developments.ProductFormulaAmbiguity.Claim4.certificate
@@ -58,9 +59,9 @@
 - id: m5
   place: 'Why it had to be even, with the question to think about'
   claim: >-
-    Let H and K be subgroups of a group G. The rule that (h, k) sends g to hgk is an action of H x K on G, with
-    pairs multiplied coordinate by coordinate, exactly when K is abelian. The rule that (h, k) sends g to h g
-    k^(-1) is always an action.
+    Let H and K be subgroups of a group G. The rule that (h, k) sends g to hgk is a left action of H x K on G,
+    with pairs multiplied coordinate by coordinate, exactly when K is abelian. The rule that (h, k) sends g to h g
+    k^(-1) is always a left action.
   lean:
     path: lean/Arche/Developments/ProductFormulaAmbiguity/Claim5.lean
     declaration: Arche.Developments.ProductFormulaAmbiguity.Claim5.certificate
@@ -76,7 +77,7 @@
     Let H and K be subgroups of a group G, let g be in G, h, h' in H and k, k' in K. Then hgk = h'gk' exactly
     when h' = hx and k' = g^(-1) x^(-1) g k for some x in H ∩ gKg^(-1). So each element of HgK is hgk for as
     many pairs (h, k) as H ∩ gKg^(-1) has elements. If H and K are finite, |HgK| |H ∩ gKg^(-1)| = |H| |K|. For
-    the action in which (h, k) sends g to h g k^(-1), the set HgK is the orbit of g.
+    the action in which (h, k) sends a to h a k^(-1), the set HgK is the orbit of g.
   lean:
     path: lean/Arche/Developments/ProductFormulaAmbiguity/Claim6.lean
     declaration: Arche.Developments.ProductFormulaAmbiguity.Claim6.certificate

@@ -37,7 +37,7 @@ The line under the table compares how often an element is written with the size 
 +++
 Whenever $H$ and $K$ are subgroups, it seems: every element is then written equally often, and as often as there are elements in $H \cap K$.
 
-With $\lbrace 0, 1, 2 \rbrace$ taken twice, the sums $0, 1, 2, 3, 4$ are written once, twice, three times, twice and once. There is no evenness, and nothing to compare with.
+With $\lbrace 0, 1, 2 \rbrace$ taken twice, the sums $0, 1, 2, 3, 4$ are written once, twice, three times, twice and once. There is no evenness, so there is no single number to compare with the size of the intersection.
 :::
 
 So there are two things to explain: why the count is even, and what $H \cap K$ has to do with it.
@@ -149,14 +149,14 @@ When $H$ and $K$ are finite, this gives the formula again: there are $|H| / |H \
 
 We have found the formula twice, and the evenness once, by working them out. Is there a point of view from which it is no surprise?
 
-We know one general reason for a map to take each of its values equally often. When a group acts, the elements that carry a point $p$ to a given place form [a coset of the stabiliser of $p$][^orbit], and cosets all have the same size. So let us try to see $HK$ as an orbit. Pairs should act, $h$ on one side and $k$ on the other.
+We know one general reason for a map to take each of its values equally often. When a group acts, the elements that carry a point $p$ to a given place in its orbit form [a coset of the stabiliser of $p$][^orbit], and cosets all have the same size. So let us try to see $HK$ as an orbit. Pairs should act, $h$ on one side and $k$ on the other.
 
 [^orbit]: If $g$ and $g'$ carry $p$ to the same place, then $g^{-1}g'$ brings $p$ back to itself.
 
 :::pause
 The first thing to try is that $(h, k)$ sends $g$ to $hgk$. Pairs are multiplied coordinate by coordinate. Is this an action of $H \times K$ on $G$?
 +++
-Let $(h', k')$ act first, and then $(h, k)$. The result is $h h' g\, k' k$. The product of the two pairs is $(hh', kk')$, and it sends $g$ to $hh' g\, kk'$. The letters of $K$ come out in the wrong order, so unless $K$ is abelian this is not an action.
+Let $(h', k')$ act first, and then $(h, k)$. The result is $h h' g\, k' k$. The product of the two pairs is $(hh', kk')$, and it sends $g$ to $hh' g\, kk'$. The letters of $K$ come out in the wrong order, so this is an action only if $K$ is abelian. In that case it is one, because then $k'k = kk'$.
 :::
 
 An inverse puts the letters back in order, since $(kk')^{-1} = k'^{-1}k^{-1}$. So let

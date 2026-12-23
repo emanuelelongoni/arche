@@ -11,7 +11,7 @@ assumes:
   - {atom: grp.order.equivalence-and-partition, capability: apply}
 ---
 
-Take the multiples of three and slide them along the number line. [Slide them by one, by two, by three][^shifts]: after three steps they are back where they began. However far you slide them, only three sets ever appear. Between them they use up every integer, no two of them overlap, and each is a perfect copy of the first.
+Take the multiples of three and slide them along the number line. [Slide them by one, by two, by three][^shifts]: after three steps they are back where they began. However many steps you take, only three sets ever appear. Between them they use up every integer, no two of them overlap, and each is a perfect copy of the first.
 
 The integers are a very orderly group, so perhaps this is no surprise. Let us try somewhere less tidy. In $S_3$, take $H = \lbrace e, (1\,2) \rbrace$ and multiply it on the left by each of the six permutations in turn, [composing from right to left][^compose]:
 

@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. The element $z$ commutes with $S_n$, and $S^\lambda$ is irreducible over every extension of $K$. So $z$ acts by a number $c$. This is the coefficient of $\{t\}$ in $ze_t$, which is the sum over all transpositions $\tau$ of the coefficient of $\tau\{t\}$ in $e_t$. If $\tau$ exchanges two numbers in one row, $\tau\{t\}=\{t\}$ and the coefficient is $1$. If it exchanges two numbers in one column, it is $\operatorname{sgn}\tau=-1$. Otherwise let $i$ in row $a$ and $j$ in a lower row $b$ be exchanged, in different columns $p\ne q$. In $\tau\{t\}$ row $a$ contains the number $j$ of column $q$ and no number of column $p$. But in each $\pi\{t\}$ with $\pi\in C_t$ row $a$ contains exactly one number of column $p$. So the coefficient is $0$. The number of pairs in one row is the sum of $b-1$ over all boxes $(a,b)$, and in one column it is the sum of $a-1$. So $c=\sum(b-a)$.
+  *Step 1.* Part (a) holds. The element $z$ commutes with $S_n$, and $S^\lambda$ is irreducible over every extension of $K$ by [[grp.symmetric.classification]]. So $z$ acts by a number $c$. This is the coefficient of $\{t\}$ in $ze_t$, which is the sum over all transpositions $\tau$ of the coefficient of $\tau\{t\}$ in $e_t$. If $\tau$ exchanges two numbers in one row, $\tau\{t\}=\{t\}$ and the coefficient is $1$. If it exchanges two numbers in one column, it is $\operatorname{sgn}\tau=-1$. Otherwise let $i$ in row $a$ and $j$ in a lower row $b$ be exchanged, in different columns $p\ne q$. In $\tau\{t\}$ row $a$ contains the number $j$ of column $q$ and no number of column $p$. But in each $\pi\{t\}$ with $\pi\in C_t$ row $a$ contains exactly one number of column $p$. So the coefficient is $0$. The number of pairs in one row is the sum of $b-1$ over all boxes $(a,b)$, and in one column it is the sum of $a-1$. So $c=\sum(b-a)$.
 
   *Step 2.* Part (b) holds. The element $X_k$ is the sum of all transpositions of $S_k$ minus that of $S_{k-1}$. The line $L_T$ lies in a part of $S^\lambda$ that is isomorphic to $S^\mu$ for $S_k$, where $\mu$ is the shape of the boxes with $1,\ldots,k$, and similarly for $k-1$. By (a) the difference is the content of the one box more.
 
-  *Step 3.* Part (c) holds. By (b) the elements act on each $S^\lambda$ by diagonal matrices in a common basis. So their commutators act as $0$ on all irreducible representations, and so on $K[S_n]$. If the shape of the boxes with $1,\ldots,k-1$ is known, at most one box can be added on each diagonal. So the sequence of the contents determines $T$ step by step. $\blacksquare$
+  *Step 3.* Part (c) holds. By (b) the elements act on each $S^\lambda$ by diagonal matrices in a common basis. The $S^\lambda$ are all irreducible representations, so the commutators act as $0$ on each of them. By [[grp.extensions.complete-reducibility]] they act as $0$ on $K[S_n]$, so they are $0$. If the shape of the boxes with $1,\ldots,k-1$ is known, at most one box can be added on each diagonal. So the sequence of the contents determines $T$ step by step. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -26,6 +26,12 @@ requires:
 - atom: grp.symmetric.branching
   capability: apply
   reason: Go down from one symmetric group to the next smaller one.
+- atom: grp.symmetric.classification
+  capability: apply
+  reason: Know that the Specht modules are all irreducible representations, over every field of characteristic zero.
+- atom: grp.extensions.complete-reducibility
+  capability: apply
+  reason: Conclude from the irreducible representations to the group algebra.
 parts:
 - id: idea
   title: The idea
@@ -43,3 +49,10 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: The sequence determines the tableau
+lean:
+  path: lean/Arche/Lessons/Symmetric/JucysMurphy.lean
+  declaration: Arche.Lessons.Symmetric.JucysMurphy.jucys_murphy
+  scope: All three parts over every field K of characteristic 0, with the elements in K[S_n] acting on S^λ and the
+    lines L_T of the certificate of the branching rule, by the steps of the prose. Labels start at 0, the coefficient
+    of {t} is computed for a standard t only, and that only scalars commute with S_n on S^λ is taken from the certificate
+    of the classification.

@@ -13,7 +13,7 @@ body: |-
 
   *What is true*
 
-  For $n=1$ and $n=2$ the claim holds, since $B_1$ is trivial and $e:B_2\to\mathbb Z$ is injective. For $n\ge3$ the braids $\sigma_1^2,\sigma_2^2$ in $B_n$ show in the same way that it fails. Half of the coefficient of $m_{ij}$ for a pure braid is the *linking number* of the strands $i$ and $j$. Even all linking numbers together do not determine a pure braid, because they have values in an abelian group and $P_n$ is not abelian for $n\ge3$.
+  For $n=1$ and $n=2$ the claim holds, since $B_1$ is trivial and $e:B_2\to\mathbb Z$ is injective. For $n\ge3$ the braids $\sigma_1^2,\sigma_2^2$ in $B_n$ show in the same way that it fails. Half of the coefficient of $m_{ij}$ for a pure braid is the *linking number* of the strands $i$ and $j$. Even all linking numbers together do not determine a pure braid, because they have values in an abelian group and $P_n$ is not abelian for $n\ge3$. By [[grp.braids.combing]] it contains a free group of rank $n-1$.
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -26,6 +26,16 @@ requires:
 - atom: grp.free.von-dyck
   capability: apply
   reason: Define a homomorphism on generators.
+- atom: grp.braids.combing
+  capability: read
+  reason: Know that the pure braid group contains a free group.
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/Braids/FalseGenerators.lean
+  declaration: Arche.Lessons.Braids.FalseGenerators.falseGenerators
+  scope: The squares of the two generators of B_3 have permutation 1 and exponent sum 2 and are different, by the
+    homomorphism to the semidirect product of the free abelian group on the pairs of strands with the symmetric
+    group. The claim holds for n = 1, 2 and fails for every n ≥ 3. For n ≥ 3 a pure braid different from 1 is given
+    whose crossing numbers for all pairs are zero; it is a commutator in the free group of grp.braids.combing.

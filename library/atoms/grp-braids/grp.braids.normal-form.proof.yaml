@@ -12,7 +12,7 @@ body: |-
 
   *Step 1.* If $(w_1,\ldots,w_m)$ is left-weighted and $m\ge1$, then $\alpha(r(w_1)\cdots r(w_m))=w_1$. We use induction on $m$. For $m=1$ this is clear. Let $y=r(w_2)\cdots r(w_m)$, so $\alpha(y)=w_2$. Let $v=\alpha(r(w_1)y)$. Then $w_1\preceq v$, so $v=w_1v'$ with $r(v)=r(w_1)r(v')$. By cancellation $r(v')\mid y$, so $v'\preceq w_2$. If $v'\ne1$, it has a prefix $s_i$. Then $s_i\preceq w_2$ and $w_1\preceq w_1s_i$, which contradicts the condition.
 
-  *Step 2.* For $n\ge2$ and each $b$ there are $k$ and a sequence as in (a). By [[grp.braids.garside]] $b=\Delta^{-2l}x$ with $x\in B_n^+$. Let $w_1=\alpha(x)$ and $x=r(w_1)x'$, and continue with $x'$ until the rest is $1$. If $x\ne1$, some $\sigma_i$ divides $x$, so $w_1\ne1$ and the lengths decrease. The sequence is left-weighted: if $s_i\preceq w_2$ and $w_1\preceq w_1s_i$, then $r(w_1s_i)=r(w_1)\sigma_i$ divides $x$, against the choice of $w_1$. If $w_{k+1}=w_0$, then all $s_i$ are prefixes of it. So $\ell(w_ks_i)<\ell(w_k)$ for all $i$, that is, $w_k$ is decreasing, and $w_k=w_0$. So all factors $w_0$ stand at the beginning, and they are absorbed into the power of $\Delta$.
+  *Step 2.* For $n\ge2$ and each $b$ there are $k$ and a sequence as in (a). We use that for each $w$ and $i$ either $w\preceq ws_i$ or $\ell(ws_i)<\ell(w)$, depending on whether $w(i)<w(i+1)$. By [[grp.braids.garside]] $b=\Delta^{-2l}x$ with $x\in B_n^+$. Let $w_1=\alpha(x)$ and $x=r(w_1)x'$, and continue with $x'$ until the rest is $1$. If $x\ne1$, some $\sigma_i$ divides $x$, so $w_1\ne1$ and the lengths decrease. The sequence is left-weighted: if $s_i\preceq w_2$ and $w_1\preceq w_1s_i$, then $r(w_1s_i)=r(w_1)\sigma_i$ divides $x$, against the choice of $w_1$. If $w_{k+1}=w_0$, then all $s_i$ are prefixes of it. So $\ell(w_ks_i)<\ell(w_k)$ for all $i$, that is, $w_k$ is decreasing, and $w_k=w_0$. So all factors $w_0$ stand at the beginning, and they are absorbed into the power of $\Delta$.
 
   *Step 3.* The integer $k$ and the sequence in (a) are determined by $b$. Let two such forms of $b$ be given. Multiply by a power of $\Delta$ such that both exponents are at least $0$. If powers of $\Delta$ are written as factors $w_0$, both forms are left-weighted sequences without $1$, because $\ell(w_0s_i)<\ell(w_0)$ for all $i$. By the first step they have the same first factor. Cancel it by part (a) of [[grp.braids.garside]] and continue. So the sequences are equal, and they contain the same number of factors $w_0$.
 
@@ -49,3 +49,12 @@ steps:
 - id: s4
   output: Parts (b) and (c) hold.
   title: The word problem
+lean:
+  path: lean/Arche/Lessons/Braids/NormalForm.lean
+  declaration: Arche.Lessons.Braids.NormalForm.normalForm
+  scope: (a) For n ≥ 2 each braid has exactly one form Δ^k r(w_1)…r(w_m) with a left-weighted sequence without 1
+    and w_0. (b) Positive words are equal in B_n exactly if they are connected by Artin's relations inside positive
+    words. (c) An explicit computable Bool-valued function decides equality of two words in the letters σ_i and
+    their inverses, and is proved correct; it is the algorithm of the prose, which lists all words that arise from
+    a positive word. The existence of α(x) comes from step 1 of Garside's theorem instead of a greatest common divisor
+    with Δ.

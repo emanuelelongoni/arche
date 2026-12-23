@@ -1,0 +1,41 @@
+id: comb.tilings.squares.proof
+kind: proof
+cluster: comb-tilings
+status: draft
+title: A strange area
+gist: Measure lengths by a function that is additive but not proportional to the length, and compute the area with
+  it.
+body: |-
+  *The idea*
+
+  (Hamel) If $\frac ab$ is irrational, there is an additive function with the values $1$ at $a$ and $-1$ at $b$.
+
+  *The argument*
+
+  *Step 1.* Let $V\subset\mathbb R$ be a vector space over $\mathbb Q$ that contains all coordinates of the corners in the division, and let $f:V\to\mathbb Q$ be linear over $\mathbb Q$. For a rectangle with the sides $c,d\in V$ let $F=f(c)f(d)$. Then $F$ of the whole rectangle is the sum of the values of the parts. Extend all sides of the parts to lines through the whole rectangle. This divides it, and each part, into a grid. For a grid with the column widths $c_i$ and the row heights $d_j$ we have $f\bigl(\sum c_i\bigr)f\bigl(\sum d_j\bigr)=\sum_{i,j}f(c_i)f(d_j)$. So both sides of the claim are the sum over all small rectangles.
+
+  *Step 2.* The theorem holds. If $\frac ab$ is irrational, $a$ and $b$ are linearly independent over $\mathbb Q$. The space $V$ spanned by the finitely many coordinates has a basis that contains $a$ and $b$, and there is $f$ with $f(a)=1$ and $f(b)=-1$. Then $F=-1$ for the whole rectangle. But for a square with the side $c$ we have $F=f(c)^2\ge0$, a contradiction. Conversely, if $\frac ab=\frac pq$ with positive integers, $pq$ squares with the side $\frac ap=\frac bq$ fill the rectangle. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.tilings.squares
+requires:
+- atom: lin.dimension.complement
+  capability: apply
+  reason: Extend a linear function from a subspace to the whole space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $V\subset\mathbb R$ be a vector space over $\mathbb Q$ that contains all coordinates of the corners
+    in the division, and let $f:V\to\mathbb Q$ be linear over $\mathbb Q$.
+  title: A new area
+- id: s2
+  output: The theorem holds.
+  title: Conclusion
+  after:
+  - s1

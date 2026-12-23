@@ -1,0 +1,17 @@
+id: comb.tilings.schroeder
+kind: statement
+cluster: comb-tilings
+status: draft
+title: Large and small Schröder paths
+gist: Paths with an additional level step are exactly twice as many if level steps on the ground are allowed.
+body: A *Schröder path* leads from $(a,0)$ to $(a+2k,0)$ with steps $(1,1)$, $(1,-1)$ and $(2,0)$ and is never below
+  the horizontal axis. Let $r_k$ be the number of these paths, and $s_k$ the number of those that have no level
+  step on the axis. Then $r_0=s_0=1$ and $r_k=2s_k$ for $k\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.count.catalan
+  capability: read
+  reason: Know how to count balanced sequences.

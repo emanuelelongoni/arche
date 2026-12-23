@@ -1,0 +1,23 @@
+id: comb.tilings.heights
+kind: statement
+cluster: comb-tilings
+status: draft
+title: A tiling as a landscape
+gist: Every tiling of a region without holes by dominoes gives a height at each corner, and the heights determine
+  the tiling.
+body: |-
+  A *region* is a finite set of unit squares of the plane chessboard. A *tiling* covers it with dominoes without overlap. Let $R$ be a region without holes: any two corners of its squares can be joined along sides of its squares, and every closed path along sides goes only around squares of $R$.
+
+  Let $T$ be a tiling of $R$, and choose a corner $p$ on the border of $R$. There is exactly one function $h_T$ from the corners of the squares of $R$ to $\mathbb Z$ with $h_T(p)=0$ and the following rule. Let one go from $u$ to $v$ along a side of a square, and let the square to the left be black. Then
+  $$h_T(v)-h_T(u)=\begin{cases}\ \ 1,&\text{if the side is not covered by a domino of }T,\\-3,&\text{if it is covered.}\end{cases}$$
+  A side is *covered* if one domino lies on both sides of it.
+
+  Two tilings with the same height function are equal. For two tilings $T$ and $T'$ the heights agree on the border of $R$, and everywhere $h_T-h_{T'}$ is divisible by $4$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.games.dominoes
+  capability: read
+  reason: Know dominoes on a chessboard.

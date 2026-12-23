@@ -1,0 +1,24 @@
+id: comb.tilings.false-flips.witness
+kind: witness
+cluster: comb-tilings
+status: draft
+title: A ring of eight squares
+gist: A ring has two tilings that go around in different ways, and no flip is possible.
+body: |-
+  Remove the middle square from a $3\times3$ board. The eight squares form a ring, in which each one has exactly two neighbours. So a tiling is determined by the partner of one square, and there are two tilings. No $2\times2$ block lies in the ring, since each such block of the board contains the middle square. So no flip is possible, and the two tilings are not connected.
+
+  *What is true*
+
+  For regions without holes the claim holds by [[comb.tilings.flips]]. If there are holes, the height function of a tiling can grow when one goes once around a hole. This growth does not change in a flip. For the two tilings of the ring it is different.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: comb.tilings.false-flips
+requires:
+- atom: comb.tilings.false-flips
+  capability: read
+  reason: Test the claim on a region with a hole.
+parts:
+- id: what-is-true
+  title: What is true

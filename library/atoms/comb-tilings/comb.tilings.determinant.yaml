@@ -1,0 +1,18 @@
+id: comb.tilings.determinant
+kind: statement
+cluster: comb-tilings
+status: draft
+title: Counting tilings with a determinant
+gist: If upright dominoes get the weight i, all tilings contribute the same number to a determinant.
+body: Let $R$ be a region without holes with $k$ black and $k$ white squares, numbered in some way. Let $K$ be the
+  $k\times k$ matrix with the entry $1$ in the place $(b,w)$ if the black square $b$ and the white square $w$ are
+  neighbours in a row, $i$ if they are neighbours in a column, and $0$ otherwise. Then the number of the tilings
+  of $R$ is $|\det K|$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.tilings.flips
+  capability: read
+  reason: Know that flips connect all tilings.

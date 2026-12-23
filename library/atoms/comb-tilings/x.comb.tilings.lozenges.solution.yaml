@@ -1,0 +1,36 @@
+id: x.comb.tilings.lozenges.solution
+kind: solution
+cluster: comb-tilings
+status: draft
+title: Follow the lozenges across
+gist: Lozenges with a pair of sides in one direction form strips from one side of the hexagon to the opposite one.
+body: |-
+  *The answer*
+
+  Each kind is the crossing of two families of strips.
+
+  *The argument*
+
+  *Step 1.* Lozenges that have two sides in the direction of the hexagon sides of length $a$ form exactly $a$ strips, which lead from one side of the length $a$ to the opposite one. Start at one of the $a$ unit pieces of such a side. The lozenge at it has a parallel opposite side. If this is not on the border, there is a next lozenge with this side, and so on. All steps go to the same side of the direction of $a$, so the strip ends, and it can end only at the opposite side of the hexagon. Every lozenge with sides in this direction belongs to such a strip, as one sees by following it backwards.
+
+  *Step 2.* There are $ab$ lozenges with sides in the directions of $a$ and $b$. Such a lozenge lies in one strip of the first and in one of the second family. We show that a strip of the family $a$ and one of the family $b$ have exactly one common lozenge. Let $e_a,e_b,e_c$ be unit vectors in the three directions with $e_a+e_c=e_b$. This is possible, because the three directions differ by $60^\circ$. A strip of the family $a$ moves by $e_b$ or $e_c$ in each step, and one of the family $b$ by $e_a$ or $-e_c$, if they are passed in the right sense. In a common lozenge the first one moves by $e_b$ and the second one by $e_a$. So the second strip always crosses the first one from the same side to the other. As the first strip divides the hexagon into two parts, this can happen at most once. It crosses at least once, because the ends of the two strips on the border of the hexagon separate each other: on the border the sides follow in the order $a,b,c,a,b,c$. So there are $ab$ such lozenges. The same holds for the other pairs. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+solves: x.comb.tilings.lozenges
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Lozenges that have two sides in the direction of the hexagon sides of length $a$ form exactly $a$ strips,
+    which lead from one side of the length $a$ to the opposite one.
+  title: Strips
+- id: s2
+  output: There are $ab$ lozenges with sides in the directions of $a$ and $b$.
+  title: Counting
+  after:
+  - s1

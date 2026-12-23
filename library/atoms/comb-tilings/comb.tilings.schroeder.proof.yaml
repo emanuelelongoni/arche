@@ -1,0 +1,29 @@
+id: comb.tilings.schroeder.proof
+kind: proof
+cluster: comb-tilings
+status: draft
+title: Lift the first part
+gist: A path with a level step on the ground becomes one without such a step if the part before the last one is
+  lifted.
+body: |-
+  *The idea*
+
+  Write $U$, $D$ and $F$ for the steps up, down and level.
+
+  *The argument*
+
+  *Step 1.* For $k\ge1$ there are as many paths with a level step on the axis as without one. Let $P$ have a level step on the axis, and let the last one be the $F$ in $P=A\,F\,B$. Here $A$ is any path, and $B$ has no level step on the axis. Send $P$ to $U\,A\,D\,B$. This has the same length and no level step on the axis. Conversely let $Q$ be a path without a level step on the axis. As $k\ge1$, it begins with $U$. Let the $D$ in $Q=U\,A\,D\,B$ be the step with which it returns to the axis for the first time. Then $A$, moved down by $1$, is a path, and $B$ has no level step on the axis. So $Q$ comes from exactly one $P$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: comb.tilings.schroeder
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $k\ge1$ there are as many paths with a level step on the axis as without one.
+  title: A bijection

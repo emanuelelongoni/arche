@@ -1,0 +1,16 @@
+id: comb.tilings.trominoes
+kind: statement
+cluster: comb-tilings
+status: draft
+title: One missing square
+gist: A board whose side is a power of two can be covered by corner pieces after any single square is removed.
+body: Let $n\ge0$. If one arbitrary square is removed from a $2^n\times2^n$ board, the rest can be covered without
+  overlap by *corner pieces*, each consisting of three of the four squares of a $2\times2$ block.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.games.dominoes
+  capability: read
+  reason: Know the rules of covering a board.

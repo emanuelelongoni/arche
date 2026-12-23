@@ -1,0 +1,17 @@
+id: comb.tilings.flips
+kind: statement
+cluster: comb-tilings
+status: draft
+title: One flip after the other
+gist: All tilings of a region without holes can be reached from each other by turning pairs of neighbouring dominoes.
+body: If two dominoes of a tiling cover a $2\times2$ block of squares, they can be replaced by the two dominoes
+  in the other direction. This is a *flip*. (Thurston) If $R$ is a region without holes, any two tilings of $R$
+  can be changed into each other by finitely many flips.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.tilings.heights
+  capability: read
+  reason: Know the height function of a tiling.

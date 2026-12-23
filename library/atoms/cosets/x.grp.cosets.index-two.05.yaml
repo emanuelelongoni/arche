@@ -13,3 +13,10 @@ task:
   marking: rule
   form: compute
 references: []
+requires:
+- atom: grp.cosets.index
+  capability: read
+  reason: Subgroups of index 2 are asked for.
+- atom: grp.zoo.dn
+  capability: read
+  reason: A subgroup of index 2 is decided by which of r and s it contains.

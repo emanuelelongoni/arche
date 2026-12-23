@@ -1,0 +1,110 @@
+id: grp.products.order-pq-semidirect-nonabelian-unique.proof-uniqueness-by-changing-the-generator
+kind: proof
+cluster: products
+status: draft
+proves: grp.products.order-pq-semidirect-nonabelian-unique
+title: Change the generator of the acting group
+gist: One multiplier is a power of the other, so using that multiple of the generator turns one product
+  rule into the other.
+body: |-
+  *The idea*
+
+  The units modulo $q$ form a cyclic group, so they have only one subgroup of order $p$. Hence $s$ is a power $t^k$ of $t$. In $C_q \rtimes_t C_p$ the element $(0, 1)$ acts on $\mathbb{Z}/q$ as multiplication by $t$, so the element $(0, k)$ acts as multiplication by $t^k = s$. Renaming the acting coordinate by $j \mapsto kj$ therefore turns the product rule with multiplier $s$ into the product rule with multiplier $t$.
+
+  *Notation*
+
+  An element of either group is a pair $(y, j)$ with $y \in \mathbb{Z}/q$ and $j \in \mathbb{Z}/p$. For a unit $u$ modulo $q$ with $u^p = 1$ and $j \in \mathbb{Z}/p$, the power $u^j$ is computed with any integer representing $j$; the result does not depend on the choice, because two representatives differ by a multiple of $p$ and $u^p = 1$. The product in $C_q \rtimes_u C_p$ is $(y, j)(y', l) = (y + u^j y',\ j + l)$ ([[grp.products.semidirect-product]]).
+
+  *The argument*
+
+  *Step 1.* $s$ is a power of $t$, with a unique exponent in $1, \dots, p - 1$. The group $(\mathbb{Z}/q)^\times$ is cyclic of order $q - 1$ ([[grp.foundations.primitive-root-mod-p]], part 1). A finite cyclic group has exactly one subgroup of each order dividing its order ([[grp.foundations.subgroups-of-cyclic]], part 2). The subgroups $\langle s \rangle$ and $\langle t \rangle$ both have order $p$, so $\langle s \rangle = \langle t \rangle$. In particular $s \in \langle t \rangle = \lbrace t^0, t^1, \dots, t^{p-1} \rbrace$: there is $k$ with $0 \le k \le p - 1$ and $s = t^k$. As $s \ne 1$, $k \ne 0$. The powers $t^0, t^1, \dots, t^{p-1}$ are different because $t$ has order $p$, so $k$ is the only exponent in this range.
+
+  *Step 2.* $\theta$ is a bijection. Define $\theta(y, j) = (y, kj)$. The rule $j \mapsto kj$ is a well-defined map $\mathbb{Z}/p \to \mathbb{Z}/p$. It is a bijection: $1 \le k \le p - 1$, so the prime $p$ does not divide $k$, and multiplication by an integer prime to $p$ is an automorphism of the cyclic group $\mathbb{Z}/p$ ([[grp.homs.aut-of-cyclic]], part 1, written additively). So $\theta$ is a bijection of the set $\mathbb{Z}/q \times \mathbb{Z}/p$ to itself.
+
+  *Step 3.* $\theta$ carries the product with multiplier $s$ to the product with multiplier $t$. Take $(y, j)$ and $(y', l)$. In $C_q \rtimes_s C_p$ their product is $(y + s^j y',\ j + l)$, so
+
+  $$\theta\bigl((y, j)(y', l)\bigr) = (y + s^j y',\ kj + kl) .$$
+
+  In $C_q \rtimes_t C_p$ the product of their images is
+
+  $$\theta(y, j)\,\theta(y', l) = (y, kj)(y', kl) = (y + t^{kj} y',\ kj + kl) .$$
+
+  The second coordinates are equal. The first coordinates are equal because
+
+  $$t^{kj} = (t^k)^j = s^j \quad \text{in } (\mathbb{Z}/q)^\times ,$$
+
+  where $t^{kj}$ may be computed with the product of any integers representing $k$ and $j$, by the remark in the notation. This is the whole point: the multiplier $s$ of the first group is the $k$-th power of the multiplier of the second, and $\theta$ multiplies the acting coordinate by $k$. So $\theta$ is a homomorphism, and with Step 2 an isomorphism. $\blacksquare$
+
+  *Remarks*
+
+  *Relation to the general criterion.* In the language of [[grp.products.semidirect-cyclic-acting-group]], the two actions $\varphi_j = \mu_{s^j}$ and $\psi_j = \mu_{t^j}$, where $\mu_u$ is multiplication by $u$, have the same image, the subgroup of order $p$ of $\operatorname{Aut}(\mathbb{Z}/q)$, and $\psi_1^{\,k} = \varphi_1$; part 2 of that theorem with $\alpha$ the identity gives the same map $\theta$. The three steps verify it directly.
+
+  *Where each hypothesis is used.* That $q$ is prime is used in Step 1 only, to know that the units form a cyclic group. That $s$ and $t$ have the same order is used in Step 1, to place them in the same subgroup. That this order is the prime $p$, the order of the acting group, is used in Step 2: it makes $k$ prime to $p$, so that $j \mapsto kj$ is a bijection. Primality of $p$ is not essential: if $s$ and $t$ generate the same subgroup of the units modulo any $n$, the same proof applies once $k$ is chosen prime to the order of the acting group ([[grp.products.metacyclic-equal-multiplier-subgroups]]).
+parts:
+- id: idea
+  title: The idea
+- id: notation
+  title: Notation
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: power
+  title: $s$ is a power of $t$, with a unique exponent in $1, \dots, p - 1$
+  output: S = t^k for exactly one k with 1 <= k <= p - 1.
+- id: bijection
+  title: $\theta$ is a bijection
+  output: The map θ(y, j) = (y, kj) is a bijection.
+  after:
+  - power
+- id: homomorphism
+  title: $\theta$ carries the product with multiplier $s$ to the product with multiplier $t$
+  output: Θ is a homomorphism from the product with multiplier s to the product with multiplier t, because
+    t^(kj) = s^j; so θ is an isomorphism.
+  after:
+  - bijection
+hypotheses:
+- hypothesis: q is prime
+  used_in:
+  - power
+  note: The units modulo q form a cyclic group, with one subgroup of each order.
+- hypothesis: s and t have the same order modulo q
+  used_in:
+  - power
+- hypothesis: That order is the prime p, the order of the acting group
+  used_in:
+  - bijection
+  note: The exponent is then prime to p, so rescaling is a bijection.
+techniques:
+- atom: tech.change-the-generator
+  citation: 'Step 3: $\theta$ carries the product with multiplier $s$ to the product with multiplier $t$'
+  span:
+  - homomorphism
+requires:
+- atom: grp.foundations.primitive-root-mod-p
+  capability: apply
+  reason: The units modulo the prime q form a cyclic group.
+- atom: grp.foundations.subgroups-of-cyclic
+  capability: apply
+  reason: A finite cyclic group has one subgroup of order p, so the two multipliers generate the same
+    subgroup.
+- atom: grp.homs.aut-of-cyclic
+  capability: apply
+  reason: Multiplication by k is a bijection of Z/p because k is prime to p.
+- atom: grp.products.semidirect-product
+  capability: apply
+  reason: The product rule of the semidirect product with a multiplier is used on both sides of the homomorphism
+    check.
+references:
+- grp.products.semidirect-product
+- grp.foundations.primitive-root-mod-p
+- grp.foundations.subgroups-of-cyclic
+- grp.homs.aut-of-cyclic
+- grp.products.semidirect-cyclic-acting-group
+- grp.products.metacyclic-equal-multiplier-subgroups
+source:
+  path: library/migration/source/blueprint/grp.products.yaml
+  first: 627
+  last: 627
+scope_review: reconciled

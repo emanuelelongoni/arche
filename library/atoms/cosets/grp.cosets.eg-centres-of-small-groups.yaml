@@ -17,3 +17,28 @@ source:
 references:
 - grp.cosets.centre-from-generators
 - grp.zoo.q8
+requires:
+- atom: grp.cosets.centre
+  capability: read
+  reason: The example computes centres.
+- atom: grp.cosets.centre-from-generators
+  capability: apply
+  reason: The centre is the intersection of the centralisers of two generators.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: Test which permutations commute with both generators (1 2) and (1 2 3) of S_3.
+- atom: grp.permutations.conjugation-relabels
+  capability: apply
+  reason: A conjugate of a cycle is found by relabelling its entries.
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: A subgroup of S_3 containing A_3 has order 3 or 6.
+- atom: grp.zoo.d4
+  capability: read
+  reason: Find what commutes with both generators r and s, which leaves e and the half turn.
+- atom: grp.cosets.pair-d4-commuting-with-r-and-with-s
+  capability: apply
+  reason: Computes the centralisers of r and of s in D_4.
+- atom: grp.zoo.q8
+  capability: read
+  reason: Find what commutes with both i and j, which leaves 1 and -1.

@@ -17,3 +17,16 @@ references:
 - grp.classification.order-up-to-15
 - grp.cosets.false-converse-of-lagrange
 - grp.permutations.a4-no-subgroup-of-order-6
+requires:
+- atom: grp.zoo.a4
+  capability: read
+  reason: It has order 12 and no subgroup of order 6, so nothing fits between P and the group.
+- atom: grp.permutations.cycle
+  capability: read
+  reason: The subgroup of index 4 consists of the powers of (1 2 3).
+- atom: grp.cosets.lagrange
+  capability: apply
+  reason: The order of a subgroup between P and A_4 is a multiple of 3 dividing 12.
+- atom: grp.cosets.false-converse-of-lagrange.witness
+  capability: apply
+  reason: Proves that A_4 has no subgroup of order 6.

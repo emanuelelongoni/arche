@@ -17,3 +17,19 @@ source:
   last: 407
 references:
 - grp.cosets.index-two-meets-subgroup
+requires:
+- atom: grp.cosets.index-two-meets-subgroup
+  capability: apply
+  reason: The example reads off the two cases of that theorem.
+- atom: grp.foundations.subgroups-of-z
+  capability: read
+  reason: The subgroups H and K of the integers are sets of multiples.
+- atom: grp.foundations.lattice-of-z
+  capability: apply
+  reason: Intersect the multiples of 2 with the multiples of 3 to get the multiples of 6.
+- atom: grp.products.direct-product
+  capability: read
+  reason: The last infinite example is a product of two groups.
+- atom: grp.cosets.index-two-parity
+  capability: apply
+  reason: The kernel of a homomorphism onto {1, -1} has index 2.

@@ -19,3 +19,7 @@ relations:
   target: grp.cosets.left-right-bijection
   reason: The rule gH ↦ Hg⁻¹ is a bijection from the left cosets to the right cosets, and equal cardinality is
     that bijection forgotten down to a count.
+requires:
+- atom: grp.cosets.coset
+  capability: read
+  reason: The two sets compared consist of the left and the right cosets.

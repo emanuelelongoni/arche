@@ -1,0 +1,49 @@
+id: nt.modforms.eisenstein-two.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: Two orders of summation
+gist: Compare the double sum with one that telescopes, for which both orders of summation can be computed.
+body: |-
+  *The idea*
+
+  Exchanging the order of the summation is the map $z\mapsto-\frac1z$. This changes the value, and the change can be seen on a simpler sum.
+
+  *The argument*
+
+  *Step 1.* Let $G(z)=\sum_m\bigl(\sum_n\frac1{(mz+n)^2}\bigr)$ and $G^*(z)=\sum_n\bigl(\sum_m\frac1{(mz+n)^2}\bigr)$, without $(m,n)=(0,0)$. Then $G=\frac{\pi^2}3E_2$ and $G(-\frac1z)=z^2G^*(z)$. The first formula follows as in the third step of [[nt.modforms.eisenstein.proof]], with $2\zeta(2)=\frac{\pi^2}3$ and $2(2\pi i)^2=-8\pi^2$. The second one follows from $(-\frac mz+n)^2=\frac{(nz-m)^2}{z^2}$: the inner sum over $n$ is now the sum over the coefficient of $z$.
+
+  *Step 2.* Let $H$ and $H^*$ be the sums of $\frac1{(mz+n-1)(mz+n)}=\frac1{mz+n-1}-\frac1{mz+n}$ in the same two orders, without $(0,0)$ and $(0,1)$. Then $H=2$ and $H^*=2-\frac{2\pi i}z$. For fixed $m\ne0$ the sum over $n$ telescopes to $0$. For $m=0$ the $n\ge2$ give $1$ and the $n\le-1$ give $1$. So $H=2$. For $H^*$ add over $-N<n\le N$ first. The members with $m=0$ give $2-\frac2N$. The others give
+  $$\sum_{m\ne0}\Bigl(\frac1{mz-N}-\frac1{mz+N}\Bigr)=\frac2z\sum_{m=1}^\infty\Bigl(\frac1{m-w}-\frac1{m+w}\Bigr)=\frac2z\Bigl(\frac1w-\pi\cot\pi w\Bigr),\qquad w=\frac Nz.$$
+  For $N\to\infty$ we have $\operatorname{Im}w\to-\infty$, so $\frac1w\to0$ and $\cot\pi w\to i$.
+
+  *Step 3.* The theorem holds. The differences $\frac1{(mz+n)^2}-\frac1{(mz+n-1)(mz+n)}=\frac{-1}{(mz+n)^2(mz+n-1)}$ have an absolutely convergent double sum. So their sum does not depend on the order, and $G-H=G^*-H^*$. So $G^*=G-\frac{2\pi i}z$ and $G(-\frac1z)=z^2G(z)-2\pi iz$. Multiply by $\frac3{\pi^2}$, and use $-\frac{6i}\pi=\frac6{\pi i}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.modforms.eisenstein-two
+requires:
+- atom: ana.gamma.cotangent
+  capability: apply
+  reason: Compute a limit of row sums.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $G(z)=\sum_m\bigl(\sum_n\frac1{(mz+n)^2}\bigr)$ and $G^*(z)=\sum_n\bigl(\sum_m\frac1{(mz+n)^2}\bigr)$,
+    without $(m,n)=(0,0)$.
+  title: Two sums
+- id: s2
+  output: Let $H$ and $H^*$ be the sums of $\frac1{(mz+n-1)(mz+n)}=\frac1{mz+n-1}-\frac1{mz+n}$ in the same two
+    orders, without $(0,0)$ and $(0,1)$.
+  title: The telescoping sum
+- id: s3
+  output: The theorem holds.
+  title: The difference
+  after:
+  - s1
+  - s2

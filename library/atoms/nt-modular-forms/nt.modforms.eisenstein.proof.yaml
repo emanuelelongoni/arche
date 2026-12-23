@@ -1,0 +1,60 @@
+id: nt.modforms.eisenstein.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: Expand each row of the lattice
+gist: The sum over one row of the lattice is a derivative of the cotangent, which is a geometric series in q.
+body: |-
+  *The idea*
+
+  First sum over $n$ for a fixed $m$.
+
+  *The argument*
+
+  *Step 1.* The function $G_k$ is holomorphic and satisfies $G_k(z+1)=G_k(z)$ and $G_k(-\frac1z)=z^kG_k(z)$. As in the first step of [[ana.elliptic.weierstrass.proof]] the series converges absolutely, and uniformly for $z$ in a compact subset of $\mathbb H$, because $|mz+n|\ge\delta\max(|m|,|n|)$ there with some $\delta>0$. The two maps only permute the pairs $(m,n)$: $m(z+1)+n=mz+(m+n)$, and $m\cdot(-\frac1z)+n=\frac{nz-m}z$.
+
+  *Step 2.* For $z\in\mathbb H$ and $k\ge2$ we have
+  $$\sum_{n\in\mathbb Z}\frac1{(z+n)^k}=\frac{(-2\pi i)^k}{(k-1)!}\sum_{r=1}^\infty r^{k-1}q^r.$$
+  Both sides of $\pi\cot\pi z=\frac1z+\sum_{n\ge1}\bigl(\frac1{z+n}+\frac1{z-n}\bigr)$ are holomorphic on $\mathbb C\setminus\mathbb Z$, and they are equal for real $z$ by [[ana.gamma.cotangent]]. So they are equal everywhere by [[ana.complex.identity]]. And
+  $$\pi\cot\pi z=\pi i\,\frac{e^{\pi iz}+e^{-\pi iz}}{e^{\pi iz}-e^{-\pi iz}}=-\pi i\,\frac{1+q}{1-q}=-\pi i-2\pi i\sum_{r\ge1}q^r.$$
+  Differentiate $k-1$ times. Each derivative of $q^r$ gives a factor $2\pi ir$.
+
+  *Step 3.* The expansion holds. The row $m=0$ gives $2\zeta(k)$ with $\zeta(k)=\sum_{n\ge1}n^{-k}$. The rows $m$ and $-m$ give the same. By the second step for $mz$ in place of $z$
+  $$G_k(z)=2\zeta(k)+\frac{2(2\pi i)^k}{(k-1)!}\sum_{m,r\ge1}r^{k-1}q^{mr}=2\zeta(k)+\frac{2(2\pi i)^k}{(k-1)!}\sum_{n\ge1}\sigma_{k-1}(n)q^n.$$
+  So $G_k$ is a modular form with $G_k(\infty)=2\zeta(k)$. By [[ana.gamma.zeta-even]] $2\zeta(k)=-\frac{(2\pi i)^kB_k}{k!}$. Divide. With $B_4=-\frac1{30}$, $B_6=\frac1{42}$ and $B_8=-\frac1{30}$ one gets the three examples. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.modforms.eisenstein
+requires:
+- atom: ana.gamma.cotangent
+  capability: apply
+  reason: Write the sum over a row as a cotangent.
+- atom: ana.complex.identity
+  capability: apply
+  reason: Pass from real to complex arguments.
+- atom: ana.gamma.zeta-even
+  capability: apply
+  reason: Compute the constant coefficient.
+- atom: nt.modforms.generators
+  capability: apply
+  reason: Test the two generators.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $G_k$ is holomorphic and satisfies $G_k(z+1)=G_k(z)$ and $G_k(-\frac1z)=z^kG_k(z)$.
+  title: Modular behaviour
+- id: s2
+  output: For $z\in\mathbb H$ and $k\ge2$ we have $\sum_{n\in\mathbb Z}\frac1{(z+n)^k}=\frac{(-2\pi i)^k}{(k-1)!}\sum_{r=1}^\infty
+    r^{k-1}q^r$.
+  title: One row
+- id: s3
+  output: The expansion holds.
+  title: The expansion
+  after:
+  - s2

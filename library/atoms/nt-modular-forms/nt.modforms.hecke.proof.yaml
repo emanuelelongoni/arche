@@ -1,0 +1,50 @@
+id: nt.modforms.hecke.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: Average over sublattices
+gist: A modular form is a function of lattices, and one may add its values over all sublattices of index p.
+body: |-
+  *The idea*
+
+  The set of all sublattices of index $p$ in a lattice does not depend on a basis. So a sum over it is modular again.
+
+  *The argument*
+
+  *Step 1.* Let $f$ satisfy $f|_k\gamma=f$ for all $\gamma\in\Gamma$. Then there is exactly one function $F$ on the set of all lattices in $\mathbb C$ with $F(\mathbb Zz+\mathbb Z)=f(z)$ and $F(u\Lambda)=u^{-k}F(\Lambda)$ for $u\ne0$. Every lattice is $u(\mathbb Zz+\mathbb Z)$ with $z\in\mathbb H$. If $u(\mathbb Zz+\mathbb Z)=u'(\mathbb Zz'+\mathbb Z)$, then $u'z'=u(az+b)$ and $u'=u(cz+d)$ with an integer matrix $\gamma$ of determinant $\pm1$. So $z'=\gamma z$, and the determinant is $1$, because $z,z'\in\mathbb H$. Then $f(z')=(cz+d)^kf(z)$, so $u'^{-k}f(z')=u^{-k}f(z)$, and $F$ is well defined. Conversely every such $F$ gives an $f$ with $f|_k\gamma=f$.
+
+  *Step 2.* Part (a) holds. Let $F'(\Lambda)=p^{k-1}\sum F(\Lambda')$, where $\Lambda'$ runs through the sublattices of index $p$. Then $F'(u\Lambda)=u^{-k}F'(\Lambda)$. The sublattices of index $p$ in $\mathbb Zz+\mathbb Z$ are $\mathbb Zpz+\mathbb Z$ and $\mathbb Z(z+b)+\mathbb Zp$ for $0\le b<p$, because they correspond to the lines in $(\mathbb Z/p)^2$. As $\mathbb Z(z+b)+\mathbb Zp=p\bigl(\mathbb Z\frac{z+b}p+\mathbb Z\bigr)$, the function that belongs to $F'$ is
+  $$p^{k-1}f(pz)+\frac1p\sum_{b=0}^{p-1}f\Bigl(\frac{z+b}p\Bigr).$$
+  The first member has the expansion $p^{k-1}\sum a_nq^{pn}$. In the second one the average of $e^{2\pi in(z+b)/p}$ over $b$ is $0$ if $p\nmid n$ and $q^{n/p}$ otherwise. So this function is $T_pf$. It is holomorphic, also at $q=0$. Its constant coefficient is $(1+p^{k-1})a_0$.
+
+  *Step 3.* Part (b) holds. By [[nt.modforms.structure]] $S_{12}=\mathbb C\Delta$. So $T_p\Delta=c\Delta$, and the coefficient of $q$ shows $c=\tau(p)$. So
+  $$\tau(pn)=\tau(p)\tau(n)-p^{11}\tau(n/p)\qquad(n\ge1).$$
+  For $n=p^r$ this is the second formula. For the first one let $n=p^rn'$ with $p\nmid n'$. The equation shows by induction on $r$ that $\tau(p^rn')=\tau(p^r)\tau(n')$, since both sides satisfy the same recursion and agree for $r=0$ and $r=1$. Split off the prime powers of $mn$ one after the other. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.modforms.hecke
+requires:
+- atom: nt.modforms.structure
+  capability: apply
+  reason: Know that all cusp forms of weight twelve are multiples of Δ.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $f$ satisfy $f|_k\gamma=f$ for all $\gamma\in\Gamma$.
+  title: Functions of lattices
+- id: s2
+  output: Part (a) holds.
+  title: The new form
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The numbers τ(n)
+  after:
+  - s2

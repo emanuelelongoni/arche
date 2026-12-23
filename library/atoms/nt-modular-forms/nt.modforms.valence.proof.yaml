@@ -1,0 +1,42 @@
+id: nt.modforms.valence.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: A polynomial in j
+gist: A power of the form divided by a power of Δ is a polynomial in j, whose zeros are known.
+body: |-
+  *The idea*
+
+  The function $\frac{f^{12}}{\Delta^k}$ has the weight $0$, and its zeros in $\mathbb H$ are those of $f$, with twelve times the order.
+
+  *The argument*
+
+  *Step 1.* We have $\frac{f^{12}}{\Delta^k}=P(j)$ with a polynomial $P$ of degree $k-12v_\infty(f)$. At $q=0$ the function has a pole of the order $k-12v_\infty(f)$, or a zero if this number is negative. In the second case it would be a modular form of weight $0$ that is $0$ at $\infty$, so it would be $0$. So the number is $\ge0$, and the claim follows from [[nt.modforms.j]] (b), since $P(j)$ has a pole whose order is the degree of $P$.
+
+  *Step 2.* The formula holds. Let $P=c\prod_l(X-c_l)$. By [[nt.modforms.j]] each $c_l$ is the value of $j$ on exactly one orbit, and there $j-c_l$ has zeros of the order $e_z$. So for each orbit $12v_z(f)=e_z\cdot|\{l:c_l=j(z)\}|$. Divide by $e_z$ and add over all orbits. The sum is the degree of $P$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.modforms.valence
+requires:
+- atom: nt.modforms.j
+  capability: apply
+  reason: Write a function as a polynomial in j.
+- atom: nt.modforms.delta
+  capability: apply
+  reason: Divide by a form without zeros.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\frac{f^{12}}{\Delta^k}=P(j)$ with a polynomial $P$ of degree $k-12v_\infty(f)$.
+  title: Reduction to weight zero
+- id: s2
+  output: The formula holds.
+  title: Counting
+  after:
+  - s1

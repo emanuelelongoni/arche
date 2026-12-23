@@ -1,0 +1,27 @@
+id: nt.modforms.false-weight-two.witness
+kind: witness
+cluster: nt-modular-forms
+status: draft
+title: The derivative of E₄
+gist: The derivative of E₄ would be a cusp form of weight six, and there is only zero.
+body: |-
+  Let $f=E_4$. Then $f'=2\pi i\cdot240\sum n\sigma_3(n)q^n$. This would be a cusp form of weight $6$. By [[nt.modforms.structure]] $M_6=\mathbb CE_6$, so $S_6=0$. But $f'\ne0$.
+
+  *What is true*
+
+  Differentiation of $f(-\frac1z)=z^kf(z)$ gives an additional member $kz^{k+1}f(z)$. The function $E_2$ has a similar error. So $\frac1{2\pi i}f'-\frac k{12}E_2f$ is a modular form of weight $k+2$. For $f=E_4$ it is $-\frac13E_6$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+refutes: nt.modforms.false-weight-two
+requires:
+- atom: nt.modforms.false-weight-two
+  capability: read
+  reason: Test the claim for E₄.
+- atom: nt.modforms.structure
+  capability: apply
+  reason: Know the forms of weight six.
+parts:
+- id: what-is-true
+  title: What is true

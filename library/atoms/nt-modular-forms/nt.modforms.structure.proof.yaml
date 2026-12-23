@@ -1,0 +1,68 @@
+id: nt.modforms.structure.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: Divide by Δ
+gist: A cusp form can be divided by Δ, which reduces the weight by twelve, and forms of negative weight are zero.
+body: |-
+  *The idea*
+
+  As $\Delta=q+\cdots$ has no zeros in $\mathbb H$, the quotient of a cusp form by $\Delta$ is again a modular form.
+
+  *The argument*
+
+  *Step 1.* The space $M_0$ consists of constants, and $M_k=0$ for $k<0$. Let $f\in M_0$ and $g=f-f(\infty)$. If $g\ne0$, then $|g|$ takes a largest value on the region $\mathcal F$, because $g(z)\to0$ for $\operatorname{Im}z\to\infty$. As $g$ takes all its values on $\mathcal F$, this is a maximum on $\mathbb H$. By [[ana.complex.open-mapping]] $g$ is constant, so $g=g(\infty)=0$. For $f\in M_k$ with $k<0$ the function $f^{12}\Delta^{-k}$ has the weight $0$ and is $0$ at $\infty$. So it is $0$.
+
+  *Step 2.* Part (c) holds. If $f\in S_k$, then $\frac f\Delta$ is holomorphic on $\mathbb H$, has the right behaviour under $\Gamma$, and $\frac f\Delta$ is holomorphic at $q=0$. So it is in $M_{k-12}$. By [[nt.modforms.eisenstein]] $E_4^3-E_6^2=(3\cdot240+2\cdot504)q+\cdots=1728q+\cdots$. The quotient by $\Delta$ is in $M_0$, so it is the constant $1728$.
+
+  *Step 3.* We have $M_2=0$. For $k=4$ and $k=6$ and $f\in M_k$ the form $f-f(\infty)E_k$ is in $S_k=\Delta M_{k-12}=0$. So $M_4=\mathbb CE_4$ and $M_6=\mathbb CE_6$. Let $f\in M_2$. Then $f^2=aE_4$ and $f^3=bE_6$, so $a^3E_4^3=b^2E_6^2$. Let $\varrho=e^{2\pi i/3}$. Then $-\frac1{\varrho+1}=\varrho$, and the matrix of this map gives $E_4(\varrho)=(\varrho+1)^4E_4(\varrho)$ with $(\varrho+1)^4=\varrho^8\ne1$. So $E_4(\varrho)=0$. As $\Delta(\varrho)\ne0$, $E_6(\varrho)\ne0$. So $b=0$ and $f=0$.
+
+  *Step 4.* The products $E_4^aE_6^b$ with $4a+6b=k$ span $M_k$. This is clear for $k\le2$. Let $k\ge4$ be even. There are $a,b\ge0$ with $4a+6b=k$. For $f\in M_k$ the form $f-f(\infty)E_4^aE_6^b$ is $\Delta g$ with $g\in M_{k-12}$. Use induction for $g$, and (c) for $\Delta$.
+
+  *Step 5.* The products are linearly independent. Let $\sum c_{ab}E_4^aE_6^b=0$ with $4a+6b=k$, not all $c_{ab}=0$. All pairs arise from one of them by adding multiples of $(3,-2)$. Divide by a suitable product. This gives a polynomial $P\ne0$ in one variable with $P(E_4^3/E_6^2)=0$ outside the zeros of $E_6$. So $E_4^3/E_6^2$ is constant. It is $0$ at $\varrho$ and $1$ at $\infty$, a contradiction. The dimension is the number of the pairs $(a,b)$, which grows by $1$ if $k$ grows by $12$. For $k=0,2,4,6,8,10$ it is $1,0,1,1,1,1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.modforms.structure
+requires:
+- atom: ana.complex.open-mapping
+  capability: apply
+  reason: Know that a nonconstant holomorphic function has no maximum of its absolute value.
+- atom: nt.modforms.delta
+  capability: apply
+  reason: Divide by a form without zeros.
+- atom: nt.modforms.eisenstein
+  capability: apply
+  reason: Compare the first coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The space $M_0$ consists of constants, and $M_k=0$ for $k<0$.
+  title: Weight zero and negative weights
+- id: s2
+  output: Part (c) holds.
+  title: Cusp forms and Δ
+  after:
+  - s1
+- id: s3
+  output: We have $M_2=0$.
+  title: Weight two
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The products $E_4^aE_6^b$ with $4a+6b=k$ span $M_k$.
+  title: The products generate
+  after:
+  - s2
+  - s3
+- id: s5
+  output: The products are linearly independent.
+  title: The products are independent
+  after:
+  - s2

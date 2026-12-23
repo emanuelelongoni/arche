@@ -1,0 +1,35 @@
+id: x.nt.modforms.convolution.solution
+kind: solution
+cluster: nt-modular-forms
+status: draft
+title: Weight ten has dimension one
+gist: The product of E₄ and E₆ is the Eisenstein series of weight ten.
+body: |-
+  *The answer*
+
+  $$\sum_{m=1}^{n-1}\sigma_3(m)\sigma_5(n-m)=\frac{11\sigma_9(n)-21\sigma_5(n)+10\sigma_3(n)}{5040}.$$
+
+  *The argument*
+
+  *Step 1.* The formula holds. By [[nt.modforms.structure]] $M_{10}=\mathbb CE_4E_6$, so $E_{10}=E_4E_6$. The coefficients of $q^n$ give $-264\sigma_9=240\sigma_3-504\sigma_5-240\cdot504\sum\sigma_3(m)\sigma_5(n-m)$. Divide by $-24$. For $n=2$ the left side is $1$. On the right $11\cdot513-21\cdot33+10\cdot9=5643-693+90=5040$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+solves: x.nt.modforms.convolution
+requires:
+- atom: nt.modforms.structure
+  capability: apply
+  reason: Show that the product is the Eisenstein series.
+- atom: nt.modforms.eisenstein
+  capability: apply
+  reason: Compare the coefficients.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The formula holds.
+  title: The formula

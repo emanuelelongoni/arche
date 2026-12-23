@@ -1,0 +1,46 @@
+id: nt.modforms.delta.proof
+kind: proof
+cluster: nt-modular-forms
+status: draft
+title: The logarithmic derivative
+gist: The logarithmic derivative of the product is E₂, and its transformation gives that of the product.
+body: |-
+  *The idea*
+
+  It is easier to compare the logarithmic derivatives of $\Delta(-\frac1z)$ and $z^{12}\Delta(z)$ than the functions.
+
+  *The argument*
+
+  *Step 1.* The function $\Delta$ is holomorphic without zeros, and $\frac{\Delta'}\Delta=2\pi iE_2$. As $\sum|q|^n<\infty$, the first claim follows from [[ana.conformal.products]]. Differentiate the logarithms of the factors:
+  $$\frac{\Delta'}\Delta=2\pi i\Bigl(1-24\sum_{n\ge1}\frac{nq^n}{1-q^n}\Bigr)=2\pi i\Bigl(1-24\sum_{n,r\ge1}nq^{nr}\Bigr)=2\pi iE_2.$$
+
+  *Step 2.* The claims hold. Clearly $\Delta(z+1)=\Delta(z)$. The logarithmic derivative of $\Delta(-\frac1z)$ is $\frac1{z^2}2\pi iE_2(-\frac1z)=2\pi iE_2(z)+\frac{12}z$ by [[nt.modforms.eisenstein-two]]. This is also the logarithmic derivative of $z^{12}\Delta(z)$. So $\Delta(-\frac1z)=c\,z^{12}\Delta(z)$ with a constant $c$. For $z=i$ we get $c=1$, because $\Delta(i)\ne0$. The factors have integer coefficients, and the expansion begins with $q$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+proves: nt.modforms.delta
+requires:
+- atom: ana.conformal.products
+  capability: apply
+  reason: Show that the product converges and has no zeros.
+- atom: nt.modforms.eisenstein-two
+  capability: apply
+  reason: Compare logarithmic derivatives.
+- atom: nt.modforms.generators
+  capability: apply
+  reason: Test the two generators.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The function $\Delta$ is holomorphic without zeros, and $\frac{\Delta'}\Delta=2\pi iE_2$.
+  title: The derivative
+- id: s2
+  output: The claims hold.
+  title: The transformation
+  after:
+  - s1

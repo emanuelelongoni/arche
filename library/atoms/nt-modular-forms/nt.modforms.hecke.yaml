@@ -1,0 +1,20 @@
+id: nt.modforms.hecke
+kind: statement
+cluster: nt-modular-forms
+status: draft
+title: The coefficients of Δ
+gist: The coefficients of Δ behave under multiplication almost like powers, as Ramanujan observed.
+body: |-
+  For a prime $p$ and $f=\sum a_nq^n\in M_k$ with $k\ge1$ let $T_pf=\sum_{n\ge0}\bigl(a_{pn}+p^{k-1}a_{n/p}\bigr)q^n$, where $a_{n/p}=0$ if $p\nmid n$.
+
+  (a) $T_pf\in M_k$, and $T_pf\in S_k$ if $f\in S_k$.
+
+  (b) For the coefficients of $\Delta=\sum\tau(n)q^n$ we have $\tau(mn)=\tau(m)\tau(n)$ if $m$ and $n$ are coprime, and $\tau(p^{r+1})=\tau(p)\tau(p^r)-p^{11}\tau(p^{r-1})$ for primes $p$ and $r\ge1$.
+source:
+  path: docs/commissions/atoms-2026-12/g-third-selection.md
+  original: true
+references: []
+requires:
+- atom: nt.modforms.delta
+  capability: read
+  reason: Know the numbers τ(n).

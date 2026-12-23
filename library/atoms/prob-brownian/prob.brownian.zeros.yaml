@@ -1,0 +1,20 @@
+id: prob.brownian.zeros
+kind: statement
+cluster: prob-brownian
+status: draft
+title: The zeros of Brownian motion
+gist: The set of zeros has length zero, but no zero is isolated.
+body: Let $B$ be a real Brownian motion and $Z=\{t\ge0:B_t=0\}$. Almost surely $Z$ is closed, not bounded, has the
+  Lebesgue measure $0$ and has no isolated points. So $Z$ is uncountable.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.markov
+  capability: read
+  reason: Know that the motion changes its sign at once.
+relations:
+- relation: illuminates
+  target: ana.measure.cantor-set
+  reason: It is a random set with similar properties.

@@ -1,0 +1,47 @@
+id: prob.brownian.gaussian.proof
+kind: proof
+cluster: prob-brownian
+status: draft
+title: Turn the coordinates
+gist: The joint density of independent normal variables depends only on the distance from zero, so rotations do
+  not change it.
+body: |-
+  *The idea*
+
+  The density of $Z$ is $(2\pi)^{-k/2}e^{-|x|^2/2}$. So $OZ$ has the same distribution as $Z$ for each orthogonal matrix $O$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $AA^T=CC^T$. By adding columns of zeros we may assume that $A$ and $C$ have the same size. The rows of $A$ and of $C$ have the same scalar products. So there is an orthogonal matrix $O$ with $C=AO$. Then $CZ=A(OZ)$ has the same distribution as $AZ$.
+
+  *Step 2.* Part (b) holds. Let $X'$ and $Y'$ be independent with the distributions of $X$ and $Y$. Then $(X',Y')$ is Gaussian, with a block matrix. It has the same covariances as $(X,Y)$. By the first step $(X,Y)$ has the same distribution as $(X',Y')$.
+
+  *Step 3.* Part (c) holds. The covariance matrices $S_n$ of $X^{(n)}$ converge to the matrix $S$ of $X$. The positive square roots converge too: $\sqrt{S_n}\to\sqrt S$. By the first step $X^{(n)}$ has the same distribution as $\sqrt{S_n}Z$. For bounded continuous $g$ we have $E\,g(X^{(n)})\to E\,g(X)$, since a subsequence of each subsequence converges almost surely, and $E\,g(\sqrt{S_n}Z)\to E\,g(\sqrt SZ)$. So $X$ has the distribution of $\sqrt SZ$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: prob.brownian.gaussian
+requires:
+- atom: lin.spectral.square-root
+  capability: apply
+  reason: Take the root of a covariance matrix.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Equal covariances
+- id: s2
+  output: Part (b) holds.
+  title: Independence
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Limits
+  after:
+  - s1

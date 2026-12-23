@@ -1,0 +1,22 @@
+id: prob.brownian.stopping
+kind: statement
+cluster: prob-brownian
+status: draft
+title: Stopping a fair game in continuous time
+gist: The mean value of a martingale does not change if one stops at a bounded random time.
+body: |-
+  Let $\mathcal F_t$ be as for a Brownian motion $B$. Let $(X_t)_{t\ge0}$ be real random variables with continuous paths such that $X_t$ is measurable for $\mathcal F_t$ and integrable, and $E(X_t1_A)=E(X_s1_A)$ for $s\le t$ and $A\in\mathcal F_s$. Let $\tau\le T$ be a stopping time with a constant $T$, and let $\max_{s\le T+1}|X_s|$ be integrable. Then $E(X_\tau)=E(X_0)$.
+
+  For a real Brownian motion this applies to $X_t=B_t$ and to $X_t=B_t^2-t$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.markov
+  capability: read
+  reason: Know stopping times.
+relations:
+- relation: generalises
+  target: prob.finite.optional-stopping
+  reason: There the time runs through finitely many steps.

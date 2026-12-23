@@ -1,0 +1,46 @@
+id: x.prob.brownian.hitting.solution
+kind: solution
+cluster: prob-brownian
+status: draft
+title: The maximum knows the time
+gist: The level is reached before the time t exactly if the maximum up to t is large enough.
+body: |-
+  *The answer*
+
+  The density is $\frac a{\sqrt{2\pi t^3}}e^{-a^2/(2t)}$ for $t>0$.
+
+  *The argument*
+
+  *Step 1.* $\tau_a$ has the distribution of $\frac{a^2}{X^2}$. By [[prob.brownian.reflection]] $P(\tau_a\le t)=P(M_t\ge a)=P(|B_t|\ge a)=P(\sqrt t\,|X|\ge a)=P\bigl(\frac{a^2}{X^2}\le t\bigr)$. In particular $\tau_a<\infty$ almost surely.
+
+  *Step 2.* The density is as claimed. Differentiate $P(|X|\ge at^{-1/2})=2\int_{at^{-1/2}}^\infty\frac{e^{-x^2/2}}{\sqrt{2\pi}}dx$ with respect to $t$. This gives $\frac2{\sqrt{2\pi}}e^{-a^2/(2t)}\cdot\frac a2t^{-3/2}$.
+
+  *Step 3.* The mean is infinite. The integrand $t\cdot\frac a{\sqrt{2\pi t^3}}e^{-a^2/(2t)}$ is at least $\frac{c}{\sqrt t}$ for $t\ge1$, with $c=\frac a{\sqrt{2\pi}}e^{-a^2/2}>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.prob.brownian.hitting
+requires:
+- atom: prob.brownian.reflection
+  capability: apply
+  reason: Express the distribution of the time.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\tau_a$ has the distribution of $\frac{a^2}{X^2}$.
+  title: The distribution
+- id: s2
+  output: The density is as claimed.
+  title: The density
+  after:
+  - s1
+- id: s3
+  output: The mean is infinite.
+  title: The mean
+  after:
+  - s2

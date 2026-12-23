@@ -1,0 +1,18 @@
+id: prob.brownian.reflection
+kind: statement
+cluster: prob-brownian
+status: draft
+title: The reflection principle
+gist: The maximum up to a given time has the same distribution as the absolute value at this time.
+body: |-
+  Let $B$ be a real Brownian motion, $t>0$ and $M_t=\max_{s\le t}B_s$. For $a>0$ and $b\le a$
+  $$P(M_t\ge a,\ B_t\le b)=P(B_t\ge2a-b).$$
+  So $P(M_t\ge a)=2P(B_t\ge a)=P(|B_t|\ge a)$. In particular almost surely $B$ reaches every real number.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.brownian.markov
+  capability: read
+  reason: Know that the motion starts afresh at a stopping time.

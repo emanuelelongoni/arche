@@ -1,0 +1,40 @@
+id: ana.optimisation.bounds.proof
+kind: proof
+cluster: ana-optimisation
+status: draft
+title: Integrate along the segment
+gist: On the segment between two points the function has one variable, and its derivative is controlled.
+body: |-
+  *The idea*
+
+  We have $f(y)-f(x)=\int_0^1\langle\nabla f(x+t(y-x)),y-x\rangle\,dt$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Subtract $\langle\nabla f(x),y-x\rangle$ from the integral. By the inequality of Cauchy and Schwarz the rest is at most $\int_0^1Lt|y-x|^2dt=\frac L2|y-x|^2$. Put $y=x-\frac1L\nabla f(x)$.
+
+  *Step 2.* Part (b) holds. Let first $m=0$. If $f$ is convex, $f(x+t(y-x))-f(x)\le t(f(y)-f(x))$. Divide by $t$ and let $t\to0$. Conversely let the inequality hold, and let $z=(1-t)x+ty$. Take the inequalities at the point $z$ for $x$ and for $y$, multiply them by $1-t$ and $t$ and add. The members with the gradient cancel. For $m>0$ apply this to $g(x)=f(x)-\frac m2|x|^2$ and use $\frac m2|y|^2-\frac m2|x|^2-m\langle x,y-x\rangle=\frac m2|y-x|^2$.
+
+  *Step 3.* Part (c) holds. By (b) with $x=0$ the function $f$ tends to infinity for $|y|\to\infty$. So it has a minimum. There the gradient is $0$, and by (b) $f$ is larger at every other point. For given $x$ the right side in (b) is smallest for $y=x-\frac1m\nabla f(x)$, with the value $f(x)-\frac1{2m}|\nabla f(x)|^2$. Put $y=x_*$ on the left. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.optimisation.bounds
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The upper parabola
+- id: s2
+  output: Part (b) holds.
+  title: The lower parabola
+- id: s3
+  output: Part (c) holds.
+  title: The minimum
+  after:
+  - s2

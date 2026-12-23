@@ -1,0 +1,23 @@
+id: ana.optimisation.simplex
+kind: statement
+cluster: ana-optimisation
+status: draft
+title: The simplex method
+gist: Walk from corner to corner of the permitted region, always upwards, and a simple rule prevents walking in
+  circles.
+body: |-
+  Let $A$ be a real $m$ by $n$ matrix, $b\in\mathbb R^m$ with $b\ge0$ and $c\in\mathbb R^n$. Look for the maximum of $\langle c,x\rangle$ for $x\ge0$, $Ax\le b$. With new variables $x_{n+1},\ldots,x_{n+m}\ge0$ write this as $x_{n+i}=b_i-\sum_ja_{ij}x_j$, $z=\sum_jc_jx_j$. A *dictionary* is an equivalent system of equations
+  $$x_i=\beta_i-\sum_{j\in N}\alpha_{ij}x_j\ (i\in B),\qquad z=\zeta+\sum_{j\in N}\gamma_jx_j,$$
+  where $B$ and $N$ divide the set of the $n+m$ indices, $|B|=m$, and $\beta_i\ge0$. Its *corner* is $x_j=0$ for $j\in N$, $x_i=\beta_i$ for $i\in B$, with the value $z=\zeta$. A step works as follows.
+
+  If all $\gamma_j\le0$, stop: the corner is a maximum. Otherwise let $j$ be the least index with $\gamma_j>0$. If $\alpha_{ij}\le0$ for all $i\in B$, stop: $z$ is not bounded above. Otherwise let $i$ be the least index among those with $\alpha_{ij}>0$ for which $\frac{\beta_i}{\alpha_{ij}}$ is smallest. Solve the equation of $x_i$ for $x_j$ and insert it in the others. So $j$ enters $B$ and $i$ leaves it.
+
+  (Bland) With these rules the method always stops after finitely many steps.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.convex.duality
+  capability: read
+  reason: Know linear programs.

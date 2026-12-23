@@ -1,0 +1,52 @@
+id: ana.optimisation.nesterov.proof
+kind: proof
+cluster: ana-optimisation
+status: draft
+title: A quantity that does not grow
+gist: A weighted sum of the error and a squared distance falls in each step, and the weight of the error grows like
+  the square of the time.
+body: |-
+  *The idea*
+
+  Compare the new point with the old one and with the minimum, and combine the two inequalities such that the squares fit together.
+
+  *The argument*
+
+  Let $\varepsilon_k=f(x_k)-f(x_*)$ and $z_k=t_ky_k-(t_k-1)x_k$.
+
+  *Step 1.* For all $u\in\mathbb R^n$ we have $f(x_{k+1})-f(u)\le L\langle y_k-x_{k+1},y_k-u\rangle-\frac L2|x_{k+1}-y_k|^2$. With $g=\nabla f(y_k)=L(y_k-x_{k+1})$ this is the sum of $f(x_{k+1})\le f(y_k)-\frac1{2L}|g|^2$ and $f(y_k)\le f(u)+\langle g,y_k-u\rangle$ from [[ana.optimisation.bounds]].
+
+  *Step 2.* We have $t_k^2\varepsilon_{k+1}+\frac L2|z_{k+1}-x_*|^2\le t_{k-1}^2\varepsilon_k+\frac L2|z_k-x_*|^2$ for $k\ge1$, and $\varepsilon_1+\frac L2|z_1-x_*|^2\le\frac L2|x_0-x_*|^2$. Multiply the first step for $u=x_k$ by $t_k-1\ge0$ and add it for $u=x_*$. With $w=t_ky_k-(t_k-1)x_k-x_*=z_k-x_*$ this gives
+  $$t_k\varepsilon_{k+1}-(t_k-1)\varepsilon_k\le L\langle y_k-x_{k+1},w\rangle-\frac{Lt_k}2|x_{k+1}-y_k|^2.$$
+  Multiply by $t_k$. The numbers satisfy $t_k^2-t_k=t_{k-1}^2$ for $k\ge1$, and $t_0^2-t_0=0$. The right side becomes $\frac L2\bigl(|w|^2-|w-t_k(y_k-x_{k+1})|^2\bigr)$. And $w-t_k(y_k-x_{k+1})=t_kx_{k+1}-(t_k-1)x_k-x_*$. By the definition of $y_{k+1}$ this is $z_{k+1}-x_*$, because $t_{k+1}y_{k+1}=t_{k+1}x_{k+1}+(t_k-1)(x_{k+1}-x_k)$. For $k=0$ use $z_0=x_0$.
+
+  *Step 3.* The theorem holds. By the second step $t_{k-1}^2\varepsilon_k\le\frac L2|x_0-x_*|^2$ for $k\ge1$. As $t_{k+1}\ge t_k+\frac12$, we have $t_{k-1}\ge\frac{k+1}2$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.optimisation.nesterov
+requires:
+- atom: ana.optimisation.bounds
+  capability: apply
+  reason: Bound the value after a step from above.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For all $u\in\mathbb R^n$ we have $f(x_{k+1})-f(u)\le L\langle y_k-x_{k+1},y_k-u\rangle-\frac L2|x_{k+1}-y_k|^2$.
+  title: One step from y
+- id: s2
+  output: We have $t_k^2\varepsilon_{k+1}+\frac L2|z_{k+1}-x_*|^2\le t_{k-1}^2\varepsilon_k+\frac L2|z_k-x_*|^2$
+    for $k\ge1$, and $\varepsilon_1+\frac L2|z_1-x_*|^2\le\frac L2|x_0-x_*|^2$.
+  title: The conserved quantity
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The growth of the weights
+  after:
+  - s2

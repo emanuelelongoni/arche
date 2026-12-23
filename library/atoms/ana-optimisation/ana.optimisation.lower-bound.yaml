@@ -1,0 +1,18 @@
+id: ana.optimisation.lower-bound
+kind: statement
+cluster: ana-optimisation
+status: draft
+title: No method can be faster
+gist: For methods that only move within the span of the gradients seen so far, the order of the accelerated method
+  is the best possible.
+body: |-
+  Let $k\ge1$, $n=2k+1$ and $L>0$. There is a convex $L$-smooth function $f:\mathbb R^n\to\mathbb R$ with a minimum $x_*$ such that every sequence with $x_0=0$ and $x_j\in\operatorname{span}(\nabla f(x_0),\ldots,\nabla f(x_{j-1}))$ satisfies
+  $$f(x_k)-f(x_*)\ge\frac{3L|x_0-x_*|^2}{32(k+1)^2}.$$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.optimisation.nesterov
+  capability: read
+  reason: Know the rate of the accelerated method.

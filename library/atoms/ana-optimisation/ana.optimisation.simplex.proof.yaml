@@ -1,0 +1,44 @@
+id: ana.optimisation.simplex.proof
+kind: proof
+cluster: ana-optimisation
+status: draft
+title: A variable that hesitates
+gist: In a circle all corners are the same point, and the largest index that moves leads to a contradiction of signs.
+body: |-
+  *The idea*
+
+  A dictionary is determined by $B$, and there are only finitely many sets $B$. So a method that does not stop runs in a circle.
+
+  *The argument*
+
+  *Step 1.* After a step the numbers $\beta$ are $\ge0$ again, and the value $\zeta$ does not fall. The new value of $x_j$ is $t=\frac{\beta_i}{\alpha_{ij}}\ge0$. The other basic variables become $\beta_l-\alpha_{lj}t$. This is $\ge0$ by the choice of $i$. The value becomes $\zeta+\gamma_jt$. If the method stops, the claims are right: if all $\gamma_j\le0$, then $z\le\zeta$ for all $x\ge0$, and if the column is $\le0$, $x_j$ can grow without a bound.
+
+  *Step 2.* Suppose that the method runs in a circle. Call an index *restless* if it enters and leaves $B$ in the circle, and let $t$ be the largest restless index. In the circle $\zeta$ does not change, so in each step the new variable gets the value $0$. So all corners are the same point, and all restless variables have the value $0$ in it.
+
+  *Step 3.* This is impossible. Let $D$ be a dictionary of the circle in which $t$ leaves and some $s$ enters, with the coefficients $\beta,\alpha,\gamma$, and let $D'$ be one in which $t$ enters, with the coefficients $\gamma'_j$ in the last line, where $\gamma'_j=0$ for $j\in B'$. In $D$ let $x_s=y$, $x_j=0$ for the other $j\in N$ and $x_i=\beta_i-\alpha_{is}y$ for $i\in B$. This solves all equations for each real $y$, also if some variables become negative. So $z=\zeta+\gamma_sy$. By $D'$ also $z=\zeta+\gamma'_sy+\sum_{i\in B}\gamma'_i(\beta_i-\alpha_{is}y)$. Compare the coefficients of $y$:
+  $$\gamma_s-\gamma'_s+\sum_{i\in B}\gamma'_i\alpha_{is}=0.$$
+  We have $\gamma_s>0$. As $s$ is restless and $s\ne t$, $s<t$. In $D'$ the index $t$ enters as the least one with a positive coefficient, so $\gamma'_s\le0$. So there is $r\in B$ with $\gamma'_r\alpha_{rs}<0$. As $\gamma'_r\ne0$, $r$ is not in $B'$, so $r$ is restless and $r\le t$. We have $\gamma'_t>0$ and $\alpha_{ts}>0$, so $r\ne t$ and $r<t$. So $\gamma'_r\le0$, and in fact $\gamma'_r<0$ and $\alpha_{rs}>0$. But $\beta_r=0$, since $r$ is restless. So in $D$ the index $r$ could leave with the quotient $0$, and it is less than $t$. The rule would have chosen $r$ or a smaller index and not $t$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.optimisation.simplex
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: After a step the numbers $\beta$ are $\ge0$ again, and the value $\zeta$ does not fall.
+  title: A step is permitted
+- id: s2
+  output: Suppose that the method runs in a circle.
+  title: Circles
+  after:
+  - s1
+- id: s3
+  output: This is impossible.
+  title: The contradiction
+  after:
+  - s2

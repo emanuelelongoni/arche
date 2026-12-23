@@ -1,0 +1,43 @@
+id: ana.optimisation.weights.proof
+kind: proof
+cluster: ana-optimisation
+status: draft
+title: The sum of the weights
+gist: The total weight falls in each round according to the own loss, and it cannot fall below the weight of the
+  best expert.
+body: |-
+  *The idea*
+
+  Let $W_t=\sum_i\exp\bigl(-\eta\sum_{s<t}\ell_s(i)\bigr)$, so $W_1=n$.
+
+  *The argument*
+
+  *Step 1.* We have $W_{t+1}\le W_t\exp\bigl(-\eta\langle p_t,\ell_t\rangle+\frac{\eta^2}2\bigr)$. For $x\ge0$ we have $e^{-x}\le1-x+\frac{x^2}2$. So $\frac{W_{t+1}}{W_t}=\sum_ip_t(i)e^{-\eta\ell_t(i)}\le1-\eta\langle p_t,\ell_t\rangle+\frac{\eta^2}2$. Use $1+y\le e^y$.
+
+  *Step 2.* The bound holds. We have $\exp\bigl(-\eta\sum_t\ell_t(i)\bigr)\le W_{T+1}\le n\exp\bigl(-\eta\sum_t\langle p_t,\ell_t\rangle+\frac{\eta^2T}2\bigr)$. Take logarithms and divide by $\eta$. The special $\eta$ makes the two additional members equal.
+
+  *Step 3.* The minimax theorem holds. The left side is at least the right side, because $\max_jp^{\mathsf T}Me_j\ge p^{\mathsf T}Mq\ge\min_ie_i^{\mathsf T}Mq$. For the reverse let the experts be the rows. In round $t$ let the opponent choose a column $j_t$ for which $p_t^{\mathsf T}Me_{j_t}$ is largest, and let $\ell_t(i)=M_{ij_t}$. Let $v$ be the left side. Then each own loss is at least $v$. With $q=\frac1T\sum_te_{j_t}$ the second step says $v\le e_i^{\mathsf T}Mq+\sqrt{\frac{2\ln n}T}$ for all $i$. So $v$ is at most the right side plus $\sqrt{\frac{2\ln n}T}$, for each $T$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.optimisation.weights
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $W_{t+1}\le W_t\exp\bigl(-\eta\langle p_t,\ell_t\rangle+\frac{\eta^2}2\bigr)$.
+  title: The total weight
+- id: s2
+  output: The bound holds.
+  title: The bound
+  after:
+  - s1
+- id: s3
+  output: The minimax theorem holds.
+  title: The minimax theorem
+  after:
+  - s2

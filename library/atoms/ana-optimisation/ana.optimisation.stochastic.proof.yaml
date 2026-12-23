@@ -1,0 +1,40 @@
+id: ana.optimisation.stochastic.proof
+kind: proof
+cluster: ana-optimisation
+status: draft
+title: The errors cancel in the expectation
+gist: The squared distance to the minimum falls on average by the error, up to a small loss that depends on the
+  step.
+body: |-
+  *The idea*
+
+  Do the computation for gradient descent, and take expectations.
+
+  *The argument*
+
+  *Step 1.* We have $2s\,E(f(x_k)-f(x_*))\le E|x_k-x_*|^2-E|x_{k+1}-x_*|^2+s^2M^2$. Expand $|x_{k+1}-x_*|^2=|x_k-x_*|^2-2s\langle g_k,x_k-x_*\rangle+s^2|g_k|^2$. For given $x_1,\ldots,x_k$ the expectation of the middle member is $-2s\langle\nabla f(x_k),x_k-x_*\rangle$. By [[ana.optimisation.bounds]] this is at most $-2s(f(x_k)-f(x_*))$.
+
+  *Step 2.* The bound holds. Add the first step for $k=1,\ldots,K$. The sum of the expected errors is at most $\frac{D^2}{2s}+\frac{sKM^2}2=DM\sqrt K$. As $f$ is convex, $f(\overline x)\le\frac1K\sum f(x_k)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.optimisation.stochastic
+requires:
+- atom: ana.optimisation.bounds
+  capability: apply
+  reason: Bound the error by the gradient.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $2s\,E(f(x_k)-f(x_*))\le E|x_k-x_*|^2-E|x_{k+1}-x_*|^2+s^2M^2$.
+  title: One step
+- id: s2
+  output: The bound holds.
+  title: The mean
+  after:
+  - s1

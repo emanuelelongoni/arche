@@ -1,0 +1,48 @@
+id: ana.optimisation.conjugate.proof
+kind: proof
+cluster: ana-optimisation
+status: draft
+title: The best polynomial
+gist: The error after k steps is the best that a polynomial of degree k with the value one at zero can do on the
+  eigenvalues.
+body: |-
+  *The idea*
+
+  Every element of $\mathcal K_k$ is $q(A)b$ with a polynomial $q$ of degree less than $k$. The error is $x_*-q(A)b=(1-Aq(A))x_*$.
+
+  *The argument*
+
+  *Step 1.* As long as $r_k\ne0$, the vectors $r_0,\ldots,r_k$ are perpendicular to each other, $\langle p_i,Ap_j\rangle=0$ for $i\ne j$, $r_k=b-Ax_k$, and $r_0,\ldots,r_{k}$ as well as $p_0,\ldots,p_k$ span $\mathcal K_{k+1}$. Suppose this up to $k$, and let $r_{k+1}\ne0$. For $i<k$ we have $\langle r_{k+1},r_i\rangle=-\alpha_k\langle Ap_k,r_i\rangle=0$, since $r_i=p_i-\beta_{i-1}p_{i-1}$. For $i=k$ we have $\langle Ap_k,r_k\rangle=\langle Ap_k,p_k\rangle$, and the choice of $\alpha_k$ gives $0$. As $Ap_i=\frac{r_i-r_{i+1}}{\alpha_i}$, $\langle p_{k+1},Ap_i\rangle=\frac1{\alpha_i}\langle r_{k+1},r_i-r_{i+1}\rangle+\beta_k\langle p_k,Ap_i\rangle$. This is $0$ for $i<k$. For $i=k$ it is $-\frac{|r_{k+1}|^2}{\alpha_k}+\beta_k\langle p_k,Ap_k\rangle=0$. The other claims are clear.
+
+  *Step 2.* Part (a) holds. We have $x_k\in\mathcal K_k$, and $A(x_*-x_k)=r_k$ is perpendicular to $\mathcal K_k$. So $x_*-x_k$ is perpendicular to $\mathcal K_k$ for $\langle\ ,\ \rangle_A$, and $x_k$ is the nearest point to $x_*$ in $\mathcal K_k$ for the norm $|\cdot|_A$. As $r_0,r_1,\ldots$ are perpendicular to each other, some $r_k$ with $k\le n$ is $0$, and then $x_k=x_*$.
+
+  *Step 3.* Part (b) holds. By the second step $|x_k-x_*|_A\le|Q(A)x_*|_A$ for every polynomial $Q$ of degree at most $k$ with $Q(0)=1$. This is at most $\max_{m\le\lambda\le L}|Q(\lambda)|\cdot|x_*|_A$, as one sees in an orthonormal basis of eigenvectors. Take $Q(\lambda)=T_k\bigl(\frac{L+m-2\lambda}{L-m}\bigr)/T_k\bigl(\frac{L+m}{L-m}\bigr)$ with Chebyshev's polynomial $T_k$. The numerator is at most $1$ on the interval. For $t=\frac12(w+\frac1w)$ we have $T_k(t)=\frac12(w^k+w^{-k})$, by the recursion formula of $T_k$. For $w=\frac{\sqrt L+\sqrt m}{\sqrt L-\sqrt m}$ we get $t=\frac{L+m}{L-m}$. So the denominator is at least $\frac12w^k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.optimisation.conjugate
+requires:
+- atom: ana.approx.chebyshev
+  capability: apply
+  reason: Choose a polynomial that is small on an interval.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: As long as $r_k\ne0$, the vectors $r_0,\ldots,r_k$ are perpendicular to each other, $\langle p_i,Ap_j\rangle=0$
+    for $i\ne j$, $r_k=b-Ax_k$, and $r_0,\ldots,r_{k}$ as well as $p_0,\ldots,p_k$ span $\mathcal K_{k+1}$.
+  title: Orthogonal residues
+- id: s2
+  output: Part (a) holds.
+  title: The best point
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Chebyshev's polynomial
+  after:
+  - s2

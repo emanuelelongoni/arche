@@ -1,0 +1,50 @@
+id: ana.optimisation.ellipsoid.proof
+kind: proof
+cluster: ana-optimisation
+status: draft
+title: Half a ball in an ellipsoid
+gist: A linear map turns the ellipsoid into the unit ball and the cut into a cut through its centre.
+body: |-
+  *The idea*
+
+  All statements keep their form under affine maps. So it is enough to treat $E=\{|x|\le1\}$ and $g=e_1$.
+
+  *The argument*
+
+  *Step 1.* The first claim of (a) holds. Let $a=0$, $Q=1$, $g=h=e_1$. The ellipsoid $E'$ consists of the $x$ with
+  $$\Bigl(\frac{n+1}n\Bigr)^2\Bigl(x_1+\frac1{n+1}\Bigr)^2+\frac{n^2-1}{n^2}(x_2^2+\cdots+x_n^2)\le1,$$
+  because $1-\frac2{n+1}=\frac{n-1}{n+1}$ and $\frac{n^2}{n^2-1}\cdot\frac{n-1}{n+1}=\frac{n^2}{(n+1)^2}$. For $|x|\le1$ we have $x_2^2+\cdots+x_n^2\le1-x_1^2$. So the left side is at most $1+\frac{2(n+1)}{n^2}x_1(x_1+1)$. This is at most $1$ for $-1\le x_1\le0$.
+
+  *Step 2.* The volumes satisfy the second claim of (a). By [[ana.lebesgue.linear]] the quotient of the volumes is the product of the half axes
+  $$\frac n{n+1}\Bigl(\frac{n^2}{n^2-1}\Bigr)^{\frac{n-1}2}\le e^{-\frac1{n+1}}\,e^{\frac{n-1}{2(n^2-1)}}=e^{-\frac1{2(n+1)}}.$$
+  Here $1+t\le e^t$ was used for $t=-\frac1{n+1}$ and $t=\frac1{n^2-1}$.
+
+  *Step 3.* Part (b) holds. Begin with the known ball. As long as the centre $a$ is not in $K$, take $g$ and pass to $E'$. By (a) all ellipsoids contain $K$, so their volume is at least the one of a ball of radius $r$. After $k$ steps without success $e^{-\frac k{2(n+1)}}R^n\ge r^n$. So $k\le2n(n+1)\ln\frac Rr$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: ana.optimisation.ellipsoid
+requires:
+- atom: ana.lebesgue.linear
+  capability: apply
+  reason: Compare volumes after a linear map.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The first claim of (a) holds.
+  title: The unit ball
+- id: s2
+  output: The volumes satisfy the second claim of (a).
+  title: The volume
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The number of steps
+  after:
+  - s2

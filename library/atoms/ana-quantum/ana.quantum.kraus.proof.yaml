@@ -12,11 +12,11 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Part (a) holds. If $\Phi$ is completely positive, then $J\ge0$, since $\Omega\Omega^*\ge0$. If $J\ge0$, then $J=\sum_rw_rw_r^*$ with $w_r\in\mathbb C^m\otimes\mathbb C^n$. Write $w_r=\sum_iK_re_i\otimes e_i$ with an $m\times n$ matrix $K_r$. Then $J=\sum_{i,j}\sum_rK_re_{ij}K_r^*\otimes e_{ij}$. Compare the coefficients of $e_{ij}$ in the second factor: $\Phi(e_{ij})=\sum_rK_re_{ij}K_r^*$. The third property implies the first one, as $(\Phi\otimes\mathrm{id})(T)=\sum_r(K_r\otimes1)T(K_r\otimes1)^*$.
+  *Step 1.* Part (a) holds. If $\Phi$ is completely positive, then $J\ge0$, since $\Omega\Omega^*\ge0$. If $J\ge0$, then $J=\sum_lw_lw_l^*$ with $w_l\in\mathbb C^m\otimes\mathbb C^n$. Write $w_l=\sum_iK_le_i\otimes e_i$ with an $m\times n$ matrix $K_l$. Then $J=\sum_{i,j}\sum_lK_le_{ij}K_l^*\otimes e_{ij}$. Compare the coefficients of $e_{ij}$ in the second factor: $\Phi(e_{ij})=\sum_lK_le_{ij}K_l^*$. The third property implies the first one, as $(\Phi\otimes\mathrm{id})(T)=\sum_l(K_l\otimes1)T(K_l\otimes1)^*$.
 
   *Step 2.* Part (b) holds. We have $\operatorname{tr}\Phi(T)=\operatorname{tr}\bigl(\sum_iK_i^*K_iT\bigr)$. This is $\operatorname{tr}T$ for all $T$ exactly if $\sum K_i^*K_i=1$. Let $Vv=\sum_iK_iv\otimes f_i$ with an orthonormal basis $f_i$ of $\mathbb C^r$. Then $\langle Vv,Vw\rangle=\langle v,\sum K_i^*K_iw\rangle=\langle v,w\rangle$, and $\operatorname{tr}_2(VTV^*)=\sum_iK_iTK_i^*$.
 
-  *Step 3.* The transposition is not completely positive. For it $J=\sum e_{ji}\otimes e_{ij}$, which exchanges the factors: $J(v\otimes w)=w\otimes v$. So $J(e_1\otimes e_2-e_2\otimes e_1)=-(e_1\otimes e_2-e_2\otimes e_1)$, and $J$ has the eigenvalue $-1$. $\blacksquare$
+  *Step 3.* The transposition sends states to states, but it is not completely positive. The transpose of a positive semidefinite matrix is positive semidefinite and has the same trace. For the transposition $J=\sum e_{ji}\otimes e_{ij}$, which exchanges the factors: $J(v\otimes w)=w\otimes v$. So $J(e_1\otimes e_2-e_2\otimes e_1)=-(e_1\otimes e_2-e_2\otimes e_1)$, and $J$ has the eigenvalue $-1$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/j-sixth-selection.md
   original: true
@@ -45,3 +45,9 @@ steps:
   title: The transposition
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Quantum/Kraus.lean
+  declaration: Arche.Lessons.Quantum.Kraus.kraus
+  scope: The whole statement by the steps of the text, with Φ⊗id for every k ≥ 1 in coordinates (it is proved to
+    be the only linear map with S⊗E ↦ Φ(S)⊗E). Part (b) holds for every family K_i that represents Φ, with V built
+    from the standard basis of ℂ^r.

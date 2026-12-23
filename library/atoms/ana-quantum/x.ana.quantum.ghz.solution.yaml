@@ -8,7 +8,7 @@ gist: The product of the four conditions contradicts itself for numbers, while t
 body: |-
   *The answer*
 
-  For numbers the product of all four conditions is a square on one side and $-1$ on the other.
+  For numbers the product of all four conditions is a square on one side and $-1$ on the other. The shared state is an eigenvector of all four product observables, with the eigenvalue $1$ for $XXX$ and $-1$ for the others.
 
   *The argument*
 
@@ -32,3 +32,9 @@ steps:
 - id: s2
   output: Part (b) holds.
   title: The state
+lean:
+  path: lean/Arche/Lessons/Quantum/Exercises.lean
+  declaration: Arche.Lessons.Quantum.Exercises.ghz
+  scope: Both parts by the steps of the text. In (b) the three answers are the outcomes of the product of the three
+    spectral measurements, and every triple of answers with the wrong product is shown to have the probability 0,
+    from the mean ±1 of the product observable.

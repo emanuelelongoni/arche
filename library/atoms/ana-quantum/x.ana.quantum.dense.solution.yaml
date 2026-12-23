@@ -8,7 +8,7 @@ gist: Operations on one qubit carry the shared state to four orthogonal states, 
 body: |-
   *The answer*
 
-  Alice applies one of the four matrices $U_1,\ldots,U_4$.
+  Alice applies one of the four matrices $U_1,\ldots,U_4$. Without a shared state each message needs an operator of trace at least $1$, and together they have at most the trace $2$.
 
   *The argument*
 
@@ -36,3 +36,9 @@ steps:
 - id: s2
   output: One qubit alone carries at most two messages with certainty.
   title: One qubit alone
+lean:
+  path: lean/Arche/Lessons/Quantum/Exercises.lean
+  declaration: Arche.Lessons.Quantum.Exercises.dense
+  scope: Both parts by the steps of the text; the orthonormal basis B_j is taken from the certificate of ana.quantum.teleportation.proof.
+    The second part is proved for operators E_j ≥ 0 with a sum at most 1, and also when Bob computes the message
+    from the outcome of any finite measurement.

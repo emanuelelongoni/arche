@@ -1,0 +1,41 @@
+id: mod.exact.tensor.proof-by-adjunction
+kind: proof
+cluster: mod-exact
+status: draft
+title: Test with maps into other modules
+gist: A sequence of this kind is exact if all sequences of linear maps from it are exact, and for tensor products
+  these are easy to describe.
+body: |-
+  *The idea*
+
+  A linear map $B\otimes M\to N$ is the same as a linear map $B\to\operatorname{Hom}(M,N)$. So all questions on maps out of the tensor sequence become questions on the given sequence.
+
+  *The argument*
+
+  *Step 1.* If $X\xrightarrow uY\xrightarrow vZ$ are linear maps such that $0\to\operatorname{Hom}(Z,N)\to\operatorname{Hom}(Y,N)\to\operatorname{Hom}(X,N)$ is exact for every module $N$, then $X\to Y\to Z\to0$ is exact. For $N=Z/v(Y)$ the projection $Z\to N$ becomes $0$ in $\operatorname{Hom}(Y,N)$, so it is $0$, and $v$ is surjective. For $N=Z$ the identity is sent to $vu$ in $\operatorname{Hom}(X,Z)$, so $vu=0$. For $N=Y/u(X)$ the projection $p:Y\to N$ satisfies $pu=0$. So $p=qv$ for some $q:Z\to N$. If $v(y)=0$, then $p(y)=0$, so $y\in u(X)$.
+
+  *Step 2.* The tensor sequence is exact. For all modules $B$ and $N$ there is a bijection $\operatorname{Hom}(B\otimes M,N)\cong\operatorname{Hom}(B,\operatorname{Hom}(M,N))$, in which $w$ corresponds to $b\mapsto(m\mapsto w(b\otimes m))$. It is compatible with linear maps $A\to B$. So for the sequence $A\otimes M\to B\otimes M\to C\otimes M$ the sequences in the first step are isomorphic to those for $A\to B\to C$ with $\operatorname{Hom}(M,N)$ in place of $N$. By [[mod.exact.hom]] these are exact. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.tensor
+requires:
+- atom: mod.exact.hom
+  capability: apply
+  reason: Know that maps out of a sequence preserve exactness.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $X\xrightarrow uY\xrightarrow vZ$ are linear maps such that $0\to\operatorname{Hom}(Z,N)\to\operatorname{Hom}(Y,N)\to\operatorname{Hom}(X,N)$
+    is exact for every module $N$, then $X\to Y\to Z\to0$ is exact.
+  title: A test for exactness
+- id: s2
+  output: The tensor sequence is exact.
+  title: Linear maps from a tensor product
+  after:
+  - s1

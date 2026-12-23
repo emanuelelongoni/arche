@@ -1,0 +1,50 @@
+id: mod.exact.projective.proof
+kind: proof
+cluster: mod-exact
+status: draft
+title: Lift the values on a basis
+gist: Maps from a free module can be lifted because one only has to choose the images of the basis.
+body: |-
+  *The idea*
+
+  A free module has no relations. So a map on it is given by arbitrary values on a basis.
+
+  *The argument*
+
+  *Step 1.* (a) and (b) are equivalent. By [[mod.exact.hom]] the sequence in (b) is exact except perhaps at the last place. There it is exact exactly if every map $P\to C$ can be lifted to $B$. Every surjective map $M\to N$ is part of a short exact sequence with its kernel.
+
+  *Step 2.* (a) implies (c). Lift the identity of $P$ along $B\to P$. This is a section, and by [[mod.exact.split]] the sequence splits.
+
+  *Step 3.* (c) implies (d). Let $F$ be the free module with the elements of $P$ as a basis, and let $F\to P$ send each basis element to itself. This is surjective. Let $Q$ be the kernel. The sequence $0\to Q\to F\to P\to0$ splits, so $F\cong Q\oplus P$.
+
+  *Step 4.* (d) implies (a). Let $\mu:M\to N$ be surjective and $p:P\to N$ linear. Extend $p$ to $P\oplus Q$ by $0$ on $Q$. For each element $e$ of a basis of $P\oplus Q$ choose $m_e\in M$ with $\mu(m_e)=p(e)$. The linear map with $e\mapsto m_e$ lifts the extended map. Restrict it to $P$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.projective
+requires:
+- atom: mod.exact.hom
+  capability: apply
+  reason: Reduce exactness to surjectivity.
+- atom: mod.exact.split
+  capability: apply
+  reason: Turn a section into a decomposition.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) and (b) are equivalent.
+  title: Lifting and exactness
+- id: s2
+  output: (a) implies (c).
+  title: Lifting splits sequences
+- id: s3
+  output: (c) implies (d).
+  title: Splitting gives a summand
+- id: s4
+  output: (d) implies (a).
+  title: Summands of free modules can lift

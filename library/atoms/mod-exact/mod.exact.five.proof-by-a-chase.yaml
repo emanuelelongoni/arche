@@ -1,0 +1,44 @@
+id: mod.exact.five.proof-by-a-chase
+kind: proof
+cluster: mod-exact
+status: draft
+title: Move an element through the diagram
+gist: Injectivity uses the left half of the diagram, and surjectivity uses the right half.
+body: |-
+  *The idea*
+
+  Take an element, and at each place use the exactness of a row or a property of a vertical map. We write $d$ for all horizontal maps.
+
+  *The argument*
+
+  *Step 1.* $\varphi_3$ is injective. Let $\varphi_3(x)=0$. Then $\varphi_4(dx)=d\varphi_3(x)=0$, so $dx=0$. So $x=dy$ with $y\in A_2$. As $d\varphi_2(y)=\varphi_3(dy)=0$, there is $z\in B_1$ with $dz=\varphi_2(y)$, and $z=\varphi_1(w)$ with $w\in A_1$. So $\varphi_2(dw)=d\varphi_1(w)=\varphi_2(y)$, and $dw=y$. Then $x=dy=ddw=0$.
+
+  *Step 2.* $\varphi_3$ is surjective. Let $u\in B_3$. There is $v\in A_4$ with $\varphi_4(v)=du$. Then $\varphi_5(dv)=d\varphi_4(v)=ddu=0$, so $dv=0$, and $v=dx$ with $x\in A_3$. Now $d(u-\varphi_3(x))=du-\varphi_4(dx)=0$. So $u-\varphi_3(x)=dt$ with $t\in B_2$, and $t=\varphi_2(y)$. Then $u=\varphi_3(x)+d\varphi_2(y)=\varphi_3(x+dy)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.five
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $\varphi_3$ is injective.
+  title: Injectivity
+- id: s2
+  output: $\varphi_3$ is surjective.
+  title: Surjectivity
+hypotheses:
+- hypothesis: $\varphi_1$ is surjective.
+  used_in:
+  - s1
+- hypothesis: $\varphi_2$ and $\varphi_4$ are isomorphisms.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $\varphi_5$ is injective.
+  used_in:
+  - s2

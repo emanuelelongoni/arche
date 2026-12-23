@@ -1,0 +1,22 @@
+id: mod.exact.snake
+kind: statement
+cluster: mod-exact
+status: draft
+title: The snake lemma
+gist: A map between two short exact sequences gives an exact sequence of three kernels and three cokernels.
+body: |-
+  Let the diagram
+  $$\begin{array}{ccccccccc}&&A&\xrightarrow{f}&B&\xrightarrow{g}&C&\to&0\\&&\downarrow{\scriptstyle\alpha}&&\downarrow{\scriptstyle\beta}&&\downarrow{\scriptstyle\gamma}&&\\0&\to&A'&\xrightarrow{f'}&B'&\xrightarrow{g'}&C'&&\end{array}$$
+  commute and have exact rows. There is a linear map $\delta:\ker\gamma\to\operatorname{coker}\alpha$ such that
+  $$\ker\alpha\to\ker\beta\to\ker\gamma\xrightarrow{\ \delta\ }\operatorname{coker}\alpha\to\operatorname{coker}\beta\to\operatorname{coker}\gamma$$
+  is exact, where the other maps are given by $f,g,f',g'$. If $f$ is injective, so is the first map, and if $g'$ is surjective, so is the last one.
+
+  The value $\delta(c)$ is found as follows: choose $b$ with $g(b)=c$; then $\beta(b)=f'(a')$ for exactly one $a'$, and $\delta(c)$ is the class of $a'$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Know exact sequences and cokernels.

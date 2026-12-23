@@ -1,0 +1,33 @@
+id: mod.exact.hom.proof
+kind: proof
+cluster: mod-exact
+status: draft
+title: Factor through a kernel or a quotient
+gist: A map that is killed on one side takes its values in the kernel or is defined on the quotient.
+body: |-
+  *The idea*
+
+  A map $v:M\to B$ with $gv=0$ has its values in the kernel of $g$, which is $A$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $fu=0$, then $u=0$, because $f$ is injective. We have $gfu=0$. If $gv=0$, then $v(m)\in\ker g=f(A)$ for all $m$. So there is exactly one $u(m)$ with $f(u(m))=v(m)$, and $u$ is linear, as $f$ is injective.
+
+  *Step 2.* Part (b) holds. If $ug=0$, then $u=0$, because $g$ is surjective. We have $ugf=0$. If $vf=0$, then $v$ vanishes on $f(A)=\ker g$. So $u(g(b))=v(b)$ defines a map on $C$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.hom
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Maps into the sequence
+- id: s2
+  output: Part (b) holds.
+  title: Maps out of the sequence

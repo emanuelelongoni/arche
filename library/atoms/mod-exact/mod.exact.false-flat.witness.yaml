@@ -1,0 +1,32 @@
+id: mod.exact.false-flat.witness
+kind: witness
+cluster: mod-exact
+status: draft
+title: The rational numbers
+gist: The rational numbers have no torsion, but no element of a free group can be divided by every integer.
+body: |-
+  The group $\mathbb Q$ is torsion-free. So it is flat over $\mathbb Z$ by [[mod.exact.flat]].
+
+  If it were projective, it would be isomorphic to a subgroup of a free abelian group $F$ by [[mod.exact.projective]]. Let $x\in F$ be the image of $1$. For every $n\ge1$ there is $y\in F$ with $ny=x$, namely the image of $\frac1n$. So every coordinate of $x$ in a basis of $F$ is divisible by every $n$. So $x=0$, a contradiction.
+
+  *What is true*
+
+  A finitely generated flat module over $\mathbb Z$ is free. Over a noetherian commutative ring every finitely generated flat module is projective. The module $\mathbb Q$ is not finitely generated. It is a union of the free modules $\frac1{n!}\mathbb Z$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: mod.exact.false-flat
+requires:
+- atom: mod.exact.false-flat
+  capability: read
+  reason: Test the claim on the rational numbers.
+- atom: mod.exact.flat
+  capability: apply
+  reason: Recognise a flat module.
+- atom: mod.exact.projective
+  capability: apply
+  reason: Embed a projective module in a free one.
+parts:
+- id: what-is-true
+  title: What is true

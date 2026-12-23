@@ -1,0 +1,25 @@
+id: mod.pid.smith
+kind: statement
+cluster: mod-pid
+status: draft
+title: Smith's normal form
+gist: Over a principal ideal domain every matrix becomes diagonal, with each entry dividing the next, if one may
+  change both bases.
+body: |-
+  Let $R$ be a principal ideal domain.
+
+  (a) For every $m\times n$ matrix $A$ over $R$ there are invertible matrices $P$ and $Q$ over $R$ such that $PAQ$ is a diagonal matrix with entries $a_1,a_2,\ldots$ in which $a_i$ divides $a_{i+1}$ for all $i$.
+
+  (b) If $N$ is a submodule of a free module $F$ with a finite basis, there are a basis $y_1,\ldots,y_n$ of $F$ and nonzero $a_1,\ldots,a_r\in R$ with $r\le n$, where $a_i$ divides $a_{i+1}$, such that $a_1y_1,\ldots,a_ry_r$ is a basis of $N$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.pid.submodule-free
+  capability: read
+  reason: Know that submodules have bases.
+relations:
+- relation: generalises
+  target: grp.abelian.smith-normal-form
+  reason: There the entries are integers.

@@ -1,0 +1,36 @@
+id: mod.exact.tensor.proof-by-elements
+kind: proof
+cluster: mod-exact
+status: draft
+title: Build the inverse map
+gist: From the quotient of the middle module one defines a map backwards, and the relations of the tensor product
+  allow it.
+body: |-
+  *The idea*
+
+  We have to show that $(B\otimes M)/(f\otimes1)(A\otimes M)$ is $C\otimes M$. A map from $C\otimes M$ to this quotient is given by a bilinear map on $C\times M$.
+
+  *The argument*
+
+  *Step 1.* The map $g\otimes1$ is surjective, and it vanishes on the image $I$ of $f\otimes1$. Every $c\otimes m$ is $g(b)\otimes m$ for some $b$, and $gf=0$. So there is a surjective map $\bar g:(B\otimes M)/I\to C\otimes M$ that sends the class of $b\otimes m$ to $g(b)\otimes m$.
+
+  *Step 2.* The map $\bar g$ is injective. For $c\in C$ and $m\in M$ choose $b$ with $g(b)=c$, and let $h(c,m)$ be the class of $b\otimes m$ modulo $I$. If $b_1$ is another choice, then $b_1-b=f(a)$, and $b_1\otimes m-b\otimes m=f(a)\otimes m\in I$. So $h$ is well defined, and it is bilinear. It gives a linear map $C\otimes M\to(B\otimes M)/I$, and its composition with $\bar g$ sends the class of $b\otimes m$ to itself. These classes generate the quotient. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.exact.tensor
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $g\otimes1$ is surjective, and it vanishes on the image $I$ of $f\otimes1$.
+  title: Easy parts
+- id: s2
+  output: The map $\bar g$ is injective.
+  title: The inverse map
+  after:
+  - s1

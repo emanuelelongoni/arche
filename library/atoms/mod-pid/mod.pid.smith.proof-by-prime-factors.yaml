@@ -1,0 +1,62 @@
+id: mod.pid.smith.proof-by-prime-factors
+kind: proof
+cluster: mod-pid
+status: draft
+title: Make one entry as simple as possible
+gist: An entry with the fewest prime factors must divide all others, and then its row and column can be cleared.
+body: |-
+  *The idea*
+
+  Over a field one can divide by any entry. Here one cannot. Instead one replaces an entry by a greatest common divisor, which has fewer prime factors. This can happen only finitely often.
+
+  *The argument*
+
+  Call two matrices equivalent if one arises from the other by multiplication with invertible matrices on both sides. Let $A\ne0$. Every nonzero element of $R$ is a unit times a product of primes, and the number of prime factors is well defined. Among all nonzero entries of all matrices equivalent to $A$ choose one with the fewest prime factors. By exchanging rows and columns we may assume that it is the entry $a$ in the first row and column of $A$ itself.
+
+  *Step 1.* The entry $a$ divides all entries of the first column and the first row. Let $b$ be another entry of the first column, in row $i$, and let $d=ua+vb$ be a greatest common divisor of $a$ and $b$. The matrix $\begin{pmatrix}u&v\\-\frac bd&\frac ad\end{pmatrix}$ has the determinant $1$. Apply it to the rows $1$ and $i$. The first entry becomes $d$. If $a$ does not divide $b$, then $d$ has fewer prime factors than $a$, a contradiction. For the first row multiply from the right.
+
+  *Step 2.* After subtracting multiples of the first row and column, all other entries in them are $0$, and $a$ divides all entries of the remaining matrix. Let $c$ be an entry of the rest in row $i$. Add the row $i$ to the first row. The first entry is still $a$, and $c$ is in the first row. By the first step $a$ divides $c$.
+
+  *Step 3.* Part (a) holds. By induction the remaining matrix can be made diagonal in the required way. Its entries stay combinations of its former entries, so $a$ still divides them.
+
+  *Step 4.* Part (b) holds. By [[mod.pid.submodule-free]] $N$ has a finite basis. Write its elements as the columns of a matrix $A$ with respect to a basis of $F$. To change $A$ into $PAQ$ means to choose other bases of $F$ and of $N$. In the new bases the $i$-th basis element of $N$ is $a_iy_i$. No $a_i$ is $0$, since the elements of a basis are not $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.pid.smith
+requires:
+- atom: ring.gcd.pid-bezout
+  capability: apply
+  reason: Write a greatest common divisor as a combination.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The entry $a$ divides all entries of the first column and the first row.
+  title: An entry that divides its row and column
+- id: s2
+  output: After subtracting multiples of the first row and column, all other entries in them are $0$, and $a$ divides
+    all entries of the remaining matrix.
+  title: It divides everything
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Induction
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Submodules
+  after:
+  - s3
+hypotheses:
+- hypothesis: $R$ is a principal ideal domain.
+  used_in:
+  - s1
+  - s2
+  - s4

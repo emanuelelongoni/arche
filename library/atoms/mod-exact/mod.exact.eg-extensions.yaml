@@ -1,0 +1,35 @@
+id: mod.exact.eg-extensions
+kind: example
+cluster: mod-exact
+status: draft
+title: Extensions of cyclic groups
+gist: For a prime p there are p classes of extensions of the cyclic group of order p by itself, but only two groups
+  in the middle.
+body: |-
+  *A formula*
+
+  Let $m\ge1$, and take $0\to\mathbb Z\xrightarrow m\mathbb Z\to\mathbb Z/m\to0$ as the sequence with the projective module $P=\mathbb Z$. A map $K=m\mathbb Z\to A$ is given by the image $a$ of $m$. It extends to $\mathbb Z$ exactly if $a\in mA$. So
+  $$\operatorname{Ext}(\mathbb Z/m,A)\cong A/mA.$$
+
+  *Order p*
+
+  Let $p$ be a prime and $A=\mathbb Z/p$. There are $p$ classes. The class of $0$ is the split extension with the middle group $\mathbb Z/p\oplus\mathbb Z/p$. For $a\ne0$ the middle group contains an element over $1\in\mathbb Z/p$ whose $p$-th multiple is $a\ne0$. So it is cyclic of order $p^2$.
+
+  *Why there are p classes*
+
+  All of the $p-1$ other extensions have isomorphic middle groups. They differ in the maps: the generator of $\mathbb Z/p^2$ is sent to $1$, and then $p$ times the generator is one of the $p-1$ nonzero elements of $A$. An equivalence must respect this.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.extensions
+  capability: apply
+  reason: Compute the classes of extensions.
+parts:
+- id: a-formula
+  title: A formula
+- id: order-p
+  title: Order p
+- id: why-there-are-p-classes
+  title: Why there are p classes

@@ -1,0 +1,21 @@
+id: mod.pid.smith.comparison
+kind: comparison
+cluster: mod-pid
+status: draft
+title: Rows and columns or linear functions
+gist: One proof is a procedure for matrices, and the other finds the first vector by a maximality argument.
+body: |-
+  The proof by prime factors [[mod.pid.smith.proof-by-prime-factors]] becomes an algorithm as soon as one can compute greatest common divisors. Over the integers and over polynomials in one variable it is the usual computation.
+
+  The proof by functionals [[mod.pid.smith.proof-by-functionals]] works with the submodule and not with a matrix. It explains what $a_1$ is: the smallest number that is visible for linear functions, that is, a generator of the ideal of all values of all linear functions on $N$. It does not say how to find the function.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- mod.pid.smith.proof-by-prime-factors
+- mod.pid.smith.proof-by-functionals
+requires:
+- atom: mod.pid.smith
+  capability: read
+  reason: Know the normal form.

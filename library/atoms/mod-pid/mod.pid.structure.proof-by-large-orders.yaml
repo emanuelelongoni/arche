@@ -1,0 +1,60 @@
+id: mod.pid.structure.proof-by-large-orders
+kind: proof
+cluster: mod-pid
+status: draft
+title: Split off the largest piece
+gist: An element with the largest order generates a direct summand, because maps into its cyclic module can be extended.
+body: |-
+  *The idea*
+
+  In a finite abelian group a cyclic subgroup of the largest possible order is a direct factor. The reason is that the cyclic group $\mathbb Z/n$ can take the place of a divisible group for all groups in which $n$ times everything is $0$.
+
+  *The argument*
+
+  *Step 1.* We have $M\cong R^r\oplus T$, where $T$ consists of all $x\in M$ with $ax=0$ for some $a\ne0$. The quotient $M/T$ is torsion-free and finitely generated. By [[mod.pid.torsion-free]] it is free. Choose elements of $M$ over the elements of a basis. They generate a free submodule $F$ with $F\cap T=0$ and $F+T=M$. As a quotient of $M$ by $F$ the module $T$ is finitely generated.
+
+  *Step 2.* If $T\ne0$, there is $x\in T$ such that $aT=0$ for a generator $a$ of the ideal $\{r:rx=0\}$. Call such a generator the order of $x$. For $x$ and $y$ of orders $b$ and $c$ there is an element whose order is a least common multiple: write the least common multiple as $b'c'$ with coprime $b'\mid b$ and $c'\mid c$. Then $\frac b{b'}x$ and $\frac c{c'}y$ have the orders $b'$ and $c'$, and their sum has the order $b'c'$, because $b'$ and $c'$ are coprime. Do this for the finitely many generators of $T$.
+
+  *Step 3.* There is a submodule $T'$ with $T=Rx\oplus T'$. It is enough to extend the isomorphism $Rx\to R/(a)$ with $x\mapsto1$ to a linear map $g:T\to R/(a)$. Then $T'=\ker g$. Let $g$ be defined on a submodule $N\supseteq Rx$, and let $y\in T$. The ideal $\{r:ry\in N\}$ has a generator $c$. It contains $a$, so $a=ce$. Let $z=g(cy)$. Then $ez=g(ay)=0$ in $R/(a)$. So $z=cw$ for some $w\in R/(a)$. Let $g(n+ry)=g(n)+rw$. This is well defined: if $n+ry=0$, then $r=cs$ and $g(n)=-sg(cy)=-scw=-rw$. After finitely many generators $g$ is defined on $T$.
+
+  *Step 4.* Part (a) holds. Repeat the last two steps with $T'$. The orders $a$, $a'$, $\ldots$ satisfy $a'\mid a$, because $aT'=0$. The process ends. The sums $Rx\subset Rx\oplus Rx'\subset\cdots$ are an increasing chain of submodules of $T$. If it were infinite, its union would be a submodule that is not finitely generated. But submodules of finitely generated modules over $R$ are finitely generated, by [[mod.pid.submodule-free]] applied to a free module that maps onto $T$.
+
+  *Step 5.* Part (b) holds. For this the second step of [[mod.pid.structure.proof-by-smith]] can be used without change. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: mod.pid.structure
+requires:
+- atom: mod.pid.torsion-free
+  capability: apply
+  reason: Split off the free part.
+- atom: mod.pid.structure.proof-by-smith
+  capability: read
+  reason: Take over the argument for uniqueness.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $M\cong R^r\oplus T$, where $T$ consists of all $x\in M$ with $ax=0$ for some $a\ne0$.
+  title: The torsion part
+- id: s2
+  output: If $T\ne0$, there is $x\in T$ such that $aT=0$ for a generator $a$ of the ideal $\{r:rx=0\}$.
+  title: An element of the largest order
+- id: s3
+  output: There is a submodule $T'$ with $T=Rx\oplus T'$.
+  title: It splits off
+  after:
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: All pieces
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Uniqueness

@@ -1,0 +1,20 @@
+id: mod.exact.hom
+kind: statement
+cluster: mod-exact
+status: draft
+title: Maps preserve half of exactness
+gist: Taking all linear maps from or into a fixed module keeps kernels.
+body: |-
+  Let $M$ be a module.
+
+  (a) If $0\to A\xrightarrow fB\xrightarrow gC$ is exact, then so is $0\to\operatorname{Hom}(M,A)\to\operatorname{Hom}(M,B)\to\operatorname{Hom}(M,C)$, where the maps are $u\mapsto fu$ and $v\mapsto gv$.
+
+  (b) If $A\xrightarrow fB\xrightarrow gC\to0$ is exact, then so is $0\to\operatorname{Hom}(C,M)\to\operatorname{Hom}(B,M)\to\operatorname{Hom}(A,M)$, where the maps are $u\mapsto ug$ and $v\mapsto vf$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: mod.exact.sequence
+  capability: read
+  reason: Know exact sequences.

@@ -1,0 +1,52 @@
+id: top.hyperbolic-dynamics.structural.proof
+kind: proof
+cluster: top-hyperbolic-dynamics
+status: draft
+title: The change of coordinates is periodic
+gist: The conjugacy in the whole space has the same symmetry as the maps, because a contraction leaves no room for
+  a difference.
+body: |-
+  *The idea*
+
+  In $\mathbb R^n$ there is a conjugacy at a bounded distance from the identity. Its values at two points that differ by an integral vector are compared by the same contraction that made it unique.
+
+  *The argument*
+
+  *Step 1.* Let $\varepsilon>0$ satisfy $\lambda+\varepsilon<1$ and $\varepsilon\|A^{-1}\|<1$; then there is exactly one bounded map $u:\mathbb R^n\to\mathbb R^n$ for which $H=\mathrm{id}+u$ satisfies $H\circ(A+\varphi)=A\circ H$, and $H$ is a homeomorphism. By the mean value inequality $|\varphi(x)-\varphi(y)|\le\varepsilon|x-y|$. So this is [[top.hyperbolic-dynamics.global]] with $\psi=0$.
+
+  *Step 2.* We have $u(x+m)=u(x)$ for all $m\in\mathbb Z^n$. Let $f=A+\varphi$. The equation for $H$ says $u(f(x))=Au(x)-\varphi(x)$. Let $d_m(x)=u(x+m)-u(x)$, and let $\Delta$ be the least upper bound of all numbers $|d_m(x)|$ with $m\in\mathbb Z^n$ and $x\in\mathbb R^n$, which is finite. As $\varphi$ is periodic, $f(x+m)=f(x)+Am$. Subtract the equation for $u$ at $x$ from the one at $x+m$. This gives $d_{Am}(f(x))=A\,d_m(x)$. So the unstable part satisfies $|d_m^u(x)|\le\lambda|d_{Am}^u(f(x))|\le\lambda\Delta$. For the stable part write $m=Am'$ and $x=f(x')$, which is possible because $A^{-1}$ is integral and $f$ is bijective. So $|d_m^s(x)|=|A\,d_{m'}^s(x')|\le\lambda\Delta$. Together $\Delta\le\lambda\Delta$, so $\Delta=0$.
+
+  *Step 3.* The theorem holds. By the second step $H(x+m)=H(x)+m$. So $H$ induces a continuous map $h$ of the torus, and $H^{-1}(x+m)=H^{-1}(x)+m$, so $H^{-1}$ induces its inverse. The equation for $H$ gives $h\circ g=f_A\circ h$. By [[top.hyperbolic-dynamics.global]] $|H(x)-x|\le\frac\varepsilon{1-\lambda-\varepsilon}$, and this tends to $0$ with $\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.hyperbolic-dynamics.structural
+requires:
+- atom: top.hyperbolic-dynamics.structural
+  capability: read
+  reason: Know the claim.
+- atom: top.hyperbolic-dynamics.global
+  capability: apply
+  reason: Obtain the unique change of coordinates in the whole space.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\varepsilon>0$ satisfy $\lambda+\varepsilon<1$ and $\varepsilon\|A^{-1}\|<1$; then there is exactly
+    one bounded map $u:\mathbb R^n\to\mathbb R^n$ for which $H=\mathrm{id}+u$ satisfies $H\circ(A+\varphi)=A\circ
+    H$, and $H$ is a homeomorphism.
+  title: The lifted maps
+- id: s2
+  output: We have $u(x+m)=u(x)$ for all $m\in\mathbb Z^n$.
+  title: Periodicity
+  after:
+  - s1
+- id: s3
+  output: The theorem holds.
+  title: The torus
+  after:
+  - s2

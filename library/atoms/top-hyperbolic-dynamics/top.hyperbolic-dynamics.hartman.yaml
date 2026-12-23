@@ -1,0 +1,27 @@
+id: top.hyperbolic-dynamics.hartman
+kind: statement
+cluster: top-hyperbolic-dynamics
+status: draft
+title: The theorem of Hartman and Grobman
+gist: Near a hyperbolic fixed point a differentiable map looks like its derivative, up to a continuous change of
+  coordinates.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open with $0\in U$, let $F:U\to\mathbb R^n$ be continuously differentiable with $F(0)=0$, and suppose that $A=DF(0)$ is hyperbolic. There are an open set $V\subseteq U$ with $0\in V$ and a homeomorphism $h$ from $V$ to an open set $h(V)\subseteq\mathbb R^n$ with $h(0)=0$ and
+  $$h(F(x))=A\,h(x)\qquad\text{for all }x\in V\text{ with }F(x)\in V.$$
+
+  In general $h$ cannot be chosen differentiable with a differentiable inverse, even if $F$ is a polynomial map [[top.hyperbolic-dynamics.false-smooth]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.hyperbolic-dynamics.splitting
+  capability: read
+  reason: Know hyperbolic matrices.
+- atom: ana.contract.total-derivative
+  capability: read
+  reason: Know the derivative of a map of several variables.
+relations:
+- relation: uses
+  target: top.hyperbolic-dynamics.global
+  reason: The local statement is reduced to maps of the whole space.

@@ -1,0 +1,31 @@
+id: top.hyperbolic-dynamics.false-smooth
+kind: refuted-claim
+cluster: top-hyperbolic-dynamics
+status: draft
+title: A differentiable change of coordinates
+gist: It seems that a very smooth map can be made linear near a hyperbolic fixed point by a smooth change of coordinates.
+body: |-
+  *The false claim*
+
+  Let $F$ be a map from $\mathbb R^n$ to $\mathbb R^n$ that has derivatives of all orders, with $F(0)=0$ and a hyperbolic derivative $A=DF(0)$. Then there are an open set $V$ with $0\in V$ and a continuously differentiable map $h:V\to\mathbb R^n$ with $h(0)=0$ and an invertible derivative $Dh(0)$ such that $h(F(x))=A\,h(x)$ for all $x\in V$ with $F(x)\in V$.
+
+  *Why it is tempting*
+
+  The theorem of Hartman and Grobman gives a homeomorphism $h$. If $F$ is smooth, one expects that $h$ is smooth too, because $h$ is determined by $F$. In one dimension this is true for maps with continuous second derivatives, and in the plane too.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.hyperbolic-dynamics.hartman
+  capability: read
+  reason: Know the theorem with a continuous change of coordinates.
+relations:
+- relation: contrasts-with
+  target: top.hyperbolic-dynamics.hartman
+  reason: The theorem gives a homeomorphism, and this is all that one can have in general.
+parts:
+- id: the-false-claim
+  title: The false claim
+- id: why-it-is-tempting
+  title: Why it is tempting

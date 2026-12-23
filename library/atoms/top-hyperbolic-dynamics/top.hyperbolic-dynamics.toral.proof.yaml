@@ -1,0 +1,48 @@
+id: top.hyperbolic-dynamics.toral.proof
+kind: proof
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Fractions, volumes and waves
+gist: Points with a common denominator are permuted, a matrix covers the torus as often as its determinant says,
+  and waves move away.
+body: |-
+  *The idea*
+
+  Each claim uses another description of the torus: as a group, as a space with a volume, and by its waves.
+
+  *The argument*
+
+  As $A^{-1}$ has integer entries too, $f_A$ is a homeomorphism with the inverse $f_{A^{-1}}$. It preserves the measure because $|\det A|=1$. For $k\ge1$ the matrix $B=A^k-I$ is invertible, because no eigenvalue of $A^k$ is $1$.
+
+  *Step 1.* Part (a) holds. If all coordinates of $x$ have the common denominator $N$, the same is true for all $f_A^k(x)$. There are only $N^n$ such points, and $f_A$ is injective. So $x$ is periodic. If $f_A^k(x)=x$ and $x$ is represented by $z\in\mathbb R^n$, then $Bz=m\in\mathbb Z^n$, and $z=B^{-1}m$ has rational coordinates.
+
+  *Step 2.* Part (b) holds. We show for every invertible integral matrix $B$ that the map $f_B(x)=Bx$ of the torus is surjective and that every point has exactly $|\det B|$ preimages. It is surjective because $B$ is surjective on $\mathbb R^n$. As it is a homomorphism of groups, every point has the same number $N$ of preimages, namely the number of elements of the kernel, which is finite: it consists of the points of $B^{-1}\mathbb Z^n$ modulo $\mathbb Z^n$, and these have the common denominator $\det B$. The set $B([0,1)^n)$ has the volume $|\det B|$. It contains exactly one representative of $f_B(x)$ for each $x\in\mathbb T^n$. So it covers every point of the torus exactly $N$ times. Cut it into pieces by the cubes $m+[0,1)^n$ with $m\in\mathbb Z^n$ and move these to $[0,1)^n$. This shows that its volume is $N$. So $N=|\det B|$.
+
+  *Step 3.* Part (c) holds. For $m\in\mathbb Z^n$ let $e_m(x)=e^{2\pi i\langle m,x\rangle}$. Then $e_m\circ f_A=e_{A^{\mathsf T}m}$. For $m\ne0$ the vectors $(A^{\mathsf T})^km$ with $k\ge0$ are all different, because no power $(A^{\mathsf T})^j$ with $j\ge1$ has the eigenvalue $1$. So for $m,l\in\mathbb Z^n$, not both $0$, the integral $\int e_m(f_A^k(x))\overline{e_l(x)}\,dx$ is $0$ for all large $k$. The rest is as in the second step of [[ana.ergodic.torus.proof]]. If $U,V$ are open and not empty, their measures are positive. As the measure of $f_A^{-k}(V)\cap U$ tends to their product, this set is not empty for large $k$, and $f_A^k$ maps it to $f_A^k(U)\cap V$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.hyperbolic-dynamics.toral
+requires:
+- atom: top.hyperbolic-dynamics.toral
+  capability: read
+  reason: Know the three claims.
+- atom: ana.ergodic.torus.proof
+  capability: apply
+  reason: Repeat the computation with waves in every dimension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Periodic points
+- id: s2
+  output: Part (b) holds.
+  title: The number of solutions
+- id: s3
+  output: Part (c) holds.
+  title: Mixing

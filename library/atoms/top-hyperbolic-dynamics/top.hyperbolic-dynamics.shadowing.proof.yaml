@@ -1,0 +1,44 @@
+id: top.hyperbolic-dynamics.shadowing.proof
+kind: proof
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Correct all points at the same time
+gist: The corrections satisfy a fixed point equation in the space of bounded sequences.
+body: |-
+  *The idea*
+
+  Errors in the stable directions die out in the future. Errors in the unstable directions die out in the past. So both can be corrected without growing.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Write $y_k=x_k+v_k$ and $e_k=f(x_k)-x_{k+1}$, so $|e_k|\le\delta$. The sequence $y$ is an orbit exactly if
+  $$v_{k+1}=Av_k+w_k,\qquad w_k=\varphi(x_k+v_k)-\varphi(x_k)+e_k.$$
+  This says that $v$ is a fixed point of the map $T$ with $(Tv)^s_{k+1}=Av^s_k+w^s_k$ and $(Tv)^u_k=A^{-1}(v^u_{k+1}-w^u_k)$. On the space of bounded sequences with the norm $\sup_k|v_k|$, which is complete, $T$ is a contraction with the factor $\lambda+\varepsilon$. By [[ana.contract.banach]] there is exactly one bounded $v$. It satisfies $\sup|v_k|\le(\lambda+\varepsilon)\sup|v_k|+\delta$.
+
+  *Step 2.* Part (b) holds. As $A$ and $A^{-1}$ have integer entries, $f_A$ is well defined and bijective. We choose points $x_k\in\mathbb R^n$ that represent $p_k$ with $|x_{k+1}-Ax_k|\le\delta$ for all $k$. Let $x_0$ be any representative of $p_0$. If $x_k$ is chosen for some $k\ge0$, then $Ax_k$ represents $f_A(p_k)$, so there is a representative $x_{k+1}$ of $p_{k+1}$ with $|x_{k+1}-Ax_k|\le\delta$. If $x_k$ is chosen for some $k\le0$, take a representative $z$ of $p_{k-1}$. There is $m\in\mathbb Z^n$ with $|x_k+m-Az|\le\delta$. Let $x_{k-1}=z-A^{-1}m$. Now use (a) with $\varphi=0$ and $\varepsilon=0$, and let $q$ be the point of the torus that is represented by $y_0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.hyperbolic-dynamics.shadowing
+requires:
+- atom: top.hyperbolic-dynamics.shadowing
+  capability: read
+  reason: Know the two claims.
+- atom: ana.contract.banach
+  capability: apply
+  reason: Find the corrections as a fixed point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The corrections
+- id: s2
+  output: Part (b) holds.
+  title: The torus
+  after:
+  - s1

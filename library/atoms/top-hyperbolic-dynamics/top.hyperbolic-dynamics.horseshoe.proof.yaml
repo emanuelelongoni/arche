@@ -1,0 +1,50 @@
+id: top.hyperbolic-dynamics.horseshoe.proof
+kind: proof
+cluster: top-hyperbolic-dynamics
+status: draft
+title: The future gives the height and the past the width
+gist: Each coordinate is found by contractions, one from the later symbols and the other from the earlier ones.
+body: |-
+  *The idea*
+
+  The height of $p_k$ can be computed from the height of $p_{k+1}$ if one knows in which strip $p_k$ lies, and this divides errors by $3$. The first coordinate of $p_{k+1}$ can be computed from the one of $p_k$ in the same way.
+
+  *The argument*
+
+  *Step 1.* For every $s\in\Sigma_2$ there is exactly one sequence $(p_k)$ with $p_{k+1}=F(p_k)$ and $p_k\in H_{s_k}$ for all $k$. For $x,y\in[0,1]$ let $a_0(x)=\frac x3$, $a_1(x)=1-\frac x3$ and $b_0(y)=\frac y3$, $b_1(y)=1-\frac y3$. For $p_k=(x_k,y_k)$ in the square the conditions say $x_{k+1}=a_{s_k}(x_k)$ and $y_k=b_{s_k}(y_{k+1})$ for all $k$: the values of $b_0$ are in $[0,\frac13]$ and those of $b_1$ in $[\frac23,1]$, and $b_{s_k}$ is the inverse of the second coordinate of $F$ on $H_{s_k}$. The right sides define a map of the set of all sequences in $[0,1]^2$ to itself. For the distance $\sup_k\max(|x_k-x_k'|,|y_k-y_k'|)$ this set is a complete metric space, and the map is a contraction with the factor $\frac13$. Use [[ana.contract.banach]].
+
+  *Step 2.* The map $\pi$ is a homeomorphism, and $\pi\circ\sigma=F\circ\pi$. If $(p_k)$ belongs to $s$, then $(p_{k+1})$ belongs to $\sigma s$. So $\pi(\sigma s)=p_1=F(\pi(s))$. By the definition of $\Lambda$ the map is surjective. It is injective: $H_0$ and $H_1$ are disjoint, and $F$ is injective on $H_0\cup H_1$, because the two images are disjoint. So $p_0$ determines all $p_k$ and all $s_k$. If $s$ and $s'$ agree for $|k|\le m$, then $x_0$ and $x_0'$ are obtained from $x_{-m},x'_{-m}$ by the same $m$ maps, so $|x_0-x_0'|\le3^{-m}$, and in the same way $|y_0-y'_0|\le3^{-m}$. So $\pi$ is continuous. As $\Sigma_2$ is compact, the inverse is continuous too.
+
+  *Step 3.* Part (b) holds. By the second step it is enough to consider $\sigma$ on $\Sigma_2$. We have $\sigma^ks=s$ exactly if $s$ has the period $k$, and there are $2^k$ such sequences. For $s\in\Sigma_2$ and $m\ge0$ continue the part $s_{-m},\ldots,s_m$ periodically. This gives a periodic sequence near $s$. Let $t\in\Sigma_2$ be a sequence with $t_k=0$ for $k<0$ such that $t_0,t_1,\ldots$ contains every finite word in the symbols $0,1$. Then for every $s$ and $m$ there is $k\ge0$ for which $\sigma^kt$ agrees with $s$ for all indices of absolute value at most $m$: the word $s_{-m}\cdots s_m$ occurs in $t$ beginning at some place $i\ge0$, and $k=i+m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.hyperbolic-dynamics.horseshoe
+requires:
+- atom: top.hyperbolic-dynamics.horseshoe
+  capability: read
+  reason: Know the map and the claims.
+- atom: ana.contract.banach
+  capability: apply
+  reason: Find all points of an orbit as one fixed point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $s\in\Sigma_2$ there is exactly one sequence $(p_k)$ with $p_{k+1}=F(p_k)$ and $p_k\in H_{s_k}$
+    for all $k$.
+  title: One point for each sequence
+- id: s2
+  output: The map $\pi$ is a homeomorphism, and $\pi\circ\sigma=F\circ\pi$.
+  title: The coding is a homeomorphism
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Periodic points and a dense orbit
+  after:
+  - s2

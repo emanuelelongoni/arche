@@ -1,0 +1,62 @@
+id: top.hyperbolic-dynamics.stable.proof
+kind: proof
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Look for the whole orbit at once
+gist: A bounded orbit is the fixed point of a contraction on a space of sequences, and this fixed point depends
+  smoothly on the stable coordinate of the first point.
+body: |-
+  *The idea*
+
+  (Perron) Fix the stable coordinate $\xi$ of the first point. The stable coordinates of the orbit are computed forwards from $\xi$. The unstable ones are computed backwards from the future, because $A^{-1}$ contracts them.
+
+  *The argument*
+
+  Let $\varepsilon=\mu-\lambda$. As in the first step of [[top.hyperbolic-dynamics.hartman.proof]] there are $r>0$, which can be as small as one likes, and a map $\varphi:\mathbb R^n\to\mathbb R^n$ with $|\varphi(x)-\varphi(y)|\le\varepsilon|x-y|$ such that $f=A+\varphi$ agrees with $F$ for $|x|\le r$. We have $\varphi(0)=0$.
+
+  *Step 1.* For every $\xi\in E^s$ there is exactly one bounded sequence $(x_k)_{k\ge0}$ with $x_{k+1}=f(x_k)$ and $x_0^s=\xi$, and it satisfies $|x_k|\le|\xi|$ for all $k$. The equations $x_{k+1}=Ax_k+\varphi(x_k)$ and $x_0^s=\xi$ say that $x=(x_k)$ is a fixed point of the map $T_\xi$ on bounded sequences with
+  $$(T_\xi x)_0^s=\xi,\qquad(T_\xi x)_{k+1}^s=Ax_k^s+\varphi^s(x_k),\qquad(T_\xi x)_k^u=A^{-1}\bigl(x_{k+1}^u-\varphi^u(x_k)\bigr).$$
+  With the norm $\sup_k|x_k|$ this is a contraction with the factor $\lambda+\varepsilon=\mu$. The space of bounded sequences is complete. By [[ana.contract.banach]] there is exactly one fixed point. For it $\sup_k|x_k|\le\max(|\xi|,\mu\sup_k|x_k|)$, because $\varphi(0)=0$. As $\mu<1$, this gives $\sup_k|x_k|\le|\xi|$.
+
+  *Step 2.* Parts (a) and (b) hold. Let $g(\xi)=x_0^u$ for the sequence of the first step. If $|\xi|<r$, all $x_k$ lie in $B_r$, where $f=F$. So $\xi+g(\xi)\in W$. If on the other side $x\in W$, its orbit under $F$ is a bounded orbit of $f$, so $x=x^s+g(x^s)$. For $x_0\in W$ and $k\ge0$ the sequence that begins with $x_k$ is also a bounded orbit. So $|x_k|\le|x_k^s|$ by the first step, and $|x_{k+1}|\le|x_{k+1}^s|=|Ax_k^s+\varphi^s(x_k)|\le(\lambda+\varepsilon)|x_k|$.
+
+  *Step 3.* Part (c) holds. Let $Z$ be the space of all sequences $x=(x_k)$ in $\mathbb R^n$ that tend to $0$, with the norm $\sup_k|x_k|$. It is complete. Let $Z_r$ be the open set of all $x\in Z$ with $\sup_k|x_k|<r$. By (b) the orbits of points of $W$ are in $Z_r$. On $Z_r$ the map $x\mapsto(\varphi(x_k))_k$ is continuously differentiable, with the derivative $v\mapsto(D\varphi(x_k)v_k)_k$: for $\sup_k|x_k|<r'<r$ the derivative $D\varphi$ is uniformly continuous on the ball with the radius $r'$, and the mean value inequality for $\varphi(x_k+v_k)-\varphi(x_k)-D\varphi(x_k)v_k$ holds with one bound for all $k$. So $G(\xi,x)=x-T_\xi x$ is continuously differentiable on $E^s\times Z_r$. Its derivative in the direction of $Z$ is $\mathrm{id}$ minus a linear map with a norm of at most $\mu$, because $T_\xi$ is a contraction. So it is invertible, with the inverse given by the geometric series. The implicit function theorem [[ana.contract.implicit-function]] holds with the same proof for complete normed spaces instead of $\mathbb R^m$ and $\mathbb R^n$. As the solution $x(\xi)$ of $G(\xi,x)=0$ is unique and continuous by the contraction, it depends on $\xi$ in a continuously differentiable way, and so does $g(\xi)=x_0^u$. We have $x(0)=0$, so $g(0)=0$. As $D\varphi(0)=0$, the derivative $v$ of $x(\xi)$ at $\xi=0$ in a direction $\eta$ satisfies $v_k^u=A^{-1}v_{k+1}^u$ for all $k$. So $|v_0^u|\le\lambda^k|v_k^u|\to0$. This says $Dg(0)\eta=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.hyperbolic-dynamics.stable
+requires:
+- atom: top.hyperbolic-dynamics.stable
+  capability: read
+  reason: Know the three claims.
+- atom: ana.contract.banach
+  capability: apply
+  reason: Find the orbit as a fixed point.
+- atom: ana.contract.implicit-function
+  capability: apply
+  reason: See that the fixed point depends smoothly on a parameter.
+- atom: top.hyperbolic-dynamics.hartman.proof
+  capability: apply
+  reason: Replace the map outside a small ball.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $\xi\in E^s$ there is exactly one bounded sequence $(x_k)_{k\ge0}$ with $x_{k+1}=f(x_k)$ and
+    $x_0^s=\xi$, and it satisfies $|x_k|\le|\xi|$ for all $k$.
+  title: Bounded orbits
+- id: s2
+  output: Parts (a) and (b) hold.
+  title: The graph
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Smoothness
+  after:
+  - s1
+  - s2

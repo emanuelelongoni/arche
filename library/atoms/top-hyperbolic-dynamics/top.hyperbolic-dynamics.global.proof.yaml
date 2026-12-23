@@ -1,0 +1,52 @@
+id: top.hyperbolic-dynamics.global.proof
+kind: proof
+cluster: top-hyperbolic-dynamics
+status: draft
+title: Solve one half forwards and the other half backwards
+gist: The equation for the change of coordinates is a fixed point equation, if it is solved for the stable part
+  at one point and for the unstable part at another.
+body: |-
+  *The idea*
+
+  The equation $h\circ f=g\circ h$ says $u(f(x))=Au(x)+\psi(x+u(x))-\varphi(x)$. On $E^s$ the map $A$ contracts, so one computes $u$ at $f(x)$ from $u$ at $x$. On $E^u$ the map $A^{-1}$ contracts, so one computes $u$ at $x$ from $u$ at $f(x)$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The equation $f(x)=y$ says $x=A^{-1}(y-\varphi(x))$. The right side is a contraction in $x$ with the factor $\varepsilon\|A^{-1}\|<1$. By [[ana.contract.banach]] there is exactly one $x$. If $x'$ belongs to $y'$, then $|x-x'|\le\|A^{-1}\|(|y-y'|+\varepsilon|x-x'|)$. So $|x-x'|\le\frac{\|A^{-1}\|}{1-\varepsilon\|A^{-1}\|}|y-y'|$, and $f^{-1}$ is continuous.
+
+  *Step 2.* There is exactly one bounded $u$ with $h\circ f=g\circ h$, and it is continuous and satisfies the inequality. For a bounded map $u$ let $w(x)=\psi(x+u(x))-\varphi(x)$, and let $Tu$ be the map with
+  $$(Tu)^s(x)=Au^s(f^{-1}(x))+w^s(f^{-1}(x)),\qquad(Tu)^u(x)=A^{-1}\bigl(u^u(f(x))-w^u(x)\bigr).$$
+  The equation in the idea, taken at $f^{-1}(x)$ for the stable part and at $x$ for the unstable part, says $Tu=u$. If $u$ is replaced by $\tilde u$, then $w$ changes by at most $\varepsilon\sup|u-\tilde u|$. As the norm is adapted, the first part of $Tu$ changes by at most $(\lambda+\varepsilon)\sup|u-\tilde u|$ and the second one by at most $\lambda(1+\varepsilon)\sup|u-\tilde u|$, which is not more. So $T$ is a contraction on the space of bounded maps, and also on the space of bounded continuous maps. Both are complete. So the fixed points in both spaces are the same map. As $|\psi(x+u(x))-\varphi(x)|\le\varepsilon|u(x)|+|\psi(x)-\varphi(x)|$, it satisfies $\sup|u|\le(\lambda+\varepsilon)\sup|u|+\sup|\varphi-\psi|$.
+
+  *Step 3.* The map $h$ is a homeomorphism. Exchange $f$ and $g$ in the second step. This gives a continuous map $h'=\mathrm{id}+u'$ with bounded $u'$ and $h'\circ g=f\circ h'$. Then $h'\circ h$ differs from the identity by the bounded map $u+u'\circ h$, and $(h'\circ h)\circ f=h'\circ g\circ h=f\circ(h'\circ h)$. The identity also has these properties. By the uniqueness in the second step, used with $g=f$, $h'\circ h=\mathrm{id}$. In the same way $h\circ h'=\mathrm{id}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: top.hyperbolic-dynamics.global
+requires:
+- atom: top.hyperbolic-dynamics.global
+  capability: read
+  reason: Know the equation.
+- atom: ana.contract.banach
+  capability: apply
+  reason: Find the unique fixed point of a contraction.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The maps are homeomorphisms
+- id: s2
+  output: There is exactly one bounded $u$ with $h\circ f=g\circ h$, and it is continuous and satisfies the inequality.
+  title: A fixed point equation
+  after:
+  - s1
+- id: s3
+  output: The map $h$ is a homeomorphism.
+  title: The inverse map
+  after:
+  - s2

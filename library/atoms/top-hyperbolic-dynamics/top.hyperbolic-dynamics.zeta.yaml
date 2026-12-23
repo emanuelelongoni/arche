@@ -1,0 +1,29 @@
+id: top.hyperbolic-dynamics.zeta
+kind: statement
+cluster: top-hyperbolic-dynamics
+status: draft
+title: The zeta function of a shift of finite type
+gist: The numbers of periodic sequences are traces of powers of a matrix, and together they form one rational function.
+body: |-
+  Let $M$ be an $r$ by $r$ matrix, $r\ge1$, with entries $0$ and $1$. Let $X_M$ be the set of all sequences $x\in\{1,\ldots,r\}^{\mathbb Z}$ with $M_{x_k,x_{k+1}}=1$ for all $k\in\mathbb Z$. The shift $\sigma$ on $X_M$ is called a *shift of finite type*. For $k\ge1$ let $N_k$ be the number of $x\in X_M$ with $\sigma^k(x)=x$.
+
+  (a) $N_k=\operatorname{tr}(M^k)$.
+
+  (b) As formal power series in $z$,
+  $$\exp\Bigl(\sum_{k\ge1}\frac{N_k}kz^k\Bigr)=\frac1{\det(I-zM)}.$$
+
+  This series is called the *zeta function* of the shift. By (b) it is a rational function. So finitely many of the numbers $N_k$ determine all others. For other closed sets of sequences that are preserved by the shift the zeta function need not be rational.
+
+  For the golden mean shift $\det(I-zM)=1-z-z^2$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: top.dynamics.golden
+  capability: read
+  reason: Know a shift that is given by forbidden pairs of symbols.
+relations:
+- relation: generalises
+  target: top.dynamics.golden
+  reason: The golden mean shift belongs to the matrix with the rows $(1,1)$ and $(1,0)$.

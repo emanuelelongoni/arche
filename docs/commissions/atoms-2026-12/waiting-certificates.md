@@ -8,10 +8,8 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 
 | Job | Folder | Atoms |
 |---|---|---|
-| T30b | CompactSpaces | `top.compact.tychonoff-choice.proof` |
 | T32a | Coverings | `x.top.coverings.figure-eight.solution` |
 | T45a | Trees | `grp.trees.eg-sl2z` |
-| T46b | Geometric | `grp.geometric.word-problem.proof` |
 | T66b | TableauxAndPaths | `comb.tableaux.hook.proof-by-a-recursion`, `comb.tableaux.hook.proof-by-a-random-walk`, `comb.tableaux.paths.proof`, `comb.tableaux.schur.proof`, `comb.tableaux.jacobi-trudi.proof` |
 | T79a | Surfaces | `geo.surfaces.curvature.proof`, `geo.surfaces.egregium.proof`, `geo.surfaces.false-isometric.witness`, `geo.surfaces.geodesics.proof`, `x.geo.surfaces.flight.solution` |
 | T79b | Surfaces | `geo.surfaces.girard.proof`, `geo.surfaces.polyhedra.proof`, `geo.surfaces.gauss-bonnet.proof`, `geo.surfaces.minimal.proof` |
@@ -39,7 +37,6 @@ The branch `claude/unfinished-certificates` has the files of these attempts as t
 | U03b | Asymptotics | `ana.asymptotics.stationary-phase.proof`, `ana.asymptotics.airy.proof`, `x.ana.asymptotics.bessel.solution` |
 | U16b | Probabilistic | `x.comb.probabilistic.progressions.solution`, `x.comb.probabilistic.cycles.solution` |
 | U18b | Species | `comb.species.plethysm.proof`, `comb.species.dissymmetry.proof`, `x.comb.species.alkanes.solution` |
-| W25b | Packing | `geo.packing.positive-polynomials.proof`, `geo.packing.delsarte.proof` |
 
 ## Notes for a second attempt
 

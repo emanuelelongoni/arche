@@ -1,15 +1,23 @@
 id: grp.products.crt.proof-kernel-and-counting
 kind: proof
+title: The kernel is given by the least common multiple
+gist: The integers with both remainders zero are the common multiples, so one can count the pairs that occur.
 cluster: products
 status: draft
 body: |-
-  **Proof B of the equivalence of (1) and (2): the kernel.**
+  *The idea*
 
-  *Idea.* The kernel of reduction $\mathbb{Z} \to \mathbb{Z}/m \times \mathbb{Z}/n$ is $\operatorname{lcm}(m, n)\mathbb{Z}$, so its image has $\operatorname{lcm}(m, n)$ elements; that is all of the product exactly when the lcm is $mn$.
+  The kernel of reduction $\mathbb{Z} \to \mathbb{Z}/m \times \mathbb{Z}/n$ is $\operatorname{lcm}(m, n)\mathbb{Z}$. So its image has $\operatorname{lcm}(m, n)$ elements. This is all of the product exactly when the least common multiple is $mn$.
 
-  Changing a representative of a class modulo $mn$ changes it by a multiple of both moduli. Reduction is therefore well defined and preserves addition. Let $\pi : \mathbb{Z} \to \mathbb{Z}/m \times \mathbb{Z}/n$, $\pi(k) = (k \bmod m,\ k \bmod n)$. It is a homomorphism, for the same reason as $\theta$. Its kernel is the set of integers divisible by both $m$ and $n$, which is $m\mathbb{Z} \cap n\mathbb{Z} = l\mathbb{Z}$ with $l = \operatorname{lcm}(m, n)$ ([[grp.foundations.lattice-of-z-gcd-and-lcm]]). By the first isomorphism theorem ([[grp.homs.first-isomorphism]]) the image $\pi(\mathbb{Z})$ is isomorphic to $\mathbb{Z}/l$, so it has exactly $l$ elements. Since $\pi(k) = \theta(k \bmod mn)$, the image of $\theta$ is the image of $\pi$.
+  *The argument*
 
-  So $\theta$ is surjective exactly when $l = mn$, that is when $\gcd(m, n) = mn / l = 1$. Both groups have $mn$ elements, so $\theta$ is bijective exactly when it is surjective. The reduction homomorphism is therefore an isomorphism exactly when $m$ and $n$ are coprime. $\blacksquare$
+  This proves (a) and the equivalence of (1) and (2).
+
+  *Step 1.* The map $\theta$ is a well-defined homomorphism. If one changes a representative of a class modulo $mn$, it changes by a multiple of $m$ and of $n$. So neither remainder changes. Reduction modulo $m$ and modulo $n$ preserves sums.
+
+  *Step 2.* The image of $\theta$ has exactly $l = \operatorname{lcm}(m, n)$ elements. Let $\pi : \mathbb{Z} \to \mathbb{Z}/m \times \mathbb{Z}/n$, $\pi(k) = (k \bmod m,\ k \bmod n)$. It is a homomorphism. Its kernel is the set of the integers divisible by both $m$ and $n$, which is $m\mathbb{Z} \cap n\mathbb{Z} = l\mathbb{Z}$ by [[grp.foundations.lattice-of-z-gcd-and-lcm]]. By [[grp.homs.first-isomorphism]] the image of $\pi$ is isomorphic to $\mathbb{Z}/l$. Since $\pi(k) = \theta(k \bmod mn)$, the images of $\theta$ and $\pi$ are equal.
+
+  *Step 3.* The map $\theta$ is an isomorphism if and only if $\gcd(m, n) = 1$. Both groups have $mn$ elements. So $\theta$ is bijective exactly if it is surjective, that is, if $l = mn$. As $\gcd(m, n) = mn / l$, this means $\gcd(m, n) = 1$. $\blacksquare$
 source:
   path: lessons/groups/products/03-crt.md
   first: 228
@@ -45,3 +53,8 @@ requires:
 - atom: tech.compare-sizes-to-force-equality
   capability: apply
   reason: Compare the image of size lcm(m,n) with the codomain of size mn.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument

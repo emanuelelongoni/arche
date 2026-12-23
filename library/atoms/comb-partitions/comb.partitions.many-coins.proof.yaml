@@ -45,3 +45,13 @@ hypotheses:
 - hypothesis: The $a_i$ have no common divisor greater than $1$.
   used_in:
   - s1
+- hypothesis: The $a_i$ are positive and $k\ge1$.
+  used_in:
+  - s1
+  - s2
+lean:
+  path: lean/Arche/Lessons/Partitions/ManyCoins.lean
+  declaration: Arche.Lessons.Partitions.ManyCoins.limit
+  scope: The product of geometric series counts nonnegative solutions, and the common-divisor condition singles
+    out one as the unique root of full multiplicity. Normalizing the partial fractions and evaluating the cleared
+    denominator at one gives the real limit, also for repeated denominations.

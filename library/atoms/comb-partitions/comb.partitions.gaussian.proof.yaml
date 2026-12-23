@@ -21,7 +21,7 @@ body: |-
 
   *Step 4.* Part (c) holds. The number of subspaces is $\prod_{i=0}^{k-1}\frac{q^{n-i}-1}{q^{i+1}-1}$ by [[grp.linear.counting-subspaces]]. This is (a), since $[m]=\frac{q^m-1}{q-1}$.
 
-  *Step 5.* Part (d) holds. The coefficient of $t^k$ in the product is the sum of $q^{i_1+\cdots+i_k}$ over all $0\le i_1<\cdots<i_k\le n-1$. The numbers $i_j-(j-1)$ do not decrease and lie between $0$ and $n-k$. In reversed order they form a partition in the rectangle. The sum of the $j-1$ is $\frac{k(k-1)}2$. $\blacksquare$
+  *Step 5.* Part (d) holds. The coefficient of $t^k$ in the product is the sum of $q^{i_1+\cdots+i_k}$ over all $0\le i_1<\cdots<i_k\le n-1$. The numbers $i_j-(j-1)$ do not decrease and lie between $0$ and $n-k$. In reversed order and without the zeros they form a partition in the rectangle. Conversely one fills up a partition with zeros to get $k$ numbers. The sum of the $j-1$ is $\frac{k(k-1)}2$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
   original: true
@@ -56,3 +56,9 @@ steps:
 - id: s5
   output: Part (d) holds.
   title: The product
+lean:
+  path: lean/Arche/Lessons/Partitions/Gaussian.lean
+  declaration: Arche.Lessons.Partitions.Gaussian.gaussian
+  scope: Proves all four descriptions with zero-padded rows in increasing order and words read from the right, clearing
+    factorial denominators. The proof removes full columns, counts inversions, derives the cited subspace formula
+    by counting independent frames, and subtracts the staircase from selected positions.

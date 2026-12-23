@@ -42,3 +42,13 @@ steps:
   title: All convex bodies
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/DiscreteGeometry/Steiner.lean
+  declaration: Arche.Lessons.DiscreteGeometry.Steiner.steiner
+  scope: 'The full statement: K + εB is the set of points at distance at most ε, the volume formula with V_j >=
+    0, V_d = λ(K), V_0 = λ(B), and for a plane polygon with interior points V_1 is the length (one-dimensional Hausdorff
+    measure) of the border. Step 1 (SteinerPolytope.lean) divides the points by the face of the nearest point and
+    computes each part as a product of face and normal cone; a face is described by the set of given points that
+    it contains. Step 2 follows the prose, with polytopes between K and K + B/m from Mathlib in place of small cubes,
+    and coefficients recovered from the values at 0, 1, …, d by Lagrange interpolation. The value V_d is read off
+    at ε = 0.'

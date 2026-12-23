@@ -17,7 +17,11 @@ body: |-
 
   Now let $\sigma$ not be alternating, and let $\tau$ be a positive alternating side and $l$ the label of the remaining vertex. If $l$ occurs in $\tau$, one can leave out either of the two vertices with this label. As $-l$ does not occur, the other case is that $|l|$ is new. Put $l$ at its place in the order. If it is between two labels of $\tau$, it has the same sign as exactly one of these two, and one can leave out either $l$ or this one. If it is the first or the last one, then it has the same sign as its neighbour, as $\sigma$ is not alternating, and again one can leave out either of the two. In all cases no other side is alternating.
 
-  *Step 2.* The number of the positive alternating simplices with $n$ vertices in $K$ is odd. Use induction on $n$. For $n=1$ there are two points with the labels $l$ and $-l$. Let $n\ge2$, and let $K^+$ be the part of $K$ with $x_n\ge0$ and $K^0$ the part with $x_n=0$. The latter is a division of the same kind for $n-1$. Count the pairs $\tau\subset\sigma$ where $\sigma$ is a simplex of $K^+$ with $n$ vertices and $\tau$ a positive alternating side with $n-1$ vertices. By the first step the number is congruent modulo $2$ to the number $a$ of all alternating $\sigma$ in $K^+$. On the other hand each $\tau$ in $K^0$ lies in one simplex $\sigma$ of $K^+$, and each other one in two. So the number is congruent to the number of the positive alternating simplices of $K^0$ with $n-1$ vertices, which is odd. So $a$ is odd. The positive alternating simplices of $K$ are those in $K^+$, and the images under $v\mapsto-v$ of the negative ones in $K^+$. So their number is $a$.
+  *Step 2.* The number of the positive alternating simplices with $n$ vertices in $K$ is odd. Use induction on $n$. For $n=1$ there are two points with the labels $l$ and $-l$. Let $n\ge2$, and let $K^+$ be the part of $K$ with $x_n\ge0$ and $K^0$ the part with $x_n=0$. The latter is a division of the same kind for $n-1$.
+
+  A simplex $\tau$ of $K^+$ with $n-1$ vertices lies in exactly one simplex of $K^+$ with $n$ vertices if it is in $K^0$, and otherwise in exactly two. For $K=\Diamond$, $\tau$ contains neither $e_i$ nor $-e_i$ for exactly one $i$. If $i=n$, $\tau$ is in $K^0$, and only $e_n$ can be added. Otherwise one can add $e_i$ or $-e_i$. Suppose that this holds for $K$, and let $\tau$ belong to its barycentric subdivision. The vertices of $\tau$ are the barycentres of simplices of $K^+$, each contained in the next, and exactly one of the numbers of vertices $1,\ldots,n$ is missing. If the missing number is not $n$, the new simplex has to lie between two given ones whose numbers of vertices differ by $2$, or inside the first one, which has $2$ vertices. So there are two choices. Here $\tau$ is not in $K^0$, because it contains the barycentre of a simplex with $n$ vertices. If the missing number is $n$, let $\varrho$ be the largest of the given simplices. It has $n-1$ vertices, and one needs a simplex of $K^+$ with $n$ vertices that contains it. By assumption there is one if $\varrho$ is in $K^0$, and otherwise there are two. And $\tau$ is in $K^0$ exactly if $\varrho$ is.
+
+  Count the pairs $\tau\subset\sigma$ where $\sigma$ is a simplex of $K^+$ with $n$ vertices and $\tau$ a positive alternating side with $n-1$ vertices. By the first step the number is congruent modulo $2$ to the number $a$ of all alternating $\sigma$ in $K^+$. On the other hand each $\tau$ in $K^0$ is counted once and each other $\tau$ twice. So the number is congruent to the number of the positive alternating simplices of $K^0$ with $n-1$ vertices, which is odd. So $a$ is odd. The positive alternating simplices of $K$ are those in $K^+$, and the images under $v\mapsto-v$ of the negative ones in $K^+$. So their number is $a$.
 
   *Step 3.* The lemma holds. By the second step there is an alternating simplex with $n$ vertices. Its labels have $n$ different absolute values. So $m\ge n$. $\blacksquare$
 source:
@@ -45,3 +49,13 @@ steps:
   title: The lemma
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/DiscreteGeometry/Tucker.lean
+  declaration: Arche.Lessons.DiscreteGeometry.Tucker.tucker
+  scope: 'Tucker''s lemma for the concrete division of the cross-polytope in real n-space and all its k-fold barycentric
+    subdivisions (simplices are finite sets of real points, new vertices are barycentres). As in the prose: a simplex
+    has one, none or two positive alternating sides, a double count in the half K+ shows that the number of positive
+    alternating simplices is odd, and one of them has n different absolute values. That the half, the equator and
+    the one or two simplices on each ridge exist is proved by induction over the subdivisions; the induction on
+    n starts with the empty simplex at n = 0 in place of two points at n = 1. It is not proved separately that the
+    simplices triangulate the cross-polytope geometrically, since the argument does not need it.'

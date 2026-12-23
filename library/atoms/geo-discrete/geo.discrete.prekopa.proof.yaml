@@ -13,11 +13,11 @@ body: |-
 
   *Step 1.* If $A,B,C\subseteq\mathbb R$ are measurable, $A$ and $B$ are not empty and $A+B\subseteq C$, then $\lambda(C)\ge\lambda(A)+\lambda(B)$. It is enough to show this for compact $A$ and $B$, as these approximate from inside. Move them such that $\max A=0=\min B$. Then $A+B$ contains $A\cup B$, and $A\cap B=\{0\}$.
 
-  *Step 2.* The theorem holds for $n=1$. By cutting off large values, we may assume that $f$ and $g$ are bounded. If one of them is $0$ everywhere, nothing is to be shown. Multiplying $f$ and $g$ by positive numbers and $h$ accordingly, we may assume $\sup f=\sup g=1$. For $0<s<1$ the sets $\{f>s\}$ and $\{g>s\}$ are not empty, and $(1-t)\{f>s\}+t\{g>s\}\subseteq\{h>s\}$. By the first step
+  *Step 2.* The theorem holds for $n=1$, also for functions with values in $[0,\infty]$, where $0\cdot\infty=0$. The larger values are needed for the induction. Replacing $f$ and $g$ by $\min(f,m)$ and $\min(g,m)$ keeps the hypothesis, and for $m\to\infty$ their integrals tend to $\int f$ and $\int g$. So we may assume that $f$ and $g$ are bounded. If one of them is $0$ everywhere, nothing is to be shown. Multiplying $f$ and $g$ by positive numbers and $h$ accordingly, we may assume $\sup f=\sup g=1$. For $0<s<1$ the sets $\{f>s\}$ and $\{g>s\}$ are not empty, and $(1-t)\{f>s\}+t\{g>s\}\subseteq\{h>s\}$. By the first step
   $$\int h\ge\int_0^1\lambda\{h>s\}\,ds\ge(1-t)\int f+t\int g\ge\Bigl(\int f\Bigr)^{1-t}\Bigl(\int g\Bigr)^t.$$
   The last inequality is that between the weighted arithmetic and geometric mean.
 
-  *Step 3.* The theorem holds for all $n$. Write points of $\mathbb R^n$ as $(x',r)$ with $r\in\mathbb R$. Let $F(r)=\int f(x',r)\,dx'$, and define $G$ and $H$ in the same way. For fixed $r,s$ and $q=(1-t)r+ts$ the functions $f(\cdot,r)$, $g(\cdot,s)$ and $h(\cdot,q)$ satisfy the assumption in dimension $n-1$. So by induction $H(q)\ge F(r)^{1-t}G(s)^t$. By the second step $\int H\ge(\int F)^{1-t}(\int G)^t$, and by Fubini's theorem this is the claim. If $F$ or $G$ is infinite at some points, replace $f$ and $g$ by $\min(f,m)$ and $\min(g,m)$ on the ball of radius $m$ and $0$ outside, and let $m\to\infty$. $\blacksquare$
+  *Step 3.* The theorem holds for all $n$. Write points of $\mathbb R^n$ as $(x',r)$ with $r\in\mathbb R$. Let $F(r)=\int f(x',r)\,dx'$, and define $G$ and $H$ in the same way. For fixed $r,s$ and $q=(1-t)r+ts$ the functions $f(\cdot,r)$, $g(\cdot,s)$ and $h(\cdot,q)$ satisfy the assumption in dimension $n-1$. So by induction $H(q)\ge F(r)^{1-t}G(s)^t$. The functions $F$, $G$ and $H$ may be infinite at some points, which the second step allows. It gives $\int H\ge(\int F)^{1-t}(\int G)^t$, and by Fubini's theorem this is the claim. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/i-fifth-selection.md
   original: true
@@ -37,7 +37,7 @@ steps:
   output: If $A,B,C\subseteq\mathbb R$ are measurable, $A$ and $B$ are not empty and $A+B\subseteq C$, then $\lambda(C)\ge\lambda(A)+\lambda(B)$.
   title: Sums of sets on the line
 - id: s2
-  output: The theorem holds for $n=1$.
+  output: The theorem holds for $n=1$, also for functions with values in $[0,\infty]$, where $0\cdot\infty=0$.
   title: One variable
   after:
   - s1
@@ -46,3 +46,11 @@ steps:
   title: All dimensions
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/DiscreteGeometry/Prekopa.lean
+  declaration: Arche.Lessons.DiscreteGeometry.Prekopa.prekopa
+  scope: 'The full statement on R^n for measurable functions with values in [0,∞), with integrals that may be infinite.
+    The three steps of the prose are followed: sums of sets on the line by compact sets moved to touch at 0, level
+    sets after scaling the suprema to 1 with the weighted arithmetic-geometric mean, and induction by Fubini over
+    the last variable. The second step is proved for functions with values in [0,∞], as in the prose; the induction
+    starts at n = 0.'

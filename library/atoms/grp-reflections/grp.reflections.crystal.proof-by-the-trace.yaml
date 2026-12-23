@@ -1,0 +1,28 @@
+id: grp.reflections.crystal.proof-by-the-trace
+kind: proof
+cluster: grp-reflections
+status: draft
+title: The trace is an integer
+gist: With respect to a basis of the lattice the rotation has an integer matrix, and its trace is twice a cosine.
+body: |-
+  *The idea*
+
+  The trace of a linear map does not depend on the basis. Compute it once with the lattice and once with the angle.
+
+  *The argument*
+
+  *Step 1.* The rotation has one of the five orders. Since $\rho$ maps $a$ and $b$ into $L$, its matrix with respect to $a,b$ has integer entries. So the trace is an integer. If $\varphi$ is the angle of $\rho$, the trace is $2\cos\varphi$. So $2\cos\varphi\in\{-2,-1,0,1,2\}$. The angles are $180^\circ$, $\pm120^\circ$, $\pm90^\circ$, $\pm60^\circ$ and $0^\circ$, and the orders are $2$, $3$, $4$, $6$ and $1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.reflections.crystal
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The rotation has one of the five orders.
+  title: The trace

@@ -1,0 +1,41 @@
+id: grp.reflections.at-most-n.proof
+kind: proof
+cluster: grp-reflections
+status: draft
+title: Repair one vector at a time
+gist: One reflection brings a vector back to its place without moving any vector that is already fixed.
+body: |-
+  *The idea*
+
+  If $A$ moves $x$ to $Ax$, there is a mirror halfway between them. It contains all fixed vectors.
+
+  *The argument*
+
+  *Step 1.* If $A\ne\mathrm{id}$, there is a reflection $s$ such that the fixed space of $sA$ has a larger dimension than $F$. Take $x$ with $Ax\ne x$, and let $s$ be the reflection for the unit vector in the direction of $u=Ax-x$. Since $|Ax|=|x|$, we have $(u,Ax+x)=0$. So $s$ sends $Ax=\frac12(Ax+x)+\frac12u$ to $\frac12(Ax+x)-\frac12u=x$. For $y\in F$ we have $(u,y)=(Ax,Ay)-(x,y)=0$, so $sAy=sy=y$. So $sA$ fixes $F$ and $x\notin F$.
+
+  *Step 2.* $A$ is a product of at most $n-\dim F$ reflections. Apply the first step until the identity is reached: $s_k\cdots s_1A=\mathrm{id}$ with $k\le n-\dim F$. Then $A=s_1\cdots s_k$.
+
+  *Step 3.* $A$ is not a product of fewer than $n-\dim F$ reflections. The fixed space of a product of $k$ reflections contains the intersection of $k$ hyperplanes, whose dimension is at least $n-k$. So $k\ge n-\dim F$, and the number in the second step is exactly $n-\dim F$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.reflections.at-most-n
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $A\ne\mathrm{id}$, there is a reflection $s$ such that the fixed space of $sA$ has a larger dimension
+    than $F$.
+  title: One more fixed vector
+- id: s2
+  output: $A$ is a product of at most $n-\dim F$ reflections.
+  title: Enough reflections
+  after:
+  - s1
+- id: s3
+  output: $A$ is not a product of fewer than $n-\dim F$ reflections.
+  title: Not fewer

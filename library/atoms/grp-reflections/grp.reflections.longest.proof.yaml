@@ -1,0 +1,46 @@
+id: grp.reflections.longest.proof
+kind: proof
+cluster: grp-reflections
+status: draft
+title: Nothing is left to turn around
+gist: If some simple root stayed positive, the element could be made longer.
+body: |-
+  *The idea*
+
+  The length counts positive roots that become negative. The greatest possible number is all of them.
+
+  *The argument*
+
+  *Step 1.* An element $w_0$ of the greatest length sends all positive roots to negative ones. If $w_0\alpha$ were positive for a simple root $\alpha$, then $w_0s_\alpha$ would be longer. So $w_0$ sends all simple roots to negative ones, and with them all positive roots, which are combinations with coefficients at least $0$. By [[grp.reflections.length]] $\ell(w_0)=|\Phi^+|$.
+
+  *Step 2.* There is only one such element, and $w_0^2=e$. If $w_1$ is another one, then $w_1^{-1}w_0$ sends positive roots to positive ones, so it is $e$. The element $w_0^{-1}$ also sends all positive roots to negative ones. So $w_0^{-1}=w_0$.
+
+  *Step 3.* The formula holds. For a positive root $\beta$ the root $w_0w\beta$ is negative exactly if $w\beta$ is positive. So $n(w_0w)=|\Phi^+|-n(w)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: grp.reflections.longest
+requires:
+- atom: grp.reflections.length
+  capability: apply
+  reason: Compute the length with positive roots.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: An element $w_0$ of the greatest length sends all positive roots to negative ones.
+  title: All roots are turned around
+- id: s2
+  output: There is only one such element, and $w_0^2=e$.
+  title: Uniqueness
+  after:
+  - s1
+- id: s3
+  output: The formula holds.
+  title: The other lengths
+  after:
+  - s1

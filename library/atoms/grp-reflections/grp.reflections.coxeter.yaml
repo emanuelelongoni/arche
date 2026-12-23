@@ -1,0 +1,21 @@
+id: grp.reflections.coxeter
+kind: statement
+cluster: grp-reflections
+status: draft
+title: The relations of a reflection group
+gist: All relations between the simple reflections follow from those that contain only two of them.
+body: |-
+  Let $W$ be a finite reflection group with the simple reflections $S$, and let $m(s,t)$ be the order of $st$. Then $W$ has a presentation with the generators $S$ and the relations
+  $$s^2=e\quad(s\in S),\qquad(st)^{m(s,t)}=e\quad(s,t\in S,\ s\ne t).$$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+requires:
+- atom: grp.reflections.matsumoto
+  capability: read
+  reason: Know braid moves.
+relations:
+- relation: generalises
+  target: grp.free.symmetric-group-presentation
+  reason: The symmetric group is one of these groups.

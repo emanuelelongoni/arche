@@ -1,0 +1,21 @@
+id: grp.reflections.crystal.comparison
+kind: comparison
+cluster: grp-reflections
+status: draft
+title: A number or a picture
+gist: The trace gives the result in one line, and the shortest vector shows what goes wrong.
+body: |-
+  The proof by the trace [[grp.reflections.crystal.proof-by-the-trace]] uses only that the matrix has integer entries. It also gives restrictions in higher dimensions: the characteristic polynomial has integer coefficients. For example, a rotation of order $5$ can preserve a lattice in dimension $4$.
+
+  The proof by a shortest vector [[grp.reflections.crystal.proof-by-a-shortest-vector]] can be drawn. It uses that a lattice has no points that are arbitrarily close to each other. So it also explains why there are patterns with a fivefold symmetry that are not periodic: they have no lattice.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+compares:
+- grp.reflections.crystal.proof-by-the-trace
+- grp.reflections.crystal.proof-by-a-shortest-vector
+requires:
+- atom: grp.reflections.crystal
+  capability: read
+  reason: Know the possible orders.

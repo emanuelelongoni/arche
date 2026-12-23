@@ -2171,3 +2171,16 @@ import Arche.Lessons.Presentations.Inequality
 import Arche.Lessons.Presentations.Maltsev
 import Arche.Lessons.Presentations.Relations
 import Arche.Lessons.Presentations.Table
+import Arche.Lessons.Diophantine.CubeForm
+import Arche.Lessons.Diophantine.DoubleCube
+import Arche.Lessons.Diophantine.EightNine
+import Arche.Lessons.Diophantine.Factor
+import Arche.Lessons.Diophantine.FalseCongruence
+import Arche.Lessons.Diophantine.Jumping
+import Arche.Lessons.Diophantine.Lebesgue
+import Arche.Lessons.Diophantine.Markov
+import Arche.Lessons.Diophantine.RamanujanNagell
+import Arche.Lessons.Diophantine.SquarePlus
+import Arche.Lessons.Diophantine.Squeeze
+import Arche.Lessons.Diophantine.Three
+import Arche.Lessons.Diophantine.Thue

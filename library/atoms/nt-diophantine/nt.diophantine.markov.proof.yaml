@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* Neighbours of solutions are solutions in positive integers. The second root is $z'=3xy-z=\frac{x^2+y^2}z>0$.
 
-  *Step 2.* Let $x\le y\le z$ be a solution different from $(1,1,1)$ and $(1,1,2)$. Then $x<y<z$ and $z'<y$. Let $f(t)=t^2-3xyt+x^2+y^2=(t-z)(t-z')$. Then $f(y)=2y^2+x^2-3xy^2\le3y^2(1-x)\le0$. If $f(y)=0$, then $x=1$ and $x=y$, so $y=1$, and $f(t)=t^2-3t+2$ gives $z\in\{1,2\}$. So $f(y)<0$, and $y$ lies strictly between $z'$ and $z$. If $x=y$, then $x^2$ divides $z^2$, so $z=kx$, and $2+k^2=3kx$. So $k$ divides $2$, which gives $k=1,x=1$ or $k=2,x=1$. These are the excluded solutions.
+  *Step 2.* If $x\le y\le z$ is a solution different from $(1,1,1)$ and $(1,1,2)$, then $x<y<z$ and $z'<y$. Let $f(t)=t^2-3xyt+x^2+y^2=(t-z)(t-z')$. Then $f(y)=2y^2+x^2-3xy^2\le3y^2(1-x)\le0$. If $f(y)=0$, then $x=1$ and $x=y$, so $y=1$, and $f(t)=t^2-3t+2$ gives $z\in\{1,2\}$. So $f(y)<0$, and $y$ lies strictly between $z'$ and $z$. If $x=y$, then $x^2$ divides $z^2$, so $z=kx$, and $2+k^2=3kx$. So $k$ divides $2$, which gives $k=1,x=1$ or $k=2,x=1$. These are the excluded solutions.
 
   *Step 3.* Part (a) holds. By the second step the neighbour with $z'$ instead of $z$ has the largest number $y<z$. This cannot go on for ever. So one reaches $(1,1,2)$ or $(1,1,1)$ up to order, and the neighbour of $(1,1,2)$ is $(1,1,1)$.
 
@@ -35,7 +35,7 @@ steps:
   output: Neighbours of solutions are solutions in positive integers.
   title: Neighbours
 - id: s2
-  output: Let $x\le y\le z$ be a solution different from $(1,1,1)$ and $(1,1,2)$.
+  output: If $x\le y\le z$ is a solution different from $(1,1,1)$ and $(1,1,2)$, then $x<y<z$ and $z'<y$.
   title: The largest number
   after:
   - s1
@@ -54,3 +54,12 @@ steps:
   title: Common divisors
   after:
   - s3
+lean:
+  path: lean/Arche/Lessons/Diophantine/Markov.lean
+  declaration: Arche.Lessons.Diophantine.Markov.markov
+  scope: Neighbours are positive solutions; every solution reaches (1,1,1) by exchanges that lower the largest number,
+    the last one from a permutation of (1,1,2); three different numbers have exactly one neighbour with a smaller
+    largest number and two with a larger one; the numbers are coprime in pairs. The solutions up to order, as multisets
+    joined by one exchange, form a tree, with the neighbours of (1,1,1) and (1,1,2) as stated and three different
+    neighbours at every other place. The sign of the quadratic polynomial at the middle number is used as in the
+    prose.

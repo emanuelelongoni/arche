@@ -7,7 +7,7 @@ gist: One more than the square factors, and one factor has a prime divisor that 
 body: |-
   *The answer*
 
-  Look at $y^2+1=x^3+8$.
+  There are no such integers. To see this, look at $y^2+1=x^3+8$.
 
   *The argument*
 
@@ -37,3 +37,8 @@ steps:
   title: A forbidden divisor
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Diophantine/Lebesgue.lean
+  declaration: Arche.Lessons.Diophantine.Lebesgue.lebesgue
+  scope: There are no integers with y² = x³ + 7. Squares modulo 8 make x odd, y² + 1 = (x + 2)((x - 1)² + 3) then
+    has a prime divisor that is 3 modulo 4, and Euler's criterion for -1 excludes it.

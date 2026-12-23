@@ -2,16 +2,18 @@ id: nt.diophantine.factor.proof
 kind: proof
 cluster: nt-diophantine
 status: draft
-title: The bound is less than two
-gist: Every ideal class contains an ideal whose norm is less than two, and that is the whole ring.
+title: Division with remainder
+gist: Every quotient has an element of the ring so close to it that division leaves a remainder of smaller norm.
 body: |-
   *The idea*
 
-  These are the rings of integers for the discriminants $-3,-4,-7,-8$, and the bound of Minkowski grows with the root of the discriminant.
+  Each ring is a lattice in the complex plane. The lattices are so dense that every complex number has a distance less than $1$ from a point of the lattice.
 
   *The argument*
 
-  *Step 1.* Part (a) holds. By [[nt.ideals.small-elements]] every ideal class contains an ideal of norm at most $\frac2\pi\sqrt8<1.81$. So it contains an ideal of norm $1$, which is $R$. So all ideals are principal. In a ring with this property factorisation is unique.
+  *Step 1.* Part (a) holds. For $z\in\mathbb C$ let $N(z)=|z|^2$, which is an integer for $z\in R$. For each $z\in\mathbb C$ there is $q\in R$ with $N(z-q)\le\frac34$. In $\mathbb Z[i]$ and $\mathbb Z[\sqrt{-2}]$ choose for both coordinates of $z=s+t\sqrt{-c}$ the nearest integers. Then $N(z-q)\le\frac14+\frac c4\le\frac34$. In the two other rings, with $c=3$ and $c=7$, the elements are $\frac{a+b\sqrt{-c}}2$ with integers $a\equiv b$ modulo $2$. Write $z=\frac{s+t\sqrt{-c}}2$. Choose first the integer $b$ nearest to $t$ and then the integer $a\equiv b$ modulo $2$ nearest to $s$. Then $|t-b|\le\frac12$ and $|s-a|\le1$, so $N(z-q)\le\frac14+\frac c{16}\le\frac{11}{16}$.
+
+  Let $I\ne0$ be an ideal, and let $v\ne0$ be an element of $I$ with the smallest norm. For $x\in I$ take $q\in R$ with $N(\frac xv-q)\le\frac34$. Then $x-qv\in I$ has a norm of at most $\frac34N(v)$. So it is $0$, and $x=qv$. So $I=Rv$. In a ring in which all ideals are principal factorisation is unique.
 
   *Step 2.* Part (b) holds. Let $\pi$ be an irreducible element that divides $u$. It does not divide $v$, so its exponent in $u$ is its exponent in $w^n$, a multiple of $n$. So $u$ is a unit times an $n$-th power.
 
@@ -21,10 +23,6 @@ source:
   original: true
 references: []
 proves: nt.diophantine.factor
-requires:
-- atom: nt.ideals.small-elements
-  capability: apply
-  reason: Bound the smallest norm in a class.
 parts:
 - id: idea
   title: The idea
@@ -42,3 +40,11 @@ steps:
 - id: s3
   output: Part (c) holds.
   title: Units
+lean:
+  path: lean/Arche/Lessons/Diophantine/Factor.lean
+  declaration: Arche.Lessons.Diophantine.Factor.factor
+  scope: All three parts, for the rings of pairs x + yt with t² = a + bt and (a,b) = (-1,-1), (-1,0), (-2,1), (-2,0);
+    the companion theorems model and generators identify them with ℤ[θ] in the complex numbers. For part (a) division
+    with remainder (remainder of norm at most 3/4 of the divisor's) shows that an element of smallest norm generates
+    the ideal, and unique factorisation follows. Part (b) compares exponents of irreducible divisors and part (c)
+    solves the norm equations, as in the prose.

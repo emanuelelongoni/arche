@@ -1,0 +1,27 @@
+id: logic.degrees.jump
+kind: statement
+cluster: logic-degrees
+status: draft
+title: The jump
+gist: For each set there is a halting problem relative to it, which is listable from the set but not computable
+  from it.
+body: |-
+  For $A\subseteq\mathbb N$ let $A'=\{e:\varphi^A_e(e)\text{ is defined}\}$, the *jump* of $A$.
+
+  (a) $A'$ is listable in $A$, $A\le_TA'$, and $A'\not\le_TA$.
+
+  (b) A set $B$ is listable in $A$ if and only if there is a computable total $h$ with $x\in B\iff h(x)\in A'$.
+
+  (c) If $A\le_TB$, then $A'\le_TB'$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.degrees.oracle
+  capability: read
+  reason: Know programs with an oracle.
+relations:
+- relation: generalises
+  target: logic.diagonal.halting
+  reason: The ordinary halting problem is the jump of the empty set.

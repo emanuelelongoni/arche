@@ -1,0 +1,38 @@
+id: logic.degrees.oracle.proof
+kind: proof
+cluster: logic-degrees
+status: draft
+title: Finite computations see finitely much
+gist: Everything follows from the fact that a finished computation has asked only finitely many questions.
+body: |-
+  *The idea*
+
+  Replace the oracle by a finite table.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. A finished computation has a finite number of steps and a largest question. Take a beginning of $\chi_A$ that is longer than both. Conversely the answers in $\sigma$ are the ones of $A$. For the second statement run the program for $|\sigma|$ steps.
+
+  *Step 2.* Part (b) holds. If $C\le_TB$ and $B\le_TA$, answer the questions about $B$ in the first program by running the second one. There are only countably many programs.
+
+  *Step 3.* Part (c) holds. If $\chi_B$ is computable from $A$, let a program stop exactly if the value is $1$, or exactly if it is $0$. Conversely, given $x$, run the programs for $B$ and for $\mathbb N\setminus B$ alternately until one stops. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.degrees.oracle
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Use
+- id: s2
+  output: Part (b) holds.
+  title: Order
+- id: s3
+  output: Part (c) holds.
+  title: Two lists

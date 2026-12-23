@@ -1,0 +1,25 @@
+id: logic.degrees.oracle
+kind: statement
+cluster: logic-degrees
+status: draft
+title: Computing with an oracle
+gist: A program may ask whether numbers belong to a given set, and all basic facts about programs remain true for
+  such programs.
+body: |-
+  For $A\subseteq\mathbb N$ consider programs that may in addition ask questions "is $x\in A$?" and receive the correct answer. Let $\varphi_e^A$ be the partial function that the $e$-th such program computes. If $\varphi^A_e(x)$ is defined, the computation has finitely many steps and asks finitely many questions. For a finite sequence $\sigma$ of zeros and ones let $\varphi^\sigma_e(x)=y$ mean that the program stops on $x$ with the value $y$ within $|\sigma|$ steps, asks only about numbers less than $|\sigma|$ and receives the answers given by $\sigma$.
+
+  Write $B\le_TA$, and say that $B$ is *computable from $A$*, if the function $\chi_B$ that is $1$ on $B$ and $0$ elsewhere is some $\varphi^A_e$. If $B\le_TA$ and $A\le_TB$, the sets have the same *degree*. A set is *listable in $A$* if it is the domain of some $\varphi_e^A$.
+
+  (a) (Use) $\varphi_e^A(x)=y$ if and only if $\varphi_e^\sigma(x)=y$ for some beginning $\sigma$ of $\chi_A$. The relation $\varphi_e^\sigma(x)=y$ between $e,\sigma,x,y$ is decidable.
+
+  (b) $\le_T$ is reflexive and transitive. For each $A$ there are only countably many $B\le_TA$.
+
+  (c) $B\le_TA$ if and only if $B$ and $\mathbb N\setminus B$ are listable in $A$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.diagonal.universal
+  capability: read
+  reason: Know universal programs.

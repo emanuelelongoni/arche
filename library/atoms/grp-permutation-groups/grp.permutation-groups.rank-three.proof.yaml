@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* Part (c) holds. Let $\mu=0$. If $x,y$ are joined and $y,z$ are joined with $x\ne z$, then $y$ is a common neighbour of $x$ and $z$, so $x$ and $z$ are joined. Let $\mu=k$. If $x\ne y$ are not joined, then they have $k$ common neighbours, so they have the same neighbours. If $x$ and $y$ are joined, they do not have the same neighbours, because $y$ is a neighbour of $x$ and not of itself. So "equal or not joined" means "having the same neighbours", which is an equivalence relation.
 
-  *Step 4.* Part (d) holds. The relations in (c) are preserved by $G$. By Step 2 there are different points that are joined and different points that are not joined. So the partition into the classes has a part with at least two points and more than one part. Hence the action is not primitive if $\mu=0$ or $\mu=k$. Conversely suppose that the action is not primitive. By [[grp.permutation-groups.primitive]] the graph of $O$ or the graph of $O'$ is not connected.
+  *Step 4.* Part (d) holds. The relations in (c) are preserved by $G$. By Step 2 there are different points that are joined and different points that are not joined. So the partition into the classes has a part with at least two points and more than one part. Hence the action is not primitive if $\mu=0$ or $\mu=k$. Always $\mu\le k$, because common neighbours of $x$ and $y$ are neighbours of $x$. So $0<\mu<k$ for a primitive action. Conversely suppose that the action is not primitive. By [[grp.permutation-groups.primitive]] the graph of $O$ or the graph of $O'$ is not connected.
 
   If $\Gamma$ is not connected, take $x$ and $y$ in different components. They are different and not joined, and they have no common neighbour. So $\mu=0$.
 
@@ -59,6 +59,11 @@ steps:
   - s2
   - s3
 hypotheses:
+- hypothesis: X is finite
+  used_in:
+  - s1
+  - s2
+  - s3
 - hypothesis: G has rank 3
   used_in:
   - s1
@@ -69,3 +74,11 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/RankThree.lean
+  declaration: Arche.Lessons.PermutationGroups.RankThree.rank_three
+  scope: 'Parts (a) to (d) for a faithful transitive action of rank 3 on a finite set, which includes every group
+    of permutations. The steps are those of the text: O -> O* on the two nontrivial orbitals and an element of order
+    2 from Cauchy''s theorem, constancy of the number of common neighbours on orbitals, the two extreme values,
+    and for (d) the invariant relations in one direction and the certified criterion of Higman for O or O'' in the
+    other. The closing reference to the equations of strongly regular graphs is not formalised.'

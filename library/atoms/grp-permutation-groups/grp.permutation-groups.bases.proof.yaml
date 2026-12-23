@@ -42,6 +42,11 @@ steps:
   output: Part (b) holds.
   title: Moved points
 hypotheses:
+- hypothesis: X is finite
+  used_in:
+  - s1
+  - s2
+  - s3
 - hypothesis: G is transitive, in part (b)
   used_in:
   - s3
@@ -53,3 +58,11 @@ techniques:
   citation: Pairs of an element and a base point that it carries into the support are counted.
   span:
   - s3
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/Bases.lean
+  declaration: Arche.Lessons.PermutationGroups.Bases.bases
+  scope: 'Both parts for a group of permutations of a finite set, with the base size defined as the least number
+    of elements of a base; the product n(n-1)...(n-b+1) is Mathlib''s descending factorial and n/|B| is a quotient
+    of rational numbers. The proof follows the text: values on a base, the chain of stabilisers of the first i points
+    with every index at least 2, and the double count of pairs (h,x) with hx in the support. The remarks on Sym(X)
+    after the statement are not formalised.'

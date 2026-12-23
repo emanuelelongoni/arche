@@ -52,10 +52,24 @@ steps:
   after:
   - s2
 hypotheses:
+- hypothesis: G is transitive and X has at least two points
+  used_in:
+  - s1
+  - s2
+  - s3
 - hypothesis: only 1 fixes two points
   used_in:
   - s1
   - s2
+  - s3
 - hypothesis: the stabiliser is not trivial
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/FrobeniusGroups.lean
+  declaration: Arche.Lessons.PermutationGroups.FrobeniusGroups.frobenius
+  scope: Parts (a), (b), (c) for a finite group acting transitively on n ≥ 2 points such that only 1 fixes two points;
+    N is the set of 1 and the elements without fixed points. As in the prose, |N| = n comes from the case of equality
+    in the certificate on derangements, normality from the certificate of the theorem of Frobenius applied to a
+    point stabiliser, and part (c) from the certificate on regular normal subgroups. The hypothesis that the stabiliser
+    is not trivial is carried but is not needed. The example of the maps av+b is not formalised.

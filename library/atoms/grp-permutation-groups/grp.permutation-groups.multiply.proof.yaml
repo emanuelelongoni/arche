@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* Part (b) holds. Let $k\ge3$ and suppose that $p\ne2$. Take $n\in N\setminus\{1\}$. Then $n^{-1}\ne n$. If there were an element $m\in N$ different from $1$, $n$ and $n^{-1}$, then by Step 1 some $h\in G_x$ would satisfy $hnh^{-1}=n$ and $hn^{-1}h^{-1}=m$. But $hn^{-1}h^{-1}=(hnh^{-1})^{-1}=n^{-1}$. So $N=\{1,n,n^{-1}\}$ and $|X|=|N|=3$.
 
-  *Step 4.* Part (c) holds. Let $k\ge4$. Then $|X|\ge4$, and $p=2$ by Step 3. Take different $n,m\in N\setminus\{1\}$. Then $nm$ is different from $1$, $n$ and $m$. If there were an element $l\in N$ different from $1,n,m,nm$, then some $h\in G_x$ would fix $n$ and $m$ and send $nm$ to $l$ under conjugation. But it sends $nm$ to $nm$. So $N=\{1,n,m,nm\}$ and $|X|=4$. As $k\le|X|$, we have $k=4$. A $4$-transitive action on four points induces all $4!=24$ permutations. $\blacksquare$
+  *Step 4.* Part (c) holds. Let $k\ge4$. Then $|X|\ge4$, and $p=2$ by Step 3. Take different $n,m\in N\setminus\{1\}$. Then $nm$ is different from $n$ and $m$, and $nm\ne1$ because $m^{-1}=m\ne n$ by Step 2. If there were an element $l\in N$ different from $1,n,m,nm$, then some $h\in G_x$ would fix $n$ and $m$ and send $nm$ to $l$ under conjugation. But it sends $nm$ to $nm$. So $N=\{1,n,m,nm\}$ and $|X|=4$. As $k\le|X|$, we have $k=4$. A $4$-transitive action on four points induces all $4!=24$ permutations. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -59,8 +59,15 @@ steps:
   title: Four points
   after:
   - s1
+  - s2
   - s3
 hypotheses:
+- hypothesis: G is k-transitive with k at least 2
+  used_in:
+  - s1
+  - s2
+  - s3
+  - s4
 - hypothesis: N is normal
   used_in:
   - s1
@@ -70,3 +77,13 @@ hypotheses:
 - hypothesis: X is finite
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/Multiply.lean
+  declaration: Arche.Lessons.PermutationGroups.Multiply.main
+  scope: 'Parts (a), (b), (c) for any group G acting k-transitively on a finite set with k ≤ |X|, k ≥ 2, faithful
+    or not, and a normal subgroup N such that exactly one element of N carries any point to any other. The four
+    steps are those of the prose: conjugation by G_x on N without 1 is carried to the points by n ↦ nx, then conjugate
+    elements have equal order and the centre is everything, then the pairs (n, n⁻¹) and the triples (n, m, nm).
+    Elementary abelian is stated as commutative with n^p = 1, and |X| = p^m with m ≥ 1. Mathlib supplies Cauchy,
+    the centre of a p-group, the order of a finite p-group and the (k-1)-transitivity of a point stabiliser, all
+    cited in the prose.'

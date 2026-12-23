@@ -14,9 +14,9 @@ body: |-
 
   *Step 1.* We may assume that $X=\mathbb F_p$, that $G$ contains all translations, and that there is a set $U\subseteq\mathbb F_p\setminus\{0\}$ with $1\le|U|\le\frac{p-1}2$ such that $\{\pi(x+u):u\in U\}=\pi(x)+U$ for all $\pi\in G$ and $x\in\mathbb F_p$. The order of $G$ is divisible by $p$, since $G$ is transitive. By [[grp.actions.cauchy]] $G$ has an element $t$ of order $p$. A permutation of $p$ points of order $p$ is a cycle of length $p$. So we can number the points by $\mathbb F_p$ such that $t(x)=x+1$. As $G$ is not $2$-transitive, there are at least two nontrivial orbitals. Let $O$ be one of them. As $O$ is invariant under translations, $(x,y)\in O$ depends only on $y-x$. So $O=\{(x,y):y-x\in U\}$ for a set $U$ of nonzero elements, and $U$ is neither empty nor equal to $\mathbb F_p\setminus\{0\}$. For $\pi\in G$ and $u\in U$ we have $(\pi(x),\pi(x+u))\in O$, so $\pi(x+u)\in\pi(x)+U$. The map $u\mapsto\pi(x+u)$ is injective and $U$ is finite, so its image is all of $\pi(x)+U$. The union of the other nontrivial orbitals belongs in the same way to the set $\mathbb F_p\setminus(U\cup\{0\})$. One of the two sets has at most $\frac{p-1}2$ elements, and we take this one for $U$. In particular $p\ge3$.
 
-  *Step 2.* Let $s_j=\sum_{u\in U}u^j$. There is a least $m\ge1$ with $s_m\ne0$, and $m\le|U|$. Suppose that $s_1,\ldots,s_{|U|}$ are all $0$. Then $\sum_{u\in U}u\,h(u)=0$ for every polynomial $h$ over $\mathbb F_p$ of degree less than $|U|$. Take $u_0\in U$ and the polynomial $h$ of degree $|U|-1$ that is $1$ at $u_0$ and $0$ at the other elements of $U$. We get $u_0=0$, a contradiction.
+  *Step 2.* There is a least $m\ge1$ for which $s_m=\sum_{u\in U}u^m$ is not $0$, and $m\le|U|$. Suppose that $s_1,\ldots,s_{|U|}$ are all $0$. Then $\sum_{u\in U}u\,h(u)=0$ for every polynomial $h$ over $\mathbb F_p$ of degree less than $|U|$. Take $u_0\in U$ and the polynomial $h$ of degree $|U|-1$ that is $1$ at $u_0$ and $0$ at the other elements of $U$. We get $u_0=0$, a contradiction.
 
-  *Step 3.* For $0\le k\le p$ let $P_k$ be the space of functions $\mathbb F_p\to\mathbb F_p$ that are given by polynomials of degree less than $k$. Let $f\mapsto f\circ\pi$ be the composition with some $\pi\in G$. It maps $P_m$ to itself. If $m=1$, it also maps $P_2$ to itself. By [[ring.poly.root-bound]] a polynomial of degree less than $p$ is determined by its function. For a function $f$ let $(Tf)(x)=\sum_{u\in U}f(x+u)$. By Step 1
+  *Step 3.* The composition $f\mapsto f\circ\pi$ with an element $\pi\in G$ maps $P_m$ to itself, and for $m=1$ it also maps $P_2$ to itself, where $P_k$ is the space of the functions $\mathbb F_p\to\mathbb F_p$ given by polynomials of degree less than $k$, for $0\le k\le p$. By [[ring.poly.root-bound]] a polynomial of degree less than $p$ is determined by its function. For a function $f$ let $(Tf)(x)=\sum_{u\in U}f(x+u)$. By Step 1
   $$T(f\circ\pi)(x)=\sum_{u\in U}f(\pi(x+u))=\sum_{u\in U}f(\pi(x)+u)=((Tf)\circ\pi)(x).$$
   So $T$ commutes with the composition with $\pi$. Let $E=T-|U|$. For $0\le r<p$ the binomial theorem gives
   $$E(x^r)=\sum_{j=1}^r\binom rjs_jx^{r-j}.$$
@@ -54,13 +54,14 @@ steps:
     and $x\in\mathbb F_p$.
   title: A set of differences
 - id: s2
-  output: Let $s_j=\sum_{u\in U}u^j$.
+  output: There is a least $m\ge1$ for which $s_m=\sum_{u\in U}u^m$ is not $0$, and $m\le|U|$.
   title: The first power sum that is not zero
   after:
   - s1
 - id: s3
-  output: For $0\le k\le p$ let $P_k$ be the space of functions $\mathbb F_p\to\mathbb F_p$ that are given by polynomials
-    of degree less than $k$.
+  output: The composition $f\mapsto f\circ\pi$ with an element $\pi\in G$ maps $P_m$ to itself, and for $m=1$ it
+    also maps $P_2$ to itself, where $P_k$ is the space of the functions $\mathbb F_p\to\mathbb F_p$ given by polynomials
+    of degree less than $k$, for $0\le k\le p$.
   title: The averaging operator
   after:
   - s1
@@ -79,11 +80,26 @@ steps:
   - s1
   - s4
 hypotheses:
+- hypothesis: G is transitive
+  used_in:
+  - s1
 - hypothesis: p is prime
   used_in:
   - s1
   - s2
   - s3
+  - s4
+  - s5
 - hypothesis: G is not 2-transitive
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/BurnsideDegree.lean
+  declaration: Arche.Lessons.PermutationGroups.BurnsideDegree.burnside_degree
+  scope: 'The whole statement for a set with p elements: a numbering by the field with p elements and a proper subgroup
+    D of the units such that G is exactly the group of the maps ax+b with a in D, and the order p|D| with |D| a
+    proper divisor of p-1, at most one fixed point, the normal subgroup of translations with cyclic quotient, and
+    solvability. The five steps of the text are followed without characters: a set U of differences, the least power
+    sum that is not zero, the operator E = T - |U| on functions with its kernels P_m and P_2 (`BurnsideOperator.lean`),
+    the degree argument with powers of the permutation, and the group. Mathlib supplies Cauchy''s theorem, Lagrange
+    basis polynomials, uniqueness of a polynomial of degree less than p and the cyclic group of units.'

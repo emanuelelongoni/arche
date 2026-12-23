@@ -60,7 +60,15 @@ steps:
 hypotheses:
 - hypothesis: I is finite
   used_in:
+  - s1
   - s4
+- hypothesis: Y has at least two points
+  used_in:
+  - s1
+  - s2
+- hypothesis: I has at least two points
+  used_in:
+  - s1
 - hypothesis: the three conditions
   used_in:
   - s2
@@ -71,3 +79,13 @@ techniques:
   citation: A commutator with an element in one coordinate has only this coordinate.
   span:
   - s3
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/ProductAction.lean
+  declaration: Arche.Lessons.PermutationGroups.ProductAction.primitive_iff
+  scope: The equivalence for all groups K and H, every set Y with at least two points and every finite I with at
+    least two points; Y may be infinite and the actions need not be faithful. Necessity uses the four invariants
+    of the prose (agreement on an orbit, the number of coordinates in an orbit, the relation in each coordinate,
+    the common factor c), sufficiency the commutator argument in one coordinate and the conjugation by H. Primitive
+    is Mathlib's IsPreprimitive together with at least two points, and Mathlib supplies that an action is primitive
+    exactly if a point stabiliser is maximal. The remarks after the theorem (regular groups of prime order, the
+    example with symmetric groups) are not formalised.

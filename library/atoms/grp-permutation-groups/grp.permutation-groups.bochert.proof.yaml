@@ -12,7 +12,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $g$ and $h$ be permutations of $X$ whose supports have exactly one common point $x$. Then $c=ghg^{-1}h^{-1}$ is the $3$-cycle $(x\,gx\,hx)$. The points $gx$ and $hx$ lie in the supports of $g$ and $h$ and are different from $x$. So $gx$ is fixed by $h$, and $hx$ is fixed by $g$, and $x,gx,hx$ are different. We follow the points.
+  *Step 1.* If the supports of two permutations $g$ and $h$ of $X$ have exactly one common point $x$, then $c=ghg^{-1}h^{-1}$ is the $3$-cycle $(x\,gx\,hx)$. The points $gx$ and $hx$ lie in the supports of $g$ and $h$ and are different from $x$. So $gx$ is fixed by $h$, and $hx$ is fixed by $g$, and $x,gx,hx$ are different. We follow the points.
 
   - The point $h^{-1}x$ is in the support of $h$ and is not $x$, so $g$ fixes it. Hence $cx=ghh^{-1}x=gx$.
   - $h$ fixes $gx$, so $c(gx)=ghg^{-1}(gx)=ghx=hx$.
@@ -45,7 +45,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $g$ and $h$ be permutations of $X$ whose supports have exactly one common point $x$.
+  output: If the supports of two permutations $g$ and $h$ of $X$ have exactly one common point $x$, then $c=ghg^{-1}h^{-1}$
+    is the $3$-cycle $(x\,gx\,hx)$.
   title: A commutator
 - id: s2
   output: We have $b(G)\le\frac n2$.
@@ -69,3 +70,10 @@ techniques:
   citation: The commutator of two elements with one common moved point moves only three points.
   span:
   - s1
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/Bochert.lean
+  declaration: Arche.Lessons.PermutationGroups.Bochert.bochert
+  scope: Both bounds for every primitive group of permutations of a set with n >= 2 elements that does not contain
+    Alt(X). The commutator lemma (`commutator`) is proved for permutations of any set by following the points as
+    in Step 1; Steps 2 and 3 cite the certificates of the theorem of Jordan and of the bounds from a base. The example
+    of degree 5 is not formalised.

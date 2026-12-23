@@ -51,9 +51,15 @@ steps:
   after:
   - s2
 hypotheses:
+- hypothesis: G is finite
+  used_in:
+  - s1
+  - s2
+  - s3
 - hypothesis: G is transitive
   used_in:
   - s1
+  - s3
 - hypothesis: X has at least two points
   used_in:
   - s2
@@ -63,3 +69,12 @@ techniques:
   citation: The orbits on points and on pairs of points are counted.
   span:
   - s1
+lean:
+  path: lean/Arche/Lessons/PermutationGroups/Derangements.lean
+  declaration: Arche.Lessons.PermutationGroups.Derangements.main
+  scope: Parts (a), (b), (c) with both directions, for any finite group acting transitively on a finite set with
+    n ≥ 2 points, faithful or not. The rank is the number of orbits on X × X. As in the prose, the sum of (a(g)-1)(a(g)-n)
+    is computed from the averages of a and a², the elements without fixed points are split off, and for (c) the
+    set X without x is divided into the r-1 orbits of G_x, each with at most |G_x| elements. The bijection between
+    these orbits and the nontrivial orbitals is proved here. Mathlib supplies the orbit counting theorem and the
+    orbit-stabiliser theorem.

@@ -1,0 +1,41 @@
+id: x.ring.quivers.three-subspaces.solution
+kind: solution
+cluster: ring-quivers
+status: draft
+title: Vectors of length one for a star
+gist: Complete the squares in the quadratic form of a star with three rays and list the solutions.
+body: |-
+  *The answer*
+
+  There are nine: eight with $\dim U=1$ and one with $\dim U=2$.
+
+  *The argument*
+
+  *Step 1.* The quiver with the arrows $1\to0$, $2\to0$, $3\to0$ has twelve indecomposable representations. By [[ring.quivers.gabriel]] we need the nonnegative vectors $(c;d_1,d_2,d_3)$ with
+  $$c^2+\sum d_i^2-c\sum d_i=\sum_i\Bigl(d_i-\frac c2\Bigr)^2+\frac{c^2}4=1.$$
+  So $c\le2$. For $c=0$ exactly one $d_i$ is $1$. For $c=1$ we get $\sum d_i(d_i-1)=0$, so all $d_i\in\{0,1\}$, and these are $8$ vectors. For $c=2$ all $d_i=1$.
+
+  *Step 2.* Exactly nine of them are triples of subspaces. A triple is a representation in which all maps are injective, and all summands have the same property. The three representations with $c=0$ do not have it. For $c=1$ the maps are the identity of $K$ or start at $0$. For $c=2$ the spaces are three different lines in a plane: if the maps were not injective or two lines were equal, the representation would be a sum. For the inclusions $U_i\to U$ the decomposition of the representation is the claimed one. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.ring.quivers.three-subspaces
+requires:
+- atom: ring.quivers.gabriel
+  capability: apply
+  reason: List the dimension vectors.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The quiver with the arrows $1\to0$, $2\to0$, $3\to0$ has twelve indecomposable representations.
+  title: Dimension vectors
+- id: s2
+  output: Exactly nine of them are triples of subspaces.
+  title: Triples of subspaces
+  after:
+  - s1

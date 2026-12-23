@@ -1,0 +1,20 @@
+id: ring.quivers.krull-schmidt
+kind: statement
+cluster: ring-quivers
+status: draft
+title: Decomposition into indecomposable parts
+gist: Every representation is a direct sum of indecomposable ones, and these are determined up to their order.
+body: |-
+  Let $V$ be a representation of a quiver.
+
+  (a) If $V$ is indecomposable, every homomorphism $f:V\to V$ is an isomorphism or satisfies $f^m=0$ for some $m$. The sum of two homomorphisms $V\to V$ that are no isomorphisms is none either.
+
+  (b) (Krull, Remak, Schmidt) $V$ is a direct sum of finitely many indecomposable representations. If $V_1\oplus\cdots\oplus V_r\cong W_1\oplus\cdots\oplus W_s$ with indecomposable summands, then $r=s$ and $V_i\cong W_i$ after a change of the order.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.quivers.representation
+  capability: read
+  reason: Know representations and direct sums.

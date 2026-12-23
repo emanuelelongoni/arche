@@ -1,0 +1,39 @@
+id: geo.mechanics.symplectic-determinant.proof
+kind: proof
+cluster: geo-mechanics
+status: draft
+title: A power of the form
+gist: The n-th power of the area form is a volume form, and it is preserved too.
+body: |-
+  *The idea*
+
+  From $A^TJA=J$ one only sees $(\det A)^2=1$. A volume form knows the sign.
+
+  *The argument*
+
+  *Step 1.* We have $\omega^n=n!\,dq_1\wedge dp_1\wedge\cdots\wedge dq_n\wedge dp_n$. In the product of $n$ factors $\sum dq_j\wedge dp_j$ only the terms with $n$ different $j$ remain. Forms of degree $2$ commute, so each of the $n!$ orders gives the same term.
+
+  *Step 2.* We have $\det A=1$. The form $\nu=\omega^n$ is alternating in $2n$ vectors of $\mathbb R^{2n}$. So $\nu(Ax_1,\ldots,Ax_{2n})=\det A\cdot\nu(x_1,\ldots,x_{2n})$. As $\nu$ is built from the values of $\omega$ on pairs of the $x_j$, the left side is $\nu(x_1,\ldots,x_{2n})$. Since $\nu\ne0$, $\det A=1$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.mechanics.symplectic-determinant
+requires:
+- atom: ana.forms.form
+  capability: apply
+  reason: Multiply forms and compute a form of highest degree.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\omega^n=n!\,dq_1\wedge dp_1\wedge\cdots\wedge dq_n\wedge dp_n$.
+  title: The power
+- id: s2
+  output: We have $\det A=1$.
+  title: The determinant
+  after:
+  - s1

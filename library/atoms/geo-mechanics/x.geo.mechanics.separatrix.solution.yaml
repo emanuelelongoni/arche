@@ -1,0 +1,46 @@
+id: x.geo.mechanics.separatrix.solution
+kind: solution
+cluster: geo-mechanics
+status: draft
+title: The energy at the top
+gist: Use the energy to get an equation of first order and solve it.
+body: |-
+  *The answer*
+
+  (a) $\varphi(t)=2\arcsin(\tanh t)$, and the top is never reached. (b) $T(w)=\int_0^{2\pi}\frac{d\varphi}{\sqrt{w^2-4\sin^2(\varphi/2)}}$.
+
+  *The argument*
+
+  *Step 1.* We have $\varphi'^2=w^2-4\sin^2\frac\varphi2$. The energy $\frac12\varphi'^2-\cos\varphi$ is constant, so $\varphi'^2=w^2-2+2\cos\varphi$, and $1-\cos\varphi=2\sin^2\frac\varphi2$.
+
+  *Step 2.* For $w=2$ the motion is $\varphi(t)=2\arcsin(\tanh t)$. We have $\cos\frac\varphi2=\frac1{\cosh t}$. So $\varphi'=\frac2{\cosh t}$ and $\varphi''=-\frac{2\tanh t}{\cosh t}=-2\sin\frac\varphi2\cos\frac\varphi2=-\sin\varphi$. The initial values are right, and the solution is unique. As $|\tanh t|<1$, we have $\varphi(t)<\pi$ always, and $\varphi(t)\to\pi$ for $t\to\infty$.
+
+  *Step 3.* The claims in (b) hold. For $w>2$ the speed is at least $\sqrt{w^2-4}>0$. So $\varphi$ increases, and the time for a full turn is the integral of $\frac1{\varphi'}$ over $\varphi$. For $w\to2$ from above the integrand increases to $\frac1{2|\cos(\varphi/2)|}$. The integral of this function over $[0,2\pi]$ is infinite, since it behaves like $\frac1{|\varphi-\pi|}$ near $\pi$. By monotone convergence $T(w)\to\infty$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.geo.mechanics.separatrix
+requires:
+- atom: ana.ode.eg-pendulum
+  capability: apply
+  reason: Know that the energy is constant.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\varphi'^2=w^2-4\sin^2\frac\varphi2$.
+  title: The speed
+- id: s2
+  output: For $w=2$ the motion is $\varphi(t)=2\arcsin(\tanh t)$.
+  title: The limiting motion
+  after:
+  - s1
+- id: s3
+  output: The claims in (b) hold.
+  title: Full turns
+  after:
+  - s1

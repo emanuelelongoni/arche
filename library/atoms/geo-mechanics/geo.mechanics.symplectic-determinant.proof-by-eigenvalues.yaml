@@ -1,0 +1,36 @@
+id: geo.mechanics.symplectic-determinant.proof-by-eigenvalues
+kind: proof
+cluster: geo-mechanics
+status: draft
+title: Multiply all eigenvalues
+gist: In the product of the eigenvalues all pairs cancel, and minus one occurs an even number of times.
+body: |-
+  *The idea*
+
+  The determinant is the product of all complex eigenvalues with their multiplicities.
+
+  *The argument*
+
+  The theorem on eigenvalues uses only $\det A\ne0$, which follows from $(\det A)^2\det J=\det J\ne0$.
+
+  *Step 1.* The product is $1$. For $\lambda\ne\pm1$ the eigenvalues $\lambda$ and $\frac1\lambda$ are different and have the same multiplicity by [[geo.mechanics.eigenvalues]], so together they contribute $1$. The eigenvalue $1$ contributes $1$. The eigenvalue $-1$ has an even multiplicity and contributes $1$ too. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.mechanics.symplectic-determinant
+compares:
+- geo.mechanics.symplectic-determinant.proof
+requires:
+- atom: geo.mechanics.eigenvalues
+  capability: apply
+  reason: Pair the eigenvalues.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The product is $1$.
+  title: The pairs

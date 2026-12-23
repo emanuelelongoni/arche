@@ -1,0 +1,19 @@
+id: geo.mechanics.symplectic-determinant
+kind: statement
+cluster: geo-mechanics
+status: draft
+title: Symplectic matrices have determinant one
+gist: A linear map that preserves the sum of the areas in the coordinate planes of positions and momenta preserves
+  the volume and the orientation.
+body: |-
+  On $\mathbb R^{2n}$ with the coordinates $(q,p)$ let $\omega(x,y)=x^TJy$ with $J=\begin{pmatrix}0&1\\-1&0\end{pmatrix}$, where the blocks are $n$ by $n$. So $\omega=\sum dq_j\wedge dp_j$. A real matrix $A$ is *symplectic* if $\omega(Ax,Ay)=\omega(x,y)$ for all $x,y$, that is, $A^TJA=J$.
+
+  Then $\det A=1$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.forms.alternating
+  capability: read
+  reason: Know alternating bilinear forms.

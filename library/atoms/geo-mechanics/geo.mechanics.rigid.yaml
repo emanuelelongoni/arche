@@ -1,0 +1,23 @@
+id: geo.mechanics.rigid
+kind: statement
+cluster: geo-mechanics
+status: draft
+title: The thrown book
+gist: A free body rotates in a stable way about its longest and its shortest axis, but not about the middle one.
+body: |-
+  (Euler) Let $0<I_1<I_2<I_3$. The angular momentum $M=(M_1,M_2,M_3)$ of a free rigid body, seen from the body, satisfies $M'=M\times\bigl(\frac{M_1}{I_1},\frac{M_2}{I_2},\frac{M_3}{I_3}\bigr)$, that is,
+  $$M_1'=\Bigl(\tfrac1{I_3}-\tfrac1{I_2}\Bigr)M_2M_3,\quad M_2'=\Bigl(\tfrac1{I_1}-\tfrac1{I_3}\Bigr)M_1M_3,\quad M_3'=\Bigl(\tfrac1{I_2}-\tfrac1{I_1}\Bigr)M_1M_2.$$
+
+  (a) $|M|^2$ and $E=\frac12\sum\frac{M_i^2}{I_i}$ are constant along solutions. The constant solutions are the vectors on the axes.
+
+  (b) Let $m\ne0$ and let $P$ be $(m,0,0)$ or $(0,0,m)$. For each $\varepsilon>0$ there is $\delta>0$ such that $|M(0)-P|<\delta$ implies $|M(t)-P|<\varepsilon$ for all $t$.
+
+  (c) Let $P=(0,m,0)$, $m\ne0$. For each $\delta>0$ there is a solution with $|M(0)-P|<\delta$ and $M(t)\to-P$ for $t\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.contract.picard
+  capability: read
+  reason: Know existence and uniqueness of solutions.

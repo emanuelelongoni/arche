@@ -1,0 +1,49 @@
+id: geo.mechanics.flow-derivative.proof
+kind: proof
+cluster: geo-mechanics
+status: draft
+title: Compare with the linear equation
+gist: Subtract the solution of the linear equation and estimate the error with Gronwall's inequality.
+body: |-
+  *The idea*
+
+  If $y$ and $z$ are neighbouring solutions, then $(z-y)'=f(z)-f(y)$ is nearly $Df(y)(z-y)$.
+
+  *The argument*
+
+  Let $y(t)=\varphi_t(x)$, and let $K\subset U$ be a compact set that contains all points of distance at most $\rho$ from $\varphi_t(x_0)$, $t\in[0,T]$. We may choose $K$ as a union of balls of radius $\rho$. Let $\Lambda$ be the maximum of $\|Df\|$ on $K$.
+
+  *Step 1.* If $|h|e^{\Lambda T}<\rho$, the solution $\varphi_t(x_0+h)$ exists on $[0,T]$, and $|\varphi_t(x_0+h)-\varphi_t(x_0)|\le|h|e^{\Lambda t}$. As long as the distance is at most $\rho$, both points lie in one ball in $K$, so $|f(z)-f(y)|\le\Lambda|z-y|$, and Gronwall's inequality gives the bound. So the distance stays smaller than $\rho$. A solution that stays in a compact part of $U$ can be continued.
+
+  *Step 2.* $\varphi_t$ is differentiable at $x_0$ with the derivative $M(t)$. Let $y=\varphi_t(x_0)$, $z=\varphi_t(x_0+h)$ and $d=z-y-Mh$. Then $d'=Df(y)d+r$ with $r=f(z)-f(y)-Df(y)(z-y)$. As $Df$ is uniformly continuous on $K$, for each $\varepsilon>0$ we have $|r|\le\varepsilon|z-y|\le\varepsilon|h|e^{\Lambda T}$ for all small $h$. Since $d(0)=0$, Gronwall's inequality gives $|d(t)|\le T\varepsilon|h|e^{2\Lambda T}$. So $d(t)=o(|h|)$.
+
+  *Step 3.* The derivative is continuous. By the first step the same argument applies to all $x$ near $x_0$. For $x\to x_0$ the matrices $Df(\varphi_t(x))$ converge to $Df(\varphi_t(x_0))$ uniformly in $t$. By Gronwall's inequality the solutions $M$ converge. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.mechanics.flow-derivative
+requires:
+- atom: ana.contract.gronwall
+  capability: apply
+  reason: Bound the distance of two solutions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $|h|e^{\Lambda T}<\rho$, the solution $\varphi_t(x_0+h)$ exists on $[0,T]$, and $|\varphi_t(x_0+h)-\varphi_t(x_0)|\le|h|e^{\Lambda
+    t}$.
+  title: Neighbouring solutions
+- id: s2
+  output: $\varphi_t$ is differentiable at $x_0$ with the derivative $M(t)$.
+  title: The derivative
+  after:
+  - s1
+- id: s3
+  output: The derivative is continuous.
+  title: Continuity
+  after:
+  - s1

@@ -1,0 +1,45 @@
+id: geo.mechanics.oscillators.proof
+kind: proof
+cluster: geo-mechanics
+status: draft
+title: Averages over time
+gist: The average of each wave along the motion tends to its average on the torus, and a missed region would contradict
+  this.
+body: |-
+  *The idea*
+
+  In the angles $\theta_j=\omega_jt+\alpha_j$ the motion is a straight line on a torus.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. In the coordinates for the basis $e_j$ the equations are $q_j''=-\omega_j^2q_j$, and their solutions are $A_j\cos(\omega_jt+\alpha_j)$. The energy is $\sum\frac12\omega_j^2A_j^2$. In the plane of $q_j$ and $p_j$ the point runs on an ellipse with the half axes $A_j$ and $\omega_jA_j$ and the area $\pi\omega_jA_j^2$.
+
+  *Step 2.* If $\sum_{j\in J}k_j\omega_j=0$ with integers $k_j$ that are not all $0$, the orbit is not dense. The function $e^{i\sum k_j\theta_j}$ on the torus is continuous and not constant, but it is constant on the orbit.
+
+  *Step 3.* If there is no such relation, the orbit is dense. For a continuous function $f$ of the angles we claim
+  $$\lim_{T\to\infty}\frac1T\int_0^Tf(\theta(t))\,dt=\int f,$$
+  where the right side is the average over the torus. For $f=e^{i\sum k_j\theta_j}$ with $\kappa=\sum k_j\omega_j\ne0$ the left integral is $\frac{e^{i\kappa T}-1}{i\kappa T}$ up to a constant factor of absolute value $1$, and it tends to $0$. For $k=0$ both sides are $1$. So the claim holds for finite sums of waves. By [[top.compact.stone-weierstrass]] each continuous $f$ is a uniform limit of such sums, so it holds for $f$. If the orbit missed a nonempty open set, take a continuous $f\ge0$, $f\ne0$, that vanishes outside of it. Then the left side is $0$ and the right side is positive. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.mechanics.oscillators
+requires:
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Approximate continuous functions on the torus by sums of waves.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The motions
+- id: s2
+  output: If $\sum_{j\in J}k_j\omega_j=0$ with integers $k_j$ that are not all $0$, the orbit is not dense.
+  title: A relation gives a gap
+- id: s3
+  output: If there is no such relation, the orbit is dense.
+  title: No relation

@@ -1,0 +1,20 @@
+id: geo.mechanics.eigenvalues
+kind: statement
+cluster: geo-mechanics
+status: draft
+title: Eigenvalues of symplectic matrices
+gist: The eigenvalues come in pairs of a number and its inverse.
+body: |-
+  Let $A$ be a real symplectic matrix of size $2n$, and let $m(\lambda)$ be the multiplicity of $\lambda\in\mathbb C$ as a root of the characteristic polynomial. Then
+  $$m(\lambda)=m\bigl(\tfrac1\lambda\bigr)=m(\bar\lambda)\qquad\text{for all }\lambda\ne0,$$
+  and $m(1)$ and $m(-1)$ are even.
+
+  So if all powers $A^k$ with $k\ge0$ stay bounded, all eigenvalues have the absolute value $1$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.mechanics.symplectic-determinant
+  capability: read
+  reason: Know symplectic matrices.

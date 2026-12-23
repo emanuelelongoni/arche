@@ -1,0 +1,48 @@
+id: geo.mechanics.velocity-circle.proof
+kind: proof
+cluster: geo-mechanics
+status: draft
+title: Use the angle as time
+gist: The distance cancels when the change of the velocity is divided by the change of the angle.
+body: |-
+  *The idea*
+
+  The force and the angular velocity are both proportional to $\frac1{r^2}$.
+
+  *The argument*
+
+  As $(x\times x')'=x\times x''=0$, the vector $x\times x'$ is constant, and the motion lies in the plane perpendicular to it. Let $u(\theta)=(\cos\theta,\sin\theta)$ and $n(\theta)=(-\sin\theta,\cos\theta)$ in this plane, and $x=ru(\theta)$. Then $x'=r'u+r\theta'n$, so $r^2\theta'=\ell$ with the right orientation.
+
+  *Step 1.* We have $x'=\frac\mu\ell n(\theta)+c$ with a constant vector $c$. Indeed
+  $$\frac d{dt}\Bigl(x'-\frac\mu\ell n(\theta)\Bigr)=-\frac\mu{r^2}u+\frac\mu\ell\theta'u=0.$$
+  This is (a).
+
+  *Step 2.* Part (b) holds. The component of $x'$ in the direction $n$ is $r\theta'=\frac\ell r$. By the first step it is $\frac\mu\ell+c\cdot n(\theta)$. So $r\bigl(\frac\mu\ell+c\cdot n(\theta)\bigr)=\ell$. Choose the direction $\theta=0$ such that $c=|c|\,n(0)$. Then $c\cdot n(\theta)=|c|\cos\theta$. Multiply by $\frac\ell\mu$.
+
+  *Step 3.* Part (c) holds. By the first two steps
+  $$E=\tfrac12\Bigl(\tfrac{\mu^2}{\ell^2}+\tfrac{2\mu}\ell c\cdot n+|c|^2\Bigr)-\tfrac\mu\ell\Bigl(\tfrac\mu\ell+c\cdot n\Bigr)=\tfrac12|c|^2-\tfrac{\mu^2}{2\ell^2}.$$
+  So $e^2=\frac{|c|^2\ell^2}{\mu^2}=1+\frac{2E\ell^2}{\mu^2}$, and $|c|<\frac\mu\ell$ if and only if $E<0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: geo.mechanics.velocity-circle
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $x'=\frac\mu\ell n(\theta)+c$ with a constant vector $c$.
+  title: The circle
+- id: s2
+  output: Part (b) holds.
+  title: The orbit
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: The energy
+  after:
+  - s2

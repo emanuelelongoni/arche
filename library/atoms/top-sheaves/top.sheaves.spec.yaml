@@ -1,0 +1,29 @@
+id: top.sheaves.spec
+kind: statement
+cluster: top-sheaves
+status: draft
+title: Functions on a spectrum
+gist: The fractions with denominators that do not vanish on a set are the functions on this set, and they can be
+  glued.
+body: |-
+  Let $R$ be a commutative ring and $X=\operatorname{Spec}R$ the set of its prime ideals. For $f\in R$ let $D(f)=\{P\in X:f\notin P\}$ and $R_f=S^{-1}R$ with $S=\{1,f,f^2,\ldots\}$.
+
+  (a) If $D(g)\subseteq D(f)$, there is exactly one homomorphism of $R$-algebras $R_f\to R_g$. So $R_f$ depends only on the set $D(f)$.
+
+  (b) Let $D(f)=D(f_1)\cup\cdots\cup D(f_m)$, and let $s_i\in R_{f_i}$ be such that $s_i$ and $s_j$ have the same image in $R_{f_if_j}$ for all $i,j$. There is exactly one $s\in R_f$ that has the image $s_i$ in $R_{f_i}$ for all $i$.
+
+  (c) There is exactly one sheaf $\mathcal O$ of rings on $X$, up to isomorphism, with $\mathcal O(D(f))=R_f$ for all $f$ and the restrictions from (a). In particular $\mathcal O(X)=R$. The stalk at $P$ is $R_P$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.comm.fractions
+  capability: read
+  reason: Know rings of fractions.
+- atom: ring.spec.closed
+  capability: read
+  reason: Know the closed sets of a spectrum.
+- atom: top.sheaves.sheaf
+  capability: read
+  reason: Know the condition for gluing.

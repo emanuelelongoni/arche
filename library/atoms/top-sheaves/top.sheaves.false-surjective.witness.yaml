@@ -1,0 +1,27 @@
+id: top.sheaves.false-surjective.witness
+kind: witness
+cluster: top-sheaves
+status: draft
+title: There is no logarithm on the punctured plane
+gist: The identity function on the punctured plane is locally an exponential but not globally.
+body: |-
+  Let $X=\mathbb C\setminus\{0\}$, $F=\mathcal O$, $G=\mathcal O^*$ and $\varphi(f)=e^f$. By [[top.sheaves.exponential]] (a) all maps of stalks are surjective, and by (b) the section $z\in G(X)$ is not in the image of $F(X)$.
+
+  *What is true*
+
+  A section of $G$ is locally an image. The local solutions differ by sections of the kernel, and these differences are a cocycle. If the first cohomology group of the kernel is $0$ for a cover on whose sets there are solutions, every such section comes from a global one. Here the kernel is $\mathbb Z_X$, and the differences of logarithms on three sectors around $0$ give the class $1$ in $\mathbb Z$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+refutes: top.sheaves.false-surjective
+requires:
+- atom: top.sheaves.false-surjective
+  capability: read
+  reason: Test the claim on the exponential map.
+- atom: top.sheaves.exponential
+  capability: apply
+  reason: Use the exponential sequence on the punctured plane.
+parts:
+- id: what-is-true
+  title: What is true

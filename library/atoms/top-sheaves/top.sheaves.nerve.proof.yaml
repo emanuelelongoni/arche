@@ -1,0 +1,35 @@
+id: top.sheaves.nerve.proof
+kind: proof
+cluster: top-sheaves
+status: draft
+title: A constant for each simplex
+gist: A locally constant function on a connected set is a number, so the two complexes are the same.
+body: |-
+  *The idea*
+
+  Nothing has to be computed: both sides are the cohomology of the same complex.
+
+  *The argument*
+
+  *Step 1.* The complexes $C^n(\mathcal U,R_X)$ and $C^n(N;R)$ are isomorphic. A section of $R_X$ over a nonempty connected set is a constant function, and over the empty set it is $0$. So a cochain of degree $n$ for the cover is a function that assigns an element of $R$ to each list $(i_0,\ldots,i_n)$ with $U_{i_0\ldots i_n}\ne\emptyset$, with the same rules for exchanged and for equal indices as for simplicial cochains. Restriction to a smaller nonempty connected set does not change a constant. So $\delta$ is given by the same formula.
+
+  *Step 2.* The example is correct. Three open arcs, each a little longer than a third of the circle, meet in pairs in short arcs, and all three have no common point. The nerve has three vertices and three edges. A cochain of degree $1$ is a triple $(f_{12},f_{23},f_{31})$, all are cocycles, and the coboundaries are the triples with the sum $0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: top.sheaves.nerve
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The complexes $C^n(\mathcal U,R_X)$ and $C^n(N;R)$ are isomorphic.
+  title: The cochains
+- id: s2
+  output: The example is correct.
+  title: The example
+  after:
+  - s1

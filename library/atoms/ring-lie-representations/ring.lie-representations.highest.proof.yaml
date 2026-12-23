@@ -18,9 +18,11 @@ body: |-
 
   *Step 3.* The space $W$ in (b) is invariant. It is spanned by the vectors $w=f_{i_1}\cdots f_{i_k}v$, and by the first step they are $0$ or have a weight. So $h_1,h_2,f_1,f_2$ map $W$ into itself. We have $[e_i,f_i]=h_i$ and $[e_1,f_2]=[e_2,f_1]=0$. So $e_if_jw=f_je_iw+[e_i,f_j]w$, and $e_iw\in W$ follows by induction on $k$. As $E_{13}=[e_1,e_2]$ and $E_{31}=[f_2,f_1]$, the matrices $h_i,e_i,f_i$ and their brackets span $\mathfrak{sl}_3(\mathbb C)$.
 
-  *Step 4.* The space $W$ is irreducible. A vector $f_{i_1}\cdots f_{i_k}v\ne0$ has the level $a+b-k$. So the vectors of the weight $(a,b)$ in $W$ are the multiples of $v$. By [[ring.lie-representations.weyl]] $W=W_1\oplus\cdots\oplus W_r$ with irreducible $W_i$. Let $v=w_1+\cdots+w_r$ with $w_i\in W_i$. From $h_1v=av$ and $h_2v=bv$ we get $h_1w_i=aw_i$ and $h_2w_i=bw_i$. So each $w_i$ is a multiple of $v$. At least one of them is not $0$, so $v\in W_i$ for this $i$. As $v$ generates $W$, we have $W=W_i$.
+  *Step 4.* The only ideals of $\mathfrak{sl}_3(\mathbb C)$ are $0$ and the whole algebra, and it has no solvable ideal except $0$. Let $I\ne0$ be an ideal and $x\in I$ with $x\ne0$. If $x$ has an entry $x_{ij}\ne0$ with $i\ne j$, then $I$ contains $[\,[x,E_{ji}],E_{ji}]=-2x_{ij}E_{ji}$, because $E_{ji}^2=0$. Otherwise $x$ is diagonal with trace $0$, and two of its entries are different, say in the places $i$ and $j$. Then $I$ contains $[x,E_{ij}]=(x_{ii}-x_{jj})E_{ij}$. So $I$ contains some $E_{ij}$ with $i\ne j$. Let $k$ be the third index. From $[E_{ij},E_{jk}]=E_{ik}$ and $[E_{ki},E_{ij}]=E_{kj}$ we see that $I$ contains $E_{ik}$ and $E_{kj}$. Repeating this we get all six matrices $E_{pq}$ with $p\ne q$, and their brackets $h_1$ and $h_2$. So $I$ is the whole algebra. It is not solvable, since the same formulas show that it is spanned by brackets.
 
-  *Step 5.* Every vector of highest weight in $W$ is a multiple of $v$. Let $u\in W$ be such a vector with the weight $(a',b')$. By the third step the vectors that arise from $u$ by applying $f_1$ and $f_2$ span an invariant subspace of $W$. It is not $0$, so it is $W$. All weights in $W$ have the form of a weight of some $f_{i_1}\cdots f_{i_k}v$, so $a'+b'=a+b-k$ with $k\ge0$. In the same way $a+b=a'+b'-k'$ with $k'\ge0$. So $k=0$. The vectors with a weight of the level $a+b$ in $W$ are the multiples of $v$, since all other generators have a smaller level. $\blacksquare$
+  *Step 5.* The space $W$ is irreducible. A vector $f_{i_1}\cdots f_{i_k}v\ne0$ has the level $a+b-k$. So the vectors of the weight $(a,b)$ in $W$ are the multiples of $v$. By [[ring.lie-representations.weyl]] $W=W_1\oplus\cdots\oplus W_r$ with irreducible $W_i$. Let $v=w_1+\cdots+w_r$ with $w_i\in W_i$. From $h_1v=av$ and $h_2v=bv$ we get $h_1w_i=aw_i$ and $h_2w_i=bw_i$. So each $w_i$ is a multiple of $v$. At least one of them is not $0$, so $v\in W_i$ for this $i$. As $v$ generates $W$, we have $W=W_i$.
+
+  *Step 6.* Every vector of highest weight in $W$ is a multiple of $v$. Let $u\in W$ be such a vector with the weight $(a',b')$. By the third step the vectors that arise from $u$ by applying $f_1$ and $f_2$ span an invariant subspace of $W$. It is not $0$, so it is $W$. All weights in $W$ have the form of a weight of some $f_{i_1}\cdots f_{i_k}v$, so $a'+b'=a+b-k$ with $k\ge0$. In the same way $a+b=a'+b'-k'$ with $k'\ge0$. So $k=0$. The vectors with a weight of the level $a+b$ in $W$ are the multiples of $v$, since all other generators have a smaller level. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -54,20 +56,25 @@ steps:
   after:
   - s1
 - id: s4
+  output: The only ideals of $\mathfrak{sl}_3(\mathbb C)$ are $0$ and the whole algebra, and it has no solvable
+    ideal except $0$.
+  title: The algebra has no solvable ideal
+- id: s5
   output: The space $W$ is irreducible.
   title: It is irreducible
   after:
   - s1
   - s3
-- id: s5
+  - s4
+- id: s6
   output: Every vector of highest weight in $W$ is a multiple of $v$.
   title: Other vectors of highest weight
   after:
   - s1
   - s3
-  - s4
+  - s5
 hypotheses:
 - hypothesis: $V$ has a finite dimension
   used_in:
   - s2
-  - s4
+  - s5

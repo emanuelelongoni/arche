@@ -1,4 +1,4 @@
-You are the verifier (GPT-6.3 Astra) of group theory atoms that another agent, the writer, wrote or inherited. You did not write them. Work in the current directory, which is a git worktree of the Archē repository. Read AGENTS.md and .claude/skills/review-group-atoms/SKILL.md first.
+You are the verifier (an Opus 5.6 subagent) of group theory atoms that another agent, the writer, wrote or inherited. You did not write them. Work in the current directory, which is a git worktree of the Archē repository. Read AGENTS.md and .claude/skills/review-group-atoms/SKILL.md first.
 
 ## Atoms to verify
 

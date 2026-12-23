@@ -20,7 +20,7 @@ Work only the ticket or task named in your prompt. If you were given none, ask t
 | Role | Model | Runs in | Does |
 |---|---|---|---|
 | Writer | Opus 5.6 | Claude Code, in the cloud or in a local worktree | Writes new draft atoms for one ticket, and developments, and fixes them after review. |
-| Verifier | GPT-6.3 Astra | OpenAI Codex, called by a local writer's session through the Codex plugin for Claude Code | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in the writer's worktree. |
+| Verifier | Opus 5.6 | Subagents of the writer's session in Claude Code, local or in the cloud | Gives the drafted atoms a first mathematical read and produces their evidence: the SageMath replay and the Lean certificate. Writes evidence files only, in the writer's worktree. At most four at once on one machine. |
 | Reviewer | GPT-6.3 Astra | OpenAI Codex, in its own local worktrees | Curates the inherited catalogue (proof targets, prerequisites, citations) and reviews Opus 5.6's mathematics independently on the PR. |
 | The owner | | GitHub | Assigns tickets, samples the result, merges. Only the owner changes an atom's status away from `draft`. |
 
@@ -28,7 +28,7 @@ This table decides which model holds a role. The skills mostly name the role; wh
 
 **Sign with the model that ran, name and version**: "Opus 5.6", "GPT-6.3 Astra", "Fable 5.2", never "Opus", "Astra" or "Fable" alone. This holds for commits, claims, reviews and PR text, and for a subagent's work ("read by an Opus 5.6 subagent"). If you do not know which model you are, or which one a run used, say so. Leave signatures already written as they are.
 
-Verification is delegated to keep each model on the work it does most cheaply: the Opus 5.6 writer does not write Sage replays or Lean certificates when the plugin is available. A plugin run is briefed by the writer and happens before the PR, so it does not count as the independent review. That review still happens on the PR, by a session the writer did not brief.
+Since 23 December 2026 GPT-6.3 Astra is kept for the independent review of the mathematics, and Opus 5.6 subagents write the Sage replays and the Lean certificates. A subagent is briefed by the writer, runs on the writer's model and works before the PR, so its reading does not count as the independent review. That review still happens on the PR, by a session the writer did not brief.
 
 The writer of a piece of mathematics never reviews it. A reviewer who wants changes either posts a review on the PR, headed with the reviewer's name and the commit reviewed ("GPT-6.3 Astra review of `<sha>`"), or publishes a corrected revision on `codex/revise-pr-<number>` and says in that PR what changed and why. All agents may post through the same GitHub account, so sign reviews and claims as above.
 
@@ -38,7 +38,7 @@ Four things are different and none implies the next: the validators pass; a Sage
 
 - Run `git fetch origin` and branch from `origin/main`. A local `main`, or the checkout you were started in, may be hundreds of commits behind.
 - Branch names: `claude/issue-<number>-<slug>` for a ticket taken in Claude Code, `codex/<verb>-<topic>` for curation and tooling, `codex/revise-pr-<number>` for a reviewer's revision.
-- Each branch gets its own worktree. Codex keeps them at `~/.codex/worktrees/<topic>/arche`. Claude Code keeps them under `.claude/worktrees/` in the checkout it was started in. Never edit files in another agent's worktree and never push to another agent's branch. The one exception is the verifier called through the plugin, which writes the evidence files its brief names into the caller's worktree and nothing else. To change someone else's work, review it or revise it on your own branch.
+- Each branch gets its own worktree. Codex keeps them at `~/.codex/worktrees/<topic>/arche`. Claude Code keeps them under `.claude/worktrees/` in the checkout it was started in. Never edit files in another agent's worktree and never push to another agent's branch. The one exception is the verifier, which writes the evidence files its brief names into the caller's worktree and nothing else. To change someone else's work, review it or revise it on your own branch.
 - Claim the ticket before you write: comment on the issue with your model's name and version, branch and intended scope.
 - Commit before you stop, even if unfinished, and push if the work should survive the session. Uncommitted files in a worktree are invisible to every other agent and are lost when the worktree is removed.
 - Before asking for review, merge `origin/main` into your branch and rerun the checks. After the PR merges, remove the worktree and delete the branch.
@@ -91,7 +91,7 @@ Skills are plain Markdown under `.claude/skills/<name>/SKILL.md`. Claude Code lo
 
 - [write-group-atoms](.claude/skills/write-group-atoms/SKILL.md): author or reconcile a ticketed blueprint claim as draft atoms.
 - [write-technique-atoms](.claude/skills/write-technique-atoms/SKILL.md): write a reusable technique and its occurrences.
-- [delegate-verification](.claude/skills/delegate-verification/SKILL.md): from Claude Code, hand the first read, the Sage replay and the Lean certificate to the verifier (GPT-6.3 Astra) through the Codex plugin, then check and commit what comes back.
+- [delegate-verification](.claude/skills/delegate-verification/SKILL.md): from Claude Code, hand the first read, the Sage replay and the Lean certificate to the verifier (an Opus 5.6 subagent), then check and commit what comes back.
 - [review-group-atoms](.claude/skills/review-group-atoms/SKILL.md): review another agent's atoms, or curate inherited ones, independently.
 
 ## Research assignments

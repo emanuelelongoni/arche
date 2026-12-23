@@ -764,3 +764,14 @@ import Arche.Lessons.Series.Rearrangement
 import Arche.Lessons.Series.Slow
 import Arche.Lessons.Series.Stirling
 import Arche.Lessons.Series.Wallis
+import Arche.Lessons.Derivatives.Convex
+import Arche.Lessons.Derivatives.Darboux
+import Arche.Lessons.Derivatives.Exponential
+import Arche.Lessons.Derivatives.Flat
+import Arche.Lessons.Derivatives.LHopital
+import Arche.Lessons.Derivatives.Newton
+import Arche.Lessons.Derivatives.Nowhere
+import Arche.Lessons.Derivatives.Taylor
+import Arche.Lessons.RiemannIntegral.GaussianParameter
+import Arche.Lessons.RiemannIntegral.GaussianPolar
+import Arche.Lessons.RiemannIntegral.GaussianWallis

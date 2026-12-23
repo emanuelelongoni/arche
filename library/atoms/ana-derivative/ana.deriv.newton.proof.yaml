@@ -42,6 +42,8 @@ steps:
 - id: s2
   output: If $|x-z|\le\delta_0$ and $x'=x-\frac{f(x)}{f'(x)}$, then $|x'-z|\le K|x-z|^2$ with $K=\frac{M+1}{2m}$.
   title: One step
+  after:
+  - s1
 - id: s3
   output: With $\delta=\min\bigl(\delta_0,\frac1{2K}\bigr)$ all $x_k$ stay within $\delta$ of $z$ and converge to
     $z$.
@@ -49,9 +51,18 @@ steps:
   after:
   - s2
 hypotheses:
+- hypothesis: $f(z)=0$.
+  used_in:
+  - s2
 - hypothesis: $f'(z)\ne0$.
   used_in:
   - s1
 - hypothesis: $f''$ is continuous.
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Derivatives/Newton.lean
+  declaration: Arche.Lessons.Derivatives.Newton.newton
+  scope: For a simple zero of a C² function on an open set, compact local bounds and Taylor’s formula with Lagrange
+    remainder give the quadratic error estimate. The geometric bound keeps every iterate in the domain with nonzero
+    derivative and proves convergence, covering open intervals in particular.

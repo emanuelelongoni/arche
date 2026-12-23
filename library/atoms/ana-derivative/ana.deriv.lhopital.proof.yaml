@@ -41,6 +41,14 @@ hypotheses:
 - hypothesis: $f$ and $g$ tend to $0$ at $a$.
   used_in:
   - s1
-- hypothesis: $g'(x)\ne0$.
+- hypothesis: $f$ and $g$ are differentiable and $g'(x)\ne0$ for $a<x<b$.
   used_in:
   - s1
+- hypothesis: $\frac{f'(x)}{g'(x)}\to L$ as $x\to a$.
+  used_in:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Derivatives/LHopital.lean
+  declaration: Arche.Lessons.Derivatives.LHopital.quotient
+  scope: Interprets limits at a from within (a,b), extends both functions by zero, and applies both mean value theorems
+    to prove nonvanishing throughout and the right-hand quotient limit.

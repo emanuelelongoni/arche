@@ -1,0 +1,46 @@
+id: ana.tauberian.gaps.proof
+kind: proof
+cluster: ana-tauberian
+status: draft
+title: The partial sums stand still
+gist: Between two of the places the partial sum is constant, so it is the difference of two averages, divided by
+  a long length.
+body: |-
+  *The idea*
+
+  A partial sum that is repeated for a long time dominates the average.
+
+  *The argument*
+
+  Let $T(N)=\sum_{n<N}s_n$, so $T(N)=Ns+N\varepsilon_N$ with $\varepsilon_N\to0$.
+
+  *Step 1.* We have $(n_{j+1}-n_j)(s_{n_j}-s)=n_{j+1}\varepsilon_{n_{j+1}}-n_j\varepsilon_{n_j}$ for all $j$. For $n_j\le n<n_{j+1}$ the partial sum is $s_n=s_{n_j}$. So the left side is $T(n_{j+1})-T(n_j)-(n_{j+1}-n_j)s$.
+
+  *Step 2.* The series converges to $s$. As $n_j\le\frac1qn_{j+1}$, we have $n_{j+1}-n_j\ge\bigl(1-\frac1q\bigr)n_{j+1}$. So the first step gives
+  $$|s_{n_j}-s|\le\frac q{q-1}\bigl(|\varepsilon_{n_{j+1}}|+|\varepsilon_{n_j}|\bigr)\to0.$$
+  Every $s_n$ with $n\ge n_1$ is one of the $s_{n_j}$. $\blacksquare$
+
+  *Remarks*
+
+  By a much harder theorem of Hardy and Littlewood it is even enough that the series is Abel summable.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.tauberian.gaps
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $(n_{j+1}-n_j)(s_{n_j}-s)=n_{j+1}\varepsilon_{n_{j+1}}-n_j\varepsilon_{n_j}$ for all $j$.
+  title: The sum over one gap
+- id: s2
+  output: The series converges to $s$.
+  title: The limit
+  after:
+  - s1

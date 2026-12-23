@@ -1,0 +1,20 @@
+id: ana.asymptotics.large-powers
+kind: statement
+cluster: ana-asymptotics
+status: draft
+title: Coefficients of large powers
+gist: The n-th coefficient of the n-th power of a polynomial grows like a power of one number, divided by the root
+  of n.
+body: |-
+  Let $\varphi(z)=\sum_{k=0}^dc_kz^k$ be a polynomial with $c_k\ge0$, $c_0>0$, and $c_k>0$ for some $k\ge2$. Suppose that $1$ is the greatest common divisor of the $k$ with $c_k>0$. There is exactly one $r>0$ with $r\varphi'(r)=\varphi(r)$. Put $\sigma^2=\frac{r^2\varphi''(r)}{\varphi(r)}$. If $q_n$ is the coefficient of $z^n$ in $\varphi(z)^n$, then for $n\to\infty$
+  $$q_n\Big/\frac1{\sqrt{2\pi\sigma^2n}}\Bigl(\frac{\varphi(r)}r\Bigr)^n\to1.$$
+
+  For example, the coefficient of $z^n$ in $(1+z+z^2)^n$ is, up to a factor that tends to $1$, equal to $\frac{3^n\sqrt3}{2\sqrt{\pi n}}$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.asymptotics.laplace
+  capability: read
+  reason: Know how a highest point determines an integral.

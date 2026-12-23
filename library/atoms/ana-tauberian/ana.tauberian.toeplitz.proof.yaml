@@ -1,0 +1,43 @@
+id: ana.tauberian.toeplitz.proof
+kind: proof
+cluster: ana-tauberian
+status: draft
+title: Split the sum, and use uniform boundedness for the converse
+gist: The conditions give the limit by cutting each row, and the bound for the rows is forced because the rows are
+  bounded functionals.
+body: |-
+  *The idea*
+
+  Each row is a linear function on the space of sequences with the limit $0$, and its norm is the sum of the absolute values.
+
+  *The argument*
+
+  *Step 1.* (2) implies (1). A convergent sequence is bounded, so the series converge absolutely. Let $x_k\to x$. Then $y_n-x\sum_km_{nk}=\sum_km_{nk}(x_k-x)$. Let $\varepsilon>0$ and $|x_k-x|\le\varepsilon$ for $k\ge K$. The terms with $k\ge K$ contribute at most $M\varepsilon$, and the finitely many others tend to $0$ for $n\to\infty$. So $y_n-x\sum_km_{nk}\to0$, and $\sum_km_{nk}\to1$.
+
+  *Step 2.* (1) implies the second and third condition in (2). Use the sequence that is $1$ at the place $k$ and $0$ elsewhere, and the sequence $1,1,1,\ldots$.
+
+  *Step 3.* (1) implies the first condition in (2). Let $c_0$ be the space of the sequences with the limit $0$ and the norm $\sup|x_k|$. It is complete. For $n,K\ge0$ let $T_{n,K}(x)=\sum_{k\le K}m_{nk}x_k$. Then $\|T_{n,K}\|=\sum_{k\le K}|m_{nk}|$: choose $x_k$ with $|x_k|=1$ and $m_{nk}x_k=|m_{nk}|$ for $k\le K$, and $x_k=0$ for $k>K$. For fixed $n$ and $x\in c_0$ the numbers $T_{n,K}(x)$ converge for $K\to\infty$, so they are bounded. By [[ana.fourier.uniform-boundedness]] $\sum_k|m_{nk}|<\infty$. So $T_n(x)=\sum_km_{nk}x_k$ is a continuous linear map with $\|T_n\|=\sum_k|m_{nk}|$. For each $x\in c_0$ the sequence $T_n(x)$ converges, so it is bounded. By the same theorem the norms $\|T_n\|$ are bounded. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.tauberian.toeplitz
+requires:
+- atom: ana.fourier.uniform-boundedness
+  capability: apply
+  reason: Obtain one bound for all rows.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (2) implies (1).
+  title: The conditions are sufficient
+- id: s2
+  output: (1) implies the second and third condition in (2).
+  title: Two conditions are necessary
+- id: s3
+  output: (1) implies the first condition in (2).
+  title: The bound is necessary

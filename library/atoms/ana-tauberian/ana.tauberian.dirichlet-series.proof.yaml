@@ -1,0 +1,55 @@
+id: ana.tauberian.dirichlet-series.proof
+kind: proof
+cluster: ana-tauberian
+status: draft
+title: A convergent integral and a monotone function
+gist: Newman's theorem gives the convergence of one integral, and since the sums increase they cannot stay away
+  from the expected value for long.
+body: |-
+  *The idea*
+
+  Let $f(t)=S(e^t)e^{-t}-A$. This function is bounded, and its Laplace transform can be computed from $F$.
+
+  *The argument*
+
+  *Step 1.* For $\operatorname{Re}z>0$ we have $\int_0^\infty f(t)e^{-zt}\,dt=\frac1{z+1}\Bigl(F(z+1)-\frac Az-A\Bigr)$. As $n^{-w}=w\int_n^\infty x^{-w-1}\,dx$, we get $F(w)=w\int_1^\infty S(x)x^{-w-1}\,dx$ for $\operatorname{Re}w>1$. With $x=e^t$ and $w=z+1$ this is $\frac{F(z+1)}{z+1}=\int_0^\infty S(e^t)e^{-t}e^{-zt}\,dt$. Subtract $\frac Az$ and use $\frac Az=\frac1{z+1}\bigl(\frac Az+A\bigr)$.
+
+  *Step 2.* The integral $\int_1^\infty\frac{S(x)-Ax}{x^2}\,dx$ converges. By assumption the right side in the first step has a holomorphic continuation to an open set that contains all $z$ with $\operatorname{Re}z\ge0$. The function $f$ is bounded and has only jumps, finitely many on each bounded interval. So by [[nt.analytic.newman]] $\int_0^\infty f(t)\,dt$ converges. Put $x=e^t$.
+
+  *Step 3.* We have $\frac{S(x)}x\to A$. Let $\varepsilon>0$ and choose $\delta$ with $0<\delta<1$ and $A\delta\le\frac\varepsilon2$. Suppose that $S(x)\ge(A+\varepsilon)x$ for arbitrarily large $x$. For $x\le t\le(1+\delta)x$ then $S(t)-At\ge(A+\varepsilon)x-A(1+\delta)x\ge\frac\varepsilon2x$. So
+  $$\int_x^{(1+\delta)x}\frac{S(t)-At}{t^2}\,dt\ge\frac\varepsilon2\Bigl(1-\frac1{1+\delta}\Bigr),$$
+  a positive number that does not depend on $x$. This contradicts the second step. Suppose that $S(x)\le(A-\varepsilon)x$ for arbitrarily large $x$. For $(1-\delta)x\le t\le x$ then $S(t)-At\le(A-\varepsilon)x-A(1-\delta)x\le-\frac\varepsilon2x$, and the integral from $(1-\delta)x$ to $x$ is at most $-\frac\varepsilon2\bigl(\frac1{1-\delta}-1\bigr)$. This is again a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  Wiener and Ikehara proved this without the assumption $S(x)\le Kx$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.tauberian.dirichlet-series
+requires:
+- atom: nt.analytic.newman
+  capability: apply
+  reason: Obtain the convergence of an integral from the continuation.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $\operatorname{Re}z>0$ we have $\int_0^\infty f(t)e^{-zt}\,dt=\frac1{z+1}\Bigl(F(z+1)-\frac Az-A\Bigr)$.
+  title: The Laplace transform
+- id: s2
+  output: The integral $\int_1^\infty\frac{S(x)-Ax}{x^2}\,dx$ converges.
+  title: A convergent integral
+  after:
+  - s1
+- id: s3
+  output: We have $\frac{S(x)}x\to A$.
+  title: The limit
+  after:
+  - s2

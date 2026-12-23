@@ -1,0 +1,19 @@
+id: ana.asymptotics.involutions
+kind: statement
+cluster: ana-asymptotics
+status: draft
+title: How many permutations are their own inverse
+gist: An integral whose highest point moves with n gives the number of involutions for large n.
+body: |-
+  Let $I_n$ be the number of permutations $\pi$ of $\{1,\ldots,n\}$ with $\pi^2=1$. Then
+  $$I_n=\frac1{\sqrt{2\pi}}\int_{-\infty}^\infty(1+x)^ne^{-x^2/2}\,dx,$$
+  and for $n\to\infty$
+  $$\frac{I_n}{\frac1{\sqrt2}\bigl(\frac ne\bigr)^{n/2}e^{\sqrt n-\frac14}}\to1.$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.asymptotics.laplace
+  capability: read
+  reason: Know the method for a fixed highest point.

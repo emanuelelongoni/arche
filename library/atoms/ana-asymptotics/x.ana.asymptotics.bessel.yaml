@@ -1,0 +1,23 @@
+id: x.ana.asymptotics.bessel
+kind: problem
+cluster: ana-asymptotics
+status: draft
+title: The mean of a wave over a circle
+gist: Compute how the average of a plane wave over a circle behaves when the circle is large.
+body: |-
+  Let $J(r)=\frac1{2\pi}\int_0^{2\pi}e^{ir\cos\theta}\,d\theta$. Show that for $r\to\infty$
+  $$J(r)=\sqrt{\frac2{\pi r}}\cos\Bigl(r-\frac\pi4\Bigr)+O\Bigl(\frac1r\Bigr).$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.asymptotics.stationary-phase
+  capability: read
+  reason: Know the contribution of one stationary point.
+exercises:
+- atom: ana.asymptotics.stationary-phase
+  capability: apply
+cue: named
+difficulty:
+- coordination

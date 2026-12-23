@@ -1,0 +1,59 @@
+id: ana.tauberian.littlewood.proof
+kind: proof
+cluster: ana-tauberian
+status: draft
+title: A jump between two polynomials, with a weight
+gist: The partial sum is again a sum with a jump function of the powers, and the bound for the terms turns the error
+  into an integral.
+body: |-
+  *The idea*
+
+  (Karamata, Wielandt) For $x=2^{-1/N}$ the condition $n\le N$ means $x^n\ge\frac12$. So the partial sum is $\sum a_ng(x^n)$ with the function $g$ that is $1$ on $[\frac12,1]$ and $0$ on $[0,\frac12)$.
+
+  *The argument*
+
+  Taking real and imaginary parts we may assume that the $a_n$ are real. Changing $a_0$ we may assume $s=0$.
+
+  *Step 1.* If $P$ is a polynomial with $P(0)=0$, then $\sum a_nP(x^n)\to0$ for $x\to1$. For $P(t)=t^k$ with $k\ge1$ the sum is $f(x^k)$.
+
+  *Step 2.* For each $\varepsilon>0$ there are polynomials $P_1\le g\le P_2$ on $[0,1]$ with $P_i(0)=0$, $P_i(1)=1$ and $P_2(t)-P_1(t)=t(1-t)q(t)$, where $q$ is a polynomial with $q\ge0$ on $[0,1]$ and $\int_0^1q\le\varepsilon$. Let $h(t)=\frac{g(t)-t}{t(1-t)}$ for $0<t<1$. This is $-\frac1{1-t}$ for $t<\frac12$ and $\frac1t$ for $t\ge\frac12$. So with the values $h(0)=-1$ and $h(1)=1$ it is continuous on $[0,1]$ except for one jump. So there are continuous functions $h_1\le h\le h_2$ whose integrals differ by as little as we like, and by [[ana.integral.weierstrass]] there are polynomials $p_1\le h\le p_2$ with $\int(p_2-p_1)\le\varepsilon$. Put $P_i(t)=t+t(1-t)p_i(t)$ and $q=p_2-p_1$.
+
+  *Step 3.* We have $\limsup_{x\to1}\bigl|\sum a_ng(x^n)-\sum a_nP_1(x^n)\bigr|\le C\varepsilon$. The term with $n=0$ is $0$, as $g(1)=P_1(1)$. For $n\ge1$ we have $1-x^n\le n(1-x)$, so
+  $$|a_n|\,|g(x^n)-P_1(x^n)|\le\frac Cn\,x^n(1-x^n)q(x^n)\le C(1-x)x^nq(x^n).$$
+  For $q(t)=t^k$ the sum $(1-x)\sum_{n\ge1}x^nx^{kn}=\frac{(1-x)x^{k+1}}{1-x^{k+1}}$ tends to $\frac1{k+1}=\int_0^1t^k\,dt$. So $(1-x)\sum_{n\ge1}x^nq(x^n)\to\int_0^1q\le\varepsilon$.
+
+  *Step 4.* The series converges to $0$. By the first and the third step $\limsup|\sum a_ng(x^n)|\le C\varepsilon$ for every $\varepsilon>0$. So the sum tends to $0$ for $x\to1$. For $x=2^{-1/N}$ it is the partial sum up to $N$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.tauberian.littlewood
+requires:
+- atom: ana.integral.weierstrass
+  capability: apply
+  reason: Choose polynomials close to a function with a jump.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $P$ is a polynomial with $P(0)=0$, then $\sum a_nP(x^n)\to0$ for $x\to1$.
+  title: Polynomials without constant term
+- id: s2
+  output: For each $\varepsilon>0$ there are polynomials $P_1\le g\le P_2$ on $[0,1]$ with $P_i(0)=0$, $P_i(1)=1$
+    and $P_2(t)-P_1(t)=t(1-t)q(t)$, where $q$ is a polynomial with $q\ge0$ on $[0,1]$ and $\int_0^1q\le\varepsilon$.
+  title: Two polynomials around the jump
+- id: s3
+  output: We have $\limsup_{x\to1}\bigl|\sum a_ng(x^n)-\sum a_nP_1(x^n)\bigr|\le C\varepsilon$.
+  title: The error
+  after:
+  - s2
+- id: s4
+  output: The series converges to $0$.
+  title: The limit
+  after:
+  - s1
+  - s2
+  - s3

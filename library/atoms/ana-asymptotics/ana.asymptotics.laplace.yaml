@@ -1,0 +1,18 @@
+id: ana.asymptotics.laplace
+kind: statement
+cluster: ana-asymptotics
+status: draft
+title: Laplace's method
+gist: If the exponent has one highest point inside the interval, the integral depends in the limit only on its value
+  and curvature there.
+body: |-
+  Let $\varphi,g:[a,b]\to\mathbb R$ be continuous and $c\in(a,b)$ with $\varphi(t)<\varphi(c)$ for all $t\ne c$. Let $\varphi$ be twice continuously differentiable near $c$ with $\varphi''(c)<0$. Then
+  $$\sqrt\lambda\,e^{-\lambda\varphi(c)}\int_a^bg(t)e^{\lambda\varphi(t)}\,dt\to g(c)\sqrt{\frac{2\pi}{|\varphi''(c)|}}\qquad(\lambda\to\infty).$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.gaussian
+  capability: read
+  reason: Know the area under the bell curve.

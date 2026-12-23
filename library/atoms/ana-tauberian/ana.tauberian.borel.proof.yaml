@@ -1,0 +1,48 @@
+id: ana.tauberian.borel.proof
+kind: proof
+cluster: ana-tauberian
+status: draft
+title: An average of the partial sums with Poisson weights
+gist: The derivative of the Poisson average of the partial sums is the integrand, up to one integration by parts.
+body: |-
+  *The idea*
+
+  The numbers $e^{-t}\frac{t^n}{n!}$ are positive with the sum $1$. For large $t$ their weight lies at large $n$.
+
+  *The argument*
+
+  *Step 1.* If $x_n\to x$, then $e^{-t}\sum_nx_n\frac{t^n}{n!}\to x$ for $t\to\infty$. The difference to $x$ is at most $e^{-t}\sum|x_n-x|\frac{t^n}{n!}$. If $|x_n-x|\le\varepsilon$ for $n\ge m$, these terms contribute at most $\varepsilon$, and the finitely many others tend to $0$.
+
+  *Step 2.* Let $\sum a_n$ converge, let $s_n$ be the partial sums and $H(t)=e^{-t}\sum_ns_n\frac{t^n}{n!}$. Then $H'(t)=e^{-t}B'(t)$. Differentiating term by term gives $H'(t)=e^{-t}\sum_n(s_{n+1}-s_n)\frac{t^n}{n!}=e^{-t}\sum_na_{n+1}\frac{t^n}{n!}$, and this is $e^{-t}B'(t)$.
+
+  *Step 3.* Part (a) holds. Integrate by parts and use the second step with $B(0)=H(0)=a_0$:
+  $$\int_0^Te^{-t}B(t)\,dt=a_0-e^{-T}B(T)+\int_0^Te^{-t}B'(t)\,dt=H(T)-e^{-T}B(T).$$
+  By the first step $H(T)\to s$, and $e^{-T}B(T)\to0$, as $a_n\to0$.
+
+  *Step 4.* Part (b) holds. Here $B(t)=e^{zt}$. For $z=1$ the integral is $T$. For $z\ne1$ it is $\frac{e^{(z-1)T}-1}{z-1}$. For $\operatorname{Re}z<1$ this tends to $\frac1{1-z}$. For $\operatorname{Re}z>1$ it is unbounded, and for $\operatorname{Re}z=1$, $z\ne1$, the number $e^{(z-1)T}$ runs around the unit circle for ever. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.tauberian.borel
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $x_n\to x$, then $e^{-t}\sum_nx_n\frac{t^n}{n!}\to x$ for $t\to\infty$.
+  title: Poisson averages
+- id: s2
+  output: Let $\sum a_n$ converge, let $s_n$ be the partial sums and $H(t)=e^{-t}\sum_ns_n\frac{t^n}{n!}$.
+  title: The derivative
+- id: s3
+  output: Part (a) holds.
+  title: Convergent series
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: The geometric series

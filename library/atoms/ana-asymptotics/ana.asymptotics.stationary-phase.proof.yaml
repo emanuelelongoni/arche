@@ -1,0 +1,59 @@
+id: ana.asymptotics.stationary-phase.proof
+kind: proof
+cluster: ana-asymptotics
+status: draft
+title: Straighten the phase to a square
+gist: In a suitable coordinate the phase is a square, and the integral is compared with a bell curve with a complex
+  exponent.
+body: |-
+  *The idea*
+
+  Away from $c$ integration by parts gains a factor $\frac1\lambda$. Near $c$ the phase looks like $\pm u^2$.
+
+  *The argument*
+
+  *Step 1.* If $\varphi'$ has no zero on the interval outside which $g$ vanishes, the integral is $O(\lambda^{-1})$. It is $-\frac1{i\lambda}\int\bigl(\frac g{\varphi'}\bigr)'e^{i\lambda\varphi}\,dt$.
+
+  *Step 2.* Near $c$ there is an infinitely often differentiable coordinate $u$ with $u(c)=0$, $u'(c)=\sqrt{\frac{|\varphi''(c)|}2}$ and $\varphi=\varphi(c)+\epsilon u^2$. By Taylor's formula with an integral as remainder $\varphi(t)-\varphi(c)=(t-c)^2\psi(t)$ with an infinitely often differentiable $\psi$ and $\psi(c)=\frac{\varphi''(c)}2$. Put $u=(t-c)\sqrt{|\psi(t)|}$. Its derivative at $c$ is not $0$, so it is a coordinate near $c$.
+
+  *Step 3.* If $G$ is infinitely often differentiable and $0$ outside a bounded interval, then $\int G(u)e^{\epsilon i\lambda u^2}\,du=G(0)\sqrt{\frac\pi\lambda}\,e^{\epsilon i\pi/4}+O(\lambda^{-1})$. Write $G(u)=G(0)e^{-u^2}+uH(u)$. Then $H$ is infinitely often differentiable, and $H$ and $H'$ are integrable, because for large $|u|$ we have $H(u)=-\frac{G(0)}ue^{-u^2}$. So
+  $$\int uH(u)e^{\epsilon i\lambda u^2}\,du=-\frac1{2\epsilon i\lambda}\int H'(u)e^{\epsilon i\lambda u^2}\,du=O(\lambda^{-1}).$$
+  For $a>0$ we have $\int e^{-au^2}\,du=\sqrt{\frac\pi a}$. Both sides are holomorphic for $\operatorname{Re}a>0$, with the root that has a positive real part. So by [[ana.complex.identity]] the formula holds for $a=1-\epsilon i\lambda$. There $\sqrt{\frac\pi{1-\epsilon i\lambda}}=\sqrt{\frac\pi\lambda}\bigl(\frac1\lambda-\epsilon i\bigr)^{-1/2}=\sqrt{\frac\pi\lambda}\bigl(e^{\epsilon i\pi/4}+O(\lambda^{-1})\bigr)$.
+
+  *Step 4.* The theorem holds. Write $g=g_1+g_2$ with infinitely often differentiable functions, where $g_1$ is $0$ outside the domain of the coordinate $u$ and $g_2$ is $0$ near $c$. For $g_2$ use the first step. For $g_1$ change to the coordinate $u$. Then $G(u)=g_1\frac{dt}{du}$ and $G(0)=g(c)\sqrt{\frac2{|\varphi''(c)|}}$. Use the third step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.asymptotics.stationary-phase
+requires:
+- atom: ana.complex.identity
+  capability: apply
+  reason: Extend a formula from real to complex exponents.
+- atom: ana.integral.gaussian
+  capability: apply
+  reason: Know the formula for real exponents.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\varphi'$ has no zero on the interval outside which $g$ vanishes, the integral is $O(\lambda^{-1})$.
+  title: Without a stationary point
+- id: s2
+  output: Near $c$ there is an infinitely often differentiable coordinate $u$ with $u(c)=0$, $u'(c)=\sqrt{\frac{|\varphi''(c)|}2}$
+    and $\varphi=\varphi(c)+\epsilon u^2$.
+  title: A new coordinate
+- id: s3
+  output: If $G$ is infinitely often differentiable and $0$ outside a bounded interval, then $\int G(u)e^{\epsilon
+    i\lambda u^2}\,du=G(0)\sqrt{\frac\pi\lambda}\,e^{\epsilon i\pi/4}+O(\lambda^{-1})$.
+  title: The square
+- id: s4
+  output: The theorem holds.
+  title: The conclusion
+  after:
+  - s1
+  - s2
+  - s3

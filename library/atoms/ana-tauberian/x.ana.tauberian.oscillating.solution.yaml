@@ -1,0 +1,43 @@
+id: x.ana.tauberian.oscillating.solution
+kind: solution
+cluster: ana-tauberian
+status: draft
+title: The converse theorem excludes a sum
+gist: The terms have the size 1/n, so if the series had a sum in Abel's sense, it would converge.
+body: |-
+  *The answer*
+
+  The series is neither Abel summable nor $(C,1)$ summable.
+
+  *The argument*
+
+  *Step 1.* There is a constant $c$ with $\sum_{n\le N}a_n=c+iN^{-i}+\varepsilon_N$ and $\varepsilon_N\to0$, and this sequence is bounded and does not converge. The derivative of $t^{-1-i}$ has the absolute value $\sqrt2\,t^{-2}$. So $\bigl|a_n-\int_n^{n+1}t^{-1-i}\,dt\bigr|\le\sqrt2\,n^{-2}$. So the difference between $\sum_{n<N}a_n$ and $\int_1^Nt^{-1-i}\,dt=\frac{1-N^{-i}}i=iN^{-i}-i$ converges, and $a_N\to0$. The numbers $N^{-i}=e^{-i\ln N}$ do not converge: for the integer $N$ next to $e^{\pi k}$ the number $\ln N-\pi k$ tends to $0$ for $k\to\infty$, so $N^{-i}$ is close to $(-1)^k$.
+
+  *Step 2.* The series is not Abel summable and not $(C,1)$ summable. We have $n|a_n|=1$. If the series were Abel summable, it would converge by [[ana.tauberian.littlewood]], against the first step. If it were $(C,1)$ summable, it would be Abel summable by [[ana.tauberian.cesaro]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.ana.tauberian.oscillating
+requires:
+- atom: ana.tauberian.littlewood
+  capability: apply
+  reason: Conclude convergence from Abel summability.
+- atom: ana.tauberian.cesaro
+  capability: apply
+  reason: Reduce averages to power series.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a constant $c$ with $\sum_{n\le N}a_n=c+iN^{-i}+\varepsilon_N$ and $\varepsilon_N\to0$, and this
+    sequence is bounded and does not converge.
+  title: Partial sums
+- id: s2
+  output: The series is not Abel summable and not $(C,1)$ summable.
+  title: No sum
+  after:
+  - s1

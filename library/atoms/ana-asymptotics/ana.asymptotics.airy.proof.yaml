@@ -1,0 +1,60 @@
+id: ana.asymptotics.airy.proof
+kind: proof
+cluster: ana-asymptotics
+status: draft
+title: Lead the path over the passes
+gist: For positive numbers there is one pass on the real axis, for negative ones there are two, and their contributions
+  are complex conjugates.
+body: |-
+  *The idea*
+
+  The derivative of $\frac{z^3}3-xz$ is zero for $z^2=x$. On a path through such a point in the right direction the integrand has its largest absolute value there and does not oscillate near it.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. For $z=c+iy$ we have $\operatorname{Re}\frac{z^3}3=\frac{c^3}3-cy^2$, so the integral converges absolutely, uniformly for $c$ in a compact subset of $(0,\infty)$ and bounded $x$. The integrals over the horizontal segments between two such lines tend to $0$ with the height. So [[ana.complex.goursat]], used for the rectangle, shows that the value does not depend on $c$. Differentiate under the integral:
+  $$\operatorname{Ai}''(x)-x\operatorname{Ai}(x)=\frac1{2\pi i}\int(z^2-x)e^{z^3/3-xz}\,dz=\frac1{2\pi i}\int\frac d{dz}\bigl(e^{z^3/3-xz}\bigr)\,dz=0.$$
+
+  *Step 2.* Part (b) holds. Take $c=\sqrt x$ and $z=\sqrt x+iy$. The exponent is $-\frac23x^{3/2}-\sqrt x\,y^2-\frac{iy^3}3$. With $y=x^{-1/4}u$
+  $$\operatorname{Ai}(x)=\frac{e^{-\frac23x^{3/2}}}{2\pi x^{1/4}}\int_{-\infty}^\infty e^{-u^2-\frac i3x^{-3/4}u^3}\,du.$$
+  By [[ana.measure.dominated]] the integral tends to $\sqrt\pi$.
+
+  *Step 3.* Let $x>0$ and $\lambda=x^{3/2}$. Then $\operatorname{Ai}(-x)=\frac{\sqrt x}{2\pi i}\int_\gamma e^{\lambda(w^3/3+w)}\,dw$, where $\gamma$ consists of straight lines: from infinity to $-i$ and on to $-1$ along $\{-i+\rho e^{-i\pi/4}\}$, and from $-1$ to $i$ and on to infinity along $\{i+\rho e^{i\pi/4}\}$, with $\rho\ge-\sqrt2$. Put $z=\sqrt x\,w$. This gives the formula for a vertical line with real part $c>0$. The two half lines meet at $\pm i-\sqrt2e^{\pm i\pi/4}=-1$. At the height $\pm R$ the segment between the vertical line and $\gamma$ consists of points $w=u\pm iR$ with $c\le u\le R$ for large $R$. There $\operatorname{Re}\bigl(\frac{w^3}3+w\bigr)=\frac{u^3}3-uR^2+u\le u-\frac23uR^2$. So the integral over it tends to $0$ for $R\to\infty$.
+
+  *Step 4.* Part (c) holds. On the upper half line $w=i+\rho e^{i\pi/4}$, and $\frac{w^3}3+w=\frac{2i}3-\rho^2+\frac{\rho^3}3e^{3\pi i/4}$. The real part of the last two terms is $-\rho^2-\frac{\rho^3}{3\sqrt2}\le-\frac23\rho^2$ for $\rho\ge-\sqrt2$. By $|e^s-1|\le|s|\max(1,e^{\operatorname{Re}s})$ the integral of $e^{\lambda(\ldots)}$ differs from $e^{2i\lambda/3}e^{i\pi/4}\int_{-\sqrt2}^\infty e^{-\lambda\rho^2}\,d\rho$ by at most $\int\frac{\lambda|\rho|^3}3e^{-\frac23\lambda\rho^2}\,d\rho=O(\lambda^{-1})$. And $\int_{-\sqrt2}^\infty e^{-\lambda\rho^2}\,d\rho=\sqrt{\frac\pi\lambda}+O(\lambda^{-1})$. So the upper half line contributes
+  $$\frac{\sqrt x}{2\pi i}\sqrt{\frac\pi\lambda}\,\Bigl(e^{i(\frac23\lambda+\frac\pi4)}+O(\lambda^{-1/2})\Bigr)=\frac1{2\sqrt\pi\,x^{1/4}}\Bigl(e^{i(\frac23\lambda-\frac\pi4)}+O(x^{-3/4})\Bigr).$$
+  The lower half line gives the complex conjugate. The sum is the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.asymptotics.airy
+requires:
+- atom: ana.complex.goursat
+  capability: apply
+  reason: Change the path of integration.
+- atom: ana.measure.dominated
+  capability: apply
+  reason: Take the limit on the line through the pass.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The equation
+- id: s2
+  output: Part (b) holds.
+  title: Decay
+  after:
+  - s1
+- id: s3
+  output: Let $x>0$ and $\lambda=x^{3/2}$.
+  title: A path over two passes
+- id: s4
+  output: Part (c) holds.
+  title: Oscillation
+  after:
+  - s3

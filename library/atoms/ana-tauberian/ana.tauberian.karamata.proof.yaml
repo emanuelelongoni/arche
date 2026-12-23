@@ -1,0 +1,55 @@
+id: ana.tauberian.karamata.proof
+kind: proof
+cluster: ana-tauberian
+status: draft
+title: Replace a jump by polynomials
+gist: The assumption gives the limit for all polynomial weights, and a step function lies between two polynomials
+  whose integrals are close.
+body: |-
+  *The idea*
+
+  (Karamata) The partial sum up to $N$ is a sum over all $n$ in which the weight is a function of $x^n$ with a jump, for $x=e^{-1/N}$.
+
+  *The argument*
+
+  *Step 1.* For every polynomial $p$ we have $(1-x)\sum b_nx^np(x^n)\to A\int_0^1p(t)\,dt$. It is enough to take $p(t)=t^k$. Then the left side is $\frac{1-x}{1-x^{k+1}}\cdot(1-x^{k+1})\sum b_n(x^{k+1})^n$. The first factor tends to $\frac1{k+1}$ and the second to $A$.
+
+  *Step 2.* The same limit holds for the function $g$ with $g(t)=\frac1t$ for $\frac1e\le t\le1$ and $g(t)=0$ for $0\le t<\frac1e$. Let $\varepsilon>0$. There are continuous functions $g_1\le g\le g_2$ on $[0,1]$ with $\int(g_2-g_1)\le\varepsilon$: replace the jump by a steep line, once on its left and once on its right side. By [[ana.integral.weierstrass]] there are polynomials $p_1,p_2$ with $|p_1-(g_1-\varepsilon)|\le\varepsilon$ and $|p_2-(g_2+\varepsilon)|\le\varepsilon$. So $p_1\le g\le p_2$ and $\int(p_2-p_1)\le5\varepsilon$. As $b_n\ge0$, the sum for $g$ lies between those for $p_1$ and $p_2$. So by the first step all its limit points for $x\to1$ lie between $A\int p_1$ and $A\int p_2$, two numbers at a distance of at most $5A\varepsilon$ with $A\int g$ between them.
+
+  *Step 3.* The averages tend to $A$. We have $\int_0^1g=\int_{1/e}^1\frac{dt}t=1$. For $x=e^{-1/N}$ the condition $x^n\ge\frac1e$ means $n\le N$, and then $x^ng(x^n)=1$. So the second step gives $(1-e^{-1/N})\sum_{n\le N}b_n\to A$. And $N(1-e^{-1/N})\to1$.
+
+  *Step 4.* The statement on series holds. Let $b_n=s_n+K\ge0$. Then $(1-x)\sum b_nx^n=f(x)+K\to s+K$. So the averages of the $s_n$ tend to $s$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: ana.tauberian.karamata
+requires:
+- atom: ana.integral.weierstrass
+  capability: apply
+  reason: Approximate continuous functions by polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every polynomial $p$ we have $(1-x)\sum b_nx^np(x^n)\to A\int_0^1p(t)\,dt$.
+  title: Polynomial weights
+- id: s2
+  output: The same limit holds for the function $g$ with $g(t)=\frac1t$ for $\frac1e\le t\le1$ and $g(t)=0$ for
+    $0\le t<\frac1e$.
+  title: Functions with a jump
+  after:
+  - s1
+- id: s3
+  output: The averages tend to $A$.
+  title: The partial sums
+  after:
+  - s2
+- id: s4
+  output: The statement on series holds.
+  title: Partial sums that are bounded below
+  after:
+  - s3

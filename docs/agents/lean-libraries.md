@@ -1,9 +1,26 @@
-# TauCeti and Hex in certificates
+# Libraries for certificates: Archē, TauCeti, Hex and Foundation
 
-The owner ruled on 23 December 2026 that verification may use TauCeti and Hex beside Mathlib, on this machine and in the cloud. Both are pinned in `lean/lakefile.toml`. Bump them only together with Mathlib and the toolchain.
+The owner ruled on 23 December 2026 that verification may use TauCeti and Hex beside Mathlib, on this machine and in the cloud. Foundation was added on the same day. All are pinned in `lean/lakefile.toml`. Bump them only together with Mathlib and the toolchain.
 
 - **[TauCeti](https://github.com/TauCetiProject/TauCeti)** is a very large library on top of Mathlib, written by AI and checked by Lean. It has definitions and lemmas that Mathlib lacks, for example knot diagrams, the representations of $\mathrm{SU}(2)$, and Specht modules.
 - **[Hex](https://github.com/leanprover/hex)** is verified computer algebra. It turns a finite computation into a proof.
+- **[Foundation](https://github.com/FormalizedFormalLogic/Foundation)** is a library of mathematical logic: completeness, Gödel's theorems, arithmetic, modal and provability logic, models of set theory. Use it for families on logic and foundations.
+
+## Search before you prove
+
+```sh
+python3 tools/lean_search.py doubly stochastic permutation          # best matches in each library
+python3 tools/lean_search.py --scout lin.inequalities.trace.proof   # certificates of the atoms it uses, and hits for each step
+```
+
+The search works without the network and covers Archē's own files too. The first call builds an index, which takes less than a minute on a laptop. It compares words, so try several wordings and the way Mathlib would name the lemma. In a file, `exact?` searches by the type of the goal. Read what you find: a hit may be the very theorem that you have to prove, and then it may not close the goal.
+
+## Share lemmas, do not copy them
+
+- A lemma that Archē has already proved is imported from its file. The scout lists the certificates of the atoms that a proof uses.
+- An auxiliary lemma that two files of a folder need goes into `Shared.lean` of that folder, and both import it.
+- What is shared are definitions and auxiliary steps. Two proofs of one statement keep two different Lean proofs.
+- `python3 tools/lean_repeats.py <file>` lists proofs that stand elsewhere word for word. `tools/lean_accept.py` points them out too.
 
 ## What they may be used for
 
@@ -20,8 +37,8 @@ The rule is the one for Mathlib. A certificate follows the route of the atom. A 
 
 ## How to import a module
 
-1. Search the sources: `grep -rnE "theorem .*trefoil" lean/.lake/packages/TauCeti/TauCeti`. For Hex read `lean/.lake/packages/Hex…/README.md`.
-2. Mathlib comes compiled, these two do not. Compile the one module you need, from the root of the repository:
+1. Search the sources: `grep -rnE "theorem .*trefoil" lean/.lake/packages/TauCeti/TauCeti`. `tools/lean_search.py` does this better. For Hex read `lean/.lake/packages/Hex…/README.md`.
+2. Mathlib comes compiled, the others do not. Compile the one module you need, from the root of the repository:
    ```sh
    python3 tools/lean_library.py --count TauCeti.KnotTheory.PDCode.Trefoil    # how many files that means
    python3 tools/lean_library.py TauCeti.KnotTheory.PDCode.Trefoil
@@ -29,7 +46,7 @@ The rule is the one for Mathlib. A certificate follows the route of the atom. A 
    The tool lets one build run at a time and refuses very large ones. A module that does not compile against our Mathlib is left alone.
 3. Import that module by its name. Never import `TauCeti`, which is empty, and avoid `Hex`, which pulls in everything.
 
-Look in Mathlib first: every import from these two costs CI and each fresh cloud machine a compilation.
+Look in Mathlib first: every import from the others costs CI and each fresh cloud machine a compilation.
 
 ## Tactics and theorems of Hex worth knowing
 

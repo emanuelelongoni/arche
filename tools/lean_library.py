@@ -1,9 +1,9 @@
-"""Build single modules of TauCeti or Hex, so that a certificate can import them.
+"""Build single modules of TauCeti, Hex or Foundation, so that a certificate can import them.
 
     python3 tools/lean_library.py TauCeti.KnotTheory.PDCode.Trefoil HexRCF
     python3 tools/lean_library.py --count TauCeti.KnotTheory.PDCode.Trefoil     only say what it would build
 
-Mathlib comes compiled. TauCeti and Hex are pinned in lean/lakefile.toml, but they are compiled here,
+Mathlib comes compiled. The others are pinned in lean/lakefile.toml, but they are compiled here,
 module by module, when a certificate needs them. TauCeti is far too large to build whole, so the tool
 first counts the files that are missing and refuses more than --limit of them. One build runs at a time:
 several agents may share the packages. Lake decides what is really out of date; the count is an estimate.
@@ -18,7 +18,7 @@ from pathlib import Path
 
 LEAN = Path(__file__).resolve().parent.parent / "lean"
 PACKAGES = LEAN / ".lake/packages"
-IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?((?:TauCeti|Hex)\S*)", re.M)
+IMPORT = re.compile(r"^(?:public )?(?:meta )?import (?:all )?((?:TauCeti|Hex|Foundation)\S*)", re.M)
 
 
 def package(module: str) -> str:
@@ -34,7 +34,7 @@ def built(module: str) -> bool:
 
 
 def closure(modules: list[str]) -> set[str]:
-    """The TauCeti and Hex modules that these modules import, directly or not, with themselves."""
+    """The modules of these libraries that these modules import, directly or not, with themselves."""
     seen, stack = set(), list(modules)
     while stack:
         m = stack.pop()
@@ -50,9 +50,9 @@ def main() -> int:
     ap.add_argument("--count", action="store_true", help="only count what is missing")
     ap.add_argument("--limit", type=int, default=400, help="refuse to compile more files than this (default 400)")
     args = ap.parse_args()
-    unknown = [m for m in args.modules if not re.match(r"(TauCeti|Hex)", m) or not source(m).exists()]
+    unknown = [m for m in args.modules if not re.match(r"(TauCeti|Hex|Foundation)", m) or not source(m).exists()]
     if unknown:
-        print("no such module of TauCeti or Hex:", *unknown)
+        print("no such module of TauCeti, Hex or Foundation:", *unknown)
         return 2
     need = closure(args.modules)
     missing = [m for m in need if not built(m)]

@@ -47,7 +47,7 @@ work = Path(sys.argv[1])
 def get(p):
     if p.get("type") != "git":
         return
-    d = work / ".lake/packages" / p["name"]
+    d = work / ".lake/packages" / p["name"].strip("«»")
     run = lambda *a: subprocess.run(["git", "-C", str(d), *a], capture_output=True, text=True)
     if d.exists() and run("rev-parse", "HEAD").stdout.strip() == p["rev"]:
         return

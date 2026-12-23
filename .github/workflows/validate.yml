@@ -77,12 +77,13 @@ jobs:
           path: lean/.lake
           key: lake-${{ hashFiles('lean/lakefile.toml', 'lean/lean-toolchain') }}
       - name: List the TauCeti and Hex modules that the certificates import
-        run: grep -rhoE '^(public )?import (TauCeti|Hex)[^ ]*' Arche | sort -u > library-imports.txt || true
+        run: grep -rhoE '^(public )?import (TauCeti|Hex|Foundation)[^ ]*' Arche | sort -u > library-imports.txt || true
       - uses: actions/cache@v4
         with:
           path: |
             lean/.lake/packages/TauCeti/.lake/build
             lean/.lake/packages/Hex*/.lake/build
+            lean/.lake/packages/Foundation/.lake/build
           key: libraries-${{ hashFiles('lean/lakefile.toml', 'lean/lean-toolchain') }}-${{ hashFiles('lean/library-imports.txt') }}
           restore-keys: libraries-${{ hashFiles('lean/lakefile.toml', 'lean/lean-toolchain') }}-
       - name: Resolve dependencies (writes lake-manifest.json if missing; commit it after the first run)

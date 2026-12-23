@@ -10,7 +10,8 @@ Until 23 December 2026 GPT-6.3 Astra held this role through the Codex plugin. It
 ## Prepare the worktree
 
 - Lean must compile without the network. A fresh worktree has no `lean/.lake/`. Give it its own copy of the packages of a checkout that has built the pinned Mathlib: `mkdir -p lean/.lake && cp -cR <that checkout>/lean/.lake/packages lean/.lake/packages`. On macOS such a copy takes a minute and almost no space. First check that both `lean/lake-manifest.json` files are the same. Do not link to the other checkout: compiling a module of TauCeti or Hex would then write into it. `lean/.lake/` is git-ignored.
-- The verifier may use TauCeti and Hex beside Mathlib: [docs/agents/lean-libraries.md](../../../docs/agents/lean-libraries.md) has the rules. If you know a module that helps, compile it before the run with `python3 tools/lean_library.py <module>` and name it in the brief.
+- Scout first: `python3 tools/lean_search.py --scout <proof atoms> > build/scout.txt`, and name that file in the brief. It lists what Archē has already certified and what the libraries hold.
+- The verifier may use TauCeti, Hex and Foundation beside Mathlib: [docs/agents/lean-libraries.md](../../../docs/agents/lean-libraries.md) has the rules. If you know a module that helps, compile it before the run with `python3 tools/lean_library.py <module>` and name it in the brief.
 - The shell is zsh on macOS. Quote a `rev:path` argument (`git show "$B:library/x"`): unquoted, `$B:l` is a history modifier and the path loses its first letter. `sed -i` needs an empty suffix (`sed -i '' …`), and fails silently into building the unedited file if a subagent forgets. Say both in any brief to a subagent that edits or builds.
 - Sage must not write to the home directory. The brief tells the verifier to set `DOT_SAGE` to `build/dot_sage` inside the worktree. `build/` is git-ignored.
 

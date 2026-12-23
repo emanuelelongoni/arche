@@ -19,6 +19,9 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from lean_repeats import repeats  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 LEAN = ROOT / "lean"
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
@@ -106,6 +109,10 @@ def main() -> int:
     if not certificates:
         raise SystemExit("the lists are empty")
     bad = problems(certificates, frozenset(args.axiom))
+    files = {str(ROOT / r[1]) for r in certificates}
+    copies = [g for g in repeats(sorted((LEAN / "Arche").rglob("*.lean"))) if files & {p for p, _ in g[1]}]
+    if copies:
+        print(f"NOTE: {len(copies)} proofs in these files stand elsewhere word for word. Share them: tools/lean_repeats.py <file>")
     if bad:
         print("REJECTED", *bad, sep="\n")
         return 1

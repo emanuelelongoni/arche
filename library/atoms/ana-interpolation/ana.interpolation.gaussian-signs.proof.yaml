@@ -17,7 +17,8 @@ body: |-
   *Step 1.* The integral is equal to the integral of $\operatorname{sgn}(a)\operatorname{sgn}(a\cos\varphi+b\sin\varphi)$ over $(a,b)\in\mathbb R^2$ with the density $\frac1{2\pi}e^{-(a^2+b^2)/2}$. There is an orthonormal basis of $\mathbb R^N$ that begins with $e_1=u$ and $e_2$, where $v=\cos\varphi\,e_1+\sin\varphi\,e_2$. The orthogonal map that carries the standard basis to this basis has a determinant of absolute value $1$ and preserves $|g|$. By [[ana.lebesgue.linear]] it preserves $\gamma$. So we may compute with the coordinates of $g$ in the new basis. The integrand depends only on the first two, $a$ and $b$. By [[ana.measure.fubini]] and since the one-dimensional normal density has the integral $1$, the other coordinates can be integrated out.
 
   *Step 2.* The integral is $\frac2\pi\arcsin\langle u,v\rangle$. Use polar coordinates $a=\rho\cos\tau$, $b=\rho\sin\tau$. The integrand is $\operatorname{sgn}(\cos\tau)\operatorname{sgn}(\cos(\tau-\varphi))$, which does not depend on $\rho$. So the integral is $\frac1{2\pi}$ times the integral over $\tau$ in an interval of length $2\pi$. Up to finitely many points, $\cos\tau>0$ on an interval of length $\pi$ modulo $2\pi$, and $\cos(\tau-\varphi)>0$ on the same interval moved by $\varphi$. So the signs differ on two intervals of length $\varphi$. The integral is
-  $$\frac{(2\pi-2\varphi)-2\varphi}{2\pi}=1-\frac{2\varphi}\pi=\frac2\pi\Bigl(\frac\pi2-\varphi\Bigr)=\frac2\pi\arcsin(\cos\varphi).\qquad\blacksquare$$
+  $$\frac{(2\pi-2\varphi)-2\varphi}{2\pi}=1-\frac{2\varphi}\pi=\frac2\pi\Bigl(\frac\pi2-\varphi\Bigr)=\frac2\pi\arcsin(\cos\varphi).$$
+  $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true

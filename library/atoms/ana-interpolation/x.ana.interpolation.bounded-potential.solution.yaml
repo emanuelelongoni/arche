@@ -24,6 +24,9 @@ source:
 references: []
 solves: x.ana.interpolation.bounded-potential
 requires:
+- atom: ana.interpolation.weak-spaces
+  capability: apply
+  reason: Use the size of the kernel.
 - atom: ana.interpolation.lorentz
   capability: apply
   reason: Bound the integral of a product.

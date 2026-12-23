@@ -67,3 +67,13 @@ hypotheses:
 - hypothesis: The largest possible amount is sent
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/NetworkFlows/EdmondsKarp.lean
+  declaration: Arche.Lessons.NetworkFlows.EdmondsKarp.certificate
+  scope: 'A run is a sequence of functions that begins with any given flow, each obtained from the one before by
+    sending the largest possible amount along an augmenting path with the smallest number of steps. Every run has
+    at most nm rounds, a run can be continued as long as there is an augmenting path, and when there is none the
+    flow is a largest one; so a run with at most nm rounds that ends with a largest flow exists. The proof is that
+    of the prose: distances (with infinity) do not fall, the distance of x grows by at least 2 between two rounds
+    that use up the step from x to y, so there are at most n/2 of these for each of at most 2m pairs. The existence
+    of a largest flow is not used. The breadth-first search in the remarks is not formalised.'

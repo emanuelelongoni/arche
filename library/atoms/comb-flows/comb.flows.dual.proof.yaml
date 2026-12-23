@@ -85,4 +85,19 @@ hypotheses:
   note: On other surfaces there are circulations that do not come from heights.
 - hypothesis: The vertices $s$ and $t$ are different
   used_in:
+  - s2
   - s3
+  - s4
+- hypothesis: $c(d)\ge0$ for all $d\ne\varepsilon,\alpha\varepsilon$
+  used_in:
+  - s4
+  note: Then leaving out a detour does not make a way longer.
+lean:
+  path: lean/Arche/Lessons/NetworkFlows/PlanarDual.lean
+  declaration: Arche.Lessons.NetworkFlows.PlanarDual.planarDual
+  scope: 'The whole statement: a largest flow and a shortest way exist and have the same number. A map is a pair
+    of permutations of a finite set of darts as in Graphs/Genus.lean, with genus zero as V - E + F = 2; c is assumed
+    nonnegative only away from the two auxiliary darts, and a bridge as auxiliary edge is allowed. Step 1 (Heights.lean)
+    shows that circulations are the differences of heights by the dimension count of the prose, with the inequalities
+    between dimensions that are needed; steps 2 to 5 follow the prose, including the way that reaches every face
+    and the shortening of ways that visit a face twice. Max-flow min-cut is not used.'

@@ -51,8 +51,6 @@ steps:
 - id: s2
   output: If no free cycle has a negative cost, there are numbers $p(x)$ as in (c).
   title: Prices
-  after:
-  - s1
 - id: s3
   output: If there are numbers $p(x)$ as in (c), then every admissible $g$ with $\partial g=b$ costs at least as
     much as $f$.
@@ -66,7 +64,21 @@ steps:
   - s2
   - s3
 hypotheses:
+- hypothesis: $c(x,x)=0$ for all $x$
+  used_in:
+  - s2
+  note: So a free step leads to a different point.
 - hypothesis: $V$ is finite
   used_in:
   - s2
+  - s3
   note: There are only finitely many ways without repeated points.
+lean:
+  path: lean/Arche/Lessons/NetworkFlows/MinCost.lean
+  declaration: Arche.Lessons.NetworkFlows.MinCost.certificate
+  scope: The equivalence of (a), (b) and (c) for an admissible function with given balances, for all real costs.
+    Free steps carry their kind, so that a raising and a lowering step between the same points are distinguished.
+    As in the prose, a negative cycle uses different pairs (with the case of two steps treated separately) and is
+    used to lower the cost; p(y) is the smallest cost of a way of different points to y, and a cheapest way through
+    y is cut there to give a free cycle; prices prove optimality by summing against the difference of the two functions.
+    The existence of a cheapest function, mentioned in the remarks, is not formalised.

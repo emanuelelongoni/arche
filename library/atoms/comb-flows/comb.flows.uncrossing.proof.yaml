@@ -45,6 +45,21 @@ hypotheses:
   used_in:
   - s1
   note: It is used for the first property only.
+- hypothesis: $c\ge0$
+  used_in:
+  - s1
+  note: It is used for the second property only.
+- hypothesis: $V$ is finite
+  used_in:
+  - s2
+  note: So the smallest value $\lambda(u,v)$ exists.
 - hypothesis: $d(U)$ is smallest among the sets that divide $R$
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/NetworkFlows/Uncrossing.lean
+  declaration: Arche.Lessons.NetworkFlows.Uncrossing.uncrossing
+  scope: Part (a) for every symmetric nonnegative real capacity on a finite set, by comparing how often each pair
+    is counted; part (b) for every real function on the subsets with the two properties. As in the prose, a smallest
+    cut S is replaced by its complement if it contains the point s of R outside U, and then cut down to its intersection
+    with U. The number lambda(u,v) is proved to be attained. That c(x,x)=0 is not needed and not assumed.

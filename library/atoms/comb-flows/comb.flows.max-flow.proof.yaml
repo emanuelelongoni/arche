@@ -51,3 +51,12 @@ hypotheses:
   used_in:
   - s2
   note: For integers one can count instead, and this gives a flow with integer values.
+lean:
+  path: lean/Arche/Lessons/NetworkFlows/MaxFlow.lean
+  declaration: Arche.Lessons.NetworkFlows.MaxFlow.certificate
+  scope: 'Both parts, for real capacities on any finite set: for each flow, having the largest value, having no
+    augmenting path, and having the value of some cut are equivalent; and a largest flow exists, whose value is
+    the smallest capacity of a cut. As in the prose, the smallest room is sent along an augmenting path, the points
+    reached by open steps form the cut (walks are first freed of repeated points), and a largest flow comes from
+    the maximum of a continuous function on a closed and bounded, hence compact, set. Room, open steps and sending
+    along a path are formalised in Network.lean as in the definition; the max-flow theorem for integers is not used.'

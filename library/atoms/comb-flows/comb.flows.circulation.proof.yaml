@@ -69,7 +69,18 @@ steps:
 hypotheses:
 - hypothesis: $V$ is finite
   used_in:
+  - s1
+  - s2
   - s3
+  - s4
 - hypothesis: $l\le c$
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/NetworkFlows/Circulation.lean
+  declaration: Arche.Lessons.NetworkFlows.Circulation.certificate
+  scope: 'Hoffman''s condition (a), and (b): if l and c have integer values and a circulation exists, one with integer
+    values exists. The network with a new source and a new sink is built as in the prose, both directions of the
+    correspondence in step 2 are proved (`back_circ`, `forth_flow`), the capacity of the cut S with s is computed
+    as in step 3, and the cut of the empty set shows that the smallest capacity is B. The real case uses the certified
+    comb.flows.max-flow, the integer case the certified comb.order.max-flow.'

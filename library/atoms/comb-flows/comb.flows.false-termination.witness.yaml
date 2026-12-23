@@ -3,7 +3,7 @@ kind: witness
 cluster: comb-flows
 status: draft
 title: Amounts that shrink like the golden ratio
-gist: Three small capacities can be used up in turn for ever, and each round sends less than the one before.
+gist: Three small capacities can be used up in turn for ever, and the amounts sent shrink towards zero.
 body: |-
   Let $r=\frac{\sqrt5-1}2$. Then $r+r^2=1$, so $r^k-r^{k+1}=r^{k+2}$ for all $k\ge0$. Take six points $s,t,v_1,v_2,v_3,v_4$ with the capacities
   $$c(v_2,v_1)=1,\qquad c(v_4,v_3)=r,\qquad c(v_2,v_3)=1,$$
@@ -25,7 +25,7 @@ body: |-
 
   This is the state for $k+2$. The amounts are the largest possible ones, for two reasons. In each row one of the small steps of the path has exactly this room, and the others have at least this room. For a small step that is used backwards the room is its capacity minus its room forwards. This is $1$ for $e_3$, it is $r$ for $e_2$, and it is $1$ for $e_1$, since the room forwards is $0$ at this moment. The large steps are used only forwards, and in all rounds together one sends at most
   $$1+2\sum_{i\ge1}r^i=1+\frac{2r}{1-r}=1+\frac2r=2+\sqrt5<4.3.$$
-  So the large steps always have a room of more than $0.7>r$.
+  So the large steps always have a room of more than $0.7>r$. This is enough for all rounds after the first, and in the first round the large steps have the room $5$.
 
   So the process never ends. The values do not even come near to the largest one. They stay below $4.3$, but one can send $5$ along $s,v_1,t$, then $5$ along $s,v_4,t$, and $1$ along $s,v_2,v_3,t$.
 
@@ -47,3 +47,12 @@ requires:
 parts:
 - id: what-is-true
   title: What is true
+lean:
+  path: lean/Arche/Lessons/NetworkFlows/FalseTermination.lean
+  declaration: Arche.Lessons.NetworkFlows.FalseTermination.certificate
+  scope: 'The infinite sequence of flows on the six points with the given capacities, paths and amounts: it begins
+    with 0, each round sends exactly the largest possible amount along an augmenting path, the small steps have
+    the rooms (r^k, r^(k+1), 0) for each even k, all values stay below 2 + sqrt 5 < 4.3, and the largest value is
+    exactly 11 (by an explicit flow and the cut {s, v1, v2}). The four rows of the table are the lemma `four`. That
+    the large steps keep enough room is proved from the total amount sent, as in the prose. Both statements under
+    "What is true" are certified as well: the process ends for integer capacities, and it ends with shortest paths.'

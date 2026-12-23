@@ -79,3 +79,12 @@ hypotheses:
   used_in:
   - s2
   note: The proof is an induction on the number of points.
+lean:
+  path: lean/Arche/Lessons/NetworkFlows/GomoryHu.lean
+  declaration: Arche.Lessons.NetworkFlows.GomoryHu.gomoryHu
+  scope: Parts (a), (b) and (c), both for symmetric nonnegative real capacities and for every real function with
+    the two properties; trees are Mathlib's IsTree and the path in (b) is shown to be unique. The claim about a
+    subset R is proved by induction on the number of its points, with the same new point for the shrunk side, the
+    same map pi and the same new edge r_1r_2; R is given as the image of an injective map from the vertices of the
+    tree. The glued graph is a tree because it is connected and has few enough edges (GluedTree.lean, with the sides
+    of its edges).

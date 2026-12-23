@@ -59,3 +59,12 @@ hypotheses:
 - hypothesis: $c>\sqrt5$ in (b).
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/ContinuedFractions/Hurwitz.lean
+  declaration: Arche.Lessons.ContinuedFractions.Hurwitz.hurwitz
+  scope: '(a) For every irrational number and every k ≥ 1 one of the convergents with the numbers k-1, k, k+1 satisfies
+    the inequality with √5, and the set of all such fractions (rational numbers in lowest terms) is infinite; (b)
+    for the golden ratio and every real c > √5 the set of pairs (p, q) with q ≥ 1 is finite. The proof follows the
+    three steps: two failures give β_k > (√5-1)/2 by the certified error formula, three failures contradict a_{k+1}
+    ≥ 1, and the nonzero integer p²-pq-q² bounds q. Step 3 is written once, in the helper Pairs.lean, for an irrational
+    root of any polynomial X²-AX-B with integer coefficients, and used here with A = B = 1.'

@@ -37,7 +37,7 @@ parts:
 steps:
 - id: s1
   output: In suitable coordinates $Q=\lambda(y^2-xz)$ with $\lambda\ne0$.
-  title: The change of coordinates ;
+  title: The change of coordinates
 - id: s2
   output: The map $(s:t)\mapsto(s^2:st:t^2)$ is a bijection from $P^1(K)$ to the points with $y^2=xz$.
   title: The parametrisation
@@ -56,3 +56,13 @@ hypotheses:
 - hypothesis: Q(p) = 0 and some partial derivative is not 0 at p
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Conics/NormalForm.lean
+  declaration: Arche.Lessons.Conics.NormalForm.normal_form
+  scope: All three parts over an arbitrary field, for a quadratic form on K^3; the partial derivatives at p are
+    the coefficients of its polar form at p. (a) The frame with p as a vertex and its tangent form as a coordinate
+    comes from the lemma `coordinates` of ProjectivePlanes/Pascal.lean; the coefficient of y^2 is not 0 by the irreducibility,
+    and the change x' = -(x+βy+γz)/λ is the one of the prose. (b) The bijection from P^1(K) is one between Mathlib's
+    projective spaces, with the cases z ≠ 0 and z = 0. (c) The line comes from the product formula and the third
+    parameter; the statement that no three points are on a line is proved for the points of Q = 0 in the original
+    coordinates.

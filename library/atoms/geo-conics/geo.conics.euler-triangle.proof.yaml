@@ -50,7 +50,7 @@ parts:
 steps:
 - id: s1
   output: If $z\ne w$ have modulus $1$, then the line through $z$ and $w$ is tangent to $D$ if and only if $(d+d\,zw-z-w)^2=4r^2zw$.
-  title: The condition for a tangent chord ;
+  title: The condition for a tangent chord
 - id: s2
   output: Let $z$ be the point $P$.
   title: The two tangents from P
@@ -77,3 +77,14 @@ hypotheses:
   used_in:
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/Conics/EulerTriangle.lean
+  declaration: Arche.Lessons.Conics.EulerTriangle.eulerTriangle
+  scope: The equivalence for two circles in ℂ in general position with r > 0 and d + r < R, where B ≠ B' are the
+    second points of the two tangents from P; a line is tangent when its distance from the centre equals the radius.
+    The motion and scaling to the unit circle and a real centre are part of the proof, and the four steps of the
+    prose follow in order, with the same quadratic equation, sum and product of the roots, and factorisation. That
+    there are exactly two such points B and B' is the theorem two_tangents, proved with explicit unit vectors where
+    the prose appeals to the picture, and the consequence that every point of the outer circle is a corner if one
+    triangle exists is the theorem every_point, both in the same file. The two numerical examples of the statement
+    are not formalised.

@@ -47,7 +47,7 @@ parts:
 steps:
 - id: s1
   output: The function $H$ is twice continuously differentiable, the point $M=He+H'e'$ lies in $D$, and $H^2+H'^2<1$.
-  title: The support function ;
+  title: The support function
 - id: s2
   output: The maps $\alpha$ and $\beta$ have the properties of (a).
   title: The maps α and β
@@ -80,3 +80,14 @@ hypotheses:
   - s1
   - s2
   - s4
+lean:
+  path: lean/Arche/Lessons/Conics/TangentMap.lean
+  declaration: Arche.Lessons.Conics.TangentMap.tangentMap
+  scope: 'All of (a), (b) and (c) in ℝ × ℝ, for a positive definite matrix given by its entries and any centre,
+    with D in the open unit disc. H is defined as a supremum and proved to be the maximum. The chord touches D:
+    its line meets D in exactly one point, which lies between the two ends, and D is on its left. The five steps
+    of the prose are followed, with the double zero of q obtained from q ≥ 0 on the line; the explicit maximum in
+    step 1 comes from the inequality of Cauchy and Schwarz for the form A instead of the substitution by A^(-1/2),
+    and α, β are unbounded because they differ from ψ by at most π, not by periodicity. The last paragraph of the
+    statement, that e(Φ(θ)) is the only second point of a tangent from e(θ) with D on its left, is the theorem second_point
+    in the same file.'

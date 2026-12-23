@@ -40,13 +40,13 @@ steps:
 - id: s1
   output: The curves with fixed $u>0$ and the curves with fixed $v$, not a multiple of $\frac\pi2$, have the equations
     of the statement and the foci $(\pm c,0)$.
-  title: The curves and their foci ;
+  title: The curves and their foci
 - id: s2
   output: The vectors $\frac{\partial P}{\partial u}$ and $\frac{\partial P}{\partial v}$ are orthogonal.
-  title: Right angles ;
+  title: Right angles
 - id: s3
   output: We have $|P(u,v)|^2=c^2(\cosh^2u+\cos^2v-1)$.
-  title: The squares of the lengths ;
+  title: The squares of the lengths
 - id: s4
   output: The distances in (b) are equal.
   title: The diagonals
@@ -56,3 +56,11 @@ hypotheses:
 - hypothesis: c > 0
   used_in:
   - s1
+lean:
+  path: lean/Arche/Lessons/Conics/Confocal.lean
+  declaration: Arche.Lessons.Conics.Confocal.confocal
+  scope: 'For c > 0: the points with fixed u > 0 are the whole ellipse, those with fixed v lie on the hyperbola,
+    both have the foci (c,0) and (-c,0) by Focal.lean, the two partial derivatives are orthogonal, and the diagonals
+    are equal for all real u, u'', v, v''. The four steps of the prose are followed. Added to the prose: every point
+    of the ellipse is reached, and both derivatives are different from 0 for u different from 0. The angle between
+    the curves is formalised only by these tangent vectors.'

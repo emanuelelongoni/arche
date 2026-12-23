@@ -56,7 +56,7 @@ steps:
   output: For each point $r$ of the conic there is an injective linear map $L_r:K^2\to K^3$ such that $L_r(\sigma,\tau)$
     is the coefficient vector of the line through $r$ and the point with the parameter $(\sigma:\tau)$, for every
     parameter except that of $r$.
-  title: Lines from a point of the conic ;
+  title: Lines from a point of the conic
 - id: s2
   output: Let $W\subseteq K^3$ be the plane of vectors that belong to the line $p_4p_5$, and let $W'$ be the plane
     that belongs to $p_5p_6$.
@@ -93,3 +93,12 @@ hypotheses:
 - hypothesis: K is infinite
   used_in: []
   note: Not used. The argument works over every field for which the conic has six points.
+lean:
+  path: lean/Arche/Lessons/Conics/PascalProjection.lean
+  declaration: Arche.Lessons.Conics.PascalProjection.pascal
+  scope: 'The statement of the older certificate ProjectivePlanes.Pascal.hexagon with the same definitions of points
+    and lines, but over every field, since the prose does not use that K is infinite: one nonzero linear form is
+    zero at all common points of the three pairs of opposite sides. The five steps are those of the prose: the maps
+    L_r, the linear bijection g between the planes of p4p5 and p5p6, the four matched pairs, the centre O = w -
+    g(w), and O = Z. Nothing of the older proofs of Pascal''s theorem is used except the lemma `coordinates`, through
+    the normal form.'

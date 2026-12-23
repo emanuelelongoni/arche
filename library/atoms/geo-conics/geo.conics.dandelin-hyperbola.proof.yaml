@@ -54,10 +54,10 @@ parts:
 steps:
 - id: s1
   output: We have $s_2<0<s_1$, and both spheres touch $C$ and $E$.
-  title: The spheres touch ;
+  title: The spheres touch
 - id: s2
   output: If $X\in E\cap C$, then $h\ge s_1\cos^2\!\alpha$ or $h\le s_2\cos^2\!\alpha$.
-  title: The points of the section lie outside the circles ;
+  title: The points of the section lie outside the circles
 - id: s3
   output: If $X\in E\cap C$, then $\bigl||X-F_1|-|X-F_2|\bigr|=(s_1-s_2)\cos\alpha$.
   title: The difference is constant
@@ -91,3 +91,10 @@ hypotheses:
   - s3
   - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/Conics/DandelinHyperbola.lean
+  declaration: Arche.Lessons.Conics.DandelinHyperbola.dandelin_hyperbola
+  scope: Parts (a), (b) and (c) for 0 <= kappa < sin(alpha), with s1 > 0 > s2, the constant difference and the distance
+    of the foci with the inequality. The five steps of the prose are followed. That the spheres lie in different
+    halves is proved for the solid balls and the solid half cones (lemma half_cone), which the prose does not argue.
+    The word hyperbola means the constant difference; the equation and the remark on replacing n by -n are not formalised.

@@ -31,7 +31,7 @@ parts:
 steps:
 - id: s1
   output: A point $X=(x,y)$ has $|X-F|=|X-G|$ if and only if $y_0y=2f(x+x_0)$.
-  title: The line of equal distances ;
+  title: The line of equal distances
 - id: s2
   output: If $X\ne P$ is on $\ell$, then the distance from $X$ to the directrix is less than $|X-F|$.
   title: Other points of the tangent
@@ -45,3 +45,11 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Conics/ReflectionParabola.lean
+  declaration: Arche.Lessons.Conics.ReflectionParabola.reflection_parabola
+  scope: G is the nearest point of the directrix to P, the tangent is the set of points with equal distances from
+    F and G, the reflection in it exchanges F and G, and every other point of the tangent is nearer to the directrix
+    than to F. Steps 1 and 2 follow the prose, with the tangent as the perpendicular bisector. The equal angles
+    are proved for PF and PG, and for PF and the ray from P parallel to the axis away from the directrix, with the
+    opposite direction of the tangent. The sentence on rays of light is formalised only as this equality of angles.

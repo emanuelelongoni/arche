@@ -45,7 +45,7 @@ steps:
 - id: s1
   output: After a linear change of coordinates $f=\sum_{i=1}^r\varepsilon_iy_i^2+\sum_{i=1}^nb_iy_i+c$ with $r\ge1$,
     $\varepsilon_i=\pm1$ and real $b_i,c$.
-  title: The quadratic part ;
+  title: The quadratic part
 - id: s2
   output: After a translation $f=\sum_{i=1}^r\varepsilon_iy_i^2+\sum_{i>r}b_iy_i+c'$ with a real number $c'$.
   title: The linear part
@@ -58,9 +58,18 @@ steps:
   - s2
 - id: s4
   output: The type and $(p,q)$ are determined by $f$.
-  title: The type and the signs are determined ;
+  title: The type and the signs are determined
 hypotheses:
 - hypothesis: f has degree two
   used_in:
   - s1
   - s4
+lean:
+  path: lean/Arche/Lessons/Conics/Quadrics.lean
+  declaration: Arche.Lessons.Conics.Quadrics.quadrics
+  scope: Parts (a) and (b) for f = quadratic form that is not 0 + linear form + constant on R^n, with all side conditions
+    on p and q, and the set f = 0 as the image of the standard set. The four steps of the prose are followed, with
+    the diagonal form and the law of inertia from Archē's certificates in Forms; the coordinates are put in order
+    once at the end of step 3 instead of in step 1, and the quadratic part is read off as a second difference. Of
+    the closing remarks only the empty set for type 2 with p = 0 is formalised, not the names of the surfaces for
+    n = 3.

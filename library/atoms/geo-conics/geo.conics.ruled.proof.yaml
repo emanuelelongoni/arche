@@ -48,7 +48,7 @@ steps:
 - id: s1
   output: Let $\langle\cdot,\cdot\rangle$ be a symmetric bilinear form on $\mathbb R^3$, let $c$ be a real number,
     and let $\langle P,P\rangle=c$.
-  title: The condition for a line ;
+  title: The condition for a line
 - id: s2
   output: Through every point $P$ of $x^2+y^2-z^2=1$ pass exactly two lines of the surface.
   title: The hyperboloid of one sheet
@@ -62,9 +62,18 @@ steps:
 - id: s4
   output: The surface $z=x^2-y^2$ contains exactly two lines through each of its points, and $z=x^2+y^2$ contains
     no line.
-  title: The two paraboloids ;
+  title: The two paraboloids
 hypotheses:
 - hypothesis: the point lies on the surface
   used_in:
   - s1
   - s4
+lean:
+  path: lean/Arche/Lessons/Conics/Ruled.lean
+  declaration: Arche.Lessons.Conics.Ruled.ruled
+  scope: 'Both parts in R^3, where a line is an affine subspace of dimension one: the set of lines of the surface
+    through each point has exactly two elements for the two surfaces of (a), and the set of lines in the surface
+    is empty for the three of (b); the same is proved for all images under affine bijections. The four steps of
+    the prose are followed, with the splitting, the diagonal form and the law of inertia taken from Archē''s certificates
+    in Forms. Of the example at (1,0,0) only the fact that the points (1,t,t) and (1,t,-t) lie on the surface is
+    stated.'

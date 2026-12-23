@@ -45,13 +45,13 @@ parts:
 steps:
 - id: s1
   output: Every point $X\ne P$ of $\ell$ has $q(X)>1$.
-  title: The tangent lies outside ;
+  title: The tangent lies outside
 - id: s2
   output: Every point $X$ with $q(X)>1$ has $\sigma(X)>2a$.
-  title: Outside points have a larger sum ;
+  title: Outside points have a larger sum
 - id: s3
   output: Both foci lie strictly on the same side of $\ell$.
-  title: The foci are on one side ;
+  title: The foci are on one side
 - id: s4
   output: The point $P$ lies on the segment from $F_2$ to $F_1'$, and $|F_2-F_1'|=2a$.
   title: The mirror image
@@ -75,3 +75,11 @@ hypotheses:
   - s1
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Conics/Reflection.lean
+  declaration: Arche.Lessons.Conics.Reflection.reflection_ellipse
+  scope: Part (a), both assertions of (b), and the equal angles, in the Euclidean plane, with Mathlib's reflection
+    in the tangent as the mirror image. The four steps are those of the prose; the sum of distances on the ellipse
+    is taken from Focal.lean. The equal angles are stated with unoriented angles between PF1 and one direction of
+    the tangent and between PF2 and the opposite direction. The sentence on rays of light is formalised only as
+    this equality of angles.

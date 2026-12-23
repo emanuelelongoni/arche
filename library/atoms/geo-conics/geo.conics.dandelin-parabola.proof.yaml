@@ -43,11 +43,11 @@ parts:
 steps:
 - id: s1
   output: The number $s$ is positive, and the sphere touches $C$ and $E$.
-  title: The sphere touches ;
+  title: The sphere touches
 - id: s2
   output: The planes $h=s\cos^2\!\alpha$ and $E$ meet in a line $\ell$, and the distance from a point $X\in E$ to
     $\ell$ is $\frac{|h-s\cos^2\!\alpha|}{\cos\alpha}$.
-  title: Distances from the line ;
+  title: Distances from the line
 - id: s3
   output: The point $F$ is not on $\ell$.
   title: The focus is not on the line
@@ -75,3 +75,11 @@ hypotheses:
   - s2
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Conics/DandelinParabola.lean
+  declaration: Arche.Lessons.Conics.DandelinParabola.dandelin_parabola
+  scope: 'Parts (a) and (b): the sphere has one common point F with the plane and a common circle with the cone,
+    this circle lies in the plane <X,n> = s cos^2(alpha), this plane meets E in a line given by a point and a direction,
+    F is not on the line, and X is on the cone exactly when |X-F| is the infimum of the distances from X to the
+    line. The four steps of the prose are followed with w = n - sin(alpha) m. That the meet is a line is proved
+    by a count of dimensions. Coordinates and the equation y^2 = 4fx are not introduced.'

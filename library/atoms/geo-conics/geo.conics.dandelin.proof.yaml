@@ -40,10 +40,10 @@ steps:
 - id: s1
   output: The sphere $\Sigma$ and the plane $E$ have exactly the common point $F=sn+(\delta-s\kappa)m$, and $|X-sn|^2=|X-F|^2+s^2\sin^2\!\alpha$
     for every $X\in E$.
-  title: The common point with the plane ;
+  title: The common point with the plane
 - id: s2
   output: A point $X\in C$ is on $\Sigma$ if and only if $h=s\cos^2\!\alpha$, and these points form a circle.
-  title: The common circle with the cone ;
+  title: The common circle with the cone
 - id: s3
   output: For every $X\in E$ the equation of (c) holds.
   title: The two tangents
@@ -66,3 +66,10 @@ hypotheses:
 - hypothesis: s ≠ 0
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Conics/Dandelin.lean
+  declaration: Arche.Lessons.Conics.Dandelin.dandelin
+  scope: Parts (a), (b) and (c) in Euclidean space of dimension three, for every real s different from 0, also negative;
+    a circle is the set of points of a plane at a positive distance from a point of this plane. The lemmas follow
+    the three steps. The closing remark on the length along the line of the cone is the separate theorem length_on_cone,
+    which the prose does not prove. That touching means tangency is expressed only by the sets of common points.

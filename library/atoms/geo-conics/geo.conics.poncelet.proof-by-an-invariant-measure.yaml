@@ -42,7 +42,7 @@ parts:
 steps:
 - id: s1
   output: It is enough to prove the statement when $S$ is the unit circle.
-  title: Reduction to the unit circle ;
+  title: Reduction to the unit circle
 - id: s2
   output: There are an increasing bijection $\tau:\mathbb R\to\mathbb R$ and a number $\rho$ such that $\tau(\theta+2\pi)=\tau(\theta)+1$
     and $\tau(\Phi(\theta))=\tau(\theta)+\rho$ for all $\theta$, where $\Phi$ is the map of [[geo.conics.tangent-map]]
@@ -67,3 +67,14 @@ hypotheses:
 - hypothesis: T^n(P₀) = P₀ for one point
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Conics/Poncelet.lean
+  declaration: Arche.Lessons.Conics.Poncelet.poncelet
+  scope: 'For two ellipses given by arbitrary positive definite quadratic polynomials, D with its inside in the
+    open inside of S. T is characterised geometrically: T(P) is a point of S other than P, the line P T(P) meets
+    D with its inside in exactly one point, and D is on the left. T exists and is unique, and if T^n fixes one point,
+    n ≥ 1, it fixes all. The three steps of the prose are followed: an affine bijection, here with a triangular
+    matrix of positive determinant so that no reflection is needed; the coordinate τ = G/L and the number ρ from
+    the certified tangent map; the condition that nρ is an integer. That there are exactly two tangents from each
+    point of S, one with D on the left and one with D on the right, is the theorem two_tangents in the same file.
+    The remarks on the rotation number are not formalised.'

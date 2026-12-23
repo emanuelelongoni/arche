@@ -41,10 +41,10 @@ parts:
 steps:
 - id: s1
   output: The point $N(P)$ has the distance $a$ from $0$.
-  title: The foot is on the circle ;
+  title: The foot is on the circle
 - id: s2
   output: The product of the distances of the foci from the tangent at $P$ is $b^2$.
-  title: The product of the distances ;
+  title: The product of the distances
 hypotheses:
 - hypothesis: P is on the ellipse
   used_in:
@@ -54,3 +54,10 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Conics/Feet.lean
+  declaration: Arche.Lessons.Conics.Feet.feet
+  scope: Both parts for every point P of the ellipse, with the foot as Mathlib's orthogonal projection to the tangent
+    and distances from the tangent as infima. (a) The foot is half of the difference of the mirror image of F1 and
+    F2, whose length is 2a by the certificate of geo.conics.reflection. (b) The two distances are computed by the
+    formula with the square root of k and multiplied as in the prose; the distance formula itself is proved.

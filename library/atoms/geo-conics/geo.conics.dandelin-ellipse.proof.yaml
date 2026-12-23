@@ -50,10 +50,10 @@ parts:
 steps:
 - id: s1
   output: We have $0<s_1<s_2$, and both spheres touch $C$ and $E$.
-  title: The spheres touch ;
+  title: The spheres touch
 - id: s2
   output: If $X\in E\cap C$, then $s_1\cos\alpha\le\frac h{\cos\alpha}\le s_2\cos\alpha$.
-  title: The points of the section lie between the circles ;
+  title: The points of the section lie between the circles
 - id: s3
   output: If $X\in E\cap C$, then $|X-F_1|+|X-F_2|=(s_2-s_1)\cos\alpha$.
   title: The sum is constant
@@ -87,3 +87,11 @@ hypotheses:
   - s3
   - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/Conics/DandelinEllipse.lean
+  declaration: Arche.Lessons.Conics.DandelinEllipse.dandelin_ellipse
+  scope: 'Parts (a), (b) and (c) for kappa > sin(alpha): one common point with the plane and a common circle with
+    the cone for each sphere, the constant sum, and the distance of the foci with the inequality. The five steps
+    of the prose are followed, and Dandelin.lean is applied to both spheres. The remark on a plane orthogonal to
+    the axis is the separate theorem orthogonal_section, stated for m = n. The word ellipse means the constant sum;
+    coordinates in the plane and the equation are not introduced.'

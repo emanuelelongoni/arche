@@ -44,19 +44,19 @@ parts:
 steps:
 - id: s1
   output: If $P$ is on the ellipse of (a), then $d_1+d_2=2a$.
-  title: The ellipse has the constant sum ;
+  title: The ellipse has the constant sum
 - id: s2
   output: If $a\ge b>0$ and $d_1+d_2=2a$, then $P$ is on the ellipse.
-  title: The constant sum gives the ellipse ;
+  title: The constant sum gives the ellipse
 - id: s3
   output: If $P$ is on the hyperbola of (b), then $|d_1-d_2|=2a$.
-  title: The hyperbola has the constant difference ;
+  title: The hyperbola has the constant difference
 - id: s4
   output: If $a,b>0$ and $|d_1-d_2|=2a$, then $P$ is on the hyperbola.
-  title: The constant difference gives the hyperbola ;
+  title: The constant difference gives the hyperbola
 - id: s5
   output: For $f>0$ a point $P$ has equal distances from $(f,0)$ and from the line $x=-f$ if and only if $y^2=4fx$.
-  title: The parabola ;
+  title: The parabola
 hypotheses:
 - hypothesis: a ≥ b > 0 and c² = a² − b², in (a)
   used_in:
@@ -69,3 +69,10 @@ hypotheses:
 - hypothesis: f > 0, in (c)
   used_in:
   - s5
+lean:
+  path: lean/Arche/Lessons/Conics/Focal.lean
+  declaration: Arche.Lessons.Conics.Focal.focal
+  scope: All three parts, as equalities of sets in the Euclidean plane, with c the square root of a^2-b^2 or a^2+b^2
+    and the distance from the line x=-f as an infimum of distances. The lemmas step_one to step_five are the steps
+    of the prose; the difference of the squares 4cx is used in steps 2 and 4 as there. The names focus and directrix
+    are not formalised.

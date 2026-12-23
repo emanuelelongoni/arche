@@ -44,7 +44,7 @@ steps:
 - id: s1
   output: In suitable coordinates $Q=\lambda(y^2-xz)$ with $\lambda\ne0$, and the tangent at the point $(s^2:st:t^2)$
     has the coefficients $(t^2,-2st,s^2)$.
-  title: The tangents in good coordinates ;
+  title: The tangents in good coordinates
 - id: s2
   output: The six tangents are six different points of the dual plane on the conic $B=0$, where $B=v^2-4uw$ for
     a line with the coefficients $(u,v,w)$.
@@ -71,3 +71,13 @@ hypotheses:
 - hypothesis: K is infinite
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Conics/Brianchon.lean
+  declaration: Arche.Lessons.Conics.Brianchon.brianchon
+  scope: 'For a general quadratic form with a smooth point over every field with 1+1 ≠ 0 (that K is infinite is
+    not needed, because Pascal''s theorem is taken from PascalProjection.lean). Proved: every point of the conic
+    is smooth, two of the tangents have exactly one common point, the opposite common points are different, and
+    the three lines through them pass through one point. The route is that of the prose: the tangents (t^2,-2st,s^2),
+    the dual conic v^2-4uw with its irreducibility from the normal form, and Pascal''s theorem in the dual plane.
+    The remark on 1+1 = 0 is the separate theorem characteristic_two: all tangents of y^2 = xz pass through (0:1:0);
+    that there is then no such hexagon is not stated.'

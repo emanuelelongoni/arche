@@ -20,7 +20,7 @@ body: |-
   $$\Lambda=\langle P,e'(\psi_1)-e'(\psi_2)\rangle+\int_{\psi_2}^{\psi_1+2\pi}H(\psi)\,d\psi.$$
   The quadratic form $\langle P,V\rangle^2-a^2v^2-b^2w^2$ in $V=(v,w)$ is positive for some $V$, because $P$ is outside $D$, and negative for $V\ne0$ orthogonal to $P$. So it is positive exactly in the directions between two lines, and $\langle P,V\rangle\ne0$ there. The half of this region with $\langle P,V\rangle>0$ consists of the directions between $\psi_1$ and $\psi_2$. The function $\langle P,e(\psi)\rangle-H(\psi)$ is $0$ at $\psi_1$ and $\psi_2$ and positive between them. So its derivative $\langle P,e'(\psi)\rangle-H'(\psi)$ is $\ge0$ at $\psi_1$ and $\le0$ at $\psi_2$. The point $P$ is $H(\psi_i)e(\psi_i)+\langle P,e'(\psi_i)\rangle e'(\psi_i)$. Compare with $M_i=M(\psi_i)$:
   $$|P-M_1|=\langle P,e'(\psi_1)\rangle-H'(\psi_1),\qquad|P-M_2|=H'(\psi_2)-\langle P,e'(\psi_2)\rangle.$$
-  The arc between $\psi_1$ and $\psi_2$ is in the triangle $PM_1M_2$. The other arc has the length
+  All of $D$ lies on the inner side of the two tangents. The line $M_1M_2$ has the equation $\frac{x_Px}{a^2}+\frac{y_Py}{b^2}=1$ with $P=(x_P,y_P)$, and at $M(\psi)$ the left side is $\frac{\langle P,e(\psi)\rangle}{H(\psi)}$. So the arc between $\psi_1$ and $\psi_2$ is on the side of $P$, in the triangle $PM_1M_2$, and the other arc is not in it. The other arc has the length
   $$\int_{\psi_2}^{\psi_1+2\pi}(H+H'')\,d\psi=\int_{\psi_2}^{\psi_1+2\pi}H\,d\psi+H'(\psi_1)-H'(\psi_2).$$
   In the sum of the three lengths the values of $H'$ cancel.
 
@@ -50,7 +50,7 @@ parts:
 steps:
 - id: s1
   output: The point $M(\psi)=H(\psi)e(\psi)+H'(\psi)e'(\psi)$ runs once round $D$ for $0\le\psi\le2\pi$.
-  title: The inner ellipse by its normals ;
+  title: The inner ellipse by its normals
 - id: s2
   output: Let $P$ be outside $D$.
   title: The length of the string
@@ -62,6 +62,7 @@ steps:
   title: The normal of S bisects
   after:
   - s1
+  - s2
 - id: s4
   output: The number $\Lambda$ is the same for all $P\in S$.
   title: The length does not change
@@ -77,3 +78,14 @@ hypotheses:
   used_in:
   - s3
   - s4
+lean:
+  path: lean/Arche/Lessons/Conics/Graves.lean
+  declaration: Arche.Lessons.Conics.Graves.graves
+  scope: For every P of the outer ellipse the two tangents exist and there are exactly two points of contact; the
+    arc between them is in the triangle, no point of the other open arc is, and the two distances plus the length
+    of this other arc have the same sum for all P. The length of the arc is by definition the integral of the speed
+    of M(psi) from psi_2 to psi_1 + 2 pi. Steps 1 to 4 are followed (formula for Lambda, eigenvector N, derivative
+    0), but the existence of the two directions is proved only for P on the outer ellipse, by explicit differentiable
+    formulas with arctan which replace the quadratic form argument of step 2 and the implicit function theorem of
+    step 4. The sign of k comes from the Cauchy-Schwarz inequality; the remarks on b tending to 0 and on the foci
+    are not formalised.

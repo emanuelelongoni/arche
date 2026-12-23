@@ -1,0 +1,17 @@
+id: logic.proof-theory.false-finite
+kind: refuted-claim
+cluster: logic-proof-theory
+status: draft
+title: Definability works in the same way for finite structures
+gist: One may think that a relation determined in all finite structures of a theory has a definition there.
+body: Let $T$ be a finite set of sentences with an additional relation symbol $P$. Suppose that any two finite models
+  of $T$ with the same elements that agree in all symbols except $P$ also agree in $P$. Then there is a formula
+  $\psi$ without $P$ such that $\forall x\,(P(x)\leftrightarrow\psi(x))$ is true in all finite models of $T$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.beth
+  capability: read
+  reason: Know the theorem for all structures.

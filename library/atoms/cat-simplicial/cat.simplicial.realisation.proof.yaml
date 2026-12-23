@@ -1,0 +1,38 @@
+id: cat.simplicial.realisation.proof
+kind: proof
+cluster: cat-simplicial
+status: draft
+title: Maps out of a glued space
+gist: A continuous map on a glued space is a compatible family of maps on the pieces, and a horn is a retract of
+  its simplex.
+body: |-
+  *The idea*
+
+  Both sides of (a) describe a family of continuous maps, one for each simplex of $X$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. By the definition of the quotient topology a continuous map $f:|X|\to T$ is a family of continuous maps $f_x:|\Delta^n|\to T$ for $x\in X_n$ with $f_{\alpha^*x}(t)=f_x(\alpha_*t)$. This says exactly that $x\mapsto f_x$ is a map $X\to\operatorname{Sing}(T)$ of simplicial sets.
+
+  *Step 2.* Part (b) holds. A horn in $\operatorname{Sing}(T)$ is a family of continuous maps on the sides of $|\Delta^n|$ except the $k$-th that agree where two sides meet. So it is a continuous map $y$ on the union $H$ of these closed sets. There is a continuous $r:|\Delta^n|\to H$ with $r(t)=t$ for $t\in H$: project from a point outside the simplex that lies beyond the centre of the $k$-th side. Then $y\circ r$ is a filler. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: cat.simplicial.realisation
+requires:
+- atom: cat.simplicial.set
+  capability: apply
+  reason: Describe maps from horns.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The adjunction
+- id: s2
+  output: Part (b) holds.
+  title: Fillers

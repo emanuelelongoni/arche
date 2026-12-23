@@ -1,0 +1,45 @@
+id: x.logic.proof-theory.drinker.solution
+kind: solution
+cluster: logic-proof-theory
+status: draft
+title: If the first is no example, the second is
+gist: The instance for c can only fail if f(c) does not drink, and then the instance for f(c) is true.
+body: |-
+  *The answer*
+
+  (a) $c$ and $f(c)$.
+
+  *The argument*
+
+  *Step 1.* The terms $c,f(c)$ are enough. By [[logic.proof-theory.herbrand]] (b) we consider $\exists x\,(P(x)\to P(f(x)))$. The disjunction $(P(c)\to P(f(c)))\lor(P(f(c))\to P(f(f(c))))$ is true for all truth values: if the first part is false, $P(f(c))$ is false, and the second part is true.
+
+  *Step 2.* One term is not enough. A closed term $t$ is $f(\ldots f(c)\ldots)$, and $P(t)$ and $P(f(t))$ are different atoms. For $P(t)$ true and $P(f(t))$ false the instance is false.
+
+  *Step 3.* There is no intuitionistic proof in the language with $P$ and $c$. By [[logic.proof-theory.existence]] (b) $\forall y\,(P(c)\to P(y))$ would be provable, because $c$ is the only closed term. But this is false in a structure with two elements where only $c$ has the property $P$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.logic.proof-theory.drinker
+requires:
+- atom: logic.proof-theory.herbrand
+  capability: apply
+  reason: Write the statement without quantifiers.
+- atom: logic.proof-theory.existence
+  capability: apply
+  reason: Name an example from an intuitionistic proof.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The terms $c,f(c)$ are enough.
+  title: Two terms
+- id: s2
+  output: One term is not enough.
+  title: One term
+- id: s3
+  output: There is no intuitionistic proof in the language with $P$ and $c$.
+  title: No intuitionistic proof

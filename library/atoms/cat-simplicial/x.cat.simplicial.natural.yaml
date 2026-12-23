@@ -1,0 +1,26 @@
+id: x.cat.simplicial.natural
+kind: problem
+cluster: cat-simplicial
+status: draft
+title: Natural transformations are deformations
+gist: Translate a natural transformation into a map of simplicial sets and use it for a category with a first object.
+body: |-
+  Let $F,G:\mathcal C\to\mathcal D$ be functors between small categories.
+
+  (a) Show that the natural transformations $F\Rightarrow G$ correspond to the maps $N\mathcal C\times\Delta[1]\to N\mathcal D$ that are $NF$ on $N\mathcal C\times\{0\}$ and $NG$ on $N\mathcal C\times\{1\}$.
+
+  (b) Let $\mathcal C$ have an object $o$ with exactly one arrow $o\to c$ for each object $c$. Find such a map from a constant map to the identity of $N\mathcal C$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.simplicial.nerve
+  capability: read
+  reason: Know nerves of categories.
+exercises:
+- atom: cat.simplicial.nerve
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

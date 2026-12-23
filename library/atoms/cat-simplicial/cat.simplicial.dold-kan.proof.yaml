@@ -1,0 +1,59 @@
+id: cat.simplicial.dold-kan.proof
+kind: proof
+cluster: cat-simplicial
+status: draft
+title: Only the last face is left
+gist: Split off degenerate parts to write every simplex with normalised ones, and use the resulting formula to build
+  a simplicial group from a complex.
+body: |-
+  *The idea*
+
+  Every map $\alpha$ in $\Delta$ is $\mu\theta$ with $\theta$ surjective and $\mu$ injective in exactly one way. On normalised simplices nearly all injective maps give $0$.
+
+  *The argument*
+
+  *Step 1.* Let $x\in N_m(A)$ and let $\mu:[k]\to[m]$ be injective. Then $\mu^*x=0$, except for $\mu=\operatorname{id}$ and for $\mu=\delta^m$, where $\mu^*x=\partial x\in N_{m-1}(A)$. If $\mu$ omits some $i<m$, then $\mu=\delta^i\nu$ and $\mu^*x=\nu^*d_ix=0$. The other injective maps are the two named ones. For $i<m-1$ we have $d_id_mx=d_{m-1}d_ix=0$, and $d_{m-1}d_mx=d_{m-1}d_{m-1}x=0$. So $\partial x\in N_{m-1}(A)$ and $\partial\partial x=0$.
+
+  *Step 2.* Each $x\in A_n$ is such a sum. Use induction on $n$. Suppose that $d_ix=0$ for $i<j$, where $j<n$, and let $x'=x-s_jd_jx$. Then $d_jx'=0$, and for $i<j$ we have $d_is_jd_jx=s_{j-1}d_id_jx=s_{j-1}d_{j-1}d_ix=0$. So $d_ix'=0$ for $i\le j$. After $n$ such steps $x$ is an element of $N_n(A)$ plus degenerate elements $s_jy$. Apply the induction to $y$.
+
+  *Step 3.* The sum is unique. Let $\sum_\eta\eta^*x_\eta=0$, and suppose that not all $x_\eta$ are $0$. Among the $\eta:[n]\to[m]$ with $x_\eta\ne0$ choose one with the smallest $m$, and among these one for which $\sum_j\max\eta^{-1}(j)$ is as large as possible. Let $\delta:[m]\to[n]$, $\delta(j)=\max\eta^{-1}(j)$, so $\eta\delta=\operatorname{id}$ and $\delta(m)=n$. Apply $\delta^*$ to the sum. For $\theta:[n]\to[k]$ with $x_\theta\ne0$ write $\theta\delta=\mu\nu$ with $\nu$ surjective, $\mu$ injective. As $\theta(\delta(m))=\theta(n)=k$, the image of $\mu$ contains $k$. By the first step $(\theta\delta)^*x_\theta=\nu^*\mu^*x_\theta=0$ unless $\theta\delta$ is surjective. In this case $k\le m$, so $k=m$ and $\theta\delta=\operatorname{id}$. So $\max\theta^{-1}(j)\ge\delta(j)$ for all $j$, and by the choice of $\eta$ equality holds. Then $\theta=\eta$. So what remains of the sum is $x_\eta=0$, a contradiction.
+
+  *Step 4.* For a complex $C$ let $K(C)_n=\bigoplus_\eta C_m$ over the surjective $\eta:[n]\to[m]$. For $\alpha:[k]\to[n]$ write $\eta\alpha=\mu\theta$ and let $\alpha^*$ send $c\in C_m$ at the place $\eta$ to $\mu^*c$ at the place $\theta$, where $\mu^*c$ is $c$ for $\mu=\operatorname{id}$, $\partial c$ for $\mu=\delta^m$ and $0$ for the other injective $\mu$. This is a simplicial abelian group. We need $(\mu\mu')^*=\mu'^*\mu^*$ for injective maps. If neither is the identity, $\mu\mu'$ omits at least two elements, so the left side is $0$. The right side is $0$ or $\partial\partial c=0$.
+
+  *Step 5.* Part (b) holds. The map $K(N(A))\to A$ that sends $x\in N_m(A)$ at the place $\eta$ to $\eta^*x$ is bijective by (a). It respects $\alpha^*$ by the first step, as $\alpha^*\eta^*x=\theta^*\mu^*x$. In $K(C)_n$ the summand $C_n$ at the place $\operatorname{id}$ lies in $N_n(K(C))$, and the other summands consist of degenerate elements. By (a) the only degenerate element in $N_n$ is $0$: a sum of terms with $\eta\ne\operatorname{id}$ is not another representation. So $N_n(K(C))=C_n$, and $d_n$ is $\partial$ there. Both identifications are natural. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: cat.simplicial.dold-kan
+requires:
+- atom: cat.simplicial.set
+  capability: apply
+  reason: Use the rules for faces and degeneracies.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $x\in N_m(A)$ and let $\mu:[k]\to[m]$ be injective.
+  title: Injective maps
+- id: s2
+  output: Each $x\in A_n$ is such a sum.
+  title: Existence
+- id: s3
+  output: The sum is unique.
+  title: Uniqueness
+  after:
+  - s1
+- id: s4
+  output: For a complex $C$ let $K(C)_n=\bigoplus_\eta C_m$ over the surjective $\eta:[n]\to[m]$.
+  title: A simplicial group from a complex
+- id: s5
+  output: Part (b) holds.
+  title: The equivalence
+  after:
+  - s2
+  - s3
+  - s4

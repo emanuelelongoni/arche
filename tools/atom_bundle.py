@@ -179,6 +179,27 @@ def recount(cluster: str, scope: str | None = None, prefix: str | None = None) -
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def check(bundle: Path) -> int:
+    """Print what would go wrong with a bundle: unreadable atoms, unknown and repeated IDs, stock reasons."""
+    text, bad = bundle.read_text(encoding="utf-8"), []
+    for c in re.split(r"^@@ ", text, flags=re.M)[1:]:
+        try:
+            parse(c, "x-y", "docs/x.md")
+        except (SystemExit, Exception) as e:
+            bad.append(f"{c.split()[0]}: {type(e).__name__} {e}")
+    own = re.findall(r"^@@ (\S+)", text, re.M)
+    bad += [f"title ends with a full stop: {x}" for x in re.findall(r"^title: (.*\.)$", text, re.M)]
+    cited = (set(re.findall(r"^need: (\S+)", text, re.M)) | set(re.findall(r"^rel: \S+ ; (\S+)", text, re.M))
+             | set(re.findall(r"\[\[([^\]]+)\]\]", text)))
+    held = {p.stem for p in ATOMS.glob("*/*.yaml")}
+    bad += [f"unknown ID {i}" for i in sorted(cited - held - set(own))]
+    bad += [f"repeated ID {i}" for i in sorted({i for i in own if own.count(i) > 1})]
+    reasons = re.findall(r"^need: \S+ ; \S+ ; (.*)", text, re.M)
+    bad += [f"the same reason more than three times: {r}" for r in sorted({r for r in reasons if reasons.count(r) > 3})]
+    print(*bad, f"{len(own)} atoms, {len(bad)} problems", sep="\n")
+    return 1 if bad else 0
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="command", required=True)
@@ -190,11 +211,14 @@ def main() -> None:
     w.add_argument("--force", action="store_true")
     sub.add_parser("lean").add_argument("list", type=Path)
     sub.add_parser("inventory").add_argument("clusters", nargs="+")
+    sub.add_parser("check").add_argument("bundle", type=Path)
     args = ap.parse_args()
     if args.command == "inventory":
         for c in args.clusters:
             recount(c)
         return
+    if args.command == "check":
+        raise SystemExit(check(args.bundle))
     if args.command == "lean":
         n = 0
         for line in filter(str.strip, args.list.read_text(encoding="utf-8").splitlines()):

@@ -1,6 +1,6 @@
 # The atoms commission of December 2026
 
-57 families of level-0 units, selected by Opus 5.6 on 22 December 2026 at the owner's request: "Select a large number of them and create optimal tickets. Genuinely different proofs (especially a few that are conceptually illuminating) have full dignity." Each family is one ticket on GitHub. The selection of a family stands in one of the five files here, and the ticket repeats it.
+Families of level-0 units, selected by Opus 5.6 on 22 December 2026 at the owner's request: "Select a large number of them and create optimal tickets. Genuinely different proofs (especially a few that are conceptually illuminating) have full dignity." Each family is one ticket on GitHub. The selection of a family stands in one of the files here, and the ticket repeats it.
 
 | File | Families |
 |---|---|
@@ -10,6 +10,11 @@
 | [d-combinatorics-logic.md](d-combinatorics-logic.md) | T33 to T43 |
 | [e-algebra-geometry.md](e-algebra-geometry.md) | T44 to T57 |
 | [f-second-selection.md](f-second-selection.md) | T58 to T77, selected on 23 December and checked by GPT-6.3 Astra |
+| [g-third-selection.md](g-third-selection.md) | T78 to T97 |
+| [h-fourth-selection.md](h-fourth-selection.md) | W01 to W28 |
+| [i-fifth-selection.md](i-fifth-selection.md) | V01 to V24 |
+| [j-sixth-selection.md](j-sixth-selection.md) | U01 to U24 |
+| [k-seventh-selection.md](k-seventh-selection.md) | X01 to X80, for cloud sessions ([guide](cloud.md)) |
 
 ## How to read a family
 

@@ -1,0 +1,24 @@
+id: logic.proof-theory.negative
+kind: statement
+cluster: logic-proof-theory
+status: draft
+title: Classical logic inside intuitionistic logic
+gist: If alternatives and existence are expressed by negations, classical and intuitionistic logic prove the same.
+body: |-
+  For a formula $A$ define $A^N$ by $P^N=\neg\neg P$ for atoms, $\bot^N=\bot$,
+  $$(A\land B)^N=A^N\land B^N,\quad(A\to B)^N=A^N\to B^N,\quad(\forall x\,A)^N=\forall x\,A^N,$$
+  $$(A\lor B)^N=\neg(\neg A^N\land\neg B^N),\quad(\exists x\,A)^N=\neg\forall x\,\neg A^N.$$
+
+  (Gödel, Gentzen) $\Gamma\vdash_cA$ if and only if $\Gamma^N\vdash_iA^N$. In particular, if classical logic could derive $\bot$ from $\Gamma$, intuitionistic logic could derive it from $\Gamma^N$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.proof-theory.intuitionistic
+  capability: read
+  reason: Know both kinds of deduction.
+relations:
+- relation: generalises
+  target: logic.lambda.glivenko
+  reason: For propositions two negations in front are enough, with quantifiers they are not.

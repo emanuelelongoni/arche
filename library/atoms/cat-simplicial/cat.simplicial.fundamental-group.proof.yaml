@@ -1,0 +1,65 @@
+id: cat.simplicial.fundamental-group.proof
+kind: proof
+cluster: cat-simplicial
+status: draft
+title: Three faces of a tetrahedron give the fourth
+gist: Every law follows by filling a tetrahedron three of whose faces are known.
+body: |-
+  *The idea*
+
+  Name the edges of a tetrahedron with the corners $0,1,2,3$, all equal to $x$: $01=a$, $12=b$, $23=c$, $02=d$, $13=e$, $03=h$.
+
+  *The argument*
+
+  *Step 1.* If three of the four statements $(a,b,d)$, $(b,c,e)$, $(a,e,h)$, $(d,c,h)\in T$ hold, then so does the fourth. The three triangles form a horn in dimension $3$. The missing face of a filler is the fourth triangle. Further $(f,1,f)$ and $(1,f,f)\in T$, shown by $s_1f$ and $s_0f$.
+
+  *Step 2.* $\sim$ is an equivalence relation. It is reflexive. Let $(f,1,g)\in T$. With $a=f$, $b=c=e=1$, $d=g$, $h=f$ the first three statements hold, so $(g,1,f)\in T$. If also $(g,1,k)\in T$, take $h=k$ instead. The first, the second and the fourth hold, so $(f,1,k)\in T$.
+
+  *Step 3.* For loops $f,g$ there is $h$ with $(f,g,h)\in T$, and its class depends only on the classes of $f$ and $g$. The existence is a horn in dimension $2$. Take $a=f$, $b=e=g$, $c=1$, $d=h$ and $h'$ for the last edge: as $(g,1,g)\in T$, of the three statements $(f,g,h)$, $(f,g,h')$, $(h,1,h')$ any two imply the third. So the $h$ form exactly one class. If $(f,g,h)\in T$ and $g\sim g'$, take $a=f$, $b=g$, $c=1$, $d=h$, $e=g'$ and the last edge $h$. This gives $(f,g',h)\in T$. If $f\sim f'$, take $a=f$, $b=1$, $c=e=g$, $d=f'$ and the last edge $h$. This gives $(f',g,h)\in T$.
+
+  *Step 4.* Part (a) holds. Given $a,b,c$ choose $d,e,h$ with the first three statements in the first step. The fourth one says $([a][b])[c]=[h]=[a]([b][c])$. The class of $1$ is neutral. Fillers of $\Lambda_0[2]$ and $\Lambda_2[2]$ give for each $f$ loops $g,g'$ with $(f,g,1)$ and $(g',f,1)\in T$.
+
+  *Step 5.* Part (b) holds. A continuous map of a triangle with the sides $f,g,h$ exists exactly if the path $f$ followed by $g$ can be deformed into $h$ with fixed ends. In a nerve $(f,g,h)\in T$ means $h=gf$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: cat.simplicial.fundamental-group
+requires:
+- atom: cat.simplicial.set
+  capability: apply
+  reason: Fill horns.
+- atom: cat.simplicial.nerve
+  capability: apply
+  reason: Know fillers in the nerve of a groupoid.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If three of the four statements $(a,b,d)$, $(b,c,e)$, $(a,e,h)$, $(d,c,h)\in T$ hold, then so does the
+    fourth.
+  title: The rule
+- id: s2
+  output: $\sim$ is an equivalence relation.
+  title: An equivalence relation
+  after:
+  - s1
+- id: s3
+  output: For loops $f,g$ there is $h$ with $(f,g,h)\in T$, and its class depends only on the classes of $f$ and
+    $g$.
+  title: The product is defined
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Part (a) holds.
+  title: The group
+  after:
+  - s1
+  - s3
+- id: s5
+  output: Part (b) holds.
+  title: Examples

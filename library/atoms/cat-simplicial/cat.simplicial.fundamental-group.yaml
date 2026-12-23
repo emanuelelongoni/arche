@@ -1,0 +1,24 @@
+id: cat.simplicial.fundamental-group
+kind: statement
+cluster: cat-simplicial
+status: draft
+title: Loops in a Kan complex
+gist: In a Kan complex the loops at a corner form a group, and all laws of a group are read from tetrahedra.
+body: |-
+  Let $X$ be a Kan complex and $x\in X_0$. A *loop* is $f\in X_1$ with $d_0f=d_1f=x$, and $1$ is the loop $s_0x$. For loops $f,g,h$ write $(f,g,h)\in T$ if there is $\sigma\in X_2$ with $d_2\sigma=f$, $d_0\sigma=g$ and $d_1\sigma=h$. Write $f\sim g$ if $(f,1,g)\in T$.
+
+  (a) $\sim$ is an equivalence relation, and the classes of loops form a group $\pi_1(X,x)$ with $[f][g]=[h]$ for $(f,g,h)\in T$.
+
+  (b) For $X=\operatorname{Sing}(T)$ this is the fundamental group of the space $T$ at $x$. For the nerve of a groupoid it is the group of the automorphisms of the object $x$, with the opposite order of composition.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.simplicial.set
+  capability: read
+  reason: Know Kan complexes.
+relations:
+- relation: generalises
+  target: top.loops.group
+  reason: The loops in a space are the case of its simplicial set of simplices.

@@ -1,0 +1,40 @@
+id: x.cat.simplicial.two-elements.solution
+kind: solution
+cluster: cat-simplicial
+status: draft
+title: One new simplex in each dimension
+gist: A string without identities can only repeat the element g, and the triangle glues a disc along the loop run
+  through twice.
+body: |-
+  *The answer*
+
+  There are $2^n$ simplices, exactly one of them is not degenerate, and the subset is the projective plane.
+
+  *The argument*
+
+  *Step 1.* The numbers are right. An $n$-simplex is a string of $n$ elements of the group. A string is of the form $s_iy$ exactly if it contains $1$. So only $(g,g,\ldots,g)$ is not degenerate.
+
+  *Step 2.* The subset is the projective plane. Every point of the realisation of the simplices of dimension at most $2$ lies in the image of a simplex that is not degenerate: one point, one edge $g$, which is a loop $e$, and one triangle $(g,g)$. The edges of the triangle are $x_{01}=g$, $x_{12}=g$ and $x_{02}=g^2=1$, which is degenerate. So the side $02$ is shrunk to the point. This gives a disc whose border is glued to $e$ by running through it twice, that is the projective plane. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.cat.simplicial.two-elements
+requires:
+- atom: cat.simplicial.nerve
+  capability: apply
+  reason: Describe simplices as strings.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The numbers are right.
+  title: Counting
+- id: s2
+  output: The subset is the projective plane.
+  title: Dimension two
+  after:
+  - s1

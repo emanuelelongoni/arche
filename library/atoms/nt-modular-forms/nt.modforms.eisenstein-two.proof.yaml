@@ -17,7 +17,7 @@ body: |-
   $$\sum_{m\ne0}\Bigl(\frac1{mz-N}-\frac1{mz+N}\Bigr)=\frac2z\sum_{m=1}^\infty\Bigl(\frac1{m-w}-\frac1{m+w}\Bigr)=\frac2z\Bigl(\frac1w-\pi\cot\pi w\Bigr),\qquad w=\frac Nz.$$
   For $N\to\infty$ we have $\operatorname{Im}w\to-\infty$, so $\frac1w\to0$ and $\cot\pi w\to i$.
 
-  *Step 3.* The theorem holds. The differences $\frac1{(mz+n)^2}-\frac1{(mz+n-1)(mz+n)}=\frac{-1}{(mz+n)^2(mz+n-1)}$ have an absolutely convergent double sum. So their sum does not depend on the order, and $G-H=G^*-H^*$. So $G^*=G-\frac{2\pi i}z$ and $G(-\frac1z)=z^2G(z)-2\pi iz$. Multiply by $\frac3{\pi^2}$, and use $-\frac{6i}\pi=\frac6{\pi i}$. $\blacksquare$
+  *Step 3.* The theorem holds. The pair $(m,n)=(0,1)$ has a term only in $G$ and $G^*$, and it contributes $1$ to both differences $G-H$ and $G^*-H^*$. For the other pairs the differences $\frac1{(mz+n)^2}-\frac1{(mz+n-1)(mz+n)}=\frac{-1}{(mz+n)^2(mz+n-1)}$ have an absolutely convergent double sum. So their sum does not depend on the order, and $G-H=G^*-H^*$. So $G^*=G-\frac{2\pi i}z$ and $G(-\frac1z)=z^2G(z)-2\pi iz$. Multiply by $\frac3{\pi^2}$, and use $-\frac{6i}\pi=\frac6{\pi i}$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -47,3 +47,9 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/ModularForms/EisensteinTwo.lean
+  declaration: Arche.Lessons.ModularForms.EisensteinTwo.transformation
+  scope: Both generator laws follow from the Fourier series and comparison of the two iterated sums after an absolutely
+    summable correction. The shifted telescope uses Mathlib’s symmetric-sum limits and totalized reciprocals, with
+    the two exceptional values corrected explicitly.

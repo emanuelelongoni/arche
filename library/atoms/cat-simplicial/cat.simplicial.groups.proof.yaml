@@ -1,0 +1,45 @@
+id: cat.simplicial.groups.proof
+kind: proof
+cluster: cat-simplicial
+status: draft
+title: Correct one face after the other
+gist: Multiply by a degenerate simplex that repairs one face and does not change those that are already right.
+body: |-
+  *The idea*
+
+  If $d_rw$ is wrong, multiply $w$ by $s_r\bigl((d_rw)^{-1}y_r\bigr)$. As $d_rs_r=1$, the new face is $y_r$.
+
+  *The argument*
+
+  Let $y_i$, $i\ne k$, be a horn in $G_{n-1}$, so $d_iy_j=d_{j-1}y_i$ for $i<j$.
+
+  *Step 1.* There is $w\in G_n$ with $d_iw=y_i$ for all $i<k$. Begin with $w=1$. Let $r<k$ and suppose that $d_iw=y_i$ for $i<r$. Let $z=(d_rw)^{-1}y_r$ and replace $w$ by $w\,s_r(z)$. Then $d_r$ is right. For $i<r$ we have $d_is_r(z)=s_{r-1}(d_iz)$ and
+  $$d_iz=(d_id_rw)^{-1}d_iy_r=(d_{r-1}d_iw)^{-1}d_iy_r=(d_{r-1}y_i)^{-1}d_iy_r=1.$$
+  So the faces $i<r$ do not change.
+
+  *Step 2.* There is $w$ with $d_iw=y_i$ for all $i\ne k$. Begin with the $w$ of the first step and take $r=n,n-1,\ldots,k+1$. Suppose that $d_iw=y_i$ for $i<k$ and for $i>r$. Let $z=(d_rw)^{-1}y_r$ and replace $w$ by $w\,s_{r-1}(z)$. As $d_rs_{r-1}=1$, $d_r$ is right. For $i<k\le r-1$ we have $d_is_{r-1}(z)=s_{r-2}(d_iz)=1$ as in the first step. For $i>r$ we have $d_is_{r-1}(z)=s_{r-1}(d_{i-1}z)$ and
+  $$d_{i-1}z=(d_{i-1}d_rw)^{-1}d_{i-1}y_r=(d_rd_iw)^{-1}d_{i-1}y_r=(d_ry_i)^{-1}d_{i-1}y_r=1.$$
+  So the other faces do not change. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: cat.simplicial.groups
+requires:
+- atom: cat.simplicial.set
+  capability: apply
+  reason: Use the rules for faces and degeneracies.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $w\in G_n$ with $d_iw=y_i$ for all $i<k$.
+  title: Faces before the gap
+- id: s2
+  output: There is $w$ with $d_iw=y_i$ for all $i\ne k$.
+  title: Faces after the gap
+  after:
+  - s1

@@ -1,0 +1,48 @@
+id: logic.proof-theory.existence.proof
+kind: proof
+cluster: logic-proof-theory
+status: draft
+title: Formulas that keep their promises
+gist: Define when a closed formula is supported, so that a supported alternative has a provable side, and show that
+  all theorems are supported.
+body: |-
+  *The idea*
+
+  (Kleene) Mix provability with a reading of the connectives as promises.
+
+  *The argument*
+
+  *Step 1.* Define by induction when a closed formula is *supported*. An atom or $\bot$ is supported if it is provable. $A\land B$ is supported if both are. $A\lor B$ is supported if $A$ is supported and provable or $B$ is. $A\to B$ is supported if the following holds: if $A$ is supported and provable, then $B$ is supported. $\forall x\,A(x)$ is supported if all $A(t)$ with closed $t$ are. $\exists x\,A(x)$ is supported if for some closed $t$ the formula $A(t)$ is supported and provable. The formula $\bot$ is not supported, since it is false in every structure and so not provable.
+
+  *Step 2.* Let $\Gamma\vdash_iA$, and insert closed terms for all free variables such that the formulas in $\Gamma$ become supported and provable. Then $A$ becomes supported. Use induction on the deduction. Note that $A$ also becomes provable, because the inserted $\Gamma$ is provable. For the rule that introduces $\to$: if $\Gamma,A\vdash B$ and $A$ becomes supported and provable, then $B$ becomes supported by induction. The rule that uses $\to$ holds by definition, since $A$ is also provable. If $C$ follows from $A\lor B$, one of the two is supported and provable, and the corresponding deduction of $C$ applies. For the introduction of $\forall$ insert each closed term for $y$. If $C$ follows from $\exists x\,A(x)$, there is a closed $t$ with $A(t)$ supported and provable. Insert $t$ for $y$. In the introduction of $\exists$ and $\lor$ use that the premise is supported and provable. The rule for $\bot$ has a premise that cannot become supported. The other rules are clear.
+
+  *Step 3.* The two parts hold. If $\vdash_iA\lor B$, then $A\lor B$ is supported by the second step, so $A$ or $B$ is provable. If $\vdash_i\exists x\,C(x)$, some $C(t)$ is provable. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.proof-theory.existence
+requires:
+- atom: logic.proof-theory.intuitionistic
+  capability: apply
+  reason: Go through the rules.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Define by induction when a closed formula is *supported*.
+  title: Supported formulas
+- id: s2
+  output: Let $\Gamma\vdash_iA$, and insert closed terms for all free variables such that the formulas in $\Gamma$
+    become supported and provable.
+  title: Theorems are supported
+  after:
+  - s1
+- id: s3
+  output: The two parts hold.
+  title: The two parts
+  after:
+  - s2

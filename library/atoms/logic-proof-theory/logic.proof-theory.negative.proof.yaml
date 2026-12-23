@@ -1,0 +1,45 @@
+id: logic.proof-theory.negative.proof
+kind: proof
+cluster: logic-proof-theory
+status: draft
+title: Translated formulas lose nothing by two negations
+gist: For translated formulas the classical rule can be derived intuitionistically, and all other rules are translated
+  one by one.
+body: |-
+  *The idea*
+
+  $\neg\neg\neg A$ and $\neg A$ are intuitionistically equivalent. So negated statements are already stable.
+
+  *The argument*
+
+  *Step 1.* For every $A$ we have $\neg\neg A^N\vdash_iA^N$. First, $\neg\neg\neg B\vdash_i\neg B$: from $B$ follows $\neg\neg B$, which contradicts $\neg\neg\neg B$. This settles atoms, $\lor$ and $\exists$, whose translations are negations, and $\neg\neg\bot\vdash_i\bot$, since $\neg\bot$ is provable. If $\neg\neg(A^N\land B^N)$, then $\neg\neg A^N$ and $\neg\neg B^N$, and so $A^N$ and $B^N$ by induction. If $\neg\neg(A^N\to B^N)$ and $A^N$, then $\neg\neg B^N$, so $B^N$. If $\neg\neg\forall x\,A^N$, then $\neg\neg A^N(y)$ for a new $y$, so $A^N(y)$, and $\forall x\,A^N$.
+
+  *Step 2.* If $\Gamma\vdash_cA$, then $\Gamma^N\vdash_iA^N$. Use induction on the deduction. The rules for $\land,\to,\bot,\forall$ are translated into themselves. The classical rule is the first step. From $A^N$ follows $\neg(\neg A^N\land\neg B^N)$, and from $A^N(t)$ follows $\neg\forall x\,\neg A^N$. Suppose $\Gamma^N,A^N\vdash_iC^N$ and $\Gamma^N,B^N\vdash_iC^N$. If $\neg C^N$, then $\neg A^N$ and $\neg B^N$. So $(A\lor B)^N$ and $\neg C^N$ contradict each other, so $\neg\neg C^N$, and $C^N$ by the first step. The rule that uses $\exists$ is treated in the same way: from $\neg C^N$ follows $\neg A^N(y)$ for a new $y$, so $\forall x\,\neg A^N$.
+
+  *Step 3.* If $\Gamma^N\vdash_iA^N$, then $\Gamma\vdash_cA$. Every intuitionistic deduction is a classical one, and classically $A$ and $A^N$ are equivalent, by induction on $A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.proof-theory.negative
+requires:
+- atom: logic.proof-theory.intuitionistic
+  capability: apply
+  reason: Go through the rules.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $A$ we have $\neg\neg A^N\vdash_iA^N$.
+  title: Two negations
+- id: s2
+  output: If $\Gamma\vdash_cA$, then $\Gamma^N\vdash_iA^N$.
+  title: Translation of deductions
+  after:
+  - s1
+- id: s3
+  output: If $\Gamma^N\vdash_iA^N$, then $\Gamma\vdash_cA$.
+  title: The converse

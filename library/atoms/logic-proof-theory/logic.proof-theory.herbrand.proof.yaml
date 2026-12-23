@@ -1,0 +1,43 @@
+id: logic.proof-theory.herbrand.proof
+kind: proof
+cluster: logic-proof-theory
+status: draft
+title: A structure made of terms
+gist: If no finite disjunction is enough, compactness gives truth values that refute all instances at once, and
+  the terms themselves become a counterexample.
+body: |-
+  *The idea*
+
+  Closed terms can serve as the elements of a structure.
+
+  *The argument*
+
+  *Step 1.* If there are such tuples, $\exists x\,\varphi(x)$ is true in every structure. In a structure the closed atoms have truth values, so some $\varphi(t^i)$ is true.
+
+  *Step 2.* If there are no such tuples, $\exists x\,\varphi(x)$ is false in some structure. For each finite set of tuples there are truth values of the closed atoms for which all $\neg\varphi(t^i)$ are true. They define a structure on the set of the closed terms, in which each closed term denotes itself. So each finite set of the sentences $\neg\varphi(t)$ has a model. By [[logic.models.compactness]] all these sentences have a common model $N$. Let $M$ be the structure on the closed terms in which a closed atom is true exactly if it is true in $N$. In $M$ all $\varphi(t)$ are false, and the tuples $t$ are all tuples of elements.
+
+  *Step 3.* Part (b) holds. If $\exists x\,\forall y\,\varphi(x,y)$ is true in a structure with a function $f$, then $\varphi(x,f(x))$ is true for the same $x$. Conversely, if it is false in a structure $M$, for each $x$ there is $y$ with $\varphi(x,y)$ false. Choose one and call it $f(x)$. Then $\exists x\,\varphi(x,f(x))$ is false. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.proof-theory.herbrand
+requires:
+- atom: logic.models.compactness
+  capability: apply
+  reason: Combine infinitely many conditions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If there are such tuples, $\exists x\,\varphi(x)$ is true in every structure.
+  title: From examples to validity
+- id: s2
+  output: If there are no such tuples, $\exists x\,\varphi(x)$ is false in some structure.
+  title: From validity to examples
+- id: s3
+  output: Part (b) holds.
+  title: A function for a quantifier

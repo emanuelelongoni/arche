@@ -15,7 +15,7 @@ body: |-
 
   *Step 2.* Part (b) holds. Choose $\varphi$ with $\varphi(b)=0$. Leave out the row and the column of $b$ in the equations. This is a system with the matrix $L^{(b)}$. By [[comb.graphs.matrix-tree]] $\det L^{(b)}=\tau>0$. By Cramer's rule $\varphi(a)=\frac{\det L^{(ab)}}\tau$, where the rows and columns of $a$ and $b$ are left out in $L^{(ab)}$.
 
-  Now unite $a$ and $b$ to one vertex $c$, and give the pair $cx$ the weight $w_{ax}+w_{bx}$, where $w$ is $1$ for edges and $0$ otherwise. The matrix of these weights without the row and column of $c$ is $L^{(ab)}$ too. So its determinant is the sum over the trees $T$ of the new graph of the products of the weights. Multiply out: for each edge $cx$ of $T$ choose one of the edges $ax$ and $bx$ of $G$. This gives exactly the sets of edges that $\tau_{ab}$ counts.
+  Now unite $a$ and $b$ to one vertex $c$, and give the pair $cx$ the weight $w_{ax}+w_{bx}$, where $w$ is $1$ for edges and $0$ otherwise. The Laplace matrix with these weights has the sum of the weights at $x$ in the diagonal place of $x$ and minus the weight of $xy$ in the place $xy$. Without the row and the column of $c$ it is $L^{(ab)}$ too. So its determinant is the sum over the trees $T$ of the new graph of the products of the weights. Multiply out: for each edge $cx$ of $T$ choose one of the edges $ax$ and $bx$ of $G$. This gives exactly the sets of edges that $\tau_{ab}$ counts.
 
   *Step 3.* Part (c) holds. If one removes the edge $ab$ from a spanning tree that contains it, one gets a set of the kind that $\tau_{ab}$ counts, and conversely. So $\tau_{ab}$ is the number of the spanning trees that contain $ab$. The sum of these numbers over all edges counts each spanning tree $n-1$ times. $\blacksquare$
 source:

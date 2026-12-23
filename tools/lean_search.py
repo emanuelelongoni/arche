@@ -160,6 +160,13 @@ def show(rows: list[tuple], lib: str) -> None:
         print(f"  [{lib}] {statement[:260]}\n      {place}" + (f"  -- {doc[:150]}" if doc else ""))
 
 
+def close(row: tuple, query: list[str]) -> bool:
+    """At least half of the words of the query, and at least two of them, occur in the row."""
+    text = f"{words(row[0])} {row[1]} {row[2]}".lower()
+    found = sum(w[:6].rstrip("es") in text for w in query)
+    return found >= max(min(2, len(query)), (len(query) + 1) // 2)
+
+
 def scout(ids: list[str], bases: dict, n: int) -> None:
     import yaml
     atoms = {p.stem: p for p in (ROOT / "library/atoms").glob("*/*.yaml")}
@@ -174,6 +181,7 @@ def scout(ids: list[str], bases: dict, n: int) -> None:
     for key in atoms:
         if ".proof" in key:
             proofs.setdefault(key.split(".proof")[0], []).append(key)
+    shown: set[str] = set()
     for key in ids:
         atom = load(key)
         if not atom:
@@ -190,9 +198,12 @@ def scout(ids: list[str], bases: dict, n: int) -> None:
             text = f"{step.get('title', '')} {step.get('output', '')}"
             query = terms(text)[:9]
             if query:
-                print(f"\n## {step.get('id', 'title')}: {step.get('title', '')}  [{' '.join(query)}]")
+                print(f"## {step.get('id', 'title')}: {step.get('title', '')}")
                 for lib, db in bases.items():
-                    show(hits(db, lib, query, n), lib)
+                    good = [h for h in hits(db, lib, query, 5 * n) if h[0] not in shown and close(h, query)]
+                    for name, _, doc, place in good[:n]:
+                        shown.add(name)
+                        print(f"  [{lib}] {name} ({place.split(':')[0]})" + (f"  -- {doc[:110]}" if doc else ""))
 
 
 def as_list(value) -> list[dict]:

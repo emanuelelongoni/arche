@@ -44,3 +44,9 @@ def test_repeats_need_the_same_statement_and_proof(tmp_path):
     c.write_text(f"theorem three (m : Nat) : True := {long}\n  trivial\n")
     (lines, places), = lean_repeats.repeats([a, b, c])
     assert [n for _, n in places] == ["one", "two"] and lines > 10
+
+
+def test_scouting_keeps_only_close_hits():
+    query = ["singular", "values", "trace", "matrices"]
+    assert lean_search.close(("Matrix.trace_singularValues", "theorem", ""), query)
+    assert not lean_search.close(("Finset.trace", "def Finset.trace", ""), query)

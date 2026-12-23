@@ -1,0 +1,40 @@
+id: top.degree.essential.proof
+kind: proof
+cluster: top-degree
+status: draft
+title: Put the deformation into a collar
+gist: A field without zeros inside a smaller ball is continued by the deformation, and an odd field without zeros
+  would give a forbidden map on a sphere.
+body: |-
+  *The idea*
+
+  Glue continuous maps along spheres.
+
+  *The argument*
+
+  Let the ball have the centre $0$ and the radius $1$.
+
+  *Step 1.* Part (a) holds. Let $F$ be a continuation of $H(1,\cdot)$ without a zero. Let $F'(x)=F(2x)$ for $|x|\le\frac12$ and $F'(x)=H\bigl(2-2|x|,\frac x{|x|}\bigr)$ for $\frac12\le|x|\le1$. Both agree for $|x|=\frac12$. So $F'$ is a continuation of $H(0,\cdot)$ without a zero, and $H(0,\cdot)$ is not essential.
+
+  *Step 2.* Part (b) holds. Let $F$ be a continuation of $h$ without a zero. For $(y,s)\in S^n\subseteq\mathbb R^n\times\mathbb R$ let $G(y,s)=F(y)$ for $s\ge0$ and $G(y,s)=-F(-y)$ for $s\le0$. For $s=0$ both agree, as $h$ is odd. So $G:S^n\to\mathbb R^n$ is continuous with $G(-z)=-G(z)$ and has no zero. By [[geo.discrete.borsuk-ulam]] there is $z$ with $G(z)=G(-z)=-G(z)$, so $G(z)=0$, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: top.degree.essential
+requires:
+- atom: geo.discrete.borsuk-ulam
+  capability: apply
+  reason: Exclude an odd map without zeros.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Deformations
+- id: s2
+  output: Part (b) holds.
+  title: Odd fields

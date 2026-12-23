@@ -1,0 +1,48 @@
+id: top.degree.compact-maps.proof
+kind: proof
+cluster: top-degree
+status: draft
+title: Finitely many values are almost enough
+gist: Round the values to the convex hull of finitely many points, use Brouwer's theorem there and pass to the limit.
+body: |-
+  *The idea*
+
+  A compact set is within $\varepsilon$ of a finite set.
+
+  *The argument*
+
+  *Step 1.* Let $K$ be compact and $\varepsilon>0$. There are $y_1,\ldots,y_k\in K$ and a continuous $P:K\to\operatorname{conv}\{y_1,\ldots,y_k\}$ with $\|P(y)-y\|<\varepsilon$. Choose the $y_i$ such that each $y\in K$ has a distance smaller than $\varepsilon$ from some $y_i$. Let $a_i(y)=\max(0,\varepsilon-\|y-y_i\|)$ and $P(y)=\frac{\sum a_i(y)y_i}{\sum a_i(y)}$. This is a mean of points with a distance smaller than $\varepsilon$ from $y$.
+
+  *Step 2.* Part (a) holds. Let $T(C)\subseteq K\subseteq C$. For $\varepsilon=\frac1j$ let $P$ be as in the first step and $F\subseteq C$ the convex hull of the $y_i$. It is a compact convex set in a space of finite dimension, and $P\circ T$ maps $F$ to $F$. By [[top.simplicial.brouwer]] there is $x_j\in F$ with $P(T(x_j))=x_j$. So $\|T(x_j)-x_j\|<\frac1j$. A subsequence of the $T(x_j)$ converges to some $x\in K$. The $x_j$ of this subsequence converge to $x$ too, and $T(x)=x$.
+
+  *Step 3.* Part (b) holds. For $X=\{0\}$ this is clear. Suppose that there is neither a fixed point on $\partial\Omega$ nor a solution as in the second case. Let $A$ be the set of the $x\in\overline\Omega$ with $x=\lambda T(x)$ for some $\lambda\in[0,1]$. It contains $0$, it is closed, as $[0,1]$ is compact, and $A\cap\partial\Omega=\varnothing$. Let
+  $$\eta(x)=\frac{\operatorname{dist}(x,\partial\Omega)}{\operatorname{dist}(x,\partial\Omega)+\operatorname{dist}(x,A)},$$
+  so $\eta=1$ on $A$ and $\eta=0$ on $\partial\Omega$. Let $R(x)=\eta(x)T(x)$ for $x\in\overline\Omega$ and $R(x)=0$ for $x\notin\Omega$. This is a continuous map $X\to X$. If $T(\overline\Omega)\subseteq K$ with compact $K$, the values of $R$ lie in $\{0\}\cup\{\lambda y:0\le\lambda\le1,y\in K\}$, which is compact. By (a) with $C=X$ there is $x=R(x)$. If $x\notin\Omega$, then $x=0\in\Omega$, a contradiction. So $x=\eta(x)T(x)$, $x\in A$, $\eta(x)=1$ and $x=T(x)$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: top.degree.compact-maps
+requires:
+- atom: top.simplicial.brouwer
+  capability: apply
+  reason: Find fixed points in finite dimensions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $K$ be compact and $\varepsilon>0$.
+  title: Rounding
+- id: s2
+  output: Part (a) holds.
+  title: Schauder's theorem
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: The alternative
+  after:
+  - s2

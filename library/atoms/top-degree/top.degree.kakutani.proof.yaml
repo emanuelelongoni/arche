@@ -1,0 +1,43 @@
+id: top.degree.kakutani.proof
+kind: proof
+cluster: top-degree
+status: draft
+title: Average nearby choices
+gist: Choose one value at finitely many places, interpolate continuously, and let the places become dense.
+body: |-
+  *The idea*
+
+  A continuous choice $f(x)\in F(x)$ need not exist, but there is almost one.
+
+  *The argument*
+
+  *Step 1.* For each $m\ge1$ there are $x_m\in K$, numbers $\lambda_{m,j}\ge0$ with $\sum_{j=0}^n\lambda_{m,j}=1$ and points $z_{m,j}\in K$, $y_{m,j}\in F(z_{m,j})$ for $0\le j\le n$ with $|z_{m,j}-x_m|<\frac1m$ and $x_m=\sum_j\lambda_{m,j}y_{m,j}$. Choose $z_1,\ldots,z_k\in K$ such that each point of $K$ has a distance smaller than $\frac1m$ from one of them, and $y_i\in F(z_i)$. Let $a_i(x)=\max(0,\frac1m-|x-z_i|)$ and $f(x)=\frac{\sum a_i(x)y_i}{\sum a_i(x)}$. This is a continuous map $K\to K$. Let $x_m$ be a fixed point. It is a convex combination of the $y_i$ with $|z_i-x_m|<\frac1m$. By [[geo.convex.caratheodory]] $n+1$ of them are enough, where we allow repetitions.
+
+  *Step 2.* There is $x\in F(x)$. For a subsequence $x_m\to x$, $\lambda_{m,j}\to\lambda_j$ and $y_{m,j}\to y_j$ for all $j$. Then also $z_{m,j}\to x$. As the graph is closed, $y_j\in F(x)$. So $x=\sum\lambda_jy_j\in F(x)$, since $F(x)$ is convex. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: top.degree.kakutani
+requires:
+- atom: top.simplicial.brouwer
+  capability: apply
+  reason: Find a fixed point of the interpolation.
+- atom: geo.convex.caratheodory
+  capability: apply
+  reason: Use a bounded number of points in each mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For each $m\ge1$ there are $x_m\in K$, numbers $\lambda_{m,j}\ge0$ with $\sum_{j=0}^n\lambda_{m,j}=1$
+    and points $z_{m,j}\in K$, $y_{m,j}\in F(z_{m,j})$ for $0\le j\le n$ with $|z_{m,j}-x_m|<\frac1m$ and $x_m=\sum_j\lambda_{m,j}y_{m,j}$.
+  title: An interpolation
+- id: s2
+  output: There is $x\in F(x)$.
+  title: The limit
+  after:
+  - s1

@@ -1,0 +1,27 @@
+id: top.degree.false-infinite.witness
+kind: witness
+cluster: top-degree
+status: draft
+title: Shift, and fill the first place
+gist: A shift makes room for a number that brings every vector to the border, and a fixed point would be a constant
+  sequence.
+body: |-
+  (Kakutani) Let $T(x)=\bigl(\sqrt{1-\|x\|^2},x_1,x_2,\ldots\bigr)$. Then $\|T(x)\|^2=1-\|x\|^2+\|x\|^2=1$, so $T$ maps $\overline B$ to its border. It is continuous, since
+  $$\|T(x)-T(y)\|^2=\bigl(\sqrt{1-\|x\|^2}-\sqrt{1-\|y\|^2}\bigr)^2+\|x-y\|^2.$$
+  Suppose $T(x)=x$. Then $\|x\|=1$, so $x_1=\sqrt{1-1}=0$, and $x_{i+1}=x_i$ for all $i$. So $x=0$, a contradiction.
+
+  *What is true*
+
+  By [[top.degree.compact-maps]] there is a fixed point if the values of the map lie in a compact set. The values of $T$ do not: the images of the unit vectors $e_1,e_2,\ldots$ are $e_2,e_3,\ldots$, which have the distance $\sqrt2$ from each other. The example also gives a retraction of the infinite-dimensional ball to its border: send $x$ to the point where the ray from $T(x)$ through $x$ leaves the ball.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+refutes: top.degree.false-infinite
+requires:
+- atom: top.degree.false-infinite
+  capability: read
+  reason: Look for a map that uses the infinitely many places.
+parts:
+- id: what-is-true
+  title: What is true

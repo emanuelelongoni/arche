@@ -1,0 +1,46 @@
+id: x.top.degree.coercive.solution
+kind: solution
+cluster: top-degree
+status: draft
+title: Compare with the identity on a large sphere
+gist: On a large sphere the segment from the field to the identity avoids zero.
+body: |-
+  *The answer*
+
+  Use $H(t,x)=(1-t)x+t(f(x)-p)$ on a large ball.
+
+  *The argument*
+
+  *Step 1.* There is $R>0$ with $H(t,x)\ne0$ for $|x|=R$ and $0\le t\le1$. Choose $R$ with $f(x)\cdot x>|p||x|$ for $|x|=R$. Then $(f(x)-p)\cdot x>0$ and $H(t,x)\cdot x>0$.
+
+  *Step 2.* There is $x$ with $f(x)=p$. For the ball $B$ with the radius $R$ we have $\deg(f-p,B,0)=\deg(x,B,0)=1$ by [[top.degree.degree]] (b).
+
+  *Step 3.* The conclusion holds. If $|g|\le c$ and $f(x)=x+g(x)$, then $f(x)\cdot x\ge|x|^2-c|x|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.top.degree.coercive
+requires:
+- atom: top.degree.degree
+  capability: apply
+  reason: Deform a field into the identity.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $R>0$ with $H(t,x)\ne0$ for $|x|=R$ and $0\le t\le1$.
+  title: A large sphere
+- id: s2
+  output: There is $x$ with $f(x)=p$.
+  title: The value is attained
+  after:
+  - s1
+- id: s3
+  output: The conclusion holds.
+  title: The example
+  after:
+  - s2

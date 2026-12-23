@@ -1,0 +1,81 @@
+id: top.degree.degree.proof
+kind: proof
+cluster: top-degree
+status: draft
+title: Count with an integral
+gist: An integral over a bump function changes neither when the map is deformed nor when the bump gets thinner,
+  and in the limit it counts solutions.
+body: |-
+  *The idea*
+
+  Let $\varphi\ge0$ be a smooth function on $\mathbb R^n$ with $\varphi(y)=0$ for $|y|\ge1$ and $\int\varphi=1$. For smooth $g:\mathbb R^n\to\mathbb R^n$ with $|g|>1$ on $\partial\Omega$ let
+  $$I(g)=\int_\Omega\varphi(g(x))\det Dg(x)\,dx.$$
+
+  *The argument*
+
+  *Step 1.* If $G:\mathbb R\times\mathbb R^n\to\mathbb R^n$ is smooth with $|G(t,x)|>1$ for $t\in[0,1]$ and $x\in\partial\Omega$, then $I(G(0,\cdot))=I(G(1,\cdot))$. The form $\omega=\varphi\,dy_1\wedge\cdots\wedge dy_n$ has the derivative $0$, so $d(G^*\omega)=0$. Write
+  $$G^*\omega=a(t,x)\,dx_1\wedge\cdots\wedge dx_n+\sum_ib_i(t,x)\,dt\wedge dx_1\wedge\cdots\widehat{dx_i}\cdots\wedge dx_n.$$
+  Then $a(t,x)=\varphi(G(t,x))\det D_xG(t,x)$, and $d(G^*\omega)=0$ says $\frac{\partial a}{\partial t}=\sum_i\pm\frac{\partial b_i}{\partial x_i}$. The points $x\in\overline\Omega$ with $|G(t,x)|\le1$ for some $t\in[0,1]$ form a compact subset of $\Omega$. Outside it $a$ and all $b_i$ are $0$ in $\Omega$. So $\int_\Omega\frac{\partial b_i}{\partial x_i}\,dx=0$, by integrating over $x_i$ first, and $\int_\Omega a\,dx$ is constant.
+
+  *Step 2.* Let $g$ be smooth with $g\ne0$ on $\partial\Omega$ and $\det Dg(x)\ne0$ for all zeros $x\in\Omega$. Then there are finitely many zeros in $\Omega$, and for all large $\lambda$ the number $I(\lambda g)$ is the sum of the signs of $\det Dg$ at the zeros. The zeros in $\overline\Omega$ form a compact set, and by the inverse function theorem each is isolated. So they are finitely many, $x_1,\ldots,x_k$, and there are $\rho>0$ and disjoint open $V_i\ni x_i$ in $\Omega$ that $g$ maps bijectively, with a smooth inverse, to $\{|y|<\rho\}$. On the compact set $\overline\Omega\setminus\bigcup V_i$ the function $|g|$ has a positive minimum. So for large $\lambda$ the integrand of $I(\lambda g)$ is $0$ outside the $V_i$, and the change of variables $y=\lambda g(x)$ gives $\pm\int\varphi=\pm1$ on $V_i$.
+
+  *Step 3.* If $g$ is smooth with $g\ne0$ on $\partial\Omega$, then $I(\lambda g)$ is an integer and the same for all large $\lambda$. Let $m>0$ be the minimum of $|g|$ on $\partial\Omega$. By the first step, with $G(t,x)=\lambda(t)g(x)$, the value is the same for all $\lambda>\frac1m$. By [[top.morse.sard]] there is $q$ with $|q|<\frac m2$ such that $\det Dg(x)\ne0$ whenever $g(x)=q$. Use the first step for $\lambda(g-tq)$ with $\lambda>\frac2m$ and the second step for $g-q$.
+
+  *Step 4.* Let $f$ and $p$ be as in the statement and $\delta>0$ the distance of $p$ from $f(\partial\Omega)$. For all smooth $g$ on $\mathbb R^n$ with $|g-f|<\delta$ on $\overline\Omega$ and all large $\lambda$ the integers $I(\lambda(g-p))$ are equal. Call them $\deg(f,\Omega,p)$. Such $g$ exist, for example polynomials in each coordinate. For two of them $g_t=(1-t)g_0+tg_1$ also satisfies $|g_t-f|<\delta$. So $g_t\ne p$ on $\partial\Omega$, and the first step applies.
+
+  *Step 5.* The three properties hold. For (a) take $g=f$ in the fourth step and use the second one. For (b) note that by definition $\deg(f,\Omega,p)=\deg(f-p,\Omega,0)$. The distance of $0$ from the values of $H(t,\cdot)-p(t)$ on $\partial\Omega$ has a positive lower bound $2\eta$ for all $t$. If $s$ and $t$ are close, the maps for $s$ and $t$ differ by less than $\eta$, so one $g$ serves both. So the degree is locally constant in $t$. If $f_0=f_1$ on $\partial\Omega$, use $(1-t)f_0+tf_1$. For (c) choose $g$ such that $|g-f|$ is also smaller than the distance of $p$ from $f(\overline\Omega\setminus(\Omega_1\cup\Omega_2))$. Then for large $\lambda$ the integrand of $I(\lambda(g-p))$ is $0$ outside $\Omega_1\cup\Omega_2$. If $p\notin f(\Omega)$, take $\Omega_1=\Omega_2=\varnothing$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: top.degree.degree
+requires:
+- atom: top.morse.sard
+  capability: apply
+  reason: Find a regular value near a given one.
+- atom: ana.forms.derivative
+  capability: apply
+  reason: Know that pullback commutes with the derivative of forms.
+- atom: ana.contract.inverse-function
+  capability: apply
+  reason: Invert the map near a solution.
+- atom: ana.lebesgue.change-of-variables
+  capability: apply
+  reason: Compute the integral near a solution.
+- atom: top.compact.stone-weierstrass
+  capability: apply
+  reason: Approximate a continuous map by polynomials.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $G:\mathbb R\times\mathbb R^n\to\mathbb R^n$ is smooth with $|G(t,x)|>1$ for $t\in[0,1]$ and $x\in\partial\Omega$,
+    then $I(G(0,\cdot))=I(G(1,\cdot))$.
+  title: Deformations of smooth maps
+- id: s2
+  output: Let $g$ be smooth with $g\ne0$ on $\partial\Omega$ and $\det Dg(x)\ne0$ for all zeros $x\in\Omega$.
+  title: Regular values
+  after:
+  - s1
+- id: s3
+  output: If $g$ is smooth with $g\ne0$ on $\partial\Omega$, then $I(\lambda g)$ is an integer and the same for
+    all large $\lambda$.
+  title: The integral is an integer
+  after:
+  - s1
+  - s2
+- id: s4
+  output: Let $f$ and $p$ be as in the statement and $\delta>0$ the distance of $p$ from $f(\partial\Omega)$.
+  title: Continuous maps
+  after:
+  - s1
+  - s3
+- id: s5
+  output: The three properties hold.
+  title: The three properties
+  after:
+  - s2
+  - s4

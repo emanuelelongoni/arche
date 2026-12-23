@@ -1,0 +1,49 @@
+id: top.degree.invariance.proof
+kind: proof
+cluster: top-degree
+status: draft
+title: Deform an injective map into an odd one
+gist: Compare the values at two points that move from the centre and a border point to two opposite points.
+body: |-
+  *The idea*
+
+  Injectivity says that $f(x)-f(y)\ne0$ for $x\ne y$. Move $y$ from $0$ to the point opposite to $x$.
+
+  *The argument*
+
+  *Step 1.* Let $\overline B$ be a closed ball with the centre $0$ and $f:\overline B\to\mathbb R^n$ continuous and injective. Then $x\mapsto f(x)-f(0)$ is essential on the border $S$. Let
+  $$H(t,x)=f\Bigl(\frac x{1+t}\Bigr)-f\Bigl(\frac{-tx}{1+t}\Bigr).$$
+  For $x\in S$ the two points are different, so $H(t,x)\ne0$. And $H(1,x)=f(\frac x2)-f(-\frac x2)$ is odd. So $H(1,\cdot)$ is essential, and so is $H(0,\cdot)$, by [[top.degree.essential]] with $t$ replaced by $1-t$.
+
+  *Step 2.* Part (a) holds. Let $u\in U$. After a translation $u=0$, and a closed ball $\overline B$ as in the first step lies in $U$. Let $\delta>0$ be the distance of $f(0)$ from $f(S)$. If $|q-f(0)|<\delta$, then $f(x)-f(0)-t(q-f(0))\ne0$ for $x\in S$ and $0\le t\le1$. So $f-q$ is essential on $S$ and has a zero in $\overline B$. So $f(U)$ contains a ball around $f(0)$. The same holds for every open subset of $U$, so the inverse map is continuous.
+
+  *Step 3.* Part (b) holds. Let $m<n$, and let $f:V\to U$ be a homeomorphism from an open $V\subseteq\mathbb R^n$, $V\ne\varnothing$, to $U\subseteq\mathbb R^m$. Consider $\mathbb R^m$ as the set of the points of $\mathbb R^n$ whose last $n-m$ coordinates are $0$. By (a) $f(V)$ is open in $\mathbb R^n$. But this set contains no ball of $\mathbb R^n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: top.degree.invariance
+requires:
+- atom: top.degree.essential
+  capability: apply
+  reason: Conclude that values near the centre are attained.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $\overline B$ be a closed ball with the centre $0$ and $f:\overline B\to\mathbb R^n$ continuous and
+    injective.
+  title: An odd field
+- id: s2
+  output: Part (a) holds.
+  title: Open images
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Dimensions
+  after:
+  - s2

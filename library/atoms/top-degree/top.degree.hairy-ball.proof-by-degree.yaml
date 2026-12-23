@@ -1,0 +1,40 @@
+id: top.degree.hairy-ball.proof-by-degree
+kind: proof
+cluster: top-degree
+status: draft
+title: Walk to the opposite point
+gist: Along the field each point could go to its opposite, but in an even dimension the map to the opposite points
+  has another degree.
+body: |-
+  *The idea*
+
+  A tangent direction at $x$ shows a half circle from $x$ to $-x$.
+
+  *The argument*
+
+  *Step 1.* If $m$ is odd, there is a field. Take $v(x)=(-x_2,x_1,-x_4,x_3,\ldots,-x_{m+1},x_m)$.
+
+  *Step 2.* If there is a field, $m$ is odd. Divide $v$ by its length, so $|v(x)|=1$. Let $B$ be the open unit ball in $\mathbb R^{m+1}$. For $x\in S^m$, $0\le r\le1$ let
+  $$H(t,rx)=r\bigl(\cos(\pi t)x+\sin(\pi t)v(x)\bigr).$$
+  This is continuous on $[0,1]\times\overline B$, and $|H(t,x)|=1$ for $x\in S^m$. So $\deg(H(0,\cdot),B,0)=\deg(H(1,\cdot),B,0)$. The two maps are $y\mapsto y$ with the degree $1$ and $y\mapsto-y$ with the degree $(-1)^{m+1}$. So $m+1$ is even. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: top.degree.hairy-ball
+requires:
+- atom: top.degree.degree
+  capability: apply
+  reason: Compare the degrees of two maps that can be deformed into each other.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $m$ is odd, there is a field.
+  title: Odd dimensions
+- id: s2
+  output: If there is a field, $m$ is odd.
+  title: Even dimensions

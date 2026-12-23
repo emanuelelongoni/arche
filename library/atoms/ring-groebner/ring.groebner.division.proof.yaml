@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Suppose that $f=\sum q_ig_i+r+p$ with the required properties of the $q_i$ and $r$, where $p\ne0$ and $\operatorname{le}(p)\preceq\operatorname{le}(f)$. One can change the $q_i$ and $r$ such that $p$ gets a smaller leading exponent or becomes $0$. If $\operatorname{lt}(p)$ is a multiple $u\operatorname{lt}(g_i)$ with a term $u$, add $u$ to $q_i$ and subtract $ug_i$ from $p$. The leading terms cancel. Otherwise move $\operatorname{lt}(p)$ from $p$ to $r$.
+  *Step 1.* If $f=\sum q_ig_i+r+p$ with $p\ne0$, $\operatorname{le}(p)\preceq\operatorname{le}(f)$ and the required properties of the $q_i$ and $r$, one can change the $q_i$, $r$ and $p$ such that all this remains true and $p$ gets a smaller leading exponent or becomes $0$. If $\operatorname{lt}(p)$ is a multiple $u\operatorname{lt}(g_i)$ with a term $u$, add $u$ to $q_i$ and subtract $ug_i$ from $p$. The leading terms cancel. Otherwise move $\operatorname{lt}(p)$ from $p$ to $r$.
 
   *Step 2.* Begin with $p=f$ and $q_i=r=0$; after finitely many steps $p=0$. Otherwise the leading exponents would form an infinite decreasing sequence. This contradicts [[ring.groebner.well-order]]. $\blacksquare$
 source:
@@ -30,11 +30,18 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Suppose that $f=\sum q_ig_i+r+p$ with the required properties of the $q_i$ and $r$, where $p\ne0$ and
-    $\operatorname{le}(p)\preceq\operatorname{le}(f)$.
+  output: If $f=\sum q_ig_i+r+p$ with $p\ne0$, $\operatorname{le}(p)\preceq\operatorname{le}(f)$ and the required
+    properties of the $q_i$ and $r$, one can change the $q_i$, $r$ and $p$ such that all this remains true and $p$
+    gets a smaller leading exponent or becomes $0$.
   title: One step
 - id: s2
   output: Begin with $p=f$ and $q_i=r=0$; after finitely many steps $p=0$.
   title: The end
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/GroebnerBases/Division.lean
+  declaration: Arche.Lessons.GroebnerBases.Division.certify
+  scope: For an arbitrary finite family of nonzero divisors over a field, leading-term cancellation or transfer
+    preserves the decomposition, quotient bounds and remainder condition. Well-founded induction on the residual
+    leading exponent terminates the process, with zero handled separately.

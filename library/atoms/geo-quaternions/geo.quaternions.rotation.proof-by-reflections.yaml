@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* For a pure $a$ with $|a|=1$ the map $v\mapsto ava$ is the reflection in the plane perpendicular to $a$. We have $a\cdot a\cdot a=-a$. For $v$ perpendicular to $a$ we have $av=-va$ and $ava=-a^2v=v$.
 
-  *Step 2.* Let $a$ and $b$ be pure of length $1$. The product of the reflection in the plane perpendicular to $a$ and then the one that belongs to $b$ is $\rho_{ba}$. It is $v\mapsto bavab$, and $(ba)^{-1}=\overline{ba}=\bar a\bar b=ab$. The planes form the same angle $\varphi$ as $a$ and $b$. So this is the rotation about $a\times b$ by the angle $2\varphi$ from $a$ towards $b$. And $ba=-a\cdot b-a\times b=-(\cos\varphi+\sin\varphi\,n)$, where $n$ is the unit vector in the direction of $a\times b$.
+  *Step 2.* Let $a$ and $b$ be perpendicular to a pure $n$ of length $1$, and let $\varphi$ be the angle from $a$ to $b$ around $n$. The reflection that belongs to $a$ and then the one that belongs to $b$ give together $\rho_{ba}$, and this is the rotation about $n$ by the angle $2\varphi$. The product is $v\mapsto bavab$, and $(ba)^{-1}=\overline{ba}=\bar a\bar b=ab$. Both mirrors contain the axis $n$, and they form the angle $\varphi$. So the product fixes $n$ and turns the plane perpendicular to $n$ by $2\varphi$. This holds also if $a=\pm b$, where the mirrors are equal. As $a\times b=\sin\varphi\,n$, we have $ba=-a\cdot b-a\times b=-(\cos\varphi+\sin\varphi\,n)$.
 
   *Step 3.* So the statement holds. Every $q=\cos\frac\theta2+\sin\frac\theta2\,n$ is of the form $-ba$: choose $a,b$ perpendicular to $n$ with the angle $\frac\theta2$ from $a$ to $b$. If $n$ and $\theta$ are given, the same choice gives the rotation. We have $\rho_{-q}=\rho_q$. If $\rho_q$ is the identity, $\theta$ is a multiple of $2\pi$, so $q=\pm1$. The multiplication rule is clear, and so $\rho_p=\rho_q$ only for $p=\pm q$. $\blacksquare$
 source:
@@ -36,7 +36,8 @@ steps:
   output: For a pure $a$ with $|a|=1$ the map $v\mapsto ava$ is the reflection in the plane perpendicular to $a$.
   title: One mirror
 - id: s2
-  output: Let $a$ and $b$ be pure of length $1$.
+  output: Let $a$ and $b$ be perpendicular to a pure $n$ of length $1$, and let $\varphi$ be the angle from $a$
+    to $b$ around $n$.
   title: Two mirrors
   after:
   - s1
@@ -45,3 +46,9 @@ steps:
   title: The whole statement
   after:
   - s2
+lean:
+  path: lean/Arche/Lessons/Quaternions/RotationReflections.lean
+  declaration: Arche.Lessons.Quaternions.RotationReflections.rotation
+  scope: Two normal reflections give the doubled angle and the identity case forces the half-angle sine to vanish.
+    Choosing the axis before the normals covers coincident mirrors, and quotient identifies sign classes with all
+    axis-angle maps.

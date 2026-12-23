@@ -1,0 +1,18 @@
+id: prob.chains.harmonic
+kind: statement
+cluster: prob-chains
+status: draft
+title: Harmonic functions
+gist: A function that is everywhere the mean of its next values is determined by its values on the boundary.
+body: |-
+  Let $A$ be a set of states that can be reached from every state, and let $g:A\to\mathbb R$. There is exactly one function $f:S\to\mathbb R$ with
+  $$f(x)=g(x)\ (x\in A),\qquad f(x)=\sum_yp_{xy}f(y)\ (x\notin A).$$
+  If $T$ is the first $t\ge0$ with $X_t\in A$, then $f(x)=E_x(g(X_T))=\sum_{a\in A}g(a)\,P_x(X_T=a)$. The largest and the smallest value of $f$ are taken on $A$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.hitting-finite
+  capability: read
+  reason: Know that the boundary is reached in finite time.

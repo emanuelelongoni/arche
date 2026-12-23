@@ -1,0 +1,55 @@
+id: lin.positive.stationary.proof-by-return-times
+kind: proof
+cluster: prob-chains
+status: draft
+title: Count visits between two returns
+gist: Start at a state, count how often each state is visited before the return, and these numbers do not change
+  after a step.
+body: |-
+  *The idea*
+
+  An excursion from $a$ to the next visit of $a$ is a cycle. If one shifts the time by one, the beginning $a$ is exchanged for the end $a$, and the numbers of visits stay the same.
+
+  *The argument*
+
+  *Step 1.* There is a nonempty closed set $C$ of states such that each state in $C$ can be reached from each other one. For a state $x$ let $R(x)$ be the set of all states that can be reached from $x$. It is closed. Choose $x$ such that $R(x)$ has as few elements as possible, and let $C=R(x)$. For $y\in C$ we have $R(y)\subseteq C$, so $R(y)=C$. If $\pi$ is a stationary distribution of the chain on $C$, it is one on $S$ if one puts $\pi_z=0$ for $z\notin C$. So we may assume that the chain is irreducible.
+
+  *Step 2.* Fix a state $a$, and let $T$ be the first $t\ge1$ with $X_t=a$. For each state $y$ the number
+  $$\nu_y=\sum_{t\ge0}P_a(X_t=y,\ T>t)$$
+  is finite, and $\sum_y\nu_y=E_a(T)$. By [[prob.chains.hitting-finite]] $E_a(T)=\sum_tP_a(T>t)$ is finite. The number $\nu_y$ is the expected number of visits to $y$ before the return. In particular $\nu_a=1$.
+
+  *Step 3.* We have $\nu P=\nu$, so $\frac1{E_a(T)}\nu$ is a stationary distribution. Whether $T>t$ holds can be seen from $X_0,\ldots,X_t$. So by [[prob.chains.steps]]
+  $$\sum_y\nu_yp_{yz}=\sum_{t\ge0}P_a(X_{t+1}=z,\ T>t)=\sum_{t\ge1}P_a(X_t=z,\ T\ge t).$$
+  For $z\ne a$ the conditions $X_t=z$ and $T\ge t$ imply $T>t$, and the term for $t=0$ in $\nu_z$ is $0$. So the sum is $\nu_z$. For $z=a$ the sum is $\sum_{t\ge1}P_a(T=t)=1=\nu_a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: lin.positive.stationary
+requires:
+- atom: prob.chains.hitting-finite
+  capability: apply
+  reason: Know that the return takes a finite time on average.
+- atom: prob.chains.steps
+  capability: apply
+  reason: Look at the next step.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a nonempty closed set $C$ of states such that each state in $C$ can be reached from each other
+    one.
+  title: A closed part
+- id: s2
+  output: Fix a state $a$, and let $T$ be the first $t\ge1$ with $X_t=a$.
+  title: Visits during an excursion
+  after:
+  - s1
+- id: s3
+  output: We have $\nu P=\nu$, so $\frac1{E_a(T)}\nu$ is a stationary distribution.
+  title: One more step
+  after:
+  - s2

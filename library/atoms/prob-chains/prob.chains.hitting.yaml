@@ -1,0 +1,18 @@
+id: prob.chains.hitting
+kind: statement
+cluster: prob-chains
+status: draft
+title: Equations for expected times
+gist: The expected times to reach a set are the smallest solution of a simple system of linear equations.
+body: |-
+  Let $A$ be a set of states, $T$ the first $t\ge0$ with $X_t\in A$, and $h(x)=E_x(T)$, which may be $\infty$. Then
+  $$h(x)=0\ (x\in A),\qquad h(x)=1+\sum_yp_{xy}h(y)\ (x\notin A),$$
+  where $0\cdot\infty=0$. If $g$ is any other solution with values in $[0,\infty]$, then $h(x)\le g(x)$ for all $x$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.chain
+  capability: read
+  reason: Know expected times.

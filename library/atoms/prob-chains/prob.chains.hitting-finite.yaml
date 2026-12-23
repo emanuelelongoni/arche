@@ -1,0 +1,17 @@
+id: prob.chains.hitting-finite
+kind: statement
+cluster: prob-chains
+status: draft
+title: Reached after a finite time on average
+gist: If a set can be reached from everywhere, the probability to miss it for a long time decreases exponentially.
+body: Let $A$ be a set of states that can be reached from every state, and let $T$ be the first $t\ge0$ with $X_t\in
+  A$. There are $c>0$ and $\theta<1$ with $\theta\ge0$ and $P_x(T>t)\le c\,\theta^t$ for all $x$ and $t$. So $E_x(T)$
+  is finite. The same holds for the first $t\ge1$ with $X_t\in A$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: prob.chains.chain
+  capability: read
+  reason: Know times and their expectations.

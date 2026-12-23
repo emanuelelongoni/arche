@@ -1,0 +1,42 @@
+id: prob.chains.metropolis.proof
+kind: proof
+cluster: prob-chains
+status: draft
+title: Reject some of the proposals
+gist: Moves to less probable states are accepted just often enough to balance the traffic.
+body: |-
+  *The idea*
+
+  The matrix $Q$ proposes a move from $x$ to $y$. It is accepted with the probability $\min(1,\frac{\pi_y}{\pi_x})$. Otherwise one stays at $x$.
+
+  *The argument*
+
+  *Step 1.* The matrix $P$ is stochastic and $\pi$ is stationary. We have $p_{xy}\le q_{xy}$ for $x\ne y$, so $p_{xx}\ge0$. For $x\ne y$ the number $\pi_xp_{xy}=q_{xy}\min(\pi_x,\pi_y)$ is symmetric in $x$ and $y$. Use [[lin.positive.detailed-balance]].
+
+  *Step 2.* If $Q$ is irreducible, so is $P$. For $x\ne y$ we have $p_{xy}>0$ exactly if $q_{xy}>0$. So the same states can be reached. Use [[prob.chains.kac]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.chains.metropolis
+requires:
+- atom: lin.positive.detailed-balance
+  capability: apply
+  reason: Recognise a stationary distribution.
+- atom: prob.chains.kac
+  capability: apply
+  reason: Know that an irreducible chain has only one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The matrix $P$ is stochastic and $\pi$ is stationary.
+  title: Detailed balance
+- id: s2
+  output: If $Q$ is irreducible, so is $P$.
+  title: Irreducible chains
+  after:
+  - s1

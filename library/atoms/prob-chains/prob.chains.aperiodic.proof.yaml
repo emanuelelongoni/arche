@@ -1,0 +1,42 @@
+id: prob.chains.aperiodic.proof
+kind: proof
+cluster: prob-chains
+status: draft
+title: Two consecutive return times
+gist: Return times can be added, and without a common divisor they contain two consecutive numbers and then all
+  large ones.
+body: |-
+  *The idea*
+
+  If one can return after $s$ and after $s+1$ steps, one can return after every large number of steps.
+
+  *The argument*
+
+  *Step 1.* (1) implies (2). If $P^m$ is positive, so is $P^{m+1}$, because every row of $P$ has a positive entry. So $m$ and $m+1$ are return times for each $a$, and all states can be reached.
+
+  *Step 2.* Let $D$ be a nonempty set of positive integers that contains with $s$ and $t$ also $s+t$ and has no common divisor greater than $1$; then $D$ contains all large integers. Let $d\ge1$ be the least positive difference of two elements of $D$, say of $s$ and $s+d$. Suppose that some $t\in D$ is not divisible by $d$, $t=qd+r$ with $0<r<d$. Then $(q+1)(s+d)$ and $(q+1)s+t$ are in $D$, and their difference is $d-r$, between $0$ and $d$, a contradiction. So $d$ divides all elements, and $d=1$. Every $n\ge s^2$ can be written as $n=qs+r$ with $0\le r<s\le q$. So $n=(q-r)s+r(s+1)$ is in $D$.
+
+  *Step 3.* (2) implies (1). The return times of $a$ contain with $s$ and $t$ also $s+t$. By the second step $(P^t)_{aa}>0$ for all $t\ge t_0$. Let $k$ be such that each state can be reached from $a$, and $a$ from each state, in at most $k$ steps. Let $m=t_0+2k$. From $x$ go to $a$ in $i\le k$ steps, stay in cycles at $a$ for $m-i-j\ge t_0$ steps, and go to $y$ in $j\le k$ steps. So $(P^m)_{xy}>0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.chains.aperiodic
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (1) implies (2).
+  title: From positive powers to return times
+- id: s2
+  output: Let $D$ be a nonempty set of positive integers that contains with $s$ and $t$ also $s+t$ and has no common
+    divisor greater than $1$; then $D$ contains all large integers.
+  title: Sums of return times
+- id: s3
+  output: (2) implies (1).
+  title: All states
+  after:
+  - s2

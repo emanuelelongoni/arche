@@ -1,0 +1,26 @@
+id: prob.chains.reversible
+kind: statement
+cluster: prob-chains
+status: draft
+title: Chains that look the same backwards
+gist: Detailed balance makes the matrix symmetric for a suitable inner product, and its eigenvalues give the speed
+  of convergence.
+body: |-
+  Let $P$ be a stochastic matrix on a set $S$ with $n$ elements, and let $\pi$ be a distribution with $\pi_x>0$ and $\pi_xp_{xy}=\pi_yp_{yx}$ for all $x,y$. For functions $f,g$ on $S$ let $\langle f,g\rangle=\sum_x\pi_xf(x)g(x)$.
+
+  (a) There is an orthonormal basis $f_1=1,f_2,\ldots,f_n$ of functions for this inner product with $Pf_j=\lambda_jf_j$ and real numbers $\lambda_1=1$ and $-1\le\lambda_j\le1$.
+
+  (b) For $k\ge0$ we have $(P^k)_{xy}=\pi_y\sum_j\lambda_j^k\,f_j(x)f_j(y)$.
+
+  (c) Let $\lambda$ be the largest of the numbers $|\lambda_j|$ with $j\ge2$, and $\lambda=0$ for $n=1$. For $k\ge1$ we have $|(P^k)_{xy}-\pi_y|\le\lambda^k\sqrt{\pi_y/\pi_x}$.
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+requires:
+- atom: lin.positive.detailed-balance
+  capability: read
+  reason: Know detailed balance.
+- atom: lin.spectral.real-spectral
+  capability: read
+  reason: Know orthonormal bases of eigenvectors.

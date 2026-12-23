@@ -1,0 +1,48 @@
+id: prob.chains.harmonic.proof
+kind: proof
+cluster: prob-chains
+status: draft
+title: The maximum spreads to the boundary
+gist: At a largest value all possible next values must be equally large, and so the maximum travels until it reaches
+  the boundary.
+body: |-
+  *The idea*
+
+  A mean of numbers is as large as the largest one only if all of them are equal.
+
+  *The argument*
+
+  *Step 1.* Such a function $f$ takes its largest and its smallest value on $A$. Let $m$ be the largest value and $f(x)=m$. If $x\notin A$, then $m$ is a mean of values $f(y)\le m$. So $f(y)=m$ for all $y$ with $p_{xy}>0$. Follow a path with positive probabilities from $x$ to $A$. All values up to the first point in $A$ are $m$. For the smallest value take $-f$.
+
+  *Step 2.* There is at most one such function. The difference of two of them is a function of this kind with the values $0$ on $A$. By the first step it is $0$.
+
+  *Step 3.* The function $f(x)=E_x(g(X_T))$ has the two properties. By [[prob.chains.hitting-finite]] $T$ is finite with probability $1$. For $x\in A$ we have $T=0$. For $x\notin A$ make one step and start afresh: by [[prob.chains.steps]] $P_x(X_T=a,\,T=t+1)=\sum_yp_{xy}P_y(X_T=a,\,T=t)$. Add this over $t\ge0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/f-second-selection.md
+  original: true
+references: []
+proves: prob.chains.harmonic
+requires:
+- atom: prob.chains.steps
+  capability: apply
+  reason: Look one step ahead.
+- atom: prob.chains.hitting-finite
+  capability: apply
+  reason: Know that the boundary is reached with probability one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Such a function $f$ takes its largest and its smallest value on $A$.
+  title: The maximum
+- id: s2
+  output: There is at most one such function.
+  title: Uniqueness
+  after:
+  - s1
+- id: s3
+  output: The function $f(x)=E_x(g(X_T))$ has the two properties.
+  title: Existence

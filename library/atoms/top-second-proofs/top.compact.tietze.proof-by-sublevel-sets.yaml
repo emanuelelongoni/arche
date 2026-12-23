@@ -48,6 +48,13 @@ requires:
 - atom: top.compact.tietze
   capability: read
   reason: Know both parts of the statement.
+- atom: top.sep.normal
+  capability: apply
+  reason: Pass from separating closed sets to shrinking.
+relations:
+- relation: contrasts-with
+  target: top.compact.tietze.proof
+  reason: That proof adds up a series of separating functions, and this one uses none.
 parts:
 - id: idea
   title: The idea

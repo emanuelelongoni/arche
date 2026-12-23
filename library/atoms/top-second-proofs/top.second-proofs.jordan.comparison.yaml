@@ -27,3 +27,16 @@ requires:
 - atom: top.second-proofs.jordan.proof-by-crossing-paths
   capability: explain
   reason: Say where the rectangle is used.
+- atom: top.second-proofs.wells
+  capability: read
+  reason: Know the tool of the first proof.
+- atom: top.second-proofs.crossing
+  capability: read
+  reason: Know the tool of the second proof.
+- atom: top.second-proofs.arc
+  capability: read
+  reason: Know the fact that both proofs share.
+relations:
+- relation: contrasts-with
+  target: top.second-proofs.polygon
+  reason: For polygons neither tool is needed.

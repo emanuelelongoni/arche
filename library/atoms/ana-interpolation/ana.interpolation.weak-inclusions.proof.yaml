@@ -50,6 +50,8 @@ steps:
 - id: s4
   output: We have $|||f|||_{p,\infty}\le p'[f]_{p,\infty}$.
   title: Testing on sets, upper bound
+  after:
+  - s3
 hypotheses:
 - hypothesis: p is greater than 1, in part (b)
   used_in:
@@ -57,3 +59,15 @@ hypotheses:
 - hypothesis: the measure is sigma-finite, in part (b)
   used_in:
   - s3
+  - s4
+lean:
+  path: lean/Arche/Lessons/Interpolation/WeakInclusions.lean
+  declaration: Arche.Lessons.Interpolation.WeakInclusions.weakInclusions
+  scope: 'All parts for every measure (sigma-finite in (b)), real p >= 1, and almost everywhere strongly measurable
+    functions with values in any normed space; sizes have values in [0, infinity]. The four steps are those of the
+    text: the bound on a level set, the area under a decreasing function with the derivative of its primitive off
+    a countable set, the test on sets of finite measure with exhaustion, and the split of the integral of the minimum
+    at s. The norm properties of the size that tests on sets and the case of a null space are included. The layer
+    cake formula, the fundamental theorem of calculus off a countable set and continuity of measures come from Mathlib.
+    The two examples of the definition atom are in indicator_sizes and power_example, and its claims on sums and
+    multiples are lemmas of Defs.lean.'

@@ -16,7 +16,7 @@ body: |-
 
   *Step 1.* For all $x$ and all $r>0$ we have $J(x)\le c\bigl(r^\alpha\,Mf(x)+r^{\alpha-n/p}\,\|f\|_p\bigr)$. The points $y$ with $2^{-k-1}r\le|x-y|<2^{-k}r$ contribute at most
   $$(2^{-k-1}r)^{\alpha-n}\int_{B(x,2^{-k}r)}|f|\le(2^{-k-1}r)^{\alpha-n}\,v_n(2^{-k}r)^n\,Mf(x)=2^{n-\alpha}v_n\,(2^{-k}r)^\alpha\,Mf(x).$$
-  The sum over $k\ge0$ is $c\,r^\alpha Mf(x)$, because $\alpha>0$. For the points with $|x-y|\ge r$ let first $p=1$. There the kernel is at most $r^{\alpha-n}$, and the contribution is at most $r^{\alpha-n}\|f\|_1$. If $p>1$, let $\frac1p+\frac1{p'}=1$. By Hölder's inequality the contribution is at most
+  The sum over $k\ge0$ is $c\,r^\alpha Mf(x)$, because $\alpha>0$. The point $y=x$ has measure $0$. For the points with $|x-y|\ge r$ let first $p=1$. There the kernel is at most $r^{\alpha-n}$, and the contribution is at most $r^{\alpha-n}\|f\|_1$. If $p>1$, let $\frac1p+\frac1{p'}=1$. By Hölder's inequality the contribution is at most
   $$\|f\|_p\Bigl(\int_{|y|\ge r}|y|^{(\alpha-n)p'}\,dy\Bigr)^{1/p'}.$$
   As $\alpha<\frac np$, we have $(n-\alpha)p'>n$. By [[ana.lebesgue.polar]] the integral is $c\,r^{n-(n-\alpha)p'}$, and its power with the exponent $\frac1{p'}$ is $c\,r^{\alpha-n/p}$.
 
@@ -72,9 +72,21 @@ steps:
   after:
   - s2
 hypotheses:
+- hypothesis: alpha lies between 0 and n
+  used_in:
+  - s1
 - hypothesis: p is smaller than n divided by alpha
   used_in:
   - s1
 - hypothesis: p is greater than 1, in part (a)
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Interpolation/HardyLittlewoodSobolev.lean
+  declaration: Arche.Lessons.Interpolation.HardyLittlewoodSobolev.certificate
+  scope: 'Both parts for complex functions and 0 < alpha < n (so n >= 1), with constants chosen before f: convergence
+    almost everywhere, the bound of the q-norm for 1 < p < n/alpha, and the weak bound for p = 1. The proof is Hedberg''s
+    as in the text: shells near the point, Hölder and polar coordinates far away (the kernel bound for p = 1), the
+    best radius, then the strong or weak bound of the maximal function. Polar coordinates for nonnegative functions
+    are TauCeti''s; its theorems on Riesz potentials are not used. The remark in the statement on the kernel and
+    weak spaces is not part of the certificate.'

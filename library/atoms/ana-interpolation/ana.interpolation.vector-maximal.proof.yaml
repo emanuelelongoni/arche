@@ -49,6 +49,15 @@ hypotheses:
   used_in:
   - s1
   - s2
-- hypothesis: r is at most p
+- hypothesis: r is at most p, and p is finite
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Interpolation/VectorMaximal.lean
+  declaration: Arche.Lessons.Interpolation.VectorMaximal.certificate
+  scope: The inequality for every sequence of measurable complex functions on real n-space and 1 < r <= p < infinity,
+    with a constant chosen before the sequence; both sides are the norms as numbers in [0,infinity]. For p = r the
+    certified weighted inequality with w = 1 is summed. For p > r one test function w with norm at most 1 in the
+    dual space is the weight for all j, followed by Hölder and the unweighted bound of Mw. That the supremum over
+    the test functions with finite values is the norm, also if it is infinite, is proved here by cutting off on
+    a sigma-finite space.

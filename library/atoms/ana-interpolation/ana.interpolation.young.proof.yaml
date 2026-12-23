@@ -14,7 +14,7 @@ body: |-
 
   *Step 1.* The theorem holds for $r=\infty$. In this case $\frac1p+\frac1q=1$. Hölder's inequality gives $\int|f(y)||g(x-y)|\,dy\le\|f\|_p\|g\|_q$ for every $x$, since $y\mapsto g(x-y)$ has the same norm as $g$.
 
-  *Step 2.* Let $r<\infty$. For every $x$
+  *Step 2.* For $r<\infty$ and every $x$ we have
   $$\Bigl(\int|f(y)||g(x-y)|\,dy\Bigr)^r\le\|f\|_p^{r-p}\,\|g\|_q^{r-q}\int|f(y)|^p|g(x-y)|^q\,dy.$$
   We have $p,q<\infty$, since otherwise $1+\frac1r\le1$. From $q\ge1$ we get $\frac1p\ge\frac1r$, so $p\le r$, and in the same way $q\le r$. The numbers
   $$\frac1r,\qquad\frac1p-\frac1r=\frac{r-p}{pr},\qquad\frac1q-\frac1r=\frac{r-q}{qr}$$
@@ -47,7 +47,7 @@ steps:
   output: The theorem holds for $r=\infty$.
   title: The case of a bounded result
 - id: s2
-  output: Let $r<\infty$.
+  output: For $r<\infty$ and every $x$ we have $\Bigl(\int|f(y)||g(x-y)|\,dy\Bigr)^r\le\|f\|_p^{r-p}\,\|g\|_q^{r-q}\int|f(y)|^p|g(x-y)|^q\,dy$.
   title: Three factors
 - id: s3
   output: The theorem holds for $r<\infty$.
@@ -59,3 +59,18 @@ hypotheses:
   used_in:
   - s1
   - s2
+- hypothesis: p and q are at least 1
+  used_in:
+  - s2
+- hypothesis: f and g have finite norms
+  used_in:
+  - s1
+  - s3
+lean:
+  path: lean/Arche/Lessons/Interpolation/Young.lean
+  declaration: Arche.Lessons.Interpolation.Young.certificate
+  scope: 'Young''s inequality on real n-space for all exponents from 1 to infinity and complex functions: convergence
+    almost everywhere, the bound of the norm, and for r = infinity convergence and the bound at every point. As
+    in the text, Hölder''s inequality settles r = infinity, and for finite r Hölder with the three factors with
+    weights 1/r, 1/p-1/r and 1/q-1/r is followed by Tonelli. Mathlib supplies Hölder''s inequality for finitely
+    many factors and Tonelli; a factor with weight 0 is kept as the constant 1 instead of being left out.'

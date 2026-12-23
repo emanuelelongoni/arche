@@ -59,6 +59,18 @@ steps:
   - s1
   - s2
 hypotheses:
+- hypothesis: the vectors have length at most 1
+  used_in:
+  - s1
 - hypothesis: the bound for all signs
   used_in:
   - s3
+lean:
+  path: lean/Arche/Lessons/Interpolation/Grothendieck.lean
+  declaration: Arche.Lessons.Interpolation.Grothendieck.grothendieck
+  scope: 'The inequality with Krivine''s constant for every real m x n matrix, every real inner product space and
+    vectors of length at most 1. The steps are those of the text: a copy in finite dimension and two more coordinates,
+    the blocks of tensor powers in the Hilbert sum of the spaces R^(N^(2k+1)) with the series of sinh and sin, and
+    the average of the signs over the normal measure, taken from the certificate of ana.interpolation.gaussian-signs.
+    The remarks of the statement on the lower bound by the root of 2 are certified in FalseConstantOne.lean; the
+    decimal 1.7822 is not, only that the constant is less than 1.79.'

@@ -6,18 +6,22 @@ title: The kernel is in the dual space
 gist: The kernel belongs to the weak space that is dual to the Lorentz space, but not to the dual of the larger
   space.
 body: |-
+  *The answer*
+
+  For (a) one can take $C=p\,v_n^{1/p'}$, where $v_n$ is the volume of the unit ball and $\frac1p+\frac1{p'}=1$. For (b) the function in the hint, cut off at $|x|=\frac12$, is an example.
+
   *The argument*
 
   *Step 1.* Part (a) holds. Let $\frac1p+\frac1{p'}=1$. Then $p'=\frac n{n-\alpha}$. For fixed $x$ let $g(y)=|x-y|^{\alpha-n}$. By the example in [[ana.interpolation.weak-spaces]] $[g]_{p',\infty}=v_n^{1/p'}$, where $v_n$ is the volume of the unit ball. This does not depend on $x$. By (b) of [[ana.interpolation.weak-inclusions]] $|||g|||_{p',\infty}\le p\,v_n^{1/p'}$. By (a) of [[ana.interpolation.lorentz]]
   $$|(I_\alpha f)(x)|\le\int|f||g|\le p\,v_n^{1/p'}\,\|f\|_{p,1}.$$
 
-  *Step 2.* Let $f(x)=\frac{|x|^{-\alpha}}{\ln(1/|x|)}$ for $0<|x|<\frac12$ and $f(x)=0$ otherwise. Then $f\in L^p(\mathbb R^n)$. By [[ana.lebesgue.polar]] and the substitution $s=\ln\frac1r$
+  *Step 2.* The function $f$ with $f(x)=\frac{|x|^{-\alpha}}{\ln(1/|x|)}$ for $0<|x|<\frac12$ and $f(x)=0$ otherwise is in $L^p(\mathbb R^n)$. By [[ana.lebesgue.polar]] and the substitution $s=\ln\frac1r$
   $$\int f^p=nv_n\int_0^{1/2}\frac{r^{-n}}{(\ln\frac1r)^p}\,r^{n-1}\,dr=nv_n\int_{\ln2}^\infty\frac{ds}{s^p}<\infty,$$
   because $p>1$.
 
   *Step 3.* Part (b) holds. By the same substitution
   $$(I_\alpha f)(0)=\int f(y)|y|^{\alpha-n}\,dy=nv_n\int_0^{1/2}\frac{dr}{r\ln\frac1r}=nv_n\int_{\ln2}^\infty\frac{ds}s=\infty.$$
-  Let $x_j\to0$. By [[ana.measure.fatou]] $\liminf(I_\alpha f)(x_j)\ge(I_\alpha f)(0)=\infty$. So for every number $N$ there is a ball around $0$ on which $I_\alpha f>N$. This ball has positive measure. $\blacksquare$
+  Let $x_j\to0$. By [[ana.measure.fatou]] $\liminf(I_\alpha f)(x_j)\ge(I_\alpha f)(0)=\infty$. So for every number $N$ there is a ball around $0$ on which $I_\alpha f>N$. This ball has positive measure. (As $f$ is in $L^p$ and is $0$ outside of a bounded set, it is integrable. So $I_\alpha f$ is finite almost everywhere by (b) of [[ana.interpolation.hardy-littlewood-sobolev]].) $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/k-seventh-selection.md
   original: true
@@ -33,6 +37,9 @@ requires:
 - atom: ana.interpolation.weak-inclusions
   capability: apply
   reason: Compare the two ways to measure a function in a weak space.
+- atom: ana.interpolation.hardy-littlewood-sobolev
+  capability: recognise
+  reason: Know that the potential of an integrable function is finite almost everywhere.
 - atom: ana.measure.fatou
   capability: apply
   reason: Show that the potential is large near a point where it is infinite.
@@ -40,6 +47,8 @@ requires:
   capability: apply
   reason: Integrate functions of the distance.
 parts:
+- id: answer
+  title: The answer
 - id: argument
   title: The argument
 steps:
@@ -47,8 +56,21 @@ steps:
   output: Part (a) holds.
   title: The upper bound
 - id: s2
-  output: Let $f(x)=\frac{|x|^{-\alpha}}{\ln(1/|x|)}$ for $0<|x|<\frac12$ and $f(x)=0$ otherwise.
+  output: The function $f$ with $f(x)=\frac{|x|^{-\alpha}}{\ln(1/|x|)}$ for $0<|x|<\frac12$ and $f(x)=0$ otherwise
+    is in $L^p(\mathbb R^n)$.
   title: The function is in the space
 - id: s3
   output: Part (b) holds.
   title: The potential is unbounded
+  after:
+  - s2
+lean:
+  path: lean/Arche/Lessons/Interpolation/BoundedPotential.lean
+  declaration: Arche.Lessons.Interpolation.BoundedPotential.certificate
+  scope: 'Both parts for 0 < alpha < n and p = n/alpha: (a) one constant for all f with finite (p,1)-size, with
+    convergence at every point x; (b) the explicit f of the text is measurable, nonnegative and in L^p, and for
+    every N its potential exceeds N on a set of positive measure, both as an integral in [0,infinity] and as the
+    finite function defined almost everywhere. (a) uses the certified example on powers of the distance, the comparison
+    of the two weak sizes and the pairing lemma of the Lorentz space; (b) uses polar coordinates, s = ln(1/r) and
+    Fatou along a sequence tending to 0. Polar coordinates for nonnegative functions are TauCeti''s; that the potential
+    is finite almost everywhere is added from the certified weak bound.'

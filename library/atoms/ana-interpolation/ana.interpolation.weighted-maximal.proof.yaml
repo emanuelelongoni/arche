@@ -59,6 +59,20 @@ steps:
   after:
   - s2
 hypotheses:
+- hypothesis: w and f are measurable, and w has finite values
+  used_in:
+  - s1
+  - s2
+  - s3
 - hypothesis: r is greater than 1, in part (b)
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Interpolation/WeightedMaximal.lean
+  declaration: Arche.Lessons.Interpolation.WeightedMaximal.certificate
+  scope: Both inequalities on real n-space for every measurable weight w with values in [0,infinity) and every measurable
+    complex f, with the constants 4^n and 4^n 2^r r/(r-1), and M1 = 1. Part (a) uses compact subsets of the open
+    level set, disjoint balls whose triples cover (the certified Vitali lemma), and the comparison with balls of
+    four times the radius; (b) is Marcinkiewicz for the measures with densities Mw and w if w is bounded, and monotone
+    convergence for min(w,k). The case r = infinity of Marcinkiewicz with its constant is proved in SharedB.lean.
+    Products in [0,infinity] make the case of an infinite integral over a ball of Step 1 unnecessary.

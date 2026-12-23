@@ -5,6 +5,10 @@ status: draft
 title: Conjugate with a complex power of the quotient
 gist: The change of the weight is moved into the operator, so that only one space is left.
 body: |-
+  *The answer*
+
+  The claim is the theorem of Stein for the matrices $m^{z/2}\,T\,m^{-z/2}$, where $m=\frac{w_1}{w_0}$ and all exponents are $2$.
+
   *The argument*
 
   Let $m(x)=\frac{w_1(x)}{w_0(x)}>0$, and for a complex number $z$ let $m^z$ be the vector with the entries $m(x)^z=e^{z\ln m(x)}$.
@@ -25,6 +29,8 @@ requires:
   capability: apply
   reason: Interpolate the family of matrices.
 parts:
+- id: answer
+  title: The answer
 - id: argument
   title: The argument
 steps:
@@ -44,3 +50,10 @@ steps:
   after:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Interpolation/Weights.lean
+  declaration: Arche.Lessons.Interpolation.Weights.weights
+  scope: 'The full claim for complex n x n matrices, positive weights and 0 < theta < 1. The three steps are those
+    of the text: the conjugated family with entries holomorphic and bounded on the strip, the two edges by moving
+    the weight, and the theorem of Stein with all exponents 2 and a = 0, applied from the certificate Stein.lean
+    on the finite measure space with the weights w_0.'

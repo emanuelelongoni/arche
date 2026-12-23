@@ -66,6 +66,7 @@ steps:
   output: The theorem holds.
   title: The bound
   after:
+  - s1
   - s3
 hypotheses:
 - hypothesis: the integrals are holomorphic in z and grow at most exponentially
@@ -75,3 +76,21 @@ hypotheses:
 - hypothesis: the bounds on the two edges
   used_in:
   - s2
+  - s4
+- hypothesis: the images of indicator functions are integrable over sets of finite measure
+  used_in:
+  - s1
+  - s4
+- hypothesis: the measure on Y is sigma-finite
+  used_in:
+  - s4
+lean:
+  path: lean/Arche/Lessons/Interpolation/Stein.lean
+  declaration: Arche.Lessons.Interpolation.Stein.stein
+  scope: The full theorem with exponents in [1, infinity] and all endpoint cases. Each T_z is a linear map from
+    the simple functions (a space of functions) to the classes of measurable functions, and the condition on the
+    integrals over sets of finite measure is that of the text, with c_1 depending on A and B. The four steps are
+    those of the text; the parts of the proof of Riesz and Thorin that it cites (families of functions, norms on
+    the edges, duality with simple functions) are proved in Stein.lean and SteinDuality.lean, and Step 3 in SteinStrip.lean.
+    Mathlib supplies the three-lines theorem and Hoelder's inequality. The measure on X need not be sigma-finite.
+    The remark on a single operator is the corollary rieszThorin.

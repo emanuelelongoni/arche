@@ -47,9 +47,27 @@ steps:
   after:
   - s1
 hypotheses:
+- hypothesis: p lies strictly between 1 and infinity
+  used_in:
+  - s1
+- hypothesis: the weights are positive and finite
+  used_in:
+  - s1
+  - s2
+- hypothesis: the measures are sigma-finite
+  used_in:
+  - s2
 - hypothesis: the first condition on the weights
   used_in:
   - s1
 - hypothesis: the second condition on the weights
   used_in:
   - s2
+lean:
+  path: lean/Arche/Lessons/Interpolation/SchurTest.lean
+  declaration: Arche.Lessons.Interpolation.SchurTest.certificate
+  scope: 'Schur''s test for sigma-finite measures, a measurable kernel with values in [0,infinity], positive measurable
+    weights and complex f in L^p: absolute convergence for almost all x and the bound with the constant A^(1/p'')B^(1/p).
+    The kernel is split as in Step 1 and Hölder is used in y, then Tonelli and the second condition as in Step 2.
+    Mathlib supplies Hölder and Tonelli. In the complex integral a kernel value infinity is read as 0; the finite
+    integral of K|f| shows that this concerns only a null set where f is not 0.'

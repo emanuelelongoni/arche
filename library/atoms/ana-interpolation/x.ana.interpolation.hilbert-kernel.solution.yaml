@@ -6,6 +6,10 @@ title: The weight is a power
 gist: The kernel is homogeneous, so a power of the variable is the right weight, and cut off versions of this power
   show that the constant is best possible.
 body: |-
+  *The answer*
+
+  The norm of $T$ is $\pi$. The weight $y^{-1/4}$ in Schur's test gives the upper bound, and the functions $y^{-1/2}$ on $[1,R]$ give the lower bound.
+
   *The idea*
 
   The integral $\int_0^\infty\frac{dy}{x+y}$ is infinite. The factor $y^{-1/2}$ makes the integral finite at both ends, and by homogeneity the result is a multiple of $x^{-1/2}$.
@@ -14,7 +18,7 @@ body: |-
 
   *Step 1.* For $x>0$ we have $\int_0^\infty\frac{y^{-1/2}}{x+y}\,dy=\pi x^{-1/2}$. Substitute $y=xs^2$. The integral becomes $x^{-1/2}\int_0^\infty\frac{2\,ds}{1+s^2}=\pi x^{-1/2}$.
 
-  *Step 2.* Part (a) holds. Use [[ana.interpolation.schur-test]] with $p=p'=2$ and $u(x)=x^{-1/4}$, $w(y)=y^{-1/4}$. By Step 1 both conditions hold with $A=B=\pi$. So $T$ has at most the norm $\pi$.
+  *Step 2.* Part (a) holds. Use [[ana.interpolation.schur-test]] with $p=p'=2$ and $u(x)=x^{-1/4}$, $w(y)=y^{-1/4}$. By Step 1 both conditions hold with $A=B=\pi$. So $T$ has at most the norm $\pi$. The integral $(Tf)(x)$ converges for every $x>0$ by the Cauchy–Schwarz inequality, since $\int_0^\infty\frac{dy}{(x+y)^2}$ is finite.
 
   *Step 3.* Part (b) holds. Let $R>1$ and $f(y)=y^{-1/2}$ for $1\le y\le R$, and $f(y)=0$ otherwise. Then $\|f\|_2^2=\ln R$. If $\|Tf\|_2\le C\|f\|_2$, then by the Cauchy–Schwarz inequality
   $$\int_1^R\int_1^R\frac{x^{-1/2}y^{-1/2}}{x+y}\,dy\,dx=\int f\,Tf\le C\ln R.$$
@@ -34,6 +38,8 @@ requires:
   capability: apply
   reason: Compute a double integral in new variables.
 parts:
+- id: answer
+  title: The answer
 - id: idea
   title: The idea
 - id: argument
@@ -52,3 +58,12 @@ steps:
   title: The lower bound
   after:
   - s1
+lean:
+  path: lean/Arche/Lessons/Interpolation/HilbertKernel.lean
+  declaration: Arche.Lessons.Interpolation.HilbertKernel.certificate
+  scope: 'Both parts on the half-line with the restricted Lebesgue measure: (a) for f in L^2 the integral converges
+    almost everywhere and Tf has norm at most pi times that of f; (b) every real C with the bound for all f in L^2
+    satisfies C >= pi. The weighted integral is computed by y = x s^2, (a) follows from the certified Schur test
+    with the weight y^(-1/4), and (b) uses the cut-off power on [1,R], Cauchy-Schwarz, y = xt, the numbers J_N and
+    R to infinity (as a choice of one large R). Mathlib supplies the change of variables, the arctangent integral
+    and monotone convergence.'

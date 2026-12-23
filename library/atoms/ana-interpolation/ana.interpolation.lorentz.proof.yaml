@@ -82,8 +82,22 @@ hypotheses:
   - s2
   - s4
   - s5
+- hypothesis: p lies strictly between 1 and infinity
+  used_in:
+  - s4
 - hypothesis: the functional is bounded
   used_in:
   - s2
   - s3
+  - s4
   - s5
+lean:
+  path: lean/Arche/Lessons/Interpolation/Lorentz.lean
+  declaration: Arche.Lessons.Interpolation.Lorentz.lorentz
+  scope: Parts (a) and (b) for a sigma-finite measure, 1 < p < infinity and complex functions; existence, uniqueness
+    almost everywhere, and the least K (IsLeast). L^(p,1) is a complex linear space of almost everywhere strongly
+    measurable functions and the functional is linear on it; that it respects equality almost everywhere is derived
+    from its bound. All five steps follow the text, including the positive part as a supremum over subsets, its
+    countable additivity from the bound by a power of the measure, the glued density, uniform approximation, the
+    test function conj(g)/|g|, and truncation. Mathlib supplies Radon-Nikodym, the layer cake formula and dominated
+    convergence; no duality theorem is used.

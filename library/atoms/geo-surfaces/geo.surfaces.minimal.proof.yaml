@@ -13,7 +13,7 @@ body: |-
 
   *Step 1.* The formula for $\mathcal A'(0)$ holds. We have $X^s_u=X_u+sh_uN+shN_u$. So for $s=0$ the derivatives of $E,F,G$ in $s$ are $-2hL,-2hM,-2hP$, because $N$ is perpendicular to $X_u$, $X_v$. The derivative of $\sqrt{EG-F^2}$ is
   $$\frac{-2hLG-2hPE+4hMF}{2\sqrt{EG-F^2}}=-2hH\sqrt{EG-F^2}$$
-  by [[geo.surfaces.curvature]]. Integrate over $C$.
+  by [[geo.surfaces.curvature]]. This derivative in $s$ is continuous in $s$ and the point, so it is bounded for small $|s|$ on the compact set $C$, and one may differentiate under the integral over $C$.
 
   *Step 2.* The second claim holds. If $H(p)\ne0$, choose $h\ge0$ with $h(p)>0$ that is $0$ outside a small disc on which $H$ does not change its sign. Then the integral is not $0$.
 
@@ -46,3 +46,12 @@ steps:
 - id: s3
   output: The claims on the examples hold.
   title: The two examples
+lean:
+  path: lean/Arche/Lessons/Surfaces/Minimal.lean
+  declaration: Arche.Lessons.Surfaces.Minimal.minimal
+  scope: 'All claims for a patch with four continuous derivatives on any open set: the moved patch is a patch for
+    small s, its area has the stated derivative, the area is stationary for all variations exactly when H = 0, and
+    catenoid and helicoid are minimal with equal first fundamental forms. The proof follows the three steps: the
+    metric entries as quadratic polynomials in s, differentiation under the integral over the compact set, a bump
+    function where H is not zero, and the explicit normals. K and H are defined by the formulas in E, F, G, L, M,
+    P that the curvature atom gives; Shared.shape proves that H is half the trace of the shape operator.'

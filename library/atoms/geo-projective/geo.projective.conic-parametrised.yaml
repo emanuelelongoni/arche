@@ -1,0 +1,18 @@
+id: geo.projective.conic-parametrised
+kind: statement
+cluster: geo-projective
+status: draft
+title: A conic with a point is a line
+gist: Lines through a point of a conic meet it in one further point, and this gives a list of all its points.
+body: |-
+  Let $K$ be a field and $Q\in K[x,y,z]$ homogeneous of degree two. Suppose that $Q$ is not a product of two linear forms with coefficients in $K$. Let $p$ be a point with $Q(p)=0$ at which not all three partial derivatives of $Q$ are $0$. Then there are homogeneous polynomials $X,Y,Z\in K[s,t]$ of degree two such that
+  $$(s:t)\mapsto(X(s,t):Y(s,t):Z(s,t))$$
+  is a bijection from $P^1(K)$ to the set of all points of $P^2(K)$ with $Q=0$.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+relations:
+- relation: generalises
+  target: nt.squares.pythagorean
+  reason: There the conic is the circle over the rational numbers.

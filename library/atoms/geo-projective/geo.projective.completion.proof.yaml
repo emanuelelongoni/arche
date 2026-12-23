@@ -1,0 +1,40 @@
+id: geo.projective.completion.proof
+kind: proof
+cluster: geo-projective
+status: draft
+title: Every pair of points and lines
+gist: Go through the cases with and without new points.
+body: |-
+  *The idea*
+
+  Two lines without a common point get one, and it depends only on the direction.
+
+  *The argument*
+
+  *Step 1.* Being parallel is an equivalence relation. Let $\ell$ be parallel to $m$ and $m$ parallel to $k$, all different. If $\ell$ and $k$ had a common point $p$, then $p\notin m$, and there would be two lines through $p$ without a common point with $m$. So through each point passes exactly one line of each class.
+
+  *Step 2.* Two different points lie on exactly one line, and two different lines have exactly one common point. Two old points lie on one old line, and the new line contains no old points. An old point and the new point of a class lie on the line of this class through the old point, and on no other. Two new points lie only on the new line, since an old line has only one new point. Two old lines have either a common old point and different classes, or no common old point and the same class. If they are different, they have at most one common old point. An old line and the new line have exactly the new point of the class in common.
+
+  *Step 3.* There are four points of which no three lie on one line. Let $a,b,c$ be three old points that are not on one line. Take the line through $c$ parallel to $ab$ and the line through $a$ parallel to $bc$. They are not parallel, because $ab$ and $bc$ are not. So they meet in an old point $d$. The points $a,b,c,d$ have the desired property: $d$ is not on $ab$ and not on $bc$, because these lines have no common points with the parallel ones. If $d$ were on $ac$, then $d=c$, since the line $cd$ meets $ac$ only in $c$; but $c$ is not on the parallel to $bc$ through $a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.projective.completion
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Being parallel is an equivalence relation.
+  title: Parallelism
+- id: s2
+  output: Two different points lie on exactly one line, and two different lines have exactly one common point.
+  title: Two points and two lines
+  after:
+  - s1
+- id: s3
+  output: There are four points of which no three lie on one line.
+  title: Four points

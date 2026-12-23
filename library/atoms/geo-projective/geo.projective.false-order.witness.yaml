@@ -1,0 +1,27 @@
+id: geo.projective.false-order.witness
+kind: witness
+cluster: geo-projective
+status: draft
+title: Order six
+gist: Six is not a sum of two squares, so the theorem of Bruck and Ryser excludes it.
+body: |-
+  There is no projective plane of order $6$. The number $6$ leaves the remainder $2$ after division by $4$. It is not a sum of two squares, because $6-0$, $6-1$ and $6-4$ are not squares. So [[geo.projective.bruck-ryser]] applies.
+
+  *What is true*
+
+  For every power $q$ of a prime number there is a plane of order $q$, the plane over the field with $q$ elements. No plane of another order is known, and it is not known whether there is one.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: geo.projective.false-order
+requires:
+- atom: geo.projective.false-order
+  capability: read
+  reason: Test the claim on small orders.
+- atom: geo.projective.bruck-ryser
+  capability: apply
+  reason: Exclude the order six.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,72 @@
+id: geo.projective.bruck-ryser.proof
+kind: proof
+cluster: geo-projective
+status: draft
+title: Cancel squares one after another
+gist: The incidences give an identity between sums of squares, and one can choose the variables such that almost
+  all squares cancel.
+body: |-
+  *The idea*
+
+  Give a rational number $x_j$ to every point and add up the numbers on each line. The sum of the squares of these sums can be computed. With $n$ as a sum of four squares it becomes an identity between two sums of squares of linear expressions.
+
+  *The argument*
+
+  Let $N=n^2+n+1$. Number the points and lines from $1$ to $N$. Let $x_1,\ldots,x_N$ be variables, and let $L_i$ be the sum of the $x_j$ over all points $j$ on the line $i$. Let $w=x_1+\cdots+x_N$.
+
+  *Step 1.* We have $L_1^2+\cdots+L_N^2=n(x_1^2+\cdots+x_N^2)+w^2$. If one multiplies out the left side, $x_j^2$ occurs once for each of the $n+1$ lines through $j$. For $j\ne k$ the term $2x_jx_k$ occurs once, for the line through $j$ and $k$. The right side contains the same terms.
+
+  *Step 2.* With one more variable $x_{N+1}$ there are linear expressions $y_1,\ldots,y_{N+1}$ with rational coefficients in the $x_j$, from which the $x_j$ can be computed linearly, and
+  $$L_1^2+\cdots+L_N^2+nx_{N+1}^2=y_1^2+\cdots+y_{N+1}^2+w^2.$$
+  By the assumption on $n$ the number $N+1=n(n+1)+2$ is divisible by $4$: $n(n+1)$ leaves the remainder $2$. By [[nt.squares.four-squares]] $n=a^2+b^2+c^2+d^2$. By [[nt.squares.euler-four]] the product of $n$ and $x_1^2+x_2^2+x_3^2+x_4^2$ is a sum $y_1^2+y_2^2+y_3^2+y_4^2$ in which the $y_i$ are linear in the $x_j$. The matrix $H$ of this linear map satisfies $H^TH=n\cdot1$, so it is invertible. Do this for each block of four variables, and add $nx_{N+1}^2$ to the identity of the first step.
+
+  *Step 3.* One can give rational values to the $y_j$, with $y_{N+1}=1$, such that $L_i^2=y_i^2$ for $i=1,\ldots,N$. Consider all $L_i$, $w$ and $x_{N+1}$ as linear expressions in $y_1,\ldots,y_{N+1}$. Let $c$ be the coefficient of $y_1$ in $L_1$. If $c\ne1$, the equation $L_1=y_1$ can be solved for $y_1$. If $c=1$, the equation $L_1=-y_1$ can be solved for $y_1$. In both cases $y_1$ becomes a linear expression in $y_2,\ldots,y_{N+1}$. Insert it everywhere. Now treat $L_2$ and $y_2$ in the same way, and so on up to $L_N$ and $y_N$. At the end everything is a multiple of $y_{N+1}$. Put $y_{N+1}=1$.
+
+  *Step 4.* The number $n$ is a sum of two squares of integers. With the values of the third step the identity becomes $nx_{N+1}^2=1+w^2$ with rational numbers $x_{N+1}$ and $w$. So $x_{N+1}\ne0$. Multiply by the square of a common denominator: $nr^2=s^2+t^2$ with integers $r,s,t$ and $r\ne0$. By [[nt.squares.which]] a positive integer is a sum of two squares exactly if every prime number $p\equiv3\pmod4$ occurs in it with an even exponent. This holds for $nr^2$, so also for $n$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.projective.bruck-ryser
+requires:
+- atom: geo.projective.order
+  capability: apply
+  reason: Count the points on lines.
+- atom: nt.squares.four-squares
+  capability: apply
+  reason: Write the order as a sum of four squares.
+- atom: nt.squares.euler-four
+  capability: apply
+  reason: Combine four squares with four squares.
+- atom: nt.squares.which
+  capability: apply
+  reason: Pass from rational to integer squares.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $L_1^2+\cdots+L_N^2=n(x_1^2+\cdots+x_N^2)+w^2$.
+  title: An identity from the plane
+- id: s2
+  output: With one more variable $x_{N+1}$ there are linear expressions $y_1,\ldots,y_{N+1}$ with rational coefficients
+    in the $x_j$, from which the $x_j$ can be computed linearly, and $L_1^2+\cdots+L_N^2+nx_{N+1}^2=y_1^2+\cdots+y_{N+1}^2+w^2$.
+  title: New variables
+  after:
+  - s1
+- id: s3
+  output: One can give rational values to the $y_j$, with $y_{N+1}=1$, such that $L_i^2=y_i^2$ for $i=1,\ldots,N$.
+  title: Cancel the squares
+  after:
+  - s2
+- id: s4
+  output: The number $n$ is a sum of two squares of integers.
+  title: Two squares
+  after:
+  - s3
+hypotheses:
+- hypothesis: $n$ leaves the remainder $1$ or $2$ after division by $4$.
+  used_in:
+  - s2

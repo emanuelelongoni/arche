@@ -1,0 +1,47 @@
+id: geo.projective.five-points.proof
+kind: proof
+cluster: geo-projective
+status: draft
+title: Five equations and a sixth point
+gist: Five linear equations for six coefficients have a solution, and a second solution would force the conic to
+  contain too many points of a line.
+body: |-
+  *The idea*
+
+  If there were two different conics through the points, one could combine them and prescribe a further point. Choose it on the line through two of the points.
+
+  *The argument*
+
+  *Step 1.* There is a polynomial $Q\ne0$ with the desired zeros. A homogeneous polynomial of degree two in three variables has six coefficients. That it is $0$ at a given point is a linear equation for them. Five homogeneous linear equations in six unknowns have a solution different from $0$.
+
+  *Step 2.* If three of the points lie on a line $\ell=0$, then $Q$ is unique up to a factor. By [[geo.projective.line-and-curve]] $\ell$ divides every such $Q$, because $Q$ has three zeros on the line. So $Q=\ell m$ with a linear form $m$. The two other points are not on the line, so $m$ is $0$ at both of them. There is only one line through two points, so $m$ is unique up to a factor.
+
+  *Step 3.* If no three of the points lie on one line, then $Q$ is unique up to a factor. Suppose that $Q$ and $Q'$ are not proportional. Let $\ell=0$ be the line through $p_1$ and $p_2$. A line has at least three points, so it contains a further point $r$. There are $\lambda,\mu$, not both $0$, such that $R=\lambda Q+\mu Q'$ is $0$ at $r$. As $Q$ and $Q'$ are not proportional, $R\ne0$. Since $R$ has three zeros on the line, $R=\ell m$. The points $p_3,p_4,p_5$ are not on the line, so $m$ is $0$ at all three. So they lie on one line, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.projective.five-points
+requires:
+- atom: geo.projective.line-and-curve
+  capability: apply
+  reason: Split off a line from a conic with three points on it.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a polynomial $Q\ne0$ with the desired zeros.
+  title: Existence
+- id: s2
+  output: If three of the points lie on a line $\ell=0$, then $Q$ is unique up to a factor.
+  title: Three points on a line
+- id: s3
+  output: If no three of the points lie on one line, then $Q$ is unique up to a factor.
+  title: No three points on a line
+hypotheses:
+- hypothesis: No four of the points lie on one line.
+  used_in:
+  - s2

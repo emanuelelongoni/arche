@@ -1,0 +1,48 @@
+id: geo.projective.moulton.proof
+kind: proof
+cluster: geo-projective
+status: draft
+title: Use the bend at one point only
+gist: In a figure of Desargues that lies to the left of the axis except for one point, only one of the ten lines
+  is broken.
+body: |-
+  *The idea*
+
+  To the left of the axis everything looks as in the usual plane. Take a correct figure in which one point $R$ lies to the right. Two lines through $R$ have a positive slope and stay as they are. The third one has a negative slope and misses $R$.
+
+  *The argument*
+
+  *Step 1.* Two different points $(x_1,y_1)$ and $(x_2,y_2)$ lie on exactly one line. If $x_1=x_2$, it is a vertical one. Let $x_1<x_2$. We need exactly one $m$ with $g_m(x_2)-g_m(x_1)=y_2-y_1$; then $b$ is determined. The left side is $m(x_2-x_1)$ for $m\ge0$. For $m<0$ it is $m$ times a positive number, which is $x_2-x_1$, $2(x_2-x_1)$ or $2x_2-x_1$. So it is a continuous, strictly increasing function of $m$ that takes all real values.
+
+  *Step 2.* Through a point $p$ outside a line $\ell$ passes exactly one line without a common point with $\ell$. If $\ell$ is vertical, this is the vertical line through $p$, because every other line meets all vertical lines. If $\ell$ has the slope $m$, the line through $p$ with the same slope arises from $\ell$ by a vertical translation and has no common point with it. A line with another slope $m'$ meets $\ell$: the function $g_{m'}-g_m$ is linear on both sides of $0$, and both slopes are different from $0$ and have the sign of $m'-m$. So it takes every real value. The three points $(0,0)$, $(1,0)$, $(0,1)$ do not lie on one line.
+
+  *Step 3.* The theorem of Desargues is false. Let
+  $$O=(-3,-2),\quad A=(-2,-3),\ A'=(-1,-4),\quad B=(-5,-18),\ B'=(-1,14),\quad C=(-3,-4),\ C'=(-3,-8).$$
+  All these points lie to the left of the axis. The points $O,A,A'$ lie on the line with the slope $-1$ through $O$, the points $O,B,B'$ on that with the slope $8$, and $O,C,C'$ on a vertical line. The line $AB$ has the slope $5$ and $A'B'$ is vertical. Both contain $P=(-1,2)$. The lines $BC$ and $B'C'$ have the slopes $7$ and $11$, and both contain $Q=(-2,3)$. The lines $CA$ and $C'A'$ are $y=x-1$ and $y=2x-2$, with positive slopes, and both contain $R=(1,0)$. The line through $P$ and $Q$ has the slope $-1$. To the left of the axis it is $y=1-x$, and to the right $y=1-2x$. So it contains $(1,-1)$ and not $R$. In the completion the same points and lines give the same contradiction. By [[geo.plane.desargues]], whose proof with coordinates works in $P^2(K)$ after a choice of coordinates, this cannot happen in a plane over a field. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.projective.moulton
+requires:
+- atom: geo.projective.completion
+  capability: apply
+  reason: Pass to the projective plane.
+- atom: geo.plane.desargues
+  capability: apply
+  reason: Know that planes over fields satisfy the theorem.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Two different points $(x_1,y_1)$ and $(x_2,y_2)$ lie on exactly one line.
+  title: Two points
+- id: s2
+  output: Through a point $p$ outside a line $\ell$ passes exactly one line without a common point with $\ell$.
+  title: Two lines
+- id: s3
+  output: The theorem of Desargues is false.
+  title: A figure that does not close

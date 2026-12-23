@@ -1,0 +1,24 @@
+id: geo.projective.false-conic.witness
+kind: witness
+cluster: geo-projective
+status: draft
+title: A circle without rational points
+gist: The circle of radius square root of three has no rational point at all.
+body: |-
+  Let $Q=x^2+y^2-3z^2$. It is not a product of two linear forms over $\mathbb C$, since otherwise its partial derivatives $2x,2y,-6z$ would have a common zero different from $0$. Suppose that there is a rational point. Multiply by a common denominator and divide by common factors to get integers $x,y,z$ without a common divisor. Squares leave the remainder $0$ or $1$ after division by $3$. So $x^2+y^2=3z^2$ implies that $x$ and $y$ are divisible by $3$. Then $9$ divides $3z^2$, so $3$ divides $z$, a contradiction. So $Q=0$ has no points, while $P^1(\mathbb Q)$ is infinite.
+
+  *What is true*
+
+  As soon as there is one point, there are as many as on a line [[geo.projective.conic-parametrised]]. Over a finite field every such conic has a point.
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+refutes: geo.projective.false-conic
+requires:
+- atom: geo.projective.false-conic
+  capability: read
+  reason: Test the claim on a circle.
+parts:
+- id: what-is-true
+  title: What is true

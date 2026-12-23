@@ -1,0 +1,39 @@
+id: geo.projective.mobius-circles.proof-by-the-cross-ratio
+kind: proof
+cluster: geo-projective
+status: draft
+title: Four points on a circle have a real cross-ratio
+gist: Being on one circle can be expressed by a number that fractional linear maps do not change.
+body: |-
+  *The idea*
+
+  The cross-ratio of four points is $\frac{(z_4-z_2)(z_3-z_1)}{(z_4-z_1)(z_3-z_2)}$. Its argument is a difference of two angles under which one sees the segment from $z_1$ to $z_2$.
+
+  *The argument*
+
+  *Step 1.* Let $z_1,z_2,z_3$ be three different points of $\hat{\mathbb C}$. There is exactly one generalised circle through them, and it consists of these points and all $z$ whose cross-ratio with $z_1,z_2,z_3$ is real. If one of the points is $\infty$ or if they are on a line, only a line can contain them, and otherwise only the circle through the vertices of a triangle. So there is exactly one generalised circle $\mathcal K$. There is a fractional linear map $h$ that sends the real line with $\infty$ onto $\mathcal K$. For a line take $h(t)=u+tv$. For a circle with the centre $m$ and the radius $r$ take $h(t)=m+r\frac{t-i}{t+i}$: for real $t$ the quotient has the absolute value $1$, and every number $\zeta\ne1$ of absolute value $1$ is the value at the real number $t=i\frac{1+\zeta}{1-\zeta}$. By [[grp.linear.cross-ratio]] the cross-ratio of $z_1,z_2,z_3,z$ is that of the points $h^{-1}(z_1),h^{-1}(z_2),h^{-1}(z_3),h^{-1}(z)$. The first three are real or $\infty$. The formula shows that the cross-ratio is real or $\infty$ exactly if the fourth one is.
+
+  *Step 2.* The image of a generalised circle $\mathcal K$ is a generalised circle. Choose three points $z_1,z_2,z_3$ on $\mathcal K$. Let $\mathcal K'$ be the generalised circle through $g(z_1),g(z_2),g(z_3)$. The cross-ratio does not change under $g$. By the first step $z\in\mathcal K$ if and only if $g(z)\in\mathcal K'$. As $g$ is bijective, $g(\mathcal K)=\mathcal K'$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.projective.mobius-circles
+requires:
+- atom: grp.linear.cross-ratio
+  capability: apply
+  reason: Know that the cross-ratio does not change.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Let $z_1,z_2,z_3$ be three different points of $\hat{\mathbb C}$.
+  title: The cross-ratio on a circle
+- id: s2
+  output: The image of a generalised circle $\mathcal K$ is a generalised circle.
+  title: Images
+  after:
+  - s1

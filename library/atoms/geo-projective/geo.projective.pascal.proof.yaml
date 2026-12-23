@@ -1,0 +1,60 @@
+id: geo.projective.pascal.proof
+kind: proof
+cluster: geo-projective
+status: draft
+title: Force a seventh zero
+gist: Combine two products of three lines so that they vanish at a seventh point of the conic, and then the conic
+  must be a factor.
+body: |-
+  *The idea*
+
+  A curve of degree three can meet a conic in six points. If it has seven common points with the conic, it contains the conic. The rest has degree one.
+
+  *The argument*
+
+  Let $\ell_{ij}=0$ be the line through $p_i$ and $p_j$.
+
+  *Step 1.* The line $\ell_{ij}=0$ contains no point of the conic except $p_i$ and $p_j$. Otherwise it would have three common points with $Q=0$. By [[geo.projective.line-and-curve]] $\ell_{ij}$ would divide $Q$.
+
+  *Step 2.* There are $\lambda\ne0$ and a linear form $m\ne0$ with $\ell_{12}\ell_{34}\ell_{56}-\lambda\,\ell_{23}\ell_{45}\ell_{61}=Q\,m$. By [[geo.projective.conic-parametrised]] the conic has infinitely many points. Let $r$ be a seventh one. By the first step no $\ell_{ij}$ is $0$ at $r$. So there is $\lambda\ne0$ for which the left side $F$ is $0$ at $r$. It is also $0$ at $p_1,\ldots,p_6$. Let $\varphi$ be the map of [[geo.projective.conic-parametrised]]. Then $F\circ\varphi$ is a form of degree six in two variables with seven zeros, so it is $0$. In the coordinates in which $Q=z\,\ell(x,y)+q(x,y)$ this says $F(x\ell,y\ell,-q)=0$. Now $z\ell\equiv-q$ modulo $Q$. So $\ell^3F(x,y,z)=F(x\ell,y\ell,z\ell)\equiv F(x\ell,y\ell,-q)=0$ modulo $Q$. So $Q$ divides $\ell^3F$. The polynomial $Q$ is irreducible and does not divide $\ell$, so it divides $F$. The quotient $m$ has degree one or is $0$. If $m=0$, then $\ell_{12}$ would be proportional to one of the forms $\ell_{23},\ell_{45},\ell_{61}$, and the line would contain a third $p_i$, against the first step.
+
+  *Step 3.* The three points lie on the line $m=0$. Let $x$ be the common point of $\ell_{12}=0$ and $\ell_{45}=0$. By the first step these lines are different. Both products are $0$ at $x$, so $Q(x)m(x)=0$. If $Q(x)=0$, then $x$ would be one of $p_1,p_2$ and one of $p_4,p_5$. So $m(x)=0$. For the two other points use $\ell_{23},\ell_{56}$ and $\ell_{34},\ell_{61}$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/e-algebra-geometry.md
+  original: true
+references: []
+proves: geo.projective.pascal
+requires:
+- atom: geo.projective.conic-parametrised
+  capability: apply
+  reason: List the points of the conic by forms of degree two.
+- atom: geo.projective.line-and-curve
+  capability: apply
+  reason: Count zeros on lines and on the projective line.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The line $\ell_{ij}=0$ contains no point of the conic except $p_i$ and $p_j$.
+  title: Lines and the conic
+- id: s2
+  output: There are $\lambda\ne0$ and a linear form $m\ne0$ with $\ell_{12}\ell_{34}\ell_{56}-\lambda\,\ell_{23}\ell_{45}\ell_{61}=Q\,m$.
+  title: The conic is a factor
+  after:
+  - s1
+- id: s3
+  output: The three points lie on the line $m=0$.
+  title: The line
+  after:
+  - s2
+hypotheses:
+- hypothesis: $Q$ is not a product of linear forms.
+  used_in:
+  - s1
+  - s2
+- hypothesis: $K$ is infinite.
+  used_in:
+  - s2

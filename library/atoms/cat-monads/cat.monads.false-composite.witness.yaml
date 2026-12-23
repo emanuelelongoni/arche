@@ -1,0 +1,32 @@
+id: cat.monads.false-composite.witness
+kind: witness
+cluster: cat-monads
+status: draft
+title: Abelian groups without torsion
+gist: Free abelian groups have no torsion, so the composite functor does not notice that torsion was excluded.
+body: |-
+  Let $\mathcal E$ be the category of the abelian groups without elements of finite order except $0$, let $H$ be the inclusion into the category $\mathbf{Ab}$ of the abelian groups, and let $G:\mathbf{Ab}\to\mathbf{Set}$ forget the addition. The functor $H$ has the left adjoint $A\mapsto A/A_{\mathrm{tor}}$, where $A_{\mathrm{tor}}$ is the subgroup of the elements of finite order. By [[cat.monads.idempotent]] it is monadic. By [[cat.monads.varieties]] $G$ is monadic.
+
+  The free abelian group on a set $X$ has no torsion. So $GH$ has the same left adjoint as $G$, up to the inclusion, and it gives the same monad $T$ on $\mathbf{Set}$. The algebras of $T$ are all abelian groups, and the comparison functor of $GH$ is the inclusion $H$. The group $\mathbb Z/2$ is not isomorphic to a group in $\mathcal E$. So $GH$ is not monadic.
+
+  *What is true*
+
+  If the composite of the two monads comes from a distributive law, as for rings over abelian groups over sets, the composite functor is monadic. In general condition (1) of Beck's theorem passes to composites, but condition (2) may fail. Here multiplication by $2$ on $\mathbb Z$ and the zero map lead to a quotient that is not in $\mathcal E$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+refutes: cat.monads.false-composite
+requires:
+- atom: cat.monads.false-composite
+  capability: read
+  reason: Test the claim on a subcategory of the abelian groups.
+- atom: cat.monads.idempotent
+  capability: apply
+  reason: Recognise a reflection as a monadic functor.
+- atom: cat.monads.varieties
+  capability: apply
+  reason: Know that abelian groups are algebras over sets.
+parts:
+- id: what-is-true
+  title: What is true

@@ -1,0 +1,28 @@
+id: x.cat.monads.small
+kind: problem
+cluster: cat-monads
+status: draft
+title: Three small monads
+gist: Find out what the algebras of some simple monads on sets are.
+body: |-
+  Describe the algebras of the following monads on $\mathbf{Set}$.
+
+  (a) $TX=X\sqcup\{*\}$, with the inclusion $X\to TX$ as unit, where $\mu$ sends both additional points to $*$.
+
+  (b) $TX=M\times X$ for a monoid $M$, with $\eta(x)=(1,x)$ and $\mu(m,(n,x))=(mn,x)$.
+
+  (c) $TX=\{*\}$ for all $X$.
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+requires:
+- atom: cat.adjunction.monad
+  capability: read
+  reason: Know monads and algebras.
+exercises:
+- atom: cat.adjunction.monad
+  capability: recognise
+cue: named
+difficulty:
+- notation

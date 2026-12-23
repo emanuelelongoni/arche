@@ -1,0 +1,45 @@
+id: cat.monads.varieties.proof
+kind: proof
+cluster: cat-monads
+status: draft
+title: Operations on a split quotient
+gist: To compute with classes choose representatives with the help of the section, and see that the result does
+  not depend on them.
+body: |-
+  *The idea*
+
+  The section in a split coequaliser chooses the representatives in a way that fits with the operations.
+
+  *The argument*
+
+  *Step 1.* $G$ has a left adjoint. For a set $X$ take all expressions that can be formed from elements of $X$ and the symbols, and identify two of them if they have the same value in every structure in $\mathcal V$ for every map from $X$ to it. The operations are defined on the classes, and the equations hold. Each map from $X$ to a structure extends in exactly one way to an arrow.
+
+  *Step 2.* Condition (1) holds. If an arrow $k$ is bijective, its inverse preserves the operations: apply $k$ to both sides and use that $k$ is injective.
+
+  *Step 3.* Condition (2) holds. Let $f,g:A\to B$ be arrows in $\mathcal V$, and let $h:B\to Z$ with the maps $s$ and $t$ be a split coequaliser of them in $\mathbf{Set}$. For an operation $\omega$ define $\omega(z_1,\ldots,z_n)=h(\omega(s(z_1),\ldots,s(z_n)))$. Then $h$ preserves $\omega$: for $b_1,\ldots,b_n\in B$ we have $b_i=f(t(b_i))$ and $s(h(b_i))=g(t(b_i))$. With $x=\omega(t(b_1),\ldots,t(b_n))$ this gives
+  $$h(\omega(b_1,\ldots,b_n))=h(f(x))=h(g(x))=h(\omega(sh(b_1),\ldots,sh(b_n)))=\omega(h(b_1),\ldots,h(b_n)).$$
+  As $h$ is surjective, the equations hold in $Z$. If an arrow $k:B\to C$ satisfies $kf=kg$, it is $k'h$ with a map $k'$, and $k'$ preserves the operations, because $h$ is surjective and preserves them. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: cat.monads.varieties
+requires:
+- atom: cat.monads.beck
+  capability: apply
+  reason: Check the two conditions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $G$ has a left adjoint.
+  title: Free structures
+- id: s2
+  output: Condition (1) holds.
+  title: Isomorphisms
+- id: s3
+  output: Condition (2) holds.
+  title: Split quotients

@@ -1,0 +1,36 @@
+id: cat.monads.limits.proof
+kind: proof
+cluster: cat-monads
+status: draft
+title: The structure is an arrow into a limit
+gist: The arrows from the free structure on the limit to the parts fit together, so they define one arrow to the
+  limit.
+body: |-
+  *The idea*
+
+  An arrow into a limit is the same as a family of arrows that fit together.
+
+  *The argument*
+
+  *Step 1.* There is exactly one $\ell$, and it is a structure of an algebra. The arrows $a_jT(\lambda_j):TL\to A_j$ fit together, because the arrows of $D$ are arrows of algebras. So there is exactly one $\ell$ with $\lambda_j\ell=a_jT(\lambda_j)$ for all $j$. The laws $\ell\eta_L=1$ and $\ell\mu_L=\ell T(\ell)$ hold, because they hold after composition with each $\lambda_j$. For example $\lambda_j\ell\eta_L=a_jT(\lambda_j)\eta_L=a_j\eta_{A_j}\lambda_j=\lambda_j$.
+
+  *Step 2.* $(L,\ell)$ is a limit of $D$. Let $f_j:(B,b)\to(A_j,a_j)$ be arrows of algebras that fit together. There is exactly one $f:B\to L$ in $\mathcal C$ with $\lambda_jf=f_j$. It is an arrow of algebras, since $\lambda_j\ell T(f)=a_jT(f_j)=f_jb=\lambda_jfb$ for all $j$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: cat.monads.limits
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is exactly one $\ell$, and it is a structure of an algebra.
+  title: The structure
+- id: s2
+  output: $(L,\ell)$ is a limit of $D$.
+  title: It is a limit
+  after:
+  - s1

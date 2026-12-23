@@ -1,0 +1,38 @@
+id: x.cat.monads.real-forms.solution
+kind: solution
+cluster: cat-monads
+status: draft
+title: Two coordinates of a tensor product
+gist: The tensor product with the complex numbers over the real ones splits into two copies, and the second component
+  of the structure is the conjugation.
+body: |-
+  *The answer*
+
+  Real vector spaces correspond to complex vector spaces with a conjugation, and the real space is the set of the fixed vectors.
+
+  *The argument*
+
+  *Step 1.* Descent structures correspond to conjugations. Let $\overline N$ be the group $N$ with the action $z*n=\bar zn$. The map $N\otimes_{\mathbb R}\mathbb C\to N\oplus\overline N$, $n\otimes b\mapsto(bn,\bar bn)$ is an isomorphism, and it is $\mathbb C$-linear for the action through the second factor on the left side. So a linear $\rho$ is a pair $(\alpha,\sigma)$ with a linear $\alpha$ and with $\sigma(zn)=\bar z\sigma(n)$. The first equation says $\alpha=1$. For the second one write $\rho(n)=\sum n_i\otimes b_i$ with $\sum b_in_i=n$ and $\sum\bar b_in_i=\sigma(n)$. Both sides lie in $N\otimes\mathbb C\otimes\mathbb C$, which has four components $n\otimes c\otimes b\mapsto$ the products of $n$ by $c$ or $\bar c$ and by $b$ or $\bar b$, after the same translation. The left side has the components $\sum b_in_i=n$, $\sum\bar b_in_i=\sigma(n)$, $\sum b_i$ or $\bar b_i$ times $\sigma(n_i)$, which are $\sigma(\sum\bar b_in_i)=\sigma^2(n)$ and $\sigma(\sum b_in_i)=\sigma(n)$. The right side, with $c=1$, has $n$, $\sigma(n)$, $n$ and $\sigma(n)$ at the same places. So the equation says $\sigma^2=1$.
+
+  *Step 2.* Let $\sigma$ be a conjugation and $M=\{n:\sigma(n)=n\}$. Then $M\otimes_{\mathbb R}\mathbb C\to N$, $m\otimes z\mapsto zm$ is an isomorphism. Each $n$ is $\frac{n+\sigma(n)}2+i\,\frac{n-\sigma(n)}{2i}$, and both quotients are fixed by $\sigma$. If $m+im'=0$ with $m,m'\in M$, apply $\sigma$ and get $m-im'=0$. So $m=m'=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+solves: x.cat.monads.real-forms
+requires:
+- atom: cat.monads.descent
+  capability: apply
+  reason: Translate the two equations.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Descent structures correspond to conjugations.
+  title: The translation
+- id: s2
+  output: Let $\sigma$ be a conjugation and $M=\{n:\sigma(n)=n\}$.
+  title: The direct proof

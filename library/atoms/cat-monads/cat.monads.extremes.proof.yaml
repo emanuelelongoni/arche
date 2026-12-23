@@ -1,0 +1,39 @@
+id: cat.monads.extremes.proof
+kind: proof
+cluster: cat-monads
+status: draft
+title: Arrows into a free object
+gist: Arrows between free objects are determined by arrows to the monad, whatever the other category contains.
+body: |-
+  *The idea*
+
+  By the adjunction the arrows $FA\to FB$ in $\mathcal D$ correspond to the arrows $A\to GFB=TB$ in $\mathcal C$.
+
+  *The argument*
+
+  *Step 1.* $F_T\dashv G_T$ gives the monad $T$. An arrow $F_TA\rightsquigarrow B$ is an arrow $A\to TB=G_TB$ in $\mathcal C$. This identification is natural, so there is an adjunction. Its unit is $\eta$, and its counit at $B$ is the identity of $TB$ as an arrow $TB\rightsquigarrow B$. So $G_TF_T=T$, and the multiplication is $G_T(1_{TB})=\mu_B$.
+
+  *Step 2.* The functor $L$ exists and has the properties. Let $L(A)=FA$ and $L(g)=\varepsilon_{FB}F(g)$. The map $g\mapsto L(g)$ is the bijection of the adjunction between the arrows $A\to GFB$ and $FA\to FB$. So $L$ is full and faithful once it is a functor. It sends $\eta_A$ to $\varepsilon_{FA}F(\eta_A)=1$. For $g:A\to TB$ and $h:B\to TC$ the arrow $L(h)L(g)$ corresponds to $G(L(h)L(g))\eta_A=G(\varepsilon_{FC})GF(h)\,g=\mu_CT(h)g=h\bullet g$. Moreover $L(\eta_Bf)=\varepsilon_{FB}F(\eta_B)F(f)=F(f)$, and $GL(g)=\mu_BT(g)=G_T(g)$. The formula for $L(g)$ and $L(A)=L(F_TA)=FA$ determine $L$. Part (b) is [[cat.adjunction.to-algebras]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: cat.monads.extremes
+requires:
+- atom: cat.adjunction.to-algebras
+  capability: apply
+  reason: Use the comparison functor.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: $F_T\dashv G_T$ gives the monad $T$.
+  title: The Kleisli adjunction
+- id: s2
+  output: The functor $L$ exists and has the properties.
+  title: The functor from it
+  after:
+  - s1

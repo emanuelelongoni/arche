@@ -1,0 +1,46 @@
+id: cat.monads.idempotent.proof
+kind: proof
+cluster: cat-monads
+status: draft
+title: Two inverses of the multiplication
+gist: If the multiplication is invertible, the two units agree, and then each structure is the inverse of the unit.
+body: |-
+  *The idea*
+
+  We have $\mu_A\eta_{TA}=1=\mu_AT(\eta_A)$ in every monad.
+
+  *The argument*
+
+  *Step 1.* (a) implies (b). If $\mu_A$ is invertible, $\eta_{TA}=T(\eta_A)$. For an algebra $(A,a)$ we have $a\eta_A=1$ and $\eta_Aa=T(a)\eta_{TA}=T(a)T(\eta_A)=T(a\eta_A)=1$.
+
+  *Step 2.* (b) implies (c). Let $(A,a)$ and $(B,b)$ be algebras and $f:A\to B$ any arrow of $\mathcal C$. As $\eta$ is natural, $T(f)\eta_A=\eta_Bf$. Since $a$ and $b$ are the inverses of $\eta_A$ and $\eta_B$, $bT(f)=fa$.
+
+  *Step 3.* (c) implies (a). The arrow $\eta_{TA}:TA\to TTA$ is an arrow between the objects of the algebras $(TA,\mu_A)$ and $(TTA,\mu_{TA})$. So it is an arrow of algebras: $\eta_{TA}\mu_A=\mu_{TA}T(\eta_{TA})=1$. As $\mu_A\eta_{TA}=1$ too, $\mu_A$ is invertible.
+
+  *Step 4.* The last claim holds. If $\eta_A$ is an isomorphism, then $a=\eta_A^{-1}$ satisfies $a\eta_A=1$. The other law $a\mu_A=aT(a)$ holds, because $T(a)=T(\eta_A)^{-1}=\mu_A$. So the algebras are these objects, with all arrows between them, and $\eta_A:A\to TA$ is the universal arrow from $A$ to such an object. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/h-fourth-selection.md
+  original: true
+references: []
+proves: cat.monads.idempotent
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: (a) implies (b).
+  title: From a to b
+- id: s2
+  output: (b) implies (c).
+  title: From b to c
+- id: s3
+  output: (c) implies (a).
+  title: From c to a
+- id: s4
+  output: The last claim holds.
+  title: The subcategory
+  after:
+  - s1
+  - s2

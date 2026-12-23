@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* Let $z_1<\cdots<z_n$ be the given numbers and let $i<j$. Then $z_i$ and $z_j$ are compared at most once, and they are compared exactly when the first number of the list among $z_i,z_{i+1},\ldots,z_j$ is $z_i$ or $z_j$. As long as no pivot is one of these numbers, every pivot is smaller than all of them or larger than all of them. So they stay together in one list, in their old order. The first of them to become a pivot is therefore the one that stood first in the given list. If it is $z_i$ or $z_j$, it is now compared with the other one. After that it belongs to no list, and the two are not compared again. If it is some $z_h$ with $i<h<j$, then $z_i$ and $z_j$ go into different lists and never meet.
+  *Step 1.* If $z_1<\cdots<z_n$ are the given numbers and $i<j$, then $z_i$ and $z_j$ are compared at most once, and they are compared exactly when the first number of the list among $z_i,z_{i+1},\ldots,z_j$ is $z_i$ or $z_j$. As long as no pivot is one of these numbers, every pivot is smaller than all of them or larger than all of them. So they stay together in one list, in their old order. The first of them to become a pivot is therefore the one that stood first in the given list. If it is $z_i$ or $z_j$, it is now compared with the other one. After that it belongs to no list, and the two are not compared again. If it is some $z_h$ with $i<h<j$, then $z_i$ and $z_j$ go into different lists and never meet.
 
   *Step 2.* The probability that $z_i$ and $z_j$ are compared is $\frac2{j-i+1}$. In a random order each of the $j-i+1$ numbers $z_i,\ldots,z_j$ is equally likely to stand first among them. Two of these cases lead to a comparison.
 
@@ -43,7 +43,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: Let $z_1<\cdots<z_n$ be the given numbers and let $i<j$.
+  output: If $z_1<\cdots<z_n$ are the given numbers and $i<j$, then $z_i$ and $z_j$ are compared at most once, and
+    they are compared exactly when the first number of the list among $z_i,z_{i+1},\ldots,z_j$ is $z_i$ or $z_j$.
   title: Say when two numbers are compared
 - id: s2
   output: The probability that $z_i$ and $z_j$ are compared is $\frac2{j-i+1}$.

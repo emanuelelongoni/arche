@@ -11,7 +11,7 @@ body: |-
 
   *The argument*
 
-  *Step 1.* In a payment of $A$ with the smallest number of coins, let $m_i$ be the number of coins of value $c_i$. Then $m_i\le\frac{c_{i+1}}{c_i}-1$ for $1\le i<r$. The number $\frac{c_{i+1}}{c_i}$ is an integer and at least $2$. If there were that many coins of value $c_i$, they could be replaced by one coin of value $c_{i+1}$. The amount would be the same, with fewer coins.
+  *Step 1.* If $m_i$ is the number of coins of value $c_i$ in a payment of $A$ with the smallest number of coins, then $m_i\le\frac{c_{i+1}}{c_i}-1$ for $1\le i<r$. The number $\frac{c_{i+1}}{c_i}$ is an integer and at least $2$. If there were that many coins of value $c_i$, they could be replaced by one coin of value $c_{i+1}$. The amount would be the same, with fewer coins.
 
   *Step 2.* For $1\le j\le r$ the coins with values $c_1,\ldots,c_{j-1}$ are together worth less than $c_j$. By the first step they are worth at most
   $$\sum_{i=1}^{j-1}\Bigl(\frac{c_{i+1}}{c_i}-1\Bigr)c_i=\sum_{i=1}^{j-1}(c_{i+1}-c_i)=c_j-c_1<c_j.$$
@@ -33,7 +33,8 @@ parts:
   title: The argument
 steps:
 - id: s1
-  output: In a payment of $A$ with the smallest number of coins, let $m_i$ be the number of coins of value $c_i$.
+  output: If $m_i$ is the number of coins of value $c_i$ in a payment of $A$ with the smallest number of coins,
+    then $m_i\le\frac{c_{i+1}}{c_i}-1$ for $1\le i<r$.
   title: A best payment has few coins of each value
 - id: s2
   output: For $1\le j\le r$ the coins with values $c_1,\ldots,c_{j-1}$ are together worth less than $c_j$.

@@ -18,7 +18,7 @@ body: |-
 
   *Step 3.* Every find costs at most $\log_2n$. If some element has rank $r$, then $1\le\frac n{2^r}$, so $r\le\log_2n$. Along the path the ranks increase at every step, from at least $0$ to at most $\log_2n$. This is (a).
 
-  *Step 4.* Put $L=\log^*n$. Every rank belongs to exactly one of the $L$ groups $G_0=\{0,1\}$ and $G_j=\{t_{j-1}+1,\ldots,t_j\}$ with $1\le j\le L-1$. Since $n\ge2$, we have $L\ge1$. From $n\le t_L=2^{t_{L-1}}$ we get $\log_2n\le t_{L-1}$, and no rank is larger than $\log_2n$.
+  *Step 4.* With $L=\log^*n$, every rank belongs to exactly one of the $L$ groups $G_0=\{0,1\}$ and $G_j=\{t_{j-1}+1,\ldots,t_j\}$ with $1\le j\le L-1$. Since $n\ge2$, we have $L\ge1$. From $n\le t_L=2^{t_{L-1}}$ we get $\log_2n\le t_{L-1}$, and no rank is larger than $\log_2n$.
 
   *Step 5.* In all finds together, at most $mL$ steps lead to a root or to an element whose rank is in a higher group. In one find a single step leads to the root. The ranks increase along the path, so at most $L-1$ steps lead from one group to a higher one.
 
@@ -71,7 +71,8 @@ steps:
   - s1
   - s2
 - id: s4
-  output: Put $L=\log^*n$.
+  output: With $L=\log^*n$, every rank belongs to exactly one of the $L$ groups $G_0=\{0,1\}$ and $G_j=\{t_{j-1}+1,\ldots,t_j\}$
+    with $1\le j\le L-1$.
   title: Put the ranks into groups
   after:
   - s2

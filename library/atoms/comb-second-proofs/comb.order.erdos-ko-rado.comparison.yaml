@@ -1,0 +1,24 @@
+id: comb.order.erdos-ko-rado.comparison
+kind: comparison
+cluster: comb-second-proofs
+status: draft
+title: A circle or an eigenvalue
+gist: Katona's proof solves the problem on small pieces and averages, while the spectral proof treats all disjoint
+  pairs at once.
+body: |-
+  The proof on a circle [[comb.order.erdos-ko-rado.proof]] needs no tools. It finds a small situation, the $n$ intervals of a circular arrangement, in which at most the share $\frac kn$ can be chosen. All $k$-sets are covered evenly by such situations, so the share is the same for all of them.
+
+  The proof by eigenvalues [[comb.order.erdos-ko-rado.proof-by-eigenvalues]] needs all eigenvalues of a large matrix, or at least the smallest one. In exchange it asks for less from the family. The bound comes from a sum of squares, so one can read off what equality means. If $|\mathcal F|=\binom{n-1}{k-1}$, the function that is $1$ on $\mathcal F$ and $0$ elsewhere, minus the constant $\frac kn$, is an eigenvector for the least eigenvalue. It lies in the space of the functions that are sums of terms depending on one element each.
+
+  The first method is the better one if a problem has many symmetries and a good small situation. The second one is the better one if the forbidden pairs form a regular graph with known eigenvalues.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+compares:
+- comb.order.erdos-ko-rado.proof
+- comb.order.erdos-ko-rado.proof-by-eigenvalues
+requires:
+- atom: comb.order.erdos-ko-rado
+  capability: state
+  reason: Know the bound that both arguments prove.

@@ -1,0 +1,80 @@
+id: comb.second-proofs.kneser-spectrum.proof
+kind: proof
+cluster: comb-second-proofs
+status: draft
+title: Functions that depend on few elements
+gist: The matrix respects the spaces of functions built from j elements at a time, and acts on each new layer as
+  a number.
+body: |-
+  *The idea*
+
+  For a set $J$ let $e_J$ be the function that is $1$ on the subsets $K$ containing $J$ and $0$ on the others. To apply $A$ to $e_J$ means to count the $k$-sets that contain $J$ and avoid $K$. The result is a multiple of the function "$K$ avoids $J$". That function is $\pm e_J$, up to functions $e_I$ with smaller sets $I$.
+
+  *The argument*
+
+  Write $c_j=\binom{n-k-j}{k-j}$, so $\mu_j=(-1)^jc_j$. The functions are real functions on the set of all $k$-sets $K\subseteq\{1,\ldots,n\}$.
+
+  *Step 1.* If $J$ has $j\le k$ elements, then $Ae_J$ is $c_j$ times the function that is $1$ for $J\cap K=\varnothing$ and $0$ otherwise, and it is $\mu_je_J$ plus a linear combination of functions $e_I$ with $|I|<j$. The value $(Ae_J)(K)$ is the number of $k$-sets $K'$ that contain $J$ and are disjoint from $K$. If $J$ meets $K$, there are none. Otherwise $K'$ consists of $J$ and of $k-j$ of the $n-k-j$ elements outside $K\cup J$, which gives $c_j$ sets. This proves the first claim. The function that is $1$ for $J\cap K=\varnothing$ is
+  $$\prod_{a\in J}\bigl(1-e_{\{a\}}\bigr)=\sum_{I\subseteq J}(-1)^{|I|}e_I,$$
+  because a product of functions $e_{\{a\}}$ with $a\in I$ is $e_I$. The term with $I=J$ is $(-1)^je_J$.
+
+  *Step 2.* Every eigenvalue of $A$ is one of the numbers $\mu_0,\ldots,\mu_k$. Let $U_j$ be the space of the linear combinations of the $e_I$ with $|I|\le j$, and $U_{-1}=\{0\}$. If $|K_0|=k$, the function $e_{K_0}$ is $1$ at $K_0$ and $0$ elsewhere. So $U_k$ contains all functions. By the first step $Af-\mu_jf\in U_{j-1}$ for every $f\in U_j$: this holds for $f=e_J$ with $|J|=j$, and for $|I|<j$ both $Ae_I$ and $e_I$ are in $U_{j-1}$. Now let $f\ne0$ and $Af=\lambda f$. Take the least $j$ with $f\in U_j$. Then $(\lambda-\mu_j)f=Af-\mu_jf\in U_{j-1}$. As $f\notin U_{j-1}$, we get $\lambda=\mu_j$.
+
+  *Step 3.* Every number $\mu_j$ with $0\le j\le k$ is an eigenvalue of $A$. As $n\ge2j$, there are $2j$ different elements $a_1,b_1,\ldots,a_j,b_j$. Let
+  $$f=\prod_{i=1}^j\bigl(e_{\{a_i\}}-e_{\{b_i\}}\bigr).$$
+  Multiplied out, $f$ is a sum of functions $\pm e_J$, where $J$ contains exactly one element of each pair. By the first step $Ae_J$ is $c_j$ times the product of the functions $1-e_{\{a\}}$ with $a\in J$. So
+  $$Af=c_j\prod_{i=1}^j\bigl((1-e_{\{a_i\}})-(1-e_{\{b_i\}})\bigr)=(-1)^jc_jf=\mu_jf.$$
+  And $f\ne0$. Take a $k$-set $K$ that contains all $a_i$ and no $b_i$. It exists, because $n-2j\ge k-j$. For it $f(K)=1$.
+
+  *Step 4.* The least eigenvalue is $\mu_1$. For $0\le j<k$ the numbers $N=n-k-j$ and $r=k-j$ are at least $1$, and $\binom Nr=\binom{N-1}{r-1}+\binom{N-1}r\ge\binom{N-1}{r-1}$. This says $c_j\ge c_{j+1}$. So $\mu_j\ge0$ for even $j$, and $\mu_j=-c_j\ge-c_1=\mu_1$ for odd $j$. $\blacksquare$
+
+  *Remarks*
+
+  The proof does not say how often each eigenvalue occurs, and it does not use that $A$ is symmetric. The spaces $U_0\subseteq U_1\subseteq\cdots\subseteq U_k$ consist of the functions that are sums of terms depending on at most $j$ elements of $K$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.second-proofs.kneser-spectrum
+requires:
+- atom: comb.spectra.matrices
+  capability: apply
+  reason: Compute the value of A f at a vertex as a sum over its neighbours.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: If $J$ has $j\le k$ elements, then $Ae_J$ is $c_j$ times the function that is $1$ for $J\cap K=\varnothing$
+    and $0$ otherwise, and it is $\mu_je_J$ plus a linear combination of functions $e_I$ with $|I|<j$.
+  title: The matrix on a basic function
+- id: s2
+  output: Every eigenvalue of $A$ is one of the numbers $\mu_0,\ldots,\mu_k$.
+  title: No other eigenvalues
+  after:
+  - s1
+- id: s3
+  output: Every number $\mu_j$ with $0\le j\le k$ is an eigenvalue of $A$.
+  title: All of them occur
+  after:
+  - s1
+- id: s4
+  output: The least eigenvalue is $\mu_1$.
+  title: The least one
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $k\ge1$
+  used_in:
+  - s1
+  - s4
+- hypothesis: $n\ge2k$
+  used_in:
+  - s1
+  - s3
+  - s4

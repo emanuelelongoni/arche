@@ -1,0 +1,52 @@
+id: comb.second-proofs.convex-polygon.proof
+kind: proof
+cluster: comb-second-proofs
+status: draft
+title: Turn the plane and look for a cup or a cap
+gist: After a small rotation the points have different first coordinates, and a cup or a cap is always in convex
+  position.
+body: |-
+  *The idea*
+
+  Below each point of a cup there is room for a line that touches the cup only in this point. All other points lie on one side of this line.
+
+  *The argument*
+
+  *Step 1.* The points of a cup are in convex position, and so are those of a cap. Let $p_1,\ldots,p_r$ be a cup with $p_j=(x_j,y_j)$, $x_1<\cdots<x_r$ and the slopes $s_1<\cdots<s_{r-1}$. Fix $i$ and choose a number $\sigma$ with $s_{i-1}<\sigma<s_i$, where the first condition is dropped for $i=1$ and the second one for $i=r$. For $j>i$
+  $$y_j-y_i=\sum_{h=i}^{j-1}s_h(x_{h+1}-x_h)>\sigma(x_j-x_i).$$
+  For $j<i$ we get in the same way $y_i-y_j<\sigma(x_i-x_j)$. So $y_j>y_i+\sigma(x_j-x_i)$ for all $j\ne i$. All points except $p_i$ lie strictly on one side of the line through $p_i$ with the slope $\sigma$. This side is convex, so it contains the convex hull of these points, and $p_i$ is not in it. The reflection $(x,y)\mapsto(x,-y)$ turns a cap into a cup and preserves convex hulls.
+
+  *Step 2.* Among $\binom{2n-4}{n-2}+1$ points, no three of them on a line, there are $n$ in convex position. Finitely many points have only finitely many connecting lines. So one can rotate the plane such that none of these lines is vertical. Then the first coordinates are different. A rotation preserves lines and convex hulls. By [[comb.second-proofs.cups-caps]] with $k=l=n$ the points contain an $n$-cup or an $n$-cap. By the first step it is in convex position. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.second-proofs.convex-polygon
+requires:
+- atom: comb.second-proofs.cups-caps
+  capability: apply
+  reason: Find a cup or a cap with n points.
+- atom: geo.convex.hull
+  capability: apply
+  reason: See that the hull of points on one side of a line stays on that side.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The points of a cup are in convex position, and so are those of a cap.
+  title: A cup is in convex position
+- id: s2
+  output: Among $\binom{2n-4}{n-2}+1$ points, no three of them on a line, there are $n$ in convex position.
+  title: The theorem
+  after:
+  - s1
+hypotheses:
+- hypothesis: $n\ge3$
+  used_in:
+  - s2
+- hypothesis: No three points lie on a line
+  used_in:
+  - s2

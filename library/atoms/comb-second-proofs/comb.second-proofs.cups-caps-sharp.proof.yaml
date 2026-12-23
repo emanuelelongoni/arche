@@ -1,0 +1,54 @@
+id: comb.second-proofs.cups-caps-sharp.proof
+kind: proof
+cluster: comb-second-proofs
+status: draft
+title: Put the second set far above the first
+gist: Two smaller examples are placed so that every line from one to the other is very steep.
+body: |-
+  *The idea*
+
+  The number $\binom{k+l-4}{k-2}$ is a sum of two such numbers with $k-1$ or $l-1$ in place of $k$ or $l$. So take the two smaller sets and put them side by side. If the second one is moved up far enough, a cup can take only one point of it, and a cap only one point of the first.
+
+  *The argument*
+
+  *Step 1.* The claim holds if $k=2$ or $l=2$. The binomial coefficient is $1$. A single point contains no $2$-cup and no $2$-cap.
+
+  *Step 2.* Let $X$ and $Y$ be finite sets, not empty, each with different first coordinates and with no three points on a line; then $Y$ can be shifted such that $X$ lies to the left of $Y$ and each line from a point of $X$ to a point of $Y$ is steeper than all lines through two points of $X$ and through two points of $Y$, and in $X\cup Y$ no three points are on a line, a cup that meets both sets has only one point in $Y$, and a cap that meets both sets has only one point in $X$. Shift $Y$ to the right until it lies to the right of $X$. Then shift it upwards. This does not change the slopes in $X$ and in $Y$, and all slopes between $X$ and $Y$ grow without bound. Of three points in $X\cup Y$ that are not all in one set, two are in one set, and the line through these has a smaller slope than the line from one of them to the third point. So the three are not on a line. In a cup or a cap that meets both sets let $p$ be the last point in $X$ and $q$ the next point, which is in $Y$. In a cup the slope after $q$ would have to be greater than that of $pq$, so $q$ is the last point. In a cap the slope before $p$ would have to be greater than that of $pq$, so $p$ is the first point.
+
+  *Step 3.* The claim holds for all $k,l\ge2$. We use induction on $k+l$. By the first step let $k,l\ge3$. By induction there is a set $X$ of $\binom{k+l-5}{k-3}$ points without a $(k-1)$-cup and without an $l$-cap, and a set $Y$ of $\binom{k+l-5}{k-2}$ points without a $k$-cup and without an $(l-1)$-cap. Place them as in the second step. The union has $\binom{k+l-5}{k-3}+\binom{k+l-5}{k-2}=\binom{k+l-4}{k-2}$ points. A cup inside $X$ or inside $Y$ has at most $k-1$ points. A cup that meets both has at most $k-2$ points in $X$ and one in $Y$. A cap inside $X$ or inside $Y$ has at most $l-1$ points. A cap that meets both has one point in $X$ and at most $l-2$ in $Y$. So the union contains no $k$-cup and no $l$-cap. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.second-proofs.cups-caps-sharp
+requires:
+- atom: comb.second-proofs.cups-caps
+  capability: apply
+  reason: Test sets of points for cups and caps by comparing slopes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The claim holds if $k=2$ or $l=2$.
+  title: One point
+- id: s2
+  output: Let $X$ and $Y$ be finite sets, not empty, each with different first coordinates and with no three points
+    on a line; then $Y$ can be shifted such that $X$ lies to the left of $Y$ and each line from a point of $X$ to
+    a point of $Y$ is steeper than all lines through two points of $X$ and through two points of $Y$, and in $X\cup
+    Y$ no three points are on a line, a cup that meets both sets has only one point in $Y$, and a cap that meets
+    both sets has only one point in $X$.
+  title: Two sets, one far above the other
+- id: s3
+  output: The claim holds for all $k,l\ge2$.
+  title: The induction
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: $k,l\ge2$
+  used_in:
+  - s1
+  - s3

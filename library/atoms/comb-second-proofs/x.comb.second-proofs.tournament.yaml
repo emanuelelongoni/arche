@@ -1,0 +1,30 @@
+id: x.comb.second-proofs.tournament
+kind: problem
+cluster: comb-second-proofs
+status: draft
+title: The rank of a tournament
+gist: Who beats whom gives a matrix, and its rank leads to a theorem on splitting a complete graph.
+body: |-
+  In a tournament of $n\ge1$ players each two different players meet once, and one of them wins. Let $M$ be the real $n$ by $n$ matrix with $M_{ij}=1$ if $i$ has beaten $j$, and $M_{ij}=0$ otherwise. In particular $M_{ii}=0$.
+
+  (a) Show that $x=0$ if $Mx=0$ and $x_1+\cdots+x_n=0$. Conclude that $\operatorname{rank}M\ge n-1$.
+
+  (b) For $n=3$ find a tournament with $\operatorname{rank}M=2$ and one with $\operatorname{rank}M=3$.
+
+  (c) Derive the theorem of Graham and Pollak [[comb.algebraic.graham-pollak]] from (a).
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.algebraic.graham-pollak
+  capability: state
+  reason: Know the theorem on complete two-sided pieces that part (c) asks for.
+exercises:
+- atom: comb.algebraic.graham-pollak
+  capability: explain
+- atom: lin.rank.sum
+  capability: apply
+cue: hinted
+difficulty:
+- idea

@@ -1,0 +1,79 @@
+id: comb.order.konig.proof-by-linear-programming
+kind: proof
+cluster: comb-second-proofs
+status: draft
+title: Fractions of edges and fractions of points
+gist: Allow each edge and each point to be chosen in part, use duality, and then show that whole choices are as
+  good.
+body: |-
+  *The idea*
+
+  Choose each edge with a share $x_e\ge0$, so that no point receives more than $1$. Give each point a weight $y_v\ge0$, so that the ends of each edge have together at least $1$. Duality says that the best sums agree. It remains to replace shares by whole numbers. For the points a threshold does this. For the edges one can move a fractional solution until it stops being fractional.
+
+  *The argument*
+
+  *Step 1.* There are numbers $x_e\ge0$ for $e\in E$ and $y_v\ge0$ for $v\in A\cup B$ such that the sum of the $x_e$ over the edges at each point is at most $1$, $y_a+y_b\ge1$ for each edge $(a,b)$, and $\sum_ex_e=\sum_vy_v$. This is [[geo.convex.duality]] for the matrix with one row for each point and one column for each edge, which has the entry $1$ if the point is an end of the edge and $0$ otherwise, where the right side of each inequality and each coefficient of the sum to be maximised is $1$. The choice $x=0$ is allowed, and $\sum_ex_e\le|A|$, since every edge has an end in $A$. Call the common value $\mu$. It is the largest possible value of $\sum_ex_e$ under these conditions.
+
+  *Step 2.* There is a cover with at most $\mu$ elements. Replace each $y_v$ by $\min(y_v,1)$. The conditions still hold, and the sum is at most $\mu$. For $0<t<1$ let
+  $$C_t=\{a\in A:y_a\ge t\}\cup\{b\in B:y_b>1-t\}.$$
+  This is a cover: if $(a,b)\in E$ and $y_a<t$, then $y_b\ge1-y_a>1-t$. A point $a\in A$ is in $C_t$ for $t\le y_a$, and a point $b\in B$ for $t>1-y_b$. These $t$ form an interval of length $y_a$ or $y_b$. So $\int_0^1|C_t|\,dt=\sum_vy_v\le\mu$, and $|C_t|\le\mu$ for at least one $t$.
+
+  *Step 3.* There are at least $\mu$ independent edges. Consider all $x$ that satisfy the conditions and have the sum $\mu$. For such an $x$ call an edge *split* if $0<x_e<1$, and call a point *full* if the $x_e$ at this point have the sum $1$. Choose $x$ such that the number of split edges plus the number of points that are not full is as small as possible. We show that no edge is split. Suppose that the set $F$ of the split edges is not empty. Let $T$ be the set of the full points on split edges.
+
+  A point of $T$ lies on at least two split edges. For an edge with $x_e=1$ at this point leaves no room for a split one, and a single split edge does not have the sum $1$. Each edge has two ends, so counting ends gives $2|T|\le2|F|$. We look for numbers $z_e$ for $e\in F$, not all $0$, whose sum at each point of $T$ is $0$. If $|T|<|F|$, these are fewer equations than unknowns, and such numbers exist. If $|T|=|F|$, every end of a split edge is in $T$. Then the equations for the points in $T\cap A$ have the same sum as those for the points in $T\cap B$, namely the sum of all $z_e$. So one equation follows from the others, and again such numbers exist.
+
+  Let $z_e=0$ for the other edges, and change the sign of $z$ if necessary so that some $z_e$ is negative. Consider $x+tz$ for $t\ge0$. Full points stay full. For small $|t|$, also for negative $t$, all conditions hold. As $\mu$ is the largest value, $\sum_ez_e=0$, and $x+tz$ always has the sum $\mu$. Let $t$ grow until for the first time a split edge has the value $0$ or $1$, or a point that was not full becomes full. This happens, since some $z_e$ is negative. Up to this $t$ all conditions hold. But now there are fewer split edges or fewer points that are not full, a contradiction.
+
+  So all $x_e$ are $0$ or $1$. The edges with $x_e=1$ are independent, and their number is $\mu$.
+
+  *Step 4.* The largest number of independent edges equals the least number of elements of a cover. A cover contains an end of each of any given independent edges, and these ends are different. So every cover has at least as many elements as any set of independent edges. By the second and the third step there are a cover with at most $\mu$ elements and at least $\mu$ independent edges. So both have exactly $\mu$ elements, and both are optimal. $\blacksquare$
+
+  *Remarks*
+
+  That each edge has one end in $A$ and one in $B$ is used twice: in the threshold, which treats the two sides differently, and in the case $|T|=|F|$. A triangle shows that the third step fails for other graphs [[comb.second-proofs.false-half-edges]].
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.order.konig
+requires:
+- atom: geo.convex.duality
+  capability: apply
+  reason: Obtain equal optimal values for fractional edges and fractional covers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are numbers $x_e\ge0$ for $e\in E$ and $y_v\ge0$ for $v\in A\cup B$ such that the sum of the $x_e$
+    over the edges at each point is at most $1$, $y_a+y_b\ge1$ for each edge $(a,b)$, and $\sum_ex_e=\sum_vy_v$.
+  title: Fractional choices
+- id: s2
+  output: There is a cover with at most $\mu$ elements.
+  title: From a fractional cover to a cover
+  after:
+  - s1
+- id: s3
+  output: There are at least $\mu$ independent edges.
+  title: From fractional edges to edges
+  after:
+  - s1
+- id: s4
+  output: The largest number of independent edges equals the least number of elements of a cover.
+  title: The two numbers are equal
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $A$ and $B$ are finite
+  used_in:
+  - s1
+  - s3
+- hypothesis: Every edge joins a point of $A$ and a point of $B$
+  used_in:
+  - s2
+  - s3

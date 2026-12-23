@@ -1,0 +1,72 @@
+id: comb.order.erdos-ko-rado.proof-by-eigenvalues
+kind: proof
+cluster: comb-second-proofs
+status: draft
+title: No edges in the Kneser graph
+gist: A family of sets that meet has no edges in the graph of disjoint pairs, so its size is bounded by the least
+  eigenvalue.
+body: |-
+  *The idea*
+
+  Join two $k$-sets if they are disjoint. The condition on $\mathcal F$ says that no two members are joined. In a regular graph the least eigenvalue bounds the size of such a set.
+
+  *The argument*
+
+  *Step 1.* The Kneser graph is regular of degree $d=\binom{n-k}k\ge1$, and no two members of $\mathcal F$ are joined in it. The sets disjoint from a given $k$-set are the $k$-sets among the other $n-k\ge k$ elements. No set is joined to itself, because $k\ge1$. Two members of $\mathcal F$ have a common element, so they are not disjoint.
+
+  *Step 2.* The family has at most $\binom{n-1}{k-1}$ members. By [[comb.second-proofs.kneser-spectrum]] the least eigenvalue is $\lambda=-c$ with $c=\binom{n-k-1}{k-1}$. We have $d=\frac{n-k}k\,c$. So
+  $$\frac{-\lambda}{d-\lambda}=\frac c{\frac{n-k}kc+c}=\frac kn.$$
+  The graph has $\binom nk$ vertices. By [[comb.spectra.hoffman]]
+  $$|\mathcal F|\le\frac kn\binom nk=\binom{n-1}{k-1}.$$
+
+  *Step 3.* The family of all $k$-sets that contain the element $1$ has exactly $\binom{n-1}{k-1}$ members, and any two of them have a common element. One chooses the other $k-1$ elements among $2,\ldots,n$. The element $1$ is in all of them. $\blacksquare$
+
+  *Remarks*
+
+  The proof uses the family only through one number: the count of its disjoint pairs, which is $0$. The share $\frac kn$ is the same as in the average over circular arrangements.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.order.erdos-ko-rado
+requires:
+- atom: comb.second-proofs.kneser-spectrum
+  capability: apply
+  reason: Insert the least eigenvalue of the graph of disjoint k-sets.
+- atom: comb.spectra.hoffman
+  capability: apply
+  reason: Bound a set of vertices without edges by the degree and the least eigenvalue.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: The Kneser graph is regular of degree $d=\binom{n-k}k\ge1$, and no two members of $\mathcal F$ are joined
+    in it.
+  title: A family that meets is a set without edges
+- id: s2
+  output: The family has at most $\binom{n-1}{k-1}$ members.
+  title: The bound
+  after:
+  - s1
+- id: s3
+  output: The family of all $k$-sets that contain the element $1$ has exactly $\binom{n-1}{k-1}$ members, and any
+    two of them have a common element.
+  title: The family of one element
+hypotheses:
+- hypothesis: $k\ge1$
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $n\ge2k$
+  used_in:
+  - s1
+  - s2
+- hypothesis: Any two members of $\mathcal F$ have a common element
+  used_in:
+  - s1

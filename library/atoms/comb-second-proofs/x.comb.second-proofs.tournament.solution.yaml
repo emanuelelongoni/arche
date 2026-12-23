@@ -1,0 +1,46 @@
+id: x.comb.second-proofs.tournament.solution
+kind: solution
+cluster: comb-second-proofs
+status: draft
+title: The matrix and its transpose
+gist: The matrix plus its transpose is known, whoever wins, and this decides the rank up to one.
+body: |-
+  *The answer*
+
+  (a) The rank is at least $n-1$, because $M+M^{\mathsf T}$ has zeros on the diagonal and ones elsewhere. (b) If $1$ beats $2$ and $3$, and $2$ beats $3$, the rank is $2$. If $1$ beats $2$, $2$ beats $3$ and $3$ beats $1$, the rank is $3$. (c) The pieces of the graph give a tournament whose matrix is a sum of $m$ matrices of rank at most $1$.
+
+  *The argument*
+
+  *Step 1.* If $Mx=0$ and $x_1+\cdots+x_n=0$, then $x=0$, and so $\operatorname{rank}M\ge n-1$. For $i\ne j$ exactly one of $M_{ij}$ and $M_{ji}$ is $1$. So for every column $x$
+  $$2\,x^{\mathsf T}Mx=x^{\mathsf T}(M+M^{\mathsf T})x=\sum_{i\ne j}x_ix_j=(x_1+\cdots+x_n)^2-\sum_ix_i^2.$$
+  Under the two conditions this gives $\sum_ix_i^2=0$, so $x=0$. Two columns in the kernel of $M$ are therefore dependent: a combination of them, not with both numbers $0$, has the coordinate sum $0$, and so it is $0$. The kernel has at most dimension $1$, and the rank is at least $n-1$.
+
+  *Step 2.* For $n=3$ both ranks $2$ and $3$ occur. If $1$ beats $2$ and $3$, and $2$ beats $3$, the rows of $M$ are $(0,1,1)$, $(0,0,1)$ and $(0,0,0)$, and the rank is $2$. If $1$ beats $2$, $2$ beats $3$ and $3$ beats $1$, the rows are $(0,1,0)$, $(0,0,1)$ and $(1,0,0)$, and the rank is $3$.
+
+  *Step 3.* If $A_1,B_1,\ldots,A_m,B_m$ are as in [[comb.algebraic.graham-pollak]], then $m\ge n-1$. Let $i$ beat $j$ if there is a $k$ with $i\in A_k$ and $j\in B_k$. For $i\ne j$ there is exactly one $k$ that separates $i$ and $j$, so exactly one of them beats the other. As $A_k\cap B_k=\varnothing$, nobody beats himself. Let $R_k$ be the matrix with the entry $1$ at $(i,j)$ for $i\in A_k$, $j\in B_k$, and $0$ elsewhere. Its rows are equal to one row or $0$, so its rank is at most $1$. The matrix of the tournament is $M=R_1+\cdots+R_m$. By the first step and [[lin.rank.sum]] $n-1\le\operatorname{rank}M\le m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+solves: x.comb.second-proofs.tournament
+requires:
+- atom: lin.rank.sum
+  capability: apply
+  reason: Bound the rank of a sum of m matrices of rank at most one.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $Mx=0$ and $x_1+\cdots+x_n=0$, then $x=0$, and so $\operatorname{rank}M\ge n-1$.
+  title: The kernel is small
+- id: s2
+  output: For $n=3$ both ranks $2$ and $3$ occur.
+  title: Two tournaments with three players
+- id: s3
+  output: If $A_1,B_1,\ldots,A_m,B_m$ are as in [[comb.algebraic.graham-pollak]], then $m\ge n-1$.
+  title: Splitting a complete graph
+  after:
+  - s1

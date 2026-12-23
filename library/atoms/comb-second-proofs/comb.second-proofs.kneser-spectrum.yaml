@@ -1,0 +1,26 @@
+id: comb.second-proofs.kneser-spectrum
+kind: statement
+cluster: comb-second-proofs
+status: draft
+title: The eigenvalues of the Kneser graph
+gist: The graph of disjoint k-sets has k + 1 explicit eigenvalues, with signs that alternate.
+body: |-
+  Let $k\ge1$ and $n\ge2k$. Let $A$ be the adjacency matrix of the Kneser graph, whose vertices are the subsets with $k$ elements of $\{1,\ldots,n\}$ and whose edges join disjoint subsets. For $0\le j\le k$ let
+  $$\mu_j=(-1)^j\binom{n-k-j}{k-j}.$$
+
+  (a) The eigenvalues of $A$ are exactly the numbers $\mu_0,\mu_1,\ldots,\mu_k$.
+
+  (b) The least eigenvalue is $\mu_1=-\binom{n-k-1}{k-1}$.
+
+  For $n=5$ and $k=2$ this is the Petersen graph, and the numbers are $3$, $-2$ and $1$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: geo.discrete.kneser
+  capability: state
+  reason: Know the graph whose vertices are the k-sets and whose edges join disjoint ones.
+- atom: comb.spectra.matrices
+  capability: recognise
+  reason: Regard the adjacency matrix as a map on functions on the vertices.

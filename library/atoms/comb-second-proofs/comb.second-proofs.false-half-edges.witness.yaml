@@ -1,0 +1,19 @@
+id: comb.second-proofs.false-half-edges.witness
+kind: witness
+cluster: comb-second-proofs
+status: draft
+title: Half of each side of a triangle
+gist: In a triangle three half edges have the sum 3/2, but only one whole edge can be chosen.
+body: |-
+  Take the triangle with the vertices $1,2,3$ and all three edges, and $x_e=\frac12$ for each edge. At each vertex the sum is $\frac12+\frac12=1$. The sum of all three numbers is $\frac32$. Any two edges of the triangle have a common end, so at most one edge can be chosen, and $1<\frac32$.
+
+  The claim is true if the vertices fall into two sets $A$ and $B$ such that each edge has one end in each. This is a part of the proof [[comb.order.konig.proof-by-linear-programming]]. In the triangle all three edges are fractional and all three points are full, so there are as many equations as unknowns. The equations $z_{12}+z_{13}=0$, $z_{12}+z_{23}=0$ and $z_{13}+z_{23}=0$ have only the solution $0$. With two sides one of the equations would follow from the others.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: comb.second-proofs.false-half-edges
+requires:
+- atom: comb.order.konig.proof-by-linear-programming
+  capability: explain
+  reason: See which step needs two sides.

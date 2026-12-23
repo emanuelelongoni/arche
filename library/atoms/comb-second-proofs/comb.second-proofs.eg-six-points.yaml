@@ -1,0 +1,22 @@
+id: comb.second-proofs.eg-six-points
+kind: example
+cluster: comb-second-proofs
+status: draft
+title: Six points without four in a cup or a cap
+gist: For k = l = 4 the bound is seven points, and this set of six shows that six are too few.
+body: |-
+  For $k=l=4$ the bound is $\binom42+1=7$. The six points
+  $$(0,0),\ (1,1),\ (2,0),\qquad(3,6),\ (4,5),\ (5,6)$$
+  contain no $4$-cup and no $4$-cap, and no three of them are on a line. The first three points form a cap, with the slopes $1$ and $-1$. The last three form a cup, with the slopes $-1$ and $1$. Every line from one of the first three to one of the last three has a slope of at least $\frac65$. The smallest one belongs to $(0,0)$ and $(5,6)$.
+
+  A cup can contain at most two of the first three points. If it also contains one of the last three, it ends there, because no later slope is as large. So it has at most three points. A cap can contain at most two of the last three points, and at most one of the first three if it contains one of the last.
+
+  Still there are four points in convex position, for instance $(0,0)$, $(2,0)$, $(5,6)$, $(3,6)$, the corners of a parallelogram. They are neither a cup nor a cap.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.second-proofs.cups-caps
+  capability: apply
+  reason: Check the slopes of a concrete set.

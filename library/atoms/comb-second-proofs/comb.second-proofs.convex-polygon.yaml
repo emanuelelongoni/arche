@@ -1,0 +1,22 @@
+id: comb.second-proofs.convex-polygon
+kind: statement
+cluster: comb-second-proofs
+status: draft
+title: A number of points that is enough
+gist: An explicit number of points in general position always contains a convex polygon with n corners.
+body: |-
+  Points in the plane are in *convex position* if none of them lies in the convex hull of the others.
+
+  (Erdős and Szekeres) Let $n\ge3$. Among any
+  $$\binom{2n-4}{n-2}+1$$
+  points in the plane, no three of them on a line, there are $n$ in convex position.
+
+  For $n=3$ the number is $3$, and for $n=4$ it is $7$. By [[comb.ramsey.happy-ending]] five points are enough for $n=4$, so the bound is not the best one.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.happy-ending
+  capability: state
+  reason: Know what convex position means, and that some number of points is enough.

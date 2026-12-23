@@ -1,0 +1,52 @@
+id: comb.algebraic.oddtown.proof-by-a-determinant
+kind: proof
+cluster: comb-second-proofs
+status: draft
+title: An odd determinant
+gist: The table of common members is a matrix of whole numbers with an odd determinant, so the clubs are independent
+  over the real numbers.
+body: |-
+  *The idea*
+
+  Write down for each pair of clubs how many members they share. The numbers on the diagonal are odd and the others are even. Such a table cannot have the determinant $0$.
+
+  *The argument*
+
+  Let $M$ be the real matrix with one row for each club and one column for each person, which has the entry $1$ if the person is a member and $0$ otherwise. Let $G=MM^{\mathsf T}$. The entry $G_{ij}$ is the number of common members of the clubs $i$ and $j$. For $m=0$ there is nothing to prove, so let $m\ge1$.
+
+  *Step 1.* The determinant of $G$ is an odd integer. It is a sum of products of entries with signs, so it is an integer, and its remainder modulo $2$ depends only on the remainders of the entries. Modulo $2$ the matrix $G$ is the identity matrix, whose determinant is $1$.
+
+  *Step 2.* There are at most $n$ clubs. By the first step $\det G\ne0$. So the $m$ by $m$ matrix $G$ has the rank $m$ over the real numbers. By [[lin.rank.product]] $m=\operatorname{rank}(MM^{\mathsf T})\le\operatorname{rank}M$, and $\operatorname{rank}M\le n$, because $M$ has $n$ columns. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.algebraic.oddtown
+requires:
+- atom: lin.rank.product
+  capability: apply
+  reason: Compare the rank of a product with the rank of its first factor.
+- atom: lin.exterior.determinant
+  capability: apply
+  reason: Compute a determinant of whole numbers modulo 2.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The determinant of $G$ is an odd integer.
+  title: The determinant is odd
+- id: s2
+  output: There are at most $n$ clubs.
+  title: The number of clubs
+  after:
+  - s1
+hypotheses:
+- hypothesis: Every club has an odd number of members
+  used_in:
+  - s1
+- hypothesis: Any two different clubs have an even number of common members
+  used_in:
+  - s1

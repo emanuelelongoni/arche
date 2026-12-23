@@ -1,0 +1,57 @@
+id: comb.second-proofs.cups-caps.proof
+kind: proof
+cluster: comb-second-proofs
+status: draft
+title: The right ends of the shorter cups
+gist: A cup that ends where a cap begins can always be prolonged by one point, or the cap can.
+body: |-
+  *The idea*
+
+  Collect all points at which a cup with $k-1$ points ends. If they are few, the other points contain no such cup and are still many. If they are many, they contain a cap with $l-1$ points. Its first point is the end of a cup.
+
+  *The argument*
+
+  *Step 1.* The theorem holds if $k=2$ or $l=2$. Then the binomial coefficient is $1$, so $P$ has at least two points. Two points form a $2$-cup and a $2$-cap.
+
+  *Step 2.* Let $k,l\ge3$, let a $(k-1)$-cup in $P$ end on the right at a point $p$, and let an $(l-1)$-cap in $P$ begin on the left at $p$; then $P$ contains a $k$-cup or an $l$-cap. Let $q$ be the point before $p$ in the cup and $p'$ the point after $p$ in the cap. They exist, because $k-1\ge2$ and $l-1\ge2$. The slope $s$ of $qp$ is different from the slope $s'$ of $pp'$, because the three points are not on a line. If $s<s'$, the cup together with $p'$ is a $k$-cup. If $s>s'$, the point $q$ together with the cap is an $l$-cap.
+
+  *Step 3.* The theorem holds for all $k,l\ge2$. We use induction on $k+l$. By the first step let $k,l\ge3$, and suppose that $P$ contains no $l$-cap. Let $L$ be the set of all $p\in P$ at which a $(k-1)$-cup in $P$ ends on the right. The set $P\setminus L$ contains no $(k-1)$-cup, because its right end would be in $L$. By induction for $k-1$ and $l$ we have $|P\setminus L|\le\binom{k+l-5}{k-3}$. So
+  $$|L|\ge\binom{k+l-4}{k-2}+1-\binom{k+l-5}{k-3}=\binom{k+l-5}{k-2}+1.$$
+  By induction for $k$ and $l-1$ the set $L$ contains a $k$-cup or an $(l-1)$-cap. In the first case we are done. In the second case the left end of the cap is in $L$, so a $(k-1)$-cup in $P$ ends there. By the second step $P$ contains a $k$-cup, since it contains no $l$-cap. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.second-proofs.cups-caps
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The theorem holds if $k=2$ or $l=2$.
+  title: The smallest cases
+- id: s2
+  output: Let $k,l\ge3$, let a $(k-1)$-cup in $P$ end on the right at a point $p$, and let an $(l-1)$-cap in $P$
+    begin on the left at $p$; then $P$ contains a $k$-cup or an $l$-cap.
+  title: Where a cup meets a cap
+- id: s3
+  output: The theorem holds for all $k,l\ge2$.
+  title: The induction
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: The first coordinates are different
+  used_in:
+  - s2
+  - s3
+  note: It is what makes slopes and the order from left to right available.
+- hypothesis: No three points lie on a line
+  used_in:
+  - s2
+- hypothesis: $k,l\ge2$
+  used_in:
+  - s1
+  - s3

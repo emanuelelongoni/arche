@@ -1,0 +1,63 @@
+id: comb.order.konig.proof-by-flows
+kind: proof
+cluster: comb-second-proofs
+status: draft
+title: Send one unit through each edge
+gist: Turn the sets into a network with capacity one at each point, and read off the edges from a flow and the cover
+  from a cut.
+body: |-
+  *The idea*
+
+  Let water run from a source $s$ to all points of $A$, along the edges to $B$, and from there to a sink $t$. If each point lets only one unit pass, a flow with integer values is a set of independent edges. A cut that uses no edge between $A$ and $B$ is a cover.
+
+  *The argument*
+
+  Let $V=A\cup B\cup\{s,t\}$ with two new points $s\ne t$. Let $c(s,a)=1$ for $a\in A$, $c(b,t)=1$ for $b\in B$, $c(a,b)=|A|+1$ for $(a,b)\in E$, and $c(x,y)=0$ for all other pairs. By [[comb.order.max-flow]] there are a flow $f$ with integer values and a cut $S$ such that the value of $f$ and the capacity of $S$ are the same number $\mu$.
+
+  *Step 1.* Every cover has at least as many elements as any set of independent edges. It contains an end of each of these edges, and the ends are different.
+
+  *Step 2.* There are $\mu$ independent edges. Let $M$ be the set of the $(a,b)\in E$ with $f(a,b)\ge1$. Only from $s$ can anything flow to $a\in A$, and $f(s,a)\le1$. So $\sum_bf(a,b)=f(s,a)\le1$. Hence at most one edge of $M$ begins at $a$, and $f(a,b)=1$ for it. In the same way $\sum_af(a,b)=f(b,t)\le1$ for $b\in B$, so at most one edge of $M$ ends at $b$. The edges in $M$ are independent. Nothing flows into $s$, so the value of $f$ is $\mu=\sum_af(s,a)=\sum_{a,b}f(a,b)=|M|$.
+
+  *Step 3.* There is a cover with $\mu$ elements. The cut $\{s\}$ has the capacity $|A|$, so by the choice of $S$, whose capacity is the smallest, $\mu\le|A|$. An edge $(a,b)\in E$ with $a\in S$ and $b\notin S$ would add $|A|+1$ to the capacity of $S$. So there is none, and $C=(A\setminus S)\cup(B\cap S)$ is a cover. The pairs that count for the capacity of $S$ are $(s,a)$ with $a\in A\setminus S$ and $(b,t)$ with $b\in B\cap S$. So $\mu=|A\setminus S|+|B\cap S|=|C|$.
+
+  *Step 4.* The largest number of independent edges and the least number of elements of a cover are both $\mu$. By the second and the third step there are $\mu$ independent edges and a cover with $\mu$ elements. By the first step no set of independent edges is larger and no cover is smaller. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: comb.order.konig
+requires:
+- atom: comb.order.max-flow
+  capability: apply
+  reason: Obtain a flow with integer values and a cut with the same number.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Every cover has at least as many elements as any set of independent edges.
+  title: Every cover is large enough
+- id: s2
+  output: There are $\mu$ independent edges.
+  title: Edges from a flow
+- id: s3
+  output: There is a cover with $\mu$ elements.
+  title: A cover from a cut
+- id: s4
+  output: The largest number of independent edges and the least number of elements of a cover are both $\mu$.
+  title: The two numbers are equal
+  after:
+  - s1
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $A$ and $B$ are finite
+  used_in:
+  - s2
+  - s3
+- hypothesis: Every edge joins a point of $A$ and a point of $B$
+  used_in:
+  - s2
+  - s3

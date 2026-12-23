@@ -38,7 +38,6 @@ Written on 23 December 2026, when this work moved to a cloud session. It covers 
 | W11b | Fibrations | `top.fibrations.low-spheres.proof`, `top.fibrations.pi-n.proof`, `top.fibrations.pi-three.proof`, `top.fibrations.rotation-groups.proof`, `x.top.fibrations.combing.solution`, `x.top.fibrations.complex.solution` |
 | W12a | Dimension | `ring.dimension.height.proof`, `ring.dimension.polynomials.proof`, `ring.dimension.going-down.proof`, `ring.dimension.transcendence.proof`, `ring.dimension.regular.proof` |
 | W12b | Dimension | `ring.dimension.hilbert.proof`, `ring.dimension.false-finite.witness`, `x.ring.dimension.cubic.solution`, `x.ring.dimension.plane-curve.solution` |
-| W13b | Valuations | `ring.valuations.extension.proof`, `ring.valuations.galois.proof`, `ring.valuations.steinitz.proof`, `x.ring.valuations.lcm.solution`, `x.ring.valuations.circle.solution` |
 | W14a | SimpleAlgebras | `ring.simple-algebras.centraliser.proof`, `ring.simple-algebras.brauer.proof`, `ring.simple-algebras.splitting.proof`, `ring.simple-algebras.norm.proof`, `ring.simple-algebras.conic.proof`, `ring.simple-algebras.false-division.witness` |
 | W14b | SimpleAlgebras | `ring.simple-algebras.crossed.proof`, `ring.simple-algebras.cyclic.proof`, `ring.simple-algebras.exponent.proof`, `x.ring.simple-algebras.dimension-four.solution`, `x.ring.simple-algebras.bilinear.solution` |
 | W15b | Quivers | `ring.quivers.tits-form.proof`, `ring.quivers.dynkin.proof`, `ring.quivers.gabriel.proof`, `x.ring.quivers.three-subspaces.solution`, `x.ring.quivers.circle.solution` |

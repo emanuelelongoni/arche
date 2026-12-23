@@ -16,7 +16,7 @@ body: |-
 
   *Step 2.* $M$ is isomorphic to a direct sum of nonzero ideals. As $M$ is torsion-free, it is contained in the vector space $V$ over $K$ that it generates. Choose a basis of $V$. After multiplication by a common denominator $M\subseteq R^r$ with $r=\dim V$. The last coordinate maps $M$ onto an ideal $I_r\ne0$. By the first step $M\cong M'\oplus I_r$ with $M'\subseteq R^{r-1}$. Use induction.
 
-  *Step 3.* For ideals $I,J\ne0$ we have $I\oplus J\cong R\oplus IJ'$ with some $J'=cJ$, $c\in K$, $c\ne0$. So (a) holds. Let $0\ne d\in J$ and $(d)=JL$. By [[ring.valuations.two-generators]] there is $b\in L$ with $(b)=LJ'$, such that $J'$ is contained in no prime ideal that contains $I$. Then $J'=bL^{-1}=\frac bdJ$, so $J'\cong J$, and $I+J'=R$. The map $I\oplus J'\to R$, $(x,y)\mapsto x+y$ is surjective. Its kernel is isomorphic to $I\cap J'=IJ'$. By the first step $I\oplus J'\cong R\oplus IJ'$.
+  *Step 3.* For ideals $I,J\ne0$ we have $I\oplus J\cong R\oplus IJ'$ with some $J'=cJ$, $c\in K$, $c\ne0$. So (a) holds. If $I=R$, take $J'=J$. Otherwise some prime ideal contains $I$. Let $0\ne d\in J$ and $(d)=JL$. By [[ring.valuations.two-generators]] there is $b\in L$ with $(b)=LJ'$, such that $J'$ is contained in no prime ideal that contains $I$. So $J'\ne0$ and $b\ne0$. Then $J'=bL^{-1}=\frac bdJ$, so $J'\cong J$, and $I+J'=R$. The map $I\oplus J'\to R$, $(x,y)\mapsto x+y$ is surjective. Its kernel is isomorphic to $I\cap J'=IJ'$. By the first step $I\oplus J'\cong R\oplus IJ'$.
 
   *Step 4.* Part (b) holds. If $J=cI$, multiplication by $c$ is an isomorphism $I\to J$. Let an isomorphism $R^{r-1}\oplus I\to R^{s-1}\oplus J$ be given. It extends to an isomorphism $K^r\to K^s$ with a matrix $T$, so $r=s$. For $x\in I$ multiply the last column of $T$ by $x$. The columns are now the images of elements of $R^{r-1}\oplus I$. So all entries lie in $R$, and those in the last row in $J$. So $x\det T\in J$, and $\det T\cdot I\subseteq J$. The inverse isomorphism gives $(\det T)^{-1}J\subseteq I$. So $J=\det T\cdot I$. $\blacksquare$
 source:
@@ -50,3 +50,12 @@ steps:
 - id: s4
   output: Part (b) holds.
   title: The class
+lean:
+  path: lean/Arche/Lessons/Valuations/Steinitz.lean
+  declaration: Arche.Lessons.Valuations.Steinitz.steinitz
+  scope: 'Parts (a) and (b) for a Dedekind domain R with field of fractions K, with r-1 and s-1 written as m and
+    n and with I and J different from 0; the equation J = cI is an equation of fractional ideals. The proof follows
+    the four steps (the first three are in SteinitzSum.lean): ideals split off by the explicit section, a submodule
+    of R^r is a sum of ideals by one coordinate at a time, two ideals are replaced by R and IJ'' with the element
+    b of ring.valuations.two-generators, and the determinant of the extended isomorphism gives the class. For I
+    = R the choice of b in Step 3 may give b = 0, so this case is treated separately with J'' = J.'

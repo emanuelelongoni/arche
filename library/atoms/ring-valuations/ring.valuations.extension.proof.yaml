@@ -59,3 +59,15 @@ steps:
   after:
   - s2
   - s3
+lean:
+  path: lean/Arche/Lessons/Valuations/Extension.lean
+  declaration: Arche.Lessons.Valuations.Extension.extension
+  scope: 'Parts (a) and (b), for any ring S that is an integral closure of R in L; f_i is the dimension of S/Q_i
+    over R/P for the algebra structure given by Q_i ∩ R = P. The proof follows the four steps (the first two are
+    in ExtensionRing.lean): the trace is constructed as the sum of the embeddings into a normal closure and is not
+    0 by the certified independence, the dual basis of the trace form bounds S, and the local ring at P has principal
+    ideals by ring.valuations.two-generators, so that S has a local basis of n elements. The dimensions over R/P
+    are computed as lengths over R, the inverses of elements of U modulo P are written out by hand, and the factorisation
+    of PS with exponents different from 0 is given, as in the atom. Mathlib supplies the Chinese remainder theorem,
+    the integral multiple dx of an element of L, the transitivity of integral dependence and the fact that the local
+    ring at P is a Dedekind domain.'

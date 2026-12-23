@@ -1,0 +1,54 @@
+id: ana.fourier.disc.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: The Poisson kernel
+gist: Sum two geometric series to get a positive weight that concentrates at the boundary point.
+body: |-
+  *The idea*
+
+  This follows the pattern of Fejér's theorem. The factors $r^{|n|}$ lead to a positive weight with total mass $1$. For $r\to1$ it concentrates at one point.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $P_r(t)=\sum_nr^{|n|}e^{2\pi int}$. The series converges uniformly in $t$, so $u(re^{2\pi ix})=\int_0^1P_r(x-t)f(t)dt$. With $q=re^{2\pi it}$
+  $$P_r(t)=\frac1{1-q}+\frac{\bar q}{1-\bar q}=\frac{1-|q|^2}{|1-q|^2}.$$
+
+  *Step 2.* Part (b) holds. With $z=re^{2\pi ix}$ we have
+  $$u(z)=\sum_{n=0}^\infty\hat f(n)z^n+\sum_{n=1}^\infty\hat f(-n)\bar z^n.$$
+  Both are power series that converge in the disc, so they may be differentiated term by term. For $z=a+ib$ the function $z^n$ has the second derivatives $n(n-1)z^{n-2}$ with respect to $a$ and $i^2n(n-1)z^{n-2}$ with respect to $b$, and their sum is $0$. The same holds for $\bar z^n$.
+
+  *Step 3.* Part (c) holds. We have $P_r\ge0$ and $\int_0^1P_r=1$. For $\frac12\le r<1$ and $0<\delta\le|t|\le\frac12$ the identity $|1-q|^2=(1-r)^2+4r\sin^2\pi t$ gives $P_r(t)\le\frac{1-r^2}{2\sin^2\pi\delta}$. Let $\varepsilon>0$ and $|f|\le M$. By [[ana.cont.uniform]] there is $\delta$ with $|f(x-t)-f(x)|\le\varepsilon$ for $|t|\le\delta$ and all $x$. As in the proof of Fejér's theorem
+  $$|u(re^{2\pi ix})-f(x)|\le\varepsilon+2M\frac{1-r^2}{2\sin^2\pi\delta}.$$
+  So $u(re^{2\pi ix})\to f(x)$ for $r\to1$, uniformly in $x$. Since $f$ is continuous, $u$ is continuous at every point of the boundary. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.disc
+requires:
+- atom: ana.cont.uniform
+  capability: apply
+  reason: Know that f changes little over short distances everywhere.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The kernel
+- id: s2
+  output: Part (b) holds.
+  title: Harmonic inside
+- id: s3
+  output: Part (c) holds.
+  title: The boundary
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is continuous and periodic.
+  used_in:
+  - s1
+  - s3

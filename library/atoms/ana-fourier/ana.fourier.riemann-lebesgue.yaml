@@ -1,0 +1,21 @@
+id: ana.fourier.riemann-lebesgue
+kind: statement
+cluster: ana-fourier
+status: draft
+title: Fast waves average out
+gist: The integral of a function against a wave tends to zero when the wave gets faster, for all real frequencies.
+body: |-
+  Let $a<b$, and let $f:[a,b]\to\mathbb C$ be continuous. Then
+  $$\int_a^bf(x)e^{2\pi itx}\,dx\to0\qquad\text{for real }t\text{ with }|t|\to\infty.$$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.riemann
+  capability: read
+  reason: Know the integral.
+relations:
+- relation: generalises
+  target: ana.fourier.bessel
+  reason: There the frequencies are integers and the function is periodic.

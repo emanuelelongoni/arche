@@ -1,0 +1,43 @@
+id: ana.fourier.baire.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: Nested balls that avoid one set after another
+gist: If no set contains a ball, one can shrink balls step by step and miss all the sets.
+body: |-
+  *The idea*
+
+  Suppose that no $F_n$ contains a ball. Then every ball contains a smaller one that avoids $F_1$, this one contains a smaller one that avoids $F_2$, and so on.
+
+  *The argument*
+
+  *Step 1.* If no $F_n$ contains a ball, there are $x_n\in X$ and $0<r_n\le2^{-n}$ such that the closed balls $B_n=\{y:d(x_n,y)\le r_n\}$ satisfy $B_{n+1}\subseteq B_n$ and $B_n\cap F_n=\varnothing$ for all $n\ge1$. Let $B_0$ be any closed ball of positive radius. Given $B_{n-1}$, the open ball with the same centre and radius is not contained in $F_n$. So it contains a point $x_n\notin F_n$. Since $F_n$ is closed, a small closed ball around $x_n$ avoids $F_n$ and lies in $B_{n-1}$.
+
+  *Step 2.* This is impossible. For $m\ge n$ we have $x_m\in B_n$, so $d(x_n,x_m)\le2^{-n}$. So the $x_n$ form a Cauchy sequence. Its limit $x$ lies in every $B_n$, because $B_n$ is closed. Hence $x$ lies in no $F_n$, although $X$ is their union. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.baire
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If no $F_n$ contains a ball, there are $x_n\in X$ and $0<r_n\le2^{-n}$ such that the closed balls $B_n=\{y:d(x_n,y)\le
+    r_n\}$ satisfy $B_{n+1}\subseteq B_n$ and $B_n\cap F_n=\varnothing$ for all $n\ge1$.
+  title: Smaller and smaller balls
+- id: s2
+  output: This is impossible.
+  title: A point outside all sets
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is complete.
+  used_in:
+  - s2
+- hypothesis: The $F_n$ are closed.
+  used_in:
+  - s1

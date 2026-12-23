@@ -1,0 +1,22 @@
+id: ana.fourier.coefficients
+kind: definition
+cluster: ana-fourier
+status: draft
+title: Fourier coefficients of a periodic function
+gist: A periodic function is compared with the pure waves of each whole frequency.
+body: |-
+  For $n\in\mathbb Z$ let $e_n(x)=e^{2\pi inx}$. In this family $f:\mathbb R\to\mathbb C$ is *periodic* if $f(x+1)=f(x)$ for all $x$. For a periodic function the integral over every interval of length $1$ is the same. We integrate functions with complex values by integrating the real and the imaginary part.
+
+  The *Fourier coefficients* of a continuous periodic function $f$ are
+  $$\hat f(n)=\int_0^1f(x)e^{-2\pi inx}\,dx\qquad(n\in\mathbb Z).$$
+  Its *partial sums* and their averages, for $N\ge0$ and $N\ge1$, are
+  $$S_Nf=\sum_{n=-N}^N\hat f(n)e_n,\qquad\sigma_Nf=\frac1N(S_0f+S_1f+\cdots+S_{N-1}f)=\sum_{|n|<N}\Bigl(1-\frac{|n|}N\Bigr)\hat f(n)e_n.$$
+  A finite sum $\sum c_ne_n$ is called a *trigonometric polynomial*. The *mean square* of $f$ is $\|f\|^2=\int_0^1|f(x)|^2dx$, and $\langle f,g\rangle=\int_0^1f(x)\overline{g(x)}\,dx$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.integral.riemann
+  capability: read
+  reason: Know the integral.

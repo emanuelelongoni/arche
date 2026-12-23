@@ -1,0 +1,18 @@
+id: ana.fourier.wirtinger
+kind: statement
+cluster: ana-fourier
+status: draft
+title: Wirtinger's inequality
+gist: A periodic function with mean zero cannot be large without having a large derivative.
+body: |-
+  Let $f$ be periodic with a continuous derivative and $\int_0^1f(x)\,dx=0$. Then
+  $$\int_0^1|f(x)|^2dx\le\frac1{4\pi^2}\int_0^1|f'(x)|^2dx.$$
+  Equality holds if and only if $f(x)=ae^{2\pi ix}+be^{-2\pi ix}$ with complex numbers $a$ and $b$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.parseval
+  capability: read
+  reason: Know the identity for mean squares.

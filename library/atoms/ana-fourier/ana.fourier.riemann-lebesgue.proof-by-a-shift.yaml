@@ -1,0 +1,40 @@
+id: ana.fourier.riemann-lebesgue.proof-by-a-shift
+kind: proof
+cluster: ana-fourier
+status: draft
+title: Shift by half a wave
+gist: Half a wave further the wave has the opposite sign, while the function has hardly changed.
+body: |-
+  *The idea*
+
+  Move $x$ by half a wavelength. The wave changes its sign. So the integral is half the difference of two integrals that almost cancel.
+
+  *The argument*
+
+  *Step 1.* The integral $I(t)$ tends to $0$. Let $|f|\le M$, let $|t|>\frac1{b-a}$, and $h=\frac1{2|t|}$. Then $e^{2\pi it(x+h)}=-e^{2\pi itx}$. The substitution $x\mapsto x+h$ gives
+  $$I(t)=-\int_{a-h}^{b-h}f(x+h)e^{2\pi itx}\,dx.$$
+  Add this to $I(t)=\int_a^bf(x)e^{2\pi itx}dx$. The integrals over $[a-h,a]$ and $[b-h,b]$ have at most the value $hM$ each. So
+  $$2|I(t)|\le\int_a^{b-h}|f(x)-f(x+h)|\,dx+2hM.$$
+  By [[ana.cont.uniform]] the integrand is as small as we like for small $h$, uniformly in $x$. So the right side tends to $0$ for $h\to0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.riemann-lebesgue
+requires:
+- atom: ana.cont.uniform
+  capability: apply
+  reason: Know that f changes little over short distances everywhere.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The integral $I(t)$ tends to $0$.
+  title: Compare the integral with its shift
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s1

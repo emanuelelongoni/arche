@@ -1,0 +1,22 @@
+id: ana.fourier.parseval
+kind: statement
+cluster: ana-fourier
+status: draft
+title: Parseval's identity
+gist: The mean square of a function is the sum of the squares of its Fourier coefficients.
+body: |-
+  Let $f$ and $g$ be continuous and periodic. Then
+  $$\int_0^1|f(x)|^2dx=\sum_{n\in\mathbb Z}|\hat f(n)|^2,\qquad\int_0^1f(x)\overline{g(x)}\,dx=\sum_{n\in\mathbb Z}\hat f(n)\overline{\hat g(n)},$$
+  and $\|f-S_Nf\|\to0$ for $N\to\infty$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.bessel
+  capability: read
+  reason: Know the inequality for the sum of squares.
+relations:
+- relation: generalises
+  target: ana.fourier.bessel
+  reason: Part (c) there states only an inequality.

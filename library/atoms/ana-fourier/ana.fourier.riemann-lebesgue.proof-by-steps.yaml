@@ -1,0 +1,43 @@
+id: ana.fourier.riemann-lebesgue.proof-by-steps
+kind: proof
+cluster: ana-fourier
+status: draft
+title: Step functions first
+gist: For a constant function the integral can be computed, and every function is almost a step function.
+body: |-
+  *The idea*
+
+  A full wave contributes nothing against a constant. Only the ends of the interval remain, and they contribute at most a multiple of $\frac1{|t|}$.
+
+  *The argument*
+
+  *Step 1.* For $a\le u<v\le b$ we have $\bigl|\int_u^ve^{2\pi itx}dx\bigr|\le\frac1{\pi|t|}$. The integral is $\frac{e^{2\pi itv}-e^{2\pi itu}}{2\pi it}$. So for every step function $g$ on $[a,b]$ the integral of $g(x)e^{2\pi itx}$ tends to $0$.
+
+  *Step 2.* The claim holds for $f$. Let $\varepsilon>0$. By [[ana.cont.uniform]] there is a step function $g$ with $|f(x)-g(x)|\le\varepsilon$ for all $x$. The integrals for $f$ and for $g$ differ by at most $\varepsilon(b-a)$, for every $t$. The one for $g$ is less than $\varepsilon$ for large $|t|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.riemann-lebesgue
+requires:
+- atom: ana.cont.uniform
+  capability: apply
+  reason: Approximate a continuous function by a step function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $a\le u<v\le b$ we have $\bigl|\int_u^ve^{2\pi itx}dx\bigr|\le\frac1{\pi|t|}$.
+  title: Constant functions
+- id: s2
+  output: The claim holds for $f$.
+  title: Approximation
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ is continuous.
+  used_in:
+  - s2

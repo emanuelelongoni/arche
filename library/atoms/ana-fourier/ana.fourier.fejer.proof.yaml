@@ -1,0 +1,64 @@
+id: ana.fourier.fejer.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: Averages with a positive weight
+gist: The averaged sum at x is a weighted mean of values of f, and the weight concentrates at x.
+body: |-
+  *The idea*
+
+  Put the definition of the coefficients into the sum. Then $\sigma_Nf(x)$ becomes an integral of $f(x-t)$ with a weight $F_N(t)$. The weight is not negative, has the total mass $1$, and lies almost entirely near $t=0$.
+
+  *The argument*
+
+  *Step 1.* We have $\sigma_Nf(x)=\int_{-1/2}^{1/2}f(x-t)F_N(t)\,dt$ with
+  $$F_N(t)=\sum_{|n|<N}\Bigl(1-\frac{|n|}N\Bigr)e^{2\pi int}=\frac1N\Bigl|\sum_{k=0}^{N-1}e^{2\pi ikt}\Bigr|^2.$$
+  Insert $\hat f(n)=\int_0^1f(s)e_n(-s)ds$ and substitute $s=x-t$. For the second form of $F_N$ expand the square. The difference $k-l$ of two numbers in $\{0,\ldots,N-1\}$ takes the value $n$ exactly $N-|n|$ times.
+
+  *Step 2.* The weight satisfies $F_N\ge0$, $\int_{-1/2}^{1/2}F_N=1$, and $F_N(t)\le\frac1{N\sin^2\pi\delta}$ for $0<\delta\le|t|\le\frac12$. The first property is clear from the square, and the second holds because only the term with $n=0$ contributes. For the third the geometric sum gives
+  $$\Bigl|\sum_{k=0}^{N-1}e^{2\pi ikt}\Bigr|=\Bigl|\frac{e^{2\pi iNt}-1}{e^{2\pi it}-1}\Bigr|\le\frac2{2|\sin\pi t|}\le\frac1{\sin\pi\delta}.$$
+
+  *Step 3.* The convergence is uniform. Let $\varepsilon>0$ and $|f|\le M$. By [[ana.cont.uniform]] and the periodicity there is $\delta\le\frac12$ with $|f(x-t)-f(x)|\le\varepsilon$ for $|t|\le\delta$ and all $x$. By the second step
+  $$|\sigma_Nf(x)-f(x)|\le\int_{-1/2}^{1/2}|f(x-t)-f(x)|F_N(t)\,dt\le\varepsilon+\frac{2M}{N\sin^2\pi\delta}.$$
+  For large $N$ this is at most $2\varepsilon$. $\blacksquare$
+
+  *Remarks*
+
+  The partial sums $S_Nf$ have a similar formula, but their weight takes both signs, and the integral of its absolute value grows. This is why they may diverge [[ana.fourier.divergence]].
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.fejer
+requires:
+- atom: ana.cont.uniform
+  capability: apply
+  reason: Know that f changes little over short distances everywhere.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: We have $\sigma_Nf(x)=\int_{-1/2}^{1/2}f(x-t)F_N(t)\,dt$ with $F_N(t)=\sum_{|n|<N}\Bigl(1-\frac{|n|}N\Bigr)e^{2\pi
+    int}=\frac1N\Bigl|\sum_{k=0}^{N-1}e^{2\pi ikt}\Bigr|^2$.
+  title: The weight
+- id: s2
+  output: The weight satisfies $F_N\ge0$, $\int_{-1/2}^{1/2}F_N=1$, and $F_N(t)\le\frac1{N\sin^2\pi\delta}$ for
+    $0<\delta\le|t|\le\frac12$.
+  title: Its properties
+  after:
+  - s1
+- id: s3
+  output: The convergence is uniform.
+  title: Convergence
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuous and periodic.
+  used_in:
+  - s1
+  - s3

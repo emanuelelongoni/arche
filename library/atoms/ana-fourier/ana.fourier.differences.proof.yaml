@@ -1,0 +1,58 @@
+id: ana.fourier.differences.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: Average over a short window first
+gist: A sum hardly changes if each term is replaced by the mean of its neighbours, and squares of such means contain
+  the differences.
+body: |-
+  *The idea*
+
+  Replace $u_k$ by the mean of $u_k,u_{k+1},\ldots,u_{k+H-1}$. This changes the long average only a little. Then use the Cauchy–Schwarz inequality. In the square of the mean, products $u_{k+h}\overline{u_{k+j}}$ appear, and by assumption they cancel for $h\ne j$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Fix $H\ge1$. For each $h<H$ the sums $\sum_{k\le N}u_k$ and $\sum_{k\le N}u_{k+h}$ differ by at most $2H$. So
+  $$\Bigl|\frac1N\sum_{k=1}^Nu_k\Bigr|\le\frac{2H}N+\frac1N\sum_{k=1}^N\Bigl|\frac1H\sum_{h=0}^{H-1}u_{k+h}\Bigr|.$$
+  By the Cauchy–Schwarz inequality the square of the last term is at most
+  $$\frac1N\sum_{k=1}^N\Bigl|\frac1H\sum_{h=0}^{H-1}u_{k+h}\Bigr|^2=\frac1{H^2}\sum_{h,j=0}^{H-1}\Bigl(\frac1N\sum_{k=1}^Nu_{k+h}\overline{u_{k+j}}\Bigr).$$
+  For $h=j$ the inner average is at most $1$. For $h\ne j$ it tends to $0$ for $N\to\infty$: up to at most $2H$ terms it is the average for the difference $|h-j|$ or its conjugate. So for large $N$ the right side is at most $\frac2H$. Since $H$ is arbitrary, the claim follows.
+
+  *Step 2.* Part (b) holds. Let $n\ne0$ and $u_k=e^{2\pi inx_k}$. Then $u_{k+h}\overline{u_k}=e^{2\pi in(x_{k+h}-x_k)}$. By [[ana.fourier.weyl]] its averages tend to $0$. By (a) the averages of $u_k$ tend to $0$, and [[ana.fourier.weyl]] gives the claim.
+
+  *Step 3.* Part (c) holds. Let $n\ne0$ and $u_k=e^{2\pi ink^2\alpha}$. For $h\ge1$ we get $u_{k+h}\overline{u_k}=e^{2\pi inh^2\alpha}w^k$ with $w=e^{4\pi inh\alpha}$. Since $\alpha$ is irrational, $w\ne1$. The sum of $w^k$ over $k\le N$ is at most $\frac2{|1-w|}$, so the averages tend to $0$. By (a) the averages of $u_k$ tend to $0$, and [[ana.fourier.weyl]] gives the claim. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.differences
+requires:
+- atom: ana.fourier.weyl
+  capability: apply
+  reason: Translate between waves and intervals.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: The averages
+- id: s2
+  output: Part (b) holds.
+  title: Differences
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Squares
+  after:
+  - s1
+hypotheses:
+- hypothesis: $|u_k|\le1$.
+  used_in:
+  - s1
+- hypothesis: $\alpha$ is irrational.
+  used_in:
+  - s3

@@ -1,0 +1,42 @@
+id: x.ana.fourier.first-digit.solution
+kind: solution
+cluster: ana-fourier
+status: draft
+title: Multiples of a logarithm
+gist: The first digit depends on the logarithm modulo one, and the logarithms are multiples of an irrational number.
+body: |-
+  *The answer*
+
+  The limit is $\log_{10}\bigl(1+\frac1d\bigr)$. For $d=1$ this is about $0.301$, and for $d=9$ about $0.046$.
+
+  *The argument*
+
+  *Step 1.* The sequence $k\log_{10}2$ is equidistributed modulo $1$. Let $\alpha=\log_{10}2$, which is irrational by [[x.nt.approx.logarithm.solution]]. For an integer $n\ne0$ let $w=e^{2\pi in\alpha}\ne1$. Then $|w+w^2+\cdots+w^N|\le\frac2{|1-w|}$, so the averages tend to $0$. Use [[ana.fourier.weyl]].
+
+  *Step 2.* The share tends to $\log_{10}(d+1)-\log_{10}d$. The number $2^k$ begins with $d$ if and only if $d\cdot10^m\le2^k<(d+1)10^m$ for some $m\ge0$. This means $\log_{10}d\le\{k\alpha\}<\log_{10}(d+1)$. By the first step the share of these $k$ tends to the length of the interval. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+solves: x.ana.fourier.first-digit
+requires:
+- atom: ana.fourier.weyl
+  capability: apply
+  reason: Show that the multiples of an irrational number are equidistributed.
+- atom: x.nt.approx.logarithm.solution
+  capability: apply
+  reason: Know that the logarithm of two is irrational.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The sequence $k\log_{10}2$ is equidistributed modulo $1$.
+  title: The sequence of logarithms
+- id: s2
+  output: The share tends to $\log_{10}(d+1)-\log_{10}d$.
+  title: The share
+  after:
+  - s1

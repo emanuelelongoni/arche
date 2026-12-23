@@ -1,0 +1,60 @@
+id: ana.fourier.isoperimetric.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: Hurwitz's proof
+gist: Length and area become sums over frequencies, and n² is at least n for every integer.
+body: |-
+  *The idea*
+
+  Write $z$ as a sum of circular motions of frequencies $n$ and radii $|c_n|$. The length and the area can be computed from the radii.
+
+  *The argument*
+
+  *Step 1.* With $c_n=\hat z(n)$ we have $L^2=4\pi^2\sum n^2|c_n|^2$ and $A=\pi\sum n|c_n|^2$. By [[ana.fourier.smooth]] the coefficients of $z'$ are $2\pi inc_n$. By [[ana.fourier.parseval]] $L^2=\int_0^1|z'|^2=\sum4\pi^2n^2|c_n|^2$, and $\int_0^1z'\bar z=\sum2\pi in|c_n|^2$. Take half of the imaginary part.
+
+  *Step 2.* The claims hold. We get
+  $$L^2-4\pi A=4\pi^2\sum_n(n^2-n)|c_n|^2\ge0,$$
+  since $n^2\ge n$ for every integer $n$. Equality holds if and only if $c_n=0$ for all $n$ except $0$ and $1$. By [[ana.fourier.unique]] this means $z=c_0+c_1e_1$, and then $L=2\pi|c_1|$. $\blacksquare$
+
+  *Remarks*
+
+  That $A$ is the enclosed area is a case of Green's theorem. It was not used in the proof.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.isoperimetric
+requires:
+- atom: ana.fourier.parseval
+  capability: apply
+  reason: Express length and area by coefficients.
+- atom: ana.fourier.smooth
+  capability: apply
+  reason: Compute the coefficients of the derivative.
+- atom: ana.fourier.unique
+  capability: apply
+  reason: Recognise the circle by its coefficients.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: With $c_n=\hat z(n)$ we have $L^2=4\pi^2\sum n^2|c_n|^2$ and $A=\pi\sum n|c_n|^2$.
+  title: Length and area as sums
+- id: s2
+  output: The claims hold.
+  title: Compare
+  after:
+  - s1
+hypotheses:
+- hypothesis: The speed is constant.
+  used_in:
+  - s1
+- hypothesis: $z$ is periodic.
+  used_in:
+  - s1

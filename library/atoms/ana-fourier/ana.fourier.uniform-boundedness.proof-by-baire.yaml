@@ -1,0 +1,47 @@
+id: ana.fourier.uniform-boundedness.proof-by-baire
+kind: proof
+cluster: ana-fourier
+status: draft
+title: One of the levels contains a ball
+gist: Sort the vectors by their bounds, and one of these sets must be thick.
+body: |-
+  *The idea*
+
+  Let $F_m$ be the set of vectors at which all operators are bounded by $m$. These closed sets fill the space. So one of them contains a ball. By linearity a bound on one ball gives a bound on the unit ball.
+
+  *The argument*
+
+  *Step 1.* There are $m\ge1$, $x_0\in X$ and $r>0$ with $\|Tx\|\le m$ for all $T\in\mathcal T$ and all $x$ with $\|x-x_0\|\le r$. Let $F_m$ be the set of all $x$ with $\|Tx\|\le m$ for all $T$. It is closed, because each $T$ is continuous. By assumption $X=F_1\cup F_2\cup\cdots$ Now apply [[ana.fourier.baire]], and make the radius smaller to get a closed ball.
+
+  *Step 2.* We have $\|T\|\le\frac{2m}r$ for all $T\in\mathcal T$. Let $\|y\|\le1$. Then $T(ry)=T(x_0+ry)-Tx_0$, and both terms have norms of at most $m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.uniform-boundedness
+requires:
+- atom: ana.fourier.baire
+  capability: apply
+  reason: Find a ball in one of countably many closed sets.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $m\ge1$, $x_0\in X$ and $r>0$ with $\|Tx\|\le m$ for all $T\in\mathcal T$ and all $x$ with $\|x-x_0\|\le
+    r$.
+  title: A ball with a common bound
+- id: s2
+  output: We have $\|T\|\le\frac{2m}r$ for all $T\in\mathcal T$.
+  title: Move the ball to zero
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is complete.
+  used_in:
+  - s1
+- hypothesis: The values at each vector are bounded.
+  used_in:
+  - s1

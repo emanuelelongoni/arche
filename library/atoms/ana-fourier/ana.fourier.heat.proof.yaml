@@ -1,0 +1,68 @@
+id: ana.fourier.heat.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: A maximum cannot arise later
+gist: The series is smooth for positive times, and heat never exceeds its initial maximum.
+body: |-
+  *The idea*
+
+  Each wave fades with its own speed, and high frequencies fade extremely fast. So the series is smooth at every positive time. At $t=0$ this argument breaks down. There a principle from physics helps: the highest temperature never rises.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $t_0>0$. We have $|\hat f(n)|\le\max|f|$. Differentiating a term several times gives powers of $n$ as factors, and $\sum|n|^ke^{-4\pi^2n^2t_0}<\infty$ for every $k$. So all series of derivatives converge uniformly for $t\ge t_0$. By [[ana.integral.uniform-limit]], applied to integrals of the derivatives, one may differentiate term by term. Each term satisfies the equation. Since $\hat f(-n)=\overline{\hat f(n)}$, the sum is real.
+
+  *Step 2.* Let $w$ be real and continuous on $\mathbb R\times[0,\infty)$, periodic in $x$, with $\frac{\partial w}{\partial t}=\frac{\partial^2w}{\partial x^2}$ for $t>0$; then $w(x,t)\le\max w(\cdot,0)$. Let $T>0$, $\varepsilon>0$ and $w_\varepsilon=w-\varepsilon t$. On $\mathbb R\times[0,T]$ this function has a maximum at some $(x_0,s)$, because it is periodic in $x$. If $s>0$, then $\frac{\partial w_\varepsilon}{\partial t}\ge0$ and $\frac{\partial^2w_\varepsilon}{\partial x^2}\le0$ at this point. But the difference of the two is $-\varepsilon<0$. So $s=0$, and $w(x,t)\le\max w(\cdot,0)+\varepsilon T$. Let $\varepsilon\to0$.
+
+  *Step 3.* We have $\max|u(\cdot,t)|\le\max|f|$ for $t>0$. If $f$ is a trigonometric polynomial, $u$ is a finite sum and is continuous on $\mathbb R\times[0,\infty)$. Apply the second step to $u$ and $-u$. In general let $g_N=\sigma_Nf$, with the solutions $u_N$. By [[ana.fourier.fejer]] $\max|g_N|\to\max|f|$. The coefficients of $g_N$ are $(1-\frac{|n|}N)\hat f(n)$ for $|n|<N$. So $u_N(x,t)\to u(x,t)$ for $t>0$, because the series for $u$ converges absolutely. The bound for $u_N$ passes to the limit.
+
+  *Step 4.* The function $u$ is continuous at the points with $t=0$. Let $\varepsilon>0$, and let $g$ be a real trigonometric polynomial with $|f-g|\le\varepsilon$, as given by [[ana.fourier.fejer]]. Let $u_g$ be the solution for $g$. The third step for $f-g$ gives $|u-u_g|\le\varepsilon$ everywhere. So $u$ is a uniform limit of continuous functions. This completes (b).
+
+  *Step 5.* Part (c) holds. The function $v-u$ satisfies the assumptions of the second step and vanishes for $t=0$. So $v-u\le0$. The same holds for $u-v$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.heat
+requires:
+- atom: ana.fourier.fejer
+  capability: apply
+  reason: Approximate the initial value by trigonometric polynomials.
+- atom: ana.integral.uniform-limit
+  capability: apply
+  reason: Differentiate a series term by term.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Smoothness
+- id: s2
+  output: Let $w$ be real and continuous on $\mathbb R\times[0,\infty)$, periodic in $x$, with $\frac{\partial w}{\partial
+    t}=\frac{\partial^2w}{\partial x^2}$ for $t>0$; then $w(x,t)\le\max w(\cdot,0)$.
+  title: The maximum principle
+- id: s3
+  output: We have $\max|u(\cdot,t)|\le\max|f|$ for $t>0$.
+  title: The bound for the series
+  after:
+  - s2
+- id: s4
+  output: The function $u$ is continuous at the points with $t=0$.
+  title: Continuity at the beginning
+  after:
+  - s3
+- id: s5
+  output: Part (c) holds.
+  title: Only one solution
+  after:
+  - s2
+hypotheses:
+- hypothesis: $f$ is continuous and periodic.
+  used_in:
+  - s1
+  - s3
+  - s4

@@ -1,0 +1,52 @@
+id: ana.fourier.weyl.proof
+kind: proof
+cluster: ana-fourier
+status: draft
+title: From waves to intervals
+gist: Waves approximate continuous functions, and continuous functions squeeze intervals.
+body: |-
+  *The idea*
+
+  All three statements say that averages along the sequence tend to integrals, for different classes of functions. If a function can be approximated by others for which this is true, it is true for the function itself.
+
+  *The argument*
+
+  Write $A_N(f)=\frac1N\sum_{k\le N}f(x_k)$. If $|f-g|\le\varepsilon$ everywhere, then $A_N(f)$ and $A_N(g)$ differ by at most $\varepsilon$, and so do the integrals.
+
+  *Step 1.* Statement (a) implies (b). By (a) the averages tend to the integral for the function that is $1$ if $a\le\{x\}<b$ and $0$ otherwise. So they do for all periodic step functions made of such intervals. By [[ana.cont.uniform]] every continuous periodic function is within $\varepsilon$ of such a step function.
+
+  *Step 2.* Statement (b) implies (c). Take $f=e_n$. Its integral is $0$ for $n\ne0$.
+
+  *Step 3.* Statement (c) implies (b). By (c) the averages tend to the integral for each $e_n$, where the case $n=0$ is clear. So they do for trigonometric polynomials. By [[ana.fourier.fejer]] every continuous periodic function is within $\varepsilon$ of one of these.
+
+  *Step 4.* Statement (b) implies (a). Let $\chi$ be the periodic function that is $1$ if $a\le\{x\}<b$ and $0$ otherwise. For $\varepsilon>0$ there are continuous periodic functions $f$ and $g$ with $f\le\chi\le g$ whose integrals differ from $b-a$ by at most $\varepsilon$: replace the jumps by steep lines, inside and outside of the interval. If $b-a=1$, take $f=g=1$. Then $A_N(f)\le A_N(\chi)\le A_N(g)$, and for large $N$ all values lie between $b-a-2\varepsilon$ and $b-a+2\varepsilon$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.weyl
+requires:
+- atom: ana.fourier.fejer
+  capability: apply
+  reason: Approximate a continuous function by waves.
+- atom: ana.cont.uniform
+  capability: apply
+  reason: Approximate a continuous function by a step function.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Statement (a) implies (b).
+  title: From intervals to continuous functions
+- id: s2
+  output: Statement (b) implies (c).
+  title: From continuous functions to waves
+- id: s3
+  output: Statement (c) implies (b).
+  title: From waves to continuous functions
+- id: s4
+  output: Statement (b) implies (a).
+  title: From continuous functions to intervals

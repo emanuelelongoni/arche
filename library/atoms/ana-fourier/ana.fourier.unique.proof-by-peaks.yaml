@@ -1,0 +1,41 @@
+id: ana.fourier.unique.proof-by-peaks
+kind: proof
+cluster: ana-fourier
+status: draft
+title: Powers of a cosine form a peak
+gist: If the function were positive somewhere, a high power of a trigonometric polynomial would detect it.
+body: |-
+  *The idea*
+
+  A function without coefficients is perpendicular to all trigonometric polynomials. Construct one that is huge near a point where the function is positive, and at most $1$ elsewhere.
+
+  *The argument*
+
+  *Step 1.* If the claim is false, there is a real continuous periodic function $h$ with $h(0)>0$ and $\hat h(n)=0$ for all $n$. Let $h=f-g$, which has only zero coefficients. The coefficients of $\bar h$ are $\overline{\hat h(-n)}=0$. So the real and the imaginary part of $h$ have zero coefficients too, and one of them is not the zero function. A shift $x\mapsto x+a$ multiplies $\hat h(n)$ by $e_n(a)$, and a change of the sign keeps the assumption as well.
+
+  *Step 2.* Such a function does not exist. Let $c=h(0)$, and choose $0<\delta\le\frac14$ with $h(x)\ge\frac c2$ for $|x|\le\delta$. Let $p(x)=1+\cos2\pi x-\cos2\pi\delta$. Then $p\ge1$ for $|x|\le\delta$, and $|p|\le1$ for $\delta\le|x|\le\frac12$. For $|x|\le\frac\delta2$ we have $p(x)\ge q$ with $q=1+\cos\pi\delta-\cos2\pi\delta>1$. Every power $p^k$ is a trigonometric polynomial, so $\int_{-1/2}^{1/2}hp^k=0$. But the part of this integral over $|x|\le\delta$ is at least $\frac c2\delta q^k$, and the rest is at least $-\max|h|$. For large $k$ the sum is positive, a contradiction. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.unique
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If the claim is false, there is a real continuous periodic function $h$ with $h(0)>0$ and $\hat h(n)=0$
+    for all $n$.
+  title: Reduce to a real function that is positive at zero
+- id: s2
+  output: Such a function does not exist.
+  title: A peak
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ and $g$ are continuous.
+  used_in:
+  - s1
+  - s2

@@ -1,0 +1,46 @@
+id: ana.fourier.parseval.proof-by-best-approximation
+kind: proof
+cluster: ana-fourier
+status: draft
+title: The partial sum is even better
+gist: The averages approach the function uniformly, and the partial sums approach it in the mean at least as well.
+body: |-
+  *The idea*
+
+  Among all trigonometric polynomials with frequencies up to $N$ the partial sum is the closest one in the mean. Some other ones come close even uniformly.
+
+  *The argument*
+
+  *Step 1.* We have $\|f-S_Nf\|\to0$, and the first identity holds. By [[ana.fourier.bessel]] $\|f-S_Nf\|\le\|f-\sigma_Nf\|$, and this is at most the largest value of $|f-\sigma_Nf|$. By [[ana.fourier.fejer]] it tends to $0$. By [[ana.fourier.bessel]] also $\|f-S_Nf\|^2=\|f\|^2-\sum_{|n|\le N}|\hat f(n)|^2$.
+
+  *Step 2.* The second identity holds. For complex numbers $u,v$ we have $4u\bar v=|u+v|^2-|u-v|^2+i|u+iv|^2-i|u-iv|^2$. Apply this to the values of $f$ and $g$ and to the coefficients, and use the first identity for the four functions $f\pm g$ and $f\pm ig$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+proves: ana.fourier.parseval
+requires:
+- atom: ana.fourier.fejer
+  capability: apply
+  reason: Approximate uniformly by trigonometric polynomials.
+- atom: ana.fourier.bessel
+  capability: apply
+  reason: Compare with the best approximation in the mean.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\|f-S_Nf\|\to0$, and the first identity holds.
+  title: Convergence in the mean
+- id: s2
+  output: The second identity holds.
+  title: Two functions
+  after:
+  - s1
+hypotheses:
+- hypothesis: $f$ and $g$ are continuous.
+  used_in:
+  - s1

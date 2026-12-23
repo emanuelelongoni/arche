@@ -1,0 +1,21 @@
+id: ana.fourier.parseval.comparison
+kind: comparison
+cluster: ana-fourier
+status: draft
+title: Approximate or autocorrelate
+gist: One proof uses good approximations, and the other turns the identity into the value of a series at zero.
+body: |-
+  The proof by best approximation [[ana.fourier.parseval.proof-by-best-approximation]] is the usual one. It shows that any dense set of trigonometric polynomials would be enough.
+
+  The proof by autocorrelation [[ana.fourier.parseval.proof-by-autocorrelation]] uses only that the coefficients determine a function. The function $h$ in it has a meaning of its own. It measures how similar $f$ is to its shifts, and its coefficients tell how much each frequency contributes. In this form the idea is used to find periods in measured data.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+compares:
+- ana.fourier.parseval.proof-by-best-approximation
+- ana.fourier.parseval.proof-by-autocorrelation
+requires:
+- atom: ana.fourier.parseval
+  capability: read
+  reason: Know the identity for the mean square.

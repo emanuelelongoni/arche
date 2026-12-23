@@ -1,0 +1,25 @@
+id: x.ana.fourier.zeta
+kind: problem
+cluster: ana-fourier
+status: draft
+title: Two sums from one parabola
+gist: A simple function gives the sums of the reciprocal squares and fourth powers.
+body: Let $f$ be the periodic function with $f(x)=x(1-x)$ for $0\le x\le1$. Compute its Fourier coefficients. Find
+  the values of $\displaystyle\sum_{n=1}^\infty\frac1{n^2}$ and $\displaystyle\sum_{n=1}^\infty\frac1{n^4}$.
+source:
+  path: docs/commissions/atoms-2026-12/c-analysis-topology.md
+  original: true
+references: []
+requires:
+- atom: ana.fourier.parseval
+  capability: read
+  reason: Know the identity for mean squares.
+- atom: ana.fourier.smooth
+  capability: read
+  reason: Know when a Fourier series converges.
+exercises:
+- atom: ana.fourier.parseval
+  capability: apply
+cue: named
+difficulty:
+- length

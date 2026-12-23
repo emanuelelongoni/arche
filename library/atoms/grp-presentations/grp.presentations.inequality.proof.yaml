@@ -1,0 +1,48 @@
+id: grp.presentations.inequality.proof
+kind: proof
+cluster: grp-presentations
+status: draft
+title: Look at the last letter
+gist: The part of the ideal in degree n consists of products with a last letter and of new relations with nothing
+  behind them.
+body: |-
+  *The idea*
+
+  An element $ufv$ of the ideal with a relation $f$ and a word $v$ that is not empty comes from a smaller element of the ideal by appending a letter.
+
+  *The argument*
+
+  Let $J_n=J\cap F_n$. Choose subspaces $B_n$ with $F_n=J_n\oplus B_n$, so $\dim B_n=a_n$.
+
+  *Step 1.* We have $J_n=J_{n-1}F_1+\sum_fB_{n-i(f)}f$, where the sum is over the relations $f$ and $i(f)\le n$ is the degree of $f$. $J_n$ is spanned by the products $ufv$ with words $u,v$. If $v$ is not empty, $ufv\in J_{n-1}F_1$. The other products are in $F_{n-i}f=J_{n-i}f+B_{n-i}f$. As $f$ is a sum of products $g_jx_j$, we have $J_{n-i}f\subseteq J_{n-1}F_1$.
+
+  *Step 2.* Part (a) holds. In $F$ the products of basis elements of $J_{n-1}$ with the letters are independent, so $\dim J_{n-1}F_1=d\dim J_{n-1}$. So
+  $$a_n=d^n-\dim J_n\ge d\bigl(d^{n-1}-\dim J_{n-1}\bigr)-\sum_ir_ia_{n-i}=d\,a_{n-1}-\sum_ir_ia_{n-i}.$$
+
+  *Step 3.* Part (b) holds. We show $a_n\ge\frac32a_{n-1}$ for $n\ge1$ by induction, with $a_0=1$. If it holds for smaller $n$, then $a_{n-i}\le\bigl(\frac23\bigr)^{i-1}a_{n-1}$ for $1\le i\le n$. So
+  $$a_n\ge2a_{n-1}-\sum_{i\ge6}\Bigl(\frac23\Bigr)^{i-1}a_{n-1}=\Bigl(2-3\cdot\frac{32}{243}\Bigr)a_{n-1}\ge\frac32a_{n-1}.\qquad\blacksquare$$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.presentations.inequality
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $J_n=J_{n-1}F_1+\sum_fB_{n-i(f)}f$, where the sum is over the relations $f$ and $i(f)\le n$ is
+    the degree of $f$.
+  title: Generators of the ideal
+- id: s2
+  output: Part (a) holds.
+  title: The recursion
+  after:
+  - s1
+- id: s3
+  output: Part (b) holds.
+  title: Growth
+  after:
+  - s2

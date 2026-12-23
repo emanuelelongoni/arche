@@ -1,0 +1,58 @@
+id: grp.free.golod-infinite-p-groups.proof
+kind: proof
+cluster: grp-presentations
+status: draft
+title: Kill a power of every element, but late
+gist: Make all elements without constant term nilpotent by relations of rapidly growing degrees; the algebra stays
+  infinite, and the elements one plus a generator form the group.
+body: |-
+  *The idea*
+
+  Over $\mathbb F_p$ we have $(1+u)^{p^e}=1+u^{p^e}$. If $u$ is nilpotent, $1+u$ has an order that is a power of $p$.
+
+  *The argument*
+
+  Let $k=\mathbb F_p$, let $F$ be as in [[grp.presentations.inequality]], and let $F^+$ be the set of the elements of $F$ without constant term.
+
+  *Step 1.* There are homogeneous relations of degrees at least $6$, at most one of each degree, such that for each $u\in F^+$ a power of $u$ lies in the ideal $J$. The set $F^+$ is countable. Let $u_1,u_2,\ldots$ be its elements, and let $m_j$ be the largest degree of a word in $u_j$, with $m_j=1$ for $u_j=0$. Let $N_1=6$ and $N_{j+1}=N_jm_j+1$. The words in $u_j^{N_j}$ have lengths between $N_j$ and $N_jm_j$. Take the homogeneous parts of all $u_j^{N_j}$ that are not $0$ as relations. For different $j$ they have different degrees.
+
+  *Step 2.* The algebra $A=F/J$ has infinite dimension, and each element of the image $A^+$ of $F^+$ is nilpotent. The first statement is part (b) of [[grp.presentations.inequality]]. The second one holds by construction.
+
+  *Step 3.* The elements $1+x_1,\ldots,1+x_d$ of $A$ generate an infinite group $G$ in which the order of each element is a power of $p$. For $u\in A^+$ and large $e$ we have $(1+u)^{p^e}=1+u^{p^e}=1$. So the elements $1+u$ are invertible, and they form a group that contains $G$. Suppose that $G$ is finite. The span of $G$ is a subspace of finite dimension that is closed under multiplication and contains $1$ and all $x_i=(1+x_i)-1$. So it is $A$, a contradiction. $\blacksquare$
+
+  *Remarks*
+
+  The orders are not bounded: the exponent $N_j$ depends on the element. The group is residually finite, because the quotients of $A$ by the parts of degree at least $n$ are finite rings, and an element of $A$ that is $0$ in all of them is $0$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: grp.free.golod-infinite-p-groups
+requires:
+- atom: grp.presentations.inequality
+  capability: apply
+  reason: Show that the algebra has infinite dimension.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There are homogeneous relations of degrees at least $6$, at most one of each degree, such that for each
+    $u\in F^+$ a power of $u$ lies in the ideal $J$.
+  title: The relations
+- id: s2
+  output: The algebra $A=F/J$ has infinite dimension, and each element of the image $A^+$ of $F^+$ is nilpotent.
+  title: Nilpotent elements
+  after:
+  - s1
+- id: s3
+  output: The elements $1+x_1,\ldots,1+x_d$ of $A$ generate an infinite group $G$ in which the order of each element
+    is a power of $p$.
+  title: The group
+  after:
+  - s1
+  - s2

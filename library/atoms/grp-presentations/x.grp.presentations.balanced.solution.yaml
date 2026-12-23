@@ -1,0 +1,45 @@
+id: x.grp.presentations.balanced.solution
+kind: solution
+cluster: grp-presentations
+status: draft
+title: A quadratic bound against a linear one
+gist: The square of d divided by four is at least d as soon as d is four.
+body: |-
+  *The answer*
+
+  (b) $\langle a\mid a^p\rangle$ and $\langle a,b\mid a^2b^{-2},\ abab^{-1}\rangle$. (c) At least $10$, and the obvious one has $21$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. The bound gives $d>\frac{d^2}4$, so $d<4$.
+
+  *Step 2.* The second presentation gives the quaternion group. In $G=\langle a,b\mid a^2=b^2,\ bab^{-1}=a^{-1}\rangle$ conjugation by $b$ sends $a^2$ to $a^{-2}$ and $b^2$ to itself. So $a^2=a^{-2}$ and $a^4=1$. Every element is $a^ib^j$ with $0\le i<4$ and $0\le j<2$, since $ba=a^{-1}b$ and $b^2=a^2$. So $|G|\le8$. The quaternions $i,j$ satisfy the relations and generate a group of order $8$. It needs two generators, as it is not cyclic. The relator $abab^{-1}$ says $bab^{-1}=a^{-1}$.
+
+  *Step 3.* The numbers in (c) are right. The bound gives $r>9$. The obvious presentation has $6$ relators $x_i^p$ and $\binom62=15$ commutators. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.grp.presentations.balanced
+requires:
+- atom: grp.presentations.relations
+  capability: apply
+  reason: Compare the number of relators with a square.
+- atom: grp.free.coset-count-bound
+  capability: read
+  reason: Bound the order of a group with a presentation.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: At most three generators
+- id: s2
+  output: The second presentation gives the quaternion group.
+  title: Examples
+- id: s3
+  output: The numbers in (c) are right.
+  title: An abelian group

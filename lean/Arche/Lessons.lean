@@ -712,3 +712,7 @@ import Arche.Lessons.Approximation.Transcendental
 import Arche.Lessons.RealLine.Bounds
 import Arche.Lessons.RealLine.Sequences
 import Arche.Lessons.RealLine.Subsequences
+import Arche.Lessons.RealLine.Compact
+import Arche.Lessons.RealLine.Forms
+import Arche.Lessons.RealLine.Uncountable
+import Arche.Lessons.RealLine.Unique

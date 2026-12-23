@@ -1,0 +1,46 @@
+id: nt.equidistribution.three-gaps.proof
+kind: proof
+cluster: nt-equidistribution
+status: draft
+title: Move each arc forward until something stops it
+gist: Rotating an arc between neighbours gives another such arc, except in three cases.
+body: |-
+  *The idea*
+
+  Rotation by $\alpha$ sends the point $P_i=i\alpha$ to $P_{i+1}$. So it sends an arc between neighbours to an arc between neighbours, unless a point leaves the set or a new one appears.
+
+  *The argument*
+
+  Call an arc from a point $P_i$ to the next point $P_j$ in the positive direction a *gap*. So $0\le i,j\le N-1$.
+
+  *Step 1.* Every gap has the length of one of these three: the gap $a'$ that begins at $P_{N-1}$, the gap $b'$ that ends at $P_{N-1}$, and a gap $c$ whose image under the rotation contains $P_0$ in its interior, if there is one. Let $[P_i,P_j]$ be a gap with $i,j<N-1$. Its image is $[P_{i+1},P_{j+1}]$. If a point $P_m$ with $1\le m\le N-1$ lies in its interior, then $P_{m-1}$ lies in the interior of the gap, which is impossible. So the image is a gap, or it contains $P_0$ in its interior. The interiors of the images of different gaps are disjoint, so the latter happens for at most one gap. Repeat. The index of the first point increases, so the process ends with one of the three gaps, and the length never changes. If $c$ exists, the two parts of its image, from $P_{i+1}$ to $P_0$ and from $P_0$ to $P_{j+1}$, are gaps. They end and begin at $P_0$. Denote them by $b$ and $a$. So $|c|=|a|+|b|$.
+
+  *Step 2.* Every gap has the length of $a$, the gap that begins at $P_0$, or $b$, the gap that ends at $P_0$, or a gap $c'$ with $|c'|=|a'|+|b'|$, if there is one. Rotate by $-\alpha$ and exchange the roles of $P_0$ and $P_{N-1}$ in the first step.
+
+  *Step 3.* If there are three different lengths, the largest is the sum of the two others. By the first step the lengths are $|a'|,|b'|,|c|$, so $c$ exists and $|c|=|a|+|b|$. By the second step the three different lengths are also $|a|,|b|,|c'|$. So $|a|\ne|b|$. As $|c|$ is larger than $|a|$ and $|b|$, the three lengths are $|a|,|b|,|a|+|b|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: nt.equidistribution.three-gaps
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: 'Every gap has the length of one of these three: the gap $a''$ that begins at $P_{N-1}$, the gap $b''$
+    that ends at $P_{N-1}$, and a gap $c$ whose image under the rotation contains $P_0$ in its interior, if there
+    is one.'
+  title: Forward
+- id: s2
+  output: Every gap has the length of $a$, the gap that begins at $P_0$, or $b$, the gap that ends at $P_0$, or
+    a gap $c'$ with $|c'|=|a'|+|b'|$, if there is one.
+  title: Backward
+- id: s3
+  output: If there are three different lengths, the largest is the sum of the two others.
+  title: The largest length
+  after:
+  - s1
+  - s2

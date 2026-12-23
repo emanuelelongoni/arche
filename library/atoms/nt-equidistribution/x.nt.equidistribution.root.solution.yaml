@@ -1,0 +1,47 @@
+id: x.nt.equidistribution.root.solution
+kind: solution
+cluster: nt-equidistribution
+status: draft
+title: Compare the sum with an integral
+gist: The function changes so slowly that the sum is close to an integral, which can be bounded by substitution.
+body: |-
+  *The answer*
+
+  The sums in Weyl's criterion are at most a constant times $\sqrt N$.
+
+  *The argument*
+
+  Let $h\ne0$ be an integer and $u(t)=e^{2\pi ih\sqrt t}$, so $|u'(t)|=\frac{\pi|h|}{\sqrt t}$.
+
+  *Step 1.* We have $\Bigl|\sum_{n=1}^Nu(n)-\int_0^Nu(t)\,dt\Bigr|\le2\pi|h|\sqrt N$. For $n-1\le t\le n$ we have $|u(n)-u(t)|\le\int_{n-1}^n|u'|$. So the difference is at most $\int_0^N|u'(t)|\,dt$.
+
+  *Step 2.* We have $\Bigl|\int_0^Nu(t)\,dt\Bigr|\le\frac{2\sqrt N}{\pi|h|}$. With $t=s^2$ the integral is $\int_0^{\sqrt N}2se^{2\pi ihs}\,ds=\Bigl[\frac{2se^{2\pi ihs}}{2\pi ih}\Bigr]_0^{\sqrt N}-\int_0^{\sqrt N}\frac{2e^{2\pi ihs}}{2\pi ih}\,ds$. Both parts are at most $\frac{\sqrt N}{\pi|h|}$ in absolute value.
+
+  *Step 3.* The sequence is equidistributed. By the first two steps $\frac1N\sum_{n\le N}u(n)\to0$ for every $h\ne0$. Use [[ana.fourier.weyl]]. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.nt.equidistribution.root
+requires:
+- atom: ana.fourier.weyl
+  capability: apply
+  reason: Reduce to exponential sums.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: We have $\Bigl|\sum_{n=1}^Nu(n)-\int_0^Nu(t)\,dt\Bigr|\le2\pi|h|\sqrt N$.
+  title: Sum and integral
+- id: s2
+  output: We have $\Bigl|\int_0^Nu(t)\,dt\Bigr|\le\frac{2\sqrt N}{\pi|h|}$.
+  title: The integral
+- id: s3
+  output: The sequence is equidistributed.
+  title: The criterion
+  after:
+  - s1
+  - s2

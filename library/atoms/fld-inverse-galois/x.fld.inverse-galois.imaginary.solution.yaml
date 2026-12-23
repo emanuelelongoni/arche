@@ -5,6 +5,12 @@ status: draft
 title: Complex conjugation has order at most two
 gist: In a cyclic group of order four the only element of order two is a square, and it fixes the quadratic field.
 body: |-
+  *The answer*
+
+  (a) The field $M$ is the fixed field of the only element of order $2$ in the group, and it is real. (b) An example is $\mathbb Q(i,\sqrt2)$.
+
+  *The argument*
+
   (a) Let $\sigma$ generate the group. By [[fld.galois.correspondence]] the fields $M$ of degree $2$ over $\mathbb Q$ in $L$ belong to the subgroups of index $2$. A cyclic group of order $4$ has exactly one, namely $\{1,\sigma^2\}$. So $M$ is the fixed field of $\sigma^2$.
 
   Let $c$ be the restriction of the complex conjugation to $L$. As $L/\mathbb Q$ is Galois, $L$ is the splitting field of a polynomial over $\mathbb Q$. Complex conjugation permutes the roots of this polynomial, so it maps $L$ to $L$, and $c$ is an element of the group. As $c^2=1$, $c$ is $1$ or $\sigma^2$. In both cases $c$ is the identity on $M$. So all elements of $M$ are real.
@@ -21,6 +27,11 @@ requires:
 - atom: fld.galois.correspondence
   capability: apply
   reason: Find the field that belongs to the subgroup of order two.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
 lean:
   path: lean/Arche/Lessons/InverseGalois/Imaginary.lean
   declaration: Arche.Lessons.InverseGalois.Imaginary.imaginary

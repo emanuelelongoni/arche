@@ -50,7 +50,16 @@ steps:
   after:
   - s2
 hypotheses:
+- hypothesis: $X$ is path connected and small loops can be contracted in $X$.
+  used_in:
+  - s1
 - hypothesis: $X$ is locally path connected.
   used_in:
   - s1
   - s3
+lean:
+  path: lean/Arche/Lessons/Coverings/Classification.lean
+  declaration: Arche.Lessons.Coverings.Classification.classification
+  scope: The quotient by prepended subgroup loops realizes each subgroup as the induced image, and moving the fibre
+    point followed by mutual based lifts proves the conjugacy criterion for isomorphism. The prose product gh is
+    h * g in Lean, so the stabilizer test ghg⁻¹ ∈ H reads g⁻¹ * h * g ∈ H.

@@ -29,7 +29,7 @@ proves: top.coverings.universal
 requires:
 - atom: top.coverings.homotopy-lifting
   capability: apply
-  reason: Lift loops in the converse.
+  reason: Lift the contraction of a projected loop.
 parts:
 - id: idea
   title: The idea
@@ -54,6 +54,10 @@ steps:
   output: The converse holds.
   title: The converse
 hypotheses:
+- hypothesis: $X$ is path connected and not empty.
+  used_in:
+  - s2
+  - s3
 - hypothesis: Small loops can be contracted in $X$.
   used_in:
   - s2
@@ -61,3 +65,10 @@ hypotheses:
   used_in:
   - s1
   - s2
+lean:
+  path: lean/Arche/Lessons/Coverings/Universal.lean
+  declaration: Arche.Lessons.Coverings.Universal.universal
+  scope: On a nonempty path connected, locally path connected base, semilocal simple connectedness is equivalent
+    to existence of a surjective simply connected cover. The proof builds the path-class basis and discrete sheets,
+    lifts by initial subpaths, contracts projected loops and lifts their contractions, and proves the converse by
+    projecting contractions from a local sheet.

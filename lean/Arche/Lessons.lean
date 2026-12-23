@@ -1358,3 +1358,11 @@ import Arche.Lessons.ProjectivePlanes.OverField
 import Arche.Lessons.ProjectivePlanes.Pascal
 import Arche.Lessons.ProjectivePlanes.Pencil
 import Arche.Lessons.ProjectivePlanes.Quadrilateral
+import Arche.Lessons.Coverings.Classification
+import Arche.Lessons.Coverings.Deck
+import Arche.Lessons.Coverings.Examples
+import Arche.Lessons.Coverings.FreeQuotient
+import Arche.Lessons.Coverings.GraphFree
+import Arche.Lessons.Coverings.NielsenSchreier
+import Arche.Lessons.Coverings.Tree
+import Arche.Lessons.Coverings.Universal

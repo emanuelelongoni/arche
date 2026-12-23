@@ -1,0 +1,45 @@
+id: comb.ramsey.fermat.proof
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Colouring by cosets of the powers
+gist: Numbers whose quotient is an n-th power get the same colour, and there are at most n colours.
+body: |-
+  *The idea*
+
+  The $n$-th powers form a subgroup of the nonzero remainders. There are at most $n$ cosets. Schur's theorem finds $a+b=c$ in one coset, and a common factor can be cancelled.
+
+  *The argument*
+
+  Let $G$ be the group of nonzero remainders modulo $p$ and $H$ the subgroup of all $n$-th powers in it.
+
+  *Step 1.* The subgroup $H$ has at most $n$ cosets in $G$. The map $g\mapsto g^n$ from $G$ onto $H$ is a homomorphism. Its kernel consists of the zeros of $t^n-1$ in the field of remainders, so it has at most $n$ elements. Hence $|G:H|=\frac{|G|}{|H|}\le n$.
+
+  *Step 2.* If $p$ is large, there is a solution. By [[comb.ramsey.schur]] there is $N$ such that every colouring of $\{1,\ldots,N\}$ with at most $n$ colours has a solution of $a+b=c$ in one colour. Let $p>N$, and colour the numbers $1,\ldots,N$ by the coset of $H$ to which they belong modulo $p$. So there are $a+b=c$ in one coset $gH$, say $a\equiv gx^n$, $b\equiv gy^n$ and $c\equiv gz^n$ with $x,y,z$ not divisible by $p$. Divide by $g$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.fermat
+requires:
+- atom: comb.ramsey.schur
+  capability: apply
+  reason: Find two numbers and their sum in the same class.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The subgroup $H$ has at most $n$ cosets in $G$.
+  title: The colours
+- id: s2
+  output: If $p$ is large, there is a solution.
+  title: A solution
+  after:
+  - s1
+hypotheses:
+- hypothesis: $p$ is large compared with $n$.
+  used_in:
+  - s2

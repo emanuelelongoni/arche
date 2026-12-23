@@ -1,0 +1,36 @@
+id: comb.ramsey.schur.proof
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Colouring pairs by their difference
+gist: A triangle of one colour consists of two differences and their sum.
+body: |-
+  *The idea*
+
+  Put points on a line and colour each pair by the colour of its distance. In a triangle the distances satisfy $x+y=z$.
+
+  *The argument*
+
+  *Step 1.* There is $N$ as claimed. By [[comb.ramsey.hypergraph]] with $r=2$ and $m=3$ there is $N$ such that every colouring of the pairs from $\{1,\ldots,N\}$ with $c$ colours has three elements whose pairs have one colour. Give the pair $i<j$ the colour of $j-i$. For three such elements $i<j<k$ let $x=j-i$, $y=k-j$ and $z=k-i$. They lie between $1$ and $N$, they have the same colour, and $x+y=z$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.schur
+requires:
+- atom: comb.ramsey.hypergraph
+  capability: apply
+  reason: Find three points whose pairs have one colour.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is $N$ as claimed.
+  title: From numbers to pairs
+hypotheses:
+- hypothesis: The number of colours is finite.
+  used_in:
+  - s1

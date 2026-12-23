@@ -1,0 +1,52 @@
+id: comb.ramsey.monotone.proof
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Two labels for each number
+gist: Label each term with the lengths of the longest rising and falling sequences that end there, and no two labels
+  agree.
+body: |-
+  *The idea*
+
+  For each term note how long an increasing and a decreasing subsequence can be that ends there. Any later term improves one of the two numbers.
+
+  *The argument*
+
+  For the term $x_i$ let $u_i\ge1$ be the greatest length of an increasing subsequence with the last term $x_i$, and $d_i\ge1$ the same for decreasing ones.
+
+  *Step 1.* For $i<j$ we have $(u_i,d_i)\ne(u_j,d_j)$. If $x_i<x_j$, an increasing subsequence that ends with $x_i$ can be extended by $x_j$, so $u_j>u_i$. If $x_i>x_j$, then $d_j>d_i$.
+
+  *Step 2.* The claim holds. If all $u_i\le a$ and all $d_i\le b$, there are at most $ab$ different labels. This contradicts the first step, since there are $ab+1$ terms [[comb.ramsey.pigeonhole]]. $\blacksquare$
+
+  *Remarks*
+
+  The number $ab+1$ is best possible. For $a=b=3$ consider $3,2,1,6,5,4,9,8,7$.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.monotone
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Compare the number of terms with the number of labels.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: For $i<j$ we have $(u_i,d_i)\ne(u_j,d_j)$.
+  title: Different labels
+- id: s2
+  output: The claim holds.
+  title: Too few labels
+  after:
+  - s1
+hypotheses:
+- hypothesis: The numbers are different.
+  used_in:
+  - s1

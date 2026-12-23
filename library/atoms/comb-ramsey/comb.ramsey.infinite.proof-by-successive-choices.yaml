@@ -1,0 +1,48 @@
+id: comb.ramsey.infinite.proof-by-successive-choices
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Always keep an infinite part
+gist: Choose elements one after another such that each has the same colour with all later ones.
+body: |-
+  *The idea*
+
+  Choose an element. Infinitely many others have the same colour with it. Keep only these and continue.
+
+  *The argument*
+
+  *Step 1.* There are different elements $x_1,x_2,\ldots$ and colours $c_1,c_2,\ldots$ such that the pair $x_i,x_j$ has the colour $c_i$ for all $i<j$. Let $X_1=X$. If the infinite set $X_i$ is given, choose $x_i\in X_i$. By [[comb.ramsey.pigeonhole]] there are a colour $c_i$ and an infinite set $X_{i+1}\subseteq X_i$ without $x_i$ such that $x_i$ has the colour $c_i$ with all elements of $X_{i+1}$. All later elements are chosen in $X_{i+1}$.
+
+  *Step 2.* There is $Y$ as claimed. Some colour $c$ equals $c_i$ for infinitely many $i$. Let $Y$ be the set of these $x_i$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.infinite
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Choose a colour that occurs infinitely often.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are different elements $x_1,x_2,\ldots$ and colours $c_1,c_2,\ldots$ such that the pair $x_i,x_j$
+    has the colour $c_i$ for all $i<j$.
+  title: Each element decides for the later ones
+- id: s2
+  output: There is $Y$ as claimed.
+  title: One colour for all
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is infinite.
+  used_in:
+  - s1
+- hypothesis: The number of colours is finite.
+  used_in:
+  - s1
+  - s2

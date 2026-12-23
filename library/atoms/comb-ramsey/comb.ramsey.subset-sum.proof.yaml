@@ -1,0 +1,36 @@
+id: comb.ramsey.subset-sum.proof
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Remainders of partial sums
+gist: Two of the partial sums leave the same remainder.
+body: |-
+  *The idea*
+
+  A sum of consecutive terms is a difference of two partial sums. It is divisible by $n$ exactly when both leave the same remainder.
+
+  *The argument*
+
+  *Step 1.* There are $i<j$ as claimed. Let $s_0=0$ and $s_k=a_1+\cdots+a_k$ for $1\le k\le n$. These are $n+1$ numbers, but there are only $n$ remainders modulo $n$. By [[comb.ramsey.pigeonhole]] $s_i$ and $s_j$ leave the same remainder for some $i<j$. So $n$ divides $s_j-s_i=a_{i+1}+\cdots+a_j$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.subset-sum
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Compare n + 1 partial sums by their remainders.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are $i<j$ as claimed.
+  title: Two partial sums
+hypotheses:
+- hypothesis: There are $n$ integers and $n$ possible remainders.
+  used_in:
+  - s1

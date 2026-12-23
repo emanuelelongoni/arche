@@ -1,0 +1,47 @@
+id: comb.ramsey.hypergraph.proof
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Induction for infinite sets, compactness for finite ones
+gist: One element reduces the size of the subsets, and bad finite colourings would combine to a bad infinite one.
+body: |-
+  *The idea*
+
+  Fix an element $x$. A colouring of sets with $r$ elements gives a colouring of the sets with $r-1$ elements that arise by removing $x$. This allows induction. For (b) suppose that there are bad colourings for all $N$. They form a tree.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds by induction on $r$. For $r=1$ it is [[comb.ramsey.pigeonhole]]. Let $r\ge2$. Choose $x_1\in X$. The sets with $r-1$ elements of the rest get the colour of their union with $x_1$. By induction there are an infinite set $X_2$ in the rest and a colour $c_1$ such that $\{x_1\}\cup S$ has the colour $c_1$ for all $S\subseteq X_2$ with $r-1$ elements. Repeat this in $X_2$, and so on. We get different elements $x_1,x_2,\ldots$ such that the colour of a set with $r$ elements among them depends only on its first element. Some colour belongs to infinitely many of the $x_i$. They form $Y$.
+
+  *Step 2.* Part (b) holds. Suppose that there is no such $N$. Call a colouring of the subsets with $r$ elements of $\{1,\ldots,N\}$ bad if there is no $Y$ with $m$ elements of one colour. For every $N$ there is a bad colouring, and the restriction of a bad colouring to $\{1,\ldots,N-1\}$ is bad. So the bad colourings form an infinite tree, in which the children of a colouring for $N-1$ are its bad extensions to $N$. There are finitely many for each $N$. By [[comb.ramsey.konig]] there is an infinite path. It gives a colouring of all subsets with $r$ elements of $\{1,2,3,\ldots\}$ without a set of $m$ elements of one colour. This contradicts the first step. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.hypergraph
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Treat subsets with one element and choose a colour.
+- atom: comb.ramsey.konig
+  capability: apply
+  reason: Combine finite colourings to an infinite one.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds by induction on $r$.
+  title: Infinite sets
+- id: s2
+  output: Part (b) holds.
+  title: Finite sets
+  after:
+  - s1
+hypotheses:
+- hypothesis: The number of colours is finite.
+  used_in:
+  - s1
+  - s2

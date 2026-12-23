@@ -1,0 +1,38 @@
+id: comb.ramsey.pigeonhole.proof
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Too little room
+gist: If every box held only a few objects, there would be only a few altogether.
+body: |-
+  *The idea*
+
+  Add up what the boxes can hold.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If every box contained at most $m$ objects, there would be at most $mn$ objects.
+
+  *Step 2.* Part (b) holds. If every box contained only finitely many objects, there would be only finitely many altogether, because a finite sum of whole numbers is finite. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.pigeonhole
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Finitely many objects
+- id: s2
+  output: Part (b) holds.
+  title: Infinitely many objects
+hypotheses:
+- hypothesis: The number of boxes is finite.
+  used_in:
+  - s1
+  - s2

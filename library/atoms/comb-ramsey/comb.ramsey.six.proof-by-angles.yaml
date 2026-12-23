@@ -1,0 +1,37 @@
+id: comb.ramsey.six.proof-by-angles
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Counting angles with two colours
+gist: A triangle with two colours has exactly two mixed angles, and there are not enough mixed angles for all triangles.
+body: |-
+  *The idea*
+
+  Call two edges with a common point an angle, and call it mixed if the colours differ. A triangle with both colours has exactly two mixed angles. Count the mixed angles at the points.
+
+  *The argument*
+
+  *Step 1.* Six points contain at least two triangles of one colour. A point with $r$ red and $5-r$ blue edges is the vertex of $r(5-r)\le6$ mixed angles. So there are at most $36$ mixed angles. Every triangle with two colours contains exactly two of them, and each angle belongs to one triangle. So at most $18$ triangles have two colours. There are $\binom63=20$ triangles.
+
+  *Step 2.* Part (b) holds. Colour the five sides of a regular pentagon red and the five diagonals blue. At each point two edges are red and two are blue, so there are $5\cdot4=20$ mixed angles. They belong to $10$ triangles, and there are only $\binom53=10$ triangles. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.six
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Six points contain at least two triangles of one colour.
+  title: Mixed angles
+- id: s2
+  output: Part (b) holds.
+  title: Five points
+hypotheses:
+- hypothesis: There are six points, in part (a).
+  used_in:
+  - s1

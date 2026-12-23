@@ -1,0 +1,41 @@
+id: comb.ramsey.six.proof-by-one-point
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Three equal edges at one point
+gist: Three edges of one colour leave a point, and any edge between their ends decides.
+body: |-
+  *The idea*
+
+  Five edges leave a point, so three have the same colour. The triangle of their ends has an edge of this colour or none.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $x$ be a point. Among its five edges three have the same colour, say red, by [[comb.ramsey.pigeonhole]]. Let them lead to $a$, $b$ and $c$. If one of the edges $ab$, $bc$, $ca$ is red, it forms a red triangle with $x$. Otherwise $abc$ is a blue triangle.
+
+  *Step 2.* Part (b) holds. Put the five points on a circle. Colour the edges between neighbours red and the others blue. Both colours form a closed path of length five. Such a path contains no triangle. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.six
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: apply
+  reason: Find three edges of one colour at a point.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Six points
+- id: s2
+  output: Part (b) holds.
+  title: Five points
+hypotheses:
+- hypothesis: There are six points, in part (a).
+  used_in:
+  - s1

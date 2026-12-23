@@ -1,0 +1,45 @@
+id: comb.ramsey.infinite.proof-by-an-ultrafilter
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: A rule that decides what most elements do
+gist: An ultrafilter says for each element which colour it has with most others, and these decisions never conflict.
+body: |-
+  *The idea*
+
+  An ultrafilter divides all subsets into large and small ones. It satisfies two rules. If a large set is divided into finitely many parts, exactly one part is large. The intersection of two large sets is large. So "most elements have the property" is a definite statement that can be combined with others.
+
+  *The argument*
+
+  We may assume that $X$ is countable. By Zorn's lemma there is an ultrafilter $\mathcal U$ on $X$ that contains all sets with finite complement. So the sets in $\mathcal U$ are infinite.
+
+  *Step 1.* For every $x\in X$ there is exactly one colour $f(x)$ for which the set $A_x$ of all $y\ne x$ that have the colour $f(x)$ with $x$ belongs to $\mathcal U$. The set of all $y\ne x$ is in $\mathcal U$, and it is divided into finitely many parts by the colour. For the same reason there is a colour $c$ for which $A$, the set of all $x$ with $f(x)=c$, belongs to $\mathcal U$.
+
+  *Step 2.* There are different $x_1,x_2,\ldots$ in $A$ whose pairs all have the colour $c$. If $x_1,\ldots,x_n\in A$ are chosen, the set $A\cap A_{x_1}\cap\cdots\cap A_{x_n}$ belongs to $\mathcal U$, so it is not empty. Let $x_{n+1}$ be an element of it. It differs from $x_1,\ldots,x_n$ and has the colour $c$ with each of them. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.infinite
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $x\in X$ there is exactly one colour $f(x)$ for which the set $A_x$ of all $y\ne x$ that have
+    the colour $f(x)$ with $x$ belongs to $\mathcal U$.
+  title: Decisions
+- id: s2
+  output: There are different $x_1,x_2,\ldots$ in $A$ whose pairs all have the colour $c$.
+  title: Choose the elements
+  after:
+  - s1
+hypotheses:
+- hypothesis: $X$ is infinite.
+  used_in:
+  - s1
+- hypothesis: The number of colours is finite.
+  used_in:
+  - s1

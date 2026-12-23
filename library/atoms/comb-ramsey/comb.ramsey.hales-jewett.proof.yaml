@@ -1,0 +1,50 @@
+id: comb.ramsey.hales-jewett.proof
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Many lines that point to the same word
+gist: Collect lines of different colours that end in a common word, until this word has no colour left.
+body: |-
+  *The idea*
+
+  A line is almost good if its first $k-1$ words have one colour. Collect almost good lines of different colours with the same last word. If there are $c$ of them, the last word has the colour of one of these lines, and this line is good.
+
+  *The argument*
+
+  *Step 1.* Use induction on $k$; for $k=1$ take $n=1$. Let $k\ge2$ and suppose that the theorem holds for $k-1$ and every number of colours. Lines $L_1,\ldots,L_s$ in $[k]^n$ are called focused if they have the same last word $L_i(k)=f$, if for each $i$ the words $L_i(1),\ldots,L_i(k-1)$ have one colour $c_i$, and if $c_1,\ldots,c_s$ are different.
+
+  *Step 2.* For every $s$ with $1\le s\le c$ there is $n$ such that every colouring of $[k]^n$ with $c$ colours has a line of one colour or $s$ focused lines. For $s=1$ take the $n$ of the theorem for $k-1$ and $c$ colours, and use the line it gives in $[k-1]^n\subseteq[k]^n$. Suppose the claim holds for $s<c$ with $n$. Let $n'$ belong to $k-1$ and $c^{k^n}$ colours. Consider a colouring of $[k]^{n+n'}$, and write its words as $uw$ with $u\in[k]^n$ and $w\in[k]^{n'}$. Give each $w\in[k-1]^{n'}$ as its new colour the whole function $u\mapsto\text{colour of }uw$. There are at most $c^{k^n}$ such functions. So there is a line $M$ in $[k]^{n'}$ such that the colour of $uM(j)$ is the same for all $j<k$. Call it $\gamma(u)$.
+
+  The colouring $\gamma$ of $[k]^n$ has a line $L$ of one colour or $s$ focused lines $L_1,\ldots,L_s$ with the last word $f$. In the first case the line $LM(1)$ in $[k]^{n+n'}$ has one colour. In the second case, if $\gamma(f)=c_i$ for some $i$, then $L_i$ has one colour for $\gamma$, and we are in the first case. Otherwise consider the lines $L_1M,\ldots,L_sM$ and $fM$. Their last word is $fM(k)$. For $j<k$ the word $L_i(j)M(j)$ has the colour $\gamma(L_i(j))=c_i$, and $fM(j)$ has the colour $\gamma(f)$. So these are $s+1$ focused lines.
+
+  *Step 3.* The theorem holds for $k$. Take $n$ from the second step for $s=c$. If there are $c$ focused lines, all $c$ colours occur among the $c_i$. The last word $f$ has one of them, and the line with this colour has only one colour. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.hales-jewett
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Use induction on $k$; for $k=1$ take $n=1$.
+  title: Set up two inductions
+- id: s2
+  output: For every $s$ with $1\le s\le c$ there is $n$ such that every colouring of $[k]^n$ with $c$ colours has
+    a line of one colour or $s$ focused lines.
+  title: One more line
+  after:
+  - s1
+- id: s3
+  output: The theorem holds for $k$.
+  title: The last word has no free colour
+  after:
+  - s2
+hypotheses:
+- hypothesis: The number of colours is finite.
+  used_in:
+  - s2
+  - s3

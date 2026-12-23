@@ -1,0 +1,18 @@
+id: comb.ramsey.hales-jewett
+kind: statement
+cluster: comb-ramsey
+status: draft
+title: The theorem of Hales and Jewett
+gist: In a high enough dimension, the generalised game of noughts and crosses cannot end in a draw.
+body: |-
+  Let $k\ge1$, and let $[k]=\{1,\ldots,k\}$. A *line* in $[k]^n$ is given by a word $L$ of length $n$ in the symbols $1,\ldots,k$ and $*$ that contains $*$ at least once. It consists of the $k$ words $L(1),\ldots,L(k)$, where $L(j)$ arises from $L$ when every $*$ is replaced by $j$.
+
+  For all $k,c\ge1$ there is $n$ such that for every colouring of $[k]^n$ with $c$ colours there is a line whose $k$ words have the same colour.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+requires:
+- atom: comb.ramsey.pigeonhole
+  capability: read
+  reason: Know how to compare colours and objects.

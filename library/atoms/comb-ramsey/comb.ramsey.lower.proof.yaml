@@ -1,0 +1,56 @@
+id: comb.ramsey.lower.proof
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Too few bad colourings
+gist: Count the colourings that contain a given set of one colour, and compare with the number of all colourings.
+body: |-
+  *The idea*
+
+  A set of $k$ elements has $\binom k2$ pairs. Only a tiny part of all colourings gives them all the same colour. There are not enough sets to make every colouring bad.
+
+  *The argument*
+
+  Let $N=\binom n2$ and $K=\binom k2=\frac{k(k-1)}2$. We may assume $k\le n$.
+
+  *Step 1.* At most $\binom nk2^{N-K+1}$ of the $2^N$ colourings contain $k$ elements with pairs of one colour only. For a fixed set of $k$ elements there are $2$ ways to colour its pairs with one colour, and $2^{N-K}$ ways to colour the others.
+
+  *Step 2.* This number is less than $2^N$. We have $\binom nk\le\frac{n^k}{k!}\le\frac{2^{k^2/2}}{k!}$. So
+  $$\binom nk2^{1-K}\le\frac{2^{k^2/2+1-k^2/2+k/2}}{k!}=\frac{2^{1+k/2}}{k!}.$$
+  For $k=3$ this is $\frac{\sqrt{32}}6<1$. When $k$ grows by $1$, it is multiplied by $\frac{\sqrt2}{k+1}<1$. So it is less than $1$ for all $k\ge3$, and some colouring is not bad. $\blacksquare$
+
+  *Remarks*
+
+  This argument of Erdős was one of the first uses of chance in combinatorics. It shows that good colourings are common, but it does not show a single one.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.lower
+requires:
+- atom: comb.count.binomial
+  capability: apply
+  reason: Bound the number of subsets with k elements.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: At most $\binom nk2^{N-K+1}$ of the $2^N$ colourings contain $k$ elements with pairs of one colour only.
+  title: Count bad colourings
+- id: s2
+  output: This number is less than $2^N$.
+  title: Not all are bad
+  after:
+  - s1
+hypotheses:
+- hypothesis: $k\ge3$.
+  used_in:
+  - s2
+- hypothesis: $n\le2^{k/2}$.
+  used_in:
+  - s2

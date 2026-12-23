@@ -1,0 +1,42 @@
+id: comb.ramsey.van-der-waerden.proof
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Adding up the letters of a word
+gist: The sum of the letters turns a line of words into an arithmetic progression.
+body: |-
+  *The idea*
+
+  Along a line each $*$ grows by $1$ in every step. So the sum of the letters grows by the number of stars.
+
+  *The argument*
+
+  *Step 1.* There is $N$ as claimed. Take $n$ from [[comb.ramsey.hales-jewett]] and let $N=nk$. Give each word in $[k]^n$ the colour of the sum of its letters, which lies between $n$ and $nk$. Let $L$ be a line of one colour, let $d\ge1$ be the number of its stars, and let $a$ be the sum of the letters of $L(1)$. The sums for $L(1),\ldots,L(k)$ are $a,a+d,\ldots,a+(k-1)d$. $\blacksquare$
+
+  *Remarks*
+
+  The same proof works in every dimension. For every finite set $S\subseteq\mathbb Z^m$ and every colouring of $\mathbb Z^m$ with finitely many colours there are $a\in\mathbb Z^m$ and $d\ge1$ such that $a+dS$ has one colour. Give the letters the elements of $S$ as values.
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.van-der-waerden
+requires:
+- atom: comb.ramsey.hales-jewett
+  capability: apply
+  reason: Find a line of one colour.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+- id: remarks
+  title: Remarks
+steps:
+- id: s1
+  output: There is $N$ as claimed.
+  title: From lines to progressions
+hypotheses:
+- hypothesis: The number of colours is finite.
+  used_in:
+  - s1

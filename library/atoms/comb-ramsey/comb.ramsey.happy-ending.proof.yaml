@@ -1,0 +1,54 @@
+id: comb.ramsey.happy-ending.proof
+kind: proof
+cluster: comb-ramsey
+status: draft
+title: Two points in a triangle, and four-point subsets
+gist: Five points are a small case to check, and Ramsey's theorem for sets of four does the rest.
+body: |-
+  *The idea*
+
+  For five points only the case of two points inside a triangle is interesting. The line through the two leaves two corners on one side. For many points colour each set of four by whether it is in convex position.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If the convex hull of the points has at least four corners, take four of them. Otherwise it is a triangle $ABC$ with two points $D$ and $E$ inside. The line through $D$ and $E$ contains none of the corners, so two corners, say $A$ and $B$, lie on the same side of it. The points $A$, $B$, $D$, $E$ are in convex position. A corner of the triangle does not lie in the hull of other points of the triangle. The hull of $A$, $B$ and $E$ meets the line $DE$ only in $E$, so it does not contain $D$. In the same way the hull of $A$, $B$ and $D$ does not contain $E$.
+
+  *Step 2.* If any four of finitely many points are in convex position, all of them are. Suppose that a point $P$ lies in the hull of the others. By [[geo.convex.caratheodory]] it lies in the hull of at most three of them. Together with $P$, and further points if there are fewer than three, this gives four points that are not in convex position.
+
+  *Step 3.* Part (b) holds. For $n\le3$ take $N=n$. For $n\ge4$ let $m=n+1\ge5$. By [[comb.ramsey.hypergraph]] with $r=4$ there is $N$ such that among any $N$ points there are $m$ whose four-point subsets are all in convex position or all not. By the first step the second case is impossible. By the second step the $m$ points are in convex position. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/d-combinatorics-logic.md
+  original: true
+references: []
+proves: comb.ramsey.happy-ending
+requires:
+- atom: comb.ramsey.hypergraph
+  capability: apply
+  reason: Find many points whose four-point subsets are all alike.
+- atom: geo.convex.caratheodory
+  capability: apply
+  reason: Find a triangle around a point of the hull.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Five points
+- id: s2
+  output: If any four of finitely many points are in convex position, all of them are.
+  title: Four at a time are enough
+- id: s3
+  output: Part (b) holds.
+  title: Many points
+  after:
+  - s1
+  - s2
+hypotheses:
+- hypothesis: No three points lie on a line.
+  used_in:
+  - s1
+  - s2
+  - s3

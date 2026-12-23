@@ -1,0 +1,22 @@
+id: ana.sobolev.marcinkiewicz
+kind: statement
+cluster: ana-sobolev
+status: draft
+title: Interpolation from weak bounds
+gist: Two weak bounds for an operator, for two exponents, give a strong bound for all exponents between them.
+body: |-
+  (Marcinkiewicz) Let $\mu$ and $\nu$ be $\sigma$-finite measures and $1<r\le\infty$. Let $T$ assign to every $f\in L^1(\mu)+L^r(\mu)$ a measurable function $Tf$ such that $|T(f+g)|\le|Tf|+|Tg|$ almost everywhere. Suppose that for constants $A,B$ and all $t>0$
+  $$\nu(|Tf|>t)\le\frac At\|f\|_1\quad(f\in L^1),\qquad\nu(|Tf|>t)\le\Bigl(\frac Bt\|f\|_r\Bigr)^r\quad(f\in L^r),$$
+  where for $r=\infty$ the second condition is replaced by $\|Tf\|_\infty\le B\|f\|_\infty$.
+
+  (a) For $1<p<r$ there is $C$ that depends only on $A,B,p,r$ with $\|Tf\|_p\le C\|f\|_p$ for all $f\in L^p(\mu)$.
+
+  (b) So the maximal function satisfies $\|Mf\|_p\le C\|f\|_p$ for $f\in L^p(\mathbb R^n)$ and $1<p<\infty$, where $C$ depends on $n$ and $p$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the norms of integrable powers.

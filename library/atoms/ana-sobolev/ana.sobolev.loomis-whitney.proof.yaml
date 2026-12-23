@@ -1,0 +1,46 @@
+id: ana.sobolev.loomis-whitney.proof
+kind: proof
+cluster: ana-sobolev
+status: draft
+title: One coordinate at a time
+gist: Fix one coordinate, use the case of a smaller dimension, and integrate over the fixed coordinate at the end.
+body: |-
+  *The idea*
+
+  One factor does not contain the last coordinate. It is separated by Hölder's inequality.
+
+  *The argument*
+
+  *Step 1.* For $n=2$ both sides are $\int g_1\cdot\int g_2$. Here $g_1$ depends only on $x_2$ and $g_2$ only on $x_1$.
+
+  *Step 2.* If the inequality holds for $n$, it holds for $n+1$. Fix $t=x_{n+1}$, and write $x'$ for the other coordinates. The factor $g_{n+1}$ depends only on $x'$. By Hölder's inequality with the exponents $n$ and $\frac n{n-1}$ and by the inequality for $n$
+  $$\int\prod_{i=1}^{n+1}g_i^{\frac1n}\,dx'\le\Bigl(\int g_{n+1}\Bigr)^{\frac1n}\Bigl(\int\prod_{i=1}^ng_i^{\frac1{n-1}}dx'\Bigr)^{\frac{n-1}n}\le\Bigl(\int g_{n+1}\Bigr)^{\frac1n}\prod_{i=1}^nG_i(t)^{\frac1n},$$
+  where $G_i(t)$ is the integral of $g_i$ over its other $n-1$ variables. Integrate over $t$. By Hölder's inequality for $n$ functions $\int\prod G_i^{1/n}dt\le\prod\bigl(\int G_i\,dt\bigr)^{1/n}$, and $\int G_i\,dt=\int g_i$.
+
+  *Step 3.* The statement on sets follows. Take for $g_i$ the function that is $1$ on $A_i$ and $0$ elsewhere. The product is $1$ on $A$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.sobolev.loomis-whitney
+requires:
+- atom: ana.ineq.holder
+  capability: apply
+  reason: Separate one factor, and later a product of several functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For $n=2$ both sides are $\int g_1\cdot\int g_2$.
+  title: Two dimensions
+- id: s2
+  output: If the inequality holds for $n$, it holds for $n+1$.
+  title: One more dimension
+  after:
+  - s1
+- id: s3
+  output: The statement on sets follows.
+  title: Sets

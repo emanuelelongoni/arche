@@ -1,0 +1,26 @@
+id: x.ana.sobolev.hausdorff-young
+kind: problem
+cluster: ana-sobolev
+status: draft
+title: The transform of an integrable power
+gist: Find a bound for the Fourier transform between the two bounds that are known.
+body: Let $1\le p\le2$ and $\frac1p+\frac1{p'}=1$, with $p'=\infty$ for $p=1$. Show that $\|\hat f\|_{p'}\le\|f\|_p$
+  for all functions $f:\mathbb R\to\mathbb C$ with finitely many values that are $0$ outside of a set of finite
+  measure. Show also that there is no such inequality, with any constant, for $p>2$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.transform.plancherel
+  capability: read
+  reason: Know the bound in the mean square.
+- atom: ana.sobolev.riesz-thorin
+  capability: read
+  reason: Know interpolation between two strong bounds.
+exercises:
+- atom: ana.sobolev.riesz-thorin
+  capability: apply
+cue: unnamed
+difficulty:
+- idea

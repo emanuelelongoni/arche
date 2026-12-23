@@ -1,0 +1,56 @@
+id: ana.sobolev.weak.proof
+kind: proof
+cluster: ana-sobolev
+status: draft
+title: Smooth, then cut off
+gist: Local means turn a function into a smooth one, and derivatives of means are means of derivatives.
+body: |-
+  *The idea*
+
+  The definition of the weak derivative contains only integrals. So it survives limits.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. If $(f_j)$ is a Cauchy sequence, then $f_j\to f$ and $\partial_if_j\to g_i$ in $L^p(U)$. For $\varphi\in\mathcal D(U)$ Hölder's inequality allows the limit in $\int f_j\partial_i\varphi=-\int\partial_if_j\,\varphi$. So $g_i=\partial_if$.
+
+  *Step 2.* For $f\in L^p(\mathbb R^n)$ we have $\|f(\cdot+h)-f\|_p\to0$ for $h\to0$. For a continuous function that is $0$ outside of a compact set this follows from uniform continuity. Such functions are dense in $L^p$, and translations preserve the norm.
+
+  *Step 3.* Part (b) holds. Let $\rho\ge0$ be as in [[ana.distributions.smoothing]] and $f_\varepsilon(x)=\int\rho_\varepsilon(y)f(x-y)\,dy$. This is smooth. By Jensen's inequality for the mean with the weight $\rho_\varepsilon$
+  $$\|f_\varepsilon-f\|_p^p\le\int\rho_\varepsilon(y)\|f(\cdot-y)-f\|_p^p\,dy\to0.$$
+  As $\partial_i(f_\varepsilon)=(\partial_if)_\varepsilon$, also $\nabla f_\varepsilon\to\nabla f$ in $L^p$. So we may assume that $f$ is smooth. Let $\chi\in\mathcal D(\mathbb R^n)$ have values in $[0,1]$ and be $1$ near $0$. Then $\chi(x/R)f(x)\in\mathcal D(\mathbb R^n)$ tends to $f$ in $L^p$ for $R\to\infty$, and so does its gradient $\chi(x/R)\nabla f(x)+\frac1Rf(x)(\nabla\chi)(x/R)$ to $\nabla f$.
+
+  *Step 4.* Part (c) holds. For $f\in\mathcal D(\mathbb R^n)$ we have $|f(x+h)-f(x)|^p=\bigl|\int_0^1h\cdot\nabla f(x+sh)\,ds\bigr|^p\le|h|^p\int_0^1|\nabla f(x+sh)|^p\,ds$. Integrate over $x$. The general case follows by (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.sobolev.weak
+requires:
+- atom: ana.distributions.smoothing
+  capability: apply
+  reason: Differentiate local means of a function.
+- atom: ana.ineq.holder
+  capability: apply
+  reason: Pass to the limit in integrals against test functions.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Completeness
+- id: s2
+  output: For $f\in L^p(\mathbb R^n)$ we have $\|f(\cdot+h)-f\|_p\to0$ for $h\to0$.
+  title: Translations are continuous
+- id: s3
+  output: Part (b) holds.
+  title: Dense smooth functions
+  after:
+  - s2
+- id: s4
+  output: Part (c) holds.
+  title: Differences
+  after:
+  - s3

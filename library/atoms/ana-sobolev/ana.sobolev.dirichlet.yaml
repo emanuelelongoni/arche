@@ -1,0 +1,28 @@
+id: ana.sobolev.dirichlet
+kind: statement
+cluster: ana-sobolev
+status: draft
+title: The Dirichlet problem as a minimum
+gist: The solution of Poisson's equation with zero boundary values is the state of least energy, and it always exists
+  in the weak sense.
+body: |-
+  Let $U\subset\mathbb R^n$ be open, bounded and nonempty, and let $F\in L^2(U)$. For $u\in H^1_0(U)$ let $E(u)=\frac12\int_U|\nabla u|^2-\int_UFu$.
+
+  (a) There is exactly one $u\in H^1_0(U)$ at which $E$ is least. It is also the only $u\in H^1_0(U)$ with $\int_U\nabla u\cdot\nabla v=\int_UFv$ for all $v\in H^1_0(U)$, and the only one with $-\Delta u=F$ as distributions on $U$. It is called the *weak solution*.
+
+  (b) There are an orthonormal basis $e_1,e_2,\ldots$ of $L^2(U)$ with $e_k\in H^1_0(U)$ and numbers $0<\lambda_1\le\lambda_2\le\cdots$ with $\lambda_k\to\infty$ and $-\Delta e_k=\lambda_ke_k$ as distributions.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sobolev.poincare
+  capability: read
+  reason: Know that the gradient controls functions with zero boundary values.
+- atom: ana.hilbert.lax-milgram
+  capability: read
+  reason: Know how bilinear forms on a Hilbert space give solutions.
+relations:
+- relation: contrasts-with
+  target: ana.pde.perron
+  reason: There the solution is a largest subsolution and has classical boundary values.

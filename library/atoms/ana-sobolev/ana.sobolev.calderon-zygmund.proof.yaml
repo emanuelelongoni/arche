@@ -1,0 +1,44 @@
+id: ana.sobolev.calderon-zygmund.proof
+kind: proof
+cluster: ana-sobolev
+status: draft
+title: Halve the cubes until the mean is large
+gist: Starting from large cubes one halves the side as long as the mean is small, and stops at the first cube with
+  a large mean.
+body: |-
+  *The idea*
+
+  The first cube with a large mean cannot have a mean that is much too large, because the mean on the cube before was small.
+
+  *The argument*
+
+  *Step 1.* There are disjoint cubes $Q_j$ with $t<\frac1{\lambda(Q_j)}\int_{Q_j}|f|\le2^nt$ and $|f|\le t$ almost everywhere outside of them. Divide $\mathbb R^n$ into half-open cubes whose side is so large that the mean of $|f|$ on each of them is at most $t$. Divide each cube into $2^n$ cubes of half the side. Choose those on which the mean is greater than $t$, and go on dividing the others. The mean of $|f|$ on a chosen cube is at most $2^n$ times the mean on the cube before, which is at most $t$. A point $x$ outside of all chosen cubes lies in cubes of arbitrarily small side with means at most $t$. By [[ana.lebesgue.differentiation]] these means tend to $|f(x)|$ for almost all $x$: a cube that contains $x$ lies in a ball around $x$ whose volume is a fixed multiple of that of the cube.
+
+  *Step 2.* The functions
+  $$g=\begin{cases}\frac1{\lambda(Q_j)}\int_{Q_j}f&\text{on }Q_j\\f&\text{outside}\end{cases},\qquad b_j=(f-g)1_{Q_j}$$
+  have the properties. We have $\lambda(Q_j)\le\frac1t\int_{Q_j}|f|$, and the sum gives (a). The bounds in (b) follow from the first step and from $\int_{Q_j}|g|\le\int_{Q_j}|f|$. For (c) use $\|b_j\|_1\le2\int_{Q_j}|f|$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.sobolev.calderon-zygmund
+requires:
+- atom: ana.lebesgue.differentiation
+  capability: apply
+  reason: Bound the function outside of the chosen cubes.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are disjoint cubes $Q_j$ with $t<\frac1{\lambda(Q_j)}\int_{Q_j}|f|\le2^nt$ and $|f|\le t$ almost
+    everywhere outside of them.
+  title: The cubes
+- id: s2
+  output: The functions $g=\begin{cases}\frac1{\lambda(Q_j)}\int_{Q_j}f&\text{on }Q_j\\f&\text{outside}\end{cases},\qquad
+    b_j=(f-g)1_{Q_j}$.
+  title: The two parts
+  after:
+  - s1

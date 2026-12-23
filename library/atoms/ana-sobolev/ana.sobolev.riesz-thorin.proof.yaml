@@ -1,0 +1,62 @@
+id: ana.sobolev.riesz-thorin.proof
+kind: proof
+cluster: ana-sobolev
+status: draft
+title: Move the exponent through a strip
+gist: The values of the functions are raised to complex powers, and the three lines theorem compares the middle
+  with the two borders.
+body: |-
+  *The idea*
+
+  Embed $f$ into a family $f_z$, where $f_\theta=f$ and $|f_z|$ has the right norms for $\operatorname{Re}z=0$ and for $\operatorname{Re}z=1$.
+
+  *The argument*
+
+  Call the functions with finitely many values that are $0$ outside of a set of finite measure *simple*. For an exponent $q$ let $q'$ be the one with $\frac1q+\frac1{q'}=1$.
+
+  *Step 1.* If $\bigl|\int Tf\cdot h\,d\nu\bigr|\le K$ for all simple $h$ with $\|h\|_{q'}\le1$, then $\|Tf\|_q\le K$. The integrals exist by Hölder's inequality, as $Tf\in L^{q_0}$ and $h$ is simple. Let $E$ be a set of finite measure on which $G=Tf$ is bounded. For $q<\infty$ approximate on $E$ the function $\overline G|G|^{q-2}$, divided by its norm in $L^{q'}$, uniformly by simple functions of norm at most $1$. The limit gives $\bigl(\int_E|G|^q\bigr)^{1/q}\le K$. For $q=\infty$ and $\varepsilon>0$ take $E$ inside $\{|G|>K+\varepsilon\}$ and $\frac{\overline G}{|G|\nu(E)}$, which gives $\nu(E)=0$. Exhaust the space by such sets.
+
+  *Step 2.* Let $f=\sum_ka_ku_k1_{A_k}$ and $h=\sum_jb_jv_j1_{B_j}$ be finite sums with disjoint sets $A_k$ and disjoint sets $B_j$, $a_k,b_j>0$, $|u_k|=|v_j|=1$, and $\|f\|_p=\|h\|_{q'}=1$. Let
+  $$f_z=\sum_ka_k^{p\left(\frac{1-z}{p_0}+\frac z{p_1}\right)}u_k1_{A_k},\qquad h_z=\sum_jb_j^{q'\left(\frac{1-z}{q_0'}+\frac z{q_1'}\right)}v_j1_{B_j}.$$
+  If $p=\infty$, let $f_z=f$, and if $q'=\infty$, let $h_z=h$. Then $F(z)=\int T(f_z)h_z\,d\nu$ is continuous and bounded for $0\le\operatorname{Re}z\le1$ and holomorphic inside. By linearity $F(z)$ is a finite sum of terms $c\,e^{\alpha z}$ with real $\alpha$. And $F(\theta)=\int Tf\cdot h$.
+
+  *Step 3.* $|F(iy)|\le M_0$ and $|F(1+iy)|\le M_1$. Let $p<\infty$. For $z=iy$ we have $|f_z|=|f|^{p/p_0}$ on the union of the $A_k$. So $\|f_z\|_{p_0}=1$, also for $p_0=\infty$. If $p=\infty$, then $p_0=p_1=\infty$ and $\|f_z\|_{p_0}=1$ too. In the same way $\|h_z\|_{q_0'}=1$. By Hölder's inequality $|F(iy)|\le\|Tf_z\|_{q_0}\|h_z\|_{q_0'}\le M_0$. The other line is similar.
+
+  *Step 4.* The theorem holds. By [[ana.conformal.three-lines]] $|F(\theta)|\le M_0^{1-\theta}M_1^\theta$. Use the first step, and multiply $f$ by a constant. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+proves: ana.sobolev.riesz-thorin
+requires:
+- atom: ana.conformal.three-lines
+  capability: apply
+  reason: Bound a function in a strip by its values on the border.
+- atom: ana.ineq.holder
+  capability: apply
+  reason: Bound the integral of a product on the border lines.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $\bigl|\int Tf\cdot h\,d\nu\bigr|\le K$ for all simple $h$ with $\|h\|_{q'}\le1$, then $\|Tf\|_q\le
+    K$.
+  title: Test the image
+- id: s2
+  output: Let $f=\sum_ka_ku_k1_{A_k}$ and $h=\sum_jb_jv_j1_{B_j}$ be finite sums with disjoint sets $A_k$ and disjoint
+    sets $B_j$, $a_k,b_j>0$, $|u_k|=|v_j|=1$, and $\|f\|_p=\|h\|_{q'}=1$.
+  title: A function on a strip
+- id: s3
+  output: $|F(iy)|\le M_0$ and $|F(1+iy)|\le M_1$.
+  title: The borders
+  after:
+  - s2
+- id: s4
+  output: The theorem holds.
+  title: The conclusion
+  after:
+  - s1
+  - s3

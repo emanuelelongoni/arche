@@ -1,0 +1,26 @@
+id: ana.sobolev.weak
+kind: statement
+cluster: ana-sobolev
+status: draft
+title: Weak derivatives
+gist: A function has a weak derivative if its derivative as a distribution is again a function, and such functions
+  are limits of smooth ones.
+body: |-
+  Let $U\subseteq\mathbb R^n$ be open and $1\le p<\infty$. All functions are real. A function $g\in L^p(U)$ is the *weak derivative* $\partial_if$ of $f\in L^p(U)$ if $\int_Uf\,\partial_i\varphi=-\int_Ug\varphi$ for all $\varphi\in\mathcal D(U)$. The *Sobolev space* $W^{1,p}(U)$ consists of all $f\in L^p(U)$ for which $\partial_1f,\ldots,\partial_nf\in L^p(U)$ exist, with the norm $\|f\|_{1,p}=\|f\|_p+\|\nabla f\|_p$, where $\nabla f=(\partial_1f,\ldots,\partial_nf)$ and $\|\nabla f\|_p$ is the norm of the function $|\nabla f|$. Let $W^{1,p}_0(U)$ be the closure of $\mathcal D(U)$ in it. For $p=2$ one writes $H^1(U)$ and $H^1_0(U)$.
+
+  (a) $W^{1,p}(U)$ is complete.
+
+  (b) $\mathcal D(\mathbb R^n)$ is dense in $W^{1,p}(\mathbb R^n)$.
+
+  (c) For $f\in W^{1,p}(\mathbb R^n)$ and $h\in\mathbb R^n$ we have $\|f(\cdot+h)-f\|_p\le|h|\,\|\nabla f\|_p$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.distributions.distribution
+  capability: read
+  reason: Know the derivative of a distribution.
+- atom: ana.measure.lp
+  capability: read
+  reason: Know the norms of integrable powers.

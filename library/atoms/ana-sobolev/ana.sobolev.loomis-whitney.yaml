@@ -1,0 +1,23 @@
+id: ana.sobolev.loomis-whitney
+kind: statement
+cluster: ana-sobolev
+status: draft
+title: The inequality of Loomis and Whitney for integrals
+gist: A product of functions, each of which ignores one coordinate, is controlled by the integrals of the factors.
+body: |-
+  Let $n\ge2$. For $x\in\mathbb R^n$ let $\hat x_i\in\mathbb R^{n-1}$ be $x$ without its $i$-th coordinate. Let $g_1,\ldots,g_n:\mathbb R^{n-1}\to[0,\infty)$ be measurable. Then
+  $$\int_{\mathbb R^n}\prod_{i=1}^ng_i(\hat x_i)^{\frac1{n-1}}dx\le\prod_{i=1}^n\Bigl(\int_{\mathbb R^{n-1}}g_i\Bigr)^{\frac1{n-1}}.$$
+
+  So for a compact set $A$ whose projections along the axes are $A_i$ we have $\lambda(A)^{n-1}\le\prod_i\lambda(A_i)$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.ineq.holder
+  capability: read
+  reason: Know Hölder's inequality.
+relations:
+- relation: generalises
+  target: prob.finite.shearer
+  reason: There finite sets are counted, and here volumes and functions are measured.

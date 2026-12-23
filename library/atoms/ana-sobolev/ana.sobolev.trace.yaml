@@ -1,0 +1,23 @@
+id: ana.sobolev.trace
+kind: statement
+cluster: ana-sobolev
+status: draft
+title: Boundary values
+gist: A single value of an integrable function has no meaning, but with one derivative the values on a hyperplane
+  do.
+body: |-
+  Let $H=\{x\in\mathbb R^n:x_n>0\}$ and $1\le p<\infty$, with $n\ge2$. We write $x=(x',x_n)$.
+
+  (a) The restrictions to $H$ of the functions in $\mathcal D(\mathbb R^n)$ are dense in $W^{1,p}(H)$.
+
+  (b) There is exactly one continuous linear map $\tau:W^{1,p}(H)\to L^p(\mathbb R^{n-1})$ with $(\tau f)(x')=f(x',0)$ for all $f\in\mathcal D(\mathbb R^n)$.
+
+  (c) For $f\in W^{1,p}(H)$ let $\tilde f$ be $f$ on $H$ and $0$ elsewhere. Then $\tilde f\in W^{1,p}(\mathbb R^n)$ if and only if $\tau f=0$.
+source:
+  path: docs/commissions/atoms-2026-12/i-fifth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.sobolev.weak
+  capability: read
+  reason: Know weak derivatives and smoothing.

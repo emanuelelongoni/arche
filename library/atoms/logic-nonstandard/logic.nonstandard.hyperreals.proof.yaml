@@ -1,0 +1,49 @@
+id: logic.nonstandard.hyperreals.proof
+kind: proof
+cluster: logic-nonstandard
+status: draft
+title: The real number at the cut
+gist: The theorem of Łoś gives the transfer, and the standard part is a supremum of real numbers.
+body: |-
+  *The idea*
+
+  A finite new number divides the real numbers into smaller and larger ones. The real number at the cut is next to it.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Take a language with a constant for each real number, a relation symbol for each $A\subseteq\mathbb R^k$ and a relation for the graph of each function. This is [[logic.models.los]] for equal structures $M_i=\mathbb R$ and constant sequences: the set of the indices is $\mathbb N$ or $\varnothing$.
+
+  *Step 2.* Part (b) holds. For real $r$ the set $\{n:n>r\}$ has a finite complement, so it is in $\mathcal U$.
+
+  *Step 3.* Each finite $x$ has exactly one standard part. Let $s$ be the supremum of the real numbers $q\le x$, which exists, as $x$ is finite. For real $r>0$ we have $s-r\le x$, since there is such a $q>s-r$, and $x<s+r$, since $s+r$ is not such a $q$. So $|x-s|\le r$. Two real numbers with an infinitesimal difference are equal.
+
+  *Step 4.* The rest of (c) holds. Sums and products of finite numbers are finite. If $x=s+\varepsilon$ and $y=t+\eta$ with infinitesimal $\varepsilon,\eta$, then $x+y\approx s+t$ and $xy-st=s\eta+t\varepsilon+\varepsilon\eta\approx0$. If $x\le y$, then $s-t\le\eta-\varepsilon$ is at most every positive real number, so $s\le t$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.nonstandard.hyperreals
+requires:
+- atom: logic.models.los
+  capability: apply
+  reason: Transfer formulas to the ultraproduct.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Transfer
+- id: s2
+  output: Part (b) holds.
+  title: An infinite number
+- id: s3
+  output: Each finite $x$ has exactly one standard part.
+  title: The standard part
+- id: s4
+  output: The rest of (c) holds.
+  title: The homomorphism
+  after:
+  - s3

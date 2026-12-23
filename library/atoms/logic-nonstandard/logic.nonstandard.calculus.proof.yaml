@@ -1,0 +1,43 @@
+id: logic.nonstandard.calculus.proof
+kind: proof
+cluster: logic-nonstandard
+status: draft
+title: Transfer one way, choose a sequence the other way
+gist: A condition with epsilon is transferred for each epsilon, and if it fails, a sequence of counterexamples is
+  an infinitesimal counterexample.
+body: |-
+  *The idea*
+
+  A sequence of points $y_n$ with $|y_n-x|<\frac1n$ is one point $[y_n]\approx x$.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $a_n\to a$, let $r>0$ be real, and $|a_n-a|\le r$ for $n\ge m$. By transfer this holds for all $n\in{}^*\mathbb N$ with $n\ge m$, in particular for infinite ones. If $a_n\not\to a$, there are $r>0$ and $n_1<n_2<\cdots$ with $|a_{n_k}-a|>r$. For $N=[n_k]$, which is infinite, $|a_N-a|\ge r$.
+
+  *Step 2.* Part (b) holds. Let $f$ be uniformly continuous, $r>0$ real, and $\delta>0$ real with $|f(y)-f(z)|\le r$ for $|y-z|\le\delta$. By transfer this holds in ${}^*A$, and $y\approx z$ implies $|y-z|\le\delta$. If $f$ is not uniformly continuous, there are $r>0$ and $y_n,z_n\in A$ with $|y_n-z_n|\le\frac1n$ and $|f(y_n)-f(z_n)|>r$. Then $[y_n]\approx[z_n]$, but the values are not infinitely near. For continuity at $x$ let $z=x$ everywhere.
+
+  *Step 3.* Part (c) holds. Let $K$ be compact and $x\in{}^*K$. As $K$ is bounded, $x$ is finite. If $s=\operatorname{st}(x)\notin K$, there is $r>0$ with $|y-s|\ge r$ for all $y\in K$, as $K$ is closed. By transfer $|x-s|\ge r$, a contradiction. Conversely, if $K$ is not bounded, there are $x_n\in K$ with $|x_n|>n$, and $[x_n]$ is infinite. If $K$ is not closed, there are $x_n\in K$ with a limit $s\notin K$, and $\operatorname{st}([x_n])=s$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.nonstandard.calculus
+requires:
+- atom: logic.nonstandard.hyperreals
+  capability: apply
+  reason: Transfer formulas with fixed real numbers.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Limits
+- id: s2
+  output: Part (b) holds.
+  title: Continuity
+- id: s3
+  output: Part (c) holds.
+  title: Compact sets

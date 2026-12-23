@@ -1,0 +1,26 @@
+id: logic.nonstandard.mean
+kind: statement
+cluster: logic-nonstandard
+status: draft
+title: An infinite average
+gist: The standard part of the average over infinitely many places is a limit for all bounded sequences that does
+  not change if the sequence is shifted.
+body: |-
+  Let $N\in{}^*\mathbb N$ be infinite. For a bounded sequence $x=(x_1,x_2,\ldots)$ of real numbers let
+  $$L_N(x)=\operatorname{st}\Bigl(\frac1N\sum_{k=1}^Nx_k\Bigr),$$
+  where the sum is the value at $N$ of the extension of $n\mapsto x_1+\cdots+x_n$.
+
+  (a) $L_N$ is linear, $L_N(x)\ge0$ if all $x_k\ge0$, $L_N(1,1,\ldots)=1$, and $L_N(x_1,x_2,\ldots)=L_N(x_2,x_3,\ldots)$. So $\liminf x_k\le L_N(x)\le\limsup x_k$.
+
+  (b) The averages $\frac1n\sum_{k\le n}x_k$ converge to $a$ if and only if $L_N(x)=a$ for all infinite $N$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: ana.duality.banach-limit
+  capability: read
+  reason: Know generalised limits.
+- atom: logic.nonstandard.hyperreals
+  capability: read
+  reason: Know the standard part.

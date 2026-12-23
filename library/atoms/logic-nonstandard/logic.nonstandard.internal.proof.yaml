@@ -1,0 +1,41 @@
+id: logic.nonstandard.internal.proof
+kind: proof
+cluster: logic-nonstandard
+status: draft
+title: Argue in each coordinate
+gist: Statements about internal sets are proved in almost every coordinate, and a common point is found by a diagonal
+  choice.
+body: |-
+  *The idea*
+
+  An internal set is a sequence of ordinary sets, up to a set of indices that does not matter.
+
+  *The argument*
+
+  *Step 1.* Part (a) holds. Let $A=[A_n]$ be a nonempty subset of ${}^*\mathbb N$. For almost all $n$, that is for a set of $n$ in $\mathcal U$, $A_n\cap\mathbb N\ne\varnothing$. Let $a_n$ be its smallest element. Then $[a_n]\in A$, and it is the smallest element. In the same way take the least upper bound of $A_n$ for almost all $n$. If $A$ has the upper bound $[b_n]$, then $b_n$ is an upper bound of $A_n$ for almost all $n$: otherwise choose $a_n\in A_n$ with $a_n>b_n$ for almost all $n$.
+
+  *Step 2.* Part (b) holds. Let $A$ contain all standard $n\ge m$. If all infinite numbers are missing in $A$, then ${}^*\mathbb N\setminus A$ is internal and its elements $\ge m$ are exactly the infinite numbers. By the first step there is a smallest infinite number $N$. But $N-1$ is infinite too. If $\mathbb N$ were internal, it would contain an infinite number.
+
+  *Step 3.* Part (c) holds. Let $A^k=[A^k_n]$. Replacing $A^k_n$ by $A^1_n\cap\cdots\cap A^k_n$ does not change $A^k$, so let these sets decrease with $k$. Changing the sets for indices outside a set in $\mathcal U$ we may assume that $A^1_n\ne\varnothing$ for all $n$. Let $k(n)$ be the largest $k\le n$ with $A^k_n\ne\varnothing$, and choose $a_n\in A^{k(n)}_n$. For fixed $k$ the set of the $n\ge k$ with $A^k_n\ne\varnothing$ is in $\mathcal U$, and for these $n$ we have $k(n)\ge k$ and $a_n\in A^k_n$. So $[a_n]\in A^k$ for all $k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+proves: logic.nonstandard.internal
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: Part (a) holds.
+  title: Bounds
+- id: s2
+  output: Part (b) holds.
+  title: Overspill
+  after:
+  - s1
+- id: s3
+  output: Part (c) holds.
+  title: Saturation

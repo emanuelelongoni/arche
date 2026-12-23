@@ -1,0 +1,49 @@
+id: x.logic.nonstandard.ramsey.solution
+kind: solution
+cluster: logic-nonstandard
+status: draft
+title: The infinite number is a witness each time
+gist: A finite set that gets on well with the infinite number can be enlarged, because the infinite number itself
+  shows that a suitable next element exists.
+body: |-
+  *The answer*
+
+  Let $A_i$ be the set of the $n\in\mathbb N$ for which $\{n,N\}$ has the colour $i$. Choose the $i$ with $N\in{}^*A_i$.
+
+  *The argument*
+
+  Let $c(m,n)$ be the colour, extended to ${}^*\mathbb N$.
+
+  *Step 1.* There is exactly one $i$ with $N\in{}^*A_i$. The sets $A_1,\ldots,A_r$ divide $\mathbb N$ into parts. By transfer the ${}^*A_i$ divide ${}^*\mathbb N$ into parts.
+
+  *Step 2.* If $n_1<\cdots<n_k$ are in $A_i$, there is $m\in A_i$ with $m>n_k$ and $c(n_j,m)=i$ for all $j\le k$. In ${}^*\mathbb N$ the number $m=N$ has all these properties: it is in ${}^*A_i$ by the first step, it is larger than $n_k$, and $c(n_j,N)=i$, as $n_j\in A_i$. So the formula "there is $m$ in ${}^*A_i$ with ..." is true in ${}^*\mathbb R$, and by transfer it is true in $\mathbb R$.
+
+  *Step 3.* There is an infinite set as required. Begin with $k=0$ and use the second step again and again. This gives $n_1<n_2<\cdots$ in $A_i$ with $c(n_j,n_k)=i$ for $j<k$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+solves: x.logic.nonstandard.ramsey
+requires:
+- atom: logic.nonstandard.hyperreals
+  capability: apply
+  reason: Transfer a statement on existence back to the integers.
+parts:
+- id: answer
+  title: The answer
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is exactly one $i$ with $N\in{}^*A_i$.
+  title: The colour
+- id: s2
+  output: If $n_1<\cdots<n_k$ are in $A_i$, there is $m\in A_i$ with $m>n_k$ and $c(n_j,m)=i$ for all $j\le k$.
+  title: One more element
+  after:
+  - s1
+- id: s3
+  output: There is an infinite set as required.
+  title: The infinite set
+  after:
+  - s2

@@ -1,0 +1,23 @@
+id: logic.nonstandard.internal
+kind: statement
+cluster: logic-nonstandard
+status: draft
+title: Internal sets
+gist: Sets that come from sequences of sets behave as well as sets of real numbers, and a sequence of them with
+  the finite intersection property has a common point.
+body: |-
+  A set $A\subseteq{}^*\mathbb R$ is *internal* if there are sets $A_n\subseteq\mathbb R$ with $[a]\in A\iff\{n:a_n\in A_n\}\in\mathcal U$. We write $A=[A_n]$. The extensions ${}^*A$ are the case of a constant sequence.
+
+  (a) Every nonempty internal subset of ${}^*\mathbb N$ has a smallest element. Every nonempty internal set that is bounded above has a least upper bound in ${}^*\mathbb R$.
+
+  (b) (Overspill) If an internal set $A\subseteq{}^*\mathbb N$ contains all $n\in\mathbb N$ from some number on, it contains an infinite number. So $\mathbb N$ is not internal.
+
+  (c) (Saturation) If $A^1\supseteq A^2\supseteq\cdots$ are nonempty internal sets, then $\bigcap_kA^k\ne\varnothing$.
+source:
+  path: docs/commissions/atoms-2026-12/j-sixth-selection.md
+  original: true
+references: []
+requires:
+- atom: logic.nonstandard.hyperreals
+  capability: read
+  reason: Know the extended number system.

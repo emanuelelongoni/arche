@@ -13,7 +13,9 @@ body: |-
 
   *Step 1.* The linking number is $1$ or $-1$, depending on the directions. Between the two crossings both the direction of crossing and the upper strand change, so both crossings have the same sign. So the link is not split.
 
-  *Step 2.* The bracket is $A^2\delta+2+A^{-2}\delta=-A^4-A^{-4}$. Two equal smoothings give two circles, and two different ones give one circle. For the diagram of two separate circles the bracket is $\delta=-A^2-A^{-2}$. The brackets of equivalent diagrams differ only by a factor $\pm A^{3k}$, so the spans $8$ and $4$ would be equal. This shows again that the Hopf link is not equivalent to two separate circles. $\blacksquare$
+  *Step 2.* The bracket is $A^2\delta+2+A^{-2}\delta=-A^4-A^{-4}$. Two equal smoothings give two circles, and two different ones give one circle. For the diagram of two separate circles the bracket is $\delta=-A^2-A^{-2}$. The brackets of equivalent diagrams differ only by a factor $\pm A^{3k}$, so the spans $8$ and $4$ would be equal. This shows again that the Hopf link is not equivalent to two separate circles.
+
+  The two parts of a split link may be knotted, and then the span says nothing. But the bracket also excludes this. If the components of a diagram are separated, each state has at least two circles, so the bracket is a multiple of $\delta$. Insert a complex number $A$ with $A^4=-1$. Then $\delta=-A^{-2}(A^4+1)=0$, so the bracket of such a diagram is $0$. The factor $\pm A^{3k}$ does not change this. But the bracket of the Hopf link is $-A^4-A^{-4}=2$. $\blacksquare$
 source:
   path: docs/commissions/atoms-2026-12/g-third-selection.md
   original: true
@@ -38,3 +40,17 @@ steps:
 - id: s2
   output: The bracket is $A^2\delta+2+A^{-2}\delta=-A^4-A^{-4}$.
   title: The bracket
+lean:
+  path: lean/Arche/Lessons/Knots/Hopf.lean
+  declaration: Arche.Lessons.Knots.Hopf.certificate
+  scope: 'The Hopf link is the oriented PD code of two parallel strands with two crossings of the same kind and
+    joined ends, for both kinds of crossings; it is proved that the code is planar, has two components, and that
+    these cross at both crossings. For every choice of directions both crossings have the same sign and the linking
+    number, half the sum of the signs between two components, is this sign; both signs occur. The four states give
+    A^2 delta + 2 + A^-2 delta = -A^4 - A^-4 for every unit A of every commutative ring. Split means: equivalent,
+    under Reidemeister''s moves on codes, to a code in which no crossing lies between two different components;
+    the Hopf link is not split because the sum of the signs between different components is invariant, which is
+    proved here for every move. It is not equivalent to two separate circles, by the spans 8 and 4 as in the prose.
+    The second argument by the bracket, with a value of A for which delta = 0, is the separate theorem not_split_by_bracket;
+    it uses A = 2 in the field with 17 elements, where A^4 = -1, in place of a complex number. The geometric realisation
+    of codes is not formalised.'

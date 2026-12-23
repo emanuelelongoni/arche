@@ -1,0 +1,23 @@
+id: ring.completion.factorial
+kind: statement
+cluster: ring-completion
+status: draft
+title: Unique factorisation of power series
+gist: Formal power series over a field factor uniquely, in any finite number of variables.
+body: Let $k$ be a field and $n\ge0$. The ring $k[\![X_1,\ldots,X_n]\!]$ of formal power series is a unique factorisation
+  domain.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.series
+  capability: read
+  reason: Know the ring in several variables.
+- atom: ring.content.unique
+  capability: read
+  reason: Know what a unique factorisation domain is.
+relations:
+- relation: generalises
+  target: ring.factors.field-series
+  reason: That is the case of one variable, where every ideal is even principal.

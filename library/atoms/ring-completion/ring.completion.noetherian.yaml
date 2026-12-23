@@ -1,0 +1,31 @@
+id: ring.completion.noetherian
+kind: statement
+cluster: ring-completion
+status: draft
+title: Power series over a Noetherian ring
+gist: Finitely many series generate an ideal, although infinitely many steps are needed to express an element by
+  them.
+body: |-
+  Let $R$ be a commutative Noetherian ring.
+
+  (a) The ring $R[\![X]\!]$ is Noetherian. So the ring $R[\![X_1,\ldots,X_s]\!]$ of formal power series in $s$ variables is Noetherian for every $s\ge0$.
+
+  (b) For every ideal $I$ of $R$ the completion $\widehat R$ is Noetherian.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.chains.conditions
+  capability: read
+  reason: Know what is claimed for series.
+- atom: ring.seq.series
+  capability: read
+  reason: Know the ring $R[\![X]\!]$.
+- atom: ring.completion.adic
+  capability: read
+  reason: Know the completion.
+relations:
+- relation: contrasts-with
+  target: ring.chains.hilbert
+  reason: For polynomials the highest coefficients are used, for series the lowest ones.

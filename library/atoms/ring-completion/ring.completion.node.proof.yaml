@@ -1,0 +1,76 @@
+id: ring.completion.node.proof
+kind: proof
+cluster: ring-completion
+status: draft
+title: A square root that only a series has
+gist: In the ring of power series $1+x$ is a square, and then the equation is a difference of two squares.
+body: |-
+  *The idea*
+
+  Near the origin $x$ is small and $x+1$ is close to $1$. So the equation is almost $y^2=x^2$, which describes two lines. A power series for $\sqrt{1+x}$ makes this exact.
+
+  *The argument*
+
+  Let $F=y^2-x^2(x+1)$.
+
+  *Step 1.* The polynomial $F$ is prime in $k[x,y]$, so $A$ is an integral domain. As a polynomial in $y$ over $k[x]$ it is monic of degree $2$. In a factorisation the leading coefficients are units, so a factorisation into two factors that are not units would have the form $(y-a)(y-b)$ with $a,b\in k[x]$. Then $a+b=0$ and $a^2=x^2(x+1)$. But the degree of $a^2$ is even, and $x^2(x+1)$ has the degree $3$. So $F$ is irreducible. By [[ring.content.inheritance]] the ring $k[x,y]$ is a unique factorisation domain, and by [[ring.content.ufd]] $F$ is prime. This is (a).
+
+  *Step 2.* The completion of $A$ is $k[\![x,y]\!]/(F)$. Let $S=k[x,y]$ and $\mathfrak p=(x,y)$. A class modulo $\mathfrak p^n$ is a list of the terms of degree less than $n$. So the completion of $S$ with respect to $\mathfrak p$ is $k[\![x,y]\!]$. The sequence
+  $$0\to S\xrightarrow{F}S\to A\to0$$
+  of $S$-modules is exact, where the first map is multiplication by $F$. The ring $S$ is Noetherian. By [[ring.completion.exact]] the completion of $A$ with respect to $\mathfrak p$ is the quotient of $k[\![x,y]\!]$ by the image of the multiplication by $F$. Since $\mathfrak p^nA=\mathfrak n^n$, this is the completion of $A$ with respect to $\mathfrak n$, and the isomorphism is one of rings. This is (b).
+
+  *Step 3.* There is a series $s\in k[\![x]\!]$ with $s^2=1+x$ and the constant coefficient $1$. The ring $k[\![x]\!]$ is complete with respect to $(x)$. The polynomial $Y^2-(1+x)$ has modulo $x$ the root $1$, and its derivative there is $2$, which is a unit. So [[ring.completion.hensel]] gives the root $s$.
+
+  *Step 4.* The ring $k[\![x,y]\!]/(F)$ has zero divisors. We have
+  $$F=(y-xs)(y+xs).$$
+  Neither factor is a multiple of $F$: the lowest terms of the factors are $y-x$ and $y+x$, of degree $1$, whereas $F$ and all its multiples have no terms of degree less than $2$. So the classes of the two factors are not $0$, but their product is $0$. This is (c). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.completion.node
+requires:
+- atom: ring.completion.node
+  capability: read
+  reason: Know the ring $A$ and the ideal $\mathfrak n$.
+- atom: ring.completion.exact
+  capability: apply
+  reason: Complete the quotient of the polynomial ring.
+- atom: ring.completion.hensel
+  capability: apply
+  reason: Find a square root of $1+x$.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Factor uniquely in $k[x,y]$.
+- atom: ring.content.ufd
+  capability: apply
+  reason: Pass from irreducible to prime.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The polynomial $F$ is prime in $k[x,y]$, so $A$ is an integral domain.
+  title: The polynomial is irreducible
+- id: s2
+  output: The completion of $A$ is $k[\![x,y]\!]/(F)$.
+  title: Compute the completion
+- id: s3
+  output: There is a series $s\in k[\![x]\!]$ with $s^2=1+x$ and the constant coefficient $1$.
+  title: Find a square root
+- id: s4
+  output: The ring $k[\![x,y]\!]/(F)$ has zero divisors.
+  title: The completion has zero divisors
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $2\ne0$ in $k$.
+  used_in:
+  - s3
+- hypothesis: $k$ is a field.
+  used_in:
+  - s1
+  - s2

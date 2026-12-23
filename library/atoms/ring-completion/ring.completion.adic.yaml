@@ -1,0 +1,49 @@
+id: ring.completion.adic
+kind: definition
+cluster: ring-completion
+status: draft
+title: Completion with respect to an ideal
+gist: An element of the completion is a system of remainders modulo all powers of the ideal, each compatible with
+  the one before.
+body: |-
+  Let $R$ be a commutative ring with $1$, $I$ an ideal and $M$ an $R$-module. A *compatible system* is a sequence $(x_n)_{n\ge0}$ with $x_n\in M/I^nM$ such that $x_{n+1}$ is sent to $x_n$ by the map $M/I^{n+1}M\to M/I^nM$.
+
+  The set of all compatible systems is the *completion* $\widehat M$ of $M$ with respect to $I$. Addition and multiplication by elements of $R$ are done in each place. For $M=R$ the systems can also be multiplied, and $\widehat R$ is a commutative ring. It acts in each place on $\widehat M$, so $\widehat M$ is an $\widehat R$-module. This construction is an example of a limit: an element of $\widehat M$ is known exactly when its image in every $M/I^nM$ is known.
+
+  *From the module to its completion*
+
+  Each $x\in M$ gives the system of its classes. The kernel of this map $M\to\widehat M$ is $\bigcap_nI^nM$. The module $M$ is *complete* with respect to $I$ if the map is bijective. This means two things:
+
+  (a) If $x\in I^nM$ for all $n$, then $x=0$.
+
+  (b) If $y_0,y_1,\ldots$ are elements of $M$ with $y_{n+1}-y_n\in I^nM$ for all $n$, there is $y\in M$ with $y-y_n\in I^nM$ for all $n$. We call $y$ the *limit* of the sequence.
+
+  In a complete module every series $\sum_nz_n$ with $z_n\in I^nM$ has a sum, the limit of its partial sums.
+
+  Every element of $\widehat M$ is given by a sequence $y_0,y_1,\ldots$ in $M$ with $y_{n+1}-y_n\in I^nM$. We say that the sequence *represents* the element. Two sequences represent the same element if their $n$-th members differ by an element of $I^nM$, for every $n$.
+
+  *Maps*
+
+  A linear map $f:A\to B$ sends $I^nA$ into $I^nB$. So it gives a linear map $\widehat f:\widehat A\to\widehat B$, in each place.
+
+  *Examples*
+
+  For $R=\mathbb Z$ and $I=(p)$ the completion is the ring of $p$-adic integers [[ring.residues.tower]]. For $R=S[X]$ and $I=(X)$ it is the ring $S[\![X]\!]$ of formal power series [[ring.seq.series]], since a class modulo $X^n$ is a list of $n$ coefficients.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.residues.tower
+  capability: recognise
+  reason: See the $p$-adic integers as the first example.
+- atom: ring.seq.series
+  capability: recognise
+  reason: See formal power series as another example.
+parts:
+- id: from-the-module-to-its-completion
+  title: From the module to its completion
+- id: maps
+  title: Maps
+- id: examples
+  title: Examples

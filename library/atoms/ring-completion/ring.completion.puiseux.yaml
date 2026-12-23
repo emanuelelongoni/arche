@@ -1,0 +1,25 @@
+id: ring.completion.puiseux
+kind: statement
+cluster: ring-completion
+status: draft
+title: Series with fractional exponents
+gist: Every polynomial over the Laurent series has a root as soon as roots of the variable are allowed.
+body: |-
+  Let $k$ be an algebraically closed field of characteristic $0$. A *Laurent series* over $k$ is a series $\sum_{i\ge i_0}c_it^i$ with $c_i\in k$ and an integer $i_0$. The Laurent series form a field $k(\!(t)\!)$. For $m\ge1$ let $L_m=k(\!(t^{1/m})\!)$ be the field of Laurent series in $t^{1/m}$. If $m$ divides $m'$, then $L_m\subseteq L_{m'}$, since $t^{1/m}=(t^{1/m'})^{m'/m}$. Let $L$ be the union of all $L_m$. Its elements are called *Puiseux series*.
+
+  (a) Every polynomial over $L$ of degree at least $1$ has a root in $L$.
+
+  (b) Every element of $L$ is algebraic over $k(\!(t)\!)$.
+
+  So $L$ is an algebraic closure of $k(\!(t)\!)$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.seq.series
+  capability: read
+  reason: Compare Laurent series with power series.
+- atom: ring.splitting.closures
+  capability: read
+  reason: Know what an algebraic closure is.

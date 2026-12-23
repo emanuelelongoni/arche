@@ -1,0 +1,68 @@
+id: ring.completion.preparation.proof
+kind: proof
+cluster: ring-completion
+status: draft
+title: Divide a power of the variable
+gist: The remainder of $X^n$ under division by the series gives the polynomial.
+body: |-
+  *The idea*
+
+  If $f=uP$ and $P=X^n-r$, then $X^n=u^{-1}f+r$. So $P$ can be found by dividing $X^n$ by $f$.
+
+  *The argument*
+
+  *Step 1.* There are a unit $u$ and a distinguished polynomial $P$ of degree $n$ with $f=uP$. By [[ring.completion.division]] we have $X^n=qf+r$ with $\deg r<n$. Reduce all coefficients modulo $\mathfrak m$. The reduction of $f$ is divisible by $X^n$. So the reduction of $r=X^n-qf$ is divisible by $X^n$ too, and as its degree is less than $n$, it is $0$. So $P=X^n-r$ is a distinguished polynomial. Now compare the coefficients of $X^n$ in $X^n=qf+r$. With $f=\sum a_iX^i$ and $q=\sum q_iX^i$ we get
+  $$1=q_0a_n+q_1a_{n-1}+\cdots+q_na_0,$$
+  where all terms after the first are in $\mathfrak m$. So $q_0\notin\mathfrak m$, and $q$ is a unit by [[ring.seq.series.unit]]. With $u=q^{-1}$ we have $f=uP$.
+
+  *Step 2.* The unit and the polynomial are unique. If $f=uP$ is such a factorisation, then $X^n=u^{-1}f+(X^n-P)$, and $X^n-P$ has degree less than $n$. By the uniqueness of division $u^{-1}$ and $X^n-P$ are determined by $f$. This proves (a).
+
+  *Step 3.* The map $R[X]/(P)\to R[\![X]\!]/(f)$ is an isomorphism. It is well defined, because $P=u^{-1}f$. By division every series is congruent to a polynomial modulo $f$, so the map is surjective. Let $g\in R[X]$ be a multiple of $f$ in $R[\![X]\!]$, so $g=wP$ for a series $w$. Division by the monic polynomial $P$ in $R[X]$ gives $g=q_1P+r_1$ with $\deg r_1<n$. The series $P$ has the order $n$ modulo $\mathfrak m$. So both are divisions of $g$ by $P$ in $R[\![X]\!]$, and the uniqueness gives $r_1=0$. So $g\in(P)$. This is (b).
+
+  *Step 4.* If all coefficients of $f$ are in $\mathfrak m$, there is no such factorisation. In a product of a unit $u$ and a distinguished polynomial of degree $m$, the coefficient of $X^m$ is the sum of the constant coefficient of $u$ and an element of $\mathfrak m$. So it is not in $\mathfrak m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.completion.preparation
+requires:
+- atom: ring.completion.preparation
+  capability: read
+  reason: Know what a distinguished polynomial is.
+- atom: ring.completion.division
+  capability: apply
+  reason: Divide $X^n$, and use that quotient and remainder are unique.
+- atom: ring.seq.series.unit
+  capability: apply
+  reason: Recognise the quotient as a unit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There are a unit $u$ and a distinguished polynomial $P$ of degree $n$ with $f=uP$.
+  title: There is a factorisation
+- id: s2
+  output: The unit and the polynomial are unique.
+  title: It is the only one
+- id: s3
+  output: The map $R[X]/(P)\to R[\![X]\!]/(f)$ is an isomorphism.
+  title: Compare the two quotient rings
+  after:
+  - s1
+- id: s4
+  output: If all coefficients of $f$ are in $\mathfrak m$, there is no such factorisation.
+  title: The condition is needed
+hypotheses:
+- hypothesis: $f$ has the finite order $n$ modulo $\mathfrak m$.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $R$ is complete with respect to $\mathfrak m$.
+  used_in:
+  - s1
+  - s2
+  - s3

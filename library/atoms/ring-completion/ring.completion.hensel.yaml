@@ -1,0 +1,26 @@
+id: ring.completion.hensel
+kind: statement
+cluster: ring-completion
+status: draft
+title: Lifting a factorisation
+gist: Over a complete ring, coprime factors modulo the ideal are the shadows of true factors.
+body: |-
+  Let $R$ be a commutative ring that is complete with respect to an ideal $I$. For $F\in R[X]$ let $\bar F\in(R/I)[X]$ be the polynomial with the reduced coefficients.
+
+  (a) Let $F\in R[X]$ be monic, and let $\bar F=g_0h_0$ with monic polynomials $g_0,h_0\in(R/I)[X]$ that are *coprime*: there are $u_0,v_0\in(R/I)[X]$ with $u_0g_0+v_0h_0=1$. Then there is exactly one pair of monic polynomials $G,H\in R[X]$ with $F=GH$, $\bar G=g_0$ and $\bar H=h_0$.
+
+  (b) Let $F\in R[X]$ be monic, and let $\alpha\in R/I$ with $\bar F(\alpha)=0$ such that $\bar F'(\alpha)$ is a unit. Then there is exactly one $a\in R$ with $F(a)=0$ and the class $\alpha$ modulo $I$.
+
+  If $R$ is a local ring and $I$ its maximal ideal, then $R/I$ is a field, and coprime means that $g_0$ and $h_0$ have no common factor of positive degree.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.completion.adic
+  capability: read
+  reason: Know what it means that $R$ is complete with respect to $I$.
+relations:
+- relation: generalises
+  target: nt.padic.simple-root
+  reason: That is the case of the $p$-adic integers and one linear factor.

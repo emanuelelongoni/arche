@@ -1,0 +1,65 @@
+id: ring.completion.exact.proof
+kind: proof
+cluster: ring-completion
+status: draft
+title: The lemma of Artin and Rees at work
+gist: The two ways to measure depth in a submodule differ only by a fixed number of steps.
+body: |-
+  *The idea*
+
+  Let $A$ be a submodule of $B$. The completion $\widehat A$ uses the submodules $I^nA$, but inside $\widehat B$ one sees only $I^nB\cap A$. The lemma of Artin and Rees says that these two families are almost the same.
+
+  *The argument*
+
+  *Step 1.* If $g$ is surjective, then $\widehat g$ is surjective, for every ring and every ideal. Let $c_0,c_1,\ldots$ represent an element of $\widehat C$. We construct $b_0,b_1,\ldots$ in $B$ with $b_{n+1}-b_n\in I^nB$ and $g(b_n)-c_n\in I^nC$. Begin with $b_0=0$. If $b_n$ is found, choose $b'\in B$ with $g(b')=c_{n+1}$. Then $g(b'-b_n)\in I^nC=g(I^nB)$. So $b'-b_n=e+a$ with $e\in I^nB$ and $g(a)=0$. Take $b_{n+1}=b'-a$. Then $g(b_{n+1})=c_{n+1}$ and $b_{n+1}-b_n=e$. The sequence represents an element of $\widehat B$ that is sent to the given one. This is (a).
+
+  In (b) we may regard $A$ as a submodule of $B$ and $C$ as $B/A$. By [[ring.comm.artin-rees]] there is $d\ge0$ with
+  $$I^nB\cap A\subseteq I^{n-d}A\qquad(n\ge d).$$
+
+  *Step 2.* In (b) the map $\widehat f$ is injective. Let $a_0,a_1,\ldots$ in $A$ represent an element of $\widehat A$ that is sent to $0$. Then $a_n\in I^nB\cap A$, so $a_{n+d}\in I^nA$ for every $n$. Since $a_{n+d}-a_n\in I^nA$, also $a_n\in I^nA$. So the element is $0$.
+
+  *Step 3.* In (b) the sequence is exact at $\widehat B$, and with the first step it is exact everywhere. From $gf=0$ we get $\widehat g\widehat f=0$. Let $b_0,b_1,\ldots$ represent an element of $\widehat B$ with the image $0$ in $\widehat C$. Then $g(b_n)\in I^nC=g(I^nB)$, so $b_n=a_n+e_n$ with $a_n\in A$ and $e_n\in I^nB$. The difference $a_{n+1}-a_n$ is in $I^nB\cap A$, so it is in $I^{n-d}A$ for $n\ge d$. Therefore the elements $a_d,a_{d+1},\ldots$, numbered from $0$, represent an element of $\widehat A$. In $\widehat B$ it is the given element, since $a_{n+d}-b_n=(b_{n+d}-b_n)-e_{n+d}\in I^nB$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.completion.exact
+requires:
+- atom: ring.completion.exact
+  capability: read
+  reason: Know the two claims.
+- atom: ring.completion.adic
+  capability: apply
+  reason: Represent elements by sequences.
+- atom: ring.comm.artin-rees
+  capability: apply
+  reason: Compare $I^nB\cap A$ with the powers of $I$ times $A$.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $g$ is surjective, then $\widehat g$ is surjective, for every ring and every ideal.
+  title: Surjective maps stay surjective
+- id: s2
+  output: In (b) the map $\widehat f$ is injective.
+  title: The completed inclusion is injective
+- id: s3
+  output: In (b) the sequence is exact at $\widehat B$, and with the first step it is exact everywhere.
+  title: The middle is exact
+  after:
+  - s1
+hypotheses:
+- hypothesis: $g$ is surjective.
+  used_in:
+  - s1
+- hypothesis: $R$ is Noetherian.
+  used_in:
+  - s2
+  - s3
+- hypothesis: $B$ is finitely generated.
+  used_in:
+  - s2
+  - s3

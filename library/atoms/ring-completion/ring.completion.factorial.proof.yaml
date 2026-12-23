@@ -1,0 +1,81 @@
+id: ring.completion.factorial.proof
+kind: proof
+cluster: ring-completion
+status: draft
+title: From series to polynomials and back
+gist: After a change of variables an irreducible series becomes an irreducible polynomial, up to a unit.
+body: |-
+  *The idea*
+
+  We use induction on $n$. The preparation theorem turns a series in $X_n$ into a polynomial in $X_n$ with coefficients in $k[\![X_1,\ldots,X_{n-1}]\!]$. There unique factorisation is known by induction. But the theorem needs a series that is not $0$ for $X_1=\cdots=X_{n-1}=0$.
+
+  *The argument*
+
+  For $n=0$ the ring is a field. Let $n\ge1$, let $A=k[\![X_1,\ldots,X_{n-1}]\!]$ be a unique factorisation domain, and let $B=A[\![X_n]\!]=k[\![X_1,\ldots,X_n]\!]$.
+
+  *Step 1.* For every $f\ne0$ in $B$ there is an automorphism $\sigma$ of $B$ such that $\sigma(f)$ is not $0$ when $X_1,\ldots,X_{n-1}$ are replaced by $0$. For integers $e_1,\ldots,e_{n-1}\ge1$ let $\sigma$ be the substitution $X_i\mapsto X_i+X_n^{e_i}$ for $i<n$ and $X_n\mapsto X_n$. The substitution $X_i\mapsto X_i-X_n^{e_i}$ is its inverse. If $X_1,\ldots,X_{n-1}$ are replaced by $0$ in $\sigma(f)$, the result is
+  $$f(X_n^{e_1},\ldots,X_n^{e_{n-1}},X_n).$$
+  Among the exponents $(b_1,\ldots,b_n)$ of the monomials of $f$ choose the first one in the order of a dictionary, and call it $(a_1,\ldots,a_n)$. Put $e_n=1$ and choose $e_{n-1},\ldots,e_1$ one after the other so that $e_j>\sum_{i>j}e_ia_i$. Let $b$ be another exponent of $f$, and let $j$ be the first place where it differs from $a$. Then $b_j\ge a_j+1$, so
+  $$\sum_ie_ib_i\ge\sum_{i\le j}e_ia_i+e_j>\sum_ie_ia_i.$$
+  So the monomial with the exponent $a$ is the only one that gives the power $X_n^{e_1a_1+\cdots+e_na_n}$, and this power does not cancel.
+
+  *Step 2.* The ring $A$ is local, and it is complete with respect to its maximal ideal $\mathfrak m$, which consists of the series without constant term. A series with a constant term different from $0$ is a unit. The power $\mathfrak m^d$ consists of the series without terms of degree less than $d$. So a compatible system modulo the powers of $\mathfrak m$ is a list of the terms of each degree, that is, a series.
+
+  *Step 3.* Every irreducible element $f$ of $B$ is prime. An automorphism does not change whether an element is irreducible or prime. So by the first step we may assume that $f$ has a finite order $d$ modulo $\mathfrak m$. By [[ring.completion.preparation]], $f=uP$ with a unit $u$ and a distinguished polynomial $P\in A[X_n]$ of degree $d$. Since $f$ is not a unit, $d\ge1$.
+
+  The polynomial $P$ is irreducible in $A[X_n]$. Suppose that $P=P_1P_2$ and that neither factor is a unit. The product of the leading coefficients is $1$, so we may assume that $P_1$ and $P_2$ are monic, and their degrees are at least $1$. Modulo $\mathfrak m$ the product is $X_n^d$. So each $P_i$ is a power of $X_n$ modulo $\mathfrak m$, and its constant coefficient is in $\mathfrak m$. So $P_1$ and $P_2$ are not units in $B$ either, and $f=uP_1P_2$ is not irreducible, a contradiction.
+
+  By [[ring.content.inheritance]] the ring $A[X_n]$ is a unique factorisation domain. So $P$ is prime by [[ring.content.ufd]], and $A[X_n]/(P)$ is a domain. By the second part of [[ring.completion.preparation]] it is isomorphic to $B/(f)$. So $f$ is prime.
+
+  *Step 4.* The ring $B$ is a unique factorisation domain. It is a domain, because the product of the lowest terms of two series in $X_n$ is not $0$ over the domain $A$. By [[ring.completion.noetherian]] it is Noetherian. So every element that is neither $0$ nor a unit is a product of irreducible elements: otherwise one could split off factors without end, and the principal ideals would form a strictly ascending sequence. If two such products are equal, a factor of the first one is prime, so it divides a factor of the second one, and the two are associated. Cancel them and continue. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.completion.factorial
+requires:
+- atom: ring.completion.factorial
+  capability: read
+  reason: Know the claim.
+- atom: ring.completion.noetherian
+  capability: apply
+  reason: Factor into irreducible elements.
+- atom: ring.completion.preparation
+  capability: apply
+  reason: Replace a series by a polynomial with the same quotient ring.
+- atom: ring.content.inheritance
+  capability: apply
+  reason: Factor uniquely in the polynomial ring over fewer variables.
+- atom: ring.content.ufd
+  capability: apply
+  reason: Know that irreducible polynomials over such a ring are prime.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: For every $f\ne0$ in $B$ there is an automorphism $\sigma$ of $B$ such that $\sigma(f)$ is not $0$ when
+    $X_1,\ldots,X_{n-1}$ are replaced by $0$.
+  title: Change the variables
+- id: s2
+  output: The ring $A$ is local, and it is complete with respect to its maximal ideal $\mathfrak m$, which consists
+    of the series without constant term.
+  title: The ring of fewer variables is complete
+- id: s3
+  output: Every irreducible element $f$ of $B$ is prime.
+  title: Irreducible series are prime
+  after:
+  - s1
+  - s2
+- id: s4
+  output: The ring $B$ is a unique factorisation domain.
+  title: Factorisation is unique
+  after:
+  - s3
+hypotheses:
+- hypothesis: $k$ is a field.
+  used_in:
+  - s2
+  - s3

@@ -1,0 +1,31 @@
+id: ring.completion.flat
+kind: statement
+cluster: ring-completion
+status: draft
+title: The completion of a Noetherian ring is flat
+gist: Completing a finitely generated module is the same as extending its scalars, and this keeps injective maps
+  injective.
+body: |-
+  Let $R$ be a commutative Noetherian ring and $I$ an ideal.
+
+  (a) For every finitely generated $R$-module $M$ the map
+  $$\widehat R\otimes M\to\widehat M,\qquad r\otimes x\mapsto r\cdot x$$
+  is an isomorphism, where $x$ on the right side stands for its image in $\widehat M$.
+
+  (b) The $R$-module $\widehat R$ is flat.
+
+  (c) Suppose that $I$ is contained in every maximal ideal of $R$. If $M$ is any $R$-module with $\widehat R\otimes M=0$, then $M=0$. For every ideal $J$ of $R$, an element of $R$ whose image in $\widehat R$ lies in $J\widehat R$ is in $J$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+requires:
+- atom: ring.completion.adic
+  capability: read
+  reason: Know $\widehat R$ and $\widehat M$.
+- atom: mod.exact.flat
+  capability: read
+  reason: Know what a flat module is.
+- atom: ring.chains.conditions
+  capability: read
+  reason: Know the condition on $R$.

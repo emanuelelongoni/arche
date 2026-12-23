@@ -1,0 +1,60 @@
+id: ring.completion.division.proof
+kind: proof
+cluster: ring-completion
+status: draft
+title: The small coefficients are a small disturbance
+gist: Without the first coefficients the quotient can be read off, and their effect is corrected by a convergent
+  series.
+body: |-
+  *The idea*
+
+  If $a_0,\ldots,a_{n-1}$ were $0$, then $f=X^nU$ with a unit $U$. One would divide the part of $g$ from $X^n$ on by $U$. The coefficients $a_0,\ldots,a_{n-1}$ are not $0$, but they are in $\mathfrak m$.
+
+  *The argument*
+
+  For a series $h=\sum_ih_iX^i$ let $\tau(h)=\sum_{i\ge n}h_iX^{i-n}$. Then $\tau(h)=0$ exactly if $h$ is a polynomial of degree less than $n$, and $\tau(X^nh)=h$. Let $A_k$ be the set of the series with all coefficients in $\mathfrak m^k$.
+
+  *Step 1.* With $f=P_0+X^nU$ and $P_0=\sum_{i<n}a_iX^i$, the claim says that for every $g$ the equation $z+\varphi(z)=\tau(g)$ has exactly one solution $z\in R[\![X]\!]$, where $\varphi(z)=\tau(zU^{-1}P_0)$. The constant coefficient of $U$ is $a_n$. It is not in $\mathfrak m$, so it is a unit, and $U$ is a unit by [[ring.seq.series.unit]]. A series $q$ belongs to a division as in the claim exactly if $\tau(g-qf)=0$, and then $r=g-qf$ is determined. We have $\tau(qf)=\tau(qP_0)+qU$. Put $z=qU$. Then the condition is $\varphi(z)+z=\tau(g)$, and $q=zU^{-1}$ corresponds to $z$.
+
+  *Step 2.* The equation $z+\varphi(z)=y$ has exactly one solution for every $y\in R[\![X]\!]$. The map $\varphi$ is additive. It sends $A_k$ into $A_{k+1}$, because each coefficient of $zU^{-1}P_0$ is a finite sum of products of a coefficient of $z$, an element of $R$ and a coefficient of $P_0$, and the last one is in $\mathfrak m$. So $\varphi^k(y)\in A_k$. Since $R$ is complete, the series
+  $$z=\sum_{k\ge0}(-1)^k\varphi^k(y)$$
+  converges in every coefficient. Let $z_N$ be the sum of the terms with $k\le N$. Then $z-z_N\in A_{N+1}$ and $z_N+\varphi(z_N)-y=(-1)^N\varphi^{N+1}(y)\in A_{N+1}$. So $z+\varphi(z)-y\in A_{N+1}$ for every $N$, and it is $0$.
+
+  If $z$ and $z'$ are two solutions, then $w=z-z'$ satisfies $w=-\varphi(w)$. From $w\in A_k$ we get $w\in A_{k+1}$. So $w\in A_k$ for all $k$, and $w=0$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.completion.division
+requires:
+- atom: ring.completion.division
+  capability: read
+  reason: Know the order $n$ and the claim.
+- atom: ring.completion.adic
+  capability: apply
+  reason: Add up a series whose terms have coefficients in higher and higher powers.
+- atom: ring.seq.series.unit
+  capability: apply
+  reason: Invert a series whose constant coefficient is a unit.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: With $f=P_0+X^nU$ and $P_0=\sum_{i<n}a_iX^i$, the claim says that for every $g$ the equation $z+\varphi(z)=\tau(g)$
+    has exactly one solution $z\in R[\![X]\!]$, where $\varphi(z)=\tau(zU^{-1}P_0)$.
+  title: Reformulate the claim
+- id: s2
+  output: The equation $z+\varphi(z)=y$ has exactly one solution for every $y\in R[\![X]\!]$.
+  title: There is exactly one solution
+  after:
+  - s1
+hypotheses:
+- hypothesis: $a_0,\ldots,a_{n-1}\in\mathfrak m$ and $a_n\notin\mathfrak m$.
+  used_in:
+  - s1
+- hypothesis: $R$ is complete with respect to $\mathfrak m$.
+  used_in:
+  - s2

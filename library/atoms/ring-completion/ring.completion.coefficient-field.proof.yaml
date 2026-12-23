@@ -1,0 +1,70 @@
+id: ring.completion.coefficient-field.proof
+kind: proof
+cluster: ring-completion
+status: draft
+title: A largest field
+gist: If a largest subfield did not reach every residue class, one more element could be added to it.
+body: |-
+  *The idea*
+
+  The rational numbers are in $R$. So there are fields in $R$, and we take a largest one. A residue class that it does not reach is either transcendental over it, and then any lift can be added, or it is algebraic, and then Hensel's lemma finds the right lift.
+
+  *The argument*
+
+  *Step 1.* There is a subring $K$ of $R$ that is a field and is not contained in a larger such subring. Every nonzero integer has a nonzero class in $R/\mathfrak m$, so it is a unit of $R$. So $R$ contains the field $\mathbb Q$. The union of a chain of fields in $R$ is a field in $R$. So Zorn's lemma gives a largest one.
+
+  The reduction is injective on $K$, because a nonzero element of $K$ is a unit of $R$. Let $\bar K$ be the image of $K$ in $R/\mathfrak m$.
+
+  *Step 2.* Every element of $R/\mathfrak m$ is algebraic over $\bar K$. Suppose that the class of $t\in R$ is transcendental over $\bar K$. Then a nonzero polynomial in $t$ with coefficients in $K$ has a nonzero class, so it is a unit of $R$. So $R$ contains the field of all quotients of such polynomials. It is larger than $K$, a contradiction.
+
+  *Step 3.* Every element $\alpha$ of $R/\mathfrak m$ that is algebraic over $\bar K$ is in $\bar K$. Let $p\in K[X]$ be the monic polynomial whose image is the minimal polynomial of $\alpha$ over $\bar K$. It is irreducible. Because the characteristic is $0$, the root $\alpha$ is simple [[ring.multiple.characteristic-zero]]. By [[ring.completion.hensel]] there is $a\in R$ with $p(a)=0$ and the class $\alpha$. The ring $K[a]$ is a quotient of $K[X]/(p)$, which is a field, so $K[a]$ is a field in $R$. Since $K$ is a largest one, $a\in K$, and $\alpha\in\bar K$.
+
+  *Step 4.* The reduction maps $K$ bijectively to $R/\mathfrak m$. It is injective, and by the second and the third step $\bar K=R/\mathfrak m$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.completion.coefficient-field
+requires:
+- atom: ring.completion.coefficient-field
+  capability: read
+  reason: Know what a coefficient field is.
+- atom: ring.completion.hensel
+  capability: apply
+  reason: Lift a simple root of a polynomial.
+- atom: ring.multiple.characteristic-zero
+  capability: apply
+  reason: Know that irreducible polynomials have only simple roots in characteristic zero.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: There is a subring $K$ of $R$ that is a field and is not contained in a larger such subring.
+  title: There is a largest subfield
+- id: s2
+  output: Every element of $R/\mathfrak m$ is algebraic over $\bar K$.
+  title: No transcendental class is missing
+  after:
+  - s1
+- id: s3
+  output: Every element $\alpha$ of $R/\mathfrak m$ that is algebraic over $\bar K$ is in $\bar K$.
+  title: No algebraic class is missing
+  after:
+  - s1
+- id: s4
+  output: The reduction maps $K$ bijectively to $R/\mathfrak m$.
+  title: The residue map is bijective
+  after:
+  - s2
+  - s3
+hypotheses:
+- hypothesis: $R/\mathfrak m$ has characteristic $0$.
+  used_in:
+  - s1
+  - s3
+- hypothesis: $R$ is complete with respect to $\mathfrak m$.
+  used_in:
+  - s3

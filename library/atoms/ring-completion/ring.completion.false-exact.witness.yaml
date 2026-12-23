@@ -1,0 +1,38 @@
+id: ring.completion.false-exact.witness
+kind: witness
+cluster: ring-completion
+status: draft
+title: The integers inside the rational numbers
+gist: Every rational number is divisible by every power of $p$, so the completion of the rational numbers is zero.
+body: |-
+  *The map*
+
+  Let $R=\mathbb Z$ and $I=(p)$ for a prime $p$. Let $f$ be the inclusion of $A=\mathbb Z$ in $B=\mathbb Q$.
+
+  *The two completions*
+
+  The completion of $\mathbb Z$ is the ring of $p$-adic integers. It is not $0$, because $\mathbb Z/p\mathbb Z\ne0$. But $p^n\mathbb Q=\mathbb Q$ for every $n$. So every quotient $\mathbb Q/p^n\mathbb Q$ is $0$, and $\widehat{\mathbb Q}=0$. The map $\widehat f$ goes from a module that is not $0$ to the module $0$, so it is not injective.
+
+  *What is true*
+
+  The proof of [[ring.completion.exact]] compares $I^nB\cap A$ with $I^nA$. Here $p^n\mathbb Q\cap\mathbb Z=\mathbb Z$ for every $n$, whereas $p^n\mathbb Z$ becomes smaller and smaller. The lemma of Artin and Rees does not apply, because $\mathbb Q$ is not finitely generated over $\mathbb Z$.
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+refutes: ring.completion.false-exact
+requires:
+- atom: ring.completion.adic
+  capability: apply
+  reason: Compute two completions.
+relations:
+- relation: contrasts-with
+  target: ring.completion.exact
+  reason: There the module $B$ is finitely generated, and the claim is true.
+parts:
+- id: the-map
+  title: The map
+- id: the-two-completions
+  title: The two completions
+- id: what-is-true
+  title: What is true

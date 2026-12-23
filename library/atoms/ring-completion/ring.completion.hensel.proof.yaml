@@ -1,0 +1,78 @@
+id: ring.completion.hensel.proof
+kind: proof
+cluster: ring-completion
+status: draft
+title: One power of the ideal at a time
+gist: When the square of the ideal is zero, the correction of the factors solves a linear equation with exactly
+  one solution.
+body: |-
+  *The idea*
+
+  Suppose that a factorisation is known modulo $I^n$. We want to correct both factors so that it holds modulo $I^{n+1}$. The product of the two corrections is $0$ there. So the equation for the corrections is linear.
+
+  *The argument*
+
+  *Step 1.* If $S$ is a commutative ring with an ideal $J$ such that $J^2=0$, if $E\in S[X]$ is monic and its reduction modulo $J$ is a product of two coprime monic polynomials, then these have exactly one lift to monic polynomials with the product $E$, and the lifted polynomials are coprime. Choose any monic lifts $g$ and $h$ of the same degrees. Lifting the coefficients of the relation gives $u,v$ with $ug+vh=1+j$, where $j$ has coefficients in $J$. Since $(1+j)(1-j)=1$, we may multiply by $1-j$ and assume $ug+vh=1$. So any lifts are coprime.
+
+  The polynomial $e=E-gh$ has coefficients in $J$, and $\deg e<\deg g+\deg h$, because $E$ and $gh$ are monic of the same degree. We look for $a,b$ with coefficients in $J$, $\deg a<\deg g$ and $\deg b<\deg h$, such that $(g+a)(h+b)=E$. Since $ab=0$, this says
+  $$ah+bg=e.$$
+  Divide $ev$ by the monic polynomial $g$: $ev=qg+a$ with $\deg a<\deg g$. The coefficients of $q$ and $a$ are in $J$. Put $b=eu+qh$. Then $ah+bg=evh-qgh+eug+qgh=e$. As $\deg(bg)=\deg(e-ah)<\deg g+\deg h$ and $g$ is monic, $\deg b<\deg h$.
+
+  For the uniqueness let $ah+bg=0$ with the same conditions. Then $a=a(ug+vh)=(au-bv)g$. Since $g$ is monic and $\deg a<\deg g$, we get $a=0$. Then $bg=0$ and $b=0$.
+
+  *Step 2.* For every $n\ge1$ there is exactly one pair of monic polynomials over $R/I^n$ that lifts $g_0,h_0$ and has the reduction of $F$ as product. For $n=1$ this is clear. Suppose that it is true for $n$, with a coprime pair. Let $S=R/I^{n+1}$ and $J=I^n/I^{n+1}$, so $S/J=R/I^n$. Then $J^2=0$, because $2n\ge n+1$. The first step gives exactly one lift of the pair to $S$, and it is coprime. Every pair over $S$ as in the claim reduces to the pair over $R/I^n$, so there is no other one.
+
+  *Step 3.* Part (a) holds. By the uniqueness the pairs for $n+1$ reduce to the pairs for $n$. So the coefficients form compatible systems, and since $R$ is complete, they are the classes of unique elements of $R$. This gives monic polynomials $G,H\in R[X]$. The coefficients of $F-GH$ are in $I^n$ for all $n$, so $F=GH$. Another pair with these properties would have the same reductions for all $n$, so it would be the same pair.
+
+  *Step 4.* Part (b) holds. Division by $X-\alpha$ gives $\bar F=(X-\alpha)h_0$ with $h_0$ monic, and $h_0(\alpha)=\bar F'(\alpha)$ is a unit. Also $h_0=(X-\alpha)k+h_0(\alpha)$ for some $k$. So $X-\alpha$ and $h_0$ are coprime. By (a) there is $F=(X-a)H$, where $a$ has the class $\alpha$. Then $F(a)=0$. If $a'$ is another root with the class $\alpha$, then $F=(X-a')H'$ with a monic $H'$. Reducing modulo $I$ and cancelling the monic factor $X-\alpha$ gives $\bar H'=h_0$. By the uniqueness in (a), $a'=a$. $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.completion.hensel
+requires:
+- atom: ring.completion.hensel
+  capability: read
+  reason: Know what coprime means and what is claimed.
+- atom: ring.completion.adic
+  capability: apply
+  reason: Put compatible coefficients together.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: If $S$ is a commutative ring with an ideal $J$ such that $J^2=0$, if $E\in S[X]$ is monic and its reduction
+    modulo $J$ is a product of two coprime monic polynomials, then these have exactly one lift to monic polynomials
+    with the product $E$, and the lifted polynomials are coprime.
+  title: Lift through an ideal of square zero
+- id: s2
+  output: For every $n\ge1$ there is exactly one pair of monic polynomials over $R/I^n$ that lifts $g_0,h_0$ and
+    has the reduction of $F$ as product.
+  title: Lift to all quotients
+  after:
+  - s1
+- id: s3
+  output: Part (a) holds.
+  title: Pass to the limit
+  after:
+  - s2
+- id: s4
+  output: Part (b) holds.
+  title: Lift a simple root
+  after:
+  - s3
+hypotheses:
+- hypothesis: $F$ is monic.
+  used_in:
+  - s1
+  - s2
+  - s3
+- hypothesis: $g_0$ and $h_0$ are monic and coprime.
+  used_in:
+  - s1
+- hypothesis: $R$ is complete with respect to $I$.
+  used_in:
+  - s3

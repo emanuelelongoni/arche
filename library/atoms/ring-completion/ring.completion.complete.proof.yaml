@@ -1,0 +1,48 @@
+id: ring.completion.complete.proof
+kind: proof
+cluster: ring-completion
+status: draft
+title: Collect the terms at each generator
+gist: A series whose terms lie in higher and higher powers of the ideal can be sorted by finitely many generators.
+body: |-
+  *The idea*
+
+  An element of the kernel of $\pi_n$ is a sum of infinitely many terms, all in $I^nM$. It has to be written as a finite sum $\sum b_jw_j$ with $b_j\in I^n$ and $w_j\in\widehat M$. For this the infinitely many terms are sorted by the generators of $I^n$.
+
+  *The argument*
+
+  *Step 1.* The map $\pi_n$ is surjective with the kernel $I^n\widehat M$. It is surjective, because already the elements of $M$ reach every class. An element of $I^n\widehat M$ has the $n$-th member $0$. Conversely let $\pi_n(x)=0$. Let $y_0,y_1,\ldots$ represent $x$. Then $y_n\in I^nM$, and we may replace $y_0,\ldots,y_n$ by $0$ and still have a representing sequence. So
+  $$y_{m+1}-y_m\in I^mM\qquad(m\ge n),\qquad y_n=0.$$
+  The ideal $I^n$ is finitely generated too, say by $b_1,\ldots,b_s$. Since $I^mM=I^nI^{m-n}M$, we can write $y_{m+1}-y_m=\sum_jb_jz_{j,m}$ with $z_{j,m}\in I^{m-n}M$. For each $j$ the partial sums of $\sum_{m\ge n}z_{j,m}$ represent an element $w_j\in\widehat M$. Then $x=\sum_jb_jw_j$, because modulo each power of $I$ both sides have the same partial sums. So $x\in I^n\widehat M$. This is (a).
+
+  *Step 2.* The module $\widehat M$ is complete. If $x\in I^n\widehat M$ for all $n$, then $\pi_n(x)=0$ for all $n$ by the first step, so $x=0$. Now let $u_0,u_1,\ldots$ be elements of $\widehat M$ with $u_{n+1}-u_n\in I^n\widehat M$. Put $x_n=\pi_n(u_n)$. The class of $x_{n+1}=\pi_{n+1}(u_{n+1})$ in $M/I^nM$ is $\pi_n(u_{n+1})=\pi_n(u_n)=x_n$. So the $x_n$ form a compatible system $x\in\widehat M$. Since $\pi_n(x-u_n)=0$, the first step gives $x-u_n\in I^n\widehat M$. This is (b). $\blacksquare$
+source:
+  path: docs/commissions/atoms-2026-12/k-seventh-selection.md
+  original: true
+references: []
+proves: ring.completion.complete
+requires:
+- atom: ring.completion.complete
+  capability: read
+  reason: Know the maps $\pi_n$.
+- atom: ring.completion.adic
+  capability: apply
+  reason: Represent elements by sequences and add up series.
+parts:
+- id: idea
+  title: The idea
+- id: argument
+  title: The argument
+steps:
+- id: s1
+  output: The map $\pi_n$ is surjective with the kernel $I^n\widehat M$.
+  title: The kernel is as small as possible
+- id: s2
+  output: The module $\widehat M$ is complete.
+  title: The completion is complete
+  after:
+  - s1
+hypotheses:
+- hypothesis: $I$ is finitely generated.
+  used_in:
+  - s1
